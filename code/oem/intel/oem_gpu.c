@@ -1,0 +1,702 @@
+/*
+ * TITLE: OEM_GPU.C - gpu control function code
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_GPU			FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_GPU)
+	#define GPU_RamDebug(x)		RamDebug(x)
+#else
+	#define GPU_RamDebug(x)   	{}
+#endif
+
+/*
+ * Monitor GPU temperature from thermal sensor
+ */
+void GPUTempManager(void)
+{
+	UINT8 vga_temp;
+	vga_temp = u8GPU_Temp;
+
+	if (u8GPU_Dbg_Temp != 0)
+	{
+		vga_temp = u8GPU_Dbg_Temp;
+	}
+
+	/*
+	 * GPU temperature over temperature protect level #1 to turn on PROHOT
+	 */
+	if ((vga_temp >= T_GPU_THROTTLE_ON_LIMIT) && (vga_temp < 127))
+	{
+		GPU_PROCHOT_ON();
+	}
+	else if ((vga_temp <= T_GPU_THROTTLE_OFF_LIMIT) && (vga_temp < 127))
+	{
+		GPU_PROCHOT_OFF();
+	}
+
+	/*
+	 * GPU temperature over temperature protect level #2 to enter hibernation
+	 */
+	if ((vga_temp >= VGAHotS4Temp) && (vga_temp < 127))
+	{
+		if (++u8GPU_OTP_S4_Time > T_GPU_HOT_TO_S4_LIMIT)
+		{
+			u8GPU_OTP_S4_Time = 0x00;
+			ubRtm_Event.bit.F_Gpu2Hot=1;
+			/* Set CPU temperature to Tj_max to notify system into S4 */
+			u8CPU_AVG_Temp = u8CPU_TjMax;
+		}
+	}
+	else
+	{
+		u8GPU_OTP_S4_Time = 0x00;
+	}
+
+	/*
+	 * GPU temperature over temperature protect level #3 to shutdown
+	 */
+	if ((vga_temp >= VGAShDnHotTemp) && (vga_temp < 127))
+	{
+		if (++u16GPU_OTP_S5_Time > T_GPU_HOT_TO_S5_LIMIT)
+		{
+			u16GPU_OTP_S5_Time = 0x00;
+			Oem_RequestTriggerS0S5(SC_VGAHOT, TurnOffRVCC);
+		}
+	}
+	else
+	{
+		u16GPU_OTP_S5_Time = 0x00;
+	}
+}
+
+/*
+ * IR Temperature manager : monitor gpu and ir temp
+ */
+void IRTempManager(void)
+{
+	/* F9 bit 7 not exe bellow */
+	if (!uBios_Option_Mode.bit.F_BIOSThrmFAMode)
+	{
+		if (uSys_Misc1.bit.F_VGAUMA)
+		{
+			if (uThermal_Flag.bit.ThermalInitOK)
+			{
+#ifdef HP_CONNECTEDSTANDBY
+
+				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
+#endif
+				{
+#if (IR_SENSOR_SUPPORT)
+
+					if ((u8IR_Sensor_Temp>= 37) && (u8GPU_Temp>=75))
+					{
+						u8IR_GPU_OTP_Time++;
+
+						if (u8IR_GPU_OTP_Time>=30)
+						{
+							u8IR_GPU_OTP_Time = 0;
+							uGPU_Event.bit.F_AlreadySendQ75=1;
+							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
+						}
+					}
+
+#endif
+
+					if ((uGPU_Event.bit.F_AlreadySendQ75) && u8GPU_Temp<=55)
+					{
+						uGPU_Event.bit.F_AlreadySendQ75=0;
+						ECQEvent(Q_GPU_UNDER_TEMP_EVENT, SCIMODE_NORMAL);
+					}
+				}
+			}
+			else
+			{
+#ifdef HP_CONNECTEDSTANDBY
+
+				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
+#endif
+				{
+					if ((u8Thermistor1_Temp>= 45) && (u8GPU_Temp>=75))
+					{
+						u8IR_GPU_OTP_Time++;
+
+						if (u8IR_GPU_OTP_Time>=30)
+						{
+							u8IR_GPU_OTP_Time = 0;
+							uGPU_Event.bit.F_AlreadySendQ75=1;
+							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
+						}
+					}
+
+					if ((uGPU_Event.bit.F_AlreadySendQ75) && u8GPU_Temp<=55)
+					{
+						uGPU_Event.bit.F_AlreadySendQ75=0;
+						ECQEvent(Q_GPU_UNDER_TEMP_EVENT, SCIMODE_NORMAL);
+					}
+				}
+			}
+		}
+	}
+}
+
+/*
+ * Polling GPU thermal sensor
+ */
+void ReadGPUThermalSensor(void)
+{
+	if ((!uUni_Status.bit.F_VGASMBFail) && (!ubRtm_Event.bit.F_StopSmBus))
+	{
+		if ((!uUni_Status.bit.F_GC6_Request) && (!uUni_Status.bit.F_GC6_Ack))
+		{
+			SET_MASK(u8SMBus2_Flag1, F_Poll_GPU);
+		}
+	}
+	else
+	{
+		u8GPU_Temp=80;            // if fail set u8GPU_Temp to 80 dgress
+	}
+}
+
+/*
+ * Clear GPU thermal IC read fail
+ */
+void ClearGPUReadFailCounter(void)
+{
+	u8GPU_Temp_FailCount = 0x00;
+}
+
+/*
+ * GPU thermal IC read fail
+ */
+void SetGPUReadFailCounter(void)
+{
+	if (++u8GPU_Temp_FailCount >= T_GPU_READ_FAIL_LIMIT)
+	{
+		ClearGPUReadFailCounter();
+	}
+}
+
+#if (AMD_THERMAL_SUPPORT)
+const UINT8 AMD_R17M130_GPU_W_ADDRESS[] = {0x0F, 0x00, 0x01, 0xC5};
+const UINT8 AMD_GPU_W_ADDRESS[] = {0x0F, 0x00, 0x00, 0x8E};
+const UINT8 AMD_GPU_W_DATA[] = {0xC0, 0x30, 0x00, 0x14};
+const UINT8 AMD_GPU_W_TEMPER_ADDRESS[] = {0x0F, 0x00, 0x00, 0x8F};
+
+void InitAMDGPU(void)
+{
+	UINT8 AMDGPUData[4],data_index,InitM93_temp;
+
+	for (u8AMD_Init_Index = 0; u8AMD_Init_Index < 3; u8AMD_Init_Index++)
+	{
+		switch (u8AMD_Init_Index)
+		{
+		case    0:
+			for (data_index=0; data_index<=3; data_index++)
+			{
+				AMDGPUData[data_index]=AMD_GPU_W_ADDRESS[data_index];
+				InitM93_temp = InitM93;
+			}
+
+			break;
+
+		case    1:
+			for (data_index=0; data_index<=3; data_index++)
+			{
+				AMDGPUData[data_index]=AMD_GPU_W_DATA[data_index];
+				InitM93_temp = InitM93_D;
+			}
+
+			break;
+
+		case    2:
+			for (data_index=0; data_index<=3; data_index++)
+			{
+				AMDGPUData[data_index]=AMD_GPU_W_TEMPER_ADDRESS[data_index];
+				InitM93_temp = InitM93;
+			}
+
+			break;
+		}
+
+		if (bWSMBusBlock(VGASensorChannel, SMbusWBK,
+						 GpuIthrmAddr, InitM93_temp, &AMDGPUData[0],4, 0))
+		{
+			if (u8AMD_Init_Index >= 2)
+			{
+				uSys_Misc1.bit.F_AMDInitOK=1;
+				u8GPU_PwrDebounce_Trigger = 0;
+				u8GPU_PwrDebounce_Release = 0;
+				u16GPU_Pwr_QEvent_Time = 0;
+			}
+		}
+	}
+}
+
+/*
+ *  bit[2] : Power on flag
+ *  bit[1] : GPU Power OK
+ *  bit[0] : GPU Power Enable
+ */
+void MonitorGPUPG(void)
+{
+	bTemp1=0;
+
+	if (uSys_Misc1.bit.F_AMDInitOK)
+	{
+		bTemp1 |= (BIT3);
+	}
+	else
+	{
+		bTemp1 &= (~BIT3);
+	}
+
+	if (uSys_Misc1.bit.F_InitAMDVGA)
+	{
+		bTemp1 |= (BIT2);
+	}
+	else
+	{
+		bTemp1 &= (~BIT2);
+	}
+
+	if (uSys_Misc1.bit.F_VGAUMA) //wait BIOS set VGA power
+	{
+		bTemp1 |= (BIT1);
+	}
+	else
+	{
+		bTemp1 &= (~BIT1);      //for Muxless
+	}
+
+	if (uSys_Misc1.bit.F_VGAUMA)     // //wait BIOS set VGA power
+	{
+		bTemp1 |= (BIT0);
+	}
+	else
+	{
+		bTemp1 &= (~BIT0);      //for Muxless
+	}
+
+	switch (bTemp1)
+	{
+	case 0x0D:
+	case 0x0C:
+	case 0x00:
+	case 0x02:
+	case 0x04:
+	case 0x05:
+	case 0x06:
+		u16GPU_Process_Time = 0;
+		u16GPU_HWPG_Fail_Time = 0;
+		uSys_Misc1.bit.F_InitAMDVGA=0;
+		uSys_Misc1.bit.F_AMDInitOK=0;
+		u8GPU_Temp = 0;
+		AMD_GPU_Temp_Buf[0] = 0;
+		AMD_GPU_Temp_Buf[1] = 0;
+		AMD_GPU_Temp_Buf[2] = 0;
+		AMD_GPU_Temp_Buf[3] = 0;
+		u8GPU_AVG_Temp = 0;
+		break;
+
+	case 0x01:
+		u16GPU_HWPG_Fail_Time++;
+
+		if (u16GPU_HWPG_Fail_Time > 2000)         // delay 2.0 sec to wait GPU power good event
+		{
+			u16GPU_HWPG_Fail_Time = 0;
+			uSys_Misc1.bit.F_InitAMDVGA=0;
+			uSys_Misc1.bit.F_AMDInitOK=0;
+		}
+
+		break;
+
+	case 0x03:
+		u16GPU_Process_Time++;
+
+		if (u16GPU_Process_Time > 5000)         // delay 5.0 sec to init AMD GPU chipset
+		{
+			u16GPU_Process_Time = 0;
+			u16GPU_HWPG_Fail_Time = 0;
+			uSys_Misc1.bit.F_InitAMDVGA=1;
+			//                  InitAMDGPU();
+		}
+
+		break;
+
+	case 0x07:
+		u16GPU_Process_Time++;
+
+		if (u16GPU_Process_Time > 2000)         // delay 5.0 sec to start detect AMD GPU chipset tempterature.
+		{
+			u16GPU_Process_Time = 0;
+			u16GPU_HWPG_Fail_Time = 0;
+			InitAMDGPU();
+		}
+
+		break;
+
+	case 0x0F:
+		u16GPU_Process_Time++;
+
+		if (u16GPU_Process_Time > 500)          // delay 0.5 sec to read AMD GPU chipset
+		{
+			if (!ubRtm_Event.bit.F_StopSmBus)
+			{
+				if (bRSMBusBlock(VGASensorChannel, SMbusRBK, GpuIthrmAddr, ReadM93Tx, &AMD_GPU_Temp_Buf[0], 0))
+				{
+					Hook_PollVGA();
+				}
+				else
+				{
+					Error_PollVGA();
+				}
+			}
+
+			u16GPU_Process_Time = 0;
+		}
+
+		break;
+
+	default:
+		break;
+	}
+}
+
+#endif
+
+#if (VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)
+/*
+ * Average GPU Temperature
+ */
+void VGATemperatureAVGStep(void)
+{
+	UINT16 temp;
+	UINT8 u8_gpu_temp,i;
+#if (VGA_TEMP_SENSOR_SUPPORT)
+	u8_gpu_temp = u8GPU_Rtl_Temp;
+#endif /* (VGA_TEMP_SENSOR_SUPPORT) */
+#if (AMD_THERMAL_SUPPORT)
+	u8_gpu_temp = AMD_GPU_Temp_Buf[3];
+#endif /* (AMD_THERMAL_SUPPORT) */
+	u8CPU_Temp_Index = (u8CPU_Temp_Index >= 0x07)?0x04:(u8CPU_Temp_Index+1);
+	GPU_Temp_Buf[u8CPU_Temp_Index & 0x03]= (u8_gpu_temp+u8GPU_Offset_Temp);
+
+	if (u8CPU_Temp_Index < 4)
+	{
+		u8GPU_Temp = u8_gpu_temp+u8GPU_Offset_Temp;
+	}
+	else
+	{
+		temp=0;
+
+		for (i=0; i<4; i++)	{ temp += GPU_Temp_Buf[i]; }
+
+		u8GPU_AVG_Temp = (UINT8)(temp >> 2);
+		u8GPU_Temp = u8GPU_AVG_Temp;
+	}
+}
+#endif /*(VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)*/
+
+#if (BARREL_RTL_DX_SUPPORT)
+void SetBarrelAdpDxState(void)
+{
+	if (uPower_Flag1.bit.F_adapter_in)
+	{
+		if (u8Smart_Adpater_Status >= ADP_WMI_Light)
+		{
+			GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
+			gpu_set_dx_buffer();
+		}
+		else
+		{
+			if (u8bBAT1_Rsoc <= 15)
+			{
+				uBAT1_Misc.bit.F_BAT_DxNotifyChange=1;
+				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
+				gpu_set_dx_buffer();
+			}
+			else if ((u8bBAT1_Rsoc >= 20) || (!uBAT1_Misc.bit.F_BAT_DxNotifyChange))
+			{
+				uBAT1_Misc.bit.F_BAT_DxNotifyChange=0;
+				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;
+				gpu_set_dx_buffer();
+			}
+		}
+	}
+}
+#endif
+
+/*
+ * Clear GPU D-state Buffer
+ */
+void ClearGPUDxBuffer(void)
+{
+	BYTE Index;
+
+	for (Index=0; Index<4; Index++)
+	{
+		GPU_Dx_Data_Buf[Index] = 0xD1;
+	}
+}
+
+/*
+ * Setup GPU D-stae
+ */
+void SetupGPUDxState(void)
+{
+	switch (u8PL_Step)
+	{
+	case 0:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
+		}
+
+		break;
+
+	case 1:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
+		}
+
+		break;
+
+	case 2:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD2;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
+		}
+
+		break;
+
+	case 3:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
+		}
+
+		break;
+
+	case 4:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
+		}
+
+		break;
+
+	case 5:
+		if (uPower_Flag1.bit.F_adapter_in)
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
+		}
+		else
+		{
+			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
+		}
+
+		break;
+
+	case 6:
+		GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD5;
+		ubSys_Misc2.bit.F_GPU_OCP_Prochot=1;
+		break;
+
+	default:
+		break;
+	}
+
+	gpu_set_dx_buffer();
+}
+
+
+void Hook_PollVGA(void)
+{
+	if (!uSys_Misc1.bit.F_VGAUMA)
+	{
+		/*
+		 * workaround for VGA flag missing
+		 */
+		u8VGA_WA_Count++;
+
+		if (u8VGA_WA_Count >= 20)
+		{
+			uSys_Misc1.bit.F_VGAUMA=1;
+			u8VGA_WA_Count=0;
+		}
+	}
+
+	ClearGPUReadFailCounter();
+#if (VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)
+	VGATemperatureAVGStep();
+#endif
+}
+
+/*
+ * Read VGA Fail
+ */
+void Error_PollVGA(void)
+{
+	SetGPUReadFailCounter();
+}
+
+/*
+ * Set GPU PROCGOT control buffer duty
+ * Compare PL1,PL2,PL4 which Dx State is Lighest!!
+ */
+void gpu_set_dx_buffer(void)
+{
+	BYTE Index;
+	u8GPU_Dx_State = GPU_Dx_Data_Buf[F_PECI_OCP_Index];
+
+	for (Index=1; Index<4; Index++)
+	{
+		if (u8GPU_Dx_State < GPU_Dx_Data_Buf[Index])
+		{
+			u8GPU_Dx_State = GPU_Dx_Data_Buf[Index];
+		}
+	}
+}
+
+/*
+ * Get GPU Dx state
+ */
+void gpu_get_dx_state(void)
+{
+	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	{
+		if (uSys_Misc1.bit.F_VGAUMA && (u8GPU_ID != UMA))
+		{
+#if (SUPPORT_BARREL_RUNTIME_DxNotify)
+			SetBarrelAdpDxState();
+#endif
+
+			if (u8GPU_Dx_Delay_Time > 0)
+			{
+				u8GPU_Dx_Delay_Time--;
+
+				if (u8GPU_Dx_Delay_Time == 0)
+				{
+					if (u8GPU_BIOS_Dx_State != u8GPU_Dx_State)
+					{
+						/*delay 5*20 = 100ms */
+						u8GPU_Dx_Delay_Time = 20;
+						/* send event to BIOS throttling VGA STATE */
+						ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+					}
+				}
+			}
+		}
+	}
+}
+
+#ifdef AMD_GPU_Power_Control
+/*
+TimeBase: 100ms
+GPU Power control
+lower number means higher performance
+
+High performance <- 0 1 2 3 4 5 6 -> Lower performance
+
+*/
+
+void GPU_Power_Control()
+{
+	BYTE  GPU_Power_Level_Current, GPU_Power_Level_Total;
+
+	if (u16GPU_Pwr_QEvent_Time != 0)
+	{
+		u16GPU_Pwr_QEvent_Time--;
+	}
+
+	if (uSys_Misc1.bit.F_AMDInitOK && (u8GPU_BIOS_PwrStep != 0)
+			&& (u16GPU_Pwr_QEvent_Time == 0))
+	{
+		GPU_Power_Level_Total = (u8GPU_BIOS_PwrStep & 0xF0) >> 4;
+		GPU_Power_Level_Current = u8GPU_BIOS_PwrStep & 0x0F;
+
+		if (GPU_Power_Level_Total >= GPU_Power_Level_Current)
+		{
+			if (Read_DGPU_ProcHot_Low())
+			{
+				/* Need Power Down GPU */
+				if (++u8GPU_PwrDebounce_Trigger >= 20)
+				{
+					/* GPU Prochot Keep Low 2 sec */
+					/* inform BIOS Power down GPU */
+					ECQEvent(Q_GPU_POWER_DOWN, SCIMODE_NORMAL);
+					u16GPU_Pwr_QEvent_Time = 600;
+					u8GPU_PwrStep_BIOS_Last = u8GPU_BIOS_PwrStep;
+					u8GPU_PwrDebounce_Trigger = 0;
+				}
+
+				u8GPU_PwrDebounce_Release = 0;
+			}
+			else
+			{
+				if (++u8GPU_PwrDebounce_Release >= 100) // keep high 10 sec
+				{
+					/* GPU Prochot release (keep high) 10 sec */
+					/* inform BIOS Power up GPU */
+					ECQEvent(Q_GPU_POWER_UP, SCIMODE_NORMAL);
+					u16GPU_Pwr_QEvent_Time = 600;
+					u8GPU_PwrStep_BIOS_Last = u8GPU_BIOS_PwrStep;
+					u8GPU_PwrDebounce_Release = 0;
+				}
+
+				u8GPU_PwrDebounce_Trigger = 0;
+			}
+		}
+	}
+}
+#endif /*AMD_GPU_POWER_CONTROL*/
+
+/*
+ * Hook at Hook_Timer100msEventB
+ */
+void Check_GPU_Prochot(void)
+{
+	// By pass DGPU_PROCHOT Signal
+}
+
+/*-----------------------------------------------------------------------------
+ * End */

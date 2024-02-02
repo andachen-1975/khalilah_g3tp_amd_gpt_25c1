@@ -1,0 +1,832 @@
+/*
+ * TITLE: OEM_CSMODE.C - connect standby function code
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_MODEM_STANDBY		FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_MODEM_STANDBY)
+	#define ECMS_RamDebug(x)     	RamDebug(x)
+#else
+	#define ECMS_RamDebug(x)     	{}
+#endif
+
+#ifdef HP_CONNECTEDSTANDBY
+
+/*
+ * The hook function of EC send runtime sci to BIOS to wake up from CS.
+ * For CS feature use.
+ */
+void Hook_ECCSModeExitNotify(void)
+{
+	/*
+	 * Send runtime SCI to wake
+	 */
+	Hook_SCION();
+	WNCKR = 0x00;               // Delay 15.26 us
+	WNCKR = 0x00;               // Delay 15.26 us
+	Hook_SCIOFF();
+}
+
+
+
+/*
+ * The hook function of EC prepare to enter idle mode.
+ * For OEM feature use.
+ */
+UINT8 Hook_ECCheckWakeSource(void)
+{
+	UINT8 WakeFlg = FALSE;
+
+	if (uEC_CS_Wake_Source.word & 0x7FFF)
+	{
+		WakeFlg = TRUE;
+	}
+
+	if (IS_MASK_SET(PM2STS, P_IBF))
+	{
+		/* 68/6C input buffer full */
+		F_Service_PCI3 = 1;
+		WakeFlg = TRUE;
+	}
+	else if (IS_MASK_SET(PM1STS, P_IBF))
+	{
+		/* 62/66 input buffer full */
+		F_Service_PCI2 = 1;
+		WakeFlg = TRUE;
+	}
+
+	return WakeFlg;
+}
+
+/*
+ * The hook function of checking EC can enter any power down mode or not.
+ * For OEM feature use.
+ *
+ * return :
+ *      "EC_PD_Idle"        EC can enter idle mode
+ *      "EC_PD_DeepDoze"    EC can enter deep doze mode
+ *      "EC_PD_DeepSleep"   EC can enter deep sleep mode
+ *      "EC_PD_Normal"      EC no power down mode
+ *
+ */
+UINT8 Hook_ECAllowPowerDownMode(void)
+{
+	UINT8 ECLastPDMode;
+	ECLastPDMode = EC_PD_Normal;    /* Pre-set normal mode */
+	/*
+	 * To add OEM feature condition for Idle / deep doze / deep sleep
+	 */
+
+	if ((u8Host_CS_Flag && u8Internal_CS_Flag)
+			/*
+			 * modified for may enter Doze when EC WRST
+			 */
+			&& (!uBAT1_Chg_Status.bit.F_bat_InCharge)
+			&& (!uBAT1_Status.bit.F_bat_low))
+	{
+		ECLastPDMode = EC_PD_DeepDoze;
+	}
+	else
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
+#if (TYPEC_PD_SUPPORT)
+
+	if (Is_Pd_Processing(PD_PortAll))
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
+#endif
+
+	if (ECLastPDMode != EC_PD_Normal)
+	{
+		/*
+		 * To set externel timer2 for period wake up EC from power down mode here.
+		 */
+		SetPeriodWakeUpTimerForPDMode(EC_PD_RemainDuration, EC_PD_KeepWakeDuration);
+	}
+
+	return (ECLastPDMode);
+}
+
+/*  After "xSec_delay" , OEM feature allow firmware enter power down mode
+ *  xSec_delay : The time of EC work in normal mode and wait enter deep doze
+ *  u8OEMDelay_PowerDownMode : The time same as xSec_delay and the timebase is
+ *  500ms follow "ECPowerDownModeManager"
+ *
+ *  - xSec_delay : time based is 1 sec.
+ *  - u8OEMDelay_PowerDownMode : the time based is 500ms
+ *
+ */
+void Hook_OEMDelayPowerDownMode(UINT8 xSec_delay)
+{
+	WORD tmpTime = xSec_delay*2;
+
+	if ((tmpTime > u8OEMDelay_PowerDownMode) || (tmpTime = 0x00))
+	{
+		u8OEMDelay_PowerDownMode = tmpTime;
+	}
+}
+
+
+/*
+ * The hook function of setting externel timer 3 for period wake up EC from power down mode.
+ * For OEM feature use.
+ *
+ * period : The time is EC work in deep doze mode and setup in ET3 before enter deep doze
+ * keepwakeuptime : The time is EC work in mormal mode and timeout to enter deep doze
+ *
+ *  parameter :
+ *  	period : 0          --> disable externel timer. No period wake up EC from power down mode.
+ *               1 ~ 120    --> wake up EC per 1 ~ 120 seconds.
+ *               Other      --> wake up EC per 120 seconds.
+ *               Time based is 1 second.
+ *
+ *      keepwakeuptime : 0 ~ 65536
+ *               Time based is 1 second.
+ */
+void SetPeriodWakeUpTimerForPDMode(UINT8 period, UINT8 keepwakeuptime)
+{
+	if (period > 120)
+	{
+		u8ECPowerDown_PeriodWakeUpTime = 120;
+	}
+	else
+	{
+		u8ECPowerDown_PeriodWakeUpTime = period;
+	}
+
+	Hook_OEMDelayPowerDownMode(keepwakeuptime);
+}
+
+/*
+ * EC power down mode manager :
+ * 		Management EC power down mode
+ *  	Doze/Deep Doze/Sleep mode
+ */
+void ECPowerDownModeManager(void)
+{
+	UINT8 NewPDMode;
+	/* EC normal/idle/deep doze/deep sleep mode. */
+	NewPDMode = ECAllowPowerDownMode();
+	/* EC enter normal/idle/deep doze/deep sleep mode. */
+	ECPowerDownModeSelection(NewPDMode);
+}
+
+/*
+ * Finel check kernel code can enter which power down mode.
+ *
+ * -EC_KernelEventClear : Kernel code no timer event pending
+ * -EC_KernelEventPending : Timer event pending of kernel code
+ */
+UINT8 KernelEnterPowerDownMode(void)
+{
+	if (IS_MASK_SET(KBHISR, IBF) || IS_MASK_SET(PM1STS, P_IBF)
+			//		||IS_MASK_SET(PSSTS3, TDS) || IS_MASK_SET(PSSTS2, TDS)
+			||IS_MASK_SET(PSSTS1, TDS)||Read_NBSW())
+	{
+		if (IS_MASK_SET(PM1STS, P_IBF))
+		{
+			F_Service_PCI2=1;
+		}
+
+		return (EC_KernelEventPending);
+	}
+	else
+	{
+		return (EC_KernelEventClear);
+	}
+}
+
+
+
+/*
+ * The EC enter deep doze mode.
+ */
+void ECEnterDeepDozeMode(void)
+{
+	if (KernelEnterPowerDownMode() == EC_KernelEventPending)
+	{
+		EnableAllInterrupt();
+	}
+	else
+	{
+		ECPrepareEnterDeepDozeMode();
+#if (EXT3_WAKE_SUPPORT)
+		ECPowerDownEnableExternalTimer3();
+#endif
+		u8ECPowerDown_CurrentMode = EC_PD_DeepDoze;
+
+		if (IS_MASK_SET(PM1STS, P_IBF))
+		{
+			F_Service_PCI2=1;
+		}
+
+#if (ESPI_INTERFACE_SUPPORT)
+		else if (IS_MASK_CLEAR(GPDMRM, ESPI_CS_PIN))
+		{
+		}
+
+#endif /* (ESPI_INTERFACE_SUPPORT) */
+		else
+		{
+			do
+			{
+				PLLCTRL = 3;
+				PowerM_DeepDoze();		/* enter deep doze mode */
+				_nop_();
+				_nop_();
+				_nop_();
+				_nop_();
+				_nop_();
+				_nop_();
+				_nop_();
+				_nop_();
+			}
+			while (((!uEC_CS_Wake_Source.word)
+					&&(IS_MASK_CLEAR(PM1STS, P_IBF))
+					&& (IS_MASK_CLEAR(PM2STS, P_IBF)))
+					&&(u8Host_CS_Flag));
+		}
+
+		PLLCTRL = 1;                /* restore to default */
+		ECExitDeepDozeMode();
+		ReEnableExtTimer2();		/* WA */
+		u8ECPowerDown_CurrentMode = EC_PD_Normal;
+	}
+}
+
+
+
+/*
+ * The EC power down mode selection
+ *
+ * - "EC_PD_Idle"        EC enter idle mode
+ * - "EC_PD_DeepDoze"    EC enter deep doze mode
+ * - "EC_PD_DeepSleep"   EC enter deep sleep mode
+ */
+void ECPowerDownModeSelection(UINT8 PDMode)
+{
+	if (PDMode == EC_PD_DeepDoze)
+	{
+		ECEnterDeepDozeMode();
+		u8Cs_Exit_SyncRTC = 20;
+
+		if (Hook_ECCheckWakeSource())
+		{
+			Hook_ECCSModeExitNotify();
+		}
+
+		CsTimer1msCounter = 0;
+		CsTimer5msCounter = 0;
+	}
+}
+
+/*
+ * After "x10ms_delay" x 1 sec, kernel allow firmware enter power down mode
+ *  Note : time based is 1 sec.
+ */
+void KernelDelayPowerDownMode(UINT8 x1sec_delay)
+{
+	if ((x1sec_delay > u8KernelDelay_PowerDownMode) || (x1sec_delay = 0x00))
+	{
+		u8KernelDelay_PowerDownMode = x1sec_delay;
+	}
+}
+
+/* To check kernel code can enter which power down mode.
+ *
+ * -EC_KernelEventClear : Kernel code no timer event pending
+ * -EC_KernelEventPending : Timer event pending of kernel code
+ */
+UINT8 KernelTimerEventPending(void)
+{
+	UINT8 eventpending;
+	F_Service_MS_1=0;      		/* F_Service_MS_1 */
+	F_Service_Low_LV=0;    		/* F_Service_Low_LV */
+#ifdef SMBUS_CENTER_SUPPORT
+
+	if (CheckEventPending() || (CheckSMBusNeedService() == SMBus_NeedService))
+#else
+	if (CheckEventPending())
+#endif /* (SMBUS_CENTER_SUPPORT) */
+	{
+		eventpending = 0x01;
+	}
+	else if (Read_NBSW())
+	{
+		/*
+		 * Check if NBpower button is assert low,
+		 * that let system did NOT enter deep doze mode!!
+		 */
+		eventpending = 0x01;
+	}
+	else
+	{
+		eventpending = 0x00;
+
+		/* Keyboard buffer */
+		if (scan.kbf_tail != scan.kbf_head)
+		{
+			eventpending++;
+		}
+
+		/* PS2 interface data pending */
+		if (MSPending == 0x33)
+		{
+			eventpending++;
+		}
+
+		/* EC scaning internel keyboard */
+		if (Timer_A.fbit.TMR_SCAN != 0)
+		{
+			eventpending++;
+		}
+
+		/* PS/2 device plug */
+		if (AUXInactiveCounter != 0x00)
+		{
+			eventpending++;
+		}
+
+		/* PS/2 device pending */
+		if (IS_MASK_SET(PSSTS1, SS)
+				//			|| IS_MASK_SET(PSSTS2, SS) || IS_MASK_SET(PSSTS3, SS)
+		   )
+		{
+			eventpending++;
+		}
+
+		/* KBC 8042/ACPI interface */
+		if (IS_MASK_SET(KBHISR, IBF) || IS_MASK_SET(PM1STS, P_IBF))
+		{
+			eventpending++;
+		}
+	}
+
+	/*
+	 * no event pending
+	 */
+	if (eventpending == 0x00)
+	{
+		if (u8KernelDelay_PowerDownMode != 0x00)
+		{
+			u8KernelDelay_PowerDownMode--;
+		}
+
+		if (u8OEMDelay_PowerDownMode != 0x00)
+		{
+			u8OEMDelay_PowerDownMode--;
+		}
+
+		if ((u8KernelDelay_PowerDownMode == 0x00) && (u8OEMDelay_PowerDownMode == 0x00))
+		{
+			return (EC_KernelEventClear);
+		}
+		else
+		{
+			return (EC_KernelEventPending);
+		}
+	}
+	else
+	{
+		return (EC_KernelEventPending);
+	}
+}
+
+/*
+ * To check EC can enter any power down mode or not.
+ *      "EC_PD_Idle"        EC can enter idle mode
+ *      "EC_PD_DeepDoze"    EC can enter deep doze mode
+ *      "EC_PD_DeepSleep"   EC can enter deep sleep mode
+ *      "EC_PD_Normal"      EC no power down mode
+ */
+
+UINT8 ECAllowPowerDownMode(void)
+{
+	UINT8 PDMode;
+	/* Pre-set normal mode */
+	PDMode = EC_PD_Normal;
+
+	if (KernelTimerEventPending() == EC_KernelEventClear)
+	{
+		/* If no kernel event pending
+		 * Hook function of checking power down condition.
+		 */
+		PDMode = Hook_ECAllowPowerDownMode();
+	}
+	else
+	{
+		/* kernel doesn't allow EC enter power down mode. */
+	}
+
+	return (PDMode);
+}
+
+/*
+ * The EC prepare to enter deep doze mode.
+ */
+void ECPrepareEnterDeepDozeMode(void)
+{
+	DisableAllInterrupt();
+	IER0=0x00;
+	IER1=0x00;
+	IER2=0x00;
+	IER3=0x00;
+	IER4=0x00;
+	uEC_CS_Wake_Source.word = 0;
+#if (EC_EXTWD_SUPPORT)
+	DisableExternalWDT();
+#endif
+	DisableAdcChannel();
+	//DACPDREG=0x3F;
+	CGCTRL1R = 0xBF;
+	CGCTRL2R = 0xFF;
+	CGCTRL3R = 0xFF;
+	EnablePowerButtonWakeEvent();
+	EnableAdapterWakeEvent();
+	EnableLidWakeEvent();
+	EnableIKBWakeEvent();
+	EnableITPDWakeEvent();
+	EnableSLP_S3WakeEvent();
+	EnableSLP_S4WakeEvent();
+	EnableHWPGWakeEvent();
+#if (HP_X360_MODEL)
+	Enable_WakeFromDisableKB();
+#endif
+#if (TYPEC_PD_SUPPORT)
+	EnablePD1AlertWakeEvent();
+#endif
+#if (LPCRST_WUI4_Support)
+	Disable_WUI4();
+#endif
+#if (PLTRST_WUI63_Support)
+	Disable_WUI63();
+#endif
+	/*
+	 * LPC Interface
+	 */
+	WUESR4 = BIT2;                  /* Clear WU42 wakeup status */
+	WUENR4 |= BIT2;                 /* Enable WU42 */
+	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
+	SET_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
+	/* clear wakeup status */
+	WUESR1 = 0xFF;
+	WUESR2 = 0xFF;
+	WUESR3 = 0xFF;
+	WUESR4 = 0xFF;
+	WUESR6 = 0xFF;
+	WUESR7 = 0xFF;
+	WUESR8 = 0xFF;
+	WUESR9 = 0xFF;
+	WUESR10 = 0xFF;
+	WUESR11 = 0xFF;
+	WUESR12 = 0xFF;
+	WUESR13 = 0xFF;
+	WUESR14 = 0xFF;
+}
+
+/*
+ * The EC exit deep doze mode.
+ */
+void ECExitDeepDozeMode(void)
+{
+	WUENR1 = 0x00;
+	//WUENR2 = 0x00;
+	WUENR3 = 0x00;
+	WUENR4 = 0x00;
+	//WUENR6 = 0x00;
+	//WUENR7 = 0x00;
+	//WUENR8 = 0x00;
+	//WUENR9 = 0x00;
+	IER0=0x00;
+	IER1=0x00;
+	IER2=0x00;
+	IER3=0x00;
+	IER4=0x00;
+	IER6=0x00;
+#if (EC_RTC_TIMER_SUPPORT)
+	/* Enable external timer 2 interrupt */
+	SET_MASK(IER7, Int_ET2Intr);
+#else
+	IER7=0x00;
+#endif
+	IER8=0x00;
+	IER9=0x00;
+	IER10 = 0x00;
+	IER11 = 0x00;
+	/* clear wakeup status */
+	WUESR1 = 0xFF;
+	WUESR2 = 0xFF;
+	WUESR3 = 0xFF;
+	WUESR4 = 0xFF;
+	WUESR6 = 0xFF;
+	WUESR7 = 0xFF;
+	WUESR8 = 0xFF;
+	WUESR9 = 0xFF;
+	/*
+	 * LPC Interface
+	 */
+	CLEAR_MASK(WUENR4, BIT2);       /* Disable WU42 */
+	WUESR4 = BIT2;                  /* Clear WU42 wakeup status */
+	CLEAR_MASK(IER0, Int_WKINTAD);  /* Disable INT5 */
+	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
+	/*
+	 * Disable external timer 1 interrupt
+	 */
+#if (EXT3_WAKE_SUPPORT)
+	DisableExternalTimer3();
+#endif
+	DisablePowerButtonWakeEvent();
+	DisableAdapterWakeEvent();
+	DisableLidWakeEvent();
+	DisableITPDWakeEvent();
+	DisableIKBWakeEvent();
+	DisableSLP_S3WakeEvent();
+	DisableSLP_S4WakeEvent();
+	DisableHWPGWakeEvent();
+#if (HP_X360_MODEL)
+	Disable_WakeFromDisableKB();
+#endif
+#if (TYPEC_PD_SUPPORT)
+	DisablePD1AlertWakeEvent();
+#endif
+#if (LPCRST_WUI4_Support)
+	Enable_WUI4();
+#endif
+#if (PLTRST_WUI63_Support)
+	Enable_WUI63();
+#endif
+#if (EC_ADC_SUPPORT)
+	EnableAdcChannel(); 	/* enable ADC */
+	//DACPDREG=0x00;          /* disable DAC */
+#endif
+	Enable_Any_Key_Irq();   /* Enable Keyboard */
+	Init_Timers();
+	//  Bat1DataManager();
+#ifdef KB_HW_KeyScan
+
+	if (IS_MASK_SET(SDSR, SDV))
+	{
+		F_Service_KEY = 1;
+	}
+
+#endif
+#if (EC_EXTWD_SUPPORT)
+	EnableExternalWDT();
+#endif
+	CGCTRL1R = 000;
+	CGCTRL2R = 0x00;
+	CGCTRL3R = 0x00;
+}
+
+/*
+ * To enable external timer 1 for period wake up EC from power down mode.
+ */
+void ECPowerDownEnableExternalTimer3(void)
+{
+	UINT32 timersetting;
+
+	if (u8ECPowerDown_PeriodWakeUpTime!=0x00)
+	{
+		timersetting = (UINT32)(u8ECPowerDown_PeriodWakeUpTime*32);
+		InitExternalTimer3(timersetting);
+	}
+
+	ExternalTimerIRQ = 0;
+}
+
+/*
+ * The CS User Absent mode is the connect standby mode state between EC standard mode
+ * and Pervasive idle (< 5mW).
+ * When system in CS User Absent mode
+ * - User is absent
+ * - OS in CS mode
+ * - CPU in C10
+ * - Peripheral in D3
+ */
+void CS_User_Absent(void)
+{
+#if (HP_ALT_MODE_SUPPORT)
+	UINT8 u8_pd_port;
+#endif
+
+	if (SystemIsS0)
+	{
+		switch (u8CS_Absent_Status)
+		{
+		case 0x00:
+
+			/*
+			 * EC Standard operation
+			 */
+			if ((!uHP_WMI0.bit.F_SysScreen) && (uSys_Misc1.bit.F_ACPI_OS))
+			{
+				if (u16PanelOff_LEDOff_Time!=0)
+				{
+					u16PanelOff_LEDOff_Time--;
+					break;
+				}
+
+				if (u16PanelOff_LEDOff_Time==0)
+				{
+					uKBLed_Event.bit.F_CS_Leave_LED=1;
+					CAPLED_OFF();
+					/*
+					 *  check if time out flag/Tablet flag/CS mode flag was be set!!
+					 */
+					EnterKBLedOffState();
+				}
+			}
+
+			if (u8Host_CS_Flag)
+			{
+				if ((u8CPU_RTL_Temp > EC_CSTEMP_CRITICAL_1))
+				{
+					return;
+				}
+
+				u8CS_Absent_Status = 0x01;
+				Fan1FullOff();
+				Fan2FullOff();
+				uKBLed_Event.bit.F_CS_Leave_LED=1;
+				CAPLED_OFF();
+				EnterKBLedOffState();
+#if (SUPER_KB_SUPPORT)
+
+				if (!uEVT_MGR_Status.bit.F_evt_lid)
+				{
+					LED_DimmingMode_Enable();
+				}
+				else
+				{
+					LED_DimmingMode_Disable();
+					PWRLED1_OFF();
+				}
+
+#else
+				/* Power LED at the outside of keyboard */
+				/* Always dimming due to LED outside of keyboard */
+				LED_DimmingMode_Enable();
+#endif
+#if (HP_ALT_MODE_SUPPORT)
+
+				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+				{
+					PD_HPAltModeHandler(u8_pd_port);
+				}
+
+#if (TYPEC_PD_TYPE & TI_PD)
+
+				if (System_Pd_type == TI_PD)
+				{
+					for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+					{
+						Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
+					}
+				}
+
+#endif
+#endif
+#if (TYPEC_PD_SUPPORT)
+				oem_pd_S0ToS0iX();
+#endif
+			}
+
+			break;
+
+		case 0x01:
+
+			/*
+			 * User Absent
+			 */
+			if (u8Host_CS_Flag)
+			{
+				if (u8CPU_RTL_Temp < EC_CSTEMP_CRITICAL_1)
+				{
+					u8Internal_CS_Flag = TRUE;
+					u8CS_Absent_Status = 0x02;
+				}
+			}
+			else
+			{
+				/*
+				 * Host back to Normal S0
+				 */
+				u8CS_Absent_Status = 0x00;
+				u8Internal_CS_Flag = FALSE;
+			}
+
+			break;
+
+		case 0x02:
+
+			/*
+			 * EC Pervasive Idle
+			 */
+			if (u8Host_CS_Flag)
+			{
+				if (u8Internal_CS_Flag)
+				{
+					if (u8CPU_RTL_Temp > EC_CSTEMP_CRITICAL)
+					{
+						u8Internal_CS_Flag = FALSE;
+						u8CS_Absent_Status = 0x01;
+					}
+				}
+				else
+				{
+					/* Wake source to notify host */
+					u8Internal_CS_Flag = TRUE;
+				}
+			}
+			else
+			{
+				/* Host back to Normal S0 */
+				u8Internal_CS_Flag = FALSE;
+				u8CS_Absent_Status = 0x00;
+			}
+
+			break;
+
+		default:
+			break;
+		}
+	}
+	else
+	{
+		u8CS_Absent_Status = 0;
+		u8Internal_CS_Flag = FALSE;
+		u8Host_CS_Flag = FALSE;
+	}
+}
+
+/*
+ *
+ */
+void ChkCsExitVar(void)
+{
+#if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
+	UINT8 u8_pd_port;
+#endif
+
+	if (uFactory_LED_Flag.bit.F_LED_Factory_En)
+	{
+		/* For factory LED test */
+		return;
+	}
+
+	if (SystemIsS0)
+	{
+		/* Check non-CS mode, clamshell mode, docking, display ON */
+		if ((!u8Cs_Entry_LedOff)
+				&& (!u8Host_CS_Flag)
+				&& (uHP_WMI0.bit.F_SysScreen)				/* screen on */
+				&& (!uEVT_MGR_Status.bit.F_evt_lid) 			/* lid on */
+				&& (!uKBTPD_Misc.bit.F_KBDisableBySensor)	/* clamshell mode */
+				&& (uKBLed_Event.bit.F_CS_Leave_LED))
+		{
+			LED_DimmingMode_Disable();
+			TurnOnAllLED();
+#if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
+
+			if (System_Pd_type == TI_PD)
+			{
+				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+				{
+					Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
+				}
+			}
+
+#endif
+#if (TYPEC_PD_SUPPORT)
+			oem_pd_S0iXToS0();
+#endif
+		}
+	}
+}
+
+
+#endif /*HP_CONNECTEDSTANDBY*/

@@ -1,0 +1,151 @@
+#if 0
+/*
+ * ****************************************************************************
+ * Build 51300 release note
+ * ****************************************************************************
+ */
+ 
+ #if 0 //STT	
+//----------------------------------------------------------------------------
+#define   BIT(7) /*(R/W)  */
+#define   BIT(6) /*(R/W)  */
+#define   BIT(5) /*(R/W)  */
+#define   BIT(4) /*(R/W)  */
+#define   BIT(3) /*(R/W)  */
+#define   BIT(2) /*(R/W)  */
+#define   BIT(1) /*(R/W)  */
+#define   BIT(0) /*(R/W)  */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+#endif
+[2023-1213-1100]----------------------------------------------
+1) modified EnableGlobalInt() and DisableGlobalInt()
+
+[2023-080x-0000]----------------------------------------------
+1) LDS sort out  (done)
+2) Feature Reg check   (continue)
+        #include "../api/driver/x1000_SMFI.h"  (Check Reg done)
+        #include "../api/driver/x1100_INTC.h"  (Check Reg done)
+        #include "../api/driver/x1200_EC2I.h"  (Check Reg done)
+        #include "../api/driver/x1300_KBC.h"   (Check Reg done)
+        #include "../api/driver/x1400_SWUC.h"  (Check Reg done)
+        #include "../api/driver/x1500_PMC.h"   (Check Reg done)
+        #include "../api/driver/x1600_GPIO.h"  (Check Reg done)
+        #include "../api/driver/x1700_ps2.h"   (Check Reg done)
+        #include "../api/driver/x1800_PWM.h"   (Check Reg done)
+        #include "../api/driver/x1900_ADC.h"   (Check Reg done)
+        #include "../api/driver/x1A00_DAC.h"   (Check Reg done)
+        #include "../api/driver/x1B00_WUC.h"   (Check Reg done)
+        #include "../api/driver/x1C00_SMB.h"   (Check Reg done)
+        #include "../api/driver/x1D00_KBS.h"   (Check Reg done)
+        #include "../api/driver/x1E00_ECPM.h"  (Check Reg done)
+        #include "../api/driver/x1F00_ETWD.h"  (Check Reg done)
+        #include "../api/driver/x2000_GCTRL.h" (Check Reg done)
+        #include "../api/driver/x2100_EGPC.h"  (IT51385 spec is not support)
+        #include "../api/driver/x2200_BRAM.h"  (Check Reg done)
+        #include "../api/driver/x2300_CIR.h"   (Check Reg done)
+        #include "../api/driver/x2500_DBGR.h"  (IT51385 spec is not support)
+        #include "../api/driver/x2600_SSPI.h"  (Check Reg done)
+        #include "../api/driver/x2700_UART1.h" (Check Reg done)
+        #include "../api/driver/x2800_UART2.h" (Check Reg done)
+        #include "../api/driver/x2900_TMR.h"
+        #include "../api/driver/x2D00_I2C-JTAG.h"
+        #include "../api/driver/x2E00_CEC.h"
+        #include "../api/driver/x2F00_USB.h"    (reg define on USB_REG.h on USB_Code) (Ver:20231109_IT513xx_KBSBoard_src_V01_UsbOK )
+        #include "../api/driver/x3000_PECI.h"
+        #include "../api/driver/x3100_eSPI.h"
+        #include "../api/driver/x3200_Espi_Slave.h"
+        #include "../api/driver/x3300_PUT_OOB.h"
+        #include "../api/driver/x3400_Upsteam.h"
+
+4) M1k (driver/API/Oem_Flash) [Oem_Flash]    (continue)
+5) OOB cmd ((driver/API/Oem_app)[Oem_hostif]    (continue)
+
+
+
+
+[2023-0815-1100]----------------------------------------------
+1) Cor_M1k.C/h  modify to API_M1K.C/h  (done)
+2) encoding.h modify setting for mip/mie reg  (done)
+
+[2023-0809-1400]----------------------------------------------
+1) IntC for IT51300 
+api_init.h
+chip_chipregs.h
+Core_irq
+oem_irq
+2) time Hook ? 1,5,10,100 ms (done)
+
+[2023-0808]----------------------------------------------
+1) compile All (done)
+
+[2023-0802]----------------------------------------------
+1) API (done)
+#endif
+
+
+/*
+ * ****************************************************************************
+ * Test item 51300
+ * ****************************************************************************
+*/
+[RiscV setting]
+1) LDS sort out  (continue)
+2) Feature Reg check (continue)
+3) memory sort out (continue)
+
+[function_test]
+1) time Hook ? 1,5,10,100 ms (done)
+2) keyboard scan (continue)
+3) ps2 touch pad (continue)
+4) flash (continue)
+
+
+[API Feature]
+A: 目前現有 API 但不知之前 build 的 code 是否符合 IT51300 需驗證
+A01) ADC 
+A02) DAC 
+A03) exTimer/exWatchDog
+A04) GPIO
+A05) i2c slave (SA/SB/SC)
+A06) INTC (IERQ/Wake-up)
+A07) M1k (new)
+A08) OW_one write(old_it51300 is not support)
+A09) PECI 
+A10) PWM
+A11) Crypto (SHA1/AES/RSA)(new_SHA256 / SHA384/eRPMC)
+A12) SSPI 
+
+B: 需新增的 API
+B01) smbus (A/B/C) (new_D/E/F)
+B02) smbus slave (SA/SB/SC)
+B03) I3C master (new_1/2)
+B04) I3C slave (new_1/2)
+B05) PS2 
+B06) UART (1/2) (1 full duplex UART_Debug UART)
+B07) Key Matrix Scan
+B08) CIR 
+B09) RTCT 
+B10) CEC 
+B11) USB
+B12) eSpi
+B13) PMx (KBC/acpi/port6064/host)
+B14) flash (follow/ec-indirect)
+B15) Protect (SPI flash / eFlash)
+B16) ECPM(PLL/ clock Gating)
+B17) 
+
+C:需新增的 API for IC　Feature
+C01) Code_StartUp (for each chip special setting after POR)
+C02) Scratch SRAM
+C03) H2RAM (Host Ram windows)
+C04) CHip power saving modet setting (Doze/Deep/Sleep)
+C05) EC2I (support super IO I-Bus arbitration)
+C06  BRAM
+C07) GCTRL( Chip ID/ Reset control/ i2EC/ special control)
+C08) DBGR(debug)
+C09) PP(parallel port)
+
+
+[System]
+1)eSpi command/VW (continue)
+

@@ -1,0 +1,633 @@
+/*
+ * TITLE: OEM_FLASH.C - api flash access function code
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_EC_FLASH			FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_EC_FLASH)
+	#define ECFLASH_RamDebug(x)		RamDebug(x)
+#else
+	#define ECFLASH_RamDebug(x)   	{}
+#endif
+
+#if (HP_BAT_SAFETY_SUPPORT)
+	#define EC_BATLCOK_ADDR         0x474050
+#endif
+
+/*
+ *
+ */
+void SetLPCClockFreeRun(void)
+{
+#ifndef CONFIG_ESPI_INTERFACE
+	GPCRH0 = OUTPUT;
+	CLEAR_MASK(GPDRH,BIT(0));
+#endif
+}
+
+
+#if 0
+/*
+ * The function of flashing
+ */
+void CORE_FLASH_CODE2 RamCode(void)
+{
+	KBHICR &= 0xFC;
+	RamcodeCmd = 0x00;
+	//SET_MASK(SMECCS,HOSTWA);    	/* Host write allow */
+	SET_MASK(SMECCS,SMECCS_HOSTWA);    	/* Host write allow */
+
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
+
+	while (1)
+	{
+#ifdef PWRSW_8S_HWRST_SUPPORT
+		/* reset PWSW1EN2 */
+		SET_MASK(GCR9, BIT2);
+#endif /* (PWRSW_8S_HWRST_SUPPORT) */
+
+		switch (RamCodePort)
+		{
+		case 0x64 :
+			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(KBHISR,C_D))
+			{
+				RamcodeCmd = KBHIDIR;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = KBHIDIR;
+			}
+
+			break;
+
+		case 0x66:
+			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM1STS,P_C_D))
+			{
+				RamcodeCmd = PM1DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM1DI;
+			}
+
+			break;
+
+		case 0x6C :
+			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM2STS,P_C_D))
+			{
+				RamcodeCmd = PM2DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM2DI;
+			}
+
+			break;
+		}
+
+		if (RamcodeCmd == 0x55)
+		{
+			WinFlashMark = 0x33;
+			break;
+		}
+	}
+
+	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);  /* Host write not allow */
+	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
+	_nop_();
+	GPCRH0 = ALT;
+	main();
+}
+
+/*
+ * The function of flashing with time out
+ */
+void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
+{
+	u8ESCD_Timer = 0x00;
+	RamcodeCmd = 0x00;
+	SET_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write allow */
+	//SET_MASK(SMECCS,HOSTWA);    /* Host write allow */
+	EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
+
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
+
+	while (1)
+	{
+		if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+		{
+			if (++u8ESCD_Timer>25)       /* Time out (2sec) */
+			{
+				WinFlashMark = 0xDD;    /* Wake up */
+				break;
+			}
+			else
+			{
+				EnableECWaitTimer(80);
+			}
+		}
+
+		switch (RamCodePort)
+		{
+		case 0x64 :
+			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(KBHISR,C_D))
+			{
+				RamcodeCmd = KBHIDIR;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = KBHIDIR;
+			}
+
+			break;
+
+		case 0x66 :
+			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM1STS,P_C_D))
+			{
+				RamcodeCmd = PM1DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM1DI;
+			}
+
+			break;
+
+		case 0x6C :
+			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM2STS,P_C_D))
+			{
+				RamcodeCmd = PM2DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM2DI;
+			}
+
+			break;
+		}
+
+		if (RamcodeCmd == 0x55)
+		{
+			WinFlashMark = 0x33;
+			break;
+		}
+	}
+
+	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write not allow */
+	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
+	StopECWaitTimer();			/* To stop timer */
+	GPCRH0 = ALT;
+	main();
+}
+#else
+/*
+ * The function of flashing
+ */
+void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
+{
+	if (with_timeout)
+	{
+		u8ESCD_Timer = 0;
+		EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
+	}
+	else
+	{
+		KBHICR &= 0xFC;
+	}
+
+	RamcodeCmd = 0x00;
+	//SET_MASK(SMECCS,HOSTWA);    	/* Host write allow */
+	SET_MASK(SMECCS,SMECCS_HOSTWA);    	/* Host write allow */
+
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
+
+	while (1)
+	{
+		if (with_timeout)
+		{
+			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+			{
+				if (++u8ESCD_Timer>25)       /* Time out (2sec) */
+				{
+					WinFlashMark = 0xDD;    /* Wake up */
+					break;
+				}
+				else
+				{
+					EnableECWaitTimer(80);
+				}
+			}
+		}
+		else
+		{
+#ifdef PWRSW_8S_HWRST_SUPPORT
+			/* reset PWSW1EN2 */
+			SET_MASK(GCR9, BIT2);
+#endif /* (PWRSW_8S_HWRST_SUPPORT) */
+		}
+
+		switch (RamCodePort)
+		{
+		case 0x64 :
+			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(KBHISR,C_D))
+			{
+				RamcodeCmd = KBHIDIR;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = KBHIDIR;
+			}
+
+			break;
+
+		case 0x66:
+			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM1STS,P_C_D))
+			{
+				RamcodeCmd = PM1DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM1DI;
+			}
+
+			break;
+
+		case 0x6C :
+			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
+			if (IS_MASK_CLEAR(PM2STS,P_C_D))
+			{
+				RamcodeCmd = PM2DI;
+				continue;
+			}
+			else
+			{
+				RamcodeCmd = PM2DI;
+			}
+
+			break;
+		}
+
+		if (RamcodeCmd == 0x55)
+		{
+			WinFlashMark = 0x33;
+			break;
+		}
+	}
+
+	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);  /* Host write not allow */
+	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
+	_nop_();
+#ifndef CONFIG_ESPI_INTERFACE
+	GPCRH0 = ALT;
+#endif
+	main();
+}
+
+#endif
+
+/*
+ * The function of Scratch rom
+ */
+void RamProgram(UINT8 useport, UINT8 ESCD)
+{
+#if (EC_EXTWD_SUPPORT)
+	DisableExternalWDT();
+#endif
+#if (EC_PORT_80H_DEBUG)
+	//TODO SendByte(0xEC);      /* in follow mode */
+#endif
+#ifdef MIRROR_CODE_SUPPORT
+	/*
+	 * For Host Indirect cycle /LPC memory cycle
+	 * target select to E-Flash
+	 */
+	HINSTC2 |= 0x30;
+#endif /* (MIRROR_CODE_SUPPORT) */
+	SetLPCClockFreeRun();
+	/*
+	 * SRAM 0x0046, save command come from, ex: 64,66,6C port
+	 */
+	RamCodePort = useport;
+	DisableAllInterrupt();
+
+	switch (ESCD)
+	{
+	case UpdateESCD :
+		Direct_Map_Core_Flash2();
+		RamCode(1);
+		DisableCacheDma();
+		break;
+
+	default:
+		Direct_Map_Core_Flash2();
+		RamCode(0);
+		DisableCacheDma();
+		break;
+	}
+}
+
+#ifdef MIRROR_CODE_SUPPORT
+#ifdef MIRROR_WRITEONCE_SUPPORT
+/*
+ * The function of Mirror code , Write E-Flash Mirror size = 0
+ */
+void Mirror_WriteOnce(void)
+{
+	Do_SPI_Read_ID();
+	Do_SPI_Read_256Bytes(SPIBuffer,0x0);
+
+	if (SPIBuffer[0x4D] != 0x00)
+	{
+		SPIBuffer[0x4D] = 0x00;
+		Do_SPI_Write_Status(SPIStatus_UnlockAll);
+		Do_SPI_Write_Enable();
+		Do_SPI_Write_256Bytes(&SPIBuffer,0x00,0x00,0x00);
+		Do_SPI_Write_Disable();
+	}
+
+	DisableAllInterrupt();
+}
+#endif /* (MIRROR_WRITEONCE_SUPPORT) */
+
+/*
+ * EC SPI interface tri-state : disconnect with system BIOS flash
+ */
+void Mirror_SPITriState(void)
+{
+	Init_EC_Indirect_Selection(SPI_selection_internal);
+	CLEAR_MASK(FLHCTRL3R,BIT(3));   /* DISABLE FSPI */
+	SET_MASK(FLHCTRL3R, BIT(0));    /* SPI Pin Tri-State */
+	CLEAR_MASK(FLHCTRL3R,BIT(4));   /* Write Clear S/W mirror Code */
+	SET_MASK(HINSTC1, BIT(6));      /* Scan e-flash control byte and 16 byte Signature */
+	SET_MASK(FLHCTRL3R,BIT(7));     /* Write Clear Mirror Code Dismatch. */
+	/*
+	 * Disable SPI PCH power (Turn off PCH power)
+	 */
+	S5_ON_CTRL = OUTPUT;
+	S5_OFF();
+	SLP_SUS_ON_OFF();
+	/*
+	 * Resume reset on (assert RSMRST low)
+	 */
+	RSMRST_CTRL = OUTPUT;
+	RSMRST_ON();
+}
+
+/*
+ * EC SPI interface : connect with system BIOS flash
+ */
+void Mirror_SPILink(void)
+{
+	S5_ON_CTRL = OUTPUT;
+	RSMRST_CTRL = OUTPUT;
+	RSMRST_ON();
+	S5_ON();
+	SLP_SUS_ON_ON();
+	DelayXms(30);
+	/* Link to external SPI ROM!! */
+	SET_MASK(FLHCTRL3R,BIT(3));
+	CLEAR_MASK(FLHCTRL3R, BIT(0));
+	Init_EC_Indirect_Selection(SPI_selection_external);
+	SPIID = 0x33;
+}
+
+/*
+ * EC SPI interface : software mirror
+ */
+void Mirror_SwMirror(void)
+{
+	FLHCTRL3R = 0x08;
+	FLHCTRL3R = 0x18;               /* bit[3] : enable spi I/F */
+	ETWCFG=EWDKEYEN;                /* enable external WDT key */
+	EWDKEYR=0xFF;                   /* external WDT reset */
+	PWRLED1_PWM();
+
+	while (1);                      /* Wait for watch dog time-out */
+}
+#endif /* (MIRROR_CODE_SUPPORT) */
+
+
+#if (HP_BAT_SAFETY_SUPPORT)
+/*
+ * Get battery safety lock
+ */
+void Oem_GetBatterySaftyLock(void)
+{
+	Mirror_SPILink();
+	Do_SPI_Read_ID();
+	SPIBuffer[0] = 0xff;
+	Do_SPI_Read_256Bytes(SPIBuffer,EC_BATLCOK_ADDR);
+	uBAT1_Safty_Status.bit.F_SafyChgLock=0;
+
+	if (SPIBuffer[0]==1)
+	{
+		uBAT1_Safty_Status.bit.F_SafyChgLock=1;
+
+		if (BRAM[61]==0x55 && u8ShutDown_Cause == SC_ExtWatchDog)
+		{
+			BRAM[61]=0x00;
+			SET_MASK(BatSaftyStatus,SaftChgLockatFirst);
+		}
+	}
+
+	Mirror_SPITriState();
+}
+#endif
+
+#ifdef BBK_PROTECT_SUPPORT
+/*
+ * Get battery lock status
+ */
+void Get_BbkLockStatus(void)
+{
+	UINT32 SpiFlash_Addr ;
+	UINT8 addrH = 1;
+
+	if (IS_EFLASH_256())
+	{
+		addrH = 3;
+	}
+
+#ifdef PWRSW_8S_HWRST_SUPPORT
+	/* reset PWSW1EN2 */
+	SET_MASK(GCR9, BIT2);
+#endif
+	SPIID = 0x33;
+	Mirror_SPITriState();
+	Do_SPI_Read_ID();
+	SpiFlash_Addr = 0;
+	SpiFlash_Addr = (((UINT32)addrH << 16) + 0xFF00);
+	Do_SPI_Read_256Bytes(SPIBuffer, SpiFlash_Addr);
+	uSYS_Model.bit.F_BBK_Lock_en=0;
+
+	if ((SPIBuffer[0xFF]==0x5A)&&(SPIBuffer[0xFE]==0x5A)
+			&&(SPIBuffer[0xFD]==0xA5)&&(SPIBuffer[0xFC]==0xA5))
+	{
+		uSYS_Model.bit.F_BBK_Lock_en=1;
+	}
+}
+
+/*
+ *
+ */
+void Check_BbkUnLock(void)
+{
+	UINT8 addrH = 1;
+
+	if (IS_EFLASH_256())
+	{
+		addrH = 3;
+	}
+
+	if (uSYS_Model.bit.F_BBK_WaitUnLock)
+	{
+		if (uSYS_Model.bit.F_BBK_Lock_en)
+		{
+#ifdef PWRSW_8S_HWRST_SUPPORT
+			/* reset PWSW1EN2 */
+			SET_MASK(GCR9, BIT2);
+#endif
+			SPIID = 0x33;
+			Do_SPI_Read_ID();
+			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			Do_SPI_Write_Enable();
+			Do_SPI_Erase(SPICmd_Erase1KByte,((addrH<<16)+(0xFC<<8)+0x00));
+			Do_SPI_Write_Disable();
+			/* Rescan 16 byte signature */
+			SET_MASK(HINSTC1,SCECB);
+			SET_MASK(FLHCTRL3R,BIT7);
+		}
+
+		uSYS_Model.bit.F_BBK_Lock_en=0;
+		uSYS_Model.bit.F_BBK_WaitUnLock=0;
+	}
+}
+#endif /* BBK_PROTECT_SUPPORT */
+
+#ifdef MIRROR_CODE_SUPPORT
+/* size : 256 byte  base */
+/* search $_TS  (0x24, 0x5f, 0x54, 0x53) */
+UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
+{
+	UINT8 findit = 0;
+	UINT32 SpiFlash_Addr;
+	UINT16 i;
+	UINT16 j;
+	Mirror_SPILink();
+	DelayXms(50);
+	Do_SPI_Read_ID();
+	SpiFlash_Addr = addr;
+	i = 0;
+
+	do
+	{
+		Do_SPI_Read_256Bytes(SPIBuffer,SpiFlash_Addr);
+
+		for (j = 0 ; j < 253 ; j++)
+		{
+			if ((SPIBuffer[j]=='$')
+					&&(SPIBuffer[j+1]=='_')
+					&&(SPIBuffer[j+2]=='T')
+					&&(SPIBuffer[j+3]=='S'))
+			{
+				findit = 1;
+				j = 253;
+			}
+		}
+
+		SpiFlash_Addr += 0x100;
+
+		if ((SpiFlash_Addr & 0x00FF00) == 0)
+		{
+			SpiFlash_Addr += 0x10000;
+		}
+
+		i++;
+	}
+	while ((i<size)&&(!findit));
+
+	Mirror_SPITriState();
+	return findit;
+}
+#endif
+
+/*
+ * @subroutine - Hook_Before_FlashECCode
+ * @function - Hook function 0xDC
+ * @upstream - By call
+ * @input    - None
+ * @return   - None
+ * @note     - None
+ */
+
+
+//void Hook_Before_FlashECCode(void)
+//{
+//    PWM_Fan1Value = 0x98;
+//    PWM_Channelx_Output_Duty(PWM_Channel_0, 0x98);
+//    RamCodePort = 0x66;
+//}
+

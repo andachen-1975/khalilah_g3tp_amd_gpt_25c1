@@ -1,0 +1,2997 @@
+/*
+ * TITLE: OEM_PD_TI.C - TI TYPEC PD function code
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_TIPDFW            FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_TIPDFW)
+	#define TIPD_RamDebug(x)        RamDebug(x)
+#else
+	#define TIPD_RamDebug(x)        {}
+#endif
+
+#if (TYPEC_PD_SUPPORT)
+#if (TYPEC_PD_TYPE & TI_PD)
+
+static void Oem_Pd_CheckPortPwr(void);
+
+const sPDIntrS asPDIntrS[] =
+{
+	{&u8PD1_IRQ_Debounce,is_pd1_Int,Hook_SMBPdGetIntEvtOk},
+#if (PD_PortAll>=2)
+	{&u8PD2_IRQ_Debounce,is_pd2_Int,Hook_SMBPdGetIntEvtOk},
+#endif
+
+};
+
+const sTiPDConfigS asTiPDConfigS[] =
+{
+	{SmPD_Ch,TI_PD1_SMB_ADDR},
+#if (PD_PortAll>=2)
+	{SmPD_Ch,TI_PD2_SMB_ADDR},
+#endif
+};
+
+const sRPDOPFuncStruct asRPDOPFuncStruct[] =
+{
+	/** ------------------------------------------------------- **/
+	/** [IMPORTANT]                                             **/
+	/** It is highly recommend to manipulate READ PD operations **/
+	/** to avlid write buffer collision issues                  **/
+	/** ------------------------------------------------------- **/
+	/* PD1_OPFlow[0] */
+	/* 0*/		{tiGet_PDO,         PD_GetPDO			},
+	/* 1*/		{tiGet_RDO,         PD_GetActiveRDO	    },
+	/* 2*/		{tiGet_SVID,        PD_GetSVID		    },
+	/* 3*/		{tiGet_Status,      PD_GetStatus		},
+	/* 4*/		{tiGet_PdStatus,    PD_GetPdStatus	    },
+	/* 5*/		{tiGet_DataStatus,  PD_GetDataStatus	},
+	/* 6*/		{tiGet_PwrStatus,   PD_GetPowerStatus	},
+	/* 7*/		{tiGet_Version,     PD_GetVersion		},
+
+	/* PD1_OPFlow[1] */
+	/* 8 */		{tiGet_OTP_Config,  PD_GetOTPConfig	    },
+	/* 9 */		{tiGet_CusVer,      PD_GetCusVerion	    },
+	/* 10*/		{tiClr_DeadBat,     PD_ClrDeadBattery	},
+#if 0 /* To reserve read PD data command and function pointer */
+	/* 11*/		{BIT3,              Hook_dummy	        },
+	/* 12*/		{BIT4,              Hook_dummy	        },
+	/* 13*/		{BIT5,              Hook_dummy	        },
+	/* 14*/		{BIT6,              Hook_dummy	        },
+	/* 15*/		{BIT7,              Hook_dummy	        },
+
+	/* PD1_OPFlow[2] */
+	/* 16*/		{BIT0,              Hook_dummy	        },
+	/* 17*/		{BIT1,              Hook_dummy	        },
+	/* 18*/		{BIT2,              Hook_dummy	        },
+	/* 19*/		{BIT3,              Hook_dummy	        },
+	/* 20*/		{BIT4,              Hook_dummy	        },
+	/* 21*/		{BIT5,              Hook_dummy	        },
+	/* 22*/		{BIT6,              Hook_dummy	        },
+	/* 23*/		{BIT7,              Hook_dummy	        },
+#endif
+};
+
+/* Get infomation use! */
+
+UINT8 is_pd1_Int(void)
+{
+	return IS_PD1_IRQ_ASSERT();
+}
+
+UINT8 is_pd2_Int(void)
+{
+	return IS_PD2_IRQ_ASSERT();
+}
+
+void Hook_Ok(void)
+{
+}
+
+void Hook_Fail(void)
+{
+}
+
+void TiPDPowerOnInit(void)
+{
+	if (System_Pd_type == TI_PD)
+	{
+		u8PD_Init_Timer = 20;
+	}
+}
+
+
+#if AMD_MUX_ERROR_SUPPORT
+UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
+{
+	if (PortN>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done)
+			||(!uBIOS_Dbg_Flag.bit.BIOS_APU_INIT_Done))
+	{
+		return FALSE;
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	{
+		SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done);
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[PortN].address, TPS65988_REG_DP_SID_STATUS, PD_I2C_Read_Buffer,32))
+	{
+		if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry))
+		{
+			/*
+			 * 0x58 DP SID
+			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
+			 */
+			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
+			{
+				if (ti_PD_AlterModeEntry(PortN))
+				{
+					CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
+					SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done);
+				}
+				else
+				{
+					MUX_Reset_Deffered_Timer = 10;
+				}
+			}
+			else
+			{
+				MUX_Reset_Deffered_Timer = 10;
+			}
+		}
+		else
+		{
+			/*
+			 * 0x58 DP SID
+			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
+			 * Not set, need reset Mux
+			 */
+			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
+			{
+				MUX_Reset_Deffered_Timer = 3;
+				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_MuxR);
+				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
+			}
+			else
+			{
+				/* DP mode, need Exit then Enter */
+				MUX_Reset_Deffered_Timer = 1;
+				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_MuxR);
+				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit);
+			}
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 ti_PD_MuxReset(UINT8 PortN)
+{
+	if (PortN>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	{
+		return FALSE;
+	}
+
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+	PD_I2C_Write_Buffer[1] = 2;
+	PD_I2C_Write_Buffer[2] = 0x00;     /* 0x0200 */
+	PD_I2C_Write_Buffer[3] = 0x02;     /* Set Bit9 for USB3RetryOnAMDRenoirMux */
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,4, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+		PD_I2C_Write_Buffer[1] = 4;
+		PD_I2C_Write_Buffer[2] = 0x4D; /* M */
+		PD_I2C_Write_Buffer[3] = 0x75; /* u */
+		PD_I2C_Write_Buffer[4] = 0x78; /* x */
+		PD_I2C_Write_Buffer[5] = 0x52; /* R */
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		{
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+UINT8 ti_PD_AlterModeExit(UINT8 PortN)
+{
+	if (PortN>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	{
+		return FALSE;
+	}
+
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+	PD_I2C_Write_Buffer[1] = 3;
+	PD_I2C_Write_Buffer[2] = 0x20; /* 001b of bit7~5 */
+	PD_I2C_Write_Buffer[3] = 0x01; /* For DP mode 0xFF01 */
+	PD_I2C_Write_Buffer[4] = 0xFF;
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,5, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+		PD_I2C_Write_Buffer[1] = 4;
+		PD_I2C_Write_Buffer[2] = 0x41; /* A */
+		PD_I2C_Write_Buffer[3] = 0x4D; /* M */
+		PD_I2C_Write_Buffer[4] = 0x45; /* E */
+		PD_I2C_Write_Buffer[5] = 0x78; /* x */
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		{
+			if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit))
+			{
+				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit);
+				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
+				MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+			}
+
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
+{
+	if (PortN>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	{
+		return FALSE;
+	}
+
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+	PD_I2C_Write_Buffer[1] = 3;
+	PD_I2C_Write_Buffer[2] = 0x20; /* 001b of bit7~5 */
+	PD_I2C_Write_Buffer[3] = 0x01; /* For DP mode 0xFF01 */
+	PD_I2C_Write_Buffer[4] = 0xFF;
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,5, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+		PD_I2C_Write_Buffer[1] = 4;
+		PD_I2C_Write_Buffer[2] = 0x41; /* A */
+		PD_I2C_Write_Buffer[3] = 0x4D; /* M */
+		PD_I2C_Write_Buffer[4] = 0x45; /* E */
+		PD_I2C_Write_Buffer[5] = 0x6E; /* n */
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		{
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+#endif /* AMD_MUX_ERROR_SUPPORT */
+
+UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
+{
+	if (Port_Num >= PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_INTMASK1;
+#if (HP_ALT_MODE_SUPPORT)
+	PD_I2C_Write_Buffer[1] = 8;
+#else
+	PD_I2C_Write_Buffer[1] = 7;
+#endif
+#if (AMD_MUX_ERROR_SUPPORT)
+	PD_I2C_Write_Buffer[1] = 10;
+#endif /* AMD_MUX_ERROR_SUPPORT */
+	/*
+	 * BIT(7) : RdoReceivedFromSink
+	 * BIT(6) : Reserved
+	 * BIT(5) : DRSwapComplete
+	 * BIT(4) : PRSwapComplete
+	 * BIT(3) : PlugInsertOrRemoval
+	 * BIT(2) : Reserved
+	 * BIT(1) : HardReset
+	 * BIT(0) : SoftReset
+	 */
+	PD_I2C_Write_Buffer[2] = 0x18;
+	/*
+	 * BIT(7) : SinkCapMsgReady
+	 * BIT(6) : SourceCapMsgReady
+	 * BIT(5) : NewContractAsProv
+	 * BIT(4) : NewContractAsCons
+	 * BIT(3) : VDMReceived
+	 * BIT(2) : AttentionReceived
+	 * BIT(1) : Overcurrent
+	 * BIT(0) : BIST
+	 */
+	PD_I2C_Write_Buffer[3] = 0x78;
+	/*
+	 * BIT(7) : PPswitchChanged
+	 * BIT(6) : HighVoltageWarning
+	 * BIT(5) : UsbHostPresentNoLonger
+	 * BIT(4) : UsbHostPresent
+	 * BIT(3) : GotoMinReceived
+	 * BIT(2) : Reserved
+	 * BIT(1) : SwapRequested
+	 * BIT(0) : Reserved
+	 */
+	PD_I2C_Write_Buffer[4] = 0x00;
+	/*
+	 * BIT(7) : Cmd2Complete
+	 * BIT(6) : Cmd1Complete
+	 * BIT(5) : ADCHighThreshold
+	 * BIT(4) : ADCLowThreshold
+	 * BIT(3) : PDStatusUpdate
+	 * BIT(2) : StatusUpdate
+	 * BIT(1) : DataStatusUpdate
+	 * BIT(0) : PowerStatusUpdate
+	 */
+#if (HP_ALT_MODE_SUPPORT)
+	PD_I2C_Write_Buffer[5] = 0xCF;
+#else
+	PD_I2C_Write_Buffer[5] = 0x4F;
+#endif
+	/*
+	 * BIT(7) : Error_MessageData
+	 * BIT(6) : Error_ProtocolError
+	 * BIT(5) : Reserved
+	 * BIT(4) : Error MissingGetCapMsg
+	 * BIT(3) : Error PowerEventOccurred
+	 * BIT(2) : Error ProvideVoltOrCurLater
+	 * BIT(1) : Error CannotProvideVoltOrCur
+	 * BIT(0) : Error DeviceIncompatible
+	 */
+	PD_I2C_Write_Buffer[6] = 0x00;
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Error_UnableToSource
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : Reserved
+	 * BIT(2) : SnkTransition
+	 * BIT(1) : Error_DischargeFailed
+	 * BIT(0) : Reserved
+	 */
+	PD_I2C_Write_Buffer[7] = 0x00;
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Reserved
+	 * BIT(5) : Reserved
+	 * BIT(4) : ExitModeComplete
+	 * BIT(3) : DiscoverModesComplete
+	 * BIT(2) : Reserved
+	 * BIT(1) : VDMEnteredMode
+	 * BIT(0) : Reserved
+	 */
+#if AMD_MUX_ERROR_SUPPORT
+	PD_I2C_Write_Buffer[8] = 0x10;
+#else
+	PD_I2C_Write_Buffer[8] = 0x00;
+#endif /* AMD_MUX_ERROR_SUPPORT */
+	/*
+	 * BIT(7) : Intel_VID_StatusUpdate
+	 * BIT(6) : DP_SID_StatusUpdate
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : UserVIDAltModeOtherVDM
+	 * BIT(2) : UserVIDAlrModeAttnVDM
+	 * BIT(1) : UserVIDAltModeExited
+	 * BIT(0) : UserVIDAltModeEntered
+	 */
+#if (HP_ALT_MODE_SUPPORT)
+	PD_I2C_Write_Buffer[9] = 0x0F;
+#else
+	PD_I2C_Write_Buffer[9] = 0x00;
+#endif
+#if AMD_MUX_ERROR_SUPPORT
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Ack_Timeout
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : Reserved
+	 * BIT(2) : MBRdBufferReady
+	 * BIT(1) : TXMemBufferEmpty
+	 * BIT(0) : PD3StatusUpdate
+	 */
+	PD_I2C_Write_Buffer[10] = 0x00;
+	/*
+	 * BIT(7) : AlertMessageReceived
+	 * BIT(6) : ChunkRequestReceived
+	 * BIT(5) : ChunkResponseReceived
+	 * BIT(4) : FRSsignalReceived
+	 * BIT(3) : Reserved
+	 * BIT(2) : Reserved
+	 * BIT(1) : Reserved
+	 * BIT(0) : Reserved
+	 */
+	PD_I2C_Write_Buffer[11] = 0x01; //Set bit 8 of UINT8 9~10
+#endif /* AMD_MUX_ERROR_SUPPORT */
+#if AMD_MUX_ERROR_SUPPORT
+	return I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,12, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer); //@LS3_CH048
+#else
+#if (HP_ALT_MODE_SUPPORT)
+	return I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,10, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+#else
+	return I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,9, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+#endif
+#endif //AMD_MUX_ERROR_SUPPORT
+}
+
+UINT8 PD_GetSVID(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_IDENT_SOP, PD_I2C_Read_Buffer,0))
+	{
+		asPDDataS[Port_Num].SVID = (*(UINT16*)(&PD_I2C_Read_Buffer[1]));
+		asPDDataS[Port_Num].SVID_Lo = PD_I2C_Read_Buffer[1];
+		asPDDataS[Port_Num].SVID_Hi = PD_I2C_Read_Buffer[2];
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetActivePDO(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_ACTIVE_CONTRACT_PDO, PD_I2C_Read_Buffer,0))
+	{
+#if (UCSI_SUPPORT)
+		asPDDataS[Port_Num].PDO[0] = PD_I2C_Read_Buffer[0];
+		asPDDataS[Port_Num].PDO[1] = PD_I2C_Read_Buffer[1];
+		asPDDataS[Port_Num].PDO[2] = PD_I2C_Read_Buffer[2];
+		asPDDataS[Port_Num].PDO[3] = PD_I2C_Read_Buffer[3];
+#endif
+		Hook_SMBPdGetActivePDOOk(Port_Num);
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_ACTIVE_CONTRACT_PDO);
+
+		for (DebugTest = 0 ; DebugTest < 6 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetActiveRDO(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_ACTIVE_CONTRACT_RDO, &asPDDataS[Port_Num].RDO[0],4))
+	{
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_ACTIVE_CONTRACT_RDO);
+
+		for (DebugTest = 0 ; DebugTest < 4 ; DebugTest++)
+		{
+			TIPD_RamDebug(asPDDataS[Port_Num].RDO[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetVersion(UINT8 Port_Num)
+{
+	unsigned char k;
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_VERSION, PD_I2C_Read_Buffer,0))
+	{
+		u8PD_Chip_Version = 0;
+
+		if (PD_I2C_Read_Buffer[3] == 0xF6         /* CG */
+				|| PD_I2C_Read_Buffer[3] == 0xF7) /* DH */
+		{
+			/* CG */
+			u8PD_Chip_Version = 1;
+		}
+
+		for (k = 0 ; k < 4 ; k++)
+		{
+			PD_Data_Buf[k] = PD_I2C_Read_Buffer[k];
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetOTPConfig(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_OTP_CONFIG, PD_I2C_Read_Buffer,0))
+	{
+		if (PD_I2C_Read_Buffer[0] & 0x04)
+		{
+			if (PD_ClrDeadBattery(Port_Num))
+			{
+				return TRUE;
+			}
+		}
+
+		if (PD_I2C_Read_Buffer[1] & 0x04) /* PatchDownloadErr */
+		{
+			/* if bit10 is high */
+			PD_RESET_ON_X(10);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+void TiPDSetPortRole(void)
+{
+	UINT8 u8_pd_port;
+
+	if ((System_Pd_type == TI_PD) && (SystemIsDS5 || SystemIsS5)
+			&& (uEVT_MGR_Status.bit.F_evt_lid))
+	{
+		if (!Read_HDMI_In())
+		{
+			for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+			{
+				if (asPDDataS[u8_pd_port].BC12_Status.field.SetPortRole == PD_PORT_SINK)
+				{
+					asPDDataS[u8_pd_port].BC12_Status.field.SetPortRole = PD_PORT_DRP;
+					Check_PD_BC12(u8_pd_port);
+				}
+			}
+		}
+	}
+}
+
+
+
+
+
+}
+
+#if (TYPEC_PD_ROMLESS)
+UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)
+{
+	UINT8 i;
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_OTP_CONFIG, PD_I2C_Read_Buffer,0))
+	{
+		if (PD_I2C_Read_Buffer[0] & 0x08) /* check PD Reg 0x2D of bit3. SpiFlashPresent. */
+		{
+			u8PDMode_status = 0xFF;	    /* with PD flash part */
+			uPD_RomLess_Proc.bit.F_PD_HasSPI=1;
+		}
+		else
+		{
+			u8PDMode_status = 0xEE;	    /* without PD flash */
+			uPD_RomLess_Proc.bit.F_PD_HasSPI=0;
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+#endif
+
+UINT8 PD_ClrDeadBattery(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	Chk_4CC_CMD_Empty(Port_Num,TPS65988_REG_CMD1);
+	/*
+	 * if the TPS65982 booted in the Dead Battery condition, clears the dead battery flag, set TPS65982 poewr source to VIN_3V3,
+	 * and disable power switch used for system charging.
+	 */
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+	PD_I2C_Write_Buffer[1] = 4;
+	PD_I2C_Write_Buffer[2] = 0x44; /* D */
+	PD_I2C_Write_Buffer[3] = 0x42; /* B */
+	PD_I2C_Write_Buffer[4] = 0x66; /* f */
+	PD_I2C_Write_Buffer[5] = 0x67; /* g */
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetCusVerion(UINT8 Port_Num)
+{
+	UINT8 i;
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_CUSTUSE, PD_I2C_Read_Buffer,0))
+	{
+		for (i = 0 ; i < 8 ; i++)
+		{
+			PDVerRam[i] = PD_I2C_Read_Buffer[i];
+#if (DEVIE_INFO_GATHERING_SUPPORT)
+			uDevice_Info[0].PD_INFO[Port_Num].PDversion[i] = PD_I2C_Read_Buffer[i];
+#endif
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+
+/*
+ * Status register (0x1A) change. get plug in / out
+ */
+UINT8 PD_GetStatus(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_STAUS, PD_I2C_Read_Buffer,0))
+	{
+		Hook_SMBPdGetStatusOk(Port_Num);
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_STAUS);
+
+		for (DebugTest = 0 ; DebugTest < 6 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetPDO(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	std_memset(&UCSI_PDOs_Buffer[0],0x00,32);
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_SOURCE_CAP, &UCSI_PDOs_Buffer[0],29))
+	{
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_RX_SOURCE_CAP);
+
+		for (DebugTest = 0 ; DebugTest < 29 ; DebugTest++)
+		{
+			TIPD_RamDebug(UCSI_PDOs_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+
+/*
+ * PD Status register (0x40) change
+ */
+UINT8 PD_GetPdStatus(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PD_STATUS, PD_I2C_Read_Buffer,0))
+	{
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_PD_STATUS);
+
+		for (DebugTest = 0 ; DebugTest < 4 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+//Data Status register (0x5F) change
+UINT8 PD_GetDataStatus(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DATA_STATUS, PD_I2C_Read_Buffer,0))
+	{
+		Hook_SMBPdGetDataStatusOk(Port_Num);
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_DATA_STATUS);
+
+		for (DebugTest = 0 ; DebugTest < 4 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+/*
+ * Power Status register (0x3F) change.
+ */
+UINT8 PD_GetPowerStatus(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_POWER_STATUS, PD_I2C_Read_Buffer,0))
+	{
+		Hook_SMBPdGetPwrStatusOk(Port_Num);
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_POWER_STATUS);
+
+		for (DebugTest = 0 ; DebugTest < 2 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 TiPDGetPowerPath(UINT8 Port_Num)
+{
+	UINT8 Temp_Status = 0x00;
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+
+	if (Port_Num == PD_Port1)
+	{
+		if (IS_EC_PA_ON())
+		{
+			Temp_Status = 3;
+		}
+	}
+	else
+	{
+		if (IS_EC_PB_ON())
+		{
+			Temp_Status = 3;
+		}
+	}
+
+	if (Temp_Status == 3)
+	{
+		SET_MASK(asPDDataS[Port_Num].Status3,PdPortEnableDone);
+	}
+	else
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status3,PdPortEnableDone);
+	}
+
+	return TRUE;
+#else
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PWR_PATH, PD_I2C_Read_Buffer,0))
+	{
+		if (Port_Num == PD_Port1)
+		{
+			Temp_Status = (PD_I2C_Read_Buffer[1]&0x70)>>4;    //check PP3switch status Bits(14:12)
+		}
+		else if (Port_Num == PD_Port2)
+		{
+			Temp_Status = ((PD_I2C_Read_Buffer[2]&0x03)<<1) + ((PD_I2C_Read_Buffer[1]&0x80)>>7);//check PP4switch status Bits(17:15)
+		}
+
+		if (Temp_Status == 0x03)
+		{
+			SET_MASK(asPDDataS[Port_Num].Status3,PdPortEnableDone);
+		}
+		else
+		{
+			CLEAR_MASK(asPDDataS[Port_Num].Status3,PdPortEnableDone);
+		}
+
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_PWR_PATH);
+
+		for (DebugTest = 0 ; DebugTest < 6 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+#endif
+}
+
+
+UINT8 TiPDSetPowerDisable(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+	return PD_GpioPowerCtrl(Port_Num,0);
+#else
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+	PD_I2C_Write_Buffer[1] = 4;
+	PD_I2C_Write_Buffer[2] = 0x53; /* S */
+	PD_I2C_Write_Buffer[3] = 0x52; /* R */
+	PD_I2C_Write_Buffer[4] = 0x59; /* Y */
+	PD_I2C_Write_Buffer[5] = 0x52; /* R */
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		return TRUE;
+	}
+
+	TIPD_RamDebug(0xA2);
+	TIPD_RamDebug(0x01);
+	return FALSE;
+#endif
+}
+
+
+
+UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+	return PD_GpioPowerCtrl(Port_Num,1);
+#else
+
+	if (Port_Num == PD_Port1)
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+		PD_I2C_Write_Buffer[1] = 1;
+		PD_I2C_Write_Buffer[2] = 0x02; 	// enable PP3
+	}
+	else if (Port_Num == PD_Port2)
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+		PD_I2C_Write_Buffer[1] = 1;
+		PD_I2C_Write_Buffer[2] = 0x03;     // enable PP4
+	}
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,3, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	{
+		Chk_4CC_CMD_Empty(Port_Num,TPS65988_REG_CMD1);
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+		PD_I2C_Write_Buffer[1] = 4;
+		// SRDY
+		PD_I2C_Write_Buffer[2] = 0x53; /* S */
+		PD_I2C_Write_Buffer[3] = 0x52; /* R */
+		PD_I2C_Write_Buffer[4] = 0x44; /* D */
+		PD_I2C_Write_Buffer[5] = 0x59; /* Y */
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		{
+			return TRUE;
+		}
+
+		TIPD_RamDebug(0xA2);
+		TIPD_RamDebug(0x02);
+	}
+
+	return FALSE;
+#endif
+}
+
+
+UINT8 PD_GetBootMode(UINT8 Port_Num)
+{
+#if (TYPEC_PD_ROMLESS)
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_MODE, PD_I2C_Read_Buffer,0))
+	{
+		if ((PD_I2C_Read_Buffer[0] == 'A') && (PD_I2C_Read_Buffer[1] == 'P') && (PD_I2C_Read_Buffer[2] == 'P'))
+		{
+			return ti_pd_get_mode_status_app;
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='B') &&(PD_I2C_Read_Buffer[1]=='O')&&(PD_I2C_Read_Buffer[2]=='O')&&(PD_I2C_Read_Buffer[3]=='T'))
+		{
+			return ti_pd_get_mode_status_boot;
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='P') &&(PD_I2C_Read_Buffer[1]=='T')&&(PD_I2C_Read_Buffer[2]=='C')&&(PD_I2C_Read_Buffer[3]=='H'))
+		{
+			return ti_pd_get_mode_status_patch;
+		}
+		else
+		{
+			// no define
+		}
+	}
+
+	return ti_pd_get_mode_status_unknow;
+#else
+
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_MODE, PD_I2C_Read_Buffer,0))
+	{
+		if ((PD_I2C_Read_Buffer[0] == 'A') && (PD_I2C_Read_Buffer[1] == 'P') && (PD_I2C_Read_Buffer[2] == 'P'))
+		{
+			return TRUE;
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='B') &&(PD_I2C_Read_Buffer[1]=='O')&&(PD_I2C_Read_Buffer[2]=='O')&&(PD_I2C_Read_Buffer[3]=='T'))
+		{
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='P') &&(PD_I2C_Read_Buffer[1]=='T')&&(PD_I2C_Read_Buffer[2]=='C')&&(PD_I2C_Read_Buffer[2]=='H'))
+		{
+			// PD in PATCH mode (65988)
+			// Do Other init Process?
+		}
+		else
+		{
+			// no define
+		}
+	}
+
+	return FALSE;
+#endif
+}
+
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+UINT8 PD_GpioPowerCtrl(UINT8 Port_Num,UINT8 enable)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (Port_Num == PD_Port1)
+	{
+		if (enable)
+		{
+			EC_PA_PPEXT_OFF_OFF();
+		}
+		else
+		{
+			EC_PA_PPEXT_OFF_ON();
+		}
+	}
+	else
+	{
+		if (enable)
+		{
+			EC_PB_PPEXT_OFF_OFF();
+		}
+		else
+		{
+			EC_PB_PPEXT_OFF_ON();
+		}
+	}
+
+	return TRUE;
+}
+#endif
+
+
+
+#if (HP_ALT_MODE_SUPPORT)
+UINT8 PD_GetVID_STATUS(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_USER_VID_STATUS, PD_I2C_Read_Buffer,0))
+	{
+		if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT1)) // Check whether it is manipulate at mode 1 ??
+		{
+			// UserMode1Status (It is reserved for HP ALT Mode Detection)
+			asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.field.HPALTMode = 1;                // HP ALT Mode device is attached
+			asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered = 1;    // To keep VDM attention sta
+			asHPALTDataS[Port_Num].PD_HP_ALT_MODE.field.HAM_FSM = HPALT_DETECTED;
+			asHPALTDataS[Port_Num].WaitState = HPALT_WaitStateTime;
+		}
+
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_USER_VID_STATUS);
+
+		for (DebugTest = 0 ; DebugTest < 2 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+
+UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_USER_VID_ATT_VDM, PD_I2C_Read_Buffer,0))
+	{
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_RX_USER_VID_ATT_VDM);
+
+		for (DebugTest = 0 ; DebugTest < 29 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		PD_HPALT_VWireDataParser(Port_Num);
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num)
+{
+	if (Port_Num>=PD_PortAll)
+	{
+		return FALSE;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_USER_VID_OTHER_VDM, PD_I2C_Read_Buffer,0))
+	{
+		TIPD_RamDebug(0xA1);
+		TIPD_RamDebug(TPS65988_REG_RX_USER_VID_OTHER_VDM);
+
+		for (DebugTest = 0 ; DebugTest < 29 ; DebugTest++)
+		{
+			TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+		}
+
+		PD_HPALT_VWireDataParser(Port_Num);
+		return TRUE;
+	}
+
+	return FALSE;
+}
+#endif
+
+
+/*1 ms */
+void Oem_Pd_OpCmdCenter(void)
+{
+	UINT8 u8_pd_port,j,k;
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0,PdStopService))
+		{
+			for (k = 0 ; k < PD_FLOWSIZE ; k++)
+			{
+				if (asPDDataS[u8_pd_port].FlowVar[k])
+				{
+					for (j = 0 ; j < 8 ; j++)
+					{
+						if (IS_MASK_SET(asPDDataS[u8_pd_port].FlowVar[k],BIT(j)))
+						{
+							if ((sizeof(asRPDOPFuncStruct) / sizeof(sRPDOPFuncStruct))>(k*8+j))
+							{
+								asRPDOPFuncStruct[(k*8+j)].hookFunc(u8_pd_port);
+								//return;
+							}
+
+							CLEAR_MASK(asPDDataS[u8_pd_port].FlowVar[k],BIT(j));
+						}
+					}
+				}
+			}
+		}
+		else
+		{
+		}
+	}
+}
+
+
+/*
+ * Need retry
+ * 1. PDO
+ * 2. SVID
+ */
+
+void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
+{
+	UINT8 u8_pd_port;
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT1))
+	{
+		SET_MASK(asPDDataS[Port_Num].Status1,PdCCPolarity);
+		SET_MASK(asPDDataS[Port_Num].FAStat,F_CC_POLARITY);       // for factory tool use!!
+	}
+	else
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCCPolarity);
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_CC_POLARITY);     // for factory tool use!!
+	}
+
+	asPDDataS[Port_Num].DataStat = 0;
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT4))
+	{
+		/* USB2 */
+		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_USB2);
+	}
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT5))
+	{
+		/* USB3 */
+		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_USB3);
+	}
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT0))
+	{
+		/* DP */
+		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_DP);
+	}
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT7))
+	{
+		/* HPD status */
+		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_HPD);
+#if (EC_ELPM_SUPPORT)
+
+		if ((uPowerSeq_Flag.bit.F_eLPM_PWRBTN) && (uEVT_MGR_Status.bit.F_evt_lid))
+		{
+			/* LID close */
+			uEC_Power_State_Wake.bit.F_EC_AutoMation=1;
+			u8Reboot_Time=2;
+		}
+
+#endif /* EC_ELPM_SUPPORT */
+	}
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[2],BIT0))
+	{
+		/* TBT */
+		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_TBT);
+	}
+
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
+		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
+}
+
+
+
+void Hook_SMBPdGetStatusOk(UINT8 Port_Num)
+{
+	UINT8 u8_pd_port;
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT0)) // check if need enhance for UCSI?
+	{
+		S55V_ON(); // Set up S55V for TI PD PP1_CABLE and PD PP2_CABLE
+		SET_MASK(asPDDataS[Port_Num].Status1,PdPortConnect);
+		SET_MASK(asPDDataS[Port_Num].FAStat,F_PORT_PARTNER_CONN_STATUS);	// for factory tool use!!
+
+		if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT6))
+		{
+			SET_MASK(asPDDataS[Port_Num].Status1,PdCurDataRole);
+			//SET_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);        // for factory tool use!!
+		}
+		else
+		{
+			CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurDataRole);
+			//CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);      // for factory tool use!!
+		}
+
+#if (UCSI_SUPPORT)
+		asPDDataS[Port_Num].Status4 = (PD_I2C_Read_Buffer[0]&0x0E)>>1;
+#endif
+	}
+	else
+	{
+		PD_Init_Var(Port_Num,0);
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+		PD_GpioPowerCtrl(Port_Num,0);
+#endif
+		CLEAR_MASK(asPDDataS[Port_Num].Status0,PdUSBInit_OK);
+		std_memset(&asPDDataS[Port_Num].PDO[0],0x00,4);
+		std_memset(&asPDDataS[Port_Num].RDO[0],0x00,4);
+		asPDCntS[Port_Num].SvidRetry = 0;
+#if (UCSI_SUPPORT)
+		Change_PD_PR_Rule(Port_Num,PD_RULE_Accept);
+#endif
+	}
+
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
+		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
+}
+
+void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)
+{
+	UINT8 u8_pd_port;
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT0))
+	{
+		SET_MASK(asPDDataS[Port_Num].Status1,PdPowrConnect);
+	}
+	else
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdPowrConnect);
+	}
+
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT1))
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurPowrRole);
+		SET_MASK(asPDDataS[Port_Num].FAStat,F_PWR_ATTACHED);      // for factory tool use!!
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);    // for factory tool use!!
+	}
+	else
+	{
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+		PD_GpioPowerCtrl(Port_Num,0);
+#endif
+		SET_MASK(asPDDataS[Port_Num].Status1,PdCurPowrRole);
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_PWR_ATTACHED);    // for factory tool use!!
+		SET_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);  	// for factory tool use!!
+	}
+
+	CLEAR_MASK(asPDDataS[Port_Num].Status2,PdTypeCCurrent0+PdTypeCCurrent1);
+	asPDDataS[Port_Num].Status2 = PD_I2C_Read_Buffer[0];
+
+	if (IS_PD_CONTRACT(PD_I2C_Read_Buffer[0]))
+	{
+		SET_MASK(asPDDataS[Port_Num].Status1,PdCurContract);
+		PD_GetActiveRDO(Port_Num);
+		PD_GetActivePDO(Port_Num);
+	}
+	else
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurContract);
+	}
+
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
+		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
+}
+
+
+void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)
+{
+}
+
+void PD_Init_Var(UINT8 PortN,UINT8 all)
+{
+	if (all)
+	{
+		asPDDataS[PortN].Status0 = 0x00;
+		asPDDataS[PortN].PwrStat= 0x00;
+		asPDDataS[PortN].SVIDMsgID = 0x00;
+	}
+
+	asPDDataS[PortN].Status1 = 0x00;
+	asPDDataS[PortN].Status2 = 0x00;
+	asPDDataS[PortN].Status3 = 0x00;
+	asPDDataS[PortN].Status4 = 0x00;
+	asPDDataS[PortN].DataStat = 0x00;
+	asPDDataS[PortN].SVID = 0x00;
+	asPDDataS[PortN].ContractVolt = 0x00;
+	asPDDataS[PortN].ContractCurrent = 0x00;
+	asPDDataS[PortN].ContractWatt = 0x00;
+	asPDDataS[PortN].BC12Current = 0x00;
+	asPDDataS[PortN].FAStat = 0x00;
+	u8PD_WDT_Timer = 10;
+	PD_FAStatus[PortN] = 0;
+}
+
+
+
+void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
+{
+	if (IS_MASK_SET(PD_IntRBuf[0],BIT3) || IS_MASK_SET(PD_IntRBuf[3],BIT2)) // Plug in / out , Status register (0x1A) change.
+	{
+		//Status register (0x1A) change. get plug in / out
+		PD_GetStatus(PortN);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[0],BIT4)) // PRSwapComplete
+	{
+		SET_MASK(asPDDataS[PortN].RSP_STATUS,PD_PRSwapComplete);
+		TIPD_RamDebug(0x30);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[3],BIT6))
+	{
+		SET_MASK(asPDDataS[PortN].RSP_STATUS,PD_Cmd1Complete);
+		TIPD_RamDebug(0x31);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[1],BIT3))
+	{
+		//Get SVID
+		PD_GetSVID(PortN);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[1],BIT4))          // NewContractAsCons
+	{
+		SET_MASK(asPDDataS[PortN].RSP_STATUS,PD_NewContractAsCons);
+		//SET_MASK(u8SMBus2_Flag4,GetPD1ActivePDO);
+		PD_GetActivePDO(PortN);
+		TIPD_RamDebug(0x34);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[1],BIT5))          // NewContractAsProv
+	{
+		SET_MASK(asPDDataS[PortN].RSP_STATUS,PD_NewContractAsProv);
+		TIPD_RamDebug(0x35);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[1],BIT6))          // SourceCapMsgReady
+	{
+		SET_MASK(asPDDataS[PortN].RSP_STATUS,PD_SourceCapMsgReady);
+		//SET_MASK(SMBus4Flag3,Get_PD1_30h_cmd);
+		PD_GetPDO(PortN);
+		TIPD_RamDebug(0x36);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[3],BIT3))
+	{
+		//PD Status register (0x40) change
+		//SET_MASK(u8SMBus2_Flag3,GetPD1PdStatus);
+		PD_GetPdStatus(PortN);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[3],BIT1))
+	{
+		//Data Status register (0x5F) change
+		//SET_MASK(u8SMBus2_Flag3,GetPD1DataStatus);
+		PD_GetDataStatus(PortN);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[3],BIT0))
+	{
+		//Power Status register (0x3F) change.
+		//SET_MASK(u8SMBus2_Flag4,GetPD1PwrStatus);
+		PD_GetPowerStatus(PortN);
+	}
+
+#if (HP_ALT_MODE_SUPPORT)
+
+	if (IS_MASK_SET(PD_IntRBuf[7],BIT0))
+	{
+		//UserVIDAltModeEntered.
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered = 1;
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeExited = 0;
+		PD_GetVID_STATUS(PortN);
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[7],BIT3))
+	{
+		//UserVIDAltModeOtherVDM
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeOtherVDM = 1;
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeAttnVDM = 0;
+
+		if (asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered)
+		{
+			PD_GetVID_OTHER_VDM(PortN);
+			HPALT_VDMCmdTrig[PortN]= 0;
+		}
+	}
+	else if (IS_MASK_SET(PD_IntRBuf[3],BIT7))
+	{
+		if (HPALT_VDMCmdTrig[PortN])
+		{
+			HPALT_VDMCmdWait[PortN] = 5;
+		}
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[7],BIT2))
+	{
+		//UserVIDAltModeAttnVDM
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeAttnVDM = 1;
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeOtherVDM = 0;
+		PD_GetVID_ATT_VDM(PortN);
+
+		if (!asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered)
+		{
+			PD_GetVID_STATUS(PortN);
+		}
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[7],BIT1))
+	{
+		PD_ClearHPALTVariables(PortN);
+		//UserVIDAltModeExited.
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeExited = 1;
+		// HP ALT Mode device is deattached
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered = 0;
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.HPALTMode = 0;
+	}
+
+#endif //HP_ALT_MODE_SUPPORT
+}
+
+void PD_Port_Init(UINT8 Port_Num)
+{
+	// if in main() start,  PD still in boot mode. can't get 'APP'
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_MODE, PD_I2C_Read_Buffer,0))
+	{
+		if ((PD_I2C_Read_Buffer[0]==0x41) &&(PD_I2C_Read_Buffer[1]==0x50)&&(PD_I2C_Read_Buffer[2]==0x50)) //'APP'
+		{
+			if (uPower_Flag3.bit.F_PD_IC_UPDATE)
+			{
+				BRAM[53]=0x00;			// BRAM[53] = 0, EC power down before
+#if (EC_ROM_LOG_SUPPORT)
+				Oem_ReadECRomLog();
+				SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x00;
+				Oem_SaveECRomLog();
+#endif
+				uPower_Flag3.bit.F_PD_IC_UPDATE=0;
+				u8EC_Auto_Power_On = 1;
+			}
+
+			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,0))
+			{
+				PD_I2C_Read_Buffer[3] &=  0x23;
+				// 31 ~ 30  11b :  BC1.2 and proprietary detection enabled
+				// 28 ~ 26  010b:  Charger advertise disabled
+				PD_I2C_Read_Buffer[3] |= 0xC0;
+				// Type-C Current advertisement 3A
+				PD_I2C_Read_Buffer[0] &= 0xFC;
+				PD_I2C_Read_Buffer[0] |= 0x02;
+
+				if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,4,0))
+				{
+					// Default set disable status
+					asPDDataS[Port_Num].BC12_Status.field.SetAction = BC12_Disable;
+					asPDDataS[Port_Num].BC12_Status.field.SetBackup = BC12_Disable;
+				}
+
+				//Sync. PortRole status
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer,0))
+				{
+					asPDDataS[Port_Num].BC12_Status.field.SetPortRole = (PD_I2C_Read_Buffer[0]&0x03);
+					asPDDataS[Port_Num].BC12_Status.field.SetPortRoleBackup = (PD_I2C_Read_Buffer[0]&0x03);
+				}
+
+				// 1. set event mask
+				if (USBPD_SetEvtMask(Port_Num))
+				{
+					//USBPD_SetEvtMask1(PD_Port2);    //WA for Port B use TBT by TI Antony's suggestion.
+#if (TYPEC_PD_SLEEP_MODE)
+					PD_I2C_Read_Buffer[0] = TPS65988_REG_SLEEP_CONFIG;
+					PD_I2C_Read_Buffer[1] = 1;
+					PD_I2C_Read_Buffer[2] = 0x05; // Wait 1000ms to sleep
+					I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,3, PD_I2C_Read_Buffer,0, PD_I2C_Read_Buffer);
+#endif
+					//GET PORT CONNECT STATUS.
+					bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_STAUS, PD_I2C_Read_Buffer,0);
+					SET_MASK(asPDDataS[Port_Num].FlowVar[0],tiGet_Version);
+					SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_OTP_Config);
+					SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_CusVer);
+
+					if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT0))
+					{
+						SET_MASK(asPDDataS[Port_Num].FlowVar[0],tiGet_PDO+tiGet_RDO+tiGet_SVID+tiGet_Status+tiGet_PdStatus+tiGet_DataStatus+tiGet_PwrStatus);
+					}
+					else
+					{
+						// Port un-plug
+						// init done.
+#if (TYPEC_PD_PORT_POWER_CONTROL)
+						PD_GpioPowerCtrl(Port_Num,0);
+#endif
+					}
+
+					SET_MASK(asPDDataS[Port_Num].Status0,PdRunInNormal+PdRunInit);
+					asPDCntS[Port_Num].InitRetry = 0;
+#if (HP_ALT_MODE_SUPPORT)
+					PD_ClearHPALTVariables(Port_Num);
+					asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.byte = 0;
+#endif //HP_ALT_MODE_SUPPORT
+					return;
+				}
+			}
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='B') &&(PD_I2C_Read_Buffer[1]=='O')&&(PD_I2C_Read_Buffer[2]=='O')&&(PD_I2C_Read_Buffer[3]=='T'))
+		{
+			// PD_Mode_Status = 0xE1; // for debug, check  PD in BOOT mode.
+			// PD in dead battery mode (65988)
+			// Do Other init Process?
+		}
+		else if ((PD_I2C_Read_Buffer[0]=='P') &&(PD_I2C_Read_Buffer[1]=='T')&&(PD_I2C_Read_Buffer[2]=='C')&&(PD_I2C_Read_Buffer[3]=='H'))
+		{
+			// PD_Mode_Status = 0xE2; // for debug, check PD in PTCH mode.
+#if (TYPEC_PD_ROMLESS)
+			// uPD_RomLess_Proc.bit.F_PD_HasSPI=0;
+			// PD_GetPDFlashStatus(0);
+			DelayXms(100);
+			PD_PatchLoadCode();
+			u8PD_Init_DelayTimer = 20;
+#endif
+			// PD in PATCH mode (65988)
+			// Do Other init Process?
+		}
+		else
+		{
+			// PD_Mode_Status = 0xFF; // for debug, check PD in unknow mode.
+			// no define
+		}
+	}
+	else
+	{
+		if (asPDCntS[Port_Num].InitRetry <= 10)
+		{
+			asPDCntS[Port_Num].InitRetry++;
+			PD_RESET_ON_X(10);
+			//65988 two port reset
+			PD_Init_Var(0,1);
+			PD_Init_Var(1,1);
+			return;
+		}
+		else
+		{
+			SET_MASK(asPDDataS[Port_Num].Status0,PdAbnormal);
+			return;
+		}
+	}
+}
+
+void Oem_Pd_Init(void)
+{
+	UINT8 u8_pd_port;
+
+	if (u8PD_Init_Timer)
+	{
+		u8PD_Init_Timer--;
+
+		switch (u8PD_Init_Timer)
+		{
+		case 8 :
+			PD_RESET_ON();
+			break;
+
+		case 5 :
+			PD_RESET_OFF();
+			break;
+
+		case 0 :
+			Chk_4CC_CMD_Empty(PD_Port1,TPS65988_REG_CMD1);
+			/* for TBT */
+			//SMBInfoBuff[0] = 'G';
+			//SMBInfoBuff[1] = 'a';
+			//SMBInfoBuff[2] = 'i';
+			//SMBInfoBuff[3] = 'd';
+			/* for non-TBT */
+			SMBInfoBuff[0] = 'G';   /* GAID */
+			SMBInfoBuff[1] = 'A';
+			SMBInfoBuff[2] = 'I';
+			SMBInfoBuff[3] = 'D';
+
+			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, TI_PD1_SMB_ADDR, TPS65988_REG_CMD1, &SMBInfoBuff[0],4,0))
+			{
+			}
+
+			u8PD_Init_DelayTimer = 20;
+			PD_Init_Var(0,1);
+			PD_Init_Var(1,1);
+			break;
+		}
+
+		/* delay power on status */
+		return;
+	}
+
+	if (u8PD_Init_DelayTimer)
+	{
+		/* delay power on status */
+		u8PD_Init_DelayTimer--;
+		return;
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0,PdRunInit + PdAbnormal))
+		{
+			PD_Port_Init(u8_pd_port);
+		}
+	}
+}
+
+
+
+void Oem_Pd_InterruptService(void)
+{
+	UINT8 u8_pd_port,j;
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0,PdStopService))
+		{
+			if (asPDIntrS[u8_pd_port].IsPDIntTrig())
+			{
+				u8PD_SrvDone_Time = 3;
+
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK,  asTiPDConfigS[u8_pd_port].address, TPS65988_REG_INTEVT1, PD_I2C_Read_Buffer,0))
+				{
+					*asPDIntrS[u8_pd_port].Delay = 0;
+					TIPD_RamDebug(0xA1);
+					TIPD_RamDebug(TPS65988_REG_INTEVT1);
+
+					for (DebugTest = 0 ; DebugTest < 11 ; DebugTest++)
+					{
+						TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+					}
+
+					for (j = 0 ; j < 11 ; j++)
+					{
+						if (PD_I2C_Read_Buffer[j]!=0x00)
+						{
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[u8_pd_port].address, TPS65988_REG_INTCLR1, PD_I2C_Read_Buffer,11,0))
+							{
+								TIPD_RamDebug(0xA1);
+								TIPD_RamDebug(TPS65988_REG_INTCLR1);
+
+								for (DebugTest = 0 ; DebugTest < 11 ; DebugTest++)
+								{
+									TIPD_RamDebug(PD_I2C_Read_Buffer[DebugTest]);
+								}
+
+								std_memcpy(&PD_IntRBuf[0], PD_I2C_Read_Buffer, 11);
+								asPDIntrS[u8_pd_port].hookGetfunc(u8_pd_port);
+							}
+
+							/** Using "break" to instead of "return" to avoid duplicating to execute hookGetFunc
+							 ** for the same port and scan other channel.
+							 ** Allow other ports to continue/succeed processing **/
+							break;
+						}
+					}
+
+					// for indicate UART debug message!!
+					if (IUart_Msg_Device.bit.F_Msg_PD)
+					{
+#ifdef UART_DEBUG
+						my_print2(0,"PD_INT: ");
+#endif
+						TIPD_RamDebug(0xA1);
+
+						for (j = 0 ; j < 11 ; j++)
+						{
+#ifdef UART_DEBUG
+							my_print2(0,"0x%b, ", PD_IntRBuf[j]);
+#endif
+							TIPD_RamDebug(PD_IntRBuf[j]);
+						}
+
+#ifdef UART_DEBUG
+						my_print2(0,"\n");
+#endif
+					}
+				}
+			}
+		}
+	}
+}
+
+void Oem_Pd_WdtMonitor(void)
+{
+	UINT8 reinit = 0;
+	UINT8 busy_nochk = 0;
+	UINT8 u8_pd_port;
+
+	if (u8PD_WDT_Timer)
+	{
+		u8PD_WDT_Timer--;
+		return;
+	}
+
+	if (u8PD_Init_Timer)
+	{
+		return;
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0,PdRunInNormal)||(asPDIntrS[u8_pd_port].IsPDIntTrig()))
+		{
+			busy_nochk = 1;
+		}
+	}
+
+	if (busy_nochk)
+	{
+		return;
+	}
+
+	if (!Read_ACIN())
+	{
+		for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+		{
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource))	// Power source from PD, but no AC in.
+			{
+				reinit = 1;
+			}
+		}
+	}
+	else
+	{
+		reinit = 0;
+	}
+
+	if (reinit)
+	{
+		u8PD_Mos_FailCount++;
+	}
+	else
+	{
+		u8PD_Mos_FailCount = 0;
+	}
+
+	if (reinit&&(u8PD_Mos_FailCount>=20))
+	{
+		u8PD_Mos_FailCount = 0;
+
+		for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+		{
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_VERSION;
+
+			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[u8_pd_port].address,1,PD_I2C_Write_Buffer,5,PD_I2C_Read_Buffer))
+			{
+				PD_Init_Var(u8_pd_port,1);
+			}
+		}
+
+		u16PDAdp_SysVolt = 0;
+		u16PDAdp_SysCurr = 0;
+		u32PDAdp_Volt = 0;
+		u32PDAdp_Curr = 0;
+	}
+}
+
+void Check_PD_BC12(UINT8 Port)
+{
+	UINT8 ada = 0;
+	UINT8 pdredetect = 0;
+
+	// Debounce time for waiting status changed stable.
+	if (asPDDataS[Port].Debounce)
+	{
+		asPDDataS[Port].Debounce--;
+		return;
+	}
+
+	if (((asPDDataS[Port].Status1)&(PdPortConnect+PdCurPowrRole))==PdPortConnect)
+	{
+		if ((asPDDataS[Port].ContractVolt!= 0) && (asPDDataS[Port].ContractCurrent!= 0))
+		{
+			ada = 1;
+		}
+		// When PD is SINK status, it's means plug in device belong to 5V AC
+		else if ((asPDDataS[Port].Status2&0x0C)==0x08)
+		{
+			//3A
+			ada = 1;
+			asPDDataS[Port].BC12Current = 300;
+		}
+		else if ((asPDDataS[Port].Status2&0x0C)==0x04)
+		{
+			//1.5A
+			ada = 1;
+			asPDDataS[Port].BC12Current = 150;
+		}
+		else
+		{
+			// CG
+			if ((asPDDataS[Port].Status2&0xF0)==0x30)
+			{
+				//SDP
+				ada = 1;
+				asPDDataS[Port].BC12Current = 90;	//
+				//ECWTemp2 = 50;	// 500ma
+			}
+			else if ((asPDDataS[Port].Status2&0xF0)==0x40)
+			{
+				//CDP
+				ada = 1;
+				asPDDataS[Port].BC12Current = 300;
+			}
+			else if ((asPDDataS[Port].Status2&0xF0)==0x50)
+			{
+				//DCP
+				ada = 1;
+				asPDDataS[Port].BC12Current = 150;
+			}
+		}
+
+		if (ada == 1)
+		{
+			// make sure power source is PD or BC 1.2
+			SET_MASK(asPDDataS[Port].PwrStat,PD_Ada);
+			SET_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+		}
+
+		asPDDataS[Port].BC12_Status.field.SetAction = BC12_Disable;
+	}
+	else if (IS_MASK_CLEAR((asPDDataS[Port].Status1),PdPortConnect) && SystemNotS0)
+	{
+		asPDDataS[Port].BC12_Status.field.SetAction = BC12_Disable;
+	}
+	else
+	{
+		if (asPDDataS[Port].BC12_Status.field.SetPortRole==PD_PORT_DRP)
+		{
+			if (SystemIsS0) // if OS in S0
+			{
+				asPDDataS[Port].BC12_Status.field.SetAction = BC12_CDP;
+			}
+			else if (SystemIsDS3||SystemIsS3)             // if OS enter S3
+			{
+				asPDDataS[Port].BC12_Status.field.SetAction = BC12_DCP;
+			}
+			else if (SystemIsS4||SystemIsS5|| SystemIsDS5)
+			{
+				// OS enter S4/S5
+				asPDDataS[Port].BC12_Status.field.SetAction = BC12_DCP;
+			}
+
+			// When status changed need re-write TPS65988_REG_PORT_CONFIG again
+			if ((asPDDataS[Port].BC12_Status.field.SetAction != asPDDataS[Port].BC12_Status.field.SetBackup))
+			{
+				// Set re-detect
+				pdredetect = 1;
+
+				// When other status to DCP, device re-detect again, the TPS65988_REG_PORT_CTRL should not changed at this time.
+				if (asPDDataS[Port].BC12_Status.field.SetAction == BC12_DCP)
+				{
+					asPDDataS[Port].Debounce = 6;    //3 sec debounce.
+				}
+			}
+		}
+		else
+		{
+			asPDDataS[Port].BC12_Status.field.SetAction=BC12_Disable;
+		}
+	}
+
+	if ((asPDDataS[Port].BC12_Status.field.SetAction != asPDDataS[Port].BC12_Status.field.SetBackup)
+			|| (asPDDataS[Port].BC12_Status.field.SetPortRole != asPDDataS[Port].BC12_Status.field.SetPortRoleBackup)
+			|| pdredetect
+	   )
+	{
+		Set_PD_BC12(Port,pdredetect);
+	}
+}
+
+void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
+{
+	UINT8 bSuccess = 0;
+
+	if (((!uBAT1_Status.bit.F_bat_in) || (uBAT1_Status.bit.F_bat_destroy)
+			|| (!uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
+			|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
+			&& IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+	{
+		return;
+	}
+
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,0))
+	{
+		switch (asPDDataS[Port].BC12_Status.field.SetAction)
+		{
+		case BC12_Disable:
+			PD_I2C_Read_Buffer[3] &=  0x23;
+			// 31 ~ 30  11b :  BC1.2 and proprietary detection enabled
+			// 28 ~ 26  000b:  Charger advertise disabled
+			PD_I2C_Read_Buffer[3] |=  0xC0;
+			break;
+
+		case BC12_DCP:
+			PD_I2C_Read_Buffer[3] &=  0x23;
+			// 31 ~ 30  11b :  BC1.2 and proprietary detection enabled
+			// 28 ~ 26  010b:  BC 1.2 DCP advertisement only
+			PD_I2C_Read_Buffer[3] |=  0xC8;
+			break;
+
+		case BC12_CDP:
+			PD_I2C_Read_Buffer[3] &=  0x23;
+			// 31 ~ 30  11b :  BC1.2 and proprietary detection enabled
+			// 28 ~ 26  001b:  BC 1.2 CDP advertisement only
+			PD_I2C_Read_Buffer[3] |=  0xC4;
+			break;
+		}
+
+		if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,4,0))
+		{
+			bSuccess++;
+		}
+	}
+
+	// To avoid write TPS65988_REG_PORT_CONFIG, if TPS65988_REG_PORT_CTRL not complete
+	if (!bSuccess)
+	{
+		return;
+	}
+
+	if ((asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != asPDDataS[Port].BC12_Status.field.SetPortRole)
+			|| wrPdConfig)
+	{
+		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer,0))
+		{
+			switch (asPDDataS[Port].BC12_Status.field.SetPortRole)
+			{
+			case PD_PORT_SINK:
+				PD_I2C_Read_Buffer[0] &=  0xFC;
+				PD_I2C_Read_Buffer[0] |=  0x00; // 1:0  00b : SINK state machine selected.
+				break;
+
+			case PD_PORT_DRP:
+				PD_I2C_Read_Buffer[0] &=  0xFC;
+				PD_I2C_Read_Buffer[0] |=  0x02; // 1:0  10b : DRP state machine selected.
+				break;
+			}
+
+			PD_I2C_Read_Buffer[1] = PD_I2C_Read_Buffer[0] ;
+			PD_I2C_Read_Buffer[0] = 1;
+
+			// Write TPS65988_REG_PORT_CONFIG for re-detect PD port
+			if (bRWSMBus(SmPD_Ch, SMbusWW, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer, 0))
+			{
+				bSuccess++;
+			}
+		}
+	}
+	else
+	{
+		bSuccess++;
+	}
+
+	if (bSuccess >= 2)
+	{
+		asPDDataS[Port].BC12_Status.field.SetBackup = asPDDataS[Port].BC12_Status.field.SetAction;
+		asPDDataS[Port].BC12_Status.field.SetPortRoleBackup = asPDDataS[Port].BC12_Status.field.SetPortRole;
+	}
+}
+
+void PD_Check_Smart_Ada(UINT8 Port)
+{
+	if (IS_MASK_SET(asPDDataS[Port].PwrStat,PD_Ada))
+	{
+		SET_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+		SET_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+
+		//-----------------------------
+		// calculate PD1 adapter watt!!
+		//-----------------------------
+		//if (*PD_ContractVolt && *PD_ContractCurrent)
+		if (asPDDataS[Port].ContractVolt && asPDDataS[Port].ContractCurrent)
+		{
+			ECWTemp1 = asPDDataS[Port].ContractVolt;
+			ECWTemp2 = asPDDataS[Port].ContractCurrent;
+		}
+		else
+		{
+			// Not Contract
+			ECWTemp1 = 100;							// default set 5V
+			ECWTemp2 = asPDDataS[Port].BC12Current;
+		}
+
+		u32PDAdp_Volt = ECWTemp1;
+		u32PDAdp_Curr = ECWTemp2;
+		//u32Adp_Watt = (ECWTemp1 * ECWTemp2 )/1000; //the unit is 0.5W
+		u32Adp_Watt = (u32PDAdp_Volt * u32PDAdp_Curr)/1000;  //the unit is 0.5W
+
+		//----------------------------
+		// check PD1 adapter message!!
+		//----------------------------
+		if (SystemIsS0)
+		{
+			switch (u8Suitable_Adapter_Id)
+			{
+			case System_65W:
+			case System_45W:
+				if (u32Adp_Watt >= (25*2))
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+				}
+
+				break;
+
+			case System_90W:
+				if (u32Adp_Watt >= (25*2))
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+				}
+
+				break;
+
+			case System_135W:
+				if (u32Adp_Watt >= (25*2))
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+				}
+
+				break;
+
+			default:
+				break;
+			}
+		}
+		else if (SystemIsDS3||SystemIsS3||SystemIsS4||SystemIsS5|| SystemIsDS5)
+		{
+			if (u32Adp_Watt && (ECWTemp1 >=100))
+			{
+			}
+			else
+			{
+				CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+				CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+			}
+		}
+	}
+}
+
+static void Oem_Pd_CheckPortPwr(void)
+{
+	UINT8 u8_pd_port,pd_dev;
+	UINT8 PortPowerWatt = 0;
+	WORD PortPowerVolt = 0;
+	WORD PortPowerCurrent = 0;
+	UINT8 PortNum = 0;
+
+	if (u8PD_Init_Timer)
+	{
+		return;
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0,PdStopService))
+		{
+			//port stop or waiting.
+			return;
+		}
+		else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0,PdRunInNormal))
+		{
+			if ((!asPDIntrS[u8_pd_port].IsPDIntTrig()))
+			{
+				// When device in, it need wait 0x3F ready for sink/ source status, then start set up parameter
+				if ((IS_MASK_SET(asPDDataS[u8_pd_port].Status2,PdPwrConnect))
+						||(IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status1,PdPortConnect)))
+				{
+					asPDDataS[u8_pd_port].PwrStat = 0;	// RESET STATUS.
+
+					//asPDDataS[i].PwrStat &= PD_Dev;	// RESET STATUS.
+					if (asPDDataS[u8_pd_port].SVID == HP_SVID)
+					{
+						SET_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Hp);
+					}
+
+					Check_PD_BC12(u8_pd_port);
+					PD_Check_Smart_Ada(u8_pd_port);
+				}
+			}
+			else
+			{
+#if (PD_PortAll==2)
+
+				//Wait All stable.
+				for (pd_dev=0 ; pd_dev<PD_PortAll ; pd_dev++)
+				{
+					if ((IS_MASK_SET(asPDDataS[pd_dev].Status0,PdRunInNormal)) && (pd_dev!=u8_pd_port))
+					{
+						return;
+					}
+				}
+
+#elif (PD_PortAll==1)
+				return;
+#elif (PD_PortAll==3)
+				//wait add
+#endif
+			}
+		}
+		else
+		{
+			//Port abnormal or not init done.
+			asPDDataS[u8_pd_port].PwrStat = 0;	// RESET STATUS.
+		}
+	}
+
+	//------------------------------//
+	// check who is power source!!	//
+	//------------------------------//
+	PortNum = 0xff;
+	ECWTemp0 = 0;
+	ECWTemp1 = 0;
+	ECWTemp2 = 0;
+
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Ada+PD_Enable))
+		{
+			if (asPDDataS[u8_pd_port].ContractWatt)
+			{
+				//contract
+				ECWTemp0 = asPDDataS[u8_pd_port].ContractCurrent;
+				ECWTemp1 = asPDDataS[u8_pd_port].ContractWatt;
+				ECWTemp2 = asPDDataS[u8_pd_port].ContractVolt;
+			}
+			else
+			{
+				//BC12
+				ECWTemp0 = (asPDDataS[u8_pd_port].BC12Current);
+				//ECWTemp1 = ((100*(asPDDataS[i].BC12Current))/1000);  //the unit is 0.5W
+				ECWTemp1 = ((asPDDataS[u8_pd_port].BC12Current)/10);  //the unit is 0.5W
+				ECWTemp2 = 100;
+			}
+
+			if ((ECWTemp1>PortPowerWatt)||((ECWTemp1 == PortPowerWatt)&&(ECWTemp2 > PortPowerVolt)))
+			{
+				PortNum = u8_pd_port;
+				PortPowerWatt = ECWTemp1;
+				PortPowerVolt = ECWTemp2;
+				PortPowerCurrent = ECWTemp0;
+			}
+		}
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Enable)&&(u8_pd_port==PortNum))
+		{
+			SET_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
+		}
+		else
+		{
+			CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Enable);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable);
+		}
+	}
+
+	if ((PortPowerVolt !=u16PDAdp_SysVolt)||(PortPowerCurrent !=u16PDAdp_SysCurr))
+	{
+		u16PDAdp_SysVolt = PortPowerVolt;
+		u16PDAdp_SysCurr = PortPowerCurrent;
+		u32PDAdp_Volt = PortPowerVolt;
+		u32PDAdp_Curr = PortPowerCurrent;
+		u16PDAdp_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
+		//Reset Adapter parms.
+		uBAT1_Misc.bit.F_force_discA=0; 		//clear force discharge flag
+		uPower_Flag2.bit.F_SmartAdpErr=1;
+	}
+
+	//------------------//
+	// Show PD message! //
+	//------------------//
+
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].PwrStat,PD_Ada))
+		{
+			if (asPDDataS[u8_pd_port].SVID == 0x0000)
+			{
+				//try to read again.
+				if (asPDCntS[u8_pd_port].SvidRetry<=2)
+				{
+					PD_GetSVID(u8_pd_port);
+					asPDCntS[u8_pd_port].SvidRetry ++;
+					asPDDataS[u8_pd_port].SVIDMsgID = u8PD_Message_ID;	// do nothing
+				}
+			}
+			else
+			{
+				asPDCntS[u8_pd_port].SvidRetry = 0;
+			}
+
+			if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource)&&IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource))
+			{
+				if (u8PD_Message_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
+				{
+					u8PD_Message_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
+					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+				}
+			}
+		}
+		else
+		{
+			(asPDDataS[u8_pd_port].SVIDMsgID) = 0;
+		}
+	}
+}
+
+static void Oem_Pd_CheckPortLimit(void)
+{
+	UINT8 pd_pindex,u8_pd_port;
+	UINT8 DevCnt = 0;
+	UINT8 PortXFirst = 0;
+
+	if (u8PD_Init_Timer)
+	{
+		return;
+	}
+
+	PortXFirst = 0xff;
+
+	// Search which Port plug in first.
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortFisrt))
+		{
+			PortXFirst = u8_pd_port;
+		}
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		// default set no limit
+		CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Dev);
+		CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Limit);
+
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status1,PdPortConnect))
+		{
+			if (PortXFirst==0xff)
+			{
+				SET_MASK(asPDDataS[u8_pd_port].Status3,PdPortFisrt);
+				PortXFirst = u8_pd_port;
+			}
+		}
+
+		if (IS_MASK_VAL(asPDDataS[u8_pd_port].Status1,PdPortConnect+PdCurPowrRole))
+		{
+			//PD is device.
+			SET_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Dev);
+			DevCnt ++;
+		}
+	}
+
+	//Condition 1 : 0 device , 0 ada
+	//Condition 2 : 0 device , 2 ada
+	//Condition 3 : 1 device , 1 ada
+	// PD_Limit clear
+
+	//Condition 4 : 2 device , 0 ada
+	if (DevCnt>1)
+	{
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortFisrt))
+			{
+				for (pd_pindex = 0 ; pd_pindex < PD_PortAll ; pd_pindex++)
+				{
+					if ((pd_pindex!=u8_pd_port)&&IS_MASK_SET(asPDDataS[pd_pindex].PwrStat,PD_Dev))
+					{
+						SET_MASK(asPDDataS[pd_pindex].PwrStat,PD_Limit);
+					}
+				}
+			}
+		}
+	}
+}
+
+void Oem_Pd_SetPortLimit(UINT8 port)
+{
+#if (TYPEC_PD_POWER_LIMIT)
+	UINT8 Count;
+#endif
+
+	if (u8PD_Init_Timer)
+	{
+		return;
+	}
+
+#if (TYPEC_PD_POWER_LIMIT)
+
+	if (IS_MASK_CLEAR(asPDDataS[port].Status0,PdRunInNormal))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(asPDDataS[port].Status0,PdStopService))
+	{
+		return;
+	}
+
+	if (asPDIntrS[port].IsPDIntTrig())
+	{
+		return;
+	}
+
+	if ((IS_MASK_SET(asPDDataS[port].Status3,PdPortPwrLimit)!=IS_MASK_SET(asPDDataS[port].PwrStat,PD_Limit))
+			|| (IS_MASK_CLEAR(asPDDataS[port].Status0,PdUSBInit_OK)&&IS_MASK_SET(asPDDataS[port].PwrStat,PD_Dev)))
+	{
+		//change
+		//Read Back First is Byte Count
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_PORT_CTRL;
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1, PD_I2C_Write_Buffer,5, PD_I2C_Read_Buffer))
+		{
+			if (IS_MASK_SET(asPDDataS[port].PwrStat,PD_Limit))
+			{
+				PD_I2C_Read_Buffer[1] &= 0xFC;
+				PD_I2C_Read_Buffer[1] |= 0x01; //1.5A
+			}
+			else
+			{
+				PD_I2C_Read_Buffer[1] &= 0xFC;
+				PD_I2C_Read_Buffer[1] |= 0x02; //3A
+			}
+
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_PORT_CTRL;
+			PD_I2C_Write_Buffer[1] = 4;
+			PD_I2C_Write_Buffer[2] = PD_I2C_Read_Buffer[1];
+			PD_I2C_Write_Buffer[3] = PD_I2C_Read_Buffer[2];
+			PD_I2C_Write_Buffer[4] = PD_I2C_Read_Buffer[3];
+			PD_I2C_Write_Buffer[5] = PD_I2C_Read_Buffer[4];
+
+			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			{
+				PD_I2C_Write_Buffer[0] = TPS65988_REG_TX_SOURCE_CAP;
+
+				if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1, PD_I2C_Write_Buffer,65, PD_I2C_Read_Buffer))
+				{
+					if (IS_MASK_SET(asPDDataS[port].PwrStat,PD_Limit))
+					{
+						PD_I2C_Read_Buffer[9] = 0x96;     //150 // 1.5A //unit is 10mA
+						PD_I2C_Read_Buffer[10] &= 0xFE;
+					}
+					else
+					{
+						PD_I2C_Read_Buffer[9] = 0x2C;     //300 // 3A
+						PD_I2C_Read_Buffer[10] |= 0x01;
+					}
+
+					PD_I2C_Write_Buffer[0] = TPS65988_REG_TX_SOURCE_CAP;
+					PD_I2C_Write_Buffer[1] = 64;
+
+					for (Count = 0; Count <64 ; Count++)
+					{
+						PD_I2C_Write_Buffer[2+Count] = PD_I2C_Read_Buffer[1+Count];
+					}
+
+					if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,66, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+					{
+						Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+						PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+						PD_I2C_Write_Buffer[1] = 4;
+						PD_I2C_Write_Buffer[2] = 'S';  //SSrC
+						PD_I2C_Write_Buffer[3] = 'S';
+						PD_I2C_Write_Buffer[4] = 'r';
+						PD_I2C_Write_Buffer[5] = 'C';
+
+						if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+						{
+							if (IS_MASK_SET(asPDDataS[port].PwrStat,PD_Limit))
+							{
+								SET_MASK(asPDDataS[port].Status3,PdPortPwrLimit);
+							}
+							else
+							{
+								CLEAR_MASK(asPDDataS[port].Status3,PdPortPwrLimit);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		SET_MASK(asPDDataS[port].Status0,PdUSBInit_OK);
+	}
+
+#endif
+}
+
+UINT8 is_ti_pd_process(UINT8 portID)
+{
+	UINT8 u8_pd_port,k ;
+
+	if (portID == PD_PortAll)
+	{
+		for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+		{
+			for (k = 0 ; k < PD_FLOWSIZE ; k++)
+			{
+				if (asPDDataS[u8_pd_port].FlowVar[k])	{ return TRUE; }
+			}
+		}
+	}
+	else if (portID < PD_PortAll)
+	{
+		for (k = 0 ; k < PD_FLOWSIZE ; k++)
+		{
+			if (asPDDataS[portID].FlowVar[k])	{ return TRUE; }
+		}
+	}
+
+	return FALSE;
+}
+
+UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd)
+{
+	UINT8 bSUCCESS = 0;
+	PD_I2C_Write_Buffer[0] = cmd;
+
+	while (1)
+	{
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port].address,1, PD_I2C_Write_Buffer,5, PD_I2C_Read_Buffer))
+		{
+			if (PD_I2C_Read_Buffer[1] == 0
+					&& PD_I2C_Read_Buffer[2] == 0
+					&& PD_I2C_Read_Buffer[3] == 0
+					&& PD_I2C_Read_Buffer[4] == 0)
+			{
+				return 1;
+			}
+		}
+
+		Delay1MS(10);
+		bSUCCESS++;
+
+		if (bSUCCESS >= 30)
+		{
+			return 0;
+		}
+	}
+
+	return 0;
+}
+
+#if (TYPEC_PD_ROMLESS)
+#define PD_PatchAddr    0x28
+
+void PD_PatchCmdReturn(void)
+{
+	//get cmd status
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+	std_memset(PD_I2C_Read_Buffer,0xff,0x04+1);
+	I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,1, PD_I2C_Write_Buffer,0x04+1, PD_I2C_Read_Buffer);
+	//get data status
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+	std_memset(PD_I2C_Read_Buffer,0xff,0x04+1);
+	I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,1, PD_I2C_Write_Buffer,0x04, PD_I2C_Read_Buffer);
+}
+
+#define PatchModeIntInit        0xC0
+#define PatchModeIntEnCmd       0xC1
+#define PatchModeIntDisCmd      0xC2
+
+void PD_PatchIntSetting(UINT8 mode)
+{
+	UINT8 u8_pd_port;
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_INTMASK1;
+	PD_I2C_Write_Buffer[1] = 0x0B;
+	std_memset(&PD_I2C_Write_Buffer[2],0x00,0x0B);
+
+	if (mode == PatchModeIntInit)
+	{
+		//disable all interrupt
+	}
+	else if (mode == PatchModeIntEnCmd)
+	{
+		PD_I2C_Write_Buffer[5] = 0x40;	//cmd complete interrupt
+		PD_I2C_Write_Buffer[0x0C] = 0x02;	//read to patch
+	}
+	else if (mode == PatchModeIntDisCmd)
+	{
+		PD_I2C_Write_Buffer[0x0C] = 0x02;	//read to patch
+	}
+
+	for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+	{
+		I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[u8_pd_port].address,(0x0B+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+	}
+
+	if (mode == PatchModeIntInit)
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_INTCLR1;
+		PD_I2C_Write_Buffer[1] = 0x0B;
+		std_memset(&PD_I2C_Write_Buffer[2],0xff,0x0B);
+
+		for (u8_pd_port=0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
+		{
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[u8_pd_port].address,(0x0B+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+		}
+	}
+}
+
+
+#define PatchModeReady	BIT0
+#define PatchModeCmdOk	BIT1
+
+
+UINT8 PD_PatchIntService(void)
+{
+	UINT8 ret = 0x00;
+	//get interrupt
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_INTEVT1;
+	std_memset(PD_I2C_Read_Buffer,0x00,0x0B+1);
+	I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,1, PD_I2C_Write_Buffer,0x0B+1, PD_I2C_Read_Buffer);
+
+	if (PD_I2C_Read_Buffer[0x0B]&0x02)
+	{
+		//ReadyForPatch
+		SET_MASK(ret,PatchModeReady);
+	}
+
+	if (PD_I2C_Read_Buffer[0x04]&0x40)
+	{
+		//Cmd ok
+		SET_MASK(ret,PatchModeCmdOk);
+	}
+
+	//Clear interrupt
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_INTCLR1;
+	PD_I2C_Write_Buffer[1] = 0x0B;
+	std_memcpy(&PD_I2C_Write_Buffer[2],&PD_I2C_Read_Buffer[1],0x0B);
+	I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,(0x0B+2), PD_I2C_Write_Buffer,0x00, PD_I2C_Read_Buffer);
+	return ret;
+}
+
+UINT8 PD_PatchGetMode(void)
+{
+	UINT8 mode = ti_pd_get_mode_status_unknow;
+	mode = PD_GetBootMode(0);
+	PD_GetVersion(0);
+	return mode;
+}
+
+#define PDROM_ADDRESSH			0xCC  // PD Binary file locate in BIOS SPI address.
+#define PDROM_ADDRESSM			0x80
+#define PDROM_ADDRESSL			0x00
+#define PDROM_SIZE				0x29C0
+
+UINT8 PD_PatchWriteData(void)
+{
+	UINT8 ret = 0;
+	UINT8 i ,j;
+	WORD READLEN = (PDROM_SIZE>>8);
+	Mirror_SPILink();
+	DelayXms(200);
+	Do_SPI_Read_ID();
+	ECBTemp1 =  PDROM_ADDRESSH;
+	ECBTemp2 =  PDROM_ADDRESSM;
+	ECBTemp3 =  PDROM_ADDRESSL;
+
+	for (i = 0 ; i < READLEN; i++)
+	{
+		Do_SPI_Read_256UINT8s(&SPIBuffer,ECBTemp1,ECBTemp2,ECBTemp3);
+		I2CCompatibleWrite2Read(SmPD_Ch,PD_PatchAddr<<1,256, &SPIBuffer[0],0, PD_I2C_Read_Buffer);
+		ECBTemp2++;
+
+		if (ECBTemp2==0)
+		{
+			ECBTemp1++;
+		}
+	}
+
+	if (PDROM_SIZE&0xFF)
+	{
+		Do_SPI_Read_256UINT8s(&SPIBuffer,ECBTemp1,ECBTemp2,ECBTemp3);
+		I2CCompatibleWrite2Read(SmPD_Ch,PD_PatchAddr<<1,(PDROM_SIZE&0xFF), &SPIBuffer[0],0, PD_I2C_Read_Buffer);
+	}
+
+	Mirror_SPITriState();
+	return ret;
+}
+
+// -----------------------------------------------
+// Call from CORE_MAIN.C
+//------------------------------------------------
+void PD_PatchLoadCode(void)
+{
+	UINT8 i = 0;
+	UINT8 j = 0;
+	UINT8 ret = 0;
+	UINT8 mode = ti_pd_get_mode_status_unknow;
+#if (EC_EXTWD_SUPPORT)
+	DisableExternalWDT();
+#endif
+	//  need disable pwr btn reset?
+	mode = PD_PatchGetMode();
+
+	//if ( mode == 0 || mode == 1)  //  ti_pd_get_mode_status_app,// 0  ; ti_pd_get_mode_status_boot,// 1  ; ti_pd_get_mode_status_patch,// 2
+	if (mode == 0)   // When PD return APP mode, then EC leave patch process.
+	{
+		return;
+	}
+
+	PD_GetOTPConfig(0);
+	PD_PatchIntSetting(PatchModeIntInit);
+	PD_PatchIntSetting(PatchModeIntEnCmd);
+	//jump to patch
+	PD_PatchCmdReturn();
+	uPD_RomLess_Proc.bit.F_PD_PatchFail=0;
+	uPD_RomLess_Proc.bit.F_PD_PatchOk=0;
+
+	do
+	{
+		mode = PD_PatchGetMode();
+		//Disable all interrupt
+		//clear all interrupt
+		//PD_PatchIntSetting(PatchModeIntInit);
+		TIPD_RamDebug(0xC8);
+		TIPD_RamDebug(mode);
+
+		if (mode==ti_pd_get_mode_status_patch)
+		{
+			//Set interrupt mask enable cmd
+			PD_PatchIntSetting(PatchModeIntEnCmd);
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+			PD_I2C_Write_Buffer[1] = 0x06;
+			PD_I2C_Write_Buffer[2] = (PDROM_SIZE & 0xFF);     // 0xC0; //Size
+			PD_I2C_Write_Buffer[3] = (PDROM_SIZE >> 8);    // 0x26; //Size
+			PD_I2C_Write_Buffer[4] = 0x00;
+			PD_I2C_Write_Buffer[5] = 0x00;
+			PD_I2C_Write_Buffer[6] = PD_PatchAddr;            // patch address
+			PD_I2C_Write_Buffer[7] = 0x32;                    // time out setting
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,(0x06+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+			PD_I2C_Write_Buffer[1] = 0x04;
+			PD_I2C_Write_Buffer[2] = 'P'; // (0x50)
+			PD_I2C_Write_Buffer[3] = 'B'; // (0x42)
+			PD_I2C_Write_Buffer[4] = 'M'; // (0x4D)
+			PD_I2C_Write_Buffer[5] = 's'; // (0x73)
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,(0x04+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+
+			//wait command ok interrupt.
+			for (j = 0 ; j < 100 ; j++)
+			{
+				if (is_pd1_Int())
+				{
+					j = 101;
+				}
+
+				DelayXms(10);
+				//DelayXms(20);
+			}
+
+			PD_PatchIntService();
+			PD_PatchCmdReturn();
+			//Set interrupt mask disable cmd
+			PD_PatchIntSetting(PatchModeIntDisCmd);
+			//write data
+			PD_PatchWriteData();
+			//Set interrupt mask enable cmd
+			PD_PatchIntSetting(PatchModeIntEnCmd);
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+			PD_I2C_Write_Buffer[1] = 0x04;
+			PD_I2C_Write_Buffer[2] = 'P'; // (0x50)
+			PD_I2C_Write_Buffer[3] = 'B'; // (0x42)
+			PD_I2C_Write_Buffer[4] = 'M'; // (0x4D)
+			PD_I2C_Write_Buffer[5] = 'c'; // (0x63)
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,(0x04+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+			DelayXms(50);
+
+			//wait interrupt
+			for (j = 0 ; j < 200 ; j++)
+			{
+				if (is_pd1_Int())
+				{
+					j = 201;
+				}
+
+				DelayXms(1);
+			}
+
+			PD_PatchIntService();
+			PD_PatchCmdReturn();
+			//wait ?? interrupt.
+			//DelayXms(200);
+			DelayXms(20);     // from 200ms to 20ms for reduce initial time.
+			//PD_PatchIntService();
+			mode = PD_PatchGetMode();
+
+			if (mode == ti_pd_get_mode_status_app)
+			{
+				uPD_RomLess_Proc.bit.F_PD_PatchOk=1;
+				break;
+			}
+			else
+			{
+				//need retry and break?
+				//	uPD_RomLess_Proc.bit.F_PD_PatchFail=1;
+				//break;
+			}
+		}
+
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+		PD_I2C_Write_Buffer[1] = 0x04;
+		PD_I2C_Write_Buffer[2] = 'G';	// (0x47)  // GO2P
+		PD_I2C_Write_Buffer[3] = 'O';	// (0x4F)
+		PD_I2C_Write_Buffer[4] = '2';	// (0x32)
+		PD_I2C_Write_Buffer[5] = 'P';	// (0x50)
+		I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[0].address,(0x04+2), PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer);
+
+		//wait command ok interrupt.
+		for (j = 0 ; j < 100 ; j++)
+		{
+			if (is_pd1_Int())
+			{
+				j = 101;
+			}
+
+			DelayXms(10);
+		}
+
+		PD_PatchIntService();
+		PD_PatchCmdReturn();
+	}
+	while (1);
+
+#if (EC_EXTWD_SUPPORT)
+	EnableExternalWDT();
+#endif
+}
+
+#endif // TYPEC_PD_ROMLESS
+
+// *********************************************************************************************************************
+// TiSetPDAltModeHighResolutionMode:    // for TI PD chip
+//
+// 1: Enable HI_RES(High Resolution):
+//    Enable USB Type-C port DP Hi Res (DP 4-lane + USB2.0), CC log DisplayPort configure to Pin Assignment C (0x406)
+//
+// 0: Disable HI_RES(High Resolution): (F10 default of HI_RES is disable)
+//    Disable USB Type-C port DP Hi Res(DP 2-lane + USB3.0), CC log DisplayPort configure to Pin Assignment D (0x806)
+//
+// [TI-TPS65994: Reg:0x51(DP_SID_CONFIG) UINT8 2 (bit11)]
+// *********************************************************************************************************************
+void TiSetPDAltModeHighResolutionMode()
+{
+	UINT8 Port_Num=0;
+
+	if (ubSys_Misc2.bit.F_HighResolutionMode)
+	{
+		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)		// Need to set PD register 0x51 UINT82 to 0x14 if enable high resolution
+		{
+			for (Port_Num=0; Port_Num<PD_PortAll; Port_Num++)
+			{
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,0))
+				{
+					if ((PD_I2C_Read_Buffer[2] != 0x14) || uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+					{
+						PD_I2C_Read_Buffer[2] = 0x14;
+
+						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,4,0))
+						{
+							TIPD_RamDebug(0x45);
+							uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+						}
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)		// Need to set PD register 0x51 UINT82 to 0x1C if enable high resolution
+		{
+			for (Port_Num=0; Port_Num<PD_PortAll; Port_Num++)
+			{
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,0))
+				{
+					if ((PD_I2C_Read_Buffer[2] != 0x1C) || uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+					{
+						PD_I2C_Read_Buffer[2] = 0x1C;
+
+						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,4,0))
+						{
+							TIPD_RamDebug(0x46);
+							uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+void TiT1msTask(void)
+{
+}
+
+void TiT5msTask(void)
+{
+	Oem_Pd_InterruptService();
+	Oem_Pd_OpCmdCenter();
+}
+
+void TiT10msTask(void)
+{
+}
+
+void TiT100msTask(void)
+{
+	Oem_Pd_Init();
+}
+
+void TiT500msTask(void)
+{
+#if (TYPEC_PD_CHARGER)
+	Oem_Pd_WdtMonitor();
+#endif
+	Oem_Pd_CheckPortPwr();
+	Oem_Pd_CheckPortLimit();
+	Oem_Pd_SetPortLimit(PD_Port1);//limit Port Power 3A/0.9A
+	Oem_Pd_SetPortLimit(PD_Port2);//limit Port Power 3A/0.9A
+}
+
+
+#else
+const CBYTE TiPD[]  = "NotTiPD";
+#endif  /* TYPEC_PD_TYPE & TI_PD */
+#else
+const CBYTE TiPD[]  = "NoPD";
+#endif  /* TYPEC_PD_SUPPORT */

@@ -1,0 +1,204 @@
+/*
+ * ****************************************************************************
+ * (19xxh) Analog to Digital converter (ADC)
+ * ****************************************************************************
+ */
+#if EC_Chip_IT513xx //{
+
+/* ADC Status */
+#define ADCSTS ECReg(EC_Register_Base_Address + 0x1900)
+
+/* ADC Configuration */
+#define ADCCFG ECReg(EC_Register_Base_Address + 0x1901)
+
+/* ADC Clock Control */
+#define ADCCTL ECReg(EC_Register_Base_Address + 0x1902)
+
+/* ADC General Control Register */
+#define ADCGCR ECReg(EC_Register_Base_Address + 0x1903)
+
+/* Voltage Channel 0 Channel Control */
+#define VCH0CTL ECReg(EC_Register_Base_Address + 0x1904)
+
+/* Calibration Data Control Register */
+#define KDCTL ECReg(EC_Register_Base_Address + 0x1905)
+
+/* Voltage Channel 1 Control */
+#define VCH1CTL ECReg(EC_Register_Base_Address + 0x1906)
+
+/* Voltage Channel 1 Data Buffer LSB */
+#define VCH1DATL ECReg(EC_Register_Base_Address + 0x1907)
+
+/* Voltage Channel 1 Data Buffer MSB */
+#define VCH1DATM ECReg(EC_Register_Base_Address + 0x1908)
+
+/* Voltage Channel 2 Control */
+#define VCH2CTL ECReg(EC_Register_Base_Address + 0x1909)
+
+/* Voltage Channel 2 Data Buffer LSB */
+#define VCH2DATL ECReg(EC_Register_Base_Address + 0x190A)
+
+/* Voltage Channel 2 Data Buffer MSB */
+#define VCH2DATM ECReg(EC_Register_Base_Address + 0x190B)
+
+/* Voltage Channel 3 Control */
+#define VCH3CTL ECReg(EC_Register_Base_Address + 0x190C)
+
+/* Voltage Channel 3 Data Buffer LSB */
+#define VCH3DATL ECReg(EC_Register_Base_Address + 0x190D)
+
+/* Voltage Channel 3 Data Buffer MSB */
+#define VCH3DATM ECReg(EC_Register_Base_Address + 0x190E)
+
+/* Voltage High Scale Calibration Data Buffer LSB */
+#define VHSCDBL ECReg(EC_Register_Base_Address + 0x1914)
+
+/* Voltage High Scale Calibration Data Buffer MSB */
+#define VHSCDBM ECReg(EC_Register_Base_Address + 0x1915)
+
+/* Voltage Channel 0 Data Buffer LSB */
+#define VCH0DATL ECReg(EC_Register_Base_Address + 0x1918)
+
+/* Voltage Channel 0 Data Buffer MSB */
+#define VCH0DATM ECReg(EC_Register_Base_Address + 0x1919)
+
+/* Voltage High Scale Gain-error Calibration Data Buffer LSB */
+#define VHSGCDBL ECReg(EC_Register_Base_Address + 0x191C)
+
+/* Voltage High Scale Gain-error Calibration Data Buffer MSB */
+#define VHSGCDBM ECReg(EC_Register_Base_Address + 0x191D)
+
+/* Voltage Compare Scan Period */
+#define VCMPSCP ECReg(EC_Register_Base_Address + 0x1937)
+
+/* Voltage Channel 4 Control Register */
+#define VCH4CTL ECReg(EC_Register_Base_Address + 0x1938)
+
+/* Volt Channel 4 Data Buffer MSB */
+#define VCH4DATM ECReg(EC_Register_Base_Address + 0x1939)
+
+/* Volt Channel 4 Data Buffer LSB */
+#define VCH4DATL ECReg(EC_Register_Base_Address + 0x193A)
+
+/* Voltage Channel 5 Control Register */
+#define VCH5CTL ECReg(EC_Register_Base_Address + 0x193B)
+
+/* Volt Channel 5 Data Buffer MSB */
+#define VCH5DATM ECReg(EC_Register_Base_Address + 0x193C)
+
+/* Volt Channel 5 Data Buffer LSB */
+#define VCH5DATL ECReg(EC_Register_Base_Address + 0x193D)
+
+/* Voltage Channel 6 Control Register */
+#define VCH6CTL ECReg(EC_Register_Base_Address + 0x193E)
+
+/* Volt Channel 6 Data Buffer MSB */
+#define VCH6DATM ECReg(EC_Register_Base_Address + 0x193F)
+
+/* Volt Channel 6 Data Buffer LSB */
+#define VCH6DATL ECReg(EC_Register_Base_Address + 0x1940)
+
+/* Voltage Channel 7 Control Register */
+#define VCH7CTL ECReg(EC_Register_Base_Address + 0x1941)
+
+/* Volt Channel 7 Data Buffer MSB */
+#define VCH7DATM ECReg(EC_Register_Base_Address + 0x1942)
+
+/* Volt Channel 7 Data Buffer LSB */
+#define VCH7DATL ECReg(EC_Register_Base_Address + 0x1943)
+
+/* ADC Data Vaild Status */
+#define ADCDVSTS ECReg(EC_Register_Base_Address + 0x1944)
+
+/* Voltage Compare Status */
+#define VCMPSTS ECReg(EC_Register_Base_Address + 0x1945)
+
+/* Voltage Compare Channel 0 Control Register */
+#define VCMP0CTL ECReg(EC_Register_Base_Address + 0x1946)
+
+/* Voltage Compare 0 Threshold Data Buffer MSB */
+#define CMP0THRDATM ECReg(EC_Register_Base_Address + 0x1947)
+
+/* Voltage Compare 0 Threshold Data Buffer LSB */
+#define CMP0THRDATL ECReg(EC_Register_Base_Address + 0x1948)
+
+/* Voltage Compare Channel 1 Control Register */
+#define VCMP1CTL ECReg(EC_Register_Base_Address + 0x1949)
+
+/* Voltage Compare 1 Threshold Data Buffer MSB */
+#define CMP1THRDATM ECReg(EC_Register_Base_Address + 0x194A)
+
+/* Voltage Compare 1 Threshold Data Buffer LSB */
+#define CMP1THRDATL ECReg(EC_Register_Base_Address + 0x194B)
+
+/* Voltage Compare Channel 2 Control Register */
+#define VCMP2CTL ECReg(EC_Register_Base_Address + 0x194C)
+
+/* Voltage Compare 2 Threshold Data Buffer MSB */
+#define CMP2THRDATM ECReg(EC_Register_Base_Address + 0x194D)
+
+/* Voltage Compare 2 Threshold Data Buffer LSB */
+#define CMP2THRDATL ECReg(EC_Register_Base_Address + 0x194E)
+
+/* Voltage Compare Output Type Register */
+#define VCMPOTR ECReg(EC_Register_Base_Address + 0x194F)
+
+/* Voltage Compare 0 Hysteresis Data Buffer MSB */
+#define VCMP0HYDATM ECReg(EC_Register_Base_Address + 0x1950)
+
+/* Voltage Compare 0 Hysteresis Data Buffer LSB */
+#define VCMP0HYDATL ECReg(EC_Register_Base_Address + 0x1951)
+
+/* Voltage Compare Lock Register */
+#define VCMPLR ECReg(EC_Register_Base_Address + 0x1952)
+
+/* ADC Input Voltage Mapping Full-Scale Code Selection - default : 0x00 convert
+ * 0v ~ 3.0v to 0h ~ 3FFh */
+#define ADCIVMFSCS1 ECReg(EC_Register_Base_Address + 0x1955)
+
+/* ADC Input Voltage Mapping Full-Scale Code Selection 2 */
+#define ADCIVMFSCS2 ECReg(EC_Register_Base_Address + 0x1956)
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+/* ADC Configuration Register */
+#define ADCCTS0 BIT(5)	//change this bit to increase or decrease the adc converion time
+#define INTECEN BIT(2) // Interrupt from End-of-Cycle Event Enable */
+#define ADCEN BIT(0) 	// ADC Module Enable */
+
+
+/* ADC Status Register */
+#define FIRHIACC BIT(7) // Filter High Accuracy */
+#define AINITB BIT(3) // Analog Accuracy Initialization Bit */
+#define ADCPS BIT(2) // ADC Power Statement */
+#define DOVE BIT(1) // Data Overflow Event */
+#define EOCE BIT(0) // End-of-Cycle Event */
+
+
+/* ADC General Control Register */
+#define ADCDBKEN BIT(7) // ADC Data Buffer Keep Enable
+
+/* Voltage Channel Control Register */
+#define DATVAL BIT(7) // Data Valid */
+#define INTDVEN BIT(5) // Interrupt from Data Valid Enable */
+
+/* Calibration Data Control Register */
+#define AHCE BIT(7) // Automatic Hardware Calibration Enable */
+#define HCDATVAL BIT(5) // High-Scaler Calibration Data Valid */
+#define GCDATVAL BIT(4) // Gain_Error Calibration Data Valid */
+#define VHSCKE BIT(1) // Volt High Scale Calibration Enable */
+#define GECKE BIT(0) // Gain_Error Calibration Enable */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+
+/* Voltage Comparator 1 Control Register */
+#define CMP1EN          BIT(7)
+#define CMP1INTEN       BIT(6)
+#define CMP1TMOD        BIT(5)
+#define CMP1ELSM        BIT(4)
+#define CMP1GPOL        BIT(3)
+#define CMP1CSEL2       BIT(2)
+#define CMP1CSEL1       BIT(1)
+#define CMP1CSEL0       BIT(0)
+
+#endif // } EC_Chip_IT513xx

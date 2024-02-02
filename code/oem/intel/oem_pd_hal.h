@@ -1,0 +1,56 @@
+/*
+ * TITLE: OEM_PD_HAL.H - OEM_PD_HAL.C Function prototype include definition
+ *
+ * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+#ifndef OEM_PD_HAL_H
+#define OEM_PD_HAL_H
+
+#if ((TYPEC_PD_SUPPORT))
+
+	#if (TYPEC_PD_CHARGER)
+		extern UINT8 PD_GetPowerPath(UINT8 Port_Num);
+		extern UINT8 PD_SetPowerDisable(UINT8 Port_Num);
+		extern UINT8 PD_SetPowerEnable(UINT8 Port_Num);
+	#endif
+
+	#if (HP_ALT_MODE_SUPPORT)
+		extern void PD_HPAltModeHandler(UINT8 port);
+	#endif
+
+	#if (UCSI_SUPPORT)
+		extern void UcsiReset(void);
+		extern UINT8 UcsiInit(UINT8 *pBuffer);
+		extern UINT8 UcsiRun(void);
+	#endif
+
+	extern void oem_pd_1ms(void);
+	extern void oem_pd_5ms(void);
+	extern void oem_pd_10ms_A(void);
+	extern void oem_pd_10ms_B(void);
+	extern void oem_pd_100ms_A(void);
+	extern void oem_pd_100ms_B(void);
+	extern void oem_pd_500ms_A(void);
+	extern void oem_pd_500ms_B(void);
+	extern void oem_pd_500ms_C(void);
+	extern void oem_pd_1Sec_A(void);
+	extern void oem_pd_1Sec_B(void);
+	//extern UINT8 IS_USBPD_Procing(UINT8 portID);
+	extern UINT8 Is_Pd_Processing(UINT8 portID);
+	extern UINT8 Is_Pd_Int_Active(void);
+	extern UINT8 is_pd_processing(UINT8 portID);
+	extern void oem_pd_S5ToS0(void);
+	extern void oem_pd_S3ToS0(void);
+	extern void oem_pd_S0ToS5(void);
+	extern void oem_pd_S0ToS3(void);
+	extern void oem_pd_S0iXToS0(void);
+	extern void oem_pd_S0ToS0iX(void);
+#endif
+
+#endif  /* OEM_PD_HAL_H */

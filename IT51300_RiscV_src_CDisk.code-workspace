@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.c": "c",
+			"*.json": "json",
+			"CORE_MAIN.C": "cpp",
+			"api_intc.h": "c",
+			"x1600_gpio.h": "c",
+			"x1500_pmc.h": "c",
+			"x2900_tmr.h": "c",
+			"x2000_gctrl.h": "c",
+			"x1200_ec2i.h": "c"
+		}
+	}
+}

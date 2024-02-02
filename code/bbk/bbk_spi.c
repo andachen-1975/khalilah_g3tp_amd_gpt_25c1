@@ -1,0 +1,483 @@
+/*----------------------------------------------------------------------------
+ * Filename: BBK_Main.C  For Chipset: ITE.IT85XX
+ *
+ * Function: Boot block main function
+ *
+ * Copyright (c) 2012 - , ITE Tech. Inc. All Rights Reserved.
+ *
+ * You may not present,reproduce,distribute,publish,display,modify,adapt,
+ * perform,transmit,broadcast,recite,release,license or otherwise exploit
+ * any part of this publication in any form,by any means,without the prior
+ * written permission of ITE Tech. Inc.
+ *---------------------------------------------------------------------------*/
+
+#include "..\include.h"
+#include "oem_include.h"
+#include "BBK_INCLUDE.H"
+
+extern char __bbk_ramcode_begin1;
+#define GET_BBK_RAMCODE_START_ADDRESS     ((unsigned long)&__bbk_ramcode_begin1)
+
+extern char __bbk_ramcode_begin2;
+#define GET_BBK_RAMCODE_START_ADDRESS2     ((unsigned long)&__bbk_ramcode_begin2)
+
+void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void)
+{
+	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
+}
+
+void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
+{
+	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
+}
+
+
+#ifdef BBK_PROTECT_SUPPORT
+
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 spi_indirect_entry(void)
+{
+	ECINDAR3 = EC_Indirect_Selection;
+	ECINDAR2 = 0xFF;
+	ECINDAR0 = 0x00;				// FFFFExx = 0xFF
+}
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 spi_indirect_cmd(unsigned char cmd)
+{
+	ECINDAR1 = 0xFE;
+	ECINDDR = 0xFF; 	// SCE# high level
+	ECINDAR1 = 0xFD;
+	ECINDDR = cmd;
+}
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 spi_indirect_exit(void)
+{
+	ECINDAR3 = 0x40;		//Exit follow mode
+	ECINDAR2 = 0x00;
+}
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_cmd(SPICmd_WREN);
+
+	if (SPIID==SSTID)
+	{
+		spi_indirect_cmd(SPICmd_EWSR);
+	}
+
+	spi_indirect_cmd(SPICmd_WRSR);
+	ECINDDR = SPIWriteStatus;		// Write SPIWriteStatus to spi status register
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_exit();
+}
+
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
+{
+	/*Force spi id = ite spi id */
+	SPIID = ITE8587;
+#if 0
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_cmd(SPICmd_DeviceID);// Manufacture ID command
+
+	for (SPIIndex=0x00; SPIIndex<4; SPIIndex++)
+	{
+		SPIIDBuf[SPIIndex] = ECINDDR;
+	}
+
+	SPIID = SPIIDBuf[0];
+	spi_indirect_cmd(SPICmd_ReadStatus);// Read Status Register
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_exit();
+#endif
+}
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH1 BBK_SPI_Read_256Bytes(void)
+{
+#if 1
+	ECINDAR3 = EC_Indirect_Selection;
+
+	if (EC_Indirect_Selection==SPI_selection_internal)	// internal
+	{
+		ECINDAR3 = 0x40;
+	}
+	else									// external
+	{
+		ECINDAR3 = 0x00;
+	}
+
+	ECINDAR2 = SPIAddrCycle[0];
+	ECINDAR1 = SPIAddrCycle[1];
+	ECINDAR0 = SPIAddrCycle[2];
+	*SPIDataPointer = ECINDDR;
+	SPIIndex = 0x00;
+
+	do
+	{
+		*SPIDataPointer = ECINDDR;
+		SPIIndex++;
+		ECINDAR0++;
+
+		if (ECINDAR0 == 0)
+		{
+			ECINDAR1 ++;
+
+			if (ECINDAR1 == 0)
+			{
+				ECINDAR2 ++;
+			}
+		}
+
+		SPIDataPointer++;
+	}
+	while (SPIIndex!=0x00); 				// Send 256 bytes
+
+	ECINDAR3 = 0x40;
+#endif
+}
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	if (Ctrl)
+	{
+		spi_indirect_cmd(SPICmd_WREN);
+	}
+	else
+	{
+		spi_indirect_cmd(SPICmd_WRDI);
+	}
+
+	if (Ctrl)
+	{
+		if (SPIID==SSTID)
+		{
+			spi_indirect_cmd(SPICmd_EWSR);
+		}
+	}
+
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if (Ctrl)
+		{
+			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x02) // Check write enable and spi not busy
+			{
+				break;
+			}
+		}
+		else
+		{
+			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x00) // Check write disable and spi not busy
+			{
+				break;
+			}
+		}
+	}
+
+	spi_indirect_exit();
+}
+
+
+
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 BBK_SPI_Erase(void)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&(SPIStatus_BUSY+SPIStatus_WEL))==SPIStatus_WriteEnable)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_cmd(SPIAEraseCmd);
+
+	for (SPIIndex=0x00; SPIIndex<3; SPIIndex++)
+	{
+		ECINDDR = SPIAddrCycle[SPIIndex];	 // Send address cycle
+	}
+
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_exit();
+}
+
+
+
+
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+
+	while (1)						// waiting spi free
+	{
+		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		{
+			break;
+		}
+	}
+
+	spi_indirect_cmd(SPICmd_AAIWordProgram);
+	ECINDDR = SPIAddrCycle[0];		// For 256 bytes function limite
+	ECINDDR = SPIAddrCycle[1];
+	ECINDDR = SPIAddrCycle[2];
+	SPIIndex = 0x00;
+
+	do
+	{
+		ECINDDR = *SPIDataPointer;
+		SPIIndex++;
+		SPIDataPointer++;
+
+		if ((SPIIndex%2)==0x00)
+		{
+			spi_indirect_cmd(SPICmd_ReadStatus);
+
+			while (1)						// waiting spi free
+			{
+				if ((ECINDDR&SPIStatus_BUSY)==0x00)
+				{
+					break;
+				}
+			}
+
+			if (SPIIndex!=0x00)
+			{
+				spi_indirect_cmd(SPICmd_AAIWordProgram);
+			}
+		}
+	}
+	while (SPIIndex!=0x00); 				// Send 256 bytes
+
+	spi_indirect_cmd(SPICmd_WRDI);
+	WNCKR = 0x00;					// Delay 15.26 us
+	WNCKR = 0x00;					// Delay 15.26 us
+	WNCKR = 0x00;					// Delay 15.26 us
+	WNCKR = 0x00;					// Delay 15.26 us
+	spi_indirect_exit();
+}
+
+
+#endif
+
+void OEM_BOOTBLOCK BBK_SwMirror(void)
+{
+	FLHCTRL3R = 0x08;
+	FLHCTRL3R = 0x18;				//bit3: enable spi I/F
+	ETWCFG=EWDKEYEN;		/* enable external WDT key */
+	EWDKEYR=0xFF;				/* external WDT reset */
+
+	while (1);				/* Wait for watch dog time-out */
+}
+
+#if 0
+//-----------------------------------------------------------------------------
+// The function of loading function to external ram 0x600 ~ 0x6FF
+//-----------------------------------------------------------------------------
+void OEM_BOOTBLOCK BBK_LoadSPIFucnToRam(FUNCT_PTR_V_V funcpoint)
+{
+	Tmp_XPntr = 0x600;
+	Tmp_code_pointer = funcpoint;
+	ITempB01 = 0x00;
+
+	do
+	{
+		*Tmp_XPntr = *Tmp_code_pointer;
+		Tmp_XPntr++;
+		Tmp_code_pointer++;
+		ITempB01++;
+	}
+	while (ITempB01!=0x00);
+}
+
+//-----------------------------------------------------------------------------
+// The function start address always at 0xFE00 (refer to link file)
+//-----------------------------------------------------------------------------
+void OEM_BOOTBLOCK BBK_Functo_0xFE00(void)
+{
+}
+#endif
+
+
+
+#ifdef BBK_CHECKSUM_SUPPORT
+
+//#pragma ot(8, SPEED)
+__attribute__((optimize("O0")))
+WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32 p_end_addr, ulong_32 p_checksum_H, ulong_32 p_checksum_L)
+{
+	BYTE S0,S1,S2;
+	WORD l_checksum;
+	WORD l_original_checksum;
+	ulong_32 total_byte_cnt = p_end_addr-p_start_addr+1;
+	l_checksum = 0;
+	l_original_checksum = 0;
+	ECINDAR3 = 0x40; // e-flsah
+	ECINDAR2 = (p_checksum_H >> 16) & 0xFF;
+	ECINDAR1 = (p_checksum_H >> 8) & 0xFF;
+	ECINDAR0 = (p_checksum_H) & 0xFF;
+	l_original_checksum = ECINDDR<<8;
+	//ECINDAR2 = (p_checksum_L >> 16) & 0xFF;
+	//ECINDAR1 = (p_checksum_L >> 8) & 0xFF;
+	ECINDAR0 = (p_checksum_L) & 0xFF;
+	l_original_checksum += ECINDDR;
+	//ECINDAR3 = 0x00;
+	// Start Address
+	S2 = (p_start_addr >> 16) & 0xFF;
+	S1 = (p_start_addr >> 8) & 0xFF;
+	S0 = (p_start_addr) & 0xFF;
+	// EC indirect read data
+	//ECINDAR3 = 0x40; // e-flsah
+	ECINDAR2 = S2;
+	ECINDAR1 = S1;
+	//ECINDAR0 = S0;
+
+	do
+	{
+		ECINDAR0 = S0;
+		l_checksum += ECINDDR;     // Data
+		S0++;
+
+		if (S0 == 0)
+		{
+			S1++;
+			ECINDAR1 = S1;
+
+			if (S1 == 0)
+			{
+				S2++;
+				ECINDAR2 = S2;
+			}
+		}
+	}
+	while (--total_byte_cnt);
+
+	ECINDAR3 = 0x40;
+	ECINDAR2 = 0x00;
+	//ITE_DBG01 = l_checksum;
+	//ITE_DBG02 = l_original_checksum;
+	l_original_checksum = l_original_checksum-l_checksum;
+	return (l_original_checksum);
+}
+
+
+void OEM_BOOTBLOCK BBK_CheckSumFailProcess(void)
+{
+	BBK_SwMirror();
+	//BBK_Recovery();
+}
+
+
+#endif
+static void OEM_BOOTBLOCK BBK_DisableGlobalInt(void)
+{
+	csr_clear(mstatus, MSTATUS_MIE);
+	csr_clear(mie, MIE_MEIE);
+	//csr_clear(mie, MIE_MEIE);
+}
+
+//------------------------------------------------------------------------------
+// The function of disable all interrupts
+//------------------------------------------------------------------------------
+void OEM_BOOTBLOCK BBK_DisableAllInterrupt(void)
+{
+	//EA = 0;
+	BBK_DisableGlobalInt();
+}
+
+void OEM_BOOTBLOCK BBK_ChangePLLFrequency(BYTE newsetting)
+{
+	BYTE ucTemp;
+	RSTS &= 0x3F; // Disable eSPI module
+	SET_MASK(ESGCTRL2,ESPIIPG);
+	ISR19 = 0x80;
+	IER19 = 0x80;
+
+	if (newsetting != PLLFREQR)
+	{
+		PLLCTRL = 0x01;
+		PLLFREQR=newsetting;
+		ucTemp = PLLCTRL; /* dummy read */
+		_cpu_sleep_inst_();
+	}
+
+	IER19 = 0x00;
+	ISR19 = 0x80;
+	RSTS |= 0x40; // Enable eSPI module
+}
+
+
+
+
