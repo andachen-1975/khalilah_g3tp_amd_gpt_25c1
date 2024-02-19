@@ -946,17 +946,17 @@
 	#define IOExtender_LANPwr_On()
 	#define IOExtender_LANPwr_Off()
 
-	#define IOExtender_McuRst_On()      	uIO_GPIO_Get_Reg1.bit.F_IO_MCU_RESET_ON=0;
-	#define IOExtender_McuRst_Off()     	uIO_GPIO_Get_Reg1.bit.F_IO_MCU_RESET_ON=1;
+	#define IOExtender_McuRst_On()      	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
+	#define IOExtender_McuRst_Off()     	SET_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
 
-	#define IOExtender_PanelRst_On()    	uIO_GPIO_Get_Reg1.bit.F_IO_PANEL_RESET_ON=1;
-	#define IOExtender_PanelRst_Off()   	uIO_GPIO_Get_Reg1.bit.F_IO_PANEL_RESET_ON=0;
+	#define IOExtender_PanelRst_On()    	SET_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
+	#define IOExtender_PanelRst_Off()   	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
 
-	#define IOExtender_PwmOutputEn_On()     uIO_GPIO_Get_Reg1.bit.F_IO_PWM_Output_EN=1;
-	#define IOExtender_PwmOutputEn_Off()    uIO_GPIO_Get_Reg1.bit.F_IO_PWM_Output_EN=0;
+	#define IOExtender_PwmOutputEn_On()     SET_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
+	#define IOExtender_PwmOutputEn_Off()    CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
 
-	#define IOExtender_TPLED_On()       	uIO_GPIO_Get_Reg1.bit.F_IO_TP_LED_ON=0;
-	#define IOExtender_TPLED_Off()      	uIO_GPIO_Get_Reg1.bit.F_IO_TP_LED_ON=1;
+	#define IOExtender_TPLED_On()       	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
+	#define IOExtender_TPLED_Off()      	SET_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
 
 #endif
 

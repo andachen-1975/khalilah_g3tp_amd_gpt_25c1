@@ -2621,7 +2621,7 @@ void CheckMCLKSetAMP(void)
 {
 	if (SystemIsS0)
 	{
-		if ((uSys_Misc3.bit.AmpVerbTBOk) && (!uSys_Misc3.bit.Amp1KDone))
+		if (IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk) && IS_MASK_CLEAR(u8Sys_Misc3,Amp1KDone))
 		{
 			Set_Amp_Command(0,StartOnly_Cmd);
 			Set_Amp_Command(1,StartOnly_Cmd);
@@ -2632,12 +2632,12 @@ void CheckMCLKSetAMP(void)
 			DelayXms(10);
 			Set_Amp_Command(0,ShutDown_Cmd);
 			Set_Amp_Command(1,ShutDown_Cmd);
-			uSys_Misc3.bit.Amp1KDone=1;
+			SET_MASK(u8Sys_Misc3,Amp1KDone);
 			uAMP_State.bit.F_AMP1_KAlreadyInit=1;
 			uAMP_State.bit.F_AMP_StartupMono=0;
 		}
 
-		if (Read_EAPD()	&& (uSys_Misc3.bit.AmpVerbTBOk)
+		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk))
 			&& uAMP_State.bit.F_AMP1_KAlreadyInit
 			&& ((!uAMP_State.bit.F_AMP_StartupMono))
 		{
@@ -2646,7 +2646,7 @@ void CheckMCLKSetAMP(void)
 			uAMP_State.bit.F_AMP_StartupMono=1;
 		}
 
-		else if (!Read_EAPD() && (uSys_Misc3.bit.AmpVerbTBOk)
+		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk))
 				&& uAMP_State.bit.F_AMP1_KAlreadyInit
 				&& uAMP_State.bit.F_AMP_StartupMono)
 		{

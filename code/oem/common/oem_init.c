@@ -496,14 +496,14 @@ void OemFWInitialize(void)
 #endif
 
 #ifdef HP_SMARTAMP
-	uSmart_Amp_Status.byte = 0;
+	u8Smart_Amp_Status = 0;
 	if (IS_SPEAKER_FG())
 	{
-		uSmart_Amp_Status.bit.F_SpeakerFG=1;
+		SET_MASK(u8Smart_Amp_Status,SpeakerFG);
 	}
 	else
 	{
-		uSmart_Amp_Status.bit.F_SpeakerZylux=1;
+		CLEAR_MASK(u8Smart_Amp_Status,SpeakerZylux);
 	}
 
 	/*
@@ -735,7 +735,7 @@ void InitOemVariable(void)
  */
 void Hook_ECExitFollowMode(void)
 {
-    
+
 }
 
 

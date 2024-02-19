@@ -680,20 +680,20 @@ UINT8 G3_Rtc_Reset_Complete(void)
 }
 
 UINT8 hook_seq_on_gpio1(void)
-{	
+{
 	Hook_SMIOFF();
 	Hook_SCIOFF();
 	return 1;
 }
 UINT8 hook_seq_on_gpio2(void)
-{	
+{
 	Hook_A20ON();
 	Hook_KBRSTOFF();
 	return 1;
 }
 
 UINT8 hook_seq_off_gpio1(void)
-{	
+{
 #if (ESPI_INTERFACE_SUPPORT)
 	Hook_KBRSTOFF();
 #else
@@ -705,7 +705,7 @@ UINT8 hook_seq_off_gpio1(void)
 }
 
 UINT8 hook_seq_off_gpio2(void)
-{	
+{
 #if (ESPI_INTERFACE_SUPPORT)
 #else
 	Hook_SMIOFF();
@@ -757,7 +757,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	//{ Hook_SMIOFF, 		    			0,	  	0, 	},
 	//{ Hook_SCIOFF, 		    			0,	  	0, 	},
 	{ hook_seq_on_gpio1, 		    			0,	  	0, 	},
-	
+
 	{ PF_PCH_PROCHOT_OFF,   			0,      	0, 	},
 	{ PF_DNBSWON_ON, 				80,    	0,  	},
 #if (ESPI_INTERFACE_SUPPORT)
@@ -799,11 +799,11 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_LANPOWER_OFF,      			0,		0,  	},
 	{ PF_USB_OFF, 		   			10,		0,  	},
 	{ PF_MAINON_OFF, 	    			1,		0,  	},
-		
+
 	{ hook_seq_off_gpio1,					0,		0,	},
 	{ hook_seq_off_gpio2,					0,		0,	},
 
-	
+
 	{ PF_Check_ACPRESENT,   			0,      	0,  	},
 	{ PF_SUSON_OFF, 	    				0,		0,  	},
 	{ PF_PCH_PROCHOT_OFF,   			0,      	0,  	},
@@ -1391,7 +1391,7 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	uBAT1_Misc3.bit.F_SCU_mode=0;
 	uFactory_LED_Flag.byte = 0;
-	uSys_Misc3.bit.F_AmpVerbTBOk=0;
+	CLEAR_MASK(u8Sys_Misc3,AmpVerbTBOk);
 
 #if (HP_BLT_SUPPORT)
 	uBAT1_AlertMsg.byte = 0;
@@ -2353,7 +2353,7 @@ void EnterDeepSleep(void)
 			EnableHWPGWakeEvent();
 
 #if (IO8013_SUPPORT)
-		if (IS_MASK_SET(uIO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
 		{
 			IOExtender_IntEnable();
 		}
@@ -2554,7 +2554,7 @@ void EnterDeepSleep(void)
 
 
 #if (IO8013_SUPPORT)
-		if (IS_MASK_SET(uIO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
 		{
 			IOExtender_IntDisable();
 		}
@@ -3687,30 +3687,30 @@ void Oem_CamCtrl(void)
 			if (!u8Shutter_Gatting_Time)
 			{
 				SET_MASK(GCR34,CAMINCTL);
-				uShutter_Ctrl.bit.F_CamOff=0;
+				CLEAR_MASK(u8Shutter_Control,cam_off);
 
-				if (uShutter_Ctrl.bit.F_CamResend)
+				if (IS_MASK_SET(u8Shutter_Control,cam_resend))
 				{
-					uShutter_Ctrl.bit.F_CamResend=0;
+					CLEAR_MASK(u8Shutter_Control,cam_resend);
 					SET_MASK(GCR34,RSDENB);
 				}
 
 				if (IS_MASK_SET(GCR34,SHUTTER_STAT))
 				{
-					uShutter_Ctrl.bit.F_CamOff=1;
+					SET_MASK(u8Shutter_Control,cam_off);
 				}
 			}
 		}
 		else
 		{
-			if (IS_MASK_SET(GCR34,SHUTTER_STAT)!=(uShutter_Ctrl.bit.F_CamOff))
+			if (IS_MASK_SET(GCR34,SHUTTER_STAT)!=IS_MASK_SET(u8Shutter_Control,cam_off))
 			{
-				uShutter_Ctrl.bit.F_CamOff=0;
+				CLEAR_MASK(u8Shutter_Control,cam_off);
 				uSYS_Flag.bit.F_Camers_Status=0;
 
 				if (IS_MASK_SET(GCR34,SHUTTER_STAT))
 				{
-					uShutter_Ctrl.bit.F_CamOff=1;
+					SET_MASK(u8Shutter_Control,cam_off);
 					uSYS_Flag.bit.F_Camers_Status=1;
 				}
 

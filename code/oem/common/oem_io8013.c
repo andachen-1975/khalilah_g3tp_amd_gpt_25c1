@@ -46,9 +46,9 @@ void IOExtender_Init(void)
 	 * 1. read back gpi value ,
 	 * 2. ~ value and write to IO_GPIOCR
 	 */
-	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOIR, &uGPI_PIN_STATUS, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOIR, &u8GPI_Pin_Status, 0)) { return; }
 
-	uGPI_PIN_STATUS = uGPI_PIN_STATUS&0x21;
+	u8GPI_Pin_Status = u8GPI_Pin_Status&0x21;
 	/* Set GPI interrupt Enable        GP7, GP7, GP5, GP4  ;  GP3, GP2, GP1, GP0 */
 	data1 = 0x21;                   /*  0    0    1    0   ;   0    0    0    1  */
 
@@ -59,19 +59,19 @@ void IOExtender_Init(void)
 
 	if (SystemIsS5)
 	{
-		uGPO_PIN_STATUS = 0x00;
+		u8GPO_Pin_Status = 0x00;
 	}
 	else
 	{
-		uGPO_PIN_STATUS = 0x80;
+		u8GPO_Pin_Status = 0x80;
 	}
 
 	/* Set GPO STATUS. */
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &uGPO_PIN_STATUS, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status, 0)) { return; }
 
-	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8bGPO_Pin_Status_Mirror, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status_Mirror, 0)) { return; }
 
-	SET_MASK(uIO_Status0,IO_InitOK);
+	SET_MASK(u8IO_Status0,IO_InitOK);
 	return ;
 }
 
@@ -87,16 +87,16 @@ void IOExtender_Service(void)
 		return;
 	}
 
-	if (IS_MASK_SET(uIO_Status0,IO_Stop))
+	if (IS_MASK_SET(u8IO_Status0,IO_Stop))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(uIO_Status0,IO_InitOK+IO_InitFail))
+	if (IS_MASK_CLEAR(u8IO_Status0,IO_InitOK+IO_InitFail))
 	{
 		IOExtender_Init();
 
-		if (IS_MASK_CLEAR(uIO_Status0,IO_InitOK))
+		if (IS_MASK_CLEAR(u8IO_Status0,IO_InitOK))
 		{
 			u8IO_delayTimer0++;
 			IO_RstOn();
@@ -107,13 +107,13 @@ void IOExtender_Service(void)
 
 		if (u8IO_delayTimer0>10)
 		{
-			SET_MASK(uIO_Status0,IO_InitFail);
+			SET_MASK(u8IO_Status0,IO_InitFail);
 		}
 
 		return;
 	}
 
-	if (IS_MASK_SET(uIO_Status0,IO_InitFail))
+	if (IS_MASK_SET(u8IO_Status0,IO_InitFail))
 	{
 		return;
 	}
@@ -124,9 +124,9 @@ void IOExtender_Service(void)
 		 * 1. read back gpi value ,
 		 * 2. ~ value and write to IO_GPIOCR
 		 */
-		if (bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOIR, &uGPI_PIN_STATUS, 0))
+		if (bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOIR, &u8GPI_Pin_Status, 0))
 		{
-			uGPI_PIN_STATUS = uGPI_PIN_STATUS&0x21;
+			u8GPI_Pin_Status = u8GPI_Pin_Status&0x21;
 		}
 		else
 		{
@@ -137,20 +137,20 @@ void IOExtender_Service(void)
 	{
 	}
 
-	if (u8bGPO_Pin_Status_Mirror!=uGPO_PIN_STATUS)
+	if (u8GPO_Pin_Status_Mirror!=u8GPO_Pin_Status)
 	{
-		if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &uGPO_PIN_STATUS, 0)) { return; }
+		if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status, 0)) { return; }
 
-		if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8bGPO_Pin_Status_Mirror, 0)) { return; }
+		if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status_Mirror, 0)) { return; }
 	}
 }
 
 
 BYTE IO_Externder_Wr(void)
 {
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &uGPO_PIN_STATUS, 0)) { return 0; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status, 0)) { return 0; }
 
-	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8bGPO_Pin_Status_Mirror, 0)) { return 0;  }
+	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status_Mirror, 0)) { return 0;  }
 
 	return 1;
 }

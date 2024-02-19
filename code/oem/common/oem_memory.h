@@ -10,19 +10,17 @@
  */
 
 /*
- * [Kernel Memory Rang] 0x00080000 ~ 0x000801FF 512 bytes
+ * [Kernel Memory Range] 0x00080000 ~ 0x000801FF 512 bytes
  *
  * 0x00080000-0x000800FF   Kernel code RAM 0
  * 0x00080100-0x000801FF   Kernel code RAM 1
  *
- * [OEM Memory Rang] 0x00080200 ~ 0x00080FFF 3.5K bytes
+ * [OEM Memory Range] 0x00080200 ~ 0x00081FFF 7K bytes
  *
  * 0x00080200-0x000802FF   OEM RAM 2
  * 0x00080300-0x000803FF   OEM RAM 3
  * 0x00080400-0x000804FF   OEM RAM 4
  * 0x00080500-0x000805FF   OEM RAM 5
- * 0x00080600-0x000806FF   OEM RAM 6
- * 0x00080700-0x000807FF   OEM RAM 7
 
  * 0x00080800-0x000808FF   OEM RAM 8
  * 0x00080900-0x000809FF   OEM RAM 9
@@ -32,6 +30,27 @@
  * 0x00080D00-0x00080DFF   OEM RAM D
  * 0x00080E00-0x00080EFF   OEM RAM E
  * 0x00080F00-0x00080FFF   OEM RAM F
+ * 0x00081000-0x000810FF   OEM RAM 10
+ * 0x00081100-0x000811FF   OEM RAM 11
+ * 0x00081200-0x000812FF   OEM RAM 12
+ * 0x00081300-0x000813FF   OEM RAM 13
+ * 0x00081400-0x000814FF   OEM RAM 14
+ * 0x00081500-0x000815FF   OEM RAM 15
+ * 0x00081600-0x000816FF   OEM RAM 16
+ * 0x00081700-0x000817FF   OEM RAM 17
+ * 0x00081800-0x000818FF   OEM RAM 18
+ * 0x00081900-0x000819FF   OEM RAM 19
+ * 0x00081A00-0x00081AFF   OEM RAM 1A
+ * 0x00081B00-0x00081BFF   OEM RAM 1B
+ * 0x00081C00-0x00081CFF   OEM RAM 1C
+ * 0x00081D00-0x00081DFF   OEM RAM 1D
+ * 0x00081E00-0x00081EFF   OEM RAM 1E
+ * 0x00081F00-0x00081FFF   OEM RAM 1F
+ *
+ * [OEM Memory Range] 0x00080600 ~ 0x000807FF 512 bytes
+ *
+ * 0x00080600-0x000806FF   OEM RAM 6
+ * 0x00080700-0x000807FF   OEM RAM 7
  *
  *---------------------------------------------------------------------------*/
 #ifndef OEM_MEMORY_H
@@ -45,8 +64,6 @@
 #define OEMRAM3                 EC_RAMBase+0x0300   // EC_RAMBase+0x0300
 #define OEMRAM4                 EC_RAMBase+0x0400   // EC_RAMBase+0x0400
 #define OEMRAM5                 EC_RAMBase+0x0500   // EC_RAMBase+0x0500
-#define OEMRAM6                 EC_RAMBase+0x0600   // EC_RAMBase+0x0600
-#define OEMRAM7                 EC_RAMBase+0x0700   // EC_RAMBase+0x0700
 
 #define OEMRAM8                 EC_RAMBase+0x0800   // EC_RAMBase+0x0800
 #define OEMRAM9                 EC_RAMBase+0x0900   // EC_RAMBase+0x0900
@@ -841,46 +858,29 @@ typedef volatile union _Bat1_State
 #define u8BAT1_Volt_H           ECMEM_U8(OEMRAM3+0x88)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _Sys_Misc3
-{
-    UINT8 byte;
-    struct
-    {
+#define u8Sys_Misc3             ECMEM_U8(OEMRAM3+0x89)
 #ifdef HP_BEEPSOUND_RTK
-        FIELD F_RTKAmpInit:     1;	/* bit0 */
-        FIELD F_RTKAmpBeep:     1;	/* bit1 */
-        FIELD F_RTKAmpBeepOn:   1;	/* bit2 */
-        FIELD reserved:         1;	/* bit3 */
+#define RTKAmpInit              BIT0	/* bit0 */
+#define RTKAmpBeep              BIT1	/* bit1 */
+#define RTKAmpBeepOn            BIT2	/* bit2 */
 #endif /* HP_BEEPSOUND_RTK */
 #ifdef HP_SMARTAMP
-        FIELD F_Amp1InitOK:     1;	/* bit0 */
-        FIELD F_Amp2InitOK:     1;	/* bit1 */
-        FIELD F_Amp1InitFail:   1;	/* bit2 */
-        FIELD F_Amp2InitFail:   1;	/* bit3 */
+#define Amp1InitOK              BIT0	/* bit0 */
+#define Amp2InitOK     	        BIT1    /* bit1 */
+#define Amp1InitFail            BIT2	/* bit2 */
+#define Amp2InitFail            BIT3	/* bit3 */
 #endif /* HP_SMARTAMP */
-        FIELD F_AmpDataExist:   1;	/* bit4 */
-        FIELD reserved5:        1;	/* bit5 */
-        FIELD F_Amp1KDone:      1;	/* bit6 */
-        FIELD F_AmpVerbTBOk:    1;	/* bit7 */
-    } bit;
-}U_Sys_Misc3;
-#define uSys_Misc3			    (*((U_Sys_Misc3 *)(OEMRAM3+0x89)))
-#define u8Sys_Misc3             ECMEM_U8(OEMRAM3+0x89)
+#define AmpDataExist            BIT4	/* bit4 */
+#define Amp1KDone               BIT6	/* bit6 */
+#define AmpVerbTBOk             BIT7	/* bit7 */
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8CPU_Present_Count     ECMEM_U8(OEMRAM3+0x8A)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _SmartAmp_Status
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_SpeakerFG:      1;	/* bit0 */
-        FIELD F_SpeakerZylux:   1;	/* bit1 */
-        FIELD reserved:         6;	/* bit2-bit7 */
-    } bit;
-}U_SmartAmp_Status;
-#define uSmart_Amp_Status		(*((U_SmartAmp_Status *)(OEMRAM3+0x88)))
+#define u8Smart_Amp_Status      ECMEM_U8(OEMRAM3+0x8B)
+#define SpeakerFG               BIT0
+#define SpeakerZylux            BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Power_Source           ECMEM_U8(OEMRAM3+0x8C)  /* _PSR */
@@ -3898,118 +3898,63 @@ typedef struct _PD_I2C_DATA_BUF
 
 #if (ITEMCU_UPDATE_SUPPORT)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_CTRL0
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_MCU_ROM_VER:    1;	/* bit0 */
-        FIELD F_MCU_FW_VER:     1;	/* bit1 */
-        FIELD F_MCU_INIT_DONE:  1;	/* bit2 */
-        FIELD F_MCU_GETR0_DONE: 1;	/* bit3 */
-        FIELD F_MCU_UPDATE_R0:  1;	/* bit4 */
-        FIELD reserved:         1;	/* bit5 */
-        FIELD F_MCU_UPDATE:     1;	/* bit6 */
-        FIELD F_MCU_INIT_FAIL:  1;	/* bit7 */
-    } bit;
-}U_MCU_CTRL0;
-#define u8MCU_CTRL0             (*((U_MCU_CTRL0 *)(OEMRAM11+0x84)))
+#define	u8MCU_CTRL0 			ECMEM_U8(OEMRAM11+0x84)
+#define MCU_ROM_VER    	        BIT0    /* bit0 */
+#define MCU_FW_VER     	        BIT1    /* bit1 */
+#define MCU_INIT_DONE  	        BIT2    /* bit2 */
+#define MCU_GETR0_DONE 	        BIT3    /* bit3 */
+#define MCU_UPDATE_R0  	        BIT4    /* bit4 */
+#define MCU_UPDATE     	        BIT6    /* bit6 */
+#define MCU_INIT_FAIL  	        BIT7    /* bit7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_CTRL1
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_BiosHasR0:      1;	/* bit0 */
-        FIELD reserved:         7;	/* bit[7:1] */
-    } bit;
-}U_MCU_CTRL1;
-#define u8MCU_CTRL1              (*((U_MCU_CTRL1 *)(OEMRAM11+0x85)))
+#define	u8MCU_CTRL1 			ECMEM_U8(OEMRAM11+0x85)
+#define BiosHasR0               BIT0
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define	u8MCU_CTRL2 				ECMEM_U8(OEMRAM11+0x86)
+#define	u8MCU_CTRL2 			ECMEM_U8(OEMRAM11+0x86)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_SYS_MISC4
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_McuHasR0:       1;	/* bit0 */
-        FIELD F_McuHasWrongR0:  1;	/* bit1 */
-        FIELD reserved:         1;	/* bit[3:2] */
-        FIELD F_McuR0InitOK:    1;	/* bit4 */
-        FIELD F_McuR0InitFail:  1;	/* bit5 */
-        FIELD reserved6:         1;	/* bit[7:6] */
-    } bit;
-}U_MCU_SYS_MISC4;
-#define u8MCU_SYS_Misc4         (*((U_MCU_SYS_MISC4 *)(OEMRAM11+0x87)))
+#define	u8MCU_SYS_Misc4 	    ECMEM_U8(OEMRAM11+0x87)
+#define McuHasR0                BIT0
+#define McuHasWrongR0           BIT1
+#define McuR0InitOK             BIT4
+#define McuR0InitFail           BIT5
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8MCU_Pwr_Status 		ECMEM_U8(OEMRAM11+0x88)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_SYS_MISC3
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Amp1InitOK:     1;	/* bit0 */
-        FIELD F_Amp2InitOK:     1;	/* bit1 */
-        FIELD F_Amp1InitFail:   1;	/* bit2 */
-        FIELD F_Amp2InitFail:   1;	/* bit3 */
-        FIELD F_AmpDataExist:   1;	/* bit4 */
-        FIELD F_AmpPwrOn:       1;	/* bit5 */
-        FIELD F_Amp1KDone:      1;	/* bit6 */
-        FIELD F_AmpVerbTBOk:    1;	/* bit7 */
-    } bit;
-}U_MCU_SYS_MISC3;
-#define u8MCU_SYS_Misc3         (*((U_MCU_SYS_MISC3 *)(OEMRAM11+0x89)))
+#define	u8MCU_SYS_Misc3 	    ECMEM_U8(OEMRAM11+0x89)
+//#define Amp1InitOK     	        BIT0    /* bit0 */
+//#define Amp2InitOK     	        BIT1    /* bit1 */
+//#define Amp1InitFail   	        BIT2    /* bit2 */
+//#define Amp2InitFail   	        BIT3    /* bit3 */
+//#define AmpDataExist   	        BIT4    /* bit4 */
+//#define AmpPwrOn       	        BIT5    /* bit5 */
+//#define Amp1KDone      	        BIT6    /* bit6 */
+//#define AmpVerbTBOk    	        BIT7    /* bit7 */
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_AMPID
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_SpeakerFG:      1;	/* bit0 */
-        FIELD F_SpeakerZylux:   1;	/* bit1 */
-        FIELD Reserved:         6;	/* bit[7:2] */
-    } bit;
-}U_MCU_AMPID;
-#define u8MCU_AmpId               (*((U_MCU_AMPID *)(OEMRAM11+0x8A)))
+#define	u8MCU_AmpId 		    ECMEM_U8(OEMRAM11+0x8A)
+//#define SpeakerFG               BIT0
+//#define SpeakerZylux            BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_SETAMPSTEP
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_AMP1_KAlreadyInit:  1;	/* bit0 */
-        FIELD F_AMP_StartupMono:    1;	/* bit1 */
-        FIELD Reserved:             6;	/* bit[7:2] */
-    } bit;
-}U_MCU_SETAMPSTEP;
-#define uMCU_Set_AMP_Step         (*((U_MCU_SETAMPSTEP *)(OEMRAM11+0x8B)))
+#define	u8MCU_Set_AMP_Step 		ECMEM_U8(OEMRAM11+0x8B)
+#define AMP1_KAlreadyInit       BIT0
+#define AMP_StartupMono         BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_DBG0
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_FORCE_ROM_CLR:          1;	/* bit0 */
-        FIELD F_FORCE_Triger_Flash_Cmd: 1;	/* bit1 */
-        FIELD F_FORCE_R0_CLR:           1;	/* bit2 */
-        FIELD Reserved:                 5;	/* bit[7:3] */
-    } bit;
-}U_MCU_DBG0;
-#define uMCU_DBG0               (*((U_MCU_DBG0 *)(OEMRAM11+0x8C)))
+#define	u8MCU_DBG0 				ECMEM_U8(OEMRAM11+0x8C)
+#define FORCE_ROM_CLR           BIT0
+#define FORCE_Triger_Flash_Cmd  BIT1
+#define FORCE_R0_CLR            BIT2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8MCU_DBG1 				ECMEM_U8(OEMRAM11+0x8D)
@@ -4018,22 +3963,15 @@ typedef volatile union _MCU_DBG0
 #define	u8MCU_SyncTime 			ECMEM_U8(OEMRAM11+0x90)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _MCU_GPIO_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_GPIO_SPEFAKER_FG:   1;	/* bit0 */
-        FIELD F_GPIO_EAPD:          1;	/* bit1 */
-        FIELD F_GPIO_5vS5:          1;	/* bit2 */
-        FIELD F_GPIO_Pltrst:        1;	/* bit3 */
-        FIELD F_GPIO_SusB:          1;	/* bit4 */
-        FIELD F_GPIO_SusC:          1;	/* bit5 */
-        FIELD F_GPIO_VerbReady:     1;	/* bit6 */
-        FIELD F_GPIO_Valid:         1;	/* bit7 */
-    } bit;
-}U_MCU_GPIO_STS;
-#define uMCU_GPIO_State         (*((U_MCU_GPIO_STS *)(OEMRAM11+0x91)))
+#define	u8MCU_GPIO_State 		ECMEM_U8(OEMRAM11+0x91)
+#define GPIO_SPEFAKER_FG        BIT0
+#define GPIO_EAPD               BIT1
+#define GPIO_5VS5               BIT2
+#define GPIO_PltRst             BIT3
+#define GPIO_SusB               BIT4
+#define GPIO_SusC               BIT5
+#define GPIO_VerbReady          BIT6
+#define GPIO_Valid              BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8MCU_RetryCount 		ECMEM_U8(OEMRAM11+0x92)
@@ -4068,142 +4006,72 @@ typedef struct _MCU_DATA
 
 #if (IO8013_SUPPORT)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IO_STATUS0
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IO_InitOK:      1;	/* bit0 */
-        FIELD F_IO_InitFail:    1;	/* bit1 */
-        FIELD reserved:         5;	/* bit[6:2] */
-        FIELD F_IO_Stop:        1;	/* bit7 */
-    } bit;
-}U_IO_STATUS0;
-#define uIO_Status0             (*((U_IO_STATUS0 *)(OEMRAM11+0xB0)))
+#define u8IO_Status0            ECMEM_U8(OEMRAM11+0xB0)
+#define IO_InitOK               BIT0
+#define IO_InitFail             BIT1
+#define IO_Stop                 BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8IO_KeyRead             ECMEM_U8(OEMRAM11+0xB1)
-#define u8IO_Key_Status2          ECMEM_U8(OEMRAM11+0xB2)
+#define u8IO_KeyRead            ECMEM_U8(OEMRAM11+0xB1)
+#define u8IO_Key_Status2        ECMEM_U8(OEMRAM11+0xB2)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IO_GPIOCTRL0
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IO_IAP_BOOT_STATUS_ON:  1;	/* bit0 */
-        FIELD reserved:                 2;	/* bit[2:1] */
-        FIELD F_IO_ISP_BOOT_CTRL_ON:    1;	/* bit3 */
-        FIELD reserved4:                4;	/* bit[7:4] */
-    } bit;
-}U_IO_GPIOCTRL0;
-#define uIO_GPIO_Get_Reg0          (*((U_IO_GPIOCTRL0 *)(OEMRAM11+0xB3)))
+#define u8IO_GPIO_Get_Reg0      ECMEM_U8(OEMRAM11+0xB3)
+//#define IO_IAP_BOOT_STATUS_ON   BIT0
+//#define IO_ISP_BOOT_CTRL_ON     BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IO_GPIOCTRL1
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IO_TP_LED_ON:       1;	/* bit0 */
-        FIELD reserved:             1;	/* bit1 */
-        FIELD F_IO_PWM_Output_EN:   1;	/* bit2 */
-        FIELD F_IO_PANEL_RESET_ON:  1;	/* bit3 */
-        FIELD F_IO_KB_GPO1_ON:      1;	/* bit4 */
-        FIELD F_IO_MCU_RESET_ON:    1;	/* bit5 */
-        FIELD reserved4:            2;	/* bit[7:6] */
-    } bit;
-}U_IO_GPIOCTRL1;
-#define uIO_GPIO_Get_Reg1          (*((U_IO_GPIOCTRL1 *)(OEMRAM11+0xB4)))
+#define u8IO_GPIO_Get_Reg1      ECMEM_U8(OEMRAM11+0xB4)
+//#define IO_TP_LED_ON            BIT0
+//#define IO_PWM_OUT_EN           BIT2
+//#define IO_PANEL_RST_ON         BIT3
+//#define IO_KB_GPO1_ON           BIT4
+//#define IO_MCU_RST_ON           BIT5
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IO_GPIOCTRL0WR
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IO_IAP_BOOT_STATUS_ON:  1;	/* bit0 */
-        FIELD reserved:                 2;	/* bit[2:1] */
-        FIELD F_IO_ISP_BOOT_CTRL_ON:    1;	/* bit3 */
-        FIELD reserved4:                4;	/* bit[7:4] */
-    } bit;
-}U_IO_GPIOCTRL0WR;
-#define uIO_GPIO_Set_Reg0       (*((U_IO_GPIOCTRL0WR *)(OEMRAM11+0xB5)))
+#define u8IO_GPIO_Set_Reg0      ECMEM_U8(OEMRAM11+0xB5)
+#define IO_IAP_BOOT_STATUS_ON   BIT0
+#define IO_ISP_BOOT_CTRL_ON     BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IO_GPIOCTRL1WR
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IO_TP_LED_ON:       1;	/* bit0 */
-        FIELD reserved:             1;	/* bit1 */
-        FIELD F_IO_PWM_Output_EN:   1;	/* bit2 */
-        FIELD F_IO_PANEL_RESET_ON:  1;	/* bit3 */
-        FIELD F_IO_KB_GPO1_ON:      1;	/* bit4 */
-        FIELD F_IO_MCU_RESET_ON:    1;	/* bit5 */
-        FIELD reserved6:            2;	/* bit[7:6] */
-    } bit;
-}U_IO_GPIOCTRL1WR;
-#define uIO_GPIO_Set_Reg1       (*((U_IO_GPIOCTRL1WR *)(OEMRAM11+0xB6)))
+#define u8IO_GPIO_Set_Reg1      ECMEM_U8(OEMRAM11+0xB6)
+#define IO_TP_LED_ON            BIT0
+#define IO_PWM_OUT_EN           BIT2
+#define IO_PANEL_RST_ON         BIT3
+#define IO_KB_GPO1_ON           BIT4
+#define IO_MCU_RST_ON           BIT5
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8IO_delayTimer0          ECMEM_U8(OEMRAM11+0xB7)
-#define u8IO_delayTimer1          ECMEM_U16(OEMRAM11+0xB8)
+#define u8IO_delayTimer0        ECMEM_U8(OEMRAM11+0xB7)
+#define u8IO_delayTimer1        ECMEM_U16(OEMRAM11+0xB8)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _GPI_PIN_STATUS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD GPI0_WWAN_DET:        1;	/* bit0 */
-        FIELD reserved:             4;	/* bit[4:1] */
-        FIELD GPI5_DISABLE_KB:      1;	/* bit5 */
-        FIELD reserved:             2;	/* bit[7:6] */
-    } bit;
-}U_GPI_PIN_STATUS;
-#define uGPI_PIN_STATUS         (*((U_GPI_PIN_STATUS *)(OEMRAM11+0xBA)))
+#define u8GPI_Pin_Status        ECMEM_U8(OEMRAM11+0xBA)
+#define GPI0_WWAN_DET           BIT0
+#define GPI5_DISABLE_KB         BIT5
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _GPO_PIN_STATUS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD reserved:             1;	/* bit0 */
-        FIELD GPO1_WWAN_PWR_OFF:    1;	/* bit1 */
-        FIELD GPO2_ISH_PWR_OFF:     1;	/* bit2 */
-        FIELD GPO3_TP_DISABLE:      1;	/* bit3 */
-        FIELD GPO4_CAPSLED:         1;	/* bit4 */
-        FIELD reserved5: 	        1;	/* bit5 */
-        FIELD GPO6_TS_OFF:          1;	/* bit6 */
-        FIELD GPO7_TS_RST:          1;	/* bit7 */
-    } bit;
-}U_GPO_PIN_STATUS;
-#define uGPO_PIN_STATUS         (*((U_GPO_PIN_STATUS *)(OEMRAM11+0xBB)))
+#define u8GPO_Pin_Status        ECMEM_U8(OEMRAM11+0xBB)
+#define GPO1_WWAN_PWR_OFF       BIT1
+#define GPO2_ISH_PWR_OFF        BIT2
+#define GPO3_TP_DISABLE         BIT3
+#define GPO4_CAPSLED            BIT4
+#define GPO6_TS_OFF             BIT6
+#define GPO7_TS_RST             BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8bGPO_Pin_Status_Mirror  ECMEM_U8(OEMRAM11+0xBC)
+#define u8GPO_Pin_Status_Mirror ECMEM_U8(OEMRAM11+0xBC)
 #define u8IO_DBG                ECMEM_U8(OEMRAM11+0xBD)
 #endif // IO8013_SUPPORT
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _SHUTTER_CTRL
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_CamOff:         1;	/* bit0 */
-        FIELD F_CamResend: 	    1;	/* bit1 */
-        FIELD reserved: 	    6;	/* bit[7:2] PFT slave address*/
-    } bit;
-}U_SHUTTER_CTRL;
-#define uShutter_Ctrl           (*((U_SHUTTER_CTRL *)(OEMRAM11+0xD0)))
+#define	u8Shutter_Control	    ECMEM_U8(OEMRAM11+0xD0)
+#define cam_off                 BIT0
+#define cam_resend              BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8Shutter_Gatting_Time	ECMEM_U8(OEMRAM11+0xD1)

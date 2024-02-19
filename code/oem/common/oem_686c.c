@@ -1003,10 +1003,10 @@ void Hook_686C_Cmd_C0(void)
 	uSYS_Flag.bit.F_McuNeedupdate=0;
 	uSYS_Flag.bit.F_McuupdateDone=0;
 	uSYS_Flag.bit.F_McuupdateFail=0;
-	u8MCU_CTRL0.bit.F_MCU_UPDATE=1;
-	u8MCU_CTRL0.bit.F_MCU_ROM_VER=0;
-	u8MCU_CTRL0.bit.F_MCU_FW_VER=0;
-	u8MCU_CTRL0.bit.F_MCU_INIT_FAIL=0;
+	SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
+	CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
+	CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);
+	CLEAR_MASK(u8MCU_CTRL0,MCU_INIT_FAIL);
 	u8MCU_RetryCount = 0;
 #endif
 }
