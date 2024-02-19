@@ -56,11 +56,11 @@
  */
 extern void ResetSMBus(BYTE Channel);
 extern BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
-					 BYTE *Var, BYTE PECSupport);
+		     BYTE *Var, BYTE PECSupport);
 extern BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
-						 BYTE *Var, BYTE ForceBCNT);
+			 BYTE *Var, BYTE ForceBCNT);
 extern BYTE bWSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
-						 BYTE *Var, BYTE ByteCont, BYTE PECsupport);
+			 BYTE *Var, BYTE ByteCont, BYTE PECsupport);
 extern BYTE bSMBusSendByte(BYTE Channel, BYTE Addr, BYTE SData);
 extern BYTE bSMBusReceiveByte(BYTE Channel, BYTE Addr, BYTE *Var);
 extern void CalcCRC8(BYTE sourcebyte);
@@ -76,8 +76,7 @@ extern BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UI
  * structure
  * ****************************************************************************
  */
-typedef struct SMBusStruct
-{
+typedef struct SMBusStruct {
 	uchar_8 *SMBusCTL;
 	uchar_8 *SMBusADR;
 	uchar_8 *SMBusCMD;
@@ -91,8 +90,7 @@ typedef struct SMBusStruct
 	uchar_8 *SMBusPEC;
 } sSMBus;
 
-typedef struct ResetSMBusS
-{
+typedef struct ResetSMBusS {
 	uchar_8 *SMBusSTA;
 	uchar_8 *SMBusCTL2;
 	uchar_8 *SMBusPinCTL;

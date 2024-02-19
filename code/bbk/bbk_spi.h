@@ -30,7 +30,7 @@
 	//void BBK_LoadSPIFucnToRam(FUNCT_PTR_V_V funcpoint);
 	//void BBK_Functo_0xFE00(void);
 #endif
-void OEM_BOOTBLOCK BBK_Recovery(void);
+	void OEM_BOOTBLOCK BBK_Recovery(void);
 #ifdef BBK_CHECKSUM_SUPPORT
 	WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32 p_end_addr, ulong_32 p_checksum_H, ulong_32 p_checksum_L);
 	//WORD BBK_CalculateWordCheckSum(ulong_32 p_start_addr, ulong_32 p_end_addr, ulong_32 p_checksum_H, ulong_32 p_checksum_L);

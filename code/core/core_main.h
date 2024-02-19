@@ -51,10 +51,10 @@ void Timer1MinEvent(void);
 extern BYTE CheckEventPending(void);
 extern void service_extend_task(void);
 #ifdef CONFIG_UART_DEBUG
-	// Hank 201201201 +
-	void UART0_TX_Enable(void);
-	void Uart_TX(BYTE TX_Data);
-	// Hank 201201201 -
+// Hank 201201201 +
+void UART0_TX_Enable(void);
+void Uart_TX(BYTE TX_Data);
+// Hank 201201201 -
 #endif /* CONFIG_UART_DEBUG */
 
 #endif

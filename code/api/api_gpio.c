@@ -20,8 +20,7 @@
  * GPIO Configuration Table
  * ****************************************************************************
  */
-const sGPIOConfReg asGPIOConfReg[] =
-{
+const sGPIOConfReg asGPIOConfReg[] = {
 	/* Index,   Data Reg,   Control Reg,    Mirror Reg, Output Type BIT[x] */
 	/* Group A */
 	{ GPIOA0, &GPDRA, &GPCRA0, &GPDMRA, &GPOTA, BIT0 },
@@ -175,23 +174,19 @@ void GPIO_Operation_Mode(BYTE pin_index, BYTE pin_mode, BYTE pin_output_type)
 	*asGPIOConfReg[pin_index].GPIO_CtrlReg = pin_mode;
 
 	/* If GPIO operation mode is output. */
-	if ((pin_mode & OUTPUT) == OUTPUT)
-	{
+	if ((pin_mode & OUTPUT) == OUTPUT) {
 		/* Open-drain output */
-		if (pin_output_type == OutputType_Open_Drain)
-		{
+		if (pin_output_type == OutputType_Open_Drain) {
 			*asGPIOConfReg[pin_index].GPIO_OutputTypeReg |=
 				asGPIOConfReg[pin_index].GPIO_Ctrl_BIT;
 		}
 		/* Push-pull output */
-		else if (pin_output_type == OutputType_Push_Pull)
-		{
+		else if (pin_output_type == OutputType_Push_Pull) {
 			*asGPIOConfReg[pin_index].GPIO_OutputTypeReg &=
 				~asGPIOConfReg[pin_index].GPIO_Ctrl_BIT;
 		}
 		/* No output type control register */
-		else
-		{
+		else {
 			/* Do nothing */
 		}
 	}
@@ -224,20 +219,17 @@ void GPIO_Operation_Mode(BYTE pin_index, BYTE pin_mode, BYTE pin_output_type)
 void GPIO_Output_Ctrl(BYTE pin_index, BYTE pin_output_mode)
 {
 	/* Output high */
-	if (pin_output_mode == OutputMode_High)
-	{
+	if (pin_output_mode == OutputMode_High) {
 		*asGPIOConfReg[pin_index].GPIO_DataReg |=
 			asGPIOConfReg[pin_index].GPIO_Ctrl_BIT;
 	}
 	/* Output toggle */
-	else if (pin_output_mode == OutputMode_Inverse)
-	{
+	else if (pin_output_mode == OutputMode_Inverse) {
 		*asGPIOConfReg[pin_index].GPIO_DataReg ^=
 			asGPIOConfReg[pin_index].GPIO_Ctrl_BIT;
 	}
 	/* Output low */
-	else
-	{
+	else {
 		*asGPIOConfReg[pin_index].GPIO_DataReg &=
 			~asGPIOConfReg[pin_index].GPIO_Ctrl_BIT;
 	}
@@ -270,12 +262,9 @@ void GPIO_Output_Ctrl(BYTE pin_index, BYTE pin_output_mode)
 BYTE GPIO_Input_Status_Get(BYTE pin_index)
 {
 	if (IS_MASK_SET(*asGPIOConfReg[pin_index].GPIO_DataReg,
-					asGPIOConfReg[pin_index].GPIO_Ctrl_BIT))
-	{
+			asGPIOConfReg[pin_index].GPIO_Ctrl_BIT)) {
 		return (InputMode_High);
-	}
-	else
-	{
+	} else {
 		return (InputMode_Low);
 	}
 }
@@ -307,12 +296,9 @@ BYTE GPIO_Input_Status_Get(BYTE pin_index)
 BYTE GPIO_Mirror_Status_Get(BYTE pin_index)
 {
 	if (IS_MASK_SET(*asGPIOConfReg[pin_index].GPIO_MirrorReg,
-					asGPIOConfReg[pin_index].GPIO_Ctrl_BIT))
-	{
+			asGPIOConfReg[pin_index].GPIO_Ctrl_BIT)) {
 		return (Mirror_High);
-	}
-	else
-	{
+	} else {
 		return (Mirror_Low);
 	}
 }

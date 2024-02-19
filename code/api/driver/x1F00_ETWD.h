@@ -53,24 +53,23 @@
 
 //----------------------------------------------------------------------------
 //ETxPSR[1:0] ETxPS // External Timer 1~4 Prescaler Register
-enum _ETWD_Freq_enum
-{
-	ETPS_32_768_KHz = 0x00, //0
-	ETPS_1_024_KHz,         //1
-	ETPS_32_Hz,             //2
-	ETPS_8_MHz,             //3  /* only for external timer 2 ~ 8 */
-};
+enum _ETWD_Freq_enum {  
+   ETPS_32_768_KHz = 0x00, //0
+   ETPS_1_024_KHz,         //1
+   ETPS_32_Hz,             //2
+   ETPS_8_MHz,             //3  /* only for external timer 2 ~ 8 */
+	}; 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* External Timer/WDT Control Register */
 #define ETWCTRL ECReg(EC_Register_Base_Address + 0x1F05)
 //----------------------------------------------------------------------------
 #define ET3TC   BIT(7) /*(R/W)  Read : External Timer 3 Terminal Count */
-/*       Write: External Timer 3 Reset */
+                       /*       Write: External Timer 3 Reset */
 #define ET4TC   BIT(6) /*(R/W)  Read : External Timer 4 Terminal Count */
-/*       Write: External Timer 4 Reset */
+                       /*       Write: External Timer 4 Reset */
 #define EWDSCEN BIT(5) /*(R/W) External WDT Stop Count Enable,*/
-/*      This bit cannot be set until EWDSCMS bit is set to 1.*/
+	                   /*      This bit cannot be set until EWDSCMS bit is set to 1.*/
 #define EWDSCMS BIT(4) /*(R/W) External WDT Stop Count Mode Select */
 #define ET2TC   BIT(3) /*(R) External Timer 2 Terminal Count */
 #define ET2RST  BIT(2) /*(W) External Timer 2 Reset */

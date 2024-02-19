@@ -35,7 +35,7 @@
 	void OEM_BOOTBLOCK BBK_DisableCacheDma(void);
 	void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void);
 	void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void);
-	void OEM_BOOTBLOCK BBK_CacheDma(BYTE num, DWORD addr);
+	void OEM_BOOTBLOCK BBK_CacheDma(BYTE num,DWORD addr);
 	#ifdef BBK_PROTECT_SUPPORT
 		void OEM_BOOTBLOCK Protect_Eflash_Area(void);
 	#endif

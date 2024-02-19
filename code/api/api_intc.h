@@ -308,7 +308,7 @@
 #define Interrupt_INT165 165 // --
 #define Interrupt_INT166 166 // WKO[45] 
 #define Interrupt_INT167 167 // -- 
-
+	
 /*
  * ****************************************************************************
  *      [Group 21]          [Interrupt] [Description]
@@ -322,7 +322,7 @@
 #define Interrupt_INT173 173 // WKO[147] 
 #define Interrupt_INT174 174 // Debug UART  
 #define Interrupt_INT175 175 // External Timer 4 Interrupt 
-
+   
 /*
  * ****************************************************************************
  *      [Group 22]          [Interrupt] [Description]
@@ -336,7 +336,7 @@
 #define Interrupt_INT181 181 // I3C Master 2 
 #define Interrupt_INT182 182 // I3C Slave 1 
 #define Interrupt_INT183 183 // I3C Slave 2
-
+   
 /*
  * ****************************************************************************
  *      [Group 23]          [Interrupt] [Description]
@@ -350,7 +350,7 @@
 #define Interrupt_INT189 189 // WKO[155]
 #define Interrupt_INT190 190 // WKO[156]
 #define Interrupt_INT191 191 // WKO[157]
-
+    
 /*
  * ****************************************************************************
  *      [Group 24]          [Interrupt] [Description]
@@ -410,8 +410,7 @@ extern void INTC_Disable_IERx(BYTE interrup_index);
  * INTC registers struct
  * ****************************************************************************
  */
-typedef struct INTC_Reg
-{
+typedef struct INTC_Reg {
 	/*
 	 * Each bit determines whether its corresponding interrupt channel (INT7-0)
 	 * is masked or enabled.

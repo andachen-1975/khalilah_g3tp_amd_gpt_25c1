@@ -16,55 +16,33 @@
  * SMBus registers table
  * ****************************************************************************
  */
-const sSMBus asSMBus[] =
-{
-	{
-		&HOCTL_A, &TRASLA_A, &HOCMD_A, &HOSTA_A, &D0REG_A, &D1REG_A, &HOBDB_A,
-		&IER1, &ISR1, Int_SMBUS0, &PECERC_A
-	},
-	{
-		&HOCTL_B, &TRASLA_B, &HOCMD_B, &HOSTA_B, &D0REG_B, &D1REG_B, &HOBDB_B,
-		&IER1, &ISR1, Int_SMBUS1, &PECERC_B
-	},
-	{
-		&HOCTL_C, &TRASLA_C, &HOCMD_C, &HOSTA_C, &D0REG_C, &D1REG_C, &HOBDB_C,
-		&IER2, &ISR2, Int_SMBUS2, &PECERC_C
-	},
-	{
-		&HOCTL_D, &TRASLA_D, &HOCMD_D, &HOSTA_D, &D0REG_D, &D1REG_D, &HOBDB_D,
-		&IER0, &ISR0, Int_SMBUS3, &PECERC_D
-	},
-	{
-		&HOCTL_E, &TRASLA_E, &HOCMD_E, &HOSTA_E, &D0REG_E, &D1REG_E, &HOBDB_E,
-		&IER20, &ISR20, Int_SMBUS4, &PECERC_E
-	},
-	{
-		&HOCTL_F, &TRASLA_F, &HOCMD_F, &HOSTA_F, &D0REG_F, &D1REG_F, &HOBDB_F,
-		&IER20, &ISR20, Int_SMBUS5, &PECERC_E
-	},
+const sSMBus asSMBus[] = {
+	{ &HOCTL_A, &TRASLA_A, &HOCMD_A, &HOSTA_A, &D0REG_A, &D1REG_A, &HOBDB_A,
+	  &IER1, &ISR1, Int_SMBUS0, &PECERC_A },
+	{ &HOCTL_B, &TRASLA_B, &HOCMD_B, &HOSTA_B, &D0REG_B, &D1REG_B, &HOBDB_B,
+	  &IER1, &ISR1, Int_SMBUS1, &PECERC_B },
+	{ &HOCTL_C, &TRASLA_C, &HOCMD_C, &HOSTA_C, &D0REG_C, &D1REG_C, &HOBDB_C,
+	  &IER2, &ISR2, Int_SMBUS2, &PECERC_C },
+	{ &HOCTL_D, &TRASLA_D, &HOCMD_D, &HOSTA_D, &D0REG_D, &D1REG_D, &HOBDB_D,
+	  &IER0, &ISR0, Int_SMBUS3, &PECERC_D },
+    { &HOCTL_E, &TRASLA_E, &HOCMD_E, &HOSTA_E, &D0REG_E, &D1REG_E, &HOBDB_E,
+	  &IER20, &ISR20, Int_SMBUS4, &PECERC_E },
+    { &HOCTL_F, &TRASLA_F, &HOCMD_F, &HOSTA_F, &D0REG_F, &D1REG_F, &HOBDB_F,
+	  &IER20, &ISR20, Int_SMBUS5, &PECERC_E },
 
 };
 
 #ifndef DEF_CUSTOM_SMBUS_RESET_TABLE
-const sResetSMBusS asResetSMBusS[] =
-{
+const sResetSMBusS asResetSMBusS[] = {
 
-	{
-		&HOSTA_A, &HOCTL2_A, &SMBPCTL_A, &GPCRF2, &GPCRF3, &GPDRF, (BIT2 + BIT3),
-		&SMBus1RecoverCunt
-	},
-	{
-		&HOSTA_B, &HOCTL2_B, &SMBPCTL_B, &GPCRC1, &GPCRC2, &GPDRC, (BIT1 + BIT2),
-		&SMBus2RecoverCunt
-	},
-	{
-		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF, (BIT6 + BIT7),
-		&SMBus3RecoverCunt
-	},
-	{
-		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH, (BIT1 + BIT2),
-		&SMBus4RecoverCunt
-	},
+	{ &HOSTA_A, &HOCTL2_A, &SMBPCTL_A, &GPCRF2, &GPCRF3, &GPDRF, (BIT2 + BIT3),
+	  &SMBus1RecoverCunt },
+	{ &HOSTA_B, &HOCTL2_B, &SMBPCTL_B, &GPCRC1, &GPCRC2, &GPDRC, (BIT1 + BIT2),
+	  &SMBus2RecoverCunt },
+	{ &HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF, (BIT6 + BIT7),
+	  &SMBus3RecoverCunt },
+	{ &HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH, (BIT1 + BIT2),
+	  &SMBus4RecoverCunt },
 };
 #endif
 
@@ -82,9 +60,7 @@ void DelayInact(void)
 {
 	BYTE index;
 	BYTE counter;
-
-	for (index = 0; index < 200; index++)
-	{
+	for (index = 0; index < 200; index++) {
 		counter++;
 	}
 }
@@ -104,49 +80,43 @@ void ResetSMBus(BYTE Channel)
 {
 	SET_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
 	CLEAR_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
+
 	/* clear bits */
 	*asResetSMBusS[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
 
 	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
+	if (CheckSMCLK2PinSwitch(Channel) == 0x01) {
 		GPCRC7 = OUTPUT;
-	}
-	else
-		/* SMCLK2 is located on GPF6 */
+	} else
+	/* SMCLK2 is located on GPF6 */
 	{
 		*asResetSMBusS[Channel].SMBusPin0 = OUTPUT;
 	}
-
 	*asResetSMBusS[Channel].SMBusPin1 = OUTPUT;
+
 	DelayInact();
 
 	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
+	if (CheckSMCLK2PinSwitch(Channel) == 0x01) {
 		SET_MASK(GPDRC, BIT7); /* clock pin */
 		SET_MASK(GPDRF, BIT7); /* data pin */
-	}
-	else
-		/* SMCLK2 is located on GPF6 */
+	} else
+	/* SMCLK2 is located on GPF6 */
 	{
 		*asResetSMBusS[Channel].GPIOReg |= asResetSMBusS[Channel].GPIOData;
 	}
-
 	DelayInact();
 
 	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
+	if (CheckSMCLK2PinSwitch(Channel) == 0x01) {
 		GPCRC7 = ALT;
 	}
 	/* SMCLK2 is located on GPF6 */
-	else
-	{
+	else {
 		*asResetSMBusS[Channel].SMBusPin0 = ALT;
 	}
-
 	*asResetSMBusS[Channel].SMBusPin1 = ALT;
+
 	*asResetSMBusS[Channel].SMBusCTL2 = 0x02;
 	*asResetSMBusS[Channel].SMBusPinCTL = 0x03;
 	DelayInact();
@@ -172,41 +142,36 @@ void ResetSMBus(BYTE Channel)
  * ****************************************************************************
  */
 BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
-			  BYTE PECSupport)
+	      BYTE PECSupport)
 {
 	BYTE error;
 	BYTE status;
 	BYTE resutl;
 
 	if (CheckSMBusInterfaceCanbeUse(Channel, SMBus_AccessType_Fucn) ==
-			SMBus_CanNotUse)
-	{
+	    SMBus_CanNotUse) {
 		/* SMBus interface can't be used. */
 		resutl = FALSE;
-	}
-	else
-	{
+	} else {
 		/* Pre-set error */
 		error = 0xEE;
+
 		/* Pre-set result is fail */
 		resutl = FALSE;
+
 		/* Clear CRC variable */
 		SMBCRC8_A = 0x00;
 
 		/* Write byte function */
-		if (Protocol & 0x80)
-		{
-			if (PECSupport)
-			{
+		if (Protocol & 0x80) {
+			if (PECSupport) {
 				/* To calculate crc8 */
 				CalcCRC8(Addr);
 			}
 
 			/* set address with writing bit */
 			*asSMBus[Channel].SMBusADR = Addr;
-
-			if (PECSupport)
-			{
+			if (PECSupport) {
 				/* To calculate crc8 */
 				CalcCRC8(Comd);
 			}
@@ -214,9 +179,7 @@ BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 			/* Set command */
 			*asSMBus[Channel].SMBusCMD = Comd;
 			Protocol &= (~0x80);
-
-			if (PECSupport)
-			{
+			if (PECSupport) {
 				/* To calculate crc8 */
 				CalcCRC8(*Var);
 			}
@@ -225,76 +188,56 @@ BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 			*asSMBus[Channel].SMBusData0 = *Var;
 
 			/* write word function */
-			if (Protocol == SMbusRW)
-			{
-				if (PECSupport)
-				{
+			if (Protocol == SMbusRW) {
+				if (PECSupport) {
 					/* To calculate crc8 */
 					CalcCRC8(*(Var + 0x01));
 				}
-
 				/* set data2 */
 				*asSMBus[Channel].SMBusData1 = *(Var + 0x01);
 			}
 		}
 		/* Read function */
-		else
-		{
+		else {
 			/* set address with reading bit */
 			*asSMBus[Channel].SMBusADR = Addr | TRASLA_Read;
+
 			/* Set command */
 			*asSMBus[Channel].SMBusCMD = Comd;
 		}
 
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
-
-		if (PECSupport)
-		{
+		if (PECSupport) {
 			*asSMBus[Channel].SMBusPEC = SMBCRC8_A;
 			/* Start transaction */
 			*asSMBus[Channel].SMBusCTL = (Protocol | HOCTL_SRT | HOCTL_PEC_EN);
-		}
-		else
-		{
+		} else {
 			/* Start transaction */
 			*asSMBus[Channel].SMBusCTL = (Protocol | HOCTL_SRT);
 		}
 
 		/* To enable 26ms time-out timer */
 		Enable_ETimer_T(26);
-
-		while (1)
-		{
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-			{
+		while (1) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 				/* Read SMBus Host Status */
 				status = *asSMBus[Channel].SMBusSTA;
-
 				if (IS_MASK_SET(status, (HOSTA_FINTR + HOSTA_DVER + HOSTA_BSER +
-										 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE)))
-				{
+							 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE))) {
 					if (IS_MASK_SET(status, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-											 HOSTA_NACK + HOSTA_TMOE)))
-					{
-						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL)))
-						{
+								 HOSTA_NACK + HOSTA_TMOE))) {
+						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL))) {
 							ResetSMBus(Channel);
 						}
-
 						error = 0xEE;
-					}
-					else
-					{
+					} else {
 						/* Only Finish Interrupt bit is set. */
 						error = 0x00;
 					}
-
 					break;
 				}
-			}
-			else
-			{
+			} else {
 				ResetSMBus(Channel);
 				error = 0xEE;
 				break;
@@ -302,30 +245,25 @@ BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 		}
 
 		Stop_ETimer_T();
+
 		// Hank 20170515 +
 		SMBSTS4ACPI = status;
 		// Hank 20170515 -
 
 		/* Fail */
-		if (error == 0xEE)
-		{
+		if (error == 0xEE) {
 			resutl = FALSE;
 		}
 		/* OK */
-		else
-		{
-			if (((*asSMBus[Channel].SMBusADR & TRASLA_Read) != 0x00))
-			{
+		else {
+			if (((*asSMBus[Channel].SMBusADR & TRASLA_Read) != 0x00)) {
 				/* read data1 */
 				*Var = *asSMBus[Channel].SMBusData0;
-
-				if (Protocol == SMbusRW)
-				{
+				if (Protocol == SMbusRW) {
 					/* read data2 */
 					*(Var + 0x01) = *asSMBus[Channel].SMBusData1;
 				}
 			}
-
 			resutl = TRUE;
 		}
 
@@ -353,7 +291,7 @@ BYTE bRWSMBus(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
  * ****************************************************************************
  */
 BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
-				  BYTE *Var, BYTE ForceBCNT)
+		  BYTE *Var, BYTE ForceBCNT)
 {
 	BYTE ack;
 	BYTE bcount;
@@ -363,103 +301,88 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
 #endif /*UART_SMBUS_DEBUG*/
 
 	if (CheckSMBusInterfaceCanbeUse(Channel, SMBus_AccessType_Fucn) ==
-			SMBus_CanNotUse)
-	{
+	    SMBus_CanNotUse) {
 		/* SMBus interface can't be used. */
 		ack = FALSE;
-	}
-	else
-	{
+	} else {
 		/* pr-set flag */
 		ack = FALSE;
+
 		/* clear byte counter */
 		bcount = 0x00;
+
 		/* set address with reading bit */
 		*asSMBus[Channel].SMBusADR = Addr | TRASLA_Read;
+
 		/* Set command */
 		*asSMBus[Channel].SMBusCMD = Comd;
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
+
 		/* Start transaction */
 		*asSMBus[Channel].SMBusCTL = (Protocol | HOCTL_SRT);
+
 		/* To enable 26ms time-out timer */
 		Enable_ETimer_T(26);
 
-		while (1)
-		{
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-			{
+		while (1) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 				/* Read SMBus Host Status */
 				status = *asSMBus[Channel].SMBusSTA;
-
 				if (IS_MASK_SET(status,
-								(HOSTA_BDS + HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-								 HOSTA_NACK + HOSTA_TMOE + HOSTA_FINTR)))
-				{
+						(HOSTA_BDS + HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
+						 HOSTA_NACK + HOSTA_TMOE + HOSTA_FINTR))) {
 					if (IS_MASK_SET(status, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-											 HOSTA_NACK + HOSTA_TMOE)))
-					{
-						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL)))
-						{
+								 HOSTA_NACK + HOSTA_TMOE))) {
+						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL))) {
 							ResetSMBus(Channel);
 						}
-
 						ack = FALSE;
 						break;
 					}
 					/* Byte Done Status bit or finish flag is set. */
-					else
-					{
+					else {
 						/* Byte Done Status bit is set. */
-						if (IS_MASK_SET(status, HOSTA_BDS))
-						{
+						if (IS_MASK_SET(status, HOSTA_BDS)) {
 							/* get first data */
 							*Var = *asSMBus[Channel].SMBusBData;
-
-							if (bcount == 0x00)
-							{
+							if (bcount == 0x00) {
 								/* get the data of byte count */
 								bcount = *asSMBus[Channel].SMBusData0;
-
-								if (ForceBCNT!=0x00)
-								{
-									if (bcount>ForceBCNT)
-									{
-										bcount = ForceBCNT;
-									}
-								}
-
+						        if (ForceBCNT!=0x00)
+						        {
+							        if (bcount>ForceBCNT)
+							        {
+								        bcount = ForceBCNT;
+							        }
+						        }
 								Hook_GetSMBusReadBlockByteCount(bcount);
 							}
 
 							bcount--;
 							Var++;
 
-							if (bcount == 0x01)
-							{
+							if (bcount == 0x01) {
 								/* set last byte flag */
 								SET_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_LABY);
 							}
 
-							if (bcount == 0x00)
-							{
+							if (bcount == 0x00) {
 							}
 
 							/* clear bits for next byte */
 							*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_STA;
-						}
-						else
-						{
+						} else {
 							/* finish */
 							ack = TRUE;
+
 							/* SMBus read block done. */
 							break;
 						}
 					}
 				}
-			}
-			else
-			{
+			} else {
 				ResetSMBus(Channel);
 				ack = FALSE;
 				break;
@@ -467,24 +390,25 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
 		}
 
 		Stop_ETimer_T();
+
 		// Hank 20170515 +
 		SMBSTS4ACPI = status;
 		// Hank 20170515 -
+
 		/* clear last byte flag */
 		CLEAR_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_LABY);
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
 	}
-
 #if UART_SMBUS_DEBUG
-
 	if (ack)
 	{
 		MsgOut_Smbus_data(Var,u8SMbus_Byte_Count);
 	}
-
 	UartMsg_Smbus_Result(ack);
 #endif /*UART_SMBUS_DEBUG*/
+
 	return (ack);
 }
 
@@ -507,27 +431,24 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
  * ****************************************************************************
  */
 BYTE bWSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
-				  BYTE ByteCont, BYTE PECsupport)
+		  BYTE ByteCont, BYTE PECsupport)
 {
 	BYTE ack;
 	BYTE BCTemp;
 	BYTE status;
 
 	if (CheckSMBusInterfaceCanbeUse(Channel, SMBus_AccessType_Fucn) ==
-			SMBus_CanNotUse)
-	{
+	    SMBus_CanNotUse) {
 		/* SMBus interface can't be used. */
 		ack = FALSE;
-	}
-	else
-	{
+	} else {
 		/* pre-set flag */
 		ack = FALSE;
+
 		/* clear byte count */
 		BCTemp = 0x00;
 
-		if (PECsupport)
-		{
+		if (PECsupport) {
 			SMBCRC8_A = 0x00;
 			CalcCRC8(Addr);
 			CalcCRC8(Comd);
@@ -536,26 +457,26 @@ BYTE bWSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 		}
 
 		Protocol &= (~0x80);
+
 		/* set address with writing flag */
 		*asSMBus[Channel].SMBusADR = Addr;
+
 		/* Set command */
 		*asSMBus[Channel].SMBusCMD = Comd;
+
 		/* set byte count */
 		*asSMBus[Channel].SMBusData0 = ByteCont;
 		/* sync byte count */
 		BCTemp = ByteCont;
 		/* set first data */
 		*asSMBus[Channel].SMBusBData = *Var;
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
-
-		if (PECsupport)
-		{
+		if (PECsupport) {
 			/* Start transaction */
 			*asSMBus[Channel].SMBusCTL = (Protocol | HOCTL_SRT | HOCTL_PEC_EN);
-		}
-		else
-		{
+		} else {
 			/* Start transaction */
 			*asSMBus[Channel].SMBusCTL = (Protocol | HOCTL_SRT);
 		}
@@ -563,75 +484,55 @@ BYTE bWSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 		/* To enable 26ms time-out timer */
 		Enable_ETimer_T(26);
 
-		while (1)
-		{
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-			{
+		while (1) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 				/* Read SMBus Host Status */
 				status = *asSMBus[Channel].SMBusSTA;
-
 				if (IS_MASK_SET(status,
-								(HOSTA_BDS + HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-								 HOSTA_NACK + HOSTA_TMOE + HOSTA_FINTR)))
-				{
+						(HOSTA_BDS + HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
+						 HOSTA_NACK + HOSTA_TMOE + HOSTA_FINTR))) {
 					if (IS_MASK_SET(status, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-											 HOSTA_NACK + HOSTA_TMOE)))
-					{
-						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL)))
-						{
+								 HOSTA_NACK + HOSTA_TMOE))) {
+						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL))) {
 							ResetSMBus(Channel);
 						}
-
 						ack = FALSE;
 						break;
 					}
 					/* Byte Done Status bit or finish flag is set. */
-					else
-					{
+					else {
 						/* byte done */
-						if (IS_MASK_SET(status, HOSTA_BDS))
-						{
+						if (IS_MASK_SET(status, HOSTA_BDS)) {
 							BCTemp--;
 							/* point to next address of variable */
 							Var++;
 
-							if (BCTemp != 0x00)
-							{
-								if (PECsupport)
-								{
+							if (BCTemp != 0x00) {
+								if (PECsupport) {
 									*asSMBus[Channel].SMBusBData = *Var;
 									CalcCRC8(*Var);
 
 									/* last byte of byte count */
-									if (BCTemp == 0x01)
-									{
+									if (BCTemp == 0x01) {
 										*asSMBus[Channel].SMBusPEC = SMBCRC8_A;
 									}
-								}
-								else
-								{
+								} else {
 									*asSMBus[Channel].SMBusBData = *Var;
 								}
 							}
 							/* write block transaction done */
-							else
-							{
+							else {
 							}
-
 							/* clear bits for next byte */
 							*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_STA;
-						}
-						else
-						{
+						} else {
 							/* finish */
 							ack = TRUE;
 							break;
 						}
 					}
 				}
-			}
-			else
-			{
+			} else {
 				ResetSMBus(Channel);
 				ack = FALSE;
 				break;
@@ -639,9 +540,11 @@ BYTE bWSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd, BYTE *Var,
 		}
 
 		Stop_ETimer_T();
+
 		// Hank 20170515 +
 		SMBSTS4ACPI = status;
 		// Hank 20170515 -
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
 	}
@@ -670,60 +573,53 @@ BYTE bSMBusSendByte(BYTE Channel, BYTE Addr, BYTE SData)
 	BYTE status;
 
 	if (CheckSMBusInterfaceCanbeUse(Channel, SMBus_AccessType_Fucn) ==
-			SMBus_CanNotUse)
-	{
+	    SMBus_CanNotUse) {
 		/* SMBus interface can't be used. */
 		result = FALSE;
-	}
-	else
-	{
+	} else {
 		/* Pre-set error */
 		error = 0xEE;
+
 		/* Pre-set result is fail */
 		result = FALSE;
+
 		/* set address with writing bit */
 		*asSMBus[Channel].SMBusADR = Addr;
+
 		/* Set command */
 		*asSMBus[Channel].SMBusCMD = SData;
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
+
 		/* Start transaction */
 		HOCTL_SMC_SendByte(*asSMBus[Channel].SMBusCTL)| HOCTL_SRT;
+
 		/* To enable 26ms time-out timer */
 		Enable_ETimer_T(26);
 
-		while (1)
-		{
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-			{
+		while (1) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 				/* Read SMBus Host Status */
 				status = *asSMBus[Channel].SMBusSTA;
-
 				if (IS_MASK_SET(status, (HOSTA_FINTR + HOSTA_DVER + HOSTA_BSER +
-										 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE)))
-				{
+							 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE))) {
 					if (IS_MASK_SET(status, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-											 HOSTA_NACK + HOSTA_TMOE)))
-					{
-						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL)))
-						{
+								 HOSTA_NACK + HOSTA_TMOE))) {
+						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL))) {
 							ResetSMBus(Channel);
 						}
-
 						error = 0xEE;
 					}
 					/* Only Finish Interrupt bit is set. */
-					else
-					{
+					else {
 						error = 0x00;
 					}
-
 					break;
 				}
 			}
 			/* time-out */
-			else
-			{
+			else {
 				ResetSMBus(Channel);
 				error = 0xEE;
 				break;
@@ -731,16 +627,14 @@ BYTE bSMBusSendByte(BYTE Channel, BYTE Addr, BYTE SData)
 		}
 
 		Stop_ETimer_T();
+
 		// Hank 20170515 +
 		SMBSTS4ACPI = status;
 		// Hank 20170515 -
 
-		if (error == 0xEE)
-		{
+		if (error == 0xEE) {
 			result = FALSE;
-		}
-		else
-		{
+		} else {
 			result = TRUE;
 		}
 
@@ -772,58 +666,50 @@ BYTE bSMBusReceiveByte(BYTE Channel, BYTE Addr, BYTE *Var)
 	BYTE status;
 
 	if (CheckSMBusInterfaceCanbeUse(Channel, SMBus_AccessType_Fucn) ==
-			SMBus_CanNotUse)
-	{
+	    SMBus_CanNotUse) {
 		/* SMBus interface can't be used. */
 		result = FALSE;
-	}
-	else
-	{
+	} else {
 		/* Pre-set error */
 		error = 0xEE;
+
 		/* Pre-set result is fail */
 		result = FALSE;
+
 		/* set address with writing bit */
 		*asSMBus[Channel].SMBusADR = (Addr | TRASLA_Read);
+
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
+
 		/* Start transaction */
 		HOCTL_SMC_SendByte(*asSMBus[Channel].SMBusCTL)| HOCTL_SRT;
+
 		/* To enable 26ms time-out timer */
 		Enable_ETimer_T(26);
 
-		while (1)
-		{
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-			{
+		while (1) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 				/* Read SMBus Host Status */
 				status = *asSMBus[Channel].SMBusSTA;
-
 				if (IS_MASK_SET(status, (HOSTA_FINTR + HOSTA_DVER + HOSTA_BSER +
-										 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE)))
-				{
+							 HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE))) {
 					if (IS_MASK_SET(status, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL +
-											 HOSTA_NACK + HOSTA_TMOE)))
-					{
-						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL)))
-						{
+								 HOSTA_NACK + HOSTA_TMOE))) {
+						if (IS_MASK_SET(status, (HOSTA_BSER + HOSTA_FAIL))) {
 							ResetSMBus(Channel);
 						}
-
 						error = 0xEE;
 					}
 					/* Only Finish Interrupt bit is set. */
-					else
-					{
+					else {
 						error = 0x00;
 					}
-
 					break;
 				}
 			}
 			/* time-out */
-			else
-			{
+			else {
 				ResetSMBus(Channel);
 				error = 0xEE;
 				break;
@@ -831,21 +717,18 @@ BYTE bSMBusReceiveByte(BYTE Channel, BYTE Addr, BYTE *Var)
 		}
 
 		Stop_ETimer_T();
+
 		// Hank 20170515 +
 		SMBSTS4ACPI = status;
 		// Hank 20170515 -
 
-		if (error == 0xEE)
-		{
+		if (error == 0xEE) {
 			result = FALSE;
-		}
-		else
-		{
+		} else {
 			/* read data */
 			*Var = *asSMBus[Channel].SMBusData0;
 			result = TRUE;
 		}
-
 		/* clear bits */
 		*asSMBus[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
 	}
@@ -869,25 +752,19 @@ void CalcCRC8(BYTE sourcebyte)
 	SMBCRC8_A ^= sourcebyte;
 	temp = SMBCRC8_A;
 
-	if (IS_MASK_CLEAR(temp, BIT7))
-	{
+	if (IS_MASK_CLEAR(temp, BIT7)) {
 		temp = temp << 1;
 		SMBCRC8_A ^= temp;
-	}
-	else
-	{
+	} else {
 		temp = temp << 1;
 		SMBCRC8_A ^= 0x09;
 		SMBCRC8_A ^= temp;
 	}
 
-	if (IS_MASK_CLEAR(temp, BIT7))
-	{
+	if (IS_MASK_CLEAR(temp, BIT7)) {
 		temp = temp << 1;
 		SMBCRC8_A ^= temp;
-	}
-	else
-	{
+	} else {
 		temp = temp << 1;
 		SMBCRC8_A ^= 0x07;
 		SMBCRC8_A ^= temp;
@@ -907,15 +784,13 @@ void CalcCRC8(BYTE sourcebyte)
 BYTE CheckSMBusFree(BYTE channel)
 {
 	BYTE pinstatus;
+
 	pinstatus = *asResetSMBusS[channel].SMBusPinCTL;
 
 	/* Check BIT0 and BIT1 */
-	if ((pinstatus & (SMBPCTL_HSMBCS+SMBPCTL_HSMBDCS)) == (SMBPCTL_HSMBCS+SMBPCTL_HSMBDCS))
-	{
+	if ((pinstatus & (SMBPCTL_HSMBCS+SMBPCTL_HSMBDCS)) == (SMBPCTL_HSMBCS+SMBPCTL_HSMBDCS)) {
 		return (SMBus_Free);
-	}
-	else
-	{
+	} else {
 		return (SMBus_Busy);
 	}
 }
@@ -933,26 +808,17 @@ BYTE CheckSMBusFree(BYTE channel)
 BYTE CheckSMBusInterfaceIsALT(BYTE channel)
 {
 	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(channel) == 0x01)
-	{
-		if (((GPCRC7 & 0xFB) != 0x00) || ((GPCRF7 & 0xFB) != 0x00))
-		{
+	if (CheckSMCLK2PinSwitch(channel) == 0x01) {
+		if (((GPCRC7 & 0xFB) != 0x00) || ((GPCRF7 & 0xFB) != 0x00)) {
 			return (SMBusPin_GPIO);
-		}
-		else
-		{
+		} else {
 			return (SMBusPin_ALT);
 		}
-	}
-	else
-	{
+	} else {
 		if (((*asResetSMBusS[channel].SMBusPin0 & 0xFB) != 0x00) ||
-				((*asResetSMBusS[channel].SMBusPin1 & 0xFB) != 0x00))
-		{
+		    ((*asResetSMBusS[channel].SMBusPin1 & 0xFB) != 0x00)) {
 			return (SMBusPin_GPIO);
-		}
-		else
-		{
+		} else {
 			return (SMBusPin_ALT);
 		}
 	}
@@ -974,38 +840,31 @@ BYTE CheckSMBusInterfaceIsALT(BYTE channel)
 BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 {
 	BYTE checksmbus;
+
 	/* Pre-set smbus interface can be used */
 	checksmbus = SMBus_CanUse;
 
 	/* SMBus interface is GPIO function */
-	if (CheckSMBusInterfaceIsALT(channel) == SMBusPin_GPIO)
-	{
+	if (CheckSMBusInterfaceIsALT(channel) == SMBusPin_GPIO) {
 		/* Interface can't be used */
 		checksmbus = SMBus_CanNotUse;
 	}
 	/* SMBus interface is ALT function */
-	else
-	{
-		if (accesstype == SMBus_AccessType_Fucn)
-		{
+	else {
+		if (accesstype == SMBus_AccessType_Fucn) {
 #ifdef SMBusServiceCenterFunc
 			/* Check smbus is in used or not. */
 			WaitSMBusCHxFree(channel);
 #endif
 		}
 
-		if (CheckSMBusFree(channel) == SMBus_Busy)
-		{
+		if (CheckSMBusFree(channel) == SMBus_Busy) {
 			/* Interface can't be used */
 			checksmbus = SMBus_CanNotUse;
-
-			if ((*asResetSMBusS[channel].recoverCunt)++ > SMBus_BusyRecover)
-			{
+			if ((*asResetSMBusS[channel].recoverCunt)++ > SMBus_BusyRecover) {
 				ResetSMBus(channel);
 			}
-		}
-		else
-		{
+		} else {
 			*asResetSMBusS[channel].recoverCunt = 0x00;
 			/* smbus interface can be used */
 			checksmbus = SMBus_CanUse;
@@ -1013,13 +872,11 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	}
 
 #ifdef DEF_HOOK_FUNC_SMBUS_CAN_NOT_USE
-
-	if (checksmbus == SMBus_CanNotUse)
-	{
+	if (checksmbus == SMBus_CanNotUse) {
 		hook_func_smbus_can_not_use(channel);
 	}
-
 #endif
+
 	/* return result */
 	return (checksmbus);
 }
@@ -1040,7 +897,7 @@ void Core_Init_SMBus(void)
 	 * Reset SMBus interface if bus clock pin or data pin is low greater than
 	 * SMBus_BusyRecover times.
 	 */
-	InitSMBus();
+	InitSMBus();  
 	SMBus_BusyRecover = 20;
 }
 
@@ -1060,17 +917,15 @@ void Core_Init_SMBus(void)
 BYTE CheckSMCLK2PinSwitch(BYTE p_channel)
 {
 	BYTE status;
+
 	/* pre-set SMCLK2 is located on GPF6. */
 	status = 0x00;
 
 	/* SMCLK2 Pin Switch (SMCLK2PS) */
-	if (IS_MASK_SET(GCR7, BIT7) && (p_channel == 0x02))
-	{
+	if (IS_MASK_SET(GCR7, BIT7) && (p_channel == 0x02)) {
 		/* SMCLK2 is located on GPC7 */
 		status = 0x01;
-	}
-	else
-	{
+	} else {
 		/* SMCLK2 is located on GPF6 */
 		status = 0x00;
 	}
@@ -1092,6 +947,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 {
 	BYTE result;
 	BYTE status;
+
 	result = FALSE;
 
 	if (bSMBusCh==0xFF)
@@ -1106,19 +962,22 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 
 	if (bWrLength)
 	{
+
 #if UART_SMBUS_DEBUG
 		UartMsg_Smbus_data(bSMBusCh, addr, SMbusUserW, 0x00);
 		MsgOut_Smbus_data(bVarWr,bWrLength);
 #endif /*UART_SMBUS_DEBUG*/
+
 		*asResetSMBusS[bSMBusCh].SMBusCTL2 |= 0x03;     // Enable SMBus and compatible I2C
 		*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xEF;     // Disable SMBus Data Time out Enable
 		*asSMBus[bSMBusCh].SMBusADR = addr;             // Set device address
 		*asSMBus[bSMBusCh].SMBusSTA |= 0xFE;            // Clear error flag
-		/* ================== WRITE ================== */
+
+	    /* ================== WRITE ================== */
 		*asSMBus[bSMBusCh].SMBusBData = *bVarWr;        //Set data to host block data byte reg
 		*asSMBus[bSMBusCh].SMBusCTL = 0x5C;             // Start send (None interrupt)
 		EnableECWaitTimer(26);
-
+		
 		while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)    // Not time out
 		{
 			status = *asSMBus[bSMBusCh].SMBusSTA;       // Read SMBus Host Status
@@ -1147,8 +1006,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 					}
 					else                        // write block transaction done
 					{
-						EnableECWaitTimer(26);
-
+		                EnableECWaitTimer(26);
 						if (bRdLength==0)
 						{
 							*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xFD;     // Disable I2C_EN
@@ -1181,14 +1039,16 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 			}
 		}
 
-		StopECWaitTimer();
+        StopECWaitTimer();
 
 		if (!result)
 		{
 			ResetSMBus(bSMBusCh);
+
 #if UART_SMBUS_DEBUG
 			UartMsg_Smbus_Result(result);
 #endif /*UART_SMBUS_DEBUG*/
+
 			return result;
 		}
 
@@ -1197,9 +1057,11 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 			*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xFD;     // Disable I2C_EN
 			*asResetSMBusS[bSMBusCh].SMBusCTL2 |= 0x10;                         // Enable SMBus Data Time out Enable
 			*asSMBus[bSMBusCh].SMBusSTA = 0xFE;     // clear bits
+
 #if UART_SMBUS_DEBUG
 			UartMsg_Smbus_Result(result);
 #endif /*UART_SMBUS_DEBUG*/
+
 			return result;
 		}
 
@@ -1234,6 +1096,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 #if UART_SMBUS_DEBUG
 	UartMsg_Smbus_data(bSMBusCh, addr, SMbusUserR, 0x00);
 #endif /*UART_SMBUS_DEBUG*/
+
 	EnableECWaitTimer(85);
 	result = FALSE;
 
@@ -1260,7 +1123,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 					*bVarRd = *asSMBus[bSMBusCh].SMBusBData;
 					bRdLength--;
 					bVarRd++;                       // point to next address of variable
-					EnableECWaitTimer(85);
+	                EnableECWaitTimer(85);
 				}
 
 				if (bRdLength == 1)
@@ -1295,24 +1158,28 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 		}
 	}
 
-	StopECWaitTimer();
+    StopECWaitTimer();
 
 	if (!result)
 	{
 		ResetSMBus(bSMBusCh);
+
 #if UART_SMBUS_DEBUG
 		UartMsg_Smbus_Result(result);
 #endif /*UART_SMBUS_DEBUG*/
+
 		return result;
 	}
 
 	*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xF5;     // Disable I2C_EN & I2C_SW_EN
 	*asResetSMBusS[bSMBusCh].SMBusCTL2 |= 0x10;                         // Enable SMBus Data Time out Enable
 	*asSMBus[bSMBusCh].SMBusSTA = 0xFE;     // clear bits
+
 #if UART_SMBUS_DEBUG
 	MsgOut_Smbus_data(bVarRd,bRdLength);
 	UartMsg_Smbus_Result(result);
 #endif /*UART_SMBUS_DEBUG*/
+
 	return result;
 }
 

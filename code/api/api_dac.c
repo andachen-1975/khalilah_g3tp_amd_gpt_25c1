@@ -19,8 +19,7 @@
  * dac struct
  * ****************************************************************************
  */
-const sDACCtrlStruct asDACCtrlStruct[] =
-{
+const sDACCtrlStruct asDACCtrlStruct[] = {
 	{ &DACDAT0, &GPCRJ0, BIT0 },
 	{ &DACDAT1, &GPCRJ1, BIT1 },
 };
@@ -33,7 +32,7 @@ const sDACCtrlStruct asDACCtrlStruct[] =
  * @return
  *
  * @parameter
- * p_dac_enable_channel_x, DAC_Channel_0 | DAC_Channel_1
+ * p_dac_enable_channel_x, DAC_Channel_0 | DAC_Channel_1 
  *
  * ****************************************************************************
  */
@@ -41,10 +40,10 @@ void DAC_Channelx_Enable(BYTE p_dac_enable_channel_x)
 {
 	/* to check parameter is valided. */
 	if (p_dac_enable_channel_x <
-			(sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct)))
-	{
+	    (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct))) {
 		/* pin to alt function. */
 		*asDACCtrlStruct[p_dac_enable_channel_x].dac_pin_ctrl = ALT;
+
 		/* dac channel is not powered down. */
 		DACPDREG &= ~asDACCtrlStruct[p_dac_enable_channel_x].dac_pd_ctrl;
 	}
@@ -58,7 +57,7 @@ void DAC_Channelx_Enable(BYTE p_dac_enable_channel_x)
  * @return
  *
  * @parameter
- * p_dac_disable_channel_x, DAC_Channel_0 | DAC_Channel_1
+ * p_dac_disable_channel_x, DAC_Channel_0 | DAC_Channel_1 
  *
  * ****************************************************************************
  */
@@ -66,10 +65,10 @@ void DAC_Channelx_Disable(BYTE p_dac_disable_channel_x)
 {
 	/* to check parameter is valided. */
 	if (p_dac_disable_channel_x <
-			(sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct)))
-	{
+	    (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct))) {
 		/* pin to input function. */
 		*asDACCtrlStruct[p_dac_disable_channel_x].dac_pin_ctrl = INPUT;
+
 		/* dac channel is powered down. */
 		DACPDREG |= asDACCtrlStruct[p_dac_disable_channel_x].dac_pd_ctrl;
 	}
@@ -82,7 +81,7 @@ void DAC_Channelx_Disable(BYTE p_dac_disable_channel_x)
  * @return
  *
  * @parameter
- * p_dac_channel_x, DAC_Channel_0 | DAC_Channel_1
+ * p_dac_channel_x, DAC_Channel_0 | DAC_Channel_1 
  * p_dac_channel_x_output, 0 ~ 255
  *
  * ****************************************************************************
@@ -90,8 +89,7 @@ void DAC_Channelx_Disable(BYTE p_dac_disable_channel_x)
 void DAC_Channelx_Output(BYTE p_dac_channel_x, BYTE p_dac_channel_x_output)
 {
 	/* to check parameter is valided. */
-	if (p_dac_channel_x < (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct)))
-	{
+	if (p_dac_channel_x < (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct))) {
 		/*
 		 * parameter "p_dac_channel_x_output" will be loaded to the DAC
 		 * for D/A operation.
@@ -108,18 +106,18 @@ void DAC_Channelx_Output(BYTE p_dac_channel_x, BYTE p_dac_channel_x_output)
  * The output level of DAC channel x.
  *
  * @parameter
- * p_dac_channel_x, DAC_Channel_0 | DAC_Channel_1
+ * p_dac_channel_x, DAC_Channel_0 | DAC_Channel_1 
  *
  * ****************************************************************************
  */
 BYTE DAC_Channelx_Read(BYTE p_dac_channel_x)
 {
 	BYTE l_dac_levle;
+
 	l_dac_levle = 0x00;
 
 	/* to check parameter is valided. */
-	if (p_dac_channel_x < (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct)))
-	{
+	if (p_dac_channel_x < (sizeof(asDACCtrlStruct) / sizeof(sDACCtrlStruct))) {
 		/*
 		 * parameter "p_dac_channel_x_output" will be loaded to the DAC for
 		 * D/A operation.

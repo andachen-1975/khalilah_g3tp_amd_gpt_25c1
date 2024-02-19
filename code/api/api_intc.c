@@ -18,8 +18,7 @@
  * INTC Controlling Table
  * ****************************************************************************
  */
-const sINTC_Reg asINTC_Reg[] =
-{
+const sINTC_Reg asINTC_Reg[] = {
 	/*  IER[x],     ISR[[x],    IELMR[x],   IPOLR[x] */
 	{ &IER0, &ISR0, &IELMR0, &IPOLR0 },
 	{ &IER1, &ISR1, &IELMR1, &IPOLR1 },
@@ -67,32 +66,24 @@ void INTC_Enable_INTx(BYTE interrup_index, BYTE interrupt_trigger_mode)
 	BYTE l_intc_group;
 	BYTE l_intc_ctrl;
 
-	if (interrup_index > Interrupt_INT159)
-	{
+	if (interrup_index > Interrupt_INT159) {
 		/* illegal */
-	}
-	else
-	{
+	} else {
 		l_intc_group = interrup_index / 8;
 		l_intc_ctrl = BIT(interrup_index % 8);
 
 		/* edge trigger */
-		if (IS_MASK_SET(interrupt_trigger_mode, INT_Edge_Trigger))
-		{
+		if (IS_MASK_SET(interrupt_trigger_mode, INT_Edge_Trigger)) {
 			SET_MASK(*asINTC_Reg[l_intc_group].INTC_IELMRx, l_intc_ctrl);
 		}
 		/* level trigger */
-		else
-		{
+		else {
 			CLEAR_MASK(*asINTC_Reg[l_intc_group].INTC_IELMRx, l_intc_ctrl);
 		}
 
-		if (IS_MASK_SET(interrupt_trigger_mode, INT_Polarity1))
-		{
+		if (IS_MASK_SET(interrupt_trigger_mode, INT_Polarity1)) {
 			SET_MASK(*asINTC_Reg[l_intc_group].INTC_IPOLRx, l_intc_ctrl);
-		}
-		else
-		{
+		} else {
 			CLEAR_MASK(*asINTC_Reg[l_intc_group].INTC_IPOLRx, l_intc_ctrl);
 		}
 
@@ -125,16 +116,15 @@ void INTC_Disable_INTx(BYTE interrup_index)
 	BYTE l_intc_group;
 	BYTE l_intc_ctrl;
 
-	if (interrup_index > Interrupt_INT159)
-	{
+	if (interrup_index > Interrupt_INT159) {
 		/* illegal */
-	}
-	else
-	{
+	} else {
 		l_intc_group = interrup_index / 8;
 		l_intc_ctrl = BIT(interrup_index % 8);
+
 		/* To disable interrupt */
 		CLEAR_MASK((*asINTC_Reg[l_intc_group].INTC_IERx), l_intc_ctrl);
+
 		/* To W/C  related bit of ISRx */
 		*asINTC_Reg[l_intc_group].INTC_ISRx = l_intc_ctrl;
 	}
@@ -161,14 +151,12 @@ void INTC_Clear_ISRx(BYTE interrup_index)
 	BYTE l_intc_group;
 	BYTE l_intc_ctrl;
 
-	if (interrup_index > Interrupt_INT159)
-	{
+	if (interrup_index > Interrupt_INT159) {
 		/* illegal */
-	}
-	else
-	{
+	} else {
 		l_intc_group = interrup_index / 8;
 		l_intc_ctrl = BIT(interrup_index % 8);
+
 		/* To W/C related bit of ISRx */
 		*asINTC_Reg[l_intc_group].INTC_ISRx = l_intc_ctrl;
 	}
@@ -195,14 +183,12 @@ void INTC_Disable_IERx(BYTE interrup_index)
 	BYTE l_intc_group;
 	BYTE l_intc_ctrl;
 
-	if (interrup_index > Interrupt_INT159)
-	{
+	if (interrup_index > Interrupt_INT159) {
 		/* illegal */
-	}
-	else
-	{
+	} else {
 		l_intc_group = interrup_index / 8;
 		l_intc_ctrl = BIT(interrup_index % 8);
+
 		/* To disable interrupt */
 		CLEAR_MASK((*asINTC_Reg[l_intc_group].INTC_IERx), l_intc_ctrl);
 	}

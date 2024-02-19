@@ -21,9 +21,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if (DEBUG_KB6064)
-	#define KB6064_RamDebug(x)      RamDebug(x)
+#define KB6064_RamDebug(x)      RamDebug(x)
 #else
-	#define KB6064_RamDebug(x)      {}
+#define KB6064_RamDebug(x)      {}
 #endif
 
 
@@ -41,95 +41,86 @@
  */
 void service_kbc(void)
 {
-	if (IS_MASK_CLEAR(KBHISR,IBF))
+    if(IS_MASK_CLEAR(KBHISR,IBF))
 	{
 		return;
-	}
-
-	/* command */
-	if (KBHISR & C_D)
+    }
+    /* command */
+    if(KBHISR & C_D)
 	{
-		/* command start */
-		KBHIStep = 0;
-		KbdNeedResponseFlag = 0;
-		KBHICmd  = KBHIDIR;
-
-		if (KBHICR & 0x20)       //Tony add
-		{
-			KBHICR |= 0x80;    //BFCM mode , write b7 clear IBF
-		}
-
-		Core_64Port(KBHICmd);
-		Hook_64Port(KBHICmd);
-
-		if (KbdNeedResponseFlag)
-		{
-			KbdNeedResponseFlag = 0;
-			KBC_DataToHost(KBHIReponse);
-		}
-
-		KB6064_RamDebug(0x64);
-		KB6064_RamDebug(KBHICmd);
+        /* command start */
+        KBHIStep = 0;
+       	KbdNeedResponseFlag = 0;
+ 		KBHICmd  = KBHIDIR;
+   		if(KBHICR & 0x20)        //Tony add	
+   			KBHICR |= 0x80;	//BFCM mode , write b7 clear IBF	
+        Core_64Port(KBHICmd);
+        Hook_64Port(KBHICmd);
+ 	    if(KbdNeedResponseFlag)
+	    {
+		    KbdNeedResponseFlag = 0;
+		    KBC_DataToHost(KBHIReponse);
+        }
+        KB6064_RamDebug(0x64);
+        KB6064_RamDebug(KBHICmd);
 	}
-	else    /* data */
-	{
-		KBHIData  = KBHIDIR;
+    else    /* data */
+    {
+        KBHIData  = KBHIDIR;
 
-		if (FastA20)
-		{
-			if ((KBHIData&0x02)!= 0x00)
-			{
-				Hook_A20ON();
-			}
-			else
-			{
-				Hook_A20OFF();
-			}
+	    if(FastA20)
+	    {
+		    if((KBHIData&0x02)!= 0x00)
+		    {
+  			    Hook_A20ON();
+		    }
+		    else
+		    {
+    		    Hook_A20OFF();
+		    }
+		    FastA20=0;
+		    KBHIStep = 0;
+	    }
+        else
+        {
+         	/* if need data */
+       	    if(KBHIStep!=0x00)
+    	    {
+        	    Core_60Port(KBHICmd);
+                Hook_60Port(KBHICmd);
+			    KBHIStep --;
+        	    if (KbdNeedResponseFlag)
+			    {
+				    KbdNeedResponseFlag = 0;
+				    KBC_DataToHost(KBHIReponse);
+        	    }
+                KB6064_RamDebug(0x60);
+                KB6064_RamDebug(KBHIData);
+     	    }
+  		    else
+    	    {
+   				/* Enable auxiliary keyboard. */
+    		    Cmd_AE();
 
-			FastA20=0;
-			KBHIStep = 0;
-		}
-		else
-		{
-			/* if need data */
-			if (KBHIStep!=0x00)
-			{
-				Core_60Port(KBHICmd);
-				Hook_60Port(KBHICmd);
-				KBHIStep --;
-
-				if (KbdNeedResponseFlag)
-				{
-					KbdNeedResponseFlag = 0;
-					KBC_DataToHost(KBHIReponse);
-				}
-
-				KB6064_RamDebug(0x60);
-				KB6064_RamDebug(KBHIData);
-			}
-			else
-			{
-				/* Enable auxiliary keyboard. */
-				Cmd_AE();
 #if (PS2_KBCMD)
-				KB6064_RamDebug(0x60);
-				KB6064_RamDebug(KBHIData);
+                KB6064_RamDebug(0x60);
+                KB6064_RamDebug(KBHIData);
 #endif
-				/* Keyboard command */
-				KeyboardCmd(KBHIData);
-			}
-		}
-	}
+        		/* Keyboard command */
+     		    KeyboardCmd(KBHIData);
+     	    }
+	    }
+    }
 
-	if (IS_MASK_SET(KBHISR,P_IBF))
-	{
-		F_Service_PCI = 1;
-	}
-	else
-	{
-		/* enable interrupt again */
-		EnableKBCIBFInt();
-	}
+    if(IS_MASK_SET(KBHISR,P_IBF))
+    {
+  	    F_Service_PCI = 1;
+    }
+    else
+    {
+        /* enable interrupt again */
+        EnableKBCIBFInt();
+    }
 }
 
 /**
@@ -410,13 +401,10 @@ void Cmd_93(void)
 void Cmd_A4(void)
 
 {
-	if (Flag.PASS_READY)
-	{
+	if (Flag.PASS_READY) {
 		/* Return FA if password is loaded */
 		ResponseKBData(0xFA);
-	}
-	else
-	{
+	} else {
 		/* Return F1 if password not loaded */
 		ResponseKBData(0xF1);
 	}
@@ -458,15 +446,12 @@ void Cmd_A5(void)
 void Cmd_A6(void)
 
 {
-	if (Flag.PASS_READY)
-	{
+	if (Flag.PASS_READY) {
 		Gen_Info_PASS_ENABLE = 1;
 		Pass_Buff_Idx = 0;
 		Flag.SCAN_INH = 0;
 		ResponseKBData(Pass_On);
-	}
-	else
-	{
+	} else {
 		ResponseKBData(0x00);
 	}
 }
@@ -550,18 +535,20 @@ void Cmd_AA(void)
 {
 #if PS2_interface
 #if (TouchPad_only)
-	/* Scan Mouse channel */
-	//ScanAUXDevice(ScanAllPS2Channel);    // for mouse can work
-	ScanAUXDevice(ScanMouseChannel);
-#else
-	/* Scan all PS2 channels */
-	ScanAUXDevice(ScanAllPS2Channel);
+    /* Scan Mouse channel */
+    //ScanAUXDevice(ScanAllPS2Channel);    // for mouse can work
+    ScanAUXDevice(ScanMouseChannel);
+    #else
+    /* Scan all PS2 channels */
+    ScanAUXDevice(ScanAllPS2Channel);
+    #endif
+
+    /* MUX ps2 */
+    MULPX_Multiplex = 0;
 #endif
-	/* MUX ps2 */
-	MULPX_Multiplex = 0;
-#endif
-	Data_To_Host(0x55);
-	/* KBC_DataToHost(0x55); */
+
+    Data_To_Host(0x55 );
+    /* KBC_DataToHost(0x55); */
 }
 
 /**
@@ -663,23 +650,32 @@ void Cmd_AE(void)
  */
 void Cmd_AF(void)
 {
+
 }
 
 #if 0
 //-----------------------------------------------------------------------
-// Handle command B4 -
+// Handle command B4 - 
 //-----------------------------------------------------------------------
 void Cmd_B4(void)
-{
+{	
 	BSRAM90 = 0;
-	DisableAllInterrupt();
-	SMECCS |= 0x20;
+	
+	DisableAllInterrupt();	
+	
+	SMECCS |= 0x20;		
+	
 	//Direct_Map_Update();
+		
 	flash_update_loop();
+	
 	BSRAM90 = 0;
-	GPDRA = 0x0A;
-	EnableAllInterrupt();
+	GPDRA = 0x0A;	
+	
+	EnableAllInterrupt();  
+	
 	GPDRA = 0x10;
+		
 }
 #endif
 
@@ -751,7 +747,7 @@ void Cmd_D1(void)
 {
 	FastA20=1;
 	/* SetHandleCmdData(1); */
-	//WaitPort6064IBF();
+    //WaitPort6064IBF();
 }
 
 /**
@@ -773,38 +769,34 @@ void Cmd_D2(void)
 	Enable_ETimer_T(20);
 
 	/* No overflow */
-	while (Check_ETimer_T_Overflow()==ExTimerNoOverflow)
+	while(Check_ETimer_T_Overflow()==ExTimerNoOverflow)
 	{
-		if (IS_MASK_SET(KBHISR,OBF))
-		{
-			continue;
-		}
+        if(IS_MASK_SET(KBHISR,OBF))
+        {
+            continue;
+        }
 
-		if (IS_MASK_SET(KBHISR,IBF))
-		{
-			/* Data Port */
-			if (IS_MASK_CLEAR(KBHISR,C_D))
-			{
-				KBHIData = KBHIDIR;
-#if 0
-
-				if (KBHICR & 0x20)
-				{
-					KBHICR |= 0x80;    //BFCM mode , write b7 clear IBF
-				}
-
-#endif
-				Data_To_Host(KBHIData);
-			}
-
-			/* To stop timer */
-			Stop_ETimer_T();
-			return;
-		}
-	}
+  	    if(IS_MASK_SET(KBHISR,IBF))
+  		{
+            /* Data Port */
+            if(IS_MASK_CLEAR(KBHISR,C_D))
+            {            	
+                KBHIData = KBHIDIR;
+                #if 0
+				if(KBHICR & 0x20)       	
+       				KBHICR |= 0x80;	//BFCM mode , write b7 clear IBF	
+       			#endif                
+                Data_To_Host(KBHIData);
+            }
+            /* To stop timer */
+            Stop_ETimer_T();
+            return;
+  		}
+    }
 
 	/* To stop timer */
 	Stop_ETimer_T();
+
 	SetHandleCmdData(1);
 }
 
@@ -827,45 +819,40 @@ void Cmd_D3(void)
 	Enable_ETimer_T(20);
 
 	/* no overflow */
-	while (Check_ETimer_T_Overflow()==ExTimerNoOverflow)
+	while(Check_ETimer_T_Overflow()==ExTimerNoOverflow)
 	{
-		if (IS_MASK_SET(KBHISR,OBF))
-		{
-			continue;
-		}
+        if(IS_MASK_SET(KBHISR,OBF))
+        {
+            continue;
+        }
+        
+  	    if(IS_MASK_SET(KBHISR,IBF))
+  		{
+            /* data port */
+            if(IS_MASK_CLEAR(KBHISR,C_D))
+            {
+                KBHIData = KBHIDIR;
+				#if 0
+	                if(KBHICR & 0x20)       	
+	       			KBHICR |= 0x80;	//BFCM mode , write b7 clear IBF
+				#endif
+                #if PS2_interface
+                #if MultiplexedModes
+	                Aux_Data_To_Host(CheckAuxMux());
+                #else
+                    Aux_Data_To_Host(KBHIData);
+                #endif
+                #endif
+            }
+            /* To stop timer */
+            Stop_ETimer_T();
+            return;
+  		}
+    }
+    /* To stop timer */
+    Stop_ETimer_T();
 
-		if (IS_MASK_SET(KBHISR,IBF))
-		{
-			/* data port */
-			if (IS_MASK_CLEAR(KBHISR,C_D))
-			{
-				KBHIData = KBHIDIR;
-#if 0
-
-				if (KBHICR & 0x20)
-				{
-					KBHICR |= 0x80;    //BFCM mode , write b7 clear IBF
-				}
-
-#endif
-#if PS2_interface
-#if MultiplexedModes
-				Aux_Data_To_Host(CheckAuxMux());
-#else
-				Aux_Data_To_Host(KBHIData);
-#endif
-#endif
-			}
-
-			/* To stop timer */
-			Stop_ETimer_T();
-			return;
-		}
-	}
-
-	/* To stop timer */
-	Stop_ETimer_T();
-	SetHandleCmdData(1);
+    SetHandleCmdData(1);
 }
 
 /**
@@ -886,9 +873,10 @@ void Cmd_D4(void)
 	SetHandleCmdData(1);
 	/* MUX ps2 */
 	MULPX_Multiplex = 0;
+
 #if (EC_ITPD_WAKE_DEBUG)
 	KB6064_RamDebug(0xD4);
-#endif
+#endif    
 }
 
 /**
@@ -924,7 +912,6 @@ void Cmd_E0(void)
 void Cmd_FX(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
-
 	if ((KBHICmd % 2) == 0x00) // Even command
 	{
 		CLEAR_MASK(KBHISR, SYSF);
@@ -936,13 +923,10 @@ void Cmd_FX(void)
 		WNCKR = 0x00; // Delay 15.26 us
 		SET_MASK(VWIDX6, F_IDX6_RCIN);
 	}
-
 	// Odd command do nothing
 #else /* CONFIG_ESPI_INTERFACE */
-
 	/* Even command */
-	if ((KBHICmd % 2) == 0x00)
-	{
+	if ((KBHICmd % 2) == 0x00) {
 		/* CLEAR_MASK(KBHISR,SYSF);	*/
 		Hook_A20ON();
 		Hook_KBRSTON();
@@ -955,7 +939,6 @@ void Cmd_FX(void)
 		WNCKR = 0x00;
 		Hook_KBRSTOFF();
 	}
-
 	/* Odd command do no thing */
 #endif /* CONFIG_ESPI_INTERFACE */
 }
@@ -978,26 +961,19 @@ void Cmd_60Data(void)
 	/* Write the data. */
 	Ccb42 = KBHIData;
 
-	if (Ccb42_DISAB_KEY)
-	{
+	if (Ccb42_DISAB_KEY) {
 		/* Disable keyboard interface. */
 		Cmd_AD();
-	}
-	else
-	{
+	} else {
 		/* Enable keyboard interface. */
 		Cmd_AE();
 	}
 
 	/* Put system flag bit in Status Reg. */
 	if (Ccb42_SYS_FLAG)
-	{
 		SET_MASK(KBHISR, SYSF);
-	}
 	else
-	{
 		CLEAR_MASK(KBHISR, SYSF);
-	}
 }
 
 /**
@@ -1093,18 +1069,15 @@ void Cmd_90Data(void)
 {
 #if PS2_interface
 
-	if (PS2_MSCMD)
-	{
+    if(PS2_MSCMD)
+    {
 		KB6064_RamDebug(0x90);
 		KB6064_RamDebug(KBHIData);
-	}
+    }
 
 #if !TouchPad_only
-
-	if (ECSendtoAUXFlag)
-	{
-		if (WaitECSend2PortACK(AUX_SCAN_INDEX) == 0x01)
-		{
+	if (ECSendtoAUXFlag) {
+		if (WaitECSend2PortACK(AUX_SCAN_INDEX) == 0x01) {
 			AUXDevicePlugOutClearVariables();
 		}
 	}
@@ -1112,18 +1085,15 @@ void Cmd_90Data(void)
 	SetPS2SkipScanTime(100);
 #endif
 
-	if (KBHIData == 0xFF)
-	{
+	if (KBHIData == 0xFF) {
 		ScanAUXDevice(ScanAllPS2Channel);
 	}
 
 	/* set error bit and AUX bit, source bits is 00 */
 	KBHISR = 0x24;
 	KBHICR &= 0xFC;
-
 	/* If AUX IRQ bit of command is present	*/
-	if (Ccb42_INTR_AUX)
-	{
+	if (Ccb42_INTR_AUX) {
 		/* Enable IRQ */
 		SET_MASK(KBHICR, OBFMIE);
 	}
@@ -1134,6 +1104,7 @@ void Cmd_90Data(void)
 	KBHIMDOR = 0xFC;
 	ShortDelayAfterWriteDOR();
 	//Hook_Mouse_90Cmd(KBHIData);
+
 #endif
 }
 
@@ -1152,21 +1123,18 @@ void Cmd_90Data(void)
  */
 void Cmd_91Data(void)
 {
-	if (PS2_MSCMD)
-	{
+    if(PS2_MSCMD)
+    {
 		KB6064_RamDebug(0x91);
 		KB6064_RamDebug(KBHIData);
-	}
+    }
 
-	if (IS_MASK_SET(AuxFlags[0], DEVICE_IS_MOUSE))
-	{
+	if (IS_MASK_SET(AuxFlags[0], DEVICE_IS_MOUSE)) {
 #if PS2_interface
 		/* Send command to channel 0 mouse */
 		SendCmdtoMUX(0);
 #endif
-	}
-	else
-	{
+	} else {
 		KBHISR = 0x40;
 		/* Emulate transmission delay times */
 		DelayXms(5);
@@ -1193,21 +1161,18 @@ void Cmd_91Data(void)
  */
 void Cmd_92Data(void)
 {
-	if (PS2_MSCMD)
-	{
+    if(PS2_MSCMD)
+    {
 		KB6064_RamDebug(0x92);
 		KB6064_RamDebug(KBHIData);
-	}
+    }
 
-	if (IS_MASK_SET(AuxFlags[1], DEVICE_IS_MOUSE))
-	{
+	if (IS_MASK_SET(AuxFlags[1], DEVICE_IS_MOUSE)) {
 #if PS2_interface
 		/* Send command to channel 0 mouse */
 		SendCmdtoMUX(1);
 #endif
-	}
-	else
-	{
+	} else {
 		KBHISR = 0x80;
 		/* Emulate transmission delay times */
 		DelayXms(5);
@@ -1234,21 +1199,18 @@ void Cmd_92Data(void)
  */
 void Cmd_93Data(void)
 {
-	if (PS2_MSCMD)
-	{
+    if(PS2_MSCMD)
+    {
 		KB6064_RamDebug(0x93);
 		KB6064_RamDebug(KBHIData);
-	}
+    }
 
-	if (IS_MASK_SET(AuxFlags[2], DEVICE_IS_MOUSE))
-	{
+	if (IS_MASK_SET(AuxFlags[2], DEVICE_IS_MOUSE)) {
 #if PS2_interface
 		/* Send command to channel 2 mouse */
 		SendCmdtoMUX(2);
 #endif
-	}
-	else
-	{
+	} else {
 		/* source bits is 11 */
 		KBHISR = 0xC0;
 		/* Emulate transmission delay times */
@@ -1274,20 +1236,15 @@ void Cmd_93Data(void)
  */
 void Cmd_A5Data(void)
 {
-	if ((Tmp_Load == 0) && (KBHIData == 0))
-	{
+	if ((Tmp_Load == 0) && (KBHIData == 0)) {
 		Flag.PASS_READY = 0;
-	}
-	else
-	{
-		if (Tmp_Load < 8)
-		{
+	} else {
+		if (Tmp_Load < 8) {
 			Pass_Buff[Tmp_Load] = KBHIData;
 			Tmp_Load++;
 		}
 
-		if (KBHIData == 0)
-		{
+		if (KBHIData == 0) {
 			/* Cmd_Byte = 0; */
 			Flag.PASS_READY = 1;
 		}
@@ -1309,12 +1266,9 @@ void Cmd_A5Data(void)
  */
 void Cmd_D1Data(void)
 {
-	if ((KBHIData & 0x02) != 0x00)
-	{
+	if ((KBHIData & 0x02) != 0x00) {
 		Hook_A20ON();
-	}
-	else
-	{
+	} else {
 		Hook_A20OFF();
 	}
 }
@@ -1377,35 +1331,28 @@ void Cmd_D3Data(void)
 void Cmd_D4Data(void)
 {
 #if PS2_interface
-
-	if (PS2_MSCMD)
-	{
+    if(PS2_MSCMD)
+    {
 		KB6064_RamDebug(0xD4);
 		KB6064_RamDebug(KBHIData);
-	}
+    }
 
 	// for TPD lose after resume/reboot test ++>
 #if (EC_ITPD_WAKE_DEBUG)
 	KB6064_RamDebug(0xD4);
 	KB6064_RamDebug(KBHIData);
 #endif
-
 	/* if is reset command */
-	if (KBHIData == 0xFF)
-	{
+	if (KBHIData == 0xFF) {
 		/* Scan mouse channel */
 		ScanAUXDevice(ScanMouseChannel);
 	}
-
 	/* mouse device is attached */
-	if (Main_MOUSE_CHN != 0x00)
-	{
+	if (Main_MOUSE_CHN != 0x00) {
 		CLEAR_MASK(AuxFlags[(Main_MOUSE_CHN - 1)], DEVICE_NEED_INIT);
 		CLEAR_MASK(AuxFlags[(Main_MOUSE_CHN - 1)], DEVICE_NEED_CONFIG);
 		SendCmdtoMouse((Main_MOUSE_CHN - 1));
-	}
-	else
-	{
+	} else {
 		/* Emulate transmission delay times */
 		/* DelayXms(20); */
 #ifdef Hook_ECACKMouseDriver
@@ -1418,7 +1365,7 @@ void Cmd_D4Data(void)
 	//Hook_Mouse_D4Cmd(KBHIData);
 #else
 	DelayXms(10);
-	SendFromAux(0xFC);
+    SendFromAux(0xFC);
 #endif
 }
 
@@ -1460,7 +1407,7 @@ void SetHandleCmdData(BYTE step)
 //-----------------------------------------------------------------------
 void WaitPort6064IBF(void)
 {
-	EnableECWaitTimer(20);
+    EnableECWaitTimer(20);
 	_nop_();
 	_nop_();
 	_nop_();
@@ -1475,7 +1422,7 @@ void WaitPort6064IBF(void)
 		}
 	}
 
-	StopECWaitTimer();
+    StopECWaitTimer();
 }
 /**
  * ****************************************************************************
@@ -1492,6 +1439,7 @@ void WaitPort6064IBF(void)
 void KeyboardCmd(BYTE nKB60DAT)
 {
 	BYTE ack, ack1, ack2, index, cmdbk;
+
 	/* New keyboard command, clear ack counter */
 	KBCmdAckByteCunt(0x00);
 	ack = 0x00;
@@ -1499,81 +1447,68 @@ void KeyboardCmd(BYTE nKB60DAT)
 	ack2 = 0x00;
 
 	/* Keyboard Command Received Data Process */
-	if (KB_Command)
-	{
+	if (KB_Command) {
 		cmdbk = KB_Command;
 
-		switch (KB_Command)
-		{
+		switch (KB_Command) {
 		case 0xED: /* Update LEDs command. */
 			Led_Data = nKB60DAT;
 			ack = 0xFA;
 			KB_Command = 0x00;
 			/* Hook Oem On-board LED control */
 			OEM_Write_Leds(Led_Data);
+
 			/* Update scanner numlock state. */
 			Scanner_State_NUM_LOCK = Led_Data_NUM;
 			break;
-
 		case 0xF0: /* Set alternate scan codes. */
 			KB_CodeSet = nKB60DAT;
 			ack = 0xFA;
 			KB_Command = 0x00;
 			break;
-
 		case 0xF3: /* Set typematic rate/delay. */
 			PS2KB_Typematic = nKB60DAT;
 			Set_Typematic(PS2KB_Typematic);
 			ack = 0xFA;
 			KB_Command = 0x00;
 			break;
-
 		default: /* Unknown command request system resend */
 			ack = 0xFE; /* Resend */
 			/* KBCUnProcessCnt++; */
 			break;
 		}
 
-		if ((cmdbk == 0xF3) || (cmdbk == 0xED))
-		{
+		if ((cmdbk == 0xF3) || (cmdbk == 0xED)) {
 			KeyboardDriverIn = 1;
 		}
 
 		/* no any external keyboard */
-		if (Main_KB_CHN == 0x00)
-		{
+		if (Main_KB_CHN == 0x00) {
 			/* if need send ack to host */
-			if (ack != 0x00)
-			{
+			if (ack != 0x00) {
 				/* send to host */
 				KBC_DataToHost(ack);
 #if (PS2_KBCMD)
 				KB6064_RamDebug(ack);
 #endif
 			}
-		}
-		else     /* Send command to external keyboard */
-		{
+		} else { /* Send command to external keyboard */
 #if PS2_interface
 			CLEAR_MASK(AuxFlags[(Main_KB_CHN - 1)], DEVICE_NEED_INIT);
 			CLEAR_MASK(AuxFlags[(Main_KB_CHN - 1)], DEVICE_NEED_CONFIG);
+
 			/* set ec need send one byte to host */
 			KBCmdAckByteCunt(0x01);
 
-			if (cmdbk == 0xED)
-			{
+			if (cmdbk == 0xED) {
 				Send2Port((Main_KB_CHN - 1), (nKB60DAT & 0x07), SendCmdToKB);
-			}
-			else
-			{
+			} else {
 				Send2Port((Main_KB_CHN - 1), nKB60DAT, SendCmdToKB);
 			}
 
-			if ((cmdbk == 0xF3) || (cmdbk == 0xED))
-			{
+			if ((cmdbk == 0xF3) || (cmdbk == 0xED)) {
 				SetOtherKBNeedUpdataFlag(cmdbk);
 			}
-
 #endif
 		}
 
@@ -1582,15 +1517,12 @@ void KeyboardCmd(BYTE nKB60DAT)
 	}
 
 	/* Keyboard Command Process */
-	switch (nKB60DAT)
-	{
+	switch (nKB60DAT) {
 		KB_Command = 0x00;
-
 	case 0xED: /* Update LEDs command. */
 		ack = 0xFA;
 		KB_Command = 0xED;
 		break;
-
 	case 0xEC:
 		ack = 0xFA;
 		break;
@@ -1607,16 +1539,11 @@ void KeyboardCmd(BYTE nKB60DAT)
 	case 0xF2: /* Read manufacturers ID */
 		ack = 0xFA;
 		ack1 = 0xAB;
-
-		if (Ccb42_XLATE_PC)
-		{
+		if (Ccb42_XLATE_PC) {
 			ack2 = 0x83;
-		}
-		else
-		{
+		} else {
 			ack2 = 0x41;
 		}
-
 		break;
 
 	case 0xF3: /* Set typematic rate/delay. */
@@ -1642,7 +1569,6 @@ void KeyboardCmd(BYTE nKB60DAT)
 		Clear_Typematic();
 		ack = 0xFA;
 		break;
-
 	case 0xF7:
 	case 0xF8:
 	case 0xF9:
@@ -1664,12 +1590,9 @@ void KeyboardCmd(BYTE nKB60DAT)
 		ack = 0xFA;
 		ack1 = 0xAA;
 
-		for (index = 0x00; index < 3; index++)
-		{
-			if ((Main_KB_CHN - 1) != index)
-			{
-				if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD))
-				{
+		for (index = 0x00; index < 3; index++) {
+			if ((Main_KB_CHN - 1) != index) {
+				if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD)) {
 					AuxFlags[index] = 0x00;
 				}
 			}
@@ -1678,6 +1601,7 @@ void KeyboardCmd(BYTE nKB60DAT)
 #if KB_FnStickKey
 		FnStickKey = 0;
 #endif
+
 		break;
 
 	default: /* Unknown command request system resend */
@@ -1688,31 +1612,30 @@ void KeyboardCmd(BYTE nKB60DAT)
 	}
 
 	/* no any external keyboard */
-	if (Main_KB_CHN == 0x00)
-	{
+	if (Main_KB_CHN == 0x00) {
 		KBCmdAckByteCunt(0x00);
 
-		if (ack != 0x00)
-		{
+		if (ack != 0x00) {
 			KBC_DataToHost(ack);
+
 #if PS2_KBCMD
 #ifdef __UART_DEBUG__
 			printf("EC KB ACK : 0x%X\n", ack);
 #endif
 #endif
 
-			if (ack1 != 0x00)
-			{
+			if (ack1 != 0x00) {
 				KBC_DataPending(ack1);
+
 #if PS2_KBCMD
 #ifdef __UART_DEBUG__
 				printf("EC KB ACK : 0x%X\n", ack1);
 #endif
 #endif
 
-				if (ack2 != 0x00)
-				{
+				if (ack2 != 0x00) {
 					KBC_DataPending(ack2);
+
 #if PS2_KBCMD
 #ifdef __UART_DEBUG__
 					printf("EC KB ACK : 0x%X\n", ack2);
@@ -1721,42 +1644,31 @@ void KeyboardCmd(BYTE nKB60DAT)
 				}
 			}
 		}
-	}
-	else     /* Send command to external keyboard */
-	{
+	} else { /* Send command to external keyboard */
+
 #if PS2_interface
 		CLEAR_MASK(AuxFlags[(Main_KB_CHN - 1)], DEVICE_NEED_INIT);
 		CLEAR_MASK(AuxFlags[(Main_KB_CHN - 1)], DEVICE_NEED_CONFIG);
 
 		/* reset command */
-		if (nKB60DAT == 0xFF)
-		{
+		if (nKB60DAT == 0xFF) {
 			KBCmdAckByteCunt(0x02);
-		}
-		else
-		{
+		} else {
 			/* read keyboard ID command */
-			if (nKB60DAT == 0xF2)
-			{
+			if (nKB60DAT == 0xF2) {
 				KBCmdAckByteCunt(0x03);
-			}
-			else if ((nKB60DAT == 0xF3) || (nKB60DAT == 0xED))
-			{
+			} else if ((nKB60DAT == 0xF3) || (nKB60DAT == 0xED)) {
 				KBCmdAckByteCunt(0x02);
-			}
-			else     /* other */
-			{
+			} else { /* other */
 				KBCmdAckByteCunt(0x01);
 			}
 		}
 
 		Send2Port((Main_KB_CHN - 1), nKB60DAT, SendCmdToKB);
 
-		if ((nKB60DAT == 0xF4) || (nKB60DAT == 0xF5))
-		{
+		if ((nKB60DAT == 0xF4) || (nKB60DAT == 0xF5)) {
 			SetOtherKBNeedUpdataFlag(nKB60DAT);
 		}
-
 #endif
 	}
 
@@ -1780,19 +1692,18 @@ BYTE Set_Overlay_Mask(BYTE data_byte, FLAG bit_state)
 	BITS_8 temp;
 	temp.byte = data_byte;
 
-	if (Led_Ctrl_NUM)
-	{
+	if (Led_Ctrl_NUM) {
 		temp.fbit.NUM = bit_state;
 	}
 
-	if (Led_Ctrl_OVL)
-	{
+	if (Led_Ctrl_OVL) {
 		temp.fbit.OVL = bit_state;
 	}
 
 	data_byte = temp.byte;
 	Scanner_State_NUM_LOCK = bit_state;
 	/* Ext_Cb3_OVL_STATE = bit_state; */
+
 	return (data_byte);
 }
 
@@ -1821,12 +1732,14 @@ BYTE Set_Overlay_Mask(BYTE data_byte, FLAG bit_state)
 BYTE Read_Output_Port_2(void)
 {
 	BYTE p2byte;
+
 	/*
 	 * "data" will hold bits read from different inputs.
 	 * Start with bit 0 set and set bits 2 and 3 for AT mode.
 	 * If PS2 mode is being used, bits 2 and 3 will be changed.
 	 */
 	p2byte = (1 << 3) | (1 << 2) | (1 << 0);
+
 	return (p2byte);
 }
 
@@ -1844,8 +1757,7 @@ BYTE Read_Output_Port_2(void)
  */
 void Core_60Port(BYTE p_KBHIData)
 {
-	switch (p_KBHIData)
-	{
+	switch (p_KBHIData) {
 	case 0x60:
 		Cmd_60Data();
 		break;
@@ -1921,8 +1833,7 @@ void Core_60Port(BYTE p_KBHIData)
  */
 void Core_64Port(BYTE p_KBHICmd)
 {
-	switch (p_KBHICmd)
-	{
+	switch (p_KBHICmd) {
 	case 0x20:
 		Cmd_20();
 		break;
@@ -2026,10 +1937,10 @@ void Core_64Port(BYTE p_KBHICmd)
 	case 0xAF:
 		Cmd_AF();
 		break;
-
-	//case 0xB4:
-	//    Cmd_B4();
-	//    break;
+        
+    //case 0xB4:
+    //    Cmd_B4();
+    //    break;
 
 	case 0xC0:
 		Cmd_C0();

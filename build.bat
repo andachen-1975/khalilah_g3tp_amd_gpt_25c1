@@ -48,11 +48,27 @@ REM make file
 REM ***************************************************************************
 :BUILD
 del /q .\rom\*.*
-cd code
-cd OEM
+cd code         
+cd OEM  
 if not exist %1 goto NotExit
+copy .\common\*.c 
+copy .\common\*.h
 copy .\%1\*.c
-copy .\%1\*.h
+copy .\%1\*.h  
+
+REM ***************************************************************************
+REM create build oem folder for debug
+REM *************************************************************************** 
+if not exist oem_temp_all mkdir oem_temp_all  
+cd oem_temp_all  
+del /q *.c
+del /q *.h
+copy ..\*.c
+copy ..\*.h
+cd ..
+
+
+
 cd..
 cd..
 if not exist .\misc\Map mkdir .\misc\Map
@@ -75,7 +91,7 @@ GOTO OK
 :: ****************************************************************************
 del /q code\oem\*.c
 del /q code\oem\*.h
-REM del /q iteec.adx
+del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin %1.bin FF
 
@@ -84,6 +100,7 @@ copy %1.bin chksum_temp.bin
 if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE 
 if %EC_ROM_SIZE% == 128			fu /WCS chksum_temp.bin 2000 1F7FD 1F7FE
 rename chksum_temp.bin %1_c.bin
+
 
 :: ****************************************************************************
 :: To merge bbk bin file
@@ -153,11 +170,12 @@ ECHO                  P3 = [+bbk] [+BBK]
 ECHO.
 GOTO done
 
-:clear
+:clear     
+del /q .\code\oem\oem_temp_all\*.*
 del /q .\rom\*.*
 del /q .\misc\lst\*.*
 del /q .\misc\map\*.*
-del /q .\misc\obj\*.*
+del /q .\misc\obj\*.* 
 GOTO done
 
 ::-----------------------------------------------------------
@@ -166,6 +184,7 @@ GOTO done
 :errorend
 del /q .\code\oem\*.c
 del /q .\code\oem\*.h
+del /q .\code\oem_temp_all\*.*
 
 ::-----------------------------------------------------------
 :: Done

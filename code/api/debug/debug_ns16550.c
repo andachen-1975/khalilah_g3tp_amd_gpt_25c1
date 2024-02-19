@@ -18,9 +18,9 @@
  * ****************************************************************************
  */
 #ifdef __UART_DEBUG_USE_UART1__
-	#define UART_PORT_BASE REG_UART2_BASE
+#define UART_PORT_BASE REG_UART2_BASE
 #else
-	#define UART_PORT_BASE REG_UART1_BASE
+#define UART_PORT_BASE REG_UART1_BASE
 #endif
 
 /*
@@ -28,8 +28,7 @@
  * Structure define
  * ****************************************************************************
  */
-struct NS16550
-{
+struct NS16550 {
 	unsigned char rbrthrdlb;	/* 0 */
 	unsigned char ierdmb;		/* 1 */
 	unsigned char iirfcrafr;	/* 2 */
@@ -47,13 +46,13 @@ typedef volatile struct NS16550* NS16550_t;
 
 typedef struct UartStruct
 {
-	NS16550_t mUartBase;
-	uchar_8   *rx;
-	uchar_8   *tx;
-	uchar_8   *rts;
-	uchar_8   *cts;
-	uchar_8   u8GCR;
-} sUart;
+    NS16550_t mUartBase;
+    uchar_8   *rx;
+    uchar_8   *tx;
+    uchar_8   *rts;
+    uchar_8   *cts;
+    uchar_8   u8GCR;
+}sUart;
 
 //***************************************************************************************
 //
@@ -132,8 +131,7 @@ typedef struct UartStruct
  * Function
  * ****************************************************************************
  */
-const NS16550_t COM_PORTS[] =
-{
+const NS16550_t COM_PORTS[] = {
 	(NS16550_t)(UART_PORT_BASE),
 };
 
@@ -152,18 +150,18 @@ static volatile struct NS16550 *NS16550_init(int chan, int baudrate)
 {
 	volatile struct NS16550 *com_port;
 	unsigned char param[2];
+
 	com_port = (struct NS16550 *)UART_PORT_BASE;
 
-	if (baudrate <= 115200)
-	{
+	if (baudrate <= 115200) {
 		param[0] = 115200 / baudrate;
 		param[1] = 0;
+
 		com_port->brsr = 0x00;
-	}
-	else
-	{
+	} else {
 		param[0] = 460800 / baudrate;
 		param[1] = 0x80;
+
 		com_port->brsr = 0x02; /* EC high speed select */
 	}
 
@@ -171,19 +169,23 @@ static volatile struct NS16550 *NS16550_init(int chan, int baudrate)
 	com_port->dll = param[0]; /* 9600 baud */
 	com_port->dlm = param[1];
 	com_port->lcr = LCR_8N1; /* 8 data, 1 stop, no parity */
+
 #ifdef __ENABLE_UART_INT_MODE__ /* { */
 	com_port->mcr = MCR_OUT2; /* RTS/DTR */
 #else
 	com_port->mcr = 0;
 #endif /* } __ENABLE_UART_INT_MODE__ */
+
 	/* Clear & enable FIFOs */
 	com_port->fcr = FCR_FIFO_EN | FCR_RXSR | FCR_TXSR | FCR_FIFO_8;
 	// com_port->brsr = 1; //by HW
+
 #ifdef __ENABLE_UART_INT_MODE__ /* { */
 	com_port->ier = IER_ERDVI; /* Enable Recv Data Available Interrupt */
 #else
 	com_port->ier = 0;
 #endif /* } __ENABLE_UART_INT_MODE__ */
+
 	return (com_port);
 }
 
@@ -239,36 +241,47 @@ void Uart_Init(void)
 	/* UART2 ALT Funcntion Enable */
 	/* GPCRH1 = ALT; */
 	GPCRH2 = ALT;
+
 	/*Uart 2 Enable, EC Side control */
 	GCR1 |= 0x04;
+
 #ifdef __DISABLE_UART_AUTO_CLK_GATING__
 	CLEAR_MASK(AUTOCG, BIT5);
 #endif /* #ifdef __DISABLE_UART_AUTO_CLK_GATING__ #endif */
+
 	/* EC Side control */
 	SET_MASK(RSTDMMC, BIT2);
+
 	/* reset uart2 */
 	RSTC4 = 0x04;
 #else
 	/* UART1 ALT Funcntion Enable */
+
 	/* Enable by test tool or manual
 	  GPCRE6 = ALT;
 	  GPCRC7 = ALT;
-	  */
+      */
+
 	/* Uart 1 Enable, EC Side control */
 	GCR1 |= 0x01;
 	GCR3 &= ~(1 << 4); // UART1 VCC power down gating disable
 	GCR6 |= 0x03; // UART1 SOUT0/SIN0 enable
 	GCR8 |= 0x01; // UART1 enable
 	GCR15 = 0xC0; // UART pin enable for 8225, undocument register, ask edward
+
 #ifdef __DISABLE_UART_AUTO_CLK_GATING__
 	CLEAR_MASK(AUTOCG, BIT6);
 #endif /* #ifdef __DISABLE_UART_AUTO_CLK_GATING__ #endif */
+
 	/* EC Side control */
 	SET_MASK(RSTDMMC, BIT3);
+
 	/* reset uart1 */
 	RSTC4 = 0x02;
 #endif
+
 	NS16550_init(0, 115200);
+
 	printf("[uart debug enabled]\n");
 }
 

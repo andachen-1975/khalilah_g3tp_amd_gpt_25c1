@@ -82,13 +82,12 @@
  * const BYTE *pntr - Pointer to array for key
  * ****************************************************************************
  */
-typedef struct _A2_TABLE
-{
-	/* Combination Key Setting */
-	BYTE comb;
+ typedef struct _A2_TABLE {
+ 	/* Combination Key Setting */
+ 	BYTE comb;
 
 	/* Pointer to array for key */
-	const CBYTE *pntr;
+ 	const CBYTE *pntr;
 } A2_TABLE;
 
 typedef struct BootHotKeyStruct

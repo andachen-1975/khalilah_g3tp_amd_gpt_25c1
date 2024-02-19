@@ -58,7 +58,7 @@ comma:= ,
 empty:=
 slash:=/
 space:= $(empty) $(empty)
-
+                         
 VPATH = .\code\bbk:\
 		.\code\api:\
 		.\code\api\debug:\
@@ -67,7 +67,6 @@ VPATH = .\code\bbk:\
 		.\code\chip:\
 		.\code\core:\
 		.\code\oem:\
-		.\code\oem\$(PRJ):\
 		.\code\riscv\boot
 
 #
@@ -80,7 +79,6 @@ all_includes=\
 	.\code\riscv\include\
 	.\code\bbk\
 	.\code\oem\
-	.\code\oem\$(PRJ)\
 	.\code\api\
 	.\code\api\debug\
 	.\code\api\direct_map

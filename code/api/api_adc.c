@@ -36,8 +36,7 @@ BYTE g_ADC_Channel_Enable_Flag;
  * adc struct
  * ****************************************************************************
  */
-const sADCCtrlStruct asADCCtrlStruct[] =
-{
+const sADCCtrlStruct asADCCtrlStruct[] = {
 	{ &VCH0CTL, &VCH0DATM, &VCH0DATL, &GPCRI0, &g_ADC_Variable_00 },
 	{ &VCH1CTL, &VCH1DATM, &VCH1DATL, &GPCRI1, &g_ADC_Variable_01 },
 	{ &VCH2CTL, &VCH2DATM, &VCH2DATL, &GPCRI2, &g_ADC_Variable_02 },
@@ -68,10 +67,13 @@ void ADC_Initialization(void)
 	_nop_();
 	_nop_();
 	_nop_();
+
 	/* Automatic hardware calibration enable */
 	SET_MASK(KDCTL, AHCE);
+
 	/* Change ADC conversion time (~6xus) */
 	ADCCTL = 0x80; // Ex FW workaround +
+
 	/* bit3 : stop adc accuracy initialization */
 	CLEAR_MASK(ADCSTS, BIT3);
 	_nop_();
@@ -95,12 +97,11 @@ void ADC_Module_Enable(void)
 	uchar_8 *lp_adc_reg_1932h;
 
 	/* IT83xx Ax and Bx only */
-	if (ECHIPID1 == 0x83)
-	{
-		if ((ECHIPVER & 0x0F) <= 0x02)
-		{
+	if (ECHIPID1 == 0x83) {
+		if ((ECHIPVER & 0x0F) <= 0x02) {
 			/* bit2 ~ bit0 : default 0x02, SAR ADC 2 - 7 */
 			ADCGCR |= (BIT0 + BIT1 + BIT2);
+
 			/* 1932h : bit3 ~ bit1 : interval time of SAR ADC 2 - 7 */
 			lp_adc_reg_1932h = (uchar_8 *)0x1932;
 			SET_MASK((*lp_adc_reg_1932h), (BIT3 + BIT2 + BIT1));
@@ -118,11 +119,14 @@ void ADC_Module_Enable(void)
 	ADCSTS &= ~(BIT7);
 	// ADCCTS0 = 0
 	ADCCFG &= ~(BIT5);
+
 	/* bit 0 : adc module enable/disable */
 	ADCCFG |= BIT0;
 	// Hank 20181002 -
+
 	/* bit7 : automatic hardware calibration enable */
 	// KDCTL = BIT7;
+
 	/* reset index for "ADC_Check_Channelx_Data_Valid" function */
 	/* g_ADC_Check_Data_Valid_Index = 0x00; */
 }
@@ -141,6 +145,7 @@ void ADC_Module_Disable(void)
 {
 	/* bit 0 : adc module disable */
 	CLEAR_MASK(ADCCFG, BIT0);
+
 	/* reset index */
 	/* g_ADC_Check_Data_Valid_Index = 0x00; */
 }
@@ -163,18 +168,16 @@ void ADC_Channelx_Enable(BYTE p_adc_enable_channel_x)
 	BYTE l_adc_channel_index;
 
 	/* one or more adc channel need to enable. */
-	if (p_adc_enable_channel_x != 0x00)
-	{
+	if (p_adc_enable_channel_x != 0x00) {
 		for (l_adc_channel_index = 0x00;
-				l_adc_channel_index <
-				(sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
-				l_adc_channel_index++)
-		{
+		     l_adc_channel_index <
+		     (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
+		     l_adc_channel_index++) {
 			/* adc channel[x] is supported */
-			if (IS_MASK_SET(p_adc_enable_channel_x, BIT(l_adc_channel_index)))
-			{
+			if (IS_MASK_SET(p_adc_enable_channel_x, BIT(l_adc_channel_index))) {
 				/* set channel enable flag */
 				SET_MASK(g_ADC_Channel_Enable_Flag, BIT(l_adc_channel_index));
+
 				/* enable adc channel[x] function pin */
 				*asADCCtrlStruct[l_adc_channel_index].adc_pin_ctrl = ALT;
 
@@ -185,13 +188,10 @@ void ADC_Channelx_Enable(BYTE p_adc_enable_channel_x)
 				 *
 				 * channel 0, 1, 2, and 3
 				 */
-				if (l_adc_channel_index < 4)
-				{
+				if (l_adc_channel_index < 4) {
 					*asADCCtrlStruct[l_adc_channel_index].adc_ctrl =
 						(BIT7 + l_adc_channel_index);
-				}
-				else
-				{
+				} else {
 					/*
 					 * bit4 : voltage channel enable/disable
 					 * channel 4, 5, 6, and 7
@@ -224,18 +224,16 @@ void ADC_Channelx_Disable(BYTE p_adc_disable_channel_x)
 	BYTE l_adc_channel_index;
 
 	/* one or more adc channel need to enable. */
-	if (p_adc_disable_channel_x != 0x00)
-	{
+	if (p_adc_disable_channel_x != 0x00) {
 		for (l_adc_channel_index = 0x00;
-				l_adc_channel_index <
-				(sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
-				l_adc_channel_index++)
-		{
+		     l_adc_channel_index <
+		     (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
+		     l_adc_channel_index++) {
 			/* adc channel[x] need to disable */
-			if (IS_MASK_SET(p_adc_disable_channel_x, BIT(l_adc_channel_index)))
-			{
+			if (IS_MASK_SET(p_adc_disable_channel_x, BIT(l_adc_channel_index))) {
 				/* clear channel enable flag */
 				CLEAR_MASK(g_ADC_Channel_Enable_Flag, BIT(l_adc_channel_index));
+
 				/* input pin */
 				*asADCCtrlStruct[l_adc_channel_index].adc_pin_ctrl = INPUT;
 
@@ -246,12 +244,9 @@ void ADC_Channelx_Disable(BYTE p_adc_disable_channel_x)
 				 *
 				 * channel 0, 1, 2, and 3
 				 */
-				if (l_adc_channel_index < 4)
-				{
+				if (l_adc_channel_index < 4) {
 					*asADCCtrlStruct[l_adc_channel_index].adc_ctrl = (BIT7 + 0x1F);
-				}
-				else
-				{
+				} else {
 					/*
 					 * bit4 : voltage channel enable/disable
 					 * channel 4, 5, 6, and 7
@@ -281,30 +276,28 @@ void ADC_Check_Channelx_Data_Valid(void)
 	BYTE l_adc_datal;
 
 	/* ADC module is enabled */
-	if (IS_MASK_SET(ADCCFG, BIT0))
-	{
+	if (IS_MASK_SET(ADCCFG, BIT0)) {
 		/* one or more adc channel is enabled */
-		if (g_ADC_Channel_Enable_Flag != 0x00)
-		{
+		if (g_ADC_Channel_Enable_Flag != 0x00) {
 			/* find adc channel enabled */
 			while (g_ADC_Check_Data_Valid_Index <
-					(sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct)))
-			{
+			       (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct))) {
 				if (IS_MASK_SET(g_ADC_Channel_Enable_Flag,
-								BIT(g_ADC_Check_Data_Valid_Index)))
-				{
+						BIT(g_ADC_Check_Data_Valid_Index))) {
 					/* data valid of channel [g_ADC_Check_Data_Valid_Index] */
-					if (IS_MASK_SET(ADCDVSTS, BIT(g_ADC_Check_Data_Valid_Index)))
-					{
+					if (IS_MASK_SET(ADCDVSTS, BIT(g_ADC_Check_Data_Valid_Index))) {
 						/* read adc data msb */
 						l_adc_datam =
 							*asADCCtrlStruct[g_ADC_Check_Data_Valid_Index].adc_datm;
+
 						/* read adc data lsb */
 						l_adc_datal =
 							*asADCCtrlStruct[g_ADC_Check_Data_Valid_Index].adc_datl;
+
 						/* save to global variable */
 						*asADCCtrlStruct[g_ADC_Check_Data_Valid_Index].adc_value =
 							(l_adc_datam << 8) + l_adc_datal;
+
 						/* W/C data valid flag */
 						SET_MASK(ADCDVSTS, BIT(g_ADC_Check_Data_Valid_Index));
 					}
@@ -312,9 +305,7 @@ void ADC_Check_Channelx_Data_Valid(void)
 					/* next channel for next cycle */
 					g_ADC_Check_Data_Valid_Index++;
 					break;
-				}
-				else
-				{
+				} else {
 					/* find next enable channel */
 					g_ADC_Check_Data_Valid_Index++;
 				}
@@ -322,8 +313,7 @@ void ADC_Check_Channelx_Data_Valid(void)
 
 			/* only adc channel 0 ~ 7 are valided */
 			if (g_ADC_Check_Data_Valid_Index >=
-					(sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct)))
-			{
+			    (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct))) {
 				g_ADC_Check_Data_Valid_Index = 0x00;
 			}
 		}
@@ -349,10 +339,9 @@ WORD ADC_Get_Channelx_ADC_Data(BYTE p_adc_channel_x)
 	WORD lw_adc_data;
 	// Hank 20180926 +
 	BYTE count;
-	count = 0;
 
-	while (!(p_adc_channel_x & 0x01))
-	{
+	count = 0;
+	while (!(p_adc_channel_x & 0x01)) {
 		p_adc_channel_x = p_adc_channel_x >> 1;
 		count++;
 	}
@@ -388,19 +377,13 @@ void ADC_Set_Voltage_Map_Range(BYTE p_adc_channel_x, BYTE p_adc_volt_range)
 	BYTE l_adc_channel_index;
 
 	for (l_adc_channel_index = 0x00;
-			l_adc_channel_index < (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
-			l_adc_channel_index++)
-	{
-		if ((p_adc_channel_x & (0x01 << l_adc_channel_index)))
-		{
-			if (p_adc_volt_range == 0)
-			{
+	     l_adc_channel_index < (sizeof(asADCCtrlStruct) / sizeof(sADCCtrlStruct));
+	     l_adc_channel_index++) {
+		if ((p_adc_channel_x & (0x01 << l_adc_channel_index))) {
+			if (p_adc_volt_range == 0) {
 				CLEAR_MASK(ADCIVMFSCS1, (0x01 << l_adc_channel_index));
-			}
-			else
-			{
+			} else
 				SET_MASK(ADCIVMFSCS1, (0x01 << l_adc_channel_index));
-			}
 		}
 	}
 }
@@ -424,34 +407,27 @@ WORD Get_ADC_Channelx_Valid_Data(BYTE p_adc_channel_x)
 {
 	WORD lw_adc_data;
 	BYTE count, i;
-	count = 0;
 
-	while (!(p_adc_channel_x & 0x01))
-	{
+	count = 0;
+	while (!(p_adc_channel_x & 0x01)) {
 		p_adc_channel_x = p_adc_channel_x >> 1;
 		count++;
 	}
 
 	// Check data valid three times
 	i = 0;
-
-	while (i < 3)
-	{
-		if ((*asADCCtrlStruct[count].adc_ctrl) & DATVAL)
-		{
-			if (i == 1)
-			{
+	while (i < 3) {
+		if ((*asADCCtrlStruct[count].adc_ctrl) & DATVAL) {
+			if (i == 1) {
 				SET_MASK(ADCGCR, ADCDBKEN); // Ex FW workaround +
 			}
-
-			if (i == 2)
-			{
+			if (i == 2) {
 				// read data
 				lw_adc_data = ((*asADCCtrlStruct[count].adc_datm) << 8) +
-							  (*asADCCtrlStruct[count].adc_datl);
+					      (*asADCCtrlStruct[count].adc_datl);
+
 				CLEAR_MASK(ADCGCR, ADCDBKEN); // Ex FW workaround +
 			}
-
 			// write clear data valid
 			*asADCCtrlStruct[count].adc_ctrl = *asADCCtrlStruct[count].adc_ctrl;
 			i++;

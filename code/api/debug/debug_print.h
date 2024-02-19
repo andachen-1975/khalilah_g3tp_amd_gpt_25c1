@@ -15,13 +15,13 @@
 extern void InitDebugPrint(void);
 
 #ifdef __ENABLE_DBG_MSG__
-	extern int rtl_printf(const char *format, ...);
-	extern int rtl_sprintf(char *buf, const char *format, ...);
-	extern void DLDumpMem(unsigned char *Addr, unsigned long Len);
+extern int rtl_printf(const char *format, ...);
+extern int rtl_sprintf(char *buf, const char *format, ...);
+extern void DLDumpMem(unsigned char *Addr, unsigned long Len);
 #else /* #ifdef __ENABLE_DBG_MSG__ #else */
-	extern int rtl_printf(const char *format, ...);
-	extern int rtl_sprintf(char *buf, const char *format, ...);
-	#define DLDumpMem(_x_, _y_)
+extern int rtl_printf(const char *format, ...);
+extern int rtl_sprintf(char *buf, const char *format, ...);
+#define DLDumpMem(_x_, _y_)
 #endif /* #ifdef __ENABLE_DBG_MSG__ #endif */
 
 /*

@@ -44,8 +44,7 @@ extern void Core_Init_Regs(void);
  * structure
  * ****************************************************************************
  */
-typedef struct REG_INIT
-{
+typedef struct REG_INIT {
 	uchar_8 *address;
 	uchar_8 initdata;
 } sREG_INIT;

@@ -116,29 +116,27 @@ void OEM_BOOTBLOCK BBK_5msTimerEvent(void)
 //----------------------------------------------------------------------------
 void OEM_BOOTBLOCK BBK_Recovery(void)
 {
-	ET1CNTLHR = 0x00;
-	ET1CNTLLR = 32*5;
-	ISR3 = Int_EXTimer;
-
+    ET1CNTLHR = 0x00;
+    ET1CNTLLR = 32*5;
+	ISR3 = Int_EXTimer;   
 	do
 	{
 		if (ISR3&Int_EXTimer)                    // 5ms time base
 		{
 			BBK_5msTimerEvent();
-			/* 5ms of 32.768KHz */
-			ET1CNTLHR = 0x00;
-			ET1CNTLLR = 32*5;
-			ISR3 = Int_EXTimer;
+		    /* 5ms of 32.768KHz */
+		    ET1CNTLHR = 0x00;
+		    ET1CNTLLR = 32*5;
+			ISR3 = Int_EXTimer;    
 		}
-	}
-	while (1);
+	}while (1);
 }
 
 
 
 void OEM_BOOTBLOCK BBK_DelayXms(BYTE bMS)
 {
-#if 1
+	#if 1
 	/* Disable ext timer4 interrupt */
 	ISR21 = Int_ET4Intr;
 	_nop_();
@@ -149,12 +147,10 @@ void OEM_BOOTBLOCK BBK_DelayXms(BYTE bMS)
 	for (; bMS!=0; bMS--)
 	{
 		ET4CNTLLR = 32;
-
 		while (IS_MASK_CLEAR(ETWCTRL,ET4TC));
 	}
-
 	ET4CNTLLR = 0;
-#endif
+	#endif
 }
 
 

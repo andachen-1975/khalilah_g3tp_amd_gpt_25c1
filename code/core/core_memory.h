@@ -328,7 +328,7 @@ extern BYTE *SPIDataPointer;
 #define Timer1msCnt			    SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x42)
 
 /* Reserved offset 0x43 */
-
+                                        
 #define Service_Timer5msEvent   SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x44)
 
 /* Reserved offset 0x48 */
@@ -701,7 +701,7 @@ typedef struct tmp_ptr
 #define Timer1msCounter		    SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA0)
 #define Service_Timer1MinEvent  SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA4)
 #define Service_Timer10msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA8)
-#define Service_Timer10msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xAC)
+#define Service_Timer10msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xAC) 
 #define Service_Timer50msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB0)
 #define Service_Timer50msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB4)
 #define Service_Timer50msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB8)
@@ -715,7 +715,7 @@ typedef struct tmp_ptr
 #define Service_Timer1SecEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD8)
 #define Service_Timer1SecEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xDC)
 #define Service_Timer20msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE0)
-#define Service_Timer20msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE4)
+#define Service_Timer20msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE4) 
 
 
 
@@ -727,42 +727,42 @@ typedef struct tmp_ptr
 /* Reserved offset 0xF4 ~ 0xF7 */
 typedef volatile union _Time_Flag1
 {
-	UINT16 word;
-	struct
-	{
-		FIELD F_1ms_Event:      1;	/* bit0 */
-		FIELD F_5ms_Event: 	    1;	/* bit1 */
-		FIELD F_10ms_EventA:    1;	/* bit2 */
-		FIELD F_10ms_EventB:    1;	/* bit3 */
-		FIELD F_20ms_EventA:    1;	/* bit4 */
-		FIELD F_20ms_EventB:    1;	/* bit5 */
-		FIELD F_50ms_EventA:    1;	/* bit6 */
-		FIELD F_50ms_EventB:    1;	/* bit7 */
-		FIELD F_50ms_EventC:    1;	/* bit8 */
-		FIELD F_100ms_EventA:   1;	/* bit9 */
-		FIELD F_100ms_EventB:   1;	/* bitA */
-		FIELD F_100ms_EventC:   1;	/* bitB */
-		FIELD F_500ms_EventA:   1;	/* bitC */
-		FIELD F_500ms_EventB:   1;	/* bitD */
-		FIELD F_500ms_EventC:   1;	/* bitE */
-		FIELD reserved:         1;	/* bitF */
-	} bit;
-} BIT_Time_Flag1;
+    UINT16 word;
+    struct
+    {
+        FIELD F_1ms_Event:      1;	/* bit0 */
+        FIELD F_5ms_Event: 	    1;	/* bit1 */
+        FIELD F_10ms_EventA:    1;	/* bit2 */
+        FIELD F_10ms_EventB:    1;	/* bit3 */
+        FIELD F_20ms_EventA:    1;	/* bit4 */
+        FIELD F_20ms_EventB:    1;	/* bit5 */
+        FIELD F_50ms_EventA:    1;	/* bit6 */
+        FIELD F_50ms_EventB:    1;	/* bit7 */
+        FIELD F_50ms_EventC:    1;	/* bit8 */
+        FIELD F_100ms_EventA:   1;	/* bit9 */
+        FIELD F_100ms_EventB:   1;	/* bitA */
+        FIELD F_100ms_EventC:   1;	/* bitB */
+        FIELD F_500ms_EventA:   1;	/* bitC */
+        FIELD F_500ms_EventB:   1;	/* bitD */
+        FIELD F_500ms_EventC:   1;	/* bitE */
+        FIELD reserved:         1;	/* bitF */
+    } bit;
+}BIT_Time_Flag1;
 #define Time_Flag1              (*((BIT_Time_Flag1 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)))
 
 typedef volatile union _Time_Flag2
 {
-	UINT8 byte;
-	struct
-	{
-		FIELD F_1sec_EventA:    1;	/* bit0 */
-		FIELD F_1sec_EventB:    1;	/* bit1 */
-		FIELD F_1sec_EventC:    1;	/* bit2 */
-		FIELD F_10sec_Event:    1;	/* bit3 */
-		FIELD F_1min_Event:     1;	/* bit4 */
-		FIELD reserved :        3;
-	} bit;
-} BIT_Time_Flag2;
+    UINT8 byte;
+    struct
+    {
+        FIELD F_1sec_EventA:    1;	/* bit0 */
+        FIELD F_1sec_EventB:    1;	/* bit1 */
+        FIELD F_1sec_EventC:    1;	/* bit2 */
+        FIELD F_10sec_Event:    1;	/* bit3 */
+        FIELD F_1min_Event:     1;	/* bit4 */
+        FIELD reserved :        3;
+    } bit;
+}BIT_Time_Flag2;
 #define Time_Flag2              (*((BIT_Time_Flag2 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)))
 
 #define IVECT_BackUp            SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)

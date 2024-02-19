@@ -52,15 +52,15 @@
 
 
 #ifndef FALSE
-	#define FALSE 0
+#define FALSE 0
 #endif
 
 #ifndef TRUE
-	/*
-	* TRUE can be defined as !FALSE but defining
-	* it as 1 allows it to fit into a bitfield.
-	*/
-	#define TRUE 1
+/*
+ * TRUE can be defined as !FALSE but defining
+ * it as 1 allows it to fit into a bitfield.
+ */
+#define TRUE 1
 #endif
 
 #define MASK_bit0 (1 << 0)
@@ -199,12 +199,10 @@ typedef long long INT64;
 /* FIELD is used when defining bit-fields within a structure (or union). */
 #define FIELD unsigned char
 
-typedef volatile union _BITS_8
-{
+typedef volatile union _BITS_8 {
 	unsigned char byte;
 
-	struct
-	{
+	struct {
 		FIELD bit0 : 1;
 		FIELD bit1 : 1;
 		FIELD bit2 : 1;
@@ -216,12 +214,10 @@ typedef volatile union _BITS_8
 	} fbit;
 } BITS_8;
 
-typedef volatile union _BITS_32
-{
+typedef volatile union _BITS_32 {
 	unsigned long lword;
 
-	struct
-	{
+	struct {
 		FIELD bit0 : 1;
 		FIELD bit1 : 1;
 		FIELD bit2 : 1;
@@ -257,11 +253,9 @@ typedef volatile union _BITS_32
 	} fbit;
 } BITS_32;
 
-typedef volatile union _TIMER
-{
+typedef volatile union _TIMER {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		FIELD count : 4; /* bit[0:3] */
 		FIELD bit4 : 1;
 		FIELD bit5 : 1;
@@ -270,11 +264,9 @@ typedef volatile union _TIMER
 	} fbit;
 } TIMER;
 
-typedef volatile union Unew_keyl
-{
+typedef volatile union Unew_keyl {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		FIELD state : 1; /* Bit[0]   1 means debounce counted out. */
 		FIELD trans : 1; /* Bit[1]   1 for BREAK. 0 for MAKE. */
 		FIELD intm : 1; /* Bit[2] 	*/
@@ -287,19 +279,16 @@ typedef volatile union Unew_keyl
 	} field;
 } UUnew_keyl;
 
-typedef volatile union KEY
-{
+typedef volatile union KEY {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		FIELD input : 3; /* Bit 0 - 2. Bit address of the KI bit. */
 		FIELD debounce_status : 1; /* Bit 3.     Debounce status. */
 		FIELD output : 4; /* Bit 4 - 7. Bit address of the KO bit. */
 	} field;
 } uKEY;
 
-typedef volatile struct Sscan
-{
+typedef volatile struct Sscan {
 	FIELD kbf_head : 4; /* Keyboard buffer head (0-15). */
 	FIELD kbf_tail : 4; /* Keyboard buffer tail (0-15). */
 	FIELD kbf_mark : 4; /* Keyboard buffer overflow marker (0-15). */
@@ -310,11 +299,9 @@ typedef volatile struct Sscan
 	FIELD saf_keys : 1; /* Scan activity flag - keys active. */
 } sSscan;
 
-typedef volatile union _key_state
-{
+typedef volatile union _key_state {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		FIELD tNUM_LOCK : 1; /* Bit[0] */
 		FIELD tLEFT : 1; /* Bit[1] */
 		FIELD tRIGHT : 1; /* Bit[2] */
@@ -326,8 +313,7 @@ typedef volatile union _key_state
 	} field;
 } key_state;
 
-typedef volatile struct _INT_VAR
-{
+typedef volatile struct _INT_VAR {
 	FIELD Active_Aux_Port : 2; /* bit[0:1] */
 	FIELD Ticker_10 : 4; /* bit[2:5] */
 	FIELD Low_Power_Mode : 1; /* bit[6] */
@@ -336,8 +322,7 @@ typedef volatile struct _INT_VAR
 	FIELD Ticker_100 : 7; /* bit[9:15] or bit[8:14] */
 } INT_VAR;
 
-typedef volatile struct _FLAGS
-{
+typedef volatile struct _FLAGS {
 	FIELD bit0 : 1;
 	FIELD bit1 : 1;
 	FIELD bit2 : 1;
@@ -356,11 +341,9 @@ typedef volatile struct _FLAGS
 	FIELD bit15 : 1;
 } FLAGS;
 
-typedef union _EXT_CB2
-{
+typedef union _EXT_CB2 {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		FIELD bit0 : 1;
 		FIELD Break_Count : 3; /* bit[1:3] */
 		FIELD bit4 : 1;
@@ -385,13 +368,13 @@ typedef void (*FUNCT_PTR_V_W)(WORD);
  * FUNCT_PTR_W_V is a pointer to a function that returns a WORD
  * (W for WORD) and takes nothing for a parameter (V for void).
  */
-typedef WORD(*FUNCT_PTR_W_V)(void);
+typedef WORD (*FUNCT_PTR_W_V)(void);
 
 /*
  * FUNCT_PTR_W_W is a pointer to a function that returns a WORD
  * (W for WORD) and takes a WORD for a parameter (W for WORD).
  */
-typedef WORD(*FUNCT_PTR_W_W)(WORD);
+typedef WORD (*FUNCT_PTR_W_W)(WORD);
 
 /*
  * FUNCT_PTR_V_B8 is a pointer to a function that returns nothing
@@ -403,25 +386,25 @@ typedef void (*FUNCT_PTR_V_B8)(BITS_8);
  * FUNCT_PTR_W_B is a pointer to a function that returns a WORD
  * (W for WORD) and takes a BYTE for a parameter (B for BYTE).
  */
-typedef WORD(*FUNCT_PTR_W_B)(BYTE);
+typedef WORD (*FUNCT_PTR_W_B)(BYTE);
 
 /*
  * FUNCT_PTR_B_B is a pointer to a function that returns a WORD
  * (W for WORD) and takes a BYTE for a parameter (B for BYTE).
  */
-typedef BYTE(*FUNCT_PTR_B_B)(BYTE);
+typedef BYTE (*FUNCT_PTR_B_B)(BYTE);
 
 /*
  * FUNCT_PTR_B_V is a pointer to a function that returns a WORD
  * (W for WORD) and takes a BYTE for a parameter (B for BYTE).
  */
-typedef BYTE(*FUNCT_PTR_B_V)(void);
+typedef BYTE (*FUNCT_PTR_B_V)(void);
 
 /*
  * FUNCT_PTR_S_V is a pointer to a function that returns a BYTE
  * (S for BYTE) and takes nothing for a parameter (V for void).
  */
-typedef BYTE(*FUNCT_PTR_S_V)(void);
+typedef BYTE (*FUNCT_PTR_S_V)(void);
 
 typedef void (*FUNCT_PTR_V_B)(BYTE);
 

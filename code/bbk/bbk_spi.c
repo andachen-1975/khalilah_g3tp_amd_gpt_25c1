@@ -23,12 +23,12 @@ extern char __bbk_ramcode_begin2;
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void)
 {
-	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
+    BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
 }
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
 {
-	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
+    BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
 }
 
 
@@ -50,6 +50,7 @@ void OEM_BBKFLASH2 spi_indirect_cmd(unsigned char cmd)
 	ECINDDR = 0xFF; 	// SCE# high level
 	ECINDAR1 = 0xFD;
 	ECINDDR = cmd;
+
 }
 
 __attribute__((optimize("O0")))
@@ -64,7 +65,6 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
 {
 	spi_indirect_entry();
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
 	while (1)						// waiting spi free
 	{
 		if ((ECINDDR&SPIStatus_BUSY)==0x00)
@@ -72,7 +72,6 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
 			break;
 		}
 	}
-
 	spi_indirect_cmd(SPICmd_WREN);
 
 	if (SPIID==SSTID)
@@ -82,8 +81,9 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
 
 	spi_indirect_cmd(SPICmd_WRSR);
 	ECINDDR = SPIWriteStatus;		// Write SPIWriteStatus to spi status register
-	spi_indirect_cmd(SPICmd_ReadStatus);
 
+
+	spi_indirect_cmd(SPICmd_ReadStatus);
 	while (1)						// waiting spi free
 	{
 		if ((ECINDDR&SPIStatus_BUSY)==0x00)
@@ -91,7 +91,6 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
 			break;
 		}
 	}
-
 	spi_indirect_exit();
 }
 
@@ -112,7 +111,6 @@ void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
 			break;
 		}
 	}
-
 	spi_indirect_cmd(SPICmd_DeviceID);// Manufacture ID command
 
 	for (SPIIndex=0x00; SPIIndex<4; SPIIndex++)
@@ -121,6 +119,7 @@ void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
 	}
 
 	SPIID = SPIIDBuf[0];
+
 	spi_indirect_cmd(SPICmd_ReadStatus);// Read Status Register
 
 	while (1)						// waiting spi free
@@ -130,9 +129,9 @@ void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
 			break;
 		}
 	}
-
 	spi_indirect_exit();
 #endif
+
 }
 
 __attribute__((optimize("O0")))
@@ -140,8 +139,7 @@ void OEM_BBKFLASH1 BBK_SPI_Read_256Bytes(void)
 {
 #if 1
 	ECINDAR3 = EC_Indirect_Selection;
-
-	if (EC_Indirect_Selection==SPI_selection_internal)	// internal
+	if(EC_Indirect_Selection==SPI_selection_internal)	// internal
 	{
 		ECINDAR3 = 0x40;
 	}
@@ -149,7 +147,6 @@ void OEM_BBKFLASH1 BBK_SPI_Read_256Bytes(void)
 	{
 		ECINDAR3 = 0x00;
 	}
-
 	ECINDAR2 = SPIAddrCycle[0];
 	ECINDAR1 = SPIAddrCycle[1];
 	ECINDAR0 = SPIAddrCycle[2];
@@ -193,17 +190,13 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl)
 			break;
 		}
 	}
-
-	if (Ctrl)
-	{
-		spi_indirect_cmd(SPICmd_WREN);
-	}
+	if(Ctrl)
+	spi_indirect_cmd(SPICmd_WREN);
 	else
-	{
-		spi_indirect_cmd(SPICmd_WRDI);
-	}
+	spi_indirect_cmd(SPICmd_WRDI);
 
-	if (Ctrl)
+
+	if(Ctrl)
 	{
 		if (SPIID==SSTID)
 		{
@@ -215,22 +208,21 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl)
 
 	while (1)						// waiting spi free
 	{
-		if (Ctrl)
+		if(Ctrl)
 		{
-			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x02) // Check write enable and spi not busy
-			{
-				break;
-			}
+			if((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x02) // Check write enable and spi not busy
+	        {
+	            break;
+	        }
 		}
 		else
 		{
-			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x00) // Check write disable and spi not busy
-			{
-				break;
-			}
+			if((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x00) // Check write disable and spi not busy
+	        {
+	            break;
+	        }
 		}
 	}
-
 	spi_indirect_exit();
 }
 
@@ -251,15 +243,14 @@ void OEM_BBKFLASH2 BBK_SPI_Erase(void)
 		}
 	}
 
+
 	spi_indirect_cmd(SPIAEraseCmd);
 
 	for (SPIIndex=0x00; SPIIndex<3; SPIIndex++)
 	{
 		ECINDDR = SPIAddrCycle[SPIIndex];	 // Send address cycle
 	}
-
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
 	while (1)						// waiting spi free
 	{
 		if ((ECINDDR&SPIStatus_BUSY)==0x00)
@@ -267,7 +258,6 @@ void OEM_BBKFLASH2 BBK_SPI_Erase(void)
 			break;
 		}
 	}
-
 	spi_indirect_exit();
 }
 
@@ -304,7 +294,6 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
 		if ((SPIIndex%2)==0x00)
 		{
 			spi_indirect_cmd(SPICmd_ReadStatus);
-
 			while (1)						// waiting spi free
 			{
 				if ((ECINDDR&SPIStatus_BUSY)==0x00)
@@ -322,6 +311,7 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
 	while (SPIIndex!=0x00); 				// Send 256 bytes
 
 	spi_indirect_cmd(SPICmd_WRDI);
+
 	WNCKR = 0x00;					// Delay 15.26 us
 	WNCKR = 0x00;					// Delay 15.26 us
 	WNCKR = 0x00;					// Delay 15.26 us
@@ -393,17 +383,19 @@ WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32
 	//ECINDAR1 = (p_checksum_L >> 8) & 0xFF;
 	ECINDAR0 = (p_checksum_L) & 0xFF;
 	l_original_checksum += ECINDDR;
+	
 	//ECINDAR3 = 0x00;
 	// Start Address
 	S2 = (p_start_addr >> 16) & 0xFF;
 	S1 = (p_start_addr >> 8) & 0xFF;
 	S0 = (p_start_addr) & 0xFF;
+	
 	// EC indirect read data
 	//ECINDAR3 = 0x40; // e-flsah
 	ECINDAR2 = S2;
 	ECINDAR1 = S1;
 	//ECINDAR0 = S0;
-
+	
 	do
 	{
 		ECINDAR0 = S0;
@@ -422,10 +414,10 @@ WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32
 			}
 		}
 	}
-	while (--total_byte_cnt);
-
+	while (--total_byte_cnt);	
 	ECINDAR3 = 0x40;
 	ECINDAR2 = 0x00;
+
 	//ITE_DBG01 = l_checksum;
 	//ITE_DBG02 = l_original_checksum;
 	l_original_checksum = l_original_checksum-l_checksum;
@@ -460,19 +452,18 @@ void OEM_BOOTBLOCK BBK_DisableAllInterrupt(void)
 void OEM_BOOTBLOCK BBK_ChangePLLFrequency(BYTE newsetting)
 {
 	BYTE ucTemp;
+	
 	RSTS &= 0x3F; // Disable eSPI module
 	SET_MASK(ESGCTRL2,ESPIIPG);
 	ISR19 = 0x80;
 	IER19 = 0x80;
-
-	if (newsetting != PLLFREQR)
+	if (newsetting != PLLFREQR) 
 	{
 		PLLCTRL = 0x01;
 		PLLFREQR=newsetting;
 		ucTemp = PLLCTRL; /* dummy read */
 		_cpu_sleep_inst_();
 	}
-
 	IER19 = 0x00;
 	ISR19 = 0x80;
 	RSTS |= 0x40; // Enable eSPI module

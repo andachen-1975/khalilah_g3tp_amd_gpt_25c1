@@ -4,16 +4,16 @@
  * ****************************************************************************
  */
 #if 0
-	//----------------------------------------------------------------------------
-	#define     BIT(7)  /*(R/W)  */
-	#define     BIT(6)  /*(R/W)  */
-	#define     BIT(5)  /*(R/W)  */
-	#define     BIT(4)  /*(R/W)  */
-	#define     BIT(3)  /*(R/W)  */
-	#define     BIT(2)  /*(R/W)  */
-	#define     BIT(1)  /*(R/W)  */
-	#define     BIT(0)  /*(R/W)  */
-	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+//----------------------------------------------------------------------------
+#define     BIT(7)  /*(R/W)  */
+#define     BIT(6)  /*(R/W)  */
+#define     BIT(5)  /*(R/W)  */
+#define     BIT(4)  /*(R/W)  */
+#define     BIT(3)  /*(R/W)  */
+#define     BIT(2)  /*(R/W)  */
+#define     BIT(1)  /*(R/W)  */
+#define     BIT(0)  /*(R/W)  */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 #endif
 
 #if EC_Chip_IT513xx //{
@@ -52,19 +52,17 @@
 //[Example]  Reg_HOSTA_A.field.TMOE = 1;
 //           Reg_HOSTA(A).TMOE = 1;
 
-typedef volatile union _SMB_HOSTA_
-{
+typedef volatile union _SMB_HOSTA_ {
 	unsigned char byte;
-	struct
-	{
-		unsigned char HOBY : 1;  /*Bit0 (R): Host Busy */
-		unsigned char FINTR : 1; /*Bit1 (R/WC): Finish Interrupt */
-		unsigned char DVER : 1; /*Bit2 (R/WC): Device Error */
-		unsigned char BSER : 1; /*Bit3 (R/WC): Bus Error */
-		unsigned char FAIL : 1; /*Bit4 (R/WC): Fail*/
-		unsigned char NACK : 1; /*Bit5 (R/WC): Not Response ACK*/
-		unsigned char TMOE : 1; /*Bit6 (R/WC): Time-out Error*/
-		unsigned char BDS : 1; /*Bit7 (R/WC): Byte Done Status*/
+	struct {
+		unsigned char HOBY : 1;  /*Bit0 (R): Host Busy */ 
+		unsigned char FINTR : 1; /*Bit1 (R/WC): Finish Interrupt */  
+        unsigned char DVER : 1; /*Bit2 (R/WC): Device Error */
+        unsigned char BSER : 1; /*Bit3 (R/WC): Bus Error */  
+        unsigned char FAIL : 1; /*Bit4 (R/WC): Fail*/  
+        unsigned char NACK : 1; /*Bit5 (R/WC): Not Response ACK*/  
+        unsigned char TMOE : 1; /*Bit6 (R/WC): Time-out Error*/
+        unsigned char BDS : 1; /*Bit7 (R/WC): Byte Done Status*/
 	} field;
 } _sSMB_HOSTA_;
 
@@ -98,21 +96,21 @@ typedef volatile union _SMB_HOSTA_
 /* Host Control F */
 #define HOCTL_F ECReg(EC_Register_Base_Address + 0x1CB1)
 //----------------------------------------------------------------------------
-//[Example]
+//[Example]  	 
 #define HOCTL_PEC_EN BIT(7) /*(R/W) PEC Enable */
 #define HOCTL_SRT BIT(6) /*(W) Start */
 #define HOCTL_LABY BIT(5) /*(W)Last Byte */
 #define HOCTL_SMCD2 BIT(4) /*(R/W) SMBus Command */
 #define HOCTL_SMCD1 BIT(3) /*(R/W) SMBus Command */
 #define HOCTL_SMCD0 BIT(2) /*(R/W) SMBus Command */
-#define HOCTL_SMC_Quick(_x_)      _x_ &= ~(BIT2 + BIT3 + BIT4)
-#define HOCTL_SMC_SendByte(_x_)   _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2))
-#define HOCTL_SMC_RWByte(_x_)     _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT3))
-#define HOCTL_SMC_RWWord(_x_)     _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2 + BIT3))
-#define HOCTL_SMC_Call(_x_)       _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT4))
-#define HOCTL_SMC_RWBlock(_x_)    _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2 + BIT4))
-#define HOCTL_SMC_I2CRead(_x_)    _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT3 + BIT4))
-#define HOCTL_SMC_Extend(_x_)     _x_ |= (BIT2 + BIT3 + BIT4)
+#define HOCTL_SMC_Quick(_x_)      _x_ &= ~(BIT2 + BIT3 + BIT4)  
+#define HOCTL_SMC_SendByte(_x_)   _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2)) 
+#define HOCTL_SMC_RWByte(_x_)     _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT3)) 
+#define HOCTL_SMC_RWWord(_x_)     _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2 + BIT3)) 
+#define HOCTL_SMC_Call(_x_)       _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT4)) 
+#define HOCTL_SMC_RWBlock(_x_)    _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT2 + BIT4)) 
+#define HOCTL_SMC_I2CRead(_x_)    _x_ = ((_x_ & ~(BIT2 + BIT3 + BIT4))|(BIT3 + BIT4)) 
+#define HOCTL_SMC_Extend(_x_)     _x_ |= (BIT2 + BIT3 + BIT4) 
 
 #define HOCTL_KILL BIT(1) /*(R/W) Kill */
 #define HOCTL_INTREN BIT(0) /*(R/W) Host Interrupt Enable */
@@ -120,30 +118,27 @@ typedef volatile union _SMB_HOSTA_
 //[Example]  Reg_HOCTL_A.field.SMCD = CnstHOCTL_SMC_SendByte;
 //           Reg_HOCTL(A).SMCD = CnstHOCTL_SMC_SendByte;
 
-enum _SMB_CnstHOCTL_enum
-{
-	CnstHOCTL_SMC_Quick = 0x00,
-	CnstHOCTL_SMC_SendByte, //0x01
-	CnstHOCTL_SMC_RWByte,   //0x02
-	CnstHOCTL_SMC_RWWord,   //0x03
-	CnstHOCTL_SMC_Call,     //0x04
-	CnstHOCTL_SMC_RWBlock,  //0x05
-	CnstHOCTL_SMC_I2CRead,  //0x06
-	CnstHOCTL_SMC_Extend    //0x07
-};
+enum _SMB_CnstHOCTL_enum {  
+   CnstHOCTL_SMC_Quick = 0x00,
+   CnstHOCTL_SMC_SendByte, //0x01
+   CnstHOCTL_SMC_RWByte,   //0x02
+   CnstHOCTL_SMC_RWWord,   //0x03
+   CnstHOCTL_SMC_Call,     //0x04
+   CnstHOCTL_SMC_RWBlock,  //0x05
+   CnstHOCTL_SMC_I2CRead,  //0x06
+   CnstHOCTL_SMC_Extend    //0x07
+	}; 
 
 
-typedef volatile union _SMB_HOCTL_
-{
+typedef volatile union _SMB_HOCTL_ {
 	unsigned char byte;
-	struct
-	{
-		unsigned char INTREN : 1;  /*Bit0 : (R/W) Host Interrupt Enable */
-		unsigned char KILL : 1;    /*Bit1 : (R/W) Kill */
-		unsigned char SMCD : 3;    /*Bit[2-4] : (R/W) SMBus Command */
-		unsigned char LABY : 1;    /*Bit5 : (W)Last Byte*/
-		unsigned char SRT : 1;     /*Bit6 :(W) Start*/
-		unsigned char PEC_EN : 1;  /*Bit7 : (R/W) PEC Enable*/
+	struct {
+		unsigned char INTREN : 1;  /*Bit0 : (R/W) Host Interrupt Enable */ 
+		unsigned char KILL : 1;    /*Bit1 : (R/W) Kill */  
+        unsigned char SMCD : 3;    /*Bit[2-4] : (R/W) SMBus Command */
+        unsigned char LABY : 1;    /*Bit5 : (W)Last Byte*/  
+        unsigned char SRT : 1;     /*Bit6 :(W) Start*/
+        unsigned char PEC_EN : 1;  /*Bit7 : (R/W) PEC Enable*/
 	} field;
 } _sSMB_HOCTL_;
 
@@ -531,45 +526,40 @@ typedef volatile union _SMB_HOCTL_
 #define SCLKTS_SCLKS0   BIT(0)  /*(R/W) SMCLK Setting */
 
 #define SCLKTS_SCLKS_Diable(_x_)    _x_ &= ~(BIT0 + BIT1)
-#define SCLKTS_SCLKS_50KHz(_x_)     _x_  = ((_x_ & ~(BIT0 + BIT1))|(BIT0))
-#define SCLKTS_SCLKS_100KHz(_x_)    _x_  = ((_x_ & ~(BIT0 + BIT1))|(BIT1))
-#define SCLKTS_SCLKS_400KHz(_x_)    _x_ |= (BIT0 + BIT1)
+#define SCLKTS_SCLKS_50KHz(_x_)     _x_  = ((_x_ & ~(BIT0 + BIT1))|(BIT0)) 
+#define SCLKTS_SCLKS_100KHz(_x_)    _x_  = ((_x_ & ~(BIT0 + BIT1))|(BIT1)) 
+#define SCLKTS_SCLKS_400KHz(_x_)    _x_ |= (BIT0 + BIT1) 
 
 //----------------------------------------------------------------------------
 //[Example]    SMBus_MasterClock_A(CnstSCLKTS_SCLKS_400Khz);
 //             SMBus_MasterClock(A,CnstSCLKTS_SCLKS_400Khz);
 
-enum _SMB_SCLKTS_enum
-{
-	CnstSCLKTS_SCLKS_Disable = 0x00, //0x00
-	CnstSCLKTS_SCLKS_50Khz,    //0x01
-	CnstSCLKTS_SCLKS_100Khz,   //0x02
-	CnstSCLKTS_SCLKS_400Khz,   //0x03
-	CnstSCLKTS_SCLKS_1Mhz      //0x04
-};
+enum _SMB_SCLKTS_enum {  
+   CnstSCLKTS_SCLKS_Disable = 0x00, //0x00
+   CnstSCLKTS_SCLKS_50Khz,    //0x01
+   CnstSCLKTS_SCLKS_100Khz,   //0x02
+   CnstSCLKTS_SCLKS_400Khz,   //0x03
+   CnstSCLKTS_SCLKS_1Mhz      //0x04
+	}; 
 
-typedef volatile union _SMB_SCLKTS_ABC_
-{
+typedef volatile union _SMB_SCLKTS_ABC_ {
 	unsigned char byte;
-	struct
-	{
-		unsigned char SCLKS : 3;            /*[0-1] (R/W)  SMCLK Setting  */  /*[2] SCLK1M (R/W) Host SMCLK 1Mhz Setting   */
-		unsigned char _B3None : 1;    /*[3] Reserved */
-		unsigned char FRSST  : 1;    /*[4] Fix Repeat Start Setup Time */
-		unsigned char SCLKSA1M : 1;  /*[5] Slave SMCLK 1Mhz Setting */
-		unsigned char _B67None : 2  ; /*[6-7] Reserved */
+	struct {
+		unsigned char SCLKS : 3;            /*[0-1] (R/W)  SMCLK Setting  */  /*[2] SCLK1M (R/W) Host SMCLK 1Mhz Setting   */     
+      unsigned char _B3None : 1;    /*[3] Reserved */ 
+      unsigned char FRSST  : 1;    /*[4] Fix Repeat Start Setup Time */
+      unsigned char SCLKSA1M : 1;  /*[5] Slave SMCLK 1Mhz Setting */        
+      unsigned char _B67None : 2  ; /*[6-7] Reserved */ 
 	} field;
 } _sSMB_SCLKTS_ABC_;
 
-typedef volatile union _SMB_SCLKTS_DEF_
-{
+typedef volatile union _SMB_SCLKTS_DEF_ {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		unsigned char SCLKS : 3;          /*[0-1] (R/W)  SMCLK Setting  */ /*[2] SCLK1M (R/W) Host SMCLK 1Mhz Setting   */
-		unsigned char _B3None : 1;  /*[3] Reserved */
-		unsigned char FRSST  : 1;  /*[4] Fix Repeat Start Setup Time */
-		unsigned char _B57None : 3; /*[5-7] Reserved */
+      unsigned char _B3None : 1;  /*[3] Reserved */ 
+      unsigned char FRSST  : 1;  /*[4] Fix Repeat Start Setup Time */  
+      unsigned char _B57None : 3; /*[5-7] Reserved */ 
 	} field;
 } _sSMB_SCLKTS_EDF_;
 
@@ -609,38 +599,35 @@ typedef volatile union _SMB_SCLKTS_DEF_
 #define SMBFFCTRL2_FFEN2     BIT(3)  /*(R/W) FIFO 2 Enable */
 
 #define SMBFFCTRL2_Design_B()    SMBFFCTRL2 &= ~(BIT0 + BIT1 + BIT2)
-#define SMBFFCTRL2_Design_C()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
-#define SMBFFCTRL2_Design_D()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
-#define SMBFFCTRL2_Design_E()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT0+BIT1))
-#define SMBFFCTRL2_Design_F()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
+#define SMBFFCTRL2_Design_C()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
+#define SMBFFCTRL2_Design_D()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT1)) 
+#define SMBFFCTRL2_Design_E()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT0+BIT1)) 
+#define SMBFFCTRL2_Design_F()    SMBFFCTRL2  = ((SMBFFCTRL2 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
 
 //----------------------------------------------------------------------------
-//[Example]
+//[Example]    
 
-enum _SMB_SMBFFCTRL2_enum
-{
-	CnstSMBFFCTRL2_Design_B = 0x00, //0x00
-	CnstSMBFFCTRL2_Design_C,        //0x01
-	CnstSMBFFCTRL2_Design_D,        //0x02
-	CnstSMBFFCTRL2_Design_E,        //0x03
-	CnstSMBFFCTRL2_Design_F         //0x04
-};
+enum _SMB_SMBFFCTRL2_enum {  
+   CnstSMBFFCTRL2_Design_B = 0x00, //0x00
+   CnstSMBFFCTRL2_Design_C,        //0x01
+   CnstSMBFFCTRL2_Design_D,        //0x02
+   CnstSMBFFCTRL2_Design_E,        //0x03
+   CnstSMBFFCTRL2_Design_F         //0x04
+	}; 
 
-typedef volatile union _SMB_SMBFFCTRL2_
-{
+typedef volatile union _SMB_SMBFFCTRL2_ {
 	unsigned char byte;
-	struct
-	{
-		unsigned char FFCHSEL2 : 3;   /*[0-2] (R/W) FIFO 2 Design Select  */
-		unsigned char FFEN2 : 1;    /*[3] FIFO 2 Enable */
-		unsigned char BLKDS2  : 1;    /*[4] Block Done Status 2 */
-		unsigned char _B57None : 3  ; /*[5-7] Reserved */
+	struct {
+		unsigned char FFCHSEL2 : 3;   /*[0-2] (R/W) FIFO 2 Design Select  */     
+      unsigned char FFEN2 : 1;    /*[3] FIFO 2 Enable */ 
+      unsigned char BLKDS2  : 1;    /*[4] Block Done Status 2 */
+      unsigned char _B57None : 3  ; /*[5-7] Reserved */ 
 	} field;
 } _sSMB_SMBFFCTRL2_;
 
 #define Reg_SMBFFCTRL2 (*((_sSMB_SMBFFCTRL2_ *)(EC_Register_Base_Address + 0x1C47)))
 
-#define SMBus_Master_FIFO2_Select(_FIFOch)  Reg_SMBFFCTRL2.field.FFCHSEL2 = _FIFOch
+#define SMBus_Master_FIFO2_Select(_FIFOch)  Reg_SMBFFCTRL2.field.FFCHSEL2 = _FIFOch 
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -676,7 +663,7 @@ typedef volatile union _SMB_SMBFFCTRL2_
 #define HONACKSRC_SSMCDTD    BIT(5)  /*(R/W) Slaves SMCLK & SMDAT Timeout Disable */
 #define HONACKSRC_HSMCDTD    BIT(4)  /*(R/W) Host SMCLK & SMDAT Timeout Disable */
 
-// (HNACKS)[2-0] (R/WC) Host Nack Source
+// (HNACKS)[2-0] (R/WC) Host Nack Source 
 #define HNACKS_NoNAck  0x00
 #define HNACKS_SlaveAddrNack 0x01
 #define HNACKS_CmdNack 0x02
@@ -804,49 +791,45 @@ typedef volatile union _SMB_SMBFFCTRL2_
 /* SMBus Design Switch Interface Control 5 */
 #define SDSIC5 ECReg(EC_Register_Base_Address + 0x1CCF)
 //----------------------------------------------------------------------------
-enum _SMB_SDSICx_enum
-{
-	CnstSDSIC_Lnibble_Interface0_SMBus0 = 0x01,
-	CnstSDSIC_Lnibble_Interface1_SMBus1,   //0x02
-	CnstSDSIC_Lnibble_Interface2_SMBus2,   //0x03
-	CnstSDSIC_Lnibble_Interface3_SMBus3,   //0x04
-	CnstSDSIC_Lnibble_Interface4_SMBus4,   //0x05
-	CnstSDSIC_Lnibble_Interface5_SMBus5,   //0x06
-	CnstSDSIC_Lnibble_Interface6_SMBus6,   //0x07
-	CnstSDSIC_Lnibble_Interface7_SMBus7,   //0x08
-	CnstSDSIC_Lnibble_Interface8_SMBus8,   //0x09
-	CnstSDSIC_Hnibble_Interface0_SMBus0 = 0x10, //0x10
-	CnstSDSIC_Hnibble_Interface1_SMBus1 = 0x20, //0x20
-	CnstSDSIC_Hnibble_Interface2_SMBus2 = 0x30, //0x30
-	CnstSDSIC_Hnibble_Interface3_SMBus3 = 0x40, //0x40
-	CnstSDSIC_Hnibble_Interface4_SMBus4 = 0x50, //0x50
-	CnstSDSIC_Hnibble_Interface5_SMBus5 = 0x60, //0x60
-	CnstSDSIC_Hnibble_Interface6_SMBus6 = 0x70, //0x70
-	CnstSDSIC_Hnibble_Interface7_SMBus7 = 0x80, //0x80
-	CnstSDSIC_Hnibble_Interface8_SMBus8 = 0x90, //0x90
-};
+enum _SMB_SDSICx_enum {  
+   CnstSDSIC_Lnibble_Interface0_SMBus0 = 0x01,
+   CnstSDSIC_Lnibble_Interface1_SMBus1,   //0x02
+   CnstSDSIC_Lnibble_Interface2_SMBus2,   //0x03
+   CnstSDSIC_Lnibble_Interface3_SMBus3,   //0x04
+   CnstSDSIC_Lnibble_Interface4_SMBus4,   //0x05
+   CnstSDSIC_Lnibble_Interface5_SMBus5,   //0x06
+   CnstSDSIC_Lnibble_Interface6_SMBus6,   //0x07
+   CnstSDSIC_Lnibble_Interface7_SMBus7,   //0x08
+   CnstSDSIC_Lnibble_Interface8_SMBus8,   //0x09
+   CnstSDSIC_Hnibble_Interface0_SMBus0 = 0x10, //0x10
+   CnstSDSIC_Hnibble_Interface1_SMBus1 = 0x20, //0x20
+   CnstSDSIC_Hnibble_Interface2_SMBus2 = 0x30, //0x30
+   CnstSDSIC_Hnibble_Interface3_SMBus3 = 0x40, //0x40
+   CnstSDSIC_Hnibble_Interface4_SMBus4 = 0x50, //0x50
+   CnstSDSIC_Hnibble_Interface5_SMBus5 = 0x60, //0x60
+   CnstSDSIC_Hnibble_Interface6_SMBus6 = 0x70, //0x70
+   CnstSDSIC_Hnibble_Interface7_SMBus7 = 0x80, //0x80
+   CnstSDSIC_Hnibble_Interface8_SMBus8 = 0x90, //0x90
+	}; 
 //----------------------------------------------------------------------------
 //[Example]   SMBus_Design_Switch_MA(CnstSDSIC_Interface4_SMBus4);
 //            SMBus_Design_Switch(MA,CnstSDSIC_Interface4_SMBus4);
 
-enum _SMB_SDSIC_enum
-{
-	CnstSDSIC_Interface0_SMBus0 = 0x01,
-	CnstSDSIC_Interface1_SMBus1,   //0x02
-	CnstSDSIC_Interface2_SMBus2,   //0x03
-	CnstSDSIC_Interface3_SMBus3,   //0x04
-	CnstSDSIC_Interface4_SMBus4,   //0x05
-	CnstSDSIC_Interface5_SMBus5,   //0x06
-	CnstSDSIC_Interface6_SMBus6,   //0x07
-	CnstSDSIC_Interface7_SMBus7,   //0x08
-	CnstSDSIC_Interface8_SMBus8    //0x09
-};
+enum _SMB_SDSIC_enum {  
+   CnstSDSIC_Interface0_SMBus0 = 0x01,
+   CnstSDSIC_Interface1_SMBus1,   //0x02
+   CnstSDSIC_Interface2_SMBus2,   //0x03
+   CnstSDSIC_Interface3_SMBus3,   //0x04
+   CnstSDSIC_Interface4_SMBus4,   //0x05
+   CnstSDSIC_Interface5_SMBus5,   //0x06
+   CnstSDSIC_Interface6_SMBus6,   //0x07
+   CnstSDSIC_Interface7_SMBus7,   //0x08
+   CnstSDSIC_Interface8_SMBus8    //0x09
+	}; 
 
-typedef volatile union _SMB_SDSIC_
-{
+typedef volatile union _SMB_SDSIC_ {
 	unsigned char byte;
-	struct
-	{
+	struct {
 		unsigned char Hnibble : 4;  /*[7-4] (R/W) Design X SMbus Switch to Interface  */
 		unsigned char Lnibble : 4;  /*[3-0] (R/W) Design Y SMbus Switch to Interface  */
 	} field;
@@ -974,23 +957,22 @@ typedef volatile union _SMB_SDSIC_
 /* Master Shared FIFO Size Select */
 #define MSFSS ECReg(EC_Register_Base_Address + 0x1C76)
 //----------------------------------------------------------------------------
-// (SFSFMBCDEF)[6-4] (R/W) Shared FIFO size For Master B,C,D,E,F
+// (SFSFMBCDEF)[6-4] (R/W) Shared FIFO size For Master B,C,D,E,F 
 // (SFSFMA)[2-0] (R/W) Slaved FIFO Size For Master A
-enum _SMB_MSFSS_enum
-{
-	CnstMSFSS_A_SharedFIFOSize_def32Byte = 0x00, //0x00
-	CnstMSFSS_A_SharedFIFOSize_32Byte = 0x02, //0x02
-	CnstMSFSS_A_SharedFIFOSize_64Byte,         //0x03
-	CnstMSFSS_A_SharedFIFOSize_128Byte,        //0x04
-	CnstMSFSS_A_SharedFIFOSize_256Byte,        //0x05
+enum _SMB_MSFSS_enum {  
+   CnstMSFSS_A_SharedFIFOSize_def32Byte = 0x00, //0x00
+   CnstMSFSS_A_SharedFIFOSize_32Byte = 0x02, //0x02
+   CnstMSFSS_A_SharedFIFOSize_64Byte,         //0x03
+   CnstMSFSS_A_SharedFIFOSize_128Byte,        //0x04
+   CnstMSFSS_A_SharedFIFOSize_256Byte,        //0x05
 
-	CnstMSFSS_BCDEF_SharedFIFOSize_def32Byte = 0x00, //0x00
-	CnstMSFSS_BCDEF_SharedFIFOSize_32Byte = 0x20,   //0x20
-	CnstMSFSS_BCDEF_SharedFIFOSize_64Byte = 0x30,   //0x30
-	CnstMSFSS_BCDEF_SharedFIFOSize_128Byte = 0x40,  //0x40
-	CnstMSFSS_BCDEF_SharedFIFOSize_256Byte = 0x50,  //0x50
+   CnstMSFSS_BCDEF_SharedFIFOSize_def32Byte = 0x00, //0x00
+   CnstMSFSS_BCDEF_SharedFIFOSize_32Byte = 0x20,   //0x20
+   CnstMSFSS_BCDEF_SharedFIFOSize_64Byte = 0x30,   //0x30
+   CnstMSFSS_BCDEF_SharedFIFOSize_128Byte = 0x40,  //0x40
+   CnstMSFSS_BCDEF_SharedFIFOSize_256Byte = 0x50,  //0x50
 
-};
+	}; 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Slave Shared FIFO Size Select 1 */
@@ -998,21 +980,20 @@ enum _SMB_MSFSS_enum
 //----------------------------------------------------------------------------
 // (SFSFSB)[6-4] (R/W) Shared FIFO size For Slave B
 // (SFSFSA)[2-0] (R/W) Slaved FIFO Size For Slave A
-enum _SMB_SSFSS1_enum
-{
-	CnstSSFSS1_A_SharedFIFOSize_def32Byte = 0x00, //0x00
-	CnstSSFSS1_A_SharedFIFOSize_32Byte = 0x02, //0x02
-	CnstSSFSS1_A_SharedFIFOSize_64Byte,         //0x03
-	CnstSSFSS1_A_SharedFIFOSize_128Byte,        //0x04
-	CnstSSFSS1_A_SharedFIFOSize_256Byte,        //0x05
+enum _SMB_SSFSS1_enum {  
+   CnstSSFSS1_A_SharedFIFOSize_def32Byte = 0x00, //0x00
+   CnstSSFSS1_A_SharedFIFOSize_32Byte = 0x02, //0x02
+   CnstSSFSS1_A_SharedFIFOSize_64Byte,         //0x03
+   CnstSSFSS1_A_SharedFIFOSize_128Byte,        //0x04
+   CnstSSFSS1_A_SharedFIFOSize_256Byte,        //0x05
 
-	CnstSSFSS1_B_SharedFIFOSize_def32Byte = 0x00, //0x00
-	CnstSSFSS1_B_SharedFIFOSize_32Byte = 0x20,   //0x20
-	CnstSSFSS1_B_SharedFIFOSize_64Byte = 0x30,   //0x30
-	CnstSSFSS1_B_SharedFIFOSize_128Byte = 0x40,  //0x40
-	CnstSSFSS1_B_SharedFIFOSize_256Byte = 0x50,  //0x50
+   CnstSSFSS1_B_SharedFIFOSize_def32Byte = 0x00, //0x00
+   CnstSSFSS1_B_SharedFIFOSize_32Byte = 0x20,   //0x20
+   CnstSSFSS1_B_SharedFIFOSize_64Byte = 0x30,   //0x30
+   CnstSSFSS1_B_SharedFIFOSize_128Byte = 0x40,  //0x40
+   CnstSSFSS1_B_SharedFIFOSize_256Byte = 0x50,  //0x50
 
-};
+	}; 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Shared FIFO Base Address for Master A */
@@ -1034,14 +1015,13 @@ enum _SMB_SSFSS1_enum
 #define SSFSS2 ECReg(EC_Register_Base_Address + 0x1C87)
 //----------------------------------------------------------------------------
 // (SFSFSC)[2-0] (R/W) Slaved FIFO Size For Slave C
-enum _SMB_SSFSS2_enum
-{
-	CnstSSFSS2_C_SharedFIFOSize_def32Byte = 0x00, //0x00
-	CnstSSFSS2_C_SharedFIFOSize_32Byte = 0x02, //0x02
-	CnstSSFSS2_C_SharedFIFOSize_64Byte,         //0x03
-	CnstSSFSS2_C_SharedFIFOSize_128Byte,        //0x04
-	CnstSSFSS2_C_SharedFIFOSize_256Byte,        //0x05
-};
+enum _SMB_SSFSS2_enum {  
+   CnstSSFSS2_C_SharedFIFOSize_def32Byte = 0x00, //0x00
+   CnstSSFSS2_C_SharedFIFOSize_32Byte = 0x02, //0x02
+   CnstSSFSS2_C_SharedFIFOSize_64Byte,         //0x03
+   CnstSSFSS2_C_SharedFIFOSize_128Byte,        //0x04
+   CnstSSFSS2_C_SharedFIFOSize_256Byte,        //0x05
+	}; 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Hardwired PEC Register */

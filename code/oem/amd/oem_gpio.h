@@ -63,7 +63,7 @@
  *---------------------------------------------------------------------------*/
 
 #if (ESPI_INTERFACE_SUPPORT)
-	#define GCR_INIT            0x06    /* ERST# (aka ESPI_RESET#) */
+    #define GCR_INIT            0x06    /* ERST# (aka ESPI_RESET#) */
 	#define SUPPORT_VCC_1V8		TRUE	/* For 5570 CX setting. */
 #else
 	#define GCR_INIT            0x04    /* ERST# (aka PLTRST#_EC or PLTRST# @ GPD2) */
@@ -91,13 +91,13 @@
  * BIT0     - GPD2 Input Voltage Selection
  */
 #ifdef GPIO_VOLT_SEL_SUPPORT
-	#if (ESPI_INTERFACE_SUPPORT)
-		// In eSPI mode the LPCRST pin is support 1.8v only
-		#define GCR19_INIT          0x01
-	#else
-		// In LPC mode the LPCRST pin is support 3.3v only
-		#define GCR19_INIT          0x00
-	#endif /* ESPI_INTERFACE_SUPPORT */
+#if (ESPI_INTERFACE_SUPPORT)
+	// In eSPI mode the LPCRST pin is support 1.8v only
+	#define GCR19_INIT          0x01
+#else
+	// In LPC mode the LPCRST pin is support 3.3v only
+	#define GCR19_INIT          0x00
+#endif /* ESPI_INTERFACE_SUPPORT */
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /* General Control 20 Register (GCR20)
@@ -134,11 +134,11 @@
  */
 
 #ifdef GPIO_VOLT_SEL_SUPPORT
-	#if (SUPPORT_VCC_1V8)
-		#define GCR22_INIT          (0x00|0x80)
-	#else
-		#define GCR22_INIT          (0x00|0x00)
-	#endif /* SUPPORT_VCC_1V8 */
+#if (SUPPORT_VCC_1V8)
+#define GCR22_INIT          (0x00|0x80)
+#else
+#define GCR22_INIT          (0x00|0x00)
+#endif /* SUPPORT_VCC_1V8 */
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /*-----------------------------------------------------------------------------
@@ -334,9 +334,9 @@
 #define PORTJ1_CTRL	    (OUTPUT+PULL_UP)		// (N.C)DISC2_EC
 #define PORTJ2_CTRL		OUTPUT					// EC_TYPEC_CHG_HI
 #if SSD_PowerLostNotify_Support  //@520900-1 begin
-	#define PORTJ3_CTRL		(INPUT)			// SSD_PLN# @520900-1
+#define PORTJ3_CTRL		(INPUT)			// SSD_PLN# @520900-1
 #else //@520900-1
-	#define PORTJ3_CTRL		(INPUT+PULL_DW)			// (N.C) FAN2SIG#
+#define PORTJ3_CTRL		(INPUT+PULL_DW)			// (N.C) FAN2SIG#
 #endif //SSD_PowerLostNotify_Support  //@520900-1
 
 #if MonitorThermistor_ADC
@@ -427,8 +427,8 @@
 
 #define R_TCH_PNL_RST()			//IS_MASK_CLEAR(GPDRE,BIT(6))
 //#if (defined(HP_WriteProtection) && (PLATFORM_ID == AMD_Platform))
-#define SPI_WP_ENABLE()		//GPCRB0=OUTPUT;CLEAR_MASK(GPDRB,BIT(0))	// H_SPI_WP
-#define SPI_WP_DISABLE()	//GPCRB0=INPUT							// H_SPI_WP
+	#define SPI_WP_ENABLE()		//GPCRB0=OUTPUT;CLEAR_MASK(GPDRB,BIT(0))	// H_SPI_WP
+	#define SPI_WP_DISABLE()	//GPCRB0=INPUT							// H_SPI_WP
 //#endif
 
 #define DPWROK_EC_ON() 		// DPWROK_EC
@@ -497,8 +497,8 @@
 //-----------------------------------------------------------------------------
 // Define IO control
 //-----------------------------------------------------------------------------
-#define VOLMUTE_ON()		    CLEAR_MASK(GPDRG,BIT(0));	bMuteDelayCNT_2 = 128;	// VOLMUTE#
-#define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))								// VOLMUTE#
+#define VOLMUTE_ON()		    CLEAR_MASK(GPDRG,BIT(0));		// VOLMUTE#
+#define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))			// VOLMUTE#
 
 
 #define USB_On_ON()	     	    SET_MASK(GPDRJ,BIT(7));	        			// USBPW_ON
@@ -621,13 +621,13 @@
 #define USBAPW_OFF()		//CLEAR_MASK(GPDRI,BIT(5))
 
 // 20200514 ++> TP and KB scancode staggered cause OBF
-//#define TP_Disable_OFF()		GPCRI0=INPUT							// TP_EN
-//#define TP_Disable_ON()		GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0))	// TP_EN
+#define TP_Disable_OFF()		GPCRI0=INPUT							// TP_EN
+#define TP_Disable_ON()		GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0))	// TP_EN
 
 //@521400-3 #define TP_Disable_ON()		    CLEAR_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);(TestTPDisableCnt==0x00?GPCRI0=INPUT:0);	// TP_EN
 //@521400-3 #define TP_Disable_OFF()     {SET_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));}	// TP_EN
-#define TP_Disable_OFF()		     CLEAR_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);(TestTPDisableCnt==0x00?GPCRI0=INPUT:0);	// TP_EN high  @521400-3
-#define TP_Disable_ON()             {SET_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));}	// TP_EN Low  @521400-3
+//#define TP_Disable_OFF()		     CLEAR_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);(TestTPDisableCnt==0x00?GPCRI0=INPUT:0);	// TP_EN high  @521400-3
+//#define TP_Disable_ON()             {SET_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));}	// TP_EN Low  @521400-3
 
 // 20200514 <++
 
@@ -680,8 +680,8 @@
 #endif
 
 #if SSD_PowerLostNotify_Support  //@520900-1
-	#define SSD_PLN_ON()            GPCRJ3=OUTPUT; CLEAR_MASK(GPDRJ,BIT(3))	 //@520900-1
-	#define SSD_PLN_OFF()           GPCRJ3=INPUT; //@520900-1
+#define SSD_PLN_ON()            GPCRJ3=OUTPUT; CLEAR_MASK(GPDRJ,BIT(3))	 //@520900-1
+#define SSD_PLN_OFF()           GPCRJ3=INPUT; //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
 
 //-----------------------------------------------------------------------------
@@ -771,9 +771,9 @@
 		**/
 	#endif
 	//#if defined(Rebak)||defined(Hubble)
-	#define Read_ID2()			IS_MASK_CLEAR(GPDRC, BIT0)		    // ID2
-	#define Read_EXT_SEL()		IS_MASK_CLEAR(GPDRF, BIT4)			// EXT_SEL
-	//moMo [Add] 20171012_1-
+		#define Read_ID2()			IS_MASK_CLEAR(GPDRC, BIT0)		    // ID2
+		#define Read_EXT_SEL()		IS_MASK_CLEAR(GPDRF, BIT4)			// EXT_SEL
+		//moMo [Add] 20171012_1-
 	//#endif
 #endif
 
@@ -816,8 +816,8 @@
 //*****************************************************************************
 typedef struct InitGPIOReg
 {
-	uchar_8 *reg;
-	CBYTE   value;
+    uchar_8 *reg;
+    CBYTE   value;
 } sInitGPIOReg;
 
 

@@ -34,6 +34,7 @@ BYTE PECI_CompletionCode;
 void Init_PECI(void)
 {
 	GPCRF6 = ALT;
+
 	/* Enable PECI */
 	GCR2 |= PECIE;
 }
@@ -72,30 +73,23 @@ void PECI_CalcCRC8(BYTE sourcebyte)
 	PECI_CRC8 ^= sourcebyte;
 	temp = PECI_CRC8;
 
-	if (IS_MASK_CLEAR(temp, BIT7))
-	{
+	if (IS_MASK_CLEAR(temp, BIT7)) {
 		temp = temp << 1;
 		PECI_CRC8 ^= temp;
-	}
-	else
-	{
+	} else {
 		temp = temp << 1;
 		PECI_CRC8 ^= 0x09;
 		PECI_CRC8 ^= temp;
 	}
 
-	if (IS_MASK_CLEAR(temp, BIT7))
-	{
+	if (IS_MASK_CLEAR(temp, BIT7)) {
 		temp = temp << 1;
 		PECI_CRC8 ^= temp;
-	}
-	else
-	{
+	} else {
 		temp = temp << 1;
 		PECI_CRC8 ^= 0x07;
 		PECI_CRC8 ^= temp;
 	}
-
 #endif /* #if PECI_Softwave_AWFCS #endif */
 }
 
@@ -129,6 +123,7 @@ void PECI_HostEnable(void)
 void PECI_HostDisable(void)
 {
 	/* HOCTLR = 0x00; */
+
 	/*
 	 * Do not disable PECI host controller
 	 * if PECI host controller already enabling.
@@ -167,35 +162,33 @@ void PECI_HostControl(BYTE control)
 BYTE PECI_CheckHostBusy(void)
 {
 	BYTE result;
+
 	/* pre-set time out */
 	result = 0x00;
+
 	PECI_InitTimeOutTimer();
 
-	while (1)
-	{
+	while (1) {
 		/* No overflow */
-		if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-		{
+		if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 			/* Host free */
-			if (IS_MASK_CLEAR(HOSTAR, HOBY))
-			{
+			if (IS_MASK_CLEAR(HOSTAR, HOBY)) {
 				result = 0x01;
 				break;
 			}
 			/* Host Busy */
-			else
-			{
+			else {
 			}
 		}
 		/* time out */
-		else
-		{
+		else {
 			result = 0x00;
 			break;
 		}
 	}
 
 	Stop_ETimer_T();
+
 	return (result);
 }
 
@@ -215,34 +208,27 @@ BYTE PECI_CheckHostFinish(void)
 {
 	BYTE error;
 	BYTE status, result;
+
 	/* Pre-set error */
 	error = 0x04;
+
 	PECI_InitTimeOutTimer();
 
 	/* No overflow */
-	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
-	{
+	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
 		status = HOSTAR;
 
-		if (status != 0x00)
-		{
-			if (IS_MASK_SET(status, FINISH))
-			{
+		if (status != 0x00) {
+			if (IS_MASK_SET(status, FINISH)) {
 				error = 0x00;
 				break;
-			}
-			else if (IS_MASK_SET(status, RD_FCS_ERR))
-			{
+			} else if (IS_MASK_SET(status, RD_FCS_ERR)) {
 				error = 0x01;
 				break;
-			}
-			else if (IS_MASK_SET(status, WR_FCS_ERR))
-			{
+			} else if (IS_MASK_SET(status, WR_FCS_ERR)) {
 				error = 0x01;
 				break;
-			}
-			else if (IS_MASK_SET(status, EXTERR))
-			{
+			} else if (IS_MASK_SET(status, EXTERR)) {
 				/* Reset PECI interface */
 				SET_MASK(RSTC4, RPECI);
 				// Hank 20170515 +
@@ -250,9 +236,7 @@ BYTE PECI_CheckHostFinish(void)
 				// Hank 20170515 -
 				error = 0x02;
 				break;
-			}
-			else if (IS_MASK_SET(status, BUSERR))
-			{
+			} else if (IS_MASK_SET(status, BUSERR)) {
 				/* Reset PECI interface */
 				SET_MASK(RSTC4, RPECI);
 				// Hank 20170515 +
@@ -260,27 +244,23 @@ BYTE PECI_CheckHostFinish(void)
 				// Hank 20170515 -
 				error = 0x02;
 				break;
-			}
-			else if (IS_MASK_SET(status, TEMPERR))
-			{
+			} else if (IS_MASK_SET(status, TEMPERR)) {
 				error = 0x03;
 				break;
 			}
 		}
 	}
 
-	if (error != 0x00)
-	{
+	if (error != 0x00) {
 		/* error */
 		result = 0x00;
-	}
-	else
-	{
+	} else {
 		/* finish */
 		result = 0x01;
 	}
 
 	Stop_ETimer_T();
+
 	return (result);
 }
 
@@ -318,17 +298,15 @@ BYTE PECI_Ping(BYTE addr, BYTE ReadLen, BYTE WriteLen)
 {
 	BYTE done;
 	done = 0x00;
+
 	PECI_HostEnable();
 	HOTRADDR = addr;
 	HOWRLR = WriteLen;
 	HORDLR = ReadLen;
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
+		if (PECI_CheckHostFinish()) {
 			done = 0x01;
 		}
 	}
@@ -358,23 +336,19 @@ BYTE PECI_GetDIB(BYTE addr, BYTE *ReadData, BYTE ReadLen, BYTE WriteLen)
 {
 	BYTE done, index;
 	done = 0x00;
+
 	PECI_HostEnable();
 	HOTRADDR = addr;
 	HOWRLR = WriteLen;
 	HORDLR = ReadLen;
 	HOCMDR = PECI_CMD_GetDIB;
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
-			for (index = 0x00; index < HORDLR; index++)
-			{
+		if (PECI_CheckHostFinish()) {
+			for (index = 0x00; index < HORDLR; index++) {
 				*(ReadData + index) = HORDDR;
 			}
-
 			done = 0x01;
 		}
 	}
@@ -402,30 +376,24 @@ BYTE PECI_GetDIB(BYTE addr, BYTE *ReadData, BYTE ReadLen, BYTE WriteLen)
  * ****************************************************************************
  */
 BYTE PECI_GetTemp(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE ReadLen,
-				  BYTE WriteLen)
+		  BYTE WriteLen)
 {
 	BYTE done;
 	done = 0x00;
+
 	PECI_HostEnable();
 	HOTRADDR = addr;
 	HOWRLR = WriteLen;
 	HORDLR = ReadLen;
-
-	if (Domain < 2)
-	{
+	if (Domain < 2) {
 		HOCMDR = PECI_CMD_GetTemp + Domain;
-	}
-	else
-	{
+	} else {
 		HOCMDR = PECI_CMD_GetTemp;
 	}
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
+		if (PECI_CheckHostFinish()) {
 			*ReadData = HORDDR;
 			*(++ReadData) = HORDDR;
 			done = 0x01;
@@ -460,31 +428,25 @@ BYTE PECI_GetTemp(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE ReadLen,
  * ****************************************************************************
  */
 BYTE PECI_RdPkgConfig(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
-					  BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
-					  BYTE WriteLen)
+		      BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
+		      BYTE WriteLen)
 {
 	BYTE done, cunt;
 	done = 0x00;
+
 	PECI_HostEnable();
 	HOTRADDR = addr;
 	HOWRLR = WriteLen;
 	HORDLR = ReadLen;
-
-	if (Domain < 2)
-	{
+	if (Domain < 2) {
 		HOCMDR = PECI_CMD_RdPkgConfig + Domain;
-	}
-	else
-	{
+	} else {
 		HOCMDR = PECI_CMD_RdPkgConfig;
 	}
 
-	if (Retry < 2)
-	{
+	if (Retry < 2) {
 		HOWRDR = (PECI_HostID << 1) + Retry;
-	}
-	else
-	{
+	} else {
 		HOWRDR = (PECI_HostID << 1);
 	}
 
@@ -492,46 +454,29 @@ BYTE PECI_RdPkgConfig(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
 	HOWRDR = LSB;
 	HOWRDR = MSB;
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
-			if (HORDLR != 0x00)
-			{
-				for (cunt = 0x00; cunt < HORDLR; cunt++)
-				{
-					if (cunt == 0x00)
-					{
+		if (PECI_CheckHostFinish()) {
+			if (HORDLR != 0x00) {
+				for (cunt = 0x00; cunt < HORDLR; cunt++) {
+					if (cunt == 0x00) {
 						PECI_CompletionCode = HORDDR;
-					}
-					else
-					{
+					} else {
 						*(ReadData + cunt - 1) = HORDDR;
 					}
 				}
-
 				// Hank 20190402 +
-				if (PECI_CompletionCode == PECI_CC_Valid)
-				{
+				if (PECI_CompletionCode == PECI_CC_Valid) {
 					done = 0x01;
-				}
-				else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
-						 (PECI_CompletionCode == PECI_CC_TimeOut1) ||
-						 (PECI_CompletionCode == PECI_CC_Low_Power_State))
-				{
+				} else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
+					   (PECI_CompletionCode == PECI_CC_TimeOut1) ||
+					   (PECI_CompletionCode == PECI_CC_Low_Power_State)) {
 					done = 0x02;
-				}
-				else
-				{
+				} else {
 					done = 0x00;
 				}
-
 				// Hank 20190402 -
-			}
-			else
-			{
+			} else {
 				done = 0x00;
 			}
 		}
@@ -565,18 +510,21 @@ BYTE PECI_RdPkgConfig(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
  * ****************************************************************************
  */
 BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain, BYTE Retry,
-					  BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
-					  BYTE WriteLen)
+		      BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
+		      BYTE WriteLen)
 {
 	BYTE done, cunt;
 	done = 0x00;
+
 	PECI_CompletionCode = 0x00;
 	PECI_HostEnable();
+
 #if PECI_Softwave_AWFCS
 	PECI_CRC8 = 0x00;
 #else
 	PECI_HostControl(AWFCS_EN);
 #endif
+
 	HOTRADDR = addr;
 	PECI_CalcCRC8(addr);
 	HOWRLR = WriteLen;
@@ -584,24 +532,18 @@ BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain, BYTE Retry,
 	HORDLR = ReadLen;
 	PECI_CalcCRC8(ReadLen);
 
-	if (Domain < 2)
-	{
+	if (Domain < 2) {
 		HOCMDR = PECI_CMD_WrPkgConfig + Domain;
 		PECI_CalcCRC8(PECI_CMD_WrPkgConfig + Domain);
-	}
-	else
-	{
+	} else {
 		HOCMDR = PECI_CMD_WrPkgConfig;
 		PECI_CalcCRC8(PECI_CMD_WrPkgConfig);
 	}
 
-	if (Retry < 2)
-	{
+	if (Retry < 2) {
 		HOWRDR = (PECI_HostID << 1) + Retry;
 		PECI_CalcCRC8((PECI_HostID << 1) + Retry);
-	}
-	else
-	{
+	} else {
 		HOWRDR = (PECI_HostID << 1);
 		PECI_CalcCRC8(PECI_HostID << 1);
 	}
@@ -613,8 +555,7 @@ BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain, BYTE Retry,
 	HOWRDR = MSB;
 	PECI_CalcCRC8(MSB);
 
-	for (cunt = 0x00; cunt < (WriteLen - 6); cunt++)
-	{
+	for (cunt = 0x00; cunt < (WriteLen - 6); cunt++) {
 		HOWRDR = *(WriteData + cunt);
 		PECI_CalcCRC8(*(WriteData + cunt));
 	}
@@ -625,30 +566,20 @@ BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain, BYTE Retry,
 	HOWRDR = PECI_CRC8;
 #endif
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
+		if (PECI_CheckHostFinish()) {
 			PECI_CompletionCode = HORDDR;
-
 			// Hank 20190402 +
-			if (PECI_CompletionCode == PECI_CC_Valid)
-			{
+			if (PECI_CompletionCode == PECI_CC_Valid) {
 				done = 0x01;
-			}
-			else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
-					 (PECI_CompletionCode == PECI_CC_TimeOut1) ||
-					 (PECI_CompletionCode == PECI_CC_Low_Power_State))
-			{
+			} else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
+				   (PECI_CompletionCode == PECI_CC_TimeOut1) ||
+				   (PECI_CompletionCode == PECI_CC_Low_Power_State)) {
 				done = 0x02;
-			}
-			else
-			{
+			} else {
 				done = 0x00;
 			}
-
 			// Hank 20190402 -
 		}
 	}
@@ -681,31 +612,25 @@ BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain, BYTE Retry,
  * ****************************************************************************
  */
 BYTE PECI_RdIAMSR(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
-				  BYTE ProcessorID, BYTE LSB, BYTE MSB, BYTE ReadLen,
-				  BYTE WriteLen)
+		  BYTE ProcessorID, BYTE LSB, BYTE MSB, BYTE ReadLen,
+		  BYTE WriteLen)
 {
 	BYTE done, cunt;
 	done = 0x00;
+
 	PECI_HostEnable();
 	HOTRADDR = addr;
 	HOWRLR = WriteLen;
 	HORDLR = ReadLen;
-
-	if (Domain < 2)
-	{
+	if (Domain < 2) {
 		HOCMDR = PECI_CMD_RdIAMSR + Domain;
-	}
-	else
-	{
+	} else {
 		HOCMDR = PECI_CMD_RdIAMSR;
 	}
 
-	if (Retry < 2)
-	{
+	if (Retry < 2) {
 		HOWRDR = (PECI_HostID << 1) + Retry;
-	}
-	else
-	{
+	} else {
 		HOWRDR = (PECI_HostID << 1);
 	}
 
@@ -713,40 +638,26 @@ BYTE PECI_RdIAMSR(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
 	HOWRDR = LSB;
 	HOWRDR = MSB;
 
-	if (PECI_CheckHostBusy())
-	{
+	if (PECI_CheckHostBusy()) {
 		PECI_HostControl(START);
-
-		if (PECI_CheckHostFinish())
-		{
-			for (cunt = 0x00; cunt < HORDLR; cunt++)
-			{
-				if (cunt == 0x00)
-				{
+		if (PECI_CheckHostFinish()) {
+			for (cunt = 0x00; cunt < HORDLR; cunt++) {
+				if (cunt == 0x00) {
 					PECI_CompletionCode = HORDDR;
-				}
-				else
-				{
+				} else {
 					*(ReadData + cunt - 1) = HORDDR;
 				}
 			}
-
 			// Hank 20190402 +
-			if (PECI_CompletionCode == PECI_CC_Valid)
-			{
+			if (PECI_CompletionCode == PECI_CC_Valid) {
 				done = 0x01;
-			}
-			else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
-					 (PECI_CompletionCode == PECI_CC_TimeOut1) ||
-					 (PECI_CompletionCode == PECI_CC_Low_Power_State))
-			{
+			} else if ((PECI_CompletionCode == PECI_CC_TimeOut0) ||
+				   (PECI_CompletionCode == PECI_CC_TimeOut1) ||
+				   (PECI_CompletionCode == PECI_CC_Low_Power_State)) {
 				done = 0x02;
-			}
-			else
-			{
+			} else {
 				done = 0x00;
 			}
-
 			// Hank 20190402 -
 		}
 	}

@@ -51,28 +51,28 @@ extern void I2C_Slave_A_Variables_Reset(void);
 extern void I2C_Slave_B_Variables_Reset(void);
 extern void I2C_Slave_C_Variables_Reset(void);
 extern void I2C_Slave_A_OEM_Init(BYTE *p_byte_write_buffer,
-								 BYTE *p_byte_read_buffer,
-								 FUNCT_PTR_V_V p_stop_condition_func,
-								 FUNCT_PTR_V_V p_stop_condition_func_addr2,
-								 FUNCT_PTR_V_V p_timeout_func);
+				 BYTE *p_byte_read_buffer,
+				 FUNCT_PTR_V_V p_stop_condition_func,
+				 FUNCT_PTR_V_V p_stop_condition_func_addr2,
+				 FUNCT_PTR_V_V p_timeout_func);
 extern void I2C_Slave_B_OEM_Init(BYTE *p_byte_write_buffer,
-								 BYTE *p_byte_read_buffer,
-								 FUNCT_PTR_V_V p_stop_condition_func,
-								 FUNCT_PTR_V_V p_stop_condition_func_addr2,
-								 FUNCT_PTR_V_V p_timeout_func);
+				 BYTE *p_byte_read_buffer,
+				 FUNCT_PTR_V_V p_stop_condition_func,
+				 FUNCT_PTR_V_V p_stop_condition_func_addr2,
+				 FUNCT_PTR_V_V p_timeout_func);
 extern void I2C_Slave_C_OEM_Init(BYTE *p_byte_write_buffer,
-								 BYTE *p_byte_read_buffer,
-								 FUNCT_PTR_V_V p_stop_condition_func,
-								 FUNCT_PTR_V_V p_stop_condition_func_addr2,
-								 FUNCT_PTR_V_V p_timeout_func);
+				 BYTE *p_byte_read_buffer,
+				 FUNCT_PTR_V_V p_stop_condition_func,
+				 FUNCT_PTR_V_V p_stop_condition_func_addr2,
+				 FUNCT_PTR_V_V p_timeout_func);
 extern void I2C_Slave_Initialization(BYTE p_slave_a_at_channel,
-									 BYTE p_slave_b_at_channel,
-									 BYTE p_slave_c_at_channel,
-									 BYTE p_slave_a_addr, BYTE p_slave_a_addr2,
-									 BYTE p_slave_b_addr, BYTE p_slave_b_addr2,
-									 BYTE p_slave_c_addr, BYTE p_slave_c_addr2);
+				     BYTE p_slave_b_at_channel,
+				     BYTE p_slave_c_at_channel,
+				     BYTE p_slave_a_addr, BYTE p_slave_a_addr2,
+				     BYTE p_slave_b_addr, BYTE p_slave_b_addr2,
+				     BYTE p_slave_c_addr, BYTE p_slave_c_addr2);
 extern void I2C_Slave_Interface_Select(BYTE p_slave_module,
-									   BYTE p_local_channel);
+				       BYTE p_local_channel);
 extern void I2C_Slave_A_Enable(BYTE p_slave_address_1, BYTE p_slave_address_2);
 extern void I2C_Slave_B_Enable(BYTE p_slave_address_1, BYTE p_slave_address_2);
 extern void I2C_Slave_C_Enable(BYTE p_slave_address_1, BYTE p_slave_address_2);
@@ -85,8 +85,7 @@ extern void I2C_Slave_C_ISR(void);
  * structure
  * ****************************************************************************
  */
-typedef struct I2CSlaveConfig
-{
+typedef struct I2CSlaveConfig {
 	uchar_8 *SMBusPin0; /* clock pin */
 	uchar_8 *SMBusPin1; /* data pin */
 } sI2CSlaveConfig;

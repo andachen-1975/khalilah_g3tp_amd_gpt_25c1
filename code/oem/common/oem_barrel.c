@@ -1,0 +1,665 @@
+/*
+ * TITLE: OEM_ADAPTER.C - AC Power Adapter Device Manager
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_BARREL           FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_BARREL)
+#define BARREL_RamDebug(x)     RamDebug(x)
+#else
+#define BARREL_RamDebug(x)     {}
+#endif
+
+const pBARREL_ID_DATA ADC_BARREL_ID_TBL[] =
+{
+	/*			ADC_Lo_Limit,	ADC_Hi_Limit,	Barrel_Id,			u16HpAdp_Watt,	Barrel_Voltage,	Barrel_OCP  		*/
+	/*01*/	{	ADP_45W_L,		ADP_45W_H,		ADP_BARL_45W,		BARREL_45W,		BARREL_VOLT,	BARREL_45W_OCP,		},
+	/*02*/	{	ADP_65W_L,		ADP_65W_H,		ADP_BARL_65W,		BARREL_65W,		BARREL_VOLT,	BARREL_65W_OCP,		},
+	/*03*/	{	ADP_90W_L,		ADP_90W_H,		ADP_BARL_90W,		BARREL_90W,		BARREL_VOLT,	BARREL_90W_OCP,		},
+	/*04*/	{	ADP_120W_L,		ADP_120W_H,		ADP_BARL_120W,		BARREL_120W,	BARREL_VOLT,	BARREL_120W_OCP,	},
+	/*05*/	{	ADP_135W_L,		ADP_135W_H,		ADP_BARL_135W,		BARREL_135W,	BARREL_VOLT,	BARREL_135W_OCP,	},
+	/*06*/	{	ADP_150W_L,		ADP_150W_H,		ADP_BARL_150W,		BARREL_150W,	BARREL_VOLT,	BARREL_150W_OCP,	},
+	/*07*/	{	ADP_180W_L,		ADP_180W_H,		ADP_BARL_180W,		BARREL_180W,	BARREL_VOLT,	BARREL_180W_OCP,	},
+	/*08*/	{	ADP_200W_L,		ADP_200W_H,		ADP_BARL_200W,		BARREL_200W,	BARREL_VOLT,	BARREL_200W_OCP,	},
+	/*09*/	{	ADP_230W_L,		ADP_230W_H,		ADP_BARL_230W,		BARREL_230W,	BARREL_VOLT,	BARREL_230W_OCP,	},
+	/*10*/	{	ADP_280W_L,		ADP_280W_H,		ADP_BARL_280W,		BARREL_280W,	BARREL_VOLT,	BARREL_280W_OCP,	},
+	/*11*/	{	ADP_330W_L,		ADP_330W_H,		ADP_BARL_330W,		BARREL_330W,	BARREL_VOLT,	BARREL_330W_OCP,	},
+};
+
+const pPD_ID_DATA WATT_PD_ID_TBL[] =
+{
+	/*			bPDW_Lo_Limit	bPDW_Hi_Limit	bPD_Id 		*/
+	/*01*/	{	PD_5W_L,		PD_5W_H,		ADP_PD_Under5W,	},
+	/*02*/	{	PD_15W_L,		PD_15W_H,		ADP_PD_Under15W,	},
+	/*03*/	{	PD_30W_L,		PD_30W_H,		ADP_PD_30W,	},
+	/*04*/	{	PD_45W_L,		PD_45W_H,		ADP_PD_45W,	},
+	/*05*/	{	PD_65W_L,		PD_65W_H,		ADP_PD_65W,	},
+	/*06*/	{	PD_90W_L,		PD_90W_H,		ADP_PD_90W,	},
+};
+
+/*
+ * Report AC Adapter status to BIOS ASL to update AC Adapter Icon in OS
+ * every 10 sec.
+ */
+void CheckAcIcon(void)
+{
+	if ((uPower_Flag1.bit.F_adapter_in) && CheckSystemAdpTooSmall()
+		&& (uPower_Flag1.bit.F_power_on))
+	{
+		/*
+		 * delay 10 seconds to clear AC ICON
+		 */
+		SetACOffLine();
+		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+	}
+}
+
+/*
+ * AC in configuration method, include wake-up battery from ship mode
+ * battery charge control, detect AC Adapter ID ahd so on.
+ */
+void ConfigACIn(void)
+{
+
+	/*
+	 * wakeup battery from storage mode
+	 */
+#ifdef HP_BAT_STORAGE_MODE
+#if (EC_ROM_LOG_SUPPORT)
+	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
+	{
+		u8Check_Resume_Ren1 = EC_BatRomLog[1];
+		ECBTemp2 = EC_BatRomLog[u8Check_Resume_Ren1+1];
+		ECBTemp3 = (ECBTemp2&0xF0) >> 4;
+		ECBTemp4 = (ECBTemp2&0x0F);
+
+		if (((ECBTemp3==StorgeEnterFromFACmd)||(ECBTemp3==StorgeEnterFromReEnter)
+			|| (ECBTemp3==StorgeEnterFromHotkey))
+			&& ((ECBTemp4==StorgeExitFromLid)||(ECBTemp4==StorgeExitFromUnknow)))
+		{
+			OEM_BatteryStorgeModeLogUpdate(0, StorgeStopFromACIn);
+		}
+	}
+#endif
+
+	if (BSM_LED_Mode)
+	{
+		/*
+		 * wakeup battery from ship mode
+		 */
+		BSM_LED_Mode = 0;
+		u8BSTG_Step = Bat_Storage_mode_Stop;
+	}
+#endif /* HP_BAT_STORAGE_MODE */
+
+	/*
+	 * clear disachrging flags of battery
+	 */
+	uBAT1_Misc.bit.F_S3BatLowWake=0;
+	uBAT1_Misc.bit.F_force_discA=0;
+	uBAT1_Misc.bit.F_Run_PCU_Mode=0;
+	uBAT1_Misc.bit.F_Enter_PCU_Mode=0;
+	uBAT1_Status.bit.F_bat_low=0;
+	uBAT1_Status.bit.F_bat_S3_critical=0;
+	uBAT1_State.bit.F_bat_critical=0;
+	uBAT1_Chg_Status.bit.F_bat_InCharge=0;
+	uBAT1_Misc3.bit.F_BAT_OTP=0;
+
+#if (HP_BLT_SUPPORT)
+	uBAT1_AlertMsg.bit.F_BatMSG_607=0;
+#endif
+
+#ifdef PECI_SUPPORT
+	if (SystemIsS0)
+	{
+		u8PECI_Error_Time = 0;
+		SetPECIPowerCtrlStep(PECI_Step_WritePL1);
+	}
+#endif
+
+	u8BSHP_Step = Bat_Ship_mode_Stop;
+	u8DC_Prochot_Time=0;
+	PCH_PROCHOT_OFF();
+
+	/*
+	 * if use Prochot GPIO to reduce performance!!
+	 */
+	uCPU_Prochot_Cause.bit.F_AC_DC_Event=0;
+
+	/*
+	 * if use Prochot Duty to reduce performance!!
+	 */
+	//CPU_PROCHOT_Duty_Buf[AC_DC_Buffer_Index] = 0;
+	CheckAdapterID();
+#if (TYPEC_PD_CHARGER)
+
+	if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable)
+		&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3,F_PD_PortEnable)))
+	{
+		SetPDAdpOcpMode();
+	}
+	else
+	{
+		SetBarrelAdpOCP();
+	}
+
+#else
+	SetBarrelAdpOCP();
+#endif
+
+	/* For SMBUS_2ST_SUPPORT */
+	ClearSystemIBuffer();
+
+#if (BAT_CHARGER_SUPPORT)
+	TurnOffChgBAT1();
+	/* For 3C14 battery charge LED behavior */
+	ChargerManager();
+#endif
+
+	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+	//bPD_Message_ID_CNT = 0;
+
+#ifdef HP_CONNECTEDSTANDBY
+	u8Cs_Entry_LedOff = 0;
+#endif /*HP_CONNECTEDSTANDBY*/
+
+	ClearShipStorageModeFailStatus();
+
+#if (IEC62368_SUPPORT)
+	uSys_Misc1.bit.F_Thrm_62368=0;
+	uCPU_Prochot_Cause.bit.F_Safety_62368=0;
+#endif
+	CheckACINPowerOn();
+}
+
+/*
+ * Reduce power consumption when power adapter plug out
+ */
+void SystemPowerInACPlugOut(void)
+{
+	if (u8DC_Prochot_Time != 0)
+	{
+		/* AC Adapter Plug-out*/
+		u8DC_Prochot_Time--;
+		if (u8DC_Prochot_Time == 0)
+		{
+			/*
+			 * if use Prochot Duty to reduce performance!!
+			 */
+			CPU_PROCHOT_Duty_Buf[AC_DC_Buffer_Index] = 0;
+
+			/*
+			 * if use Prochot GPIO to reduce performance!!
+			 */
+			uCPU_Prochot_Cause.bit.F_AC_DC_Event=0;
+		}
+	}
+}
+
+/*
+ * Configuration system when AC Plug-out
+ */
+void ConfigACOut(void)
+{
+#if (BAT_CHARGER_SUPPORT)
+	DisableCharger();
+#endif
+	u8Smart_Adapter_Id=No_ADP;            		/* reset Adapter ID */
+	u8Smart_Adpater_Status = ADP_WMI_Unknow;
+	uBAT1_Misc.bit.F_Enter_PCU_Mode=0;
+	uBAT1_Misc.bit.F_force_discA=0;         	/* clear force discharge flag */
+	uBAT1_Misc.bit.F_MfgStop=0;
+	uBAT1_Misc3.bit.F_BAT_OTP=0;      		/* New battery OTP */
+
+#ifdef PECI_SUPPORT
+	TDP_DefaultSetting();
+	if (SystemIsS0)
+	{
+		u8PECI_Error_Time = 0;
+		SetPECIPowerCtrlStep(PECI_Step_WritePL1);
+	}
+#endif
+
+	/* reset charging control flow */
+	SetChargerFlowState(NoBatteryToCharging);
+	CheckAdapterID();
+
+#if (TYPEC_PD_CHARGER)
+	SetPDAdpOcpMode();
+#endif
+
+	ClearSystemIBuffer();
+
+#if (BAT_CHARGER_SUPPORT)
+	TurnOffChgBAT1();
+#endif
+	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+	u16CellOVP_Curr=0;
+	u8Mfg_Charge_Flow = 0;
+	/* modify Reset Factory Battery learning command and set default 66% */
+	u8Mfg_RSOC = 60;
+	uMcpp_Wa.bit.F_S5AutoPoweron=0;
+	u8PD_Message_ID = 0;
+	u8PDO1_Retry_Time = 0;
+	u8PDO2_Retry_Time = 0;
+
+	if ((u8BAT1_Fail_Cause != Bat_PreChargeOVP)
+		&& (u8BAT1_Fail_Cause != Bat_FastChargeOVP)
+		&& (u8BAT1_Fail_Cause != Bat_FastChargeUVP))
+	{
+		u8BAT1_Fail_Cause = 0;
+		uBAT1_Status.bit.F_bat_destroy=0;
+	}
+
+#ifdef HP_CONNECTEDSTANDBY
+	u8Cs_Entry_LedOff = 0;
+#endif /*HP_CONNECTEDSTANDBY*/
+
+	Adp150_OUT();
+	GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD2;
+	gpu_set_dx_buffer();
+
+#if (IEC62368_SUPPORT)
+	uSys_Misc1.bit.F_Thrm_62368=0;
+	uCPU_Prochot_Cause.bit.Safety_62368=0;
+#endif
+}
+
+/*
+ * Set AC Adapter ID
+ */
+void SetAdapterType(unsigned char Adp_ID)
+{
+	u8Adapter_Id=Adp_ID;
+}
+
+/*
+ * Set Barrel Adapter voltage, current, power,
+ */
+void SetBarrelAdapterType(WORD BarrelAdp_W, WORD BarrelAdp_V, WORD BarrelAdp_C)
+{
+	u16Barrel_Volt     = BarrelAdp_V;                      /* unit is 50mV */
+	u8Barrel_Volt_L	= (UINT8)u16Barrel_Volt;
+	u8Barrel_Volt_H  = (UINT8)(u16Barrel_Volt >> 8);
+	u16Barrel_Curr  = (BarrelAdp_C / 10);               /* unit is 10mA */
+	u8Barrel_Curr_L = (UINT8)u16Barrel_Curr;
+	u8Barrel_Curr_H = (UINT8)(u16Barrel_Curr >> 8);
+	u16Barrel_Watt     = (BarrelAdp_W * 2);                /* unit is 0.5W */
+	u8Barrel_Watt_L = (UINT8)u16Barrel_Watt;
+	u8Barrel_Watt_H = (UINT8)(u16Barrel_Watt >> 8);
+}
+
+/*
+ *
+ */
+UINT8 ReadADC(UINT8 ADCValue, UINT8 UpBoundary,UINT8 LoBoundary)
+{
+	if ((ADCValue >= LoBoundary) && (ADCValue <= UpBoundary))
+	{
+		return (TRUE);
+	}
+
+	return (FALSE);
+}
+
+/*
+ *
+ */
+UINT8 ReadPD_W(UINT8 PDValue, UINT8 UpBoundary,UINT8 LoBoundary)
+{
+	if ((PDValue >= (LoBoundary*2)) && (PDValue <= (UpBoundary*2)))
+	{
+		return (TRUE);
+	}
+
+	return (FALSE);
+}
+
+/*
+ * For support Type-C PD adapter calculate the max adapter is 100W(20V x 5A)
+ * EC define PD adapter unit is 0.5W
+ *
+ * Get PD port1, port2, Barrel Smart Adapter ID
+ */
+void GetSmartAdapterID(void)
+{
+#if (TYPEC_PD_CHARGER)
+	UINT8 u8_pd_port;
+	UINT8 OFFSET;
+#endif
+
+	UINT8 Temp_AD_TYPE_ADC;
+	u8Adapter_Id=ADP_Oths1;         		/* set default is unknown */
+	ECLTemp0 = 0;
+	ECWTemp1 = 0;
+
+#if (TYPEC_PD_CHARGER)
+	if (IS_MASK_SET(u8Barrel_Status3,F_PD_PowerSource))
+	{
+#endif
+		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
+		u8Smart_Adpater_Status = ADP_WMI_Regular; 	/* default normal adapter */
+		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
+#if (TYPEC_PD_CHARGER)
+	}
+	else
+	{
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, F_PD_PowerSource))
+			{
+				if (asPDDataS[u8_pd_port].SVID!=HP_SVID)
+				{
+					/* Non HP adapter plug in!! */
+					OFFSET = 8;
+				}
+				else
+				{
+					/* HP adapter plug in!! */
+					OFFSET = 0;
+				}
+			}
+		}
+
+		GetPDSmartId(u16PDAdp_SysWatt,OFFSET);
+	}
+#else
+	Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
+	GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
+#endif
+	u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
+}
+
+/*
+ * Report AC power on-line to O.S
+ */
+void SetACOnLine(void)
+{
+	uPower_Flag1.bit.F_adapter_in=1;  	/* set default AC IN */
+	u8Power_Source = AC_On_Line;              /* set default AC on line */
+}
+
+/*
+ * Report AC power off-line to O.S
+ */
+void SetACOffLine(void)
+{
+	uPower_Flag1.bit.F_adapter_in=0;		/* report AC absent */
+	u8Power_Source = AC_Off_Line;             /* AC off-line */
+}
+
+/*
+ * Check Once when AC IN/OUT
+ */
+void  CheckAdapterID(void)
+{
+	u8WMI_Charge_Mode=0x80;
+
+	/*
+	 * Check Adapter ID support
+	 */
+	GetSmartAdapterID();
+
+	/*
+	 * Check System power support
+	 */
+
+	//u8Smart_Adapter_Id=u8Adapter_Id+0xC0;  // 45W
+	//u8Smart_Adapter_Id = u8Adapter_Id+(u8Suitable_Adapter_Id & 0xF0);
+
+	if (uPower_Flag1.bit.F_AC_Power_In)
+	{
+		if (CheckSystemAdpTooSmall())
+		{
+			SetACOffLine();
+		}
+		else
+		{
+#if (HP_BAT_SAFETY_SUPPORT)
+			if (!uBAT1_Safty_Status.bit.F_SafyChgLock)
+			{
+				/* set AC ICON to enable */
+				SetACOnLine();
+			}
+#else
+			/* set AC ICON to enable */
+			SetACOnLine();
+#endif
+		}
+
+		if ((u8Adapter_Id==ADP_Oths1)||(u8Adapter_Id==ADP_Oths))
+		{
+			uPower_Flag2.bit.F_SmartAdpErr=1;
+		}
+		else
+		{
+			uPower_Flag2.bit.F_SmartAdpErr=0;
+		}
+	}
+	else
+	{
+		SetACOffLine();
+		u8Adapter_Id=No_ADP;
+		u8Smart_Adapter_Id &= 0xF0;
+		uPower_Flag2.bit.F_SmartAdpErr=0;
+	}
+
+	/* For OPP 0PA/0P5 project only */
+#ifdef PECI_SUPPORT
+	TDP_DefaultSetting();
+#endif
+}
+
+/*
+ * Smart Adpater re-detect
+ */
+void ReDetectAdapterID(void)
+{
+	if ((uPower_Flag2.bit.F_SmartAdpErr) && (uPower_Flag1.bit.F_AC_Power_In))
+	{
+		GetSmartAdapterID();
+		if (CheckSystemAdpTooSmall())
+		{
+			SetACOffLine();
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+			uPower_Flag2.bit.F_SmartAdpErr=0;
+		}
+		else
+		{
+			SetACOnLine();      /* set AC ICON to enable */
+		}
+
+
+		if ((u8Adapter_Id!=ADP_Oths1)&&(u8Adapter_Id!=ADP_Oths))
+		{
+			/* Add debounce time 250 * 10 ms = 2.5 s */
+			if (u8Adapter_Id == u8Adapter_Id_Last)
+			{
+				u8ACIn_Delay++;
+				if (u8ACIn_Delay >= 250)
+				{
+					EnableConfigSmartCharger();
+					uPower_Flag2.bit.F_SmartAdpErr=0;
+				}
+			}
+			else
+			{
+				u8Adapter_Id_Last = u8Adapter_Id;
+				u8ACIn_Delay = 0;
+			}
+		}
+
+#if (TYPEC_PD_CHARGER)
+		if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+		{
+			SetPDAdpOcpMode();
+		}
+		else
+		{
+			SetBarrelAdpOCP();
+		}
+#endif
+	}
+}
+
+/*
+ * Detect PD Smart ID
+ */
+void GetPDSmartId(UINT8 pd_watt, UINT8 pd_offset)
+{
+	UINT8 index, pd_id;
+
+	for (index=0 ; index < (sizeof(WATT_PD_ID_TBL)/sizeof(pPD_ID_DATA)) ; index++)
+	{
+		if((pd_watt >= (WATT_PD_ID_TBL[index].bPDW_Lo_Limit*2))
+			&& (pd_watt <= (WATT_PD_ID_TBL[index].bPDW_Hi_Limit*2)))
+		{
+			pd_id = WATT_PD_ID_TBL[index].bPD_Id;
+			SetAdapterType(pd_id+pd_offset);
+		}
+	}
+}
+
+/*
+ * Detect Barrel Smart ID
+ */
+void GetBarrelSmartId(UINT8 barrel_adc, UINT8 is_set_barrel_type)
+{
+	UINT8 index;
+
+	/* set default barrel id/type */
+	if (is_set_barrel_type)
+	{
+		if (barrel_adc > ADC_BARREL_ID_TBL[index].u8ADC_Lo_Limit)
+		{
+			SetBarrelAdapterType(ADC_BARREL_ID_TBL[0].u16HpAdp_Watt,
+								 ADC_BARREL_ID_TBL[0].u16HpAdp_Volt,
+								 ADC_BARREL_ID_TBL[0].u16HpAdp_Ocp);
+		}
+	}
+	else
+	{
+		SetAdapterType(ADP_BARL_Oths1);
+	}
+
+	/* detect barrel id/type via ADC */
+	for (index=0 ; index < (sizeof(ADC_BARREL_ID_TBL)/sizeof(pBARREL_ID_DATA)) ; index++)
+	{
+		if ((barrel_adc > ADC_BARREL_ID_TBL[index].u8ADC_Lo_Limit)
+			&& (barrel_adc < ADC_BARREL_ID_TBL[index].u8ADC_Hi_Limit))
+		{
+			if (is_set_barrel_type)
+			{
+				SetBarrelAdapterType(ADC_BARREL_ID_TBL[index].u16HpAdp_Watt,
+									 ADC_BARREL_ID_TBL[index].u16HpAdp_Volt,
+									 ADC_BARREL_ID_TBL[index].u16HpAdp_Ocp);
+			}
+			else
+			{
+				SetAdapterType(ADC_BARREL_ID_TBL[index].u8HpAdp_Id);
+			}
+		}
+	}
+
+}
+
+/*
+ * add to avoid system can power on when adapter is too small
+ */
+UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
+{
+#if (TYPEC_PD_CHARGER)
+	UINT8 resault,ada;
+	UINT16 adp_watt = 0;
+
+	resault = 0x00;
+	ada = 0;
+
+	if (Read_BarrelACIN())
+	{
+		adp_watt = u16Barrel_Watt;
+		ada = 1;
+	}
+	else
+	{
+		adp_watt = u16PDAdp_SysWatt;
+		ada = 1;
+	}
+
+	if (ada)
+	{
+		switch (u8Suitable_Adapter_Id)
+		{
+		case (System_65W << 4):		/* X36 65W */
+		case (System_45W << 4): 	/* X36 65W */
+			if (adp_watt >= (25*2))
+			{
+				resault = 0;
+			}
+			else
+			{
+				resault = 1;
+			}
+			break;
+
+		case (System_90W << 4):		/* X38 90W */
+			if (adp_watt >= (65*2))
+			{
+				resault = 0;
+			}
+			else
+			{
+				resault = 1;
+			}
+			break;
+
+		case (System_135W << 4):	/* X38C 150W */
+			if (adp_watt >= (65*2))
+			{
+				resault = 0;
+			}
+			else
+			{
+				resault = 1;
+			}
+			break;
+
+		default:
+			resault = 0;
+			break;
+		}
+	}
+
+	return resault;
+#else
+	if (u8Smart_Adpater_Status >= ADP_WMI_Small)
+	{
+		return 1;
+	}
+
+	return 0;
+#endif
+}
+
+UINT8 CheckSystemAdpTooSmall(void)
+{
+	return 0;
+}
+

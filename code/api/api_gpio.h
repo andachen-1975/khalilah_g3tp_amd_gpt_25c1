@@ -247,7 +247,7 @@
  * ****************************************************************************
  */
 extern void GPIO_Operation_Mode(BYTE pin_index, BYTE pin_mode,
-								BYTE pin_output_type);
+				BYTE pin_output_type);
 extern void GPIO_Output_Ctrl(BYTE pin_index, BYTE pin_output_mode);
 extern BYTE GPIO_Input_Status_Get(BYTE pin_index);
 extern BYTE GPIO_Mirror_Status_Get(BYTE pin_index);
@@ -257,8 +257,7 @@ extern BYTE GPIO_Mirror_Status_Get(BYTE pin_index);
  * GPIO configuration registers struct
  * ****************************************************************************
  */
-typedef struct GPIOConfReg
-{
+typedef struct GPIOConfReg {
 	CBYTE GPIO_Index;
 	uchar_8 *GPIO_DataReg;
 	uchar_8 *GPIO_CtrlReg;

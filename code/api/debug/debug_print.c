@@ -44,8 +44,7 @@ const char radix_table[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  *
  * ****************************************************************************
  */
-typedef union
-{
+typedef union {
 	INT64 i64;
 	INT32 i32;
 	UINT64 u64;
@@ -67,13 +66,10 @@ void xtoa(unsigned long x, char *s, int n)
 {
 	const char *p = radix_table;
 	n *= 4;
-
-	while (n > 0)
-	{
+	while (n > 0) {
 		n -= 4;
 		*s++ = p[(x >> n) & 0x0f];
 	}
-
 	*s = '\0';
 }
 
@@ -95,50 +91,38 @@ static char *__ltoa16__(char *dest, t_num *X, unsigned conversion, int width)
 
 	/* check long */
 	if (conversion & CONVERT_LONGLONG)
-	{
 		num = X->u64;
-	}
 	else
-	{
 		num = X->u32;
-	}
 
 	/* generating bytes. */
 	src = dest; /* save first pos   */
-
-	do
-	{
+	do {
 		int frac;
 		frac = (int)(num & 0x0f);
 		num = num >> 4;
 		src2 = dest;
 		*dest++ = radix_table[frac];
 		width--;
-	}
-	while (num);
+	} while (num);
 
 	/* Now fill leadings (or trailing) ZEROs or SPACEs */
 	{
 		char c = ((conversion & (CONVERT_LEADING_ZERO | CONVERT_LEFT_ADJUST)) ==
-				  CONVERT_LEADING_ZERO) ?
+			  CONVERT_LEADING_ZERO) ?
 				 '0' :
 				 ' ';
-
-		while (width > 0)
-		{
-			if ((conversion & CONVERT_LEFT_ADJUST) == 0)
-			{
+		while (width > 0) {
+			if ((conversion & CONVERT_LEFT_ADJUST) == 0) {
 				src2 = dest;
 			}
-
 			*dest++ = c;
 			width--;
 		}
 	}
 
 	/* reverse bytes within (src src2) */
-	while (src < src2)
-	{
+	while (src < src2) {
 		char c;
 		c = *src2;
 		*src2 = *src;
@@ -162,92 +146,69 @@ static char *__ltoa16__(char *dest, t_num *X, unsigned conversion, int width)
  * ****************************************************************************
  */
 static char *__ltoa__(char *dest, t_num *X, unsigned base, int conversion,
-					  int width)
+		      int width)
 {
 	char *src, *src2;
 
 	/* check long */
-	if (conversion & CONVERT_LONGLONG)
-	{
+	if (conversion & CONVERT_LONGLONG) {
 		UINT64 num = X->u64;
-
 		/* conversion sign */
-		if (conversion & CONVERT_SIGN)
-		{
-			if (((INT64)num) < 0)
-			{
+		if (conversion & CONVERT_SIGN) {
+			if (((INT64)num) < 0) {
 				num = (UINT64)(-(INT64)num);
 				*dest++ = '-';
 				width--;
 			}
 		}
-
 		/* generating bytes. */
 		src = dest;
-
-		do
-		{
+		do {
 			int frac;
 			frac = num % base;
 			num = num / base;
 			src2 = dest;
 			*dest++ = radix_table[frac];
 			width--;
-		}
-		while (num);
-	}
-	else
-	{
+		} while (num);
+	} else {
 		UINT32 num = X->u32;
-
 		/* conversion sign */
-		if (conversion & CONVERT_SIGN)
-		{
-			if (((INT32)num) < 0)
-			{
+		if (conversion & CONVERT_SIGN) {
+			if (((INT32)num) < 0) {
 				num = (UINT32)(-(INT32)num);
 				*dest++ = '-';
 				width--;
 			}
 		}
-
 		/* generating bytes. */
 		src = dest;
-
-		do
-		{
+		do {
 			int frac;
 			frac = num % base;
 			num = num / base;
 			src2 = dest;
 			*dest++ = radix_table[frac];
 			width--;
-		}
-		while (num);
+		} while (num);
 	}
 
 	/* Now fill leadings (or trailing) ZEROs or SPACEs */
 	{
 		char c = ((conversion & (CONVERT_LEADING_ZERO | CONVERT_LEFT_ADJUST)) ==
-				  CONVERT_LEADING_ZERO) ?
+			  CONVERT_LEADING_ZERO) ?
 				 '0' :
 				 ' ';
-
-		while (width > 0)
-		{
+		while (width > 0) {
 			if ((conversion & CONVERT_LEFT_ADJUST) == 0)
-			{
 				src2 = dest;
-			}
-
 			*dest++ = c;
 			width--;
 		}
 	}
 
 	/* reverse bytes within (src src2) */
-	while (src < src2)
-	{
+	while (src < src2) {
 		char c;
 		c = *src2;
 		*src2 = *src;
@@ -274,65 +235,35 @@ int sio_vprintf(char *dest, const char *format, void *ap)
 	int width = 0;
 	unsigned conversion = 0;
 
-	while (1)
-	{
+	while (1) {
 		int c = *format++;
 		*dest = c;
-
 		if (c == '\0')
-		{
 			break;
-		}
-
-		if (conversion & CONVERT_START)
-		{
-			if (c >= '0' && c <= '9')
-			{
+		if (conversion & CONVERT_START) {
+			if (c >= '0' && c <= '9') {
 				width = width * 10 + (c - '0');
-
 				if (width == 0)
-				{
 					conversion |= CONVERT_LEADING_ZERO;
-				}
-			}
-			else if (c == 'l')
-			{
+			} else if (c == 'l') {
 				if (conversion & CONVERT_LONG)
-				{
 					conversion |= CONVERT_LONGLONG;
-				}
-
 				conversion |= CONVERT_LONG;
-			}
-			else if (c == '+')
-			{
+			} else if (c == '+') {
 				conversion |= CONVERT_SIGN_FORCED;
-			}
-			else if (c == '-')
-			{
+			} else if (c == '-') {
 				conversion =
 					(conversion & (~CONVERT_LEADING_ZERO)) | CONVERT_LEFT_ADJUST;
-			}
-			else if (c == '%')
-			{
+			} else if (c == '%') {
 				*dest++ = '%';
 				conversion = 0;
-			}
-			else
-			{
+			} else {
 				t_num X;
-
 				if (conversion & CONVERT_LONGLONG)
-				{
 					X.u64 = va_arg((va_list)ap, UINT64);
-				}
 				else
-				{
 					X.u32 = va_arg((va_list)ap, UINT32);
-				}
-
-				switch (c)
-				{
+				switch (c) {
 				case 'd':
 					dest = __ltoa__(dest, &X, 10, conversion | CONVERT_SIGN, width);
 					break;
@@ -349,36 +280,26 @@ int sio_vprintf(char *dest, const char *format, void *ap)
 					dest = __ltoa16__(dest, &X, conversion, width);
 					break;
 
-				case 's':
-				{
+				case 's': {
 					char *src = (char *)X.u32;
-
 					while (*src)
-					{
 						*dest++ = *src++;
-					}
 				} break;
 
 				case 'c':
 					*dest++ = (char)X.u32;
 					break;
 				}
-
 				/* conversion finished */
 				conversion = 0;
 			}
-		}
-		else if (c == '%')
-		{
+		} else if (c == '%') {
 			conversion = CONVERT_START;
 			width = 0;
-		}
-		else
-		{
+		} else {
 			dest++;
 		}
 	}
-
 	return 0;
 }
 
@@ -396,9 +317,11 @@ int sio_vprintf(char *dest, const char *format, void *ap)
 int rtl_sprintf(char *buf, const char *format, ...)
 {
 	va_list valist;
+
 	va_start(valist, format);
 	sio_vprintf(buf, format, valist);
 	va_end(valist);
+
 	return 0;
 }
 
@@ -416,8 +339,7 @@ int rtl_sprintf(char *buf, const char *format, ...)
  */
 void debug_puts(char *s)
 {
-	while (*s != '\0')
-	{
+	while (*s != '\0') {
 		debug_putc(*s++);
 	}
 }
@@ -438,35 +360,28 @@ void debug_puts(char *s)
 void DLDumpMem(unsigned char *Addr, unsigned long Len)
 {
 	unsigned long i;
-	printk("DLDumpMem:: Addr = 0x%X. Len = 0x%X Bytes.\r\n", (unsigned long)Addr,
-		   Len);
-	printk("=============================================================\r\n");
 
-	for (i = 0; i < Len; i++)
-	{
-		if ((i & 0xf) == 0)
-		{
+	printk("DLDumpMem:: Addr = 0x%X. Len = 0x%X Bytes.\r\n", (unsigned long)Addr,
+	       Len);
+
+	printk("=============================================================\r\n");
+	for (i = 0; i < Len; i++) {
+		if ((i & 0xf) == 0) {
 			printk("0x%08X:  ", (unsigned long)Addr);
 		}
 
 		printk("%02X", *Addr);
 
-		if (((i & 0xf) == 0xf) || (i == Len - 1))
-		{
+		if (((i & 0xf) == 0xf) || (i == Len - 1)) {
 			printk("\r\n");
-		}
-		else if ((i & 0xf) == 0x7)
-		{
+		} else if ((i & 0xf) == 0x7) {
 			printk("    ");
-		}
-		else
-		{
+		} else {
 			printk(" ");
 		}
 
 		Addr++;
 	}
-
 	printk("=============================================================\r\n");
 }
 #endif /* #ifdef __ENABLE_DBG_MSG__ #endif */
@@ -487,12 +402,15 @@ int rtl_printf(const char *format, ...)
 #ifdef __ENABLE_DBG_MSG__
 	char tmpBuf[0x100];
 	va_list valist;
+
 	va_start(valist, format);
 	sio_vprintf(tmpBuf, format, valist);
 	va_end(valist);
 	debug_puts(tmpBuf);
 #else
+
 #endif /* #ifdef __ENABLE_DBG_MSG__ #endif */
+
 	return 0;
 }
 

@@ -27,15 +27,14 @@
 #define KBIRQR_IRQ1B BIT(0) /*(R/W) IRQ1 Control Bit */
 
 #define CnstKBIRQR_IRQM_Mask 0x38  /*(R/W) [5:3] Interrupt Mode */
-enum _KBC_KBIRQR_IRQM_enum
-{
-	CnstKBIRQR_IRQM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
-	CnstKBIRQR_IRQM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
-	CnstKBIRQR_IRQM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
-	CnstKBIRQR_IRQM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
-	CnstKBIRQR_IRQM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
-	CnstKBIRQR_IRQM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
-};
+enum _KBC_KBIRQR_IRQM_enum {  
+     CnstKBIRQR_IRQM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
+     CnstKBIRQR_IRQM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
+     CnstKBIRQR_IRQM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
+     CnstKBIRQR_IRQM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
+     CnstKBIRQR_IRQM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
+     CnstKBIRQR_IRQM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
+	}; 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* KBC Host Interface Keyboard/Mouse Status Register */

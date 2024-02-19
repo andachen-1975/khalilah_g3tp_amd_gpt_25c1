@@ -208,8 +208,10 @@ void ISR_CODE IRQ_INT11_KBMatrixScan(void)
 #ifndef KB_HW_KeyScan
 	CLEAR_MASK(IER1, Int_KB);
 	ISR1 = Int_KB;
+
 	/* Post service request to scan internal keyboard. */
 	F_Service_KEY = 1;
+
 	Hook_IRQ_INT11_KBMatrixScan();
 #endif /* #ifndef KB_HW_KeyScan #endif*/
 }
@@ -245,6 +247,7 @@ void ISR_CODE IRQ_INT13_WKINTC(void)
 	CLEAR_MASK(IER1, Int_WKINTC);
 	ISR1 = Int_WKINTC;
 	WUESR3 = 0xFF;
+
 	Hook_IRQ_INT13_WKINTC();
 }
 
@@ -264,7 +267,9 @@ void ISR_CODE IRQ_INT14_WKO25(void)
 	CLEAR_MASK(IER1, Int_WKO25);
 	ISR1 = Int_WKO25;
 	WUESR2 = 0x20;
+
 	Hook_IRQ_INT14_WKO25();
+
 	SET_MASK(IER1, Int_WKO25);
 }
 
@@ -325,6 +330,7 @@ void ISR_CODE IRQ_INT17_WKO24(void)
  */
 void ISR_CODE IRQ_INT18_Null(void)
 {
+
 }
 #if 0 //[51300_ps2]
 // IT51300 just support PS2Interrupt0
@@ -337,18 +343,13 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 	// Write to clear pending interrupt
 	ISR2 = Int_PS2_2;
 
-	if (SendtoAUXFlag)
-	{
+	if (SendtoAUXFlag) {
 		for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-				PS2DataPinStatusCounter++)
-		{
+		     PS2DataPinStatusCounter++) {
 			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT5))
-			{
+			if (IS_MASK_SET(GPDRF, BIT5)) {
 				break;
-			}
-			else
-			{
+			} else {
 				// Delay 15.26 us
 				WNCKR = 0x00;
 			}
@@ -361,6 +362,7 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 	PSCTL2 = PS2_InhibitMode;
 	// Inhibit clock pin3
 	PSCTL3 = PS2_InhibitMode;
+
 	// Set PS2 2 service flag
 	PS2_IRQ_Channel = 2;
 	// Set main service flag
@@ -370,34 +372,25 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 	PS2_SSIRQ_Channel = 0xFF;
 	PS2PortxData[2] = PSDAT3;
 #else
-
 	// Transaction done interrupt
-	if (IS_MASK_SET(PSSTS3, TDS))
-	{
+	if (IS_MASK_SET(PSSTS3, TDS)) {
 		// Disable PS2 interrupt 2
 		CLEAR_MASK(IER2, Int_PS2_2);
 		// Write to clear pending interrupt
 		ISR2 = Int_PS2_2;
 
-		if (SendtoAUXFlag)
-		{
+		if (SendtoAUXFlag) {
 			for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-					PS2DataPinStatusCounter++)
-			{
+			     PS2DataPinStatusCounter++) {
 				// DATA Line Status is high
-				if (IS_MASK_SET(PSSTS3, DLS))
-				{
+				if (IS_MASK_SET(PSSTS3, DLS)) {
 					break;
-				}
-				else
-				{
+				} else {
 					// Delay 15.26 us
 					WNCKR = 0x00;
 				}
 			}
-		}
-		else
-		{
+		} else {
 		}
 
 		// Inhibit clock pin1
@@ -406,6 +399,7 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 		PSCTL2 = PS2_InhibitMode;
 		// Inhibit clock pin3
 		PSCTL3 = PS2_InhibitMode;
+
 		// Set PS2 2 service flag
 		PS2_IRQ_Channel = 2;
 		// Set main service flag
@@ -414,9 +408,7 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 		PS2StartBit = 0;
 		PS2_SSIRQ_Channel = 0xFF;
 		PS2PortxData[2] = PSDAT3;
-	}
-	else     // Start bit interrupt
-	{
+	} else { // Start bit interrupt
 		// Inhibit clock pin1
 		PSCTL1 = PS2_InhibitMode;
 		// Inhibit clock pin2
@@ -431,7 +423,6 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
 		// Enable PS2 interrupt 2
 		SET_MASK(IER2, Int_PS2_2);
 	}
-
 #endif //PS2_interface
 #endif
 	Hook_IRQ_INT18_PS2Interrupt2();
@@ -450,6 +441,7 @@ void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
  */
 void ISR_CODE IRQ_INT19_Null(void)
 {
+
 }
 
 #if 0 //[51300_ps2]
@@ -463,18 +455,13 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 	// Write to clear pending interrupt
 	ISR2 = Int_PS2_1;
 
-	if (SendtoAUXFlag)
-	{
+	if (SendtoAUXFlag) {
 		for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-				PS2DataPinStatusCounter++)
-		{
+		     PS2DataPinStatusCounter++) {
 			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT3))
-			{
+			if (IS_MASK_SET(GPDRF, BIT3)) {
 				break;
-			}
-			else
-			{
+			} else {
 				// Delay 15.26 us
 				WNCKR = 0x00;
 			}
@@ -487,6 +474,7 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 	PSCTL2 = PS2_InhibitMode;
 	// Inhibit clock pin3
 	PSCTL3 = PS2_InhibitMode;
+
 	// Set PS2 1 service flag
 	PS2_IRQ_Channel = 1;
 	// Set main service flag
@@ -496,34 +484,25 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 	PS2_SSIRQ_Channel = 0xFF;
 	PS2PortxData[1] = PSDAT2;
 #else
-
 	// Transaction done interrupt
-	if (IS_MASK_SET(PSSTS2, TDS))
-	{
+	if (IS_MASK_SET(PSSTS2, TDS)) {
 		// Disable PS2 interrupt 1
 		CLEAR_MASK(IER2, Int_PS2_1);
 		// Write to clear pending interrupt
 		ISR2 = Int_PS2_1;
 
-		if (SendtoAUXFlag)
-		{
+		if (SendtoAUXFlag) {
 			for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-					PS2DataPinStatusCounter++)
-			{
+			     PS2DataPinStatusCounter++) {
 				// DATA Line Status is high
-				if (IS_MASK_SET(PSSTS2, DLS))
-				{
+				if (IS_MASK_SET(PSSTS2, DLS)) {
 					break;
-				}
-				else
-				{
+				} else {
 					// Delay 15.26 us
 					WNCKR = 0x00;
 				}
 			}
-		}
-		else
-		{
+		} else {
 		}
 
 		// Inhibit clock pin1
@@ -532,6 +511,7 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 		PSCTL2 = PS2_InhibitMode;
 		// Inhibit clock pin3
 		PSCTL3 = PS2_InhibitMode;
+
 		// Set PS2 1 service flag
 		PS2_IRQ_Channel = 1;
 		// Set main service flag
@@ -540,9 +520,7 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 		PS2StartBit = 0;
 		PS2_SSIRQ_Channel = 0xFF;
 		PS2PortxData[1] = PSDAT2;
-	}
-	else     // Start bit interrupt
-	{
+	} else { // Start bit interrupt
 		// Inhibit clock pin1
 		PSCTL1 = PS2_InhibitMode;
 		// Inhibit clock pin3
@@ -557,7 +535,6 @@ void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
 		// Enable PS2 interrupt 1
 		SET_MASK(IER2, Int_PS2_1);
 	}
-
 #endif //PS2_interface
 #endif
 	Hook_IRQ_INT19_PS2Interrupt1();
@@ -582,18 +559,13 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 	// Write to clear pending interrupt
 	ISR2 = Int_PS2_0;
 
-	if (SendtoAUXFlag)
-	{
+	if (SendtoAUXFlag) {
 		for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-				PS2DataPinStatusCounter++)
-		{
+		     PS2DataPinStatusCounter++) {
 			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT1))
-			{
+			if (IS_MASK_SET(GPDRF, BIT1)) {
 				break;
-			}
-			else
-			{
+			} else {
 				// Delay 15.26 us
 				WNCKR = 0x00;
 			}
@@ -606,6 +578,7 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 	//[51300_ps2] PSCTL2 = PS2_InhibitMode;
 	// Inhibit clock pin3
 	//[51300_ps2] PSCTL3 = PS2_InhibitMode;
+
 	// Set PS2 0 service flag
 	PS2_IRQ_Channel = 0;
 	// Set main service flag
@@ -615,34 +588,25 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 	PS2_SSIRQ_Channel = 0xFF;
 	PS2PortxData[0] = PSDAT1;
 #else
-
 	// Transaction done interrupt
-	if (IS_MASK_SET(PSSTS1, TDS))
-	{
+	if (IS_MASK_SET(PSSTS1, TDS)) {
 		// Disable PS2 interrupt 0
 		CLEAR_MASK(IER2, Int_PS2_0);
 		// Write to clear pending interrupt
 		ISR2 = Int_PS2_0;
 
-		if (SendtoAUXFlag)
-		{
+		if (SendtoAUXFlag) {
 			for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-					PS2DataPinStatusCounter++)
-			{
+			     PS2DataPinStatusCounter++) {
 				// DATA Line Status is high
-				if (IS_MASK_SET(PSSTS1, DLS))
-				{
+				if (IS_MASK_SET(PSSTS1, DLS)) {
 					break;
-				}
-				else
-				{
+				} else {
 					// Delay 15.26 us
 					WNCKR = 0x00;
 				}
 			}
-		}
-		else
-		{
+		} else {
 		}
 
 		// Inhibit clock pin1
@@ -651,6 +615,7 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 		//[51300_ps2] PSCTL2 = PS2_InhibitMode;
 		// Inhibit clock pin3
 		//[51300_ps2] PSCTL3 = PS2_InhibitMode;
+
 		// Set PS2 0 service flag
 		PS2_IRQ_Channel = 0;
 		// Set main service flag
@@ -659,26 +624,23 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 		PS2StartBit = 0;
 		PS2_SSIRQ_Channel = 0xFF;
 		PS2PortxData[0] = PSDAT1;
-	}
-	else     // Start bit interrupt
-	{
+	} else { // Start bit interrupt
 		// Inhibit clock pin2
 		//[51300_ps2] PSCTL2 = PS2_InhibitMode;
 		// Inhibit clock pin3
 		//[51300_ps2] PSCTL3 = PS2_InhibitMode;
 		// Disable all PS2 interrupt
 		//[51300_ps2] IER2 &= ~(Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		IER2 &= ~(Int_PS2_0);
+		IER2 &= ~(Int_PS2_0 );
 		// Write to clear all PS2 pending interrupt
 		//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		ISR2 = (Int_PS2_0);
+		ISR2 = (Int_PS2_0 );
 		// Set start bit flag
 		PS2StartBit = 1;
 		PS2_SSIRQ_Channel = 0;
 		// Enable PS2 interrupt 0
 		SET_MASK(IER2, Int_PS2_0);
 	}
-
 #endif //PS2_interface
 #endif
 	Hook_IRQ_INT20_PS2Interrupt0();
@@ -745,6 +707,7 @@ void ISR_CODE IRQ_INT24_KBCIBF(void)
 	CLEAR_MASK(IER3, Int_KBCIBF);
 	ISR3 = Int_KBCIBF;
 	F_Service_PCI = 1;
+
 	Hook_IRQ_INT24_KBCIBF();
 }
 
@@ -760,17 +723,14 @@ void ISR_CODE IRQ_INT24_KBCIBF(void)
  */
 void ISR_CODE IRQ_INT25_PMCPMC1IBF(void)
 {
-	if (IS_MASK_SET(PM2STS, P_IBF))   // 68/6C input buffer full
-	{
+	if (IS_MASK_SET(PM2STS, P_IBF)) { // 68/6C input buffer full
 		F_Service_PCI3 = 1;
-	}
-	else     // 62/66 input buffer full
-	{
+	} else { // 62/66 input buffer full
 		F_Service_PCI2 = 1;
 	}
-
 	CLEAR_MASK(IER3, Int_PMCIBF);
 	ISR3 = Int_PMCIBF;
+
 	Hook_IRQ_INT25_PMCPMC1IBF();
 }
 
@@ -846,128 +806,132 @@ void ISR_CODE IRQ_INT29_Null(void)
  */
 void ISR_CODE IRQ_INT30_ET1(void)
 {
-	/* Write to clear external timer 1 interrupt */
-	ISR3 = Int_EXTimer;
-	/* Request 1 mS timer service. */
-	F_Service_MS_1 = 1;
-	TIMER_1MS_TICKS++;
+    /* Write to clear external timer 1 interrupt */
+    ISR3 = Int_EXTimer;
 
-	if (Hook_Only_Timer1msEvent()==Only_Timer1msEvent)
-	{
-	}
-	else
-	{
-		/* to increase 1ms counter */
-		Timer1msCounter++;
+    /* Request 1 mS timer service. */
+    F_Service_MS_1 = 1;
 
-		if (Timer1msCounter%5 == 0)
-		{
-			Service_Timer5msEvent++;
-		}
+    TIMER_1MS_TICKS++;
 
-		if (Timer1msCounter%10 == 0)
-		{
-			/* set 10ms service event A */
-			Service_Timer10msEventA++;
-		}
+    if(Hook_Only_Timer1msEvent()==Only_Timer1msEvent)
+    {   
 
-		if (Timer1msCounter%10 == 5)
-		{
-			ISR_Timer10msEvent();
-			/* set 10ms service event B */
-			Service_Timer10msEventB++;
-		}
+    }
+    else
+    {
+        /* to increase 1ms counter */
+        Timer1msCounter++;
 
-		if (Timer1msCounter%20 == 3)
-		{
-			Service_Timer20msEventA++;
-		}
+        if(Timer1msCounter%5 == 0)
+        {
+            Service_Timer5msEvent++;
+        }
 
-		if (Timer1msCounter%20 == 7)
-		{
-			Service_Timer20msEventB++;
-		}
+        if(Timer1msCounter%10 == 0)
+        {
+            /* set 10ms service event A */
+            Service_Timer10msEventA++;
+        }
 
-		if (Timer1msCounter%50 == 0)
-		{
-			/* set 50ms service event A */
-			Service_Timer50msEventA++;
-		}
+        if(Timer1msCounter%10 == 5)
+        {
+            ISR_Timer10msEvent();
+            /* set 10ms service event B */
+            Service_Timer10msEventB++;
+        }
 
-		if (Timer1msCounter%50 == 16)
-		{
-			/* set 50ms service event B */
-			Service_Timer50msEventB++;
-		}
+        if(Timer1msCounter%20 == 3)
+        {
+            Service_Timer20msEventA++;
+        }
 
-		if (Timer1msCounter%50 == 32)
-		{
-			/* set 50ms service event C */
-			Service_Timer50msEventC++;
-		}
+        if(Timer1msCounter%20 == 7)
+        {
+            Service_Timer20msEventB++;
+        }
+		
+        if(Timer1msCounter%50 == 0)
+        {
+            /* set 50ms service event A */
+            Service_Timer50msEventA++;
+        }
 
-		if (Timer1msCounter%100 == 0)
-		{
-			/* set 100ms service event A */
-			Service_Timer100msEventA++;
-		}
+        if(Timer1msCounter%50 == 16)
+        {
+            /* set 50ms service event B */
+            Service_Timer50msEventB++;
+        }
 
-		if (Timer1msCounter%100 == 33)
-		{
-			/* set 100ms service event B */
-			Service_Timer100msEventB++;
-		}
+        if(Timer1msCounter%50 == 32)
+        {
+            /* set 50ms service event C */
+            Service_Timer50msEventC++;
+        }
 
-		if (Timer1msCounter%100 == 66)
-		{
-			/* set 100ms service event C */
-			Service_Timer100msEventC++;
-		}
+        if(Timer1msCounter%100 == 0)
+        {
+            /* set 100ms service event A */
+            Service_Timer100msEventA++;
+        }
 
-		if (Timer1msCounter%500 == 0)
-		{
-			/* set 500ms service event A */
-			Service_Timer500msEventA++;
-		}
+        if(Timer1msCounter%100 == 33)
+        {
+            /* set 100ms service event B */
+            Service_Timer100msEventB++;
+        }
 
-		if (Timer1msCounter%500 == 160)
-		{
-			/* set 500ms service event B */
-			Service_Timer500msEventB++;
-		}
+        if(Timer1msCounter%100 == 66)
+        {
+            /* set 100ms service event C */
+            Service_Timer100msEventC++;
+        }
 
-		if (Timer1msCounter%500 == 320)
-		{
-			/* set 500ms service event C */
-			Service_Timer500msEventC++;
-		}
+        if(Timer1msCounter%500 == 0)
+        {
+            /* set 500ms service event A */
+            Service_Timer500msEventA++;
+        }
 
-		if (Timer1msCounter%1000 == 0)
-		{
-			/* set 1sec service event A */
-			Service_Timer1SecEventA++;
-		}
+        if(Timer1msCounter%500 == 160)
+        {
+            /* set 500ms service event B */
+            Service_Timer500msEventB++;
+        }
 
-		if (Timer1msCounter%1000 == 330)
-		{
-			/* set 1sec service event B */
-			Service_Timer1SecEventB++;
-		}
+        if(Timer1msCounter%500 == 320)
+        {
+            /* set 500ms service event C */
+            Service_Timer500msEventC++;
+        }     
 
-		if (Timer1msCounter%1000 == 660)
-		{
-			/* set 1sec service event C */
-			Service_Timer1SecEventC++;
-		}
+        if(Timer1msCounter%1000 == 0)
+        {
+            /* set 1sec service event A */
+            Service_Timer1SecEventA++;
+        }
 
-		if (Timer1msCounter%60000 == 0)
-		{
-			/* set 1min service event */
-			Service_Timer1MinEvent++;
-			/* reset 1ms counter */
-			Timer1msCounter=0x00;
-		}
-	}
+        if(Timer1msCounter%1000 == 330)
+        {
+            /* set 1sec service event B */
+            Service_Timer1SecEventB++;
+        }
+
+        if(Timer1msCounter%1000 == 660)
+        {
+            /* set 1sec service event C */
+            Service_Timer1SecEventC++;
+        }
+
+        if(Timer1msCounter%60000 == 0)
+        {
+            /* set 1min service event */
+            Service_Timer1MinEvent++;
+
+            /* reset 1ms counter */
+            Timer1msCounter=0x00;
+        }
+    }
 
 	Hook_IRQ_INT30_ET1();
 }
@@ -1787,8 +1751,10 @@ void ISR_CODE IRQ_INT84_KB_Valid(void)
 #ifdef KB_HW_KeyScan
 	CLEAR_MASK(IER10, Int_KBSDVIntr);
 	ISR10 = Int_KBSDVIntr;
+
 	/* Post service request to scan internal keyboard. */
 	F_Service_KEY = 1;
+
 	Hook_IRQ_INT84_Null();
 #endif /* #ifdef KB_HW_KeyScan #endif */
 }
@@ -2120,7 +2086,7 @@ void ISR_CODE IRQ_INT105_WKO100(void)
  */
 void ISR_CODE IRQ_INT106_WKO101(void)
 {
-	Hook_IRQ_INT106_WKO101();
+    Hook_IRQ_INT106_WKO101();
 }
 
 /**
@@ -2135,7 +2101,7 @@ void ISR_CODE IRQ_INT106_WKO101(void)
  */
 void ISR_CODE IRQ_INT107_WKO102(void)
 {
-	Hook_IRQ_INT107_WKO102();
+    Hook_IRQ_INT107_WKO102();
 }
 
 /**
@@ -2845,36 +2811,28 @@ static BYTE vw3_pre_status;
 void ISR_CODE IRQ_INT154_eSPIVW(void)
 {
 	ISR19 = Int_eSPIVW;
+
 	BYTE temp = 0;
 	/* get espi interrupt events */
 	BYTE vwidx_updated = VWCTRL1;
 	/* write-1 to clear */
 	VWCTRL1 = vwidx_updated;
 
-	if (vwidx_updated & BIT1)
-	{
+	if (vwidx_updated & BIT1) {
 		temp = VWIDX3;
 		temp ^= vw3_pre_status;
-
-		if (temp & F_IDX3_PLTRST)
-		{
-			if (VWIDX3 & F_IDX3_PLTRST_VALID)
-			{
-				if (VWIDX3 & F_IDX3_PLTRST)
-				{
+		if (temp & F_IDX3_PLTRST) {
+			if (VWIDX3 & F_IDX3_PLTRST_VALID) {
+				if (VWIDX3 & F_IDX3_PLTRST) {
 					VWIDX6 =
 						(F_IDX6_HOST_RST_ACK + F_IDX6_RCIN + F_IDX6_SMI + F_IDX6_SCI);
-				}
-				else
-				{
-					//plt_rst_interrupt_trigger();
+				} else {
+					 //plt_rst_interrupt_trigger();
 				}
 			}
 		}
-
 		vw3_pre_status = VWIDX3;
 	}
-
 	Hook_IRQ_INT154_eSPIVW();
 }
 
@@ -2921,6 +2879,7 @@ void ISR_CODE IRQ_INT156_Null(void)
  */
 void ISR_CODE IRQ_INT157_ET3(void)
 {
+
 }
 
 /**
@@ -3727,8 +3686,7 @@ void ISR_CODE IRQ_INTxxx_Reserved(void)
  * IVT for Isr_Int1 function
  * ****************************************************************************
  */
-const ISR_RODATA FUNCT_PTR_V_V IRQ_Service[] =
-{
+const ISR_RODATA FUNCT_PTR_V_V IRQ_Service[] = {
 	IRQ_INT0_Null, //   INT0	Reserved
 	IRQ_INT1_WKO20, //   INT1	WUC interrupt WUI0
 	IRQ_INT2_KBCOBE, //   INT2	KBC output buffer empty interrupt
@@ -3927,41 +3885,41 @@ const ISR_RODATA FUNCT_PTR_V_V IRQ_Service[] =
 	IRQ_INT174_Debug_UART, //   INT174 Debug UART
 	IRQ_INT175_ET4, //   INT175 External Timer 4 Interrupt
 
-	IRQ_INT176_WKO148, //   INT176 WKO[148]
-	IRQ_INT177_WKO149, //   INT177 WKO[149]
-	IRQ_INT178_WKO150, //   INT178 WKO[150]
-	IRQ_INT179_WKO151, //   INT179 WKO[151]
-	IRQ_INT180_I3C_Master1, //   INT180 I3C Master 1
-	IRQ_INT181_I3C_Master2, //   INT181 I3C Master 2
-	IRQ_INT182_I3C_Slave1, //   INT182 I3C Slave 1
-	IRQ_INT183_I3C_Slave2, //   INT183 I3C Slave 2
+    IRQ_INT176_WKO148, //   INT176 WKO[148]
+    IRQ_INT177_WKO149, //   INT177 WKO[149]
+    IRQ_INT178_WKO150, //   INT178 WKO[150]
+    IRQ_INT179_WKO151, //   INT179 WKO[151]
+    IRQ_INT180_I3C_Master1, //   INT180 I3C Master 1
+    IRQ_INT181_I3C_Master2, //   INT181 I3C Master 2
+    IRQ_INT182_I3C_Slave1, //   INT182 I3C Slave 1
+    IRQ_INT183_I3C_Slave2, //   INT183 I3C Slave 2
 
-	IRQ_INT184_USB, //   INT184 USB
-	IRQ_INT185_USB_WDT, //   INT185 USB WDT
-	IRQ_INT186_WKO152, //   INT186 WKO[152]
-	IRQ_INT187_WKO153, //   INT187 WKO[153]
-	IRQ_INT188_WKO154, //   INT188 WKO[154]
-	IRQ_INT189_WKO155, //   INT189 WKO[155]
-	IRQ_INT190_WKO156, //   INT190 WKO[156]
-	IRQ_INT191_WKO157, //   INT191 WKO[157]
+    IRQ_INT184_USB, //   INT184 USB
+    IRQ_INT185_USB_WDT, //   INT185 USB WDT
+    IRQ_INT186_WKO152, //   INT186 WKO[152]
+    IRQ_INT187_WKO153, //   INT187 WKO[153]
+    IRQ_INT188_WKO154, //   INT188 WKO[154]
+    IRQ_INT189_WKO155, //   INT189 WKO[155]
+    IRQ_INT190_WKO156, //   INT190 WKO[156]
+    IRQ_INT191_WKO157, //   INT191 WKO[157]
 
-	IRQ_INT192_WKO158, //   INT192 WKO[158]
-	IRQ_INT193_WKO159, //   INT193 WKO[159]
-	IRQ_INT194_WKO160, //   INT194 WKO[160]
-	IRQ_INT195_WKO161, //   INT195 WKO[161]
-	IRQ_INT196_Null, //   INT196 --
-	IRQ_INT197_Null, //   INT197 --
-	IRQ_INT198_Null, //   INT198 --
-	IRQ_INT199_Null, //   INT199 --
+    IRQ_INT192_WKO158, //   INT192 WKO[158]
+    IRQ_INT193_WKO159, //   INT193 WKO[159]
+    IRQ_INT194_WKO160, //   INT194 WKO[160]
+    IRQ_INT195_WKO161, //   INT195 WKO[161]
+    IRQ_INT196_Null, //   INT196 --
+    IRQ_INT197_Null, //   INT197 --
+    IRQ_INT198_Null, //   INT198 --
+    IRQ_INT199_Null, //   INT199 --
 
-	IRQ_INT200_Null, //   INT200 --
-	IRQ_INT201_Null, //   INT201 --
-	IRQ_INT202_PMU_Calibration, //   INT202 PMU Calibration
-	IRQ_INT203_SMB_SlaveC, //   INT203 SMB_SlaveC
-	IRQ_INT204_SMB_SlaveB, //   INT204 SMB_SlaveB
-	IRQ_INT205_SMB_SlaveA, //   INT205 SMB_SlaveA
-	IRQ_INT206_Null, //   INT206 --
-	IRQ_INT207_Null, //   INT207 --
+    IRQ_INT200_Null, //   INT200 --
+    IRQ_INT201_Null, //   INT201 --
+    IRQ_INT202_PMU_Calibration, //   INT202 PMU Calibration
+    IRQ_INT203_SMB_SlaveC, //   INT203 SMB_SlaveC
+    IRQ_INT204_SMB_SlaveB, //   INT204 SMB_SlaveB
+    IRQ_INT205_SMB_SlaveA, //   INT205 SMB_SlaveA
+    IRQ_INT206_Null, //   INT206 --
+    IRQ_INT207_Null, //   INT207 --
 };
 
 /**
@@ -3977,19 +3935,21 @@ const ISR_RODATA FUNCT_PTR_V_V IRQ_Service[] =
 ulong_32 l_temp_evect;
 void Section_Isr_Int1 Isr_Int1(void)
 {
-	l_temp_evect = csr_read(mcause);
+     l_temp_evect = csr_read(mcause);
 
-	if (IS_MASK_SET(l_temp_evect, BIT31))   // if=1, is int, if =0 exception
-	{
-		l_temp_evect = IVECT;
-		/* Dispatch to service handler. */
-		(IRQ_Service[(l_temp_evect - 0x10)])();
-		Hook_Isr_Int1();
+	if (IS_MASK_SET(l_temp_evect, BIT31)) { // if=1, is int, if =0 exception
+
+	  l_temp_evect = IVECT;
+
+	  /* Dispatch to service handler. */
+	  (IRQ_Service[(l_temp_evect - 0x10)])();
+
+    	Hook_Isr_Int1();
 	}
 	else
-	{
-		General_Exception();
-	}
+	{ 
+        General_Exception(); 	
+    }
 }
 
 /**
@@ -4103,9 +4063,12 @@ void InitEnableInterrupt(void)
 	ISR18 = 0xFF;
 	ISR19 = 0xFF;
 	ISR20 = 0xFF;
+
 	EnableExternalInt();
 	EnableAllInterrupt();
+
 	//csr_set(mstatus, MSTATUS_MIE);
+
 	/* enable global interrupt */
 	// GIE_ENABLE(); //Andes
 }
@@ -4131,6 +4094,7 @@ void EnableModuleInterrupt(void)
 	EnablePMC3IBFInt();
 	// Hank 20171219 -
 	Hook_EnableInterrupt();
+
 	/* enable all interrupts */
 	EnableAllInterrupt();
 }
@@ -4156,14 +4120,15 @@ void Section_General_Exception General_Exception(void)
 	TEST_DBG_IDE = csr_read(mideleg);
 	TEST_DBG_EDE = csr_read(medeleg);
 	TEST_DBG_CAUSE = csr_read(mcause);
-	RamDebug(0xA5);
-	RamDebug(0x5A);
+	
+
+    RamDebug(0xA5);
+    RamDebug(0x5A);
 	RamDebug(0xFE);
 
-	while (1)
-	{
-		_nop_();
-	}
+	while(1){
+	_nop_();
+	}	
 }
 /**
  * ****************************************************************************
@@ -4220,13 +4185,10 @@ inline unsigned int hal_global_int_ctl(int int_op)
 {
 	int ret = int_op;
 
-	if (int_op == HAL_DISABLE_INTERRUPTS)
-	{
+	if (int_op == HAL_DISABLE_INTERRUPTS) {
 		csr_clear(mstatus, MSTATUS_MIE);
 		csr_clear(mie, MIE_MEIE);
-	}
-	else
-	{
+	} else {
 		csr_set(mie, MIE_MEIE);
 		csr_set(mstatus, MSTATUS_MIE);
 	}

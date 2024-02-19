@@ -20,9 +20,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if (DEBUG_EC6266)
-	#define EC6266_RamDebug(x)          RamDebug(x)
+#define EC6266_RamDebug(x)          RamDebug(x)
 #else
-	#define EC6266_RamDebug(x)          {}
+#define EC6266_RamDebug(x)          {}
 #endif
 //-----------------------------------------------------------------------------
 /*
@@ -32,6 +32,7 @@ void Hook_62PortDebug(void)
 {
 	EC6266_RamDebug(0x62);
 	EC6266_RamDebug(PM1Data);
+
 #ifdef UART_DEBUG
 	UartMsg_IO(0x62,PM1Data);
 #endif
@@ -42,8 +43,10 @@ void Hook_62PortDebug(void)
  */
 void Hook_66PortDebug(void)
 {
+
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(PM1Cmd);
+
 #ifdef UART_DEBUG
 	UartMsg_IO(0x66,PM1Cmd);
 #endif
@@ -63,19 +66,18 @@ void Hook_66PortDebug(void)
  */
 void service_acpi(void)
 {
-	if (IS_MASK_CLEAR(PM1STS, P_IBF))
-	{
+	if (IS_MASK_CLEAR(PM1STS, P_IBF)) {
 		return;
 	}
-
 #if (EC_ACPI_ERR12_RETRY)
 	u8ACPI_DebugTime_Start = 0;
 	u8ACPI_DebugTime_Count = 0;
 #endif /* (EC_ACPI_ERR12_RETRY) */
+
 	/* Set Burst mode total time (2ms) */
 	SetTotalBurstTime();
-	/* Process Command/Data */
-	service_pci2f();
+    /* Process Command/Data */
+ 	service_pci2f();
 }
 
 /**
@@ -92,128 +94,119 @@ void service_acpi(void)
  */
 void service_pci2f(void)
 {
-	while (1)
+	while(1)
 	{
-		if (IS_MASK_SET(PM1STS,P_IBF))
-		{
+        if(IS_MASK_SET(PM1STS,P_IBF) )
+        {
 			/* Command port */
-			if (PM1STS & P_C_D)
-			{
+    		if ( PM1STS & P_C_D )
+     		{
 #if (EC_ACPI_DEBUG)
-
-				if (PM1Step)
-				{
-					EC6266_RamDebug(0xBB);
-					EC6266_RamDebug(PM1Cmd);
-					EC6266_RamDebug(PM1Step);
-					EC6266_RamDebug(PM1STS);
-					EC6266_RamDebug(0xBB);
-				}
-
+			if (PM1Step)
+			{
+				EC6266_RamDebug(0xBB);
+				EC6266_RamDebug(PM1Cmd);
+				EC6266_RamDebug(PM1Step);
+				EC6266_RamDebug(PM1STS);
+				EC6266_RamDebug(0xBB);
+			}
 #endif /*(EC_ACPI_DEBUG)*/
-				/* Load command */
-				PM1Cmd  = PM1DI;
-				PM1Step =0x00;
+                /* Load command */
+       			PM1Cmd  = PM1DI;
+            	PM1Step =0x00;
+			    if (PM1Cmd == 0x83)
+			    {   /* burst disable */
+				    ACPI_Cmd_83();
+			    }
+			    else if (PM1Cmd == 0x82)
+			    {   /* burst enable */
+				    ACPI_Cmd_82();
+			    }
+			    Hook_66PortDebug();
+			    if (PM1Cmd == 0x80)
+			    {
+				    ACPI_Cmd_80();
+			    }
+			    else if (PM1Cmd == 0x81)
+			    {
+				    ACPI_Cmd_81();
+			    }
+			    else if (PM1Cmd == 0x84)
+			    {
+				    ACPI_Cmd_84();
+			    }
+			    else
+			    {
+				    //Core_66Port(PM1Cmd);
+				    Hook_66Port(PM1Cmd);        /* Handle OEM command in oem_acpi */
+			    }
+      		}
+      		else    /* Data port */
+     		{
+                /* Load data */
+      			PM1Data = PM1DI;
+                Hook_62PortDebug();
 
-				if (PM1Cmd == 0x83)
-				{
-					/* burst disable */
-					ACPI_Cmd_83();
-				}
-				else if (PM1Cmd == 0x82)
-				{
-					/* burst enable */
-					ACPI_Cmd_82();
-				}
+    			if (PM1Step!=0x00)
+    			{
+				    if (PM1Cmd == 0x82)
+				    {
+					    ACPI_Cmd_82Data();
+				    }
+				    else if (PM1Cmd == 0x83)
+				    {
+					    ACPI_Cmd_83Data();
+				    }
+				    else if (PM1Cmd == 0x80)
+				    {
+					    ACPI_Cmd_80Data();
+				    }
+				    else if (PM1Cmd == 0x81)
+				    {
+					    ACPI_Cmd_81Data();
+				    }
+				    else if (PM1Cmd == 0x84)
+				    {
+					    ACPI_Cmd_84Data();
+				    }
+				    else
+				    {
+					    // Core_62Port(PM1Cmd);
+					    Hook_62Port(PM1Cmd);    /* Handle OEM command data in oem_acpi */
+				    }
+    				PM1Step--;
+    			}
+      		}
 
-				Hook_66PortDebug();
-
-				if (PM1Cmd == 0x80)
-				{
-					ACPI_Cmd_80();
-				}
-				else if (PM1Cmd == 0x81)
-				{
-					ACPI_Cmd_81();
-				}
-				else if (PM1Cmd == 0x84)
-				{
-					ACPI_Cmd_84();
-				}
-				else
-				{
-					//Core_66Port(PM1Cmd);
-					Hook_66Port(PM1Cmd);        /* Handle OEM command in oem_acpi */
-				}
-			}
-			else    /* Data port */
-			{
-				/* Load data */
-				PM1Data = PM1DI;
-				Hook_62PortDebug();
-
-				if (PM1Step!=0x00)
-				{
-					if (PM1Cmd == 0x82)
-					{
-						ACPI_Cmd_82Data();
-					}
-					else if (PM1Cmd == 0x83)
-					{
-						ACPI_Cmd_83Data();
-					}
-					else if (PM1Cmd == 0x80)
-					{
-						ACPI_Cmd_80Data();
-					}
-					else if (PM1Cmd == 0x81)
-					{
-						ACPI_Cmd_81Data();
-					}
-					else if (PM1Cmd == 0x84)
-					{
-						ACPI_Cmd_84Data();
-					}
-					else
-					{
-						// Core_62Port(PM1Cmd);
-						Hook_62Port(PM1Cmd);    /* Handle OEM command data in oem_acpi */
-					}
-
-					PM1Step--;
-				}
-			}
-
-			if (IS_MASK_SET(PM1STS,BURST))
-			{
-				/* time-out */
-				if (CheckBurstMode()==0x00)
-				{
-					break;
-				}
-			}
-			else
-			{
-				break;
-			}
-		}
-		else
-		{
-			break;
-		}
+            if(IS_MASK_SET(PM1STS,BURST))
+            {
+                /* time-out */
+                if(CheckBurstMode()==0x00)
+                {
+                    break;
+                }
+            }
+            else
+            {
+                break;
+            }
+        }
+        else
+        {
+            break;
+        }
 	}
 
 	EnableAllInterrupt();
 
-	if (IS_MASK_SET(PM1STS,P_IBF))
-	{
-		F_Service_PCI2 = 1;
-	}
-	else
-	{
-		EnablePMCIBFInt();
-	}
-
+    if(IS_MASK_SET(PM1STS,P_IBF))
+    {
+  	    F_Service_PCI2 = 1;
+    }
+    else
+    {
+	    EnablePMCIBFInt();
+    }
 	Hook_ACPICommand();
 }
 
@@ -239,7 +232,6 @@ void ACPI_Cmd_80(void)
 {
 	ACPI_Gen_Int(ACPI_CMD_SCI);
 	PM1Step =0x01;
-
 	if (uSys_Misc1.bit.F_ACPI_OS) // ACPI mode
 	{
 		if (IS_MASK_CLEAR(PM1STS,BURST)) // Non-burst mode
@@ -264,9 +256,8 @@ void ACPI_Cmd_80(void)
  */
 void ACPI_Cmd_81(void)
 {
-	ACPI_Gen_Int(ACPI_CMD_SCI);
-	PM1Step =0x02;
-
+ 	ACPI_Gen_Int(ACPI_CMD_SCI);
+  	PM1Step =0x02;
 	if (uSys_Misc1.bit.F_ACPI_OS) // ACPI mode
 	{
 		if (IS_MASK_CLEAR(PM1STS,BURST)) // Non-burst mode
@@ -291,11 +282,11 @@ void ACPI_Cmd_81(void)
  */
 void ACPI_Cmd_82(void)
 {
-	/* PM1STS.4 Set Burst mode flag */
+    /* PM1STS.4 Set Burst mode flag */
 	SET_MASK(PM1STS,BURST);
-	/* Get Burst Acknowledge byte to send to Host. */
-	SendFromAcpi(0x90);
-	ECCheckBurstMode = 1;
+    /* Get Burst Acknowledge byte to send to Host. */
+ 	SendFromAcpi(0x90);
+    ECCheckBurstMode = 1;
 }
 
 /**
@@ -313,11 +304,11 @@ void ACPI_Cmd_82(void)
  */
 void ACPI_Cmd_83(void)
 {
-	/* PM1STS.4 Set Burst mode flag */
+ 	/* PM1STS.4 Set Burst mode flag */
 	CLEAR_MASK(PM1STS,BURST);
-	/* Clear Burst bit in secondary Host interface status register. */
-	ACPI_Gen_Int(ACPI_CMD_SCI);
-	ECCheckBurstMode = 0;
+    /* Clear Burst bit in secondary Host interface status register. */
+ 	ACPI_Gen_Int(ACPI_CMD_SCI);
+    ECCheckBurstMode = 0;
 }
 
 /**
@@ -349,14 +340,13 @@ void ACPI_Cmd_84(void)
 		{
 			CLEAR_MASK(PM1STS,SCIEVT);
 		}
-
-		SendFromAcpi(uEC_QEvent.SCI_Event);
+        SendFromAcpi(uEC_QEvent.SCI_Event);
 		uEC_QEvent.SCI_Event = 0x00;
-	}
-	else
-	{
-		CLEAR_MASK(PM1STS, SCIEVT);
-	}
+    }
+    else
+    {
+        CLEAR_MASK(PM1STS, SCIEVT);
+    }
 }
 
 /**
@@ -400,12 +390,10 @@ void ACPI_Cmd_93(void)
 void ACPI_Cmd_BB(void)
 {
 #ifdef BBK_PROTECT_SUPPORT
-
 	if (uSYS_Model.bit.F_BBK_Lock_en)
 	{
 		uSYS_Model.bit.F_BBK_WaitUnLock=1;
 	}
-
 #endif
 }
 /**
@@ -423,7 +411,7 @@ void ACPI_Cmd_BB(void)
  */
 void ACPI_Cmd_DC(void)
 {
-	HINSTC2 = (BIT4 + BIT5);
+    HINSTC2 = (BIT4 + BIT5);
 	Fan1FullOn();                // for 8500
 	Fan2FullOn();
 	ITE_Flash_Utility();
@@ -462,9 +450,9 @@ void ACPI_Cmd_F0(void)
 void SendFromAcpi(BYTE ecdata)
 {
 	PM1DO = ecdata;
-	ACPI_Gen_Int(ACPI_CMD_SCI);
-	EC6266_RamDebug(0x63);
-	EC6266_RamDebug(ecdata);
+ 	ACPI_Gen_Int(ACPI_CMD_SCI);
+    EC6266_RamDebug(0x63);
+    EC6266_RamDebug(ecdata);
 }
 
 /**
@@ -501,17 +489,16 @@ void ACPI_Cmd_80Data(void)
  */
 void ACPI_Cmd_81Data(void)
 {
-	ACPI_Gen_Int(ACPI_CMD_SCI);
-
-	if (PM1Step == 2)
+ 	ACPI_Gen_Int(ACPI_CMD_SCI);
+  	if (PM1Step == 2)
 	{
-		PM1Data1=PM1Data;
+     	PM1Data1=PM1Data;
 	}
-	else if (PM1Step == 1)
+	else if(PM1Step == 1)
 	{
 		Hook_WriteMapECSpace(PM1Data1,PM1Data);
-		ECCheckBurstMode = 0;
-	}
+        ECCheckBurstMode = 0;
+ 	}
 }
 
 /**
@@ -529,6 +516,7 @@ void ACPI_Cmd_81Data(void)
 void ACPI_Cmd_82Data(void)
 
 {
+
 }
 
 /**
@@ -546,6 +534,7 @@ void ACPI_Cmd_82Data(void)
 void ACPI_Cmd_83Data(void)
 
 {
+
 }
 
 /**
@@ -563,6 +552,7 @@ void ACPI_Cmd_83Data(void)
 void ACPI_Cmd_84Data(void)
 
 {
+
 }
 
 /**
@@ -579,19 +569,19 @@ void ACPI_Cmd_84Data(void)
  */
 void ACPI_Cmd_92Data(void)
 {
-	switch (PM1Step)
+	switch(PM1Step)
 	{
-	case 2:
-		/* address high */
-		PM1Data1=PM1Data;
-		break;
+		case 2:
+            /* address high */
+			PM1Data1=PM1Data;
+			break;
 
-	case 1:
-		Read_External_Ram();
-		break;
+		case 1:
+			Read_External_Ram();
+			break;
 
-	default:
-		break;
+		default:
+			break;
 	}
 }
 
@@ -609,25 +599,23 @@ void ACPI_Cmd_92Data(void)
  */
 void ACPI_Cmd_93Data(void)
 {
-	switch (PM1Step)
-	{
-	case 0x03 :
-		/* address high */
-		PM1Data2=PM1Data;
-		break;
-
-	case 0x02 :
-		/* address low */
-		PM1Data1=PM1Data;
-		break;
-
-	case 0x01 :
+	switch(PM1Step)
+    {
+    case 0x03 :
+        /* address high */
+   		PM1Data2=PM1Data;
+        break;
+    case 0x02 :
+        /* address low */
+      	PM1Data1=PM1Data;
+        break;
+    case 0x01 :
 		/*
 		 * Mask for WPCU can't run by 93h data
 		 */
-		Write_External_Ram();
-		break;
-	}
+        Write_External_Ram();
+        break;
+    }
 }
 
 void ACPI_Cmd_97Data(void)
@@ -675,18 +663,18 @@ void ACPI_Cmd_97Data(void)
  */
 void Read_External_Ram()
 {
-	BYTE *Tmp_XPntr;
+    BYTE *Tmp_XPntr;
 
-	if (((PM1Data1<<8)+PM1Data) < 0x1000)
-	{
-		Tmp_XPntr=(BYTE *)((PM1Data1<<8)+PM1Data+EC_RAMBase);
-	}
-	else
-	{
+    if(((PM1Data1<<8)+PM1Data) < 0x1000)
+    {
+        Tmp_XPntr=(BYTE *)((PM1Data1<<8)+PM1Data+EC_RAMBase);
+    }
+    else
+    {
 		Tmp_XPntr=(BYTE *)((PM1Data1<<8)+PM1Data+EC_Register_Base_Address);
 	}
 
-	PM1DO = *Tmp_XPntr;
+    PM1DO = *Tmp_XPntr;
 }
 
 /**
@@ -703,18 +691,18 @@ void Read_External_Ram()
  */
 void Write_External_Ram()
 {
-	BYTE *Tmp_XPntr;
+    BYTE *Tmp_XPntr;
 
-	if (((PM1Data2<<8)+PM1Data1) < 0x1000)
-	{
-		Tmp_XPntr=(BYTE *)((PM1Data2<<8)+PM1Data1+EC_RAMBase);
-	}
-	else
-	{
+    if(((PM1Data2<<8)+PM1Data1) < 0x1000)
+    {
+        Tmp_XPntr=(BYTE *)((PM1Data2<<8)+PM1Data1+EC_RAMBase);
+    }
+    else
+    {
 		Tmp_XPntr=(BYTE *)((PM1Data2<<8)+PM1Data1+EC_Register_Base_Address);
 	}
 
-	*Tmp_XPntr=PM1Data;
+    *Tmp_XPntr=PM1Data;
 }
 
 /**
@@ -731,44 +719,39 @@ void Write_External_Ram()
  */
 BYTE CheckBurstMode(void)
 {
-	/* wait input buffer full */
-	while (IS_MASK_CLEAR(PM1STS,P_IBF))
+    /* wait input buffer full */
+	while(IS_MASK_CLEAR(PM1STS,P_IBF))
 	{
-		/* time out */
-		if (BurstModeInstructionDelay==0)
-		{
+        /* time out */
+        if(BurstModeInstructionDelay==0)
+        {
 #if (EC_ACPI_ERR12_RETRY)
-
 			if (IS_MASK_SET(PM1STS,BURST) && (!u8ACPI_DebugTime_Start))
 			{
 				u8ACPI_DebugTime_Start = TRUE;
 				u8ACPI_DebugTime_Count = 0;
 			}
-
 #endif /* (EC_ACPI_ERR12_RETRY) */
 #if (EC_ACPI_DEBUG)
-
 			if (IS_MASK_SET(PM1STS,BURST))
 			{
 				EC6266_RamDebug(0xCC);
 				EC6266_RamDebug(0x11);
 			}
-
 #endif /* (EC_ACPI_DEBUG) */
-			CLEAR_MASK(PM1STS,BURST);
-			ACPI_Gen_Int(ACPI_CMD_SCI);
-			ECCheckBurstMode = 0;
-			return (0);
-		}
-		else
-		{
-			BurstModeInstructionDelay--;
-			/* Delay 15.26 us */
-			WNCKR = 0x00;
-		}
+		    CLEAR_MASK(PM1STS,BURST);
+	        ACPI_Gen_Int(ACPI_CMD_SCI);
+            ECCheckBurstMode = 0;
+			return(0);
+        }
+        else
+        {
+            BurstModeInstructionDelay--;
+            /* Delay 15.26 us */
+            WNCKR = 0x00;
+        }
 	}
-
-	return (1);
+	return(1);
 }
 
 /**
@@ -785,8 +768,8 @@ BYTE CheckBurstMode(void)
  */
 void SetTotalBurstTime(void)
 {
-	DisableAllInterrupt();
-	BurstModeInstructionDelay = 140;
+    DisableAllInterrupt();
+    BurstModeInstructionDelay = 140;
 }
 
 /**
@@ -803,19 +786,15 @@ void SetTotalBurstTime(void)
  */
 void ACPI_Gen_Int(BYTE Qevent)
 {
-	if (Qevent == QeventSCI)
-	{
+	if (Qevent == QeventSCI) {
 		DisableAllInterrupt();
 	}
-
 	Hook_SCION();
 	/* Delay 15.26 us */
 	WNCKR = 0x00;
 	WNCKR = 0x00;
 	Hook_SCIOFF();
-
-	if (Qevent == QeventSCI)
-	{
+	if (Qevent == QeventSCI) {
 		EnableAllInterrupt();
 	}
 }
@@ -835,86 +814,81 @@ void ACPI_Gen_Int(BYTE Qevent)
  */
 BYTE Core_62Port(BYTE p_PM1Cmd)
 {
-	if (p_PM1Cmd == 0x80)
-	{
-		if (PM1Step == 1)
-		{
-			SendFromAcpi(Hook_ReadMapECSpace(PM1Data));
-			ECCheckBurstMode = 0;
-		}
+    if (p_PM1Cmd == 0x80)
+    {
+         if (PM1Step == 1)
+        {
+            SendFromAcpi(Hook_ReadMapECSpace(PM1Data));
+            ECCheckBurstMode = 0;
+        }
+        return FALSE;
+    }
 
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x81)
+    {
+        ACPI_Gen_Int(ACPI_CMD_SCI);
+        if (PM1Step == 2)
+        {
+            PM1Data1 = PM1Data;
+        }
+        else if (PM1Step == 1)
+        {
+            Hook_WriteMapECSpace(PM1Data1, PM1Data);
+            ECCheckBurstMode = 0;
+        }
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x81)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
+    if (p_PM1Cmd == 0x82)
+    {
+        return FALSE;
+    }
 
-		if (PM1Step == 2)
-		{
-			PM1Data1 = PM1Data;
-		}
-		else if (PM1Step == 1)
-		{
-			Hook_WriteMapECSpace(PM1Data1, PM1Data);
-			ECCheckBurstMode = 0;
-		}
+    if (p_PM1Cmd == 0x83)
+    {
+        return FALSE;
+    }
 
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x84)
+    {
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x82)
-	{
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x83)
-	{
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x84)
-	{
-		return FALSE;
-	}
-
-	return TRUE;
+    return TRUE;
 #if 0
+    switch(p_PM1Cmd)
+    {
+        case 0x80:
+        ACPI_Cmd_80Data();
+	    break;
 
-	switch (p_PM1Cmd)
-	{
-	case 0x80:
-		ACPI_Cmd_80Data();
-		break;
+		case 0x81:
+        ACPI_Cmd_81Data();
+	    break;
 
-	case 0x81:
-		ACPI_Cmd_81Data();
-		break;
+        case 0x82:
+        ACPI_Cmd_82Data();
+	    break;
 
-	case 0x82:
-		ACPI_Cmd_82Data();
-		break;
+		case 0x83:
+        ACPI_Cmd_83Data();
+	    break;
 
-	case 0x83:
-		ACPI_Cmd_83Data();
-		break;
+        case 0x84:
+        ACPI_Cmd_84Data();
+	    break;
 
-	case 0x84:
-		ACPI_Cmd_84Data();
-		break;
+        case 0x92:
+        ACPI_Cmd_92Data();
+        break;
 
-	case 0x92:
-		ACPI_Cmd_92Data();
-		break;
+        case 0x93:
+        ACPI_Cmd_93Data();
+        break;
 
-	case 0x93:
-		ACPI_Cmd_93Data();
-		break;
-
-	default:
-		break;
-	}
-
+		default:
+	    break;
+    }
 #endif
 }
 #endif /* use ACPI_Cnd_8x ... */
@@ -934,97 +908,94 @@ BYTE Core_62Port(BYTE p_PM1Cmd)
  */
 BYTE Core_66Port(BYTE p_PM1Cmd)
 {
-	if (p_PM1Cmd == 0x80)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		PM1Step = 0x01;
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x80)
+    {
+        ACPI_Gen_Int(ACPI_CMD_SCI);
+        PM1Step = 0x01;
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x81)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		PM1Step = 0x02;
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x81)
+    {
+        ACPI_Gen_Int(ACPI_CMD_SCI);
+        PM1Step = 0x02;
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x82)
-	{
-		/* PM1STS.4 Set Burst mode flag */
-		SET_MASK(PM1STS,BURST);
-		/* Get Burst Acknowledge byte to send to Host. */
-		SendFromAcpi(0x90);
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x82)
+    {
+        /* PM1STS.4 Set Burst mode flag */
+        SET_MASK(PM1STS,BURST);
+        /* Get Burst Acknowledge byte to send to Host. */
+        SendFromAcpi(0x90);
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x83)
-	{
-		/* PM1STS.4 Set Burst mode flag */
-		CLEAR_MASK(PM1STS,BURST);
-		/* Clear Burst bit in secondary Host interface status register. */
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x83)
+    {
+        /* PM1STS.4 Set Burst mode flag */
+        CLEAR_MASK(PM1STS,BURST);
+        /* Clear Burst bit in secondary Host interface status register. */
+        ACPI_Gen_Int(ACPI_CMD_SCI);
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0x84)
-	{
-		SendFromAcpi(uEC_QEvent.SCI_Event);
-		CLEAR_MASK(PM1STS, SCIEVT);
-		uEC_QEvent.SCI_Event = 0x00;
-		return FALSE;
-	}
+    if (p_PM1Cmd == 0x84)
+    {
+        SendFromAcpi(uEC_QEvent.SCI_Event);
+        CLEAR_MASK(PM1STS, SCIEVT);
+        uEC_QEvent.SCI_Event = 0x00;
+        return FALSE;
+    }
 
-	if (p_PM1Cmd == 0xDC)
-	{
-		ITE_Flash_Utility();
-		return FALSE;
-	}
-
-	return TRUE;
+    if (p_PM1Cmd == 0xDC)
+    {
+        ITE_Flash_Utility();
+        return FALSE;
+    }
+    return TRUE;
 #if 0
+    switch(p_PM1Cmd)
+    {
+        case 0x80:
+        ACPI_Cmd_80();
+	    break;
 
-	switch (p_PM1Cmd)
-	{
-	case 0x80:
-		ACPI_Cmd_80();
-		break;
+		case 0x81:
+        ACPI_Cmd_81();
+	    break;
 
-	case 0x81:
-		ACPI_Cmd_81();
-		break;
+        case 0x82:
+        ACPI_Cmd_82();
+	    break;
 
-	case 0x82:
-		ACPI_Cmd_82();
-		break;
+		case 0x83:
+        ACPI_Cmd_83();
+	    break;
 
-	case 0x83:
-		ACPI_Cmd_83();
-		break;
+        case 0x84:
+        ACPI_Cmd_84();
+	    break;
 
-	case 0x84:
-		ACPI_Cmd_84();
-		break;
+        case 0x92:
+        ACPI_Cmd_92();
+        break;
 
-	case 0x92:
-		ACPI_Cmd_92();
-		break;
+        case 0x93:
+        ACPI_Cmd_93();
+        break;
 
-	case 0x93:
-		ACPI_Cmd_93();
-		break;
+        case 0xDC:
+        ACPI_Cmd_DC();
+        break;
 
-	case 0xDC:
-		ACPI_Cmd_DC();
-		break;
+        case 0xF0:
+        ACPI_Cmd_F0();
+        break;
 
-	case 0xF0:
-		ACPI_Cmd_F0();
-		break;
-
-	default:
-		break;
-	}
-
+		default:
+	    break;
+    }
 #endif
 }
 #endif /* use ACPI_Cnd_8x ... */

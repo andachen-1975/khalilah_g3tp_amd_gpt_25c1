@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EVENT)
-	#define EVT_RamDebug(x)      RamDebug(x)
+#define EVT_RamDebug(x)      RamDebug(x)
 #else
-	#define EVT_RamDebug(x)      {}
+#define EVT_RamDebug(x)      {}
 #endif
 
 
@@ -37,7 +37,6 @@ void UartMsgPwrbtn(UINT8 press)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"PWR_BTN_");
-
 		if (press)
 		{
 			my_print2(0,"P");
@@ -46,7 +45,6 @@ void UartMsgPwrbtn(UINT8 press)
 		{
 			my_print2(0,"R");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -59,7 +57,6 @@ void UartMsgBatInOut(UINT8 in)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"BAT_");
-
 		if (in)
 		{
 			my_print2(0,"IN");
@@ -68,7 +65,6 @@ void UartMsgBatInOut(UINT8 in)
 		{
 			my_print2(0,"OUT");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -81,7 +77,6 @@ void UartMsgLidStatus(UINT8 onoff)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"LID_");
-
 		if (onoff)
 		{
 			my_print2(0,"C");
@@ -90,7 +85,6 @@ void UartMsgLidStatus(UINT8 onoff)
 		{
 			my_print2(0,"O");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -103,7 +97,6 @@ void UartMsgBarrelChg(UINT8 ac_in)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"BAR_");
-
 		if (ac_in)
 		{
 			my_print2(0,"IN");
@@ -112,7 +105,6 @@ void UartMsgBarrelChg(UINT8 ac_in)
 		{
 			my_print2(0,"OUT");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -125,7 +117,6 @@ void UartMsgWWAN(UINT8 wwan_in)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"WWAN_");
-
 		if (wwan_in)
 		{
 			my_print2(0,"I");
@@ -134,7 +125,6 @@ void UartMsgWWAN(UINT8 wwan_in)
 		{
 			my_print2(0,"O");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -147,7 +137,6 @@ void UartMsgDp(UINT8 dp_in)
 	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
 	{
 		my_print2(0,"HDMI_");
-
 		if (dp_in)
 		{
 			my_print2(0,"I");
@@ -156,7 +145,6 @@ void UartMsgDp(UINT8 dp_in)
 		{
 			my_print2(0,"O");
 		}
-
 		my_print2(0," \n\r ");
 	}
 }
@@ -186,7 +174,7 @@ void NullEvent(void)
  */
 UINT8 NullReadEvent(void)
 {
-	return 0;
+    return 0;
 }
 
 #if (HP_X360_MODEL)
@@ -204,6 +192,7 @@ void KeyboardDisable(void)
 	{
 		/* Disable T/P */
 		TP_EN_OFF_Low();
+
 		/* 1: already send disable scan code. */
 		uKBTPD_Misc2.bit.F_TPDSendOK=1;
 	}
@@ -218,8 +207,8 @@ void KeyboardDisable(void)
 UINT8 GetKB_Status(void)
 {
 	UINT8 new_state = 0;
-#if (HP_X360_MODEL)
 
+#if (HP_X360_MODEL)
 	if (uPlatform_Misc.bit.F_Button_DrvInst)
 	{
 		if (u8KBDisable_InitCount!=0)
@@ -284,6 +273,7 @@ void KeyboardEnable(void)
 		{
 			/* Enable T/P by EC scan code. */
 			TP_EN_OFF_High();
+
 			/* 0: already send */
 			uKBTPD_Misc2.bit.F_TPDSendOK=0;
 		}
@@ -292,6 +282,7 @@ void KeyboardEnable(void)
 	{
 		/* disable T/P by EC scan code */
 		TP_EN_OFF_Low();
+
 		/* 0: already send */
 		uKBTPD_Misc2.bit.F_TPDSendOK=1;
 	}
@@ -313,6 +304,7 @@ UINT8 GetAC_Status(void)
 	UINT8 u8_pd_port;
 #endif
 	UINT8 new_state;
+
 #if (EC_ADAPTER_RECHECK)
 	ReDetectAdapterID();
 #endif
@@ -322,7 +314,6 @@ UINT8 GetAC_Status(void)
 #if (PD_MULTI_PORT_SUPPORT)
 	new_state |= PD_get_PowerSource(FALSE,FALSE);
 #else
-
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
 		/*
@@ -330,11 +321,10 @@ UINT8 GetAC_Status(void)
 		 */
 		new_state |=(IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource));
 	}
-
 #endif
 #else /* (TYPEC_PD_CHARGER) */
-#if (HP_NEW_ACIN_FLOW)
 
+#if (HP_NEW_ACIN_FLOW)
 	if (uEvtMgr_Status1.bit.F_GetBarrel_ID)
 	{
 		new_state = 1;
@@ -343,9 +333,7 @@ UINT8 GetAC_Status(void)
 	{
 		new_state = 0;
 	}
-
 #else /* (HP_NEW_ACIN_FLOW) */
-
 	if (Read_ACIN())
 	{
 		new_state = 1;
@@ -354,7 +342,6 @@ UINT8 GetAC_Status(void)
 	{
 		new_state = 0;
 	}
-
 #endif /* (HP_NEW_ACIN_FLOW) */
 #endif /* (TYPEC_PD_CHARGER) */
 	return new_state;
@@ -395,10 +382,12 @@ void AdapterOut(void)
 		 */
 		ACPRESENT_OFF();
 		u8DC_Prochot_Time = 10;
+
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
 		uCPU_Prochot_Cause.bit.F_AC_DC_Event=1;
+
 		/*
 		 * if use Prochot Duty to reduce performance!!
 		 */
@@ -421,6 +410,7 @@ void AdpSourceCheck(void)
 	UINT8 u8_pd_port=0;
 	UINT8 ret = 0;
 	UINT8 trig = 0;
+
 	ECWTemp1 = 0;
 	/*
 	 * Power Source detection (ECWTemp1)
@@ -429,14 +419,12 @@ void AdpSourceCheck(void)
 	 * b[2] : Barrel AC Adapter
 	 */
 	ECWTemp1 |= (IS_MASK_SET(u8Barrel_Status3,F_PD_PowerSource) <<2);
-
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
 		ECWTemp1 |= (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource) << u8_pd_port);
 	}
 
 	u8AdpSource_Status_Last = ECWTemp1;
-
 	if ((BARREL_PRIORITY_SUPPORT&&(u16Barrel_Watt != 0))||((u16Barrel_Watt >= u16PDAdp_SysWatt)&&(u16Barrel_Watt != 0)))
 	{
 		/*
@@ -446,12 +434,12 @@ void AdpSourceCheck(void)
 		{
 			/* barrel adapter is power source */
 			trig = 0;
-#if (TYPEC_PD_TYPE & RTK_PD)
 
+#if (TYPEC_PD_TYPE & RTK_PD)
 			if (System_Pd_type==RTK_PD)
 			{
 				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable)
-						||(IS_MASK_CLEAR(asPDDataS[u8_pd_port].PwrSwitch,PD_PwrConfirm)))
+					||(IS_MASK_CLEAR(asPDDataS[u8_pd_port].PwrSwitch,PD_PwrConfirm)))
 				{
 					trig = 1;
 				}
@@ -506,8 +494,8 @@ void AdpSourceCheck(void)
 		 */
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{
-#if ((TYPEC_PD_TYPE & TI_PD) || (TYPEC_PD_TYPE & RTK_PD))
 
+#if ((TYPEC_PD_TYPE & TI_PD) || (TYPEC_PD_TYPE & RTK_PD))
 			if ((System_Pd_type == RTK_PD) || (System_Pd_type == TI_PD))
 			{
 				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0, PdStopService))
@@ -515,23 +503,21 @@ void AdpSourceCheck(void)
 					break;
 				}
 			}
-
 #endif
-#if (TYPEC_PD_TYPE & IFX_PD)
 
+#if (TYPEC_PD_TYPE & IFX_PD)
 			if (System_Pd_type == IFX_PD)
 			{
 				if (uPD_Select_Flag1.bit.F_PD_Flash
-						|| uPD_Select_Flag1.bit.F_PD_Flash_done
-						|| u8PD_Init_Timer)
+					|| uPD_Select_Flag1.bit.F_PD_Flash_done
+					|| u8PD_Init_Timer)
 				{
 					break;
 				}
 			}
-
 #endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && (TYPEC_PD_CHARGER))
 
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && (TYPEC_PD_CHARGER))
 			if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
 			{
 				/*
@@ -540,7 +526,7 @@ void AdpSourceCheck(void)
 				if (uBAT1_Misc.bit.F_force_discA)
 				{
 					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable)
-							&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,PdPortLearn))
+						&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,PdPortLearn))
 					{
 						PD_SetPowerDisable(u8_pd_port);
 						SET_MASK(asPDDataS[u8_pd_port].Status3,PdPortLearn);
@@ -549,19 +535,18 @@ void AdpSourceCheck(void)
 					return;
 				}
 				else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable)
-						 && IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortLearn))
+					&& IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortLearn))
 				{
 					PD_SetPowerEnable(u8_pd_port);
 					CLEAR_MASK(asPDDataS[u8_pd_port].Status3,PdPortLearn);
 					return;
 				}
 			}
-
 #endif
 
 			/* PD adapter is power source!! */
 			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable)
-					!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
+				!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
 			{
 				/*
 				 * Setup PD to power source
@@ -656,8 +641,8 @@ UINT8 GetPSWStatus(void)
 	}
 	else
 	{
-#ifdef HP_SMARTAMP
 
+#ifdef HP_SMARTAMP
 		if (u8Amp_delay_Init_Time)
 		{
 			/*
@@ -672,8 +657,8 @@ UINT8 GetPSWStatus(void)
 #if (PD_MULTI_PORT_SUPPORT)
 			new_state |= PD_get_HPAltMode_SendPSW(new_state);
 #else
-#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
 
+#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
 			if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
 			{
 				if (!new_state)
@@ -688,7 +673,6 @@ UINT8 GetPSWStatus(void)
 					}
 				}
 			}
-
 #endif
 #endif	/* (PD_MULTI_PORT_SUPPORT) */
 #endif	/* (TYPEC_PD_SUPPORT) */
@@ -700,8 +684,8 @@ UINT8 GetPSWStatus(void)
 #if (PD_MULTI_PORT_SUPPORT)
 		new_state |= PD_get_HPAltMode_SendPSW(new_state);
 #else
-#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
 
+#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
 		if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
 		{
 			if (!new_state)
@@ -716,7 +700,6 @@ UINT8 GetPSWStatus(void)
 				}
 			}
 		}
-
 #endif
 #endif	/* (PD_MULTI_PORT_SUPPORT) */
 #endif	/* (TYPEC_PD_SUPPORT) */
@@ -732,6 +715,7 @@ UINT8 GetPSWStatus(void)
  */
 void PSWPressed(void)
 {
+
 	if (uMFP_Mode.bit.F_FnKeyScanCode)
 	{
 		/* keyboard power button */
@@ -740,7 +724,6 @@ void PSWPressed(void)
 	}
 
 #if (CATERR_DETECTION)
-
 	if (SystemIsS0 || SystemIsS3)
 	{
 		if (Read_Caterr())
@@ -748,8 +731,8 @@ void PSWPressed(void)
 			u8CatErr_Assert = 0x01;
 		}
 	}
-
 #endif
+
 #if (TYPEC_PD_TYPE & TI_PD)
 	TiPDSetPortRole();
 #endif /*TYPEC_PD_SUPPORT */
@@ -794,10 +777,9 @@ void PSWPressed(void)
 			uPower_Flag3.bit.F_EC_QuickWeb_On=0;
 #else
 #if (HP_BAT_SAFETY_SUPPORT)
-
 			if ((uBAT1_Safty_Status.bit.F_SafyChgLock) &&
-					((!uPower_Flag1.bit.F_AC_Power_In) &&
-					 ((u8bBAT1_Rsoc <= 10)||(u16BAT1_Temp >T_SMB_58))))
+				((!uPower_Flag1.bit.F_AC_Power_In) &&
+				((u8bBAT1_Rsoc <= 10)||(u16BAT1_Temp >T_SMB_58))))
 			{
 				if (u8BatLow_LED_Time==0x00)
 				{
@@ -805,11 +787,11 @@ void PSWPressed(void)
 				}
 			}
 			else if ((!uBAT1_Safty_Status.bit.F_SafyChgLock) &&
-					 ((!uPower_Flag1.bit.F_adapter_in) &&
-					  ((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
+				((!uPower_Flag1.bit.F_adapter_in) &&
+				((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
 #else
 			if ((!uPower_Flag1.bit.F_adapter_in) && ((!uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
-					|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
+				|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
 #endif
 			{
 				if (u8BatLow_LED_Time == 0x00)
@@ -827,8 +809,10 @@ void PSWPressed(void)
 				{
 					BRAM[55]=0x00;
 					/* To trigger system auto power on */
+
 					BRAM[63]=0x55;
 					/* To trigger system auto power on */
+
 					ExternalWDTNow();
 				}
 
@@ -842,7 +826,7 @@ void PSWPressed(void)
 				else
 				{
 					if (CheckSystemAdpTooSmall_PWR_ON() && (uPower_Flag1.bit.F_AC_Power_In)
-							&& (!uPower_Flag1.bit.F_power_on))
+						&& (!uPower_Flag1.bit.F_power_on))
 					{
 						if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap)&&(uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
 						{
@@ -861,8 +845,8 @@ void PSWPressed(void)
 				Enable_Any_Key_Irq();
 #endif
 				uPower_Flag3.bit.F_EC_QuickWeb_On=0;
-#if (HP_BAT_SHIP_MODE_23C1)
 
+#if (HP_BAT_SHIP_MODE_23C1)
 				if (uPower_Flag1.bit.F_adapter_in)
 				{
 					if (u8BSHP_Step != Bat_Ship_mode_Stop)
@@ -871,12 +855,11 @@ void PSWPressed(void)
 						u8BSHP_Step = Bat_Ship_mode_Stop;
 					}
 				}
-
 #endif
 			}
 
 #endif
-			break;
+		break;
 
 		case SYSTEM_DS3 :
 		case SYSTEM_S3 :
@@ -893,7 +876,6 @@ void PSWPressed(void)
 #if HP_PLN_SUPPORT
 			NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_press);
 #endif
-
 			if (uPower_Flag2.bit.F_QuickWebMode)
 			{
 				/*
@@ -904,8 +886,8 @@ void PSWPressed(void)
 
 			if (u8BIOS_Cmd != 0x5E)
 			{
-#ifdef HP_NEW_PWRBTN_SUPPORT
 
+#ifdef HP_NEW_PWRBTN_SUPPORT
 				if ((uPlatform_Misc.bit.F_Button_DrvInst) && (uSys_Misc1.bit.F_ACPI_OS))
 				{
 					/* add for F_ACPI_OS only */
@@ -920,7 +902,6 @@ void PSWPressed(void)
 				PF_DNBSWON_ON();
 #endif
 			}
-
 			break;
 
 		default :
@@ -945,7 +926,6 @@ void PSWReleased(void)
 	if (u8BIOS_Cmd != 0x5E)
 	{
 #ifdef HP_NEW_PWRBTN_SUPPORT
-
 		if ((uPlatform_Misc.bit.F_Button_DrvInst) && (uSys_Misc1.bit.F_ACPI_OS))
 		{
 			u16PSW_Timer = 0;
@@ -960,10 +940,8 @@ void PSWReleased(void)
 				PF_DNBSWON_OFF();
 			}
 		}
-
 #else
 		u16PSW_Timer = 0;       	/* reset counter */
-
 		if (u8System_Pwr_State!=SYSTEM_S5_S0)
 		{
 			/*
@@ -980,17 +958,17 @@ void PSWReleased(void)
 			/* reset PWSW1EN2 */
 			SET_MASK(GCR9, BIT2);
 			GCR11 = DEFAULT_RESET_WDT_TIME;
+
 			/* Indicator whether it has run time changed */
 			EVT_RamDebug(0x5A);
 		}
-
 #endif
 #endif	/*(HP_NEW_PWRBTN_SUPPORT)*/
 #if HP_PLN_SUPPORT
-		NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_release);
+	NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_release);
 #endif
 #ifdef UART_DEBUG
-		UartMsgPwrbtn(0);
+	UartMsgPwrbtn(0);
 #endif /* (UART_DEBUG) */
 	}
 }
@@ -1008,11 +986,11 @@ void PSWOverrided(void)
 	{
 		/* LID open */
 		if ((uEvtMgr_Status1.bit.F_wait_PSW_off)
-				/* power button was pressed */
+			/* power button was pressed */
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
-				|| asHPALTDataS[PD_Port1].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT
+			|| asHPALTDataS[PD_Port1].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT
 #if (PD_PortAll >= 2)
-				|| asHPALTDataS[PD_Port2].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT
+			|| asHPALTDataS[PD_Port2].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT
 #endif
 #endif
 		   )
@@ -1020,25 +998,23 @@ void PSWOverrided(void)
 #if HP_PLN_SUPPORT
 			NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_hold);
 #endif
-
 			if (u16PSW_Timer != 0)
 			{
-#ifdef PWRSW_8S_HWRST_SUPPORT
 
+#ifdef PWRSW_8S_HWRST_SUPPORT
 				if (((uEvtMgr_Status1.bit.F_wait_PSW_off))
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
-						|| (asHPALTDataS[PD_Port1].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT)
+					|| (asHPALTDataS[PD_Port1].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT)
 #if (PD_PortAll >= 2)
-						|| (asHPALTDataS[PD_Port2].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT)
+					|| (asHPALTDataS[PD_Port2].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT)
 #endif
 #endif /* (PWRSW_8S_HWRST_SUPPORT) */
 				   )
 				{
 				}
-
 #endif
-#ifdef HP_NEW_PWRBTN_SUPPORT
 
+#ifdef HP_NEW_PWRBTN_SUPPORT
 				if (uSys_Misc1.bit.F_ACPI_OS)
 				{
 					if (uPlatform_Misc.bit.F_Button_DrvInst)
@@ -1118,14 +1094,13 @@ void PSWOverrided(void)
 
 #endif
 					Oem_TriggerS0S5(SC_4SEC, TurnOffRVCC);
-#if (HP_TWO_STEPS_RESET_TIMER)
 
+#if (HP_TWO_STEPS_RESET_TIMER)
 					if (!uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE)
 					{
 						BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]=BRAM_SET_SIGNATURE;
 						u8EC_WDT_Reset = 1;
 					}
-
 #endif
 				}
 			}
@@ -1179,6 +1154,7 @@ void Battery1In(void)
 #if (BAT_CHARGER_SUPPORT)
 	ConfigBATIn();
 #endif
+
 #ifdef UART_DEBUG
 	UartMsgBatInOut(1);
 #endif /* UART_DEBUG */
@@ -1194,6 +1170,7 @@ void Battery1Out(void)
 	ConfigBATOut();
 #endif
 	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+
 #ifdef UART_DEBUG
 	UartMsgBatInOut(0);
 #endif /* UART_DEBUG */
@@ -1225,14 +1202,18 @@ UINT8 GetLID_Status(void)
 void LID_Close_Qk(void)
 {
 	u8LidDly_Ctrl_TS = 0;
+
 	/* turn off TS power. */
 	TS_ON_OFF();
 	uPlatform_Misc.bit.F_TS_ON_Sta=0;
 	u8LidDly_Ctrl_TP = 0;
+
 	/* disable TP */
 	TP_EN_OFF_Low();
+
 	/* 1: already send disable scan code. */
 	uKBTPD_Misc2.bit.F_TPDSendOK=1;
+
 	/* 0x03C8 bit0 : KB disable by Lid close. */
 	uKBTPD_Misc.bit.F_KBDisableByLid=1;
 	EVT_RamDebug(0x50);
@@ -1260,11 +1241,10 @@ void LID_Close(void)
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=1;
 	}
-
 	EVT_RamDebug(0xA1);
+
 #ifdef HP_BAT_STORAGE_MODE
 #if (EC_ROM_LOG_SUPPORT)
-
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 	{
 		u8Check_Resume_Ren1 = EC_BatRomLog[1];
@@ -1273,9 +1253,9 @@ void LID_Close(void)
 		ECBTemp4 = (ECBTemp2&0x0F);
 
 		if (((ECBTemp3==StorgeEnterFromFACmd)
-				|| (ECBTemp3==StorgeEnterFromReEnter)
-				|| (ECBTemp3==StorgeEnterFromHotkey))
-				&& (ECBTemp4 ==StorgeExitFromLid))
+			|| (ECBTemp3==StorgeEnterFromReEnter)
+			|| (ECBTemp3==StorgeEnterFromHotkey))
+			&& (ECBTemp4 ==StorgeExitFromLid))
 		{
 			if (u8BSTG_Step == Bat_Storage_mode_Stop)
 			{
@@ -1283,7 +1263,6 @@ void LID_Close(void)
 			}
 		}
 	}
-
 #endif
 #endif
 
@@ -1331,8 +1310,10 @@ void LID_Open(void)
 #endif
 		{
 			u8LidDly_Ctrl_TP = 0;
+
 			/* enable TP wake */
 			TP_EN_OFF_High();
+
 			/* 0: already send */
 			uKBTPD_Misc2.bit.F_TPDSendOK=0;
 		}
@@ -1348,7 +1329,6 @@ void LID_Open(void)
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 	}
-
 	EVT_RamDebug(0xB1);
 	/* 1: KB disable by Lid close. */
 	uKBTPD_Misc.bit.F_KBDisableByLid=0;
@@ -1364,6 +1344,7 @@ void LID_Open(void)
 	}
 
 	uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=0;
+
 #ifdef UART_DEBUG
 	UartMsgLidStatus(0);
 #endif /* UART_DEBUG */
@@ -1382,6 +1363,7 @@ void LID_NC(void)
 UINT8 GetBARREL_Status(void)
 {
 	UINT8 new_state;
+
 #if (HP_NEW_ACIN_FLOW)
 #if(TYPEC_PD_CHARGER)
 	new_state = Read_BarrelACIN();
@@ -1403,6 +1385,7 @@ void BarrelACIn(void)
 	u8Redetect_Adp_Id = 1;
 	u16Barrel_detect_Time = 0;
 	uPower_Flag1.bit.F_AdpIDUnknow=0;
+
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(1);
 #endif /* UART_DEBUG */
@@ -1482,9 +1465,11 @@ void BarrelACOut(void)
 	u16Barrel_detect_Time = 0;
 	uEvtMgr_Status1.bit.F_GetBarrel_ID=0;
 	uPower_Flag1.bit.F_AdpIDUnknow=0;
+
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
 #endif /* UART_DEBUG */
+
 }
 #else
 void BarrelACIn(void)
@@ -1508,7 +1493,6 @@ void BarrelACIn(void)
 	{
 		SET_MASK(u8Barrel_Status3,F_PD_PowerSource);
 		SET_MASK(u8Barrel_Status3,F_PD_PowerEnable);
-
 		if ((u16Barrel_Watt/2)>=130)
 		{
 			Adp150_IN();
@@ -1534,9 +1518,11 @@ void BarrelACOut(void)
 	u16Barrel_Curr = 0;
 	BarrelRemoveInBypassMode();
 	u8ByPass_Step = 0x00;
+
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
 #endif /* UART_DEBUG */
+
 }
 #endif /* (HP_NEW_ACIN_FLOW) */
 
@@ -1547,6 +1533,7 @@ void BarrelACOut(void)
 UINT8 GetWLAN_Status(void)
 {
 	UINT8 new_state = 0;
+
 	new_state = Read_WWAN_DET();
 	return	new_state;
 }
@@ -1570,6 +1557,7 @@ void WWAN_IN_Func(void)
 #ifdef UART_DEBUG
 	UartMsgWWAN(1);
 #endif /* UART_DEBUG */
+
 }
 
 /*
@@ -1580,9 +1568,11 @@ void WWAN_OUT_Func(void)
 	uWlan_Status.bit.F_wwan_plugout=1;
 	uWlan_Status.bit.F_wwan_plugin=0;
 	uWlan_Status.bit.F_wwan_Re_plugin=0;
+
 #ifdef UART_DEBUG
 	UartMsgWWAN(0);
 #endif /* UART_DEBUG */
+
 }
 
 /*
@@ -1591,6 +1581,7 @@ void WWAN_OUT_Func(void)
 UINT8 GetHDMI_Status(void)
 {
 	UINT8 new_state = 0;
+
 	new_state = Read_HDMI_In();
 	return new_state;
 }
@@ -1601,9 +1592,11 @@ UINT8 GetHDMI_Status(void)
 void DP_IN_Func(void)
 {
 	uDevice_Flag1.bit.F_HDMI_Plug_IN=1;
+
 #ifdef UART_DEBUG
 	UartMsgDp(1);
 #endif /* UART_DEBUG */
+
 }
 
 /*
@@ -1612,9 +1605,11 @@ void DP_IN_Func(void)
 void DP_OUT_Func(void)
 {
 	uDevice_Flag1.bit.F_HDMI_Plug_IN=0;
+
 #ifdef UART_DEBUG
 	UartMsgDp(0);
 #endif /* UART_DEBUG */
+
 }
 
 /*
@@ -1624,34 +1619,34 @@ void DP_OUT_Func(void)
 const struct _EvtTask EvtTaskTBL[] =
 {
 	// [*REG]		, [Flag]		, [Cunter]			, [Press Time]	    , [Release_Time]    ,[read_status]		, [press]			, [release]			, [nochange]
-	{&u8EVT_Status1	,B_Wait_PSW_Off	,(UINT8 *) &PSW_DEBOUNCE	,T_PSW_DEBOUNCE	    ,T_PSW_DEBOUNCE     ,GetPSWStatus		,PSWPressed	        ,PSWReleased	    ,PSWOverrided   },
+	{&u8EVT_Status1	,B_Wait_PSW_Off	,(UINT8 *)&PSW_DEBOUNCE	,T_PSW_DEBOUNCE	    ,T_PSW_DEBOUNCE     ,GetPSWStatus		,PSWPressed	        ,PSWReleased	    ,PSWOverrided   },
 
 #if (TYPEC_PD_CHARGER)
-	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,AdpSourceCheck	},
+	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,AdpSourceCheck	},
 #else
-	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
+	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
 #endif
 
-	{&u8BAT1_Status 	,B_Bat1_In		,(UINT8 *) &BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
+	{&u8BAT1_Status 	,B_Bat1_In		,(UINT8 *)&BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
 
 #if (HP_X360_MODEL)
-	{&u8EVT_Status	,B_Evt_KB_Disable  ,(UINT8 *) &GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },
+	{&u8EVT_Status	,B_Evt_KB_Disable  ,(UINT8 *)&GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },
 #else
-	{&u8EVT_Status1	,B_DummyFlag		,(UINT8 *) &EVT3_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
+	{&u8EVT_Status1	,B_DummyFlag		,(UINT8 *)&EVT3_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
 #endif
 
-	{&u8EVT_Status	,B_Evt_Lid	    ,(UINT8 *) &LID_DEBOUNCE 	,T_LID           	,T_LID_Release      ,GetLID_Status		,LID_Close          ,LID_Open           ,LID_NC		    },
+	{&u8EVT_Status	,B_Evt_Lid	    ,(UINT8 *)&LID_DEBOUNCE 	,T_LID           	,T_LID_Release      ,GetLID_Status		,LID_Close          ,LID_Open           ,LID_NC		    },
 
 #if (HP_NEW_ACIN_FLOW)
-	{&u8EVT_Status1	,B_Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
+	{&u8EVT_Status1	,B_Barrel_In 	,(UINT8 *)&BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
 #else
-	{&u8EVT_Status1	,B_Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,NullEvent	 	},
+	{&u8EVT_Status1	,B_Barrel_In 	,(UINT8 *)&BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,NullEvent	 	},
 #endif
 
-	{&u8EVT_Status1	,B_DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
-	{&u8EVT_Status	,B_Adapter_Pin_OK ,(UINT8 *) &ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus		,AdapterIn_QK	    ,AdapterOut_QK		,NullEvent	    },
-	{&u8EVT_Status	,B_Evt_Wwan    ,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status		,WWAN_IN_Func	    ,WWAN_OUT_Func      ,NullEvent	    }, //20180423 add
-	{&u8EVT_Status1	,B_HDMI_In		,(UINT8 *) &HDMI_DEBOUNCE ,T_HDMI_DEBOUNCE	,T_HDMI_DEBOUNCE    ,GetHDMI_Status		,DP_IN_Func	        ,DP_OUT_Func		    ,NullEvent	    },
+	{&u8EVT_Status1	,B_DummyFlag		,(UINT8 *)&EVT6_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
+	{&u8EVT_Status	,B_Adapter_Pin_OK ,(UINT8 *)&ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus		,AdapterIn_QK	    ,AdapterOut_QK		,NullEvent	    },
+	{&u8EVT_Status	,B_Evt_Wwan    ,(UINT8 *)&RFD_DEBOUNE 	,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status		,WWAN_IN_Func	    ,WWAN_OUT_Func      ,NullEvent	    },//20180423 add
+	{&u8EVT_Status1	,B_HDMI_In		,(UINT8 *)&HDMI_DEBOUNCE ,T_HDMI_DEBOUNCE	,T_HDMI_DEBOUNCE    ,GetHDMI_Status		,DP_IN_Func	        ,DP_OUT_Func		    ,NullEvent	    },
 
 	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]
 };
@@ -1668,12 +1663,15 @@ void EventManager(UINT8 device_id)
 	UINT8 new_state = 0;
 	UINT8 old_state = 0;
 	UINT8 device_flag = 0;
+
 	/* Read the last status from peripheral*/
 	new_state = EvtTaskTBL[device_id].EvtReadStatus();
+
 	/* Get previous status from EC memory */
 	Tmp_XPntr = EvtTaskTBL[device_id].EvtREG;
 	device_flag = EvtTaskTBL[device_id].EVtFlag;
 	old_state = ((*Tmp_XPntr & device_flag) != 0x00);
+
 	/* Get event state change debounde time from EC memory */
 	Tmp_XPntr1 = EvtTaskTBL[device_id].EVtCounter;
 
@@ -1722,7 +1720,6 @@ void EventManager(UINT8 device_id)
 			/* The peripherial state changed > 2nd to count down */
 			(*Tmp_XPntr1) --;
 #if (DEBUG_EVENT)
-
 			if (device_id == 0)
 			{
 				if (new_state)
@@ -1730,9 +1727,7 @@ void EventManager(UINT8 device_id)
 					EVT_RamDebug(++Test_RAM2);
 				}
 			}
-
 #endif
-
 			if ((*Tmp_XPntr1) == 0)
 			{
 				/* The peripherial stae change debounce done */
@@ -1764,7 +1759,6 @@ void EventManager(UINT8 device_id)
 				Test_RAM2 = 0;
 			}
 		}
-
 #endif
 		*Tmp_XPntr1 = 0x00;
 		(EvtTaskTBL[device_id].EvtNochange)();
