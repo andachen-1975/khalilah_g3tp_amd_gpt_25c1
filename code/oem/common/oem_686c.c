@@ -1079,11 +1079,11 @@ void Hook_686C_Cmd_E0(void)
 	UCSI_TUNNEL_DEBUG(0xE0);
 	pPPM.E0cmd = 1;
 
-	if (uUCSI_OPM_Read_Done.bit.F_OPM_Read_Done_Flag)
+	if (IS_MASK_SET(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag))
 	{
 		if ((uEC_QEvent.SCI_Event_In_Index == SCI_Event_Out_Index))
 		{
-			uUCSI_OPM_Read_Done.bit.F_OPM_Read_Done_Flag = 0;
+			CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
 		}
 	}
 }
@@ -1100,7 +1100,7 @@ void Hook_686C_Cmd_E1(void)
 
 	UCSI_TUNNEL_DEBUG(0x6C);
 	UCSI_TUNNEL_DEBUG(0xE1);
-	uUCSI_OPM_Read_Done.bit.F_OPM_Read_Done_Flag = 0;
+	CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
 }
 #endif
 

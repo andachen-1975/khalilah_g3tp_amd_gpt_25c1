@@ -44,7 +44,7 @@ static BYTE IFX_UPDATE_UCSI_STATUS(void)
 	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_UCSI_STATUS);
 	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_UCSI_STATUS);
 
-	if (I2CCompatibleWrite2Read(UCSI_PD_channel,CYPRESS_IFX_UCSI_ADDR,2,&PD_I2C_Write_Buffer,1,&UCSI_STATUS_REG))
+	if (I2CCompatibleWrite2Read(UCSI_PD_channel,CYPRESS_IFX_UCSI_ADDR,2,&PD_I2C_Write_Buffer,1,&u8UCSI_Status_Reg))
 	{
 		return TRUE;
 	}
@@ -126,7 +126,7 @@ BYTE IFX_Tunnel_Release_Interrupt(BYTE INTR)
 
 	if (I2CCompatibleWrite2Read(UCSI_PD_channel,CYPRESS_IFX_UCSI_ADDR,3,&PD_I2C_Write_Buffer,0,0))
 	{
-		CLEAR_MASK(UCSI_Int_status,UCSI_Read_Interrupt);
+		CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 		CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
 		UCSI_TUNNEL_DEBUG(0xA2);
 		result = TRUE;
@@ -141,7 +141,7 @@ void IFX_tunnel_set_alert(void)
 	if (pPPM.u16NotifyMask & BIT0)
 	{
 		UCSI_TUNNEL_DEBUG(0xC5);
-		SET_MASK(uUCSI_OPM_Read_Done,OPM_Read_Done_Flag);
+		SET_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
 		//ECQEvent(QUCSI_Data_Ready, SCIMODE_NORMAL);
 		//CCG_TEST_PULSE(2);
 		ECQEvent(0x81,SCIMODE_FORCE);
@@ -159,11 +159,11 @@ BYTE IFX_Read_Interrupt_status(void)
 	/* Read status*/
 	PD_I2C_Write_Buffer[0] = 0x06;
 	PD_I2C_Write_Buffer[1] = 0x00;
-	UCSI_Int_status = 0x00;
+	u8UCSI_Int_Status = 0x00;
 
 	if (I2CCompatibleWrite2Read(UCSI_PD_channel,CYPRESS_IFX_I2C_ADDR,2,&PD_I2C_Write_Buffer,1,&PD_I2C_Read_Buffer))
 	{
-		UCSI_Int_status = PD_I2C_Read_Buffer[0];
+		u8UCSI_Int_Status = PD_I2C_Read_Buffer[0];
 		result = TRUE;
 		return TRUE;
 	}
@@ -218,7 +218,7 @@ BYTE IfxUcsiRun(void)
 		case 0:
 			if (IFX_UPDATE_UCSI_STATUS())
 			{
-				if (IS_MASK_SET(UCSI_STATUS_REG,B0_UCSI_START))
+				if (IS_MASK_SET(u8UCSI_Status_Reg,B0_UCSI_START))
 				{
 					u8UCSI_Tunnel_Step = 5;
 				}
@@ -289,7 +289,7 @@ BYTE IfxUcsiRun(void)
 		case 5:
 
 			//if (IFX_Read_Interrupt_status())
-			if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt))
+			if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt))
 			{
 				u8UCSI_Tunnel_Step = 6;
 			}
@@ -301,7 +301,7 @@ BYTE IfxUcsiRun(void)
 			break;
 
 		case 6:
-			if (IFX_Tunnel_Release_Interrupt(UCSI_Int_status))
+			if (IFX_Tunnel_Release_Interrupt(u8UCSI_Int_Status))
 			{
 				u8UCSI_Tunnel_Step = 3;
 			}
@@ -315,8 +315,8 @@ BYTE IfxUcsiRun(void)
 	/* 1. USCI TUNNEL service check */
 	/* -------------------------------------------------------------------------------------- */
 	case TUNNEL_SERVICE:
-		if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt)
-				&& IS_MASK_CLEAR(uUCSI_OPM_Read_Done,OPM_Read_Done_Flag))
+		if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt)
+				&& IS_MASK_CLEAR(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag))
 		{
 			UCSI_TUNNEL_DEBUG(0xB1);
 			//PDTMP +=1;
@@ -376,7 +376,7 @@ BYTE IfxUcsiRun(void)
 	/*  2. LPM -> PPM -> OPM Service   */
 	/* -------------------------------------------------------------------------------------- */
 	case TUNNEL_LPM_SERVICE:
-		if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt))
+		if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt))
 		{
 			if (IFX_UCSI_Reg_Read(CYP_UCSI_MessageIn,&pPPM.pUCSI->pMsgIn, CYP_UCSI_MessageIn_SIZE))
 			{
@@ -387,7 +387,7 @@ BYTE IfxUcsiRun(void)
 				{
 					u8UCSI_Tunnel_Step = 2;
 
-					if (IFX_Tunnel_Release_Interrupt(UCSI_Int_status))
+					if (IFX_Tunnel_Release_Interrupt(u8UCSI_Int_Status))
 					{
 						CLEAR_MASK(PD_select_flag1,PD_UCSI_handle);  // Debug
 						IFX_Tunnel_Proc_Change(TUNNEL_SERVICE);
@@ -404,9 +404,9 @@ BYTE IfxUcsiRun(void)
 		else
 		{
 			UCSI_TUNNEL_DEBUG(0xC7);
-			UCSI_TUNNEL_DEBUG(UCSI_Int_status);
+			UCSI_TUNNEL_DEBUG(u8UCSI_Int_Status);
 
-			if (IFX_Tunnel_Release_Interrupt(UCSI_Int_status))
+			if (IFX_Tunnel_Release_Interrupt(u8UCSI_Int_Status))
 			{
 				UCSI_TUNNEL_DEBUG(0xC8);
 				IFX_Tunnel_Proc_Change(TUNNEL_SERVICE);

@@ -3441,48 +3441,24 @@ typedef volatile union _TYPEC_PORT_ENABLE
 #define u8UCSI_Tunnel_Step		ECMEM_U8(OEMRAMD+0x01)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _UCSI_INT_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Device_Interrupt:       1;	/* bit0 */
-        FIELD F_Port0_Interrupt: 	    1;	/* bit1 */
-        FIELD F_Port1_Interrupt: 	    1;	/* bit2 */
-        FIELD reserved: 	            4;	/* bit[6:3] */
-        FIELD F_UCSI_Read_Interrupt:    1;	/* bit7 */
-    } bit;
-}U_UCSI_INT_STS;
-#define uUCSI_Int_Status         (*((U_UCSI_INT_STS *)(OEMRAMD+0x02)))
+#define u8UCSI_Int_Status       ECMEM_U8(OEMRAMD+0x02)
+#define Device_Interrup         BIT0
+#define Port0_Interrupt         BIT1
+#define Port1_Interrupt         BIT2
+#define UCSI_Read_Interrupt     BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _UCSI_OPM_READ_DONE
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_OPM_Read_Done_Flag: 1;	/* bit0 */
-        FIELD reserved: 	        6;	/* bit[6:1] */
-        FIELD F_HPI_Need_CHK_UCSI:  1;	/* bit7 */
-    } bit;
-}U_UCSI_OPM_READ_DONE;
-#define uUCSI_OPM_Read_Done     (*((U_UCSI_OPM_READ_DONE *)(OEMRAMD+0x03)))
+#define u8UCSI_OPM_Read_Done    ECMEM_U8(OEMRAMD+0x03)
+#define OPM_Read_Done_Flag      BIT0
+#define HPI_Need_CHK_UCSI       BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _UCSI_STS_REG
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD B0_UCSI_START:        1;	/* bit0 */
-        FIELD B1_CMD_IN_PROCESS:    1;	/* bit1 */
-        FIELD B2_EVENT_PENDING: 	1;	/* bit2 */
-        FIELD reserved: 	        5;	/* bit[7:3] */
-    } bit;
-}U_UCSI_STS_REG;
-#define uUCSI_Status_Reg        (*((U_UCSI_STS_REG *)(OEMRAMD+0x04)))
+#define u8UCSI_Status_Reg       ECMEM_U8(OEMRAMD+0x04)
+#define B0_UCSI_START           BIT0
+#define B1_CMD_IN_PROCESS       BIT1
+#define B2_EVENT_PENDING        BIT2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

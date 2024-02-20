@@ -1772,8 +1772,8 @@ BYTE OemPd_Wait_0038_REG(void)
 {
 	if (UPDATE_UCSI_STATUS())
 	{
-		if (IS_MASK_SET(UCSI_STATUS_REG,B0_UCSI_START)
-				&& IS_MASK_SET(UCSI_STATUS_REG,B1_CMD_IN_PROCESS|B2_EVENT_PENDING))
+		if (IS_MASK_SET(u8UCSI_Status_Reg,B0_UCSI_START)
+				&& IS_MASK_SET(u8UCSI_Status_Reg,B1_CMD_IN_PROCESS|B2_EVENT_PENDING))
 		{
 			UCSI_TUNNEL_DEBUG(0xA3);
 			return 1;
@@ -1802,7 +1802,7 @@ static void OemPd_Intertupt_handle(void)
 	//OemPd_Test();
 #if 0 // (UCSI_SUPPORT)
 
-	if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt)) { return; }
+	if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt)) { return; }
 
 	if (u8UCSI_Tunnel_Proc >= TUNNEL_LPM_SERVICE) { return; }
 
@@ -1842,11 +1842,11 @@ static void OemPd_Intertupt_handle(void)
 #if (UCSI_SUPPORT)
 			//if (OemPd_Wait_0038_REG())
 			//{
-			//	SET_MASK(uUCSI_OPM_Read_Done,HPI_Need_CHK_UCSI);
+			//	SET_MASK(u8UCSI_OPM_Read_Done,HPI_Need_CHK_UCSI);
 			//	u8PD_Int_Process = F_PD_Int_WaitClr;
 			//	return;
 			//}
-			//CLEAR_MASK(uUCSI_OPM_Read_Done,HPI_Need_CHK_UCSI);
+			//CLEAR_MASK(u8UCSI_OPM_Read_Done,HPI_Need_CHK_UCSI);
 #endif
 
 			//if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
@@ -1908,7 +1908,7 @@ static void OemPd_Intertupt_handle(void)
 			{
 				if (SystemIsS0)
 				{
-					SET_MASK(UCSI_Int_status,UCSI_Read_Interrupt);
+					SET_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					UCSI_TUNNEL_DEBUG(0xA1);
 
 					if (IS_MASK_CLEAR(Pd_IntrReg,PORT0_INTR+PORT1_INTR+DEV_INTR))
@@ -1919,7 +1919,7 @@ static void OemPd_Intertupt_handle(void)
 				else
 				{
 					CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
-					CLEAR_MASK(UCSI_Int_status,UCSI_Read_Interrupt);
+					CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_UCSI;
 				}
 
@@ -1927,7 +1927,7 @@ static void OemPd_Intertupt_handle(void)
 			}
 
 			//else
-			//else if (IS_MASK_SET(uUCSI_OPM_Read_Done,HPI_Need_CHK_UCSI))
+			//else if (IS_MASK_SET(u8UCSI_OPM_Read_Done,HPI_Need_CHK_UCSI))
 			//{
 			//	return;
 			//}else
@@ -1939,7 +1939,7 @@ static void OemPd_Intertupt_handle(void)
 				if (SystemIsS0)
 				{
 					UCSI_TUNNEL_DEBUG(0xA1);
-					SET_MASK(UCSI_Int_status,UCSI_Read_Interrupt);
+					SET_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 				}
 			}
 
@@ -1980,7 +1980,7 @@ static void OemPd_Intertupt_handle(void)
 				else
 				{
 					CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
-					CLEAR_MASK(UCSI_Int_status,UCSI_Read_Interrupt);
+					CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_UCSI;
 					int_id = UCSI_INTR;
 				}
@@ -2052,7 +2052,7 @@ static void OemPd_Main_Center(void)
 	}
 
 	//#if (UCSI_SUPPORT)
-	//	if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt)) { return; }
+	//	if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt)) { return; }
 	//	if (u8UCSI_Tunnel_Proc >= TUNNEL_LPM_SERVICE) { return; }
 	//#endif
 
@@ -2075,7 +2075,7 @@ static void OemPd_Main_Center(void)
 		if (u8PD_DoProc==OEM_EVENT_INIT)
 		{
 		}
-		//else if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt))
+		//else if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt))
 		//{
 		//}
 		else //if (u8PD_DoProc!=OEM_EVENT_INIT)
@@ -2909,7 +2909,7 @@ static void PD_HPAlt_ChkVWMsg(BYTE port)
 void IfxPDHPALTModeHandler(BYTE port)
 {
 #if (UCSI_SUPPORT)
-	//@CH_C0xx 			if (IS_MASK_SET(UCSI_Int_status,UCSI_Read_Interrupt)) { return; }
+	//@CH_C0xx 			if (IS_MASK_SET(u8UCSI_Int_Status,UCSI_Read_Interrupt)) { return; }
 	//@CH_C0xx 			if (u8UCSI_Tunnel_Proc >= TUNNEL_LPM_SERVICE) { return; }
 #endif
 
