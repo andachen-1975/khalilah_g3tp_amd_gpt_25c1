@@ -3652,21 +3652,13 @@ typedef struct _CPU_ProcHot_Duty_Data
 //-------------------------------------------------------------------------------
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _xOOB_PECI_Flag
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_peci_from_oob_enable:       1;	/* bit0 */
-        FIELD F_Timeout_Wait_Put_OOB_Msg:   1;  /* BIT1 */
-        FIELD reserved:                     6;	/* bit[6:2] */
-    } bit;
-}U_xOOB_PECI_Flag;
-#define uOOB_PECI_Flag          (*((U_xOOB_PECI_Flag *)(OEMRAMF+0x00)))
+#define u8OOB_PECI_Flag		        ECMEM_U8(OEMRAMF+0x00)
+#define peci_from_oob_enable        BIT0
+#define Timeout_Wait_Put_OOB_Msg    BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8OOB_FailedCount		ECMEM_U8(OEMRAMF+0x01)
-#define u8OOB_Timeout			ECMEM_U8(OEMRAMF+0x02)
+#define u8OOB_FailedCount		    ECMEM_U8(OEMRAMF+0x01)
+#define u8OOB_Timeout			    ECMEM_U8(OEMRAMF+0x02)
 #define u8OOB_PECICompletionCodeFail		ECMEM_U8(OEMRAMF+0x03)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -3725,17 +3717,9 @@ typedef struct _IR_DATA
 #define u8Object_Temp			ECMEM_U8(OEMRAMF+0xc2)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _IR_SENSOR_CTRL
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IRSleep:     1;	/* bit0 */
-        FIELD reserved:      6;	/* bit[6:1] */
-        FIELD F_IRIsOTI:     1;	/* bit7 */
-    } bit;
-}U_IR_SENSOR_CTRL;
-#define uIR_Sensor_Ctrl         (*((U_IR_SENSOR_CTRL *)(OEMRAMF+0xC4)))
+#define u8IR_Sensor_Ctrl      	ECMEM_U8(OEMRAMF+0xC4)
+#define IRSleep                 BIT0
+#define IRIsOTI                 BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u16OCP_DPL1_Watts      	ECMEM_U16(OEMRAMF+0xC6)

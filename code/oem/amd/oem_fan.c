@@ -2046,7 +2046,7 @@ void Oem_SetOtiIRSleep(void)
 
 		if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
 		{
-			uIR_Sensor_Ctrl.bit.IRSleep=1;
+			SET_MASK(u8IR_Sensor_Ctrl,IRSleep);
 		}
 	}
 }
@@ -2062,7 +2062,7 @@ void Oem_SetOtiIRWakeUp(void)
 
 	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
 	{
-		uIR_Sensor_Ctrl.bit.IRSleep=0;
+		CLEAR_MASK(u8IR_Sensor_Ctrl,IRSleep);
 	}
 }
 #endif

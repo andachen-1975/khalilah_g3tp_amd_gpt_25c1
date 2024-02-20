@@ -52,7 +52,7 @@ void Init_PECI(void)
 #ifdef OOB_PECI_SUPPORT
 	if (1)
 	{
-		uOOB_PECI_Flag.bit.F_peci_from_oob_enable=1;
+		SET_MASK(u8OOB_PECI_Flag,peci_from_oob_enable);
 	}
 	else
 	{
@@ -680,7 +680,7 @@ UINT8 PECI_ReadPowerUnit(void)
 	UINT8 result = 0;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result =  OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer,PECI_Domain_0,0, PECI_Index_PPSH, 0, 0, 5, 5);
 	}
@@ -739,7 +739,7 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 	PECI_WriteBuffer[3]=0x00;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result =  OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x01, 0x0A);
 	}
@@ -775,7 +775,7 @@ UINT8 PECI_ReadPowerLimit1(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x05, 0x05);
 	}
@@ -849,7 +849,7 @@ UINT8 PECI_WritePowerLimit2(UINT16 watts)
 	PECI_WriteBuffer[3]=0x00;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x01, 0x0A);
 	}
@@ -883,7 +883,7 @@ UINT8 PECI_ReadPowerLimit2(void)
 	//UINT16 UnitofPower;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x05, 0x05);
 	}
@@ -989,7 +989,7 @@ void PECI_ReadCPUTemp(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_GetTemp(PECI_CPU_ADDR,PECI_ReadBuffer,PECI_Domain_0,2,1);
 	}
@@ -1050,7 +1050,7 @@ void PECI_ReadCPUTJMAX(void)
 	{
 
 #ifdef OOB_PECI_SUPPORT
-		if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 		{
 			result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_TTR, 0x00, 0x00, 0x05, 0x05);
 		}
@@ -1087,7 +1087,7 @@ void PECI_ReadDRAMTemperature(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_DRCTR, 0x00, 0x00, 0x05, 0x05);
 	}
@@ -1122,7 +1122,7 @@ void PECI_ReadPkgTemperature(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PTR, 0xFF, 0x00, 0x05, 0x05);
 	}
@@ -1745,7 +1745,7 @@ void PECI_PowerCtrlAlgorithm(void)
 
 	case PECI_Step_DefaultPL1:  // 0x08
 #ifdef OOB_PECI_SUPPORT
-		if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 		{
 			result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSU, 0x00, 0x00, 0x05, 0x05);
 		}
@@ -2233,7 +2233,7 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 	PECI_WriteBuffer[3] = 0x00;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x01, 0x0A);
 	}
@@ -2268,7 +2268,7 @@ UINT8 PECI_ReadPowerLimit4(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x05, 0x05);
 	}
@@ -2779,7 +2779,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 	UINT8 result = FALSE;
 
 #ifdef OOB_PECI_SUPPORT
-	if (uOOB_PECI_Flag.bit.F_peci_from_oob_enable)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_AESR, 0xFF, 0x00, 0x05, 0x05);
 	}

@@ -114,7 +114,7 @@ UINT8 OOB_Check_OOB_Status(void)
 
 		/* Write clear for next OOB receive */
 		ESOCTRL0 = PUT_OOB_Status;
-		uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg=1;
+		SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
 		return FALSE;
 	}
 	return TRUE;
@@ -125,17 +125,17 @@ UINT8 OOB_Check_OOB_Status(void)
  */
 void OOB_Wait_PUT_OOB(void)
 {
-	if (uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if (IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 	{
 		if ((ESOCTRL0 & PUT_OOB_Status) || (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 		{
 			/* Write clear for next OOB receive */
 			ESOCTRL0 = PUT_OOB_Status;
-			uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg=0;
+			CLEAR_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
 		}
 		else
 		{
-			uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg=1;
+			SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
 		}
 	}
 }
@@ -178,7 +178,7 @@ void Get_OOB_RTC_Time(void)
 {
 	UINT8    xOOB_PacketMaxLength = 12;
 
-	if ((SystemNotS0) || (uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if ((SystemNotS0) || (IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
@@ -277,7 +277,7 @@ void Get_OOB_PCH_Temperature(void)
 {
 	UINT8 xOOB_PacketMaxLength = 16;
 
-	if((uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
@@ -370,7 +370,7 @@ void Get_OOB_PCH_Temperature(void)
 UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen, UINT8 WriteLen)
 {
 
-	if((uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
@@ -474,7 +474,7 @@ UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
 		UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 
-	if((uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
@@ -572,7 +572,7 @@ UINT8 OOB_PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
 			UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 
-	if((uOOB_PECI_Flag.bit.F_Timeout_Wait_Put_OOB_Msg)
+	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
 		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
