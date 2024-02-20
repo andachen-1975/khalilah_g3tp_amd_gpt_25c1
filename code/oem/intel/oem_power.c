@@ -1175,7 +1175,7 @@ void PF_USB_TypeC_S3_ON(void)
 	}
 
 	u8PD_PortEnable_Count = 2;
-	uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+	CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 }
 
 /*
@@ -1197,7 +1197,7 @@ void PF_USB_TypeC_S3_OFF(void)
 		if (!uSYS_Model.bit.USBCharge_En)	// F10 USB charge item is disable.
 		{
 			u8PD_DoProc = OEM_Disable_PORTAll;
-			uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+			CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 		}
 		else										// F10 USB charge item is enable.
 		{
@@ -1205,7 +1205,7 @@ void PF_USB_TypeC_S3_OFF(void)
 				&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 			{
 				u8PD_DoProc = OEM_Disable_PORTAll;
-				uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+				CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 			}
 		}
 	}
@@ -1890,7 +1890,7 @@ UINT8 S5_S0Variable(void)
 			u8PD_DoProc = OEM_Disable_PORT;    // (1) - Disable PD port firstly.
 			// u8PD_PortEnable_Count = 3;
 			u8PD_PortEnable_Count = 4;            // (2) - Wait 4 sec then enable PD port.
-			uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+			CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 		}
 	}
 #endif
@@ -2240,7 +2240,7 @@ UINT8 S0_S5Variable(void)
 		|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 	{
 		u8PD_DoProc = OEM_Disable_PORT;
-		uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+		CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 	}
 
 #endif
@@ -4303,7 +4303,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		}
 		else
 		{
-			if ((u8bBAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,F_PD_PowerSource))&&(SystemNotS0))
+			if ((u8bBAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else
@@ -4315,7 +4315,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 
 			// When PD port is power source, it's don't need to switch.
 			// To avoid power drop by re-detect.
-			if ((u8bBAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,F_PD_PowerSource))&&(SystemNotS0))
+			if ((u8bBAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else

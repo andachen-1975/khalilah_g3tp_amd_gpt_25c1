@@ -150,8 +150,8 @@ void ConfigACIn(void)
 	CheckAdapterID();
 #if (TYPEC_PD_CHARGER)
 
-	if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable)
-		&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3,F_PD_PortEnable)))
+	if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable)
+		&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PortEnable)))
 	{
 		SetPDAdpOcpMode();
 	}
@@ -351,7 +351,7 @@ void GetSmartAdapterID(void)
 	ECWTemp1 = 0;
 
 #if (TYPEC_PD_CHARGER)
-	if (IS_MASK_SET(u8Barrel_Status3,F_PD_PowerSource))
+	if (IS_MASK_SET(u8Barrel_Status3,Adp_PowerSource))
 	{
 #endif
 		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
@@ -363,7 +363,7 @@ void GetSmartAdapterID(void)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{
-			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, F_PD_PowerSource))
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource))
 			{
 				if (asPDDataS[u8_pd_port].SVID!=HP_SVID)
 				{
@@ -507,7 +507,7 @@ void ReDetectAdapterID(void)
 		}
 
 #if (TYPEC_PD_CHARGER)
-		if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+		if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 		{
 			SetPDAdpOcpMode();
 		}

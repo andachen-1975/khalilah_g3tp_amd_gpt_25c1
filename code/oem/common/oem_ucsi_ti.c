@@ -1269,7 +1269,7 @@ void lpm_get_alternate_modes(void)
 
 		/* if no connect or connect is PD not device */
 		if (IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdPortConnect) || IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdCurContract)
-				|| IS_MASK_SET(asPDDataS[con_num].Status3,F_PD_PowerSource))
+				|| IS_MASK_SET(asPDDataS[con_num].Status3,Pd_PowerSource))
 		{
 			PPM_CMD_COMPLETED(0,0);
 			return;

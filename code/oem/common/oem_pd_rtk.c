@@ -3540,7 +3540,7 @@ static UINT8 i2c_rt_lpm_set_tpc_csd_operation_mode(UINT8 portnum_on_vendor_pd)
 	 * 1 - DRP    normal operator
 	 * 2 - Source
 	 */
-	if (IS_MASK_SET(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink))
+	if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
 	{
 		s->CSD_Mode= CSD_Mode_Sink;
 	}
@@ -3590,24 +3590,24 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
 			{
 				pPPM.u8finistate_step++;
 
-				if (IS_MASK_SET(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink))
+				if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_New_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
 				}
 				else
 				{
-					CLEAR_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_New_Sink);
+					CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
 				}
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
-				if (IS_MASK_SET(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink))
+				if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
 				{
-					CLEAR_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_New_Sink);
+					CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
 				}
 				else
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_New_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
 				}
 
 				return lpm_oem_func_fail;
@@ -4014,9 +4014,9 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 			if ((uBAT1_Status.bit.bat_in) && (!uBAT1_Status.bit.bat_destroy))
 #endif
 			{
-				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink))
+				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink);
 					SET_MASK(asPDDataS[portNum].FlowVar[0],rtSet_TPC_CSD_OpMode);
 				}
 			}
@@ -4024,9 +4024,9 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink))
+		if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
 		{
-			CLEAR_MASK(u8RtkPD_Port_Cfg,F_Rtk_Set_Port_Sink);
+			CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink);
 			SET_MASK(asPDDataS[portNum].FlowVar[0],rtSet_TPC_CSD_OpMode);
 		}
 	}
@@ -4360,7 +4360,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat,PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-		SET_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+		SET_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 
 		/*
 		 * calculate PD1 adapter watt!!
@@ -4460,14 +4460,14 @@ static void Oem_Pd_CheckPortPwr(void)
 		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Enable)&&(u8_pd_port==PortNum))
 		{
 			RTKPD_RamDebug(0x09);
-			SET_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
+			SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerSource);
 		}
 		else
 		{
 			RTKPD_RamDebug(0x0A);
 			CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Enable);
-			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
-			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerSource);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable);
 		}
 	}
 
@@ -4495,7 +4495,7 @@ static void Oem_Pd_CheckPortPwr(void)
 	{
 		if (IS_MASK_SET(asPDDataS[u8_pd_port].PwrStat,PD_Ada))
 		{
-			if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource))
+			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource))
 			{
 				if (asPDDataS[0].ContractWatt>asPDDataS[1].ContractWatt)
 				{
@@ -4830,7 +4830,7 @@ UINT8 is_rt_pd_process(UINT8 portID)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
 		{
-			if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],F_PD_hpAlt_Enter))
+			if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],PD_hpAlt_Enter))
 			{
 				if (HP_ALT_PWRState[u8_pd_port]!=(u8System_Pwr_State+u8Host_CS_Flag))
 				{
@@ -4841,7 +4841,7 @@ UINT8 is_rt_pd_process(UINT8 portID)
 	}
 	else if (portID < PD_PortAll)
 	{
-		if (IS_MASK_SET(PD_User_AltMode_Info[portID],F_PD_hpAlt_Enter))
+		if (IS_MASK_SET(PD_User_AltMode_Info[portID],PD_hpAlt_Enter))
 		{
 			if (HP_ALT_PWRState[portID]!=(u8System_Pwr_State+u8Host_CS_Flag))
 			{

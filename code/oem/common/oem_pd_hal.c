@@ -500,10 +500,10 @@ void oem_pd_1Sec_B(void)
 			{
 				if (u8PD_DoProc == OEM_PD_EVENT_IDLE)
 				{
-					if (!uTypeC_Port_Enable.bit.F_AlreadyEnable)
+					if (IS_MASK_CLEAR(u8TypeC_Port_Enable,AlreadyEnable1))
 					{
 						u8PD_DoProc = OEM_Enable_PORTAll;
-						uTypeC_Port_Enable.bit.F_AlreadyEnable=1;
+						SET_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 					}
 				}
 			}

@@ -1217,7 +1217,7 @@ UINT8 S5_S0Variable(void)
 			u8PD_DoProc = OEM_Disable_PORT;    // (1) - Disable PD port firstly.
 			// u8PD_PortEnable_Count = 3;
 			u8PD_PortEnable_Count = 4;            // (2) - Wait 4 sec then enable PD port.
-			uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+			CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 		}
 	}
 #endif
@@ -1567,7 +1567,7 @@ UINT8 S0_S5Variable(void)
 		|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 	{
 		u8PD_DoProc = OEM_Disable_PORT;
-		uTypeC_Port_Enable.bit.F_AlreadyEnable=0;
+		CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 	}
 
 #endif

@@ -47,12 +47,12 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_Enter))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_Enter))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -61,7 +61,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -70,7 +70,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_SendSetPBtn))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn))
 	{
 		PD_HPAlt_SetPwrBtnEnable(port);
 	}
@@ -91,13 +91,13 @@ void RtkPDHPAltModeHandler(UINT8 port)
  */
 void UsbcHpAltSetModeEnter(UINT8 port)
 {
-	if (IS_MASK_SET(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode))
+	if (IS_MASK_SET(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
 	HpAltHandleModeEntry(port);
-	SET_MASK(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode);
+	SET_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode);
 }
 
 
@@ -111,12 +111,12 @@ void UsbcHpAltSetModeEnter(UINT8 port)
  */
 void UsbcHpAltSetModeExit(UINT8 port)
 {
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
-	CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode+F_PD_hpAlt_Enter);
+	CLEAR_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode+PD_hpAlt_Enter);
 	HpAltHandleModeExit(port);
 }
 
@@ -135,7 +135,7 @@ void HpAltHandleModeEntry(UINT8 port)
 	PD_User_AltMode_Info[port] = 0;
 	PD_ALTCmdDelay[port] = 150;
 	HP_ALT_PWRState[port] = 0;
-	SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_Enter);
+	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_Enter);
 }
 
 /*
@@ -172,7 +172,7 @@ static void HpAltSendDiscoverModeVdm(UINT8 port)
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (UINT8)HP_SVID;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (UINT8)(HP_SVID>>8);
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 4;
-	CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk);
+	CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
 	PD_ALTCmdDelay[port] = 10;
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_discover_mode;
 	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
@@ -211,7 +211,7 @@ void HPAltSetConfig(UINT8 port)
 
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 8;
-	CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk);
+	CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_config;
 	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
 	PD_ALTCmdDelay[port] = 10;	// 100ms
@@ -304,7 +304,7 @@ void PD_HPAlt_SetPwrBtnEnable(UINT8 port)
 
 	PD_HPAlt_SetVWire(port , HP_ALT_VW_OP_ONESHOT ,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_pwrbtn;
-	SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SendSetPBtn);
+	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn);
 }
 
 /*
@@ -314,11 +314,11 @@ void rt_pd_send_vdm_cmd_success(UINT8 port)
 {
 	if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_discover_mode)
 	{
-		SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk);
+		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_config)
 	{
-		SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk);
+		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_pwrbtn)
 	{
@@ -367,7 +367,7 @@ UINT8 RtkPDGetPowerButtonPressed(void)
 
 	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
 	{
-		if(IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],F_PD_hpAlt_PBtnTrig))
+		if(IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],PD_hpAlt_PBtnTrig))
 		{
 			power_button_pressed=TRUE;
 		}
@@ -628,14 +628,14 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len ,UINT8 *vdm_msg)
 					*/
 					// UsbcHpAltSetModeEnter(port);
 					// [END]
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
 				}
 			}
 			else if (VDMCmd == pd_vdm_cmd_set_config)
 			{
 				if ((VDMCmdType==pd_vdm_cmd_type_ack))
 				{
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 				}
 			}
 		}
@@ -669,11 +669,11 @@ void PD_HPAlt_ChkVWMsg(UINT8 port,UINT8 *vw_msg)
 		switch (vw_msg[4])
 		{
 		case 0x01: //Power button is released
-			CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_PBtnTrig);
+			CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
 			break;
 
 		case 0x02: // Power button pressed
-			SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_PBtnTrig);
+			SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
 			break;
 		}
 	}

@@ -219,7 +219,7 @@ void Hook_ChgCurrent(void)
 	else
 	{
 		ada = 0;
-		if ((IS_MASK_SET(u8Barrel_Status3, F_PD_PowerSource) && (u8Adapter_Id <= ADP_BARL_90W)))
+		if ((IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) && (u8Adapter_Id <= ADP_BARL_90W)))
 		{
 			ada = 1;
 		}
@@ -227,7 +227,7 @@ void Hook_ChgCurrent(void)
 		{
 			for (i = 0 ; i < PD_PortAll ; i++)
 			{
-				if (IS_MASK_SET(asPDDataS[i].Status3,F_PD_PowerSource))
+				if (IS_MASK_SET(asPDDataS[i].Status3,Pd_PowerSource))
 				{
 					ada = 1;
 				}

@@ -3132,9 +3132,9 @@ typedef struct _PD_Version
 
 #define u8PD_Chip_Version		ECMEM_U8(OEMRAMC+0x50)
 #define u8Barrel_Status3		ECMEM_U8(OEMRAMC+0x51)
-#define F_PD_PowerSource		BIT0	/*	1 : Power From this Port */
-#define F_PD_PowerEnable		BIT1	/*	1 : Power From this Port */
-#define F_PD_PortEnable			BIT5	/*	1 : Enable Port */
+#define Adp_PowerSource		    BIT0	/*	1 : Power From this Port */
+#define Adp_PowerEnable		    BIT1	/*	1 : Power From this Port */
+#define Adp_PortEnable			BIT5	/*	1 : Enable Port */
 //#define u16Barrel_Volt			ECMEM_U16(OEMRAMC+0x5C)
 //#define u16Barrel_Curr			ECMEM_U16(OEMRAMC+0x5E)
 //#define u16Barrel_Watt			ECMEM_U16(OEMRAMC+0x60)
@@ -3147,8 +3147,8 @@ typedef struct _PD_Version
 #define u8RtkPD_FW_SubVersion1	ECMEM_U8(OEMRAMC+0x02)
 #define u8RtkPD_FW_Ready		ECMEM_U8(OEMRAMC+0x03)
 #define u8RtkPD_Port_Cfg		ECMEM_U8(OEMRAMC+0x04)
-#define F_Rtk_Set_Port_Sink		BIT0
-#define F_Rtk_Set_Port_New_Sink	BIT4
+#define Rtk_Set_Port_Sink		BIT0
+#define Rtk_Set_Port_New_Sink	BIT4
 
 #define u8RtkPD_Port_cfg_Dbg_USB_Mode    ECMEM_U8(OEMRAMC+0x05)
 
@@ -3176,14 +3176,14 @@ typedef struct _PD_INT_STS
 #if (HP_ALT_MODE_SUPPORT)
 #if (TYPEC_PD_TYPE & (RTK_PD | IFX_PD))
 #define PD_User_AltMode_Info	ECMEM_PU8(OEMRAMC+0x20)	/* PD_User_AltMode_Info[2]*/
-#define F_PD_Type_Of_AltMode	BIT0
-#define F_PD_hpAlt_Enter	    BIT1
-#define F_PD_hpAlt_DiscoverOk	BIT2
-#define F_PD_hpAlt_SetConfigOk	BIT3
-#define F_PD_hpAlt_SendSetPBtn	BIT4
-#define F_PD_hpAlt_GetVW		BIT5
-#define F_PD_hpAlt_GetVWWaitOK	BIT6
-#define F_PD_hpAlt_PBtnTrig		BIT7
+#define PD_Type_Of_AltMode	    BIT0
+#define PD_hpAlt_Enter	        BIT1
+#define PD_hpAlt_DiscoverOk	    BIT2
+#define PD_hpAlt_SetConfigOk	BIT3
+#define PD_hpAlt_SendSetPBtn	BIT4
+#define PD_hpAlt_GetVW		    BIT5
+#define PD_hpAlt_GetVWWaitOK	BIT6
+#define PD_hpAlt_PBtnTrig		BIT7
 
 #define PD_ALTCmdDelay			ECMEM_PU8(OEMRAMC+0x22)	/*PD_ALTCmdDelay[2]*/
 #define HP_ALT_PWRState			ECMEM_PU8(OEMRAMC+0x24) /*HP_ALT_PWRState[2]*/
@@ -3205,6 +3205,10 @@ typedef struct _PD_INT_STS
 #endif
 
 #define u8Barrel_Status3		ECMEM_U8(OEMRAMC+0x40)
+#define Adp_PowerSource		    BIT0	/*	1 : Power From this Port */
+#define Adp_PowerEnable		    BIT1	/*	1 : Power From this Port */
+#define Adp_PortEnable			BIT5	/*	1 : Enable Port */
+
 #define u8AdpSource_Status		ECMEM_U8(OEMRAMC+0x41)
 #define u16PDAdp_SysVolt		ECMEM_U16(OEMRAMC+0x42) /* unit is 50mV. */
 #define u16PDAdp_SysCurr		ECMEM_U16(OEMRAMC+0x44) /* unit is 10mA. */
@@ -3272,19 +3276,11 @@ typedef struct _PD_INT_STS
 
 #if (TYPEC_PD_TYPE & IFX_PD)
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _PD_Intr_Reg
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_DEV_INTR:       1;	/* bit0 */
-        FIELD F_PORT0_INTR: 	1;	/* bit1 */
-        FIELD F_PORT1_INTR: 	1;	/* bit2 */
-        FIELD reserved:         4;	/* bit[6:3] */
-        FIELD F_UCSI_INTR:      1;	/* bit7 */
-    } bit;
-}U_PD_Intr_Reg;
-#define PD_Intr_Reg            (*((U_PD_Intr_Reg *)(OEMRAMC+0xD0)))
+#define u8PD_Intr_Reg		    ECMEM_U8(OEMRAMC+0xD0)
+#define DEV_INTR                BIT0
+#define PORT0_INTR              BIT1
+#define PORT1_INTR              BIT2
+#define UCSI_INTR               BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u8PD_Int_Process		ECMEM_U8(OEMRAMC+0xD1)
@@ -3320,18 +3316,10 @@ typedef struct _PD_RspCode_Data
 #define u8PD_FwVersion1			ECMEM_U8(OEMRAMC+0xE3)	// Fw Version		: reg 0x0020  BYTE 7
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _PD_SEL_FLAG1
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD reserved:         5;	/* bit[4:0] */
-        FIELD F_PD_UCSI_handle: 1;	/* bit5 For PD USCI flowchart */
-        FIELD F_PD_Flash_done: 	1;	/* bit6 For PD FW upgrader */
-        FIELD F_PD_Flash:       1;	/* bit7 For PD FW upgrader */
-    } bit;
-}U_PD_SEL_FLAG1;
-#define uPD_Select_Flag1        (*((U_PD_SEL_FLAG1 *)(OEMRAMC+0xE4)))
+#define u8PD_Select_Flag1       ECMEM_U8(OEMRAMC+0xE4)
+#define PD_UCSI_handle          BIT5    /* bit5 For PD USCI flowchart */
+#define PD_Flash_done           BIT6    /* bit6 For PD FW upgrader */
+#define PD_Flash                BIT7    /* bit7 For PD FW upgrader */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //#define u8PD_SWRst_Count		ECMEM_U8(OEMRAMC+0xE5)
@@ -3339,54 +3327,31 @@ typedef volatile union _PD_SEL_FLAG1
 
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _IFX_PWR_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IFX_Is_S0_mode: 	    1;	/* bit0 */
-        FIELD F_IFX_Is_S3_mode:         1;	/* bit1 */
-        FIELD F_IFX_Is_S4_mode: 	    1;	/* bit2 */
-        FIELD F_IFX_Is_S5_mode:         1;	/* bit3 */
-        FIELD reserved:                 2;	/* bit[5:4] */
-        FIELD F_IFX_Is_OS_mode: 	    1;	/* bit6 */
-        FIELD F_IFX_Is_Unknow_mode:     1;	/* bit7 */
-    } bit;
-}U_IFX_PWR_STS;
-#define uIfx_Pwr_State          (*((U_IFX_PWR_STS *)(OEMRAMC+0xF0)))
+#define u8Ifx_Pwr_State         ECMEM_U8(OEMRAMC+0xF0)
+#define IFX_Is_S0_mode          BIT0
+#define IFX_Is_S3_mode          BIT1
+#define IFX_Is_S4_mode          BIT2
+#define IFX_Is_S5_mode          BIT3
+#define IFX_Is_OS_mode          BIT6
+#define IFX_Is_Unknow_mode      BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _IFX_PWR_REQ
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD reserved:             6;	/* bit[5:0] */
-        FIELD F_IFX_Is_OS_Req: 	1;	/* bit6 */
-        FIELD F_IFX_Is_OS_Req2:    1;	/* bit7 */
-    } bit;
-}U_IFX_PWR_REQ;
-#define uIFX_Pwr_Request       (*((U_IFX_PWR_REQ *)(OEMRAMC+0xF1)))
+#define u8IFX_Pwr_Request       ECMEM_U8(OEMRAMC+0xF1)
+#define IFX_Is_OS_Req1           BIT6
+#define IFX_Is_OS_Req2          BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _TYPEC_PORT_ENABLE
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_AlreadyEnable:          1;	/* bit0 */
-        FIELD F_AlreadyEnable2: 	    1;	/* bit1 */
-        FIELD F_AlreadyEnableReq:       1;	/* bit2 */
-        FIELD F_AlreadyDisableReq: 	    1;	/* bit3 */
-        FIELD F_AlreadyEnableReq2:      1;	/* bit4 */
-        FIELD F_AlreadyDisableReq2: 	1;	/* bit5 */
-        FIELD F_SyncAgain_flag:         1;	/* bit6 */
-        FIELD F_SyncAgain_flag2: 	    1;	/* bit7 */
-    } bit;
-}U_TYPEC_PORT_ENABLE;
-#define uTypeC_Port_Enable      (*((U_TYPEC_PORT_ENABLE *)(OEMRAMC+0xF2)))
+#define u8TypeC_Port_Enable     ECMEM_U8(OEMRAMC+0xF2)
+#define AlreadyEnable1          BIT0
+#define AlreadyEnable2          BIT1
+#define AlreadyEnableReq1       BIT2
+#define AlreadyDisableReq1      BIT3
+#define AlreadyEnableReq2       BIT4
+#define AlreadyDisableReq2      BIT5
+#define SyncAgain_flag1         BIT6
+#define SyncAgain_flag2         BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u8PD_PortEnable_Count	ECMEM_U8(OEMRAMC+0xF3)
@@ -3398,9 +3363,9 @@ typedef volatile union _TYPEC_PORT_ENABLE
 #endif
 #else
 #define u8Barrel_Status3		ECMEM_U8(OEMRAMC+0x51)
-#define F_PD_PowerSource		BIT0	/*	1 : Power From this Port */
-#define F_PD_PowerEnable		BIT1	/*	1 : Power From this Port */
-#define F_PD_PortEnable			BIT5	/*	1 : Enable Port */
+#define Adp_PowerSource		    BIT0	/*	1 : Power From this Port */
+#define Adp_PowerEnable		    BIT1	/*	1 : Power From this Port */
+#define Adp_PortEnable			BIT5	/*	1 : Enable Port */
 
 #define u8AdpSource_Status		ECMEM_U8(OEMRAMC+0x41)
 #define u16PDAdp_SysVolt		ECMEM_U16(OEMRAMC+0x42) /* unit is 50mV. */

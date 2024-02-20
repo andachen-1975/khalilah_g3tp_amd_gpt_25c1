@@ -239,7 +239,7 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 
 #if (TYPEC_PD_TYPE & IFX_PD)
 		case IFX_PD:
-			uPD_Select_Flag1.bit.F_PD_Flash=1;
+			SET_MASK(u8PD_Select_Flag1,PD_Flash);
 			break;
 #endif
 		}
@@ -279,8 +279,8 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 
 #if (TYPEC_PD_TYPE & IFX_PD)
 			case IFX_PD :
-				uPD_Select_Flag1.bit.F_PD_Flash=0;
-				uPD_Select_Flag1.bit.F_PD_Flash_done=1;
+				CLEAR_MASK(u8PD_Select_Flag1,PD_Flash);
+				SET_MASK(u8PD_Select_Flag1,PD_Flash_done);
 				break;
 #endif
 			}

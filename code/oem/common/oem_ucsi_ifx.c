@@ -127,7 +127,7 @@ BYTE IFX_Tunnel_Release_Interrupt(BYTE INTR)
 	if (I2CCompatibleWrite2Read(UCSI_PD_channel,CYPRESS_IFX_UCSI_ADDR,3,&PD_I2C_Write_Buffer,0,0))
 	{
 		CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
-		CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
+		CLEAR_MASK(u8PD_Intr_Reg,UCSI_INTR);
 		UCSI_TUNNEL_DEBUG(0xA2);
 		result = TRUE;
 	}

@@ -396,11 +396,11 @@ void PD_EnForceUFP_Px(BYTE PortN,BYTE enable)
 			PD_I2C_Write_Buffer[5] = 0x00; //Byte 3: Try.SRC / Try.SNK enable in case of Dual Role port (0 = DRP, 1 = Try.SRC DRP, 2 = Try.SNK DRP)
 			//if (PortN)
 			//{
-			//	CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq2);
+			//	CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq2);
 			//}
 			//else
 			//{
-			//	CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq);
+			//	CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq1);
 			//}
 		}
 		else
@@ -412,11 +412,11 @@ void PD_EnForceUFP_Px(BYTE PortN,BYTE enable)
 			PD_I2C_Write_Buffer[5] = 0x00; //Byte 3: Try.SRC / Try.SNK enable in case of Dual Role port (0 = DRP, 1 = Try.SRC DRP, 2 = Try.SNK DRP)
 			//if (PortN)
 			//{
-			//	CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq2);
+			//	CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq2);
 			//}
 			//else
 			//{
-			//	CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq);
+			//	CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq1);
 			//}
 		}
 
@@ -429,23 +429,23 @@ void PD_EnForceUFP_Px(BYTE PortN,BYTE enable)
 				if (PortN)
 				{
 					UsbcHpAltSetModeExit(1);
-					CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq2);
+					CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq2);
 				}
 				else
 				{
 					UsbcHpAltSetModeExit(0);
-					CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq);
+					CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq1);
 				}
 			}
 			else
 			{
 				if (PortN)
 				{
-					CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq2);
+					CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq2);
 				}
 				else
 				{
-					CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq);
+					CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq1);
 				}
 			}
 
@@ -824,16 +824,16 @@ static void PD_SetEvtMask(void)
 		{
 			PD_InfoPowerState_S5();
 			// Assume type-c port default enable.
-			//SET_MASK(TypeCPortEnable, AlreadyEnable);
+			//SET_MASK(u8TypeC_Port_Enable, AlreadyEnable);
 		}
 		else
 		{
 			PD_InfoPowerState_S0();
 			// Assume type-c port default disable.
-			//CLEAR_MASK(TypeCPortEnable, AlreadyEnable);
+			//CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnable);
 		}
 
-		SET_MASK(TypeCPortEnable,SyncAgain_flag+SyncAgain_flag2);
+		SET_MASK(u8TypeC_Port_Enable,SyncAgain_flag+SyncAgain_flag2);
 		break;
 
 	case 7:
@@ -1555,9 +1555,9 @@ static void PD_Proc_RspCode(BYTE Port_Num)
 	switch (*RspCode)
 	{
 	case CY_PD_RESP_SUCCESS:				// 0x02
-		//if(IS_MASK_SETS(PD_User_AltMode_Info[Port_Num],F_PD_hpAlt_GetVWWaitOK+F_PD_Type_Of_AltMode+F_PD_hpAlt_Enter))
+		//if(IS_MASK_SETS(PD_User_AltMode_Info[Port_Num],PD_hpAlt_GetVWWaitOK+PD_Type_Of_AltMode+PD_hpAlt_Enter))
 	{
-		CLEAR_MASK(PD_User_AltMode_Info[Port_Num],F_PD_hpAlt_GetVWWaitOK);
+		CLEAR_MASK(PD_User_AltMode_Info[Port_Num],PD_hpAlt_GetVWWaitOK);
 	}
 	break;
 
@@ -1587,10 +1587,10 @@ static void PD_Proc_RspCode(BYTE Port_Num)
 		break;
 
 	case CY_PD_RESP_Port_Busy:
-		if (IS_MASK_SETS(PD_User_AltMode_Info[Port_Num],F_PD_hpAlt_GetVWWaitOK+F_PD_Type_Of_AltMode+F_PD_hpAlt_Enter))
+		if (IS_MASK_SETS(PD_User_AltMode_Info[Port_Num],PD_hpAlt_GetVWWaitOK+PD_Type_Of_AltMode+PD_hpAlt_Enter))
 		{
-			SET_MASK(PD_User_AltMode_Info[Port_Num],F_PD_hpAlt_GetVW);
-			CLEAR_MASK(PD_User_AltMode_Info[Port_Num],F_PD_hpAlt_GetVWWaitOK);
+			SET_MASK(PD_User_AltMode_Info[Port_Num],PD_hpAlt_GetVW);
+			CLEAR_MASK(PD_User_AltMode_Info[Port_Num],PD_hpAlt_GetVWWaitOK);
 		}
 
 		break;
@@ -1820,10 +1820,10 @@ static void OemPd_Intertupt_handle(void)
 			PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_INTR_REG_ADDR);
 			PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_INTR_REG_ADDR);
 
-			if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,1,&Pd_IntrReg))
+			if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,1,&u8PD_Intr_Reg))
 			{
-				// To avoid Pd_IntrReg is zero.
-				if (Pd_IntrReg)
+				// To avoid u8PD_Intr_Reg is zero.
+				if (u8PD_Intr_Reg)
 				{
 					u8PD_Int_Process = F_PD_Int_GetResp;
 				}
@@ -1849,34 +1849,34 @@ static void OemPd_Intertupt_handle(void)
 			//CLEAR_MASK(u8UCSI_OPM_Read_Done,HPI_Need_CHK_UCSI);
 #endif
 
-			//if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
+			//if (IS_MASK_SET(u8PD_Intr_Reg,UCSI_INTR))
 			//{
 			//	ret = 1;
 			//	int_id = 0xFE;
 			//}
 			//else
-			if (IS_MASK_SET(Pd_IntrReg,PORT0_INTR))
+			if (IS_MASK_SET(u8PD_Intr_Reg,PORT0_INTR))
 			{
 				PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_RESPONSE_ADDR_P0);
 				PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_RESPONSE_ADDR_P0);
 				int_id = 0; // Port 0
 				ret = I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,4,PD_RspCode_P0);
 			}
-			else if (IS_MASK_SET(Pd_IntrReg,PORT1_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,PORT1_INTR))
 			{
 				PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_RESPONSE_ADDR_P1);
 				PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_RESPONSE_ADDR_P1);
 				int_id = 1; // Port 1
 				ret = I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,4,PD_RspCode_P1);
 			}
-			else if (IS_MASK_SET(Pd_IntrReg,DEV_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,DEV_INTR))
 			{
 				PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_RESPONSE_REGISTER);
 				PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_RESPONSE_REGISTER);
 				int_id = 0xff; // Dev
 				ret = I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,2,PD_RspCode_Dev);
 			}
-			else if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,UCSI_INTR))
 			{
 				ret = 1;
 				int_id = 0xFE;
@@ -1904,21 +1904,21 @@ static void OemPd_Intertupt_handle(void)
 			/* UCSI Interrupt  */
 #if (0) //  (UCSI_SUPPORT)
 
-			if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
+			if (IS_MASK_SET(u8PD_Intr_Reg,UCSI_INTR))
 			{
 				if (SystemIsS0)
 				{
 					SET_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					UCSI_TUNNEL_DEBUG(0xA1);
 
-					if (IS_MASK_CLEAR(Pd_IntrReg,PORT0_INTR+PORT1_INTR+DEV_INTR))
+					if (IS_MASK_CLEAR(u8PD_Intr_Reg,PORT0_INTR+PORT1_INTR+DEV_INTR))
 					{
 						ret = 1;
 					}//return;
 				}
 				else
 				{
-					CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
+					CLEAR_MASK(u8PD_Intr_Reg,UCSI_INTR);
 					CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_UCSI;
 				}
@@ -1934,7 +1934,7 @@ static void OemPd_Intertupt_handle(void)
 #endif
 #if (UCSI_SUPPORT)
 
-			if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
+			if (IS_MASK_SET(u8PD_Intr_Reg,UCSI_INTR))
 			{
 				if (SystemIsS0)
 				{
@@ -1950,27 +1950,27 @@ static void OemPd_Intertupt_handle(void)
 			//}
 			//else
 			/* PD_PORT0 */
-			if (IS_MASK_SET(Pd_IntrReg,PORT0_INTR))
+			if (IS_MASK_SET(u8PD_Intr_Reg,PORT0_INTR))
 			{
-				CLEAR_MASK(Pd_IntrReg,PORT0_INTR);
+				CLEAR_MASK(u8PD_Intr_Reg,PORT0_INTR);
 				PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_PORT0;
 				int_id = PORT0_INTR;	// Port 0
 			}
 			/* PD_PORT1 */
-			else if (IS_MASK_SET(Pd_IntrReg,PORT1_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,PORT1_INTR))
 			{
-				CLEAR_MASK(Pd_IntrReg,PORT1_INTR);
+				CLEAR_MASK(u8PD_Intr_Reg,PORT1_INTR);
 				PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_PORT1;
 				int_id = PORT1_INTR; // Port 1
 			}
 			/*  Device */
-			else if (IS_MASK_SET(Pd_IntrReg,DEV_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,DEV_INTR))
 			{
-				CLEAR_MASK(Pd_IntrReg,DEV_INTR);
+				CLEAR_MASK(u8PD_Intr_Reg,DEV_INTR);
 				PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_RQT;
 				int_id = DEV_INTR; // Dev
 			}
-			else if (IS_MASK_SET(Pd_IntrReg,UCSI_INTR))
+			else if (IS_MASK_SET(u8PD_Intr_Reg,UCSI_INTR))
 			{
 				if (SystemIsS0)
 				{
@@ -1979,7 +1979,7 @@ static void OemPd_Intertupt_handle(void)
 				}
 				else
 				{
-					CLEAR_MASK(Pd_IntrReg,UCSI_INTR);
+					CLEAR_MASK(u8PD_Intr_Reg,UCSI_INTR);
 					CLEAR_MASK(u8UCSI_Int_Status,UCSI_Read_Interrupt);
 					PD_I2C_Write_Buffer[2] = CY_PD_INTR_REG_CLEAR_UCSI;
 					int_id = UCSI_INTR;
@@ -1999,7 +1999,7 @@ static void OemPd_Intertupt_handle(void)
 			}
 			else
 			{
-				SET_MASK(Pd_IntrReg,int_id);
+				SET_MASK(u8PD_Intr_Reg,int_id);
 			}
 		}
 
@@ -2024,7 +2024,7 @@ static BYTE OemPd_ErrRecovry_PWRcheck(void)
 			|| wBatCell2V <= 3100
 			|| wBatCell3V <= 3100)  // 3cell Refer to NLH project to use cell voltage (project use 3 cells and 4 cells)
 			//|| (MBAT_RMCHi==0x00&&MBAT_RMCLo<20))    //avoid battery discharging to empty
-			&& IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+			&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
 		return 1;
 	}
@@ -2094,55 +2094,55 @@ static void OemPd_Main_Center(void)
 				|| u8System_Pwr_State == SYSTEM_S0_S5)
 		{
 			// Do nothing
-			// To avoid set up type-c port disable for AlreadyDisableReq, AlreadyDisableReq2, AlreadyEnableReq and AlreadyEnableReq2.
+			// To avoid set up type-c port disable for AlreadyDisableReq1, AlreadyDisableReq2, AlreadyEnableReq1 and AlreadyEnableReq2.
 			// It'll cause system power drop (type-c AC only)
 		}
-		else if (IS_MASK_SET(TypeCPortEnable, AlreadyDisableReq))
+		else if (IS_MASK_SET(u8TypeC_Port_Enable, AlreadyDisableReq1))
 		{
 			PD_SetProcEvent(OEM_Disable_PORT0,0);
 			//u8PD_DoProc = OEM_Disable_PORT0;
-			//CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq);
+			//CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq1);
 		}
-		else if (IS_MASK_SET(TypeCPortEnable, AlreadyEnableReq))
+		else if (IS_MASK_SET(u8TypeC_Port_Enable, AlreadyEnableReq1))
 		{
 			PD_SetProcEvent(OEM_Enable_PORT0,0);
 			//u8PD_DoProc = OEM_Enable_PORT0;
-			//CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq);
+			//CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq1);
 		}
-		else if (IS_MASK_SET(uIFX_Pwr_Request, IFX_Is_OS_Req))
+		else if (IS_MASK_SET(u8IFX_Pwr_Request, IFX_Is_OS_Req1))
 		{
-			CLEAR_MASK(uIFX_Pwr_Request, IFX_Is_OS_Req);
-			SET_MASK(uIfx_Pwr_State,IFX_Is_OS_mode);
+			CLEAR_MASK(u8IFX_Pwr_Request, IFX_Is_OS_Req1);
+			SET_MASK(u8Ifx_Pwr_State,IFX_Is_OS_mode);
 			PD_SetProcEvent(OEM_InfoPowerState_OS_PORT0,0);
 
 			if (!u8PD_StableCount
-					&& IS_MASK_SET(uIFX_Pwr_Request, IFX_Is_OS_Req2))
+					&& IS_MASK_SET(u8IFX_Pwr_Request, IFX_Is_OS_Req2))
 			{
 				u8PD_StableCount = 5;
 			}
 		}
 
 #if (PD_PortAll>1)
-		else if (IS_MASK_SET(uIFX_Pwr_Request, IFX_Is_OS_Req2))
+		else if (IS_MASK_SET(u8IFX_Pwr_Request, IFX_Is_OS_Req2))
 		{
-			CLEAR_MASK(uIFX_Pwr_Request, IFX_Is_OS_Req2);
-			SET_MASK(uIfx_Pwr_State,IFX_Is_OS_mode);
+			CLEAR_MASK(u8IFX_Pwr_Request, IFX_Is_OS_Req2);
+			SET_MASK(u8Ifx_Pwr_State,IFX_Is_OS_mode);
 			PD_SetProcEvent(OEM_InfoPowerState_OS_PORT1,0);
 		}
 
 #endif
 #if (PD_PortAll>1)
-		else if (IS_MASK_SET(TypeCPortEnable, AlreadyDisableReq2))
+		else if (IS_MASK_SET(u8TypeC_Port_Enable, AlreadyDisableReq2))
 		{
 			PD_SetProcEvent(OEM_Disable_PORT1,0);
 			//u8PD_DoProc = OEM_Disable_PORT1;
-			//CLEAR_MASK(TypeCPortEnable, AlreadyDisableReq);
+			//CLEAR_MASK(u8TypeC_Port_Enable, AlreadyDisableReq1);
 		}
-		else if (IS_MASK_SET(TypeCPortEnable, AlreadyEnableReq2))
+		else if (IS_MASK_SET(u8TypeC_Port_Enable, AlreadyEnableReq2))
 		{
 			PD_SetProcEvent(OEM_Enable_PORT1,0);
 			//u8PD_DoProc = OEM_Enable_PORT1;
-			//CLEAR_MASK(TypeCPortEnable, AlreadyEnableReq);
+			//CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnableReq1);
 		}
 
 #endif
@@ -2465,8 +2465,8 @@ static void PD_Proc_VDMMsgReceive(BYTE port,BYTE MsgLen)
 				{
 					// Send Get VWire
 					//PD_HPAlt_GetVWire(port);
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVW);
-					CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVWWaitOK);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVW);
+					CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVWWaitOK);
 				}
 			}
 			else if (VDMCmd == CY_PD_VDM_CMD_GETVWIRE)
@@ -2475,8 +2475,8 @@ static void PD_Proc_VDMMsgReceive(BYTE port,BYTE MsgLen)
 				{
 					// Send Get VWire
 					//PD_HPAlt_GetVWire(port);
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVW);
-					CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVWWaitOK);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVW);
+					CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVWWaitOK);
 				}
 				else if ((VDMCmdType==CY_PD_VDM_CMDTYPE_ACK))
 				{
@@ -2489,14 +2489,14 @@ static void PD_Proc_VDMMsgReceive(BYTE port,BYTE MsgLen)
 				if ((VDMCmdType==CY_PD_VDM_CMDTYPE_ACK))
 				{
 					UsbcHpAltSetModeEnter(port);
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
 				}
 			}
 			else if (VDMCmd == CY_PD_VDM_CMD_SETCONFIG)
 			{
 				if ((VDMCmdType==CY_PD_VDM_CMDTYPE_ACK))
 				{
-					SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk);
+					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 				}
 			}
 		}
@@ -2536,13 +2536,13 @@ static void PD_Proc_VDMMsgReceive(BYTE port,BYTE MsgLen)
 // *************************************************************************************************
 static void UsbcHpAltSetModeEnter(UINT8 port)
 {
-	if (IS_MASK_SET(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode))
+	if (IS_MASK_SET(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
 	HpAltHandleModeEntry(port);
-	SET_MASK(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode);
+	SET_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode);
 }
 
 
@@ -2556,12 +2556,12 @@ static void UsbcHpAltSetModeEnter(UINT8 port)
 // *************************************************************************************************
 static void UsbcHpAltSetModeExit(UINT8 port)
 {
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
-	CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_Type_Of_AltMode+F_PD_hpAlt_Enter);
+	CLEAR_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode+PD_hpAlt_Enter);
 	HpAltHandleModeExit(port);
 }
 
@@ -2579,7 +2579,7 @@ static void HpAltHandleModeEntry(UINT8 port)
 	PD_User_AltMode_Info[port] = 0;
 	PD_ALTCmdDelay[port] = 150;
 	HP_ALT_PWRState[port] = 0;
-	SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_Enter);
+	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_Enter);
 }
 
 // *************************************************************************************************
@@ -2626,7 +2626,7 @@ static void HpAltSendDiscoverModeVdm(UINT8 port)
 
 	if (ret)
 	{
-		CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk);
+		CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
 		PD_ALTCmdDelay[port] = 10;
 	}
 }
@@ -2668,7 +2668,7 @@ static void HPAltSetConfig(UINT8 port)
 
 	if (ret)
 	{
-		CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk);
+		CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 		PD_ALTCmdDelay[port] = 10;	// 100ms
 	}
 }
@@ -2865,7 +2865,7 @@ static void PD_HPAlt_SetPwrBtnEnable(UINT8 port)
 
 	if (ret)
 	{
-		SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_SendSetPBtn);
+		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn);
 	}
 }
 
@@ -2895,11 +2895,11 @@ static void PD_HPAlt_ChkVWMsg(BYTE port)
 		switch (PD_I2C_Read_Buffer[12])
 		{
 		case 0x01: //Power button is released
-			CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_PBtnTrig);
+			CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
 			break;
 
 		case 0x02: // Power button pressed
-			SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_PBtnTrig);
+			SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
 			break;
 		}
 	}
@@ -2925,12 +2925,12 @@ void IfxPDHPALTModeHandler(BYTE port)
 	}
 
 	// RESET SEND DISCOVER MODE
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_Enter))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_Enter))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_DiscoverOk))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -2940,7 +2940,7 @@ void IfxPDHPALTModeHandler(BYTE port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_SetConfigOk))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -2950,11 +2950,11 @@ void IfxPDHPALTModeHandler(BYTE port)
 		return;
 	}
 
-	if (IS_MASK_SET(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVW)&&(!IS_PD_I2C_INT_Active()))
+	if (IS_MASK_SET(PD_User_AltMode_Info[port],PD_hpAlt_GetVW)&&(!IS_PD_I2C_INT_Active()))
 	{
 		PD_HPAlt_GetVWire(port);
-		CLEAR_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVW);
-		SET_MASK(PD_User_AltMode_Info[port],F_PD_hpAlt_GetVWWaitOK);
+		CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVW);
+		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_GetVWWaitOK);
 		return;
 	}//@352775-6
 
@@ -2968,7 +2968,7 @@ void IfxPDHPALTModeHandler(BYTE port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],F_PD_hpAlt_SendSetPBtn))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn))
 	{
 		PD_HPAlt_SetPwrBtnEnable(port);
 	}
@@ -3113,15 +3113,15 @@ void PD_InfoPowerState_S0(void)
 
 	if (!I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
 	{
-		SET_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
 	}
 	else
 	{
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S5_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S3_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_OS_mode);
-		SET_MASK(uIfx_Pwr_State, IFX_Is_S0_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S5_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S3_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_OS_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_S0_mode);
 
 		// wait 003B stable
 		if (!u8PD_StableCount)  // equal to zero
@@ -3129,12 +3129,12 @@ void PD_InfoPowerState_S0(void)
 			u8PD_StableCount = 2;
 		}
 
-		if (IS_MASK_SET(PD_User_AltMode_Info[PD_Port1],F_PD_hpAlt_Enter))
+		if (IS_MASK_SET(PD_User_AltMode_Info[PD_Port1],PD_hpAlt_Enter))
 		{
 			PD_ALTCmdDelay[PD_Port1] = 200;
 		}
 
-		if (IS_MASK_SET(PD_User_AltMode_Info[PD_Port2],F_PD_hpAlt_Enter))
+		if (IS_MASK_SET(PD_User_AltMode_Info[PD_Port2],PD_hpAlt_Enter))
 		{
 			PD_ALTCmdDelay[PD_Port2] = 200;
 		}
@@ -3172,15 +3172,15 @@ void PD_InfoPowerState_S3(void)
 
 	if (!I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
 	{
-		SET_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
 	}
 	else
 	{
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S5_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S0_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_OS_mode);
-		SET_MASK(uIfx_Pwr_State, IFX_Is_S3_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S5_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S0_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_OS_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_S3_mode);
 
 		// wait 003B stable
 		if (!u8PD_StableCount)  // equal to zero
@@ -3220,15 +3220,15 @@ void PD_InfoPowerState_S5(void)
 
 	if (!I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
 	{
-		SET_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
 	}
 	else
 	{
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_Unknow_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S3_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_S0_mode);
-		CLEAR_MASK(uIfx_Pwr_State, IFX_Is_OS_mode);
-		SET_MASK(uIfx_Pwr_State, IFX_Is_S5_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_Unknow_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S3_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_S0_mode);
+		CLEAR_MASK(u8Ifx_Pwr_State, IFX_Is_OS_mode);
+		SET_MASK(u8Ifx_Pwr_State, IFX_Is_S5_mode);
 
 		// wait 003B stable
 		if (!u8PD_StableCount)  // equal to zero
@@ -3399,7 +3399,7 @@ BYTE IfxPDGetPowerPath(BYTE Port_Num)
 	//{
 	//	Temp_Status = 3;
 	//}
-	if (IS_MASK_SET(asPDDataS[Port_Num].Status3,F_PD_PowerEnable))
+	if (IS_MASK_SET(asPDDataS[Port_Num].Status3,Pd_PowerEnable))
 	{
 		Temp_Status = 3;
 	}
@@ -3473,7 +3473,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat,PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-		SET_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+		SET_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 
 		//-----------------------------
 		// calculate PD1 adapter watt!!
@@ -3543,7 +3543,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 					}
 
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 					SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
 				}
 
@@ -3579,7 +3579,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 					}
 
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 					SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
 				}
 
@@ -3603,7 +3603,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 			}
 			else
 			{
-				CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+				CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 				SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
 			}
@@ -3611,7 +3611,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 	}
 
 	//if (IS_MASK_SET(asPDDataS[0].PwrStat,PD_Ada) || IS_MASK_SET(asPDDataS[1].PwrStat,PD_Ada))
-	if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable)
+	if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable)
 			&& (IS_MASK_SET(asPDDataS[0].PwrStat,PD_Ada) || IS_MASK_SET(asPDDataS[1].PwrStat,PD_Ada)))
 	{
 		SET_MASK(u8Power_Flag1, PdAdp_plugin);
@@ -3650,47 +3650,47 @@ static void Check_PD_BC12(BYTE Port)
 		CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 	}
 
-	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,F_PD_PowerSource))&&(SystemNotS0))
+	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
 	{
 	}
-	else if (IS_MASK_SET(TypeCPortEnable,SyncAgain_flag)
+	else if (IS_MASK_SET(u8TypeC_Port_Enable,SyncAgain_flag)
 			 && ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurDataRole)    //UFP
 				  && IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdPortConnect))
 				 || IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdPortConnect)
 				)
 			)
 	{
-		CLEAR_MASK(TypeCPortEnable,SyncAgain_flag);
+		CLEAR_MASK(u8TypeC_Port_Enable,SyncAgain_flag);
 
 		if (SystemIsS5)
 		{
-			SET_MASK(TypeCPortEnable, AlreadyEnable);
+			SET_MASK(u8TypeC_Port_Enable, AlreadyEnable);
 		}
 		else
 		{
-			CLEAR_MASK(TypeCPortEnable, AlreadyEnable);
+			CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnable);
 		}
 	}
 
-	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,F_PD_PowerSource))&&(SystemNotS0))
+	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
 	{
 	}
-	else if (IS_MASK_SET(TypeCPortEnable,SyncAgain_flag2)
+	else if (IS_MASK_SET(u8TypeC_Port_Enable,SyncAgain_flag2)
 			 && ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurDataRole)    //UFP
 				  && IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdPortConnect))
 				 || IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdPortConnect)
 				)
 			)
 	{
-		CLEAR_MASK(TypeCPortEnable,SyncAgain_flag2);
+		CLEAR_MASK(u8TypeC_Port_Enable,SyncAgain_flag2);
 
 		if (SystemIsS5)
 		{
-			SET_MASK(TypeCPortEnable, AlreadyEnable2);
+			SET_MASK(u8TypeC_Port_Enable, AlreadyEnable2);
 		}
 		else
 		{
-			CLEAR_MASK(TypeCPortEnable, AlreadyEnable2);
+			CLEAR_MASK(u8TypeC_Port_Enable, AlreadyEnable2);
 		}
 	}
 }
@@ -3775,13 +3775,13 @@ static void Oem_Pd_CheckPortPwr(void)
 	{
 		if (IS_MASK_SETS(asPDDataS[i].PwrStat,PD_Enable)&&(i==PortNum))
 		{
-			SET_MASK(asPDDataS[i].Status3,F_PD_PowerSource);
+			SET_MASK(asPDDataS[i].Status3,Pd_PowerSource);
 		}
 		else
 		{
 			CLEAR_MASK(asPDDataS[i].PwrStat,PD_Enable);
-			CLEAR_MASK(asPDDataS[i].Status3,F_PD_PowerSource);
-			CLEAR_MASK(asPDDataS[i].Status3,F_PD_PowerEnable);
+			CLEAR_MASK(asPDDataS[i].Status3,Pd_PowerSource);
+			CLEAR_MASK(asPDDataS[i].Status3,Pd_PowerEnable);
 		}
 	}
 
@@ -3811,8 +3811,8 @@ static void Oem_Pd_CheckPortPwr(void)
 	{
 		if (IS_MASK_SET(asPDDataS[i].PwrStat,PD_Ada))
 		{
-			//if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource)&&IS_MASK_SET(asPDDataS[i].Status3,F_PD_PowerSource))
-			if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource))
+			//if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[i].Status3,Pd_PowerSource))
+			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource))
 			{
 				if (asPDDataS[0].ContractWatt>asPDDataS[1].ContractWatt)
 				{
@@ -3873,7 +3873,7 @@ static void Oem_Pd_CheckPortPwr(void)
 
 #endif
 
-			if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource)&&IS_MASK_SET(asPDDataS[i].Status3,F_PD_PowerSource))
+			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[i].Status3,Pd_PowerSource))
 			{
 				if (u8PD_Message_ID != (asPDDataS[i].SVIDMsgID)
 						&& u8PdAdp_MSGID_Time == 0)
@@ -3962,8 +3962,8 @@ void IfxT1000msTask(void)
 			{
 				if (IS_MASK_SET(asPDDataS[i].Status1,PdPortConnect))
 				{
-					SET_MASK(uIFX_Pwr_Request, (IFX_Is_OS_Req<<i));
-					//SET_MASK(uIFX_Pwr_Request, (IFX_Is_OS_Req2<<i));
+					SET_MASK(u8IFX_Pwr_Request, (IFX_Is_OS_Req1<<i));
+					//SET_MASK(u8IFX_Pwr_Request, (IFX_Is_OS_Req2<<i));
 				}
 			}
 		}

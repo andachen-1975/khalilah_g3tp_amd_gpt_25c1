@@ -295,8 +295,8 @@ void KeyboardEnable(void)
 
 /*
  * Get AC Adapter Status
- * - Barrel Power Adapter - u8Barrel_Status3.F_PD_PowerSource = 1
- * - PD Power Adapter - PDData.Status3.F_PD_PowerSource = 1
+ * - Barrel Power Adapter - Adp_PowerSource@u8Barrel_Status3 = 1
+ * - PD Power Adapter - PDData.Status3.Pd_PowerSource = 1
  */
 UINT8 GetAC_Status(void)
 {
@@ -310,16 +310,16 @@ UINT8 GetAC_Status(void)
 #endif
 #if (TYPEC_PD_CHARGER)
 	new_state = 0;
-	new_state |= (IS_MASK_SET(u8Barrel_Status3,F_PD_PowerSource));
+	new_state |= (IS_MASK_SET(u8Barrel_Status3,Adp_PowerSource));
 #if (PD_MULTI_PORT_SUPPORT)
 	new_state |= PD_get_PowerSource(FALSE,FALSE);
 #else
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
 		/*
-		 * Status3.F_PD_PowerSource = 1, when detection the PD power adapter
+		 * Status3.Pd_PowerSource = 1, when detection the PD power adapter
 		 */
-		new_state |=(IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource));
+		new_state |=(IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource));
 	}
 #endif
 #else /* (TYPEC_PD_CHARGER) */
@@ -418,10 +418,10 @@ void AdpSourceCheck(void)
 	 * b[1] : PD.PORT1
 	 * b[2] : Barrel AC Adapter
 	 */
-	ECWTemp1 |= (IS_MASK_SET(u8Barrel_Status3,F_PD_PowerSource) <<2);
+	ECWTemp1 |= (IS_MASK_SET(u8Barrel_Status3,Adp_PowerSource) <<2);
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
-		ECWTemp1 |= (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource) << u8_pd_port);
+		ECWTemp1 |= (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource) << u8_pd_port);
 	}
 
 	u8AdpSource_Status_Last = ECWTemp1;
@@ -438,7 +438,7 @@ void AdpSourceCheck(void)
 #if (TYPEC_PD_TYPE & RTK_PD)
 			if (System_Pd_type==RTK_PD)
 			{
-				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable)
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable)
 					||(IS_MASK_CLEAR(asPDDataS[u8_pd_port].PwrSwitch,PD_PwrConfirm)))
 				{
 					trig = 1;
@@ -447,7 +447,7 @@ void AdpSourceCheck(void)
 			else
 #endif
 			{
-				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable))
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable))
 				{
 					trig = 1;
 				}
@@ -457,7 +457,7 @@ void AdpSourceCheck(void)
 			{
 				if (PD_SetPowerDisable(u8_pd_port))
 				{
-					CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable);
+					CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
 					uPower_Flag2.bit.F_SmartAdpErr=1;
 				}
 				else
@@ -471,12 +471,12 @@ void AdpSourceCheck(void)
 			}
 		}
 
-		if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+		if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 		{
 			uPower_Flag2.bit.F_SmartAdpErr=1;
 		}
 
-		SET_MASK(u8Barrel_Status3,F_PD_PortEnable);
+		SET_MASK(u8Barrel_Status3,Adp_PortEnable);
 
 		if (!uBAT1_Misc.bit.F_force_discA)
 		{
@@ -508,8 +508,8 @@ void AdpSourceCheck(void)
 #if (TYPEC_PD_TYPE & IFX_PD)
 			if (System_Pd_type == IFX_PD)
 			{
-				if (uPD_Select_Flag1.bit.F_PD_Flash
-					|| uPD_Select_Flag1.bit.F_PD_Flash_done
+				if (IS_MASK_SET(u8PD_Select_Flag1,PD_Flash)
+					|| IS_MASK_SET(u8PD_Select_Flag1,PD_Flash_done)
 					|| u8PD_Init_Timer)
 				{
 					break;
@@ -525,7 +525,7 @@ void AdpSourceCheck(void)
 				 */
 				if (uBAT1_Misc.bit.F_force_discA)
 				{
-					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable)
+					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)
 						&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,PdPortLearn))
 					{
 						PD_SetPowerDisable(u8_pd_port);
@@ -534,7 +534,7 @@ void AdpSourceCheck(void)
 
 					return;
 				}
-				else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable)
+				else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)
 					&& IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortLearn))
 				{
 					PD_SetPowerEnable(u8_pd_port);
@@ -545,13 +545,13 @@ void AdpSourceCheck(void)
 #endif
 
 			/* PD adapter is power source!! */
-			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable)
-				!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable)
+				!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 			{
 				/*
 				 * Setup PD to power source
 				 */
-				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 				{
 					ret = PD_SetPowerEnable(u8_pd_port);
 #ifdef UART_DEBUG
@@ -572,18 +572,18 @@ void AdpSourceCheck(void)
 				{
 					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,PdPortEnableDone))
 					{
-						if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
+						if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 						{
-							SET_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable);
+							SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
 							uPower_Flag2.bit.F_SmartAdpErr=1;
 							Barrel_disable();
 						}
 					}
 					else
 					{
-						if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable))
+						if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 						{
-							CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PortEnable);
+							CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
 							uPower_Flag2.bit.F_SmartAdpErr=1;
 						}
 					}
@@ -1398,8 +1398,9 @@ void BarrelACIn(void)
  *  - Barrel Adapter Current unit is 10mA (W*1000 /19.0(V) /10)
  *
  * Barrel Adapter Control Flow
- *  - (u8Barrel_Status3.F_PD_PowerSource = 1) => (u8Barrel_Status3.F_PD_PowerEnable = 1)
- *    => (u8Barrel_Status3.F_PD_PortEnable = 1)
+ *  - (AdP_PowerSource@u8Barrel_Status3 = 1)
+ * 		=> (Adp_PowerEnable@u8Barrel_Status3 = 1)
+ *    	=> (Adp_PortEnable@u8Barrel_Status3 = 1)
  */
 void Barrel_ID_Check(void)
 {
@@ -1426,8 +1427,8 @@ void Barrel_ID_Check(void)
 				{
 					u8Redetect_Adp_Id = 0;
 #if (TYPEC_PD_CHARGER)
-					SET_MASK(u8Barrel_Status3,F_PD_PowerSource);
-					SET_MASK(u8Barrel_Status3,F_PD_PowerEnable);
+					SET_MASK(u8Barrel_Status3,Adp_PowerSource);
+					SET_MASK(u8Barrel_Status3,Adp_PowerEnable);
 #else
 					uEvtMgr_Status1.bit.F_GetBarrel_ID=1;
 #endif
@@ -1453,7 +1454,7 @@ void Barrel_ID_Check(void)
 void BarrelACOut(void)
 {
 	SetBarrelAdapterType(0,0,0);
-	CLEAR_MASK(u8Barrel_Status3,F_PD_PowerSource+F_PD_PowerEnable+F_PD_PortEnable);
+	CLEAR_MASK(u8Barrel_Status3,Adp_PowerSource+Adp_PowerEnable+Adp_PortEnable);
 	u16Barrel_Watt = 0;
 	u16Barrel_Volt = 0;
 	u16Barrel_Curr = 0;
@@ -1491,8 +1492,8 @@ void BarrelACIn(void)
 	}
 	else
 	{
-		SET_MASK(u8Barrel_Status3,F_PD_PowerSource);
-		SET_MASK(u8Barrel_Status3,F_PD_PowerEnable);
+		SET_MASK(u8Barrel_Status3,Adp_PowerSource);
+		SET_MASK(u8Barrel_Status3,Adp_PowerEnable);
 		if ((u16Barrel_Watt/2)>=130)
 		{
 			Adp150_IN();
@@ -1512,7 +1513,7 @@ void BarrelACIn(void)
 void BarrelACOut(void)
 {
 	SetBarrelAdapterType(0,0,0);
-	CLEAR_MASK(u8Barrel_Status3,F_PD_PowerSource+F_PD_PowerEnable+F_PD_PortEnable);
+	CLEAR_MASK(u8Barrel_Status3,Adp_PowerSource+Pd_PowerEnable+Pd_PortEnable);
 	u16Barrel_Watt = 0;
 	u16Barrel_Volt = 0;
 	u16Barrel_Curr = 0;

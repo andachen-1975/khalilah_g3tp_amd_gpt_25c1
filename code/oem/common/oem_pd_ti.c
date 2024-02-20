@@ -1814,7 +1814,7 @@ void Oem_Pd_WdtMonitor(void)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
 		{
-			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource))	// Power source from PD, but no AC in.
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource))	// Power source from PD, but no AC in.
 			{
 				reinit = 1;
 			}
@@ -1977,7 +1977,7 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 	if (((!uBAT1_Status.bit.F_bat_in) || (uBAT1_Status.bit.F_bat_destroy)
 		|| (!uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
 		|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
-		&& IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PortEnable))
+		&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
 		return;
 	}
@@ -2065,7 +2065,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat,PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-		SET_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+		SET_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 
 		//-----------------------------
 		// calculate PD1 adapter watt!!
@@ -2146,7 +2146,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 					}
 
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				}
 				break;
 
@@ -2173,7 +2173,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 					}
 
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
-					CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				}
 				break;
 
@@ -2188,7 +2188,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 			}
 			else
 			{
-				CLEAR_MASK(asPDDataS[Port].Status3,F_PD_PowerEnable);
+				CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 			}
 		}
@@ -2304,13 +2304,13 @@ static void Oem_Pd_CheckPortPwr(void)
 	{
 		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Enable)&&(u8_pd_port==PortNum))
 		{
-			SET_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
+			SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerSource);
 		}
 		else
 		{
 			CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Enable);
-			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource);
-			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,F_PD_PowerEnable);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerSource);
+			CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable);
 		}
 	}
 
@@ -2349,7 +2349,7 @@ static void Oem_Pd_CheckPortPwr(void)
 				asPDCntS[u8_pd_port].SvidRetry = 0;
 			}
 
-			if (IS_MASK_CLEAR(u8Barrel_Status3,F_PD_PowerSource)&&IS_MASK_SET(asPDDataS[u8_pd_port].Status3,F_PD_PowerSource))
+			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource))
 			{
 				if (u8PD_Message_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
 				{

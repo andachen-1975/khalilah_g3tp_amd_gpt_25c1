@@ -44,12 +44,12 @@ typedef struct _T_PD_DATA_
 #define PDCurPowrRole			BIT1 		// real BIT8 ; 0: Sink 1: Source
 #define PDCurDataRole			BIT2 		// real BIT6 ; 0: UFP	1: DFP
 //Status3
-#define F_PD_PowerSource			BIT0		//	1 : Power From this Port
-#define F_PD_PowerEnable			BIT1		//	1 : Power From this Port
+#define Pd_PowerSource			BIT0		//	1 : Power From this Port
+#define Pd_PowerEnable			BIT1		//	1 : Power From this Port
 #define PdPortEnableDone		BIT2		//	1 : Power From this Port done
 #define PdPortFisrt 			BIT3		//	1 : Limit Port Power
 #define PdPortPwrLimit			BIT4		//	1 : Limit Port Power
-#define F_PD_PortEnable			BIT5		//	1 : Enable Port
+#define Pd_PortEnable			BIT5		//	1 : Enable Port
 #define PdPortLearn				BIT6		//	1 : Learning mode
 #define PdPortSetDisable		BIT7
 

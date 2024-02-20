@@ -291,7 +291,7 @@ void ChargerMethod(void)
 			 * Setting smart charger AC Limit 2
 			*/
 #if (TYPEC_PD_CHARGER)
-			if (IS_MASK_SET(u8Barrel_Status3,F_PD_PortEnable))
+			if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
 			{
 				/* AC limit2 is AClimit x 1.3 */
 				u16SBC_AC_Limit2 = (UINT16)((u16SBC_InCurr *13) / 10);
