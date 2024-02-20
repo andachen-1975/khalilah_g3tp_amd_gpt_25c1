@@ -1182,7 +1182,7 @@ void Hook_Acpi_Cmd95_Apu_Init(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x95);
-	uBIOS_Dbg_Flag.bit.F_BIOS_APU_INIT_Done = 1;
+	SET_MASK(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done);
 }
 
 /*

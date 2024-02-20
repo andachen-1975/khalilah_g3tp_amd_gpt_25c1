@@ -128,7 +128,7 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
     }
 
 	if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done)
-		||(!uBIOS_Dbg_Flag.bit.BIOS_APU_INIT_Done))
+		||(IS_MASK_CLEAR(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done)))
 	{
 		return FALSE;
 	}

@@ -3859,17 +3859,8 @@ typedef struct _PD_Cmd_Data
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _BIOS_DBG_FLAG
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD reserved: 	            4;	/* bit[3:0] */
-        FIELD F_BIOS_APU_INIT_Done:     1;	/* bit4 */
-        FIELD reserved5: 	            3;	/* bit[7:5] */
-    } bit;
-}U_BIOS_DBG_FLAG;
-#define uBIOS_Dbg_Flag          (*((U_BIOS_DBG_FLAG *)(OEMRAM10+0xC0)))
+#define u8BIOS_Dbg_Flag			ECMEM_U8(OEMRAM10+0xC0)
+#define BIOS_APU_INIT_Done      BIT4
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8ESCD_Timer			ECMEM_U8(OEMRAM10+0xC1)

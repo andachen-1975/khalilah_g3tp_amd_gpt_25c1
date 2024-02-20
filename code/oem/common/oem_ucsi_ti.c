@@ -2308,7 +2308,7 @@ void Reset_AMD_Error_Handle_Flags()
 	}
 
 	MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
-	uBIOS_Dbg_Flag.bit.BIOS_APU_INIT_Done=0;
+	CLEAR_MASK(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done);
 }
 
 
@@ -2323,7 +2323,7 @@ void CHK_MUX_Reset()
 		{
 			MUX_Reset_Deffered_Timer--;
 
-			if ((uBIOS_Dbg_Flag.bit.BIOS_APU_INIT_Done)
+			if ((IS_MASK_SET(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done))
 				&& IS_MASK_CLEAR(asPDDataS[i].FAStat,(AMD_Err_Handle_MuxR+AMD_Err_Handle_AlExit+AMD_Err_Handle_ReEntry))
 			   )
 			{
