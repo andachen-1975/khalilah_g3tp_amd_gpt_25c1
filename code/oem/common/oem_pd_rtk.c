@@ -4690,12 +4690,12 @@ void Test_host_Pd_tunnel(void)
 		PFT_I2C_DATA[0] = 0 ;			/* offset */
 		PFT_I2C_DATA[1] = 0 ;			/* reserved */
 		PFT_I2C_DATA[2] = 0x1f ;		/* datalen */
-		uPFT_I2C_Addr.byte = 0xCC ;
+		u8PFT_I2C_Addr = 0xCC ;
 		u8Host_PD_Ctrl_Debug++;
 		break;
 
-	case 3:		/* 3. wait uPFT_I2C_Addr.byte = 0 */
-		if (uPFT_I2C_Addr.byte == 0)
+	case 3:		/* 3. wait u8PFT_I2C_Addr.byte = 0 */
+		if (u8PFT_I2C_Addr == 0)
 		{
 			u8Host_PD_Ctrl_Debug++;
 		}
@@ -4705,12 +4705,12 @@ void Test_host_Pd_tunnel(void)
 	case 4:		/* 4. get stauts */
 		bPFT_I2C_Byte_Count  = 0x00;
 		PFT_I2C_DATA[0] = 0 ;			/* clear buffer */
-		uPFT_I2C_Addr.byte = 0xCD ;
+		u8PFT_I2C_Addr = 0xCD ;
 		u8Host_PD_Ctrl_Debug++;
 		break;
 
 	case 5:		/* 5. wait */
-		if (uPFT_I2C_Addr.byte == 0)
+		if (u8PFT_I2C_Addr == 0)
 		{
 			if (PFT_I2C_DATA[0] == rt_i2c_command_finish_success)		//0x01
 			{
@@ -4732,12 +4732,12 @@ void Test_host_Pd_tunnel(void)
 		PFT_I2C_CMD[0] = 0x80 ;
 		bPFT_I2C_Byte_Count = 0x1f;		/* (What size you want) = 0x20  (byte cnt + max read byte 32) */
 		memset(&PFT_I2C_DATA[0],0,130);
-		uPFT_I2C_Addr.byte = 0xCD ;
+		u8PFT_I2C_Addr = 0xCD ;
 		u8Host_PD_Ctrl_Debug ++;
 		break;
 
 	case 7:		/* 7. wait */
-		if (uPFT_I2C_Addr.byte == 0)
+		if (u8PFT_I2C_Addr == 0)
 		{
 			u8Host_PD_Ctrl_Debug++;
 			/*	PFT_I2C_DATA[0] = byte cnt; 	*/
@@ -4756,7 +4756,7 @@ void Test_host_Pd_tunnel(void)
 
 void RtkT1msTask(void)
 {
-	if (uPD_FW_Tunnel_Misc.bit.PFT_WIP == FALSE)
+	if (IS_MASK_CLEAR(u8PD_FW_Tunnel_Misc,PFT_WIP))
 	{
 		RtkUcsiRun();
 	}

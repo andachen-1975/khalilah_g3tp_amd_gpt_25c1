@@ -82,25 +82,25 @@ void handle_i2c_tunnel(void)
 	{
 		if ((u8I2C_Channel_Use_Status != I2C_Channel_Use_STATUS_NAP))
 		{
-			if ((uPFT_I2C_Addr.byte > 0) && uPD_FW_Tunnel_Misc.bit.PFT_WIP)
+			if ((u8PFT_I2C_Addr > 0) && IS_MASK_SET(u8PD_FW_Tunnel_Misc,PFT_WIP))
 			{
-				uPD_FW_Tunnel_Status.bit.PFT_BUSY = 1;
-				uPD_FW_Tunnel_Status.bit.PFT_ERROR = 0;
+				SET_MASK(u8PD_FW_Tunnel_Status,PFT_BUSY);
+				CLEAR_MASK(u8PD_FW_Tunnel_Status,PFT_ERROR);
 				wPFT_I2C_BYTE_COUNT = (UINT16)bPFT_I2C_Byte_Count;
 				wPFT_I2C_BYTE_COUNT = (wPFT_I2C_BYTE_COUNT > 128) ? 128 : wPFT_I2C_BYTE_COUNT;
 
-				if (uPFT_I2C_Addr.bit.PFT_I2C_Is_Read)
+				if (IS_MASK_SET(u8PFT_I2C_Addr,PFT_I2C_Is_Read))
 				{
 					if (System_Pd_type == RTK_PD)
 					{
 						wWrLengthCNT = (bPFT_I2C_Byte_Count == 0) ? 0 : 1;
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (uPFT_I2C_Addr.byte & 0xFE),
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
 													  wWrLengthCNT, &PFT_I2C_CMD[0],
 													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
 					}
 					else
 					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (uPFT_I2C_Addr.byte & 0xFE),
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
 													  1, &PFT_I2C_CMD[0],
 													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
 					}
@@ -108,7 +108,7 @@ void handle_i2c_tunnel(void)
 					if (!ret)
 					{
 						/* Exception Handler for I2C read protocol */
-						uPD_FW_Tunnel_Status.bit.PFT_ERROR = 1;
+						SET_MASK(u8PD_FW_Tunnel_Status,PFT_ERROR);
 					}
 					else
 					{
@@ -153,13 +153,13 @@ void handle_i2c_tunnel(void)
 #if (!I2C_RAM_DEBUG)
 					if (System_Pd_type == TI_PD)
 					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (uPFT_I2C_Addr.byte & 0xFE),
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
 													  (wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0],
 													  0, &PFT_I2C_DATA[0]);
 					}
 					else
 					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (uPFT_I2C_Addr.byte & 0xFE),
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
 													  (wPFT_I2C_BYTE_COUNT + 2), &bPFT_I2C_Byte_Count,
 													  0, &PFT_I2C_DATA[0]);
 					}
@@ -167,7 +167,7 @@ void handle_i2c_tunnel(void)
 					if (!ret)
 					{
 						/* Exception Handler for I2C write protocol */
-						uPD_FW_Tunnel_Status.bit.PFT_ERROR = 1;
+						SET_MASK(u8PD_FW_Tunnel_Status,PFT_ERROR);
 					}
 					else
 					{
@@ -178,8 +178,8 @@ void handle_i2c_tunnel(void)
 					}
 #endif
 				}
-				uPD_FW_Tunnel_Status.bit.PFT_BUSY = 0;
-				uPFT_I2C_Addr.byte = 0;
+				CLEAR_MASK(u8PD_FW_Tunnel_Status,PFT_BUSY);
+				u8PFT_I2C_Addr = 0;
 			}
 		}
 	}
@@ -191,7 +191,7 @@ void handle_i2c_tunnel(void)
 static void i2c_tunnel_init(UINT8 bWIP)
 {
 	UINT16 wMoveCNT;
-	uPFT_I2C_Addr.byte = 0;
+	u8PFT_I2C_Addr = 0;
 	PFT_I2C_CMD[0] = 0;
 	PFT_I2C_CMD[1] = 0;
 	bPFT_I2C_Byte_Count = 0;
@@ -202,7 +202,14 @@ static void i2c_tunnel_init(UINT8 bWIP)
 		PFT_I2C_DATA[wMoveCNT] = 0x00;
 	}
 
-	uPD_FW_Tunnel_Misc.bit.PFT_WIP = bWIP;
+	if(bWIP)
+	{
+		SET_MASK(u8PD_FW_Tunnel_Misc,PFT_WIP);
+	}
+	else
+	{
+		CLEAR_MASK(u8PD_FW_Tunnel_Misc,PFT_WIP);
+	}
 }
 
 #if (TYPEC_PD_SUPPORT)
@@ -245,7 +252,7 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 		/*
 		 * stop / done of PD FW update process
 		 */
-		if (uPD_FW_Tunnel_Misc.bit.PFT_WIP)
+		if (IS_MASK_SET(u8PD_FW_Tunnel_Misc,PFT_WIP))
 		{
 			switch(System_Pd_type)
 			{
@@ -281,7 +288,7 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 			/*
 			 * Clear all of PD FW Tunnel Variables
 			 */
-			uPD_FW_Tunnel_Status.byte = 0;
+			u8PD_FW_Tunnel_Status = 0;
 			i2c_tunnel_init(FALSE);
 		}
 	}

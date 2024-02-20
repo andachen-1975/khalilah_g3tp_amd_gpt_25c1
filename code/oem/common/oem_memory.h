@@ -3535,30 +3535,14 @@ typedef struct _UCSI_Data
 //-----------------------------------------------------------------------------
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _PD_FW_TUNNEL_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD PFT_BUSY:         1;	/* bit0 */
-        FIELD PFT_ERROR:        1;	/* bit1 */
-        FIELD reserved: 	    6;	/* bit2-bit7 */
-    } bit;
-}U_PD_FW_TUNNEL_STS;
-#define uPD_FW_Tunnel_Status    (*((U_PD_FW_TUNNEL_STS *)(OEMRAME+0x00)))
+#define u8PD_FW_Tunnel_Status   ECMEM_U8(OEMRAME+0x00)
+#define PFT_BUSY                BIT0
+#define PFT_ERROR               BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _PFT_I2C_ADDR
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD PFT_I2C_Is_Read:  1;	/* bit0 1: I2C read, 0: I2C write */
-        FIELD Addr: 	        7;	/* bit1-bit7 PFT slave address*/
-    } bit;
-}U_PFT_I2C_ADDR;
-#define uPFT_I2C_Addr           (*((U_PFT_I2C_ADDR *)(OEMRAME+0x01)))
+#define	u8PFT_I2C_Addr		    ECMEM_U8(OEMRAME+0x01)
+#define PFT_I2C_Is_Read         BIT0    /* bit0 1: I2C read, 0: I2C write */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -3582,16 +3566,8 @@ typedef struct _PFT_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef volatile union _PD_FW_TUNNEL_MISC
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD PFT_WIP:          1;	/* bit0 */
-        FIELD reserved: 	    7;	/* bit1-bit7 */
-    } bit;
-}U_PD_FW_TUNNEL_MISC;
-#define uPD_FW_Tunnel_Misc      (*((U_PD_FW_TUNNEL_MISC *)(OEMRAME+0x88)))
+#define	u8PD_FW_Tunnel_Misc		ECMEM_U8(OEMRAME+0x88)
+#define PFT_WIP                 BIT0
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8PFT_I2C_CHANNEL		ECMEM_U8(OEMRAME+0x89)
