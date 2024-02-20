@@ -34,7 +34,7 @@
  */
 void UartMsgEnableConfigSmartCharger()
 {
-	if ((uUart_Msg_Device.bit.F_Msg_Charger) && (uBAT1_State.bit.F_bat_charging))
+	if ((u8Uart_Msg_Device.bit.F_Msg_Charger) && (uBAT1_State.bit.F_bat_charging))
 	{
 		my_print2(0,"ConfigCharger \n\r ");
 	}

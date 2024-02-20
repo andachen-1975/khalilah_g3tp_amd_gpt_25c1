@@ -34,7 +34,7 @@
  */
 void UartMsgPwrbtn(UINT8 press)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"PWR_BTN_");
 		if (press)
@@ -54,7 +54,7 @@ void UartMsgPwrbtn(UINT8 press)
  */
 void UartMsgBatInOut(UINT8 in)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"BAT_");
 		if (in)
@@ -74,7 +74,7 @@ void UartMsgBatInOut(UINT8 in)
  */
 void UartMsgLidStatus(UINT8 onoff)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"LID_");
 		if (onoff)
@@ -94,7 +94,7 @@ void UartMsgLidStatus(UINT8 onoff)
  */
 void UartMsgBarrelChg(UINT8 ac_in)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"BAR_");
 		if (ac_in)
@@ -114,7 +114,7 @@ void UartMsgBarrelChg(UINT8 ac_in)
  */
 void UartMsgWWAN(UINT8 wwan_in)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"WWAN_");
 		if (wwan_in)
@@ -134,7 +134,7 @@ void UartMsgWWAN(UINT8 wwan_in)
  */
 void UartMsgDp(UINT8 dp_in)
 {
-	if (uUart_Msg_Device.bit.F_Msg_ECInputEvent)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
 		my_print2(0,"HDMI_");
 		if (dp_in)
@@ -154,7 +154,7 @@ void UartMsgDp(UINT8 dp_in)
  */
 void UartMsg_SetPDPowerEnable(WORD Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_PD)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
 		my_print2(0,"PD_SetPowEn: 0x%x \n\r ", Value);
 	}

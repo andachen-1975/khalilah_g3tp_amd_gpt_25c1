@@ -388,7 +388,7 @@ void OemHWInitialize(void)
 	u8Sys_Usb_Mode = 0xFF;
 #ifdef UART_DEBUG
 	UartMsgInit();
-	uUart_Status.bit.F_UartInitDone=1;
+	SET_MASK(u8Uart_Status,UartInitDone);
 	UartMsgEnterMain();
 #endif
 

@@ -75,7 +75,7 @@ const sthermalVars asthermalVarsTable02[]=
  */
 void UartMsg_Fan1_RPM(WORD Value)
 {
-	if ((uUart_Msg_Device.bit.F_Msg_Fan) && (SystemNotS5))
+	if ((IS_MASK_SET(u8Uart_Msg_Device,Msg_Fan)) && (SystemNotS5))
 	{
 		my_print2(0,"Fan1_RPM:  %d \n\r ",Value);
 	}
@@ -86,7 +86,7 @@ void UartMsg_Fan1_RPM(WORD Value)
  */
 void UartMsg_Fan2_RPM(WORD Value)
 {
-	if ((uUart_Msg_Device.bit.F_Msg_Fan) && (SystemNotS5))
+	if ((IS_MASK_SET(u8Uart_Msg_Device,Msg_Fan)) && (SystemNotS5))
 	{
 		my_print2(0,"Fan2_RPM:  %d \n\r ",Value);
 	}

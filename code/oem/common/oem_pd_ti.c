@@ -1755,7 +1755,7 @@ void Oem_Pd_InterruptService(void)
 					}
 
 					// for indicate UART debug message!!
-					if (IUart_Msg_Device.bit.F_Msg_PD)
+					if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 					{
 #ifdef UART_DEBUG
 						my_print2(0,"PD_INT: ");

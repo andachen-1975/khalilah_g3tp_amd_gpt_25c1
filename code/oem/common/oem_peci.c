@@ -36,7 +36,7 @@ void UartMsg_Prochot(UINT8 Value)
 		val = 1;
 	}
 
-	if (uUart_Msg_Device.bit.F_Msg_Power)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
 		my_print2(0,"PROHOT (%d) \n\r ",(unsigned int)val);
 	}

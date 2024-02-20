@@ -34,7 +34,7 @@
  */
 void UartMsg_ChgStepFlow()
 {
-	if (uUart_Msg_Device.bit.F_Msg_Battery)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
 		if (u8SBC_Step_Last != u8Charge_Proc_Step)
 		{

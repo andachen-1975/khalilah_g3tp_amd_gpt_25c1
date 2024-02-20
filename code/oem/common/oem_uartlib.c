@@ -108,7 +108,7 @@ UINT8 putBuf(UINT8 a)
 {
 	WORD cnt = 0;
 
-	if (uUart_Status.bit.F_UartOneShotFlg)
+	if (IS_MASK_SET(u8Uart_Status,UartOneShotFlg))
 	{
 		if (!(UART1_LSR&0x20))
 		{
@@ -187,14 +187,14 @@ void my_print2(UINT8 OneShot, char *formt,...)
 	UINT8 i;
 	va_list ap;
 
-	if (!uUart_Status.bit.F_UartInitDone)
+	if (IS_MASK_CLEAR(u8Uart_Status,UartInitDone))
 	{
 		return;
 	}
-	
+
 	if (OneShot)
 	{
-		uUart_Status.bit.F_UartOneShotFlg=1;
+		SET_MASK(u8Uart_Status,UartOneShotFlg);
 
 		if (u8Uart_Head!=u8Uart_Tail)
 		{
@@ -270,7 +270,7 @@ void my_print2(UINT8 OneShot, char *formt,...)
 
 	if (OneShot)
 	{
-		uUart_Status.bit.F_UartOneShotFlg=0;
+		CLEAR_MASK(u8Uart_Status,UartOneShotFlg);
 	}
 }
 

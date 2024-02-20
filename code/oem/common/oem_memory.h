@@ -3009,90 +3009,53 @@ typedef struct _UART_Addr_Buffer
 #define u8Uart_Tail 			ECMEM_U8(OEMRAMB+0x11)
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _UART_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_UartOutEn:      1;	/* bit0 */
-        FIELD F_UartInitDone:   1;	/* bit1 */
-        FIELD reserved: 	    4;	/* bit[5:2] */
-        FIELD F_UartSmbPrntFlg: 1;	/* bit6 */
-        FIELD F_UartOneShotFlg: 1;	/* bit7 */
-    } bit;
-}U_UART_STS;
-#define uUart_Status            (*((U_UART_STS *)(OEMRAMB+0x13)))
+#define u8Uart_Status 			ECMEM_U8(OEMRAMB+0x13)
+#define UartOutEn               BIT0
+#define UartInitDone            BIT1
+#define UartSmbPrntFlg          BIT6
+#define UartOneShotFlg          BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _UART_MSG_STS
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Msg_Sts_EC:         1;	/* bit0 */
-        FIELD F_Msg_Sts_Seq:        1;	/* bit1 */
-        FIELD F_Msg_Sts_Polling:    1;	/* bit2 */
-        FIELD reserved: 	        3;	/* bit3-bit7 */
-    } bit;
-}U_UART_MSG_STS;
-#define uUart_Msg_Status         (*((U_UART_MSG_STS *)(OEMRAMB+0x1C)))
+#define u8Uart_Msg_Status       ECMEM_U8(OEMRAMB+0x1C)
+#define Msg_Sts_EC              BIT0
+#define Msg_Sts_Seq             BIT1
+#define Msg_Sts_Polling         BIT2
+
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _UART_MSG_IO
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Msg_IO_6064:    1;	/* bit0 */
-        FIELD F_Msg_IO_6266:    1;	/* bit1 */
-        FIELD F_Msg_IO_686C:    1;	/* bit2 */
-        FIELD F_Msg_IO_MBOX:    1;	/* bit3 */
-        FIELD F_Msg_PS_Chg:     1;	/* bit4 */
-        FIELD reserved: 	    2;	/* bit5-bit6 */
-        FIELD F_Msg_QEvt:       1;	/* bit7 */
-    } bit;
-}U_UART_MSG_IO;
-#define uUart_Msg_IO_Flag        (*((U_UART_MSG_IO *)(OEMRAMB+0x1D)))
+#define u8Uart_Msg_IO_Flag      ECMEM_U8(OEMRAMB+0x1D)
+#define Msg_IO_6064             BIT0
+#define Msg_IO_6266             BIT1
+#define Msg_IO_686C             BIT2
+#define Msg_IO_MBOX             BIT3
+#define Msg_PS_Chg              BIT4
+#define Msg_QEvt                BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _UART_MSG_SMBus
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Msg_Smb0:       1;	/* bit0 1: channel 0 show msg */
-        FIELD F_Msg_Smb1:       1;	/* bit1 */
-        FIELD F_Msg_Smb2:       1;	/* bit2 */
-        FIELD F_Msg_Smb3:       1;	/* bit3 */
-        FIELD F_Msg_Smb4:       1;	/* bit4 */
-        FIELD F_Msg_Smb5: 	    1;	/* bit5 */
-        FIELD F_Msg_SmbSupportAddr:     1;	/* bit6 1: only UartSupportAddrList show msg */
-        FIELD F_Msg_SmbAll:     1;	/* bit7 1: all channel show msg */
-    } bit;
-}U_UART_MSG_SMBus;
-#define uUart_Msg_SMBus         (*((U_UART_MSG_SMBus *)(OEMRAMB+0x1E)))
+#define u8Uart_Msg_SMBus        ECMEM_U8(OEMRAMB+0x1E)
+#define Msg_Smb0                BIT0
+#define Msg_Smb1                BIT1
+#define Msg_Smb2                BIT2
+#define Msg_Smb3                BIT3
+#define Msg_Smb4                BIT4
+#define Msg_Smb5                BIT5
+#define Msg_SmbSupportAddr      BIT6    /* bit6 1: only UartSupportAddrList show msg */
+#define Msg_SmbAll              BIT7    /* bit7 1: all channel show msg */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _UART_MSG_Device
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_Msg_Charger:        1;	/* bit0 */
-        FIELD F_Msg_PD:             1;	/* bit1 */
-        FIELD F_Msg_Temperature:    1;	/* bit2 */
-        FIELD F_Msg_Battery:        1;	/* bit3 */
-        FIELD F_Msg_Power:          1;	/* bit4 */
-        FIELD F_Msg_Fan: 	        1;	/* bit5 */
-        FIELD F_Msg_ECInputEvent:   1;	/* bit6 */
-        FIELD F_Msg_Adapter:        1;	/* bit7 */
-    } bit;
-}U_UART_MSG_Device;
-#define uUart_Msg_Device         (*((U_UART_MSG_Device *)(OEMRAMB+0x1F)))
+#define u8Uart_Msg_Device       ECMEM_U8(OEMRAMB+0x1F)
+#define Msg_Charger             BIT0
+#define Msg_PD                  BIT1
+#define Msg_Temperature         BIT2
+#define Msg_Battery             BIT3
+#define Msg_Power               BIT4
+#define Msg_Fan                 BIT5
+#define Msg_ECInputEvent        BIT6
+#define Msg_Adapter             BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -42,7 +42,7 @@
  */
 void UartMsgLpcRst(void)
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"SYS_RST\n\r ");
 	}
@@ -54,7 +54,7 @@ void UartMsgLpcRst(void)
  */
 void UartMsgEnterSxtoS5()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"Sx_S5\n\r ");
 	}
@@ -66,7 +66,7 @@ void UartMsgEnterSxtoS5()
  */
 void UartMsgEnterS0toS3()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"S0_S3\n\r ");
 	}
@@ -78,7 +78,7 @@ void UartMsgEnterS0toS3()
  */
 void UartMsgEnterS5toS0()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"S5_S0\n\r ");
 	}
@@ -90,7 +90,7 @@ void UartMsgEnterS5toS0()
  */
 void UartMsgEnterS3toS0()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"S3_S0\n\r ");
 	}
@@ -101,7 +101,7 @@ void UartMsgEnterS3toS0()
  */
 void UartMsgPwrSeqStep(UINT8 step)
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"P%d \n\r ",(unsigned int)step);
 	}
@@ -112,7 +112,7 @@ void UartMsgPwrSeqStep(UINT8 step)
  */
 void UartMsgPwrStateChg()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Seq)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
 		my_print2(0,"PwrStateChg 0x%2x \n\r ",u8System_Pwr_State);
 	}
@@ -123,7 +123,7 @@ void UartMsgPwrStateChg()
  */
 void UartMsgEnterSleep()
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_EC)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_EC))
 	{
 		my_print2(0,"In_Slp\n\r ");
 	}
@@ -1256,16 +1256,16 @@ UINT8 S5_S0Variable(void)
 	/* RTK PD WA */
 	oem_pd_S5ToS0();
 #endif
-	uUart_Msg_Status.bit.F_Msg_Sts_EC=1;
-	uUart_Msg_Status.bit.F_Msg_Sts_Seq=1;
-	uUart_Msg_IO_Flag.bit.F_Msg_QEvt=1;
-	uUart_Msg_IO_Flag.bit.F_Msg_IO_686C=1;
-	uUart_Msg_IO_Flag.bit.F_Msg_IO_6064=1;
-	uUart_Msg_Device.bit.F_Msg_Adapter=1;
-	uUart_Msg_Device.bit.F_Msg_ECInputEvent=1;
-	uUart_Msg_Device.bit.F_Msg_Battery=1;
-	uUart_Msg_Device.bit.F_Msg_Temperature=1;
-	uUart_Msg_Device.bit.F_Msg_Charger=1;
+	SET_MASK(u8Uart_Msg_Status,Msg_Sts_EC);
+	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Seq);
+	SET_MASK(u8Uart_Msg_IO_Flag,Msg_QEvt);
+	SET_MASK(u8Uart_Msg_IO_Flag,Msg_IO_686C);
+	SET_MASK(u8Uart_Msg_IO_Flag,Msg_IO_6064);
+	SET_MASK(u8Uart_Msg_Device,Msg_Adapter);
+	SET_MASK(u8Uart_Msg_Device,Msg_ECInputEvent);
+	SET_MASK(u8Uart_Msg_Device,Msg_Battery);
+	SET_MASK(u8Uart_Msg_Device,Msg_Temperature);
+	SET_MASK(u8Uart_Msg_Device,Msg_Charger);
 
     /* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)

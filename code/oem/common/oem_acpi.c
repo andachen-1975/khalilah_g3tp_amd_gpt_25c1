@@ -44,7 +44,7 @@
  */
 void MsgOut_QEvent(UINT8 sci_number)
 {
-	if (uUart_Msg_IO_Flag.bit.F_Msg_QEvt)
+	if (u8Uart_Msg_IO_Flag.bit.F_Msg_QEvt)
 	{
 		my_print2(0,"-QEvt 0x%x \n\r ",(unsigned int)sci_number);
 	}

@@ -34,7 +34,7 @@
 #if (DEBUG_PD_HAL)
 void UartMsg_GetPDPowerPath(WORD Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_PD)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
 		my_print2(0,"PD_GetPowPath: 0x%x \n\r ", Value);
 	}

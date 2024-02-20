@@ -48,7 +48,7 @@ void UartMsg_Thermistor2_Temp(UINT16 Value)
  */
 void UartMsg_TempInformation()
 {
-	if (uUart_Msg_Device.bit.F_Msg_Temperature)
+	if (IS_MASK_SET(u8Uart_Msg_Device.Msg_Temperature))
 	{
 		if (SystemNotS5)
 		{
@@ -91,7 +91,7 @@ void UartMsg_Bat_Volt(UINT16 Value)
  */
 void UartMsg_BatteryInformation(void)
 {
-	if (uUart_Msg_Device.bit.F_Msg_Battery)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
 		UartMsg_Bat_RSOC(u8bBAT1_Rsoc);		/* RSOC */
 		UartMsg_Bat_Current(u16BAT1_Current);	/* Battery Current */
@@ -104,7 +104,7 @@ void UartMsg_BatteryInformation(void)
  */
 void UartMsg_Charger_Register(UINT8 reg , UINT16 Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_Charger)
+	if (IS_MAST_SET(u8Uart_Msg_Device,Msg_Charger))
 	{
 		my_print2(0,"C_0x%x",reg);
 		my_print2(0,": 0x%x \n\r ", Value);
@@ -117,7 +117,7 @@ void UartMsg_Charger_Register(UINT8 reg , UINT16 Value)
  */
 void UartMsg_ChargerInformation()
 {
-	if (uUart_Msg_Device.bit.F_Msg_Charger)
+	if (u8Uart_Msg_Device.bit.F_Msg_Charger)
 	{
 		if (uBAT1_State.bit.F_bat_charging)
 		{
@@ -155,7 +155,7 @@ void UartMsg_Fan2_Duty(UINT16 Value)
  */
 void UartMsg_SYS_I_AVERAGE(UINT16 Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_Power)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
 		my_print2(0,"Sys_W:%d \n\r ",Value);
 	}
@@ -166,7 +166,7 @@ void UartMsg_SYS_I_AVERAGE(UINT16 Value)
  */
 void MsgOutAdatperChg()
 {
-	if (uUart_Msg_Device.bit.F_Msg_Adapter)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Adapter))
 	{
 		my_print2(0,"Adapter is: 0x%x \n\r ",(UINT16)u8Smart_Adapter_Id);
 	}
@@ -180,7 +180,7 @@ void UartMsg_PS_Chg(UINT8 cause)
 	UINT8 show = 0;
 	static UINT8 last_ps = 0xff;
 
-	if (uUart_Msg_IO_Flag.bit.F_Msg_PS_Chg)
+	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_PS_Chg))
 	{
 		if (last_ps != u8PL_Step)
 		{
@@ -200,7 +200,7 @@ void UartMsg_PS_Chg(UINT8 cause)
  */
 void UartMsg_1000mS(void)
 {
-	if (uUart_Msg_Status.bit.F_Msg_Sts_Polling)
+	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Polling))
 	{
 		my_print2(0,"1 Sec\n\r ");
 	}
@@ -216,21 +216,21 @@ void UartMsg_IO(UINT8 port, UINT8 val)
 
 	if (port==0x62||port==0x66)
 	{
-		if (uUart_Msg_IO_Flag.bit.F_Msg_IO_6266)
+		if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_IO_6266))
 		{
 			show = 1;
 		}
 	}
 	else if (port==0x68||port==0x6C)
 	{
-		if (uUart_Msg_IO_Flag.bit.F_Msg_IO_686C)
+		if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_IO_686C))
 		{
 			show = 1;
 		}
 	}
 	else if (port==0x60||port==0x64)
 	{
-		if (uUart_Msg_IO_Flag.bit.F_Msg_IO_6064)
+		if (u8Uart_Msg_IO_Flag.bit.F_Msg_IO_6064)
 		{
 			show = 1;
 		}
@@ -246,7 +246,7 @@ void UartMsg_Pd_int(UINT8 *buf, UINT8 len)
 {
 	UINT8 i ;
 
-	if (uUart_Msg_Device.bit.F_Msg_PD)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
 		my_print2(0,"PD_INT: ");
 

@@ -127,7 +127,7 @@ const UINT8 Ext_Keyboard_BZ_Tables[] =
  */
 void UartMsg_PState_Event_8E(UINT8 Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_Power)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
 		my_print2(0,"Q_8E, Curr_P:%d \n\r ",Value);
 	}
@@ -138,7 +138,7 @@ void UartMsg_PState_Event_8E(UINT8 Value)
  */
 void UartMsg_PState_Event_8F(UINT8 Value)
 {
-	if (uUart_Msg_Device.bit.F_Msg_Power)
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
 		my_print2(0,"Q_8F, Curr_P:%d \n\r ",Value);
 	}
