@@ -634,13 +634,13 @@ void ACPI_Cmd_97Data(void)
 			break;
 
 		case 0x04:
-			uKBLed_Event.bit.F_TP_work_onoff=1;
-			uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=0;
+			SET_MASK(u8KBLed_Event,TP_work_onoff);
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 			u8KBLed_Timer= 0;
 			break;
 
 		case 0x05:
-			uKBLed_Event.bit.F_TP_work_onoff=0;
+			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
 			break;
 
 		default:

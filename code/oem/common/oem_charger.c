@@ -415,7 +415,7 @@ void Check_NVDC_Disable_Charger(void)
 
 	if (uPower_Flag1.bit.F_adapter_in)
 	{
-		if (!uCharger_Status.bit.F_NVDC_Disable_Charger)
+		if (IS_MASK_CLEAR(u8Charger_Status,NVDC_Disable_Charger))
 		{
 			/* check battery capacity is less than 20% and system in bybrid power mode!! */
 			if ((u8bBAT1_Rsoc <= 20)&&(u16BAT1_Current & 0x8000)&&(u16BAT1_Current <= 0xFED4))
@@ -427,7 +427,7 @@ void Check_NVDC_Disable_Charger(void)
 				if (++u8NVDC_DisCharge_Time >=5)
 				{
 					//SetChargerFlowState(TerminateChrg);
-					uCharger_Status.bit.F_NVDC_Disable_Charger=1;
+					SET_MASK(u8Charger_Status,NVDC_Disable_Charger);
 					u8NVDC_DisCharge_Time = 0;
 
 					/* need disable charge current first!! */
@@ -454,7 +454,7 @@ void Check_NVDC_Disable_Charger(void)
 #if (BAT_CHARGER_SUPPORT)
 					SetChargerFlowState(PrepareCharge);
 #endif
-					uCharger_Status.bit.F_NVDC_Disable_Charger=0;
+					CLEAR_MASK(u8Charger_Status,NVDC_Disable_Charger);
 					u8NVDC_EnCharger_Time = 0;
 				}
 			}

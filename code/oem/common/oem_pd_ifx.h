@@ -62,10 +62,10 @@ typedef struct _T_PD_DATA_
 #define PdPortNeedDisable		BIT7
 
 //FAStat
-#define F_PORT_PARTNER_CONN_STATUS	BIT0    // 0: Port not connected to partner 1: Port connected to partner
-#define F_CC_POLARITY             	BIT1    // 0: CC1  1: CC2
-#define F_DFP_ATTACHED            	BIT2    // 0: UFP  1: DFP
-#define F_PWR_ATTACHED             	BIT3    // 0: source  1: sink
+#define PORT_PARTNER_CONN_STATUS	BIT0    // 0: Port not connected to partner 1: Port connected to partner
+#define CC_POLARITY             	BIT1    // 0: CC1  1: CC2
+#define DFP_ATTACHED            	BIT2    // 0: UFP  1: DFP
+#define PWR_ATTACHED             	BIT3    // 0: source  1: sink
 
 //PD_DP_Status
 #define	Port_DP_HPD                	BIT0  	//1: HPD high @CH_C0xx

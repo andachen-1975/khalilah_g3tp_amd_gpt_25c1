@@ -761,7 +761,7 @@ void Hook_686C_Cmd_9E(void)
 	EC686C_RamDebug(0x9E);
 #ifdef HP_BAT_STORAGE_MODE
 	u8BSTG_Step = Bat_Storage_mode_Stop;
-	uBSTG_Misc.bit.F_Po68Cmd9E=1;
+	SET_MASK(u8BSTG_Misc,Po68Cmd9E);
 #endif  /* HP_BAT_STORAGE_MODE */
 }
 
@@ -1376,13 +1376,13 @@ void Hook_686C_Cmd_97Data(void)
 			break;
 
 		case 0x04:
-			uKBLed_Event.bit.F_TP_work_onoff = 1;
-			uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout = 0;
+			SET_MASK(u8KBLed_Event,TP_work_onoff);
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 			u8KBLed_Timer = 0;
 			break;
 
 		case 0x05:
-			uKBLed_Event.bit.F_TP_work_onoff = 0;
+			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
 			break;
 
 		default:

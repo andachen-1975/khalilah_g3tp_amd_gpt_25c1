@@ -1221,12 +1221,12 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT1))
 	{
 		SET_MASK(asPDDataS[Port_Num].Status1,PdCCPolarity);
-		SET_MASK(asPDDataS[Port_Num].FAStat,F_CC_POLARITY);       // for factory tool use!!
+		SET_MASK(asPDDataS[Port_Num].FAStat,CC_POLARITY);       // for factory tool use!!
 	}
 	else
 	{
 		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCCPolarity);
-		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_CC_POLARITY);     // for factory tool use!!
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,CC_POLARITY);     // for factory tool use!!
 	}
 	asPDDataS[Port_Num].DataStat = 0;
 
@@ -1279,17 +1279,17 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)
 	{
 		S55V_ON(); // Set up S55V for TI PD PP1_CABLE and PD PP2_CABLE
 		SET_MASK(asPDDataS[Port_Num].Status1,PdPortConnect);
-		SET_MASK(asPDDataS[Port_Num].FAStat,F_PORT_PARTNER_CONN_STATUS);	// for factory tool use!!
+		SET_MASK(asPDDataS[Port_Num].FAStat,PORT_PARTNER_CONN_STATUS);	// for factory tool use!!
 
 		if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT6))
 		{
 			SET_MASK(asPDDataS[Port_Num].Status1,PdCurDataRole);
-			//SET_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);        // for factory tool use!!
+			//SET_MASK(asPDDataS[Port_Num].FAStat,DFP_ATTACHED);        // for factory tool use!!
 		}
 		else
 		{
 			CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurDataRole);
-			//CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);      // for factory tool use!!
+			//CLEAR_MASK(asPDDataS[Port_Num].FAStat,DFP_ATTACHED);      // for factory tool use!!
 		}
 
 #if (UCSI_SUPPORT)
@@ -1331,8 +1331,8 @@ void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT1))
 	{
 		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurPowrRole);
-		SET_MASK(asPDDataS[Port_Num].FAStat,F_PWR_ATTACHED);      // for factory tool use!!
-		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);    // for factory tool use!!
+		SET_MASK(asPDDataS[Port_Num].FAStat,PWR_ATTACHED);      // for factory tool use!!
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,DFP_ATTACHED);    // for factory tool use!!
 	}
 	else
 	{
@@ -1340,8 +1340,8 @@ void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)
 		PD_GpioPowerCtrl(Port_Num,0);
 #endif
 		SET_MASK(asPDDataS[Port_Num].Status1,PdCurPowrRole);
-		CLEAR_MASK(asPDDataS[Port_Num].FAStat,F_PWR_ATTACHED);    // for factory tool use!!
-		SET_MASK(asPDDataS[Port_Num].FAStat,F_DFP_ATTACHED);  	// for factory tool use!!
+		CLEAR_MASK(asPDDataS[Port_Num].FAStat,PWR_ATTACHED);    // for factory tool use!!
+		SET_MASK(asPDDataS[Port_Num].FAStat,DFP_ATTACHED);  	// for factory tool use!!
 	}
 
 	CLEAR_MASK(asPDDataS[Port_Num].Status2,PdTypeCCurrent0+PdTypeCCurrent1);
@@ -2909,20 +2909,20 @@ void TiSetPDAltModeHighResolutionMode()
 
 	if (ubSys_Misc2.bit.F_HighResolutionMode)
 	{
-		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)		// Need to set PD register 0x51 UINT82 to 0x14 if enable high resolution
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x51 UINT82 to 0x14 if enable high resolution
 		{
 			for (Port_Num=0; Port_Num<PD_PortAll; Port_Num++)
 			{
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,0))
 				{
-					if ((PD_I2C_Read_Buffer[2] != 0x14) || uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+					if ((PD_I2C_Read_Buffer[2] != 0x14) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 					{
 						PD_I2C_Read_Buffer[2] = 0x14;
 
 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,4,0))
 						{
 							TIPD_RamDebug(0x45);
-							uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+							CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 						}
 					}
 				}
@@ -2931,20 +2931,20 @@ void TiSetPDAltModeHighResolutionMode()
 	}
 	else
 	{
-		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)		// Need to set PD register 0x51 UINT82 to 0x1C if enable high resolution
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x51 UINT82 to 0x1C if enable high resolution
 		{
 			for (Port_Num=0; Port_Num<PD_PortAll; Port_Num++)
 			{
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,0))
 				{
-					if ((PD_I2C_Read_Buffer[2] != 0x1C) || uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+					if ((PD_I2C_Read_Buffer[2] != 0x1C) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 					{
 						PD_I2C_Read_Buffer[2] = 0x1C;
 
 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer,4,0))
 						{
 							TIPD_RamDebug(0x46);
-							uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+							CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 						}
 					}
 				}

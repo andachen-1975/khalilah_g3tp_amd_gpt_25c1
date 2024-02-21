@@ -652,7 +652,7 @@ void lpm_set_uor(void)
 
 	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
 
-	//#define F_DFP_ATTACHED                   BIT2    // 0: UFP  1: DFP
+	//#define DFP_ATTACHED                   BIT2    // 0: UFP  1: DFP
 	if (pPPM.u8ProcessCmd_step == 0)
 	{
 		if (Check_Dev_Contract(asPDDataS[con_num].Status1))
@@ -2249,17 +2249,17 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
 
 #if 0
 
-	if ((portnum == 0) && uNot_Send_BATCHG_Status.bit.F_PORT1_ADP)
+	if ((portnum == 0) && IS_MASK_SET(u8Non_Send_BATCHG_Status,PORT1_ADP))
 	{
 		pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 		pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
-		uNot_Send_BATCHG_Status.bit.F_PORT1_ADP=0;
+		CLEAR_MASK(u8Non_Send_BATCHG_Status,PORT1_ADP);
 	}
-	else if ((portnum == 1) && uNot_Send_BATCHG_Status.bit.F_PORT2_ADP)
+	else if ((portnum == 1) && IS_MASK_SET(u8Non_Send_BATCHG_Status,PORT2_ADP))
 	{
 		pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 		pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
-		uNot_Send_BATCHG_Status.bit.F_PORT2_ADP=0;
+		CLEAR_MASK(u8Non_Send_BATCHG_Status,PORT2_ADP);
 	}
 
 #endif

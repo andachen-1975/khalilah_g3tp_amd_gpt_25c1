@@ -574,9 +574,9 @@ void TurnOnAllLED(void)
 	PWRLED1_ON();
 
 #ifdef HP_CONNECTEDSTANDBY
-	if (uKBLed_Event.bit.F_CS_Leave_LED)
+	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 	{
-		uKBLed_Event.bit.F_CS_Leave_LED=0;
+		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 	}
 #endif
 }
@@ -956,7 +956,7 @@ void Check_2C18_KBLED_Status(void)
 
 	if (SystemIsS0)
 	{
-		if (!uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid)
+		if (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid))
 		{
 			/* check if LID is open!! */
 			if (uSYS_Model.bit.F_OOBE_Sta)
@@ -966,9 +966,9 @@ void Check_2C18_KBLED_Status(void)
 			}
 			else
 			{
-				if ((!uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout)
-					&& (!uKBLed_Event.bit.F_Tablet_Leave_LED)
-					&& (!uKBLed_Event.bit.F_CS_Leave_LED))
+				if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
+					&& (IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))
+					&& (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED)))
 				{
 					Restore_2C18_KBLED_Status();
 				}
@@ -998,15 +998,15 @@ void SetKBLedTimeoutState(void)
 {
 	if (!uSYS_Model.bit.F_OOBE_Sta)
 	{
-		if ((!uKBLed_Event.bit.F_KB_Press)                 	/* no key assert */
-			&&(!uKBLed_Event.bit.F_TP_work_onoff)            /* no touch pad event */
+		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_Press))             /* no key assert */
+			&&(IS_MASK_CLEAR(u8KBLed_Event,TP_work_onoff))     	/* no touch pad event */
 #ifdef HP_CONNECTEDSTANDBY
-			&&(!uKBLed_Event.bit.F_CS_Leave_LED)             /* no MS turn off keyboard */
+			&&(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))      	/* no MS turn off keyboard */
 #endif
-			&&(!uKBLed_Event.bit.F_Tablet_Leave_LED)         /* no tabletturn off keyboard */
-			&&(!uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid))        /* no lid turn off keyboard */
+			&&(IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))   /* no tabletturn off keyboard */
+			&&(IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid)))  /* no lid turn off keyboard */
 		{
-			if (!uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout)
+			if (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
 			{
 				/* not meet KBLed timeout */
 				u8KBLed_Timer++;
@@ -1015,14 +1015,14 @@ void SetKBLedTimeoutState(void)
 				{
 					if (u8BIOS_KBLed_Timeout)
 					{
-						uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=1;
+						SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 					}
 					else
 					{
 						/* if u8BIOS_KBLed_Timeout value is 0.
 						 * it's mean backlit need always keep on!!
 						 */
-						uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=0;
+						CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 					}
 				}
 			}
@@ -1030,7 +1030,7 @@ void SetKBLedTimeoutState(void)
 		else
 		{
 			// clear Timeout flag if other event will be service!!
-			uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=0;
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 			u8KBLed_Timer = 0;
 		}
 	}

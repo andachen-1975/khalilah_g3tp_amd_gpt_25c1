@@ -1787,8 +1787,8 @@ void OEM_SX_S0CommVar(void)
 	ChkTouchpadVendor();
 #endif
 	u8KBLed_Timer = 0;
-	uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=0;
-	uKBLed_Event.bit.F_TP_work_onoff=0;	// clear kacklit timeout counter!!
+	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 
 #if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
 	if (System_Pd_type == TI_PD)
@@ -1856,7 +1856,7 @@ void SX_S0CommVar(void)
 	ClearGPUDxBuffer();
 #if (IEC62368_SUPPORT)
 	uSYS_Flag.bit.Thrm_62368=0;
-	uCPU_Prochot_Cause.bit.Safety_62368=0;
+	u8CPU_Prochot_Cause.bit.Safety_62368=0;
 #endif
 }
 
@@ -1897,7 +1897,7 @@ UINT8 S5_S0Variable(void)
 #endif
 	// bStorageWA1  = 8;
 	// set EC WDT WA
-	uAMP_State.bit.F_AMP_StartupMono=0;
+	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
@@ -1907,11 +1907,11 @@ UINT8 S5_S0Variable(void)
 	uSYS_Model.bit.F_OOBE_Sta=0;
 	if (!uEVT_MGR_Status.bit.F_evt_lid)
 	{
-		uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=0;
+		CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
 	}
 	else
 	{
-		uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=1;
+		SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
 	}
 
 	uGPU_Event.bit.F_NeedDelayQ46=1;
@@ -1956,7 +1956,7 @@ UINT8 S5_S0Variable(void)
 UINT8 S3_S0Variable(void)
 {
 	SX_S0CommVar();
-	uAMP_State.bit.F_AMP_StartupMono=0;
+	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 	uPower_Flag1.bit.F_enter_SUS=0;
 
 #if (EC_PORT_80H_DEBUG)
@@ -2107,7 +2107,7 @@ void S0_SXCommVar(void)
 #endif
 
 	u8BAT_Critical_Time = 0;
-	uBAT_Critical_Action.byte = 0;
+	u8Bat_Critical_Action.byte = 0;
 	EnableConfigSmartCharger();
 
 	// set TP_OFF pin to input function to avoid leakage
@@ -2149,9 +2149,9 @@ void S0_SXCommVar(void)
 
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(uSYS_Flag, Thrm_62368);
-	uCPU_Prochot_Cause.bit.Safety_62368=0;
+	u8CPU_Prochot_Cause.bit.Safety_62368=0;
 #endif
-	uCPU_Prochot_Cause.byte = 0;
+	u8CPU_Prochot_Cause = 0;
 }
 
 /*
@@ -2162,7 +2162,7 @@ UINT8 S0_S5Variable(void)
 	u8System_Pwr_State=SYSTEM_S5;
 
 #ifdef HP_CONNECTEDSTANDBY
-	uKBLed_Event.bit.F_CS_Leave_LED=0;
+	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
 
 	S0_SXCommVar();
@@ -2873,8 +2873,8 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if ((uBSTG_Misc.bit.F_ModeByBatS3Enter) || (uBSTG_Misc.bit.F_ModeByBatS0)
-		|| (uBSTG_Misc.bit.F_ModeByBatS3))
+	if (IS_MASK_SET(u8BSTG_Misc,ModeByBatS3Enter) || IS_MASK_SET(u8BSTG_Misc,ModeByBatS0)
+		|| IS_MASK_SET(u8BSTG_Misc,ModeByBatS3))
 	{
 		result = 0x01;
 	}
@@ -3526,7 +3526,7 @@ void Hook_LPCRST(void)
 	}
 
 	u8BAT_Critical_Time = 0;
-	uBAT_Critical_Action.byte = 0;
+	u8Bat_Critical_Action.byte = 0;
 
 	if (u8Sleep_Type !=0x03)
 	{
@@ -3542,8 +3542,8 @@ void Hook_LPCRST(void)
 		else
 		{
 			u8KBLed_Timer = 0;
-			uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout=0;
-			uKBLed_Event.bit.F_TP_work_onoff=0;	// clear kacklit timeout counter!!
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
 	}
@@ -3552,7 +3552,7 @@ void Hook_LPCRST(void)
 	uPlatform_Misc.bit.F_Button_DrvInst=0;
 	uHP_WMI0.bit.F_SensorAct1=0;
 	uHP_WMI0.bit.F_SensorAct2=0;
-	uAMP_State.bit.F_AMP_StartupMono=0;
+	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
@@ -4015,7 +4015,7 @@ void ThermistorHibernation(void)
 					/*
 					 * if use Prochot GPIO to reduce performance!!
 					 */
-					uCPU_Prochot_Cause.bit.F_Thermistor_ON=1;
+					SET_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
 					//--------------------------------------------
 					// if use Prochot Duty to reduce performance!!
 					//--------------------------------------------
@@ -4026,7 +4026,7 @@ void ThermistorHibernation(void)
 					//--------------------------------------------
 					// if use Prochot GPIO to reduce performance!!
 					//--------------------------------------------
-					uCPU_Prochot_Cause.bit.F_Thermistor_ON=0;
+					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
 					//--------------------------------------------
 					// if use Prochot Duty to reduce performance!!
 					//--------------------------------------------
@@ -4039,7 +4039,7 @@ void ThermistorHibernation(void)
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
-			uCPU_Prochot_Cause.bit.F_Thermistor_ON=0;
+			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
 			//--------------------------------------------
 			// if use Prochot Duty to reduce performance!!
 			//--------------------------------------------
@@ -4151,7 +4151,7 @@ void Thermistor62368Protection(void)
 			if (u8OCP_Thm_On_Time >= 5)
 			{
 				uSys_Misc1.bit.F_Thrm_62368=1;
-				uCPU_Prochot_Cause.bit.F_Safety_62368=1;
+				SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
 			}
 		}
 		else
@@ -4166,7 +4166,7 @@ void Thermistor62368Protection(void)
 			if (u8OCP_Thm_Off_Time >= 5)
 			{
 				uSys_Misc1.bit.F_Thrm_62368=0;
-				uCPU_Prochot_Cause.bit.F_Safety_62368=0;
+				CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 			}
 		}
 		else
@@ -4461,11 +4461,11 @@ void Check_F_CC_POLARITY(void)
 	{
 		if (Read_EXT_SEL())
 		{
-			PD1_FAStatus = F_PORT_PARTNER_CONN_STATUS | F_CC_POLARITY | F_DFP_ATTACHED;
+			PD1_FAStatus = PORT_PARTNER_CONN_STATUS | CC_POLARITY | DFP_ATTACHED;
 		}
 		else
 		{
-			PD1_FAStatus = F_PORT_PARTNER_CONN_STATUS | F_DFP_ATTACHED;
+			PD1_FAStatus = PORT_PARTNER_CONN_STATUS | DFP_ATTACHED;
 		}
 	}
 	else
@@ -4566,7 +4566,7 @@ void CPU_Prochot_Check(void)
 	/*
 	 * if use Prochot GPIO to reduce performance!!
 	 */
-	if (uCPU_Prochot_Cause.byte !=0)
+	if (u8CPU_Prochot_Cause !=0)
 	{
 		PCH_PROCHOT_ON();
 	}

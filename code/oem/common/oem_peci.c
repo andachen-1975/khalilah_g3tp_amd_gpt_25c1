@@ -817,7 +817,7 @@ void PECI_SETPL2Watts(UINT16 watts)
 	//--------------------------------------------
 	// if use Prochot GPIO to reduce performance!!
 	//--------------------------------------------
-	uCPU_Prochot_Cause.bit.F_PL2_Write=1;
+	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
 	//--------------------------------------------
 	// if use Prochot Duty to reduce performance!!
 	//--------------------------------------------
@@ -1797,7 +1797,7 @@ void PECI_PowerCtrlAlgorithm(void)
 				//--------------------------------------------
 				// if use Prochot GPIO to reduce performance!!
 				//--------------------------------------------
-				uCPU_Prochot_Cause.bit.F_PL2_Write=0;
+				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
 				//--------------------------------------------
 				// if use Prochot Duty to reduce performance!!
 				//--------------------------------------------
@@ -2636,14 +2636,14 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
-		uCPU_Prochot_Cause.bit.F_CPU_OCP_On=1;
+		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Occur);
 	}
 	else
 	{
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
-		uCPU_Prochot_Cause.bit.F_CPU_OCP_On=0;
+		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Occur);
 	}
 
 	if (uPower_Flag1.bit.F_AC_Power_In)

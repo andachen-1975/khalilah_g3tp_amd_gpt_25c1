@@ -2633,26 +2633,26 @@ void CheckMCLKSetAMP(void)
 			Set_Amp_Command(0,ShutDown_Cmd);
 			Set_Amp_Command(1,ShutDown_Cmd);
 			SET_MASK(u8Sys_Misc3,Amp1KDone);
-			uAMP_State.bit.F_AMP1_KAlreadyInit=1;
-			uAMP_State.bit.F_AMP_StartupMono=0;
+			SET_MASK(u8AMP_State,AMP1_KAlreadyInit);
+			CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 		}
 
-		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk))
-			&& uAMP_State.bit.F_AMP1_KAlreadyInit
-			&& ((!uAMP_State.bit.F_AMP_StartupMono))
+		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk)
+			&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
+			&& IS_MASK_CLEAR(u8AMP_State,AMP_StartupMono))
 		{
 			Set_Amp_Command(0,StartUp_Cmd);
 			Set_Amp_Command(1,StartUp_Cmd);
-			uAMP_State.bit.F_AMP_StartupMono=1;
+			SET_MASK(u8AMP_State,AMP_StartupMono);
 		}
 
-		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk))
-				&& uAMP_State.bit.F_AMP1_KAlreadyInit
-				&& uAMP_State.bit.F_AMP_StartupMono)
+		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk)
+				&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
+				&& IS_MASK_SET(u8AMP_State,AMP_StartupMono))
 		{
 			Set_Amp_Command(0,ShutDown_Cmd);
 			Set_Amp_Command(1,ShutDown_Cmd);
-			uAMP_State.bit.F_AMP_StartupMono=0;
+			CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 		}
 	}
 }

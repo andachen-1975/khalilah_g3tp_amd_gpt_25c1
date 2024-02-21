@@ -1057,27 +1057,27 @@ static BYTE PD_ChkPdStatus(BYTE PortN)
 		if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT0))		//BIT8
 		{
 			SET_MASK(asPDDataS[PortN].Status1,PdCurPowrRole);
-			CLEAR_MASK(asPDDataS[PortN].FAStat,F_PWR_ATTACHED);   // for factory tool use!!
-			SET_MASK(asPDDataS[PortN].FAStat,F_DFP_ATTACHED);     // for factory tool use!!
+			CLEAR_MASK(asPDDataS[PortN].FAStat,PWR_ATTACHED);   // for factory tool use!!
+			SET_MASK(asPDDataS[PortN].FAStat,DFP_ATTACHED);     // for factory tool use!!
 #if ((TYPEC_PD_PORT_POWER_CONTROL) && (TYPEC_PD_TYPE & IFX_PD))
 			cyp_PD_GpioPowerCtrl(PortN,0);
 #endif
 		}
 		else
 		{
-			SET_MASK(asPDDataS[PortN].FAStat,F_PWR_ATTACHED);     // for factory tool use!!
-			CLEAR_MASK(asPDDataS[PortN].FAStat,F_DFP_ATTACHED);   // for factory tool use!!
+			SET_MASK(asPDDataS[PortN].FAStat,PWR_ATTACHED);     // for factory tool use!!
+			CLEAR_MASK(asPDDataS[PortN].FAStat,DFP_ATTACHED);   // for factory tool use!!
 		}
 
 		// As CY spec define, when PD not contract, the BIT8 is invalid.
 		if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdCurContract))
 		{
-			CLEAR_MASK(asPDDataS[PortN].FAStat,F_PWR_ATTACHED);
-			SET_MASK(asPDDataS[PortN].FAStat,F_DFP_ATTACHED);     // for factory tool use!!
+			CLEAR_MASK(asPDDataS[PortN].FAStat,PWR_ATTACHED);
+			SET_MASK(asPDDataS[PortN].FAStat,DFP_ATTACHED);     // for factory tool use!!
 
 			if (asPDDataS[PortN].Pd_TypeCStatus == 0)
 			{
-				CLEAR_MASK(asPDDataS[PortN].FAStat,F_DFP_ATTACHED);
+				CLEAR_MASK(asPDDataS[PortN].FAStat,DFP_ATTACHED);
 			}
 		}
 
@@ -1286,14 +1286,14 @@ static void PD_ChkPdPortStatus(BYTE PortN)
 			if (IS_MASK_SET(asPDDataS[PortN].Status1,PdCCPolarity)) // PD CC Polarity ;  0:CC1 ;1:CC2.
 			{
 				//SET_MASK(PD_STATUS, PD_Port0_CC2);
-				//PD1_FAStatus = F_PORT_PARTNER_CONN_STATUS | F_CC_POLARITY | F_DFP_ATTACHED;
-				asPDDataS[PortN].FAStat = F_PORT_PARTNER_CONN_STATUS | F_CC_POLARITY | F_DFP_ATTACHED;
+				//PD1_FAStatus = PORT_PARTNER_CONN_STATUS | CC_POLARITY | DFP_ATTACHED;
+				asPDDataS[PortN].FAStat = PORT_PARTNER_CONN_STATUS | CC_POLARITY | DFP_ATTACHED;
 			}
 			else
 			{
 				//SET_MASK(PD_STATUS, PD_Port0_CC1);
-				//PD1_FAStatus = F_PORT_PARTNER_CONN_STATUS | F_DFP_ATTACHED;
-				asPDDataS[PortN].FAStat = F_PORT_PARTNER_CONN_STATUS | F_DFP_ATTACHED;
+				//PD1_FAStatus = PORT_PARTNER_CONN_STATUS | DFP_ATTACHED;
+				asPDDataS[PortN].FAStat = PORT_PARTNER_CONN_STATUS | DFP_ATTACHED;
 			}
 		}
 		else
@@ -1303,7 +1303,7 @@ static void PD_ChkPdPortStatus(BYTE PortN)
 			//CLEAR_MASK(PD_STATUS, PD_Port0_Plug);
 			//PD1_FAStatus = 0x00;
 			//asPDDataS[PortN].FAStat = 0;
-			CLEAR_MASK(asPDDataS[PortN].FAStat, F_PORT_PARTNER_CONN_STATUS+F_CC_POLARITY);
+			CLEAR_MASK(asPDDataS[PortN].FAStat, PORT_PARTNER_CONN_STATUS+CC_POLARITY);
 		}
 
 		if (PD_ChkPdStatus(PortN))
@@ -2993,7 +2993,7 @@ void IfxSetPDAltModeHighResolutionMode()
 
 	if (IS_MASK_SET(u8Sys_Misc2, HighResolutionMode))					// F10 setting.
 	{
-		if (IS_MASK_SET(PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Need to set PD register 0x104F/0x204F to 0x01 to enable high resolution
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Need to set PD register 0x104F/0x204F to 0x01 to enable high resolution
 		{
 			for (Port_Num = 0; Port_Num < PD_PortAll; Port_Num++)
 			{
@@ -3001,7 +3001,7 @@ void IfxSetPDAltModeHighResolutionMode()
 				{
 					DelayXms(20);
 
-					if ((PD_I2C_Read_Buffer[0] != 0x01) || IS_MASK_SET(PDHighResolutionStatus, NeedSetPD_0x51Reg))
+					if ((PD_I2C_Read_Buffer[0] != 0x01) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 					{
 						PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
 						PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
@@ -3010,7 +3010,7 @@ void IfxSetPDAltModeHighResolutionMode()
 						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR , 3 , PD_I2C_Write_Buffer,0,0))
 						{
 							//RamDebug(0x45);
-							CLEAR_MASK(PDHighResolutionStatus, NeedSetPD_0x51Reg);
+							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
 						}
 					}
 				}
@@ -3019,7 +3019,7 @@ void IfxSetPDAltModeHighResolutionMode()
 	}
 	else
 	{
-		if (IS_MASK_SET(PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x104F/0x204F to 0x00 if disable high resolution
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x104F/0x204F to 0x00 if disable high resolution
 		{
 			for (Port_Num = 0; Port_Num < PD_PortAll; Port_Num++)
 			{
@@ -3027,7 +3027,7 @@ void IfxSetPDAltModeHighResolutionMode()
 				{
 					DelayXms(20);
 
-					if ((PD_I2C_Read_Buffer[0] != 0x00) || IS_MASK_SET(PDHighResolutionStatus, NeedSetPD_0x51Reg))
+					if ((PD_I2C_Read_Buffer[0] != 0x00) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 					{
 						PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
 						PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
@@ -3036,7 +3036,7 @@ void IfxSetPDAltModeHighResolutionMode()
 						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR , 3 , PD_I2C_Write_Buffer,0,0))
 						{
 							//RamDebug(0x46);
-							CLEAR_MASK(PDHighResolutionStatus, NeedSetPD_0x51Reg);
+							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
 						}
 					}
 				}

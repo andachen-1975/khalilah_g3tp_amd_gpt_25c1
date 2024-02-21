@@ -983,23 +983,23 @@ void BatteryCriticalLowMethod(void)
 	{
 		if (u8bBAT1_Rsoc == u8BAT_S3Wake_Cap)
 		{
-			uBAT_Critical_Action.bit.F_Reach_low_0=1;
+			SET_MASK(u8Bat_Critical_Action,Reach_low_0);
 		}
 
 		if (u8bBAT1_Rsoc == (u8BAT_S3Wake_Cap-1))
 		{
-			uBAT_Critical_Action.bit.F_Reach_low_1=1;
+			SET_MASK(u8Bat_Critical_Action,Reach_low_1);
 		}
 
 		if (u8bBAT1_Rsoc == (u8BAT_S3Wake_Cap-2))
 		{
-			uBAT_Critical_Action.bit.F_Reach_low_2=1;
+			SET_MASK(u8Bat_Critical_Action,Reach_low_2);
 		}
 
 		if ((u8bBAT1_Rsoc <= (u8BAT_S3Wake_Cap-1))
-			&& (uBAT_Critical_Action.bit.F_Reach_low_0
-			|| uBAT_Critical_Action.bit.F_Reach_low_1
-			|| uBAT_Critical_Action.bit.F_Reach_low_2))
+			&& (IS_MASK_SET(u8Bat_Critical_Action,Reach_low_0)
+			|| IS_MASK_SET(u8Bat_Critical_Action,Reach_low_1)
+			|| IS_MASK_SET(u8Bat_Critical_Action,Reach_low_2)))
 		{
 			if (u8BAT_Critical_Time <= T_BAT_CRT_LOW_TIME)
 			{
@@ -1257,7 +1257,7 @@ void NormalChargeBattery(void)
 	UINT16 wTemp = 0;
 
 	u16SBC_Charge_Current=CURR_CHG_128;
-	if (uCharger_Status.bit.F_NVDC_Disable_Charger)
+	if (IS_MASK_SET(u8Charger_Status,NVDC_Disable_Charger))
 	{
 		/* set charge currnt to 0 when NVDC mode need disable hybrid power!! */
 		u16SBC_Charge_Current=0;
@@ -2009,7 +2009,7 @@ void BatShipModeManager(void)
 					|| (u8BSHP_Step == Bat_Ship_mode_Start))
 				{
 					if (((u8bBAT1_Rsoc >= 40) && (u8bBAT1_Rsoc <= 86))
-						|| (uBSTG_Misc.bit.F_ModeByBatLow))
+						|| (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow)))
 					{
 						if (u8BSHP_Step == Bat_Ship_mode_Start_SCU)
 						{
@@ -2069,7 +2069,7 @@ void BatShipModeManager(void)
 			u8BSHP_Step = Bat_Ship_mode_Start;
 
 			/* set flag, did not need blink LED. */
-			uBSTG_Misc.bit.F_ModeByBatLow=1;
+			SET_MASK(u8BSTG_Misc,ModeByBatLow);
 		}
 	}
 	else
@@ -2090,11 +2090,11 @@ void BatShipModeManager(void)
 		{
 			u8BSHP_WakeS3_Time=0;
 			u8BSFM_EnterS3_Time++;
-			uBSTG_Misc.bit.F_ModeByBatS3Enter=0;
+			CLEAR_MASK(u8BSTG_Misc,ModeByBatS3Enter);
 
 			if (u8BSFM_EnterS3_Time >= 30) 		/* 1s*30 = 30sec. */
 			{
-				uBSTG_Misc.bit.F_ModeByBatS0=1;
+				SET_MASK(u8BSTG_Misc,ModeByBatS0);
 				uPlatform_Misc.bit.F_S3CriticalAction=1;
 			}
 		}
@@ -2102,11 +2102,11 @@ void BatShipModeManager(void)
 		{
 			u8BSFM_EnterS3_Time=0;
 			u8BSHP_WakeS3_Time++;
-			uBSTG_Misc.bit.F_ModeByBatS3Enter=1;
+			SET_MASK(u8BSTG_Misc,ModeByBatS3Enter);
 
 			if (u8BSHP_WakeS3_Time >= 30) 		/* 1s*30 = 30sec */
 			{
-				uBSTG_Misc.bit.F_ModeByBatS3=1;
+				SET_MASK(u8BSTG_Misc,ModeByBatS3);
 				/* send a power button to wake up system */
 				PulseSBPowerButton();
 			}
@@ -2174,7 +2174,7 @@ void BatShipModeMethod(void)
 	while (1)
 	{
 		if ((u8BSTG_ReEnter == 0)
-			&& (!uBSTG_Misc.bit.F_ModeByBatLow))
+			&& (IS_MASK_CLEAR(u8BSTG_Misc,ModeByBatLow)))
 		{
 			/* Check if enter ship mode event is NOT re-entery!! */
 			ProcessShipStorageModeLED();
@@ -2182,7 +2182,7 @@ void BatShipModeMethod(void)
 
 		if ((u16Ship_T5min_Time >=30) /* 3 Sec */
 			|| (u8BSTG_ReEnter == 1)
-			|| (uBSTG_Misc.bit.F_ModeByBatLow)
+			|| (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow))
 		   )
 		{
 			SetBatShipModeStep(u8BSHP_Step,&u8BSHP_Step);
@@ -2467,7 +2467,7 @@ void BatStorageModeManager(void)
 			u8BSTG_Step = Bat_Storage_mode_Start;
 
 			/* set flag, did not need blink LED. */
-			uBSTG_Misc.bit.F_ModeByBatLow=1;
+			SET_MASK(u8BSTG_Misc,ModeByBatLow);
 		}
 	}
 	else
@@ -2488,11 +2488,11 @@ void BatStorageModeManager(void)
 		{
 			u8bBSTG_WakeS3_Time = 0;
 			u8BSTG_EnterS3_Time++;
-			uBSTG_Misc.bit.F_ModeByBatS3Enter=0;
+			CLEAR_MASK(u8BSTG_Misc,ModeByBatS3Enter);
 
 			if (u8BSTG_EnterS3_Time >= 30) 	/* 1s*30 = 30sec. */
 			{
-				uBSTG_Misc.bit.F_ModeByBatS0=1;
+				SET_MASK(u8BSTG_Misc,ModeByBatS0);
 				uPlatform_Misc.bit.F_S3CriticalAction=1;
 			}
 		}
@@ -2500,11 +2500,11 @@ void BatStorageModeManager(void)
 		{
 			u8BSTG_EnterS3_Time = 0;
 			u8bBSTG_WakeS3_Time++;
-			uBSTG_Misc.bit.F_ModeByBatS3Enter=1;
+			SET_MASK(u8BSTG_Misc,ModeByBatS3Enter);
 
 			if (u8bBSTG_WakeS3_Time >= 30) 	/* 1s*30 = 30sec */
 			{
-				uBSTG_Misc.bit.F_ModeByBatS3=1;
+				SET_MASK(u8BSTG_Misc,ModeByBatS3);
 
 				/* send a power button to wake up system */
 				PulseSBPowerButton();
@@ -2616,7 +2616,7 @@ void BatStorageModeMethod(void)
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
 		if ((u8bBAT1_Rsoc>=40)&&(u8bBAT1_Rsoc<=86))
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-		if ((u8bBAT1_Rsoc>=40)&&(u8bBAT1_Rsoc<=86)||(uBSTG_Misc.bit.F_ModeByBatLow))
+		if ((u8bBAT1_Rsoc>=40)&&(u8bBAT1_Rsoc<=86)||(IS_MASK_SET(u8BSTG_Misc,ModeByBatLow)))
 #endif
 		{
 			BSM_LED_Mode =0;
@@ -2697,7 +2697,7 @@ void BatStorageModeMethod(void)
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
 			if ((u16Ship_T5min_Time >= 30) || (u8BSTG_ReEnter == 1))
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-			if ((u16Ship_T5min_Time >= 30) || (uBSTG_Misc.bit.F_ModeByBatLow)
+			if ((u16Ship_T5min_Time >= 30) || (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow))
 				|| (u8BSTG_ReEnter == 1))
 #endif
 			{
@@ -2727,7 +2727,7 @@ void BatStorageModeMethod(void)
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
 		if (u8BSTG_ReEnter == 0)
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-		if ((u8BSTG_ReEnter == 0) && (IS_MASK_CLEAR(uBSTG_Misc, F_ModeByBatLow)))
+		if ((u8BSTG_ReEnter == 0) && (IS_MASK_CLEAR(u8BSTG_Misc,ModeByBatLow)))
 #endif
 		{
 			/* Check if enter ship mode event is NOT re-entery!! */

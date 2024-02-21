@@ -223,24 +223,24 @@ void Send_Key(BYTE table_entry, BYTE event)
     Buffer_Mark();									// Mark Buffer in case of overrun.
     temp_scanner_state.byte = Scanner_State;
     if (table_entry >= SSKEY2_OVL_CODE)				// Fn key + any key.
-    {                  
+    {
         temp = (table_entry - SSKEY2_OVL_CODE);
-        temp = temp << 1;// Multiply 2 because each entry takes 2 bytes 
+        temp = temp << 1;// Multiply 2 because each entry takes 2 bytes
         if(CheckFnKeyBundledFlag(temp_table_entry, event)==0x01)
         {
-            temp++; // Increment index to get the odd byte of table entry 
+            temp++; // Increment index to get the odd byte of table entry
         }
-            
+
         table_entry = sskey2_overlay_table[temp];
     }
     else if (table_entry >= SSKEY2_SPE_CODE)		// Combination Key
-    {  
-        temp = (table_entry - SSKEY2_SPE_CODE); 	// Get index into table. 
-        table_entry = sskey2_A2_table[temp].comb;	// table_entry contains the combination table entry. 
-        pntr = sskey2_A2_table[temp].pntr;			// pntr points to the first key byte. 
-        //pntr += calc_index_comb(table_entry);		// Check combination.  Point to the correct byte. 
+    {
+        temp = (table_entry - SSKEY2_SPE_CODE); 	// Get index into table.
+        table_entry = sskey2_A2_table[temp].comb;	// table_entry contains the combination table entry.
+        pntr = sskey2_A2_table[temp].pntr;			// pntr points to the first key byte.
+        //pntr += calc_index_comb(table_entry);		// Check combination.  Point to the correct byte.
         pntr += calc_index_comb(table_entry,temp_table_entry,event);
-        table_entry = *pntr;    				// Get a sskey2. 
+        table_entry = *pntr;    				// Get a sskey2.
     }
 
 	/* Generate scan code, set 2. */
@@ -269,13 +269,13 @@ void Send_Key(BYTE table_entry, BYTE event)
 
 	if (event == MAKE_EVENT)
 	{
-		uKBLed_Event.bit.F_KB_Press = 1;
+		SET_MASK(u8KBLed_Event,KB_Press);
 		u8KBLed_Timer=0;            //recovery status after timeout
-		uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout = 0;
+		CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	}
 	else if (event == BREAK_EVENT)
 	{
-		uKBLed_Event.bit.F_KB_Press = 0;
+		CLEAR_MASK(u8KBLed_Event,KB_Press);
 	}
 #endif
 
@@ -349,7 +349,7 @@ void sskey3_proc(BYTE sskey2, BYTE event)
 #if (HP_GAMING_MODEL &&  HP_GAMING_PKey)
 		CheckCtrlKey(0,0,1);
 #endif
-	
+
 		/* 01h through 7Fh = scan code. */
 		simple_code(sskey2, event);
 	}
@@ -471,7 +471,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 		bit_num++;
 	}
 	#if 0
-	BYTE temp = (table_entry - SSKEY2_SPE_CODE); 
+	BYTE temp = (table_entry - SSKEY2_SPE_CODE);
 	BYTE quotient = temp/2;
 	BYTE remainder = temp%2;
 	if(event==MAKE_EVENT)

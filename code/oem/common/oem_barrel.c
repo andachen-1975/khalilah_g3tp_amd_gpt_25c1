@@ -141,7 +141,7 @@ void ConfigACIn(void)
 	/*
 	 * if use Prochot GPIO to reduce performance!!
 	 */
-	uCPU_Prochot_Cause.bit.F_AC_DC_Event=0;
+	CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 
 	/*
 	 * if use Prochot Duty to reduce performance!!
@@ -184,7 +184,7 @@ void ConfigACIn(void)
 
 #if (IEC62368_SUPPORT)
 	uSys_Misc1.bit.F_Thrm_62368=0;
-	uCPU_Prochot_Cause.bit.F_Safety_62368=0;
+	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	CheckACINPowerOn();
 }
@@ -208,7 +208,7 @@ void SystemPowerInACPlugOut(void)
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
-			uCPU_Prochot_Cause.bit.F_AC_DC_Event=0;
+			CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 		}
 	}
 }
@@ -278,7 +278,7 @@ void ConfigACOut(void)
 
 #if (IEC62368_SUPPORT)
 	uSys_Misc1.bit.F_Thrm_62368=0;
-	uCPU_Prochot_Cause.bit.Safety_62368=0;
+	u8CPU_Prochot_Cause.bit.Safety_62368=0;
 #endif
 }
 

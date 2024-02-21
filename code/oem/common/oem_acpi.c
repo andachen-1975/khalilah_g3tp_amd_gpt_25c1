@@ -1647,7 +1647,7 @@ void Hook_Setup_68_reg(void)
 
 #if (TYPEC_PD_TYPE & RTK_PD)
 	case RTK_PD:
-		uPD_HiRes_Status.bit.NeedSetPD_0x51Reg = 1;
+		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 		break;
 #endif
 	}

@@ -374,7 +374,7 @@ UINT8 KernelTimerEventPending(void)
 		}
 
 		/* PS/2 device pending */
-		if (IS_MASK_SET(PSSTS1, SS) 
+		if (IS_MASK_SET(PSSTS1, SS)
 //			|| IS_MASK_SET(PSSTS2, SS) || IS_MASK_SET(PSSTS3, SS)
 			)
 		{
@@ -655,7 +655,7 @@ void CS_User_Absent(void)
 
 				if (u16PanelOff_LEDOff_Time==0)
 				{
-					uKBLed_Event.bit.F_CS_Leave_LED=1;
+					SET_MASK(u8KBLed_Event,CS_Leave_LED);
 					CAPLED_OFF();
 					/*
 					 *  check if time out flag/Tablet flag/CS mode flag was be set!!
@@ -674,7 +674,7 @@ void CS_User_Absent(void)
 				u8CS_Absent_Status = 0x01;
 				Fan1FullOff();
 				Fan2FullOff();
-				uKBLed_Event.bit.F_CS_Leave_LED=1;
+				SET_MASK(u8KBLed_Event,CS_Leave_LED);
 				CAPLED_OFF();
 				EnterKBLedOffState();
 
@@ -804,7 +804,7 @@ void ChkCsExitVar(void)
 			&& (uHP_WMI0.bit.F_SysScreen)				/* screen on */
 			&& (!uEVT_MGR_Status.bit.F_evt_lid) 			/* lid on */
 			&& (!uKBTPD_Misc.bit.F_KBDisableBySensor)	/* clamshell mode */
-			&& (uKBLed_Event.bit.F_CS_Leave_LED))
+			&& (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)))
 		{
 			LED_DimmingMode_Disable();
 			TurnOnAllLED();

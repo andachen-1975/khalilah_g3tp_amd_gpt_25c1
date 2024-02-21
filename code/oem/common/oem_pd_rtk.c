@@ -4923,7 +4923,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 		if (ubSys_Misc2.bit.F_HighResolutionMode)
 		{
 			/* F10 setting is enable  (EC ram 0x368 bit7 is 1) */
-			if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+			if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 			{
 				/* Set PD to "Enable" HI_RES(high resolution). */
 				if (i2c_rt_lpm_set_vdo(1,0))
@@ -4944,7 +4944,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 						}
 
 						u8RTK_PD_HiRes_Time = 0;
-						uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+						CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 					}
 				}
 			}
@@ -4952,7 +4952,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 		else
 		{
 			/* F10 setting is disable(lost CMOS of default)  (EC ram 0x368 bit7 is 0) */
-			if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+			if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 			{
 				/* Set PD to "Disable" HI_RES(high resolution). */
 				if (i2c_rt_lpm_set_vdo(0,0))
@@ -4971,7 +4971,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 						}
 
 						u8RTK_PD_HiRes_Time = 0;
-						uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+						CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 					}
 				}
 			}
@@ -4983,7 +4983,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 	if (ubSys_Misc2.bit.F_HighResolutionMode)
 	{
 		/* F10 setting is enable  (EC ram 0x368 bit7 is 1) */
-		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 		{
 			/* Set PD to "Enable" HI_RES(high resolution). */
 			if (i2c_rt_lpm_set_vdo(1,0))
@@ -5004,7 +5004,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 					}
 
 					u8RTK_PD_HiRes_Time = 0;
-					uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+					CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 				}
 			}
 		}
@@ -5012,7 +5012,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 	else
 	{
 		/* F10 setting is disable  (EC ram 0x368 bit7 is 0) */
-		if (uPD_HiRes_Status.bit.NeedSetPD_0x51Reg)
+		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
 		{
 			/* Set PD to "Disable" HI_RES(high resolution). */
 			if (i2c_rt_lpm_set_vdo(0,0))
@@ -5031,7 +5031,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 					}
 
 					u8RTK_PD_HiRes_Time = 0;
-					uPD_HiRes_Status.bit.NeedSetPD_0x51Reg=0;
+					CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 				}
 			}
 		}

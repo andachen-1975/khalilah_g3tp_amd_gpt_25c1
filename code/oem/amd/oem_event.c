@@ -186,7 +186,7 @@ void KeyboardDisable(void)
 	/* 1: KB disable by Sensor fusion. flag = 1 */
 	uKBTPD_Misc.bit.F_KBDisableBySensor=1;
 	CAPLED_OFF();
-	uKBLed_Event.bit.F_Tablet_Leave_LED=1;
+	SET_MASK(u8KBLed_Event,Tablet_Leave_LED);
 
 	if (SystemIsS0)
 	{
@@ -251,9 +251,9 @@ void KeyboardEnable(void)
 	/* 0: KB enable by Sensor fusion. flag = 0 */
 	uKBTPD_Misc.bit.F_KBDisableBySensor=0;
 
-	if (uKBLed_Event.bit.F_Tablet_Leave_LED)
+	if (IS_MASK_SET(u8KBLed_Event,Tablet_Leave_LED))
 	{
-		uKBLed_Event.bit.F_Tablet_Leave_LED=0;
+		CLEAR_MASK(u8KBLed_Event,Tablet_Leave_LED);
 	}
 
 	/* Restore the Caps LED status */
@@ -386,7 +386,7 @@ void AdapterOut(void)
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
-		uCPU_Prochot_Cause.bit.F_AC_DC_Event=1;
+		SET_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 
 		/*
 		 * if use Prochot Duty to reduce performance!!
@@ -609,7 +609,7 @@ UINT8 GetACInStatus(void)
  */
 void AdapterIn_QK(void)
 {
-	uCharger_Status.bit.F_NVDC_Disable_Charger=0;
+	CLEAR_MASK(u8Charger_Status,NVDC_Disable_Charger);
 	u8NVDC_DisCharge_Time = 0;
 }
 
@@ -618,7 +618,7 @@ void AdapterIn_QK(void)
  */
 void AdapterOut_QK(void)
 {
-	uCharger_Status.bit.F_NVDC_Disable_Charger=0;
+	CLEAR_MASK(u8Charger_Status,NVDC_Disable_Charger);
 	u8NVDC_DisCharge_Time = 0;
 }
 
@@ -635,12 +635,12 @@ UINT8 GetPSWStatus(void)
 #endif
 	UINT8 new_state=0;
 
-	if (uEC_PwrBtn_Init_Status.bit.F_PWRbuttonPressed)
+	if (IS_MASK_SET(u8EC_PwrBtn_Init_Status,PWRbuttonPressed))
 	{
 		EVT_RamDebug(0x84);
 		new_state = 1;
 		PSW_DEBOUNCE = T_PSW_DEBOUNCE;
-		uEC_PwrBtn_Init_Status.bit.F_PWRbuttonPressed=0;
+		CLEAR_MASK(u8EC_PwrBtn_Init_Status,PWRbuttonPressed);
 	}
 	else
 	{
@@ -1243,7 +1243,7 @@ void LID_Close(void)
 		}
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=1;
+		SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
 	}
 	EVT_RamDebug(0xA1);
 
@@ -1347,7 +1347,7 @@ void LID_Open(void)
 		}
 	}
 
-	uKBLed_Event.bit.F_KB_BL_OFF_BY_Lid=0;
+	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
 
 #ifdef UART_DEBUG
 	UartMsgLidStatus(0);
@@ -1441,7 +1441,7 @@ void Barrel_ID_Check(void)
 						Adp150_IN();
 #if (ISL9241)
 						/* add charger ISL9241 control flow for 150W adapter */
-						uCharger_Status.bit.F_ChargerIsBypassMode=0;
+						CLEAR_MASK(u8Charger_Status,ChargerIsBypassMode);
 						u8ByPass_Step = 0x00;
 #endif
 					}

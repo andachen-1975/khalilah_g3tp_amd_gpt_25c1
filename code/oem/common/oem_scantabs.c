@@ -1080,15 +1080,15 @@ void HotKey_Fn_F11(UINT8 event)
 
 #ifdef HP_CONNECTEDSTANDBY
 		/* Service F11 key backlit function!! */
-		if (((!uKBLed_Event.bit.F_CS_Leave_LED)
-			&& (!uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout))
-			|| ((!uKBLed_Event.bit.F_CS_Leave_LED)
-			&& (uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout)
+		if (((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+			&& (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout)))
+			|| ((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+			&& (IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
 			&& (u8KBLed_Status_Last == KBBL_OFF)))
 #else
 		/* Service F11 key backlit function!! */
-		if ((!uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout)
-			||((uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout)
+		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
+			||((IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
 			&&(u8KBLed_Status_Last == KBBL_OFF)))
 #endif /*HP_CONNECTEDSTANDBY*/
 		{
@@ -1114,7 +1114,7 @@ void HotKey_Fn_F11(UINT8 event)
 		{
 			/* recovery status after timeout */
 			e0_prefix_code(0x3F, event);        // E0 5F
-			uKBLed_Event.bit.F_CS_Leave_LED=0;
+			CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 		}
 #else
 		else
