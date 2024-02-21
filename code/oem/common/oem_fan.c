@@ -853,7 +853,7 @@ void FanInitOff(void)
 	u16Target_RPM2 = 0x0000;
 	u16Target_0P8_RPM1 = 0x0000;
 	u16Target_0P8_RPM2 = 0x0000;
-	u8Fan_QuickStart_Status.byte = 0;
+	u8Fan_QuickStart_Status = 0;
 
 	/* Clear the number of consecutive errors */
 	u8Fan_Error_Time = 0;
@@ -1261,31 +1261,31 @@ void CheckFanError(void)
 
 	if (u16Target_RPM1 == 0)
 	{
-		uFan_Status.bit.F_Fan1_Stall = 0;
-		uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed = 0;
+		CLEAR_MASK(u8Fan_Status,Fan1_Stall);
+		CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
 	}
 	else
 	{
 		if (u16Fan1_Speed == 0)
 		{
-			uFan_Status.bit.F_Fan1_Stall=1;
-			uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed=0;
+			SET_MASK(u8Fan_Status,Fan1_Stall);
+			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
 		}
 		else
 		{
-			uFan_Status.bit.F_Fan1_Stall=0;
+			CLEAR_MASK(u8Fan_Status,Fan1_Stall);
 #if (SUPPORT_FAN_90A)
 			if (u16Fan1_Speed < u16Target_0P8_RPM1)
 			{
-				uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed=1;
+				SET_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed=0;
+				CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
 			}
 
 #else
-			uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed=0;
+			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
 #endif
 		}
 	}
@@ -1297,44 +1297,44 @@ void CheckFanError(void)
 
 		if (u16Target_RPM2 == 0)
 		{
-			uFan_Status.bit.F_Fan2_Stall=0;
-			uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=0;
+			CLEAR_MASK(u8Fan_Status,Fan2_Stall);
+			CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 		}
 		else
 		{
 			if (u16Fan2_Speed == 0)
 			{
-				uFan_Status.bit.F_Fan2_Stall=1;
-				uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=0;
+				SET_MASK(u8Fan_Status,Fan2_Stall);
+				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				uFan_Status.bit.F_Fan2_Stall=0;
+				CLEAR_MASK(u8Fan_Status,Fan2_Stall);
 #if (SUPPORT_FAN_90A)
 
 				if (u16Fan2_Speed < u16Target_0P8_RPM2)
 				{
-					uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=1;
+					SET_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 				}
 				else
 				{
-					uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=0;
+					CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 				}
 
 #else
-				uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=0;
+				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 #endif
 			}
 		}
 	}
 	else
 	{
-		uFan_Status.bit.F_Fan2_Stall=0;
-		uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed=0;
+		CLEAR_MASK(u8Fan_Status,Fan2_Stall);
+		CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
 	}
 
 	/* Check if fan is supposed to be running but has stalled */
-	if (((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0)) && (uFan_Status.byte != 0))
+	if (((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0)) && (u8Fan_Status != 0))
 	{
 
 #if (SUPPORT_FAN_90A)
@@ -1342,8 +1342,8 @@ void CheckFanError(void)
 		 * Add Fan speed error counts is current error status indicates not
 		 * reach target speed
 		 */
-		if ((uFan_Status.bit.F_Fan1_Not_Reach_Target_Speed) ||
-			(uFan_Status.bit.F_Fan2_Not_Reach_Target_Speed))
+		if (IS_MASK_SET(u8Fan_Status,Fan1_Not_Reach_Target_Speed) ||
+			IS_MASK_SET(u8Fan_Status,Fan2_Not_Reach_Target_Speed))
 		{
 			u8FanSpeed_Error_Time++;
 		}
@@ -1353,7 +1353,7 @@ void CheckFanError(void)
 		if ((u8Fan_Error_Time < NUM_FAN_FAIL_CHECK) && (!u8Fan_LogLock))
 		{
 			/*Store real time Fan_status register value*/
-			FanStatusLog[u8Fan_Error_Time] = uFan_Status.byte;
+			FanStatusLog[u8Fan_Error_Time] = u8Fan_Status;
 			Fan1TachSet[u8Fan_Error_Time] = u16Target_RPM1;
 			Fan1TachRead[u8Fan_Error_Time] = u16Fan1_Speed;
 
@@ -1411,11 +1411,11 @@ void CheckFanError(void)
 		{
 			/* Fan already stall over 3 seconds */
 			if ((u8Fan_Error_Time != 0) && (u8Fan_Error_Time % 3 == 0) &&
-				(uFan_Status.bit.F_Fan1_Stall || uFan_Status.bit.F_Fan2_Stall))
+				(IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
 			{
 				/* Suppose Fan in lock mode, try enable FanQuickStart function */
-				u8Fan_QuickStart_Status.byte = 0;
-				u8Fan_QuickStart_Status.bit.F_Fan_QuickStart_Enable = 1;
+				u8Fan_QuickStart_Status = 0;
+				SET_MASK(u8Fan_QuickStart_Status,Fan_QuickStart_Enable);
 			}
 		}
 	}
@@ -1483,41 +1483,41 @@ void ResetFanErrorLog(void)
  */
 void FanQuickStart(void)
 {
-	if (u8Fan_QuickStart_Status.bit.F_Fan_QuickStart_Enable)
+	if (IS_MASK_SET(u8Fan_QuickStart_Status,Fan_QuickStart_Enable))
 	{
-		if ((u8Fan_QuickStart_Status.byte & 0x7F) == 0)
+		if ((u8Fan_QuickStart_Status & 0x7F) == 0)
 		{
-			if (uFan_Status.bit.F_Fan1_Stall)
+			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
 			{
 				SetFan1Value(0);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (uFan_Status.bit.F_Fan2_Stall)
+				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
 				{
 					SetFan2Value(0);
 				}
 			}
 
-			u8Fan_QuickStart_Status.byte++;
+			u8Fan_QuickStart_Status++;
 		}
 		else
 		{
-			if (uFan_Status.bit.F_Fan1_Stall)
+			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
 			{
 				SetFan1Value(u8Fan_Init_Value);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (uFan_Status.bit.F_Fan2_Stall)
+				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
 				{
 					SetFan2Value(u8Fan_Init_Value);
 				}
 			}
 
-			u8Fan_QuickStart_Status.byte = 0;
+			u8Fan_QuickStart_Status = 0;
 		}
 	}
 }

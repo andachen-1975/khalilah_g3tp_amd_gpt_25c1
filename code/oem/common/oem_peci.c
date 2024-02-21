@@ -1939,7 +1939,7 @@ void PECI_PowerCtrlCenter(void)
 		return;
 	}
 
-	if (uPSB_Cmd_Status.bit.F_SrvPECIStress)
+	if (IS_MASK_SET(u8PSB_Cmd_Status,SrvPECIStress))
 	{
 		if (++u8PSB_Timer >=0x02)   // 10 ms
 		{
@@ -2073,13 +2073,13 @@ void ProcessPSTCmd(void)
 
 			if (PECI_Stress_Buf[F_PSB_STOP_ON_ERROR]!=0x00)
 			{
-				uPSB_Cmd_Status.bit.F_SrvPECIStress=0;
+				CLEAR_MASK(u8PSB_Cmd_Status,SrvPECIStress);
 			}
 		}
 	}
 	else
 	{
-		uPSB_Cmd_Status.bit.F_SrvPECIStress=0;
+		CLEAR_MASK(u8PSB_Cmd_Status,SrvPECIStress);
 	}
 }
 
@@ -2091,7 +2091,7 @@ void PECI_PSTIssueCmd(void)
 	u32PECI_Error_Count = 0;
 	u8PSB_Timer = 0;
 	u8PSB_Rep_Interval_Time = 0;
-	uPSB_Cmd_Status.bit.F_SrvPECIStress=1;
+	SET_MASK(u8PSB_Cmd_Status,SrvPECIStress);
 	u32PSB_Repeat_Cycle = (*((UINT32 *)PECI_Stress_Buf));
 }
 
@@ -2190,7 +2190,7 @@ void PECI_PSTReadStatus(void)
 
 	if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)
 	{
-		PMC3Output(uPSB_Cmd_Status.byte);
+		PMC3Output(u8PSB_Cmd_Status);
 	}
 
 	StopECWaitTimer();              // Disable timer1
@@ -2202,7 +2202,7 @@ void PECI_PSTReadStatus(void)
 void PECI_ClearPSTVariables(void)
 {
 	u8PSB_Timer = 0;
-	uPSB_Cmd_Status.byte = 0;
+	u8PSB_Cmd_Status = 0;
 	u8PSB_Rep_Interval_Time = 0;
 	u32PSB_Repeat_Cycle = 0;
 	u8PSB_RDBuf_Index = 0;
