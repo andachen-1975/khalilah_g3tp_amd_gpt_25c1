@@ -664,7 +664,7 @@ void DelayTask500ms(void)
 		if (!u8Cs_Exit_SyncRTC)
 		{
 			ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-			uRTC_Misc.bit.F_EC_RTC_QEventUpdate=1;
+			SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 		}
 	}
 
@@ -766,7 +766,7 @@ void Hook_Timer1SecEventA(void)
  */
 void Hook_Timer1SecEventB(void)
 {
-	
+
 	if (SystemIsS0)
 	{
 #if (TEMP_SENSOR_SUPPORT)

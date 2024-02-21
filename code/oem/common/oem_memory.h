@@ -2654,20 +2654,12 @@ typedef struct _PeakShift_Cmd
 #define u8PsTime_DayOfWeek      ECMEM_U8(OEMRAM9+0x3D)
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _PeakShift_Status
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_GlobalEnable:       1;	/* bit0 1: if Peak Power Shift Feature is enabled */
-        FIELD F_DisableAdapter:     1;	/* bit1 1: if Peak Shift (AC dhould be disabled) */
-        FIELD F_DisableCharging:    1;	/* bit2 1: if charging should be disabled (if battery has capacity) */
-        FIELD F_PowerLoss:          1;	/* bit3 1: if EC Peak Power Shift data erased due to EC reset */
-        FIELD F_DisableTimeOfDay:   1;	/* bit4 1: indicates that time should not be updated since it is in the process of being set */
-        FIELD reserved: 	        3;	/* bit5-bit7 */
-    } bit;
-}U_PeakShift_Status;
-#define uPsTime_Status          (*((U_PeakShift_Status *)(OEMRAM9+0x3E)))
+#define	u8PsTime_Status         ECMEM_U8(OEMRAM9+0x3E)
+#define PS_GlobalEnable         BIT0	/* bit0 1: if Peak Power Shift Feature is enabled */
+#define PS_DisableAdapter       BIT1	/* bit1 1: if Peak Shift (AC dhould be disabled) */
+#define PS_DisableCharging      BIT2	/* bit2 1: if charging should be disabled (if battery has capacity) */
+#define PS_PowerLoss          	BIT3    /* bit3 1: if EC Peak Power Shift data erased due to EC reset */
+#define PS_DisableTimeOfDay     BIT4	/* bit4 1: indicates that time should not be updated since it is in the process of being set */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define	u8PsTime_BatCapLimit    ECMEM_U8(OEMRAM9+0x3F)
@@ -2806,20 +2798,12 @@ typedef struct _T_DEVICE_INFO
 #define u8ET2_Reg_L				ECMEM_U8(OEMRAM9+0xCB)
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _bRTC_Misc
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_EC_RTC_Calibrated:      1;	/* bit0 1: EC RTC was calibrated. */
-        FIELD F_EC_RTC_Calibrating:     1;	/* bit1 1: EC RTC is calibrating. */
-        FIELD F_EC_RTC_QEventUpdate:    1;	/* bit2 1: EC QEvent to sync RTC */
-        FIELD F_EC_RTC_Add:             1;	/* bit3 */
-        FIELD F_EC_RTC_Sub:             1;	/* bit4 */
-        FIELD reserved: 	            6;	/* bit[7:5] */
-    } bit;
-}U_bRTC_Misc;
-#define uRTC_Misc               (*((U_bRTC_Misc *)(OEMRAM9+0xCC)))
+#define u8RTC_Misc              ECMEM_U8(OEMRAM9+0xCC)
+#define EC_RTC_Calibrated       BIT0    /* bit0 1: EC RTC was calibrated. */
+#define EC_RTC_Calibrating      BIT1	/* bit1 1: EC RTC is calibrating. */
+#define EC_RTC_QEventUpdate     BIT2	/* bit2 1: EC QEvent to sync RTC */
+#define EC_RTC_Add              BIT3	/* bit3 */
+#define EC_RTC_Sub              BIT4	/* bit4 */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u8RTC_Sec_Calibration   ECMEM_U8(OEMRAM9+0xCD)

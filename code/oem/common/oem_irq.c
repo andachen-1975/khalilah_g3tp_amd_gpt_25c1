@@ -963,7 +963,7 @@ void ISR_CODE_OEM Hook_IRQ_INT12_WKO26(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
 {
-	 
+
 }
 
 /**
@@ -978,8 +978,8 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 {
-	 
- 
+
+
 }
 
 /**
@@ -1032,7 +1032,7 @@ void ISR_CODE_OEM Hook_IRQ_INT17_WKO24(void)
 #if !defined(CONFIG_ESPI_INTERFACE) && !defined(CONFIG_ESPI_NON_VIRTUAL_WIRE)
 	CLEAR_MASK(IER2, Int_WKO24);
 	ISR2 = Int_WKO24;
-	WUESR2 = 0x10;	 
+	WUESR2 = 0x10;
 
 	SET_MASK(IER2, Int_WKO24);
 #endif /* !CONFIG_ESPI_INTERFACE && !CONFIG_ESPI_NON_VIRTUAL_WIRE*/
@@ -1624,7 +1624,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	ISR7 = Int_ET2Intr;				/* Write to clear external timer 2 interrupt */
 
 	/* Exit if time is being set via ECRAM commands */
-	if (uPsTime_Status.bit.F_DisableTimeOfDay)
+	if (IS_MASK_SET(u8PsTime_Status,PS_DisableTimeOfDay))
 	{
 		SET_MASK(IER7, Int_ET2Intr);	/* Enable external timer 2 interrupt */
 		return;
@@ -1651,18 +1651,18 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 	if (SystemIsS5 || SystemIsDS5)	/* S5 */
 	{
-		if (uRTC_Misc.bit.F_EC_RTC_Add)
+		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Add))
 		{
 			u8PsTime_Second+=u8RTC_Cal_Offset;
-			uRTC_Misc.bit.F_EC_RTC_Add=0;
+			CLEAR_MASK(u8RTC_Misc,EC_RTC_Add);
 		}
 
-		if (uRTC_Misc.bit.F_EC_RTC_Sub)
+		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Sub))
 		{
 			if (u8PsTime_Second>u8RTC_Cal_Offset)
 			{
 				u8PsTime_Second-=u8RTC_Cal_Offset;
-				uRTC_Misc.bit.F_EC_RTC_Sub=0;
+				CLEAR_MASK(u8RTC_Misc,EC_RTC_Sub);
 			}
 		}
 	}
@@ -1701,7 +1701,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 			u8RTC_30Sec_H2R = 0x0F;
 			u8RTC_30Sec_HR = 0x00;
 			u8RTC_30Sec_LR = 0x00;
-			uRTC_Misc.byte = 0x00;
+			u8RTC_Misc = 0x00;
 		}
 #endif
 		ET2CNTLH2R = 0x00;
@@ -1715,7 +1715,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 		u8PsTime_Minute ++;
 		u16PsTime_MinuteOfDay++;	   /* Increment minute of the day (0 to 1439) */
 
-		if (uRTC_Misc.bit.F_EC_RTC_Calibrating)
+		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
 		{
 			u8Mins_Calibration++;
 
@@ -1729,15 +1729,15 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 				}
 
 				ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-				uRTC_Misc.bit.F_EC_RTC_QEventUpdate=1;
+				SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 				//SysRamDebug(0x31);
 			}
 			else if (u8Mins_Calibration==30)
 			{
-				if (!uRTC_Misc.bit.F_EC_RTC_Calibrated)
+				if (IS_MASK_CLEAR(u8RTC_Misc,EC_RTC_Calibrated))
 				{
 					ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-					uRTC_Misc.bit.F_EC_RTC_QEventUpdate=1;
+					SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 					//SysRamDebug(0x32);
 				}
 			}
@@ -1754,7 +1754,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 #endif
 
 	/* IOIC */
-	if (uRTC_Misc.bit.F_EC_RTC_Calibrating)
+	if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
 	{
 		u8RTC_Sec_Calibration = u8PsTime_Second;
 		u8RTC_Min_Calibration = u8PsTime_Minute;
@@ -2579,7 +2579,7 @@ void ISR_CODE_OEM Hook_IRQ_INT114_WKO109(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT115_WKO110(void)
 {
- 
+
 }
 
 /**
@@ -3170,21 +3170,21 @@ void ISR_CODE_OEM Hook_IRQ_INT156_Null(void)
 void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 {
 #ifdef HP_CONNECTEDSTANDBY
-	
+
 		if (u8Host_CS_Flag)
 		{
 			uEC_CS_Wake_Source.bit.F_EvtExtTmr=1;
 		}
-	
+
 #endif /* (HP_CONNECTEDSTANDBY) */
-	
+
 #if (HP_LID_BAT_STORAGE_MODE)
-	
+
 		if (u16WakeSet_AutoStorage)
 		{
 			u8AutoStorage_Wake = u16WakeSet_AutoStorage/32;
 		}
-	
+
 #endif
 
 }
@@ -3229,7 +3229,7 @@ void ISR_CODE_OEM Hook_IRQ_INT159_PLL(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT175_ET4(void)
 {
- 
+
 }
 
 /**

@@ -53,11 +53,11 @@ void InitPeakShiftData(void)
 		}
     }
 	/* Clear all status bits */
-	uPsTime_Status.byte = 0;
+	u8PsTime_Status = 0;
 	/* Indicate any data sent to EC has been erased */
-	uPsTime_Status.bit.F_PowerLoss = 1;
+	SET_MASK(u8PsTime_Status,PS_PowerLoss);
 	/* disable timer update */
-	//uPsTime_Status.bit.F_DisableTimeOfDay = 1;
+	// SET_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
 	/* Default low battery state allowed */
 	u8PsTime_BatCapLimit = 0xFF;
 }
@@ -77,7 +77,7 @@ void SetPeakShiftData(void)
 		{
 			/* 0~27 for one week setting */
             u16PeakShift_Data[u8PsTime_DataIndex] = u16PsTime_Data;
-			uPsTime_Status.bit.F_PowerLoss = 0;
+			CLEAR_MASK(u8PsTime_Status,PS_PowerLoss);
 		}
 		else if (u8PsTime_DataIndex == 28)
 		{
@@ -98,7 +98,7 @@ void SetPeakShiftData(void)
 
 			u8PsTime_DayOfWeek = i;
 			u8PsTime_Second = u16PsTime_Data >> 8;
-            uPsTime_Status.bit.F_DisableTimeOfDay = 0;
+            CLEAR_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
 			Hook_HostSyncRTCTime();
 		}
 		else if (u8PsTime_DataIndex == 30)
@@ -107,15 +107,15 @@ void SetPeakShiftData(void)
 			/* Bit0 for GlobalEnable */
             if (u16PsTime_Data & 0x0001)
 			{
-				uPsTime_Status.bit.F_GlobalEnable = 1;
+				SET_MASK(u8PsTime_Status,PS_GlobalEnable);
 			}
 			else
 			{
 				/* Disable PeakShift Function */
-				uPsTime_Status.bit.F_GlobalEnable = 0;
+				CLEAR_MASK(u8PsTime_Status,PS_GlobalEnable);
 			}
 
-			if (!uPsTime_Status.bit.F_GlobalEnable)
+			if (IS_MASK_CLEAR(u8PsTime_Status,PS_GlobalEnable))
 			{
 				/* clear all data to FF */
 				InitPeakShiftData();
@@ -148,7 +148,7 @@ void SetPeakShiftData(void)
 		else if (u8PsTime_DataIndex == (30+128))
 		{
 			/* (128+30) for read GlobalEnable update */
-            u16PsTime_Data = uPsTime_Status.byte;
+            u16PsTime_Data = u8PsTime_Status;
 		}
 		else if (u8PsTime_DataIndex == (31+128))
 		{
@@ -158,7 +158,7 @@ void SetPeakShiftData(void)
 		else if (u8PsTime_DataIndex == 0xFF)
 		{
 			/* 0xFF for stop EcTime update */
-			uPsTime_Status.bit.F_DisableTimeOfDay=1;
+			SET_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
 		}
 	}
 }
@@ -171,7 +171,7 @@ void SetPeakShiftData(void)
 void UpdateTimeOfDay(unsigned Interval)
 {
    // Exit if time is being set via ECRAM commands
-   if (uPsTime_Status.bit.F_DisableTimeOfDay)
+   if (IS_MASK_SET(u8PsTime_Status,PS_DisableTimeOfDay))
        return;
 
    //
@@ -215,10 +215,10 @@ void GetPeakShiftState(void)
 {
 	UINT8 u8_pstime_active;
 
-	if (!uPsTime_Status.bit.F_GlobalEnable)
+	if (IS_MASK_CLEAR(u8PsTime_Status,PS_GlobalEnable))
 	{
-		uPsTime_Status.bit.F_DisableAdapter = 0;
-		uPsTime_Status.bit.F_DisableCharging = 0;
+		CLEAR_MASK(u8PsTime_Status,PS_DisableAdapter);
+		CLEAR_MASK(u8PsTime_Status,PS_DisableCharging);
 	}
 	else /* Feature is enabled so check if crossed a start/end time and set status */
 	{
@@ -242,11 +242,11 @@ void GetPeakShiftState(void)
          */
 		if (u8_pstime_active && !CheckPeakShiftBatLow())
 		{
-			uPsTime_Status.bit.F_DisableAdapter=1;
+			SET_MASK(u8PsTime_Status,PS_DisableAdapter);
 		}
 		else
 		{
-			uPsTime_Status.bit.F_DisableAdapter=0;
+			CLEAR_MASK(u8PsTime_Status,PS_DisableAdapter);
 		}
 
 		/*
@@ -258,11 +258,11 @@ void GetPeakShiftState(void)
 			&& ((u16PsTime_MinuteOfDay <  PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_Start)
             || (u16PsTime_MinuteOfDay >= PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_End))))
 		{
-			uPsTime_Status.bit.F_DisableCharging=1;
+			SET_MASK(u8PsTime_Status,PS_DisableCharging);
 		}
 		else
 		{
-			uPsTime_Status.bit.F_DisableCharging=0;
+			CLEAR_MASK(u8PsTime_Status,PS_DisableCharging);
 		}
 	}
 }

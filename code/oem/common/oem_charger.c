@@ -326,7 +326,7 @@ void ChargerMethod(void)
 			 * 1 : Enable battery learn mode
 			 */
 			if ((uPower_Flag1.bit.F_AC_Power_In) &&
-				(uBAT1_Misc.bit.F_force_discA || uPsTime_Status.bit.F_DisableAdapter))
+				(uBAT1_Misc.bit.F_force_discA || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
 			{
 				u16SBC_Control1 |= ((0x01)<<(BIT_Learn_Mode));
 			}
@@ -1518,7 +1518,7 @@ void ChargerManager(void)
 		 * without WMI/Factory requirment
 		 * EC standard charge process !!
 		 */
-		if (uPsTime_Status.bit.F_DisableAdapter)
+		if (IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter))
 		{
 			/*
 			 * Peak Shift disable adapter
@@ -1530,7 +1530,7 @@ void ChargerManager(void)
 				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 			}
 		}
-		else if (uPsTime_Status.bit.F_DisableCharging)
+		else if (IS_MASK_SET(u8PsTime_Status,PS_DisableCharging))
 		{
 			/*
 			 * Peak Shift diable charging
@@ -1557,7 +1557,7 @@ void ChargerManager(void)
 		{
 			SetChargerFlowState(PrepareCharge);
 		}
-#if 0	
+#if 0
 		else if (u8Charge_Proc_Step == MfgStopCharge && (!uBAT1_Chg_Status.bit.F_BlockBatMChrg))
 		{
 			SetChargerFlowState(PrepareCharge);

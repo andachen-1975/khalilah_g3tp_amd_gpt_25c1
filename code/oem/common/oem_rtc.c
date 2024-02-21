@@ -31,8 +31,8 @@
 void InitExternalTimer2(void)
 {
 #if (EC_RTC_TIMER_CAL_SUPPORT)
-	uRTC_Misc.bit.F_EC_RTC_Add=0;
-	uRTC_Misc.bit.F_EC_RTC_Sub=0;
+	CLEAR_MASK(u8RTC_Misc,EC_RTC_Add);
+	CLEAR_MASK(u8RTC_Misc,EC_RTC_Sub);
 	u8RTC_Cal_Delay_Offset=0x00;
 #endif
 	//RTC_125ms = 0;
@@ -59,7 +59,7 @@ void RtcTimeCounter(void)
 		u8PsTime_Hour ++;
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 
-		if (uRTC_Misc.bit.F_EC_RTC_Calibrated)
+		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrated))
 		{
 			// if(SystemNotS0) 							// S3, S4, or S5
 			if (SystemIsS5 || SystemIsDS5)             	// S5
@@ -75,19 +75,19 @@ void RtcTimeCounter(void)
 					{
 						if (uMplt_Misc.bit.F_ACE_15)
 						{
-							uRTC_Misc.bit.F_EC_RTC_Sub=1;
+							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 							u8RTC_Cal_Offset=12;
 						}
 						else
 						{
 							if (uAT6_Patch.bit.F_FullKeys)
 							{
-								uRTC_Misc.bit.F_EC_RTC_Add=1;
+								SET_MASK(u8RTC_Misc,EC_RTC_Add);
 								u8RTC_Cal_Offset=10;
 							}
 							else
 							{
-								uRTC_Misc.bit.F_EC_RTC_Add=1;
+								SET_MASK(u8RTC_Misc,EC_RTC_Add);
 								u8RTC_Cal_Offset=bRTC_Cal_Offset_Default;
 							}
 						}
@@ -96,19 +96,19 @@ void RtcTimeCounter(void)
 					{
 						if (uMplt_Misc.bit.F_ACE_15)
 						{
-							uRTC_Misc.bit.F_EC_RTC_Sub=1;
+							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 							u8RTC_Cal_Offset=16;
 						}
 						else
 						{
 							if (uAT6_Patch.bit.F_FullKeys)
 							{
-								uRTC_Misc.bit.F_EC_RTC_Sub=1;
+								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 								u8RTC_Cal_Offset=10;
 							}
 							else
 							{
-								uRTC_Misc.bit.F_EC_RTC_Sub=1;
+								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 								u8RTC_Cal_Offset=bRTC_Cal_Offset_Default;
 							}
 						}
@@ -159,7 +159,7 @@ void RtcTimeCounter(void)
 			*/
 		}
 
-		if (uRTC_Misc.bit.F_EC_RTC_Calibrating)
+		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
 		{
 			u8RTC_Min_Calibration = u8PsTime_Minute;
 			u8RTC_Hours_Calibration = u8PsTime_Hour;
@@ -271,9 +271,9 @@ void Hook_HostSyncRTCTime(void)
 	//----------------------------------------------------------------------------
 	//
 	//----------------------------------------------------------------------------
-	if (!uRTC_Misc.bit.F_EC_RTC_Calibrated)     // EC RTC timer need calibration.
+	if (IS_MASK_CLEAR(u8RTC_Misc,EC_RTC_Calibrated))     // EC RTC timer need calibration.
 	{
-		if (!uRTC_Misc.bit.F_EC_RTC_Calibrating)
+		if (IS_MASK_CLEAR(u8RTC_Misc,EC_RTC_Calibrating))
 		{
 			ResetCalibrationtime();
 		}
@@ -281,13 +281,13 @@ void Hook_HostSyncRTCTime(void)
 		{
 			if (u8Hours_Calibration<RTC_Max_bHours_Calibration)
 			{
-				if (uRTC_Misc.bit.F_EC_RTC_QEventUpdate)
+				if (IS_MASK_SET(u8RTC_Misc,EC_RTC_QEventUpdate))
 				{
 					GetdwReference_Time();
 					ECStartCalibrationtime();
-					uRTC_Misc.bit.F_EC_RTC_Calibrating=0;
-					uRTC_Misc.bit.F_EC_RTC_Calibrated=1;
-					uRTC_Misc.bit.F_EC_RTC_QEventUpdate=0;
+					CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
+					SET_MASK(u8RTC_Misc,EC_RTC_Calibrated);
+					CLEAR_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 				}
 			}
 
@@ -405,8 +405,8 @@ void ResetCalibrationtime(void)
 	u8RTC_Start_Hours_Calibration= u8PsTime_Hour;  // To sync start time of calibration.
 	u8Hours_Calibration = 0x00;
 	u8Mins_Calibration = 0x00;
-	uRTC_Misc.bit.F_EC_RTC_Calibrating=1;
-	uRTC_Misc.bit.F_EC_RTC_QEventUpdate=0;
+	SET_MASK(u8RTC_Misc,EC_RTC_Calibrating);
+	CLEAR_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 }
 
 //----------------------------------------------------------------------------

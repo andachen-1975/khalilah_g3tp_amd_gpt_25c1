@@ -1071,7 +1071,7 @@ void SetBatDisChgPin(void)
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
 		}
-		else if ((uBAT1_Misc3.bit.F_BAT_TYPE_Valid) && (uPsTime_Status.bit.F_DisableAdapter))
+		else if ((uBAT1_Misc3.bit.F_BAT_TYPE_Valid) && (IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);

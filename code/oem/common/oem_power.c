@@ -2033,7 +2033,7 @@ void OEM_S0_SXCommVar(void)
 	uSys_Misc1.bit.F_InitAMDVGA=0;
 
 #if (EC_RTC_TIMER_SUPPORT)
-	uRTC_Misc.bit.F_EC_RTC_Calibrating=0;
+	CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
 #endif
 
 #if (EC_PORT_80H_DEBUG)
