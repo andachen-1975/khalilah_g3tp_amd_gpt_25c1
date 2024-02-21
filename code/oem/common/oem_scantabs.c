@@ -432,11 +432,11 @@ void DisableMEHotkey_LWin(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey1=0;
+		CLEAR_MASK(u8Disable_ME_Hotkey,DME_Hotkey1);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey1=1;
+		SET_MASK(u8Disable_ME_Hotkey,DME_Hotkey1);
 	}
 }
 
@@ -444,11 +444,11 @@ void DisableMEHotkey_LArrow(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey2=0;
+		CLEAR_MASK(u8Disable_ME_Hotkey,DME_Hotkey2);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey2=1;
+		SET_MASK(u8Disable_ME_Hotkey,DME_Hotkey2);
 	}
 }
 
@@ -456,11 +456,11 @@ void DisableMEHotkey_RArrow(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey3=0;
+		CLEAR_MASK(u8Disable_ME_Hotkey,DME_Hotkey3);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uDisable_ME_Hotkey.bit.F_DME_Hotkey3=1;
+		SET_MASK(u8Disable_ME_Hotkey,DME_Hotkey3);
 	}
 }
 
@@ -484,7 +484,7 @@ void CheckDisableME(UINT8 matrix, UINT8 event)
 		}
 	}
 
-	uDisable_ME_Hotkey.byte=0x00;
+	u8Disable_ME_Hotkey=0x00;
 }
 
 void DCModeDelayPowerOn(void)
@@ -510,11 +510,11 @@ void FuncBSODHotkey_RCtrl(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey1=0;
+		CLEAR_MASK(u8BSOD_Hotkey,BSOD_Hotkey1);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey1=1;
+		SET_MASK(u8BSOD_Hotkey,BSOD_Hotkey1);
 	}
 }
 
@@ -522,11 +522,11 @@ void FuncBSODHotkey_RShift(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey2=0;
+		CLEAR_MASK(u8BSOD_Hotkey,BSOD_Hotkey2);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey2=1;
+		SET_MASK(u8BSOD_Hotkey,BSOD_Hotkey2);
 	}
 }
 
@@ -534,11 +534,11 @@ void FuncBSODHotkey_LWin(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey3=0;
+		CLEAR_MASK(u8BSOD_Hotkey,BSOD_Hotkey3);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey3=1;
+		SET_MASK(u8BSOD_Hotkey,BSOD_Hotkey3);
 	}
 }
 
@@ -546,11 +546,11 @@ void FuncBSODHotkey_Esc(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey4=0;
+		CLEAR_MASK(u8BSOD_Hotkey,BSOD_Hotkey4);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uBSOD_Hotkey.bit.F_BSOD_Hotkey4=1;
+		SET_MASK(u8BSOD_Hotkey,BSOD_Hotkey4);
 	}
 }
 
@@ -575,10 +575,10 @@ void CheckBSODHotKey(UINT8 matrix,UINT8 event)
 		}
 	}
 
-	if (uBSOD_Hotkey.byte==(uBSOD_Hotkey.bit.F_BSOD_Hotkey1+uBSOD_Hotkey.bit.F_BSOD_Hotkey2+uBSOD_Hotkey.bit.F_BSOD_Hotkey3+uBSOD_Hotkey.bit.F_BSOD_Hotkey4))
+	if (u8BSOD_Hotkey==(BSOD_Hotkey1+BSOD_Hotkey2+BSOD_Hotkey3+BSOD_Hotkey4))
 	{
 		PulsePCI_SERR();
-		uBSOD_Hotkey.byte=0x00;
+		u8BSOD_Hotkey=0x00;
 	}
 }
 
@@ -618,7 +618,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 
 	if (matrix == FnKeyID)
 	{
-		if (uMFP_Mode.bit.F_FnKeyScanCode)
+		if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
 		{
 			if (event != REPEAT_EVENT)
 			{
@@ -639,7 +639,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 
 	if (matrix == FnKey1ID)
 	{
-		if (uMFP_Mode.bit.F_FnKeyScanCode)
+		if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
 		{
 			if (event != REPEAT_EVENT)
 			{
@@ -689,7 +689,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 			CheckBiosDebugHotKey(table_entry, event); // BIOS debug mode
 		}
 
-		//if (IS_MASK_SET(uMFP_Mode, F_FnKeyScanCode))
+		//if (IS_MASK_SET(u8MPM_Mode, F_FnKeyScanCode))
 		{
 			CheckFnKeyPressed(table_entry,event);       // for MFP test.
 		}

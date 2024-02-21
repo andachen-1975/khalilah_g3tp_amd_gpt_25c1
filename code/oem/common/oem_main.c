@@ -962,7 +962,7 @@ void Hook_Timer1SecEventC(void)
 		Thermistor3_ADC();
 #endif
 
-		if (uThermal_Flag.bit.ThermalInitOK)
+		if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 		{
 			switch(u8Thermal_Id)
 			{
@@ -1315,7 +1315,7 @@ void ECAutoMation(void)
 #endif
 
 #if (HP_BAT_SAFETY_SUPPORT)
-				if ((uBAT1_Safty_Status.bit.F_SafyChgLock) &&
+				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock)) &&
 					((!uPower_Flag1.bit.adapter_pin) &&
 					((MBAT_RSOC <= 10)||(wBatTemp >T_SMB_58))))
 				{
@@ -1324,7 +1324,7 @@ void ECAutoMation(void)
 						u8BatLow_LED_Time = 0x0F;
 					}
 				}
-				else if ((!uBAT1_Safty_Status.bit.F_SafyChgLock) &&
+				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock)) &&
 						((!uPower_Flag1.bit.F_adapter_in) &&
 						((MBAT_RSOC <= u8BAT1_Boot_Cap)||(wBatTemp >T_SMB_58))))
 #else

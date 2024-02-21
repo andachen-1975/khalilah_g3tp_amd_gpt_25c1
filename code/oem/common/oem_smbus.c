@@ -106,12 +106,12 @@ void Hook_Temperature(void)
 	u8BAT1_Temp_H = (UINT8)(u16BAT1_Temp >> 8);
 
 #if (HP_BLTE_BEHAVIOR)
-	if (uBAT1_Misc5.bit.F_BAT_LowTempEnv)
+	if (IS_MASK_SET(u8BAT1_Misc5,BAT_LowTempEnv))
 	{
 		if (u16BAT1_Temp > T_SMB_10)
 		{
 			SetBatOcpMode();
-			uBAT1_Misc5.bit.F_BAT_LowTempEnv=0;
+			CLEAR_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 		}
 	}
 	else
@@ -126,7 +126,7 @@ void Hook_Temperature(void)
 			u16Bat_Ocp_HiLimit = Caltmp;
 			Caltmp = (u16Bat_Ocp_LoLimit * 7) /10;
 			u16Bat_Ocp_LoLimit = Caltmp;
-			uBAT1_Misc5.bit.F_BAT_LowTempEnv=1;
+			SET_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 		}
 	}
 #endif /*(HP_BLTE_BEHAVIOR)*/
@@ -143,7 +143,7 @@ void Hook_Status(void)
 	{
 		if (u8RSOC_Chg_High_Limit)
 		{
-			uHP_Sys_Flag.bit.F_FullyCharged=1;
+			SET_MASK(u8HP_Sys_Flag,HP_FullyCharged);
 		}
 	}
 #endif
@@ -434,7 +434,7 @@ void Hook_GSZ(void)
 void Error_GS(void)
 {
 	//SMBUS_RamDebug(0xE2);
-	CLEAR_MASK(GS_Status, F_GS_Support);          //[GS] Non-support GS thermal control
+	CLEAR_MASK(GS_Status, GS_Support);          //[GS] Non-support GS thermal control
 }
 
 void Hook_GSINT(void)
@@ -442,9 +442,9 @@ void Hook_GSINT(void)
 	/*
 	if((GS_UI_Info&0x01) == 0x01)
 	    DetectMobileMode();
-	else if(IS_MASK_SET(GS_Status, F_GS_MotionSta))
+	else if(IS_MASK_SET(GS_Status, GS_MotionState))
 	{
-	    CLEAR_MASK(GS_Status, F_GS_MotionSta);
+	    CLEAR_MASK(GS_Status, GS_MotionState);
 	    ECQEvent(Q_HD_SPIN_DN, SCIMODE_NORMAL);
 	    SMBUS_RamDebug(0x96);
 	}
@@ -495,11 +495,11 @@ void Read_IR_Sensor_Fail(void)
 	 * dynamic change to board sensor
 	 * change to board sensor(thermistor)
 	 */
-	if (uThermal_Flag.bit.ThermalInitOK)
+	if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 	{
 		if (++u8IR_Fail_Time >= 5)
 		{
-			uThermal_Flag.bit.ThermalInitOK=0;
+			CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
 			u8IR_Fail_Time = 0; //mark for debug
 			u8IR_Sensor_Temp = 0;
 			InitThermalTable2();    // re load fan table for board sensor use!!

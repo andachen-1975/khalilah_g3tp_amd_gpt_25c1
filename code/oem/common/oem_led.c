@@ -209,11 +209,11 @@ void ProcessBatteryLed(void)
 	{
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
-		if ((uBAT1_Sta_L.bit.F_Fully_chrg || uHP_Sys_Flag.bit.F_FullyCharged)
+		if ((uBAT1_Sta_L.bit.F_Fully_chrg || IS_MASK_SET(u8HP_Sys_Flag,HP_FullyCharged)) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
 #else
-		if ((uBAT1_Sta_L.bit.F_Fully_chrg)
+		if ((uBAT1_Sta_L.bit.F_Fully_chrg) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
 #endif /* (HP_BAT_CARE_SUPPORT) */
-			&& (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+
 		{
 			u8Bat_Led_Index = 0x03;       			/* Battery is Fully charge */
 		}

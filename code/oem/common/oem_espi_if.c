@@ -807,7 +807,7 @@ void EC_Chk_eSPI_Pltrst(void)
 		if (uEspi_Status.bit.F_VM_PLTRST_LOW)
 		{
 			uEspi_Status.bit.F_VM_PLTRST_LOW=0;
-			uEvtMgr_Status1.bit.F_LPCReset=1;
+			SET_MASK(u8EVT_Status1,LPCReset);
 		}
 	}
 }

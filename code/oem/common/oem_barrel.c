@@ -433,7 +433,7 @@ void  CheckAdapterID(void)
 		else
 		{
 #if (HP_BAT_SAFETY_SUPPORT)
-			if (!uBAT1_Safty_Status.bit.F_SafyChgLock)
+			if (IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
 			{
 				/* set AC ICON to enable */
 				SetACOnLine();

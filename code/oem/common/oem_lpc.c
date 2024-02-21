@@ -269,9 +269,9 @@ void HLPC_WriteProtectEnable3(void)
  */
 void LpcResetService(void)
 {
-	if (uEvtMgr_Status1.bit.F_LPCReset)
+	if (IS_MASK_SET(u8EVT_Status1,LPCReset))
 	{
-		uEvtMgr_Status1.bit.F_LPCReset=0;
+		CLEAR_MASK(u8EVT_Status1,LPCReset);
 		/*
 		 * GPD4 (PLTRST) ->
 		 * FLOW #1 : WKO[24] -> WUI4(WU24) -> INT17 (INT G2-1)

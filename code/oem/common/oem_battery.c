@@ -116,7 +116,7 @@ void ConfigBATOut(void)
 	uBAT1_Misc3.bit.F_BAT_LTemp=0;
 
 #if (HP_BLTE_BEHAVIOR)
-	uBAT1_Misc5.bit.F_BAT_LowTempEnv=0;
+	CLEAR_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 #endif
 
 	u16BAT1_Status=0;
@@ -174,7 +174,7 @@ void SetBatCSPModeEnable(void)
 
 	if (!bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, C_SET_CSP_MODE, &wTemp[0], SMBus_NoPEC))
 	{
-		uBAT1_CSP_Debug.bit.F_SET_CSP_ENABLE_FAIL=1;
+		SET_MASK(u8BAT1_CSP_Debug,SET_CSP_ENABLE_FAIL);
 	}
 }
 
@@ -191,7 +191,7 @@ void SetBatCSPModeDisable(void)
 
 	if (!bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, C_SET_CSP_MODE, &wTemp[0], SMBus_NoPEC))
 	{
-		uBAT1_CSP_Debug.bit.F_SET_CSP_DISABLE_FAIL=1;
+		SET_MASK(u8BAT1_CSP_Debug,SET_CSP_DISABLE_FAIL);
 	}
 }
 
@@ -208,20 +208,20 @@ void CheckBatCSPModeState(void)
 	{
 		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_GET_CSP_MODE, &u8BAT1_CSP_Status_L, SMBus_NoPEC))
 		{
-			uBAT1_CSP_Debug.bit.F_GET_CSP_STATUS_FAIL=1;
+			SET_MASK(u8BAT1_CSP_Debug,GET_CSP_STATUS_FAIL);
 			return;
 		}
 
-		if (uBAT1_CSP_Status_L.bit.F_bat_csp_actived)
+		if (IS_MASK_SET(u8BAT1_CSP_Status_L,bat_csp_actived))
 		{
-			uBAT1_CSP_STA.bit.F_BCU_BAT_CSP_ACTIVED=1;
+			SET_MASK(u8BAT1_CSP_STA,BCU_BAT_CSP_ACTIVED);
 		}
 		else
 		{
-			uBAT1_CSP_STA.bit.F_BCU_BAT_CSP_ACTIVED=0;
+			CLEAR_MASK(u8BAT1_CSP_STA,BCU_BAT_CSP_ACTIVED);
 		}
 
-		if ((uBAT1_CSP_Status_L.bit.F_bat_csp_enable) != (uBAT1_Misc3.bit.F_BAT_CSP_SCU_EN))
+		if (IS_MASK_SET(u8BAT1_CSP_Status_L,bat_csp_enable) != (uBAT1_Misc3.bit.F_BAT_CSP_SCU_EN))
 		{
 			if (uBAT1_Misc3.bit.F_BAT_CSP_SCU_EN)
 			{
@@ -237,8 +237,8 @@ void CheckBatCSPModeState(void)
 	{
 		u8BAT1_CSP_Status_L = 0;
 		u8BAT1_CSP_Status_H = 0;
-		uBAT1_CSP_STA.byte = 0;
-		uBAT1_CSP_Debug.byte = 0;
+		u8BAT1_CSP_STA = 0;
+		u8BAT1_CSP_Debug = 0;
 	}
 }
 
@@ -249,9 +249,9 @@ void GetBatCSPExtInfo(void)
 {
 	UINT8 bTemp [2];
 
-	if (uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_EN)
+	if (IS_MASK_SET(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN))
 	{
-		uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_EN=0;
+		CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
 		if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
 		{
 			/*
@@ -265,22 +265,22 @@ void GetBatCSPExtInfo(void)
 				/*
 				 * Step 2: Read Block Data by Command 0x23
 				 */
-				uBAT1_CSP_Debug.bit.F_SET_CSP_EXT_INFO_FAIL=0;
+				CLEAR_MASK(u8BAT1_CSP_Debug,SET_CSP_EXT_INFO_FAIL);
 				if (bRSMBusBlock(SmBat_Ch, SMbusRBK, SmBat_Addr, 0x23, &BatCSPExtInfo[0],28))
 				{
-					uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_DONE=1;
-					uBAT1_CSP_Debug.bit.F_GET_CSP_EXT_INFO_FAIL=0;
+					SET_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
+					CLEAR_MASK(u8BAT1_CSP_Debug,GET_CSP_EXT_INFO_FAIL);
 					u8BAT1_CSP_DataStatus = READ_CSP_DATA_DONE;
 				}
 				else
 				{
-					uBAT1_CSP_Debug.bit.F_GET_CSP_EXT_INFO_FAIL=1;
+					SET_MASK(u8BAT1_CSP_Debug,GET_CSP_EXT_INFO_FAIL);
 					u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
 				}
 			}
 			else
 			{
-				uBAT1_CSP_Debug.bit.F_SET_CSP_EXT_INFO_FAIL=1;
+				SET_MASK(u8BAT1_CSP_Debug,SET_CSP_EXT_INFO_FAIL);
 				u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
 			}
 		}
@@ -303,8 +303,8 @@ void ClrBatCSPExtInfo(void)
 		BatCSPExtInfo[i] = 0;
 	}
 
-	uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_EN=0;
-	uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_DONE=0;
+	CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
+	CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
 }
 #endif
 
@@ -677,20 +677,20 @@ void CheckBatteryRSOC(void)
 {
 	if (u8RSOC_Chg_High_Limit)
 	{
-		if (!uHP_Sys_Flag.bit.F_FullyCharged)
+		if (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged))
 		{
 			if (u8bBAT1_Rsoc >= u8RSOC_Chg_High_Limit)
 			{
 				if (u8RSOC_Chg_High_Limit!=100)
 				{
-					uHP_Sys_Flag.bit.F_FullyCharged=1;
+					SET_MASK(u8HP_Sys_Flag,HP_FullyCharged);
 					Transfer2TerminateChrg();
 				}
 			}
 		}
 		else if (u8bBAT1_Rsoc < u8RSOC_Chg_Low_Limit)
 		{
-			uHP_Sys_Flag.bit.F_FullyCharged=0;
+			CLEAR_MASK(u8HP_Sys_Flag,HP_FullyCharged);
 		}
 		else
 		{
@@ -1959,7 +1959,7 @@ void ClearSystemIBuffer(void)
 	u8YSI_Index = 0;
 	u8Throttle_On_Time = 0;
 	u16Throttle_Off_Time = 0;
-	uSystem_Status.bit.F_SysTurboOff=0;
+	CLEAR_MASK(u8System_Status,SysTurboOff);
 }
 
 /*

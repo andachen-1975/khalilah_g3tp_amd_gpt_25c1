@@ -77,7 +77,7 @@ UINT8 InitThermalChip_TI_TMP007(void)
 	else
 	{
 		initOK = 0x01;
-		uThermal_Flag.bit.ThermalInitOK=1;
+		SET_MASK(u8Thermal_Flag,ThermalInitOK);
 	}
 
 	return (initOK);
@@ -173,7 +173,7 @@ UINT8 InitThermalChip(void)
 	/* Thermal Init OK. */
 	return (initOK);
 #else
-	//	uThermal_Flag.bit.ThermalInitOK=1;
+	//	SET_MASK(u8Thermal_Flag,ThermalInitOK);
 	/* Thermal Init OK. */
 	return (1);
 #endif

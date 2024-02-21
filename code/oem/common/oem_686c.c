@@ -528,7 +528,7 @@ void Hook_686C_Cmd_89(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x89);
-	uEvtMgr_Status1.bit.F_EC_SW_Mirror = 1;
+	SET_MASK(u8EVT_Status1,EC_SW_Mirror);
 }
 
 /*
@@ -1242,7 +1242,7 @@ void Hook_686C_Cmd_60Data(void)
 		}
 		else
 		{
-			//	uHP_Sys_Flag.bit.F_FullyCharged=0;
+			//	CLEAR_MASK(u8HP_Sys_Flag,HP_FullyCharged);
 		}
 	}
 }
@@ -1267,8 +1267,8 @@ void Hook_686C_Cmd_61Data(void)
 			break;
 
 		case 0x04:
-			uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_EN=1;
-			uBAT1_CSP_Misc.bit.F_GET_CSP_EXT_INFO_DONE=0;
+			SET_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
+			CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
 			u8BAT1_CSP_DataStatus = READ_CSP_DATA_RUNNING;
 			break;
 
@@ -1625,13 +1625,13 @@ void Hook_686C_Cmd_3FData(void)
 		switch (PM2Data[0])
 		{
 		case 1:	/* Enable Fn scan code */
-			uMFP_Mode.bit.F_FnKeyScanCode = 1;
+			SET_MASK(u8MPM_Mode,FnKeyScanCode);
 			uSys_Misc1.bit.F_ActionMode = 0;
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
-			uMFP_Mode.bit.F_FnKeyScanCode = 0;
+			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 			uSys_Misc1.bit.F_ActionMode = 1;
 			PM2DO = 0xFA;
 			break;
@@ -1639,7 +1639,7 @@ void Hook_686C_Cmd_3FData(void)
 		case 0x0F:
 			u8_MFG_status_temp = 0;
 
-			if (uMFP_Mode.bit.F_FnKeyScanCode)
+			if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
 			{
 				u8_MFG_status_temp |= BIT0;
 			}

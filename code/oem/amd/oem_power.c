@@ -560,7 +560,7 @@ UINT8 PF_PCH_PROCHOT_OFF(void)//S0 to Sx, Sx to S0
  */
 UINT8 G3_Pch_Rsmrst_On(void)
 {
-	if (!uEvtMgr_Status1.bit.F_EC_SW_Mirror)
+	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
 		RSMRST_ON();
 	}
@@ -573,7 +573,7 @@ UINT8 G3_Pch_Rsmrst_On(void)
  */
 UINT8 G3_Pch_Power_Off(void)
 {
-	if (!uEvtMgr_Status1.bit.F_EC_SW_Mirror)
+	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
 		SLP_SUS_ON_OFF();
 
@@ -603,7 +603,7 @@ UINT8 G3_Pch_Power_Off(void)
 UINT8 G3_Espi_Reset_On(void)
 {
 //#if (ESPI_INTERFACE_SUPPORT)
-//	if (!uEvtMgr_Status1.bit.F_EC_SW_Mirror)
+//	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 //	{
 //		RSTS &= 0x3F;
 //	}
@@ -615,7 +615,7 @@ UINT8 G3_Espi_Reset_On(void)
 UINT8 G3_Espi_Reset_Complete(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
-	if (!uEvtMgr_Status1.bit.F_EC_SW_Mirror)
+	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
 		RSTS &= 0x3F;
 		WNCKR = 0x00;               // Delay 15.26 us
@@ -1039,7 +1039,7 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8TPD_Mode = F_TP_Enable;           /* Default enable touch pad */
 	u8Touchpad_Mode_Last = u8TPD_Mode;
-	uDisable_ME_Hotkey.byte=0x00;
+	u8Disable_ME_Hotkey=0x00;
 	u16Dealy_Prime_Off=0x00;
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
@@ -1053,16 +1053,16 @@ void OEM_SX_S0CommVar(void)
 	HLPC_WriteProtectEnable3();
 #endif
 #ifdef HP_GenerateBSODByHotkey
-	uBSOD_Hotkey.byte = 0x00;
+	u8BSOD_Hotkey = 0x00;
 #endif
 #ifdef HP_GSensor
 	u8GS_Bx_Threshold=0x03;
 	u8GS_Mobile_Time=0x02;
 #endif
 	u8ROSC_Low = 0x00;
-	uGSensor_Status.bit.F_GS_Support=1;          //[GS] support Cool Sense
-	uGSensor_Status.bit.F_CoolSenseSupport=1;    //[GS] support Cool Sense
-	uGSensor_Status.bit.F_GS_MotionSta=1;        //[GS]
+	SET_MASK(u8GSensor_Status,GS_Support);    		//[GS] support Cool Sense
+	SET_MASK(u8GSensor_Status,CoolSenseSupport);    //[GS] support Cool Sense
+	SET_MASK(u8GSensor_Status,GS_MotionState);      //[GS]
 	ubSys_Misc2.bit.F_PollGS=1;              		//Auto Polling GS in S0
 	uPower_Flag1.bit.F_enter_SUS=0;
 	// AC mode in DeepSleep, wake up system every 120 second
@@ -1150,7 +1150,7 @@ void SX_S0CommVar(void)
 //	DACPWRDN=0x00;
 //#endif
 	OEM_SX_S0CommVar();
-	uEvtMgr_Status1.bit.F_wait_PSW_off=0;   // Re-debounce power button for passing DNBSWON to PCH
+	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);   	// Re-debounce power button for passing DNBSWON to PCH
 	uBAT1_Chg_Status.bit.F_BlockBatMChrg=0;   	// for ship mode disable charger
 	uBAT1_Status.bit.F_bat_ship_error=0;           	// ship mode for SMBus error
 	ubRtm_Event.bit.F_StopSmBus=0;          	//
@@ -1172,11 +1172,11 @@ void SX_S0CommVar(void)
 	// Check KB_BL_DET pin to notify BIOS system is support KBD backlit or not!!
 	if (Read_KB_BL_DET())
 	{	// Support KBD backlit sku!!
-		uSystem_Status.bit.F_KBBL_Support=1;
+		SET_MASK(u8System_Status,KBLED_Support);
 	}
 	else
 	{	// Non-KBD backlit sku!!
-		uSystem_Status.bit.F_KBBL_Support=0;
+		CLEAR_MASK(u8System_Status,KBLED_Support);
 	}
 
 	// reset VGADx state buffer!!
@@ -1337,22 +1337,22 @@ void OEM_S0_SXCommVar(void)
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	uPower_Flag1.bit.F_enter_SUS=0;
-	uDevice_Status.bit.F_TP_ON_Check=0;
+	CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	ClearPCUVariables(1);                           // clear BatDebug and F_force_discA
 	uPowerSeq_Flag.bit.F_EC_Request_S0S5=0;
 	u16EC_S0_To_S5_WDT = 0x00;
 	u8EC_S0_To_S5_Retry = 0x00;
-	uDisable_ME_Hotkey.byte=0x00;
+	u8Disable_ME_Hotkey=0x00;
 	uBAT1_Status.bit.F_bat_S3_critical=0;
-	uMFP_Mode.bit.F_FnKeyScanCode = 0;
+	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	// Follow spec
 	S0_SXTurnOffLED();
 	Fan1FullOff();
 	Fan2FullOff();
-	uGSensor_Status.bit.F_GS_MotionSta=0;
+	CLEAR_MASK(u8GSensor_Status,GS_MotionState);
 
 #ifdef HP_GenerateBSODByHotkey
-	uBSOD_Hotkey.byte = 0x00;
+	u8BSOD_Hotkey = 0x00;
 #endif
 
 	u8BIOS_Cmd =0;
@@ -1759,7 +1759,7 @@ void DoPowerStatus(void)
 			while(ITE_DBG00);
 			#endif
 			// for TPC and TPT
-			if (uHP_Sys_Flag.bit.F_SysVeryHot2)
+			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
 			{
 				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
 			}
@@ -2132,7 +2132,7 @@ UINT8 CheckEnterDeepSleep(void)
 
 #endif
 
-	if (uEvtMgr_Status1.bit.F_wait_PSW_off)  // power switch pressed
+	if (IS_MASK_SET(u8EVT_Status1,Wait_PSW_Off))  // power switch pressed
 	{
 		result = 0x01;
 	}
@@ -2168,7 +2168,7 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 #if (Support_I2C_TRANSFER_TUNNEL)
-	if(uSystem_Status.bit.F_TBTUpdate)
+	if(IS_MASK_SET(u8System_Status,TBTUpdate))
 	{
 		/*
 		 * To avoid EC enter sleep when need update TBT
@@ -2178,7 +2178,7 @@ UINT8 CheckEnterDeepSleep(void)
 #endif
 
 	/*
-	 * if(uSystem_Status.bit.F_TBTUpdate)	// add to avoid EC enter sleep when need update TBT
+	 * if(IS_MASK_SET(u8System_Status,TBTUpdate))	// add to avoid EC enter sleep when need update TBT
 	 * result = 0x01;
 	 */
 #ifdef HP_BAT_STORAGE_MODE
@@ -2779,8 +2779,8 @@ void Hook_LPCRST(void)
 #ifdef PECI_SUPPORT
 	PECI_SetFunctionDelay(PECI_DelayTime);  	// Delay 5sec   // 5000(5000*1ms)
 #endif
-	uDevice_Status.bit.F_TP_ON_Check=0;
-	uMFP_Mode.bit.F_FnKeyScanCode = 0;
+	CLEAR_MASK(u8Device_Status,TP_ON_Check);
+	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	u8TPD_Mode = F_TP_Enable;               	// Default enable touch pad
 	u8Touchpad_Mode_Last = u8TPD_Mode;
 #ifdef HP_WRITE_PROTECT
@@ -2791,7 +2791,7 @@ void Hook_LPCRST(void)
 #endif
 	uPower_Flag2.bit.F_QuickWebMode=0;
 	uPower_Flag3.bit.F_EC_QuickWeb_On=0;
-	uGSensor_Status.bit.F_GS_MotionSta=0;
+	CLEAR_MASK(u8GSensor_Status,GS_MotionState);
 	uSys_Misc1.bit.F_AMDInitOK=0;
 	uSys_Misc1.bit.F_InitAMDVGA=0;
 	u8Mfg_Charge_Flow &= 0x0F;                        // Reset Mfg charge mode
@@ -2964,7 +2964,7 @@ void SystemStateManager(void)
 		break;
 
 	case SYSTEM_EC_WDTRST:
-		if (uEvtMgr_Status1.bit.F_EC_SW_Mirror)
+		if (IS_MASK_SET(u8EVT_Status1,EC_SW_Mirror))
 		{
 			Code_Mirror();
 		}
@@ -3718,7 +3718,7 @@ void Oem_CamCtrl(void)
 
 				//CLEAR_MASK(GCR34,CAMINCTL);
 				//u8Shutter_Gatting_Time = 30;
-				if (uMFP_Mode.bit.F_FnKeyScanCode) //Fn right key
+				if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode)) //Fn right key
 				{
 					e0_prefix_(0x1D, MAKE_EVENT);            // E0 11
 				}

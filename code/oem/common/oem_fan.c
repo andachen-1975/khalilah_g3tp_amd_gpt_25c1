@@ -825,7 +825,7 @@ void FanInitOn(void)
 	u8CPU_Temp_Index = 0x00;
 #endif
 
-	if (uThermal_Flag.bit.DaulCoreThermalSensor)
+	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		/*
 		 * The ram for CPU core #2 Temperature
@@ -881,9 +881,9 @@ void FanInitOff(void)
 	u8CPU_TjMax = 0x00;
 	u8CPU_TjMax_Read_Time = 0x00;
 	u8IR_Fail_Time = 0;
-	uThermal_Flag.bit.ThermalInitOK=0;
-	uThermal_Flag.bit.ReadCPUError=0;
-	uThermal_Flag.bit.DaulCoreThermalSensor=0;
+	CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
+	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
+	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	ubRtm_Event.bit.F_Cpu2Hot=0;
 	ubRtm_Event.bit.F_Gpu2Hot=0;
 	// ubRtm_Event.bit.Gpu2HotThrot=0;
@@ -1553,7 +1553,7 @@ void MonitorCPUTemprature(void)
 	UINT8 CPUTemperature;
 
 	CPUTemperature = u8CPU_AVG_Temp;
-	if (uThermal_Flag.bit.DaulCoreThermalSensor)
+	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		CPUTemperature = (u8CPU_AVG_Temp > u8CPU2_RTL_Temp) ? u8CPU_AVG_Temp : u8CPU2_RTL_Temp++;
 	}
@@ -1564,14 +1564,14 @@ void MonitorCPUTemprature(void)
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (uHP_Sys_Flag.bit.F_SysVeryHot2))
+	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2)))
 	{
 		u16CPU_Hot_Time++;
 		if (u16CPU_Hot_Time >= CpuTooHotTimer_LID)
 		{
 			/* Reset counter */
 			u16CPU_Hot_Time = 0x00;
-			if (uHP_Sys_Flag.bit.F_SysVeryHot2)
+			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
 			{
 				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
 			}
@@ -1603,7 +1603,7 @@ void TemperaturChangeQevent(void)
 	UINT8 CPUTemperature;
 
 	CPUTemperature = u8CPU_AVG_Temp;
-	if (uThermal_Flag.bit.DaulCoreThermalSensor)
+	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		CPUTemperature = u8CPU_AVG_Temp > u8CPU2_RTL_Temp ? u8CPU_AVG_Temp : (u8CPU2_RTL_Temp);
 	}
@@ -1807,7 +1807,7 @@ void SetDebugModeCPUTemperature(void)
 	{
 		u8CPU_AVG_Temp = u8CPU_Dbg_Temp;
 
-		if (uThermal_Flag.bit.DaulCoreThermalSensor)
+		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 		{
 			u8CPU2_RTL_Temp = u8CPU_Dbg_Temp;
 		}
@@ -1816,7 +1816,7 @@ void SetDebugModeCPUTemperature(void)
 	{
 		u8CPU_AVG_Temp = u8Fan1_Pwm_Diag;
 
-		if (uThermal_Flag.bit.DaulCoreThermalSensor)
+		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 		{
 			u8CPU2_RTL_Temp = u8Fan1_Pwm_Diag;
 		}
@@ -1825,7 +1825,7 @@ void SetDebugModeCPUTemperature(void)
 #if (EC_CPU_85_SUPPORT)
 	u8CPU_AVG_Temp = FAIL_CPU_TEMP;
 
-	if (uThermal_Flag.bit.DaulCoreThermalSensor)
+	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		u8CPU2_RTL_Temp = FAIL_CPU_TEMP;
 	}
@@ -1976,7 +1976,7 @@ void DoDptfIntEvent(void)
  */
 UINT8 Oem_OtiIRInit(void)
 {
-	uThermal_Flag.bit.ThermalInitOK=1;
+	SET_MASK(u8Thermal_Flag,ThermalInitOK);
 	return 1;
 }
 

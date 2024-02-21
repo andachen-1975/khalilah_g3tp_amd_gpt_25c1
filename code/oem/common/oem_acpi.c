@@ -1001,7 +1001,7 @@ void Hook_Acpi_Cmd86_Enter_Acpi(void)
 	ResetSCIEvent();
 	uSys_Misc1.bit.F_ACPI_OS = 1;
 	/*
-	 * uHP_Sys_Flag.bit.F_Dim_Recover=0;
+	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;
 	 */
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
@@ -1038,7 +1038,7 @@ void Hook_Acpi_Cmd89_Soft_Mirror(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x89);
-	uEvtMgr_Status1.bit.F_EC_SW_Mirror = 1;
+	SET_MASK(u8EVT_Status1,EC_SW_Mirror);
 }
 
 /*
@@ -1306,7 +1306,7 @@ void Hook_Acpi_CmdB4_Bat_Safy_Charge(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xB4);
-	uBAT1_Safty_Status.bit.F_SafyChgLock=0;
+	CLEAR_MASK(u8BAT1_Safty_Status,SafyChgLock);
 	CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
 	Oem_TriggerS0S5(SC_ACPICmdB4, TurnOffRVCC);
 	u8EC_Auto_Power_On = 1;

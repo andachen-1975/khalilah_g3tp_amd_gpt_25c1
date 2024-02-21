@@ -35,7 +35,7 @@
  *
  */
 void SetLPCClockFreeRun(void)
-{	
+{
 	#ifndef CONFIG_ESPI_INTERFACE
 	GPCRH0 = OUTPUT;
 	CLEAR_MASK(GPDRH,BIT(0));
@@ -459,11 +459,11 @@ void Oem_GetBatterySaftyLock(void)
 	Do_SPI_Read_ID();
 	SPIBuffer[0] = 0xff;
 	Do_SPI_Read_256Bytes(SPIBuffer,EC_BATLCOK_ADDR);
-	uBAT1_Safty_Status.bit.F_SafyChgLock=0;
+	CLEAR_MASK(u8BAT1_Safty_Status,SafyChgLock);
 
 	if (SPIBuffer[0]==1)
 	{
-		uBAT1_Safty_Status.bit.F_SafyChgLock=1;
+		SET_MASK(u8BAT1_Safty_Status,SafyChgLock);
 		if (BRAM[61]==0x55 && u8ShutDown_Cause == SC_ExtWatchDog)
 		{
 			BRAM[61]=0x00;

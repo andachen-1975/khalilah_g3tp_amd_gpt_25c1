@@ -238,7 +238,7 @@ void ChargerMethod(void)
 				(u8Smart_Adpater_Status == 0x01))
 			{
 				/* Enable hybrid power boost */
-				uSystem_Status.bit.F_HybridBoostOff=0;
+				CLEAR_MASK(u8System_Status,HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else if ((!uBAT1_Misc3.bit.F_BAT_TYPE_Valid) ||
@@ -248,7 +248,7 @@ void ChargerMethod(void)
 					(!uPower_Flag1.bit.F_adapter_in))
 			{
 				/* Disable hybrid power boost */
-				uSystem_Status.bit.F_HybridBoostOff=1;
+				SET_MASK(u8System_Status,HybridBoostOff);
 				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}
 
@@ -338,7 +338,7 @@ void ChargerMethod(void)
 			/*
 			 * BIT[6] : hybrid power boost (turbo mode)
 			 */
-			if (!uSystem_Status.bit.F_HybridBoostOff)
+			if (IS_MASK_CLEAR(u8System_Status,HybridBoostOff))
 			{	/* Enable hybrid power boost bit */
 				u16SBC_Control1 &= ~((0x01)<<BIT_Turbo);
 			}
@@ -1184,10 +1184,10 @@ void CheckBatTemp4Fast(void)
 	if ((u16BAT1_Temp < T_SMB_45) && (u16BAT1_Temp > T_SMB_0)
 		&& (!uBAT1_Status.bit.F_bat_destroy)
 		&& (u16BAT1_Chg_Curr!=0)
-		&& (!uHP_Sys_Flag.bit.F_FullyCharged))
+		&& (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged)))
 #else
 	if ((u16BAT1_Temp < T_SMB_45) && (u16BAT1_Temp > T_SMB_0)
-		&& (!uHP_Sys_Flag.bit.FullyCharged)
+		&& (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged))
 		&& (u16BAT1_Chg_Curr != 0))
 #endif
 	{
@@ -1444,7 +1444,7 @@ void ChargerManager(void)
 			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 
 #if (HP_BAT_SAFETY_SUPPORT)
-			if (uBAT1_Safty_Status.bit.F_SafyChgLock)
+			if (IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
 			{
 				if ((u8WMI_Charge_Mode&0xC0)==0x40)
 				{
@@ -1476,7 +1476,7 @@ void ChargerManager(void)
 		 * Battery Learning command
 		 */
 #if (HP_BAT_SAFETY_SUPPORT)
-		if (uBAT1_Safty_Status.bit.F_SafyChgLock)
+		if (IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
 		{
 			u8Mfg_Charge_Flow = 0;
 			SetChargerFlowState(SafyLockCharge);
@@ -1547,7 +1547,7 @@ void ChargerManager(void)
 		else if ((!uBAT1_Chg_Status.bit.F_bat_InCharge)
 			&& (!uBAT1_Sta_L.bit.F_Fully_chrg)
 			&& (u16BAT1_Chg_Curr!=0)
-			&& (!uHP_Sys_Flag.bit.F_FullyCharged))
+			&& (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged)))
 			/* Add for swelling issue */
 #else
 		else if ((!uBAT1_Chg_Status.bit.F_bat_InCharge)
@@ -1585,7 +1585,7 @@ void ChargerManager(void)
 	}
 
 #if (HP_BAT_SAFETY_SUPPORT)
-	if (uBAT1_Safty_Status.bit.F_SafyChgLock)
+	if (IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
 	{
 		SetChargerFlowState(SafyLockCharge);
 	}
@@ -1609,7 +1609,7 @@ void ChargerManager(void)
 	case SafyLockCharge:
 		if (SystemIsS0)
 		{
-			if (uBAT1_Safty_Status.bit.F_SaftChgLockatFirst)
+			if (IS_MASK_SET(u8BAT1_Safty_Status,SaftChgLockatFirst))
 			{
 				SF_force_discA=1;
 

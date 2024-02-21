@@ -684,7 +684,7 @@ void Monitor_S3_WakeSource(void)
 //------------------------------------------------------------------------------
 void Enable_WUI4(void)
 {
-	uEvtMgr_Status1.bit.F_LPCReset=0;
+	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD2 = ALT;
 	SET_MASK(WUEMR2, BIT4);     // Falling-edge trigger WUI4
 	WUESR2 = BIT4;
@@ -700,7 +700,7 @@ void Enable_WUI4(void)
 //------------------------------------------------------------------------------
 void Disable_WUI4(void)
 {
-	uEvtMgr_Status1.bit.F_LPCReset=0;
+	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD2 = INPUT;
 	CLEAR_MASK(IER2,BIT1);      // Disable WU4 interrupt
 	//SET_MASK(ISR2,BIT1);      // Write to clear WU4 interrupt
@@ -716,7 +716,7 @@ void Disable_WUI4(void)
 //------------------------------------------------------------------------------
 void Enable_WUI63(void)
 {
-	uEvtMgr_Status1.bit.F_LPCReset=0;
+	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD4 = ALT;
 	SET_MASK(WUEMR11, BIT7);     // Falling-edge trigger WUI4
 	WUESR11 = BIT7;
@@ -730,7 +730,7 @@ void Enable_WUI63(void)
 //------------------------------------------------------------------------------
 void Disable_WUI63(void)
 {
-	uEvtMgr_Status1.bit.F_LPCReset=0;
+	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD4 = INPUT;
 	CLEAR_MASK(IER14,BIT4);      // Disable WU4 interrupt
 	ISR14 = BIT4;                // Write to clear WU4 interrupt

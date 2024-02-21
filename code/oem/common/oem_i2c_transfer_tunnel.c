@@ -303,7 +303,7 @@ void PDFWupdateReset(void)
 	BYTE i;
 #endif
 
-	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && (uSystem_Status.bit.F_TBTUpdate))
+	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && IS_MASK_SET(u8System_Status,TBTUpdate))
 	{
 		// is PD chipset is C version!!
 		if (u8PD_TBT_Update_RST_Time!=0x00)

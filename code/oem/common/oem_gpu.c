@@ -100,7 +100,7 @@ void IRTempManager(void)
 	{
 		if (uSys_Misc1.bit.F_VGAUMA)
 		{
-			if (uThermal_Flag.bit.ThermalInitOK)
+			if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 			{
 
 #ifdef HP_CONNECTEDSTANDBY

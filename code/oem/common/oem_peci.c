@@ -914,7 +914,7 @@ UINT8 PECI_ReadPowerLimit2(void)
 //-----------------------------------------------------------------------------
 void AddReadCPUErrorCUNT(void)
 {
-	if (!uThermal_Flag.bit.ReadCPUError)
+	if (IS_MASK_CLEAR(u8Thermal_Flag,ReadCPUError))
 	{
 		if (++u8CPU_Temp_FailCount>=MAX_CPU_FAIL_TIMES)
 		{
@@ -924,7 +924,7 @@ void AddReadCPUErrorCUNT(void)
 			    case CPU_Tjmax_85W:
 			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_85W;
 
-			        if(uThermal_Flag.bit.DaulCoreThermalSensor))
+			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
 			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_85W;
 			        }
@@ -933,7 +933,7 @@ void AddReadCPUErrorCUNT(void)
 			    case CPU_Tjmax_90W:
 			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_90W;
 
-			        if(uThermal_Flag.bit.DaulCoreThermalSensor)
+			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
 			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_90W;
 			        }
@@ -942,7 +942,7 @@ void AddReadCPUErrorCUNT(void)
 			    case CPU_Tjmax_100W:
 			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_100W;
 
-			        if(uThermal_Flag.bit.DaulCoreThermalSensor)
+			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
 			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_100W;
 			        }
@@ -951,7 +951,7 @@ void AddReadCPUErrorCUNT(void)
 			    case CPU_Tjmax_105W:
 			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_105W;
 
-			        if(uThermal_Flag.bit.DaulCoreThermalSensor)
+			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
 			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_105W;
 			        }
@@ -960,14 +960,14 @@ void AddReadCPUErrorCUNT(void)
 			    default:
 			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_100W;
 
-			        if(uThermal_Flag.bit.DaulCoreThermalSensor)
+			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
 			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_100W;
 			        }
 			        break;
 			}
 			*/
-			uThermal_Flag.bit.ReadCPUError=1;
+			SET_MASK(u8Thermal_Flag,ReadCPUError);
 		}
 	}
 }
@@ -977,7 +977,7 @@ void AddReadCPUErrorCUNT(void)
 void ResetReadCPUErrorCUNT(void)
 {
 	u8CPU_Temp_FailCount = 0x00;
-	uThermal_Flag.bit.ReadCPUError=0;
+	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 }
 //  ----------------------------------------------------------------------------
 //  The function of PECI3.0 CPU temperature read
