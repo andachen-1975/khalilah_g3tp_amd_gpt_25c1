@@ -518,7 +518,7 @@ void EnableSysProtect(void)
 	u8OCP_Peak_Time = 0;
 	ClearCurrentBuffer();
 
-	if (!uFeature_Flag.bit.F_DisOCP)
+	if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 	{
 #if (OCP_DPL1_SUPPORT)
 		OCP_DPL1(DPL1_StepUp);
@@ -559,7 +559,7 @@ void DisableSysProtect(void)
 
 	if (off)
 	{
-		if (!uFeature_Flag.bit.F_DisOCP)
+		if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 		{
 #if	(OCP_DPL1_SUPPORT)
 			OCP_DPL1(DPL1_StepDn);
@@ -680,7 +680,7 @@ void ClearCurrentBuffer(void)
  */
 void SendOvpOffEvent(void)
 {
-	if (!uFeature_Flag.bit.F_DisOCP)
+	if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 	{
 #if (OCP_DPL1_SUPPORT)
 		OCP_DPL1(DPL1_StepDn);

@@ -538,7 +538,7 @@ void OemFWInitialize(void)
 
 #if (TYPEC_PD_ROMLESS)
 	u8PDMode_status = 0x11;
-	uPD_RomLess_Proc.bit.F_PD_HasSPI=0;
+	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 	PD_GetPDFlashStatus(0);
 #endif
 

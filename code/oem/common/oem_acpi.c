@@ -259,7 +259,7 @@ UINT8 Hook_ReadMapECSpace(UINT8 MapIndex)
 {
 	Tmp_XPntr=(UINT8 *)(ECRAM+MapIndex);
 
-	if (uDisplay_Debug_Message.bit.F_EC_62_66)
+	if (IS_MASK_SET(u8Display_Debug_Message,EC_62_66))
 	{
 		Write_Message_Buffer(Read_ECRAM_I,MapIndex);
 		Write_Message_Buffer(Read_ECRAM_D,*Tmp_XPntr);
@@ -368,7 +368,7 @@ void Hook_WriteMapECSpace(UINT8 MapIndex, UINT8 data1)
 		*Tmp_XPntr = data1;
 	}
 
-	if (uDisplay_Debug_Message.bit.F_EC_62_66)
+	if (IS_MASK_SET(u8Display_Debug_Message,EC_62_66))
 	{
 		Write_Message_Buffer(Write_ECRAM_I, MapIndex);
 		Write_Message_Buffer(Write_ECRAM_D, data1);

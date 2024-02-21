@@ -1239,7 +1239,7 @@ void HotKey_Fn_DOWN(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_LEFT(UINT8 event)
 {
-	if (uFeature_Flag.bit.F_DisTurboBoost)
+	if (IS_MASK_SET(u8Feature_Flag,DisTurboBoost))
 	{
 		if (event == MAKE_EVENT)
 		{
@@ -1266,7 +1266,7 @@ void HotKey_Fn_LEFT(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_RIGHT(UINT8 event)
 {
-	if (uFeature_Flag.bit.F_DisTurboBoost)
+	if (IS_MASK_SET(u8Feature_Flag,DisTurboBoost))
 	{
 		if (event == MAKE_EVENT)
 		{

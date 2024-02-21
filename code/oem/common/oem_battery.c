@@ -620,7 +620,6 @@ void CheckSMBusStatus(void)
 	else
 	{
 #if 0
-/* Owen will checking , because "PollBat1IdentifyData" will detect always  */
 		if (bRWSMBus(SMbusCh1, SMbusRW, SmBat_Addr,C_RSOC, &u8BAT1_RSOC_L, 0))    // Re-try reading smbus
 		{
 			if (u8BAT1_Id_Task_Flag!=0xFF)

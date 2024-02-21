@@ -2887,7 +2887,7 @@ typedef struct _BAT_Info_Data_Buffer
 } U_BAT_Info_Data_Buffer;
 #define uBAT_Info_Data          (*((U_BAT_Info_Data_Buffer *)(OEMRAMA+0x20)))
 #define Bat1_MaxErr             uBAT_Info_Data.u8BAT_MaxErr
-#define BAT1_Cycle_Count        uBAT_Info_Data.u8BAT_Cycle_Count
+#define Bat1_Cycle_Count        uBAT_Info_Data.u8BAT_Cycle_Count
 #define Bat1_Date               uBAT_Info_Data.u8BAT_Date
 #define Bat1_Spec               uBAT_Info_Data.u8BAT_Spec
 #define Bat1_Chem               uBAT_Info_Data.u8BAT_Chem
@@ -2908,34 +2908,18 @@ typedef struct _BAT_Info_Data_Buffer
 #endif
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _Feature_Flag
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_DisOCP:         1;	/* bit0 1: Disable OCP */
-        FIELD F_DisTurboBoost:  1;	/* bit1 1: Disable Turbo boost On/Off */
-        FIELD reserved: 	    6;	/* bit[7:2] */
-    } bit;
-}U_Feature_Flag;
-#define uFeature_Flag            (*((U_Feature_Flag *)(OEMRAMA+0x96)))
+#define	u8Feature_Flag	        ECMEM_U8(OEMRAMA+0x96)
+#define DisOCP                  BIT0    /* bit0 1: Disable OCP */
+#define DisTurboBoost           BIT1	/* bit1 1: Disable Turbo boost On/Off */
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _Display_Debug_Message
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_IKB_60_64:      1;	/* bit0 */
-        FIELD F_EC_62_66:       1;	/* bit1 */
-        FIELD F_PS2_DATA:       1;	/* bit2 */
-        FIELD F_PD_Debug:       1;	/* bit3 */
-        FIELD F_SB_68_6C:       1;	/* bit4 */
-        FIELD reserved: 	    3;	/* bit[7:5] */
-    } bit;
-}U_Display_Debug_Message;
-#define uDisplay_Debug_Message  (*((U_Display_Debug_Message *)(OEMRAMA+0x9C)))
+#define	u8Display_Debug_Message	ECMEM_U8(OEMRAMA+0x9C)
+#define IKB_60_64               BIT0
+#define EC_62_66                BIT1
+#define PS2_DATA                BIT2
+#define PD_Debug                BIT3
+#define SB_68_6C                BIT4
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u16Message_R_Point      ECMEM_U16(OEMRAMA+0x98)
@@ -2943,18 +2927,10 @@ typedef volatile union _Display_Debug_Message
 #define u8PDMode_status         ECMEM_U8(OEMRAMA+0x9D)
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-typedef volatile union _PD_RomLess_Proc
-{
-    UINT8 byte;
-    struct
-    {
-        FIELD F_PD_HasSPI:      1;	/* bit0 */
-        FIELD reserved: 	    4;	/* bit[5:1] */
-        FIELD F_PD_PatchOk:     1;	/* bit6 */
-        FIELD F_PD_PatchFail:   1;	/* bit7 */
-    } bit;
-}U_PD_RomLess_Proc;
-#define uPD_RomLess_Proc        (*((U_PD_RomLess_Proc *)(OEMRAMA+0x9E)))
+#define	u8PD_RomLess_Proc		ECMEM_U8(OEMRAMA+0x9E)
+#define PD_HasSPI               BIT0
+#define PD_PatchOk              BIT6
+#define PD_PatchFail            BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define	u8BBKVersion		    ECMEM_U8(OEMRAMA+0x9F)
@@ -2979,8 +2955,8 @@ typedef struct _EC_Rom_Data
  * For Memory mapping Read/Write EC RAM use
  */
 #define u8MM_CMD                ECMEM_U8(OEMRAMA+0xC0)
-#define F_MM_CMD_R        		BIT0
-#define F_MM_CMD_W        		BIT4
+#define MM_CMD_R        		BIT0
+#define MM_CMD_W        		BIT4
 
 #define u8MM_Offset             ECMEM_U8(OEMRAMA+0xC1)
 #define u8MM_RData              ECMEM_U8(OEMRAMA+0xC2)

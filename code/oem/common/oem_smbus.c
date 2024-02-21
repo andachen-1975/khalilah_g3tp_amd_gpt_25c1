@@ -336,8 +336,8 @@ void Hook_Null(void)
 
 void Hook_CycleCount(void)
 {
-	BAT1_Cycle_Count[0]=(UINT8)u16BAT1_Cycle_Count;
-	BAT1_Cycle_Count[1]=(UINT8)(u16BAT1_Cycle_Count>>8);
+	Bat1_Cycle_Count[0]=(UINT8)u16BAT1_Cycle_Count;
+	Bat1_Cycle_Count[1]=(UINT8)(u16BAT1_Cycle_Count>>8);
 }
 
 void Hook_ManuName(void)

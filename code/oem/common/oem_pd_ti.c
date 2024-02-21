@@ -641,12 +641,12 @@ UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)
 		if (PD_I2C_Read_Buffer[0] & 0x08) /* check PD Reg 0x2D of bit3. SpiFlashPresent. */
 		{
 			u8PDMode_status = 0xFF;	    /* with PD flash part */
-			uPD_RomLess_Proc.bit.F_PD_HasSPI=1;
+			SET_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 		}
 		else
 		{
 			u8PDMode_status = 0xEE;	    /* without PD flash */
-			uPD_RomLess_Proc.bit.F_PD_HasSPI=0;
+			CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 		}
 		return TRUE;
 	}
@@ -1612,7 +1612,7 @@ void PD_Port_Init(UINT8 Port_Num)
 		{
 			// PD_Mode_Status = 0xE2; // for debug, check PD in PTCH mode.
 #if (TYPEC_PD_ROMLESS)
-			// uPD_RomLess_Proc.bit.F_PD_HasSPI=0;
+			// CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 			// PD_GetPDFlashStatus(0);
 			DelayXms(100);
 			PD_PatchLoadCode();
@@ -2766,8 +2766,8 @@ void PD_PatchLoadCode(void)
 	//jump to patch
 	PD_PatchCmdReturn();
 
-	uPD_RomLess_Proc.bit.F_PD_PatchFail=0;
-	uPD_RomLess_Proc.bit.F_PD_PatchOk=0;
+	CLEAR_MASK(u8PD_RomLess_Proc,PD_PatchFail);
+	CLEAR_MASK(u8PD_RomLess_Proc,PD_PatchOk);
 
 	do
 	{
@@ -2850,13 +2850,13 @@ void PD_PatchLoadCode(void)
 
 			if (mode == ti_pd_get_mode_status_app)
 			{
-				uPD_RomLess_Proc.bit.F_PD_PatchOk=1;
+				SET_MASK(u8PD_RomLess_Proc,PD_PatchOk);
 				break;
 			}
 			else
 			{
 				//need retry and break?
-				//	uPD_RomLess_Proc.bit.F_PD_PatchFail=1;
+				//SET_MASK(u8PD_RomLess_Proc,PD_PatchFail);
 				//break;
 			}
 		}

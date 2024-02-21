@@ -1076,7 +1076,7 @@ void SetFastChargeControl(void)
 }
 
 /*
- * Owen VP will checking ??
+ *
  */
 void SetFastChargeCurrent(void)
 {
@@ -1557,7 +1557,7 @@ void ChargerManager(void)
 		{
 			SetChargerFlowState(PrepareCharge);
 		}
-#if 0	/* Owen VP will checking */
+#if 0	
 		else if (u8Charge_Proc_Step == MfgStopCharge && (!uBAT1_Chg_Status.bit.F_BlockBatMChrg))
 		{
 			SetChargerFlowState(PrepareCharge);
