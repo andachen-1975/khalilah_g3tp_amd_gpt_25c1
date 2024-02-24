@@ -69,7 +69,7 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 
 		if (RamcodeCmd == 0x01) {
 			//ECINDAR3 = EC_Indirect_Selection;   /* Enter follow mode */
-			ECINDAR3 = 0x4F; 
+			ECINDAR3 = 0x4F;
 			ECINDAR2 = 0xFF;
 			ECINDAR1 = 0xFE;
 			ECINDAR0 = 0x00;   		/* FFFFExx = 0xFF */
@@ -88,13 +88,13 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 			//ECINDAR3 = 0x00;     	/* Exit follow mode */
 			ECINDAR3 = 0x40;     	/* Exit follow mode */
 			ECINDAR2 = 0x00;
-		} 
+		}
 		#if 0	// no support jump main
-		else if (RamcodeCmd == 0xFC) 
+		else if (RamcodeCmd == 0xFC)
 		{
 			WinFlashMark = 0x33;
 			break;
-		} 
+		}
 		#endif
 		//else if (RamcodeCmd==0xFD)
 		//{
@@ -685,7 +685,7 @@ Register
 //=============================================================================
 
 #if 0
-//tony test use 
+//tony test use
 __attribute__((optimize("O0")))
 void __attribute__ ((section (".core_flash_reset_immu"))) flash_update_loop(void)
 {
@@ -696,42 +696,42 @@ void __attribute__ ((section (".core_flash_reset_immu"))) flash_update_loop(void
 
 	loop wait KBHIDIR = 0xFF
 	check 2294h bit0 , 1: program
-        	           0: not program  
+        	           0: not program
         */
-	
-	#if 1	
-	
+
+	#if 1
+
 	KBHIKDOR = 0xFA;	//jump to sram and return FA to host
-	
+
 	GPDRA = 0x09;
-	
+
 	while(KBHIDIR != 0xFF)	//wait KBHIDIR = 0xFF
-	{			
-		BSRAM94++;	
-		GPDRA++;		
-	}		
-	
+	{
+		BSRAM94++;
+		GPDRA++;
+	}
+
 	GPDRA = 0x01;
-	
+
 	if(BSRAM90 & 0x01 )
 	{
 		_cpu_cache_reset_();
 
 		WinFlashMark = 0x33;
-	
-		main();		
+
+		main();
 		//ETWCFG=0x20;  	 	    // enable external WDT key
-		//EWDKEYR=0xFF;           // external WDT reset   
-       		while(1);				// Wait for watch dog time-out		
-	}	
-	
+		//EWDKEYR=0xFF;           // external WDT reset
+       		while(1);				// Wait for watch dog time-out
+	}
+
 	while( (SMECCS & 0x20)  )	//check and disable follow mode
 	{
-		SMECCS &= 0xDF;	
+		SMECCS &= 0xDF;
 	}
-		
-	GPDRA = 0x02;	
-	
+
+	GPDRA = 0x02;
+
 	#endif
 }
 #endif
@@ -884,7 +884,7 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
     	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 #endif
 	}
-#endif	
+#endif
    SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
    SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
    SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
@@ -926,10 +926,6 @@ void Code_Mirror(void)
 	//Disable SPI PCH power
 	S5_OFF();
 	S55V_OFF();
-	#if (DEEP_S3_SUPPORT)
-	SLP_SUS_ON_OFF();
-	#endif
-
 	//Resume reset on
 	*/
 //	RSMRST_ON();
@@ -941,9 +937,6 @@ void Code_Mirror(void)
 	//Resume reset on
 	RSMRST_CTRL = OUTPUT;
 	RSMRST_ON();
-//#if (DEEP_S3_SUPPORT)
-//	SLP_SUS_ON_ON();            // ??? SPI pwr pin
-//#endif
 //	RSMRST_CTRL = OUTPUT;
 //	LED_DimmingMode_Disable();
 

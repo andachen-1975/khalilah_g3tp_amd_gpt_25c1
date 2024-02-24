@@ -395,8 +395,8 @@
 
 #define SPI_1p8V_ON_ON()	//SET_MASK(GPDRH,BIT(6))			    // SPI_1p8V_ON
 #define SPI_1p8V_ON_OFF()	//CLEAR_MASK(GPDRH,BIT(6))		    // SPI_1p8V_ON
-#define S5_ON()			SET_MASK(GPDRG,BIT(2));  	uPowerSeq_Flag.bit.F_PCH_Power_On = 1;	SPI_1p8V_ON_ON(); // S5_ON
-#define S5_OFF()	    CLEAR_MASK(GPDRG,BIT(2));   uPowerSeq_Flag.bit.F_PCH_Power_On = 0; SPI_1p8V_ON_OFF();// S5_ON
+#define S5_ON()			SET_MASK(GPDRG,BIT(2));  	SET_MASK(u8PowerSeq_Flag,PCH_Power_On);		SPI_1p8V_ON_ON(); // S5_ON
+#define S5_OFF()	    CLEAR_MASK(GPDRG,BIT(2));   CLEAR_MASK(u8PowerSeq_Flag,PCH_Power_On); 	SPI_1p8V_ON_OFF();// S5_ON
 #define S5_ON_CTRL		GPCRG2																// S5_ON
 #define MAINON_ON()	   	SET_MASK(GPDRD,BIT(5));				// MAINON
 #define MAINON_OFF()	CLEAR_MASK(GPDRD,BIT(5)); 		    // MAINON
@@ -710,7 +710,7 @@
 #define Read_ACIN()		    IS_MASK_SET(GPDRE,BIT(4))				// ACIN
 
 #define Read_LID()			IS_MASK_CLEAR(GPDRB,BIT(1))				// LID_EC#
-#define Read_S5_ON()    	(uPowerSeq_Flag.bit.F_PCH_Power_On==1)	//IS_MASK_SET(PowerSeqFlag1, PCH_Power_On)
+#define Read_S5_ON()    	IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On)
 #define Read_KB_BL()        IS_MASK_SET(GPDRC,BIT(6))
 #if (ESPI_INTERFACE_SUPPORT)
 	#if (PLATFORM_ID==AMD_PLATFORM)  //@F7A_CH001

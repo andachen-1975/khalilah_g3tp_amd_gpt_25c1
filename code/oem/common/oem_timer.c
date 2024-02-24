@@ -35,7 +35,7 @@
 void SystemDleayTimerEvt(void)
 {
 	/* delay timer event handling routine */
-	if ((uPower_Flag1.bit.F_power_on) && (u16Sys_Delay_Time != 0))
+	if ((IS_MASK_SET(u8Power_Flag1,power_on)) && (u16Sys_Delay_Time != 0))
 	{
 		/* down counter */
 		if ((--u16Sys_Delay_Time) == 0)

@@ -162,7 +162,6 @@
 #if (PLATFORM_ID == INTEL_PLATFORM)
 #define PECI_SUPPORT                        /* Define : support PECI function */
 #define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
-#define DEEP_S3_SUPPORT             FALSE	/* follow design */
 //#define AMD_GPU_POWER_CONTROL
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 
@@ -173,7 +172,6 @@
 #else	/* AMD_PLATFORM */
 #define Support_AMD_ModernStandby	FALSE
 #define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
-#define DEEP_S3_SUPPORT             FALSE
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /*
@@ -212,22 +210,22 @@
 #endif
 #ifdef MIRROR_CODE_SUPPORT
 #define EC_Signature_Flag           0x95	/* Mirror Enable */
-#define EC_Signature_Addr           BBkMirrorSize   
+#define EC_Signature_Addr           BBkMirrorSize
 #else
 #define EC_Signature_Flag 			0xB5	/* Mirror Disable */
-#define EC_Signature_Addr 			0xAA	
+#define EC_Signature_Addr 			0xAA
 #endif
 
 /*
  * PS2 interface
  */
-#define PS2_interface				TRUE			
+#define PS2_interface				TRUE
 #define TouchPad_only       	    TRUE    /* True : Only touch pad device in this project */
 /*
  * Note : If TouchPad_only is set, remeber to call
  * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
  */
-	
+
 
 #if (TouchPad_only)
 #define MULTIPLEX_MODE    		    FALSE   /* 1 : Support multiplexed modes. */
@@ -316,7 +314,7 @@
  */
 #define ACPI_SMBUS_SUPPORT          TRUE    // True : for ACPI Smbus function
 #define ACPI_SMSELECTOR             TRUE    // True : for Q 62/66 PCU only
-#define ACPI_EC_QEVENT          	TRUE    // True : BIOS need to set F_ACPI_OS flag for EC, when system in ACPI mode
+#define ACPI_EC_QEVENT          	TRUE    // True : BIOS need to set acpi_os flag for EC, when system in ACPI mode
 #define ACPI_QEVENT_PEND          	TRUE    // True : EC will pending q-event, if 62/66 IBF
 
 /*

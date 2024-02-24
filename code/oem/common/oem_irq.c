@@ -225,38 +225,6 @@ void DisableBatteryWakeEvent(void)
 /*
  * The function of eanble wakeup from SLP_SUS
  */
-#if (DEEP_S3_SUPPORT)
-void EnableSLP_SUSWakeEvent(void)
-{
-	WUESR6 = 0x20;         			/* Write clear for WU65 */
-	//WUENR6 |= 0x20;         		/* Wake-up enable WU65 for SLP SUS */
-
-	if (Read_SLP_SUS())
-	{	/* DS3 */
-		CLEAR_MASK(WUEMR6, BIT5);   /* wake-up Rising-edge WU65 for Slp Sus */
-	}
-	else
-	{	/* S3 */
-		SET_MASK(WUEMR6, BIT5);     /* wake-up Falling-edge WU65 for Slp Sus */
-	}
-
-	ISR6 = BIT5;        			/* clear int 53 for Slp Sus */
-	IER6|= BIT5;        			/* enable int 53 for Slp Sus */
-}
-
-/*
- * The function of disable Wakeup from SLP_SUS
- */
-void DisableSLP_SUSWakeEvent(void)
-{
-	CLEAR_MASK(IER6,BIT5);
-	ISR6=BIT5;
-	//CLEAR_MASK(WUENR6, BIT5);
-	SET_MASK(WUESR6,BIT5);
-	WUESR6 = BIT5;
-}
-
-#endif
 
 /*
  * The function of enable wake from internal keyboard
@@ -650,7 +618,7 @@ void Monitor_S3_WakeSource(void)
 	if (SystemIsS3)
 	{
 
-		if ((!uEVT_MGR_Status.bit.F_evt_lid) && (uEC_Power_State_Wake.bit.F_EC_TPDWU))
+		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			/* LID open */
 			if (!u8IPD_Wake_Step)
@@ -659,14 +627,14 @@ void Monitor_S3_WakeSource(void)
 				{
 					u8IPD_Wake_Step = 1;
 					u8IPD_Wake_Status = 0;
-					uSys_Wake_Source.bit.F_TP_Wake=1;
+					SET_MASK(u8Sys_Wake_Source,tpd_wake);
 					PulseSBPowerButton();
 				}
 				else if (READ_TP_INT())
 				{
 					u8IPD_Wake_Step = 2;
 					u8IPD_Wake_Status = 0;
-					uSys_Wake_Source.bit.F_TP_Wake=1;
+					SET_MASK(u8Sys_Wake_Source,tpd_wake);
 					PulseSBPowerButton();
 				}
 			}
@@ -3173,7 +3141,7 @@ void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 
 		if (u8Host_CS_Flag)
 		{
-			uEC_CS_Wake_Source.bit.F_EvtExtTmr=1;
+			SET_MASK(u16EC_CS_Wake_Source,evt_ext_Timer);
 		}
 
 #endif /* (HP_CONNECTEDSTANDBY) */

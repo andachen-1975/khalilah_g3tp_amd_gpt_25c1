@@ -29,12 +29,12 @@
 
 void PrivacyPanelControl(void)
 {
-	if (uUni_Status.bit.F_PRIVACY_Sku)
+	if (IS_MASK_SET(u8Uni_Status,privacy_sku))
 	{
-		if ((SystemIsS0) && (uSys_Misc1.bit.F_ACPI_OS))
+		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 		{
 			/* Re-Load Privacy panel status!! */
-			if (uUni_Status.bit.F_PRIVACY_STATUS)
+			if (IS_MASK_SET(u8Uni_Status,privacy_status))
 			{
 				PRIVACY_ON();
 			}

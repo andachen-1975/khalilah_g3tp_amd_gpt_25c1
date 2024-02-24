@@ -337,7 +337,7 @@ extern void BatteryAlertMessage(void);
 #ifdef HP_BAT_SHIP_MODE
 extern void BatShipModeManager(void);
 extern void BatShipModeMethod(void);
-extern void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode);   /* for battery ship mode setp setting */
+extern void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step);   /* for battery ship mode setp setting */
 extern void HotkeyBatShipMode(UINT8 cmd);
 #endif
 

@@ -278,8 +278,8 @@ void CheckWakeFromBatStorageMode(void)
 				|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter))
 			{
 				/* Block battery charger and wait enter Ship Mode!! */
-				uBAT1_Chg_Status.bit.F_BlockBatMChrg=1;		/* for ship mode disable charger */
-				uBAT1_Chg_Status.bit.F_BatShipWake=1;
+				SET_MASK(u8Bat1_Chg_Status,bat_block_charge);		/* for ship mode disable charger */
+				SET_MASK(u8Bat1_Chg_Status,bat_wake_shipmode);
 				/*
 				 * delay 3s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -299,7 +299,7 @@ void CheckWakeFromBatStorageMode(void)
 				 * Clear signature!!
 				 */
 				SPIBuffer[ECLOG_STORGEMODE_FLG] = 0x00;
-				uBAT1_Chg_Status.bit.F_BatShipWake=1;
+				SET_MASK(u8Bat1_Chg_Status,bat_wake_shipmode);
 				/*
 				 * delay 1s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -324,7 +324,7 @@ void CheckWakeFromBatStorageMode(void)
 			}
 
 			SPIBuffer[ECLOG_STORGEMODE_DATA_IDX+ECBTemp1-1] = ECBTemp2;
-			uPower_Flag3.bit.F_SAVEROM_Flag=1;
+			SET_MASK(u8Power_Flag3,save_rom_flag);
 		}
 	}
 
@@ -359,11 +359,11 @@ void OEM_Update_PD_Check(void)
 {
 	if (SPIBuffer[ECLOG_PD_IC_UPDATE] == 0x01)
 	{
-		uPower_Flag3.bit.F_PD_IC_UPDATE=1; 	/* 1: PD IC FW need to update */
+		SET_MASK(u8Power_Flag3,pd_fw_update); 	/* 1: PD IC FW need to update */
 	}
 	else
 	{
-		uPower_Flag3.bit.F_PD_IC_UPDATE=0;  	/* 0: PD IC FW don't need to update */
+		CLEAR_MASK(u8Power_Flag3,pd_fw_update);  	/* 0: PD IC FW don't need to update */
 	}
 
 	/* check Top Swap flag was be set or not!! */
@@ -372,11 +372,11 @@ void OEM_Update_PD_Check(void)
 	switch (ECBTemp1)
 	{
 	case 1:
-		uPower_Flag3.bit.F_TOPSWAP_Flg=1;
+		SET_MASK(u8Power_Flag3,topswap_pin);
 		break;
 
 	default:
-		uPower_Flag3.bit.F_TOPSWAP_Flg=0;
+		CLEAR_MASK(u8Power_Flag3,topswap_pin);
 		break;
 	}
 
@@ -385,11 +385,11 @@ void OEM_Update_PD_Check(void)
 
 	if (u8SKU_ID_From_SPI == 0x5A)
 	{
-		uMplt_Misc.bit.F_SKU_6U=1;
+		SET_MASK(u8Multiple_Sku,sku_6u);
 	}
 	else
 	{
-		uMplt_Misc.bit.F_SKU_6U=0;
+		CLEAR_MASK(u8Multiple_Sku,sku_6u);
 	}
 
 #endif
@@ -561,7 +561,7 @@ void CheckSystemResumeSource(void)
 		 */
 		u8Check_Resume_Ren3--;
 
-		if (!uBAT1_Chg_Status.bit.F_BatShipWake)
+		if (IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_wake_shipmode))
 		{
 #ifdef HP_BAT_STORAGE_MODE
 			if (u8Check_Resume_Ren3 == 0)
@@ -579,7 +579,7 @@ void CheckSystemResumeSource(void)
 		}
 		else
 		{
-			if (uBAT1_Chg_Status.bit.F_BlockBatMChrg)
+			if (IS_MASK_SET(u8Bat1_Chg_Status,bat_block_charge))
 			{
 #ifdef HP_BAT_SHIP_MODE
 				if (u8Check_Resume_Ren3 == 0)

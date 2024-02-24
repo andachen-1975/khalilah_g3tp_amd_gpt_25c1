@@ -1035,11 +1035,11 @@ void control_effect(BYTE state, BYTE event)
 				FN_Key_Break_HS = 0x00;
 			}
 
-			if (uSYS_Model.bit.F_FnF2_1st_Mk)
+			if (IS_MASK_SET(u8Sys_Model,fnf2_1st_make))
 			{
 				// send Fn+F2 break scan code
 				e0_prefix_code(0x13,event);
-				uSYS_Model.bit.F_FnF2_1st_Mk=0;
+				CLEAR_MASK(u8Sys_Model,fnf2_1st_make);
 			}
 
 		}

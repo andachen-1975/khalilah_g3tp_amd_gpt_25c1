@@ -55,9 +55,9 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 	{
 		u32_sys_i = 0;
 
-		if(!uSYS_Flag.bit.F_SysIOk)
+		if(IS_MASK_CLEAR(u8Sys_Flag1,sys_i_ok))
 		{
-			uSYS_Flag.bit.F_SysIOk=1;
+			SET_MASK(u8Sys_Flag1,sys_i_ok);
 		}
 
 		for (i = 0; i< 0x10 ; i++)
@@ -264,9 +264,9 @@ void SystemPowerManager(void)
 	UINT32 u32_current_sense;
 	UINT32 u32_current_gain;
 
-	if(!uPower_Flag1.bit.F_power_on)	return;
+	if(IS_MASK_CLEAR(u8Power_Flag1,power_on))	return;
 
-	if (uPower_Flag1.bit.F_adapter_in)
+	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
 #if (TYPEC_PD_CHARGER)
 		if (u16Barrel_Watt >= u16PDAdp_SysWatt)
@@ -317,7 +317,7 @@ void SystemPowerManager(void)
 			HandleAdapterModePower();
 		}
 	}
-	else if (uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
+	else if (IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Voltage;	/* unit is 1mV */
 #if (ISL9238)
@@ -380,7 +380,7 @@ void HandleAdapterModePower(void)
 	else
 	{
 		u8Throttle_On_Time=0;
-		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && (uSYS_Flag.bit.F_SysIOk))
+		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
 		{
 			u16Throttle_Off_Time++;
 			if (u16Throttle_Off_Time >= 800)
@@ -436,9 +436,9 @@ void HandleBatteryModePower(void)
 	{
 		u8Throttle_On_Time=0;
 #if 1
-		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && (uSYS_Flag.bit.F_SysIOk))
+		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
 		{
-			if (!uBAT1_Misc3.bit.F_BAT_OTP)
+			if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_otp))
 			{
 				u16Throttle_Off_Time++;
 
@@ -461,7 +461,7 @@ void HandleBatteryModePower(void)
 
 #else
 
-		if (IS_MASK_SET(uSYS_Flag, VGAUMA))
+		if (IS_MASK_SET(u8Sys_Flag1, VGAUMA))
 		{
 			// if GPU is turn on then set external Loading Trig u32Adp_Watt to 40W!!
 			u16ELT_Watt = 4000;		// set 40W!!
@@ -476,7 +476,7 @@ void HandleBatteryModePower(void)
 		{
 			if (u16_sys_current < u16Bat_Ocp_LoLimit)
 			{
-				if (!uBAT1_Misc3.bit.F_BAT_OTP)
+				if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_otp))
 				{
 					u16Throttle_Off_Time++;
 
@@ -537,7 +537,7 @@ void DisableSysProtect(void)
 	u16Throttle_Off_Time = 0;
 	u8OCP_Peak_Time = 0;
 
-	if (((uPower_Flag1.bit.F_adapter_in)) && ((u8Smart_Adpater_Status==ADP_WMI_Small)
+	if (((IS_MASK_SET(u8Power_Flag1,adapter_in))) && ((u8Smart_Adpater_Status==ADP_WMI_Small)
 		|| (u8Smart_Adpater_Status==ADP_WMI_Low_Performance)))
 	{
 		if ((u8Smart_Adpater_Status==ADP_WMI_Low_Performance) || (u8Smart_Adpater_Status==ADP_WMI_Small))
@@ -575,7 +575,7 @@ void EnableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		ubSys_Misc2.bit.F_APU_Prochot=1;
+		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
@@ -592,14 +592,14 @@ void DisableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (ubSys_Misc2.bit.F_APU_Prochot)
+		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
-			ubSys_Misc2.bit.F_APU_Prochot=0;
+			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
 #if (BAT_CHARGER_SUPPORT)
-			uBAT1_Chg_Status.bit.F_bat_reCharge=1;
+			SET_MASK(u8Bat1_Chg_Status,bat_recharge);
 #endif
 		}
 	}
@@ -612,7 +612,7 @@ void EnableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		ubSys_Misc2.bit.F_APU_Prochot=1;
+		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
@@ -629,14 +629,14 @@ void DisableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (ubSys_Misc2.bit.F_APU_Prochot)
+		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
-			ubSys_Misc2.bit.F_APU_Prochot=0;
+			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
 #if (BAT_CHARGER_SUPPORT)
-			uBAT1_Chg_Status.bit.F_bat_reCharge=1;
+			SET_MASK(u8Bat1_Chg_Status,bat_recharge);
 #endif
 		}
 	}
@@ -672,7 +672,7 @@ void ClearCurrentBuffer(void)
 	}
 
 	u8YSI_Index = 0;
-	uSYS_Flag.bit.F_SysIOk=0;
+	CLEAR_MASK(u8Sys_Flag1,sys_i_ok);
 }
 
 /*

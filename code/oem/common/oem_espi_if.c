@@ -765,7 +765,7 @@ BYTE EC_Chk_eSPI_BootLoad(void)
 					  F_IDX5_SLAVE_BOOT_LOAD_STATUS +
 					  F_IDX5_SLAVE_BOOT_LOAD_DONE);
 			ret++;
-			uEspi_Status.bit.F_VM_BOOT_DONE=1;
+			SET_MASK(uEspi_Status,VM_BOOT_DONE);
 		}
 	}
 
@@ -795,18 +795,16 @@ void EC_Chk_eSPI_Pltrst(void)
 {
 	if (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST))
 	{
-		if (!uEspi_Status.bit.F_VM_PLTRST_LOW)
+		if (IS_MASK_CLEAR(uEspi_Status,VM_PLTRST_LOW))
 		{
-			uEspi_Status.bit.F_VM_PLTRST_LOW=1;
-
+			SET_MASK(uEspi_Status,VM_PLTRST_LOW);
 		}
-
 	}
 	else
 	{
-		if (uEspi_Status.bit.F_VM_PLTRST_LOW)
+		if (IS_MASK_SET(uEspi_Status,VM_PLTRST_LOW))
 		{
-			uEspi_Status.bit.F_VM_PLTRST_LOW=0;
+			CLEAR_MASK(uEspi_Status,VM_PLTRST_LOW);
 			SET_MASK(u8EVT_Status1,LPCReset);
 		}
 	}

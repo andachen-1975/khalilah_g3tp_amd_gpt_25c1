@@ -843,7 +843,6 @@
 //------------------------
 // For Deep S4, S5 (DSY)
 //------------------------
-//#if (DEEP_S3_SUPPORT)
 #define SLP_SUS_ON_ON()         SET_MASK(GPDRI,BIT(4))//SET_MASK(GPDRJ,BIT(2))			// SLP_SUS_ON			51366
 #define SLP_SUS_ON_OFF()        CLEAR_MASK(GPDRI,BIT(4))	//CLEAR_MASK(GPDRJ,BIT(2))		// SLP_SUS_ON				51366
 #define SLP_SUS_ON_CTRL        GPCRI4 //GPCRJ2							// SLP_SUS_ON			51366
@@ -855,9 +854,7 @@
 	#define DPWROK_EC_ON()	    	SET_MASK(GPDRE,BIT(1))			// DPWROK_EC
 	#define DPWROK_EC_OFF()     	CLEAR_MASK(GPDRE,BIT(1))		// DPWROK_EC
 #endif
-#define Read_SUSWARN()          0
 #define Read_SLP_SUS()          IS_MASK_CLEAR(GPDRF,BIT(5))			// PCH_SLP_SUS#
-//#endif
 
 //------------------------
 // For Connect Standby (CS)

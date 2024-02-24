@@ -394,12 +394,12 @@ void CheckHoldPowerButtonReset(void)
 	 * but keeps security related data such as password,
 	 * UEFI authenticated variables, OA 3.0 key and DMI data.
 	 */
-	if ((uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET) && Read_NBSW())
+	if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET) && Read_NBSW())
 	{
 		// EC assume power button has continuously pressed.
 		GCR11 = SECOND_SEGMENT_RESET_WDT_TIME;	// set WDT 1 reset counter 6s
-		uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET = 0;
-		uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE = 1;
+		CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET);
+		SET_MASK(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET_DONE);
 	}
 	else
 	{

@@ -232,7 +232,7 @@ void ACPI_Cmd_80(void)
 {
 	ACPI_Gen_Int(ACPI_CMD_SCI);
 	PM1Step =0x01;
-	if (uSys_Misc1.bit.F_ACPI_OS) // ACPI mode
+	if (IS_MASK_SET(u8Sys_Flag2,acpi_os)) // ACPI mode
 	{
 		if (IS_MASK_CLEAR(PM1STS,BURST)) // Non-burst mode
 		{
@@ -258,7 +258,7 @@ void ACPI_Cmd_81(void)
 {
  	ACPI_Gen_Int(ACPI_CMD_SCI);
   	PM1Step =0x02;
-	if (uSys_Misc1.bit.F_ACPI_OS) // ACPI mode
+	if (IS_MASK_SET(u8Sys_Flag2,acpi_os)) // ACPI mode
 	{
 		if (IS_MASK_CLEAR(PM1STS,BURST)) // Non-burst mode
 		{
@@ -390,9 +390,9 @@ void ACPI_Cmd_93(void)
 void ACPI_Cmd_BB(void)
 {
 #ifdef BBK_PROTECT_SUPPORT
-	if (uSYS_Model.bit.F_BBK_Lock_en)
+	if (IS_MASK_SET(u8Sys_Model,bbk_lock_en))
 	{
-		uSYS_Model.bit.F_BBK_WaitUnLock=1;
+		CLEAR_MASK(u8Sys_Model,bbk_wait_unlock);
 	}
 #endif
 }

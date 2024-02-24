@@ -73,14 +73,14 @@ void RtcTimeCounter(void)
 					//****************************************
 					if (timersetting>0x8000)    		// EC timer too fast in S0 Calibration
 					{
-						if (uMplt_Misc.bit.F_ACE_15)
+						if (IS_MASK_SET(u8Multiple_Sku,ace_15))
 						{
 							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 							u8RTC_Cal_Offset=12;
 						}
 						else
 						{
-							if (uAT6_Patch.bit.F_FullKeys)
+							if (IS_MASK_SET(u8Sys_Ctrl4,full_keys_mode))
 							{
 								SET_MASK(u8RTC_Misc,EC_RTC_Add);
 								u8RTC_Cal_Offset=10;
@@ -94,14 +94,14 @@ void RtcTimeCounter(void)
 					}
 					else                        		// EC timer too slow in S0 Calibration
 					{
-						if (uMplt_Misc.bit.F_ACE_15)
+						if (IS_MASK_SET(u8Multiple_Sku,ace_15))
 						{
 							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 							u8RTC_Cal_Offset=16;
 						}
 						else
 						{
-							if (uAT6_Patch.bit.F_FullKeys)
+							if (IS_MASK_SET(u8Sys_Ctrl4,full_keys_mode))
 							{
 								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 								u8RTC_Cal_Offset=10;

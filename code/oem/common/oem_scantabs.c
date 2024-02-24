@@ -263,14 +263,14 @@ void CrisisHotkey_F11(UINT8 event)
 	{
 		//if(SystemIsS5)
 		//{
-		uBios_Option_Mode.bit.F_BIOSRecoveryMode=0;
+		CLEAR_MASK(u8Bios_Option_Mode,bios_recovery_mode);
 		//}
 		//F11DelayCounter=0x03;                 		// delay 5 second to clean bit6 of E8
 	}
 	else if (event == MAKE_EVENT)
 	{
 		//u8CrisisKey_Status |= 0x40;
-		uBios_Option_Mode.bit.F_BIOSRecoveryMode=1;
+		SET_MASK(u8Bios_Option_Mode,bios_recovery_mode);
 	}
 }
 void DebugHotkey_D(UINT8 event)
@@ -289,11 +289,11 @@ void DebugHotkey_Esc(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		uBios_Option_Mode.bit.F_BIOSPwrEscMode=0;
+		CLEAR_MASK(u8Bios_Option_Mode,bios_power_esc_mode);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		uBios_Option_Mode.bit.F_BIOSPwrEscMode=1;
+		SET_MASK(u8Bios_Option_Mode,bios_power_esc_mode);
 	}
 }
 
@@ -355,7 +355,7 @@ void BIOS_Setting_F10(UINT8 event)
 
 		if (u8BIOS_Menu_HotKey==0x03)
 		{
-			uBios_Option_Mode.bit.F_BIOS_Debug=1;
+			SET_MASK(u8Bios_Option_Mode,bios_advance_mode);
 		}
 	}
 }
@@ -489,7 +489,7 @@ void CheckDisableME(UINT8 matrix, UINT8 event)
 
 void DCModeDelayPowerOn(void)
 {
-	if (!uPower_Flag1.bit.F_adapter_in)  // DC mode
+	if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))  // DC mode
 	{
 		if (u8bBAT1_Rsoc>50)
 		{
@@ -627,7 +627,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 		}
 		else
 		{
-			if (!uSys_Misc1.bit.F_ACPI_OS)
+			if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
 			{
 				if (event != REPEAT_EVENT)
 				{
@@ -648,7 +648,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 		}
 		else
 		{
-			if (!uSys_Misc1.bit.F_ACPI_OS)
+			if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
 			{
 				if (event != REPEAT_EVENT)
 				{
@@ -677,7 +677,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 
 	if (SystemIsS0)                         // S0
 	{
-		if (uSys_Misc1.bit.F_ACPI_OS) // ACPI mode
+		if (IS_MASK_SET(u8Sys_Flag2,acpi_os)) // ACPI mode
 		{
 #ifdef HP_BSOD_HOTKEY
 			CheckBSODHotKey(table_entry,event);
@@ -724,7 +724,7 @@ void HotKey_Fn_F1(UINT8 event)
 	{
 		if (event==MAKE_EVENT)
 		{
-			if (!(uUni_Status.bit.F_PRIVACY_Sku))
+			if (IS_BIT_CLEAR(u8Uni_Status,privacy_sku))
 			{
 				//Non-Privacy panel
 				u8KBC_Hotkey = 1;
@@ -734,31 +734,31 @@ void HotKey_Fn_F1(UINT8 event)
 			else
 			{
 				//Privacy panel
-				if ((SystemIsS0) && (uSys_Misc1.bit.F_ACPI_OS))
+				if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 				{
-					if ((uUni_Status.bit.F_PRIVACY_Sku))
+					if (IS_MASK_SET(u8Uni_Status,privacy_sku))
 					{
 						PRIVACY_ON();
-						uUni_Status.bit.F_PRIVACY_STATUS=1;
+						SET_MASK(u8Uni_Status,privacy_status);
 						ECQEvent(Q_PRIVACY_EVT, SCIMODE_NORMAL);
 					}
 					else
 					{
 						PRIVACY_OFF();
-						uUni_Status.bit.F_PRIVACY_STATUS=0;
+						CLEAR_MASK(u8Uni_Status,privacy_status);
 						ECQEvent(Q_PRIVACY_EVT, SCIMODE_NORMAL);
 					}
 				}
 				else
 				{
 					PRIVACY_OFF();
-					uUni_Status.bit.F_PRIVACY_STATUS=0;
+					CLEAR_MASK(u8Uni_Status,privacy_status);
 				}
 			}
 		}
 		else
 		{
-			if ((uUni_Status.bit.F_PRIVACY_Sku))
+			if (IS_MASK_SET(u8Uni_Status,privacy_sku))
 			{
 				//Non-Privacy panel
 				simple_code(0x05, event);
@@ -773,9 +773,9 @@ void HotKey_Fn_F1(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F2(UINT8 event)
 {
-	if ((uPower_Flag2.bit.F_Win7OS)&& (uSys_Misc1.bit.F_ACPI_OS))
+	if (IS_MASK_SET(u8Power_Flag2,win7_os) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 	{
-		if (uSys_Misc1.bit.F_ActionMode) // HP action key
+		if (IS_MASK_SET(u8Sys_Flag2,action_key_en)) // HP action key
 		{
 			if (event==MAKE_EVENT)                  // send win+P scan code
 			{
@@ -804,7 +804,7 @@ void HotKey_Fn_F2(UINT8 event)
 				simple_code(0x4D, event);
 			}
 
-			if (uSys_Misc1.bit.F_ActionMode)
+			if (IS_MASK_SET(u8Sys_Flag2,action_key_en))
 			{
 				Action_Key_Delay_BreakWin = 120;    // Delay 1.2 sec for win key break scan code
 			}
@@ -926,14 +926,14 @@ void HotKey_Fn_F4(UINT8 event)
 void HotKey_Fn_F5(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_QuickWebMode)		// QuickWeb
+	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))		// QuickWeb
 	{
 	    if(event!=REPEAT_EVENT)
 	    {
 	        e0_prefix_code(0x23,event);             // Mute Scan code
 	    }
 	}
-	else if(uPower_Flag2.bit.F_LinuxOS)
+	else if(IS_MASK_SET(u8Power_Flag2,linux_os))
 	{
 	    //e0_prefix_code(0x15, event);              // E0 10
 	    e0_prefix_code(0x23, event);                // E0 20
@@ -954,11 +954,11 @@ void HotKey_Fn_F5(UINT8 event)
 void HotKey_Fn_F6(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_QuickWebMode)      // QuickWeb
+	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
 	    e0_prefix_code(0x21,event);                 // VolDn Scan code
 	}
-	else if(uPower_Flag2.bit.F_LinuxOS)      //
+	else if(IS_MASK_SET(u8Power_Flag2,linux_os))      //
 	{
 	    if(event != REPEAT_EVENT)
 	    {
@@ -981,11 +981,11 @@ void HotKey_Fn_F6(UINT8 event)
 void HotKey_Fn_F7(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_QuickWebMode)      // QuickWeb
+	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
 	    e0_prefix_code(0x32,event);                 // VolUp Scan code
 	}
-	else if(uPower_Flag2.bit.F_LinuxOS)      //
+	else if(IS_MASK_SET(u8Power_Flag2,linux_os))      //
 	{
 	    if(event != REPEAT_EVENT)
 	    {
@@ -1007,7 +1007,7 @@ void HotKey_Fn_F7(UINT8 event)
 void HotKey_Fn_F8(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_LinuxOS)			//
+	if(IS_MASK_SET(u8Power_Flag2,linux_os))			//
 	{
 		if(event != REPEAT_EVENT)
 		{
@@ -1028,7 +1028,7 @@ void HotKey_Fn_F8(UINT8 event)
 void HotKey_Fn_F9(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_LinuxOS)			//
+	if(IS_MASK_SET(u8Power_Flag2,linux_os))			//
 	{
 		//e0_prefix_code(0x20, event);				// E0 67
 		e0_prefix_code(0x34, event);				// E0 22
@@ -1066,13 +1066,13 @@ void HotKey_Fn_F10(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F11(UINT8 event)
 {
-	if (uFactory_LED_Flag.bit.F_LED_Factory_En)
+	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
 	{
 		return;
 	}
 
 	// When Lid close, EC do not need send SCI event of F3 key.
-	//if(uKBTPD_Misc.bit.F_KBDisableByLid)
+	//if(u8KBTPD_Ctrl12,kb_disable_by_lid)
 	//    return;
 
 	if (event==MAKE_EVENT)
@@ -1093,10 +1093,10 @@ void HotKey_Fn_F11(UINT8 event)
 #endif /*HP_CONNECTEDSTANDBY*/
 		{
 			/* Clear OOBE flag and status!! */
-			if (uSYS_Model.bit.F_OOBE_Sta)
+			if (IS_MASK_SET(u8Sys_Model,oobe_status))
 			{
-				uSYS_Flag.bit.F_OOBE_KBDLedSta=0;
-				uSYS_Model.bit.F_OOBE_Sta=0;
+				CLEAR_MASK(u8Sys_Flag1,oobe_kbled_status);
+				CLEAR_MASK(u8Sys_Model,oobe_status);
 			}
 
 			/* Change Backlit status!! */
@@ -1129,7 +1129,7 @@ void HotKey_Fn_F11(UINT8 event)
 
 #ifdef WEB_OS_SUPPORT
 	// Stop
-	if(uPower_Flag2.bit.F_QuickWebMode)   		// QuickWeb
+	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))   		// QuickWeb
 	{
 
 	}
@@ -1145,7 +1145,7 @@ void HotKey_Fn_F11(UINT8 event)
 	e0_prefix_code(0x3A,event);                 // F11
 #endif
 
-	if (uPower_Flag2.bit.F_LinuxOS)
+	if (IS_MASK_SET(u8Power_Flag2,linux_os))
 	{
 		if (event != REPEAT_EVENT)
 		{
@@ -1198,11 +1198,11 @@ void HotKey_Fn_F12(UINT8 event)
 void HotKey_Fn_ESC(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(uPower_Flag2.bit.F_QuickWebMode)      // QuickWeb
+	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
 
 	}
-	else if((uPower_Flag2.bit.F_LinuxOS) ||(uPower_Flag2.bit.F_SUSEOS))      // uBuntuOS
+	else if(IS_MASK_SET(u8Power_Flag2,linux_os) || IS_MASK_SET(u8Power_Flag2,suse_os))      // uBuntuOS
 	{
 	    if(event != REPEAT_EVENT)
 	    {
@@ -1298,7 +1298,7 @@ void HotKey_Fn_Space(UINT8 event)
 
 void HotKey_Fn_PrtSc(UINT8 event)
 {
-	if (uMplt_Misc.bit.F_ACE_14)  // if panel size is 14"
+	if (IS_MASK_SET(u8Multiple_Sku,ace_14))  // if panel size is 14"
 	{
 		e0_prefix_code(0x7C, event);     // PrtSc scan code
 	}
@@ -2144,7 +2144,7 @@ const UINT8 sskey3_80_table[] =
 //-----------------------------------------------------------------------------
 void CheckKBS3Wake(void)
 {
-	uSys_Wake_Source.bit.F_KBD_Wake=1;
+	SET_MASK(u8Sys_Wake_Source,kbd_wake);
 	PulseSBPowerButton();
 }
 
@@ -2158,7 +2158,7 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 
 	if (SystemIsS3 || SystemIsDS3)
 	{
-		if ((!uEVT_MGR_Status.bit.F_evt_lid) && (uEC_Power_State_Wake.bit.F_EC_AnyKeyWU)) // LID open
+		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
 		{
 			CheckKBS3Wake();
 		}
@@ -2177,7 +2177,7 @@ void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 
 	if (SystemIsS3 || SystemIsDS3)
 	{
-		if ((!uEVT_MGR_Status.bit.F_evt_lid) && (uEC_Power_State_Wake.bit.F_EC_AnyKeyWU)) // LID open
+		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
 		{
 			CheckKBS3Wake();
 		}

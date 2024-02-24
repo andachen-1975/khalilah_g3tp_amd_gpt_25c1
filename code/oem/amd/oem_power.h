@@ -243,10 +243,6 @@ extern void EnterDeepSleep(void);
 extern UINT8 CheckEnterDeepSleep(void);
 #endif
 
-#if (DEEP_S3_SUPPORT)
-extern void Oem_TriggerS3DS3(void);
-extern void Oem_TriggerDS3S3(void);
-#endif
 
 #if (EC_S3_FASTBOOT_SUPPORT)
 extern void S3FastTestFunc(void);

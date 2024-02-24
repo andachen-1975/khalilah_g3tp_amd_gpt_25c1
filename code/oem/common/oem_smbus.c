@@ -134,12 +134,12 @@ void Hook_Temperature(void)
 
 void Hook_Status(void)
 {
-	u8BAT1_Sta_L = (UINT8)u16BAT1_Status;
-	u8BAT1_Sta_H = (UINT8)(u16BAT1_Status>>8);
+	u8Bat1_Sta_L = (UINT8)u16BAT1_Status;
+	u8Bat1_Sta_H = (UINT8)(u16BAT1_Status>>8);
 
 #if (HP_BAT_CARE_SUPPORT)
 	/* swelling issue */
-	if (uBAT1_Sta_L.bit.F_Fully_chrg)
+	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 	{
 		if (u8RSOC_Chg_High_Limit)
 		{
@@ -149,9 +149,9 @@ void Hook_Status(void)
 #endif
 
 #if (HP_BLT_SUPPORT)
-	if (uBAT1_Sta_L.bit.F_Fully_chrg)
+	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 	{
-		if (uBAT1_Misc3.bit.F_BAT_LTemp)
+		if (IS_MASK_SET(u8Bat1_Ctrl3,bat_low_temp))
 		{
 			/*
 			 * check LTemp status if LTemp flag is be set and battery was fully charge!!
@@ -272,7 +272,7 @@ void Hook_FullCap(void)
 		if (u8BAT1_FCC_Chg_Time > T_BAT_FULL_LIMIT)
 		{
 			/* don't update FCC when RSOC < 20% */
-			if ((!uBAT1_Status.bit.F_bat_low) && (uSys_Misc1.bit.F_ACPI_OS))
+			if (IS_MASK_CLEAR(u8Bat1_Status,bat_low) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 			{
 				u16BAT1_FCC_Last = u16BAT1_FCC;
 				ECQEvent(Q_UPDATE_FCC, SCIMODE_NORMAL);
@@ -296,7 +296,7 @@ void Hook_RMCap(void)
 	UINT16 wBAT_RMC_temp;
 	UINT16 wBAT_FullCap_temp;
 
-	if (uBAT1_Sta_L.bit.F_Fully_chrg)
+	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 	{
 		u8BAT1_RmCap_L = (UINT8)u16BAT1_FCC;
 		u8BAT1_RmCap_H = (UINT8)(u16BAT1_FCC >> 8);
@@ -614,7 +614,7 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,  	(UINT8 *)&Bat1_Spec,  		F_Bat_Spec,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,  	(UINT8 *)&Bat1_Chem,  		F_Bat_Chem,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,  	(UINT8 *)&Bat1_DName,  		F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,  	(UINT8 *)&Bat1_CTLabel, 	F_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,  	(UINT8 *)&Bat1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,  	(UINT8 *)&Bat1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
 	{ Cmd_WriteWord,    Charger_Addr,   C_INPUT_C,  (UINT8 *)&u16SBC_Input_Current,  	F_SBC_IC_Watt,  &u8SMBus1_Flag6,   HookWriteChgIC,     HookChgFail, 0x00    },
 	{ Cmd_WriteWord,    Charger_Addr,   C_SYS_VOLT, (UINT8 *)&u16SBC_SYS_Voltage,  F_SBC_Sys_Volt,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
@@ -1583,8 +1583,8 @@ void service_smbus1(void)
 {
 	if (u8SMBus1_InUsing)
 	{
-		uSmbusX_Status.bit.F_SMBus1_OK=0;
-		uSmbusX_Status.bit.F_SMBus1_Fail=0;
+		CLEAR_MASK(uSmbusX_Status,SMBus1_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus1_Fail);
 
 		if (IS_MASK_SET(HOSTA_A, (HOSTA_DVER+HOSTA_BSER+HOSTA_FAIL+HOSTA_NACK+HOSTA_TMOE)))
 		{
@@ -1594,7 +1594,7 @@ void service_smbus1(void)
 				ResetSMBus(SMbusCh1);
 			}
 			/* SMBus fail */
-			uSmbusX_Status.bit.F_SMBus1_Fail=1;
+			SET_MASK(uSmbusX_Status,SMBus1_Fail);
 		}
 		else
 		{
@@ -1625,7 +1625,7 @@ void service_smbus1(void)
 						if (!u8I2C1_Wr_Len)
 						{
 							/* SMBus fail */
-							uSmbusX_Status.bit.F_SMBus1_Fail=1;
+							SET_MASK(uSmbusX_Status,SMBus1_Fail);
 						}
 						else
 						{
@@ -1658,17 +1658,17 @@ void service_smbus1(void)
 					{
 						/* Byte count is 0. */
 						CLEAR_MASK(HOCTL_A,HOCTL_LABY);
-						if (!uSmbusX_Status.bit.F_SMBus1_Fail)
+						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus1_Fail))
 						{
 							/* SMBus protocol OK */
-							uSmbusX_Status.bit.F_SMBus1_OK=1;
+							SET_MASK(uSmbusX_Status,SMBus1_OK);
 						}
 					}
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus1_Fail=1;    /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus1_Fail);    /* SMBus fail */
 				}
 			}
 			else if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_WriteBlock)
@@ -1683,7 +1683,7 @@ void service_smbus1(void)
 					if (u8I2C1_Wr_Len==0x00)
 					{
 						/* SMBus protocol OK */
-						uSmbusX_Status.bit.F_SMBus1_OK=1;
+						SET_MASK(uSmbusX_Status,SMBus1_OK);
 					}
 					else
 					{
@@ -1696,7 +1696,7 @@ void service_smbus1(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus1_Fail=1;    /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus1_Fail);   /* SMBus fail */
 				}
 			}
 			else if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_I2cCompatible)
@@ -1740,7 +1740,7 @@ void service_smbus1(void)
 								/* Stop and set ok */
 								*asResetSMBusS[0].SMBusCTL2 &= 0xFD;	/* Disable I2C_EN */
 								*asSMBus[0].SMBusSTA = 0xFE;    		/* clear bits */
-								uSmbusX_Status.bit.F_SMBus1_OK=1;  		/* SMBus protocol OK */
+								SET_MASK(uSmbusX_Status,SMBus1_OK);  	/* SMBus protocol OK */
 							}
 						}
 					}
@@ -1760,7 +1760,7 @@ void service_smbus1(void)
 						else if (u8I2C1_Rd_Len == 0)
 						{
 							*asSMBus[0].SMBusSTA = 0xFE; 		/* clear bits */
-							uSmbusX_Status.bit.F_SMBus1_OK=1;  	/* SMBus protocol OK */
+							SET_MASK(uSmbusX_Status,SMBus1_OK);	/* SMBus protocol OK */
 						}
 						else
 						{
@@ -1772,7 +1772,7 @@ void service_smbus1(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus1_Fail=1;  /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus1_Fail);  /* SMBus fail */
 				}
 			}
 			else
@@ -1794,18 +1794,18 @@ void service_smbus1(void)
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_A;           	/* read data byte 2 */
 					}
-					uSmbusX_Status.bit.F_SMBus1_OK=1;    /* SMBus protocol OK */
+					SET_MASK(uSmbusX_Status,SMBus1_OK); /* SMBus protocol OK */
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus1_Fail=1;  /* SMBus protocol Fail */
+					SET_MASK(uSmbusX_Status,SMBus1_Fail);  /* SMBus protocol Fail */
 				}
 			}
 		}
 	}
 
-	if (uSmbusX_Status.bit.F_SMBus1_Fail || uSmbusX_Status.bit.F_SMBus1_OK)
+	if (IS_MASK_SET(uSmbusX_Status,SMBus1_Fail) || IS_MASK_SET(uSmbusX_Status,SMBus1_OK))
 	{
 		/*
 		 * SMBus protocol Fail or OK
@@ -1816,7 +1816,7 @@ void service_smbus1(void)
 		CLEAR_MASK(*SMBUS_CH1_TBL[u8SMBus1_Index].ConditionVar, SMBUS_CH1_TBL[u8SMBus1_Index].Conditionflag);
 		/* clear OEM smbus service flag. */
 
-		if (uSmbusX_Status.bit.F_SMBus1_Fail) 	/* if protocol fail */
+		if (IS_MASK_SET(uSmbusX_Status,SMBus1_Fail)) 		/* if protocol fail */
 		{
 			(SMBUS_CH1_TBL[u8SMBus1_Index].errorfunc)();	/* OEM error hook function */
 		}
@@ -1830,8 +1830,8 @@ void service_smbus1(void)
 			(SMBUS_CH1_TBL[u8SMBus1_Index].hookfunc)();	/* OEM OK hook function */
 		}
 
-		uSmbusX_Status.bit.F_SMBus1_OK=0;
-		uSmbusX_Status.bit.F_SMBus1_Fail=0;  	/* To clear flag */
+		CLEAR_MASK(uSmbusX_Status,SMBus1_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus1_Fail); /* To clear flag */
 	}
 }
 
@@ -1842,17 +1842,17 @@ void service_smbus2(void)
 {
 	if (u8SMBus2_InUsing)
 	{
-		uSmbusX_Status.bit.F_SMBus2_OK=0;
-		uSmbusX_Status.bit.F_SMBus2_Fail=0;
+		CLEAR_MASK(uSmbusX_Status,SMBus2_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus2_Fail);
 
 		if (IS_MASK_SET(HOSTA_B, (HOSTA_DVER+HOSTA_BSER+HOSTA_FAIL+HOSTA_NACK+HOSTA_TMOE)))
 		{
 			/* any error */
 			if (IS_MASK_SET(HOSTA_B, (HOSTA_BSER+HOSTA_FAIL)))
 			{
-				ResetSMBus(SMbusCh2);      		/* Reset SMBus */
+				ResetSMBus(SMbusCh2);      			/* Reset SMBus */
 			}
-			uSmbusX_Status.bit.F_SMBus2_Fail=1;  /* SMBus fail */
+			SET_MASK(uSmbusX_Status,SMBus2_Fail);  	/* SMBus fail */
 		}
 		else
 		{
@@ -1881,7 +1881,7 @@ void service_smbus2(void)
 
 						if (!u8I2C2_Wr_Len)
 						{
-							uSmbusX_Status.bit.F_SMBus2_Fail=1;	/* SMBus fail */
+							SET_MASK(uSmbusX_Status,SMBus2_Fail);	/* SMBus fail */
 						}
 						else
 						{
@@ -1912,16 +1912,16 @@ void service_smbus2(void)
 					{
 						CLEAR_MASK(HOCTL_B,HOCTL_LABY);
 
-						if (!uSmbusX_Status.bit.F_SMBus2_Fail)
+						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus2_Fail))
 						{
-							uSmbusX_Status.bit.F_SMBus2_OK=1;    // SMBus protocol OK
+							SET_MASK(uSmbusX_Status,SMBus2_OK);    // SMBus protocol OK
 						}
 					}
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus2_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
 				}
 			}
 			else if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_WriteBlock)
@@ -1935,7 +1935,7 @@ void service_smbus2(void)
 					u8I2C2_Wr_Len--;
 					if (u8I2C2_Wr_Len==0x00)
 					{
-						uSmbusX_Status.bit.F_SMBus2_OK=1;  // SMBus protocol OK
+						SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
 					}
 					else
 					{
@@ -1948,7 +1948,7 @@ void service_smbus2(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus2_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
 				}
 			}
 			else if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_I2cCompatible)
@@ -1993,7 +1993,7 @@ void service_smbus2(void)
 								// Stop and set ok
 								*asResetSMBusS[1].SMBusCTL2 &= 0xFD;    // Disable I2C_EN
 								*asSMBus[1].SMBusSTA = 0xFE;    // clear bits
-								uSmbusX_Status.bit.F_SMBus2_OK=1;  // SMBus protocol OK
+								SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
 							}
 						}
 					}
@@ -2013,7 +2013,7 @@ void service_smbus2(void)
 						else if (u8I2C2_Rd_Len == 0)
 						{
 							*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-							uSmbusX_Status.bit.F_SMBus2_OK=1;  // SMBus protocol OK
+							SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
 						}
 						else
 						{
@@ -2024,7 +2024,7 @@ void service_smbus2(void)
 				}
 				else                                        // No any bit is set of host status register.
 				{
-					uSmbusX_Status.bit.F_SMBus2_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
 				}
 			}
 			else
@@ -2045,17 +2045,17 @@ void service_smbus2(void)
 						*Tmp_XPntr=D1REG_B;                 // read data byte 2
 					}
 
-					uSmbusX_Status.bit.F_SMBus2_OK=1;      // SMBus protocol OK
+					SET_MASK(uSmbusX_Status,SMBus2_OK);      // SMBus protocol OK
 				}
 				else                                        // No any bit is set of host status register.
 				{
-					uSmbusX_Status.bit.F_SMBus2_Fail=1;    // SMBus protocol Fail
+					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus protocol Fail
 				}
 			}
 		}
 	}
 
-	if (uSmbusX_Status.bit.F_SMBus2_Fail || uSmbusX_Status.bit.F_SMBus2_OK)
+	if (IS_MASK_SET(uSmbusX_Status,SMBus2_Fail) || IS_MASK_SET(uSmbusX_Status,SMBus2_OK))
 	{
 		/*
 		 * SMBus protocol Fail or OK
@@ -2066,7 +2066,7 @@ void service_smbus2(void)
 		u8SMBus2_InUsing = 0;                          // Clear smbus in used flag.
 		CLEAR_MASK(*SMBUS_CH2_TBL[u8SMBus2_Index].ConditionVar, SMBUS_CH2_TBL[u8SMBus2_Index].Conditionflag);   // clear OEM smbus service flag.
 
-		if (uSmbusX_Status.bit.F_SMBus2_Fail) // if protocol fail
+		if (IS_MASK_SET(uSmbusX_Status,SMBus2_Fail)) // if protocol fail
 		{
 			(SMBUS_CH2_TBL[u8SMBus2_Index].errorfunc)();      // OEM error hook function
 		}
@@ -2075,8 +2075,8 @@ void service_smbus2(void)
 			(SMBUS_CH2_TBL[u8SMBus2_Index].hookfunc)();       // OEM OK hook function
 		}
 
-		uSmbusX_Status.bit.F_SMBus2_OK=0;
-		uSmbusX_Status.bit.F_SMBus2_Fail=0;  // To clear flag
+		CLEAR_MASK(uSmbusX_Status,SMBus2_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus2_Fail);  	// To clear flag
 	}
 }
 
@@ -2087,8 +2087,8 @@ void service_smbus3(void)
 {
 	if (u8SMBus3_InUsing)
 	{
-		uSmbusX_Status.bit.F_SMBus3_OK=0;
-		uSmbusX_Status.bit.F_SMBus3_Fail=0;
+		CLEAR_MASK(uSmbusX_Status,SMBus3_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus3_Fail);
 
 		if (IS_MASK_SET(HOSTA_C, (HOSTA_DVER+HOSTA_BSER+HOSTA_FAIL+HOSTA_NACK+HOSTA_TMOE))) // any error
 		{
@@ -2096,7 +2096,7 @@ void service_smbus3(void)
 			{
 				ResetSMBus(SMbusCh3);               // Reset SMBus
 			}
-			uSmbusX_Status.bit.F_SMBus3_Fail=1;    // SMBus fail
+			SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 		}
 		else
 		{
@@ -2125,7 +2125,7 @@ void service_smbus3(void)
 
 						if (!u8I2C3_Wr_Len)
 						{
-							uSmbusX_Status.bit.F_SMBus3_Fail=1;  // SMBus protocol OK
+							SET_MASK(uSmbusX_Status,SMBus3_Fail);  // SMBus protocol OK
 						}
 						else
 						{
@@ -2161,16 +2161,16 @@ void service_smbus3(void)
 					{
 						CLEAR_MASK(HOCTL_C,HOCTL_LABY);
 
-						if (!uSmbusX_Status.bit.F_SMBus3_Fail)
+						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus3_Fail))
 						{
-							uSmbusX_Status.bit.F_SMBus3_OK=1;    // SMBus protocol OK
+							SET_MASK(uSmbusX_Status,SMBus3_OK);    // SMBus protocol OK
 						}
 					}
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus3_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 				}
 			}
 			else if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_WriteBlock)
@@ -2184,7 +2184,7 @@ void service_smbus3(void)
 					u8I2C3_Wr_Len--;
 					if (u8I2C3_Wr_Len==0x00)
 					{
-						uSmbusX_Status.bit.F_SMBus3_OK=1;  // SMBus protocol OK
+						SET_MASK(uSmbusX_Status,SMBus3_OK);  // SMBus protocol OK
 					}
 					else
 					{
@@ -2197,7 +2197,7 @@ void service_smbus3(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus3_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 				}
 			}
 			else if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_I2cCompatible)
@@ -2241,8 +2241,8 @@ void service_smbus3(void)
 							{
 								// Stop and set ok
 								*asResetSMBusS[2].SMBusCTL2 &= 0xFD;    // Disable I2C_EN
-								*asSMBus[2].SMBusSTA = 0xFE;    // clear bits
-								uSmbusX_Status.bit.F_SMBus3_OK=1;  // SMBus protocol OK
+								*asSMBus[2].SMBusSTA = 0xFE;    	// clear bits
+								SET_MASK(uSmbusX_Status,SMBus3_OK); // SMBus protocol OK
 							}
 						}
 					}
@@ -2262,7 +2262,7 @@ void service_smbus3(void)
 						else if (u8I2C3_Rd_Len == 0)
 						{
 							*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-							uSmbusX_Status.bit.F_SMBus3_OK=1;  // SMBus protocol OK
+							SET_MASK(uSmbusX_Status,SMBus3_OK);  // SMBus protocol OK
 						}
 						else
 						{
@@ -2274,7 +2274,7 @@ void service_smbus3(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus3_Fail=1;    // SMBus fail
+					SET_MASK(uSmbusX_Status,SMBus3_Fail);   // SMBus fail
 				}
 			}
 			else
@@ -2295,18 +2295,18 @@ void service_smbus3(void)
 						*Tmp_XPntr=D1REG_C;                 // read data byte 2
 					}
 
-					uSmbusX_Status.bit.F_SMBus3_OK=1;      // SMBus protocol OK
+					SET_MASK(uSmbusX_Status,SMBus3_OK);      // SMBus protocol OK
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus3_Fail=1;    // SMBus protocol Fail
+					SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus protocol Fail
 				}
 			}
 		}
 	}
 
-	if (uSmbusX_Status.bit.F_SMBus3_Fail || uSmbusX_Status.bit.F_SMBus3_OK)
+	if (IS_MASK_SET(uSmbusX_Status,SMBus3_Fail) || IS_MASK_SET(uSmbusX_Status,SMBus3_OK))
 	{
 		/*
 		 * SMBus protocol Fail or OK
@@ -2316,7 +2316,7 @@ void service_smbus3(void)
 		u8SMBus3_InUsing = 0;                          // Clear smbus in used flag.
 		CLEAR_MASK(*SMBUS_CH3_TBL[u8SMBus3_Index].ConditionVar, SMBUS_CH3_TBL[u8SMBus3_Index].Conditionflag);   // clear OEM smbus service flag.
 
-		if (uSmbusX_Status.bit.F_SMBus3_Fail) // if protocol fail
+		if (IS_MASK_SET(uSmbusX_Status,SMBus3_Fail)) 	// if protocol fail
 		{
 			(SMBUS_CH3_TBL[u8SMBus3_Index].errorfunc)();      // OEM error hook function
 		}
@@ -2325,8 +2325,8 @@ void service_smbus3(void)
 			(SMBUS_CH3_TBL[u8SMBus3_Index].hookfunc)();       // OEM OK hook function
 		}
 
-		uSmbusX_Status.bit.F_SMBus3_OK=0;
-		uSmbusX_Status.bit.F_SMBus3_Fail=0;  // To clear flag
+		CLEAR_MASK(uSmbusX_Status,SMBus3_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus3_Fail);  // To clear flag
 	}
 }
 
@@ -2337,8 +2337,8 @@ void service_smbus4(void)
 {
 	if (u8SMBus4_InUsing)
 	{
-		uSmbusX_Status.bit.F_SMBus4_OK=0;
-		uSmbusX_Status.bit.F_SMBus4_Fail=0;
+		CLEAR_MASK(uSmbusX_Status,SMBus4_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus4_Fail);
 
 		if (IS_MASK_SET(HOSTA_D, (HOSTA_DVER+HOSTA_BSER+HOSTA_FAIL+HOSTA_NACK+HOSTA_TMOE)))
 		{
@@ -2348,7 +2348,7 @@ void service_smbus4(void)
 				/* Reset SMBus */
 				ResetSMBus(SMbusCh4);
 			}
-			uSmbusX_Status.bit.F_SMBus4_Fail=1;		/* SMBus fail */
+			SET_MASK(uSmbusX_Status,SMBus4_Fail);		/* SMBus fail */
 		}
 		else
 		{
@@ -2379,7 +2379,7 @@ void service_smbus4(void)
 						if (!u8I2C4_Wr_Len)
 						{
 							/* SMBus protocol OK */
-							uSmbusX_Status.bit.F_SMBus4_Fail=1;
+							SET_MASK(uSmbusX_Status,SMBus4_Fail);
 						}
 						else
 						{
@@ -2412,17 +2412,17 @@ void service_smbus4(void)
 					{
 						/* Byte count is 0. */
 						CLEAR_MASK(HOCTL_D,HOCTL_LABY);
-						if (!uSmbusX_Status.bit.F_SMBus4_Fail)
+						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus4_Fail))
 						{
 							/* SMBus protocol OK */
-							uSmbusX_Status.bit.F_SMBus4_OK=1;
+							SET_MASK(uSmbusX_Status,SMBus4_OK);
 						}
 					}
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus4_Fail=1;    /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus4_Fail);    /* SMBus fail */
 				}
 			}
 			else if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_WriteBlock)
@@ -2437,7 +2437,7 @@ void service_smbus4(void)
 					if (u8I2C4_Wr_Len==0x00)
 					{
 						/* SMBus protocol OK */
-						uSmbusX_Status.bit.F_SMBus4_OK=1;
+						SET_MASK(uSmbusX_Status,SMBus4_OK);
 					}
 					else
 					{
@@ -2450,7 +2450,7 @@ void service_smbus4(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus4_Fail=1;    /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus4_Fail);    /* SMBus fail */
 				}
 			}
 			else if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_I2cCompatible)
@@ -2497,7 +2497,7 @@ void service_smbus4(void)
 								/* Stop and set ok */
 								*asResetSMBusS[3].SMBusCTL2 &= 0xFD;    /* Disable I2C_EN */
 								*asSMBus[3].SMBusSTA = 0xFE;    	/* clear bits */
-								uSmbusX_Status.bit.F_SMBus4_OK=1;	/* SMBus protocol OK */
+								SET_MASK(uSmbusX_Status,SMBus4_OK);	/* SMBus protocol OK */
 							}
 						}
 					}
@@ -2518,7 +2518,7 @@ void service_smbus4(void)
 						else if (u8I2C4_Rd_Len == 0)
 						{
 							*asSMBus[3].SMBusSTA = 0xFE; 		/* clear bits */
-							uSmbusX_Status.bit.F_SMBus4_OK=1;	/* SMBus protocol OK */
+							SET_MASK(uSmbusX_Status,SMBus4_OK);	/* SMBus protocol OK */
 						}
 						else
 						{
@@ -2530,7 +2530,7 @@ void service_smbus4(void)
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus4_Fail=1;  /* SMBus fail */
+					SET_MASK(uSmbusX_Status,SMBus4_Fail);  /* SMBus fail */
 				}
 			}
 			else
@@ -2553,18 +2553,18 @@ void service_smbus4(void)
 						*Tmp_XPntr=D1REG_D;            	/* read data byte 2 */
 					}
 
-					uSmbusX_Status.bit.F_SMBus4_OK=1; 	/* SMBus protocol OK */
+					SET_MASK(uSmbusX_Status,SMBus4_OK); 	/* SMBus protocol OK */
 				}
 				else
 				{
 					/* No any bit is set of host status register. */
-					uSmbusX_Status.bit.F_SMBus4_Fail=1;  /* SMBus protocol Fail */
+					SET_MASK(uSmbusX_Status,SMBus4_Fail);  /* SMBus protocol Fail */
 				}
 			}
 		}
 	}
 
-	if (uSmbusX_Status.bit.F_SMBus4_Fail || uSmbusX_Status.bit.F_SMBus4_OK)
+	if (IS_MASK_SET(uSmbusX_Status,SMBus4_Fail) || IS_MASK_SET(uSmbusX_Status,SMBus4_OK))
 	{
 		/*
 		 * SMBus protocol Fail or OK
@@ -2575,7 +2575,7 @@ void service_smbus4(void)
 		CLEAR_MASK(*SMBUS_CH4_TBL[u8SMBus4_Index].ConditionVar, SMBUS_CH4_TBL[u8SMBus4_Index].Conditionflag);
 		/* clear OEM smbus service flag. */
 
-		if (uSmbusX_Status.bit.F_SMBus4_Fail)
+		if (IS_MASK_SET(uSmbusX_Status,SMBus4_Fail))
 		{
 			/* if protocol fail */
 			(SMBUS_CH4_TBL[u8SMBus4_Index].errorfunc)();	/* OEM error hook function */
@@ -2586,8 +2586,8 @@ void service_smbus4(void)
 			(SMBUS_CH4_TBL[u8SMBus4_Index].hookfunc)();    /* OEM OK hook function */
 		}
 
-		uSmbusX_Status.bit.F_SMBus4_OK=0;
-		uSmbusX_Status.bit.F_SMBus4_Fail=0;  	/* To clear flag */
+		CLEAR_MASK(uSmbusX_Status,SMBus4_OK);
+		CLEAR_MASK(uSmbusX_Status,SMBus4_Fail);  	/* To clear flag */
 	}
 }
 
@@ -2621,7 +2621,7 @@ void CheckMCLKSetAMP(void)
 {
 	if (SystemIsS0)
 	{
-		if (IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk) && IS_MASK_CLEAR(u8Sys_Misc3,Amp1KDone))
+		if (IS_MASK_SET(u8Sys_Ctrl3,amp_verb_table_ready) && IS_MASK_CLEAR(u8Sys_Ctrl3,amp1_done))
 		{
 			Set_Amp_Command(0,StartOnly_Cmd);
 			Set_Amp_Command(1,StartOnly_Cmd);
@@ -2632,12 +2632,12 @@ void CheckMCLKSetAMP(void)
 			DelayXms(10);
 			Set_Amp_Command(0,ShutDown_Cmd);
 			Set_Amp_Command(1,ShutDown_Cmd);
-			SET_MASK(u8Sys_Misc3,Amp1KDone);
+			SET_MASK(u8Sys_Ctrl3,amp1_done);
 			SET_MASK(u8AMP_State,AMP1_KAlreadyInit);
 			CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 		}
 
-		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk)
+		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Ctrl3,amp_verb_table_ready)
 			&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
 			&& IS_MASK_CLEAR(u8AMP_State,AMP_StartupMono))
 		{
@@ -2646,7 +2646,7 @@ void CheckMCLKSetAMP(void)
 			SET_MASK(u8AMP_State,AMP_StartupMono);
 		}
 
-		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Misc3,AmpVerbTBOk)
+		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Ctrl3,amp_verb_table_ready)
 				&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
 				&& IS_MASK_SET(u8AMP_State,AMP_StartupMono))
 		{

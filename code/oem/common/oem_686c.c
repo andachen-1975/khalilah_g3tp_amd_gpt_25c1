@@ -38,9 +38,9 @@ const sECRamSS asPm2ECRamSS[] =
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
 	{&u8BAT1_Info_Cmd,         Bat1Information                    },
 #endif
-	{&u8AT6_Patch,          	Hook_Setup_A1_reg                   },
+	{&u8Sys_Ctrl4,          	Hook_Setup_A1_reg                   },
 	{&u8Thermal_Mode,       	Hook_Setup_95_reg                   },
-	{&u8Sys_Misc2,         	Hook_Setup_68_reg                   },
+	{&u8Sys_Flag2,         	Hook_Setup_68_reg                   },
 };
 
 /*
@@ -198,14 +198,14 @@ void Hook_686C_Cmd_31(void)
  */
 void Hook_686C_Cmd_32(void)
 {
-	if (uPower_Flag1.bit.F_adapter_in)
+	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
-		if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+		if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 		{
-			uBAT1_Chg_Status.bit.F_bat_InCharge = 0;
-			uBAT1_State.bit.F_bat_charging = 0;
-			uBAT1_State.bit.F_bat_discharging = 1;
-			uBAT1_Misc.bit.F_force_discA = 1;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
+			SET_MASK(u8Bat1_State,bat_discharging);
+			SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 			Adp150_OUT();
 			PM2DO = 0xCD;		/* switch to DC mode */
 		}
@@ -216,11 +216,11 @@ void Hook_686C_Cmd_32(void)
 	}
 	else
 	{
-		if (uPower_Flag1.bit.F_AC_Power_In)
+		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
-			uPower_Flag1.bit.F_adapter_in = 1;
-			uBAT1_State.bit.F_bat_discharging = 0;
-			uBAT1_Misc.bit.F_force_discA = 0;
+			SET_MASK(u8Power_Flag1,adapter_in);
+			CLEAR_MASK(u8Bat1_State,bat_discharging);
+			CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 			Adp150_IN();
 			PM2DO = 0xCA;       /* switch to AC mode */
 #ifdef HP_Maruko
@@ -288,24 +288,24 @@ void Hook_686C_Cmd_61(void)
  */
 void Hook_686C_Cmd_70(void)
 {
-	uUni_Status.bit.F_LidSwDbgMode = 1;
+	SET_MASK(u8Uni_Status,lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* system in S0 and LID is close */
-		uEVT_MGR_Status.bit.F_evt_lid = 0;
+		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
-		uEVT_MGR_Status.bit.F_evt_lid_Qk = 0;
+		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_ON_ON();
-		uPlatform_Misc.bit.F_TS_ON_Sta = 1;
+		SET_MASK(u8Platform_Flag,touch_screem_en);
 		/* Enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
-		uKBTPD_Misc2.bit.F_TPDSendOK = 0;
+		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
 }
 
@@ -314,34 +314,34 @@ void Hook_686C_Cmd_70(void)
  */
 void Hook_686C_Cmd_71(void)
 {
-	uUni_Status.bit.F_LidSwDbgMode = 0;
+	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
 
 	if ((SystemIsS0)&&(Read_LID()))
 	{
 		/* system in S0 and LID is close */
 		LID_CONTROL_Close();
 		/*Set the LID status is close. */
-		uEVT_MGR_Status.bit.F_evt_lid = 1;
+		SET_MASK(u8Event_Status,evt_lid);
 		TS_ON_OFF();
-		uPlatform_Misc.bit.F_TS_ON_Sta = 0;
+		CLEAR_MASK(u8Platform_Flag,touch_screem_en);
 		/* disable TP */
 		TP_EN_OFF_Low();
 		/* 1: already send disable scan code. */
-		uKBTPD_Misc2.bit.F_TPDSendOK = 1;
+		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
 	else
 	{
 		/* LID is open */
 		LID_CONTROL_Open();
-		uEVT_MGR_Status.bit.F_evt_lid = 0;
+		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
-		uEVT_MGR_Status.bit.F_evt_lid_Qk = 0;
+		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		TS_ON_ON();
-		uPlatform_Misc.bit.F_TS_ON_Sta = 1;
+		SET_MASK(u8Platform_Flag,touch_screem_en);
 		/* enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
-		uKBTPD_Misc2.bit.F_TPDSendOK = 0;
+		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
 }
 
@@ -370,7 +370,7 @@ void Hook_686C_Cmd_74(void)
 #if (BAT_CHARGER_SUPPORT)
 	u8Mfg_RSOC = 60;
 	u8Mfg_Charge_Flow = 0;
-	uBAT1_Misc.bit.F_force_discA = 0;
+	CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 	SetChargerFlowState(PrepareCharge);
 #endif
 }
@@ -500,7 +500,7 @@ void Hook_686C_Cmd_81(void)
 void Hook_686C_Cmd_86(void)
 {
 	ResetSCIEvent();
-	uSys_Misc1.bit.F_ACPI_OS = 1;
+	SET_MASK(u8Sys_Flag2,acpi_os);
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();
@@ -514,7 +514,7 @@ void Hook_686C_Cmd_87(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x87);
-	uSys_Misc1.bit.F_ACPI_OS = 0;
+	CLEAR_MASK(u8Sys_Flag2,acpi_os);
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_OFF();
@@ -689,11 +689,11 @@ void Hook_686C_Cmd_99(void)
 	 */
 #else
 
-	if (uPower_Flag1.bit.F_AC_Power_In)
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 #endif
 	{
 		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
-		uBAT1_Status.bit.F_bat_hotkey_shipmode = 1;
+		SET_MASK(u8Bat1_Status,bat_hotkey_shipmode);
 		u8BSHP_Control_Hotkey = Bat_Ship_mode_Start;
 	}
 }
@@ -708,7 +708,7 @@ void Hook_686C_Cmd_9A(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_On();
 	/* SMBus error after exit ship mode */
-	uBAT1_Status.bit.F_bat_ship_error = 1;
+	SET_MASK(u8Bat1_Status,bat_shipmode_error);
 #endif
 }
 
@@ -919,7 +919,7 @@ void Hook_686C_Cmd_B0(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB0);
-	uMcpp_Wa.bit.F_McppEn = 1;
+	SET_MASK(u8Mcpp_Wa,mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -931,7 +931,7 @@ void Hook_686C_Cmd_B1(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB1);
-	uMcpp_Wa.bit.F_McppEn = 0;
+	CLEAR_MASK(u8Mcpp_Wa,mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -957,7 +957,7 @@ void Hook_686C_Cmd_B3(void)
  */
 void Hook_686C_Cmd_B4(void)
 {
-	uMcpp_Wa.bit.F_S5AutoPoweron = 0;
+	CLEAR_MASK(u8Mcpp_Wa,autopoweron_in_s5);
 }
 
 /*
@@ -968,7 +968,7 @@ void Hook_686C_Cmd_B5(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9F);
 
-	if (uDevice_Flag.bit.F_WWAN_Status)
+	if (IS_MASK_SET(u8Device_Flag,wwan_status))
 	{
 		PM2DO = 0x01;           /* if wwan power on report 1 */
 	}
@@ -1000,9 +1000,9 @@ void Hook_686C_Cmd_C0(void)
 #if (ITEMCU_UPDATE_SUPPORT)
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xC0);
-	uSYS_Flag.bit.F_McuNeedupdate=0;
-	uSYS_Flag.bit.F_McuupdateDone=0;
-	uSYS_Flag.bit.F_McuupdateFail=0;
+	CLEAR_MASK(u8Sys_Flag1,mcu_fw_update);
+	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
+	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
 	SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
 	CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
 	CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);
@@ -1046,7 +1046,7 @@ void Hook_686C_Cmd_DE(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
 	TS_ON_OFF();
-	uPlatform_Misc.bit.F_TS_ON_Sta=0;
+	CLEAR_MASK(u8Platform_Flag,touch_screem_en);
 }
 
 /*
@@ -1057,7 +1057,7 @@ void Hook_686C_Cmd_DF(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
 	TS_ON_ON();
-	uPlatform_Misc.bit.F_TS_ON_Sta=1;
+	SET_MASK(u8Platform_Flag,touch_screem_en);
 }
 
 /*
@@ -1188,7 +1188,7 @@ void Hook_686C_Cmd_31Data(void)
 	if (PM2DataCount == 0)
 	{
 		u8Reboot_Time = PM2Data[0];
-		uEC_Power_State_Wake.bit.F_EC_AutoMation=1;
+		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
 	}
 }
 
@@ -1234,7 +1234,7 @@ void Hook_686C_Cmd_60Data(void)
 				break;
 		}
 
-		if (!uPower_Flag1.bit.F_AC_Power_In)
+		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 		{
 #if (BAT_CHARGER_SUPPORT)
 			CheckBatteryRSOC();
@@ -1259,11 +1259,11 @@ void Hook_686C_Cmd_61Data(void)
 		switch (PM2Data[0])
 		{
 		case 0x02:	/* Enable CSP by F10 SCU */
-			uBAT1_Misc3.bit.F_BAT_CSP_SCU_EN=1;
+			SET_MASK(u8Bat1_Ctrl3,bat_csp_en);
 			break;
 
 		case 0x03:	/* Disable CSP by F10 SCU */
-			uBAT1_Misc3.bit.F_BAT_CSP_SCU_EN=0;
+			CLEAR_MASK(u8Bat1_Ctrl3,bat_csp_en);
 			break;
 
 		case 0x04:
@@ -1553,7 +1553,7 @@ void Hook_686C_Cmd_B2Data(void)  //
 
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB2);
-		uMcpp_Wa.bit.F_McppEn=1;       // EC RAM 0xA8 bit0 set = 1;
+		SET_MASK(u8Mcpp_Wa,mcpp_en);       // EC RAM 0xA8 bit0 set = 1;
 		u8MCPP_WA_Time1 = 0;
 		u8MCPP_WA_Time2 = 0;
 	}
@@ -1575,7 +1575,7 @@ void Hook_686C_Cmd_B3Data(void)
 			u8Reboot_WDT_Timeout_Time = 30;
 		}
 
-		uMcpp_Wa.bit.F_S5AutoPoweron=1;
+		SET_MASK(u8Mcpp_Wa,autopoweron_in_s5);
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB3);
 	}
@@ -1588,7 +1588,7 @@ void Hook_686C_Cmd_B6Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		if (uBios_Option_Mode.bit.F_BIOSThrmFAMode)
+		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
 		{
 			/*
 			 * make sure is MPM unlock mode then can write it
@@ -1626,13 +1626,13 @@ void Hook_686C_Cmd_3FData(void)
 		{
 		case 1:	/* Enable Fn scan code */
 			SET_MASK(u8MPM_Mode,FnKeyScanCode);
-			uSys_Misc1.bit.F_ActionMode = 0;
+			CLEAR_MASK(u8Sys_Flag2,action_key_en);
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
 			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
-			uSys_Misc1.bit.F_ActionMode = 1;
+			SET_MASK(u8Sys_Flag2,action_key_en);
 			PM2DO = 0xFA;
 			break;
 
@@ -1648,7 +1648,7 @@ void Hook_686C_Cmd_3FData(void)
 				u8_MFG_status_temp &= ~(BIT0);
 			}
 
-			if (uSys_Misc1.bit.F_ActionMode)
+			if (IS_MASK_SET(u8Sys_Flag2,action_key_en))
 			{
 				u8_MFG_status_temp |= BIT1;
 			}

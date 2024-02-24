@@ -34,7 +34,7 @@
  */
 void UartMsgEnableConfigSmartCharger()
 {
-	if ((u8Uart_Msg_Device.bit.F_Msg_Charger) && (uBAT1_State.bit.F_bat_charging))
+	if ((u8Uart_Msg_Device,F_Msg_Charger) && IS_MASK_SET(u8Bat1_State,bat_charging))
 	{
 		my_print2(0,"ConfigCharger \n\r ");
 	}
@@ -72,7 +72,7 @@ void InitCharger(void)
 	 */
 	u16SBC_Control1 = DEFAULT_CHARGE_CTRL1;
 
-	if ((uPower_Flag1.bit.F_adapter_in) || Read_ACIN())
+	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) || Read_ACIN())
 	{	/* Adapter plug in!! detect AC current
 	     * eventmanager not work in power on init
 		 * need read ACOK pin from smart charger */
@@ -94,7 +94,7 @@ void InitCharger(void)
 	 * set CTRL3 register!!
 	 */
 	u16SBC_Control3= DEFAULT_CHARGE_CTRL3;
-	if ((uPower_Flag1.bit.F_adapter_in) || GetACInStatus())
+	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) || GetACInStatus())
 	{
 		/* Adapter plug in!! detect AC current */
 		u16SBC_Control3&= ~((0x01)<<BIT_AMONBOM_Direction);
@@ -111,8 +111,8 @@ void InitCharger(void)
 	 * set MinSystemVoltage!!
 	 * Valided bit[13:8] with LSB 256mV
 	 */
-	if ((uPower_Flag1.bit.F_adapter_in || GetACInStatus())
-		&& (!uBAT1_Status.bit.F_bat_in))
+	if ((IS_MASK_SET(u8Power_Flag1,adapter_in) || GetACInStatus())
+		&& IS_MASK_CLEAR(u8Bat1_Status,bat_in))
 	{
 		/* AC adapter only */
 		u16SBC_SYS_Voltage=DEFAULT_CHARGE_AC_SYS_VOLTAGE;
@@ -217,7 +217,7 @@ void ChargerMethod(void)
 	switch (u8SBC_Set_Step)
 	{
 	case SCSTEP_CHG_RD_REG :
-		if(!uBAT1_Misc3.bit.F_Bat_Ship_Mode)
+		if(IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_ship_mode))
 		{
 			u8SMBus1_Flag8 |= (F_SBC_Get_AC_PH+F_SBC_Get_DC_PH+F_SBC_Get_SYS_V+F_SBC_Get_AC_Lim2+F_SBC_Get_Opt1+F_SBC_Get_Opt2+F_SBC_Get_Opt3);
 			u8SMBus1_Flag9 |= (F_SBC_Get_Inp_Curr+F_SBC_Get_Chg_Volt+F_SBC_Get_Chg_Curr);
@@ -231,21 +231,21 @@ void ChargerMethod(void)
 			/*
 			 * Setting smart charger input current
 			 */
-			if ((uBAT1_Misc3.bit.F_BAT_TYPE_Valid) &&
+			if (IS_MASK_SET(u8Bat1_Ctrl3,bat_valid) &&
 				(u8bBAT1_Rsoc > Hybrid_boot_on_RSOC) &&
 				(u16BAT1_Temp <= T_SMB_60) &&
-				(uPower_Flag1.bit.F_adapter_in) &&
+				(IS_MASK_SET(u8Power_Flag1,adapter_in)) &&
 				(u8Smart_Adpater_Status == 0x01))
 			{
 				/* Enable hybrid power boost */
 				CLEAR_MASK(u8System_Status,HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
-			else if ((!uBAT1_Misc3.bit.F_BAT_TYPE_Valid) ||
+			else if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid) ||
 					(u8bBAT1_Rsoc <= Hybrid_boot_off_RSOC) ||
 					(u16BAT1_Temp > T_SMB_60) ||
 					(u8Smart_Adpater_Status != 0x01) ||
-					(!uPower_Flag1.bit.F_adapter_in))
+					IS_MASK_CLEAR(u8Power_Flag1,adapter_in))
 			{
 				/* Disable hybrid power boost */
 				SET_MASK(u8System_Status,HybridBoostOff);
@@ -270,7 +270,7 @@ void ChargerMethod(void)
 			/*
 			 * Setting smart charger system voltage
 			*/
-			if ((uPower_Flag1.bit.F_adapter_in) && (!uBAT1_Status.bit.F_bat_in))
+			if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && IS_MASK_CLEAR(u8Bat1_Status,bat_in))
 			{
 				/* battery is 3-cell 0x3390 = 13200mV */
 				u16SBC_SYS_Voltage=0x3390;
@@ -312,7 +312,7 @@ void ChargerMethod(void)
 			 * 0 : (AMON) adapter plug in
 			 * 1 : (BMON) adapter plug out
 			 */
-			if (uPower_Flag1.bit.F_adapter_in)
+			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 			{	/* Adapter plug in!! */
 				u16SBC_Control1 &= ~((0x01)<<BIT_AMON_BMON);
 			}
@@ -325,8 +325,8 @@ void ChargerMethod(void)
 			 * BIT[12] : Learn Mode
 			 * 1 : Enable battery learn mode
 			 */
-			if ((uPower_Flag1.bit.F_AC_Power_In) &&
-				(uBAT1_Misc.bit.F_force_discA || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
+			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) &&
+				(IS_MASK_SET(u8Bat1_Ctrl1,bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
 			{
 				u16SBC_Control1 |= ((0x01)<<(BIT_Learn_Mode));
 			}
@@ -369,7 +369,7 @@ void ChargerMethod(void)
 			 * Setting smart charger control 3
 			*/
 			u16SBC_Control3= u16SBC_R_Control3;
-			if (uPower_Flag1.bit.F_adapter_in)
+			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 			{
 				/* BIT[3] : Adapter plug in!! */
 				u16SBC_Control3&= ~((0x01)<<BIT_AMONBOM_Direction);
@@ -413,7 +413,7 @@ void Check_NVDC_Disable_Charger(void)
 {
 	UINT32  temp_Adapter_C;
 
-	if (uPower_Flag1.bit.F_adapter_in)
+	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
 		if (IS_MASK_CLEAR(u8Charger_Status,NVDC_Disable_Charger))
 		{
@@ -788,7 +788,7 @@ void SetBarrelAdpOCP(void)
 		u32ACLimit_S5 = 0;
 	}
 
-	if ((uPower_Flag1.bit.F_AC_Power_In) && (!uBAT1_Misc.bit.F_force_discA))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
 	{
 		/* set AC ICON to enable */
 		SetACOnLine();
@@ -797,7 +797,7 @@ void SetBarrelAdpOCP(void)
 	{
 		SetACOffLine();
 		u8Adapter_Id=No_ADP;
-		uPower_Flag2.bit.F_SmartAdpErr=0;
+		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
 	}
 
 	if (u8Smart_Adpater_Status >= ADP_WMI_Light)
@@ -905,13 +905,13 @@ void SetChargeOVP(void)
  */
 void CheckEnterPreCharge(void)
 {
-	if (uBAT1_Status.bit.F_bat_destroy)
+	if (IS_MASK_SET(u8Bat1_Status,bat_destroy))
 	{
 		SetChargerFlowState(PrepareCharge);
 	}
 	else if (u16BAT1_Chg_Curr == 0)
 	{
-		uBAT1_State.bit.F_bat_charging=0;
+		CLEAR_MASK(u8Bat1_State,bat_charging);
 		Transfer2TerminateChrg();
 	}
 	else if ((u16BAT1_Temp < T_SMB_45)&&(u16BAT1_Temp > T_SMB_0))
@@ -935,7 +935,7 @@ void CheckEnterPreCharge(void)
  */
 void CheckBatteryFull(void)
 {
-	if ((uBAT1_Misc3.bit.F_BAT_TYPE_Valid) && (uBAT1_Sta_L.bit.F_Fully_chrg))
+	if (IS_MASK_SET(u8Bat1_Ctrl3,bat_valid) && IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 	{
 		/* increase counter */
 		u8BAT1_Full_Time++;
@@ -1043,8 +1043,8 @@ void SetFastChargeControl(void)
 		if (u16BAT1_Chg_Curr!=0)
 		{
 			if ((u16SBC_Chg_Curr_Last != u16BAT1_Chg_Curr)
-				&& (!ubSys_Misc2.bit.F_APU_Prochot)
-				&& (!uBAT1_Chg_Status.bit.F_bat_reCharge))
+				&& IS_MASK_CLEAR(u8Sys_Ctrl2,cpu_prochot)
+				&& IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_recharge))
 			{
 				NormalChargeBattery();
 			}
@@ -1182,7 +1182,7 @@ void CheckBatTemp4Fast(void)
 {
 #if (HP_BAT_CARE_SUPPORT)
 	if ((u16BAT1_Temp < T_SMB_45) && (u16BAT1_Temp > T_SMB_0)
-		&& (!uBAT1_Status.bit.F_bat_destroy)
+		&& IS_MASK_CLEAR(u8Bat1_Status,bat_destroy)
 		&& (u16BAT1_Chg_Curr!=0)
 		&& (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged)))
 #else
@@ -1200,14 +1200,14 @@ void CheckBatTemp4Fast(void)
  */
 void CheckBatFull_Wmi(void)
 {
-	if (uBAT1_Sta_L.bit.F_Fully_chrg)
+	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 	{
-		if (uBAT1_State.bit.F_bat_charging)
+		if (IS_MASK_SET(u8Bat1_State,bat_charging))
 		{
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
 
 			/* not show charging flag in OS */
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 			DisableCharger();
 		}
 	}
@@ -1218,39 +1218,39 @@ void CheckBatFull_Wmi(void)
  */
 void DoWmiCharge(void)
 {
-	uBAT1_State.bit.F_bat_discharging=0;
+	CLEAR_MASK(u8Bat1_State,bat_discharging);
 
 	if ((u8WMI_Charge_Mode & 0x80)==0x00)
 	{
-		if (!uPower_Flag1.bit.F_AC_Power_In)
+		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 		{
 			u8WMI_Charge_Mode=Cmd_Fail+WMI_Charge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 		}
-		else if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+		else if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 		{
-			if (uBAT1_Sta_L.bit.F_Fully_chrg)
+			if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 			{
 				/* check battery full */
 				u8WMI_Charge_Mode=Cmd_Fail+WMI_Charge;
-				uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-				uBAT1_State.bit.F_bat_charging=0;
+				CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+				CLEAR_MASK(u8Bat1_State,bat_charging);
 				DisableCharger();
 			}
 			else
 			{
 				u8WMI_Charge_Mode=Cmd_Ok+WMI_Charge;
-				uBAT1_Chg_Status.bit.F_bat_InCharge=1;
-				uBAT1_State.bit.F_bat_charging=1;
+				SET_MASK(u8Bat1_Chg_Status,bat_incharge);
+				SET_MASK(u8Bat1_State,bat_charging);
 				NormalChargeBattery();
 			}
 		}
 		else
 		{
 			u8WMI_Charge_Mode=Cmd_SMBFail+WMI_Charge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 			WakeUpChargeBattery();
 		}
 	}
@@ -1266,7 +1266,7 @@ void DoWmiCharge(void)
  */
 void DoWmiDisCharge(void)
 {
-	if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+	if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 	{
 		u8WMI_Charge_Mode=Cmd_Ok+WMI_DisCharge;
 	}
@@ -1276,9 +1276,9 @@ void DoWmiDisCharge(void)
 	}
 
 	DisableCharger();
-	uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-	uBAT1_State.bit.F_bat_charging=0;
-	uBAT1_State.bit.F_bat_discharging=1;
+	CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+	CLEAR_MASK(u8Bat1_State,bat_charging);
+	SET_MASK(u8Bat1_State,bat_discharging);
 }
 
 /*
@@ -1288,32 +1288,32 @@ void DoWmiTrickleCharge(void)
 {
 	if ((u8WMI_Charge_Mode & 0x80)==0x00)
 	{
-		if (!uPower_Flag1.bit.F_AC_Power_In)
+		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 		{
 			u8WMI_Charge_Mode=Cmd_Fail+WMI_TrickleCharge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 		}
-		else if (uBAT1_Sta_L.bit.F_Fully_chrg)
+		else if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
 		{
 			/* check battery full */
 			u8WMI_Charge_Mode=Cmd_Fail+WMI_TrickleCharge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 			DisableCharger();
 		}
-		else if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+		else if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 		{
 			u8WMI_Charge_Mode=Cmd_Ok+WMI_TrickleCharge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=1;
-			uBAT1_State.bit.F_bat_charging=1;
+			SET_MASK(u8Bat1_Chg_Status,bat_incharge);
+			SET_MASK(u8Bat1_State,bat_charging);
 			WakeUpChargeBattery();
 		}
 		else
 		{
 			u8WMI_Charge_Mode=Cmd_SMBFail+WMI_TrickleCharge;
-			uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-			uBAT1_State.bit.F_bat_charging=0;
+			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8Bat1_State,bat_charging);
 		}
 	}
 	else
@@ -1328,14 +1328,14 @@ void DoWmiTrickleCharge(void)
  */
 void DoWmiChargeIdle(void)
 {
-	if (uBAT1_Chg_Status.bit.F_bat_InCharge)
+	if (IS_MASK_SET(u8Bat1_Chg_Status,bat_incharge))
 	{
 		DisableCharger();
 	}
 
 	TurnOffChgBAT1();
 
-	if ((uBAT1_Status.bit.F_bat_in) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+	if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 	{
 		u8WMI_Charge_Mode=Cmd_Ok+WMI_ChargeIdle;
 	}
@@ -1364,7 +1364,7 @@ void WmiChargeMode(void)
 
 	case WMI_Charge:
 		DoWmiCharge();
-		if (uBAT1_Chg_Status.bit.F_bat_InCharge)
+		if (IS_MASK_SET(u8Bat1_Chg_Status,bat_incharge))
 		{
 			SetFastChargeControl();
 		}
@@ -1376,7 +1376,7 @@ void WmiChargeMode(void)
 
 	case WMI_TrickleCharge:
 		DoWmiTrickleCharge();
-		if (uBAT1_Chg_Status.bit.F_bat_InCharge)
+		if (IS_MASK_SET(u8Bat1_Chg_Status,bat_incharge))
 		{
 			SetWakeupChargerControl();
 		}
@@ -1389,15 +1389,15 @@ void WmiChargeMode(void)
 	}
 
 	if ((bTemp3==WMI_DisCharge)
-		&& ((uBAT1_Status.bit.F_bat_in)
-		&& (uBAT1_Misc3.bit.F_BAT_TYPE_Valid)))
+		&& (IS_MASK_SET(u8Bat1_Status,bat_in)
+		&& IS_MASK_SET(u8Bat1_Ctrl3,bat_valid)))
 	{
-		uBAT1_Misc.bit.F_force_discA=1;
+		SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 		Adp150_OUT();
 	}
 	else
 	{
-		uBAT1_Misc.bit.F_force_discA=0;
+		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 		Adp150_IN();
 	}
 
@@ -1413,8 +1413,8 @@ void SetChargerFlowState(UINT8 charge_step)
 	u8Charge_Proc_Step = charge_step;
 	if(u8Charge_Proc_Step == PrepareCharge)
 	{
-		uBAT1_Chg_Status.bit.F_bat_InCharge=1;
-		uBAT1_State.bit.F_bat_discharging=0;
+		SET_MASK(u8Bat1_Chg_Status,bat_incharge);
+		CLEAR_MASK(u8Bat1_State,bat_discharging);
 	}
 	u16Charge_Time = 0;
 }
@@ -1456,10 +1456,10 @@ void ChargerManager(void)
 #endif
 		}
 	}
-	else if ((uBAT1_Misc.bit.F_MfgStop)
-			|| (uBAT1_Chg_Status.bit.F_BlockBatMChrg)
-			|| (uBAT1_Status.bit.F_bat_hotkey_shipmode)
-			|| (uBAT1_Misc3.bit.F_Bat_Ship_Mode))
+	else if (IS_MASK_SET(u8Bat1_Ctrl1,mpm_stop_chg)
+			|| IS_MASK_SET(u8Bat1_Chg_Status,bat_block_charge)
+			|| IS_MASK_SET(u8Bat1_Status,bat_hotkey_shipmode)
+			|| IS_MASK_SET(u8Bat1_Ctrl3,bat_ship_mode))
 	{
 		/*
 		 * Stop factorty charging function
@@ -1492,7 +1492,7 @@ void ChargerManager(void)
 				if (u8Charge_Proc_Step != MfgAutoCharge)
 				{
 					SetChargerFlowState(MfgAutoCharge);
-					uBAT1_State.bit.F_bat_discharging=0;
+					CLEAR_MASK(u8Bat1_State,bat_discharging);
 					ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 				}
 			}
@@ -1503,16 +1503,16 @@ void ChargerManager(void)
 				 */
 				u8Mfg_RSOC = 60;
 				u8Mfg_Charge_Flow = 0;
-				uBAT1_Misc.bit.F_force_discA=0;
+				CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 				Adp150_IN();
 				SetChargerFlowState(PrepareCharge);
 			}
 		}
 	}
-	else if ((uPower_Flag1.bit.F_AC_Power_In)
+	else if ((IS_MASK_SET(u8Power_Flag1, adapter_pin))
 			 && (!CheckSystemAdpTooSmall())
-			 && (uBAT1_Status.bit.F_bat_in)
-			 && (!uBAT1_Misc.bit.F_force_discA))
+			 && IS_MASK_SET(u8Bat1_Status,bat_in)
+			 && IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
 	{
 		/*
 		 * without WMI/Factory requirment
@@ -1544,21 +1544,21 @@ void ChargerManager(void)
 		}
 
 #if (HP_BAT_CARE_SUPPORT)
-		else if ((!uBAT1_Chg_Status.bit.F_bat_InCharge)
-			&& (!uBAT1_Sta_L.bit.F_Fully_chrg)
+		else if (IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_incharge)
+			&& IS_MASK_CLEAR(u8Bat1_Sta_L,sta_fully_charge)
 			&& (u16BAT1_Chg_Curr!=0)
-			&& (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged)))
+			&& IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged))
 			/* Add for swelling issue */
 #else
-		else if ((!uBAT1_Chg_Status.bit.F_bat_InCharge)
-			&& (!uBAT1_Sta_L.bit.F_Fully_chrg)
+		else if (IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_incharge)
+			&& IS_MASK_CLEAR(!u8Bat1_Sta_L,sta_fully_charge)
 			&& (u16BAT1_Chg_Curr != 0))
 #endif
 		{
 			SetChargerFlowState(PrepareCharge);
 		}
 #if 0
-		else if (u8Charge_Proc_Step == MfgStopCharge && (!uBAT1_Chg_Status.bit.F_BlockBatMChrg))
+		else if (u8Charge_Proc_Step == MfgStopCharge && IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_block_charge))
 		{
 			SetChargerFlowState(PrepareCharge);
 		}
@@ -1581,7 +1581,7 @@ void ChargerManager(void)
 		 * if AC adapter or Force discharge
 		 */
 		SetChargerFlowState(NoBatteryToCharging);
-		uBAT1_Chg_Status.bit.F_bat_InCharge=0;
+		CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
 	}
 
 #if (HP_BAT_SAFETY_SUPPORT)
@@ -1642,7 +1642,7 @@ void ChargerManager(void)
 
 	case MfgStopCharge:
 		/* Charger Stop By Mfg Utility */
-		if(!uBAT1_Chg_Status.bit.F_BlockBatMChrg)
+		if(IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_block_charge))
 		{
 			SetChargerFlowState(PrepareCharge);
 		}
@@ -1658,7 +1658,7 @@ void ChargerManager(void)
 
 	case PrepareCharge:
 		/* prepare to charging when AC is in */
-		if (!uBAT1_Status.bit.F_bat_destroy)
+		if (IS_MASK_CLEAR(u8Bat1_Status,bat_destroy))
 		{
 			/* start charging from wakeup charging */
 			SetChargerFlowState(WakeUpCharge);

@@ -164,7 +164,7 @@ void Hook_Timer5msEvent(void)
 	}
 #endif
 
-	if ((SystemIsS0)&&(uSys_Misc1.bit.F_VGAUMA))
+	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,dgpu_en))
 	{
 		/* VGA GC6 control */
 		Check_GC6_Status();
@@ -391,7 +391,7 @@ void DelayTask100ms(void)
 		SystemPowerInACPlugOut();
 	}
 #if (EC_ACPI_ERR12_RETRY)
-	if((uSys_Misc1.bit.F_ACPI_OS)&&SystemIsS0)
+	if(IS_MASK_SET(u8Sys_Flag2,acpi_os) && SystemIsS0)
 	{
 		if (u8ACPI_DebugTime_Start)
 		{
@@ -445,7 +445,7 @@ void Hook_Timer100msEventC(void)
 			Fan2FullOn();
 		}
 #else
-		if (uBios_Option_Mode.bit.F_BIOSThrmFAMode || uBios_Option_Mode.bit.F_BIOSFanFullOn)
+		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
 		{
 			if (u8CPU_Fan_Value != u8Fan_Max_Value)
 			{
@@ -496,7 +496,7 @@ void Hook_Timer100msEventC(void)
 	/*
 	 * Support Hotkey force function.
 	 */
-	if (!uPower_Flag1.bit.F_AC_Power_In)
+	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 	{
 		/* ship mode hotkey */
 		HotkeyBatShipMode(u8BSHP_Control_Hotkey);
@@ -625,7 +625,7 @@ void Hook_Timer500msEventB(void)
 	{
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
-		if ((uSys_Misc1.bit.F_VGAUMA) &&
+		if (IS_MASK_SET(u8Sys_Flag2,dgpu_en) &&
 			((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS)))
 		{	/* read vga temp */
 			ReadGPUThermalSensor();
@@ -710,8 +710,8 @@ void Hook_Timer1SecEventA(void)
 			PECI_ReadDRAMTemperature();
 		}
 #endif
-		if ((!ubRtm_Event.bit.F_Cpu2Hot) && (!ubRtm_Event.bit.F_Bat2Hot)
-			&& (!ubRtm_Event.bit.F_StopSmBus) && (!uSys_Misc1.bit.F_Local2Hot))
+		if (IS_BIT_CLEAR(u8Rtm_Event,cpu_hot_to_s4) && IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
+			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Flag2,local_hot_to_s4))
 		{
 
 #if (PECI_RD_CPU_TEMP)
@@ -742,7 +742,7 @@ void Hook_Timer1SecEventA(void)
 	}
 
 #if PECI_PKG_POWER_SUPPORT
-	if ((SystemIsS0) && (uSys_Misc1.bit.F_ACPI_OS) && !u8Host_CS_Flag)
+	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os) && !u8Host_CS_Flag)
 	{
 		/* calculate CPU watt for use */
 		PECI_ReadAccumulatedEnergyStatus();
@@ -855,7 +855,7 @@ void DelayTask1Sec(void)
 	/* WA for issue #1034008 -[MAS][INT]Keyboard(except:F2/F3/F12 keys) and touchpad lost function after opened lid with setting */
 	if ((u8S3_Resume_WA1!=0) || (u8S3_Resume_WA2!=0))
 	{
-		if ((SystemIsS0) && (uSys_Misc1.bit.F_ACPI_OS))
+		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 		{
 			if (u8S3_Resume_WA1 != 0)
 			{
@@ -1294,13 +1294,13 @@ void ECAutoMation(void)
 {
 	if ((SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
 	{
-		if (uEC_Power_State_Wake.bit.F_EC_AutoMation)
+		if (IS_MASK_SET(u8EC_PState_Wake,ec_auto_mation))
 		{
 			if ((--u8Reboot_Time)==0)
 			{
-				uEC_Power_State_Wake.bit.F_EC_AutoMation=0;
+				CLEAR_MASK(u8EC_PState_Wake,ec_auto_mation);
 				/* Lid close */
-				if ((uEVT_MGR_Status.bit.F_evt_lid)
+				if (IS_MASK_SET(u8Event_Status,evt_lid)
 #if (HDMI_ON_LID_CLOSE_SUPPORT)
 					/* It's not meet HDMI IN power on condition */
 					&& Check_HDMI_IN()==0
@@ -1311,26 +1311,29 @@ void ECAutoMation(void)
 				}
 
 #if (EC_ELPM_SUPPORT)
-				uPowerSeq_Flag.bit.F_eLPM_PWRBTN=0;
+				CLEAR_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);
 #endif
 
 #if (HP_BAT_SAFETY_SUPPORT)
-				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock)) &&
-					((!uPower_Flag1.bit.adapter_pin) &&
-					((MBAT_RSOC <= 10)||(wBatTemp >T_SMB_58))))
+				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
+					&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+					&& ((MBAT_RSOC <= 10)
+					|| (wBatTemp >T_SMB_58))))
 				{
 					if (u8BatLow_LED_Time==0x00)
 					{
 						u8BatLow_LED_Time = 0x0F;
 					}
 				}
-				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock)) &&
-						((!uPower_Flag1.bit.F_adapter_in) &&
-						((MBAT_RSOC <= u8BAT1_Boot_Cap)||(wBatTemp >T_SMB_58))))
+				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
+						&& ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+						&& ((MBAT_RSOC <= u8BAT1_Boot_Cap)
+						|| (wBatTemp >T_SMB_58))))
 #else
-				if ((!uPower_Flag1.bit.F_adapter_in) &&
-					((!uBAT1_Misc3.bit.F_BAT_TYPE_Valid) ||
-					(u8bBAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
+				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
+					&& (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid)
+					|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
+					|| (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
 					if (u8BatLow_LED_Time == 0x00)
@@ -1340,17 +1343,17 @@ void ECAutoMation(void)
 				}
 				else
 				{
-					if (uPowerSeq_Flag.bit.F_PCH_Power_On)
+					if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 					{
 						PulseSBPowerButton();
 					}
 					else
 					{
-						if (CheckSystemAdpTooSmall_PWR_ON()&&
-							(uPower_Flag1.bit.F_AC_Power_In) &&
-							(!uPower_Flag1.bit.F_power_on))
+						if (CheckSystemAdpTooSmall_PWR_ON()
+							&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+							&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 						{
-							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && (uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 							{
 								Oem_TriggerS5S0();
 							}
@@ -1364,7 +1367,7 @@ void ECAutoMation(void)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();
 #endif
-					uPower_Flag3.bit.F_EC_QuickWeb_On=0;
+					CLEAR_MASK(u8Power_Flag3,quick_web_en);
 				}
 			}
 		}

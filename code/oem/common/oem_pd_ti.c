@@ -604,7 +604,7 @@ void TiPDSetPortRole(void)
 {
 	UINT8 u8_pd_port;
 	if ((System_Pd_type == TI_PD) && (SystemIsDS5 || SystemIsS5)
-		&& (uEVT_MGR_Status.bit.F_evt_lid))
+		&& IS_MASK_SET(u8Event_Status,evt_lid))
 	{
 		if (!Read_HDMI_In())
 		{
@@ -1250,9 +1250,9 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_HPD);
 #if (EC_ELPM_SUPPORT)
 
-		if ((uPowerSeq_Flag.bit.F_eLPM_PWRBTN) && (uEVT_MGR_Status.bit.F_evt_lid))
+		if (IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN) && IS_MASK_SET(u8Event_Status,evt_lid))
 		{   /* LID close */
-			uEC_Power_State_Wake.bit.F_EC_AutoMation=1;
+			SET_MASK(u8EC_PState_Wake,ec_auto_mation);
 			u8Reboot_Time=2;
 		}
 
@@ -1527,7 +1527,7 @@ void PD_Port_Init(UINT8 Port_Num)
 	{
 		if ((PD_I2C_Read_Buffer[0]==0x41) &&(PD_I2C_Read_Buffer[1]==0x50)&&(PD_I2C_Read_Buffer[2]==0x50)) //'APP'
 		{
-			if (uPower_Flag3.bit.F_PD_IC_UPDATE)
+			if (IS_MASK_SET(u8Power_Flag3,pd_fw_update))
 			{
 				BRAM[53]=0x00;			// BRAM[53] = 0, EC power down before
 #if (EC_ROM_LOG_SUPPORT)
@@ -1535,7 +1535,7 @@ void PD_Port_Init(UINT8 Port_Num)
 				SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x00;
 				Oem_SaveECRomLog();
 #endif
-				uPower_Flag3.bit.F_PD_IC_UPDATE=0;
+				CLEAR_MASK(u8Power_Flag3,pd_fw_update);
 				u8EC_Auto_Power_On = 1;
 			}
 
@@ -1974,8 +1974,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 {
 	UINT8 bSuccess = 0;
 
-	if (((!uBAT1_Status.bit.F_bat_in) || (uBAT1_Status.bit.F_bat_destroy)
-		|| (!uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
+	if ((IS_MASK_CLEAR(u8Bat1_Status,bat_in) || (IS_MASK_SET(u8Bat1_Status,bat_destroy))
+		|| IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid)
 		|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
 		&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
@@ -2322,8 +2322,8 @@ static void Oem_Pd_CheckPortPwr(void)
 		u32PDAdp_Curr = PortPowerCurrent;
 		u16PDAdp_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
-		uBAT1_Misc.bit.F_force_discA=0; 		//clear force discharge flag
-		uPower_Flag2.bit.F_SmartAdpErr=1;
+		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg); 		//clear force discharge flag
+		SET_MASK(u8Power_Flag2,smart_adp_error);
 	}
 
 	//------------------//
@@ -2907,7 +2907,7 @@ void TiSetPDAltModeHighResolutionMode()
 {
 	UINT8 Port_Num=0;
 
-	if (ubSys_Misc2.bit.F_HighResolutionMode)
+	if (IS_MASK_SET(u8Sys_Ctrl2,high_resolution_mode))
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x51 UINT82 to 0x14 if enable high resolution
 		{

@@ -117,9 +117,9 @@ void UartMsg_Charger_Register(UINT8 reg , UINT16 Value)
  */
 void UartMsg_ChargerInformation()
 {
-	if (u8Uart_Msg_Device.bit.F_Msg_Charger)
+	if (u8Uart_Msg_Device,F_Msg_Charger)
 	{
-		if (uBAT1_State.bit.F_bat_charging)
+		if (IS_MASK_SET(u8Bat1_State,bat_charging))
 		{
 			u8UART_Chg_Delay_Time = 10;
 			UartMsg_Charger_Register(C_ChargeCurrent,u16SBC_R_Chg_Current);
@@ -230,7 +230,7 @@ void UartMsg_IO(UINT8 port, UINT8 val)
 	}
 	else if (port==0x60||port==0x64)
 	{
-		if (u8Uart_Msg_IO_Flag.bit.F_Msg_IO_6064)
+		if (u8Uart_Msg_IO_Flag,F_Msg_IO_6064)
 		{
 			show = 1;
 		}

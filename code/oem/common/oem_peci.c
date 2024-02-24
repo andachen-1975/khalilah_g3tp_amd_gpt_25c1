@@ -1391,10 +1391,10 @@ void TDP_DefaultSetting(void)
 	// Initial power limit 1/2/4
 	BYTE Index;
 
-	if (uSys_Misc1.bit.F_ACPI_OS)
+	if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
 	{
 		// if in ACPI Mode!!
-		if (uPower_Flag1.bit.F_adapter_in)
+		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 		{
 			// AC mode!!
 			switch (u8Board_Id)
@@ -1518,7 +1518,7 @@ void TDP_DefaultSetting(void)
 	else
 	{
 		// if in Non-ACPI Mode!!
-		if (uPower_Flag1.bit.F_adapter_in)
+		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 		{
 			// AC mode!!
 			switch (u8Board_Id)
@@ -1761,7 +1761,7 @@ void PECI_PowerCtrlAlgorithm(void)
 		{
 			u8PECI_Error_Time = 0;
 			TDP_DefaultSetting();
-			uDevice_Flag1.bit.F_Thermister_PL1=0;
+			CLEAR_MASK(u8Device_Flag1,thermister_pl1);
 			SetPECIPowerCtrlStep(PECI_Step_WritePL1);
 		}
 		else
@@ -1808,7 +1808,7 @@ void PECI_PowerCtrlAlgorithm(void)
 				SetPECIPowerCtrlStep(PECI_Step_WritePL2);
 			}
 #if 0
-			if (!ubSys_Misc2.bit.F_APU_Prochot))
+			if (IS_MASK_CLEAR(u8Sys_Ctrl2,cpu_prochot))
 			{
 				//PCH_PROCHOT_OFF();
 			}
@@ -1904,7 +1904,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				u8PECI_Cal_EnergyTime = 0;
 
-				if((uSys_Misc1.bit.F_ACPI_OS) && (!u8Host_CS_Flag))
+				if(IS_MASK_SET(u8Sys_Flag2,acpi_os) && (!u8Host_CS_Flag))
 				{
 #if (PECI_PKG_POWER_SUPPORT)
 					PECI_ReadAccumulatedEnergyStatus(); 	// calculate CPU watt for use
@@ -2385,11 +2385,11 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	temperature_DPTF = u8Thermistor1_Temp;
 
 #ifdef HP_CONNECTEDSTANDBY
-	if ((((uPlatform_Misc.bit.F_dptf_off) || (!uPlatform_Misc.bit.F_DPTF_DrvInst))||
-		(!uSys_Misc1.bit.F_ACPI_OS)) && (!u8Host_CS_Flag))
+	if (((IS_MASK_SET(u8Platform_Flag,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Flag,dptf_driver_en))
+		||(IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))) && (!u8Host_CS_Flag))
 #else
-	if (((uPlatform_Misc.bit.F_dptf_off) || (!uPlatform_Misc.bit.F_DPTF_DrvInst))||
-		(!uSys_Misc1.bit.F_ACPI_OS))
+	if ((IS_MASK_SET(u8Platform_Flag,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Flag,dptf_driver_en))
+		||IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
 #endif /*HP_CONNECTEDSTANDBY*/
 	{
 		u8Thm_PL1_SPL_Change++;
@@ -2432,23 +2432,23 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 
 #if (IR_SENSOR_SUPPORT)
 
-		if (!uKBTPD_Misc.bit.F_KBDisableBySensor) //clamshell mode
+		if (!u8KBTPD_Ctrl12,kb_disable_by_sensor) //clamshell mode
 		{
-			if (uThermal_Mode.bit.F_QuietMode)
+			if (IS_MASK_SET(u8Thermal_Mode,quiet_mode))
 			{
 				u16PL1_HiLimit_Watt = PL1_Quiet_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Quiet_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Quiet_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Quiet_DnLimit;
 			}
-			else if (uThermal_Mode.bit.F_CoolerMode)  //cooler mode //check
+			else if (IS_MASK_SET(u8Thermal_Mode,cooler_mode))  //cooler mode //check
 			{
 				u16PL1_HiLimit_Watt = PL1_Cooler_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Cooler_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Cooler_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Cooler_DnLimit;
 			}
-			else if (uThermal_Mode.bit.F_PerformanceMode) // performance mode
+			else if (IS_MASK_SET(u8Thermal_Mode,performance_mode)) // performance mode
 			{
 				u16PL1_HiLimit_Watt = PL1_Perf_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Perf_DnLimit_W;
@@ -2465,21 +2465,21 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 		}
 		else //tablet mode
 		{
-			if (uThermal_Mode.bit.F_QuietMode)
+			if (IS_MASK_SET(u8Thermal_Mode,quiet_mode))
 			{
 				u16PL1_HiLimit_Watt = T_PL1_Quiet_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Quiet_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Quiet_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Quiet_DnLimit;
 			}
-			else if (uThermal_Mode.bit.F_CoolerMode)  //cooler mode //check
+			else if (IS_MASK_SET(u8Thermal_Mode,cooler_mode))  //cooler mode //check
 			{
 				u16PL1_HiLimit_Watt = T_PL1_Cooler_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Cooler_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Cooler_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Cooler_DnLimit;
 			}
-			else if (uThermal_Mode.bit.F_PerformanceMode) // performance mode
+			else if (IS_MASK_SET(u8Thermal_Mode,performance_mode)) // performance mode
 			{
 				u16PL1_HiLimit_Watt = T_PL1_Perf_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Perf_DnLimit_W;
@@ -2632,7 +2632,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	if (u8PL_Step == u8PL_Max_Step)
 	{
 		EnableACAPUProcHot();
-		ubSys_Misc2.bit.F_APU_Prochot=1;
+		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
@@ -2646,7 +2646,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Occur);
 	}
 
-	if (uPower_Flag1.bit.F_AC_Power_In)
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
 		switch (u8Board_Id)
 		{
@@ -2837,7 +2837,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		/*
 		 * Calculate Other power
 		 */
-		if ((uPower_Flag1.bit.F_adapter_in) && (Read_ACIN()))
+		if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && (Read_ACIN()))
 		{
 			if ((u16BAT1_Current&0x8000) == 0x8000)
 			{

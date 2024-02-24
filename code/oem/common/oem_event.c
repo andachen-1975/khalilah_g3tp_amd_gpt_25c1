@@ -184,7 +184,7 @@ UINT8 NullReadEvent(void)
 void KeyboardDisable(void)
 {
 	/* 1: KB disable by Sensor fusion. flag = 1 */
-	uKBTPD_Misc.bit.F_KBDisableBySensor=1;
+	SET_MASK(u8KBTPD_Ctrl12,kb_disable_by_sensor);
 	CAPLED_OFF();
 	SET_MASK(u8KBLed_Event,Tablet_Leave_LED);
 
@@ -194,7 +194,7 @@ void KeyboardDisable(void)
 		TP_EN_OFF_Low();
 
 		/* 1: already send disable scan code. */
-		uKBTPD_Misc2.bit.F_TPDSendOK=1;
+		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
 
 	ECQEvent(Q_CONVERTIBLE_MODE, SCIMODE_NORMAL);
@@ -209,7 +209,7 @@ UINT8 GetKB_Status(void)
 	UINT8 new_state = 0;
 
 #if (HP_X360_MODEL)
-	if (uPlatform_Misc.bit.F_Button_DrvInst)
+	if (IS_MASK_SET(u8Platform_Flag,button_driver_en))
 	{
 		if (u8KBDisable_InitCount!=0)
 		{
@@ -217,7 +217,7 @@ UINT8 GetKB_Status(void)
 		}
 		else
 		{
-			if (!uEVT_MGR_Status.bit.F_evt_lid)
+			if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 			{
 				if (Read_DISABLEKB())
 				{
@@ -249,7 +249,7 @@ UINT8 GetKB_Status(void)
 void KeyboardEnable(void)
 {
 	/* 0: KB enable by Sensor fusion. flag = 0 */
-	uKBTPD_Misc.bit.F_KBDisableBySensor=0;
+	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_sensor);
 
 	if (IS_MASK_SET(u8KBLed_Event,Tablet_Leave_LED))
 	{
@@ -269,13 +269,13 @@ void KeyboardEnable(void)
 
 	if (SystemIsS0)
 	{
-		if (!uEVT_MGR_Status.bit.F_evt_lid)
+		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 		{
 			/* Enable T/P by EC scan code. */
 			TP_EN_OFF_High();
 
 			/* 0: already send */
-			uKBTPD_Misc2.bit.F_TPDSendOK=0;
+			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
 	}
 	else
@@ -284,7 +284,7 @@ void KeyboardEnable(void)
 		TP_EN_OFF_Low();
 
 		/* 0: already send */
-		uKBTPD_Misc2.bit.F_TPDSendOK=1;
+		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
 
 	ECQEvent(Q_CONVERTIBLE_MODE, SCIMODE_NORMAL);
@@ -352,7 +352,7 @@ UINT8 GetAC_Status(void)
  */
 void AdapterIn(void)
 {
-	if (uPowerSeq_Flag.bit.F_PCH_Power_On)
+	if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 	{
 		/*
 		 * report PCH AC Adapter plug in to exit deep sleep
@@ -375,7 +375,7 @@ void AdapterIn(void)
 
 void AdapterOut(void)
 {
-	if (uPowerSeq_Flag.bit.F_PCH_Power_On)
+	if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 	{
 		/*
 		 * report PCH AC Adapter plug out to enter deep sleep
@@ -458,7 +458,7 @@ void AdpSourceCheck(void)
 				if (PD_SetPowerDisable(u8_pd_port))
 				{
 					CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
-					uPower_Flag2.bit.F_SmartAdpErr=1;
+					SET_MASK(u8Power_Flag2,smart_adp_error);
 				}
 				else
 				{
@@ -473,12 +473,12 @@ void AdpSourceCheck(void)
 
 		if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 		{
-			uPower_Flag2.bit.F_SmartAdpErr=1;
+			SET_MASK(u8Power_Flag2,smart_adp_error);
 		}
 
 		SET_MASK(u8Barrel_Status3,Adp_PortEnable);
 
-		if (!uBAT1_Misc.bit.F_force_discA)
+		if (IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
 		{
 			Barrel_enable();
 		}
@@ -523,7 +523,7 @@ void AdpSourceCheck(void)
 				/*
 				 * battery force discharging
 				 */
-				if (uBAT1_Misc.bit.F_force_discA)
+				if (IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
 				{
 					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)
 						&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,PdPortLearn))
@@ -575,7 +575,7 @@ void AdpSourceCheck(void)
 						if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 						{
 							SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
-							uPower_Flag2.bit.F_SmartAdpErr=1;
+							SET_MASK(u8Power_Flag2,smart_adp_error);
 							Barrel_disable();
 						}
 					}
@@ -584,11 +584,11 @@ void AdpSourceCheck(void)
 						if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 						{
 							CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
-							uPower_Flag2.bit.F_SmartAdpErr=1;
+							SET_MASK(u8Power_Flag2,smart_adp_error);
 						}
 					}
 
-					uPower_Flag2.bit.F_SmartAdpErr=1;
+					SET_MASK(u8Power_Flag2,smart_adp_error);
 				}
 			}
 		}
@@ -737,7 +737,7 @@ void PSWPressed(void)
 	TiPDSetPortRole();
 #endif /*TYPEC_PD_SUPPORT */
 
-	if ((!uEVT_MGR_Status.bit.F_evt_lid)  	/* Lid open */
+	if (IS_MASK_CLEAR(u8Event_Status,evt_lid)  	/* Lid open */
 #if (TYPEC_PD_TYPE & RTK_PD)
 			|| RtkPDGetPowerButtonPressed()
 #endif
@@ -761,7 +761,7 @@ void PSWPressed(void)
 			 * system in power off (S5/DS5)
 			 */
 #if (!BAT_CHARGER_SUPPORT)
-			if (uPowerSeq_Flag.bit.F_PCH_Power_On)
+			if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 			{
 				PF_DNBSWON_ON();
 			}
@@ -773,12 +773,12 @@ void PSWPressed(void)
 				Oem_TriggerS5S0();
 			}
 
-			uSys_Wake_Source.bit.F_PWBTN_Wake=1;
-			uPower_Flag3.bit.F_EC_QuickWeb_On=0;
+			SET_MASK(u8Sys_Wake_Source,pwrbtn_wake);
+			CLEAR_MASK(u8Power_Flag3,quick_web_en);
 #else
 #if (HP_BAT_SAFETY_SUPPORT)
 			if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock)) &&
-				((!uPower_Flag1.bit.F_AC_Power_In) &&
+				((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)) &&
 				((u8bBAT1_Rsoc <= 10)||(u16BAT1_Temp >T_SMB_58))))
 			{
 				if (u8BatLow_LED_Time==0x00)
@@ -787,11 +787,13 @@ void PSWPressed(void)
 				}
 			}
 			else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock)) &&
-				((!uPower_Flag1.bit.F_adapter_in) &&
+				((IS_MASK_CLEAR(u8Power_Flag1,adapter_in))) &&
 				((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
 #else
-			if ((!uPower_Flag1.bit.F_adapter_in) && ((!uBAT1_Misc3.bit.F_BAT_TYPE_Valid)
-				|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
+			if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
+				&& IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid))
+				|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
+				|| (u16BAT1_Temp > T_SMB_58))
 #endif
 			{
 				if (u8BatLow_LED_Time == 0x00)
@@ -816,7 +818,7 @@ void PSWPressed(void)
 					ExternalWDTNow();
 				}
 
-				if (uPowerSeq_Flag.bit.F_PCH_Power_On)
+				if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 				{
 					/*
 					 * Assert Power button low to wakeup system if S5_ON power
@@ -825,10 +827,10 @@ void PSWPressed(void)
 				}
 				else
 				{
-					if (CheckSystemAdpTooSmall_PWR_ON() && (uPower_Flag1.bit.F_AC_Power_In)
-						&& (!uPower_Flag1.bit.F_power_on))
+					if (CheckSystemAdpTooSmall_PWR_ON() && (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+						&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 					{
-						if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap)&&(uBAT1_Misc3.bit.F_BAT_TYPE_Valid))
+						if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
 						{
 							Oem_TriggerS5S0();
 						}
@@ -839,15 +841,15 @@ void PSWPressed(void)
 					}
 				}
 
-				uSys_Wake_Source.bit.F_PWBTN_Wake=1;
+				SET_MASK(u8Sys_Wake_Source,pwrbtn_wake);
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 				SetDelayDoPowerSeqTime(100);
 				Enable_Any_Key_Irq();
 #endif
-				uPower_Flag3.bit.F_EC_QuickWeb_On=0;
+				CLEAR_MASK(u8Power_Flag3,quick_web_en);
 
 #if (HP_BAT_SHIP_MODE_23C1)
-				if (uPower_Flag1.bit.F_adapter_in)
+				if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 				{
 					if (u8BSHP_Step != Bat_Ship_mode_Stop)
 					{
@@ -876,7 +878,7 @@ void PSWPressed(void)
 #if HP_PLN_SUPPORT
 			NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_press);
 #endif
-			if (uPower_Flag2.bit.F_QuickWebMode)
+			if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))
 			{
 				/*
 				 * in Quick Web mode, send Q-Event to turn on Web
@@ -888,9 +890,9 @@ void PSWPressed(void)
 			{
 
 #ifdef HP_NEW_PWRBTN_SUPPORT
-				if ((uPlatform_Misc.bit.F_Button_DrvInst) && (uSys_Misc1.bit.F_ACPI_OS))
+				if (IS_MASK_SET(u8Platform_Flag,button_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 				{
-					/* add for F_ACPI_OS only */
+					/* add for acpi_os only */
 					ECQEvent(Q_HID_PWRBTN_L, SCIMODE_NORMAL);
 				}
 				else
@@ -926,7 +928,7 @@ void PSWReleased(void)
 	if (u8BIOS_Cmd != 0x5E)
 	{
 #ifdef HP_NEW_PWRBTN_SUPPORT
-		if ((uPlatform_Misc.bit.F_Button_DrvInst) && (uSys_Misc1.bit.F_ACPI_OS))
+		if (IS_MASK_SET(u8Platform_Flag,button_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 		{
 			u16PSW_Timer = 0;
 			ECQEvent(Q_HID_PWRBTN_H, SCIMODE_NORMAL);
@@ -951,7 +953,7 @@ void PSWReleased(void)
 		}
 
 #if (HP_TWO_STEPS_RESET_TIMER)
-		uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE = 0;
+		CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET_DONE);
 
 		if (GCR11 != DEFAULT_RESET_WDT_TIME)
 		{
@@ -982,7 +984,7 @@ void PSWOverrided(void)
 	UINT8 u8_pd_port;
 #endif
 
-	if ((!uEVT_MGR_Status.bit.F_evt_lid) && (u8BIOS_Cmd != 0x5E))
+	if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && (u8BIOS_Cmd != 0x5E))
 	{
 		/* LID open */
 		if ((IS_MASK_SET(u8EVT_Status1,Wait_PSW_Off))
@@ -1015,19 +1017,18 @@ void PSWOverrided(void)
 #endif
 
 #ifdef HP_NEW_PWRBTN_SUPPORT
-				if (uSys_Misc1.bit.F_ACPI_OS)
+				if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
 				{
-					if (uPlatform_Misc.bit.F_Button_DrvInst)
+					if (IS_MASK_SET(u8Platform_Flag,button_driver_en))
 					{
 						/* New power button behaviour for virtual button driver */
 						if (u16PSW_Timer == (T_PSWOFF-600))
 						{
 #if (HP_TWO_RTC_TIMER)
 							/* passed 6 second */
-							uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
-							uEC_Power_State_Wake.bit.F_EC_RtcWU_ACOnly=0;
+							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
 #else
-							uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
+							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
 #endif
 							/* EC assert DNBSWON# LO */
 							PF_DNBSWON_ON();
@@ -1041,10 +1042,9 @@ void PSWOverrided(void)
 							 * power button hold over 6 second
 							 */
 #if (HP_TWO_RTC_TIMER)
-							uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
-							uEC_Power_State_Wake.bit.F_EC_RtcWU_ACOnly=0;
+							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
 #else
-							uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
+							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
 #endif
 							/* EC assert DNBSWON# LO */
 							PF_DNBSWON_ON();
@@ -1059,10 +1059,9 @@ void PSWOverrided(void)
 						 * power button hold over 6 second
 						 */
 #if (HP_TWO_RTC_TIMER)
-						uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
-						uEC_Power_State_Wake.bit.F_EC_RtcWU_ACOnly=0;
+						CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
 #else
-						uEC_Power_State_Wake.bit.F_EC_RtcWU=0;
+						CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
 #endif
 						/* EC assert DNBSWON# LO */
 						PF_DNBSWON_ON();
@@ -1096,7 +1095,7 @@ void PSWOverrided(void)
 					Oem_TriggerS0S5(SC_4SEC, TurnOffRVCC);
 
 #if (HP_TWO_STEPS_RESET_TIMER)
-					if (!uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE)
+					if (IS_MASK_CLEAR(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET_DONE))
 					{
 						BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]=BRAM_SET_SIGNATURE;
 						u8EC_WDT_Reset = 1;
@@ -1109,7 +1108,7 @@ void PSWOverrided(void)
 
 #if (HP_TWO_STEPS_RESET_TIMER)
 
-	if (uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE)
+	if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET_DONE))
 	{
 		if (!Read_NBSW())
 		{
@@ -1119,7 +1118,7 @@ void PSWOverrided(void)
 			}
 			else
 			{
-				uHP_2nd_Reset_Time_Flag.bit.FIRST_RESET_TIMER_SET_DONE = 0;
+				CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET_DONE);
 
 				if (GCR11 != DEFAULT_RESET_WDT_TIME)
 				{
@@ -1183,7 +1182,7 @@ UINT8 GetLID_Status(void)
 {
 	UINT8 new_state = 0;
 
-	if (uUni_Status.bit.F_LidSwDbgMode)
+	if (IS_MASK_SET(u8Uni_Status,lid_mpm_mode))
 	{
 		/* always report LID open */
 		new_state = 0x00;
@@ -1205,17 +1204,17 @@ void LID_Close_Qk(void)
 
 	/* turn off TS power. */
 	TS_ON_OFF();
-	uPlatform_Misc.bit.F_TS_ON_Sta=0;
+	CLEAR_MASK(u8Platform_Flag,touch_screem_en);
 	u8LidDly_Ctrl_TP = 0;
 
 	/* disable TP */
 	TP_EN_OFF_Low();
 
 	/* 1: already send disable scan code. */
-	uKBTPD_Misc2.bit.F_TPDSendOK=1;
+	SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 
 	/* 0x03C8 bit0 : KB disable by Lid close. */
-	uKBTPD_Misc.bit.F_KBDisableByLid=1;
+	SET_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 	EVT_RamDebug(0x50);
 	ECQEvent(Q_QUICK_LID_OPEN_EVENT, SCIMODE_NORMAL);
 }
@@ -1233,9 +1232,9 @@ void LID_Close(void)
 
 	if (SystemIsS0)
 	{
-		if (uSys_Misc1.bit.F_ACPI_OS)
+		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
 		{
-			uEvt_Pending.bit.F_evt_lid_change=1;
+			SET_MASK(u8Event_Pending,evt_lid_change);
 		}
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
@@ -1284,7 +1283,7 @@ void LID_Open(void)
 	LID_CONTROL_Open();
 	u8Check_Resume_Ren3 = 0;
 
-	if ((!uFactory_LED_Flag.bit.F_LED_Factory_En)&&(SystemIsS0)&&(!u8Host_CS_Flag))
+	if (IS_MASK_CLEAR(u8Mpm_LED_flag,mpm_led_en)&&(SystemIsS0)&&(!u8Host_CS_Flag))
 	{
 		/*
 		 * Fix caps lock LED would flash once when open lid with caps
@@ -1306,7 +1305,7 @@ void LID_Open(void)
 	{
 #if (HP_X360_MODEL)
 
-		if (!uEVT_MGR_Status.bit.F_evt_disableKB)
+		if (IS_MASK_CLEAR(u8Event_Status,evt_kbc_disable))
 #endif
 		{
 			u8LidDly_Ctrl_TP = 0;
@@ -1315,31 +1314,31 @@ void LID_Open(void)
 			TP_EN_OFF_High();
 
 			/* 0: already send */
-			uKBTPD_Misc2.bit.F_TPDSendOK=0;
+			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
 
 		u8LidDly_Ctrl_TS = 0;
 		TS_ON_ON();
-		uPlatform_Misc.bit.F_TS_ON_Sta=1;
+		SET_MASK(u8Platform_Flag,touch_screem_en);
 
-		if (uSys_Misc1.bit.F_ACPI_OS)
+		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
 		{
-			uEvt_Pending.bit.F_evt_lid_change=1;
+			SET_MASK(u8Event_Pending,evt_lid_change);
 		}
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 	}
 	EVT_RamDebug(0xB1);
 	/* 1: KB disable by Lid close. */
-	uKBTPD_Misc.bit.F_KBDisableByLid=0;
+	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 
 	if (SystemIsS3||SystemIsDS3)
 	{
-		if (!uPower_Flag2.bit.F_QuickWebMode)
+		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton();
-			uSys_Wake_Source.bit.F_LID_Wake=1;
+			SET_MASK(u8Sys_Wake_Source,lid_wake);
 		}
 	}
 
@@ -1384,7 +1383,7 @@ void BarrelACIn(void)
 {
 	u8Redetect_Adp_Id = 1;
 	u16Barrel_detect_Time = 0;
-	uPower_Flag1.bit.F_AdpIDUnknow=0;
+	CLEAR_MASK(u8Power_Flag1,adpid_unknown);
 
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(1);
@@ -1414,7 +1413,7 @@ void Barrel_ID_Check(void)
 		{
 			u8Redetect_Adp_Id = 0;
 			u8Smart_Adpater_Status = ADP_WMI_Unknow;
-			uPower_Flag1.bit.F_AdpIDUnknow=1;
+			SET_MASK(u8Power_Flag1,adpid_unknown);
 			ECQEvent(Q_SMART_ADP_UNKNOWN_MSG, SCIMODE_NORMAL);
 		}
 		else
@@ -1465,7 +1464,7 @@ void BarrelACOut(void)
 	u8Redetect_Adp_Id = 0;
 	u16Barrel_detect_Time = 0;
 	CLEAR_MASK(u8EVT_Status1,GetBarrel_ID);
-	uPower_Flag1.bit.F_AdpIDUnknow=0;
+	CLEAR_MASK(u8Power_Flag1,adpid_unknown);
 
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
@@ -1513,7 +1512,7 @@ void BarrelACIn(void)
 void BarrelACOut(void)
 {
 	SetBarrelAdapterType(0,0,0);
-	CLEAR_MASK(u8Barrel_Status3,Adp_PowerSource+Pd_PowerEnable+Pd_PortEnable);
+	CLEAR_MASK(u8Barrel_Status3,Adp_PowerSource+Adp_PowerEnable+Adp_PortEnable);
 	u16Barrel_Watt = 0;
 	u16Barrel_Volt = 0;
 	u16Barrel_Curr = 0;
@@ -1544,15 +1543,15 @@ UINT8 GetWLAN_Status(void)
  */
 void WWAN_IN_Func(void)
 {
-	if (!uWlan_Status.bit.F_wwan_plugout)
+	if (IS_MASK_CLEAR(u8Wlan_Status,wwan_plugout))
 	{
-		uWlan_Status.bit.F_wwan_plugin=1;
-		uWlan_Status.bit.F_wwan_plugout=0;
+		SET_MASK(u8Wlan_Status,wwan_plugin);
+		CLEAR_MASK(u8Wlan_Status,wwan_plugout);
 	}
 	else
 	{
-		uWlan_Status.bit.F_wwan_Re_plugin=1;
-		uWlan_Status.bit.F_wwan_plugout=0;
+		SET_MASK(u8Wlan_Status,wwan_Re_plugin);
+		CLEAR_MASK(u8Wlan_Status,wwan_plugout);
 	}
 
 #ifdef UART_DEBUG
@@ -1566,9 +1565,9 @@ void WWAN_IN_Func(void)
  */
 void WWAN_OUT_Func(void)
 {
-	uWlan_Status.bit.F_wwan_plugout=1;
-	uWlan_Status.bit.F_wwan_plugin=0;
-	uWlan_Status.bit.F_wwan_Re_plugin=0;
+	SET_MASK(u8Wlan_Status,wwan_plugout);
+	CLEAR_MASK(u8Wlan_Status,wwan_plugin);
+	CLEAR_MASK(u8Wlan_Status,wwan_Re_plugin);
 
 #ifdef UART_DEBUG
 	UartMsgWWAN(0);
@@ -1592,7 +1591,7 @@ UINT8 GetHDMI_Status(void)
  */
 void DP_IN_Func(void)
 {
-	uDevice_Flag1.bit.F_HDMI_Plug_IN=1;
+	SET_MASK(u8Device_Flag1,hdmi_plug_in);
 
 #ifdef UART_DEBUG
 	UartMsgDp(1);
@@ -1605,7 +1604,7 @@ void DP_IN_Func(void)
  */
 void DP_OUT_Func(void)
 {
-	uDevice_Flag1.bit.F_HDMI_Plug_IN=0;
+	CLEAR_MASK(u8Device_Flag1,hdmi_plug_in);
 
 #ifdef UART_DEBUG
 	UartMsgDp(0);
@@ -1623,20 +1622,20 @@ const struct _EvtTask EvtTaskTBL[] =
 	{&u8EVT_Status1	,Wait_PSW_Off	,(UINT8 *)&PSW_DEBOUNCE	,T_PSW_DEBOUNCE	    ,T_PSW_DEBOUNCE     ,GetPSWStatus		,PSWPressed	        ,PSWReleased	    ,PSWOverrided   },
 
 #if (TYPEC_PD_CHARGER)
-	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,AdpSourceCheck	},
+	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,AdpSourceCheck	},
 #else
-	{&u8Power_Flag1	,B_AC_Power_In 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
+	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
 #endif
 
-	{&u8BAT1_Status 	,B_Bat1_In		,(UINT8 *)&BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
+	{&u8Bat1_Status 	,bat_in		,(UINT8 *)&BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
 
 #if (HP_X360_MODEL)
-	{&u8EVT_Status	,B_Evt_KB_Disable  ,(UINT8 *)&GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },
+	{&u8Event_Status	,evt_kbc_disable  ,(UINT8 *)&GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },
 #else
 	{&u8EVT_Status1	,DummyFlag		,(UINT8 *)&EVT3_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
 #endif
 
-	{&u8EVT_Status	,B_Evt_Lid	    ,(UINT8 *)&LID_DEBOUNCE 	,T_LID           	,T_LID_Release      ,GetLID_Status		,LID_Close          ,LID_Open           ,LID_NC		    },
+	{&u8Event_Status	,evt_lid	    ,(UINT8 *)&LID_DEBOUNCE 	,T_LID           	,T_LID_Release      ,GetLID_Status		,LID_Close          ,LID_Open           ,LID_NC		    },
 
 #if (HP_NEW_ACIN_FLOW)
 	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *)&BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
@@ -1645,8 +1644,8 @@ const struct _EvtTask EvtTaskTBL[] =
 #endif
 
 	{&u8EVT_Status1	,DummyFlag		,(UINT8 *)&EVT6_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
-	{&u8EVT_Status	,B_Adapter_Pin_OK ,(UINT8 *)&ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus		,AdapterIn_QK	    ,AdapterOut_QK		,NullEvent	    },
-	{&u8EVT_Status	,B_Evt_Wwan    ,(UINT8 *)&RFD_DEBOUNE 	,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status		,WWAN_IN_Func	    ,WWAN_OUT_Func      ,NullEvent	    },//20180423 add
+	{&u8Event_Status	,adapter_pin_quick ,(UINT8 *)&ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus		,AdapterIn_QK	    ,AdapterOut_QK		,NullEvent	    },
+	{&u8Event_Status	,evt_wwan    ,(UINT8 *)&RFD_DEBOUNE 	,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status		,WWAN_IN_Func	    ,WWAN_OUT_Func      ,NullEvent	    },//20180423 add
 	{&u8EVT_Status1	,HDMI_In		,(UINT8 *)&HDMI_DEBOUNCE ,T_HDMI_DEBOUNCE	,T_HDMI_DEBOUNCE    ,GetHDMI_Status		,DP_IN_Func	        ,DP_OUT_Func		    ,NullEvent	    },
 
 	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]

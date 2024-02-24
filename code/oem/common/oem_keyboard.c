@@ -10,7 +10,7 @@
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 {
 
-	if ((uKBTPD_Misc.bit.F_KBDisableBySensor) && (event!=BREAK_EVENT))
+	if (IS_MASK_SET(u8KBTPD_Ctrl12,kb_disable_by_sensor) && (event!=BREAK_EVENT))
 	{
 		return 0xFF;
 	}
@@ -28,11 +28,11 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	// 20140813 >>>
 	// Pressed key -> LID close already -> key released -> Lid open  ==> EC action is
 	// just let break key send out. when no any key is pressed, then seal keyboard(do not send make/break both)
-	if ((uEVT_MGR_Status.bit.F_evt_lid_Qk) && (event!= BREAK_EVENT)) 
+	if (IS_MASK_SET(u8Event_Status,evt_lid_quick) && (event!= BREAK_EVENT))
 	{
 		return 0xff;
-	}	
-	if (uKBTPD_Misc2.bit.F_TPDSendOK  && (event!= BREAK_EVENT))  // Tablet mode/LID close, then do not send key
+	}
+	if (IS_MASK_SET(u8KBTPD_Ctrl1,tpd_send_ok)  && (event!= BREAK_EVENT))  // Tablet mode/LID close, then do not send key
 	{
 		return 0xff;
 	}

@@ -55,7 +55,7 @@ UINT8 Hook_ECCheckWakeSource(void)
 {
 	UINT8 WakeFlg = FALSE;
 
-	if (uEC_CS_Wake_Source.word & 0x7FFF)
+	if (u16EC_CS_Wake_Source & 0x7FFF)
 	{
 		WakeFlg = TRUE;
 	}
@@ -99,8 +99,8 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 		/*
 		 * modified for may enter Doze when EC WRST
 		 */
-		&& (!uBAT1_Chg_Status.bit.F_bat_InCharge)
-		&& (!uBAT1_Status.bit.F_bat_low))
+		&& IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_incharge)
+		&& IS_MASK_CLEAR(u8Bat1_Status,bat_low))
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
 	}
@@ -265,7 +265,7 @@ void ECEnterDeepDozeMode(void)
 				_nop_();
 				_nop_();
 			}
-			while (((!uEC_CS_Wake_Source.word)
+			while (((!u16EC_CS_Wake_Source)
 					&&(IS_MASK_CLEAR(PM1STS, P_IBF))
 					&& (IS_MASK_CLEAR(PM2STS, P_IBF)))
 					&&(u8Host_CS_Flag));
@@ -459,7 +459,7 @@ void ECPrepareEnterDeepDozeMode(void)
 	IER2=0x00;
 	IER3=0x00;
 	IER4=0x00;
-	uEC_CS_Wake_Source.word = 0;
+	u16EC_CS_Wake_Source = 0;
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
@@ -645,7 +645,7 @@ void CS_User_Absent(void)
 			/*
 			 * EC Standard operation
 			 */
-			if ((!uHP_WMI0.bit.F_SysScreen) && (uSys_Misc1.bit.F_ACPI_OS))
+			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 			{
 				if (u16PanelOff_LEDOff_Time!=0)
 				{
@@ -679,7 +679,7 @@ void CS_User_Absent(void)
 				EnterKBLedOffState();
 
 #if (SUPER_KB_SUPPORT)
-				if (!uEVT_MGR_Status.bit.F_evt_lid)
+				if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 				{
 					LED_DimmingMode_Enable();
 				}
@@ -790,7 +790,7 @@ void ChkCsExitVar(void)
 	UINT8 u8_pd_port;
 #endif
 
-	if (uFactory_LED_Flag.bit.F_LED_Factory_En)
+	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
 	{
 		/* For factory LED test */
 		return;
@@ -799,12 +799,12 @@ void ChkCsExitVar(void)
 	if (SystemIsS0)
 	{
 		/* Check non-CS mode, clamshell mode, docking, display ON */
-		if ((!u8Cs_Entry_LedOff)
+		if (u8Cs_Entry_LedOff
 			&& (!u8Host_CS_Flag)
-			&& (uHP_WMI0.bit.F_SysScreen)				/* screen on */
-			&& (!uEVT_MGR_Status.bit.F_evt_lid) 			/* lid on */
-			&& (!uKBTPD_Misc.bit.F_KBDisableBySensor)	/* clamshell mode */
-			&& (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)))
+			&& IS_MASK_SET(u8HP_WMI0,sys_screen_on)					/* screen on */
+			&& IS_MASK_CLEAR(u8Event_Status,evt_lid) 				/* lid on */
+			&& IS_MASK_CLEAR(u8KBTPD_Ctrl12,kb_disable_by_sensor)	/* clamshell mode */
+			&& IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 		{
 			LED_DimmingMode_Disable();
 			TurnOnAllLED();

@@ -1225,7 +1225,7 @@ static void PD_ChkPdPortStatus(BYTE PortN)
 		{
 			u8PdAdp_MSGID_Time = 5;
 
-			//SET_MASK(u8Sys_Misc3,USBPD_CONNECT);
+			//SET_MASK(u8Sys_Ctrl3,USBPD_CONNECT);
 			if (IS_PARTNER_SOURCE(asPDDataS[PortN].Pd_TypeCStatus))
 			{
 			}
@@ -2017,7 +2017,7 @@ static void OemPd_Intertupt_handle(void)
 static BYTE OemPd_ErrRecovry_PWRcheck(void)
 {
 	if ((IS_MASK_CLEAR(MBAT_STATUS,bat_in)
-			//|| (IS_MASK_SET(u8Power_Flag1, B_Adapter_In))//AC only PD cann't charg for USB device
+			//|| (IS_MASK_SET(u8Power_Flag1, adapter_in))//AC only PD cann't charg for USB device
 			|| IS_MASK_SET(MBAT_STATUS,bat_destroy)
 			|| IS_MASK_CLEAR(BAT_MISC3, BAT_TYPE_Valid)
 			|| wBatCell1V <= 3100
@@ -2991,7 +2991,7 @@ void IfxSetPDAltModeHighResolutionMode()
 	//	WORD CmdAddr_temp = 0;
 	//	CmdAddr_temp = CY_PD_REG_EC_DP_MUX_CONTROL_P0 + (0x1000 * Port_Num);
 
-	if (IS_MASK_SET(u8Sys_Misc2, HighResolutionMode))					// F10 setting.
+	if (IS_MASK_SET(u8Sys_Flag2, HighResolutionMode))					// F10 setting.
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Need to set PD register 0x104F/0x204F to 0x01 to enable high resolution
 		{
@@ -3090,7 +3090,7 @@ void PD_InfoPowerState_S0(void)
 	if (OemPd_ErrRecovry_PWRcheck()
 			// To avoid command conflict for power status notify and USB charging en/disable
 			// Due to it's need to setup port disable/enable both power status notify and USBcharging.
-			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8Power_Flag1, B_Adapter_In)&& MBAT_RSOC <= USBMode_OFF_RSOC)
+			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8Power_Flag1, adapter_in)&& MBAT_RSOC <= USBMode_OFF_RSOC)
 			|| IS_MASK_CLEAR(SYS_MODEL, EC_USB_CHARGER_En))
 	{
 		PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_SYS_PWR_STATE);

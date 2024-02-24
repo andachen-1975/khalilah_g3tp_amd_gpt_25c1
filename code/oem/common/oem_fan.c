@@ -156,7 +156,7 @@ void FanNoiseSignal_Handler(void)
 {
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
 		&& SystemIsS0
-		&& (uSys_Misc1.bit.F_ACPI_OS))
+		&& IS_MASK_SET(u8Sys_Flag2,acpi_os))
 	{
 		if (u16Target_RPM1 == 0)
 		{
@@ -268,7 +268,7 @@ void Fan1ThermalManager(void)
 	 */
 	if (fan_level_t == 0)
 	{
-		if (ubRtm_Event.bit.F_FanNotAllOn)
+		if IS_MASK_SET(u8Rtm_Event,fan_not_always_on)
 		{
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
@@ -371,7 +371,7 @@ void Fan2ThermalManager(void)
 	 */
 	if (fan_level_t == 0)
 	{
-		if (ubRtm_Event.bit.F_FanNotAllOn)
+		if IS_MASK_SET(u8Rtm_Event,fan_not_always_on)
 		{
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
@@ -537,7 +537,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		uPlatform_Misc.bit.F_Dual_Fan_Active=1;
+		SET_MASK(u8Platform_Flag,dual_fan_active);
 		break;
 
 	case RPL_CPU_RTK_PD_UMA:
@@ -603,7 +603,7 @@ void InitThermalTable1(void)
 			}
 		}
 
-		uPlatform_Misc.bit.F_Dual_Fan_Active=0;
+		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
 		break;
 
 	case ADLN_CPU_6W_RTK_PD_UMA:
@@ -635,7 +635,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		uPlatform_Misc.bit.F_Dual_Fan_Active=0;
+		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
 		break;
 
 	case ADLN_CPU_15W_RTK_PD_UMA:
@@ -667,7 +667,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		uPlatform_Misc.bit.F_Dual_Fan_Active=0;
+		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
 		break;
 	}
 }
@@ -837,7 +837,7 @@ void FanInitOn(void)
 
 	ResetReadCPUErrorCUNT();
 	ClearGPUReadFailCounter();
-	// ubRtm_Event.bit.F_FanNotAllOn=0;
+	// CLEAR_MASK(u8Rtm_Event,fan_not_always_on);
 	u8GPU_OTP_S4_Time = 0x00;
 	u16GPU_OTP_S5_Time = 0x00;
 	//FanTestCnt=0;
@@ -884,11 +884,11 @@ void FanInitOff(void)
 	CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
-	ubRtm_Event.bit.F_Cpu2Hot=0;
-	ubRtm_Event.bit.F_Gpu2Hot=0;
-	// ubRtm_Event.bit.Gpu2HotThrot=0;
-	uUni_Status.bit.F_VGASMBFail=0;
-	uUni_Status.bit.F_LocalFail=0;
+	CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
+	CLEAR_MASK(u8Rtm_Event,gpu_hot_to_s4);
+	// u8Rtm_Event,Gpu2HotThrot=0;
+	CLEAR_MASK(u8Uni_Status,gpu_smbus_fail);
+	CLEAR_MASK(u8Uni_Status,local_sensor_fail);
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	FanNoiseSignal_Init();
 #endif
@@ -1377,19 +1377,19 @@ void CheckFanError(void)
 #endif
 
 #if (DISABLE_FAN_ERRORS)
-			uFan_Flag.bit.F_FanSpeedNotReach=0;
-			uFan_Flag.bit.F_FanIsError=0;
+			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
 #else
 
-			if (!uBios_Option_Mode.bit.F_BIOSThrmFAMode)
+			if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 			{
 				/* Set diagnostic flag in status byte */
-				uFan_Flag.bit.F_FanIsError=1;
+				SET_MASK(u8Fan_AlertMsg,fan_msg_90b);
 			}
 			else
 			{
 				/* Clear diagnostic flag in status byte */
-				uFan_Flag.bit.F_FanIsError=0;
+				CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
 			}
 
 #if (SUPPORT_FAN_90A)
@@ -1397,11 +1397,11 @@ void CheckFanError(void)
 			if (u8FanSpeed_Error_Time > (NUM_FAN_FAIL_CHECK/2))
 			{
 				/* Set diagnostic flag to notify BIOS */
-				uFan_Flag.bit.F_FanSpeedNotReach=1;
+				SET_MASK(u8Fan_AlertMsg,fan_msg_90a);
 			}
 #else
 			/* Clear diagnostic flag in status byte */
-			uFan_Flag.bit.F_FanSpeedNotReach=0;
+			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
 #endif
 #endif	/* (DISABLE_FAN_ERRORS) */
 			u8Fan_Error_Time = 0;		/* Reset count of consecutive errors */
@@ -1430,9 +1430,9 @@ void CheckFanError(void)
 		if ((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0))
 		{
 			/* Ensure Fan speed error bit is clear as thermal team request */
-			uFan_Flag.bit.F_FanSpeedNotReach=0;
+			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
 			/* Ensure 90B bit is clear as thermal team request */
-			uFan_Flag.bit.F_FanIsError=0;
+			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
 
 #if (SUPPORT_FAN_ERROR_LOG)
 			if (!u8Fan_LogLock)
@@ -1583,7 +1583,7 @@ void MonitorCPUTemprature(void)
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{ /*Set CPU temperature to Tj_max to notify system into S4*/
 			u8CPU_AVG_Temp = u8CPU_TjMax;
-			ubRtm_Event.bit.F_Cpu2Hot=1;
+			SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
 
 		}
 	}
@@ -1591,7 +1591,7 @@ void MonitorCPUTemprature(void)
 	{
 		/* Reset counter */
 		u16CPU_Hot_Time = 0x00;
-		ubRtm_Event.bit.F_Cpu2Hot=0;
+		CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
 	}
 }
 
@@ -1755,7 +1755,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 	}
 
 	/* process every 1s!! */
-	if (!uBios_Option_Mode.bit.F_BIOSThrmFAMode) //timebase 1 sec
+	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode)) //timebase 1 sec
 	{
 #if (DYNAMIC_PL1_SUPPORT)
 		PeciDynamicPL1Function();
@@ -1769,7 +1769,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 void CheckCPUTjmaxID(void)
 {
 	UINT8 CPUTjmaxID;
-	CPUTjmaxID = uAT6_Patch.byte>>1;
+	CPUTjmaxID = u8Sys_Ctrl4>>1;
 	CPUTjmaxID &= 0x03;
 
 	switch ((CPUTjmaxID))
@@ -1853,10 +1853,10 @@ void ResetDebugTemperatureVariable(void)
  */
 void Check_GC6_Status(void)
 {
-	if (uUni_Status.bit.F_GC6_Request)
+	if (IS_MASK_SET(u8Uni_Status,nv_gc6_request))
 	{
 		/* BIOS request into GC6 status!! */
-		if (uUni_Status.bit.F_GC6_Ack)
+		if (IS_MASK_SET(u8Uni_Status,nv_gc6_ack))
 		{
 			/* EC ready into GC6 status!! */
 			;
@@ -1871,14 +1871,14 @@ void Check_GC6_Status(void)
 			else
 			{
 				/* EC ready into GC6 */
-				uUni_Status.bit.F_GC6_Ack=1;
+				SET_MASK(u8Uni_Status,nv_gc6_ack);
 			}
 		}
 	}
 	else
 	{
 		/* BIOS request leave GC6 status!! */
-		if (uUni_Status.bit.F_GC6_Ack)
+		if (IS_MASK_SET(u8Uni_Status,nv_gc6_ack))
 		{
 			/* EC in GC6 status!! */
 			if (IS_MASK_SET(u8SMBus2_Flag1, F_Poll_GPU))
@@ -1888,7 +1888,7 @@ void Check_GC6_Status(void)
 			else
 			{
 				/* EC ready leave GC6 */
-				uUni_Status.bit.F_GC6_Ack=0;
+				CLEAR_MASK(u8Uni_Status,nv_gc6_ack);
 			}
 		}
 		else
@@ -1901,37 +1901,37 @@ void Check_GC6_Status(void)
 
 #ifdef INTEL_DPTF_SUPPORT
 /*
- * Check DPTF driver is workable, BIOS will set F_dptfIsOk every 5 mins,
+ * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.
  * Hook into 1 sec loop.
  */
 void CheckDPTFdriver(void)
 {
-	if (SystemIsS0 && (uSys_Misc1.bit.F_ACPI_OS))
+	if (SystemIsS0 && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 	{
-		if (!uPlatform_Misc.bit.F_dptfIsOk)
+		if (IS_MASK_CLEAR(u8Platform_Flag,dptf_ready))
 		{
 			u16DPT_Off_Time += 1;
 
-			/* We have 5 mins to clean up F_dptf_off indicate DPTF driver dead */
-			if ((u16DPT_Off_Time > 300) && (!uPlatform_Misc.bit.F_dptf_off))
+			/* We have 5 mins to clean up dptf_off_mode indicate DPTF driver dead */
+			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Flag,dptf_off_mode))
 			{
 				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL);      /* Q87 */
-				uPlatform_Misc.bit.F_dptf_off=1;
+				SET_MASK(u8Platform_Flag,dptf_off_mode);
 			}
 		}
 		else
 		{
-			uPlatform_Misc.bit.F_dptfIsOk=0;
-			uPlatform_Misc.bit.F_dptf_off=0;
-			uPlatform_Misc.bit.F_DPTF_DrvInst=1;
+			CLEAR_MASK(u8Platform_Flag,dptf_ready);
+			CLEAR_MASK(u8Platform_Flag,dptf_off_mode);
+			SET_MASK(u8Platform_Flag,dptf_driver_en);
 			u16DPT_Off_Time = 0;
 		}
 	}
 	else
 	{
-		uPlatform_Misc.bit.F_dptfIsOk=0;
-		uPlatform_Misc.bit.F_dptf_off=0;
+		CLEAR_MASK(u8Platform_Flag,dptf_ready);
+		CLEAR_MASK(u8Platform_Flag,dptf_off_mode);
 		u16DPT_Off_Time = 0;
 	}
 }
@@ -1947,14 +1947,14 @@ void DoDptfIntEvent(void)
 	 *         Send interrupt;
 	 *    }
 	 */
-	if ((uPlatform_Misc.bit.F_DPTF_DrvInst) && (uSys_Misc1.bit.F_ACPI_OS))
+	if (IS_MASK_SET(u8Platform_Flag,dptf_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
 	{
 #if (IR_SENSOR_SUPPORT)
 
 		if ((u8IR_Sensor_Temp > u8ThmSensor1_PSV_Trip1 && u8ThmSensor1_PSV_Trip1 != 0)
 				|| (u8IR_Sensor_Temp < u8ThmSensor1_PSV_Trip0 && u8ThmSensor1_PSV_Trip0 != 0))
 		{
-			uHP_WMI0.bit.F_SensorAct1=1;
+			SET_MASK(u8HP_WMI0,sensor_act1);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
 
@@ -1963,7 +1963,7 @@ void DoDptfIntEvent(void)
 		if ((u8Thermistor1_Temp > u8ThmSensor2_PSV_Trip1 && u8ThmSensor2_PSV_Trip1 != 0)
 				|| (u8Thermistor1_Temp < u8ThmSensor2_PSV_Trip0 && u8ThmSensor2_PSV_Trip0 != 0))
 		{
-			uHP_WMI0.bit.F_SensorAct2=1;
+			SET_MASK(u8HP_WMI0,sensor_act2);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
 	}

@@ -326,10 +326,10 @@ void OemHWInitialize(void)
 	CheckWakeFromBatStorageMode();
 	OEM_Update_PD_Check();
 
-	if (uPower_Flag3.bit.F_SAVEROM_Flag)
+	if (IS_MASK_SET(u8Power_Flag3,save_rom_flag))
 	{
 		Oem_SaveECRomLog();
-		uPower_Flag3.bit.F_SAVEROM_Flag=0;
+		CLEAR_MASK(u8Power_Flag3,save_rom_flag);
 	}
 #endif
 
@@ -458,7 +458,7 @@ void OemFWInitialize(void)
 	if (IS_MASK_VAL(ELPMSCSR,PWRBPES))
 	{
 		/* check LPM wake up by power button */
-		uPowerSeq_Flag.bit.F_eLPM_PWRBTN=1;	/* set up auto power on */
+		SET_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);	/* set up auto power on */
 		ELPMSCSR = 0xE9;		/* write clear event status */
 	}
 #endif /* (EC_ELPM_SUPPORT) */
@@ -486,11 +486,11 @@ void OemFWInitialize(void)
 	if (Oem_ReadTopSwapSpi(0xFC0000, 256))
 #endif
 	{
-		uPower_Flag3.bit.F_BIOSTOPSWAP_Flg=1;
+		SET_MASK(u8Power_Flag3,bios_topswap_en);
 	}
 	else
 	{
-		uPower_Flag3.bit.F_BIOSTOPSWAP_Flg=0;
+		CLEAR_MASK(u8Power_Flag3,bios_topswap_en);
 	}
 #endif /* (PLATFORM_ID == INTEL_PLATFORM) */
 #endif
@@ -519,8 +519,8 @@ void OemFWInitialize(void)
 
 	if ((u8BAT1_RSOC_L>10) && (u8ShutDown_Cause == SC_ECPWRSWTimeOut))
 	{
-		uBAT1_Misc.bit.F_force_discA=1;
-		uBAT1_Misc.bit.F_Enter_PCU_Mode=1;
+		SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+		SET_MASK(u8Bat1_Ctrl1,pcu_mode_enter);
 
 		/* handle battery discharging */
 		ProcessBatDischarging();
@@ -611,7 +611,7 @@ BYTE Hook_ECRetunrMainFuncKeepCondition(void)
 //}
 
 /*
- * 1: Clear F_Enter_PCU_Mode and F_force_discA flag
+ * 1: Clear pcu_mode_enter and bat1_force_dischg flag
  * 0: Doesn't clear flag
  */
 void ClearPCUVariables(BYTE state)
@@ -630,8 +630,8 @@ void ClearPCUVariables(BYTE state)
 
 	if (state)
 	{
-		uBAT1_Misc.bit.F_Run_PCU_Mode = 0;
-		uBAT1_Misc.bit.F_force_discA = 0;
+		CLEAR_MASK(u8Bat1_Ctrl1,pcu_mode_run);
+		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
 	}
 }
 
@@ -649,7 +649,7 @@ void SetDefaultVariables(void)
 
 	if (!Read_LID())
 	{
-		uEVT_MGR_Status.bit.F_evt_lid=1;
+		SET_MASK(u8Event_Status,evt_lid);
 	}
 
 	/* LED Ship Mode control */
@@ -679,7 +679,7 @@ void InitOemVariable(void)
 	u8PL_Min_Step = 0;
 
 #if (EC_USB_CHARGER)
-	uSYS_Model.bit.USBCharge_En=1;
+	SEI_MASK(u8Sys_Model,usb_charge_en);
 #endif
 
 	/* 8% Blinking Bat LED */

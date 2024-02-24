@@ -32,7 +32,7 @@ void MCPP_WDT(void)
 {
 	if (SystemIsS0)
 	{
-		if (uMcpp_Wa.bit.F_McppEn)
+		if (IS_MASK_SET(u8Mcpp_Wa,mcpp_en))
 		{
 			u8MCPP_WA_Time1++;
 			u8MCPP_WA_Time2++;
@@ -44,9 +44,9 @@ void MCPP_WDT(void)
 				u8MCPP_WA_Time2 = 0;
 			}
 
-			if (uMcpp_Wa.bit.F_McppBIOSWR)
+			if (IS_MASK_SET(u8Mcpp_Wa,mcpp_bios_write))
 			{
-				uMcpp_Wa.bit.F_McppBIOSWR=0;
+				CLEAR_MASK(u8Mcpp_Wa,mcpp_bios_write);
 				u8MCPP_WA_Time1 = 0;
 			}
 			else    // BIOS did not write this flag, assume system hang up or BSOD in MCPP process
@@ -63,15 +63,15 @@ void MCPP_WDT(void)
 		{
 			u8MCPP_WA_Time1 = 0;
 			u8MCPP_WA_Time2 = 0;
-			uMcpp_Wa.bit.F_McppBIOSWR=0;
-			uMcpp_Wa.bit.F_McppLANBoot=0;
+			CLEAR_MASK(u8Mcpp_Wa,mcpp_bios_write);
+			CLEAR_MASK(u8Mcpp_Wa,mcpp_lan_boot);
 		}
 	}
 	else
 	{
 		u8MCPP_WA_Time1 = 0;
 		u8MCPP_WA_Time2 = 0;
-		uMcpp_Wa.bit.F_McppBIOSWR=0;
-		uMcpp_Wa.bit.F_McppLANBoot=0;
+		CLEAR_MASK(u8Mcpp_Wa,mcpp_bios_write);
+		CLEAR_MASK(u8Mcpp_Wa,mcpp_lan_boot);
 	}
 }

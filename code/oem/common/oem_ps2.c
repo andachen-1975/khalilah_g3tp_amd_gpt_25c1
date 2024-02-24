@@ -316,15 +316,15 @@ void ECControlTP(void)
 		{
 			if (SystemIsS0)
 			{
-				if (uEVT_MGR_Status.bit.F_evt_lid)
+				if (IS_MASK_SET(u8Event_Status,evt_lid))
 				{
 					TP_EN_OFF_Low();						//enable TP wake
-					uKBTPD_Misc2.bit.F_TPDSendOK=1;	 		//0: already send
+					SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);	 		//0: already send
 				}
-				else if (!uEVT_MGR_Status.bit.F_evt_disableKB)
+				else if (IS_MASK_CLEAR(u8Event_Status,evt_kbc_disable))
 				{
 					TP_EN_OFF_High();						//enable TP wake
-					uKBTPD_Misc2.bit.F_TPDSendOK=0;	 	//0: already send
+					CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);	 	//0: already send
 				}
 			}
 		}
@@ -338,15 +338,15 @@ void ECControlTP(void)
 		{
 			if (SystemIsS0)
 			{
-				if (uEVT_MGR_Status.bit.F_evt_lid)
+				if (IS_MASK_SET(u8Event_Status,evt_lid))
 				{
 					TS_ON_OFF();
-					uPlatform_Misc.bit.F_TS_ON_Sta=0;
+					CLEAR_MASK(u8Platform_Flag,touch_screem_en);
 				}
 				else
 				{
 					TS_ON_ON();
-					uPlatform_Misc.bit.F_TS_ON_Sta=1;
+					SET_MASK(u8Platform_Flag,touch_screem_en);
 				}
 			}
 		}

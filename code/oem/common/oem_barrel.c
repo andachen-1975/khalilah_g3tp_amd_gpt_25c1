@@ -60,8 +60,8 @@ const pPD_ID_DATA WATT_PD_ID_TBL[] =
  */
 void CheckAcIcon(void)
 {
-	if ((uPower_Flag1.bit.F_adapter_in) && CheckSystemAdpTooSmall()
-		&& (uPower_Flag1.bit.F_power_on))
+	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && CheckSystemAdpTooSmall()
+		&& (IS_MASK_SET(u8Power_Flag1,power_on)))
 	{
 		/*
 		 * delay 10 seconds to clear AC ICON
@@ -112,18 +112,18 @@ void ConfigACIn(void)
 	/*
 	 * clear disachrging flags of battery
 	 */
-	uBAT1_Misc.bit.F_S3BatLowWake=0;
-	uBAT1_Misc.bit.F_force_discA=0;
-	uBAT1_Misc.bit.F_Run_PCU_Mode=0;
-	uBAT1_Misc.bit.F_Enter_PCU_Mode=0;
-	uBAT1_Status.bit.F_bat_low=0;
-	uBAT1_Status.bit.F_bat_S3_critical=0;
-	uBAT1_State.bit.F_bat_critical=0;
-	uBAT1_Chg_Status.bit.F_bat_InCharge=0;
-	uBAT1_Misc3.bit.F_BAT_OTP=0;
+	CLEAR_MASK(u8Bat1_Ctrl1,batlow_wake_on_s3);
+	CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+	CLEAR_MASK(u8Bat1_Ctrl1,pcu_mode_run);
+	CLEAR_MASK(u8Bat1_Ctrl1,pcu_mode_enter);
+	CLEAR_MASK(u8Bat1_Status,bat_low);
+	CLEAR_MASK(u8Bat1_Status,bat_critical_in_s3);
+	CLEAR_MASK(u8Bat1_State,bat_critical);
+	CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
+	CLEAR_MASK(u8Bat1_Ctrl3,bat_otp);
 
 #if (HP_BLT_SUPPORT)
-	uBAT1_AlertMsg.bit.F_BatMSG_607=0;
+	CLEAR_MASK(u8Bat1_AlertMsg,bat_msg_607);
 #endif
 
 #ifdef PECI_SUPPORT
@@ -183,7 +183,7 @@ void ConfigACIn(void)
 	ClearShipStorageModeFailStatus();
 
 #if (IEC62368_SUPPORT)
-	uSys_Misc1.bit.F_Thrm_62368=0;
+	CLEAR_MASK(u8Sys_Flag2,thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	CheckACINPowerOn();
@@ -223,10 +223,10 @@ void ConfigACOut(void)
 #endif
 	u8Smart_Adapter_Id=No_ADP;            		/* reset Adapter ID */
 	u8Smart_Adpater_Status = ADP_WMI_Unknow;
-	uBAT1_Misc.bit.F_Enter_PCU_Mode=0;
-	uBAT1_Misc.bit.F_force_discA=0;         	/* clear force discharge flag */
-	uBAT1_Misc.bit.F_MfgStop=0;
-	uBAT1_Misc3.bit.F_BAT_OTP=0;      		/* New battery OTP */
+	CLEAR_MASK(u8Bat1_Ctrl1,pcu_mode_enter);
+	CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);         	/* clear force discharge flag */
+	CLEAR_MASK(u8Bat1_Ctrl1,mpm_stop_chg);
+	CLEAR_MASK(u8Bat1_Ctrl3,bat_otp);      		/* New battery OTP */
 
 #ifdef PECI_SUPPORT
 	TDP_DefaultSetting();
@@ -255,7 +255,7 @@ void ConfigACOut(void)
 	u8Mfg_Charge_Flow = 0;
 	/* modify Reset Factory Battery learning command and set default 66% */
 	u8Mfg_RSOC = 60;
-	uMcpp_Wa.bit.F_S5AutoPoweron=0;
+	CLEAR_MASK(u8Mcpp_Wa,autopoweron_in_s5);
 	u8PD_Message_ID = 0;
 	u8PDO1_Retry_Time = 0;
 	u8PDO2_Retry_Time = 0;
@@ -265,7 +265,7 @@ void ConfigACOut(void)
 		&& (u8BAT1_Fail_Cause != Bat_FastChargeUVP))
 	{
 		u8BAT1_Fail_Cause = 0;
-		uBAT1_Status.bit.F_bat_destroy=0;
+		CLEAR_MASK(u8Bat1_Status,bat_destroy);
 	}
 
 #ifdef HP_CONNECTEDSTANDBY
@@ -277,8 +277,8 @@ void ConfigACOut(void)
 	gpu_set_dx_buffer();
 
 #if (IEC62368_SUPPORT)
-	uSys_Misc1.bit.F_Thrm_62368=0;
-	u8CPU_Prochot_Cause.bit.Safety_62368=0;
+	CLEAR_MASK(u8Sys_Flag2,thm_iec_62368);
+	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 }
 
@@ -392,7 +392,7 @@ void GetSmartAdapterID(void)
  */
 void SetACOnLine(void)
 {
-	uPower_Flag1.bit.F_adapter_in=1;  	/* set default AC IN */
+	SET_MASK(u8Power_Flag1,adapter_in);  	/* set default AC IN */
 	u8Power_Source = AC_On_Line;              /* set default AC on line */
 }
 
@@ -401,7 +401,7 @@ void SetACOnLine(void)
  */
 void SetACOffLine(void)
 {
-	uPower_Flag1.bit.F_adapter_in=0;		/* report AC absent */
+	CLEAR_MASK(u8Power_Flag1,adapter_in);		/* report AC absent */
 	u8Power_Source = AC_Off_Line;             /* AC off-line */
 }
 
@@ -424,7 +424,7 @@ void  CheckAdapterID(void)
 	//u8Smart_Adapter_Id=u8Adapter_Id+0xC0;  // 45W
 	//u8Smart_Adapter_Id = u8Adapter_Id+(u8Suitable_Adapter_Id & 0xF0);
 
-	if (uPower_Flag1.bit.F_AC_Power_In)
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
 		if (CheckSystemAdpTooSmall())
 		{
@@ -446,11 +446,11 @@ void  CheckAdapterID(void)
 
 		if ((u8Adapter_Id==ADP_Oths1)||(u8Adapter_Id==ADP_Oths))
 		{
-			uPower_Flag2.bit.F_SmartAdpErr=1;
+			SET_MASK(u8Power_Flag2,smart_adp_error);
 		}
 		else
 		{
-			uPower_Flag2.bit.F_SmartAdpErr=0;
+			CLEAR_MASK(u8Power_Flag2,smart_adp_error);
 		}
 	}
 	else
@@ -458,7 +458,7 @@ void  CheckAdapterID(void)
 		SetACOffLine();
 		u8Adapter_Id=No_ADP;
 		u8Smart_Adapter_Id &= 0xF0;
-		uPower_Flag2.bit.F_SmartAdpErr=0;
+		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
 	}
 
 	/* For OPP 0PA/0P5 project only */
@@ -472,14 +472,14 @@ void  CheckAdapterID(void)
  */
 void ReDetectAdapterID(void)
 {
-	if ((uPower_Flag2.bit.F_SmartAdpErr) && (uPower_Flag1.bit.F_AC_Power_In))
+	if (IS_MASK_SET(u8Power_Flag2,smart_adp_error) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
 		GetSmartAdapterID();
 		if (CheckSystemAdpTooSmall())
 		{
 			SetACOffLine();
 			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
-			uPower_Flag2.bit.F_SmartAdpErr=0;
+			CLEAR_MASK(u8Power_Flag2,smart_adp_error);
 		}
 		else
 		{
@@ -496,7 +496,7 @@ void ReDetectAdapterID(void)
 				if (u8ACIn_Delay >= 250)
 				{
 					EnableConfigSmartCharger();
-					uPower_Flag2.bit.F_SmartAdpErr=0;
+					CLEAR_MASK(u8Power_Flag2,smart_adp_error);
 				}
 			}
 			else
