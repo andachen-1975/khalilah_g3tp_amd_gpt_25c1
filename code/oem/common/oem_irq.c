@@ -591,7 +591,7 @@ void Disable_WakeFromLPM_WAKE_EC(void)
  */
 void EnableITPIntWakeEvent(void)
 {
-	u8IPD_Wake_Status = 0;
+	u8TP_WAKE_STATUS = 0;
 	WUESR9 = BIT0;
 	SET_MASK(WUEMR9, BIT0);    	/* 1 :  wake-up Falling-edge */
 	ISR10 = BIT5;
@@ -621,19 +621,19 @@ void Monitor_S3_WakeSource(void)
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			/* LID open */
-			if (!u8IPD_Wake_Step)
+			if (!u8TP_WAKE_STATUS2)
 			{
-				if (u8IPD_Wake_Status)
+				if (u8TP_WAKE_STATUS)
 				{
-					u8IPD_Wake_Step = 1;
-					u8IPD_Wake_Status = 0;
+					u8TP_WAKE_STATUS2 = 1;
+					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8Sys_Wake_Source,tpd_wake);
 					PulseSBPowerButton();
 				}
 				else if (READ_TP_INT())
 				{
-					u8IPD_Wake_Step = 2;
-					u8IPD_Wake_Status = 0;
+					u8TP_WAKE_STATUS2 = 2;
+					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8Sys_Wake_Source,tpd_wake);
 					PulseSBPowerButton();
 				}

@@ -120,7 +120,7 @@ void ECQEvent(UINT8 sci_number, UINT8 sci_mode)
 #if (ACPI_EC_QEVENT)
 	if (sci_mode != SCIMODE_FORCE)
 	{
-		if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 		{
 			return;
 		}
@@ -184,7 +184,7 @@ void ECQEvent(UINT8 sci_number, UINT8 sci_mode)
 #if (ACPI_EC_QEVENT)
 	if (sci_mode == SCIMODE_FORCE)
 	{
-		if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 		{
 			return;
 		}
@@ -238,7 +238,7 @@ void Get_PendingECQEvent(void)
 	UINT8 sci_number;
 
 #if (ACPI_QEVENT_PEND)
-	if (IS_MASK_SET(u8Sys_Flag2,acpi_os)
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
 		&& (uEC_QEvent.PD_SCI_Event_Out_Index != uEC_QEvent.PD_SCI_Event_In_Index))
 	{
 		sci_number = uEC_QEvent.PD_SCI_Event_Buffer[uEC_QEvent.PD_SCI_Event_Out_Index];
@@ -281,7 +281,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8BAT1_Info_Cmd,         	Bat1Information                     },
 #endif
 	{&u8KB_Id,                 	Hook_Setup_Scanner_Pntr             },
-	{&u8Sys_Ctrl4,             	Hook_Setup_A1_reg                   },
+	{&u8Sys_Ctrl5,             	Hook_Setup_A1_reg                   },
 	{&u8Thermal_Mode,          	Hook_Setup_95_reg                   },
 	{&u8Multiple_Sku,            	Hook_Setup_A7_reg                   },
 	{&u8Mcpp_Wa,               	Hook_Setup_A8_reg                   },
@@ -289,9 +289,9 @@ const sECRamSS  asECRamSS[] =
 	{&u8Bios_Option_Mode,      		Hook_Setup_F9_reg                   },
 	{&u8Suitable_Adapter_Id,	Hook_Setup_EC_reg                   },
 	{&u8Device_Flag1,          	Hook_Setup_F2_reg                   },
-	{&u8Platform_Flag,        	Hook_Setup_50_reg                   },
-	{&u8Sys_Flag2,            	Hook_Setup_68_reg                   },
-	{&u8Sys_Flag2,         	Hook_Setup_43_reg                   },
+	{&u8Platform_Ctrl,        	Hook_Setup_50_reg                   },
+	{&u8Sys_Ctrl1,            	Hook_Setup_68_reg                   },
+	{&u8Sys_Ctrl1,         	Hook_Setup_43_reg                   },
  /* {&CPU_Family,    			Hook_Setup_AE_reg              		}, */
 	{&u8CPU_ID,           		Hook_Setup_53_reg                  	},
 	{&u8GPU_ID,           		Hook_Setup_54_reg                  	},
@@ -319,7 +319,7 @@ void WriteECRamSpecialFunc(UINT8 *xdptr)
 
 /*
  * 0PDx EC RAM protect list.
- * (1) 0x58			- "u8CPU_AVG_Temp"
+ * (1) 0x58			- "u8CPU_temp"
  * (2) 0x69 bit6	- "bat_valid			BIT6	// 1: for battery type valid"
  * (4) 0xFA~ 0xFF	- "EC_Ver_Ram_Buf"
  * (7) 0xBD			- "PD_IC_Type_BoardID".
@@ -441,7 +441,7 @@ void OSSMbusCmd(void)
 		uACPI_EC_SMBus.SMB_STS = 0x00;
 		uACPI_EC_SMBus.SMB_PRTC &= 0x0F;
 
-		if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 		{
 			/* For PCU utiltiy */
 			for (u8_retry=0x00; u8_retry<5; u8_retry++)
@@ -907,7 +907,7 @@ void Hook_Acpi_Cmd70_Enter_Lid_Debug(void)
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_ON_ON();
-		SET_MASK(u8Platform_Flag,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
@@ -930,7 +930,7 @@ void Hook_Acpi_Cmd71_Exit_Lid_Debug(void)
 		/* Set the LID status is close. */
 		SET_MASK(u8Event_Status,evt_lid);
 		TS_ON_OFF();
-		CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* disable TP */
 		TP_EN_OFF_Low();
 		/* 1: already send disable scan */
@@ -944,7 +944,7 @@ void Hook_Acpi_Cmd71_Exit_Lid_Debug(void)
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		TS_ON_ON();
-		SET_MASK(u8Platform_Flag,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
@@ -1000,7 +1000,7 @@ void Hook_Acpi_Cmd86_Enter_Acpi(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x86);
 	ResetSCIEvent();
-	SET_MASK(u8Sys_Flag2,acpi_os);
+	SET_MASK(u8Sys_Ctrl1,acpi_os);
 	/*
 	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;
@@ -1025,7 +1025,7 @@ void Hook_Acpi_Cmd87_Exit_Acpi(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x87);
-	CLEAR_MASK(u8Sys_Flag2,acpi_os);
+	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_OFF();
@@ -1220,7 +1220,7 @@ void Hook_Acpi_Cmd9A_Enable_Ship_Mode(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_On();
 	/* ship mode for SMBus error */
-	SET_MASK(u8Bat1_Status,bat_shipmode_error);
+	SET_MASK(u8BAT1_Status,bat_shipmode_error);
 #endif
 }
 
@@ -1245,7 +1245,7 @@ void Hook_Acpi_Cmd9C_Enter_Ship_Mode(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x9C);
 #ifdef HP_BAT_SHIP_MODE
-	u8BSHP_Step = Bat_Ship_mode_Start;
+	u8Bat_Ship_Step = Bat_Ship_mode_Start;
 #endif
 }
 
@@ -1401,7 +1401,7 @@ void Hook_Acpi_CmdDE_Touchpad_Disable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
 	TS_ON_OFF();
-	CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
 /*
@@ -1412,7 +1412,7 @@ void Hook_Acpi_CmdDF_Touchpad_Enable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
 	TS_ON_ON();
-	SET_MASK(u8Platform_Flag,touch_screem_en);
+	SET_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
 /*
@@ -1594,7 +1594,7 @@ void Hook_Setup_AA_reg(void)
  */
 void Hook_Setup_50_reg(void)
 {
-	if (IS_MASK_SET(u8Platform_Flag,button_driver_en))
+	if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
 	{
 
 	}
@@ -1605,7 +1605,7 @@ void Hook_Setup_50_reg(void)
  */
 void Hook_Setup_43_reg(void)
 {
-	if (IS_MASK_SET(u8Sys_Flag2,dgpu_en))
+	if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
 	{
 		ClearGPUReadFailCounter();
 		CLEAR_MASK(u8Uni_Status,gpu_smbus_fail);
@@ -1802,7 +1802,7 @@ void Hook_Setup_9F_reg(void)
  */
 void oem_acpi_err12_debug_task(void)
 {
-	if (IS_MASK_SET(u8Sys_Flag2,acpi_os) && (SystemIsS0))
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (SystemIsS0))
 	{
 		if (u8ACPI_DebugTime_Start)
 		{

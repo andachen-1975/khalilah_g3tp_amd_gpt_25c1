@@ -52,7 +52,7 @@ void UartMsg_TempInformation()
 	{
 		if (SystemNotS5)
 		{
-			UartMsg_CPU_Temp(u8CPU_AVG_Temp);						//u8CPU_AVG_Temp
+			UartMsg_CPU_Temp(u8CPU_temp);						//u8CPU_temp
 			UartMsg_Thermistor1_Temp(u8Thermistor1_Temp);		//Thermistor_Temp
 			UartMsg_Thermistor2_Temp(u8Thermistor2_temp);		//u8Thermistor1_Temp
 		}
@@ -119,7 +119,7 @@ void UartMsg_ChargerInformation()
 {
 	if (u8Uart_Msg_Device,F_Msg_Charger)
 	{
-		if (IS_MASK_SET(u8Bat1_State,bat_charging))
+		if (IS_MASK_SET(u8BAT1_State,bat_charging))
 		{
 			u8UART_Chg_Delay_Time = 10;
 			UartMsg_Charger_Register(C_ChargeCurrent,u16SBC_R_Chg_Current);
@@ -182,16 +182,16 @@ void UartMsg_PS_Chg(UINT8 cause)
 
 	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_PS_Chg))
 	{
-		if (last_ps != u8PL_Step)
+		if (last_ps != u8PState_Currect)
 		{
-			last_ps =u8PL_Step;
+			last_ps =u8PState_Currect;
 			show = 1;
 		}
 	}
 
 	if (show)
 	{
-		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8PL_Step,(unsigned int)cause);
+		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8PState_Currect,(unsigned int)cause);
 	}
 }
 

@@ -80,7 +80,7 @@ void RtcTimeCounter(void)
 						}
 						else
 						{
-							if (IS_MASK_SET(u8Sys_Ctrl4,full_keys_mode))
+							if (IS_MASK_SET(u8Sys_Ctrl5,full_keys_mode))
 							{
 								SET_MASK(u8RTC_Misc,EC_RTC_Add);
 								u8RTC_Cal_Offset=10;
@@ -101,7 +101,7 @@ void RtcTimeCounter(void)
 						}
 						else
 						{
-							if (IS_MASK_SET(u8Sys_Ctrl4,full_keys_mode))
+							if (IS_MASK_SET(u8Sys_Ctrl5,full_keys_mode))
 							{
 								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
 								u8RTC_Cal_Offset=10;

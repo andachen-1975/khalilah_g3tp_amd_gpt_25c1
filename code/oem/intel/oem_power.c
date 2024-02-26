@@ -328,13 +328,13 @@ UINT8 PF_Read_SUSB(void)
 {
 	if (Read_SUSB())
 	{
-		SET_MASK(u8PowerSeq_Flag,PCH_slps3_on);
+		SET_MASK(u8PowerSeq_Flag,slps3_on);
 		u16RTC_Reset_Time = 0;
 		return (1);
 	}
 	else
 	{
-		CLEAR_MASK(u8PowerSeq_Flag,PCH_slps3_on);
+		CLEAR_MASK(u8PowerSeq_Flag,slps3_on);
 		u16RTC_Reset_Time++;
 	}
 
@@ -368,12 +368,12 @@ UINT8 PF_Read_SUSC(void)
 {
 	if (Read_SUSC())
 	{
-		SET_MASK(u8PowerSeq_Flag,PCH_slps5_on);
+		SET_MASK(u8PowerSeq_Flag,slps5_on);
 		return (1);
 	}
 	else
 	{
-		CLEAR_MASK(u8PowerSeq_Flag,PCH_slps5_on);
+		CLEAR_MASK(u8PowerSeq_Flag,slps5_on);
 	}
 
 	return (0);
@@ -1200,7 +1200,7 @@ void PF_USB_TypeC_S3_OFF(void)
 		}
 		else										// F10 USB charge item is enable.
 		{
-			if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid)
+			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
 				&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 			{
 				u8PD_DoProc = OEM_Disable_PORTAll;
@@ -1607,9 +1607,9 @@ void OEM_SX_S0CommVar(void)
 	u8GS_Mobile_Time=0x02;
 #endif
 	u8ROSC_Low = 0x00;
-	SET_MASK(u8GSensor_Status,GS_Support);    		//[GS] support Cool Sense
-	SET_MASK(u8GSensor_Status,CoolSenseSupport);    //[GS] support Cool Sense
-	SET_MASK(u8GSensor_Status,GS_MotionState);      //[GS]
+	SET_MASK(u8GSensor_Status,gs_support);    		//[GS] support Cool Sense
+	SET_MASK(u8GSensor_Status,cool_sense_support);    //[GS] support Cool Sense
+	SET_MASK(u8GSensor_Status,gs_motion_state);      //[GS]
 	SET_MASK(u8Sys_Ctrl2,poll_g_sensor);              		//Auto Polling GS in S0
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
 	// AC mode in DeepSleep, wake up system every 120 second
@@ -1698,12 +1698,12 @@ void SX_S0CommVar(void)
 //#endif
 	OEM_SX_S0CommVar();
 	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);  		// Re-debounce power button for passing DNBSWON to PCH
-	CLEAR_MASK(u8Bat1_Chg_Status,bat_block_charge);   // for ship mode disable charger
-	CLEAR_MASK(u8Bat1_Status,bat_shipmode_error);   // ship mode for SMBus error
+	CLEAR_MASK(u8BAT1_Chg_Status,bat_block_charge);   // for ship mode disable charger
+	CLEAR_MASK(u8BAT1_Status,bat_shipmode_error);   // ship mode for SMBus error
 	CLEAR_MASK(u8Rtm_Event,stop_smbus);        		//
-	SET_MASK(u8Sys_Ctrl4,full_keys_mode);           // default full keyboard
+	SET_MASK(u8Sys_Ctrl5,full_keys_mode);           // default full keyboard
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
-	CLEAR_MASK(u8Sys_Flag2,local_hot_to_s4);
+	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
 	EnableConfigSmartCharger();
 
 #if (TYPEC_PD_TYPE & TI_PD)
@@ -1729,7 +1729,7 @@ void SX_S0CommVar(void)
 	// reset VGADx state buffer!!
 	ClearGPUDxBuffer();
 #if (IEC62368_SUPPORT)
-	CLEAR_MASK(u8Sys_Flag2,thm_iec_62368);
+	CLEAR_MASK(u8Sys_Ctrl6,thm_iec_62368);
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 }
@@ -1875,12 +1875,12 @@ void EnableKeyboard(void)
 void OEM_S0_SXCommVar(void)
 {
 	u8System_Sta_Step = 0x00;
-	// CLEAR_MASK(u8Sys_Flag2,action_key_en);
+	// CLEAR_MASK(u8Sys_Ctrl1,action_key_en);
 	ResetSCIEvent();
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8Power_Flag1,power_on);
-	CLEAR_MASK(u8Sys_Flag2,acpi_os);
+	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
@@ -1890,21 +1890,21 @@ void OEM_S0_SXCommVar(void)
 	u16EC_S0_To_S5_WDT = 0x00;
 	u8EC_S0_To_S5_Retry = 0x00;
 	u8Disable_ME_Hotkey=0x00;
-	CLEAR_MASK(u8Bat1_Status,bat_critical_in_s3);
+	CLEAR_MASK(u8BAT1_Status,bat_critical_in_s3);
 	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	// Follow spec
 	S0_SXTurnOffLED();
 	Fan1FullOff();
 	Fan2FullOff();
-	CLEAR_MASK(u8GSensor_Status,GS_MotionState);
+	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
 
 #ifdef HP_GenerateBSODByHotkey
 	u8BSOD_Hotkey = 0x00;
 #endif
 
 	u8BIOS_Cmd =0;
-	CLEAR_MASK(u8Sys_Flag2,amd_gpu_ready);
-	CLEAR_MASK(u8Sys_Flag2,amd_gpu_init);
+	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_ready);
+	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_init);
 
 #if (EC_RTC_TIMER_SUPPORT)
 	CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
@@ -1921,26 +1921,26 @@ void OEM_S0_SXCommVar(void)
 
 	CLEAR_MASK(u8Rtm_Event,(gpu_hot_to_s4+cpu_hot_to_s4));
 
-	if ((u8Ship_Mode_HotKey==0x03) && IS_MASK_SET(u8Bat1_Ctrl3,scu_mode))
+	if ((u8Ship_Mode_HotKey==0x03) && IS_MASK_SET(u8BAT1_Ctrl3,scu_mode))
 	{
 		/*
 		 * WinKey + Backspace Key
 		 */
 
 #if (HP_BAT_SHIP_MODE_23C1)
-		u8BSHP_Step = Bat_Ship_mode_Start_SCU;
+		u8Bat_Ship_Step = Bat_Ship_mode_Start_SCU;
 #else
-		u8BSTG_Step = Bat_Storage_mode_Start_SCU;
+		u8Bat_Storage_Ctrl = Bat_Storage_mode_Start_SCU;
 #endif
 	}
 
 	u8Ship_Mode_HotKey = 0;
-	CLEAR_MASK(u8Bat1_Ctrl3,scu_mode);
-	u8Mpm_LED_flag = 0;
+	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
+	u8Mpm_LED_flag1 = 0;
 	CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
 
 #if (HP_BLT_SUPPORT)
-	u8Bat1_AlertMsg = 0;
+	u8BAT1_AlertMsg = 0;
 #endif
 }
 
@@ -2019,7 +2019,7 @@ void S0_SXCommVar(void)
 	u8BIOS_Menu_HotKey=0;
 
 #if (IEC62368_SUPPORT)
-	CLEAR_MASK(u8Sys_Flag2, thm_iec_62368);
+	CLEAR_MASK(u8Sys_Ctrl1, thm_iec_62368);
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 	u8CPU_Prochot_Cause = 0;
@@ -2077,9 +2077,9 @@ UINT8 S0_S5Variable(void)
 	Led_Data = 0;
 	TP_EN_OFF_Low();                        // Disable T/P
 #if (ESPI_INTERFACE_SUPPORT)
-	CLEAR_MASK(uEspi_Status,VM_BOOT_DONE);
-	CLEAR_MASK(uEspi_Status,VM_SUSACK_DONE);
-	CLEAR_MASK(uEspi_Status,VM_PLTRST_LOW);
+	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
+	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
+	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
 #endif
 #if HP_PLN_SUPPORT
 	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
@@ -2165,8 +2165,8 @@ UINT8 S0_S3Variable(void)
 
 #if (TouchPad_only)
 #if (EC_S3_ITPD_WAKE_SUPPORT)
-	u8IPD_Wake_Status = 0;
-	u8IPD_Wake_Step = 0;
+	u8TP_WAKE_STATUS = 0;
+	u8TP_WAKE_STATUS2 = 0;
 #endif
 #endif
 
@@ -2241,8 +2241,8 @@ void Oem_TriggerS5S0(void)
 
 #endif
 	BSM_LED_Mode = 0;
-	u8BSTG_Step = Bat_Storage_mode_Stop;
-	u8BSHP_Step = Bat_Ship_mode_Stop;
+	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
+	u8Bat_Ship_Step = Bat_Ship_mode_Stop;
 }
 
 
@@ -2257,11 +2257,11 @@ void Oem_TriggerS5S0(void)
  */
 void CheckSLP_S3(void)
 {
-	CLEAR_MASK(u8PowerSeq_Flag,PCH_slps3_on);
+	CLEAR_MASK(u8PowerSeq_Flag,slps3_on);
 
 	if (Read_SUSB())
 	{
-		SET_MASK(u8PowerSeq_Flag,PCH_slps3_on);
+		SET_MASK(u8PowerSeq_Flag,slps3_on);
 	}
 }
 
@@ -2270,11 +2270,11 @@ void CheckSLP_S3(void)
  */
 void CheckSLP_S5(void)
 {
-	CLEAR_MASK(u8PowerSeq_Flag,PCH_slps5_on);
+	CLEAR_MASK(u8PowerSeq_Flag,slps5_on);
 
 	if (Read_SUSC())
 	{
-		SET_MASK(u8PowerSeq_Flag,PCH_slps5_on);
+		SET_MASK(u8PowerSeq_Flag,slps5_on);
 	}
 }
 
@@ -2284,7 +2284,7 @@ void CheckSLP_S5(void)
 void DoPowerStatus(void)
 {
 	UINT8 u8_sysstate;
-	u8_sysstate = (u8PowerSeq_Flag & (PCH_slps3_on+PCH_slps5_on));
+	u8_sysstate = (u8PowerSeq_Flag & (slps3_on+slps5_on));
 
 	if (u8System_Sta_Last != u8_sysstate)     // To make sure all SLP is checked.
 	{
@@ -2292,7 +2292,7 @@ void DoPowerStatus(void)
 		return;
 	}
 
-	switch (u8PowerSeq_Flag & (PCH_slps3_on+PCH_slps5_on))
+	switch (u8PowerSeq_Flag & (slps3_on+slps5_on))
 	{
 	case 0:	/* goto S4/S5 */
 		switch (u8System_Pwr_State)
@@ -2334,7 +2334,7 @@ void DoPowerStatus(void)
 
 		break;
 
-	case (PCH_slps3_on+PCH_slps5_on):  // goto S0
+	case (slps3_on+slps5_on):  // goto S0
 		switch (u8System_Pwr_State)
 		{
 		case SYSTEM_S3 :
@@ -2348,7 +2348,7 @@ void DoPowerStatus(void)
 
 		break;
 
-	case (PCH_slps5_on):            // goto S3
+	case (slps5_on):            // goto S3
 		switch (u8System_Pwr_State)
 		{
 		case SYSTEM_S0 :
@@ -2547,7 +2547,7 @@ void Oem_RequestTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	u8EC_S0_To_S5_Retry = 0x00;
 	ShutdownCauseFIFO(cause);   // setup shutdown case
 
-	if (IS_MASK_SET(u8Sys_Flag2,acpi_os)) // ACPI mode
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)) // ACPI mode
 	{
 		Oem_DoTriggerS0S5(cause, turnoffS5On);
 	}
@@ -2565,7 +2565,7 @@ void OEM_CheckHostS0S5(void)
 {
 	if (IS_MASK_SET(u8PowerSeq_Flag,EC_Request_S0S5))
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))     // ACPI mode
+		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))     // ACPI mode
 		{
 			if (++u16EC_S0_To_S5_WDT>=WaitPCHRespTimeOutACPI)
 			{
@@ -2653,7 +2653,7 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && (Read_ACIN())
-		&& IS_MASK_SET(u8Bat1_Chg_Status,bat_incharge))          // AC present
+		&& IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))          // AC present
 	{
 		result = 0x01;
 	}
@@ -2691,12 +2691,12 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8Bat1_Ctrl3,bat_otp))
+	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_otp))
 	{
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid))
 	{
 		result = 0x01;
 	}
@@ -2711,7 +2711,7 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if ((u8BSHP_Step)||(u8BSTG_Step))
+	if ((u8Bat_Ship_Step)||(u8Bat_Storage_Ctrl))
 	{
 		result = 0x01;
 	}
@@ -2731,7 +2731,7 @@ UINT8 CheckEnterDeepSleep(void)
 	 * result = 0x01;
 	 */
 #ifdef HP_BAT_STORAGE_MODE
-	if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)) && (u8BSTG_Step != 0x00)
+	if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)) && (u8Bat_Storage_Ctrl != 0x00)
 		&& (SystemIsS4||SystemIsS5||SystemIsDS5))
 	{
 		result = 0x01;
@@ -3273,7 +3273,7 @@ void CheckAutoS5S0(void)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin)||IS_MASK_SET(u8Bat1_Status,bat_in))
+		if (IS_MASK_SET(u8Power_Flag1, adapter_pin)||IS_MASK_SET(u8BAT1_Status,bat_in))
 		{
 			if (BRAM[63]==0x55)
 			{
@@ -3294,9 +3294,9 @@ void CheckACINPowerOn(void)
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
 		&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
 		&& ((u8bBAT1_Rsoc > u8BAT_S3Wake_Cap)
-		&& IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+		&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 		&& (!CheckSystemAdpTooSmall_PWR_ON())
-		&& IS_MASK_SET(u8Sys_Ctrl2,acin_auto_poweron)
+//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
 		&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
 	{
 		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
@@ -3325,7 +3325,7 @@ void Hook_LPCRST(void)
 	ResetSCIEvent();
 	VOLMUTE_ON();
 	CLEAR_MASK(u8Bios_Option_Mode,(bios_recovery_mode+bios_fan_fullon+bios_thm_mpm_mode));
-	CLEAR_MASK(u8Sys_Flag2,acpi_os);
+	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 	u8CrisisKey_Status_Step = 0x00;
 	InitSMBus();
 	ClearPCUVariables(0);
@@ -3345,9 +3345,9 @@ void Hook_LPCRST(void)
 #endif
 	CLEAR_MASK(u8Power_Flag2,quickweb_mode);
 	CLEAR_MASK(u8Power_Flag3,quick_web_en);
-	CLEAR_MASK(u8GSensor_Status,GS_MotionState);
-	CLEAR_MASK(u8Sys_Flag2,amd_gpu_ready);
-	CLEAR_MASK(u8Sys_Flag2,amd_gpu_init);
+	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
+	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_ready);
+	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_init);
 	u8Mfg_Charge_Flow &= 0x0F;                        // Reset Mfg charge mode
 	u8S3_Resume_WA1 = 30;  						// when ACPI mode after 30sec(1sec*30)
 	u8S3_Resume_WA2 = 180; 						// just check with 30+180sec=210sec.
@@ -3384,7 +3384,7 @@ void Hook_LPCRST(void)
 		}
 	}
 
-	CLEAR_MASK(u8Platform_Flag,(dptf_driver_en+button_driver_en));
+	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));
 	CLEAR_MASK(u8HP_WMI0,(sensor_act1+sensor_act2));
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 
@@ -3705,7 +3705,7 @@ void Check_S3WakeDlyEvt(void)
 		if (u8BAT1_S3Wake_Delay_Time == 0)
 		{
 			ECQEvent(Q_S3WAKE_DLY_EVENT, SCIMODE_NORMAL);           // Send this event to notify BIOS to change the battery SOC.
-			CLEAR_MASK(u8Bat1_Status,bat_critical_in_s3);
+			CLEAR_MASK(u8BAT1_Status,bat_critical_in_s3);
 		}
 	}
 }
@@ -3857,14 +3857,14 @@ void ThermistorHibernation(void)
 
 			if (u8Thmister_Hot_Time >= 10)                    //Debounce time =1s *10 = 10 seconds
 			{
-				SET_MASK(u8Sys_Flag2,local_hot_to_s4);
-				u8CPU_AVG_Temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
+				SET_MASK(u8Sys_Ctrl1,local_hot_to_s4);
+				u8CPU_temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time = 0;
 			}
 		}
 		else
 		{
-			//CLEAR_MASK(u8Sys_Flag2,local_hot_to_s4);
+			//CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
 			u8Thmister_Hot_Time = 0;
 		}
 	}
@@ -3876,15 +3876,15 @@ void ThermistorHibernation(void)
 			/*
 			if (u8Thmister_Hot_Time >= 10)                    //Debounce time =1s *10 = 10 seconds
 			{
-				SET_MASK(u8Sys_Flag2,local_hot_to_s4);
-				u8CPU_AVG_Temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
+				SET_MASK(u8Sys_Ctrl1,local_hot_to_s4);
+				u8CPU_temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time=0;
 			}
 			*/
 		}
 		else
 		{
-			//	CLEAR_MASK(u8Sys_Flag2,local_hot_to_s4);
+			//	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
 			u8Thmister_Hot_Time=0;
 		}
 	}
@@ -3916,7 +3916,7 @@ void Thermistor62368Protection_Enter_S4(void)
 
 			if (u8OCP_Thm_Abnormal_Time >= 5)
 			{
-				u8CPU_AVG_Temp = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_temp = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
 				SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
 			}
 		}
@@ -3955,7 +3955,7 @@ void Thermistor62368Protection(void)
 
 			if (u8OCP_Thm_On_Time >= 5)
 			{
-				SET_MASK(u8Sys_Flag2,thm_iec_62368);
+				SET_MASK(u8Sys_Ctrl6,thm_iec_62368);
 				SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
 			}
 		}
@@ -3970,7 +3970,7 @@ void Thermistor62368Protection(void)
 
 			if (u8OCP_Thm_Off_Time >= 5)
 			{
-				CLEAR_MASK(u8Sys_Flag2,thm_iec_62368);
+				CLEAR_MASK(u8Sys_Ctrl6,thm_iec_62368);
 				CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 			}
 		}
@@ -3989,7 +3989,7 @@ void Thermistor62368Protection(void)
 
 					if (u8OCP_Thm_On_Time >=8)
 					{
-						SET_MASK(u8Sys_Flag2,thm_iec_62368);
+						SET_MASK(u8Sys_Ctrl6,thm_iec_62368);
 					}
 				}
 				else
@@ -4003,7 +4003,7 @@ void Thermistor62368Protection(void)
 
 					if (u8OCP_Thm_Off_Time >=8)
 					{
-						CLEAR_MASK(u8Sys_Flag2,thm_iec_62368);
+						CLEAR_MASK(u8Sys_Ctrl6,thm_iec_62368);
 					}
 				}
 				else
@@ -4351,7 +4351,7 @@ void CPU_Prochot_Check(void)
 
 #if (IEC62368_SUPPORT)
 
-	if (IS_MASK_SET(u8Sys_Flag2, thm_iec_62368))
+	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
 	{
 		if (u8CPU_Prochot_Duty < 200)
 		{

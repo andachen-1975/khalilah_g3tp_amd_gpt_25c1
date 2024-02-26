@@ -317,7 +317,7 @@ void SystemPowerManager(void)
 			HandleAdapterModePower();
 		}
 	}
-	else if (IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+	else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Voltage;	/* unit is 1mV */
 #if (ISL9238)
@@ -438,7 +438,7 @@ void HandleBatteryModePower(void)
 #if 1
 		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
 		{
-			if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_otp))
+			if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
 			{
 				u16Throttle_Off_Time++;
 
@@ -476,13 +476,13 @@ void HandleBatteryModePower(void)
 		{
 			if (u16_sys_current < u16Bat_Ocp_LoLimit)
 			{
-				if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_otp))
+				if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
 				{
 					u16Throttle_Off_Time++;
 
 					if (u16Throttle_Off_Time>=250)  //set debounce 250*20ms= 5seconds
 					{
-						//if(u8PL_Step <= (u8PL_Max_Step-1))
+						//if(u8PState_Currect <= (u8PState_Max-1))
 						//{
 						//  CLEAR_MASK(GPUProHot_State, DC2OCP_G);
 						//}
@@ -599,7 +599,7 @@ void DisableACAPUProcHot(void)
 			 * if use Prochot GPIO to reduce performance!!
 			 */
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8Bat1_Chg_Status,bat_recharge);
+			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
 		}
 	}
@@ -636,7 +636,7 @@ void DisableDCAPUProcHot(void)
 			 * if use Prochot GPIO to reduce performance!!
 			 */
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8Bat1_Chg_Status,bat_recharge);
+			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
 		}
 	}
@@ -648,9 +648,9 @@ void DisableDCAPUProcHot(void)
 #if (OCP_DPL1_SUPPORT)
 void ConfigDCmodeOCPlevel(void)
 {
-	/* New u8PL_Step shall be u8PL_Step - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
+	/* New u8PState_Currect shall be u8PState_Currect - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
 	/* Set level to 4 */
-	u8PL_Step = 3;
+	u8PState_Currect = 3;
 	OCP_DPL1(DPL1_StepUp);
 	u8Throttle_Cause = 0x00;
 #ifdef UART_DEBUG

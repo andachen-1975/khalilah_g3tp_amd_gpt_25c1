@@ -762,7 +762,7 @@
 
 #define Read_GATEA20_ON()       1
 #define Read_EC_PCIE_WAKE()     1
-#define Read_Bat1_In()         IS_MASK_SET(GPDRC,BIT(4))	// TEMP_MBAT
+#define Read_BAT1_In()         IS_MASK_SET(GPDRC,BIT(4))	// TEMP_MBAT
 
 
 #if (HP_X360_MODEL)

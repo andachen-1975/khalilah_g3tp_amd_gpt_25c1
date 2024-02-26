@@ -2991,7 +2991,7 @@ void IfxSetPDAltModeHighResolutionMode()
 	//	WORD CmdAddr_temp = 0;
 	//	CmdAddr_temp = CY_PD_REG_EC_DP_MUX_CONTROL_P0 + (0x1000 * Port_Num);
 
-	if (IS_MASK_SET(u8Sys_Flag2, HighResolutionMode))					// F10 setting.
+	if (IS_MASK_SET(u8Sys_Ctrl1, HighResolutionMode))					// F10 setting.
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Need to set PD register 0x104F/0x204F to 0x01 to enable high resolution
 		{

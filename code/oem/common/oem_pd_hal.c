@@ -575,7 +575,7 @@ void oem_pd_S5ToS0(void)
 
 	if (System_Pd_type == RTK_PD)
 	{
-		if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid)
+		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
             && (u8BAT1_RSOC_L >= 3))
 		{
 			for (u8_pd_port=0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)

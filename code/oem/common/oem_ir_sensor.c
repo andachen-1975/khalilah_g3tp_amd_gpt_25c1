@@ -100,7 +100,7 @@ UINT8 ReadIRThermalID(void)
 	DelayXms(5);
 	u8Thermal_Tbl_Index = 0x00;
 	u8Thermal_Id = 0x00;
-	u8Thermal_Pid = 0x00;
+//	u8Thermal_Pid = 0x00;
 
 	for (counter = 0x00; counter<3; counter++)
 	{
@@ -127,7 +127,7 @@ UINT8 ReadIRThermalID(void)
 			/* re-try three times */
 			if (bRWSMBus(ThermalSMBusChannel, SMbusRW, IRThermalAddr, TiDeviceID, &temp[0], 0))
 			{
-				u8Thermal_Pid =  temp[1];
+				//u8Thermal_Pid =  temp[1];
 				break;
 			}
 		}

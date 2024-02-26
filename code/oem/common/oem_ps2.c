@@ -341,12 +341,12 @@ void ECControlTP(void)
 				if (IS_MASK_SET(u8Event_Status,evt_lid))
 				{
 					TS_ON_OFF();
-					CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+					CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 				}
 				else
 				{
 					TS_ON_ON();
-					SET_MASK(u8Platform_Flag,touch_screem_en);
+					SET_MASK(u8Platform_Ctrl,touch_screem_en);
 				}
 			}
 		}

@@ -209,7 +209,7 @@ UINT8 GetKB_Status(void)
 	UINT8 new_state = 0;
 
 #if (HP_X360_MODEL)
-	if (IS_MASK_SET(u8Platform_Flag,button_driver_en))
+	if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
 	{
 		if (u8KBDisable_InitCount!=0)
 		{
@@ -478,7 +478,7 @@ void AdpSourceCheck(void)
 
 		SET_MASK(u8Barrel_Status3,Adp_PortEnable);
 
-		if (IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
+		if (IS_MASK_CLEAR(u8BAT1_Ctrl1,bat1_force_dischg))
 		{
 			Barrel_enable();
 		}
@@ -523,7 +523,7 @@ void AdpSourceCheck(void)
 				/*
 				 * battery force discharging
 				 */
-				if (IS_MASK_CLEAR(u8Bat1_Ctrl1,bat1_force_dischg))
+				if (IS_MASK_CLEAR(u8BAT1_Ctrl1,bat1_force_dischg))
 				{
 					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)
 						&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,PdPortLearn))
@@ -791,7 +791,7 @@ void PSWPressed(void)
 				((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
 #else
 			if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
-				&& IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid))
+				&& IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid))
 				|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
 				|| (u16BAT1_Temp > T_SMB_58))
 #endif
@@ -830,7 +830,7 @@ void PSWPressed(void)
 					if (CheckSystemAdpTooSmall_PWR_ON() && (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 						&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 					{
-						if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+						if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 						{
 							Oem_TriggerS5S0();
 						}
@@ -851,10 +851,10 @@ void PSWPressed(void)
 #if (HP_BAT_SHIP_MODE_23C1)
 				if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 				{
-					if (u8BSHP_Step != Bat_Ship_mode_Stop)
+					if (u8Bat_Ship_Step != Bat_Ship_mode_Stop)
 					{
 						ClearShipStorageModeFailStatus();
-						u8BSHP_Step = Bat_Ship_mode_Stop;
+						u8Bat_Ship_Step = Bat_Ship_mode_Stop;
 					}
 				}
 #endif
@@ -890,7 +890,7 @@ void PSWPressed(void)
 			{
 
 #ifdef HP_NEW_PWRBTN_SUPPORT
-				if (IS_MASK_SET(u8Platform_Flag,button_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+				if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 				{
 					/* add for acpi_os only */
 					ECQEvent(Q_HID_PWRBTN_L, SCIMODE_NORMAL);
@@ -928,7 +928,7 @@ void PSWReleased(void)
 	if (u8BIOS_Cmd != 0x5E)
 	{
 #ifdef HP_NEW_PWRBTN_SUPPORT
-		if (IS_MASK_SET(u8Platform_Flag,button_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{
 			u16PSW_Timer = 0;
 			ECQEvent(Q_HID_PWRBTN_H, SCIMODE_NORMAL);
@@ -1017,9 +1017,9 @@ void PSWOverrided(void)
 #endif
 
 #ifdef HP_NEW_PWRBTN_SUPPORT
-				if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
+				if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 				{
-					if (IS_MASK_SET(u8Platform_Flag,button_driver_en))
+					if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
 					{
 						/* New power button behaviour for virtual button driver */
 						if (u16PSW_Timer == (T_PSWOFF-600))
@@ -1142,7 +1142,7 @@ void PSWOverrided(void)
  */
 UINT8 GetBat1Status(void)
 {
-	return (!Read_Bat1_In());
+	return (!Read_BAT1_In());
 }
 
 /*
@@ -1204,7 +1204,7 @@ void LID_Close_Qk(void)
 
 	/* turn off TS power. */
 	TS_ON_OFF();
-	CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 	u8LidDly_Ctrl_TP = 0;
 
 	/* disable TP */
@@ -1232,7 +1232,7 @@ void LID_Close(void)
 
 	if (SystemIsS0)
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{
 			SET_MASK(u8Event_Pending,evt_lid_change);
 		}
@@ -1256,7 +1256,7 @@ void LID_Close(void)
 			|| (ECBTemp3==StorgeEnterFromHotkey))
 			&& (ECBTemp4 ==StorgeExitFromLid))
 		{
-			if (u8BSTG_Step == Bat_Storage_mode_Stop)
+			if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
 			{
 				u8Check_Resume_Ren3 = 100;
 			}
@@ -1283,7 +1283,7 @@ void LID_Open(void)
 	LID_CONTROL_Open();
 	u8Check_Resume_Ren3 = 0;
 
-	if (IS_MASK_CLEAR(u8Mpm_LED_flag,mpm_led_en)&&(SystemIsS0)&&(!u8Host_CS_Flag))
+	if (IS_MASK_CLEAR(u8Mpm_LED_flag1,mpm_led_en)&&(SystemIsS0)&&(!u8Host_CS_Flag))
 	{
 		/*
 		 * Fix caps lock LED would flash once when open lid with caps
@@ -1319,9 +1319,9 @@ void LID_Open(void)
 
 		u8LidDly_Ctrl_TS = 0;
 		TS_ON_ON();
-		SET_MASK(u8Platform_Flag,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 
-		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{
 			SET_MASK(u8Event_Pending,evt_lid_change);
 		}
@@ -1627,7 +1627,7 @@ const struct _EvtTask EvtTaskTBL[] =
 	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *)&ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
 #endif
 
-	{&u8Bat1_Status 	,bat_in		,(UINT8 *)&BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
+	{&u8BAT1_Status 	,bat_in		,(UINT8 *)&BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
 
 #if (HP_X360_MODEL)
 	{&u8Event_Status	,evt_kbc_disable  ,(UINT8 *)&GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },

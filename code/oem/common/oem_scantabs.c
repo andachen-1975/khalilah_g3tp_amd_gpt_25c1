@@ -627,7 +627,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 		}
 		else
 		{
-			if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+			if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 			{
 				if (event != REPEAT_EVENT)
 				{
@@ -648,7 +648,7 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 		}
 		else
 		{
-			if (IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+			if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 			{
 				if (event != REPEAT_EVENT)
 				{
@@ -677,7 +677,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 
 	if (SystemIsS0)                         // S0
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,acpi_os)) // ACPI mode
+		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)) // ACPI mode
 		{
 #ifdef HP_BSOD_HOTKEY
 			CheckBSODHotKey(table_entry,event);
@@ -734,7 +734,7 @@ void HotKey_Fn_F1(UINT8 event)
 			else
 			{
 				//Privacy panel
-				if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+				if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 				{
 					if (IS_MASK_SET(u8Uni_Status,privacy_sku))
 					{
@@ -773,9 +773,9 @@ void HotKey_Fn_F1(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F2(UINT8 event)
 {
-	if (IS_MASK_SET(u8Power_Flag2,win7_os) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+	if (IS_MASK_SET(u8Power_Flag2,win7_os) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,action_key_en)) // HP action key
+		if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en)) // HP action key
 		{
 			if (event==MAKE_EVENT)                  // send win+P scan code
 			{
@@ -804,7 +804,7 @@ void HotKey_Fn_F2(UINT8 event)
 				simple_code(0x4D, event);
 			}
 
-			if (IS_MASK_SET(u8Sys_Flag2,action_key_en))
+			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
 			{
 				Action_Key_Delay_BreakWin = 120;    // Delay 1.2 sec for win key break scan code
 			}
@@ -1066,7 +1066,7 @@ void HotKey_Fn_F10(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F11(UINT8 event)
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 	{
 		return;
 	}
@@ -1243,11 +1243,11 @@ void HotKey_Fn_LEFT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PL_Step != 0)
+			if (u8PState_Currect != 0)
 			{
 				ECQEvent(Q_SYS_OVP_OFF, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8F(u8PL_Step);
+				UartMsg_PState_Event_8F(u8PState_Currect);
 #endif
 			}
 
@@ -1270,11 +1270,11 @@ void HotKey_Fn_RIGHT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PL_Step < u8PL_Max_Step)
+			if (u8PState_Currect < u8PState_Max)
 			{
 				ECQEvent(Q_SYS_OVP_ON, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8E(u8PL_Step);
+				UartMsg_PState_Event_8E(u8PState_Currect);
 #endif
 			}
 

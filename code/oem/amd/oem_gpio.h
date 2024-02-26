@@ -547,7 +547,7 @@
 
 #define Read_Caterr()	0
 
-#define Read_Bat1_In()	Read_ABat_New()
+#define Read_BAT1_In()	Read_ABat_New()
 
 #define Read_BarrelACIN()	Read_ACIN()
 

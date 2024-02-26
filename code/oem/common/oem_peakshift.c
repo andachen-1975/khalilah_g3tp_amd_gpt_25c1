@@ -199,7 +199,7 @@ void UpdateTimeOfDay(unsigned Interval)
 
 UINT8 CheckPeakShiftBatLow(void)
 {
-	if (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid) || (u8PsTime_BatCapLimit == 0xFF))
+	if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid) || (u8PsTime_BatCapLimit == 0xFF))
 	{
 		return TRUE;
 	}

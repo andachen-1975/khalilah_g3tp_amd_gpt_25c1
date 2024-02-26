@@ -922,47 +922,47 @@ void AddReadCPUErrorCUNT(void)
 			switch((u8CPU_TjMax))
 			{
 			    case CPU_Tjmax_85W:
-			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_85W;
+			        u8CPU_temp = Read_CPU_Error_Tjmax_85W;
 
 			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
-			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_85W;
+			            u8CPU2_temp = Read_CPU_Error_Tjmax_85W;
 			        }
 			        break;
 
 			    case CPU_Tjmax_90W:
-			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_90W;
+			        u8CPU_temp = Read_CPU_Error_Tjmax_90W;
 
 			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
-			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_90W;
+			            u8CPU2_temp = Read_CPU_Error_Tjmax_90W;
 			        }
 			        break;
 
 			    case CPU_Tjmax_100W:
-			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_100W;
+			        u8CPU_temp = Read_CPU_Error_Tjmax_100W;
 
 			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
-			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_100W;
+			            u8CPU2_temp = Read_CPU_Error_Tjmax_100W;
 			        }
 			        break;
 
 			    case CPU_Tjmax_105W:
-			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_105W;
+			        u8CPU_temp = Read_CPU_Error_Tjmax_105W;
 
 			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
-			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_105W;
+			            u8CPU2_temp = Read_CPU_Error_Tjmax_105W;
 			        }
 			        break;
 
 			    default:
-			        u8CPU_AVG_Temp = Read_CPU_Error_Tjmax_100W;
+			        u8CPU_temp = Read_CPU_Error_Tjmax_100W;
 
 			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 			        {
-			            u8CPU2_RTL_Temp = Read_CPU_Error_Tjmax_100W;
+			            u8CPU2_temp = Read_CPU_Error_Tjmax_100W;
 			        }
 			        break;
 			}
@@ -1011,29 +1011,29 @@ void PECI_ReadCPUTemp(void)
 		if (tempoffset<=u8CPU_TjMax)           // PECI thermal reading temperature readings are
 		{
 			// not reliable at temperatures above Tjmax
-			//u8CPU_AVG_Temp = u8CPU_TjMax-tempoffset; // Save temperature
-			u8CPU_RTL_Temp = u8CPU_TjMax-tempoffset; // Save temperature
+			//u8CPU_temp = u8CPU_TjMax-tempoffset; // Save temperature
+			u8Temp_CPU_Temp = u8CPU_TjMax-tempoffset; // Save temperature
 
-			if (u8CPU_AVG_Temp == 35)
+			if (u8CPU_temp == 35)
 			{
-				u8CPU_AVG_Temp = u8CPU_RTL_Temp;
+				u8CPU_temp = u8Temp_CPU_Temp;
 			}
 
-			CPUTemperatureAverage(u8CPU_RTL_Temp);
+			CPUTemperatureAverage(u8Temp_CPU_Temp);
 			ResetReadCPUErrorCUNT();
 		}
 		else
 		{
 			AddReadCPUErrorCUNT();
-			u8CPU_RTL_Temp = u8Thermistor1_Temp;
-			CPUTemperatureAverage(u8CPU_RTL_Temp);
+			u8Temp_CPU_Temp = u8Thermistor1_Temp;
+			CPUTemperatureAverage(u8Temp_CPU_Temp);
 		}
 	}
 	else        // Read fail
 	{
 		AddReadCPUErrorCUNT();
-		u8CPU_RTL_Temp = u8Thermistor1_Temp;
-		CPUTemperatureAverage(u8CPU_RTL_Temp);
+		u8Temp_CPU_Temp = u8Thermistor1_Temp;
+		CPUTemperatureAverage(u8Temp_CPU_Temp);
 	}
 
 	SetDebugModeCPUTemperature();
@@ -1391,7 +1391,7 @@ void TDP_DefaultSetting(void)
 	// Initial power limit 1/2/4
 	BYTE Index;
 
-	if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		// if in ACPI Mode!!
 		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
@@ -1904,7 +1904,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				u8PECI_Cal_EnergyTime = 0;
 
-				if(IS_MASK_SET(u8Sys_Flag2,acpi_os) && (!u8Host_CS_Flag))
+				if(IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!u8Host_CS_Flag))
 				{
 #if (PECI_PKG_POWER_SUPPORT)
 					PECI_ReadAccumulatedEnergyStatus(); 	// calculate CPU watt for use
@@ -2385,11 +2385,11 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	temperature_DPTF = u8Thermistor1_Temp;
 
 #ifdef HP_CONNECTEDSTANDBY
-	if (((IS_MASK_SET(u8Platform_Flag,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Flag,dptf_driver_en))
-		||(IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))) && (!u8Host_CS_Flag))
+	if (((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
+		||(IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))) && (!u8Host_CS_Flag))
 #else
-	if ((IS_MASK_SET(u8Platform_Flag,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Flag,dptf_driver_en))
-		||IS_MASK_CLEAR(u8Sys_Flag2,acpi_os))
+	if ((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
+		||IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 #endif /*HP_CONNECTEDSTANDBY*/
 	{
 		u8Thm_PL1_SPL_Change++;
@@ -2542,7 +2542,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		return;
 	}
 
-	u8PL_Max_Step=6;
+	u8PState_Max=6;
 
 	switch (event)
 	{
@@ -2550,14 +2550,14 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 #if 1
 		if ((u8Throttle_Cause == F_ac_ocp_peak_on) || (u8Throttle_Cause == F_bat_ocp_peak_on))
 		{
-			u8PL_Step = u8PL_Max_Step;
+			u8PState_Currect = u8PState_Max;
 			//SET_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 		}
 		else
 		{
-			if (u8PL_Step < u8PL_Max_Step)
+			if (u8PState_Currect < u8PState_Max)
 			{
-				u8PL_Step++;
+				u8PState_Currect++;
 			}
 		}
 
@@ -2586,11 +2586,11 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 
 	case DPL1_StepDn:
 #if 1
-		if (u8PL_Step > 0)
+		if (u8PState_Currect > 0)
 		{
-			u8PL_Step--;
+			u8PState_Currect--;
 
-			if (u8PL_Step == 0)
+			if (u8PState_Currect == 0)
 			{
 				//CLEAR_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 			}
@@ -2609,15 +2609,15 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 #endif
 		break;
 
-	case DPL1_LOWEST://Set u8PL_Step = 10 & write the default PL1 to PECI
-		u8PL_Step = 6 ;
+	case DPL1_LOWEST://Set u8PState_Currect = 10 & write the default PL1 to PECI
+		u8PState_Currect = 6 ;
 		break;
 
-	case DPL1_StepRST://Set u8PL_Step = 0 & write the default PL1 to PECI
-		//u8PL_Step = 0 ;
+	case DPL1_StepRST://Set u8PState_Currect = 0 & write the default PL1 to PECI
+		//u8PState_Currect = 0 ;
 		break;
 
-	case DPL1_SettErr://dont set the u8PL_Step and re write the DPL1 value
+	case DPL1_SettErr://dont set the u8PState_Currect and re write the DPL1 value
 		break;
 
 	case DPL1_Fixed:
@@ -2629,7 +2629,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		SetupGPUDxState();
 	}
 
-	if (u8PL_Step == u8PL_Max_Step)
+	if (u8PState_Currect == u8PState_Max)
 	{
 		EnableACAPUProcHot();
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
@@ -2653,9 +2653,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case RPL_CPU_RTK_PD_DIS:
 		case RPL_CPU_CC_LOGIC_DIS:
 			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
 			break;
 
 		case RPL_CPU_RTK_PD_UMA:
@@ -2667,16 +2667,16 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 			case RPL_H : /* RPL-H45W UMA*/
 			case RPL_P : /* RPL-H428 UMA*/
 				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_AC[u8PL_Step] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_AC[u8PL_Step] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_AC[u8PL_Step] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_AC[u8PState_Currect] << 3);
 				break;
 
 			default:
 				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PL_Step] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PL_Step] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PL_Step] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
 				break;
 			};
 
@@ -2685,23 +2685,23 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case ADLN_CPU_6W_RTK_PD_UMA:
 		case ADLN_CPU_6W_CC_LOGIC_UMA:
 			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_AC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_AC[u8PState_Currect] << 3);
 			break;
 
 		case ADLN_CPU_15W_RTK_PD_UMA:
 		case ADLN_CPU_15W_CC_LOGIC_UMA:
 			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_AC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
 			break;
 
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
 			break;
 		}
 	}
@@ -2712,9 +2712,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case RPL_CPU_RTK_PD_DIS:
 		case RPL_CPU_CC_LOGIC_DIS:
 			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
 			break;
 
 		case RPL_CPU_RTK_PD_UMA:
@@ -2726,16 +2726,16 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 			case RPL_H : /* RPL-H45W UMA*/
 			case RPL_P : /* RPL-H428 UMA*/
 				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_DC[u8PL_Step] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_DC[u8PL_Step] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_DC[u8PL_Step] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_DC[u8PState_Currect] << 3);
 				break;
 
 			default:
 				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PL_Step] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PL_Step] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PL_Step] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
 				break;
 			};
 
@@ -2744,23 +2744,23 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case ADLN_CPU_6W_RTK_PD_UMA:
 		case ADLN_CPU_6W_CC_LOGIC_UMA:
 			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_DC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_DC[u8PState_Currect] << 3);
 			break;
 
 		case ADLN_CPU_15W_RTK_PD_UMA:
 		case ADLN_CPU_15W_CC_LOGIC_UMA:
 			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_DC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
 			break;
 
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PL_Step] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PL_Step] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
 			break;
 		}
 	}

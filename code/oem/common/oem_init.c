@@ -434,9 +434,9 @@ void OemFWInitialize(void)
 
 	u16Ship_LED_Behavior = 0x8000;
 #if (HP_BAT_SHIP_MODE_23C1)
-	u8WMI_BSM_Status = 0x00;		/* 00h = Ship mode */
+	u8WMI_Ship_Storage_Status = 0x00;		/* 00h = Ship mode */
 #else
-	u8WMI_BSM_Status = 0x01;		/* 01h = Storage mode */
+	u8WMI_Ship_Storage_Status = 0x01;		/* 01h = Storage mode */
 #endif
 
 	if ((BRAM[57] != 'Q') || (BRAM[58] != 'C') || (BRAM[59] != 'I'))
@@ -519,8 +519,8 @@ void OemFWInitialize(void)
 
 	if ((u8BAT1_RSOC_L>10) && (u8ShutDown_Cause == SC_ECPWRSWTimeOut))
 	{
-		SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
-		SET_MASK(u8Bat1_Ctrl1,pcu_mode_enter);
+		SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+		SET_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
 
 		/* handle battery discharging */
 		ProcessBatDischarging();
@@ -630,8 +630,8 @@ void ClearPCUVariables(BYTE state)
 
 	if (state)
 	{
-		CLEAR_MASK(u8Bat1_Ctrl1,pcu_mode_run);
-		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+		CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_run);
+		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
 	}
 }
 
@@ -674,9 +674,9 @@ void InitOemVariable(void)
 	SetDefaultVariables();
 	LoadECVerToRam();
 	//CPU_Speed_Info = 0x70;
-	u8PL_Max_Step = 0x06;
-	u8PL_Step = 0;
-	u8PL_Min_Step = 0;
+	u8PState_Max = 0x06;
+	u8PState_Currect = 0;
+	u8PState_Min = 0;
 
 #if (EC_USB_CHARGER)
 	SEI_MASK(u8Sys_Model,usb_charge_en);
@@ -713,8 +713,8 @@ void InitOemVariable(void)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
 
-	u8CPU_Fan_Percent = 0xFF;
-	u8GPU_Fan_Percent = 0xFF;
+	u8Set_CPU_Fan_Percent = 0xFF;
+	u8Set_GPU_Fan_Percent = 0xFF;
 
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */
 	u8Fan1_Tbl_Max = 60;

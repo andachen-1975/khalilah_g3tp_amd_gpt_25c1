@@ -328,8 +328,8 @@ void PDFWupdateReset(void)
 
 #if (BAT_CHARGER_SUPPORT)
 			/* let system into learning mode */
-			SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
-			SET_MASK(u8Bat1_Ctrl1,pcu_mode_enter);
+			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			SET_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
 			/* handle battery discharging */
 			ProcessBatDischarging();
 			ReloadLearnSetting();

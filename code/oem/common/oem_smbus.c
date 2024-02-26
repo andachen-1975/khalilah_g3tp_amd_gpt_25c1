@@ -134,12 +134,12 @@ void Hook_Temperature(void)
 
 void Hook_Status(void)
 {
-	u8Bat1_Sta_L = (UINT8)u16BAT1_Status;
-	u8Bat1_Sta_H = (UINT8)(u16BAT1_Status>>8);
+	u8BAT1_Sta_L = (UINT8)u16BAT1_Status;
+	u8BAT1_Sta_H = (UINT8)(u16BAT1_Status>>8);
 
 #if (HP_BAT_CARE_SUPPORT)
 	/* swelling issue */
-	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
+	if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
 	{
 		if (u8RSOC_Chg_High_Limit)
 		{
@@ -149,9 +149,9 @@ void Hook_Status(void)
 #endif
 
 #if (HP_BLT_SUPPORT)
-	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
+	if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
 	{
-		if (IS_MASK_SET(u8Bat1_Ctrl3,bat_low_temp))
+		if (IS_MASK_SET(u8BAT1_Ctrl3,bat_low_temp))
 		{
 			/*
 			 * check LTemp status if LTemp flag is be set and battery was fully charge!!
@@ -272,7 +272,7 @@ void Hook_FullCap(void)
 		if (u8BAT1_FCC_Chg_Time > T_BAT_FULL_LIMIT)
 		{
 			/* don't update FCC when RSOC < 20% */
-			if (IS_MASK_CLEAR(u8Bat1_Status,bat_low) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+			if (IS_MASK_CLEAR(u8BAT1_Status,bat_low) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 			{
 				u16BAT1_FCC_Last = u16BAT1_FCC;
 				ECQEvent(Q_UPDATE_FCC, SCIMODE_NORMAL);
@@ -296,7 +296,7 @@ void Hook_RMCap(void)
 	UINT16 wBAT_RMC_temp;
 	UINT16 wBAT_FullCap_temp;
 
-	if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge))
+	if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
 	{
 		u8BAT1_RmCap_L = (UINT8)u16BAT1_FCC;
 		u8BAT1_RmCap_H = (UINT8)(u16BAT1_FCC >> 8);
@@ -336,8 +336,8 @@ void Hook_Null(void)
 
 void Hook_CycleCount(void)
 {
-	Bat1_Cycle_Count[0]=(UINT8)u16BAT1_Cycle_Count;
-	Bat1_Cycle_Count[1]=(UINT8)(u16BAT1_Cycle_Count>>8);
+	BAT1_Cycle_Count[0]=(UINT8)u16BAT1_Cycle_Count;
+	BAT1_Cycle_Count[1]=(UINT8)(u16BAT1_Cycle_Count>>8);
 }
 
 void Hook_ManuName(void)
@@ -346,7 +346,7 @@ void Hook_ManuName(void)
 
 	for(index=0;index<11;index++)
 	{
-		BAT1_Type_Buf[index]=Bat1_MName[index];
+		BAT1_Type_Buf[index]=BAT1_MName[index];
 	}
 }
 
@@ -434,7 +434,7 @@ void Hook_GSZ(void)
 void Error_GS(void)
 {
 	//SMBUS_RamDebug(0xE2);
-	CLEAR_MASK(GS_Status, GS_Support);          //[GS] Non-support GS thermal control
+	CLEAR_MASK(GS_Status, gs_support);          //[GS] Non-support GS thermal control
 }
 
 void Hook_GSINT(void)
@@ -442,9 +442,9 @@ void Hook_GSINT(void)
 	/*
 	if((GS_UI_Info&0x01) == 0x01)
 	    DetectMobileMode();
-	else if(IS_MASK_SET(GS_Status, GS_MotionState))
+	else if(IS_MASK_SET(GS_Status, gs_motion_state))
 	{
-	    CLEAR_MASK(GS_Status, GS_MotionState);
+	    CLEAR_MASK(GS_Status, gs_motion_state);
 	    ECQEvent(Q_HD_SPIN_DN, SCIMODE_NORMAL);
 	    SMBUS_RamDebug(0x96);
 	}
@@ -609,13 +609,13 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 	{ Cmd_ReadByte,     SmBat_Addr,     C_RSOC,     &u8BAT1_RSOC_L,      		F_Bat_RSOC,      &u8SMBus1_Flag4,   Hook_RSOC,          Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_RMCAP,    (UINT8 *)&u16BAT1_RmCap,   	F_Bat_Rem_Cap,       &u8SMBus1_Flag4,   Hook_RMCap,         Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CYCLE,    (UINT8 *)&u16BAT1_Cycle_Count, F_Bat_Cycle_Count,&u8SMBus1_Flag4,   Hook_CycleCount,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_MAX_ERR,  (UINT8 *)&Bat1_MaxErr,  	F_Bat_Max_Error,  &u8SMBus1_Flag2,   Hook_Null,      	 Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE,  	(UINT8 *)&Bat1_Date,  		F_Bat_Date,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,  	(UINT8 *)&Bat1_Spec,  		F_Bat_Spec,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,  	(UINT8 *)&Bat1_Chem,  		F_Bat_Chem,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,  	(UINT8 *)&Bat1_DName,  		F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,  	(UINT8 *)&Bat1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,  	(UINT8 *)&Bat1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_MAX_ERR,  (UINT8 *)&BAT1_MaxErr,  	F_Bat_Max_Error,  &u8SMBus1_Flag2,   Hook_Null,      	 Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE,  	(UINT8 *)&BAT1_Date,  		F_Bat_Date,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,  	(UINT8 *)&BAT1_Spec,  		F_Bat_Spec,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,  	(UINT8 *)&BAT1_Chem,  		F_Bat_Chem,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,  	(UINT8 *)&BAT1_DName,  		F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,  	(UINT8 *)&BAT1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,  	(UINT8 *)&BAT1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
 	{ Cmd_WriteWord,    Charger_Addr,   C_INPUT_C,  (UINT8 *)&u16SBC_Input_Current,  	F_SBC_IC_Watt,  &u8SMBus1_Flag6,   HookWriteChgIC,     HookChgFail, 0x00    },
 	{ Cmd_WriteWord,    Charger_Addr,   C_SYS_VOLT, (UINT8 *)&u16SBC_SYS_Voltage,  F_SBC_Sys_Volt,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
 	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_VOLT, (UINT8 *)&u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,    &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
@@ -671,9 +671,9 @@ const SMBUS_COMMAND_SET SMBUS_CH2_TBL[] =
 #endif
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
-	{ Cmd_ReadByte, VGASensorAddr,  VGASensorCmd,   &u8GPU_Rtl_Temp, F_Poll_GPU,  &u8SMBus2_Flag1,   Hook_PollVGA,   Error_PollVGA,  0x00    },
+	{ Cmd_ReadByte, VGASensorAddr,  VGASensorCmd,   &u8Temp_GPU_Temp, F_Poll_GPU,  &u8SMBus2_Flag1,   Hook_PollVGA,   Error_PollVGA,  0x00    },
 #endif
-	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8CPU_RTL_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollThermalCPU,	0x00	},
+	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8Temp_CPU_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollThermalCPU,	0x00	},
 	//For I2C used
 
 #if (TEMP_SENSOR_SUPPORT)

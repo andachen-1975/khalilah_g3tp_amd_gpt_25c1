@@ -278,8 +278,8 @@ void CheckWakeFromBatStorageMode(void)
 				|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter))
 			{
 				/* Block battery charger and wait enter Ship Mode!! */
-				SET_MASK(u8Bat1_Chg_Status,bat_block_charge);		/* for ship mode disable charger */
-				SET_MASK(u8Bat1_Chg_Status,bat_wake_shipmode);
+				SET_MASK(u8BAT1_Chg_Status,bat_block_charge);		/* for ship mode disable charger */
+				SET_MASK(u8BAT1_Chg_Status,bat_wake_shipmode);
 				/*
 				 * delay 3s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -299,7 +299,7 @@ void CheckWakeFromBatStorageMode(void)
 				 * Clear signature!!
 				 */
 				SPIBuffer[ECLOG_STORGEMODE_FLG] = 0x00;
-				SET_MASK(u8Bat1_Chg_Status,bat_wake_shipmode);
+				SET_MASK(u8BAT1_Chg_Status,bat_wake_shipmode);
 				/*
 				 * delay 1s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -561,12 +561,12 @@ void CheckSystemResumeSource(void)
 		 */
 		u8Check_Resume_Ren3--;
 
-		if (IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_wake_shipmode))
+		if (IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_wake_shipmode))
 		{
 #ifdef HP_BAT_STORAGE_MODE
 			if (u8Check_Resume_Ren3 == 0)
 			{
-				u8BSTG_Step = Bat_Storage_mode_Start;
+				u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
 				u8BSTG_ReEnter = TRUE;
 			}
 
@@ -579,7 +579,7 @@ void CheckSystemResumeSource(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8Bat1_Chg_Status,bat_block_charge))
+			if (IS_MASK_SET(u8BAT1_Chg_Status,bat_block_charge))
 			{
 #ifdef HP_BAT_SHIP_MODE
 				if (u8Check_Resume_Ren3 == 0)
@@ -590,7 +590,7 @@ void CheckSystemResumeSource(void)
 					}
 					else
 					{
-						u8BSHP_Step = Bat_Ship_mode_Start;
+						u8Bat_Ship_Step = Bat_Ship_mode_Start;
 						u8BSTG_ReEnter = TRUE;
 						ReadBatteryInformation();
 					}

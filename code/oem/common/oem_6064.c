@@ -303,7 +303,7 @@ void ResetKBCModule(void)
  */
 void MonitorHostOBF(void)
 {
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		/* system in S0 and ACPI mode */
 		if (IS_MASK_SET(KBHISR,OBF) && IS_MASK_CLEAR(KBHISR,P_IBF))

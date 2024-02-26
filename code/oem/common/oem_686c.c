@@ -38,9 +38,9 @@ const sECRamSS asPm2ECRamSS[] =
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
 	{&u8BAT1_Info_Cmd,         Bat1Information                    },
 #endif
-	{&u8Sys_Ctrl4,          	Hook_Setup_A1_reg                   },
+	{&u8Sys_Ctrl5,          	Hook_Setup_A1_reg                   },
 	{&u8Thermal_Mode,       	Hook_Setup_95_reg                   },
-	{&u8Sys_Flag2,         	Hook_Setup_68_reg                   },
+	{&u8Sys_Ctrl1,         	Hook_Setup_68_reg                   },
 };
 
 /*
@@ -200,12 +200,12 @@ void Hook_686C_Cmd_32(void)
 {
 	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
-		if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 		{
-			CLEAR_MASK(u8Bat1_Chg_Status,bat_incharge);
-			CLEAR_MASK(u8Bat1_State,bat_charging);
-			SET_MASK(u8Bat1_State,bat_discharging);
-			SET_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_Chg_Status,bat_incharge);
+			CLEAR_MASK(u8BAT1_State,bat_charging);
+			SET_MASK(u8BAT1_State,bat_discharging);
+			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
 			Adp150_OUT();
 			PM2DO = 0xCD;		/* switch to DC mode */
 		}
@@ -219,8 +219,8 @@ void Hook_686C_Cmd_32(void)
 		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
 			SET_MASK(u8Power_Flag1,adapter_in);
-			CLEAR_MASK(u8Bat1_State,bat_discharging);
-			CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_State,bat_discharging);
+			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
 			Adp150_IN();
 			PM2DO = 0xCA;       /* switch to AC mode */
 #ifdef HP_Maruko
@@ -301,7 +301,7 @@ void Hook_686C_Cmd_70(void)
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_ON_ON();
-		SET_MASK(u8Platform_Flag,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* Enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
@@ -323,7 +323,7 @@ void Hook_686C_Cmd_71(void)
 		/*Set the LID status is close. */
 		SET_MASK(u8Event_Status,evt_lid);
 		TS_ON_OFF();
-		CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* disable TP */
 		TP_EN_OFF_Low();
 		/* 1: already send disable scan code. */
@@ -337,7 +337,7 @@ void Hook_686C_Cmd_71(void)
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		TS_ON_ON();
-		SET_MASK(u8Platform_Flag,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
 		TP_EN_OFF_High();
 		/* 0: already send */
@@ -370,7 +370,7 @@ void Hook_686C_Cmd_74(void)
 #if (BAT_CHARGER_SUPPORT)
 	u8Mfg_RSOC = 60;
 	u8Mfg_Charge_Flow = 0;
-	CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg);
+	CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
 	SetChargerFlowState(PrepareCharge);
 #endif
 }
@@ -500,7 +500,7 @@ void Hook_686C_Cmd_81(void)
 void Hook_686C_Cmd_86(void)
 {
 	ResetSCIEvent();
-	SET_MASK(u8Sys_Flag2,acpi_os);
+	SET_MASK(u8Sys_Ctrl1,acpi_os);
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();
@@ -514,7 +514,7 @@ void Hook_686C_Cmd_87(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x87);
-	CLEAR_MASK(u8Sys_Flag2,acpi_os);
+	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_OFF();
@@ -693,7 +693,7 @@ void Hook_686C_Cmd_99(void)
 #endif
 	{
 		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
-		SET_MASK(u8Bat1_Status,bat_hotkey_shipmode);
+		SET_MASK(u8BAT1_Status,bat_hotkey_shipmode);
 		u8BSHP_Control_Hotkey = Bat_Ship_mode_Start;
 	}
 }
@@ -708,7 +708,7 @@ void Hook_686C_Cmd_9A(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_On();
 	/* SMBus error after exit ship mode */
-	SET_MASK(u8Bat1_Status,bat_shipmode_error);
+	SET_MASK(u8BAT1_Status,bat_shipmode_error);
 #endif
 }
 
@@ -732,7 +732,7 @@ void Hook_686C_Cmd_9C(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9C);
 #ifdef HP_BAT_SHIP_MODE
-	u8BSHP_Step = Bat_Ship_mode_Start;
+	u8Bat_Ship_Step = Bat_Ship_mode_Start;
 #endif
 }
 
@@ -748,7 +748,7 @@ void Hook_686C_Cmd_9D(void)
 	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
 #endif
 #ifdef HP_BAT_STORAGE_MODE
-	u8BSTG_Step = Bat_Storage_mode_Start;
+	u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
 #endif  /* HP_BAT_STORAGE_MODE */
 }
 
@@ -760,7 +760,7 @@ void Hook_686C_Cmd_9E(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9E);
 #ifdef HP_BAT_STORAGE_MODE
-	u8BSTG_Step = Bat_Storage_mode_Stop;
+	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
 	SET_MASK(u8BSTG_Misc,Po68Cmd9E);
 #endif  /* HP_BAT_STORAGE_MODE */
 }
@@ -1046,7 +1046,7 @@ void Hook_686C_Cmd_DE(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
 	TS_ON_OFF();
-	CLEAR_MASK(u8Platform_Flag,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
 /*
@@ -1057,7 +1057,7 @@ void Hook_686C_Cmd_DF(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
 	TS_ON_ON();
-	SET_MASK(u8Platform_Flag,touch_screem_en);
+	SET_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
 /*
@@ -1187,7 +1187,7 @@ void Hook_686C_Cmd_31Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		u8Reboot_Time = PM2Data[0];
+		u8Auto_Mation_Resume = PM2Data[0];
 		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
 	}
 }
@@ -1259,11 +1259,11 @@ void Hook_686C_Cmd_61Data(void)
 		switch (PM2Data[0])
 		{
 		case 0x02:	/* Enable CSP by F10 SCU */
-			SET_MASK(u8Bat1_Ctrl3,bat_csp_en);
+			SET_MASK(u8BAT1_Ctrl3,bat_csp_en);
 			break;
 
 		case 0x03:	/* Disable CSP by F10 SCU */
-			CLEAR_MASK(u8Bat1_Ctrl3,bat_csp_en);
+			CLEAR_MASK(u8BAT1_Ctrl3,bat_csp_en);
 			break;
 
 		case 0x04:
@@ -1626,13 +1626,13 @@ void Hook_686C_Cmd_3FData(void)
 		{
 		case 1:	/* Enable Fn scan code */
 			SET_MASK(u8MPM_Mode,FnKeyScanCode);
-			CLEAR_MASK(u8Sys_Flag2,action_key_en);
+			CLEAR_MASK(u8Sys_Ctrl1,action_key_en);
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
 			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
-			SET_MASK(u8Sys_Flag2,action_key_en);
+			SET_MASK(u8Sys_Ctrl1,action_key_en);
 			PM2DO = 0xFA;
 			break;
 
@@ -1648,7 +1648,7 @@ void Hook_686C_Cmd_3FData(void)
 				u8_MFG_status_temp &= ~(BIT0);
 			}
 
-			if (IS_MASK_SET(u8Sys_Flag2,action_key_en))
+			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
 			{
 				u8_MFG_status_temp |= BIT1;
 			}

@@ -164,7 +164,7 @@ void Hook_Timer5msEvent(void)
 	}
 #endif
 
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,dgpu_en))
+	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
 	{
 		/* VGA GC6 control */
 		Check_GC6_Status();
@@ -391,7 +391,7 @@ void DelayTask100ms(void)
 		SystemPowerInACPlugOut();
 	}
 #if (EC_ACPI_ERR12_RETRY)
-	if(IS_MASK_SET(u8Sys_Flag2,acpi_os) && SystemIsS0)
+	if(IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
 	{
 		if (u8ACPI_DebugTime_Start)
 		{
@@ -625,7 +625,7 @@ void Hook_Timer500msEventB(void)
 	{
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
-		if (IS_MASK_SET(u8Sys_Flag2,dgpu_en) &&
+		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en) &&
 			((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS)))
 		{	/* read vga temp */
 			ReadGPUThermalSensor();
@@ -711,7 +711,7 @@ void Hook_Timer1SecEventA(void)
 		}
 #endif
 		if (IS_BIT_CLEAR(u8Rtm_Event,cpu_hot_to_s4) && IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
-			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Flag2,local_hot_to_s4))
+			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
 		{
 
 #if (PECI_RD_CPU_TEMP)
@@ -742,7 +742,7 @@ void Hook_Timer1SecEventA(void)
 	}
 
 #if PECI_PKG_POWER_SUPPORT
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os) && !u8Host_CS_Flag)
+	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && !u8Host_CS_Flag)
 	{
 		/* calculate CPU watt for use */
 		PECI_ReadAccumulatedEnergyStatus();
@@ -781,7 +781,7 @@ void Hook_Timer1SecEventB(void)
 	/* Monitor local temperature of thermal sensor */
 	MonitorLocalTemprature();
 
-	/* Monitor u8CPU_AVG_Temp(PECI) */
+	/* Monitor u8CPU_temp(PECI) */
 	MonitorCPUTemprature();
 
 #if (THERMISTER_S4_SUPPORT)
@@ -794,7 +794,7 @@ void Hook_Timer1SecEventB(void)
 	Thermistor62368Protection();
 #endif
 
-	/* Monitor u8CPU_AVG_Temp or u8CPU2_RTL_Temp, if temp 75C, 85C, then issue SCI. */
+	/* Monitor u8CPU_temp or u8CPU2_temp, if temp 75C, 85C, then issue SCI. */
 	TemperaturChangeQevent();
 
 #if (CHARGER_NVDC_SUPPORT)
@@ -855,7 +855,7 @@ void DelayTask1Sec(void)
 	/* WA for issue #1034008 -[MAS][INT]Keyboard(except:F2/F3/F12 keys) and touchpad lost function after opened lid with setting */
 	if ((u8S3_Resume_WA1!=0) || (u8S3_Resume_WA2!=0))
 	{
-		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{
 			if (u8S3_Resume_WA1 != 0)
 			{
@@ -894,11 +894,11 @@ void DelayTask1Sec(void)
 void Hook_Timer1SecEventC(void)
 {
 #if (BAT_CHARGER_SUPPORT)
-	if ((u8BSHP_Step == Bat_Ship_mode_Stop)||(u8BSHP_Step == Bat_Ship_mode_Fail))
+	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop)||(u8Bat_Ship_Step == Bat_Ship_mode_Fail))
 	{
 
 #ifdef HP_BAT_STORAGE_MODE
-		if ((u8BSTG_Step != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
+		if ((u8Bat_Storage_Ctrl != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
 		{
 			;
 		}
@@ -1296,7 +1296,7 @@ void ECAutoMation(void)
 	{
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_auto_mation))
 		{
-			if ((--u8Reboot_Time)==0)
+			if ((--u8Auto_Mation_Resume)==0)
 			{
 				CLEAR_MASK(u8EC_PState_Wake,ec_auto_mation);
 				/* Lid close */
@@ -1331,7 +1331,7 @@ void ECAutoMation(void)
 						|| (wBatTemp >T_SMB_58))))
 #else
 				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
-					&& (IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid)
+					&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
 					|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
 					|| (u16BAT1_Temp > T_SMB_58)))
 #endif
@@ -1353,7 +1353,7 @@ void ECAutoMation(void)
 							&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 							&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 						{
-							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 							{
 								Oem_TriggerS5S0();
 							}

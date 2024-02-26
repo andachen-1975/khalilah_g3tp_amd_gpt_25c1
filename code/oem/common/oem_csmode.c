@@ -99,8 +99,8 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 		/*
 		 * modified for may enter Doze when EC WRST
 		 */
-		&& IS_MASK_CLEAR(u8Bat1_Chg_Status,bat_incharge)
-		&& IS_MASK_CLEAR(u8Bat1_Status,bat_low))
+		&& IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_incharge)
+		&& IS_MASK_CLEAR(u8BAT1_Status,bat_low))
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
 	}
@@ -645,7 +645,7 @@ void CS_User_Absent(void)
 			/*
 			 * EC Standard operation
 			 */
-			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 			{
 				if (u16PanelOff_LEDOff_Time!=0)
 				{
@@ -666,7 +666,7 @@ void CS_User_Absent(void)
 
 			if (u8Host_CS_Flag)
 			{
-				if ((u8CPU_RTL_Temp > EC_CSTEMP_CRITICAL_1))
+				if ((u8Temp_CPU_Temp > EC_CSTEMP_CRITICAL_1))
 				{
 					return;
 				}
@@ -724,7 +724,7 @@ void CS_User_Absent(void)
 			 */
 			if (u8Host_CS_Flag)
 			{
-				if (u8CPU_RTL_Temp < EC_CSTEMP_CRITICAL_1)
+				if (u8Temp_CPU_Temp < EC_CSTEMP_CRITICAL_1)
 				{
 					u8Internal_CS_Flag = TRUE;
 					u8CS_Absent_Status = 0x02;
@@ -748,7 +748,7 @@ void CS_User_Absent(void)
 			{
 				if (u8Internal_CS_Flag)
 				{
-					if (u8CPU_RTL_Temp > EC_CSTEMP_CRITICAL)
+					if (u8Temp_CPU_Temp > EC_CSTEMP_CRITICAL)
 					{
 						u8Internal_CS_Flag = FALSE;
 						u8CS_Absent_Status = 0x01;
@@ -790,7 +790,7 @@ void ChkCsExitVar(void)
 	UINT8 u8_pd_port;
 #endif
 
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 	{
 		/* For factory LED test */
 		return;

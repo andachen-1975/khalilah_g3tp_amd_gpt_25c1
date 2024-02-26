@@ -156,7 +156,7 @@ void FanNoiseSignal_Handler(void)
 {
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
 		&& SystemIsS0
-		&& IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		if (u16Target_RPM1 == 0)
 		{
@@ -197,14 +197,14 @@ void Fan1ThermalManager(void)
 	/*
 	 * Get temperature of CPU !!
 	 */
-	u8CPU_Fan_Temp = u8CPU_AVG_Temp;
+	u8CPU_Fan_Temp = u8CPU_temp;
 	if (u8CPU_Dbg_Temp != 0)  	/* 0x53A */
 	{
 		u8CPU_Fan_Temp = u8CPU_Dbg_Temp;
 	}
-	else if (u8Fan1_Pwm_Diag != 0) 		/* 0x3F4 */
+	else if (u8CPUFan_PWM_Diag != 0) 		/* 0x3F4 */
 	{
-		u8CPU_Fan_Temp = u8Fan1_Pwm_Diag;
+		u8CPU_Fan_Temp = u8CPUFan_PWM_Diag;
 	}
 
 	/*
@@ -300,9 +300,9 @@ void Fan2ThermalManager(void)
 	{
 		u8GPU_Fan_Temp = u8GPU_Dbg_Temp;
 	}
-	else if (u8Fan1_Pwm_Diag != 0) 		/*0x3F4*/
+	else if (u8CPUFan_PWM_Diag != 0) 		/*0x3F4*/
 	{
-		u8GPU_Fan_Temp = u8Fan1_Pwm_Diag;
+		u8GPU_Fan_Temp = u8CPUFan_PWM_Diag;
 	}
 
 
@@ -537,7 +537,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		SET_MASK(u8Platform_Flag,dual_fan_active);
+		SET_MASK(u8Platform_Ctrl,dual_fan_active);
 		break;
 
 	case RPL_CPU_RTK_PD_UMA:
@@ -603,7 +603,7 @@ void InitThermalTable1(void)
 			}
 		}
 
-		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
+		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
 		break;
 
 	case ADLN_CPU_6W_RTK_PD_UMA:
@@ -635,7 +635,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
+		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
 		break;
 
 	case ADLN_CPU_15W_RTK_PD_UMA:
@@ -667,7 +667,7 @@ void InitThermalTable1(void)
 			index++;
 		}
 
-		CLEAR_MASK(u8Platform_Flag,dual_fan_active);
+		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
 		break;
 	}
 }
@@ -816,7 +816,7 @@ void FanInitOn(void)
 	u8Fan_Init_Value = PWM_FanInitValue;
 	u8Fan_Max_Value = PWM_MaxOutValue;
 	u8thm_Skip_Time = SkipCPUTempCnt;
-	u8CPU_AVG_Temp = INIT_CPU_TEMP;
+	u8CPU_temp = INIT_CPU_TEMP;
 	u8CPU_8S_Temp = INIT_CPU_TEMP;
 	u8CPU_8S_Temp_Index = 0x00;
 #if (VGA_TEMP_SENSOR_SUPPORT)
@@ -830,7 +830,7 @@ void FanInitOn(void)
 		/*
 		 * The ram for CPU core #2 Temperature
 		 */
-		u8CPU2_RTL_Temp = INIT_CPU_TEMP;
+		u8CPU2_temp = INIT_CPU_TEMP;
 		u8Core2_AVG_Temp = INIT_CPU_TEMP;
 		u8Core2_Temp_Index = 0x00;
 	}
@@ -868,8 +868,8 @@ void FanInitOff(void)
 	u8Fan1_VGATbl_RPM=0x00;
 	u8Fan2_CPUTbl_RPM=0x00;
 	u8Fan2_VGATbl_RPM=0x00;
-	u8CPU_AVG_Temp=0x00;
-	u8CPU2_RTL_Temp=0x00;
+	u8CPU_temp=0x00;
+	u8CPU2_temp=0x00;
 	u8CPU_8S_Temp = 0x00;
 	u8Core2_AVG_Temp = 0x00;
 #if (VGA_TEMP_SENSOR_SUPPORT)
@@ -995,33 +995,33 @@ void FanManager(void)
 	}
 
 	/* for fan1 control method! */
-	if (u8CPU_Fan_Percent != 0xFF)
+	if (u8Set_CPU_Fan_Percent != 0xFF)
 	{
 		GetFan1Speed();
 
-		if (u16Fan1_Speed==0x0000 && u8CPU_Fan_Percent)
+		if (u16Fan1_Speed==0x0000 && u8Set_CPU_Fan_Percent)
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8CPU_Fan_Percent>100)
+			if (u8Set_CPU_Fan_Percent>100)
 			{
 				/* great then 100% */
-				u8CPU_Fan_Percent = 100;
+				u8Set_CPU_Fan_Percent = 100;
 			}
-			else if (u8CPU_Fan_Percent == 0)
+			else if (u8Set_CPU_Fan_Percent == 0)
 			{
 				SetFan1Value(0);
 			}
-			else if ((u8CPU_Fan_Percent*u8Fan1_Tbl_Max)>u16Fan1_Speed)
+			else if ((u8Set_CPU_Fan_Percent*u8Fan1_Tbl_Max)>u16Fan1_Speed)
 			{
 				if (u8CPU_Fan_Value<u8Fan_Max_Value)
 				{
 					SetFan1Value(++u8CPU_Fan_Value);
 				}
 			}
-			else if ((u8CPU_Fan_Percent*u8Fan1_Tbl_Max)<u16Fan1_Speed)
+			else if ((u8Set_CPU_Fan_Percent*u8Fan1_Tbl_Max)<u16Fan1_Speed)
 			{
 				if (u8CPU_Fan_Value>u8Fan_Min_Value)
 				{
@@ -1030,7 +1030,7 @@ void FanManager(void)
 			}
 		}
 
-		u16Target_RPM1 = u8CPU_Fan_Percent * u8Fan1_Tbl_Max;
+		u16Target_RPM1 = u8Set_CPU_Fan_Percent * u8Fan1_Tbl_Max;
 	}
 	else if (u8Fan1_Dbg_RPM==0x00)
 	{
@@ -1043,7 +1043,7 @@ void FanManager(void)
 				Fan1FullOff();
 			}
 		}
-		else if (u8Fan1_Pwm_Diag>0x00 && u8Fan1_Pwm_Diag<10)
+		else if (u8CPUFan_PWM_Diag>0x00 && u8CPUFan_PWM_Diag<10)
 		{
 			if (u8CPU_Fan_Value != 0x00)
 			{
@@ -1132,34 +1132,34 @@ void FanManager(void)
 	}
 
 	/* for fan2 control method! */
-	if (u8GPU_Fan_Percent != 0xFF)
+	if (u8Set_GPU_Fan_Percent != 0xFF)
 	{
 		GetFan2Speed();
 
-		if (u16Fan2_Speed==0x0000 && u8GPU_Fan_Percent)
+		if (u16Fan2_Speed==0x0000 && u8Set_GPU_Fan_Percent)
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8GPU_Fan_Percent>100)
+			if (u8Set_GPU_Fan_Percent>100)
 			{
 				/* great then 100% */
-				u8GPU_Fan_Percent = 100;
+				u8Set_GPU_Fan_Percent = 100;
 			}
 
-			if (u8GPU_Fan_Percent == 0)
+			if (u8Set_GPU_Fan_Percent == 0)
 			{
 				SetFan2Value(0);
 			}
-			else if ((u8GPU_Fan_Percent*u8Fan2_Tbl_Max)>u16Fan2_Speed)
+			else if ((u8Set_GPU_Fan_Percent*u8Fan2_Tbl_Max)>u16Fan2_Speed)
 			{
 				if (u8GPU_Fan_Value<u8Fan_Max_Value)
 				{
 					SetFan2Value(++u8GPU_Fan_Value);
 				}
 			}
-			else if ((u8GPU_Fan_Percent*u8Fan2_Tbl_Max)<u16Fan2_Speed)
+			else if ((u8Set_GPU_Fan_Percent*u8Fan2_Tbl_Max)<u16Fan2_Speed)
 			{
 				if (u8GPU_Fan_Value>u8Fan_Min_Value)
 				{
@@ -1168,7 +1168,7 @@ void FanManager(void)
 			}
 		}
 
-		u16Target_RPM2 = u8GPU_Fan_Percent * u8Fan2_Tbl_Max;
+		u16Target_RPM2 = u8Set_GPU_Fan_Percent * u8Fan2_Tbl_Max;
 	}
 	else if (u8Fan2_Dbg_RPM==0x00)
 	{
@@ -1181,7 +1181,7 @@ void FanManager(void)
 				Fan2FullOff();
 			}
 		}
-		else if (u8Fan1_Pwm_Diag>0x00 && u8Fan1_Pwm_Diag<10)
+		else if (u8CPUFan_PWM_Diag>0x00 && u8CPUFan_PWM_Diag<10)
 		{
 			if (u8GPU_Fan_Value != 0x00)
 			{
@@ -1552,10 +1552,10 @@ void MonitorCPUTemprature(void)
 {
 	UINT8 CPUTemperature;
 
-	CPUTemperature = u8CPU_AVG_Temp;
+	CPUTemperature = u8CPU_temp;
 	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
-		CPUTemperature = (u8CPU_AVG_Temp > u8CPU2_RTL_Temp) ? u8CPU_AVG_Temp : u8CPU2_RTL_Temp++;
+		CPUTemperature = (u8CPU_temp > u8CPU2_temp) ? u8CPU_temp : u8CPU2_temp++;
 	}
 
 	if (u8CPU_Dbg_Temp)								// debug temp
@@ -1582,7 +1582,7 @@ void MonitorCPUTemprature(void)
 		}
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{ /*Set CPU temperature to Tj_max to notify system into S4*/
-			u8CPU_AVG_Temp = u8CPU_TjMax;
+			u8CPU_temp = u8CPU_TjMax;
 			SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
 		}
 	}
@@ -1601,10 +1601,10 @@ void TemperaturChangeQevent(void)
 {
 	UINT8 CPUTemperature;
 
-	CPUTemperature = u8CPU_AVG_Temp;
+	CPUTemperature = u8CPU_temp;
 	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
-		CPUTemperature = u8CPU_AVG_Temp > u8CPU2_RTL_Temp ? u8CPU_AVG_Temp : (u8CPU2_RTL_Temp);
+		CPUTemperature = u8CPU_temp > u8CPU2_temp ? u8CPU_temp : (u8CPU2_temp);
 	}
 
 	if (u8CPU_Temp_Last==0x00)
@@ -1704,7 +1704,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 
 		/* The 8 second CPU average temperature */
 		u8CPU_8S_Temp=(UINT8)((wTemp1 >> 0x03));
-		u8CPU_AVG_Temp=u8CPU_8S_Temp;
+		u8CPU_temp=u8CPU_8S_Temp;
 
 		if((u8CPU_8S_Temp_Index % 8) == 0)
 		{
@@ -1742,7 +1742,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 				}
 
 				/* compare 32s/8s average temperature!! */
-				u8CPU_AVG_Temp = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
+				u8CPU_temp = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
 
 			}
 		}
@@ -1750,7 +1750,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 	else
 	{
 		u8CPU_8S_Temp=u8cpu_temp;
-		u8CPU_AVG_Temp=u8cpu_temp;
+		u8CPU_temp=u8cpu_temp;
 	}
 
 	/* process every 1s!! */
@@ -1768,7 +1768,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 void CheckCPUTjmaxID(void)
 {
 	UINT8 CPUTjmaxID;
-	CPUTjmaxID = u8Sys_Ctrl4>>1;
+	CPUTjmaxID = u8Sys_Ctrl5>>1;
 	CPUTjmaxID &= 0x03;
 
 	switch ((CPUTjmaxID))
@@ -1804,29 +1804,29 @@ void SetDebugModeCPUTemperature(void)
 {
 	if (u8CPU_Dbg_Temp!=0x00)
 	{
-		u8CPU_AVG_Temp = u8CPU_Dbg_Temp;
+		u8CPU_temp = u8CPU_Dbg_Temp;
 
 		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 		{
-			u8CPU2_RTL_Temp = u8CPU_Dbg_Temp;
+			u8CPU2_temp = u8CPU_Dbg_Temp;
 		}
 	}
-	else if (u8Fan1_Pwm_Diag != 0x00)
+	else if (u8CPUFan_PWM_Diag != 0x00)
 	{
-		u8CPU_AVG_Temp = u8Fan1_Pwm_Diag;
+		u8CPU_temp = u8CPUFan_PWM_Diag;
 
 		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 		{
-			u8CPU2_RTL_Temp = u8Fan1_Pwm_Diag;
+			u8CPU2_temp = u8CPUFan_PWM_Diag;
 		}
 	}
 
 #if (EC_CPU_85_SUPPORT)
-	u8CPU_AVG_Temp = FAIL_CPU_TEMP;
+	u8CPU_temp = FAIL_CPU_TEMP;
 
 	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
-		u8CPU2_RTL_Temp = FAIL_CPU_TEMP;
+		u8CPU2_temp = FAIL_CPU_TEMP;
 	}
 #endif
 }
@@ -1841,10 +1841,10 @@ void ResetDebugTemperatureVariable(void)
 	u8GPU_Dbg_Temp = 0x00;
 	u8Fan1_Dbg_RPM = 0x00;
 	u8Fan2_Dbg_RPM = 0x00;
-	u8Fan1_Pwm_Diag = 0x00;
-	u8Fan2_Pwm_Diag = 0x00;
-	u8CPU_Fan_Percent = 0xFF;
-	u8GPU_Fan_Percent = 0xFF;
+	u8CPUFan_PWM_Diag = 0x00;
+	u8GPUFan_PWM_Diag = 0x00;
+	u8Set_CPU_Fan_Percent = 0xFF;
+	u8Set_GPU_Fan_Percent = 0xFF;
 }
 
 /*
@@ -1906,31 +1906,31 @@ void Check_GC6_Status(void)
  */
 void CheckDPTFdriver(void)
 {
-	if (SystemIsS0 && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+	if (SystemIsS0 && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
-		if (IS_MASK_CLEAR(u8Platform_Flag,dptf_ready))
+		if (IS_MASK_CLEAR(u8Platform_Ctrl,dptf_ready))
 		{
 			u16DPT_Off_Time += 1;
 
 			/* We have 5 mins to clean up dptf_off_mode indicate DPTF driver dead */
-			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Flag,dptf_off_mode))
+			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Ctrl,dptf_off_mode))
 			{
 				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL);      /* Q87 */
-				SET_MASK(u8Platform_Flag,dptf_off_mode);
+				SET_MASK(u8Platform_Ctrl,dptf_off_mode);
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8Platform_Flag,dptf_ready);
-			CLEAR_MASK(u8Platform_Flag,dptf_off_mode);
-			SET_MASK(u8Platform_Flag,dptf_driver_en);
+			CLEAR_MASK(u8Platform_Ctrl,dptf_ready);
+			CLEAR_MASK(u8Platform_Ctrl,dptf_off_mode);
+			SET_MASK(u8Platform_Ctrl,dptf_driver_en);
 			u16DPT_Off_Time = 0;
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Platform_Flag,dptf_ready);
-		CLEAR_MASK(u8Platform_Flag,dptf_off_mode);
+		CLEAR_MASK(u8Platform_Ctrl,dptf_ready);
+		CLEAR_MASK(u8Platform_Ctrl,dptf_off_mode);
 		u16DPT_Off_Time = 0;
 	}
 }
@@ -1946,7 +1946,7 @@ void DoDptfIntEvent(void)
 	 *         Send interrupt;
 	 *    }
 	 */
-	if (IS_MASK_SET(u8Platform_Flag,dptf_driver_en) && IS_MASK_SET(u8Sys_Flag2,acpi_os))
+	if (IS_MASK_SET(u8Platform_Ctrl,dptf_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 #if (IR_SENSOR_SUPPORT)
 

@@ -553,7 +553,7 @@ UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		break;
 
 	case rt_ucsi_lpm_read_event_4:
-		if (IS_MASK_SET(u8Sys_Flag2,acpi_os))
+		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{
 			return lpm_readevent_finish;
 		}
@@ -4011,7 +4011,7 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 #if (TYPEC_PD_CHARGER )
 			if (IS_MASK_SET(asPDDataS[portNum].Status1,PdCurPowrRole)) // Only allow device as sink to set port sink role to avoid PD hard reset
 #else
-			if (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_CLEAR(u8Bat1_Status,bat_destroy))
+			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_CLEAR(u8BAT1_Status,bat_destroy))
 #endif
 			{
 				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
@@ -4479,7 +4479,7 @@ static void Oem_Pd_CheckPortPwr(void)
 		u32PDAdp_Curr = PortPowerCurrent;
 		u16PDAdp_SysWatt = (((u32PDAdp_Volt/10) * (u32PDAdp_Curr/10))/10);  /* the unit is 0.5W	; */
 		/* Reset Adapter parms. */
-		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg); 		/* clear force discharge flag */
+		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg); 		/* clear force discharge flag */
 		SET_MASK(u8Power_Flag2,smart_adp_error);
 	}
 
@@ -4603,7 +4603,7 @@ static void Oem_Pd_CheckPortLimit(void)
 #endif
 #if 0		//(IEC62368_SUPPORT)
 
-	if (IS_MASK_SET(u8Sys_Flag2, thm_iec_62368))
+	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
 	{
 		for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{
@@ -4917,7 +4917,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 #if (TYPEC_PD_CHARGER)
 
 	if (Read_BarrelACIN() 			/* (1) Barrel ADP only. 	*/
-		|| (IS_MASK_SET(u8Bat1_Status,bat_in) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid)
+		|| (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
 		&& (u8BAT1_RSOC_L > 3)))		/* (2) with battery > 3%. 	*/
 	{
 		if (IS_MASK_SET(u8Sys_Ctrl2,high_resolution_mode))

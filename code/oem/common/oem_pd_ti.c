@@ -1253,7 +1253,7 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 		if (IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN) && IS_MASK_SET(u8Event_Status,evt_lid))
 		{   /* LID close */
 			SET_MASK(u8EC_PState_Wake,ec_auto_mation);
-			u8Reboot_Time=2;
+			u8Auto_Mation_Resume=2;
 		}
 
 #endif /* EC_ELPM_SUPPORT */
@@ -1974,8 +1974,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 {
 	UINT8 bSuccess = 0;
 
-	if ((IS_MASK_CLEAR(u8Bat1_Status,bat_in) || (IS_MASK_SET(u8Bat1_Status,bat_destroy))
-		|| IS_MASK_CLEAR(u8Bat1_Ctrl3,bat_valid)
+	if ((IS_MASK_CLEAR(u8BAT1_Status,bat_in) || (IS_MASK_SET(u8BAT1_Status,bat_destroy))
+		|| IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
 		|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
 		&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
@@ -2322,7 +2322,7 @@ static void Oem_Pd_CheckPortPwr(void)
 		u32PDAdp_Curr = PortPowerCurrent;
 		u16PDAdp_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
-		CLEAR_MASK(u8Bat1_Ctrl1,bat1_force_dischg); 		//clear force discharge flag
+		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg); 		//clear force discharge flag
 		SET_MASK(u8Power_Flag2,smart_adp_error);
 	}
 

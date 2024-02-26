@@ -47,7 +47,7 @@
  */
 void OEM_Write_Leds(UINT8 data_byte)
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 	{
 		return;
 	}
@@ -63,7 +63,7 @@ void OEM_Write_Leds(UINT8 data_byte)
         Hook_NUMLED_OFF();
     }
 
-    if (u8BSHP_Step == Bat_Ship_mode_Stop){
+    if (u8Bat_Ship_Step == Bat_Ship_mode_Stop){
         if (data_byte & BIT2)
         {
             Hook_CAPLED_ON();
@@ -124,7 +124,7 @@ void ProcessPowerLed(void)
 
 #ifdef HP_CONNECTEDSTANDBY
 	if (SystemIsS0 && IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on)
-		&& IS_MASK_SET(u8Sys_Flag2,acpi_os)
+		&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
 		&& (u16PanelOff_LEDOff_Time == 0)
 		&& u8Host_CS_Flag)
 		/* Add for Connect Standby
@@ -209,16 +209,16 @@ void ProcessBatteryLed(void)
 	{
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
-		if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge || IS_MASK_SET(u8HP_Sys_Flag,HP_FullyCharged))
-			&& IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge || IS_MASK_SET(u8HP_Sys_Flag,HP_FullyCharged))
+			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 #else
-		if (IS_MASK_SET(u8Bat1_Sta_L,sta_fully_charge) && IS_MASK_SET(u8Bat1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 #endif /* (HP_BAT_CARE_SUPPORT) */
 
 		{
 			u8Bat_Led_Index = 0x03;       			/* Battery is Fully charge */
 		}
-		else if (IS_MASK_SET(u8Bat1_Chg_Status,bat_incharge))
+		else if (IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))
 		{
 			u8Bat_Led_Index = 0x01;       			/* Battery in charge */
 		}
@@ -236,7 +236,7 @@ void ProcessBatteryLed(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8Bat1_Status,bat_low))
+			if (IS_MASK_SET(u8BAT1_Status,bat_low))
 			{
 				/* Battery capacity low */
 				u8Bat_Led_Index = 0x04;
@@ -251,7 +251,7 @@ void ProcessBatteryLed(void)
 			else
 			{
 #if (HP_BLT_SUPPORT)
-				if (IS_MASK_SET(u8Bat1_AlertMsg,bat_msg_607))
+				if (IS_MASK_SET(u8BAT1_AlertMsg,bat_msg_607))
 				{
 					u8Bat_Led_Index = 0x07;
 
@@ -272,7 +272,7 @@ void ProcessBatteryLed(void)
 		}
 	}
 
-	if (IS_MASK_SET(u8Bat1_Status,bat_destroy))
+	if (IS_MASK_SET(u8BAT1_Status,bat_destroy))
 	{
 		/* Battery in destroy */
 		u8Bat_Led_Index = 0x05;
@@ -347,7 +347,7 @@ void SystemLedManager(void)
 		BatteryLowWakeLed();
 	}
 
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 	{
 		return;
 	}
@@ -375,7 +375,7 @@ void Hook_Factory_LED_control(UINT8 Index)
 {
 	if ((Index==0xC7)||(Index==0xC8))
 	{
-		if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+		if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 		{
 			if (u8Factory_LED_Store==0)
 			{
@@ -434,7 +434,7 @@ void Hook_Restore_LED_status()
 void SetLedOverrideCtrl(void)
 {
 	/* Power LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_pwrled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_pwrled))
 	{
 		PWRLED1_ON();
 	}
@@ -444,28 +444,28 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* AC LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_acled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_acled))
 	{
 		AC_LED_ON();
 		BATLED1_OFF();
 	}
 
 	/* Charger LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_chgled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_chgled))
 	{
 		BATLED1_ON();
 		AC_LED_OFF();
 	}
 
 	/* Charger LED */
-	if ((u8Mpm_LED_flag & 0x06)==0)
+	if ((u8Mpm_LED_flag1 & 0x06)==0)
 	{
 		BATLED1_OFF();
 		AC_LED_OFF();
 	}
 
 	/* CAP LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_capsled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_capsled))
 	{
 		CAPLED_ON();
 	}
@@ -475,7 +475,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* KB LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_kbled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_kbled))
 	{
 		KB_LED_ON();
 	}
@@ -622,7 +622,7 @@ void ProcessSystemErrorLED(void)
 
 	if (SystemIsS0)
 	{
-		if ((u8Sys_Err_Led!=0x00) && (u8BSHP_Step == 0)&&(u8CPU_Present_Count == 0))
+		if ((u8Sys_Err_Led!=0x00) && (u8Bat_Ship_Step == 0)&&(u8CPU_Present_Count == 0))
 		{
 			if (u8SysErr_Led_Time!=0x00)
 			{
@@ -748,7 +748,7 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
 		if (u8Sys_Err_Led==0x00)
 		{
 #ifdef HP_SYSTEM_ERROR_CAPSLK_LED
-			if (u8BSHP_Step == 0)
+			if (u8Bat_Ship_Step == 0)
 			{
 				/* caps lock led from keyboard command */
 				if (Led_Data_CAPS)
@@ -949,7 +949,7 @@ void EnterKBLedFullOnState(void)
 
 void Check_2C18_KBLED_Status(void)
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
 	{
 		/* Check if enter Factory test mode!! */
 		return;

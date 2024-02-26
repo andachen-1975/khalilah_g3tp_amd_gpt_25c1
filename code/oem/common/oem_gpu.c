@@ -62,7 +62,7 @@ void GPUTempManager(void)
 			u8GPU_OTP_S4_Time = 0x00;
 			SET_MASK(u8Rtm_Event,gpu_hot_to_s4);
 			/* Set CPU temperature to Tj_max to notify system into S4 */
-			u8CPU_AVG_Temp = u8CPU_TjMax;
+			u8CPU_temp = u8CPU_TjMax;
 
 		}
 	}
@@ -98,7 +98,7 @@ void IRTempManager(void)
 	/* F9 bit 7 not exe bellow */
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,dgpu_en))
+		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
 		{
 			if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 			{
@@ -238,7 +238,7 @@ void InitAMDGPU(void)
 		{
 			if (u8AMD_Init_Index >= 2)
 			{
-				SET_MASK(u8Sys_Flag2,amd_gpu_ready);
+				SET_MASK(u8Sys_Ctrl1,amd_gpu_ready);
 				u8GPU_PwrDebounce_Trigger = 0;
 				u8GPU_PwrDebounce_Release = 0;
 				u16GPU_Pwr_QEvent_Time = 0;
@@ -256,7 +256,7 @@ void MonitorGPUPG(void)
 {
 	bTemp1=0;
 
-	if (u8Sys_Flag2,amd_gpu_ready)
+	if (u8Sys_Ctrl1,amd_gpu_ready)
 	{
 		bTemp1 |= (BIT3);
 	}
@@ -265,7 +265,7 @@ void MonitorGPUPG(void)
 		bTemp1 &= (~BIT3);
 	}
 
-	if (u8Sys_Flag2,amd_gpu_init)
+	if (u8Sys_Ctrl1,amd_gpu_init)
 	{
 		bTemp1 |= (BIT2);
 	}
@@ -274,7 +274,7 @@ void MonitorGPUPG(void)
 		bTemp1 &= (~BIT2);
 	}
 
-	if (IS_MASK_SET(u8Sys_Flag2,dgpu_en)) //wait BIOS set VGA power
+	if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en)) //wait BIOS set VGA power
 	{
 		bTemp1 |= (BIT1);
 	}
@@ -283,7 +283,7 @@ void MonitorGPUPG(void)
 		bTemp1 &= (~BIT1);      //for Muxless
 	}
 
-	if (IS_MASK_SET(u8Sys_Flag2,dgpu_en))     // //wait BIOS set VGA power
+	if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))     // //wait BIOS set VGA power
 	{
 		bTemp1 |= (BIT0);
 	}
@@ -303,8 +303,8 @@ void MonitorGPUPG(void)
 	case 0x06:
 		u16GPU_Process_Time = 0;
 		u16GPU_HWPG_Fail_Time = 0;
-		CLEAR_MASK(u8Sys_Flag2,amd_gpu_init);
-		CLEAR_MASK(u8Sys_Flag2,amd_gpu_ready);
+		CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_init);
+		CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_ready);
 		u8GPU_Temp = 0;
 		AMD_GPU_Temp_Buf[0] = 0;
 		AMD_GPU_Temp_Buf[1] = 0;
@@ -319,8 +319,8 @@ void MonitorGPUPG(void)
 		if (u16GPU_HWPG_Fail_Time > 2000)         // delay 2.0 sec to wait GPU power good event
 		{
 			u16GPU_HWPG_Fail_Time = 0;
-			CLEAR_MASK(u8Sys_Flag2,amd_gpu_init);
-			CLEAR_MASK(u8Sys_Flag2,amd_gpu_ready);
+			CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_init);
+			CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_ready);
 		}
 
 		break;
@@ -332,7 +332,7 @@ void MonitorGPUPG(void)
 		{
 			u16GPU_Process_Time = 0;
 			u16GPU_HWPG_Fail_Time = 0;
-			SET_MASK(u8Sys_Flag2,amd_gpu_init);
+			SET_MASK(u8Sys_Ctrl1,amd_gpu_init);
 			//                  InitAMDGPU();
 		}
 
@@ -389,7 +389,7 @@ void VGATemperatureAVGStep(void)
 	UINT8 u8_gpu_temp,i;
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
-	u8_gpu_temp = u8GPU_Rtl_Temp;
+	u8_gpu_temp = u8Temp_GPU_Temp;
 #endif /* (VGA_TEMP_SENSOR_SUPPORT) */
 
 #if (AMD_THERMAL_SUPPORT)
@@ -426,13 +426,13 @@ void SetBarrelAdpDxState(void)
 		{
 			if (u8bBAT1_Rsoc <= 15)
 			{
-				SET_MASK(u8Bat1_Ctrl1,bat_dx_notify_change);
+				SET_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
 				gpu_set_dx_buffer();
 			}
-			else if ((u8bBAT1_Rsoc >= 20) || IS_MASK_CLEAR(u8Bat1_Ctrl1,bat_dx_notify_change))
+			else if ((u8bBAT1_Rsoc >= 20) || IS_MASK_CLEAR(u8BAT1_Ctrl1,bat_dx_notify_change))
 			{
-				CLEAR_MASK(u8Bat1_Ctrl1,bat_dx_notify_change);
+				CLEAR_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;
 				gpu_set_dx_buffer();
 			}
@@ -459,7 +459,7 @@ void ClearGPUDxBuffer(void)
  */
 void SetupGPUDxState(void)
 {
-	switch (u8PL_Step)
+	switch (u8PState_Currect)
 	{
 	case 0:
 		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
@@ -548,7 +548,7 @@ void SetupGPUDxState(void)
 
 void Hook_PollVGA(void)
 {
-	if (IS_MASK_CLEAR(u8Sys_Flag2,dgpu_en))
+	if (IS_MASK_CLEAR(u8Sys_Ctrl1,dgpu_en))
 	{
 		/*
 		 * workaround for VGA flag missing
@@ -557,7 +557,7 @@ void Hook_PollVGA(void)
 		u8VGA_WA_Count++;
 		if (u8VGA_WA_Count >= 20)
 		{
-			SET_MASK(u8Sys_Flag2,dgpu_en);
+			SET_MASK(u8Sys_Ctrl1,dgpu_en);
 			u8VGA_WA_Count=0;
 		}
 	}
@@ -601,7 +601,7 @@ void gpu_get_dx_state(void)
 {
 	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
 	{
-		if (IS_MASK_SET(u8Sys_Flag2,dgpu_en) && (u8GPU_ID != UMA))
+		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en) && (u8GPU_ID != UMA))
 		{
 #if (SUPPORT_BARREL_RUNTIME_DxNotify)
 			SetBarrelAdpDxState();
@@ -646,7 +646,7 @@ void GPU_Power_Control()
 		u16GPU_Pwr_QEvent_Time--;
 	}
 
-	if (u8Sys_Flag2,amd_gpu_ready && (u8GPU_BIOS_PwrStep != 0)
+	if (u8Sys_Ctrl1,amd_gpu_ready && (u8GPU_BIOS_PwrStep != 0)
 		&& (u16GPU_Pwr_QEvent_Time == 0))
 	{
 		GPU_Power_Level_Total = (u8GPU_BIOS_PwrStep & 0xF0) >> 4;

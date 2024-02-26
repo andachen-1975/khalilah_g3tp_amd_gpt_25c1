@@ -138,10 +138,10 @@
 /*
  * CPU Tjmax setting
  */
-#define CPU_Tjmax_ID_85W    	0x01    /* u8Sys_Ctrl4 [2:1] */
-#define CPU_Tjmax_ID_90W    	0x03    /* u8Sys_Ctrl4 [2:1] */
-#define CPU_Tjmax_ID_100W   	0x00    /* u8Sys_Ctrl4 [2:1] */
-#define CPU_Tjmax_ID_105W   	0x02    /* u8Sys_Ctrl4 [2:1] */
+#define CPU_Tjmax_ID_85W    	0x01    /* u8Sys_Ctrl5 [2:1] */
+#define CPU_Tjmax_ID_90W    	0x03    /* u8Sys_Ctrl5 [2:1] */
+#define CPU_Tjmax_ID_100W   	0x00    /* u8Sys_Ctrl5 [2:1] */
+#define CPU_Tjmax_ID_105W   	0x02    /* u8Sys_Ctrl5 [2:1] */
 
 #define CPU_Tjmax_85W       	85
 #define CPU_Tjmax_90W       	90
