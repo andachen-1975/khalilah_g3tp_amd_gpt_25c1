@@ -86,7 +86,7 @@ extern void SetBatOcpMode(void);
 extern UINT16 AverageSystemCurrent(UINT8 system_i);
 
 #if (TYPEC_PD_CHARGER)
-extern void SetPDAdpOcpMode(void);
+	extern void SetPDAdpOcpMode(void);
 #endif
 
 extern void SystemPowerManager(void);
@@ -101,7 +101,7 @@ extern void EnableDCAPUProcHot(void);
 extern void DisableDCAPUProcHot(void);
 
 #if (OCP_DPL1_SUPPORT)
-extern void ConfigDCmodeOCPlevel(void);
+	extern void ConfigDCmodeOCPlevel(void);
 #endif
 
 extern void ClearCurrentBuffer(void);

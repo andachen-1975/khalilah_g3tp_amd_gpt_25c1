@@ -23,9 +23,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_TIPDFW)
-#define TIPD_RamDebug(x)        RamDebug(x)
+	#define TIPD_RamDebug(x)        RamDebug(x)
 #else
-#define TIPD_RamDebug(x)        {}
+	#define TIPD_RamDebug(x)        {}
 #endif
 
 #if (TYPEC_PD_SUPPORT)
@@ -123,12 +123,12 @@ void TiPDPowerOnInit(void)
 UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 {
 	if (PortN>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done)
-		||(IS_MASK_CLEAR(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done)))
+			||(IS_MASK_CLEAR(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done)))
 	{
 		return FALSE;
 	}
@@ -144,10 +144,10 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 		if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry))
 		{
 			/*
-             * 0x58 DP SID
+			 * 0x58 DP SID
 			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
 			 */
-            if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
+			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
 			{
 				if (ti_PD_AlterModeEntry(PortN))
 				{
@@ -167,10 +167,10 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 		else
 		{
 			/*
-             * 0x58 DP SID
+			 * 0x58 DP SID
 			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
 			 * Not set, need reset Mux
-             */
+			 */
 			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
 			{
 				MUX_Reset_Deffered_Timer = 3;
@@ -180,7 +180,7 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 			else
 			{
 				/* DP mode, need Exit then Enter */
-                MUX_Reset_Deffered_Timer = 1;
+				MUX_Reset_Deffered_Timer = 1;
 				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_MuxR);
 				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit);
 			}
@@ -195,14 +195,14 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 UINT8 ti_PD_MuxReset(UINT8 PortN)
 {
 	if (PortN>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
 	{
-        return FALSE;
-    }
+		return FALSE;
+	}
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	PD_I2C_Write_Buffer[1] = 2;
@@ -223,20 +223,21 @@ UINT8 ti_PD_MuxReset(UINT8 PortN)
 			return TRUE;
 		}
 	}
+
 	return FALSE;
 }
 
 UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 {
 	if (PortN>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
 	{
-        return FALSE;
-    }
+		return FALSE;
+	}
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	PD_I2C_Write_Buffer[1] = 3;
@@ -261,6 +262,7 @@ UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
 				MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
 			}
+
 			return TRUE;
 		}
 	}
@@ -271,14 +273,14 @@ UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
 {
 	if (PortN>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
 	{
-        return FALSE;
-    }
+		return FALSE;
+	}
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	PD_I2C_Write_Buffer[1] = 3;
@@ -308,156 +310,143 @@ UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
 UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 {
 	if (Port_Num >= PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_INTMASK1;
-
 #if (HP_ALT_MODE_SUPPORT)
 	PD_I2C_Write_Buffer[1] = 8;
 #else
 	PD_I2C_Write_Buffer[1] = 7;
 #endif
-
 #if (AMD_MUX_ERROR_SUPPORT)
 	PD_I2C_Write_Buffer[1] = 10;
 #endif /* AMD_MUX_ERROR_SUPPORT */
-
-    /*
-     * BIT(7) : RdoReceivedFromSink
-     * BIT(6) : Reserved
-     * BIT(5) : DRSwapComplete
-     * BIT(4) : PRSwapComplete
-     * BIT(3) : PlugInsertOrRemoval
-     * BIT(2) : Reserved
-     * BIT(1) : HardReset
-     * BIT(0) : SoftReset
-     */
+	/*
+	 * BIT(7) : RdoReceivedFromSink
+	 * BIT(6) : Reserved
+	 * BIT(5) : DRSwapComplete
+	 * BIT(4) : PRSwapComplete
+	 * BIT(3) : PlugInsertOrRemoval
+	 * BIT(2) : Reserved
+	 * BIT(1) : HardReset
+	 * BIT(0) : SoftReset
+	 */
 	PD_I2C_Write_Buffer[2] = 0x18;
-
-    /*
-     * BIT(7) : SinkCapMsgReady
-     * BIT(6) : SourceCapMsgReady
-     * BIT(5) : NewContractAsProv
-     * BIT(4) : NewContractAsCons
-     * BIT(3) : VDMReceived
-     * BIT(2) : AttentionReceived
-     * BIT(1) : Overcurrent
-     * BIT(0) : BIST
-     */
+	/*
+	 * BIT(7) : SinkCapMsgReady
+	 * BIT(6) : SourceCapMsgReady
+	 * BIT(5) : NewContractAsProv
+	 * BIT(4) : NewContractAsCons
+	 * BIT(3) : VDMReceived
+	 * BIT(2) : AttentionReceived
+	 * BIT(1) : Overcurrent
+	 * BIT(0) : BIST
+	 */
 	PD_I2C_Write_Buffer[3] = 0x78;
-
-    /*
-     * BIT(7) : PPswitchChanged
-     * BIT(6) : HighVoltageWarning
-     * BIT(5) : UsbHostPresentNoLonger
-     * BIT(4) : UsbHostPresent
-     * BIT(3) : GotoMinReceived
-     * BIT(2) : Reserved
-     * BIT(1) : SwapRequested
-     * BIT(0) : Reserved
-     */
+	/*
+	 * BIT(7) : PPswitchChanged
+	 * BIT(6) : HighVoltageWarning
+	 * BIT(5) : UsbHostPresentNoLonger
+	 * BIT(4) : UsbHostPresent
+	 * BIT(3) : GotoMinReceived
+	 * BIT(2) : Reserved
+	 * BIT(1) : SwapRequested
+	 * BIT(0) : Reserved
+	 */
 	PD_I2C_Write_Buffer[4] = 0x00;
-
-    /*
-     * BIT(7) : Cmd2Complete
-     * BIT(6) : Cmd1Complete
-     * BIT(5) : ADCHighThreshold
-     * BIT(4) : ADCLowThreshold
-     * BIT(3) : PDStatusUpdate
-     * BIT(2) : StatusUpdate
-     * BIT(1) : DataStatusUpdate
-     * BIT(0) : PowerStatusUpdate
-     */
+	/*
+	 * BIT(7) : Cmd2Complete
+	 * BIT(6) : Cmd1Complete
+	 * BIT(5) : ADCHighThreshold
+	 * BIT(4) : ADCLowThreshold
+	 * BIT(3) : PDStatusUpdate
+	 * BIT(2) : StatusUpdate
+	 * BIT(1) : DataStatusUpdate
+	 * BIT(0) : PowerStatusUpdate
+	 */
 #if (HP_ALT_MODE_SUPPORT)
 	PD_I2C_Write_Buffer[5] = 0xCF;
 #else
 	PD_I2C_Write_Buffer[5] = 0x4F;
 #endif
-
-    /*
-     * BIT(7) : Error_MessageData
-     * BIT(6) : Error_ProtocolError
-     * BIT(5) : Reserved
-     * BIT(4) : Error MissingGetCapMsg
-     * BIT(3) : Error PowerEventOccurred
-     * BIT(2) : Error ProvideVoltOrCurLater
-     * BIT(1) : Error CannotProvideVoltOrCur
-     * BIT(0) : Error DeviceIncompatible
-     */
+	/*
+	 * BIT(7) : Error_MessageData
+	 * BIT(6) : Error_ProtocolError
+	 * BIT(5) : Reserved
+	 * BIT(4) : Error MissingGetCapMsg
+	 * BIT(3) : Error PowerEventOccurred
+	 * BIT(2) : Error ProvideVoltOrCurLater
+	 * BIT(1) : Error CannotProvideVoltOrCur
+	 * BIT(0) : Error DeviceIncompatible
+	 */
 	PD_I2C_Write_Buffer[6] = 0x00;
-
-    /*
-     * BIT(7) : Reserved
-     * BIT(6) : Error_UnableToSource
-     * BIT(5) : Reserved
-     * BIT(4) : Reserved
-     * BIT(3) : Reserved
-     * BIT(2) : SnkTransition
-     * BIT(1) : Error_DischargeFailed
-     * BIT(0) : Reserved
-     */
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Error_UnableToSource
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : Reserved
+	 * BIT(2) : SnkTransition
+	 * BIT(1) : Error_DischargeFailed
+	 * BIT(0) : Reserved
+	 */
 	PD_I2C_Write_Buffer[7] = 0x00;
-
-    /*
-     * BIT(7) : Reserved
-     * BIT(6) : Reserved
-     * BIT(5) : Reserved
-     * BIT(4) : ExitModeComplete
-     * BIT(3) : DiscoverModesComplete
-     * BIT(2) : Reserved
-     * BIT(1) : VDMEnteredMode
-     * BIT(0) : Reserved
-     */
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Reserved
+	 * BIT(5) : Reserved
+	 * BIT(4) : ExitModeComplete
+	 * BIT(3) : DiscoverModesComplete
+	 * BIT(2) : Reserved
+	 * BIT(1) : VDMEnteredMode
+	 * BIT(0) : Reserved
+	 */
 #if AMD_MUX_ERROR_SUPPORT
 	PD_I2C_Write_Buffer[8] = 0x10;
 #else
 	PD_I2C_Write_Buffer[8] = 0x00;
 #endif /* AMD_MUX_ERROR_SUPPORT */
-
-    /*
-     * BIT(7) : Intel_VID_StatusUpdate
-     * BIT(6) : DP_SID_StatusUpdate
-     * BIT(5) : Reserved
-     * BIT(4) : Reserved
-     * BIT(3) : UserVIDAltModeOtherVDM
-     * BIT(2) : UserVIDAlrModeAttnVDM
-     * BIT(1) : UserVIDAltModeExited
-     * BIT(0) : UserVIDAltModeEntered
-     */
+	/*
+	 * BIT(7) : Intel_VID_StatusUpdate
+	 * BIT(6) : DP_SID_StatusUpdate
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : UserVIDAltModeOtherVDM
+	 * BIT(2) : UserVIDAlrModeAttnVDM
+	 * BIT(1) : UserVIDAltModeExited
+	 * BIT(0) : UserVIDAltModeEntered
+	 */
 #if (HP_ALT_MODE_SUPPORT)
 	PD_I2C_Write_Buffer[9] = 0x0F;
 #else
 	PD_I2C_Write_Buffer[9] = 0x00;
 #endif
-
 #if AMD_MUX_ERROR_SUPPORT
-    /*
-     * BIT(7) : Reserved
-     * BIT(6) : Ack_Timeout
-     * BIT(5) : Reserved
-     * BIT(4) : Reserved
-     * BIT(3) : Reserved
-     * BIT(2) : MBRdBufferReady
-     * BIT(1) : TXMemBufferEmpty
-     * BIT(0) : PD3StatusUpdate
-     */
+	/*
+	 * BIT(7) : Reserved
+	 * BIT(6) : Ack_Timeout
+	 * BIT(5) : Reserved
+	 * BIT(4) : Reserved
+	 * BIT(3) : Reserved
+	 * BIT(2) : MBRdBufferReady
+	 * BIT(1) : TXMemBufferEmpty
+	 * BIT(0) : PD3StatusUpdate
+	 */
 	PD_I2C_Write_Buffer[10] = 0x00;
-
-    /*
-     * BIT(7) : AlertMessageReceived
-     * BIT(6) : ChunkRequestReceived
-     * BIT(5) : ChunkResponseReceived
-     * BIT(4) : FRSsignalReceived
-     * BIT(3) : Reserved
-     * BIT(2) : Reserved
-     * BIT(1) : Reserved
-     * BIT(0) : Reserved
-     */
+	/*
+	 * BIT(7) : AlertMessageReceived
+	 * BIT(6) : ChunkRequestReceived
+	 * BIT(5) : ChunkResponseReceived
+	 * BIT(4) : FRSsignalReceived
+	 * BIT(3) : Reserved
+	 * BIT(2) : Reserved
+	 * BIT(1) : Reserved
+	 * BIT(0) : Reserved
+	 */
 	PD_I2C_Write_Buffer[11] = 0x01; //Set bit 8 of UINT8 9~10
 #endif /* AMD_MUX_ERROR_SUPPORT */
-
 #if AMD_MUX_ERROR_SUPPORT
 	return I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,12, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer); //@LS3_CH048
 #else
@@ -472,9 +461,9 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 UINT8 PD_GetSVID(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_IDENT_SOP, PD_I2C_Read_Buffer,0))
 	{
@@ -490,9 +479,9 @@ UINT8 PD_GetSVID(UINT8 Port_Num)
 UINT8 PD_GetActivePDO(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_ACTIVE_CONTRACT_PDO, PD_I2C_Read_Buffer,0))
 	{
@@ -520,9 +509,9 @@ UINT8 PD_GetActivePDO(UINT8 Port_Num)
 UINT8 PD_GetActiveRDO(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_ACTIVE_CONTRACT_RDO, &asPDDataS[Port_Num].RDO[0],4))
 	{
@@ -545,9 +534,9 @@ UINT8 PD_GetVersion(UINT8 Port_Num)
 	unsigned char k;
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_VERSION, PD_I2C_Read_Buffer,0))
 	{
@@ -574,9 +563,9 @@ UINT8 PD_GetVersion(UINT8 Port_Num)
 UINT8 PD_GetOTPConfig(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_OTP_CONFIG, PD_I2C_Read_Buffer,0))
 	{
@@ -603,12 +592,13 @@ UINT8 PD_GetOTPConfig(UINT8 Port_Num)
 void TiPDSetPortRole(void)
 {
 	UINT8 u8_pd_port;
+
 	if ((System_Pd_type == TI_PD) && (SystemIsDS5 || SystemIsS5)
-		&& IS_MASK_SET(u8Event_Status,evt_lid))
+			&& IS_MASK_SET(u8Event_Status,evt_lid))
 	{
 		if (!Read_HDMI_In())
 		{
-			for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+			for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 			{
 				if (asPDDataS[u8_pd_port].BC12_Status.field.SetPortRole == PD_PORT_SINK)
 				{
@@ -632,9 +622,9 @@ UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)
 	UINT8 i;
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_OTP_CONFIG, PD_I2C_Read_Buffer,0))
 	{
@@ -648,8 +638,10 @@ UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)
 			u8PDMode_status = 0xEE;	    /* without PD flash */
 			CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 		}
+
 		return TRUE;
 	}
+
 	return FALSE;
 }
 #endif
@@ -657,15 +649,15 @@ UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)
 UINT8 PD_ClrDeadBattery(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	Chk_4CC_CMD_Empty(Port_Num,TPS65988_REG_CMD1);
 	/*
-     * if the TPS65982 booted in the Dead Battery condition, clears the dead battery flag, set TPS65982 poewr source to VIN_3V3,
+	 * if the TPS65982 booted in the Dead Battery condition, clears the dead battery flag, set TPS65982 poewr source to VIN_3V3,
 	 * and disable power switch used for system charging.
-     */
+	 */
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 	PD_I2C_Write_Buffer[1] = 4;
 	PD_I2C_Write_Buffer[2] = 0x44; /* D */
@@ -677,6 +669,7 @@ UINT8 PD_ClrDeadBattery(UINT8 Port_Num)
 	{
 		return TRUE;
 	}
+
 	return FALSE;
 }
 
@@ -685,9 +678,9 @@ UINT8 PD_GetCusVerion(UINT8 Port_Num)
 	UINT8 i;
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_CUSTUSE, PD_I2C_Read_Buffer,0))
 	{
@@ -712,9 +705,9 @@ UINT8 PD_GetCusVerion(UINT8 Port_Num)
 UINT8 PD_GetStatus(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_STAUS, PD_I2C_Read_Buffer,0))
 	{
@@ -736,9 +729,9 @@ UINT8 PD_GetStatus(UINT8 Port_Num)
 UINT8 PD_GetPDO(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	std_memset(&UCSI_PDOs_Buffer[0],0x00,32);
 
@@ -765,9 +758,9 @@ UINT8 PD_GetPDO(UINT8 Port_Num)
 UINT8 PD_GetPdStatus(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PD_STATUS, PD_I2C_Read_Buffer,0))
 	{
@@ -789,9 +782,9 @@ UINT8 PD_GetPdStatus(UINT8 Port_Num)
 UINT8 PD_GetDataStatus(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DATA_STATUS, PD_I2C_Read_Buffer,0))
 	{
@@ -816,9 +809,9 @@ UINT8 PD_GetDataStatus(UINT8 Port_Num)
 UINT8 PD_GetPowerStatus(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_POWER_STATUS, PD_I2C_Read_Buffer,0))
 	{
@@ -842,9 +835,9 @@ UINT8 TiPDGetPowerPath(UINT8 Port_Num)
 	UINT8 Temp_Status = 0x00;
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 
@@ -914,9 +907,9 @@ UINT8 TiPDGetPowerPath(UINT8 Port_Num)
 UINT8 TiPDSetPowerDisable(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 	return PD_GpioPowerCtrl(Port_Num,0);
@@ -944,9 +937,9 @@ UINT8 TiPDSetPowerDisable(UINT8 Port_Num)
 UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 	return PD_GpioPowerCtrl(Port_Num,1);
@@ -995,9 +988,9 @@ UINT8 PD_GetBootMode(UINT8 Port_Num)
 #if (TYPEC_PD_ROMLESS)
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_MODE, PD_I2C_Read_Buffer,0))
 	{
@@ -1023,9 +1016,9 @@ UINT8 PD_GetBootMode(UINT8 Port_Num)
 #else
 
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_MODE, PD_I2C_Read_Buffer,0))
 	{
@@ -1055,9 +1048,9 @@ UINT8 PD_GetBootMode(UINT8 Port_Num)
 UINT8 PD_GpioPowerCtrl(UINT8 Port_Num,UINT8 enable)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (Port_Num == PD_Port1)
 	{
@@ -1092,9 +1085,9 @@ UINT8 PD_GpioPowerCtrl(UINT8 Port_Num,UINT8 enable)
 UINT8 PD_GetVID_STATUS(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_USER_VID_STATUS, PD_I2C_Read_Buffer,0))
 	{
@@ -1125,9 +1118,9 @@ UINT8 PD_GetVID_STATUS(UINT8 Port_Num)
 UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_USER_VID_ATT_VDM, PD_I2C_Read_Buffer,0))
 	{
@@ -1149,9 +1142,9 @@ UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num)
 UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num)
 {
 	if (Port_Num>=PD_PortAll)
-    {
-        return FALSE;
-    }
+	{
+		return FALSE;
+	}
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_RX_USER_VID_OTHER_VDM, PD_I2C_Read_Buffer,0))
 	{
@@ -1228,30 +1221,36 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCCPolarity);
 		CLEAR_MASK(asPDDataS[Port_Num].FAStat,CC_POLARITY);     // for factory tool use!!
 	}
+
 	asPDDataS[Port_Num].DataStat = 0;
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT4))
-	{	/* USB2 */
+	{
+		/* USB2 */
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_USB2);
 	}
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0],BIT5))
-	{   /* USB3 */
+	{
+		/* USB3 */
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_USB3);
 	}
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT0))
-	{   /* DP */
+	{
+		/* DP */
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_DP);
 	}
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[1],BIT7))
-	{   /* HPD status */
+	{
+		/* HPD status */
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_HPD);
 #if (EC_ELPM_SUPPORT)
 
 		if (IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN) && IS_MASK_SET(u8Event_Status,evt_lid))
-		{   /* LID close */
+		{
+			/* LID close */
 			SET_MASK(u8EC_PState_Wake,ec_auto_mation);
 			u8Auto_Mation_Resume=2;
 		}
@@ -1265,8 +1264,10 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_TBT);
 	}
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
 		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
 }
 
 
@@ -1311,8 +1312,10 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)
 #endif
 	}
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
 		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
 }
 
 void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)
@@ -1358,14 +1361,15 @@ void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)
 		CLEAR_MASK(asPDDataS[Port_Num].Status1,PdCurContract);
 	}
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	{
 		PD_FAStatus[u8_pd_port]=asPDDataS[u8_pd_port].FAStat;
+	}
 }
 
 
 void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)
 {
-
 }
 
 void PD_Init_Var(UINT8 PortN,UINT8 all)
@@ -1389,7 +1393,6 @@ void PD_Init_Var(UINT8 PortN,UINT8 all)
 	asPDDataS[PortN].BC12Current = 0x00;
 	asPDDataS[PortN].FAStat = 0x00;
 	u8PD_WDT_Timer = 10;
-
 	PD_FAStatus[PortN] = 0;
 }
 
@@ -1653,7 +1656,8 @@ void Oem_Pd_Init(void)
 	if (u8PD_Init_Timer)
 	{
 		u8PD_Init_Timer--;
-		switch(u8PD_Init_Timer)
+
+		switch (u8PD_Init_Timer)
 		{
 		case 8 :
 			PD_RESET_ON();
@@ -1685,6 +1689,7 @@ void Oem_Pd_Init(void)
 			PD_Init_Var(1,1);
 			break;
 		}
+
 		/* delay power on status */
 		return;
 	}
@@ -1718,6 +1723,7 @@ void Oem_Pd_InterruptService(void)
 			if (asPDIntrS[u8_pd_port].IsPDIntTrig())
 			{
 				u8PD_SrvDone_Time = 3;
+
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK,  asTiPDConfigS[u8_pd_port].address, TPS65988_REG_INTEVT1, PD_I2C_Read_Buffer,0))
 				{
 					*asPDIntrS[u8_pd_port].Delay = 0;
@@ -1806,9 +1812,9 @@ void Oem_Pd_WdtMonitor(void)
 	}
 
 	if (busy_nochk)
-    {
-        return;
-    }
+	{
+		return;
+	}
 
 	if (!Read_ACIN())
 	{
@@ -1858,7 +1864,6 @@ void Oem_Pd_WdtMonitor(void)
 void Check_PD_BC12(UINT8 Port)
 {
 	UINT8 ada = 0;
-
 	UINT8 pdredetect = 0;
 
 	// Debounce time for waiting status changed stable.
@@ -1975,9 +1980,9 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 	UINT8 bSuccess = 0;
 
 	if ((IS_MASK_CLEAR(u8BAT1_Status,bat_in) || (IS_MASK_SET(u8BAT1_Status,bat_destroy))
-		|| IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
-		|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
-		&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
+			|| IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
+			|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
+			&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
 		return;
 	}
@@ -2021,7 +2026,7 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 	}
 
 	if ((asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != asPDDataS[Port].BC12_Status.field.SetPortRole)
-		|| wrPdConfig)
+			|| wrPdConfig)
 	{
 		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer,0))
 		{
@@ -2148,6 +2153,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				}
+
 				break;
 
 			case System_135W:
@@ -2175,6 +2181,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
 				}
+
 				break;
 
 			default:
@@ -2446,23 +2453,24 @@ void Oem_Pd_SetPortLimit(UINT8 port)
 	}
 
 #if (TYPEC_PD_POWER_LIMIT)
+
 	if (IS_MASK_CLEAR(asPDDataS[port].Status0,PdRunInNormal))
-    {
-        return;
-    }
+	{
+		return;
+	}
 
 	if (IS_MASK_SET(asPDDataS[port].Status0,PdStopService))
-    {
-        return;
-    }
+	{
+		return;
+	}
 
 	if (asPDIntrS[port].IsPDIntTrig())
-    {
-        return;
-    }
+	{
+		return;
+	}
 
 	if ((IS_MASK_SET(asPDDataS[port].Status3,PdPortPwrLimit)!=IS_MASK_SET(asPDDataS[port].PwrStat,PD_Limit))
-	    || (IS_MASK_CLEAR(asPDDataS[port].Status0,PdUSBInit_OK)&&IS_MASK_SET(asPDDataS[port].PwrStat,PD_Dev)))
+			|| (IS_MASK_CLEAR(asPDDataS[port].Status0,PdUSBInit_OK)&&IS_MASK_SET(asPDDataS[port].PwrStat,PD_Dev)))
 	{
 		//change
 		//Read Back First is Byte Count
@@ -2541,6 +2549,7 @@ void Oem_Pd_SetPortLimit(UINT8 port)
 
 		SET_MASK(asPDDataS[port].Status0,PdUSBInit_OK);
 	}
+
 #endif
 }
 
@@ -2707,7 +2716,6 @@ UINT8 PD_PatchWriteData(void)
 {
 	UINT8 ret = 0;
 	UINT8 i ,j;
-
 	WORD READLEN = (PDROM_SIZE>>8);
 	Mirror_SPILink();
 	DelayXms(200);
@@ -2747,7 +2755,6 @@ void PD_PatchLoadCode(void)
 	UINT8 j = 0;
 	UINT8 ret = 0;
 	UINT8 mode = ti_pd_get_mode_status_unknow;
-
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
@@ -2765,7 +2772,6 @@ void PD_PatchLoadCode(void)
 	PD_PatchIntSetting(PatchModeIntEnCmd);
 	//jump to patch
 	PD_PatchCmdReturn();
-
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_PatchFail);
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_PatchOk);
 
@@ -2775,7 +2781,6 @@ void PD_PatchLoadCode(void)
 		//Disable all interrupt
 		//clear all interrupt
 		//PD_PatchIntSetting(PatchModeIntInit);
-
 		TIPD_RamDebug(0xC8);
 		TIPD_RamDebug(mode);
 

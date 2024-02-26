@@ -243,7 +243,8 @@ extern void WUC_Enable_WUx_Interrupt_IERx_Only(BYTE wuc_input);
  * WUC Control registers struct
  * ****************************************************************************
  */
-typedef struct WUCControlReg {
+typedef struct WUCControlReg
+{
 	CBYTE WUC_Input_Index;
 	CBYTE WUC_Ctrl_BIT;
 	CBYTE INTC_Ctrl_BIT;

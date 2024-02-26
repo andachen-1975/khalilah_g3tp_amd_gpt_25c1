@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_ASM.C - Assembly function code  
+ * TITLE: OEM_ASM.C - Assembly function code
  *
  * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
  *
@@ -16,8 +16,6 @@
 
 void Example_ASM(void)
 {
-    //#pragma asm
-
-
-    //#pragma endasm
+	//#pragma asm
+	//#pragma endasm
 }

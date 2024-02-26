@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_MBX)
-#define ECMBX_RamDebug(x)	RamDebug(x)
+	#define ECMBX_RamDebug(x)	RamDebug(x)
 #else
-#define ECMBX_RamDebug(x)   {}
+	#define ECMBX_RamDebug(x)   {}
 #endif
 
 #if (MAILBOX_RW_ECRAM)
@@ -49,6 +49,7 @@ void Hook_MBoxWriteECRamCmd(UINT8 *xptr)
 			(asMAILBOX_WR_ECRAMFunc[index].hookfunc)();
 			break;
 		}
+
 		index++;
 	}
 }
@@ -74,7 +75,6 @@ void MBox_ReadWriteSMBus(void)
 	UINT8 MBX_SMB_CMD;
 	UINT8 MBX_SMB_BCNT;
 	UINT8 MBX_SMB_DATA[32];
-
 	MBox_SMB_STS = MBox_SMB_STS_Fail;
 	MBX_SMB_Channel = MBox_SMB_Channel;
 	MBX_SMB_ADDR =  MBox_SMB_ADDR;
@@ -103,6 +103,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_SMB_PRTC_ReadByte:
@@ -115,6 +116,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_SMB_PRTC_WriteWord:
@@ -129,6 +131,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_SMB_PRTC_ReadWord:
@@ -142,9 +145,11 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_SMB_PRTC_WriteBlock:
+
 		// for double mapping
 		for (retry_cunt = 0 ; retry_cunt < MBX_SMB_BCNT ; retry_cunt++)
 		{
@@ -159,6 +164,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_SMB_PRTC_ReadBlock:
@@ -176,6 +182,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 		break;
 
 	case MBox_I2C_PRTC_UserDefine:
@@ -192,6 +199,7 @@ void MBox_ReadWriteSMBus(void)
 				break;
 			}
 		}
+
 	default:
 		break;
 	}
@@ -230,7 +238,6 @@ void MBox_ISMBusCmd(void)
 	UINT8 MBX_SMB_CMD;
 	UINT8 MBX_SMB_BCNT;
 	UINT8 MBX_SMB_DATA[32];
-
 	MBX_SMB_Channel = SMB_HomekeyChannel;
 	MBX_SMB_ADDR = ISMB_Address;
 	MBX_SMB_CMD = ISMB_Command;
@@ -363,7 +370,8 @@ void HandleMailBox(void)
 	case MBox_Cmd12_WrBlkData:
 		if ((bMBox_ECRam_HAddr==0x0F)||(bMBox_ECRam_HAddr==0x48))
 		{
-			MBox_SMBus_BCount = (MBox_ECRdWrLen > 32 )? 32 : MBox_ECRdWrLen;
+			MBox_SMBus_BCount = (MBox_ECRdWrLen > 32)? 32 : MBox_ECRdWrLen;
+
 			for (i = 0 ; i < MBox_SMBus_BCount ; i++)
 			{
 				MBox_SMBus_Data[i] = BRAM[MBox_ECRdWr_DATA_Base+i];
@@ -375,7 +383,8 @@ void HandleMailBox(void)
 	case MBox_Cmd11_RdBlkData:
 		if ((bMBox_ECRam_HAddr==0x0F)||(bMBox_ECRam_HAddr==0x48))
 		{
-			MBox_SMBus_BCount = (MBox_ECRdWrLen > 32 )? 32 : MBox_ECRdWrLen;
+			MBox_SMBus_BCount = (MBox_ECRdWrLen > 32)? 32 : MBox_ECRdWrLen;
+
 			for (i = 0 ; i < MBox_SMBus_BCount ; i++)
 			{
 				BRAM[MBox_ECRdWr_DATA_Base+i]=MBox_SMBus_Data[i];
@@ -402,6 +411,7 @@ void HandleMailBox(void)
 			Hook_MBoxWriteECRamCmd(Tmp_XPntr);
 #endif
 		}
+
 #endif
 		break;
 
@@ -424,6 +434,7 @@ void HandleMailBox(void)
 	default:
 		break;
 	}
+
 	MBox_Cmd = 0;
 	MBox_Handshake = 0;
 }

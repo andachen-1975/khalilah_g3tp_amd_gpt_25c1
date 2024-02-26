@@ -22,13 +22,13 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_FLASH)
-#define ECFLASH_RamDebug(x)		RamDebug(x)
+	#define ECFLASH_RamDebug(x)		RamDebug(x)
 #else
-#define ECFLASH_RamDebug(x)   	{}
+	#define ECFLASH_RamDebug(x)   	{}
 #endif
 
 #if (HP_BAT_SAFETY_SUPPORT)
-#define EC_BATLCOK_ADDR         0x474050
+	#define EC_BATLCOK_ADDR         0x474050
 #endif
 
 /*
@@ -36,10 +36,10 @@
  */
 void SetLPCClockFreeRun(void)
 {
-	#ifndef CONFIG_ESPI_INTERFACE
+#ifndef CONFIG_ESPI_INTERFACE
 	GPCRH0 = OUTPUT;
 	CLEAR_MASK(GPDRH,BIT(0));
-	#endif
+#endif
 }
 
 
@@ -54,12 +54,14 @@ void CORE_FLASH_CODE2 RamCode(void)
 	//SET_MASK(SMECCS,HOSTWA);    	/* Host write allow */
 	SET_MASK(SMECCS,SMECCS_HOSTWA);    	/* Host write allow */
 
-	switch(RamCodePort)
-    {
-    case 0x64 : KBHIKDOR = 0xFA;    break;
-    case 0x66 : PM1DO = 0xFA;       break;
-    case 0x6C : PM2DO = 0xFA;       break;
-    }
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
 
 	while (1)
 	{
@@ -68,10 +70,11 @@ void CORE_FLASH_CODE2 RamCode(void)
 		SET_MASK(GCR9, BIT2);
 #endif /* (PWRSW_8S_HWRST_SUPPORT) */
 
-		switch(RamCodePort)
-        {
-        case 0x64 :
+		switch (RamCodePort)
+		{
+		case 0x64 :
 			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
 				RamcodeCmd = KBHIDIR;
@@ -81,10 +84,12 @@ void CORE_FLASH_CODE2 RamCode(void)
 			{
 				RamcodeCmd = KBHIDIR;
 			}
-            break;
+
+			break;
 
 		case 0x66:
 			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
 				RamcodeCmd = PM1DI;
@@ -94,10 +99,12 @@ void CORE_FLASH_CODE2 RamCode(void)
 			{
 				RamcodeCmd = PM1DI;
 			}
-            break;
+
+			break;
 
 		case 0x6C :
 			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{
 				RamcodeCmd = PM2DI;
@@ -107,15 +114,15 @@ void CORE_FLASH_CODE2 RamCode(void)
 			{
 				RamcodeCmd = PM2DI;
 			}
-            break;
-        }
+
+			break;
+		}
 
 		if (RamcodeCmd == 0x55)
 		{
 			WinFlashMark = 0x33;
 			break;
 		}
-
 	}
 
 	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);  /* Host write not allow */
@@ -134,18 +141,20 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 	RamcodeCmd = 0x00;
 	SET_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write allow */
 	//SET_MASK(SMECCS,HOSTWA);    /* Host write allow */
-    EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
+	EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
 
-	switch(RamCodePort)
-    {
-    case 0x64 : KBHIKDOR = 0xFA;    break;
-    case 0x66 : PM1DO = 0xFA;       break;
-    case 0x6C : PM2DO = 0xFA;       break;
-    }
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
 
 	while (1)
 	{
-		if(CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+		if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
 		{
 			if (++u8ESCD_Timer>25)       /* Time out (2sec) */
 			{
@@ -158,10 +167,11 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			}
 		}
 
-		switch(RamCodePort)
-        {
-        case 0x64 :
+		switch (RamCodePort)
+		{
+		case 0x64 :
 			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
 				RamcodeCmd = KBHIDIR;
@@ -171,10 +181,12 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			{
 				RamcodeCmd = KBHIDIR;
 			}
-            break;
+
+			break;
 
 		case 0x66 :
 			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
 				RamcodeCmd = PM1DI;
@@ -184,10 +196,12 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			{
 				RamcodeCmd = PM1DI;
 			}
-            break;
+
+			break;
 
 		case 0x6C :
 			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{
 				RamcodeCmd = PM2DI;
@@ -197,7 +211,8 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			{
 				RamcodeCmd = PM2DI;
 			}
-            break;
+
+			break;
 		}
 
 		if (RamcodeCmd == 0x55)
@@ -209,7 +224,7 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 
 	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write not allow */
 	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
-    StopECWaitTimer();			/* To stop timer */
+	StopECWaitTimer();			/* To stop timer */
 	GPCRH0 = ALT;
 	main();
 }
@@ -219,31 +234,34 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
  */
 void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 {
-	if(with_timeout)
+	if (with_timeout)
 	{
 		u8ESCD_Timer = 0;
 		EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
-	}else
+	}
+	else
 	{
 		KBHICR &= 0xFC;
 	}
+
 	RamcodeCmd = 0x00;
 	//SET_MASK(SMECCS,HOSTWA);    	/* Host write allow */
 	SET_MASK(SMECCS,SMECCS_HOSTWA);    	/* Host write allow */
 
-	switch(RamCodePort)
-    {
-	    case 0x64 : KBHIKDOR = 0xFA;    break;
-	    case 0x66 : PM1DO = 0xFA;       break;
-	    case 0x6C : PM2DO = 0xFA;       break;
-    }
+	switch (RamCodePort)
+	{
+	case 0x64 : KBHIKDOR = 0xFA;    break;
+
+	case 0x66 : PM1DO = 0xFA;       break;
+
+	case 0x6C : PM2DO = 0xFA;       break;
+	}
 
 	while (1)
 	{
-
-		if(with_timeout)
+		if (with_timeout)
 		{
-			if(CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
 			{
 				if (++u8ESCD_Timer>25)       /* Time out (2sec) */
 				{
@@ -258,17 +276,17 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 		}
 		else
 		{
-			#ifdef PWRSW_8S_HWRST_SUPPORT
-					/* reset PWSW1EN2 */
-				SET_MASK(GCR9, BIT2);
-			#endif /* (PWRSW_8S_HWRST_SUPPORT) */
+#ifdef PWRSW_8S_HWRST_SUPPORT
+			/* reset PWSW1EN2 */
+			SET_MASK(GCR9, BIT2);
+#endif /* (PWRSW_8S_HWRST_SUPPORT) */
 		}
 
-
-		switch(RamCodePort)
-        {
-        case 0x64 :
+		switch (RamCodePort)
+		{
+		case 0x64 :
 			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
 				RamcodeCmd = KBHIDIR;
@@ -278,10 +296,12 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			{
 				RamcodeCmd = KBHIDIR;
 			}
-            break;
+
+			break;
 
 		case 0x66:
 			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
 				RamcodeCmd = PM1DI;
@@ -291,10 +311,12 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			{
 				RamcodeCmd = PM1DI;
 			}
-            break;
+
+			break;
 
 		case 0x6C :
 			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{
 				RamcodeCmd = PM2DI;
@@ -304,8 +326,9 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			{
 				RamcodeCmd = PM2DI;
 			}
-            break;
-        }
+
+			break;
+		}
 
 		if (RamcodeCmd == 0x55)
 		{
@@ -313,12 +336,13 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			break;
 		}
 	}
+
 	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);  /* Host write not allow */
 	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
 	_nop_();
-	#ifndef CONFIG_ESPI_INTERFACE
+#ifndef CONFIG_ESPI_INTERFACE
 	GPCRH0 = ALT;
-	#endif
+#endif
 	main();
 }
 
@@ -343,27 +367,26 @@ void RamProgram(UINT8 useport, UINT8 ESCD)
 	HINSTC2 |= 0x30;
 #endif /* (MIRROR_CODE_SUPPORT) */
 	SetLPCClockFreeRun();
-
 	/*
 	 * SRAM 0x0046, save command come from, ex: 64,66,6C port
 	 */
 	RamCodePort = useport;
 	DisableAllInterrupt();
 
-	switch(ESCD)
-    {
-    case UpdateESCD :
+	switch (ESCD)
+	{
+	case UpdateESCD :
 		Direct_Map_Core_Flash2();
 		RamCode(1);
 		DisableCacheDma();
-        break;
+		break;
 
-    default:
+	default:
 		Direct_Map_Core_Flash2();
 		RamCode(0);
 		DisableCacheDma();
-        break;
-    }
+		break;
+	}
 }
 
 #ifdef MIRROR_CODE_SUPPORT
@@ -400,7 +423,6 @@ void Mirror_SPITriState(void)
 	CLEAR_MASK(FLHCTRL3R,BIT(4));   /* Write Clear S/W mirror Code */
 	SET_MASK(HINSTC1, BIT(6));      /* Scan e-flash control byte and 16 byte Signature */
 	SET_MASK(FLHCTRL3R,BIT(7));     /* Write Clear Mirror Code Dismatch. */
-
 	/*
 	 * Disable SPI PCH power (Turn off PCH power)
 	 */
@@ -425,7 +447,6 @@ void Mirror_SPILink(void)
 	S5_ON();
 	SLP_SUS_ON_ON();
 	DelayXms(30);
-
 	/* Link to external SPI ROM!! */
 	SET_MASK(FLHCTRL3R,BIT(3));
 	CLEAR_MASK(FLHCTRL3R, BIT(0));
@@ -464,12 +485,14 @@ void Oem_GetBatterySaftyLock(void)
 	if (SPIBuffer[0]==1)
 	{
 		SET_MASK(u8BAT1_Safty_Status,SafyChgLock);
+
 		if (BRAM[61]==0x55 && u8ShutDown_Cause == SC_ExtWatchDog)
 		{
 			BRAM[61]=0x00;
 			SET_MASK(BatSaftyStatus,SaftChgLockatFirst);
 		}
 	}
+
 	Mirror_SPITriState();
 }
 #endif
@@ -501,7 +524,7 @@ void Get_BbkLockStatus(void)
 	CLEAR_MASK(u8Sys_Model,bbk_lock_en);
 
 	if ((SPIBuffer[0xFF]==0x5A)&&(SPIBuffer[0xFE]==0x5A)
-		&&(SPIBuffer[0xFD]==0xA5)&&(SPIBuffer[0xFC]==0xA5))
+			&&(SPIBuffer[0xFD]==0xA5)&&(SPIBuffer[0xFC]==0xA5))
 	{
 		SET_MASK(u8Sys_Model,bbk_lock_en);
 	}
@@ -527,14 +550,12 @@ void Check_BbkUnLock(void)
 			/* reset PWSW1EN2 */
 			SET_MASK(GCR9, BIT2);
 #endif
-
 			SPIID = 0x33;
 			Do_SPI_Read_ID();
 			Do_SPI_Write_Status(SPIStatus_UnlockAll);
 			Do_SPI_Write_Enable();
 			Do_SPI_Erase(SPICmd_Erase1KByte,((addrH<<16)+(0xFC<<8)+0x00));
 			Do_SPI_Write_Disable();
-
 			/* Rescan 16 byte signature */
 			SET_MASK(HINSTC1,SCECB);
 			SET_MASK(FLHCTRL3R,BIT7);
@@ -555,7 +576,6 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 	UINT32 SpiFlash_Addr;
 	UINT16 i;
 	UINT16 j;
-
 	Mirror_SPILink();
 	DelayXms(50);
 	Do_SPI_Read_ID();
@@ -569,9 +589,9 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 		for (j = 0 ; j < 253 ; j++)
 		{
 			if ((SPIBuffer[j]=='$')
-				&&(SPIBuffer[j+1]=='_')
-				&&(SPIBuffer[j+2]=='T')
-				&&(SPIBuffer[j+3]=='S'))
+					&&(SPIBuffer[j+1]=='_')
+					&&(SPIBuffer[j+2]=='T')
+					&&(SPIBuffer[j+3]=='S'))
 			{
 				findit = 1;
 				j = 253;
@@ -579,10 +599,12 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 		}
 
 		SpiFlash_Addr += 0x100;
-		if((SpiFlash_Addr & 0x00FF00) == 0)
+
+		if ((SpiFlash_Addr & 0x00FF00) == 0)
 		{
 			SpiFlash_Addr += 0x10000;
 		}
+
 		i++;
 	}
 	while ((i<size)&&(!findit));

@@ -21,9 +21,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_UART)
-#define UART_RamDebug(x)		RamDebug(x)
+	#define UART_RamDebug(x)		RamDebug(x)
 #else
-#define UART_RamDebug(x)   		{}
+	#define UART_RamDebug(x)   		{}
 #endif
 
 #ifdef UART_DEBUG
@@ -70,7 +70,6 @@ void UartMsgInit(void)
 	UART1_MCR = BIT2;       	// Enable OUT1
 	GPCRE6 = ALT;
 	SET_MASK(GCR15,BIT7);		// TXDPSEL , GPE6 select TXD as its alt function.
-
 	u8Uart_Head = 0;
 	u8Uart_Tail = 0;
 }
@@ -94,7 +93,6 @@ UINT8 UartSendData(UINT8 bTxData)
 static void wait_empty(void)
 {
 	WORD cnt = 0;
-
 	cnt = 0;
 
 	do
@@ -183,7 +181,6 @@ void putInt(unsigned int num,unsigned char base)
 
 void my_print2(UINT8 OneShot, char *formt,...)
 {
-
 	UINT8 i;
 	va_list ap;
 

@@ -18,7 +18,8 @@
  */
 #if PS2_interface
 
-const sPS2Struct asPS2Struct[] = {
+const sPS2Struct asPS2Struct[] =
+{
 	{ &PSCTL1, &PSINT1, &PSSTS1, &PSDAT1, &IER2, &ISR2, Int_PS2_0 },
 	//[51300_ps2] { &PSCTL2, &PSINT2, &PSSTS2, &PSDAT2, &IER2, &ISR2, Int_PS2_1 },
 	//[51300_ps2] { &PSCTL3, &PSINT3, &PSSTS3, &PSDAT3, &IER2, &ISR2, Int_PS2_2 }
@@ -38,17 +39,24 @@ void SendFromAux(BYTE auxdata)
 {
 	KBHISR &= 0x0F;
 
-	if (MULPX_Multiplex) {
-		if (AUXPortNum == 0x00) {
+	if (MULPX_Multiplex)
+	{
+		if (AUXPortNum == 0x00)
+		{
 			/* source bits is 01 */
 			KBHISR = 0x40;
-		} else if (AUXPortNum == 0x01) {
+		}
+		else if (AUXPortNum == 0x01)
+		{
 			/* source bits is 10 */
 			KBHISR = 0x80;
-		} else if (AUXPortNum == 0x02) {
+		}
+		else if (AUXPortNum == 0x02)
+		{
 			/* source bits is 11 */
 			KBHISR = 0xC0;
 		}
+
 		/* clear error bit */
 		CLEAR_MASK(KBHISR, BIT2);
 	}
@@ -56,7 +64,9 @@ void SendFromAux(BYTE auxdata)
 	/* set AUX bit */
 	SET_MASK(KBHISR, AOBF);
 	KBHICR &= 0xFC;
-	if (Ccb42_INTR_AUX) {
+
+	if (Ccb42_INTR_AUX)
+	{
 		SET_MASK(KBHICR, OBFMIE);
 	}
 
@@ -64,25 +74,32 @@ void SendFromAux(BYTE auxdata)
 	_nop_();
 	_nop_();
 	_nop_();
-
 	KBHIMDOR = auxdata;
 	ShortDelayAfterWriteDOR();
 
-	if (PS2_MSCMD) {
+	if (PS2_MSCMD)
+	{
 #ifdef __UART_DEBUG__
 		printf("MS Port_%X ACK : 0x%X\n", AUXPortNum, auxdata);
 #endif
 	}
 
 #if PS2_Pack_Debug
-	if (PS_Debug_ECToHost == 0xFF) {
+
+	if (PS_Debug_ECToHost == 0xFF)
+	{
 		PS_Debug_ECToHost = 0x03;
-	} else {
+	}
+	else
+	{
 		PS_Debug_ECToHost++;
-		if (PS_Debug_ECToHost > 3) {
+
+		if (PS_Debug_ECToHost > 3)
+		{
 			PS_Debug_ECToHost = 0x01;
 		}
 	}
+
 #endif
 }
 
@@ -98,7 +115,8 @@ void SendFromAux(BYTE auxdata)
  */
 void SetPS2InhibitTime(BYTE time)
 {
-	if (AUXInactiveCounter < time) {
+	if (AUXInactiveCounter < time)
+	{
 		AUXInactiveCounter = time;
 	}
 }
@@ -115,7 +133,8 @@ void SetPS2InhibitTime(BYTE time)
  */
 void SetPS2SkipScanTime(BYTE time)
 {
-	if (SKIP_AUX_SCAN_CUNT < time) {
+	if (SKIP_AUX_SCAN_CUNT < time)
+	{
 		SKIP_AUX_SCAN_CUNT = time;
 	}
 }
@@ -134,21 +153,30 @@ void ProcessMouseData(BYTE channel)
 {
 	/* Debug only */
 #if PS2_Pack_Debug
-	if (PS_Debug_ECToHost == 0xFF) {
+	if (PS_Debug_ECToHost == 0xFF)
+	{
 		PS_Debug_DeviceToEC = 0x03;
-	} else {
+	}
+	else
+	{
 		PS_Debug_DeviceToEC++;
-		if (PS_Debug_DeviceToEC > 3) {
+
+		if (PS_Debug_DeviceToEC > 3)
+		{
 			PS_Debug_DeviceToEC = 0x01;
 		}
 	}
+
 #endif
 
 	/* Save mouse driver type(3bytes, 4bytes, or 5bytes) */
-	if (MS_ID_CUNT != 0x00) {
-		if (--MS_ID_CUNT == 0x00) {
+	if (MS_ID_CUNT != 0x00)
+	{
+		if (--MS_ID_CUNT == 0x00)
+		{
 			if (PS2PortxData[channel] == 0x00 || PS2PortxData[channel] == 0x03 ||
-			    PS2PortxData[channel] == 0x04) {
+					PS2PortxData[channel] == 0x04)
+			{
 				MS_DRIVER_TYPE = PS2PortxData[channel];
 			}
 		}
@@ -156,8 +184,9 @@ void ProcessMouseData(BYTE channel)
 
 	/* For internal TB disable */
 #ifdef Hook_Func_DisableTP
+
 	if (IS_MASK_SET(KBHISR, OBF) || IS_MASK_SET(KBHISR, IBF) ||
-	    (Ccb42_DISAB_AUX) || (Hook_DisableInternalTB() == InternalTB_Disable))
+			(Ccb42_DISAB_AUX) || (Hook_DisableInternalTB() == InternalTB_Disable))
 #else
 	if (IS_MASK_SET(KBHISR, OBF) || IS_MASK_SET(KBHISR, IBF) || (Ccb42_DISAB_AUX))
 #endif
@@ -165,21 +194,30 @@ void ProcessMouseData(BYTE channel)
 		AUXPortNum = channel;
 		MousePendingBuf = PS2PortxData[channel];
 		MSPending = 0x33;
-	} else {
+	}
+	else
+	{
 		AUXPortNum = channel;
 		SendFromAux(PS2PortxData[channel]);
-		if (TPACKCounter != 0x00) {
+
+		if (TPACKCounter != 0x00)
+		{
 			TPACKCounter--;
 		}
 
-		if (MULPX_Multiplex) {
-			if (!AUXInterfaceBusy) {
+		if (MULPX_Multiplex)
+		{
+			if (!AUXInterfaceBusy)
+			{
 				/* Enable all ps2 interface */
 				PS2Deviceactive();
 				SetPS2SkipScanTime(MSSkipScanAUXTime);
 			}
-		} else {
-			if (!AUXInterfaceBusy) {
+		}
+		else
+		{
+			if (!AUXInterfaceBusy)
+			{
 				/* Enable all ps2 interface */
 				PS2Deviceactive();
 				SetPS2InhibitTime(InactiveTime);
@@ -202,9 +240,10 @@ void ProcessMouseData(BYTE channel)
 void ProcessKeyboardData(BYTE channel)
 {
 #if KEYBOARD_USE
-	if (Main_KB_ACK_CUNT != 0x00) {
-		Main_KB_ACK_CUNT--;
 
+	if (Main_KB_ACK_CUNT != 0x00)
+	{
+		Main_KB_ACK_CUNT--;
 		KBC_DataPending(PS2PortxData[channel]);
 		SetServiceSendFlag();
 #if PS2_KBCMD
@@ -212,31 +251,43 @@ void ProcessKeyboardData(BYTE channel)
 		printf("External KB ACK : 0x%X\n", PS2PortxData[channel]);
 #endif
 #endif
-	} else {
+	}
+	else
+	{
 		Buffer_Key(PS2PortxData[channel]);
 		SetServiceSendFlag();
 	}
 
-	if (Main_KB_ACK_CUNT == 0x00) {
+	if (Main_KB_ACK_CUNT == 0x00)
+	{
 		/* PS2 data is pending */
-		if (MSPending == 0x33) {
+		if (MSPending == 0x33)
+		{
 			/* PS2 interface isn't busy */
-			if (!AUXInterfaceBusy) {
+			if (!AUXInterfaceBusy)
+			{
 				PS2ReceiveMode_OneChannel(channel, 0x01);
 			}
-		} else {
+		}
+		else
+		{
 			/* PS2 interface isn't busy */
-			if (!AUXInterfaceBusy) {
+			if (!AUXInterfaceBusy)
+			{
 				PS2Deviceactive();
 				SetPS2SkipScanTime(KBSkipScanAUXTime);
 			}
 		}
-	} else {
+	}
+	else
+	{
 		/* PS2 interface isn't busy */
-		if (!AUXInterfaceBusy) {
+		if (!AUXInterfaceBusy)
+		{
 			PS2ReceiveMode_OneChannel(channel, 0x01);
 		}
 	}
+
 #endif
 }
 
@@ -260,13 +311,19 @@ void ProcessECTestAUXACK(BYTE PortNum, BYTE enablenow)
 	ScanAUXStepIndex = ScanAUXStep_CheckOK + PortNum;
 
 	/* command 0xF5 ACK */
-	if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_DISABLED)) {
-		if (PS2PortxData[PortNum] == 0xFA) {
+	if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_DISABLED))
+	{
+		if (PS2PortxData[PortNum] == 0xFA)
+		{
 			AuxFlags2[AUX_SCAN_INDEX] = 0x00;
 			SET_MASK(AuxFlags2[AUX_SCAN_INDEX], DEVICE_IS_DISABLED);
-		} else {
+		}
+		else
+		{
 			PS2_ReTryCunt++;
-			if (PS2_ReTryCunt > PS2_OnOffTimeOutCUNT) {
+
+			if (PS2_ReTryCunt > PS2_OnOffTimeOutCUNT)
+			{
 				PS2_ReTryCunt = 0x00;
 				AuxFlags2[AUX_SCAN_INDEX] = 0x00;
 				SET_MASK(AuxFlags2[AUX_SCAN_INDEX], DEVICE_DISABLE_TIME_OUT);
@@ -274,36 +331,53 @@ void ProcessECTestAUXACK(BYTE PortNum, BYTE enablenow)
 		}
 	}
 	/* command 0xF4 ACK */
-	else if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_ENABLED)) {
-		if (PS2PortxData[PortNum] == 0xFA) {
+	else if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_ENABLED))
+	{
+		if (PS2PortxData[PortNum] == 0xFA)
+		{
 			AuxFlags2[AUX_SCAN_INDEX] = 0x00;
 			SET_MASK(AuxFlags2[AUX_SCAN_INDEX], DEVICE_IS_ENABLED);
-		} else {
+		}
+		else
+		{
 			PS2_ReTryCunt++;
-			if (PS2_ReTryCunt > PS2_OnOffTimeOutCUNT) {
+
+			if (PS2_ReTryCunt > PS2_OnOffTimeOutCUNT)
+			{
 				PS2_ReTryCunt = 0x00;
 				AuxFlags2[AUX_SCAN_INDEX] = 0x00;
 				SET_MASK(AuxFlags2[AUX_SCAN_INDEX], DEVICE_ENABLED_TIME_OUT);
 			}
 		}
-	} else { /* Test Command 0xF1 ACK */
+	}
+	else     /* Test Command 0xF1 ACK */
+	{
 		/* Device first time plug-in */
-		if (AuxFlags[PortNum] == 0x00) {
+		if (AuxFlags[PortNum] == 0x00)
+		{
 			AuxFlags[PortNum] = DEVICE_NEED_INIT;
 			SetAUXScanIndexHS(AUXScanIndexInUse);
 			/* goto check device is keyboard or mouse */
 			ScanAUXStepIndex = ScanAUXStep_CheckType + PortNum;
-		} else {
-			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_NEED_CONFIG)) {
+		}
+		else
+		{
+			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_NEED_CONFIG))
+			{
 				SetAUXScanIndexHS(AUXScanIndexInUse);
 				/* goto config. device */
 				ScanAUXStepIndex = ScanAUXStep_Init + PortNum;
-			} else if (AuxFlags[PortNum] == DEVICE_NEED_INIT) {
+			}
+			else if (AuxFlags[PortNum] == DEVICE_NEED_INIT)
+			{
 				SetAUXScanIndexHS(AUXScanIndexInUse);
 				/* goto check device is keyboard or mouse */
 				ScanAUXStepIndex = ScanAUXStep_CheckType + PortNum;
-			} else {
-				if (AuxFlags_KB_CMD[PortNum] != 0x00) {
+			}
+			else
+			{
+				if (AuxFlags_KB_CMD[PortNum] != 0x00)
+				{
 					SetAUXScanIndexHS(AUXScanIndexInUse);
 					ScanAUXStepIndex = ScanAUXStep_UpdateKB + PortNum;
 				}
@@ -311,7 +385,8 @@ void ProcessECTestAUXACK(BYTE PortNum, BYTE enablenow)
 		}
 	}
 
-	if (enablenow == 0x01) {
+	if (enablenow == 0x01)
+	{
 		PS2Deviceactive();
 	}
 }
@@ -330,29 +405,39 @@ void ProcessECTestAUXACK(BYTE PortNum, BYTE enablenow)
 void SendAUXData(BYTE PortNum)
 {
 	/* Send command to device and transmit done. */
-	if (SendtoAUXFlag) {
+	if (SendtoAUXFlag)
+	{
 		SendtoAUXFlag = 0;
 		PS2ReceiveMode_OneChannel(PortNum, 0x00);
 		ClearAUXScanTimeOutCunt();
-	} else { /* Receive done and get data */
+	}
+	else     /* Receive done and get data */
+	{
 		/* If thsi byte is EC scan channel ACK, no send to host */
-		if (ECSendtoAUXFlag) {
+		if (ECSendtoAUXFlag)
+		{
 			ProcessECTestAUXACK(PortNum, 1);
 		}
 		/* receive mode transmit done. */
-		else {
+		else
+		{
 			SetAUXScanIndexHS(AUXScanIndexFree);
 			ClearAUXScanTimeOutCunt();
+
 			/* If data from mosue */
-			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_MOUSE)) {
+			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_MOUSE))
+			{
 				/* Process mosue data */
 				ProcessMouseData(PortNum);
 			}
 			/* If data from keyboard */
-			else if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_KEYBOARD)) {
+			else if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_KEYBOARD))
+			{
 				/* Process keyboard data */
 				ProcessKeyboardData(PortNum);
-			} else {
+			}
+			else
+			{
 				/* Enable all ps2 interface */
 				PS2Deviceactive();
 			}
@@ -375,24 +460,30 @@ void SendAUXData(BYTE PortNum)
 __attribute__((optimize("O0"))) void CORE_FLASH_CODE
 RAM_Send2Port(BYTE p_PortNum, BYTE p_cmd)
 {
-	if (p_PortNum == 0x00) {
+	if (p_PortNum == 0x00)
+	{
 		PSCTL1 = 0x1D;
 		PSDAT1 = p_cmd;
 		PSCTL1 = 0x1C;
-		PSCTL1 = 0x1E;		
-	} 
+		PSCTL1 = 0x1E;
+	}
+
 #if 0 //[51300_ps2] 	
-	else if (p_PortNum == 0x01) {
+	else if (p_PortNum == 0x01)
+	{
 		PSCTL2 = 0x1D;
 		PSDAT2 = p_cmd;
 		PSCTL2 = 0x1C;
 		PSCTL2 = 0x1E;
-	} else if (p_PortNum == 0x02) {
+	}
+	else if (p_PortNum == 0x02)
+	{
 		PSCTL3 = 0x1D;
 		PSDAT3 = p_cmd;
 		PSCTL3 = 0x1C;
 		PSCTL3 = 0x1E;
-	} 
+	}
+
 #endif //[51300_ps2] 	
 }
 
@@ -410,18 +501,14 @@ RAM_Send2Port(BYTE p_PortNum, BYTE p_cmd)
 void ClaerPS2IFPendingEvent(void)
 {
 	InhibitAUXDevice();
-
 	/* Disable all PS2 interrupt */
 	//[51300_ps2] IER2 &= ~(Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 	IER2 &= ~(Int_PS2_0);
-
 	/* Write to clear all PS2 pending interrupt */
-	//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);	
+	//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 	ISR2 = (Int_PS2_0);
-
 	/* Clear ps2 interrupt start bit flag */
 	PS2StartBit = 0;
-
 	/* Clear PS2 interrupt service flag */
 	F_Service_PS2 = 0;
 }
@@ -469,26 +556,35 @@ void CheckNWaitReceiveDone(void)
 
 	//[51300_ps2] if (IS_MASK_SET(PSSTS1, SS) || IS_MASK_SET(PSSTS2, SS) ||
 	//[51300_ps2]     IS_MASK_SET(PSSTS3, SS) || F_Service_PS2 == 1 || PS2StartBit == 1) {
-	if (IS_MASK_SET(PSSTS1, SS) || F_Service_PS2 == 1 || PS2StartBit == 1) {
+	if (IS_MASK_SET(PSSTS1, SS) || F_Service_PS2 == 1 || PS2StartBit == 1)
+	{
 		/* To enable 30ms time-out timer */
 		Enable_ETimer_T(30);
 
-		while (1) {
+		while (1)
+		{
 			/* no time-out */
-			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
-				if (F_Service_PS2) {
+			if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
+			{
+				if (F_Service_PS2)
+				{
 					busy = 0x01;
 					break;
 				}
-			} else { /* time-out */
-				if (PS2CheckPendingISR() == 0x01) {
+			}
+			else     /* time-out */
+			{
+				if (PS2CheckPendingISR() == 0x01)
+				{
 					busy = 0x01;
 				}
+
 				break;
 			}
 		}
 
-		if (busy == 0x01) {
+		if (busy == 0x01)
+		{
 			F_Service_PS2 = 0;
 			AUXInterfaceBusy = 1;
 			service_ps2();
@@ -497,7 +593,9 @@ void CheckNWaitReceiveDone(void)
 
 		/* disable timer1 */
 		Stop_ETimer_T();
-	} else {
+	}
+	else
+	{
 		PS2DeviceInactive();
 	}
 }
@@ -515,34 +613,48 @@ void CheckNWaitReceiveDone(void)
 void Send2Port(BYTE PortNum, BYTE PortData, BYTE action)
 {
 	BYTE tempinactvietime;
-
 #if !TouchPad_only
-	if (ECSendtoAUXFlag) {
-		if (WaitECSend2PortACK(AUX_SCAN_INDEX) == 0x01) {
+
+	if (ECSendtoAUXFlag)
+	{
+		if (WaitECSend2PortACK(AUX_SCAN_INDEX) == 0x01)
+		{
 			AUXDevicePlugOutClearVariables();
 		}
-	} else {
-		if (action == SendCmdToKB) {
+	}
+	else
+	{
+		if (action == SendCmdToKB)
+		{
 			CheckNWaitReceiveDone();
 		}
 	}
-#endif
 
+#endif
 	DisableAllInterrupt();
 	ClaerPS2IFPendingEvent();
 
 	/* reset command */
-	if (PortData == 0xFF) {
+	if (PortData == 0xFF)
+	{
 		/* 1.2sec */
 		SetPS2InhibitTime(DeviceResetCmdITTime);
-	} else {
-		if (TPACKCounter != 0x00) {
+	}
+	else
+	{
+		if (TPACKCounter != 0x00)
+		{
 			tempinactvietime = InactiveTime * TPACKCounter;
-		} else if (Main_KB_ACK_CUNT != 0x00) {
+		}
+		else if (Main_KB_ACK_CUNT != 0x00)
+		{
 			tempinactvietime = InactiveTime * Main_KB_ACK_CUNT;
-		} else {
+		}
+		else
+		{
 			tempinactvietime = InactiveTime;
 		}
+
 		SetPS2InhibitTime(tempinactvietime);
 	}
 
@@ -580,15 +692,12 @@ BYTE Send2PortNWait(BYTE PortNum, BYTE cmd, BYTE bytecunt)
 {
 	BYTE result;
 	BYTE index;
-
 	PS2IFAck = 0x00;
-
 	DisableAllInterrupt();
 	ClaerPS2IFPendingEvent();
 	ECSendtoAUXFlag = 0;
 	SendtoAUXFlag = 0;
 	EnableAllInterrupt();
-
 	/*
 	 * Set tramsmit mode & HW mode and send Cmd to PS/2 device
 	 * Please refer to PS/2 interface -> HW Transmit Mode
@@ -596,18 +705,19 @@ BYTE Send2PortNWait(BYTE PortNum, BYTE cmd, BYTE bytecunt)
 	Direct_Map_Core_Flash();
 	RAM_Send2Port(PortNum, cmd);
 	DisableCacheDma();
-
 	result = bExtAUXTimeOutCheck(PortNum, PS2_Transmission_Mode);
 
 	/* Transaction done */
-	if (result == 0x00) {
-		for (index = 0x00; index < bytecunt; index++) {
+	if (result == 0x00)
+	{
+		for (index = 0x00; index < bytecunt; index++)
+		{
 			/* Get Last ACK by bytecunt */
 			*asPS2Struct[PortNum].ps2ctrl = PS2_ReceiveMode;
-
 			result = bExtAUXTimeOutCheck(PortNum, PS2_Receive_Mode);
 
-			if (result != 0x00) {
+			if (result != 0x00)
+			{
 				/* Transaction fail */
 				break;
 			}
@@ -615,11 +725,9 @@ BYTE Send2PortNWait(BYTE PortNum, BYTE cmd, BYTE bytecunt)
 	}
 
 	*asPS2Struct[PortNum].ps2ctrl = PS2_InhibitMode;
-
 	/* Write to clear all PS2 pending interrupt */
 	//[51300_ps2] 	ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 	ISR2 = (Int_PS2_0);
-
 	return (result);
 }
 
@@ -636,17 +744,21 @@ BYTE Send2PortNWait(BYTE PortNum, BYTE cmd, BYTE bytecunt)
 void SendCmdtoMouse(BYTE PortNum)
 {
 	BYTE index;
-
 	Cmd_A8();
 	ResetMSPendingData();
 	SetPS2CmdACKCounter(0);
 	MS_ID_CUNT = 0x00;
 
-	if (AUX2ByteCommand) {
+	if (AUX2ByteCommand)
+	{
 		SetPS2CmdACKCounter(1);
-		if (TPResolution == 0xFF) {
+
+		if (TPResolution == 0xFF)
+		{
 			TPResolution = KBHIData;
-		} else if (TPSamplingRate == 0xFF) {
+		}
+		else if (TPSamplingRate == 0xFF)
+		{
 			TPSamplingRate = KBHIData;
 		}
 
@@ -655,7 +767,8 @@ void SendCmdtoMouse(BYTE PortNum)
 		return;
 	}
 
-	switch (KBHIData) {
+	switch (KBHIData)
+	{
 	case 0xE8: /* Set Resolution (2 byte) */
 		TPResolution = 0xFF;
 		AUX2ByteCommand = 1;
@@ -714,26 +827,37 @@ void SendCmdtoMouse(BYTE PortNum)
 		/* Disable Activate Multiplex mode */
 		MULPX_Multiplex = 0;
 
-		for (index = 0x00; index < 3; index++) {
-			if ((Main_MOUSE_CHN - 1) != index) {
-				if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_MOUSE)) {
+		for (index = 0x00; index < 3; index++)
+		{
+			if ((Main_MOUSE_CHN - 1) != index)
+			{
+				if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_MOUSE))
+				{
 					AuxFlags[index] = 0x00;
 				}
 			}
 		}
+
 		break;
 
 	default: /* Invalid command */
 		break;
 	}
 
-	if (KBHIData == 0xFF) { /* Reset command */
+	if (KBHIData == 0xFF)   /* Reset command */
+	{
 		SetPS2CmdACKCounter(3);
-	} else if (KBHIData == 0xF2) { /* Read ID command */
+	}
+	else if (KBHIData == 0xF2)     /* Read ID command */
+	{
 		SetPS2CmdACKCounter(2);
-	} else if (KBHIData == 0xE9) { /* Read status cmmand */
+	}
+	else if (KBHIData == 0xE9)     /* Read status cmmand */
+	{
 		SetPS2CmdACKCounter(4);
-	} else { /* Other commands */
+	}
+	else     /* Other commands */
+	{
 		SetPS2CmdACKCounter(1);
 	}
 
@@ -753,17 +877,19 @@ void SendCmdtoMouse(BYTE PortNum)
 void SendCmdtoMUX(BYTE port)
 {
 #if PS2_interface
-
 	SetPS2CmdACKCounter(0);
 	ResetMSPendingData();
-	if (AUX2ByteCommand) {
+
+	if (AUX2ByteCommand)
+	{
 		SetPS2CmdACKCounter(1);
 		Send2Port(port, KBHIData, SendCmdToMS);
 		AUX2ByteCommand = 0;
 		return;
 	}
 
-	switch (KBHIData) {
+	switch (KBHIData)
+	{
 	case 0xE8: /* Set Resolution (2 byte) */
 	case 0xF3: /* Set Sampling Rate (2 byte) */
 		AUX2ByteCommand = 1;
@@ -790,18 +916,24 @@ void SendCmdtoMUX(BYTE port)
 		break;
 	}
 
-	if (KBHIData == 0xFF) { /* Reset command */
+	if (KBHIData == 0xFF)   /* Reset command */
+	{
 		SetPS2CmdACKCounter(3);
-	} else if (KBHIData == 0xF2) { /* Read ID command */
+	}
+	else if (KBHIData == 0xF2)     /* Read ID command */
+	{
 		SetPS2CmdACKCounter(2);
-	} else if (KBHIData == 0xE9) { /* Read status cmmand */
+	}
+	else if (KBHIData == 0xE9)     /* Read status cmmand */
+	{
 		SetPS2CmdACKCounter(4);
-	} else { /* Other commands */
+	}
+	else     /* Other commands */
+	{
 		SetPS2CmdACKCounter(1);
 	}
 
 	Send2Port(port, KBHIData, SendCmdToMS);
-
 #endif
 }
 
@@ -851,17 +983,19 @@ void PS2Deviceactive(void)
 {
 	BYTE index;
 
-	for (index = 0x00; index < 3; index++) {
+	for (index = 0x00; index < 3; index++)
+	{
 		/* keyboard or mouse */
-		if (IS_MASK_SET(AuxFlags[index], (DEVICE_IS_KEYBOARD + DEVICE_IS_MOUSE))) {
+		if (IS_MASK_SET(AuxFlags[index], (DEVICE_IS_KEYBOARD + DEVICE_IS_MOUSE)))
+		{
 			PS2ReceiveMode_OneChannel(index, 0x00);
-
 			/* Delay 15.26 us */
 			WNCKR = 0x00;
 			/* Delay 15.26 us */
 			WNCKR = 0x00;
 
-			if (PS2StartBit || F_Service_PS2) {
+			if (PS2StartBit || F_Service_PS2)
+			{
 				SetPS2InhibitTime(InactiveTime);
 				break;
 			}
@@ -884,7 +1018,8 @@ void PS2ReceiveMode_OneChannel(BYTE PortNum, BYTE SetInhibitTime)
 	*asPS2Struct[PortNum].ps2ctrl = PS2_ReceiveMode;
 	SET_MASK(*asPS2Struct[PortNum].ps2ier, asPS2Struct[PortNum].ctrlbit);
 
-	if (SetInhibitTime == 0x01) {
+	if (SetInhibitTime == 0x01)
+	{
 		SetPS2InhibitTime(InactiveTime);
 	}
 }
@@ -902,19 +1037,16 @@ void PS2ReceiveMode_OneChannel(BYTE PortNum, BYTE SetInhibitTime)
 void InhibitAUXDevice(void)
 {
 	PS2DeviceInactive(); /* PS/2 Data = Low */
-
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
-
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
-
 	WNCKR = 0x00; /* Delay 15.26 us */
 	WNCKR = 0x00; /* Delay 15.26 us */
 }
@@ -936,94 +1068,133 @@ void ScanAUXDevice(BYTE scan_selection)
 {
 	BYTE index;
 	BYTE timeout;
-
 	return;
 
 	/* Scan mouse channel */
-	if (scan_selection == ScanMouseChannel) {
+	if (scan_selection == ScanMouseChannel)
+	{
 		/* Main mouse is presetn */
-		if (Main_MOUSE_CHN != 0x00) {
+		if (Main_MOUSE_CHN != 0x00)
+		{
 			return;
 		}
 	}
 	/* Scan keyboard channel */
-	else if (scan_selection == ScanKeyboardChannel) {
+	else if (scan_selection == ScanKeyboardChannel)
+	{
 		/* Main keyboard is present */
-		if (Main_KB_CHN != 0x00) {
+		if (Main_KB_CHN != 0x00)
+		{
 			return;
 		}
 	}
 
-	for (index = 0x00; index < 3; index++) {
+	for (index = 0x00; index < 3; index++)
+	{
 		if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_MOUSE) ||
-		    IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD)) {
+				IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD))
+		{
 			continue;
 		}
+
 		AuxFlags[index] = 0x00;
 
-		if (index == 0x00) {
+		if (index == 0x00)
+		{
 			/* If this channel isn't PS2 ALT function, scan next. */
 			if ((PS2_Port0_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port0_Data_CtrlReg & 0xFB) != 0x00)
+					(PS2_Port0_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				continue;
-		} else if (index == 0x01) {
+			}
+		}
+		else if (index == 0x01)
+		{
 			/* If this channel isn't PS2 ALT function, scan next. */
 			if ((PS2_Port1_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port1_Data_CtrlReg & 0xFB) != 0x00)
+					(PS2_Port1_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				continue;
-		} else if (index == 0x02) {
+			}
+		}
+		else if (index == 0x02)
+		{
 			/* If this channel isn't PS2 ALT function, scan next. */
 			if ((PS2_Port2_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port2_Data_CtrlReg & 0xFB) != 0x00)
+					(PS2_Port2_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				continue;
+			}
 		}
 
-		if (Send2PortNWait(index, 0xFF, 1) == 0x00) {
-			if (PS2IFAck == 0xFA) {
+		if (Send2PortNWait(index, 0xFF, 1) == 0x00)
+		{
+			if (PS2IFAck == 0xFA)
+			{
 				SET_MASK(AuxFlags[index], DEVICE_IS_ATTACHED);
-
 				*asPS2Struct[index].ps2ctrl = PS2_ReceiveMode;
+
 				/* 510 ms time-out */
-				for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++) {
-					if (!bExtAUXTimeOutCheck(index, PS2_Receive_Mode)) {
+				for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++)
+				{
+					if (!bExtAUXTimeOutCheck(index, PS2_Receive_Mode))
+					{
 						break;
 					}
 				}
 
 				/* wait aa time-out */
-				if (timeout > ResetCmdTOTime) {
+				if (timeout > ResetCmdTOTime)
+				{
 					CLEAR_MASK(AuxFlags[index], DEVICE_IS_ATTACHED);
-				} else {
+				}
+				else
+				{
 					*asPS2Struct[index].ps2ctrl = PS2_ReceiveMode;
+
 					/* 510 ms time-out */
-					for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++) {
-						if (!bExtAUXTimeOutCheck(index, PS2_Receive_Mode)) {
+					for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++)
+					{
+						if (!bExtAUXTimeOutCheck(index, PS2_Receive_Mode))
+						{
 							break;
 						}
 					}
 
 					/* wait 00 time-out */
-					if (timeout > ResetCmdTOTime) {
+					if (timeout > ResetCmdTOTime)
+					{
 						SET_MASK(AuxFlags[index], DEVICE_IS_KEYBOARD);
 						CheckNSetMainKBCHN(index);
+
 						/* Scan keyboard channel */
-						if (scan_selection == ScanKeyboardChannel) {
+						if (scan_selection == ScanKeyboardChannel)
+						{
 							break;
 						}
-					} else {
+					}
+					else
+					{
 						/* Mouse */
-						if (PS2IFAck == 0x00) {
+						if (PS2IFAck == 0x00)
+						{
 							SET_MASK(AuxFlags[index], DEVICE_IS_MOUSE);
 							CheckNSetMainMSCHN(index);
+
 							/* Scan mouse channel */
-							if (scan_selection == ScanMouseChannel) {
+							if (scan_selection == ScanMouseChannel)
+							{
 								break;
 							}
-						} else { /* Keyboard */
+						}
+						else     /* Keyboard */
+						{
 							SET_MASK(AuxFlags[index], DEVICE_IS_KEYBOARD);
 							CheckNSetMainKBCHN(index);
+
 							/* Scan keyboard channel */
-							if (scan_selection == ScanKeyboardChannel) {
+							if (scan_selection == ScanKeyboardChannel)
+							{
 								break;
 							}
 						}
@@ -1034,14 +1205,18 @@ void ScanAUXDevice(BYTE scan_selection)
 				/* Write to clear all PS2 pending interrupt */
 				//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 				ISR2 = (Int_PS2_0);
-			} else {
+			}
+			else
+			{
 				*asPS2Struct[index].ps2ctrl = PS2_InhibitMode;
 				/* Write to clear all PS2 pending interrupt */
 				//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 				ISR2 = (Int_PS2_0);
 				continue; /* Device non-ack */
 			}
-		} else {
+		}
+		else
+		{
 			*asPS2Struct[index].ps2ctrl = PS2_InhibitMode;
 			/* Write to clear all PS2 pending interrupt */
 			//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
@@ -1051,7 +1226,8 @@ void ScanAUXDevice(BYTE scan_selection)
 	}
 
 	/* No any device */
-	if ((Main_MOUSE_CHN == 0x00) && (Main_KB_CHN == 0x00)) {
+	if ((Main_MOUSE_CHN == 0x00) && (Main_KB_CHN == 0x00))
+	{
 		ClearAUXScanTimeOutCunt();
 		SetAUXScanIndexHS(AUXScanIndexFree);
 	}
@@ -1071,45 +1247,63 @@ void CheckAUXDeviceType(void)
 {
 	BYTE timeout;
 
-	if (AuxFlags[AUX_SCAN_INDEX] == DEVICE_NEED_INIT) {
+	if (AuxFlags[AUX_SCAN_INDEX] == DEVICE_NEED_INIT)
+	{
 		AuxFlags[AUX_SCAN_INDEX] = 0x00;
 		PS2IFAck = 0x00;
 
-		if (Send2PortNWait(AUX_SCAN_INDEX, 0xFF, 1) == 0x00) {
-			if (PS2IFAck == 0xFA) {
+		if (Send2PortNWait(AUX_SCAN_INDEX, 0xFF, 1) == 0x00)
+		{
+			if (PS2IFAck == 0xFA)
+			{
 				SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_ATTACHED);
-
 				*asPS2Struct[AUX_SCAN_INDEX].ps2ctrl = PS2_ReceiveMode;
+
 				/* 510 ms time-out */
-				for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++) {
-					if (!bExtAUXTimeOutCheck(AUX_SCAN_INDEX, PS2_Receive_Mode)) {
+				for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++)
+				{
+					if (!bExtAUXTimeOutCheck(AUX_SCAN_INDEX, PS2_Receive_Mode))
+					{
 						break;
 					}
 				}
+
 				/* wait aa time-out */
-				if (timeout > ResetCmdTOTime) {
+				if (timeout > ResetCmdTOTime)
+				{
 					CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_ATTACHED);
-				} else {
+				}
+				else
+				{
 					*asPS2Struct[AUX_SCAN_INDEX].ps2ctrl = PS2_ReceiveMode;
+
 					/* 510 ms time-out */
-					for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++) {
-						if (!bExtAUXTimeOutCheck(AUX_SCAN_INDEX, PS2_Receive_Mode)) {
+					for (timeout = 0x00; timeout <= ResetCmdTOTime; timeout++)
+					{
+						if (!bExtAUXTimeOutCheck(AUX_SCAN_INDEX, PS2_Receive_Mode))
+						{
 							break;
 						}
 					}
+
 					/* wait 00 time-out */
-					if (timeout > ResetCmdTOTime) {
+					if (timeout > ResetCmdTOTime)
+					{
 						SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_KEYBOARD);
 						CheckNSetMainKBCHN(AUX_SCAN_INDEX);
-					} else {
+					}
+					else
+					{
 						/* Mouse */
-						if (PS2IFAck == 0x00) {
+						if (PS2IFAck == 0x00)
+						{
 							/* Device is mouse */
 							SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_MOUSE);
 							CheckNSetMainMSCHN(AUX_SCAN_INDEX);
 						}
 						/* Keyboard */
-						else {
+						else
+						{
 							SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_KEYBOARD);
 							CheckNSetMainKBCHN(AUX_SCAN_INDEX);
 						}
@@ -1121,14 +1315,19 @@ void CheckAUXDeviceType(void)
 				//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
 				ISR2 = (Int_PS2_0);
 
-				if (IS_MASK_SET(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_ATTACHED)) {
+				if (IS_MASK_SET(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_ATTACHED))
+				{
 					SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
 					ScanAUXStepIndex = ScanAUXStep_Init + AUX_SCAN_INDEX;
-				} else {
+				}
+				else
+				{
 					SetAUXScanIndexHS(AUXScanIndexFree);
 					ScanAUXStepIndex = ScanAUXStep_CheckTypeFail + AUX_SCAN_INDEX;
 				}
-			} else {
+			}
+			else
+			{
 				*asPS2Struct[AUX_SCAN_INDEX].ps2ctrl = PS2_InhibitMode;
 				/* Write to clear all PS2 pending interrupt */
 				//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
@@ -1136,7 +1335,9 @@ void CheckAUXDeviceType(void)
 				SetAUXScanIndexHS(AUXScanIndexFree);
 				ScanAUXStepIndex = ScanAUXStep_InitFail + AUX_SCAN_INDEX;
 			}
-		} else {
+		}
+		else
+		{
 			*asPS2Struct[AUX_SCAN_INDEX].ps2ctrl = PS2_InhibitMode;
 			/* Write to clear all PS2 pending interrupt */
 			//[51300_ps2] ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
@@ -1144,6 +1345,7 @@ void CheckAUXDeviceType(void)
 			SetAUXScanIndexHS(AUXScanIndexFree);
 			ScanAUXStepIndex = ScanAUXStep_InitFail + AUX_SCAN_INDEX;
 		}
+
 		PS2Deviceactive();
 	}
 }
@@ -1161,7 +1363,6 @@ void CheckAUXDeviceType(void)
 void AUXDevicePlugOutClearVariables(void)
 {
 	BYTE index;
-
 	ClearAUXScanTimeOutCunt();
 	SetAUXScanIndexHS(AUXScanIndexFree);
 	AuxFlags[AUX_SCAN_INDEX] = 0x00;
@@ -1170,10 +1371,14 @@ void AUXDevicePlugOutClearVariables(void)
 	SendtoAUXFlag = 0;
 	ECSendtoAUXFlag = 0;
 
-	if (Main_MOUSE_CHN == (AUX_SCAN_INDEX + 1)) {
+	if (Main_MOUSE_CHN == (AUX_SCAN_INDEX + 1))
+	{
 		Main_MOUSE_CHN = 0x00;
-		for (index = 0x00; index < 3; index++) {
-			if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_MOUSE)) {
+
+		for (index = 0x00; index < 3; index++)
+		{
+			if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_MOUSE))
+			{
 				SET_MASK(AuxFlags[index], DEVICE_IS_MAIN_MOUSE);
 				Main_MOUSE_CHN = index + 1;
 				break;
@@ -1181,10 +1386,14 @@ void AUXDevicePlugOutClearVariables(void)
 		}
 	}
 
-	if (Main_KB_CHN == (AUX_SCAN_INDEX + 1)) {
+	if (Main_KB_CHN == (AUX_SCAN_INDEX + 1))
+	{
 		Main_KB_CHN = 0x00;
-		for (index = 0x00; index < 3; index++) {
-			if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD)) {
+
+		for (index = 0x00; index < 3; index++)
+		{
+			if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD))
+			{
 				SET_MASK(AuxFlags[index], DEVICE_IS_MAIN_KB);
 				Main_KB_CHN = index + 1;
 				break;
@@ -1205,17 +1414,26 @@ void AUXDevicePlugOutClearVariables(void)
  */
 void PollingAUXDeviceCenter(void)
 {
-	if (AUX_SCAN_INDEX_HS != AUXScanIndexInUse) {
+	if (AUX_SCAN_INDEX_HS != AUXScanIndexInUse)
+	{
 		SetAUXScanIndexHS(AUXScanIndexInUse);
 		AUX_SCAN_INDEX++;
-		if (AUX_SCAN_INDEX > 2) {
+
+		if (AUX_SCAN_INDEX > 2)
+		{
 			AUX_SCAN_INDEX = 0x00;
 		}
+
 		ScanAUXStepIndex = ScanAUXStep_ScanPort + AUX_SCAN_INDEX;
-	} else {
-		if (ECSendtoAUXFlag) {
+	}
+	else
+	{
+		if (ECSendtoAUXFlag)
+		{
 			AUX_SCAN_TIMEOUT_CUNT++;
-			if (AUX_SCAN_TIMEOUT_CUNT >= CheckDeviceTimeOut) {
+
+			if (AUX_SCAN_TIMEOUT_CUNT >= CheckDeviceTimeOut)
+			{
 				AUXDevicePlugOutClearVariables();
 				PS2Deviceactive();
 			}
@@ -1240,14 +1458,21 @@ void UpdateExtKeyboard(BYTE portnum)
 {
 	BYTE index;
 
-	for (index = 0x00; index < sizeof(UpdateConfigAUXKB); index++) {
-		if (IS_MASK_SET(AuxFlags_KB_CMD[AUX_SCAN_INDEX], BIT(index))) {
-			if (!Send2PortNWait(portnum, UpdateConfigAUXKB[index], 1)) {
-				if (UpdateConfigAUXKB[index] == 0xF3) {
+	for (index = 0x00; index < sizeof(UpdateConfigAUXKB); index++)
+	{
+		if (IS_MASK_SET(AuxFlags_KB_CMD[AUX_SCAN_INDEX], BIT(index)))
+		{
+			if (!Send2PortNWait(portnum, UpdateConfigAUXKB[index], 1))
+			{
+				if (UpdateConfigAUXKB[index] == 0xF3)
+				{
 					Send2PortNWait(portnum, Save_Typematic, 1);
-				} else if (UpdateConfigAUXKB[index] == 0xED) {
+				}
+				else if (UpdateConfigAUXKB[index] == 0xED)
+				{
 					Send2PortNWait(portnum, (Led_Data & 0x07), 1);
 				}
+
 				CLEAR_MASK(AuxFlags_KB_CMD[AUX_SCAN_INDEX], BIT(index));
 			}
 		}
@@ -1283,49 +1508,76 @@ void UpdateAUXKBDevice(void)
 void InitAUXDevice(void)
 {
 	/* device is keyboard */
-	if (IS_MASK_SET(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_KEYBOARD)) {
-		if (KeyboardDriverIn) {
-			if (AuxFlags_KB_CMD[AUX_SCAN_INDEX] == 0x00) {
+	if (IS_MASK_SET(AuxFlags[AUX_SCAN_INDEX], DEVICE_IS_KEYBOARD))
+	{
+		if (KeyboardDriverIn)
+		{
+			if (AuxFlags_KB_CMD[AUX_SCAN_INDEX] == 0x00)
+			{
 				ConfigExtKeyboard(AUX_SCAN_INDEX);
-			} else {
+			}
+			else
+			{
 				UpdateExtKeyboard(AUX_SCAN_INDEX);
 			}
+
 			CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
-		} else {
 		}
-	} else { /* device is mouse */
-		if (MouseDriverIn) {
-			if (MULPX_Multiplex) {
+		else
+		{
+		}
+	}
+	else     /* device is mouse */
+	{
+		if (MouseDriverIn)
+		{
+			if (MULPX_Multiplex)
+			{
 				AUXData_To_Host_nWait(0xAA, AUX_SCAN_INDEX);
 				AUXData_To_Host_nWait(0x00, AUX_SCAN_INDEX);
 				CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
 				SetPS2SkipScanTime(10);
-			} else {
-				if (SetIntellimouse(MS_DRIVER_TYPE, AUX_SCAN_INDEX)) {
-					if (ReadMouseID(AUX_SCAN_INDEX) == MS_DRIVER_TYPE) {
-						if (ConfigExtMouse(AUX_SCAN_INDEX)) {
+			}
+			else
+			{
+				if (SetIntellimouse(MS_DRIVER_TYPE, AUX_SCAN_INDEX))
+				{
+					if (ReadMouseID(AUX_SCAN_INDEX) == MS_DRIVER_TYPE)
+					{
+						if (ConfigExtMouse(AUX_SCAN_INDEX))
+						{
 							CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
-						} else {
+						}
+						else
+						{
 							/* device error */
 							AuxFlags[AUX_SCAN_INDEX] = 0x00;
 						}
-					} else {
+					}
+					else
+					{
 						SET_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_MS_DRIVER_NO_MATCH);
 						CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
 					}
-				} else {
+				}
+				else
+				{
 					/* device error */
 					AuxFlags[AUX_SCAN_INDEX] = 0x00;
 				}
 			}
-		} else {
-			if (MULPX_Multiplex) {
+		}
+		else
+		{
+			if (MULPX_Multiplex)
+			{
 				AUXData_To_Host_nWait(0xAA, AUX_SCAN_INDEX);
 				AUXData_To_Host_nWait(0x00, AUX_SCAN_INDEX);
 				CLEAR_MASK(AuxFlags[AUX_SCAN_INDEX], DEVICE_NEED_CONFIG);
 			}
 		}
 	}
+
 	PS2Deviceactive();
 	SetAUXScanIndexHS(AUXScanIndexFree);
 }
@@ -1347,41 +1599,55 @@ void TPOnlyLowLevelFunc(void)
 	BYTE index;
 
 	/* 10ms time base */
-	if (StartENAUXDevice) {
+	if (StartENAUXDevice)
+	{
 		StartENAUXDevice = 0;
 
 		/* PS2 data is pending */
-		if (MSPending == 0x33) {
+		if (MSPending == 0x33)
+		{
 			/* Exit */
 			return;
 		}
 
-		if (TPACKCounter != 0x00) {
+		if (TPACKCounter != 0x00)
+		{
 			return;
 		}
 
 		Hook_TPOnlyLowLevelFunc();
 
-		if (AUXInactiveCounter != 0x00) {
+		if (AUXInactiveCounter != 0x00)
+		{
 			AUXInactiveCounter--;
 			return;
-		} else {
-            //[51300_ps2] if (IS_MASK_SET(PSSTS1, SS) || IS_MASK_SET(PSSTS2, SS) ||
-            //[51300_ps2] IS_MASK_SET(PSSTS3, SS) || F_Service_PS2) {			
-			if (IS_MASK_SET(PSSTS1, SS) || F_Service_PS2) {
+		}
+		else
+		{
+			//[51300_ps2] if (IS_MASK_SET(PSSTS1, SS) || IS_MASK_SET(PSSTS2, SS) ||
+			//[51300_ps2] IS_MASK_SET(PSSTS3, SS) || F_Service_PS2) {
+			if (IS_MASK_SET(PSSTS1, SS) || F_Service_PS2)
+			{
 				return;
 			}
 		}
 
-		if (AUXInactiveCounter == 0x00) {
-			for (index = 0x00; index < 3; index++) {
-				if (IS_MASK_SET(AuxFlags2[index], DEVICE_NEED_DISABLED)) {
-					if (!Send2PortNWait(index, 0xF5, 1)) {
+		if (AUXInactiveCounter == 0x00)
+		{
+			for (index = 0x00; index < 3; index++)
+			{
+				if (IS_MASK_SET(AuxFlags2[index], DEVICE_NEED_DISABLED))
+				{
+					if (!Send2PortNWait(index, 0xF5, 1))
+					{
 						CLEAR_MASK(AuxFlags2[index], DEVICE_NEED_DISABLED);
 						SET_MASK(AuxFlags2[index], DEVICE_IS_DISABLED);
 					}
-				} else if (IS_MASK_SET(AuxFlags2[index], DEVICE_NEED_ENABLED)) {
-					if (!Send2PortNWait(index, 0xF4, 1)) {
+				}
+				else if (IS_MASK_SET(AuxFlags2[index], DEVICE_NEED_ENABLED))
+				{
+					if (!Send2PortNWait(index, 0xF4, 1))
+					{
 						CLEAR_MASK(AuxFlags2[index], DEVICE_NEED_ENABLED);
 						SET_MASK(AuxFlags2[index], DEVICE_IS_ENABLED);
 						PS2ReceiveMode_OneChannel(index, 0x00);
@@ -1409,11 +1675,13 @@ void ExternalAUXLowLevelFunc(void)
 	BYTE ISR2Temp;
 
 	/* 10ms time base */
-	if (StartENAUXDevice) {
+	if (StartENAUXDevice)
+	{
 		StartENAUXDevice = 0;
 
 		/* PS2 data is pending */
-		if (MSPending == 0x33) {
+		if (MSPending == 0x33)
+		{
 			/* Exit */
 			return;
 		}
@@ -1421,13 +1689,15 @@ void ExternalAUXLowLevelFunc(void)
 		EnableAUXDevice();
 
 		/* PS2 channel in inhibit. */
-		if (AUXInactiveCounter != 0x00) {
+		if (AUXInactiveCounter != 0x00)
+		{
 			/* Exit */
 			return;
 		}
 
 		/* EC skip to scan PS2 interface */
-		if (SKIP_AUX_SCAN_CUNT != 0x00) {
+		if (SKIP_AUX_SCAN_CUNT != 0x00)
+		{
 			return;
 		}
 
@@ -1435,42 +1705,59 @@ void ExternalAUXLowLevelFunc(void)
 		return;
 #endif
 
-        //[51300_ps2] if (IS_MASK_SET(PSSTS1, SS) || IS_MASK_SET(PSSTS2, SS) ||
-        //[51300_ps2]     IS_MASK_SET(PSSTS3, SS) || PS2StartBit == 1) {
-		if (IS_MASK_SET(PSSTS1, SS) || PS2StartBit == 1) {
+		//[51300_ps2] if (IS_MASK_SET(PSSTS1, SS) || IS_MASK_SET(PSSTS2, SS) ||
+		//[51300_ps2]     IS_MASK_SET(PSSTS3, SS) || PS2StartBit == 1) {
+		if (IS_MASK_SET(PSSTS1, SS) || PS2StartBit == 1)
+		{
 			AuxScanWDT++;
+
 			/* Interface watch dog for hot-plug  (1sec). */
-			if (AuxScanWDT > 100) {
+			if (AuxScanWDT > 100)
+			{
 				AuxScanWDT = 0x00;
 				PS2StartBit = 0;
-
 				AUXDevicePlugOutClearVariables();
 				PS2Deviceactive();
 
-				if (IS_MASK_SET(PSSTS1, SS) || PS2_SSIRQ_Channel == 0) {
+				if (IS_MASK_SET(PSSTS1, SS) || PS2_SSIRQ_Channel == 0)
+				{
 					PSCTL1 = PS2_InhibitMode;
-				} 
-			  #if 0   //[51300_ps2]	
-				else if (IS_MASK_SET(PSSTS2, SS) || PS2_SSIRQ_Channel == 1) {
-					PSCTL2 = PS2_InhibitMode;
-				} else if (IS_MASK_SET(PSSTS3, SS) || PS2_SSIRQ_Channel == 2) {
-					PSCTL3 = PS2_InhibitMode;					
 				}
-			  #endif  //[51300_ps2]		
-			}
-			return;
-		} else {
-			AuxScanWDT = 0x00;
 
+#if 0   //[51300_ps2]	
+				else if (IS_MASK_SET(PSSTS2, SS) || PS2_SSIRQ_Channel == 1)
+				{
+					PSCTL2 = PS2_InhibitMode;
+				}
+				else if (IS_MASK_SET(PSSTS3, SS) || PS2_SSIRQ_Channel == 2)
+				{
+					PSCTL3 = PS2_InhibitMode;
+				}
+
+#endif  //[51300_ps2]		
+			}
+
+			return;
+		}
+		else
+		{
+			AuxScanWDT = 0x00;
 			ISR2Temp = ISR2;
 			ISR2Temp &= (Int_PS2_0);
-			if (ISR2Temp != 0x00) {
+
+			if (ISR2Temp != 0x00)
+			{
 				return;
-			} else {
+			}
+			else
+			{
 				/* Any ps2 channel has getten data. */
-				if (F_Service_PS2) {
+				if (F_Service_PS2)
+				{
 					return;
-				} else {
+				}
+				else
+				{
 					PS2DeviceInactive();
 				}
 			}
@@ -1478,7 +1765,8 @@ void ExternalAUXLowLevelFunc(void)
 
 		PollingAUXDeviceCenter();
 
-		switch (ScanAUXStepIndex) {
+		switch (ScanAUXStepIndex)
+		{
 		case ScanAUXStep_ScanPort0:
 		case ScanAUXStep_ScanPort1:
 		case ScanAUXStep_ScanPort2:
@@ -1506,23 +1794,18 @@ void ExternalAUXLowLevelFunc(void)
 		case ScanAUXStep_CheckOK1:
 		case ScanAUXStep_CheckOK2:
 		case ScanAUXStep_CheckOK3:
-
 		case ScanAUXStep_InitFail0:
 		case ScanAUXStep_InitFail1:
 		case ScanAUXStep_InitFail2:
-
 		case ScanAUXStep_CheckTypeFail0:
 		case ScanAUXStep_CheckTypeFail1:
 		case ScanAUXStep_CheckTypeFail2:
-
 		case ScanAUXStep_Skip0:
 		case ScanAUXStep_Skip1:
 		case ScanAUXStep_Skip2:
-
 		case ScanAUXStep_WaitPort0:
 		case ScanAUXStep_WaitPort1:
 		case ScanAUXStep_WaitPort2:
-
 		default:
 			break;
 		}
@@ -1544,7 +1827,8 @@ void ExternalAUXLowLevelFunc(void)
 void ScanAUXDeviceStep(void)
 {
 	/* 10ms time base */
-	if (StartENAUXDevice) {
+	if (StartENAUXDevice)
+	{
 #if TouchPad_only
 		TPOnlyLowLevelFunc();
 #else
@@ -1567,35 +1851,54 @@ void ScanAUXDeviceStep(void)
  */
 void ScanAUXPortX(void)
 {
-	if (AUX_SCAN_INDEX_HS == AUXScanIndexInUse) {
-		if (AUX_SCAN_INDEX == 0x00) {
+	if (AUX_SCAN_INDEX_HS == AUXScanIndexInUse)
+	{
+		if (AUX_SCAN_INDEX == 0x00)
+		{
 			if ((PS2_Port0_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port0_Data_CtrlReg & 0xFB) != 0x00) {
+					(PS2_Port0_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				SetAUXScanIndexHS(AUXScanIndexFree);
 			}
-		} else if (AUX_SCAN_INDEX == 0x01) {
+		}
+		else if (AUX_SCAN_INDEX == 0x01)
+		{
 			if ((PS2_Port1_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port1_Data_CtrlReg & 0xFB) != 0x00) {
+					(PS2_Port1_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				SetAUXScanIndexHS(AUXScanIndexFree);
 			}
-		} else if (AUX_SCAN_INDEX == 0x02) {
+		}
+		else if (AUX_SCAN_INDEX == 0x02)
+		{
 			if ((PS2_Port2_CLK_CtrlReg & 0xFB) != 0x00 ||
-			    (PS2_Port2_Data_CtrlReg & 0xFB) != 0x00) {
+					(PS2_Port2_Data_CtrlReg & 0xFB) != 0x00)
+			{
 				SetAUXScanIndexHS(AUXScanIndexFree);
 			}
 		}
 
-		if (AUX_SCAN_INDEX_HS == AUXScanIndexFree) {
+		if (AUX_SCAN_INDEX_HS == AUXScanIndexFree)
+		{
 			ScanAUXStepIndex = ScanAUXStep_Skip + AUX_SCAN_INDEX;
-		} else {
+		}
+		else
+		{
 			ClearAUXScanTimeOutCunt();
-			if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_DISABLED)) {
+
+			if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_DISABLED))
+			{
 				ECSend2Port(AUX_SCAN_INDEX, 0xF5);
-			} else if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_ENABLED)) {
+			}
+			else if (IS_MASK_SET(AuxFlags2[AUX_SCAN_INDEX], DEVICE_NEED_ENABLED))
+			{
 				ECSend2Port(AUX_SCAN_INDEX, 0xF4);
-			} else {
+			}
+			else
+			{
 				ECSend2Port(AUX_SCAN_INDEX, 0xF1);
 			}
+
 			ScanAUXStepIndex = ScanAUXStep_WaitPort + AUX_SCAN_INDEX;
 		}
 	}
@@ -1615,13 +1918,16 @@ void ScanAUXPortX(void)
  */
 void EnableAUXDevice(void)
 {
-	if (AUXInactiveCounter != 0x00) {
-		if (--AUXInactiveCounter == 0x00) {
+	if (AUXInactiveCounter != 0x00)
+	{
+		if (--AUXInactiveCounter == 0x00)
+		{
 			PS2Deviceactive();
 		}
 	}
 
-	if (SKIP_AUX_SCAN_CUNT != 0x00) {
+	if (SKIP_AUX_SCAN_CUNT != 0x00)
+	{
 		SKIP_AUX_SCAN_CUNT--;
 	}
 }
@@ -1641,37 +1947,49 @@ void EnableAUXDevice(void)
 BYTE bExtAUXTimeOutCheck(BYTE channel, BYTE p_mode)
 {
 	BYTE result;
-
 	/* pre-set resutl is fail */
 	result = 0x01;
-
 	/* To enable 30ms time-out timer */
 	Enable_ETimer_T(30);
 
 	/* Wait PS2 transaction Done Status */
-	do {
+	do
+	{
 		/* Wait PS2 transaction Done */
 		if (IS_MASK_SET(*asPS2Struct[channel].ps2isr,
-				asPS2Struct[channel].ctrlbit)) {
-			if (p_mode == PS2_Transmission_Mode) {
+						asPS2Struct[channel].ctrlbit))
+		{
+			if (p_mode == PS2_Transmission_Mode)
+			{
 				for (PS2DataPinStatus = 0x00; PS2DataPinStatus < 5;
-				     PS2DataPinStatus++) {
-					if (channel == 2) {
+						PS2DataPinStatus++)
+				{
+					if (channel == 2)
+					{
 						/* DATA Line Status is high of ps2 port 2 */
-						if (IS_MASK_SET(GPDRF, BIT5)) {
+						if (IS_MASK_SET(GPDRF, BIT5))
+						{
 							break;
 						}
-					} else if (channel == 1) {
+					}
+					else if (channel == 1)
+					{
 						/* DATA Line Status is high of ps2 port 1 */
-						if (IS_MASK_SET(GPDRF, BIT3)) {
+						if (IS_MASK_SET(GPDRF, BIT3))
+						{
 							break;
 						}
-					} else if (channel == 0) {
+					}
+					else if (channel == 0)
+					{
 						/* DATA Line Status is high of ps2 port 0 */
-						if (IS_MASK_SET(GPDRF, BIT1)) {
+						if (IS_MASK_SET(GPDRF, BIT1))
+						{
 							break;
 						}
-					} else {
+					}
+					else
+					{
 					}
 
 					/* Delay 15.26 us */
@@ -1682,16 +2000,16 @@ BYTE bExtAUXTimeOutCheck(BYTE channel, BYTE p_mode)
 			*asPS2Struct[channel].ps2ctrl = PS2_InhibitMode;
 			PS2IFAck = *asPS2Struct[channel].ps2data;
 			result = 0x00;
-
 			/* Clear ISR */
 			*asPS2Struct[channel].ps2isr = asPS2Struct[channel].ctrlbit;
 			break;
 		}
+
 		/* waitting for overflow flag */
-	} while (Check_ETimer_T_Overflow() == ExTimerNoOverflow);
+	}
+	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow);
 
 	Stop_ETimer_T();
-
 	return (result);
 }
 
@@ -1713,11 +2031,16 @@ void ConfigExtKeyboard(BYTE portnum)
 {
 	BYTE index;
 
-	for (index = 0x00; index < sizeof(ConfigAUXKB); index++) {
-		if (!Send2PortNWait(portnum, ConfigAUXKB[index], 1)) {
-			if (ConfigAUXKB[index] == 0xF3) {
+	for (index = 0x00; index < sizeof(ConfigAUXKB); index++)
+	{
+		if (!Send2PortNWait(portnum, ConfigAUXKB[index], 1))
+		{
+			if (ConfigAUXKB[index] == 0xF3)
+			{
 				Send2PortNWait(portnum, Save_Typematic, 1);
-			} else if (ConfigAUXKB[index] == 0xED) {
+			}
+			else if (ConfigAUXKB[index] == 0xED)
+			{
 				Send2PortNWait(portnum, (Led_Data & 0x07), 1);
 			}
 		}
@@ -1739,11 +2062,16 @@ void ConfigExtKeyboard(BYTE portnum)
 BYTE EnableMouse(BYTE port)
 {
 	BYTE resault;
-	if (!Send2PortNWait(port, 0xF4, 1)) {
+
+	if (!Send2PortNWait(port, 0xF4, 1))
+	{
 		resault = 1;
-	} else {
+	}
+	else
+	{
 		resault = 0;
 	}
+
 	return (resault);
 }
 
@@ -1763,15 +2091,23 @@ BYTE EnableMouse(BYTE port)
 BYTE SetResolution(BYTE port, BYTE resolution)
 {
 	BYTE resault;
-	if (!Send2PortNWait(port, 0xE8, 1)) {
-		if (!Send2PortNWait(port, resolution, 1)) {
+
+	if (!Send2PortNWait(port, 0xE8, 1))
+	{
+		if (!Send2PortNWait(port, resolution, 1))
+		{
 			resault = 1;
-		} else {
+		}
+		else
+		{
 			resault = 0;
 		}
-	} else {
+	}
+	else
+	{
 		resault = 0;
 	}
+
 	return (resault);
 }
 
@@ -1791,15 +2127,23 @@ BYTE SetResolution(BYTE port, BYTE resolution)
 BYTE Setsamplerate(BYTE port, BYTE samplerate)
 {
 	BYTE resault;
-	if (!Send2PortNWait(port, 0xF3, 1)) {
-		if (!Send2PortNWait(port, samplerate, 1)) {
+
+	if (!Send2PortNWait(port, 0xF3, 1))
+	{
+		if (!Send2PortNWait(port, samplerate, 1))
+		{
 			resault = 1;
-		} else {
+		}
+		else
+		{
 			resault = 0;
 		}
-	} else {
+	}
+	else
+	{
 		resault = 0;
 	}
+
 	return (resault);
 }
 
@@ -1821,25 +2165,32 @@ BYTE SetIntellimouse(BYTE DriverType, BYTE port)
 {
 	BYTE index;
 	BYTE result;
-
 	/* pr-set OK */
 	result = 0x01;
 
-	if (DriverType == 3) {
-		for (index = 0x00; index < sizeof(Intellimouse_4Byte); index++) {
-			if (Setsamplerate(port, Intellimouse_4Byte[index]) == 0x00) {
-				result = 0x00;
-				break;
-			}
-		}
-	} else if (DriverType == 4) {
-		for (index = 0x00; index < sizeof(Intellimouse_5Byte); index++) {
-			if (Setsamplerate(port, Intellimouse_5Byte[index]) == 0x00) {
+	if (DriverType == 3)
+	{
+		for (index = 0x00; index < sizeof(Intellimouse_4Byte); index++)
+		{
+			if (Setsamplerate(port, Intellimouse_4Byte[index]) == 0x00)
+			{
 				result = 0x00;
 				break;
 			}
 		}
 	}
+	else if (DriverType == 4)
+	{
+		for (index = 0x00; index < sizeof(Intellimouse_5Byte); index++)
+		{
+			if (Setsamplerate(port, Intellimouse_5Byte[index]) == 0x00)
+			{
+				result = 0x00;
+				break;
+			}
+		}
+	}
+
 	return (result);
 }
 
@@ -1857,7 +2208,8 @@ BYTE SetIntellimouse(BYTE DriverType, BYTE port)
  */
 BYTE ReadMouseID(BYTE port)
 {
-	if (Send2PortNWait(port, 0xF2, 2) == 0x00) {
+	if (Send2PortNWait(port, 0xF2, 2) == 0x00)
+	{
 		return (PS2IFAck);
 	}
 
@@ -1880,11 +2232,14 @@ BYTE ConfigExtMouse(BYTE portnum)
 	BYTE result;
 	result = 0x00;
 
-	if (SetResolution(portnum, TPResolution)) {
-		if (EnableMouse(portnum)) {
+	if (SetResolution(portnum, TPResolution))
+	{
+		if (EnableMouse(portnum))
+		{
 			result = 0x01;
 		}
 	}
+
 	return (result);
 }
 
@@ -1902,36 +2257,51 @@ BYTE CheckAuxMux(void)
 {
 	BYTE current, data_byte;
 	current = 1;
-	if (KBHIData == 0xF0) { /* Data from Host is F0h */
+
+	if (KBHIData == 0xF0)   /* Data from Host is F0h */
+	{
 		MULPX_Mx_state2 = 1;
 		MULPX_Mx_state3 = 0;
 		current = 0; /* Do NOT clear State2 and State3 */
 		data_byte = 0xF0;
-	} else if (KBHIData == 0x56) { /* Data from Host is 56h */
-		if (MULPX_Mx_state2) { /* Current is State2 */
+	}
+	else if (KBHIData == 0x56)     /* Data from Host is 56h */
+	{
+		if (MULPX_Mx_state2)   /* Current is State2 */
+		{
 			MULPX_Mx_state2 = 0;
 			MULPX_Mx_state3 = 1;
 			current = 0;
 			data_byte = 0x56;
 		}
-	} else if (KBHIData == 0xA4) { /* Data from Host is A4h */
-		if (MULPX_Mx_state3) { /* Current is State3 */
+	}
+	else if (KBHIData == 0xA4)     /* Data from Host is A4h */
+	{
+		if (MULPX_Mx_state3)   /* Current is State3 */
+		{
 			MULPX_Multiplex = 1; /* Enable Activate Multiplex mode */
 			data_byte = 0x11; /* Return Version number */
 		}
-	} else if (KBHIData == 0xA5) { /* Data from Host is A5h. */
-		if (MULPX_Mx_state3) { /* Current is State3 */
+	}
+	else if (KBHIData == 0xA5)     /* Data from Host is A5h. */
+	{
+		if (MULPX_Mx_state3)   /* Current is State3 */
+		{
 			MULPX_Multiplex = 0; /* Reveret to Legacy Mode */
 			data_byte = 0x11; /* Return version number */
 		}
-	} else {
+	}
+	else
+	{
 		data_byte = KBHIData;
 	}
 
-	if (current) {
+	if (current)
+	{
 		MULPX_Mx_state2 = 0; /* Clear State2 and State3 */
 		MULPX_Mx_state3 = 0;
 	}
+
 	return (data_byte);
 }
 
@@ -1951,42 +2321,63 @@ BYTE CheckAuxMux(void)
  */
 void OnOffPS2Channel_X(BYTE portnum, BYTE active)
 {
-	if (portnum == 0x00) {
+	if (portnum == 0x00)
+	{
 		if ((PS2_Port0_CLK_CtrlReg & 0xFB) != 0x00 ||
-		    (PS2_Port0_Data_CtrlReg & 0xFB) != 0x00) {
+				(PS2_Port0_Data_CtrlReg & 0xFB) != 0x00)
+		{
 			/* If this channel isn't PS2 ALT function. return; */
 			return;
 		}
-	} else if (portnum == 0x01) {
+	}
+	else if (portnum == 0x01)
+	{
 		if ((PS2_Port1_CLK_CtrlReg & 0xFB) != 0x00 ||
-		    (PS2_Port1_Data_CtrlReg & 0xFB) != 0x00) {
+				(PS2_Port1_Data_CtrlReg & 0xFB) != 0x00)
+		{
 			/* If this channel isn't PS2 ALT function. return; */
 			return;
 		}
-	} else if (portnum == 0x02) {
+	}
+	else if (portnum == 0x02)
+	{
 		if ((PS2_Port2_CLK_CtrlReg & 0xFB) != 0x00 ||
-		    (PS2_Port2_Data_CtrlReg & 0xFB) != 0x00) {
+				(PS2_Port2_Data_CtrlReg & 0xFB) != 0x00)
+		{
 			/* If this channel isn't PS2 ALT function. return; */
 			return;
 		}
 	}
 
-	if (IS_MASK_SET(AuxFlags[portnum], DEVICE_IS_MOUSE)) {
-		if (MouseDriverIn) {
-			if (active == 0x00) {
+	if (IS_MASK_SET(AuxFlags[portnum], DEVICE_IS_MOUSE))
+	{
+		if (MouseDriverIn)
+		{
+			if (active == 0x00)
+			{
 				SET_MASK(AuxFlags2[portnum], DEVICE_NEED_DISABLED);
-			} else if (active == 0x01) {
+			}
+			else if (active == 0x01)
+			{
 				SET_MASK(AuxFlags2[portnum], DEVICE_NEED_ENABLED);
 			}
+
 			PS2_ReTryCunt = 0x00;
 		}
-	} else {
-		if (KeyboardDriverIn) {
-			if (active == 0x00) {
+	}
+	else
+	{
+		if (KeyboardDriverIn)
+		{
+			if (active == 0x00)
+			{
 				SET_MASK(AuxFlags2[portnum], DEVICE_NEED_DISABLED);
-			} else if (active == 0x01) {
+			}
+			else if (active == 0x01)
+			{
 				SET_MASK(AuxFlags2[portnum], DEVICE_NEED_ENABLED);
 			}
+
 			PS2_ReTryCunt = 0x00;
 		}
 	}
@@ -2008,17 +2399,28 @@ void SetOtherKBNeedUpdataFlag(BYTE KBCmd)
 {
 	BYTE index;
 
-	for (index = 0x00; index < 3; index++) {
-		if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD)) {
-			if (Main_KB_CHN != (index + 1)) {
-				if (IS_MASK_CLEAR(AuxFlags[index], DEVICE_NEED_CONFIG)) {
-					if (KBCmd == 0xED) {
+	for (index = 0x00; index < 3; index++)
+	{
+		if (IS_MASK_SET(AuxFlags[index], DEVICE_IS_KEYBOARD))
+		{
+			if (Main_KB_CHN != (index + 1))
+			{
+				if (IS_MASK_CLEAR(AuxFlags[index], DEVICE_NEED_CONFIG))
+				{
+					if (KBCmd == 0xED)
+					{
 						AuxFlags_KB_CMD[index] |= KB_CMD_0xED;
-					} else if (KBCmd == 0xF3) {
+					}
+					else if (KBCmd == 0xF3)
+					{
 						AuxFlags_KB_CMD[index] |= KB_CMD_0xF3;
-					} else if (KBCmd == 0xF4) {
+					}
+					else if (KBCmd == 0xF4)
+					{
 						AuxFlags_KB_CMD[index] |= KB_CMD_0xF4;
-					} else if (KBCmd == 0xF5) {
+					}
+					else if (KBCmd == 0xF5)
+					{
 						AuxFlags_KB_CMD[index] |= KB_CMD_0xF5;
 					}
 				}
@@ -2058,19 +2460,24 @@ void SetStartScanAUXFlag(void)
  */
 void AUXData_To_Host_nWait(BYTE data_byte, BYTE portnum)
 {
-	if (portnum != 0xFF) {
+	if (portnum != 0xFF)
+	{
 		AUXPortNum = portnum;
 	}
-	SendFromAux(data_byte);
 
+	SendFromAux(data_byte);
 	/* To enable 26ms time-out timer */
 	Enable_ETimer_T(26);
 
-	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
-		if (IS_MASK_CLEAR(KBHISR, OBF)) {
+	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
+	{
+		if (IS_MASK_CLEAR(KBHISR, OBF))
+		{
 			break;
 		}
-		if (IS_MASK_SET(KBHISR, IBF)) {
+
+		if (IS_MASK_SET(KBHISR, IBF))
+		{
 			break;
 		}
 	}
@@ -2092,7 +2499,8 @@ void AUXData_To_Host_nWait(BYTE data_byte, BYTE portnum)
  */
 void ReSendPS2PendingData(void)
 {
-	if (MSPending == 0x33) {
+	if (MSPending == 0x33)
+	{
 		F_Service_Send_PS2 = 1;
 	}
 }
@@ -2111,7 +2519,8 @@ void ReSendPS2PendingData(void)
  */
 void CheckNSetMainKBCHN(BYTE PortNum)
 {
-	if (Main_KB_CHN == 0x00) {
+	if (Main_KB_CHN == 0x00)
+	{
 		SET_MASK(AuxFlags[PortNum], DEVICE_IS_MAIN_KB);
 		Main_KB_CHN = PortNum + 1;
 	}
@@ -2131,7 +2540,8 @@ void CheckNSetMainKBCHN(BYTE PortNum)
  */
 void CheckNSetMainMSCHN(BYTE PortNum)
 {
-	if (Main_MOUSE_CHN == 0x00) {
+	if (Main_MOUSE_CHN == 0x00)
+	{
 		SET_MASK(AuxFlags[PortNum], DEVICE_IS_MAIN_MOUSE);
 		Main_MOUSE_CHN = PortNum + 1;
 	}
@@ -2274,7 +2684,6 @@ void PS2_PowerOff(void)
 	BYTE index;
 	ResetMSPendingData();
 	ClaerPS2IFPendingEvent();
-
 	ClearAUXScanTimeOutCunt();
 	SetAUXScanIndexHS(AUXScanIndexFree);
 	PS2_ReTryCunt = 0x00;
@@ -2283,27 +2692,31 @@ void PS2_PowerOff(void)
 	AUXInactiveCounter = 0;
 	StartENAUXDevice = 0;
 
-	for (index = 0x00; index < 3; index++) {
+	for (index = 0x00; index < 3; index++)
+	{
 		AuxFlags[index] = 0x00;
 		AuxFlags2[index] = 0x00;
 	}
 
 	if ((PS2_Port0_CLK_CtrlReg & 0xFB) == 0x00 &&
-	    (PS2_Port0_Data_CtrlReg & 0xFB) == 0x00) {
+			(PS2_Port0_Data_CtrlReg & 0xFB) == 0x00)
+	{
 		PS2_Port0_CLK_CtrlReg = OUTPUT + PULL_DW;
 		PS2_Port0_Data_CtrlReg = OUTPUT + PULL_DW;
 		SET_MASK(AuxFlags2[0], DEVICE_POWER_DOWN);
 	}
 
 	if ((PS2_Port1_CLK_CtrlReg & 0xFB) == 0x00 &&
-	    (PS2_Port1_Data_CtrlReg & 0xFB) == 0x00) {
+			(PS2_Port1_Data_CtrlReg & 0xFB) == 0x00)
+	{
 		PS2_Port1_CLK_CtrlReg = OUTPUT + PULL_DW;
 		PS2_Port1_Data_CtrlReg = OUTPUT + PULL_DW;
 		SET_MASK(AuxFlags2[1], DEVICE_POWER_DOWN);
 	}
 
 	if ((PS2_Port2_CLK_CtrlReg & 0xFB) == 0x00 &&
-	    (PS2_Port2_Data_CtrlReg & 0xFB) == 0x00) {
+			(PS2_Port2_Data_CtrlReg & 0xFB) == 0x00)
+	{
 		PS2_Port2_CLK_CtrlReg = OUTPUT + PULL_DW;
 		PS2_Port2_Data_CtrlReg = OUTPUT + PULL_DW;
 		SET_MASK(AuxFlags2[2], DEVICE_POWER_DOWN);
@@ -2325,19 +2738,23 @@ void PS2_PowerOff(void)
 void PS2_PowerOn(void)
 {
 	PS2DeviceInactive();
-	if (IS_MASK_SET(AuxFlags2[0], DEVICE_POWER_DOWN)) {
+
+	if (IS_MASK_SET(AuxFlags2[0], DEVICE_POWER_DOWN))
+	{
 		CLEAR_MASK(AuxFlags2[0], DEVICE_POWER_DOWN);
 		PS2_Port0_CLK_CtrlReg = ALT;
 		PS2_Port0_Data_CtrlReg = ALT;
 	}
 
-	if (IS_MASK_SET(AuxFlags2[1], DEVICE_POWER_DOWN)) {
+	if (IS_MASK_SET(AuxFlags2[1], DEVICE_POWER_DOWN))
+	{
 		CLEAR_MASK(AuxFlags2[1], DEVICE_POWER_DOWN);
 		PS2_Port1_CLK_CtrlReg = ALT;
 		PS2_Port1_Data_CtrlReg = ALT;
 	}
 
-	if (IS_MASK_SET(AuxFlags2[2], DEVICE_POWER_DOWN)) {
+	if (IS_MASK_SET(AuxFlags2[2], DEVICE_POWER_DOWN))
+	{
 		CLEAR_MASK(AuxFlags2[2], DEVICE_POWER_DOWN);
 		PS2_Port2_CLK_CtrlReg = ALT;
 		PS2_Port2_Data_CtrlReg = ALT;
@@ -2395,9 +2812,10 @@ BYTE WaitECSend2PortACK(BYTE PortNum)
 {
 	BYTE timeout;
 	BYTE channel;
-
 	timeout = 0x00;
-	if (AuxFlags[PortNum] == 0x00) {
+
+	if (AuxFlags[PortNum] == 0x00)
+	{
 		return (timeout);
 	}
 
@@ -2405,12 +2823,16 @@ BYTE WaitECSend2PortACK(BYTE PortNum)
 	Enable_ETimer_T(85);
 
 	/* waitting for overflow flag */
-	while (1) {
+	while (1)
+	{
 		/* Wait PS2 transaction Done Status */
-		if (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
-			if (F_Service_PS2) {
+		if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
+		{
+			if (F_Service_PS2)
+			{
 				/* Send command to device and transmit done. */
-				if (SendtoAUXFlag) {
+				if (SendtoAUXFlag)
+				{
 					/* Clear main service flag */
 					F_Service_PS2 = 0;
 					SendtoAUXFlag = 0;
@@ -2418,7 +2840,9 @@ BYTE WaitECSend2PortACK(BYTE PortNum)
 					PS2_IRQ_Channel = 0xFF;
 					PS2ReceiveMode_OneChannel(PortNum, 0x00);
 					ClearAUXScanTimeOutCunt();
-				} else {
+				}
+				else
+				{
 					channel = PS2_IRQ_Channel;
 					/* Clear main service flag */
 					F_Service_PS2 = 0;
@@ -2429,7 +2853,9 @@ BYTE WaitECSend2PortACK(BYTE PortNum)
 					break;
 				}
 			}
-		} else {
+		}
+		else
+		{
 			/* overflow */
 			timeout = 0x01;
 			break;
@@ -2437,7 +2863,6 @@ BYTE WaitECSend2PortACK(BYTE PortNum)
 	}
 
 	Stop_ETimer_T();
-
 	return (timeout);
 }
 
@@ -2459,11 +2884,14 @@ void WaitPS2DeviceACK(BYTE PortNum)
 	Enable_ETimer_T(40);
 
 	/* waitting for overflow flag */
-	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow) {
+	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
+	{
 		/* Wait PS2 transaction Done Status */
-		if (F_Service_PS2) {
+		if (F_Service_PS2)
+		{
 			/* Send command to device and transmit done. */
-			if (SendtoAUXFlag) {
+			if (SendtoAUXFlag)
+			{
 				/* Clear main service flag */
 				F_Service_PS2 = 0;
 				SendtoAUXFlag = 0;
@@ -2471,7 +2899,9 @@ void WaitPS2DeviceACK(BYTE PortNum)
 				PS2_IRQ_Channel = 0xFF;
 				PS2ReceiveMode_OneChannel(PortNum, 0x00);
 				ClearAUXScanTimeOutCunt();
-			} else {
+			}
+			else
+			{
 				/* Receive transmit done. */
 				break;
 			}
@@ -2498,13 +2928,14 @@ void WaitPS2DeviceACK(BYTE PortNum)
 BYTE PS2CheckPendingISR(void)
 {
 	BYTE pending;
-
 	/* Pre-clear pending flag. */
 	pending = 0x00;
 
-  if (IS_MASK_SET(PSSTS1, TDS)) {
+	if (IS_MASK_SET(PSSTS1, TDS))
+	{
 		if (IS_MASK_SET(IER2, Int_PS2_0) && IS_MASK_CLEAR(ISR2, Int_PS2_0) &&
-		    (PSCTL1 == PS2_ReceiveMode)) {
+				(PSCTL1 == PS2_ReceiveMode))
+		{
 			IRQ_INT20_PS2Interrupt0();
 			pending = 0x01;
 		}
@@ -2579,16 +3010,20 @@ void KBCmdAckByteCunt(BYTE ackcunt)
 void service_PS2_data(void)
 {
 #if PS2_interface
+
 	if (IS_MASK_SET(KBHISR, OBF) || IS_MASK_SET(KBHISR, IBF))
-	/* if(IS_MASK_SET(KBHISR,OBF)) */
+		/* if(IS_MASK_SET(KBHISR,OBF)) */
 	{
 		SetPS2InhibitTime(InactiveTime);
 		return;
 	}
 
-	if (TPACKCounter != 0x00) {
+	if (TPACKCounter != 0x00)
+	{
 		TPACKCounter--;
-	} else {
+	}
+	else
+	{
 		/* For internal TB disable */
 #ifdef Hook_Func_DisableTP
 		if (Ccb42_DISAB_AUX || (Hook_DisableInternalTB() == InternalTB_Disable))
@@ -2603,15 +3038,19 @@ void service_PS2_data(void)
 
 	SendFromAux(MousePendingBuf);
 
-	if (MULPX_Multiplex) {
+	if (MULPX_Multiplex)
+	{
 		/* Enable all ps2 interface */
 		PS2Deviceactive();
 		SetPS2SkipScanTime(MSSkipScanAUXTime);
-	} else {
+	}
+	else
+	{
 		/* Enable all ps2 interface */
 		PS2Deviceactive();
 		SetPS2InhibitTime(InactiveTime);
 	}
+
 	ResetMSPendingData();
 #endif
 }
@@ -2629,12 +3068,14 @@ void service_ps2(void)
 {
 #if PS2_interface
 	BYTE channel;
-
 	channel = PS2_IRQ_Channel;
-	if (channel != 0xFF) {
+
+	if (channel != 0xFF)
+	{
 		Hook_service_ps2(channel, PS2PortxData[channel]);
 		PS2_IRQ_Channel = 0xFF;
 		SendAUXData(channel);
 	}
+
 #endif
 }

@@ -26,9 +26,8 @@ static void OEM_BOOTBLOCK BBK_InitTimers(void);
 //----------------------------------------------------------------------------
 void OEM_BOOTBLOCK bbk_main(void)
 {
-    BBK_DisableAllInterrupt();
-    _init_sp_();
-
+	BBK_DisableAllInterrupt();
+	_init_sp_();
 #ifdef PWRSW_8S_HWRST_SUPPORT   //
 	pwr_btn_hw_reset(PWRSW_8S_HWRST_SUPPORT);
 #endif
@@ -47,15 +46,17 @@ void OEM_BOOTBLOCK bbk_main(void)
 	//  //From Normal Main(0x2000) to End(0x1F7FD),Compare with 0x1F7FE,0x1F7FF
 	//BBK_CacheDma(0,BBK_CalculateChkSumbyIndirect);
 	BBK_Direct_Map_Core_Flash1();
-//#if (EC_CODE_SIZE == EC_128KB)
-//	if (BBK_CalculateChkSumbyIndirect(0x2000,0x1F7FD,0x1F7FE,0x1F7FF)!=0x0000)
-//#else
+
+	//#if (EC_CODE_SIZE == EC_128KB)
+	//	if (BBK_CalculateChkSumbyIndirect(0x2000,0x1F7FD,0x1F7FE,0x1F7FF)!=0x0000)
+	//#else
 	if (BBK_CalculateChkSumbyIndirect(0x2000,0x3F7FD,0x3F7FE,0x3F7FF)!=0x0000)
-//#endif
+		//#endif
 	{
 		BBK_DisableCacheDma();
 		BBK_CheckSumFailProcess();
 	}
+
 	BBK_DisableCacheDma();
 	//
 #endif
@@ -71,14 +72,14 @@ void OEM_BOOTBLOCK bbk_main(void)
 
 void OEM_BOOTBLOCK BBK_EC_Indirect_Selection(BYTE selection)
 {
-    if(selection==SPI_selection_internal)   /* Internal */
-    {
-        EC_Indirect_Selection = 0x4F;
-    }
-    else                                    /* external */
-    {
-        EC_Indirect_Selection = 0x0F;
-    }
+	if (selection==SPI_selection_internal)  /* Internal */
+	{
+		EC_Indirect_Selection = 0x4F;
+	}
+	else                                    /* external */
+	{
+		EC_Indirect_Selection = 0x0F;
+	}
 }
 
 
@@ -102,17 +103,14 @@ void OEM_BOOTBLOCK BBK_Mirror_SPITriState(void)
 static void OEM_BOOTBLOCK BBK_InitTimers(void)
 {
 	/* setup ET4 for 1ms timer */
-
-    /* Prescaler 32.768KHz */
-    ET1PSR = ETPS_32_768_KHz;
-
-
+	/* Prescaler 32.768KHz */
+	ET1PSR = ETPS_32_768_KHz;
 	/* 1ms of 32.768KHz */
 	ET1CNTLHR = 0x00;
 	ET1CNTLLR = 32;
-    ET4PSR = ETPS_32_768_KHz;
-    /* 5ms of 32.768KHz */
-    ET4CNTLLR = 32 * 5;
+	ET4PSR = ETPS_32_768_KHz;
+	/* 5ms of 32.768KHz */
+	ET4CNTLLR = 32 * 5;
 	Timer1msCounter = 0x00;
 }
 
@@ -207,7 +205,7 @@ const BYTE OEM_BOOTBLOCK BBK_initsio_table[]=
 	0x62,0x03,
 	0x63,0x80,  // BRAMLD address is 0x380 (index) and 0x381 (data)
 	0xF3,0x80,  // BRAMLD address is 0x380 (index) and 0x381 (data) +20121208 for 8528 mailbox
-//#if (EC80PortDebug)   // 20120405_1
+	//#if (EC80PortDebug)   // 20120405_1
 #if (SUPPORT_SIO_BRAMP80)   // 20120405_1
 	0xF3,(EC_P80_Value|0x80),  // P80 begin index of logical device     P80 value begin of BRAM
 	0xF4,EC_P80_Value,  // P80 end index of logical device      P80 value end of BRAM
@@ -230,7 +228,7 @@ const BYTE OEM_BOOTBLOCK BBK_initsio_table[]=
 void OEM_BOOTBLOCK BBK_InitSio(void)
 {
 	//BYTE code * data_pntr;
-    const CBYTE *data_pntr;
+	const CBYTE *data_pntr;
 	BYTE cnt;
 	SET_MASK(LSIOHA,LKCFG);
 	SET_MASK(IBMAE,CFGAE);
@@ -269,14 +267,14 @@ void OEM_BOOTBLOCK BBK_InitSio(void)
 //----------------------------------------------------------------------------
 void OEM_BOOTBLOCK BBK_InitClearInternalRam(void)
 {
-//	IIBYTE *iibRamIndex;
-//	iibRamIndex = 0x20;
-//
-//	while (iibRamIndex<0xC0)        // Clear internal RAM (0x20~0xBF)
-//	{
-//		*iibRamIndex=0;
-//		iibRamIndex ++;
-//	}
+	//	IIBYTE *iibRamIndex;
+	//	iibRamIndex = 0x20;
+	//
+	//	while (iibRamIndex<0xC0)        // Clear internal RAM (0x20~0xBF)
+	//	{
+	//		*iibRamIndex=0;
+	//		iibRamIndex ++;
+	//	}
 }
 
 //----------------------------------------------------------------------------
@@ -285,21 +283,21 @@ void OEM_BOOTBLOCK BBK_InitClearInternalRam(void)
 //----------------------------------------------------------------------------
 void OEM_BOOTBLOCK BBK_InitClearExternalRam(void)
 {
-//	Tmp_XPntr = 0X00;
-//
-//	while (Tmp_XPntr<0x1000) // Clear external ram (0x000~0xFFF)
-//	{
-//		*Tmp_XPntr=0;
-//		Tmp_XPntr ++;
-//	}
-//
-//	Tmp_XPntr = 0X9000;
-//
-//	while (Tmp_XPntr<0x9800) // Clear external ram (0x9000~0x97FF)
-//	{
-//		*Tmp_XPntr=0;
-//		Tmp_XPntr ++;
-//	}
+	//	Tmp_XPntr = 0X00;
+	//
+	//	while (Tmp_XPntr<0x1000) // Clear external ram (0x000~0xFFF)
+	//	{
+	//		*Tmp_XPntr=0;
+	//		Tmp_XPntr ++;
+	//	}
+	//
+	//	Tmp_XPntr = 0X9000;
+	//
+	//	while (Tmp_XPntr<0x9800) // Clear external ram (0x9000~0x97FF)
+	//	{
+	//		*Tmp_XPntr=0;
+	//		Tmp_XPntr ++;
+	//	}
 }
 
 void OEM_BOOTBLOCK BBK_ACPI(void)
@@ -317,10 +315,10 @@ void OEM_BOOTBLOCK BBK_ACPI(void)
 //-----------------------------------------------------------------
 void OEM_BOOTBLOCK BBK_CacheDma(BYTE num,DWORD addr)
 {
-     	SCRA0H = 0x80;
-        SCRA0L = 0x00;
-        SCRA0M = (unsigned char)((addr & 0x0000FC00) >> 8);
-        SCRA0H = (unsigned char)((addr & 0x00FF0000) >> 16);
+	SCRA0H = 0x80;
+	SCRA0L = 0x00;
+	SCRA0M = (unsigned char)((addr & 0x0000FC00) >> 8);
+	SCRA0H = (unsigned char)((addr & 0x00FF0000) >> 16);
 }
 
 void OEM_BOOTBLOCK BBK_DisableCacheDma(void)
@@ -363,11 +361,11 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 	SPIID = 0x33;
 	BBK_Direct_Map_Core_Flash1();
 	BBK_SPI_Read_ID();
-//#if (EC_CODE_SIZE == EC_128KB)
-//	SPIAddrCycle[0] = 0x01;
-//#else
+	//#if (EC_CODE_SIZE == EC_128KB)
+	//	SPIAddrCycle[0] = 0x01;
+	//#else
 	SPIAddrCycle[0] = 0x03;
-//#endif
+	//#endif
 	SPIAddrCycle[1] = 0xFF;
 	SPIAddrCycle[2] = 0x00;
 	SPIDataPointer = SPIBuffer;
@@ -393,11 +391,11 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 		//BBK_CacheDma(0,BBK_SPI_Write_Enable);
 		BBK_SPI_Write_Enable_ctrl(1);
 		SPIAEraseCmd = SPICmd_Erase1KByte;
-//#if (EC_CODE_SIZE == EC_128KB)
-//		SPIAddrCycle[0] = 0x01;
-//#else
+		//#if (EC_CODE_SIZE == EC_128KB)
+		//		SPIAddrCycle[0] = 0x01;
+		//#else
 		SPIAddrCycle[0] = 0x03;
-//#endif
+		//#endif
 		SPIAddrCycle[1] = 0xFC;
 		SPIAddrCycle[2] = 0x00;
 		//BBK_CacheDma(0,BBK_SPI_Erase);
@@ -406,11 +404,11 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 		//BBK_SPI_Write_Enable();
 		BBK_SPI_Write_Enable_ctrl(1);
 		SPIDataPointer = SPIBuffer;
-//#if (EC_CODE_SIZE == EC_128KB)
-//		SPIAddrCycle[0] = 0x01;
-//#else
+		//#if (EC_CODE_SIZE == EC_128KB)
+		//		SPIAddrCycle[0] = 0x01;
+		//#else
 		SPIAddrCycle[0] = 0x03;
-//#endif
+		//#endif
 		SPIAddrCycle[1] = 0xFF;
 		SPIAddrCycle[2] = 0x00;
 		//BBK_CacheDma(0,BBK_SPI_Write_256Bytes);

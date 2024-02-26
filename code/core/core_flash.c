@@ -52,63 +52,84 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 	RamcodeCmd = 0x00;
 	RamcodeSend = 0x00;
 	PM1DO = 0x33;		/* ACK */
-	while (1) {
-		if ( IS_MASK_SET(KBHISR, IBF)) {
+
+	while (1)
+	{
+		if (IS_MASK_SET(KBHISR, IBF))
+		{
 			RamcodeCmd = KBHIDIR;
 			continue;
 		}
-		if ( IS_MASK_CLEAR(PM1STS, P_IBF) ) continue;
-		if ( IS_MASK_CLEAR(PM1STS, P_C_D) ) continue;
+
+		if (IS_MASK_CLEAR(PM1STS, P_IBF)) { continue; }
+
+		if (IS_MASK_CLEAR(PM1STS, P_C_D)) { continue; }
+
 		RamcodeCmd = PM1DI;
 
-		if (RamcodeSend == 1) {
+		if (RamcodeSend == 1)
+		{
 			ECINDDR = RamcodeCmd;
 			RamcodeSend = 0x00;
 			continue;
 		}
 
-		if (RamcodeCmd == 0x01) {
+		if (RamcodeCmd == 0x01)
+		{
 			//ECINDAR3 = EC_Indirect_Selection;   /* Enter follow mode */
 			ECINDAR3 = 0x4F;
 			ECINDAR2 = 0xFF;
 			ECINDAR1 = 0xFE;
 			ECINDAR0 = 0x00;   		/* FFFFExx = 0xFF */
 			ECINDDR = 0x00;			/* SCE# high level */
-		} else if (RamcodeCmd == 0x02) {
+		}
+		else if (RamcodeCmd == 0x02)
+		{
 			/* Send SPI command */
 			ECINDAR1 = 0xFD;
 			RamcodeSend = 1;
-		} else if (RamcodeCmd == 0x03) {
+		}
+		else if (RamcodeCmd == 0x03)
+		{
 			/* write byte to spi */
 			RamcodeSend = 1;
-		} else if (RamcodeCmd == 0x04) {
+		}
+		else if (RamcodeCmd == 0x04)
+		{
 			/* while(IS_MASK_SET(PM1STS,P_OBF)); */
 			PM1DO = ECINDDR;			/* Read byte from spi */
-		} else if (RamcodeCmd == 0x05) {
+		}
+		else if (RamcodeCmd == 0x05)
+		{
 			//ECINDAR3 = 0x00;     	/* Exit follow mode */
 			ECINDAR3 = 0x40;     	/* Exit follow mode */
 			ECINDAR2 = 0x00;
 		}
-		#if 0	// no support jump main
+
+#if 0	// no support jump main
 		else if (RamcodeCmd == 0xFC)
 		{
 			WinFlashMark = 0x33;
 			break;
 		}
-		#endif
+
+#endif
 		//else if (RamcodeCmd==0xFD)
 		//{
 		//	ETWCFG=EWDKEYEN;		/* enable external WDT key */
 		//	EWDKEYR=0xFF;				/* external WDT reset */
 		//	while (1);				/* Wait for watch dog time-out */
 		//}
-		else if (RamcodeCmd == 0xFE) {
+		else if (RamcodeCmd == 0xFE)
+		{
 			BRAM[63]=0x55;
 			ETWCFG = EWDKEYEN;  	  /* enable external WDT key */
 			EWDKEYR = 0xFF;         /* external WDT reset */
+
 			while (1);				/* Wait for watch dog time-out */
 		}
 	}
+
 	/*
 	 * for(RamcodeCmd=0x00; RamcodeCmd<DM_MAX_NUM; RamcodeCmd++)
 	 * {
@@ -116,13 +137,12 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 	 * }
 	 */
 	RamcodeCmd = 0x00;
-
 	/* reset immu */
 	//Reset_Immu_Tag_Sram();
 	/* immu_reset_ext(); */
-	#if 0	// no support jump main
+#if 0	// no support jump main
 	main();                         /* return to main */
-	#endif
+#endif
 }
 #endif
 /**
@@ -160,22 +180,25 @@ void ITE_Flash_Utility(void)
  * ****************************************************************************
  */
 void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
-			WORD length, BYTE *bufferindex)
+						WORD length, BYTE *bufferindex)
 {
 	//
 	// function direct map
 	//
 	BYTE ECINDAR3_Store;
 	BYTE FLHCTRL3R_Store;
-
 	ECINDAR3_Store = ECINDAR3;
 	FLHCTRL3R_Store = FLHCTRL3R;
 
 	if (selection == SPI_selection_internal ||
-	    selection == SPI_selection_external) {
-		if (selection == SPI_selection_internal) { // internal
+			selection == SPI_selection_external)
+	{
+		if (selection == SPI_selection_internal)   // internal
+		{
 			ECINDAR3 = 0x40;
-		} else { // external
+		}
+		else     // external
+		{
 			ECINDAR3 = 0x00;
 			CLEAR_MASK(FLHCTRL3R, BIT0);
 		}
@@ -184,17 +207,21 @@ void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
 		ECINDAR1 = add1;
 		ECINDAR0 = add0;
 
-		while (length) {
+		while (length)
+		{
 			ECINDAR2 = add2; // start address
 			ECINDAR1 = add1;
 			ECINDAR0 = add0;
 			*bufferindex = ECINDDR;
 
-			if (++add0 == 0x00) {
-				if (++add1 == 0x00) {
+			if (++add0 == 0x00)
+			{
+				if (++add1 == 0x00)
+				{
 					add2++;
 				}
 			}
+
 			bufferindex++; // external ram pointer ++
 			length--;
 		}
@@ -219,9 +246,12 @@ void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
  */
 void Init_EC_Indirect_Selection(BYTE selection)
 {
-	if (selection == SPI_selection_internal) { /* Internal */
+	if (selection == SPI_selection_internal)   /* Internal */
+	{
 		EC_Indirect_Selection = 0x4F;
-	} else { /* external */
+	}
+	else     /* external */
+	{
 		EC_Indirect_Selection = 0x0F;
 	}
 }
@@ -298,7 +328,6 @@ void CORE_FLASH_CODE enter_follow_mode(void)
 	ECINDAR3 = EC_Indirect_Selection;
 	ECINDAR2 = 0xFF;
 	ECINDAR0 = 0x00; // FFFFExx = 0xFF
-
 	ECINDAR1 = 0xFE;
 	ECINDDR = 0xFF; // SCE# high level
 }
@@ -323,8 +352,10 @@ void CORE_FLASH_CODE spi_cmd(unsigned char Cmd)
 //*****************************************************************************
 void CORE_FLASH_CODE spi_wait(unsigned char and_status,unsigned char expected_value)
 {
-	while (1) { // waiting spi free
-		if ((ECINDDR & and_status) == expected_value) {
+	while (1)   // waiting spi free
+	{
+		if ((ECINDDR & and_status) == expected_value)
+		{
 			break;
 		}
 	}
@@ -334,25 +365,37 @@ void CORE_FLASH_CODE spi_wait(unsigned char and_status,unsigned char expected_va
 void CORE_FLASH_CODE spi_write_enable_disable(unsigned char Ctrl)
 {
 	enter_follow_mode();
-
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
-	if (Ctrl) {
+
+	if (Ctrl)
+	{
 		spi_cmd(SPICmd_WREN); // Write enable
-	} else {
+	}
+	else
+	{
 		spi_cmd(SPICmd_WRDI); // Write disable
 	}
-	if (Ctrl) {
-		if (SPIID == SSTID) {
+
+	if (Ctrl)
+	{
+		if (SPIID == SSTID)
+		{
 			spi_cmd(SPICmd_EWSR); // Enable Write Status Register
 		}
 	}
+
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
-	if (Ctrl) {
+
+	if (Ctrl)
+	{
 		spi_wait((SPIStatus_WEL + SPIStatus_BUSY),SPIStatus_WEL);
-	} else {
+	}
+	else
+	{
 		spi_wait((SPIStatus_WEL + SPIStatus_BUSY),0x00);
 	}
+
 	exit_follow_mode();
 }
 
@@ -360,13 +403,15 @@ void CORE_FLASH_CODE spi_write_enable_disable(unsigned char Ctrl)
 void CORE_FLASH_CODE spi_write_status(unsigned char status)
 {
 	enter_follow_mode();
-
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	spi_cmd(SPICmd_WREN); // Write enable
-	if (SPIID == SSTID) {
+
+	if (SPIID == SSTID)
+	{
 		spi_cmd(SPICmd_EWSR); // Enable Write Status Register
 	}
+
 	spi_cmd(SPICmd_WRSR); // Enable Write Status Register
 	ECINDDR = SPIWriteStatus;       // Write SPIWriteStatus to spi status register
 	spi_cmd(SPICmd_ReadStatus); // Enable Write Status Register
@@ -380,15 +425,12 @@ void CORE_FLASH_CODE spi_write_status(unsigned char status)
 void CORE_FLASH_CODE spi_erase(unsigned char ucSPIEraseCmd, unsigned long ulSPIAddress)
 {
 	enter_follow_mode();
-
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait((SPIStatus_BUSY + SPIStatus_WEL),SPIStatus_WriteEnable);
 	spi_cmd(ucSPIEraseCmd); // SPIAEraseCmd;   // Send erase command
-
 	ECINDDR = ((ulSPIAddress >> 16) & 0xFF);
 	ECINDDR = ((ulSPIAddress >> 8) & 0xFF);
 	ECINDDR = (ulSPIAddress & 0xFF);
-
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();
@@ -398,17 +440,13 @@ void CORE_FLASH_CODE spi_erase(unsigned char ucSPIEraseCmd, unsigned long ulSPIA
 void CORE_FLASH_CODE SPI_Exit4BMode(void)
 {
 	CLEAR_MASK(FLHCTRL3R, BIT0); // Enable spi interface
-
 	// Enable follow mode for external spi
 	ECINDAR3 = 0xCF; // Select external spi
 	ECINDAR2 = 0xFF;
 	ECINDAR0 = 0x00;
-
 	// Send command EX4B
 	spi_cmd(_EX4B);
-
 	ECINDAR3 = EC_Indirect_Selection & 0xF0; // Exit follow mode
-
 	SET_MASK(FLHCTRL3R, BIT0); // Disable spi interface
 }
 
@@ -428,14 +466,16 @@ __attribute__((optimize("O0"))) void CORE_FLASH_CODE
 SPI_Write_Word(unsigned char *data_buf, unsigned char data_length, unsigned long ulSPIAddress)
 {
 	enter_follow_mode();
-
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	SPIIndex = 0x00;
-	do {
+
+	do
+	{
 		spi_cmd(SPICmd_AAIWordProgram); // Send Program word command
 
-		if (SPIIndex == 0) {
+		if (SPIIndex == 0)
+		{
 			ECINDDR = ((ulSPIAddress >> 16) & 0xFF);
 			ECINDDR = ((ulSPIAddress >> 8) & 0xFF);
 			ECINDDR = (ulSPIAddress & 0xFF);
@@ -447,10 +487,10 @@ SPI_Write_Word(unsigned char *data_buf, unsigned char data_length, unsigned long
 		ECINDDR = *data_buf;
 		SPIIndex++;
 		data_buf++;
-
 		spi_cmd(SPICmd_ReadStatus); // Read Status Register
 		spi_wait(SPIStatus_BUSY,0x00);
-	} while (SPIIndex != data_length); // Send 256 bytes
+	}
+	while (SPIIndex != data_length);   // Send 256 bytes
 
 	exit_follow_mode();
 }
@@ -473,10 +513,12 @@ SPI_Write_256Bytes(unsigned char *data_buf, unsigned long ulSPIAddress)
 		ECINDDR = *data_buf;
 		SPIIndex++;
 		data_buf++;
+
 		if ((SPIIndex%2)==0x00)
 		{
 			spi_cmd(SPICmd_ReadStatus);
 			spi_wait(SPIStatus_BUSY,0x00);
+
 			if (SPIIndex!=0x00)
 			{
 				spi_cmd(SPICmd_AAIWordProgram);
@@ -484,8 +526,8 @@ SPI_Write_256Bytes(unsigned char *data_buf, unsigned long ulSPIAddress)
 		}
 	}
 	while (SPIIndex!=0x00); 				// Send 256 bytes
-	spi_cmd(SPICmd_WRDI);
 
+	spi_cmd(SPICmd_WRDI);
 	WNCKR = 0x00;					// Delay 15.26 us
 	WNCKR = 0x00;					// Delay 15.26 us
 	WNCKR = 0x00;					// Delay 15.26 us
@@ -525,7 +567,6 @@ void CORE_FLASH_CODE3 enter_follow_mode3(void)
 	ECINDAR3 = EC_Indirect_Selection;
 	ECINDAR2 = 0xFF;
 	ECINDAR0 = 0x00; // FFFFExx = 0xFF
-
 	ECINDAR1 = 0xFE;
 	ECINDDR = 0xFF; // SCE# high level
 }
@@ -550,8 +591,10 @@ void CORE_FLASH_CODE3 spi_cmd3(unsigned char Cmd)
 //*****************************************************************************
 void CORE_FLASH_CODE3 spi_wait3(unsigned char and_status,unsigned char expected_value)
 {
-	while (1) { // waiting spi free
-		if ((ECINDDR & and_status) == expected_value) {
+	while (1)   // waiting spi free
+	{
+		if ((ECINDDR & and_status) == expected_value)
+		{
 			break;
 		}
 	}
@@ -570,8 +613,8 @@ void CORE_FLASH_CODE3 spi_read_id(void)
 	{
 		SPIIDBuf[SPIIndex] = ECINDDR;
 	}
-	SPIID = SPIIDBuf[0];
 
+	SPIID = SPIIDBuf[0];
 	spi_cmd3(SPICmd_ReadStatus);// Read Status Register
 	spi_wait3(SPIStatus_BUSY,0);
 	exit_follow_mode3();
@@ -615,6 +658,7 @@ void CORE_FLASH_CODE3 SPI_Read_256Bytes(unsigned char *data_buf,  unsigned long 
 	ECINDDR = (ulSPIAddress & 0xFF);
 	*SPIDataPointer = ECINDDR;
 	SPIIndex = 0x00;
+
 	do
 	{
 		*SPIDataPointer = ECINDDR;;
@@ -687,7 +731,7 @@ Register
 #if 0
 //tony test use
 __attribute__((optimize("O0")))
-void __attribute__ ((section (".core_flash_reset_immu"))) flash_update_loop(void)
+void __attribute__((section(".core_flash_reset_immu"))) flash_update_loop(void)
 {
 	/*
 	set 1020 bit5
@@ -696,16 +740,13 @@ void __attribute__ ((section (".core_flash_reset_immu"))) flash_update_loop(void
 
 	loop wait KBHIDIR = 0xFF
 	check 2294h bit0 , 1: program
-        	           0: not program
-        */
-
-	#if 1
-
+	    	           0: not program
+	    */
+#if 1
 	KBHIKDOR = 0xFA;	//jump to sram and return FA to host
-
 	GPDRA = 0x09;
 
-	while(KBHIDIR != 0xFF)	//wait KBHIDIR = 0xFF
+	while (KBHIDIR != 0xFF)	//wait KBHIDIR = 0xFF
 	{
 		BSRAM94++;
 		GPDRA++;
@@ -713,26 +754,24 @@ void __attribute__ ((section (".core_flash_reset_immu"))) flash_update_loop(void
 
 	GPDRA = 0x01;
 
-	if(BSRAM90 & 0x01 )
+	if (BSRAM90 & 0x01)
 	{
 		_cpu_cache_reset_();
-
 		WinFlashMark = 0x33;
-
 		main();
+
 		//ETWCFG=0x20;  	 	    // enable external WDT key
 		//EWDKEYR=0xFF;           // external WDT reset
-       		while(1);				// Wait for watch dog time-out
+		while (1);				// Wait for watch dog time-out
 	}
 
-	while( (SMECCS & 0x20)  )	//check and disable follow mode
+	while ((SMECCS & 0x20))	//check and disable follow mode
 	{
 		SMECCS &= 0xDF;
 	}
 
 	GPDRA = 0x02;
-
-	#endif
+#endif
 }
 #endif
 
@@ -763,7 +802,7 @@ void Do_SPI_Read_ID(void)
 {
 	DisableAllInterrupt();          // Disable all interrupt
 	//CacheDma(0,(UINT32)&SPI_Read_ID,0);
-    Direct_Map_Core_Flash3();
+	Direct_Map_Core_Flash3();
 	spi_read_id();
 	DisableCacheDma();
 	EnableAllInterrupt();           // Enable all interrupt
@@ -782,11 +821,11 @@ void Do_SPI_Read_ID(void)
 void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
 {
 	SPIAEraseCmd = EraseCmd;
-    SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-    SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-    SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
+	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
+	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	DisableAllInterrupt();          // Disable all interrupt
-    Direct_Map_Core_Flash();
+	Direct_Map_Core_Flash();
 	spi_erase(SPIAEraseCmd,ulSPIAddress);
 	DisableCacheDma();
 	EnableAllInterrupt();           // Enable all interrupt
@@ -799,7 +838,7 @@ void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
 void Do_SPI_Write_Enable(void)
 {
 	DisableAllInterrupt();              // Disable all interrupt
-    Direct_Map_Core_Flash();
+	Direct_Map_Core_Flash();
 	spi_write_enable_disable(1);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
@@ -811,7 +850,7 @@ void Do_SPI_Write_Enable(void)
 void Do_SPI_Write_Disable(void)
 {
 	DisableAllInterrupt();              // Disable all interrupt
-    Direct_Map_Core_Flash();
+	Direct_Map_Core_Flash();
 	spi_write_enable_disable(0);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
@@ -821,11 +860,11 @@ void Do_SPI_Write_Disable(void)
 void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
 	SPIDataPointer = DataPointer;
-    SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-    SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-    SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
+	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
+	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	DisableAllInterrupt();              // Disable all interrupt
-    Direct_Map_Core_Flash();
+	Direct_Map_Core_Flash();
 	SPI_Write_Byte(SPIDataPointer,ulSPIAddress);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
@@ -842,11 +881,11 @@ void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
 	SPIDataPointer = DataPointer;
-    SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-    SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-    SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
+	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
+	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	DisableAllInterrupt();              				// Disable all interrupt
-    Direct_Map_Core_Flash();
+	Direct_Map_Core_Flash();
 	SPI_Write_256Bytes(SPIDataPointer,ulSPIAddress);    // Load function to ram
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
@@ -865,40 +904,44 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
 	SPIDataPointer = DataPointer;
 #if 0
-	if(EC_Indirect_Selection==SPI_selection_internal)	// internal
+
+	if (EC_Indirect_Selection==SPI_selection_internal)	// internal
 	{
-    	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-    	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-    	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
+		SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
+		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+		SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	}
 	else									// external
 	{
 #ifdef BIOS_32M_SUPPORT
- 	   SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
- 	   SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
- 	   SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
- 	   SPIAddrCycle[0] = ((ulSPIAddress >> 24) & 0x0F);
+		SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
+		SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
+		SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
+		SPIAddrCycle[0] = ((ulSPIAddress >> 24) & 0x0F);
 #else
-    	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-    	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-    	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
+		SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
+		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+		SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 #endif
 	}
-#endif
-   SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
-   SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
-   SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
-   SPIAddrCycle[0] = ((ulSPIAddress >> 24) & 0x0F);
 
+#endif
+	SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
+	SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
+	SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
+	SPIAddrCycle[0] = ((ulSPIAddress >> 24) & 0x0F);
 	DisableAllInterrupt();              // Disable all interrupt
-    Direct_Map_Core_Flash3();
-	if(SPIAddrCycle[3])
+	Direct_Map_Core_Flash3();
+
+	if (SPIAddrCycle[3])
 	{
 		SPI_Read_256Bytes_Ex(DataPointer,ulSPIAddress);
-	}else
+	}
+	else
 	{
 		SPI_Read_256Bytes(DataPointer,ulSPIAddress);
 	}
+
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
 }
@@ -928,19 +971,18 @@ void Code_Mirror(void)
 	S55V_OFF();
 	//Resume reset on
 	*/
-//	RSMRST_ON();
-//	DelayXms(100);
+	//	RSMRST_ON();
+	//	DelayXms(100);
 	//enable SPI PCH power
 	S5_ON_CTRL = OUTPUT;
 	S5_ON();
-//	APU_S5_ON();
+	//	APU_S5_ON();
 	//Resume reset on
 	RSMRST_CTRL = OUTPUT;
 	RSMRST_ON();
-//	RSMRST_CTRL = OUTPUT;
-//	LED_DimmingMode_Disable();
-
-//	DelayXms(100);      // dealy 10ms
+	//	RSMRST_CTRL = OUTPUT;
+	//	LED_DimmingMode_Disable();
+	//	DelayXms(100);      // dealy 10ms
 	DisableAllInterrupt();              // Disable all interrupt
 	//LoadSPIFucnToRam(Mirror_SwMirror);
 	//SET_MASK(FBCFG,SSMC);               // enable scatch ROM

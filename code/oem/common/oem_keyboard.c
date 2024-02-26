@@ -9,7 +9,6 @@
  */
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 {
-
 	if (IS_MASK_SET(u8KBTPD_Ctrl12,kb_disable_by_sensor) && (event!=BREAK_EVENT))
 	{
 		return 0xFF;
@@ -32,6 +31,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	{
 		return 0xff;
 	}
+
 	if (IS_MASK_SET(u8KBTPD_Ctrl1,tpd_send_ok)  && (event!= BREAK_EVENT))  // Tablet mode/LID close, then do not send key
 	{
 		return 0xff;
@@ -53,7 +53,8 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		}
 	}
 
-	#if 0
+#if 0
+
 	if (IS_MASK_SET(POWER_FLAG3, WINLock_Dev_Off))	//FN+F12 WIN KEY DISABLE
 	{
 		if (table_entry==0x82)
@@ -61,7 +62,8 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 			return 0xff;
 		}
 	}
-	#endif
+
+#endif
 
 	// 20120518 for Narrator ++>
 	if (ActionMode_AnyHotkeyMake==0x01)             // Make
@@ -91,6 +93,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 			}
 		}
 	}
+
 #ifdef HP_ACTION_KEY
 
 	if (table_entry==0x82 || table_entry==0x83) // Windows key
@@ -106,8 +109,6 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	}
 
 #endif
-
-
 	return 0;
 }
 

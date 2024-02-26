@@ -124,11 +124,11 @@ extern void WaitSMBusCHxFree(BYTE channel);
 extern void Hook_GetSMBusReadBlockByteCount(UINT8 rblk_bc);
 
 #ifdef SMCLK2_PIN_SEL_SUPPORT
-extern void Init_SMBus2Ex(void);
+	extern void Init_SMBus2Ex(void);
 #endif
 
 #ifdef HP_SMARTAMP
-extern void CheckMCLKSetAMP(void);
+	extern void CheckMCLKSetAMP(void);
 #endif
 
 #endif	/* OEM_SMBUS_H */

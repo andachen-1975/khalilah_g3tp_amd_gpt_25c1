@@ -28,7 +28,7 @@
 extern void DAC_Channelx_Enable(BYTE p_dac_enable_channel_x);
 extern void DAC_Channelx_Disable(BYTE p_dac_disable_channel_x);
 extern void DAC_Channelx_Output(BYTE p_dac_channel_x,
-				BYTE p_dac_channel_x_output);
+								BYTE p_dac_channel_x_output);
 extern BYTE DAC_Channelx_Read(BYTE p_dac_channel_x);
 
 /*
@@ -36,7 +36,8 @@ extern BYTE DAC_Channelx_Read(BYTE p_dac_channel_x);
  * dac registers struct
  * ****************************************************************************
  */
-typedef struct DACCtrlStruct {
+typedef struct DACCtrlStruct
+{
 	uchar_8 *dac_output_reg;
 	uchar_8 *dac_pin_ctrl;
 	uchar_8 dac_pd_ctrl;

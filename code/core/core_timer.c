@@ -57,9 +57,12 @@ void Stop_ETimer_T(void)
 BYTE Check_ETimer_T_Overflow(void)
 {
 	/* global variable "time_out_counter" counted down to zero. */
-	if (time_out_counter == 0x00) {
+	if (time_out_counter == 0x00)
+	{
 		return (T_EC_WAIT_TIMER_OVERFLOW);
-	} else {
+	}
+	else
+	{
 		time_out_counter--;
 		/* Delay 15.26 us */
 		WNCKR = 0x00;
@@ -81,21 +84,17 @@ BYTE Check_ETimer_T_Overflow(void)
  */
 void Init_Timers(void)
 {
-    /* ETWD clock operation */
-    CLEAR_MASK(CGCTRL1R, BIT6);
-
-    /* Prescaler 32.768KHz */
-    ET1PSR = ETPS_32_768_KHz;
-
-    /* 1ms of 32.768KHz */
-    ET1CNTLHR = 0x00;
-    ET1CNTLLR = 32;
-
-    /* Write to clear external timer 1 interrupt */
-    ISR3 = Int_EXTimer;    // INT30  bit6
-
-    /* Enable external timer 1 interrupt */
-    SET_MASK(IER3, Int_EXTimer);
+	/* ETWD clock operation */
+	CLEAR_MASK(CGCTRL1R, BIT6);
+	/* Prescaler 32.768KHz */
+	ET1PSR = ETPS_32_768_KHz;
+	/* 1ms of 32.768KHz */
+	ET1CNTLHR = 0x00;
+	ET1CNTLLR = 32;
+	/* Write to clear external timer 1 interrupt */
+	ISR3 = Int_EXTimer;    // INT30  bit6
+	/* Enable external timer 1 interrupt */
+	SET_MASK(IER3, Int_EXTimer);
 }
 
 /**
@@ -144,11 +143,10 @@ void DelayXms(DWORD bMS)
  */
 void Core_Disable_Period_External_Timer_Interrupt(void)
 {
-    /* Disable external timer 1 interrupt */
-    CLEAR_MASK(IER3, Int_EXTimer);
-
-    /* Write to clear external timer 1 interrupt */
-    ISR3 = Int_EXTimer;
+	/* Disable external timer 1 interrupt */
+	CLEAR_MASK(IER3, Int_EXTimer);
+	/* Write to clear external timer 1 interrupt */
+	ISR3 = Int_EXTimer;
 }
 
 /**
@@ -163,11 +161,10 @@ void Core_Disable_Period_External_Timer_Interrupt(void)
  */
 void Core_Enable_Period_External_Timer_Interrupt(void)
 {
-    /* Write to clear external timer 1 interrupt */
-    ISR3 = Int_EXTimer;
-
-    /* Enable external timer 1 interrupt */
-    SET_MASK(IER3, Int_EXTimer);
+	/* Write to clear external timer 1 interrupt */
+	ISR3 = Int_EXTimer;
+	/* Enable external timer 1 interrupt */
+	SET_MASK(IER3, Int_EXTimer);
 }
 
 /**
@@ -185,11 +182,14 @@ void InstructionDelayXms(DWORD ms)
 {
 	DWORD l_1ms_counter;
 
-	while (ms) {
-		for (l_1ms_counter = 0x00; l_1ms_counter < 70; l_1ms_counter++) {
+	while (ms)
+	{
+		for (l_1ms_counter = 0x00; l_1ms_counter < 70; l_1ms_counter++)
+		{
 			/* Delay 15.26 us */
 			WNCKR = 0x00;
 		}
+
 		ms--;
 	}
 }
@@ -212,25 +212,18 @@ void ExternalWDTNow(void)
 //----------------------------------------------------------------------------
 void EnableExternalWDT(void)
 {
-
-    UINT16 l_time_out_ms = 10000;   /* uint : 1ms form ET1 */
-    
-    /* Select clock after prescaler of the external timer 1 */
-    SET_MASK(ETWCFG, (EWDSRC+EWDKEYEN));
-    
-    /* External WDT can be stopped by setting EWDSCEN bit */
-    SET_MASK(ETWCTRL, EWDSCMS);
-    
-    /* External WDT is counting */
-    CLEAR_MASK(ETWCTRL, EWDSCEN);
-
-    /* External WDT Counter High */
-    EWDCNTHR = (BYTE)(l_time_out_ms>>8);
-
-    /* External WDT Counter Low */
-    EWDCNTLR = (BYTE)(l_time_out_ms);
-
-	EWDKEYR = 0x5C;				// reset counter    
+	UINT16 l_time_out_ms = 10000;   /* uint : 1ms form ET1 */
+	/* Select clock after prescaler of the external timer 1 */
+	SET_MASK(ETWCFG, (EWDSRC+EWDKEYEN));
+	/* External WDT can be stopped by setting EWDSCEN bit */
+	SET_MASK(ETWCTRL, EWDSCMS);
+	/* External WDT is counting */
+	CLEAR_MASK(ETWCTRL, EWDSCEN);
+	/* External WDT Counter High */
+	EWDCNTHR = (BYTE)(l_time_out_ms>>8);
+	/* External WDT Counter Low */
+	EWDCNTLR = (BYTE)(l_time_out_ms);
+	EWDKEYR = 0x5C;				// reset counter
 }
 //----------------------------------------------------------------------------
 // Enable External watch dog and waiting EC reset
@@ -245,13 +238,11 @@ void ResetExternalWDT(void)
 //----------------------------------------------------------------------------
 void DisableExternalWDT(void)
 {
-  
 	// Cant Disable Key
 	// Set Long WDT Tmr.
 	CLEAR_MASK(ETWCFG,EWDKEYEN);
 	EWDCNTHR = 0x02;
 	EWDCNTLR = 0x58;				// 0x258 sec  ExWdt = 10x ExTmr
-
 }
 #endif
 /*
@@ -272,9 +263,9 @@ void InitExternalTimer3(UINT32 et3_time)
 {
 	DisableExternalTimer3();
 	ET3PSR = 0x02;                  /* Prescaler 32 HZ */
-    ET3CNTLLR = (UINT8)(et3_time);
-    ET3CNTLHR = (UINT8)(et3_time >> 8);
-    ET3CNTLH2R = (UINT8)(et3_time >> 16);
+	ET3CNTLLR = (UINT8)(et3_time);
+	ET3CNTLHR = (UINT8)(et3_time >> 8);
+	ET3CNTLH2R = (UINT8)(et3_time >> 16);
 	SET_MASK(IER19,Int_ET3Intr);
 	ExternalTimerIRQ = 0;
 }

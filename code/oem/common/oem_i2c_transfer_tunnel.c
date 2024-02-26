@@ -23,9 +23,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_PDFW_UPDATE)
-#define PDFW_RamDebug(x)		RamDebug(x)
+	#define PDFW_RamDebug(x)		RamDebug(x)
 #else
-#define PDFW_RamDebug(x)   		{}
+	#define PDFW_RamDebug(x)   		{}
 #endif
 
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
@@ -112,7 +112,7 @@ void handle_i2c_tunnel(void)
 					}
 					else
 					{
-						switch(System_Pd_type)
+						switch (System_Pd_type)
 						{
 						case RTK_PD :
 						case TI_PD :
@@ -121,13 +121,14 @@ void handle_i2c_tunnel(void)
 								PFT_I2C_DATA[wMoveCNT] = PFT_I2C_DATA[wMoveCNT + 1];
 								PFT_I2C_DATA[wMoveCNT + 1] = 0;
 							}
+
 							break;
 						}
 					}
 				}
 				else
 				{
-					switch(System_Pd_type)
+					switch (System_Pd_type)
 					{
 					case RTK_PD:
 						bPFT_I2C_CRC_Check_Byte = bPFT_I2C_Byte_Count;
@@ -151,6 +152,7 @@ void handle_i2c_tunnel(void)
 					}
 
 #if (!I2C_RAM_DEBUG)
+
 					if (System_Pd_type == TI_PD)
 					{
 						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
@@ -176,8 +178,10 @@ void handle_i2c_tunnel(void)
 							PFT_I2C_DATA[wMoveCNT] = 0x00;
 						}
 					}
+
 #endif
 				}
+
 				CLEAR_MASK(u8PD_FW_Tunnel_Status,PFT_BUSY);
 				u8PFT_I2C_Addr = 0;
 			}
@@ -202,7 +206,7 @@ static void i2c_tunnel_init(UINT8 bWIP)
 		PFT_I2C_DATA[wMoveCNT] = 0x00;
 	}
 
-	if(bWIP)
+	if (bWIP)
 	{
 		SET_MASK(u8PD_FW_Tunnel_Misc,PFT_WIP);
 	}
@@ -225,24 +229,27 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 		/*
 		 * PD service stop and enter PD FW update process
 		 */
-		switch(System_Pd_type)
+		switch (System_Pd_type)
 		{
 #if ((TYPEC_PD_TYPE & TI_PD) || (TYPEC_PD_TYPE & RTK_PD))
+
 		case TI_PD:
 		case RTK_PD:
 			for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 			{
 				SET_MASK(asPDDataS[u8_pd_port].Status0, PdStopService);
 			}
+
 			break;
 #endif
-
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 		case IFX_PD:
 			SET_MASK(u8PD_Select_Flag1,PD_Flash);
 			break;
 #endif
 		}
+
 		u8PFT_I2C_CHANNEL = SmPD_Ch;
 		u8I2C_Channel_Use_Status = I2C_Channel_Use_STATUS_PD;
 		i2c_tunnel_init(TRUE);
@@ -254,36 +261,39 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 		 */
 		if (IS_MASK_SET(u8PD_FW_Tunnel_Misc,PFT_WIP))
 		{
-			switch(System_Pd_type)
+			switch (System_Pd_type)
 			{
-
 #if (TYPEC_PD_TYPE & TI_PD)
+
 			case TI_PD :
 				for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 				{
 					CLEAR_MASK(asPDDataS[u8_pd_port].Status0, PdStopService);
 				}
+
 				break;
 #endif
-
 #if (TYPEC_PD_TYPE & RTK_PD)
+
 			case RTK_PD:
 				for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 				{
 					CLEAR_MASK(asPDDataS[u8_pd_port].Status0, PdStopService);
 				}
+
 				realtek_Oem_Pd_Init();
 				pPPM.power_on_delay = 1000;
 				break;
 #endif
-
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 			case IFX_PD :
 				CLEAR_MASK(u8PD_Select_Flag1,PD_Flash);
 				SET_MASK(u8PD_Select_Flag1,PD_Flash_done);
 				break;
 #endif
 			}
+
 			u8I2C_Channel_Use_Status = I2C_Channel_Use_STATUS_NAP;
 			/*
 			 * Clear all of PD FW Tunnel Variables
@@ -325,7 +335,6 @@ void PDFWupdateReset(void)
 			}
 
 #endif
-
 #if (BAT_CHARGER_SUPPORT)
 			/* let system into learning mode */
 			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);

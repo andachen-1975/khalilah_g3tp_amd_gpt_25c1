@@ -64,8 +64,8 @@ typedef enum
 
 typedef struct REG_INIT_DEF
 {
-    uchar_8     *address;
-    UINT8       initdata;
+	uchar_8     *address;
+	UINT8       initdata;
 } sREG_INIT_DEF;
 
 typedef struct BoardIDlstruct
@@ -81,8 +81,9 @@ typedef struct BoardIDlstruct
 
 static inline void pwr_btn_hw_reset(BYTE sec)
 {
-	if(sec>12)	return;
-	GCR11 = (sec-4);        
+	if (sec > 12)	{ return; }
+
+	GCR11 = (sec - 4);
 	SET_MASK(GCR9, BIT2);// enable PWSW1EN2
 }
 

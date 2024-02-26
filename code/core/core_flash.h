@@ -26,7 +26,7 @@ extern void FlashECCode(void);
 extern void Reset_Immu_Tag_Sram(void);
 
 extern void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
-			       WORD length, BYTE *bufferindex);
+							   WORD length, BYTE *bufferindex);
 extern void Init_EC_Indirect_Selection(BYTE selection);
 extern void Direct_Map_Core_Flash(void);
 extern void Direct_Map_Core_Flash2(void);

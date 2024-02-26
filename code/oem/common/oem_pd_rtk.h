@@ -12,7 +12,7 @@ typedef enum
 	rt_hpalt_lpm_send_set_vwire,
 	rt_hpalt_lpm_send_get_vwire,
 
-}_rt_hpalt_lpm_send_cmd_no_;
+} _rt_hpalt_lpm_send_cmd_no_;
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 /*

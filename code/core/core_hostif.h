@@ -1,4 +1,4 @@
-/* 
+/*
  * ****************************************************************************
  * TITLE: CORE_HOSTIF.H - Header File for Host Interface Handler
  *
@@ -13,22 +13,22 @@
  * written permission of Insyde Software Corporation.
  * ****************************************************************************
  */
- 
-#ifndef CORE_HOSTIF_H 
+
+#ifndef CORE_HOSTIF_H
 #define CORE_HOSTIF_H
 
-/* 
+/*
  * ****************************************************************************
  * function prototype
  * ****************************************************************************
  */
 
 extern void EC_ISSUE_OOB_Cycle(void);
-extern void EC_ISSUE_MAFS_Cycle(void); 
+extern void EC_ISSUE_MAFS_Cycle(void);
 extern void eSPI_flash_Read(void);
 extern void eSPI_flash_Erase(void);
-extern void eSPI_flash_Program(void); 
-extern void EC_ACK_eSPI_Reset(void); 
+extern void eSPI_flash_Program(void);
+extern void EC_ACK_eSPI_Reset(void);
 extern void Data_To_Host(BYTE data_byte);
 extern void Data_To_Host_nWait(BYTE data_byte);
 extern void Aux_Data_To_Host(BYTE data_byte);
@@ -45,5 +45,5 @@ extern void Core_InitSio(void);
 extern void Set_BIOS_UART(void);
 
 
-#endif  
+#endif
 

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_PS2)
-#define ECPS2_RamDebug(x)		RamDebug(x)
+	#define ECPS2_RamDebug(x)		RamDebug(x)
 #else
-#define ECPS2_RamDebug(x)   	{}
+	#define ECPS2_RamDebug(x)   	{}
 #endif
 
 // ----------------------------------------------------------------------------
@@ -36,7 +36,6 @@
 void Hook_ECRespondtoMouseDriver(void)
 {
 	UINT8 ack,ack1,ack2,ack3;
-
 	Cmd_A8();
 	ResetMSPendingData();
 	SetPS2CmdACKCounter(0);
@@ -157,43 +156,49 @@ void Hook_ECRespondtoMouseDriver(void)
 		break;
 	}
 
-	switch(KBHIData)
-    {
-    case 0xFF : /* Reset command */
-        SetPS2CmdACKCounter(3);
-        break;
-    case 0xF2 : /* Read ID command */
-        SetPS2CmdACKCounter(2);
-        break;
-    case 0xE9 : /* Read status cmmand */
-        SetPS2CmdACKCounter(4);
-        break;
-    default :   /* Other commands */
-        SetPS2CmdACKCounter(1);
-        break;
-    }
+	switch (KBHIData)
+	{
+	case 0xFF : /* Reset command */
+		SetPS2CmdACKCounter(3);
+		break;
 
-    switch(TPACKCounter)
-    {
-    case 0x01 :
-        MS_DataPending(ack);
-        break;
-    case 0x02 :
+	case 0xF2 : /* Read ID command */
+		SetPS2CmdACKCounter(2);
+		break;
+
+	case 0xE9 : /* Read status cmmand */
+		SetPS2CmdACKCounter(4);
+		break;
+
+	default :   /* Other commands */
+		SetPS2CmdACKCounter(1);
+		break;
+	}
+
+	switch (TPACKCounter)
+	{
+	case 0x01 :
+		MS_DataPending(ack);
+		break;
+
+	case 0x02 :
 		MS_DataPending(ack);
 		MS_DataPending(ack1);
-        break;
-    case 0x03 :
+		break;
+
+	case 0x03 :
 		MS_DataPending(ack);
 		MS_DataPending(ack1);
 		MS_DataPending(ack2);
-        break;
-    case 0x04 :
+		break;
+
+	case 0x04 :
 		MS_DataPending(ack);
 		MS_DataPending(ack1);
 		MS_DataPending(ack2);
 		MS_DataPending(ack3);
-        break;
-    }
+		break;
+	}
 
 #if (!TouchPad_only)
 
@@ -216,7 +221,6 @@ void Hook_ECRespondtoMouseDriver(void)
 // ----------------------------------------------------------------------------
 void Hook_service_ps2(BYTE ps2_channel, BYTE ps2_data)
 {
-
 }
 
 // ----------------------------------------------------------------------------
@@ -224,7 +228,7 @@ void Hook_service_ps2(BYTE ps2_channel, BYTE ps2_data)
 // ----------------------------------------------------------------------------
 void Hook_DisablePS2Port_0(void)
 {
-    DisablePS2Port_0();
+	DisablePS2Port_0();
 }
 
 // ----------------------------------------------------------------------------
@@ -232,7 +236,7 @@ void Hook_DisablePS2Port_0(void)
 // ----------------------------------------------------------------------------
 void Hook_DisablePS2Port_1(void)
 {
-    DisablePS2Port_1();
+	DisablePS2Port_1();
 }
 
 // ----------------------------------------------------------------------------
@@ -240,7 +244,7 @@ void Hook_DisablePS2Port_1(void)
 // ----------------------------------------------------------------------------
 void Hook_DisablePS2Port_2(void)
 {
-    DisablePS2Port_2();
+	DisablePS2Port_2();
 }
 
 // ----------------------------------------------------------------------------
@@ -248,7 +252,7 @@ void Hook_DisablePS2Port_2(void)
 // ----------------------------------------------------------------------------
 void Hook_EnablePS2Port_0(void)
 {
-    EnablePS2Port_0();
+	EnablePS2Port_0();
 }
 
 // ----------------------------------------------------------------------------
@@ -256,7 +260,7 @@ void Hook_EnablePS2Port_0(void)
 // ----------------------------------------------------------------------------
 void Hook_EnablePS2Port_1(void)
 {
-    EnablePS2Port_1();
+	EnablePS2Port_1();
 }
 
 // ----------------------------------------------------------------------------
@@ -264,7 +268,7 @@ void Hook_EnablePS2Port_1(void)
 // ----------------------------------------------------------------------------
 void Hook_EnablePS2Port_2(void)
 {
-    EnablePS2Port_2();
+	EnablePS2Port_2();
 }
 
 // ----------------------------------------------------------------------------
@@ -272,7 +276,6 @@ void Hook_EnablePS2Port_2(void)
 // ----------------------------------------------------------------------------
 void Hook_TPOnlyLowLevelFunc(void)
 {
-
 }
 
 #ifdef Hook_Func_DisableTP     // For internal TB disable
@@ -292,17 +295,13 @@ void Hook_TPOnlyLowLevelFunc(void)
 //*****************************************************************************
 BYTE Hook_DisableInternalTB(void)
 {
-    BYTE result;
-
+	BYTE result;
 #if (TouchPad_only)                 // For Touchpad only project.
-
-    result = InternalTB_Enable;     // return internal tb enable or disable here by condition.
-
+	result = InternalTB_Enable;     // return internal tb enable or disable here by condition.
 #else
-    result = InternalTB_Enable;     // Always return Internal TB is Enabled here.
+	result = InternalTB_Enable;     // Always return Internal TB is Enabled here.
 #endif
-
-    return(result);
+	return (result);
 }
 #endif
 

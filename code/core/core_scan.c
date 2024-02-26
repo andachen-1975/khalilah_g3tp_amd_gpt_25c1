@@ -37,22 +37,30 @@ void send_event_scancode_buff(BYTE data)
 {
 	/* Store Data to Buffer Tail. */
 	event_scancode_buff[event_scan.kbf_tail] = data;
-
 	/* Increment Buffer Tail. */
 	event_scan.kbf_tail++; /* Increment Tail Pointer. */
+
 	if (event_scan.kbf_tail >= KBF_SIZE)
-		event_scan.kbf_tail = 0; /* Wrap pointer if too large. */
+	{
+		event_scan.kbf_tail = 0;    /* Wrap pointer if too large. */
+	}
 }
 
 BYTE get_event_scancode_buff(void)
 {
 	BYTE data;
 
-	if (event_scan.kbf_head != event_scan.kbf_tail) {
+	if (event_scan.kbf_head != event_scan.kbf_tail)
+	{
 		data = event_scancode_buff[event_scan.kbf_head++];
+
 		if (event_scan.kbf_head >= KBF_SIZE)
+		{
 			event_scan.kbf_head = 0;
-	} else {
+		}
+	}
+	else
+	{
 		data = 0xFF; /* Buffer is empty. */
 	}
 
@@ -78,7 +86,6 @@ void CapDelay(void)
 {
 	/* Delay 15.26 us */
 	WNCKR = 0x00;
-
 	/* Delay 15.26 us */
 	WNCKR = 0x00;
 }
@@ -103,7 +110,8 @@ BYTE scan_keys(void)
 	result = FALSE;
 
 	/* key buffer half-full or not */
-	if (check_keyscan_buffer_half_full() != 0x00) {
+	if (check_keyscan_buffer_half_full() != 0x00)
+	{
 		return (0x01);
 	}
 
@@ -112,11 +120,14 @@ BYTE scan_keys(void)
 	scan.saf_keys = 0;
 
 	// if (typematic.byte) {
-	if (IS_MASK_SET(chktm, intkb)) { // patch typematic
+	if (IS_MASK_SET(chktm, intkb))   // patch typematic
+	{
 		check_tm(typematic); // Check typematic.
 	}
+
 	/* Exist Debounce key? */
-	if (new_keyh.byte) {
+	if (new_keyh.byte)
+	{
 		/* Yes, bounding. */
 		/* Set debounce make bit. */
 		scan.saf_make = 1;
@@ -125,39 +136,47 @@ BYTE scan_keys(void)
 	}
 
 	/* Otherwise, scan all. */
-	if (!result) {
-		for (ITempB03 = 0; ITempB03 < 16; ITempB03++) {
+	if (!result)
+	{
+		for (ITempB03 = 0; ITempB03 < 16; ITempB03++)
+		{
 			Write_Strobe(ITempB03);
 			CapDelay();
-
 			/* Read in KI 0 - 7 sense line data. */
 			ITempB02 = KSI;
 			ITempB02 = (~ITempB02) ^ bscan_matrix[ITempB03];
-			if (ITempB02 != 0) {
+
+			if (ITempB02 != 0)
+			{
 				check_scan(ITempB02, ITempB03);
 			}
 
-			if (bscan_matrix[ITempB03]) {
+			if (bscan_matrix[ITempB03])
+			{
 				/* Here, if current still active. */
-
 				/* Set keys active bits. Check all key release. */
 				scan.saf_keys = 1;
 			}
+
 			KSOL = 0xFF;
 			KSOH1 = 0xFF;
 		}
 
 		/* If ghost exist, make key clear. */
-		if (new_keyl.field.ghost == 1) {
+		if (new_keyl.field.ghost == 1)
+		{
 			/* Ghost flag is set. Clear it. */
 			new_keyl.field.ghost = 0;
 			ITempB01 = new_keyl.byte & 7;
-			if (ITempB01 == 0) {
+
+			if (ITempB01 == 0)
+			{
 				ITempB01 = Byte_Mask((BYTE)(new_keyh.field.input));
 				ITempB01 = ITempB01 & diode_key;
 			}
 
-			if (ITempB01 == 0) {
+			if (ITempB01 == 0)
+			{
 				/* Clear new key. */
 				new_keyh.byte = 0;
 				new_keyl.byte = 0;
@@ -191,15 +210,19 @@ BYTE scan_keys(void)
  */
 void Write_Strobe(BYTE scan_line_num)
 {
-	if (scan_line_num < 8) {
+	if (scan_line_num < 8)
+	{
 		KSOL = ~(0x01 << scan_line_num);
 		KSOH1 = 0xFF;
-	} else {
+	}
+	else
+	{
 		KSOL = 0xFF;
 		KSOH1 = ~(0x01 << (scan_line_num - 0x08));
 	}
 
-	if (ExtendMatrix) {
+	if (ExtendMatrix)
+	{
 		KSOH2 = 0xFF;
 		Hook_SetGPIOScanPinH();
 	}
@@ -229,40 +252,49 @@ void check_scan(BYTE changes, BYTE scan_address)
 	BYTE flag;
 	BYTE change_make_key;
 	BYTE bit_num;
-
 	/* Simple Matrix. */
 	flag = FALSE;
-	if (new_keyl.field.ghost == 1) {
+
+	if (new_keyl.field.ghost == 1)
+	{
 		flag = TRUE;
-	} else {
+	}
+	else
+	{
 		/* Find 0 -> 1 's. */
 		change_make_key = changes & ~bscan_matrix[scan_address];
-		if (change_make_key == 0) {
+
+		if (change_make_key == 0)
+		{
 			flag = FALSE;
-		} else if (find_paths(change_make_key, scan_address)) {
+		}
+		else if (find_paths(change_make_key, scan_address))
+		{
 			/* TRUE if ghost keys. */
 			flag = TRUE;
 		}
 	}
 
-	if (flag) {
+	if (flag)
+	{
 		/* Ghost exists. */
-
 		/* Set ghost flag. */
 		new_keyl.field.ghost = 1;
-
 		/* Only look at 1 -> 0 transition & diode key always no ghost. */
 		changes &= bscan_matrix[scan_address] | diode_key;
 	}
 
 	bit_num = 0;
-	while (changes != 0) {
+
+	while (changes != 0)
+	{
 		/* Look at changes 1 bit at a time. */
-		if (changes & 0x01) {
+		if (changes & 0x01)
+		{
 			cscfnd(bit_num, scan_address);
 		}
-		bit_num++;
 
+		bit_num++;
 		/* Shift bit out (and a zero bit in) to check next bit. */
 		changes = changes >> 1;
 	}
@@ -279,13 +311,18 @@ void check_scan(BYTE changes, BYTE scan_address)
  */
 void cscfnd(BYTE bit_num, BYTE scan_address)
 {
-	if (bscan_matrix[scan_address] & Byte_Mask(bit_num)) {
-		if (scan.saf_break == 0) {
+	if (bscan_matrix[scan_address] & Byte_Mask(bit_num))
+	{
+		if (scan.saf_break == 0)
+		{
 			scan.saf_break = 1;
 			setup_debounce(bit_num, scan_address, BREAK_EVENT);
 		}
-	} else {
-		if (scan.saf_make == 0) {
+	}
+	else
+	{
+		if (scan.saf_make == 0)
+		{
 			scan.saf_make = 1;
 			setup_debounce(bit_num, scan_address, MAKE_EVENT);
 		}
@@ -310,23 +347,22 @@ void setup_debounce(BYTE bit_num, BYTE scan_address, BYTE event)
 	new_keyh.field.output = scan_address;
 	new_keyh.field.input = bit_num;
 	new_keyh.field.debounce_status = 1;
-
 	/* Debounce has not counted out. */
 	new_keyl.field.state = 0;
-
 	/* Key activity indication. */
 	new_keyl.field.same = 0;
 
-	if (event == MAKE_EVENT) {
+	if (event == MAKE_EVENT)
+	{
 		/* For MAKE key (key pressed). */
 		new_keyl.field.trans = 0;
-
 		/* Shouldn't this be Make_Count? */
 		new_keyl.field.count = Ext_Cb2.field.Break_Count;
-	} else {
+	}
+	else
+	{
 		/* For BREAK key (key released). */
 		new_keyl.field.trans = 1;
-
 		/* Shouldn't this be Break_Count? */
 		new_keyl.field.count = Ext_Cb2.field.Make_Count;
 	}
@@ -348,81 +384,85 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
 	FLAG paths_found, done;
 	BYTE paths, temp, bits;
 	BYTE first_address;
-
 	/*
 	 * For the shift and bit test to work, "bits" MUST be unsigned.  (Right
 	 * shifting an unsigned quantity fills vacated bits with zeros.  Right
 	 * shifting a signed quantity will fill vacated bits with sign bits on some
 	 * machines and zero bits on others.)
 	 */
-
 	done = FALSE;
 	paths_found = FALSE;
 	first_address = scan_address;
-
 	/* Ignore diode key. */
 	change_make_key &= ~(diode_key);
 	/* change_make_key = bKO_BITS. */
 
-	if (change_make_key == 0) {
+	if (change_make_key == 0)
+	{
 		/* paths_found == FALSE */
 		done = TRUE;
 	}
 
-	if (!done) {
+	if (!done)
+	{
 		paths = bscan_matrix[scan_address] | change_make_key;
-
 		/* Ignore diode key. */
 		paths &= ~(diode_key);
+
 		/* paths = bKO_PATHS. */
-		if (paths == 0) {
+		if (paths == 0)
+		{
 			/* paths_found == FALSE */
 			done = TRUE;
 		}
 	}
 
-	while (!done) {
+	while (!done)
+	{
 		scan_address++;
 
 		if (scan_address >= MAX_SCAN_LINES)
-		/* if(scan_address >= STANDARD_SCAN_LINES) */
+			/* if(scan_address >= STANDARD_SCAN_LINES) */
 		{
 			/* Wrap around */
 			scan_address = 0;
 		}
 
-		if (scan_address == first_address) {
+		if (scan_address == first_address)
+		{
 			/* No scan lines left.  paths_found == FALSE */
 			done = TRUE;
 		}
 
-		if (!done) {
+		if (!done)
+		{
 			/* Check Path */
-
 			/* Any paths? */
 			temp = bscan_matrix[scan_address];
-
 			/* Ignore diode key */
 			temp &= ~(diode_key);
 
-			if (temp != 0) {
+			if (temp != 0)
+			{
 				/* Paths found */
-
 				/* Do paths line up? */
 				temp &= paths;
 			}
 
-			if (temp != 0) {
+			if (temp != 0)
+			{
 				/* Paths line up */
 
 				/* Only 1 bit set? */
-				if (change_make_key != temp) {
+				if (change_make_key != temp)
+				{
 					/* No, ghost exists. */
 					paths_found = TRUE;
 					done = TRUE;
 				}
 
-				if (!done) {
+				if (!done)
+				{
 					/*
 					 * The following checks if more than one bit is set to 1.
 					 * Because "bits" is unsigned, each shift moves the bit
@@ -430,13 +470,14 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
 					 * found, if "bits" == 0, this indicates that there is only
 					 * one bit set.
 					 */
-
 					/* Only 1 bit set? */
 					bits = paths;
 					temp = FALSE;
 
-					do {
-						if (bits & 0x01) {
+					do
+					{
+						if (bits & 0x01)
+						{
 							temp = TRUE;
 						}
 
@@ -445,9 +486,11 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
 						 * to check next bit.
 						 */
 						bits = bits >> 1;
-					} while (temp == FALSE);
+					}
+					while (temp == FALSE);
 
-					if (bits != 0) {
+					if (bits != 0)
+					{
 						/* No, more than 1 bit set. */
 						paths_found = TRUE;
 						done = TRUE;
@@ -477,33 +520,39 @@ void debounce_key(void)
 	CapDelay();
 	ITempB01 = Read_Scan_Lines();
 	ITempB01 = ~ITempB01;
-
 	ITempB02 = Byte_Mask((BYTE)(new_keyh.field.input));
 	ITempB02 = ITempB02 & ITempB01;
-
 	KSOL = 0xFF;
 	KSOH1 = 0xFF;
 
-	if (ITempB02 != 0) {
-		if (new_keyl.field.trans == 0) {
+	if (ITempB02 != 0)
+	{
+		if (new_keyl.field.trans == 0)
+		{
 			/* last key detected as a MAKE,  same = 1. */
 			new_keyl.field.same = 1;
-		} else {
+		}
+		else
+		{
 			/* last key detected as a BREAK, same = 0. */
 			new_keyl.field.same = 0;
 		}
-	} else {
-		if (new_keyl.field.trans == 0) {
+	}
+	else
+	{
+		if (new_keyl.field.trans == 0)
+		{
 			/* last key detected as a MAKE,  same = 0. */
 			new_keyl.field.same = 0;
-		} else {
+		}
+		else
+		{
 			/* last key detected as a BREAK, same = 1. */
 			new_keyl.field.same = 1;
 		}
 	}
 
 	/* change keyboard debounce time to 5ms */
-
 	/*
 	 * if (new_keyl.field.state == 0)
 	 * {
@@ -527,30 +576,41 @@ void debounce_key(void)
 	 * else
 	 */
 	{
-		if (new_keyl.field.same == 0) {
+		if (new_keyl.field.same == 0)
+		{
 			/* Debounce failed. */
 			new_keyh.byte = 0;
 			new_keyl.byte = 0;
-		} else {
+		}
+		else
+		{
 			/* Debounce OK */
 			// Hank 20180910 +
 			p_ksi = new_keyh.field.input;
 			p_buf = bscan_matrix[new_keyh.field.output];
 
 			/* make */
-			if (IS_MASK_CLEAR(p_buf, BIT(p_ksi))) {
+			if (IS_MASK_CLEAR(p_buf, BIT(p_ksi)))
+			{
 				if (accept_same_new_key(new_keyh.field.output, new_keyh.field.input) >
-				    0) {
+						0)
+				{
 					change_valid();
-				} else {
+				}
+				else
+				{
 					/* Debounce failed. */
 					new_keyh.byte = 0;
 					new_keyl.byte = 0;
 				}
+
 				/* break */
-			} else {
+			}
+			else
+			{
 				change_valid();
 			}
+
 			// Hank 20180910 -
 		}
 	}
@@ -590,18 +650,17 @@ void change_valid(void)
 	ITempB03 = bscan_matrix[new_keyh.field.output];
 	ITempB03 = ITempB03 ^ ITempB04;
 	bscan_matrix[new_keyh.field.output] = ITempB03;
-
 	/* Ready for BREAK indication. */
 	ITempB05 = BREAK_EVENT;
-	if ((ITempB04 & ITempB03) != 0) {
-		ITempB05 = MAKE_EVENT;
 
+	if ((ITempB04 & ITempB03) != 0)
+	{
+		ITempB05 = MAKE_EVENT;
 		/* Set New Typematic Key. */
 		typematic.byte = new_keyh.byte;
 		SET_MASK(chktm, intkb); // patch typematic
 		scan.TMscale = TM_SCALE;
 		bTMcount = bTMdelay;
-
 		etkeytypematic.byte = 0x00;
 		CLEAR_MASK(chktm, extkb); // patch typematic
 	}
@@ -628,32 +687,40 @@ void check_tm(uKEY key)
 	ITempB01 = ITempB01 & bscan_matrix[key.field.output];
 
 	/* Release Typematic key? */
-	if (ITempB01 == 0) {
+	if (ITempB01 == 0)
+	{
 		/* Clear Typematic. */
 		typematic.byte = 0;
 		CLEAR_MASK(chktm, intkb); // patch typematic
 		ITempB02 = TRUE;
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		/* Count down Prescale. */
 		scan.TMscale--;
-		if (scan.TMscale != 0) {
+
+		if (scan.TMscale != 0)
+		{
 			ITempB02 = TRUE;
 		}
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		/* Reload prescale counter. */
 		scan.TMscale = TM_SCALE;
 		/* Count down TMcount. */
 		bTMcount--;
-		if (bTMcount != 0) {
+
+		if (bTMcount != 0)
+		{
 			ITempB02 = TRUE;
 		}
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		/* Reload TMcount. */
 		bTMcount = bTMrepeat;
 		Send_Scan2(key, REPEAT_EVENT);
@@ -678,9 +745,9 @@ void Scan_Init(void)
 	KSOH1 = 0x00;
 
 	/* The function of extend keys */
-	if (ExtendMatrix) {
+	if (ExtendMatrix)
+	{
 		KSOH2 = 0x00;
-
 		Hook_SetGPIOScanPinCtrl();
 		Hook_SetGPIOScanPinL();
 	}
@@ -712,11 +779,11 @@ void Enable_Any_Key_Irq(void)
 #ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
 	return;
 #endif
-
 	KSOL = 0x00;
 	KSOH1 = 0x00;
 
-	if (ExtendMatrix) {
+	if (ExtendMatrix)
+	{
 		KSOH2 = 0x00;
 		Hook_SetGPIOScanPinL();
 	}
@@ -754,9 +821,11 @@ FLAG Check_Scan_Transmission(void)
 {
 	FLAG allow_transmission = FALSE;
 
-	if ((Int_Var.Scan_Lock == 0) && (Flag.SCAN_INH == 0)) {
+	if ((Int_Var.Scan_Lock == 0) && (Flag.SCAN_INH == 0))
+	{
 		/* Scanner transmission is locked and inhibited. */
-		if (scan.kbf_head != scan.kbf_tail) {
+		if (scan.kbf_head != scan.kbf_tail)
+		{
 			allow_transmission = TRUE; /* Allow transmission */
 		}
 	}
@@ -778,9 +847,12 @@ FLAG Check_Scan_Transmission(void)
  */
 FLAG Get_Kbd_Type(void)
 {
-	if (1) {
+	if (1)
+	{
 		return (0);
-	} else {
+	}
+	else
+	{
 		return (1);
 	}
 }
@@ -831,17 +903,22 @@ void CheckKSO1617Support(void)
 {
 	ExtendScanPin = 0x00;
 
-	if ((KSO16CtrlReg & 0xFB) == 0x00) {
+	if ((KSO16CtrlReg & 0xFB) == 0x00)
+	{
 		ExtendScanPin++;
 	}
 
-	if ((KSO17CtrlReg & 0xFB) == 0x00) {
+	if ((KSO17CtrlReg & 0xFB) == 0x00)
+	{
 		ExtendScanPin++;
 	}
 
-	if (ExtendScanPin != 0x00) {
+	if (ExtendScanPin != 0x00)
+	{
 		ExtendMatrix = 1;
-	} else {
+	}
+	else
+	{
 		ExtendMatrix = 0;
 	}
 }
@@ -859,32 +936,22 @@ void CheckKSO1617Support(void)
 void Init_Kbd(void)
 {
 	CheckKSO1617Support();
-
 	Scan_Init();
-
 	Hook_Setup_Scanner_Pntr();
 	Setup_Diode_Key();
-
 	new_keyh.byte = 0;
 	new_keyl.byte = 0;
-
 	/* for extend keys */
 	ClearExtendKeys();
-
 	Clear_Fn_Keys();
-
 	/* Clear key matrix/buffer */
 	Clear_Key();
 	Clear_Typematic();
-
 	Enable_Any_Key_Irq();
-
 	/* Clear FN_Key_Break */
 	FN_Key_Break = 0x00;
 	FN_Key_Break_HS = 0x00;
-
 	ClearFnKeyBundledFalg();
-
 #if KB_FnStickKey
 	FnStickKey = 0;
 #endif
@@ -905,10 +972,13 @@ void Init_Kbd(void)
  */
 void Setup_Diode_Key(void)
 {
-	if (1) {
+	if (1)
+	{
 		/* Simple matrix (NO diodes) */
 		diode_key = 0x00;
-	} else {
+	}
+	else
+	{
 		/* N-key (diodes in keyboard) */
 		diode_key = 0xFF;
 	}
@@ -929,12 +999,14 @@ void Clear_Key(void)
 	BYTE i;
 
 	/* Clear scan matrix. */
-	for (i = 0; i < MAX_SCAN_LINES; i++) {
+	for (i = 0; i < MAX_SCAN_LINES; i++)
+	{
 		bscan_matrix[i] = 0;
 	}
 
 	/* Clear key buffer. */
-	for (i = 0; i < KBF_SIZE; i++) {
+	for (i = 0; i < KBF_SIZE; i++)
+	{
 		bKEY_BUFF[i] = 0;
 	}
 
@@ -946,7 +1018,6 @@ void Clear_Key(void)
 	scan.saf_break = 0;
 	scan.saf_keys = 0;
 	scan.scan_line = 0;
-
 }
 
 /**
@@ -982,17 +1053,16 @@ void Clear_Typematic(void)
  * ****************************************************************************
  */
 const CBYTE repeat_tbl[] = { 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8,
-			     9, 10, 11, 11, 12, 13, 15, 16, 18, 20, 21,
-			     23, 25, 27, 30, 33, 37, 40, 43, 47, 50 };
+							 9, 10, 11, 11, 12, 13, 15, 16, 18, 20, 21,
+							 23, 25, 27, 30, 33, 37, 40, 43, 47, 50
+						   };
 const CBYTE delay_tbl[] = { 25, 50, 75, 100 };
 
 void Set_Typematic(WORD type_rate)
 {
 	Save_Typematic = type_rate; /* Save for suspend/resume. */
-
 	/* Bit 4 - 0 typematic repeat interval index. */
 	bTMrepeat = repeat_tbl[type_rate & 0x1F];
-
 	/* Bit 6 - 5 delay time index. */
 	bTMdelay = delay_tbl[(type_rate >> 5) & 0x03];
 }
@@ -1015,15 +1085,21 @@ BYTE Get_Buffer(void)
 {
 	BYTE buffer_data;
 
-	if (scan.kbf_head != scan.kbf_tail) {
+	if (scan.kbf_head != scan.kbf_tail)
+	{
 		buffer_data = bKEY_BUFF[scan.kbf_head++];
-		if (scan.kbf_head >= KBF_SIZE) {
+
+		if (scan.kbf_head >= KBF_SIZE)
+		{
 			scan.kbf_head = 0;
 		}
-	} else {
+	}
+	else
+	{
 		/* Buffer is empty. */
 		buffer_data = 0xFF;
 	}
+
 	return (buffer_data);
 }
 
@@ -1057,28 +1133,25 @@ FLAG Buffer_Key(BYTE row_column)
 {
 	/* Ready for successful operation */
 	FLAG ready = TRUE;
-
 	/* Store Data to Buffer Tail */
 	bKEY_BUFF[scan.kbf_tail] = row_column;
-
 	/* Increment Buffer Tail (pointer) */
 	scan.kbf_tail++;
 
-	if (scan.kbf_tail >= KBF_SIZE) {
+	if (scan.kbf_tail >= KBF_SIZE)
+	{
 		/* Wrap pointer if too large. */
 		scan.kbf_tail = 0;
 	}
 
 	/* Check Overflow */
-	if (scan.kbf_tail == scan.kbf_head) {
+	if (scan.kbf_tail == scan.kbf_head)
+	{
 		/* Overflow */
-
 		/* Restore buffer marker. */
 		scan.kbf_tail = scan.kbf_mark;
-
 		/* Set OverFlow Mark. */
 		bKEY_BUFF[scan.kbf_tail] = 0;
-
 		/* Overflow Indication !!! */
 		ready = FALSE;
 	}
@@ -1103,8 +1176,10 @@ BYTE Buffer_String(const CBYTE *pntr)
 {
 	register BYTE error = 0;
 
-	while ((*pntr != 0) && (error == 0)) {
-		if (Buffer_Key(*pntr++) == 0) {
+	while ((*pntr != 0) && (error == 0))
+	{
+		if (Buffer_Key(*pntr++) == 0)
+		{
 			/* Indicate Overflow */
 			error = 0x80;
 		}
@@ -1130,39 +1205,47 @@ BYTE bScanExtendKeys(void)
 	ITempB06 = FALSE;
 
 	/* buffer half-full */
-	if (check_keyscan_buffer_half_full() != 0x00) {
+	if (check_keyscan_buffer_half_full() != 0x00)
+	{
 		return (0x01);
 	}
 
 	extendscan.saf_break = 0;
 	extendscan.saf_make = 0;
 	extendscan.saf_keys = 0;
+
 	// Hank 20180910 +
 	// if (etkeytypematic.byte) {
 	// Hank 20180910 -
-	if (IS_MASK_SET(chktm, extkb)) { // patch typematic
+	if (IS_MASK_SET(chktm, extkb))   // patch typematic
+	{
 		CheckEtKeystm(etkeytypematic); // Check typematic.
 	}
 
-	if (new_extendkey.byte) {
+	if (new_extendkey.byte)
+	{
 		/* Yes, bounding. */
 		extendscan.saf_make = 1;
 		DebounceExtendkey();
 		ITempB06 = TRUE;
 	}
 
-	if (ITempB06 == FALSE) {
-		for (ITempB01 = 0; ITempB01 < ExtendScanPin; ITempB01++) {
+	if (ITempB06 == FALSE)
+	{
+		for (ITempB01 = 0; ITempB01 < ExtendScanPin; ITempB01++)
+		{
 			SetExtendScanLines(ITempB01);
 			ITempB02 = KSI;
 			ITempB02 = (~ITempB02) ^ bscan_matrix[ITempB01 + STANDARD_SCAN_LINES];
-			if (ITempB02 != 0) {
+
+			if (ITempB02 != 0)
+			{
 				CheckExtendKeys(ITempB02, (ITempB01 + STANDARD_SCAN_LINES));
 			}
 
-			if (bscan_matrix[ITempB01 + STANDARD_SCAN_LINES]) {
+			if (bscan_matrix[ITempB01 + STANDARD_SCAN_LINES])
+			{
 				/* Here, if current still active. */
-
 				/* Set keys active bits. Check all key release. */
 				extendscan.saf_keys = 1;
 			}
@@ -1172,15 +1255,20 @@ BYTE bScanExtendKeys(void)
 		}
 	}
 
-	if (extendstatus.field.ghost == 1) {
+	if (extendstatus.field.ghost == 1)
+	{
 		/* Ghost flag is set. */
 		extendstatus.field.ghost = 0;
 		ITempB01 = extendstatus.byte & 7;
-		if (ITempB01 == 0) {
+
+		if (ITempB01 == 0)
+		{
 			ITempB01 = Byte_Mask((BYTE)(new_extendkey.field.input));
 			ITempB01 = ITempB01 & diode_key;
 		}
-		if (ITempB01 == 0) {
+
+		if (ITempB01 == 0)
+		{
 			/* Clear new key. */
 			new_extendkey.byte = 0;
 			extendstatus.byte = 0;
@@ -1188,7 +1276,7 @@ BYTE bScanExtendKeys(void)
 	}
 
 	return (
-		(BYTE)(extendscan.saf_make + extendscan.saf_break + extendscan.saf_keys));
+			   (BYTE)(extendscan.saf_make + extendscan.saf_break + extendscan.saf_keys));
 }
 
 /**
@@ -1203,17 +1291,21 @@ BYTE bScanExtendKeys(void)
  */
 void SetExtendScanLines(BYTE scan_line)
 {
-	if (scan_line < 0x02) {
+	if (scan_line < 0x02)
+	{
 		KSOL = 0xFF;
 		KSOH1 = 0xFF;
 		KSOH2 = ~(0x01 << scan_line);
 		Hook_SetGPIOScanPinH();
-	} else {
+	}
+	else
+	{
 		KSOL = 0xFF;
 		KSOH1 = 0xFF;
 		KSOH2 = 0xFF;
 		Hook_SetGPIOScanPinL();
 	}
+
 	CapDelay();
 }
 
@@ -1231,46 +1323,61 @@ void CheckExtendKeys(BYTE KSI_bit_num, BYTE scan_address)
 {
 	BYTE flag;
 	BYTE change_make_key;
-
 	flag = FALSE;
-	if (extendstatus.field.ghost == 1) {
+
+	if (extendstatus.field.ghost == 1)
+	{
 		flag = TRUE;
-	} else {
+	}
+	else
+	{
 		/* Find 0 -> 1 's. */
 		change_make_key = KSI_bit_num & ~bscan_matrix[scan_address];
-		if (change_make_key == 0) {
+
+		if (change_make_key == 0)
+		{
 			flag = FALSE;
-		} else if (find_paths(change_make_key, scan_address)) {
+		}
+		else if (find_paths(change_make_key, scan_address))
+		{
 			/* TRUE if ghost keys. */
 			flag = TRUE;
 		}
 	}
 
-	if (flag) {
+	if (flag)
+	{
 		/* Ghost exists. */
-
 		/* Set ghost flag. */
 		extendstatus.field.ghost = 1;
 		KSI_bit_num &= bscan_matrix[scan_address] | diode_key;
 	}
 
 	ITempB03 = 0x00;
-	while (KSI_bit_num != 0) {
-		if (KSI_bit_num & 0x01) {
-			if (bscan_matrix[scan_address] & Byte_Mask(ITempB03)) {
-				if (extendscan.saf_break == 0) {
+
+	while (KSI_bit_num != 0)
+	{
+		if (KSI_bit_num & 0x01)
+		{
+			if (bscan_matrix[scan_address] & Byte_Mask(ITempB03))
+			{
+				if (extendscan.saf_break == 0)
+				{
 					extendscan.saf_break = 1;
 					ExtendKeyDebounce(ITempB03, scan_address, BREAK_EVENT);
 				}
-			} else {
-				if (extendscan.saf_make == 0) {
+			}
+			else
+			{
+				if (extendscan.saf_make == 0)
+				{
 					extendscan.saf_make = 1;
 					ExtendKeyDebounce(ITempB03, scan_address, MAKE_EVENT);
 				}
 			}
 		}
-		ITempB03++;
 
+		ITempB03++;
 		/* Shift bit out (and a zero bit in) to check next bit. */
 		KSI_bit_num = KSI_bit_num >> 1;
 	}
@@ -1291,21 +1398,20 @@ void ExtendKeyDebounce(BYTE KSI_bit_num, BYTE scan_address, BYTE event)
 	new_extendkey.field.output = scan_address - STANDARD_SCAN_LINES;
 	new_extendkey.field.input = KSI_bit_num;
 	new_extendkey.field.debounce_status = 1;
-
 	/* Debounce has not counted out. */
 	extendstatus.field.state = 0;
-
 	/* Key activity indication. */
 	extendstatus.field.same = 0;
 
-	if (event == MAKE_EVENT) {
+	if (event == MAKE_EVENT)
+	{
 		extendstatus.field.trans = 0;
-
 		/* Ext_Cb2.field.Break_Count; */
 		extendstatus.field.count = 1;
-	} else {
+	}
+	else
+	{
 		extendstatus.field.trans = 1;
-
 		/* Ext_Cb2.field.Make_Count; */
 		extendstatus.field.count = 1;
 	}
@@ -1328,39 +1434,46 @@ void DebounceExtendkey(void)
 	ITempB04 = ~ITempB04;
 	ITempB05 = Byte_Mask((BYTE)(new_extendkey.field.input));
 	ITempB05 = ITempB05 & ITempB04;
-
 	KSOH2 = 0xFF;
 
-	if (ITempB05 != 0) {
+	if (ITempB05 != 0)
+	{
 		/* key make */
-		if (extendstatus.field.trans == 0) {
+		if (extendstatus.field.trans == 0)
+		{
 			/* last key detected as a MAKE, same = 1. */
 			extendstatus.field.same = 1;
-		} else {
+		}
+		else
+		{
 			/* last key detected as a BREAK, same = 0. */
 			extendstatus.field.same = 0;
 		}
-	} else {
-		if (extendstatus.field.trans == 0) {
+	}
+	else
+	{
+		if (extendstatus.field.trans == 0)
+		{
 			/* last key detected as a MAKE, same = 0. */
 			extendstatus.field.same = 0;
-		} else {
+		}
+		else
+		{
 			/* last key detected as a BREAK, same = 1. */
 			extendstatus.field.same = 1;
 		}
 	}
 
 	/* 1 means debounce counted out. */
-
 	/*
-      if(extendstatus.field.state == 0)
-      {
-      if (extendstatus.field.count != 0)
-      {
+	  if(extendstatus.field.state == 0)
+	  {
+	  if (extendstatus.field.count != 0)
+	  {
 	  extendstatus.field.count--;
-      }
-      else
-      {
+	  }
+	  else
+	  {
 	  if(extendstatus.field.same == 0)
 	  {
 	      new_extendkey.byte = 0;
@@ -1370,35 +1483,46 @@ void DebounceExtendkey(void)
 	  {
 	      extendstatus.field.state = 1;
 	  }
-      }
-      }
-      else
-      */
+	  }
+	  }
+	  else
+	  */
 	{
-		if (extendstatus.field.same == 0) {
+		if (extendstatus.field.same == 0)
+		{
 			new_extendkey.byte = 0; /* Debounce failed. */
 			extendstatus.byte = 0;
-		} else {
+		}
+		else
+		{
 			/* Debounce OK */
 			// Hank 20180910 +
 			p_ksi = new_extendkey.field.input;
 			p_buf = bscan_matrix[new_extendkey.field.output + STANDARD_SCAN_LINES];
 
 			/* make */
-			if (IS_MASK_CLEAR(p_buf, BIT(p_ksi))) {
+			if (IS_MASK_CLEAR(p_buf, BIT(p_ksi)))
+			{
 				if (accept_same_new_key(new_extendkey.field.output +
-								STANDARD_SCAN_LINES,
-							new_extendkey.field.input) > 0) {
+										STANDARD_SCAN_LINES,
+										new_extendkey.field.input) > 0)
+				{
 					CheckExtendKeyValid();
-				} else {
+				}
+				else
+				{
 					/* Debounce failed. */
 					new_extendkey.byte = 0;
 					extendstatus.byte = 0;
 				}
+
 				/* break */
-			} else {
+			}
+			else
+			{
 				CheckExtendKeyValid();
 			}
+
 			// Hank 20180910 -
 		}
 	}
@@ -1420,15 +1544,15 @@ void CheckExtendKeyValid(void)
 	ITempB01 = bscan_matrix[(new_extendkey.field.output + STANDARD_SCAN_LINES)];
 	ITempB01 = ITempB01 ^ ITempB02;
 	bscan_matrix[(new_extendkey.field.output + STANDARD_SCAN_LINES)] = ITempB01;
-
 	ITempB03 = BREAK_EVENT;
-	if ((ITempB02 & ITempB01) != 0) {
+
+	if ((ITempB02 & ITempB01) != 0)
+	{
 		ITempB03 = MAKE_EVENT;
 		etkeytypematic.byte = new_extendkey.byte;
 		SET_MASK(chktm, extkb); // patch typematic
 		extendscan.TMscale = TM_SCALE;
 		bTMcount = bTMdelay;
-
 		typematic.byte = 0x00;
 		CLEAR_MASK(chktm, intkb); // patch typematic
 	}
@@ -1450,18 +1574,22 @@ void CheckExtendKeyValid(void)
  */
 void Send_EtScan2(uKEY key, BYTE event)
 {
-	if (IS_MASK_SET(UtilityFlag, KBDebug)) {
-		if (KeyScanACK == KU_ACK_Start) {
-			if (event == MAKE_EVENT) {
+	if (IS_MASK_SET(UtilityFlag, KBDebug))
+	{
+		if (KeyScanACK == KU_ACK_Start)
+		{
+			if (event == MAKE_EVENT)
+			{
 				KeyScanKSI = key.field.input;
 				KeyScanKSO = key.field.output;
 				KeyScanACK = KU_ACK_FullKeyboard;
 			}
 		}
-	} else {
+	}
+	else
+	{
 		ITempB02 = (key.field.input * 3) + key.field.output;
 		ITempB01 = *(Extendkey_Table_Pntr + ITempB02);
-
 		Et_Hook_keyboard(key.field.input, key.field.output);
 		Send_Key(ITempB01, event);
 	}
@@ -1501,28 +1629,36 @@ void CheckEtKeystm(uKEY key)
 	ITempB01 = Byte_Mask((BYTE)(key.field.input));
 	ITempB01 = ITempB01 & bscan_matrix[key.field.output + STANDARD_SCAN_LINES];
 
-	if (ITempB01 == 0) {
+	if (ITempB01 == 0)
+	{
 		etkeytypematic.byte = 0;
 		CLEAR_MASK(chktm, extkb); // patch typematic
 		ITempB02 = TRUE;
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		extendscan.TMscale--;
-		if (extendscan.TMscale != 0) {
+
+		if (extendscan.TMscale != 0)
+		{
 			ITempB02 = TRUE;
 		}
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		extendscan.TMscale = TM_SCALE;
 		bTMcount--;
-		if (bTMcount != 0) {
+
+		if (bTMcount != 0)
+		{
 			ITempB02 = TRUE;
 		}
 	}
 
-	if (!ITempB02) {
+	if (!ITempB02)
+	{
 		bTMcount = bTMrepeat;
 		Send_EtScan2(key, REPEAT_EVENT);
 	}
@@ -1542,40 +1678,41 @@ void CheckEtKeystm(uKEY key)
  */
 void service_scan(void)
 {
-
 	BYTE scan_activity;
 
-	if (Timer_A.fbit.TMR_SCAN == 0) {
+	if (Timer_A.fbit.TMR_SCAN == 0)
+	{
 		Timer_A.fbit.TMR_SCAN = 1; // Activate scan timer.
 	}
 
 	/* extend keys */
-	if (ExtendMatrix) {
+	if (ExtendMatrix)
+	{
 		scan_activity = scan_keys() | bScanExtendKeys();
-	} else {
+	}
+	else
+	{
 		/* Scan keyboard matrix one time. */
 		scan_activity = scan_keys();
 	}
 
 	/* There is scan activity. */
-	if (scan_activity) {
+	if (scan_activity)
+	{
 		;
 	}
 	/* No scan activity */
-	else {
+	else
+	{
 		/* Disable the scan timer. */
 		Timer_A.fbit.TMR_SCAN = 0;
-
 		/* Clear any pending service request. */
 		F_Service_KEY = 0;
-
 		/* Enable Any Key interrupt. */
 		Enable_Any_Key_Irq();
-
 		/* Clear FN_Key_Break */
 		FN_Key_Break = 0x00;
 		FN_Key_Break_HS = 0x00;
-
 		ClearFnKeyBundledFalg();
 	}
 }
@@ -1599,15 +1736,21 @@ BYTE Get_Buffer(void)
 {
 	BYTE buffer_data;
 
-	if (scan.kbf_head != scan.kbf_tail) {
+	if (scan.kbf_head != scan.kbf_tail)
+	{
 		buffer_data = bKEY_BUFF[scan.kbf_head++];
-		if (scan.kbf_head >= KBF_SIZE) {
+
+		if (scan.kbf_head >= KBF_SIZE)
+		{
 			scan.kbf_head = 0;
 		}
-	} else {
+	}
+	else
+	{
 		/* Buffer is empty. */
 		buffer_data = 0xFF;
 	}
+
 	return (buffer_data);
 }
 
@@ -1641,28 +1784,25 @@ FLAG Buffer_Key(BYTE row_column)
 {
 	/* Ready for successful operation */
 	FLAG ready = TRUE;
-
 	/* Store Data to Buffer Tail */
 	bKEY_BUFF[scan.kbf_tail] = row_column;
-
 	/* Increment Buffer Tail (pointer) */
 	scan.kbf_tail++;
 
-	if (scan.kbf_tail >= KBF_SIZE) {
+	if (scan.kbf_tail >= KBF_SIZE)
+	{
 		/* Wrap pointer if too large. */
 		scan.kbf_tail = 0;
 	}
 
 	/* Check Overflow */
-	if (scan.kbf_tail == scan.kbf_head) {
+	if (scan.kbf_tail == scan.kbf_head)
+	{
 		/* Overflow */
-
 		/* Restore buffer marker. */
 		scan.kbf_tail = scan.kbf_mark;
-
 		/* Set OverFlow Mark. */
 		bKEY_BUFF[scan.kbf_tail] = 0;
-
 		/* Overflow Indication !!! */
 		ready = FALSE;
 	}
@@ -1687,8 +1827,10 @@ BYTE Buffer_String(const CBYTE *pntr)
 {
 	register BYTE error = 0;
 
-	while ((*pntr != 0) && (error == 0)) {
-		if (Buffer_Key(*pntr++) == 0) {
+	while ((*pntr != 0) && (error == 0))
+	{
+		if (Buffer_Key(*pntr++) == 0)
+		{
 			/* Indicate Overflow */
 			error = 0x80;
 		}
@@ -1711,9 +1853,12 @@ BYTE Buffer_String(const CBYTE *pntr)
  */
 FLAG Get_Kbd_Type(void)
 {
-	if (1) {
+	if (1)
+	{
 		return (0);
-	} else {
+	}
+	else
+	{
 		return (1);
 	}
 }
@@ -1735,85 +1880,93 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
 	FLAG paths_found, done;
 	BYTE paths, temp, bits;
 	BYTE first_address;
-
 	/*
 	 * For the shift and bit test to work, "bits" MUST be unsigned.  (Right
 	 * shifting an unsigned quantity fills vacated bits with zeros.  Right
 	 * shifting a signed quantity will fill vacated bits with sign bits on some
 	 * machines and zero bits on others.)
 	 */
-
 	done = FALSE;
 	paths_found = FALSE;
 	first_address = scan_address;
 
-	if (change_make_key == 0) {
+	if (change_make_key == 0)
+	{
 		/* paths_found == FALSE */
 		done = TRUE;
 	}
 
-	if (!done) {
+	if (!done)
+	{
 		paths = bscan_matrix[scan_address] | change_make_key;
 
-		if (paths == 0) {
+		if (paths == 0)
+		{
 			/* paths_found == FALSE */
 			done = TRUE;
 		}
 	}
 
-	while (!done) {
+	while (!done)
+	{
 		scan_address++;
 
-		if (scan_address >= 18) {
+		if (scan_address >= 18)
+		{
 			/* Wrap around */
 			scan_address = 0;
 		}
 
-		if (scan_address == first_address) {
+		if (scan_address == first_address)
+		{
 			/* No scan lines left.  paths_found == FALSE */
 			done = TRUE;
 		}
 
-		if (!done) {
+		if (!done)
+		{
 			/* Check Path */
-
 			/* Any paths? */
 			temp = bscan_matrix[scan_address];
 
 			/* Ignore diode key */
 			/* temp &= ~(diode_key); */
 
-			if (temp != 0) {
+			if (temp != 0)
+			{
 				/* Paths found */
-
 				/* Do paths line up? */
 				temp &= paths;
 			}
 
-			if (temp != 0) {
+			if (temp != 0)
+			{
 				/* Paths line up */
 
 				/* Only 1 bit set? */
-				if (change_make_key != temp) {
+				if (change_make_key != temp)
+				{
 					/* No, ghost exists. */
 					paths_found = TRUE;
 					done = TRUE;
 				}
 
-				if (!done) {
+				if (!done)
+				{
 					/* The following checks if more than one bit is set to 1.
 					 * Because "bits" is unsigned, each shift moves the bit
 					 * under test out and a 0 bit in.  When the first 1 bit is
 					 * found, if "bits" == 0, this indicates that there is only
 					 * one bit set.
 					 */
-
 					/* Only 1 bit set? */
 					bits = paths;
 					temp = FALSE;
 
-					do {
-						if (bits & 0x01) {
+					do
+					{
+						if (bits & 0x01)
+						{
 							temp = TRUE;
 						}
 
@@ -1822,9 +1975,11 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
 						 * to check next bit.
 						 */
 						bits = bits >> 1;
-					} while (temp == FALSE);
+					}
+					while (temp == FALSE);
 
-					if (bits != 0) {
+					if (bits != 0)
+					{
 						/* No, more than 1 bit set. */
 						paths_found = TRUE;
 						done = TRUE;
@@ -1882,17 +2037,16 @@ void Lock_Scan(void)
  * ****************************************************************************
  */
 const CBYTE repeat_tbl[] = { 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8,
-			     9, 10, 11, 11, 12, 13, 15, 16, 18, 20, 21,
-			     23, 25, 27, 30, 33, 37, 40, 43, 47, 50 };
+							 9, 10, 11, 11, 12, 13, 15, 16, 18, 20, 21,
+							 23, 25, 27, 30, 33, 37, 40, 43, 47, 50
+						   };
 const CBYTE delay_tbl[] = { 25, 50, 75, 100 };
 
 void Set_Typematic(WORD type_rate)
 {
 	Save_Typematic = type_rate; /* Save for suspend/resume. */
-
 	/* Bit 4 - 0 typematic repeat interval index. */
 	bTMrepeat = repeat_tbl[type_rate & 0x1F];
-
 	/* Bit 6 - 5 delay time index. */
 	bTMdelay = delay_tbl[(type_rate >> 5) & 0x03];
 }
@@ -1912,34 +2066,29 @@ void Clear_Key(void)
 	BYTE i;
 
 	/* Clear scan matrix. */
-	for (i = 0; i < MAX_SCAN_LINES; i++) {
+	for (i = 0; i < MAX_SCAN_LINES; i++)
+	{
 		bscan_matrix[i] = 0;
 	}
 
 	/* Clear key buffer. */
-	for (i = 0; i < KBF_SIZE; i++) {
+	for (i = 0; i < KBF_SIZE; i++)
+	{
 		bKEY_BUFF[i] = 0;
 	}
 
 	/* Clear keyboard buffer head */
 	scan.kbf_head = 0;
-
 	/* Clear keyboard buffer tail */
 	scan.kbf_tail = 0;
-
 	/* Clear Scan activity flag - keys active. */
 	scan.saf_keys = 0;
-
 	/* Clear KSO KSI */
 	new_keyh.byte = 0;
-
 	Clear_AllKeysBreak();
-
 #if KB_FnStickKey
 	FnStickKey = 0;
 #endif
-
-
 }
 
 /**
@@ -1974,16 +2123,12 @@ void Init_Kbd(void)
 {
 	/* Check KSO16 and KSO17 */
 	CheckKSO1617Support();
-
 	/* to define the possible scanner tables */
 	Hook_Setup_Scanner_Pntr();
-
 	/* Clear key matrix/buffer */
 	Clear_Key();
-
 	/* Clear Typematic */
 	Clear_Typematic();
-
 	/* Enable any key interrupt (HW mode) */
 	Enable_Any_Key_Irq();
 	// Hank 20180910 +
@@ -2005,15 +2150,18 @@ void CheckKSO1617Support(void)
 {
 	ExtendScanPin = 0x00;
 
-	if ((KSO16CtrlReg & 0xFB) == 0x00) {
+	if ((KSO16CtrlReg & 0xFB) == 0x00)
+	{
 		ExtendScanPin++;
 	}
 
-	if ((KSO17CtrlReg & 0xFB) == 0x00) {
+	if ((KSO17CtrlReg & 0xFB) == 0x00)
+	{
 		ExtendScanPin++;
 	}
 
-	if (ExtendScanPin > 2) {
+	if (ExtendScanPin > 2)
+	{
 		ExtendScanPin = 2;
 	}
 
@@ -2037,17 +2185,20 @@ void Scan_Init(void)
 	SDC1R = SDEN + INTSDVEN + SLS_XX_ROUND;
 
 	/* 18 x 8 */
-	if (ExtendScanPin == 0x02) {
+	if (ExtendScanPin == 0x02)
+	{
 		/* 18 x 8, Wait KSO high delay 55us */
 		SDC2R = KSOPCS1 + WKSOHDLY_XX_US;
 	}
 	/* 17 x 8 */
-	else if (ExtendScanPin == 0x01) {
+	else if (ExtendScanPin == 0x01)
+	{
 		/* 17 x 8, Wait KSO high delay 55us */
 		SDC2R = KSOPCS0 + WKSOHDLY_XX_US;
-	} else {
+	}
+	else
+	{
 		/* 16 x 8 */
-
 		/* 16 x 8, Wait KSO high delay 55us */
 		SDC2R = WKSOHDLY_XX_US;
 	}
@@ -2094,47 +2245,62 @@ void check_tm(uKEY key)
 {
 	BYTE sendit;
 	BYTE check;
-
 	sendit = FALSE;
 	check = Byte_Mask((BYTE)(key.field.input));
-	if (KB_HW_ExtendKeyTypematic == 0x00) {
+
+	if (KB_HW_ExtendKeyTypematic == 0x00)
+	{
 		check = check & bscan_matrix[key.field.output];
-	} else {
+	}
+	else
+	{
 		check = check & bscan_matrix[(key.field.output + 16)];
 	}
 
 	/* Release Typematic key? */
-	if (check == 0) {
+	if (check == 0)
+	{
 		/* Clear Typematic. */
 		typematic.byte = 0;
 		CLEAR_MASK(chktm, intkb); // patch typematic
 		sendit = TRUE;
 	}
 
-	if (!sendit) {
+	if (!sendit)
+	{
 		/* Count down Prescale. */
 		scan.TMscale--;
-		if (scan.TMscale != 0) {
+
+		if (scan.TMscale != 0)
+		{
 			sendit = TRUE;
 		}
 	}
 
-	if (!sendit) {
+	if (!sendit)
+	{
 		/* Reload prescale counter. */
 		scan.TMscale = TM_SCALE;
 		/* Count down TMcount. */
 		bTMcount--;
-		if (bTMcount != 0) {
+
+		if (bTMcount != 0)
+		{
 			sendit = TRUE;
 		}
 	}
 
-	if (!sendit) {
-		if (KB_HW_ExtendKeyTypematic == 0x00) {
+	if (!sendit)
+	{
+		if (KB_HW_ExtendKeyTypematic == 0x00)
+		{
 			KB_HW_ExtendKeyIndex = 0x00;
-		} else {
+		}
+		else
+		{
 			KB_HW_ExtendKeyIndex = 0x01;
 		}
+
 		/* Reload TMcount. */
 		bTMcount = bTMrepeat;
 		Send_Scan2(key, REPEAT_EVENT);
@@ -2155,11 +2321,16 @@ void check_tm(uKEY key)
 void HW_KB_Check_TM(void)
 {
 	BYTE kso_index;
+
 	//	if (typematic.byte) {
-	if (IS_MASK_SET(chktm, intkb)) { // patch typematic
+	if (IS_MASK_SET(chktm, intkb))   // patch typematic
+	{
 		/* buffer half-full */
-		if (check_keyscan_buffer_half_full() != 0x00) {
-		} else {
+		if (check_keyscan_buffer_half_full() != 0x00)
+		{
+		}
+		else
+		{
 			/* Check typematic. */
 			check_tm(typematic);
 		}
@@ -2167,10 +2338,13 @@ void HW_KB_Check_TM(void)
 
 	/* All FFh */
 	// Hank 20180910 +
-	if (IS_MASK_SET(SDSR, BIT0)) {
+	if (IS_MASK_SET(SDSR, BIT0))
+	{
 		// Hank 20180910 -
-		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++) {
-			if (bscan_matrix[kso_index] != 0x00) {
+		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++)
+		{
+			if (bscan_matrix[kso_index] != 0x00)
+			{
 				/* Request scanner service. */
 				F_Service_KEY = 1;
 				break;
@@ -2194,15 +2368,12 @@ void Clear_AllKeysBreak(void)
 {
 	/* Disable the scan timer. */
 	Timer_A.fbit.TMR_SCAN = 0;
-
 	/* Clear typematic */
 	typematic.byte = 0;
 	CLEAR_MASK(chktm, intkb); // patch typematic
-
 	/* Clear FN_Key_Break */
 	FN_Key_Break = 0x00;
 	FN_Key_Break_HS = 0x00;
-
 	ClearFnKeyBundledFlag();
 	KB_HW_ExtendKeyIndex = 0x00;
 	KB_HW_ExtendKeyTypematic = 0x00;
@@ -2227,7 +2398,8 @@ void service_scan(void)
 	BYTE key_count, skip_condition;
 
 	/* All key is pressed */
-	if (Timer_A.fbit.TMR_SCAN == 0) {
+	if (Timer_A.fbit.TMR_SCAN == 0)
+	{
 		/* Activate scan timer. */
 		Timer_A.fbit.TMR_SCAN = 1;
 	}
@@ -2235,20 +2407,25 @@ void service_scan(void)
 	scan.saf_keys = 0;
 	ksitemp = 0x00;
 	SDRPointer = (BYTE *)&KSO0LSDR;
-
 	key_count = 0x00;
 	skip_condition = 0x04;
-	for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++) {
+
+	for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++)
+	{
 		ksitemp = ~(SDRPointer[kso_index]);
 		ksitemp = (ksitemp & ~bscan_matrix[kso_index]);
 
-		if (bscan_matrix[kso_index] > 0) {
+		if (bscan_matrix[kso_index] > 0)
+		{
 			skip_condition = 0x03;
 		}
 
-		if (ksitemp > 0x00) {
-			for (ksi_index = 0x00; ksi_index < 8; ksi_index++) {
-				if (IS_MASK_SET(ksitemp, BIT(ksi_index))) {
+		if (ksitemp > 0x00)
+		{
+			for (ksi_index = 0x00; ksi_index < 8; ksi_index++)
+			{
+				if (IS_MASK_SET(ksitemp, BIT(ksi_index)))
+				{
 					key_count++;
 				}
 			}
@@ -2256,42 +2433,56 @@ void service_scan(void)
 	}
 
 	/* process keyboard data */
-	if (key_count < skip_condition) {
+	if (key_count < skip_condition)
+	{
 		/* Scan KSO0 ~ 15, 16, or 17 */
-		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++) {
+		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++)
+		{
 			/* buffer half-full */
-			if (check_keyscan_buffer_half_full() == 0x00) {
+			if (check_keyscan_buffer_half_full() == 0x00)
+			{
 				/* Read KSI and inverse */
 				ksitemp = ~(SDRPointer[kso_index]);
 				ksitemp = ksitemp ^ bscan_matrix[kso_index];
 
 				/* Status change (make-->brak, or break-->make) */
-				if (ksitemp != 0x00) {
+				if (ksitemp != 0x00)
+				{
 					/* KSO16, KSO17 */
-					if (kso_index > 15) {
+					if (kso_index > 15)
+					{
 						KB_HW_ExtendKeyIndex = 0x01;
-					} else {
+					}
+					else
+					{
 						/* KSO0 ~ KSO15 */
 						KB_HW_ExtendKeyIndex = 0x00;
 					}
 
 					/* Check KSI0 ~ 7 for break */
-					for (ksi_index = 0x00; ksi_index < 8; ksi_index++) {
-						if (IS_MASK_SET(ksitemp, BIT(ksi_index))) {
+					for (ksi_index = 0x00; ksi_index < 8; ksi_index++)
+					{
+						if (IS_MASK_SET(ksitemp, BIT(ksi_index)))
+						{
 							/* KSO16, KSO17 */
-							if (KB_HW_ExtendKeyIndex == 0x01) {
+							if (KB_HW_ExtendKeyIndex == 0x01)
+							{
 								/* Save KSO for type union KEY */
 								new_keyh.field.output = (kso_index - 16);
-							} else {
+							}
+							else
+							{
 								/* KSO0 ~ KSO15 */
 								/* Save KSO for type union KEY */
 								new_keyh.field.output = kso_index;
 							}
+
 							/* Save KSI for type union KEY */
 							new_keyh.field.input = ksi_index;
 
 							/* Break */
-							if (IS_MASK_SET(bscan_matrix[kso_index], BIT(ksi_index))) {
+							if (IS_MASK_SET(bscan_matrix[kso_index], BIT(ksi_index)))
+							{
 								/* Key break; */
 								Send_Scan2(new_keyh, BREAK_EVENT);
 								CLEAR_MASK(bscan_matrix[kso_index], BIT(ksi_index));
@@ -2302,33 +2493,46 @@ void service_scan(void)
 				}
 			}
 		}
+
 		/* Scan KSO0 ~ 15, 16, or 17 */
-		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++) {
+		for (kso_index = 0x00; kso_index < (16 + ExtendScanPin); kso_index++)
+		{
 			/* buffer half-full */
-			if (check_keyscan_buffer_half_full() == 0x00) {
+			if (check_keyscan_buffer_half_full() == 0x00)
+			{
 				/* Read KSI and inverse */
 				ksitemp = ~(SDRPointer[kso_index]);
 				ksitemp = ksitemp ^ bscan_matrix[kso_index];
 
 				/* Status change (make-->break, or break-->make) */
-				if (ksitemp != 0x00) {
+				if (ksitemp != 0x00)
+				{
 					/* KSO16, KSO17 */
-					if (kso_index > 15) {
+					if (kso_index > 15)
+					{
 						KB_HW_ExtendKeyIndex = 0x01;
-					} else {
+					}
+					else
+					{
 						/* KSO0 ~ KSO15 */
 						KB_HW_ExtendKeyIndex = 0x00;
 					}
 
 					/* Check KSI0 ~ 7 for make */
-					for (ksi_index = 0x00; ksi_index < 8; ksi_index++) {
-						if (accept_same_new_key(kso_index, ksi_index) > 0) {
-							if (IS_MASK_SET(ksitemp, BIT(ksi_index))) {
+					for (ksi_index = 0x00; ksi_index < 8; ksi_index++)
+					{
+						if (accept_same_new_key(kso_index, ksi_index) > 0)
+						{
+							if (IS_MASK_SET(ksitemp, BIT(ksi_index)))
+							{
 								/* KSO16, KSO17 */
-								if (KB_HW_ExtendKeyIndex == 0x01) {
+								if (KB_HW_ExtendKeyIndex == 0x01)
+								{
 									/* Save KSO for type union KEY */
 									new_keyh.field.output = (kso_index - 16);
-								} else {
+								}
+								else
+								{
 									/* KSO0 ~ KSO15 */
 									/* Save KSO for type union KEY */
 									new_keyh.field.output = kso_index;
@@ -2338,15 +2542,16 @@ void service_scan(void)
 								new_keyh.field.input = ksi_index;
 
 								/* Make */
-								if (IS_MASK_CLEAR(bscan_matrix[kso_index], BIT(ksi_index))) {
+								if (IS_MASK_CLEAR(bscan_matrix[kso_index], BIT(ksi_index)))
+								{
 									/* No ghost key */
-									if (find_paths(ksitemp, kso_index) == FALSE) {
+									if (find_paths(ksitemp, kso_index) == FALSE)
+									{
 										/* Key make */
 										Send_Scan2(new_keyh, MAKE_EVENT);
 										/* Set typematic key */
 										typematic.byte = new_keyh.byte;
 										SET_MASK(chktm, intkb); // patch typematic
-
 										/* set accept time for next new key */
 										last_new_accept_time = 8;
 										last_new_key_kso_index = kso_index;
@@ -2355,17 +2560,24 @@ void service_scan(void)
 										scan.TMscale = TM_SCALE;
 										/* Delay time */
 										bTMcount = bTMdelay;
+
 										/* KSO16, KSO17 */
-										if (KB_HW_ExtendKeyIndex == 0x01) {
+										if (KB_HW_ExtendKeyIndex == 0x01)
+										{
 											/* Set key typematic of KSO16, KSO17 */
 											KB_HW_ExtendKeyTypematic = 0x01;
-										} else {
+										}
+										else
+										{
 											/* Set key typematic of KSO0 ~ KSO15 */
 											KB_HW_ExtendKeyTypematic = 0x00;
 										}
+
 										SET_MASK(bscan_matrix[kso_index], BIT(ksi_index));
 										CLEAR_MASK(ksitemp, BIT(ksi_index));
-									} else {
+									}
+									else
+									{
 										/* ghost key found */
 										/* Clear Typematic. */
 										typematic.byte = 0;
@@ -2377,24 +2589,29 @@ void service_scan(void)
 					}
 				}
 			}
+
 			/* Any key still active. */
-			if (bscan_matrix[kso_index]) {
+			if (bscan_matrix[kso_index])
+			{
 				/* Here, if current still active. */
 				/* Set keys active bits. Check all key release. */
 				scan.saf_keys = 1;
 			}
 		}
 	}
+
 	/* All key break */
-	if ((scan.saf_keys) == 0x00) {
+	if ((scan.saf_keys) == 0x00)
+	{
 		Clear_AllKeysBreak();
 	}
+
 	//-----------------------------------------------------
 	// Write to clear data valid bit and enabling interrupt
 	//
 	SET_MASK(SDSR, SDV); // Scan data valid W/C
 	SET_MASK(IER10, Int_KBSDVIntr); // Enable interrupt
-					// Hank 20180910 +
+	// Hank 20180910 +
 }
 /* #ifndef KB_HW_KeyScan */
 #endif
@@ -2417,17 +2634,20 @@ BYTE check_keyscan_buffer_half_full(void)
 {
 	BYTE lb_pending_size;
 	BYTE lb_result;
-
 	/* pre-set buffer no half-full */
 	lb_result = 0x00;
 
-	if (scan.kbf_head > scan.kbf_tail) {
+	if (scan.kbf_head > scan.kbf_tail)
+	{
 		lb_pending_size = (scan.kbf_tail + KBF_SIZE) - scan.kbf_head;
-	} else {
+	}
+	else
+	{
 		lb_pending_size = scan.kbf_tail - scan.kbf_head;
 	}
 
-	if (lb_pending_size >= (KBF_SIZE / 2)) {
+	if (lb_pending_size >= (KBF_SIZE / 2))
+	{
 		/* buffer half-full */
 		lb_result = 0x01;
 	}
@@ -2470,12 +2690,18 @@ void reset_new_key_index(void)
  */
 BYTE accept_same_new_key(BYTE p_kso, BYTE p_ksi)
 {
-	if ((last_new_key_kso_index != p_kso) || (last_new_key_ksi_index != p_ksi)) {
+	if ((last_new_key_kso_index != p_kso) || (last_new_key_ksi_index != p_ksi))
+	{
 		return 1;
-	} else {
-		if (last_new_accept_time == 0x00) {
+	}
+	else
+	{
+		if (last_new_accept_time == 0x00)
+		{
 			return 1;
-		} else {
+		}
+		else
+		{
 			return 0;
 		}
 	}

@@ -18,7 +18,8 @@
  * WUI Input Controlling Table
  * ****************************************************************************
  */
-const sWUCControlReg asWUCControlReg[] = {
+const sWUCControlReg asWUCControlReg[] =
+{
 	/*
 	 * Index, WUEMR[x], WUESR[[x], WUENR[x], BIT[x],
 	 * IER[x], ISR[x], BIT[x] of IER[x] and ISR[x]
@@ -41,8 +42,10 @@ const sWUCControlReg asWUCControlReg[] = {
 	{ WU24, BIT4, Int_WKO24, &WUEMR2, &WUESR2, WUC_Reserved, &IER2, &ISR2 },
 	{ WU25, BIT5, Int_WKO25, &WUEMR2, &WUESR2, WUC_Reserved, &IER1, &ISR1 },
 	{ WU26, BIT6, Int_WKO26, &WUEMR2, &WUESR2, WUC_Reserved, &IER1, &ISR1 },
-	{ WU27, BIT7, WUC_INTC_Ctrl, &WUEMR2, &WUESR2, WUC_Reserved, WUC_INTC_None,
-	  WUC_INTC_None },
+	{
+		WU27, BIT7, WUC_INTC_Ctrl, &WUEMR2, &WUESR2, WUC_Reserved, WUC_INTC_None,
+		WUC_INTC_None
+	},
 
 	/* Group 3 */
 	{ WU30, BIT0, Int_WKINTC, &WUEMR3, &WUESR3, &WUENR3, &IER1, &ISR1 },
@@ -65,22 +68,38 @@ const sWUCControlReg asWUCControlReg[] = {
 	{ WU47, BIT7, Int_WKINTAD, &WUEMR4, &WUESR4, &WUENR4, &IER0, &ISR0 },
 
 	/* Group 5 */
-	{ WU50, BIT0, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU51, BIT1, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU52, BIT2, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU53, BIT3, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU54, BIT4, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU55, BIT5, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU56, BIT6, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU57, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
+	{
+		WU50, BIT0, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU51, BIT1, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU52, BIT2, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU53, BIT3, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU54, BIT4, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU55, BIT5, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU56, BIT6, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU57, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
 
 	/* Group 6 */
 	{ WU60, BIT0, Int_WKO60, &WUEMR6, &WUESR6, WUC_Reserved, &IER6, &ISR6 },
@@ -156,16 +175,26 @@ const sWUCControlReg asWUCControlReg[] = {
 	{ WU120, BIT0, Int_WKO120, &WUEMR13, &WUESR13, WUC_Reserved, &IER15, &ISR15 },
 	{ WU121, BIT1, Int_WKO121, &WUEMR13, &WUESR13, WUC_Reserved, &IER15, &ISR15 },
 	{ WU122, BIT2, Int_WKO122, &WUEMR13, &WUESR13, WUC_Reserved, &IER15, &ISR15 },
-	{ WU123, BIT3, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU124, BIT4, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU125, BIT5, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU126, BIT6, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
-	{ WU127, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
+	{
+		WU123, BIT3, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU124, BIT4, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU125, BIT5, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU126, BIT6, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
+	{
+		WU127, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
 
 	/* Group 14 */
 	{ WU128, BIT0, Int_WKO128, &WUEMR14, &WUESR14, WUC_Reserved, &IER16, &ISR16 },
@@ -175,8 +204,10 @@ const sWUCControlReg asWUCControlReg[] = {
 	{ WU132, BIT4, Int_WKO132, &WUEMR14, &WUESR14, WUC_Reserved, &IER16, &ISR16 },
 	{ WU133, BIT5, Int_WKO133, &WUEMR14, &WUESR14, WUC_Reserved, &IER16, &ISR16 },
 	{ WU134, BIT6, Int_WKO134, &WUEMR14, &WUESR14, WUC_Reserved, &IER16, &ISR16 },
-	{ WU135, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
-	  WUC_INTC_None, WUC_INTC_None },
+	{
+		WU135, BIT7, WUC_INTC_Ctrl, WUC_Reserved, WUC_Reserved, WUC_Reserved,
+		WUC_INTC_None, WUC_INTC_None
+	},
 };
 
 /**
@@ -210,18 +241,20 @@ void WUC_Enable_WUx_Interrupt(BYTE wuc_input, BYTE interrupt_mode)
 {
 	BYTE l_wuc_ctrl;
 	BYTE l_intc_ctrl;
-
 	l_wuc_ctrl = asWUCControlReg[wuc_input].WUC_Ctrl_BIT;
 	l_intc_ctrl = asWUCControlReg[wuc_input].INTC_Ctrl_BIT;
 
 	/* WUC input trigger mode setting */
-	if (interrupt_mode == WUC_Falling) {
+	if (interrupt_mode == WUC_Falling)
+	{
 		/*
 		 * WUC falling edge or either edge trigger
 		 * either edge only for group 7, 10, 12
 		 */
 		(*asWUCControlReg[wuc_input].WUC_WUEMRx) |= l_wuc_ctrl;
-	} else {
+	}
+	else
+	{
 		/* WUC rising trigger */
 		(*asWUCControlReg[wuc_input].WUC_WUEMRx) &= ~l_wuc_ctrl;
 	}
@@ -230,16 +263,15 @@ void WUC_Enable_WUx_Interrupt(BYTE wuc_input, BYTE interrupt_mode)
 	(*asWUCControlReg[wuc_input].WUC_WUESRx) = l_wuc_ctrl;
 
 	/* Need enabling WUENRx */
-	if (asWUCControlReg[wuc_input].WUC_WUENRx != WUC_Reserved) {
+	if (asWUCControlReg[wuc_input].WUC_WUENRx != WUC_Reserved)
+	{
 		// Enable wake-up interrupt
 		(*asWUCControlReg[wuc_input].WUC_WUENRx) |= l_wuc_ctrl;
 	}
 
 	/* IERx : keep high level trigger */
-
 	/* W/C ISRx corresponding bit */
 	(*asWUCControlReg[wuc_input].INTC_ISRx) = l_intc_ctrl;
-
 	/* Enable INTC */
 	(*asWUCControlReg[wuc_input].INTC_IERx) |= l_intc_ctrl;
 }
@@ -273,22 +305,20 @@ void WUC_Disable_WUx_Interrupt(BYTE wuc_input)
 {
 	BYTE l_wuc_ctrl;
 	BYTE l_intc_ctrl;
-
 	l_wuc_ctrl = asWUCControlReg[wuc_input].WUC_Ctrl_BIT;
 	l_intc_ctrl = asWUCControlReg[wuc_input].INTC_Ctrl_BIT;
-
 	/* Disable INTC */
 	(*asWUCControlReg[wuc_input].INTC_IERx) &= ~l_intc_ctrl;
 
 	/* Need disabling WUENRx */
-	if (asWUCControlReg[wuc_input].WUC_WUENRx != WUC_Reserved) {
+	if (asWUCControlReg[wuc_input].WUC_WUENRx != WUC_Reserved)
+	{
 		// Disable wake-up interrupt
 		(*asWUCControlReg[wuc_input].WUC_WUENRx) &= ~l_wuc_ctrl;
 	}
 
 	/* W/C WUESRx corresponding bit */
 	(*asWUCControlReg[wuc_input].WUC_WUESRx) = l_wuc_ctrl;
-
 	/* W/C ISRx corresponding bit */
 	(*asWUCControlReg[wuc_input].INTC_ISRx) = l_intc_ctrl;
 }
@@ -322,19 +352,14 @@ void WUC_WUx_ISR(BYTE wuc_input)
 {
 	BYTE l_wuc_ctrl;
 	BYTE l_intc_ctrl;
-
 	l_wuc_ctrl = asWUCControlReg[wuc_input].WUC_Ctrl_BIT;
 	l_intc_ctrl = asWUCControlReg[wuc_input].INTC_Ctrl_BIT;
-
 	/* Disable INTC */
 	(*asWUCControlReg[wuc_input].INTC_IERx) &= ~l_intc_ctrl;
-
 	/* W/C WUESRx corresponding bit */
 	(*asWUCControlReg[wuc_input].WUC_WUESRx) = l_wuc_ctrl;
-
 	/* W/C ISRx corresponding bit */
 	(*asWUCControlReg[wuc_input].INTC_ISRx) = l_intc_ctrl;
-
 	/* Enable INTC again */
 	(*asWUCControlReg[wuc_input].INTC_IERx) |= l_intc_ctrl;
 }
@@ -369,9 +394,7 @@ void WUC_WUx_ISR(BYTE wuc_input)
 void WUC_Enable_WUx_Interrupt_IERx_Only(BYTE wuc_input)
 {
 	BYTE l_intc_ctrl;
-
 	l_intc_ctrl = asWUCControlReg[wuc_input].INTC_Ctrl_BIT;
-
 	/* Enable INTC */
 	(*asWUCControlReg[wuc_input].INTC_IERx) |= l_intc_ctrl;
 }

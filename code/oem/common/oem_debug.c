@@ -18,22 +18,22 @@
  */
 void RamDebug(unsigned char dbgcode)
 {
-    UINT8 index;
-    UINT8 i;
+	UINT8 index;
+	UINT8 i;
+	index = u8Debug_Ram_Index;
+	u8Debug_Ram_Index += 1;
 
+	if (index == (DebugRamRange-1))
+	{
+		u8Debug_Ram_Index = 0;
 
-    index = u8Debug_Ram_Index;
-    u8Debug_Ram_Index += 1;
+		for (i = 0x00; i < DebugRamRange; i++)
+		{
+			DEBUG_RAM[i] = 0x00;
+		}
+	}
 
-    if (index == (DebugRamRange-1))
-    {
-        u8Debug_Ram_Index = 0;
-        for (i = 0x00; i < DebugRamRange; i++)
-        {
-            DEBUG_RAM[i] = 0x00;
-        }
-    }
-    DEBUG_RAM[index] = dbgcode;
+	DEBUG_RAM[index] = dbgcode;
 }
 
 /*
@@ -41,7 +41,7 @@ void RamDebug(unsigned char dbgcode)
  */
 void Write_Message_Buffer(BYTE D_Index,BYTE D_Data)
 {
-    /* Next Message data loaction */
+	/* Next Message data loaction */
 	u16Message_R_Temp = u16Message_R_Point+1;
 
 	if (u16Message_R_Temp == MSG_RAM_LEN)
@@ -52,7 +52,7 @@ void Write_Message_Buffer(BYTE D_Index,BYTE D_Data)
 	if (u16Message_R_Temp != u16Message_R_Point)
 	{
 		MSG_INDEX[u16Message_R_Point]=D_Index;
-        MSG_DATA[u16Message_R_Point]=D_Data;
+		MSG_DATA[u16Message_R_Point]=D_Data;
 		u16Message_R_Point = u16Message_R_Temp;
 	}
 }

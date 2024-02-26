@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_IRQ)
-#define ECIRQ_RamDebug(x)	RamDebug(x)
+	#define ECIRQ_RamDebug(x)	RamDebug(x)
 #else
-#define ECIRQ_RamDebug(x)   {}
+	#define ECIRQ_RamDebug(x)   {}
 #endif
 
 /*
@@ -282,12 +282,14 @@ void EnableITPDWakeEvent(void)
 
 	/* 5120 has no PS2 Channel 1 */
 #if 0
+
 	if (IS_MASK_SET(AuxFlags[1], DEVICE_IS_ATTACHED))   /* PS2-1 */
 	{
 		WUEMR1 |= BIT3;             /* PS2DAT1 */
 		WUESR1 = BIT3;              /* Clear WU12 wakeup status */
 		WUENR1 |= BIT3;             /* Enable WU12 */
 	}
+
 #endif
 
 	if (IS_MASK_SET(AuxFlags[2], DEVICE_IS_ATTACHED))   /* PS2-2 */
@@ -501,6 +503,7 @@ void DisablePowerButtonWakeEvent(void)
 void EnableAdapterWakeEvent(void)
 {
 	WUESR12 = BIT2;
+
 	if (Read_ACIN())
 	{
 		SET_MASK(WUEMR12, BIT2);    /* wake-up Falling-edge WU115 */
@@ -615,9 +618,9 @@ void Monitor_S3_WakeSource(void)
 {
 #if (TouchPad_only)
 #if (EC_S3_ITPD_WAKE_SUPPORT)
+
 	if (SystemIsS3)
 	{
-
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			/* LID open */
@@ -744,9 +747,7 @@ void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 	CLEAR_MASK(IER0, Int_WKO20);
 	ISR0 = Int_WKO20;
 	WUESR2 = 0x01;
-
 	plt_rst_interrupt_trigger();
-
 	SET_MASK(IER0, Int_WKO20);
 #endif /* CONFIG_ESPI_INTERFACE && CONFIG_ESPI_NON_VIRTUAL_WIRE*/
 }
@@ -931,7 +932,6 @@ void ISR_CODE_OEM Hook_IRQ_INT12_WKO26(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
 {
-
 }
 
 /**
@@ -946,8 +946,6 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 {
-
-
 }
 
 /**
@@ -976,13 +974,11 @@ void ISR_CODE_OEM Hook_IRQ_INT15_CIR(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT16_SMBusC(void)
 {
-
 	CLEAR_MASK(IER2,Int_SMBUS2);
 	//SET_MASK(ISR2,Int_SMBUS2);
 	ISR2 = Int_SMBUS2;
 	u8Service_SMBus3=SMBus_NeedService;
 	F_Service_SMBUS=1;
-
 }
 
 /**
@@ -1001,7 +997,6 @@ void ISR_CODE_OEM Hook_IRQ_INT17_WKO24(void)
 	CLEAR_MASK(IER2, Int_WKO24);
 	ISR2 = Int_WKO24;
 	WUESR2 = 0x10;
-
 	SET_MASK(IER2, Int_WKO24);
 #endif /* !CONFIG_ESPI_INTERFACE && !CONFIG_ESPI_NON_VIRTUAL_WIRE*/
 }
@@ -1187,12 +1182,15 @@ void ISR_CODE_OEM Hook_IRQ_INT29_Null(void)
 void ISR_CODE_OEM Hook_IRQ_INT30_ET1(void)
 {
 	// Hank 20180910 +
-	if (last_new_accept_time > 0) {
-		if (--last_new_accept_time == 0x00) {
+	if (last_new_accept_time > 0)
+	{
+		if (--last_new_accept_time == 0x00)
+		{
 			last_new_key_kso_index = 0xFF;
 			last_new_key_ksi_index = 0xFF;
 		}
 	}
+
 	// Hank 20180910 -
 }
 
@@ -1617,6 +1615,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	}
 
 #if (EC_RTC_TIMER_CAL_SUPPORT)
+
 	if (SystemIsS5 || SystemIsDS5)	/* S5 */
 	{
 		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Add))
@@ -1634,6 +1633,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 			}
 		}
 	}
+
 #endif
 
 	if (DeepSleepMode)
@@ -1671,6 +1671,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 			u8RTC_30Sec_LR = 0x00;
 			u8RTC_Misc = 0x00;
 		}
+
 #endif
 		ET2CNTLH2R = 0x00;
 		ET2CNTLHR = u8ET2_Reg_H;
@@ -1714,10 +1715,12 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 
 #if 0
 #if (EC_RTC_TIMER_SUPPORT)
+
 	if (DeepSleepMode)
 	{
 		DeepSleepWakeUpIRQ = 0;
 	}
+
 #endif
 #endif
 
@@ -1731,7 +1734,6 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	/* Enable external timer 2 interrupt */
 	SET_MASK(IER7, Int_ET2Intr);
 #endif
-
 }
 
 
@@ -2419,7 +2421,6 @@ void ISR_CODE_OEM Hook_IRQ_INT105_WKO100(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 {
-
 }
 
 /**
@@ -2434,7 +2435,6 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT107_WKO102(void)
 {
-
 }
 
 /**
@@ -2547,7 +2547,6 @@ void ISR_CODE_OEM Hook_IRQ_INT114_WKO109(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT115_WKO110(void)
 {
-
 }
 
 /**
@@ -3080,7 +3079,6 @@ void ISR_CODE_OEM Hook_IRQ_INT152_PECI(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT153_eSPI(void)
 {
-
 }
 
 /**
@@ -3139,22 +3137,20 @@ void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 {
 #ifdef HP_CONNECTEDSTANDBY
 
-		if (u8Host_CS_Flag)
-		{
-			SET_MASK(u16EC_CS_Wake_Source,evt_ext_Timer);
-		}
+	if (u8Host_CS_Flag)
+	{
+		SET_MASK(u16EC_CS_Wake_Source,evt_ext_Timer);
+	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */
-
 #if (HP_LID_BAT_STORAGE_MODE)
 
-		if (u16WakeSet_AutoStorage)
-		{
-			u8AutoStorage_Wake = u16WakeSet_AutoStorage/32;
-		}
+	if (u16WakeSet_AutoStorage)
+	{
+		u8AutoStorage_Wake = u16WakeSet_AutoStorage/32;
+	}
 
 #endif
-
 }
 
 /**
@@ -3197,7 +3193,6 @@ void ISR_CODE_OEM Hook_IRQ_INT159_PLL(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT175_ET4(void)
 {
-
 }
 
 /**

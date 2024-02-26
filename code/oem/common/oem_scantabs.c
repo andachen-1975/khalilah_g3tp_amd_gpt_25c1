@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_KEY_SCAN)
-#define KSCAN_RamDebug(x)		RamDebug(x)
+	#define KSCAN_RamDebug(x)		RamDebug(x)
 #else
-#define KSCAN_RamDebug(x)   	{}
+	#define KSCAN_RamDebug(x)   	{}
 #endif
 
 
@@ -926,26 +926,26 @@ void HotKey_Fn_F4(UINT8 event)
 void HotKey_Fn_F5(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
+
 	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))		// QuickWeb
 	{
-	    if(event!=REPEAT_EVENT)
-	    {
-	        e0_prefix_code(0x23,event);             // Mute Scan code
-	    }
+		if (event!=REPEAT_EVENT)
+		{
+			e0_prefix_code(0x23,event);             // Mute Scan code
+		}
 	}
-	else if(IS_MASK_SET(u8Power_Flag2,linux_os))
+	else if (IS_MASK_SET(u8Power_Flag2,linux_os))
 	{
-	    //e0_prefix_code(0x15, event);              // E0 10
-	    e0_prefix_code(0x23, event);                // E0 20
+		//e0_prefix_code(0x15, event);              // E0 10
+		e0_prefix_code(0x23, event);                // E0 20
 	}
-	else if(event!=REPEAT_EVENT)
+	else if (event!=REPEAT_EVENT)
 #endif
-
-	if (event != REPEAT_EVENT)
-	{
-		u8KBC_Hotkey = 5;
-		e0_prefix_code(0x23, event);                 // Mute Scan code
-	}
+		if (event != REPEAT_EVENT)
+		{
+			u8KBC_Hotkey = 5;
+			e0_prefix_code(0x23, event);                 // Mute Scan code
+		}
 }
 
 //----------------------------------------------------------------------------
@@ -954,21 +954,21 @@ void HotKey_Fn_F5(UINT8 event)
 void HotKey_Fn_F6(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
+
 	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
-	    e0_prefix_code(0x21,event);                 // VolDn Scan code
+		e0_prefix_code(0x21,event);                 // VolDn Scan code
 	}
-	else if(IS_MASK_SET(u8Power_Flag2,linux_os))      //
+	else if (IS_MASK_SET(u8Power_Flag2,linux_os))     //
 	{
-	    if(event != REPEAT_EVENT)
-	    {
-	        //e0_prefix_code(0x34, event);          // E0 22
-	        e0_prefix_code(0x21, event);            // E0 2E
-	    }
+		if (event != REPEAT_EVENT)
+		{
+			//e0_prefix_code(0x34, event);          // E0 22
+			e0_prefix_code(0x21, event);            // E0 2E
+		}
 	}
 	else
 #endif
-
 	{
 		u8KBC_Hotkey = 6;
 		e0_prefix_code(0x21, event);                 // VolDn Scan code
@@ -981,17 +981,18 @@ void HotKey_Fn_F6(UINT8 event)
 void HotKey_Fn_F7(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
+
 	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
-	    e0_prefix_code(0x32,event);                 // VolUp Scan code
+		e0_prefix_code(0x32,event);                 // VolUp Scan code
 	}
-	else if(IS_MASK_SET(u8Power_Flag2,linux_os))      //
+	else if (IS_MASK_SET(u8Power_Flag2,linux_os))     //
 	{
-	    if(event != REPEAT_EVENT)
-	    {
-	        //e0_prefix_code(0x3B, event);          // E0 24
-	        e0_prefix_code(0x32, event);            // E0 30
-	    }
+		if (event != REPEAT_EVENT)
+		{
+			//e0_prefix_code(0x3B, event);          // E0 24
+			e0_prefix_code(0x32, event);            // E0 30
+		}
 	}
 	else
 #endif
@@ -1007,9 +1008,10 @@ void HotKey_Fn_F7(UINT8 event)
 void HotKey_Fn_F8(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(IS_MASK_SET(u8Power_Flag2,linux_os))			//
+
+	if (IS_MASK_SET(u8Power_Flag2,linux_os))			//
 	{
-		if(event != REPEAT_EVENT)
+		if (event != REPEAT_EVENT)
 		{
 			//e0_prefix_code(0x46, event);			// E0 0A
 			e0_prefix_code(0x15, event);			// E0 10
@@ -1028,18 +1030,19 @@ void HotKey_Fn_F8(UINT8 event)
 void HotKey_Fn_F9(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(IS_MASK_SET(u8Power_Flag2,linux_os))			//
+
+	if (IS_MASK_SET(u8Power_Flag2,linux_os))			//
 	{
 		//e0_prefix_code(0x20, event);				// E0 67
 		e0_prefix_code(0x34, event);				// E0 22
 	}
-	else if(event!=REPEAT_EVENT)
+	else if (event!=REPEAT_EVENT)
 #endif
-	if (event != REPEAT_EVENT)
-	{
-		u8KBC_Hotkey = 9;
-		e0_prefix_code(0x34, event); 				// Play/Pause
-	}
+		if (event != REPEAT_EVENT)
+		{
+			u8KBC_Hotkey = 9;
+			e0_prefix_code(0x34, event); 				// Play/Pause
+		}
 }
 
 //----------------------------------------------------------------------------
@@ -1048,10 +1051,11 @@ void HotKey_Fn_F9(UINT8 event)
 void HotKey_Fn_F10(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
-	if(IS_MASK_SET(POWER_FLAG2, LinuxOS))
+
+	if (IS_MASK_SET(POWER_FLAG2, LinuxOS))
 	{
-	    e0_prefix_code(0x28, event);                // E0 68
-	    e0_prefix_code(0x4D, event);                // E0 19
+		e0_prefix_code(0x28, event);                // E0 68
+		e0_prefix_code(0x4D, event);                // E0 19
 	}
 	else
 #endif
@@ -1077,19 +1081,20 @@ void HotKey_Fn_F11(UINT8 event)
 
 	if (event==MAKE_EVENT)
 	{
-
 #ifdef HP_CONNECTEDSTANDBY
+
 		/* Service F11 key backlit function!! */
 		if (((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-			&& (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout)))
-			|| ((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-			&& (IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-			&& (u8KBLed_Status_Last == KBBL_OFF)))
+				&& (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout)))
+				|| ((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+					&& (IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
+					&& (u8KBLed_Status_Last == KBBL_OFF)))
 #else
+
 		/* Service F11 key backlit function!! */
 		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-			||((IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-			&&(u8KBLed_Status_Last == KBBL_OFF)))
+				||((IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
+				   &&(u8KBLed_Status_Last == KBBL_OFF)))
 #endif /*HP_CONNECTEDSTANDBY*/
 		{
 			/* Clear OOBE flag and status!! */
@@ -1109,6 +1114,7 @@ void HotKey_Fn_F11(UINT8 event)
 				u8KBLed_Status_Last = KBBL_OFF;
 			}
 		}
+
 #ifdef HP_CONNECTEDSTANDBY
 		else
 		{
@@ -1116,6 +1122,7 @@ void HotKey_Fn_F11(UINT8 event)
 			e0_prefix_code(0x3F, event);        // E0 5F
 			CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 		}
+
 #else
 		else
 		{
@@ -1124,21 +1131,22 @@ void HotKey_Fn_F11(UINT8 event)
 			 * need restore the previous status!!
 			 */
 		}
+
 #endif /*HP_CONNECTEDSTANDBY*/
 	}
 
 #ifdef WEB_OS_SUPPORT
+
 	// Stop
 	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))   		// QuickWeb
 	{
-
 	}
 	else
 	{
-	    if(event!=REPEAT_EVENT)
-	    {
-	        e0_prefix_code(0x3B,event);         // Stop
-	    }
+		if (event!=REPEAT_EVENT)
+		{
+			e0_prefix_code(0x3B,event);         // Stop
+		}
 	}
 
 	u8KBC_Hotkey = 11;
@@ -1198,16 +1206,16 @@ void HotKey_Fn_F12(UINT8 event)
 void HotKey_Fn_ESC(UINT8 event)
 {
 #ifdef WEB_OS_SUPPORT
+
 	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
 	{
-
 	}
-	else if(IS_MASK_SET(u8Power_Flag2,linux_os) || IS_MASK_SET(u8Power_Flag2,suse_os))      // uBuntuOS
+	else if (IS_MASK_SET(u8Power_Flag2,linux_os) || IS_MASK_SET(u8Power_Flag2,suse_os))     // uBuntuOS
 	{
-	    if(event != REPEAT_EVENT)
-	    {
-	        e0_prefix_code(0x08, event);            // E0 64
-	    }
+		if (event != REPEAT_EVENT)
+		{
+			e0_prefix_code(0x08, event);            // E0 64
+		}
 	}
 	else
 #endif
@@ -2308,7 +2316,7 @@ void Hook_HotkeyDebounceTime(void)
 //-----------------------------------------------------------------------------
 BYTE Hook_calc_index_comb_BIT6(void)
 {
-    return(0x00);
+	return (0x00);
 }
 
 //-----------------------------------------------------------------------------
@@ -2316,7 +2324,7 @@ BYTE Hook_calc_index_comb_BIT6(void)
 //-----------------------------------------------------------------------------
 BYTE Hook_calc_index_comb_BIT7(void)
 {
-    return(0x00);
+	return (0x00);
 }
 
 

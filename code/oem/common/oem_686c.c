@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC686C)
-#define EC686C_RamDebug(x)      RamDebug(x)
+	#define EC686C_RamDebug(x)      RamDebug(x)
 #else
-#define EC686C_RamDebug(x)      {}
+	#define EC686C_RamDebug(x)      {}
 #endif
 
 /*
@@ -69,7 +69,6 @@ void PM2WriteECRamSpecialFunc(UINT8 *xdptr)
 void PM2ReadExternalRam()
 {
 	UINT16 u16_addr = 0;
-
 	u16_addr = ((PM2Data[1] << 8) + PM2Data[0]);
 	Tmp_XPntr = (UINT8 *)(EC_RAMBase + u16_addr);
 	PM2DO = *Tmp_XPntr;
@@ -80,9 +79,7 @@ void PM2ReadExternalRam()
  */
 void PM2Write_External_Ram()
 {
-
 	UINT16 u16_addr = 0;
-
 	u16_addr = ((PM2Data[2]<<8) + PM2Data[1]);
 	Tmp_XPntr=(UINT8 *)(EC_RAMBase + u16_addr);
 	*Tmp_XPntr=PM2Data[0];
@@ -138,7 +135,6 @@ const UINT8 HotkeyIDTbl[]=
 void AutoMationProtocol(void)
 {
 	UINT8 u8_value, u8_keyID;
-
 	u8_value = u8SIT_Value & 0xE0;
 	u8SIT_Value &= 0x1F;
 	u8_keyID = HotkeyIDTbl[u8SIT_Value];
@@ -298,7 +294,6 @@ void Hook_686C_Cmd_70(void)
 		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
-
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_ON_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
@@ -1145,6 +1140,7 @@ void Hook_686C_Cmd_F0Data(void)
 		switch (PM2Data[0])
 		{
 #if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT)
+
 		case PD_FW_UPDATE_START:
 			pd_fw_update_start_stop(TRUE);
 			break;
@@ -1214,24 +1210,27 @@ void Hook_686C_Cmd_60Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		switch(PM2Data[0])
+		switch (PM2Data[0])
 		{
-			case 0:
-				u8RSOC_Chg_High_Limit = 100;
-				u8RSOC_Chg_Low_Limit = 91;
-				break;
-			case 1:
-				u8RSOC_Chg_High_Limit = 80;
-				u8RSOC_Chg_Low_Limit = 76;
-				break;
-			case 2:
-				u8RSOC_Chg_High_Limit = 50;
-				u8RSOC_Chg_Low_Limit = 46;
-				break;
-			default:
-				u8RSOC_Chg_High_Limit = 80;
-				u8RSOC_Chg_Low_Limit = 76;
-				break;
+		case 0:
+			u8RSOC_Chg_High_Limit = 100;
+			u8RSOC_Chg_Low_Limit = 91;
+			break;
+
+		case 1:
+			u8RSOC_Chg_High_Limit = 80;
+			u8RSOC_Chg_Low_Limit = 76;
+			break;
+
+		case 2:
+			u8RSOC_Chg_High_Limit = 50;
+			u8RSOC_Chg_Low_Limit = 46;
+			break;
+
+		default:
+			u8RSOC_Chg_High_Limit = 80;
+			u8RSOC_Chg_Low_Limit = 76;
+			break;
 		}
 
 		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
@@ -1399,48 +1398,54 @@ void Hook_686C_Cmd_A0Data(void)
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xA0);
 	EC686C_RamDebug(PM2Data[PM2DataCount]);
+
 	if (PM2DataCount == 0)
 	{
-
 		if (PM2Data[0] == 0)
 		{
-			switch(System_Pd_type)
+			switch (System_Pd_type)
 			{
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 			case IFX_PD :
-			PM2DO = u8IfxPD_FW1_Ver0;
-			break;
+				PM2DO = u8IfxPD_FW1_Ver0;
+				break;
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
+
 			case RTK_PD :
-			PM2DO = u8RtkPD_FW_MainVersion;
-			break;
+				PM2DO = u8RtkPD_FW_MainVersion;
+				break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
+
 			case TI_PD :
-			PM2DO = PDVerRam[6];
-			break;
+				PM2DO = PDVerRam[6];
+				break;
 #endif
 			}
 		}
 		else
 		{
-			switch(System_Pd_type)
+			switch (System_Pd_type)
 			{
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 			case IFX_PD:
-			PM2DO = u8IfxPD_FW1_Ver1;
-			break;
+				PM2DO = u8IfxPD_FW1_Ver1;
+				break;
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
+
 			case RTK_PD:
-			PM2DO = u8RtkPD_FW_SubVersion0;
-			break;
+				PM2DO = u8RtkPD_FW_SubVersion0;
+				break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
+
 			case TI_PD:
-			PM2DO = PDVerRam[5];
-			break;
+				PM2DO = PDVerRam[5];
+				break;
 #endif
 			}
 		}
@@ -1595,13 +1600,11 @@ void Hook_686C_Cmd_B6Data(void)
 			 */
 			u8Fake_VCMP1DAT_M = PM2Data[1];
 			u8Fake_VCMP1DAT_L = PM2Data[0];
-
 			/*
 			 * re-load foctory setting shutdown point immediately!!
 			 */
 			init_HW_VC();
 		}
-
 	}
 }
 
@@ -1779,8 +1782,8 @@ void Hook_68Port(UINT8 pPM2Cmd)
 	case 0xB6:
 		Hook_686C_Cmd_B6Data();
 		break;
-
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
+
 	case 0xF0:
 		Hook_686C_Cmd_F0Data();
 		break;
@@ -2118,7 +2121,6 @@ void service_pci3(void)
 		EnablePMCIBFInt();
 		Hook_6CPortDebug();
 		Hook_6CPort(PM2Cmd);
-
 	}
 	else
 	{
@@ -2133,7 +2135,6 @@ void service_pci3(void)
 			PM2DataCount--;
 			Hook_68PortDebug();
 			Hook_68Port(PM2Cmd);
-
 		}
 	}
 

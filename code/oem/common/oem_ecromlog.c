@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_ECROM_LOG)
-#define ECROM_LOG_RamDebug(x)	RamDebug(x)
+	#define ECROM_LOG_RamDebug(x)	RamDebug(x)
 #else
-#define ECROM_LOG_RamDebug(x)   {}
+	#define ECROM_LOG_RamDebug(x)   {}
 #endif
 
 /*-----------------------------------------------------------------------------
@@ -140,7 +140,6 @@ void Oem_ReadECRomLog(void)
 	Do_SPI_Read_256Bytes(SPIBuffer,ECLOG_ADDR);
 #else
 #endif /*MIRROR_CODE_SUPPORT*/
-
 }
 
 void Oem_EraseECRomLog(void)
@@ -178,8 +177,8 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
 {
 	UINT8 i = 0x00;
 	UINT8 offset = 0x00;
-
 	Oem_ReadECRomLog();
+
 	/*
 	 * set SPI buffer to 0x00 if first service or need erase all!!
 	 */
@@ -275,7 +274,7 @@ void CheckWakeFromBatStorageMode(void)
 		{
 			/* Battery will enter Ship mode!! */
 			if (((ECBTemp2>>4)==ShipModeEnterFromFACmd)
-				|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter))
+					|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter))
 			{
 				/* Block battery charger and wait enter Ship Mode!! */
 				SET_MASK(u8BAT1_Chg_Status,bat_block_charge);		/* for ship mode disable charger */
@@ -291,8 +290,8 @@ void CheckWakeFromBatStorageMode(void)
 			ECBTemp2 = (ECBTemp2&0xF0);
 
 			if (((ECBTemp2>>4)==ShipModeEnterFromFACmd)
-				|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter)
-				|| ((ECBTemp2>>4)==ShipModeEnterFromBatLow))
+					|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter)
+					|| ((ECBTemp2>>4)==ShipModeEnterFromBatLow))
 			{
 				/*
 				 * Wake from Ship Mode!!
@@ -311,7 +310,6 @@ void CheckWakeFromBatStorageMode(void)
 				 * It takes 1 second for set wake charge finished to CheckSMBusStatus.
 				 * So the count needs to be reduced 1 second
 				 */
-
 				u8BAT_Data_Ready_Time = (300-100);
 			}
 			else
@@ -405,7 +403,6 @@ void OEM_ShutDownCauseReadBack(void)
 	BYTE i,j,k;
 	BYTE l,m;
 	UINT32 ec_shutdown_code_addr;
-
 	i = 0;
 	j = ECSHDNCODE_LOG_SIZE / ECSHDNCODE_LOG_BLOCK_SIZE;
 	ec_shutdown_code_addr = ECSHDNCODE_LOG_ADDR;
@@ -420,7 +417,6 @@ void OEM_ShutDownCauseReadBack(void)
 	Mirror_SPITriState();
 	Do_SPI_Read_ID();
 	u8SHDN_Code_Index = 0;
-
 
 	do
 	{
@@ -476,8 +472,8 @@ void OEM_ShutDownCauseReadBack(void)
 				if (SPIBuffer[i] != 0xFF)
 				{
 					u8SHDN_Code_Index = (j - 1) \
-									 * (ECSHDNCODE_LOG_BLOCK_SIZE / sizeof(ShutDnArray)) \
-									 + (i >> 3) + 1;
+										* (ECSHDNCODE_LOG_BLOCK_SIZE / sizeof(ShutDnArray)) \
+										+ (i >> 3) + 1;
 
 					for (k = 0 ; k < sizeof(ShutDnArray) ; k++)
 					{
@@ -494,8 +490,8 @@ void OEM_ShutDownCauseReadBack(void)
 				 * Exception handler if the first byte has been wrote but SPIBuffer data is not completed
 				 */
 				u8SHDN_Code_Index = (j - 1) \
-								 * (ECSHDNCODE_LOG_BLOCK_SIZE / sizeof(ShutDnArray)) \
-								 + (l >> 3) + 1;
+									* (ECSHDNCODE_LOG_BLOCK_SIZE / sizeof(ShutDnArray)) \
+									+ (l >> 3) + 1;
 
 				for (k = 0 ; k < sizeof(ShutDnArray) ; k++)
 				{
@@ -520,7 +516,6 @@ void OEM_ShutDownCauseUpdate(void)
 {
 	BYTE i;
 	UINT32 addr;
-
 	Mirror_SPITriState();
 	Do_SPI_Read_ID();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
@@ -564,6 +559,7 @@ void CheckSystemResumeSource(void)
 		if (IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_wake_shipmode))
 		{
 #ifdef HP_BAT_STORAGE_MODE
+
 			if (u8Check_Resume_Ren3 == 0)
 			{
 				u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
@@ -571,10 +567,12 @@ void CheckSystemResumeSource(void)
 			}
 
 			if (Read_ACIN())
-			{	/* Check AC Adapter Plug-in */
+			{
+				/* Check AC Adapter Plug-in */
 				u8Check_Resume_Ren3 = 0;
 				u8BSTG_ReEnter = FALSE;
 			}
+
 #endif
 		}
 		else
@@ -582,6 +580,7 @@ void CheckSystemResumeSource(void)
 			if (IS_MASK_SET(u8BAT1_Chg_Status,bat_block_charge))
 			{
 #ifdef HP_BAT_SHIP_MODE
+
 				if (u8Check_Resume_Ren3 == 0)
 				{
 					if (Read_ACIN())
@@ -595,6 +594,7 @@ void CheckSystemResumeSource(void)
 						ReadBatteryInformation();
 					}
 				}
+
 #endif
 			}
 		}

@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_OCSI_TI.H - OEM_UCSI_TI.C Function prototype include definition 
+ * TITLE: OEM_OCSI_TI.H - OEM_UCSI_TI.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *
@@ -17,13 +17,13 @@
 // PPM features
 #define _tiSUPPORT_SET_UOM_                   0
 #define _tiSUPPORT_SET_PDM_                   0
-#define _tiSUPPORT_ALT_MODE_DETAILS_          1      
+#define _tiSUPPORT_ALT_MODE_DETAILS_          1
 #define _tiSUPPORT_ALT_MODE_OVERRIDE_         0
 
 #if (TYPEC_PD_CHARGER)
-#define _tiSUPPORT_PDO_DETAIL_                1
+	#define _tiSUPPORT_PDO_DETAIL_                1
 #else
-#define _tiSUPPORT_PDO_DETAIL_                0
+	#define _tiSUPPORT_PDO_DETAIL_                0
 #endif
 
 #define _tiSUPPORT_CABLE_DETAILS_             0
@@ -78,24 +78,24 @@ typedef struct PSCS
 #define PD_PWR_STAT_S3 0x03
 #define PD_PWR_STAT_S0 0x00
 
-/* 
+/*
  * PD_INT_MASK #8
- * BIT(59) : UserVIDAltModeOtherVDM 
- * BIT(58) : UserVIDAltModeAttnVDM 
- * BIT(57) : UserVIDAltModeExited   
+ * BIT(59) : UserVIDAltModeOtherVDM
+ * BIT(58) : UserVIDAltModeAttnVDM
+ * BIT(57) : UserVIDAltModeExited
  * BIT(56) : UserVIDAltModeEntered
  */
 #define PD1_INTMASK_BYTE8 0x0C
 
-/* 
+/*
  * PD_INT_MASK #7
- * BIT(52) : ExitModeComplete      
+ * BIT(52) : ExitModeComplete
  * BIT(51) : DiscoverModesComplete
  * BIT(47) : VDMEnteredMode
  */
 #define PD1_INTMASK_BYTE7 0x00
 
-/* 
+/*
  * PD_INT_MASK #6
  * BIT(46) : Error_UnableToSource
  * BIT(42) : SnkTransition
@@ -103,38 +103,38 @@ typedef struct PSCS
  */
 #define PD1_INTMASK_BYTE6 0x00
 
-/* 
+/*
  * PD_INT_MASK #5
- * BIT(39) : Error_MessageData     
+ * BIT(39) : Error_MessageData
  * BIT(38) : Error_ProtocolError
- * BIT(36) : Error MissingGetCapMsg                 
- * BIT(35) : Error PowerEventOccurred                  
- * BIT(34) : Error Can ProvideVoltOrCurLater               
- * BIT(33) : Error Can not ProvideVoltOrCur                 
- * BIT(32) : Error DeviceIncompatible                                                                                 
+ * BIT(36) : Error MissingGetCapMsg
+ * BIT(35) : Error PowerEventOccurred
+ * BIT(34) : Error Can ProvideVoltOrCurLater
+ * BIT(33) : Error Can not ProvideVoltOrCur
+ * BIT(32) : Error DeviceIncompatible
  */
 #define PD1_INTMASK_BYTE5 0x00
 
 
-/* 
+/*
  * PD_INT_MASK #4
  * BIT(31) : Cmd2Complete
  * BIT(30) : Cmd1Complete
  * BIT(29) : ADCHighThreshold
  * BIT(28) : ADCLowThreshold
- * BIT(27) : PDStatusUpdate  
+ * BIT(27) : PDStatusUpdate
  * BIT(26) : StatusUpdate
  * BIT(25) : DataStatusUpdate
  * BIT(24) : PowerStatusUpdate
  */
 #define PD1_INTMASK_BYTE4 0xCF
 
-/* 
+/*
  * PD_INT_MASK #3
- * BIT(23) : PPswitchChanged       
- * BIT(22) : HighVoltageWarning    
- * BIT(21) : UsbHostPresentNoLonger 
- * BIT(20) : UsbHostPresent       
+ * BIT(23) : PPswitchChanged
+ * BIT(22) : HighVoltageWarning
+ * BIT(21) : UsbHostPresentNoLonger
+ * BIT(20) : UsbHostPresent
  * BIT(19) : GotoMinReceived
  * BIT(17) : SwapRequested
  */
@@ -415,9 +415,9 @@ extern void lpm_get_current_cam(void);
 extern UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule);
 
 #if (AMD_MUX_ERROR_SUPPORT)
-extern void CHK_AMD_Error_Handle(void);
-extern void Reset_AMD_Error_Handle_Flags(void);
-extern void CHK_MUX_Reset(void);
+	extern void CHK_AMD_Error_Handle(void);
+	extern void Reset_AMD_Error_Handle_Flags(void);
+	extern void CHK_MUX_Reset(void);
 #endif //AMD_MUX_ERROR_SUPPORT
 
 extern void  TiUcsiInit(UINT8 *pBuffer);

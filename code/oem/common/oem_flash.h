@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_FLASH.H - OEM_FLASH.C Function prototype include definition 
+ * TITLE: OEM_FLASH.H - OEM_FLASH.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *
@@ -23,17 +23,17 @@ extern void Check_BbkUnLock(void);
 
 #ifdef MIRROR_CODE_SUPPORT
 
-#ifdef MIRROR_WRITEONCE_SUPPORT
-extern void Mirror_WriteOnce(void);
-#endif /*MIRROR_WRITEONCE_SUPPORT*/
+	#ifdef MIRROR_WRITEONCE_SUPPORT
+		extern void Mirror_WriteOnce(void);
+	#endif /*MIRROR_WRITEONCE_SUPPORT*/
 
-extern void Mirror_SPITriState(void);
-extern void Mirror_SwMirror(void);
-extern void Mirror_SPILink(void);
+	extern void Mirror_SPITriState(void);
+	extern void Mirror_SwMirror(void);
+	extern void Mirror_SPILink(void);
 
-#if (HP_BAT_SAFETY_SUPPORT)
-extern void Oem_GetBatterySaftyLock(void);
-#endif
+	#if (HP_BAT_SAFETY_SUPPORT)
+		extern void Oem_GetBatterySaftyLock(void);
+	#endif
 #endif /*MIRROR_CODE_SUPPORT*/
 
 extern UINT8 Oem_ReadTopSwapSpi(UINT32 addr, UINT16 size);

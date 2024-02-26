@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_686C.H - OEM_PM2.C Function prototype include definition 
+ * TITLE: OEM_686C.H - OEM_PM2.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *

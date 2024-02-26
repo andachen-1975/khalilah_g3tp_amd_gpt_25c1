@@ -2,15 +2,15 @@
 * Copyright (C), 2000-2014, ITE Tech. Inc.
 * FileName: direct_map.h
 * Author  : Shawn Wang (ite01347)
-* Version : 
+* Version :
 * Date    : 2014-9-15
-* Brief   : 
+* Brief   :
 *******************************************************************************/
 #ifndef _DIRECT_MAP_H_
 #define _DIRECT_MAP_H_ // {
 
-extern void dm_set_vma_address(unsigned long ulAddress, 
-                               unsigned char ucSRAMIndex);
+extern void dm_set_vma_address(unsigned long ulAddress,
+							   unsigned char ucSRAMIndex);
 extern void dm_set_segment_valid(unsigned char ucSRAMIndex);
 extern void dm_set_segment_invalid(unsigned char ucSRAMIndex);
 

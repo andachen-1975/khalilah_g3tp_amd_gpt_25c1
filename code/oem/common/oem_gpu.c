@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_GPU)
-#define GPU_RamDebug(x)		RamDebug(x)
+	#define GPU_RamDebug(x)		RamDebug(x)
 #else
-#define GPU_RamDebug(x)   	{}
+	#define GPU_RamDebug(x)   	{}
 #endif
 
 /*
@@ -33,11 +33,11 @@
 void GPUTempManager(void)
 {
 	UINT8 vga_temp;
-
 	vga_temp = u8GPU_Temp;
+
 	if (u8GPU_Dbg_Temp != 0)
 	{
-			vga_temp = u8GPU_Dbg_Temp;
+		vga_temp = u8GPU_Dbg_Temp;
 	}
 
 	/*
@@ -63,7 +63,6 @@ void GPUTempManager(void)
 			SET_MASK(u8Rtm_Event,gpu_hot_to_s4);
 			/* Set CPU temperature to Tj_max to notify system into S4 */
 			u8CPU_temp = u8CPU_TjMax;
-
 		}
 	}
 	else
@@ -86,8 +85,6 @@ void GPUTempManager(void)
 	{
 		u16GPU_OTP_S5_Time = 0x00;
 	}
-
-
 }
 
 /*
@@ -102,13 +99,13 @@ void IRTempManager(void)
 		{
 			if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 			{
-
 #ifdef HP_CONNECTEDSTANDBY
+
 				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
 #endif
 				{
-
 #if (IR_SENSOR_SUPPORT)
+
 					if ((u8IR_Sensor_Temp>= 37) && (u8GPU_Temp>=75))
 					{
 						u8IR_GPU_OTP_Time++;
@@ -120,6 +117,7 @@ void IRTempManager(void)
 							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
 						}
 					}
+
 #endif
 
 					if (IS_MASK_SET(u8GPU_Event,ready_send_Q75) && u8GPU_Temp<=55)
@@ -131,14 +129,15 @@ void IRTempManager(void)
 			}
 			else
 			{
-
 #ifdef HP_CONNECTEDSTANDBY
+
 				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
 #endif
 				{
 					if ((u8Thermistor1_Temp>= 45) && (u8GPU_Temp>=75))
 					{
 						u8IR_GPU_OTP_Time++;
+
 						if (u8IR_GPU_OTP_Time>=30)
 						{
 							u8IR_GPU_OTP_Time = 0;
@@ -387,25 +386,25 @@ void VGATemperatureAVGStep(void)
 {
 	UINT16 temp;
 	UINT8 u8_gpu_temp,i;
-
 #if (VGA_TEMP_SENSOR_SUPPORT)
 	u8_gpu_temp = u8Temp_GPU_Temp;
 #endif /* (VGA_TEMP_SENSOR_SUPPORT) */
-
 #if (AMD_THERMAL_SUPPORT)
 	u8_gpu_temp = AMD_GPU_Temp_Buf[3];
 #endif /* (AMD_THERMAL_SUPPORT) */
-
 	u8CPU_Temp_Index = (u8CPU_Temp_Index >= 0x07)?0x04:(u8CPU_Temp_Index+1);
 	GPU_Temp_Buf[u8CPU_Temp_Index & 0x03]= (u8_gpu_temp+u8GPU_Offset_Temp);
-	if(u8CPU_Temp_Index < 4 )
+
+	if (u8CPU_Temp_Index < 4)
 	{
 		u8GPU_Temp = u8_gpu_temp+u8GPU_Offset_Temp;
 	}
 	else
 	{
 		temp=0;
-		for(i=0;i<4;i++)	temp += GPU_Temp_Buf[i];
+
+		for (i=0; i<4; i++)	{ temp += GPU_Temp_Buf[i]; }
+
 		u8GPU_AVG_Temp = (UINT8)(temp >> 2);
 		u8GPU_Temp = u8GPU_AVG_Temp;
 	}
@@ -553,14 +552,15 @@ void Hook_PollVGA(void)
 		/*
 		 * workaround for VGA flag missing
 		 */
-
 		u8VGA_WA_Count++;
+
 		if (u8VGA_WA_Count >= 20)
 		{
 			SET_MASK(u8Sys_Ctrl1,dgpu_en);
 			u8VGA_WA_Count=0;
 		}
 	}
+
 	ClearGPUReadFailCounter();
 #if (VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)
 	VGATemperatureAVGStep();
@@ -582,7 +582,6 @@ void Error_PollVGA(void)
 void gpu_set_dx_buffer(void)
 {
 	BYTE Index;
-
 	u8GPU_Dx_State = GPU_Dx_Data_Buf[F_PECI_OCP_Index];
 
 	for (Index=1; Index<4; Index++)
@@ -610,19 +609,18 @@ void gpu_get_dx_state(void)
 			if (u8GPU_Dx_Delay_Time > 0)
 			{
 				u8GPU_Dx_Delay_Time--;
+
 				if (u8GPU_Dx_Delay_Time == 0)
 				{
 					if (u8GPU_BIOS_Dx_State != u8GPU_Dx_State)
 					{
 						/*delay 5*20 = 100ms */
 						u8GPU_Dx_Delay_Time = 20;
-
 						/* send event to BIOS throttling VGA STATE */
 						ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
 					}
 				}
 			}
-
 		}
 	}
 }
@@ -647,7 +645,7 @@ void GPU_Power_Control()
 	}
 
 	if (u8Sys_Ctrl1,amd_gpu_ready && (u8GPU_BIOS_PwrStep != 0)
-		&& (u16GPU_Pwr_QEvent_Time == 0))
+			&& (u16GPU_Pwr_QEvent_Time == 0))
 	{
 		GPU_Power_Level_Total = (u8GPU_BIOS_PwrStep & 0xF0) >> 4;
 		GPU_Power_Level_Current = u8GPU_BIOS_PwrStep & 0x0F;
@@ -680,6 +678,7 @@ void GPU_Power_Control()
 					u8GPU_PwrStep_BIOS_Last = u8GPU_BIOS_PwrStep;
 					u8GPU_PwrDebounce_Release = 0;
 				}
+
 				u8GPU_PwrDebounce_Trigger = 0;
 			}
 		}

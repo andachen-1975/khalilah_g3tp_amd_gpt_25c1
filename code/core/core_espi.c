@@ -33,10 +33,8 @@ void SetExtendVWire(BYTE index, BYTE Data)
 
 	// set index
 	ESPISSTMVWI = index;
-
 	// set Data
 	ESPISSTMVWD = Data;
-
 	// resent data
 	VWCTRL8 = STM_RESENT;
 }

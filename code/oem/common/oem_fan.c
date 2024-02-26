@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_FAN)
-#define ECFAN_RamDebug(x)		RamDebug(x)
+	#define ECFAN_RamDebug(x)		RamDebug(x)
 #else
-#define ECFAN_RamDebug(x)   	{}
+	#define ECFAN_RamDebug(x)   	{}
 #endif
 
 
@@ -96,9 +96,8 @@ void UartMsg_Fan2_RPM(WORD Value)
 /*
  * Ajust the PWM output of Fan1 value according to the argument fan_pwm
  */
-void SetFan1Value (UINT8 fan_pwm)
+void SetFan1Value(UINT8 fan_pwm)
 {
-
 	u8CPU_Fan_Value = fan_pwm;
 	PWM_Fan1Value = fan_pwm;
 }
@@ -106,9 +105,8 @@ void SetFan1Value (UINT8 fan_pwm)
 /*
  * Ajust the PWM output of Fan2 value according to the argument fan_pwm
  */
-void SetFan2Value (UINT8 fan_pwm)
+void SetFan2Value(UINT8 fan_pwm)
 {
-
 	u8GPU_Fan_Value = fan_pwm;
 	PWM_Fan2Value = fan_pwm;
 }
@@ -120,7 +118,7 @@ void SetFan1Speed(UINT16 fan1_speed)
 {
 	u16Fan1_RPM = fan1_speed;
 	u8Fan1RPM_L = (UINT8) fan1_speed;
-	u8Fan1RPM_H = (UINT8) (fan1_speed >> 8);
+	u8Fan1RPM_H = (UINT8)(fan1_speed >> 8);
 }
 
 /*
@@ -128,11 +126,9 @@ void SetFan1Speed(UINT16 fan1_speed)
  */
 void SetFan2Speed(UINT16 fan2_speed)
 {
-
 	u16Fan2_RPM = fan2_speed;
 	u8Fan2RPM_L = (UINT8) fan2_speed;
-	u8Fan2RPM_H = (UINT8) (fan2_speed >> 8);
-
+	u8Fan2RPM_H = (UINT8)(fan2_speed >> 8);
 }
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
@@ -155,8 +151,8 @@ void FanNoiseSignal_Init(void)
 void FanNoiseSignal_Handler(void)
 {
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
-		&& SystemIsS0
-		&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+			&& SystemIsS0
+			&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		if (u16Target_RPM1 == 0)
 		{
@@ -193,11 +189,11 @@ void FanNoiseSignal_Handler(void)
 void Fan1ThermalManager(void)
 {
 	UINT8 fan_level_t = u8Fan1_Level; /* 0x536 */
-
 	/*
 	 * Get temperature of CPU !!
 	 */
 	u8CPU_Fan_Temp = u8CPU_temp;
+
 	if (u8CPU_Dbg_Temp != 0)  	/* 0x53A */
 	{
 		u8CPU_Fan_Temp = u8CPU_Dbg_Temp;
@@ -214,6 +210,7 @@ void Fan1ThermalManager(void)
 	{
 		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
 	}
+
 	u8Fan1_Thm_Temp = u8Thermistor1_Temp;
 
 	/*
@@ -221,13 +218,12 @@ void Fan1ThermalManager(void)
 	 */
 	if (fan_level_t < ((sizeof(ThermalTable1_RPL_15W_UMA)/sizeof(thermal))-1))
 	{
-
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
 		 * the upward threshold !!
 		 */
 		if ((u8CPU_Fan_Temp > *asthermalVarsTable01[fan_level_t].Fan_On) &&
-		    (u8Fan1_Thm_Temp > *asthermalVarsTable01[fan_level_t].Fan_NTC_On))
+				(u8Fan1_Thm_Temp > *asthermalVarsTable01[fan_level_t].Fan_NTC_On))
 		{
 			fan_level_t += 1;
 		}
@@ -240,7 +236,7 @@ void Fan1ThermalManager(void)
 			if (u8Fan1_ExcepLv != 0)
 			{
 				if ((u8CPU_Fan_Temp > *asthermalVarsTable01[u8Fan1_ExcepLv].Fan_On)
-					&& (*asthermalVarsTable01[fan_level_t].Fan_Off == 99))
+						&& (*asthermalVarsTable01[fan_level_t].Fan_Off == 99))
 				{
 					fan_level_t = u8Fan1_ExcepLv + 1;
 				}
@@ -255,7 +251,7 @@ void Fan1ThermalManager(void)
 		 * the downward threshold !!
 		 */
 		if ((u8CPU_Fan_Temp < *asthermalVarsTable01[fan_level_t].Fan_Off) &&
-		    (u8Fan1_Thm_Temp < *asthermalVarsTable01[fan_level_t].Fan_NTC_Off))
+				(u8Fan1_Thm_Temp < *asthermalVarsTable01[fan_level_t].Fan_NTC_Off))
 		{
 			fan_level_t -= 1;
 		}
@@ -272,9 +268,7 @@ void Fan1ThermalManager(void)
 		{
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
-
 		}
-
 	}
 	else
 	{
@@ -289,11 +283,9 @@ void Fan1ThermalManager(void)
 void Fan2ThermalManager(void)
 {
 	UINT8 fan_level_t = u8Fan2_Level; /* 0x537 */
-
 	/*
 	 * Get temperature of VGA !!
 	 */
-
 	u8GPU_Fan_Temp = u8GPU_Temp;
 
 	if (u8GPU_Dbg_Temp != 0) /*0x53B*/
@@ -304,7 +296,6 @@ void Fan2ThermalManager(void)
 	{
 		u8GPU_Fan_Temp = u8CPUFan_PWM_Diag;
 	}
-
 
 	/*
 	 * Get temperature from thermistor1 !!
@@ -323,14 +314,14 @@ void Fan2ThermalManager(void)
 	 */
 
 	if (fan_level_t <
-	        ((sizeof(ThermalTable2_RPL_15W_UMA) / sizeof(thermal)) - 1))
+			((sizeof(ThermalTable2_RPL_15W_UMA) / sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
 		 * the upward threshold !!
 		 */
 		if ((u8GPU_Fan_Temp > *asthermalVarsTable02[fan_level_t].Fan_On)
-			&& (u8GPU_Fan_THM_Temp > *asthermalVarsTable02[fan_level_t].Fan_NTC_On))
+				&& (u8GPU_Fan_THM_Temp > *asthermalVarsTable02[fan_level_t].Fan_NTC_On))
 		{
 			fan_level_t += 1;
 		}
@@ -343,7 +334,7 @@ void Fan2ThermalManager(void)
 			if (u8Fan2_ExcepLv != 0)
 			{
 				if ((u8GPU_Fan_Temp > *asthermalVarsTable02[u8Fan2_ExcepLv].Fan_On)
-					&& (*asthermalVarsTable02[fan_level_t].Fan_Off == 99))
+						&& (*asthermalVarsTable02[fan_level_t].Fan_Off == 99))
 				{
 					fan_level_t = u8Fan2_ExcepLv + 1;
 				}
@@ -358,7 +349,7 @@ void Fan2ThermalManager(void)
 		 * the downward threshold !!
 		 */
 		if ((u8GPU_Fan_Temp < *asthermalVarsTable02[fan_level_t].Fan_Off)
-			&& (u8GPU_Fan_THM_Temp < *asthermalVarsTable02[fan_level_t].Fan_NTC_Off))
+				&& (u8GPU_Fan_THM_Temp < *asthermalVarsTable02[fan_level_t].Fan_NTC_Off))
 		{
 			fan_level_t -= 1;
 		}
@@ -391,21 +382,21 @@ void Fan2ThermalManager(void)
 void Fan1MainControl(void)
 {
 	UINT8 fan_rpm_temp;
-
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (u8Host_CS_Flag || u8Internal_CS_Flag)
 	{
 		/* system in CS mode */
-		SetFan1Value (0);
+		SetFan1Value(0);
 		return;
 	}
-#endif	/* (HP_CONNECTEDSTANDBY) */
 
+#endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
 	fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
 	u16Target_RPM1 = fan_rpm_temp * 100;
-
 #if (FAN_NOISE_SIGNAL_SUPPORT)
+
 	if (((fan_rpm_temp*100)-RPMACC)>u16Fan1_Speed)
 #else
 	if (u16Target_RPM1>u16Fan1_Speed)
@@ -415,11 +406,11 @@ void Fan1MainControl(void)
 		{
 			if (u16Fan1_Speed==0x0000)
 			{
-				SetFan1Value (u8Fan_Init_Value);
+				SetFan1Value(u8Fan_Init_Value);
 			}
 			else
 			{
-				SetFan1Value (++u8CPU_Fan_Value);
+				SetFan1Value(++u8CPU_Fan_Value);
 			}
 		}
 
@@ -458,16 +449,16 @@ void Fan1MainControl(void)
 void Fan2MainControl(void)
 {
 	UINT8 fan_rpm_temp;
-
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (u8Host_CS_Flag || u8Internal_CS_Flag)
 	{
 		/* system in CS mode */
 		SetFan2Value(0);
 		return;
 	}
-#endif
 
+#endif
 	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
 	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
 	u16Target_RPM2 = fan_rpm_temp * 100;
@@ -519,7 +510,6 @@ void InitThermalTable1(void)
 		u8Thm_Dx_Threshold_L = 0;
 		u8Local_Hot_Temp = 85;
 		/* it's mean disable thermistor hot to hibernation!! */
-
 		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
 		u8Thm_Lid_Prochot_On = 0;
 		u8Thm_Lid_Prochot_Off = 0;
@@ -543,6 +533,7 @@ void InitThermalTable1(void)
 	case RPL_CPU_RTK_PD_UMA:
 	case RPL_CPU_CC_LOGIC_UMA:
 	default:
+
 		/* RPL-P 28W/RPL-U 15W UMA */
 		if (u8CPU_ID == 0x02)
 		{
@@ -550,12 +541,10 @@ void InitThermalTable1(void)
 			u8Fan1_ExcepLv = 0;
 			u8Fan1_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
 			u8Fan2_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-
 			/* if UMA sku please set 0!! */
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = 82;
-
 			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
 			u8Thm_Lid_Prochot_On = 80;
 			u8Thm_Lid_Prochot_Off = 65;
@@ -579,12 +568,10 @@ void InitThermalTable1(void)
 			u8Fan1_ExcepLv = 0;
 			u8Fan1_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
 			u8Fan2_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-
 			/* if UMA sku please set 0!! */
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = 82;
-
 			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
 			u8Thm_Lid_Prochot_On = 80;
 			u8Thm_Lid_Prochot_Off = 65;
@@ -612,12 +599,10 @@ void InitThermalTable1(void)
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Tbl_Max = 43;			/*	set Fan 1 Max RPM = 43 * 100 = 4300 */
 		u8Fan2_Tbl_Max = 43;			/*	set Fan 2 Max RPM = 43 * 100 = 4300 */
-
 		/* if UMA sku please set 0!! */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
 		u8Local_Hot_Temp = 66;
-
 		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
 		u8Thm_Lid_Prochot_On = 63;
 		u8Thm_Lid_Prochot_Off = 58;
@@ -644,11 +629,9 @@ void InitThermalTable1(void)
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Tbl_Max = 43;			/*	set Fan 1 Max RPM = 43 * 100 = 4300 */
 		u8Fan2_Tbl_Max = 43;			/*	set Fan 2 Max RPM = 43 * 100 = 4300 */
-
 		/* if UMA sku please set 0!! */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
-
 		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
 		u8Local_Hot_Temp = 90;
 		u8Thm_Lid_Prochot_On = 78;
@@ -685,6 +668,7 @@ void InitThermalTable2(void)
 	{
 	case RPL_CPU_RTK_PD_DIS:
 	case RPL_CPU_CC_LOGIC_DIS:
+
 		/* RPL-U 15W DIS */
 		while (index<(sizeof(ThermalTable2_RPL_15W_DIS)/sizeof(thermal)))
 		{
@@ -702,6 +686,7 @@ void InitThermalTable2(void)
 	case RPL_CPU_RTK_PD_UMA:
 	case RPL_CPU_CC_LOGIC_UMA:
 	default:
+
 		/* RPL-P 28W/RPL-U 15W UMA */
 		if (u8CPU_ID == 0x02)
 		{
@@ -736,6 +721,7 @@ void InitThermalTable2(void)
 
 	case ADLN_CPU_6W_RTK_PD_UMA:
 	case ADLN_CPU_6W_CC_LOGIC_UMA:
+
 		/* ADL-N 6W */
 		while (index<(sizeof(ThermalTable2_ADL_N_6W_UMA)/sizeof(thermal)))
 		{
@@ -752,6 +738,7 @@ void InitThermalTable2(void)
 
 	case ADLN_CPU_15W_RTK_PD_UMA:
 	case ADLN_CPU_15W_CC_LOGIC_UMA:
+
 		/* ADL-N 15W */
 		while (index<(sizeof(ThermalTable2_ADL_N_15W_UMA)/sizeof(thermal)))
 		{
@@ -810,7 +797,6 @@ void FanInitOn(void)
 	/*
 	 * PWM fan
 	 */
-
 	SetFan1Value(PWM_Fan1Value);
 	SetFan2Value(PWM_Fan2Value);
 	u8Fan_Init_Value = PWM_FanInitValue;
@@ -854,10 +840,8 @@ void FanInitOff(void)
 	u16Target_0P8_RPM1 = 0x0000;
 	u16Target_0P8_RPM2 = 0x0000;
 	u8Fan_QuickStart_Status = 0;
-
 	/* Clear the number of consecutive errors */
 	u8Fan_Error_Time = 0;
-
 	/* Reset count of fan error speed status */
 	u8FanSpeed_Error_Time = 0;
 	SetFan1Value(0);
@@ -1036,6 +1020,7 @@ void FanManager(void)
 	{
 		/* In normal control mode */
 		GetFan1Speed();
+
 		if (u8CPU_Dbg_Temp>0x00 && u8CPU_Dbg_Temp<10)
 		{
 			if (u8CPU_Fan_Value != 0x00)
@@ -1064,6 +1049,7 @@ void FanManager(void)
 				}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
+
 				if (u16Fan1_ExpSpeed_Last != 0)
 				{
 					u8Fan1_ExpSpeed_Time = 0;
@@ -1082,6 +1068,7 @@ void FanManager(void)
 	{
 		/* In RPM debug mode */
 		GetFan1Speed();
+
 		if (u16Fan1_Speed==0x0000)
 		{
 			SetFan1Value(u8Fan_Init_Value);
@@ -1174,6 +1161,7 @@ void FanManager(void)
 	{
 		/* In normal control mode */
 		GetFan2Speed();
+
 		if (u8GPU_Dbg_Temp>0x00 && u8GPU_Dbg_Temp<10)
 		{
 			if (u8GPU_Fan_Value != 0x00)
@@ -1207,6 +1195,7 @@ void FanManager(void)
 	{
 		/* In RPM debug mode */
 		GetFan2Speed();
+
 		if (u16Fan2_Speed==0x0000)
 		{
 			SetFan2Value(u8Fan_Init_Value);
@@ -1235,12 +1224,16 @@ void FanManager(void)
 	u8Get_CPU_Fan_Percent = u16Fan1_Speed/u8Fan1_Tbl_Max;
 
 	if (u8Get_CPU_Fan_Percent > 100)
-		u8Get_CPU_Fan_Percent = 100;  /* max. 100% */
+	{
+		u8Get_CPU_Fan_Percent = 100;    /* max. 100% */
+	}
 
 	u8Get_GPU_Fan_Pwecent = u16Fan2_Speed/u8Fan2_Tbl_Max;
 
 	if (u8Get_GPU_Fan_Pwecent > 100)
-		u8Get_GPU_Fan_Pwecent = 100;  /* max. 100% */
+	{
+		u8Get_GPU_Fan_Pwecent = 100;    /* max. 100% */
+	}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	FanNoiseSignal_Handler();
@@ -1275,6 +1268,7 @@ void CheckFanError(void)
 		{
 			CLEAR_MASK(u8Fan_Status,Fan1_Stall);
 #if (SUPPORT_FAN_90A)
+
 			if (u16Fan1_Speed < u16Target_0P8_RPM1)
 			{
 				SET_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
@@ -1336,20 +1330,21 @@ void CheckFanError(void)
 	/* Check if fan is supposed to be running but has stalled */
 	if (((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0)) && (u8Fan_Status != 0))
 	{
-
 #if (SUPPORT_FAN_90A)
+
 		/*
 		 * Add Fan speed error counts is current error status indicates not
 		 * reach target speed
 		 */
 		if (IS_MASK_SET(u8Fan_Status,Fan1_Not_Reach_Target_Speed) ||
-			IS_MASK_SET(u8Fan_Status,Fan2_Not_Reach_Target_Speed))
+				IS_MASK_SET(u8Fan_Status,Fan2_Not_Reach_Target_Speed))
 		{
 			u8FanSpeed_Error_Time++;
 		}
-#endif
 
+#endif
 #if (SUPPORT_FAN_ERROR_LOG)
+
 		if ((u8Fan_Error_Time < NUM_FAN_FAIL_CHECK) && (!u8Fan_LogLock))
 		{
 			/*Store real time Fan_status register value*/
@@ -1363,19 +1358,20 @@ void CheckFanError(void)
 				Fan2TachRead[u8Fan_Error_Time] = u16Fan2_Speed;
 			}
 		}
+
 #endif
 
 		/* If more than 15 consecutive errors, set flag to indicate fan error */
 		if ((++u8Fan_Error_Time) > NUM_FAN_FAIL_CHECK)
 		{
-
 #if (SUPPORT_FAN_ERROR_LOG)
+
 			if (!u8Fan_LogLock)
 			{
 				u8Fan_LogLock = TRUE;
 			}
-#endif
 
+#endif
 #if (DISABLE_FAN_ERRORS)
 			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
 			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
@@ -1393,12 +1389,14 @@ void CheckFanError(void)
 			}
 
 #if (SUPPORT_FAN_90A)
+
 			/* If over half error stuat indicate Fan not reach target speed */
 			if (u8FanSpeed_Error_Time > (NUM_FAN_FAIL_CHECK/2))
 			{
 				/* Set diagnostic flag to notify BIOS */
 				SET_MASK(u8Fan_AlertMsg,fan_msg_90a);
 			}
+
 #else
 			/* Clear diagnostic flag in status byte */
 			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
@@ -1411,7 +1409,7 @@ void CheckFanError(void)
 		{
 			/* Fan already stall over 3 seconds */
 			if ((u8Fan_Error_Time != 0) && (u8Fan_Error_Time % 3 == 0) &&
-				(IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
+					(IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
 			{
 				/* Suppose Fan in lock mode, try enable FanQuickStart function */
 				u8Fan_QuickStart_Status = 0;
@@ -1423,7 +1421,6 @@ void CheckFanError(void)
 	{
 		/* Clear the number of consecutive errors */
 		u8Fan_Error_Time = 0;
-
 		/* Reset count of fan error speed status */
 		u8FanSpeed_Error_Time = 0;
 
@@ -1433,13 +1430,14 @@ void CheckFanError(void)
 			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
 			/* Ensure 90B bit is clear as thermal team request */
 			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
-
 #if (SUPPORT_FAN_ERROR_LOG)
+
 			if (!u8Fan_LogLock)
 			{
 				/* And Clean up current fan error logs for next logging */
 				ResetFanErrorLog();
 			}
+
 #endif
 		}
 	}
@@ -1452,7 +1450,6 @@ void CheckFanError(void)
 void ResetFanErrorLog(void)
 {
 	UINT8 i;
-
 	/* Clean up flags */
 	u8Fan_LogLock = FALSE;
 
@@ -1472,7 +1469,6 @@ void ResetFanErrorLog(void)
 
 	/* Reset count of consecutive errors */
 	u8Fan_Error_Time = 0;
-
 	/* Reset count of fan error speed status */
 	u8FanSpeed_Error_Time = 0;
 }
@@ -1551,8 +1547,8 @@ void MonitorLocalTemprature(void)
 void MonitorCPUTemprature(void)
 {
 	UINT8 CPUTemperature;
-
 	CPUTemperature = u8CPU_temp;
+
 	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		CPUTemperature = (u8CPU_temp > u8CPU2_temp) ? u8CPU_temp : u8CPU2_temp++;
@@ -1567,10 +1563,12 @@ void MonitorCPUTemprature(void)
 	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2)))
 	{
 		u16CPU_Hot_Time++;
+
 		if (u16CPU_Hot_Time >= CpuTooHotTimer_LID)
 		{
 			/* Reset counter */
 			u16CPU_Hot_Time = 0x00;
+
 			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
 			{
 				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
@@ -1581,10 +1579,10 @@ void MonitorCPUTemprature(void)
 			}
 		}
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
-		{ /*Set CPU temperature to Tj_max to notify system into S4*/
+		{
+			/*Set CPU temperature to Tj_max to notify system into S4*/
 			u8CPU_temp = u8CPU_TjMax;
 			SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
-
 		}
 	}
 	else
@@ -1601,8 +1599,8 @@ void MonitorCPUTemprature(void)
 void TemperaturChangeQevent(void)
 {
 	UINT8 CPUTemperature;
-
 	CPUTemperature = u8CPU_temp;
+
 	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
 	{
 		CPUTemperature = u8CPU_temp > u8CPU2_temp ? u8CPU_temp : (u8CPU2_temp);
@@ -1665,7 +1663,6 @@ void ReadThermalIC(void)
 void IRTemperatureAVGStep(UINT8 TTemp)
 {
 	UINT8 i;
-
 	IR_8S_TempBuff[u8IR_8S_Index & 0x07] =TTemp;
 	u8IR_8S_Index++;
 
@@ -1691,13 +1688,14 @@ void IRTemperatureAVGStep(UINT8 TTemp)
 void CPUTemperatureAverage(UINT8 u8cpu_temp)
 {
 	UINT8 i;
-
 	uCPU_Temp_Data.CPU_8S_TempBuf[u8CPU_8S_Temp_Index & 0x07] = u8cpu_temp;
 	u8CPU_8S_Temp_Index = (u8CPU_8S_Temp_Index >= 0x0F)?0x08:(u8CPU_8S_Temp_Index+1);
+
 	if (u8CPU_8S_Temp_Index >= 0x08)
 	{
 		/* > 8 second */
 		wTemp1=0;
+
 		for (i = 0; i <= 0x07; i++)
 		{
 			wTemp1+=uCPU_Temp_Data.CPU_8S_TempBuf[i];
@@ -1707,10 +1705,11 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		u8CPU_8S_Temp=(UINT8)((wTemp1 >> 0x03));
 		u8CPU_temp=u8CPU_8S_Temp;
 
-		if((u8CPU_8S_Temp_Index % 8) == 0)
+		if ((u8CPU_8S_Temp_Index % 8) == 0)
 		{
 			uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index & 0x03] = u8CPU_8S_Temp;
-			if(uCPU_Temp_Data.CPU_Temp_32s_Index & 0x01)
+
+			if (uCPU_Temp_Data.CPU_Temp_32s_Index & 0x01)
 			{
 				/*
 				 * 16s average of cpu temperature
@@ -1721,6 +1720,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 			}
 
 			uCPU_Temp_Data.CPU_Temp_32s_Index++;
+
 			if (uCPU_Temp_Data.CPU_Temp_32s_Index >= 4)
 			{
 				uCPU_Temp_Data.CPU_Temp_32s_Index=0;
@@ -1730,11 +1730,12 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 				{
 					wTemp1+=uCPU_Temp_Data.CPU_32S_TempBuf[i];
 				}
-				uCPU_Temp_Data.bCPU_32S_Temp=(UINT8)((wTemp1 >> 2));
 
+				uCPU_Temp_Data.bCPU_32S_Temp=(UINT8)((wTemp1 >> 2));
 				uCPU_Temp_Data.CPU_64S_TempBuf[uCPU_Temp_Data.CPU_Temp_64s_Index & 0x01] = uCPU_Temp_Data.bCPU_32S_Temp;
 				uCPU_Temp_Data.CPU_Temp_64s_Index++;
-				if(uCPU_Temp_Data.CPU_Temp_64s_Index >=2 )
+
+				if (uCPU_Temp_Data.CPU_Temp_64s_Index >=2)
 				{
 					uCPU_Temp_Data.CPU_Temp_64s_Index=0;
 					wTemp1=0;
@@ -1744,7 +1745,6 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 
 				/* compare 32s/8s average temperature!! */
 				u8CPU_temp = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
-
 			}
 		}
 	}
@@ -1829,6 +1829,7 @@ void SetDebugModeCPUTemperature(void)
 	{
 		u8CPU2_temp = FAIL_CPU_TEMP;
 	}
+
 #endif
 }
 #endif
@@ -1959,6 +1960,7 @@ void DoDptfIntEvent(void)
 		}
 
 #endif
+
 		/* Sensor 2 for Charger */
 		if ((u8Thermistor1_Temp > u8ThmSensor2_PSV_Trip1 && u8ThmSensor2_PSV_Trip1 != 0)
 				|| (u8Thermistor1_Temp < u8ThmSensor2_PSV_Trip0 && u8ThmSensor2_PSV_Trip0 != 0))

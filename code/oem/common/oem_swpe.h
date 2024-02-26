@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_SWPE.H - OEM_SWPE.C Function prototype include definition 
+ * TITLE: OEM_SWPE.H - OEM_SWPE.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *

@@ -19,7 +19,8 @@
  * ****************************************************************************
  */
 /* 128 bytes */
-const CDWORD SHA1_Table[32] = {
+const CDWORD SHA1_Table[32] =
+{
 	0x61626380, /* Array[0] W[0] */
 	0x00000000, /* Array[1] W[1] */
 	0x00000000, /* Array[2] W[2] */
@@ -76,10 +77,10 @@ void SHA1_Set_W_H_K(BYTE *sha1_buffer_addr)
 {
 	CDWORD *sha1_buffer_pointer;
 	BYTE index;
-
 	sha1_buffer_pointer = (CDWORD *)sha1_buffer_addr;
 
-	for (index = 0x00; index < 32; index++) {
+	for (index = 0x00; index < 32; index++)
+	{
 		*sha1_buffer_pointer = SHA1_Table[index];
 		sha1_buffer_pointer++;
 	}
@@ -105,7 +106,6 @@ void SHA1_Set_W_H_K(BYTE *sha1_buffer_addr)
 BYTE *FW_SHA1(BYTE *sha1_buffer_addr)
 {
 	BYTE index;
-
 	DWORD *sha1_buffer_pointer;
 	DWORD sha_a;
 	DWORD sha_b;
@@ -115,17 +115,17 @@ BYTE *FW_SHA1(BYTE *sha1_buffer_addr)
 	DWORD sha_f;
 	DWORD sha_k;
 	DWORD sha_temp;
-
 	sha1_buffer_pointer = (DWORD *)sha1_buffer_addr;
-
 	sha_a = sha1_buffer_pointer[21]; /* H0 */
 	sha_b = sha1_buffer_pointer[22]; /* H1 */
 	sha_c = sha1_buffer_pointer[23]; /* H2 */
 	sha_d = sha1_buffer_pointer[24]; /* H3 */
 	sha_e = sha1_buffer_pointer[25]; /* H4 */
 
-	for (index = 0; index <= 79; index++) {
-		if (index >= 16 && index <= 79) {
+	for (index = 0; index <= 79; index++)
+	{
+		if (index >= 16 && index <= 79)
+		{
 			sha1_buffer_pointer[(index) % 16] =
 				sha1_buffer_pointer[(index - 3) % 16] ^
 				sha1_buffer_pointer[(index - 8) % 16] ^
@@ -136,27 +136,34 @@ BYTE *FW_SHA1(BYTE *sha1_buffer_addr)
 				(sha1_buffer_pointer[(index) % 16] << 1);
 		}
 
-		if (index >= 0 && index <= 19) {
+		if (index >= 0 && index <= 19)
+		{
 			sha_f = (sha_b & sha_c) | ((~sha_b) & sha_d);
 			sha_k = sha1_buffer_pointer[28]; /* K0 */
-		} else if (index >= 20 && index <= 39) {
+		}
+		else if (index >= 20 && index <= 39)
+		{
 			sha_f = sha_b ^ sha_c ^ sha_d;
 			sha_k = sha1_buffer_pointer[29]; /* K1 */
-		} else if (index >= 40 && index <= 59) {
+		}
+		else if (index >= 40 && index <= 59)
+		{
 			sha_f = (sha_b & sha_c) | (sha_b & sha_d) | (sha_c & sha_d);
 			sha_k = sha1_buffer_pointer[30]; /* K2 */
-		} else if (index >= 60 && index <= 79) {
+		}
+		else if (index >= 60 && index <= 79)
+		{
 			sha_f = sha_b ^ sha_c ^ sha_d;
 			sha_k = sha1_buffer_pointer[31]; /* K3 */
-		} else {
+		}
+		else
+		{
 			;
 		}
 
 		sha_temp = (sha_a >> 27) | (sha_a << 5);
-
 		sha_temp =
 			sha_temp + sha_f + sha_e + sha_k + sha1_buffer_pointer[(index) % 16];
-
 		sha_e = sha_d;
 		sha_d = sha_c;
 		sha_c = (sha_b >> 2) + (sha_b << 30);
@@ -174,7 +181,6 @@ BYTE *FW_SHA1(BYTE *sha1_buffer_addr)
 	; /* H3 */
 	sha1_buffer_pointer[25] += sha_e;
 	; /* H4 */
-
 	return ((BYTE *)&sha1_buffer_pointer[21]); /* H0 address */
 }
 

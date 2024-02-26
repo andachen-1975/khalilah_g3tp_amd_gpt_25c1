@@ -22,33 +22,51 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_INIT)
-#define INIT_RamDebug(x)	RamDebug(x)
+	#define INIT_RamDebug(x)	RamDebug(x)
 #else
-#define INIT_RamDebug(x)   	{}
+	#define INIT_RamDebug(x)   	{}
 #endif
 
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,             		lo_limit,            		Hi_limit,
 		u8Adapter_Id,       		u8GPU_ID,						PD_ID */
-	{ RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
-	  ADP_BARL_65W,				NV_N17S,					RTK_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{ RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
-	  ADP_BARL_65W,				NV_N18S, 					NONE_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{ RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
-	  ADP_BARL_65W,				UMA,						RTK_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{ RPL_CPU_CC_LOGIC_UMA,		SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,
-	  ADP_BARL_65W,				UMA,						NONE_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{ ADLN_CPU_6W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,
-	  ADP_BARL_45W,				UMA,						NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
-	{ ADLN_CPU_6W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
-	  ADP_BARL_45W,				UMA,						RTK_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
-	{ ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
-	  ADP_BARL_45W,				UMA,						NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
-	{ ADLN_CPU_15W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL8_L, 	SELECT_BOARD_ID_LEVEL8_H,
-	  ADP_BARL_45W,				UMA,						RTK_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
-	{ ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
-	  ADP_BARL_45W,				UMA,						RTK_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
+	{
+		RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
+		ADP_BARL_65W,				NV_N17S,					RTK_PD
+	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{
+		RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
+		ADP_BARL_65W,				NV_N18S, 					NONE_PD
+	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{
+		RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
+		ADP_BARL_65W,				UMA,						RTK_PD
+	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{
+		RPL_CPU_CC_LOGIC_UMA,		SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,
+		ADP_BARL_65W,				UMA,						NONE_PD
+	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{
+		ADLN_CPU_6W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,
+		ADP_BARL_45W,				UMA,						NONE_PD
+	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{
+		ADLN_CPU_6W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{
+		ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
+		ADP_BARL_45W,				UMA,						NONE_PD
+	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{
+		ADLN_CPU_15W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL8_L, 	SELECT_BOARD_ID_LEVEL8_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{
+		ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 9, Range: 0.4922V ~ 0V */
 };
 
 
@@ -115,7 +133,7 @@ const sREG_INIT_DEF reg_init_table[] =
 
 	/* Prescaler PWM clock source / (CTR+1) / (Prescaler+1) */
 	{ &C0CPRS,0x02              },      /* FBase = 32.768K / (255+1) = 345Hz */
-										/* F[C0] = 345 Hz / (2+1) = 115Hz */
+	/* F[C0] = 345 Hz / (2+1) = 115Hz */
 	{ &C4CPRS,0x45              },      /* FBase = 32.768K/200 = 163.84HZ */
 	{ &C4MCPRS,0x01             },      /* F[C4] = 163.84Hz/(325+1) = 0.5 HZ */
 
@@ -131,7 +149,7 @@ const sREG_INIT_DEF reg_init_table[] =
 	 * PCFSx = 0 : 32.768KHz ; 1 : EC Clock (9.2MHz)
 	 */
 	{ &PCFSR,0x8C               },      /* bit7=1: Disable CR256 channel 1 output. */
-										/* C0/C4 = 32.768KHz and C6/C7 = 9.2MHz */
+	/* C0/C4 = 32.768KHz and C6/C7 = 9.2MHz */
 	{ &PCSSGL,0xD4              },      /* Select channel 0-3 Group 1101 0100 */
 	{ &PCSSGH,0x7A              },      /* Select channel 4-7 Group 0111 1010 */
 
@@ -161,8 +179,8 @@ void InitECRegs(void)
 		*Tmp_XPntr = reg_init_table[i].initdata;
 		i ++;
 	}
-	//ADC_Initialization();
 
+	//ADC_Initialization();
 	//SPECTRL3 |= 0x10; 		/* For Debuger hot plug */
 	SPCTRL2 |= 0x20; 			/* Set bit5 for Debuger hot plug */
 }
@@ -209,7 +227,6 @@ const sREG_INIT_DEF Init_SMBus_table[] =
  */
 void Oem_StartUp(void)
 {
-
 }
 
 /*
@@ -222,14 +239,13 @@ void init_get_board_hwid(void)
 	UINT8 index,u8_pd_port;
 #endif
 	u8_pd_port = 0;
-
 #ifdef FORCE_BOARD
 	u8Board_Id = RPL_CPU_RTK_PD_UMA;
 	u8Suitable_Adapter_Id = ADP_BARL_65W;
 	u8GPU_TYPE = UMA;
 	System_Pd_type = RTK_PD;
 #else
-    /* Init ADC2 and read ADC value */
+	/* Init ADC2 and read ADC value */
 	get_ADC_value(2, &ECWTemp0);
 	GPCRI2 = ALT;
 	u16Fix_Avg_ADC2 = ECWTemp0;
@@ -238,7 +254,7 @@ void init_get_board_hwid(void)
 	{
 		/* To set u8Board_Id if the ADC value has met */
 		if (u16Fix_Avg_ADC2 >= Board_ID_TBL[index].u16Low_limit
-			&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
+				&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
 		{
 			u8Board_Id = Board_ID_TBL[index].u8Level;
 			u8Suitable_Adapter_Id = Board_ID_TBL[index].u8Adapter_id;
@@ -248,23 +264,27 @@ void init_get_board_hwid(void)
 			System_Pd_type = Board_ID_TBL[index].u8Pd_id;
 #if (TYPEC_PD_SUPPORT)
 #if (DEVIE_INFO_GATHERING_SUPPORT)
+
 			for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-    		{
-        		uDevice_Info[0].PD_INFO[u8_pd_port].PDvendor = System_Pd_type;
-    		}
+			{
+				uDevice_Info[0].PD_INFO[u8_pd_port].PDvendor = System_Pd_type;
+			}
+
 #endif
 #endif
 			break;
 		}
 	}
-#endif
 
+#endif
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+
 	if (System_Pd_type == RTK_PD)
 	{
 		TYPE_C_AOU_ON();
 		S55V_ON();
 	}
+
 #endif
 }
 
@@ -273,19 +293,20 @@ void init_get_board_hwid(void)
  */
 void Init_SMBus(void)
 {
-    BYTE index = 0x00;
-    uchar_8 *Tmp_XPntr;
+	BYTE index = 0x00;
+	uchar_8 *Tmp_XPntr;
 
-    while (index < (sizeof(Init_SMBus_table) / sizeof(sREG_INIT_DEF)))
-    {
-        Tmp_XPntr = Init_SMBus_table[index].address;
-        *Tmp_XPntr = Init_SMBus_table[index].initdata;
-        index ++;
-    }
+	while (index < (sizeof(Init_SMBus_table) / sizeof(sREG_INIT_DEF)))
+	{
+		Tmp_XPntr = Init_SMBus_table[index].address;
+		*Tmp_XPntr = Init_SMBus_table[index].initdata;
+		index ++;
+	}
 
-	for(index=0; index<4; index++)
+	for (index=0; index<4; index++)
+	{
 		u8SMBus_Poll_Index[index] = 0;
-
+	}
 }
 
 #ifdef UART_DEBUG
@@ -305,10 +326,9 @@ void UartMsgEnterMain(void)
 void OemHWInitialize(void)
 {
 	ChangePLLFrequency(PLLFreqSetting01);
-    InitECRegs();
+	InitECRegs();
 	LED_DimmingMode_Disable();
 	PWRLED1_PWM();
-
 #ifdef MIRROR_CODE_SUPPORT
 	Mirror_SPITriState();
 #ifdef  MIRROR_WRITEONCE_SUPPORT
@@ -316,11 +336,10 @@ void OemHWInitialize(void)
 #else
 #ifndef BBK_PROTECT_SUPPORT
 	/* Default Mirror All */
-//	Oem_SetRomLogMirrorSize();
+	//	Oem_SetRomLogMirrorSize();
 #endif /*BBK_PROTECT_SUPPORT*/
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
 #endif /*MIRROR_CODE_SUPPORT*/
-
 #if (EC_ROM_LOG_SUPPORT)
 	Oem_ReadECRomLog();
 	CheckWakeFromBatStorageMode();
@@ -331,70 +350,62 @@ void OemHWInitialize(void)
 		Oem_SaveECRomLog();
 		CLEAR_MASK(u8Power_Flag3,save_rom_flag);
 	}
-#endif
 
+#endif
 #ifdef BBK_PROTECT_SUPPORT
 	Get_BbkLockStatus();
 #endif
-
 #if (HP_BAT_SAFETY_SUPPORT)
 	Oem_GetBatterySaftyLock();
 #endif
 	CheckHoldPowerButtonReset();
-    Init_GPIO();
-    init_get_board_hwid();
-    //init_set_sharerom_cmd(0x01);
+	Init_GPIO();
+	init_get_board_hwid();
+	//init_set_sharerom_cmd(0x01);
 	CLEAR_MASK(FLHCTRL2R,BIT3);			// ??? Check ITE ???
-
-//#ifndef MIRROR_CODE_SUPPORT
-//	ChangeSPIFlashReadMode(u8SPI_Read_Mode);
-//#endif /* (MIRROR_CODE_SUPPORT) */
-
+	//#ifndef MIRROR_CODE_SUPPORT
+	//	ChangeSPIFlashReadMode(u8SPI_Read_Mode);
+	//#endif /* (MIRROR_CODE_SUPPORT) */
 #ifdef PECI_SUPPORT
 	Init_PECI();
 	SetPECIPowerCtrlStep(PECI_Step_Stop);
 #endif
-
-    Init_SMBus();
-    init_ADC();
+	Init_SMBus();
+	init_ADC();
 	InitPeakShiftData();
-
 #if (EC_H2RAM_SUPPORT)
 	InitSysMemory2ECRam();
 #endif
-
 #if (EC_THERMISTOR_SUPPORT)
 	init_HW_VC();
 #endif /* (EC_THERMISTOR_SUPPORT) */
-
 	InitCharger();
 #if (ESPI_INTERFACE_SUPPORT)
 	//REG_3105 = _eSPI_MAX_FREQ_66MHZ;
 	//REG_3105 = _eSPI_MAX_FREQ_50MHZ;
 	REG_3105 = _eSPI_MAX_FREQ_20MHZ;
 #endif
-    /* Initialize EC RAM Default */
+	/* Initialize EC RAM Default */
 	InitOemVariable();
 	InitKBLed();
-
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & IFX_PD))
+
 	if (System_Pd_type == IFX_PD)
 	{
 		PD_Reset_CMD();
 		PDRetryCount = 0;
 	}
-#endif
 
+#endif
 	u8Sys_Usb_Mode = 0xFF;
 #ifdef UART_DEBUG
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
 	UartMsgEnterMain();
 #endif
-
 #if (IT8300_SUPPORT)
-    Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
-    Init_IT8300_ID1();  		/* Slave Address 0010001(7Bit) */
+	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
+	Init_IT8300_ID1();  		/* Slave Address 0010001(7Bit) */
 #endif
 }
 
@@ -415,11 +426,9 @@ void OemFWInitialize(void)
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 	Disable_Any_Key_Irq();
 #endif
-
-//#if (EC_S5_ADC_OFF_SUPPORT)
-//	DACPWRDN=0x3F;
-//#endif
-
+	//#if (EC_S5_ADC_OFF_SUPPORT)
+	//	DACPWRDN=0x3F;
+	//#endif
 #if (EC_RTC_TIMER_SUPPORT)
 	InitRTCTime();
 	u8ET2_Reg_H = 0x80;
@@ -427,11 +436,9 @@ void OemFWInitialize(void)
 	Sync30SecRTCTimeSetting();
 	InitExternalTimer2();
 #endif
-
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-
 	u16Ship_LED_Behavior = 0x8000;
 #if (HP_BAT_SHIP_MODE_23C1)
 	u8WMI_Ship_Storage_Status = 0x00;		/* 00h = Ship mode */
@@ -454,24 +461,21 @@ void OemFWInitialize(void)
 	/* LIDSWDIS : 1, PWRBPWLES always 1 after exit LPM */
 	/* LIDSWDIS : 0, PWRBPWLES is 1, if LID open and PWRBTN press */
 
-
 	if (IS_MASK_VAL(ELPMSCSR,PWRBPES))
 	{
 		/* check LPM wake up by power button */
 		SET_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);	/* set up auto power on */
 		ELPMSCSR = 0xE9;		/* write clear event status */
 	}
-#endif /* (EC_ELPM_SUPPORT) */
 
+#endif /* (EC_ELPM_SUPPORT) */
 #if (AMD_MUX_ERROR_SUPPORT)
 	/* Do error handle each time of S4/S5. */
 	Reset_AMD_Error_Handle_Flags();
 #endif /* AMD_MUX_ERROR_SUPPORT */
-
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 	realtek_Oem_Pd_Init();
 #endif
-
 #ifdef MIRROR_CODE_SUPPORT
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	/*
@@ -481,6 +485,7 @@ void OemFWInitialize(void)
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
 #ifdef BIOS_32M_SUPPORT
+
 	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
 #else
 	if (Oem_ReadTopSwapSpi(0xFC0000, 256))
@@ -492,11 +497,12 @@ void OemFWInitialize(void)
 	{
 		CLEAR_MASK(u8Power_Flag3,bios_topswap_en);
 	}
+
 #endif /* (PLATFORM_ID == INTEL_PLATFORM) */
 #endif
-
 #ifdef HP_SMARTAMP
 	u8Smart_Amp_Status = 0;
+
 	if (IS_SPEAKER_FG())
 	{
 		SET_MASK(u8Smart_Amp_Status,SpeakerFG);
@@ -512,7 +518,6 @@ void OemFWInitialize(void)
 	 */
 	u8Amp_delay_Init_Time = 20;
 #endif
-
 #if (BAT_CHARGER_SUPPORT)
 	u8BAT1_RSOC_L = 0;
 	bRWSMBus(SmBat_Ch, SMbusRB, SmBat_Addr, C_RSOC,&u8BAT1_RSOC_L, 0);
@@ -521,35 +526,29 @@ void OemFWInitialize(void)
 	{
 		SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
 		SET_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
-
 		/* handle battery discharging */
 		ProcessBatDischarging();
-
 		ReloadLearnSetting();
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
 		TiPDPowerOnInit();
 #endif
 	}
-#endif	/* (BAT_CHARGER_SUPPORT) */
 
+#endif	/* (BAT_CHARGER_SUPPORT) */
 #if (ITEMCU_UPDATE_SUPPORT)
 	Oem_iTEMCU_RstInit();
 #endif
-
 #if (TYPEC_PD_ROMLESS)
 	u8PDMode_status = 0x11;
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 	PD_GetPDFlashStatus(0);
 #endif
-
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & IFX_PD))
 	IfxPDPowerOnInit();
 #endif
-
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 	RtkPDPowerOnInit();
 #endif
-
 }
 
 /*
@@ -557,7 +556,7 @@ void OemFWInitialize(void)
  */
 void InitECExitFollowMode(void)
 {
-    LoadECVerToRam();
+	LoadECVerToRam();
 }
 
 /*
@@ -570,14 +569,14 @@ void InitECExitFollowMode(void)
  */
 BYTE Hook_ECRetunrMainFuncKeepCondition(void)
 {
-    if ((WinFlashMark == 0x33)|| (WinFlashMark==0xDD))
-    {
-        return(0x01);
-    }
-    else
-    {
-        return(0x00);
-    }
+	if ((WinFlashMark == 0x33)|| (WinFlashMark==0xDD))
+	{
+		return (0x01);
+	}
+	else
+	{
+		return (0x00);
+	}
 }
 
 /*
@@ -621,8 +620,12 @@ void ClearPCUVariables(BYTE state)
 	uACPI_EC_SMBus.SMB_STS = 0;     		/* EC SMB1 Status register */
 	uACPI_EC_SMBus.SMB_ADDR = 0;    		/* EC SMB1 Address register */
 	uACPI_EC_SMBus.SMB_CMD = 0;     		/* EC SMB1 Command register */
-	for(i=0;i<32;i++)
-		uACPI_EC_SMBus.SMB_DATA[i] = 0;	/* EC SMB1 Data register array (32 bytes) */
+
+	for (i=0; i<32; i++)
+	{
+		uACPI_EC_SMBus.SMB_DATA[i] = 0;    /* EC SMB1 Data register array (32 bytes) */
+	}
+
 	uACPI_EC_SMBus.SMB_BCNT = 0;    		/* EC SMB1 Block Count register */
 	uACPI_EC_SMBus.SMB_ALRA = 0x00;    	/* EC SMB1 Alarm Address register */
 	uACPI_EC_SMBus.SMB_ALRD[0] = 0;   	/* EC SMB1 Alarm Data register 0 */
@@ -643,7 +646,6 @@ void SetDefaultVariables(void)
 {
 	/* PWR LED control */
 	u16PwrLed_Flash_Time = 0x0001;
-
 	/* BAT LED control */
 	u16BatLed_Flash_Time = 0x0001;
 
@@ -663,13 +665,10 @@ void InitOemVariable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
 	u8Sleep_Type = 5;
-
 	/* set default learn value!! */
 	u8Mfg_RSOC = 60;
-
 	/* Delay 2sec for EC H.W. reset */
 	SetDelayDoPowerSeqTime(2000);
-
 	/* setting default value of oem variable */
 	SetDefaultVariables();
 	LoadECVerToRam();
@@ -677,22 +676,18 @@ void InitOemVariable(void)
 	u8PState_Max = 0x06;
 	u8PState_Currect = 0;
 	u8PState_Min = 0;
-
 #if (EC_USB_CHARGER)
 	SEI_MASK(u8Sys_Model,usb_charge_en);
 #endif
-
 	/* 8% Blinking Bat LED */
 	u8BAT1_Low_Cap = HP_Low_battery_level;
-
 	/* 6% Reserve cap Can NOT power on level */
 	u8BAT1_Boot_Cap = HP_Reserve_battery_level;
-
 	/* 3% S3 Bat Low Wake */
 	u8BAT_S3Wake_Cap = HP_Critical_battery_level;
 	u8MCPP_TimeOut_Time = 5;
-
 #ifdef HP_SMARTAMP
+
 	if (IS_SPEAKER_FG())
 	{
 		u8Speaker_Id = 0x01;        			/* FG */
@@ -701,24 +696,19 @@ void InitOemVariable(void)
 	{
 		u8Speaker_Id = 0x00;        			// other
 	}
-#endif /* (HP_SMARTAMP) */
 
+#endif /* (HP_SMARTAMP) */
 #ifdef BBK_PROTECT_SUPPORT
 	Get_BbkLockStatus();
 #endif
-
 	u8LDO_Off_Delay_Time = 60;
-
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
-
 	u8Set_CPU_Fan_Percent = 0xFF;
 	u8Set_GPU_Fan_Percent = 0xFF;
-
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */
 	u8Fan1_Tbl_Max = 60;
-
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
 	u8Fan2_Tbl_Max = 60;
 }
@@ -735,7 +725,6 @@ void InitOemVariable(void)
  */
 void Hook_ECExitFollowMode(void)
 {
-
 }
 
 

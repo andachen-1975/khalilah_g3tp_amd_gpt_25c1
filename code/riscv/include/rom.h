@@ -50,7 +50,7 @@
 #define SPICmd_AAIProgram 0xAF
 /* eFlash Sector Erase(1K bytes) Command. */
 #define SPICmd_SectorErase 		0xD7
-#define SPICmd_Erase1KByte      0xD7  
+#define SPICmd_Erase1KByte      0xD7
 /* Erase 4 KByte block of memory array */
 #define SPICmd_Erase4KByte 		0x20
 /* Erase 32 KByte block of memory array */
@@ -80,7 +80,8 @@
  * CPU clock selection
  * ****************************************************************************
  */
-enum _CPU_CLOCK_SEL_ {
+enum _CPU_CLOCK_SEL_
+{
 	CPU_CLOCK_8MHz = 1,
 	CPU_CLOCK_16MHz,
 	CPU_CLOCK_24MHz,

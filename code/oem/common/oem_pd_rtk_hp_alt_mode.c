@@ -24,9 +24,9 @@
  */
 
 #if DEBUG_RTKPDFW
-#define RTKPD_RamDebug(x)        RamDebug(x)
+	#define RTKPD_RamDebug(x)        RamDebug(x)
 #else
-#define RTKPD_RamDebug(x)        {}
+	#define RTKPD_RamDebug(x)        {}
 #endif
 
 
@@ -58,6 +58,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		{
 			HpAltSendDiscoverModeVdm(port);
 		}
+
 		return;
 	}
 
@@ -67,6 +68,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		{
 			HPAltSetConfig(port);
 		}
+
 		return;
 	}
 
@@ -365,13 +367,14 @@ UINT8 RtkPDGetPowerButtonPressed(void)
 {
 	UINT8 power_button_pressed=FALSE, u8_pd_port;
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 	{
-		if(IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],PD_hpAlt_PBtnTrig))
+		if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],PD_hpAlt_PBtnTrig))
 		{
 			power_button_pressed=TRUE;
 		}
 	}
+
 	return power_button_pressed;
 }
 

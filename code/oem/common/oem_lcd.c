@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_LCD)
-#define ECLCD_RamDebug(x)	RamDebug(x)
+	#define ECLCD_RamDebug(x)	RamDebug(x)
 #else
-#define ECLCD_RamDebug(x)   {}
+	#define ECLCD_RamDebug(x)   {}
 #endif
 
 void PrivacyPanelControl(void)

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_LED)
-#define ECLED_RamDebug(x)	RamDebug(x)
+	#define ECLED_RamDebug(x)	RamDebug(x)
 #else
-#define ECLED_RamDebug(x)   {}
+	#define ECLED_RamDebug(x)   {}
 #endif
 
 /*
@@ -54,25 +54,26 @@ void OEM_Write_Leds(UINT8 data_byte)
 
 	Led_Data = data_byte;
 
-    if (data_byte & BIT1)
-    {
-        Hook_NUMLED_ON();
-    }
-    else
-    {
-        Hook_NUMLED_OFF();
-    }
+	if (data_byte & BIT1)
+	{
+		Hook_NUMLED_ON();
+	}
+	else
+	{
+		Hook_NUMLED_OFF();
+	}
 
-    if (u8Bat_Ship_Step == Bat_Ship_mode_Stop){
-        if (data_byte & BIT2)
-        {
-            Hook_CAPLED_ON();
-        }
-        else
-        {
-            Hook_CAPLED_OFF();
-        }
-    }
+	if (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
+	{
+		if (data_byte & BIT2)
+		{
+			Hook_CAPLED_ON();
+		}
+		else
+		{
+			Hook_CAPLED_OFF();
+		}
+	}
 }
 
 /*
@@ -88,8 +89,8 @@ const UINT16 BattLEDPattern[]=
 	 *  4:BAT_LOW               5:BAT_FAIL  	6:POWER_ON_BAT_LOW      7:S3
 	 *----------------------------------------------------------------------------- */
 	// 	0 out   1 chg   2dischg 3 full  4 low   5 fail  6 low   7 LTemp	index
-		0x0000, 0xFFFF, 0x0000, 0x0000, 0x3333, 0x5555, 0x0000, 0x01C7, /* Amber (Battery LED1) */
-		0xFFFF, 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x0000, /* White (Battery LED2), Same as AC LED remove blink AC LED in S3 */
+	0x0000, 0xFFFF, 0x0000, 0x0000, 0x3333, 0x5555, 0x0000, 0x01C7, /* Amber (Battery LED1) */
+	0xFFFF, 0x0000, 0x0000, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x0000, /* White (Battery LED2), Same as AC LED remove blink AC LED in S3 */
 	// 	0 out    1 chg  2dischg 3full   4 low   5 fail  6 low    7 s3
 	//  0x0000, 0xFFFF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, /* Battery LED1 */
 	//  0xFFFF, 0x0000, 0x0000, 0xFFFF, 0x3333, 0x5555, 0x0000, 0x0000, /* Battery LED2, Same as AC LED remove blink AC LED in S3 */
@@ -100,8 +101,8 @@ const UINT16 PowerLEDPattern[]=
 	/*
 	 * 	S0     	S3     	S4      S5    	index4  index5
 	 */
-		0xFFFF, 0x3333, 0x0000, 0x0000, 0x0000, 0x0000,     /*  Power LED1 */
-		0xFFFF, 0x3333, 0x0000, 0x0000, 0x0000, 0x0000,     /*  Power LED2 */
+	0xFFFF, 0x3333, 0x0000, 0x0000, 0x0000, 0x0000,     /*  Power LED1 */
+	0xFFFF, 0x3333, 0x0000, 0x0000, 0x0000, 0x0000,     /*  Power LED2 */
 };
 
 /*
@@ -123,10 +124,11 @@ void ProcessPowerLed(void)
 	if (u16PwrLed_Flash_Time == 0) { u16PwrLed_Flash_Time=0x0001; }
 
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (SystemIsS0 && IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on)
-		&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
-		&& (u16PanelOff_LEDOff_Time == 0)
-		&& u8Host_CS_Flag)
+			&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
+			&& (u16PanelOff_LEDOff_Time == 0)
+			&& u8Host_CS_Flag)
 		/* Add for Connect Standby
 		 * modified Pwr Led off when system enter CS, but not screen off */
 	{
@@ -151,6 +153,7 @@ void ProcessPowerLed(void)
 	}
 
 #if (SUPER_KB_SUPPORT)
+
 	if (IS_MASK_SET(u8Event_Status,evt_lid))
 	{
 		/* check if LID is close!! */
@@ -158,14 +161,14 @@ void ProcessPowerLed(void)
 	}
 
 #endif
-
 #if PWRLED_SUPPORT
 #else
 
 	if (!u8Skip_LED_GPIO)
 	{
 		if (PowerLEDPattern[u8Pwr_Led_Index] & u16PwrLed_Flash_Time)
-		{	/* setup power LED */
+		{
+			/* setup power LED */
 			PWRLED1_ON();
 		}
 		else
@@ -210,11 +213,10 @@ void ProcessBatteryLed(void)
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
 		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge || IS_MASK_SET(u8HP_Sys_Flag,HP_FullyCharged))
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 #else
 		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 #endif /* (HP_BAT_CARE_SUPPORT) */
-
 		{
 			u8Bat_Led_Index = 0x03;       			/* Battery is Fully charge */
 		}
@@ -251,6 +253,7 @@ void ProcessBatteryLed(void)
 			else
 			{
 #if (HP_BLT_SUPPORT)
+
 				if (IS_MASK_SET(u8BAT1_AlertMsg,bat_msg_607))
 				{
 					u8Bat_Led_Index = 0x07;
@@ -279,15 +282,18 @@ void ProcessBatteryLed(void)
 	}
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
+
 	if (System_Pd_type == TI_PD)
 	{
 		if (u8PDSwitch_LED_DelayTimer!=0) { return; }
 	}
+
 #endif
 
 	if (u8Bat_Led_Index!=0x06)
 	{
 		u8BatLow_LED_Time=0x00;
+
 		if (BattLEDPattern[u8Bat_Led_Index] & u16BatLed_Flash_Time)
 		{
 			BATLED1_ON();
@@ -310,6 +316,7 @@ void ProcessBatteryLed(void)
 			{
 				AC_LED_ON();
 			}
+
 			ECLED_RamDebug(0x03);
 		}
 		else
@@ -319,10 +326,12 @@ void ProcessBatteryLed(void)
 		}
 
 #if (HP_BLT_SUPPORT)
+
 		if ((u8Bat_Led_Index == 0x07) && (u16BatLed_Flash_Time == 0x0800))
 		{
 			u16BatLed_Flash_Time = 0;
 		}
+
 #endif
 	}
 }
@@ -353,13 +362,15 @@ void SystemLedManager(void)
 	}
 
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (SystemIsS0 && u8Cs_Entry_LedOff)
 	{
 		return;
 	}
-#endif /* (HP_CONNECTEDSTANDBY) */
 
+#endif /* (HP_CONNECTEDSTANDBY) */
 	u8LED_Task_Time++;
+
 	if (u8LED_Task_Time>=5)
 	{
 		u8LED_Task_Time = 0;
@@ -490,7 +501,7 @@ const UINT16 StorageModeLEDPattern[]=
 	/*
 	 * 	ON OFF ON   OFF ON OFF     ON OFF ON   OFF   		0FF			OFF
 	 */
-		0xF83E,     0x0F83,        0xE0F8,     0x0000,  	0x0000,  	0x0000, 	/*  AC LED */
+	0xF83E,     0x0F83,        0xE0F8,     0x0000,  	0x0000,  	0x0000, 	/*  AC LED */
 };
 
 /*
@@ -513,6 +524,7 @@ void ProcessShipStorageModeLED(void)
 	}
 
 	u16Ship_LED_Behavior >>= 1;
+
 	if (u16Ship_LED_Behavior == 0)
 	{
 		u16Ship_LED_Behavior = 0x8000;
@@ -543,6 +555,7 @@ void ProcessShipStorageModeLED(void)
 		{
 			/* Fail */
 			u8Ship_T12hr_Time++;
+
 			if (u8Ship_T12hr_Time == 144)
 			{
 				ClearShipStorageModeFailStatus();
@@ -573,12 +586,13 @@ void TurnOnAllLED(void)
 	}
 
 	PWRLED1_ON();
-
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 	{
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 	}
+
 #endif
 }
 
@@ -635,6 +649,7 @@ void ProcessSystemErrorLED(void)
 						u8SysErr_Led_Step_Time = 0;
 						u8Sys_Err_Led_Step = high_nible_off;
 					}
+
 					break;
 
 				case high_nible_off:
@@ -653,6 +668,7 @@ void ProcessSystemErrorLED(void)
 							u8Sys_Err_Led_Step = interval_time_4;
 						}
 					}
+
 					break;
 
 				case interval_time_4:
@@ -661,6 +677,7 @@ void ProcessSystemErrorLED(void)
 						u8Sys_Err_Led_Step = low_nible_on;
 						u8SysErr_Led_Step_Time = 0;
 					}
+
 					break;
 
 				case low_nible_on:
@@ -670,6 +687,7 @@ void ProcessSystemErrorLED(void)
 						u8SysErr_Led_Step_Time = 0;
 						u8Sys_Err_Led_Step = low_nible_off;
 					}
+
 					break;
 
 				case low_nible_off:
@@ -690,6 +708,7 @@ void ProcessSystemErrorLED(void)
 							u8SysErr_Led_Step_Time = 0;
 						}
 					}
+
 					break;
 
 				case interval_time_20:
@@ -699,6 +718,7 @@ void ProcessSystemErrorLED(void)
 						u8SysErr_Led_Time = u8Sys_Err_Led;
 						u8SysErr_Led_Step_Time = 0;
 					}
+
 					break;
 				}
 
@@ -748,6 +768,7 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
 		if (u8Sys_Err_Led==0x00)
 		{
 #ifdef HP_SYSTEM_ERROR_CAPSLK_LED
+
 			if (u8Bat_Ship_Step == 0)
 			{
 				/* caps lock led from keyboard command */
@@ -760,6 +781,7 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
 					CAPLED_OFF();
 				}
 			}
+
 #else
 			SystemErrorLED_OFF;
 #endif
@@ -808,6 +830,7 @@ void S0_SXTurnOffLED(void)
 		LED_DimmingMode_Disable();
 		PWRLED1_GPIO();
 	}
+
 	PWRLED1_OFF();
 }
 
@@ -820,19 +843,15 @@ void LED_DimmingMode_Enable(void)
 	/* DCR0 = 0x00; */
 	GPCRA0 = ALT;
 	ZTIER = 0x00;
-
 	/* Max duty cycle select = 0xFF , duty decreasing / increasing step = 4 */
 	PWM0LCR1 = 0x3A;
-
 	/* Max / Min delay(remain) time = 1/2 Sec*3 */
 	PWM0LCR2 = 0x03;
-/*	PCSSGL = 0xD4; */
-
+	/*	PCSSGL = 0xD4; */
 	/* Prescaler = 3 */
-/*	C0CPRS = 0x02; */
-/*	CTR = 0xFF;	   */
+	/*	C0CPRS = 0x02; */
+	/*	CTR = 0xFF;	   */
 	ZTIER = 0x02;
-
 	/* PWM0 dimming enable!! */
 	PWM0LHE = 0x01;
 }
@@ -852,9 +871,9 @@ void LED_DimmingMode_Disable(void)
 	PWM0LCR1 = 0x00;
 	PWM0LCR2 = 0x00;
 	GPCRA0 = OUTPUT;
-/*  PCSSGL = 0xD5; */
-/*	C0CPRS = 0x2D; */
-/*	CTR = 0xC8; */
+	/*  PCSSGL = 0xD5; */
+	/*	C0CPRS = 0x2D; */
+	/*	CTR = 0xC8; */
 	ZTIER = 0x02;
 }
 
@@ -968,8 +987,8 @@ void Check_2C18_KBLED_Status(void)
 			else
 			{
 				if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-					&& (IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))
-					&& (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED)))
+						&& (IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))
+						&& (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED)))
 				{
 					Restore_2C18_KBLED_Status();
 				}
@@ -1000,12 +1019,12 @@ void SetKBLedTimeoutState(void)
 	if (IS_MASK_CLEAR(u8Sys_Model,oobe_status))
 	{
 		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_Press))             /* no key assert */
-			&&(IS_MASK_CLEAR(u8KBLed_Event,TP_work_onoff))     	/* no touch pad event */
+				&&(IS_MASK_CLEAR(u8KBLed_Event,TP_work_onoff))     	/* no touch pad event */
 #ifdef HP_CONNECTEDSTANDBY
-			&&(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))      	/* no MS turn off keyboard */
+				&&(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))      	/* no MS turn off keyboard */
 #endif
-			&&(IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))   /* no tabletturn off keyboard */
-			&&(IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid)))  /* no lid turn off keyboard */
+				&&(IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))   /* no tabletturn off keyboard */
+				&&(IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid)))  /* no lid turn off keyboard */
 		{
 			if (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
 			{
@@ -1042,11 +1061,12 @@ void SetKBLedTimeoutState(void)
  */
 void KBLedManager(void)
 {
-	if(Time_Flag1.bit.F_10ms_EventB)
+	if (Time_Flag1.bit.F_10ms_EventB)
 	{
 		Check_2C18_KBLED_Status();
 	}
-	if(Time_Flag2.bit.F_1sec_EventB)
+
+	if (Time_Flag2.bit.F_1sec_EventB)
 	{
 		/* keyboard backlight timeout function after key release */
 		SetKBLedTimeoutState();

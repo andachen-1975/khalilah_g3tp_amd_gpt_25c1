@@ -22,8 +22,9 @@
 #define SMECCS_HOSTWA    BIT(5)  /*(R/W) Host Write Allow*/
 #define LKPRR           BIT(2)
 #define SMECCS_HERES_Mask  0x18  /*(R) [4-3] Host Error Response */
-enum _SMFI_SMECCS_HERES_enum {  
-    CnstSMECCS_HERES_ReadBack_FFh = 0x08, //01b
+enum _SMFI_SMECCS_HERES_enum
+{
+	CnstSMECCS_HERES_ReadBack_FFh = 0x08, //01b
 };
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -38,10 +39,11 @@ enum _SMFI_SMECCS_HERES_enum {
 #define FLHCTRL8R ECReg(EC_Register_Base_Address + 0x1030)
 //----------------------------------------------------------------------------
 #define FLHCTRL8R_QP_Mask  0x60  /*( ) [6-5] Quad Program (QP[1:0]) */
-enum _SMFI_FLHCTRL8R_QP_enum {  
-    CnstFLHCTRL8R_QP_02h = 0x00, //00b (Single)
-    CnstFLHCTRL8R_QP_32h = 0x20, //01b (quad)
-    CnstFLHCTRL8R_QP_38h = 0x40, //10b (quad)
+enum _SMFI_FLHCTRL8R_QP_enum
+{
+	CnstFLHCTRL8R_QP_02h = 0x00, //00b (Single)
+	CnstFLHCTRL8R_QP_32h = 0x20, //01b (quad)
+	CnstFLHCTRL8R_QP_38h = 0x40, //10b (quad)
 };
 #define FLHCTRL8R_SCE1MINHW_Mask 0x07  /*(R/W) [2-0]  FSCE1# Min High Width */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -66,14 +68,15 @@ enum _SMFI_FLHCTRL8R_QP_enum {
 //#define --		    BIT(0)  /* Reserved */
 //----------------------------------------------------------------------------
 #define FLHCTRL1R_SPIFR_Mask  0x70  /*(R/W) [6-4] SPI Flash Read Mode */
-enum _SMFI_FLHCTRL1R_enum {  
-    CnstFLHCTRL1R_Read_Mode_03h = 0x00, //000b
-    CnstFLHCTRL1R_Read_Mode_0Bh = 0x10, //001b (def)
-    CnstFLHCTRL1R_Read_Mode_3Bh = 0x20, //010b
-    CnstFLHCTRL1R_Read_Mode_BBh = 0x30, //011b
-    CnstFLHCTRL1R_Read_Mode_EBh = 0x40, //100b
-    CnstFLHCTRL1R_Read_Mode_6Bh = 0x50, //101b
-	}; 
+enum _SMFI_FLHCTRL1R_enum
+{
+	CnstFLHCTRL1R_Read_Mode_03h = 0x00, //000b
+	CnstFLHCTRL1R_Read_Mode_0Bh = 0x10, //001b (def)
+	CnstFLHCTRL1R_Read_Mode_3Bh = 0x20, //010b
+	CnstFLHCTRL1R_Read_Mode_BBh = 0x30, //011b
+	CnstFLHCTRL1R_Read_Mode_EBh = 0x40, //100b
+	CnstFLHCTRL1R_Read_Mode_6Bh = 0x50, //101b
+};
 
 #define FLHCTRL1R_LFSW1T BIT(3) /*(R/W)  Serial Wait 1T (Always write 1 to it)*/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -82,20 +85,22 @@ enum _SMFI_FLHCTRL1R_enum {
 #define FLHCTRL2R ECReg(EC_Register_Base_Address + 0x1032)
 //----------------------------------------------------------------------------
 #define FLHCTRL2R_SCEMINRHW_Mask  0x30  /*(R/W) [5-4] FSCE# Min Read High Width */
-enum _SMFI_FLHCTRL2R_SCEMINRHW_enum {  
-    CnstFLHCTRL2R_SCEMINRHW_Disable = 0x00, //00b (def)
-    CnstFLHCTRL2R_SCEMINRHW_1_5T = 0x20, //10b (1.5T)
-	}; 
+enum _SMFI_FLHCTRL2R_SCEMINRHW_enum
+{
+	CnstFLHCTRL2R_SCEMINRHW_Disable = 0x00, //00b (def)
+	CnstFLHCTRL2R_SCEMINRHW_1_5T = 0x20, //10b (1.5T)
+};
 
 #define FLHCTRL2R_SCEMINHW_Mask 0x07   /*(R/W) [2-0] FSCE# Min High Width */
-enum _SMFI_FLHCTRL2R_SCEMINHW_enum {  
-    CnstFLHCTRL2R_SCEMINHW_1_5T = 0x01, //001b (1.5T) 
-    CnstFLHCTRL2R_SCEMINHW_2_5T = 0x02, //010b (2.5T)
-    CnstFLHCTRL2R_SCEMINHW_3_5T = 0x03, //011b (3.5T)(def)
-    CnstFLHCTRL2R_SCEMINHW_4_5T = 0x04, //100b (4.5T)
-    CnstFLHCTRL2R_SCEMINHW_5_5T = 0x05, //101b (5.5T)
-    CnstFLHCTRL2R_SCEMINHW_6_5T = 0x06, //110b (6.5T)
-	}; 
+enum _SMFI_FLHCTRL2R_SCEMINHW_enum
+{
+	CnstFLHCTRL2R_SCEMINHW_1_5T = 0x01, //001b (1.5T)
+	CnstFLHCTRL2R_SCEMINHW_2_5T = 0x02, //010b (2.5T)
+	CnstFLHCTRL2R_SCEMINHW_3_5T = 0x03, //011b (3.5T)(def)
+	CnstFLHCTRL2R_SCEMINHW_4_5T = 0x04, //100b (4.5T)
+	CnstFLHCTRL2R_SCEMINHW_5_5T = 0x05, //101b (5.5T)
+	CnstFLHCTRL2R_SCEMINHW_6_5T = 0x06, //110b (6.5T)
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Control 2 Register */
@@ -128,12 +133,13 @@ enum _SMFI_FLHCTRL2R_SCEMINHW_enum {
 // ECINDDR  : ECINDD7-0
 // ECINDAR2
 #define ECINDAR3_ECINDA_Mask 0xC0  /*(R/W)  [7-6] Select Interface */
-enum _SMFI_ECINDAR3_ECINDA_enum {  
-    CnstECINDAR3_ECINDA_SPI = 0x00, //00b 
-    CnstECINDAR3_ECINDA_EFlash = 0x40, //01b 
-    CnstECINDAR3_ECINDA_SPI_FSCE = 0x80, //10b
-    CnstECINDAR3_ECINDA_SPI_ = 0xC0, //11b (the same 00b)
-	}; 
+enum _SMFI_ECINDAR3_ECINDA_enum
+{
+	CnstECINDAR3_ECINDA_SPI = 0x00, //00b
+	CnstECINDAR3_ECINDA_EFlash = 0x40, //01b
+	CnstECINDAR3_ECINDA_SPI_FSCE = 0x80, //10b
+	CnstECINDAR3_ECINDA_SPI_ = 0xC0, //11b (the same 00b)
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Scratch SRAM 0 Address Low Byte Register */
@@ -189,10 +195,11 @@ enum _SMFI_ECINDAR3_ECINDA_enum {
 #define HINSTC1_DISSV     BIT(3)  /*(W) Diss Valid */
 #define HINSTC1_DISS      BIT(2)  /*(R/W) Deferred Instruction's Succeeding Step */
 #define HINSTC1_ENDI_Mask  0x03   /*(R/W)  [1-0] Enable Deferring WIP Instruction */
-enum _SMFI_HINSTC1_ENDI_enum {  
-    CnstHINSTC1_ENDI_Disable = 0x00, //00b 
-    CnstHINSTC1_ENDI_Enable  = 0x03, //11b 
-	}; 
+enum _SMFI_HINSTC1_ENDI_enum
+{
+	CnstHINSTC1_ENDI_Disable = 0x00, //00b
+	CnstHINSTC1_ENDI_Enable  = 0x03, //11b
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Instruction Control 2 */
@@ -208,7 +215,7 @@ enum _SMFI_HINSTC1_ENDI_enum {
 #define HINSTC2_DISEID8   BIT(3)  /*(R/W) Diable Erase Instruciton DBh (SPI Flash only) */
 #define HINSTC2_DISEID7   BIT(2)  /*(R/W) Diable Erase Instruciton D7h (SPI Flash only) */
 #define HINSTC2_DISEI52   BIT(1)  /*(R/W) Diable Erase Instruciton 52h (SPI Flash only) */
-#define HINSTC2_DISEI20   BIT(0)  /*(R/W) Diable Erase Instruciton 20h (SPI Flash only) */ 
+#define HINSTC2_DISEI20   BIT(0)  /*(R/W) Diable Erase Instruciton 20h (SPI Flash only) */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host RAM Window Control */
@@ -217,16 +224,16 @@ enum _SMFI_HINSTC1_ENDI_enum {
 #define Window0En BIT(0) /* Window 0 enabled */
 #define Window1En BIT(1) /* Window 1 enabled */
 /*
-#define H2RAMS   	BIT(4) 
+#define H2RAMS   	BIT(4)
 		* 0 : H2RAM-HLPC selected, \
 		* 1 : H2RAM-HSPI selected  \
 		*/
 //----------------------------------------------------------------------------
 #define HRAMWC_H2RAMPS    BIT(4)  /*(R/W) H2RAM path Select (0b:LPC memory-FWH cycle 1b:LPC IO cycle) */
-#define HRAMWC_H2RAMW3E   BIT(3)  /*(R/W) H2RAM Window 3 Enable */ 
-#define HRAMWC_H2RAMW2E   BIT(2)  /*(R/W) H2RAM Window 2 Enable */ 
-#define HRAMWC_H2RAMW1E   BIT(1)  /*(R/W) H2RAM Window 1 Enable */ 
-#define HRAMWC_H2RAMW0E   BIT(0)  /*(R/W) H2RAM Window 0 Enable */ 
+#define HRAMWC_H2RAMW3E   BIT(3)  /*(R/W) H2RAM Window 3 Enable */
+#define HRAMWC_H2RAMW2E   BIT(2)  /*(R/W) H2RAM Window 2 Enable */
+#define HRAMWC_H2RAMW1E   BIT(1)  /*(R/W) H2RAM Window 1 Enable */
+#define HRAMWC_H2RAMW0E   BIT(0)  /*(R/W) H2RAM Window 0 Enable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host RAM Winodw 0 Base Address */
@@ -262,45 +269,48 @@ enum _SMFI_HINSTC1_ENDI_enum {
 #define HostRamSize1024Byte 0x06
 #define HostRamSize2048Byte 0x07
 //----------------------------------------------------------------------------
-//HRAMW0BA[11:4] / HRAMW1BA[11:4] 
+//HRAMW0BA[11:4] / HRAMW1BA[11:4]
 
 #define HRAMW0AAS_HRAMW0RPE_Mask 0xC0    /*(R/W) [5-4] Host RAM Window 0 Read Protect Enable  */
 #define HRAMW1AAS_HRAMW1RPE_Mask 0xC0    /*(R/W) [5-4] Host RAM Window 1 Read Protect Enable  */
 #define HRAMW1AAS_HRAMW2RPE_Mask 0xC0    /*(R/W) [5-4] Host RAM Window 2 Read Protect Enable  */
 #define HRAMW1AAS_HRAMW3RPE_Mask 0xC0    /*(R/W) [5-4] Host RAM Window 3 Read Protect Enable  */
-enum _SMFI_HRAMWnAAS_HRAMWnRPE_enum {  
-    CnstHostRam_RP_Disable   = 0x00, //00b 
-    CnstHostRam_RP_LowerHalf = 0x40, //01b 
-    CnstHostRam_RP_UpperHalf = 0x80, //10b 
-    CnstHostRam_RP_ALL       = 0xC0, //11b 
-	}; 
+enum _SMFI_HRAMWnAAS_HRAMWnRPE_enum
+{
+	CnstHostRam_RP_Disable   = 0x00, //00b
+	CnstHostRam_RP_LowerHalf = 0x40, //01b
+	CnstHostRam_RP_UpperHalf = 0x80, //10b
+	CnstHostRam_RP_ALL       = 0xC0, //11b
+};
 
 #define HRAMW0AAS_HRAMW0WPE_Mask 0x30    /*(R/W) [5-4] Host RAM Window 0 Write Protect Enable  */
 #define HRAMW1AAS_HRAMW1WPE_Mask 0x30    /*(R/W) [5-4] Host RAM Window 1 Write Protect Enable  */
 #define HRAMW1AAS_HRAMW2WPE_Mask 0x30    /*(R/W) [5-4] Host RAM Window 2 Write Protect Enable  */
 #define HRAMW1AAS_HRAMW3WPE_Mask 0x30    /*(R/W) [5-4] Host RAM Window 3 Write Protect Enable  */
-enum _SMFI_HRAMWnAAS_HRAMWnWPE_enum {  
-    CnstHostRam_WP_Disable   = 0x00, //00b 
-    CnstHostRam_WP_LowerHalf = 0x10, //01b 
-    CnstHostRam_WP_UpperHalf = 0x20, //10b 
-    CnstHostRam_WP_ALL       = 0x30, //11b 
-	}; 
+enum _SMFI_HRAMWnAAS_HRAMWnWPE_enum
+{
+	CnstHostRam_WP_Disable   = 0x00, //00b
+	CnstHostRam_WP_LowerHalf = 0x10, //01b
+	CnstHostRam_WP_UpperHalf = 0x20, //10b
+	CnstHostRam_WP_ALL       = 0x30, //11b
+};
 
 #define HRAMW0AAS_HRAMW0S_Mask 0x07    /*(R/W) [2-0] Host RAM Window 0 SIze  */
 #define HRAMW1AAS_HRAMW1S_Mask 0x07    /*(R/W) [2-0] Host RAM Window 1 SIze  */
 #define HRAMW1AAS_HRAMW2S_Mask 0x07    /*(R/W) [2-0] Host RAM Window 2 SIze  */
 #define HRAMW1AAS_HRAMW3S_Mask 0x07    /*(R/W) [2-0] Host RAM Window 3 SIze  */
-enum _SMFI_HRAMWnAAS_HRAMWnS_enum {  
-    CnstHostRamSize16Byte   = 0x00, //000b 
-    CnstHostRamSize32Byte   = 0x01, //001b 
-    CnstHostRamSize64Byte   = 0x02, //010b 
-    CnstHostRamSize128Byte  = 0x03, //011b 
-    CnstHostRamSize256Byte  = 0x04, //100b 
-    CnstHostRamSize512Byte  = 0x05, //101b 
-    CnstHostRamSize1024Byte = 0x06, //110b 
-    CnstHostRamSize2048Byte = 0x07, //111b 
-	}; 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */	
+enum _SMFI_HRAMWnAAS_HRAMWnS_enum
+{
+	CnstHostRamSize16Byte   = 0x00, //000b
+	CnstHostRamSize32Byte   = 0x01, //001b
+	CnstHostRamSize64Byte   = 0x02, //010b
+	CnstHostRamSize128Byte  = 0x03, //011b
+	CnstHostRamSize256Byte  = 0x04, //100b
+	CnstHostRamSize512Byte  = 0x05, //101b
+	CnstHostRamSize1024Byte = 0x06, //110b
+	CnstHostRamSize2048Byte = 0x07, //111b
+};
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /* CRC-16 byte 1 */
 #define CRC16B1R ECReg(EC_Register_Base_Address + 0x1061)
 
@@ -353,27 +363,28 @@ enum _SMFI_HRAMWnAAS_HRAMWnS_enum {
 #define H2RAMECSA_H2RAMEC2SA_Mask  0x30    /*(R/W) [5-4]  H2RAM EC Semaphore 2 Address */
 #define H2RAMECSA_H2RAMEC1SA_Mask  0x0C    /*(R/W) [3-2]  H2RAM EC Semaphore 1 Address */
 #define H2RAMECSA_H2RAMEC0SA_Mask  0x03    /*(R/W) [1-0]  H2RAM EC Semaphore 0 Address */
-enum _SMFI_H2RAMECSA_H2RAMECnSA_enum {  
-    CnstH2RAMECSA_0_LocatesAddr_Inc_0   = 0x00, //00b 
-    CnstH2RAMECSA_0_LocatesAddr_Inc_1   = 0x01, //01b 
-    CnstH2RAMECSA_0_LocatesAddr_Inc_2   = 0x02, //10b 
-    CnstH2RAMECSA_0_LocatesAddr_Inc_3   = 0x03, //11b 
+enum _SMFI_H2RAMECSA_H2RAMECnSA_enum
+{
+	CnstH2RAMECSA_0_LocatesAddr_Inc_0   = 0x00, //00b
+	CnstH2RAMECSA_0_LocatesAddr_Inc_1   = 0x01, //01b
+	CnstH2RAMECSA_0_LocatesAddr_Inc_2   = 0x02, //10b
+	CnstH2RAMECSA_0_LocatesAddr_Inc_3   = 0x03, //11b
 
-    CnstH2RAMECSA_1_LocatesAddr_Inc_0   = 0x00, //00b 
-    CnstH2RAMECSA_1_LocatesAddr_Inc_1   = 0x04, //01b 
-    CnstH2RAMECSA_1_LocatesAddr_Inc_2   = 0x08, //10b 
-    CnstH2RAMECSA_1_LocatesAddr_Inc_3   = 0x0C, //11b 
+	CnstH2RAMECSA_1_LocatesAddr_Inc_0   = 0x00, //00b
+	CnstH2RAMECSA_1_LocatesAddr_Inc_1   = 0x04, //01b
+	CnstH2RAMECSA_1_LocatesAddr_Inc_2   = 0x08, //10b
+	CnstH2RAMECSA_1_LocatesAddr_Inc_3   = 0x0C, //11b
 
-    CnstH2RAMECSA_2_LocatesAddr_Inc_0   = 0x00, //00b 
-    CnstH2RAMECSA_2_LocatesAddr_Inc_1   = 0x10, //01b 
-    CnstH2RAMECSA_2_LocatesAddr_Inc_2   = 0x20, //10b 
-    CnstH2RAMECSA_2_LocatesAddr_Inc_3   = 0x30, //11b 
+	CnstH2RAMECSA_2_LocatesAddr_Inc_0   = 0x00, //00b
+	CnstH2RAMECSA_2_LocatesAddr_Inc_1   = 0x10, //01b
+	CnstH2RAMECSA_2_LocatesAddr_Inc_2   = 0x20, //10b
+	CnstH2RAMECSA_2_LocatesAddr_Inc_3   = 0x30, //11b
 
-    CnstH2RAMECSA_3_LocatesAddr_Inc_0   = 0x00, //00b 
-    CnstH2RAMECSA_3_LocatesAddr_Inc_1   = 0x40, //01b 
-    CnstH2RAMECSA_3_LocatesAddr_Inc_2   = 0x80, //10b 
-    CnstH2RAMECSA_3_LocatesAddr_Inc_3   = 0xC0, //11b 
-	}; 
+	CnstH2RAMECSA_3_LocatesAddr_Inc_0   = 0x00, //00b
+	CnstH2RAMECSA_3_LocatesAddr_Inc_1   = 0x40, //01b
+	CnstH2RAMECSA_3_LocatesAddr_Inc_2   = 0x80, //10b
+	CnstH2RAMECSA_3_LocatesAddr_Inc_3   = 0xC0, //11b
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* H2RAM Host Semphore Status */
@@ -392,11 +403,12 @@ enum _SMFI_H2RAMECSA_H2RAMECnSA_enum {
 #define FLHCTRL5R ECReg(EC_Register_Base_Address + 0x1080)
 //----------------------------------------------------------------------------
 #define FLHCTRL5R_FS_Mask  0x0F    /*(R) [3-0]  E-Flash Size */
-enum _SMFI_FLHCTRL5R_FS_enum {  
-    CnstFLHCTRL5R_EFlash_Size_128K   = 0x01, //0001b 
-    CnstFLHCTRL5R_EFlash_Size_256K   = 0x02, //0010b 
-    CnstFLHCTRL5R_EFlash_Size_512K   = 0x0E, //1110b 
-    CnstFLHCTRL5R_EFlash_Size_1MK    = 0x0F, //1111b 
+enum _SMFI_FLHCTRL5R_FS_enum
+{
+	CnstFLHCTRL5R_EFlash_Size_128K   = 0x01, //0001b
+	CnstFLHCTRL5R_EFlash_Size_256K   = 0x02, //0010b
+	CnstFLHCTRL5R_EFlash_Size_512K   = 0x0E, //1110b
+	CnstFLHCTRL5R_EFlash_Size_1MK    = 0x0F, //1111b
 };
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -468,27 +480,30 @@ enum _SMFI_FLHCTRL5R_FS_enum {
 #define M1K_READ_BCNT 0x03FF // M1K-READ Byte Count [9:0]
 //----------------------------------------------------------------------------
 
-enum _SMFI_M1KFLHCTRL4_5_enum {  
-   CnstM1K_READ_CMD = 0x01,   // 01b (for Reg_M1KFLHCTRL4_5.field.M1kReadCmd)
-   CnstM1K_FETCH_CMD = 0x02   // 10b (for Reg_M1KFLHCTRL4_5.field.M1kReadCmd)
-	}; 
+enum _SMFI_M1KFLHCTRL4_5_enum
+{
+	CnstM1K_READ_CMD = 0x01,   // 01b (for Reg_M1KFLHCTRL4_5.field.M1kReadCmd)
+	CnstM1K_FETCH_CMD = 0x02   // 10b (for Reg_M1KFLHCTRL4_5.field.M1kReadCmd)
+};
 
-typedef volatile union _SMFI_M1KFLHCTRL4_5_ {
+typedef volatile union _SMFI_M1KFLHCTRL4_5_
+{
 	unsigned short word;
-	struct {
-		unsigned short M1kByteCount : 10;   /*[7-0] (R/W) M1KFLHCTRL4[7:0] + [9-8] (R/W) M1KFLHCTRL5[1:0] */     
-        unsigned char reserved : 4;     /*(R/W) M1KFLHCTRL5[5:2] */ 
-        unsigned char M1kReadCmd  : 2;  /*(R/W) M1KFLHCTRL5[7:6] */ 
+	struct
+	{
+		unsigned short M1kByteCount : 10;   /*[7-0] (R/W) M1KFLHCTRL4[7:0] + [9-8] (R/W) M1KFLHCTRL5[1:0] */
+		unsigned char reserved : 4;     /*(R/W) M1KFLHCTRL5[5:2] */
+		unsigned char M1kReadCmd  : 2;  /*(R/W) M1KFLHCTRL5[7:6] */
 	} field;
-}_sSMFI_M1KFLHCTRL4_5_;
+} _sSMFI_M1KFLHCTRL4_5_;
 
 #define Reg_M1KFLHCTRL4_5 (*((_sSMFI_M1KFLHCTRL4_5_ *)(EC_Register_Base_Address + 0x10A9)))
 
 #define Get_M1k_Read_ByteCount()  Reg_M1KFLHCTRL4_5.field.M1kByteCount     // ITempW01 =((M1KFLHCTRL5&0x03) << 8) + M1KFLHCTRL4;
-#define Set_M1k_Read_ByteCount(_BCount)  Reg_M1KFLHCTRL4_5.field.M1kByteCount = _BCount    
-#define Get_M1k_Read_Command()  Reg_M1KFLHCTRL4_5.field.M1kReadCmd    
+#define Set_M1k_Read_ByteCount(_BCount)  Reg_M1KFLHCTRL4_5.field.M1kByteCount = _BCount
+#define Get_M1k_Read_Command()  Reg_M1KFLHCTRL4_5.field.M1kReadCmd
 #define Set_M1k_Read_Cmd()  Reg_M1KFLHCTRL4_5.field.M1kReadCmd = CnstM1K_READ_CMD
-#define Set_M1k_FETCH_Cmd()  Reg_M1KFLHCTRL4_5.field.M1kReadCmd = CnstM1K_FETCH_CMD 
+#define Set_M1k_FETCH_Cmd()  Reg_M1KFLHCTRL4_5.field.M1kReadCmd = CnstM1K_FETCH_CMD
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 
@@ -502,8 +517,8 @@ typedef volatile union _SMFI_M1KFLHCTRL4_5_ {
 #define M1K_PROG_BCNT 0x03FF // M1K-PROG Byte Count [9:0]
 //----------------------------------------------------------------------------
 #define Get_M1k_Prog_ByteCount()   ((M1KFLHCTRL7&0x03) << 8) + M1KFLHCTRL6
-#define Set_M1k_PROG_Cmd()   M1KFLHCTRL7 = ((M1KFLHCTRL7 & ~(M1K_PROG_CMD + M1K_ERASE_CMD))|(M1K_PROG_CMD)) 
-#define Set_M1k_ERASE_Cmd()  M1KFLHCTRL7 = ((M1KFLHCTRL7 & ~(M1K_PROG_CMD + M1K_ERASE_CMD))|(M1K_ERASE_CMD)) 
+#define Set_M1k_PROG_Cmd()   M1KFLHCTRL7 = ((M1KFLHCTRL7 & ~(M1K_PROG_CMD + M1K_ERASE_CMD))|(M1K_PROG_CMD))
+#define Set_M1k_ERASE_Cmd()  M1KFLHCTRL7 = ((M1KFLHCTRL7 & ~(M1K_PROG_CMD + M1K_ERASE_CMD))|(M1K_ERASE_CMD))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 //=============================================================================
@@ -514,17 +529,18 @@ typedef volatile union _SMFI_M1KFLHCTRL4_5_ {
 #define M1K_HP_ERASE_CMD 0x80 // Enqueue a 4K-byte erase command
 #define M1K_HP_PE_CMD 0xC0 // M1K-HP-PROG then M1K-HP-ERASE
 //----------------------------------------------------------------------------
-#define Set_M1k_HP_PROG_Cmd()   M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_PROG_CMD)) 
-#define Set_M1k_HP_ERASE_Cmd()  M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_ERASE_CMD)) 
+#define Set_M1k_HP_PROG_Cmd()   M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_PROG_CMD))
+#define Set_M1k_HP_ERASE_Cmd()  M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_ERASE_CMD))
 
-enum _SMFI_M1KFLHCTRL8_RWICFG_enum {  
-   CnstM1K_RWICFG_Disable = 0x00,   // 0000b 
-   CnstM1K_RWICFG_Enable = 0x0A,    // 1010b 
-   CnstM1K_RWICFG_Mask = 0x0F      // 1111b [3:0]
-   };
+enum _SMFI_M1KFLHCTRL8_RWICFG_enum
+{
+	CnstM1K_RWICFG_Disable = 0x00,   // 0000b
+	CnstM1K_RWICFG_Enable = 0x0A,    // 1010b
+	CnstM1K_RWICFG_Mask = 0x0F      // 1111b [3:0]
+};
 
 #define M1k_RWICFG_Disalbe()  M1KFLHCTRL8 = (M1KFLHCTRL8 & ~(CnstM1K_RWICFG_Mask))
-#define M1k_RWICFG_Enalbe()   M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(CnstM1K_RWICFG_Mask))|(CnstM1K_RWICFG_Enable)) 
+#define M1k_RWICFG_Enalbe()   M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(CnstM1K_RWICFG_Mask))|(CnstM1K_RWICFG_Enable))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 //=============================================================================
@@ -662,18 +678,20 @@ enum _SMFI_M1KFLHCTRL8_RWICFG_enum {
 #define FLHCTRL7R_STRAPFIN   BIT(7)  /*(R/W) Hardware Strapping Finished */
 
 #define FLHCTRL7R_ECFTHSEL_Mask 0x07 /*(R/W) [2:0] Code Fetch Source Selection */
-enum _SMFI_FLHCTRL7R_Read_ECFTHSEL_enum {  
-   CnstFLHCTRL7R_R_UserCode0_EFlash = 0x00, // 000b 
-   CnstFLHCTRL7R_R_UserCode1_EFlash = 0x01, // 001b 
-   CnstFLHCTRL7R_R_Root_Rom = 0x02,         // 010b 
-   CnstFLHCTRL7R_R_ExSPI_Flash = 0x03,      // 011b 
-   CnstFLHCTRL7R_R_MAFS = 0x04,             // 100b 
-   };
+enum _SMFI_FLHCTRL7R_Read_ECFTHSEL_enum
+{
+	CnstFLHCTRL7R_R_UserCode0_EFlash = 0x00, // 000b
+	CnstFLHCTRL7R_R_UserCode1_EFlash = 0x01, // 001b
+	CnstFLHCTRL7R_R_Root_Rom = 0x02,         // 010b
+	CnstFLHCTRL7R_R_ExSPI_Flash = 0x03,      // 011b
+	CnstFLHCTRL7R_R_MAFS = 0x04,             // 100b
+};
 
-enum _SMFI_FLHCTRL7R_Write_ECFTHSEL_enum {  
-   CnstFLHCTRL7R_W_UserCode0_EFlash = 0x00, // 000b 
-   CnstFLHCTRL7R_W_UserCode1_EFlash = 0x01, // 001b 
-   };
+enum _SMFI_FLHCTRL7R_Write_ECFTHSEL_enum
+{
+	CnstFLHCTRL7R_W_UserCode0_EFlash = 0x00, // 000b
+	CnstFLHCTRL7R_W_UserCode1_EFlash = 0x01, // 001b
+};
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 #endif // } EC_Chip_IT513xx

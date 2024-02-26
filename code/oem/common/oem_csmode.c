@@ -23,9 +23,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_MODEM_STANDBY)
-#define ECMS_RamDebug(x)     	RamDebug(x)
+	#define ECMS_RamDebug(x)     	RamDebug(x)
 #else
-#define ECMS_RamDebug(x)     	{}
+	#define ECMS_RamDebug(x)     	{}
 #endif
 
 #ifdef HP_CONNECTEDSTANDBY
@@ -37,8 +37,8 @@
 void Hook_ECCSModeExitNotify(void)
 {
 	/*
-     * Send runtime SCI to wake
-     */
+	 * Send runtime SCI to wake
+	 */
 	Hook_SCION();
 	WNCKR = 0x00;               // Delay 15.26 us
 	WNCKR = 0x00;               // Delay 15.26 us
@@ -72,6 +72,7 @@ UINT8 Hook_ECCheckWakeSource(void)
 		F_Service_PCI2 = 1;
 		WakeFlg = TRUE;
 	}
+
 	return WakeFlg;
 }
 
@@ -89,18 +90,17 @@ UINT8 Hook_ECCheckWakeSource(void)
 UINT8 Hook_ECAllowPowerDownMode(void)
 {
 	UINT8 ECLastPDMode;
-
-    ECLastPDMode = EC_PD_Normal;    /* Pre-set normal mode */
+	ECLastPDMode = EC_PD_Normal;    /* Pre-set normal mode */
 	/*
-     * To add OEM feature condition for Idle / deep doze / deep sleep
-     */
+	 * To add OEM feature condition for Idle / deep doze / deep sleep
+	 */
 
 	if ((u8Host_CS_Flag && u8Internal_CS_Flag)
-		/*
-		 * modified for may enter Doze when EC WRST
-		 */
-		&& IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_incharge)
-		&& IS_MASK_CLEAR(u8BAT1_Status,bat_low))
+			/*
+			 * modified for may enter Doze when EC WRST
+			 */
+			&& IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_incharge)
+			&& IS_MASK_CLEAR(u8BAT1_Status,bat_low))
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
 	}
@@ -111,11 +111,13 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 	}
 
 #if (TYPEC_PD_SUPPORT)
+
 	if (Is_Pd_Processing(PD_PortAll))
 	{
 		/* set normal mode */
 		ECLastPDMode = EC_PD_Normal;
 	}
+
 #endif
 
 	if (ECLastPDMode != EC_PD_Normal)
@@ -187,10 +189,8 @@ void SetPeriodWakeUpTimerForPDMode(UINT8 period, UINT8 keepwakeuptime)
 void ECPowerDownModeManager(void)
 {
 	UINT8 NewPDMode;
-
 	/* EC normal/idle/deep doze/deep sleep mode. */
 	NewPDMode = ECAllowPowerDownMode();
-
 	/* EC enter normal/idle/deep doze/deep sleep mode. */
 	ECPowerDownModeSelection(NewPDMode);
 }
@@ -204,8 +204,8 @@ void ECPowerDownModeManager(void)
 UINT8 KernelEnterPowerDownMode(void)
 {
 	if (IS_MASK_SET(KBHISR, IBF) || IS_MASK_SET(PM1STS, P_IBF)
-//		||IS_MASK_SET(PSSTS3, TDS) || IS_MASK_SET(PSSTS2, TDS)
-		||IS_MASK_SET(PSSTS1, TDS)||Read_NBSW())
+			//		||IS_MASK_SET(PSSTS3, TDS) || IS_MASK_SET(PSSTS2, TDS)
+			||IS_MASK_SET(PSSTS1, TDS)||Read_NBSW())
 	{
 		if (IS_MASK_SET(PM1STS, P_IBF))
 		{
@@ -255,7 +255,7 @@ void ECEnterDeepDozeMode(void)
 			do
 			{
 				PLLCTRL = 3;
-                PowerM_DeepDoze();		/* enter deep doze mode */
+				PowerM_DeepDoze();		/* enter deep doze mode */
 				_nop_();
 				_nop_();
 				_nop_();
@@ -324,12 +324,10 @@ void KernelDelayPowerDownMode(UINT8 x1sec_delay)
 UINT8 KernelTimerEventPending(void)
 {
 	UINT8 eventpending;
-
-
 	F_Service_MS_1=0;      		/* F_Service_MS_1 */
 	F_Service_Low_LV=0;    		/* F_Service_Low_LV */
-
 #ifdef SMBUS_CENTER_SUPPORT
+
 	if (CheckEventPending() || (CheckSMBusNeedService() == SMBus_NeedService))
 #else
 	if (CheckEventPending())
@@ -375,8 +373,8 @@ UINT8 KernelTimerEventPending(void)
 
 		/* PS/2 device pending */
 		if (IS_MASK_SET(PSSTS1, SS)
-//			|| IS_MASK_SET(PSSTS2, SS) || IS_MASK_SET(PSSTS3, SS)
-			)
+				//			|| IS_MASK_SET(PSSTS2, SS) || IS_MASK_SET(PSSTS3, SS)
+		   )
 		{
 			eventpending++;
 		}
@@ -429,7 +427,6 @@ UINT8 KernelTimerEventPending(void)
 UINT8 ECAllowPowerDownMode(void)
 {
 	UINT8 PDMode;
-
 	/* Pre-set normal mode */
 	PDMode = EC_PD_Normal;
 
@@ -492,7 +489,7 @@ void ECPrepareEnterDeepDozeMode(void)
 	 * LPC Interface
 	 */
 	WUESR4 = BIT2;                  /* Clear WU42 wakeup status */
- 	WUENR4 |= BIT2;                 /* Enable WU42 */
+	WUENR4 |= BIT2;                 /* Enable WU42 */
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
 	SET_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
 	/* clear wakeup status */
@@ -600,7 +597,6 @@ void ECExitDeepDozeMode(void)
 #if (EC_EXTWD_SUPPORT)
 	EnableExternalWDT();
 #endif
-
 	CGCTRL1R = 000;
 	CGCTRL2R = 0x00;
 	CGCTRL3R = 0x00;
@@ -642,6 +638,7 @@ void CS_User_Absent(void)
 		switch (u8CS_Absent_Status)
 		{
 		case 0x00:
+
 			/*
 			 * EC Standard operation
 			 */
@@ -677,8 +674,8 @@ void CS_User_Absent(void)
 				SET_MASK(u8KBLed_Event,CS_Leave_LED);
 				CAPLED_OFF();
 				EnterKBLedOffState();
-
 #if (SUPER_KB_SUPPORT)
+
 				if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 				{
 					LED_DimmingMode_Enable();
@@ -688,29 +685,31 @@ void CS_User_Absent(void)
 					LED_DimmingMode_Disable();
 					PWRLED1_OFF();
 				}
+
 #else
 				/* Power LED at the outside of keyboard */
 				/* Always dimming due to LED outside of keyboard */
 				LED_DimmingMode_Enable();
 #endif
-
 #if (HP_ALT_MODE_SUPPORT)
-				for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+
+				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 				{
 					PD_HPAltModeHandler(u8_pd_port);
 				}
 
 #if (TYPEC_PD_TYPE & TI_PD)
+
 				if (System_Pd_type == TI_PD)
 				{
-					for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+					for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 					{
 						Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
 					}
 				}
-#endif
-#endif
 
+#endif
+#endif
 #if (TYPEC_PD_SUPPORT)
 				oem_pd_S0ToS0iX();
 #endif
@@ -719,6 +718,7 @@ void CS_User_Absent(void)
 			break;
 
 		case 0x01:
+
 			/*
 			 * User Absent
 			 */
@@ -738,9 +738,11 @@ void CS_User_Absent(void)
 				u8CS_Absent_Status = 0x00;
 				u8Internal_CS_Flag = FALSE;
 			}
+
 			break;
 
 		case 0x02:
+
 			/*
 			 * EC Pervasive Idle
 			 */
@@ -800,24 +802,25 @@ void ChkCsExitVar(void)
 	{
 		/* Check non-CS mode, clamshell mode, docking, display ON */
 		if (u8Cs_Entry_LedOff
-			&& (!u8Host_CS_Flag)
-			&& IS_MASK_SET(u8HP_WMI0,sys_screen_on)					/* screen on */
-			&& IS_MASK_CLEAR(u8Event_Status,evt_lid) 				/* lid on */
-			&& IS_MASK_CLEAR(u8KBTPD_Ctrl12,kb_disable_by_sensor)	/* clamshell mode */
-			&& IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+				&& (!u8Host_CS_Flag)
+				&& IS_MASK_SET(u8HP_WMI0,sys_screen_on)					/* screen on */
+				&& IS_MASK_CLEAR(u8Event_Status,evt_lid) 				/* lid on */
+				&& IS_MASK_CLEAR(u8KBTPD_Ctrl12,kb_disable_by_sensor)	/* clamshell mode */
+				&& IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 		{
 			LED_DimmingMode_Disable();
 			TurnOnAllLED();
 #if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
+
 			if (System_Pd_type == TI_PD)
 			{
-				for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 				{
 					Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
 				}
 			}
-#endif
 
+#endif
 #if (TYPEC_PD_SUPPORT)
 			oem_pd_S0iXToS0();
 #endif

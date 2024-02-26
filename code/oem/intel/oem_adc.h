@@ -48,9 +48,9 @@
 #define Read_BAT_I()		u16Fix_Avg_ADC4 	/* BAT_I for ISL95522AHRZ-T */
 
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* Thermistor_Ambient (ADC0) */
+	#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* Thermistor_Ambient (ADC0) */
 #else
-#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
+	#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
 #endif
 
 #define Read_Thermistor2_Temp() u16Fix_Avg_ADC5	/* THRM_MOINTOR1 (ADC5)		TM5400 */

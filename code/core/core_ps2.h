@@ -163,7 +163,8 @@ extern void ClearAUXScanTimeOutCunt(void);
  * structure
  * ****************************************************************************
  */
-typedef struct PS2Struct {
+typedef struct PS2Struct
+{
 	uchar_8 *ps2ctrl;
 	uchar_8 *ps2int;
 	uchar_8 *ps2status;

@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_PS2.H - OEM_PS2.C Function prototype include definition 
+ * TITLE: OEM_PS2.H - OEM_PS2.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *
@@ -17,7 +17,7 @@
 extern BYTE Hook_DisableInternalTB(void);
 
 #ifdef ITPD_DRIVER_ACK_SUPPORT
-extern void Hook_ECRespondtoMouseDriver(void);
+	extern void Hook_ECRespondtoMouseDriver(void);
 #endif
 
 extern void Hook_service_ps2(BYTE ps2_channel, BYTE ps2_data);

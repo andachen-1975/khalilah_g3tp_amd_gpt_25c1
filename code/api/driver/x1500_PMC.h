@@ -43,14 +43,15 @@
 #define PM1CTL_IBFIE BIT(0) /*(R/W) Input Buffer Full Interrupt Enable */
 
 #define CnstPM1CTL_SCIPM_Mask 0x38  /*(R/W) [5:3] SCI# Pulse Mode */
-enum _PMC_PM1CTL_SCIPM_enum {  
-     CnstPM1CTL_SCIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
-     CnstPM1CTL_SCIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
-     CnstPM1CTL_SCIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
-     CnstPM1CTL_SCIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
-     CnstPM1CTL_SCIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
-     CnstPM1CTL_SCIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
-	}; 
+enum _PMC_PM1CTL_SCIPM_enum
+{
+	CnstPM1CTL_SCIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
+	CnstPM1CTL_SCIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
+	CnstPM1CTL_SCIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
+	CnstPM1CTL_SCIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
+	CnstPM1CTL_SCIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
+	CnstPM1CTL_SCIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Interface PM Channel 1 Interrupt Control */
@@ -62,14 +63,15 @@ enum _PMC_PM1CTL_SCIPM_enum {
 #define PM1IC_IRQB  BIT(0) /*(R/W) Host IRQ Control Bit */
 
 #define CnstPM1IC_SMIPM_Mask 0x38  /*(R/W) [5:3] SMI# Pulse Mode */
-enum _PMC_PM1IC_SMIPM_enum {  
-     CnstPM1IC_SMIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
-     CnstPM1IC_SMIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
-     CnstPM1IC_SMIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
-     CnstPM1IC_SMIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
-     CnstPM1IC_SMIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
-     CnstPM1IC_SMIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
-	}; 
+enum _PMC_PM1IC_SMIPM_enum
+{
+	CnstPM1IC_SMIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
+	CnstPM1IC_SMIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
+	CnstPM1IC_SMIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
+	CnstPM1IC_SMIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
+	CnstPM1IC_SMIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
+	CnstPM1IC_SMIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Interface PM Channel 1 Interrupt Enable */
@@ -123,14 +125,15 @@ enum _PMC_PM1IC_SMIPM_enum {
 #define PM2CTL_IBFIE BIT(0) /*(R/W) Input Buffer Full Interrupt Enable */
 
 #define CnstPM2CTL_SCIPM_Mask 0x38  /*(R/W) [5:3] SCI# Pulse Mode */
-enum _PMC_PM2CTL_SCIPM_enum {  
-     CnstPM2CTL_SCIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
-     CnstPM2CTL_SCIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
-     CnstPM2CTL_SCIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
-     CnstPM2CTL_SCIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
-     CnstPM2CTL_SCIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
-     CnstPM2CTL_SCIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
-	}; 
+enum _PMC_PM2CTL_SCIPM_enum
+{
+	CnstPM2CTL_SCIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
+	CnstPM2CTL_SCIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
+	CnstPM2CTL_SCIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
+	CnstPM2CTL_SCIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
+	CnstPM2CTL_SCIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
+	CnstPM2CTL_SCIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Interface PM Channel 2 Interrupt Control */
@@ -142,14 +145,15 @@ enum _PMC_PM2CTL_SCIPM_enum {
 #define PM2IC_IRQB  BIT(0) /*(R/W) Host IRQ Control Bit */
 
 #define CnstPM2IC_SMIPM_Mask 0x38  /*(R/W) [5:3] SMI# Pulse Mode */
-enum _PMC_PM2IC_SMIPM_enum {  
-     CnstPM2IC_SMIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
-     CnstPM2IC_SMIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
-     CnstPM2IC_SMIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
-     CnstPM2IC_SMIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
-     CnstPM2IC_SMIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
-     CnstPM2IC_SMIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
-	}; 
+enum _PMC_PM2IC_SMIPM_enum
+{
+	CnstPM2IC_SMIPM_LeveL_Trig = 0x00,        // 000b  Level-Triggered mode
+	CnstPM2IC_SMIPM_Edge_Trig_1cycle = 0x08,  // 001b  Edge-Triggered mode with 1-cycle pulse width
+	CnstPM2IC_SMIPM_Edge_Trig_2cycle = 0x10,  // 010b  Edge-Triggered mode with 2-cycle pulse width
+	CnstPM2IC_SMIPM_Edge_Trig_3cycle = 0x18,  // 011b  Edge-Triggered mode with 4-cycle pulse width
+	CnstPM2IC_SMIPM_Edge_Trig_8cycle = 0x20,  // 100b  Edge-Triggered mode with 8-cycle pulse width
+	CnstPM2IC_SMIPM_Edge_Trig_16cycle = 0x28, // 101b  Edge-Triggered mode with 16-cycle pulse width
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Host Interface PM Channel 2 Interrupt Enable */

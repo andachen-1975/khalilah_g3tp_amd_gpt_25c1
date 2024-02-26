@@ -62,15 +62,15 @@
  */
 extern void PWM_Channelx_Output_Duty(BYTE p_channel_x, BYTE p_duty);
 extern WORD PWM_Channelx_Register_Clock_Prescaler(BYTE p_channel_x,
-						  BYTE p_Prescaler,
-						  DWORD P_channel_frequence);
+		BYTE p_Prescaler,
+		DWORD P_channel_frequence);
 extern void PWM_Channelx_Enable(BYTE p_channel_x);
 extern void PWM_Channelx_Disable(BYTE p_channel_x);
 extern void PWM_Channelx_Clock_Prescaler_Selection(BYTE p_channel_x,
-						   BYTE p_Prescaler);
+		BYTE p_Prescaler);
 extern BYTE PWM_Channelx_Clock_Prescaler_Setting_Read(BYTE p_channel_x);
 extern void PWM_Set_Prescaler_Clock_Frequency_Select(DWORD p_cpr_group,
-						     DWORD P_psdv);
+		DWORD P_psdv);
 extern void PWM_Set_Cycle_Time_Register(DWORD p_ctr_group, DWORD P_ctr_value);
 extern WORD PWM_Channelx_Register_Clock_Prescaler_Low_Frequency(
 	BYTE p_channel_x, BYTE p_Prescaler, DWORD P_channel_frequence);
@@ -83,7 +83,8 @@ extern WORD vendor_get_fan_rpm(BYTE fan_num);
  * pwm registers struct
  * ****************************************************************************
  */
-typedef struct PWMCtrlStruct {
+typedef struct PWMCtrlStruct
+{
 	uchar_8 *pwm_cycle_time_reg;
 	uchar_8 *pwm_cpr_reg_lsb;
 	uchar_8 *pwm_cpr_reg_msb;
@@ -91,7 +92,8 @@ typedef struct PWMCtrlStruct {
 	uchar_8 pwm_pcfsr_ctrl_bit0;
 } sPWMCtrlStruct;
 
-typedef struct PWMStruct {
+typedef struct PWMStruct
+{
 	uchar_8 *pwm_duty_cycle_reg;
 	uchar_8 *pwm_prescaler_clock_source_select_reg;
 	uchar_8 *pwm_ctrl_pin;

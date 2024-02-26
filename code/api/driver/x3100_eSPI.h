@@ -132,6 +132,6 @@
 #define ESOCTRL7 \
 	ECReg(EC_Register_Base_Address + 0x31C7) // eSPI OOB Control 7 (ESOCTRL7) C7h
 
-	
+
 #endif // } EC_Chip_IT513xx
 ///////////////////////////////////////////////////////////////////////////////

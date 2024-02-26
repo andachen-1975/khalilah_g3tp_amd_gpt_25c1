@@ -45,13 +45,13 @@
 
 #ifdef CONFIG_ESPI_INTERFACE
 
-#define ESPI_INTERFACE_SUPPORT  TRUE
-#define VW_SCI_SMI_SUPPORT		TRUE
+	#define ESPI_INTERFACE_SUPPORT  TRUE
+	#define VW_SCI_SMI_SUPPORT		TRUE
 
 #else
 
-#define ESPI_INTERFACE_SUPPORT  FALSE
-#define VW_SCI_SMI_SUPPORT		FALSE
+	#define ESPI_INTERFACE_SUPPORT  FALSE
+	#define VW_SCI_SMI_SUPPORT		FALSE
 
 #endif /*CONFIG_ESPI_INTERFACE*/
 
@@ -148,29 +148,29 @@
 
 //----------------------------------------------------
 #ifdef MIRROR_WRITEONCE_SUPPORT
-#define BBkMirrorSize               0x00  	/* Mirror Size (0x7F = 128 KB) */
+	#define BBkMirrorSize               0x00  	/* Mirror Size (0x7F = 128 KB) */
 #else
 
-#if (EC_CODE_SIZE == EC_128KB)
-#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
-#elif (EC_CODE_SIZE == EC_256KB)
-#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */
-#endif
+	#if (EC_CODE_SIZE == EC_128KB)
+		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
+	#elif (EC_CODE_SIZE == EC_256KB)
+		#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */
+	#endif
 
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
 
 #if (PLATFORM_ID == INTEL_PLATFORM)
-#define PECI_SUPPORT                        /* Define : support PECI function */
-#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
-//#define AMD_GPU_POWER_CONTROL
-#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
+	#define PECI_SUPPORT                        /* Define : support PECI function */
+	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
+	//#define AMD_GPU_POWER_CONTROL
+	#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 
-#ifdef CONFIG_ESPI_INTERFACE
-#define OOB_PECI_SUPPORT
-#endif
+	#ifdef CONFIG_ESPI_INTERFACE
+		#define OOB_PECI_SUPPORT
+	#endif
 
 #else	/* AMD_PLATFORM */
-#define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
+	#define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /*
@@ -188,9 +188,9 @@
 #define INIT_SWCBALR        		0x2E    /* I/O Port Low  Byte */
 
 #ifdef EC_FORMAL_RELEASE
-#define INIT_I2EC					0x02    /* Enable I2EC R */
+	#define INIT_I2EC					0x02    /* Enable I2EC R */
 #else
-#define INIT_I2EC    				0x03   	/* Enable I2EC R/W */
+	#define INIT_I2EC    				0x03   	/* Enable I2EC R/W */
 #endif /*EC_FORMAL_RELEASE*/
 
 /*
@@ -203,16 +203,16 @@
 /* ITE EC Function Setting and selection */
 
 #ifdef CONFIG_ESPI_INTERFACE
-#define EC_Signature_7th 0xA4 				/* eSPI */
+	#define EC_Signature_7th 0xA4 				/* eSPI */
 #else
-#define EC_Signature_7th 0xA5 				/* LPC */
+	#define EC_Signature_7th 0xA5 				/* LPC */
 #endif
 #ifdef MIRROR_CODE_SUPPORT
-#define EC_Signature_Flag           0x95	/* Mirror Enable */
-#define EC_Signature_Addr           BBkMirrorSize
+	#define EC_Signature_Flag           0x95	/* Mirror Enable */
+	#define EC_Signature_Addr           BBkMirrorSize
 #else
-#define EC_Signature_Flag 			0xB5	/* Mirror Disable */
-#define EC_Signature_Addr 			0xAA
+	#define EC_Signature_Flag 			0xB5	/* Mirror Disable */
+	#define EC_Signature_Addr 			0xAA
 #endif
 
 /*
@@ -227,11 +227,11 @@
 
 
 #if (TouchPad_only)
-#define MULTIPLEX_MODE    		    FALSE   /* 1 : Support multiplexed modes. */
-#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MULTIPLEX_MODE    		    FALSE   /* 1 : Support multiplexed modes. */
+	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #else
-#define MULTIPLEX_MODE    		    TRUE    /* 1 : Support multiplexed modes. */
-#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MULTIPLEX_MODE    		    TRUE    /* 1 : Support multiplexed modes. */
+	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #endif
 
 //#define ITPD_CONTROL_SUPPORT
@@ -264,9 +264,9 @@
 //#define UART_DEBUG
 
 #ifdef UART_DEBUG
-#define UART_SMBUS_DEBUG	        FALSE
+	#define UART_SMBUS_DEBUG	        FALSE
 #else
-#define UART_SMBUS_DEBUG	        FALSE
+	#define UART_SMBUS_DEBUG	        FALSE
 #endif
 
 /*
@@ -281,7 +281,7 @@
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
-#define HP_SYSTEM_ERROR_CAPSLK_LED		    /* Define for system error led == caps lock led */
+	#define HP_SYSTEM_ERROR_CAPSLK_LED		    /* Define for system error led == caps lock led */
 #endif
 //#define HP_GSENSOR                        /* Define for HP Mobile mode or desktop mode */
 
@@ -323,9 +323,9 @@
 #define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
 
 #ifdef CONFIG_ESPI_INTERFACE
-#define LPCRST_WUI4_Support   	    FALSE   // True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #else
-#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #endif
 
 #define PLTRST_WUI63_Support        FALSE   // True : PLT reset to WUI 4 (GPD4 = PLATFORM RESET)
@@ -335,8 +335,8 @@
 #define Note_BIOS_Batlow            FALSE   // True : issue Q2E per percentage after battery low
 
 #if (HP_FN_STICK_KEY)
-#undef KB_FnStickKey
-#define KB_FnStickKey				TRUE
+	#undef KB_FnStickKey
+	#define KB_FnStickKey				TRUE
 #endif
 
 
@@ -425,58 +425,58 @@
 #define MULTI_PD					(BIT7|RTK_PD)			//Or TI only 1 port
 
 #if (TYPEC_PD_SUPPORT)
-#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
+	#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
 #else
-#define TYPEC_PD_TYPE				NONE_PD
+	#define TYPEC_PD_TYPE				NONE_PD
 #endif
 
 #define PD_MULTI_PORT_SUPPORT		FALSE
 
 #if (TYPEC_PD_SUPPORT)
-#define TYPEC_PD_CHARGER				TRUE	// True : support PD charger/adapter/power role
-#define TYPEC_PD_PORT_POWER_CONTROL		FALSE	// True : support disable PD port power by EC gpio , FALSE : support disable PD port power by PD IC
-#define I2C_TRANSFER_TUNNEL_SUPPORT		TRUE	// True : support I2C data transfer
-//	#define DREAM_COLOR_TUNNEL_SUPPORT	FALSE	// True : support dream color I2C data transfer
-#define UCSI_SUPPORT                	TRUE    // True : support UCSI function
-#define HP_ALT_MODE_SUPPORT				TRUE	// True : Support Hook Dock via HP ALT Mode only power led is valided
+	#define TYPEC_PD_CHARGER				TRUE	// True : support PD charger/adapter/power role
+	#define TYPEC_PD_PORT_POWER_CONTROL		FALSE	// True : support disable PD port power by EC gpio , FALSE : support disable PD port power by PD IC
+	#define I2C_TRANSFER_TUNNEL_SUPPORT		TRUE	// True : support I2C data transfer
+	//	#define DREAM_COLOR_TUNNEL_SUPPORT	FALSE	// True : support dream color I2C data transfer
+	#define UCSI_SUPPORT                	TRUE    // True : support UCSI function
+	#define HP_ALT_MODE_SUPPORT				TRUE	// True : Support Hook Dock via HP ALT Mode only power led is valided
 
-#if (TYPEC_PD_TYPE & IFX_PD)
-#define TYPEC_PD_GET_DP_STATUS			TRUE
-#else
-#define TYPEC_PD_GET_DP_STATUS			FALSE
-#endif
+	#if (TYPEC_PD_TYPE & IFX_PD)
+		#define TYPEC_PD_GET_DP_STATUS			TRUE
+	#else
+		#define TYPEC_PD_GET_DP_STATUS			FALSE
+	#endif
 
-#if (HP_ALT_MODE_SUPPORT)
-#define S3_PWRLED_BREATH_SUPPORT		TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
+	#if (HP_ALT_MODE_SUPPORT)
+		#define S3_PWRLED_BREATH_SUPPORT		TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
 
-#ifdef HP_CONNECTEDSTANDBY
-#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-#else
-#define HP_S3_PWRLED_DIM				TRUE	//
-#endif /*HP_CONNECTEDSTANDBY*/
-#else
-#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
-#endif
+		#ifdef HP_CONNECTEDSTANDBY
+			#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
+		#else
+			#define HP_S3_PWRLED_DIM				TRUE	//
+		#endif /*HP_CONNECTEDSTANDBY*/
+	#else
+		#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
+		#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+	#endif
 
-#if (TYPEC_PD_TYPE & RTK_PD)
-#define RTK_PD_GETVDO_WA				TRUE
-#else
-#define RTK_PD_GETVDO_WA				FALSE
-#endif
+	#if (TYPEC_PD_TYPE & RTK_PD)
+		#define RTK_PD_GETVDO_WA				TRUE
+	#else
+		#define RTK_PD_GETVDO_WA				FALSE
+	#endif
 
 #else
-#define TYPEC_PD_CHARGER				FALSE	// True : support PD charger/adapter/power role
-#define TYPEC_PD_PORT_MOS_CTRL			FALSE	// True : support disable PD port power
-#define TYPEC_PD_PORT_POWER_CTRL		FALSE	// True : support disable PD port power
-//#define TYPEC_PD_POWER_LIMIT			FALSE	// True : support limit  PD port loading
-//#define TYPEC_PD_SLEEP_MODE			FALSE	// True : support PD Sleep mode
-#define I2C_TRANSFER_TUNNEL_SUPPORT		FALSE	// True : support I2C data transfer
-//	#define DREAM_COLOR_TUNNEL_SUPPORT	FALSE	// True : support dream color I2C data transfer
-#define UCSI_SUPPORT                	FALSE   // True : support UCSI function
-#define HP_ALT_MODE_SUPPORT				FALSE	// True : Support Hook Dock via HP ALT Mode only power led is valided
-#define HP_S3_PWRLED_DIM				FALSE	// Ture : Support S3 power led for Hook Dock via HP ALT Mode
-#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+	#define TYPEC_PD_CHARGER				FALSE	// True : support PD charger/adapter/power role
+	#define TYPEC_PD_PORT_MOS_CTRL			FALSE	// True : support disable PD port power
+	#define TYPEC_PD_PORT_POWER_CTRL		FALSE	// True : support disable PD port power
+	//#define TYPEC_PD_POWER_LIMIT			FALSE	// True : support limit  PD port loading
+	//#define TYPEC_PD_SLEEP_MODE			FALSE	// True : support PD Sleep mode
+	#define I2C_TRANSFER_TUNNEL_SUPPORT		FALSE	// True : support I2C data transfer
+	//	#define DREAM_COLOR_TUNNEL_SUPPORT	FALSE	// True : support dream color I2C data transfer
+	#define UCSI_SUPPORT                	FALSE   // True : support UCSI function
+	#define HP_ALT_MODE_SUPPORT				FALSE	// True : Support Hook Dock via HP ALT Mode only power led is valided
+	#define HP_S3_PWRLED_DIM				FALSE	// Ture : Support S3 power led for Hook Dock via HP ALT Mode
+	#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
 #endif
 
 #if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE == TI_PD))
@@ -592,9 +592,9 @@
 #define CATERR_DETECTION			TRUE	//
 
 #if (!EC_PORT_80H_MAXIM6958_DEBUG)
-#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #else
-#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #endif
 
 #define EC_ITPD_WAKE_DEBUG          FALSE

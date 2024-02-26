@@ -23,9 +23,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_PD_HAL)
-#define PDHAL_RamDebug(x)	RamDebug(x)
+	#define PDHAL_RamDebug(x)	RamDebug(x)
 #else
-#define PDHAL_RamDebug(x)   {}
+	#define PDHAL_RamDebug(x)   {}
 #endif
 
 /*
@@ -51,26 +51,29 @@ void UartMsg_GetPDPowerPath(WORD Value)
  */
 UINT8 PD_GetPowerPath(UINT8 Port_Num)
 {
-    UINT8 power_path=FALSE;
+	UINT8 power_path=FALSE;
 
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		power_path = RtkPDGetPowerPath(Port_Num);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
-        power_path = IfxPDGetPowerPath(Port_Num);
-        break;
+
+	case IFX_PD :
+		power_path = IfxPDGetPowerPath(Port_Num);
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		power_path = TiPDGetPowerPath(Port_Num);
-        break;
+		break;
 #endif
-    }
+	}
 
 #if (DEBUG_PD_HAL)
 	UartMsg_GetPDPowerPath(ret);
@@ -83,26 +86,29 @@ UINT8 PD_GetPowerPath(UINT8 Port_Num)
  */
 UINT8 PD_SetPowerDisable(UINT8 Port_Num)
 {
-    UINT8 power_disable=FALSE;
+	UINT8 power_disable=FALSE;
 
-    switch(System_Pd_type)
-    {
-    case RTK_PD :
+	switch (System_Pd_type)
+	{
+	case RTK_PD :
 #if (TYPEC_PD_TYPE & RTK_PD)
 		power_disable = RtkPDSetPowerDisable(Port_Num);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		power_disable = IfxPDSetPowerDisable(Port_Num);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		power_disable = TiPDSetPowerDisable(Port_Num);
-        break;
+		break;
 #endif
-    }
+	}
+
 	return power_disable;
 }
 
@@ -111,26 +117,30 @@ UINT8 PD_SetPowerDisable(UINT8 Port_Num)
  */
 UINT8 PD_SetPowerEnable(UINT8 Port_Num)
 {
-    UINT8 power_enable=FALSE;
+	UINT8 power_enable=FALSE;
 
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		power_enable = RtkPDSetPowerEnable(Port_Num);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		power_enable = IfxPDSetPowerEnable(Port_Num);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		power_enable = TiPDSetPowerEnable(Port_Num);
-        break;
+		break;
 #endif
-    }
+	}
+
 	return power_enable;
 }
 #endif /*(TYPEC_PD_CHARGER)*/
@@ -142,24 +152,27 @@ UINT8 PD_SetPowerEnable(UINT8 Port_Num)
  */
 void PD_HPAltModeHandler(UINT8 port)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkPDHPAltModeHandler(port);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxPDHPALTModeHandler(port);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TikPDHPAltModeHandler(port);
-        break;
+		break;
 #endif
-    }
+	}
 }
 #endif  /* (HP_ALT_MODE_SUPPORT) */
 
@@ -169,24 +182,27 @@ void PD_HPAltModeHandler(UINT8 port)
  */
 void UcsiReset(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkUcsiReset();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxUcsiReset();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiUcsiReset();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -194,24 +210,28 @@ void UcsiReset(void)
  */
 UINT8 UcsiInit(UINT8 *pBuffer)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkUcsiInit(pBuffer);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxUcsiInit(pBuffer);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiUcsiInit(pBuffer);
-        break;
+		break;
 #endif
-    }
+	}
+
 	return 0;
 }
 
@@ -220,24 +240,28 @@ UINT8 UcsiInit(UINT8 *pBuffer)
  */
 UINT8 UcsiRun(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkUcsiRun();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxUcsiRun();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiUcsiRun();
-        break;
+		break;
 #endif
-    }
+	}
+
 	return 0;
 }
 #endif
@@ -247,24 +271,27 @@ UINT8 UcsiRun(void)
  */
 void oem_pd_1ms(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkT1msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxT1msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiT1msTask();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -272,24 +299,27 @@ void oem_pd_1ms(void)
  */
 void oem_pd_5ms(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkT5msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 	case IFX_PD :
 		IfxT5msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	case TI_PD :
 		TiT5msTask();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -297,24 +327,27 @@ void oem_pd_5ms(void)
  */
 void oem_pd_10ms_A(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkT10msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
+
 	case IFX_PD :
 		IfxT10msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	case TI_PD :
 		TiT10msTask();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -332,22 +365,24 @@ void oem_pd_10ms_B(void)
  */
 void oem_pd_100ms_A(void)
 {
-
 #if (HP_ALT_MODE_SUPPORT)
 	UINT8 u8_pd_port;
+
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-    {
-	    PD_HPAltModeHandler(u8_pd_port);
-    }
+	{
+		PD_HPAltModeHandler(u8_pd_port);
+	}
 
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	if (System_Pd_type == TI_PD)
 	{
-	    for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-        {
-		    PD_HPAltPwrBtnHandler(u8_pd_port);
-        }
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			PD_HPAltPwrBtnHandler(u8_pd_port);
+		}
 	}
+
 #endif
 #endif
 }
@@ -357,24 +392,27 @@ void oem_pd_100ms_A(void)
  */
 void oem_pd_100ms_B(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkT100msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxT1000msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiT100msTask();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -387,10 +425,10 @@ void oem_pd_500ms_A(void)
 	if (System_Pd_type == IFX_PD)
 	{
 		/*
-         * PD workround : The PD interrupt will keep low, causing the SUSC/B
-         * signal of the PCH to not be sent
+		 * PD workround : The PD interrupt will keep low, causing the SUSC/B
+		 * signal of the PCH to not be sent
 		 */
-        if (IS_MASK_SET(u8Sys_Wake_Source,pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
+		if (IS_MASK_SET(u8Sys_Wake_Source,pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
 		{
 			if (!Read_SUSB())
 			{
@@ -407,6 +445,7 @@ void oem_pd_500ms_A(void)
 			}
 		}
 	}
+
 #endif
 }
 
@@ -415,24 +454,27 @@ void oem_pd_500ms_A(void)
  */
 void oem_pd_500ms_B(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiSetPDAltModeHighResolutionMode();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxSetPDAltModeHighResolutionMode();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkSetPDAltModeHighResolutionMode();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -440,24 +482,27 @@ void oem_pd_500ms_B(void)
  */
 void oem_pd_500ms_C(void)
 {
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		RtkT500Task();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		IfxT500msTask();
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		TiT500msTask();
-        break;
+		break;
 #endif
-    }
+	}
 }
 
 /*
@@ -480,7 +525,6 @@ void oem_pd_1Sec_A(void)
  */
 void oem_pd_1Sec_B(void)
 {
-
 	if (u8PD_SrvDone_Time != 0)
 	{
 		u8PD_SrvDone_Time--;
@@ -520,8 +564,11 @@ UINT8 Is_Pd_Int_Active(void)
 	UINT8 ret = 0;
 
 	if (IS_PD1_IRQ_ASSERT()) { ret = 0x01; }
+
 #if (PD_PortAll>1)
+
 	if (IS_PD2_IRQ_ASSERT()) { ret = 0x01; }
+
 #endif
 #if (TYPEC_PD_TYPE&RTK_PD)
 
@@ -542,26 +589,30 @@ UINT8 Is_Pd_Int_Active(void)
  */
 UINT8 Is_Pd_Processing(UINT8 portID)
 {
-    UINT8 in_process = 0;
+	UINT8 in_process = 0;
 
-    switch(System_Pd_type)
-    {
+	switch (System_Pd_type)
+	{
 #if (TYPEC_PD_TYPE & RTK_PD)
-    case RTK_PD :
+
+	case RTK_PD :
 		in_process = is_rt_pd_process(portID);
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
-    case IFX_PD :
+
+	case IFX_PD :
 		in_process = 0;
-        break;
+		break;
 #endif
 #if (TYPEC_PD_TYPE & TI_PD)
-    case TI_PD :
+
+	case TI_PD :
 		in_process = is_ti_pd_process(portID);
-        break;
+		break;
 #endif
-    }
+	}
+
 	return in_process;
 }
 
@@ -571,18 +622,18 @@ UINT8 Is_Pd_Processing(UINT8 portID)
 void oem_pd_S5ToS0(void)
 {
 #if (TYPEC_PD_TYPE & RTK_PD) // RTK PD WA
-    UINT8 u8_pd_port;
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == RTK_PD)
 	{
 		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-            && (u8BAT1_RSOC_L >= 3))
+				&& (u8BAT1_RSOC_L >= 3))
 		{
 			for (u8_pd_port=0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
-            {
-                SET_MASK(asPDDataS[u8_pd_port].FlowVar[1],rtSet_reconnector);
-            }
-        }
+			{
+				SET_MASK(asPDDataS[u8_pd_port].FlowVar[1],rtSet_reconnector);
+			}
+		}
 	}
 
 #endif
@@ -601,15 +652,16 @@ void oem_pd_S3ToS0(void)
 void oem_pd_S0ToS5(void)
 {
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
-    UINT8 u8_pd_port =0;
+	UINT8 u8_pd_port =0;
 
 	if (System_Pd_type == TI_PD)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-        {
-		    Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S4S5);
-        }
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S4S5);
+		}
 	}
+
 #endif
 }
 
@@ -620,15 +672,16 @@ void oem_pd_S0ToS5(void)
 void oem_pd_S0ToS3(void)
 {
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT && HP_S3_PWRLED_DIM)
-    UINT8 u8_pd_port = 0;
+	UINT8 u8_pd_port = 0;
 
 	if (System_Pd_type == TI_PD)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-        {
-		    Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
-        }
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
+		}
 	}
+
 #endif
 }
 
@@ -638,21 +691,23 @@ void oem_pd_S0ToS3(void)
 void oem_pd_S0ToS0iX(void)
 {
 #if(HP_ALT_MODE_SUPPORT)
-    UINT8 u8_pd_port=0;
+	UINT8 u8_pd_port=0;
 
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-    {
-	    PD_HPAltModeHandler(u8_pd_port);
-    }
+	{
+		PD_HPAltModeHandler(u8_pd_port);
+	}
 
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	if (System_Pd_type == TI_PD)
 	{
-	    for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-        {
-		    Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
-        }
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
+		}
 	}
+
 #endif
 #endif
 }
@@ -663,15 +718,16 @@ void oem_pd_S0ToS0iX(void)
 void oem_pd_S0iXToS0(void)
 {
 #if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
-    UINT8 u8_pd_port=0;
+	UINT8 u8_pd_port=0;
 
 	if (System_Pd_type == TI_PD)
 	{
-	    for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-        {
-		    Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
-        }
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
+		}
 	}
+
 #endif
 }
 #endif

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_TIMER)
-#define TIMER_RamDebug(x)		RamDebug(x)
+	#define TIMER_RamDebug(x)		RamDebug(x)
 #else
-#define TIMER_RamDebug(x)   		{}
+	#define TIMER_RamDebug(x)   		{}
 #endif
 
 /* ----------------------------------------------------------------------------
@@ -46,7 +46,8 @@ void SystemDleayTimerEvt(void)
 		}
 	}
 	else
-	{   /* reset delay timer if system off */
+	{
+		/* reset delay timer if system off */
 		u16Sys_Delay_Time = 0;
 	}
 }

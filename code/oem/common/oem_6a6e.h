@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_6A6E.H - OEM_PM3.C Function prototype include definition 
+ * TITLE: OEM_6A6E.H - OEM_PM3.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *

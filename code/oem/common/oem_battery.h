@@ -111,11 +111,11 @@
 #define AC_On_Line              	1
 
 #if (HP_BAT_CARE_SUPPORT)
-#define Hybrid_boot_on_RSOC 	60
-#define Hybrid_boot_off_RSOC	50
+	#define Hybrid_boot_on_RSOC 	60
+	#define Hybrid_boot_off_RSOC	50
 #else
-#define Hybrid_boot_on_RSOC		60
-#define Hybrid_boot_off_RSOC	50
+	#define Hybrid_boot_on_RSOC		60
+	#define Hybrid_boot_off_RSOC	50
 #endif
 
 /*
@@ -143,7 +143,7 @@
 #define Bat_Storage_mode_WaitOff        0x03
 
 #if (HP_LID_BAT_STORAGE_MODE)
-#define Bat_Storage_mode_Start_LID      0x04
+	#define Bat_Storage_mode_Start_LID      0x04
 #endif
 
 #define BattCmdStorageMode              0x00
@@ -249,101 +249,101 @@
 
 
 #if (HP_LID_BAT_STORAGE_MODE)
-/*
- * Auto Storage Mode for 6U SKU
- */
-#define AutoStorageMode_Cnt		180  	/* Time base 1 sec */
+	/*
+	* Auto Storage Mode for 6U SKU
+	*/
+	#define AutoStorageMode_Cnt		180  	/* Time base 1 sec */
 #endif /* (HP_LID_BAT_STORAGE_MODE) */
 
 /*
  * External Calling Prototype
  */
 #if (BAT_CHARGER_SUPPORT)
-extern void ConfigBATIn(void);
-extern void ConfigBATOut(void);
+	extern void ConfigBATIn(void);
+	extern void ConfigBATOut(void);
 
-#if (BAT_CSP_SUPPORT)
-extern void SetBatCSPModeEnable(void);
-extern void SetBatCSPModeDisable(void);
-extern void CheckBatCSPModeState(void);
-extern void GetBatCSPExtInfo(void);
-extern void ClrBatCSPExtInfo(void);
-#endif /*(BAT_CSP_SUPPORT)*/
+	#if (BAT_CSP_SUPPORT)
+		extern void SetBatCSPModeEnable(void);
+		extern void SetBatCSPModeDisable(void);
+		extern void CheckBatCSPModeState(void);
+		extern void GetBatCSPExtInfo(void);
+		extern void ClrBatCSPExtInfo(void);
+	#endif /*(BAT_CSP_SUPPORT)*/
 
-#if (HP_BAT_CARE_SUPPORT)
-extern void CheckBatteryRSOC(void);
-#endif/*(HP_BAT_CARE_SUPPORT)*/
+	#if (HP_BAT_CARE_SUPPORT)
+		extern void CheckBatteryRSOC(void);
+	#endif/*(HP_BAT_CARE_SUPPORT)*/
 
-extern void SetWakeupChargerControl(void);
-extern void ReloadLearnSetting(void);
-extern void SetFastChargeControl(void);
-extern void Bat1DataManager(void);
-extern void WMI_Bat_2009(void);
-extern void CheckBatShipComplete(void);
-extern void ProcessMfgAutocharge(void);
-extern void ProcessBatDischarging(void);
-extern void BatLowWakeUp(void);
-extern void CheckSMBusStatus(void);
-extern void Transfer2FastCharge(void);
-extern void Transfer2TerminateChrg(void);
-extern void ReChargeBattery(void);
-extern void TurnOffChgBAT1(void);
-extern void BatIdentifyDoneMethod(void);
-extern void ReadBatteryInformation(void);
-extern void PollBat1IdentifyData(void);
-extern void BatteryDischargeMethod(void);
-extern void BatteryCriticalLowMethod(void);
-extern void SetBatDisChgPin(void);
-extern void SetBatteryFail(UINT8 FailID);
-extern void DischargeBatOTP(void);
-extern void SetBatLowLevel(void);
-extern void ResetWMIChargeControl(void);
-extern void NormalChargeBattery(void);
-extern void PreChargeBattery(void);
-extern void clear_bat1_fail_counter(void);
-extern UINT8 GetBat1AcpiStatus(void);
-extern void OCPSetChargeCurrent(void);
-extern void SetBatFailCounter(void);
-extern void BTP_Function(void);
-extern void ClearSystemIBuffer(void);
-extern void ClearShipStorageModeFailStatus(void);
+	extern void SetWakeupChargerControl(void);
+	extern void ReloadLearnSetting(void);
+	extern void SetFastChargeControl(void);
+	extern void Bat1DataManager(void);
+	extern void WMI_Bat_2009(void);
+	extern void CheckBatShipComplete(void);
+	extern void ProcessMfgAutocharge(void);
+	extern void ProcessBatDischarging(void);
+	extern void BatLowWakeUp(void);
+	extern void CheckSMBusStatus(void);
+	extern void Transfer2FastCharge(void);
+	extern void Transfer2TerminateChrg(void);
+	extern void ReChargeBattery(void);
+	extern void TurnOffChgBAT1(void);
+	extern void BatIdentifyDoneMethod(void);
+	extern void ReadBatteryInformation(void);
+	extern void PollBat1IdentifyData(void);
+	extern void BatteryDischargeMethod(void);
+	extern void BatteryCriticalLowMethod(void);
+	extern void SetBatDisChgPin(void);
+	extern void SetBatteryFail(UINT8 FailID);
+	extern void DischargeBatOTP(void);
+	extern void SetBatLowLevel(void);
+	extern void ResetWMIChargeControl(void);
+	extern void NormalChargeBattery(void);
+	extern void PreChargeBattery(void);
+	extern void clear_bat1_fail_counter(void);
+	extern UINT8 GetBat1AcpiStatus(void);
+	extern void OCPSetChargeCurrent(void);
+	extern void SetBatFailCounter(void);
+	extern void BTP_Function(void);
+	extern void ClearSystemIBuffer(void);
+	extern void ClearShipStorageModeFailStatus(void);
 
-#if (BAT_LOW_SHUTDOWN_SUPPORT)
-extern void BatLowShutdown(void);
-#endif /*(BAT_LOW_SHUTDOWN_SUPPORT)*/
+	#if (BAT_LOW_SHUTDOWN_SUPPORT)
+		extern void BatLowShutdown(void);
+	#endif /*(BAT_LOW_SHUTDOWN_SUPPORT)*/
 
-#if (EC_HP_WMI07_SUPPORT)
-extern void ResetBatDataBuff(void);
-extern void ResetSMBInfoBuff(void);
-extern void ProcBatData(UINT8 start, UINT8 size);
-extern void ProcBatInfo(UINT8 cmd);
-extern void Bat1Information(void);
-#endif /*(EC_HP_WMI07_SUPPORT)*/
+	#if (EC_HP_WMI07_SUPPORT)
+		extern void ResetBatDataBuff(void);
+		extern void ResetSMBInfoBuff(void);
+		extern void ProcBatData(UINT8 start, UINT8 size);
+		extern void ProcBatInfo(UINT8 cmd);
+		extern void Bat1Information(void);
+	#endif /*(EC_HP_WMI07_SUPPORT)*/
 
-#if (Note_BIOS_Batlow)
-extern void BatteryLowEvent(void);
-#endif /*(Note_BIOS_Batlow)*/
+	#if (Note_BIOS_Batlow)
+		extern void BatteryLowEvent(void);
+	#endif /*(Note_BIOS_Batlow)*/
 #endif /*(BAT_CHARGER_SUPPORT)*/
 
 #ifdef HP_CONNECTEDSTANDBY
-extern void ReadBatInCs(void);
+	extern void ReadBatInCs(void);
 #endif /*HP_CONNECTEDSTANDBY*/
 
 #if (HP_BLT_SUPPORT)
-extern void BatLowTempBehavior(void);
-extern void BatteryAlertMessage(void);
+	extern void BatLowTempBehavior(void);
+	extern void BatteryAlertMessage(void);
 #endif /*(HP_BLT_SUPPORT)*/
 
 #ifdef HP_BAT_SHIP_MODE
-extern void BatShipModeManager(void);
-extern void BatShipModeMethod(void);
-extern void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step);   /* for battery ship mode setp setting */
-extern void HotkeyBatShipMode(UINT8 cmd);
+	extern void BatShipModeManager(void);
+	extern void BatShipModeMethod(void);
+	extern void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step);   /* for battery ship mode setp setting */
+	extern void HotkeyBatShipMode(UINT8 cmd);
 #endif
 
 #ifdef HP_BAT_STORAGE_MODE
-extern void BatStorageModeManager(void);
-extern void BatStorageModeMethod(void);
+	extern void BatStorageModeManager(void);
+	extern void BatStorageModeMethod(void);
 #endif
 
 /*

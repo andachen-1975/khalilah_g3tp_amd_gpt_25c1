@@ -5,7 +5,7 @@
  */
 #if EC_Chip_IT513xx //{  
 
-#define REG_UART1_BASE (EC_Register_Base_Address + 0x2700) 
+#define REG_UART1_BASE (EC_Register_Base_Address + 0x2700)
 
 /* Receiver Buffer Register */ // (R) : UART1_LCR.bit7(DLAB) = 0
 #define UART1_RBR ECReg(EC_Register_Base_Address + 0x2700)
@@ -29,7 +29,7 @@
 #define UART1_DLM ECReg(EC_Register_Base_Address + 0x2701)
 
 
-/* Interrupt Identification Register */ // (R) 
+/* Interrupt Identification Register */ // (R)
 #define UART1_IIR ECReg(EC_Register_Base_Address + 0x2702)
 //----------------------------------------------------------------------------
 #define UART1IIR_IIR7    BIT(7) /*(R) These bit are set when FCR[0] is equal to 1 */
@@ -43,17 +43,18 @@
 #define UART1IIR_IIR0    BIT(0) /*(R) logic 0 : indicate a pending interrupt in either a hard-wired prioritized or a polled environment. */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* FIFO Control Register */ // (W) 
+/* FIFO Control Register */ // (W)
 #define UART1_FCR ECReg(EC_Register_Base_Address + 0x2702)
 //----------------------------------------------------------------------------
 #define UART1FCR_FCR7    BIT(7) /*(W) FIFO Control Reg */
 #define UART1FCR_FCR6    BIT(6) /*(W) FIFO Control Reg */
-enum _UART1_FCR_enum {    //FCR[7:6] 
-   CnstUART1_FIFO_Trigger_Level_1B = 0x00, //0
-   CnstUART1_FIFO_Trigger_Level_4B = 0x40, //1
-   CnstUART1_FIFO_Trigger_Level_8B = 0x80, //2
-   CnstUART1_FIFO_Trigger_Level_16B= 0xC0, //3
-	}; 
+enum _UART1_FCR_enum      //FCR[7:6]
+{
+	CnstUART1_FIFO_Trigger_Level_1B = 0x00, //0
+	CnstUART1_FIFO_Trigger_Level_4B = 0x40, //1
+	CnstUART1_FIFO_Trigger_Level_8B = 0x80, //2
+	CnstUART1_FIFO_Trigger_Level_16B = 0xC0, //3
+};
 #define UART1FCR_5       BIT(5) /*(W) Reserved */
 #define UART1FCR_4       BIT(4) /*(W) Reserved */
 #define UART1FCR_3       BIT(3) /*(W) Reserved */
@@ -73,16 +74,17 @@ enum _UART1_FCR_enum {    //FCR[7:6]
 #define UART1LCR_STB     BIT(2) /*(R/W) Stop Bit Select */
 #define UART1LCR_WLS1    BIT(1) /*(R/W) Word Length Select Bit1 */
 #define UART1LCR_WLS2    BIT(0) /*(R/W) Word Length Select Bit0 */
-enum _UART1_LCR_enum {   //LCR[2:0]
-   CnstUART1_Length5bit_stop1bit = 0x00, //0
-   CnstUART1_Length6bit_stop1bit,        //1
-   CnstUART1_Length7bit_stop1bit,        //2
-   CnstUART1_Length8bit_stop1bit,        //3
-   CnstUART1_Length5bit_stop1_5bit,      //4
-   CnstUART1_Length6bit_stop2bit,        //5
-   CnstUART1_Length7bit_stop2bit,        //6
-   CnstUART1_Length8bit_stop2bit,        //7
-	}; 
+enum _UART1_LCR_enum     //LCR[2:0]
+{
+	CnstUART1_Length5bit_stop1bit = 0x00, //0
+	CnstUART1_Length6bit_stop1bit,        //1
+	CnstUART1_Length7bit_stop1bit,        //2
+	CnstUART1_Length8bit_stop1bit,        //3
+	CnstUART1_Length5bit_stop1_5bit,      //4
+	CnstUART1_Length6bit_stop2bit,        //5
+	CnstUART1_Length7bit_stop2bit,        //6
+	CnstUART1_Length8bit_stop2bit,        //7
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Modem Control Register */
@@ -124,7 +126,7 @@ enum _UART1_LCR_enum {   //LCR[2:0]
 #define UART1MSR_DCTS   BIT(0) /*(R/W) Delta Clear to Send  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* Scratch Pad Register */ // (R/W) 
+/* Scratch Pad Register */ // (R/W)
 #define UART1_SCR ECReg(EC_Register_Base_Address + 0x2707)
 
 /* EC Serial Port Mode Register */

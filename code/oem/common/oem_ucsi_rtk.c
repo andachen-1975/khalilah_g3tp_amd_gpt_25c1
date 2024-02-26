@@ -19,9 +19,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if (DEBUG_RTKPDFW)
-#define RTKPD_RamDebug(x)        RamDebug(x)
+	#define RTKPD_RamDebug(x)        RamDebug(x)
 #else
-#define RTKPD_RamDebug(x)        {}
+	#define RTKPD_RamDebug(x)        {}
 #endif
 
 const BYTE  empty_ucsi_table[]=
@@ -41,9 +41,9 @@ const sel_lpm_func  select_lpm_func[] =
 {
 	//	{ 0,read_rt_lpm_event,&rt_lpm_driver},
 	//	{ 0x00,0x00,0x00},
-	{ RT_PD_PORT0_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *)&rt_lpm_driver},
+	{ RT_PD_PORT0_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *) &rt_lpm_driver},
 #if (PD_PortAll>1)
-	{ RT_PD_PORT1_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *)&rt_lpm_driver},
+	{ RT_PD_PORT1_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *) &rt_lpm_driver},
 #endif
 };
 /*------------------------------------------------------------------------------

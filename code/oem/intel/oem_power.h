@@ -176,16 +176,16 @@
  *----------------------------------------------------------------------------*/
 typedef struct PowerSEQ
 {
-    FUNCT_PTR_B_V   func;   // Do step function
-    WORD    delay;          // delay time (ms)
-    UINT8    checkstatus;    // step function is check pin status (EX: slp_s3 HWPG ...)
+	FUNCT_PTR_B_V   func;   // Do step function
+	WORD    delay;          // delay time (ms)
+	UINT8    checkstatus;    // step function is check pin status (EX: slp_s3 HWPG ...)
 } sPowerSEQ;
 
 typedef struct InitSleepWakeReg
 {
-    uchar_8 *reg;
-    UINT8   entrysleep;
-    UINT8   exitsleep;
+	uchar_8 *reg;
+	UINT8   entrysleep;
+	UINT8   exitsleep;
 } sInitSleepWakeReg;
 
 //-----------------------------------------------------------------------------
@@ -238,33 +238,33 @@ extern void INIT_TM1650(void);
 
 
 #if (EC_SLEEP_SUPPORT)
-extern void EnterDeepSleep(void);
-extern UINT8 CheckEnterDeepSleep(void);
+	extern void EnterDeepSleep(void);
+	extern UINT8 CheckEnterDeepSleep(void);
 #endif
 
 #if (EC_S3_FASTBOOT_SUPPORT)
-extern void S3FastTestFunc(void);
+	extern void S3FastTestFunc(void);
 #endif
 
 #if (EC_S4S5_FASTBOOT_SUPPORT)
-extern void S4S5FastTestFunc(void);
+	extern void S4S5FastTestFunc(void);
 #endif
 
 #if (QEventDebugOn)
-extern void QEventDebugFunc(void);
+	extern void QEventDebugFunc(void);
 #endif
 
 #if (THERMISTER_S4_SUPPORT)
-extern void ThermistorHibernation(void);
+	extern void ThermistorHibernation(void);
 #endif
 
 #if (EC_USB_CHARGER)
-extern void OEM_USBPS_CONTROL(UINT8 mode);
-extern void OEM_MonitorUSBPS(void);
+	extern void OEM_USBPS_CONTROL(UINT8 mode);
+	extern void OEM_MonitorUSBPS(void);
 #endif
 
 #if (CC_LOGIC_SUPPORT)
-extern void Check_F_CC_POLARITY(void);
+	extern void Check_F_CC_POLARITY(void);
 #endif
 
 #if (SUPPORT_SHUTTERCAM)

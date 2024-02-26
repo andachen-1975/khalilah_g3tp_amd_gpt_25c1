@@ -13,10 +13,10 @@ extern void UartMsg_1000mS(void);
 
 /////////MMIO Message/////////
 #if (MMIO_ECRAM_Support)
-void UartMsg_MMIO_ECRAM_Read(WORD Value);
-void UartMsg_MMIO_ECRAM_Read_Place(WORD Value);
-void UartMsg_MMIO_ECRAM_Write(WORD Value);
-void UartMsg_MMIO_ECRAM_Write_Place(WORD Value);
+	void UartMsg_MMIO_ECRAM_Read(WORD Value);
+	void UartMsg_MMIO_ECRAM_Read_Place(WORD Value);
+	void UartMsg_MMIO_ECRAM_Write(WORD Value);
+	void UartMsg_MMIO_ECRAM_Write_Place(WORD Value);
 #endif
 
 

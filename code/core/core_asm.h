@@ -47,9 +47,9 @@ static inline void _cpu_sleep_inst_(void)
 }
 
 static inline void _cpu_cache_reset_(void)
-{		
-	/* 
-	Fence.i :  the FENCE.I instruction that provides explicit synchronization 
+{
+	/*
+	Fence.i :  the FENCE.I instruction that provides explicit synchronization
 		       between writes to instruction memory and instruction fetches on the same hart
 	*/
 	__asm__ volatile(

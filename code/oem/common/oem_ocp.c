@@ -18,13 +18,14 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_OCP)
-#define ECOCP_RamDebug(x)	RamDebug(x)
+	#define ECOCP_RamDebug(x)	RamDebug(x)
 #else
-#define ECOCP_RamDebug(x)   {}
+	#define ECOCP_RamDebug(x)   {}
 #endif
 
-const pOCP_DATA OCP_DATA_TBL[]={
-/*									*/
+const pOCP_DATA OCP_DATA_TBL[]=
+{
+	/*									*/
 	{DC3648_DIS_Peak,	DC3648_DIS,		DC3648_DIS_R,	},
 	{DC3648_Peak,		DC3648,			DC3648_R,		},
 	{DC8400_Peak,		DC8400,			DC8400_R,		},
@@ -44,10 +45,9 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 {
 	UINT8 i;
 	UINT32 u32_sys_i=0;
-
 	u16SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u8_sys_i;
 
-	if(u8YSI_Index < 0x10)
+	if (u8YSI_Index < 0x10)
 	{
 		u16SYSI_Average = u8_sys_i;
 	}
@@ -55,7 +55,7 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 	{
 		u32_sys_i = 0;
 
-		if(IS_MASK_CLEAR(u8Sys_Flag1,sys_i_ok))
+		if (IS_MASK_CLEAR(u8Sys_Flag1,sys_i_ok))
 		{
 			SET_MASK(u8Sys_Flag1,sys_i_ok);
 		}
@@ -64,6 +64,7 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 		{
 			u32_sys_i = u32_sys_i + u16SYSI_Avg_Buf[i];
 		}
+
 		/* SystemI = (SystemI /16) */
 		u16SYSI_Average = u32_sys_i >> 4;
 	}
@@ -75,7 +76,6 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 	}
 
 	u8YSI_Index = (u8YSI_Index >= 0x1F) ? 0x10 : u8YSI_Index+1;
-
 	return u16SYSI_Average;
 }
 
@@ -87,7 +87,7 @@ void SetBatOcpMode(void)
 	if (u16BAT1_DCap >= 3648)
 	{
 		if ((u8Board_Id == RPL_CPU_RTK_PD_DIS)
-			|| (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+				|| (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
 		{
 			u8Bat_Ocp_Peak = OCP_DATA_TBL[0].u8Peak_ocp;
 			u16Bat_Ocp_HiLimit = OCP_DATA_TBL[0].u8Up_ocp;
@@ -147,10 +147,8 @@ void SetPDAdpOcpMode(void)
 					{
 						/* smart boost on charger input current is real ((PD current x10) x 0.9) */
 						u32AC_Limit_Boost_On = (u16PDAdp_SysCurr*9);
-
 						/* smart boost off charger input current is real ((PD current x10) x 0.9) */
 						u32ACLimit_BoostOff = (u16PDAdp_SysCurr*9);
-
 						/* smart s5 charger input current is real ((PD current x10) x 1.0) */
 						u32ACLimit_S5 = (u16PDAdp_SysCurr*10);
 					}
@@ -211,10 +209,8 @@ void SetPDAdpOcpMode(void)
 
 				/* PD AC mode OCP high limit : SysAdapter x 1, unit is 10mW */
 				u16AC_SYSI_HiLimit=((u32_ac_watt)*50);
-
 				/* AC mode OCP Low limit is -6W, unit is 10mW */
 				u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
-
 				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
@@ -228,6 +224,7 @@ void SetPDAdpOcpMode(void)
 				u32ACLimit_BoostOff = 0;
 				u32ACLimit_S5 = 0;
 			}
+
 			break;
 		}
 
@@ -239,12 +236,10 @@ void SetPDAdpOcpMode(void)
 			u16AC_SYSI_HiLimit=((5*2)*50);
 			u16AC_SYSI_LoLimit=(((5-2)*2)*50);
 			u16AC_Ocp_Peak=(((5+5)*2)*50);
-
 			/* smart boost on charger input current is real ((PD current x10) x 0.9) */
 			u32AC_Limit_Boost_On = ((((5)*2)* 9000)/u32PDAdp_Volt);
 			u32ACLimit_BoostOff = ((((5)*2)*10000)/u32PDAdp_Volt);
 			u32ACLimit_S5 = ((((5)*2)*10000)/u32PDAdp_Volt);
-
 			/* smart charger input current is PD current x 0.9 */
 			u16SBC_InCurr=u32AC_Limit_Boost_On;
 			break;
@@ -264,11 +259,12 @@ void SystemPowerManager(void)
 	UINT32 u32_current_sense;
 	UINT32 u32_current_gain;
 
-	if(IS_MASK_CLEAR(u8Power_Flag1,power_on))	return;
+	if (IS_MASK_CLEAR(u8Power_Flag1,power_on))	{ return; }
 
 	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
 #if (TYPEC_PD_CHARGER)
+
 		if (u16Barrel_Watt >= u16PDAdp_SysWatt)
 		{
 			u32PDAdp_Volt = u16Barrel_Volt;
@@ -277,6 +273,7 @@ void SystemPowerManager(void)
 		{
 			u32PDAdp_Volt = u16PDAdp_SysVolt; 	/* unit is 50mV */
 		}
+
 #else
 		u32PDAdp_Volt = u16Barrel_Volt;
 #endif
@@ -298,6 +295,7 @@ void SystemPowerManager(void)
 		if (u16SYSI_Average > u16AC_Ocp_Peak)
 		{
 			u8OCP_Peak_Time++;
+
 			if (u8OCP_Peak_Time >= 16)
 			{
 				/* check if peak AC is 16*5ms=80ms */
@@ -338,6 +336,7 @@ void SystemPowerManager(void)
 		if ((u32PDAdp_Curr > u8Bat_Ocp_Peak))
 		{
 			u8OCP_Peak_Time++;
+
 			if (u8OCP_Peak_Time >= 16)
 			{
 				/* check if peak AC is 16*5ms=80ms */
@@ -366,6 +365,7 @@ void HandleAdapterModePower(void)
 	if (u16SYSI_Average > u16AC_SYSI_HiLimit)
 	{
 		u8Throttle_On_Time++;
+
 		if (u8Throttle_On_Time >= 64)
 		{
 			/* set debounce 64*5ms = 320ms */
@@ -380,9 +380,11 @@ void HandleAdapterModePower(void)
 	else
 	{
 		u8Throttle_On_Time=0;
+
 		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
 		{
 			u16Throttle_Off_Time++;
+
 			if (u16Throttle_Off_Time >= 800)
 			{
 				/* set debounce 800*5ms = 4s */
@@ -411,7 +413,6 @@ void HandleBatteryModePower(void)
 	UINT32  u16_sys_watt;
 	UINT32  u32_current_sense;
 	UINT32  u32_current_gain;
-
 	u16_sys_watt = u16SYSI_Average;
 	u16_sys_voltage = u16BAT1_Voltage;           	/* unit is 1mV */
 	u32_current_sense = DC_CURRENT_SENSE;
@@ -421,6 +422,7 @@ void HandleBatteryModePower(void)
 	if ((u16_sys_current > u16Bat_Ocp_HiLimit))
 	{
 		u8Throttle_On_Time++;
+
 		if (u8Throttle_On_Time >= 64)
 		{
 			/* set debounce 64*5ms=320ms */
@@ -436,6 +438,7 @@ void HandleBatteryModePower(void)
 	{
 		u8Throttle_On_Time=0;
 #if 1
+
 		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
 		{
 			if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
@@ -538,7 +541,7 @@ void DisableSysProtect(void)
 	u8OCP_Peak_Time = 0;
 
 	if (((IS_MASK_SET(u8Power_Flag1,adapter_in))) && ((u8Smart_Adpater_Status==ADP_WMI_Small)
-		|| (u8Smart_Adpater_Status==ADP_WMI_Low_Performance)))
+			|| (u8Smart_Adpater_Status==ADP_WMI_Low_Performance)))
 	{
 		if ((u8Smart_Adpater_Status==ADP_WMI_Low_Performance) || (u8Smart_Adpater_Status==ADP_WMI_Small))
 		{
@@ -547,7 +550,7 @@ void DisableSysProtect(void)
 	}
 	else
 	{
-		if(IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot1))
+		if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot1))
 		{
 			; 	/* disable P-state up */
 		}

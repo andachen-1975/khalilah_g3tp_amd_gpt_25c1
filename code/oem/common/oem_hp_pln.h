@@ -26,7 +26,7 @@
 #define T_CS_PLN				800
 
 #if HP_PLN_SUPPORT
-extern void NVMe_SSD_PLN_Mode(UINT8 u8_pln_mode);
+	extern void NVMe_SSD_PLN_Mode(UINT8 u8_pln_mode);
 #endif
 
 #endif  /* _OEM_HPPLN_H */

@@ -29,9 +29,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_POWERSTEP)
-#define PWRSEQ_RamDebug(x)           RamDebug(x)
+	#define PWRSEQ_RamDebug(x)           RamDebug(x)
 #else
-#define PWRSEQ_RamDebug(x)           {}
+	#define PWRSEQ_RamDebug(x)           {}
 #endif
 
 #ifdef UART_DEBUG
@@ -154,11 +154,11 @@ UINT8 PF_DNBSWON_ON(void)
 {
 	DNBSWON_ON();
 	u8PwrBtn_Rel_Time = 0x00;     // Clear DNBSWON OFF counter first
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -168,11 +168,11 @@ UINT8 PF_DNBSWON_ON(void)
 UINT8 PF_DNBSWON_OFF(void)
 {
 	DNBSWON_OFF();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -181,11 +181,11 @@ UINT8 PF_DNBSWON_OFF(void)
 UINT8 PF_RSMRST_ON(void)
 {
 	RSMRST_ON();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -194,11 +194,11 @@ UINT8 PF_RSMRST_ON(void)
 UINT8 PF_RSMRST_OFF(void)
 {
 	RSMRST_OFF();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 UINT8 PF_MainOnGPIO(void)
@@ -206,11 +206,11 @@ UINT8 PF_MainOnGPIO(void)
 #if HP_PLN_SUPPORT
 	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
 #endif
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 /*
  * Enable MUTE (shutdown) audio amplifier to fix bo when amplifier power on
@@ -218,12 +218,11 @@ UINT8 PF_MainOnGPIO(void)
 UINT8 PF_VOLMUTE_ON(void)
 {
 	VOLMUTE_ON();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -269,11 +268,10 @@ void PF_PCH_PROCHOT_ON(void)
 UINT8 PF_PCH_PROCHOT_OFF(void)
 {
 	PCH_PROCHOT_OFF();
-
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -339,6 +337,7 @@ UINT8 PF_Read_SUSB(void)
 	}
 
 #if 0 // If DCI enabling to disable this
+
 	if ((u16RTC_Reset_Time >=1000)&&(u16RTC_Reset_Time <1010))
 	{
 		//RSMRST_ON();
@@ -385,12 +384,11 @@ UINT8 PF_Read_SUSC(void)
 UINT8 PF_MAINON_ON(void)
 {
 	MAINON_ON();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -403,12 +401,11 @@ UINT8 S0_Dev_Pwr_On(void)
 	OEM_USBPS_CONTROL(USBMode_CDP);
 #endif	/*(EC_USB_CHARGER) */
 	LTE_POWER_ON();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -427,11 +424,9 @@ void PF_USB_ON(void)
 {
 	USBPW_ON_HI();
 	USB_CTRL2_HI();
-
 #if (EC_USBD_DYNAMIC_CHARGE)
 	TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
-
 #if (CC_LOGIC_SUPPORT)
 	EC_TYPEC_CHG_ON();
 	EC_TYPEC_CHG_HI_ON();
@@ -492,6 +487,7 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 #if (EC_USB_CHARGER)
+
 			/* DC Mode */
 			//USBPW_ON_HI();            // legacy USB port
 			if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
@@ -532,11 +528,12 @@ UINT8 PF_USB_OFF(void)
 #endif
 #endif
 	}
-    /* Only for consistancy of function type.
+
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 
@@ -562,11 +559,11 @@ UINT8 PF_MainOffGPIO(void)
 #if HP_PLN_SUPPORT
 	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
 #endif
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -579,12 +576,11 @@ UINT8 PF_MAINON_OFF(void)
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	MUTE_LED_CNTL_EC_OFF();		// 20220906 Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved)
 #endif
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -593,12 +589,11 @@ UINT8 PF_MAINON_OFF(void)
 UINT8 PF_VRON_ON(void)
 {
 	VRON_ON();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -607,12 +602,11 @@ UINT8 PF_VRON_ON(void)
 UINT8 PF_VRON_OFF(void)
 {
 	VRON_OFF();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -650,13 +644,11 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -665,12 +657,11 @@ UINT8 PF_ECPWROK_ON(void)
 UINT8 PF_ECPWROK_OFF(void)
 {
 	ECPWROK_OFF();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -679,23 +670,21 @@ UINT8 PF_ECPWROK_OFF(void)
 UINT8 PF_GPIO33_ON(void)
 {
 	GPIO33_PinType=INPUT;   // Enable ME function
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 UINT8 PF_TopSwap_OFF(void)
 {
 	TopSwap_OFF();
-
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 void PF_GPIO33_OFF(void)
@@ -713,7 +702,6 @@ UINT8 PF_PECI_Enable(void)
 #ifdef PECI_SUPPORT
 	PECI_Enable();
 #endif
-
 	return 1;
 }
 
@@ -725,7 +713,6 @@ UINT8 PF_PECI_Disable(void)
 #ifdef PECI_SUPPORT
 	PECI_Disable();
 #endif
-
 	return 1;
 }
 
@@ -751,13 +738,11 @@ UINT8 G3_Pch_Power_Off(void)
 	{
 		SLP_SUS_ON_OFF();
 		MRESET_ON();
-
-
 		DPWROK_EC_OFF();
 		BAT_LOW_LOW();
 		S5_OFF();
-
 #if (TYPEC_PD_SUPPORT)
+
 		if (System_Pd_type == NONE_PD)
 #endif
 		{
@@ -771,17 +756,18 @@ UINT8 G3_Pch_Power_Off(void)
 		ACPRESENT_OFF();
 		PF_DNBSWON_ON();
 	}
+
 	return 1;
 }
 
 UINT8 G3_Espi_Reset_On(void)
 {
-//#if (ESPI_INTERFACE_SUPPORT)
-//	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
-//	{
-//		RSTS &= 0x3F;
-//	}
-//#endif
+	//#if (ESPI_INTERFACE_SUPPORT)
+	//	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
+	//	{
+	//		RSTS &= 0x3F;
+	//	}
+	//#endif
 	return 1;
 }
 
@@ -789,6 +775,7 @@ UINT8 G3_Espi_Reset_On(void)
 UINT8 G3_Espi_Reset_Complete(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
+
 	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
 		RSTS &= 0x3F;
@@ -797,6 +784,7 @@ UINT8 G3_Espi_Reset_Complete(void)
 		RSTS |= 0x44;
 		SET_MASK(ESGCTRL2,ESPIIPG);
 	}
+
 #endif
 	return 1;
 }
@@ -815,13 +803,14 @@ UINT8 G3_Rtc_Reset_Off(void)
 
 UINT8 G3_Rtc_Reset_Complete(void)
 {
-	if(BRAM[56]==0x55)
+	if (BRAM[56]==0x55)
 	{
 		BRAM[56]=0;
 	}
 	else
 	{
 #if (HP_TWO_STEPS_RESET_TIMER)
+
 		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 #else
 		if ((u8CrisisKey_Status&0x84)==0x84)
@@ -830,25 +819,25 @@ UINT8 G3_Rtc_Reset_Complete(void)
 			u8CrisisKey_Status &= 0x7B;
 			SET_MASK(u8Bios_Option_Mode,bios_win_v);
 			/* hot key to disable top swap feaute !! */
-
 #if (EC_ROM_LOG_SUPPORT)
 			Oem_ReadECRomLog();
 			SPIBuffer[ECLOG_TOPSWAP_FLG] = 0;
 			Oem_SaveECRomLog();
 #endif
 			CLEAR_MASK(u8Power_Flag3,topswap_pin);
-
 #if (HP_TWO_STEPS_RESET_TIMER)
+
 			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 			{
 				/* Indicator for which condition it triggered */
 				PWRSEQ_RamDebug(0xA5);
 			}
+
 			CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
 #endif
-
 		}
 	}
+
 	SetPowerSeqStep(SYSTEM_S5_S0);
 	return 1;
 }
@@ -865,6 +854,7 @@ UINT8 S5_Pch_Gpio_PwrSw(void)
 	 * Fixed ME status incorrect!
 	 */
 	PF_DNBSWON_OFF();
+
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
 	{
 #if (ESPI_INTERFACE_SUPPORT)
@@ -876,6 +866,7 @@ UINT8 S5_Pch_Gpio_PwrSw(void)
 		USBPW_ON_LO();
 		PWRSEQ_RamDebug(0x10);
 	}
+
 	return 1;
 }
 
@@ -889,6 +880,7 @@ UINT8 S5_Pch_Chip_Reset(void)
 		RSMRST_ON();
 		PWRSEQ_RamDebug(0x11);
 	}
+
 	return 1;
 }
 
@@ -912,6 +904,7 @@ UINT8 S5_Turn_On_Pch_Power(void)
 		S55V_ON();          	/* Turn on 5VS5 power */
 		PWRSEQ_RamDebug(0x12);
 	}
+
 	return 1;
 }
 
@@ -925,6 +918,7 @@ UINT8 S5_Turn_On_DSW_Power(void)
 		DSW_ON_EN();        	/* Turn on DSW_ON for CPU */
 		PWRSEQ_RamDebug(0x13);
 	}
+
 	return 1;
 }
 
@@ -939,6 +933,7 @@ UINT8 S5_DSW_Power_Resume(void)
 		DPWROK_EC_ON();
 		PWRSEQ_RamDebug(0x14);
 	}
+
 	return 1;
 }
 
@@ -955,11 +950,12 @@ UINT8 S5_Get_Pch_SLP_SUS(void)
 
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
 	{
-		if(!Read_SLP_SUS())    	/* Low Active */
+		if (!Read_SLP_SUS())    	/* Low Active */
 		{
 			SLP_SUS_ON_ON();
 			MRESET_ON();
 			PWRSEQ_RamDebug(0x15);
+
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 			{
 				ACPRESENT_ON();
@@ -968,6 +964,7 @@ UINT8 S5_Get_Pch_SLP_SUS(void)
 			{
 				ACPRESENT_OFF();
 			}
+
 			PWRSEQ_RamDebug(0x16);
 			SET_MASK(u8PowerSeq_Flag,PCH_Power_On);
 			result=TRUE;
@@ -977,6 +974,7 @@ UINT8 S5_Get_Pch_SLP_SUS(void)
 	{
 		result=TRUE;
 	}
+
 	return result;
 }
 
@@ -986,6 +984,7 @@ UINT8 S5_Get_Pch_SLP_SUS(void)
 UINT8 PF_Read_1_5PWRGD(void)
 {
 	PWRSEQ_RamDebug(0x18);
+
 	if (Read_1_5PWRGD())
 	{
 		RSMRST_OFF();
@@ -995,6 +994,7 @@ UINT8 PF_Read_1_5PWRGD(void)
 #endif
 		return (1);
 	}
+
 	return (0);
 }
 
@@ -1017,10 +1017,11 @@ UINT8 PF_TopSwapStrapPin(void)
 	{
 		TopSwap_OFF();
 	}
-    /* Only for consistancy of function type Change function type from
+
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -1039,8 +1040,8 @@ UINT8 PF_MEStrapPin(void)
 	else
 	{
 		if (IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey1) &&
-			IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey2) &&
-			IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey3))
+				IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey2) &&
+				IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey3))
 		{
 			/* pin is High : Lock ME function */
 			PF_GPIO33_OFF();
@@ -1052,12 +1053,11 @@ UINT8 PF_MEStrapPin(void)
 		}
 	}
 
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -1067,11 +1067,11 @@ UINT8 PF_MEStrapPin(void)
 UINT8 PF_SUSON_ON(void)
 {
 	SUSON_ON();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -1099,12 +1099,12 @@ UINT8 PF_RVCC_OFF(void)
 {
 	if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
 #if (HP_TWO_RTC_TIMER)
-		|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-		&& IS_MASK_SET(u8Power_Flag1,adapter_in))
+			|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
+				&& IS_MASK_SET(u8Power_Flag1,adapter_in))
 #endif
-		|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
-		|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
-		|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
+			|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+			|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
+			|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
 	{
 		;
 	}
@@ -1126,11 +1126,11 @@ UINT8 PF_RVCC_OFF(void)
 		}
 	}
 
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 
@@ -1141,11 +1141,11 @@ UINT8 PF_RVCC_OFF(void)
 UINT8 PF_SUSON_OFF(void)
 {
 	SUSON_OFF();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 
@@ -1155,11 +1155,11 @@ UINT8 PF_SUSON_OFF(void)
 UINT8 PF_HUB_PWR_OFF(void)
 {
 	HUB_PWR_OFF();
-    /* Only for consistancy of function type.
+	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
@@ -1201,7 +1201,7 @@ void PF_USB_TypeC_S3_OFF(void)
 		else										// F10 USB charge item is enable.
 		{
 			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-				&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
+					&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 			{
 				u8PD_DoProc = OEM_Disable_PORTAll;
 				CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
@@ -1235,9 +1235,9 @@ void PF_ACPRESENT_ON(void)
  */
 void CheckRTCResetReq(void)
 {
-	if((u8Power_Seq_Step == 1) && (u16Delay_PwrSeq == 0x00))
+	if ((u8Power_Seq_Step == 1) && (u16Delay_PwrSeq == 0x00))
 	{
-		if(BRAM[56]==0x55)
+		if (BRAM[56]==0x55)
 		{
 			/* System rtc reset requirement */
 			SetPowerSeqStep(SYSTEM_pG3_S5);
@@ -1246,9 +1246,9 @@ void CheckRTCResetReq(void)
 		{
 			/* hotkey hold */
 #if (HP_TWO_STEPS_RESET_TIMER)
-		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
+			if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 #else
-		if ((u8CrisisKey_Status&0x84)==0x84)
+			if ((u8CrisisKey_Status&0x84)==0x84)
 #endif
 			{
 				SetPowerSeqStep(SYSTEM_pG3_S5);
@@ -1426,11 +1426,10 @@ UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 	Delay1MS(2);
 	S5_OFF();
 	DSW_ON_DIS();		// Turn off DSW_ON for CPU
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -1452,11 +1451,10 @@ UINT8 PF_S5_WAIT_SLP_SUS(void)
 UINT8 PF_S5_SLP_SUS_ON_ON(void)
 {
 	SLP_SUS_ON_ON();
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -1470,11 +1468,11 @@ UINT8 DS5_S5Variable(void)
 	{
 		ShutdownCauseFIFO(SC_SystemDS5Star);    // setup shutdown case
 	}
-    /* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
 
+	/* Only for consistancy of function type Change function type from
+	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
+	 */
+	return 1;
 }
 
 /*
@@ -1483,11 +1481,10 @@ UINT8 DS5_S5Variable(void)
 UINT8 S5_DS5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_DS5;
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -1521,7 +1518,6 @@ void OEM_SX_S0CommVar(void)
 #if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
 	UINT8 u8_pd_port;
 #endif
-
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
 	/*
@@ -1530,7 +1526,6 @@ void OEM_SX_S0CommVar(void)
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -1558,6 +1553,7 @@ void OEM_SX_S0CommVar(void)
 	ELPMSCSR = 0xE9;
 	CLEAR_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);
 #endif //EC_ELPM_SUPPORT
+
 	/*
 	 * Configure panel brightness
 	 */
@@ -1569,6 +1565,7 @@ void OEM_SX_S0CommVar(void)
 	{
 		u8Brightness_Adj--;
 	}
+
 	/*
 	 * Configure default Thermal variables
 	 */
@@ -1579,7 +1576,6 @@ void OEM_SX_S0CommVar(void)
 	SET_MASK(u8Device_Flag,bios_wwan_en);   /* default : turn on WWAN power */
 	SET_MASK(u8Device_Flag1,bios_wwan_led); /* default : Enable WWAN LED Signal */
 	u8CPU_TjMax = 0x00;
-
 #ifdef PECI_SUPPORT
 	u8CPU_TjMax_Read_Time = 0x00;
 	PECI_SetFunctionDelay(PECI_DelayTime);  // Delay 5sec // 5000(5000*1ms)
@@ -1588,11 +1584,9 @@ void OEM_SX_S0CommVar(void)
 	u8Touchpad_Mode_Last = u8TPD_Mode;
 	u8Disable_ME_Hotkey=0x00;
 	u16Dealy_Prime_Off=0x00;
-
 #if (VGA_TEMP_SENSOR_SUPPORT)
 	u8GPU_Offset_Temp = GPUTempOffset;
 #endif
-
 #ifdef HP_WRITE_PROTECT
 	HLPC_WriteProtectEnable0();
 	HLPC_WriteProtectEnable1();
@@ -1613,7 +1607,6 @@ void OEM_SX_S0CommVar(void)
 	SET_MASK(u8Sys_Ctrl2,poll_g_sensor);              		//Auto Polling GS in S0
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
 	// AC mode in DeepSleep, wake up system every 120 second
-
 #if (EC_PORT_80H_DEBUG)
 	EC80PortDebugClearBRAM();
 	//SPCTRL1 = 0xC0+Init_I2EC;       // set P80LEN and ACP80 of SPCTRL1
@@ -1623,13 +1616,12 @@ void OEM_SX_S0CommVar(void)
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
 #endif
-	#ifdef ITE_RISCV_DBG
+#ifdef ITE_RISCV_DBG
 	SPCTRL1 = (0xC8+INIT_I2EC);
-	#endif
+#endif
 #if (EXT3_WAKE_SUPPORT)
 	DeepSleepMode = 0;
 #endif
-
 #if (HOST_OBF_WA)
 	HostOBFResetTime = 0x00;
 #endif
@@ -1641,7 +1633,8 @@ void OEM_SX_S0CommVar(void)
 	}
 
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
-	{	/* Lid is open */
+	{
+		/* Lid is open */
 		TP_EN_OFF_High();                    	//enable TP wake
 		CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);    	//0: already send
@@ -1663,8 +1656,8 @@ void OEM_SX_S0CommVar(void)
 	u8KBLed_Timer = 0;
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
-
 #if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
+
 	if (System_Pd_type == TI_PD)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
@@ -1672,8 +1665,8 @@ void OEM_SX_S0CommVar(void)
 			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
 		}
 	}
-#endif
 
+#endif
 #if (IO8013_SUPPORT)
 	IOExtender_McuRst_Off();
 #endif
@@ -1693,9 +1686,9 @@ void SX_S0CommVar(void)
 #if (PLTRST_WUI63_Support)
 	Enable_WUI63();
 #endif
-//#if (EC_S5_ADC_OFF_SUPPORT)
-//	DACPWRDN=0x00;
-//#endif
+	//#if (EC_S5_ADC_OFF_SUPPORT)
+	//	DACPWRDN=0x00;
+	//#endif
 	OEM_SX_S0CommVar();
 	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);   		// Re-debounce power button for passing DNBSWON to PCH
 	CLEAR_MASK(u8BAT1_Chg_Status,bat_block_charge);   // for ship mode disable charger
@@ -1705,8 +1698,8 @@ void SX_S0CommVar(void)
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
 	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
 	EnableConfigSmartCharger();
-
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	if (System_Pd_type == TI_PD)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
@@ -1714,15 +1707,18 @@ void SX_S0CommVar(void)
 			Check_PD_BC12(u8_pd_port);
 		}
 	}
+
 #endif
 
 	// Check KB_BL_DET pin to notify BIOS system is support KBD backlit or not!!
 	if (Read_KB_BL_DET())
-	{	// Support KBD backlit sku!!
+	{
+		// Support KBD backlit sku!!
 		SET_MASK(u8System_Status,KBLED_Support);
 	}
 	else
-	{	// Non-KBD backlit sku!!
+	{
+		// Non-KBD backlit sku!!
 		CLEAR_MASK(u8System_Status,KBLED_Support);
 	}
 
@@ -1744,18 +1740,14 @@ UINT8 S5_S0Variable(void)
 	u8Thermistor_Val_Last = BRAM[60];
 	BRAM[60] =0;
 #endif
-
 	SX_S0CommVar();
-
 #if (EC_PORT_80H_DEBUG)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
-
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 	Enable_Any_Key_Irq();
 #endif
-
 #if 0	// NLX
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{
@@ -1772,13 +1764,12 @@ UINT8 S5_S0Variable(void)
 	// bStorageWA1  = 8;
 	// set EC WDT WA
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
-
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-
 	CLEAR_MASK(u8Sys_Flag1,oobe_kbled_status);
 	CLEAR_MASK(u8Sys_Model,oobe_status);
+
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 	{
 		CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
@@ -1790,15 +1781,12 @@ UINT8 S5_S0Variable(void)
 
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
-
 #ifdef UART_DEBUG
 	UartMsgEnterS5toS0();
 #endif
-
 #if (HP_BLT_SUPPORT)
 	BatteryAlertMessage();
 #endif
-
 #if (TYPEC_PD_SUPPORT)
 	/* RTK PD WA */
 	oem_pd_S5ToS0();
@@ -1813,15 +1801,16 @@ UINT8 S5_S0Variable(void)
 	SET_MASK(u8Uart_Msg_Device,Msg_Battery);
 	SET_MASK(u8Uart_Msg_Device,Msg_Temperature);
 	SET_MASK(u8Uart_Msg_Device,Msg_Charger);
-
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-     #if 0
+	 */
+#if 0
 	ITE_DBG00 = 0xBB;
-	while(ITE_DBG00);
-	#endif
-    return 1;
+
+	while (ITE_DBG00);
+
+#endif
+	return 1;
 }
 
 /*
@@ -1832,27 +1821,21 @@ UINT8 S3_S0Variable(void)
 	SX_S0CommVar();
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-
 #if (EC_PORT_80H_DEBUG)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
-
 	u8KB_S3_On_Time = 30;
-
 #ifdef UART_DEBUG
 	UartMsgEnterS3toS0();
 #endif
-
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_S3ToS0();
 #endif
-
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -1897,28 +1880,22 @@ void OEM_S0_SXCommVar(void)
 	Fan1FullOff();
 	Fan2FullOff();
 	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
-
 #ifdef HP_GenerateBSODByHotkey
 	u8BSOD_Hotkey = 0x00;
 #endif
-
 	u8BIOS_Cmd =0;
 	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_ready);
 	CLEAR_MASK(u8Sys_Ctrl1,amd_gpu_init);
-
 #if (EC_RTC_TIMER_SUPPORT)
 	CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
 #endif
-
 #if (EC_PORT_80H_DEBUG)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-
 #if (ECRTCTimerOffset)
 	u8RTC_Cal_Delay_Offset = bRTC_Cal_Delay_Offset_Default;
 #endif
-
 	CLEAR_MASK(u8Rtm_Event,(gpu_hot_to_s4+cpu_hot_to_s4));
 
 	if ((u8Ship_Mode_HotKey==0x03) && IS_MASK_SET(u8BAT1_Ctrl3,scu_mode))
@@ -1926,7 +1903,6 @@ void OEM_S0_SXCommVar(void)
 		/*
 		 * WinKey + Backspace Key
 		 */
-
 #if (HP_BAT_SHIP_MODE_23C1)
 		u8Bat_Ship_Step = Bat_Ship_mode_Start_SCU;
 #else
@@ -1938,7 +1914,6 @@ void OEM_S0_SXCommVar(void)
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
 	CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
-
 #if (HP_BLT_SUPPORT)
 	u8BAT1_AlertMsg = 0;
 #endif
@@ -1954,11 +1929,9 @@ void S0_SXCommVar(void)
 	PECI_ClearTCVariables();
 	SetPECIPowerCtrlStep(PECI_Step_Stop);
 #endif
-
 #if (TouchPad_only)
 	PowerOffClearTPPendingData();
 #endif
-
 	CLEAR_MASK(KBHISR,SYSF);
 	Ccb42_SYS_FLAG=0;
 	Hook_KBRSTON();
@@ -1968,7 +1941,6 @@ void S0_SXCommVar(void)
 	OEM_S0_SXCommVar();
 	CLEAR_MASK(u8Bios_Option_Mode,(bios_recovery_mode+bios_thm_mpm_mode+bios_fan_fullon));
 	u8Sys_Wake_Source = 0;
-
 #if (KB_CLICK_TWICE_WA)
 	SnapState               = 0x00;
 	SnapCnt                 = 0x00;
@@ -1976,7 +1948,6 @@ void S0_SXCommVar(void)
 	SnapKeyActive           = 0x00;
 	SnapKeyActiveTableEntry = 0x00;
 #endif
-
 	u8BAT_Critical_Time = 0;
 	u8Bat_Critical_Action = 0;
 	EnableConfigSmartCharger();
@@ -1995,13 +1966,12 @@ void S0_SXCommVar(void)
 	u8Cs_Entry_LedOff = 0;
 	u8Cs_Exit_SyncRTC = 0;
 #endif // HP_CONNECTEDSTANDBY
-
 	u8BIOS_SerrLED = 0;
 #if (TYPEC_PD_SUPPORT && Support_I2C_TRANSFER_TUNNEL)
 	pd_fw_update_start_stop(FALSE);
 #endif
-
 #if (TYPEC_PD_TYPE & TI_PD)
+
 	if (System_Pd_type == TI_PD)
 	{
 		Check_PD_BC12(PD_Port1);
@@ -2009,15 +1979,14 @@ void S0_SXCommVar(void)
 		Check_PD_BC12(PD_Port2);
 #endif
 	}
-#endif
 
+#endif
 #if (ITEMCU_UPDATE_SUPPORT)
 	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
 	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
 #endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
-
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8Sys_Ctrl1, thm_iec_62368);
 	u8CPU_Prochot_Cause,Safety_62368=0;
@@ -2031,30 +2000,23 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
-
 #ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
-
 	S0_SXCommVar();
-
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = S4S5FastTestDelayTime;
 #endif
-
 #if (EC_PORT_80H_OUT_DEBUG)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 	Disable_Any_Key_Irq();
 #endif
-
-//#if (EC_S5_ADC_OFF_SUPPORT)
-//	DACPDREG=0x03;
-//#endif
-
+	//#if (EC_S5_ADC_OFF_SUPPORT)
+	//	DACPDREG=0x03;
+	//#endif
 	CLEAR_MASK(u8Power_Flag2,quickweb_mode);
 	CLEAR_MASK(u8Power_Flag3,quick_web_en);
 	CLEAR_MASK(u8Uni_Status,local_sensor_fail);
@@ -2066,14 +2028,14 @@ UINT8 S0_S5Variable(void)
 
 	//SysRamDebug(0x42);
 	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_sensor);
-
 #if (HP_BAT_SAFETY_SUPPORT)
+
 	if (u8bBAT1_Rsoc <= 10)
 	{
 		CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
 	}
-#endif
 
+#endif
 	Led_Data = 0;
 	TP_EN_OFF_Low();                        // Disable T/P
 #if (ESPI_INTERFACE_SUPPORT)
@@ -2087,28 +2049,24 @@ UINT8 S0_S5Variable(void)
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
 #endif
-
 #if (IO8013_SUPPORT)
 	IOExtender_McuRst_On();
 #endif
-
 #if AMD_MUX_ERROR_SUPPORT
 	// Do error handle each time of S4/S5.
 	Reset_AMD_Error_Handle_Flags();
 #endif /* AMD_MUX_ERROR_SUPPORT */
-
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif
-
 #if (EC_PORT_80H_MAXIM6958_DEBUG)
 	MAX6958_init();
 #endif
-
 #if 0	// NLX
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE == IFX_PD))
+
 	if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en)
-		|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
+			|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 	{
 		u8PD_DoProc = OEM_Disable_PORT;
 		CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
@@ -2116,8 +2074,8 @@ UINT8 S0_S5Variable(void)
 
 #endif
 #endif
-
 #if (HP_LID_BAT_STORAGE_MODE)
+
 	// For sync BIOS SKU_ID with save value in EC eflash
 	if (IS_MASK_SET(u8Multiple_Sku,sku_6u) && (u8SKU_ID_From_SPI != 0x5A))
 	{
@@ -2139,10 +2097,10 @@ UINT8 S0_S5Variable(void)
 	}
 
 #endif
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
+	 */
+	return 1;
 }
 
 /*
@@ -2153,37 +2111,30 @@ UINT8 S0_S3Variable(void)
 	u8System_Pwr_State=SYSTEM_S3;
 	S0_SXCommVar();
 	SET_MASK(u8Power_Flag1,enter_sus);
-
 #if (EC_PORT_80H_DEBUG)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-
 #if (EC_S3_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = S3FastTestDelayTime;
 #endif
-
 #if (TouchPad_only)
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 	u8TP_WAKE_STATUS = 0;
 	u8TP_WAKE_STATUS2 = 0;
 #endif
 #endif
-
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);
-
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS3();
 #endif
-
 #ifdef UART_DEBUG
 	UartMsgEnterS0toS3();
 #endif
-    /* Only for consistancy of function type Change function type from
+	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-     */
-    return 1;
-
+	 */
+	return 1;
 }
 
 /*
@@ -2258,6 +2209,7 @@ void Oem_TriggerS5S0(void)
 void CheckSLP_S3(void)
 {
 	CLEAR_MASK(u8PowerSeq_Flag,slps3_on);
+
 	if (Read_SUSB())
 	{
 		SET_MASK(u8PowerSeq_Flag,slps3_on);
@@ -2297,10 +2249,13 @@ void DoPowerStatus(void)
 		switch (u8System_Pwr_State)
 		{
 		case SYSTEM_S0 :
-			#if 0
+#if 0
 			ITE_DBG00 = 0xAA;
-			while(ITE_DBG00);
-			#endif
+
+			while (ITE_DBG00);
+
+#endif
+
 			// for TPC and TPT
 			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
 			{
@@ -2323,12 +2278,12 @@ void DoPowerStatus(void)
 					Oem_DoTriggerS0S5(SC_S0SLPOff, KeepingRVCC);
 				}
 			}
+
 			break;
 
 		case SYSTEM_S3 :
 			Oem_DoTriggerS0S5(SC_S3S4SLPOff, TurnOffRVCC);
 			break;
-
 		}
 
 		break;
@@ -2419,7 +2374,6 @@ void Oem_TriggerS0S3(UINT8 cause)
 #ifdef UART_DEBUG
 	UartMsgPwrStateChg();
 #endif
-
 }
 
 /*
@@ -2477,10 +2431,12 @@ void Oem_TriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 {
 #if (EC_DISABLE_SHUTDOWN)
+
 	if (Read_ICT_TEST())
 	{
 		return;
 	}
+
 #endif
 
 	if (SystemIsS5 || SystemIsDS5)
@@ -2525,10 +2481,12 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 void Oem_RequestTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 {
 #if (EC_DISABLE_SHUTDOWN)
+
 	if (Read_ICT_TEST())
 	{
 		return;
 	}
+
 #endif
 
 	if (SystemIsS5 || SystemIsDS5)
@@ -2626,25 +2584,25 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 #if (HP_TWO_RTC_TIMER)
+
 	if ((SystemIsS5 || SystemIsDS5)
-		&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
-		&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
-		&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
-		&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-		|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac))
-		&& IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+			&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
+				&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake_in_ac)
+					|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac))
+				&& IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
 #else
 	if ((SystemIsS5 || SystemIsDS5)
-		&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
-		&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
-		&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
-		&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_intel_debug)))
+			&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_intel_debug)))
 #endif
 	{
 		DeepSleepGPIOCtrl();    // turn off S5_on
 		return (0);
 	}
-
 
 	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) != (Read_ACIN())) //Check ACIN delay is completed.
 	{
@@ -2652,7 +2610,7 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && (Read_ACIN())
-		&& IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))          // AC present
+			&& IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))          // AC present
 	{
 		result = 0x01;
 	}
@@ -2716,28 +2674,30 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 #if (Support_I2C_TRANSFER_TUNNEL)
-	if(IS_MASK_SET(u8System_Status,TBTUpdate))
+
+	if (IS_MASK_SET(u8System_Status,TBTUpdate))
 	{
 		/*
 		 * To avoid EC enter sleep when need update TBT
 		 */
 		result = 0x01;
 	}
-#endif
 
+#endif
 	/*
 	 * if(IS_MASK_SET(u8System_Status,TBTUpdate))	// add to avoid EC enter sleep when need update TBT
 	 * result = 0x01;
 	 */
 #ifdef HP_BAT_STORAGE_MODE
+
 	if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)) && (u8Bat_Storage_Ctrl != 0x00)
-		&& (SystemIsS4||SystemIsS5||SystemIsDS5))
+			&& (SystemIsS4||SystemIsS5||SystemIsDS5))
 	{
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8BSTG_Misc,ModeByBatS3Enter) || IS_MASK_SET(u8BSTG_Misc,ModeByBatS0)
-		|| IS_MASK_SET(u8BSTG_Misc,ModeByBatS3))
+			|| IS_MASK_SET(u8BSTG_Misc,ModeByBatS3))
 	{
 		result = 0x01;
 	}
@@ -2746,6 +2706,7 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		result = 0x01;
 	}
+
 #endif
 
 	if (result == 0x00)
@@ -2765,8 +2726,10 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		u8Delay_Slp_Time = 0x00;
 	}
+
 	/*DEBUG*/
 	PWRSEQ_RamDebug(result);
+
 	/*DEBUG*/
 	switch (result)
 	{
@@ -2830,7 +2793,6 @@ void EnterDeepSleep(void)
 #if (EXT3_WAKE_SUPPORT)
 	UINT32 u32_wake_time;
 #endif
-
 #ifdef UART_DEBUG
 	UartMsgEnterSleep();
 #endif
@@ -2851,7 +2813,6 @@ void EnterDeepSleep(void)
 	KSOH1 = 0xFF;
 	KSOH2 = 0xFF;
 	TurnOffAllLED();
-
 	CGCTRL1R = 0xFF;
 	CGCTRL2R = 0xFF;
 	CGCTRL3R = 0xFF;
@@ -2878,43 +2839,46 @@ void EnterDeepSleep(void)
 
 	if (SystemIsS3||SystemIsDS3)
 	{
-
 #if (EC_S3_ITPD_WAKE_SUPPORT)
+
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			EnableITPDWakeEvent();
 			EnableITPIntWakeEvent();
 		}
-#endif
 
+#endif
 #if (EC_S3_KBD_WAKE_SUPPORT)
+
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake) || IS_MASK_SET(u8Power_Flag2,quickweb_mode))
 		{
 			EnableIKBWakeEvent();
 		}
+
 #endif
 		//SUSB
-			EnableSLP_S3WakeEvent();
+		EnableSLP_S3WakeEvent();
 		//SUSC
-			EnableSLP_S4WakeEvent();
+		EnableSLP_S4WakeEvent();
 		//HWPG
-			EnableHWPGWakeEvent();
-
+		EnableHWPGWakeEvent();
 #if (IO8013_SUPPORT)
+
 		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
 		{
 			IOExtender_IntEnable();
 		}
+
 #endif
 	}
 	else if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
 #if (HP_TWO_RTC_TIMER)
-			|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-			&& IS_MASK_SET(u8Power_Flag1,adapter_in))
+			 || (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
+				 && IS_MASK_SET(u8Power_Flag1,adapter_in))
 #endif
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
 	{
 		//S4/S5 wake
 		//SUSC
@@ -2926,6 +2890,7 @@ void EnterDeepSleep(void)
 	 * wake up system every 120 second
 	 */
 #if (HP_LID_BAT_STORAGE_MODE)
+
 	if (!u8BSTG_Start_Time) // For auto storage mode
 	{
 		u32_wake_time = 120 * 32;
@@ -2936,47 +2901,46 @@ void EnterDeepSleep(void)
 		u16WakeSet_AutoStorage = (AutoStorageMode_Cnt - u8BSTG_Start_Time - 1) * 32;
 		u32_wake_time = (UINT32) u16WakeSet_AutoStorage;
 	}
+
 #else
 	u32_wake_time = 120 * 32;
 #endif
 	InitExternalTimer3(u32_wake_time);
 #endif
-
 #if (TYPEC_PD_SUPPORT)
 	EnablePD1AlertWakeEvent();
 #endif
-
 	ClearAllWUIStatus();
 	_nop_();
 	_nop_();
-
 #if (EC_RTC_TIMER_SUPPORT)
 	//  AC mode in DeepSleep, wake up system every 120 second
-
 #if (EXT3_WAKE_SUPPORT)
+
 	if (DeepSleepMode==0)
 	{
 		DeepSleepMode = 1;
+
 		if (!Read_ACIN())        // AC out
 		{
 			u8RTC_TimeBase_Changed = 0x01;
 		}
 	}
+
 #else
 	DeepSleepMode = 1;
 	u8RTC_TimeBase_Changed = 0x01;
 #endif
 #endif
-
 #if (EC_ELPM_SUPPORT)
 	// write clear event status (include XLP_OUT event)
 	ELPMSCSR = 0xF9;
+
 	if (!Read_ACIN()&&IS_LPM_WAKE_EC_OFF())
 	{
 #if (EC_ROM_LOG_SHUTDOWN_CODE)
 		OEM_ShutDownCauseUpdate();
 #endif
-
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 		LPMRTC_TimerSet(LPMRTC_CNTDOWN);
 #endif //Support_LPM_RTCtimer
@@ -2984,8 +2948,8 @@ void EnterDeepSleep(void)
 		// enter LPM
 		XLP_OUT_ENABLE();
 	}
-#endif //EC_ELPM_SUPPORT
 
+#endif //EC_ELPM_SUPPORT
 	EnableAllInterrupt();
 
 	if (IS_MASK_SET(IER1,Int_WKO25))		// INT14 Pwr-switch Interrupt been clear
@@ -3007,6 +2971,7 @@ void EnterDeepSleep(void)
 			RtcTimeCounter();
 		}
 		while (DeepSleepWakeUpIRQ==0);
+
 #endif
 	}
 
@@ -3051,22 +3016,19 @@ void EnterDeepSleep(void)
 	IER9=0x00;
 	IER10 = 0x00;
 	IER11 = 0x00;
-
 #if (EC_RTC_TIMER_SUPPORT)
 	SET_MASK(IER7, Int_ET2Intr);           // Enable external timer 2 interrupt
 #endif
-
 	ClearAllWUIStatus();
 	DisablePowerButtonWakeEvent();
 	DisableAdapterWakeEvent();
 	DisableLidWakeEvent();
 	DisableBatteryWakeEvent();         //  +20111101
-
 #if (EC_ELPM_SUPPORT)
 	Disable_WakeFromLPM_WAKE_EC();
 #endif //EC_ELPM_SUPPORT
-
 #if (ESPI_INTERFACE_SUPPORT)
+
 	//----------------------
 	// LPC Interface
 	//----------------------
@@ -3077,51 +3039,54 @@ void EnterDeepSleep(void)
 		CLEAR_MASK(IER0, Int_WKINTAD);			// Disable INT5
 		ISR0 = Int_WKINTAD; 					// Clear INT5 interrupt flag
 	}
+
 #endif
 
 	if (SystemIsS3||SystemIsDS3)
 	{
-
 #if (EC_S3_ITPD_WAKE_SUPPORT)
+
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			DisableITPDWakeEvent();
 			DisableITPIntWakeEvent();
 		}
-#endif
 
+#endif
 #if (EC_S3_KBD_WAKE_SUPPORT)
+
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake) || IS_MASK_SET(u8Power_Flag2,quickweb_mode))
 		{
 			DisableIKBWakeEvent();
 		}
+
 #endif
 		//SUSB
-			DisableSLP_S3WakeEvent();
+		DisableSLP_S3WakeEvent();
 		//SUSC
-			DisableSLP_S4WakeEvent();
+		DisableSLP_S4WakeEvent();
 		//HWPG
-			DisableHWPGWakeEvent();
-
-
+		DisableHWPGWakeEvent();
 #if (IO8013_SUPPORT)
+
 		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
 		{
 			IOExtender_IntDisable();
 		}
+
 #endif
 	}
 	else if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
 #if (HP_TWO_RTC_TIMER)
-			|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-			&& (IS_MASK_SET(u8Power_Flag1,adapter_in)))
+			 || (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
+				 && (IS_MASK_SET(u8Power_Flag1,adapter_in)))
 #endif
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
-			|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)
+			 || IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug))
 	{
 		//SUSC
-			DisableSLP_S4WakeEvent();
+		DisableSLP_S4WakeEvent();
 	}
 
 #if (TYPEC_PD_SUPPORT)
@@ -3130,24 +3095,22 @@ void EnterDeepSleep(void)
 	CGCTRL1R = 0x00;
 	CGCTRL2R = 0x00;
 	CGCTRL3R = 0x00;
-
 #if (EC_ADC_SUPPORT)
 	EnableAdcChannel(); // enable ADC
 #endif
-
-//#if (EC_S5_ADC_OFF_SUPPORT)
-//	if (ExternalTimerIRQ)
-//	{
-//	}
-//	else
-//	{
-//		DACPDREG=0x00;      // enable DAC
-//	}
-//#else
-//	DACPDREG=0x00;          // enable DAC
-//#endif
-
+	//#if (EC_S5_ADC_OFF_SUPPORT)
+	//	if (ExternalTimerIRQ)
+	//	{
+	//	}
+	//	else
+	//	{
+	//		DACPDREG=0x00;      // enable DAC
+	//	}
+	//#else
+	//	DACPDREG=0x00;          // enable DAC
+	//#endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
+
 	if ((SystemIsS5|| SystemIsDS5) && ExternalTimerIRQ)
 	{
 	}
@@ -3155,15 +3118,14 @@ void EnterDeepSleep(void)
 	{
 		Enable_Any_Key_Irq();   // Enable Keyboard
 	}
+
 #else
 	Enable_Any_Key_Irq();   // Enable Keyboard
 #endif
-
 	Init_Timers();
-
 #if (EXT3_WAKE_SUPPORT)
 #if (BAT_CHARGER_SUPPORT)
-		Bat1DataManager();     //re-load battery information form guage IC
+	Bat1DataManager();     //re-load battery information form guage IC
 #endif
 #endif
 
@@ -3198,18 +3160,22 @@ void EnterDeepSleep(void)
 	if (SystemIsS3||SystemIsDS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
+
 		if (IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
 		{
 			//PS2Deviceactive();
 		}
+
 #endif
 	}
 
 #ifdef KB_HW_KeyScan
+
 	if (IS_MASK_SET(SDSR, SDV))
 	{
 		F_Service_KEY = 1;
 	}
+
 #endif
 }
 #endif
@@ -3291,12 +3257,12 @@ void CheckAutoS5S0(void)
 void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
-		&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
-		&& ((u8bBAT1_Rsoc > u8BAT_S3Wake_Cap)
-		&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
-		&& (!CheckSystemAdpTooSmall_PWR_ON())
-//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
-		&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
+			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
+			&& ((u8bBAT1_Rsoc > u8BAT_S3Wake_Cap)
+				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& (!CheckSystemAdpTooSmall_PWR_ON())
+			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
+			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
 	{
 		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 		{
@@ -3386,28 +3352,26 @@ void Hook_LPCRST(void)
 	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));
 	CLEAR_MASK(u8HP_WMI0,(sensor_act1+sensor_act2));
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
-
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
-
 #if (ITEMCU_UPDATE_SUPPORT)
 	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
 	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
 #endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
-
 #if (HP_BLT_SUPPORT)
+
 	if (u8Sleep_Type != 0x03)
 	{
 		// If system status is not resume form S3!!
 		BatteryAlertMessage();
 	}
-#endif
 
+#endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
 #endif
@@ -3457,7 +3421,6 @@ void SystemStateManager(void)
 		MonitorGPUPG();
 #endif
 		break;
-
 
 	case SYSTEM_S3:
 		CheckPowerState();
@@ -3622,7 +3585,7 @@ void CheckSBPowerButton(void)
 void DeepSleepGPIOCtrl(void)
 {
 	if ((SystemNotDS5)
-		&& (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On)))
+			&& (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On)))
 	{
 		PWRSEQ_RamDebug(0x62);
 		SetPowerSeqStep(SYSTEM_S5_pG3);
@@ -3719,20 +3682,20 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
 		if (--u16Dealy_Prime_Off==0x00)
 		{
 			if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
-				|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+					|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
 #if (HP_TWO_RTC_TIMER)
-				|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-				&& IS_MASK_SET(u8Power_Flag1,adapter_in))
+					|| (IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac)
+						&& IS_MASK_SET(u8Power_Flag1,adapter_in))
 #endif
-				|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug)
-				|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake))
+					|| IS_MASK_SET(u8EC_PState_Wake,ec_intel_debug)
+					|| IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake))
 			{
 				/* Keep PCH power to wakeup system */
 			}
 			else
 			{
 				if ((SystemNotDS5)
-					&& (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On)))
+						&& (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On)))
 				{
 					PWRSEQ_RamDebug(0x61);
 					SetPowerSeqStep(SYSTEM_S5_pG3);
@@ -3811,7 +3774,6 @@ void ThermistorHibernation(void)
 	{
 		if (IS_MASK_SET(u8Event_Status,evt_lid))
 		{
-
 			if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 			{
 				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
@@ -3943,7 +3905,6 @@ void Thermistor62368Protection(void)
 	{
 		return;
 	}
-
 
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
@@ -4399,18 +4360,16 @@ void WA_Monitor_SLP_S4(void)
 			EC_ACK_eSPI_Reset();
 #endif
 		}
+
 		EnableECWaitTimer(50);
-
 		_nop_();
 		_nop_();
 		_nop_();
 		_nop_();
-
 
 		while ((CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF) && (IS_MASK_SET(GPDRD,BIT0))); // check SLP_S4 or time-out
 
 		StopECWaitTimer();
-
 
 		if (IS_MASK_CLEAR(GPDRD,BIT0))  // check SLP_S4 is low
 		{
@@ -4510,7 +4469,7 @@ void Oem_CamCtrl(void)
 
 void DisablePowerButton(void)
 {
-	switch(u8BIOS_Cmd)
+	switch (u8BIOS_Cmd)
 	{
 	case 0x5E :
 		/* for BIOS flash process need turn on Fan to avoid thermal shutdown!! */

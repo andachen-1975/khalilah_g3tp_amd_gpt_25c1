@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_LPC)
-#define ECLPC_RamDebug(x)	RamDebug(x)
+	#define ECLPC_RamDebug(x)	RamDebug(x)
 #else
-#define ECLPC_RamDebug(x)   {}
+	#define ECLPC_RamDebug(x)   {}
 #endif
 
 /*
@@ -45,8 +45,8 @@
 void HLPC_Protect0Mode(UINT8 mode)
 {
 	if (mode==ProtectMode_ReadProtection ||
-		mode==ProtectMode_WriteProtection ||
-		mode==ProtectMode_RWProtection)
+			mode==ProtectMode_WriteProtection ||
+			mode==ProtectMode_RWProtection)
 	{
 		P0ZR|=mode;
 	}
@@ -66,8 +66,8 @@ void HLPC_Protect0Size(UINT8 size)
 void HLPC_Protect1Mode(UINT8 mode)
 {
 	if (mode==ProtectMode_ReadProtection ||
-		mode==ProtectMode_WriteProtection ||
-		mode==ProtectMode_RWProtection)
+			mode==ProtectMode_WriteProtection ||
+			mode==ProtectMode_RWProtection)
 	{
 		P1ZR|=mode;
 	}
@@ -87,8 +87,8 @@ void HLPC_Protect1Size(UINT8 size)
 void HLPC_Protect2Mode(UINT8 mode)
 {
 	if (mode==ProtectMode_ReadProtection ||
-		mode==ProtectMode_WriteProtection ||
-		mode==ProtectMode_RWProtection)
+			mode==ProtectMode_WriteProtection ||
+			mode==ProtectMode_RWProtection)
 	{
 		P2ZR|=mode;
 	}
@@ -108,8 +108,8 @@ void HLPC_Protect2Size(UINT8 size)
 void HLPC_Protect3Mode(UINT8 mode)
 {
 	if (mode==ProtectMode_ReadProtection ||
-		mode==ProtectMode_WriteProtection ||
-		mode==ProtectMode_RWProtection)
+			mode==ProtectMode_WriteProtection ||
+			mode==ProtectMode_RWProtection)
 	{
 		P3ZR|=mode;
 	}
@@ -280,7 +280,6 @@ void LpcResetService(void)
 #if (LPCRST_WUI4_Support)
 		/* Enable WUI4 */
 		//SET_MASK(WUENR2, BIT4);
-
 		/* Enable WU4 interrupt */
 		SET_MASK(IER2, BIT1);
 #endif

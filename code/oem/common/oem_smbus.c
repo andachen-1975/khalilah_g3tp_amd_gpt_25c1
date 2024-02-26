@@ -22,9 +22,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if (DEBUG_SMBUS)
-#define SMBUS_RamDebug(x)      RamDebug(x)
+	#define SMBUS_RamDebug(x)      RamDebug(x)
 #else
-#define SMBUS_RamDebug(x)      {}
+	#define SMBUS_RamDebug(x)      {}
 #endif
 
 
@@ -101,11 +101,10 @@ void Hook_Temperature(void)
 #if (HP_BLTE_BEHAVIOR)
 	UINT16 Caltmp;
 #endif /*(HP_BLTE_BEHAVIOR)*/
-
 	u8BAT1_Temp_L = (UINT8)u16BAT1_Temp;
 	u8BAT1_Temp_H = (UINT8)(u16BAT1_Temp >> 8);
-
 #if (HP_BLTE_BEHAVIOR)
+
 	if (IS_MASK_SET(u8BAT1_Misc5,BAT_LowTempEnv))
 	{
 		if (u16BAT1_Temp > T_SMB_10)
@@ -129,6 +128,7 @@ void Hook_Temperature(void)
 			SET_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 		}
 	}
+
 #endif /*(HP_BLTE_BEHAVIOR)*/
 }
 
@@ -136,8 +136,8 @@ void Hook_Status(void)
 {
 	u8BAT1_Sta_L = (UINT8)u16BAT1_Status;
 	u8BAT1_Sta_H = (UINT8)(u16BAT1_Status>>8);
-
 #if (HP_BAT_CARE_SUPPORT)
+
 	/* swelling issue */
 	if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
 	{
@@ -146,9 +146,10 @@ void Hook_Status(void)
 			SET_MASK(u8HP_Sys_Flag,HP_FullyCharged);
 		}
 	}
-#endif
 
+#endif
 #if (HP_BLT_SUPPORT)
+
 	if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
 	{
 		if (IS_MASK_SET(u8BAT1_Ctrl3,bat_low_temp))
@@ -159,6 +160,7 @@ void Hook_Status(void)
 			BatLowTempBehavior();
 		}
 	}
+
 #endif
 }
 
@@ -172,8 +174,8 @@ void Hook_ChgCurrent(void)
 {
 	u8BAT1_Chg_Curr_L = (UINT8)u16BAT1_Chg_Curr;
 	u8BAT1_Chg_Curr_H = (UINT8)(u16BAT1_Chg_Curr>>8);
-
 #if (IR_SENSOR_SUPPORT && TYPEC_PD_CHARGER)
+
 	if (u8Thermistor_Temp_Step <((sizeof(THERMISTOR_TEMP_TBL)/sizeof(Thermistor))-1))
 	{
 		if (u8IR_Sensor_Temp> THERMISTOR_TEMP_TBL[u8Thermistor_Temp_Step].TFanOn)
@@ -199,6 +201,7 @@ void Hook_ChgCurrent(void)
 			{
 				u16BAT1_Chg_Curr = ((u16BAT1_DCap * 7)/ 10);
 			}
+
 			break;
 
 		case 0x01:
@@ -206,6 +209,7 @@ void Hook_ChgCurrent(void)
 			{
 				u16BAT1_Chg_Curr = ((u16BAT1_DCap * 5)/ 10);
 			}
+
 			break;
 
 		default:
@@ -213,12 +217,14 @@ void Hook_ChgCurrent(void)
 			{
 				u16BAT1_Chg_Curr = ((u16BAT1_DCap * 7)/ 10);
 			}
+
 			break;
 		}
 	}
 	else
 	{
 		ada = 0;
+
 		if ((IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) && (u8Adapter_Id <= ADP_BARL_90W)))
 		{
 			ada = 1;
@@ -243,6 +249,7 @@ void Hook_ChgCurrent(void)
 			}
 		}
 	}
+
 #endif
 }
 
@@ -258,17 +265,17 @@ void Hook_DesignCap(void)
 
 void Hook_DesignVolt(void)
 {
-
 }
 
 void Hook_FullCap(void)
 {
 	/*
- 	 * FCC change update FCC to OS
- 	 */
+	 * FCC change update FCC to OS
+	 */
 	if (u16BAT1_FCC_Last != u16BAT1_FCC)
 	{
 		u8BAT1_FCC_Chg_Time++;
+
 		if (u8BAT1_FCC_Chg_Time > T_BAT_FULL_LIMIT)
 		{
 			/* don't update FCC when RSOC < 20% */
@@ -277,6 +284,7 @@ void Hook_FullCap(void)
 				u16BAT1_FCC_Last = u16BAT1_FCC;
 				ECQEvent(Q_UPDATE_FCC, SCIMODE_NORMAL);
 			}
+
 			u8BAT1_FCC_Chg_Time = 0;
 		}
 	}
@@ -344,7 +352,7 @@ void Hook_ManuName(void)
 {
 	UINT8 index;
 
-	for(index=0;index<11;index++)
+	for (index=0; index<11; index++)
 	{
 		BAT1_Type_Buf[index]=BAT1_MName[index];
 	}
@@ -359,7 +367,6 @@ void Hook_CellVolt(void)
 		if (u8Cell_Count>=4)
 		{
 			u8Cell_Count=0;
-
 			/* Found the max cell voltage in u16Cell_Max_Volt */
 			(u16Cell3_Volt>=u16Cell2_Volt)?(u16Cell_Max_Volt=u16Cell3_Volt):(u16Cell_Max_Volt=u16Cell2_Volt);
 
@@ -379,7 +386,6 @@ void Hook_CellVolt(void)
 		if (u8Cell_Count>=3)
 		{
 			u8Cell_Count=0;
-
 			/* Found the max cell voltage in u16Cell_Max_Volt */
 			(u16Cell3_Volt>=u16Cell2_Volt)?(u16Cell_Max_Volt=u16Cell3_Volt):(u16Cell_Max_Volt=u16Cell2_Volt);
 
@@ -564,7 +570,6 @@ void Hook_PollCPU(void)
 
 void HookWriteChgIC(void)
 {
-
 }
 
 void HookChgFail(void)
@@ -593,49 +598,49 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 
 #if (BAT_CHARGER_SUPPORT)
 	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL1V,	(UINT8 *)&U16Cell1_Volt,		F_Bat_Cell1_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL2V,   (UINT8 *)&u16Cell2_Volt,   	F_Bat_Cell2_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL3V,   (UINT8 *)&u16Cell3_Volt,   	F_Bat_Cell3_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL4V,   (UINT8 *)&u16Cell4_Volt,   	F_Bat_Cell4_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CURRENT,  (UINT8 *)&u16BAT1_Current, 	F_Bat_Curr,     &u8SMBus1_Flag3,   Hook_Current,       Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_VOLT,     (UINT8 *)&u16BAT1_Voltage,    F_Bat_Volt,      &u8SMBus1_Flag3,   Hook_Voltage,       Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_TEMP,     (UINT8 *)&u16BAT1_Temp,    	F_Bat_Temp,      &u8SMBus1_Flag3,   Hook_Temperature,   Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_BATSTS,   (UINT8 *)&u16BAT1_Status, 	F_Bat_Status,     &u8SMBus1_Flag3,   Hook_Status,        Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_I,  	(UINT8 *)&u16BAT1_Chg_Curr,		F_Bat_Chg_Curr,        &u8SMBus1_Flag3,   Hook_ChgCurrent,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_VOLT, (UINT8 *)&u16BAT1_Chg_Volt,   	F_Bat_Chg_Volt,        &u8SMBus1_Flag3,   Hook_ChgVoltage,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DCAP,     (UINT8 *)&u16BAT1_DCap,		F_Bat_Dsg_Curr,        &u8SMBus1_Flag3,   Hook_DesignCap,     Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DVOLT,    (UINT8 *)&u16BAT1_DVolt,   	F_Bat_Dsg_Volt,        &u8SMBus1_Flag3,   Hook_DesignVolt,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_FCCAP,    (UINT8 *)&u16BAT1_FCC,   		F_Bat_Full_Cap,   &u8SMBus1_Flag4,   Hook_FullCap,       Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL1V,	(UINT8 *) &U16Cell1_Volt,		F_Bat_Cell1_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL2V, (UINT8 *) &u16Cell2_Volt,   	F_Bat_Cell2_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL3V, (UINT8 *) &u16Cell3_Volt,   	F_Bat_Cell3_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL4V, (UINT8 *) &u16Cell4_Volt,   	F_Bat_Cell4_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CURRENT, (UINT8 *) &u16BAT1_Current, 	F_Bat_Curr,     &u8SMBus1_Flag3,   Hook_Current,       Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_VOLT, (UINT8 *) &u16BAT1_Voltage,    F_Bat_Volt,      &u8SMBus1_Flag3,   Hook_Voltage,       Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_TEMP, (UINT8 *) &u16BAT1_Temp,    	F_Bat_Temp,      &u8SMBus1_Flag3,   Hook_Temperature,   Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_BATSTS, (UINT8 *) &u16BAT1_Status, 	F_Bat_Status,     &u8SMBus1_Flag3,   Hook_Status,        Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_I,	(UINT8 *) &u16BAT1_Chg_Curr,		F_Bat_Chg_Curr,        &u8SMBus1_Flag3,   Hook_ChgCurrent,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_VOLT, (UINT8 *) &u16BAT1_Chg_Volt,   	F_Bat_Chg_Volt,        &u8SMBus1_Flag3,   Hook_ChgVoltage,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DCAP, (UINT8 *) &u16BAT1_DCap,		F_Bat_Dsg_Curr,        &u8SMBus1_Flag3,   Hook_DesignCap,     Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DVOLT, (UINT8 *) &u16BAT1_DVolt,   	F_Bat_Dsg_Volt,        &u8SMBus1_Flag3,   Hook_DesignVolt,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_FCCAP, (UINT8 *) &u16BAT1_FCC,   		F_Bat_Full_Cap,   &u8SMBus1_Flag4,   Hook_FullCap,       Error_BAT1,  0x00    },
 	{ Cmd_ReadByte,     SmBat_Addr,     C_RSOC,     &u8BAT1_RSOC_L,      		F_Bat_RSOC,      &u8SMBus1_Flag4,   Hook_RSOC,          Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_RMCAP,    (UINT8 *)&u16BAT1_RmCap,   	F_Bat_Rem_Cap,       &u8SMBus1_Flag4,   Hook_RMCap,         Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CYCLE,    (UINT8 *)&u16BAT1_Cycle_Count, F_Bat_Cycle_Count,&u8SMBus1_Flag4,   Hook_CycleCount,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_MAX_ERR,  (UINT8 *)&BAT1_MaxErr,  	F_Bat_Max_Error,  &u8SMBus1_Flag2,   Hook_Null,      	 Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE,  	(UINT8 *)&BAT1_Date,  		F_Bat_Date,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,  	(UINT8 *)&BAT1_Spec,  		F_Bat_Spec,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,  	(UINT8 *)&BAT1_Chem,  		F_Bat_Chem,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,  	(UINT8 *)&BAT1_DName,  		F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,  	(UINT8 *)&BAT1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,  	(UINT8 *)&BAT1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_INPUT_C,  (UINT8 *)&u16SBC_Input_Current,  	F_SBC_IC_Watt,  &u8SMBus1_Flag6,   HookWriteChgIC,     HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_SYS_VOLT, (UINT8 *)&u16SBC_SYS_Voltage,  F_SBC_Sys_Volt,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_VOLT, (UINT8 *)&u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,    &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_I, 	(UINT8 *)&u16SBC_Charge_Current,  	F_SBC_Chhg_Curr,    &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_AC_PHOT,  (UINT8 *)&u16SBC_AC_Prochot, 	F_SBC_AC_Prochot,     &u8SMBus1_Flag6,   Hook_Null,     	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_DC_PHOT, 	(UINT8 *)&u16SBC_DC_Prochot, 	F_SBC_DC_Prochot,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_AC_LIM2, 	(UINT8 *)&u16SBC_AC_Limit2, 	F_SBC_AC_Lim2,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT1, (UINT8 *)&u16SBC_Control1, 	F_SBC_Set_Opt1,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT2, (UINT8 *)&u16SBC_Control2, 	F_SBC_Set_Opt2,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
-	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT3, (UINT8 *)&u16SBC_Control3, 	F_SBC_Set_Opt3,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_INPUT_C,  (UINT8 *)&u16SBC_R_IN_Current,  F_SBC_Get_Inp_Curr,  &u8SMBus1_Flag9,   Hook_Null,     	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_SYS_VOLT, (UINT8 *)&u16SBC_R_SYS_Voltage,  F_SBC_Get_SYS_V, &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_VOLT, (UINT8 *)&u16SBC_R_Chg_Voltage, F_SBC_Get_Chg_Volt,  &u8SMBus1_Flag9,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_I, 	(UINT8 *)&u16SBC_R_Chg_Current, F_SBC_Get_Chg_Curr,  &u8SMBus1_Flag9,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_AC_PHOT,  (UINT8 *)&u16SBC_R_AC_Prochot, F_SBC_Get_AC_PH,  &u8SMBus1_Flag8,   Hook_Null,     	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_DC_PHOT, 	(UINT8 *)&u16SBC_R_DC_Prochot, F_SBC_Get_DC_PH,  &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_AC_LIM2, 	(UINT8 *)&u16SBC_R_AC_Limit2, F_SBC_Get_AC_Lim2,   &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT1, (UINT8 *)&u16SBC_R_Control1, F_SBC_Get_Opt1,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT2, (UINT8 *)&u16SBC_R_Control2, F_SBC_Get_Opt2,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
-	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT3, (UINT8 *)&u16SBC_R_Control3, F_SBC_Get_Opt3,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_RMCAP, (UINT8 *) &u16BAT1_RmCap,   	F_Bat_Rem_Cap,       &u8SMBus1_Flag4,   Hook_RMCap,         Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CYCLE, (UINT8 *) &u16BAT1_Cycle_Count, F_Bat_Cycle_Count,&u8SMBus1_Flag4,   Hook_CycleCount,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_MAX_ERR, (UINT8 *) &BAT1_MaxErr,  	F_Bat_Max_Error,  &u8SMBus1_Flag2,   Hook_Null,      	 Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE,	(UINT8 *) &BAT1_Date,  		F_Bat_Date,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,	(UINT8 *) &BAT1_Spec,  		F_Bat_Spec,  	   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,	(UINT8 *) &BAT1_Chem,  		F_Bat_Chem,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,	(UINT8 *) &BAT1_DName,  		F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,	(UINT8 *) &BAT1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,	(UINT8 *) &BAT1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_INPUT_C, (UINT8 *) &u16SBC_Input_Current,  	F_SBC_IC_Watt,  &u8SMBus1_Flag6,   HookWriteChgIC,     HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_SYS_VOLT, (UINT8 *) &u16SBC_SYS_Voltage,  F_SBC_Sys_Volt,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_VOLT, (UINT8 *) &u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,    &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_SBC_Chhg_Curr,    &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_AC_PHOT, (UINT8 *) &u16SBC_AC_Prochot, 	F_SBC_AC_Prochot,     &u8SMBus1_Flag6,   Hook_Null,     	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot, 	F_SBC_DC_Prochot,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_AC_LIM2,	(UINT8 *) &u16SBC_AC_Limit2, 	F_SBC_AC_Lim2,     &u8SMBus1_Flag6,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT1, (UINT8 *) &u16SBC_Control1, 	F_SBC_Set_Opt1,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT2, (UINT8 *) &u16SBC_Control2, 	F_SBC_Set_Opt2,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_WriteWord,    Charger_Addr,   C_CHG_OPT3, (UINT8 *) &u16SBC_Control3, 	F_SBC_Set_Opt3,   &u8SMBus1_Flag7,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_INPUT_C, (UINT8 *) &u16SBC_R_IN_Current,  F_SBC_Get_Inp_Curr,  &u8SMBus1_Flag9,   Hook_Null,     	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_SYS_VOLT, (UINT8 *) &u16SBC_R_SYS_Voltage,  F_SBC_Get_SYS_V, &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_VOLT, (UINT8 *) &u16SBC_R_Chg_Voltage, F_SBC_Get_Chg_Volt,  &u8SMBus1_Flag9,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_I,	(UINT8 *) &u16SBC_R_Chg_Current, F_SBC_Get_Chg_Curr,  &u8SMBus1_Flag9,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_AC_PHOT, (UINT8 *) &u16SBC_R_AC_Prochot, F_SBC_Get_AC_PH,  &u8SMBus1_Flag8,   Hook_Null,     	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot, F_SBC_Get_DC_PH,  &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_AC_LIM2,	(UINT8 *) &u16SBC_R_AC_Limit2, F_SBC_Get_AC_Lim2,   &u8SMBus1_Flag8,   Hook_Null,      	 HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT1, (UINT8 *) &u16SBC_R_Control1, F_SBC_Get_Opt1,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT2, (UINT8 *) &u16SBC_R_Control2, F_SBC_Get_Opt2,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
+	{ Cmd_ReadWord,     Charger_Addr,   C_CHG_OPT3, (UINT8 *) &u16SBC_R_Control3, F_SBC_Get_Opt3,    &u8SMBus1_Flag8,   Hook_Null,          HookChgFail, 0x00    },
 #endif
 	//For I2C used
 	/*  SMBus protocol  Addr        ID Index	Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
@@ -774,7 +779,6 @@ void Hook_GetSMBusReadBlockByteCount(UINT8 rblk_bc)
 {
 	/* For ACPI SMBus EC SMB1 Block Count register */
 	u8SMbus_Byte_Count = rblk_bc;
-
 	/* 3C17 Battery Counterfeit */
 }
 
@@ -793,7 +797,6 @@ void ClearSMBus2Variables(void)
 	u8I2C2_Wr_Len=0x00;
 	u8SMBus2_Counter=0x00;
 	u8SMBus2_Index=0x00;
-
 	/* SM BUS #3 */
 	CLEAR_MASK(IER0,Int_SMBUS3);
 	IER0 = Int_SMBUS3;
@@ -869,7 +872,6 @@ void SMBusCenterSelection(UINT8 channel)
 	UINT8 smbus_flag;
 	UINT8 smbus_protocol;
 	UINT8 i2ctbid;
-
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 
 	if (*SMBUS_CTRL_TBL[channel].inusing !=0x00)
@@ -936,6 +938,7 @@ void SMBusCenterSelection(UINT8 channel)
 			{
 				smbus_flag=0x01;    /* Need service. */
 			}
+
 			break;
 
 		case SMbusCh2:              /* Channel 2 */
@@ -943,6 +946,7 @@ void SMBusCenterSelection(UINT8 channel)
 			{
 				smbus_flag=0x01;    /* Need service. */
 			}
+
 			break;
 
 		case SMbusCh3:              /* Channel 3 */
@@ -950,6 +954,7 @@ void SMBusCenterSelection(UINT8 channel)
 			{
 				smbus_flag=0x01;    /* Need service. */
 			}
+
 			break;
 
 		case SMbusCh4:              /* Channel 4 */
@@ -957,6 +962,7 @@ void SMBusCenterSelection(UINT8 channel)
 			{
 				smbus_flag=0x01;    /* Need service. */
 			}
+
 			break;
 
 		default:
@@ -1024,6 +1030,7 @@ void SMBusCenterSelection(UINT8 channel)
 						*SMBUS_CTRL_TBL[channel].inusing=0x00;
 					}
 				}
+
 				break;
 
 			case SMbusCh2:
@@ -1062,6 +1069,7 @@ void SMBusCenterSelection(UINT8 channel)
 						return;
 					}
 				}
+
 				break;
 
 			case SMbusCh3:
@@ -1099,6 +1107,7 @@ void SMBusCenterSelection(UINT8 channel)
 						*SMBUS_CTRL_TBL[channel].inusing=0x00;
 					}
 				}
+
 				break;
 
 			case SMbusCh4:
@@ -1136,6 +1145,7 @@ void SMBusCenterSelection(UINT8 channel)
 						*SMBUS_CTRL_TBL[channel].inusing=0x00;
 					}
 				}
+
 				break;
 
 			default:
@@ -1153,75 +1163,88 @@ void SMBusCenterSelection(UINT8 channel)
 
 			case Cmd_SendByte:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollSMBusSendByte(channel,u8EC_SMBusAddr,u8EC_SMBusCmd);
 				}
 				else
 				{
 					PollSMBusSendByte(channel,smbus_address,smbus_cmd);
 				}
+
 				break;
 
 			case Cmd_RecvByte:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollSMBusReceiveByte(channel,u8EC_SMBusAddr);
 				}
 				else
 				{
 					PollSMBusReceiveByte(channel,smbus_address);
 				}
+
 				break;
 
 			case Cmd_ReadByte:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollReadSMBusByte(channel,u8EC_SMBusAddr,u8EC_SMBusCmd);
 				}
 				else
 				{
 					PollReadSMBusByte(channel,smbus_address,smbus_cmd);
 				}
+
 				break;
 
 			case Cmd_WriteByte:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollWriteSMBusByte(channel,u8EC_SMBusAddr,u8EC_SMBusCmd,DB_SMBusData[0]);
 				}
 				else
 				{
 					PollWriteSMBusByte(channel,smbus_address,smbus_cmd,*smbus_data);
 				}
+
 				break;
 
 			case Cmd_ReadWord:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollReadSMBusWord(channel,u8EC_SMBusAddr,u8EC_SMBusCmd);
 				}
 				else
 				{
 					PollReadSMBusWord(channel,smbus_address,smbus_cmd);
 				}
+
 				break;
 
 			case Cmd_WriteWord:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					PollWriteSMBusWord(channel,u8EC_SMBusAddr,u8EC_SMBusCmd,DB_SMBusData[0],DB_SMBusData[1]);
 				}
 				else
 				{
 					PollWriteSMBusWord(channel,smbus_address,smbus_cmd,*(UINT8*)smbus_data,*(UINT8*)(smbus_data+1));
 				}
+
 				break;
 
 			case Cmd_ReadBlock:
 				*SMBUS_CTRL_TBL[channel].bytecount = 0x00;
 
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					u8EC_SMBusBCount = 0x00;
 					PollReadSMBusBlock(channel,u8EC_SMBusAddr,u8EC_SMBusCmd);
 				}
@@ -1229,11 +1252,13 @@ void SMBusCenterSelection(UINT8 channel)
 				{
 					PollReadSMBusBlock(channel,smbus_address,smbus_cmd);
 				}
+
 				break;
 
 			case Cmd_WriteBlock:
 				if (smbus_address==0x01)
-				{	/* Debug mode, for SMBus utility */
+				{
+					/* Debug mode, for SMBus utility */
 					*SMBUS_CTRL_TBL[channel].bytecount = u8EC_SMBusBCount;
 					PollWriteSMBusBlock(channel,u8EC_SMBusAddr,u8EC_SMBusCmd,u8EC_SMBusBCount);
 				}
@@ -1242,22 +1267,26 @@ void SMBusCenterSelection(UINT8 channel)
 					*SMBUS_CTRL_TBL[channel].bytecount = smbus_Bcunt;
 					PollWriteSMBusBlock(channel,smbus_address,smbus_cmd,smbus_Bcunt);
 				}
+
 				break;
 
 			case Cmd_I2cCompatible:
 				if ((smbus_address==0xff) || (smbus_address==0x01))
 				{
-					switch(channel)
+					switch (channel)
 					{
 					case SMbusCh1 :
 						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C1_Wr_Len,u8I2C1_Rd_Len,&i2C_Ch1WrBuf[0],&i2C_Ch1RdBuf[0]);
 						break;
+
 					case SMbusCh2 :
 						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C2_Wr_Len,u8I2C2_Rd_Len,&i2C_Ch2WrBuf[0],&i2C_Ch2RdBuf[0]);
 						break;
+
 					case SMbusCh3 :
 						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C3_Wr_Len,u8I2C3_Rd_Len,&i2C_Ch3WrBuf[0],&i2C_Ch3RdBuf[0]);
 						break;
+
 					case SMbusCh4 :
 						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C4_Wr_Len,u8I2C4_Rd_Len,&i2C_Ch4WrBuf[0],&i2C_Ch4RdBuf[0]);
 						break;
@@ -1265,22 +1294,26 @@ void SMBusCenterSelection(UINT8 channel)
 				}
 				else
 				{
-					switch(channel)
+					switch (channel)
 					{
 					case SMbusCh1 :
 						PollRwI2cCompatible(channel,smbus_address,u8I2C1_Wr_Len,u8I2C1_Rd_Len,(UINT8 *)SMBus1_BlockPtr[0],(UINT8 *)SMBus1_BlockPtr2[0]);
 						break;
+
 					case SMbusCh2 :
 						PollRwI2cCompatible(channel,smbus_address,u8I2C2_Wr_Len,u8I2C2_Rd_Len,(UINT8 *)SMBus2_BlockPtr[0],(UINT8 *)SMBus2_BlockPtr2[0]);
 						break;
+
 					case SMbusCh3 :
 						PollRwI2cCompatible(channel,smbus_address,u8I2C3_Wr_Len,u8I2C3_Rd_Len,(UINT8 *)SMBus3_BlockPtr[0],(UINT8 *)SMBus3_BlockPtr2[0]);
 						break;
+
 					case SMbusCh4 :
 						PollRwI2cCompatible(channel,smbus_address,u8I2C4_Wr_Len,u8I2C4_Rd_Len,(UINT8 *)SMBus4_BlockPtr[0],(UINT8 *)SMBus4_BlockPtr2[0]);
 						break;
 					}
 				}
+
 				break;
 
 			default:
@@ -1310,14 +1343,13 @@ void SMBusCenter(void)
 void WaitSMBusCHxFree(BYTE channel)
 {
 	UINT8 tempSMBusindex;
-
 	EnableECWaitTimer(30);
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 
 	while (*SMBUS_CTRL_TBL[channel].inusing !=0x00)
 	{
 		if ((*SMBUS_CTRL_TBL[channel].serviceflag == SMBus_NeedService)||
-			(IS_MASK_SET(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag)&&IS_MASK_SET(*asSMBus[channel].SMBusISR, asSMBus[channel].IERFlag)))
+				(IS_MASK_SET(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag)&&IS_MASK_SET(*asSMBus[channel].SMBusISR, asSMBus[channel].IERFlag)))
 		{
 			CLEAR_MASK(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag);
 			*asSMBus[channel].SMBusISR = asSMBus[channel].IERFlag;
@@ -1329,6 +1361,7 @@ void WaitSMBusCHxFree(BYTE channel)
 			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
 			{
 				ResetSMBus(channel);
+
 				/*
 				 *
 				 */
@@ -1368,7 +1401,6 @@ void WaitSMBusCHxFree(BYTE channel)
 
 				*SMBUS_CTRL_TBL[channel].index = tempSMBusindex;
 				break;
-
 			}
 		}
 	}
@@ -1590,9 +1622,11 @@ void service_smbus1(void)
 		{
 			/* any error */
 			if (IS_MASK_SET(HOSTA_A, (HOSTA_BSER+HOSTA_FAIL)))
-			{	/* Reset SMBus */
+			{
+				/* Reset SMBus */
 				ResetSMBus(SMbusCh1);
 			}
+
 			/* SMBus fail */
 			SET_MASK(uSmbusX_Status,SMBus1_Fail);
 		}
@@ -1658,6 +1692,7 @@ void service_smbus1(void)
 					{
 						/* Byte count is 0. */
 						CLEAR_MASK(HOCTL_A,HOCTL_LABY);
+
 						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus1_Fail))
 						{
 							/* SMBus protocol OK */
@@ -1680,6 +1715,7 @@ void service_smbus1(void)
 				{
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					u8I2C1_Wr_Len--;
+
 					if (u8I2C1_Wr_Len==0x00)
 					{
 						/* SMBus protocol OK */
@@ -1711,6 +1747,7 @@ void service_smbus1(void)
 					{
 						/* Write flow control */
 						u8I2C1_Wr_Len--;
+
 						if (u8I2C1_Wr_Len != 0x00)
 						{
 							/* process write */
@@ -1794,6 +1831,7 @@ void service_smbus1(void)
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_A;           	/* read data byte 2 */
 					}
+
 					SET_MASK(uSmbusX_Status,SMBus1_OK); /* SMBus protocol OK */
 				}
 				else
@@ -1823,10 +1861,11 @@ void service_smbus1(void)
 		else
 		{
 			/* protocol OK */
-			if(SMBUS_CH1_TBL[u8SMBus1_Index].address==SmBat_Addr)
+			if (SMBUS_CH1_TBL[u8SMBus1_Index].address==SmBat_Addr)
 			{
 				clear_bat1_fail_counter();
 			}
+
 			(SMBUS_CH1_TBL[u8SMBus1_Index].hookfunc)();	/* OEM OK hook function */
 		}
 
@@ -1852,11 +1891,12 @@ void service_smbus2(void)
 			{
 				ResetSMBus(SMbusCh2);      			/* Reset SMBus */
 			}
+
 			SET_MASK(uSmbusX_Status,SMBus2_Fail);  	/* SMBus fail */
 		}
 		else
 		{
-			 /* Byte Done Status or Finish Interrupt or no any statys bit */
+			/* Byte Done Status or Finish Interrupt or no any statys bit */
 			if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_ReadBlock)
 			{
 				/*
@@ -1933,6 +1973,7 @@ void service_smbus2(void)
 				{
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					u8I2C2_Wr_Len--;
+
 					if (u8I2C2_Wr_Len==0x00)
 					{
 						SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
@@ -2096,6 +2137,7 @@ void service_smbus3(void)
 			{
 				ResetSMBus(SMbusCh3);               // Reset SMBus
 			}
+
 			SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 		}
 		else
@@ -2182,6 +2224,7 @@ void service_smbus3(void)
 				{
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					u8I2C3_Wr_Len--;
+
 					if (u8I2C3_Wr_Len==0x00)
 					{
 						SET_MASK(uSmbusX_Status,SMBus3_OK);  // SMBus protocol OK
@@ -2348,6 +2391,7 @@ void service_smbus4(void)
 				/* Reset SMBus */
 				ResetSMBus(SMbusCh4);
 			}
+
 			SET_MASK(uSmbusX_Status,SMBus4_Fail);		/* SMBus fail */
 		}
 		else
@@ -2412,6 +2456,7 @@ void service_smbus4(void)
 					{
 						/* Byte count is 0. */
 						CLEAR_MASK(HOCTL_D,HOCTL_LABY);
+
 						if (IS_MASK_CLEAR(uSmbusX_Status,SMBus4_Fail))
 						{
 							/* SMBus protocol OK */
@@ -2434,6 +2479,7 @@ void service_smbus4(void)
 				{
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					u8I2C4_Wr_Len--;
+
 					if (u8I2C4_Wr_Len==0x00)
 					{
 						/* SMBus protocol OK */
@@ -2599,9 +2645,9 @@ void service_smbus4(void)
 UINT8 CheckSMBusNeedService(void)
 {
 	if ((u8Service_SMBus1==SMBus_NeedService)
-		||(u8Service_SMBus2==SMBus_NeedService)
-		||(u8Service_SMBus3==SMBus_NeedService)
-		||(u8Service_SMBus4==SMBus_NeedService))
+			||(u8Service_SMBus2==SMBus_NeedService)
+			||(u8Service_SMBus3==SMBus_NeedService)
+			||(u8Service_SMBus4==SMBus_NeedService))
 	{
 		return (SMBus_NeedService);
 	}
@@ -2638,17 +2684,16 @@ void CheckMCLKSetAMP(void)
 		}
 
 		if (Read_EAPD()	&& IS_MASK_SET(u8Sys_Ctrl3,amp_verb_table_ready)
-			&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
-			&& IS_MASK_CLEAR(u8AMP_State,AMP_StartupMono))
+				&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
+				&& IS_MASK_CLEAR(u8AMP_State,AMP_StartupMono))
 		{
 			Set_Amp_Command(0,StartUp_Cmd);
 			Set_Amp_Command(1,StartUp_Cmd);
 			SET_MASK(u8AMP_State,AMP_StartupMono);
 		}
-
 		else if (!Read_EAPD() && IS_MASK_SET(u8Sys_Ctrl3,amp_verb_table_ready)
-				&& IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
-				&& IS_MASK_SET(u8AMP_State,AMP_StartupMono))
+				 && IS_MASK_SET(u8AMP_State,AMP1_KAlreadyInit)
+				 && IS_MASK_SET(u8AMP_State,AMP_StartupMono))
 		{
 			Set_Amp_Command(0,ShutDown_Cmd);
 			Set_Amp_Command(1,ShutDown_Cmd);

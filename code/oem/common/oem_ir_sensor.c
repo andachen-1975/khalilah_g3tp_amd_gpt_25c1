@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_IR)
-#define ECIR_RamDebug(x)	RamDebug(x)
+	#define ECIR_RamDebug(x)	RamDebug(x)
 #else
-#define ECIR_RamDebug(x)   	{}
+	#define ECIR_RamDebug(x)   	{}
 #endif
 
 /*
@@ -93,19 +93,17 @@ UINT8 ReadIRThermalID(void)
 	UINT8 counter;
 	UINT8 WRDATA = 0x80;
 	UINT8 RDDATA[6];
-
 	/* for IR sensor init use!! */
 	/* Enable SMBus interface 2 */
 	Set_EC_SMB_MODE(ThermalSMBusChannel,ALT);
 	DelayXms(5);
 	u8Thermal_Tbl_Index = 0x00;
 	u8Thermal_Id = 0x00;
-//	u8Thermal_Pid = 0x00;
+	//	u8Thermal_Pid = 0x00;
 
 	for (counter = 0x00; counter<3; counter++)
 	{
 		/* re-try three times */
-
 		if (bRWSMBus(ThermalSMBusChannel, SMbusRW, IRThermalAddr, TiManifactorID, &temp[0], 0))
 		{
 			/* Check TI_TMP007 */
@@ -196,16 +194,20 @@ const UINT8 IrString[] =
 #define PTAT25 				13337
 #define nTemperatures 		26
 
-const UINT8 Temperatures[nTemperatures] = {
-		10,12,14,16,18,20,22,24,26,28,30,32,34,
-		36,38,40,42,44,46,48,50,52,54,56,58,60};
+const UINT8 Temperatures[nTemperatures] =
+{
+	10,12,14,16,18,20,22,24,26,28,30,32,34,
+	36,38,40,42,44,46,48,50,52,54,56,58,60
+};
 
-const UINT32 Counts[nTemperatures] = {
-		6094453,6160067,6226982,6295215,6364782,
-		6435700,6507985,6581656,6656728,6733218,
-		6811144,6890523,6971372,7053709,7137551,
-		7222915,7309820,7398283,7488321,7579954,
-		7673198,7768072,7864595,7962784,8062657,8164234};
+const UINT32 Counts[nTemperatures] =
+{
+	6094453,6160067,6226982,6295215,6364782,
+	6435700,6507985,6581656,6656728,6733218,
+	6811144,6890523,6971372,7053709,7137551,
+	7222915,7309820,7398283,7488321,7579954,
+	7673198,7768072,7864595,7962784,8062657,8164234
+};
 
 UINT8 readByte(UINT8 add);
 UINT32 GetTobj(UINT32 valobj, UINT32 valamb);
@@ -219,7 +221,6 @@ void ir_main(void)
 	UINT32 r3 = 0;
 	UINT32 r3a = 0;
 	UINT32 r4 = 0;
-
 	bRWSMBus(IrSensor_Smb_ch,SMbusWB,0x00,0x04,00,0);
 	Delay1MS(1);
 	r1 = readByte(1);
@@ -249,6 +250,7 @@ UINT8 readByte(UINT8 add)
 	UINT8 a = 0x00;
 
 	if (!bRWSMBus(IrSensor_Smb_ch,SMbusRB,IrSensor_Smb_Addr,add,&a,0));
+
 	{
 		SysRamDebug(add);
 	}
@@ -260,7 +262,6 @@ UINT32 GetTobj(UINT32 valobj, UINT32 valamb)
 	UINT32 valobj_corr;
 	UINT32 getTa;
 	UINT32 getInterpolate1;
-
 	getTa=GetTamb(valamb);
 	getInterpolate1 = Interpolate(getTa, 0);
 	valobj_corr = valobj*100 - U0*100 + getInterpolate1;

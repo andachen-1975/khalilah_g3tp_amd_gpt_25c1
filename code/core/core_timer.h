@@ -37,9 +37,9 @@ extern void InstructionDelayXms(DWORD ms);
 extern void ExternalWDTNow(void);
 
 #if (EC_EXTWD_SUPPORT)
-extern void EnableExternalWDT(void);
-extern void ResetExternalWDT(void);
-extern void DisableExternalWDT(void);
+	extern void EnableExternalWDT(void);
+	extern void ResetExternalWDT(void);
+	extern void DisableExternalWDT(void);
 #endif
 void ReEnableExtTimer2(void);
 void ReCntExternalTimer3(void);

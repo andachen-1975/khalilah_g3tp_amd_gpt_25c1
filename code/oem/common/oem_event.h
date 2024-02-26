@@ -23,9 +23,9 @@
 //-20111130 #define T_LID           	2       // 20 ms    (timebase: 10 ms)
 #define T_LID                       	60     	// 600 ms   (timebase: 10 ms)
 #if (EC_ELPM_SUPPORT)
-#define T_LID_Release      				30     	// 300 ms   (timebase: 10 ms)
+	#define T_LID_Release      				30     	// 300 ms   (timebase: 10 ms)
 #else
-#define T_LID_Release        			60     	// 600 ms   (timebase: 10 ms)
+	#define T_LID_Release        			60     	// 600 ms   (timebase: 10 ms)
 #endif
 #define T_LID_Qk                    	3       // 30 ms    (timebase: 10 ms)
 #define T_LID_QK_Release            	150  	// 800 ms   (timebase: 10 ms)

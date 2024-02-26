@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_I2C_TRANSFER_TUNNEL.H - OEM_I2C_TRANSFER_TUNNEL.C Function prototype include definition 
+ * TITLE: OEM_I2C_TRANSFER_TUNNEL.H - OEM_I2C_TRANSFER_TUNNEL.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *
@@ -16,8 +16,8 @@ extern void handle_i2c_tunnel(void);
 
 
 #if (TYPEC_PD_SUPPORT)
-extern void pd_fw_update_start_stop(BYTE bFSM);
-extern void PDFWupdateReset(void);
+	extern void pd_fw_update_start_stop(BYTE bFSM);
+	extern void PDFWupdateReset(void);
 #endif
 
 #endif  /* OEM_I2C_TRANSFER_TUNNEL_H */

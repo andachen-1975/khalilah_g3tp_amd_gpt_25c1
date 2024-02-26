@@ -12,7 +12,7 @@
 #define EC_Register_Base_Address 0x00F00000
 
 #ifndef REG_BASE_ADDR
-#define REG_BASE_ADDR EC_Register_Base_Address
+	#define REG_BASE_ADDR EC_Register_Base_Address
 #endif
 
 #define EC_Chip_IT513xx 1

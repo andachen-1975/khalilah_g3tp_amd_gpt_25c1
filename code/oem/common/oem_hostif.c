@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_HOST)
-#define HOST_RamDebug(x)	RamDebug(x)
+	#define HOST_RamDebug(x)	RamDebug(x)
 #else
-#define HOST_RamDebug(x)   	{}
+	#define HOST_RamDebug(x)   	{}
 #endif
 
 /*

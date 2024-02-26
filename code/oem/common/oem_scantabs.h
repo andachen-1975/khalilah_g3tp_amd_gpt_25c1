@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_SCANTABS.H - OEM_SCANTABS.C Function prototype include definition 
+ * TITLE: OEM_SCANTABS.H - OEM_SCANTABS.C Function prototype include definition
  *
  * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
  *

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_KB6064)
-#define KB6064_RamDebug(x)      RamDebug(x)
+	#define KB6064_RamDebug(x)      RamDebug(x)
 #else
-#define KB6064_RamDebug(x)      {}
+	#define KB6064_RamDebug(x)      {}
 #endif
 
 /*
@@ -32,9 +32,8 @@
  */
 void Hook_60PortDebug(void)
 {
-	 KB6064_RamDebug(0x60);
-	 KB6064_RamDebug(KBHIData);
-
+	KB6064_RamDebug(0x60);
+	KB6064_RamDebug(KBHIData);
 #ifdef UART_DEBUG
 	UartMsg_IO(0x60,KBHIData);
 #endif
@@ -45,14 +44,13 @@ void Hook_60PortDebug(void)
  */
 void Hook_64PortDebug(void)
 {
-	 KB6064_RamDebug(0x64);
-	 KB6064_RamDebug(KBHICmd);
-
+	KB6064_RamDebug(0x64);
+	KB6064_RamDebug(KBHICmd);
 #ifdef UART_DEBUG
 	UartMsg_IO(0x64,KBHICmd);
 #endif
-
 #if (EC_ITPD_WAKE_DEBUG)
+
 	/* TPD lose function test ++> */
 	if (TPACKCounter!=0)
 	{
@@ -60,6 +58,7 @@ void Hook_64PortDebug(void)
 		KB6064_RamDebug(0xA5);     	/* just for hint */
 		KB6064_RamDebug(KBHICmd); 	/* get new cmd when TP still has data not return */
 	}
+
 	/* TPD lose function test <++ */
 #endif
 }
@@ -159,7 +158,6 @@ void Hook_Cmd_E9(void)
  */
 void Hook_Cmd_EA(void)
 {
-
 }
 
 /*
@@ -171,21 +169,21 @@ void Hook_Cmd_97Data(void)
 	{
 	case 0x01:	/* Disable TPD */
 #if 0
-	    u8Power_Flag3,TPD_Dev_Off=1;
-	    TP_LED_ON();              		/* Touchpad is disabled */
-	    KB6064_RamDebug(0x60);
-	    KB6064_RamDebug(0x97);
-	    KB6064_RamDebug(0x11);
+		u8Power_Flag3,TPD_Dev_Off=1;
+		TP_LED_ON();              		/* Touchpad is disabled */
+		KB6064_RamDebug(0x60);
+		KB6064_RamDebug(0x97);
+		KB6064_RamDebug(0x11);
 #endif
 		break;
 
 	case 0x02:	/* Enable TPD */
 #if 0
-	    u8Power_Flag3,TPD_Dev_Off=0;
-	    TP_LED_OFF();               	/* Touchpad is enabled */
-	    KB6064_RamDebug(0x60);
-	    KB6064_RamDebug(0x97);
-	    KB6064_RamDebug(0x22);
+		u8Power_Flag3,TPD_Dev_Off=0;
+		TP_LED_OFF();               	/* Touchpad is enabled */
+		KB6064_RamDebug(0x60);
+		KB6064_RamDebug(0x97);
+		KB6064_RamDebug(0x22);
 #endif
 		break;
 
@@ -313,10 +311,12 @@ void MonitorHostOBF(void)
 			{
 				/* 10 seconds, 100ms time based */
 				HostOBFCheckTimer = 0x00;
+
 				if (HostOBFResetTime<50)
 				{
 					/* Re-try 50 time */
 					ResetKBCModule();
+
 					if (Ccb42_SYS_FLAG)
 					{
 						/* Put system flag bit in Status Reg. */
@@ -341,8 +341,8 @@ void MonitorHostOBF(void)
 					{
 						/* Mouse data */
 						if ((MouseDriverIn == 1)
-							&& (Ccb42_DISAB_AUX == 0)
-							&& (Ccb42_INTR_AUX))
+								&& (Ccb42_DISAB_AUX == 0)
+								&& (Ccb42_INTR_AUX))
 						{
 							ResetMSPendingData();
 							/* Reset command */

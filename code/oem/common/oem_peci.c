@@ -22,15 +22,16 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_PECI)
-#define ECPECI_RamDebug(x)		RamDebug(x)
+	#define ECPECI_RamDebug(x)		RamDebug(x)
 #else
-#define ECPECI_RamDebug(x)   	{}
+	#define ECPECI_RamDebug(x)   	{}
 #endif
 
 void UartMsg_Prochot(UINT8 Value)
 {
 #ifdef UART_DEBUG
 	UINT8 val = 0;
+
 	if (Value)
 	{
 		val = 1;
@@ -40,6 +41,7 @@ void UartMsg_Prochot(UINT8 Value)
 	{
 		my_print2(0,"PROHOT (%d) \n\r ",(unsigned int)val);
 	}
+
 #endif
 }
 
@@ -50,6 +52,7 @@ void UartMsg_Prochot(UINT8 Value)
 void Init_PECI(void)
 {
 #ifdef OOB_PECI_SUPPORT
+
 	if (1)
 	{
 		SET_MASK(u8OOB_PECI_Flag,peci_from_oob_enable);
@@ -62,6 +65,7 @@ void Init_PECI(void)
 		/* PECI frequency is 1MHz */
 		SET_MASK(HOCTL2R, BIT0);
 	}
+
 #else
 	/* Enable PECI */
 	GCR2 |= PECIE;
@@ -85,7 +89,6 @@ void PECI_Enable(void)
 void PECI_Disable(void)
 {
 	PECI_OFF();
-
 }
 
 /*
@@ -103,7 +106,6 @@ void PECI_CalcCRC8(UINT8 sourceUINT8)
 {
 #if (PECI_Softwave_AWFCS)
 	UINT8 u8_crc_data;
-
 	PECI_Crc8 ^=sourceUINT8;
 	u8_crc_data = PECI_Crc8;
 
@@ -193,7 +195,6 @@ UINT8 PECI_CheckHostBusy(void)
 UINT8 PECI_CheckHostFinish(void)
 {
 	UINT8 u8_peci_err,u8_peci_sts,u8_peci_res;
-
 	u8_peci_err = 0x04;           // Pre-set error
 	PECI_InitTimeOutTimer();
 
@@ -259,7 +260,6 @@ void ResetPECIStatus(void)
 UINT8 PECI_Ping(UINT8 addr, UINT8 ReadLen, UINT8 WriteLen)
 {
 	UINT8 u8_peci_done;
-
 	u8_peci_done = 0x00;
 	PECI_HostEnable();
 	HOTRADDR = addr;
@@ -296,7 +296,6 @@ UINT8 PECI_Ping(UINT8 addr, UINT8 ReadLen, UINT8 WriteLen)
 UINT8 PECI_GetDIB(UINT8 addr, UINT8 *ReadData, UINT8 ReadLen, UINT8 WriteLen)
 {
 	UINT8 u8_peci_done, u8_peci_index;
-
 	u8_peci_done = 0x00;
 	PECI_HostEnable();
 	HOTRADDR = addr;
@@ -342,7 +341,6 @@ UINT8 PECI_GetDIB(UINT8 addr, UINT8 *ReadData, UINT8 ReadLen, UINT8 WriteLen)
 UINT8 PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen, UINT8 WriteLen)
 {
 	UINT8 u8_peci_done;
-
 	u8_peci_done = 0x00;
 	PECI_HostEnable();
 	HOTRADDR = addr;
@@ -396,7 +394,6 @@ UINT8 PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen, UIN
 UINT8 PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 	UINT8 u8_peci_done, u8_peci_count;
-
 	u8_peci_done = 0x00;
 	PECI_HostEnable();
 	HOTRADDR = addr;
@@ -485,7 +482,6 @@ UINT8 PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 Retry, U
 UINT8 PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData, UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 	UINT8 u8_peci_done, u8_peci_count;
-
 	u8_peci_done = 0x00;
 	PECI_CompleteCode = 0x00;
 	PECI_HostEnable();
@@ -678,8 +674,8 @@ void PECI_ClearTCVariables(void)
 UINT8 PECI_ReadPowerUnit(void)
 {
 	UINT8 result = 0;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result =  OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer,PECI_Domain_0,0, PECI_Index_PPSH, 0, 0, 5, 5);
@@ -688,14 +684,17 @@ UINT8 PECI_ReadPowerUnit(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSH, 0x00, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSH, 0x00, 0x00, 0x05, 0x05);
+
 	if (result)
 	{
 		u8PECI_PowerUnit = (PECI_ReadBuffer[0]&0x0F);      // bit 0 ~ bit3
 		u8PECI_EnergyUnit = (PECI_ReadBuffer[1]&0x1F);     // bit 8 ~ bit12
 		u8PECI_TimeUnit = (PECI_ReadBuffer[2]&0x0F);       // bit 16 ~ bit19
 	}
+
 #endif
 
 	if (result)
@@ -722,23 +721,20 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 	//UINT16 UnitofPower;
 	UINT16 PL1_Watts;
 	UINT8 PL1_PL1T;
-
 	PL1_Watts = watts;
 	PL1_PL1T = 0x6E<<1;			// Tau = 28 Sec
 	//PL1_PL1T = 0x6F<<1;		// Tau = 56 Sec
 	PECI_WriteBuffer[0]=(PL1_Watts);
 	PECI_WriteBuffer[1]=(PL1_Watts)>>8;   // Set power limit 1 TDP value
-
 #if (PECIPL1_Enable)
 	PECI_WriteBuffer[1]|=0x80;               // Enables power limit 1
 #else
 	PECI_WriteBuffer[1]&=0x7F;               // Disables power limit 1
 #endif
-
 	PECI_WriteBuffer[2]=PL1_PL1T;            // bit17 ~ bit23 Power_Limit_1_Time (Control Time Window)
 	PECI_WriteBuffer[3]=0x00;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result =  OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x01, 0x0A);
@@ -747,6 +743,7 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 	{
 		result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x01, 0x0A);
 	}
+
 #else
 	result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x01, 0x0A);
 #endif
@@ -773,8 +770,8 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 UINT8 PECI_ReadPowerLimit1(void)
 {
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x05, 0x05);
@@ -783,6 +780,7 @@ UINT8 PECI_ReadPowerLimit1(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL1, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -834,21 +832,18 @@ UINT8 PECI_WritePowerLimit2(UINT16 watts)
 	UINT8 result = FALSE;
 	//UINT16 UnitofPower;
 	UINT16 PL2_SettingWatts;
-
 	PL2_SettingWatts = watts ;
 	PECI_WriteBuffer[0]=(PL2_SettingWatts);
 	PECI_WriteBuffer[1]=(PL2_SettingWatts)>>8;   // Set power limit 2 value
-
 #if (PECIPL2_Enable)
 	PECI_WriteBuffer[1]|=0x80;                   // Enables power limit 2
 #else
 	PECI_WriteBuffer[1]&=0x7F;                   // Disables power limit 2
 #endif
-
 	PECI_WriteBuffer[2]=0x00;
 	PECI_WriteBuffer[3]=0x00;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x01, 0x0A);
@@ -857,6 +852,7 @@ UINT8 PECI_WritePowerLimit2(UINT16 watts)
 	{
 		result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x01, 0x0A);
 	}
+
 #else
 	result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x01, 0x0A);
 #endif
@@ -881,8 +877,8 @@ UINT8 PECI_ReadPowerLimit2(void)
 {
 	UINT8 result = FALSE;
 	//UINT16 UnitofPower;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x05, 0x05);
@@ -891,6 +887,7 @@ UINT8 PECI_ReadPowerLimit2(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL2, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -987,8 +984,8 @@ void PECI_ReadCPUTemp(void)
 	UINT16 cputemp;
 	UINT8 tempoffset;
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_GetTemp(PECI_CPU_ADDR,PECI_ReadBuffer,PECI_Domain_0,2,1);
@@ -1048,8 +1045,8 @@ void PECI_ReadCPUTJMAX(void)
 
 	if (u16PECI_Task_Time ==0)
 	{
-
 #ifdef OOB_PECI_SUPPORT
+
 		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 		{
 			result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_TTR, 0x00, 0x00, 0x05, 0x05);
@@ -1058,6 +1055,7 @@ void PECI_ReadCPUTJMAX(void)
 		{
 			result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_TTR, 0x00, 0x00, 0x05, 0x05);
 		}
+
 #else
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_TTR, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -1085,8 +1083,8 @@ void PECI_ReadCPUTJMAX(void)
 void PECI_ReadDRAMTemperature(void)
 {
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_DRCTR, 0x00, 0x00, 0x05, 0x05);
@@ -1095,6 +1093,7 @@ void PECI_ReadDRAMTemperature(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_DRCTR, 0x00, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_DRCTR, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -1120,8 +1119,8 @@ void PECI_ReadPkgTemperature(void)
 	UINT16 pkgtemp;
 	UINT8 tempoffset;
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PTR, 0xFF, 0x00, 0x05, 0x05);
@@ -1130,6 +1129,7 @@ void PECI_ReadPkgTemperature(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PTR, 0xFF, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PTR, 0xFF, 0x00, 0x05, 0x05);
 #endif
@@ -1217,7 +1217,6 @@ void PECI_ACTurboControlAlgorithm(void)
 		SetPECIPowerCtrlStep(PECI_Step_WritePL4);
 		return;
 	}
-
 }
 
 // ADL-P/RPL 15W
@@ -1753,6 +1752,7 @@ void PECI_PowerCtrlAlgorithm(void)
 		{
 			result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSU, 0x00, 0x00, 0x05, 0x05);
 		}
+
 #else
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSU, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -1807,7 +1807,9 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				SetPECIPowerCtrlStep(PECI_Step_WritePL2);
 			}
+
 #if 0
+
 			if (IS_MASK_CLEAR(u8Sys_Ctrl2,cpu_prochot))
 			{
 				//PCH_PROCHOT_OFF();
@@ -1904,7 +1906,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				u8PECI_Cal_EnergyTime = 0;
 
-				if(IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!u8Host_CS_Flag))
+				if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!u8Host_CS_Flag))
 				{
 #if (PECI_PKG_POWER_SUPPORT)
 					PECI_ReadAccumulatedEnergyStatus(); 	// calculate CPU watt for use
@@ -1912,6 +1914,7 @@ void PECI_PowerCtrlAlgorithm(void)
 				}
 			}
 		}
+
 		break;
 
 	case PECI_Step_Stop:    // 0x10
@@ -1925,7 +1928,6 @@ void PECI_PowerCtrlAlgorithm(void)
 	default:
 		break;
 	}
-
 }
 #endif /*(AC_TURBO_ALGORITHM)*/
 
@@ -1944,6 +1946,7 @@ void PECI_PowerCtrlCenter(void)
 		if (++u8PSB_Timer >=0x02)   // 10 ms
 		{
 			u8PSB_Timer=0x00;
+
 			if (u8PSB_Rep_Interval_Time==0x00)
 			{
 				ProcessPSTCmd();
@@ -1953,11 +1956,11 @@ void PECI_PowerCtrlCenter(void)
 				u8PSB_Rep_Interval_Time--;
 			}
 		}
-			return;
+
+		return;
 	}
 
 	PECI_CheckCurrentPlatformPower();       // Get current platform total power every 5ms
-
 #if (AC_TURBO_ALGORITHM)
 	PECI_PowerCtrlAlgorithm();
 #endif
@@ -1983,8 +1986,6 @@ void ProcessPSTCmd(void)
 	UINT8 error;
 	error = 0x00;
 	bufindex = 0x00;
-
-
 
 	if (u32PSB_Repeat_Cycle!=0x00)
 	{
@@ -2141,13 +2142,13 @@ void PECI_PSTReadErrorCount(void)
 {
 	UINT8 u8_byte_index, timeout;
 	UINT8 u8_peci_err_count[4];
-
 	timeout = 0x00;
 	(*((UINT32 *)u8_peci_err_count)) = u32PECI_Error_Count;
 
 	for (u8_byte_index=0x00; u8_byte_index<4; u8_byte_index++)
 	{
 		EnableECWaitTimer(30);
+
 		while (IS_MASK_SET(PM3STS, P_OBF))
 		{
 			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
@@ -2170,6 +2171,7 @@ void PECI_PSTReadErrorCount(void)
 			PMC3Output(u8_peci_err_count[u8_byte_index]);
 		}
 	}
+
 	StopECWaitTimer();
 }
 
@@ -2231,8 +2233,8 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 	PECI_WriteBuffer[1] = (PL4_Watts >> 8);
 	PECI_WriteBuffer[2] = 0x00;
 	PECI_WriteBuffer[3] = 0x00;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x01, 0x0A);
@@ -2241,6 +2243,7 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 	{
 		result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x01, 0x0A);
 	}
+
 #else
 	result = PECI_WrPkgConfig(PECI_CPU_ADDR, PECI_WriteBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x01, 0x0A);
 #endif
@@ -2266,8 +2269,8 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 UINT8 PECI_ReadPowerLimit4(void)
 {
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x05, 0x05);
@@ -2276,6 +2279,7 @@ UINT8 PECI_ReadPowerLimit4(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPL4, 0x00, 0x00, 0x05, 0x05);
 #endif
@@ -2383,13 +2387,13 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	}
 
 	temperature_DPTF = u8Thermistor1_Temp;
-
 #ifdef HP_CONNECTEDSTANDBY
+
 	if (((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
-		||(IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))) && (!u8Host_CS_Flag))
+			||(IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))) && (!u8Host_CS_Flag))
 #else
 	if ((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
-		||IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+			||IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 #endif /*HP_CONNECTEDSTANDBY*/
 	{
 		u8Thm_PL1_SPL_Change++;
@@ -2777,8 +2781,8 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 	UINT32 LTemp;
 	UINT16 WBuf=0;
 	UINT8 result = FALSE;
-
 #ifdef OOB_PECI_SUPPORT
+
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_AESR, 0xFF, 0x00, 0x05, 0x05);
@@ -2787,6 +2791,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 	{
 		result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_AESR, 0xFF, 0x00, 0x05, 0x05);
 	}
+
 #else
 	result = PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_AESR, 0xFF, 0x00, 0x05, 0x05);
 #endif
@@ -2797,12 +2802,10 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		 * Calculate CPU power
 		 */
 		/*BIT 31~   0 */
-
 		/*
 		 * Energy units for this read are determined as per the
 		 * PACKAGE_POWER_SKU_UNIT (PACKAGE_POWER_SKU_UNIT default is 15.3uJ)
 		 */
-
 		// Save to RAM for calculate!!
 		Temp_H = (UINT16)((PECI_ReadBuffer[3]<<8) + (PECI_ReadBuffer[2]));
 		Temp_L = (UINT16)((PECI_ReadBuffer[1]<<8) + (PECI_ReadBuffer[0]));

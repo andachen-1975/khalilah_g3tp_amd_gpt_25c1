@@ -103,23 +103,24 @@
 /* Voltage Channel Control Register (VCHxCTL) */
 #define DATVAL BIT(7) // Data Valid 
 #define INTDVEN BIT(5) // Interrupt from Data Valid Enable 
-//VCHxCTL[4:0] SELIN // Selected Input 
-enum _ADC_SelectInput_enum {  
-   ADC_Ch0 = 0x00,  //0
-   ADC_Ch1,         //1
-   ADC_Ch2,         //2
-   ADC_Ch3,         //3
-   ADC_Ch4,         //4
-   ADC_Ch5,         //5
-   ADC_Ch6,         //6
-   ADC_Ch7,         //7
-   ADC_Ch8,         //8
-   ADC_Ch9,         //9
-   ADC_Ch10,        //10
-   ADC_Ch11,        //11
-   ADC_Ch12,        //12
-   ADC_Ch_Didable = 0x1F, //Default
-	}; 
+//VCHxCTL[4:0] SELIN // Selected Input
+enum _ADC_SelectInput_enum
+{
+	ADC_Ch0 = 0x00,  //0
+	ADC_Ch1,         //1
+	ADC_Ch2,         //2
+	ADC_Ch3,         //3
+	ADC_Ch4,         //4
+	ADC_Ch5,         //5
+	ADC_Ch6,         //6
+	ADC_Ch7,         //7
+	ADC_Ch8,         //8
+	ADC_Ch9,         //9
+	ADC_Ch10,        //10
+	ADC_Ch11,        //11
+	ADC_Ch12,        //12
+	ADC_Ch_Didable = 0x1F, //Default
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Voltage Compare Scan Period */
@@ -127,20 +128,21 @@ enum _ADC_SelectInput_enum {
 //----------------------------------------------------------------------------
 /* ADC Voltage Comparator Scan Period Register (VCMPSCP)[offset:37h] */
 //VCMPSCP[7:4] CMPSNP // Comparator 0/1/2 Scan Period
-enum _ADC_CMPSNP_enum {  
-   ADC_ScanPeriod_100us = 0x01,  //1
-   ADC_ScanPeriod_200us,         //2
-   ADC_ScanPeriod_400us,         //3
-   ADC_ScanPeriod_600us,         //4
-   ADC_ScanPeriod_800us,         //5
-   ADC_ScanPeriod_1000us,        //6 (default)
-   ADC_ScanPeriod_1500us,        //7
-   ADC_ScanPeriod_2000us,        //8
-   ADC_ScanPeriod_2500us,        //9
-   ADC_ScanPeriod_3000us,        //10
-   ADC_ScanPeriod_4000us,        //11
-   ADC_ScanPeriod_5000us,        //12
-	}; 
+enum _ADC_CMPSNP_enum
+{
+	ADC_ScanPeriod_100us = 0x01,  //1
+	ADC_ScanPeriod_200us,         //2
+	ADC_ScanPeriod_400us,         //3
+	ADC_ScanPeriod_600us,         //4
+	ADC_ScanPeriod_800us,         //5
+	ADC_ScanPeriod_1000us,        //6 (default)
+	ADC_ScanPeriod_1500us,        //7
+	ADC_ScanPeriod_2000us,        //8
+	ADC_ScanPeriod_2500us,        //9
+	ADC_ScanPeriod_3000us,        //10
+	ADC_ScanPeriod_4000us,        //11
+	ADC_ScanPeriod_5000us,        //12
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* ADC Data Vaild Status */
@@ -211,16 +213,17 @@ enum _ADC_CMPSNP_enum {
 #define CMPxELSM BIT(4)  //(R/W) Comparator (0-2) Edge/Level Sense Mode*/
 #define CMPxGPOL BIT(3)  //(R/W) Comparator (0-2) GPIO Polarity*/
 //VCMPxCTL[4:0] CMPxCSEL // Comparator x Channel Select
-enum _ADC_CMPxCSEL_enum {  
-   ADC_Cmp_Ch0 = 0x00,  //0
-   ADC_Cmp_Ch1,         //1
-   ADC_Cmp_Ch2,         //2
-   ADC_Cmp_Ch3,         //3
-   ADC_Cmp_Ch4,         //4
-   ADC_Cmp_Ch5,         //5
-   ADC_Cmp_Ch6,         //6
-   ADC_Cmp_Ch7,         //7
-  	}; 
+enum _ADC_CMPxCSEL_enum
+{
+	ADC_Cmp_Ch0 = 0x00,  //0
+	ADC_Cmp_Ch1,         //1
+	ADC_Cmp_Ch2,         //2
+	ADC_Cmp_Ch3,         //3
+	ADC_Cmp_Ch4,         //4
+	ADC_Cmp_Ch5,         //5
+	ADC_Cmp_Ch6,         //6
+	ADC_Cmp_Ch7,         //7
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Voltage Compare Output Type Register */

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_ECADC)
-#define ECADC_RamDebug(x)      RamDebug(x)
+	#define ECADC_RamDebug(x)      RamDebug(x)
 #else
-#define ECADC_RamDebug(x)      {}
+	#define ECADC_RamDebug(x)      {}
 #endif
 
 /*
@@ -103,8 +103,8 @@ void DisableAdcChannel(void)
  */
 void EnableAdcChannel(void)
 {
-    enable_ADC_fix_channel();
-    enable_ADC_module();
+	enable_ADC_fix_channel();
+	enable_ADC_module();
 }
 
 /*
@@ -144,39 +144,44 @@ void enable_ADC_fix_channel(void)
 void ScanAdcFixChannel1(void)
 {
 #ifdef FixCh0
+
 	if (IS_MASK_SET(VCH0CTL, BIT7))
 	{
 		u16Fix_Avg_ADC0 = (VCH0DATM*0xFF)+VCH0DATL;
 		/* write clear data vaild flag and rescan */
 		VCH0CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh1
+
 	if (IS_MASK_SET(VCH1CTL, BIT7))
 	{
 		u16Fix_Avg_ADC1 = (VCH1DATM << 8)+VCH1DATL;
 		/* write clear data vaild flag and rescan */
 		VCH1CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh2
+
 	if (IS_MASK_SET(VCH2CTL, BIT7))
 	{
 		u16Fix_Avg_ADC2 = (VCH2DATM << 8)+VCH2DATL;
 		/* write clear data vaild flag and rescan */
 		VCH2CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh3
+
 	if (IS_MASK_SET(VCH3CTL, BIT7))
 	{
 		u16Fix_Avg_ADC3 = (VCH3DATM*0xFF)+VCH3DATL;
 		/* write clear data vaild flag and rescan */
 		VCH3CTL |= 0x80;
 	}
+
 #endif
 }
 
@@ -186,39 +191,44 @@ void ScanAdcFixChannel1(void)
 void ScanAdcFixChannel2(void)
 {
 #ifdef FixCh4
+
 	if (IS_MASK_SET(VCH4CTL, BIT7))
 	{
 		u16Fix_Avg_ADC4 = (VCH4DATM << 8)+VCH4DATL;
 		/* write clear data vaild flag and rescan */
 		VCH4CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh5
+
 	if (IS_MASK_SET(VCH5CTL, BIT7))
 	{
 		u16Fix_Avg_ADC5 = (VCH5DATM << 8)+VCH5DATL;
 		/* write clear data vaild flag and rescan */
 		VCH5CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh6
+
 	if (IS_MASK_SET(VCH6CTL, BIT7))
 	{
 		u16Fix_Avg_ADC6 = (VCH6DATM << 8)+VCH6DATL;
 		/* write clear data vaild flag and rescan */
 		VCH6CTL |= 0x80;
 	}
-#endif
 
+#endif
 #ifdef FixCh7
+
 	if (IS_MASK_SET(VCH7CTL, BIT7))
 	{
 		u16Fix_Avg_ADC7 = (VCH7DATM << 8)+VCH7DATL;
 		/* write clear data vaild flag and rescan */
 		VCH7CTL |= 0x80;
 	}
+
 #endif
 }
 
@@ -235,22 +245,18 @@ void init_ADC(void)
 	_nop_();
 	_nop_();
 	_nop_();
-
 	/* Automatic hardware calibration enable */
 	SET_MASK(KDCTL, AHCE);
-
 	/* Change ADC conversion time (~6xus) */
 	//ADCCTL = 0x80; // Ex FW workaround +
-
 	/* bit3 : stop adc accuracy initialization */
 	CLEAR_MASK(ADCSTS, BIT3);
 	_nop_();
 	_nop_();
 	_nop_();
 	_nop_();
-
-    enable_ADC_fix_channel();
-    enable_ADC_module();
+	enable_ADC_fix_channel();
+	enable_ADC_module();
 }
 
 /*
@@ -264,17 +270,24 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	/*
 	 * setup ADC module register group 1650H to ADC function
 	 */
-    switch(adcCh)
-    {
-    case 0 : GPCRI0 = ALT;  break;
-    case 1 : GPCRI1 = ALT;  break;
-    case 2 : GPCRI2 = ALT;  break;
-    case 3 : GPCRI3 = ALT;  break;
-    case 4 : GPCRI4 = ALT;  break;
-    case 5 : GPCRI5 = ALT;  break;
-    case 6 : GPCRI6 = ALT;  break;
-    case 7 : GPCRI7 = ALT;  break;
-    }
+	switch (adcCh)
+	{
+	case 0 : GPCRI0 = ALT;  break;
+
+	case 1 : GPCRI1 = ALT;  break;
+
+	case 2 : GPCRI2 = ALT;  break;
+
+	case 3 : GPCRI3 = ALT;  break;
+
+	case 4 : GPCRI4 = ALT;  break;
+
+	case 5 : GPCRI5 = ALT;  break;
+
+	case 6 : GPCRI6 = ALT;  break;
+
+	case 7 : GPCRI7 = ALT;  break;
+	}
 
 	/*
 	 * setup convert channel and clear valid bit. disable data buffer keep
@@ -283,10 +296,8 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	VCH0CTL = adcCh;
 	/* Keep data buffer disable */
 	CLEAR_BIT(ADCGCR,ADCDBKEN);
-
 	/* Enable ADC module */
 	SET_MASK(ADCCFG,ADCEN);
-
 	/* Reset data valid flag */
 	SET_MASK(VCH0CTL,DATVAL);
 
@@ -305,28 +316,36 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 
 	/* Keep data buffer enable */
 	ADCGCR |= 0x80;
-
 	/* setup 80ms timeout */
-    EnableECWaitTimer(80);
+	EnableECWaitTimer(80);
 
 	/* Wait ADC data valid */
 	while (IS_MASK_CLEAR(VCH0CTL,DATVAL) && (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF));
-    StopECWaitTimer();
+
+	StopECWaitTimer();
 	*adcVal = (VCH0DATM*0xFF)+VCH0DATL;
 	VCH0CTL=0x1F;
 	/* Keep data buffer disable */
 	CLEAR_BIT(ADCGCR,ADCDBKEN);
-    switch(adcCh)
-    {
-    case 0 : GPCRI0 = INPUT;  break;
-    case 1 : GPCRI1 = INPUT;  break;
-    case 2 : GPCRI2 = INPUT;  break;
-    case 3 : GPCRI3 = INPUT;  break;
-    case 4 : GPCRI4 = INPUT;  break;
-    case 5 : GPCRI5 = INPUT;  break;
-    case 6 : GPCRI6 = INPUT;  break;
-    case 7 : GPCRI7 = INPUT;  break;
-    }
+
+	switch (adcCh)
+	{
+	case 0 : GPCRI0 = INPUT;  break;
+
+	case 1 : GPCRI1 = INPUT;  break;
+
+	case 2 : GPCRI2 = INPUT;  break;
+
+	case 3 : GPCRI3 = INPUT;  break;
+
+	case 4 : GPCRI4 = INPUT;  break;
+
+	case 5 : GPCRI5 = INPUT;  break;
+
+	case 6 : GPCRI6 = INPUT;  break;
+
+	case 7 : GPCRI7 = INPUT;  break;
+	}
 
 	/* Disable ADC module */
 	CLEAR_MASK(ADCCFG,ADCEN);
@@ -475,19 +494,14 @@ void init_HW_VC(void)
 
 	/* Set ADC6 */
 	VCMP1CTL |= 0x06;
-
 	/* event produced while the volatge less than threshold level. */
 	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-
 	/* Set Scan Period to 5ms */
 	VCMPSCP = 0x0C;
-
 	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
 	SET_MASK(GCR15, CMP1GPEN);
-
 	/* Determines the GPIO(GPJ4) active low of the comparator1 */
 	SET_MASK(VCMP1CTL, CMP1GPOL);
-
 	/* Comparator1 enable */
 	SET_MASK(VCMP1CTL, CMP1EN);
 	GPCRJ4 = ALT;
@@ -498,25 +512,18 @@ void init_HW_VC_tablet_mode(void)
 {
 	/* 3V x Data/1023 = 1.57V, Data = 537 =0x219h */
 	CMP0THRDATM = 0x02;
-
 	/* define 63C to assert alarm */
 	CMP0THRDATL = 0x19;
-
 	/* Set ADC6 */
 	VCMP1CTL |= 0x06;
-
 	/* event produced while the volatge less than threshold level. */
 	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-
 	/* Set Scan Period to 5ms */
 	VCMPSCP = 0x0C;
-
 	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
 	SET_MASK(GCR15, CMP1GPEN);
-
 	/* Comparator1 enable */
 	SET_MASK(VCMP1CTL, CMP1EN);
-
 	/* Determines the GPIO(GPJ4) active low of the comparator1 */
 	SET_MASK(VCMP1CTL, CMP1GPOL);
 	GPCRJ4 = ALT;
@@ -527,25 +534,18 @@ void init_HW_VC_factory_mode(void)
 {
 	/* 3V x Data/1023 = 1.11V, Data = 379 =0x17Bh */
 	CMP0THRDATM = 0x00;
-
 	/* define 102C to assert alarm */
 	CMP0THRDATL = 0xC8;
-
 	/* Set ADC6 */
 	VCMP1CTL |= 0x06;
-
 	/* event produced while the volatge less than threshold level. */
 	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-
 	/* Set Scan Period to 5ms */
 	VCMPSCP = 0x0C;
-
 	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
 	SET_MASK(GCR15, CMP1GPEN);
-
 	/* Comparator1 enable */
 	SET_MASK(VCMP1CTL, CMP1EN);
-
 	/* Determines the GPIO(GPJ4) active low of the comparator1 */
 	SET_MASK(VCMP1CTL, CMP1GPOL);
 	GPCRJ4 = ALT;
@@ -564,6 +564,7 @@ void Thermistor1_ADC(void)
 	{
 		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
 	}
+
 	BRAM[60] = u8Thermistor1_Temp;
 }
 

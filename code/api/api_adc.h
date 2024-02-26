@@ -50,7 +50,7 @@ extern void ADC_Channelx_Disable(BYTE p_adc_disable_channel_x);
 extern void ADC_Check_Channelx_Data_Valid(void);
 extern WORD ADC_Get_Channelx_ADC_Data(BYTE p_adc_channel_x);
 extern void ADC_Set_Voltage_Map_Range(BYTE p_adc_channel_x,
-				      BYTE p_adc_volt_range);
+									  BYTE p_adc_volt_range);
 // Hank 20180927 +
 extern WORD Get_ADC_Channelx_Valid_Data(BYTE p_adc_channel_x);
 // Hank 20180927 -
@@ -60,7 +60,8 @@ extern WORD Get_ADC_Channelx_Valid_Data(BYTE p_adc_channel_x);
  * structure
  * ****************************************************************************
  */
-typedef struct ADCCtrlStruct {
+typedef struct ADCCtrlStruct
+{
 	uchar_8 *adc_ctrl;
 	uchar_8 *adc_datm;
 	uchar_8 *adc_datl;

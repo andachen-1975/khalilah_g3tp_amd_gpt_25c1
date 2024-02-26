@@ -31,7 +31,6 @@ void IOExtender_Init(void)
 	 * GP1     	WWAN_PWR_OFF#		OUTPUT		0
 	 * GP0     	WWAN_DET#			INPUT		1
 	 */
-
 	/* Set GPI or GPO.                 GP7, GP7, GP5, GP4  ;  GP3, GP2, GP1, GP0 */
 	data1 = 0x21;                   /*  0    0    1    0   ;   0    0    0    1  */
 

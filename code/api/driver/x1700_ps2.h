@@ -14,7 +14,7 @@
 #define PSCTL1_CCLK BIT(1) /*(R/W) Control CLK Line 0b: Held low  1b: pulled high */
 #define PSCTL1_CDAT BIT(0) /*(R/W) Control DATA Line 0b: Held low  1b: pulled high */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
- 
+
 /* PS/2 Control Register 2 */
 //[51300_ps2] #define PSCTL2 ECReg(EC_Register_Base_Address + 0x1701)
 

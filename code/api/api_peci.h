@@ -74,14 +74,14 @@ extern void PECI_HostControl(BYTE control);
 extern BYTE PECI_Ping(BYTE addr, BYTE ReadLen, BYTE WriteLen);
 extern BYTE PECI_GetDIB(BYTE addr, BYTE *ReadData, BYTE ReadLen, BYTE WriteLen);
 extern BYTE PECI_GetTemp(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE ReadLen,
-			 BYTE WriteLen);
+						 BYTE WriteLen);
 extern BYTE PECI_RdPkgConfig(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
-			     BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
-			     BYTE WriteLen);
+							 BYTE Index, BYTE LSB, BYTE MSB, BYTE ReadLen,
+							 BYTE WriteLen);
 extern BYTE PECI_WrPkgConfig(BYTE addr, BYTE *WriteData, BYTE Domain,
-			     BYTE Retry, BYTE Index, BYTE LSB, BYTE MSB,
-			     BYTE ReadLen, BYTE WriteLen);
+							 BYTE Retry, BYTE Index, BYTE LSB, BYTE MSB,
+							 BYTE ReadLen, BYTE WriteLen);
 extern BYTE PECI_RdIAMSR(BYTE addr, BYTE *ReadData, BYTE Domain, BYTE Retry,
-			 BYTE ProcessorID, BYTE LSB, BYTE MSB, BYTE ReadLen,
-			 BYTE WriteLen);
+						 BYTE ProcessorID, BYTE LSB, BYTE MSB, BYTE ReadLen,
+						 BYTE WriteLen);
 #endif

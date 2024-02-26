@@ -116,12 +116,13 @@
 //----------------------------------------------------------------------------
 #define CLK6MSEL_CTRMode BIT(4) /*(R) Cycle Time Reg. Mode 0b:1 cycle time mode (CTR0 only) 1b:4 cycle time mode(CTR0~3) */
 
-enum _PWM_PCFSR_enum {  
-   CnstPWM_PCFSR_32Khz = 0x00, //0x00
-   CnstPWM_PCFSR_FreqEC,       //0x01 (FreqEC = 9.2Mhz)
-   CnstPWM_PCFSR_6Mhz,         //0x02  
-	}; 
-//Ex : SET_PWM_Prescaler_Clock_Select(2, CnstPWM_PCFSR_FreqEC) 
+enum _PWM_PCFSR_enum
+{
+	CnstPWM_PCFSR_32Khz = 0x00, //0x00
+	CnstPWM_PCFSR_FreqEC,       //0x01 (FreqEC = 9.2Mhz)
+	CnstPWM_PCFSR_6Mhz,         //0x02
+};
+//Ex : SET_PWM_Prescaler_Clock_Select(2, CnstPWM_PCFSR_FreqEC)
 // n : 0,1,2,3
 #define SET_PWM_Prescaler_Clock_Select(n, _Freq_Select)     \
 	do{                                                  \
@@ -139,34 +140,37 @@ enum _PWM_PCFSR_enum {
 /* Prescaler Clock Source Select Group High */
 #define PCSSGH ECReg(EC_Register_Base_Address + 0x180D)
 //----------------------------------------------------------------------------
-//[Example]    
-// Prescaler_Clock_Source_Select_PWM(1,CnstPWM_PCSSG_C4CPRS) 
+//[Example]
+// Prescaler_Clock_Source_Select_PWM(1,CnstPWM_PCSSG_C4CPRS)
 
-enum _PWM_PCSSG_enum {  
-   CnstPWM_PCSSG_C0CPRS  = 0x00, //0x00
-   CnstPWM_PCSSG_C4CPRS,    //0x01
-   CnstPWM_PCSSG_C6CPRS,   //0x02
-   CnstPWM_PCSSG_C7CPRS,   //0x03  
-	}; 
+enum _PWM_PCSSG_enum
+{
+	CnstPWM_PCSSG_C0CPRS  = 0x00, //0x00
+	CnstPWM_PCSSG_C4CPRS,    //0x01
+	CnstPWM_PCSSG_C6CPRS,   //0x02
+	CnstPWM_PCSSG_C7CPRS,   //0x03
+};
 
-typedef volatile union _PWM_PCSSG_ {
+typedef volatile union _PWM_PCSSG_
+{
 	unsigned short word;
-	struct {
-        unsigned char PCSSG_PCS0 : 2;   /*(R/W) PCSSGL[1:0] */ 
-        unsigned char PCSSG_PCS1 : 2;   /*(R/W) PCSSGL[3:2] */ 
-        unsigned char PCSSG_PCS2 : 2;   /*(R/W) PCSSGL[5:4] */ 
-        unsigned char PCSSG_PCS3 : 2;   /*(R/W) PCSSGL[7:6] */ 
-        unsigned char PCSSG_PCS4 : 2;   /*(R/W) PCSSGH[1:0] */ 
-        unsigned char PCSSG_PCS5 : 2;   /*(R/W) PCSSGH[3:2] */ 
-        unsigned char PCSSG_PCS6 : 2;   /*(R/W) PCSSGH[5:3] */ 
-        unsigned char PCSSG_PCS7 : 2;   /*(R/W) PCSSGH[7:6] */ 
+	struct
+	{
+		unsigned char PCSSG_PCS0 : 2;   /*(R/W) PCSSGL[1:0] */
+		unsigned char PCSSG_PCS1 : 2;   /*(R/W) PCSSGL[3:2] */
+		unsigned char PCSSG_PCS2 : 2;   /*(R/W) PCSSGL[5:4] */
+		unsigned char PCSSG_PCS3 : 2;   /*(R/W) PCSSGL[7:6] */
+		unsigned char PCSSG_PCS4 : 2;   /*(R/W) PCSSGH[1:0] */
+		unsigned char PCSSG_PCS5 : 2;   /*(R/W) PCSSGH[3:2] */
+		unsigned char PCSSG_PCS6 : 2;   /*(R/W) PCSSGH[5:3] */
+		unsigned char PCSSG_PCS7 : 2;   /*(R/W) PCSSGH[7:6] */
 	} field;
-}_sPWM_PCSSG_;
+} _sPWM_PCSSG_;
 
 #define Reg_PCSSG (*((_sPWM_PCSSG_ *)(EC_Register_Base_Address + 0x180C)))
 
 //n: 0,1,2,3,4,5,6,7
-#define Prescaler_Clock_Source_Select_PWM(n,_Clock_Sel_)  Reg_PCSSG.field.PCSSG_PCS##n = _Clock_Sel_ 
+#define Prescaler_Clock_Source_Select_PWM(n,_Clock_Sel_)  Reg_PCSSG.field.PCSSG_PCS##n = _Clock_Sel_
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Prescaler Clock Source Gating Register */
@@ -194,10 +198,10 @@ typedef volatile union _PWM_PCSSG_ {
 /* Fan 2 Tachometer MSB Reading */
 #define F2TMRR ECReg(EC_Register_Base_Address + 0x1821)
 
-/* Fan 3 Tachometer LSB Reading  */ //When BME (PWM5TOCTRL.bit4) == 0 
+/* Fan 3 Tachometer LSB Reading  */ //When BME (PWM5TOCTRL.bit4) == 0
 #define F3TLRR ECReg(EC_Register_Base_Address + 0x1845)
 
-/* Fan 3 Tachometer MSB Reading*/ //When BME (PWM5TOCTRL.bit4) == 0 
+/* Fan 3 Tachometer MSB Reading*/ //When BME (PWM5TOCTRL.bit4) == 0
 #define F3TMRR ECReg(EC_Register_Base_Address + 0x1846)
 //----------------------------------------------------------------------------
 //Ex : ITempW01 = GET_PWM_Fan_Tachometer(1);
@@ -261,28 +265,29 @@ typedef volatile union _PWM_PCSSG_ {
 #define PWM5TOCTRL_T2BDE  BIT(6) /*(R/W) TACH2 Backlight Debounce Enable */
 #define PWM5TOCTRL_BME    BIT(4) /*(R/W) Tachometer 2 Backlight Mode Enable 0b: rpm mode 1b: backlight mode */
 
-enum _PWM_PWM5TOSEL_enum {  
-   CnstPWM5TOSEL_Disable = 0x00,
-   CnstPWM5TOSEL_1000ms,   //0x01
-   CnstPWM5TOSEL_1500ms,   //0x02
-   CnstPWM5TOSEL_2000ms,   //0x03
-   CnstPWM5TOSEL_2500ms,   //0x04
-   CnstPWM5TOSEL_3000ms,   //0x05
-   CnstPWM5TOSEL_3500ms,   //0x06
-   CnstPWM5TOSEL_4000ms,   //0x07  
-	}; 
-#define CnstPWM5TOSEL_Mask 0x07	
+enum _PWM_PWM5TOSEL_enum
+{
+	CnstPWM5TOSEL_Disable = 0x00,
+	CnstPWM5TOSEL_1000ms,   //0x01
+	CnstPWM5TOSEL_1500ms,   //0x02
+	CnstPWM5TOSEL_2000ms,   //0x03
+	CnstPWM5TOSEL_2500ms,   //0x04
+	CnstPWM5TOSEL_3000ms,   //0x05
+	CnstPWM5TOSEL_3500ms,   //0x06
+	CnstPWM5TOSEL_4000ms,   //0x07
+};
+#define CnstPWM5TOSEL_Mask 0x07
 #define PWM5TOCTRL_PWM5TOSEL(_x_)  PWM5TOCTRL = ((PWM5TOCTRL & ~(CnstPWM5TOSEL_Mask))|(_x_))     /*(R/W) [2:0] PWM5 Timeout Period Selection */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-/* Color Frequency LSB Register */ //When BME (PWM5TOCTRL.bit4) == 1 
+/* Color Frequency LSB Register */ //When BME (PWM5TOCTRL.bit4) == 1
 #define CFLRR F3TLRR
 
-/* Color Frequency MSB Register */ //When BME (PWM5TOCTRL.bit4) == 1 
+/* Color Frequency MSB Register */ //When BME (PWM5TOCTRL.bit4) == 1
 #define CFMRR F3TMRR
 //----------------------------------------------------------------------------
 //Ex : ITempW01 = GET_PWM_Color_Frequency();
- #define GET_PWM_Color_Frequency()  (CFMRR*0x100)+CFLRR
+#define GET_PWM_Color_Frequency()  (CFMRR*0x100)+CFLRR
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Zone Interrupt Status Control 2 */
@@ -331,13 +336,13 @@ enum _PWM_PWM5TOSEL_enum {
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 // PWM0 LED Dimming enable register
-#define PWM0LHE  ECReg(EC_Register_Base_Address + 0x1850) 
+#define PWM0LHE  ECReg(EC_Register_Base_Address + 0x1850)
 
 // PWM0 LED Dimming control register1
-#define PWM0LCR1 ECReg(EC_Register_Base_Address + 0x1851) 
+#define PWM0LCR1 ECReg(EC_Register_Base_Address + 0x1851)
 
 // PWM0 LED Dimming control register2
-#define PWM0LCR2 ECReg(EC_Register_Base_Address + 0x1852) 
+#define PWM0LCR2 ECReg(EC_Register_Base_Address + 0x1852)
 
 /* PWM1 LED Dimming enable register */
 #define PWM1LHE ECReg(EC_Register_Base_Address + 0x1853)
@@ -357,69 +362,72 @@ enum _PWM_PWM5TOSEL_enum {
 /* PWM7 LED Dimming control register2 */
 #define PWM7LCR2 ECReg(EC_Register_Base_Address + 0x1872)
 //----------------------------------------------------------------------------
-//Ex : 
+//Ex :
 // n: 0,1,7
 #define PWM_LED_Dimming_Enable(n)   SET_MASK(PWM##n##LHE,BIT(0))  /*(R/W) PWM Dimming Enable (PWNxHE)*/
 #define PWM_LED_Dimming_Disable(n)  CLEAR_MASK(PWM##n##LHE,BIT(0))
 //----------------------------------------------------------------------------
 
-enum _PWM_LED_Dimming_Contorl_enum {  
-   CnstPWM_LED_Dimming_Inc_1h = 0x00, // [1:0] 00b
-   CnstPWM_LED_Dimming_Inc_2h = 0x01, // [1:0] 01b
-   CnstPWM_LED_Dimming_Inc_4h = 0x02, // [1:0] 10b
-   CnstPWM_LED_Dimming_Inc_8h = 0x03, // [1:0] 11b
-   CnstPWM_LED_Dimming_Dec_1h = 0x00, // [3:2] 00b
-   CnstPWM_LED_Dimming_Dec_2h = 0x04, // [3:2] 01b
-   CnstPWM_LED_Dimming_Dec_4h = 0x08, // [3:2] 10b
-   CnstPWM_LED_Dimming_Dec_8h = 0x0C, // [3:2] 11b
-   CnstPWM_LED_Dimming_Max_DutyCycle_40h = 0x00, // [5:4] 00b (25%)
-   CnstPWM_LED_Dimming_Max_DutyCycle_80h = 0x10, // [5:4] 01b (50%)
-   CnstPWM_LED_Dimming_Max_DutyCycle_C0h = 0x20, // [5:4] 10b (75%)
-   CnstPWM_LED_Dimming_Max_DutyCycle_FFh = 0x30, // [5:4] 11b (100%)
-   };
+enum _PWM_LED_Dimming_Contorl_enum
+{
+	CnstPWM_LED_Dimming_Inc_1h = 0x00, // [1:0] 00b
+	CnstPWM_LED_Dimming_Inc_2h = 0x01, // [1:0] 01b
+	CnstPWM_LED_Dimming_Inc_4h = 0x02, // [1:0] 10b
+	CnstPWM_LED_Dimming_Inc_8h = 0x03, // [1:0] 11b
+	CnstPWM_LED_Dimming_Dec_1h = 0x00, // [3:2] 00b
+	CnstPWM_LED_Dimming_Dec_2h = 0x04, // [3:2] 01b
+	CnstPWM_LED_Dimming_Dec_4h = 0x08, // [3:2] 10b
+	CnstPWM_LED_Dimming_Dec_8h = 0x0C, // [3:2] 11b
+	CnstPWM_LED_Dimming_Max_DutyCycle_40h = 0x00, // [5:4] 00b (25%)
+	CnstPWM_LED_Dimming_Max_DutyCycle_80h = 0x10, // [5:4] 01b (50%)
+	CnstPWM_LED_Dimming_Max_DutyCycle_C0h = 0x20, // [5:4] 10b (75%)
+	CnstPWM_LED_Dimming_Max_DutyCycle_FFh = 0x30, // [5:4] 11b (100%)
+};
 
 //Ex : PWM_LED_Dimming_Control(1,CnstPWM_LED_Dimming_Inc_1h+CnstPWM_LED_Dimming_Dec_2h+CnstPWM_LED_Dimming_Max_DutyCycle_80h)
-// n: 0,1,7   
+// n: 0,1,7
 #define PWM_LED_Dimming_Control(n,_Setting_)  PWM##n##LCR1 = _Setting_
 //----------------------------------------------------------------------------
 
-enum _PWM_LED_Dimming_MaxDelay_enum {  // [7:4] PxHMXDD PWM Dimming Maximum Duty Cycle Delay Period
-   CnstPWM_LED_Dimming_Max_Delay_15ms = 0x00,        // 0 : 1/64 sec
-   CnstPWM_LED_Dimming_Max_Delay_125ms = 0x10,       // 1 : 1/8 sec
-   CnstPWM_LED_Dimming_Max_Delay_250ms = 0x20,       // 2 : 1/4 sec
-   CnstPWM_LED_Dimming_Max_Delay_500ms = 0x30,       // 3 : 1/2 sec
-   CnstPWM_LED_Dimming_Max_Delay_1sec = 0x40,        // 4 : 1 sec
-   CnstPWM_LED_Dimming_Max_Delay_2sec = 0x50,        // 5 : 2 sec
-   CnstPWM_LED_Dimming_Max_Delay_4sec = 0x60,        // 6 : 4 sec
-   CnstPWM_LED_Dimming_Max_Delay_none = 0x70,        // 7  
-   CnstPWM_LED_Dimming_Max_Delay_3sec = 0x80,        // 8 : 3 sec
-   CnstPWM_LED_Dimming_Max_Delay_5sec = 0x90,        // 9 : 5 sec
-   CnstPWM_LED_Dimming_Max_Delay_6sec = 0xA0,        // A : 6 sec
-   CnstPWM_LED_Dimming_Max_Delay_7sec = 0xB0,        // B : 7 sec
-   CnstPWM_LED_Dimming_Max_Delay_8sec = 0xC0,        // C : 8 sec
-   CnstPWM_LED_Dimming_Max_Delay_9sec = 0xD0,        // D : 9 sec
-   CnstPWM_LED_Dimming_Max_Delay_10sec = 0xE0,       // E : 10 sec
-   };
- enum _PWM_LED_Dimming_ZeroDelay_enum {   // [3:0] PxHMXDD PWM Dimming Zero Duty Cycle Delay Period
-   CnstPWM_LED_Dimming_Zero_Delay_15ms = 0x00, // 0 : 1/64 sec
-   CnstPWM_LED_Dimming_Zero_Delay_125ms,       // 1 : 1/8 sec
-   CnstPWM_LED_Dimming_Zero_Delay_250ms,       // 2 : 1/4 sec
-   CnstPWM_LED_Dimming_Zero_Delay_500ms,       // 3 : 1/2 sec
-   CnstPWM_LED_Dimming_Zero_Delay_1sec,        // 4 : 1 sec
-   CnstPWM_LED_Dimming_Zero_Delay_2sec,        // 5 : 2 sec
-   CnstPWM_LED_Dimming_Zero_Delay_4sec,        // 6 : 4 sec
-   CnstPWM_LED_Dimming_Zero_Delay_none,        // 7  
-   CnstPWM_LED_Dimming_Zero_Delay_3sec,        // 8 : 3 sec
-   CnstPWM_LED_Dimming_Zero_Delay_5sec,        // 9 : 5 sec
-   CnstPWM_LED_Dimming_Zero_Delay_6sec,        // A : 6 sec
-   CnstPWM_LED_Dimming_Zero_Delay_7sec,        // B : 7 sec
-   CnstPWM_LED_Dimming_Zero_Delay_8sec,        // C : 8 sec
-   CnstPWM_LED_Dimming_Zero_Delay_9sec,        // D : 9 sec
-   CnstPWM_LED_Dimming_Zero_Delay_10sec,       // E : 10 sec
-   };  
+enum _PWM_LED_Dimming_MaxDelay_enum    // [7:4] PxHMXDD PWM Dimming Maximum Duty Cycle Delay Period
+{
+	CnstPWM_LED_Dimming_Max_Delay_15ms = 0x00,        // 0 : 1/64 sec
+	CnstPWM_LED_Dimming_Max_Delay_125ms = 0x10,       // 1 : 1/8 sec
+	CnstPWM_LED_Dimming_Max_Delay_250ms = 0x20,       // 2 : 1/4 sec
+	CnstPWM_LED_Dimming_Max_Delay_500ms = 0x30,       // 3 : 1/2 sec
+	CnstPWM_LED_Dimming_Max_Delay_1sec = 0x40,        // 4 : 1 sec
+	CnstPWM_LED_Dimming_Max_Delay_2sec = 0x50,        // 5 : 2 sec
+	CnstPWM_LED_Dimming_Max_Delay_4sec = 0x60,        // 6 : 4 sec
+	CnstPWM_LED_Dimming_Max_Delay_none = 0x70,        // 7
+	CnstPWM_LED_Dimming_Max_Delay_3sec = 0x80,        // 8 : 3 sec
+	CnstPWM_LED_Dimming_Max_Delay_5sec = 0x90,        // 9 : 5 sec
+	CnstPWM_LED_Dimming_Max_Delay_6sec = 0xA0,        // A : 6 sec
+	CnstPWM_LED_Dimming_Max_Delay_7sec = 0xB0,        // B : 7 sec
+	CnstPWM_LED_Dimming_Max_Delay_8sec = 0xC0,        // C : 8 sec
+	CnstPWM_LED_Dimming_Max_Delay_9sec = 0xD0,        // D : 9 sec
+	CnstPWM_LED_Dimming_Max_Delay_10sec = 0xE0,       // E : 10 sec
+};
+enum _PWM_LED_Dimming_ZeroDelay_enum     // [3:0] PxHMXDD PWM Dimming Zero Duty Cycle Delay Period
+{
+	CnstPWM_LED_Dimming_Zero_Delay_15ms = 0x00, // 0 : 1/64 sec
+	CnstPWM_LED_Dimming_Zero_Delay_125ms,       // 1 : 1/8 sec
+	CnstPWM_LED_Dimming_Zero_Delay_250ms,       // 2 : 1/4 sec
+	CnstPWM_LED_Dimming_Zero_Delay_500ms,       // 3 : 1/2 sec
+	CnstPWM_LED_Dimming_Zero_Delay_1sec,        // 4 : 1 sec
+	CnstPWM_LED_Dimming_Zero_Delay_2sec,        // 5 : 2 sec
+	CnstPWM_LED_Dimming_Zero_Delay_4sec,        // 6 : 4 sec
+	CnstPWM_LED_Dimming_Zero_Delay_none,        // 7
+	CnstPWM_LED_Dimming_Zero_Delay_3sec,        // 8 : 3 sec
+	CnstPWM_LED_Dimming_Zero_Delay_5sec,        // 9 : 5 sec
+	CnstPWM_LED_Dimming_Zero_Delay_6sec,        // A : 6 sec
+	CnstPWM_LED_Dimming_Zero_Delay_7sec,        // B : 7 sec
+	CnstPWM_LED_Dimming_Zero_Delay_8sec,        // C : 8 sec
+	CnstPWM_LED_Dimming_Zero_Delay_9sec,        // D : 9 sec
+	CnstPWM_LED_Dimming_Zero_Delay_10sec,       // E : 10 sec
+};
 //Ex : PWM_LED_Dimming_Max_Zero_Delay(1,CnstPWM_LED_Dimming_Max_Delay_2sec+CnstPWM_LED_Dimming_Zero_Delay_1sec)
-// n: 0,1,7   
- #define PWM_LED_Dimming_Max_Zero_Delay(n,_Setting_)  PWM##n##LCR2 = _Setting_  
+// n: 0,1,7
+#define PWM_LED_Dimming_Max_Zero_Delay(n,_Setting_)  PWM##n##LCR2 = _Setting_
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* PWM Load Counter Control Register */

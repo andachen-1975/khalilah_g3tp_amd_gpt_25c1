@@ -42,7 +42,7 @@
 #define Q_POWER_MANAGEMENT          0x20        /* Power management event */
 #define Q_BAT_COUNTERFEIT           0x21        /* BATTERY is Counterfeit */
 #define Q_S3WAKE_DLY_EVENT          0x22        /* S3 battery low wake up delay into s4 event */
-#define Q_SCI_WAKE 	                0x28        /* PowerButton for S3 wake up */ 
+#define Q_SCI_WAKE 	                0x28        /* PowerButton for S3 wake up */
 
 #define Q_UPDATE_FCC                0x2A        /* Update FCC */
 #define Q_BATTERY_LOW               0x2E        /* Note OS battery low */
@@ -166,7 +166,7 @@ extern void Hook_Setup_9F_reg(void);
 extern void Hook_Setup_C8_reg(void);
 
 #if (MMIO_ECRAM_SUPPORT)
-extern void Handle_MM_ECRAM(void);
+	extern void Handle_MM_ECRAM(void);
 #endif
 
 typedef struct ECRamSS

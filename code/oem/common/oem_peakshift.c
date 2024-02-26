@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_PEAK_SHIFT)
-#define ECPS_RamDebug(x)	RamDebug(x)
+	#define ECPS_RamDebug(x)	RamDebug(x)
 #else
-#define ECPS_RamDebug(x)   	{}
+	#define ECPS_RamDebug(x)   	{}
 #endif
 
 typedef enum
@@ -41,17 +41,19 @@ typedef enum
 void InitPeakShiftData(void)
 {
 	/*
-     * For each day of the week, set every start and end time to default value
+	 * For each day of the week, set every start and end time to default value
 	 * which effectively disables each shift.
-     */
-
+	 */
 	for (u8PS_Week = 0; u8PS_Week < 7; u8PS_Week++)
-    {   /* DayOfWeek = 7 */
+	{
+		/* DayOfWeek = 7 */
 		for (u8PS_Day = 0; u8PS_Day < 4; u8PS_Day++)
-		{   /* Peakshift time setting = 4 */
+		{
+			/* Peakshift time setting = 4 */
 			u16PeakShift_Data[4*u8PS_Week+u8PS_Day] = 0xFFFF;    /* undefined any time */
 		}
-    }
+	}
+
 	/* Clear all status bits */
 	u8PsTime_Status = 0;
 	/* Indicate any data sent to EC has been erased */
@@ -72,24 +74,25 @@ void SetPeakShiftData(void)
 	unsigned char i;
 
 	if (u8PsTime_DataIndex < 128)
-	{   /* Index for write */
+	{
+		/* Index for write */
 		if (u8PsTime_DataIndex < 28)
 		{
 			/* 0~27 for one week setting */
-            u16PeakShift_Data[u8PsTime_DataIndex] = u16PsTime_Data;
+			u16PeakShift_Data[u8PsTime_DataIndex] = u16PsTime_Data;
 			CLEAR_MASK(u8PsTime_Status,PS_PowerLoss);
 		}
 		else if (u8PsTime_DataIndex == 28)
 		{
 			/* 28 for u8PsTime_Hour and u8PsTime_Minute update */
-            u8PsTime_Minute = (UINT8) u16PsTime_Data;
+			u8PsTime_Minute = (UINT8) u16PsTime_Data;
 			u8PsTime_Hour = (UINT8) u16PsTime_Data >> 8;
 			u16PsTime_MinuteOfDay = u8PsTime_Hour * 60 + u8PsTime_Minute;
 		}
 		else if (u8PsTime_DataIndex == 29)
 		{
 			/* 29 for u8PsTime_DayOfWeek and u8PsTime_Second update */
-            i=(unsigned char)u16PsTime_Data;
+			i=(unsigned char)u16PsTime_Data;
 
 			if (i>6)
 			{
@@ -98,14 +101,14 @@ void SetPeakShiftData(void)
 
 			u8PsTime_DayOfWeek = i;
 			u8PsTime_Second = u16PsTime_Data >> 8;
-            CLEAR_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
+			CLEAR_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
 			Hook_HostSyncRTCTime();
 		}
 		else if (u8PsTime_DataIndex == 30)
 		{
 			/* 30 for GlobalEnable update */
 			/* Bit0 for GlobalEnable */
-            if (u16PsTime_Data & 0x0001)
+			if (u16PsTime_Data & 0x0001)
 			{
 				SET_MASK(u8PsTime_Status,PS_GlobalEnable);
 			}
@@ -124,7 +127,7 @@ void SetPeakShiftData(void)
 		else if (u8PsTime_DataIndex == 31)
 		{
 			/* 31 for bPsTime Battery Capacity Limit update */
-            u8PsTime_BatCapLimit = (unsigned char) u16PsTime_Data;
+			u8PsTime_BatCapLimit = (unsigned char) u16PsTime_Data;
 		}
 	}
 	else
@@ -133,27 +136,27 @@ void SetPeakShiftData(void)
 		if (u8PsTime_DataIndex < (128+28))
 		{
 			/* 128~(128+27) for read one week setting */
-            u16PsTime_Data = u16PeakShift_Data[(u8PsTime_DataIndex-128)];
+			u16PsTime_Data = u16PeakShift_Data[(u8PsTime_DataIndex-128)];
 		}
 		else if (u8PsTime_DataIndex == (28+128))
 		{
 			/* (128+28) for read u8PsTime_Hour and u8PsTime_Minute update */
-            u16PsTime_Data = (u8PsTime_Hour << 8) | u8PsTime_Minute;
+			u16PsTime_Data = (u8PsTime_Hour << 8) | u8PsTime_Minute;
 		}
 		else if (u8PsTime_DataIndex == (29+128))
 		{
 			/* (128+29) for read u8PsTime_DayOfWeek and u8PsTime_Second update */
-            u16PsTime_Data = u8PsTime_DayOfWeek;
+			u16PsTime_Data = u8PsTime_DayOfWeek;
 		}
 		else if (u8PsTime_DataIndex == (30+128))
 		{
 			/* (128+30) for read GlobalEnable update */
-            u16PsTime_Data = u8PsTime_Status;
+			u16PsTime_Data = u8PsTime_Status;
 		}
 		else if (u8PsTime_DataIndex == (31+128))
 		{
 			/* (128+31) for read u8PsTime_BatCapLimit update */
-            u16PsTime_Data = u8PsTime_BatCapLimit;
+			u16PsTime_Data = u8PsTime_BatCapLimit;
 		}
 		else if (u8PsTime_DataIndex == 0xFF)
 		{
@@ -228,18 +231,18 @@ void GetPeakShiftState(void)
 			u8PsTime_DayOfWeek=6;
 		}
 
-        /*
+		/*
 		 * If time is within the Peak Shift start and end times,
 		 * set AC adapter state bit to indicate adapter should be inhibited.
-         */
+		 */
 		u8_pstime_active = ((u16PeakShift_Data[4*u8PsTime_DayOfWeek+StartPeak] != 0xFFFF)
-						    &&((u16PsTime_MinuteOfDay >= PeakShift_Day[u8PsTime_DayOfWeek].u16PeakShit_Start)
-						    &&(u16PsTime_MinuteOfDay <  PeakShift_Day[u8PsTime_DayOfWeek].u16PeakShit_End)));
+							&&((u16PsTime_MinuteOfDay >= PeakShift_Day[u8PsTime_DayOfWeek].u16PeakShit_Start)
+							   &&(u16PsTime_MinuteOfDay <  PeakShift_Day[u8PsTime_DayOfWeek].u16PeakShit_End)));
 
 		/*
-         * If current time is within Peak Shift bounds and battery level is not
+		 * If current time is within Peak Shift bounds and battery level is not
 		 * below the threshold, indicate adapter should be disabled.
-         */
+		 */
 		if (u8_pstime_active && !CheckPeakShiftBatLow())
 		{
 			SET_MASK(u8PsTime_Status,PS_DisableAdapter);
@@ -254,9 +257,9 @@ void GetPeakShiftState(void)
 		 * Shift start and end times, set the Battery Charge inihibit bit.
 		 */
 		if (u8_pstime_active
-			|| ((u16PeakShift_Data[4*u8PsTime_DayOfWeek+StartCharge] != 0xFFFF)
-			&& ((u16PsTime_MinuteOfDay <  PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_Start)
-            || (u16PsTime_MinuteOfDay >= PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_End))))
+				|| ((u16PeakShift_Data[4*u8PsTime_DayOfWeek+StartCharge] != 0xFFFF)
+					&& ((u16PsTime_MinuteOfDay <  PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_Start)
+						|| (u16PsTime_MinuteOfDay >= PeakShift_Day[u8PsTime_DayOfWeek].u16Charge_End))))
 		{
 			SET_MASK(u8PsTime_Status,PS_DisableCharging);
 		}

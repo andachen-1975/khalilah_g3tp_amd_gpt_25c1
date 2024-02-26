@@ -63,7 +63,7 @@
  *---------------------------------------------------------------------------*/
 
 #if (ESPI_INTERFACE_SUPPORT)
-    #define GCR_INIT            0x04    /* ERST# (aka ESPI_RESET#) */
+	#define GCR_INIT            0x04    /* ERST# (aka ESPI_RESET#) */
 	#define SUPPORT_VCC_1V8		TRUE	/* For 5570 CX setting. */
 #else
 	#define GCR_INIT            0x04    /* ERST# (aka PLTRST#_EC or PLTRST# @ GPD2) */
@@ -77,9 +77,9 @@
  * BIT5     - SMBus Channel 3 Enabled
  *---------------------------------------------------------------------------*/
 #ifdef CLOCK_OUT_SUPPORT
-    #define GCR2_INIT           0x20
+	#define GCR2_INIT           0x20
 #else
-    #define GCR2_INIT           0x00
+	#define GCR2_INIT           0x00
 #endif  /* CLOCK_OUT_SUPPORT */
 
 /* General Control 19 Register (GCR19)
@@ -94,13 +94,13 @@
  * BIT0     - GPD2 Input Voltage Selection
  */
 #ifdef GPIO_VOLT_SEL_SUPPORT
-#if (ESPI_INTERFACE_SUPPORT)
-	// In eSPI mode the LPCRST pin is support 1.8v only
-	#define GCR19_INIT          0x01
-#else
-	// In LPC mode the LPCRST pin is support 3.3v only
-	#define GCR19_INIT          0x00
-#endif /* ESPI_INTERFACE_SUPPORT */
+	#if (ESPI_INTERFACE_SUPPORT)
+		// In eSPI mode the LPCRST pin is support 1.8v only
+		#define GCR19_INIT          0x01
+	#else
+		// In LPC mode the LPCRST pin is support 3.3v only
+		#define GCR19_INIT          0x00
+	#endif /* ESPI_INTERFACE_SUPPORT */
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /* General Control 20 Register (GCR20)
@@ -137,11 +137,11 @@
  */
 
 #ifdef GPIO_VOLT_SEL_SUPPORT
-#if (SUPPORT_VCC_1V8)
-#define GCR22_INIT          (0x00|0x80)
-#else
-#define GCR22_INIT          (0x00|0x00)
-#endif /* SUPPORT_VCC_1V8 */
+	#if (SUPPORT_VCC_1V8)
+		#define GCR22_INIT          (0x00|0x80)
+	#else
+		#define GCR22_INIT          (0x00|0x00)
+	#endif /* SUPPORT_VCC_1V8 */
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /*-----------------------------------------------------------------------------
@@ -281,9 +281,9 @@
 #define PORTE5_CTRL     OUTPUT          // SUSON
 
 #if (EC_PORT_80H_DEBUG)
-#define PORTE6_CTRL     OUTPUT     		// 80DAT
+	#define PORTE6_CTRL     OUTPUT     		// 80DAT
 #else
-#define PORTE6_CTRL     OUTPUT     		// SOUT
+	#define PORTE6_CTRL     OUTPUT     		// SOUT
 #endif
 
 #define PORTE7_CTRL     OUTPUT          // EC_PWROK
@@ -363,9 +363,9 @@
 #define PORTH1_CTRL     ALT             // MBCLK3
 #define PORTH2_CTRL     ALT 			// MBDATA3
 #if (EC_PORT_80H_DEBUG)
-#define PORTH3_CTRL     INPUT     		// 80CLK
+	#define PORTH3_CTRL     INPUT     		// 80CLK
 #else
-#define PORTH3_CTRL		OUTPUT     		// DEBUG : 1ms Toggle
+	#define PORTH3_CTRL		OUTPUT     		// DEBUG : 1ms Toggle
 #endif
 #define PORTH4_CTRL     INPUT          	// TP_INTH#_L_EC
 #define PORTH5_CTRL     INPUT           // HWPG
@@ -690,13 +690,13 @@
 
 
 #if (EC_PORT_80H_DEBUG)
-#define P80_CLK_HI()            SET_MASK(GPDRH,BIT3)	// 80CLK
-#define P80_CLK_LO()            CLEAR_MASK(GPDRH,BIT3)	// 80CLK
-#define P80_CLK_Ctrl()          GPCRH3
+	#define P80_CLK_HI()            SET_MASK(GPDRH,BIT3)	// 80CLK
+	#define P80_CLK_LO()            CLEAR_MASK(GPDRH,BIT3)	// 80CLK
+	#define P80_CLK_Ctrl()          GPCRH3
 
-#define P80_DATA_HI()           SET_MASK(GPDRE,BIT6)	// 80DAT
-#define P80_DATA_LO()           CLEAR_MASK(GPDRE,BIT6)	// 80DAT
-#define P80_DATA_Ctrl()         GPCRE6
+	#define P80_DATA_HI()           SET_MASK(GPDRE,BIT6)	// 80DAT
+	#define P80_DATA_LO()           CLEAR_MASK(GPDRE,BIT6)	// 80DAT
+	#define P80_DATA_Ctrl()         GPCRE6
 #endif
 //-----------------------------------------------------------------------------
 // Debug
@@ -725,8 +725,8 @@
 #if (HP_FAN_RUN_TIME_CHECK)
 	#define IS_SUPPORT_FAN2()		TRUE
 	/* TURE: Dual fan
-	 * FALSE: Single fan (Can use GPIO or board ID to select)
-	 */
+	* FALSE: Single fan (Can use GPIO or board ID to select)
+	*/
 #endif
 
 //-----------------------------------------------------------------------------
@@ -743,11 +743,11 @@
 #define Read_LID()              IS_MASK_CLEAR(GPDRB,BIT1)	// LID_EC#
 
 #if (ESPI_INTERFACE_SUPPORT)
-#define Read_SUSB()         	IS_MASK_SET(VWIDX2, F_IDX2_SLP_S3)
-#define Read_SUSC()         	IS_MASK_SET(VWIDX2, F_IDX2_SLP_S4)
+	#define Read_SUSB()         	IS_MASK_SET(VWIDX2, F_IDX2_SLP_S3)
+	#define Read_SUSC()         	IS_MASK_SET(VWIDX2, F_IDX2_SLP_S4)
 #else
-#define Read_SUSB()             IS_MASK_SET(GPDRE,BIT(3))	// SLP_S3#_R (aka SUSB#)
-#define Read_SUSC()             IS_MASK_SET(GPDRD,BIT(0))	// SLP_S4#_R (aka SUSC#)
+	#define Read_SUSB()             IS_MASK_SET(GPDRE,BIT(3))	// SLP_S3#_R (aka SUSB#)
+	#define Read_SUSC()             IS_MASK_SET(GPDRD,BIT(0))	// SLP_S4#_R (aka SUSC#)
 #endif
 
 #if (ESPI_INTERFACE_SUPPORT)
@@ -819,15 +819,15 @@
 
 #if (EC_ELPM_SUPPORT)
 	/*-------------------------------------------------------------------------
-	 * For eLPM feature
-	 * Note:
-	 * There are three sources for eLPM wake
-	 * (1) LPM_WAKE_EC# (ACIN/ USB et al) @ GPB0
-	 * (2) LID_SW (LID_EC#) @ GPB1
-	 * (3) Power button (NBSWON1#)@ GPB3
-	 * When eLPM is enabled and eLPM source be reached then XLP_OUT (@ GPB4) goes high
-	 * EC only can set GPB4 as LOW
-	 *------------------------------------------------------------------------*/
+	* For eLPM feature
+	* Note:
+	* There are three sources for eLPM wake
+	* (1) LPM_WAKE_EC# (ACIN/ USB et al) @ GPB0
+	* (2) LID_SW (LID_EC#) @ GPB1
+	* (3) Power button (NBSWON1#)@ GPB3
+	* When eLPM is enabled and eLPM source be reached then XLP_OUT (@ GPB4) goes high
+	* EC only can set GPB4 as LOW
+	*------------------------------------------------------------------------*/
 	#define IS_LPM_WAKE_EC_ON()		1 	// LPM_WAKE_EC#
 	#define IS_LPM_WAKE_EC_OFF()	1   // LPM_WAKE_EC#
 
@@ -923,7 +923,7 @@
 #endif
 
 #ifdef HP_SMARTAMP
-#define IS_SPEAKER_FG()         // High: FG, Low: other SPEAK_ID
+	#define IS_SPEAKER_FG()         // High: FG, Low: other SPEAK_ID
 #endif
 
 #define Read_KB_BL_DET()        	IS_MASK_CLEAR(GPDRI,BIT(3))
@@ -1006,8 +1006,8 @@
 //*****************************************************************************
 typedef struct InitGPIOReg
 {
-    uchar_8 *reg;
-    CBYTE   value;
+	uchar_8 *reg;
+	CBYTE   value;
 } sInitGPIOReg;
 
 

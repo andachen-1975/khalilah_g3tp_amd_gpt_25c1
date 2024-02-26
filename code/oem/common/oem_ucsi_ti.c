@@ -23,9 +23,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if (DEBUG_TIPD)
-#define TIPD_RamDebug(x)      	RamDebug(x)
+	#define TIPD_RamDebug(x)      	RamDebug(x)
 #else
-#define TIPD_RamDebug(x)      	{}
+	#define TIPD_RamDebug(x)      	{}
 #endif
 
 #define ProcessSwapToSink       BIT4
@@ -123,7 +123,7 @@ UINT8 ucsi_lpm_set_uom(UINT8 u8ConNum,UINT8 u8OpMode)
  */
 UINT8 ucsi_lpm_set_pdm(UINT8 u8ConNum,UINT8 u8OpMode)
 {
-    return 0;
+	return 0;
 }
 #endif
 #endif /* _SUPPORT_SET_PDM_ */
@@ -269,14 +269,16 @@ static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)
 			PD_I2C_Write_Buffer[1] = 4;
 
 			if (ToDfp)
-			{	/* SWDF */
+			{
+				/* SWDF */
 				PD_I2C_Write_Buffer[2] = 'S';  // SWDF
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'D';
 				PD_I2C_Write_Buffer[5] = 'F';
 			}
 			else
-			{	/* SWUF */
+			{
+				/* SWUF */
 				PD_I2C_Write_Buffer[2] = 'S';  //SWUF
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'U';
@@ -532,10 +534,12 @@ void lpm_reset(void)
 	case ti_ucsi_ppm_reset:
 		pPPM.u8ProcessCmd = 0;
 		pPPM.pUCSI->unCCI.byte[3] = IDR_RESET_COMPLETED;  // Clear by BIOS
-		for(u8_pd_port=0;u8_pd_port < PD_PortAll;u8_pd_port++)
+
+		for (u8_pd_port=0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
 			Change_PD_PR_Rule(u8_pd_port,PD_RULE_Accept);
 		}
+
 		break;
 
 	default:
@@ -573,7 +577,6 @@ void lpm_con_reset(void)
 		break;
 
 	case ti_ucsi_connector_reset_2:
-
 		wUCSI_Delay_Ready--;
 
 		if (wUCSI_Delay_Ready == 0)
@@ -770,6 +773,7 @@ UINT8 Change_PD_PR_Rule(UINT8 Port,UINT8 PD_Rule)
 		switch (PD_Rule)
 		{
 #if 1
+
 		case BIT0:  // Provider
 			PD_CtrlByte0 &= ~ProcessSwapToSink;
 			PD_CtrlByte0 |= ProcessSwapToSource;
@@ -874,10 +878,10 @@ void lpm_set_pdr(void)
 	// If this bit is set then the connector shall operate as a Provider(BIT0=1)
 	// -----------------------------------------------------------------
 	case 1:
-
 		TIPD_RamDebug(0x11);
 		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
 		TIPD_RamDebug(parameter);
+
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_provide_0:
@@ -992,7 +996,7 @@ void lpm_set_pdr(void)
 			u8PD_Set_PDR_DelayTimer = 0;
 			u8PD_Cmd_RetryTimer = SET_PDR_RETRY;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_provide_1;
-		break;
+			break;
 #endif
 		}
 
@@ -1002,10 +1006,10 @@ void lpm_set_pdr(void)
 	 * If this bit is set then the connector shall operate as a Consumer(BIT1=1)
 	 */
 	case 2:
-
 		TIPD_RamDebug(0x22);
 		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
 		TIPD_RamDebug(parameter);
+
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_consumer_0:
@@ -1140,10 +1144,10 @@ void lpm_set_pdr(void)
 	 *  shall accept power swap change requests from the port partner
 	 */
 	case 4:
-
 		TIPD_RamDebug(0x44);
 		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
 		TIPD_RamDebug(parameter);
+
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_acceptr_0:
@@ -1190,7 +1194,6 @@ static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)
 {
 	UINT8 i,j;
 	UINT8 svid[2];
-
 	svid[0] = SAVE_SVID[0+(2*u8PD_Get_Alt_SVID_Num)]; // LSB
 	svid[1] = SAVE_SVID[1+(2*u8PD_Get_Alt_SVID_Num)]; // MSB
 	j = u8MID_Array_Idx-1;
@@ -1284,7 +1287,6 @@ void lpm_get_alternate_modes(void)
 			/*
 			 *  Step1: Send VDMs for Discover SVID
 			 */
-
 			u8SVID_Array_Idx = 0;
 			u8MID_Array_Idx = 0;
 			u8PD_ALT_Array_Idx = 0;
@@ -1298,7 +1300,6 @@ void lpm_get_alternate_modes(void)
 		/*
 		 *   Step2: Read SVID from 0x4F register
 		 */
-
 #if 0
 		/* VDOs number from Discover SVID cmd */
 		u8PD_Get_Alt_VDOS_Num = GET_ALT_Buffer[1] & 0x07;
@@ -1322,6 +1323,7 @@ void lpm_get_alternate_modes(void)
 		{
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_finish;
 		}
+
 		break;
 
 	case ti_get_alt_mode_3:
@@ -1360,6 +1362,7 @@ void lpm_get_alternate_modes(void)
 		break;
 
 	case ti_get_alt_mode_4:
+
 		/*
 		 *  Step4: Read Mode ID from 0x4F register
 		 *  Step6: Read Mode ID from 0x4F register
@@ -1471,7 +1474,6 @@ void lpm_get_pdos(void)
 	UINT8 source_or_sink = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 2) & 0x01;
 	UINT8 type = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 3) & 0x03;
 	UINT8 Read_Cnt;
-
 	TIPD_RamDebug(0xF1);
 	TIPD_RamDebug(con_num);
 	TIPD_RamDebug(partner);
@@ -1484,7 +1486,6 @@ void lpm_get_pdos(void)
 	{
 		con_num = (PD_PortAll-1);
 	}
-
 
 	switch (pPPM.u8ProcessCmd_step)
 	{
@@ -1613,7 +1614,6 @@ void lpm_get_cable_property(void)
 void lpm_get_connector_status(void)
 {
 	UINT8 i;
-
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	P_CONNECTOR_STATUS st = (P_CONNECTOR_STATUS)(pPPM.pUCSI->pMsgIn);
 
@@ -2193,7 +2193,7 @@ static UINT8 ppm_check_supported_cam_change(UINT8 portnum)
 
 	/* Check is enter DP mode or not */
 	if (IS_MASK_SET(asPDDataS[portnum].DataStat,PdData_DP)
-		&& IS_MASK_VAL(asPDDataS[portnum].Status1,PdPortConnect|PdCurContract))
+			&& IS_MASK_VAL(asPDDataS[portnum].Status1,PdPortConnect|PdCurContract))
 	{
 		status = 1;
 	}
@@ -2324,7 +2324,7 @@ void CHK_MUX_Reset()
 			MUX_Reset_Deffered_Timer--;
 
 			if ((IS_MASK_SET(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done))
-				&& IS_MASK_CLEAR(asPDDataS[i].FAStat,(AMD_Err_Handle_MuxR+AMD_Err_Handle_AlExit+AMD_Err_Handle_ReEntry))
+					&& IS_MASK_CLEAR(asPDDataS[i].FAStat,(AMD_Err_Handle_MuxR+AMD_Err_Handle_AlExit+AMD_Err_Handle_ReEntry))
 			   )
 			{
 				MUX_Reset_Deffered_Timer=0;
@@ -2345,6 +2345,7 @@ void CHK_MUX_Reset()
 					TIPD_RamDebug(0xD1); //@CH_C0xx
 					TIPD_RamDebug(u8_pd_port);
 					TIPD_RamDebug(0x01);
+
 					if (ti_PD_MuxReset(u8_pd_port))
 					{
 						CLEAR_MASK(asPDDataS[u8_pd_port].FAStat,AMD_Err_Handle_MuxR);
@@ -2362,8 +2363,8 @@ void CHK_MUX_Reset()
 				{
 					TIPD_RamDebug(0xD1); //
 					TIPD_RamDebug(ipd_port;
-					TIPD_RamDebug(0x04);
-					ti_PD_GetDP_SIDStatus(u8_pd_port);
+								  TIPD_RamDebug(0x04);
+								  ti_PD_GetDP_SIDStatus(u8_pd_port);
 				}
 				else if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].FAStat,AMD_Err_Handle_Done))
 				{
@@ -2538,30 +2539,30 @@ static void ucsi_get_capability(void)
 {
 	UINT8 u32OptionalFeature0 = (0x00
 #if (_tiSUPPORT_SET_UOM_)
-								| CAP_OPT_SET_UOM
+								 | CAP_OPT_SET_UOM
 #endif // _SUPPORT_SET_UOM_
 #if (_tiSUPPORT_SET_PDM_)
-								| CAP_OPT_SET_PDM
+								 | CAP_OPT_SET_PDM
 #endif // _SUPPORT_SET_PDM_
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
-								| CAP_OPT_ALT_MODE_DETAILS
+								 | CAP_OPT_ALT_MODE_DETAILS
 #endif // _SUPPORT_ALT_MODE_DETAILS_
 #if (_tiSUPPORT_ALT_MODE_OVERRIDE_)
-								| CAP_OPT_ALT_MODE_OVERRIDE
+								 | CAP_OPT_ALT_MODE_OVERRIDE
 #endif // _SUPPORT_ALT_MODE_OVERRIDE_
 #if (_tiSUPPORT_PDO_DETAIL_)
-								| CAP_OPT_PDO_DETAIL
+								 | CAP_OPT_PDO_DETAIL
 #endif // _SUPPORT_PDO_DETAIL_
 #if (_tiSUPPORT_CABLE_DETAILS_)
-								| CAP_OPT_CABLE_DETAILS
+								 | CAP_OPT_CABLE_DETAILS
 #endif // _SUPPORT_CABLE_DETAILS_
 #if (_tiSUPPORT_EXT_SUPPLY_NOTIFICATION_)
-								| CAP_OPT_EXT_SUPPLY_NOTIFICATION
+								 | CAP_OPT_EXT_SUPPLY_NOTIFICATION
 #endif // _SUPPORT_EXT_SUPPLY_NOTIFICATION_
 #if (_tiSUPPORT_PD_RESET_NOTIFICATION_)
-								| CAP_OPT_PD_RESET_NOTIFICATION
+								 | CAP_OPT_PD_RESET_NOTIFICATION
 #endif // _SUPPORT_RESET_NOTIFICATION_
-							   );
+								);
 	UINT8 u32OptionalFeature1 = 0;
 	UINT8 u32OptionalFeature2 = 0;
 	// PPM capabilities
@@ -2906,7 +2907,7 @@ static void ucsi_command_parser(UINT8 u8Cmd)
 static void ppm_state_idle_0(void)
 {
 	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET) ||
-		(pPPM.pUCSI->stControl.u8Cmd == CMD_SET_NOTIFICATION_ENABLE))
+			(pPPM.pUCSI->stControl.u8Cmd == CMD_SET_NOTIFICATION_ENABLE))
 	{
 		ucsi_command_parser(pPPM.pUCSI->stControl.u8Cmd);
 		return;
@@ -2938,7 +2939,7 @@ static void ppm_state_process_cmd(void)
 	if (pPPM.pUCSI->stControl.u8Cmd)
 	{
 		if ((pPPM.pUCSI->stControl.u8Cmd == CMD_CANCEL) ||
-			(pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
+				(pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
 		{
 			ucsi_command_parser(pPPM.pUCSI->stControl.u8Cmd);
 		}
@@ -3113,23 +3114,28 @@ void TiUcsiRun(void)
 	//static UINT8 u8state = 0xFE;
 	if (pPPM.u8State < PPM_STATE_MAX)
 	{
-		switch(pPPM.u8State)
+		switch (pPPM.u8State)
 		{
 		case PPM_IDLE_0 :
 			ppm_state_idle_0();
 			break;
+
 		case PPM_IDLE_1 :
 			ppm_state_idle_1();
 			break;
+
 		case PPM_BUSY :
 			ppm_state_busy();
 			break;
+
 		case PPM_PROCESS_CMD :
 			ppm_state_process_cmd();
 			break;
+
 		case PPM_WAIT_CMD_ACK:
 			ppm_state_wait_cmd_ack();
 			break;
+
 		case PPM_WAIT_ASYNC_EV_ACK:
 			ppm_state_wait_async_ev_ack();
 			break;

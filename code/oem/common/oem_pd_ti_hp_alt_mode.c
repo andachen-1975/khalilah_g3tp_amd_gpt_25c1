@@ -24,9 +24,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if DEBUG_TIPDFW
-#define TIPD_RamDebug(x)        RamDebug(x)
+	#define TIPD_RamDebug(x)        RamDebug(x)
 #else
-#define TIPD_RamDebug(x)        {}
+	#define TIPD_RamDebug(x)        {}
 #endif
 
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
@@ -477,12 +477,11 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 	UINT8 PDAddr[PD_PortAll] = {TI_PD1_SMB_ADDR};
 #endif
 	UINT8 bSuccess = FALSE;
-	UINT8 bDummyByte[1]={0};
+	UINT8 bDummyByte[1]= {0};
 	// -----------------------------------------------------------------------------------------
 	// -- Refer to VDMs - PD and VDM (Table 4-21) at page 119 of TPS65988_HostInterface_V0.96 --
 	// -----------------------------------------------------------------------------------------
 	UINT8 bIndex;
-
 	TI_wrVWire_MSG_CNT[portID] = bSize + 3;
 	TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+0] = TPS65988_REG_DATA2;
 	TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+1] = bSize + 1;
@@ -494,7 +493,7 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 	}
 
 	if ((TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+3]==0x13)&&(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+4]==0x81)&&
-        (TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+5]==0xF0)&&(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+6]==0x03))
+			(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+5]==0xF0)&&(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+6]==0x03))
 	{
 		//HPALT_GetVWire
 		if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT  == 1)
@@ -738,10 +737,10 @@ UINT8 TiPDGetPowerButtonPressed(void)
 		return  power_button_pressed;
 	}
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 	{
-		if(asHPALTDataS[u8_pd_port].PD_HP_ALT_STATUS.field.HPALTMode &&
-			asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed)
+		if (asHPALTDataS[u8_pd_port].PD_HP_ALT_STATUS.field.HPALTMode &&
+				asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed)
 		{
 			/* Hook's power button has been pressed */
 			power_button_pressed = TRUE;
@@ -760,7 +759,7 @@ void TiPDSetPowerButtonRelease(void)
 		return;
 	}
 
-	for(u8_pd_port=0;u8_pd_port<PD_PortAll;u8_pd_port++)
+	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 	{
 		asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed = 0;
 	}

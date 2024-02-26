@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_ESPI_OOB)
-#define ESPI_OOB_RamDebug(x)	RamDebug(x)
+	#define ESPI_OOB_RamDebug(x)	RamDebug(x)
 #else
-#define ESPI_OOB_RamDebug(x)   	{}
+	#define ESPI_OOB_RamDebug(x)   	{}
 #endif
 
 #ifdef OOB_PECI_SUPPORT
@@ -69,7 +69,6 @@ UINT8 OOB_Check_Upstream_Done(void)
 		u8OOB_FailedCount++;
 		/* Wrtie-1 to clear Upstream Done */
 		ESUCTRL0 |= Upstream_Done;
-
 		/* Write clear for next OOB receive */
 		ESOCTRL0 = PUT_OOB_Status;
 		return FALSE;
@@ -105,18 +104,19 @@ UINT8 OOB_Check_OOB_Status(void)
 			xOOB_Failed = 1;
 			break;
 		}
+
 		WNCKR = 0x00;			/* Delay 15.26 us */
 	}
 
 	if (xOOB_Failed > 0)
 	{
 		u8OOB_FailedCount++;
-
 		/* Write clear for next OOB receive */
 		ESOCTRL0 = PUT_OOB_Status;
 		SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
 		return FALSE;
 	}
+
 	return TRUE;
 }
 
@@ -179,7 +179,7 @@ void Get_OOB_RTC_Time(void)
 	UINT8    xOOB_PacketMaxLength = 12;
 
 	if ((SystemNotS0) || (IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
-		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
 		return;
@@ -277,8 +277,8 @@ void Get_OOB_PCH_Temperature(void)
 {
 	UINT8 xOOB_PacketMaxLength = 16;
 
-	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
-		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+	if ((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
+			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
 		return;
@@ -286,7 +286,7 @@ void Get_OOB_PCH_Temperature(void)
 
 	ESOCTRL0 = PUT_OOB_Status;
 	ESUCTRL0 = Upstream_EN|Upstream_Channe_Disable|Upstream_Done;	 /* set upstream enable */
-									/* OOB Ch. Request and Response Packet Formats for PCH/SoC Temperature */
+	/* OOB Ch. Request and Response Packet Formats for PCH/SoC Temperature */
 	ESUCTRL1 = OOB_Message; 		/* cycle type */
 	ESUCTRL2 = OOB_MESSAGE_TAG+0;	/*  */
 	ESUCTRL3 = 0x04;				/* Length */
@@ -325,7 +325,6 @@ void Get_OOB_PCH_Temperature(void)
 	/* [3] Source Slave Address [7:1] =01h (PCH OOB HW Handler) */
 	/* [4] PCH Temperature Data */
 	//xOOB_PCH_Temperature = PUT_OOB_DATA[4];
-
 	/* Write clear for next OOB receive */
 	ESOCTRL0 = PUT_OOB_Status;
 }
@@ -369,9 +368,8 @@ void Get_OOB_PCH_Temperature(void)
  */
 UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen, UINT8 WriteLen)
 {
-
-	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
-		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+	if ((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
+			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
 		return 0;
@@ -470,12 +468,11 @@ UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen,
  * Read PCI package value from eSPI OOB channel
  */
 UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
-		UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB,
-		UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
+						   UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB,
+						   UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
-
-	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
-		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+	if ((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
+			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
 		return 0;
@@ -568,12 +565,11 @@ UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
  * Write PECI packkage value from eSPI OOB channel
  */
 UINT8 OOB_PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
-			UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB,
-			UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
+						   UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB,
+						   UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
-
-	if((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
-		|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+	if ((IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
+			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
 		return 0;

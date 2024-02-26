@@ -20,9 +20,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_RTC)
-#define ECRTC_RamDebug(x)		RamDebug(x)
+	#define ECRTC_RamDebug(x)		RamDebug(x)
 #else
-#define ECRTC_RamDebug(x)   	{}
+	#define ECRTC_RamDebug(x)   	{}
 #endif
 
 //----------------------------------------------------------------------------

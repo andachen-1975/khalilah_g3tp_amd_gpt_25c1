@@ -24,11 +24,12 @@
 #define RSTS ECReg(EC_Register_Base_Address + 0x2006)
 //----------------------------------------------------------------------------
 //RSTS[7:6] VCCDO      //(R/W) VCC Detector Option
-enum _GCTRL_RSTS_VCCDO_enum {  
-   RSTS_VCCDO_off  = 0x00,  //0
-   RSTS_VCCDO_on   = 0x40,
-   RSTS_VCCDO_Mask = 0xC0
-   };
+enum _GCTRL_RSTS_VCCDO_enum
+{
+	RSTS_VCCDO_off  = 0x00,  //0
+	RSTS_VCCDO_on   = 0x40,
+	RSTS_VCCDO_Mask = 0xC0
+};
 
 #define VFSPIPG BIT(5) /*(R/W) VFSPI Power Goood */
 //#define --            BIT(4)  /* Reserved */
@@ -36,12 +37,13 @@ enum _GCTRL_RSTS_VCCDO_enum {
 #define GRST  BIT(2)  /*(R/W) Global Reset 0:only CPU 1:EC Domain */
 
 //RSTS[1:0] LRS      //(R/WC) Last Reset Source
-enum _GCTRL_RSTS_LRS_enum {  
-   RSTS_LRS_POR_Warm_ResetA   = 0x00,  //0
-   RSTS_LRS_POR_Warm_ResetB   = 0x01,  //1   
-   RSTS_LRS_In_WatchDog_Reset = 0x02,  //2   
-   RSTS_LRS_Ex_WatchDog_Reset = 0x03   //3  
-   };
+enum _GCTRL_RSTS_LRS_enum
+{
+	RSTS_LRS_POR_Warm_ResetA   = 0x00,  //0
+	RSTS_LRS_POR_Warm_ResetB   = 0x01,  //1
+	RSTS_LRS_In_WatchDog_Reset = 0x02,  //2
+	RSTS_LRS_Ex_WatchDog_Reset = 0x03   //3
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Reset Control 1 */
@@ -138,7 +140,7 @@ enum _GCTRL_RSTS_LRS_enum {
 //----------------------------------------------------------------------------
 // 0: Feature belongs to the EC side. For its Clock, refer AUTOCG(auto clock gating)
 // 1: Feature belongs to the Host side. It will be reset during Host Domain reset.
-//    Its clock is off if VCC is off.      
+//    Its clock is off if VCC is off.
 //#define --            BIT(7)  /* Reserved */
 //#define --            BIT(6)  /* Reserved */
 //#define --            BIT(5)  /* Reserved */
@@ -159,12 +161,13 @@ enum _GCTRL_RSTS_LRS_enum {
 #define BADRSEL ECReg(EC_Register_Base_Address + 0x200A)
 //----------------------------------------------------------------------------
 //BADRSEL[1:0] BADDR1-0 // (R/W) Base Address
-enum _GCTRL_BADSEL_enum {  
-   GCTRL_PNPCFG_2E_2F = 0x00,  //0
-   GCTRL_PNPCFG_4E_4F,         //1
-   GCTRL_PNPCFG_SWCBA,         //2 Determined by EC domain reg SWCBALR and SWCBAHR
-   GCTRL_PNPCFG_nop,           //3 Reserved
-   }; 
+enum _GCTRL_BADSEL_enum
+{
+	GCTRL_PNPCFG_2E_2F = 0x00,  //0
+	GCTRL_PNPCFG_4E_4F,         //1
+	GCTRL_PNPCFG_SWCBA,         //2 Determined by EC domain reg SWCBALR and SWCBAHR
+	GCTRL_PNPCFG_nop,           //3 Reserved
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Wait Next Clock Rising */ // (W)
@@ -183,12 +186,13 @@ enum _GCTRL_BADSEL_enum {
 #define ACP81	BIT(3) /*(R/W) Accept Port 81h cycle */
 
 //SPCTRL1[1:0] I2ECCTRL // (R/W) I2EC Control
-enum _GCTRL_I2ECCTRLL_enum {  
-   GCTRL_I2EC_Disable = 0x00,  //0   
-   GCTRL_I2EC_nop,             //1 Reserved
-   GCTRL_I2EC_ReadOnly,        //2
-   GCTRL_I2EC_Read_Write,      //3 
-   }; 
+enum _GCTRL_I2ECCTRLL_enum
+{
+	GCTRL_I2EC_Disable = 0x00,  //0
+	GCTRL_I2EC_nop,             //1 Reserved
+	GCTRL_I2EC_ReadOnly,        //2
+	GCTRL_I2EC_Read_Write,      //3
+};
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Special Control 2 */
@@ -307,7 +311,7 @@ enum _GCTRL_I2ECCTRLL_enum {
 #define EFNECWP2  BIT(2) /*(R/W) 3rd 1K-byte block / 4K-byte block */
 #define EFNECWP1  BIT(1) /*(R/W) 2nd 1K-byte block / 4K-byte block */
 #define EFNECWP0  BIT(0) /*(R/W) Eflash <= 256K : The User code topmost 1st 1K-byte block is Write-Protected */
-                         /*      Eflash >= 256K : The User code topmost 1st 4K-byte block is Write-Protected */
+/*      Eflash >= 256K : The User code topmost 1st 4K-byte block is Write-Protected */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* E-Flash Read Protection Non-EC path Register */
@@ -321,7 +325,7 @@ enum _GCTRL_I2ECCTRLL_enum {
 #define EFNECRP2  BIT(2) /*(R/W) 3rd 1K-byte block / 4K-byte block */
 #define EFNECRP1  BIT(1) /*(R/W) 2nd 1K-byte block / 4K-byte block */
 #define EFNECRP0  BIT(0) /*(R/W) Eflash <= 256K : The User code topmost 1st 1K-byte block is Read-Protected */
-                         /*      Eflash >= 256K : The User code topmost 1st 4K-byte block is Read-Protected */
+/*      Eflash >= 256K : The User code topmost 1st 4K-byte block is Read-Protected */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Port1 I2EC High-Byte Port1_I2EC[15:8] */ // (R/W)

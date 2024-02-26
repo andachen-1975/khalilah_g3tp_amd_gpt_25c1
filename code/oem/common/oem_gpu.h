@@ -52,8 +52,8 @@ extern void ClearGPUReadFailCounter(void);
 extern void SetGPUReadFailCounter(void);
 
 #if (AMD_THERMAL_SUPPORT)
-extern void InitAMDGPU(void);
-extern void MonitorGPUPG(void);
+	extern void InitAMDGPU(void);
+	extern void MonitorGPUPG(void);
 #endif
 
 extern void VGATemperatureAVGStep(void);
@@ -66,7 +66,7 @@ extern void gpu_set_dx_buffer(void);
 extern void gpu_get_dx_state(void);
 
 #ifdef AMD_GPU_POWER_CONTROL
-extern void GPU_Power_Control(void);
+	extern void GPU_Power_Control(void);
 #endif /* AMD_GPU_POWER_CONTROL */
 
 extern void Check_GPU_Prochot(void);

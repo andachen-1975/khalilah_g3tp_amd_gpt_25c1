@@ -209,35 +209,35 @@ extern void ReadThermalIC(void);
 extern void IRSensorWorkaround(void);
 
 #if (HP_FAN_RUN_TIME_CHECK)
-extern void CheckFanError(void);
-extern void FanQuickStart(void);
+	extern void CheckFanError(void);
+	extern void FanQuickStart(void);
 
-#if (SUPPORT_FAN_ERROR_LOG)
-extern void ResetFanErrorLog(void);
-#endif
+	#if (SUPPORT_FAN_ERROR_LOG)
+		extern void ResetFanErrorLog(void);
+	#endif
 #endif
 
 
 #if (IR_SENSOR_SUPPORT)
-extern void IRTemperatureAVGStep(UINT8 TTemp);
+	extern void IRTemperatureAVGStep(UINT8 TTemp);
 #endif
 
 #ifdef INTEL_DPTF_SUPPORT
-extern void CheckDPTFdriver(void);
-extern void DoDptfIntEvent(void);
+	extern void CheckDPTFdriver(void);
+	extern void DoDptfIntEvent(void);
 #endif
 
 
 #if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-extern BYTE Oem_OtiIRInit(void);
-extern void Oem_ReadOtiIRTemperature(void);
-extern void Oem_SetOtiIRSleep(void);
-extern void Oem_SetOtiIRWakeUp(void);
+	extern BYTE Oem_OtiIRInit(void);
+	extern void Oem_ReadOtiIRTemperature(void);
+	extern void Oem_SetOtiIRSleep(void);
+	extern void Oem_SetOtiIRWakeUp(void);
 #endif
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
-extern void FanNoiseSignal_Init(void);
-extern void FanNoiseSignal_Handler(void);
+	extern void FanNoiseSignal_Init(void);
+	extern void FanNoiseSignal_Handler(void);
 #endif
 
 /*
@@ -268,6 +268,6 @@ extern void AddReadCPUErrorCUNT(void);
 
 #endif
 
- /* End of OEM_FAN.H */
+/* End of OEM_FAN.H */
 
 

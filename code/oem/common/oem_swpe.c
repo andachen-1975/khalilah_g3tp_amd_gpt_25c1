@@ -23,9 +23,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_SWPE)
-#define SWPE_RamDebug(x)		RamDebug(x)
+	#define SWPE_RamDebug(x)		RamDebug(x)
 #else
-#define SWPE_RamDebug(x)   		{}
+	#define SWPE_RamDebug(x)   		{}
 #endif
 
 void MCPP_WDT(void)

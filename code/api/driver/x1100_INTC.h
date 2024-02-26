@@ -429,7 +429,7 @@
 #define Int_WKO77 BIT(7) // INT79    // WKO[77]
 
 // IER10
-//#define Int_     BIT(0)  // INT80    // 
+//#define Int_     BIT(0)  // INT80    //
 #define Int_SMbusCHIner BIT(1) // INT81    // SMbus Clock Held intr
 #define Int_CEC BIT(2) // INT82    // CEC Interrupt
 #define Int_H2RAMLPC BIT(3) // INT83    // H2RAM LPC Trigger
@@ -547,7 +547,7 @@
 #define	Int_WKO147 BIT(5)  // INT173   // WKO[147]
 #define Int_DbgUART BIT(6) // INT174   // Debug UART Interrupt
 #define Int_ET4Intr BIT(7) // INT175   // External Timer 4 Interrupt
- 
+
 // IER22
 #define   Int_WKO148 BIT(0)  // INT176 // WKO[148] 
 #define   Int_WKO149 BIT(1)  // INT177 // WKO[149] 
@@ -567,7 +567,7 @@
 #define   Int_WKO155 BIT(5)  // INT189 // WKO[155]
 #define   Int_WKO156 BIT(6)  // INT190 // WKO[156]
 #define   Int_WKO157 BIT(7)  // INT191 // WKO[157]
- 
+
 // IER24
 #define   Int_WKO158 BIT(0)  // INT192 // WKO[158]
 #define   Int_WKO159 BIT(1)  // INT193 // WKO[159]
@@ -577,7 +577,7 @@
 //#define   Int_ BIT(5)  // INT197 // --
 //#define   Int_ BIT(6)  // INT198 // --
 //#define   Int_ BIT(7)  // INT199 // --
- 
+
 // IER25
 //#define   Int_ BIT(0)  // INT200 // --
 //#define   Int_ BIT(1)  // INT201 // --

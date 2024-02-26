@@ -68,14 +68,14 @@
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 //#define               BIT(7)
 //GCR5[6-4] : PLR2DLY :(R/W) Power Good Watch Delay Time
-#define PLR2DLY_100ms()  GCR5 &= ~(BIT4 + BIT5 + BIT6)  
-#define PLR2DLY_500ms()  GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4)) 
-#define PLR2DLY_1000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT5))  
-#define PLR2DLY_1500ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5))  
-#define PLR2DLY_2000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT6))   
-#define PLR2DLY_2500ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT6))   
-#define PLR2DLY_3000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT5 + BIT6))    
-#define PLR2DLY_4000ms() GCR5 |= (BIT4 + BIT5 + BIT6)   
+#define PLR2DLY_100ms()  GCR5 &= ~(BIT4 + BIT5 + BIT6)
+#define PLR2DLY_500ms()  GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4))
+#define PLR2DLY_1000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT5))
+#define PLR2DLY_1500ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5))
+#define PLR2DLY_2000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT6))
+#define PLR2DLY_2500ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT6))
+#define PLR2DLY_3000ms() GCR5 = ((GCR5 & ~(BIT4 + BIT5 + BIT6))|(BIT5 + BIT6))
+#define PLR2DLY_4000ms() GCR5 |= (BIT4 + BIT5 + BIT6)
 #define PGDRPSEL BIT(3)    /*(R/W) Power Good Drop Pin Select */
 #define PGOODEN  BIT(2)    /*(R/W) Power Good Watch Enable */
 #define TACH1BEN BIT(1)    /*(R/W) TACH 1B Enable (GPJ6)*/
@@ -85,7 +85,7 @@
 /* General Control 6 Register */
 #define GCR6 ECReg(EC_Register_Base_Address + 0x16F5)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define CEC1EN    BIT(7)  /*(R/W) CEC1 Enable */ 
+#define CEC1EN    BIT(7)  /*(R/W) CEC1 Enable */
 //#define   BIT(6)
 #define PGWPSEL   BIT(5)  /*(R/W) Power Good Watch Pin Select 0:GPH4_1:GPE0*/
 //#define   BIT(4)
@@ -98,183 +98,183 @@
 /* General Control 7 Register */
 #define GCR7 ECReg(EC_Register_Base_Address + 0x16F6)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define SMCLK2PS BIT(7)   /*(R/W) SMCLK2 Pin Switch 0:GPF6_1:GPC7 */ 
-//#define  BIT(6) /* */ 
-//#define  BIT(5) /* */ 
-//#define  BIT(4) /* */ 
-//#define  BIT(3) /* */ 
-//#define  BIT(2) /* */ 
-//#define  BIT(1) /* */ 
-//#define  BIT(0) /* */ 
+#define SMCLK2PS BIT(7)   /*(R/W) SMCLK2 Pin Switch 0:GPF6_1:GPC7 */
+//#define  BIT(6) /* */
+//#define  BIT(5) /* */
+//#define  BIT(4) /* */
+//#define  BIT(3) /* */
+//#define  BIT(2) /* */
+//#define  BIT(1) /* */
+//#define  BIT(0) /* */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 8 Register */
 #define GCR8 ECReg(EC_Register_Base_Address + 0x16F7)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
-//#define  BIT(6) /* */ 
-#define CEC0EN        BIT(5) /*(R/W) CEC0 Enable */ 
-#define PWSW2EN1      BIT(4) /*(R/W) PWRSW WDT 2 Enable 1 */ 
+//#define  BIT(7) /* */
+//#define  BIT(6) /* */
+#define CEC0EN        BIT(5) /*(R/W) CEC0 Enable */
+#define PWSW2EN1      BIT(4) /*(R/W) PWRSW WDT 2 Enable 1 */
 #define UART2CTRL2_1  BIT(3) /*(R/W) UART2 interface control 2  00:disable 01:3Pin 10:4Pin 11b:6Pin*/
 #define UART2CTRL2_0  BIT(2)
 #define UART1CTRL2_1  BIT(1) /*(R/W) UART1 interface control 2  00:disable 01:3Pin 10:4Pin 11b:6Pin*/
-#define UART1CTRL2_0  BIT(0) 
+#define UART1CTRL2_0  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 9 Register */
 #define GCR9 ECReg(EC_Register_Base_Address + 0x16F8)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
-#define PWSW2RPP     BIT(6) /*(R/W) PWRSW WDT2 Output Reset Pulse Polarity */ 
-//#define  BIT(5) /* */ 
-//#define  BIT(4) /* */ 
-#define PWSWDT2GPEN  BIT(3) /*(R/W) PWRSW WDT 2 GPO Output Enable */ 
-#define PWSW1EN2     BIT(2) /*(R/W) PWRSW WDT 1 Enable 2 */ 
-#define PWSW1EN1     BIT(1) /*(R/W) PWRSW WDT 1 Enable 1 */ 
-#define CHKPWRSW     BIT(0) /*(R/W) Check PWRSW */ 
+//#define  BIT(7) /* */
+#define PWSW2RPP     BIT(6) /*(R/W) PWRSW WDT2 Output Reset Pulse Polarity */
+//#define  BIT(5) /* */
+//#define  BIT(4) /* */
+#define PWSWDT2GPEN  BIT(3) /*(R/W) PWRSW WDT 2 GPO Output Enable */
+#define PWSW1EN2     BIT(2) /*(R/W) PWRSW WDT 1 Enable 2 */
+#define PWSW1EN1     BIT(1) /*(R/W) PWRSW WDT 1 Enable 1 */
+#define CHKPWRSW     BIT(0) /*(R/W) Check PWRSW */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 10 Register */
 #define GCR10 ECReg(EC_Register_Base_Address + 0x16F9)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 //PWSW2RPW[7-5] :(R/W) PWRSW WDT 2 Output Reset Pulse Width
-#define PWSW2RPW_20us()  GCR10 &= ~(BIT5 + BIT6 + BIT7)  
-#define PWSW2RPW_200ms() GCR10 = ((GCR10 & ~(BIT5 + BIT6 + BIT7))|(BIT5)) 
-#define PWSW2RPW_3sec()  GCR10 = ((GCR10 & ~(BIT5 + BIT6 + BIT7))|(BIT6))  
-//#define  BIT(4) /* */ 
-//#define  BIT(3) /* */ 
+#define PWSW2RPW_20us()  GCR10 &= ~(BIT5 + BIT6 + BIT7)
+#define PWSW2RPW_200ms() GCR10 = ((GCR10 & ~(BIT5 + BIT6 + BIT7))|(BIT5))
+#define PWSW2RPW_3sec()  GCR10 = ((GCR10 & ~(BIT5 + BIT6 + BIT7))|(BIT6))
+//#define  BIT(4) /* */
+//#define  BIT(3) /* */
 //PWDT2CNTR[0-2] :(R/W) PWRSW WDT 2 Counter Byte
-#define PWDT2CNTR_10sec()  GCR10 &= ~(BIT0 + BIT1 + BIT2)  
-#define PWDT2CNTR_8sec()   GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
-#define PWDT2CNTR_12sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT1))  
-#define PWDT2CNTR_7sec()   GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
-#define PWDT2CNTR_15sec()  GCR10 |= (BIT0 + BIT1 + BIT2)      
-#define PWDT2CNTR_22sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT2))   
-#define PWDT2CNTR_35sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT1 + BIT2))    
+#define PWDT2CNTR_10sec()  GCR10 &= ~(BIT0 + BIT1 + BIT2)
+#define PWDT2CNTR_8sec()   GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
+#define PWDT2CNTR_12sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
+#define PWDT2CNTR_7sec()   GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
+#define PWDT2CNTR_15sec()  GCR10 |= (BIT0 + BIT1 + BIT2)
+#define PWDT2CNTR_22sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT2))
+#define PWDT2CNTR_35sec()  GCR10 = ((GCR10 & ~(BIT0 + BIT1 + BIT2))|(BIT1 + BIT2))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 11 Register */
 #define GCR11 ECReg(EC_Register_Base_Address + 0x16FA)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
-//#define  BIT(6) /* */ 
-//#define  BIT(5) /* */ 
-//#define  BIT(4) /* */ 
+//#define  BIT(7) /* */
+//#define  BIT(6) /* */
+//#define  BIT(5) /* */
+//#define  BIT(4) /* */
 //PWDT1CNTR[0-2] :(R/W) PWRSW WDT 1 Counter Byte
-#define PWDT1CNTR_4sec()  GCR11 &= ~(BIT0 + BIT1 + BIT2+ BIT3)  
-#define PWDT1CNTR_5sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0)) 
-#define PWDT1CNTR_6sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT1)) 
-#define PWDT1CNTR_7sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT1)) 
-#define PWDT1CNTR_8sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT2)) 
-#define PWDT1CNTR_9sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT2)) 
-#define PWDT1CNTR_10sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT1 + BIT2)) 
-#define PWDT1CNTR_11sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT1 + BIT2)) 
-#define PWDT1CNTR_12sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT3)) 
+#define PWDT1CNTR_4sec()  GCR11 &= ~(BIT0 + BIT1 + BIT2+ BIT3)
+#define PWDT1CNTR_5sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0))
+#define PWDT1CNTR_6sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT1))
+#define PWDT1CNTR_7sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT1))
+#define PWDT1CNTR_8sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT2))
+#define PWDT1CNTR_9sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT2))
+#define PWDT1CNTR_10sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT1 + BIT2))
+#define PWDT1CNTR_11sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT0 + BIT1 + BIT2))
+#define PWDT1CNTR_12sec()  GCR11 = ((GCR11 & ~(BIT0 + BIT1 + BIT2+ BIT3))|(BIT3))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 12 Register */
 #define GCR12 ECReg(EC_Register_Base_Address + 0x16FB)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
- /* GCR12 :(R/W) GPIO Lock Authentication Data 00h:lock state is off , 01h:lock sate is on*/ 
+/* GCR12 :(R/W) GPIO Lock Authentication Data 00h:lock state is off , 01h:lock sate is on*/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 13 Register */
 #define GCR13 ECReg(EC_Register_Base_Address + 0x16FC)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
-//#define  BIT(6) /* */ 
-//#define  BIT(5) /* */ 
-//#define  BIT(4) /* */ 
-//#define  BIT(3) /* */ 
-#define GPJ0LE BIT(2) /*(R/W) GPJ0 Lock Enable */ 
-#define GPD7LE BIT(1) /*(R/W) GPD7 Lock Enable */ 
-#define GPD6LE BIT(0) /*(R/W) GPD6 Lock Enable */ 
+//#define  BIT(7) /* */
+//#define  BIT(6) /* */
+//#define  BIT(5) /* */
+//#define  BIT(4) /* */
+//#define  BIT(3) /* */
+#define GPJ0LE BIT(2) /*(R/W) GPJ0 Lock Enable */
+#define GPD7LE BIT(1) /*(R/W) GPD7 Lock Enable */
+#define GPD6LE BIT(0) /*(R/W) GPD6 Lock Enable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 14 Register */
 #define GCR14 ECReg(EC_Register_Base_Address + 0x16FD)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
-//#define  BIT(6) /* */ 
-//#define  BIT(5) /* */ 
-//#define  BIT(4) /* */ 
-#define EUIDIE BIT(3) /*(R/W) WUI Debounce independent Enable */ 
+//#define  BIT(7) /* */
+//#define  BIT(6) /* */
+//#define  BIT(5) /* */
+//#define  BIT(4) /* */
+#define EUIDIE BIT(3) /*(R/W) WUI Debounce independent Enable */
 //WUIDS[0-2] :(R/W) WUI Debounce Select for WUI0 ,WUI2 ,WUI3 ,WUI5 and PWRSW
-#define WUIDS_Disable()  GCR14 &= ~(BIT0 + BIT1 + BIT2)  
-#define WUIDS_16ms()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
-#define WUIDS_64ms()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT1)) 
-#define WUIDS_1sec()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1)) 
-#define WUIDS_2sec()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
+#define WUIDS_Disable()  GCR14 &= ~(BIT0 + BIT1 + BIT2)
+#define WUIDS_16ms()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
+#define WUIDS_64ms()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
+#define WUIDS_1sec()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1))
+#define WUIDS_2sec()     GCR14 = ((GCR14 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 15 Register */
 #define GCR15 ECReg(EC_Register_Base_Address + 0x16FE)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define TXDPSEL  BIT(7) /*(R/W) TXD Pin Select 1:GPE6 will be TXD */ 
-#define RXDPSEL  BIT(6) /*(R/W) RXD Pin Select 1:GPC7 will be RXD */  
-#define SMB5EN   BIT(5) /*(R/W) SMBus Channel 5 Enable */ 
-#define SMB4EN   BIT(4) /*(R/W) SMBus Channel 4 Enable */ 
-#define TACH2BEN BIT(3) /*(R/W) TACH2B Enable 1:GPJ1 will be TACH2B*/ 
-#define CMP2GPEN BIT(2) /*(R/W) Comparetor 2 GPIO Enable : Comparetor2 Out to GPD7 */ 
-#define CMP1GPEN BIT(1) /*(R/W) Comparetor 1 GPIO Enable : Comparetor1 Out to GPH4 */  
-#define CMP0GPEN BIT(0) /*(R/W) Comparetor 0 GPIO Enable : Comparetor0 Out to GPH3 */  
+#define TXDPSEL  BIT(7) /*(R/W) TXD Pin Select 1:GPE6 will be TXD */
+#define RXDPSEL  BIT(6) /*(R/W) RXD Pin Select 1:GPC7 will be RXD */
+#define SMB5EN   BIT(5) /*(R/W) SMBus Channel 5 Enable */
+#define SMB4EN   BIT(4) /*(R/W) SMBus Channel 4 Enable */
+#define TACH2BEN BIT(3) /*(R/W) TACH2B Enable 1:GPJ1 will be TACH2B*/
+#define CMP2GPEN BIT(2) /*(R/W) Comparetor 2 GPIO Enable : Comparetor2 Out to GPD7 */
+#define CMP1GPEN BIT(1) /*(R/W) Comparetor 1 GPIO Enable : Comparetor1 Out to GPH4 */
+#define CMP0GPEN BIT(0) /*(R/W) Comparetor 0 GPIO Enable : Comparetor0 Out to GPH3 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 16 Register */
 #define GCR16 ECReg(EC_Register_Base_Address + 0x16E0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
+//#define  BIT(7) /* */
 //WUI1DS[4-6] :(R/W) WUI Debounce Select for WUI1
-#define WUI1DS_Disable()  GCR16 &= ~(BIT4 + BIT5 + BIT6)  
-#define WUI1DS_16ms()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT4)) 
-#define WUI1DS_64ms()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT5)) 
-#define WUI1DS_1sec()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5)) 
-#define WUI1DS_2sec()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT6)) 
-//#define  BIT(3) /* */ 
+#define WUI1DS_Disable()  GCR16 &= ~(BIT4 + BIT5 + BIT6)
+#define WUI1DS_16ms()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT4))
+#define WUI1DS_64ms()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT5))
+#define WUI1DS_1sec()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5))
+#define WUI1DS_2sec()     GCR16 = ((GCR16 & ~(BIT4 + BIT5 + BIT6))|(BIT6))
+//#define  BIT(3) /* */
 //WUI0DS[0-2] :(R/W) WUI Debounce Select for WUI0
-#define WUI0DS_Disable()  GCR16 &= ~(BIT0 + BIT1 + BIT2)  
-#define WUI0DS_16ms()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
-#define WUI0DS_64ms()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT1)) 
-#define WUI0DS_1sec()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1)) 
-#define WUI0DS_2sec()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
+#define WUI0DS_Disable()  GCR16 &= ~(BIT0 + BIT1 + BIT2)
+#define WUI0DS_16ms()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
+#define WUI0DS_64ms()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
+#define WUI0DS_1sec()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1))
+#define WUI0DS_2sec()     GCR16 = ((GCR16 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 17 Register */
 #define GCR17 ECReg(EC_Register_Base_Address + 0x16E1)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
+//#define  BIT(7) /* */
 //WUI3DS[4-6] :(R/W) WUI Debounce Select for WUI3
-#define WUI3DS_Disable()  GCR17 &= ~(BIT4 + BIT5 + BIT6)  
-#define WUI3DS_16ms()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT4)) 
-#define WUI3DS_64ms()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT5)) 
-#define WUI3DS_1sec()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5)) 
-#define WUI3DS_2sec()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT6)) 
-//#define  BIT(3) /* */ 
+#define WUI3DS_Disable()  GCR17 &= ~(BIT4 + BIT5 + BIT6)
+#define WUI3DS_16ms()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT4))
+#define WUI3DS_64ms()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT5))
+#define WUI3DS_1sec()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5))
+#define WUI3DS_2sec()     GCR17 = ((GCR17 & ~(BIT4 + BIT5 + BIT6))|(BIT6))
+//#define  BIT(3) /* */
 //WUI2DS[0-2] :(R/W) WUI Debounce Select for WUI2
-#define WUI2DS_Disable()  GCR17 &= ~(BIT0 + BIT1 + BIT2)  
-#define WUI2DS_16ms()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
-#define WUI2DS_64ms()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT1)) 
-#define WUI2DS_1sec()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1)) 
-#define WUI2DS_2sec()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
+#define WUI2DS_Disable()  GCR17 &= ~(BIT0 + BIT1 + BIT2)
+#define WUI2DS_16ms()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
+#define WUI2DS_64ms()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
+#define WUI2DS_1sec()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1))
+#define WUI2DS_2sec()     GCR17 = ((GCR17 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 18 Register */
 #define GCR18 ECReg(EC_Register_Base_Address + 0x16E2)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) /* */ 
+//#define  BIT(7) /* */
 //WUI5DS[4-6] :(R/W) WUI Debounce Select for WUI5
-#define WUI5DS_Disable()  GCR18 &= ~(BIT4 + BIT5 + BIT6)  
-#define WUI5DS_16ms()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT4)) 
-#define WUI5DS_64ms()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT5)) 
-#define WUI5DS_1sec()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5)) 
-#define WUI5DS_2sec()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT6)) 
-//#define  BIT(3) /* */ 
+#define WUI5DS_Disable()  GCR18 &= ~(BIT4 + BIT5 + BIT6)
+#define WUI5DS_16ms()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT4))
+#define WUI5DS_64ms()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT5))
+#define WUI5DS_1sec()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT4 + BIT5))
+#define WUI5DS_2sec()     GCR18 = ((GCR18 & ~(BIT4 + BIT5 + BIT6))|(BIT6))
+//#define  BIT(3) /* */
 //PWRSWDS[0-2] :(R/W) WUI Debounce Select for WUI2
-#define PWRSWDS_Disable()  GCR18 &= ~(BIT0 + BIT1 + BIT2)  
-#define PWRSWDS_16ms()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT0)) 
-#define PWRSWDS_64ms()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT1)) 
-#define PWRSWDS_1sec()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1)) 
-#define PWRSWDS_2sec()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT2)) 
+#define PWRSWDS_Disable()  GCR18 &= ~(BIT0 + BIT1 + BIT2)
+#define PWRSWDS_16ms()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT0))
+#define PWRSWDS_64ms()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT1))
+#define PWRSWDS_1sec()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT0 + BIT1))
+#define PWRSWDS_2sec()     GCR18 = ((GCR18 & ~(BIT0 + BIT1 + BIT2))|(BIT2))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* ELPM Register */
@@ -283,54 +283,54 @@
 /* General Control 19 Register */
 #define GCR19 ECReg(EC_Register_Base_Address + 0x16E4)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPB5VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPB6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC1VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC2VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC7VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD0VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD2VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+#define GPB5VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPB6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC1VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC2VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC7VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD0VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD2VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 20 Register */
 #define GCR20 ECReg(EC_Register_Base_Address + 0x16E5)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPD3VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD4VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPE0VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPE6VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPE7VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF3VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF4VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+#define GPD3VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD4VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPE0VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPE6VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPE7VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF3VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF4VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 21 Register */
 #define GCR21 ECReg(EC_Register_Base_Address + 0x16E6)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPF5VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF7VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPG1VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPG6VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPH0VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPH1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPH2VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+#define GPF5VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF7VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPG1VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPG6VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH0VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH2VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 22 Register */
 #define GCR22 ECReg(EC_Register_Base_Address + 0x16E7)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 //VCCPDS[5-7] :(R/W) VCC Power Domain Select
-#define VCCPDS_LPC33V()  GCR22 &= ~(BIT5 + BIT6 + BIT7)  
-#define VCCPDS_LPC18V_Ron0()     GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7)) 
-#define VCCPDS_LPC18V_Ron5()     GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7+BIT5)) 
-#define VCCPDS_LPC18V_Ron10()    GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7+BIT6)) 
+#define VCCPDS_LPC33V()  GCR22 &= ~(BIT5 + BIT6 + BIT7)
+#define VCCPDS_LPC18V_Ron0()     GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7))
+#define VCCPDS_LPC18V_Ron5()     GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7+BIT5))
+#define VCCPDS_LPC18V_Ron10()    GCR22 = ((GCR22 & ~(BIT5 + BIT6 + BIT7))|(BIT7+BIT6))
 
-//#define  BIT(4) 
-#define GPA4VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPA5VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
+//#define  BIT(4)
+#define GPA4VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPA5VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
 //#define  BIT(1)
 //#define  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -338,27 +338,27 @@
 /* General Control 24 Register */
 #define GCR24 ECReg(EC_Register_Base_Address + 0x16E9)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPA7mA BIT(7) /*(R/W) 0: default 1:2mA */ 
-#define GPA6mA BIT(6) /*(R/W) 0: default 1:2mA */ 
-#define GPA5mA BIT(5) /*(R/W) 0: default 1:2mA */ 
-#define GPA4mA BIT(4) /*(R/W) 0: default 1:2mA */ 
-#define GPA3mA BIT(3) /*(R/W) 0: default 1:2mA */ 
-#define GPA2mA BIT(2) /*(R/W) 0: default 1:2mA */ 
-#define GPA1mA BIT(1) /*(R/W) 0: default 1:2mA */ 
-#define GPA0mA BIT(0) /*(R/W) 0: default 1:2mA */ 
+#define GPA7mA BIT(7) /*(R/W) 0: default 1:2mA */
+#define GPA6mA BIT(6) /*(R/W) 0: default 1:2mA */
+#define GPA5mA BIT(5) /*(R/W) 0: default 1:2mA */
+#define GPA4mA BIT(4) /*(R/W) 0: default 1:2mA */
+#define GPA3mA BIT(3) /*(R/W) 0: default 1:2mA */
+#define GPA2mA BIT(2) /*(R/W) 0: default 1:2mA */
+#define GPA1mA BIT(1) /*(R/W) 0: default 1:2mA */
+#define GPA0mA BIT(0) /*(R/W) 0: default 1:2mA */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 25 Register */
 #define GCR25 ECReg(EC_Register_Base_Address + 0x16EA)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPF0mA BIT(7) /*(R/W) 0: default 1:2mA */ 
-#define GPE3mA BIT(6) /*(R/W) 0: default 1:2mA */ 
-#define GPE2mA BIT(5) /*(R/W) 0: default 1:2mA */ 
-#define GPE1mA BIT(4) /*(R/W) 0: default 1:2mA */ 
-#define GPD5mA BIT(3) /*(R/W) 0: default 1:2mA */ 
-#define GPC5mA BIT(2) /*(R/W) 0: default 1:2mA */ 
-#define GPC3mA BIT(1) /*(R/W) 0: default 1:2mA */ 
-#define GPB2mA BIT(0) /*(R/W) 0: default 1:2mA */ 
+#define GPF0mA BIT(7) /*(R/W) 0: default 1:2mA */
+#define GPE3mA BIT(6) /*(R/W) 0: default 1:2mA */
+#define GPE2mA BIT(5) /*(R/W) 0: default 1:2mA */
+#define GPE1mA BIT(4) /*(R/W) 0: default 1:2mA */
+#define GPD5mA BIT(3) /*(R/W) 0: default 1:2mA */
+#define GPC5mA BIT(2) /*(R/W) 0: default 1:2mA */
+#define GPC3mA BIT(1) /*(R/W) 0: default 1:2mA */
+#define GPB2mA BIT(0) /*(R/W) 0: default 1:2mA */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 26 Register */
@@ -369,9 +369,9 @@
 //#define  BIT(5)
 //#define  BIT(4)
 //#define  BIT(3)
-#define GPH4mA BIT(2) /*(R/W) 0: default 1:2mA */ 
-#define GPH3mA BIT(1) /*(R/W) 0: default 1:2mA */ 
-#define GPF1mA BIT(0) /*(R/W) 0: default 1:2mA */ 
+#define GPH4mA BIT(2) /*(R/W) 0: default 1:2mA */
+#define GPH3mA BIT(1) /*(R/W) 0: default 1:2mA */
+#define GPF1mA BIT(0) /*(R/W) 0: default 1:2mA */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* General Control 28 Register */
@@ -381,9 +381,9 @@
 //#define  BIT(6)
 //#define  BIT(5)
 //#define  BIT(4)
-#define SMBCH8E BIT(3) /*(R/W) SMBus Channel 8 Enable */ 
-#define SMBCH7E BIT(2) /*(R/W) SMBus Channel 7 Enable */ 
-#define SMBCH6E BIT(1) /*(R/W) SMBus Channel 6 Enable */ 
+#define SMBCH8E BIT(3) /*(R/W) SMBus Channel 8 Enable */
+#define SMBCH7E BIT(2) /*(R/W) SMBus Channel 7 Enable */
+#define SMBCH6E BIT(1) /*(R/W) SMBus Channel 6 Enable */
 //#define               BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
@@ -429,144 +429,144 @@
 /* GPA Voltage Selection Register */
 #define GPAVSR ECReg(EC_Register_Base_Address + 0x16D4)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPA7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPA6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(5) 
-//#define  BIT(4) 
-#define GPA3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPA2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPA1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPA0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+#define GPA7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPA6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(5)
+//#define  BIT(4)
+#define GPA3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPA2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPA1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPA0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPB Voltage Selection Register */
 #define GPBVSR ECReg(EC_Register_Base_Address + 0x16D5)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) 
-//#define  BIT(6) 
-//#define  BIT(5) 
-//#define  BIT(4) 
-//#define  BIT(3) 
-#define GPB2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(1) 
-//#define  BIT(0) 
+//#define  BIT(7)
+//#define  BIT(6)
+//#define  BIT(5)
+//#define  BIT(4)
+//#define  BIT(3)
+#define GPB2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(1)
+//#define  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPC Voltage Selection Register */
 #define GPCVSR ECReg(EC_Register_Base_Address + 0x16D6)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) 
-#define GPC6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPC3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(2) 
-//#define  BIT(1) 
-#define GPC0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+//#define  BIT(7)
+#define GPC6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPC3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(2)
+//#define  BIT(1)
+#define GPC0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPD Voltage Selection Register */
 #define GPDVSR ECReg(EC_Register_Base_Address + 0x16D7)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPD7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPD5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(4) 
+#define GPD7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPD5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(4)
 //#define  BIT(3)
-//#define  BIT(2) 
-//#define  BIT(1) 
-//#define  BIT(0) 
+//#define  BIT(2)
+//#define  BIT(1)
+//#define  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPE Voltage Selection Register */
 #define GPEVSR ECReg(EC_Register_Base_Address + 0x16D8)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7) 
-//#define  BIT(6) 
-#define GPE5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(4) 
-#define GPE3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPE2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPE1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(0) 
+//#define  BIT(7)
+//#define  BIT(6)
+#define GPE5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(4)
+#define GPE3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPE2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPE1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPF Voltage Selection Register */
 #define GPFVSR ECReg(EC_Register_Base_Address + 0x16D9)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7)  
-//#define  BIT(6) 
-//#define  BIT(5) 
-//#define  BIT(4) 
-//#define  BIT(3) 
-//#define  BIT(2)  
-#define GPF1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPF0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+//#define  BIT(7)
+//#define  BIT(6)
+//#define  BIT(5)
+//#define  BIT(4)
+//#define  BIT(3)
+//#define  BIT(2)
+#define GPF1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPF0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPG Voltage Selection Register */
 #define GPGVSR ECReg(EC_Register_Base_Address + 0x16DA)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7)  
-//#define  BIT(6) 
-//#define  BIT(5) 
-//#define  BIT(4) 
-//#define  BIT(3) 
-#define GPG2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(1)  
-#define GPG0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */ 
+//#define  BIT(7)
+//#define  BIT(6)
+//#define  BIT(5)
+//#define  BIT(4)
+//#define  BIT(3)
+#define GPG2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(1)
+#define GPG0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPH Voltage Selection Register */
 #define GPHVSR ECReg(EC_Register_Base_Address + 0x16DB)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPH7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPH6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPH5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPH4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPH3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(2) 
-//#define  BIT(1) 
-//#define  BIT(0) 
+#define GPH7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPH3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(2)
+//#define  BIT(1)
+//#define  BIT(0)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPI Voltage Selection Register */
 #define GPIVSR ECReg(EC_Register_Base_Address + 0x16DC)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPI7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPI6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPI5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPI4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPI3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPI2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPI1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPI0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */  
+#define GPI7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI2VS BIT(2) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPI0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GPJ Voltage Selection Register */
 #define GPJVSR ECReg(EC_Register_Base_Address + 0x16DD)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-#define GPJ7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPJ6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */ 
-#define GPJ5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPJ4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPJ3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */ 
-//#define  BIT(2) 
-#define GPJ1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */  
-#define GPJ0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */  
+#define GPJ7VS BIT(7) /*(R/W) 0:3.3V  1:1.8V */
+#define GPJ6VS BIT(6) /*(R/W) 0:3.3V  1:1.8V */
+#define GPJ5VS BIT(5) /*(R/W) 0:3.3V  1:1.8V */
+#define GPJ4VS BIT(4) /*(R/W) 0:3.3V  1:1.8V */
+#define GPJ3VS BIT(3) /*(R/W) 0:3.3V  1:1.8V */
+//#define  BIT(2)
+#define GPJ1VS BIT(1) /*(R/W) 0:3.3V  1:1.8V */
+#define GPJ0VS BIT(0) /*(R/W) 0:3.3V  1:1.8V */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* GP I3C Contorl Register */
 #define GPI3CCR ECReg(EC_Register_Base_Address + 0x16DE)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define  BIT(7)  
-//#define  BIT(6) 
-//#define  BIT(5) 
-//#define  BIT(4) 
-//#define  BIT(3) 
-//#define  BIT(2) 
-#define GPI3CS1E BIT(1) /*(R/W) GP I3C Slave 1 Enable */ 
-#define GPI3CS0E BIT(0) /*(R/W) GP I3C Slave 0 Enable */ 
+//#define  BIT(7)
+//#define  BIT(6)
+//#define  BIT(5)
+//#define  BIT(4)
+//#define  BIT(3)
+//#define  BIT(2)
+#define GPI3CS1E BIT(1) /*(R/W) GP I3C Slave 1 Enable */
+#define GPI3CS0E BIT(0) /*(R/W) GP I3C Slave 0 Enable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
 /* Power Good Watch Control Register */

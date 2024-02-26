@@ -33,9 +33,9 @@ void DelayTask1Sec(void);
  * Depends on parameter definition
  */
 #if (DEBUG_TIMESRV)
-#define SERV_RamDebug(x) RamDebug(x)
+	#define SERV_RamDebug(x) RamDebug(x)
 #else
-#define SERV_RamDebug(x) {}
+	#define SERV_RamDebug(x) {}
 #endif
 
 #if (DEF_HOOK_FUNCTION_WITH_SERVICE_1MS)
@@ -46,7 +46,6 @@ void DelayTask1Sec(void);
  */
 void Hook_Service_1ms(void)
 {
-
 }
 #endif
 
@@ -55,7 +54,6 @@ void Hook_Service_1ms(void)
  */
 void service_routine_after_any_event(void)
 {
-
 }
 
 
@@ -63,14 +61,13 @@ void service_routine_after_any_event(void)
  * Hook 1ms events
  * EventId is 0 ~ 9 cycle
  */
- extern void Test_host_Pd_tunnel(void);
+extern void Test_host_Pd_tunnel(void);
 void Hook_Timer1msEvent(UINT8 EventId)
 {
 	/* polling system event */
 	EventManager(EventId);
 	/* system power control */
 	SystemStateManager();
-
 #if (MAILBOX_RW_ECRAM)
 	/* mailbox control */
 	HandleMailBox();
@@ -81,12 +78,10 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	/* PD flash tunnel function */
 	handle_i2c_tunnel();
 #endif
-
 #if (IO8013_SUPPORT)
 	/* IO extender function */
 	IOExtender_Service();
 #endif
-
 #if(MMIO_ECRAM_SUPPORT)
 	/* enable use MMIO interface to read/write EC RAM */
 	Handle_MM_ECRAM();
@@ -106,6 +101,7 @@ void DelayTask1ms(void)
 	}
 
 #ifdef PECI_SUPPORT
+
 	if (SystemIsS0)
 	{
 		if (u16PECI_Task_Time!=0x00)
@@ -113,12 +109,12 @@ void DelayTask1ms(void)
 			u16PECI_Task_Time--;
 		}
 	}
-#endif
 
-/*
- * AMD Renoir SB power button event timing sample scale max is 20ms,
- * So need change SB power button counter timing to 1ms period
- */
+#endif
+	/*
+	 * AMD Renoir SB power button event timing sample scale max is 20ms,
+	 * So need change SB power button counter timing to 1ms period
+	 */
 	CheckSBPowerButton();
 }
 
@@ -135,7 +131,9 @@ void Hook_Timer5msEvent(void)
 		/* monitor AC System Power Manager */
 		SystemPowerManager();
 	}
+
 #ifdef PECI_SUPPORT
+
 	if (u16PECI_Task_Time==0x00)
 	{
 		/* PECI control */
@@ -143,6 +141,7 @@ void Hook_Timer5msEvent(void)
 	}
 
 #ifdef PM3_SUPPORT
+
 	if (SystemIsS0)
 	{
 		if (u16PECI_Task_Time==0x00)
@@ -151,17 +150,19 @@ void Hook_Timer5msEvent(void)
 			PECI_SendBufferData();
 		}
 	}
+
 #endif	/*PM3_SUPPORT*/
 #endif	/*PECI_SUPPORT*/
-
 #if (EC_PORT_80H_DEBUG)
 #if (EC_PORT_80H_MAXIM6958_DEBUG)
+
 	if (SystemIsS0)
 #endif
 	{
 		/* 80 port debug(smbus) */
 		EC_PORT_80H_DEBUGShowNumber();
 	}
+
 #endif
 
 	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
@@ -174,14 +175,14 @@ void Hook_Timer5msEvent(void)
 	/* update for usb power share */
 	OEM_MonitorUSBPS();
 #endif
-
 #if (CC_LOGIC_SUPPORT)
+
 	if (System_Pd_type == NONE_PD)
 	{
 		Check_F_CC_POLARITY(); /* CC control (no PD) */
 	}
-#endif
 
+#endif
 #ifdef HP_CONNECTEDSTANDBY
 	/* connnect standby enter */
 	CS_User_Absent();
@@ -193,6 +194,7 @@ void Hook_Timer5msEvent(void)
 		CPU_Prochot_Check();
 		gpu_get_dx_state();
 	}
+
 	/* 5 ms timer task */
 	DelayTask5ms();
 }
@@ -202,8 +204,8 @@ void Hook_Timer5msEvent(void)
  */
 void DelayTask5ms(void)
 {
-
 #if (KB_CLICK_TWICE_WA)
+
 	if (SnapCnt)
 	{
 		SnapCnt--;
@@ -212,6 +214,7 @@ void DelayTask5ms(void)
 	{
 		SnapState = 0;
 	}
+
 #endif
 }
 
@@ -224,16 +227,13 @@ void Hook_Timer10msEventA(void)
 	/* Leo20230426  */
 	OOB_Wait_PUT_OOB();
 #endif
-
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel1();
 #endif
-
 #ifdef HP_SMARTAMP
 	/* smart AMP function */
 	CheckMCLKSetAMP();
 #endif
-
 #if (CHARGER_NVDC_SUPPORT)
 	NVDC_Ctrl();
 #endif
@@ -245,8 +245,8 @@ void Hook_Timer10msEventA(void)
  */
 void DelayTask10ms(void)
 {
-
 #if (OCP_DPL1_SUPPORT)
+
 	if (SystemIsS0)
 	{
 		if (u8DPL1_Debounce_Count!=0)
@@ -254,12 +254,11 @@ void DelayTask10ms(void)
 			u8DPL1_Debounce_Count--;
 		}
 	}
-#endif
 
+#endif
 #ifdef HP_ACTION_KEY
 	ProcessWinKeyBreakScanCode();
 #endif
-
 }
 
 /*
@@ -274,23 +273,21 @@ void Hook_Timer10msEventB(void)
 	if (SystemIsS0)
 	{
 #ifdef ITPD_CONTROL_SUPPORT
-	/* TP control */
-	CheckTPOnOff();
+		/* TP control */
+		CheckTPOnOff();
 #endif
-
 #if (EC_QEVENT_DEBUG)
-	/* Qevent debug */
-	QEventDebugFunc();
+		/* Qevent debug */
+		QEventDebugFunc();
 #endif
 	}
+
 	/* control TP/TS enable/disable */
 	ECControlTP();
-
 #if (SUPPORT_SHUTTERCAM)
 	/* shutter cammer control */
 	Oem_CamCtrl();
 #endif
-
 }
 
 /*
@@ -312,7 +309,6 @@ void Hook_Timer20msEventB(void)
  */
 void Hook_Timer50msEventA(void)
 {
-
 }
 
 /*
@@ -320,7 +316,6 @@ void Hook_Timer50msEventA(void)
  */
 void Hook_Timer50msEventB(void)
 {
-
 }
 
 /*
@@ -343,21 +338,17 @@ void Hook_Timer100msEventA(void)
 	/* battery first time read data */
 	PollBat1IdentifyData();
 #endif
-
 #ifdef HP_GSENSOR
 	GetGSensorInformation();
 #endif
-
 #if (EC_LED_SUPPORT)
 	SystemLedManager();
 #endif
 	/* privacy panel control */
 	PrivacyPanelControl();
-
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif
-
 }
 
 /*
@@ -365,7 +356,6 @@ void Hook_Timer100msEventA(void)
  */
 void Hook_Timer100msEventB(void)
 {
-
 #ifdef AMD_GPU_POWER_CONTROL
 	GPU_Power_Control();
 #endif /* AMD_THERMAL_SUPPORT */
@@ -381,17 +371,21 @@ void DelayTask100ms(void)
 #if (EC_ROM_LOG_SUPPORT)
 	CheckSystemResumeSource();
 #endif
+
 	/* Delay to keyboard disable */
 	if (u8KBDisable_InitCount!=0)
 	{
 		u8KBDisable_InitCount--;
 	}
+
 	if (SystemIsS0)
 	{
 		SystemPowerInACPlugOut();
 	}
+
 #if (EC_ACPI_ERR12_RETRY)
-	if(IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
+
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
 	{
 		if (u8ACPI_DebugTime_Start)
 		{
@@ -411,17 +405,20 @@ void DelayTask100ms(void)
 			}
 		}
 	}
-#endif
 
+#endif
 #ifdef HP_SMARTAMP
+
 	if (u8Amp_delay_Init_Time)
 	{
 		u8Amp_delay_Init_Time--;
+
 		if (!u8Amp_delay_Init_Time)
 		{
 			Set_Amp_StartInit();
 		}
 	}
+
 #endif
 }
 
@@ -433,6 +430,7 @@ void Hook_Timer100msEventC(void)
 	if ((SystemIsS0) && (!u8Host_CS_Flag))
 	{
 #if (EC_FAN_ALWAYS_ON_SUPPORT)
+
 		if (u8CPU_Fan_Value != u8Fan_Max_Value)
 		{
 			/* fan1 one full on */
@@ -444,7 +442,9 @@ void Hook_Timer100msEventC(void)
 			/* fan2 one full on */
 			Fan2FullOn();
 		}
+
 #else
+
 		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
 		{
 			if (u8CPU_Fan_Value != u8Fan_Max_Value)
@@ -469,7 +469,6 @@ void Hook_Timer100msEventC(void)
 		/* reset fan */
 		FanQuickStart();
 #endif
-
 #endif	/* (EC_FAN_ALWAYS_ON_SUPPORT) */
 	}
 
@@ -482,12 +481,10 @@ void Hook_Timer100msEventC(void)
 	}
 
 	SystemDleayTimerEvt();
-
 #if (HOST_OBF_WA)
 	/* monitor OBF (WA) */
 	MonitorHostOBF();
 #endif
-
 #if AMD_MUX_ERROR_SUPPORT
 	/* AMD PD WA */
 	CHK_MUX_Reset();
@@ -509,107 +506,119 @@ void Hook_Timer100msEventC(void)
 void Hook_Timer500msEventA(void)
 {
 #if 1
-//#ifdef WAIT_ITE_DEBUG
-	if(u8Steven_Test0)
+
+	//#ifdef WAIT_ITE_DEBUG
+	if (u8Steven_Test0)
 	{
 		switch (u8Steven_Test0)
 		{
-			case 0xF1:
-					memset(SPIBuffer,0,256);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-				break;
-			case 0xF2:
-					memset(SPIBuffer,0,256);
-					Mirror_SPILink();
-					Do_SPI_Read_ID();
-				break;
-			case 0xF3:
-					memset(SPIBuffer,0,256);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-					Do_SPI_Read_256Bytes(SPIBuffer,0x000000);
-				break;
-			case 0xF4:
-					memset(SPIBuffer,0,256);
-					Mirror_SPILink();
-					Do_SPI_Read_ID();
-					Do_SPI_Read_256Bytes(SPIBuffer,0x000000);
-				break;
-			case 0xF5:
-					memset(SPIBuffer,0,256);
-					Mirror_SPILink();
-					Do_SPI_Read_ID();
-					Do_SPI_Read_256Bytes(SPIBuffer,0x1000000);
-				break;
+		case 0xF1:
+			memset(SPIBuffer,0,256);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			break;
 
-			case 0xF8:
-					memset(SPIBuffer,0,256);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-					Do_SPI_Read_256Bytes(SPIBuffer,0x3f800);
+		case 0xF2:
+			memset(SPIBuffer,0,256);
+			Mirror_SPILink();
+			Do_SPI_Read_ID();
+			break;
 
-				break;
-			case 0xF9:
-					memset(SPIBuffer,0,256);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-					Do_SPI_Write_Status(SPIStatus_UnlockAll);
-					Do_SPI_Write_Enable();
-					Do_SPI_Erase(SPICmd_SectorErase,0x3f800);
-					Do_SPI_Write_Disable();
-				break;
-			case 0xFa:
-					memset(SPIBuffer,0xab,128);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-					Do_SPI_Write_Status(SPIStatus_UnlockAll);
-					Do_SPI_Write_Enable();
-					Do_SPI_Write_256Bytes(SPIBuffer,0x3f800);
-					Do_SPI_Write_Disable();
-				break;
-			case 0xFb:
-					memset(&SPIBuffer[128],0xCC,128);
-					Mirror_SPITriState();
-					Do_SPI_Read_ID();
-					Do_SPI_Write_Status(SPIStatus_UnlockAll);
-					Do_SPI_Write_Enable();
-					Do_SPI_Write_Byte(&SPIBuffer[128],0x3f880);
-					Do_SPI_Write_Enable();
-					Do_SPI_Write_Byte(&SPIBuffer[129],0x3f881);
-					Do_SPI_Write_Enable();
-					Do_SPI_Write_Byte(&SPIBuffer[130],0x3f882);
-					Do_SPI_Write_Enable();
-					Do_SPI_Write_Byte(&SPIBuffer[131],0x3f883);
-					Do_SPI_Write_Disable();
-				break;
-			case 0xE0:
-				//read eflash
-				Mirror_SPITriState();
-				M1K_READ(0x00,0x000000,0x000802000,1024);
-				break;
-			case 0xE1:
-				//read ex-flash
-				Mirror_SPILink();
-				M1K_READ(0x80,0x000000,0x000802000,1024);
-				break;
-			default:
-				u8Steven_Test0 = 0x00;
-				return;
+		case 0xF3:
+			memset(SPIBuffer,0,256);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			Do_SPI_Read_256Bytes(SPIBuffer,0x000000);
+			break;
+
+		case 0xF4:
+			memset(SPIBuffer,0,256);
+			Mirror_SPILink();
+			Do_SPI_Read_ID();
+			Do_SPI_Read_256Bytes(SPIBuffer,0x000000);
+			break;
+
+		case 0xF5:
+			memset(SPIBuffer,0,256);
+			Mirror_SPILink();
+			Do_SPI_Read_ID();
+			Do_SPI_Read_256Bytes(SPIBuffer,0x1000000);
+			break;
+
+		case 0xF8:
+			memset(SPIBuffer,0,256);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			Do_SPI_Read_256Bytes(SPIBuffer,0x3f800);
+			break;
+
+		case 0xF9:
+			memset(SPIBuffer,0,256);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			Do_SPI_Write_Enable();
+			Do_SPI_Erase(SPICmd_SectorErase,0x3f800);
+			Do_SPI_Write_Disable();
+			break;
+
+		case 0xFa:
+			memset(SPIBuffer,0xab,128);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_256Bytes(SPIBuffer,0x3f800);
+			Do_SPI_Write_Disable();
+			break;
+
+		case 0xFb:
+			memset(&SPIBuffer[128],0xCC,128);
+			Mirror_SPITriState();
+			Do_SPI_Read_ID();
+			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f880);
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_Byte(&SPIBuffer[129],0x3f881);
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_Byte(&SPIBuffer[130],0x3f882);
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_Byte(&SPIBuffer[131],0x3f883);
+			Do_SPI_Write_Disable();
+			break;
+
+		case 0xE0:
+			//read eflash
+			Mirror_SPITriState();
+			M1K_READ(0x00,0x000000,0x000802000,1024);
+			break;
+
+		case 0xE1:
+			//read ex-flash
+			Mirror_SPILink();
+			M1K_READ(0x80,0x000000,0x000802000,1024);
+			break;
+
+		default:
+			u8Steven_Test0 = 0x00;
+			return;
 		}
+
 		u8Steven_Test0 = 0xff;
 	}
-#endif
 
+#endif
 #if (EC_SLEEP_SUPPORT)
+
 	/* check EC enter sleep mode */
 	if (CheckEnterDeepSleep())
 	{
 		/* EC enter sleep mode setting */
 		EnterDeepSleep();
 	}
-#endif
 
+#endif
 #ifdef HP_CONNECTEDSTANDBY
 	/* EC enter deepdoze */
 	ECPowerDownModeManager();
@@ -623,26 +632,27 @@ void Hook_Timer500msEventB(void)
 {
 	if (SystemIsS0)
 	{
-
 #if (VGA_TEMP_SENSOR_SUPPORT)
+
 		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en) &&
-			((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS)))
-		{	/* read vga temp */
+				((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS)))
+		{
+			/* read vga temp */
 			ReadGPUThermalSensor();
 		}
 		else
-		{	/* set VGA temp to 0 when system turn off GPU or UMA mode !! */
+		{
+			/* set VGA temp to 0 when system turn off GPU or UMA mode !! */
 			u8GPU_Temp = 0;
 		}
-#endif
 
+#endif
 	}
 
 #if (ITEMCU_UPDATE_SUPPORT)
 	/* IT5211FN-56A MCU to do "discrete AMP F/W update" */
 	Oem_iTEMCU_CtrlCenter();
 #endif
-
 }
 
 /*
@@ -661,6 +671,7 @@ void DelayTask500ms(void)
 	if (u8Cs_Exit_SyncRTC && SystemIsS0)
 	{
 		u8Cs_Exit_SyncRTC--;
+
 		if (!u8Cs_Exit_SyncRTC)
 		{
 			ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
@@ -692,28 +703,31 @@ void Hook_Timer1SecEventA(void)
 	}
 
 #if (HP_BLT_SUPPORT)
+
 	if (u16BAT1_Temp <= T_SMB_15)
 	{
 		/* make sure if battery temperature is low than 10c, then start to check LTemp flag!! */
 		/* battery low temp function */
 		BatLowTempBehavior();
 	}
-#endif
 
+#endif
 #ifdef PECI_SUPPORT
+
 	if (SystemIsS0)
 	{
-
 #if (PECI_RD_DRAM_TEMP)
+
 		if ((u16PECI_Task_Time==0x00)&&((u8PECI_Power_Step==PECI_Step_Algorithm)||(u8PECI_Power_Step==PECI_Step_Stop)))
 		{
 			PECI_ReadDRAMTemperature();
 		}
-#endif
-		if (IS_BIT_CLEAR(u8Rtm_Event,cpu_hot_to_s4) && IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
-			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
-		{
 
+#endif
+
+		if (IS_BIT_CLEAR(u8Rtm_Event,cpu_hot_to_s4) && IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
+		{
 #if (PECI_RD_CPU_TEMP)
 
 			if ((u16PECI_Task_Time==0x00)&&((u8PECI_Power_Step==PECI_Step_Algorithm)||(u8PECI_Power_Step==PECI_Step_Stop)))
@@ -737,19 +751,21 @@ void Hook_Timer1SecEventA(void)
 					PECI_ReadCPUTemp();
 				}
 			}
+
 #endif
 		}
 	}
 
 #if PECI_PKG_POWER_SUPPORT
+
 	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && !u8Host_CS_Flag)
 	{
 		/* calculate CPU watt for use */
 		PECI_ReadAccumulatedEnergyStatus();
 	}
-#endif
-#endif
 
+#endif
+#endif
 #if (BAT_CHARGER_SUPPORT)
 	/* Re-charge battery */
 	ReChargeBattery();
@@ -758,7 +774,6 @@ void Hook_Timer1SecEventA(void)
 	BatStorageModeManager();
 #endif
 #endif
-
 }
 
 /*
@@ -766,44 +781,34 @@ void Hook_Timer1SecEventA(void)
  */
 void Hook_Timer1SecEventB(void)
 {
-
 	if (SystemIsS0)
 	{
 #if (TEMP_SENSOR_SUPPORT)
 		/* read thermal IC polling */
 		ReadThermalIC();
 #endif
-	Fan2ThermalManager();
-
-	/* monitor GPU temperature */
-	GPUTempManager();
-
-	/* Monitor local temperature of thermal sensor */
-	MonitorLocalTemprature();
-
-	/* Monitor u8CPU_temp(PECI) */
-	MonitorCPUTemprature();
-
+		Fan2ThermalManager();
+		/* monitor GPU temperature */
+		GPUTempManager();
+		/* Monitor local temperature of thermal sensor */
+		MonitorLocalTemprature();
+		/* Monitor u8CPU_temp(PECI) */
+		MonitorCPUTemprature();
 #if (THERMISTER_S4_SUPPORT)
-	/* thermal thermistor S4 prochot */
-	ThermistorHibernation();
+		/* thermal thermistor S4 prochot */
+		ThermistorHibernation();
 #endif
-
 #if (IEC62368_SUPPORT)
-	/* thermal 62368 protect */
-	Thermistor62368Protection();
+		/* thermal 62368 protect */
+		Thermistor62368Protection();
 #endif
-
-	/* Monitor u8CPU_temp or u8CPU2_temp, if temp 75C, 85C, then issue SCI. */
-	TemperaturChangeQevent();
-
+		/* Monitor u8CPU_temp or u8CPU2_temp, if temp 75C, 85C, then issue SCI. */
+		TemperaturChangeQevent();
 #if (CHARGER_NVDC_SUPPORT)
 		Check_NVDC_Disable_Charger();
 #endif
-
-	/* monitor temp send Qevent */
-	IRTempManager();
-
+		/* monitor temp send Qevent */
+		IRTempManager();
 	}
 
 #ifdef INTEL_DPTF_SUPPORT
@@ -812,24 +817,20 @@ void Hook_Timer1SecEventB(void)
 	/* DPTF trip point send Qevent */
 	DoDptfIntEvent();
 #endif
-
 #ifdef HP_CONNECTEDSTANDBY
 	/* exit MS hook */
 	ChkCsExitVar();
 #endif
-
 #ifdef HP_BAT_SHIP_MODE
 	/* battery ship mode function */
 	BatShipModeManager();
 #endif
-
 #if (BAT_CSP_SUPPORT)
 	/* Battery CSP (Cell Swelling Prevention) mode */
 	CheckBatCSPModeState();
 	/* read Battery CSP (Cell Swelling Prevention) */
 	GetBatCSPExtInfo();
 #endif
-
 	/* 1 sec delay task */
 	DelayTask1Sec();
 }
@@ -846,8 +847,9 @@ void DelayTask1Sec(void)
 		}
 	}
 	else
-	{	/* Because BIOS flash size is get bigger and eSPI Freq just 20Mhz,
-	     * so BIOS flash time need extend to 7 mins */
+	{
+		/* Because BIOS flash size is get bigger and eSPI Freq just 20Mhz,
+		 * so BIOS flash time need extend to 7 mins */
 		u16DisPwrBtn_Time=600;
 	}
 
@@ -894,10 +896,11 @@ void DelayTask1Sec(void)
 void Hook_Timer1SecEventC(void)
 {
 #if (BAT_CHARGER_SUPPORT)
+
 	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop)||(u8Bat_Ship_Step == Bat_Ship_mode_Fail))
 	{
-
 #ifdef HP_BAT_STORAGE_MODE
+
 		if ((u8Bat_Storage_Ctrl != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
 		{
 			;
@@ -910,6 +913,7 @@ void Hook_Timer1SecEventC(void)
 			/* charging control */
 			ChargerManager();
 		}
+
 #else
 		SetBatDisChgPin();
 		Bat1DataManager();
@@ -917,15 +921,14 @@ void Hook_Timer1SecEventC(void)
 		ChargerManager();
 #endif
 	}
+
 	/* battery trip point function */
 	BTP_Function();
 #endif
-
 #if (EC_S3_FASTBOOT_SUPPORT)
 	/* EC wakes up system from S3 automatic */
 	S3FastTestFunc();
 #endif
-
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	/* EC wakes up system from S4 or S5 automatic */
 	S4S5FastTestFunc();
@@ -936,14 +939,15 @@ void Hook_Timer1SecEventC(void)
 		/* system resume S3 send Qevent */
 		Check_S3WakeDlyEvt();
 	}
+
 	/* system auto wakeup */
 	ECAutoMation();
 
 	if (SystemIsS0)
 	{
-
 #if (HP_FAN_RUN_TIME_CHECK)
 #ifdef HP_CONNECTEDSTANDBY
+
 		if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
 #endif
 		{
@@ -951,8 +955,8 @@ void Hook_Timer1SecEventC(void)
 			/* check fan error */
 			CheckFanError();
 		}
-#endif	/*HP_FAN_RUN_TIME_CHECK*/
 
+#endif	/*HP_FAN_RUN_TIME_CHECK*/
 #if (EC_THERMISTOR_SUPPORT)
 		/* read thermistor1 temp */
 		Thermistor1_ADC();
@@ -964,13 +968,13 @@ void Hook_Timer1SecEventC(void)
 
 		if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
 		{
-			switch(u8Thermal_Id)
+			switch (u8Thermal_Id)
 			{
 			case 0x49 :
 				SET_MASK(u8SMBus2_Flag1,F_Poll_IR_Sensor);
 				break;
-
 #if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
+
 			case 0x90 :
 				/* read IR temp */
 				Oem_ReadOtiIRTemperature();
@@ -979,6 +983,7 @@ void Hook_Timer1SecEventC(void)
 			}
 		}
 	}
+
 	/* NCPP shutdown power on fucntion */
 	UnexpectedShutdown_wD();
 }
@@ -988,7 +993,6 @@ void Hook_Timer1SecEventC(void)
  */
 void Hook_Time10SecEvent(void)
 {
-
 	CheckAcIcon();
 }
 
@@ -1006,7 +1010,6 @@ void Hook_Timer1MinEvent(void)
  */
 void service_OEM_1(void)
 {
-
 }
 
 /*
@@ -1014,7 +1017,6 @@ void service_OEM_1(void)
  */
 void service_OEM_2(void)
 {
-
 }
 
 /*
@@ -1022,7 +1024,6 @@ void service_OEM_2(void)
  */
 void service_OEM_3(void)
 {
-
 }
 
 /*
@@ -1030,7 +1031,6 @@ void service_OEM_3(void)
  */
 void service_OEM_4(void)
 {
-
 }
 
 /*
@@ -1038,7 +1038,6 @@ void service_OEM_4(void)
  */
 void service_reserved_16(void)
 {
-
 }
 
 /*
@@ -1046,7 +1045,6 @@ void service_reserved_16(void)
  */
 void service_reserved_17(void)
 {
-
 }
 
 /*
@@ -1054,7 +1052,6 @@ void service_reserved_17(void)
  */
 void service_reserved_18(void)
 {
-
 }
 
 /*
@@ -1062,7 +1059,6 @@ void service_reserved_18(void)
  */
 void service_reserved_19(void)
 {
-
 }
 
 /*
@@ -1070,7 +1066,6 @@ void service_reserved_19(void)
  */
 void service_reserved_20(void)
 {
-
 }
 
 /*
@@ -1078,7 +1073,6 @@ void service_reserved_20(void)
  */
 void service_reserved_21(void)
 {
-
 }
 
 /*
@@ -1086,7 +1080,6 @@ void service_reserved_21(void)
  */
 void service_reserved_22(void)
 {
-
 }
 
 /*
@@ -1094,7 +1087,6 @@ void service_reserved_22(void)
  */
 void service_reserved_23(void)
 {
-
 }
 
 /*
@@ -1102,7 +1094,6 @@ void service_reserved_23(void)
  */
 void service_reserved_24(void)
 {
-
 }
 
 /*
@@ -1110,7 +1101,6 @@ void service_reserved_24(void)
  */
 void service_reserved_25(void)
 {
-
 }
 
 /*
@@ -1118,7 +1108,6 @@ void service_reserved_25(void)
  */
 void service_reserved_26(void)
 {
-
 }
 
 /*
@@ -1126,7 +1115,6 @@ void service_reserved_26(void)
  */
 void service_reserved_27(void)
 {
-
 }
 
 /*
@@ -1134,7 +1122,6 @@ void service_reserved_27(void)
  */
 void service_reserved_28(void)
 {
-
 }
 
 /*
@@ -1142,7 +1129,6 @@ void service_reserved_28(void)
  */
 void service_reserved_29(void)
 {
-
 }
 
 /*
@@ -1150,7 +1136,6 @@ void service_reserved_29(void)
  */
 void service_reserved_30(void)
 {
-
 }
 
 /*
@@ -1158,7 +1143,6 @@ void service_reserved_30(void)
  */
 void service_reserved_31(void)
 {
-
 }
 
 /*
@@ -1185,13 +1169,12 @@ void service_reserved_31(void)
  */
 UINT8 Hook_Only_Timer1msEvent(void)
 {
-
-/*
- * Return :
- * Only_Timer1msEvent : Only Timer1msEvent and Hook_Timer1msEvent function
- * All_TimerEvent : All timer events are OK.
- */
-	return(All_TimerEvent);
+	/*
+	 * Return :
+	 * Only_Timer1msEvent : Only Timer1msEvent and Hook_Timer1msEvent function
+	 * All_TimerEvent : All timer events are OK.
+	 */
+	return (All_TimerEvent);
 }
 
 /*
@@ -1204,8 +1187,8 @@ UINT8 Hook_Only_Timer1msEvent(void)
  */
 UINT8 OEM_SkipMainServiceFunc(void)
 {
-    /* Return : */
-    return(Normal_MainService);
+	/* Return : */
+	return (Normal_MainService);
 }
 
 /*
@@ -1220,8 +1203,8 @@ UINT8 OEM_SkipMainServiceFunc(void)
  */
 UINT8 Hook_StartECHandleTask(void)
 {
-    /* To add condition here...  */
-    return(0x00);
+	/* To add condition here...  */
+	return (0x00);
 }
 
 #if (TYPEC_PD_SUPPORT)
@@ -1231,56 +1214,57 @@ UINT8 Hook_StartECHandleTask(void)
  */
 void TypeCPDManager(void)
 {
-	if(Time_Flag1.bit.F_1ms_Event)
+	if (Time_Flag1.bit.F_1ms_Event)
 	{
 		oem_pd_1ms();
 	}
 
-	if(Time_Flag1.bit.F_5ms_Event)
+	if (Time_Flag1.bit.F_5ms_Event)
 	{
 		oem_pd_5ms();
 	}
 
-	if(Time_Flag1.bit.F_10ms_EventA)
+	if (Time_Flag1.bit.F_10ms_EventA)
 	{
 		oem_pd_10ms_A();
 	}
 
-	if(Time_Flag1.bit.F_10ms_EventB)
+	if (Time_Flag1.bit.F_10ms_EventB)
 	{
 		oem_pd_10ms_B();
 	}
-	if(Time_Flag1.bit.F_100ms_EventA)
+
+	if (Time_Flag1.bit.F_100ms_EventA)
 	{
 		oem_pd_100ms_A();
 	}
 
-	if(Time_Flag1.bit.F_100ms_EventB)
+	if (Time_Flag1.bit.F_100ms_EventB)
 	{
 		oem_pd_100ms_B();
 	}
 
-	if(Time_Flag1.bit.F_500ms_EventA)
+	if (Time_Flag1.bit.F_500ms_EventA)
 	{
 		oem_pd_500ms_A();
 	}
 
-	if((Time_Flag1.bit.F_500ms_EventB) && (SystemIsS0))
+	if ((Time_Flag1.bit.F_500ms_EventB) && (SystemIsS0))
 	{
 		oem_pd_500ms_B();
 	}
 
-	if(Time_Flag1.bit.F_500ms_EventC)
+	if (Time_Flag1.bit.F_500ms_EventC)
 	{
 		oem_pd_500ms_C();
 	}
 
-	if(Time_Flag2.bit.F_1sec_EventA)
+	if (Time_Flag2.bit.F_1sec_EventA)
 	{
 		oem_pd_1Sec_A();
 	}
 
-	if(Time_Flag2.bit.F_1sec_EventB)
+	if (Time_Flag2.bit.F_1sec_EventB)
 	{
 		oem_pd_1Sec_B();
 	}
@@ -1299,11 +1283,12 @@ void ECAutoMation(void)
 			if ((--u8Auto_Mation_Resume)==0)
 			{
 				CLEAR_MASK(u8EC_PState_Wake,ec_auto_mation);
+
 				/* Lid close */
 				if (IS_MASK_SET(u8Event_Status,evt_lid)
 #if (HDMI_ON_LID_CLOSE_SUPPORT)
-					/* It's not meet HDMI IN power on condition */
-					&& Check_HDMI_IN()==0
+						/* It's not meet HDMI IN power on condition */
+						&& Check_HDMI_IN()==0
 #endif
 				   )
 				{
@@ -1313,12 +1298,12 @@ void ECAutoMation(void)
 #if (EC_ELPM_SUPPORT)
 				CLEAR_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);
 #endif
-
 #if (HP_BAT_SAFETY_SUPPORT)
+
 				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
-					&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-					&& ((MBAT_RSOC <= 10)
-					|| (wBatTemp >T_SMB_58))))
+						&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+							&& ((MBAT_RSOC <= 10)
+								|| (wBatTemp >T_SMB_58))))
 				{
 					if (u8BatLow_LED_Time==0x00)
 					{
@@ -1326,14 +1311,14 @@ void ECAutoMation(void)
 					}
 				}
 				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
-						&& ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
-						&& ((MBAT_RSOC <= u8BAT1_Boot_Cap)
-						|| (wBatTemp >T_SMB_58))))
+						 && ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+						 && ((MBAT_RSOC <= u8BAT1_Boot_Cap)
+							 || (wBatTemp >T_SMB_58))))
 #else
 				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
-					&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
-					|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
-					|| (u16BAT1_Temp > T_SMB_58)))
+						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
+							|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
+							|| (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
 					if (u8BatLow_LED_Time == 0x00)
@@ -1350,8 +1335,8 @@ void ECAutoMation(void)
 					else
 					{
 						if (CheckSystemAdpTooSmall_PWR_ON()
-							&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
-							&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
+								&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+								&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 						{
 							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 							{
@@ -1363,6 +1348,7 @@ void ECAutoMation(void)
 							Oem_TriggerS5S0();
 						}
 					}
+
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();

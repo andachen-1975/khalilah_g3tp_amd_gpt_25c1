@@ -39,7 +39,7 @@ typedef enum
 
 #define DebugRamRange 			0xFF
 extern void RamDebug(unsigned char dbgcode);
-extern void Write_Message_Buffer(BYTE D_Index,BYTE D_Data);
+extern void Write_Message_Buffer(BYTE D_Index, BYTE D_Data);
 
 
 #endif

@@ -75,9 +75,9 @@ void LoadECVerToRam(void)
 	u8PsByte1=(Num_Fan+(Num_Bat << 4));
 	//u8PsByte2=(PS_SmartAdapter +(PS_SmartCharger<< 1)+(PS_TP_LED<<2)+(PS_CapsBtn<<3)+(PS_WiFi_LED<<4)+(PS_BAT_ADT<<5)+(PS_Pstate<<6) );
 	u8PsByte2 = (Num_PDAdapter);
-//#ifdef BBK_PROTECT_SUPPORT
-//	u8BBKVersion = BBKString[7];
-//#else
+	//#ifdef BBK_PROTECT_SUPPORT
+	//	u8BBKVersion = BBKString[7];
+	//#else
 	u8BBKVersion = 0x00;
-//#endif
+	//#endif
 }

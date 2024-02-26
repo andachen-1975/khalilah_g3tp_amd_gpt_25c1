@@ -19,9 +19,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC_UART)
-#define UART_RamDebug(x)		RamDebug(x)
+	#define UART_RamDebug(x)		RamDebug(x)
 #else
-#define UART_RamDebug(x)   		{}
+	#define UART_RamDebug(x)   		{}
 #endif
 
 #ifdef UART_DEBUG

@@ -22,9 +22,9 @@
  * Depends on parameter definition
  */
 #if (DEBUG_EC6A6E)
-#define EC6A6E_RamDebug(x)      RamDebug(x)
+	#define EC6A6E_RamDebug(x)      RamDebug(x)
 #else
-#define EC6A6E_RamDebug(x)      {}
+	#define EC6A6E_RamDebug(x)      {}
 #endif
 
 /*
@@ -449,12 +449,12 @@ void Hook_PMC3DatPort(UINT8 pPM3Data)
  */
 void service_pci4(void)
 {
-    if (IS_MASK_CLEAR(PM3STS,P_IBF))
+	if (IS_MASK_CLEAR(PM3STS,P_IBF))
 	{
 		return;
 	}
 
-    if (PM3STS & P_C_D)
+	if (PM3STS & P_C_D)
 	{
 		/*
 		 * Command port
@@ -471,6 +471,7 @@ void service_pci4(void)
 		 */
 		PM3Data = PM3DI;
 		EnablePMC3IBFInt();
+
 		if (PM3DataCount!=0x00)
 		{
 			Hook_PMC3DatPort(PM3Cmd);  	/* Handle command data */

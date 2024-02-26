@@ -49,6 +49,7 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 			PLN_ON_Lo();
 			u16SSD_PLN_Time = 0;
 		}
+
 		break;
 
 	case pln_Mode_pwrsw_press:
@@ -56,14 +57,17 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		{
 			PLN_ON_Lo();
 		}
+
 		break;
 
 	case pln_Mode_pwrsw_hold:
 		u16SSD_PLN_Time ++;
+
 		if (u16SSD_PLN_Time == T_NON_CS_PLN)
 		{
 			PLN_ON_Lo();
 		}
+
 		break;
 
 	case pln_Mode_pwrsw_release:
@@ -78,7 +82,6 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 
 	case pln_Mode_sys_off:
 		break;
-
 
 	case pln_Mode_wdrst :
 		break;

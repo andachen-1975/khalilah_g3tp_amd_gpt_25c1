@@ -278,14 +278,14 @@ extern void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig);
 extern void TiPDSetPortRole(void);
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
-extern UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable);
+	extern UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable);
 #endif
 
 #if (AMD_MUX_ERROR_SUPPORT)
-extern UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN);
-extern UINT8 ti_PD_MuxReset(UINT8 PortN);
-extern UINT8 ti_PD_AlterModeExit(UINT8 PortN);
-extern UINT8 ti_PD_AlterModeEntry(UINT8 PortN);
+	extern UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN);
+	extern UINT8 ti_PD_MuxReset(UINT8 PortN);
+	extern UINT8 ti_PD_AlterModeExit(UINT8 PortN);
+	extern UINT8 ti_PD_AlterModeEntry(UINT8 PortN);
 #endif //AMD_MUX_ERROR_SUPPORT
 
 extern const sTiPDConfigS asTiPDConfigS[];
@@ -296,9 +296,9 @@ extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
 
 #if (HP_ALT_MODE_SUPPORT)
-extern UINT8 PD_GetVID_STATUS(UINT8 Port_Num);
-extern UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num);
-extern UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num);
+	extern UINT8 PD_GetVID_STATUS(UINT8 Port_Num);
+	extern UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num);
+	extern UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num);
 #endif
 
 #endif
