@@ -1104,10 +1104,15 @@ Bit-4 to 7 : manual mode
 #define u16Sys_Delay_Time 		    ECMEM_U16(OEMRAM3+0xE0)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+/* HP WMI 2BH return KB Type in Omen WMI (2023/12/07)
+ */
 #define u8SKU_ID					ECMEM_U8(OEMRAM3+0xE2)
-#define OneZone		0x00
-#define PerKey		0x01
-#define FourZone	0x02
+#define KBLED_Normal   				0x00
+#define FourZone_Numpad    			0x01	/* <= 4 Zone RGB */
+#define FourZone    				0x02	/* <= 4 Zone RGB */
+#define PerKey          			0x03
+#define OneZone_Numpad				0x04
+#define OneZone						0x05
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1498,13 +1503,22 @@ typedef struct _EVT_DEB_Data
 /* for TPC and TPT */
 //#define u8CPU_Hot_Off_Time       ECMEM_U8(OEMRAM4+0xE4)
 //#define u8BAT1_Curr                 ECMEM_U8(OEMRAM4+0xE5)
-#define u8BAT_Data_Ready_Time       ECMEM_U8(OEMRAM4+0xEE)
-#define	u8Thm_Lid_Prochot_On	    ECMEM_U8(OEMRAM4+0xF0)
-#define u8Thm_Lid_Prochot_Off  	    ECMEM_U8(OEMRAM4+0xF1)
-#define u16Thm_Lid_Prochot_S4_Time 	ECMEM_U16(OEMRAM4+0xF2)
-#define u8BAT1_Id_Data_Index        ECMEM_U8(OEMRAM4+0xF4)
-#define u8Thermal_Id                ECMEM_U8(OEMRAM4+0xF5)
-#define u8Thermal_Tbl_Index         ECMEM_U8(OEMRAM4+0xF6)
+#define u8BAT_Data_Ready_Time       ECMEM_U8(OEMRAM4+0xE6)
+#define	u8Thm_Lid_Prochot_On	    ECMEM_U8(OEMRAM4+0xE7)
+#define u8Thm_Lid_Prochot_Off  	    ECMEM_U8(OEMRAM4+0xE8)
+#define u16Thm_Lid_Prochot_S4_Time 	ECMEM_U16(OEMRAM4+0xE9)
+#define u8BAT1_Id_Data_Index        ECMEM_U8(OEMRAM4+0xEA)
+#define u8Thermal_Id                ECMEM_U8(OEMRAM4+0xEB)
+#define u8Thermal_Tbl_Index         ECMEM_U8(OEMRAM4+0xEC)
+
+#define FourZoneKBBLMode1         	.ECMEM_U8(OEMRAM4+0xF0)
+#define FourZoneKBBLMode2         	ECMEM_U8(OEMRAM4+0xF1)
+#define Backlight_Off           	0x00
+#define Backlight_Red           	0x01
+#define Backlight_Green         	0x02
+#define Backlight_Blue          	0x03
+#define Backlight_White         	0x04
+#define FourZoneKBBLTestMode        ECMEM_U8(OEMRAM4+0xF2)
 
 #if (EC_QEVENT_DEBUG)
 	#define u8QEvent_Debug     		    ECMEM_U8(OEMRAM4+0xF7)
@@ -3023,12 +3037,41 @@ typedef struct _CPU_ProcHot_Duty_Data
 #define	u8CPU_Prochot_Duty      ECMEM_U8(OEMRAME+0xB6)
 #define u32Adp_Watt				ECMEM_U32(OEMRAME+0xB8)
 
+
+//#if (LIGHTING_CONTROL)
+#define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)
+#define u8FactoryLedTestG_Custom	ECMEM_U8(OEMRAME+0xC5)
+#define u8FactoryLedTestB_Custom	ECMEM_U8(OEMRAME+0xC6)
+
+#define u8Led_WmiCmd             	ECMEM_U8(OEMRAME+0xE0)
+#define Led_Bios_OK          		BIT5       // BIOS set BIOS menu ok
+#define u8Wmi_Brightness         	ECMEM_U8(OEMRAME+0xE1)
+#define u8Wmi_ColorMode          	ECMEM_U8(OEMRAME+0xE2)
+#define u8Red_Color0              	ECMEM_U8(OEMRAME+0xE3)
+#define u8Green_Color0            	ECMEM_U8(OEMRAME+0xE4)
+#define u8Blue_Color0             	ECMEM_U8(OEMRAME+0xE5)
+#define u8Red_Color1             	ECMEM_U8(OEMRAME+0xE6)
+#define u8Green_Color1           	ECMEM_U8(OEMRAME+0xE7)
+#define u8Blue_Color1            	ECMEM_U8(OEMRAME+0xE8)
+#define u8Red_Color2            	ECMEM_U8(OEMRAME+0xE9)
+#define u8Green_Color2          	ECMEM_U8(OEMRAME+0xEA)
+#define u8Blue_Color2            	ECMEM_U8(OEMRAME+0xEB)
+#define u8Red_Color3             	ECMEM_U8(OEMRAME+0xEC)
+#define u8Green_Color3           	ECMEM_U8(OEMRAME+0xED)
+#define u8Blue_Color3            	ECMEM_U8(OEMRAME+0xEE)
+//#endif
+
 /* Backward Compatibile to IT5570 */
-#define	u16Fan1_Speed    		ECMEM_U16(OEMRAME+0xC0)
-#define u16Fan2_Speed           ECMEM_U16(OEMRAME+0xC2)
-#define u16Barrel_Volt			ECMEM_U16(OEMRAME+0xC4)
-#define u16Barrel_Curr			ECMEM_U16(OEMRAME+0xC6)
-#define u16Barrel_Watt			ECMEM_U16(OEMRAME+0xC8)
+#define	u16Fan1_Speed    			ECMEM_U16(OEMRAME+0xF0)
+#define u16Fan2_Speed           	ECMEM_U16(OEMRAME+0xF2)
+#define u16Barrel_Volt				ECMEM_U16(OEMRAME+0xF4)
+#define u16Barrel_Curr				ECMEM_U16(OEMRAME+0xF6)
+#define u16Barrel_Watt				ECMEM_U16(OEMRAME+0xF8)
+
+#define u8Wmi_Brightness_ON_OFF		ECMEM_U16(OEMRAME+0xFC)
+#define OMCC_ON_OFF					BIT7	//0:all off 1:all on bios write
+#define u8Wmi_Brightness_ON_OFF_back	ECMEM_U16(OEMRAME+0xFD)
+#define OMCC_ON_OFF					BIT7	//0:all off 1:all on ec backup
 
 
 //*******************************************************************************
@@ -3434,6 +3477,89 @@ typedef struct _EC_SMBus
 //  0x9300-0x93FF   OEM RAM 13
 //-------------------------------------------------------------------------------
 //*******************************************************************************
+#if (LIGHTING_CONTROL)
+#define	LED_DRIVER					ECMEM_U8(OEMRAM13+0x00)
+#define TLC59116_INIT       		BIT0
+#define TLC59116_STOP       		BIT1
+#define NXP9955B_INIT       		BIT2
+#define NXP9955B_STOP       		BIT3
+#define NCT7362Y_INIT       		BIT4
+#define NCT7362Y_STOP       		BIT5
+
+#define	LED_Address					ECMEM_U8(OEMRAM13+0x01)
+#define TLC59116_Addr       		BIT0    //0 : nck,  1:ack
+#define NXP9955B_Addr       		BIT1    //0 : nck,  1:ack
+#define NCT7362Y_Addr       		BIT2    //0 : nck,  1:ack
+
+#define	IRInitProc					ECMEM_U8(OEMRAM13+0x02)
+#define Init_Start					0x00
+#define Init_Done					0x5A
+#define Init_Fail					0xFE
+
+#define	LED_Init					ECMEM_U8(OEMRAM13+0x03)
+#define Init_Done					0x5A
+#define Init_Fail					0xFE
+
+typedef struct _ColorZone
+{
+	UINT8   u8ColorZoneBuf[12];
+} U_ColorZone;
+#define uColorZone            		(*((U_ColorZone *)(OEMRAM13+0x10)))
+#define ColorZone					uColorZone.u8ColorZoneBuf
+
+#define RedColor4             		ECMEM_U8(OEMRAM13+0x25)
+#define GreenColor4           		ECMEM_U8(OEMRAM13+0x26)
+#define BlueColor4            		ECMEM_U8(OEMRAM13+0x27)
+#define RedColor5             		ECMEM_U8(OEMRAM13+0x28)
+#define GreenColor5           		ECMEM_U8(OEMRAM13+0x29)
+#define BlueColor5            		ECMEM_U8(OEMRAM13+0x2A)
+#define RedColor6             		ECMEM_U8(OEMRAM13+0x2B)
+#define GreenColor6           		ECMEM_U8(OEMRAM13+0x2C)
+#define BlueColor6            		ECMEM_U8(OEMRAM13+0x2D)
+#define RedColor7             		ECMEM_U8(OEMRAM13+0x2E)
+#define GreenColor7           		ECMEM_U8(OEMRAM13+0x2F)
+#define BlueColor7            		ECMEM_U8(OEMRAM13+0x30)
+#define RedColorMode1         		ECMEM_U8(OEMRAM13+0x31)
+#define GreenColorMode1       		ECMEM_U8(OEMRAM13+0x32)
+#define BlueColorMode1        		ECMEM_U8(OEMRAM13+0x33)
+#define FactoryLedTestR       		ECMEM_U8(OEMRAM13+0x34)
+#define FactoryLedTestG       		ECMEM_U8(OEMRAM13+0x35)
+#define FactoryLedTestB       		ECMEM_U8(OEMRAM13+0x36)
+#define u8ColorMode            		ECMEM_U8(OEMRAM13+0x37)
+#define Voodoo_count          		ECMEM_U8(OEMRAM13+0x3A)
+#define Breathing_Time        		ECMEM_U8(OEMRAM13+0x3B)
+#define Breathing_RedColor    		ECMEM_U8(OEMRAM13+0x3C)
+#define Breathing_GreenColor  		ECMEM_U8(OEMRAM13+0x3D)
+#define Breathing_BlueColor   		ECMEM_U8(OEMRAM13+0x3E)
+#define Breathing_RedColor1   		ECMEM_U8(OEMRAM13+0x3F)
+#define Breathing_GreenColor1 		ECMEM_U8(OEMRAM13+0x40)
+#define Breathing_BlueColor1  		ECMEM_U8(OEMRAM13+0x41)
+#define Breathing_RedColor2   		ECMEM_U8(OEMRAM13+0x42)
+#define Breathing_GreenColor2 		ECMEM_U8(OEMRAM13+0x43)
+#define Breathing_BlueColor2  		ECMEM_U8(OEMRAM13+0x44)
+#define Breathing_RedColor3   		ECMEM_U8(OEMRAM13+0x45)
+#define Breathing_GreenColor3 		ECMEM_U8(OEMRAM13+0x46)
+#define Breathing_BlueColor3  		ECMEM_U8(OEMRAM13+0x47)
+#define COLORIDX_Breathing    		ECMEM_U8(OEMRAM13+0x48)
+#define Breathing_Count       		ECMEM_U8(OEMRAM13+0x49)
+#define ColorCycle_Count1     		ECMEM_U8(OEMRAM13+0x4A)
+#define Breathing_Count1      		ECMEM_U8(OEMRAM13+0x4C)
+#define Breathing_Count2      		ECMEM_U8(OEMRAM13+0x4D)
+#define Breathing_Count8      		ECMEM_U8(OEMRAM13+0x4E)
+#define COLORIDX_ColorCycle   		ECMEM_U8(OEMRAM13+0x4F)
+#define Breathing_RedSum      		ECMEM_U8(OEMRAM13+0x50)
+#define Breathing_GreenSum    		ECMEM_U8(OEMRAM13+0x51)
+#define Breathing_BlueSum     		ECMEM_U8(OEMRAM13+0x52)
+#define ColorCycle_Count      		ECMEM_U8(OEMRAM13+0x53)
+#define Breathing_RedCount    		ECMEM_U8(OEMRAM13+0x54)
+#define Breathing_GreenCount  		ECMEM_U8(OEMRAM13+0x56)
+#define Breathing_BlueCount   		ECMEM_U8(OEMRAM13+0x58)
+#define Colorcycle_Percent    		ECMEM_U8(OEMRAM13+0x5A)
+#define Voodoo_ColorMode      		ECMEM_U8(OEMRAM13+0x5B)
+#define Breathing_ColorMode   		ECMEM_U8(OEMRAM13+0x5C)
+#define ColorCycle_ColorMode  		ECMEM_U8(OEMRAM13+0x5D)
+#endif
+
 #if (ITEMCU_UPDATE_SUPPORT)
 /*
  * uBIOS_R0_data Location OEMRAM13+0x00 - OEMRAM13+0xFF

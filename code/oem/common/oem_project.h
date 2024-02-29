@@ -335,13 +335,21 @@
 /*
  * HP feature
  */
+#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
+#if (LIGHTING_CONTROL)
+	//	#define SUPPORT_LEDDRV_TLC59116
+	#define SUPPORT_LEDDRV_NXP9955B
+	#define SUPPORT_LEDDRV_NCT7362
+#endif
+
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
 	#define HP_SYSTEM_ERROR_CAPSLK_LED		    /* Define for system error led == caps lock led */
 #endif
+
 //#define HP_GSENSOR                        /* Define for HP Mobile mode or desktop mode */
 
 #define HP_WRITE_PROTECT                  	/* Define for HP BIOS BBK and EC space write protection */

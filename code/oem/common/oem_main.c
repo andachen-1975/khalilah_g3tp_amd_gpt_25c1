@@ -333,6 +333,14 @@ void Hook_Timer20msEventB(void)
  */
 void Hook_Timer50msEventA(void)
 {
+#if (LIGHTING_CONTROL)
+
+	if (SystemIsS0 && (IRInitProc != Init_Start) && (LED_Init != Init_Done))
+	{
+		KB_BL_4ZoneAddrScan();
+	}
+
+#endif
 }
 
 /*
@@ -383,6 +391,14 @@ void Hook_Timer100msEventB(void)
 #ifdef AMD_GPU_POWER_CONTROL
 	GPU_Power_Control();
 #endif /* AMD_THERMAL_SUPPORT */
+#if (LIGHTING_CONTROL)
+
+	if (SystemIsS0)
+	{
+		KBLedDrvManager();
+	}
+
+#endif
 	/* charger IC control */
 	ChargerMethod();
 	DelayTask100ms();

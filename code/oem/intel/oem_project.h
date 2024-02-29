@@ -335,8 +335,15 @@
 /*
  * HP feature
  */
+#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
+#if (LIGHTING_CONTROL)
+	//	#define SUPPORT_LEDDRV_TLC59116
+	#define SUPPORT_LEDDRV_NXP9955B
+	#define SUPPORT_LEDDRV_NCT7362
+#endif
+
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED

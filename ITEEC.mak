@@ -58,7 +58,7 @@ comma:= ,
 empty:=
 slash:=/
 space:= $(empty) $(empty)
-                         
+
 VPATH = .\code\bbk:\
 		.\code\api:\
 		.\code\api\debug:\
@@ -147,6 +147,9 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_swpe.o\
 	$(OBJ_PATH)/oem_main.o\
 	$(OBJ_PATH)/oem_keyboard.o\
+	$(OBJ_PATH)/oem_leddrv_nct7362.o\
+	$(OBJ_PATH)/oem_leddrv_nxp9955b.o\
+	$(OBJ_PATH)/oem_leddrv_hal.o\
 	$(OBJ_PATH)/oem_rtc.o
 
 #
@@ -207,7 +210,7 @@ COREFiles=\
 	$(OBJ_PATH)/core_smbus.o\
 	$(OBJ_PATH)/core_timer.o\
 	$(OBJ_PATH)/core_xlt.o\
-	$(OBJ_PATH)/core_power.o 
+	$(OBJ_PATH)/core_power.o
 #       $(OBJ_PATH)/core_i2c.o\
 #        $(OBJ_PATH)/core_espi.o
 
@@ -248,7 +251,7 @@ OBJS=\
 	$(RISCVFiles)\
 	$(APIFiles_Debug)\
 	$(CommonFiles)
-     
+
 #//****************************************************************************
 # LIB setting for linker
 #//****************************************************************************
@@ -284,12 +287,12 @@ iteec.bin:iteec.adx
 		$(NM) -n -S -l -C iteec.adx > misc/map/symbol.txt
 		$(READELF) -a iteec.adx > misc/map/readelf.txt
 		$(OBJDUMP) -S -l -x -d -C iteec.adx > misc/map/objdump.txt
-    
+
 #//****************************************************************************
 # Link all obj fils and lib
 #//****************************************************************************
 iteec.adx:$(OBJS)$(OBJ_API_EC)
-	$(Linker) $(LDirectives) iteec.adx $(OBJS) $(OBJ_API_EC_Link) $(INC_STD_LIBRARY) $(LIB_DIR)		
+	$(Linker) $(LDirectives) iteec.adx $(OBJS) $(OBJ_API_EC_Link) $(INC_STD_LIBRARY) $(LIB_DIR)
 
 #//****************************************************************************
 #

@@ -79,5 +79,8 @@
 #include "oem_IO8013.h"
 #include "oem_swpe.h"
 #include "oem_keyboard.h"
+#include "OEM_LEDDRV_HAL.H"
+#include "OEM_LEDDRV_NCT7362.H"
+#include "OEM_LEDDRV_NXP9955B.H"
 #endif /* OEM_INCLUDE_H_ */
 
