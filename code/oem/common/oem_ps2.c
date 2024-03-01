@@ -218,6 +218,9 @@ void Hook_ECRespondtoMouseDriver(void)
 #endif
 }
 #endif
+
+
+#if (PS2_interface)
 // ----------------------------------------------------------------------------
 // Hook kernel service_ps2 function
 // ----------------------------------------------------------------------------
@@ -242,7 +245,7 @@ void Hook_EnablePS2Port_0(void)
 {
 	EnablePS2Port_0();
 }
-
+#endif
 
 
 // ----------------------------------------------------------------------------
@@ -252,7 +255,7 @@ void Hook_TPOnlyLowLevelFunc(void)
 {
 }
 
-#ifdef Hook_Func_DisableTP     // For internal TB disable
+#ifdef Hook_Func_DisablePS2     // For internal TB disable
 //*****************************************************************************
 // Hook function for disabling/enabling internal TB.
 //
@@ -272,12 +275,10 @@ BYTE Hook_DisableInternalTB(void)
 	BYTE result;
 #if (TouchPad_only)                 // For Touchpad only project.
 	result = InternalTB_Enable;     // return internal tb enable or disable here by condition.
-
-	if (IS_MASK_SET(u8Event_Status,evt_lid))
+	if(IS_MASK_SET(u8Event_Status,evt_lid))
 	{
 		result = InternalTB_Disable;
 	}
-
 #else
 	result = InternalTB_Enable;     // Always return Internal TB is Enabled here.
 #endif
@@ -334,18 +335,20 @@ void ECControlTP(void)
 
 
 
+
+#if (PS2_interface)
+
 BYTE oem_check_ps2_in_Sx(BYTE channel)
 {
 #if 0
-
 	if (SystemIsS3 || SystemIsDS3)         // S3
 	{
 		/*
-		#ifdef HP_GSensor
+	#ifdef HP_GSensor
 				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
-		#else
+	#else
 				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
-		#endif
+	#endif
 		*/
 		if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
 			//moMo [Add] 20141121_1-
@@ -363,25 +366,23 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 
 		return TRUE;
 	}
-
 #endif
-
 	if (SystemIsS3 || SystemIsDS3)		   // S3
 	{
-		if (Hook_DisableInternalTB() == InternalTB_Disable)
+		if(Hook_DisableInternalTB() == InternalTB_Disable)
 		{
 			PowerOffClearTPPendingData();
 			SET_MASK(u8Sys_Wake_Source, tpd_wake);
-		}
-		else
+		}else
 		{
 			PS2ReceiveMode_OneChannel(channel, 0x00);
 		}
-
 		return TRUE;
 	}
 
+	
 	return FALSE;
+
 }
 
 // ----------------------------------------------------------------------------
@@ -491,3 +492,6 @@ void ChkTouchpadVendor()
 		}
 	}
 }
+
+#endif
+

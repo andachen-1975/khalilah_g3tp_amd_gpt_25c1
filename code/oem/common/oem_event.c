@@ -656,45 +656,6 @@ UINT8 GetPSWStatus(void)
 	}
 	else
 	{
-#ifdef HP_SMARTAMP
-
-		if (u8Amp_delay_Init_Time)
-		{
-			/*
-			 * delay time for Amp device initialize
-			 */
-			new_state = 0;
-		}
-		else
-		{
-			new_state = Read_NBSW();
-#if (TYPEC_PD_SUPPORT)
-#if (PD_MULTI_PORT_SUPPORT)
-			new_state |= PD_get_HPAltMode_SendPSW(new_state);
-#else
-#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
-
-			if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
-			{
-				if (!new_state)
-				{
-					for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port ++)
-					{
-						if (IS_MASK_VAL(PD_User_AltMode_Info[u8_pd_port],0x9F))
-						{
-							new_state = 1;
-							u8_pd_port = PD_PortAll+1;
-						}
-					}
-				}
-			}
-
-#endif
-#endif	/* (PD_MULTI_PORT_SUPPORT) */
-#endif	/* (TYPEC_PD_SUPPORT) */
-		}
-
-#else
 		new_state = Read_NBSW();
 #if (TYPEC_PD_SUPPORT)
 #if (PD_MULTI_PORT_SUPPORT)
@@ -720,7 +681,6 @@ UINT8 GetPSWStatus(void)
 #endif
 #endif	/* (PD_MULTI_PORT_SUPPORT) */
 #endif	/* (TYPEC_PD_SUPPORT) */
-#endif	/* (HP_SMARTAMP) */
 	}
 
 	return new_state;
@@ -806,7 +766,7 @@ void PSWPressed(void)
 			}
 			else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock)) &&
 					 ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in))) &&
-					 ((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
+					  ((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)||(u16BAT1_Temp >T_SMB_58))))
 #else
 			if ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
 					&& IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid))
@@ -906,21 +866,7 @@ void PSWPressed(void)
 
 			if (u8BIOS_Cmd != 0x5E)
 			{
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-				if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-				{
-					/* add for acpi_os only */
-					ECQEvent(Q_HID_PWRBTN_L, SCIMODE_NORMAL);
-				}
-				else
-				{
-					PF_DNBSWON_ON();        /* EC assert DNBSWON# LO */
-				}
-
-#else
 				PF_DNBSWON_ON();
-#endif
 			}
 
 			break;
@@ -946,24 +892,6 @@ void PSWReleased(void)
 {
 	if (u8BIOS_Cmd != 0x5E)
 	{
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-		if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-		{
-			u16PSW_Timer = 0;
-			ECQEvent(Q_HID_PWRBTN_H, SCIMODE_NORMAL);
-		}
-		else
-		{
-			u16PSW_Timer = 0;
-
-			if (u8System_Pwr_State!=SYSTEM_S5_S0)
-			{
-				PF_DNBSWON_OFF();
-			}
-		}
-
-#else
 		u16PSW_Timer = 0;       	/* reset counter */
 
 		if (u8System_Pwr_State!=SYSTEM_S5_S0)
@@ -987,7 +915,6 @@ void PSWReleased(void)
 		}
 
 #endif
-#endif	/*(HP_NEW_PWRBTN_SUPPORT)*/
 #if HP_PLN_SUPPORT
 		NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_release);
 #endif
@@ -1036,60 +963,6 @@ void PSWOverrided(void)
 #endif /* (PWRSW_8S_HWRST_SUPPORT) */
 				   )
 				{
-				}
-
-#endif
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-				if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-				{
-					if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
-					{
-						/* New power button behaviour for virtual button driver */
-						if (u16PSW_Timer == (T_PSWOFF-600))
-						{
-#if (HP_TWO_RTC_TIMER)
-							/* passed 6 second */
-							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-							/* EC assert DNBSWON# LO */
-							PF_DNBSWON_ON();
-						}
-					}
-					else
-					{
-						if (u16PSW_Timer == (T_PSWOFF-600))
-						{
-							/*
-							 * power button hold over 6 second
-							 */
-#if (HP_TWO_RTC_TIMER)
-							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-							/* EC assert DNBSWON# LO */
-							PF_DNBSWON_ON();
-						}
-					}
-				}
-				else
-				{
-					if (u16PSW_Timer == (T_PSWOFF-600))
-					{
-						/*
-						 * power button hold over 6 second
-						 */
-#if (HP_TWO_RTC_TIMER)
-						CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-						CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-						/* EC assert DNBSWON# LO */
-						PF_DNBSWON_ON();
-					}
 				}
 
 #endif
@@ -1624,34 +1497,34 @@ void DP_OUT_Func(void)
 const struct _EvtTask EvtTaskTBL[] =
 {
 	// [*REG]		, [Flag]		, [Cunter]			, [Press Time]	    , [Release_Time]    ,[read_status]		, [press]			, [release]			, [nochange]
-	{&u8EVT_Status1	,Wait_PSW_Off	,(UINT8 *) &PSW_DEBOUNCE	,T_PSW_DEBOUNCE	,T_PSW_DEBOUNCE,GetPSWStatus		,PSWPressed	,PSWReleased	,PSWOverrided   },
+	{&u8EVT_Status1	,Wait_PSW_Off	,(UINT8 *) &PSW_DEBOUNCE	,T_PSW_DEBOUNCE	    ,T_PSW_DEBOUNCE     ,GetPSWStatus		,PSWPressed	        ,PSWReleased	    ,PSWOverrided   },
 
 #if (TYPEC_PD_CHARGER)
-	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	,T_AC_DEBOUNCE,GetAC_Status		,AdapterIn	,AdapterOut		,AdpSourceCheck	},
+	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,AdpSourceCheck	},
 #else
-	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	,T_AC_DEBOUNCE,GetAC_Status		,AdapterIn	,AdapterOut		,NullEvent		},
+	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	    ,T_AC_DEBOUNCE      ,GetAC_Status		,AdapterIn	        ,AdapterOut		    ,NullEvent		},
 #endif
 
-	{&u8BAT1_Status 	,bat_in		,(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE	,T_BAT_DEBOUNCE,GetBat1Status		,Battery1In	,Battery1Out	,NullEvent	    },
+	{&u8BAT1_Status 	,bat_in		,(UINT8 *) &BAT1_DEBOUNCE ,T_BAT_DEBOUNCE	    ,T_BAT_DEBOUNCE     ,GetBat1Status		,Battery1In	        ,Battery1Out	    ,NullEvent	    },
 
 #if (HP_X360_MODEL)
-	{&u8Event_Status	,evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable,KeyboardEnable     	,NullEvent      },
+	{&u8Event_Status	,evt_kbc_disable  ,(UINT8 *) &GS_DEBOUNCE 	,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status		,KeyboardDisable  ,KeyboardEnable     	,NullEvent      },
 #else
-	{&u8EVT_Status1	,DummyFlag		,(UINT8 *) &EVT3_DEBOUNCE,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE,NullReadEvent	,NullEvent	,NullEvent		,NullEvent	    },
+	{&u8EVT_Status1	,DummyFlag		,(UINT8 *) &EVT3_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
 #endif
 
-	{&u8Event_Status	,evt_lid	,(UINT8 *) &LID_DEBOUNCE 	,T_LID           	,T_LID_Release,GetLID_Status		,LID_Close,LID_Open,LID_NC		    },
+	{&u8Event_Status	,evt_lid	    ,(UINT8 *) &LID_DEBOUNCE 	,T_LID           	,T_LID_Release      ,GetLID_Status		,LID_Close          ,LID_Open           ,LID_NC		    },
 
 #if (HP_NEW_ACIN_FLOW)
-	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	,T_Barrel_AC,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
+	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
 #else
-	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	,T_Barrel_AC,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,NullEvent	 	},
+	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	    ,T_Barrel_AC        ,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,NullEvent	 	},
 #endif
 
-	{&u8EVT_Status1	,DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE,NullReadEvent	,NullEvent	,NullEvent		,NullEvent	    },
-	{&u8Event_Status	,adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK,T_AC_DEBOUNCE_QK,GetACInStatus		,AdapterIn_QK	,AdapterOut_QK		,NullEvent	    },
-	{&u8Event_Status	,evt_wwan,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                       //20180423 add
-	{&u8EVT_Status1	,HDMI_In		,(UINT8 *) &HDMI_DEBOUNCE,T_HDMI_DEBOUNCE	,T_HDMI_DEBOUNCE,GetHDMI_Status		,DP_IN_Func	,DP_OUT_Func		,NullEvent	    },
+	{&u8EVT_Status1	,DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE ,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE  ,NullReadEvent	    ,NullEvent	        ,NullEvent		    ,NullEvent	    },
+	{&u8Event_Status	,adapter_pin_quick ,(UINT8 *) &ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus		,AdapterIn_QK	    ,AdapterOut_QK		,NullEvent	    },
+	{&u8Event_Status	,evt_wwan    ,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status		,WWAN_IN_Func	    ,WWAN_OUT_Func      ,NullEvent	    }, //20180423 add
+	{&u8EVT_Status1	,HDMI_In		,(UINT8 *) &HDMI_DEBOUNCE ,T_HDMI_DEBOUNCE	,T_HDMI_DEBOUNCE    ,GetHDMI_Status		,DP_IN_Func	        ,DP_OUT_Func		    ,NullEvent	    },
 
 	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]
 };

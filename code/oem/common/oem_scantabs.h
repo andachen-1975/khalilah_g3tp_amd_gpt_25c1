@@ -78,11 +78,11 @@ extern void DCModeDelayPowerOn(void);
 extern void Hook_HotkeyDebounceTime(void);
 BYTE Hook_calc_index_comb_BIT6(void);
 BYTE Hook_calc_index_comb_BIT7(void);
-extern void Hook_Control_Effect_E0_KeyMake(BYTE event);
-extern void Hook_Control_Effect_E0_KeyBreak(BYTE event);
+extern void Hook_Control_Effect_E0_KeyMake(BYTE state);
+extern void Hook_Control_Effect_E0_KeyBreak(BYTE state);
 extern void Hook_costomer_function(BYTE code_byte, BYTE event);
-extern void Hook_Control_Effect_KeyMake(BYTE event);
-extern void Hook_Control_Effect_KeyBreak(BYTE event);
+extern void Hook_Control_Effect_KeyMake(BYTE state);
+extern void Hook_Control_Effect_KeyBreak(BYTE state);
 extern void Hook_SendKey_update(BYTE event);
 
 #endif

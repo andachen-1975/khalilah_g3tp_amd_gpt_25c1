@@ -423,7 +423,7 @@ void ACPI_Cmd_BB(void)
 void ACPI_Cmd_DC(void)
 {
 	HINSTC2 = (BIT4 + BIT5);
-	Fan1FullOn();
+	Fan1FullOn();                
 	Fan2FullOn();
 	ITE_Flash_Utility();
 }

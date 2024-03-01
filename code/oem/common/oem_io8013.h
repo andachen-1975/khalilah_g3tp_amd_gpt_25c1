@@ -12,8 +12,6 @@
 #ifndef OEM_IO8013_H
 #define OEM_IO8013_H
 
-#define IOExtenderAddr      0x40
-#define IOExtenderChannel   SMbusCh4
 
 //control Register
 #define I2CGPIOCR           0x05    // I2C GPIO Control Register

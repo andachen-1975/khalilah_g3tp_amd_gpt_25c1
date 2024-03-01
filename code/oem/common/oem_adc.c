@@ -314,35 +314,34 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	CLEAR_BIT(ADCGCR,ADCDBKEN);
 	/* Enable ADC module */
 	SET_MASK(ADCCFG,ADCEN);
-	/* Reset data valid flag */
-	SET_MASK(VCH0CTL,DATVAL);
 
-	for (i=0; i<9; i++)
-	{
-		/* Wait ADC data stable */
-		while (1)
-		{
-			if (VCH0CTL & DATVAL)
-			{
-				VCH0CTL = VCH0CTL;  /* Clear data valid bit*/
-				break;
-			}
-		}
-	}
-
-	/* Keep data buffer enable */
-	ADCGCR |= 0x80;
 	/* setup 80ms timeout */
 	Enable_ETimer_T(80);
+
+	for (i=0; i<8; i++)
+	{
+		/* Reset data valid flag */
+		SET_MASK(VCH0CTL,DATVAL);
+
+		/* Wait ADC data valid */
+		while (IS_MASK_CLEAR(VCH0CTL,DATVAL) && (Check_ETimer_T_Overflow()==ExTimerNoOverflow));
+
+	}
+
+	/* setup 80ms timeout */
+	Enable_ETimer_T(80);
+
+	/* Keep data buffer enable */
+	ADCGCR = 0x82;
+	VCH0CTL |= 0x80;
 
 	/* Wait ADC data valid */
 	while (IS_MASK_CLEAR(VCH0CTL,DATVAL) && (Check_ETimer_T_Overflow()==ExTimerNoOverflow));
 
 	Stop_ETimer_T();
-	*adcVal = (VCH0DATM*0xFF)+VCH0DATL;
+	*adcVal = (VCH0DATM << 8)+VCH0DATL;
 	VCH0CTL=0x1F;
-	/* Keep data buffer disable */
-	CLEAR_BIT(ADCGCR,ADCDBKEN);
+	ADCGCR &= 0x7F;					/* Keep data buffer disable */
 
 	switch (adcCh)
 	{
@@ -379,6 +378,7 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 		break;
 	}
 
+	ADCGCR = 0x02;
 	/* Disable ADC module */
 	CLEAR_MASK(ADCCFG,ADCEN);
 }

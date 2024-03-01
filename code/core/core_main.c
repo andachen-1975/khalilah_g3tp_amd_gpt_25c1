@@ -105,9 +105,9 @@ const FUNCT_PTR_V_V service_table[32] =
 	service_Low_LVEvent, /* Low level event */
 	service_pm2,/* PM2 command/data service */
 	service_cir, /* CIR IRQ. */
-	service_pm3, /* PM3 command/data service */
+	service_OEM_1, /* PM3 command/data service */
 	service_smbus,
-	service_OEM_2,
+	service_OEM_2, /* PM4 command/data service */
 	service_OEM_3,
 	service_OEM_4,
 
@@ -197,6 +197,11 @@ void service_Low_LVEvent(void)
 	{
 		F_Service_PCI4 = 1;
 	}
+	if (IS_MASK_SET(PM4STS,P_IBF))
+	{
+		F_Service_PCI5 = 1;
+	}
+
 }
 
 /**
@@ -406,7 +411,9 @@ void service_1mS(void)
  */
 void ISR_Timer10msEvent(void)
 {
+	#if (!TouchPad_only)
 	SetStartScanAUXFlag();
+	#endif
 }
 
 /**
@@ -491,14 +498,12 @@ void Timer5msEventB(void)
 void Timer10msEventA(void)
 {
 	Hook_Timer10msEventA();
-#if KB_OS_INIT_DELAY
-
+	#if KB_OS_INIT_DELAY
 	if (u8GetKbbufDelay)
 	{
 		u8GetKbbufDelay--;
-	}
-
-#endif
+	}	
+	#endif
 }
 
 /**

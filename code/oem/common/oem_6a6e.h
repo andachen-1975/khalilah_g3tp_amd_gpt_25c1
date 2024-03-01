@@ -50,4 +50,7 @@ extern void PMC3_Data_6D(void);
 extern void PMC3_Data_6E(void);
 extern void PMC3_Data_6F(void);
 
+extern void EnablePMC4IBFInt(void);
+extern void service_pm4(void);
+
 #endif

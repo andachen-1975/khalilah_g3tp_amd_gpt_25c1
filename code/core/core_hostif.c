@@ -789,6 +789,19 @@ const CBYTE Core_initsio_table[]=
 	0x70,0x00,  	/* Clear IRQ=1 for Logical Device 13h(PM3) */
 	0x30,0x01,  	/* Enable Logical Device 17h(PM3) */
 #endif
+
+
+#ifdef PM4_SUPPORT
+	0x07,0x18,  // Select Logical Device 18h(PM4)
+	0x62,0x00,  // IO Port 06E
+	0x63,0x6E,  //
+	0x60,0x00,  // IO Port 06A
+	0x61,0x6A,  //
+	0x70,0x00,  // Clear IRQ=1 for  Logical Device 13h(PM4)
+	0x30,0x01,  // Enable Logical Device 18h(PM4)
+#endif
+
+
 };
 
 /*

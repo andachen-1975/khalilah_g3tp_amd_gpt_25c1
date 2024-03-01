@@ -78,16 +78,14 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	/* PD flash tunnel function */
 	handle_i2c_tunnel();
 #endif
-#if (IO8013_SUPPORT)
-	/* IO extender function */
-	IOExtender_Service();
-#endif
 #if(MMIO_ECRAM_SUPPORT)
 	/* enable use MMIO interface to read/write EC RAM */
 	Handle_MM_ECRAM();
 #endif
 	/* Hook delay task */
 	DelayTask1ms();
+
+
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();
 #endif
@@ -113,8 +111,11 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #ifdef SMBUS_CENTER_SUPPORT
 	SMBusCenter();
 #endif
-#if (Support_GPIOKeyBoard)
+#if (EXTEND_KEYBOARD_FROM_GPIO)
 	IOKey_Service();
+#endif
+#if (IO8013_SUPPORT||IO830x_SUPPORT)
+	IOExtender_Service();
 #endif
 }
 
@@ -251,16 +252,12 @@ void DelayTask5ms(void)
  */
 void Hook_Timer10msEventA(void)
 {
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 	/* Leo20230426  */
 	OOB_Wait_PUT_OOB();
 #endif
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel1();
-#endif
-#ifdef HP_SMARTAMP
-	/* smart AMP function */
-	CheckMCLKSetAMP();
 #endif
 #if (CHARGER_NVDC_SUPPORT)
 	NVDC_Ctrl();
@@ -443,19 +440,6 @@ void DelayTask100ms(void)
 				u8ACPI_DebugTime_Start = 0;
 				u8ACPI_DebugTime_Count = 0;
 			}
-		}
-	}
-
-#endif
-#ifdef HP_SMARTAMP
-
-	if (u8Amp_delay_Init_Time)
-	{
-		u8Amp_delay_Init_Time--;
-
-		if (!u8Amp_delay_Init_Time)
-		{
-			Set_Amp_StartInit();
 		}
 	}
 
@@ -1049,6 +1033,9 @@ void Hook_Timer1MinEvent(void)
  */
 void service_OEM_1(void)
 {
+	#ifdef PM3_SUPPORT
+	service_pm3();
+	#endif
 }
 
 /*
@@ -1056,6 +1043,9 @@ void service_OEM_1(void)
  */
 void service_OEM_2(void)
 {
+	#ifdef PM4_SUPPORT
+	service_pm4();
+	#endif
 }
 
 /*

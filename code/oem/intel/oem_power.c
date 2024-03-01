@@ -1867,7 +1867,7 @@ void OEM_S0_SXCommVar(void)
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-	CLEAR_MASK(u8Device_Status,TP_ON_Check);
+	//CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	ClearPCUVariables(1);                           // clear BatDebug and bat1_force_dischg
 	CLEAR_MASK(u8PowerSeq_Flag,EC_Request_S0S5);
 	u16EC_S0_To_S5_WDT = 0x00;
@@ -1913,7 +1913,7 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
-	CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
+	//CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
 #if (HP_BLT_SUPPORT)
 	u8BAT1_AlertMsg = 0;
 #endif
@@ -1929,7 +1929,7 @@ void S0_SXCommVar(void)
 	PECI_ClearTCVariables();
 	SetPECIPowerCtrlStep(PECI_Step_Stop);
 #endif
-#if (TouchPad_only)
+#if (PS2_interface&&TouchPad_only)
 	PowerOffClearTPPendingData();
 #endif
 	CLEAR_MASK(KBHISR,SYSF);
@@ -2100,6 +2100,12 @@ UINT8 S0_S5Variable(void)
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
+#if (IO830x_SUPPORT)
+	CLEAR_MASK(IO_STATUS0,IO_InitOK);
+	CLEAR_MASK(IO_STATUS0,IO_InitFail);
+#endif
+
+
 	return 1;
 }
 
@@ -3151,7 +3157,9 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid)) // LID open
 		{
+			#if (PS2_interface&&TouchPad_only)
 			PowerOffClearTPPendingData();
+			#endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
 			PulseSBPowerButton();
 		}
@@ -3284,7 +3292,7 @@ void CheckACINPowerOn(void)
  */
 void Hook_LPCRST(void)
 {
-#if (TouchPad_only)
+#if (PS2_interface&&TouchPad_only)
 	PowerOffClearTPPendingData();
 #endif
 	ResetSCIEvent();
@@ -3298,7 +3306,7 @@ void Hook_LPCRST(void)
 #ifdef PECI_SUPPORT
 	PECI_SetFunctionDelay(PECI_DelayTime);  	// Delay 5sec   // 5000(5000*1ms)
 #endif
-	CLEAR_MASK(u8Device_Status,TP_ON_Check);
+	//CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	u8TPD_Mode = F_TP_Enable;               	// Default enable touch pad
 	u8Touchpad_Mode_Last = u8TPD_Mode;
@@ -4367,17 +4375,17 @@ void WA_Monitor_SLP_S4(void)
 		_nop_();
 		_nop_();
 
-		while ((Check_ETimer_T_Overflow()==ExTimerNoOverflow) && (IS_MASK_SET(GPDRD,BIT0))); // check SLP_S4 or time-out
+		while ((Check_ETimer_T_Overflow()==ExTimerNoOverflow) && Read_SUSC()); // check SLP_S4 or time-out
 
 		Stop_ETimer_T();
 
-		if (IS_MASK_CLEAR(GPDRD,BIT0))  // check SLP_S4 is low
+		if (!Read_SUSC())  // check SLP_S4 is low
 		{
 			break;
 		}
 	}
 
-	if (IS_MASK_CLEAR(GPDRD,BIT0))
+	if (!Read_SUSC())
 	{
 		// clear delay value and call shutdown.
 		WNCKR = 0x00;               // Delay 15.26 us

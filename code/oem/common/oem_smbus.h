@@ -268,12 +268,6 @@ extern void PollRwI2cCompatible(UINT8 Channel, UINT8 Addr, UINT8 wrlen, UINT8 rd
 extern void WaitSMBusCHxFree(BYTE channel);
 extern void Hook_GetSMBusReadBlockByteCount(UINT8 rblk_bc);
 
-#ifdef SMCLK2_PIN_SEL_SUPPORT
-	extern void Init_SMBus2Ex(void);
-#endif
 
-#ifdef HP_SMARTAMP
-	extern void CheckMCLKSetAMP(void);
-#endif
 
 #endif	/* OEM_SMBUS_H */

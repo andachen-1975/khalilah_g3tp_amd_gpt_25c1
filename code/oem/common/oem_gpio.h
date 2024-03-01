@@ -442,7 +442,7 @@
 //------------------------------------------------------------------------------
 // S.B.
 //------------------------------------------------------------------------------
-#if (!ESPI_INTERFACE_SUPPORT)
+#if (!VW_SCI_SMI_SUPPORT)
 	#define EC_SCI_LO()    		GPCRD3=OUTPUT;CLEAR_MASK(GPDRD,BIT(3))	// SIO_EXT_SCI#
 	#define EC_SCI_HI()         GPCRD3=INPUT							// SIO_EXT_SCI#
 
@@ -549,13 +549,6 @@
 
 
 
-#ifdef HP_SMARTAMP
-	#define Read_EAPD()             0
-
-	#define AMP_RESET_LOW()
-	#define AMP_RESET_HIGH()
-
-#endif
 
 #define BAT_LOW_LOW()
 #define BAT_LOW_HIGH()
@@ -923,9 +916,6 @@
 	#endif
 #endif
 
-#ifdef HP_SMARTAMP
-	#define IS_SPEAKER_FG()         // High: FG, Low: other SPEAK_ID
-#endif
 
 #define Read_KB_BL_DET()        	IS_MASK_CLEAR(GPDRI,BIT(3))
 /*
@@ -935,11 +925,12 @@
  */
 #define Read_Is_PD_SEL_EC()			0   	//PD_SEL_EC 1: RTK PD, 0: CC logic
 
-#if (IO8013_SUPPORT)
-	#define Read_IO8013Alert()      IS_MASK_CLEAR(GPDRH,BIT(6))  //IO_INT#
 
-	#define IO_RstOn()                  {GPCRH0 = OUTPUT ;CLEAR_MASK(GPDRH,BIT(0));}  // IO_WRST# ; IO_RST.
-	#define IO_RstOff()                 {GPCRH0 = INPUT ;}                            // IO_WRST# ; IO_RST.
+
+#if (IO8013_SUPPORT)
+	#define Read_IOAlert()		IS_MASK_CLEAR(GPDRH,BIT(6))  //IO_INT#
+	#define IO_RstOn()					{GPCRH0 = OUTPUT ;CLEAR_MASK(GPDRH,BIT(0));}  // IO_WRST# ; IO_RST.
+	#define IO_RstOff() 				{GPCRH0 = INPUT ;}							  // IO_WRST# ; IO_RST.
 
 	#define IOExtender_LANPwr_On()
 	#define IOExtender_LANPwr_Off()
@@ -958,6 +949,67 @@
 
 #endif
 
+#if (IO830x_SUPPORT)
+#define Read_IOAlert()					 IS_MASK_CLEAR(GPDRB,BIT(0))                 // IO_INT#
+
+#define IO_RstOn()						GPCRH7=OUTPUT; CLEAR_MASK(GPDRH,BIT(7));	// IO_RST#
+#define IO_RstOff() 					GPCRH7=INPUT;								// IO_RST#
+
+/* Group C */
+#define IOEXT_SYSRSTB_ON()				SET_MASK(IO_GPDRC,BIT(0));
+#define IOEXT_SYSRSTB_OFF() 			CLEAR_MASK(IO_GPDRC,BIT(0));
+
+#define IOEXT_ULL_GPIO1_ON()			SET_MASK(IO_GPDRC,BIT(1));
+#define IOEXT_ULL_GPIO1_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1));
+
+#define IOEXT_ULL_GPIO2_ON()			SET_MASK(IO_GPDRC,BIT(2));
+#define IOEXT_ULL_GPIO2_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2));
+
+#define IOEXT_ULL_EN_ON()				SET_MASK(IO_GPDRC,BIT(3));
+#define IOEXT_ULL_EN_OFF()				CLEAR_MASK(IO_GPDRC,BIT(3));
+
+#define IOEXT_LAN_POWER_ON()			//SET_MASK(IO_GPDRC,BIT(4));
+#define IOEXT_LAN_POWER_OFF()			//CLEAR_MASK(IO_GPDRC,BIT(4));
+
+#define IOEXT_USBPW_ON_HI() 			//SET_MASK(IO_GPDRC,BIT(5));
+#define IOEXT_USBPW_ON_LO() 			//CLEAR_MASK(IO_GPDRC,BIT(5));
+
+#define IOEXT_CAPSLED_ON()				//CLEAR_MASK(IO_GPDRC,BIT(6));
+#define IOEXT_CAPSLED_OFF() 			//SET_MASK(IO_GPDRC,BIT(6));
+#define IOEXT_CAPLED_INVERSE()			//INVERSE_REG(IO_GPDRC,BIT(6));
+#define IS_IOEXT_CAPLED_ON()			//IS_MASK_CLEAR(IO_GPDRC,BIT(6));
+
+/* Group D*/
+#define IOEXT_MUX_CNTL_BIOS_ON()		//SET_MASK(IO_GPDRD,BIT(0));
+#define IOEXT_MUX_CNTL_BIOS_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(0));
+
+#define IOEXT_EC_BKOFF_ON() 			//SET_MASK(IO_GPDRD,BIT(1));
+#define IOEXT_EC_BKOFF_OFF()			//CLEAR_MASK(IO_GPDRD,BIT(1));
+
+#define IOEXT_PWM_OUTPUT_EN_ON()		//SET_MASK(IO_GPDRD,BIT(2));
+#define IOEXT_PWM_OUTPUT_EN_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(2));
+
+#define IOEXT_PANEL_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(3));
+#define IOEXT_PANEL_RESET_OFF() 		//SET_MASK(IO_GPDRD,BIT(3));
+
+#define IOEXT_MCU_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(4));
+#define IOEXT_MCU_RESET_OFF()			//SET_MASK(IO_GPDRD,BIT(4));
+
+#define IOExtender_KbGpo1_Off() 		//SET_MASK(IO_GPDRE,BIT4);
+#define IOExtender_KbGpo1_On()			//CLEAR_MASK(IO_GPDRE,BIT4);
+
+/* Group E */
+#define IOEXT_TCON_OD_ON()				//SET_MASK(IO_GPDRE,BIT(5));
+#define IOEXT_TCON_OD_OFF() 			//CLEAR_MASK(IO_GPDRE,BIT(5));
+
+#define IOEXT_FNLOCK_LED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4));
+#define IOEXT_FNLOCK_LED_OFF()			SET_MASK(IO_GPDRE,BIT(4));
+
+#define IOEXT_TPLED_ON()				CLEAR_MASK(IO_GPDRE,BIT(6));
+#define IOEXT_TPLED_OFF()				SET_MASK(IO_GPDRE,BIT(6));
+
+#endif
+
 #if (ITEMCU_UPDATE_SUPPORT)
 	//---------- EC to MCU(IT5211FN), let MCU initial TI TAS2557 smart dAMP. --------//
 	#define IS_MCU_IntTrigger()         IS_MASK_CLEAR(GPDRC,BIT(5))  // MCU_INT#
@@ -968,6 +1020,12 @@
 
 #endif //ITEMCU_UPDATE_SUPPORT
 
+
+#if (HP_X360_MODEL)
+	#define Read_LID_TABLET()			0
+#else
+	#define Read_LID_TABLET()			0
+#endif
 //-----------------------------------------------------------------------------
 // ADC input
 //-----------------------------------------------------------------------------

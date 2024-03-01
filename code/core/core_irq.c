@@ -876,6 +876,7 @@ void ISR_CODE IRQ_INT30_ET1(void)
 		}
 		else if (Timer1msCounter==2)
 		{
+			 ISR_Timer10msEvent();
 			Service_Timer10msEventA++;
 		}
 		else if (Timer1msCounter==3)
@@ -1567,6 +1568,9 @@ void ISR_CODE IRQ_INT68_PMC4OBE(void)
  */
 void ISR_CODE IRQ_INT69_PMC4IBF(void)
 {
+	CLEAR_MASK(IER8, Int_PMC4IBF);
+	ISR8 = Int_PMC4IBF;
+	F_Service_PCI5 = 1;
 	Hook_IRQ_INT69_PMC4IBF();
 }
 
@@ -4083,6 +4087,23 @@ void EnablePMC3IBFInt(void)
 {
 	SET_MASK(IER8, Int_PMC3IBF);
 }
+
+
+/**
+ * ****************************************************************************
+ * The function of enabling PMC3 Input Buffer Full (257 258 port)Interrupt
+ *
+ * @return
+ *
+ * @parameter
+ *
+ * ****************************************************************************
+ */
+void EnablePMC4IBFInt(void)
+{
+	SET_MASK(IER8, Int_PMC4IBF);
+}
+
 /**
  * ****************************************************************************
  * The function of enabling interrupts
@@ -4141,7 +4162,12 @@ void EnableModuleInterrupt(void)
 	EnablePMCIBFInt();
 	/* Enable PMC3 Input Buffer Full Interrupt */
 	// Hank 20171219 +
+	#ifdef PM3_SUPPORT
 	EnablePMC3IBFInt();
+	#endif
+	#ifdef PM4_SUPPORT
+	EnablePMC4IBFInt();
+	#endif
 	// Hank 20171219 -
 	Hook_EnableInterrupt();
 	/* enable all interrupts */

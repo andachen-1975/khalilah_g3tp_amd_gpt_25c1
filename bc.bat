@@ -1,2 +1,1 @@
-@echo off
 build clear

@@ -190,6 +190,8 @@ void Init_GPIO(void)
 #ifdef SMBUS5_SUPPORT
 	GCR15 |= SMB4EN;
 #endif
+
+
 }
 
 #if (IT8300_SUPPORT)
@@ -360,7 +362,9 @@ void Hook_CAPLED_OFF(void)
  */
 void EC_MAINON_OFF_GPIO(void)
 {
+#if (PS2_interface)
 	PS2DeviceInactive();    // For touchpad issue
+#endif	
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = INPUT;         // PS2 interface
 	GPCRF1 = INPUT;
@@ -373,7 +377,9 @@ void EC_MAINON_OFF_GPIO(void)
  */
 void EC_HWPG_ON_GPIO(void)
 {
+#if (PS2_interface)
 	PS2DeviceInactive();    // For touchpad issue
+#endif
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = ALT;           // PS2 interface
 	GPCRF1 = ALT;

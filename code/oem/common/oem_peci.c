@@ -51,7 +51,7 @@ void UartMsg_Prochot(UINT8 Value)
  */
 void Init_PECI(void)
 {
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (1)
 	{
@@ -690,7 +690,7 @@ void PECI_ClearTCVariables(void)
 UINT8 PECI_ReadPowerUnit(void)
 {
 	UINT8 result = 0;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -749,7 +749,7 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 #endif
 	PECI_WriteBuffer[2]=PL1_PL1T;            // bit17 ~ bit23 Power_Limit_1_Time (Control Time Window)
 	PECI_WriteBuffer[3]=0x00;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -786,7 +786,7 @@ UINT8 PECI_WritePowerLimit1(UINT16 watts)
 UINT8 PECI_ReadPowerLimit1(void)
 {
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -858,7 +858,7 @@ UINT8 PECI_WritePowerLimit2(UINT16 watts)
 #endif
 	PECI_WriteBuffer[2]=0x00;
 	PECI_WriteBuffer[3]=0x00;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -893,7 +893,7 @@ UINT8 PECI_ReadPowerLimit2(void)
 {
 	UINT8 result = FALSE;
 	//UINT16 UnitofPower;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -1000,7 +1000,7 @@ void PECI_ReadCPUTemp(void)
 	UINT16 cputemp;
 	UINT8 tempoffset;
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -1061,7 +1061,7 @@ void PECI_ReadCPUTJMAX(void)
 
 	if (u16PECI_Task_Time ==0)
 	{
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 		{
@@ -1099,7 +1099,7 @@ void PECI_ReadCPUTJMAX(void)
 void PECI_ReadDRAMTemperature(void)
 {
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -1135,7 +1135,7 @@ void PECI_ReadPkgTemperature(void)
 	UINT16 pkgtemp;
 	UINT8 tempoffset;
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -1759,7 +1759,7 @@ void PECI_PowerCtrlAlgorithm(void)
 		break;
 
 	case PECI_Step_DefaultPL1:  // 0x08
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 		{
 			result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_PPSU, 0x00, 0x00, 0x05, 0x05);
@@ -1956,7 +1956,7 @@ void PECI_PowerCtrlCenter(void)
 	{
 		return;
 	}
-
+	#ifdef PM3_SUPPORT
 	if (IS_MASK_SET(u8PSB_Cmd_Status,SrvPECIStress))
 	{
 		if (++u8PSB_Timer >=0x02)   // 10 ms
@@ -1975,7 +1975,7 @@ void PECI_PowerCtrlCenter(void)
 
 		return;
 	}
-
+	#endif
 	PECI_CheckCurrentPlatformPower();       // Get current platform total power every 5ms
 #if (AC_TURBO_ALGORITHM)
 	PECI_PowerCtrlAlgorithm();
@@ -1996,6 +1996,8 @@ void SetPECIPowerCtrlStep(UINT8 step)
 // ----------------------------------------------------------------------------
 // Process PECP stress tool command
 // ----------------------------------------------------------------------------
+#ifdef PM3_SUPPORT
+
 void ProcessPSTCmd(void)
 {
 	UINT8 writelen, readlen,bufindex;
@@ -2213,7 +2215,7 @@ void PECI_PSTReadStatus(void)
 
 	Stop_ETimer_T();              // Disable timer1
 }
-
+#endif
 // ----------------------------------------------------------------------------
 // Clear PECI stress tool variables
 // ----------------------------------------------------------------------------
@@ -2249,7 +2251,7 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 	PECI_WriteBuffer[1] = (PL4_Watts >> 8);
 	PECI_WriteBuffer[2] = 0x00;
 	PECI_WriteBuffer[3] = 0x00;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -2285,7 +2287,7 @@ UINT8 PECI_WritePowerLimit4(UINT16 watts)
 UINT8 PECI_ReadPowerLimit4(void)
 {
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{
@@ -2797,7 +2799,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 	UINT32 LTemp;
 	UINT16 WBuf=0;
 	UINT8 result = FALSE;
-#ifdef OOB_PECI_SUPPORT
+#ifdef PECI_OVER_ESPI_SUPPORT
 
 	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
 	{

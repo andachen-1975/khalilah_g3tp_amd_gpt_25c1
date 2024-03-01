@@ -224,9 +224,9 @@ void Write_Strobe(BYTE scan_line_num)
 	if (ExtendMatrix)
 	{
 		KSOH2 = 0xFF;
-#if (GPO_EXT_MATRIX)
+		#if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinH();
-#endif
+		#endif
 	}
 }
 
@@ -751,10 +751,10 @@ void Scan_Init(void)
 	if (ExtendMatrix)
 	{
 		KSOH2 = 0x00;
-#if (GPO_EXT_MATRIX)
+		#if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinCtrl();
 		Hook_SetGPIOScanPinL();
-#endif
+		#endif
 	}
 }
 
@@ -790,9 +790,9 @@ void Enable_Any_Key_Irq(void)
 	if (ExtendMatrix)
 	{
 		KSOH2 = 0x00;
-#if (GPO_EXT_MATRIX)
+		#if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinL();
-#endif
+		#endif
 	}
 
 	/* enable KSI interrupt	*/
@@ -1259,9 +1259,9 @@ BYTE bScanExtendKeys(void)
 			}
 
 			KSOH2 = 0xFF;
-#if (GPO_EXT_MATRIX)
+			#if (GPO_EXT_MATRIX)
 			Hook_SetGPIOScanPinH();
-#endif
+			#endif
 		}
 	}
 
@@ -1306,18 +1306,18 @@ void SetExtendScanLines(BYTE scan_line)
 		KSOL = 0xFF;
 		KSOH1 = 0xFF;
 		KSOH2 = ~(0x01 << scan_line);
-#if (GPO_EXT_MATRIX)
+		#if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinH();
-#endif
+		#endif
 	}
 	else
 	{
 		KSOL = 0xFF;
 		KSOH1 = 0xFF;
 		KSOH2 = 0xFF;
-#if (GPO_EXT_MATRIX)
+		#if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinL();
-#endif
+		#endif
 	}
 
 	CapDelay();
@@ -1751,15 +1751,12 @@ void service_scan(void)
 BYTE Get_Buffer(void)
 {
 	BYTE buffer_data;
-#if KB_OS_INIT_DELAY
-
+	#if KB_OS_INIT_DELAY
 	if (u8GetKbbufDelay)
 	{
 		return 0xFF;     // Kernel workaround to avoid PS2 KB initial failed
 	}
-
-#endif
-
+	#endif
 	if (scan.kbf_head != scan.kbf_tail)
 	{
 		buffer_data = bKEY_BUFF[scan.kbf_head++];
@@ -2025,7 +2022,6 @@ FLAG find_paths(BYTE change_make_key, BYTE scan_address)
  *
  * Return: FALSE if no paths found, Otherwise returns TRUE.
  * ------------------------------------------------------------------------- */
-#define SKIP_FIND_PATH_LINE	11
 static FLAG find_paths2(BYTE change_make_key, BYTE scan_address)
 {
 	FLAG paths_found, done;
@@ -2038,9 +2034,9 @@ static FLAG find_paths2(BYTE change_make_key, BYTE scan_address)
 	done = FALSE;
 	paths_found = FALSE;
 	first_address = scan_address;
-#ifdef SKIP_FIND_PATH_LINE
+#ifdef KB_SKIP_FIND_PATH_LINE
 
-	if (first_address == SKIP_FIND_PATH_LINE)
+	if (first_address == KB_SKIP_FIND_PATH_LINE)
 	{
 		return FALSE;
 	}
@@ -2069,9 +2065,9 @@ static FLAG find_paths2(BYTE change_make_key, BYTE scan_address)
 	while (!done)
 	{
 		scan_address++;
-#ifdef SKIP_FIND_PATH_LINE
+#ifdef KB_SKIP_FIND_PATH_LINE
 
-		if (scan_address == SKIP_FIND_PATH_LINE)
+		if (scan_address == KB_SKIP_FIND_PATH_LINE)
 		{
 			continue;
 		}
@@ -2362,6 +2358,7 @@ void Scan_Init(void)
 	/* Wait KSO low delay 29us, spacing delay between rounds 2ms. */
 	// Wait KSO low delay 29us, spacing delay between rounds 5ms. 1.5*3 + 5*3 = 19.5	(3 round)
 	SDC3R = WKSOLDLY_XX_US + SDLYBR_XX_MS;
+	
 }
 
 /**
@@ -2482,7 +2479,7 @@ void HW_KB_Check_TM(void)
 
 	//	if (typematic.byte) {
 	if (IS_MASK_SET(chktm, intkb)
-			||bscan_matrix[0] || bscan_matrix[16])	 // patch typematic
+		||bscan_matrix[0] || bscan_matrix[16])	 // patch typematic
 	{
 		/* buffer half-full */
 		if (check_keyscan_buffer_half_full() != 0x00)
@@ -2510,7 +2507,6 @@ void HW_KB_Check_TM(void)
 				break;
 			}
 		}
-
 #if 0
 
 		if (flg)
@@ -2523,17 +2519,17 @@ void HW_KB_Check_TM(void)
 
 #endif
 	}
-
-#ifdef OEMCheckInKernal
-#if (SUPPORT_SERVICE_SCAN_EXTEND)
+//OEM_IN_KERNAL
+#if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 
 	if (bscan_matrix[MAX_SCAN_LINES-1]!=(~IO_KeyRd))
 	{
 		F_Service_KEY = 1;	  // Request scanner service.
 	}
+	
+#endif
+//OEM_IN_KERNAL
 
-#endif
-#endif
 }
 
 
@@ -2562,15 +2558,16 @@ void Clear_AllKeysBreak(void)
 	clr_comb_index_flg(0,1);
 	KB_HW_ExtendKeyIndex = 0x00;
 	KB_HW_ExtendKeyTypematic = 0x00;
+
+
 	WindowsKey = 0;
 	ActionMode_AnyHotkeyMake = 0x00;    // 20120518 for Narrator
-
 	//+Jay20130628
 	if (Timer_A.fbit.TMR_SCAN)
 	{
 		Timer_A.fbit.TMR_SCAN = 0;  // Disable the scan timer.
 		Enable_Any_Key_Irq();
-	}
+	}	
 }
 
 /**
@@ -2608,18 +2605,16 @@ void service_scan(void)
 	scan.saf_keys = 0;
 	ksitemp = 0x00;
 	SDRPointer = (BYTE *)&KSO0LSDR;
-
 	//-----------------------------------------------------
 	// Pre-Scan KSO0 ~ 15, 16, or 17 for ghost key block
 	//
 	if (IS_MASK_SET(SDSR, SDV)||(IS_MASK_SET(SDSR, BIT1)))
-	{
+	{	
 		for (kso_index=0x00; kso_index<(16+ExtendScanPin); kso_index++)
 		{
 			OemScan_matrix[kso_index]  = ~(SDRPointer[kso_index]);                     // Read KSI and inverse
 		}
 	}
-
 	//-----------------------------------------------------
 	// Scan KSO0 ~ 15, 16, or 17
 	//
@@ -2629,7 +2624,6 @@ void service_scan(void)
 		{
 			ksitemp = 0x00;
 			SDRPointer = (BYTE *)&KSO0LSDR;
-
 			for (kso_index=0x00; kso_index<(16+ExtendScanPin); kso_index++)
 			{
 				if (check_keyscan_buffer_half_full() == 0x00)
@@ -2679,7 +2673,7 @@ void service_scan(void)
 		}
 	}
 
-#if (SUPPORT_SERVICE_SCAN_EXTEND)
+#if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 	kso_index = MAX_SCAN_LINES-1;
 	ksitemp = ~IO_KeyRd;					// Read KSI and inverse
 	ksitemp = ksitemp ^ bscan_matrix[kso_index];
@@ -2689,7 +2683,6 @@ void service_scan(void)
 		if (check_keyscan_buffer_half_full() == 0x00)
 		{
 			KB_HW_ExtendKeyIndex=0x01;
-
 			for (ksi_index=0x00; ksi_index<8; ksi_index++)
 			{
 				if (IS_MASK_SET(ksitemp, BIT(ksi_index)))
@@ -2793,21 +2786,19 @@ void service_scan(void)
 			}
 		}
 	}
-
 	for (kso_index=0x00; kso_index<(16+ExtendScanPin); kso_index++)
 	{
-		/* Any key still active. */
-		if (bscan_matrix[kso_index])
-		{
-			/* Here, if current still active. */
-			/* Set keys active bits. Check all key release. */
-			scan.saf_keys = 1;
-		}
+			/* Any key still active. */
+			if (bscan_matrix[kso_index]) {
+				/* Here, if current still active. */
+				/* Set keys active bits. Check all key release. */
+				scan.saf_keys = 1;
+			}
 	}
 
 	//else
 	//#if (Support_IO8308)
-#if (SUPPORT_SERVICE_SCAN_EXTEND)
+#if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 	kso_index = MAX_SCAN_LINES-1;
 	ksitemp = ~IO_KeyRd;					// Read KSI and inverse
 	ksitemp = ksitemp ^ bscan_matrix[kso_index];
@@ -2832,7 +2823,7 @@ void service_scan(void)
 
 						if (IS_MASK_CLEAR(bscan_matrix[kso_index], BIT(ksi_index))) // Make
 						{
-							if (OEM_Hook_Skip_Send_Key(MAKE_EVENT)!=0xFF)	// No ghost key
+							if (OEM_Hook_Skip_Scan(MAKE_EVENT)!=0xFF)	// No ghost key
 							{
 								Send_Scan2(new_keyh, MAKE_EVENT);	// Key make
 								typematic.byte = new_keyh.byte; 	// Set typematic key
@@ -3209,10 +3200,9 @@ void reset_new_key_index(void)
  */
 BYTE accept_same_new_key(BYTE p_kso, BYTE p_ksi)
 {
-#if(!KB_CLICK_TWICE_DEBOUNCE)
-	return 1;
-#endif
-
+	#if(!KB_CLICK_TWICE_DEBOUNCE)
+		return 1;
+	#endif
 	if ((last_new_key_kso_index != p_kso) || (last_new_key_ksi_index != p_ksi))
 	{
 		return 1;

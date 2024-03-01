@@ -364,7 +364,7 @@
 //------------------------------------------------------------------------------
 // S.B.
 //------------------------------------------------------------------------------
-#if (!ESPI_INTERFACE_SUPPORT)
+#if (!VW_SCI_SMI_SUPPORT)
 	#define EC_SCI_LO()    		GPCRD3=OUTPUT;CLEAR_MASK(GPDRD,BIT(3))	// SIO_EXT_SCI#
 	#define EC_SCI_HI()         GPCRD3=INPUT							// SIO_EXT_SCI#
 
@@ -684,6 +684,12 @@
 	#define SSD_PLN_OFF()           GPCRJ3=INPUT; //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
 
+#if (HP_X360_MODEL)  
+  #define Read_LID_TABLET()     0
+#else  
+  #define Read_LID_TABLET()     0
+#endif
+
 //-----------------------------------------------------------------------------
 // PWM output
 //-----------------------------------------------------------------------------
@@ -777,7 +783,7 @@
 	//#endif
 #endif
 
-#define Barrel_enable()			{GPCRH6 = OUTPUT ; SET_MASK(GPDRH,BIT(6));}
+#define Barrel_enable()			{GPCRH6 = INPUT ; SET_MASK(GPDRH,BIT(6));}
 #define Barrel_disable()        {GPCRH6 = OUTPUT ; CLEAR_MASK(GPDRH,BIT(6));}
 //------------------------
 // For Deep S4, S5 (DSY)

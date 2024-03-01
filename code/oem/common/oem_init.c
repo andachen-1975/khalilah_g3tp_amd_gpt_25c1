@@ -84,8 +84,8 @@ const sREG_INIT_DEF reg_init_table[] =
 	{ &SWCBAHR,INIT_SWCBAHR     },
 	{ &SPCTRL2,0x20       		},
 
-	//	{ &RSTS,0x47               	},
-	//	{ &SPCTRL4,0x07            },      /* Reset From PWRSW8S */
+//	{ &RSTS,0x47               	},
+//	{ &SPCTRL4,0x07            },      /* Reset From PWRSW8S */
 
 #ifdef MIRROR_CODE_SUPPORT
 	{ &HINSTC2,0x30             },      /* For Host Indirect cycle /LPC memory cycle */
@@ -99,7 +99,9 @@ const sREG_INIT_DEF reg_init_table[] =
 #ifdef PM3_SUPPORT
 	{ &PM3CTL,IBFIE             },      /* EC port2 control input buffer full interrupt enable */
 #endif
-
+#ifdef PM4_SUPPORT
+	{ &PM4CTL,IBFIE				 }, 	// PMC4 input buffer full interrupt enable
+#endif
 	/* PS2 */
 	{ &PSCTL1,PS2_InhibitMode   },      /* Enable Debounce,Receive mode, Inhibit CLK */
 	//{ &PSCTL2,PS2_InhibitMode   },      /* Enable Debounce,Receive mode, Inhibit CLK */
@@ -417,14 +419,12 @@ void OemFWInitialize(void)
 {
 	if (ExtendScanPin==0x02)    /* KSO16 and KSO17 are used. */
 	{
-#ifdef GPO_EXT_MATRIX
-
+		#ifdef GPO_EXT_MATRIX
 		if (GPO_EXT_MATRIX)
 		{
 			ExtendScanPin++;
 		}
-
-#endif
+		#endif
 	}
 
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
@@ -503,24 +503,6 @@ void OemFWInitialize(void)
 	}
 
 #endif /* (PLATFORM_ID == INTEL_PLATFORM) */
-#endif
-#ifdef HP_SMARTAMP
-	u8Smart_Amp_Status = 0;
-
-	if (IS_SPEAKER_FG())
-	{
-		SET_MASK(u8Smart_Amp_Status,SpeakerFG);
-	}
-	else
-	{
-		CLEAR_MASK(u8Smart_Amp_Status,SpeakerZylux);
-	}
-
-	/*
-	 * 2 sec later init Amp  need set 2 sec avoid system abnormal behavior:
-	 * WDT wont auto power on
-	 */
-	u8Amp_delay_Init_Time = 20;
 #endif
 #if (BAT_CHARGER_SUPPORT)
 	u8BAT1_RSOC_L = 0;
@@ -690,18 +672,6 @@ void InitOemVariable(void)
 	/* 3% S3 Bat Low Wake */
 	u8BAT_S3Wake_Cap = HP_Critical_battery_level;
 	u8MCPP_TimeOut_Time = 5;
-#ifdef HP_SMARTAMP
-
-	if (IS_SPEAKER_FG())
-	{
-		u8Speaker_Id = 0x01;        			/* FG */
-	}
-	else
-	{
-		u8Speaker_Id = 0x00;        			// other
-	}
-
-#endif /* (HP_SMARTAMP) */
 #ifdef BBK_PROTECT_SUPPORT
 	Get_BbkLockStatus();
 #endif

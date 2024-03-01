@@ -15,4 +15,6 @@
 BYTE OEM_Hook_Skip_Scan(BYTE event);
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
 UINT8 check_keyscan_buffer_enough(void);
+void IOKey_Service(void);
+
 #endif

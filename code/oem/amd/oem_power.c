@@ -1319,7 +1319,6 @@ void OEM_S0_SXCommVar(void)
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-	CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	ClearPCUVariables(1);                           // clear BatDebug and bat1_force_dischg
 	CLEAR_MASK(u8PowerSeq_Flag,EC_Request_S0S5);
 	u16EC_S0_To_S5_WDT = 0x00;
@@ -1365,7 +1364,6 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
-	CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
 #if (HP_BLT_SUPPORT)
 	u8BAT1_AlertMsg = 0;
 #endif
@@ -1381,7 +1379,7 @@ void S0_SXCommVar(void)
 	PECI_ClearTCVariables();
 	SetPECIPowerCtrlStep(PECI_Step_Stop);
 #endif
-#if (TouchPad_only)
+#if (PS2_interface&&TouchPad_only)
 	PowerOffClearTPPendingData();
 #endif
 	CLEAR_MASK(KBHISR,SYSF);
@@ -2603,7 +2601,9 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid)) // LID open
 		{
+			#if (PS2_interface&&TouchPad_only)
 			PowerOffClearTPPendingData();
+			#endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
 			PulseSBPowerButton();
 		}
@@ -2735,7 +2735,7 @@ void CheckACINPowerOn(void)
  */
 void Hook_LPCRST(void)
 {
-#if (TouchPad_only)
+#if (PS2_interface&&TouchPad_only)
 	PowerOffClearTPPendingData();
 #endif
 	ResetSCIEvent();
@@ -2749,7 +2749,6 @@ void Hook_LPCRST(void)
 #ifdef PECI_SUPPORT
 	PECI_SetFunctionDelay(PECI_DelayTime);  	// Delay 5sec   // 5000(5000*1ms)
 #endif
-	CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	u8TPD_Mode = F_TP_Enable;               	// Default enable touch pad
 	u8Touchpad_Mode_Last = u8TPD_Mode;

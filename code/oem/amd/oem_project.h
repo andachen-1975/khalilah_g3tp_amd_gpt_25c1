@@ -42,7 +42,7 @@
  *
  *
  *  PROJECT CONFIG
- *
+ *  
  *
 *****************************************************************************/
 
@@ -53,30 +53,21 @@
 #define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
 #define PLATFORM_ID					AMD_PLATFORM
 #define HP_CONNECTEDSTANDBY			/* Define : Support intel Connected Standby */
-//#define HP_NEW_PWRBTN_SUPPORT
-//#define HP_SMARTAMP               						/* support TPS2555 Smart Amp feature!! */
 #define DISABLE_PWRBTNRST_BY_LID	TRUE
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
+#define HP_GAMING_MODEL				FALSE	//TRUE		
+#define HP_GAMING_PKEY				FALSE	//TRUE
+
+
 #define CONFIG_ESPI_INTERFACE
 
-#ifdef CONFIG_ESPI_INTERFACE
-
-	#define ESPI_INTERFACE_SUPPORT  TRUE
-	#define VW_SCI_SMI_SUPPORT		TRUE
-
-#else
-
-	#define ESPI_INTERFACE_SUPPORT  FALSE
-	#define VW_SCI_SMI_SUPPORT		FALSE
-
-#endif /*CONFIG_ESPI_INTERFACE*/
 
 /****************************************************************************
  *
  *
- *  EC SMBUS
+ *  EC SMBUS 
  *
  *
 *****************************************************************************/
@@ -164,7 +155,7 @@
  *
  *
 *****************************************************************************/
-
+	
 #define MIRROR_CODE_SUPPORT             			/* Define : Support iTE mirror code : download from BIOS flash*/
 #define BBK_CHECKSUM_SUPPORT
 //#define BBK_PROTECT_SUPPORT
@@ -188,7 +179,7 @@
 		#define BBkMirrorSize               0xFC 	/* Mirror Size (254 KB) */
 	#endif
 
-#endif
+#endif /*MIRROR_WRITEONCE_SUPPORT*/
 
 
 #ifdef CONFIG_ESPI_INTERFACE
@@ -213,24 +204,35 @@
  *
 *****************************************************************************/
 
-
-
+/* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	#define PECI_SUPPORT                        /* Define : support PECI function */
 	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
+	#define PM4_SUPPORT
 	//#define AMD_GPU_POWER_CONTROL
-	#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 
 	#ifdef CONFIG_ESPI_INTERFACE
-		#define OOB_PECI_SUPPORT
+		#define ESPI_INTERFACE_SUPPORT  	TRUE
+		#define VW_SCI_SMI_SUPPORT			TRUE
+		#define PECI_OVER_ESPI_SUPPORT		
+	#else
+		#define ESPI_INTERFACE_SUPPORT  FALSE
+		#define VW_SCI_SMI_SUPPORT		FALSE
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_SUPPORT	FALSE
-	#define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
-	#define DEEP_S3_SUPPORT             FALSE
+	#define AMD_MODERNSTANDBY_SUPPORT			/* Define : AMD moder*/
+	#ifdef CONFIG_ESPI_INTERFACE
+		#define ESPI_INTERFACE_SUPPORT	TRUE
+		#define VW_SCI_SMI_SUPPORT		FALSE
+	#else
+		#define ESPI_INTERFACE_SUPPORT	FALSE
+		#define VW_SCI_SMI_SUPPORT		FALSE
+	#endif
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
+/* GPU Platform Setting */
+#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 
 
 /****************************************************************************
@@ -240,13 +242,12 @@
  *
  *
 *****************************************************************************/
-#define PS2_interface				TRUE
+#define PS2_interface				FALSE  //TRUE
 #define TouchPad_only       	    TRUE    /* True : Only touch pad device in this project */
 /*
  * Note : If TouchPad_only is set, remeber to call
  * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
  */
-
 
 #if (TouchPad_only)
 	#define MultiplexedModes    		    FALSE   /* 1 : Support multiplexed modes. */
@@ -257,10 +258,10 @@
 #endif
 
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
-
-#define Hook_Func_DisableTP					/* hook function to oem check touch pad disable*/
+#if (PS2_interface)
+#define Hook_Func_DisablePS2					/* hook function to oem check touch pad disable*/
 #define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
-
+#endif
 
 /****************************************************************************
  *
@@ -279,36 +280,37 @@
 	#if (GPO_EXT_MATRIX)
 		#define GPOKeyPin1H		        SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
 		#define GPOKeyPin1L		        CLEAR_MASK(GPDRF,BIT(0))
-		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0
+		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0			
 	#endif
-#endif
-#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
+#endif	
+	#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
 
 
 /*delay get keyboard buf when os init/disable/enable kb (AD/AE) */
 #define KB_OS_INIT_DELAY				TRUE
-
-//Tag OEMCheckInKernal
-//REMOVE¡@KB_CLICK_TWICE_WA
-//REMOVE¡@KB_CLICK_TWICE_WA2
-
-
-#define Support_IO_KeyBoard				FALSE
-
-
-#if (Support_IO_KeyBoard)
-	#define SUPPORT_SERVICE_SCAN_EXTEND		TRUE
-
-	/*select external key type */
-	#define IOKB_USE_IT8300					FALSE
-	#define IOKB_USE_IT8308					FALSE
-	#define IOKB_USE_GPIO					FALSE
-	#if (IOKB_USE_IT8300 + IOKB_USE_IT8308 + IOKB_USE_GPIO != 1)
-		#error "Exactly one of external key source should be defined"
-	#endif
+#if 0
+#define KB_SKIP_FIND_PATH_LINE			11
 #endif
 
+//OEM_IN_KERNAL
+//#define OEMCheckInKernal
 
+#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT		FALSE	/*kernal keyboard scan extend io source */
+#define EXTEND_KEYBOARD_FROM_GPIO					FALSE	/*True : from ec gpio pin , FALSE : from io extender */
+
+/****************************************************************************
+ *
+ *
+ * extend io support
+ *
+ *
+ ****************************************************************************/
+
+#define IO8013_SUPPORT       FALSE 	// True : Enable IO expander 8013 IC function
+#define IO830x_SUPPORT       FALSE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
+    #error "no support IO8013 + IO830x_SUPPORT both!!"
+#endif
 
 
 /****************************************************************************
@@ -334,7 +336,7 @@
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
@@ -357,7 +359,6 @@
 #define HP_TWO_STEPS_RESET_TIMER	TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
-#define IO8013_SUPPORT              FALSE 	// True : Enable IO expander IT8013 IC function
 #define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
 #define HP_BLT_SUPPORT				TRUE
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
@@ -395,6 +396,8 @@
 	#undef KB_FnStickKey
 	#define KB_FnStickKey				TRUE
 #endif
+
+#define nVidia_PPAB_Support 		FALSE
 
 
 //-----------------------------------------------------------------------------
@@ -649,7 +652,7 @@
 /****************************************************************************
 
  * Debug function
-
+ 
  ****************************************************************************/
 
 //#define UART_DEBUG

@@ -58,7 +58,7 @@ comma:= ,
 empty:=
 slash:=/
 space:= $(empty) $(empty)
-
+                         
 VPATH = .\code\bbk:\
 		.\code\api:\
 		.\code\api\debug:\
@@ -142,7 +142,10 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_uartmsg.o\
 	$(OBJ_PATH)/oem_pd_mult.o\
 	$(OBJ_PATH)/oem_espi_if.o\
+	$(OBJ_PATH)/oem_espi_amd.o\
+	$(OBJ_PATH)/oem_espi_intel.o\
 	$(OBJ_PATH)/oem_ocp.o\
+	$(OBJ_PATH)/oem_io830x.o\
 	$(OBJ_PATH)/oem_io8013.o\
 	$(OBJ_PATH)/oem_swpe.o\
 	$(OBJ_PATH)/oem_main.o\
@@ -210,7 +213,7 @@ COREFiles=\
 	$(OBJ_PATH)/core_smbus.o\
 	$(OBJ_PATH)/core_timer.o\
 	$(OBJ_PATH)/core_xlt.o\
-	$(OBJ_PATH)/core_power.o
+	$(OBJ_PATH)/core_power.o 
 #       $(OBJ_PATH)/core_i2c.o\
 #        $(OBJ_PATH)/core_espi.o
 
@@ -251,7 +254,7 @@ OBJS=\
 	$(RISCVFiles)\
 	$(APIFiles_Debug)\
 	$(CommonFiles)
-
+     
 #//****************************************************************************
 # LIB setting for linker
 #//****************************************************************************
@@ -287,12 +290,12 @@ iteec.bin:iteec.adx
 		$(NM) -n -S -l -C iteec.adx > misc/map/symbol.txt
 		$(READELF) -a iteec.adx > misc/map/readelf.txt
 		$(OBJDUMP) -S -l -x -d -C iteec.adx > misc/map/objdump.txt
-
+    
 #//****************************************************************************
 # Link all obj fils and lib
 #//****************************************************************************
 iteec.adx:$(OBJS)$(OBJ_API_EC)
-	$(Linker) $(LDirectives) iteec.adx $(OBJS) $(OBJ_API_EC_Link) $(INC_STD_LIBRARY) $(LIB_DIR)
+	$(Linker) $(LDirectives) iteec.adx $(OBJS) $(OBJ_API_EC_Link) $(INC_STD_LIBRARY) $(LIB_DIR)		
 
 #//****************************************************************************
 #

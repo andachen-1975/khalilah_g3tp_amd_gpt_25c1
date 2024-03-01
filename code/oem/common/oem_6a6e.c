@@ -13,6 +13,8 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+#ifdef PM3_SUPPORT
+
 /*
  * Local Parameter Process Definition
  */
@@ -291,6 +293,27 @@ void PMC3_Data_6F(void)
 {
 }
 
+#if (nVidia_PPAB_Support)
+
+void PMC3_Cmd_E0(void)
+{
+	PM3DataCount = 0x01;
+}
+
+void PMC3_Cmd_E1(void)
+{
+	PM3DO = nVidia_data;
+}
+
+
+void PMC3_Data_E0(void)
+{
+	nVidia_data = PM3Data;
+}
+
+#endif
+
+
 /*
  * The function of PMC3 command port
  */
@@ -298,6 +321,15 @@ void Hook_PMC3CmdPort(UINT8 PMC3Cmd)
 {
 	switch (PMC3Cmd)
 	{
+#if (nVidia_PPAB_Support)
+	case 0xE0:
+		PMC3_Cmd_E0();
+		break;
+
+	case 0xE1:
+		PMC3_Cmd_E1();
+		break;
+#endif
 	case 0x60:
 		PMC3_Cmd_60();
 		break;
@@ -375,6 +407,12 @@ void Hook_PMC3DatPort(UINT8 pPM3Data)
 {
 	switch (pPM3Data)
 	{
+#if (nVidia_PPAB_Support)
+	case 0xE0:
+		PMC3_Data_E0();
+		break;
+#endif
+	
 	case 0x60:
 		PMC3_Data_60();
 		break;
@@ -479,4 +517,93 @@ void service_pm3(void)
 		}
 	}
 }
+#endif
+
+
+#ifdef PM4_SUPPORT
+
+void PMC4Output(BYTE value)
+{
+	PM4DO = value;
+}
+
+
+void PMC4SetDataCounter(BYTE counter)
+{
+	PM4DataCount = counter;
+}
+
+//----------------------------------------------------------------------------
+// The function of PMC3 command port
+//----------------------------------------------------------------------------
+void Hook_PMC4CmdPort(BYTE PMCmd)
+{
+	if (PMCmd == 0xE0)
+	{
+		//
+		PMC4SetDataCounter(1);
+	}
+	else if (PMCmd == 0xE1)
+	{
+		//return NV data
+		PMC4Output(nVidia_data);
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of PMC4 data port
+//----------------------------------------------------------------------------
+void Hook_PMC4DatPort(BYTE PMData)
+{
+	if (PM4Cmd == 0xE0)
+	{
+		nVidia_data = PMData;
+	}
+}
+
+//----------------------------------------------------------------------------
+// Process Command/Data received from System via PMC4 interface
+//----------------------------------------------------------------------------
+void service_pm4(void)
+{
+	if (IS_MASK_CLEAR(PM4STS,P_IBF))
+	{
+		return;
+	}
+
+	if (PM4STS & P_C_D)     // Command port
+	{
+		PM4Cmd  = PM4DI;    // Load command
+		EnablePMC4IBFInt();
+		PMC4SetDataCounter(0x00);	//reset command data counter
+		Hook_PMC4CmdPort(PM4Cmd);    // Handle command
+	}
+	else                    // Data port
+	{
+		if (PM4DataCount==0x00)
+		{
+			PM4Data = PM4DI;
+			EnablePMC4IBFInt();
+		}
+		else
+		{
+			PM4Data = PM4DI;
+			EnablePMC4IBFInt();
+
+			if (PM4DataCount!=0x00)
+			{
+				Hook_PMC4DatPort(PM4Data);  // Handle command data
+				PM4DataCount--;
+			}
+
+			if (!PM4DataCount)
+			{
+				//Reset command
+				PM4Cmd = 0;
+			}
+		}
+	}
+}
+#endif
+
 

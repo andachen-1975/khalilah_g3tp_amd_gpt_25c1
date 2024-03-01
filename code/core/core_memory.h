@@ -44,39 +44,44 @@ extern BYTE *SPIDataPointer;
  * Global variable 01 for kernel code
  * ****************************************************************************
  */
+
+
+
+
+
 /* offset 0x00 ~ 0x1F */
 #define F_Service_All 	        SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x00)
 
 #define F_Service_0             SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x00)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define F_Service_PCI           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x00)
-#define F_Service_Extend_Task   SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x01)
-#define F_Service_SEND          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x02)
-#define F_Service_Send_PS2      SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x03)
+#define F_Service_PCI           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x00)	//service_kbc
+#define F_Service_Extend_Task   SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x01)	//service_extend_task
+#define F_Service_SEND          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x02)	//service_send
+#define F_Service_Send_PS2      SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x03)	//service_PS2_data
 
 #define F_Service_1             SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x04)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define F_Service_PS2           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x04)
-#define F_Service_PCI2          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x05)
-#define F_Service_MS_1          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x06)
-#define F_Service_KEY           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x07)
+#define F_Service_PS2           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x04)	//service_ps2
+#define F_Service_PCI2          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x05)	//service_acpi	6266 port
+#define F_Service_MS_1          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x06)	//service_1mS
+#define F_Service_KEY           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x07)	//service_scan
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define F_Service_2             SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x08)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define F_Service_Low_LV        SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x08)
-#define F_Service_PCI3          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x09)
-#define F_Service_CIR           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0A)
-#define F_Service_PCI4          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0B)
+#define F_Service_Low_LV        SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x08)	//service_Low_LVEvent
+#define F_Service_PCI3          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x09)	//service_pm2		686c port
+#define F_Service_CIR           SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0A)	//service_cir
+#define F_Service_PCI4          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0B)	//service_pm3		6a0/6a4 port
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define F_Service_3             SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x0C)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //#define F_Service_OEM_1         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0C)
-#define F_Service_SMBUS         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0C)
-#define F_Service_OEM_2         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0D)
-#define F_Service_OEM_3         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0E)
-#define F_Service_OEM_4         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0F)
+#define F_Service_SMBUS         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0C)	//service_smbus
+#define F_Service_PCI5          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0D)	//service_pm4 	6A/6E port
+#define F_Service_OEM_3         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0E)	//service_OEM_3
+#define F_Service_OEM_4         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0F)	//service_OEM_4
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define F_Service_4             SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x10)
@@ -384,9 +389,10 @@ extern BYTE *SPIDataPointer;
 #define PM3Data				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5B)
 #define PM3Data1			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5C)
 #define PM3Data2			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5D)
-//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5E)
-//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5F)
-//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x60)
+#define PM4Cmd				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5E)
+#define PM4DataCount		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5F)
+#define PM4Data				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x60)
+
 
 #define last_new_key_kso_index SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x61)
 #define last_new_key_ksi_index SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x62)
@@ -451,7 +457,7 @@ extern BYTE *SPIDataPointer;
 
 #define MS_ID_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x90)
 #define MS_DRIVER_TYPE SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x91)
-#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)			/*REMOVE CHK*/
+#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)			/*REMOVE CHK*/			
 #define KB_CodeSet SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x93)
 #define PS2KB_Typematic SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x94)
 #define PS2IFAck SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x95)
@@ -732,7 +738,7 @@ typedef struct _comb_key_offset
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x9C)
 
 #define SPIID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9D)
-#define SSTDeviceID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9E)
+#define SSTDeviceID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9E)		
 #define EC_Indirect_Selection SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9F)
 
 
@@ -789,7 +795,7 @@ typedef struct _comb_key_offset
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF1)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
-#define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
+#define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)		
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)
 
