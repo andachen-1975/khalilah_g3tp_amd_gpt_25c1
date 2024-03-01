@@ -243,49 +243,7 @@ void EC_ISSUE_MAFS_Cycle(void)
 #endif
 
 
-#if 0
-void Set_BIOS_UART(void)
-{
-	const CBYTE * data_pntr;
-	BYTE cnt;
-	BYTE setting;
-	//SET_MASK(LSIOHA,LKCFG);	// 1202 bit0 lock pnpcfg register host access.
-	SET_MASK(IBMAE,CFGAE);	// 1204 bit0 pnpcfg register EC access enable.
-	SET_MASK(IBCTL,CSAE);	// 1205 bit0 EC to I-Bus access enabled.
-	cnt=0;
-#if 1
-	data_pntr=Core_initsio_table3;
-	BSRAMB0 = sizeof(Core_initsio_table3)/2;
-#endif
 
-	//data_pntr=Core_initsio_table;
-	//while(cnt < (sizeof(Core_initsio_table)/2) )
-	while (cnt < BSRAMB0)
-	{
-		IHIOA=0;              // Set indirect Host I/O Address
-		setting=*data_pntr;
-		IHD=setting;
-
-		//IHD=*data_pntr;
-		while (IS_MASK_SET(IBCTL,CWIB));	//bit2
-
-		data_pntr ++;
-		IHIOA=1;              // Set indirect Host I/O Address
-		setting=*data_pntr;
-		IHD=setting;
-
-		//IHD=*data_pntr;
-		while (IS_MASK_SET(IBCTL,CWIB));        //bit2
-
-		data_pntr ++;
-		cnt ++;
-	}
-
-	//CLEAR_MASK(LSIOHA,LKCFG);
-	CLEAR_MASK(IBMAE,CFGAE);
-	CLEAR_MASK(IBCTL,CSAE);
-}
-#endif
 
 /**
  * ****************************************************************************
@@ -548,7 +506,7 @@ void service_send(void)
 		}
 	}
 }
-
+#if 0
 /**
  * ****************************************************************************
  * get_response
@@ -611,6 +569,8 @@ extern BYTE get_response(void)
 	Kbd_Response = (Kbd_Response & ~maskKBD_RESPONSE_CODE) | code_word;
 	return (result);
 }
+
+#endif
 
 /**
  * ****************************************************************************
@@ -871,3 +831,55 @@ void Core_InitSio(void)
 	CLEAR_MASK(IBCTL,CSAE);
 }
 
+
+#if 0
+
+const CBYTE Core_initsio_table3[]=
+{
+	// Configure and Enable Logical Device 01h(UART1)
+	0x07,0x01,        //Select Logical Device 01h(UART1)
+	0x23,0x01        //Enable Logical Device 01h
+};
+void Set_BIOS_UART(void)
+{
+	const CBYTE * data_pntr;
+	BYTE cnt;
+	BYTE setting;
+	//SET_MASK(LSIOHA,LKCFG);	// 1202 bit0 lock pnpcfg register host access.
+	SET_MASK(IBMAE,CFGAE);	// 1204 bit0 pnpcfg register EC access enable.
+	SET_MASK(IBCTL,CSAE);	// 1205 bit0 EC to I-Bus access enabled.
+	cnt=0;
+#if 1
+	data_pntr=Core_initsio_table3;
+	BSRAMB0 = sizeof(Core_initsio_table3)/2;
+#endif
+
+	//data_pntr=Core_initsio_table;
+	//while(cnt < (sizeof(Core_initsio_table)/2) )
+	while (cnt < BSRAMB0)
+	{
+		IHIOA=0;              // Set indirect Host I/O Address
+		setting=*data_pntr;
+		IHD=setting;
+
+		//IHD=*data_pntr;
+		while (IS_MASK_SET(IBCTL,CWIB));	//bit2
+
+		data_pntr ++;
+		IHIOA=1;              // Set indirect Host I/O Address
+		setting=*data_pntr;
+		IHD=setting;
+
+		//IHD=*data_pntr;
+		while (IS_MASK_SET(IBCTL,CWIB));        //bit2
+
+		data_pntr ++;
+		cnt ++;
+	}
+
+	//CLEAR_MASK(LSIOHA,LKCFG);
+	CLEAR_MASK(IBMAE,CFGAE);
+	CLEAR_MASK(IBCTL,CSAE);
+}
+
+#endif

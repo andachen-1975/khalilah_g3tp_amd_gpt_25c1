@@ -447,7 +447,7 @@ void Hook_PMC3DatPort(UINT8 pPM3Data)
 /*
  * Process Command/Data received from System via PMC3 interface
  */
-void service_pci4(void)
+void service_pm3(void)
 {
 	if (IS_MASK_CLEAR(PM3STS,P_IBF))
 	{

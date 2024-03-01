@@ -124,6 +124,7 @@ void control_effect(BYTE state, BYTE event);
 void control_effect_e0(BYTE state, BYTE event);
 void custom_code_proc(const CBYTE *pntr, BYTE event);
 extern void ClearFnKeyBundledFlag(void);
+extern void clr_comb_index_flg(BYTE table_entry, BYTE clrall);
 //extern BYTE OEM_Hook_Skip_Send_Key(BYTE event);
 
 

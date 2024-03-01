@@ -21,6 +21,11 @@
 #define KSO16CtrlReg GPCRC3
 #define KSO17CtrlReg GPCRC5
 
+#define GPOKSO16L		CLEAR_MASK(GPDRC,BIT3)
+#define GPOKSO17L		CLEAR_MASK(GPDRC,BIT5)
+
+
+
 /* Firmware scan keyboard */
 #ifndef KB_HW_KeyScan
 	/*
@@ -79,9 +84,6 @@ extern void Unlock_Scan(void);
 extern void Lock_Scan(void);
 extern void Set_Typematic(WORD type_rate);
 extern void check_tm(uKEY key);
-#if (HP_US3_KB_SUPPORT)
-	extern UINT8 check_keyscan_buffer_enough(void);
-#endif
 
 
 #endif

@@ -3592,23 +3592,23 @@ void WA_Monitor_SLP_S4(void)
 #endif
 		}
 
-		EnableECWaitTimer(50);
+		Enable_ETimer_T(50);
 		_nop_();
 		_nop_();
 		_nop_();
 		_nop_();
 
-		while ((CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF) && (IS_MASK_SET(GPDRD,BIT0))); // check SLP_S4 or time-out
+		while ((Check_ETimer_T_Overflow()==ExTimerNoOverflow) && Read_SUSC()); // check SLP_S4 or time-out
 
-		StopECWaitTimer();
+		Stop_ETimer_T();
 
-		if (IS_MASK_CLEAR(GPDRD,BIT0))  // check SLP_S4 is low
+		if (!Read_SUSC())  // check SLP_S4 is low
 		{
 			break;
 		}
 	}
 
-	if (IS_MASK_CLEAR(GPDRD,BIT0))
+	if (!Read_SUSC())
 	{
 		// clear delay value and call shutdown.
 		WNCKR = 0x00;               // Delay 15.26 us

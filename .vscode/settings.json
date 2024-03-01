@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "OEM_LEDDRV_AW9523.C": "cpp",
+        "OEM_LEDDRV_HAL.C": "cpp",
+        "OEM_LEDDRV_NCT7362.C": "cpp",
+        "OEM_LEDDRV_NXP9955B.C": "cpp",
+        "OEM_LEDDRV_TLC59116.C": "cpp"
+    }
+}

@@ -106,7 +106,7 @@ void Core_Initialization(void)
 	Init_Mouse();
 #endif
 	Init_Timers();
-	//    Core_Init_Regs();
+	Core_Init_Regs();
 	Core_Init_SMBus();
 	SPCTRL1 +=  P80LEN + ACP80 + ACP81;
 	//    Direct_Map_Core_Flash();
@@ -123,7 +123,6 @@ void Core_Initialization(void)
 #endif
 }
 
-#if 0
 /*
  * ****************************************************************************
  * table for Core_Init_Regs function
@@ -131,60 +130,9 @@ void Core_Initialization(void)
  */
 const sREG_INIT Core_reg_init_table[] =
 {
-	/* HOST interface */
-	/* Enable I2EC R/W  */
-	{ &SPCTRL1, Core_Init_I2EC },
-	/* Base address select 0b00:2E 2F 0b01:4E 4F 0b10:User define  */
-	{ &BADRSEL, Core_Init_BADR },
-	{ &SWCBALR, Core_Init_SWCBALR },
-	{ &SWCBAHR, Core_Init_SWCBAHR },
+	{ &RSTS,0x47               	},
+	{ &SPCTRL4,0x07            },      /* Reset From PWRSW8S */
 
-#ifdef CONFIG_ESPI_INTERFACE
-	{ &RSTS, 0x44 },
-	/* eSPI interface */
-	/* eSPI reset voltage level  */
-	{ &GCR19, GPD2VS }, // GPD2 select 1.8V(eSPI reset)
-	//{ &GCR23, GPM6PDS }, // GPM6/SERIRQ/ALERT# is supplied by VCC.
-	{ &VWCTRL0, F_VW_INT_ENABLE }, // eSPI VW Interrupt Enable
-	{ &VWCTRL2, F_DSW_PWROK_SOURCE }, // Set DSW_PWROK refers to eSPI_Reset#
-	// { &ESGCTRL1, F_eSPI_Interrupt_Enable }, // eSPI Interrupt Enable
-#else /* CONFIG_ESPI_INTERFACE */
-	{ &RSTS, 0x84 },
-#endif /* CONFIG_ESPI_INTERFACE */
-
-	/* KBC and PM interface */
-	/* Disable KBC IRQ */
-	{ &KBIRQR, 0x00 },
-	/* KBC port control IBFCIE+PMICIE */
-	{ &KBHICR, IBFCIE + PM1ICIE },
-	/* EC port control  IBFCIE+SCI low active */
-	{ &PM1CTL, IBFIE + SCINP },
-	/* EC port2 control IBFCIE+SCI low active */
-	{ &PM2CTL, IBFIE + SCINP },
-	/* EC port3 control IBFCIE low active */
-	// Hank 20171220 +
-	{ &PM3CTL, IBFIE },
-	// Hank 20171220 -
-#if PS2_interface
-	/* PS2 */
-	/* Enable Debounce,Receive mode, Inhibit CLK */
-	{ &PSCTL1, PS2_InhibitMode },
-	//{ &PSCTL2, PS2_InhibitMode },
-	//{ &PSCTL3, PS2_InhibitMode },
-#if TouchPad_only
-	/* Transation Done Interrupt */
-	{ &PSINT1, 0x04 },
-	//{ &PSINT2, 0x04 },
-	//{ &PSINT3, 0x04 },
-#else
-	/* Transation Done,Start Clock Interrupt */
-	{ &PSINT1, 0x06 },
-	//{ &PSINT2, 0x06 },
-	//{ &PSINT3, 0x06 },
-#endif
-#endif
-	{ &KSOCTRL, KSOOD + KSOPU },
-	{ &KSICTRL, KSIPU },
 };
 
 /**
@@ -209,5 +157,3 @@ void Core_Init_Regs(void)
 		index++;
 	}
 }
-
-#endif

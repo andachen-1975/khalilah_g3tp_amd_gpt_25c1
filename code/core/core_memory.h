@@ -238,14 +238,12 @@ extern BYTE *SPIDataPointer;
 
 //#define ---                   u_AuxScanFlagS.fbit.bit0
 //#define ---                   u_AuxScanFlagS.fbit.bit1
-#define DeepSleepMode           u_AuxScanFlagS.fbit.bit1
 #define StartScanAUXDevice      u_AuxScanFlagS.fbit.bit2
 #define StartENAUXDevice        u_AuxScanFlagS.fbit.bit3
 #define AUXInterfaceBusy        u_AuxScanFlagS.fbit.bit4
 #define AuxScanFlagS_RV3        u_AuxScanFlagS.fbit.bit5
 //#define AuxScanFlagS_RV1        u_AuxScanFlagS.fbit.bit6
 //#define AuxScanFlagS_RV2        u_AuxScanFlagS.fbit.bit7
-#define DeepSleepWakeUpIRQ      u_AuxScanFlagS.fbit.bit7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 
@@ -270,15 +268,14 @@ extern BYTE *SPIDataPointer;
 #define ECSendtoAUXFlag         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x2C)
 #define BurstModeInstructionDelay   SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x2D)
 #define FnRShiftFlg				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x2E)
-/* Reserved offset 0x2E ~ 0x2F */
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x2F)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define KBHICmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x30)
 #define KBHIStep SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x31)
 #define KBHIData SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x32)
 #define KBHIData1 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x33)
-//#define KBHIData2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x34)
-#define PM1DataCount    	    SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x34)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x34)
 #define PM1Cmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x35)
 #define PM1Step SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x36)
 #define PM1Data SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x37)
@@ -286,10 +283,6 @@ extern BYTE *SPIDataPointer;
 #define PM1Data2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x39)
 #define PM2Cmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x3A)
 #define PM2DataCount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x3B)
-//#define PM2Data SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x3C)
-//#define PM2Data1 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x3D)
-//#define PM2Data2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x3E)
-
 
 #define PM2Data				    SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x3C)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -326,12 +319,12 @@ extern BYTE *SPIDataPointer;
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define Timer1msCnt			    SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x42)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x43)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x44)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x45)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x46)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x47)
 
-/* Reserved offset 0x43 */
-
-#define Service_Timer5msEvent   SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0x44)
-
-/* Reserved offset 0x48 */
 #define SMBSTS4ACPI 			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x48)
 
 
@@ -382,21 +375,23 @@ extern BYTE *SPIDataPointer;
 #define extendscan s_extendscan /* 3 BYTES, + 1 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define PM3Cmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x59)
-#define PM3DataCount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5A)
-#define PM3Data SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5B)
-#define PM3Data1 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5C)
-#define PM3Data2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5D)
-#define MainFucnLow SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5E)
-#define MainFucnHigh SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5F)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x57)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x58)
 
-// Reserved 0x60
-// Hank 20180910 +
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define PM3Cmd				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x59)
+#define PM3DataCount		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5A)
+#define PM3Data				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5B)
+#define PM3Data1			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5C)
+#define PM3Data2			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5D)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5E)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x5F)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x60)
+
 #define last_new_key_kso_index SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x61)
 #define last_new_key_ksi_index SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x62)
 #define last_new_accept_time SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x63)
-// Hank 20180910 -
+
 
 #define ITempB01 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x64)
 #define ITempB02 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x65)
@@ -405,9 +400,12 @@ extern BYTE *SPIDataPointer;
 #define ITempB05 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x68)
 #define ITempB06 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x69)
 #define ITempW01 SD_uint_16(SRAM_DATA_CORE_BASE_ADDR + 0x6A)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x6C)
 
 
 #define bscan_matrix SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x6D)
+/* KSO0~KSO18 */
+
 
 #define AUXInactiveCounter SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x80)
 #define CheckAUXIndex SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x81)
@@ -419,6 +417,9 @@ extern BYTE *SPIDataPointer;
 #define AUXPortNum SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x87)
 /* array offset 0x88 ~ 0x8A */
 #define AuxFlags SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x88)
+//AuxFlags[0]			(SRAM_DATA_CORE_BASE_ADDR + 0x88)
+//AuxFlags[1]			(SRAM_DATA_CORE_BASE_ADDR + 0x89)
+//AuxFlags[2]			(SRAM_DATA_CORE_BASE_ADDR + 0x8A)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define DEVICE_IS_MOUSE BIT7
 #define DEVICE_IS_KEYBOARD BIT6
@@ -434,6 +435,9 @@ extern BYTE *SPIDataPointer;
 #define ScanAUXStepIndex SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x8C)
 /* array offset 0x8D ~ 0x8F */
 #define AuxFlags2 SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x8D)
+//AuxFlags2[0]					(SRAM_DATA_CORE_BASE_ADDR + 0x8D)
+//AuxFlags2[1]					(SRAM_DATA_CORE_BASE_ADDR + 0x8E)
+//AuxFlags2[2]					(SRAM_DATA_CORE_BASE_ADDR + 0x8F)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define DEVICE_POWER_DOWN BIT7
 #define DEVICE_ENABLED_TIME_OUT BIT6
@@ -447,7 +451,7 @@ extern BYTE *SPIDataPointer;
 
 #define MS_ID_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x90)
 #define MS_DRIVER_TYPE SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x91)
-#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)
+#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)			/*REMOVE CHK*/
 #define KB_CodeSet SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x93)
 #define PS2KB_Typematic SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x94)
 #define PS2IFAck SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x95)
@@ -465,6 +469,9 @@ extern BYTE *SPIDataPointer;
 #define SKIP_AUX_SCAN_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA1)
 /* array offset 0xA2 ~ 0xA4 */
 #define AuxFlags_KB_CMD SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA2)
+//AuxFlags_KB_CMD[0]					(SRAM_DATA_CORE_BASE_ADDR + 0xA2)
+//AuxFlags_KB_CMD[1]					(SRAM_DATA_CORE_BASE_ADDR + 0xA3)
+//AuxFlags_KB_CMD[2]					(SRAM_DATA_CORE_BASE_ADDR + 0xA4)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define KB_CMD_0xF5 BIT0
 #define KB_CMD_0xF4 BIT1
@@ -472,11 +479,14 @@ extern BYTE *SPIDataPointer;
 #define KB_CMD_0xED BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* array offset 0xA5 ~ 0xA7 */
-#define AuxFlags_MS_CMD SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA5)
+#define AuxFlags_MS_CMD SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA5)			/*REMOVE CHK*/
+//AuxFlags_MS_CMD[0]					(SRAM_DATA_CORE_BASE_ADDR + 0xA5)
+//AuxFlags_MS_CMD[1]					(SRAM_DATA_CORE_BASE_ADDR + 0xA6)
+//AuxFlags_MS_CMD[2]					(SRAM_DATA_CORE_BASE_ADDR + 0xA7)
 #define AuxScanWDT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA8)
-#define SMBUS_STATUS SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA9)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xA9)
 #define PS2_SSIRQ_Channel SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAA)
-#define PS2_KBCmd_BK SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAB)
+#define PS2_KBCmd_BK SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAB)			/*REMOVE CHK*/
 #define KB_Command SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAC)
 #define MSPending SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAD)
 #define PS2_ReTryCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xAE)
@@ -503,7 +513,7 @@ extern BYTE *SPIDataPointer;
 #define Aux_Not_RESP bit15
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u_Ext_Cb2 (*((EXT_CB2 *)(SRAM_DATA_CORE_BASE_ADDR + 0xB4)))
+#define u_Ext_Cb2 (*((EXT_CB2 *)(SRAM_DATA_CORE_BASE_ADDR + 0xB4)))				/*REMOVE CHK SW SCAN*/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define Ext_Cb2 u_Ext_Cb2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -535,7 +545,10 @@ extern BYTE *SPIDataPointer;
 #define maskKBD_RESPONSE_CODE 0x03F
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* Reserved 0xB6, 0xB7 */
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xB6)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xB7)
+
+
 
 /* offset 0xB8 ~ 0xBB */
 #define u_Int_Var (*((INT_VAR *)(SRAM_DATA_CORE_BASE_ADDR + 0xB8)))
@@ -550,26 +563,26 @@ extern BYTE *SPIDataPointer;
 #define temp_scanner_state u_temp_scanner_state
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* Reserved offset 0xBE ~ 0xBF */
-#define ScanCode2_PS2KB_LAST_SCANCODE \
-	SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xC0)
-#define ScanCode2_PS2KB_F0_PREFIX \
-	SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xC3)
-#define ScanCode2_PS2KB_E0_PREFIX \
-	SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xC6)
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Reserved 0xC9 ~ 0xCF */
-/* Reserved 0xD0 ~ 0xDF */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define OemScan_matrix			SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xBE)
+/*kso0~18 ,0xBE ~ 0xD1*/
+
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xD2)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xD3)
 
 
-#define ITE_DBG00			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0xE0)
-#define ITE_DBG01     		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0xE1)
-#define ITE_DBG02     		SD_uint_16(SRAM_DATA_CORE_BASE_ADDR+0xE2)
-#define ITE_DBG03     		SD_uint_16(SRAM_DATA_CORE_BASE_ADDR+0xE4)
-#define ITE_DBG04     		SD_uint_16(SRAM_DATA_CORE_BASE_ADDR+0xE6)
-#define ITE_DBG05     		SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xE8)
+#define Timer1secCounterA			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xD4)
+#define Timer1msCounter				SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xD8)
+#define Timer10msCounterA			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xDC)
+#define Timer10msCounterB			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xE0)
+#define Timer100msCounterA			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xE4)
+
+
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xE8)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xE9)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xEA)
+//#define 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xEB)
+
 
 typedef struct tmp_ptr
 {
@@ -595,15 +608,21 @@ typedef struct tmp_ptr
 
 
 #define TIMER_1MS_TICKS     SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR+0xF0)
-/* Reserved offset 0xF4 ~ 0xF9 */
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xF4)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xF5)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xF6)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xF7)
 #define Action_Key_Delay_BreakWin   SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0xF8)
 #define ActionMode_AnyHotkeyMake    SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0xF9)
 
-#define KeyScanKSI SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFA)
-#define KeyScanKSO SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFB)
-#define KeyScanACK SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFC)
-#define ExtKeyScanKSI SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFD)
-#define ExtKeyScanKSO SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFE)
+#define KeyScanKSI 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFA)
+#define KeyScanKSO 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFB)
+#define KeyScanACK 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFC)
+#define scan_action_key_status 		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFD)
+#define hotkey_disable				BIT0
+#define combinekey_check			BIT1
+
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFE)
 #define UtilityFlag SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0xFF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define KBDebug BIT6 /* 1: for keyboard matrix utility */
@@ -627,43 +646,55 @@ typedef struct tmp_ptr
 #define Pass_Make2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1C)
 #define PS_Debug_ECToHost SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1D)
 #define PS_Debug_DeviceToEC SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1E)
-#define DebugTest SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1F)
+#define DebugTest SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1F)		/*REMOVE CHK*/
 
 #define KB_HW_ExtendKeyIndex SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x20)
 #define KB_HW_ExtendKeyTypematic SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x21)
-
-/* Reserved offset 0x22 */
-
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x22)
 #define bTMrepeat SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x23)
 #define bTMdelay SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x24)
 #define bTMcount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x25)
-#define diode_key SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x26)
+#define diode_key SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x26)	/*REMOVE CHK*/
 
-/* Reserved offset 0x27 ~ 0x2F */
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x27)
+#define TEST_DBG_MIE     SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x28)
+#define TEST_DBG_Mstatus SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x2C)
+#define TEST_DBG_EPC   	SD_ulong_32(0x00800100 + 0x30)
+#define TEST_DBG_IDE   SD_ulong_32(0x00800100 + 0x34)
+#define TEST_DBG_EDE   SD_ulong_32(0x00800100 + 0x38)
+#define TEST_DBG_CAUSE SD_ulong_32(0x00800100 + 0x3C)
 
-#define DBG_IPC 	SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x30)
-#define DBG_IPSW 	SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x34)
-#define DBG_SP 		SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x38)
-#define DBG_ITYPE 	SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x3C)
-
-/* Reserved offset 0x40 */
 #define System_Pd_type			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x40)
 
-#define PS2BufHead SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x41)
-#define PS2BufTail SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x42)
+#define PS2BufHead SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x41)			/*REMOVE CHK*/
+#define PS2BufTail SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x42)			/*REMOVE CHK*/
 #define PS2DataPinStatusCounter SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x43)
-#define PS2TypeCounter SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x44)
+#define PS2TypeCounter SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x44)		/*REMOVE CHK*/
 #define WinFlashMark SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x45)
 #define RamCodePort SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x46)
 /* array offset 0x47 ~ 0x4A */
 #define KBDataPending SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x47)
+//KBDataPending[0]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x47)
+//KBDataPending[1]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x48)
+//KBDataPending[2]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x49)
+//KBDataPending[3]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4A)
 #define KBPendingRXCount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4B)
 #define KBPendingTXCount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4C)
 #define PS2DataPinStatus SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4D)
+#define u8GetKbbufDelay  SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4E)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x4F)
 
-/* Reserved offset 0x4E ~ 0x80 */
-#define CombKeySelect 		SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x4E)	/*size = ((SSKEY2_OVL_CODE-SSKEY2_SPE_CODE))/2 */
-/* Reserved offset 0x70 ~ 0x80 */
+#define SSKEY_A2_COMBIND_BUF_SIZE		16
+typedef struct _comb_key_offset
+{
+	UINT8   table_entry[SSKEY_A2_COMBIND_BUF_SIZE];
+	UINT8   comb_offset[SSKEY_A2_COMBIND_BUF_SIZE];
+} comb_key_offset;
+#define CombKeyOffset         (*((comb_key_offset *)(SRAM_DATA_CORE_BASE_ADDR_02 + 0x50)))
+#define CombKey_table_entry   CombKeyOffset.table_entry
+#define CombKey_offset		  CombKeyOffset.comb_offset
+
+#define FnKeyBundledFlag 	SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x70)
 
 
 
@@ -674,57 +705,95 @@ typedef struct tmp_ptr
 
 #define CsTimer1msCounter       SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x85)
 #define CsTimer5msCounter       SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x86)
-
-/* Reserved 0x85 ~ 0x88 */
-
+#define	FN_Key_Break			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x87)
+#define	FN_Key_Break_HS			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x88)
 #define SMBus1RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x89)
 #define SMBus2RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8A)
 #define SMBus3RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8B)
 #define SMBus4RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8C)
-#define FN_Key_Break SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8D)
-#define FN_Key_Break_HS SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8E)
+#define SMBus5RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8D)
+//#define  SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8E)
 #define SMBus_BusyRecover SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8F)
 
-/* array offset 0x90 ~ 0x93 */
 #define SPIIDBuf SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x90)
+//SPIIDBuf[0]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x90)
+//SPIIDBuf[1]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x91)
+//SPIIDBuf[2]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x92)
+//SPIIDBuf[3]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x93)
 #define SPIIndex SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x94)
-/* array offset 0x95 ~ 0x97 */
 #define SPIAddrCycle SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x95)
-#define SPIAEraseCmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x98)
-#define SPIReadStatus SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x99)
-#define SPIWriteStatus SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9A)
+//SPIAddrCycle[0]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x95)
+//SPIAddrCycle[1]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x96)
+//SPIAddrCycle[2]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x97)
+//SPIAddrCycle[3]					(SRAM_DATA_CORE_BASE_ADDR_02 + 0x98)
+#define SPIAEraseCmd SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x99)
+#define SPIReadStatus SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9A)
+#define SPIWriteStatus SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9B)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x9C)
 
 #define SPIID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9D)
 #define SSTDeviceID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9E)
 #define EC_Indirect_Selection SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9F)
 
-#define Timer1msCounter		    SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA0)
-#define Service_Timer1MinEvent  SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA4)
-#define Service_Timer10msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA8)
-#define Service_Timer10msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xAC)
-#define Service_Timer50msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB0)
-#define Service_Timer50msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB4)
-#define Service_Timer50msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB8)
-#define Service_Timer100msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xBC)
-#define Service_Timer100msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC0)
-#define Service_Timer100msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC4)
-#define Service_Timer500msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC8)
-#define Service_Timer500msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xCC)
-#define Service_Timer500msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD0)
-#define Service_Timer1SecEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD4)
-#define Service_Timer1SecEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD8)
-#define Service_Timer1SecEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xDC)
-#define Service_Timer20msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE0)
-#define Service_Timer20msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE4)
+
+#if 1
+	#define Service_Timer5msEventA		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xA0)
+	#define Service_Timer5msEventB		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xA4)
+	#define Service_Timer10msEventA		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xA8)
+	#define Service_Timer10msEventB		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xAC)
+	#define Service_Timer10msEventC		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xB0)
+	#define Service_Timer20msEventA		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xB4)
+	#define Service_Timer20msEventB		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xB8)
+	#define Service_Timer50msEventA		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xBC)
+	#define Service_Timer50msEventB		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xC0)
+	#define Service_Timer50msEventC		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xC4)
+	#define Service_Timer100msEventA	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xC8)
+	#define Service_Timer100msEventB	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xCC)
+	#define Service_Timer100msEventC	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xD0)
+	#define Service_Timer500msEventA	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xD4)
+	#define Service_Timer500msEventB	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xD8)
+	#define Service_Timer500msEventC	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xDC)
+	#define Service_Timer1SecEventA		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xE0)
+	#define Service_Timer1SecEventB		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xE4)
+	#define Service_Timer1SecEventC		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xE8)
+	#define Service_Timer1MinEvent		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xEC)
+
+#else
+	#define Timer1msCounter		    SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA0)
+	#define Service_Timer1MinEvent  SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA4)
+	#define Service_Timer10msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA8)
+	#define Service_Timer10msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xAC)
+	#define Service_Timer50msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB0)
+	#define Service_Timer50msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB4)
+	#define Service_Timer50msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xB8)
+	#define Service_Timer100msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xBC)
+	#define Service_Timer100msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC0)
+	#define Service_Timer100msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC4)
+	#define Service_Timer500msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xC8)
+	#define Service_Timer500msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xCC)
+	#define Service_Timer500msEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD0)
+	#define Service_Timer1SecEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD4)
+	#define Service_Timer1SecEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xD8)
+	#define Service_Timer1SecEventC SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xDC)
+	#define Service_Timer20msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE0)
+	#define Service_Timer20msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE4)
+#endif
+#define u_ECSleepFlagS          (*((BITS_8 *)(SRAM_DATA_CORE_BASE_ADDR+0xF0)))
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define ECSleepFlagS            u_ECSleepFlagS.byte
+#define DeepSleepMode           u_ECSleepFlagS.fbit.bit0
+#define DeepSleepWakeUpIRQ      u_ECSleepFlagS.fbit.bit1
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF1)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
+#define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
+//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)
 
 
-
-#define KBCPortPending SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xEC)
-#define PMPortPending SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xED)
-/* array offset 0xF0 ~ 0xFF, 16 bytes */
-#define FnKeyBundledFlag SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xF0)
-
-/* Reserved offset 0xF4 ~ 0xF7 */
 typedef volatile union _Time_Flag1
 {
 	UINT16 word;
@@ -748,7 +817,7 @@ typedef volatile union _Time_Flag1
 		FIELD reserved:         1;	/* bitF */
 	} bit;
 } BIT_Time_Flag1;
-#define Time_Flag1              (*((BIT_Time_Flag1 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)))
+#define Time_Flag1              (*((BIT_Time_Flag1 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xFA)))
 
 typedef volatile union _Time_Flag2
 {
@@ -763,13 +832,9 @@ typedef volatile union _Time_Flag2
 		FIELD reserved :        3;
 	} bit;
 } BIT_Time_Flag2;
-#define Time_Flag2              (*((BIT_Time_Flag2 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)))
-
-#define IVECT_BackUp            SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
+#define Time_Flag2              (*((BIT_Time_Flag2 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xFB)))
 
 
-#define Last_table_entry SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xF8)
-#define table_entry_bk SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xF9)
 #define time_out_counter SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0xFC)
 
 #endif /*CORE_MEMORY_H_*/

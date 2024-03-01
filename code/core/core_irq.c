@@ -588,7 +588,7 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 				PS2DataPinStatusCounter++)
 		{
 			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT1))
+			if (IS_MASK_SET(GPDRH, BIT4))
 			{
 				break;
 			}
@@ -851,6 +851,7 @@ void ISR_CODE IRQ_INT30_ET1(void)
 	/* Request 1 mS timer service. */
 	F_Service_MS_1 = 1;
 	TIMER_1MS_TICKS++;
+#if 1
 
 	if (Hook_Only_Timer1msEvent()==Only_Timer1msEvent)
 	{
@@ -860,115 +861,123 @@ void ISR_CODE IRQ_INT30_ET1(void)
 		/* to increase 1ms counter */
 		Timer1msCounter++;
 
-		if (Timer1msCounter%5 == 0)
+		if (Timer1msCounter>=10)
 		{
-			Service_Timer5msEvent++;
+			Timer1msCounter = 0x00;
 		}
 
-		if (Timer1msCounter%10 == 0)
+		if ((Timer1msCounter%5)==0)		/*0, 5*/
 		{
-			/* set 10ms service event A */
+			Service_Timer5msEventA++;
+		}
+		else if ((Timer1msCounter%5)==1) /*1, 6*/
+		{
+			Service_Timer5msEventB++;
+		}
+		else if (Timer1msCounter==2)
+		{
 			Service_Timer10msEventA++;
 		}
-
-		if (Timer1msCounter%10 == 5)
+		else if (Timer1msCounter==3)
 		{
-			ISR_Timer10msEvent();
-			/* set 10ms service event B */
 			Service_Timer10msEventB++;
 		}
-
-		if (Timer1msCounter%20 == 3)
+		else if (Timer1msCounter==4)
 		{
-			Service_Timer20msEventA++;
+			Service_Timer10msEventC++;
 		}
-
-		if (Timer1msCounter%20 == 7)
+		else if (Timer1msCounter==7)
 		{
-			Service_Timer20msEventB++;
+			Timer10msCounterA++;
+
+			if (Timer10msCounterA&1)
+			{
+				Service_Timer20msEventA++;
+			}
+			else
+			{
+				Timer10msCounterA = 0;
+				Service_Timer20msEventB++;
+			}
 		}
-
-		if (Timer1msCounter%50 == 0)
+		else if (Timer1msCounter==8)
 		{
-			/* set 50ms service event A */
-			Service_Timer50msEventA++;
-		}
+			Timer10msCounterB++;
 
-		if (Timer1msCounter%50 == 16)
-		{
-			/* set 50ms service event B */
-			Service_Timer50msEventB++;
-		}
+			if (Timer10msCounterB>=10)
+			{
+				Timer10msCounterB = 0x00;
+			}
+			else if ((Timer10msCounterB%5)==0)	/*0,5*/
+			{
+				Service_Timer50msEventA++;
+			}
+			else if ((Timer10msCounterB%5)==1)	/*1,6*/
+			{
+				Service_Timer50msEventB++;
+			}
+			else if ((Timer10msCounterB%5)==2)	/*2,7*/
+			{
+				Service_Timer50msEventC++;
+			}
+			else if (Timer10msCounterB==3)
+			{
+				Service_Timer100msEventA++;
+			}
+			else if (Timer10msCounterB==4)
+			{
+				Service_Timer100msEventB++;
+			}
+			else if (Timer10msCounterB==8)
+			{
+				Service_Timer100msEventC++;
+			}
+			else if (Timer10msCounterB==9)
+			{
+				Timer100msCounterA ++;
 
-		if (Timer1msCounter%50 == 32)
-		{
-			/* set 50ms service event C */
-			Service_Timer50msEventC++;
-		}
+				if (Timer100msCounterA>=10)
+				{
+					Timer100msCounterA = 0x00;
+				}
+				else if ((Timer100msCounterA%5)==0)	/*0,5*/
+				{
+					Service_Timer500msEventA++;
+				}
+				else if ((Timer100msCounterA%5)==1)	/*1,6*/
+				{
+					Service_Timer500msEventB++;
+				}
+				else if ((Timer100msCounterA%5)==2)	/*2,7*/
+				{
+					Service_Timer500msEventC++;
+				}
+				else if (Timer100msCounterA==3)
+				{
+					Service_Timer1SecEventA++;
+				}
+				else if (Timer100msCounterA==4)
+				{
+					Service_Timer1SecEventB++;
+				}
+				else if (Timer100msCounterA==8)
+				{
+					Service_Timer1SecEventC++;
+				}
+				else if (Timer100msCounterA==9)
+				{
+					Timer1secCounterA ++;
 
-		if (Timer1msCounter%100 == 0)
-		{
-			/* set 100ms service event A */
-			Service_Timer100msEventA++;
-		}
-
-		if (Timer1msCounter%100 == 33)
-		{
-			/* set 100ms service event B */
-			Service_Timer100msEventB++;
-		}
-
-		if (Timer1msCounter%100 == 66)
-		{
-			/* set 100ms service event C */
-			Service_Timer100msEventC++;
-		}
-
-		if (Timer1msCounter%500 == 0)
-		{
-			/* set 500ms service event A */
-			Service_Timer500msEventA++;
-		}
-
-		if (Timer1msCounter%500 == 160)
-		{
-			/* set 500ms service event B */
-			Service_Timer500msEventB++;
-		}
-
-		if (Timer1msCounter%500 == 320)
-		{
-			/* set 500ms service event C */
-			Service_Timer500msEventC++;
-		}
-
-		if (Timer1msCounter%1000 == 0)
-		{
-			/* set 1sec service event A */
-			Service_Timer1SecEventA++;
-		}
-
-		if (Timer1msCounter%1000 == 330)
-		{
-			/* set 1sec service event B */
-			Service_Timer1SecEventB++;
-		}
-
-		if (Timer1msCounter%1000 == 660)
-		{
-			/* set 1sec service event C */
-			Service_Timer1SecEventC++;
-		}
-
-		if (Timer1msCounter%60000 == 0)
-		{
-			/* set 1min service event */
-			Service_Timer1MinEvent++;
-			/* reset 1ms counter */
-			Timer1msCounter=0x00;
+					if (Timer1secCounterA>=60)
+					{
+						Service_Timer1MinEvent++;
+					}
+				}
+			}
 		}
 	}
 
+#endif
 	Hook_IRQ_INT30_ET1();
 }
 
@@ -2967,6 +2976,9 @@ void ISR_CODE IRQ_INT159_PLL(void)
  */
 void ISR_CODE IRQ_INT160_SMBusE(void)
 {
+	CLEAR_MASK(IER20,Int_SMBUS4);
+	ISR20 = Int_SMBUS4;
+	//u8Service_SMBus5=1;
 	;
 }
 
@@ -3982,6 +3994,7 @@ void Section_Isr_Int1 Isr_Int1(void)
 	if (IS_MASK_SET(l_temp_evect, BIT31))   // if=1, is int, if =0 exception
 	{
 		l_temp_evect = IVECT;
+		IVECT_BackUp = l_temp_evect;
 		/* Dispatch to service handler. */
 		(IRQ_Service[(l_temp_evect - 0x10)])();
 		Hook_Isr_Int1();
@@ -4145,10 +4158,6 @@ void EnableModuleInterrupt(void)
  *
  * ****************************************************************************
  */
-#define TEST_DBG_EPC SD_ulong_32(0x00800100 + 0x30)
-#define TEST_DBG_IDE SD_ulong_32(0x00800100 + 0x34)
-#define TEST_DBG_EDE SD_ulong_32(0x00800100 + 0x38)
-#define TEST_DBG_CAUSE SD_ulong_32(0x00800100 + 0x3C)
 
 void Section_General_Exception General_Exception(void)
 {
@@ -4203,8 +4212,17 @@ void Section_Interrupt_HW1 Interrupt_HW1(void)
  *
  * ****************************************************************************
  */
+void hal_Get_MIE(void)
+{
+	TEST_DBG_Mstatus = csr_read(mstatus);
+	TEST_DBG_MIE = csr_read(mie);
+}
 
-
+void hal_reStore_MIE(void)
+{
+	csr_write(mstatus,TEST_DBG_Mstatus);
+	csr_write(mie,TEST_DBG_MIE);
+}
 /**
  * ****************************************************************************
  *

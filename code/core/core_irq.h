@@ -46,5 +46,6 @@ extern void EnableGlobalInt(void);
 extern void DisableGlobalInt(void);
 extern void EnableExternalInt(void);
 extern void General_Exception(void);
-
+extern void hal_Get_MIE(void);
+extern void hal_reStore_MIE(void);
 #endif

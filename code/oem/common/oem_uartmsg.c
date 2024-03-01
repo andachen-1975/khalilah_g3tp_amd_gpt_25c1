@@ -102,7 +102,7 @@ void UartMsg_BatteryInformation(void)
 /*
  *
  */
-void UartMsg_Charger_Register(UINT8 reg , UINT16 Value)
+void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
 {
 	if (IS_MAST_SET(u8Uart_Msg_Device,Msg_Charger))
 	{
@@ -117,7 +117,7 @@ void UartMsg_Charger_Register(UINT8 reg , UINT16 Value)
  */
 void UartMsg_ChargerInformation()
 {
-	if (u8Uart_Msg_Device,F_Msg_Charger)
+	if (IS_MASK_SET(u8Uart_Msg_Device,F_Msg_Charger))
 	{
 		if (IS_MASK_SET(u8BAT1_State,bat_charging))
 		{
@@ -230,7 +230,7 @@ void UartMsg_IO(UINT8 port, UINT8 val)
 	}
 	else if (port==0x60||port==0x64)
 	{
-		if (u8Uart_Msg_IO_Flag,F_Msg_IO_6064)
+		if (IS_MASK_SET(u8Uart_Msg_IO_Flag,F_Msg_IO_6064))
 		{
 			show = 1;
 		}

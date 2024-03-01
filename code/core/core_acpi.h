@@ -31,8 +31,8 @@ extern void SendFromAcpi(BYTE ecdata);
 extern BYTE CheckBurstMode(void);
 extern void SetTotalBurstTime(void);
 extern void ACPI_Gen_Int(BYTE Qevent);
-extern void Core_62Port(BYTE p_PM1Data);
-extern void Core_66Port(BYTE p_PM1Cmd);
+//extern void Core_62Port(BYTE p_PM1Data);
+//extern void Core_66Port(BYTE p_PM1Cmd);
 
 extern void ACPI_Cmd_80(void);
 extern void ACPI_Cmd_81(void);
@@ -46,7 +46,6 @@ extern void ACPI_Cmd_F0(void);
 extern void ACPI_Cmd_BB(void);
 extern void ACPI_Cmd_92Data(void);
 extern void ACPI_Cmd_93Data(void);
-extern void ACPI_Cmd_97Data(void);
 extern void ACPI_Cmd_80Data(void);
 extern void ACPI_Cmd_81Data(void);
 extern void ACPI_Cmd_82Data(void);

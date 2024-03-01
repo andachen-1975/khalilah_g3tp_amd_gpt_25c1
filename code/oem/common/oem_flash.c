@@ -56,11 +56,17 @@ void CORE_FLASH_CODE2 RamCode(void)
 
 	switch (RamCodePort)
 	{
-	case 0x64 : KBHIKDOR = 0xFA;    break;
+	case 0x64 :
+		KBHIKDOR = 0xFA;
+		break;
 
-	case 0x66 : PM1DO = 0xFA;       break;
+	case 0x66 :
+		PM1DO = 0xFA;
+		break;
 
-	case 0x6C : PM2DO = 0xFA;       break;
+	case 0x6C :
+		PM2DO = 0xFA;
+		break;
 	}
 
 	while (1)
@@ -73,7 +79,10 @@ void CORE_FLASH_CODE2 RamCode(void)
 		switch (RamCodePort)
 		{
 		case 0x64 :
-			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+			if (IS_MASK_CLEAR(KBHISR,IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
@@ -88,7 +97,10 @@ void CORE_FLASH_CODE2 RamCode(void)
 			break;
 
 		case 0x66:
-			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM1STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
@@ -103,7 +115,10 @@ void CORE_FLASH_CODE2 RamCode(void)
 			break;
 
 		case 0x6C :
-			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM2STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{
@@ -141,20 +156,26 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 	RamcodeCmd = 0x00;
 	SET_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write allow */
 	//SET_MASK(SMECCS,HOSTWA);    /* Host write allow */
-	EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
+	Enable_ETimer_T(80);		/* To enable 80ms time-out timer */
 
 	switch (RamCodePort)
 	{
-	case 0x64 : KBHIKDOR = 0xFA;    break;
+	case 0x64 :
+		KBHIKDOR = 0xFA;
+		break;
 
-	case 0x66 : PM1DO = 0xFA;       break;
+	case 0x66 :
+		PM1DO = 0xFA;
+		break;
 
-	case 0x6C : PM2DO = 0xFA;       break;
+	case 0x6C :
+		PM2DO = 0xFA;
+		break;
 	}
 
 	while (1)
 	{
-		if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+		if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 		{
 			if (++u8ESCD_Timer>25)       /* Time out (2sec) */
 			{
@@ -163,14 +184,17 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			}
 			else
 			{
-				EnableECWaitTimer(80);
+				Enable_ETimer_T(80);
 			}
 		}
 
 		switch (RamCodePort)
 		{
 		case 0x64 :
-			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+			if (IS_MASK_CLEAR(KBHISR,IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
@@ -185,7 +209,10 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			break;
 
 		case 0x66 :
-			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM1STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
@@ -200,7 +227,10 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 			break;
 
 		case 0x6C :
-			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM2STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{
@@ -224,7 +254,7 @@ void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
 
 	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write not allow */
 	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
-	StopECWaitTimer();			/* To stop timer */
+	Stop_ETimer_T();			/* To stop timer */
 	GPCRH0 = ALT;
 	main();
 }
@@ -237,7 +267,7 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 	if (with_timeout)
 	{
 		u8ESCD_Timer = 0;
-		EnableECWaitTimer(80);		/* To enable 80ms time-out timer */
+		Enable_ETimer_T(80);		/* To enable 80ms time-out timer */
 	}
 	else
 	{
@@ -250,18 +280,24 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 
 	switch (RamCodePort)
 	{
-	case 0x64 : KBHIKDOR = 0xFA;    break;
+	case 0x64 :
+		KBHIKDOR = 0xFA;
+		break;
 
-	case 0x66 : PM1DO = 0xFA;       break;
+	case 0x66 :
+		PM1DO = 0xFA;
+		break;
 
-	case 0x6C : PM2DO = 0xFA;       break;
+	case 0x6C :
+		PM2DO = 0xFA;
+		break;
 	}
 
 	while (1)
 	{
 		if (with_timeout)
 		{
-			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+			if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 			{
 				if (++u8ESCD_Timer>25)       /* Time out (2sec) */
 				{
@@ -270,7 +306,7 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 				}
 				else
 				{
-					EnableECWaitTimer(80);
+					Enable_ETimer_T(80);
 				}
 			}
 		}
@@ -285,7 +321,10 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 		switch (RamCodePort)
 		{
 		case 0x64 :
-			if (IS_MASK_CLEAR(KBHISR,IBF)) { continue; }
+			if (IS_MASK_CLEAR(KBHISR,IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(KBHISR,C_D))
 			{
@@ -300,7 +339,10 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			break;
 
 		case 0x66:
-			if (IS_MASK_CLEAR(PM1STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM1STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM1STS,P_C_D))
 			{
@@ -315,7 +357,10 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 			break;
 
 		case 0x6C :
-			if (IS_MASK_CLEAR(PM2STS,P_IBF)) { continue; }
+			if (IS_MASK_CLEAR(PM2STS,P_IBF))
+			{
+				continue;
+			}
 
 			if (IS_MASK_CLEAR(PM2STS,P_C_D))
 			{

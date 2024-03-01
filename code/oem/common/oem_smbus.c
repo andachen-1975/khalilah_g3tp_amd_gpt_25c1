@@ -579,6 +579,40 @@ void HookChgFail(void)
 		// Hook function of SMBUS fail to set input current
 	}
 }
+
+void Hook_Debug(UINT8 result)
+{
+}
+
+enum smb1_tb_cmd
+{
+	smbtb1_cmd_idx0 = 0,
+	smbtb1_cmd_idx1,
+
+
+	smbtb1_cmd_idx_total,
+};
+enum i2c1_tb_cmd
+{
+	i2ctb1_cmd_idx0 = 0,
+	i2ctb1_cmd_idx1 = 0,
+
+	i2ctb1_cmd_idx_total,
+};
+
+
+const smb_command_set smb1_tbl[] =
+{
+	{ smbtb1_cmd_idx0, Cmd_ReadWord,     SmBat_Addr,   C_CELL1V, (UINT8 *) &U16Cell1_Volt,  Hook_Debug},
+	{ smbtb1_cmd_idx1, Cmd_ReadWord,     SmBat_Addr,   C_CELL2V, (UINT8 *) &U16Cell1_Volt,  Hook_Debug},
+};
+
+const i2c_command_set i2c1_tbl[] =
+{
+	{ i2ctb1_cmd_idx0,SmBat_Addr,  1,   2, (UINT8 *) &U16Cell1_Volt, (UINT8 *) &U16Cell1_Volt, Hook_Debug},
+};
+
+
 //----------------------------------------------------------------------------
 // SMBus channel table
 //----------------------------------------------------------------------------
@@ -832,7 +866,7 @@ void CheckSMBusTableSize(void)
 //----------------------------------------------------------------------------
 // To service SMBus
 //----------------------------------------------------------------------------
-void ServiceSMBus(void)
+void service_smbus(void)
 {
 	if (u8Service_SMBus1==SMBus_NeedService)
 	{
@@ -1343,7 +1377,7 @@ void SMBusCenter(void)
 void WaitSMBusCHxFree(BYTE channel)
 {
 	UINT8 tempSMBusindex;
-	EnableECWaitTimer(30);
+	Enable_ETimer_T(30);
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 
 	while (*SMBUS_CTRL_TBL[channel].inusing !=0x00)
@@ -1358,7 +1392,7 @@ void WaitSMBusCHxFree(BYTE channel)
 		}
 		else
 		{
-			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+			if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 			{
 				ResetSMBus(channel);
 
@@ -1405,7 +1439,7 @@ void WaitSMBusCHxFree(BYTE channel)
 		}
 	}
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 }
 
 
@@ -1889,7 +1923,7 @@ void service_smbus2(void)
 			/* any error */
 			if (IS_MASK_SET(HOSTA_B, (HOSTA_BSER+HOSTA_FAIL)))
 			{
-				ResetSMBus(SMbusCh2);      			/* Reset SMBus */
+				ResetSMBus(SMbusCh2);      		/* Reset SMBus */
 			}
 
 			SET_MASK(uSmbusX_Status,SMBus2_Fail);  	/* SMBus fail */
@@ -2284,7 +2318,7 @@ void service_smbus3(void)
 							{
 								// Stop and set ok
 								*asResetSMBusS[2].SMBusCTL2 &= 0xFD;    // Disable I2C_EN
-								*asSMBus[2].SMBusSTA = 0xFE;    	// clear bits
+								*asSMBus[2].SMBusSTA = 0xFE;    // clear bits
 								SET_MASK(uSmbusX_Status,SMBus3_OK); // SMBus protocol OK
 							}
 						}

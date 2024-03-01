@@ -2715,7 +2715,7 @@ UINT8 PD_PatchGetMode(void)
 UINT8 PD_PatchWriteData(void)
 {
 	UINT8 ret = 0;
-	UINT8 i ,j;
+	UINT8 i,j;
 	WORD READLEN = (PDROM_SIZE>>8);
 	Mirror_SPILink();
 	DelayXms(200);

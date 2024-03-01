@@ -498,7 +498,7 @@
 // Define IO control
 //-----------------------------------------------------------------------------
 #define VOLMUTE_ON()		    CLEAR_MASK(GPDRG,BIT(0));		// VOLMUTE#
-#define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))			// VOLMUTE#
+#define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))								// VOLMUTE#
 
 
 #define USB_On_ON()	     	    SET_MASK(GPDRJ,BIT(7));	        			// USBPW_ON

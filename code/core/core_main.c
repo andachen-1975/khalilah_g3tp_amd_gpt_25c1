@@ -39,9 +39,8 @@ int main(void)
 	}
 	else
 	{
-		OemHWInitialize();
 		Core_Initialization();
-		//Oem_Initialization();
+		OemHWInitialize();
 		InitEnableInterrupt();
 		OemFWInitialize();
 	}
@@ -52,7 +51,6 @@ int main(void)
 		if (OEM_SkipMainServiceFunc()==Normal_MainService)
 		{
 			main_service();
-			//RamDebug(0x11);
 			EnableModuleInterrupt();
 			_nop_();
 			_nop_();
@@ -105,10 +103,10 @@ const FUNCT_PTR_V_V service_table[32] =
 	service_scan, /* Keyboard scanner service */
 
 	service_Low_LVEvent, /* Low level event */
-	service_pci3,/* PM2 command/data service */
+	service_pm2,/* PM2 command/data service */
 	service_cir, /* CIR IRQ. */
-	service_pci4, /* PM3 command/data service */
-	ServiceSMBus,
+	service_pm3, /* PM3 command/data service */
+	service_smbus,
 	service_OEM_2,
 	service_OEM_3,
 	service_OEM_4,
@@ -228,7 +226,6 @@ void service_unlock(void)
  */
 void service_1mS(void)
 {
-	//ITE_DBG00 = 20;
 	Timer1msEvent();
 	Timer1msCnt++;
 
@@ -237,7 +234,6 @@ void service_1mS(void)
 		Timer1msCnt = 0x00;
 	}
 
-	//ITE_DBG00 = 22;
 	if (Hook_Only_Timer1msEvent()==Only_Timer1msEvent)
 	{
 #ifdef DEF_PCUSTOM_TIMER
@@ -246,25 +242,34 @@ void service_1mS(void)
 	}
 	else
 	{
-		if (Service_Timer5msEvent)
+		if (Service_Timer5msEventA)
 		{
-			Service_Timer5msEvent = 0;
-			//ITE_DBG00 = 1;
-			Timer5msEvent();
+			Service_Timer5msEventA = 0;
+			Timer5msEventA();
+		}
+
+		if (Service_Timer5msEventB)
+		{
+			Service_Timer5msEventB = 0;
+			Timer5msEventB();
 		}
 
 		if (Service_Timer10msEventA)
 		{
 			Service_Timer10msEventA = 0;
-			//ITE_DBG00 = 2;
 			Timer10msEventA();
 		}
 
 		if (Service_Timer10msEventB)
 		{
 			Service_Timer10msEventB = 0;
-			//ITE_DBG00 = 3;
 			Timer10msEventB();
+		}
+
+		if (Service_Timer10msEventC)
+		{
+			Service_Timer10msEventC = 0;
+			Timer10msEventC();
 		}
 
 		if (Service_Timer20msEventA)
@@ -282,91 +287,78 @@ void service_1mS(void)
 		if (Service_Timer50msEventA)
 		{
 			Service_Timer50msEventA = 0;
-			//ITE_DBG00 = 4;
 			Timer50msEventA();
 		}
 
 		if (Service_Timer50msEventB)
 		{
 			Service_Timer50msEventB = 0;
-			//ITE_DBG00 = 5;
 			Timer50msEventB();
 		}
 
 		if (Service_Timer50msEventC)
 		{
 			Service_Timer50msEventC = 0;
-			//ITE_DBG00 = 6;
 			Timer50msEventC();
 		}
 
 		if (Service_Timer100msEventA)
 		{
 			Service_Timer100msEventA = 0;
-			//ITE_DBG00 = 7;
 			Timer100msEventA();
 		}
 
 		if (Service_Timer100msEventB)
 		{
 			Service_Timer100msEventB = 0;
-			//ITE_DBG00 = 8;
 			Timer100msEventB();
 		}
 
 		if (Service_Timer100msEventC)
 		{
 			Service_Timer100msEventC = 0;
-			//ITE_DBG00 = 9;
 			Timer100msEventC();
 		}
 
 		if (Service_Timer500msEventA)
 		{
 			Service_Timer500msEventA = 0;
-			//ITE_DBG00 = 10;
 			Timer500msEventA();
 		}
 
 		if (Service_Timer500msEventB)
 		{
 			Service_Timer500msEventB = 0;
-			//ITE_DBG00 = 11;
 			Timer500msEventB();
 		}
 
 		if (Service_Timer500msEventC)
 		{
 			Service_Timer500msEventC = 0;
-			//ITE_DBG00 = 12;
 			Timer500msEventC();
 		}
 
 		if (Service_Timer1SecEventA)
 		{
 			Service_Timer1SecEventA = 0;
-			//ITE_DBG00 = 13;
 			Timer1SecEventA();
 		}
 
 		if (Service_Timer1SecEventB)
 		{
 			Service_Timer1SecEventB = 0;
-			//ITE_DBG00 = 14;
 			Timer1SecEventB();
 		}
 
 		if (Service_Timer1SecEventC)
 		{
 			Service_Timer1SecEventC = 0;
-			//ITE_DBG00 = 15;
 			Timer1SecEventC();
 		}
 
 		if (Service_Timer1MinEvent)
 		{
 			Service_Timer1MinEvent = 0;
-			//ITE_DBG00 = 16;
 			Timer1MinEvent();
 		}
 	}
@@ -382,10 +374,10 @@ void service_1mS(void)
  *
  * ****************************************************************************
  */
-void ISR_Timer1msEvent(void)
-{
-	Timer1msEvent();
-}
+//void ISR_Timer1msEvent(void)
+//{
+//	Timer1msEvent();
+//}
 
 /**
  * ****************************************************************************
@@ -397,10 +389,10 @@ void ISR_Timer1msEvent(void)
  *
  * ****************************************************************************
  */
-void ISR_Timer5msEvent(void)
-{
-	Timer5msEvent();
-}
+//void ISR_Timer5msEvent(void)
+//{
+//    Timer5msEvent();
+//}
 
 /**
  * ****************************************************************************
@@ -444,32 +436,6 @@ void Timer1msEvent(void)
 			F_Service_SEND = 1;
 		}
 	}
-
-#if (EC_EXTWD_SUPPORT)
-	ResetExternalWDT();
-#endif
-#if (ESPI_INTERFACE_SUPPORT)
-	//-------------------------------------------------------------------------
-	// eSPI Interface Control
-	//-------------------------------------------------------------------------
-	//EC_Chk_eSPI_BootLoad();
-
-	if (IS_RSMRST_HI())
-	{
-		//Process_eSPI_OOB_Data();
-		//EC_ACK_eSPI_SUS_WARN();
-		EC_ACK_eSPI_Reset();
-	}
-
-	if (SystemIsS0)
-	{
-		EC_Chk_eSPI_Pltrst();
-	}
-
-#endif
-#ifdef SMBUS_CENTER_SUPPORT
-	SMBusCenter();
-#endif
 }
 
 /**
@@ -499,6 +465,19 @@ void Timer5msEvent(void)
 	Hook_Timer5msEvent();
 }
 
+
+void Timer5msEventA(void)
+{
+	Timer5msEvent();
+}
+
+
+void Timer5msEventB(void)
+{
+	Timer5msEvent();
+}
+
+
 /**
  * ****************************************************************************
  * 10ms service function A
@@ -512,6 +491,14 @@ void Timer5msEvent(void)
 void Timer10msEventA(void)
 {
 	Hook_Timer10msEventA();
+#if KB_OS_INIT_DELAY
+
+	if (u8GetKbbufDelay)
+	{
+		u8GetKbbufDelay--;
+	}
+
+#endif
 }
 
 /**
@@ -528,6 +515,11 @@ void Timer10msEventB(void)
 {
 	Hook_Timer10msEventB();
 }
+
+void Timer10msEventC(void)
+{
+}
+
 
 
 /**

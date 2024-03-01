@@ -16,7 +16,7 @@
 	extern void RtkPDHPAltModeHandler(UINT8 port);
 	extern void UsbcHpAltSetModeEnter(UINT8 port);
 	extern void UsbcHpAltSetModeExit(UINT8 port);
-	extern void PD_Proc_VDMMsgReceive(UINT8 port, UINT8 vdm_msg_len , UINT8 *vdm_msg);
+	extern void PD_Proc_VDMMsgReceive(UINT8 port, UINT8 vdm_msg_len, UINT8 *vdm_msg);
 	extern void rt_pd_send_vdm_cmd_success(UINT8 port);
 	extern void rt_pd_send_vdm_cmd_error_chk(UINT8 port);
 	extern void rt_pd_get_vdm_cmd_error_chk(UINT8 port);

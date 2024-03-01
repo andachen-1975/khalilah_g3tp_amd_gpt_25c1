@@ -12,7 +12,7 @@
 #ifndef OEM_PMC3_H
 #define OEM_PMC3_H
 
-extern void service_pci4(void);
+extern void service_pm3(void);
 extern void PMC3Output(UINT8 value);
 extern void PMC3SetDataCounter(UINT8 cunt);
 

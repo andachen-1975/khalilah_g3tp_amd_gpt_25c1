@@ -114,18 +114,6 @@ void service_pci2f(void)
 				/* Load command */
 				PM1Cmd  = PM1DI;
 				PM1Step =0x00;
-
-				if (PM1Cmd == 0x83)
-				{
-					/* burst disable */
-					ACPI_Cmd_83();
-				}
-				else if (PM1Cmd == 0x82)
-				{
-					/* burst enable */
-					ACPI_Cmd_82();
-				}
-
 				Hook_66PortDebug();
 
 				if (PM1Cmd == 0x80)
@@ -135,6 +123,16 @@ void service_pci2f(void)
 				else if (PM1Cmd == 0x81)
 				{
 					ACPI_Cmd_81();
+				}
+				else if (PM1Cmd == 0x82)
+				{
+					/* burst enable */
+					ACPI_Cmd_82();
+				}
+				else if (PM1Cmd == 0x83)
+				{
+					/* burst disable */
+					ACPI_Cmd_83();
 				}
 				else if (PM1Cmd == 0x84)
 				{
@@ -154,21 +152,21 @@ void service_pci2f(void)
 
 				if (PM1Step!=0x00)
 				{
-					if (PM1Cmd == 0x82)
-					{
-						ACPI_Cmd_82Data();
-					}
-					else if (PM1Cmd == 0x83)
-					{
-						ACPI_Cmd_83Data();
-					}
-					else if (PM1Cmd == 0x80)
+					if (PM1Cmd == 0x80)
 					{
 						ACPI_Cmd_80Data();
 					}
 					else if (PM1Cmd == 0x81)
 					{
 						ACPI_Cmd_81Data();
+					}
+					else if (PM1Cmd == 0x82)
+					{
+						ACPI_Cmd_82Data();
+					}
+					else if (PM1Cmd == 0x83)
+					{
+						ACPI_Cmd_83Data();
 					}
 					else if (PM1Cmd == 0x84)
 					{
@@ -378,10 +376,11 @@ void ACPI_Cmd_92(void)
 	PM1Step = 0x02;
 }
 
-/**PM1Step
+/**
  * ****************************************************************************
  * Handle ACPI command 93h.
  * Oem function of writing EC external ram
+
  *
  * @return
  *
@@ -424,7 +423,7 @@ void ACPI_Cmd_BB(void)
 void ACPI_Cmd_DC(void)
 {
 	HINSTC2 = (BIT4 + BIT5);
-	Fan1FullOn();                // for 8500
+	Fan1FullOn();
 	Fan2FullOn();
 	ITE_Flash_Utility();
 }
@@ -608,56 +607,21 @@ void ACPI_Cmd_92Data(void)
  * ****************************************************************************
  */
 void ACPI_Cmd_93Data(void)
+
 {
-	switch (PM1Step)
+	if (PM1Step == 0x03)
 	{
-	case 0x03 :
 		/* address high */
-		PM1Data2=PM1Data;
-		break;
-
-	case 0x02 :
-		/* address low */
-		PM1Data1=PM1Data;
-		break;
-
-	case 0x01 :
-		/*
-		 * Mask for WPCU can't run by 93h data
-		 */
-		Write_External_Ram();
-		break;
+		PM1Data2 = PM1Data;
 	}
-}
-
-void ACPI_Cmd_97Data(void)
-{
-	if (PM1Step == 1)
+	else if (PM1Step == 0x02)
 	{
-		switch (PM1Data)
-		{
-		case 0x01:
-			break;
-
-		case 0x02:
-			break;
-
-		case 0x03:
-			break;
-
-		case 0x04:
-			SET_MASK(u8KBLed_Event,TP_work_onoff);
-			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
-			u8KBLed_Timer= 0;
-			break;
-
-		case 0x05:
-			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
-			break;
-
-		default:
-			break;
-		}
+		/* address low */
+		PM1Data1 = PM1Data;
+	}
+	else if (PM1Step == 0x01)
+	{
+		Write_External_Ram();
 	}
 }
 
@@ -765,6 +729,7 @@ BYTE CheckBurstMode(void)
 			BurstModeInstructionDelay--;
 			/* Delay 15.26 us */
 			WNCKR = 0x00;
+			WNCKR = 0x00;
 		}
 	}
 
@@ -819,214 +784,4 @@ void ACPI_Gen_Int(BYTE Qevent)
 		EnableAllInterrupt();
 	}
 }
-
-#if 0 /* use ACPI_Cnd_8x ... */
-/**
- * ****************************************************************************
- * The function of processing 62 port data
- *
- * @return
- *
- * @parameter
- *
- * @note
- *
- * ****************************************************************************
- */
-BYTE Core_62Port(BYTE p_PM1Cmd)
-{
-	if (p_PM1Cmd == 0x80)
-	{
-		if (PM1Step == 1)
-		{
-			SendFromAcpi(Hook_ReadMapECSpace(PM1Data));
-			ECCheckBurstMode = 0;
-		}
-
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x81)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-
-		if (PM1Step == 2)
-		{
-			PM1Data1 = PM1Data;
-		}
-		else if (PM1Step == 1)
-		{
-			Hook_WriteMapECSpace(PM1Data1, PM1Data);
-			ECCheckBurstMode = 0;
-		}
-
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x82)
-	{
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x83)
-	{
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x84)
-	{
-		return FALSE;
-	}
-
-	return TRUE;
-#if 0
-
-	switch (p_PM1Cmd)
-	{
-	case 0x80:
-		ACPI_Cmd_80Data();
-		break;
-
-	case 0x81:
-		ACPI_Cmd_81Data();
-		break;
-
-	case 0x82:
-		ACPI_Cmd_82Data();
-		break;
-
-	case 0x83:
-		ACPI_Cmd_83Data();
-		break;
-
-	case 0x84:
-		ACPI_Cmd_84Data();
-		break;
-
-	case 0x92:
-		ACPI_Cmd_92Data();
-		break;
-
-	case 0x93:
-		ACPI_Cmd_93Data();
-		break;
-
-	default:
-		break;
-	}
-
-#endif
-}
-#endif /* use ACPI_Cnd_8x ... */
-
-#if 0 /* use ACPI_Cnd_8x ... */
-/**
- * ****************************************************************************
- * The function of processing 66 port command.
- *
- * @return
- *
- * @parameter
- *
- * @note
- *
- * ****************************************************************************
- */
-BYTE Core_66Port(BYTE p_PM1Cmd)
-{
-	if (p_PM1Cmd == 0x80)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		PM1Step = 0x01;
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x81)
-	{
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		PM1Step = 0x02;
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x82)
-	{
-		/* PM1STS.4 Set Burst mode flag */
-		SET_MASK(PM1STS,BURST);
-		/* Get Burst Acknowledge byte to send to Host. */
-		SendFromAcpi(0x90);
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x83)
-	{
-		/* PM1STS.4 Set Burst mode flag */
-		CLEAR_MASK(PM1STS,BURST);
-		/* Clear Burst bit in secondary Host interface status register. */
-		ACPI_Gen_Int(ACPI_CMD_SCI);
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0x84)
-	{
-		SendFromAcpi(uEC_QEvent.SCI_Event);
-		CLEAR_MASK(PM1STS, SCIEVT);
-		uEC_QEvent.SCI_Event = 0x00;
-		return FALSE;
-	}
-
-	if (p_PM1Cmd == 0xDC)
-	{
-		ITE_Flash_Utility();
-		return FALSE;
-	}
-
-	return TRUE;
-#if 0
-
-	switch (p_PM1Cmd)
-	{
-	case 0x80:
-		ACPI_Cmd_80();
-		break;
-
-	case 0x81:
-		ACPI_Cmd_81();
-		break;
-
-	case 0x82:
-		ACPI_Cmd_82();
-		break;
-
-	case 0x83:
-		ACPI_Cmd_83();
-		break;
-
-	case 0x84:
-		ACPI_Cmd_84();
-		break;
-
-	case 0x92:
-		ACPI_Cmd_92();
-		break;
-
-	case 0x93:
-		ACPI_Cmd_93();
-		break;
-
-	case 0xDC:
-		ACPI_Cmd_DC();
-		break;
-
-	case 0xF0:
-		ACPI_Cmd_F0();
-		break;
-
-	default:
-		break;
-	}
-
-#endif
-}
-#endif /* use ACPI_Cnd_8x ... */
-
 

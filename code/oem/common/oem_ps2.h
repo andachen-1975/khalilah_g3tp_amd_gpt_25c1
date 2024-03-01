@@ -22,16 +22,18 @@ extern BYTE Hook_DisableInternalTB(void);
 
 extern void Hook_service_ps2(BYTE ps2_channel, BYTE ps2_data);
 extern void Hook_DisablePS2Port_0(void);
-extern void Hook_DisablePS2Port_1(void);
-extern void Hook_DisablePS2Port_2(void);
+//extern void Hook_DisablePS2Port_1(void);
+//extern void Hook_DisablePS2Port_2(void);
 extern void Hook_EnablePS2Port_0(void);
-extern void Hook_EnablePS2Port_1(void);
-extern void Hook_EnablePS2Port_2(void);
+//extern void Hook_EnablePS2Port_1(void);
+//extern void Hook_EnablePS2Port_2(void);
 extern void Hook_TPOnlyLowLevelFunc(void);
 extern void ECControlTP(void);
 extern void CheckTPOnOff(void);
 extern void TPOffCheck(void);
 extern void ChkTouchpadVendor(void);
+BYTE oem_check_ps2_in_Sx(BYTE channel);
+
 
 
 #endif

@@ -14,11 +14,8 @@
  */
 /* 2ms */
 #define T_ACPI_BurstTime 2
-//#define ExTimerOverflow 0x01
-#define ExTimerNoOverflow 0x02
-
-#define T_EC_WAIT_TIMER_OVERFLOW    0x01
-#define T_EC_WAIT_TIMER_NOF         0x02
+#define ExTimerOverflow 		0x01
+#define ExTimerNoOverflow 		0x02
 
 /*
  * ****************************************************************************
@@ -45,12 +42,6 @@ void ReEnableExtTimer2(void);
 void ReCntExternalTimer3(void);
 void DisableExternalTimer3(void);
 void InitExternalTimer3(UINT32 et3_time);
-
-
-#define EnableECWaitTimer			Enable_ETimer_T
-#define StopECWaitTimer				Stop_ETimer_T
-#define CheckECWaitTimerOveflow		Check_ETimer_T_Overflow
-
 
 
 #endif

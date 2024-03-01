@@ -84,8 +84,8 @@ const sREG_INIT_DEF reg_init_table[] =
 	{ &SWCBAHR,INIT_SWCBAHR     },
 	{ &SPCTRL2,0x20       		},
 
-	{ &RSTS,0x47               	},
-	{ &SPCTRL4,0x07            },      /* Reset From PWRSW8S */
+	//	{ &RSTS,0x47               	},
+	//	{ &SPCTRL4,0x07            },      /* Reset From PWRSW8S */
 
 #ifdef MIRROR_CODE_SUPPORT
 	{ &HINSTC2,0x30             },      /* For Host Indirect cycle /LPC memory cycle */
@@ -325,7 +325,7 @@ void UartMsgEnterMain(void)
  */
 void OemHWInitialize(void)
 {
-	ChangePLLFrequency(PLLFreqSetting01);
+	ChangePLLFrequency(ProjectPLLSetting);
 	InitECRegs();
 	LED_DimmingMode_Disable();
 	PWRLED1_PWM();
@@ -417,10 +417,14 @@ void OemFWInitialize(void)
 {
 	if (ExtendScanPin==0x02)    /* KSO16 and KSO17 are used. */
 	{
+#ifdef GPO_EXT_MATRIX
+
 		if (GPO_EXT_MATRIX)
 		{
 			ExtendScanPin++;
 		}
+
+#endif
 	}
 
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)

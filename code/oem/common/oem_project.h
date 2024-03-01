@@ -15,8 +15,6 @@
 
 
 #define ITE_RISCV_DBG
-
-
 /*
  * Project Setting
  */
@@ -24,6 +22,7 @@
 #define OPP_RPL						1
 #define OPP_ADLN					2
 #define OPP_JSL						3
+#define OEM_BALABALA				4
 
 //#define PROJECT_PLATFORM			OPP_LNL		/* EE is  */
 //#define PROJECT_PLATFORM			OPP_ARL		/* EE is  */
@@ -38,9 +37,30 @@
 
 //#define FORCE_BOARD
 
-/*
- * OEM Project Config Table
- */
+
+/****************************************************************************
+ *
+ *
+ *  PROJECT CONFIG
+ *
+ *
+*****************************************************************************/
+
+//#define EC_FORMAL_RELEASE
+//#define BIOS_32M_SUPPORT					/* Define : 4-bytes address of BIOS ROM */
+
+
+#define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
+#define PLATFORM_ID					INTEL_PLATFORM
+#define HP_CONNECTEDSTANDBY			/* Define : Support intel Connected Standby */
+//#define HP_NEW_PWRBTN_SUPPORT
+//#define HP_SMARTAMP               						/* support TPS2555 Smart Amp feature!! */
+#define DISABLE_PWRBTNRST_BY_LID	TRUE
+#define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
+
+
+
+
 #define CONFIG_ESPI_INTERFACE
 
 #ifdef CONFIG_ESPI_INTERFACE
@@ -55,123 +75,28 @@
 
 #endif /*CONFIG_ESPI_INTERFACE*/
 
-/*
- * Release EC selection
- */
-//#define EC_FORMAL_RELEASE
-//#define BIOS_32M_SUPPORT					/* Define : 4-bytes address of BIOS ROM */
-
-/*
- * ITE EC Version define
- */
+/****************************************************************************
+ *
+ *
+ *  EC SMBUS
+ *
+ *
+*****************************************************************************/
 #define SMBUS_CENTER_SUPPORT  				/* Define : for SMBus service center */
 //#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
+//#define SMCLK2_PIN_SEL_SUPPORT      			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
+
+#define SMBUS4_SUPPORT        			/* Define : Support SMBUS channel D */
+#define SMBUS5_SUPPORT        			/* Define : Support SMBUS channel E */
+
+/****************************************************************************
+ *
+ *
+ *  EC basic function support ,amost no change
+ *
+ *
+*****************************************************************************/
 #define GPIO_VOLT_SEL_SUPPORT				/* Select GPIO voltage 1.8V or 3.3V */
-//#define WAIT_ITE_DEBUG					/* Define : function need debug */
-
-/*
- * Project Select Table (only select one Project)
- */
-#define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
-#define PLATFORM_ID					INTEL_PLATFORM
-#define SMCLK2_PIN_SEL_SUPPORT      		/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
-//#define SMBUS4_SUPPORT        			/* Define : Support SMBUS channel 4 */
-#define MIRROR_CODE_SUPPORT             	/* Define : Support iTE mirror code : download from BIOS flash*/
-//#define MIRROR_WRITEONCE_SUPPORT
-#define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
-#define HP_CONNECTEDSTANDBY					/* Define : Support intel Connected Standby */
-
-//#define HP_NEW_PWRBTN_SUPPORT
-//#define HP_SMARTAMP               		/* support TPS2555 Smart Amp feature!! */
-#define BBK_CHECKSUM_SUPPORT
-#define BBK_PROTECT_SUPPORT
-#define DISABLE_PWRBTNRST_BY_LID	TRUE
-#define SMBUS0_SUPPORT				TRUE	/* PS/2 CH2 change to SMBUS #0 */
-//*****************************************************************************
-/* EC Firmware OEM Version */
-//*****************************************************************************
-/* String */
-//#define _BUILD_MUFG   			"ITE Tech. Inc. $"
-//#define _BUILD_MODEL  			"Intel ICL vs WHL HDK$"
-//#define _BUILD_GUEST  			"Intel$"
-//#define _BUILD_BOARD  			"A0$"
-#define _BUILD_ECVER0   			'0'
-#define _BUILD_ECVER1   			'.'
-#define _BUILD_ECVER2   			'0'
-#define _BUILD_ECVER3   			'A'
-#define _BUILD_ECVER4   			'.'
-#define _BUILD_ECVER5   			'T'
-#define _BUILD_ECVER6   			'0'
-#define _BUILD_ECVER7   			'1'
-
-/* Values */
-#define _EC_MAIN_VER    			0x00	/* = MAIN Version 	*/
-#define _EC_SUB_VER     			0x0A    /* = SUB Version	*/
-#define _EC_TEST_VER    			0x01    /* = TEST Version	*/
-#define _EC_CODING_VER  			0x00    /* = CODING Version	*/
-
-//*****************************************************************************
-// ec pll setting
-//*****************************************************************************
-
-
-#define PLLFreqSetting01        0x01    // 18 MHZ PLL frequency
-#define PLLFreqSetting03        0x03    // 32.3 MHZ PLL frequency
-#define PLLFreqSetting07        0x07    // 64.5 MHZ PLL frequency
-#define PLLFreqSetting09        0x09    // 48Mhz MHZ PLL frequency
-
-
-#define ProjectPLLSetting		PLLFreqSetting07
-
-
-//*****************************************************************************
-// Kernel code feature
-//*****************************************************************************
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++///Q
-// ITE EC Function define
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++///Q
-//-----------------------------------------------------------------------------------
-// To select what EC chip internal flash size (128KB / 256KB) is used (e.g IT5570) to let
-// code mirror correct
-// Note:
-// (1) It is necessary to modify .\build\ba.bat to select
-//     what make and linker file is activated
-// (2) Select the correct make and linker file to make sure that
-//     EC binary file size to meet 128KB / 256KB
-//-----------------------------------------------------------------------------------
-#define EC_128KB					0
-#define EC_256KB					1
-#define EC_CODE_SIZE				EC_256KB
-
-#define IS_EFLASH_256()		(EC_CODE_SIZE == EC_256KB)
-#define IS_EFLASH_128()		(EC_CODE_SIZE == EC_128KB)
-
-//----------------------------------------------------
-#ifdef MIRROR_WRITEONCE_SUPPORT
-	#define BBkMirrorSize               0x00  	/* Mirror Size (0x7F = 128 KB) */
-#else
-
-	#if (EC_CODE_SIZE == EC_128KB)
-		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
-	#elif (EC_CODE_SIZE == EC_256KB)
-		#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */
-	#endif
-
-#endif /*MIRROR_WRITEONCE_SUPPORT*/
-
-#if (PLATFORM_ID == INTEL_PLATFORM)
-	#define PECI_SUPPORT                        /* Define : support PECI function */
-	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
-	//#define AMD_GPU_POWER_CONTROL
-	#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
-
-	#ifdef CONFIG_ESPI_INTERFACE
-		#define OOB_PECI_SUPPORT
-	#endif
-
-#else	/* AMD_PLATFORM */
-	#define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
-#endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /*
  * Base address select 0x00:2E/2F 0x01:4E/4F 0x02:User define
@@ -193,14 +118,85 @@
 	#define INIT_I2EC    				0x03   	/* Enable I2EC R/W */
 #endif /*EC_FORMAL_RELEASE*/
 
-/*
- * OEM Configuration
- */
-#define SUPPORT_LPC_PMIO_CONTROL    TRUE
-#define SUPPORT_PWRBTN_SCANCODE     FALSE
-#define SUPPORT_PWRBTN_OVR_MODE     FALSE
 
-/* ITE EC Function Setting and selection */
+/****************************************************************************
+ *
+ *
+ *  EC Firmware OEM Version
+ *
+ *
+*****************************************************************************/
+
+
+//#define _BUILD_MUFG   			"ITE Tech. Inc. $"
+//#define _BUILD_MODEL  			"Intel ICL vs WHL HDK$"
+//#define _BUILD_GUEST  			"Intel$"
+//#define _BUILD_BOARD  			"A0$"
+#define _BUILD_ECVER0   			'0'
+#define _BUILD_ECVER1   			'.'
+#define _BUILD_ECVER2   			'0'
+#define _BUILD_ECVER3   			'A'
+#define _BUILD_ECVER4   			'.'
+#define _BUILD_ECVER5   			'T'
+#define _BUILD_ECVER6   			'0'
+#define _BUILD_ECVER7   			'1'
+
+/* Values */
+#define _EC_MAIN_VER    			0x00	/* = MAIN Version 	*/
+#define _EC_SUB_VER     			0x0A    /* = SUB Version	*/
+#define _EC_TEST_VER    			0x01    /* = TEST Version	*/
+#define _EC_CODING_VER  			0x00    /* = CODING Version	*/
+
+/****************************************************************************
+ *
+ *
+ * ec pll setting
+ *
+ *
+*****************************************************************************/
+
+#define PLLFreqSetting01        0x01    // 18 MHZ PLL frequency
+#define PLLFreqSetting03        0x03    // 32.3 MHZ PLL frequency
+#define PLLFreqSetting07        0x07    // 64.5 MHZ PLL frequency
+#define PLLFreqSetting09        0x09    // 48Mhz MHZ PLL frequency
+
+
+#define ProjectPLLSetting		PLLFreqSetting07
+
+
+/****************************************************************************
+ *
+ *
+ * EC eflash /mirror /signatural setting
+ *
+ *
+*****************************************************************************/
+
+#define MIRROR_CODE_SUPPORT             			/* Define : Support iTE mirror code : download from BIOS flash*/
+#define BBK_CHECKSUM_SUPPORT
+//#define BBK_PROTECT_SUPPORT
+//#define MIRROR_WRITEONCE_SUPPORT
+
+#define EC_128KB					0
+#define EC_256KB					1
+#define EC_CODE_SIZE				EC_256KB
+
+#define IS_EFLASH_256()		(EC_CODE_SIZE == EC_256KB)
+#define IS_EFLASH_128()		(EC_CODE_SIZE == EC_128KB)
+
+
+#ifdef MIRROR_WRITEONCE_SUPPORT
+	#define BBkMirrorSize               0x00  	/* Mirror Size (0x7F = 128 KB) */
+#else
+
+	#if (EC_CODE_SIZE == EC_128KB)
+		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
+	#elif (EC_CODE_SIZE == EC_256KB)
+		#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */
+	#endif
+
+#endif /*MIRROR_WRITEONCE_SUPPORT*/
+
 
 #ifdef CONFIG_ESPI_INTERFACE
 	#define EC_Signature_7th 0xA4 				/* eSPI */
@@ -215,9 +211,41 @@
 	#define EC_Signature_Addr 			0xAA
 #endif
 
-/*
+
+/****************************************************************************
+ *
+ *
+ * INTEL / AMD PLATFORM SETTING
+ *
+ *
+*****************************************************************************/
+
+
+
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	#define PECI_SUPPORT                        /* Define : support PECI function */
+	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
+	//#define AMD_GPU_POWER_CONTROL
+	#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
+
+	#ifdef CONFIG_ESPI_INTERFACE
+		#define OOB_PECI_SUPPORT
+	#endif
+
+#else	/* AMD_PLATFORM */
+	#define AMD_MODERNSTANDBY_SUPPORT	FALSE
+	#define AMD_THERMAL_SUPPORT         FALSE  	/* True : Support AMD VGA thermal sensor */
+#endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
+
+
+
+/****************************************************************************
+ *
+ *
  * PS2 interface
- */
+ *
+ *
+*****************************************************************************/
 #define PS2_interface				TRUE
 #define TouchPad_only       	    TRUE    /* True : Only touch pad device in this project */
 /*
@@ -227,51 +255,82 @@
 
 
 #if (TouchPad_only)
-	#define MULTIPLEX_MODE    		    FALSE   /* 1 : Support multiplexed modes. */
+	#define MultiplexedModes    		    FALSE   /* 1 : Support multiplexed modes. */
 	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #else
-	#define MULTIPLEX_MODE    		    TRUE    /* 1 : Support multiplexed modes. */
+	#define MultiplexedModes    		    TRUE    /* 1 : Support multiplexed modes. */
 	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #endif
 
-//#define ITPD_CONTROL_SUPPORT
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
 
-/*
+#define Hook_Func_DisableTP					/* hook function to oem check touch pad disable*/
+#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
+
+
+/****************************************************************************
+ *
+ *
  * Keyboard scan
- */
+ *
+ *
+ ****************************************************************************/
 //#define KB_FnStickKey           0       	/* True : for Fn stick key function */
 #define KB_HW_KeyScan                       /* To support hardward keyscan */
-#define GPO_EXT_MATRIX     			FALSE 	/* True : using GPO Pin scan keyboard */
-#define KSO1617_FORCE_GPIO    		0
-#define KB_CLICK_TWICE_WA          	FALSE   /* For HWSCAN */
-/*
- * change debounce
- * search key word : KB_DEBOUNCE_CHG
- * */
-#define KB_CLICK_TWICE_WA2          TRUE    /* For HWSCAN */
-/*
- * key double click debounce under 35ms
- * search key word : KB_DBDEBOUNCE_CHG
- */
 
-/*
- * Debug function
- */
-/*
- * UART debug interface
- */
-//#define UART_DEBUG
-
-#ifdef UART_DEBUG
-	#define UART_SMBUS_DEBUG	        FALSE
+#ifdef KB_HW_KeyScan
+	#define KB_CLICK_TWICE_DEBOUNCE		35		/* ignore same key in 35 ms */
 #else
-	#define UART_SMBUS_DEBUG	        FALSE
+	#define GPO_EXT_MATRIX     			FALSE 	/* True : for sw scan ,using GPO Pin scan keyboard */
+	#if (GPO_EXT_MATRIX)
+		#define GPOKeyPin1H		        SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
+		#define GPOKeyPin1L		        CLEAR_MASK(GPDRF,BIT(0))
+		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0
+	#endif
+#endif
+#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
+
+
+/*delay get keyboard buf when os init/disable/enable kb (AD/AE) */
+#define KB_OS_INIT_DELAY				TRUE
+
+//Tag OEMCheckInKernal
+//REMOVE¡@KB_CLICK_TWICE_WA
+//REMOVE¡@KB_CLICK_TWICE_WA2
+
+
+#define Support_IO_KeyBoard				FALSE
+
+
+#if (Support_IO_KeyBoard)
+	#define SUPPORT_SERVICE_SCAN_EXTEND		TRUE
+
+	/*select external key type */
+	#define IOKB_USE_IT8300					FALSE
+	#define IOKB_USE_IT8308					FALSE
+	#define IOKB_USE_GPIO					FALSE
+	#if (IOKB_USE_IT8300 + IOKB_USE_IT8308 + IOKB_USE_GPIO != 1)
+		#error "Exactly one of external key source should be defined"
+	#endif
 #endif
 
-/*
+
+
+
+
+
+/****************************************************************************
+ *
+ *
  * OEM support function selection
- */
+ *
+ *
+ ****************************************************************************/
+
+#define SUPPORT_LPC_PMIO_CONTROL    TRUE
+#define SUPPORT_PWRBTN_SCANCODE     FALSE
+#define SUPPORT_PWRBTN_OVR_MODE     FALSE
+
 
 /*
  * HP feature
@@ -413,9 +472,15 @@
 
 
 
-//-----------------------------------------------------------------------------
-// PD ctrl
-//-----------------------------------------------------------------------------
+
+/****************************************************************************
+ *
+ *
+ * USB C /PD Support
+ *
+ *
+ ****************************************************************************/
+
 #define TYPEC_PD_SUPPORT			TRUE	// True : support TI PD Controller
 //--------------------------
 #define NONE_PD						0
@@ -566,6 +631,8 @@
 #define HDMI_ON_LID_CLOSE_SUPPORT	FALSE
 
 
+
+
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash
 //-----------------------------------------------------------------------------
@@ -575,11 +642,26 @@
 #else
 	#define EC_ROM_LOG_SHUTDOWN_CODE	TRUE
 #endif
+
+
+/****************************************************************************
+
+ * Debug function
+
+ ****************************************************************************/
+
+//#define UART_DEBUG
+
+#ifdef UART_DEBUG
+	#define UART_SMBUS_DEBUG	        FALSE
+#else
+	#define UART_SMBUS_DEBUG	        FALSE
+#endif
+
 //-----------------------------------------------------------------------------
 // OEM Debug selection
 // Note : All default should be disable
 //-----------------------------------------------------------------------------
-#define EC_PS2_OFF_SUPPORT       	FALSE	// True : Disable PS2 interface
 #define EC_S3_FASTBOOT_SUPPORT      FALSE	// True : EC wakes up system from S3 automatic
 #define EC_S4S5_FASTBOOT_SUPPORT    FALSE	// True : EC wakes up system from S4 or S5 automatic
 #define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.

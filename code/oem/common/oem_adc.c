@@ -272,21 +272,37 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	 */
 	switch (adcCh)
 	{
-	case 0 : GPCRI0 = ALT;  break;
+	case 0 :
+		GPCRI0 = ALT;
+		break;
 
-	case 1 : GPCRI1 = ALT;  break;
+	case 1 :
+		GPCRI1 = ALT;
+		break;
 
-	case 2 : GPCRI2 = ALT;  break;
+	case 2 :
+		GPCRI2 = ALT;
+		break;
 
-	case 3 : GPCRI3 = ALT;  break;
+	case 3 :
+		GPCRI3 = ALT;
+		break;
 
-	case 4 : GPCRI4 = ALT;  break;
+	case 4 :
+		GPCRI4 = ALT;
+		break;
 
-	case 5 : GPCRI5 = ALT;  break;
+	case 5 :
+		GPCRI5 = ALT;
+		break;
 
-	case 6 : GPCRI6 = ALT;  break;
+	case 6 :
+		GPCRI6 = ALT;
+		break;
 
-	case 7 : GPCRI7 = ALT;  break;
+	case 7 :
+		GPCRI7 = ALT;
+		break;
 	}
 
 	/*
@@ -317,12 +333,12 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	/* Keep data buffer enable */
 	ADCGCR |= 0x80;
 	/* setup 80ms timeout */
-	EnableECWaitTimer(80);
+	Enable_ETimer_T(80);
 
 	/* Wait ADC data valid */
-	while (IS_MASK_CLEAR(VCH0CTL,DATVAL) && (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF));
+	while (IS_MASK_CLEAR(VCH0CTL,DATVAL) && (Check_ETimer_T_Overflow()==ExTimerNoOverflow));
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 	*adcVal = (VCH0DATM*0xFF)+VCH0DATL;
 	VCH0CTL=0x1F;
 	/* Keep data buffer disable */
@@ -330,21 +346,37 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 
 	switch (adcCh)
 	{
-	case 0 : GPCRI0 = INPUT;  break;
+	case 0 :
+		GPCRI0 = INPUT;
+		break;
 
-	case 1 : GPCRI1 = INPUT;  break;
+	case 1 :
+		GPCRI1 = INPUT;
+		break;
 
-	case 2 : GPCRI2 = INPUT;  break;
+	case 2 :
+		GPCRI2 = INPUT;
+		break;
 
-	case 3 : GPCRI3 = INPUT;  break;
+	case 3 :
+		GPCRI3 = INPUT;
+		break;
 
-	case 4 : GPCRI4 = INPUT;  break;
+	case 4 :
+		GPCRI4 = INPUT;
+		break;
 
-	case 5 : GPCRI5 = INPUT;  break;
+	case 5 :
+		GPCRI5 = INPUT;
+		break;
 
-	case 6 : GPCRI6 = INPUT;  break;
+	case 6 :
+		GPCRI6 = INPUT;
+		break;
 
-	case 7 : GPCRI7 = INPUT;  break;
+	case 7 :
+		GPCRI7 = INPUT;
+		break;
 	}
 
 	/* Disable ADC module */

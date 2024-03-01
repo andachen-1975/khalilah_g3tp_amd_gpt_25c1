@@ -262,7 +262,7 @@ UINT8 PD_HPAlt_GetVWire(UINT8 port)
 /*
  *
  */
-UINT8 PD_HPAlt_SetVWire(UINT8 port , UINT8 OPCode ,UINT8 INDEX , UINT8 DATA0, UINT8 DATA1)
+UINT8 PD_HPAlt_SetVWire(UINT8 port, UINT8 OPCode,UINT8 INDEX, UINT8 DATA0, UINT8 DATA1)
 {
 	// SYNC STATUS
 	UINT8 ret = 0;
@@ -304,7 +304,7 @@ void PD_HPAlt_SetPwrBtnEnable(UINT8 port)
 		return ;
 	}
 
-	PD_HPAlt_SetVWire(port , HP_ALT_VW_OP_ONESHOT ,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
+	PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ONESHOT,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_pwrbtn;
 	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn);
 }
@@ -526,7 +526,7 @@ Offset(Bit)	Field	Size(Bits)
 	�K
 	�K
 ***************************/
-void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len ,UINT8 *vdm_msg)
+void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 {
 	UINT16 SVID;
 	UINT8 VDMCmd;

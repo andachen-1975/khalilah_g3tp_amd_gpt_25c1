@@ -19,7 +19,7 @@ enum _SPI_ModeSetting_enum
 	SPI_Mode_0  = 0x00,  //00  SSCK Low -> Idle mode , Latch Rising edge
 	SPI_Mode_1  = 0x20,  //01  SSCK Low -> Idle mode , Latch Falling edge
 	SPI_Mode_2  = 0x40,  //02  SSCK High -> Idle mode , Latch Rising edge
-	SPI_Mode_3  = 0x60 , //03  SSCK High -> Idle mode , Latch Falling edge
+	SPI_Mode_3  = 0x60,  //03  SSCK High -> Idle mode , Latch Falling edge
 };
 
 #define SCKFREQ2 BIT(4)

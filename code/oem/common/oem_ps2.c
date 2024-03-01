@@ -35,6 +35,7 @@
 #ifdef ITPD_DRIVER_ACK_SUPPORT
 void Hook_ECRespondtoMouseDriver(void)
 {
+#if 0
 	UINT8 ack,ack1,ack2,ack3;
 	Cmd_A8();
 	ResetMSPendingData();
@@ -214,6 +215,7 @@ void Hook_ECRespondtoMouseDriver(void)
 	ClaerPS2IFPendingEvent();
 	AUX_SCAN_INDEX_HS = 0x00;
 #endif
+#endif
 }
 #endif
 // ----------------------------------------------------------------------------
@@ -231,21 +233,7 @@ void Hook_DisablePS2Port_0(void)
 	DisablePS2Port_0();
 }
 
-// ----------------------------------------------------------------------------
-// Disable port 1 ( send 0xF5 command to device)
-// ----------------------------------------------------------------------------
-void Hook_DisablePS2Port_1(void)
-{
-	DisablePS2Port_1();
-}
 
-// ----------------------------------------------------------------------------
-// Disable port 2 ( send 0xF5 command to device)
-// ----------------------------------------------------------------------------
-void Hook_DisablePS2Port_2(void)
-{
-	DisablePS2Port_2();
-}
 
 // ----------------------------------------------------------------------------
 // Enable port 0 ( send 0xF4 command to device)
@@ -255,21 +243,7 @@ void Hook_EnablePS2Port_0(void)
 	EnablePS2Port_0();
 }
 
-// ----------------------------------------------------------------------------
-// Enable port 1 ( send 0xF4 command to device)
-// ----------------------------------------------------------------------------
-void Hook_EnablePS2Port_1(void)
-{
-	EnablePS2Port_1();
-}
 
-// ----------------------------------------------------------------------------
-// Enable port 0 ( send 0xF4 command to device)
-// ----------------------------------------------------------------------------
-void Hook_EnablePS2Port_2(void)
-{
-	EnablePS2Port_2();
-}
 
 // ----------------------------------------------------------------------------
 //
@@ -298,6 +272,12 @@ BYTE Hook_DisableInternalTB(void)
 	BYTE result;
 #if (TouchPad_only)                 // For Touchpad only project.
 	result = InternalTB_Enable;     // return internal tb enable or disable here by condition.
+
+	if (IS_MASK_SET(u8Event_Status,evt_lid))
+	{
+		result = InternalTB_Disable;
+	}
+
 #else
 	result = InternalTB_Enable;     // Always return Internal TB is Enabled here.
 #endif
@@ -318,12 +298,12 @@ void ECControlTP(void)
 				if (IS_MASK_SET(u8Event_Status,evt_lid))
 				{
 					TP_EN_OFF_Low();						//enable TP wake
-					SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);	 		//0: already send
+					SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);			//0: already send
 				}
 				else if (IS_MASK_CLEAR(u8Event_Status,evt_kbc_disable))
 				{
 					TP_EN_OFF_High();						//enable TP wake
-					CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);	 	//0: already send
+					CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);		//0: already send
 				}
 			}
 		}
@@ -352,73 +332,61 @@ void ECControlTP(void)
 	}
 }
 
-// ----------------------------------------------------------------------------
-//
-// ----------------------------------------------------------------------------
-#ifdef ITPD_CONTROL_SUPPORT
-void CheckTPOnOff(void)
+
+
+BYTE oem_check_ps2_in_Sx(BYTE channel)
 {
-	if (MouseDriverIn)
+#if 0
+
+	if (SystemIsS3 || SystemIsDS3)         // S3
 	{
-		if (IS_MASK_SET(DeviceStatus, TP_ON_Check))
+		/*
+		#ifdef HP_GSensor
+				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
+		#else
+				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+		#endif
+		*/
+		if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+			//moMo [Add] 20141121_1-
+			//moMo [Add] 20150630_2-
 		{
-			if (u8Touchpad_Mode_Last!=u8TPD_Mode)
-			{
-				switch (u8TPD_Mode)
-				{
-				case F_TP_Enable:
-					if (IS_MASK_CLEAR(AuxFlags2[2], DEVICE_NEED_ENABLED))
-					{
-						EnablePS2Port_2();
-					}
-
-					break;
-
-				case F_TP_Disable:
-					if (IS_MASK_CLEAR(AuxFlags2[2], DEVICE_NEED_DISABLED))
-					{
-						DisablePS2Port_2();
-					}
-
-					break;
-				}
-
-				//u8Touchpad_Mode_Last = u8TPD_Mode;
-			}
-			else
-			{
-				CLEAR_MASK(DeviceStatus, TP_ON_Check);
-			}
-		}
-	}
-}
-
-// ----------------------------------------------------------------------------
-//
-// ----------------------------------------------------------------------------
-void TPOffCheck(void)
-{
-	if (TPACKCounter==0x00)
-	{
-		if (IS_MASK_SET(PSSTS1, SS)||IS_MASK_SET(PSSTS2, SS)||IS_MASK_SET(PSSTS3, SS)||PS2StartBit==1)
-		{
+			PowerOffClearTPPendingData();
+			SET_MASK(SysWakeSource, TP_Wake);
+			//PulseSBPowerButton();
 		}
 		else
 		{
-			if (IS_MASK_SET(DeviceStatus, TP_ON_Check))
-			{
-				if (MouseDriverIn)
-				{
-					if (IS_MASK_SET(AuxFlags2[2], DEVICE_NEED_DISABLED))
-					{
-						PS2DeviceInactive();
-					}
-				}
-			}
+			*asPS2Struct[channel].ps2ctrl=PS2_ReceiveMode;
+			SET_MASK(*asPS2Struct[channel].ps2ier, asPS2Struct[channel].ctrlbit);
 		}
+
+		return TRUE;
 	}
-}
+
 #endif
+
+	if (SystemIsS3 || SystemIsDS3)		   // S3
+	{
+		if (Hook_DisableInternalTB() == InternalTB_Disable)
+		{
+			PowerOffClearTPPendingData();
+			SET_MASK(u8Sys_Wake_Source, tpd_wake);
+		}
+		else
+		{
+			PS2ReceiveMode_OneChannel(channel, 0x00);
+		}
+
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+// ----------------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------------
 
 /*
  * Read Touchpad Vendor ID

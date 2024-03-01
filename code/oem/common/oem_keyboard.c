@@ -112,3 +112,118 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	return 0;
 }
 
+
+//
+//----------------------------------------------------------------------------
+// Return : 0xFF --> Send_Key function will be break; (no any scan code to host)
+//----------------------------------------------------------------------------
+BYTE OEM_Hook_Skip_Scan(BYTE event)
+{
+#ifdef OEMCheckInKernal
+#if(!INTEL_TEST_VER)
+
+	if (IS_MASK_SET(KBTPMISC, KBDisableBySensor)&&(event!=BREAK_EVENT))
+	{
+		return (0xFF);
+	}
+	//else if (IS_MASK_SET(sEVT_STATUS,evt_LID_TABLET)&&(event!=BREAK_EVENT))
+	else if (Read_LID_TABLET())
+#else
+	if (Read_LID_TABLET())
+#endif
+	{
+		return (0xFF);
+	}
+	else
+	{
+		return (0x00);
+	}
+
+#endif
+	return 0xff;
+}
+
+
+#if (HP_US3_KB_SUPPORT)
+UINT8 check_keyscan_buffer_enough(void)
+{
+	UINT8 pending_size = 0;
+	UINT8 result;
+	result = 0x00;
+
+	if (scan.kbf_head > scan.kbf_tail)
+	{
+		pending_size = (scan.kbf_tail + KBF_SIZE) - scan.kbf_head;
+	}
+	else
+	{
+		pending_size = scan.kbf_tail - scan.kbf_head;
+	}
+
+	if ((KBF_SIZE-pending_size) > 11)
+	{
+		result = 0x01;
+	}
+
+	return (result);
+}
+#endif
+
+
+
+#if (Support_GPIOKeyBoard)
+
+//KB_DEBUOUNCE_TEST
+//timer base 1ms
+#define IOdebounce	9	//ms
+void IOExtender_SwDebounce(void)
+{
+	BYTE i;
+
+	for (i = 0 ; i<8 ; i++)
+	{
+		if (IS_MASK_SET(IO_KeyRdTemp,BIT(i))!=IS_MASK_SET(IO_KeyRd,BIT(i)))
+		{
+			IO_DebounceCnt[i]++;
+
+			if (IO_DebounceCnt[i]>=IOdebounce)
+			{
+				F_Service_KEY = 1;
+				IO_DebounceCnt[i] = 0;
+				CLEAR_MASK(IO_KeyRd,BIT(i));
+
+				if (IS_MASK_SET(IO_KeyRdTemp,BIT(i)))
+				{
+					SET_MASK(IO_KeyRd,BIT(i));
+				}
+			}
+		}
+		else
+		{
+			IO_DebounceCnt[i] = 0;
+		}
+	}
+}
+
+
+void IOKey_Service(void)
+{
+	if (IS_MASK_CLEAR(PowerSeqFlag1, PCH_Power_On))
+	{
+		IO_KeyRd = 0xFF;
+		IO_KeyRdTemp = IO_KeyRd;
+		return;
+	}
+
+	IOExtender_SwDebounce();
+	IO_KeyRdTemp = 0xff;
+
+	if (Read_IOKey0())
+	{
+		CLEAR_MASK(IO_KeyRdTemp,BIT0);
+	}
+}
+
+#endif
+
+

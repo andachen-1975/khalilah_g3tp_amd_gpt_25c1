@@ -34,14 +34,18 @@ const sSMBus asSMBus[] =
 		&HOCTL_D, &TRASLA_D, &HOCMD_D, &HOSTA_D, &D0REG_D, &D1REG_D, &HOBDB_D,
 		&IER0, &ISR0, Int_SMBUS3, &PECERC_D
 	},
+#ifdef SMBUS4_SUPPORT
 	{
 		&HOCTL_E, &TRASLA_E, &HOCMD_E, &HOSTA_E, &D0REG_E, &D1REG_E, &HOBDB_E,
 		&IER20, &ISR20, Int_SMBUS4, &PECERC_E
 	},
+#endif
+#ifdef SMBUS5_SUPPORT
 	{
 		&HOCTL_F, &TRASLA_F, &HOCMD_F, &HOSTA_F, &D0REG_F, &D1REG_F, &HOBDB_F,
 		&IER20, &ISR20, Int_SMBUS5, &PECERC_E
 	},
+#endif
 
 };
 
@@ -61,10 +65,18 @@ const sResetSMBusS asResetSMBusS[] =
 		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF, (BIT6 + BIT7),
 		&SMBus3RecoverCunt
 	},
+#ifdef SMBUS4_SUPPORT
 	{
 		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH, (BIT1 + BIT2),
 		&SMBus4RecoverCunt
 	},
+#endif
+#ifdef SMBUS5_SUPPORT
+	{
+		&HOSTA_E, &HOCTL2_E, &SMBPCTL_E, &GPCRE0, &GPCRE7, &GPDRE, (BIT1 + BIT7),
+		&SMBus5RecoverCunt
+	},
+#endif
 };
 #endif
 
@@ -102,6 +114,22 @@ void DelayInact(void)
  */
 void ResetSMBus(BYTE Channel)
 {
+#ifndef SMBUS4_SUPPORT
+
+	if (Channel==SMbusCh4)
+	{
+		return;
+	}
+
+#endif
+#ifndef SMBUS5_SUPPORT
+
+	if (Channel==SMbusCh5)
+	{
+		return;
+	}
+
+#endif
 	SET_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
 	CLEAR_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
 	/* clear bits */
@@ -976,6 +1004,24 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	BYTE checksmbus;
 	/* Pre-set smbus interface can be used */
 	checksmbus = SMBus_CanUse;
+#ifndef SMBUS5_SUPPORT
+
+	if (channel==SMbusCh5)
+	{
+		checksmbus = SMBus_CanNotUse;			// Interface can't be used
+		return (checksmbus);					// return result
+	}
+
+#endif
+#ifndef SMBUS4_SUPPORT
+
+	if (channel==SMbusCh4)
+	{
+		checksmbus = SMBus_CanNotUse;			// Interface can't be used
+		return (checksmbus);					// return result
+	}
+
+#endif
 
 	/* SMBus interface is GPIO function */
 	if (CheckSMBusInterfaceIsALT(channel) == SMBusPin_GPIO)
@@ -988,7 +1034,7 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	{
 		if (accesstype == SMBus_AccessType_Fucn)
 		{
-#ifdef SMBusServiceCenterFunc
+#ifdef SMBUS_CENTER_SUPPORT	//SMBusServiceCenterFunc
 			/* Check smbus is in used or not. */
 			WaitSMBusCHxFree(channel);
 #endif
@@ -1117,9 +1163,9 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 		/* ================== WRITE ================== */
 		*asSMBus[bSMBusCh].SMBusBData = *bVarWr;        //Set data to host block data byte reg
 		*asSMBus[bSMBusCh].SMBusCTL = 0x5C;             // Start send (None interrupt)
-		EnableECWaitTimer(26);
+		Enable_ETimer_T(26);
 
-		while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)    // Not time out
+		while (Check_ETimer_T_Overflow()==ExTimerNoOverflow)    // Not time out
 		{
 			status = *asSMBus[bSMBusCh].SMBusSTA;       // Read SMBus Host Status
 
@@ -1147,7 +1193,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 					}
 					else                        // write block transaction done
 					{
-						EnableECWaitTimer(26);
+						Enable_ETimer_T(26);
 
 						if (bRdLength==0)
 						{
@@ -1181,7 +1227,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 			}
 		}
 
-		StopECWaitTimer();
+		Stop_ETimer_T();
 
 		if (!result)
 		{
@@ -1234,10 +1280,10 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 #if UART_SMBUS_DEBUG
 	UartMsg_Smbus_data(bSMBusCh, addr, SMbusUserR, 0x00);
 #endif /*UART_SMBUS_DEBUG*/
-	EnableECWaitTimer(85);
+	Enable_ETimer_T(85);
 	result = FALSE;
 
-	while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)    // Not time out
+	while (Check_ETimer_T_Overflow()==ExTimerNoOverflow)    // Not time out
 	{
 		status = *asSMBus[bSMBusCh].SMBusSTA;   // Read SMBus Host Status
 
@@ -1260,7 +1306,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 					*bVarRd = *asSMBus[bSMBusCh].SMBusBData;
 					bRdLength--;
 					bVarRd++;                       // point to next address of variable
-					EnableECWaitTimer(85);
+					Enable_ETimer_T(85);
 				}
 
 				if (bRdLength == 1)
@@ -1295,7 +1341,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 		}
 	}
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 
 	if (!result)
 	{

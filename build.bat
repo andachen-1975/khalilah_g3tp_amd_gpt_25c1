@@ -171,6 +171,9 @@ ECHO.
 GOTO done
 
 :clear     
+del /q code\oem\*.c
+del /q code\oem\*.h
+del /q iteec.adx
 del /q .\code\oem\oem_temp_all\*.*
 del /q .\rom\*.*
 del /q .\misc\lst\*.*

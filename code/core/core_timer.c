@@ -59,7 +59,7 @@ BYTE Check_ETimer_T_Overflow(void)
 	/* global variable "time_out_counter" counted down to zero. */
 	if (time_out_counter == 0x00)
 	{
-		return (T_EC_WAIT_TIMER_OVERFLOW);
+		return (ExTimerOverflow);
 	}
 	else
 	{

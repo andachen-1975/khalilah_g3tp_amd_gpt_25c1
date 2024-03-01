@@ -88,6 +88,34 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #endif
 	/* Hook delay task */
 	DelayTask1ms();
+#if (EC_EXTWD_SUPPORT)
+	ResetExternalWDT();
+#endif
+#if (ESPI_INTERFACE_SUPPORT)
+	//-------------------------------------------------------------------------
+	// eSPI Interface Control
+	//-------------------------------------------------------------------------
+	//EC_Chk_eSPI_BootLoad();
+
+	if (IS_RSMRST_HI())
+	{
+		//Process_eSPI_OOB_Data();
+		//EC_ACK_eSPI_SUS_WARN();
+		EC_ACK_eSPI_Reset();
+	}
+
+	if (SystemIsS0)
+	{
+		EC_Chk_eSPI_Pltrst();
+	}
+
+#endif
+#ifdef SMBUS_CENTER_SUPPORT
+	SMBusCenter();
+#endif
+#if (Support_GPIOKeyBoard)
+	IOKey_Service();
+#endif
 }
 
 /*
@@ -272,10 +300,6 @@ void Hook_Timer10msEventB(void)
 
 	if (SystemIsS0)
 	{
-#ifdef ITPD_CONTROL_SUPPORT
-		/* TP control */
-		CheckTPOnOff();
-#endif
 #if (EC_QEVENT_DEBUG)
 		/* Qevent debug */
 		QEventDebugFunc();
@@ -507,7 +531,6 @@ void Hook_Timer500msEventA(void)
 {
 #if 1
 
-	//#ifdef WAIT_ITE_DEBUG
 	if (u8Steven_Test0)
 	{
 		switch (u8Steven_Test0)

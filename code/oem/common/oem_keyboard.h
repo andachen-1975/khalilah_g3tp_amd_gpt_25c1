@@ -11,9 +11,8 @@
 #ifndef _OEM_KEYBOARD_H
 #define _OEM_KEYBOARD_H
 
-#define Right_Shift_key 0xB9        // 2013042401 for shift stick issue
 
-
+BYTE OEM_Hook_Skip_Scan(BYTE event);
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
-
+UINT8 check_keyscan_buffer_enough(void);
 #endif

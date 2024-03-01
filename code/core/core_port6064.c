@@ -13,9 +13,15 @@
 
 
 /*-----------------------------------------------------------------------------
+ * force wait input data full for KB handshake
+ *---------------------------------------------------------------------------*/
+#define FORCE_WAIT_6064_CMD_DATA_IBF		0
+
+/*-----------------------------------------------------------------------------
  * Local Parameter Process Definition
  *---------------------------------------------------------------------------*/
-#define DEBUG_KB6064            FALSE
+#define DEBUG_KB6064            			FALSE
+
 
 /*-----------------------------------------------------------------------------
  * Depends on parameter definition
@@ -551,8 +557,8 @@ void Cmd_AA(void)
 #if PS2_interface
 #if (TouchPad_only)
 	/* Scan Mouse channel */
-	//ScanAUXDevice(ScanAllPS2Channel);    // for mouse can work
-	ScanAUXDevice(ScanMouseChannel);
+	ScanAUXDevice(ScanAllPS2Channel);    // for mouse can work
+	//ScanAUXDevice(ScanMouseChannel);
 #else
 	/* Scan all PS2 channels */
 	ScanAUXDevice(ScanAllPS2Channel);
@@ -626,6 +632,9 @@ void Cmd_AD(void)
 	Lock_Scan();
 	/* Start inhibit delay timer. */
 	/* Load_Timer_B(); */
+#if KB_OS_INIT_DELAY
+	u8GetKbbufDelay = 0;
+#endif
 }
 
 /**
@@ -643,6 +652,15 @@ void Cmd_AD(void)
  */
 void Cmd_AE(void)
 {
+#if KB_OS_INIT_DELAY
+
+	//if (Ccb42_DISAB_KEY && uSys_Misc1.bit.F_ACPI_OS)
+	if (Ccb42_DISAB_KEY &&IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	{
+		u8GetKbbufDelay = 150;
+	}
+
+#endif
 	/* Enable auxiliary keyboard. */
 	Ccb42_DISAB_KEY = 0;
 	/* Enable scanner (internal keyboard). */
@@ -751,7 +769,9 @@ void Cmd_D1(void)
 {
 	FastA20=1;
 	/* SetHandleCmdData(1); */
-	//WaitPort6064IBF();
+#if (FORCE_WAIT_6064_CMD_DATA_IBF)
+	WaitPort6064IBF();
+#endif
 }
 
 /**
@@ -975,8 +995,26 @@ void Cmd_FX(void)
  */
 void Cmd_60Data(void)
 {
+#if KB_OS_INIT_DELAY
+	BYTE ccb42tmp = Ccb42;
+#endif
 	/* Write the data. */
 	Ccb42 = KBHIData;
+#if KB_OS_INIT_DELAY
+
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	{
+		if (((ccb42tmp&BIT4)!=0) && (!Ccb42_DISAB_KEY))
+		{
+			u8GetKbbufDelay = 150;
+		}
+		else if (((ccb42tmp&BIT4)==0) && (Ccb42_INTR_KEY))
+		{
+			u8GetKbbufDelay = 150;
+		}
+	}
+
+#endif
 
 	if (Ccb42_DISAB_KEY)
 	{
@@ -1453,6 +1491,9 @@ void ResponseKBData(BYTE RData)
 void SetHandleCmdData(BYTE step)
 {
 	KBHIStep = step;
+#if (FORCE_WAIT_6064_CMD_DATA_IBF)
+	WaitPort6064IBF();
+#endif
 }
 
 //-----------------------------------------------------------------------
@@ -1460,13 +1501,13 @@ void SetHandleCmdData(BYTE step)
 //-----------------------------------------------------------------------
 void WaitPort6064IBF(void)
 {
-	EnableECWaitTimer(20);
+	Enable_ETimer_T(20);
 	_nop_();
 	_nop_();
 	_nop_();
 	_nop_();
 
-	while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)
+	while (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
 	{
 		if (IS_MASK_SET(KBHISR,IBF))
 		{
@@ -1475,7 +1516,7 @@ void WaitPort6064IBF(void)
 		}
 	}
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 }
 /**
  * ****************************************************************************

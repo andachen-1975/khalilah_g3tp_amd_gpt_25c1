@@ -129,7 +129,7 @@ enum _CIR_BRCM_enum
 	CIR_BRCM_16  = 0x00,  //00 (488us)
 	CIR_BRCM_14  = 0x10,  //01 (427us)
 	CIR_BRCM_15  = 0x20,  //02 (457us)
-	CIR_BRCM_18  = 0x30 , //03 (549us)
+	CIR_BRCM_18  = 0x30,  //03 (549us)
 };
 #define CIR_DLLTE   BIT(3) /*(R/W) DLL Test Enable */
 #define CIR_DLL1P8E BIT(2) /*(R/W) DLL 1.8432M Enable */
@@ -168,8 +168,8 @@ enum _CIR_WUCSI_enum
 	CIR_WUCSI_1  = 0x00,  //00  Select the 1st Wakeup code setting
 	CIR_WUCSI_2  = 0x20,  //01  Select the 2nd Wakeup code setting
 	CIR_WUCSI_3  = 0x40,  //02  Select the 3th Wakeup code setting
-	CIR_WUCSI_4  = 0x60 , //03  Select the 4th Wakeup code setting
-	CIR_WUCSI_5  = 0x80 , //04  Select the 5th Wakeup code setting
+	CIR_WUCSI_4  = 0x60,  //03  Select the 4th Wakeup code setting
+	CIR_WUCSI_5  = 0x80,  //04  Select the 5th Wakeup code setting
 };
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 

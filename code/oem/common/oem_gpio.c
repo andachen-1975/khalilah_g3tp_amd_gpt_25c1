@@ -184,6 +184,12 @@ void Init_GPIO(void)
 #ifdef SMCLK2_PIN_SEL_SUPPORT
 	GCR7 |= SMCLK2PS;
 #endif
+#ifdef SMBUS4_SUPPORT
+	GCR2 |= SMB3E;
+#endif
+#ifdef SMBUS5_SUPPORT
+	GCR15 |= SMB4EN;
+#endif
 }
 
 #if (IT8300_SUPPORT)

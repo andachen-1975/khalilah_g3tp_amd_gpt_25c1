@@ -2532,8 +2532,8 @@ void BatStorageModeManager(void)
 			&& IS_MASK_SET(u8Multiple_Sku,sku_6u)					/* Only for 6U SKU */
 			&& (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
 			&& (u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
-			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)			/* System is S5 */
-			&& (u8bBAT1_Rsoc >= u8BAT_S3Wake_Cap)					/* Battery RSOC >= Battery critical level */
+			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)		/* System is S5 */
+			&& (u8bBAT1_Rsoc >= u8BAT_S3Wake_Cap)		/* Battery RSOC >= Battery critical level */
 			&& IS_MASK_SET(u8Event_Status,evt_lid))					/* Lid is close */
 	{
 		if (u8BSTG_Start_Time < AutoStorageMode_Cnt)

@@ -2100,7 +2100,7 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 /*
  * Process Command/Data received from System via 68/6C interface
  */
-void service_pci3(void)
+void service_pm2(void)
 {
 	if (IS_MASK_CLEAR(PM2STS,P_IBF))
 	{

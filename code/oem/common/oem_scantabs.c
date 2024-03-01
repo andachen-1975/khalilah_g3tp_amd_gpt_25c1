@@ -2316,6 +2316,23 @@ void Hook_HotkeyDebounceTime(void)
 //-----------------------------------------------------------------------------
 BYTE Hook_calc_index_comb_BIT6(void)
 {
+#ifdef OEMCheckInKernal
+#ifdef HP_ACTION_KEY
+
+	// Combination has HP hotkey.
+	if (IS_MASK_SET(SYS_MISC1,ACPI_OS))
+	{
+		if (IS_MASK_SET(SYS_MISC1, ActionMode)) // HP action key
+		{
+			if ((Scanner_State&=(BIT1+BIT2+BIT3+BIT4))==0x00 && WindowsKey==0)	 // Ctrl or Alt or Shift Win are not pressed
+			{
+				return 0xFF;
+			}
+		}
+	}
+
+#endif
+#endif
 	return (0x00);
 }
 
@@ -2328,3 +2345,315 @@ BYTE Hook_calc_index_comb_BIT7(void)
 }
 
 
+
+
+/**
+ * ****************************************************************************
+
+* @parameter, state flags
+*		 event = Contact event (MAKE_EVENT, BREAK_EVENT, or REPEAT_EVENT)
+*		 temp_scanner_state
+*
+*  The following bits are defined for state flags and temp_scanner_state:
+*		NUM_LOCK
+*		LEFT
+*		RIGHT
+*		ALT
+*		CONTROL
+*		OVERLAY
+*		FN
+ * ****************************************************************************
+ */
+
+//-----------------------------------------------------------------------------
+void Hook_Control_Effect_KeyMake(BYTE event)
+{
+#ifdef OEMCheckInKernal
+
+	if (state &LAlt)
+	{
+		SET_MASK(US4_Special_key,US4_LALT_Make);
+	}
+
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// control effect key break
+//-----------------------------------------------------------------------------
+void Hook_Control_Effect_KeyBreak(BYTE event)
+{
+#ifdef OEMCheckInKernal
+
+	if (state & FN)
+	{
+		if (FN_Key_Break == 0x4D)
+		{
+			if (FN_Key_Break_HS==0x00)
+			{
+				FN_Key_Break = 0x00;
+				e0_prefix_code(0x1F, event);
+			}
+			else
+			{
+				FN_Key_Break = 0x00;
+				FN_Key_Break_HS = 0x00;
+				simple_code(0x4D, event);
+				e0_prefix_code(0x1F, event);
+			}
+		}
+		else
+		{
+			FN_Key_Break = 0x00;
+			FN_Key_Break_HS = 0x00;
+		}
+
+		if (uSYS_Model.bit.F_FnF2_1st_Mk)
+		{
+			// send Fn+F2 break scan code
+			e0_prefix_code(0x13,event);
+			uSYS_Model.bit.F_FnF2_1st_Mk=0;
+		}
+	}
+	else
+	{
+		if (state &LAlt)
+		{
+			CLEAR_MASK(US4_Special_key,US4_LALT_Make);
+		}
+	}
+
+#endif
+}
+
+void Hook_Control_Effect_E0_KeyMake(BYTE event)
+{
+#ifdef OEMCheckInKernal
+
+	if (state &RAlt)
+	{
+		SET_MASK(US4_Special_key,US4_RALT_Make);
+	}
+
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// control effect key break
+//-----------------------------------------------------------------------------
+void Hook_Control_Effect_E0_KeyBreak(BYTE event)
+{
+#ifdef OEMCheckInKernal
+
+	if (state &RAlt)
+	{
+		CLEAR_MASK(US4_Special_key,US4_RALT_Make);
+	}
+
+#endif
+}
+
+/**
+code_byte : HotKey_Fn_Fx[] pntr
+**/
+
+void Hook_costomer_function(BYTE code_byte, BYTE event)
+{
+#ifdef OEMCheckInKernal
+
+	if (IS_MASK_SET(SYS_MISC1, ActionMode)) // HP action key mode
+	{
+		if (code_byte<12)                   // F1 ~ F12
+		{
+			if (event==BREAK_EVENT)
+			{
+				//ActionMode_AnyHotkeyMake = 0x00;  // Break
+			}
+			else
+			{
+				ActionMode_AnyHotkeyMake = 0x01;    // Make
+			}
+		}
+	}
+
+#endif
+}
+
+
+
+#ifdef HP_FnLockToggling
+
+void Oem_Update_FnLock_status()
+{
+	BYTE inhibit = 0;
+	BYTE mode = 0;
+
+	if ((xEC_HostCSFlg)
+#if (HP_X360_MODEL)
+			|| (IS_MASK_SET(KBTPMISC2, TPDSendOK))	   //  Tablet mode
+#endif
+			|| IS_MASK_SET(sEVT_STATUS,evt_lid)
+			|| IS_MASK_SET(sEVT_STATUS, evt_LID_TABLET)
+	   )
+	{
+		inhibit = 1;
+	}
+
+	if (SystemNotS0&&SystemNotS3)
+	{
+		inhibit = 1;
+	}
+
+	if (IS_MASK_SET(sEVT_STATUS,evt_lid))
+	{
+		inhibit = 1;
+	}
+
+	if (Ccb42_DISAB_KEY == 1)
+	{
+		inhibit = 1;
+	}
+
+	if (bBiosCmd==0x5E)
+	{
+		inhibit = 1;
+	}
+
+	if (IS_MASK_SET(sEVT_STATUS, evt_LID_TABLET))
+	{
+		inhibit = 1;
+	}
+
+	//if(IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl)))
+	//	inhibit = 1;
+
+	if (IS_MASK_CLEAR(SYS_MISC1,ACPI_OS))
+	{
+		inhibit = 1;
+	}
+	else
+	{
+		/*
+		// inhibit | action(b2),  Fn(b1),  shift/alt/ctrl/win(b0)
+		//	 on    |	0			0		   0
+		//	 on    |	0			0		   1
+		//	off    |	0			1		   0
+		//	off    |	0			1		   1
+		//	off    |	1			0		   0
+		//	 on    |	1			0		   1
+		//	 on    |	1			1		   0
+		//	off    |	1			1		   1
+		//		   |
+		//		   |
+		//		   |
+		*/
+		mode = 0;
+
+		if (IS_MASK_SET(SYS_MISC1,ActionMode))
+		{
+			mode|=BIT2;
+		}
+
+		if (IS_MASK_SET(temp_scanner_state.byte,FN) || FnStickKey)
+		{
+			mode|=BIT1;
+		}
+
+		if (IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl|LShift|RShift))||WindowsKey)
+		{
+			mode|=BIT0;
+		}
+
+		scan_action_key_mode = mode;
+
+		//if(IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl))||WindowsKey)
+		//	inhibit = 1;
+		if (((mode <=4)&&(mode >= 2))||(mode ==7))
+		{
+		}
+		else
+		{
+			inhibit = 1;
+		}
+
+#if 0
+
+		if (((mode <=4)&&(mode >= 2)))
+		{
+			//			inhibit = 0;
+		}
+		else if (mode ==7)
+		{
+#if 0
+
+			if (IS_MASK_SET(temp_scanner_state.byte,(LShift|RShift)))
+			{
+				if (IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl))||WindowsKey)
+				{
+				}
+				else
+				{
+					inhibit = 1;
+				}
+			}
+
+#endif
+		}
+		else
+		{
+			inhibit = 1;
+		}
+
+#endif
+	}
+
+	if (SystemIsS5 //inhibit set low, avoid leakage in S5.
+			|| IS_MASK_CLEAR(PowerSeqFlag1, PCH_Power_On))	// to avoid Fn_Lock_EC leakage
+	{
+		inhibit = 0;
+	}
+
+	if (inhibit)
+	{
+		inhibit_on();
+	}
+	else
+	{
+		inhibit_off();
+	}
+
+	if (inhibit)
+	{
+		SET_MASK(scan_action_key_status,hotkey_disable);
+	}
+	else
+	{
+		CLEAR_MASK(scan_action_key_status,hotkey_disable);
+	}
+
+	return inhibit;
+}
+
+#endif
+
+
+void Hook_SendKey_update(BYTE event)
+{
+#ifdef HP_New_KB_Backlight
+
+	if (event == MAKE_EVENT)
+	{
+		uKBLed_Event.bit.F_KB_Press = 1;
+		u8KBLed_Timer=0;            //recovery status after timeout
+		uKBLed_Event.bit.F_KB_BL_OFF_BY_Timeout = 0;
+	}
+	else if (event == BREAK_EVENT)
+	{
+		uKBLed_Event.bit.F_KB_Press = 0;
+	}
+
+#endif
+#ifdef HP_FnLockToggling
+	Oem_Update_FnLock_status();
+#endif
+}

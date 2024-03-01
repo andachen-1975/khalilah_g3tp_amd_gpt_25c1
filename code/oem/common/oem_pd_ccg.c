@@ -24,7 +24,7 @@ static void HpAltHandleModeExit(UINT8 port);
 static void HpAltSendDiscoverModeVdm(UINT8 port);
 static void HPAltSetConfig(UINT8 port);
 static BYTE PD_HPAlt_GetVWire(UINT8 port);
-static BYTE PD_HPAlt_SetVWire(UINT8 port , UINT8 OPCode , UINT8 INDEX , UINT8 DATA0, UINT8 DATA1);
+static BYTE PD_HPAlt_SetVWire(UINT8 port, UINT8 OPCode, UINT8 INDEX, UINT8 DATA0, UINT8 DATA1);
 static void PD_HPAlt_SyncLedStatus(BYTE port);
 static void PD_HPAlt_SetPwrBtnEnable(UINT8 port);
 static void PD_HPAlt_ChkVWMsg(BYTE port);
@@ -2715,7 +2715,7 @@ static BYTE PD_HPAlt_GetVWire(UINT8 port)
 
 
 
-static BYTE PD_HPAlt_SetVWire(UINT8 port , UINT8 OPCode ,UINT8 INDEX , UINT8 DATA0, UINT8 DATA1)
+static BYTE PD_HPAlt_SetVWire(UINT8 port, UINT8 OPCode,UINT8 INDEX, UINT8 DATA0, UINT8 DATA1)
 {
 	// SYNC STATUS
 	BYTE ret = 0;
@@ -2861,7 +2861,7 @@ static void PD_HPAlt_SyncLedStatus(BYTE port)
 static void PD_HPAlt_SetPwrBtnEnable(UINT8 port)
 {
 	BYTE ret;
-	ret = PD_HPAlt_SetVWire(port , HP_ALT_VW_OP_ONESHOT ,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
+	ret = PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ONESHOT,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
 
 	if (ret)
 	{
@@ -2997,7 +2997,7 @@ void IfxSetPDAltModeHighResolutionMode()
 		{
 			for (Port_Num = 0; Port_Num < PD_PortAll; Port_Num++)
 			{
-				if (PD_Get_DeviceInfo(CY_PD_REG_EC_DP_MUX_CONTROL_P0, 1 , PD_I2C_Read_Buffer))
+				if (PD_Get_DeviceInfo(CY_PD_REG_EC_DP_MUX_CONTROL_P0, 1, PD_I2C_Read_Buffer))
 				{
 					DelayXms(20);
 
@@ -3007,7 +3007,7 @@ void IfxSetPDAltModeHighResolutionMode()
 						PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
 						PD_I2C_Write_Buffer[2] = 0x01;
 
-						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR , 3 , PD_I2C_Write_Buffer,0,0))
+						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR, 3, PD_I2C_Write_Buffer,0,0))
 						{
 							//RamDebug(0x45);
 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
@@ -3023,7 +3023,7 @@ void IfxSetPDAltModeHighResolutionMode()
 		{
 			for (Port_Num = 0; Port_Num < PD_PortAll; Port_Num++)
 			{
-				if (PD_Get_DeviceInfo(CY_PD_REG_EC_DP_MUX_CONTROL_P0, 1 , PD_I2C_Read_Buffer))
+				if (PD_Get_DeviceInfo(CY_PD_REG_EC_DP_MUX_CONTROL_P0, 1, PD_I2C_Read_Buffer))
 				{
 					DelayXms(20);
 
@@ -3033,7 +3033,7 @@ void IfxSetPDAltModeHighResolutionMode()
 						PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(CY_PD_REG_EC_DP_MUX_CONTROL_P0);
 						PD_I2C_Write_Buffer[2] = 0x00;
 
-						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR , 3 , PD_I2C_Write_Buffer,0,0))
+						if (I2CCompatibleWrite2Read(IFX_SMBusCH, IFX_ADDR, 3, PD_I2C_Write_Buffer,0,0))
 						{
 							//RamDebug(0x46);
 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);

@@ -32,15 +32,15 @@
  */
 const sThermalInitTablt TI_TMP007[]=
 {
-	{Ti_Reg_S0    ,0x3321,   1       },
-	{Ti_Reg_A1    ,0x0105,   1       },
-	{Ti_Reg_A2    ,0xFF9B,   1       },
-	{Ti_Reg_B0    ,0xFF3A,   1       },
-	{Ti_Reg_B1    ,0xFF72,   1       },
-	{Ti_Reg_B2    ,0x0553,   1       },
-	{Ti_Reg_C2    ,0x0000,   1       },
-	{Ti_Reg_TC0   ,0x0060,   1       },
-	{Ti_Reg_TC1   ,0x0000,   1       },
+	{Ti_Reg_S0,0x3321,   1       },
+	{Ti_Reg_A1,0x0105,   1       },
+	{Ti_Reg_A2,0xFF9B,   1       },
+	{Ti_Reg_B0,0xFF3A,   1       },
+	{Ti_Reg_B1,0xFF72,   1       },
+	{Ti_Reg_B2,0x0553,   1       },
+	{Ti_Reg_C2,0x0000,   1       },
+	{Ti_Reg_TC0,0x0060,   1       },
+	{Ti_Reg_TC1,0x0000,   1       },
 };
 
 /*

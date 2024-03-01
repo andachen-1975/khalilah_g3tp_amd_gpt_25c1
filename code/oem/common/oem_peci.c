@@ -96,7 +96,7 @@ void PECI_Disable(void)
  */
 void PECI_InitTimeOutTimer(void)
 {
-	EnableECWaitTimer(30);
+	Enable_ETimer_T(30);
 }
 
 /*
@@ -165,27 +165,43 @@ void PECI_HostControl(UINT8 control)
  * return :
  *          0 : 30 ms time out / 1 : OK
  */
+
 UINT8 PECI_CheckHostBusy(void)
 {
+	BYTE result;
+	/* pre-set time out */
+	result = 0x00;
 	PECI_InitTimeOutTimer();
 
-	while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)
+	while (1)
 	{
-		if (IS_MASK_CLEAR(HOSTAR, HOBY))
+		/* No overflow */
+		if (Check_ETimer_T_Overflow() == ExTimerNoOverflow)
 		{
-			StopECWaitTimer();
+			/* Host free */
+			if (IS_MASK_CLEAR(HOSTAR, HOBY))
+			{
+				result = 0x01;
+				break;
+			}
+			/* Host Busy */
+			else
+			{
+			}
+		}
+		/* time out */
+		else
+		{
+			result = 0x00;
 			break;
 		}
 	}
 
-	if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
-	{
-		StopECWaitTimer();
-		return (0);
-	}
-
-	return (1);
+	Stop_ETimer_T();
+	return (result);
 }
+
+
 
 /*
  * Check PECI interface finish or not
@@ -198,7 +214,7 @@ UINT8 PECI_CheckHostFinish(void)
 	u8_peci_err = 0x04;           // Pre-set error
 	PECI_InitTimeOutTimer();
 
-	while (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)
+	while (Check_ETimer_T_Overflow()==ExTimerNoOverflow)
 	{
 		u8_peci_sts = HOSTAR;
 
@@ -234,7 +250,7 @@ UINT8 PECI_CheckHostFinish(void)
 		u8_peci_res=0x01;    // finish
 	}
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 	return (u8_peci_res);
 }
 
@@ -2147,11 +2163,11 @@ void PECI_PSTReadErrorCount(void)
 
 	for (u8_byte_index=0x00; u8_byte_index<4; u8_byte_index++)
 	{
-		EnableECWaitTimer(30);
+		Enable_ETimer_T(30);
 
 		while (IS_MASK_SET(PM3STS, P_OBF))
 		{
-			if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+			if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 			{
 				timeout = 0x01;
 				break;
@@ -2172,7 +2188,7 @@ void PECI_PSTReadErrorCount(void)
 		}
 	}
 
-	StopECWaitTimer();
+	Stop_ETimer_T();
 }
 
 // ----------------------------------------------------------------------------
@@ -2180,22 +2196,22 @@ void PECI_PSTReadErrorCount(void)
 // ----------------------------------------------------------------------------
 void PECI_PSTReadStatus(void)
 {
-	EnableECWaitTimer(30);
+	Enable_ETimer_T(30);
 
 	while (IS_MASK_SET(PM3STS, P_OBF))
 	{
-		if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_OVERFLOW)
+		if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 		{
 			break;
 		}
 	}
 
-	if (CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF)
+	if (Check_ETimer_T_Overflow()==ExTimerNoOverflow)
 	{
 		PMC3Output(u8PSB_Cmd_Status);
 	}
 
-	StopECWaitTimer();              // Disable timer1
+	Stop_ETimer_T();              // Disable timer1
 }
 
 // ----------------------------------------------------------------------------

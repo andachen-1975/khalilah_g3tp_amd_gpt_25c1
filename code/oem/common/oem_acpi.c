@@ -44,7 +44,7 @@
  */
 void MsgOut_QEvent(UINT8 sci_number)
 {
-	if (u8Uart_Msg_IO_Flag,F_Msg_QEvt)
+	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,F_Msg_QEvt))
 	{
 		my_print2(0,"-QEvt 0x%x \n\r ",(unsigned int)sci_number);
 	}
@@ -812,7 +812,8 @@ void RetWSelectorACK(void)
 /*
  * Read EC RAM command
  */
-void oem_acpi_cmd_73_read_ec_ram(void)
+void Hook_Acpi_Cmd73_Data(void)
+//void oem_acpi_cmd_73_read_ec_ram(void)
 {
 	if (PM1Step == 1)
 	{
@@ -821,6 +822,37 @@ void oem_acpi_cmd_73_read_ec_ram(void)
 
 	u8Mfg_RSOC = (PM1Data & 0x7F);
 	u8Mfg_RSOC |= 0x80;
+}
+
+void Hook_Acpi_Cmd97_Data(void)
+{
+	if (PM1Step == 1)
+	{
+		switch (PM1Data)
+		{
+		case 0x01:
+			break;
+
+		case 0x02:
+			break;
+
+		case 0x03:
+			break;
+			
+		case 0x04:
+			SET_MASK(u8KBLed_Event,TP_work_onoff);
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+			u8KBLed_Timer = 0;
+			break;
+
+		case 0x05:
+			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
+			break;
+
+		default:
+			break;
+		}
+	}
 }
 
 
@@ -849,11 +881,12 @@ void Hook_62Port(UINT8 p_PM1Cmd)
 		break;
 
 	case 0x97:
-		ACPI_Cmd_97Data();
+		Hook_Acpi_Cmd97_Data();
 		break;
 
 	case 0x73 :
-		oem_acpi_cmd_73_read_ec_ram();
+		Hook_Acpi_Cmd73_Data();
+		//oem_acpi_cmd_73_read_ec_ram();
 		break;
 	}
 }
@@ -1474,7 +1507,7 @@ void Hook_66Port(UINT8 p_PM1Cmd)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(p_PM1Cmd);
-	PM1DataCount = 0;
+	//PM1DataCount = 0;
 
 	switch (p_PM1Cmd & 0xF0)
 	{

@@ -19,12 +19,14 @@
 /* Enable Debug keyboard command to TP or moues and ACK bytes */
 #define PS2_MSCMD 0
 
-#define PS2_Port0_CLK_CtrlReg GPCRF0
-#define PS2_Port0_Data_CtrlReg GPCRF1
-#define PS2_Port1_CLK_CtrlReg GPCRF2
-#define PS2_Port1_Data_CtrlReg GPCRF3
-#define PS2_Port2_CLK_CtrlReg GPCRF4
-#define PS2_Port2_Data_CtrlReg GPCRF5
+#define PS2_Port0_CLK_CtrlReg GPCRH3
+#define PS2_Port0_Data_CtrlReg GPCRH4
+
+
+//#define PS2_Port1_CLK_CtrlReg GPCRF2
+//#define PS2_Port1_Data_CtrlReg GPCRF3
+//#define PS2_Port2_CLK_CtrlReg GPCRF4
+//#define PS2_Port2_Data_CtrlReg GPCRF5
 
 #define ScanAUXStep_ScanPort 0xF0
 #define ScanAUXStep_ScanPort0 0xF0

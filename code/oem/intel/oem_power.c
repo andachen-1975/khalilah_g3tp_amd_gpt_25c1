@@ -1690,10 +1690,10 @@ void SX_S0CommVar(void)
 	//	DACPWRDN=0x00;
 	//#endif
 	OEM_SX_S0CommVar();
-	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);  		// Re-debounce power button for passing DNBSWON to PCH
+	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);   		// Re-debounce power button for passing DNBSWON to PCH
 	CLEAR_MASK(u8BAT1_Chg_Status,bat_block_charge);   // for ship mode disable charger
 	CLEAR_MASK(u8BAT1_Status,bat_shipmode_error);   // ship mode for SMBus error
-	CLEAR_MASK(u8Rtm_Event,stop_smbus);        		//
+	CLEAR_MASK(u8Rtm_Event,stop_smbus);          	//
 	SET_MASK(u8Sys_Ctrl5,full_keys_mode);           // default full keyboard
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
 	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
@@ -4361,15 +4361,15 @@ void WA_Monitor_SLP_S4(void)
 #endif
 		}
 
-		EnableECWaitTimer(50);
+		Enable_ETimer_T(50);
 		_nop_();
 		_nop_();
 		_nop_();
 		_nop_();
 
-		while ((CheckECWaitTimerOveflow()==T_EC_WAIT_TIMER_NOF) && (IS_MASK_SET(GPDRD,BIT0))); // check SLP_S4 or time-out
+		while ((Check_ETimer_T_Overflow()==ExTimerNoOverflow) && (IS_MASK_SET(GPDRD,BIT0))); // check SLP_S4 or time-out
 
-		StopECWaitTimer();
+		Stop_ETimer_T();
 
 		if (IS_MASK_CLEAR(GPDRD,BIT0))  // check SLP_S4 is low
 		{
