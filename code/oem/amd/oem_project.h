@@ -42,7 +42,7 @@
  *
  *
  *  PROJECT CONFIG
- *  
+ *
  *
 *****************************************************************************/
 
@@ -57,7 +57,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE		
+#define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 
 
@@ -67,7 +67,7 @@
 /****************************************************************************
  *
  *
- *  EC SMBUS 
+ *  EC SMBUS
  *
  *
 *****************************************************************************/
@@ -155,7 +155,7 @@
  *
  *
 *****************************************************************************/
-	
+
 #define MIRROR_CODE_SUPPORT             			/* Define : Support iTE mirror code : download from BIOS flash*/
 #define BBK_CHECKSUM_SUPPORT
 //#define BBK_PROTECT_SUPPORT
@@ -214,7 +214,7 @@
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT  	TRUE
 		#define VW_SCI_SMI_SUPPORT			TRUE
-		#define PECI_OVER_ESPI_SUPPORT		
+		#define PECI_OVER_ESPI_SUPPORT
 	#else
 		#define ESPI_INTERFACE_SUPPORT  FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -222,6 +222,7 @@
 
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERNSTANDBY_SUPPORT			/* Define : AMD moder*/
+	#define AMD_STT_V20
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -233,7 +234,7 @@
 
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
-
+#define NVIDIA_DB20_SUPPORT			TRUE
 
 /****************************************************************************
  *
@@ -259,8 +260,8 @@
 
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
 #if (PS2_interface)
-#define Hook_Func_DisablePS2					/* hook function to oem check touch pad disable*/
-#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
+	#define Hook_Func_DisablePS2					/* hook function to oem check touch pad disable*/
+	#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
 #endif
 
 /****************************************************************************
@@ -280,16 +281,16 @@
 	#if (GPO_EXT_MATRIX)
 		#define GPOKeyPin1H		        SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
 		#define GPOKeyPin1L		        CLEAR_MASK(GPDRF,BIT(0))
-		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0			
+		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0
 	#endif
-#endif	
-	#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
+#endif
+#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
 
 
 /*delay get keyboard buf when os init/disable/enable kb (AD/AE) */
 #define KB_OS_INIT_DELAY				TRUE
 #if 0
-#define KB_SKIP_FIND_PATH_LINE			11
+	#define KB_SKIP_FIND_PATH_LINE			11
 #endif
 
 //OEM_IN_KERNAL
@@ -309,7 +310,7 @@
 #define IO8013_SUPPORT       FALSE 	// True : Enable IO expander 8013 IC function
 #define IO830x_SUPPORT       FALSE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
-    #error "no support IO8013 + IO830x_SUPPORT both!!"
+	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
 
 
@@ -652,7 +653,7 @@
 /****************************************************************************
 
  * Debug function
- 
+
  ****************************************************************************/
 
 //#define UART_DEBUG

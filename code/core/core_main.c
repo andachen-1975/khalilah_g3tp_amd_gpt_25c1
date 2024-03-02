@@ -197,11 +197,11 @@ void service_Low_LVEvent(void)
 	{
 		F_Service_PCI4 = 1;
 	}
+
 	if (IS_MASK_SET(PM4STS,P_IBF))
 	{
 		F_Service_PCI5 = 1;
 	}
-
 }
 
 /**
@@ -411,9 +411,9 @@ void service_1mS(void)
  */
 void ISR_Timer10msEvent(void)
 {
-	#if (!TouchPad_only)
+#if (!TouchPad_only)
 	SetStartScanAUXFlag();
-	#endif
+#endif
 }
 
 /**
@@ -498,12 +498,14 @@ void Timer5msEventB(void)
 void Timer10msEventA(void)
 {
 	Hook_Timer10msEventA();
-	#if KB_OS_INIT_DELAY
+#if KB_OS_INIT_DELAY
+
 	if (u8GetKbbufDelay)
 	{
 		u8GetKbbufDelay--;
-	}	
-	#endif
+	}
+
+#endif
 }
 
 /**

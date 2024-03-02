@@ -922,76 +922,6 @@ UINT8 PECI_ReadPowerLimit2(void)
 }
 
 #if (PECI_RD_CPU_TEMP)
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
-void AddReadCPUErrorCUNT(void)
-{
-	if (IS_MASK_CLEAR(u8Thermal_Flag,ReadCPUError))
-	{
-		if (++u8CPU_Temp_FailCount>=MAX_CPU_FAIL_TIMES)
-		{
-			/*
-			switch((u8CPU_TjMax))
-			{
-			    case CPU_Tjmax_85W:
-			        u8CPU_temp = Read_CPU_Error_Tjmax_85W;
-
-			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
-			        {
-			            u8CPU2_temp = Read_CPU_Error_Tjmax_85W;
-			        }
-			        break;
-
-			    case CPU_Tjmax_90W:
-			        u8CPU_temp = Read_CPU_Error_Tjmax_90W;
-
-			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
-			        {
-			            u8CPU2_temp = Read_CPU_Error_Tjmax_90W;
-			        }
-			        break;
-
-			    case CPU_Tjmax_100W:
-			        u8CPU_temp = Read_CPU_Error_Tjmax_100W;
-
-			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
-			        {
-			            u8CPU2_temp = Read_CPU_Error_Tjmax_100W;
-			        }
-			        break;
-
-			    case CPU_Tjmax_105W:
-			        u8CPU_temp = Read_CPU_Error_Tjmax_105W;
-
-			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
-			        {
-			            u8CPU2_temp = Read_CPU_Error_Tjmax_105W;
-			        }
-			        break;
-
-			    default:
-			        u8CPU_temp = Read_CPU_Error_Tjmax_100W;
-
-			        if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
-			        {
-			            u8CPU2_temp = Read_CPU_Error_Tjmax_100W;
-			        }
-			        break;
-			}
-			*/
-			SET_MASK(u8Thermal_Flag,ReadCPUError);
-		}
-	}
-}
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
-void ResetReadCPUErrorCUNT(void)
-{
-	u8CPU_Temp_FailCount = 0x00;
-	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
-}
 //  ----------------------------------------------------------------------------
 //  The function of PECI3.0 CPU temperature read
 //  ----------------------------------------------------------------------------
@@ -1033,18 +963,18 @@ void PECI_ReadCPUTemp(void)
 			}
 
 			CPUTemperatureAverage(u8Temp_CPU_Temp);
-			ResetReadCPUErrorCUNT();
+			CpuReadPassTask();
 		}
 		else
 		{
-			AddReadCPUErrorCUNT();
+			CpuReadFailTask();
 			u8Temp_CPU_Temp = u8Thermistor1_Temp;
 			CPUTemperatureAverage(u8Temp_CPU_Temp);
 		}
 	}
 	else        // Read fail
 	{
-		AddReadCPUErrorCUNT();
+		CpuReadFailTask();
 		u8Temp_CPU_Temp = u8Thermistor1_Temp;
 		CPUTemperatureAverage(u8Temp_CPU_Temp);
 	}
@@ -1956,7 +1886,9 @@ void PECI_PowerCtrlCenter(void)
 	{
 		return;
 	}
-	#ifdef PM3_SUPPORT
+
+#ifdef PM3_SUPPORT
+
 	if (IS_MASK_SET(u8PSB_Cmd_Status,SrvPECIStress))
 	{
 		if (++u8PSB_Timer >=0x02)   // 10 ms
@@ -1975,7 +1907,8 @@ void PECI_PowerCtrlCenter(void)
 
 		return;
 	}
-	#endif
+
+#endif
 	PECI_CheckCurrentPlatformPower();       // Get current platform total power every 5ms
 #if (AC_TURBO_ALGORITHM)
 	PECI_PowerCtrlAlgorithm();

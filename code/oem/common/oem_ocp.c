@@ -55,9 +55,9 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 	{
 		u32_sys_i = 0;
 
-		if (IS_MASK_CLEAR(u8Sys_Flag1,sys_i_ok))
+		if (IS_MASK_CLEAR(u8System_Flag1,sys_i_ok))
 		{
-			SET_MASK(u8Sys_Flag1,sys_i_ok);
+			SET_MASK(u8System_Flag1,sys_i_ok);
 		}
 
 		for (i = 0; i< 0x10 ; i++)
@@ -381,7 +381,7 @@ void HandleAdapterModePower(void)
 	{
 		u8Throttle_On_Time=0;
 
-		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
+		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
 		{
 			u16Throttle_Off_Time++;
 
@@ -439,7 +439,7 @@ void HandleBatteryModePower(void)
 		u8Throttle_On_Time=0;
 #if 1
 
-		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8Sys_Flag1,sys_i_ok))
+		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
 		{
 			if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
 			{
@@ -464,7 +464,7 @@ void HandleBatteryModePower(void)
 
 #else
 
-		if (IS_MASK_SET(u8Sys_Flag1, VGAUMA))
+		if (IS_MASK_SET(u8System_Flag1, VGAUMA))
 		{
 			// if GPU is turn on then set external Loading Trig u32Adp_Watt to 40W!!
 			u16ELT_Watt = 4000;		// set 40W!!
@@ -675,7 +675,7 @@ void ClearCurrentBuffer(void)
 	}
 
 	u8YSI_Index = 0;
-	CLEAR_MASK(u8Sys_Flag1,sys_i_ok);
+	CLEAR_MASK(u8System_Flag1,sys_i_ok);
 }
 
 /*

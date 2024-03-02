@@ -85,5 +85,6 @@
 #include "OEM_LEDDRV_HAL.H"
 #include "OEM_LEDDRV_NCT7362.H"
 #include "OEM_LEDDRV_NXP9955B.H"
+#include "OEM_APML.H"
 #endif /* OEM_INCLUDE_H_ */
 

@@ -229,7 +229,7 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
 		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStartFromCmd<<4)|StorgeStartFromCmd;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8bBAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8BAT1_Rsoc;
 	}
 	else if (EnterCause==StorgeExitFromRSOC)
 	{
@@ -239,7 +239,7 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
 		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeExitFromRSOC<<4)|StorgeExitFromRSOC;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8bBAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8BAT1_Rsoc;
 	}
 	else
 	{

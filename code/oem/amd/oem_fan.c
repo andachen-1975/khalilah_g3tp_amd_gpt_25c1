@@ -821,7 +821,7 @@ void FanInitOn(void)
 		u8Core2_Temp_Index = 0x00;
 	}
 
-	ResetReadCPUErrorCUNT();
+	CpuReadPassTask();
 	ClearGPUReadFailCounter();
 	// CLEAR_MASK(u8Rtm_Event,fan_not_always_on);
 	u8GPU_OTP_S4_Time = 0x00;
@@ -2068,27 +2068,6 @@ void Oem_SetOtiIRWakeUp(void)
 	}
 }
 #endif
-
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
-void ResetReadCPUErrorCUNT(void)
-{
-	u8CPU_Temp_FailCount = 0x00;
-	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
-}
-
-
-void AddReadCPUErrorCUNT(void)
-{
-	if (IS_MASK_CLEAR(u8Thermal_Flag,ReadCPUError))
-	{
-		if (++u8CPU_Temp_FailCount>=MAX_CPU_FAIL_TIMES)
-		{
-			SET_MASK(u8Thermal_Flag,ReadCPUError);
-		}
-	}
-}
 
 
 /*

@@ -3090,7 +3090,7 @@ void PD_InfoPowerState_S0(void)
 	if (OemPd_ErrRecovry_PWRcheck()
 			// To avoid command conflict for power status notify and USB charging en/disable
 			// Due to it's need to setup port disable/enable both power status notify and USBcharging.
-			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8Power_Flag1, adapter_in)&& MBAT_RSOC <= USBMode_OFF_RSOC)
+			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8Power_Flag1, adapter_in)&& u8BAT1_Rsoc <= USBMode_OFF_RSOC)
 			|| IS_MASK_CLEAR(SYS_MODEL, EC_USB_CHARGER_En))
 	{
 		PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_SYS_PWR_STATE);
@@ -3650,7 +3650,7 @@ static void Check_PD_BC12(BYTE Port)
 		CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
 	}
 
-	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
+	if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
 	{
 	}
 	else if (IS_MASK_SET(u8TypeC_Port_Enable,SyncAgain_flag)
@@ -3672,7 +3672,7 @@ static void Check_PD_BC12(BYTE Port)
 		}
 	}
 
-	if ((MBAT_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
+	if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
 	{
 	}
 	else if (IS_MASK_SET(u8TypeC_Port_Enable,SyncAgain_flag2)

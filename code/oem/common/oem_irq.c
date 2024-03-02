@@ -268,6 +268,7 @@ void DisableIKBWakeEvent(void)
 		KSO17CtrlReg = ALT;
 #endif
 	}
+
 	WUENR3 = 0x00;              	/* Disable WU20 ~ WU27 (KSI0 ~ KSI7) */
 	WUESR3 = 0xFF;                  /* Clear WU20 ~ WU27 wakeup status */
 	CLEAR_MASK(IER1, Int_WKINTC);   /* Disable INT13 */
@@ -2438,7 +2439,6 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 		u16EC_CS_Wake_Source |= evt_anykey;
 	}
 #endif
-
 }
 
 /**
@@ -3675,19 +3675,17 @@ void ISR_CODE_OEM Hook_IRQ_INT207_Null(void)
 void ISR_CODE_OEM Hook_Isr_Int1(void)
 {
 #if (EC_RTC_TIMER_SUPPORT)
-	
-		if (DeepSleepMode)
-		{
-			/*((IVECT_BackUp-0x10)!=58)  => 58 + 0x10 = 74 = 0x4A*/
-			/* Skip the PeakShift Timeout (Timer #2 ) wakeup function */
-			if (IVECT_BackUp != 0x4A)
-	
-			{
-				DeepSleepWakeUpIRQ = 1;
-			}
-		}
-	
-#endif
 
+	if (DeepSleepMode)
+	{
+		/*((IVECT_BackUp-0x10)!=58)  => 58 + 0x10 = 74 = 0x4A*/
+		/* Skip the PeakShift Timeout (Timer #2 ) wakeup function */
+		if (IVECT_BackUp != 0x4A)
+		{
+			DeepSleepWakeUpIRQ = 1;
+		}
+	}
+
+#endif
 }
 

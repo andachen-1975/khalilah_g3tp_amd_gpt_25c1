@@ -178,3 +178,78 @@ void EC_Chk_eSPI_Pltrst(void)
 }
 #endif
 
+/*
+ * The task for read CPU/APU temperature pass to clear fail counter and flag
+ */
+void CpuReadPassTask(void)
+{
+	u8CPU_Temp_FailCount = 0x00;
+	CLEAR_MASK(u8Thermal_Flag, ReadCPUError);
+}
+
+/*
+ * The task for read CPU/APU termperature fail to counting. when fail times over
+ * limit, EC need pretect system follow thermal design.
+ */
+void CpuReadFailTask(void)
+{
+	if (IS_MASK_CLEAR(u8Thermal_Flag, ReadCPUError))
+	{
+		if (++u8CPU_Temp_FailCount>=T_CPUT_READ_FAIL_COUNTER)
+		{
+			//moMo [Add] 20160726_1+
+			/*
+			switch((CPUTjmax))
+			{
+				case CPU_Tjmax_85W:
+					CPU_temp = Read_CPU_Error_Tjmax_85W;
+
+					if (IS_MASK_SET(ThermalFlag, DaulCoreThermalSensor))
+					{
+						CPU_temp2 = Read_CPU_Error_Tjmax_85W;
+					}
+					break;
+
+				case CPU_Tjmax_90W:
+					CPU_temp = Read_CPU_Error_Tjmax_90W;
+
+					if (IS_MASK_SET(ThermalFlag, DaulCoreThermalSensor))
+					{
+						CPU_temp2 = Read_CPU_Error_Tjmax_90W;
+					}
+					break;
+
+				case CPU_Tjmax_100W:
+					CPU_temp = Read_CPU_Error_Tjmax_100W;
+
+					if (IS_MASK_SET(ThermalFlag, DaulCoreThermalSensor))
+					{
+						CPU_temp2 = Read_CPU_Error_Tjmax_100W;
+					}
+					break;
+
+				case CPU_Tjmax_105W:
+					CPU_temp = Read_CPU_Error_Tjmax_105W;
+
+					if (IS_MASK_SET(ThermalFlag, DaulCoreThermalSensor))
+					{
+						CPU_temp2 = Read_CPU_Error_Tjmax_105W;
+					}
+					break;
+
+				default:
+					CPU_temp = Read_CPU_Error_Tjmax_100W;
+
+					if (IS_MASK_SET(ThermalFlag, DaulCoreThermalSensor))
+					{
+						CPU_temp2 = Read_CPU_Error_Tjmax_100W;
+					}
+					break;
+			}
+			*/
+			//moMo [Add] 20160726_1-
+			SET_MASK(u8Thermal_Flag, ReadCPUError);
+		}
+	}
+}
+

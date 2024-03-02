@@ -423,13 +423,13 @@ void SetBarrelAdpDxState(void)
 		}
 		else
 		{
-			if (u8bBAT1_Rsoc <= 15)
+			if (u8BAT1_Rsoc <= 15)
 			{
 				SET_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
 				gpu_set_dx_buffer();
 			}
-			else if ((u8bBAT1_Rsoc >= 20) || IS_MASK_CLEAR(u8BAT1_Ctrl1,bat_dx_notify_change))
+			else if ((u8BAT1_Rsoc >= 20) || IS_MASK_CLEAR(u8BAT1_Ctrl1,bat_dx_notify_change))
 			{
 				CLEAR_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;

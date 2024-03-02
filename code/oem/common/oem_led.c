@@ -416,7 +416,7 @@ void Hook_Save_LED_status(void)
 		u8Factory_LED_Store |= 0x08;
 	}
 
-	if (IS_MASK_SET(u8Sys_Flag1,kbled_status))
+	if (IS_MASK_SET(u8System_Flag1,kbled_status))
 	{
 		/* Keyboard backlight LED */
 		u8Factory_LED_Store |= 0x10;

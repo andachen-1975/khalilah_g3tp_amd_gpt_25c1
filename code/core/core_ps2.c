@@ -156,14 +156,16 @@ void SetPS2SkipScanTime(BYTE time)
 void ProcessMouseData(BYTE channel)
 {
 #ifdef Hook_Func_CheckPS2Wake
+
 	if (oem_check_ps2_in_Sx(channel))		   // S3
 	{
 		return;
 	}
-#endif
 
+#endif
 	/* Debug only */
 #if PS2_Pack_Debug
+
 	if (PS_Debug_ECToHost == 0xFF)
 	{
 		PS_Debug_DeviceToEC = 0x03;
@@ -192,8 +194,10 @@ void ProcessMouseData(BYTE channel)
 			}
 		}
 	}
+
 	/* For internal TB disable */
 #ifdef Hook_Func_DisablePS2
+
 	if (IS_MASK_SET(KBHISR, OBF) || IS_MASK_SET(KBHISR, IBF) ||
 			(Ccb42_DISAB_AUX) || (Hook_DisableInternalTB() == InternalTB_Disable))
 #else
@@ -1112,11 +1116,13 @@ void ScanAUXDevice(BYTE scan_selection)
 			{
 				continue;
 			}
-		}else
+		}
+		else
 		{
 			continue;
 		}
-		#if 0
+
+#if 0
 		else if (index == 0x01)
 		{
 			/* If this channel isn't PS2 ALT function, scan next. */
@@ -1135,7 +1141,9 @@ void ScanAUXDevice(BYTE scan_selection)
 				continue;
 			}
 		}
-		#endif
+
+#endif
+
 		if (Send2PortNWait(index, 0xFF, 1) == 0x00)
 		{
 			if (PS2IFAck == 0xFA)
@@ -1840,11 +1848,11 @@ void ScanAUXDeviceStep(void)
 	/* 10ms time base */
 	if (StartENAUXDevice)
 	{
-//#if TouchPad_only
-//		TPOnlyLowLevelFunc();
-//#else
+		//#if TouchPad_only
+		//		TPOnlyLowLevelFunc();
+		//#else
 		ExternalAUXLowLevelFunc();
-//#endif
+		//#endif
 	}
 }
 
@@ -1872,7 +1880,8 @@ void ScanAUXPortX(void)
 				SetAUXScanIndexHS(AUXScanIndexFree);
 			}
 		}
-		#if 0
+
+#if 0
 		else if (AUX_SCAN_INDEX == 0x01)
 		{
 			if ((PS2_Port1_CLK_CtrlReg & 0xFB) != 0x00 ||
@@ -1889,7 +1898,8 @@ void ScanAUXPortX(void)
 				SetAUXScanIndexHS(AUXScanIndexFree);
 			}
 		}
-		#endif
+
+#endif
 
 		if (AUX_SCAN_INDEX_HS == AUXScanIndexFree)
 		{
@@ -1966,8 +1976,12 @@ BYTE bExtAUXTimeOutCheck(BYTE channel, BYTE p_mode)
 	result = 0x01;
 	/* To enable 30ms time-out timer */
 	Enable_ETimer_T(30);
-	if(channel!=0)
+
+	if (channel!=0)
+	{
 		return result;
+	}
+
 	/* Wait PS2 transaction Done Status */
 	do
 	{
@@ -1984,7 +1998,9 @@ BYTE bExtAUXTimeOutCheck(BYTE channel, BYTE p_mode)
 					{
 						break;
 					}
-					#if 0
+
+#if 0
+
 					if (channel == 2)
 					{
 						/* DATA Line Status is high of ps2 port 2 */
@@ -2012,7 +2028,8 @@ BYTE bExtAUXTimeOutCheck(BYTE channel, BYTE p_mode)
 					else
 					{
 					}
-					#endif
+
+#endif
 					/* Delay 15.26 us */
 					WNCKR = 0x00;
 				}
@@ -2351,11 +2368,13 @@ void OnOffPS2Channel_X(BYTE portnum, BYTE active)
 			/* If this channel isn't PS2 ALT function. return; */
 			return;
 		}
-	}else
+	}
+	else
 	{
 		return;
 	}
-	#if 0
+
+#if 0
 	else if (portnum == 0x01)
 	{
 		if ((PS2_Port1_CLK_CtrlReg & 0xFB) != 0x00 ||
@@ -2374,7 +2393,8 @@ void OnOffPS2Channel_X(BYTE portnum, BYTE active)
 			return;
 		}
 	}
-	#endif
+
+#endif
 
 	if (IS_MASK_SET(AuxFlags[portnum], DEVICE_IS_MOUSE))
 	{
@@ -2732,7 +2752,9 @@ void PS2_PowerOff(void)
 		PS2_Port0_Data_CtrlReg = OUTPUT + PULL_DW;
 		SET_MASK(AuxFlags2[0], DEVICE_POWER_DOWN);
 	}
-	#if 0
+
+#if 0
+
 	if ((PS2_Port1_CLK_CtrlReg & 0xFB) == 0x00 &&
 			(PS2_Port1_Data_CtrlReg & 0xFB) == 0x00)
 	{
@@ -2748,7 +2770,8 @@ void PS2_PowerOff(void)
 		PS2_Port2_Data_CtrlReg = OUTPUT + PULL_DW;
 		SET_MASK(AuxFlags2[2], DEVICE_POWER_DOWN);
 	}
-	#endif
+
+#endif
 }
 
 /**
@@ -2773,7 +2796,9 @@ void PS2_PowerOn(void)
 		PS2_Port0_CLK_CtrlReg = ALT;
 		PS2_Port0_Data_CtrlReg = ALT;
 	}
-	#if 0
+
+#if 0
+
 	if (IS_MASK_SET(AuxFlags2[1], DEVICE_POWER_DOWN))
 	{
 		CLEAR_MASK(AuxFlags2[1], DEVICE_POWER_DOWN);
@@ -2787,7 +2812,8 @@ void PS2_PowerOn(void)
 		PS2_Port2_CLK_CtrlReg = ALT;
 		PS2_Port2_Data_CtrlReg = ALT;
 	}
-	#endif
+
+#endif
 }
 
 /**

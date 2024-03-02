@@ -632,9 +632,9 @@ void Cmd_AD(void)
 	Lock_Scan();
 	/* Start inhibit delay timer. */
 	/* Load_Timer_B(); */
-	#if KB_OS_INIT_DELAY
+#if KB_OS_INIT_DELAY
 	u8GetKbbufDelay = 0;
-	#endif
+#endif
 }
 
 /**
@@ -652,13 +652,15 @@ void Cmd_AD(void)
  */
 void Cmd_AE(void)
 {
-	#if KB_OS_INIT_DELAY
+#if KB_OS_INIT_DELAY
+
 	//if (Ccb42_DISAB_KEY && uSys_Misc1.bit.F_ACPI_OS)
-	if(Ccb42_DISAB_KEY &&IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (Ccb42_DISAB_KEY &&IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		u8GetKbbufDelay = 150;
 	}
-	#endif
+
+#endif
 	/* Enable auxiliary keyboard. */
 	Ccb42_DISAB_KEY = 0;
 	/* Enable scanner (internal keyboard). */
@@ -770,7 +772,6 @@ void Cmd_D1(void)
 #if (FORCE_WAIT_6064_CMD_DATA_IBF)
 	WaitPort6064IBF();
 #endif
-	
 }
 
 /**
@@ -868,11 +869,11 @@ void Cmd_D3(void)
 
 #endif
 #if PS2_interface
-				#if MultiplexedModes
+#if MultiplexedModes
 				Aux_Data_To_Host(CheckAuxMux());
-				#else
+#else
 				Aux_Data_To_Host(KBHIData);
-				#endif
+#endif
 #endif
 			}
 
@@ -994,16 +995,16 @@ void Cmd_FX(void)
  */
 void Cmd_60Data(void)
 {
-	#if KB_OS_INIT_DELAY
+#if KB_OS_INIT_DELAY
 	BYTE ccb42tmp = Ccb42;
-	#endif
+#endif
 	/* Write the data. */
 	Ccb42 = KBHIData;
-	
-	#if KB_OS_INIT_DELAY
+#if KB_OS_INIT_DELAY
+
 	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
-		if ( ((ccb42tmp&BIT4)!=0) && (!Ccb42_DISAB_KEY))
+		if (((ccb42tmp&BIT4)!=0) && (!Ccb42_DISAB_KEY))
 		{
 			u8GetKbbufDelay = 150;
 		}
@@ -1012,7 +1013,8 @@ void Cmd_60Data(void)
 			u8GetKbbufDelay = 150;
 		}
 	}
-	#endif
+
+#endif
 
 	if (Ccb42_DISAB_KEY)
 	{
@@ -1389,11 +1391,11 @@ void Cmd_D2Data(void)
 void Cmd_D3Data(void)
 {
 #if PS2_interface
-	#if MultiplexedModes
-		Aux_Data_To_Host(CheckAuxMux());
-	#else
+#if MultiplexedModes
+	Aux_Data_To_Host(CheckAuxMux());
+#else
 	Aux_Data_To_Host(KBHIData);
-	#endif
+#endif
 #endif
 }
 
@@ -1489,9 +1491,9 @@ void ResponseKBData(BYTE RData)
 void SetHandleCmdData(BYTE step)
 {
 	KBHIStep = step;
-	#if (FORCE_WAIT_6064_CMD_DATA_IBF)
+#if (FORCE_WAIT_6064_CMD_DATA_IBF)
 	WaitPort6064IBF();
-	#endif
+#endif
 }
 
 //-----------------------------------------------------------------------

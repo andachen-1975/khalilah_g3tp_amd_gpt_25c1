@@ -84,8 +84,6 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #endif
 	/* Hook delay task */
 	DelayTask1ms();
-
-
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();
 #endif
@@ -105,6 +103,9 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	if (SystemIsS0)
 	{
 		EC_Chk_eSPI_Pltrst();
+#if (PLATFORM_ID == AMD_Platform)
+		ApuEspiSocInZx();				/* ENABLE : need run time update status */
+#endif
 	}
 
 #endif
@@ -223,6 +224,10 @@ void Hook_Timer5msEvent(void)
 		CPU_Prochot_Check();
 		gpu_get_dx_state();
 	}
+
+#ifdef AMD_STT_V20
+	apml_mailbox_runtime_service();
+#endif
 
 	/* 5 ms timer task */
 	DelayTask5ms();
@@ -723,6 +728,14 @@ void Hook_Timer1SecEventA(void)
 	{
 		/* fan1 RPM control */
 		Fan1ThermalManager();
+#if (PLATFORM_ID == AMD_Platform)
+
+		if (!ApuEspiSocInZx())
+		{
+			SET_MASK(u8SMBus2_Flag1,F_Poll_CPU);
+		}
+
+#endif
 	}
 
 #if (HP_BLT_SUPPORT)
@@ -853,6 +866,9 @@ void Hook_Timer1SecEventB(void)
 	CheckBatCSPModeState();
 	/* read Battery CSP (Cell Swelling Prevention) */
 	GetBatCSPExtInfo();
+#endif
+#ifdef AMD_STT_V20
+	AMD_STT_Manager();
 #endif
 	/* 1 sec delay task */
 	DelayTask1Sec();
@@ -1033,9 +1049,9 @@ void Hook_Timer1MinEvent(void)
  */
 void service_OEM_1(void)
 {
-	#ifdef PM3_SUPPORT
+#ifdef PM3_SUPPORT
 	service_pm3();
-	#endif
+#endif
 }
 
 /*
@@ -1043,9 +1059,9 @@ void service_OEM_1(void)
  */
 void service_OEM_2(void)
 {
-	#ifdef PM4_SUPPORT
+#ifdef PM4_SUPPORT
 	service_pm4();
-	#endif
+#endif
 }
 
 /*
@@ -1331,7 +1347,7 @@ void ECAutoMation(void)
 
 				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
 						&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-							&& ((MBAT_RSOC <= 10)
+							&& ((u8BAT1_Rsoc <= 10)
 								|| (wBatTemp >T_SMB_58))))
 				{
 					if (u8BatLow_LED_Time==0x00)
@@ -1341,12 +1357,12 @@ void ECAutoMation(void)
 				}
 				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
 						 && ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
-						 && ((MBAT_RSOC <= u8BAT1_Boot_Cap)
+						 && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap)
 							 || (wBatTemp >T_SMB_58))))
 #else
 				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
 						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
-							|| (u8bBAT1_Rsoc <= u8BAT1_Boot_Cap)
+							|| (u8BAT1_Rsoc <= u8BAT1_Boot_Cap)
 							|| (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
@@ -1367,7 +1383,7 @@ void ECAutoMation(void)
 								&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 								&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
 						{
-							if ((u8bBAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+							if ((u8BAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 							{
 								Oem_TriggerS5S0();
 							}

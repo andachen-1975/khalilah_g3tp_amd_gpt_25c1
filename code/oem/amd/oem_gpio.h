@@ -684,10 +684,10 @@
 	#define SSD_PLN_OFF()           GPCRJ3=INPUT; //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
 
-#if (HP_X360_MODEL)  
-  #define Read_LID_TABLET()     0
-#else  
-  #define Read_LID_TABLET()     0
+#if (HP_X360_MODEL)
+	#define Read_LID_TABLET()     0
+#else
+	#define Read_LID_TABLET()     0
 #endif
 
 //-----------------------------------------------------------------------------

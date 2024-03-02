@@ -876,7 +876,7 @@ void ISR_CODE IRQ_INT30_ET1(void)
 		}
 		else if (Timer1msCounter==2)
 		{
-			 ISR_Timer10msEvent();
+			ISR_Timer10msEvent();
 			Service_Timer10msEventA++;
 		}
 		else if (Timer1msCounter==3)
@@ -4162,12 +4162,12 @@ void EnableModuleInterrupt(void)
 	EnablePMCIBFInt();
 	/* Enable PMC3 Input Buffer Full Interrupt */
 	// Hank 20171219 +
-	#ifdef PM3_SUPPORT
+#ifdef PM3_SUPPORT
 	EnablePMC3IBFInt();
-	#endif
-	#ifdef PM4_SUPPORT
+#endif
+#ifdef PM4_SUPPORT
 	EnablePMC4IBFInt();
-	#endif
+#endif
 	// Hank 20171219 -
 	Hook_EnableInterrupt();
 	/* enable all interrupts */

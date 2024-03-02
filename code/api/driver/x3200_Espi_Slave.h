@@ -111,6 +111,18 @@
 	#define VWIDX46 ECReg(EC_Register_Base_Address + 0x3246) // eSPI VW Index 46
 	#define VWIDX47 ECReg(EC_Register_Base_Address + 0x3247) // eSPI VW Index 47
 
+	#define VW_SMTSVWI ECReg(EC_Register_Base_Address + 0x3280) /* eSPI VW software master to slave vw index */
+	#define VW_SMTSVWD ECReg(EC_Register_Base_Address + 0x3281) /* eSPI VW software master to slave vw data */
+	#define F_VWIDX33_SLP_MSC		 	BIT0     /* AMD PHX/HPT bit */
+	#define F_VWIDX33_Z8		        BIT1     /* AMD PHX/HPT Z8 bit */
+	#define F_VWIDX33_Z9		        BIT2     /* AMD PHX/HPT Z9 bit */
+	#define F_VWIDX33_Z10		        BIT3     /* AMD PHX/HPT Z10 bit */
+	#define F_VWIDX33_SLP_MSC_VAILID	BIT4     /* AMD PHX/HPT bit valid */
+	#define F_VWIDX33_Z8_VAILID		   	BIT5     /* AMD PHX/HPT Z8 bit valid */
+	#define F_VWIDX33_Z9_VAILID		   	BIT6     /* AMD PHX/HPT Z9 bit valid */
+	#define F_VWIDX33_Z10_VAILID		BIT7     /* AMD PHX/HPT Z10 bit valid */
+
+
 	#define VWCTRL0 ECReg(EC_Register_Base_Address + 0x3290) // eSPI VW Contrl 0
 	#define F_VW_INT_ENABLE BIT7
 

@@ -80,6 +80,7 @@
 #define ADP_PD_45W              0x04
 #define ADP_PD_65W              0x05
 #define ADP_PD_90W              0x06
+#define ADP_PD_100W             0x07
 #define ADP_Oths                0x07
 #define No_ADP1                 0x08
 #define OthsADP_PD_Under5W      0x09

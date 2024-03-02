@@ -54,7 +54,7 @@ void UartMsg_TempInformation()
 		{
 			UartMsg_CPU_Temp(u8CPU_temp);						//u8CPU_temp
 			UartMsg_Thermistor1_Temp(u8Thermistor1_Temp);		//Thermistor_Temp
-			UartMsg_Thermistor2_Temp(u8Thermistor2_temp);		//u8Thermistor1_Temp
+			UartMsg_Thermistor2_Temp(u8Thermistor2_Temp);		//u8Thermistor1_Temp
 		}
 	}
 }
@@ -93,7 +93,7 @@ void UartMsg_BatteryInformation(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
-		UartMsg_Bat_RSOC(u8bBAT1_Rsoc);		/* RSOC */
+		UartMsg_Bat_RSOC(u8BAT1_Rsoc);		/* RSOC */
 		UartMsg_Bat_Current(u16BAT1_Current);	/* Battery Current */
 		UartMsg_Bat_Volt(u16BAT1_Voltage);		/* Battery Volt */
 	}

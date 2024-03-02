@@ -838,7 +838,7 @@ void Hook_Acpi_Cmd97_Data(void)
 
 		case 0x03:
 			break;
-			
+
 		case 0x04:
 			SET_MASK(u8KBLed_Event,TP_work_onoff);
 			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
@@ -907,7 +907,7 @@ void Hook_Acpi_Cmd5B_OOBE(void)
 	/*
 	 * set OOBE flag when force on keyboard back light in OOBE!!
 	 */
-	SET_MASK(u8Sys_Flag1,oobe_kbled_status);
+	SET_MASK(u8System_Flag1,oobe_kbled_status);
 	CLEAR_MASK(u8Sys_Model,oobe_status);;
 	u8KBLed_Status = KBBL_OFF;
 	u8KBLed_Status_Last = KBBL_OFF;
@@ -1378,13 +1378,13 @@ void hook_oem_Bx_command(UINT8 acpi_cmd)
 void oem_acpi_cmd_C0_mcu_update(void)
 {
 #if (ITEMCU_UPDATE_SUPPORT)
-	//if(IS_MASK_SET(u8Sys_Flag1,mcu_fw_update)
+	//if(IS_MASK_SET(u8System_Flag1,mcu_fw_update)
 	{
 		EC6266_RamDebug(0x66);
 		EC6266_RamDebug(0xC0);
-		CLEAR_MASK(u8Sys_Flag1,mcu_fw_update);
-		CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
-		CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
+		CLEAR_MASK(u8System_Flag1,mcu_fw_update);
+		CLEAR_MASK(u8System_Flag1,mcu_update_done);
+		CLEAR_MASK(u8System_Flag1,mcu_update_fail);
 		SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
 		CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
 		CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);

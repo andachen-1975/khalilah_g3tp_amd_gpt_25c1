@@ -190,8 +190,9 @@ void Init_GPIO(void)
 #ifdef SMBUS5_SUPPORT
 	GCR15 |= SMB4EN;
 #endif
-
-
+#if (PLATFORM_ID==AMD_Platform)
+	VW_SMTSVWI = 0x33;
+#endif
 }
 
 #if (IT8300_SUPPORT)
@@ -364,7 +365,7 @@ void EC_MAINON_OFF_GPIO(void)
 {
 #if (PS2_interface)
 	PS2DeviceInactive();    // For touchpad issue
-#endif	
+#endif
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = INPUT;         // PS2 interface
 	GPCRF1 = INPUT;

@@ -1,0 +1,934 @@
+/*-----------------------------------------------------------------------------
+ * TITLE: OEM_APML.C
+ *
+ * Author : Dino
+ *
+ * Note : These functions are reference only.
+ *        Please follow your project software specification to do some modification.
+ *---------------------------------------------------------------------------*/
+
+#include "..\include.h"
+#include "oem_include.h"
+
+#if (PLATFORM_ID == AMD_Platform)
+
+#ifdef AMD_STT_V20
+const AMD_Pwr_table AMD_PWR_TBL_AC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{25		,25		,25		,25		,25		,15		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{227	,227	,227	,227	,227	,227	}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{35		,35		,35		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{35		,35		,35		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{110	,110	,110	,110	,110	,110	}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_AC[] =
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{60		,54		,45		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{65		,65		,45		,35		,25		,15		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{60		,54		,45		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{54		,45		,40		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{227	,227	,227	,227	,227	,227	}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC[] =			// BAT RSOC > 40 %
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{45		,35		,25		,20		,15		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{60		,35		,25		,20		,15		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{50		,35		,25		,20		,15		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{54		,40		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_less_40[] =	// BAT RSOC < 40 %
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{35		,35		,25		,20		,15		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{35		,35		,25		,20		,15		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{35		,35		,25		,20		,15		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{45		,40		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,12		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{25		,25		,25		,25		,25		,10		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+};
+
+/*
+ * AMD STT (System Thermal Tracning) Manager
+ * AMD STT driver will query APU thermal sensor temperature via APU SB-TSI
+ * EC smbus. (Advanced Platform Management Link "APML")
+ */
+void AMD_STT_Manager(void)
+{
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!ApuEspiSocInZx()))
+	{
+		if (u8APML_Counter != 0)
+		{
+			u8APML_Counter--;
+		}
+
+		if (u8APML_Counter == 0)
+		{
+			UpdateAPU2APU();
+			UpdateRemote2APU();
+			UpdateGPU2APU();
+		}
+	}
+}
+
+/*
+ * EC query APU temperature and update to APU via SB-TSI bus
+ */
+void UpdateAPU2APU(void)
+{
+	APML_PCB_SENSOR_APU = 0x00;
+	APU_Temp_Int = ThermalIC2_Int;
+	APU_Temp_Float = ThermalIC2_Float;
+	TM_APU_Temp_Int = Thermistor1_Int;
+	TM_APU_Temp_Float = Thermistor1_Float;
+
+	if (STT_Thermistor_exist) //get from adc	// 0x13BB
+	{
+		APML_PCB_SENSOR_APU |= (TM_APU_Temp_Int << 8);
+		APML_PCB_SENSOR_APU |= TM_APU_Temp_Float;
+	}
+	else
+	{
+		APML_PCB_SENSOR_APU |= (APU_Temp_Int << 8);
+		APML_PCB_SENSOR_APU |= APU_Temp_Float;
+	}
+
+	if (APML_PCB_SENSOR_APU != 0x00)
+	{
+		apml_writeSttSensor_runtime(AMD_APML_ADDR, PCB_SENSOR_APU, APML_PCB_SENSOR_APU);
+	}
+}
+
+/*
+ * EC query local/remote sensor temperature and update to APU via SB-TSI bus
+ */
+void UpdateRemote2APU(void)
+{
+	APML_PCB_SENSOR_REMOTE = 0x00;
+	Remote_Temp_Int = ThermalIC1_Int;
+	Remote_Temp_Float = ThermalIC1_Float;
+	TM_Remote_Temp_Int = Thermistor2_Int;
+	TM_Remote_Temp_Float = Thermistor2_Float;
+
+	if (STT_Thermistor_exist) //get from adc
+	{
+		APML_PCB_SENSOR_REMOTE |= (TM_Remote_Temp_Int << 8);
+		APML_PCB_SENSOR_REMOTE |= TM_Remote_Temp_Float;
+	}
+	else
+	{
+		APML_PCB_SENSOR_REMOTE |= (Remote_Temp_Int << 8);
+		APML_PCB_SENSOR_REMOTE |= Remote_Temp_Float;
+	}
+
+	if (APML_PCB_SENSOR_REMOTE != 0x00)
+	{
+		apml_writeSttSensor_runtime(AMD_APML_ADDR, PCB_SENSOR_REMOTE, APML_PCB_SENSOR_REMOTE);
+	}
+}
+
+/*
+ * EC query GPUU temperature and update to APU via SB-TSI bus
+ */
+
+void UpdateGPU2APU(void)
+{
+	APML_PCB_SENSOR_GPU = 0x00;
+	GPU_Temp_Int = ThermalIC3_Int;
+	GPU_Temp_Float = ThermalIC3_Float;
+	TM_GPU_Temp_Int = Thermistor3_Int;
+	TM_GPU_Temp_Float = Thermistor3_Float;
+
+	if (STT_Thermistor_exist) //get from adc
+	{
+		APML_PCB_SENSOR_GPU |= (TM_GPU_Temp_Int << 8);
+		APML_PCB_SENSOR_GPU |= TM_GPU_Temp_Float;
+	}
+	else
+	{
+		APML_PCB_SENSOR_GPU |= (GPU_Temp_Int << 8);
+		APML_PCB_SENSOR_GPU |= GPU_Temp_Float;
+	}
+
+	if (APML_PCB_SENSOR_GPU != 0x00)	// 0x13B4 ~ B5
+	{
+		apml_writeSttSensor_runtime(AMD_APML_ADDR, PCB_SENSOR_GPU, APML_PCB_SENSOR_GPU);
+	}
+}
+
+
+
+#if 0
+UINT8 apml_writeSttSensor(UINT8 slv, UINT8 sensorId, UINT16 u16data)
+{
+	UINT32 msgIn = 0;
+
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock))
+	{
+		return FALSE;
+	}
+
+	msgIn |= (UINT32)u16data;
+	msgIn |= ((UINT32)sensorId << 16);
+
+	if (0 == apml_mailbox_service(slv, WRITE_STT_SENSOR_VALUE, &msgIn, 0, 10))
+	{
+		return TRUE;
+	}
+
+	return FALSE;
+}
+#endif // end of #if 0
+
+void apml_clear_param(void)
+{
+	UINT32 i;
+	apml_runtime_SensorID = 0;
+	apml_runtime_SensorData = 0;
+
+	for (i = 0 ; i < apml_sesorbuf_len ; i++)
+	{
+		apml_runtime_SensorWaitID[i] = 0;
+		apml_runtime_SensorWaitData[i] = 0;
+	}
+
+	u8Apml_RunTime_Ctrl = 0;
+}
+
+/*
+ * EC write temperature value to APU via SB-TSI
+ */
+UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data)
+{
+	int i;
+
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock) || apml_runtime_SensorID)
+	{
+		for (i = 0 ; i < apml_sesorbuf_len ; i++)
+		{
+			if (!apml_runtime_SensorWaitID[i])
+			{
+				apml_runtime_SensorWaitID[i] = (sensorId |0x80);
+				apml_runtime_SensorWaitData[i] = u16data;
+				return TRUE;
+			}
+		}
+	}
+	else if (!apml_runtime_SensorID)
+	{
+		apml_runtime_SensorID = (sensorId |0x80);
+		apml_runtime_SensorData = u16data;
+		SET_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+		return TRUE;
+	}
+	else
+	{
+	}
+
+	return FALSE;
+}
+
+// From G3PR check as below.
+// When EC write SPL/fPPT/sPPT to APU of msgIn data, via AMD SystemDeck tool we found the SPL value been
+// override to fPPT due to STT is enabled.(This beahvior is SMU control.)
+// (ex: EC write "SPL=45W, fPPT=65W, sPPT=54W", after EC done, and the SPL from 45W change to 65W(fPPT))
+//
+// When STT is enabled, "STAPM limit should match fPPT limit" ,
+// STAPM limit will reduce once system is getting close to STT temp limit.
+// It is Normal behavior.
+
+
+UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
+{
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
+	{
+		apml_runtime_pwr_tbl_waitPS = step+1;
+
+		if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))
+		{
+			apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
+		}
+	}
+	else
+	{
+		apml_runtime_pwr_tbl_currPS = step+1;
+
+		if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))
+		{
+			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
+		}
+
+		apml_runtime_pwr_tbl_cmd_step = 0;
+		SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+	}
+
+	return TRUE;
+}
+
+void SBRMI_WRITE(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
+{
+	// I2C protocol
+	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; [Data] ACK; P
+	bRWSMBus(SMbusCh2, SMbusWB, slvAddr, reg, pData, 0);
+}
+void SBRMI_READ(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
+{
+	// I2C protocol
+	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; Sr [(slvAddr << 1) | 1] ACK; [Data] ACK; P
+	bRWSMBus(SMbusCh2, SMbusRB, slvAddr, reg, pData, 0);
+}
+
+#if 0
+UINT8 apml_mailbox_service(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsgOut, UINT32 us_timeout)
+{
+	/*
+	* The sequence is as follows:
+	*  1. The initiator (BMC) indicates that command is to be serviced by firmware by writing 0x80 to
+	*     SBRMI::InBndMsg_inst7 (SBRMI_x3F). This register must be set to 0x80 after reset.
+	*  2. The initiator (BMC) writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38).
+	*  3. For write operations or read operations which require additional addressing information as shown in the table
+	*     above, the initiator (BMC) writes Command Data In[31:0] to SBRMI::InBndMsg_inst[4:1]
+	*     {SBRMI_x3C(MSB):SBRMI_x39(LSB)}.
+	*  4. The initiator (BMC) writes 0x01 to SBRMI::SoftwareInterrupt to notify firmware to perform the requested read or
+	*     write command.
+	*  5. Firmware reads the message and performs the defined action.
+	*  6. Firmware writes the original command to outbound message register SBRMI::OutBndMsg_inst0 (SBRMI_x30).
+	*  7. Firmware will write SBRMI::Status[SwAlertSts]=1 to generate an ALERT (if enabled) to initiator (BMC) to
+	*     indicate completion of the requested command. Firmware must (if applicable) put the message data into the
+	*     message registers SBRMI::OutBndMsg_inst[4:1] {SBRMI_x34(MSB):SBRMI_x31(LSB)}.
+	*  8. For a read operation, the initiator (BMC) reads the firmware response Command Data Out[31:0] from
+	*     SBRMI::OutBndMsg_inst[4:1] {SBRMI_x34(MSB):SBRMI_x31(LSB)}.
+	*  9. Firmware clears the interrupt on SBRMI::SoftwareInterrupt.
+	*  10.BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT to initiator (BMC).
+	*     It is recommended to clear the ALERT upon completion of the current mailbox command.
+	*/
+	UINT8 ret = 0xFF;
+	UINT8 tmp = 0;
+	UINT8 isAlerted;
+	/* Step 1, writing 0x80 to SBRMI::InBndMsg_inst7 (SBRMI_x3F) to indicate that command is to be serviced */
+	tmp = 0x80;
+	SBRMI_WRITE(slv, 0x3F, &tmp);
+	/*         and to make sure SBRMIx40[Software Interrupt] is cleared */
+	tmp = 0;
+	SBRMI_WRITE(slv, 0x40, &tmp);
+	/* Step 2, writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38) */
+	SBRMI_WRITE(slv, 0x38, &cmd);
+
+	/* Step 3, msgIn to {SBRMI_x3C(MSB):SBRMI_x39(LSB)} */
+	if (pMsgIn)
+	{
+		tmp = *pMsgIn & 0xFF;
+		SBRMI_WRITE(slv, 0x39, &tmp);
+		tmp = (*pMsgIn >> 8) & 0xFF;
+		SBRMI_WRITE(slv, 0x3A, &tmp);
+		tmp = (*pMsgIn >> 16) & 0xFF;
+		SBRMI_WRITE(slv, 0x3B, &tmp);
+		tmp = (*pMsgIn >> 24) & 0xFF;
+		SBRMI_WRITE(slv, 0x3C, &tmp);
+	}
+
+	/* Step 4, writes 0x01 to SBRMIx40[Software Interrupt] to notify firmware to start service */
+	tmp = 1;
+	SBRMI_WRITE(slv, 0x40, &tmp);
+	/* Step 5, SoC do the service */
+	/* Step 6, The original command will be copied to SBRMI::OutBndMsg_inst0 (SBRMI_x30) */
+	/* Step 7, wait SBRMIx02[SwAlertSts] to 1 which indicate the completion of a mailbox operation */
+	isAlerted = FALSE;
+
+	if (us_timeout)
+	{
+		do
+		{
+			tmp = 0;
+			SBRMI_READ(slv, 0x02, &tmp);
+
+			if (tmp & 0x02)
+			{
+				isAlerted = TRUE;
+				break;
+			}
+		}
+
+		//while (!_isExpired_(&us_timeout)); // TODO: implement your timeout version
+		while (--us_timeout); // TODO: implement your timeout version
+	}
+	else
+	{
+		//        do {
+		//          tmp = 0;
+		//          SBRMI_READ(slv, 0x02, &tmp);
+		//        } while (0 == (tmp & 0x02));
+		//
+		//        isAlerted = TRUE;
+	}
+
+	if (!isAlerted)
+	{
+		/* clear SBRMIx40[Software Interrupt] and exit */
+		//tmp = 0;
+		//SBRMI_WRITE(slv, 0x40, &tmp);
+		return ret;
+	}
+
+	/* Step 8, read msgOut from {SBRMI_x34(MSB):SBRMI_x31(LSB)} */
+	if (pMsgOut)
+	{
+		*pMsgOut = 0;
+		SBRMI_READ(slv, 0x31, &tmp);
+		*pMsgOut |= (UINT32)tmp;
+		SBRMI_READ(slv, 0x32, &tmp);
+		*pMsgOut |= (UINT32)tmp << 8;
+		SBRMI_READ(slv, 0x33, &tmp);
+		*pMsgOut |= (UINT32)tmp << 16;
+		SBRMI_READ(slv, 0x34, &tmp);
+		*pMsgOut |= (UINT32)tmp << 24;
+	}
+
+	/* Step 9, clear SBRMIx40[Software Interrupt] */
+	//tmp = 0;
+	//SBRMI_WRITE(slv, 0x40, &tmp);
+	/* Step 10, BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT
+	 * to initiator (BMC). It is recommended to clear the ALERT upon completion of
+	 * the current mailbox command.
+	*/
+	tmp = 0x02;
+	SBRMI_WRITE(slv, 0x02, &tmp);
+	/* Step 11, read the return code from OutBndMsg_inst7 (SBRMI_x37) */
+	SBRMI_READ(slv, 0x37, &ret);
+	return ret;
+}
+#endif // End of #if 0
+
+enum apml_mailbox_service_ret_
+{
+	apml_mbox_ret_fail = 0x00,
+	apml_mbox_ret_wait = 0x01,
+	apml_mbox_ret_ok   = 0x02,
+} ;
+
+UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsgOut, UINT8 us_timeout)
+{
+	/*
+	* The sequence is as follows:
+	*  1. The initiator (BMC) indicates that command is to be serviced by firmware by writing 0x80 to
+	*     SBRMI::InBndMsg_inst7 (SBRMI_x3F). This register must be set to 0x80 after reset.
+	*  2. The initiator (BMC) writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38).
+	*  3. For write operations or read operations which require additional addressing information as shown in the table
+	*     above, the initiator (BMC) writes Command Data In[31:0] to SBRMI::InBndMsg_inst[4:1]
+	*     {SBRMI_x3C(MSB):SBRMI_x39(LSB)}.
+	*  4. The initiator (BMC) writes 0x01 to SBRMI::SoftwareInterrupt to notify firmware to perform the requested read or
+	*     write command.
+	*  5. Firmware reads the message and performs the defined action.
+	*  6. Firmware writes the original command to outbound message register SBRMI::OutBndMsg_inst0 (SBRMI_x30).
+	*  7. Firmware will write SBRMI::Status[SwAlertSts]=1 to generate an ALERT (if enabled) to initiator (BMC) to
+	*     indicate completion of the requested command. Firmware must (if applicable) put the message data into the
+	*     message registers SBRMI::OutBndMsg_inst[4:1] {SBRMI_x34(MSB):SBRMI_x31(LSB)}.
+	*  8. For a read operation, the initiator (BMC) reads the firmware response Command Data Out[31:0] from
+	*     SBRMI::OutBndMsg_inst[4:1] {SBRMI_x34(MSB):SBRMI_x31(LSB)}.
+	*  9. Firmware clears the interrupt on SBRMI::SoftwareInterrupt.
+	*  10.BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT to initiator (BMC).
+	*     It is recommended to clear the ALERT upon completion of the current mailbox command.
+	*/
+	UINT8 ret = 0xFF;
+	UINT8 tmp = 0;
+	UINT8 isAlerted = FALSE;
+
+	if (IS_MASK_CLEAR(u8Apml_RunTime_Ctrl,apml_mbox_wait))
+	{
+		/* Step 1, writing 0x80 to SBRMI::InBndMsg_inst7 (SBRMI_x3F) to indicate that command is to be serviced */
+		tmp = 0x80;
+		SBRMI_WRITE(slv, InBndMsg_3F_Status, &tmp);
+		/*         and to make sure SBRMIx40[Software Interrupt] is cleared */
+		tmp = 0;
+		SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
+		/* Step 2, writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38) */
+		SBRMI_WRITE(slv, InBndMsg_38_Cmd, &cmd);
+
+		/* Step 3, msgIn to {SBRMI_x3C(MSB):SBRMI_x39(LSB)} */
+		if (pMsgIn)
+		{
+			tmp = *pMsgIn & 0xFF;
+			SBRMI_WRITE(slv, InBndMsg_39_Data0, &tmp);
+			tmp = (*pMsgIn >> 8) & 0xFF;
+			SBRMI_WRITE(slv, InBndMsg_3A_Data1, &tmp);
+			tmp = (*pMsgIn >> 16) & 0xFF;
+			SBRMI_WRITE(slv, InBndMsg_3B_Data2, &tmp);
+			tmp = (*pMsgIn >> 24) & 0xFF;
+			SBRMI_WRITE(slv, InBndMsg_3C_Data4, &tmp);
+		}
+
+		/* Step 4, writes 0x01 to SBRMIx40[Software Interrupt] to notify firmware to start service */
+		tmp = 1;
+		SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
+		SET_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+		apml_runtime_mbox_timeout = 0;
+		return apml_mbox_ret_wait;
+	}
+
+	/* Step 5, SoC do the service */
+	/* Step 6, The original command will be copied to SBRMI::OutBndMsg_inst0 (SBRMI_x30) */
+	/* Step 7, wait SBRMIx02[SwAlertSts] to 1 which indicate the completion of a mailbox operation */
+	isAlerted = FALSE;
+	tmp = 0;
+	SBRMI_READ(slv, SBRMI_02_STATUS, &tmp);
+
+	if (tmp & SBRMI_02_SWAlertStatus)
+	{
+		isAlerted = TRUE;
+		//break;
+	}
+	else
+	{
+		apml_runtime_mbox_timeout++;
+	}
+
+	if (!isAlerted)
+	{
+		if (apml_runtime_mbox_timeout>=us_timeout)
+		{
+			/* clear SBRMIx40[Software Interrupt] and exit */
+			//tmp = 0;
+			//SBRMI_WRITE(slv, 0x40, &tmp);
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			return apml_mbox_ret_fail;
+		}
+
+		return apml_mbox_ret_wait;
+	}
+
+	/* Step 8, read msgOut from {SBRMI_x34(MSB):SBRMI_x31(LSB)} */
+	if (pMsgOut)
+	{
+		*pMsgOut = 0;
+		SBRMI_READ(slv, OutBndMsg_31_Data0, &tmp);
+		*pMsgOut |= (UINT32)tmp;
+		SBRMI_READ(slv, OutBndMsg_32_Data1, &tmp);
+		*pMsgOut |= (UINT32)tmp << 8;
+		SBRMI_READ(slv, OutBndMsg_33_Data2, &tmp);
+		*pMsgOut |= (UINT32)tmp << 16;
+		SBRMI_READ(slv, OutBndMsg_34_Data3, &tmp);
+		*pMsgOut |= (UINT32)tmp << 24;
+	}
+
+	/* Step 9, clear SBRMIx40[Software Interrupt] */
+	//tmp = 0;
+	//SBRMI_WRITE(slv, 0x40, &tmp);
+	/* Step 10, BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT
+	 * to initiator (BMC). It is recommended to clear the ALERT upon completion of
+	 * the current mailbox command.
+	*/
+	tmp = SBRMI_02_SWAlertStatus;
+	SBRMI_WRITE(slv, SBRMI_02_STATUS, &tmp);
+	/* Step 11, read the return code from OutBndMsg_inst7 (SBRMI_x37) */
+	SBRMI_READ(slv, OutBndMsg_37_Code, &ret);
+	CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+	return apml_mbox_ret_ok;
+}
+
+// Hook at 5ms loop routine
+void apml_mailbox_runtime_service(void)
+{
+	UINT8 i;
+	UINT8 ret;
+	UINT8 step;
+	UINT8 cmd;
+	UINT32 msgIn = 0;
+
+	if (SystemNotS0)
+	{
+		return;
+	}
+
+	if ((u8APML_Counter) || ApuEspiSocInZx())	// 0x13B6
+	{
+		return;
+	}
+
+	if (apml_runtime_service_dly)	// 0x17B6
+	{
+		apml_runtime_service_dly--;
+		return;
+	}
+
+	if (IS_MASK_CLEAR(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
+	{
+		if (apml_runtime_pwr_tbl_waitPS)
+		{
+			apml_runtime_pwr_tbl_currPS = apml_runtime_pwr_tbl_waitPS;
+			apml_runtime_pwr_tbl_waitPS = 0;
+			apml_runtime_pwr_tbl_cmd_step = 0;
+			SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+		}
+	}
+
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock))
+	{
+		if (apml_runtime_pwr_tbl_currPS&0x80)	// DC mode start
+		{
+			//DC mode
+			step = (apml_runtime_pwr_tbl_currPS&0x7F)-1;
+			i = apml_runtime_pwr_tbl_cmd_step;
+			apml_runtime_pwr_tbl_No = 80;
+			{
+				msgIn = 0;
+
+				if ((u8Thermal_Mode & 0x0F) == quiet_mode)
+				{
+					cmd = AMD_PWR_TBL_DC_QuietMode[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_DC_QuietMode[i].Var[step] * 1000;	// Unit: mW
+					apml_pwr_table_Index = 0x01;
+					apml_power_table_ecram(cmd, msgIn);
+				}
+				else
+				{
+					if (u8BAT1_Rsoc < NVDC_ON_CAP)
+					{
+						cmd = AMD_PWR_TBL_DC_less_40[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_less_40[i].Var[step] * 1000;	// Unit: mW
+						apml_runtime_pwr_tbl_No = 60;
+						apml_pwr_table_Index = 0x02;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+					else
+					{
+						cmd = AMD_PWR_TBL_DC[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC[i].Var[step] * 1000;			// Unit: mW
+						apml_pwr_table_Index = 0x03;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+				}
+
+#if (NVIDIA_DB20_SUPPORT)
+
+				switch (cmd)
+				{
+				case WRITE_SPL_VALUE :
+					if (u8WMI_NV_SPL != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+
+				case WRITE_sPPT_VALUE :
+					if (u8WMI_NV_sPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+
+				case WRITE_fPPT_VALUE :
+					if (u8WMI_NV_fPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+				}
+
+#endif
+				ret = apml_mailbox_service2(AMD_APML_ADDR, cmd, &msgIn, 0, 40);
+
+				if (ret == apml_mbox_ret_ok)	// 0x02 is okay
+				{
+					i = i+1;
+
+					if (i >=sizeof(AMD_PWR_TBL_DC)/sizeof(AMD_Pwr_table))
+					{
+						apml_runtime_pwr_tbl_cmd_step = 0;
+						CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+						//apml_runtime_service_dly = 20;
+					}
+					else
+					{
+						apml_runtime_pwr_tbl_cmd_step += 1;
+					}
+
+					CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+				}
+			}
+		}		// DC mode end
+		else	// AC mode start
+		{
+			step = (apml_runtime_pwr_tbl_currPS&0x7F)-1;
+			i = apml_runtime_pwr_tbl_cmd_step;
+			//for (i = 0 ; i < sizeof(AMD_PWR_TBL_AC)/sizeof(AMD_Pwr_table) ; i++)
+			{
+				if ((u8Thermal_Mode & 0x0F) == quiet_mode)
+				{
+					cmd = AMD_PWR_TBL_AC_QuietMode[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC_QuietMode[i].Var[step] * 1000;	// Unit: mW
+					apml_pwr_table_Index = 0x10;
+					apml_power_table_ecram(cmd, msgIn);
+				}
+				else if (u8Smart_Adpater_Status == ADP_WMI_Light)
+				{
+					cmd = AMD_PWR_TBL_AC_Light[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
+					apml_pwr_table_Index = 0x11;
+					apml_power_table_ecram(cmd, msgIn);
+				}
+				else
+				{
+					cmd = AMD_PWR_TBL_AC[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
+					apml_pwr_table_Index = 0x12;
+					apml_power_table_ecram(cmd, msgIn);
+				}
+
+				/*
+				 * SPL/sPPT/fPPT control by OGH in AC Mode if OGH write data to ECRAM
+				 */
+				switch (cmd)
+				{
+				case WRITE_SPL_VALUE :
+					if (u8WMI_NV_SPL != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+
+				case WRITE_sPPT_VALUE :
+					if (u8WMI_NV_sPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+
+				case WRITE_fPPT_VALUE :
+					if (u8WMI_NV_fPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+					break;
+
+				case WRITE_P3T_VALUE :
+					if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
+					{
+						switch (u8Adapter_Id & 0x0F)
+						{
+						case ADP_BARL_135W :
+							msgIn = 0;
+							msgIn = (UINT32)150 * 1000;
+							break;
+
+						case ADP_BARL_150W :
+							msgIn = 0;
+							msgIn = (UINT32)165 * 1000;
+							break;
+
+						case ADP_BARL_180W :
+							msgIn = 0;
+							msgIn = (UINT32)200 * 1000;
+							break;
+
+						case ADP_BARL_200W :
+						case ADP_BARL_230W :
+						case ADP_BARL_280W :
+						case ADP_BARL_330W :
+							msgIn = 0;
+							msgIn = (UINT32)227 * 1000;
+							break;
+						}
+
+						break;
+					}
+					else
+					{
+						switch (u8Adapter_Id & 0x0F)
+						{
+						case ADP_PD_100W:
+							msgIn = 0;
+							msgIn = (UINT32)110 * 1000;
+							break;
+						}
+					}
+
+					apml_power_table_ecram(cmd, msgIn);
+					break;
+				}
+
+				ret = apml_mailbox_service2(AMD_APML_ADDR, cmd, &msgIn, 0, 40);
+
+				if (ret == apml_mbox_ret_ok)
+				{
+					CLEAR_MASK(u8Apml_RunTime_Ctrl, apml_mbox_fail);
+					i = i+1;
+
+					if (i >=sizeof(AMD_PWR_TBL_AC)/sizeof(AMD_Pwr_table))
+					{
+						apml_runtime_pwr_tbl_cmd_step = 0;
+						CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+						//apml_runtime_service_dly = 20;
+					}
+					else
+					{
+						apml_runtime_pwr_tbl_cmd_step += 1;
+					}
+
+					CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+				}
+				else if (ret == apml_mbox_ret_fail)
+				{
+					SET_MASK(u8Apml_RunTime_Ctrl, apml_mbox_fail);	// 0x17B0 BIT4
+				}
+			}
+			//DelayXms(100);
+		}		// AC mode end
+
+		return;
+	}
+
+	if (IS_MASK_CLEAR(u8Apml_RunTime_Ctrl,apml_thermal_lock))
+	{
+		for (i = 0 ; i < apml_sesorbuf_len ; i++)
+		{
+			if (apml_runtime_SensorWaitID[i]!=0)
+			{
+				apml_runtime_SensorID = apml_runtime_SensorWaitID[i];
+				apml_runtime_SensorData= apml_runtime_SensorWaitData[i];
+				apml_runtime_SensorWaitID[i] = 0;
+				apml_runtime_SensorWaitData[i] = 0;
+				SET_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+				CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+				i = apml_sesorbuf_len;
+			}
+		}
+	}
+
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_thermal_lock))
+	{
+		msgIn |= (UINT32)apml_runtime_SensorData;
+		msgIn |= ((UINT32)(apml_runtime_SensorID&0x7F) << 16);
+		ret = apml_mailbox_service2(AMD_APML_ADDR, WRITE_STT_SENSOR_VALUE, &msgIn, 0, 40);
+
+		if (ret==apml_mbox_ret_ok)
+		{
+			apml_runtime_SensorData = 0;
+			apml_runtime_SensorID = 0;
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+
+			//apml_runtime_service_dly = 20;
+
+			if (apml_runtime_pwr_tbl_waitPS)
+			{
+				apml_runtime_service_dly = 20;
+			}
+		}
+		else if (ret==apml_mbox_ret_fail)
+		{
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+			apml_runtime_service_dly = 20;
+		}
+
+		return;
+	}
+}
+
+void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
+{
+	switch (cmd)
+	{
+	case WRITE_SPL_VALUE:		// SPL   (PL1, STAPM,		WMI 20008h-29h(set) Byte1))
+		apml_pwr_raw_data_Cmd30_SPL = msgIn;				// 0xAF C8 = 45000 mW = 45W.
+		apml_pwr_data_Cmd30_SPL = (UINT8)(msgIn/1000);
+		apml_pwr_table_Misc++;
+		u16PECI_PL1TDP = (UINT16)(msgIn/1000);		// 0x0571~ 0x0572
+		break;
+
+	case WRITE_fPPT_VALUE:		// fPPT, PPT FAST
+		apml_pwr_raw_data_Cmd31_fPPT = msgIn;
+		apml_pwr_data_Cmd31_fPPT = (UINT8)(msgIn/1000);
+		u16fPPT_Watt = (UINT16)(msgIn/1000);
+		break;
+
+	case WRITE_sPPT_VALUE:		// sPPT  (PL2, PPT SLOW,	WMI 20008h-29h(set) Byte0)
+		apml_pwr_raw_data_Cmd32_sPPT = msgIn;
+		apml_pwr_data_Cmd32_sPPT = (UINT8)(msgIn/1000);
+		u16PECI_PL2Max = (UINT16)(msgIn/1000);		// 0x056B~ 0x056C
+		break;
+
+	case 0x3B:		// APU only
+		apml_pwr_raw_data_Cmd3B_APU_Only = msgIn;
+		apml_pwr_data_Cmd3B_APU_Only = (UINT8)(msgIn/1000);
+		break;
+
+	case WRITE_P3T_VALUE:
+		apml_pwr_raw_data_Cmd3C_P3T=msgIn;
+		apml_pwr_data_Cmd3C_P3T=(UINT8)(msgIn/1000);
+		u16PECI_Max_PL4 = (UINT16)(msgIn/1000);
+		break;
+
+	default:
+		break;
+	}
+}
+#endif
+
+#if (SUP_NV_SPL_fPPT_sPPT)
+void ClearWMISPLSetting(void)
+{
+	u8WMI_NV_SPL = 0;
+	u8WMI_NV_sPPT = 0;
+	u8WMI_NV_fPPT = 0;
+	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_SPL);
+	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_sPPT);
+	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_fPPT);
+	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
+}
+#endif
+
+
+#endif // (PLATFORM_ID == AMD_Platform)

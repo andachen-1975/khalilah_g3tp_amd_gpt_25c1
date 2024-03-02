@@ -207,7 +207,7 @@ UINT8 CheckPeakShiftBatLow(void)
 		return TRUE;
 	}
 
-	return (u8bBAT1_Rsoc <= u8PsTime_BatCapLimit);
+	return (u8BAT1_Rsoc <= u8PsTime_BatCapLimit);
 }
 
 

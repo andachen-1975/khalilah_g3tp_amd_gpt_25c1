@@ -491,7 +491,7 @@ void DCModeDelayPowerOn(void)
 {
 	if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))  // DC mode
 	{
-		if (u8bBAT1_Rsoc>50)
+		if (u8BAT1_Rsoc>50)
 		{
 			SetDelayDoPowerSeqTime(50);
 		}
@@ -1100,7 +1100,7 @@ void HotKey_Fn_F11(UINT8 event)
 			/* Clear OOBE flag and status!! */
 			if (IS_MASK_SET(u8Sys_Model,oobe_status))
 			{
-				CLEAR_MASK(u8Sys_Flag1,oobe_kbled_status);
+				CLEAR_MASK(u8System_Flag1,oobe_kbled_status);
 				CLEAR_MASK(u8Sys_Model,oobe_status);
 			}
 
@@ -2317,7 +2317,8 @@ void Hook_HotkeyDebounceTime(void)
 BYTE Hook_calc_index_comb_BIT6(void)
 {
 #ifdef HP_ACTION_KEY			//OEM_IN_KERNAL
-			// Combination has HP hotkey.
+
+	// Combination has HP hotkey.
 	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en)) // HP action key
@@ -2328,6 +2329,7 @@ BYTE Hook_calc_index_comb_BIT6(void)
 			}
 		}
 	}
+
 #endif					//OEM_IN_KERNAL
 	return (0x00);
 }
@@ -2365,14 +2367,14 @@ BYTE Hook_calc_index_comb_BIT7(void)
 void Hook_Control_Effect_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &LAlt)
 	{
 		SET_MASK(US4_Special_key,US4_LALT_Make);
 	}
-	#endif
-	//OEM_IN_KERNAL
 
+#endif
+	//OEM_IN_KERNAL
 }
 
 //-----------------------------------------------------------------------------
@@ -2403,7 +2405,8 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 			FN_Key_Break = 0x00;
 			FN_Key_Break_HS = 0x00;
 		}
-		if(IS_MASK_SET(u8Sys_Model,fnf2_1st_make))
+
+		if (IS_MASK_SET(u8Sys_Model,fnf2_1st_make))
 		{
 			// send Fn+F2 break scan code
 			e0_prefix_code(0x13,BREAK_EVENT);
@@ -2412,28 +2415,30 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 	}
 	else
 	{
-		#if 0
+#if 0
+
 		if (state &LAlt)
 		{
 			CLEAR_MASK(US4_Special_key,US4_LALT_Make);
 		}
-		#endif
-	}
-	//OEM_IN_KERNAL
 
+#endif
+	}
+
+	//OEM_IN_KERNAL
 }
 
 void Hook_Control_Effect_E0_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &RAlt)
 	{
 		SET_MASK(US4_Special_key,US4_RALT_Make);
 	}
-	#endif
-	//OEM_IN_KERNAL
 
+#endif
+	//OEM_IN_KERNAL
 }
 
 //-----------------------------------------------------------------------------
@@ -2442,14 +2447,14 @@ void Hook_Control_Effect_E0_KeyMake(BYTE state)
 void Hook_Control_Effect_E0_KeyBreak(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &RAlt)
 	{
 		CLEAR_MASK(US4_Special_key,US4_RALT_Make);
 	}
-	#endif
-	//OEM_IN_KERNAL
 
+#endif
+	//OEM_IN_KERNAL
 }
 
 /**
@@ -2473,8 +2478,8 @@ void Hook_costomer_function(BYTE code_byte, BYTE event)
 			}
 		}
 	}
-	//OEM_IN_KERNAL
 
+	//OEM_IN_KERNAL
 }
 
 
@@ -2490,7 +2495,7 @@ void Oem_Update_FnLock_status()
 #if (HP_X360_MODEL)
 			|| (IS_MASK_SET(KBTPMISC2, TPDSendOK))	   //  Tablet mode
 #endif
-			|| IS_MASK_SET(sEVT_STATUS ,evt_lid)
+			|| IS_MASK_SET(sEVT_STATUS,evt_lid)
 			|| IS_MASK_SET(sEVT_STATUS, evt_LID_TABLET)
 	   )
 	{
@@ -2502,7 +2507,7 @@ void Oem_Update_FnLock_status()
 		inhibit = 1;
 	}
 
-	if (IS_MASK_SET(sEVT_STATUS ,evt_lid))
+	if (IS_MASK_SET(sEVT_STATUS,evt_lid))
 	{
 		inhibit = 1;
 	}
@@ -2633,7 +2638,7 @@ void Oem_Update_FnLock_status()
 }
 
 #endif
-	
+
 //OEM_IN_KERNAL
 void Hook_SendKey_update(BYTE event)
 {

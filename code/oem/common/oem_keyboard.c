@@ -119,12 +119,12 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 //----------------------------------------------------------------------------
 BYTE OEM_Hook_Skip_Scan(BYTE event)
 {
-//OEM_IN_KERNAL
+	//OEM_IN_KERNAL
 	if (IS_MASK_SET(u8KBTPD_Ctrl12, kb_disable_by_sensor)&&(event!=BREAK_EVENT))
 	{
 		return (0xFF);
-	}else
-	if (Read_LID_TABLET())
+	}
+	else if (Read_LID_TABLET())
 	{
 		return (0xFF);
 	}
@@ -132,10 +132,9 @@ BYTE OEM_Hook_Skip_Scan(BYTE event)
 	{
 		return (0x00);
 	}
-//OEM_IN_KERNAL
+
+	//OEM_IN_KERNAL
 	return 0xff;
-
-
 }
 
 
@@ -219,13 +218,13 @@ void IOKey_Service(void)
 	if (Read_IOKey0())
 	{
 		CLEAR_MASK(IO_KeyRdTemp,BIT0);
-//#if (SUPPORT_ENE_SHUTTERCAM)
-//
-//		if (xEC_HostCSFlg)
-//		{
-//			SET_MASK(ShutterCtrl,CamKeep);
-//		}
-//#endif
+		//#if (SUPPORT_ENE_SHUTTERCAM)
+		//
+		//		if (xEC_HostCSFlg)
+		//		{
+		//			SET_MASK(ShutterCtrl,CamKeep);
+		//		}
+		//#endif
 	}
 }
 

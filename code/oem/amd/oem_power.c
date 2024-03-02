@@ -1219,7 +1219,7 @@ UINT8 S5_S0Variable(void)
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-	CLEAR_MASK(u8Sys_Flag1,oobe_kbled_status);
+	CLEAR_MASK(u8System_Flag1,oobe_kbled_status);
 	CLEAR_MASK(u8Sys_Model,oobe_status);
 
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
@@ -1432,8 +1432,8 @@ void S0_SXCommVar(void)
 
 #endif
 #if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
+	CLEAR_MASK(u8System_Flag1,mcu_update_done);
+	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
 #endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
@@ -1480,7 +1480,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_sensor);
 #if (HP_BAT_SAFETY_SUPPORT)
 
-	if (u8bBAT1_Rsoc <= 10)
+	if (u8BAT1_Rsoc <= 10)
 	{
 		CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
 	}
@@ -1719,7 +1719,7 @@ void DoPowerStatus(void)
 			}
 			else
 			{
-				if ((u8bBAT1_Rsoc <= u8BAT1_Boot_Cap) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+				if ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
 				{
 					Oem_DoTriggerS0S5(SC_S0SLPOff, TurnOffRVCC);
 				}
@@ -2601,9 +2601,9 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid)) // LID open
 		{
-			#if (PS2_interface&&TouchPad_only)
+#if (PS2_interface&&TouchPad_only)
 			PowerOffClearTPPendingData();
-			#endif
+#endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
 			PulseSBPowerButton();
 		}
@@ -2710,7 +2710,7 @@ void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
 			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
-			&& ((u8bBAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
 			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
 			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
@@ -2782,11 +2782,11 @@ void Hook_LPCRST(void)
 	if (u8Sleep_Type !=0x03)
 	{
 		/* If system status is not resume form S3!! */
-		if (IS_MASK_SET(u8Sys_Model,oobe_status) || IS_MASK_SET(u8Sys_Flag1,oobe_kbled_status))
+		if (IS_MASK_SET(u8Sys_Model,oobe_status) || IS_MASK_SET(u8System_Flag1,oobe_kbled_status))
 		{
 			/* if keep in OOBE status then clear OOBE flag first!! */
 			CLEAR_MASK(u8Sys_Model,oobe_status);
-			CLEAR_MASK(u8Sys_Flag1,oobe_kbled_status);
+			CLEAR_MASK(u8System_Flag1,oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
 			//u8KBLed_Status = KBBL_OFF;
 		}
@@ -2808,8 +2808,8 @@ void Hook_LPCRST(void)
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
 #if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
+	CLEAR_MASK(u8System_Flag1,mcu_update_done);
+	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
 #endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
@@ -3321,7 +3321,7 @@ void Thermistor62368Protection_Enter_S4(void)
 			u8StillFan_ErrorCount = 0;
 		}
 
-		if ((u8Thermistor2_temp >= 63) && (u8StillFan_ErrorCount >= StillFanErrorCNT_MAX))
+		if ((u8Thermistor2_Temp >= 63) && (u8StillFan_ErrorCount >= StillFanErrorCNT_MAX))
 		{
 			u8OCP_Thm_Abnormal_Time++;
 
@@ -3359,7 +3359,7 @@ void Thermistor62368Protection(void)
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		// 62368 for 28W CPU
-		if ((u8Thermistor2_temp > 63) && (u16Other_Watt > 2500) && (u8bBAT1_Rsoc < 12))
+		if ((u8Thermistor2_Temp > 63) && (u16Other_Watt > 2500) && (u8BAT1_Rsoc < 12))
 		{
 			u8OCP_Thm_On_Time++;
 
@@ -3374,7 +3374,7 @@ void Thermistor62368Protection(void)
 			u8OCP_Thm_On_Time = 0;
 		}
 
-		if ((u8Thermistor2_temp < 60) && (u16Other_Watt < 2500) && (u8bBAT1_Rsoc > 12))
+		if ((u8Thermistor2_Temp < 60) && (u16Other_Watt < 2500) && (u8BAT1_Rsoc > 12))
 		{
 			u8OCP_Thm_Off_Time++;
 
@@ -3393,7 +3393,7 @@ void Thermistor62368Protection(void)
 			if (u8CPU_ID == 0x02)
 			{
 				// 62368 for 28W CPU
-				if ((u8Thermistor2_temp > 64) && (u16Other_Watt > 2000) && (u8bBAT1_Rsoc <= 20))
+				if ((u8Thermistor2_Temp > 64) && (u16Other_Watt > 2000) && (u8BAT1_Rsoc <= 20))
 				{
 					u8OCP_Thm_On_Time++;
 
@@ -3407,7 +3407,7 @@ void Thermistor62368Protection(void)
 					u8OCP_Thm_On_Time = 0;
 				}
 
-				if ((u8Thermistor2_temp < 60) && (u16Other_Watt < 2000))
+				if ((u8Thermistor2_Temp < 60) && (u16Other_Watt < 2000))
 				{
 					u8OCP_Thm_Off_Time++;
 
@@ -3669,12 +3669,12 @@ void Oem_CamCtrl(void)
 			if (IS_MASK_SET(GCR34,SHUTTER_STAT)!=IS_MASK_SET(u8Shutter_Control,cam_off))
 			{
 				CLEAR_MASK(u8Shutter_Control,cam_off);
-				CLEAR_MASK(u8Sys_Flag1,camera_status);
+				CLEAR_MASK(u8System_Flag1,camera_status);
 
 				if (IS_MASK_SET(GCR34,SHUTTER_STAT))
 				{
 					SET_MASK(u8Shutter_Control,cam_off);
-					SET_MASK(u8Sys_Flag1,camera_status);
+					SET_MASK(u8System_Flag1,camera_status);
 				}
 
 				ECQEvent(Q_CAMERA_STATUS_CHANGE, SCIMODE_NORMAL);

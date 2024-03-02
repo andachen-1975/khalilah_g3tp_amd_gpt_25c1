@@ -821,7 +821,7 @@ void FanInitOn(void)
 		u8Core2_Temp_Index = 0x00;
 	}
 
-	ResetReadCPUErrorCUNT();
+	CpuReadPassTask();
 	ClearGPUReadFailCounter();
 	// CLEAR_MASK(u8Rtm_Event,fan_not_always_on);
 	u8GPU_OTP_S4_Time = 0x00;

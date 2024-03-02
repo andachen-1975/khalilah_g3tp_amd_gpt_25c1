@@ -263,9 +263,6 @@ typedef struct thermalVars
 	UINT8   *Fan2_Tar_RPM;
 } sthermalVars;
 
-extern void ResetReadCPUErrorCUNT(void);
-extern void AddReadCPUErrorCUNT(void);
-
 #endif
 
 /* End of OEM_FAN.H */

@@ -93,6 +93,7 @@ void Send_Scan2(uKEY key, BYTE event)
 		/* KB_HW_KeyScan */
 #endif
 		Hook_keyboard(key.field.input, key.field.output);
+
 		// MSC wake workaround //
 		//OEM_IN_KERNAL
 		if (u8Host_CS_Flag)
@@ -103,6 +104,7 @@ void Send_Scan2(uKEY key, BYTE event)
 		{
 			Send_Key(ITempB03, event);
 		}
+
 		//OEM_IN_KERNAL
 	}
 }
@@ -201,62 +203,67 @@ BYTE CheckFnKeyBundledFlag(BYTE p_table_entry, BYTE p_event)
 	return (l_Fn_bundled);
 }
 
-void set_comb_index_flg( BYTE table_entry, BYTE offset)
+void set_comb_index_flg(BYTE table_entry, BYTE offset)
 {
 	UINT8 i = 0;
-	if(offset==0)
+
+	if (offset==0)
+	{
 		return;
-	
-	for(i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
+	}
+
+	for (i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
 	{
 		//if(CombKey_table_entry[i]==table_entry)
 		//{
-		//	
+		//
 		//}
-		if(CombKey_table_entry[i] == 0x00)
-		{	
+		if (CombKey_table_entry[i] == 0x00)
+		{
 			CombKey_table_entry[i] = table_entry;
 			CombKey_offset[i] = offset;
-
 		}
 	}
-
 }
-BYTE get_comb_index_flg( BYTE table_entry)
+BYTE get_comb_index_flg(BYTE table_entry)
 {
 	UINT8 i = 0;
-	for(i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
+
+	for (i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
 	{
-		if(CombKey_table_entry[i] == table_entry)
+		if (CombKey_table_entry[i] == table_entry)
 		{
 			return CombKey_offset[i];
 		}
 	}
+
 	return 0;
 }
 
 
-void clr_comb_index_flg( BYTE table_entry, BYTE clrall)
+void clr_comb_index_flg(BYTE table_entry, BYTE clrall)
 {
 	UINT8 i = 0;
-	if(clrall)
+
+	if (clrall)
 	{
-		for(i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
+		for (i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
 		{
 			CombKey_table_entry[i] = 0;
 			CombKey_offset[i] = 0;
 		}
+
 		return;
 	}
-	for(i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
+
+	for (i = 0 ; i < SSKEY_A2_COMBIND_BUF_SIZE ; i++)
 	{
-		if(table_entry==CombKey_table_entry[i])
+		if (table_entry==CombKey_table_entry[i])
 		{
 			CombKey_table_entry[i] = 0;
 			CombKey_offset[i] = 0;
 		}
 	}
-
 }
 
 /**
@@ -276,7 +283,6 @@ void Send_Key(BYTE table_entry, BYTE event)
 	BYTE temp_table_entry;
 	OEM_Hook_Send_Key(table_entry, event);
 
-
 	if (OEM_Hook_Skip_Send_Key(table_entry,event))
 	{
 		return;
@@ -293,7 +299,7 @@ void Send_Key(BYTE table_entry, BYTE event)
 
 		//OEM_IN_KERNAL
 		if (sskey2_overlay_table[temp] != sskey2_overlay_table[temp+1])
-		//OEM_IN_KERNAL
+			//OEM_IN_KERNAL
 		{
 			if (CheckFnKeyBundledFlag(temp_table_entry, event)==0x01)
 			{
@@ -326,7 +332,6 @@ void Send_Key(BYTE table_entry, BYTE event)
 			/* Fn key */
 			//if ((temp_table_entry==0x8E)||(temp_table_entry==0x90)) // Fn-R key
 			if ((temp_table_entry==Fn_Key)||(temp_table_entry==Fn_RKey)) // Fn-R key
-			
 			{
 				//FnStickKey=1;
 			}
@@ -411,7 +416,7 @@ void sskey3_proc(BYTE sskey2, BYTE event)
 	}
 	else if ((sskey2 & 0x80) == 0)
 	{
-	//OEM_IN_KERNAL
+		//OEM_IN_KERNAL
 #if (HP_GAMING_MODEL &&  HP_GAMING_PKEY)
 		CheckCtrlKey(0,0,1);
 #endif							//OEM_IN_KERNAL
@@ -425,7 +430,7 @@ void sskey3_proc(BYTE sskey2, BYTE event)
 		sskey2 = sskey2 << 1;
 		code_byte = sskey3_80_table[sskey2 + 0];
 		index = sskey3_80_table[sskey2 + 1];
-//OEM_IN_KERNAL
+		//OEM_IN_KERNAL
 #if (HP_GAMING_MODEL &&  HP_GAMING_PKEY)
 		CheckCtrlKey(code_byte,index,0);
 #endif					//OEM_IN_KERNAL
@@ -461,16 +466,20 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 	BYTE bit_num;
 	offset = 0;
 	bit_num = 0;
-	if(event!=MAKE_EVENT)
+
+	if (event!=MAKE_EVENT)
 	{
 		offset = get_comb_index_flg(table_entry);
-		if(event==BREAK_EVENT)
+
+		if (event==BREAK_EVENT)
 		{
 			CheckFnKeyBundledFlag(table_entry, event);
 			clr_comb_index_flg(table_entry,0);
 		}
+
 		return (offset);
 	}
+
 	if (comb & BIT(1))
 	{
 		/* Combination has Shift. */
@@ -522,6 +531,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 		/* Increment bit position. */
 		bit_num++;
 	}
+
 #ifdef HP_ACTION_KEY		//OEM_IN_KERNAL
 
 	if (((comb & BIT(6))&&(comb & BIT(5))))
@@ -561,6 +571,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 		}
 
 #if KB_FnStickKey
+
 		if (FnStickKey)
 		{
 			// Fn is pressed.
@@ -570,7 +581,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 
 #endif
 
-//OEM_IN_KERNAL
+		//OEM_IN_KERNAL
 
 		if (table_entry == Right_Shift_key)
 		{
@@ -583,7 +594,8 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 				offset |= Byte_Mask(bit_num);
 			}
 		}
-//OEM_IN_KERNAL
+
+		//OEM_IN_KERNAL
 		/* Increment bit position. */
 		bit_num++;
 	}
@@ -612,6 +624,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 		/* Increment bit position. */
 		bit_num++;
 	}
+
 	set_comb_index_flg(table_entry,offset);
 	return (offset);
 }
@@ -637,6 +650,7 @@ void simple_code(BYTE scan_code, BYTE event)
 
 	Buffer_Key(scan_code);  // Buffer base code.
 #if 0
+
 	/* ps2 scan code to usb hid no repeat code */
 	if ((PS2_Scan_Code_To_USB_HID() != 0x00) && (event == REPEAT_EVENT))
 	{
@@ -652,6 +666,7 @@ void simple_code(BYTE scan_code, BYTE event)
 		/* Buffer base code. */
 		Buffer_Key(scan_code);
 	}
+
 #endif
 }
 
@@ -731,7 +746,7 @@ BYTE CheckAdditionalConditionKey(BYTE scan_code_a)
  * ****************************************************************************
  */
 void e0_prefix_code(BYTE scan_code, BYTE event)
-{	
+{
 	Buffer_Key(0xE0);       // Buffer E0h prefix.
 
 	if (event == BREAK_EVENT)
@@ -931,6 +946,7 @@ void e0_prefix_code(BYTE scan_code, BYTE event)
 			}
 		}
 	}
+
 #endif
 }
 
@@ -1162,6 +1178,7 @@ void costomer_function(BYTE code_byte, BYTE event)
 	{
 		SetServiceSendFlag();
 	}
+
 	Hook_costomer_function(code_byte,event);
 }
 
@@ -1230,6 +1247,7 @@ void control_effect(BYTE state, BYTE event)
 			FnStickKey = 1;
 #endif
 		}
+
 		//OEM_IN_KERNAL
 		Hook_Control_Effect_KeyMake(state);
 	}

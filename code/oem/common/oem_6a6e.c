@@ -322,6 +322,7 @@ void Hook_PMC3CmdPort(UINT8 PMC3Cmd)
 	switch (PMC3Cmd)
 	{
 #if (nVidia_PPAB_Support)
+
 	case 0xE0:
 		PMC3_Cmd_E0();
 		break;
@@ -330,6 +331,7 @@ void Hook_PMC3CmdPort(UINT8 PMC3Cmd)
 		PMC3_Cmd_E1();
 		break;
 #endif
+
 	case 0x60:
 		PMC3_Cmd_60();
 		break;
@@ -408,11 +410,12 @@ void Hook_PMC3DatPort(UINT8 pPM3Data)
 	switch (pPM3Data)
 	{
 #if (nVidia_PPAB_Support)
+
 	case 0xE0:
 		PMC3_Data_E0();
 		break;
 #endif
-	
+
 	case 0x60:
 		PMC3_Data_60();
 		break;

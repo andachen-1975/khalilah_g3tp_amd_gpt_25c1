@@ -457,7 +457,7 @@ extern BYTE *SPIDataPointer;
 
 #define MS_ID_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x90)
 #define MS_DRIVER_TYPE SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x91)
-#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)			/*REMOVE CHK*/			
+#define KB_ACK_DELAY_CUNT SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x92)			/*REMOVE CHK*/
 #define KB_CodeSet SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x93)
 #define PS2KB_Typematic SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x94)
 #define PS2IFAck SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR + 0x95)
@@ -738,7 +738,7 @@ typedef struct _comb_key_offset
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0x9C)
 
 #define SPIID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9D)
-#define SSTDeviceID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9E)		
+#define SSTDeviceID SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9E)
 #define EC_Indirect_Selection SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x9F)
 
 
@@ -795,7 +795,7 @@ typedef struct _comb_key_offset
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF1)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
-#define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)		
+#define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)
 

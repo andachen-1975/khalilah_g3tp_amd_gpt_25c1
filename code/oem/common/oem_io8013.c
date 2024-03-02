@@ -87,7 +87,6 @@ void IOExtender_Service(void)
 {
 	//BYTE data1;
 	//BYTE data2;
-
 	if (u8IO_delayTimer1)
 	{
 		u8IO_delayTimer1--;
@@ -145,7 +144,7 @@ void IOExtender_Service(void)
 	}
 
 	if (u8GPO_Pin_Status_Mirror!=u8GPO_Pin_Status)
-		{
+	{
 		if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status, 0)) { return; }
 
 		if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status_Mirror, 0)) { return; }

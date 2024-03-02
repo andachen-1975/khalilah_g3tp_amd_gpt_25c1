@@ -100,7 +100,6 @@ void InitCharger(void)
 	 */
 	u16SBC_DC_Prochot = ISL95522_0x48_Setting;
 	write_bat_charger(SBC_C_DC_PHOT, &u16SBC_DC_Prochot);
-
 }
 
 /*
@@ -178,7 +177,7 @@ void ChargerMethod(void)
 			 * Setting smart charger input current
 			 */
 			if ((IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)) &&
-					(u8bBAT1_Rsoc > Hybrid_boot_on_RSOC) &&
+					(u8BAT1_Rsoc > Hybrid_boot_on_RSOC) &&
 					(u16BAT1_Temp <= T_SMB_60) &&
 					(IS_MASK_SET(u8Power_Flag1,adapter_in)) &&
 					(u8Smart_Adpater_Status == 0x01))
@@ -188,7 +187,7 @@ void ChargerMethod(void)
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else if ((IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)) ||
-					 (u8bBAT1_Rsoc <= Hybrid_boot_off_RSOC) ||
+					 (u8BAT1_Rsoc <= Hybrid_boot_off_RSOC) ||
 					 (u16BAT1_Temp > T_SMB_60) ||
 					 (u8Smart_Adpater_Status != 0x01) ||
 					 (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
@@ -236,35 +235,35 @@ void ChargerMethod(void)
 			{
 				// if both AC and Batt plug in !!
 				if (SystemIsS5)
-			{
+				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS5;
-			}
-			else
-			{
+				}
+				else
+				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS0;
-			}
+				}
 			}
 			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 			{
 				if (SystemIsS5)
-			{
+				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_ACS5;
-			}
-			else
-			{
+				}
+				else
+				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_ACS0;
-			}
+				}
 			}
 			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
 			{
 				if (SystemIsS5)
 				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS5;
-			}
-			else
-			{
+				}
+				else
+				{
 					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS0;
-			}
+				}
 			}
 			else
 			{
@@ -277,6 +276,7 @@ void ChargerMethod(void)
 					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS0;
 				}
 			}
+
 			//if ((IS_MASK_SET(POWER_FLAG1, adapter_pin))&&(IS_MASK_SET(MBAT_MISC, force_discA)||IS_MASK_SET(PeakShiftState, DisableAdapter)))
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) &&
 					(IS_MASK_SET(u8BAT1_Ctrl1,bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
@@ -322,15 +322,15 @@ void ChargerMethod(void)
 			if (IS_MASK_CLEAR(u8Barrel_Status3, F_PD_PortEnable))
 			{
 				if (u16PDAdp_SysCurr)
-			{
+				{
 					// (PD Current*10*1.25)/2
 					u16SBC_AC_Prochot = (u16PDAdp_SysCurr*1.25*10); // PD Current * 1.25 (with 10m-ohm)
-			}
-			else
-			{
+				}
+				else
+				{
 					u16SBC_AC_Prochot = 0x0FDF;
 					//ECLTemp0 = 0x0FDF;		// 0x0D80 = 3456mA * 2 = 6912mA => Around 7.0A (witn 10m-ohm)
-			}
+				}
 			}
 			else // Barrel adapter
 #endif
@@ -340,7 +340,7 @@ void ChargerMethod(void)
 				case ADP_BARL_45W:
 					u16SBC_AC_Prochot = ISL95522_0x47_Setting_45W;
 					break;
-			
+
 				case ADP_BARL_65W:
 					u16SBC_AC_Prochot = ISL95522_0x47_Setting_65W;
 					break;
@@ -367,7 +367,6 @@ void ChargerMethod(void)
 			 * Setting smart charger DC prochot
 			 */
 			u16SBC_DC_Prochot = u16SBC_R_DC_Prochot;
-
 			/*
 			 * Write smart charger settings
 			 */
@@ -411,7 +410,7 @@ void Check_NVDC_Disable_Charger(void)
 		if (IS_MASK_CLEAR(u8Charger_Status,NVDC_Disable_Charger))
 		{
 			/* check battery capacity is less than 20% and system in bybrid power mode!! */
-			if ((u8bBAT1_Rsoc <= 20)&&(u16BAT1_Current & 0x8000)&&(u16BAT1_Current <= 0xFED4))
+			if ((u8BAT1_Rsoc <= 20)&&(u16BAT1_Current & 0x8000)&&(u16BAT1_Current <= 0xFED4))
 			{
 				/*
 				 * Battery provide Power ,
@@ -1630,7 +1629,7 @@ void ChargerManager(void)
 		else
 		{
 			/* S3/S4/S5 */
-			if (u8bBAT1_Rsoc > 10)
+			if (u8BAT1_Rsoc > 10)
 			{
 				SF_force_discA=1;
 				ReloadLearnSetting();

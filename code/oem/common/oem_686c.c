@@ -738,7 +738,7 @@ void Hook_686C_Cmd_9D(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9D);
-	EC686C_RamDebug(u8bBAT1_Rsoc);
+	EC686C_RamDebug(u8BAT1_Rsoc);
 #if (EC_ROM_LOG_SUPPORT)
 	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
 #endif
@@ -995,9 +995,9 @@ void Hook_686C_Cmd_C0(void)
 #if (ITEMCU_UPDATE_SUPPORT)
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xC0);
-	CLEAR_MASK(u8Sys_Flag1,mcu_fw_update);
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_done);
-	CLEAR_MASK(u8Sys_Flag1,mcu_update_fail);
+	CLEAR_MASK(u8System_Flag1,mcu_fw_update);
+	CLEAR_MASK(u8System_Flag1,mcu_update_done);
+	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
 	SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
 	CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
 	CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);
