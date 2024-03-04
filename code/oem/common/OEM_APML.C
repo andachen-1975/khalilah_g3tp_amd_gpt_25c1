@@ -10,7 +10,7 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-#if (PLATFORM_ID == AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 
 #ifdef AMD_STT_V20
 const AMD_Pwr_table AMD_PWR_TBL_AC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
@@ -931,4 +931,4 @@ void ClearWMISPLSetting(void)
 #endif
 
 
-#endif // (PLATFORM_ID == AMD_Platform)
+#endif // (PLATFORM_ID == AMD_PLATFORM)

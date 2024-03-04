@@ -190,7 +190,7 @@ void Init_GPIO(void)
 #ifdef SMBUS5_SUPPORT
 	GCR15 |= SMB4EN;
 #endif
-#if (PLATFORM_ID==AMD_Platform)
+#if (PLATFORM_ID==AMD_PLATFORM)
 	VW_SMTSVWI = 0x33;
 #endif
 }

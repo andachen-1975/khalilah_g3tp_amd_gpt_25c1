@@ -481,7 +481,7 @@ void Timer5msEventA(void)
 
 void Timer5msEventB(void)
 {
-	Timer5msEvent();
+	Hook_Timer5msEventB();
 }
 
 

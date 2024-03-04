@@ -103,7 +103,7 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	if (SystemIsS0)
 	{
 		EC_Chk_eSPI_Pltrst();
-#if (PLATFORM_ID == AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 		ApuEspiSocInZx();				/* ENABLE : need run time update status */
 #endif
 	}
@@ -118,6 +118,13 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #if (IO8013_SUPPORT||IO830x_SUPPORT)
 	IOExtender_Service();
 #endif
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_1ms_Event = 1;
+#endif
+#if (TYPEC_PD_SUPPORT)
+	TypeCPDManager();
+#endif
+	KBLedManager();
 }
 
 /*
@@ -228,7 +235,6 @@ void Hook_Timer5msEvent(void)
 #ifdef AMD_STT_V20
 	apml_mailbox_runtime_service();
 #endif
-
 	/* 5 ms timer task */
 	DelayTask5ms();
 }
@@ -238,20 +244,15 @@ void Hook_Timer5msEvent(void)
  */
 void DelayTask5ms(void)
 {
-#if (KB_CLICK_TWICE_WA)
-
-	if (SnapCnt)
-	{
-		SnapCnt--;
-	}
-	else
-	{
-		SnapState = 0;
-	}
-
-#endif
 }
 
+
+void Hook_Timer5msEventB(void)
+{
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_5ms_Event = 1;
+#endif
+}
 /*
  * Hook 10ms events
  */
@@ -268,6 +269,9 @@ void Hook_Timer10msEventA(void)
 	NVDC_Ctrl();
 #endif
 	DelayTask10ms();
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_10ms_EventA = 1;
+#endif
 }
 
 /*
@@ -313,6 +317,9 @@ void Hook_Timer10msEventB(void)
 #if (SUPPORT_SHUTTERCAM)
 	/* shutter cammer control */
 	Oem_CamCtrl();
+#endif
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_10ms_EventB = 1;
 #endif
 }
 
@@ -383,6 +390,9 @@ void Hook_Timer100msEventA(void)
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_100ms_EventA = 1;
+#endif
 }
 
 /*
@@ -404,6 +414,9 @@ void Hook_Timer100msEventB(void)
 	/* charger IC control */
 	ChargerMethod();
 	DelayTask100ms();
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_100ms_EventB = 1;
+#endif
 }
 
 /* Hook at 100ms routine */
@@ -651,6 +664,9 @@ void Hook_Timer500msEventA(void)
 	/* EC enter deepdoze */
 	ECPowerDownModeManager();
 #endif /*HP_CONNECTEDSTANDBY*/
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_500ms_EventA = 1;
+#endif
 }
 
 /*
@@ -681,6 +697,9 @@ void Hook_Timer500msEventB(void)
 	/* IT5211FN-56A MCU to do "discrete AMP F/W update" */
 	Oem_iTEMCU_CtrlCenter();
 #endif
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_500ms_EventB = 1;
+#endif
 }
 
 /*
@@ -690,6 +709,9 @@ void Hook_Timer500msEventC(void)
 {
 	/* 500 ms timer task */
 	DelayTask500ms();
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag1.bit.F_500ms_EventC = 1;
+#endif
 }
 
 void DelayTask500ms(void)
@@ -728,7 +750,7 @@ void Hook_Timer1SecEventA(void)
 	{
 		/* fan1 RPM control */
 		Fan1ThermalManager();
-#if (PLATFORM_ID == AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 
 		if (!ApuEspiSocInZx())
 		{
@@ -810,6 +832,9 @@ void Hook_Timer1SecEventA(void)
 	BatStorageModeManager();
 #endif
 #endif
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag2.bit.F_1sec_EventA = 1;
+#endif
 }
 
 /*
@@ -872,6 +897,9 @@ void Hook_Timer1SecEventB(void)
 #endif
 	/* 1 sec delay task */
 	DelayTask1Sec();
+#if (SUPPORT_OEM_TMR_COUNT)
+	Time_Flag2.bit.F_1sec_EventB = 1;
+#endif
 }
 
 /* Hook at 1sec B routine */
@@ -1261,56 +1289,67 @@ void TypeCPDManager(void)
 {
 	if (Time_Flag1.bit.F_1ms_Event)
 	{
+		Time_Flag1.bit.F_1ms_Event= 0;
 		oem_pd_1ms();
 	}
 
 	if (Time_Flag1.bit.F_5ms_Event)
 	{
+		Time_Flag1.bit.F_5ms_Event= 0;
 		oem_pd_5ms();
 	}
 
 	if (Time_Flag1.bit.F_10ms_EventA)
 	{
+		Time_Flag1.bit.F_10ms_EventA= 0;
 		oem_pd_10ms_A();
 	}
 
 	if (Time_Flag1.bit.F_10ms_EventB)
 	{
+		Time_Flag1.bit.F_10ms_EventB = 0;
 		oem_pd_10ms_B();
 	}
 
 	if (Time_Flag1.bit.F_100ms_EventA)
 	{
+		Time_Flag1.bit.F_100ms_EventA =0;
 		oem_pd_100ms_A();
 	}
 
 	if (Time_Flag1.bit.F_100ms_EventB)
 	{
+		Time_Flag1.bit.F_100ms_EventB = 0;
 		oem_pd_100ms_B();
 	}
 
 	if (Time_Flag1.bit.F_500ms_EventA)
 	{
+		Time_Flag1.bit.F_500ms_EventA = 0;
 		oem_pd_500ms_A();
 	}
 
 	if ((Time_Flag1.bit.F_500ms_EventB) && (SystemIsS0))
 	{
+		Time_Flag1.bit.F_500ms_EventB = 0;
 		oem_pd_500ms_B();
 	}
 
 	if (Time_Flag1.bit.F_500ms_EventC)
 	{
+		Time_Flag1.bit.F_500ms_EventC = 0;
 		oem_pd_500ms_C();
 	}
 
 	if (Time_Flag2.bit.F_1sec_EventA)
 	{
+		Time_Flag2.bit.F_1sec_EventA = 0;
 		oem_pd_1Sec_A();
 	}
 
 	if (Time_Flag2.bit.F_1sec_EventB)
 	{
+		Time_Flag2.bit.F_1sec_EventB = 0;
 		oem_pd_1Sec_B();
 	}
 }

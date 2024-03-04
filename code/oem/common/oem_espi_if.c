@@ -13,10 +13,6 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-/*
- * Local Parameter Process Definition
- */
-#define DEBUG_ESPI_OOB			FALSE
 
 
 #if (ESPI_INTERFACE_SUPPORT)

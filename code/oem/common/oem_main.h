@@ -20,6 +20,7 @@ extern void service_routine_after_any_event(void);
 extern void Hook_Service_1ms(void);
 extern void Hook_Timer1msEvent(BYTE EventId);
 extern void Hook_Timer5msEvent(void);
+extern void Hook_Timer5msEventB(void);
 extern void Hook_Timer10msEventA(void);
 extern void Hook_Timer10msEventB(void);
 extern void Hook_Timer20msEventA(void);

@@ -325,7 +325,7 @@
  *
  *
  ****************************************************************************/
-
+#define SUPPORT_OEM_TMR_COUNT		TRUE
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
@@ -366,7 +366,6 @@
 #define HP_TWO_STEPS_RESET_TIMER	TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
-#define IO8013_SUPPORT              FALSE 	// True : Enable IO expander IT8013 IC function
 #define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
 #define HP_BLT_SUPPORT				TRUE
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)

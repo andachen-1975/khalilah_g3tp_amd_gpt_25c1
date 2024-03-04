@@ -155,30 +155,30 @@ enum
 #define SBRMI_41_CoreNum				0x41
 
 
-#if (PLATFORM_ID == AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_STT_V20
-	extern UINT8 apml_writeSttSensor(UINT8 slv, UINT8 sensorId, UINT16 u16data);
-	extern void AMD_STT_Manager(void);
-	extern void UpdateAPU2APU(void);
-	extern void UpdateRemote2APU(void);
-	extern void UpdateGPU2APU(void);
-	extern void apml_mailbox_runtime_service(void);
-	extern void apml_clear_param(void);
-	extern UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data);
-	extern UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsgOut, UINT8 us_timeout);
+extern UINT8 apml_writeSttSensor(UINT8 slv, UINT8 sensorId, UINT16 u16data);
+extern void AMD_STT_Manager(void);
+extern void UpdateAPU2APU(void);
+extern void UpdateRemote2APU(void);
+extern void UpdateGPU2APU(void);
+extern void apml_mailbox_runtime_service(void);
+extern void apml_clear_param(void);
+extern UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data);
+extern UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsgOut, UINT8 us_timeout);
 
-	extern UINT8 UpdateAPU_PackagePowerTb(UINT8 step);
-	extern void apml_mailbox_runtime_service(void);
-	extern void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn);
-	extern void ClearWMISPLSetting(void);
+extern UINT8 UpdateAPU_PackagePowerTb(UINT8 step);
+extern void apml_mailbox_runtime_service(void);
+extern void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn);
+extern void ClearWMISPLSetting(void);
 
-	typedef struct AMD_power_manage_struct
-	{
-		UINT8	cmd;
-		UINT8	Var[8];	//total power step = 8 //0~7
-	} AMD_Pwr_table;
+typedef struct AMD_power_manage_struct
+{
+	UINT8	cmd;
+	UINT8	Var[8];	//total power step = 8 //0~7
+} AMD_Pwr_table;
 
 #endif /* end of (AMD_STT_V20) */
 
-#endif //(PLATFORM_ID == AMD_Platform)
+#endif //(PLATFORM_ID == AMD_PLATFORM)
 #endif // OEM_APML_H

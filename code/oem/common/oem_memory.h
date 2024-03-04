@@ -458,7 +458,7 @@ typedef struct _ACPI_EC_SMBUS
 #define uACPI_EC_SMBus          (*((U_ACPI_EC_SMBUS *)(OEMRAM3+0x00)))
 /* ECRAM for ACPI EC SMBus interface*/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#if (PLATFORM_ID == AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 	#define u8WMI_NV_SPL				ECMEM_U8(OEMRAM3+0x29)	/* for NV DBDC/BIOS modify PL1 via WMI */
 	#define u8WMI_NV_sPPT				ECMEM_U8(OEMRAM3+0x2A)	/* for NV DBDC/BIOS modify PL1 via WMI */
 	#define u8WMI_NV_fPPT				ECMEM_U8(OEMRAM3+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */

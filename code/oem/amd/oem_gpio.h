@@ -426,7 +426,7 @@
 #define ECPWROK_OFF()	   	CLEAR_MASK(GPDRE,BIT(7))			// ECPWROK
 
 #define R_TCH_PNL_RST()			//IS_MASK_CLEAR(GPDRE,BIT(6))
-//#if (defined(HP_WriteProtection) && (PLATFORM_ID == AMD_Platform))
+//#if (defined(HP_WriteProtection) && (PLATFORM_ID == AMD_PLATFORM))
 #define SPI_WP_ENABLE()		//GPCRB0=OUTPUT;CLEAR_MASK(GPDRB,BIT(0))	// H_SPI_WP
 #define SPI_WP_DISABLE()	//GPCRB0=INPUT							// H_SPI_WP
 //#endif
@@ -725,7 +725,7 @@
 	#else
 		#define Read_SUSB()             IS_MASK_SET(VWIDX2, F_IDX2_SLP_S3)
 		#define Read_SUSC()             IS_MASK_SET(VWIDX2, F_IDX2_SLP_S4)
-	#endif //if (PLATFORM_ID==AMD_Platform)  //@F7A_CH001
+	#endif //if (PLATFORM_ID==AMD_PLATFORM)  //@F7A_CH001
 
 #else
 	#define Read_SUSB()             IS_MASK_SET(GPDRE,BIT3)     // SLP_S3#_R (aka SUSB#)
