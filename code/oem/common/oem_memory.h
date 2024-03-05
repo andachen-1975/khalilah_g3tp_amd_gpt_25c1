@@ -641,7 +641,7 @@ typedef struct _ACPI_EC_SMBUS
 #define quick_web_en            	BIT0    /* bit0 1: 1 Power on via quick button*/
 #define pd_fw_update              	BIT1    /* bit1 1: PD IC need to update */
 #define bios_topswap_en           	BIT2    /* bit2 1: BIOS inform Enable TOP SWAP pin */
-#define tpad_driver_off        		BIT3    /* bit3 1: touchpad off, 0: touchpad on (default) */
+#define touchpad_disable        	BIT3    /* bit3 1: touchpad off, 0: touchpad on (default) */
 #define win_key_lock				BIT4	/* bit4 1: win key lock */
 #define wake_on_s3                 	BIT5    /* bit5 1: resume from S3 */
 #define save_rom_flag              	BIT6    /* bit6 1: SAVE ROM flag */
@@ -1074,6 +1074,18 @@ Bit-4 to 7 : manual mode
 #define u8ThmSensor2_PSV_Trip1	ECMEM_U8(OEMRAM3+0xD3) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
 
 #define u16PsTime_Data			ECMEM_U16(OEMRAM3+0xD4)	/* PickShift Data */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+//#define u8Sys_Wake_Source		ECMEM_U8(OEMRAM3+0xD6)	/* Follw intel to 0xE7 */
+//#define LID_Wake				BIT0
+//#define PWBTN_Wake				BIT1
+//#define TP_Wake					BIT2
+//#define KBD_Wake				BIT3
+//#define WLAN_Wake				BIT4
+//#define AC_Wake					BIT5
+//#define Bat_Wake				BIT6
+//#define ECAutomation_wake		BIT7
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 #define u8WMI_Ship_Storage_Status	ECMEM_U8(OEMRAM3+0xD7)	/* It is read by BIOS self */
 //(bit 0-3 for Primary battery)
 //00h = Ship mode
@@ -1140,6 +1152,7 @@ Bit-4 to 7 : manual mode
 #define wlan_wake		            BIT4	/* bit4 system wake up source is Wlan event! */
 #define acin_wake  		            BIT5	/* bit5 system wake up source is AC event! */
 #define bat_wake		            BIT6	/* bit6 system wake up source is Battery event! */
+#define ec_automation_wake			BIT7	/* bit7 system wake up */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8CrisisKey_Status 		ECMEM_U8(OEMRAM3+0xE8) 	/* Crisis support in matrix */
@@ -3225,7 +3238,7 @@ typedef struct _IR_DATA
 //#define u8Q46_DelayTimer      ECMEM_U8(OEMRAMF+0xF0)
 typedef struct _Wakeup_Reason
 {
-	UINT8   u8Wake_Readon_Buf[10];
+	UINT8   u8Wake_Readon_Buf[8];
 } U_Wakeup_Reason;
 #define u_WakeUpReason_Array		(*((U_Wakeup_Reason *)(OEMRAMF+0xE0)))
 #define WakeUpReason_Array			u_WakeUpReason_Array.u8Wake_Readon_Buf

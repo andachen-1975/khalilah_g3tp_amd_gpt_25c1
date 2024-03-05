@@ -1230,7 +1230,7 @@ void LID_Open(void)
 		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
 			/* If support wake from S3 via LID */
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
 		}
 	}

@@ -358,8 +358,10 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 			//moMo [Add] 20150630_2-
 		{
 			PowerOffClearTPPendingData();
-			SET_MASK(SysWakeSource, TP_Wake);
-			//PulseSBPowerButton();
+			SET_MASK(u8Sys_Wake_Source, tpd_wake);
+#if (AMD_MODERNSTANDBY_S3)
+			PulseSBPowerButton(T_MS_WAKE);
+#endif
 		}
 		else
 		{

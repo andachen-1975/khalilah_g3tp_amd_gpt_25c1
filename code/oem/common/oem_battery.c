@@ -546,9 +546,15 @@ void BatLowWakeUp(void)
 		{
 			if (SystemIsS3||SystemIsDS3)
 			{
-				/* send a power button to wake up system */
-				PulseSBPowerButton();
+				#if (AMD_MODERNSTANDBY_S3)
+				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
 				SET_MASK(u8Sys_Wake_Source,bat_wake);
+			WakeUpReasonFIFO(u8Sys_Wake_Source);
+				#else
+				/* send a power button to wake up system */
+				PulseSBPowerButton(T_MS_WAKE);
+				SET_MASK(u8Sys_Wake_Source,bat_wake);
+				#endif /* end of (AMD_MODERNSTANDBY_S3) */
 			}
 
 			u8BAT1_S3Wake_Delay_Time=15;
@@ -2094,7 +2100,7 @@ void BatShipModeManager(void)
 			{
 				SET_MASK(u8BSTG_Misc,ModeByBatS3);
 				/* send a power button to wake up system */
-				PulseSBPowerButton();
+				PulseSBPowerButton(T_MS_WAKE);
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
@@ -2506,7 +2512,7 @@ void BatStorageModeManager(void)
 			{
 				SET_MASK(u8BSTG_Misc,ModeByBatS3);
 				/* send a power button to wake up system */
-				PulseSBPowerButton();
+				PulseSBPowerButton(T_MS_WAKE);
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)

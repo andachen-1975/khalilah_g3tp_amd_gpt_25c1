@@ -436,6 +436,9 @@ void SendAUXData(BYTE PortNum)
 			/* If data from mosue */
 			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_MOUSE))
 			{
+#if (AMD_MODERNSTANDBY_S3)
+				if(!u8Host_CS_Flag)
+#endif
 				/* Process mosue data */
 				ProcessMouseData(PortNum);
 			}
@@ -477,7 +480,7 @@ RAM_Send2Port(BYTE p_PortNum, BYTE p_cmd)
 		PSCTL1 = 0x1E;
 	}
 
-#if 0 //[51300_ps2] 	
+#if 0 //[51300_ps2]
 	else if (p_PortNum == 0x01)
 	{
 		PSCTL2 = 0x1D;
@@ -493,7 +496,7 @@ RAM_Send2Port(BYTE p_PortNum, BYTE p_cmd)
 		PSCTL3 = 0x1E;
 	}
 
-#endif //[51300_ps2] 	
+#endif //[51300_ps2]
 }
 
 /**
@@ -1743,7 +1746,7 @@ void ExternalAUXLowLevelFunc(void)
 					PSCTL1 = PS2_InhibitMode;
 				}
 
-#if 0   //[51300_ps2]	
+#if 0   //[51300_ps2]
 				else if (IS_MASK_SET(PSSTS2, SS) || PS2_SSIRQ_Channel == 1)
 				{
 					PSCTL2 = PS2_InhibitMode;
@@ -1753,7 +1756,7 @@ void ExternalAUXLowLevelFunc(void)
 					PSCTL3 = PS2_InhibitMode;
 				}
 
-#endif  //[51300_ps2]		
+#endif  //[51300_ps2]
 			}
 
 			return;

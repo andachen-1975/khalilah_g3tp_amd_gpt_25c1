@@ -981,7 +981,9 @@ void Code_Mirror(void)
 	RSMRST_CTRL = OUTPUT;
 	RSMRST_ON();
 	//	RSMRST_CTRL = OUTPUT;
-	//	LED_DimmingMode_Disable();
+#if (AMD_MODERNSTANDBY_S3)
+	LED_DimmingMode_Disable();
+#endif
 	//	DelayXms(100);      // dealy 10ms
 	DisableAllInterrupt();              // Disable all interrupt
 	//LoadSPIFucnToRam(Mirror_SwMirror);

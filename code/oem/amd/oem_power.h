@@ -162,6 +162,8 @@
 //-----------------------------------------------------------------------------
 #define T_HWPG                      500     // 500ms (timebase: 1ms)
 #define T_IMVP_PWRGD                500     // 500ms (timebase: 1ms)
+#define T_MS_WAKE					30
+#define T_MS_WAKE_AMD				20
 
 #if (HP_LID_BAT_STORAGE_MODE)
 	//-----------------------------------------------------------------------------
@@ -214,7 +216,7 @@ extern UINT8 S0_S5Variable(void);
 extern UINT8 S0_S3Variable(void);
 extern void CheckSLP_S3(void);
 extern void CheckSLP_S5(void);
-extern void PulseSBPowerButton(void);
+extern void PulseSBPowerButton(UINT8 reboot_time);
 extern void CheckSBPowerButton(void);
 extern UINT8 PF_DNBSWON_ON(void);
 extern UINT8 PF_DNBSWON_OFF(void);
@@ -293,6 +295,7 @@ extern void SET_ExitMS(UINT8 ExitCode, UINT8 ExitTsec);
 extern void DisablePowerButton(void);
 extern void SystemWatchdogTimer(void);
 extern void Set_EC_SMBUS0(BYTE Cmd);
+extern void WakeUpReasonFIFO(UINT8 WakeID);
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 #endif  //OEM_POWER_H

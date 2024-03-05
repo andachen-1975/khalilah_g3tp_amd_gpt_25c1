@@ -57,7 +57,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE		
+#define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 
 
@@ -227,7 +227,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_SUPPORT	FALSE
+	#define AMD_MODERNSTANDBY_S3	FALSE
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
 		#define VW_SCI_SMI_SUPPORT		FALSE

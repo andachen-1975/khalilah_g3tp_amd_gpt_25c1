@@ -221,7 +221,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_SUPPORT			/* Define : AMD moder*/
+	#define AMD_MODERNSTANDBY_S3		TRUE	/* Define : AMD moder*/
 	#define AMD_STT_V20
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE

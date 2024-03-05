@@ -51,6 +51,9 @@ void MsgOut_QEvent(UINT8 sci_number)
 }
 #endif
 
+void Hook_Setup_AA_reg(void);
+void Hook_Setup_CA_reg(void);
+
 /*
  * @subroutine - Hook_ACPICommand
  * @function - Hook function of ACPI command
@@ -276,7 +279,7 @@ UINT8 Hook_ReadMapECSpace(UINT8 MapIndex)
  */
 const sECRamSS  asECRamSS[] =
 {
-	{&u8Sys_Err_Led,            	Cmd81_6A_SetSystemErrorLEDPattern   },
+	{&u8Sys_Err_Led,            Cmd81_6A_SetSystemErrorLEDPattern   },
 	{&u8PsTime_DataIndex,  		SetPeakShiftData                    },
 	{&u8BIOS_Cmd,             	DisablePowerButton                  },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
@@ -285,19 +288,20 @@ const sECRamSS  asECRamSS[] =
 	{&u8KB_Id,                 	Hook_Setup_Scanner_Pntr             },
 	{&u8Sys_Ctrl5,             	Hook_Setup_A1_reg                   },
 	{&u8Thermal_Mode,          	Hook_Setup_95_reg                   },
-	{&u8Multiple_Sku,            	Hook_Setup_A7_reg                   },
+	{&u8Multiple_Sku,           Hook_Setup_A7_reg                   },
 	{&u8Mcpp_Wa,               	Hook_Setup_A8_reg                   },
 	{&u8HP_WMI0,              	Hook_Setup_AA_reg                   },
-	{&u8Bios_Option_Mode,      		Hook_Setup_F9_reg                   },
+	{&u8Bios_Option_Mode,      	Hook_Setup_F9_reg                   },
 	{&u8Suitable_Adapter_Id,	Hook_Setup_EC_reg                   },
 	{&u8Device_Flag1,          	Hook_Setup_F2_reg                   },
 	{&u8Platform_Ctrl,        	Hook_Setup_50_reg                   },
 	{&u8Sys_Ctrl1,            	Hook_Setup_68_reg                   },
-	{&u8Sys_Ctrl1,         	Hook_Setup_43_reg                   },
+	{&u8Sys_Ctrl1,         		Hook_Setup_43_reg                   },
 	/* {&CPU_Family,    			Hook_Setup_AE_reg              		}, */
 	{&u8CPU_ID,           		Hook_Setup_53_reg                  	},
 	{&u8GPU_ID,           		Hook_Setup_54_reg                  	},
-	{&u8Fan_AlertMsg,           	Hook_Setup_9F_reg                  	},
+	{&u8Fan_AlertMsg,           Hook_Setup_9F_reg                  	},
+	{&u8Host_CS_Flag,           Hook_Setup_CA_reg                  	},
 };
 
 /*
@@ -1611,12 +1615,57 @@ void Hook_Setup_A8_reg(void)
 }
 
 /*
- * ACPI Write ECRAM 0xAA to ????
+ * The ECRAM 0xAA use to display on/off for M.S UUID Function #3 (display off)
+ * and Function #4 (display on)
  */
 void Hook_Setup_AA_reg(void)
 {
+
 	if (IS_MASK_SET(u8HP_WMI0,sys_screen_on))
 	{
+#if (PLATFORM_ID==AMD_PLATFORM)
+		/* 1. Change to normal power LED */
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
+		PWRLED1_ON();
+		/* 2. Restore CAPLED status		*/
+		OEM_Write_Leds(Led_Data);
+		/* 3. Turn on keyboard backlight */
+#ifdef HP_CONNECTEDSTANDBY
+		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
+#endif
+
+		/* 4. setup Fn Lock LED */
+		if (IS_MASK_CLEAR(u8Sys_Ctrl1, action_key_en))
+		{
+			/* Action mode is disable, FN Lock is turn on */
+//wait			FNLK_LED_OFF();
+		}
+		else
+		{
+//wait			FNLK_LED_ON();
+		}
+
+		/* 5. setup touchpad disable led */
+		if (IS_MASK_CLEAR(u8Power_Flag3,touchpad_disable))
+		{
+//wait			TP_OFF_LED_OFF();	    //resume TP status
+			TP_EN_OFF_High();
+		}
+		else
+		{
+//wait			TP_OFF_LED_ON();	    //resume TP status
+			TP_EN_OFF_Low();
+		}
+
+		/* 6. add turn on panel backlight */
+//wait		IO_EC_BKOFF_ON();
+
+		InitThermalTable1();
+		InitThermalTable2();
+//wait		OCP_LEVEL(DPL1_UpdateCurrPS);
+//wait		GpuDynamicBoostEvent();
+#else
 #ifdef HP_CONNECTEDSTANDBY
 
 		if (u8Cs_Entry_LedOff && (!u8Host_CS_Flag))
@@ -1628,10 +1677,49 @@ void Hook_Setup_AA_reg(void)
 		u16PanelOff_LEDOff_Time = 200;
 		TS_ON_ON();
 #endif /*HP_CONNECTEDSTANDBY*/
+#endif
 	}
 	else
 	{
 	}
+}
+
+/*
+ * The ECRAM 0xCA use to display on/off for M.S UUID Function #5 (lowest power
+  * state entry) and Function #6 (lowest power state exit)
+ */
+void Hook_Setup_CA_reg(void)
+{
+#if (PLATFORM_ID==AMD_PLATFORM)
+	if(u8Host_CS_Flag)
+	{
+		/* enter lowest power state entry */
+		//Keep_KBBL_OFF_KBLED_Status();
+		//if (IS_MASK_CLEAR(MS_DBG_Flag, MS_DBG_1))
+		//{
+		LED_DimmingMode_Enable();
+		//}
+		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
+		CAPLED_OFF();
+//wait		NUMLK_LED_OFF();
+		/* 3. Turn off keyboard backlight */
+#ifdef HP_CONNECTEDSTANDBY
+		SET_MASK(u8KBLed_Event,CS_Leave_LED);
+#endif
+		/* 4. Turn off Touchpad disable LED */
+//wait		TP_OFF_LED_OFF();
+	}
+	else
+	{
+		if (IS_MASK_SET(u8PowerSeq_Flag,slps3_on))
+		{
+			/* 1. Change to normal power LED */
+			LED_DimmingMode_Disable();
+			PWRLED1_GPIO();
+			PWRLED1_ON();
+		}
+	}
+#endif
 }
 
 /*

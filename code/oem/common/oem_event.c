@@ -1229,10 +1229,21 @@ void LID_Open(void)
 	{
 		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
-			/* If support wake from S3 via LID */
-			PulseSBPowerButton();
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
+			#if (AMD_MODERNSTANDBY_S3)
+			WakeUpReasonFIFO(u8Sys_Wake_Source);
+			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
+			#else
+			/* If support wake from S3 via LID */
+			PulseSBPowerButton(T_MS_WAKE);
+			#endif
 		}
+		LED_DimmingMode_Enable();
+	}
+	else
+	{
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
 	}
 
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);

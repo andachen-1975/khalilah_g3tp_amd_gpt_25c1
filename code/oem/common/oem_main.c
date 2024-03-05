@@ -1414,7 +1414,7 @@ void ECAutoMation(void)
 				{
 					if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 					{
-						PulseSBPowerButton();
+						PulseSBPowerButton(T_MS_WAKE);
 					}
 					else
 					{
@@ -1432,11 +1432,15 @@ void ECAutoMation(void)
 							Oem_TriggerS5S0();
 						}
 					}
+					#if (AMD_MODERNSTANDBY_S3)
+					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
+					#endif
 
-#if (EC_S5_KEYSCAN_OFF_SUPPORT)
+					#if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();
-#endif
+					#endif
+
 					CLEAR_MASK(u8Power_Flag3,quick_web_en);
 				}
 			}

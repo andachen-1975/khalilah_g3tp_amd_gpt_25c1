@@ -151,7 +151,7 @@ extern void Hook_Setup_A1_reg(void);
 extern void Hook_Setup_95_reg(void);
 extern void Hook_Setup_A7_reg(void);
 extern void Hook_Setup_A8_reg(void);
-extern void Hook_Setup_AA_reg(void);
+
 extern void Hook_Setup_68_reg(void);
 extern void Hook_Setup_F9_reg(void);
 extern void Hook_Setup_EC_reg(void);

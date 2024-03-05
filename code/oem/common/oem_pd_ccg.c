@@ -3505,7 +3505,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 		// Modern Standby mode will not be allowed to be charging at this too small PD adapter source range.
 		if (SystemIsS0
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (Support_AMD_ModernStandby)
+#if (AMD_MODERNSTANDBY_S3)
 				||SystemIsDS3||SystemIsS3
 #endif
 #endif
@@ -3591,7 +3591,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 		}
 		else if (SystemIsS4||SystemIsS5|| SystemIsDS5
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (!Support_AMD_ModernStandby)
+#if (!AMD_MODERNSTANDBY_S3)
 				 ||SystemIsDS3||SystemIsS3
 #endif
 #endif

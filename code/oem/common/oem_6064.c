@@ -169,7 +169,7 @@ void Hook_Cmd_97Data(void)
 	{
 	case 0x01:	/* Disable TPD */
 #if 0
-		u8Power_Flag3,TPD_Dev_Off=1;
+		SET_MASK(u8Power_Flag3,touchpad_disable);
 		TP_LED_ON();              		/* Touchpad is disabled */
 		KB6064_RamDebug(0x60);
 		KB6064_RamDebug(0x97);
@@ -179,7 +179,7 @@ void Hook_Cmd_97Data(void)
 
 	case 0x02:	/* Enable TPD */
 #if 0
-		u8Power_Flag3,TPD_Dev_Off=0;
+		CLEAR_MASK(u8Power_Flag3,touchpad_disable);
 		TP_LED_OFF();               	/* Touchpad is enabled */
 		KB6064_RamDebug(0x60);
 		KB6064_RamDebug(0x97);

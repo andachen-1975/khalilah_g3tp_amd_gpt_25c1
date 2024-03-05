@@ -147,28 +147,57 @@ void SetPowerSeqStep(UINT8 u8pwr_step)
 	u16Delay_PwrSeq = 0x00;
 }
 
+/*
+ * Send power button press to PCH to turn on PCH power on state machine.
+ */
 UINT8 PF_DNBSWON_ON(void)
 {
 	DNBSWON_ON();
 	u8PwrBtn_Rel_Time = 0x00;     // Clear DNBSWON OFF counter first
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
+/*
+ * Send power button release to PCH to stop PCH power button over write
+ * counter (4 second shutdown)
+ */
 UINT8 PF_DNBSWON_OFF(void)
 {
 	DNBSWON_OFF();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
+/*
+ * Assert PCH RSMRST to Low
+ */
 UINT8 PF_RSMRST_ON(void)
 {
 	RSMRST_ON();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
+/*
+ * De-assert PCH RSMRST to High
+ */
 UINT8 PF_RSMRST_OFF(void)
 {
 	RSMRST_OFF();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
@@ -315,7 +344,7 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-#if ((PLATFORM_ID == AMD_PLATFORM)&&(Support_AMD_ModernStandby))
+#if ((PLATFORM_ID == AMD_PLATFORM)&&(AMD_MODERNSTANDBY_S3))
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	EC_MAINON_OFF_GPIO();
@@ -416,23 +445,23 @@ UINT8 PF_Read_SUSB(void)
 	return (0);
 }
 
+/*
+ * Read PCH SLP_S4# status to enter/exit S4/S5 or Deep S4/S5.
+ */
 UINT8 PF_Read_SUSC(void)
 {
 	if (Read_SUSC())
 	{
 		SET_MASK(u8PowerSeq_Flag,slps5_on);
-		//ResetRTC_CNT = 0;
 		return (1);
 	}
 	else
 	{
-		//ResetRTC_CNT++;
 		CLEAR_MASK(u8PowerSeq_Flag,slps5_on);
 	}
 
 	return (0);
 }
-//moMo [Add] 20140207_2-
 
 UINT8 PF_Read_HWPG(void)
 {
@@ -853,7 +882,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_VRON_MAINON_POWEROFF, 		    10,		0,  	},	//for SKL power off sequence
 	{ PF_LANPOWER_OFF,      			0,		0,  	},
 	{ PF_USB_OFF, 		   			    10,		0,  	},
-#if ((PLATFORM_ID == AMD_PLATFORM)&&(Support_AMD_ModernStandby))
+#if ((PLATFORM_ID == AMD_PLATFORM)&&(AMD_MODERNSTANDBY_S3))
 	{ PF_MAINON_OFF_S3,        			0,      0,      },
 #else
 	{ PF_MAINON_OFF,                    0,      0,      },
@@ -972,12 +1001,22 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
-	/*
-	 * Configure LED state in power on
-	 */
-	LED_DimmingMode_Disable();
+
+	#if (AMD_MODERNSTANDBY_S3)
+	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	{
+		/*
+		 * Configure LED state in power on
+		 */
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
+		PWRLED1_ON();
+	}
+	#else
 	PWRLED1_GPIO();
 	PWRLED1_ON();
+	#endif
+
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -1315,7 +1354,14 @@ void OEM_S0_SXCommVar(void)
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8Power_Flag1,power_on);
+#if (AMD_MODERNSTANDBY_S3)
+	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
+	{
+		CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+	}
+#else
 	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+#endif
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
@@ -1442,6 +1488,9 @@ void S0_SXCommVar(void)
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 	u8CPU_Prochot_Cause = 0;
+#ifdef AMD_STT_V20
+	apml_clear_param();
+#endif
 }
 
 /*
@@ -1471,6 +1520,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8Power_Flag3,quick_web_en);
 	CLEAR_MASK(u8Uni_Status,local_sensor_fail);
 	u8Thmister_Hot_Time = 0;
+	u8Sys_Wake_Source=0;
 
 	if (u8Sleep_Type == 0x05)
 	{
@@ -1998,7 +2048,7 @@ void OEM_CheckHostS0S5(void)
 				}
 				else
 				{
-					PulseSBPowerButton();
+					PulseSBPowerButton(T_MS_WAKE);
 				}
 			}
 		}
@@ -2605,7 +2655,7 @@ void EnterDeepSleep(void)
 			PowerOffClearTPPendingData();
 #endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 		}
 	}
 
@@ -2717,7 +2767,7 @@ void CheckACINPowerOn(void)
 	{
 		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 		{
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 			PWRSEQ_RamDebug(0xAC);
 			PWRSEQ_RamDebug(0x51);
 		}
@@ -3007,10 +3057,10 @@ void CheckResetSource(void)
 /*
  * To assert S.B. power button 300ms
  */
-void PulseSBPowerButton(void)
+void PulseSBPowerButton(UINT8 reboot_time)
 {
 	DNBSWON_ON();
-	u8PwrBtn_Rel_Time = 30;   // decrease timer base is 10ms total time 300ms
+	u8PwrBtn_Rel_Time = reboot_time;   // decrease timer base is 10ms total time 300ms
 }
 
 /*
@@ -3052,7 +3102,7 @@ void S3FastTestFunc(void)
 	{
 		if (u16Do_PwrSeq_Dbg==0x00)
 		{
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 		}
 	}
 }
@@ -3070,7 +3120,7 @@ void S4S5FastTestFunc(void)
 		{
 			if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 			{
-				PulseSBPowerButton();
+				PulseSBPowerButton(T_MS_WAKE);
 				u16Do_PwrSeq_Dbg = 2000;
 			}
 			else
@@ -3798,6 +3848,21 @@ void CheckRTCResetReq(void)
 			}
 		}
 	}
+}
+
+/*
+ * Save the wakeup reason array to debug
+ */
+void WakeUpReasonFIFO(UINT8 WakeID)
+{
+	int i;
+
+	for (i=7; i>0; i--)
+	{
+		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
+	}
+
+	WakeUpReason_Array[0] = WakeID;
 }
 
 /*-----------------------------------------------------------------------------

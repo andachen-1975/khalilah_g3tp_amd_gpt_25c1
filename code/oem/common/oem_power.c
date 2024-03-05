@@ -2555,7 +2555,7 @@ void OEM_CheckHostS0S5(void)
 				}
 				else
 				{
-					PulseSBPowerButton();
+					PulseSBPowerButton(T_MS_WAKE);
 				}
 			}
 		}
@@ -3162,7 +3162,7 @@ void EnterDeepSleep(void)
 			PowerOffClearTPPendingData();
 #endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 		}
 	}
 
@@ -3275,7 +3275,7 @@ void CheckACINPowerOn(void)
 	{
 		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 		{
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 			PWRSEQ_RamDebug(0xAC);
 			PWRSEQ_RamDebug(0x51);
 		}
@@ -3566,10 +3566,10 @@ void CheckResetSource(void)
 /*
  * To assert S.B. power button 300ms
  */
-void PulseSBPowerButton(void)
+void PulseSBPowerButton(UINT8 reboot_time)
 {
 	DNBSWON_ON();
-	u8PwrBtn_Rel_Time = 30;   // decrease timer base is 10ms total time 300ms
+	u8PwrBtn_Rel_Time = reboot_time;   // decrease timer base is 10ms total time 300ms
 }
 
 /*
@@ -3611,7 +3611,7 @@ void S3FastTestFunc(void)
 	{
 		if (u16Do_PwrSeq_Dbg==0x00)
 		{
-			PulseSBPowerButton();
+			PulseSBPowerButton(T_MS_WAKE);
 		}
 	}
 }
@@ -3629,7 +3629,7 @@ void S4S5FastTestFunc(void)
 		{
 			if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 			{
-				PulseSBPowerButton();
+				PulseSBPowerButton(T_MS_WAKE);
 				u16Do_PwrSeq_Dbg = 2000;
 			}
 			else

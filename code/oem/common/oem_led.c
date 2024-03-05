@@ -823,7 +823,18 @@ void S0_SXTurnOffLED(void)
 
 	if (SystemIsS3||SystemIsDS3)
 	{
-		LED_DimmingMode_Enable();
+		#if (AMD_MODERNSTANDBY_S3)
+		if(IS_MASK_CLEAR(u8Event_Status,evt_lid))
+		{
+			LED_DimmingMode_Enable();
+		}
+		else
+		{
+			PWRLED1_GPIO();
+		}
+		#else
+			LED_DimmingMode_Enable();
+		#endif
 	}
 	else
 	{
@@ -831,7 +842,7 @@ void S0_SXTurnOffLED(void)
 		PWRLED1_GPIO();
 	}
 
-	PWRLED1_OFF();
+	PWRLED1_OFF();	// ???? checking with HW pull down
 }
 
 /*

@@ -2153,7 +2153,12 @@ const UINT8 sskey3_80_table[] =
 void CheckKBS3Wake(void)
 {
 	SET_MASK(u8Sys_Wake_Source,kbd_wake);
-	PulseSBPowerButton();
+	#if (AMD_MODERNSTANDBY_S3)
+	WakeUpReasonFIFO(u8Sys_Wake_Source);
+	PulseSBPowerButton(T_MS_WAKE_AMD);
+	#else
+	PulseSBPowerButton(T_MS_WAKE);
+	#endif
 }
 
 
@@ -2552,7 +2557,7 @@ void Oem_Update_FnLock_status()
 		*/
 		mode = 0;
 
-		if (IS_MASK_SET(SYS_MISC1,ActionMode))
+		if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
 		{
 			mode|=BIT2;
 		}

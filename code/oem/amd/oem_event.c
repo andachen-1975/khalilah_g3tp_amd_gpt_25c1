@@ -656,45 +656,6 @@ UINT8 GetPSWStatus(void)
 	}
 	else
 	{
-#ifdef HP_SMARTAMP
-
-		if (u8Amp_delay_Init_Time)
-		{
-			/*
-			 * delay time for Amp device initialize
-			 */
-			new_state = 0;
-		}
-		else
-		{
-			new_state = Read_NBSW();
-#if (TYPEC_PD_SUPPORT)
-#if (PD_MULTI_PORT_SUPPORT)
-			new_state |= PD_get_HPAltMode_SendPSW(new_state);
-#else
-#if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
-
-			if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
-			{
-				if (!new_state)
-				{
-					for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port ++)
-					{
-						if (IS_MASK_VAL(PD_User_AltMode_Info[u8_pd_port],0x9F))
-						{
-							new_state = 1;
-							u8_pd_port = PD_PortAll+1;
-						}
-					}
-				}
-			}
-
-#endif
-#endif	/* (PD_MULTI_PORT_SUPPORT) */
-#endif	/* (TYPEC_PD_SUPPORT) */
-		}
-
-#else
 		new_state = Read_NBSW();
 #if (TYPEC_PD_SUPPORT)
 #if (PD_MULTI_PORT_SUPPORT)
@@ -720,7 +681,6 @@ UINT8 GetPSWStatus(void)
 #endif
 #endif	/* (PD_MULTI_PORT_SUPPORT) */
 #endif	/* (TYPEC_PD_SUPPORT) */
-#endif	/* (HP_SMARTAMP) */
 	}
 
 	return new_state;
@@ -906,21 +866,7 @@ void PSWPressed(void)
 
 			if (u8BIOS_Cmd != 0x5E)
 			{
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-				if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-				{
-					/* add for acpi_os only */
-					ECQEvent(Q_HID_PWRBTN_L, SCIMODE_NORMAL);
-				}
-				else
-				{
-					PF_DNBSWON_ON();        /* EC assert DNBSWON# LO */
-				}
-
-#else
 				PF_DNBSWON_ON();
-#endif
 			}
 
 			break;
@@ -946,24 +892,6 @@ void PSWReleased(void)
 {
 	if (u8BIOS_Cmd != 0x5E)
 	{
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-		if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-		{
-			u16PSW_Timer = 0;
-			ECQEvent(Q_HID_PWRBTN_H, SCIMODE_NORMAL);
-		}
-		else
-		{
-			u16PSW_Timer = 0;
-
-			if (u8System_Pwr_State!=SYSTEM_S5_S0)
-			{
-				PF_DNBSWON_OFF();
-			}
-		}
-
-#else
 		u16PSW_Timer = 0;       	/* reset counter */
 
 		if (u8System_Pwr_State!=SYSTEM_S5_S0)
@@ -987,7 +915,6 @@ void PSWReleased(void)
 		}
 
 #endif
-#endif	/*(HP_NEW_PWRBTN_SUPPORT)*/
 #if HP_PLN_SUPPORT
 		NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_release);
 #endif
@@ -1036,61 +963,6 @@ void PSWOverrided(void)
 #endif /* (PWRSW_8S_HWRST_SUPPORT) */
 				   )
 				{
-				}
-
-#endif
-#ifdef HP_NEW_PWRBTN_SUPPORT
-
-				if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-				{
-					if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
-					{
-						/* New power button behaviour for virtual button driver */
-						if (u16PSW_Timer == (T_PSWOFF-600))
-						{
-#if (HP_TWO_RTC_TIMER)
-							/* passed 6 second */
-							u8EC_PState_Wake,=0;
-							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-							/* EC assert DNBSWON# LO */
-							PF_DNBSWON_ON();
-						}
-					}
-					else
-					{
-						if (u16PSW_Timer == (T_PSWOFF-600))
-						{
-							/*
-							 * power button hold over 6 second
-							 */
-#if (HP_TWO_RTC_TIMER)
-							CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-							CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-							/* EC assert DNBSWON# LO */
-							PF_DNBSWON_ON();
-						}
-					}
-				}
-				else
-				{
-					if (u16PSW_Timer == (T_PSWOFF-600))
-					{
-						/*
-						 * power button hold over 6 second
-						 */
-#if (HP_TWO_RTC_TIMER)
-						CLEAR_MASK(u8EC_PState_Wake,(ec_rtc_wake+ec_rtc_wake_in_ac));
-#else
-						CLEAR_MASK(u8EC_PState_Wake,ec_rtc_wake);
-#endif
-						/* EC assert DNBSWON# LO */
-						PF_DNBSWON_ON();
-					}
 				}
 
 #endif
@@ -1357,10 +1229,21 @@ void LID_Open(void)
 	{
 		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
-			/* If support wake from S3 via LID */
-			PulseSBPowerButton();
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
+			#if (AMD_MODERNSTANDBY_S3)
+			WakeUpReasonFIFO(u8Sys_Wake_Source);
+			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
+			#else
+			/* If support wake from S3 via LID */
+			PulseSBPowerButton(T_MS_WAKE);
+			#endif
 		}
+		LED_DimmingMode_Enable();
+	}
+	else
+	{
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
 	}
 
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
