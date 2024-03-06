@@ -317,7 +317,7 @@ void Init_SMBus(void)
  */
 void UartMsgEnterMain(void)
 {
-	my_print2(0,"EC_Init \n\r ");
+	my_print2(1,"EC_Init \n\r ");
 }
 #endif
 
@@ -458,6 +458,25 @@ void OemFWInitialize(void)
 		BRAM[57] = 'Q'; 		/* 0x51 */
 		BRAM[58] = 'C'; 		/* 0x43 */
 		BRAM[59] = 'I'; 		/* 0x49 */
+	}
+	else
+	{
+#if (HP_PWRBTN_RESET_RTC)
+
+		if (u8ShutDown_Cause == SC_ECPWRSWTimeOut)
+		{
+			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE))
+			{
+				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_CLR_SIGNATURE;
+				SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
+			}
+			else
+			{
+				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+			}
+		}
+
+#endif
 	}
 
 #if (EC_ELPM_SUPPORT)

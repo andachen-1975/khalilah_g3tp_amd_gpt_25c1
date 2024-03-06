@@ -2757,7 +2757,7 @@ static void PD_HPAlt_SyncLedStatus(BYTE port)
 	BYTE ret;
 	BYTE update = 0;
 
-	if (SystemNotS0 && SystemNotS3 && SystemNotDS3 && SystemNotS5)
+	if (SystemNotS0 && SystemNotS3 && SystemNotS5)
 	{
 		return ;
 	}
@@ -2790,7 +2790,7 @@ static void PD_HPAlt_SyncLedStatus(BYTE port)
 			{
 				HP_ALT_LEDSTEP[port] = 3;
 			}
-			else if (SystemIsS3||SystemIsDS3)
+			else if (SystemIsS3)
 			{
 				HP_ALT_LEDSTEP[port] = 2;
 			}
@@ -3505,8 +3505,8 @@ static void PD_Check_Smart_Ada(BYTE Port)
 		// Modern Standby mode will not be allowed to be charging at this too small PD adapter source range.
 		if (SystemIsS0
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (AMD_MODERNSTANDBY_S3)
-				||SystemIsDS3||SystemIsS3
+#ifdef AMD_MODERNSTANDBY_S3
+				||SystemIsS3
 #endif
 #endif
 		   )
@@ -3591,8 +3591,8 @@ static void PD_Check_Smart_Ada(BYTE Port)
 		}
 		else if (SystemIsS4||SystemIsS5|| SystemIsDS5
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (!AMD_MODERNSTANDBY_S3)
-				 ||SystemIsDS3||SystemIsS3
+#ifndef AMD_MODERNSTANDBY_S3
+				 ||SystemIsS3
 #endif
 #endif
 				)

@@ -359,7 +359,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		{
 			PowerOffClearTPPendingData();
 			SET_MASK(u8Sys_Wake_Source, tpd_wake);
-#if (AMD_MODERNSTANDBY_S3)
+#ifdef AMD_MODERNSTANDBY_S3
 			PulseSBPowerButton(T_MS_WAKE);
 #endif
 		}
@@ -374,7 +374,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 
 #endif
 
-	if (SystemIsS3 || SystemIsDS3)		   // S3
+	if (SystemIsS3)		    // S3
 	{
 		if (Hook_DisableInternalTB() == InternalTB_Disable)
 		{
@@ -389,6 +389,14 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		return TRUE;
 	}
 
+#ifdef AMD_MODERNSTANDBY_S3
+
+	if (u8Host_CS_Flag)
+	{
+		return TRUE;
+	}
+
+#endif
 	return FALSE;
 }
 

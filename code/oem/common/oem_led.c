@@ -147,7 +147,7 @@ void ProcessPowerLed(void)
 		u8Pwr_Led_Index=2;
 	}
 
-	if (SystemIsS3||SystemIsDS3)	/* pre-set S3 */
+	if (SystemIsS3)	/* pre-set S3 */
 	{
 		u8Pwr_Led_Index=3;
 	}
@@ -161,8 +161,6 @@ void ProcessPowerLed(void)
 	}
 
 #endif
-#if PWRLED_SUPPORT
-#else
 
 	if (!u8Skip_LED_GPIO)
 	{
@@ -185,8 +183,6 @@ void ProcessPowerLed(void)
 			//PWRLED2_OFF();
 		}
 	}
-
-#endif
 }
 
 /*
@@ -821,10 +817,11 @@ void S0_SXTurnOffLED(void)
 	SystemErrorLED_OFF;
 #endif
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
-		#if (AMD_MODERNSTANDBY_S3)
-		if(IS_MASK_CLEAR(u8Event_Status,evt_lid))
+#ifdef AMD_MODERNSTANDBY_S3
+
+		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 		{
 			LED_DimmingMode_Enable();
 		}
@@ -832,9 +829,10 @@ void S0_SXTurnOffLED(void)
 		{
 			PWRLED1_GPIO();
 		}
-		#else
-			LED_DimmingMode_Enable();
-		#endif
+
+#else
+		LED_DimmingMode_Enable();
+#endif
 	}
 	else
 	{

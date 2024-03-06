@@ -442,7 +442,7 @@
 //------------------------------------------------------------------------------
 // S.B.
 //------------------------------------------------------------------------------
-#if (!ESPI_INTERFACE_SUPPORT)
+#if (!VW_SCI_SMI_SUPPORT)
 	#define EC_SCI_LO()    		GPCRD3=OUTPUT;CLEAR_MASK(GPDRD,BIT(3))	// SIO_EXT_SCI#
 	#define EC_SCI_HI()         GPCRD3=INPUT							// SIO_EXT_SCI#
 

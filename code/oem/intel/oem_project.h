@@ -208,9 +208,7 @@
  *
  *
 *****************************************************************************/
-
-
-
+/* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	#define PECI_SUPPORT                        /* Define : support PECI function */
 	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
@@ -228,6 +226,7 @@
 
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERNSTANDBY_S3	FALSE
+	#define AMD_STT_V20       			/* Define : Support System Temperature Tracking */
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -241,6 +240,10 @@
 
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
+#define NVIDIA_DB20_SUPPORT			TRUE
+
+/* 0/1:Start address only active [31:12] */
+#define MMIO_BIOS_MEMORY_ADDR		0xFE400000
 
 /****************************************************************************
  *
@@ -328,7 +331,7 @@
  *
  *
  ****************************************************************************/
-
+#define SUPPORT_OEM_TMR_COUNT		TRUE
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
@@ -365,7 +368,8 @@
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
 #define HP_NEW_ACIN_FLOW			TRUE
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
-#define HP_TWO_STEPS_RESET_TIMER	TRUE
+#define HP_TWO_STEPS_RESET_TIMER	FALSE
+#define HP_PWRBTN_RESET_RTC			TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
@@ -658,7 +662,7 @@
 
  ****************************************************************************/
 
-//#define UART_DEBUG
+#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

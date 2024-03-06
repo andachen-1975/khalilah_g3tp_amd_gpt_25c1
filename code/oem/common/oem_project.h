@@ -239,6 +239,10 @@
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 #define NVIDIA_DB20_SUPPORT			TRUE
+
+/* 0/1:Start address only active [31:12] */
+#define MMIO_BIOS_MEMORY_ADDR		0xFE400000
+
 /****************************************************************************
  *
  *
@@ -363,7 +367,8 @@
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
 #define HP_NEW_ACIN_FLOW			TRUE
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
-#define HP_TWO_STEPS_RESET_TIMER	TRUE
+#define HP_TWO_STEPS_RESET_TIMER	FALSE
+#define HP_PWRBTN_RESET_RTC			TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
@@ -656,7 +661,7 @@
 
  ****************************************************************************/
 
-//#define UART_DEBUG
+#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

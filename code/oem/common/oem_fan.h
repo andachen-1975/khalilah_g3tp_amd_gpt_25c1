@@ -82,8 +82,8 @@
  */
 #define PWM_Fan1Value        	Fan1_PWM
 #define PWM_Fan2Value       	Fan2_PWM
-#define PWM_FanInitValue    	(CTR2-150)    /* 25% */
-#define PWM_FanInitValue_QS 	(CTR2-100)    /* 50% for fan quick start use */
+#define PWM_FanInitValue    	(CTR2>>2)		//(CTR2-150)    /* 25% */
+#define PWM_FanInitValue_QS 	(CTR2>>1)		//(CTR2-100)    /* 50% for fan quick start use */
 
 #define PWM_MaxOutValue     	CTR2
 #define PWM_MinOutValue     	40            /* 20% */

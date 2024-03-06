@@ -168,7 +168,8 @@ void ConfigACIn(void)
 	/* For 3C14 battery charge LED behavior */
 	ChargerManager();
 #endif
-#if (AMD_MODERNSTANDBY_S3)
+#ifdef AMD_MODERNSTANDBY_S3
+
 	if (!Read_SUSB() && Read_SUSC())					// +20200407
 	{
 		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode			// 20200320
@@ -180,11 +181,11 @@ void ConfigACIn(void)
 	{
 		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 	}
-#endif
 
-	//bPD_Message_ID_CNT = 0;
+#endif
+		//bPD_Message_ID_CNT = 0;
 #ifdef HP_CONNECTEDSTANDBY
-	u8Cs_Entry_LedOff = 0;
+		u8Cs_Entry_LedOff = 0;
 #endif /*HP_CONNECTEDSTANDBY*/
 	ClearShipStorageModeFailStatus();
 #if (IEC62368_SUPPORT)

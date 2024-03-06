@@ -761,13 +761,13 @@ void InitThermalTable2(void)
 void Fan1FullOn(void)
 {
 	SetFan1Value(u8Fan_Max_Value);
-	u8Fan_FullOn_Time = FullOnCounter;
+	u8Fan1_FullOn_Time = FullOnCounter;
 }
 
 void Fan2FullOn(void)
 {
 	SetFan2Value(u8Fan_Max_Value);
-	u8Fan_FullOn_Time = FullOnCounter;
+	u8Fan2_FullOn_Time = FullOnCounter;
 }
 
 /*
@@ -797,8 +797,8 @@ void FanInitOn(void)
 	/*
 	 * PWM fan
 	 */
-	SetFan1Value(PWM_Fan1Value);
-	SetFan2Value(PWM_Fan2Value);
+	SetFan1Value(PWM_FanInitValue);
+	SetFan2Value(PWM_FanInitValue);
 	u8Fan_Init_Value = PWM_FanInitValue;
 	u8Fan_Max_Value = PWM_MaxOutValue;
 	u8thm_Skip_Time = SkipCPUTempCnt;
@@ -962,27 +962,14 @@ void GetFan2Speed(void)
 	SetFan2Speed(u16Fan2_Speed);
 }
 
-/*
- * The function of Fan Manager
- * 1. Get fan speed
- * 2. Check if the fan speed sync with the thermal table
- * 3. Adjust fan speed to meet thermal requirement
- */
-void FanManager(void)
-{
-	if (u8Fan_FullOn_Time!=0x00)
-	{
-		u8Fan_FullOn_Time--;
-		GetFan1Speed();
-		GetFan2Speed();
-		return;
-	}
 
+
+void process_fan1(void)
+{
 	/* for fan1 control method! */
 	if (u8Set_CPU_Fan_Percent != 0xFF)
 	{
-		GetFan1Speed();
-
+		//GetFan1Speed();
 		if (u16Fan1_Speed==0x0000 && u8Set_CPU_Fan_Percent)
 		{
 			SetFan1Value(u8Fan_Init_Value);
@@ -1019,8 +1006,7 @@ void FanManager(void)
 	else if (u8Fan1_Dbg_RPM==0x00)
 	{
 		/* In normal control mode */
-		GetFan1Speed();
-
+		//GetFan1Speed();
 		if (u8CPU_Dbg_Temp>0x00 && u8CPU_Dbg_Temp<10)
 		{
 			if (u8CPU_Fan_Value != 0x00)
@@ -1067,8 +1053,7 @@ void FanManager(void)
 	else
 	{
 		/* In RPM debug mode */
-		GetFan1Speed();
-
+		//GetFan1Speed();
 		if (u16Fan1_Speed==0x0000)
 		{
 			SetFan1Value(u8Fan_Init_Value);
@@ -1117,12 +1102,15 @@ void FanManager(void)
 
 		u16Target_RPM1 = u8Fan1_Dbg_RPM * 100;
 	}
+}
 
+
+void process_fan2(void)
+{
 	/* for fan2 control method! */
 	if (u8Set_GPU_Fan_Percent != 0xFF)
 	{
-		GetFan2Speed();
-
+		//GetFan2Speed();
 		if (u16Fan2_Speed==0x0000 && u8Set_GPU_Fan_Percent)
 		{
 			SetFan2Value(u8Fan_Init_Value);
@@ -1160,8 +1148,7 @@ void FanManager(void)
 	else if (u8Fan2_Dbg_RPM==0x00)
 	{
 		/* In normal control mode */
-		GetFan2Speed();
-
+		//GetFan2Speed();
 		if (u8GPU_Dbg_Temp>0x00 && u8GPU_Dbg_Temp<10)
 		{
 			if (u8GPU_Fan_Value != 0x00)
@@ -1194,8 +1181,7 @@ void FanManager(void)
 	else
 	{
 		/* In RPM debug mode */
-		GetFan2Speed();
-
+		//GetFan2Speed();
 		if (u16Fan2_Speed==0x0000)
 		{
 			SetFan2Value(u8Fan_Init_Value);
@@ -1233,6 +1219,72 @@ void FanManager(void)
 	if (u8Get_GPU_Fan_Pwecent > 100)
 	{
 		u8Get_GPU_Fan_Pwecent = 100;    /* max. 100% */
+	}
+}
+
+
+/*
+ * The function of Fan Manager
+ * 1. Get fan speed
+ * 2. Check if the fan speed sync with the thermal table
+ * 3. Adjust fan speed to meet thermal requirement
+ */
+void FanManager(void)
+{
+	GetFan1Speed();
+	GetFan2Speed();
+#if (EC_FAN_ALWAYS_ON_SUPPORT)
+
+	if (u8CPU_Fan_Value != u8Fan_Max_Value)
+	{
+		/* fan1 one full on */
+		Fan1FullOn();
+	}
+
+	if (u8GPU_Fan_Value != u8Fan_Max_Value)
+	{
+		/* fan2 one full on */
+		Fan2FullOn();
+	}
+
+	return;
+#else
+
+	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
+	{
+		if (u8CPU_Fan_Value != u8Fan_Max_Value)
+		{
+			/* fan1 one full on */
+			Fan1FullOn();
+		}
+
+		if (u8GPU_Fan_Value != u8Fan_Max_Value)
+		{
+			/* fan2 one full on */
+			Fan2FullOn();
+		}
+	}
+
+#endif
+
+	if (u8Fan1_FullOn_Time!=0x00)
+	{
+		u8Fan1_FullOn_Time--;
+		//return;
+	}
+	else
+	{
+		process_fan1();
+	}
+
+	if (u8Fan2_FullOn_Time!=0x00)
+	{
+		u8Fan2_FullOn_Time--;
+		//return;
+	}
+	else
+	{
+		process_fan2();
 	}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)

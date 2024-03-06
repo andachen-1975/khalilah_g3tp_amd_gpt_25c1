@@ -436,9 +436,6 @@ void SendAUXData(BYTE PortNum)
 			/* If data from mosue */
 			if (IS_MASK_SET(AuxFlags[PortNum], DEVICE_IS_MOUSE))
 			{
-#if (AMD_MODERNSTANDBY_S3)
-				if(!u8Host_CS_Flag)
-#endif
 				/* Process mosue data */
 				ProcessMouseData(PortNum);
 			}

@@ -125,6 +125,9 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	TypeCPDManager();
 #endif
 	KBLedManager();
+#ifdef UART_DEBUG
+	Uart_Center();
+#endif
 }
 
 /*
@@ -471,47 +474,12 @@ void Hook_Timer100msEventC(void)
 {
 	if ((SystemIsS0) && (!u8Host_CS_Flag))
 	{
-#if (EC_FAN_ALWAYS_ON_SUPPORT)
-
-		if (u8CPU_Fan_Value != u8Fan_Max_Value)
-		{
-			/* fan1 one full on */
-			Fan1FullOn();
-		}
-
-		if (u8GPU_Fan_Value != u8Fan_Max_Value)
-		{
-			/* fan2 one full on */
-			Fan2FullOn();
-		}
-
-#else
-
-		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
-		{
-			if (u8CPU_Fan_Value != u8Fan_Max_Value)
-			{
-				/* fan1 one full on */
-				Fan1FullOn();
-			}
-
-			if (u8GPU_Fan_Value != u8Fan_Max_Value)
-			{
-				/* fan2 one full on */
-				Fan2FullOn();
-			}
-		}
-		else
-		{
-			/* fan control */
-			FanManager();
-		}
-
+		/* fan control */
+		FanManager();
 #if (HP_FAN_RUN_TIME_CHECK)
 		/* reset fan */
 		FanQuickStart();
 #endif
-#endif	/* (EC_FAN_ALWAYS_ON_SUPPORT) */
 	}
 
 	if (SystemIsS0)
@@ -1432,15 +1400,14 @@ void ECAutoMation(void)
 							Oem_TriggerS5S0();
 						}
 					}
-					#if (AMD_MODERNSTANDBY_S3)
-					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
-					#endif
 
-					#if (EC_S5_KEYSCAN_OFF_SUPPORT)
+#ifdef AMD_MODERNSTANDBY_S3
+					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
+#endif
+#if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();
-					#endif
-
+#endif
 					CLEAR_MASK(u8Power_Flag3,quick_web_en);
 				}
 			}

@@ -770,10 +770,9 @@ const CBYTE Core_initsio_table[]=
 	0x07,0x0F,		/* Logical Device 0Fh(Shared Memory) */
 #if (EC_H2RAM_SUPPORT)
 	/* Define EC internal RAM base address on LPC memory space. */
-	0xF5,0x00, 		/* H2RAM-HLPC Base Address Bits [15:12] (HLPCRAMBA[15:12]) high nibble */
-	0xF6,0x40, 		/* H2RAM-HLPC Base Address Bits [23:16] (HLPCRAMBA[23:16]) */
-	0xFC,0xFE, 		/* 0/1:Start address 0xFExxxxx/0xFFxxxxx  here is for FE400000 */
-	//0xFC,0xFF, 	/* 0/1:Start address 0xFExxxxx/0xFFxxxxx  here is for FF400000 */
+	0xF5,((MMIO_BIOS_MEMORY_ADDR>>8)&0xF0), 		/* (HLPCRAMBA[15:12]) */
+	0xF6,((MMIO_BIOS_MEMORY_ADDR>>16)&0xFF), 		/*(HLPCRAMBA[23:16]) */
+	0xFC,(MMIO_BIOS_MEMORY_ADDR>>24),				/*(HLPCRAMBA[31:24]) */
 #endif
 	0x60,0x02, 		/* I/O Base Address 200h */
 	0x61,0x00, 		/* */

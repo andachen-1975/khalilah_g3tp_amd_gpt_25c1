@@ -30,6 +30,7 @@ extern void Check_BbkUnLock(void);
 	extern void Mirror_SPITriState(void);
 	extern void Mirror_SwMirror(void);
 	extern void Mirror_SPILink(void);
+	extern void ec_select_internal_spi(void);
 
 	#if (HP_BAT_SAFETY_SUPPORT)
 		extern void Oem_GetBatterySaftyLock(void);

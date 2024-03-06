@@ -1668,7 +1668,8 @@ typedef struct _EVT_DEB_Data
 #define	u8CPU_Dbg_Temp	        ECMEM_U8(OEMRAM5+0x3A)	/* for ec monitor tool use adjust CPU temp */
 #define	u8GPU_Dbg_Temp	        ECMEM_U8(OEMRAM5+0x3B)
 //#define	u8Temperature3			ECMEM_U8(OEMRAM5+0x3C)	/* for ec monitor tool use adjust GPU temp */
-#define	u8Fan_FullOn_Time		ECMEM_U8(OEMRAM5+0x3D)
+#define	u8Fan1_FullOn_Time		ECMEM_U8(OEMRAM5+0x3C)
+#define	u8Fan2_FullOn_Time		ECMEM_U8(OEMRAM5+0x3D)
 #define	u8Thermistor2_Dbg_Temp	ECMEM_U8(OEMRAM5+0x3E)
 #define	u8Fan1_Dbg_RPM			ECMEM_U8(OEMRAM5+0x3F)
 
@@ -1912,6 +1913,17 @@ typedef struct _AMD_GPU_Data
 	#define SECOND_SEGMENT_RESET_WDT_TIME		0x02	// set WDT 1 reset counter as 6-second
 	#define BRAM_SET_SIGNATURE					0x55
 	#define BRAM_CLR_SIGNATURE					0x00
+#else
+	#define u8HP_2nd_Reset_Time_Flag	ECMEM_U8(OEMRAM8+0x15)
+	#define FIRST_RESET_TIMER_SET 		BIT0	/* bit0 */
+	#define FIRST_RESET_TIMER_SET_DONE  BIT1 	/* bit1 */
+	#define SECOND_RESET_TIMER_SET  	BIT2	/* bit2 */
+	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* bit3 */
+
+	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define BRAM_SET_SIGNATURE					0x55
+	#define BRAM_CLR_SIGNATURE					0x00
+
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
 
 #define u8OCP_Peak_Time			ECMEM_U8(OEMRAM8+0x18)
@@ -2559,8 +2571,12 @@ typedef struct _UART_Addr_Buffer
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #define u8Uart_Status 			    ECMEM_U8(OEMRAMB+0x13)
-#define UartOutEn                   BIT0
+//#define UartOutEn                   BIT0
 #define UartInitDone                BIT1
+
+#define UartOutputChg				BIT3
+#define UartOutFromKSI				BIT4
+#define UartOutFromGPE6				BIT5
 #define UartSmbPrntFlg              BIT6
 #define UartOneShotFlg              BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

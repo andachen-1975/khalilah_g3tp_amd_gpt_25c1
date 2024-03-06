@@ -18,7 +18,6 @@
 #define SYSTEM_S3               0x33
 #define SYSTEM_S4               0x44
 #define SYSTEM_S5               0x55
-#define SYSTEM_DS3              0x66	/* Deep Sleep S3 */
 #define SYSTEM_DS5              0x77	/* Deep Sleep S5 */
 #define SYSTEM_pG3              0x88	/* Pseudo-G3 */
 
@@ -126,8 +125,6 @@
  */
 #define SystemIsDS5             u8System_Pwr_State==SYSTEM_DS5
 #define SystemNotDS5            u8System_Pwr_State!=SYSTEM_DS5
-#define SystemIsDS3             u8System_Pwr_State==SYSTEM_DS3
-#define SystemNotDS3            u8System_Pwr_State!=SYSTEM_DS3
 
 #define SystemIsS0          	u8System_Pwr_State==SYSTEM_S0
 #define SystemIsS3          	u8System_Pwr_State==SYSTEM_S3
@@ -237,6 +234,7 @@ extern UINT8 PF_MEStrapPin(void);
 extern void WA_Monitor_SLP_S4(void);
 extern void CPU_Prochot_Check(void);
 extern void INIT_TM1650(void);
+extern void CheckRTCResetReq(void);
 
 
 #if (EC_SLEEP_SUPPORT)
@@ -293,6 +291,7 @@ extern void SET_ExitMS(UINT8 ExitCode, UINT8 ExitTsec);
 extern void DisablePowerButton(void);
 extern void SystemWatchdogTimer(void);
 extern void Set_EC_SMBUS0(BYTE Cmd);
+extern void WakeUpReasonFIFO(UINT8 WakeID);
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 #endif  //OEM_POWER_H

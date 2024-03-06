@@ -457,6 +457,25 @@ void Mirror_WriteOnce(void)
 }
 #endif /* (MIRROR_WRITEONCE_SUPPORT) */
 
+void ec_select_internal_spi(void)
+{
+	Init_EC_Indirect_Selection(SPI_selection_internal);
+	CLEAR_MASK(FLHCTRL3R,BIT(3));   /* DISABLE FSPI */
+	SET_MASK(FLHCTRL3R, BIT(0));    /* SPI Pin Tri-State */
+	CLEAR_MASK(FLHCTRL3R,BIT(4));   /* Write Clear S/W mirror Code */
+	SET_MASK(HINSTC1, BIT(6));      /* Scan e-flash control byte and 16 byte Signature */
+	SET_MASK(FLHCTRL3R,BIT(7));     /* Write Clear Mirror Code Dismatch. */
+}
+
+
+void ec_select_external_spi(void)
+{
+	SET_MASK(FLHCTRL3R,BIT(3));
+	CLEAR_MASK(FLHCTRL3R, BIT(0));
+	Init_EC_Indirect_Selection(SPI_selection_external);
+}
+
+
 /*
  * EC SPI interface tri-state : disconnect with system BIOS flash
  */
@@ -534,7 +553,7 @@ void Oem_GetBatterySaftyLock(void)
 		if (BRAM[61]==0x55 && u8ShutDown_Cause == SC_ExtWatchDog)
 		{
 			BRAM[61]=0x00;
-			SET_MASK(BatSaftyStatus,SaftChgLockatFirst);
+			SET_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
 		}
 	}
 
@@ -561,7 +580,7 @@ void Get_BbkLockStatus(void)
 	SET_MASK(GCR9, BIT2);
 #endif
 	SPIID = 0x33;
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	SpiFlash_Addr = 0;
 	SpiFlash_Addr = (((UINT32)addrH << 16) + 0xFF00);

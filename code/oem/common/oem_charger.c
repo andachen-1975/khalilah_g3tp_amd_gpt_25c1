@@ -34,7 +34,7 @@
  */
 void UartMsgEnableConfigSmartCharger()
 {
-	if ((u8Uart_Msg_Device,F_Msg_Charger) && IS_MASK_SET(u8BAT1_State,bat_charging))
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger) && IS_MASK_SET(u8BAT1_State,bat_charging))
 	{
 		my_print2(0,"ConfigCharger \n\r ");
 	}
@@ -197,7 +197,7 @@ void ChargerMethod(void)
 				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}
 
-			if (SystemIsS5 || SystemIsDS5 || SystemIsS3 || SystemIsDS3)
+			if (SystemIsS5 || SystemIsDS5 || SystemIsS3)
 			{
 				/* if system is in S4/S5 then total power add 5W~~ */
 				u16SBC_InCurr = u32ACLimit_S5;

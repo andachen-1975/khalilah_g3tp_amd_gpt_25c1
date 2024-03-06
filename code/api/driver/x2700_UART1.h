@@ -3,7 +3,7 @@
  * (27xxh) Extern Serial Port (UART1)
  * ****************************************************************************
  */
-#if EC_Chip_IT513xx //{  
+#if EC_Chip_IT513xx //{
 
 #define REG_UART1_BASE (EC_Register_Base_Address + 0x2700)
 
@@ -136,4 +136,12 @@ enum _UART1_LCR_enum     //LCR[2:0]
 #define UART1ECSPMR_STBM   BIT(0) /*(R/W) Start Bit Mode  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+									#define DBG_UART_SCON	ECReg(EC_Register_Base_Address + 0x3701)
+#define DBG_UART_TH1R 	ECReg(EC_Register_Base_Address + 0x3702)
+#define DBG_UART_TL1R 	ECReg(EC_Register_Base_Address + 0x3703)
+#define DBG_UART_SBUFR 	ECReg(EC_Register_Base_Address + 0x3704)
+#define DBG_UART_SCTRL 	ECReg(EC_Register_Base_Address + 0x3705)
+#define DBG_UART_TMOD 	ECReg(EC_Register_Base_Address + 0x3706)
+#define DBG_UART_TCON	ECReg(EC_Register_Base_Address + 0x3707)
+#define DBG_UART_CKCON	ECReg(EC_Register_Base_Address + 0x3708)
 #endif // } EC_Chip_IT513xx

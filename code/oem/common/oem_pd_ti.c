@@ -1937,7 +1937,7 @@ void Check_PD_BC12(UINT8 Port)
 			{
 				asPDDataS[Port].BC12_Status.field.SetAction = BC12_CDP;
 			}
-			else if (SystemIsDS3||SystemIsS3)             // if OS enter S3
+			else if (SystemIsS3)             // if OS enter S3
 			{
 				asPDDataS[Port].BC12_Status.field.SetAction = BC12_DCP;
 			}
@@ -2188,7 +2188,7 @@ void PD_Check_Smart_Ada(UINT8 Port)
 				break;
 			}
 		}
-		else if (SystemIsDS3||SystemIsS3||SystemIsS4||SystemIsS5|| SystemIsDS5)
+		else if (SystemIsS3||SystemIsS4||SystemIsS5|| SystemIsDS5)
 		{
 			if (u32Adp_Watt && (ECWTemp1 >=100))
 			{

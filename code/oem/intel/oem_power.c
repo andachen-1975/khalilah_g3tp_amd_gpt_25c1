@@ -809,7 +809,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 	}
 	else
 	{
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
 		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 #else
@@ -825,7 +825,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 			Oem_SaveECRomLog();
 #endif
 			CLEAR_MASK(u8Power_Flag3,topswap_pin);
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
 			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 			{
@@ -834,6 +834,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 			}
 
 			CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
+			SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET_DONE);
 #endif
 		}
 	}
@@ -1229,34 +1230,6 @@ void PF_ACPRESENT_ON(void)
 
 
 
-
-/*
- * Detect Crisis key (Win + V) and boot to BIOS/EC flash recovery
- */
-void CheckRTCResetReq(void)
-{
-	if ((u8Power_Seq_Step == 1) && (u16Delay_PwrSeq == 0x00))
-	{
-		if (BRAM[56]==0x55)
-		{
-			/* System rtc reset requirement */
-			SetPowerSeqStep(SYSTEM_pG3_S5);
-		}
-		else
-		{
-			/* hotkey hold */
-#if (HP_TWO_STEPS_RESET_TIMER)
-			if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
-#else
-			if ((u8CrisisKey_Status&0x84)==0x84)
-#endif
-			{
-				SetPowerSeqStep(SYSTEM_pG3_S5);
-			}
-		}
-	}
-}
-
 /*
  *  Do G3 -> S0 power sequnce (RTCreset + S5 )
  */
@@ -1520,12 +1493,23 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
-	/*
-	 * Configure LED state in power on
-	 */
+#ifdef AMD_MODERNSTANDBY_S3
+
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	{
+		/*
+		 * Configure LED state in power on
+		 */
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
+		PWRLED1_ON();
+	}
+
+#else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
+#endif
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -1863,11 +1847,19 @@ void OEM_S0_SXCommVar(void)
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8Power_Flag1,power_on);
+#ifdef AMD_MODERNSTANDBY_S3
+
+	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
+	{
+		CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+	}
+
+#else
 	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+#endif
 	u8CrisisKey_Status=0x00;
 	u8CrisisKey_Status_Step = 0x00;
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-	//CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	ClearPCUVariables(1);                           // clear BatDebug and bat1_force_dischg
 	CLEAR_MASK(u8PowerSeq_Flag,EC_Request_S0S5);
 	u16EC_S0_To_S5_WDT = 0x00;
@@ -1913,7 +1905,6 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
-	//CLEAR_MASK(u8Sys_Ctrl3,amp_verb_table_ready);
 #if (HP_BLT_SUPPORT)
 	u8BAT1_AlertMsg = 0;
 #endif
@@ -1953,13 +1944,13 @@ void S0_SXCommVar(void)
 	EnableConfigSmartCharger();
 
 	// set TP_OFF pin to input function to avoid leakage
-	if (SystemIsS3 || SystemIsDS3)
+	if (SystemIsS3)
 	{
 		;
 	}
 	else
 	{
-		TP_EN_CTRL=INPUT;
+		//TP_EN_CTRL=INPUT;
 	}
 
 #ifdef HP_CONNECTEDSTANDBY
@@ -1992,6 +1983,9 @@ void S0_SXCommVar(void)
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 	u8CPU_Prochot_Cause = 0;
+#ifdef AMD_STT_V20
+	apml_clear_param();
+#endif
 }
 
 /*
@@ -2021,6 +2015,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8Power_Flag3,quick_web_en);
 	CLEAR_MASK(u8Uni_Status,local_sensor_fail);
 	u8Thmister_Hot_Time = 0;
+	u8Sys_Wake_Source=0;
 
 	if (u8Sleep_Type == 0x05)
 	{
@@ -2032,7 +2027,7 @@ UINT8 S0_S5Variable(void)
 
 	if (u8BAT1_Rsoc <= 10)
 	{
-		CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
+		CLEAR_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
 	}
 
 #endif
@@ -2624,7 +2619,7 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if (!(SystemIsS3||SystemIsDS3||SystemIsS4||SystemIsS5||SystemIsDS5))
+	if (!(SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5))
 	{
 		result = 0x01;
 	}
@@ -2841,7 +2836,7 @@ void EnterDeepSleep(void)
 	SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
 #endif
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -3046,7 +3041,7 @@ void EnterDeepSleep(void)
 
 #endif
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -3163,7 +3158,7 @@ void EnterDeepSleep(void)
 		}
 	}
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -3304,7 +3299,6 @@ void Hook_LPCRST(void)
 #ifdef PECI_SUPPORT
 	PECI_SetFunctionDelay(PECI_DelayTime);  	// Delay 5sec   // 5000(5000*1ms)
 #endif
-	//CLEAR_MASK(u8Device_Status,TP_ON_Check);
 	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	u8TPD_Mode = F_TP_Enable;               	// Default enable touch pad
 	u8Touchpad_Mode_Last = u8TPD_Mode;
@@ -3604,7 +3598,7 @@ void DeepSleepGPIOCtrl(void)
 */
 void S3FastTestFunc(void)
 {
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 		if (u16Do_PwrSeq_Dbg==0x00)
 		{
@@ -4129,9 +4123,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 
 void OEM_MonitorUSBPS(void)
 {
-	if (SystemIsDS3||SystemIsS3||SystemIsS4||SystemIsS5|| SystemIsDS5)
+	if (SystemIsS3||SystemIsS4||SystemIsS5|| SystemIsDS5)
 	{
-		if (SystemIsDS3||SystemIsS3)            // if OS enter S3
+		if (SystemIsS3)            // if OS enter S3
 		{
 			S55V_ON();
 
@@ -4546,6 +4540,50 @@ void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 			break;
 		}
 	}
+}
+
+
+
+/*
+ * Detect Crisis key (Win + V) and boot to BIOS/EC flash recovery
+ */
+void CheckRTCResetReq(void)
+{
+	if ((u8Power_Seq_Step == 1) && (u16Delay_PwrSeq == 0x00))
+	{
+		if (BRAM[56]==0x55)
+		{
+			/* System rtc reset requirement */
+			SetPowerSeqStep(SYSTEM_pG3_S5);
+		}
+		else
+		{
+			/* hotkey hold */
+#if (HP_TWO_STEPS_RESET_TIMER)
+			if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
+#else
+			if ((u8CrisisKey_Status&0x84)==0x84)
+#endif
+			{
+				SetPowerSeqStep(SYSTEM_pG3_S5);
+			}
+		}
+	}
+}
+
+/*
+ * Save the wakeup reason array to debug
+ */
+void WakeUpReasonFIFO(UINT8 WakeID)
+{
+	int i;
+
+	for (i=7; i>0; i--)
+	{
+		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
+	}
+
+	WakeUpReason_Array[0] = WakeID;
 }
 
 /*-----------------------------------------------------------------------------

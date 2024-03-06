@@ -135,7 +135,7 @@ void Oem_ReadECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
 	memset(SPIBuffer,0,256);
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	Do_SPI_Read_256Bytes(SPIBuffer,ECLOG_ADDR);
 #else
@@ -145,7 +145,7 @@ void Oem_ReadECRomLog(void)
 void Oem_EraseECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
 	Do_SPI_Write_Enable();
 	Do_SPI_Erase(SPICmd_SectorErase,ECLOG_ADDR);
@@ -158,7 +158,7 @@ void Oem_EraseECRomLog(void)
 void Oem_SaveECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
 	Do_SPI_Write_Enable();
@@ -414,7 +414,7 @@ void OEM_ShutDownCauseReadBack(void)
 		ShutDnArray[i] = SC_NULL;
 	}
 
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	u8SHDN_Code_Index = 0;
 
@@ -516,7 +516,7 @@ void OEM_ShutDownCauseUpdate(void)
 {
 	BYTE i;
 	UINT32 addr;
-	Mirror_SPITriState();
+	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
 

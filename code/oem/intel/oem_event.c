@@ -609,7 +609,13 @@ void AdpSourceCheck(void)
 		}
 	}
 }
-#endif
+#else	//#if (TYPEC_PD_CHARGER)
+
+void AdpSourceCheck(void)
+{
+}
+
+#endif	//#if (TYPEC_PD_CHARGER)
 
 /*
  * Get AC Power Adapter Status from ACIN GPIO
@@ -840,7 +846,6 @@ void PSWPressed(void)
 #endif
 			break;
 
-		case SYSTEM_DS3 :
 		case SYSTEM_S3 :
 			/*
 			 * System in S3
@@ -922,6 +927,15 @@ void PSWReleased(void)
 		UartMsgPwrbtn(0);
 #endif /* (UART_DEBUG) */
 	}
+
+#if (HP_PWRBTN_RESET_RTC)
+
+	if (BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE)
+	{
+		BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_CLR_SIGNATURE;
+	}
+
+#endif
 }
 
 /*
@@ -1225,14 +1239,26 @@ void LID_Open(void)
 	/* 1: KB disable by Lid close. */
 	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
+			SET_MASK(u8Sys_Wake_Source,lid_wake);
+#ifdef AMD_MODERNSTANDBY_S3
+			WakeUpReasonFIFO(u8Sys_Wake_Source);
+			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
+#else
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton(T_MS_WAKE);
-			SET_MASK(u8Sys_Wake_Source,lid_wake);
+#endif
 		}
+
+		LED_DimmingMode_Enable();
+	}
+	else
+	{
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
 	}
 
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
@@ -1411,6 +1437,11 @@ void BarrelACOut(void)
 	UartMsgBarrelChg(0);
 #endif /* UART_DEBUG */
 }
+
+void Barrel_ID_Check(void)
+{
+}
+
 #endif /* (HP_NEW_ACIN_FLOW) */
 
 
@@ -1498,13 +1529,7 @@ const struct _EvtTask EvtTaskTBL[] =
 {
 	// [*REG]		, [Flag]		, [Cunter]			, [Press Time]	    , [Release_Time]    ,[read_status]		, [press]			, [release]			, [nochange]
 	{&u8EVT_Status1	,Wait_PSW_Off	,(UINT8 *) &PSW_DEBOUNCE	,T_PSW_DEBOUNCE	,T_PSW_DEBOUNCE,GetPSWStatus		,PSWPressed	,PSWReleased	,PSWOverrided   },
-
-#if (TYPEC_PD_CHARGER)
 	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	,T_AC_DEBOUNCE,GetAC_Status		,AdapterIn	,AdapterOut		,AdpSourceCheck	},
-#else
-	{&u8Power_Flag1	,adapter_pin 	,(UINT8 *) &ADP_DEBOUNCE 	,T_AC_DEBOUNCE	,T_AC_DEBOUNCE,GetAC_Status		,AdapterIn	,AdapterOut		,NullEvent		},
-#endif
-
 	{&u8BAT1_Status 	,bat_in		,(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE	,T_BAT_DEBOUNCE,GetBat1Status		,Battery1In	,Battery1Out	,NullEvent	    },
 
 #if (HP_X360_MODEL)
@@ -1514,13 +1539,7 @@ const struct _EvtTask EvtTaskTBL[] =
 #endif
 
 	{&u8Event_Status	,evt_lid	,(UINT8 *) &LID_DEBOUNCE 	,T_LID           	,T_LID_Release,GetLID_Status		,LID_Close,LID_Open,LID_NC		    },
-
-#if (HP_NEW_ACIN_FLOW)
 	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	,T_Barrel_AC,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,Barrel_ID_Check},
-#else
-	{&u8EVT_Status1	,Barrel_In 	,(UINT8 *) &BAR_DEBOUNCE 	,T_Barrel_AC	,T_Barrel_AC,GetBARREL_Status	,BarrelACIn	    	,BarrelACOut   		,NullEvent	 	},
-#endif
-
 	{&u8EVT_Status1	,DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE,NullReadEvent	,NullEvent	,NullEvent		,NullEvent	    },
 	{&u8Event_Status	,adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE 	,T_AC_DEBOUNCE_QK,T_AC_DEBOUNCE_QK,GetACInStatus		,AdapterIn_QK	,AdapterOut_QK		,NullEvent	    },
 	{&u8Event_Status	,evt_wwan,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                       //20180423 add

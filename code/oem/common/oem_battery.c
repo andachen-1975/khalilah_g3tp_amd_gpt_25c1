@@ -539,22 +539,22 @@ void ProcessBatDischarging(void)
 void BatLowWakeUp(void)
 {
 	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap)
-			&& (SystemIsS3||SystemIsDS3)
+			&& (SystemIsS3)
 			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	{
 		if ((--u8BAT_S3Wake_Time)==0)
 		{
-			if (SystemIsS3||SystemIsDS3)
+			if (SystemIsS3)
 			{
-				#if (AMD_MODERNSTANDBY_S3)
+#ifdef AMD_MODERNSTANDBY_S3
 				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
 				SET_MASK(u8Sys_Wake_Source,bat_wake);
-			WakeUpReasonFIFO(u8Sys_Wake_Source);
-				#else
+				WakeUpReasonFIFO(u8Sys_Wake_Source);
+#else
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
 				SET_MASK(u8Sys_Wake_Source,bat_wake);
-				#endif /* end of (AMD_MODERNSTANDBY_S3) */
+#endif /* end of (AMD_MODERNSTANDBY_S3) */
 			}
 
 			u8BAT1_S3Wake_Delay_Time=15;
@@ -2090,7 +2090,7 @@ void BatShipModeManager(void)
 				SET_MASK(u8Platform_Ctrl,critical_action_in_s3);
 			}
 		}
-		else if (SystemIsS3 || SystemIsDS3)
+		else if (SystemIsS3)
 		{
 			u8BSFM_EnterS3_Time=0;
 			u8BSHP_WakeS3_Time++;
@@ -2502,7 +2502,7 @@ void BatStorageModeManager(void)
 				SET_MASK(u8Platform_Ctrl,critical_action_in_s3);
 			}
 		}
-		else if (SystemIsS3 || SystemIsDS3)
+		else if (SystemIsS3)
 		{
 			u8BSTG_EnterS3_Time = 0;
 			u8bBSTG_WakeS3_Time++;

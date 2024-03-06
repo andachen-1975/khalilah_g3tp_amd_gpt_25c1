@@ -2153,12 +2153,12 @@ const UINT8 sskey3_80_table[] =
 void CheckKBS3Wake(void)
 {
 	SET_MASK(u8Sys_Wake_Source,kbd_wake);
-	#if (AMD_MODERNSTANDBY_S3)
+#ifdef AMD_MODERNSTANDBY_S3
 	WakeUpReasonFIFO(u8Sys_Wake_Source);
 	PulseSBPowerButton(T_MS_WAKE_AMD);
-	#else
+#else
 	PulseSBPowerButton(T_MS_WAKE);
-	#endif
+#endif
 }
 
 
@@ -2169,7 +2169,7 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 {
 #if (EC_S3_KBD_WAKE_SUPPORT)
 
-	if (SystemIsS3 || SystemIsDS3)
+	if (SystemIsS3)
 	{
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
 		{
@@ -2188,7 +2188,7 @@ void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 {
 #if (EC_S3_KBD_WAKE_SUPPORT)
 
-	if (SystemIsS3 || SystemIsDS3)
+	if (SystemIsS3)
 	{
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
 		{

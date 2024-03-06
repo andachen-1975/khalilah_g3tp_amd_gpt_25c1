@@ -48,7 +48,7 @@ void UartMsg_Thermistor2_Temp(UINT16 Value)
  */
 void UartMsg_TempInformation()
 {
-	if (IS_MASK_SET(u8Uart_Msg_Device.Msg_Temperature))
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Temperature))
 	{
 		if (SystemNotS5)
 		{
@@ -104,7 +104,7 @@ void UartMsg_BatteryInformation(void)
  */
 void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
 {
-	if (IS_MAST_SET(u8Uart_Msg_Device,Msg_Charger))
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger))
 	{
 		my_print2(0,"C_0x%x",reg);
 		my_print2(0,": 0x%x \n\r ", Value);
@@ -117,18 +117,18 @@ void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
  */
 void UartMsg_ChargerInformation()
 {
-	if (IS_MASK_SET(u8Uart_Msg_Device,F_Msg_Charger))
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger))
 	{
 		if (IS_MASK_SET(u8BAT1_State,bat_charging))
 		{
 			u8UART_Chg_Delay_Time = 10;
-			UartMsg_Charger_Register(C_ChargeCurrent,u16SBC_R_Chg_Current);
-			UartMsg_Charger_Register(C_ChargeVoltage,u16SBC_R_Chg_Voltage);
-			UartMsg_Charger_Register(C_CHG_OPT2,u16SBC_R_Control2);
-			UartMsg_Charger_Register(C_CHG_OPT1,u16SBC_R_Control1);
-			UartMsg_Charger_Register(C_INPUT_C,u16SBC_R_IN_Current);
-			UartMsg_Charger_Register(C_AC_PHOT,u16SBC_R_AC_Prochot);
-			UartMsg_Charger_Register(C_DC_PHOT,u16SBC_R_DC_Prochot);
+			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
+			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
+			UartMsg_Charger_Register(SBC_C_CTRL2,u16SBC_R_Control2);
+			UartMsg_Charger_Register(SBC_C_CTRL1,u16SBC_R_Control1);
+			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
+			UartMsg_Charger_Register(SBC_C_AC_PHOT,u16SBC_R_AC_Prochot);
+			UartMsg_Charger_Register(SBC_C_DC_PHOT,u16SBC_R_DC_Prochot);
 		}
 	}
 }
@@ -230,7 +230,7 @@ void UartMsg_IO(UINT8 port, UINT8 val)
 	}
 	else if (port==0x60||port==0x64)
 	{
-		if (IS_MASK_SET(u8Uart_Msg_IO_Flag,F_Msg_IO_6064))
+		if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_IO_6064))
 		{
 			show = 1;
 		}

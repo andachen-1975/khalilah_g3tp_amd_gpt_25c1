@@ -57,7 +57,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE
+#define HP_GAMING_MODEL				FALSE	//TRUE		
 #define HP_GAMING_PKEY				FALSE	//TRUE
 
 
@@ -176,7 +176,8 @@
 	#if (EC_CODE_SIZE == EC_128KB)
 		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
 	#elif (EC_CODE_SIZE == EC_256KB)
-		#define BBkMirrorSize               0xFC 	/* Mirror Size (254 KB) */
+		#define BBkMirrorSize               0xFC 	/* Mirror Size (252 KB) */ // work around for 512 k
+		//#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */
 	#endif
 
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
@@ -221,7 +222,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_S3		TRUE	/* Define : AMD moder*/
+	#define AMD_MODERNSTANDBY_S3
 	#define AMD_STT_V20
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
@@ -235,6 +236,9 @@
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
 #define NVIDIA_DB20_SUPPORT			TRUE
+
+/* 0/1:Start address only active [31:12] */
+#define MMIO_BIOS_MEMORY_ADDR		0xFE700000
 
 /****************************************************************************
  *
@@ -321,7 +325,7 @@
  *
  *
  ****************************************************************************/
-
+#define SUPPORT_OEM_TMR_COUNT		TRUE
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
@@ -357,7 +361,8 @@
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
 #define HP_NEW_ACIN_FLOW			TRUE
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
-#define HP_TWO_STEPS_RESET_TIMER	TRUE
+#define HP_TWO_STEPS_RESET_TIMER	FALSE
+#define HP_PWRBTN_RESET_RTC			TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
@@ -656,7 +661,7 @@
 
  ****************************************************************************/
 
-//#define UART_DEBUG
+#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

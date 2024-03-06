@@ -385,7 +385,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 {
 	UINT8 update = 0;
 
-	if (SystemNotS0 && SystemNotS3 && SystemNotDS3 && SystemNotS5)
+	if (SystemNotS0 && SystemNotS3 && SystemNotS5)
 	{
 		return ;
 	}
@@ -430,7 +430,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 			{
 				HP_ALT_LEDSTEP[port] = 3;
 			}
-			else if (SystemIsS3||SystemIsDS3)
+			else if (SystemIsS3)
 			{
 				HP_ALT_LEDSTEP[port] = 2;
 			}

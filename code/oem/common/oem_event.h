@@ -31,7 +31,7 @@
 #define T_LID_QK_Release            	150  	// 800 ms   (timebase: 10 ms)
 // Vine T_LID is 300ms, T_LID_QK is 40ms.
 
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
 	#define T_PSWOFF             		450    	// (timebase: 10 Ms) EC 4.5 sec override turn off system power
 #else
 	#define T_PSWOFF              		500    	// (timebase: 10 Ms) EC 5sec override turn off system power

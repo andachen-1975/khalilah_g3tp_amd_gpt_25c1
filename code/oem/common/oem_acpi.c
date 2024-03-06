@@ -44,7 +44,7 @@
  */
 void MsgOut_QEvent(UINT8 sci_number)
 {
-	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,F_Msg_QEvt))
+	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_QEvt))
 	{
 		my_print2(0,"-QEvt 0x%x \n\r ",(unsigned int)sci_number);
 	}
@@ -1350,7 +1350,7 @@ void Hook_Acpi_CmdB4_Bat_Safy_Charge(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xB4);
 	CLEAR_MASK(u8BAT1_Safty_Status,SafyChgLock);
-	CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
+	CLEAR_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
 	Oem_TriggerS0S5(SC_ACPICmdB4, TurnOffRVCC);
 	u8EC_Auto_Power_On = 1;
 }
@@ -1620,7 +1620,6 @@ void Hook_Setup_A8_reg(void)
  */
 void Hook_Setup_AA_reg(void)
 {
-
 	if (IS_MASK_SET(u8HP_WMI0,sys_screen_on))
 	{
 #if (PLATFORM_ID==AMD_PLATFORM)
@@ -1639,32 +1638,31 @@ void Hook_Setup_AA_reg(void)
 		if (IS_MASK_CLEAR(u8Sys_Ctrl1, action_key_en))
 		{
 			/* Action mode is disable, FN Lock is turn on */
-//wait			FNLK_LED_OFF();
+			//wait			FNLK_LED_OFF();
 		}
 		else
 		{
-//wait			FNLK_LED_ON();
+			//wait			FNLK_LED_ON();
 		}
 
 		/* 5. setup touchpad disable led */
 		if (IS_MASK_CLEAR(u8Power_Flag3,touchpad_disable))
 		{
-//wait			TP_OFF_LED_OFF();	    //resume TP status
+			//wait			TP_OFF_LED_OFF();	    //resume TP status
 			TP_EN_OFF_High();
 		}
 		else
 		{
-//wait			TP_OFF_LED_ON();	    //resume TP status
+			//wait			TP_OFF_LED_ON();	    //resume TP status
 			TP_EN_OFF_Low();
 		}
 
 		/* 6. add turn on panel backlight */
-//wait		IO_EC_BKOFF_ON();
-
+		//wait		IO_EC_BKOFF_ON();
 		InitThermalTable1();
 		InitThermalTable2();
-//wait		OCP_LEVEL(DPL1_UpdateCurrPS);
-//wait		GpuDynamicBoostEvent();
+		//wait		OCP_LEVEL(DPL1_UpdateCurrPS);
+		//wait		GpuDynamicBoostEvent();
 #else
 #ifdef HP_CONNECTEDSTANDBY
 
@@ -1691,7 +1689,8 @@ void Hook_Setup_AA_reg(void)
 void Hook_Setup_CA_reg(void)
 {
 #if (PLATFORM_ID==AMD_PLATFORM)
-	if(u8Host_CS_Flag)
+
+	if (u8Host_CS_Flag)
 	{
 		/* enter lowest power state entry */
 		//Keep_KBBL_OFF_KBLED_Status();
@@ -1701,13 +1700,13 @@ void Hook_Setup_CA_reg(void)
 		//}
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
-//wait		NUMLK_LED_OFF();
+		//wait		NUMLK_LED_OFF();
 		/* 3. Turn off keyboard backlight */
 #ifdef HP_CONNECTEDSTANDBY
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
 		/* 4. Turn off Touchpad disable LED */
-//wait		TP_OFF_LED_OFF();
+		//wait		TP_OFF_LED_OFF();
 	}
 	else
 	{
@@ -1719,6 +1718,7 @@ void Hook_Setup_CA_reg(void)
 			PWRLED1_ON();
 		}
 	}
+
 #endif
 }
 

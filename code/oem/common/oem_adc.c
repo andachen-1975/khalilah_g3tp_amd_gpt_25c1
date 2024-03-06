@@ -400,7 +400,9 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	/* setup 80ms timeout */
 	Enable_ETimer_T(80);
 	/* Keep data buffer enable */
-	ADCGCR = 0x82;
+	//ADCGCR = 0x82;
+	//VCH0CTL |= 0x80;
+	SET_MASK(ADCGCR,ADCDBKEN);
 	VCH0CTL |= 0x80;
 
 	/* Wait ADC data valid */
@@ -446,7 +448,8 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 		break;
 	}
 
-	ADCGCR = 0x02;
+	//ADCGCR = 0x02;
+	CLEAR_MASK(ADCGCR,ADCDBKEN);
 	/* Disable ADC module */
 	CLEAR_MASK(ADCCFG,ADCEN);
 }

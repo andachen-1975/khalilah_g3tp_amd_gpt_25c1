@@ -785,6 +785,13 @@ void __attribute__((section(".core_flash_reset_immu"))) flash_update_loop(void)
 void Do_SPI_Write_Status(BYTE statusvalue)
 {
 	SPIWriteStatus = statusvalue;
+
+	/* eflash >256 k , write unlock status need 2 bytes*/
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		return;
+	}
+
 	DisableAllInterrupt();              // Disable all interrupt
 	Direct_Map_Core_Flash();
 	spi_write_status(SPIWriteStatus);
@@ -822,7 +829,18 @@ void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
 {
 	SPIAEraseCmd = EraseCmd;
 	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+
+	/* eflash >256 k , erase 4k base, otherwise 1k base */
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xF0);
+	}
+	else
+	{
+		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
+	}
+
+	//SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
 	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	DisableAllInterrupt();          // Disable all interrupt
 	Direct_Map_Core_Flash();
@@ -981,9 +999,7 @@ void Code_Mirror(void)
 	RSMRST_CTRL = OUTPUT;
 	RSMRST_ON();
 	//	RSMRST_CTRL = OUTPUT;
-#if (AMD_MODERNSTANDBY_S3)
 	LED_DimmingMode_Disable();
-#endif
 	//	DelayXms(100);      // dealy 10ms
 	DisableAllInterrupt();              // Disable all interrupt
 	//LoadSPIFucnToRam(Mirror_SwMirror);

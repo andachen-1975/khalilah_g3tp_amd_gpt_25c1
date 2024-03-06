@@ -344,7 +344,8 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-#if ((PLATFORM_ID == AMD_PLATFORM)&&(AMD_MODERNSTANDBY_S3))
+#if (PLATFORM_ID == AMD_PLATFORM)
+#ifdef AMD_MODERNSTANDBY_S3
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	EC_MAINON_OFF_GPIO();
@@ -354,6 +355,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
+#endif
 #endif
 
 UINT8 PF_SSD_ON(void)	//@524300-1 @534400-2  begin
@@ -678,7 +680,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 	}
 	else
 	{
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
 
 		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 #else
@@ -694,7 +696,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 			Oem_SaveECRomLog();
 #endif
 			CLEAR_MASK(u8Power_Flag3,topswap_pin);
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
 
 			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 			{
@@ -703,6 +705,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 			}
 
 			CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
+			SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET_DONE);
 #endif
 		}
 	}
@@ -882,7 +885,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_VRON_MAINON_POWEROFF, 		    10,		0,  	},	//for SKL power off sequence
 	{ PF_LANPOWER_OFF,      			0,		0,  	},
 	{ PF_USB_OFF, 		   			    10,		0,  	},
-#if ((PLATFORM_ID == AMD_PLATFORM)&&(AMD_MODERNSTANDBY_S3))
+#ifdef AMD_MODERNSTANDBY_S3
 	{ PF_MAINON_OFF_S3,        			0,      0,      },
 #else
 	{ PF_MAINON_OFF,                    0,      0,      },
@@ -1001,9 +1004,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
+#ifdef AMD_MODERNSTANDBY_S3
 
-	#if (AMD_MODERNSTANDBY_S3)
-	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/*
 		 * Configure LED state in power on
@@ -1012,11 +1015,11 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_GPIO();
 		PWRLED1_ON();
 	}
-	#else
+
+#else
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-	#endif
-
+#endif
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -1354,11 +1357,13 @@ void OEM_S0_SXCommVar(void)
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8Power_Flag1,power_on);
-#if (AMD_MODERNSTANDBY_S3)
+#ifdef AMD_MODERNSTANDBY_S3
+
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
 	{
 		CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 	}
+
 #else
 	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
 #endif
@@ -1449,7 +1454,7 @@ void S0_SXCommVar(void)
 	EnableConfigSmartCharger();
 
 	// set TP_OFF pin to input function to avoid leakage
-	if (SystemIsS3 || SystemIsDS3)
+	if (SystemIsS3)
 	{
 		;
 	}
@@ -1532,7 +1537,7 @@ UINT8 S0_S5Variable(void)
 
 	if (u8BAT1_Rsoc <= 10)
 	{
-		CLEAR_MASK(BatSaftyStatus,SaftChgLockatFirst);
+		CLEAR_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
 	}
 
 #endif
@@ -1600,6 +1605,10 @@ UINT8 S0_S5Variable(void)
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
+#if (IO830x_SUPPORT)
+	CLEAR_MASK(IO_STATUS0,IO_InitOK);
+	CLEAR_MASK(IO_STATUS0,IO_InitFail);
+#endif
 	return 1;
 }
 
@@ -2120,7 +2129,7 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if (!(SystemIsS3||SystemIsDS3||SystemIsS4||SystemIsS5||SystemIsDS5))
+	if (!(SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5))
 	{
 		result = 0x01;
 	}
@@ -2337,7 +2346,7 @@ void EnterDeepSleep(void)
 	SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
 #endif
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -2542,7 +2551,7 @@ void EnterDeepSleep(void)
 
 #endif
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -2659,7 +2668,7 @@ void EnterDeepSleep(void)
 		}
 	}
 
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
 
@@ -3098,7 +3107,7 @@ void DeepSleepGPIOCtrl(void)
 */
 void S3FastTestFunc(void)
 {
-	if (SystemIsS3||SystemIsDS3)
+	if (SystemIsS3)
 	{
 		if (u16Do_PwrSeq_Dbg==0x00)
 		{
@@ -3272,7 +3281,7 @@ void ThermistorHibernation(void)
 {
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
-		if (IS_BIT_SET(u8Event_Status,evt_lid))
+		if (IS_MASK_SET(u8Event_Status,evt_lid))
 		{
 			if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 			{
