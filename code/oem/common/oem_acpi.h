@@ -80,6 +80,8 @@
 
 #define Q_GPU_AND_IR_OVER_TEMP_EVENT  0x75        /* if ir temp over 40 and GPU temp over 80 send Q to notify bios */
 #define Q_GPU_UNDER_TEMP_EVENT        0x76        /* if GPU temp under 70 */
+#define Q_DBDC_Disable				0x79		/* Dynamic Boost on DC mode ON */
+#define Q_DBDC_Enable				0x7A		/* Dynamic Boost on DC mode OFF */
 
 #define Q_TEMPERATURE_CHANGE        0x80
 
@@ -97,7 +99,8 @@
 #define Q_OCP_VGA_DSTATE        	0x8D	    //BIOS CHECK ECRAM CE value
 #define Q_SYS_OVP_ON                0x8E
 #define Q_SYS_OVP_OFF               0x8F
-#define Q_HD_SPIN_DN                 0x99        // HDD spin down
+#define Q_HD_SPIN_DN                0x99        // HDD spin down
+#define Q_OCPOTP_OCCUR				0x9A		// OCP or OTP occur notify BIOS read EC ram 0xB4
 #if (HP_NEW_ACIN_FLOW)
 	#define Q_SMART_ADP_UNKNOWN_MSG	 0x9F
 #endif

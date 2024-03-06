@@ -1251,11 +1251,11 @@ void HotKey_Fn_LEFT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PState_Currect != 0)
+			if (u8PowerState_Now != 0)
 			{
 				ECQEvent(Q_SYS_OVP_OFF, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8F(u8PState_Currect);
+				UartMsg_PState_Event_8F(u8PowerState_Now);
 #endif
 			}
 
@@ -1278,11 +1278,11 @@ void HotKey_Fn_RIGHT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PState_Currect < u8PState_Max)
+			if (u8PowerState_Now < u8PowerState_Max)
 			{
 				ECQEvent(Q_SYS_OVP_ON, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8E(u8PState_Currect);
+				UartMsg_PState_Event_8E(u8PowerState_Now);
 #endif
 			}
 

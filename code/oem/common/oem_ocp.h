@@ -8,6 +8,22 @@
 #define BatOCP_ReleaseConstant  4
 
 /*
+ * Define Dynamic_PL1 setting
+ */
+
+/*
+ * OCP Dynamic PL1 fucntion
+ */
+#define DPL1_StepUp             0x01
+#define DPL1_StepDn             0x02
+#define DPL1_StepRST            0x03
+#define DPL1_SettErr            0x04
+#define DPL1_SetDone            0x05
+#define DPL1_LOWEST             0x06
+#define DPL1_Fixed              0x07
+#define DPL1_UpdateCurrPS       0x08
+
+/*
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
@@ -106,5 +122,11 @@ extern void DisableDCAPUProcHot(void);
 
 extern void ClearCurrentBuffer(void);
 extern void SendOvpOffEvent(void);
+extern void ECCheckOCPSendQevent(void);
+
+#if (PLATFORM_ID == AMD_PLATFORM)
+extern void SystemPowerStateManager(void);
+extern void OcpLevelService(UINT8 now_state);
+#endif
 #endif
 

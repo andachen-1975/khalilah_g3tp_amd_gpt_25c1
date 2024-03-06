@@ -70,4 +70,6 @@ extern void gpu_get_dx_state(void);
 #endif /* AMD_GPU_POWER_CONTROL */
 
 extern void Check_GPU_Prochot(void);
+extern void GpuDynamicBoostEvent(void);
+extern void GpuDynamicBoostHandle(void);
 #endif

@@ -53,7 +53,9 @@ void MsgOut_QEvent(UINT8 sci_number)
 
 void Hook_Setup_AA_reg(void);
 void Hook_Setup_CA_reg(void);
-
+void Hook_Setup_29_reg(void);
+void Hook_Setup_2A_reg(void);
+void Hook_Setup_2B_reg(void);
 /*
  * @subroutine - Hook_ACPICommand
  * @function - Hook function of ACPI command
@@ -302,6 +304,15 @@ const sECRamSS  asECRamSS[] =
 	{&u8GPU_ID,           		Hook_Setup_54_reg                  	},
 	{&u8Fan_AlertMsg,           Hook_Setup_9F_reg                  	},
 	{&u8Host_CS_Flag,           Hook_Setup_CA_reg                  	},
+#if (PLATFORM_ID == AMD_PLATFORM)
+	{&u8WMI_NV_SPL,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_NV_sPPT,           	Hook_Setup_2A_reg                  	},
+	{&u8WMI_NV_fPPT,           	Hook_Setup_2B_reg                  	},
+#else
+	{&u8WMI_NV_PL1,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_NV_PL2,           	Hook_Setup_2A_reg                  	},
+	{&u8WMI_NV_PL4,           	Hook_Setup_2B_reg                  	},
+#endif
 };
 
 /*
@@ -1060,6 +1071,7 @@ void Hook_Acpi_Cmd86_Enter_Acpi(void)
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();
 #endif
+	GpuDynamicBoostEvent();
 }
 
 /*
@@ -1661,8 +1673,8 @@ void Hook_Setup_AA_reg(void)
 		//wait		IO_EC_BKOFF_ON();
 		InitThermalTable1();
 		InitThermalTable2();
-		//wait		OCP_LEVEL(DPL1_UpdateCurrPS);
-		//wait		GpuDynamicBoostEvent();
+		OcpLevelService(DPL1_UpdateCurrPS);
+		GpuDynamicBoostEvent();
 #else
 #ifdef HP_CONNECTEDSTANDBY
 
@@ -1721,6 +1733,46 @@ void Hook_Setup_CA_reg(void)
 
 #endif
 }
+
+void Hook_Setup_29_reg(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+//	if(u8PowerState_Now==0)
+	{
+		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
+		apml_WACnt1=2;
+	}
+#else
+
+#endif
+}
+
+void Hook_Setup_2A_reg(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+//	if(u8PowerState_Now==0)
+	{
+		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
+		apml_WACnt1=2;
+	}
+#else
+
+#endif
+}
+
+void Hook_Setup_2B_reg(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+//	if(u8PowerState_Now==0)
+	{
+		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
+		apml_WACnt1=2;
+	}
+#else
+
+#endif
+}
+
 
 /*
  * ACPI Write ECRAM 0x50 to ????

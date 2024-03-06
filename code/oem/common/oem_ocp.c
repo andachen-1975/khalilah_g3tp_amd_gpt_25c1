@@ -299,7 +299,7 @@ void SystemPowerManager(void)
 			if (u8OCP_Peak_Time >= 16)
 			{
 				/* check if peak AC is 16*5ms=80ms */
-				u8Throttle_Cause = F_ac_ocp_peak_on;
+				u8Throttle_Cause = throttle_ac_ocp_peak_on;
 				u16OCP_Peak_Value = u16SYSI_Average;
 				EnableACAPUProcHot();
 				EnableSysProtect();
@@ -340,7 +340,7 @@ void SystemPowerManager(void)
 			if (u8OCP_Peak_Time >= 16)
 			{
 				/* check if peak AC is 16*5ms=80ms */
-				u8Throttle_Cause = F_bat_ocp_peak_on;
+				u8Throttle_Cause = throttle_bat_ocp_peak_on;
 				u16OCP_Peak_Value = u16_sys_watt;
 				EnableDCAPUProcHot();
 				EnableSysProtect();
@@ -369,7 +369,7 @@ void HandleAdapterModePower(void)
 		if (u8Throttle_On_Time >= 64)
 		{
 			/* set debounce 64*5ms = 320ms */
-			u8Throttle_Cause = F_ac_ocp_on;
+			u8Throttle_Cause = throttle_ac_ocp_on;
 			EnableACAPUProcHot();
 			EnableSysProtect();
 #ifdef UART_DEBUG
@@ -388,7 +388,7 @@ void HandleAdapterModePower(void)
 			if (u16Throttle_Off_Time >= 800)
 			{
 				/* set debounce 800*5ms = 4s */
-				u8Throttle_Cause = F_ac_otp_off;
+				u8Throttle_Cause = throttle_ac_ocp_off;
 				DisableACAPUProcHot();
 				DisableSysProtect();
 #ifdef UART_DEBUG
@@ -427,7 +427,7 @@ void HandleBatteryModePower(void)
 		{
 			/* set debounce 64*5ms=320ms */
 			EnableDCAPUProcHot();
-			u8Throttle_Cause = F_bat_ocp_on;
+			u8Throttle_Cause = throttle_bat_ocp_on;
 			EnableSysProtect();
 #ifdef UART_DEBUG
 			UartMsg_PS_Chg(u8Throttle_Cause);
@@ -449,7 +449,7 @@ void HandleBatteryModePower(void)
 				{
 					/* set debounce 1000*5ms= 5seconds */
 					DisableDCAPUProcHot();
-					u8Throttle_Cause = F_bat_otp_off;
+					u8Throttle_Cause = throttle_bat_ocp_off;
 					DisableSysProtect();
 #ifdef UART_DEBUG
 					UartMsg_PS_Chg(u8Throttle_Cause);
@@ -485,12 +485,12 @@ void HandleBatteryModePower(void)
 
 					if (u16Throttle_Off_Time>=250)  //set debounce 250*20ms= 5seconds
 					{
-						//if(u8PState_Currect <= (u8PState_Max-1))
+						//if(u8PowerState_Now <= (u8PowerState_Max-1))
 						//{
 						//  CLEAR_MASK(GPUProHot_State, DC2OCP_G);
 						//}
 						//DisableDCAPUProcHot();
-						u8Throttle_Cause = F_bat_otp_off;
+						u8Throttle_Cause = throttle_bat_ocp_off;
 						DisableSysProtect();
 					}
 				}
@@ -503,7 +503,7 @@ void HandleBatteryModePower(void)
 		else
 		{
 			//if other power watt is under 20W!!
-			u8Throttle_Cause = F_bat_otp_off;
+			u8Throttle_Cause = throttle_bat_ocp_off;
 			DisableSysProtect();
 		}
 
@@ -582,6 +582,7 @@ void EnableACAPUProcHot(void)
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
+		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -601,6 +602,7 @@ void DisableACAPUProcHot(void)
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
+			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
@@ -619,6 +621,7 @@ void EnableDCAPUProcHot(void)
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
+		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -638,6 +641,7 @@ void DisableDCAPUProcHot(void)
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
+			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
@@ -651,9 +655,9 @@ void DisableDCAPUProcHot(void)
 #if (OCP_DPL1_SUPPORT)
 void ConfigDCmodeOCPlevel(void)
 {
-	/* New u8PState_Currect shall be u8PState_Currect - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
+	/* New u8PowerState_Now shall be u8PowerState_Now - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
 	/* Set level to 4 */
-	u8PState_Currect = 3;
+	u8PowerState_Now = 3;
 	OCP_DPL1(DPL1_StepUp);
 	u8Throttle_Cause = 0x00;
 #ifdef UART_DEBUG
@@ -690,4 +694,149 @@ void SendOvpOffEvent(void)
 #endif
 	}
 }
+
+/*
+ * EC send Q-event to BIOS to throttle system
+ */
+void ECCheckOCPSendQevent(void)
+{
+	switch(u8Throttle_Cause)
+	{
+	case throttle_bat_otp_on :
+		if (IS_MASK_CLEAR(u8Ocp_Otp_Status, otp_throttle_qevent))
+		{
+			SET_MASK(u8Ocp_Otp_Status, otp_occur);
+			SET_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
+			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
+		}
+		break;
+	case throttle_ac_ocp_on:
+	case throttle_bat_ocp_on:
+	case throttle_bat_ocp_peak_on:
+	case throttle_ac_ocp_peak_on:
+		if (IS_MASK_CLEAR(u8Ocp_Otp_Status, ocp_throttle_qevent))
+		{
+			SET_MASK(u8Ocp_Otp_Status, ocp_occur);
+			SET_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
+			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
+		}
+		break;
+
+	case throttle_bat_otp_off:
+		if (IS_MASK_SET(u8Ocp_Otp_Status, otp_throttle_qevent))
+		{
+			CLEAR_MASK(u8Ocp_Otp_Status, otp_occur);
+			CLEAR_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
+			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
+		}
+		break;
+	case throttle_ac_ocp_off:
+	case throttle_bat_ocp_off:
+		if (IS_MASK_SET(u8Ocp_Otp_Status, ocp_throttle_qevent))
+		{
+			CLEAR_MASK(u8Ocp_Otp_Status, ocp_occur);
+			CLEAR_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
+			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
+		}
+		break;
+	}
+}
+
+#if (PLATFORM_ID == AMD_PLATFORM)
+void SystemPowerStateManager(void)
+{
+	UINT8 temp_power_state =0;
+
+	if(IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	{
+		return;
+	}
+
+	if(u8Power_State_Timer)
+	{
+		u8Power_State_Timer --;
+		return;
+	}
+
+	if(u8DPLX_Sys_Now > temp_power_state)
+	{
+		temp_power_state = u8DPLX_Sys_Now;
+	}
+
+	if(u8DPLX_PwrOcp_Now > temp_power_state)
+	{
+		temp_power_state = u8DPLX_PwrOcp_Now;
+	}
+
+	if(u8DPLX_BatOtp_Now > temp_power_state)
+	{
+		temp_power_state = u8DPLX_BatOtp_Now;
+	}
+
+	if(u8DPLX_BatLtOtp_Now > temp_power_state)
+	{
+		temp_power_state = u8DPLX_BatLtOtp_Now;
+	}
+
+	if(temp_power_state > u8PowerState_Now)
+	{
+		OcpLevelService(DPL1_StepUp);
+	}
+	else if(temp_power_state < u8PowerState_Now)
+	{
+		OcpLevelService(DPL1_StepDn);
+	}
+}
+
+void OcpLevelService(UINT8 now_state)
+{
+	if(IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	{
+		return;
+	}
+
+	switch(now_state)
+	{
+	case DPL1_StepUp :
+		if(u8PowerState_Now < u8PowerState_Max)
+		{
+			u8PowerState_Now ++;
+		}
+		u8Power_State_Timer = 10;
+		break;
+
+	case DPL1_StepDn :
+		if(u8PowerState_Now > u8PowerState_Min)
+		{
+			u8PowerState_Now --;
+		}
+		u8Power_State_Timer = 10;
+		break;
+
+	case DPL1_LOWEST :
+		u8PowerState_Now = 5;
+		break;
+
+	case DPL1_StepRST:
+		u8PowerState_Now = 0;
+		break;
+	}
+
+	if(u8PowerState_Now == 5)
+	{
+		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
+				|| (IS_MASK_SET(u8HP_OCC_FLAG,HP_OCC_is_Existed) && IS_MASK_SET(u8Power_Flag1,adapter_pin)))
+		{
+			/*
+			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch
+			 * EC control PROCHOT when OGH not exist or timeout
+			 * In DC mode, SPL/sPPT/fPPT cpntrol by NV DBDC when bat cap >= 40%
+			 * EC control PROCHOT when bat cap < 40%
+			 */
+			EnableACAPUProcHot();
+		}
+
+	}
+}
+#endif
 

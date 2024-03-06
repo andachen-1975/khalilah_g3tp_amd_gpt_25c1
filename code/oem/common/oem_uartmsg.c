@@ -182,16 +182,16 @@ void UartMsg_PS_Chg(UINT8 cause)
 
 	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_PS_Chg))
 	{
-		if (last_ps != u8PState_Currect)
+		if (last_ps != u8PowerState_Now)
 		{
-			last_ps =u8PState_Currect;
+			last_ps =u8PowerState_Now;
 			show = 1;
 		}
 	}
 
 	if (show)
 	{
-		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8PState_Currect,(unsigned int)cause);
+		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8PowerState_Now,(unsigned int)cause);
 	}
 }
 

@@ -313,6 +313,9 @@ void Hook_Timer10msEventB(void)
 		/* Qevent debug */
 		QEventDebugFunc();
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+		SystemPowerStateManager();
+#endif
 	}
 
 	/* control TP/TS enable/disable */
@@ -973,6 +976,7 @@ void Hook_Timer1SecEventC(void)
 	{
 		/* system resume S3 send Qevent */
 		Check_S3WakeDlyEvt();
+		ECCheckOCPSendQevent();
 	}
 
 	/* system auto wakeup */

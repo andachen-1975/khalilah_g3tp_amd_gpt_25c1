@@ -1710,7 +1710,7 @@ void SX_S0CommVar(void)
 	ClearGPUDxBuffer();
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8Sys_Ctrl6,thm_iec_62368);
-	u8CPU_Prochot_Cause,Safety_62368=0;
+	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 }
 
@@ -1980,7 +1980,7 @@ void S0_SXCommVar(void)
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8Sys_Ctrl1, thm_iec_62368);
-	u8CPU_Prochot_Cause,Safety_62368=0;
+	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	u8CPU_Prochot_Cause = 0;
 #ifdef AMD_STT_V20
@@ -3781,7 +3781,7 @@ void ThermistorHibernation(void)
 					/*
 					 * if use Prochot GPIO to reduce performance!!
 					 */
-					SET_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
+					SET_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 					//--------------------------------------------
 					// if use Prochot Duty to reduce performance!!
 					//--------------------------------------------
@@ -3792,7 +3792,7 @@ void ThermistorHibernation(void)
 					//--------------------------------------------
 					// if use Prochot GPIO to reduce performance!!
 					//--------------------------------------------
-					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
+					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 					//--------------------------------------------
 					// if use Prochot Duty to reduce performance!!
 					//--------------------------------------------
@@ -3805,7 +3805,7 @@ void ThermistorHibernation(void)
 			/*
 			 * if use Prochot GPIO to reduce performance!!
 			 */
-			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_Hot_Occur);
+			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 			//--------------------------------------------
 			// if use Prochot Duty to reduce performance!!
 			//--------------------------------------------

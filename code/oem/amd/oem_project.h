@@ -23,6 +23,7 @@
 #define OPP_ADLN					2
 #define OPP_JSL						3
 #define OEM_BALABALA				4
+#define OMEN_HPT					5
 
 //#define PROJECT_PLATFORM			OPP_LNL		/* EE is  */
 //#define PROJECT_PLATFORM			OPP_ARL		/* EE is  */
@@ -231,6 +232,7 @@
 		#define ESPI_INTERFACE_SUPPORT	FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
 	#endif
+	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
@@ -336,6 +338,7 @@
  */
 #define LIGHTING_CONTROL			FASLE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
+	//	#define SUPPORT_LEDDRV_TLC59116
 	#define SUPPORT_LEDDRV_NXP9955B
 	#define SUPPORT_LEDDRV_NCT7362
 #endif

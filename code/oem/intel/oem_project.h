@@ -225,7 +225,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_S3	FALSE
+	#define AMD_MODERNSTANDBY_S3
 	#define AMD_STT_V20       			/* Define : Support System Temperature Tracking */
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE

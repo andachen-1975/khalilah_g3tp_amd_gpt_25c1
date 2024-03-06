@@ -518,6 +518,7 @@ void ProcessBatDischarging(void)
 		BatteryDischargeMethod();
 		BatteryCriticalLowMethod();
 		DischargeBatOTP();
+		GpuDynamicBoostHandle();
 
 		if (IS_MASK_CLEAR(u8BAT1_Ctrl1,batlow_wake_on_s3))
 		{
@@ -1116,19 +1117,41 @@ void SetBatteryFail(UINT8 FailID)
 /*
  * Battery OVP protect : check battery temperature over protect
  */
-void CheckBatOTPOn(UINT8 Cur_Step,UINT8 Max_Step)
+void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 {
 	if (u16BAT1_Temp >= u16BAT1_OTP)
 	{
-		if ((--u8BAT1_OTP_Time) == 0)
+		if ((++u8BAT1_OTP_On_Time) >= T_BAT_OTP_LIMIT)
 		{
 			SET_MASK(u8BAT1_Ctrl3,bat_otp);
+			u8BAT1_OTP_On_Time = 0;
+#if (PROJECT_PLATFORM == OMEN_HPT)
+			/* G3S power team requirement : When battery otp occur
+			 * 1. disable NV DBDC
+			  *2. down P-State
+			 */
+
+			if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+			{
+				SET_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
+				SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+				ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+			}
+			else
+			{
+				if (Now_Step < Max_Step)
+				{
+					u8DPLX_BatOtp_Now++;
+				}
+			}
+
+#else
 			/* change 0.5'C to 0.3'C */
 			u16BAT1_OTP = u16BAT1_OTP + 3;
-			u8BAT1_OTP_Time = T_BAT_OTP_LIMIT;
-			u8Throttle_Cause = F_otp_on;
+			u8Throttle_Cause = throttle_bat_otp_on;
 			EnableDCAPUProcHot();
 			EnableSysProtect();
+#endif /* end of (PROJECT_PLATFORM == OMEN_HPT) */
 #ifdef UART_DEBUG
 			UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
@@ -1136,7 +1159,7 @@ void CheckBatOTPOn(UINT8 Cur_Step,UINT8 Max_Step)
 	}
 	else
 	{
-		u8BAT1_OTP_Time = T_BAT_OTP_LIMIT;
+		u8BAT1_OTP_On_Time = 0;
 	}
 }
 
@@ -1151,13 +1174,36 @@ void CheckBatOTPOff(void)
 
 		if (u16BAT1_Temp <= wTemp1)
 		{
-			if ((--u8BAT1_OTP_Off_Time) == 0)
+			if ((++u8BAT1_OTP_Off_Time) >= T_BAT_OTP_LIMIT)
 			{
+#if (PROJECT_PLATFORM == OMEN_HPT)
+				/* G3S power team requirement : When battery otp release
+				 * 1. up P-State
+				  *2. enable NV DBDC
+				 */
+				if (u8DPLX_BatOtp_Now == 0)
+				{
+					if (IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Otp))
+					{
+						CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
+					}
+
+					CLEAR_MASK(BAT_MISC3, BAT_OTP);
+				}
+				else
+				{
+					u8DPLX_BatOtp_Now--;
+				}
+
+				u8BAT1_OTP_Off_Time=0;
+
+#else
 				CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
 				u16BAT1_OTP = T_SMB_55;
-				u8Throttle_Cause = F_otp_off;
+				u8Throttle_Cause = throttle_bat_otp_off;
 				DisableDCAPUProcHot();
 				DisableSysProtect();
+#endif
 #ifdef UART_DEBUG
 				UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
@@ -1165,7 +1211,7 @@ void CheckBatOTPOff(void)
 		}
 		else
 		{
-			u8BAT1_OTP_Off_Time = 8;
+			u8BAT1_OTP_Off_Time = 0;
 		}
 	}
 }
@@ -1177,20 +1223,25 @@ void DischargeBatOTP(void)
 {
 	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && IS_MASK_SET(u8Power_Flag1,power_on))
 	{
-		CheckBatOTPOn(u8PState_Currect,u8PState_Max);
+		#if (PLATFORM_ID == AMD_PLATFORM)
+		CheckBatOTPOn(u8DPLX_BatOtp_Now,u8DPLX_BatOtp_Max);
+		#else
+		CheckBatOTPOn(u8PowerState_Now,u8PowerState_Max);
+		#endif
 		CheckBatOTPOff();
 
 		if (u16BAT1_Temp >= T_SMB_594)
 		{
-			if ((--u8BAT1_OTP_S5_Time) == 0)
+			if ((++u8BAT1_OTP_S5_Time) >= T_BAT_OTP_S5_LIMIT)
 			{
+				u8BAT1_OTP_S5_Time=0;
 				SET_MASK(u8Rtm_Event,bat_hot_to_s4);
 				Oem_RequestTriggerS0S5(SC_BatteryOTP, TurnOffRVCC);
 			}
 		}
 		else
 		{
-			u8BAT1_OTP_S5_Time=T_BAT_OTP_S5_LIMIT;
+			u8BAT1_OTP_S5_Time=0;
 			CLEAR_MASK(u8Rtm_Event,bat_hot_to_s4);
 		}
 	}

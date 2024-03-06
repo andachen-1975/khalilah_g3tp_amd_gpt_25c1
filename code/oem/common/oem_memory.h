@@ -137,7 +137,7 @@ extern UINT8 *Tmp_XPntr1;
 #define u8EC_Auto_Power_On      ECMEM_U8(OEMRAM2+0x07)
 #define u16Delay_PwrSeq         ECMEM_U16(OEMRAM2+0x08)
 #define u8CS_Bat_Info_Step      ECMEM_U8(OEMRAM2+0x0A)
-//#define u8GPU_PWROK_Timer       ECMEM_U8(OEMRAM2+0x0B)
+#define u8Power_State_Timer     ECMEM_U8(OEMRAM2+0x0B)
 #define u16PSW_Timer            ECMEM_U16(OEMRAM2+0x0C)
 #define u16HWPG_Timer           ECMEM_U16(OEMRAM2+0x0E)
 
@@ -396,13 +396,27 @@ typedef struct _SCI_EVT_BUF
 #define uEC_QEvent              (*((U_SCI_EVT_BUF *)(OEMRAM2+0x92)))
 /* uEC_QEvent from 0x292-0x2A7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#if (PLATFORM_ID == AMD_PLATFORM)
+#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM2+0xA8)
+#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM2+0xA9)
+#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM2+0xAA)
+#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM2+0xAB)
+#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM2+0xAC)
+#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM2+0xAD)
+#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM2+0xAE)
+#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM2+0xAF)
+#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM2+0xB0)
+#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM2+0xB1)
+#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM2+0xB2)
+#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM2+0xB3)
+#endif
 
-#define u8GPU_Fan_THM_Temp      ECMEM_U8(OEMRAM2+0xB4)
-#define u8Fan_Init_Value        ECMEM_U8(OEMRAM2+0xB5)
-#define u8CPU_Fan_Value         ECMEM_U8(OEMRAM2+0xB6)
-#define u8Fan_Max_Value         ECMEM_U8(OEMRAM2+0xB8)
-#define u8Fan_Min_Value         ECMEM_U8(OEMRAM2+0xB9)
-#define u8GPU_Fan_Value         ECMEM_U8(OEMRAM2+0xBA)
+#define u8GPU_Fan_THM_Temp      	ECMEM_U8(OEMRAM2+0xB4)
+#define u8Fan_Init_Value        	ECMEM_U8(OEMRAM2+0xB5)
+#define u8CPU_Fan_Value         	ECMEM_U8(OEMRAM2+0xB6)
+#define u8Fan_Max_Value         	ECMEM_U8(OEMRAM2+0xB8)
+#define u8Fan_Min_Value         	ECMEM_U8(OEMRAM2+0xB9)
+#define u8GPU_Fan_Value         	ECMEM_U8(OEMRAM2+0xBA)
 
 typedef struct _GPU_AVG_Temp_Data
 {
@@ -650,6 +664,14 @@ typedef struct _ACPI_EC_SMBUS
 
 #define u8Auto_Mation_Resume      	ECMEM_U8(OEMRAM3+0x60)
 #define u8Bat_Ship_Step             ECMEM_U8(OEMRAM3+0x61)
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8HP_OCC_FLAG              	ECMEM_U8(OEMRAM3+0x62)
+#define HP_OCC_is_Touched           BIT0 // It is set by BIOS if OCC has periodically polling WMI
+#define HP_OCC_is_Existed           BIT1
+#define HP_OCC_is_Existed_Last      BIT2
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uni_Status                ECMEM_U8(OEMRAM3+0x67)
@@ -954,16 +976,16 @@ Bit-4 to 7 : manual mode
 #define u8Ocp_Otp_Status			ECMEM_U8(OEMRAM3+0xB4)
 #define ocp_occur					BIT0
 #define otp_occur					BIT1
-#define ocp_need_send_qevent		BIT6
-#define otp_need_send_qevent		BIT7
+#define ocp_throttle_qevent			BIT6
+#define otp_throttle_qevent			BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8BAT1_SN_L 		    ECMEM_U8(OEMRAM3+0xB5)  /* battery serial number low byte */
-#define u8BAT1_SN_H 			ECMEM_U8(OEMRAM3+0xB6)  /* battery serial numner high byte */
-#define u8GPU_Temp 				ECMEM_U8(OEMRAM3+0xB7)
+#define u8BAT1_SN_L 		    	ECMEM_U8(OEMRAM3+0xB5)  /* battery serial number low byte */
+#define u8BAT1_SN_H 				ECMEM_U8(OEMRAM3+0xB6)  /* battery serial numner high byte */
+#define u8GPU_Temp 					ECMEM_U8(OEMRAM3+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(OEMRAM3+0xB8)
-#define u8PState_Currect 			ECMEM_U8(OEMRAM3+0xBA)
-#define u8PState_Max 			    ECMEM_U8(OEMRAM3+0xBB)  /* ir is relied on individual project requirements */
+#define u8PowerState_Now 			ECMEM_U8(OEMRAM3+0xBA)
+#define u8PowerState_Max 			ECMEM_U8(OEMRAM3+0xBB)  /* ir is relied on individual project requirements */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8PD_Status					ECMEM_U8(OEMRAM3+0xBC)	///**/
 #define PD_Port0_Plug   			BIT0         // 1: PD port0 plug in(PD-ADP or device).
@@ -984,8 +1006,8 @@ Bit-4 to 7 : manual mode
 #define OOXX_PD         			BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8KB_Id 				ECMEM_U8(OEMRAM3+0xC0)  /* Keyboard BIOS ID */
-#define u8PState_Min 			    ECMEM_U8(OEMRAM3+0xC1)
+#define u8KB_Id 					ECMEM_U8(OEMRAM3+0xC0)  /* Keyboard BIOS ID */
+#define u8PowerState_Min 			    ECMEM_U8(OEMRAM3+0xC1)
 #define Performance_Mode			0x00
 #define DC_Mode						0x00
 #define Normal_Mode  				0x01
@@ -1085,6 +1107,16 @@ Bit-4 to 7 : manual mode
 //#define Bat_Wake				BIT6
 //#define ECAutomation_wake		BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+#define u8NV_DB20_Status			ECMEM_U8(OEMRAM3+0xD6)
+#define NV_DB20_SPL    				BIT0
+#define NV_DB20_sPPT   				BIT1
+#define NV_DB20_fPPT   				BIT2
+#define NV_DBDC_Otp					BIT6	/* 1: DBDC in Bat OTP  */
+#define NV_DBDC_Disable				BIT7	/* 1: DBDC Enable/disable */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 
 #define u8WMI_Ship_Storage_Status	ECMEM_U8(OEMRAM3+0xD7)	/* It is read by BIOS self */
 //(bit 0-3 for Primary battery)
@@ -1383,7 +1415,7 @@ typedef struct _EC_FW_Ver
  */
 #define	u8BAT1_Id_Task_Flag		ECMEM_U8(OEMRAM4+0x5A)
 
-#define	u8BAT1_OTP_Time		    ECMEM_U8(OEMRAM4+0x5B)
+#define	u8BAT1_OTP_On_Time		    ECMEM_U8(OEMRAM4+0x5B)
 //#define	BAT1_MaxErr			    ECMEM_U16(OEMRAM4+0x5C)
 #define u8Hotkey_Delay_Time 	ECMEM_U8(OEMRAM4+0x5E)
 #define	u8BAT1_OTP_Off_Time	    ECMEM_U8(OEMRAM4+0x5F)
@@ -1881,19 +1913,15 @@ typedef struct _AMD_GPU_Data
 #define Test_RAMC       		ECMEM_U16(OEMRAM8+0x0C)
 #define Test_RAME       		ECMEM_U16(OEMRAM8+0x0E)
 
-#define u8Throttle_Cause  		ECMEM_U8(OEMRAM8+0x11)
-#define F_otp_on				0x01
-#define F_ac_ocp_on        		0x02
-#define F_bat_ocp_on       		0x03
-#define F_bat_ocp_peak_on   	0x04
-//#define F_turbo_boost_on   	0x05
-#define F_ac_ocp_peak_on    	0x06
-#define F_otp_off         		0x10
-#define F_ac_otp_off       		0x20
-#define F_bat_otp_off      		0x30
-//#define F_bat_ocp_peak_off  	0x40
-//#define F_turbo_boost_off  	0x50
-//#define F_ac_otp_peak_off   	0x60
+#define u8Throttle_Cause  			ECMEM_U8(OEMRAM8+0x11)	/* Q-Event for system throttle */
+#define throttle_bat_otp_on			0x01
+#define throttle_ac_ocp_on      	0x02
+#define throttle_bat_ocp_on     	0x03
+#define throttle_bat_ocp_peak_on   	0x04
+#define throttle_ac_ocp_peak_on    	0x06
+#define throttle_bat_otp_off       	0x10
+#define throttle_ac_ocp_off       	0x20
+#define throttle_bat_ocp_off      	0x30
 
 #define u16OCP_Peak_Value		ECMEM_U16(OEMRAM8+0x12)
 #if (HP_TWO_STEPS_RESET_TIMER)
@@ -1930,12 +1958,12 @@ typedef struct _AMD_GPU_Data
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #define u8CPU_Prochot_Cause         ECMEM_U8(OEMRAM8+0x19)
-#define CPU_OCP_Occur               BIT0
-#define GPU_OCP_Occur               BIT1
-#define CPU_HotTemp_Occur           BIT2
-#define Thermistor_Hot_Occur        BIT3
-#define PL1_Wr_Fail                 BIT4
-#define PL2_Write                   BIT5
+#define CPU_OCP_On               	BIT0
+#define GPU_OCP_On               	BIT1
+#define CPU_Temp_On           		BIT2
+#define Thermistor_On        		BIT3
+//#define PL1_Wr_Fail                 BIT4
+//#define PL2_Write                   BIT5
 #define AC_DC_Event                 BIT6
 #define Safety_62368                BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

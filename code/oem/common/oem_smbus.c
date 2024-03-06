@@ -101,10 +101,11 @@ void Hook_Temperature(void)
 #if (HP_BLTE_BEHAVIOR)
 	UINT16 Caltmp;
 #endif /*(HP_BLTE_BEHAVIOR)*/
+
 	u8BAT1_Temp_L = (UINT8)u16BAT1_Temp;
 	u8BAT1_Temp_H = (UINT8)(u16BAT1_Temp >> 8);
-#if (HP_BLTE_BEHAVIOR)
 
+#if (HP_BLTE_BEHAVIOR)
 	if (IS_MASK_SET(u8BAT1_Misc5,BAT_LowTempEnv))
 	{
 		if (u16BAT1_Temp > T_SMB_10)

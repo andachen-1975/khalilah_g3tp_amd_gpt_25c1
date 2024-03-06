@@ -917,18 +917,15 @@ void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
 }
 #endif
 
-#if (SUP_NV_SPL_fPPT_sPPT)
 void ClearWMISPLSetting(void)
 {
 	u8WMI_NV_SPL = 0;
 	u8WMI_NV_sPPT = 0;
 	u8WMI_NV_fPPT = 0;
-	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_SPL);
-	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_sPPT);
-	CLEAR_MASK(NV_DB2p0_STA, NV_DB2p0_fPPT);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_SPL);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
 	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
 }
-#endif
-
 
 #endif // (PLATFORM_ID == AMD_PLATFORM)

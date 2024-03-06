@@ -23,6 +23,7 @@
 #define OPP_ADLN					2
 #define OPP_JSL						3
 #define OEM_BALABALA				4
+#define OMEN_HPT					5
 
 //#define PROJECT_PLATFORM			OPP_LNL		/* EE is  */
 //#define PROJECT_PLATFORM			OPP_ARL		/* EE is  */
@@ -116,11 +117,6 @@
  *
 *****************************************************************************/
 
-
-//#define _BUILD_MUFG   			"ITE Tech. Inc. $"
-//#define _BUILD_MODEL  			"Intel ICL vs WHL HDK$"
-//#define _BUILD_GUEST  			"Intel$"
-//#define _BUILD_BOARD  			"A0$"
 #define _BUILD_ECVER0   			'0'
 #define _BUILD_ECVER1   			'.'
 #define _BUILD_ECVER2   			'0'
@@ -225,7 +221,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_S3	FALSE
+	#define AMD_MODERNSTANDBY_S3
 	#define AMD_STT_V20       			/* Define : Support System Temperature Tracking */
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
@@ -234,6 +230,7 @@
 		#define ESPI_INTERFACE_SUPPORT	FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
 	#endif
+	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */

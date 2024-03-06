@@ -680,9 +680,21 @@ void InitOemVariable(void)
 	SetDefaultVariables();
 	LoadECVerToRam();
 	//CPU_Speed_Info = 0x70;
-	u8PState_Max = 0x06;
-	u8PState_Currect = 0;
-	u8PState_Min = 0;
+	u8PowerState_Max = 0x06;
+	u8PowerState_Now = 0;
+	u8PowerState_Min = 0;
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8DPLX_BatOtp_Max = 5;
+	u8DPLX_BatOtp_Now = 0;
+	u8DPLX_BatOtp_Min = 0;
+	#if (HP_BLTE_BEHAVIOR)
+	u8DPLX_BatLtOtp_Max = 0;
+	u8DPLX_BatLtOtp_Now = 0;
+	u8DPLX_BatLtOtp_Min = 0;
+	#endif
+#endif
+
+	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)
 	SEI_MASK(u8Sys_Model,usb_charge_en);
 #endif
@@ -692,6 +704,9 @@ void InitOemVariable(void)
 	u8BAT1_Boot_Cap = HP_Reserve_battery_level;
 	/* 3% S3 Bat Low Wake */
 	u8BAT_S3Wake_Cap = HP_Critical_battery_level;
+	u8BAT1_OTP_S5_Time = 0;
+	u8BAT1_OTP_On_Time = 0;
+	u8BAT1_OTP_Off_Time = 0;
 	u8MCPP_TimeOut_Time = 5;
 #ifdef BBK_PROTECT_SUPPORT
 	Get_BbkLockStatus();

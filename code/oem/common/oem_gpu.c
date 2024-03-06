@@ -458,7 +458,7 @@ void ClearGPUDxBuffer(void)
  */
 void SetupGPUDxState(void)
 {
-	switch (u8PState_Currect)
+	switch (u8PowerState_Now)
 	{
 	case 0:
 		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
@@ -542,6 +542,62 @@ void SetupGPUDxState(void)
 	}
 
 	gpu_set_dx_buffer();
+}
+
+/*
+ * Setting Nvidia Dynamic Boost DC state when AC/DC plug-in/out
+ */
+void GpuDynamicBoostEvent(void)
+{
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
+			&& SystemIsS0)
+	{
+		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+		{
+			/* AC adapter Plug in */
+			CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+			ECQEvent(Q_DBDC_Enable, SCIMODE_NORMAL);
+		}
+		else
+		{
+			if (u8BAT1_Rsoc < NVDC_ON_CAP)
+			{
+				SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+				ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+			}
+			else
+			{
+				CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+				ECQEvent(Q_DBDC_Enable, SCIMODE_NORMAL);
+			}
+		}
+	}
+}
+
+/*
+ * Setting Nvidia Dynamic Boost DC state in battery discharging
+ */
+void GpuDynamicBoostHandle(void)
+{
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
+			&& IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
+			&& SystemIsS0)
+	{
+		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_Rsoc < NVDC_ON_CAP))
+		{
+			SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+			ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+			#if (PLATFORM_ID == AMD_PLATFORM)
+			ClearWMISPLSetting();
+			#endif
+		}
+		else if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_Rsoc >= NVDC_ON_CAP))
+				 && (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Otp)))
+		{
+			CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+			ECQEvent(Q_DBDC_Enable, SCIMODE_NORMAL);
+		}
+	}
 }
 
 

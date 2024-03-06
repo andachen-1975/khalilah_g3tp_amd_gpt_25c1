@@ -438,7 +438,7 @@ void Check_NVDC_Disable_Charger(void)
 			temp_Adapter_C = ((temp_Adapter_C *8)/10);
 
 			/* check if average System power < 80% average OCP trig point power!! */
-			if ((u16SYSI_Average < temp_Adapter_C)&&(u8PState_Currect ==0))
+			if ((u16SYSI_Average < temp_Adapter_C)&&(u8PowerState_Now ==0))
 			{
 				if (++u8NVDC_EnCharger_Time >=5)
 				{

@@ -831,7 +831,7 @@ void PECI_SETPL2Watts(UINT16 watts)
 	//--------------------------------------------
 	// if use Prochot GPIO to reduce performance!!
 	//--------------------------------------------
-	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
+//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
 	//--------------------------------------------
 	// if use Prochot Duty to reduce performance!!
 	//--------------------------------------------
@@ -1743,7 +1743,7 @@ void PECI_PowerCtrlAlgorithm(void)
 				//--------------------------------------------
 				// if use Prochot GPIO to reduce performance!!
 				//--------------------------------------------
-				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
+//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
 				//--------------------------------------------
 				// if use Prochot Duty to reduce performance!!
 				//--------------------------------------------
@@ -2497,22 +2497,22 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		return;
 	}
 
-	u8PState_Max=6;
+	u8PowerState_Max=6;
 
 	switch (event)
 	{
 	case DPL1_StepUp:
 #if 1
-		if ((u8Throttle_Cause == F_ac_ocp_peak_on) || (u8Throttle_Cause == F_bat_ocp_peak_on))
+		if ((u8Throttle_Cause == throttle_ac_ocp_peak_on) || (u8Throttle_Cause == throttle_bat_ocp_peak_on))
 		{
-			u8PState_Currect = u8PState_Max;
+			u8PowerState_Now = u8PowerState_Max;
 			//SET_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 		}
 		else
 		{
-			if (u8PState_Currect < u8PState_Max)
+			if (u8PowerState_Now < u8PowerState_Max)
 			{
-				u8PState_Currect++;
+				u8PowerState_Now++;
 			}
 		}
 
@@ -2541,11 +2541,11 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 
 	case DPL1_StepDn:
 #if 1
-		if (u8PState_Currect > 0)
+		if (u8PowerState_Now > 0)
 		{
-			u8PState_Currect--;
+			u8PowerState_Now--;
 
-			if (u8PState_Currect == 0)
+			if (u8PowerState_Now == 0)
 			{
 				//CLEAR_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 			}
@@ -2564,15 +2564,15 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 #endif
 		break;
 
-	case DPL1_LOWEST://Set u8PState_Currect = 10 & write the default PL1 to PECI
-		u8PState_Currect = 6 ;
+	case DPL1_LOWEST://Set u8PowerState_Now = 10 & write the default PL1 to PECI
+		u8PowerState_Now = 6 ;
 		break;
 
-	case DPL1_StepRST://Set u8PState_Currect = 0 & write the default PL1 to PECI
-		//u8PState_Currect = 0 ;
+	case DPL1_StepRST://Set u8PowerState_Now = 0 & write the default PL1 to PECI
+		//u8PowerState_Now = 0 ;
 		break;
 
-	case DPL1_SettErr://dont set the u8PState_Currect and re write the DPL1 value
+	case DPL1_SettErr://dont set the u8PowerState_Now and re write the DPL1 value
 		break;
 
 	case DPL1_Fixed:
@@ -2584,21 +2584,21 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		SetupGPUDxState();
 	}
 
-	if (u8PState_Currect == u8PState_Max)
+	if (u8PowerState_Now == u8PowerState_Max)
 	{
 		EnableACAPUProcHot();
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
-		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Occur);
+		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 	}
 	else
 	{
 		/*
 		 * if use Prochot GPIO to reduce performance!!
 		 */
-		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Occur);
+		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 	}
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
@@ -2608,9 +2608,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case RPL_CPU_RTK_PD_DIS:
 		case RPL_CPU_CC_LOGIC_DIS:
 			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
 			break;
 
 		case RPL_CPU_RTK_PD_UMA:
@@ -2622,16 +2622,16 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 			case RPL_H : /* RPL-H45W UMA*/
 			case RPL_P : /* RPL-H428 UMA*/
 				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_AC[u8PState_Currect] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_AC[u8PState_Currect] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_AC[u8PowerState_Now] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_AC[u8PowerState_Now] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_AC[u8PowerState_Now] << 3);
 				break;
 
 			default:
 				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
 				break;
 			};
 
@@ -2640,23 +2640,23 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case ADLN_CPU_6W_RTK_PD_UMA:
 		case ADLN_CPU_6W_CC_LOGIC_UMA:
 			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_AC[u8PowerState_Now] << 3);
 			break;
 
 		case ADLN_CPU_15W_RTK_PD_UMA:
 		case ADLN_CPU_15W_CC_LOGIC_UMA:
 			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
 			break;
 
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
 			break;
 		}
 	}
@@ -2667,9 +2667,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case RPL_CPU_RTK_PD_DIS:
 		case RPL_CPU_CC_LOGIC_DIS:
 			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
 			break;
 
 		case RPL_CPU_RTK_PD_UMA:
@@ -2681,16 +2681,16 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 			case RPL_H : /* RPL-H45W UMA*/
 			case RPL_P : /* RPL-H428 UMA*/
 				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_DC[u8PState_Currect] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_DC[u8PState_Currect] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_DC[u8PowerState_Now] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_DC[u8PowerState_Now] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_DC[u8PowerState_Now] << 3);
 				break;
 
 			default:
 				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
 				break;
 			};
 
@@ -2699,23 +2699,23 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		case ADLN_CPU_6W_RTK_PD_UMA:
 		case ADLN_CPU_6W_CC_LOGIC_UMA:
 			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_DC[u8PowerState_Now] << 3);
 			break;
 
 		case ADLN_CPU_15W_RTK_PD_UMA:
 		case ADLN_CPU_15W_CC_LOGIC_UMA:
 			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
 			break;
 
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PState_Currect] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PState_Currect] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
 			break;
 		}
 	}
