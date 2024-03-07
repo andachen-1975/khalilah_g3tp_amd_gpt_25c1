@@ -2703,7 +2703,9 @@ typedef struct _PD_Version
 #define u8RtkPD_FW_Ready		ECMEM_U8(OEMRAMC+0x03)
 #define u8RtkPD_Port_Cfg		ECMEM_U8(OEMRAMC+0x04)
 #define Rtk_Set_Port_Sink		BIT0
+#define rt_set_port2_sink		BIT1	// for port 2
 #define Rtk_Set_Port_New_Sink	BIT4
+#define rt_set_port2_now_sink	BIT5	// for port 2
 
 #define u8RtkPD_Port_cfg_Dbg_USB_Mode    ECMEM_U8(OEMRAMC+0x05)
 

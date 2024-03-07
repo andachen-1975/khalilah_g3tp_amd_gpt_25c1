@@ -3583,7 +3583,7 @@ static UINT8 i2c_rt_lpm_set_tpc_csd_operation_mode(UINT8 portnum_on_vendor_pd)
 	 * 1 - DRP    normal operator
 	 * 2 - Source
 	 */
-	if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
+	if (IS_MASK_SET(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portnum_on_vendor_pd)))
 	{
 		s->CSD_Mode= CSD_Mode_Sink;
 	}
@@ -3631,24 +3631,24 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
 			{
 				pPPM.u8finistate_step++;
 
-				if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
+				if (IS_MASK_SET(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portnum_on_vendor_pd)))
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_New_Sink<<portnum_on_vendor_pd));
 				}
 				else
 				{
-					CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
+					CLEAR_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_New_Sink<<portnum_on_vendor_pd));
 				}
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
-				if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
+				if (IS_MASK_SET(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portnum_on_vendor_pd)))
 				{
-					CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
+					CLEAR_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_New_Sink<<portnum_on_vendor_pd));
 				}
 				else
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_New_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_New_Sink<<portnum_on_vendor_pd));
 				}
 
 				return lpm_oem_func_fail;
@@ -4063,9 +4063,9 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_CLEAR(u8BAT1_Status,bat_destroy))
 #endif
 			{
-				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
+				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portNum)))
 				{
-					SET_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink);
+					SET_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portNum));
 					SET_MASK(asPDDataS[portNum].FlowVar[0],rtSet_TPC_CSD_OpMode);
 				}
 			}
@@ -4073,9 +4073,9 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink))
+		if (IS_MASK_SET(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portNum)))
 		{
-			CLEAR_MASK(u8RtkPD_Port_Cfg,Rtk_Set_Port_Sink);
+			CLEAR_MASK(u8RtkPD_Port_Cfg,(Rtk_Set_Port_Sink<<portNum));
 			SET_MASK(asPDDataS[portNum].FlowVar[0],rtSet_TPC_CSD_OpMode);
 		}
 	}
