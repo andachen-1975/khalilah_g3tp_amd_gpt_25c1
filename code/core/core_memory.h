@@ -797,8 +797,6 @@ typedef struct _comb_key_offset
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
 #define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
-//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)
-
 
 typedef volatile union _Time_Flag1
 {
@@ -823,7 +821,7 @@ typedef volatile union _Time_Flag1
 		FIELD reserved:         1;	/* bitF */
 	} bit;
 } BIT_Time_Flag1;
-#define Time_Flag1              (*((BIT_Time_Flag1 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xFA)))
+#define Time_Flag1              (*((BIT_Time_Flag1 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)))
 
 typedef volatile union _Time_Flag2
 {

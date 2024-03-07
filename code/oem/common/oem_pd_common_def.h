@@ -14,7 +14,7 @@
 
 	//Common define
 
-	#define SmPD_Ch 			SMbusCh3
+	#define SmPD_Ch 			SMbusCh4
 	#define PD_Port1            0	// Port 1 of PD
 	#define PD_Port2            1	// Port 2 of PD
 	#define PD_PortAll          1	// Number of PD ports for HP ALT mode support ,

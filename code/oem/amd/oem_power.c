@@ -209,17 +209,15 @@ UINT8 PF_RVCC_ON(void)
 #if (ESPI_INTERFACE_SUPPORT)
 		CLEAR_MASK(ESGCTRL2,ESPIIPG);
 #endif
-		//moMo [Add] 20140211_3+
-		USB_On_OFF();
+		USBPW_ON_LO();
 		Delay1MS(70);
-		//moMo [Add] 20140211_3-
 		RSMRST_ON();
-		Delay1MS(5);        // Delay 5ms for rsmrst
+		Delay1MS(5);		// Delay 5ms for rsmrst
 		APU_S5_ON();
-		S5_5V_ON();        // Turn on S5 power
+		S55V_ON();			// Turn on S5 power
 		S5_ON();
 		// 20200215 SSD_PW_ON();
-		USB_Chrg5V_On();
+		//USB_Chrg5V_On();
 		SLP_SUS_ON_ON();
 		Delay1MS(10);
 
@@ -323,7 +321,7 @@ UINT8 PF_MAINON_ON_Kioxia(void)	 //@524300-1 @534400-2
 	//GPDRJ |= 0x02;//for GPCRJ1 = (INPUT + PULL_UP); // DISC2_EC
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
-	AOCS_ON();
+	//AOCS_ON();
 	TP_Disable_ON();// 20200514 for TP issue delay 500ms after sus on.
 	return 1;
 }
@@ -339,7 +337,7 @@ UINT8 PF_MAINON_ON(void)
 	SSD_PW_ON();					// 20200215 move from PF_RV
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
-	AOCS_ON();
+	//AOCS_ON();
 	TP_Disable_ON();// 20200514 for TP issue delay 500ms after sus on.
 	return 1;
 }
@@ -537,7 +535,7 @@ UINT8 PF_VOLMUTE_OFF(void)
 
 UINT8 PF_USB_ON(void)
 {
-	USB_On_ON();
+	USBPW_ON_HI();
 	TYPEC_CHG_ON();
 	TYPEC_CHG_HI_ON();
 	return 1;
@@ -545,7 +543,7 @@ UINT8 PF_USB_ON(void)
 
 UINT8 PF_USB_OFF(void)
 {
-	USB_On_OFF();			// legacy USB port
+	USBPW_ON_LO();			// legacy USB port
 	TYPEC_CHG_OFF();
 	TYPEC_CHG_HI_OFF();
 	return 1;
