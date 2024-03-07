@@ -52,49 +52,42 @@ void Uart_Center(void)
 			u8Uart_Head = 0;
 		}
 	}
-
+	
 #ifdef UART_FROM_KSI5
-
-	if (IS_MASK_CLEAR(u8Uart_Status,UartOutputChg))
-	{
+	if(IS_MASK_CLEAR(u8Uart_Status,UartOutputChg))
 		return;
-	}
-
 	CLEAR_MASK(u8Uart_Status,UartOutputChg);
-
-	if (IS_MASK_SET(u8Uart_Status,UartOutFromKSI))
+	
+	if(IS_MASK_SET(u8Uart_Status,UartOutFromKSI))
 	{
-		if (IS_MASK_CLEAR(GCR34,UARTTXDKSI5))
+		if(IS_MASK_CLEAR(GCR34,UARTTXDKSI5))
 		{
 			SET_MASK(GCR34,UARTTXDKSI5);
 		}
-	}
-	else
+	}else
 	{
-		if (IS_MASK_SET(GCR34,UARTTXDKSI5))
+		if(IS_MASK_SET(GCR34,UARTTXDKSI5))
 		{
 			CLEAR_MASK(GCR34,UARTTXDKSI5);
 		}
 	}
-
-	if (IS_MASK_SET(u8Uart_Status,UartOutFromGPE6))
+	if(IS_MASK_SET(u8Uart_Status,UartOutFromGPE6))
 	{
-		if (IS_MASK_CLEAR(GCR15,BIT7))
+		if(IS_MASK_CLEAR(GCR15,BIT7))
 		{
 			GPCRE6=ALT;
-			SET_MASK(GCR15,BIT7);//TXDPSEL , GPE6 select TXD as its alt function.
+			SET_MASK(GCR15,BIT7);//TXDPSEL , GPE6 select TXD as its alt function.	
 		}
 	}
 	else
 	{
-		if (IS_MASK_SET(GCR15,BIT7))
+		if(IS_MASK_SET(GCR15,BIT7))
 		{
 			GPCRE6=PORTE6_CTRL;
 			CLEAR_MASK(GCR15,BIT7);
 		}
 	}
-
-#endif
+#endif	
 }
 
 /*
@@ -107,11 +100,14 @@ void UartMsgInit(void)
 	//GPCRE6=ALT;
 	//SET_MASK(GCR15,BIT7);//TXDPSEL , GPE6 select TXD as its alt function.
 	//SET_MASK(GCR34,UARTTXDKSI5);
+
 	RSTDMMC|=BIT2;			// UART1 belong to EC control
 	CLEAR_MASK(AUTOCG,BIT5);	//Clr clock gating auto
 	CLEAR_MASK(GCR3,BIT5);	// NO TURN OFF UART1 related pin when VCC Power-Down
+
 	//DBG_UART_SCON = 0x52;
 	DBG_UART_SCON = 0x40;
+
 	DBG_UART_TMOD = 0x20;
 	DBG_UART_SCTRL = 0x80;
 	DBG_UART_CKCON = 0x04;
@@ -119,6 +115,7 @@ void UartMsgInit(void)
 	DBG_UART_TCON = 0x40;
 	u8Uart_Head = 0;
 	u8Uart_Tail = 0;
+
 #else
 	CLEAR_MASK(AUTOCG,BIT6);    // Clr clock gating auto
 	CLEAR_MASK(GCR1,BIT0+BIT1);
@@ -129,19 +126,20 @@ void UartMsgInit(void)
 	CLEAR_MASK(GCR6,BIT0+BIT1);
 	SET_MASK(GCR6,BIT1);		// ENABLE SOUT0
 	RSTDMMC|=BIT3;				// UART1 belong to EC control
-#ifdef UART_HIGH_SPEED_MODE
+	#ifdef UART_HIGH_SPEED_MODE
 	SET_MASK(UART1_ECSPMR,UART1ECSPMR_ECHS);
 	UART1_LCR = 0x80;			// DLAB = 1
 	UART1_DLM = 0x80;			// Enable read/write Baud Rate
 	UART1_DLL = 0x01;			// Enable read/write Baud Rate
-#else
+	#else
 	//1. Set baudrate
 	UART1_LCR = 0x80;			// DLAB = 1
 	UART1_DLM = 0x00;			// Enable read/write Baud Rate
 	UART1_DLL = 0x01;			// Set baud rate = 115200
 	//UART1_DLL = 0x0C;			// Set baud rate = 9600
 	//UART1_DLL = 0x03;			// Set baud rate = 38400
-#endif
+
+	#endif
 	//2. Set Bufferlength
 	UART1_LCR = 0x03;			// DLAB = 0, Word length = 8 bit
 	UART1_MCR = BIT2;       	// Enable OUT1
@@ -149,6 +147,7 @@ void UartMsgInit(void)
 	SET_MASK(GCR15,BIT7);		// TXDPSEL , GPE6 select TXD as its alt function.
 	u8Uart_Head = 0;
 	u8Uart_Tail = 0;
+
 #endif
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Polling);
 }
@@ -163,7 +162,6 @@ UINT8 UartSendData(UINT8 bTxData)
 	DBG_UART_SCON = 0x40;
 	DBG_UART_SBUFR = bTxData;
 #else
-
 	if (!(UART1_LSR&0x20))
 	{
 		return 0;    // Wait
@@ -171,7 +169,7 @@ UINT8 UartSendData(UINT8 bTxData)
 
 	UART1_RBR = bTxData;
 	//WNCKR = 0x00;               // Delay 15.26 us
-#endif
+#endif	
 	return 1;
 }
 
@@ -179,7 +177,6 @@ static void wait_empty(void)
 {
 	WORD cnt = 0;
 #ifdef UART_FROM_KSI5
-
 	//DelayXms(1);
 	do
 	{
@@ -187,22 +184,20 @@ static void wait_empty(void)
 		WNCKR = 0x00;
 	}
 	while (((cnt++)<66) && (!(DBG_UART_SCON&BIT1)));
-
 #else
-
 	do
 	{
 		/* Delay 15.26 us */
 		WNCKR = 0x00;
 	}
 	while (((cnt++)<66)&&(!(UART1_LSR&0x20)));
-
 #endif
 }
 
 UINT8 putBuf(UINT8 a)
 {
 	//WORD cnt = 0;
+
 #ifdef FORCE_ONESHOT_UART_TXD
 	SET_MASK(u8Uart_Status,UartOneShotFlg);
 #endif

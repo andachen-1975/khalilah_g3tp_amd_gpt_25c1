@@ -44,17 +44,24 @@
  * ADC input
  */
 
-#define Read_AD_SELECT() 	u16Fix_Avg_ADC2									// ADAPTER_SEL_EC (aka EC Board ID)
-#define Read_SYS_I()        u16Fix_Avg_ADC7 							    // SYS_I
-#define Read_AD_TYPE()      u16Fix_Avg_ADC1 								// AD_TYPE
-#define Read_BAT_I()  		u16Fix_Avg_ADC3 						        // BSYS_I
-//#define Read_Thermistor1_Temp()	0	//Fix_ADCAvg4					// THERMISTOR
+#define Read_AD_SELECT() 	        u16Fix_Avg_ADC2		// ADAPTER_SEL_EC (aka EC Board ID)
+#define Read_SYS_I()                u16Fix_Avg_ADC7 	// SYS_I
+#define Read_AD_TYPE()              u16Fix_Avg_ADC1 	// AD_TYPE
+#define Read_BAT_I()  		        u16Fix_Avg_ADC3 	// BSYS_I
+//#define Read_Thermistor1_Temp()	0	//Fix_ADCAvg4	// THERMISTOR
 //#define Read_Thermistor2_Temp()	Fix_ADCAvg5
-#define Read_Thermistor3_Temp() u16Fix_Avg_ADC4		// THERMISTOR_AMBIENT (ADC4) TM5402
-#define Read_Thermistor2_Temp() u16Fix_Avg_ADC5		// THRM_MOINTOR (ADC5) TM5400
-#define Read_Thermistor1_Temp() u16Fix_Avg_ADC6		// THRM_MOINTOR_SHDN (ADC6) TM5401
+#define Read_Thermistor3_Temp()     u16Fix_Avg_ADC4		// THERMISTOR_AMBIENT (ADC4) TM5402
+#define Read_Thermistor2_Temp()     u16Fix_Avg_ADC5		// THRM_MOINTOR (ADC5) TM5400
+#define Read_Thermistor1_Temp()     u16Fix_Avg_ADC6		// THRM_MOINTOR_SHDN (ADC6) TM5401
 
-
+/*
+ * For BSYS_I feature
+ * Note:
+ * There are for second ADC pin to monitor battery power if charger IC support
+ * (1) default BSYS_I @ GPI3 (ADC3)
+ * (2) If don't suuport please define to 0
+ */
+#define Read_ABat_I()               0
 
 /*
  * External Calling Prototype

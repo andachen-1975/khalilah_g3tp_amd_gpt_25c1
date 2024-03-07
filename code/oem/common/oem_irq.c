@@ -639,24 +639,24 @@ void Monitor_S3_WakeSource(void)
 					u8TP_WAKE_STATUS2 = 1;
 					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8Sys_Wake_Source,tpd_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+					#ifdef AMD_MODERNSTANDBY_S3
 					WakeUpReasonFIFO(u8Sys_Wake_Source);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
-#else
+					#else
 					PulseSBPowerButton(T_MS_WAKE);
-#endif
+					#endif
 				}
 				else if (READ_TP_INT())
 				{
 					u8TP_WAKE_STATUS2 = 2;
 					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8Sys_Wake_Source,tpd_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+					#ifdef AMD_MODERNSTANDBY_S3
 					WakeUpReasonFIFO(u8Sys_Wake_Source);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
-#else
+					#else
 					PulseSBPowerButton(T_MS_WAKE);
-#endif
+					#endif
 				}
 			}
 		}

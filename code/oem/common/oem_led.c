@@ -819,9 +819,8 @@ void S0_SXTurnOffLED(void)
 
 	if (SystemIsS3)
 	{
-#ifdef AMD_MODERNSTANDBY_S3
-
-		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
+		#ifdef AMD_MODERNSTANDBY_S3
+		if(IS_MASK_CLEAR(u8Event_Status,evt_lid))
 		{
 			LED_DimmingMode_Enable();
 		}
@@ -829,10 +828,9 @@ void S0_SXTurnOffLED(void)
 		{
 			PWRLED1_GPIO();
 		}
-
-#else
+		#else
 		LED_DimmingMode_Enable();
-#endif
+		#endif
 	}
 	else
 	{

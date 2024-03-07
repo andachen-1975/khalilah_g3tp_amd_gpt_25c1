@@ -27,13 +27,6 @@
 #define OEMRAM6                 EC_RAMBase+0x0600   // EC_RAMBase+0x0600
 #define OEMRAM7                 EC_RAMBase+0x0700   // EC_RAMBase+0x0700
 
-#define TestTPDisableCtrl       ECMEM_U8(OEMRAM7+0x8C)
-#define TP_DISABLE_OFF		    BIT0
-#define TestTPDisableCnt       	ECMEM_U8(OEMRAM7+0x8D)
-#define bMuteDelayCNT_2			ECMEM_U8(OEMRAM7+0x8E)
-#define bFakeDCR3				ECMEM_U8(OEMRAM7+0x8F)
-#define bFakeCTR3				ECMEM_U8(OEMRAM7+0x90)
-
 #if (IO8013_SUPPORT)
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 	#define u8IO_Status0            ECMEM_U8(OEMRAM7+0xF0)

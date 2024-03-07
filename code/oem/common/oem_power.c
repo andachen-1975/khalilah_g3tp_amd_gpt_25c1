@@ -809,7 +809,7 @@ UINT8 G3_Rtc_Reset_Complete(void)
 	}
 	else
 	{
-#if (HP_TWO_STEPS_RESET_TIMER)
+#if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
 		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
 #else
@@ -1493,9 +1493,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
 
-	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	#ifdef AMD_MODERNSTANDBY_S3
+	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/*
 		 * Configure LED state in power on
@@ -1504,12 +1504,12 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_GPIO();
 		PWRLED1_ON();
 	}
-
-#else
+	#else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-#endif
+	#endif
+
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -3150,9 +3150,9 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid)) // LID open
 		{
-#if (PS2_interface&&TouchPad_only)
+			#if (PS2_interface&&TouchPad_only)
 			PowerOffClearTPPendingData();
-#endif
+			#endif
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
 			PulseSBPowerButton(T_MS_WAKE);
 		}

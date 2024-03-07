@@ -230,7 +230,6 @@
 		#define ESPI_INTERFACE_SUPPORT	FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
 	#endif
-	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
