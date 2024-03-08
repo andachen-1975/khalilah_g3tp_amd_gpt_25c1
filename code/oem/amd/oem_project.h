@@ -489,11 +489,11 @@
  *
  *
  ****************************************************************************/
-#define TYPEC_PD_SUPPORT			FALSE	// True : support TI PD Controller
+#define TYPEC_PD_SUPPORT			TRUE	// True : support TI PD Controller
 //--------------------------
 #define NONE_PD						0
 #define TI_PD						BIT0
-#define IFX_PD					BIT1
+#define IFX_PD						BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
 #define MULTI_PD					(BIT7|RTK_PD)			//Or TI only 1 port
 
