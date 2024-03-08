@@ -495,7 +495,7 @@
 #define TI_PD						BIT0
 #define IFX_PD						BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
-#define MULTI_PD					(BIT7|RTK_PD)			//Or TI only 1 port
+#define MULTI_PD					(BIT7|RTK_PD|TI_PD)			//Or TI only 1 port
 
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
@@ -556,6 +556,7 @@
 	#define AMD_MUX_ERROR_SUPPORT 			TRUE
 #else
 	#define AMD_MUX_ERROR_SUPPORT 			FALSE
+	#define Spport_Set_PD_UPbit_2       	FALSE    // True : PD UP Bit.
 #endif
 
 #if(TYPEC_PD_TYPE == TI_PD)
@@ -565,6 +566,7 @@
 	#define TI_65988_SET_PDR_WA         TRUE    	//
 	#define Sup_SRDY_Retry				TRUE
 	#define Sup_EPR_Change				TRUE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
 	
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
@@ -573,6 +575,7 @@
 	#define TI_65988_SET_PDR_WA         FALSE    	//
 	#define Sup_SRDY_Retry				FALSE
 	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
@@ -581,6 +584,7 @@
 	#define TI_65988_SET_PDR_WA         FALSE
 	#define Sup_SRDY_Retry				FALSE
 	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	
 #endif
 
