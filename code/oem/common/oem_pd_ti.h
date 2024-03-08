@@ -292,6 +292,8 @@ extern const sTiPDConfigS asTiPDConfigS[];
 extern const sPDIntrS asPDIntrS[];
 
 extern UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd);
+extern BYTE Wait_4CC_CMD_ret(BYTE Port);
+extern BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum);
 extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
 extern void TiSetSystemStatusToPD(void);

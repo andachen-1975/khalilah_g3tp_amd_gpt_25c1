@@ -3791,6 +3791,10 @@ typedef struct _TiPD_Data
 	UINT8 u8VW_MSG_Buf[64];         /* TI_wrVWire_MSG[2][32] : 0x17A2-0x17E1 */
 	UINT8 u8VDMs_Cmd2_Count[2];     /* TI_VDMs_CMD2_CNT[2]   : 0x17E2-0x17E3 */
 	UINT8 u8VDMs_Cmd2[12];          /* TI_VDMs_CMD2[2][6]    : 0x17E4-0x17EF */
+	UINT8 u8_ti_4ccc_cmd_wait[2];	/* TI_VDMs_CMD2[2]	     : 0x17F0-0x17F1 */
+	UINT8 ti_4ccc_cmd_wait_cnt[2];	/* TI_VDMs_CMD2[2]	     : 0x17F2-0x17F3 */
+	UINT8 PD_SRDY_Retry[2];			/* TI_VDMs_CMD2[2]	     : 0x17F4-0x17F5 */
+	UINT8 PD_SRDY_Wait_Cnt[2];		/* TI_VDMs_CMD2[2]	     : 0x17F6-0x17F7 */
 } U_TiPD_Data;
 #define uTiPD_Data              (*((U_TiPD_Data *)(OEMRAM17+0xA0)))
 
@@ -3800,6 +3804,11 @@ typedef struct _TiPD_Data
 #define TI_wrVWire_MSG 			uTiPD_Data.u8VW_MSG_Buf
 #define TI_VDMs_CMD2_CNT   		uTiPD_Data.u8VDMs_Cmd2_Count
 #define TI_VDMs_CMD2    		uTiPD_Data.u8VDMs_Cmd2
+
+#define ucsi_cmd_wait			BIT0
+#define cmd_fail				BIT5
+#define cmd_timeout				BIT6
+#define cmd_ok					BIT7
 
 #endif /* (HP_ALT_MODE_SUPPORT) */
 #endif /* (TYPEC_PD_TYPE & TI_PD) */

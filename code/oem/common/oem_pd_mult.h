@@ -191,6 +191,7 @@ typedef struct _T_PD_DATA_
 #define PD_NewContractAsCons   	BIT4
 #define PD_NewContractAsProv   	BIT5
 #define PD_SourceCapMsgReady   	BIT6
+#define PD_4CC_SRDY_Busy        BIT7
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 
 

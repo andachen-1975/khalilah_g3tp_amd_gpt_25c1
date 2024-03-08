@@ -211,6 +211,14 @@ UINT8 ucsi_lpm_get_current_cam(UINT8 u8ConNum)
 #endif /* _SUPPORT_ALT_MODE_DETAILS_ */
 #endif
 
+void pd_ucsi_cmd_wait_set(BYTE port)
+{
+	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+
+	CLEAR_MASK(ti_4ccc_cmd_wait[port],cmd_ok+cmd_timeout+cmd_fail);
+	SET_MASK(ti_4ccc_cmd_wait[port],ucsi_cmd_wait);
+	ti_4ccc_cmd_wait_cnt[port] = 0;
+}
 
 static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)
 {
@@ -1282,20 +1290,42 @@ void lpm_get_alternate_modes(void)
 		{
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_finish;
 		}
+		// =====================================
+		//  Step1: Send VDMs for Discover SVID
+		// =====================================
 		else if (pd_lpm_alt_discover_svid(con_num,0xFF00))
 		{
-			/*
-			 *  Step1: Send VDMs for Discover SVID
-			 */
-			u8SVID_Array_Idx = 0;
-			u8MID_Array_Idx = 0;
-			u8PD_ALT_Array_Idx = 0;
-			pd_lpm_alt_vdm(con_num);
-			pPPM.u8ProcessCmd_step = ti_get_alt_mode_2;
+			pd_ucsi_cmd_wait_set(con_num);
+			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait1;
 		}
-
 		break;
 
+	case ti_get_alt_mode_wait1:
+		if (IS_MASK_CLEAR(ti_4ccc_cmd_wait[con_num],ucsi_cmd_wait))
+		{
+			if (IS_MASK_SET(ti_4ccc_cmd_wait[con_num],cmd_ok))
+			{
+				SVID_Array_Idx = 0;
+				MID_Array_Idx = 0;
+				ALT_Array_Idx = 0;
+				//if (con_num == 0)
+				//	SET_MASK(SMBus4Flag1,GetPD1vdm);
+				//else
+				//	SET_MASK(SMBus4Flag2,GetPD2vdm);
+				// PD VIF issue, match with X3C PD FW 005_1
+				//Delay1MS(40);
+				pd_lpm_alt_vdm(con_num);
+				pPPM.u8ProcessCmd_step = ti_get_alt_mode_2;
+			}
+			else
+			{
+				pPPM.u8ProcessCmd_step = ti_get_alt_mode_Fail;
+				break;
+			}
+		}
+
+		break;	
+	
 	case ti_get_alt_mode_2:
 		/*
 		 *   Step2: Read SVID from 0x4F register
@@ -1355,12 +1385,36 @@ void lpm_get_alternate_modes(void)
 
 		if (pd_lpm_alt_discover_mode(con_num,temp_svid))
 		{
-			pd_lpm_alt_vdm(con_num);
-			pPPM.u8ProcessCmd_step = ti_get_alt_mode_4;
+			pd_ucsi_cmd_wait_set(con_num);
+			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait_3;
 		}
 
 		break;
 
+	case ti_get_alt_mode_wait_3:
+
+		//if (con_num == 0)
+		//	SET_MASK(SMBus4Flag1,GetPD1vdm);
+		//else
+		//	SET_MASK(SMBus4Flag2,GetPD2vdm);
+		// PD VIF issue, match with X3C PD FW 005_1
+		if (IS_MASK_CLEAR(ti_4ccc_cmd_wait[con_num],ucsi_cmd_wait))
+		{
+			if (IS_MASK_SET(ti_4ccc_cmd_wait[con_num],cmd_ok))
+			{
+				//Delay1MS(40);
+				pd_lpm_alt_vdm(con_num);
+				pPPM.u8ProcessCmd_step = ti_get_alt_mode_4;
+			}
+			else
+			{
+				pPPM.u8ProcessCmd_step = ti_get_alt_mode_Fail;
+				break;
+			}
+		}
+
+		break;
+		
 	case ti_get_alt_mode_4:
 
 		/*

@@ -203,6 +203,11 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	CheckACINPowerOn();
+	
+#if (Sup_SRDY_Retry)	
+	PD_SRDY_Retry[0] = 5;
+	PD_SRDY_Retry[1] = 5;
+#endif
 }
 
 /*
@@ -303,6 +308,11 @@ void ConfigACOut(void)
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 	GpuDynamicBoostEvent();
+	
+#if (Sup_SRDY_Retry)	
+	PD_SRDY_Retry[0] = 5;
+	PD_SRDY_Retry[1] = 5;
+#endif
 }
 
 /*
