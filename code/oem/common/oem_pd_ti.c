@@ -2958,6 +2958,51 @@ void TiSetPDAltModeHighResolutionMode()
 	}
 }
 
+void TiSetSystemStatusToPD(void)
+{
+	BYTE i;
+
+	if (SystemIsS4||SystemIsS5)
+	{
+		for (i=0; i<PD_PortAll; i++)
+		{
+			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_OneShotRdBuf[1] = 1;
+			i2C_OneShotRdBuf[2] = 3;        // Set pwr State S5
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+		}
+	}
+	else if (SystemIsS0)
+	{
+		for (i=0; i<PD_PortAll; i++)
+		{
+			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_OneShotRdBuf[1] = 1;
+			i2C_OneShotRdBuf[2] = 0;        // Set pwr State S0
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+		}
+	}
+	else if (SystemIsS3)
+	{
+		for (i=0; i<PD_PortAll; i++)
+		{
+			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_OneShotRdBuf[1] = 1;
+			i2C_OneShotRdBuf[2] = 1;        // Set pwr State S3
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+		}
+	}
+
+#if 0	// Chris check it
+
+	if (IS_MASK_SET(ECInitPWRStatus, PSWBtnChkInPatch))
+	{
+		CLEAR_MASK(ECInitPWRStatus, PSWBtnChkInPatch);
+		Disable_WakeFromPwrBtn();
+	}
+
+#endif
+}
 void TiT1msTask(void)
 {
 }

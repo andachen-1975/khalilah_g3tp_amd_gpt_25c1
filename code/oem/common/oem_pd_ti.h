@@ -294,6 +294,7 @@ extern const sPDIntrS asPDIntrS[];
 extern UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd);
 extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
+extern void TiSetSystemStatusToPD(void);
 
 #if (HP_ALT_MODE_SUPPORT)
 	extern UINT8 PD_GetVID_STATUS(UINT8 Port_Num);

@@ -1692,6 +1692,7 @@ void SX_S0CommVar(void)
 		}
 	}
 
+	TiSetSystemStatusToPD();
 #endif
 
 	// Check KB_BL_DET pin to notify BIOS system is support KBD backlit or not!!
@@ -1971,6 +1972,7 @@ void S0_SXCommVar(void)
 #endif
 	}
 
+	TiSetSystemStatusToPD();
 #endif
 #if (ITEMCU_UPDATE_SUPPORT)
 	CLEAR_MASK(u8System_Flag1,mcu_update_done);
