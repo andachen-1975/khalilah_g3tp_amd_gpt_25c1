@@ -296,6 +296,10 @@ extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
 extern void TiSetSystemStatusToPD(void);
 
+#if (Sup_EPR_Change)
+	extern void Ti_Monitor_CHANGE_EPR(BYTE Port_x);
+#endif //(Sup_EPR_Change)
+
 #if (HP_ALT_MODE_SUPPORT)
 	extern UINT8 PD_GetVID_STATUS(UINT8 Port_Num);
 	extern UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num);

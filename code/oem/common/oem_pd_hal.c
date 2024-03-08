@@ -637,6 +637,11 @@ void oem_pd_S5ToS0(void)
 	}
 
 #endif
+
+#if (Sup_EPR_Change)
+	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
+	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
+#endif //(Sup_EPR_Change)
 }
 
 /*
@@ -663,6 +668,11 @@ void oem_pd_S0ToS5(void)
 	}
 
 #endif
+
+#if (Sup_EPR_Change)
+	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
+	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
+#endif //(Sup_EPR_Change)
 }
 
 

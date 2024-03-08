@@ -3003,6 +3003,83 @@ void TiSetSystemStatusToPD(void)
 
 #endif
 }
+
+#if (Sup_EPR_Change)
+BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
+{
+	BYTE ret=0;
+#if 0
+	if ((IS_MASK_SET(MBAT_STATUS, bat_in))
+		&&(IS_MASK_CLEAR(MBAT_STATUS, bat_destroy))
+		&&(IS_MASK_SET(BAT_MISC3, BAT_TYPE_Valid))
+		)
+#endif
+	{
+		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],0))
+		{
+			if(bCtrl)
+			{
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR VALID 
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR VALID 
+				SET_MASK(i2C_Ch3RdBuf[0], BIT3);		// Set EPR VALID
+				CLEAR_MASK(PD_MISC2, (PD_SPR_Status << Port_x));	// clear SPR Flag is EPR.
+			}
+			else
+			{
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR INVALID 
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR INVALID 
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT3);		// Set EPR INVALID 
+				SET_MASK(PD_MISC2, (PD_SPR_Status << Port_x));		// Set SPR Flag.
+			}
+			
+			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],2,0))
+			{
+				Chk_4CC_CMD_Empty(Port_x, TPS65988_REG_CMD1);
+				i2C_Ch3WrBuf[0] = TPS65988_REG_CMD1;
+				i2C_Ch3WrBuf[1] = 4;
+				i2C_Ch3WrBuf[2] = 0x41; //A  // ANeg
+				i2C_Ch3WrBuf[3] = 0x4E; //N
+				i2C_Ch3WrBuf[4] = 0x65; //e
+				i2C_Ch3WrBuf[5] = 0x67; //g
+
+				if (I2CCompatibleWrite2Read(SmPD_Ch,asPDConfigS[Port_x].address,6, &i2C_Ch3WrBuf[0],0, &i2C_Ch3RdBuf[0]))
+				{
+					ret=1;
+				}
+			}
+		}
+	}
+	return ret;
+}
+
+void Ti_Monitor_CHANGE_EPR(BYTE Port_x)
+{
+	if(IS_MASK_CLEAR(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit)
+		|| IS_MASK_CLEAR(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))	
+	{ 
+		return; 
+	}
+	
+	if(IS_MASK_SETS(PD_MISC2, (PD_Set_Sup_EPR << Port_x)))
+	{
+		if((SystemIsS0) || (SystemIsS5S0))
+		{
+			if(Ti_Set_EPR_Valid(Port_x, 1))
+			{
+				CLEAR_MASK(PD_MISC2, (PD_Set_Sup_EPR << Port_x));
+			}
+		}
+		else if (SystemIsS5)
+		{
+			if(Ti_Set_EPR_Valid(Port_x, 0))
+			{
+				CLEAR_MASK(PD_MISC2, (PD_Set_Sup_EPR << Port_x));
+			}
+		}
+	}
+}
+
+#endif //(Sup_EPR_Change)
 void TiT1msTask(void)
 {
 }
