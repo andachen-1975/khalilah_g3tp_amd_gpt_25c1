@@ -92,6 +92,7 @@ void AMD_STT_Manager(void)
 			UpdateAPU2APU();
 			UpdateRemote2APU();
 			UpdateGPU2APU();
+			STTMinPowerLimit();
 		}
 	}
 }
@@ -915,6 +916,155 @@ void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
 		break;
 	}
 }
+
+/*
+ * Dynamic STT Min Limit power setting function
+ * The STT Min Limit Power value will dynamic change when gou termperature meet
+ * thermal limit and send Q-event to notify BIOs to change STT Min Limit power
+ * value.
+ */
+const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
+{
+	{68,	35,		62,		45},		/* Default Mode in GN20-S7-B SKU */
+	{68,	40,		62,		45},		/* Performance Mode in GN20-S7-B SKU */
+	{67,	35,		61,		45},		/* Default Mode in GN20-P0-R SKU */
+	{67,	40,		61,		45},		/* Performance Mode in GN20-P0-R SKU */
+	{68,	35,		62,		45},		/* Default Mode in GN21-X2/GN21-X4 SKU */
+	{68,	45,		62,		45},		/* Performance Mode in GN21-X2/GN21-X4 SKU */
+};
+
+/*
+ * Base on GPU type and temperature to control (Send Q-event) to BIOS to change
+ * APU STT min power limit value.
+ */
+void STTMinPowerLimit(void)
+{
+	BYTE u8APU_Min_Power_Index=0;
+
+	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+	{
+		switch (u8Thermal_Mode & 0x0F)
+		{
+		case quiet_mode :
+			/* Quiet Mode keep default value and no change */
+			APU_MPL = 25;
+			u8MPL_Event = APU_MPL;
+			break;
+
+		case Performance_Mode:
+		case Normal_Mode:
+
+			/* System in AC mode */
+			if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+			{
+				/* GPU turn on */
+				switch (u8Board_Id)
+				{
+				case GPU_ID1_NV_GN21_X4:
+				case GPU_ID2_NV_GN21_X2:
+					switch (u8Thermal_Mode & 0x0F)
+					{
+					case Performance_Mode:
+						u8APU_Min_Power_Index= 2*2+2;
+						break;
+
+					case Normal_Mode :
+						u8APU_Min_Power_Index= 2*2+1;
+						break;
+					}
+
+					break;
+
+				case GPU_ID3_NV_GN20P0_R_K2:
+					switch (u8Thermal_Mode & 0x0F)
+					{
+					case Performance_Mode:
+						u8APU_Min_Power_Index= 2*1+2;
+						break;
+
+					case Normal_Mode :
+						u8APU_Min_Power_Index= 2*1+1;
+						break;
+					}
+
+					break;
+
+				case GPU_ID5_NV_GN20_S7_B_HPT:
+					switch (u8Thermal_Mode & 0x0F)
+					{
+					case Normal_Mode :
+						u8APU_Min_Power_Index=1;
+						break;
+					}
+
+					break;
+				}
+
+				if (u8APU_Min_Power_Index > 0)
+				{
+					u8APU_Min_Power_Index --;
+
+					if (IS_MASK_CLEAR(u8System_Flag3,F_APU_MPL))
+					{
+						if (u8GPU_Temp > APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_HiTemp)
+						{
+							SET_MASK(u8System_Flag3,F_APU_MPL);
+							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8HiPower;
+						}
+						else
+						{
+							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
+						}
+					}
+					else
+					{
+						if (u8GPU_Temp < APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_LoTemp)
+						{
+							CLEAR_MASK(u8System_Flag3,F_APU_MPL);
+							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
+						}
+					}
+				}
+			}
+			else
+			{
+				/* GPU OFF */
+				CLEAR_MASK(u8System_Flag3,F_APU_MPL);
+				APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
+			}
+
+			if (u8MPL_Event != APU_MPL)
+			{
+				ECQEvent(Q_AMPL_SPL, SCIMODE_NORMAL);
+				u8MPL_Event = APU_MPL;
+			}
+
+			break;
+		}
+	}
+	else
+	{
+		/* DC mode */
+		switch (u8Thermal_Mode & 0x0F)
+		{
+		case Performance_Mode:
+			APU_MPL = 25;
+			u8MPL_Event = APU_MPL;
+			break;
+
+		case Normal_Mode:
+			APU_MPL = 20;
+			u8MPL_Event = APU_MPL;
+			break;
+
+		case quiet_mode :
+			APU_MPL = 15;
+			u8MPL_Event = APU_MPL;
+			break;
+		}
+	}
+}
+
 #endif
 
 void ClearWMISPLSetting(void)

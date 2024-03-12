@@ -171,12 +171,21 @@ extern UINT8 UpdateAPU_PackagePowerTb(UINT8 step);
 extern void apml_mailbox_runtime_service(void);
 extern void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn);
 extern void ClearWMISPLSetting(void);
+extern void STTMinPowerLimit(void);
 
 typedef struct AMD_power_manage_struct
 {
 	UINT8	cmd;
 	UINT8	Var[8];	//total power step = 8 //0~7
 } AMD_Pwr_table;
+
+typedef struct _AMP_MIN_POWER_LIMIT
+{
+	UINT8    u8GPU_HiTemp;		/* GPU High Limit Temperature */
+	UINT8    u8HiPower;			/* APU MPL in GPU High Limit Temp (unit=W) */
+	UINT8    u8GPU_LoTemp;		/* GPU Lo Limit Temperature */
+	UINT8    u8LoPower;			/* APU MPL in GPU Low Limit Temp (unit=W) */
+} AMP_MIN_POWER_LIMIT;
 
 #endif /* end of (AMD_STT_V20) */
 

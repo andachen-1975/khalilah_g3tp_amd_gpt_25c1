@@ -99,6 +99,7 @@
 #define Q_OCP_VGA_DSTATE        	0x8D	    //BIOS CHECK ECRAM CE value
 #define Q_SYS_OVP_ON                0x8E
 #define Q_SYS_OVP_OFF               0x8F
+#define Q_AMPL_SPL					0x98		/* Notift APU MPL(SPL) update and define by thermal table */
 #define Q_HD_SPIN_DN                0x99        // HDD spin down
 #define Q_OCPOTP_OCCUR				0x9A		// OCP or OTP occur notify BIOS read EC ram 0xB4
 #if (HP_NEW_ACIN_FLOW)
