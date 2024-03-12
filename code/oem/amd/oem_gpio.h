@@ -204,10 +204,10 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  */
- 
+
 #define PORTD_INIT      0x00                // PORT DATA
 #define GPOTD_INIT      0x02                // PORT GPO TYPE
-	
+
 #define PORTD0_CTRL     INPUT               // SUSC#/SLP_S5#
 #define PORTD1_CTRL     INPUT               // DNBSWON#
 #define PORTD2_CTRL     INPUT               // EC_ERST#/LPC_RST#

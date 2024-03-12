@@ -981,12 +981,10 @@ void GetFan2Speed(void)
 
 void process_fan1(void)
 {
-
 	/* for fan1 control method! */
 	if (u8Set_CPU_Fan_Percent != 0xFF)
 	{
 		//GetFan1Speed();
-
 		if (u16Fan1_Speed==0x0000 && u8Set_CPU_Fan_Percent)
 		{
 			SetFan1Value(u8Fan_Init_Value);
@@ -1024,7 +1022,6 @@ void process_fan1(void)
 	{
 		/* In normal control mode */
 		//GetFan1Speed();
-
 		if (u8CPU_Dbg_Temp>0x00 && u8CPU_Dbg_Temp<10)
 		{
 			if (u8CPU_Fan_Value != 0x00)
@@ -1072,7 +1069,6 @@ void process_fan1(void)
 	{
 		/* In RPM debug mode */
 		//GetFan1Speed();
-
 		if (u16Fan1_Speed==0x0000)
 		{
 			SetFan1Value(u8Fan_Init_Value);
@@ -1130,7 +1126,6 @@ void process_fan2(void)
 	if (u8Set_GPU_Fan_Percent != 0xFF)
 	{
 		//GetFan2Speed();
-
 		if (u16Fan2_Speed==0x0000 && u8Set_GPU_Fan_Percent)
 		{
 			SetFan2Value(u8Fan_Init_Value);
@@ -1169,7 +1164,6 @@ void process_fan2(void)
 	{
 		/* In normal control mode */
 		//GetFan2Speed();
-
 		if (u8GPU_Dbg_Temp>0x00 && u8GPU_Dbg_Temp<10)
 		{
 			if (u8GPU_Fan_Value != 0x00)
@@ -1203,7 +1197,6 @@ void process_fan2(void)
 	{
 		/* In RPM debug mode */
 		//GetFan2Speed();
-
 		if (u16Fan2_Speed==0x0000)
 		{
 			SetFan2Value(u8Fan_Init_Value);
@@ -1242,8 +1235,6 @@ void process_fan2(void)
 	{
 		u8Get_GPU_Fan_Pwecent = 100;    /* max. 100% */
 	}
-
-
 }
 
 
@@ -1257,8 +1248,8 @@ void FanManager(void)
 {
 	GetFan1Speed();
 	GetFan2Speed();
-
 #if (EC_FAN_ALWAYS_ON_SUPPORT)
+
 	if (u8CPU_Fan_Value != u8Fan_Max_Value)
 	{
 		/* fan1 one full on */
@@ -1270,8 +1261,10 @@ void FanManager(void)
 		/* fan2 one full on */
 		Fan2FullOn();
 	}
+
 	return;
 #else
+
 	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
 	{
 		if (u8CPU_Fan_Value != u8Fan_Max_Value)
@@ -1286,8 +1279,9 @@ void FanManager(void)
 			Fan2FullOn();
 		}
 	}
-#endif		
-	
+
+#endif
+
 	if (u8Fan1_FullOn_Time!=0x00)
 	{
 		u8Fan1_FullOn_Time--;

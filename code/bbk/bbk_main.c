@@ -386,12 +386,13 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 	if (NeedWrite)
 	{
 		/* eflash >256 k , write unlock status need 2 bytes*/
-		if((FLHCTRL5R&FLHCTRL5R_FS_Mask)<=CnstFLHCTRL5R_EFlash_Size_256K)
+		if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)<=CnstFLHCTRL5R_EFlash_Size_256K)
 		{
-		SPIWriteStatus = SPIStatus_UnlockAll;
-		//BBK_CacheDma(0,BBK_SPI_Write_Status);
-		BBK_SPI_Write_Status();
+			SPIWriteStatus = SPIStatus_UnlockAll;
+			//BBK_CacheDma(0,BBK_SPI_Write_Status);
+			BBK_SPI_Write_Status();
 		}
+
 		//BBK_CacheDma(0,BBK_SPI_Write_Enable);
 		BBK_SPI_Write_Enable_ctrl(1);
 		SPIAEraseCmd = SPICmd_Erase1KByte;

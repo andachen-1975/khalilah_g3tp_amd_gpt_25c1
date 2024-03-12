@@ -567,7 +567,7 @@
 	#define Sup_SRDY_Retry				TRUE
 	#define Sup_EPR_Change				TRUE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
-	
+
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
@@ -585,7 +585,7 @@
 	#define Sup_SRDY_Retry				FALSE
 	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
-	
+
 #endif
 
 #if (TYPEC_PD_TYPE & IFX_PD)

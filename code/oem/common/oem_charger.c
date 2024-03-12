@@ -19,6 +19,55 @@
  */
 #define DEBUG_CHARGER           FALSE
 
+
+#if (BAT_CHARGER_SUPPORT)
+
+extern void HookChgFail(void);
+extern void HookWriteChgIC(void);
+extern void Hook_Null(void);
+
+
+/********************************************************
+NOTE !!!
+Manual setting SMBUS_CHG_TABLE_SIZE in oem_charger.h
+********************************************************/
+
+const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
+{
+
+	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_Input_Current,  	F_SBC_Input_Curr,		&u8SMBus1_Flag6,   HookWriteChgIC,	HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_SBC_Chhg_Curr,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_Prochot_Dbc,		F_SBC_Prochot_Dbc,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_Prochot_Dur,		F_SBC_Prochot_Dur,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_Control2,			F_SBC_Set_Opt2,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_Control1,			F_SBC_Set_Opt1,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_AC_Prochot,		F_SBC_AC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot,		F_SBC_DC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_SBC_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_SBC_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_R_Charge_Current, F_SBC_Get_Chg_Curr,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_R_Prochot_Dbc,	F_SBC_Get_Prochot_Dbc,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_R_Prochot_Dur,	F_SBC_Get_Prochot_Dur,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_R_Control2,		F_SBC_Get_Opt2,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_R_Control1,		F_SBC_Get_Opt1,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_R_AC_Prochot,		F_SBC_Get_AC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot,		F_SBC_Get_DC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+
+};
+
+
+
+
+
+#endif
+
+
+
 /*
  * Depends on parameter definition
  */
@@ -1615,14 +1664,14 @@ void ChargerManager(void)
 		{
 			if (IS_MASK_SET(u8BAT1_Safty_Status,SaftChgLockatFirst))
 			{
-				SF_force_discA=1;
+				SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 				/* handle battery discharging */
 				ProcessBatDischarging();
 				ReloadLearnSetting();
 			}
 			else
 			{
-				SF_force_discA=0;
+				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 				TurnOffChgBAT1();
 			}
 		}
@@ -1631,12 +1680,12 @@ void ChargerManager(void)
 			/* S3/S4/S5 */
 			if (u8BAT1_Rsoc > 10)
 			{
-				SF_force_discA=1;
+				SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 				ReloadLearnSetting();
 			}
 			else
 			{
-				SF_force_discA=0;
+				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 				TurnOffChgBAT1();
 			}
 		}

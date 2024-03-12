@@ -700,7 +700,7 @@ void SendOvpOffEvent(void)
  */
 void ECCheckOCPSendQevent(void)
 {
-	switch(u8Throttle_Cause)
+	switch (u8Throttle_Cause)
 	{
 	case throttle_bat_otp_on :
 		if (IS_MASK_CLEAR(u8Ocp_Otp_Status, otp_throttle_qevent))
@@ -709,7 +709,9 @@ void ECCheckOCPSendQevent(void)
 			SET_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
+
 		break;
+
 	case throttle_ac_ocp_on:
 	case throttle_bat_ocp_on:
 	case throttle_bat_ocp_peak_on:
@@ -720,6 +722,7 @@ void ECCheckOCPSendQevent(void)
 			SET_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
+
 		break;
 
 	case throttle_bat_otp_off:
@@ -729,7 +732,9 @@ void ECCheckOCPSendQevent(void)
 			CLEAR_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
+
 		break;
+
 	case throttle_ac_ocp_off:
 	case throttle_bat_ocp_off:
 		if (IS_MASK_SET(u8Ocp_Otp_Status, ocp_throttle_qevent))
@@ -738,6 +743,7 @@ void ECCheckOCPSendQevent(void)
 			CLEAR_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
+
 		break;
 	}
 }
@@ -747,42 +753,42 @@ void SystemPowerStateManager(void)
 {
 	UINT8 temp_power_state =0;
 
-	if(IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		return;
 	}
 
-	if(u8Power_State_Timer)
+	if (u8Power_State_Timer)
 	{
 		u8Power_State_Timer --;
 		return;
 	}
 
-	if(u8DPLX_Sys_Now > temp_power_state)
+	if (u8DPLX_Sys_Now > temp_power_state)
 	{
 		temp_power_state = u8DPLX_Sys_Now;
 	}
 
-	if(u8DPLX_PwrOcp_Now > temp_power_state)
+	if (u8DPLX_PwrOcp_Now > temp_power_state)
 	{
 		temp_power_state = u8DPLX_PwrOcp_Now;
 	}
 
-	if(u8DPLX_BatOtp_Now > temp_power_state)
+	if (u8DPLX_BatOtp_Now > temp_power_state)
 	{
 		temp_power_state = u8DPLX_BatOtp_Now;
 	}
 
-	if(u8DPLX_BatLtOtp_Now > temp_power_state)
+	if (u8DPLX_BatLtOtp_Now > temp_power_state)
 	{
 		temp_power_state = u8DPLX_BatLtOtp_Now;
 	}
 
-	if(temp_power_state > u8PowerState_Now)
+	if (temp_power_state > u8PowerState_Now)
 	{
 		OcpLevelService(DPL1_StepUp);
 	}
-	else if(temp_power_state < u8PowerState_Now)
+	else if (temp_power_state < u8PowerState_Now)
 	{
 		OcpLevelService(DPL1_StepDn);
 	}
@@ -790,26 +796,28 @@ void SystemPowerStateManager(void)
 
 void OcpLevelService(UINT8 now_state)
 {
-	if(IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		return;
 	}
 
-	switch(now_state)
+	switch (now_state)
 	{
 	case DPL1_StepUp :
-		if(u8PowerState_Now < u8PowerState_Max)
+		if (u8PowerState_Now < u8PowerState_Max)
 		{
 			u8PowerState_Now ++;
 		}
+
 		u8Power_State_Timer = 10;
 		break;
 
 	case DPL1_StepDn :
-		if(u8PowerState_Now > u8PowerState_Min)
+		if (u8PowerState_Now > u8PowerState_Min)
 		{
 			u8PowerState_Now --;
 		}
+
 		u8Power_State_Timer = 10;
 		break;
 
@@ -822,7 +830,7 @@ void OcpLevelService(UINT8 now_state)
 		break;
 	}
 
-	if(u8PowerState_Now == 5)
+	if (u8PowerState_Now == 5)
 	{
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
 				|| (IS_MASK_SET(u8HP_OCC_FLAG,HP_OCC_is_Existed) && IS_MASK_SET(u8Power_Flag1,adapter_pin)))
@@ -835,7 +843,6 @@ void OcpLevelService(UINT8 now_state)
 			 */
 			EnableACAPUProcHot();
 		}
-
 	}
 }
 #endif

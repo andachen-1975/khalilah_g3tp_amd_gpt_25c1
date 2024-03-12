@@ -172,14 +172,15 @@ void ConfigACIn(void)
 	u8DPLX_BatOtp_Max = 5;
 	u8DPLX_BatOtp_Now = 0;
 	u8DPLX_BatOtp_Min = 0;
-	#if (HP_BLTE_BEHAVIOR)
+#if (HP_BLTE_BEHAVIOR)
 	u8DPLX_BatLtOtp_Max = 0;
 	u8DPLX_BatLtOtp_Now = 0;
 	u8DPLX_BatLtOtp_Min = 0;
-	#endif
+#endif
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #ifdef AMD_MODERNSTANDBY_S3
+
 	if (!Read_SUSB() && Read_SUSC())					// +20200407
 	{
 		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode			// 20200320
@@ -203,8 +204,7 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	CheckACINPowerOn();
-	
-#if (Sup_SRDY_Retry)	
+#if (Sup_SRDY_Retry)
 	PD_SRDY_Retry[0] = 5;
 	PD_SRDY_Retry[1] = 5;
 #endif
@@ -269,11 +269,11 @@ void ConfigACOut(void)
 	u8DPLX_BatOtp_Max = 5;
 	u8DPLX_BatOtp_Now = 0;
 	u8DPLX_BatOtp_Min = 0;
-	#if (HP_BLTE_BEHAVIOR)
+#if (HP_BLTE_BEHAVIOR)
 	u8DPLX_BatLtOtp_Max = 0;
 	u8DPLX_BatLtOtp_Now = 0;
 	u8DPLX_BatLtOtp_Min = 0;
-	#endif
+#endif
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (BAT_CHARGER_SUPPORT)
@@ -308,8 +308,7 @@ void ConfigACOut(void)
 	u8CPU_Prochot_Cause,Safety_62368=0;
 #endif
 	GpuDynamicBoostEvent();
-	
-#if (Sup_SRDY_Retry)	
+#if (Sup_SRDY_Retry)
 	PD_SRDY_Retry[0] = 5;
 	PD_SRDY_Retry[1] = 5;
 #endif

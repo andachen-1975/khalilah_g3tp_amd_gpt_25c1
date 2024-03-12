@@ -397,18 +397,18 @@ typedef struct _SCI_EVT_BUF
 /* uEC_QEvent from 0x292-0x2A7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #if (PLATFORM_ID == AMD_PLATFORM)
-#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM2+0xA8)
-#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM2+0xA9)
-#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM2+0xAA)
-#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM2+0xAB)
-#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM2+0xAC)
-#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM2+0xAD)
-#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM2+0xAE)
-#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM2+0xAF)
-#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM2+0xB0)
-#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM2+0xB1)
-#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM2+0xB2)
-#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM2+0xB3)
+	#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM2+0xA8)
+	#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM2+0xA9)
+	#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM2+0xAA)
+	#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM2+0xAB)
+	#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM2+0xAC)
+	#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM2+0xAD)
+	#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM2+0xAE)
+	#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM2+0xAF)
+	#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM2+0xB0)
+	#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM2+0xB1)
+	#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM2+0xB2)
+	#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM2+0xB3)
 #endif
 
 #define u8GPU_Fan_THM_Temp      	ECMEM_U8(OEMRAM2+0xB4)
@@ -1243,12 +1243,12 @@ Bit-4 to 7 : manual mode
 #endif /* (HP_BLT_SUPPORT) */
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-#define APU_MPL 					ECMEM_U8(OEMRAM3+0xF7)
+	#define APU_MPL 					ECMEM_U8(OEMRAM3+0xF7)
 #else
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8HDMIStatus 				ECMEM_U8(OEMRAM3+0xF7)
-#define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8HDMIStatus 				ECMEM_U8(OEMRAM3+0xF7)
+	#define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8System_Flag3				ECMEM_U8(OEMRAM3+0xF8)
@@ -3711,24 +3711,20 @@ typedef struct _BIOS_R0_Data
  */
 typedef struct _I2C_CH_DATA_BUF
 {
-	UINT8   u8Ch1_Rd_Buf[32];
-	UINT8   u8Ch1_Wr_Buf[32];
-	UINT8   u8Ch2_Rd_Buf[32];
-	UINT8   u8Ch2_Wr_Buf[32];
-	UINT8   u8Ch3_Rd_Buf[32];
-	UINT8   u8Ch3_Wr_Buf[32];
-	UINT8   u8Ch4_Rd_Buf[32];
-	UINT8   u8Ch4_Wr_Buf[32];
+	UINT8   u8I2C_Center_Rd_Buf[64];
+	UINT8   u8I2C_Center_Wr_Buf[64];
+	UINT8   u8I2C_OneShot_Wr_Buf[64];
+	UINT8   u8I2C_OneShot_Rd_Buf[64];
 } U_I2C_CH_DATA_BUF;
 #define uI2C_Ch_Data_Buf        (*((U_I2C_CH_DATA_BUF *)(OEMRAM14+0x00)))
-#define i2C_Ch1RdBuf         	uI2C_Ch_Data_Buf.u8Ch1_Rd_Buf
-#define i2C_Ch1WrBuf	        uI2C_Ch_Data_Buf.u8Ch1_Wr_Buf
-#define i2C_Ch2RdBuf	        uI2C_Ch_Data_Buf.u8Ch2_Rd_Buf
-#define i2C_Ch2WrBuf	        uI2C_Ch_Data_Buf.u8Ch2_Wr_Buf
-#define i2C_Ch3RdBuf         	uI2C_Ch_Data_Buf.u8Ch3_Rd_Buf
-#define i2C_Ch3WrBuf         	uI2C_Ch_Data_Buf.u8Ch3_Wr_Buf
-#define i2C_Ch4RdBuf         	uI2C_Ch_Data_Buf.u8Ch4_Rd_Buf
-#define i2C_Ch4WrBuf         	uI2C_Ch_Data_Buf.u8Ch4_Wr_Buf
+
+#define I2C_CENTER_WR_BUFFER	uI2C_Ch_Data_Buf.u8I2C_Center_Wr_Buf
+#define I2C_CENTER_RD_BUFFER	uI2C_Ch_Data_Buf.u8I2C_Center_Rd_Buf
+
+#define I2C_WR_BUFFER           uI2C_Ch_Data_Buf.u8I2C_OneShot_Wr_Buf
+#define I2C_RD_BUFFER           uI2C_Ch_Data_Buf.u8I2C_OneShot_Rd_Buf
+
+
 
 //*******************************************************************************
 //-------------------------------------------------------------------------------
@@ -3825,17 +3821,6 @@ typedef struct _TiPD_Data
 //  0x9800-0x98FF   OEM RAM 18
 //-------------------------------------------------------------------------------
 //*******************************************************************************
-/*
- * uI2C_Data_Buf Location OEMRAM18+0x00 - OEMRAM18+0x3F
- */
-typedef struct _I2C_DATA_BUF
-{
-	UINT8   u8I2C_Wr_Buf[32];
-	UINT8   u8I2C_Rd_Buf[32];
-} U_I2C_DATA_BUF;
-#define uI2C_Data_Buf           (*((U_I2C_DATA_BUF *)(OEMRAM18+0x00)))
-#define I2C_WR_BUFFER           uI2C_Data_Buf.u8I2C_Wr_Buf
-#define I2C_RD_BUFFER           uI2C_Data_Buf.u8I2C_Rd_Buf
 
 //#define ITempW01                ECMEM_U16(OEMRAM18+0x80)
 #define ITempW02                ECMEM_U16(OEMRAM18+0x82)
@@ -3909,6 +3894,35 @@ typedef struct _SENSOR_BUF				/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 //  0x9A00-0x9AFF   OEM RAM 1A
 //-------------------------------------------------------------------------------
 //*******************************************************************************
+
+#define uSmbusX2_Status              ECMEM_U8(OEMRAM1A+0x00)
+#define SMBus5_OK                 	BIT0    /* bit0 1 : SMBUS #5 access success */
+#define SMBus5_Fail               	BIT1    /* bit1 1 : SMBUS #5 access fail */
+#define SMBus6_OK                 	BIT2    /* bit2 1 : SMBUS #6 access success */
+#define SMBus6_Fail               	BIT3    /* bit3 1 : SMBUS #6 access fail */
+
+
+#define u8SMBus5_TableSize      ECMEM_U8(OEMRAM1A+0x01)
+#define u8Service_SMBus5	    ECMEM_U8(OEMRAM1A+0x02)
+#define u8SMBus5_Counter		ECMEM_U8(OEMRAM1A+0x03)
+#define u8SMBus5_Index          ECMEM_U8(OEMRAM1A+0x04)
+#define u8SMBus5_InUsing       	ECMEM_U8(OEMRAM1A+0x05)
+#define u8I2C5_Wr_Len          	ECMEM_U8(OEMRAM1A+0x06)
+#define u8I2C5_Rd_Len           ECMEM_U8(OEMRAM1A+0x07)
+#define SMBus5_BlockPtr2        ECMEM_PU32(OEMRAM1A+0x08)
+#define SMBus5_BlockPtr			ECMEM_PU32(OEMRAM1A+0x0C)
+
+
+#define SMBus_CenterI2cBufLock		ECMEM_U8(OEMRAM1A+0x10)
+#define CenterBufLock		BIT7
+
+
+#define SMBus0_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x11)
+#define SMBus1_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x12)
+#define SMBus2_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x13)
+#define SMBus3_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x14)
+#define SMBus4_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x15)
+#define CenterQuick			BIT7
 
 
 //*****************************************************************************

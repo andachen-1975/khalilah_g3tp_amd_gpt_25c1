@@ -638,7 +638,6 @@ void oem_pd_S5ToS0(void)
 	}
 
 #endif
-
 #if (Sup_EPR_Change)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
@@ -669,7 +668,6 @@ void oem_pd_S0ToS5(void)
 	}
 
 #endif
-
 #if (Sup_EPR_Change)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
@@ -744,8 +742,9 @@ void oem_pd_S0iXToS0(void)
 
 void oem_pd_SXToS0(void)
 {
-	#if (TYPEC_PD_TYPE & TI_PD)
+#if (TYPEC_PD_TYPE & TI_PD)
 	int u8_pd_port;
+
 	if (System_Pd_type == TI_PD)
 	{
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
@@ -756,7 +755,6 @@ void oem_pd_SXToS0(void)
 
 	TiSetSystemStatusToPD();
 #endif
-
 }
 
 void oem_pd_S0ToSX(void)

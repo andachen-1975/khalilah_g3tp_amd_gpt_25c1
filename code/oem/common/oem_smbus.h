@@ -39,150 +39,8 @@
 #define Cmd_WriteBlock      0x08
 #define Cmd_I2cCompatible   0x09
 
-typedef struct _i2c_command_set
-{
-	UINT8    		cmdidx;
-	UINT8           address;
-	UINT8           wr_len;
-	UINT8           rd_len;
-	UINT8           *wr_data;
-	UINT8           *rd_data;
-	FUNCT_PTR_V_B   result_func;
-} i2c_command_set;
 
 
-typedef struct RSmbusStruct
-{
-	UINT8    cmdidx;
-	UINT8    protocol;
-	UINT8    address;
-	UINT8    cmd;
-	UINT8   *smbdata;
-	FUNCT_PTR_V_B   result_func;
-
-} smb_command_set;
-
-
-#if 0
-
-
-enum smb_ch0_dev
-{
-	smb0_battery0 = 0,
-	smb0_charger0,
-
-
-	smb0_dev_all,
-};
-
-enum smb_ch1_dev
-{
-	smb1_thermal_ic0 = 0,
-	smb1_thermal_ic1,
-
-
-	smb1_dev_all,
-};
-
-enum smb_ch2_dev
-{
-	smb2_ic0 = 0,
-	smb2_ic1,
-
-
-	smb2_dev_all,
-};
-
-enum smb_ch3_dev
-{
-	smb3_ic0 = 0,
-	smb3_ic1,
-
-
-	smb3_dev_all,
-};
-
-
-typedef struct _cmd_quene
-{
-	UINT8           front;
-	UINT8           rear;
-	UINT8			isExecuting[8];
-	UINT8			cancelFlag[8];
-	UINT8           commands[100];
-} cmd_quene;
-
-cmd_quene smb_ch0_quene;
-cmd_quene smb_ch1_quene;
-cmd_quene smb_ch2_quene;
-cmd_quene smb_ch3_quene;
-
-
-
-/*-----------------------------------------------------------------------------
- * Data Structure Prototype
- *---------------------------------------------------------------------------*/
-
-
-
-
-
-const sRSmbusStruct code _SMB_BAT0_INIT_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null   },
-
-};
-
-
-const sRSmbusStruct code _SMB_CHG0_INIT_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-
-};
-
-const sRSmbusStruct code _SMB_CHG0_POLLING_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-};
-
-const sRSmbusStruct code _SMB_BAT0_POLLING_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-
-};
-
-
-const sRSmbusStruct code _SMB_THML0_INIT_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-
-};
-const sRSmbusStruct code _SMB_THML0_POLLING_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-
-};
-
-
-const sRSmbusStruct code _SMB_PD0_INIT_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-};
-
-const sRSmbusStruct code _SMB_PD0_POLLING_TBL[] =
-{
-	{Cmd_ReadWord, C_DVOLT, (UINT8 *) &u16BAT1_DCap	, Hook_Null   },
-	{Cmd_ReadWord, C_FCCAP, (UINT8 *) &u16BAT1_FCC	, Hook_Null    },
-};
-
-#endif
 
 
 typedef struct _SMBUS_COMMAND_SET
@@ -200,9 +58,14 @@ typedef struct _SMBUS_COMMAND_SET
 
 typedef struct _I2C_COMMAND_SET
 {
-	UINT16          WrLen;
-	UINT16          RdLen;
+	UINT8           address;
+	UINT8           Conditionflag;
+	UINT8           *ConditionVar;
+	UINT8           wr_len;
+	UINT8           rd_len;
+	FUNCT_PTR_V_V   prepare_func;	// prepare i2c buffer from source
 	FUNCT_PTR_V_V   hookfunc;
+	FUNCT_PTR_V_V   errorfunc;
 } I2C_COMMAND_SET;
 
 
@@ -214,8 +77,23 @@ typedef struct _SMBUS_CENTER_CONTROL
 	UINT8           *inusing;
 	UINT8           *tablesize;
 	UINT8           *serviceflag;
-	FUNCT_PTR_V_V   servicefunc;
+	//	FUNCT_PTR_V_V   servicefunc;
+	FUNCT_PTR_V_B   servicefunc;
 } SMBUS_CENTER_CONTROL;
+
+
+
+typedef struct _SMBUS_CHANNEL_TB_LIST
+{
+	UINT8 type;
+	void *ptr;
+	UINT8 tbsize;
+} SMBUS_CHANNEL_TB_LIST;
+
+#define smb_tb 		0x33
+#define i2c_tb 		0x44
+#define unknow_tb 	0xff
+
 
 typedef struct _THERMISTORTBL
 {
@@ -224,16 +102,43 @@ typedef struct _THERMISTORTBL
 	UINT8 	        TFanOff;
 } THERMISTORTBL;
 
-extern const SMBUS_CENTER_CONTROL SMBUS_CTRL_TBL[];
-extern const SMBUS_COMMAND_SET SMBUS_CH1_TBL[];
-extern const SMBUS_COMMAND_SET SMBUS_CH2_TBL[];
-extern const SMBUS_COMMAND_SET SMBUS_CH3_TBL[];
-extern const SMBUS_COMMAND_SET SMBUS_CH4_TBL[];
 
+
+typedef struct _SMBUS_CENTER_RELSULT_STRC
+{
+	UINT8           *status;
+	UINT8           ok_bit;
+	UINT8           fail_bit;
+} SMBUS_CENTER_RESULT_STRC;
+
+
+typedef struct _SMBUS_CENTER_I2C_BUF_INFO_TBL_
+{
+	UINT32          *i2c_wr_blk_ptr;
+	UINT32          *i2c_rd_blk_ptr;
+	UINT8           *i2c_wr_len;
+	UINT8           *i2c_rd_len;
+	UINT8           *i2c_wr_buf;
+	UINT8           *i2c_rd_buf;
+} SMBUS_CENTER_I2C_BUF_TBL;
+
+
+
+
+
+extern const SMBUS_CENTER_CONTROL SMBUS_CTRL_TBL[];
+extern const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[];
+extern const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[];
+extern const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[];
+extern const SMBUS_CHANNEL_TB_LIST SMBUS_CH4_TBL[];
+extern const SMBUS_CHANNEL_TB_LIST SMBUS_CH5_TBL[];
 extern const I2C_COMMAND_SET I2C_CH1_TBL[];
 extern const I2C_COMMAND_SET I2C_CH2_TBL[];
 extern const I2C_COMMAND_SET I2C_CH3_TBL[];
 extern const I2C_COMMAND_SET I2C_CH4_TBL[];
+#ifdef SMBUS5_SUPPORT
+	extern const I2C_COMMAND_SET I2C_CH5_TBL[];
+#endif
 
 /*-----------------------------------------------------------------------------
  * External Calling Prototype
@@ -267,6 +172,7 @@ extern void PollRwI2cCompatible(UINT8 Channel, UINT8 Addr, UINT8 wrlen, UINT8 rd
 
 extern void WaitSMBusCHxFree(BYTE channel);
 extern void Hook_GetSMBusReadBlockByteCount(UINT8 rblk_bc);
+extern void service_smbusX(UINT8 channel);
 
 
 

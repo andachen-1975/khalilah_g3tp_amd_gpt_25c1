@@ -51,19 +51,19 @@ void NXP9955B_led_init(void)
 		}
 		else
 		{
-			i2C_Ch2WrBuf[0] = 0x8A;
-			i2C_Ch2WrBuf[1] = 0x00;     // PWM0 duty
-			i2C_Ch2WrBuf[2] = 0x00;     // PWM1 duty
-			i2C_Ch2WrBuf[3] = 0x00;     // PWM2 duty
-			i2C_Ch2WrBuf[4] = 0x00;     // PWM3 duty
-			i2C_Ch2WrBuf[5] = 0x00;     // PWM4 duty
-			i2C_Ch2WrBuf[6] = 0x00;     // PWM5 duty
-			i2C_Ch2WrBuf[7] = 0x00;     // PWM6 duty
-			i2C_Ch2WrBuf[8] = 0x00;     // PWM7 duty
-			i2C_Ch2WrBuf[9] = 0x00;     // PWM8 duty
-			i2C_Ch2WrBuf[10] = 0x00;    // PWM9 duty
-			i2C_Ch2WrBuf[11] = 0x00;    // PWM10 duty
-			i2C_Ch2WrBuf[12] = 0x00;    // PWM11 duty
+			I2C_WR_BUFFER[0] = 0x8A;
+			I2C_WR_BUFFER[1] = 0x00;     // PWM0 duty
+			I2C_WR_BUFFER[2] = 0x00;     // PWM1 duty
+			I2C_WR_BUFFER[3] = 0x00;     // PWM2 duty
+			I2C_WR_BUFFER[4] = 0x00;     // PWM3 duty
+			I2C_WR_BUFFER[5] = 0x00;     // PWM4 duty
+			I2C_WR_BUFFER[6] = 0x00;     // PWM5 duty
+			I2C_WR_BUFFER[7] = 0x00;     // PWM6 duty
+			I2C_WR_BUFFER[8] = 0x00;     // PWM7 duty
+			I2C_WR_BUFFER[9] = 0x00;     // PWM8 duty
+			I2C_WR_BUFFER[10] = 0x00;    // PWM9 duty
+			I2C_WR_BUFFER[11] = 0x00;    // PWM10 duty
+			I2C_WR_BUFFER[12] = 0x00;    // PWM11 duty
 		}
 
 		break;
@@ -72,7 +72,7 @@ void NXP9955B_led_init(void)
 		break;
 	}
 
-	if (!I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &i2C_Ch2WrBuf[0], 0, 0))
+	if (!I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0))
 	{
 		CLEAR_MASK(LED_DRIVER, NXP9955B_INIT);
 	}
@@ -176,20 +176,20 @@ void NXP9955B_LedWmiMode4Pattern(void)
 	}
 
 	percent_zone = u8Wmi_Brightness;
-	i2C_Ch2WrBuf[0] = 0x8A;
-	i2C_Ch2WrBuf[1] = u8Red_Color0;        // PWM0 duty
-	i2C_Ch2WrBuf[2] = u8Green_Color0;      // PWM1 duty
-	i2C_Ch2WrBuf[3] = u8Blue_Color0;       // PWM2 duty
-	i2C_Ch2WrBuf[4] = u8Red_Color1;       // PWM3 duty
-	i2C_Ch2WrBuf[5] = u8Green_Color1;     // PWM4 duty
-	i2C_Ch2WrBuf[6] = u8Blue_Color1;      // PWM5 duty
-	i2C_Ch2WrBuf[7] = u8Red_Color2;       // PWM6 duty
-	i2C_Ch2WrBuf[8] = u8Green_Color2;     // PWM7 duty
-	i2C_Ch2WrBuf[9] = u8Blue_Color2;      // PWM8 duty
-	i2C_Ch2WrBuf[10] =u8Red_Color3;       // PWM9 duty
-	i2C_Ch2WrBuf[11] =u8Green_Color3;     // PWM10 duty
-	i2C_Ch2WrBuf[12] =u8Blue_Color3;      // PWM11 duty
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0x8A;
+	I2C_WR_BUFFER[1] = u8Red_Color0;        // PWM0 duty
+	I2C_WR_BUFFER[2] = u8Green_Color0;      // PWM1 duty
+	I2C_WR_BUFFER[3] = u8Blue_Color0;       // PWM2 duty
+	I2C_WR_BUFFER[4] = u8Red_Color1;       // PWM3 duty
+	I2C_WR_BUFFER[5] = u8Green_Color1;     // PWM4 duty
+	I2C_WR_BUFFER[6] = u8Blue_Color1;      // PWM5 duty
+	I2C_WR_BUFFER[7] = u8Red_Color2;       // PWM6 duty
+	I2C_WR_BUFFER[8] = u8Green_Color2;     // PWM7 duty
+	I2C_WR_BUFFER[9] = u8Blue_Color2;      // PWM8 duty
+	I2C_WR_BUFFER[10] =u8Red_Color3;       // PWM9 duty
+	I2C_WR_BUFFER[11] =u8Green_Color3;     // PWM10 duty
+	I2C_WR_BUFFER[12] =u8Blue_Color3;      // PWM11 duty
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
 }
 
 void NXP9955B_Clear_AllLedbuffer(void)
@@ -200,20 +200,20 @@ void NXP9955B_Clear_AllLedbuffer(void)
 		return;
 	}
 
-	i2C_Ch2WrBuf[0] = 0x8A;
-	i2C_Ch2WrBuf[1] = 0x00;     // PWM0 duty
-	i2C_Ch2WrBuf[2] = 0x00;     // PWM1 duty
-	i2C_Ch2WrBuf[3] = 0x00;     // PWM2 duty
-	i2C_Ch2WrBuf[4] = 0x00;     // PWM3 duty
-	i2C_Ch2WrBuf[5] = 0x00;     // PWM4 duty
-	i2C_Ch2WrBuf[6] = 0x00;     // PWM5 duty
-	i2C_Ch2WrBuf[7] = 0x00;     // PWM6 duty
-	i2C_Ch2WrBuf[8] = 0x00;     // PWM7 duty
-	i2C_Ch2WrBuf[9] = 0x00;     // PWM8 duty
-	i2C_Ch2WrBuf[10] = 0x00;    // PWM9 duty
-	i2C_Ch2WrBuf[11] = 0x00;    // PWM10 duty
-	i2C_Ch2WrBuf[12] = 0x00;    // PWM11 duty
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0x8A;
+	I2C_WR_BUFFER[1] = 0x00;     // PWM0 duty
+	I2C_WR_BUFFER[2] = 0x00;     // PWM1 duty
+	I2C_WR_BUFFER[3] = 0x00;     // PWM2 duty
+	I2C_WR_BUFFER[4] = 0x00;     // PWM3 duty
+	I2C_WR_BUFFER[5] = 0x00;     // PWM4 duty
+	I2C_WR_BUFFER[6] = 0x00;     // PWM5 duty
+	I2C_WR_BUFFER[7] = 0x00;     // PWM6 duty
+	I2C_WR_BUFFER[8] = 0x00;     // PWM7 duty
+	I2C_WR_BUFFER[9] = 0x00;     // PWM8 duty
+	I2C_WR_BUFFER[10] = 0x00;    // PWM9 duty
+	I2C_WR_BUFFER[11] = 0x00;    // PWM10 duty
+	I2C_WR_BUFFER[12] = 0x00;    // PWM11 duty
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
 	//============================================================================
 }
 
@@ -250,20 +250,20 @@ void NXP9955B_factory_lighting4Zone_control_zone(UINT8 Red, UINT8 Green, UINT8 B
 	}
 
 	NXP9955B_Clear_AllLedbuffer();
-	i2C_Ch2WrBuf[0] = 0x8A;
-	i2C_Ch2WrBuf[1] = Red;     // PWM0 duty  R
-	i2C_Ch2WrBuf[2] = Green;   // PWM1 duty  G
-	i2C_Ch2WrBuf[3] = Blue;    // PWM2 duty  B
-	i2C_Ch2WrBuf[4] = Red;     // PWM3 duty  R
-	i2C_Ch2WrBuf[5] = Green;   // PWM4 duty  G
-	i2C_Ch2WrBuf[6] = Blue;    // PWM5 duty  B
-	i2C_Ch2WrBuf[7] = Red;     // PWM6 duty  R
-	i2C_Ch2WrBuf[8] = Green;   // PWM7 duty  G
-	i2C_Ch2WrBuf[9] = Blue;    // PWM8 duty  B
-	i2C_Ch2WrBuf[10] = Red;    // PWM9 duty  R
-	i2C_Ch2WrBuf[11] = Green;  // PWM10 duty G
-	i2C_Ch2WrBuf[12] = Blue;   // PWM11 duty B
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0x8A;
+	I2C_WR_BUFFER[1] = Red;     // PWM0 duty  R
+	I2C_WR_BUFFER[2] = Green;   // PWM1 duty  G
+	I2C_WR_BUFFER[3] = Blue;    // PWM2 duty  B
+	I2C_WR_BUFFER[4] = Red;     // PWM3 duty  R
+	I2C_WR_BUFFER[5] = Green;   // PWM4 duty  G
+	I2C_WR_BUFFER[6] = Blue;    // PWM5 duty  B
+	I2C_WR_BUFFER[7] = Red;     // PWM6 duty  R
+	I2C_WR_BUFFER[8] = Green;   // PWM7 duty  G
+	I2C_WR_BUFFER[9] = Blue;    // PWM8 duty  B
+	I2C_WR_BUFFER[10] = Red;    // PWM9 duty  R
+	I2C_WR_BUFFER[11] = Green;  // PWM10 duty G
+	I2C_WR_BUFFER[12] = Blue;   // PWM11 duty B
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
 }
 
 void NXP9955B_New_Factory_4Zone_Control(void)
@@ -276,28 +276,28 @@ void NXP9955B_New_Factory_4Zone_Control(void)
 	}
 
 	NXP9955B_Clear_AllLedbuffer();
-	i2C_Ch2WrBuf[0] = 0x8A;
+	I2C_WR_BUFFER[0] = 0x8A;
 	// For Zone1 test
 	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[1] = Red;     // PWM0 duty  R
-	i2C_Ch2WrBuf[2] = Green;   // PWM1 duty  G
-	i2C_Ch2WrBuf[3] = Blue;    // PWM2 duty  B
+	I2C_WR_BUFFER[1] = Red;     // PWM0 duty  R
+	I2C_WR_BUFFER[2] = Green;   // PWM1 duty  G
+	I2C_WR_BUFFER[3] = Blue;    // PWM2 duty  B
 	// For Zone2 test
 	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[4] = Red;     // PWM3 duty  R
-	i2C_Ch2WrBuf[5] = Green;   // PWM4 duty  G
-	i2C_Ch2WrBuf[6] = Blue;    // PWM5 duty  B
+	I2C_WR_BUFFER[4] = Red;     // PWM3 duty  R
+	I2C_WR_BUFFER[5] = Green;   // PWM4 duty  G
+	I2C_WR_BUFFER[6] = Blue;    // PWM5 duty  B
 	// For Zone3 test
 	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[7] = Red;     // PWM6 duty  R
-	i2C_Ch2WrBuf[8] = Green;   // PWM7 duty  G
-	i2C_Ch2WrBuf[9] = Blue;    // PWM8 duty  B
+	I2C_WR_BUFFER[7] = Red;     // PWM6 duty  R
+	I2C_WR_BUFFER[8] = Green;   // PWM7 duty  G
+	I2C_WR_BUFFER[9] = Blue;    // PWM8 duty  B
 	// For Zone4 test
 	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[10] = Red;    // PWM9 duty  R
-	i2C_Ch2WrBuf[11] = Green;  // PWM10 duty G
-	i2C_Ch2WrBuf[12] = Blue;   // PWM11 duty B
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[10] = Red;    // PWM9 duty  R
+	I2C_WR_BUFFER[11] = Green;  // PWM10 duty G
+	I2C_WR_BUFFER[12] = Blue;   // PWM11 duty B
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
 }
 
 void NXP9955B_Get_4Zone_KBBL_RGB(BYTE ColorMode, BYTE *RedValue, BYTE *GreenValue, BYTE *BlueValue)

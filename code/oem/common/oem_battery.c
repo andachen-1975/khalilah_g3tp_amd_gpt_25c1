@@ -547,15 +547,15 @@ void BatLowWakeUp(void)
 		{
 			if (SystemIsS3)
 			{
-				#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERNSTANDBY_S3
 				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
 				SET_MASK(u8Sys_Wake_Source,bat_wake);
 				WakeUpReasonFIFO(u8Sys_Wake_Source);
-				#else
+#else
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
 				SET_MASK(u8Sys_Wake_Source,bat_wake);
-				#endif /* end of (AMD_MODERNSTANDBY_S3) */
+#endif /* end of (AMD_MODERNSTANDBY_S3) */
 			}
 
 			u8BAT1_S3Wake_Delay_Time=15;
@@ -1177,6 +1177,7 @@ void CheckBatOTPOff(void)
 			if ((++u8BAT1_OTP_Off_Time) >= T_BAT_OTP_LIMIT)
 			{
 #if (PROJECT_PLATFORM == OMEN_HPT)
+
 				/* G3S power team requirement : When battery otp release
 				 * 1. up P-State
 				  *2. enable NV DBDC
@@ -1196,7 +1197,6 @@ void CheckBatOTPOff(void)
 				}
 
 				u8BAT1_OTP_Off_Time=0;
-
 #else
 				CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
 				u16BAT1_OTP = T_SMB_55;
@@ -1223,11 +1223,11 @@ void DischargeBatOTP(void)
 {
 	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && IS_MASK_SET(u8Power_Flag1,power_on))
 	{
-		#if (PLATFORM_ID == AMD_PLATFORM)
+#if (PLATFORM_ID == AMD_PLATFORM)
 		CheckBatOTPOn(u8DPLX_BatOtp_Now,u8DPLX_BatOtp_Max);
-		#else
+#else
 		CheckBatOTPOn(u8PowerState_Now,u8PowerState_Max);
-		#endif
+#endif
 		CheckBatOTPOff();
 
 		if (u16BAT1_Temp >= T_SMB_594)

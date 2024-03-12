@@ -84,8 +84,6 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #endif
 	/* Hook delay task */
 	DelayTask1ms();
-
-
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();
 #endif
@@ -120,7 +118,6 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #if (IO8013_SUPPORT||IO830x_SUPPORT)
 	IOExtender_Service();
 #endif
-
 #if (SUPPORT_OEM_TMR_COUNT)
 	Time_Flag1.bit.F_1ms_Event = 1;
 #endif
@@ -131,7 +128,6 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #ifdef UART_DEBUG
 	Uart_Center();
 #endif
-
 }
 
 /*
@@ -242,11 +238,8 @@ void Hook_Timer5msEvent(void)
 #ifdef AMD_STT_V20
 	apml_mailbox_runtime_service();
 #endif
-
 	/* 5 ms timer task */
 	DelayTask5ms();
-
-
 }
 
 /*
@@ -282,7 +275,6 @@ void Hook_Timer10msEventA(void)
 #if (SUPPORT_OEM_TMR_COUNT)
 	Time_Flag1.bit.F_10ms_EventA = 1;
 #endif
-
 }
 
 /*
@@ -491,7 +483,6 @@ void Hook_Timer100msEventC(void)
 		/* reset fan */
 		FanQuickStart();
 #endif
-
 	}
 
 	if (SystemIsS0)
@@ -1057,9 +1048,9 @@ void Hook_Timer1MinEvent(void)
  */
 void service_OEM_1(void)
 {
-	#ifdef PM3_SUPPORT
+#ifdef PM3_SUPPORT
 	service_pm3();
-	#endif
+#endif
 }
 
 /*
@@ -1067,9 +1058,9 @@ void service_OEM_1(void)
  */
 void service_OEM_2(void)
 {
-	#ifdef PM4_SUPPORT
+#ifdef PM4_SUPPORT
 	service_pm4();
-	#endif
+#endif
 }
 
 /*
@@ -1367,7 +1358,7 @@ void ECAutoMation(void)
 				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
 						&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 							&& ((u8BAT1_Rsoc <= 10)
-								|| (wBatTemp >T_SMB_58))))
+								|| (u16BAT1_Temp >T_SMB_58))))
 				{
 					if (u8BatLow_LED_Time==0x00)
 					{
@@ -1377,7 +1368,7 @@ void ECAutoMation(void)
 				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
 						 && ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
 						 && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap)
-							 || (wBatTemp >T_SMB_58))))
+							 || (u16BAT1_Temp >T_SMB_58)))
 #else
 				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
 						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
@@ -1412,10 +1403,10 @@ void ECAutoMation(void)
 							Oem_TriggerS5S0();
 						}
 					}
-					#ifdef AMD_MODERNSTANDBY_S3
-					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
-					#endif
 
+#ifdef AMD_MODERNSTANDBY_S3
+					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
+#endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();

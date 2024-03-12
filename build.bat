@@ -6,12 +6,12 @@ REM ***************************************************************************
 REM ---------------------------------------------------------------------------
     SET EC_ROM_SIZE=256
     SET SOURCE_BUILD=1
-	
-    SET EC_ARCH_TYPE=riscv    
+
+    SET EC_ARCH_TYPE=riscv
     SET TOOLCHAIN_PREFIX_PATH=C:/riscv/gnu-mcu-eclipse/32/riscv-none-gcc
     rem SET TOOLCHAIN_PREFIX_PATH=C:\riscv
     SET TOOLCHAIN_PREFIX=riscv-none-embed
-    REM SET TOOLCHAIN_GCC_VERSION=10.1.0   
+    REM SET TOOLCHAIN_GCC_VERSION=10.1.0
     SET TOOLCHAIN_GCC_VERSION=8.1.0
 
     path=%TOOLCHAIN_PREFIX_PATH%/bin;.\Tools;.\Tools\NMake;C:\Windows\System32;
@@ -48,19 +48,19 @@ REM make file
 REM ***************************************************************************
 :BUILD
 del /q .\rom\*.*
-cd code         
-cd OEM  
+cd code
+cd OEM
 if not exist %1 goto NotExit
-copy .\common\*.c 
+copy .\common\*.c
 copy .\common\*.h
 copy .\%1\*.c
-copy .\%1\*.h  
+copy .\%1\*.h
 
 REM ***************************************************************************
 REM create build oem folder for debug
-REM *************************************************************************** 
-if not exist oem_temp_all mkdir oem_temp_all  
-cd oem_temp_all  
+REM ***************************************************************************
+if not exist oem_temp_all mkdir oem_temp_all
+cd oem_temp_all
 del /q *.c
 del /q *.h
 copy ..\*.c
@@ -89,15 +89,18 @@ GOTO OK
 :: ****************************************************************************
 :OK
 :: ****************************************************************************
-del /q code\oem\*.c
-del /q code\oem\*.h
+del /q .\code\oem\*.c
+del /q .\code\oem\*.h
+del /q .\code\oem\common\*.bak
+del /q .\code\oem\amd\*.bak
+del /q .\code\oem\intel\*.bak
 del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin %1.bin FF
 
 
 copy %1.bin chksum_temp.bin
-if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE 
+if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE
 if %EC_ROM_SIZE% == 128			fu /WCS chksum_temp.bin 2000 1F7FD 1F7FE
 rename chksum_temp.bin %1_c.bin
 
@@ -112,7 +115,7 @@ REM IF  "%3" == "+BBK"  GOTO mergebbk
 GOTO :Nomergebbk
 
 :: ****************************************************************************
-:: To merge boot code or bbk bin file at 0x800 ~ 0x1FFF 6K bytes 
+:: To merge boot code or bbk bin file at 0x800 ~ 0x1FFF 6K bytes
 :: and modifying entry point of firmware
 :: ****************************************************************************
 :mergebbk
@@ -141,7 +144,7 @@ move *.bin .\rom
 ECHO    ********************************************************************
 ECHO    *    Embedded Controller Firmware Build Process                    *
 ECHO    ********************************************************************
-ECHO.  
+ECHO.
 ECHO    Making EC bin file successfully !!!
 GOTO done
 
@@ -150,7 +153,7 @@ cls
 ECHO    ********************************************************************
 ECHO    *    Embedded Controller Firmware Build Process                    *
 ECHO    ********************************************************************
-ECHO.  
+ECHO.
 ECHO    Project folder isn't exit.
 cd ..
 cd ..
@@ -162,7 +165,7 @@ cls
 ECHO    ********************************************************************
 ECHO    *    Embedded Controller Firmware Build Process                    *
 ECHO    ********************************************************************
-ECHO.    
+ECHO.
 ECHO    USAGE:  build [P1] [P2] [P3]
 ECHO                  P1 = The project name of OEM folder. or [clear] [CLEAR]
 ECHO                  P2 = [all] [ALL] [+bbk] [+BBK]
@@ -170,15 +173,18 @@ ECHO                  P3 = [+bbk] [+BBK]
 ECHO.
 GOTO done
 
-:clear     
-del /q code\oem\*.c
-del /q code\oem\*.h
+:clear
+del /q .\code\oem\*.c
+del /q .\code\oem\*.h
+del /q .\code\oem\amd\*.bak
+del /q .\code\oem\intel\*.bak
+del /q .\code\oem\common\*.bak
 del /q iteec.adx
 del /q .\code\oem\oem_temp_all\*.*
 del /q .\rom\*.*
 del /q .\misc\lst\*.*
 del /q .\misc\map\*.*
-del /q .\misc\obj\*.* 
+del /q .\misc\obj\*.*
 GOTO done
 
 ::-----------------------------------------------------------

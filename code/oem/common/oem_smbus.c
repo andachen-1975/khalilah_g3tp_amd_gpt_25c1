@@ -71,6 +71,19 @@ void Error_SMB4Debug(void)
 {
 	u8EC_SMBusAck1=ACK_Error;         // Transmission error ACK
 }
+
+#ifdef SMBUS5_SUPPORT
+void Hook_SMB5Debug(void)
+{
+	u8EC_SMBusAck1=ACK_Done;          // Transmission done ACK
+}
+
+void Error_SMB5Debug(void)
+{
+	u8EC_SMBusAck1=ACK_Error;         // Transmission error ACK
+}
+#endif
+
 #endif /*(SMBUS_TOOL_SUPPORT)*/
 
 #if (BAT_CHARGER_SUPPORT)
@@ -101,11 +114,10 @@ void Hook_Temperature(void)
 #if (HP_BLTE_BEHAVIOR)
 	UINT16 Caltmp;
 #endif /*(HP_BLTE_BEHAVIOR)*/
-
 	u8BAT1_Temp_L = (UINT8)u16BAT1_Temp;
 	u8BAT1_Temp_H = (UINT8)(u16BAT1_Temp >> 8);
-
 #if (HP_BLTE_BEHAVIOR)
+
 	if (IS_MASK_SET(u8BAT1_Misc5,BAT_LowTempEnv))
 	{
 		if (u16BAT1_Temp > T_SMB_10)
@@ -470,7 +482,7 @@ void Hook_GSINT(void)
 
 void Hook_I2C_Ch2_IR_Calipile(void)
 {
-	i2C_Ch2WrBuf[0] = 0x11;
+	//	I2C_CENTER_WR_BUFFER[0] = 0x11;
 }
 
 
@@ -550,6 +562,15 @@ void Hook_I2C4_FAIL(void)
 
 void Hook_I2C_Ch1_DummySet(void)
 {
+	I2C_CENTER_WR_BUFFER[0] = C_DCHEM;
+}
+
+
+void Hook_I2C_Ch1_DummySet2(void)
+{
+	I2C_CENTER_WR_BUFFER[0] = SBC_C_INPUT_CURR;
+	I2C_CENTER_WR_BUFFER[1] = u16SBC_Input_Current&0xff;
+	I2C_CENTER_WR_BUFFER[2] = u16SBC_Input_Current>>8;
 }
 void Hook_I2C_Ch2_DummySet(void)
 {
@@ -585,45 +606,14 @@ void HookChgFail(void)
 	}
 }
 
-void Hook_Debug(UINT8 result)
-{
-}
-
-enum smb1_tb_cmd
-{
-	smbtb1_cmd_idx0 = 0,
-	smbtb1_cmd_idx1,
 
 
-	smbtb1_cmd_idx_total,
-};
-enum i2c1_tb_cmd
-{
-	i2ctb1_cmd_idx0 = 0,
-	i2ctb1_cmd_idx1 = 0,
-
-	i2ctb1_cmd_idx_total,
-};
-
-
-const smb_command_set smb1_tbl[] =
-{
-	{ smbtb1_cmd_idx0, Cmd_ReadWord,     SmBat_Addr,   C_CELL1V, (UINT8 *) &U16Cell1_Volt,  Hook_Debug},
-	{ smbtb1_cmd_idx1, Cmd_ReadWord,     SmBat_Addr,   C_CELL2V, (UINT8 *) &U16Cell1_Volt,  Hook_Debug},
-};
-
-const i2c_command_set i2c1_tbl[] =
-{
-	{ i2ctb1_cmd_idx0,SmBat_Addr,  1,   2, (UINT8 *) &U16Cell1_Volt, (UINT8 *) &U16Cell1_Volt, Hook_Debug},
-};
-
-
+#ifdef SMBUS_TOOL_SUPPORT
 //----------------------------------------------------------------------------
 // SMBus channel table
 //----------------------------------------------------------------------------
-const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
+const SMBUS_COMMAND_SET SMBUS_CH1_DBG_TB[] =
 {
-#ifdef SMBUS_TOOL_SUPPORT
 	// SMBus protocol   Addr    Cmd     Data address    active flag and variable                                        byte cunt
 	{ Cmd_RecvByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag1, Hook_SMB1Debug, Error_SMB1Debug,    0x00},
 	{ Cmd_SendByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag1, Hook_SMB1Debug, Error_SMB1Debug,    0x00},
@@ -633,9 +623,80 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 	{ Cmd_WriteWord,    0x01,   0xFF,   &DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag1, Hook_SMB1Debug, Error_SMB1Debug,    0x00},
 	{ Cmd_ReadBlock,    0x01,   0xFF,   &DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag1, Hook_SMB1Debug, Error_SMB1Debug,    0x00},
 	{ Cmd_WriteBlock,   0x01,   0xFF,   &DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag1, Hook_SMB1Debug, Error_SMB1Debug,    0x00},
+};
+
+
+const SMBUS_COMMAND_SET SMBUS_CH2_DBG_TB[] =
+{
+	// SMBus protocol   Addr    Cmd     Data address    active flag and variable                                        byte cunt
+	{ Cmd_RecvByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_SendByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_ReadByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_WriteByte,    0x01,   0xFF,   &DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_ReadWord,     0x01,   0xFF,   &DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_WriteWord,    0x01,   0xFF,   &DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_ReadBlock,    0x01,   0xFF,   &DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+	{ Cmd_WriteBlock,   0x01,   0xFF,   &DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
+
+};
+
+const SMBUS_COMMAND_SET SMBUS_CH3_DBG_TB[] =
+{
+	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
+	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+
+};
+
+#ifdef SMBUS4_SUPPORT
+
+const SMBUS_COMMAND_SET SMBUS_CH4_DBG_TB[] =
+{
+	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
+	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+
+};
+#endif
+#ifdef SMBUS5_SUPPORT
+const SMBUS_COMMAND_SET SMBUS_CH5_DBG_TB[] =
+{
+	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
+	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+
+};
+#endif
 #endif /*SMBUS_TOOL_SUPPORT*/
 
+
+//----------------------------------------------------------------------------
+// SMBus channe1 table
+//----------------------------------------------------------------------------
+
+
 #if (BAT_CHARGER_SUPPORT)
+
+const SMBUS_COMMAND_SET SMBUS_BAT_TB[] =
+{
 	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL1V,	(UINT8 *) &U16Cell1_Volt,		F_Bat_Cell1_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL2V, (UINT8 *) &u16Cell2_Volt,   	F_Bat_Cell2_Volt,  &u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
@@ -661,30 +722,41 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,	(UINT8 *) &BAT1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,	(UINT8 *) &BAT1_MName,  		F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
 
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_Input_Current,  	F_SBC_Input_Curr,		&u8SMBus1_Flag6,   HookWriteChgIC,	HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_SBC_Chhg_Curr,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_Prochot_Dbc,		F_SBC_Prochot_Dbc,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_Prochot_Dur,		F_SBC_Prochot_Dur,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_Control2,			F_SBC_Set_Opt2,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_Control1,			F_SBC_Set_Opt1,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_AC_Prochot,		F_SBC_AC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot,		F_SBC_DC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_SBC_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_SBC_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_R_Charge_Current, F_SBC_Get_Chg_Curr,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_R_Prochot_Dbc,	F_SBC_Get_Prochot_Dbc,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_R_Prochot_Dur,	F_SBC_Get_Prochot_Dur,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_R_Control2,		F_SBC_Get_Opt2,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_R_Control1,		F_SBC_Get_Opt1,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_R_AC_Prochot,		F_SBC_Get_AC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot,		F_SBC_Get_DC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+};
+
+
+
+
 #endif
-	//For I2C used
-	/*  SMBus protocol  Addr        ID Index	Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
-	{ Cmd_I2cCompatible,0xff,       0,          &DB_SMBusData[0],      F_I2C_Test0,       &u8SMBus1_Flag5,   Hook_I2C1_OK,       Hook_I2C1_FAIL,	0x00},
-	{ Cmd_I2cCompatible,0xff,       1,          &DB_SMBusData[0],      F_I2C_Test1,       &u8SMBus1_Flag5,   Hook_I2C1_OK,       Hook_I2C1_FAIL,	0x00},
+
+
+
+const I2C_COMMAND_SET SMBUS_CH1_I2C_TB[] =
+{
+	// for reference ,
+	// address   	Conditionflag            ConditionVar    wr_len       rd_len     	prepare_func		hookfunc		errorfunc
+	{ SmBat_Addr,F_I2C_Test0,       &u8SMBus1_Flag5,   1,      4,     Hook_I2C_Ch1_DummySet,   Hook_I2C1_OK,       Hook_I2C1_FAIL},
+	{ SmBat_Addr,F_I2C_Test1,       &u8SMBus1_Flag5,   0,      2,     Hook_I2C_Ch1_DummySet,   Hook_I2C1_OK,       Hook_I2C1_FAIL},
+	{ Charger_Addr,F_I2C_Test2,		&u8SMBus1_Flag5,   3,	   0,	  Hook_I2C_Ch1_DummySet2,	Hook_I2C1_OK,		Hook_I2C1_FAIL},
+
+};
+
+
+extern const SMBUS_COMMAND_SET SMBUS_CHG_TB[];
+
+
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[] =
+{
+#ifdef SMBUS_TOOL_SUPPORT
+	{smb_tb,	(void*) &SMBUS_CH1_DBG_TB,sizeof(SMBUS_CH1_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+#if (BAT_CHARGER_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_BAT_TB,sizeof(SMBUS_BAT_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	//	{smb_tb,	(void*)&SMBUS_CHG_TB    ,sizeof(SMBUS_CHG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CHG_TB,SMBUS_CHG_TABLE_SIZE   },
+#endif
+	{i2c_tb,	(void*) &SMBUS_CH1_I2C_TB,sizeof(SMBUS_CH1_I2C_TB)/sizeof(I2C_COMMAND_SET)   },
 
 };
 
@@ -693,37 +765,55 @@ const SMBUS_COMMAND_SET SMBUS_CH1_TBL[] =
 //----------------------------------------------------------------------------
 // SMBus channe2 table
 //----------------------------------------------------------------------------
-const SMBUS_COMMAND_SET SMBUS_CH2_TBL[] =
-{
-#ifdef SMBUS_TOOL_SUPPORT
-	// SMBus protocol   Addr    Cmd     Data address    active flag and variable                                        byte cunt
-	{ Cmd_RecvByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_SendByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_ReadByte,     0x01,   0xFF,   &DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_WriteByte,    0x01,   0xFF,   &DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_ReadWord,     0x01,   0xFF,   &DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_WriteWord,    0x01,   0xFF,   &DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_ReadBlock,    0x01,   0xFF,   &DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-	{ Cmd_WriteBlock,   0x01,   0xFF,   &DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag2, Hook_SMB2Debug, Error_SMB2Debug,    0x00},
-#endif /*SMBUS_TOOL_SUPPORT*/
-	/*  SMBus protocol  Addr        ID Index    Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
-	{ Cmd_I2cCompatible,0xff,       0, 			&DB_SMBusData[0],      F_I2C_Test2,     &u8SMBus1_Flag5,   Hook_I2C2_OK,       Hook_I2C2_FAIL,	0x00},
-	{ Cmd_I2cCompatible,0xff,       1, 			&DB_SMBusData[0],      F_I2C_Test3,     &u8SMBus1_Flag5,   Hook_I2C2_OK,       Hook_I2C2_FAIL,	0x00},
+
 
 #if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == TI_IR_SENSOR))
+const SMBUS_COMMAND_SET SMBUS_IR_TB[] =
+{
 	{ Cmd_ReadWord, IRThermalAddr,   Ti_Object_Temp, &u16IR_Temp,  F_Poll_IR_Sensor,   &u8SMBus2_Flag1,   Read_IR_Sensor_OK,  Read_IR_Sensor_Fail,    0x00},
+
+};
 #endif
 
 #if (VGA_TEMP_SENSOR_SUPPORT)
+const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
+{
 	{ Cmd_ReadByte, VGASensorAddr,  VGASensorCmd,   &u8Temp_GPU_Temp, F_Poll_GPU,  &u8SMBus2_Flag1,   Hook_PollVGA,   Error_PollVGA,  0x00    },
+
+};
 #endif
+
+
+const SMBUS_COMMAND_SET SMBUS_CPU_SENSOR_TB[] =
+{
 	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8Temp_CPU_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollCPU,	0x00	},
-	//For I2C used
+};
+
 
 #if (TEMP_SENSOR_SUPPORT)
-	//{ Cmd_ReadByte, DDRThermalAddr, CPURemoteCmd,   &Temp_DDR_Temp,   PollDDR,  &u8SMBus2_Flag1,   Hook_PollDDR,   Error_PollDDR,  0x00    },
+const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_TB[] =
+{
 	{ Cmd_ReadByte, G753_Addr, Read_Local,   &u8G753_THM_Temp, F_Poll_Thermal_IC2,  &u8SMBus2_Flag2, Hook_PollThermal, Error_PollThermal,  0x00},
 	{ Cmd_ReadByte, G781_1_Addr, Read_Local, &u8G781_THM_Temp,  F_Poll_Thermal_IC1, &u8SMBus2_Flag1, Hook_PollThermal, Error_PollThermal,  0x00},
+};
+#endif
+
+
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
+{
+	/*  SMBus protocol  Addr        ID Index    Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
+#ifdef SMBUS_TOOL_SUPPORT
+	{smb_tb,	(void*) &SMBUS_CH2_DBG_TB	,sizeof(SMBUS_CH2_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+	{smb_tb,	(void*) &SMBUS_CPU_SENSOR_TB,sizeof(SMBUS_CPU_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == TI_IR_SENSOR))
+	{smb_tb,	(void*) &SMBUS_IR_TB			,sizeof(SMBUS_IR_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+#if (VGA_TEMP_SENSOR_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_VGA_TEMP_TB	,sizeof(SMBUS_VGA_TEMP_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+#if (TEMP_SENSOR_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_TB,sizeof(SMBUS_TEMP_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif
 
 };
@@ -731,84 +821,138 @@ const SMBUS_COMMAND_SET SMBUS_CH2_TBL[] =
 //----------------------------------------------------------------------------
 // SMBus channe3 table
 //----------------------------------------------------------------------------
-const SMBUS_COMMAND_SET SMBUS_CH3_TBL[] =
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
-	// SMBus protocol   Addr    Cmd     Data address    active flag and variable                                    byte cunt
-	{ Cmd_RecvByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_SendByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_ReadByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_WriteByte,0x01,   0xFF,   &DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_ReadWord, 0x01,   0xFF,   &DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_WriteWord,0x01,   0xFF,   &DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_ReadBlock,0x01,   0xFF,   &DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-	{ Cmd_WriteBlock,0x01,  0xFF,   &DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,    0x00},
-#endif /*SMBUS_TOOL_SUPPORT*/
-	/*  SMBus protocol  Addr    ID Index		Useless             Useless        Useless          Hook ok            Hook Fail        Useless  */
-	{ Cmd_I2cCompatible,0xFF,   0,              &DB_SMBusData[0],      F_I2C_Test4,    &u8SMBus1_Flag5,   Hook_I2C3_OK,       Hook_I2C3_FAIL,	0x00},
-	{ Cmd_I2cCompatible,0xFF,   1,              &DB_SMBusData[0],      F_I2C_Test5,    &u8SMBus1_Flag5,   Hook_I2C3_OK,       Hook_I2C3_FAIL,	0x00},
+	{smb_tb,	(void*) &SMBUS_CH3_DBG_TB	,sizeof(SMBUS_CH3_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
 };
 
 //----------------------------------------------------------------------------
 // SMBus channe4 table
 //----------------------------------------------------------------------------
-const SMBUS_COMMAND_SET SMBUS_CH4_TBL[] =
-{
-#ifdef SMBUS_TOOL_SUPPORT
-	// SMBus protocol   Addr    Cmd     Data address    active flag and variable                                    byte cunt
-	{ Cmd_RecvByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_SendByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_ReadByte, 0x01,   0xFF,   &DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_WriteByte,0x01,   0xFF,   &DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_ReadWord, 0x01,   0xFF,   &DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_WriteWord,0x01,   0xFF,   &DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_ReadBlock,0x01,   0xFF,   &DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-	{ Cmd_WriteBlock,0x01,  0xFF,   &DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,    0x00},
-#endif /* SMBUS_TOOL_SUPPORT*/
 #ifdef HP_GSENSOR
+const SMBUS_COMMAND_SET SMBUS_GGSENSR_TBL[] =
+{
 	{ Cmd_ReadByte, AccelAddr,  OutX,       &u8GS_OutX,       F_Poll_GSensor_X,   &u8SMBus2_Flag1,   Hook_GSX,   Error_GS,   0x00    },
 	{ Cmd_ReadByte, AccelAddr,  OutY,       &u8GS_OutY,       F_Poll_GSensor_Y,   &u8SMBus2_Flag1,   Hook_GSY,   Error_GS,   0x00    },
 	{ Cmd_ReadByte, AccelAddr,  OutZ,       &u8GS_OutZ,       F_Poll_GSensor_Z,   &u8SMBus2_Flag1,   Hook_GSZ,   Error_GS,   0x00    },
 	{ Cmd_ReadByte, AccelAddr,  INT2_SRC,   &u8GS_INT2_SRC,   F_Poll_GSensor_Int,&u8SMBus2_Flag1,   Hook_GSINT, Error_GS,   0x00    },
+
+};
 #endif
-	//For I2C used
-	{ Cmd_I2cCompatible,0xFF,   0,       	&DB_SMBusData[0],  F_I2C_Test6,       &u8SMBus1_Flag5,   Hook_I2C4_OK,       Hook_I2C4_FAIL,0x00},
-	{ Cmd_I2cCompatible,0xFF,   1,          &DB_SMBusData[0],  F_I2C_Test7,       &u8SMBus1_Flag5,   Hook_I2C4_OK,       Hook_I2C4_FAIL,0x00},
 
+#ifdef SMBUS4_SUPPORT
+//----------------------------------------------------------------------------
+// SMBus channe3 table
+//----------------------------------------------------------------------------
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH4_TBL[] =
+{
+#ifdef SMBUS_TOOL_SUPPORT
+	{smb_tb,	(void*) &SMBUS_CH4_DBG_TB	,sizeof(SMBUS_CH4_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+#ifdef HP_GSENSOR
+	{smb_tb,	(void*) &SMBUS_GGSENSR_TBL	,sizeof(SMBUS_GGSENSR_TBL)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
 };
+#endif
+
 
 //----------------------------------------------------------------------------
-// SMBus channel table
+// SMBus channe5 table
 //----------------------------------------------------------------------------
-const I2C_COMMAND_SET I2C_CH1_TBL[] =
+#ifdef SMBUS5_SUPPORT
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH5_TBL[] =
 {
-	/*  hook Parameter setting function */
-	{ 0,0,Hook_I2C_Ch1_DummySet },     // id 0
-	{ 0,0,Hook_I2C_Ch1_DummySet },     // id 1
+#ifdef SMBUS_TOOL_SUPPORT
+	{smb_tb,	(void*) &SMBUS_CH5_DBG_TB	,sizeof(SMBUS_CH5_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
 };
+#endif
 
 
-const I2C_COMMAND_SET I2C_CH2_TBL[] =
-{
-	/*  hook Parameter setting function */
-	{ 0,0,Hook_I2C_Ch2_DummySet },      // id 0
-	{ 0,0,Hook_I2C_Ch2_DummySet },      // id 1
-	{ 1,2,Hook_I2C_Ch2_IR_Calipile},    //id 4
-};
 
-const I2C_COMMAND_SET I2C_CH3_TBL[] =
+const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 {
-	/*  hook Parameter setting function */
-	{ 0,0,Hook_I2C_Ch3_DummySet     },     // id 0
-	{ 0,0,Hook_I2C_Ch3_DummySet     },     // id 1
-};
+	UINT8 i,j,k;
+	UINT8 smb_table_size;
+	UINT8 list_size;
+	const SMBUS_CHANNEL_TB_LIST *smb_ch_tb;
+	*type = unknow_tb;
+	smb_table_size = 0;
 
-const I2C_COMMAND_SET I2C_CH4_TBL[] =
-{
-	/*  hook Parameter setting function */
-	{ 0,0,Hook_I2C_Ch4_DummySet },     // id 0
-	{ 0,0,Hook_I2C_Ch4_DummySet },     // id 1
-};
+	if (channel == SMbusCh1)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH1_TBL;
+		smb_table_size = u8SMBus1_TableSize;
+		list_size = (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+	}
+
+	if (channel == SMbusCh2)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH2_TBL;
+		smb_table_size = u8SMBus2_TableSize;
+		list_size = (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+	}
+
+	if (channel == SMbusCh3)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH3_TBL;
+		smb_table_size = u8SMBus3_TableSize;
+		list_size = (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+	}
+
+	if (channel == SMbusCh4)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH4_TBL;
+		smb_table_size = u8SMBus4_TableSize;
+		list_size = (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+	}
+
+#ifdef SMBUS5_SUPPORT
+
+	if (channel == SMbusCh5)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH5_TBL;
+		smb_table_size = u8SMBus5_TableSize;
+		list_size = (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+	}
+
+#endif
+
+	if (index>=smb_table_size)
+	{
+		return 0;
+	}
+
+	j = smb_ch_tb[0].tbsize ;
+	k = index;
+
+	for (i = 0 ; i < list_size ; i++)
+	{
+		if (index>=j)
+		{
+			j+=smb_ch_tb[i+1].tbsize;
+			k-=smb_ch_tb[i].tbsize;
+		}
+		else
+		{
+			if (smb_ch_tb[i].type == smb_tb)
+			{
+				*type = smb_tb;
+				return (void*)&(((SMBUS_COMMAND_SET*)smb_ch_tb[i].ptr)[k]);
+			}
+			else if (smb_ch_tb[i].type == i2c_tb)
+			{
+				*type = i2c_tb;
+				return (void*)&(((I2C_COMMAND_SET*)smb_ch_tb[i].ptr)[k]);
+			}
+		}
+	}
+
+	return 0;
+}
+
 
 
 //----------------------------------------------------------------------------
@@ -826,7 +970,17 @@ void Hook_GetSMBusReadBlockByteCount(UINT8 rblk_bc)
 //----------------------------------------------------------------------------
 void ClearSMBus2Variables(void)
 {
+	/* SM BUS #0 */
+	/* no need to clear */
 	/* SM BUS #1 */
+	if (u8SMBus2_InUsing)
+	{
+		if (IS_MASK_SET(SMBus_CenterI2cBufLock,CenterBufLock) && ((SMBus_CenterI2cBufLock&0x7F)==SMbusCh2))
+		{
+			SMBus_CenterI2cBufLock = 0;
+		}
+	}
+
 	u8SMBus2_Flag1 = 0x00;
 	u8SMBus2_Flag2 = 0x00;
 	CLEAR_MASK(IER1,Int_SMBUS1);
@@ -836,7 +990,17 @@ void ClearSMBus2Variables(void)
 	u8I2C2_Wr_Len=0x00;
 	u8SMBus2_Counter=0x00;
 	u8SMBus2_Index=0x00;
+	/* SM BUS #2 */
+
 	/* SM BUS #3 */
+	if (u8SMBus4_InUsing)
+	{
+		if (IS_MASK_SET(SMBus_CenterI2cBufLock,CenterBufLock) && ((SMBus_CenterI2cBufLock&0x7F)==SMbusCh4))
+		{
+			SMBus_CenterI2cBufLock = 0;
+		}
+	}
+
 	CLEAR_MASK(IER0,Int_SMBUS3);
 	IER0 = Int_SMBUS3;
 	u8Service_SMBus4=0;
@@ -851,10 +1015,31 @@ void ClearSMBus2Variables(void)
 //----------------------------------------------------------------------------
 const SMBUS_CENTER_CONTROL SMBUS_CTRL_TBL[] =
 {
-	{   &u8SMBus1_Index,  &u8SMBus1_Counter,  &u8I2C1_Wr_Len, &u8SMBus1_InUsing,  &u8SMBus1_TableSize, &u8Service_SMBus1,   service_smbus1  },
-	{   &u8SMBus2_Index,  &u8SMBus2_Counter,  &u8I2C2_Wr_Len, &u8SMBus2_InUsing,  &u8SMBus2_TableSize, &u8Service_SMBus2,   service_smbus2  },
-	{   &u8SMBus3_Index,  &u8SMBus3_Counter,  &u8I2C3_Wr_Len, &u8SMBus3_InUsing,  &u8SMBus3_TableSize, &u8Service_SMBus3,   service_smbus3  },
-	{   &u8SMBus4_Index,  &u8SMBus4_Counter,  &u8I2C4_Wr_Len, &u8SMBus4_InUsing,  &u8SMBus4_TableSize, &u8Service_SMBus4,   service_smbus4  },
+	{   &u8SMBus1_Index,  &u8SMBus1_Counter,  &u8I2C1_Wr_Len, &u8SMBus1_InUsing,  &u8SMBus1_TableSize, &u8Service_SMBus1,   service_smbusX  },
+	{   &u8SMBus2_Index,  &u8SMBus2_Counter,  &u8I2C2_Wr_Len, &u8SMBus2_InUsing,  &u8SMBus2_TableSize, &u8Service_SMBus2,   service_smbusX  },
+	{   &u8SMBus3_Index,  &u8SMBus3_Counter,  &u8I2C3_Wr_Len, &u8SMBus3_InUsing,  &u8SMBus3_TableSize, &u8Service_SMBus3,   service_smbusX  },
+	{   &u8SMBus4_Index,  &u8SMBus4_Counter,  &u8I2C4_Wr_Len, &u8SMBus4_InUsing,  &u8SMBus4_TableSize, &u8Service_SMBus4,   service_smbusX  },
+	{	&u8SMBus5_Index,  &u8SMBus5_Counter,  &u8I2C5_Wr_Len, &u8SMBus5_InUsing,  &u8SMBus5_TableSize, &u8Service_SMBus5,	service_smbusX	},
+};
+
+const SMBUS_CENTER_RESULT_STRC SMBUS_CENTER_RESULT_TB[] =
+{
+	{&uSmbusX_Status,SMBus1_OK	,  SMBus1_Fail },
+	{&uSmbusX_Status,SMBus2_OK,  SMBus2_Fail },
+	{&uSmbusX_Status,SMBus3_OK,  SMBus3_Fail },
+	{&uSmbusX_Status,SMBus4_OK,  SMBus4_Fail },
+	{&uSmbusX2_Status,SMBus5_OK,  SMBus5_Fail },
+	{&uSmbusX2_Status,SMBus6_OK,  SMBus6_Fail },
+
+};
+
+const SMBUS_CENTER_I2C_BUF_TBL SMB_CENTER_I2C_INFO_TB[] =
+{
+	{SMBus1_BlockPtr,SMBus1_BlockPtr2,&u8I2C1_Wr_Len,&u8I2C1_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
+	{SMBus2_BlockPtr,SMBus2_BlockPtr2,&u8I2C2_Wr_Len,&u8I2C2_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
+	{SMBus3_BlockPtr,SMBus3_BlockPtr2,&u8I2C3_Wr_Len,&u8I2C3_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
+	{SMBus4_BlockPtr,SMBus4_BlockPtr2,&u8I2C4_Wr_Len,&u8I2C4_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
+	{SMBus5_BlockPtr,SMBus5_BlockPtr2,&u8I2C5_Wr_Len,&u8I2C5_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
 };
 
 //----------------------------------------------------------------------------
@@ -862,10 +1047,41 @@ const SMBUS_CENTER_CONTROL SMBUS_CTRL_TBL[] =
 //----------------------------------------------------------------------------
 void CheckSMBusTableSize(void)
 {
-	u8SMBus1_TableSize = (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_COMMAND_SET));
-	u8SMBus2_TableSize = (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_COMMAND_SET));
-	u8SMBus3_TableSize = (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_COMMAND_SET));
-	u8SMBus4_TableSize = (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_COMMAND_SET));
+	int i ;
+	u8SMBus1_TableSize = 0;
+	u8SMBus2_TableSize = 0;
+	u8SMBus3_TableSize = 0;
+	u8SMBus4_TableSize = 0;
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus1_TableSize +=SMBUS_CH1_TBL[i].tbsize;
+	}
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus2_TableSize +=SMBUS_CH2_TBL[i].tbsize;
+	}
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus3_TableSize +=SMBUS_CH3_TBL[i].tbsize;
+	}
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus4_TableSize +=SMBUS_CH4_TBL[i].tbsize;
+	}
+
+#ifdef SMBUS5_SUPPORT
+	u8SMBus5_TableSize = 0;
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus5_TableSize +=SMBUS_CH5_TBL[i].tbsize;
+	}
+
+#endif
 }
 
 //----------------------------------------------------------------------------
@@ -876,26 +1092,41 @@ void service_smbus(void)
 	if (u8Service_SMBus1==SMBus_NeedService)
 	{
 		u8Service_SMBus1=SMBus_ClearService;
-		service_smbus1();
+		service_smbusX(SMbusCh1);
+		//service_smbus1();
 	}
 
 	if (u8Service_SMBus2==SMBus_NeedService)
 	{
 		u8Service_SMBus2=SMBus_ClearService;
-		service_smbus2();
+		service_smbusX(SMbusCh2);
+		//service_smbus2();
 	}
 
 	if (u8Service_SMBus3==SMBus_NeedService)
 	{
 		u8Service_SMBus3=SMBus_ClearService;
-		service_smbus3();
+		service_smbusX(SMbusCh3);
+		//service_smbus3();
 	}
 
 	if (u8Service_SMBus4==SMBus_NeedService)
 	{
 		u8Service_SMBus4=SMBus_ClearService;
-		service_smbus4();
+		service_smbusX(SMbusCh4);
+		//service_smbus4();
 	}
+
+#ifdef SMBUS5_SUPPORT
+
+	if (u8Service_SMBus5==SMBus_NeedService)
+	{
+		u8Service_SMBus5=SMBus_ClearService;
+		service_smbusX(SMbusCh5);
+		//service_smbus4();
+	}
+
+#endif
 }
 
 //----------------------------------------------------------------------------
@@ -906,12 +1137,26 @@ void SMBusCenterSelection(UINT8 channel)
 	UINT8 tempSMBusindex;
 	UINT8 smbus_cmd;
 	UINT8 smbus_address;
-	UINT8 *smbus_data=0;
+	UINT8 *smbus_data;
 	UINT8 smbus_Bcunt;
 	UINT8 smbus_flag;
 	UINT8 smbus_protocol;
-	UINT8 i2ctbid;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
+	if (channel!=0)
+	{
+		return;
+	}
+
+	//if(!u8Steven_Test1)
+	//	return;
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
+	//tempSMBusindex = u8Steven_Test1;
+	//*SMBUS_CTRL_TBL[channel].index = u8Steven_Test1;
+	//u8Steven_Test1 = 0;
 
 	if (*SMBUS_CTRL_TBL[channel].inusing !=0x00)
 	{
@@ -921,42 +1166,32 @@ void SMBusCenterSelection(UINT8 channel)
 		{
 			/* TotalSMBusChannel x 50 ms */
 			ResetSMBus(channel);
+			ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
 
-			/*
-			 * SMBus timeout routine.
-			 */
-			switch (channel)            /* Channel selection */
+			if (table_type == smb_tb)
 			{
-			case SMbusCh1:              /* Channel 1 */
-				CLEAR_MASK(*SMBUS_CH1_TBL[tempSMBusindex].ConditionVar, SMBUS_CH1_TBL[tempSMBusindex].Conditionflag);
-				(SMBUS_CH1_TBL[tempSMBusindex].errorfunc)();
-				break;
-
-			case SMbusCh2:              /* Channel 2 */
-				CLEAR_MASK(*SMBUS_CH2_TBL[tempSMBusindex].ConditionVar, SMBUS_CH2_TBL[tempSMBusindex].Conditionflag);
-				(SMBUS_CH2_TBL[tempSMBusindex].errorfunc)();
-				break;
-
-			case SMbusCh3:              /* Channel 3 */
-				CLEAR_MASK(*SMBUS_CH3_TBL[tempSMBusindex].ConditionVar, SMBUS_CH3_TBL[tempSMBusindex].Conditionflag);
-				(SMBUS_CH3_TBL[tempSMBusindex].errorfunc)();
-				break;
-
-			case SMbusCh4:              /* Channel 4 */
-				CLEAR_MASK(*SMBUS_CH4_TBL[tempSMBusindex].ConditionVar, SMBUS_CH4_TBL[tempSMBusindex].Conditionflag);
-				(SMBUS_CH4_TBL[tempSMBusindex].errorfunc)();
-				break;
+				smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+				CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+				smb_cmd_tb_ptr->errorfunc();
+			}
+			else if (table_type == i2c_tb)
+			{
+				i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+				CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+				i2c_cmd_tb_ptr->errorfunc();
 			}
 
-			/*
-			 *
-			 */
 			*SMBUS_CTRL_TBL[channel].inusing = 0x00;
 			tempSMBusindex++;
 
 			if (tempSMBusindex >= *SMBUS_CTRL_TBL[channel].tablesize)
 			{
 				tempSMBusindex=0x00;
+			}
+
+			if (table_type == i2c_tb)
+			{
+				SMBus_CenterI2cBufLock = 0;
 			}
 		}
 
@@ -966,51 +1201,26 @@ void SMBusCenterSelection(UINT8 channel)
 	{
 		*SMBUS_CTRL_TBL[channel].timeout = 0x00; /* Clear time-out flag. */
 		smbus_flag = 0x00;              /* Pre-clear need service flag. */
+		ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
 
-		/*
-		 *
-		 */
-		switch (channel)            /* Channel selection. */
+		if (table_type == smb_tb)
 		{
-		case SMbusCh1:              /* Channel 1 */
-			if (IS_MASK_SET(*SMBUS_CH1_TBL[tempSMBusindex].ConditionVar, SMBUS_CH1_TBL[tempSMBusindex].Conditionflag))
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+
+			if (IS_MASK_SET(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag))
 			{
 				smbus_flag=0x01;    /* Need service. */
 			}
-
-			break;
-
-		case SMbusCh2:              /* Channel 2 */
-			if (IS_MASK_SET(*SMBUS_CH2_TBL[tempSMBusindex].ConditionVar, SMBUS_CH2_TBL[tempSMBusindex].Conditionflag))
-			{
-				smbus_flag=0x01;    /* Need service. */
-			}
-
-			break;
-
-		case SMbusCh3:              /* Channel 3 */
-			if (IS_MASK_SET(*SMBUS_CH3_TBL[tempSMBusindex].ConditionVar, SMBUS_CH3_TBL[tempSMBusindex].Conditionflag))
-			{
-				smbus_flag=0x01;    /* Need service. */
-			}
-
-			break;
-
-		case SMbusCh4:              /* Channel 4 */
-			if (IS_MASK_SET(*SMBUS_CH4_TBL[tempSMBusindex].ConditionVar, SMBUS_CH4_TBL[tempSMBusindex].Conditionflag))
-			{
-				smbus_flag=0x01;    /* Need service. */
-			}
-
-			break;
-
-		default:
-			break;
 		}
+		else if (table_type == i2c_tb)
+		{
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
 
-		/*
-		 *
-		 */
+			if (IS_MASK_SET(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag))
+			{
+				smbus_flag=0x01;    /* Need service. */
+			}
+		}
 
 		if (smbus_flag==0x00)           /* Don't need service. */
 		{
@@ -1032,168 +1242,85 @@ void SMBusCenterSelection(UINT8 channel)
 			/*
 			 * setup smbus protocol
 			 */
-			switch (channel)            /* Channel selection. */
-			{
-			case SMbusCh1:
-				smbus_protocol = SMBUS_CH1_TBL[tempSMBusindex].protocol;
-				smbus_cmd = SMBUS_CH1_TBL[tempSMBusindex].cmd;
-				smbus_address = SMBUS_CH1_TBL[tempSMBusindex].address;
-				smbus_data = SMBUS_CH1_TBL[tempSMBusindex].smbdata;
-				smbus_Bcunt = SMBUS_CH1_TBL[tempSMBusindex].Bcunt;
 
-				if (smbus_protocol==Cmd_WriteBlock)
+			if (table_type == smb_tb)
+			{
+				smbus_protocol = smb_cmd_tb_ptr->protocol;
+				smbus_cmd = smb_cmd_tb_ptr->cmd;
+				smbus_address = smb_cmd_tb_ptr->address;
+				smbus_data = smb_cmd_tb_ptr->smbdata;
+				smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			}
+			else if (table_type == i2c_tb)
+			{
+				smbus_protocol = Cmd_I2cCompatible;
+				smbus_address = i2c_cmd_tb_ptr->address;
+				//u8I2C1_Wr_Len  = i2c_cmd_tb_ptr->wr_len;
+				//u8I2C1_Rd_Len = i2c_cmd_tb_ptr->rd_len;
+				//if (u8I2C1_Wr_Len ==0 && u8I2C1_Rd_Len == 0)
+
+				if ((SMBus_CenterI2cBufLock!=0)||(i2c_cmd_tb_ptr->wr_len ==0 && i2c_cmd_tb_ptr->rd_len == 0))
+				{
+					*SMBUS_CTRL_TBL[channel].inusing = 0x00;
+					tempSMBusindex++;           /* next step. */
+
+					if (tempSMBusindex >= *SMBUS_CTRL_TBL[channel].tablesize)
+					{
+						tempSMBusindex=0x00;
+					}
+
+					*SMBUS_CTRL_TBL[channel].index = tempSMBusindex;
+					return;
+				}
+				else
+				{
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len = i2c_cmd_tb_ptr->wr_len;
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len = i2c_cmd_tb_ptr->rd_len;
+					i2c_cmd_tb_ptr->prepare_func();
+					//SMBus1_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch1WrBuf[0]);
+					//SMBus1_BlockPtr2[0] = (volatile unsigned long)(&i2C_Ch1RdBuf[0]);
+					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_buf;
+					SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0] = (volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_buf;
+
+					if (table_type == i2c_tb)
+					{
+						SMBus_CenterI2cBufLock = (channel)|CenterBufLock;
+					}
+				}
+			}
+
+			if (smbus_protocol==Cmd_WriteBlock)
+			{
+				if (smbus_address==0x01)
+				{
+					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
+				}
+				else
+				{
+					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)smbus_data;
+				}
+
+				*asSMBus[channel].SMBusBData = ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+#if 0
+
+				if (channel== SMbusCh1)
 				{
 					if (smbus_address==0x01)
 					{
 						SMBus1_BlockPtr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus1_BlockPtr[0]);
+						//*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus1_BlockPtr[0]);
 					}
 					else
 					{
-						SMBus1_BlockPtr[0] = (volatile unsigned long)SMBUS_CH1_TBL[tempSMBusindex].smbdata;
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus1_BlockPtr[0]);
+						SMBus1_BlockPtr[0] = (volatile unsigned long)smbus_data;
+						//*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus1_BlockPtr[0]);
 					}
-				}
-				else if (smbus_protocol==Cmd_I2cCompatible)
-				{
-					i2ctbid = SMBUS_CH1_TBL[tempSMBusindex].cmd;
-					u8I2C1_Wr_Len  = I2C_CH1_TBL[i2ctbid].WrLen;
-					u8I2C1_Rd_Len = I2C_CH1_TBL[i2ctbid].RdLen;
-					smbus_address = SMBUS_CH1_TBL[tempSMBusindex].address;
-					I2C_CH1_TBL[i2ctbid].hookfunc();
-					SMBus1_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch1WrBuf[0]);
-					SMBus1_BlockPtr2[0] = (volatile unsigned long)SMBUS_CH1_TBL[tempSMBusindex].smbdata;
 
-					if (u8I2C1_Wr_Len ==0 && u8I2C1_Rd_Len == 0)
-					{
-						*SMBUS_CTRL_TBL[channel].inusing=0x00;
-					}
+					*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus1_BlockPtr[0]);
 				}
 
-				break;
-
-			case SMbusCh2:
-				smbus_protocol = SMBUS_CH2_TBL[tempSMBusindex].protocol;
-				smbus_cmd = SMBUS_CH2_TBL[tempSMBusindex].cmd;
-				smbus_address = SMBUS_CH2_TBL[tempSMBusindex].address;
-				smbus_data = SMBUS_CH2_TBL[tempSMBusindex].smbdata;
-				smbus_Bcunt = SMBUS_CH2_TBL[tempSMBusindex].Bcunt;
-
-				if (smbus_protocol==Cmd_WriteBlock)
-				{
-					if (smbus_address==0x01)
-					{
-						SMBus2_BlockPtr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus2_BlockPtr[0]);
-					}
-					else
-					{
-						SMBus2_BlockPtr[0] = (volatile unsigned long)SMBUS_CH2_TBL[tempSMBusindex].smbdata;
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus2_BlockPtr[0]);
-					}
-				}
-				else if (smbus_protocol==Cmd_I2cCompatible)
-				{
-					i2ctbid = SMBUS_CH2_TBL[tempSMBusindex].cmd;
-					u8I2C2_Wr_Len  = I2C_CH2_TBL[i2ctbid].WrLen;
-					u8I2C2_Rd_Len = I2C_CH2_TBL[i2ctbid].RdLen;
-					smbus_address = SMBUS_CH2_TBL[tempSMBusindex].address;
-					I2C_CH2_TBL[i2ctbid].hookfunc();
-					SMBus2_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch2WrBuf[0]);
-					SMBus2_BlockPtr2[0] = (volatile unsigned long)SMBUS_CH2_TBL[tempSMBusindex].smbdata;
-
-					if (u8I2C2_Wr_Len ==0 && u8I2C2_Rd_Len == 0)
-					{
-						*SMBUS_CTRL_TBL[channel].inusing=0x00;
-						return;
-					}
-				}
-
-				break;
-
-			case SMbusCh3:
-				smbus_protocol = SMBUS_CH3_TBL[tempSMBusindex].protocol;
-				smbus_cmd = SMBUS_CH3_TBL[tempSMBusindex].cmd;
-				smbus_address = SMBUS_CH3_TBL[tempSMBusindex].address;
-				smbus_data = SMBUS_CH3_TBL[tempSMBusindex].smbdata;
-				smbus_Bcunt = SMBUS_CH3_TBL[tempSMBusindex].Bcunt;
-
-				if (smbus_protocol==Cmd_WriteBlock)
-				{
-					if (smbus_address==0x01)
-					{
-						SMBus3_BlockPtr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus3_BlockPtr[0]);
-					}
-					else
-					{
-						SMBus3_BlockPtr[0] = (volatile unsigned long)SMBUS_CH3_TBL[tempSMBusindex].smbdata;
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus3_BlockPtr[0]);
-					}
-				}
-				else if (smbus_protocol==Cmd_I2cCompatible)
-				{
-					i2ctbid = SMBUS_CH3_TBL[tempSMBusindex].cmd;
-					u8I2C3_Wr_Len  = I2C_CH3_TBL[i2ctbid].WrLen;
-					u8I2C3_Rd_Len = I2C_CH3_TBL[i2ctbid].RdLen;
-					smbus_address = SMBUS_CH3_TBL[tempSMBusindex].address;
-					I2C_CH3_TBL[i2ctbid].hookfunc();
-					SMBus3_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch3WrBuf[0]);
-					SMBus3_BlockPtr2[0] = (volatile unsigned long)SMBUS_CH3_TBL[tempSMBusindex].smbdata;
-
-					if (u8I2C3_Wr_Len ==0 && u8I2C3_Rd_Len == 0)
-					{
-						*SMBUS_CTRL_TBL[channel].inusing=0x00;
-					}
-				}
-
-				break;
-
-			case SMbusCh4:
-				smbus_protocol = SMBUS_CH4_TBL[tempSMBusindex].protocol;
-				smbus_cmd = SMBUS_CH4_TBL[tempSMBusindex].cmd;
-				smbus_address = SMBUS_CH4_TBL[tempSMBusindex].address;
-				smbus_data = SMBUS_CH4_TBL[tempSMBusindex].smbdata;
-				smbus_Bcunt = SMBUS_CH4_TBL[tempSMBusindex].Bcunt;
-
-				if (smbus_protocol==Cmd_WriteBlock)
-				{
-					if (smbus_address==0x01)
-					{
-						SMBus4_BlockPtr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus4_BlockPtr[0]);
-					}
-					else
-					{
-						SMBus4_BlockPtr[0] = (volatile unsigned long)SMBUS_CH4_TBL[tempSMBusindex].smbdata;
-						*asSMBus[channel].SMBusBData = ECMEM_U8(SMBus4_BlockPtr[0]);
-					}
-				}
-				else if (smbus_protocol==Cmd_I2cCompatible)
-				{
-					i2ctbid = SMBUS_CH4_TBL[tempSMBusindex].cmd;
-					u8I2C4_Wr_Len  = I2C_CH4_TBL[i2ctbid].WrLen;
-					u8I2C4_Rd_Len = I2C_CH4_TBL[i2ctbid].RdLen;
-					smbus_address = SMBUS_CH4_TBL[tempSMBusindex].address;
-					I2C_CH4_TBL[i2ctbid].hookfunc();
-					SMBus4_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch4WrBuf[0]);
-					SMBus4_BlockPtr2[0] = (volatile unsigned long)SMBUS_CH4_TBL[tempSMBusindex].smbdata;
-
-					if (u8I2C4_Wr_Len ==0 && u8I2C4_Rd_Len == 0)
-					{
-						*SMBUS_CTRL_TBL[channel].inusing=0x00;
-					}
-				}
-
-				break;
-
-			default:
-				break;
+#endif
 			}
-
-			/*
-			 *
-			 */
 
 			switch (smbus_protocol)
 			{
@@ -1310,49 +1437,29 @@ void SMBusCenterSelection(UINT8 channel)
 				break;
 
 			case Cmd_I2cCompatible:
-				if ((smbus_address==0xff) || (smbus_address==0x01))
+				PollRwI2cCompatible(channel,smbus_address,i2c_cmd_tb_ptr->wr_len,i2c_cmd_tb_ptr->rd_len,SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_buf,SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_buf);
+#if 0
+
+				switch (channel)
 				{
-					switch (channel)
-					{
-					case SMbusCh1 :
-						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C1_Wr_Len,u8I2C1_Rd_Len,&i2C_Ch1WrBuf[0],&i2C_Ch1RdBuf[0]);
-						break;
+				case SMbusCh1 :
+					PollRwI2cCompatible(channel,smbus_address,u8I2C1_Wr_Len,u8I2C1_Rd_Len,(UINT8 *)SMBus1_BlockPtr[0],(UINT8 *)SMBus1_BlockPtr2[0]);
+					break;
 
-					case SMbusCh2 :
-						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C2_Wr_Len,u8I2C2_Rd_Len,&i2C_Ch2WrBuf[0],&i2C_Ch2RdBuf[0]);
-						break;
+				case SMbusCh2 :
+					PollRwI2cCompatible(channel,smbus_address,u8I2C2_Wr_Len,u8I2C2_Rd_Len,(UINT8 *)SMBus2_BlockPtr[0],(UINT8 *)SMBus2_BlockPtr2[0]);
+					break;
 
-					case SMbusCh3 :
-						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C3_Wr_Len,u8I2C3_Rd_Len,&i2C_Ch3WrBuf[0],&i2C_Ch3RdBuf[0]);
-						break;
+				case SMbusCh3 :
+					PollRwI2cCompatible(channel,smbus_address,u8I2C3_Wr_Len,u8I2C3_Rd_Len,(UINT8 *)SMBus3_BlockPtr[0],(UINT8 *)SMBus3_BlockPtr2[0]);
+					break;
 
-					case SMbusCh4 :
-						PollRwI2cCompatible(channel,u8EC_SMBusAddr,u8I2C4_Wr_Len,u8I2C4_Rd_Len,&i2C_Ch4WrBuf[0],&i2C_Ch4RdBuf[0]);
-						break;
-					}
-				}
-				else
-				{
-					switch (channel)
-					{
-					case SMbusCh1 :
-						PollRwI2cCompatible(channel,smbus_address,u8I2C1_Wr_Len,u8I2C1_Rd_Len,(UINT8 *)SMBus1_BlockPtr[0],(UINT8 *)SMBus1_BlockPtr2[0]);
-						break;
-
-					case SMbusCh2 :
-						PollRwI2cCompatible(channel,smbus_address,u8I2C2_Wr_Len,u8I2C2_Rd_Len,(UINT8 *)SMBus2_BlockPtr[0],(UINT8 *)SMBus2_BlockPtr2[0]);
-						break;
-
-					case SMbusCh3 :
-						PollRwI2cCompatible(channel,smbus_address,u8I2C3_Wr_Len,u8I2C3_Rd_Len,(UINT8 *)SMBus3_BlockPtr[0],(UINT8 *)SMBus3_BlockPtr2[0]);
-						break;
-
-					case SMbusCh4 :
-						PollRwI2cCompatible(channel,smbus_address,u8I2C4_Wr_Len,u8I2C4_Rd_Len,(UINT8 *)SMBus4_BlockPtr[0],(UINT8 *)SMBus4_BlockPtr2[0]);
-						break;
-					}
+				case SMbusCh4 :
+					PollRwI2cCompatible(channel,smbus_address,u8I2C4_Wr_Len,u8I2C4_Rd_Len,(UINT8 *)SMBus4_BlockPtr[0],(UINT8 *)SMBus4_BlockPtr2[0]);
+					break;
 				}
 
+#endif
 				break;
 
 			default:
@@ -1382,6 +1489,10 @@ void SMBusCenter(void)
 void WaitSMBusCHxFree(BYTE channel)
 {
 	UINT8 tempSMBusindex;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
 	Enable_ETimer_T(30);
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 
@@ -1393,43 +1504,30 @@ void WaitSMBusCHxFree(BYTE channel)
 			CLEAR_MASK(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag);
 			*asSMBus[channel].SMBusISR = asSMBus[channel].IERFlag;
 			*SMBUS_CTRL_TBL[channel].serviceflag = SMBus_ClearService;
-			(SMBUS_CTRL_TBL[channel].servicefunc)();
+			(SMBUS_CTRL_TBL[channel].servicefunc)(channel);
 		}
 		else
 		{
 			if (Check_ETimer_T_Overflow()==ExTimerOverflow)
 			{
 				ResetSMBus(channel);
+				//CLEAR_MASK(*SMBUS_CH1_TBL[tempSMBusindex].ConditionVar, SMBUS_CH1_TBL[tempSMBusindex].Conditionflag);
+				//(SMBUS_CH1_TBL[tempSMBusindex].errorfunc)();
+				ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
 
-				/*
-				 *
-				 */
-				switch (channel)           	/* Channel selection. */
+				if (table_type == smb_tb)
 				{
-				case SMbusCh1:              /* Channel 1 */
-					CLEAR_MASK(*SMBUS_CH1_TBL[tempSMBusindex].ConditionVar, SMBUS_CH1_TBL[tempSMBusindex].Conditionflag);
-					(SMBUS_CH1_TBL[tempSMBusindex].errorfunc)();
-					break;
-
-				case SMbusCh2:              /* Channel 2 */
-					CLEAR_MASK(*SMBUS_CH2_TBL[tempSMBusindex].ConditionVar, SMBUS_CH2_TBL[tempSMBusindex].Conditionflag);
-					(SMBUS_CH2_TBL[tempSMBusindex].errorfunc)();
-					break;
-
-				case SMbusCh3:              /* Channel 3 */
-					CLEAR_MASK(*SMBUS_CH3_TBL[tempSMBusindex].ConditionVar, SMBUS_CH3_TBL[tempSMBusindex].Conditionflag);
-					(SMBUS_CH3_TBL[tempSMBusindex].errorfunc)();
-					break;
-
-				case SMbusCh4:              /* Channel 4 */
-					CLEAR_MASK(*SMBUS_CH4_TBL[tempSMBusindex].ConditionVar, SMBUS_CH4_TBL[tempSMBusindex].Conditionflag);
-					(SMBUS_CH4_TBL[tempSMBusindex].errorfunc)();
-					break;
+					smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+					CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+					smb_cmd_tb_ptr->errorfunc();
+				}
+				else if (table_type == i2c_tb)
+				{
+					i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+					CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+					i2c_cmd_tb_ptr->errorfunc();
 				}
 
-				/*
-				 *
-				 */
 				*SMBUS_CTRL_TBL[channel].inusing = 0x00;
 				tempSMBusindex++;
 
@@ -1647,13 +1745,43 @@ void PollRwI2cCompatible(UINT8 Channel,UINT8 Addr,UINT8 wrlen,UINT8 rdlen, UINT8
 	}
 }
 
+
+#if 0
 //----------------------------------------------------------------------------
 // SMBus channel 1 service function
 //----------------------------------------------------------------------------
 void service_smbus1(void)
 {
+	UINT8 smbus_cmd;
+	UINT8 smbus_address;
+	UINT8 smbus_Bcunt;
+	UINT8 smbus_protocol;
+	UINT8 *smbus_data;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
 	if (u8SMBus1_InUsing)
 	{
+		ptr = get_smb_service_cmd(SMbusCh1,*SMBUS_CTRL_TBL[SMbusCh1].index,&table_type);
+
+		if (table_type == smb_tb)
+		{
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+			smbus_protocol = smb_cmd_tb_ptr->protocol;
+			smbus_cmd = smb_cmd_tb_ptr->cmd;
+			smbus_address = smb_cmd_tb_ptr->address;
+			smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			smbus_data = smb_cmd_tb_ptr->smbdata;
+			//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else if (table_type == i2c_tb)
+		{
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+			//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
 		CLEAR_MASK(uSmbusX_Status,SMBus1_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus1_Fail);
 
@@ -1672,7 +1800,7 @@ void service_smbus1(void)
 		else
 		{
 			/* Byte Done Status or Finish Interrupt or no any statys bit */
-			if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_ReadBlock)
+			if (smbus_protocol==Cmd_ReadBlock)
 			{
 				/*
 				 * ReadBlock Command Protocol
@@ -1682,12 +1810,12 @@ void service_smbus1(void)
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					if (u8I2C1_Wr_Len==0x00)
 					{
-						SMBus1_BlockPtr[0] = (volatile unsigned long)SMBUS_CH1_TBL[u8SMBus1_Index].smbdata;
+						SMBus1_BlockPtr[0] = (volatile unsigned long)smbus_data;
 						u8I2C1_Wr_Len = D0REG_A;
 
-						if (SMBUS_CH1_TBL[u8SMBus1_Index].Bcunt)
+						if (smbus_Bcunt)
 						{
-							u8I2C1_Wr_Len = SMBUS_CH1_TBL[u8SMBus1_Index].Bcunt;
+							u8I2C1_Wr_Len = smbus_Bcunt;
 						}
 						else if (u8I2C1_Wr_Len>32)
 						{
@@ -1745,7 +1873,7 @@ void service_smbus1(void)
 					SET_MASK(uSmbusX_Status,SMBus1_Fail);    /* SMBus fail */
 				}
 			}
-			else if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_WriteBlock)
+			else if (smbus_protocol==Cmd_WriteBlock)
 			{
 				/*
 				 * WriteBlock Command Protocol
@@ -1774,8 +1902,10 @@ void service_smbus1(void)
 					SET_MASK(uSmbusX_Status,SMBus1_Fail);   /* SMBus fail */
 				}
 			}
-			else if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_I2cCompatible)
+			else if (smbus_protocol==Cmd_I2cCompatible)
 			{
+#if 1
+
 				/*
 				 * I2cCompatible Protocol
 				 */
@@ -1850,6 +1980,8 @@ void service_smbus1(void)
 					/* No any bit is set of host status register. */
 					SET_MASK(uSmbusX_Status,SMBus1_Fail);  /* SMBus fail */
 				}
+
+#endif
 			}
 			else
 			{
@@ -1861,12 +1993,12 @@ void service_smbus1(void)
 				if (IS_MASK_SET(HOSTA_A, HOSTA_FINTR))
 				{
 					/* Only Finish Interrupt bit is set. */
-					*SMBUS_CH1_TBL[u8SMBus1_Index].smbdata = D0REG_A; 	/* read data byte 1 */
+					*smbus_data = D0REG_A; 	/* read data byte 1 */
 
-					if (SMBUS_CH1_TBL[u8SMBus1_Index].protocol==Cmd_ReadWord)
+					if (smbus_protocol==Cmd_ReadWord)
 					{
 						/* read word protocol */
-						Tmp_XPntr = SMBUS_CH1_TBL[u8SMBus1_Index].smbdata;
+						Tmp_XPntr = smbus_data;
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_A;           	/* read data byte 2 */
 					}
@@ -1890,24 +2022,27 @@ void service_smbus1(void)
 		HOCTL2_A &= 0xF5;        		/* Disable I2C_EN & I2C_SW_EN */
 		HOSTA_A=0xFE;                   /* Clear Host Status register. */
 		u8SMBus1_InUsing = 0;              /* Clear smbus in used flag. */
-		CLEAR_MASK(*SMBUS_CH1_TBL[u8SMBus1_Index].ConditionVar, SMBUS_CH1_TBL[u8SMBus1_Index].Conditionflag);
+		CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
 		/* clear OEM smbus service flag. */
 
 		if (IS_MASK_SET(uSmbusX_Status,SMBus1_Fail)) 		/* if protocol fail */
 		{
-			(SMBUS_CH1_TBL[u8SMBus1_Index].errorfunc)();	/* OEM error hook function */
+			smb_cmd_tb_ptr->errorfunc();
+			RamDebug(0x88);
 		}
 		else
 		{
 			/* protocol OK */
-			if (SMBUS_CH1_TBL[u8SMBus1_Index].address==SmBat_Addr)
+			if (smbus_address==SmBat_Addr)
 			{
 				clear_bat1_fail_counter();
 			}
 
-			(SMBUS_CH1_TBL[u8SMBus1_Index].hookfunc)();	/* OEM OK hook function */
+			RamDebug(0x77);
+			smb_cmd_tb_ptr->hookfunc();				/* OEM OK hook function */
 		}
 
+		RamDebug(*SMBUS_CTRL_TBL[SMbusCh1].index);
 		CLEAR_MASK(uSmbusX_Status,SMBus1_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus1_Fail); /* To clear flag */
 	}
@@ -1918,8 +2053,36 @@ void service_smbus1(void)
 //----------------------------------------------------------------------------
 void service_smbus2(void)
 {
+	UINT8 smbus_cmd;
+	UINT8 smbus_address;
+	UINT8 smbus_Bcunt;
+	UINT8 smbus_protocol;
+	UINT8 *smbus_data;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
 	if (u8SMBus2_InUsing)
 	{
+		ptr = get_smb_service_cmd(SMbusCh2,*SMBUS_CTRL_TBL[SMbusCh2].index,&table_type);
+
+		if (table_type == smb_tb)
+		{
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+			smbus_protocol = smb_cmd_tb_ptr->protocol;
+			smbus_cmd = smb_cmd_tb_ptr->cmd;
+			smbus_address = smb_cmd_tb_ptr->address;
+			smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			smbus_data = smb_cmd_tb_ptr->smbdata;
+			//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else if (table_type == i2c_tb)
+		{
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+			//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
 		CLEAR_MASK(uSmbusX_Status,SMBus2_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus2_Fail);
 
@@ -1936,7 +2099,7 @@ void service_smbus2(void)
 		else
 		{
 			/* Byte Done Status or Finish Interrupt or no any statys bit */
-			if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_ReadBlock)
+			if (smbus_protocol==Cmd_ReadBlock)
 			{
 				/*
 				 * ReadBlock Command Protocol
@@ -1946,12 +2109,12 @@ void service_smbus2(void)
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					if (u8I2C2_Wr_Len==0x00)
 					{
-						SMBus2_BlockPtr[0] = (volatile unsigned long)(SMBUS_CH2_TBL[u8SMBus2_Index].smbdata);
+						SMBus2_BlockPtr[0] = (volatile unsigned long)smbus_data;
 						u8I2C2_Wr_Len = D0REG_B;
 
-						if (SMBUS_CH2_TBL[u8SMBus2_Index].Bcunt)
+						if (smbus_Bcunt)
 						{
-							u8I2C2_Wr_Len = SMBUS_CH2_TBL[u8SMBus2_Index].Bcunt;
+							u8I2C2_Wr_Len = smbus_Bcunt;
 						}
 						else if (u8I2C2_Wr_Len>32)
 						{
@@ -2003,7 +2166,7 @@ void service_smbus2(void)
 					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
 				}
 			}
-			else if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_WriteBlock)
+			else if (smbus_protocol==Cmd_WriteBlock)
 			{
 				/*
 				 * WriteBlock Command Protocol
@@ -2031,82 +2194,6 @@ void service_smbus2(void)
 					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
 				}
 			}
-			else if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_I2cCompatible)
-			{
-				/*
-				 * I2cCompatible Protocol
-				 */
-				if (IS_MASK_SET(HOSTA_B, (HOSTA_FINTR+HOSTA_BDS)))
-				{
-					/* Only Byte Done Status or Finish Interrupt bit is set. */
-					if (u8I2C2_Wr_Len)
-					{
-						//Write flow control
-						u8I2C2_Wr_Len--;
-
-						if (u8I2C2_Wr_Len != 0x00)
-						{
-							// process write
-							(volatile unsigned long)SMBus2_BlockPtr[0]++;
-							*asSMBus[1].SMBusBData = ECMEM_U8(SMBus2_BlockPtr[0]);
-							*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(IER1,Int_SMBUS1);
-						}
-						else
-						{
-							if (u8I2C2_Rd_Len) //
-							{
-								//Change direction
-								*asResetSMBusS[1].SMBusCTL2 |= 0x0C;        // Set I2C_SW_EN = 1, Set I2C_SW_WAIT = 1;
-								*asResetSMBusS[1].SMBusCTL2 &= 0xFB;        // CLEAR I2C_SW_WAIT
-
-								if (u8I2C2_Rd_Len == 1)
-								{
-									SET_MASK(*asSMBus[1].SMBusCTL, HOCTL_LABY);
-								}
-
-								*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-								SET_MASK(IER1,Int_SMBUS1);
-							}
-							else
-							{
-								// Stop and set ok
-								*asResetSMBusS[1].SMBusCTL2 &= 0xFD;    // Disable I2C_EN
-								*asSMBus[1].SMBusSTA = 0xFE;    // clear bits
-								SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
-							}
-						}
-					}
-					else if (u8I2C2_Rd_Len)
-					{
-						// read flow control
-						ECMEM_U8(SMBus2_BlockPtr2[0]) = *asSMBus[1].SMBusBData;
-						u8I2C2_Rd_Len--;
-						(volatile unsigned long)SMBus2_BlockPtr2[0]++;                      // point to next address of variable
-
-						if (u8I2C2_Rd_Len == 1)
-						{
-							*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(*asSMBus[1].SMBusCTL, HOCTL_LABY);
-							SET_MASK(IER1,Int_SMBUS1);
-						}
-						else if (u8I2C2_Rd_Len == 0)
-						{
-							*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(uSmbusX_Status,SMBus2_OK);   // SMBus protocol OK
-						}
-						else
-						{
-							*asSMBus[1].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(IER1,Int_SMBUS1);
-						}
-					}
-				}
-				else                                        // No any bit is set of host status register.
-				{
-					SET_MASK(uSmbusX_Status,SMBus2_Fail);    // SMBus fail
-				}
-			}
 			else
 			{
 				/*
@@ -2116,11 +2203,11 @@ void service_smbus2(void)
 				 */
 				if (IS_MASK_SET(HOSTA_B, HOSTA_FINTR))      // Only Finish Interrupt bit is set.
 				{
-					*SMBUS_CH2_TBL[u8SMBus2_Index].smbdata = D0REG_B; // read data byte 1
+					*smbus_data = D0REG_B; // read data byte 1
 
-					if (SMBUS_CH2_TBL[u8SMBus2_Index].protocol==Cmd_ReadWord) // read word protocol
+					if (smbus_protocol==Cmd_ReadWord) // read word protocol
 					{
-						Tmp_XPntr = SMBUS_CH2_TBL[u8SMBus2_Index].smbdata;
+						Tmp_XPntr = smbus_data;
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_B;                 // read data byte 2
 					}
@@ -2144,15 +2231,15 @@ void service_smbus2(void)
 		//HOCTL2_B |= 0x10;                         // Enable SMBus Data Time out Enable
 		HOSTA_B=0xFE;                               // Clear Host Status register.
 		u8SMBus2_InUsing = 0;                          // Clear smbus in used flag.
-		CLEAR_MASK(*SMBUS_CH2_TBL[u8SMBus2_Index].ConditionVar, SMBUS_CH2_TBL[u8SMBus2_Index].Conditionflag);   // clear OEM smbus service flag.
+		CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);   // clear OEM smbus service flag.
 
 		if (IS_MASK_SET(uSmbusX_Status,SMBus2_Fail)) // if protocol fail
 		{
-			(SMBUS_CH2_TBL[u8SMBus2_Index].errorfunc)();      // OEM error hook function
+			smb_cmd_tb_ptr->errorfunc();
 		}
 		else                                        // protocol OK
 		{
-			(SMBUS_CH2_TBL[u8SMBus2_Index].hookfunc)();       // OEM OK hook function
+			smb_cmd_tb_ptr->hookfunc();       // OEM OK hook function
 		}
 
 		CLEAR_MASK(uSmbusX_Status,SMBus2_OK);
@@ -2165,8 +2252,36 @@ void service_smbus2(void)
 //----------------------------------------------------------------------------
 void service_smbus3(void)
 {
+	UINT8 smbus_cmd;
+	UINT8 smbus_address;
+	UINT8 smbus_Bcunt;
+	UINT8 smbus_protocol;
+	UINT8 *smbus_data;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
 	if (u8SMBus3_InUsing)
 	{
+		ptr = get_smb_service_cmd(SMbusCh3,*SMBUS_CTRL_TBL[SMbusCh3].index,&table_type);
+
+		if (table_type == smb_tb)
+		{
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+			smbus_protocol = smb_cmd_tb_ptr->protocol;
+			smbus_cmd = smb_cmd_tb_ptr->cmd;
+			smbus_address = smb_cmd_tb_ptr->address;
+			smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			smbus_data = smb_cmd_tb_ptr->smbdata;
+			//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else if (table_type == i2c_tb)
+		{
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+			//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
 		CLEAR_MASK(uSmbusX_Status,SMBus3_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus3_Fail);
 
@@ -2182,7 +2297,7 @@ void service_smbus3(void)
 		else
 		{
 			/* Byte Done Status or Finish Interrupt or no any statys bit */
-			if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_ReadBlock)
+			if (smbus_protocol==Cmd_ReadBlock)
 			{
 				/*
 				 * ReadBlock Command Protocol
@@ -2192,12 +2307,12 @@ void service_smbus3(void)
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					if (u8I2C3_Wr_Len==0x00)
 					{
-						SMBus3_BlockPtr[0] = (volatile unsigned long)SMBUS_CH3_TBL[u8SMBus3_Index].smbdata;
+						SMBus3_BlockPtr[0] = (volatile unsigned long)smbus_data;
 						u8I2C3_Wr_Len = D0REG_C;
 
-						if (SMBUS_CH3_TBL[u8SMBus3_Index].Bcunt)
+						if (smbus_Bcunt)
 						{
-							u8I2C3_Wr_Len = SMBUS_CH3_TBL[u8SMBus3_Index].Bcunt;
+							u8I2C3_Wr_Len = smbus_Bcunt;
 						}
 						else if (u8I2C3_Wr_Len>32)
 						{
@@ -2254,7 +2369,7 @@ void service_smbus3(void)
 					SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 				}
 			}
-			else if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_WriteBlock)
+			else if (smbus_protocol==Cmd_WriteBlock)
 			{
 				/*
 				 * WriteBlock Command Protocol
@@ -2282,83 +2397,6 @@ void service_smbus3(void)
 					SET_MASK(uSmbusX_Status,SMBus3_Fail);    // SMBus fail
 				}
 			}
-			else if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_I2cCompatible)
-			{
-				/*
-				 * I2cCompatible Protocol
-				 */
-				if (IS_MASK_SET(HOSTA_C, (HOSTA_FINTR+HOSTA_BDS)))
-				{
-					/* Only Byte Done Status or Finish Interrupt bit is set. */
-					if (u8I2C3_Wr_Len)
-					{
-						//Write flow control
-						u8I2C3_Wr_Len--;
-
-						if (u8I2C3_Wr_Len != 0x00)
-						{
-							// process write
-							(volatile unsigned long)SMBus3_BlockPtr[0]++;
-							*asSMBus[2].SMBusBData = ECMEM_U8(SMBus3_BlockPtr[0]);
-							*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(IER2,Int_SMBUS2);
-						}
-						else
-						{
-							if (u8I2C3_Rd_Len) //
-							{
-								//Change direction
-								*asResetSMBusS[2].SMBusCTL2 |= 0x0C;        // Set I2C_SW_EN = 1, Set I2C_SW_WAIT = 1;
-								*asResetSMBusS[2].SMBusCTL2 &= 0xFB;        // CLEAR I2C_SW_WAIT
-
-								if (u8I2C3_Rd_Len == 1)
-								{
-									SET_MASK(*asSMBus[2].SMBusCTL, HOCTL_LABY);
-								}
-
-								*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-								SET_MASK(IER2,Int_SMBUS2);
-							}
-							else
-							{
-								// Stop and set ok
-								*asResetSMBusS[2].SMBusCTL2 &= 0xFD;    // Disable I2C_EN
-								*asSMBus[2].SMBusSTA = 0xFE;    // clear bits
-								SET_MASK(uSmbusX_Status,SMBus3_OK); // SMBus protocol OK
-							}
-						}
-					}
-					else if (u8I2C3_Rd_Len)
-					{
-						// read flow control
-						ECMEM_U8(SMBus3_BlockPtr2[0]) = *asSMBus[2].SMBusBData;
-						u8I2C3_Rd_Len--;
-						(volatile unsigned long)SMBus3_BlockPtr2[0]++;                      // point to next address of variable
-
-						if (u8I2C3_Rd_Len == 1)
-						{
-							*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(*asSMBus[2].SMBusCTL, HOCTL_LABY);
-							SET_MASK(IER2,Int_SMBUS2);
-						}
-						else if (u8I2C3_Rd_Len == 0)
-						{
-							*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(uSmbusX_Status,SMBus3_OK);  // SMBus protocol OK
-						}
-						else
-						{
-							*asSMBus[2].SMBusSTA = 0xFE; // clear bits
-							SET_MASK(IER2,Int_SMBUS2);
-						}
-					}
-				}
-				else
-				{
-					/* No any bit is set of host status register. */
-					SET_MASK(uSmbusX_Status,SMBus3_Fail);   // SMBus fail
-				}
-			}
 			else
 			{
 				/*
@@ -2368,11 +2406,11 @@ void service_smbus3(void)
 				 */
 				if (IS_MASK_SET(HOSTA_C, HOSTA_FINTR))      // Only Finish Interrupt bit is set.
 				{
-					*SMBUS_CH3_TBL[u8SMBus3_Index].smbdata = D0REG_C; // read data byte 1
+					*smbus_data = D0REG_C; // read data byte 1
 
-					if (SMBUS_CH3_TBL[u8SMBus3_Index].protocol==Cmd_ReadWord) // read word protocol
+					if (smbus_protocol==Cmd_ReadWord) // read word protocol
 					{
-						Tmp_XPntr = SMBUS_CH3_TBL[u8SMBus3_Index].smbdata;
+						Tmp_XPntr = smbus_data;
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_C;                 // read data byte 2
 					}
@@ -2396,15 +2434,15 @@ void service_smbus3(void)
 		HOCTL2_C &= 0xF5;                       // Disable I2C_EN & I2C_SW_EN
 		HOSTA_C=0xFE;                               // Clear Host Status register.
 		u8SMBus3_InUsing = 0;                          // Clear smbus in used flag.
-		CLEAR_MASK(*SMBUS_CH3_TBL[u8SMBus3_Index].ConditionVar, SMBUS_CH3_TBL[u8SMBus3_Index].Conditionflag);   // clear OEM smbus service flag.
+		CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);   // clear OEM smbus service flag.
 
 		if (IS_MASK_SET(uSmbusX_Status,SMBus3_Fail)) 	// if protocol fail
 		{
-			(SMBUS_CH3_TBL[u8SMBus3_Index].errorfunc)();      // OEM error hook function
+			smb_cmd_tb_ptr->errorfunc();
 		}
 		else                                        // protocol OK
 		{
-			(SMBUS_CH3_TBL[u8SMBus3_Index].hookfunc)();       // OEM OK hook function
+			smb_cmd_tb_ptr->hookfunc();       // OEM OK hook function
 		}
 
 		CLEAR_MASK(uSmbusX_Status,SMBus3_OK);
@@ -2417,8 +2455,36 @@ void service_smbus3(void)
 //----------------------------------------------------------------------------
 void service_smbus4(void)
 {
+	UINT8 smbus_cmd;
+	UINT8 smbus_address;
+	UINT8 smbus_Bcunt;
+	UINT8 smbus_protocol;
+	UINT8 *smbus_data;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
 	if (u8SMBus4_InUsing)
 	{
+		ptr = get_smb_service_cmd(SMbusCh4,*SMBUS_CTRL_TBL[SMbusCh4].index,&table_type);
+
+		if (table_type == smb_tb)
+		{
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+			smbus_protocol = smb_cmd_tb_ptr->protocol;
+			smbus_cmd = smb_cmd_tb_ptr->cmd;
+			smbus_address = smb_cmd_tb_ptr->address;
+			smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			smbus_data = smb_cmd_tb_ptr->smbdata;
+			//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else if (table_type == i2c_tb)
+		{
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+			//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
 		CLEAR_MASK(uSmbusX_Status,SMBus4_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus4_Fail);
 
@@ -2436,7 +2502,7 @@ void service_smbus4(void)
 		else
 		{
 			/* Byte Done Status or Finish Interrupt or no any statys bit */
-			if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_ReadBlock)
+			if (smbus_protocol==Cmd_ReadBlock)
 			{
 				/*
 				 * ReadBlock Command Protocol
@@ -2446,12 +2512,12 @@ void service_smbus4(void)
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					if (u8I2C4_Wr_Len==0x00)
 					{
-						SMBus4_BlockPtr[0] = (volatile unsigned long)SMBUS_CH4_TBL[u8SMBus4_Index].smbdata;
+						SMBus4_BlockPtr[0] = (volatile unsigned long)smbus_data;
 						u8I2C4_Wr_Len = D0REG_D;
 
-						if (SMBUS_CH4_TBL[u8SMBus4_Index].Bcunt)
+						if (smbus_Bcunt)
 						{
-							u8I2C4_Wr_Len = SMBUS_CH4_TBL[u8SMBus4_Index].Bcunt;
+							u8I2C4_Wr_Len = smbus_Bcunt;
 						}
 						else if (u8I2C4_Wr_Len>32)
 						{
@@ -2509,7 +2575,7 @@ void service_smbus4(void)
 					SET_MASK(uSmbusX_Status,SMBus4_Fail);    /* SMBus fail */
 				}
 			}
-			else if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_WriteBlock)
+			else if (smbus_protocol==Cmd_WriteBlock)
 			{
 				/*
 				 * WriteBlock Command Protocol
@@ -2538,86 +2604,6 @@ void service_smbus4(void)
 					SET_MASK(uSmbusX_Status,SMBus4_Fail);    /* SMBus fail */
 				}
 			}
-			else if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_I2cCompatible)
-			{
-				/*
-				 * I2cCompatible Protocol
-				 */
-				if (IS_MASK_SET(HOSTA_D, (HOSTA_FINTR+HOSTA_BDS)))
-				{
-					/* Only Byte Done Status or Finish Interrupt bit is set. */
-					if (u8I2C4_Wr_Len)
-					{
-						//Write flow control
-						u8I2C4_Wr_Len--;
-
-						if (u8I2C4_Wr_Len != 0x00)
-						{
-							// process write
-							(volatile unsigned long)SMBus4_BlockPtr[0]++;
-							*asSMBus[3].SMBusBData = ECMEM_U8(SMBus4_BlockPtr[0]);
-							*asSMBus[3].SMBusSTA = 0xFE; 	/* clear bits */
-							SET_MASK(IER0,Int_SMBUS3);
-						}
-						else
-						{
-							if (u8I2C4_Rd_Len)
-							{
-								/* Change direction */
-								*asResetSMBusS[3].SMBusCTL2 |= 0x0C;
-								/* Set I2C_SW_EN = 1, Set I2C_SW_WAIT = 1; */
-								*asResetSMBusS[3].SMBusCTL2 &= 0xFB;
-								/* CLEAR I2C_SW_WAIT */
-
-								if (u8I2C4_Rd_Len == 1)
-								{
-									SET_MASK(*asSMBus[3].SMBusCTL, HOCTL_LABY);
-								}
-
-								*asSMBus[3].SMBusSTA = 0xFE;		/* clear bits */
-								SET_MASK(IER0,Int_SMBUS3);
-							}
-							else
-							{
-								/* Stop and set ok */
-								*asResetSMBusS[3].SMBusCTL2 &= 0xFD;    /* Disable I2C_EN */
-								*asSMBus[3].SMBusSTA = 0xFE;    	/* clear bits */
-								SET_MASK(uSmbusX_Status,SMBus4_OK);	/* SMBus protocol OK */
-							}
-						}
-					}
-					else if (u8I2C4_Rd_Len)
-					{
-						/* read flow control */
-						ECMEM_U8(SMBus4_BlockPtr2[0]) = *asSMBus[3].SMBusBData;
-						u8I2C4_Rd_Len--;
-						/* point to next address of variable */
-						(volatile unsigned long)SMBus4_BlockPtr2[0]++;
-
-						if (u8I2C4_Rd_Len == 1)
-						{
-							*asSMBus[3].SMBusSTA = 0xFE; 	/* clear bits */
-							SET_MASK(*asSMBus[3].SMBusCTL, HOCTL_LABY);
-							SET_MASK(IER0,Int_SMBUS3);
-						}
-						else if (u8I2C4_Rd_Len == 0)
-						{
-							*asSMBus[3].SMBusSTA = 0xFE; 		/* clear bits */
-							SET_MASK(uSmbusX_Status,SMBus4_OK);	/* SMBus protocol OK */
-						}
-						else
-						{
-							*asSMBus[3].SMBusSTA = 0xFE; 	/* clear bits */
-							SET_MASK(IER0,Int_SMBUS3);
-						}
-					}
-				}
-				else
-				{
-					/* No any bit is set of host status register. */
-					SET_MASK(uSmbusX_Status,SMBus4_Fail);  /* SMBus fail */
-				}
-			}
 			else
 			{
 				/*
@@ -2628,12 +2614,12 @@ void service_smbus4(void)
 				if (IS_MASK_SET(HOSTA_D, HOSTA_FINTR))
 				{
 					/* Only Finish Interrupt bit is set. */
-					*SMBUS_CH4_TBL[u8SMBus4_Index].smbdata = D0REG_D; // read data byte 1
+					*smbus_data = D0REG_D; // read data byte 1
 
-					if (SMBUS_CH4_TBL[u8SMBus4_Index].protocol==Cmd_ReadWord)
+					if (smbus_protocol==Cmd_ReadWord)
 					{
 						/* read word protocol */
-						Tmp_XPntr = SMBUS_CH4_TBL[u8SMBus4_Index].smbdata;
+						Tmp_XPntr = smbus_data;
 						Tmp_XPntr++;
 						*Tmp_XPntr=D1REG_D;            	/* read data byte 2 */
 					}
@@ -2652,27 +2638,377 @@ void service_smbus4(void)
 	if (IS_MASK_SET(uSmbusX_Status,SMBus4_Fail) || IS_MASK_SET(uSmbusX_Status,SMBus4_OK))
 	{
 		/*
-		 * SMBus protocol Fail or OK
-		 */
+		* SMBus protocol Fail or OK
+		*/
 		HOCTL2_D &= 0xF5;               /* Disable I2C_EN & I2C_SW_EN 	*/
 		HOSTA_D=0xFE;                   /* Clear Host Status register. 	*/
 		u8SMBus4_InUsing = 0;              /* Clear smbus in used flag.	*/
-		CLEAR_MASK(*SMBUS_CH4_TBL[u8SMBus4_Index].ConditionVar, SMBUS_CH4_TBL[u8SMBus4_Index].Conditionflag);
+		CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
 		/* clear OEM smbus service flag. */
 
 		if (IS_MASK_SET(uSmbusX_Status,SMBus4_Fail))
 		{
-			/* if protocol fail */
-			(SMBUS_CH4_TBL[u8SMBus4_Index].errorfunc)();	/* OEM error hook function */
+			smb_cmd_tb_ptr->errorfunc();
 		}
-		else
+		else										// protocol OK
 		{
-			/* protocol OK */
-			(SMBUS_CH4_TBL[u8SMBus4_Index].hookfunc)();    /* OEM OK hook function */
+			smb_cmd_tb_ptr->hookfunc(); 	  // OEM OK hook function
 		}
 
 		CLEAR_MASK(uSmbusX_Status,SMBus4_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus4_Fail);  	/* To clear flag */
+	}
+}
+
+#endif
+//----------------------------------------------------------------------------
+// SMBus channel 1 service function
+//----------------------------------------------------------------------------
+void service_smbusX(UINT8 channel)
+{
+	UINT8 smbus_cmd;
+	UINT8 smbus_address;
+	UINT8 smbus_Bcunt;
+	UINT8 smbus_protocol;
+	UINT8 *smbus_data;
+	UINT8 table_type;
+	const void *ptr;
+	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
+	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
+
+	if (*SMBUS_CTRL_TBL[channel].inusing)
+	{
+		ptr = get_smb_service_cmd(channel,*SMBUS_CTRL_TBL[channel].index,&table_type);
+
+		if (table_type == smb_tb)
+		{
+			smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+			smbus_protocol = smb_cmd_tb_ptr->protocol;
+			smbus_cmd = smb_cmd_tb_ptr->cmd;
+			smbus_address = smb_cmd_tb_ptr->address;
+			smbus_Bcunt = smb_cmd_tb_ptr->Bcunt;
+			smbus_data = smb_cmd_tb_ptr->smbdata;
+			//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else if (table_type == i2c_tb)
+		{
+			smbus_protocol = Cmd_I2cCompatible;
+			i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+			smbus_address = i2c_cmd_tb_ptr->address;
+			//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
+		CLEAR_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit));
+		CLEAR_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));
+
+		if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_DVER+HOSTA_BSER+HOSTA_FAIL+HOSTA_NACK+HOSTA_TMOE)))
+		{
+			/* any error */
+			if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_BSER+HOSTA_FAIL)))
+			{
+				/* Reset SMBus */
+				ResetSMBus(channel);
+			}
+
+			/* SMBus fail */
+			SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));
+		}
+		else
+		{
+			/* Byte Done Status or Finish Interrupt or no any statys bit */
+			if (smbus_protocol==Cmd_ReadBlock)
+			{
+				/*
+				 * ReadBlock Command Protocol
+				 */
+				if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_FINTR+HOSTA_BDS)))
+				{
+					/* Only Byte Done Status or Finish Interrupt bit is set. */
+					if (*SMBUS_CTRL_TBL[channel].bytecount==0x00)
+					{
+						SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)smbus_data;
+						*SMBUS_CTRL_TBL[channel].bytecount = *asSMBus[channel].SMBusData0;
+
+						if (smbus_Bcunt)
+						{
+							*SMBUS_CTRL_TBL[channel].bytecount = smbus_Bcunt;
+						}
+
+						if (*SMBUS_CTRL_TBL[channel].bytecount>32)
+						{
+							/* DB_SMBusData[] max 32 bytes */
+							*SMBUS_CTRL_TBL[channel].bytecount=32;
+						}
+
+						if (!*SMBUS_CTRL_TBL[channel].bytecount)
+						{
+							/* SMBus fail */
+							SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));
+						}
+						else
+						{
+							uACPI_EC_SMBus.SMB_BCNT = *SMBUS_CTRL_TBL[channel].bytecount;
+							u8EC_SMBusBCount = *SMBUS_CTRL_TBL[channel].bytecount;
+							/* read data1 */
+							ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]) = *asSMBus[channel].SMBusBData;
+							ECBTemp1 = *SMBUS_CTRL_TBL[channel].bytecount;
+							ECBTemp1--;
+							*SMBUS_CTRL_TBL[channel].bytecount=ECBTemp1;
+							//*SMBUS_CTRL_TBL[channel].bytecount--;
+						}
+					}
+					else
+					{
+						(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
+						ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0])=*asSMBus[channel].SMBusBData;
+						//*SMBUS_CTRL_TBL[channel].bytecount--;
+						ECBTemp1 = *SMBUS_CTRL_TBL[channel].bytecount;
+						ECBTemp1--;
+						*SMBUS_CTRL_TBL[channel].bytecount=ECBTemp1;
+
+						if (*SMBUS_CTRL_TBL[channel].bytecount==0x01)
+						{
+							SET_MASK(*asSMBus[channel].SMBusCTL,HOCTL_LABY);
+						}
+					}
+
+					if (*SMBUS_CTRL_TBL[channel].bytecount!=0x00)
+					{
+						/* Byte count isn't 0. */
+						*asSMBus[channel].SMBusSTA=0xFE;
+						SET_MASK(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag);
+					}
+					else
+					{
+						/* Byte count is 0. */
+						CLEAR_MASK(*asSMBus[channel].SMBusCTL,HOCTL_LABY);
+
+						if (IS_MASK_CLEAR(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit)))
+						{
+							/* SMBus protocol OK */
+							SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit));
+						}
+					}
+				}
+				else
+				{
+					/* No any bit is set of host status register. */
+					SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));    /* SMBus fail */
+				}
+			}
+			else if (smbus_protocol==Cmd_WriteBlock)
+			{
+				/*
+				 * WriteBlock Command Protocol
+				 */
+				if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_FINTR+HOSTA_BDS)))
+				{
+					/* Only Byte Done Status or Finish Interrupt bit is set. */
+					//*SMBUS_CTRL_TBL[channel].bytecount--;
+					ECBTemp1 = *SMBUS_CTRL_TBL[channel].bytecount;
+					ECBTemp1--;
+					*SMBUS_CTRL_TBL[channel].bytecount=ECBTemp1;
+
+					if (*SMBUS_CTRL_TBL[channel].bytecount==0x00)
+					{
+						/* SMBus protocol OK */
+						SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit));
+					}
+					else
+					{
+						(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
+						*asSMBus[channel].SMBusBData=ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+						*asSMBus[channel].SMBusSTA=0xFE;
+						SET_MASK(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag);
+					}
+				}
+				else
+				{
+					/* No any bit is set of host status register. */
+					SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));   /* SMBus fail */
+				}
+			}
+			else if (smbus_protocol==Cmd_I2cCompatible)
+			{
+				/*
+				 * I2cCompatible Protocol
+				 */
+				if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_DVER + HOSTA_BSER + HOSTA_FAIL + HOSTA_NACK + HOSTA_TMOE)))
+				{
+					/* No any bit is set of host status register. */
+					SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));  /* SMBus fail */
+				}
+				else //if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, (HOSTA_FINTR+HOSTA_BDS)))
+				{
+					if (*asSMBus[channel].SMBusSTA, HOSTA_BDS)
+					{
+						/* Only Byte Done Status or Finish Interrupt bit is set. */
+						if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len)
+						{
+							/* Write flow control */
+							ECBTemp1 = *SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len;
+							ECBTemp1--;
+							*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len = ECBTemp1;
+							//*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len--;
+
+							if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len != 0x00)
+							{
+								/* process write */
+								(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
+								*asSMBus[channel].SMBusBData = ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+								*asSMBus[channel].SMBusSTA = HOSTA_BDS; /* clear bits */
+							}
+							else
+							{
+								if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len)
+								{
+									/* Change direction */
+									*asResetSMBusS[channel].SMBusCTL2 |= 0x0C;	/* Set I2C_SW_EN = 1, Set I2C_SW_WAIT = 1; */
+
+									if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len == 1)
+									{
+										SET_MASK(*asSMBus[channel].SMBusCTL, HOCTL_LABY);
+									}
+
+									*asResetSMBusS[channel].SMBusCTL2 &= 0xFB;    /* CLEAR I2C_SW_WAIT */
+									*asSMBus[channel].SMBusSTA = HOSTA_BDS; /* clear bits */
+								}
+								else
+								{
+									*asResetSMBusS[channel].SMBusCTL2 &= 0xFD; 	// Disable I2C_EN
+									*asSMBus[channel].SMBusSTA = 0xFE;		/* clear bits */
+									SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit)); /* SMBus protocol OK */
+								}
+							}
+						}
+						else if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len)
+						{
+							/* read flow control */
+							ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0]) = *asSMBus[channel].SMBusBData;
+							//*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len--;
+							ECBTemp1 = *SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len;
+							ECBTemp1--;
+							*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len = ECBTemp1;
+							(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0]++;   /* point to next address of variable */
+
+							if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len == 1)
+							{
+								SET_MASK(*asSMBus[channel].SMBusCTL, HOCTL_LABY);
+							}
+
+							*asSMBus[channel].SMBusSTA = HOSTA_BDS;    /* clear bits */
+						}
+					}
+
+					if (*asSMBus[channel].SMBusSTA, HOSTA_FINTR)
+					{
+						if ((*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len==0)&&(*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len == 0))
+						{
+							*asResetSMBusS[channel].SMBusCTL2 &= 0xFD;	/* Disable I2C_EN */
+							*asSMBus[channel].SMBusSTA = 0xFE;		/* clear bits */
+							SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit)); /* SMBus protocol OK */
+							//}else if(*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len!=0)
+							//{
+							//	SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));  /* SMBus fail */
+						}
+						else
+						{
+							SET_MASK(*asSMBus[channel].SMBusIER,asSMBus[channel].IERFlag);
+						}
+					}
+					else
+					{
+						SET_MASK(*asSMBus[channel].SMBusIER,asSMBus[channel].IERFlag);
+					}
+				}
+			}
+			else
+			{
+				/*
+				 * SendByte / RecvByte Command Protocol
+				 * ReadByte / WriteByte Command Protocol
+				 * ReadWord / WriteWord Command Protocol
+				 */
+				if (IS_MASK_SET(*asSMBus[channel].SMBusSTA, HOSTA_FINTR))
+				{
+					/* Only Finish Interrupt bit is set. */
+					*smbus_data = *asSMBus[channel].SMBusData0; 	/* read data byte 1 */
+
+					if (smbus_protocol==Cmd_ReadWord)
+					{
+						/* read word protocol */
+						Tmp_XPntr = smbus_data;
+						Tmp_XPntr++;
+						*Tmp_XPntr=*asSMBus[channel].SMBusData1;           	/* read data byte 2 */
+					}
+
+					SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit)); /* SMBus protocol OK */
+				}
+				else
+				{
+					/* No any bit is set of host status register. */
+					SET_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));  /* SMBus protocol Fail */
+				}
+			}
+		}
+	}
+
+	if (IS_MASK_SET(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit)) || IS_MASK_SET(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].ok_bit)))
+	{
+		/*
+		 * SMBus protocol Fail or OK
+		 */
+		*asResetSMBusS[channel].SMBusCTL2 &= 0xF5;        		/* Disable I2C_EN & I2C_SW_EN */
+		*asSMBus[channel].SMBusSTA=0xFE;                   /* Clear Host Status register. */
+		*SMBUS_CTRL_TBL[channel].inusing = 0;              /* Clear smbus in used flag. */
+
+		if (table_type == smb_tb)
+		{
+			CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		}
+		else
+		{
+			CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		}
+
+		/* clear OEM smbus service flag. */
+
+		if (IS_MASK_SET(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit))) 		/* if protocol fail */
+		{
+			if (table_type == smb_tb)
+			{
+				smb_cmd_tb_ptr->errorfunc();
+			}
+			else
+			{
+				i2c_cmd_tb_ptr->errorfunc();
+			}
+		}
+		else
+		{
+			/* protocol OK */
+			if ((channel==SmBat_Ch)&&(smbus_address==SmBat_Addr))
+			{
+				clear_bat1_fail_counter();
+			}
+
+			if (table_type == smb_tb)
+			{
+				smb_cmd_tb_ptr->hookfunc();
+			}
+			else
+			{
+				i2c_cmd_tb_ptr->hookfunc();    /* OEM OK hook function */
+			}
+		}
+
+		if (table_type == i2c_tb)
+		{
+			SMBus_CenterI2cBufLock = 0;
+		}
+
+		CLEAR_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,SMBUS_CENTER_RESULT_TB[channel].ok_bit);
+		CLEAR_MASK(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit));/* To clear flag */
 	}
 }
 
@@ -2686,7 +3022,13 @@ UINT8 CheckSMBusNeedService(void)
 	if ((u8Service_SMBus1==SMBus_NeedService)
 			||(u8Service_SMBus2==SMBus_NeedService)
 			||(u8Service_SMBus3==SMBus_NeedService)
-			||(u8Service_SMBus4==SMBus_NeedService))
+#ifdef SMBUS4_SUPPORT
+			||(u8Service_SMBus4==SMBus_NeedService)
+#endif
+#ifdef SMBUS5_SUPPORT
+			||(u8Service_SMBus5==SMBus_NeedService)
+#endif
+	   )
 	{
 		return (SMBus_NeedService);
 	}

@@ -2153,12 +2153,12 @@ const UINT8 sskey3_80_table[] =
 void CheckKBS3Wake(void)
 {
 	SET_MASK(u8Sys_Wake_Source,kbd_wake);
-	#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERNSTANDBY_S3
 	WakeUpReasonFIFO(u8Sys_Wake_Source);
 	PulseSBPowerButton(T_MS_WAKE_AMD);
-	#else
+#else
 	PulseSBPowerButton(T_MS_WAKE);
-	#endif
+#endif
 }
 
 
@@ -2372,12 +2372,13 @@ BYTE Hook_calc_index_comb_BIT7(void)
 void Hook_Control_Effect_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &LAlt)
 	{
 		SET_MASK(US4_Special_key,US4_LALT_Make);
 	}
-	#endif
+
+#endif
 	//OEM_IN_KERNAL
 }
 
@@ -2419,12 +2420,14 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 	}
 	else
 	{
-		#if 0
+#if 0
+
 		if (state &LAlt)
 		{
 			CLEAR_MASK(US4_Special_key,US4_LALT_Make);
 		}
-		#endif
+
+#endif
 	}
 
 	//OEM_IN_KERNAL
@@ -2433,12 +2436,13 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 void Hook_Control_Effect_E0_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &RAlt)
 	{
 		SET_MASK(US4_Special_key,US4_RALT_Make);
 	}
-	#endif
+
+#endif
 	//OEM_IN_KERNAL
 }
 
@@ -2448,12 +2452,13 @@ void Hook_Control_Effect_E0_KeyMake(BYTE state)
 void Hook_Control_Effect_E0_KeyBreak(BYTE state)
 {
 	//OEM_IN_KERNAL
-	#if 0
+#if 0
 	if (state &RAlt)
 	{
 		CLEAR_MASK(US4_Special_key,US4_RALT_Make);
 	}
-	#endif
+
+#endif
 	//OEM_IN_KERNAL
 }
 

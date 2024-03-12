@@ -831,7 +831,7 @@ void PECI_SETPL2Watts(UINT16 watts)
 	//--------------------------------------------
 	// if use Prochot GPIO to reduce performance!!
 	//--------------------------------------------
-//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
+	//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
 	//--------------------------------------------
 	// if use Prochot Duty to reduce performance!!
 	//--------------------------------------------
@@ -1743,7 +1743,7 @@ void PECI_PowerCtrlAlgorithm(void)
 				//--------------------------------------------
 				// if use Prochot GPIO to reduce performance!!
 				//--------------------------------------------
-//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
+				//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
 				//--------------------------------------------
 				// if use Prochot Duty to reduce performance!!
 				//--------------------------------------------

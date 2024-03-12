@@ -1222,9 +1222,9 @@ void lpm_get_alternate_modes(void)
 	UINT8 recipient = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x07;
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[1] & 0x7F) - 1;
 	UINT8 alt_mode_offset = pPPM.pUCSI->stControl.pCmdSpec[2];
-	#if DEBUG_TIPDFW
+#if DEBUG_TIPDFW
 	UINT8 num_alt_mode = (pPPM.pUCSI->stControl.pCmdSpec[3] & 0x03) + 1;
-	#endif
+#endif
 	UINT8 svid[2];
 	UINT16 temp_svid;
 	//UINT8 PD_Status;
@@ -1300,6 +1300,7 @@ void lpm_get_alternate_modes(void)
 			pd_ucsi_cmd_wait_set(con_num);
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait1;
 		}
+
 		break;
 
 	case ti_get_alt_mode_wait1:
@@ -1526,17 +1527,13 @@ void lpm_get_pdos(void)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	UINT8 partner = (pPPM.pUCSI->stControl.pCmdSpec[0] >> 7);
 	UINT8 offset = pPPM.pUCSI->stControl.pCmdSpec[1];
-
-	#if DEBUG_TIPDFW
+#if DEBUG_TIPDFW
 	UINT8 num = (pPPM.pUCSI->stControl.pCmdSpec[2] & 0x03) + 1;
-	#endif
-
+#endif
 	UINT8 source_or_sink = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 2) & 0x01;
-
-	#if DEBUG_TIPDFW
+#if DEBUG_TIPDFW
 	UINT8 type = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 3) & 0x03;
-	#endif
-
+#endif
 	UINT8 Read_Cnt;
 	TIPD_RamDebug(0xF1);
 	TIPD_RamDebug(con_num);

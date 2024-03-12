@@ -1737,39 +1737,36 @@ void Hook_Setup_CA_reg(void)
 void Hook_Setup_29_reg(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
-//	if(u8PowerState_Now==0)
+	//	if(u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
 		apml_WACnt1=2;
 	}
 #else
-
 #endif
 }
 
 void Hook_Setup_2A_reg(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
-//	if(u8PowerState_Now==0)
+	//	if(u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
 		apml_WACnt1=2;
 	}
 #else
-
 #endif
 }
 
 void Hook_Setup_2B_reg(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
-//	if(u8PowerState_Now==0)
+	//	if(u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
 		apml_WACnt1=2;
 	}
 #else
-
 #endif
 }
 

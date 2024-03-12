@@ -487,10 +487,10 @@ void LPMRTC_TimerSet(UINT8 Command)
 	{
 		for (k = 0 ; k < len ; k++)
 		{
-			i2C_Ch2WrBuf[k] = ParamPoint[i+k];
+			I2C_WR_BUFFER[k] = ParamPoint[i+k];
 		}
 
-		if (!I2CCompatibleWrite2Read(CMOS_TIMER_SMB_CHN,CMOS_TIMER_SMB_ADDR,len,&i2C_Ch2WrBuf[0],0,&i2C_Ch2RdBuf[0]))
+		if (!I2CCompatibleWrite2Read(CMOS_TIMER_SMB_CHN,CMOS_TIMER_SMB_ADDR,len,&I2C_WR_BUFFER[0],0,&I2C_RD_BUFFER[0]))
 		{
 			//ret = 0;
 			//return ret;

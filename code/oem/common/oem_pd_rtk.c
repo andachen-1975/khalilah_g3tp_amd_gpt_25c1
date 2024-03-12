@@ -352,7 +352,7 @@ static UINT8 i2c_rt_have_received_Alert(UINT8 portnum_on_vendor_pd)
  *			sourcing Vconn(0)
  *		b[6] PD responsible for VCONN : Indicates that whether the port is
  *			responsible for sourcing Vconn
- *		b[7] PD AMS in Progress : 0?E_xx_Ready / 1?D AMS in Progress
+ *		b[7] PD AMS in Progress : 0??淳_xx_Ready / 1??涼 AMS in Progress
  * B[12] =
  * 		b[3:0] Last or current PD AMS : 0x01-Power Role Swap / 0x02-Data Role Swap
  * 			/ 0x03-Vconn Swap / 0x04-Power Negotiation / 0x06-Soft Reset
@@ -1799,15 +1799,15 @@ static void rt_lpm_get_current_cam(UINT8 portnum_on_vendor_pd)
  * This command is UCSI standard defined command, used to get source or sink
  * PDO of TCPM port or its port partner.
  *
- * If port partner? PDO has not been received, the GET_PDO fails and PPM may
+ * If port partner?謒?PDO has not been received, the GET_PDO fails and PPM may
  * trigger port to initialize a PD AMS
  *
  * command [0] = 0x0E
  * command [1] = 0x03 (write data length)
  * data [0] = 0x10 (sub command)
  * data [1] = 0x00 (port number)
- * data [2] = 	PDO Type b[0] : 0?ink PD / 1?ource PDO
- * 				PDO b[1] : 0?CPM PDO / 1?CPM Port Partner PDO
+ * data [2] = 	PDO Type b[0] : 0??痣nk PD / 1??發urce PDO
+ * 				PDO b[1] : 0??詆PM PDO / 1??詆PM Port Partner PDO
  * 				PDO Offset b[4:2] : Offset of PDO
  * 				Number of PDOs b[7:5] : Number of PDOs
  */
@@ -3008,7 +3008,7 @@ static UINT8 rt_PD_mux_reset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_p
 /*
  * SEND_VDM :
  * This request instructs TCPM to send a VDM to the one of three possible
- * recipients (SOP, SOP??or SOP?? attached to the TCPM.
+ * recipients (SOP, SOP??or SOP?謕? attached to the TCPM.
  * command [0] = 0x08
  * command [1] = 2 + 4 *(N+1)
  * data [0] = 0x19 (sub command)
@@ -3178,7 +3178,7 @@ static UINT8 rt_PD_getvdm(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
 		{
 			//+ modify_ucsi_function>>
-			//				if ((i2C_Ch3RdBuf[0]&0x03) == rt_i2c_command_finish_success)   		// success
+			//				if ((PD_I2C_Read_Buffer[0]&0x03) == rt_i2c_command_finish_success)   		// success
 			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)   		// success
 			{
 				if (s->fbit.length)
@@ -3190,7 +3190,7 @@ static UINT8 rt_PD_getvdm(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 					return lpm_oem_func_finish;
 				}
 			}
-			//				else if ((i2C_Ch3RdBuf[0]&0x03) == rt_i2c_command_finish_error)   // Error
+			//				else if ((PD_I2C_Read_Buffer[0]&0x03) == rt_i2c_command_finish_error)   // Error
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)   // Error
 			{
 				// add_p2p_function>>
@@ -3339,7 +3339,7 @@ static UINT8 rt_PD_SetPwrSwitch(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tota
  * data [0] = 0x9A (sub command)
  * data [1] = 0x00 (port number)
  * data [2] = Number of VDOs b[2:0] :
- * 			  VDO Origin b[3] : 0?ort VDO / 1?ort Partner VDO
+ * 			  VDO Origin b[3] : 0??牽rt VDO / 1??牽rt Partner VDO
  * data [3] = VDO1 Type
  * data [4] = VDO2 Type
  */
@@ -3678,7 +3678,7 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
  * data [0] = 0x03 (sub command)
  * data [1] = 0x00 (port number)
  * data [2] = 	PDO Number b[2:0] :
- * 				PDO Type b[3] : 0?ink PDO of TCPM / 1?ource PDO of TCPM
+ * 				PDO Type b[3] : 0??痣nk PDO of TCPM / 1??發urce PDO of TCPM
  * data [6:3] = PDO1
  * data [10:7] = PDO2
  */

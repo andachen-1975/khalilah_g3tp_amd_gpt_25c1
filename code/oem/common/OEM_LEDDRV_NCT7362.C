@@ -65,13 +65,13 @@ void NCT7362_led_init(void)
 	SET_MASK(LED_DRIVER, NCT7362Y_INIT);
 	SET_MASK(LED_DRIVER, NCT7362Y_STOP);
 	/* Setup polarity of GPIO #0 */
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO0_DOUT_POL;
-	i2C_Ch2WrBuf[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO0_DOUT_POL;
+	I2C_WR_BUFFER[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	/* Setup polarity of GPIO #1 */
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO1_DOUT_POL;
-	i2C_Ch2WrBuf[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DOUT_POL;
+	I2C_WR_BUFFER[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 
 	switch (u8ColorMode)
 	{
@@ -89,10 +89,10 @@ void NCT7362_led_init(void)
 			//=======================
 			for (i=0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
 			{
-				i2C_Ch2WrBuf[0] = NCT_Led_4Zone_Controltable[i];
-				i2C_Ch2WrBuf[1] = 0xFF;
+				I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
+				I2C_WR_BUFFER[1] = 0xFF;
 
-				if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0))
+				if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0))
 				{
 					CLEAR_MASK(LED_DRIVER, NCT7362Y_INIT);
 				}
@@ -190,32 +190,32 @@ void NCT7362_led_on_off(void)
 {
 	KbledRamDebug(0x16);
 	/*
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO0_DIR;
-	i2C_Ch2WrBuf[1] = 0x00;	// SET PWM0 ~ 7 EN
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO0_DIR;
+	I2C_WR_BUFFER[1] = 0x00;	// SET PWM0 ~ 7 EN
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	*/
 	// PWM  Enable Register
-	i2C_Ch2WrBuf[0] = NCT7362_REG_EN_PWM0;
-	i2C_Ch2WrBuf[1] = 0xFF;	// SET PWM0 ~ 7 EN
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-	i2C_Ch2WrBuf[0] = NCT7362_REG_EN_PWM1;
-	i2C_Ch2WrBuf[1] = 0x0F;	// SET PWM8 ~ 11 EN
+	I2C_WR_BUFFER[0] = NCT7362_REG_EN_PWM0;
+	I2C_WR_BUFFER[1] = 0xFF;	// SET PWM0 ~ 7 EN
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_EN_PWM1;
+	I2C_WR_BUFFER[1] = 0x0F;	// SET PWM8 ~ 11 EN
 
-	if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0))
+	if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0))
 	{
 		CLEAR_MASK(LED_DRIVER, NCT7362Y_INIT);
 	}
 
 	// GPIO function configuration Register
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL0;
-	i2C_Ch2WrBuf[1] = 0x55;	// GPIO 0/1/2/3 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL1;
-	i2C_Ch2WrBuf[1] = 0x55;	// GPIO 4/5/6/7 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL2;
-	i2C_Ch2WrBuf[1] = 0x55;	// GPIO 10/11/12/13 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL0;
+	I2C_WR_BUFFER[1] = 0x55;	// GPIO 0/1/2/3 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL1;
+	I2C_WR_BUFFER[1] = 0x55;	// GPIO 4/5/6/7 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL2;
+	I2C_WR_BUFFER[1] = 0x55;	// GPIO 10/11/12/13 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	KbledRamDebug(0x17);
 }
 
@@ -249,10 +249,10 @@ void NCT7362_LedWmiMode4Pattern(void)
 	{
 		// all default. 21K
 		//SET PWM11 (FSCPxDUTY)
-		i2C_Ch2WrBuf[0] = NCT_Led_4Zone_Controltable[i];
-		i2C_Ch2WrBuf[1] = ~(ColorZone[i]);
+		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
+		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
 
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0))
+		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0))
 		{
 			CLEAR_MASK(LED_DRIVER, NCT7362Y_INIT);
 		}
@@ -274,10 +274,10 @@ void NCT7362_Clear_AllLedbuffer(void)
 
 	for (i=0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
 	{
-		i2C_Ch2WrBuf[0] = NCT_Led_4Zone_Controltable[i];
-		i2C_Ch2WrBuf[1] = 0xFF;
+		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
+		I2C_WR_BUFFER[1] = 0xFF;
 
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0))
+		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0))
 		{
 			CLEAR_MASK(LED_DRIVER, NCT7362Y_INIT);
 		}
@@ -331,65 +331,65 @@ void NCT7362_New_Factory_4Zone_Control(void)
 	//=======================
 	//SET PWM0 (FSCPxDUTY)	R
 	NCT7362_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[0] = NCT_Zone1_Red;
-	i2C_Ch2WrBuf[1] = Red;		// duty 0x7F+1 / 256	50%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone1_Red;
+	I2C_WR_BUFFER[1] = Red;		// duty 0x7F+1 / 256	50%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM1 (FSCPxDUTY)	G
-	i2C_Ch2WrBuf[0] = NCT_Zone1_Green;
-	i2C_Ch2WrBuf[1] = Green;	// duty 0xC0+1 / 256	75%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone1_Green;
+	I2C_WR_BUFFER[1] = Green;	// duty 0xC0+1 / 256	75%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM2 (FSCPxDUTY)	B
-	i2C_Ch2WrBuf[0] = NCT_Zone1_Blue;
-	i2C_Ch2WrBuf[1] = Blue;	// duty 0xC0+1 / 256	25%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone1_Blue;
+	I2C_WR_BUFFER[1] = Blue;	// duty 0xC0+1 / 256	25%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//=======================
 	//		ZONE 2
 	//=======================
 	//SET PWM3 (FSCPxDUTY)	R
 	NCT7362_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[0] = NCT_Zone2_Red;
-	i2C_Ch2WrBuf[1] = Red;		// duty 0x7F+1 / 256	50%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone2_Red;
+	I2C_WR_BUFFER[1] = Red;		// duty 0x7F+1 / 256	50%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM4 (FSCPxDUTY)	G
-	i2C_Ch2WrBuf[0] = NCT_Zone2_Green;
-	i2C_Ch2WrBuf[1] = Green;	// duty 0xC0+1 / 256	75%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone2_Green;
+	I2C_WR_BUFFER[1] = Green;	// duty 0xC0+1 / 256	75%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM5 (FSCPxDUTY)	B
-	i2C_Ch2WrBuf[0] = NCT_Zone2_Blue;
-	i2C_Ch2WrBuf[1] = Blue;	// duty 0xC0+1 / 256	25%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone2_Blue;
+	I2C_WR_BUFFER[1] = Blue;	// duty 0xC0+1 / 256	25%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//=======================
 	//		ZONE 3
 	//=======================
 	//SET PWM6 (FSCPxDUTY)	R
 	NCT7362_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[0] = NCT_Zone3_Red;
-	i2C_Ch2WrBuf[1] = Red;		// duty 0x7F+1 / 256	50%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone3_Red;
+	I2C_WR_BUFFER[1] = Red;		// duty 0x7F+1 / 256	50%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM7 (FSCPxDUTY)	G
-	i2C_Ch2WrBuf[0] = NCT_Zone3_Green;
-	i2C_Ch2WrBuf[1] = Green;	// duty 0xC0+1 / 256	75%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone3_Green;
+	I2C_WR_BUFFER[1] = Green;	// duty 0xC0+1 / 256	75%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM8 (FSCPxDUTY)	B
-	i2C_Ch2WrBuf[0] = NCT_Zone3_Blue;
-	i2C_Ch2WrBuf[1] = Blue;	// duty 0xC0+1 / 256	25%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone3_Blue;
+	I2C_WR_BUFFER[1] = Blue;	// duty 0xC0+1 / 256	25%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//=======================
 	//		ZONE 4
 	//=======================
 	//SET PWM9 (FSCPxDUTY)	R
 	NCT7362_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
-	i2C_Ch2WrBuf[0] = NCT_Zone4_Red;
-	i2C_Ch2WrBuf[1] = Red;		// duty 0x7F+1 / 256	50%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone4_Red;
+	I2C_WR_BUFFER[1] = Red;		// duty 0x7F+1 / 256	50%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM10 (FSCPxDUTY)	G
-	i2C_Ch2WrBuf[0] = NCT_Zone4_Green;
-	i2C_Ch2WrBuf[1] = Green;	// duty 0xC0+1 / 256	75%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone4_Green;
+	I2C_WR_BUFFER[1] = Green;	// duty 0xC0+1 / 256	75%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM11 (FSCPxDUTY)	B
-	i2C_Ch2WrBuf[0] = NCT_Zone4_Blue;
-	i2C_Ch2WrBuf[1] = Blue;	// duty 0xC0+1 / 256	25%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT_Zone4_Blue;
+	I2C_WR_BUFFER[1] = Blue;	// duty 0xC0+1 / 256	25%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	KbledRamDebug(0x1F);
 }
 
@@ -422,10 +422,10 @@ void NCT7362_factory_lighting4Zone_control_zone(UINT8 Red, UINT8 Green, UINT8 Bl
 	//=======================
 	for (i=0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
 	{
-		i2C_Ch2WrBuf[0] = NCT_Led_4Zone_Controltable[i];
-		i2C_Ch2WrBuf[1] = ~(ColorZone[i]);
+		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
+		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
 
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0))
+		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0))
 		{
 			CLEAR_MASK(LED_DRIVER, NCT7362Y_INIT);
 		}
@@ -503,39 +503,39 @@ void NCT7362_Test(void)
 	{
 		// all default. 21K
 		//SET PWM11 (FSCPxDUTY)
-		i2C_Ch2WrBuf[0] = i;
-		i2C_Ch2WrBuf[1] = Test_RAM5;	// duty 0x7F+1 / 256  50%
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = i;
+		I2C_WR_BUFFER[1] = Test_RAM5;	// duty 0x7F+1 / 256  50%
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	}
 
 	/*
 	// all default. 21K
 	//SET PWM11 (FSCPxDUTY)
-	i2C_Ch2WrBuf[0] = 0xA6;
-	i2C_Ch2WrBuf[1] = 0x00;	// duty 0x7F+1 / 256  50%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0xA6;
+	I2C_WR_BUFFER[1] = 0x00;	// duty 0x7F+1 / 256  50%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM12 (FSCPxDUTY)
-	i2C_Ch2WrBuf[0] = 0xA8;
-	i2C_Ch2WrBuf[1] = 0x00;	// duty 0xC0+1 / 256	75%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0xA8;
+	I2C_WR_BUFFER[1] = 0x00;	// duty 0xC0+1 / 256	75%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	//SET PWM13 (FSCPxDUTY)
-	i2C_Ch2WrBuf[0] = 0xAA;
-	i2C_Ch2WrBuf[1] = 0x00;	// duty 0xC0+1 / 256	25%
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = 0xAA;
+	I2C_WR_BUFFER[1] = 0x00;	// duty 0xC0+1 / 256	25%
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	*/
 	//set gpio mode
 	//GPIO13	Blue ->SET PWM11
 	//GPIO14	Green->SET PWM12
 	//GPIO15	Red	->SET PWM	13
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL2;
-	i2C_Ch2WrBuf[1] = 0x40;	// GPIO 13 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-	i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL3;
-	i2C_Ch2WrBuf[1] = 0x05;	// GPIO 14,15 = PWM
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-	i2C_Ch2WrBuf[0] = NCT7362_REG_EN_PWM1;
-	i2C_Ch2WrBuf[1] = 0x38;	// SET PWM11 12 13 EN
-	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL2;
+	I2C_WR_BUFFER[1] = 0x40;	// GPIO 13 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL3;
+	I2C_WR_BUFFER[1] = 0x05;	// GPIO 14,15 = PWM
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+	I2C_WR_BUFFER[0] = NCT7362_REG_EN_PWM1;
+	I2C_WR_BUFFER[1] = 0x38;	// SET PWM11 12 13 EN
+	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 }
 
 #endif // #if 0
@@ -556,40 +556,40 @@ void NCT7362_Test(void)
 		//GPIO11: Blue
 		//GPIO12: Green->SET PWM10
 		//GPIO13: Red	->SET PWM11
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL2;
-		i2C_Ch2WrBuf[1] = 0x50;	// SET 13 12 PWM , 11 GPIO
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO1_DIR;
-		i2C_Ch2WrBuf[1] = 0xFD;	// SET 11 GPIO	11111101
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-		i2C_Ch2WrBuf[0] = NCT7362_REG_EN_PWM1;
-		i2C_Ch2WrBuf[1] = 0x0C;	// SET PWM10 11 EN
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL2;
+		I2C_WR_BUFFER[1] = 0x50;	// SET 13 12 PWM , 11 GPIO
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DIR;
+		I2C_WR_BUFFER[1] = 0xFD;	// SET 11 GPIO	11111101
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_EN_PWM1;
+		I2C_WR_BUFFER[1] = 0x0C;	// SET PWM10 11 EN
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//FSCPxCFG
 		//use default  : PWM resolution is 1/256, duty control by (FSCPxDUTY),PWM output is not inverse
-		i2C_Ch2WrBuf[0] = 0xB0+5;
-		i2C_Ch2WrBuf[1] = 0x44;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = 0xB0+5;
+		I2C_WR_BUFFER[1] = 0x44;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//FSCPxDIV
 		//use default  : PWM freq = 21K?
-		i2C_Ch2WrBuf[0] = 0xA5;
-		i2C_Ch2WrBuf[1] = 0x02;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-		i2C_Ch2WrBuf[0] = 0xA7;
-		i2C_Ch2WrBuf[1] = 0x02;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = 0xA5;
+		I2C_WR_BUFFER[1] = 0x02;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+		I2C_WR_BUFFER[0] = 0xA7;
+		I2C_WR_BUFFER[1] = 0x02;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//SET PWM10 (FSCPxDUTY)
-		i2C_Ch2WrBuf[0] = 0xA4;
-		i2C_Ch2WrBuf[1] = 0x7F;	// duty 0x7F+1 / 256  50%
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = 0xA4;
+		I2C_WR_BUFFER[1] = 0x7F;	// duty 0x7F+1 / 256  50%
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//SET PWM11 (FSCPxDUTY)
-		i2C_Ch2WrBuf[0] = 0xA6;
-		i2C_Ch2WrBuf[1] = 0xC0;	// duty 0xC0+1 / 256	75%
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = 0xA6;
+		I2C_WR_BUFFER[1] = 0xC0;	// duty 0xC0+1 / 256	75%
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//SET GPIO11 OUTPUT HIGH
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO1_DOUT;
-		i2C_Ch2WrBuf[1] = 0x02;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DOUT;
+		I2C_WR_BUFFER[1] = 0x02;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	}
 
 	if (StevenTest1 == 2)
@@ -598,16 +598,16 @@ void NCT7362_Test(void)
 		//GPIO11: Blue
 		//GPIO12: Green
 		//GPIO13: Red
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO_SEL2;
-		i2C_Ch2WrBuf[1] = 0x00;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO1_DIR;
-		i2C_Ch2WrBuf[1] = 0xF1;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO_SEL2;
+		I2C_WR_BUFFER[1] = 0x00;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DIR;
+		I2C_WR_BUFFER[1] = 0xF1;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 		//SET GPIO11 OUTPUT HIGH
-		i2C_Ch2WrBuf[0] = NCT7362_REG_GPIO1_DOUT;
-		i2C_Ch2WrBuf[1] = StevenTest2;
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &i2C_Ch2WrBuf[0], 0, 0);
+		I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DOUT;
+		I2C_WR_BUFFER[1] = StevenTest2;
+		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR,2, &I2C_WR_BUFFER[0], 0, 0);
 	}
 }
 #endif // #if 0
