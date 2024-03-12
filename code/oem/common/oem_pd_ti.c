@@ -603,17 +603,11 @@ void TiPDSetPortRole(void)
 				if (asPDDataS[u8_pd_port].BC12_Status.field.SetPortRole == PD_PORT_SINK)
 				{
 					asPDDataS[u8_pd_port].BC12_Status.field.SetPortRole = PD_PORT_DRP;
-					Check_PD_BC12(u8_pd_port);
+					TiCheck_PD_BC12(u8_pd_port);
 				}
 			}
 		}
 	}
-}
-
-
-
-
-
 }
 
 #if (TYPEC_PD_ROMLESS)
@@ -936,8 +930,7 @@ UINT8 TiPDSetPowerDisable(UINT8 Port_Num)
 
 UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 {
-	BYTE ret=0xFF;
-	
+
 	if (Port_Num>=PD_PortAll)
 	{
 		return FALSE;
@@ -955,7 +948,7 @@ UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 		return FALSE;
 	}
 #endif
-	
+
 	if (Port_Num == PD_Port1)
 	{
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
@@ -991,7 +984,7 @@ UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 			}
 			else
 			{
-				
+
 				if(PD_SRDY_Retry[Port_Num] == 0)
 				{
 					return TRUE;
@@ -1064,7 +1057,7 @@ UINT8 PD_GetBootMode(UINT8 Port_Num)
 		else if ((PD_I2C_Read_Buffer[0]=='B') &&(PD_I2C_Read_Buffer[1]=='O')&&(PD_I2C_Read_Buffer[2]=='O')&&(PD_I2C_Read_Buffer[3]=='T'))
 		{
 		}
-		else if ((PD_I2C_Read_Buffer[0]=='P') &&(PD_I2C_Read_Buffer[1]=='T')&&(PD_I2C_Read_Buffer[2]=='C')&&(PD_I2C_Read_Buffer[2]=='H'))
+		else if (((PD_I2C_Read_Buffer[0]=='P') &&(PD_I2C_Read_Buffer[1]=='T'))&&((PD_I2C_Read_Buffer[2]=='C')&&(PD_I2C_Read_Buffer[2]=='H')))
 		{
 			// PD in PATCH mode (65988)
 			// Do Other init Process?
@@ -1419,8 +1412,8 @@ void PD_Init_Var(BYTE PortN,BYTE all)
 	asPDDataS[PortN].Status1 = 0x00;
 	asPDDataS[PortN].Status2 = 0x00;
 	asPDDataS[PortN].Status3 = 0x00;
-	CLEAR_MASK(bAdpSourcePort, (Source_PD_Port1 << PortN));
-	
+	CLEAR_MASK(u8Adp_Source_Port, (source_pd_port1 << PortN));
+
 	asPDDataS[PortN].Status4 = 0x00;
 	asPDDataS[PortN].DataStat = 0x00;
 	asPDDataS[PortN].SVID = 0x00;
@@ -1429,7 +1422,7 @@ void PD_Init_Var(BYTE PortN,BYTE all)
 	asPDDataS[PortN].ContractWatt = 0x00;
 	asPDDataS[PortN].BC12Current = 0x00;
 	asPDDataS[PortN].FAStat = 0x00;
-	PDWDTCnt = 10;
+	u8PD_WDT_Timer = 10;
 #if (Support_HP_ADP_PDO_SELECT)
 	CLEAR_MASK(hp_pd_adp_selcet[PortN],get_pdo_list+get_active_pdo+get_svid_flg+allow_send_SRDY+check_complete_flg);
 #endif
@@ -1446,6 +1439,7 @@ void PD_Init_Var(BYTE PortN,BYTE all)
 	}
 }
 
+#if 0
 void PD_Init_Var(UINT8 PortN,UINT8 all)
 {
 	if (all)
@@ -1469,7 +1463,7 @@ void PD_Init_Var(UINT8 PortN,UINT8 all)
 	u8PD_WDT_Timer = 10;
 	PD_FAStatus[PortN] = 0;
 }
-
+#endif
 //Data Status register (0x5F) change
 BYTE PD_Get4ccCmdRet(BYTE Port_Num)
 {
@@ -1488,7 +1482,7 @@ BYTE PD_Get4ccCmdRet(BYTE Port_Num)
 			i2C_Ch3WrBuf[0] = TPS65988_REG_DATA1;
 		}
 
-		if (I2CCompatibleWrite2Read(SmPD_Ch,asPDConfigS[Port_Num].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
+		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_Num].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
 		{
 			if (i2C_Ch3RdBuf[1]==0x00)
 			{
@@ -1500,6 +1494,7 @@ BYTE PD_Get4ccCmdRet(BYTE Port_Num)
 			}
 		}
 	}
+	return TRUE;
 }
 
 void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
@@ -1576,7 +1571,7 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 		PD_Get4ccCmdRet(PortN);
 	}
 
-	
+
 #if (HP_ALT_MODE_SUPPORT)
 
 	if (IS_MASK_SET(PD_IntRBuf[7],BIT0))
@@ -1707,12 +1702,12 @@ void PD_Port_Init(UINT8 Port_Num)
 
 					SET_MASK(asPDDataS[Port_Num].Status0,PdRunInNormal+PdRunInit);
 					asPDCntS[Port_Num].InitRetry = 0;
-					
+
 #if (Sup_EPR_Change)
 					SET_MASK(PD_MISC2, PD_Set_Sup_EPR);	// Init SPR - EPR.
 					SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
-#endif //(Sup_EPR_Change)					
-					
+#endif //(Sup_EPR_Change)
+
 #if (HP_ALT_MODE_SUPPORT)
 					PD_ClearHPALTVariables(Port_Num);
 					asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.byte = 0;
@@ -1721,12 +1716,12 @@ void PD_Port_Init(UINT8 Port_Num)
 				}
 			}
 #if (Spport_Set_PD_UPbit_2)	//HJ001 check it again.
-			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, &i2C_Ch3RdBuf[0],0)) // Reg 0x51
+			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, &i2C_Ch3RdBuf[0],0)) // Reg 0x51
 			{
 				i2C_Ch3RdBuf[1] &= 0xFC;
 				i2C_Ch3RdBuf[1] |= 0x02;
 
-				if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, &i2C_Ch3RdBuf[0],4,0))
+				if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, &i2C_Ch3RdBuf[0],4,0))
 				{
 				}
 			}
@@ -1988,7 +1983,7 @@ void Oem_Pd_WdtMonitor(void)
 	}
 }
 
-void Check_PD_BC12(UINT8 Port)
+void TiCheck_PD_BC12(UINT8 Port)
 {
 	UINT8 ada = 0;
 	UINT8 pdredetect = 0;
@@ -2192,7 +2187,7 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 	}
 }
 
-void PD_Check_Smart_Ada(UINT8 Port)
+static void PD_Check_Smart_Ada(UINT8 Port)
 {
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat,PD_Ada))
 	{
@@ -2331,11 +2326,12 @@ void PD_Check_Smart_Ada(UINT8 Port)
 
 static void Oem_Pd_CheckPortPwr(void)
 {
-	UINT8 u8_pd_port,pd_dev;
+	UINT8 u8_pd_port;
 	UINT8 PortPowerWatt = 0;
 	WORD PortPowerVolt = 0;
 	WORD PortPowerCurrent = 0;
 	UINT8 PortNum = 0;
+//	UINT8 pd_dev;
 
 	if (u8PD_Init_Timer)
 	{
@@ -2365,7 +2361,7 @@ static void Oem_Pd_CheckPortPwr(void)
 						SET_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Hp);
 					}
 
-					Check_PD_BC12(u8_pd_port);
+					TiCheck_PD_BC12(u8_pd_port);
 					PD_Check_Smart_Ada(u8_pd_port);
 				}
 			}
@@ -2433,7 +2429,7 @@ static void Oem_Pd_CheckPortPwr(void)
 			}
 		}
 	}
-	
+
 #if (Spport_Set_PD_UPbit_2)
 #if (PD_PortAll == 2)
 
@@ -2464,28 +2460,28 @@ static void Oem_Pd_CheckPortPwr(void)
 				CLEAR_MASK(UnConsPWRStatus, SETP1);
 
 				// Step-l Set Plug port of UP bit is 0.
-				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 				{
 					CLEAR_MASK(i2C_Ch3RdBuf[2], BIT3);	// Clear register 0x29(Port Control) of bit-19.
 
-					if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+					if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 					{
 						;
 					}
 				}
 
 				// Step-2 Check device of UP bit.
-				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[SetPortNum].address, TPS65988_REG_RX_SOURCE_CAP, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x30 READ
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_RX_SOURCE_CAP, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x30 READ
 				{
 					//check the 1st PDO in source capability register 0x30. Bit35=1 is the UP bit.
 					if (IS_MASK_SET(i2C_Ch3RdBuf[4], BIT3))
 					{
 						// Step-3 EC set UP bit for another port (register 29, bit 19)
-						if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[(SetPortNum+1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+						if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[(SetPortNum+1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 						{
 							SET_MASK(i2C_Ch3RdBuf[2], BIT3);	// Set register 0x29(Port Control) of bit-19.
 
-							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[(SetPortNum+1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum+1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 							{
 								SysRamDebug(0x43);
 								i2C_Ch3RdBuf[0] = 'A';	//ALRT	// 0x41
@@ -2493,7 +2489,7 @@ static void Oem_Pd_CheckPortPwr(void)
 								i2C_Ch3RdBuf[2] = 'R';			// 0x52
 								i2C_Ch3RdBuf[3] = 'T';			// 0x54
 
-								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[(SetPortNum+1)].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
+								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum+1)].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
 								{
 									SysRamDebug(0x44);
 									SET_MASK(UnConsPWRStatus, SETP0);
@@ -2511,28 +2507,28 @@ static void Oem_Pd_CheckPortPwr(void)
 				CLEAR_MASK(UnConsPWRStatus, SETP0);
 
 				// Step-l Set Plug port of UP bit is 0.
-				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 				{
 					CLEAR_MASK(i2C_Ch3RdBuf[2], BIT3);	// Clear register 0x29(Port Control) of bit-19.
 
-					if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+					if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 					{
 						;
 					}
 				}
 
 				// Step-2 Check device of UP bit.
-				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[SetPortNum].address, TPS65988_REG_RX_SOURCE_CAP, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x30 READ
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[SetPortNum].address, TPS65988_REG_RX_SOURCE_CAP, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x30 READ
 				{
 					//check the 1st PDO in source capability register 0x30. Bit35=1 is the UP bit.
 					if (IS_MASK_SET(i2C_Ch3RdBuf[4], BIT3))
 					{
 						// Step-3 EC set UP bit for another port (register 29, bit 19)
-						if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[(SetPortNum-1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+						if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[(SetPortNum-1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 						{
 							SET_MASK(i2C_Ch3RdBuf[2], BIT3);	// Set register 0x29(Port Control) of bit-19.
 
-							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[(SetPortNum-1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum-1)].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 							{
 								SysRamDebug(0x44);
 								i2C_Ch3RdBuf[0] = 'A';	//ALRT	// 0x41
@@ -2540,7 +2536,7 @@ static void Oem_Pd_CheckPortPwr(void)
 								i2C_Ch3RdBuf[2] = 'R';			// 0x52
 								i2C_Ch3RdBuf[3] = 'T';			// 0x54
 
-								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[(SetPortNum-1)].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
+								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum-1)].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
 								{
 									SysRamDebug(0x45);
 									SET_MASK(UnConsPWRStatus, SETP1);
@@ -2563,11 +2559,11 @@ static void Oem_Pd_CheckPortPwr(void)
 
 					//EC clear UP bit for another port (register 29, bit 19)
 					//When UP 1>0, please also send 4CC command SSrC to this port
-					if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[0].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+					if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[0].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 					{
 						CLEAR_MASK(i2C_Ch3RdBuf[2],BIT3);
 
-						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[0].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[0].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 						{
 							SysRamDebug(0x4C);
 							i2C_Ch3RdBuf[0] = 'S';	//SSrC
@@ -2575,7 +2571,7 @@ static void Oem_Pd_CheckPortPwr(void)
 							i2C_Ch3RdBuf[2] = 'r';
 							i2C_Ch3RdBuf[3] = 'C';
 
-							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[0].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[0].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
 							{
 								SysRamDebug(0x4D);
 								CLEAR_MASK(UnConsPWRStatus, SETP0);
@@ -2583,11 +2579,11 @@ static void Oem_Pd_CheckPortPwr(void)
 						}
 					}
 
-					if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[1].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
+					if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[1].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],0)) // TI PD Reg 0x29 READ
 					{
 						CLEAR_MASK(i2C_Ch3RdBuf[2],BIT3);
 
-						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[1].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
+						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[1].address, TPS65988_REG_PORT_CTRL, &i2C_Ch3RdBuf[0],4,0)) // TI PD Reg 0x29 WRITE
 						{
 							SysRamDebug(0x4E);
 							i2C_Ch3RdBuf[0] = 'S';	//SSrC
@@ -2595,7 +2591,7 @@ static void Oem_Pd_CheckPortPwr(void)
 							i2C_Ch3RdBuf[2] = 'r';
 							i2C_Ch3RdBuf[3] = 'C';
 
-							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[1].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[1].address, TPS65988_REG_CMD1, &i2C_Ch3RdBuf[0],4,0))
 							{
 								SysRamDebug(0x4F);
 								CLEAR_MASK(UnConsPWRStatus, SETP1);
@@ -2883,8 +2879,8 @@ UINT8 is_ti_pd_process(UINT8 portID)
 
 BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum)
 {
-	BYTE PD_Cmd;
-	
+//	BYTE PD_Cmd;
+
 	if(CmdNum == 0)
 	{
 		Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
@@ -2895,8 +2891,8 @@ BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum)
 		Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD2);
 		i2C_Ch3WrBuf[0] = TPS65988_REG_DATA2;
 	}
-	
-	if (I2CCompatibleWrite2Read(SmPD_Ch,asPDConfigS[port].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
 	{
 		return i2C_Ch3RdBuf[1];
 	}
@@ -2911,7 +2907,7 @@ BYTE Wait_4CC_CMD_ret(BYTE Port)
 	{
 		if (asPDIntrS[Port].IsPDIntTrig())
 		{
-			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[Port].address, TPS65988_REG_INTEVT1, &i2C_Ch3RdBuf[0],0))
+			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_INTEVT1, &i2C_Ch3RdBuf[0],0))
 			{
 				if (i2C_Ch3RdBuf[3]&0xC0)
 				{
@@ -2924,7 +2920,7 @@ BYTE Wait_4CC_CMD_ret(BYTE Port)
 						i2C_Ch3WrBuf[0] = TPS65988_REG_DATA1;
 					}
 
-					if (I2CCompatibleWrite2Read(SmPD_Ch,asPDConfigS[Port].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
+					if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port].address,1 ,&i2C_Ch3WrBuf[0] ,2 ,&i2C_Ch3RdBuf[0]))
 					{
 						if (i2C_Ch3RdBuf[1]==0x00)
 						{
@@ -2969,7 +2965,7 @@ UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd)
 	{
 		return 0;
 	}
-	
+
 	while (1)
 	{
 		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port].address,1, PD_I2C_Write_Buffer,5, PD_I2C_Read_Buffer))
@@ -3353,30 +3349,30 @@ void TiSetSystemStatusToPD(void)
 	{
 		for (i=0; i<PD_PortAll; i++)
 		{
-			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
-			i2C_OneShotRdBuf[1] = 1;
-			i2C_OneShotRdBuf[2] = 3;        // Set pwr State S5
-			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+			i2C_Ch3RdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_Ch3RdBuf[1] = 1;
+			i2C_Ch3RdBuf[2] = 3;        // Set pwr State S5
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_Ch3RdBuf[0],0, &i2C_Ch3RdBuf[0]);
 		}
 	}
 	else if (SystemIsS0)
 	{
 		for (i=0; i<PD_PortAll; i++)
 		{
-			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
-			i2C_OneShotRdBuf[1] = 1;
-			i2C_OneShotRdBuf[2] = 0;        // Set pwr State S0
-			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+			i2C_Ch3RdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_Ch3RdBuf[1] = 1;
+			i2C_Ch3RdBuf[2] = 0;        // Set pwr State S0
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_Ch3RdBuf[0],0, &i2C_Ch3RdBuf[0]);
 		}
 	}
 	else if (SystemIsS3)
 	{
 		for (i=0; i<PD_PortAll; i++)
 		{
-			i2C_OneShotRdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
-			i2C_OneShotRdBuf[1] = 1;
-			i2C_OneShotRdBuf[2] = 1;        // Set pwr State S3
-			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_OneShotRdBuf[0],0, &i2C_OneShotRdBuf[0]);
+			i2C_Ch3RdBuf[0] = TPS65988_REG_SYS_PWR_STATE;
+			i2C_Ch3RdBuf[1] = 1;
+			i2C_Ch3RdBuf[2] = 1;        // Set pwr State S3
+			I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[i].address,3, &i2C_Ch3RdBuf[0],0, &i2C_Ch3RdBuf[0]);
 		}
 	}
 
@@ -3402,24 +3398,24 @@ BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
 		)
 #endif
 	{
-		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],0))
+		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],0))
 		{
 			if(bCtrl)
 			{
-				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR VALID 
-				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR VALID 
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR VALID
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR VALID
 				SET_MASK(i2C_Ch3RdBuf[0], BIT3);		// Set EPR VALID
 				CLEAR_MASK(PD_MISC2, (PD_SPR_Status << Port_x));	// clear SPR Flag is EPR.
 			}
 			else
 			{
-				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR INVALID 
-				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR INVALID 
-				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT3);		// Set EPR INVALID 
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT5);		// Set EPR INVALID
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT4);		// Set EPR INVALID
+				CLEAR_MASK(i2C_Ch3RdBuf[0], BIT3);		// Set EPR INVALID
 				SET_MASK(PD_MISC2, (PD_SPR_Status << Port_x));		// Set SPR Flag.
 			}
-			
-			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],2,0))
+
+			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_x].address, TPS65988_REG_TX_SINK_CAP, &i2C_Ch3RdBuf[0],2,0))
 			{
 				Chk_4CC_CMD_Empty(Port_x, TPS65988_REG_CMD1);
 				i2C_Ch3WrBuf[0] = TPS65988_REG_CMD1;
@@ -3429,7 +3425,7 @@ BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
 				i2C_Ch3WrBuf[4] = 0x65; //e
 				i2C_Ch3WrBuf[5] = 0x67; //g
 
-				if (I2CCompatibleWrite2Read(SmPD_Ch,asPDConfigS[Port_x].address,6, &i2C_Ch3WrBuf[0],0, &i2C_Ch3RdBuf[0]))
+				if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[Port_x].address,6, &i2C_Ch3WrBuf[0],0, &i2C_Ch3RdBuf[0]))
 				{
 					ret=1;
 				}
@@ -3442,11 +3438,11 @@ BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
 void Ti_Monitor_CHANGE_EPR(BYTE Port_x)
 {
 	if(IS_MASK_CLEAR(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit)
-		|| IS_MASK_CLEAR(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))	
-	{ 
-		return; 
+		|| IS_MASK_CLEAR(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
+	{
+		return;
 	}
-	
+
 	if(IS_MASK_SETS(PD_MISC2, (PD_Set_Sup_EPR << Port_x)))
 	{
 		if((SystemIsS0) || (SystemIsS5S0))

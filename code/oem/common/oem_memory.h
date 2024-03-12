@@ -711,9 +711,9 @@ typedef struct _ACPI_EC_SMBUS
 
 #define u8Sys_Err_Led           ECMEM_U8(OEMRAM3+0x6A)
 #define u8BAT1_Boot_Cap         ECMEM_U8(OEMRAM3+0x6B)  /* add for block system power on */
-#define u8Adp_Source_Port			ECMEM_U8(OEMRAM3+0x6C)
-#define source_pd_port1				BIT0
-#define source_pd_port2				BIT1
+#define u8Adp_Source_Port		ECMEM_U8(OEMRAM3+0x6C)
+#define source_pd_port1			BIT0
+#define source_pd_port2			BIT1
 #define u8BAT1_Warn_Cap         ECMEM_U8(OEMRAM3+0x6D)  /* battery low threshold(S0~S3) (%) (also pulse batt led) */
 #define u8BAT1_Low_Cap          ECMEM_U8(OEMRAM3+0x6E)  /* battery low threshold(S4) (%) */
 #define u8BAT1_Fail_Cause       ECMEM_U8(OEMRAM3+0x6F)  /* battery fail ID */
@@ -1242,11 +1242,14 @@ Bit-4 to 7 : manual mode
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
+#if (PLATFORM_ID == AMD_PLATFORM)
+#define APU_MPL 					ECMEM_U8(OEMRAM3+0xF7)
+#else
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HDMIStatus 				ECMEM_U8(OEMRAM3+0xF7)
 #define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
+#endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8System_Flag3				ECMEM_U8(OEMRAM3+0xF8)
 //#define NV_VGA_FORCE_NOTIFY_WA	  BIT0	 /* 1: Notify when NV VGA ready from BIOS notify then do Q_OCPVGADstate() */
@@ -1289,15 +1292,15 @@ typedef struct _EC_FW_Ver
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM4+0x05)
 //#define u16ACIcon_Timer     		ECMEM_U16(OEMRAM4+0x06)
-#define u8Adapter_Id        	ECMEM_U8(OEMRAM4+0x08)
+#define u8Adapter_Id        		ECMEM_U8(OEMRAM4+0x08)
 #if (CATERR_DETECTION)
-	#define u8CatErr_Assert 		    ECMEM_U8(OEMRAM4+0x09)
+	#define u8CatErr_Assert 		ECMEM_U8(OEMRAM4+0x09)
 #else
 	//#define   u8OS_SKU 			    ECMEM_U8(OEMRAM3+0xEA)
 #endif /*(CATERR_DETECTION)*/
 
-#define u8BAT_S3Wake_Cap      	ECMEM_U8(OEMRAM4+0x0A)
-#define u8BAT_S3Wake_Time   	ECMEM_U8(OEMRAM4+0x0B)
+#define u8BAT_S3Wake_Cap      		ECMEM_U8(OEMRAM4+0x0A)
+#define u8BAT_S3Wake_Time   		ECMEM_U8(OEMRAM4+0x0B)
 
 
 #define u8Sys_Err_Led_Step   	ECMEM_U8(OEMRAM4+0x0D)
@@ -3098,16 +3101,18 @@ typedef struct _PECI_PL_Data
 #define	u16PECI_PL4Watts        ECMEM_U16(OEMRAME+0xAC)
 
 #else	/* AMD Platform */
-#define	APML_PCB_SENSOR_APU 	ECMEM_U8(OEMRAME+0x90)
-#define	APML_PCB_SENSOR_REMOTE 	ECMEM_U8(OEMRAME+0x92)
-#define	APML_PCB_SENSOR_GPU 	ECMEM_U8(OEMRAME+0x94)
-#define	u8APML_Counter 			ECMEM_U8(OEMRAME+0x96)
-#define	STT_Thermistor_exist 	ECMEM_U8(OEMRAME+0x97)
+#define	APML_PCB_SENSOR_APU 		ECMEM_U16(OEMRAME+0x90)
+#define	APML_PCB_SENSOR_REMOTE 		ECMEM_U16(OEMRAME+0x92)
+#define	APML_PCB_SENSOR_GPU 		ECMEM_U16(OEMRAME+0x94)
+#define	u8APML_Counter 				ECMEM_U8(OEMRAME+0x96)
+#define u8MPL_Event					ECMEM_U8(OEMRAME+0x97)
+#define	STT_Thermistor_exist 		ECMEM_U8(OEMRAME+0x98)
+
 typedef struct _Msg_Out_Buf
 {
 	UINT8 u8Msg_Out_Buf[4];
 } U_Msg_Out_Buf;
-#define Msg_Out_STT				(*((U_Msg_Out_Buf *)(OEMRAME+0x98)))
+#define Msg_Out_STT				(*((U_Msg_Out_Buf *)(OEMRAME+0x9C)))
 
 #define	APU_Temp_Int 			ECMEM_U8(OEMRAME+0xA0)
 #define	APU_Temp_Float 			ECMEM_U8(OEMRAME+0xA1)
@@ -3791,8 +3796,8 @@ typedef struct _TiPD_Data
 	UINT8 u8VW_MSG_Buf[64];         /* TI_wrVWire_MSG[2][32] : 0x17A2-0x17E1 */
 	UINT8 u8VDMs_Cmd2_Count[2];     /* TI_VDMs_CMD2_CNT[2]   : 0x17E2-0x17E3 */
 	UINT8 u8VDMs_Cmd2[12];          /* TI_VDMs_CMD2[2][6]    : 0x17E4-0x17EF */
-	UINT8 u8_ti_4ccc_cmd_wait[2];	/* TI_VDMs_CMD2[2]	     : 0x17F0-0x17F1 */
-	UINT8 ti_4ccc_cmd_wait_cnt[2];	/* TI_VDMs_CMD2[2]	     : 0x17F2-0x17F3 */
+	UINT8 u8ti_4ccc_cmd_wait[2];		/* TI_VDMs_CMD2[2]	     : 0x17F0-0x17F1 */
+	UINT8 u8ti_4ccc_cmd_wait_cnt[2];	/* TI_VDMs_CMD2[2]	     : 0x17F2-0x17F3 */
 	UINT8 PD_SRDY_Retry[2];			/* TI_VDMs_CMD2[2]	     : 0x17F4-0x17F5 */
 	UINT8 PD_SRDY_Wait_Cnt[2];		/* TI_VDMs_CMD2[2]	     : 0x17F6-0x17F7 */
 } U_TiPD_Data;
@@ -3804,6 +3809,8 @@ typedef struct _TiPD_Data
 #define TI_wrVWire_MSG 			uTiPD_Data.u8VW_MSG_Buf
 #define TI_VDMs_CMD2_CNT   		uTiPD_Data.u8VDMs_Cmd2_Count
 #define TI_VDMs_CMD2    		uTiPD_Data.u8VDMs_Cmd2
+#define ti_4ccc_cmd_wait		uTiPD_Data.u8ti_4ccc_cmd_wait
+#define ti_4ccc_cmd_wait_cnt 	uTiPD_Data.u8ti_4ccc_cmd_wait_cnt
 
 #define ucsi_cmd_wait			BIT0
 #define cmd_fail				BIT5

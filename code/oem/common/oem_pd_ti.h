@@ -264,7 +264,6 @@ extern void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num);
 
 extern void Oem_Pd_SetPortLimit(UINT8 port);
 extern UINT8 is_ti_pd_process(UINT8 portID);
-extern void PD_Check_Smart_Ada(UINT8 Port);
 
 extern void Oem_Pd_OpCmdCenter(void);
 extern void Oem_Pd_InterruptService(void);
@@ -273,7 +272,7 @@ extern void Oem_Pd_WdtMonitor(void);
 extern UINT8 is_pd1_Int(void);
 extern UINT8 is_pd2_Int(void);
 extern void PD_Init_Var(UINT8 PortN, UINT8 all);
-extern void Check_PD_BC12(UINT8 Port);
+extern void TiCheck_PD_BC12(UINT8 Port);
 extern void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig);
 extern void TiPDSetPortRole(void);
 

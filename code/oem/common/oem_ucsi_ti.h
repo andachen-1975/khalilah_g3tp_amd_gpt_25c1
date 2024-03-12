@@ -184,9 +184,9 @@ typedef struct PSCS
 #define PPM_TIMEOUT_DATA_SWAP                   150 // ms
 #define PPM_TIMEOUT_PWR_SWAP                    2000// ms
 #define PPM_TIMEOUT_VDM                         2000// ms
-#define PPM_TIMEOUT_GET_ALT                     2000// ms   
-#define PPM_TIMEOUT_GET_CAM_SUPPORTED           100 // ms   
-#define PPM_TIMEOUT_GET_CURRENT_CAM             100 // ms   
+#define PPM_TIMEOUT_GET_ALT                     2000// ms
+#define PPM_TIMEOUT_GET_CAM_SUPPORTED           100 // ms
+#define PPM_TIMEOUT_GET_CURRENT_CAM             100 // ms
 
 enum _ti_1A_status_connstate_
 {
@@ -383,7 +383,7 @@ enum _ti_get_alt_mode_no_
 
 
 // OPM function
-void ucsi_opm_set_alert(void);
+//void ucsi_opm_set_alert(void);
 
 // LPM function
 UINT8 ucsi_lpm_get_event(unsigned long int *pEvent);

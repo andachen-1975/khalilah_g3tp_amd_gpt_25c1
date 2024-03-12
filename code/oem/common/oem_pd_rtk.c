@@ -73,12 +73,12 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd, UINT8 portnum_
 static UINT8 rt_PD_mux_reset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetPDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_DP_CFG_VDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
-static void PD_Init_Var(UINT8 PortN,UINT8 all);
+static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
 
 #if (TYPEC_PD_CHARGER)
 	static void Oem_Pd_CheckPortPwr(void);
 	static void Oem_Pd_CheckPortLimit(void);
-	static void Oem_Pd_SetPortLimit(UINT8 port);
+	static void rtkOem_Pd_SetPortLimit(UINT8 port);
 #endif
 
 
@@ -2516,7 +2516,7 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 	}
 	else
 	{
-		PD_Init_Var(portnum_in_total_pd,0);
+		rt_PD_Init_Var(portnum_in_total_pd,0);
 		pPPM.pollingbatterychargingstatus_time = 0;
 		memset(&pPPM.uECevent_Port[portnum_in_total_pd].status_data[0],0,7);
 		pPPM.detect_battcharging = 0;
@@ -4198,7 +4198,7 @@ void rt_Oem_Pd_OpCmdCenter(void)
 	}
 }
 
-static void PD_Init_Var(UINT8 PortN,UINT8 all)
+static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 {
 	if (all)
 	{
@@ -4378,7 +4378,7 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 }
 
 
-static void Check_PD_BC12(UINT8 Port)
+static void rtkCheck_PD_BC12(UINT8 Port)
 {
 	UINT8 ada = 0;
 
@@ -4465,7 +4465,7 @@ static void Oem_Pd_CheckPortPwr(void)
 			SET_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Hp);
 		}
 
-		Check_PD_BC12(u8_pd_port);
+		rtkCheck_PD_BC12(u8_pd_port);
 		PD_Check_Smart_Ada(u8_pd_port);
 	}
 
@@ -4585,9 +4585,10 @@ static void Oem_Pd_CheckPortPwr(void)
 
 static void Oem_Pd_CheckPortLimit(void)
 {
-	UINT8 u8_pd_port,pd_dev;
+	UINT8 u8_pd_port;
 	UINT8 DevCnt = 0;
 	UINT8 PortXFirst = 0;
+	int pd_dev;
 
 	if (pPPM.power_on_delay)
 	{
@@ -4669,7 +4670,7 @@ static void Oem_Pd_CheckPortLimit(void)
 #endif
 }
 
-static void Oem_Pd_SetPortLimit(UINT8 port)
+static void rtkOem_Pd_SetPortLimit(UINT8 port)
 {
 	if (pPPM.power_on_delay)
 	{
@@ -4848,8 +4849,8 @@ void RtkT500Task(void)
 #if (TYPEC_PD_CHARGER)
 	Oem_Pd_CheckPortPwr();
 	Oem_Pd_CheckPortLimit(); 			/* same as TI's Oem_Pd_CheckPortPwr() so far */
-	Oem_Pd_SetPortLimit(PD_Port1);		/* limit Port Power 3A/0.9A */
-	/* Oem_Pd_SetPortLimit(PD_Port2);//limit Port Power 3A/0.9A */
+	rtkOem_Pd_SetPortLimit(PD_Port1);		/* limit Port Power 3A/0.9A */
+	/* rtkOem_Pd_SetPortLimit(PD_Port2);//limit Port Power 3A/0.9A */
 #endif
 }
 

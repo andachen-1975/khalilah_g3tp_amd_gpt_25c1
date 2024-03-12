@@ -3626,7 +3626,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 #endif
 }
 
-static void Check_PD_BC12(BYTE Port)
+static void IfxCheck_PD_BC12(BYTE Port)
 {
 	bit ada = 0;
 
@@ -3727,7 +3727,7 @@ static void Oem_Pd_CheckPortPwr(void)
 			SET_MASK(asPDDataS[i].PwrStat,PD_Hp);
 		}
 
-		Check_PD_BC12(i);
+		IfxCheck_PD_BC12(i);
 		PD_Check_Smart_Ada(i);
 	}
 

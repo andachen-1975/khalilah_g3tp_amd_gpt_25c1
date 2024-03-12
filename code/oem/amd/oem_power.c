@@ -1190,18 +1190,7 @@ void SX_S0CommVar(void)
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
 	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
 	EnableConfigSmartCharger();
-#if (TYPEC_PD_TYPE & TI_PD)
-
-	if (System_Pd_type == TI_PD)
-	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-		{
-			Check_PD_BC12(u8_pd_port);
-		}
-	}
-
-	TiSetSystemStatusToPD();
-#endif
+	oem_pd_SXToS0();
 
 	// Check KB_BL_DET pin to notify BIOS system is support KBD backlit or not!!
 	if (Read_KB_BL_DET())
@@ -1470,18 +1459,7 @@ void S0_SXCommVar(void)
 #if (TYPEC_PD_SUPPORT && Support_I2C_TRANSFER_TUNNEL)
 	pd_fw_update_start_stop(FALSE);
 #endif
-#if (TYPEC_PD_TYPE & TI_PD)
-
-	if (System_Pd_type == TI_PD)
-	{
-		Check_PD_BC12(PD_Port1);
-#if (PD_PortAll >= 2)
-		Check_PD_BC12(PD_Port2);
-#endif
-	}
-	
-	TiSetSystemStatusToPD();
-#endif
+	oem_pd_S0ToSX();
 #if (ITEMCU_UPDATE_SUPPORT)
 	CLEAR_MASK(u8System_Flag1,mcu_update_done);
 	CLEAR_MASK(u8System_Flag1,mcu_update_fail);

@@ -169,7 +169,7 @@ void PD_HPAltModeHandler(UINT8 port)
 #if (TYPEC_PD_TYPE & TI_PD)
 
 	case TI_PD :
-		TikPDHPAltModeHandler(port);
+		TiPDHPAltModeHandler(port);
 		break;
 #endif
 	}
@@ -265,6 +265,7 @@ UINT8 UcsiRun(void)
 	return 0;
 }
 #endif
+
 
 /*
  * The 1ms Task of PD
@@ -738,6 +739,39 @@ void oem_pd_S0iXToS0(void)
 		}
 	}
 
+#endif
+}
+
+void oem_pd_SXToS0(void)
+{
+	#if (TYPEC_PD_TYPE & TI_PD)
+	int u8_pd_port;
+	if (System_Pd_type == TI_PD)
+	{
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			TiCheck_PD_BC12(u8_pd_port);
+		}
+	}
+
+	TiSetSystemStatusToPD();
+#endif
+
+}
+
+void oem_pd_S0ToSX(void)
+{
+#if (TYPEC_PD_TYPE & TI_PD)
+
+	if (System_Pd_type == TI_PD)
+	{
+		TiCheck_PD_BC12(PD_Port1);
+#if (PD_PortAll >= 2)
+		TiCheck_PD_BC12(PD_Port2);
+#endif
+	}
+
+	TiSetSystemStatusToPD();
 #endif
 }
 #endif

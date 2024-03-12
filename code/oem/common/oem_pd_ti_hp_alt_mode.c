@@ -543,7 +543,7 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 	return bSuccess;
 }
 
-void TikPDHPAltModeHandler(UINT8 portID)
+void TiPDHPAltModeHandler(UINT8 portID)
 {
 	UINT8 bSuccess = TRUE;
 

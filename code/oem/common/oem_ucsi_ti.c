@@ -75,7 +75,7 @@ static void WigglePin(UINT8 Event_type, UINT8 Event_No)
  * Note:
  *   n/a
  */
-void ucsi_opm_set_alert(void)
+static void ucsi_opm_set_alert(void)
 {
 	WigglePin(SCIMODE_FORCE,Q_UCSI_CMD_COMPLETE);
 }
@@ -1222,7 +1222,9 @@ void lpm_get_alternate_modes(void)
 	UINT8 recipient = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x07;
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[1] & 0x7F) - 1;
 	UINT8 alt_mode_offset = pPPM.pUCSI->stControl.pCmdSpec[2];
+	#if DEBUG_TIPDFW
 	UINT8 num_alt_mode = (pPPM.pUCSI->stControl.pCmdSpec[3] & 0x03) + 1;
+	#endif
 	UINT8 svid[2];
 	UINT16 temp_svid;
 	//UINT8 PD_Status;
@@ -1305,9 +1307,9 @@ void lpm_get_alternate_modes(void)
 		{
 			if (IS_MASK_SET(ti_4ccc_cmd_wait[con_num],cmd_ok))
 			{
-				SVID_Array_Idx = 0;
-				MID_Array_Idx = 0;
-				ALT_Array_Idx = 0;
+				u8SVID_Array_Idx = 0;
+				u8MID_Array_Idx = 0;
+				u8PD_ALT_Array_Idx = 0;
 				//if (con_num == 0)
 				//	SET_MASK(SMBus4Flag1,GetPD1vdm);
 				//else
@@ -1324,8 +1326,8 @@ void lpm_get_alternate_modes(void)
 			}
 		}
 
-		break;	
-	
+		break;
+
 	case ti_get_alt_mode_2:
 		/*
 		 *   Step2: Read SVID from 0x4F register
@@ -1386,12 +1388,12 @@ void lpm_get_alternate_modes(void)
 		if (pd_lpm_alt_discover_mode(con_num,temp_svid))
 		{
 			pd_ucsi_cmd_wait_set(con_num);
-			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait_3;
+			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait3;
 		}
 
 		break;
 
-	case ti_get_alt_mode_wait_3:
+	case ti_get_alt_mode_wait3:
 
 		//if (con_num == 0)
 		//	SET_MASK(SMBus4Flag1,GetPD1vdm);
@@ -1414,7 +1416,7 @@ void lpm_get_alternate_modes(void)
 		}
 
 		break;
-		
+
 	case ti_get_alt_mode_4:
 
 		/*
@@ -1524,9 +1526,17 @@ void lpm_get_pdos(void)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	UINT8 partner = (pPPM.pUCSI->stControl.pCmdSpec[0] >> 7);
 	UINT8 offset = pPPM.pUCSI->stControl.pCmdSpec[1];
+
+	#if DEBUG_TIPDFW
 	UINT8 num = (pPPM.pUCSI->stControl.pCmdSpec[2] & 0x03) + 1;
+	#endif
+
 	UINT8 source_or_sink = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 2) & 0x01;
+
+	#if DEBUG_TIPDFW
 	UINT8 type = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 3) & 0x03;
+	#endif
+
 	UINT8 Read_Cnt;
 	TIPD_RamDebug(0xF1);
 	TIPD_RamDebug(con_num);

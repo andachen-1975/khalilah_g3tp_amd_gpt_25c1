@@ -464,7 +464,7 @@ void HandleBatteryModePower(void)
 
 #else
 
-		if (IS_MASK_SET(u8System_Flag1, VGAUMA))
+		if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
 		{
 			// if GPU is turn on then set external Loading Trig u32Adp_Watt to 40W!!
 			u16ELT_Watt = 4000;		// set 40W!!
