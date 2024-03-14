@@ -3141,24 +3141,6 @@ typedef struct _Msg_Out_Buf
 
 #endif
 
-typedef struct _CPU_ProcHot_Duty_Data
-{
-	UINT8   u8Duty_Buf[8];      /* CPU_PROCHOT_Duty_Buf[8] : 0xB8-0xBF */
-} U_CPU_ProcHot_Duty_Data;
-#define uProchot_Duty_Data      (*((U_CPU_ProcHot_Duty_Data *)(OEMRAMF+0xB8)))
-#define CPU_PROCHOT_Duty_Buf  	uProchot_Duty_Data.u8Duty_Buf
-#define CPU_OCP_Buffer_Index	0
-#define GPU_OCP_Buffer_Index    1
-#define CPU_Temp_Buffer_Index 	2
-#define Thermistor_Buffer_Index 3
-#define PL1_W_Fail_Buffer_Index 4
-#define PL2_Write_Buffer_Index  5
-#define AC_DC_Buffer_Index      6
-
-#define	u8CPU_Prochot_Duty      ECMEM_U8(OEMRAME+0xC0)
-
-
-
 //#if (LIGHTING_CONTROL)
 #define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)
 #define u8FactoryLedTestG_Custom	ECMEM_U8(OEMRAME+0xC5)

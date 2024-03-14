@@ -828,14 +828,7 @@ void PECI_ACToDCModeTurboCtrl(void)
 // ----------------------------------------------------------------------------
 void PECI_SETPL2Watts(UINT16 watts)
 {
-	//--------------------------------------------
-	// if use Prochot GPIO to reduce performance!!
-	//--------------------------------------------
-	//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
-	//--------------------------------------------
-	// if use Prochot Duty to reduce performance!!
-	//--------------------------------------------
-	//CPU_PROCHOT_Duty_Buf[PL2_Write_Buffer_Index] = 200;
+//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
 	u16PECI_PL2Watts = watts;
 	SetPECIPowerCtrlStep(PECI_Step_WritePL2);
 }
@@ -1740,14 +1733,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			if (u16PECI_RDPL2 == u16PECI_PL2Watts)
 			{
 				SetPECIPowerCtrlStep(PECI_Step_Algorithm);
-				//--------------------------------------------
-				// if use Prochot GPIO to reduce performance!!
-				//--------------------------------------------
-				//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
-				//--------------------------------------------
-				// if use Prochot Duty to reduce performance!!
-				//--------------------------------------------
-				//CPU_PROCHOT_Duty_Buf[PL2_Write_Buffer_Index] = 0;
+//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
 			}
 			else
 			{
@@ -2502,7 +2488,6 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	switch (event)
 	{
 	case DPL1_StepUp:
-#if 1
 		if ((u8Throttle_Cause == throttle_ac_ocp_peak_on) || (u8Throttle_Cause == throttle_bat_ocp_peak_on))
 		{
 			u8PowerState_Now = u8PowerState_Max;
@@ -2515,32 +2500,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 				u8PowerState_Now++;
 			}
 		}
-
-#else
-		//--------------------------------------------
-		// if use Prochot Duty to reduce performance!!
-		//--------------------------------------------
-		u8Prochot_Duty+=2;
-
-		if (CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index] < 200)
-		{
-			CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index] += u8Prochot_Duty;
-
-			if (CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index] > 200)
-			{
-				CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index] = 200;
-			}
-
-#ifdef UART_DEBUG
-			UartMsg_Prochot(CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index]);
-#endif
-		}
-
-#endif
 		break;
 
 	case DPL1_StepDn:
-#if 1
 		if (u8PowerState_Now > 0)
 		{
 			u8PowerState_Now--;
@@ -2550,18 +2512,6 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 				//CLEAR_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 			}
 		}
-
-#else
-		//--------------------------------------------
-		// if use Prochot Duty to reduce performance!!
-		//--------------------------------------------
-		u8Prochot_Duty = 0;
-		CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index] = u8Prochot_Duty;
-		//else
-		//{
-		//    u8VGA_Dx_Status--;             // GPU Dx status Down
-		//}
-#endif
 		break;
 
 	case DPL1_LOWEST://Set u8PowerState_Now = 10 & write the default PL1 to PECI
@@ -2588,16 +2538,10 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	{
 		EnableACAPUProcHot();
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 	}
 	else
 	{
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 	}
 

@@ -391,14 +391,7 @@ void AdapterOut(void)
 		 */
 		ACPRESENT_OFF();
 		u8DC_Prochot_Time = 10;
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
-		SET_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
-		/*
-		 * if use Prochot Duty to reduce performance!!
-		 */
-		//CPU_PROCHOT_Duty_Buf[AC_DC_Buffer_Index] = 200;
+		SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 	}
 
 	/*

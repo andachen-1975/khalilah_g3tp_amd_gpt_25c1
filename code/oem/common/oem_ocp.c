@@ -579,9 +579,6 @@ void EnableACAPUProcHot(void)
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -599,9 +596,6 @@ void DisableACAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
@@ -618,9 +612,6 @@ void EnableDCAPUProcHot(void)
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -638,9 +629,6 @@ void DisableDCAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
