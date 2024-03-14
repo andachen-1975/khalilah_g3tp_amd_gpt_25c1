@@ -489,7 +489,7 @@
 #define EC_TYPEC_CHG_HI_ON()	//SET_MASK(GPDRI, BIT(4))		// EC_TYPEC_CHG_HI		//51366
 #define EC_TYPEC_CHG_HI_OFF()	//CLEAR_MASK(GPDRI, BIT(4))	// EC_TYPEC_CHG_HI		//51366
 
-#if (TYPEC_PD_TYPE == RTK_PD)
+#if (TYPEC_PD_TYPE & RTK_PD)
 	#define S55V_ON()           SET_MASK(GPDRH,BIT(0)); TYPE_C_AOU_ON(); // 5VS5_ON#
 	#define S55V_OFF()          TYPE_C_AOU_OFF(); CLEAR_MASK(GPDRH,BIT(0))	// 5VS5_ON#
 #else
@@ -896,7 +896,7 @@
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT()     IS_MASK_CLEAR(GPDRC,BIT(0))	// PDEC_I2C_IRQ#
 	#define IS_PD2_IRQ_ASSERT()     IS_MASK_CLEAR(GPDRC,BIT(0))	// PDEC_I2C_IRQ#
-	#if (TYPEC_PD_TYPE==TI_PD)
+	#if (TYPEC_PD_TYPE & TI_PD)
 		#define PD_RESET_ON_X(x)        {GPCRF4 = OUTPUT ; SET_MASK(GPDRF,BIT(4));u8PD_Init_Timer = x;}	// EC_HRST
 		#define PD_RESET_ON()           {GPCRF4 = OUTPUT ; SET_MASK(GPDRF,BIT(4));u8PD_Init_Timer = 5;}	// EC_HRST
 		#define PD_RESET_OFF()          {GPCRF4 = OUTPUT ; CLEAR_MASK(GPDRF,BIT(4));}				// EC_HRST

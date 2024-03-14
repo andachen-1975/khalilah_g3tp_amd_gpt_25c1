@@ -1836,10 +1836,6 @@ typedef struct _Shutdown_Code
 	#define u8BD_Temp_HiLimit    	ECMEM_U8(OEMRAM5+0xD3)
 	#define u8BD_Temp_LoLimit    	ECMEM_U8(OEMRAM5+0xD4)
 	#define u8IR_Sensor_W_Step      ECMEM_U8(OEMRAM5+0xD5)
-	#define u8RTK_PD_HiRes_Time	    ECMEM_U8(OEMRAM5+0xD6)
-	#define u8RTK_PD_HiRes_Status   ECMEM_U8(OEMRAM5+0xD7)
-	#define u8RTK_PD_HiRes_Cmd   	ECMEM_U8(OEMRAM5+0xD8)
-	#define u8RTK_PD_HiRes_Data   	ECMEM_U8(OEMRAM5+0xD9)
 #endif
 
 /*
@@ -2724,6 +2720,8 @@ typedef struct _PD_INT_STS
 #define u8RtkPD_Port_Int		ECMEM_U8(OEMRAMC+0x0D)
 //#define F_Rtk_Int_P0	        BIT0
 //#define F_Rtk_Int_P1	        BIT1
+#define u8RtkPD_PWRSTATE_DlyCNT ECMEM_U8(OEMRAMC+0x0E)
+#define PWRSTATE_DlyMAXCNT		30	// timebase: 10ms
 #endif /*(TYPEC_PD_TYPE & RTK_PD)*/
 
 #if (TYPEC_PD_TYPE & IFX_PD)
@@ -2815,7 +2813,8 @@ typedef struct _PD_INT_STS
  * asPDDataS[0].DataStat                    0x0C6F
  * asPDDataS[0].FAStat                      0x0C70
  * asPDDataS[0].BC12_Status                 0x0C71
- * asPDDataS[0].BC12Current                 0x0C[74:73]
+ * asPDDataS[0].BC12Current                 0x0C[73:72]
+ * asPDDataS[0].PD_DP_Status                0x0C74
  * asPDDataS[0].RDO[4]                      0x0C[78:75]
  * asPDDataS[0].PDO[4]                      0x0C[7C:79]
  * asPDDataS[0].Status4                     0x0C7D

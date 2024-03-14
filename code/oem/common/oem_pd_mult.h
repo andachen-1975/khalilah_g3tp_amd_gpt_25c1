@@ -9,38 +9,38 @@
 typedef struct _T_PD_DATA_
 {
 	//RTK Base
-	UINT8   Status0;
-	UINT8   Status1;
-	UINT8   Status3;
-	UINT8   PwrStat;
-	UINT8   SVIDMsgID;
-	UINT8   PwrSwitch;
-	UINT8  	SVID_Hi;
-	UINT8  	SVID_Lo;
-	UINT8  	ContractCurrent_Hi;
-	UINT8  	ContractCurrent_Lo;
-	UINT8  	ContractVolt_Hi;
-	UINT8  	ContractVolt_Lo;
-	UINT8  	ContractWatt_Hi;
-	UINT8  	ContractWatt_Lo;
-	UINT8   FlowVarIndex;
-	UINT8   FlowVar[PD_FLOWSIZE];
-	UINT8   get_svid_dly;
-	UINT8   bdbg0;
-	UINT8   bdbg1;
-	UINT8   bdbg2;
-	UINT16  SVID;
-	UINT16  ContractCurrent;
-	UINT16  ContractVolt;
-	UINT16  ContractWatt;
+	UINT8   Status0;					// Offset : 0x50
+	UINT8   Status1;					// Offset : 0x51
+	UINT8   Status3;					// Offset : 0x52
+	UINT8   PwrStat;					// Offset : 0x53
+	UINT8   SVIDMsgID;					// Offset : 0x54
+	UINT8   PwrSwitch;					// Offset : 0x55
+	UINT8  	SVID_Hi;					// Offset : 0x56
+	UINT8  	SVID_Lo;					// Offset : 0x57
+	UINT8  	ContractCurrent_Hi;			// Offset : 0x58
+	UINT8  	ContractCurrent_Lo;			// Offset : 0x59
+	UINT8  	ContractVolt_Hi;			// Offset : 0x5A
+	UINT8  	ContractVolt_Lo;			// Offset : 0x5B
+	UINT8  	ContractWatt_Hi;			// Offset : 0x5C
+	UINT8  	ContractWatt_Lo;			// Offset : 0x5D
+	UINT8   FlowVarIndex;				// Offset : 0x5E
+	UINT8   FlowVar[PD_FLOWSIZE];		// Offset : 0x5F~0x61
+	UINT8   get_svid_dly;				// Offset : 0x62
+	UINT8   bdbg0;						// Offset : 0x63
+	UINT8   bdbg1;						// Offset : 0x64
+	UINT8   bdbg2;						// Offset : 0x65
+	UINT16  SVID;						// Offset : 0x66~0x67
+	UINT16  ContractCurrent;			// Offset : 0x68~0x69
+	UINT16  ContractVolt;				// Offset : 0x6A~0x6B
+	UINT16  ContractWatt;				// Offset : 0x6C~0x6D
 #if (TYPEC_PD_TYPE & IFX_PD)
-	UINT8   Pd_TypeCStatus;
-	UINT8   Pd_PdStatus;
-	UINT8   Pd_SwapResult;
+	UINT8   Pd_TypeCStatus;				// Offset : 0x6E
+	UINT8   Pd_PdStatus;				// Offset : 0x6F
+	UINT8   Pd_SwapResult;				// Offset : 0x70
 #else
-	UINT8   Status2;
-	UINT8   DataStat;
-	UINT8   FAStat;
+	UINT8   Status2;					// Offset : 0x6E
+	UINT8   DataStat;					// Offset : 0x6F
+	UINT8   FAStat;						// Offset : 0x70
 #endif
 	union
 	{
@@ -52,49 +52,50 @@ typedef struct _T_PD_DATA_
 			FIELD SetPortRole:			2; /* bit[4:5] */
 			FIELD SetPortRoleBackup:	2; /* bit[6:7] */
 		} field;
-	} BC12_Status;
+	} BC12_Status;						// Offset : 0x71
 
-	UINT16   BC12Current;
+	UINT16  BC12Current;				// Offset : 0x72~0x73
+	UINT8   PD_DP_Status;				// Offset : 0x74
 	//UCSI USE
-	UINT8 RDO[4];
-	UINT8 PDO[4];
-	UINT8 Status4;
-	UINT8 RSP_STATUS;
-	UINT8 Debounce;
+	UINT8   RDO[4];						// Offset : 0x75~0x78
+	UINT8   PDO[4];						// Offset : 0x79~0x7C
+	UINT8   Status4;					// Offset : 0x7D
+	UINT8   RSP_STATUS;					// Offset : 0x7E
+	UINT8   Debounce;					// Offset : 0x7F
 } T_PD_DATA_, *P_PD_DATA_;
 
 /*
  * Status0, Offset : 0x50
  */
-#define PdRunInNormal		BIT0	// 1 : run main code  0:  run BBL
-#define PdRunInit			BIT1	// 1 : init interrupt mask .
-#define PdAbnormal			BIT2	// 1 : init fail ....
-#define PdPwrStateS0		BIT3	// 1 : in S0
-#define PdUSBInit_OK		BIT4	// 1 :
-#define PdProcEvent			BIT5	// 1 :
-#define PdWaitIntClr		BIT6	// 1 : Wait Clr interrupt
-#define PdStopService		BIT7	// 1 : stop all pd service
+#define PdRunInNormal		BIT0		// 1: run main code  0:  run BBL
+#define PdRunInit			BIT1		// 1: init interrupt mask .
+#define PdAbnormal			BIT2		// 1: init fail ....
+#define PdPwrStateS0		BIT3		// 1: in S0
+#define PdUSBInit_OK		BIT4		// 1:
+#define PdProcEvent			BIT5		// 1:
+#define PdWaitIntClr		BIT6		// 1: Wait Clr interrupt
+#define PdStopService		BIT7		// 1: stop all pd service
 
 /*
  * Status1, Offset : 0x51
  */
-#define PdPortConnect		BIT0	// 0 : Port not connected to partner  1: Port connected to partner
-#define PdCCPolarity		BIT1	// 0 : CC1 	1: CC2
-#define PdCurDataRole		BIT2	// 0 : UFP ,	1: DFP
-#define PdCurPowrRole		BIT3	// 0 : Source,	1: Sink
-#define PdCurContract		BIT4	// 0 : No Contract exists, 1: Contract Exists
-#define PdPowrConnect		BIT5	// 1 : connection present, 0: No connection
+#define PdPortConnect		BIT0		// 0: Port not connected to partner  1: Port connected to partner
+#define PdCCPolarity		BIT1		// 0: CC1  1: CC2
+#define PdCurDataRole		BIT2		// 0: UFP  1: DFP
+#define PdCurPowrRole		BIT3		// 0: Source  1: Sink
+#define PdCurContract		BIT4		// 0: No Contract exists  1: Contract Exists
+#define PdPowrConnect		BIT5		// 1: connection present  0: No connection
 
 /*
  * Status3, Offset : 0x52
  */
-#define Pd_PowerSource		BIT0	//	1 : Power From this Port
-#define Pd_PowerEnable		BIT1	//	1 : Power From this Port
-#define PdPortEnableDone	BIT2	//	1 : Power From this Port done
-#define PdPortFisrt			BIT3	//	1 : Limit Port Power
-#define PdPortPwrLimit		BIT4	//	1 : Limit Port Power
-#define Pd_PortEnable		BIT5	//	1 : Enable Port
-#define PdPortLearn			BIT6	//	1 : Enable Port
+#define Pd_PowerSource		BIT0		// 1: Power From this Port
+#define Pd_PowerEnable		BIT1		// 1: Power From this Port
+#define PdPortEnableDone	BIT2		// 1: Power From this Port done
+#define PdPortFisrt			BIT3		// 1: Limit Port Power
+#define PdPortPwrLimit		BIT4		// 1: Limit Port Power
+#define Pd_PortEnable		BIT5		// 1: Enable Port
+#define PdPortLearn			BIT6		// 1: Enable Port
 #define PdPortSetDisable	BIT7
 
 /*
@@ -118,24 +119,24 @@ typedef struct _T_PD_DATA_
 /*
  * FAStat, Offset : 0x70
  */
-#define PORT_PARTNER_CONN_STATUS    BIT0    // 0: Port not connected to partner 1: Port connected to partner
+#define PORT_PARTNER_CONN_STATUS    BIT0    // 0: Port not connected to partner  1: Port connected to partner
 #define CC_POLARITY                 BIT1    // 0: CC1  1: CC2
 #define DFP_ATTACHED                BIT2    // 0: UFP  1: DFP
 #define PWR_ATTACHED                BIT3    // 0: source  1: sink
 
 /*
- * PD_DP_Status, Offset : ???
+ * PD_DP_Status, Offset : 0x74
  */
-#define Port_DP_HPD          BIT0    //1: HPD high @CH_C0xx
+#define Port_DP_HPD         BIT0    	// 1: HPD high
 
 
 /*
  * Status2, Offset : 0x6E
  */
-#define PdPwrConnect		BIT0	// 1 : Connection present		// 0 : No connection
-#define PdSink				BIT1	// 0 : Source					//	1 : Sink
-#define PdTypeCCurrent0 	BIT2	// 00: USB default
-#define PdTypeCCurrent1 	BIT3	// 01: 1.5A						// 11 : contract define , need read 0x34, 0x35 to get PDO RDO
+#define PdPwrConnect		BIT0		// 1 : Connection present  0: No connection
+#define PdSink				BIT1		// 0 : Source  1: Sink
+#define PdTypeCCurrent0 	BIT2		// 00: USB default
+#define PdTypeCCurrent1 	BIT3		// 01: 1.5A  11: contract define , need read 0x34, 0x35 to get PDO RDO
 // [7:4], Charger Detect Status
 // 0011b, Charger detection complete, BC 1.2 SDP detected
 // 0100b, Charger detection complete, BC 1.2 CDP detected
@@ -144,18 +145,25 @@ typedef struct _T_PD_DATA_
 /*
  * RTK FlowVar[PD_FLOWSIZE] ; Offset : 0x5F~0x61
  */
-#define rtSet_INIT			BIT0
-#define rtGet_IC_STS		BIT1
-#define rtGet_PDO 			BIT2
-#define rtSet_PORT_PWR		BIT3
-#define rtGet_VDM			BIT4
-#define rtSet_VDM			BIT5
-#define rtGet_VDO			BIT6
+#define rtSet_INIT				BIT0
+#define rtGet_IC_STS			BIT1
+#define rtGet_PDO				BIT2
+#define rtSet_PORT_PWR			BIT3
+#define rtGet_VDM				BIT4
+#define rtSet_VDM				BIT5
+#define rtGet_VDO				BIT6
 #define rtSet_TPC_CSD_OpMode	BIT7
 
-#define rtSet_Mux_reset		BIT0
-#define rtSet_reconnector	BIT1
-#define rtSet_PDO			BIT2
+#define rtSet_Mux_reset			BIT0
+#define	rtSet_SYS_PWR_STATE		BIT1
+#define rtSet_reconnector		BIT2
+#define rtSet_SrcPDO			BIT3
+#define rtSet_DP_CFG_VDO		BIT4
+#define rtSet_BBR_en			BIT5
+#define rtSet_SnkPDO			BIT6
+#define rtSet_PRSwap			BIT7
+
+#define rtSet_Alert				BIT0
 
 /*
  * DataStat, Offset : 0x6F

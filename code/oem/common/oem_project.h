@@ -504,8 +504,6 @@
 	#define TYPEC_PD_TYPE				NONE_PD
 #endif
 
-#define PD_MULTI_PORT_SUPPORT		FALSE
-
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_CHARGER				TRUE	// True : support PD charger/adapter/power role
 	#define TYPEC_PD_PORT_POWER_CONTROL		FALSE	// True : support disable PD port power by EC gpio , FALSE : support disable PD port power by PD IC
@@ -595,7 +593,7 @@
 #endif
 
 #if (TYPEC_PD_CHARGER && (TYPEC_PD_TYPE & RTK_PD))
-	#define BARREL_PRIORITY_SUPPORT		TRUE
+	#define BARREL_PRIORITY_SUPPORT		FALSE
 #else
 	#define BARREL_PRIORITY_SUPPORT		FALSE
 #endif

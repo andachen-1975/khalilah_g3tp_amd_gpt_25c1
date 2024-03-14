@@ -2038,7 +2038,7 @@ UINT8 S0_S5Variable(void)
 	MAX6958_init();
 #endif
 #if 0	// NLX
-#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE == IFX_PD))
+#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 
 	if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en)
 			|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))

@@ -37,22 +37,32 @@ static void HpAltSendDiscoverModeVdm(UINT8 port);
  */
 void RtkPDHPAltModeHandler(UINT8 port)
 {
-	if (!IS_MASK_VAL(asPDDataS[port].Status0,PdRunInNormal+PdRunInit))
+	if (!IS_MASK_VAL(asPDDataS[port].Status0, (PdRunInNormal + PdRunInit)))
 	{
 		return;
 	}
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdStopService))
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdStopService))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_Enter))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port], PD_hpAlt_Enter))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk))
+	if (IS_MASK_SET(asPDDataS[port].FlowVar[0], (rtSet_VDM + rtGet_VDM)))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(PD_User_AltMode_Info[port], PD_hpAlt_PBtnTrig))
+	{
+		return;
+	}
+
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port], PD_hpAlt_DiscoverOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -62,7 +72,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port], PD_hpAlt_SetConfigOk))
 	{
 		if (!PD_ALTCmdDelay[port])
 		{
@@ -72,7 +82,7 @@ void RtkPDHPAltModeHandler(UINT8 port)
 		return;
 	}
 
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port], PD_hpAlt_SendSetPBtn))
 	{
 		PD_HPAlt_SetPwrBtnEnable(port);
 	}
@@ -93,13 +103,13 @@ void RtkPDHPAltModeHandler(UINT8 port)
  */
 void UsbcHpAltSetModeEnter(UINT8 port)
 {
-	if (IS_MASK_SET(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
+	if (IS_MASK_SET(PD_User_AltMode_Info[port], PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
 	HpAltHandleModeEntry(port);
-	SET_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode);
+	SET_MASK(PD_User_AltMode_Info[port], PD_Type_Of_AltMode);
 }
 
 
@@ -113,12 +123,12 @@ void UsbcHpAltSetModeEnter(UINT8 port)
  */
 void UsbcHpAltSetModeExit(UINT8 port)
 {
-	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port],PD_Type_Of_AltMode))
+	if (IS_MASK_CLEAR(PD_User_AltMode_Info[port], PD_Type_Of_AltMode))
 	{
 		return;
 	}
 
-	CLEAR_MASK(PD_User_AltMode_Info[port],PD_Type_Of_AltMode+PD_hpAlt_Enter);
+	CLEAR_MASK(PD_User_AltMode_Info[port], (PD_Type_Of_AltMode + PD_hpAlt_Enter));
 	HpAltHandleModeExit(port);
 }
 
@@ -137,7 +147,7 @@ void HpAltHandleModeEntry(UINT8 port)
 	PD_User_AltMode_Info[port] = 0;
 	PD_ALTCmdDelay[port] = 150;
 	HP_ALT_PWRState[port] = 0;
-	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_Enter);
+	SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_Enter);
 }
 
 /*
@@ -168,16 +178,16 @@ static void HpAltSendDiscoverModeVdm(UINT8 port)
 		return;
 	}
 
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[0] = pd_vdm_cmd_discover_modes;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[1] = 0x80;
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (UINT8)HP_SVID;
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (UINT8)(HP_SVID>>8);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (UINT8)(HP_SVID & 0xFF);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (UINT8)(HP_SVID >> 8);
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 4;
-	CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
+	CLEAR_MASK(PD_User_AltMode_Info[port], PD_hpAlt_DiscoverOk);
 	PD_ALTCmdDelay[port] = 10;
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_discover_mode;
-	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
+	SET_MASK(asPDDataS[port].FlowVar[0], rtSet_VDM);
 }
 
 /*
@@ -190,12 +200,12 @@ void HPAltSetConfig(UINT8 port)
 		return;
 	}
 
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	//VDM Header
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[0] = pd_vdm_cmd_set_config;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[1] = 0x81;
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID&0xff);
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID>>8);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID & 0xFF);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID >> 8);
 
 	//VDM subHeader
 	if (port == 0)
@@ -213,9 +223,9 @@ void HPAltSetConfig(UINT8 port)
 
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 8;
-	CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
+	CLEAR_MASK(PD_User_AltMode_Info[port], PD_hpAlt_SetConfigOk);
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_config;
-	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
+	SET_MASK(asPDDataS[port].FlowVar[0], rtSet_VDM);
 	PD_ALTCmdDelay[port] = 10;	// 100ms
 }
 
@@ -234,7 +244,7 @@ UINT8 PD_HPAlt_GetVWire(UINT8 port)
 		return ret;
 	}
 
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	DevAddr = HPALT_AM1_ADDR;
 
 	if (port)
@@ -245,17 +255,17 @@ UINT8 PD_HPAlt_GetVWire(UINT8 port)
 	//VDM Header
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[0] = pd_vdm_cmd_get_vwire;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[1] = 0x81;
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID&0xff);
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID>>8);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID & 0xFF);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID >> 8);
 	//VDM subHeader
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[4] = (DevAddr & 0xFF);		// Addr
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[4] = (DevAddr & 0xFF);			// Addr
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[5] = ((DevAddr & 0xFF00) >> 8);
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] = ((DevAddr & 0x030000) >> 16);
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] |= ((vdoCnt&0x07)<<4);	//	BIT 20 ~ BIT 22
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00; 				// Reserved
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] |= ((vdoCnt&0x07) << 4);		// BIT 20 ~ BIT 22
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00; 						// Reserved
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 8;
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_get_vwire;
-	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
+	SET_MASK(asPDDataS[port].FlowVar[0], rtSet_VDM);
 	return ret;
 }
 
@@ -273,24 +283,25 @@ UINT8 PD_HPAlt_SetVWire(UINT8 port, UINT8 OPCode,UINT8 INDEX, UINT8 DATA0, UINT8
 		return ret;
 	}
 
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	//VDM Header
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[0] = pd_vdm_cmd_set_vwire;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[1] = 0x81;
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID&0xff);
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID>>8);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[2] = (HP_SVID & 0xFF);
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[3] = (HP_SVID >> 8);
+	//VDM SubHeader
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[4] = (HPALT_BC_ADDR & 0xFF);		// Addr
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[5] = ((HPALT_BC_ADDR & 0xFF00) >> 8);
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] = (0x00 + ((HPALT_BC_ADDR & 0x030000) >> 16));
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] |= ((vdoCnt&0x07)<<4);	//	BIT 20 ~ BIT 22
-	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00; 				// Reserved
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[6] |= ((vdoCnt&0x07) << 4);		// BIT 20 ~ BIT 22
+	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[7] = 0x00; 						// Reserved
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[8] = OPCode;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[9] = INDEX;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[10] = DATA0;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_buf[11] = DATA1;
 	RT_HP_ALT_VDM_BUF[port].u8_wr_len = 12;
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_vwire;
-	SET_MASK(asPDDataS[port].FlowVar[0],rtSet_VDM);
+	SET_MASK(asPDDataS[port].FlowVar[0], rtSet_VDM);
 	return ret;
 }
 
@@ -304,9 +315,9 @@ void PD_HPAlt_SetPwrBtnEnable(UINT8 port)
 		return ;
 	}
 
-	PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ONESHOT,HP_ALT_VW_INDEX_12H,HP_ALT_VW_PWR_BTN_EVENT,0x00);
+	PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ONESHOT, HP_ALT_VW_INDEX_12H, HP_ALT_VW_PWR_BTN_EVENT, 0x00);
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_send_set_pwrbtn;
-	SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SendSetPBtn);
+	SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_SendSetPBtn);
 }
 
 /*
@@ -316,11 +327,11 @@ void rt_pd_send_vdm_cmd_success(UINT8 port)
 {
 	if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_discover_mode)
 	{
-		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
+		SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_DiscoverOk);
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_config)
 	{
-		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
+		SET_MASK(PD_User_AltMode_Info[port] ,PD_hpAlt_SetConfigOk);
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_pwrbtn)
 	{
@@ -334,7 +345,7 @@ void rt_pd_send_vdm_cmd_success(UINT8 port)
 
 	RTKPD_RamDebug(0xA0);
 	RTKPD_RamDebug(RT_HP_ALT_CmdNo[port]);
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_cmd_null;
 }
 
@@ -345,7 +356,7 @@ void rt_pd_send_vdm_cmd_error_chk(UINT8 port)
 {
 	RTKPD_RamDebug(0xE3);
 	RTKPD_RamDebug(RT_HP_ALT_CmdNo[port]);
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_cmd_null;
 }
 
@@ -356,7 +367,7 @@ void rt_pd_get_vdm_cmd_error_chk(UINT8 port)
 {
 	RTKPD_RamDebug(0xE4);
 	RTKPD_RamDebug(RT_HP_ALT_CmdNo[port]);
-	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port],0,sizeof(T_PD_HP_VDM_DATABUF_));
+	memset((UINT8 *)&RT_HP_ALT_VDM_BUF[port], 0, sizeof(T_PD_HP_VDM_DATABUF_));
 	RT_HP_ALT_CmdNo[port] = rt_hpalt_lpm_cmd_null;
 }
 
@@ -365,13 +376,13 @@ void rt_pd_get_vdm_cmd_error_chk(UINT8 port)
  */
 UINT8 RtkPDGetPowerButtonPressed(void)
 {
-	UINT8 power_button_pressed=FALSE, u8_pd_port;
+	UINT8 power_button_pressed = FALSE, u8_pd_port;
 
-	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
-		if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port],PD_hpAlt_PBtnTrig))
+		if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port], PD_hpAlt_PBtnTrig))
 		{
-			power_button_pressed=TRUE;
+			power_button_pressed = TRUE;
 		}
 	}
 
@@ -387,19 +398,19 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 
 	if (SystemNotS0 && SystemNotS3 && SystemNotS5)
 	{
-		return ;
+		return;
 	}
 
 	if (RT_HP_ALT_CmdNo[port] != rt_hpalt_lpm_cmd_null)
 	{
-		return ;
+		return;
 	}
 
 	ECBTemp1 = (HP_ALT_PWRState[port]);
-	ECBTemp2 = (u8System_Pwr_State+u8Host_CS_Flag);
+	ECBTemp2 = (u8System_Pwr_State + u8Host_CS_Flag);
 
 	// SYNC STATUS
-	if ((ECBTemp1!=ECBTemp2)||RT_HP_ALT_DebugLed[port])
+	if ((ECBTemp1 != ECBTemp2) || RT_HP_ALT_DebugLed[port])
 	{
 		update = 1;
 
@@ -411,7 +422,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 
 	if (!update && (!HP_ALT_LEDSTEP[port]))
 	{
-		return ;
+		return;
 	}
 
 	if (HP_ALT_LEDSTEP[port])
@@ -419,12 +430,12 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 		if (HP_ALT_LEDSTEP[port] == 1)
 		{
 			PD_ALTCmdDelay[port] = 2;
-			//all off
-			PD_HPAlt_SetVWire(port,HP_ALT_VW_OP_DEASSERT,HP_ALT_VW_INDEX_10H,(HP_ALT_VW_PWR_LED_ON|HP_ALT_VW_PWR_LED_PATTERN_ON|HP_ALT_VW_PWR_LED_PATTERN_SELECT),0x00);
+			// All off
+			PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_DEASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON | HP_ALT_VW_PWR_LED_PATTERN_ON | HP_ALT_VW_PWR_LED_PATTERN_SELECT), 0x00);
 
 			if (RT_HP_ALT_DebugLed[port])
 			{
-				HP_ALT_LEDSTEP[port] = (RT_HP_ALT_DebugLed[port]&0x0F);
+				HP_ALT_LEDSTEP[port] = (RT_HP_ALT_DebugLed[port] & 0x0F);
 			}
 			else if (SystemIsS0)
 			{
@@ -441,10 +452,9 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 		}
 		else if (HP_ALT_LEDSTEP[port] == 2)
 		{
-			// blink
-			PD_HPAlt_SetVWire(port,HP_ALT_VW_OP_ASSERT,HP_ALT_VW_INDEX_10H,(HP_ALT_VW_PWR_LED_ON|HP_ALT_VW_PWR_LED_PATTERN_ON|HP_ALT_VW_PWR_LED_PATTERN_SELECT),0x00);
+			// Blink
+			PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON | HP_ALT_VW_PWR_LED_PATTERN_ON | HP_ALT_VW_PWR_LED_PATTERN_SELECT), 0x00);
 
-			//HP_ALT_PWRState[port] = u8System_Pwr_State;
 			if (RT_HP_ALT_DebugLed[port])
 			{
 				RT_HP_ALT_DebugLed[port] = 0;
@@ -458,7 +468,8 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 		}
 		else if (HP_ALT_LEDSTEP[port] == 3)
 		{
-			if (u8Host_CS_Flag||(RT_HP_ALT_DebugLed[port]&0x80))//breath
+			// Breath
+			if (u8Host_CS_Flag ||( RT_HP_ALT_DebugLed[port] & 0x80))
 			{
 				if (RT_HP_ALT_DebugLed[port])
 				{
@@ -466,13 +477,14 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 				}
 				else
 				{
-					HP_ALT_PWRState[port] = (SYSTEM_S0+u8Host_CS_Flag);
+					HP_ALT_PWRState[port] = (SYSTEM_S0 + u8Host_CS_Flag);
 				}
 
-				PD_HPAlt_SetVWire(port,HP_ALT_VW_OP_ASSERT,HP_ALT_VW_INDEX_10H,(HP_ALT_VW_PWR_LED_ON|HP_ALT_VW_PWR_LED_PATTERN_ON|HP_ALT_VW_PWR_LED_PATTERN_SELECT),0x00);
+				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON | HP_ALT_VW_PWR_LED_PATTERN_ON | HP_ALT_VW_PWR_LED_PATTERN_SELECT), 0x00);
 			}
-			else		//ON
+			else
 			{
+				// On
 				if (RT_HP_ALT_DebugLed[port])
 				{
 					RT_HP_ALT_DebugLed[port] = 0;
@@ -482,18 +494,15 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 					HP_ALT_PWRState[port] = SYSTEM_S0;
 				}
 
-				PD_HPAlt_SetVWire(port,HP_ALT_VW_OP_ASSERT,HP_ALT_VW_INDEX_10H,(HP_ALT_VW_PWR_LED_ON),0x00);
+				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON), 0x00);
 			}
 
-			//HP_ALT_PWRState[port] = u8System_Pwr_State;
 			HP_ALT_LEDSTEP[port] = 0;
 		}
 		else if (HP_ALT_LEDSTEP[port] == 4)
 		{
-			//OFF
-			//all off
-			//PD_HPAlt_SetVWire(port,HP_ALT_VW_OP_DEASSERT,HP_ALT_VW_INDEX_10H,(HP_ALT_VW_PWR_LED_ON|HP_ALT_VW_PWR_LED_PATTERN_ON|HP_ALT_VW_PWR_LED_PATTERN_SELECT),0x00);
-			//HP_ALT_PWRState[port] = u8System_Pwr_State;
+			// OFF
+			// All off
 			if (RT_HP_ALT_DebugLed[port])
 			{
 				RT_HP_ALT_DebugLed[port] = 0;
@@ -557,8 +566,8 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 	//6) Byte 4-7: VDO 0
 	//7) Byte 8-11: VDO 1
 	//8) ...
-	VDMCmd = (vdm_msg[0+offset]&0x1F);
-	VDMCmdType = (vdm_msg[0+offset]&0xC0)>>6;
+	VDMCmd = (vdm_msg[0 + offset] & 0x1F);
+	VDMCmdType = (vdm_msg[0 + offset] & 0xC0) >> 6;
 	//HP_ALT_MSG_CMDCODE_DBG = VDMCmd;
 	//HP_ALT_MSG_CMDTYPE_DBG = VDMCmdType;
 
@@ -579,15 +588,15 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 	else
 	{
 		//Attention
-		SVID = (vdm_msg[3+offset]<<8);
-		SVID += vdm_msg[2+offset];
+		SVID = (vdm_msg[3 + offset] << 8);
+		SVID += vdm_msg[2 + offset];
 		//HP_ALT_MSG_SVID_DBG = SVID;
 
 		if (SVID == HP_SVID)
 		{
 			if (VDMCmd == pd_vdm_cmd_attention)
 			{
-				if (((vdm_msg[1+offset]&0x81) == 0x81))
+				if (((vdm_msg[1 + offset] & 0x81) == 0x81))
 				{
 					// Send Get VWire
 					if (RT_HP_ALT_CmdNo[port] != rt_hpalt_lpm_cmd_null)
@@ -601,7 +610,7 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 			}
 			else if (VDMCmd == pd_vdm_cmd_get_vwire)
 			{
-				if ((VDMCmdType==pd_vdm_cmd_type_busy))
+				if ((VDMCmdType == pd_vdm_cmd_type_busy))
 				{
 					if (RT_HP_ALT_CmdNo[port] != rt_hpalt_lpm_cmd_null)
 					{
@@ -612,18 +621,18 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 					// Send Get VWire
 					PD_HPAlt_GetVWire(port);
 				}
-				else if ((VDMCmdType==pd_vdm_cmd_type_ack))
+				else if ((VDMCmdType == pd_vdm_cmd_type_ack))
 				{
 					// Chk VDM VWire Msg
-					if (vdm_msg_len>8)
+					if (vdm_msg_len > 8)
 					{
-						PD_HPAlt_ChkVWMsg(port,&vdm_msg[4+offset]);
+						PD_HPAlt_ChkVWMsg(port, &vdm_msg[4 + offset]);
 					}
 				}
 			}
 			else if (VDMCmd == pd_vdm_cmd_discover_modes)
 			{
-				if ((VDMCmdType==pd_vdm_cmd_type_ack))
+				if ((VDMCmdType == pd_vdm_cmd_type_ack))
 				{
 					asPDDataS[port].bdbg1++;
 					/* To disable WA (enter ALT mode) after received
@@ -631,16 +640,37 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 					*/
 					// UsbcHpAltSetModeEnter(port);
 					// [END]
-					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_DiscoverOk);
+					SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_DiscoverOk);
 				}
 			}
 			else if (VDMCmd == pd_vdm_cmd_set_config)
 			{
-				if ((VDMCmdType==pd_vdm_cmd_type_ack))
+				if ((VDMCmdType == pd_vdm_cmd_type_ack))
 				{
-					SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
+					SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_SetConfigOk);
 				}
 			}
+
+#if Support_Get_DP_Status
+			
+			if (SVID == DP_SVID)
+			{
+				if (VDMCmd == pd_vdm_cmd_attention)
+				{
+					// Check HPD high
+					if (((vdm_msg[4 + offset] & 0x81) == 0x81))
+					{
+						SET_MASK(asPDDataS[port].PD_DP_Status, Port_DP_HPD);
+					}
+					else
+					{
+						CLEAR_MASK(asPDDataS[port].PD_DP_Status, Port_DP_HPD);
+					}
+				}
+			}
+			
+#endif  // Support_Get_DP_Status
+
 		}
 	}
 }
@@ -663,20 +693,24 @@ void PD_HPAlt_ChkVWMsg(UINT8 port,UINT8 *vw_msg)
 	/**
 	b[0]: Power Button
 	**/
-	if ((port==0)&&(vw_msg[0]!=HPALT_AM1_ADDR))	{ return; }
+	if ((port == 0) && (vw_msg[0] != HPALT_AM1_ADDR))	{ return; }
 
-	if ((port==1)&&(vw_msg[0]!=HPALT_AM2_ADDR))	{ return; }
+	if ((port == 1) && (vw_msg[0] != HPALT_AM2_ADDR))	{ return; }
 
-	if ((vw_msg[5]==HP_ALT_VW_INDEX_12H) && IS_MASK_SET(vw_msg[6], HP_ALT_VW_PWR_BTN_EVENT))
+	if ((vw_msg[5] == HP_ALT_VW_INDEX_12H) && IS_MASK_SET(vw_msg[6], HP_ALT_VW_PWR_BTN_EVENT))
 	{
 		switch (vw_msg[4])
 		{
 		case 0x01: //Power button is released
-			CLEAR_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
+			CLEAR_MASK(PD_User_AltMode_Info[port], PD_hpAlt_PBtnTrig);
 			break;
 
 		case 0x02: // Power button pressed
-			SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_PBtnTrig);
+			SET_MASK(PD_User_AltMode_Info[port], PD_hpAlt_PBtnTrig);
+			break;
+
+		default:
+			CLEAR_MASK(PD_User_AltMode_Info[port], PD_hpAlt_PBtnTrig);
 			break;
 		}
 	}
