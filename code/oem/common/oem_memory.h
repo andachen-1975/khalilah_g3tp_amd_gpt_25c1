@@ -2137,7 +2137,7 @@ typedef struct _CPU_TEMP_DATA
 #define u8BIOS_SerrLED		    ECMEM_U8(OEMRAM8+0x9F)
 #define u16AC_Ocp_Peak			ECMEM_U16(OEMRAM8+0xA0)
 #define u8Ship_T12hr_Time	    ECMEM_U8(OEMRAM8+0xA2)
-#define u8ByPass_Step		    ECMEM_U8(OEMRAM8+0xA3)
+//#define u8ByPass_Step		    ECMEM_U8(OEMRAM8+0xA3)
 #define	u16AC_SYSI_HiLimit	    ECMEM_U16(OEMRAM8+0xA4)
 #define	u16AC_SYSI_LoLimit	    ECMEM_U16(OEMRAM8+0xA6)
 #define	u16Bat_Ocp_HiLimit	    ECMEM_U16(OEMRAM8+0xA8)
@@ -2222,11 +2222,11 @@ typedef struct _CPU_TEMP_DATA
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #define u8Charger_Status            ECMEM_U8(OEMRAM8+0xF4)
-#define ChargerSwModeInprocess      BIT0
-#define ChargerIsBypassMode         BIT1
-#define TrigerModeChange            BIT2
+//#define ChargerSwModeInprocess      BIT0
+//#define ChargerIsBypassMode         BIT1
+//#define TrigerModeChange            BIT2
 #define NVDC_Disable_Charger        BIT6
-#define Ada135W_In                  BIT7
+//#define Ada135W_In                  BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u8KBLed_Timer           ECMEM_U8(OEMRAM8+0xF7)

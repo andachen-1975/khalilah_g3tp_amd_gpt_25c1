@@ -767,10 +767,10 @@ void SmartChargerInputCurrentSetting(void)
  */
 void SetBarrelAdpOCP(void)
 {
-	UINT32  temp_Adapter_C;
-	UINT32  u32_current_sense;
-	UINT32  u32_current_gain;
-	bTemp1=0;
+	UINT32 temp_Adapter_C;
+	UINT32 u32_current_sense;
+	UINT32 u32_current_gain;
+	bTemp1 = 0;
 
 	if ((u16Barrel_Volt != 0) && (u16Barrel_Curr != 0) && (u16Barrel_Watt > 10))
 	{
@@ -842,8 +842,8 @@ void SetBarrelAdpOCP(void)
 	else
 	{
 		SetACOffLine();
-		u8Adapter_Id=No_ADP;
-		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
+		u8Adapter_Id = No_ADP;
+		CLEAR_MASK(u8Power_Flag2, smart_adp_error);
 	}
 
 	if (u8Smart_Adpater_Status >= ADP_WMI_Light)

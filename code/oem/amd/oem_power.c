@@ -2746,13 +2746,13 @@ void CheckAutoS5S0(void)
 void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
-			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
-			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& IS_MASK_CLEAR(u8Event_Status, evt_lid)
+			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
 			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
-			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
+			&& IS_MASK_SET(u8Multiple_Sku, sku_6u))
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+		if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 		{
 			PulseSBPowerButton(T_MS_WAKE);
 			PWRSEQ_RamDebug(0xAC);

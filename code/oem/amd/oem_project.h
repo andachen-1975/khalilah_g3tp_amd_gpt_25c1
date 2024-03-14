@@ -58,7 +58,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE		
+#define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 
 
@@ -205,7 +205,6 @@
  *
  *
 *****************************************************************************/
-
 /* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	#define PECI_SUPPORT                        /* Define : support PECI function */
@@ -266,7 +265,7 @@
 
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
 #if (PS2_interface)
-	#define Hook_Func_DisablePS2					/* hook function to oem check touch pad disable*/
+	#define Hook_Func_DisablePS2				/* hook function to oem check touch pad disable*/
 	#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
 #endif
 
@@ -336,14 +335,14 @@
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL			FASLE	/* TRUE: For gaming model of lighting control */
+#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
 	#define SUPPORT_LEDDRV_NXP9955B
 	#define SUPPORT_LEDDRV_NCT7362
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
@@ -654,8 +653,6 @@
 #define HDMI_ON_LID_CLOSE_SUPPORT	FALSE
 
 
-
-
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash
 //-----------------------------------------------------------------------------
@@ -715,7 +712,6 @@
  * Battery Charger IC
  */
 #define ISL9238						TRUE
-#define ISL9241						FALSE
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H
 /*-----------------------------------------------------------------------------
