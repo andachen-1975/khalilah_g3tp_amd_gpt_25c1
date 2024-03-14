@@ -203,14 +203,14 @@ typedef struct BARREL_ID_DATA
 #define PD_5W_H					6
 #define PD_15W_L				6
 #define PD_15W_H				16
-#define PD_30W_L				29
-#define PD_30W_H				31
+#define PD_30W_L				17
+#define PD_30W_H				43
 #define PD_45W_L				44
-#define PD_45W_H				46
-#define PD_65W_L				64
-#define PD_65W_H				66
-#define PD_90W_L				89
-#define PD_90W_H				91
+#define PD_45W_H				58
+#define PD_65W_L				59
+#define PD_65W_H				83
+#define PD_90W_L				84
+#define PD_90W_H				101
 
 typedef struct PD_ID_DATA
 {

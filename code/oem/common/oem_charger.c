@@ -366,14 +366,13 @@ void ChargerMethod(void)
 			 * Setting smart charger AC prochot
 			*/
 			u16SBC_AC_Prochot = u16SBC_R_AC_Prochot;
-#if 0 // Chris check
 
-			if (IS_MASK_CLEAR(u8Barrel_Status3, F_PD_PortEnable))
+			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 			{
 				if (u16PDAdp_SysCurr)
 				{
 					// (PD Current*10*1.25)/2
-					u16SBC_AC_Prochot = (u16PDAdp_SysCurr*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+					u16SBC_AC_Prochot = (u16PDAdp_SysCurr * 1.25 * 10); // PD Current * 1.25 (with 10m-ohm)
 				}
 				else
 				{
@@ -382,7 +381,6 @@ void ChargerMethod(void)
 				}
 			}
 			else // Barrel adapter
-#endif
 			{
 				switch (u8Smart_Adapter_Id & 0xF)
 				{
@@ -767,10 +765,10 @@ void SmartChargerInputCurrentSetting(void)
  */
 void SetBarrelAdpOCP(void)
 {
-	UINT32  temp_Adapter_C;
-	UINT32  u32_current_sense;
-	UINT32  u32_current_gain;
-	bTemp1=0;
+	UINT32 temp_Adapter_C;
+	UINT32 u32_current_sense;
+	UINT32 u32_current_gain;
+	bTemp1 = 0;
 
 	if ((u16Barrel_Volt != 0) && (u16Barrel_Curr != 0) && (u16Barrel_Watt > 10))
 	{
@@ -842,8 +840,8 @@ void SetBarrelAdpOCP(void)
 	else
 	{
 		SetACOffLine();
-		u8Adapter_Id=No_ADP;
-		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
+		u8Adapter_Id = No_ADP;
+		CLEAR_MASK(u8Power_Flag2, smart_adp_error);
 	}
 
 	if (u8Smart_Adpater_Status >= ADP_WMI_Light)

@@ -242,7 +242,6 @@ extern void CheckRTCResetReq(void);
 	extern UINT8 CheckEnterDeepSleep(void);
 #endif
 
-
 #if (EC_S3_FASTBOOT_SUPPORT)
 	extern void S3FastTestFunc(void);
 #endif

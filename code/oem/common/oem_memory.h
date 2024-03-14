@@ -1836,10 +1836,6 @@ typedef struct _Shutdown_Code
 	#define u8BD_Temp_HiLimit    	ECMEM_U8(OEMRAM5+0xD3)
 	#define u8BD_Temp_LoLimit    	ECMEM_U8(OEMRAM5+0xD4)
 	#define u8IR_Sensor_W_Step      ECMEM_U8(OEMRAM5+0xD5)
-	#define u8RTK_PD_HiRes_Time	    ECMEM_U8(OEMRAM5+0xD6)
-	#define u8RTK_PD_HiRes_Status   ECMEM_U8(OEMRAM5+0xD7)
-	#define u8RTK_PD_HiRes_Cmd   	ECMEM_U8(OEMRAM5+0xD8)
-	#define u8RTK_PD_HiRes_Data   	ECMEM_U8(OEMRAM5+0xD9)
 #endif
 
 /*
@@ -2141,7 +2137,7 @@ typedef struct _CPU_TEMP_DATA
 #define u8BIOS_SerrLED		    ECMEM_U8(OEMRAM8+0x9F)
 #define u16AC_Ocp_Peak			ECMEM_U16(OEMRAM8+0xA0)
 #define u8Ship_T12hr_Time	    ECMEM_U8(OEMRAM8+0xA2)
-#define u8ByPass_Step		    ECMEM_U8(OEMRAM8+0xA3)
+//#define u8ByPass_Step		    ECMEM_U8(OEMRAM8+0xA3)
 #define	u16AC_SYSI_HiLimit	    ECMEM_U16(OEMRAM8+0xA4)
 #define	u16AC_SYSI_LoLimit	    ECMEM_U16(OEMRAM8+0xA6)
 #define	u16Bat_Ocp_HiLimit	    ECMEM_U16(OEMRAM8+0xA8)
@@ -2226,11 +2222,11 @@ typedef struct _CPU_TEMP_DATA
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #define u8Charger_Status            ECMEM_U8(OEMRAM8+0xF4)
-#define ChargerSwModeInprocess      BIT0
-#define ChargerIsBypassMode         BIT1
-#define TrigerModeChange            BIT2
+//#define ChargerSwModeInprocess      BIT0
+//#define ChargerIsBypassMode         BIT1
+//#define TrigerModeChange            BIT2
 #define NVDC_Disable_Charger        BIT6
-#define Ada135W_In                  BIT7
+//#define Ada135W_In                  BIT7
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #define u8KBLed_Timer           ECMEM_U8(OEMRAM8+0xF7)
@@ -2724,6 +2720,8 @@ typedef struct _PD_INT_STS
 #define u8RtkPD_Port_Int		ECMEM_U8(OEMRAMC+0x0D)
 //#define F_Rtk_Int_P0	        BIT0
 //#define F_Rtk_Int_P1	        BIT1
+#define u8RtkPD_PWRSTATE_DlyCNT ECMEM_U8(OEMRAMC+0x0E)
+#define PWRSTATE_DlyMAXCNT		30	// timebase: 10ms
 #endif /*(TYPEC_PD_TYPE & RTK_PD)*/
 
 #if (TYPEC_PD_TYPE & IFX_PD)
@@ -2815,7 +2813,8 @@ typedef struct _PD_INT_STS
  * asPDDataS[0].DataStat                    0x0C6F
  * asPDDataS[0].FAStat                      0x0C70
  * asPDDataS[0].BC12_Status                 0x0C71
- * asPDDataS[0].BC12Current                 0x0C[74:73]
+ * asPDDataS[0].BC12Current                 0x0C[73:72]
+ * asPDDataS[0].PD_DP_Status                0x0C74
  * asPDDataS[0].RDO[4]                      0x0C[78:75]
  * asPDDataS[0].PDO[4]                      0x0C[7C:79]
  * asPDDataS[0].Status4                     0x0C7D
@@ -3141,24 +3140,6 @@ typedef struct _Msg_Out_Buf
 #define	Thermistor3_Float 		ECMEM_U8(OEMRAME+0xB7)
 
 #endif
-
-typedef struct _CPU_ProcHot_Duty_Data
-{
-	UINT8   u8Duty_Buf[8];      /* CPU_PROCHOT_Duty_Buf[8] : 0xB8-0xBF */
-} U_CPU_ProcHot_Duty_Data;
-#define uProchot_Duty_Data      (*((U_CPU_ProcHot_Duty_Data *)(OEMRAMF+0xB8)))
-#define CPU_PROCHOT_Duty_Buf  	uProchot_Duty_Data.u8Duty_Buf
-#define CPU_OCP_Buffer_Index	0
-#define GPU_OCP_Buffer_Index    1
-#define CPU_Temp_Buffer_Index 	2
-#define Thermistor_Buffer_Index 3
-#define PL1_W_Fail_Buffer_Index 4
-#define PL2_Write_Buffer_Index  5
-#define AC_DC_Buffer_Index      6
-
-#define	u8CPU_Prochot_Duty      ECMEM_U8(OEMRAME+0xC0)
-
-
 
 //#if (LIGHTING_CONTROL)
 #define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)

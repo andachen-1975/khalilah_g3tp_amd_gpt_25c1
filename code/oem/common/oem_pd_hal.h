@@ -27,7 +27,7 @@
 	#if (UCSI_SUPPORT)
 		extern void UcsiReset(void);
 		extern UINT8 UcsiInit(UINT8 *pBuffer);
-		extern UINT8 UcsiRun(void);
+		extern void UcsiRun(void);
 	#endif
 
 	extern void oem_pd_1ms(void);

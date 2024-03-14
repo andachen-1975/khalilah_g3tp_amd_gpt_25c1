@@ -714,6 +714,12 @@ void InitOemVariable(void)
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8CPU_TjMax = 115;
+#else
+	u8CPU_TjMax = 100;
+#endif
+
 	u8Set_CPU_Fan_Percent = 0xFF;
 	u8Set_GPU_Fan_Percent = 0xFF;
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */

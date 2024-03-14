@@ -1067,7 +1067,11 @@ void OEM_SX_S0CommVar(void)
 	 */
 	SET_MASK(u8Device_Flag,bios_wwan_en);   /* default : turn on WWAN power */
 	SET_MASK(u8Device_Flag1,bios_wwan_led);  /* default : Enable WWAN LED Signal */
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8CPU_TjMax = 115;
+#else
 	u8CPU_TjMax = 0x00;
+#endif
 #ifdef PECI_SUPPORT
 	u8CPU_TjMax_Read_Time = 0x00;
 	PECI_SetFunctionDelay(PECI_DelayTime);  // Delay 5sec // 5000(5000*1ms)
@@ -1546,7 +1550,7 @@ UINT8 S0_S5Variable(void)
 	MAX6958_init();
 #endif
 #if 0	// NLX
-#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE == IFX_PD))
+#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 
 	if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en)
 			|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
@@ -2746,13 +2750,13 @@ void CheckAutoS5S0(void)
 void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
-			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
-			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& IS_MASK_CLEAR(u8Event_Status, evt_lid)
+			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
 			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
-			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
+			&& IS_MASK_SET(u8Multiple_Sku, sku_6u))
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+		if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 		{
 			PulseSBPowerButton(T_MS_WAKE);
 			PWRSEQ_RamDebug(0xAC);
@@ -3265,38 +3269,17 @@ void ThermistorHibernation(void)
 			{
 				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
 				{
-					/*
-					 * if use Prochot GPIO to reduce performance!!
-					 */
 					SET_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-					//--------------------------------------------
-					// if use Prochot Duty to reduce performance!!
-					//--------------------------------------------
-					//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 200;
 				}
 				else if (u8Thermistor1_Temp <= u8Thm_Lid_Prochot_Off)
 				{
-					//--------------------------------------------
-					// if use Prochot GPIO to reduce performance!!
-					//--------------------------------------------
 					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-					//--------------------------------------------
-					// if use Prochot Duty to reduce performance!!
-					//--------------------------------------------
-					//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 				}
 			}
 		}
 		else
 		{
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-			//--------------------------------------------
-			// if use Prochot Duty to reduce performance!!
-			//--------------------------------------------
-			//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 		}
 
 		if (u8Thermistor1_Temp >= u8Local_Hot_Temp)
@@ -3561,44 +3544,7 @@ void Disable_WakeFromG1(void)
  */
 void CPU_Prochot_Check(void)
 {
-#if Support_DutyProchot
-	UINT8 Index;
-	//--------------------------------------------
-	// if use Prochot Duty to reduce performance!!
-	//--------------------------------------------
-	u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index];
-
-	for (Index=1; Index<8; Index++)
-	{
-		if (u8CPU_Prochot_Duty < CPU_PROCHOT_Duty_Buf[Index])
-		{
-			u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[Index];
-		}
-	}
-
-#if (IEC62368_SUPPORT)
-
-	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
-	{
-		if (u8CPU_Prochot_Duty < 200)
-		{
-			u8CPU_Prochot_Duty = 200;
-		}
-	}
-
-#endif
-
-	if (Prochot_PWM != u8CPU_Prochot_Duty)
-	{
-		Prochot_PWM = u8CPU_Prochot_Duty;
-	}
-
-#else
-
-	/*
-	 * if use Prochot GPIO to reduce performance!!
-	 */
-	if (u8CPU_Prochot_Cause !=0)
+	if (u8CPU_Prochot_Cause != 0)
 	{
 		PCH_PROCHOT_ON();
 	}
@@ -3606,8 +3552,6 @@ void CPU_Prochot_Check(void)
 	{
 		PCH_PROCHOT_OFF();
 	}
-
-#endif
 }
 
 /*

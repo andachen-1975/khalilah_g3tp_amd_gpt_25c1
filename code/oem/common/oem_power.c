@@ -2038,7 +2038,7 @@ UINT8 S0_S5Variable(void)
 	MAX6958_init();
 #endif
 #if 0	// NLX
-#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE == IFX_PD))
+#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 
 	if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en)
 			|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
@@ -3758,38 +3758,17 @@ void ThermistorHibernation(void)
 			{
 				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
 				{
-					/*
-					 * if use Prochot GPIO to reduce performance!!
-					 */
 					SET_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-					//--------------------------------------------
-					// if use Prochot Duty to reduce performance!!
-					//--------------------------------------------
-					//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 200;
 				}
 				else if (u8Thermistor1_Temp <= u8Thm_Lid_Prochot_Off)
 				{
-					//--------------------------------------------
-					// if use Prochot GPIO to reduce performance!!
-					//--------------------------------------------
 					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-					//--------------------------------------------
-					// if use Prochot Duty to reduce performance!!
-					//--------------------------------------------
-					//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 				}
 			}
 		}
 		else
 		{
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-			//--------------------------------------------
-			// if use Prochot Duty to reduce performance!!
-			//--------------------------------------------
-			//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 		}
 
 		if (u8Thermistor1_Temp >= u8Local_Hot_Temp)
@@ -4274,44 +4253,7 @@ void Disable_WakeFromG1(void)
  */
 void CPU_Prochot_Check(void)
 {
-#if Support_DutyProchot
-	UINT8 Index;
-	//--------------------------------------------
-	// if use Prochot Duty to reduce performance!!
-	//--------------------------------------------
-	u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index];
-
-	for (Index=1; Index<8; Index++)
-	{
-		if (u8CPU_Prochot_Duty < CPU_PROCHOT_Duty_Buf[Index])
-		{
-			u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[Index];
-		}
-	}
-
-#if (IEC62368_SUPPORT)
-
-	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
-	{
-		if (u8CPU_Prochot_Duty < 200)
-		{
-			u8CPU_Prochot_Duty = 200;
-		}
-	}
-
-#endif
-
-	if (Prochot_PWM != u8CPU_Prochot_Duty)
-	{
-		Prochot_PWM = u8CPU_Prochot_Duty;
-	}
-
-#else
-
-	/*
-	 * if use Prochot GPIO to reduce performance!!
-	 */
-	if (u8CPU_Prochot_Cause !=0)
+	if (u8CPU_Prochot_Cause != 0)
 	{
 		PCH_PROCHOT_ON();
 	}
@@ -4319,8 +4261,6 @@ void CPU_Prochot_Check(void)
 	{
 		PCH_PROCHOT_OFF();
 	}
-
-#endif
 }
 
 /*

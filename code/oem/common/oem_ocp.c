@@ -119,7 +119,7 @@ void SetPDAdpOcpMode(void)
 
 	do
 	{
-		if ((PD_SmartAdapterTab[bTemp1][0])==u8Smart_Adapter_Id)
+		if ((PD_SmartAdapterTab[bTemp1][0]) == u8Smart_Adapter_Id)
 		{
 			if ((PD_SmartAdapterTab[bTemp1][1]) != ADP_WMI_Null)
 			{
@@ -230,22 +230,22 @@ void SetPDAdpOcpMode(void)
 
 		bTemp1++;
 
-		if ((PD_SmartAdapterTab[bTemp1][0])==0xFF)
+		if ((PD_SmartAdapterTab[bTemp1][0]) == 0xFF)
 		{
-			u8Smart_Adpater_Status=ADP_WMI_Unknow;
-			u16AC_SYSI_HiLimit=((5*2)*50);
-			u16AC_SYSI_LoLimit=(((5-2)*2)*50);
-			u16AC_Ocp_Peak=(((5+5)*2)*50);
+			u8Smart_Adpater_Status = ADP_WMI_Unknow;
+			u16AC_SYSI_HiLimit = ((5*2)*50);
+			u16AC_SYSI_LoLimit = (((5-2)*2)*50);
+			u16AC_Ocp_Peak = (((5+5)*2)*50);
 			/* smart boost on charger input current is real ((PD current x10) x 0.9) */
 			u32AC_Limit_Boost_On = ((((5)*2)* 9000)/u32PDAdp_Volt);
 			u32ACLimit_BoostOff = ((((5)*2)*10000)/u32PDAdp_Volt);
 			u32ACLimit_S5 = ((((5)*2)*10000)/u32PDAdp_Volt);
 			/* smart charger input current is PD current x 0.9 */
-			u16SBC_InCurr=u32AC_Limit_Boost_On;
+			u16SBC_InCurr = u32AC_Limit_Boost_On;
 			break;
 		}
 	}
-	while (((PD_SmartAdapterTab[bTemp1][0])!=0xFF)&&(bTemp1 <= 100));
+	while (((PD_SmartAdapterTab[bTemp1][0]) != 0xFF) && (bTemp1 <= 100));
 }
 #endif	/* (TYPEC_PD_CHARGER) */
 
@@ -579,9 +579,6 @@ void EnableACAPUProcHot(void)
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -599,9 +596,6 @@ void DisableACAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
@@ -618,9 +612,6 @@ void EnableDCAPUProcHot(void)
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		/*
-		 * if use Prochot GPIO to reduce performance!!
-		 */
 		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -638,9 +629,6 @@ void DisableDCAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			/*
-			 * if use Prochot GPIO to reduce performance!!
-			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);

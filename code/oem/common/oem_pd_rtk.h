@@ -48,7 +48,7 @@ typedef struct RtkPDConfigS
 } sRtkPDConfigS;
 
 /*
-Command								CMD		SUB_CMD	RetDataLen
+Command								CMD			SUB_CMD		RetDataLen
 VENDOR_CMD_ENABLE					0x01		0xDA		0
 TCPM_RESET							0x08		0x00		0
 SET_NOTIFICATION_ENABLE				0x08		0x01		0
@@ -77,7 +77,7 @@ GET_VDM								0x08		0x99		1 + 1 + 4*N	(N = VDO NUM)
 GET_VDO								0x08		0x9A		1 + 4*N	(N = VDO NUM)
 READ_DP_STATUS_VDO_of_SELF			0x08		0x9A		5
 READ_DP_CAPABILITIES_VDO_of_SELF	0x08		0x9A		5
-READ_DP_CAPABILITIES_VDO_of_PARTNER		0x08		0x9A		5
+READ_DP_CAPABILITIES_VDO_of_PARTNER	0x08		0x9A		5
 READ_DP_CFG_VDO_of_PARTNER			0x08		0x9A		5
 READ_DP_CFG_VDO_of_SELF				0x08		0x9A		5
 GET_TPC_CSD_OPERATION_MODE			0x08		0x9D		5
@@ -117,10 +117,8 @@ Command								CMD			SUB_CMD		RetDataLen
 
 #define lpm_oem_func_notfinish	0x00
 #define lpm_oem_func_finish		0x01
-// add_p2p_function>>
 #define lpm_oem_func_fail		0x02
 #define lpm_oem_func_int_break	0x03
-
 
 #define rt_i2c_command_success			0x01
 #define rt_i2c_command_finish_success 	0x01
@@ -138,7 +136,7 @@ Command								CMD			SUB_CMD		RetDataLen
 //#define SET_UOM_DELAY_TIME	500
 //#define SET_PDM_DELAY_TIME	500
 //#define RT_PPM_LPM_NOTIFICATION_DELAY_TIME 100
-#define RT_PPM_LPM_NOTIFICATION_DELAY_TIME 1500
+#define RT_PPM_LPM_NOTIFICATION_DELAY_TIME		1500
 #define SET_UOR_DELAY_TIME	100
 #define SET_PDR_DELAY_TIME	100
 #define SET_UOM_DELAY_TIME	100
@@ -327,6 +325,35 @@ enum _rt_lpm_get_connector_status_no_
 	rt_lpm_get_connector_status_fail,
 };
 
+typedef struct _rt_lpm_set_vdo_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 vdo_misc;
+	UINT8 vdo_type;
+	UINT8 vdo1_data[4];
+} _rt_lpm_set_vdo_s;
+
+typedef struct _rt_lpm_set_bbr_cts_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 data8;
+} rt_lpm_set_bbr_cts_s;
+
+typedef struct _rt_lpm_set_sys_pwr_state_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 data8;
+} rt_lpm_set_sys_pwr_state_s;
+
 enum _rt_oem_lpm_init_step_no_
 {
 	/*
@@ -398,6 +425,20 @@ enum _rt_oem_lpm_set_power_power_
 	rt_pd_set_port_power_wait_ping_suscess,
 };
 
+enum _rt_oem_lpm_set_pwr_state_cts_
+{
+	rt_pd_set_pwr_state_cmd,
+	rt_pd_set_pwr_state_cmd_wait,
+	rt_pd_set_pwr_state_cmd_done,
+};
+
+enum _rt_oem_lpm_set_dp_cfg_vdo_
+{
+	rt_pd_set_dp_cfg_vdo_cmd,
+	rt_pd_set_dp_cfg_vdo_cmd_wait,
+	rt_pd_set_dp_cfg_vdo_cmd_done,
+};
+
 enum _rt_oem_lpm_set_pdo_
 {
 	rt_pd_set_pdo_cmd,
@@ -405,7 +446,14 @@ enum _rt_oem_lpm_set_pdo_
 	rt_pd_set_pdo_cmd_done,
 };
 
-
+enum _rt_oem_lpm_set_snk_pdo_
+{
+	rt_pd_get_snk_pdo_cmd,
+	rt_pd_get_snk_pdo_cmd_wait,
+	rt_pd_get_snk_pdo_cmd_get,
+	rt_pd_set_snk_pdo_cmd_wait,
+	rt_pd_set_snk_pdo_cmd_done,
+};
 
 enum _rt_oem_lpm_send_vdm_
 {
@@ -422,16 +470,24 @@ enum _rt_oem_lpm_get_vdo_
 	rt_pd_get_vdo_done,
 };
 
-typedef struct _rt_lpm_set_vdo_
+enum _rt_oem_lpm_set_bbr_cts_
 {
-	UINT8 cmd;
-	UINT8 wr_data_len;
-	UINT8 sub_cmd;
-	UINT8 port_num;
-	UINT8 vdo_misc;
-	UINT8 vdo_type;
-	UINT8 vdo1_data[4];
-} _rt_lpm_set_vdo_s;
+	rt_pd_set_bbr_cmd,
+	rt_pd_set_bbr_cmd_wait,
+	rt_pd_set_bbr_cmd_done,
+};
+
+enum _rt_oem_lpm_set_pr_swap_
+{
+	rt_pd_set_pr_swap_init,
+	rt_pd_set_pr_swap_wait_ping_suscess,
+};
+
+enum _rt_oem_lpm_set_alert_
+{
+	rt_pd_set_alert_init,
+	rt_pd_set_alert_wait_ping_suscess,
+};
 
 typedef struct _decode_typec_vdm_data_
 {
@@ -783,7 +839,6 @@ typedef struct _rt_lpm_get_sink_pdo_
 	T_GET_PDO_S PDO_S;
 } rt_lpm_get_sink_pdo_s;
 
-//+ add_pd_need_mux_reset_for_power_on_or_resume>>
 typedef struct _rt_lpm_mux_reset_
 {
 	UINT8 cmd;
@@ -792,7 +847,6 @@ typedef struct _rt_lpm_mux_reset_
 	UINT8 port_num;
 	UINT8 mux;
 } rt_lpm_mux_reset;
-//+ add_pd_need_mux_reset_for_power_on_or_resume<<
 
 typedef struct _rt_lpm_get_cable_property_
 {
@@ -822,6 +876,23 @@ typedef struct _rt_lpm_get_connector_status_
 	UINT8 port_num;
 } rt_lpm_get_connector_status_s;
 
+typedef struct _rt_lpm_init_pd_ams_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 pd_cmd;
+}  rt_lpm_init_pd_ams_s;
+
+typedef struct _rt_lpm_set_alert_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 ADO[4];
+}  rt_lpm_set_alert_s;
 
 /*
  * Realtek_Smbus_Slave_Control_Interface_release_V3.2.1_20180413
@@ -833,10 +904,10 @@ typedef union _T_rt_status_change_event_L_
 	struct
 	{
 		FIELD command_complete: 1;						// BIT0
-		FIELD external_supply_change: 1;					// BIT1
+		FIELD external_supply_change: 1;				// BIT1
 		FIELD power_operation_mode_change: 1;			// BIT2
-		FIELD reserve_b3: 1;								// BIT3
-		FIELD reserve_b4: 1;								// BIT4
+		FIELD reserve_b3: 1;							// BIT3
+		FIELD reserve_b4: 1;							// BIT4
 		FIELD supported_provider_capbilities_change: 1;	// BIT5
 		FIELD negotiated_power_level_change: 1;			// BIT6
 		FIELD pd_reset_complete: 1;						// BIT7
@@ -848,14 +919,14 @@ typedef union _T_rt_status_change_event_H_
 	UINT8 byte;
 	struct
 	{
-		FIELD supported_cam_change: 1;				// BIT0
+		FIELD supported_cam_change: 1;					// BIT0
 		FIELD battery_charging_status_change: 1;		// BIT1
-		FIELD reserve_b10: 1;						// BIT2
-		FIELD connector_partner_change: 1;			// BIT3
+		FIELD reserve_b10: 1;							// BIT2
+		FIELD connector_partner_change: 1;				// BIT3
 		FIELD power_direction_change: 1;				// BIT4
-		FIELD reserve_b13: 1;						// BIT5
-		FIELD connector_change: 1;					// BIT6
-		FIELD error: 1;								// BIT7
+		FIELD reserve_b13: 1;							// BIT5
+		FIELD connector_change: 1;						// BIT6
+		FIELD error: 1;									// BIT7
 	} fbit;
 } rt_status_change_event_h;
 
@@ -864,12 +935,12 @@ typedef union _T_rt_status_change_event_UL_
 	UINT8 byte;
 	struct
 	{
-		FIELD reserve_b16: 1;						// BIT0
-		FIELD soft_reset_completed: 1;				// BIT1
-		FIELD reserve_b18: 1;						// BIT2
-		FIELD reserve_b19: 1;						// BIT3
-		FIELD alternate_flow_change: 1;				// BIT4
-		FIELD dp_status_change: 1;					// BIT5
+		FIELD reserve_b16: 1;							// BIT0
+		FIELD soft_reset_completed: 1;					// BIT1
+		FIELD reserve_b18: 1;							// BIT2
+		FIELD reserve_b19: 1;							// BIT3
+		FIELD alternate_flow_change: 1;					// BIT4
+		FIELD dp_status_change: 1;						// BIT5
 		FIELD power_switch_status_change: 1;			// BIT6
 		FIELD port_operation_mode_change: 1;			// BIT7
 	} fbit;
@@ -880,10 +951,10 @@ typedef union _T_rt_status_change_event_UH_
 	UINT8 byte;
 	struct
 	{
-		FIELD power_control_request: 1;				// BIT0
-		FIELD vdm_received: 1;						// BIT1
-		FIELD reserve_b26_b30: 5;					// BIT2~6
-		FIELD pd_ams_change: 1;						// BIT7
+		FIELD power_control_request: 1;					// BIT0
+		FIELD vdm_received: 1;							// BIT1
+		FIELD reserve_b26_b30: 5;						// BIT2~6
+		FIELD pd_ams_change: 1;							// BIT7
 	} fbit;
 } rt_status_change_event_uh;
 
@@ -924,42 +995,43 @@ typedef struct _rt_lpm_get_status_status_data_
 	rt_status_change_event_h statuschangeH;				// UINT8 2
 	rt_status_change_event_ul statuschangeUL;			// UINT8 3
 	rt_status_change_event_uh statuschangeUH;			// UINT8 4
-	UINT8 supply: 1;										// UINT8 5,Bit0
+	UINT8 supply: 1;									// UINT8 5,Bit0
 	UINT8 port_opt_mode: 3;								// UINT8 5,Bit1:3
-	UINT8 insert_det: 1;									// UINT8 5,Bit4
+	UINT8 insert_det: 1;								// UINT8 5,Bit4
 	UINT8 pd_capable_cable: 1;							// UINT8 5,Bit5
 	UINT8 power_dir: 1;									// UINT8 5,Bit6
-	UINT8 connect_status: 1;								// UINT8 5,Bit7
-	UINT8 port_partner_usb: 1;				//UINT8 6,Bit0
-	UINT8 port_partner_alternate_mode: 1;	//UINT8 6,Bit1
-	UINT8 port_partner_reserved0: 1;			//UINT8 6,Bit2
-	UINT8 port_partner_hp_alt_mode_enter: 1;	//UINT8 6,Bit3
-	UINT8 port_partner_tbt_alt_mode_enter: 1;//UINT8 6,Bit4
-	UINT8 port_partner_reserved1: 3;			//UINT8 6,Bit5:7
+	UINT8 connect_status: 1;							// UINT8 5,Bit7
+	UINT8 port_partner_usb: 1;							// UINT8 6,Bit0
+	UINT8 port_partner_alternate_mode: 1;				// UINT8 6,Bit1
+	UINT8 port_partner_reserved0: 1;					// UINT8 6,Bit2
+	UINT8 port_partner_hp_alt_mode_enter: 1;			// UINT8 6,Bit3
+	UINT8 port_partner_tbt_alt_mode_enter: 1;			// UINT8 6,Bit4
+	UINT8 port_partner_reserved1: 3;					// UINT8 6,Bit5:7
 	UINT8 pdo[4];						// bit 48~79	// UINT8 7,8,9.10
 	UINT8 port_partner_type: 3;			// bit 80~82	// UINT8 11,Bit0:2
 	UINT8 Reserve2: 2;					// bit 83~84	// UINT8 11,Bit3:4
 	UINT8 pd_sourcing_vconn: 1;			// bit 85		// UINT8 11,Bit5
 	UINT8 pd_responsible_for_vconn: 1;	// bit 86		// UINT8 11,Bit6
 	UINT8 pd_ams_inprogress: 1;			// bit 87		// UINT8 11,Bit7
-	UINT8 last_or_current_pd_ams: 4;		// bit 88~91	// UINT8 12,Bit0:3
+	UINT8 last_or_current_pd_ams: 4;	// bit 88~91	// UINT8 12,Bit0:3
 	UINT8 port_partner_not_support_pd: 1;// bit 92		// UINT8 12,Bit4
-	UINT8 plug_direction: 1;				// bit 93		// UINT8 12,Bit5
+	UINT8 plug_direction: 1;			// bit 93		// UINT8 12,Bit5
 	UINT8 dp_role: 1;					// bit 94		// UINT8 12,Bit6
 	UINT8 pd_connected: 1;				// bit 95		// UINT8 12,Bit7
-	UINT8 vbsin_en_switch_status: 2;    	// bit 96~97 	// UINT8 13,Bit0:1
+	UINT8 vbsin_en_switch_status: 2;    // bit 96~97 	// UINT8 13,Bit0:1
 	UINT8 lp_en_switch_status: 2;    	// bit 98~99	// UINT8 13,Bit2:3
-	UINT8 cable_spec_ver: 2;    			// bit 100~101	// UINT8 13,Bit4:5
+	UINT8 cable_spec_ver: 2;    		// bit 100~101	// UINT8 13,Bit4:5
 	UINT8 pd_partner_spec_ver: 2;    	// bit 102~103	// UINT8 13,Bit6:7
-	UINT8 alt_mode_relate_status: 3;    	// bit 104~106	// UINT8 14,Bit0:2
+	UINT8 alt_mode_relate_status: 3;    // bit 104~106	// UINT8 14,Bit0:2
 	UINT8 dp_lane_swap_setting: 1;    	// bit 107		// UINT8 14,Bit3
-	UINT8 contract_valid: 1;    			// bit 108		// UINT8 14,Bit4
+	UINT8 contract_valid: 1;    		// bit 108		// UINT8 14,Bit4
 } rt_lpm_get_status_status_data_s;
 
 typedef struct _rt_lpm_get_sink_pdos_data_
 {
 	UINT32 pdo[7];
 } rt_lpm_get_sink_pdos_data_s;
+
 typedef struct _decode_typec_pdos_data_
 {
 	union
@@ -967,13 +1039,13 @@ typedef struct _decode_typec_pdos_data_
 		UINT8 byte[4];
 		struct
 		{
-			FIELD cap_max_cur: 8;				//UINT8 0 	B9~0	Maximum Current in 10mA units
-			FIELD cap_max_curh: 2;				//UINT8 1
+			FIELD cap_max_cur: 8;				// UINT8 0 	B9~0	Maximum Current in 10mA units
+			FIELD cap_max_curh: 2;				// UINT8 1
 			FIELD cap_volt: 6;					//		 	B19~10	Voltage in 50mV units
-			FIELD cap_volth: 4;					//UINT8 2
+			FIELD cap_volth: 4;					// UINT8 2
 			FIELD cap_pk_current: 2;			//			B21~20	Peak Current
 			FIELD cap_reserve: 2;				//			B23~22	reserve shall be zero
-			FIELD cap_unchunk_support: 1; 		//UINT8 3	B24 	Unchunked Extended Messages Supported
+			FIELD cap_unchunk_support: 1; 		// UINT8 3	B24 	Unchunked Extended Messages Supported
 			FIELD cap_dual_role_data: 1;		//			B25 	Dual-Role Data
 			FIELD cap_usb_commu_cap: 1;			//			B26 	USB Communications Capable
 			FIELD cap_unconstr_Power: 1;		//			B27 	Unconstrained Power
@@ -1003,9 +1075,9 @@ typedef struct _decode_typec_pdos_data_
 #define PD_SRC_CAP_GET_DUAL_DR(x)       (((x) >> PD_SRC_CAP_OFFSET_DUAL_DR) & 0x1)
 #define PD_SRC_CAP_GET_CUR_LIMIT_CB(x)  (((x) >> PD_SRC_CAP_OFFSET_CUR_LIMIT_CB) & 0x1)
 #define PD_SRC_CAP_GET_PICK_CUR(x)      (((x) >> PD_SRC_CAP_OFFSET_PICK_CUR) & 0x1)
-#define PD_SRC_CAP_GET_VOLT(x)          (((x) >> PD_SRC_CAP_OFFSET_VOLT) & 0x3ff)
-#define PD_SRC_CAP_GET_MAX_CUR(x)       ((x) & 0x3ff)
-#define NT_VDM_RECEIVED	BIT1
+#define PD_SRC_CAP_GET_VOLT(x)          (((x) >> PD_SRC_CAP_OFFSET_VOLT) & 0x3FF)
+#define PD_SRC_CAP_GET_MAX_CUR(x)       ((x) & 0x3FF)
+#define NT_VDM_RECEIVED					BIT1
 
 /*
  * Table 4- 53 Command Format of GET_VDM
@@ -1041,7 +1113,6 @@ typedef struct _rt_lpm_send_vdm_
 	UINT8 vdo2[4];
 } rt_lpm_send_vdm_s;
 
-
 typedef struct _rt_lpm_force_set_power_switch_
 {
 	UINT8 cmd;
@@ -1055,7 +1126,6 @@ typedef struct _rt_lpm_force_set_power_switch_
 	UINT8 lp_en_ctrl: 1;
 } rt_lpm_force_set_power_switch_s;
 
-
 //VDO
 typedef struct _rt_lpm_get_vdo_
 {
@@ -1063,10 +1133,10 @@ typedef struct _rt_lpm_get_vdo_
 	UINT8 wr_data_len;
 	UINT8 sub_cmd;
 	UINT8 port_num;
-	UINT8 Num_of_vdo : 3;
-	UINT8 VDO_Origin : 1;
-	UINT8 Reserved 	: 4;
-	UINT8 VDO1_Type ;
+	UINT8 Num_of_vdo: 3;
+	UINT8 VDO_Origin: 1;
+	UINT8 Reserved: 4;
+	UINT8 VDO1_Type;
 } _rt_lpm_get_vdo_s;
 
 //ic status
@@ -1086,10 +1156,10 @@ typedef struct _rt_lpm_set_tpc_csd_operation_mode_
 	UINT8 wr_data_len;
 	UINT8 sub_cmd;
 	UINT8 port_num;
-	UINT8 CSD_Mode : 2;
-	UINT8 Accessory_Support : 1;
-	UINT8 DRP_Mode : 1;
-	UINT8 Reserved 	: 3;
+	UINT8 CSD_Mode: 2;
+	UINT8 Accessory_Support: 1;
+	UINT8 DRP_Mode: 1;
+	UINT8 Reserved: 4;
 } _rt_lpm_set_tpc_csd_operation_mode_s;
 
 typedef struct _rt_lpm_set_pdo_
@@ -1098,9 +1168,9 @@ typedef struct _rt_lpm_set_pdo_
 	UINT8 wr_data_len;
 	UINT8 sub_cmd;
 	UINT8 port_num;
-	UINT8 pdo_num : 3;
-	UINT8 pdo_type : 1;
-	UINT8 reserved : 4;
+	UINT8 pdo_num: 3;
+	UINT8 pdo_type: 1;
+	UINT8 reserved: 4;
 	UINT8 pdo0[4];
 } _rt_lpm_set_pdo_s;
 
@@ -1131,8 +1201,8 @@ enum _rt_vdo_type_definition_
 	rt_pd_svid_resp_vdo2 		= 0x07,
 	rt_pd_svid_resp_vdo3 		= 0x08,
 	rt_pd_svid_resp_vdo4 		= 0x09,
-	rt_pd_svid_resp_vdo5 		= 0x0a,
-	rt_pd_svid_resp_vdo6 		= 0x0b,
+	rt_pd_svid_resp_vdo5 		= 0x0A,
+	rt_pd_svid_resp_vdo6 		= 0x0B,
 };
 
 enum _vdm_cmd_definition_
@@ -1163,13 +1233,13 @@ enum _vdm_cmd_return_status_
 #define HPALT_AM2_ADDR  		0x09    // The root HOOK address for PD2
 #define HPALT_BC_ADDR   		0x3FFFF // Broadcast from host
 #define HPALT_HOST_ADDR 		0x00    // To the host
+//Different vWire operations
 #define HP_ALT_VW_OP_RESERVED   0x00
-#define HP_ALT_VW_OP_DEASSERT   0x01    //De-assert a signal
-#define HP_ALT_VW_OP_ASSERT     0x02    //Assert a signal
-#define HP_ALT_VW_OP_TOGGLE     0x03    //Toggle a signal
-#define HP_ALT_VW_OP_SAMPLE     0x04    //Sample a signal
-#define HP_ALT_VW_OP_ONESHOT    0x08    //Value active for this message only
-
+#define HP_ALT_VW_OP_DEASSERT   0x01    // De-assert a signal
+#define HP_ALT_VW_OP_ASSERT     0x02    // Assert a signal
+#define HP_ALT_VW_OP_TOGGLE     0x03    // Toggle a signal
+#define HP_ALT_VW_OP_SAMPLE     0x04    // Sample a signal
+#define HP_ALT_VW_OP_ONESHOT    0x08    // Value active for this message only
 
 //Different vWire Indices
 #define HP_ALT_VW_INDEX_05H      0x05
@@ -1177,17 +1247,17 @@ enum _vdm_cmd_return_status_
 #define HP_ALT_VW_SLP_S4         BIT1
 #define HP_ALT_VW_SLP_S5         BIT2
 
-#define HP_ALT_VW_INDEX_10H             0x10
-#define HP_ALT_VW_PWR_LED_ON            BIT4		//   LED on / off
-#define HP_ALT_VW_PWR_LED_PATTERN_ON    BIT5		//  BREATH / BLINK on off
-#define HP_ALT_VW_PWR_LED_PATTERN_SELECT   BIT6		//  1. BREATH  0:BLINK
+#define HP_ALT_VW_INDEX_10H                 0x10
+#define HP_ALT_VW_PWR_LED_ON                BIT4	// LED on / off
+#define HP_ALT_VW_PWR_LED_PATTERN_ON        BIT5	// BREATH / BLINK on off
+#define HP_ALT_VW_PWR_LED_PATTERN_SELECT    BIT6	// 1. BREATH  0:BLINK
 
-#define HP_ALT_VW_INDEX_11H             0x11
-#define HP_ALT_VW_PWR_BTN_SUPPORT       BIT0
-#define HP_ALT_VW_PWR_LED_SUPPORT       BIT1
+#define HP_ALT_VW_INDEX_11H                 0x11
+#define HP_ALT_VW_PWR_BTN_SUPPORT           BIT0
+#define HP_ALT_VW_PWR_LED_SUPPORT           BIT1
 
-#define HP_ALT_VW_INDEX_12H             0x12
-#define HP_ALT_VW_PWR_BTN_EVENT         BIT0
+#define HP_ALT_VW_INDEX_12H                 0x12
+#define HP_ALT_VW_PWR_BTN_EVENT             BIT0
 
 extern const FUNCT_PTR_V_B rt_lpm_driver[];
 extern const FUNCT_PTR_V_B rt_lpm_driver[];

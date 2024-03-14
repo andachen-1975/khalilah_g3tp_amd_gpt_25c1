@@ -644,7 +644,7 @@ void Transfer2FastCharge(void)
 void Transfer2TerminateChrg(void)
 {
 	/* no charging flag for OS */
-	CLEAR_MASK(u8BAT1_State,bat_charging);
+	CLEAR_MASK(u8BAT1_State, bat_charging);
 	/* switch to terminate charge step */
 	SetChargerFlowState(TerminateChrg);
 	DisableCharger();
@@ -659,24 +659,24 @@ void CheckBatteryRSOC(void)
 {
 	if (u8RSOC_Chg_High_Limit)
 	{
-		if (IS_MASK_CLEAR(u8HP_Sys_Flag,HP_FullyCharged))
+		if (IS_MASK_CLEAR(u8HP_Sys_Flag, HP_FullyCharged))
 		{
 			if (u8BAT1_Rsoc >= u8RSOC_Chg_High_Limit)
 			{
-				if (u8RSOC_Chg_High_Limit!=100)
+				if (u8RSOC_Chg_High_Limit != 100)
 				{
-					SET_MASK(u8HP_Sys_Flag,HP_FullyCharged);
+					SET_MASK(u8HP_Sys_Flag, HP_FullyCharged);
 					Transfer2TerminateChrg();
 				}
 			}
 		}
 		else if (u8BAT1_Rsoc < u8RSOC_Chg_Low_Limit)
 		{
-			CLEAR_MASK(u8HP_Sys_Flag,HP_FullyCharged);
+			CLEAR_MASK(u8HP_Sys_Flag, HP_FullyCharged);
 		}
 		else
 		{
-			if (u8Charge_Proc_Step !=TerminateChrg)
+			if (u8Charge_Proc_Step != TerminateChrg)
 			{
 				Transfer2TerminateChrg();
 			}
@@ -710,10 +710,10 @@ void ReChargeBattery(void)
 void TurnOffChgBAT1(void)
 {
 	/* Clr all charging flags, and setting pins */
-	CLEAR_MASK(u8BAT1_State,bat_charging);
+	CLEAR_MASK(u8BAT1_State, bat_charging);
 	/* clear battery discharging flag */
-	CLEAR_MASK(u8BAT1_State,bat_discharging);
-	CLEAR_MASK(u8BAT1_Chg_Status,bat_incharge);
+	CLEAR_MASK(u8BAT1_State, bat_discharging);
+	CLEAR_MASK(u8BAT1_Chg_Status, bat_incharge);
 	DisableCharger();
 }
 
@@ -1177,7 +1177,6 @@ void CheckBatOTPOff(void)
 			if ((++u8BAT1_OTP_Off_Time) >= T_BAT_OTP_LIMIT)
 			{
 #if (PROJECT_PLATFORM == OMEN_HPT)
-
 				/* G3S power team requirement : When battery otp release
 				 * 1. up P-State
 				  *2. enable NV DBDC
@@ -1197,6 +1196,7 @@ void CheckBatOTPOff(void)
 				}
 
 				u8BAT1_OTP_Off_Time=0;
+
 #else
 				CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
 				u16BAT1_OTP = T_SMB_55;
@@ -1992,15 +1992,15 @@ void ClearSystemIBuffer(void)
 {
 	u16SYSI_Average = 0;
 
-	for (u8YSI_Index=0; u8YSI_Index<0x10; u8YSI_Index++)
+	for (u8YSI_Index = 0; u8YSI_Index < 0x10; u8YSI_Index++)
 	{
-		u16SYSI_Avg_Buf[u8YSI_Index ] = 0x00;
+		u16SYSI_Avg_Buf[u8YSI_Index] = 0x00;
 	}
 
 	u8YSI_Index = 0;
 	u8Throttle_On_Time = 0;
 	u16Throttle_Off_Time = 0;
-	CLEAR_MASK(u8System_Status,SysTurboOff);
+	CLEAR_MASK(u8System_Status, SysTurboOff);
 }
 
 /*

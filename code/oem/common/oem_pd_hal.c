@@ -51,7 +51,7 @@ void UartMsg_GetPDPowerPath(WORD Value)
  */
 UINT8 PD_GetPowerPath(UINT8 Port_Num)
 {
-	UINT8 power_path=FALSE;
+	UINT8 power_path = FALSE;
 
 	switch (System_Pd_type)
 	{
@@ -86,7 +86,7 @@ UINT8 PD_GetPowerPath(UINT8 Port_Num)
  */
 UINT8 PD_SetPowerDisable(UINT8 Port_Num)
 {
-	UINT8 power_disable=FALSE;
+	UINT8 power_disable = FALSE;
 
 	switch (System_Pd_type)
 	{
@@ -117,7 +117,7 @@ UINT8 PD_SetPowerDisable(UINT8 Port_Num)
  */
 UINT8 PD_SetPowerEnable(UINT8 Port_Num)
 {
-	UINT8 power_enable=FALSE;
+	UINT8 power_enable = FALSE;
 
 	switch (System_Pd_type)
 	{
@@ -238,11 +238,11 @@ UINT8 UcsiInit(UINT8 *pBuffer)
 /*
  * Ucsi Run
  */
-UINT8 UcsiRun(void)
+void UcsiRun(void)
 {
 	switch (System_Pd_type)
 	{
-#if (TYPEC_PD_TYPE & RTK_PD)
+#if 0 // (TYPEC_PD_TYPE & RTK_PD) it's has call RtkUcsiRun in 1ms.
 
 	case RTK_PD :
 		RtkUcsiRun();
@@ -261,11 +261,8 @@ UINT8 UcsiRun(void)
 		break;
 #endif
 	}
-
-	return 0;
 }
 #endif
-
 
 /*
  * The 1ms Task of PD
@@ -369,7 +366,7 @@ void oem_pd_100ms_A(void)
 #if (HP_ALT_MODE_SUPPORT)
 	UINT8 u8_pd_port;
 
-	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		PD_HPAltModeHandler(u8_pd_port);
 	}
@@ -378,7 +375,7 @@ void oem_pd_100ms_A(void)
 
 	if (System_Pd_type == TI_PD)
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
 			PD_HPAltPwrBtnHandler(u8_pd_port);
 		}
@@ -513,7 +510,7 @@ void oem_pd_1Sec_A(void)
 {
 #if (TYPEC_PD_TYPE & TI_PD)
 
-	if (u8PDSwitch_LED_DelayTimer!=0)
+	if (u8PDSwitch_LED_DelayTimer != 0)
 	{
 		u8PDSwitch_LED_DelayTimer--;
 	}
@@ -566,14 +563,14 @@ UINT8 Is_Pd_Int_Active(void)
 
 	if (IS_PD1_IRQ_ASSERT()) { ret = 0x01; }
 
-#if (PD_PortAll>1)
+#if (PD_PortAll > 1)
 
 	if (IS_PD2_IRQ_ASSERT()) { ret = 0x01; }
 
 #endif
-#if (TYPEC_PD_TYPE&RTK_PD)
+#if (TYPEC_PD_TYPE & RTK_PD)
 
-	if (System_Pd_type==RTK_PD)
+	if (System_Pd_type == RTK_PD)
 	{
 		if (u8RtkPD_Port_Int)
 		{
@@ -622,7 +619,7 @@ UINT8 Is_Pd_Processing(UINT8 portID)
  */
 void oem_pd_S5ToS0(void)
 {
-#if (TYPEC_PD_TYPE & RTK_PD) // RTK PD WA
+#if 0 //(TYPEC_PD_TYPE & RTK_PD) // RTK PD WA
 	UINT8 u8_pd_port;
 
 	if (System_Pd_type == RTK_PD)
@@ -642,6 +639,14 @@ void oem_pd_S5ToS0(void)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
 #endif //(Sup_EPR_Change)
+#if (TYPEC_PD_TYPE & RTK_PD)
+	
+	if (System_Pd_type == RTK_PD)
+	{
+		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
+	}
+	
+#endif
 }
 
 /*
@@ -649,6 +654,14 @@ void oem_pd_S5ToS0(void)
  */
 void oem_pd_S3ToS0(void)
 {
+#if (TYPEC_PD_TYPE & RTK_PD)
+	
+	if (System_Pd_type == RTK_PD)
+	{
+		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
+	}
+	
+#endif
 }
 
 /*
@@ -657,13 +670,13 @@ void oem_pd_S3ToS0(void)
 void oem_pd_S0ToS5(void)
 {
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
-	UINT8 u8_pd_port =0;
+	UINT8 u8_pd_port = 0;
 
 	if (System_Pd_type == TI_PD)
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S4S5);
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S4S5);
 		}
 	}
 
@@ -672,6 +685,14 @@ void oem_pd_S0ToS5(void)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
 #endif //(Sup_EPR_Change)
+#if (TYPEC_PD_TYPE & RTK_PD)
+	
+	if (System_Pd_type == RTK_PD)
+	{
+		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
+	}
+	
+#endif
 }
 
 
@@ -685,12 +706,20 @@ void oem_pd_S0ToS3(void)
 
 	if (System_Pd_type == TI_PD)
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S3);
 		}
 	}
 
+#endif
+#if (TYPEC_PD_TYPE & RTK_PD)
+	
+	if (System_Pd_type == RTK_PD)
+	{
+		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
+	}
+	
 #endif
 }
 
@@ -702,7 +731,7 @@ void oem_pd_S0ToS0iX(void)
 #if(HP_ALT_MODE_SUPPORT)
 	UINT8 u8_pd_port=0;
 
-	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		PD_HPAltModeHandler(u8_pd_port);
 	}
@@ -711,9 +740,9 @@ void oem_pd_S0ToS0iX(void)
 
 	if (System_Pd_type == TI_PD)
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S3);
 		}
 	}
 
@@ -731,9 +760,9 @@ void oem_pd_S0iXToS0(void)
 
 	if (System_Pd_type == TI_PD)
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S0);
 		}
 	}
 
