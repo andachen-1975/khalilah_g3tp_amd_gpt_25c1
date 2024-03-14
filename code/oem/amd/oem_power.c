@@ -1067,7 +1067,11 @@ void OEM_SX_S0CommVar(void)
 	 */
 	SET_MASK(u8Device_Flag,bios_wwan_en);   /* default : turn on WWAN power */
 	SET_MASK(u8Device_Flag1,bios_wwan_led);  /* default : Enable WWAN LED Signal */
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8CPU_TjMax = 115;
+#else
 	u8CPU_TjMax = 0x00;
+#endif
 #ifdef PECI_SUPPORT
 	u8CPU_TjMax_Read_Time = 0x00;
 	PECI_SetFunctionDelay(PECI_DelayTime);  // Delay 5sec // 5000(5000*1ms)

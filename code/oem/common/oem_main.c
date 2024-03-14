@@ -754,8 +754,11 @@ void Hook_Timer1SecEventA(void)
 
 #endif
 
-		if (IS_BIT_CLEAR(u8Rtm_Event,cpu_hot_to_s4) && IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus) && IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
+		if (IS_BIT_CLEAR(u8Rtm_Event, cpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, gpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, bat_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
+				&& IS_MASK_CLEAR(u8Sys_Ctrl1, local_hot_to_s4))
 		{
 #if (PECI_RD_CPU_TEMP)
 
@@ -794,6 +797,21 @@ void Hook_Timer1SecEventA(void)
 	}
 
 #endif
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (SystemIsS0)
+	{
+		if (IS_MASK_CLEAR(u8Rtm_Event, cpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, gpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, bat_hot_to_s4)
+				&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
+				&& IS_MASK_CLEAR(u8Sys_Ctrl1, local_hot_to_s4))
+		{
+			CPUTemperatureAverage(u8Temp_CPU_Temp);
+		}
+	}
+
 #endif
 #if (BAT_CHARGER_SUPPORT)
 	/* Re-charge battery */
