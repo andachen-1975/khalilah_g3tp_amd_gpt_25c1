@@ -1994,7 +1994,7 @@ void ClearSystemIBuffer(void)
 
 	for (u8YSI_Index = 0; u8YSI_Index < 0x10; u8YSI_Index++)
 	{
-		u16SYSI_Avg_Buf[u8YSI_Index] = 0x00;
+		u8SYSI_Avg_Buf[u8YSI_Index] = 0x00;
 	}
 
 	u8YSI_Index = 0;

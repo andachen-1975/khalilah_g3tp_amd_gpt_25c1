@@ -202,30 +202,39 @@ typedef union _typec_port_status_
 } typec_port_status_data;
 #endif
 
+typedef struct _UCSI_Data
+{
+	UINT8   u8Ver_Buf[2];			/* [D1:D0] - */
+	UINT8   u8Rev_Buf[2];			/* [D3:D2] - */
+	UINT8   u8CCI_Buf[4];			/* [D7:D4] - */
+	UINT8   u8CTRL_Buf[8];			/* [DF:D8] - */
+	UINT8   u8MGI_Buf[16];     		/* [EF:E0] - (It shall be fixed at this address for BIOS/PPM access) */
+	UINT8   u8MGO_Buf[16];     		/* [FF:F0] - (It shall be fixed at this address for BIOS/PPM access) */
+} U_UCSI_Data;
 
 typedef struct _T_PPM_HANDLE_
 {
-	P_UCSI_DATA pUCSI;			// 0x00-0x01						0xDA0 0xDA1
-	BYTE con_num;				// 0x02							0xDA2
-	WORD u32CmdTimeout;			// 0x03-0x04						0xDA3 0xDA4
-	BYTE E0cmd;					// 0x05							0xDA5
-	WORD u16NotifyMask;			// 0x06-0x07						0xDA6 0xDA7
-	WORD u16ErrorInfo;			// 0x08-0x09						0xDA8 0xDA9
-	BYTE u8State;				// 0x0A							0xDAA
-	BYTE u8finistateCmd;		// 0x0B							0xDAB
-	BYTE u8finistate_step;		// 0x0C							0xDAC
-	WORD u16Event[PPM_NUM_CONNECTORS];	// 0x0D-0x0E				0xDAD 0xDAE
+	P_UCSI_DATA pUCSI;				/* [0x0D31:0x0D30] - */
+	BYTE con_num;					/* [0x0D32] - */
+	WORD u32CmdTimeout;				/* [0x0D34:0x0D33] - */
+	BYTE E0cmd;						/* [0x0D35] */
+	WORD u16NotifyMask;				/* [0x0D37:0x0D36] - */
+	WORD u16ErrorInfo;				/* [0x0D39:0x0D38] - */
+	BYTE u8State;					/* [0x0D3A] - */
+	BYTE u8finistateCmd;			/* [0x0D3B] - */
+	BYTE u8finistate_step;			/* [0x0D3C] - */
+	WORD u16Event[PPM_NUM_CONNECTORS];	/* [0x0D3E:0x0D3D]/[0x0D40:0x0D3D] - */
+
 #if (TYPEC_PD_TYPE & RTK_PD)
-	typec_port_status_data uECevent_Port[PPM_NUM_CONNECTORS];//	0xDAF 0xDB5
-	WORD delay;					//								0xDB6 0xDB7
-	WORD pollingbatterychargingstatus_time;		//				0xDB8 0xDB9
-	BYTE detect_battcharging;	//already detect						0xDBA
-	BYTE totalconnum;	//										0xDBB
-	WORD notruntime;	//										0xDBC 0xDBD
-	BYTE do_oem_ctrl_port;//										0xDBE
-	BYTE q_ack_time;	//										0xDBF
-	WORD power_on_delay;	//									0xDC1 0xDC2
-	//WORD wdebug01;	//									0xDC3 0xDC4
+	typec_port_status_data uECevent_Port[PPM_NUM_CONNECTORS];	/* [0x0D45:0x0D3F]/[0x0D4E:0x0D41] - */
+	WORD delay;						/* [0x0D47:0x0D46]/[0x0D53:0x0D4F] - */
+	WORD pollingbatterychargingstatus_time;		/* [0x0D49:0x0D48]/[0x0D57:0x0D54] - */
+	BYTE detect_battcharging;		/* [0x0D4A]/[0x0D59:0x0D58] - */
+	BYTE totalconnum;				/* [0x0D4B]/[0x0D5B:0x0D5A] - */
+	WORD notruntime;				/* [0x0D4D:0x0D4C]/[0x0D5F:0x0D5C] - */
+	BYTE do_oem_ctrl_port;			/* [0x0D4E]/[0x0D61:0x0D60] - */
+	BYTE q_ack_time;				/* [0x0D4F]/[0x0D63:0x0D62] - */
+	WORD power_on_delay;			/* [0x0D51:0x0D50]/[0x0D68:0x0D64] - */
 #endif
 
 #if (TYPEC_PD_TYPE & TI_PD)

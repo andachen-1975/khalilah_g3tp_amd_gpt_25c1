@@ -45,7 +45,7 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 {
 	UINT8 i;
 	UINT32 u32_sys_i=0;
-	u16SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u8_sys_i;
+	u8SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u8_sys_i;
 
 	if (u8YSI_Index < 0x10)
 	{
@@ -62,7 +62,7 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 
 		for (i = 0; i< 0x10 ; i++)
 		{
-			u32_sys_i = u32_sys_i + u16SYSI_Avg_Buf[i];
+			u32_sys_i = u32_sys_i + u8SYSI_Avg_Buf[i];
 		}
 
 		/* SystemI = (SystemI /16) */
@@ -663,7 +663,7 @@ void ClearCurrentBuffer(void)
 
 	for (i=0; i<16; i++)
 	{
-		u16SYSI_Avg_Buf[i] = 0;
+		u8SYSI_Avg_Buf[i] = 0;
 	}
 
 	u8YSI_Index = 0;
@@ -820,8 +820,10 @@ void OcpLevelService(UINT8 now_state)
 
 	if (u8PowerState_Now == 5)
 	{
-		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
-				|| (IS_MASK_SET(u8HP_OCC_FLAG,HP_OCC_is_Existed) && IS_MASK_SET(u8Power_Flag1,adapter_pin)))
+		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
+			&& IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
+			|| (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed)
+			&& IS_MASK_SET(u8Power_Flag1,adapter_pin)))
 		{
 			/*
 			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch

@@ -123,10 +123,10 @@ typedef struct TiPDConfigS
 
 typedef struct _T_PD_RETRY_
 {
-	UINT8   PdoRetry  ;
-	UINT8   PdoRetryDly;
-	UINT8   SvidRetry ;
-	UINT8   InitRetry;
+	UINT8   PdoRetry;				/* [0x1A]/[0x1E] - */
+	UINT8   PdoRetryDly;			/* [0x1B]/[0x1F] -  */
+	UINT8   SvidRetry;				/* [0x1C]/[0x20] -  */
+	UINT8   InitRetry;				/* [0x1D]/[0x21] -  */
 } T_PD_RETRY_;
 
 
@@ -147,86 +147,6 @@ typedef struct RPDOPFuncStruct
 } sRPDOPFuncStruct;
 
 //typedef volatile union _TIMER
-typedef struct _T_HP_ALT_DATA_
-{
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD UserVIDAltModeExited:     1; /* bit[0] */
-			FIELD UserVIDAltModeEntered:    1; /* bit[1] */
-			FIELD UserVIDAltModeOtherVDM:   1; /* bit[2] */
-			FIELD UserVIDAltModeAttnVDM:    1; /* bit[3] */
-			FIELD GetVWireAttention_Done:   1; /* bit[4] */
-			FIELD HPALTMode:                1; /* bit[5] */
-			FIELD RESERVE:                  2; /* bit[6:7] */
-		} field;
-	} PD_HP_ALT_STATUS;                 // 0x00
-
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD HAM_FSM:               4; /* bit[0:3] */
-			FIELD HAM_DETECTED:          1; /* bit[4] */
-			FIELD HAM_SETTING_CONFIG:    1; /* bit[5] */
-			FIELD HAM_VWIRE_ENABLED:     1; /* bit[6] */
-			FIELD HAM_VMD_FAILED:        1; /* bit[7] */
-		} field;
-	} PD_HP_ALT_MODE;                   // 0x01
-
-	UINT8 WaitState;
-
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD PWR:           2; /* bit[0:1] */
-			FIELD PWR_LAST:      2; /* bit[2:3] */
-			FIELD PWRLED:        2; /* bit[4:5] */
-			FIELD PWRLED_LAST:   2; /* bit[6:7] */
-		} field;
-	} PD_HP_HOOK_STATE;                   // 0x03
-
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD PWRBTN_DEASSERT:  1; /* bit[0] */
-			FIELD PWRBTN_ASSERT:    1; /* bit[1] */
-			FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
-			FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
-			FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
-			FIELD RESERVE:          3; /* bit[5:7] */
-		} field;
-	} PD_HP_HOOK_STATUS;                   // 0x04
-
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD DURATION: 7; /* bit[0:6] */
-			FIELD Enable:   1; /* bit[7] */
-		} field;
-	} PD_HP_HOOK_PWRBTN_ASSERT_DURATION;// 0x05
-
-	union
-	{
-		UINT8 byte;
-		struct
-		{
-			FIELD HOOK_POWER_BUTTON_CNT:    4; /* bit[0:3] */
-			FIELD TI_HAM_PWRBTN_Pressed:    1; /* bit[4] */
-			FIELD RESERVE:                  3; /* bit[5:7] */
-		} field;
-	} TI_HP_ALT_MODE_MISC_PD;           // 0x06
-
-} T_HP_ALT_DATA_, *P_HP_ALT_DATA_;
 
 // TYPEC_PD_ROMLESS
 enum _ti_pd_get_mode_status_

@@ -305,10 +305,6 @@ void Init_SMBus(void)
 		index ++;
 	}
 
-	for (index=0; index<4; index++)
-	{
-		u8SMBus_Poll_Index[index] = 0;
-	}
 }
 
 #ifdef UART_DEBUG

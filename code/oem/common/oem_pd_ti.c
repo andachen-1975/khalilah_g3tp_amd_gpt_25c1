@@ -1413,7 +1413,7 @@ void PD_Init_Var(BYTE PortN,BYTE all)
 	asPDDataS[PortN].Status1 = 0x00;
 	asPDDataS[PortN].Status2 = 0x00;
 	asPDDataS[PortN].Status3 = 0x00;
-	CLEAR_MASK(u8Adp_Source_Port, (source_pd_port1 << PortN));
+	CLEAR_MASK(u8PD_Source_Port, (source_pd_port1 << PortN));
 	asPDDataS[PortN].Status4 = 0x00;
 	asPDDataS[PortN].DataStat = 0x00;
 	asPDDataS[PortN].SVID = 0x00;
