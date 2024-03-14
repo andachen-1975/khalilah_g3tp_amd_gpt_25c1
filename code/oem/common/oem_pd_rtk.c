@@ -5194,7 +5194,7 @@ void Test_host_Pd_tunnel(void)
 
 	case 2:		/* 2.send : get ic status cmd */
 		PFT_I2C_CMD[0] = 0x3A ;
-		bPFT_I2C_Byte_Count  = 0x03; 	/* cmd wr length */
+		PFT_I2C_Byte_Count  = 0x03; 	/* cmd wr length */
 		PFT_I2C_DATA[0] = 0 ;			/* offset */
 		PFT_I2C_DATA[1] = 0 ;			/* reserved */
 		PFT_I2C_DATA[2] = 0x1f ;		/* datalen */
@@ -5211,7 +5211,7 @@ void Test_host_Pd_tunnel(void)
 		break;
 
 	case 4:		/* 4. get stauts */
-		bPFT_I2C_Byte_Count  = 0x00;
+		PFT_I2C_Byte_Count  = 0x00;
 		PFT_I2C_DATA[0] = 0 ;			/* clear buffer */
 		u8PFT_I2C_Addr = 0xCD ;
 		u8Host_PD_Ctrl_Debug++;
@@ -5238,7 +5238,7 @@ void Test_host_Pd_tunnel(void)
 
 	case 6:		/* 6.get success message */
 		PFT_I2C_CMD[0] = 0x80 ;
-		bPFT_I2C_Byte_Count = 0x1f;		/* (What size you want) = 0x20  (byte cnt + max read byte 32) */
+		PFT_I2C_Byte_Count = 0x1f;		/* (What size you want) = 0x20  (byte cnt + max read byte 32) */
 		memset(&PFT_I2C_DATA[0],0,130);
 		u8PFT_I2C_Addr = 0xCD ;
 		u8Host_PD_Ctrl_Debug ++;

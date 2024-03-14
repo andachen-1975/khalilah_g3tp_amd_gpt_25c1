@@ -1948,7 +1948,7 @@ void S0_SXCommVar(void)
 	u8Cs_Exit_SyncRTC = 0;
 #endif // HP_CONNECTEDSTANDBY
 	u8BIOS_SerrLED = 0;
-#if (TYPEC_PD_SUPPORT && Support_I2C_TRANSFER_TUNNEL)
+#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	oem_pd_S0ToSX();
@@ -2652,9 +2652,9 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-#if (Support_I2C_TRANSFER_TUNNEL)
+#if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
-	if (IS_MASK_SET(u8System_Status,TBTUpdate))
+	if (IS_MASK_SET(u8System_Status, TBTUpdate))
 	{
 		/*
 		 * To avoid EC enter sleep when need update TBT

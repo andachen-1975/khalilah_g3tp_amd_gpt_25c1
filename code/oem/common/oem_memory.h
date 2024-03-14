@@ -3159,8 +3159,8 @@ typedef struct _PFT_Data
 } U_PFT_Data;
 #define uPFT_Data               	(*((U_PFT_Data *)(OEMRAME+0x02)))
 #define	PFT_I2C_CMD					uPFT_Data.u8Cmd_Buf
-#define	bPFT_I2C_Byte_Count			uPFT_Data.u8Byte_Count
-#define	bPFT_I2C_CRC_Check_Byte		uPFT_Data.u8Byte_CRC
+#define	PFT_I2C_Byte_Count			uPFT_Data.u8Byte_Count
+#define	PFT_I2C_CRC_Check_Byte		uPFT_Data.u8Byte_CRC
 #define PFT_I2C_DATA				uPFT_Data.u8Data_Buf
 #define PFT_I2C_DATA_SIZE			130
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
