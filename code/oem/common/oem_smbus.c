@@ -1146,11 +1146,6 @@ void SMBusCenterSelection(UINT8 channel)
 	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
 	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
 
-	if (channel!=0)
-	{
-		return;
-	}
-
 	//if(!u8Steven_Test1)
 	//	return;
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
