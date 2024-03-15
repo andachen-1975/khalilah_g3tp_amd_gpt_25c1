@@ -37,8 +37,6 @@
 
 #endif
 
-
-
 #define lpm_readevent_finish		0x01
 #define lpm_readevent_not_finish	0x00
 
@@ -79,7 +77,6 @@
 #define PPM_Qevent_ACK_TIME						80
 // add_p2p_function<<
 
-
 typedef struct _get_lpm_event_func_
 {
 	FUNCT_PTR_B_B check_external_supply;
@@ -89,7 +86,6 @@ typedef struct _get_lpm_event_func_
 	FUNCT_PTR_B_B check_power_direction;
 	FUNCT_PTR_B_B check_connector_status;
 } get_lpm_event_func;
-
 
 typedef struct _sel_lpm_func_no_
 {
@@ -110,9 +106,9 @@ extern void rtPPM_SET_ERROR(WORD e);
 //extern BYTE ppm_get_portnum_on_vendor_pd(BYTE portnum_in_total_pd);
 
 
-#define rtPPM_CMD_NOT_SUPPORT()	rt_ucsi_update_status(0, (IDR_NOT_SUPPORTED | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK)
+#define rtPPM_CMD_NOT_SUPPORT()		rt_ucsi_update_status(0, (IDR_NOT_SUPPORTED | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK)
 
-#define rtPPM_CMD_COMPLETED(len)		rt_ucsi_update_status(0, IDR_CMD_COMPLETED, (len), PPM_WAIT_CMD_ACK)
+#define rtPPM_CMD_COMPLETED(len)	rt_ucsi_update_status(0, IDR_CMD_COMPLETED, (len), PPM_WAIT_CMD_ACK)
 
 
 #endif
