@@ -338,6 +338,8 @@ void Hook_686C_Cmd_71(void)
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
+	
+	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 }
 
 /*
