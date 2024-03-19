@@ -2540,11 +2540,11 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	{
 		EnableACAPUProcHot();
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 	}
 	else
 	{
-		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 	}
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))

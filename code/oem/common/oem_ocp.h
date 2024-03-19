@@ -127,6 +127,9 @@ extern void ECCheckOCPSendQevent(void);
 #if (PLATFORM_ID == AMD_PLATFORM)
 	extern void SystemPowerStateManager(void);
 	extern void OcpLevelService(UINT8 now_state);
+	extern void EnableAPUPowerStateUp(void);
+	extern void EnableAPUPowerStateDown(void);
+
 #endif
 #endif
 

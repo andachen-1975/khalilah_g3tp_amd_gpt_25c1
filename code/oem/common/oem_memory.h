@@ -1980,7 +1980,7 @@ typedef struct _AMD_GPU_Data
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8CPU_Prochot_Cause         ECMEM_U8(OEMRAM8+0x19)	/* (app) CPU PROCHOT Cause  */
-#define CPU_OCP_On               	BIT0
+#define CPU_OCP_Peak               	BIT0
 #define GPU_OCP_On               	BIT1
 #define CPU_Temp_On           		BIT2
 #define Thermistor_On        		BIT3
@@ -2005,8 +2005,17 @@ typedef struct _AMD_GPU_Data
 #endif
 
 #define u16ELT_Watt					ECMEM_U16(OEMRAM8+0x26)
+#define u8GPU_Prochot_Cause			ECMEM_U8(OEMRAM8+0x28)
+#define GPU_AC_TO_DC					BIT0
+#define GPU_Over_Temp					BIT1
+#define GPU_OCP_Peak					BIT2
+//#define GPU_Thermistor_On				BIT3
+#define GPU_Safety_62368_On				BIT4
+//#define GPU_OCP_On					BIT5
+#define GPU_BAT_OTP_ON					BIT7
 
-/* Free 0x0827 ~ 0x082E -  */
+
+/* Free 0x0829 ~ 0x082E -  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8Feature_Flag	            ECMEM_U8(OEMRAM8+0x2F)
 #define DisOCP                      BIT0    /* bit0 1: Disable OCP */

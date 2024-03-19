@@ -301,11 +301,21 @@ void SystemPowerManager(void)
 				/* check if peak AC is 16*5ms=80ms */
 				u8Throttle_Cause = throttle_ac_ocp_peak_on;
 				u16OCP_Peak_Value = u16SYSI_Average;
+
+				#if (PLATFORM_ID == AMD_PLATFORM)
+				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
+				SET_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+				u8DPLX_PwrOcp_Now = u8PowerState_Max;
+				OcpLevelService(DPL1_LOWEST);
+				#else
 				EnableACAPUProcHot();
+				#endif
+
 				EnableSysProtect();
-#ifdef UART_DEBUG
+
+				#ifdef UART_DEBUG
 				UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+				#endif
 			}
 		}
 		else
@@ -318,11 +328,13 @@ void SystemPowerManager(void)
 	else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
-#if (ISL9238)
+
+		#if (ISL9238)
 		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_SYS_I()/4));
-#else
+		#else
 		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_BAT_I()/4));
-#endif
+		#endif
+
 		u32_current_sense = DC_CURRENT_SENSE;
 		u32_current_gain = DC_GAIN;
 		/*
@@ -342,11 +354,21 @@ void SystemPowerManager(void)
 				/* check if peak AC is 16*5ms=80ms */
 				u8Throttle_Cause = throttle_bat_ocp_peak_on;
 				u16OCP_Peak_Value = u16_sys_watt;
+
+				#if (PLATFORM_ID == AMD_PLATFORM)
+				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
+				SET_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+				u8DPLX_PwrOcp_Now = u8PowerState_Max;
+				OcpLevelService(DPL1_LOWEST);
+				#else
 				EnableDCAPUProcHot();
+				#endif
+
 				EnableSysProtect();
-#ifdef UART_DEBUG
+
+				#ifdef UART_DEBUG
 				UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+				#endif
 			}
 		}
 		else
@@ -370,11 +392,18 @@ void HandleAdapterModePower(void)
 		{
 			/* set debounce 64*5ms = 320ms */
 			u8Throttle_Cause = throttle_ac_ocp_on;
+
+			#if (PLATFORM_ID == AMD_PLATFORM)
+			EnableAPUPowerStateUp();
+			#else
 			EnableACAPUProcHot();
+			#endif
+
 			EnableSysProtect();
-#ifdef UART_DEBUG
+
+			#ifdef UART_DEBUG
 			UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+			#endif
 		}
 	}
 	else
@@ -389,11 +418,20 @@ void HandleAdapterModePower(void)
 			{
 				/* set debounce 800*5ms = 4s */
 				u8Throttle_Cause = throttle_ac_ocp_off;
+
+				#if (PLATFORM_ID == AMD_PLATFORM)
+				CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
+				CLEAR_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+				EnableAPUPowerStateDown();
+				#else
 				DisableACAPUProcHot();
+				#endif
+
 				DisableSysProtect();
-#ifdef UART_DEBUG
+
+				#ifdef UART_DEBUG
 				UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+				#endif
 			}
 		}
 		else
@@ -426,12 +464,19 @@ void HandleBatteryModePower(void)
 		if (u8Throttle_On_Time >= 64)
 		{
 			/* set debounce 64*5ms=320ms */
-			EnableDCAPUProcHot();
 			u8Throttle_Cause = throttle_bat_ocp_on;
+
+			#if (PLATFORM_ID == AMD_PLATFORM)
+			EnableAPUPowerStateUp();
+			#else
+			EnableDCAPUProcHot();
+			#endif
+
 			EnableSysProtect();
-#ifdef UART_DEBUG
+
+			#ifdef UART_DEBUG
 			UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+			#endif
 		}
 	}
 	else
@@ -448,12 +493,21 @@ void HandleBatteryModePower(void)
 				if (u16Throttle_Off_Time >= 1000)
 				{
 					/* set debounce 1000*5ms= 5seconds */
-					DisableDCAPUProcHot();
 					u8Throttle_Cause = throttle_bat_ocp_off;
+
+					#if (PLATFORM_ID == AMD_PLATFORM)
+					CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
+					CLEAR_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+					EnableAPUPowerStateDown();
+					#else
+					DisableDCAPUProcHot();
+					#endif
+
 					DisableSysProtect();
-#ifdef UART_DEBUG
+
+					#ifdef UART_DEBUG
 					UartMsg_PS_Chg(u8Throttle_Cause);
-#endif
+					#endif
 				}
 			}
 		}
@@ -571,15 +625,16 @@ void DisableSysProtect(void)
 	}
 }
 
-/*
- * Enable APU PROCHOT and changing current in AC mode
+/* In AC mode, the system current > peak and keep over adapter peak time
+ * Follow KBC setting table, the EC need assert CPU/GPU PROCHOT to protect
+ * System.
  */
 void EnableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -596,7 +651,7 @@ void DisableACAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
@@ -612,7 +667,7 @@ void EnableDCAPUProcHot(void)
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -629,7 +684,7 @@ void DisableDCAPUProcHot(void)
 		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
 		{
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
-			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_On);
+			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
 #endif
@@ -835,5 +890,52 @@ void OcpLevelService(UINT8 now_state)
 		}
 	}
 }
+
+void EnableAPUPowerStateUp(void)
+{
+	if (u8DPLX_PwrOcp_Now > u8PowerState_Now)
+	{
+		return;
+	}
+
+	if(u8DPLX_PwrOcp_Now < u8DPLX_PwrOcp_Max)
+	{
+		u8DPLX_PwrOcp_Now++;
+	}
+}
+
+void EnableAPUPowerStateDown(void)
+{
+	int u32_adapter_type = 0;
+
+	if(IS_MASK_SET(u8Power_Flag1, adapter_in)
+		&&((u8Smart_Adpater_Status == ADP_WMI_Small)
+		|| (u8Smart_Adpater_Status == ADP_WMI_Low_Performance)))
+	{
+		if((u8Smart_Adpater_Status == ADP_WMI_Small)
+		|| (u8Smart_Adpater_Status == ADP_WMI_Low_Performance))
+		{
+			u32_adapter_type=1;
+		}
+	}
+	else
+	{
+		u32_adapter_type=1;
+	}
+
+	if(u32_adapter_type)
+	{
+		if (u8DPLX_PwrOcp_Now > u8DPLX_PwrOcp_Min)
+		{
+			u8DPLX_PwrOcp_Now--;
+		}
+
+		if(u8PowerState_Now < u8DPLX_PwrOcp_Max)
+		{
+			DisableACAPUProcHot();
+		}
+	}
+}
+
 #endif
 
