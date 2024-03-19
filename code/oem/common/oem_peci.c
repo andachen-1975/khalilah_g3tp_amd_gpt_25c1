@@ -828,7 +828,7 @@ void PECI_ACToDCModeTurboCtrl(void)
 // ----------------------------------------------------------------------------
 void PECI_SETPL2Watts(UINT16 watts)
 {
-//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
+	//	SET_MASK(u8CPU_Prochot_Cause,PL2_Write);
 	u16PECI_PL2Watts = watts;
 	SetPECIPowerCtrlStep(PECI_Step_WritePL2);
 }
@@ -1733,7 +1733,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			if (u16PECI_RDPL2 == u16PECI_PL2Watts)
 			{
 				SetPECIPowerCtrlStep(PECI_Step_Algorithm);
-//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
+				//				CLEAR_MASK(u8CPU_Prochot_Cause,PL2_Write);
 			}
 			else
 			{
@@ -2500,6 +2500,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 				u8PowerState_Now++;
 			}
 		}
+
 		break;
 
 	case DPL1_StepDn:
@@ -2512,6 +2513,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 				//CLEAR_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 			}
 		}
+
 		break;
 
 	case DPL1_LOWEST://Set u8PowerState_Now = 10 & write the default PL1 to PECI
@@ -2737,11 +2739,11 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		 */
 		if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && (Read_ACIN()))
 		{
-			if ((u16BAT1_Current&0x8000) == 0x8000)
+			if ((u16BAT1_Rate&0x8000) == 0x8000)
 			{
 				// if battery is discharge mode(hybrid)
-				LTemp = (~u16BAT1_Current)+1;  	// 2's complement
-				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Voltage * (UINT32)LTemp)/10000);
+				LTemp = (~u16BAT1_Rate)+1;  	// 2's complement
+				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)LTemp)/10000);
 
 				if ((u16SYSI_Average - u16CPU_Watt + u16Charge_Watt) > 0)
 				{
@@ -2751,7 +2753,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 			else
 			{
 				//if batteyr is charge mode
-				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Voltage * (UINT32)u16BAT1_Current)/10000);
+				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)u16BAT1_Rate)/10000);
 
 				if ((u16SYSI_Average - u16CPU_Watt - u16Charge_Watt)>0)
 				{

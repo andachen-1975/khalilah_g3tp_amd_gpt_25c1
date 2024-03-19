@@ -65,12 +65,14 @@ extern void Test_host_Pd_tunnel(void);
 void Hook_Timer1msEvent(UINT8 EventId)
 {
 #ifdef HP_CONNECTEDSTANDBY
-	if(u8Host_CS_Flag && ExternalTimerIRQ)
+
+	if (u8Host_CS_Flag && ExternalTimerIRQ)
 	{
 		service_CsSpecial1ms();
 		return;
 	}
-#endif	
+
+#endif
 	/* polling system event */
 	EventManager(EventId);
 	/* system power control */
@@ -282,11 +284,9 @@ void Hook_Timer10msEventA(void)
 #if (SUPPORT_OEM_TMR_COUNT)
 	Time_Flag1.bit.F_10ms_EventA = 1;
 #endif
-
 #if (PMIC_FW_UPDATE)
 	pmic_handler();
 #endif
-
 }
 
 /*
@@ -1245,12 +1245,12 @@ UINT8 Hook_Only_Timer1msEvent(void)
 	 * All_TimerEvent : All timer events are OK.
 	 */
 #ifdef HP_CONNECTEDSTANDBY
-	if(u8Host_CS_Flag && ExternalTimerIRQ)
+	if (u8Host_CS_Flag && ExternalTimerIRQ)
 	{
-	return (Only_Timer1msEvent);
+		return (Only_Timer1msEvent);
 	}
-#endif	
 
+#endif
 	return (All_TimerEvent);
 }
 

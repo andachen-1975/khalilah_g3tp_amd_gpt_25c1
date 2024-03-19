@@ -18,31 +18,31 @@
 #define RTK_VR_FW_OFF()
 
 
-UINT8 RTVCore_VER_before_ID1;	
-UINT8 RTVCore_VER_before_ID2;	
+UINT8 RTVCore_VER_before_ID1;
+UINT8 RTVCore_VER_before_ID2;
 UINT8 RTVCore_Ver_after_Project;
-UINT8 RTVCore_Ver_after_Table;	
-UINT8 RTVCore_CMD;				
-UINT8 RTVCore_DATA[2];			
-UINT8 RTVCore_Retry;			
-UINT8 RTVCore_STEP;				
-UINT8 RTVCore_Fail_Cnt;			
-UINT8 RTVcore_SMBusAddr;		
-UINT8 RTVcore_ProduceID;		
-UINT8 RTVcore_RevisionID;		
-UINT8 RTVcore_I2CFWVersion;		
-UINT8 RTVcore_NVM_Status_RegEC;	
+UINT8 RTVCore_Ver_after_Table;
+UINT8 RTVCore_CMD;
+UINT8 RTVCore_DATA[2];
+UINT8 RTVCore_Retry;
+UINT8 RTVCore_STEP;
+UINT8 RTVCore_Fail_Cnt;
+UINT8 RTVcore_SMBusAddr;
+UINT8 RTVcore_ProduceID;
+UINT8 RTVcore_RevisionID;
+UINT8 RTVcore_I2CFWVersion;
+UINT8 RTVcore_NVM_Status_RegEC;
 
 
-UINT8 RTVCode_MISC1	;		
+UINT8 RTVCode_MISC1	;
 #define REVCore_Match 			BIT0
-#define REVCore_Update_Done		BIT1	
-#define REVCore_Update_Failed	BIT2	
+#define REVCore_Update_Done		BIT1
+#define REVCore_Update_Failed	BIT2
 #define REVCore_Verify_Request	BIT3
 #define REVCore_I2C_Error		BIT4
 #define REVCore_CheckVer		BIT5
 #define REVCore_Update_Force	BIT6
-#define REVCore_Update_Start	BIT7	
+#define REVCore_Update_Start	BIT7
 
 
 #define NO_SUPPORT_VCore_FW_UPDATE	0xFE
@@ -607,6 +607,7 @@ BYTE Update_RTVCore(void)
 	{
 		//REVCore_Verify_Request=1;	// get CRC error/ALLOW/RESTORE/STORE fail
 		SET_MASK(RTVCode_MISC1,REVCore_Verify_Request);
+
 		// When re-try not finish, bypass check RTVCore_NVM_PROGRAM_STATUS
 		if (RTVCore_Retry >= RTVCore_ReTryTimes)
 		{
@@ -658,15 +659,14 @@ BYTE Update_RTVCore(void)
 	{
 		//REVCore_Match = Compare_RTVCore();	//test
 		//REVCore_Match = 0;
-
-
 		CLEAR_MASK(RTVCode_MISC1,REVCore_Match);
-		if(Compare_RTVCore())
+
+		if (Compare_RTVCore())
+		{
 			SET_MASK(RTVCode_MISC1,REVCore_Match);
+		}
 
 		CLEAR_MASK(RTVCode_MISC1,REVCore_Match);
-
-		
 		return 0;
 	}
 	else
@@ -679,14 +679,13 @@ BYTE Update_RTVCore(void)
 	RTVCore_STEP = 0x83;
 	// (8) Read test.
 	//REVCore_Match = Compare_RTVCore();
-
-	
 	CLEAR_MASK(RTVCode_MISC1,REVCore_Match);
-	if(Compare_RTVCore())
-		SET_MASK(RTVCode_MISC1,REVCore_Match);
-	
 
-	
+	if (Compare_RTVCore())
+	{
+		SET_MASK(RTVCode_MISC1,REVCore_Match);
+	}
+
 	//RTVCore_Read_Ver2();
 	return 1;
 }
@@ -704,12 +703,13 @@ void RTVCore_Handler(void)
 		return;
 	}
 
-	if(IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+	if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+	{
 		bS5ONBefore = TRUE;
-	
-//For G3Q
-#if 0
+	}
 
+	//For G3Q
+#if 0
 #if (TYPEC_PD_SUPPORT&TI_PD)
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_in)&&(IS_MASK_CLEAR(learn_mode_status,pd_chger_stop_learn)))
@@ -719,11 +719,11 @@ void RTVCore_Handler(void)
 
 #endif
 
-
 	if (Read_S5_ON())
 	{
 		bS5ONBefore = TRUE;
 	}
+
 	CheckPowerButtonPress();
 
 	if (IS_MASK_CLEAR(ECInitPWRStatus, PWRBtnPressed))
@@ -731,6 +731,7 @@ void RTVCore_Handler(void)
 		SET_MASK(ECInitPWRStatus, PSWBtnChkInPatch);
 		Enable_WakeFromPwrBtn();
 	}
+
 #endif
 	//---------------------
 	// VCORC power is +5Vstb, so, it's already on (can't turn off).
@@ -788,7 +789,7 @@ void RTVCore_Handler(void)
 		//RamDebug(REVCore_Update_Failed);
 		//RamDebug(REVCore_CheckVer);
 
-		if (	IS_MASK_CLEAR(RTVCode_MISC1,REVCore_Update_Failed)	//	!REVCore_Update_Failed	// if fail, exit
+		if (IS_MASK_CLEAR(RTVCode_MISC1,REVCore_Update_Failed)	//	!REVCore_Update_Failed	// if fail, exit
 				//&& !REVCore_CheckVer		// check version flag not set up
 				&& IS_MASK_CLEAR(RTVCode_MISC1,REVCore_CheckVer)		// check version flag not set up
 				&& (RTVcore_RevisionID == 0x01)
@@ -798,10 +799,14 @@ void RTVCore_Handler(void)
 		   )
 		{
 			//REVCore_Match = Compare_RTVCore();
-			if(Compare_RTVCore())
+			if (Compare_RTVCore())
+			{
 				SET_MASK(RTVCode_MISC1,REVCore_Match);
+			}
 			else
+			{
 				CLEAR_MASK(RTVCode_MISC1,REVCore_Match);
+			}
 
 			if (IS_MASK_CLEAR(RTVCode_MISC1,REVCore_Match) || IS_MASK_SET(RTVCode_MISC1,REVCore_Update_Force))
 			{
@@ -845,7 +850,7 @@ void RTVCore_Handler(void)
 		}
 
 		//if (!REVCore_Update_Failed)	// Pass
-		if(IS_MASK_CLEAR(RTVCode_MISC1,REVCore_Update_Failed))
+		if (IS_MASK_CLEAR(RTVCode_MISC1,REVCore_Update_Failed))
 		{
 			RTVCore_Lock();
 		}

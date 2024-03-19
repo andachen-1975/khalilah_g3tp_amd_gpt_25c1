@@ -1952,7 +1952,6 @@ void S0_SXCommVar(void)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	oem_pd_S0ToSX();
-
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
@@ -2801,6 +2800,7 @@ void EnterDeepSleep(void)
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
 	Enable_HostAccess_Wake();
+
 	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -2986,7 +2986,7 @@ void EnterDeepSleep(void)
 	DisablePowerButtonWakeEvent();
 	DisableAdapterWakeEvent();
 	DisableLidWakeEvent();
-	DisableBatteryWakeEvent();      
+	DisableBatteryWakeEvent();
 	Disable_HostAccess_Wake();
 
 	if (SystemIsS3)
@@ -3305,7 +3305,6 @@ void Hook_LPCRST(void)
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
-
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (HP_BLT_SUPPORT)

@@ -304,7 +304,6 @@ void Init_SMBus(void)
 		*Tmp_XPntr = Init_SMBus_table[index].initdata;
 		index ++;
 	}
-
 }
 
 #ifdef UART_DEBUG
@@ -405,11 +404,9 @@ void OemHWInitialize(void)
 	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
 	Init_IT8300_ID1();  		/* Slave Address 0010001(7Bit) */
 #endif
-
 #if (PMIC_FW_UPDATE)
 	pmic_device_check();
 #endif
-
 }
 
 /*
@@ -717,7 +714,6 @@ void InitOemVariable(void)
 #else
 	u8CPU_TjMax = 100;
 #endif
-
 	u8Set_CPU_Fan_Percent = 0xFF;
 	u8Set_GPU_Fan_Percent = 0xFF;
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */

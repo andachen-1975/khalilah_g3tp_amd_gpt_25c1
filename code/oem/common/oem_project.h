@@ -396,7 +396,7 @@
 #ifdef CONFIG_ESPI_INTERFACE
 	#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 #else
-	#define PLTRST_WUI63_Support   	    FALSE   
+	#define PLTRST_WUI63_Support   	    FALSE
 #endif
 
 #define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
@@ -688,15 +688,15 @@
 
 #define PMIC_FW_UPDATE					TRUE
 #if (PMIC_FW_UPDATE)
-#define PMIC_FW_UPDATE_MPS		 		FALSE
-#define PMIC_FW_UPDATE_UPI              FALSE 
-#define PMIC_FW_UPDATE_RICHTEK			FALSE 
-#define PMIC_FW_UPDATE_AOS				FALSE  
+	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_UPI              FALSE
+	#define PMIC_FW_UPDATE_RICHTEK			FALSE
+	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
-#define PMIC_FW_UPDATE_MPS		 		FALSE
-#define PMIC_FW_UPDATE_UPI              FALSE 
-#define PMIC_FW_UPDATE_RICHTEK			FALSE 
-#define PMIC_FW_UPDATE_AOS				FALSE  
+	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_UPI              FALSE
+	#define PMIC_FW_UPDATE_RICHTEK			FALSE
+	#define PMIC_FW_UPDATE_AOS				FALSE
 #endif
 
 //-----------------------------------------------------------------------------

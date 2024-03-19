@@ -331,7 +331,7 @@ void rt_pd_send_vdm_cmd_success(UINT8 port)
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_config)
 	{
-		SET_MASK(PD_User_AltMode_Info[port] ,PD_hpAlt_SetConfigOk);
+		SET_MASK(PD_User_AltMode_Info[port],PD_hpAlt_SetConfigOk);
 	}
 	else if (RT_HP_ALT_CmdNo[port] == rt_hpalt_lpm_send_set_pwrbtn)
 	{
@@ -469,7 +469,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 		else if (HP_ALT_LEDSTEP[port] == 3)
 		{
 			// Breath
-			if (u8Host_CS_Flag ||( RT_HP_ALT_DebugLed[port] & 0x80))
+			if (u8Host_CS_Flag ||(RT_HP_ALT_DebugLed[port] & 0x80))
 			{
 				if (RT_HP_ALT_DebugLed[port])
 				{
@@ -652,7 +652,7 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 			}
 
 #if Support_Get_DP_Status
-			
+
 			if (SVID == DP_SVID)
 			{
 				if (VDMCmd == pd_vdm_cmd_attention)
@@ -668,9 +668,8 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 					}
 				}
 			}
-			
-#endif  // Support_Get_DP_Status
 
+#endif  // Support_Get_DP_Status
 		}
 	}
 }

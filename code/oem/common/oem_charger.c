@@ -219,7 +219,7 @@ void CheckPreChargeTimeout(void)
 void CheckPreChgVolt(void)
 {
 	/* */
-	if (u16BAT1_Voltage>= u16BAT1_OVP)
+	if (u16BAT1_Volt>= u16BAT1_OVP)
 	{
 		u8BAT1_OVP_Time++;
 
@@ -233,7 +233,7 @@ void CheckPreChgVolt(void)
 	{
 		u8BAT1_OVP_Time=0;
 
-		if ((u16BAT1_Voltage > u16PreCharge_Threshold)&&(u8BAT1_Chg_Curr_H > 2)&&(u16Charge_Time >= 3))
+		if ((u16BAT1_Volt > u16PreCharge_Threshold)&&(u16BAT1_Chg_Curr > 0x200)&&(u16Charge_Time >= 3))
 		{
 			/*
 			 * 1. PreChargeThreshold <  bat voltage  <OverVoltProtection_4S
@@ -241,7 +241,7 @@ void CheckPreChgVolt(void)
 			 */
 			Transfer2FastCharge();
 		}
-		else if ((u16BAT1_Current == 0)  && (u16Charge_Time == 30))
+		else if ((u16BAT1_Rate == 0)  && (u16Charge_Time == 30))
 		{
 			/*
 			 * To make sure charge currnet return to 256 mA after 30 sec
@@ -330,7 +330,7 @@ void CheckTimerProtect(void)
 	}
 	else
 	{
-		if (u16BAT1_Current >= 0x8000)
+		if (u16BAT1_Rate >= 0x8000)
 		{
 			/* Battery is discharged then reset u16Charge_Time from power request */
 			u16Charge_Time = 0;
@@ -350,7 +350,7 @@ void CheckFastChrgVoltage(void)
 	/*
 	 * Check Over voltage
 	 */
-	if (u16BAT1_Voltage >= u16BAT1_OVP)
+	if (u16BAT1_Volt >= u16BAT1_OVP)
 	{
 		/*
 		 * Battery OVP
@@ -371,7 +371,7 @@ void CheckFastChrgVoltage(void)
 	/*
 	 * Check under voltage
 	 */
-	if (u16BAT1_Voltage <= u16BAT1_UVP)
+	if (u16BAT1_Volt <= u16BAT1_UVP)
 	{
 		/*
 		 * Battery UVP

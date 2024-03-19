@@ -776,7 +776,7 @@ void Check_NVDC_Disable_Charger(void)
 		if (IS_MASK_CLEAR(u8Charger_Status,NVDC_Disable_Charger))
 		{
 			/* check battery capacity is less than 20% and system in bybrid power mode!! */
-			if ((u8BAT1_Rsoc <= 20)&&(u16BAT1_Current & 0x8000)&&(u16BAT1_Current <= 0xFED4))
+			if ((u8BAT1_Rsoc <= 20)&&(u16BAT1_Rate & 0x8000)&&(u16BAT1_Rate <= 0xFED4))
 			{
 				/*
 				 * Battery provide Power ,

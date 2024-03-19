@@ -21,21 +21,21 @@
 #define GPU_FW_OFF()
 
 
-UINT8 UPI_MISC;                   
+UINT8 UPI_MISC;
 #define UPI_EC_INIT_FLAG        BIT0
 #define UPI_SMBus_Lock_Pass     BIT1		// 1: Lock successful   ; 0 Lock Fail.
 #define UPI_SMBus_UnLock_Pass   BIT2		// 1: UnLock successful ; 0:Unlock Fail.
 #define SKIP_UPI_FW_UPDATE      BIT7
 
-UINT8 UPI_FW_COMPARE_FLAG;        
+UINT8 UPI_FW_COMPARE_FLAG;
 #define UPI_FW_CMP_DONE     	BIT0
 #define UPI_FW_CMP_PASS     	BIT1
 #define UPI_FW_CMP_FAIL     	BIT2
 #define UPI_FW_Force_Update 	BIT3
 #define UPI_FW_CMP_START    	BIT7
 
-UINT8 UPI_IC_Vendor_ID;      
-UINT8 UPI_IC_Device_ID;      
+UINT8 UPI_IC_Vendor_ID;
+UINT8 UPI_IC_Device_ID;
 
 
 //=============================================================================
@@ -102,7 +102,8 @@ const BYTE *UPI_All_Table_Size[] =
 BYTE Get_UPI_Table_Index(void)
 {
 	BYTE index = 0;
-	#if 0
+#if 0
+
 	switch (BoardID)
 	{
 	case GN21_X6_115W:	// 0x20
@@ -113,9 +114,8 @@ BYTE Get_UPI_Table_Index(void)
 		index = 0xFF;		// no found
 		break;
 	}
-	#endif
-	
 
+#endif
 	return index;
 }
 
@@ -477,6 +477,7 @@ void UPI_Manual_Compare(void)
 void UPI_Handler(void)
 {
 	UPI_Manual_Compare();
+
 	if (IS_MASK_SET(UPI_FW_COMPARE_FLAG, UPI_FW_Force_Update) && (SystemIsS0))
 	{
 		SET_MASK(UPI_MISC, UPI_EC_INIT_FLAG);

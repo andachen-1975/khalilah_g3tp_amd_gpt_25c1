@@ -2800,6 +2800,7 @@ void EnterDeepSleep(void)
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
 	Enable_HostAccess_Wake();
+
 	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -2985,7 +2986,7 @@ void EnterDeepSleep(void)
 	DisablePowerButtonWakeEvent();
 	DisableAdapterWakeEvent();
 	DisableLidWakeEvent();
-	DisableBatteryWakeEvent();      
+	DisableBatteryWakeEvent();
 	Disable_HostAccess_Wake();
 
 	if (SystemIsS3)

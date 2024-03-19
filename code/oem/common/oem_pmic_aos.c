@@ -341,10 +341,9 @@ BYTE AOSVcore_Update_Process(void)
 
 	do
 	{
-//#if (ECRealTimeExternalWDT)
-//		ResetExternalWDT();
-//#endif
-
+		//#if (ECRealTimeExternalWDT)
+		//		ResetExternalWDT();
+		//#endif
 		if (!Get_AOSVcore_Table_Index())
 		{
 			ret = AOSVcore_No_Table_To_Update;

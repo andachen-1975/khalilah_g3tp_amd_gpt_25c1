@@ -196,20 +196,21 @@ const BYTE *MPS_All_Table[] =
 };
 const BYTE code *MPS_All_Table_Size[] =
 {
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),  	
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),  	
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),		
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),  	
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),  	
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),  	
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),		
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),		
-	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),		
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
+	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
 };
 BYTE Get_MPS_Table_Index(void)
 {
 	BYTE index;
-	#if 0
+#if 0
+
 	switch (BoardID)
 	{
 	case GN21_X11_150W:
@@ -232,9 +233,9 @@ BYTE Get_MPS_Table_Index(void)
 		index = 0xFF;	// no found
 		break;
 	}
-	#endif
-	index = 0;
 
+#endif
+	index = 0;
 	return index;
 }
 BYTE Get_MPS_CMD_Index(BYTE cmd)

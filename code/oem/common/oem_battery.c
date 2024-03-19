@@ -104,35 +104,27 @@ void ConfigBATOut(void)
 #if (HP_BLTE_BEHAVIOR)
 	CLEAR_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 #endif
-	u16BAT1_Status=0;
-	u8BAT1_Temp_L=0;
-	u8BAT1_Temp_H=0;
-	u16BAT1_Temp=0;
-	u8BAT1_Chg_Curr_L=0;
-	u8BAT1_Chg_Curr_H=0;
-	u16BAT1_Chg_Curr=0;
-	u8BAT1_Chg_Volt_L=0;
-	u8BAT1_Chg_Volt_H=0;
+	u16BAT1_Status = 0;
+	u16BAT1_Temp = 0;
+	u16BAT1_CC = 0;
+	u16BAT1_Chg_Curr = 0;
+	u16BAT1_CV = 0;
 	u16BAT1_Chg_Volt = 0;
-	u16BAT1_FCC=0;
-	u16BAT1_DVolt=0;
-	u16BAT1_DCap=0;
+	u16BAT1_FCC = 0;
+	u16BAT1_DVolt = 0;
+	u16BAT1_DCap = 0;
 	/* reset battery remaining cap */
-	u8BAT1_RmCap_L=0;
-	u8BAT1_RmCap_H=0;
 	u16BAT1_RmCap = 0;
 	/* reset battery current */
-	u8BAT1_Rate_L = 0;
-	u8BAT1_Rate_H = 0;
-	u16BAT1_Current = 0;
+	u16BAT1_Rate = 0;
 	/* clear battery RSOC */
 	u8BAT1_Rsoc = 0;
 	u8BAT1_Fail_Cause=0;
-	U16Cell1_Volt=0;
-	u16Cell2_Volt=0;
-	u16Cell3_Volt=0;
-	u16Cell4_Volt=0;
-	u16CellOVP_Curr=0;
+	U16Cell1_Volt = 0;
+	u16Cell2_Volt = 0;
+	u16Cell3_Volt = 0;
+	u16Cell4_Volt = 0;
+	u16CellOVP_Curr = 0;
 	/* exit debug mode */
 	u8BAT1_Ctrl1 &= 0xE1;
 	/* WMICHG */
@@ -1075,7 +1067,7 @@ void SetBatDisChgPin(void)
 		/*
 		 * when battery below 1% EC will reset force discharge mode
 		 */
-		if ((u8BAT1_Rsoc < 0x01) && (u8BAT1_RmCap_H == 0x00)
+		if ((u8BAT1_Rsoc < 0x01) && (u16BAT1_RmCap < 0x0100)
 				&& IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
 			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
@@ -1177,6 +1169,7 @@ void CheckBatOTPOff(void)
 			if ((++u8BAT1_OTP_Off_Time) >= T_BAT_OTP_LIMIT)
 			{
 #if (PROJECT_PLATFORM == OMEN_HPT)
+
 				/* G3S power team requirement : When battery otp release
 				 * 1. up P-State
 				  *2. enable NV DBDC
@@ -1196,7 +1189,6 @@ void CheckBatOTPOff(void)
 				}
 
 				u8BAT1_OTP_Off_Time=0;
-
 #else
 				CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
 				u16BAT1_OTP = T_SMB_55;
@@ -1513,13 +1505,10 @@ void BatLowShutdown(void)
 		if ((u8BAT1_Rsoc==0x00) && (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)))
 		{
 			/* DC mode and RSOC ==0 */
-			if (u8BAT1_RmCap_H==0x00)
+			if ((u16BAT1_RmCap<20) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 			{
-				if ((u8BAT1_RmCap_L<20) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
-				{
-					/* battery remaining capacity < 50mAh */
-					checkshutdown = 0x01;
-				}
+				/* battery remaining capacity < 50mAh */
+				checkshutdown = 0x01;
 			}
 		}
 
@@ -1592,12 +1581,12 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_VOLT:    	/* 0x09 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Voltage;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Volt;
 		break;
 
 	case C_CURRENT: 	/* 0x0A 2bytes */
 	case C_AVG_I:   	/* 0x0B 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Current;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Rate;
 		break;
 
 	case C_MAX_ERR: 	/* 0x0C 2bytes */
@@ -1625,7 +1614,7 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_CYCLE:       /* 0x17 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Cycle_Count;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Cycle;
 		break;
 
 	case C_DCAP:        /* 0x18 2bytes */
@@ -1645,8 +1634,7 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_SNO:         /* 0x1C 2bytes */
-		uACPI_EC_SMBus.SMB_DATA[0] = u8BAT1_SN_L;
-		uACPI_EC_SMBus.SMB_DATA[1] = u8BAT1_SN_H;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_SN;
 		break;
 
 	case C_MNAME:       /* 0x20 18bytes */
@@ -1795,11 +1783,11 @@ void BTP_Function(void)
 const sbatFirstData  BAT1_InCsInfo[ ] =
 {
 	{C_RSOC,        &u8BAT1_RSOC_L    	},
-	{C_CURRENT,     &u8BAT1_Rate_L    	},
-	{C_VOLT,        &u8BAT1_Volt_L    	},
+	{C_CURRENT, (UINT8 *) &u16BAT1_Rate    	},
+	{C_VOLT, (UINT8 *) &u16BAT1_Volt    	},
 	{C_BATSTS,   	&u8BAT1_Sta_L     	},
-	{C_RMCAP,       &u8BAT1_RmCap_L     },
-	{C_TEMP,        &u8BAT1_Temp_L    	},
+	{C_RMCAP, (UINT8 *) &u16BAT1_RmCap      },
+	{C_TEMP, (UINT8 *) &u16BAT1_Temp    	},
 
 };
 
@@ -1908,8 +1896,7 @@ void BatLowTempBehavior(void)
 		if (PD_I2C_Write_Buffer[0x0D]&0x40)
 		{
 			SET_MASK(u8BAT1_Ctrl3,bat_low_temp);
-			u8LTB_Point_H = u8BAT1_Temp_H;
-			u8LTB_Point_L = u8BAT1_Temp_L;
+			u16LTB_Point = u16BAT1_Temp;
 		}
 		else
 		{
@@ -2323,12 +2310,9 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 			{
-				if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Current, 0))
+				if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 				{
-					u8BAT1_Rate_L = (UINT8)u16BAT1_Current;
-					u8BAT1_Rate_H = (UINT8)(u16BAT1_Current >> 8);
-
-					if (u16BAT1_Current == 0 || (u16BAT1_Current&0x8000))
+					if (u16BAT1_Rate == 0 || (u16BAT1_Rate&0x8000))
 					{
 						if (u8BSHP_StopChg_Time)
 						{
@@ -2404,7 +2388,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		{
 			u16BSHP_Complete_Time--;
 
-			if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Current, 0))
+			if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 			{
 				/* check smbus NACK */
 				u8BSHP_Nack_Time++;

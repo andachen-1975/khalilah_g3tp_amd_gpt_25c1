@@ -22,10 +22,10 @@
 enum pmic_enum
 {
 	pmic_mps = 1,
-	pmic_upi ,
-	pmic_aos ,
-	pmic_ricktek ,	
-	pmic_unknow ,	
+	pmic_upi,
+	pmic_aos,
+	pmic_ricktek,
+	pmic_unknow,
 
 };
 
@@ -33,10 +33,10 @@ UINT8 u8_PMIC_Device_Type;
 UINT8 u8_PMIC_Device_Status;
 
 
-//#define PMIC_FW_UPDATE_MPS		 
-//#define PMIC_FW_UPDATE_UPI           
-//#define PMIC_FW_UPDATE_RICHTEK		
-//#define PMIC_FW_UPDATE_AOS		
+//#define PMIC_FW_UPDATE_MPS
+//#define PMIC_FW_UPDATE_UPI
+//#define PMIC_FW_UPDATE_RICHTEK
+//#define PMIC_FW_UPDATE_AOS
 
 
 void pmic_device_check(void)
@@ -63,31 +63,33 @@ void pmic_device_check(void)
 void pmic_fw_update_check(void)
 {
 #if (PMIC_FW_UPDATE_MPS)
-	if(u8_PMIC_Device_Type == pmic_mps)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_mps)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_UPI)
-	if(u8_PMIC_Device_Type == pmic_upi)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_upi)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_RICHTEK)
-	if(u8_PMIC_Device_Type == pmic_ricktek)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_ricktek)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_AOS)
-	if(u8_PMIC_Device_Type == pmic_aos)
+
+	if (u8_PMIC_Device_Type == pmic_aos)
 	{
-
 	}
+
 #endif
-
-
 }
 
 
@@ -95,27 +97,35 @@ void pmic_fw_update_check(void)
 void pmic_handler(void)
 {
 #if (PMIC_FW_UPDATE_MPS)
-	if(u8_PMIC_Device_Type == pmic_mps)
+
+	if (u8_PMIC_Device_Type == pmic_mps)
 	{
 		MPS_Handler();
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_UPI)
-	if(u8_PMIC_Device_Type == pmic_upi)
+
+	if (u8_PMIC_Device_Type == pmic_upi)
 	{
 		UPI_Handler();
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_RICHTEK)
-	if(u8_PMIC_Device_Type == pmic_ricktek)
+
+	if (u8_PMIC_Device_Type == pmic_ricktek)
 	{
 		RTVCore_Handler();
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_AOS)
-	if(u8_PMIC_Device_Type == pmic_aos)
+
+	if (u8_PMIC_Device_Type == pmic_aos)
 	{
 	}
+
 #endif
 }
 
@@ -123,55 +133,67 @@ void pmic_handler(void)
 void pmic_Init_to_s0(void)
 {
 #if (PMIC_FW_UPDATE_MPS)
-	if(u8_PMIC_Device_Type == pmic_mps)
+
+	if (u8_PMIC_Device_Type == pmic_mps)
 	{
 		MPS_Sx_to_S0_init();
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_UPI)
-	if(u8_PMIC_Device_Type == pmic_upi)
+
+	if (u8_PMIC_Device_Type == pmic_upi)
 	{
 		UPI_Sx_to_S0_init();
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_RICHTEK)
-	if(u8_PMIC_Device_Type == pmic_ricktek)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_ricktek)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_AOS)
-	if(u8_PMIC_Device_Type == pmic_aos)
+
+	if (u8_PMIC_Device_Type == pmic_aos)
 	{
 		AOS_Sx_to_S0_init();
 	}
+
 #endif
 }
 
 void pmic_Init_to_sX(void)
 {
 #if (PMIC_FW_UPDATE_MPS)
-	if(u8_PMIC_Device_Type == pmic_mps)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_mps)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_UPI)
-	if(u8_PMIC_Device_Type == pmic_upi)
+
+	if (u8_PMIC_Device_Type == pmic_upi)
 	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_RICHTEK)
-	if(u8_PMIC_Device_Type == pmic_ricktek)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_ricktek)
+	{
 	}
+
 #endif
 #if (PMIC_FW_UPDATE_AOS)
-	if(u8_PMIC_Device_Type == pmic_aos)
-	{
 
+	if (u8_PMIC_Device_Type == pmic_aos)
+	{
 	}
+
 #endif
 }
 

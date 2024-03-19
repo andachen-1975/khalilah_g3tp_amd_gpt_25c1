@@ -256,8 +256,8 @@ static UINT8 i2c_rt_ack_cc_ci(UINT8 portnum_on_vendor_pd)
 	s->DATA_32[3] = RT_INT_STATUS_MASK[3];	/* This flag will clear INT status */
 	s->command_complete_ack = 1;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -279,8 +279,8 @@ UINT8 i2c_rt_get_ping_status(UINT8 portnum_on_vendor_pd)
 	 * Data_Length b[7:1]
 	 */
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,0,PD_I2C_Write_Buffer,1,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,0,PD_I2C_Write_Buffer,1,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -293,8 +293,8 @@ UINT8 i2c_rt_lpm_ext_get_MESSAGEOUT(UINT8 portnum_on_vendor_pd)
 	PD_I2C_Read_Buffer[0] = 0;
 	PD_I2C_Read_Buffer[1] = 0;
 	ret = bRSMBusBlock(asRtkPDConfigS[portnum_on_vendor_pd].channel
-						,SMbusRBK,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-						,0x80,PD_I2C_Read_Buffer,32);
+					   ,SMbusRBK,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+					   ,0x80,PD_I2C_Read_Buffer,32);
 
 	if (ret)
 	{
@@ -310,8 +310,8 @@ UINT8 i2c_rt_lpm_ext_get_MESSAGEOUT(UINT8 portnum_on_vendor_pd)
 static UINT8 i2c_rt_have_received_Alert(UINT8 portnum_on_vendor_pd)
 {
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].alt_addr
-									,0,PD_I2C_Write_Buffer,1,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].alt_addr
+								   ,0,PD_I2C_Write_Buffer,1,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -398,8 +398,8 @@ static UINT8 i2c_rt_lpm_get_status(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 	s->sts_len = 0x0E;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -498,7 +498,7 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 			asPDDataS[portnum_in_total_pd].get_svid_dly = 100;
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_VDO);
 		}
-	
+
 		SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_VDM);
 	}
 
@@ -753,8 +753,8 @@ static UINT8 i2c_rt_lpm_ext_get_error_status(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x13;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -783,8 +783,8 @@ static UINT8 i2c_rt_ppm_reset(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x01;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -859,8 +859,8 @@ static UINT8 i2c_rt_lpm_con_reset(UINT8 portnum_on_vendor_pd)
 	}
 
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1020,8 +1020,8 @@ static UINT8 i2c_rt_lpm_set_notification_enable(UINT8 portnum_on_vendor_pd)
 	s->DATA_32[2] = 0;
 	s->DATA_32[3] = NT_VDM_RECEIVED;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,8,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,8,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1102,7 +1102,6 @@ static void rt_lpm_set_notification_enable(UINT8 portnum_on_vendor_pd)
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
-
 			}
 		}
 
@@ -1135,7 +1134,6 @@ static void rt_lpm_set_notification_enable(UINT8 portnum_on_vendor_pd)
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
-
 			}
 		}
 
@@ -1163,8 +1161,8 @@ static UINT8 i2c_rt_lpm_get_connector_capability(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x07;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1246,8 +1244,8 @@ static UINT8 i2c_rt_lpm_get_capability(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x06;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1336,8 +1334,8 @@ static UINT8 i2c_rt_lpm_set_uor(UINT8 portnum_on_vendor_pd)
 
 	s->usb_opt_role = parameter;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1446,8 +1444,8 @@ static UINT8 i2c_rt_lpm_set_pdr(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 	s->power_dir_role = parameter;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1556,8 +1554,8 @@ static UINT8 i2c_rt_lpm_get_alternate_modes(UINT8 portnum_on_vendor_pd)
 	s->Alternate_Mode_offset = pPPM.pUCSI->stControl.pCmdSpec[2];
 	s->Number_of_Alt_Mode = pPPM.pUCSI->stControl.pCmdSpec[3] & 0x03;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1647,8 +1645,8 @@ static UINT8 i2c_rt_lpm_get_cam_supported(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x0D;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1731,8 +1729,8 @@ static UINT8 i2c_rt_lpm_get_current_cam(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x0E;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1819,8 +1817,8 @@ static UINT8 i2c_rt_lpm_get_pdos(UINT8 portnum_on_vendor_pd)
 	s->pdo = cmds->PartPDO;
 	s->pdos_offset = cmds->PDOoffset;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1895,8 +1893,8 @@ static UINT8 i2c_rt_lpm_get_cable_property(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x11;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -1971,8 +1969,8 @@ static UINT8 i2c_rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x12;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -2156,8 +2154,8 @@ static UINT8 i2c_rt_lpm_set_uom(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 	s->usb_opt_mode = parameter;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -2359,8 +2357,8 @@ static UINT8 i2c_rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)		// 20240313 CHE
 	s->amspecific.byte[2] = pPPM.pUCSI->stControl.pCmdSpec[4];
 	s->amspecific.byte[3] = pPPM.pUCSI->stControl.pCmdSpec[5];
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,10,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,10,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)
@@ -2463,7 +2461,6 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 			SET_MASK(asPDDataS[portnum_in_total_pd].Status1, PdCurPowrRole);
 			//CLEAR_MASK(Sensor_Status0,TypeC_AC_In);
 			//typec_power_misc[portnum_in_total_pd].pdcontrol.fd.PD_DRP_SUPPORT = 0;
-
 			asPDDataS[portnum_in_total_pd].ContractCurrent = 0;	//*10
 			asPDDataS[portnum_in_total_pd].ContractVolt = 0;	//*50
 			asPDDataS[portnum_in_total_pd].ContractWatt = 0;
@@ -2727,8 +2724,8 @@ static UINT8 i2c_rt_lpm_smbusen(UINT8 portnum_on_vendor_pd)
 	s->cmd1 = 0x0B;
 	s->cmd2 = 0x01;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -2810,7 +2807,7 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
 				;
-			}			
+			}
 		}
 
 		break;
@@ -2846,8 +2843,8 @@ static UINT8 i2c_rt_lpm_ext_get_partner_src_pdo(UINT8 portnum_on_vendor_pd)
 	s->PDO_S.PDO_T.field.pdo_offset = 0;
 	s->PDO_S.PDO_T.field.numofpdo = u8RtkPDO_Index;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_GetPDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -2908,8 +2905,8 @@ static UINT8 i2c_rt_lpm_ext_reconnect(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 	s->hard_reset = 0x01;			// 1: hard reset 0: soft reset
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_reconnect(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -2954,8 +2951,8 @@ static UINT8 i2c_rt_lpm_ext_mux_reset(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 	s->mux = 1;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_mux_reset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -3030,8 +3027,8 @@ static UINT8 i2c_rt_lpm_sent_vdm(UINT8 portnum_on_vendor_pd)
 	}
 
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,(s->wr_data_len + 2),PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,(s->wr_data_len + 2),PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3143,8 +3140,8 @@ static UINT8 i2c_rt_lpm_ext_get_vdm(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x99;
 	s->port_num = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3249,8 +3246,8 @@ static UINT8 i2c_rt_lpm_set_port_power(UINT8 portnum_on_vendor_pd)
 	s->vbsin_en_ctrl = 1;
 	s->lp_en_ctrl = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3337,8 +3334,8 @@ static UINT8 i2c_rt_lpm_get_vdo(UINT8 portnum_on_vendor_pd)
 	s->Reserved = 0;
 	s->VDO1_Type= rt_pd_id_header_vdo;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,6,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,6,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3441,8 +3438,8 @@ static UINT8 i2c_rt_lpm_ext_get_ic_status(UINT8 portnum_on_vendor_pd)
 	s->Reserved= 0;
 	s->datalen = 0x1F;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3585,8 +3582,8 @@ static UINT8 i2c_rt_lpm_set_tpc_csd_operation_mode(UINT8 portnum_on_vendor_pd)
 	s->DRP_Mode = 0;
 	s->Reserved = 0;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 /*
@@ -3616,6 +3613,7 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
 				if (IS_MASK_SET(u8RtkPD_Port_Cfg, (Rtk_Set_Port_Sink << portnum_on_vendor_pd)))
 				{
 #if 1
+
 					// To avoid attached device phone can not be charged if DRP --> SINK
 					// From RTK suggestions
 
@@ -3627,12 +3625,14 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
 							SET_MASK(asPDDataS[portnum_on_vendor_pd].FlowVar[1], rtSet_reconnector);
 						}
 					}
+
 #endif
 					SET_MASK(u8RtkPD_Port_Cfg, (Rtk_Set_Port_New_Sink << portnum_on_vendor_pd));
 				}
 				else
 				{
 #if 1
+
 					// To avoid attached device phone can not be charged if SINK --> DRP
 					// From RTK suggestions
 
@@ -3644,6 +3644,7 @@ static UINT8 rt_PD_Set_TPC_CSD_OpMode(UINT8 portnum_on_vendor_pd,UINT8 portnum_i
 							SET_MASK(asPDDataS[portnum_on_vendor_pd].FlowVar[1], rtSet_reconnector);
 						}
 					}
+
 #endif
 					CLEAR_MASK(u8RtkPD_Port_Cfg, (Rtk_Set_Port_New_Sink << portnum_on_vendor_pd));
 				}
@@ -3735,8 +3736,8 @@ static UINT8 i2c_rt_lpm_set_src_pdo(UINT8 portnum_on_vendor_pd)		// CHRIS CHECK 
 	}
 
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 #define rt_pd_set_pdo_tcpm_is_connected_as_source_success 0x02
@@ -3796,10 +3797,9 @@ static UINT8 i2c_rt_lpm_ext_get_tcpm_sink_pdo(UINT8 portnum_on_vendor_pd)
 	s->PDO_S.PDO_T.field.pdo = 0;		// 0:TCPM pdo 1:TCPM port partner pdo
 	s->PDO_S.PDO_T.field.pdo_offset = 0;
 	s->PDO_S.PDO_T.field.numofpdo = 7;	// MAX Num = 7
-
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 i2c_rt_lpm_set_snk_pdo(UINT8 portnum_on_vendor_pd)	// 20240313 CHECK AGAIN
@@ -3828,8 +3828,8 @@ static UINT8 i2c_rt_lpm_set_snk_pdo(UINT8 portnum_on_vendor_pd)	// 20240313 CHEC
 	}
 
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,(s->wr_data_len + 2),PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,(s->wr_data_len + 2),PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_SetSnkPdo(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -3909,8 +3909,8 @@ static UINT8 i2c_rt_lpm_set_dp_cfg_vdo(UINT8 portnum_on_vendor_pd)
 	UINT8 u8RTK_PD_HiRes_Data;
 	_rt_lpm_set_vdo_s *s = (_rt_lpm_set_vdo_s*)(PD_I2C_Write_Buffer);
 
- 	if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))
- 	{
+	if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))
+	{
 		u8RTK_PD_HiRes_Data = 0x04;	/* (PinD,(4Lane) DisplayPort Config.) [CC log -> DP Config: 0x806] */
 	}
 	else
@@ -3928,10 +3928,9 @@ static UINT8 i2c_rt_lpm_set_dp_cfg_vdo(UINT8 portnum_on_vendor_pd)
 	s->vdo1_data[1] = u8RTK_PD_HiRes_Data;
 	s->vdo1_data[2] = 0x00;
 	s->vdo1_data[3] = 0x00;
-
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,10,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,10,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_Set_DP_CFG_VDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -3979,10 +3978,9 @@ static UINT8 rt_lpm_set_bbr_cts(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x27;
 	s->port_num = 0;
 	s->data8 = 0x01;			//enable bbr cts
-
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)		// CHRIS CHECK AGAIN
@@ -4049,8 +4047,8 @@ static UINT8 rt_lpm_set_sys_pwr_state(UINT8 portnum_on_vendor_pd)
 	}
 
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -4099,10 +4097,9 @@ static UINT8 rt_lpm_init_pd_ams(UINT8 portnum_on_vendor_pd,UINT8 PD_AMS)
 	s->sub_cmd = 0x20;
 	s->port_num = 0;
 	s->pd_cmd = PD_AMS;
-
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_SetPrSwap(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -4150,10 +4147,9 @@ static UINT8 rt_lpm_set_alert(UINT8 portnum_on_vendor_pd)
 	s->ADO[2] = 0x41;
 	s->ADO[1] = 0x2C;
 	s->ADO[0] = 0x07;
-
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
-									,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-									,8,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,8,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -5008,7 +5004,9 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 	{
 		u8PdAdp_MSGID_Time--;
 	}
+
 #if 1		// 20240313 CHECK 2 PORT MESSAGE
+
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		if (IS_MASK_SET(asPDDataS[u8_pd_port].PwrStat, PD_Ada))
@@ -5027,7 +5025,9 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 			(asPDDataS[u8_pd_port].SVIDMsgID) = 0;
 		}
 	}
+
 #endif
+
 	if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1, PdPortConnect)
 #if (PD_PortAll >= 2)
 			&& IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1, PdPortConnect)
@@ -5038,7 +5038,6 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 	}
 
 #endif
-
 }
 
 static void Oem_Pd_CheckPortLimit(void)
@@ -5278,7 +5277,6 @@ void RtkT5msTask(void)
 void RtkT10msTask(void)
 {
 	UINT8 u8_pd_port;
-
 #if (HP_ALT_MODE_SUPPORT)
 
 	if (PD_ALTCmdDelay[PD_Port1])
@@ -5325,7 +5323,6 @@ void RtkT500Task(void)
 	rtkOem_Pd_SetPortLimit(PD_Port2);	/* limit Port Power 3A/0.9A */
 #endif
 #endif
-
 #if 0 // (Support_PD_UPCtrl)		// Chris check
 	rt_PD_UnconstrainedPwrCtrl();
 #endif
@@ -5406,7 +5403,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable)															// (1) Barrel ADP only.
-		|| (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid) && (u8BAT1_RSOC_L > 3))	// (2) with battery > 3%.
+			|| (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid) && (u8BAT1_RSOC_L > 3))	// (2) with battery > 3%.
 	   )
 	{
 		if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))					// F10 setting is enable  (EC ram 0x368 bit7 is 1)

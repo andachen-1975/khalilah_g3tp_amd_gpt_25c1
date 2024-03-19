@@ -94,8 +94,8 @@ void UartMsg_BatteryInformation(void)
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
 		UartMsg_Bat_RSOC(u8BAT1_Rsoc);		/* RSOC */
-		UartMsg_Bat_Current(u16BAT1_Current);	/* Battery Current */
-		UartMsg_Bat_Volt(u16BAT1_Voltage);		/* Battery Volt */
+		UartMsg_Bat_Current(u16BAT1_Rate);	/* Battery Current */
+		UartMsg_Bat_Volt(u16BAT1_Volt);		/* Battery Volt */
 	}
 }
 

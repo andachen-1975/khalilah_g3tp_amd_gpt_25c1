@@ -139,7 +139,6 @@ void ConfigACIn(void)
 	}
 
 #endif
-
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
@@ -174,6 +173,7 @@ void ConfigACIn(void)
 #endif
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
 #ifdef AMD_MODERNSTANDBY_S3
+
 	if (!Read_SUSB() && Read_SUSC())					// +20200407
 	{
 		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode			// 20200320
@@ -187,10 +187,9 @@ void ConfigACIn(void)
 	}
 
 #endif
-
-	//bPD_Message_ID_CNT = 0;
+		//bPD_Message_ID_CNT = 0;
 #ifdef HP_CONNECTEDSTANDBY
-	u8Cs_Entry_LedOff = 0;
+		u8Cs_Entry_LedOff = 0;
 #endif /*HP_CONNECTEDSTANDBY*/
 	ClearShipStorageModeFailStatus();
 #if (IEC62368_SUPPORT)
@@ -246,6 +245,7 @@ void ConfigACOut(void)
 		u8PECI_Error_Time = 0;
 		SetPECIPowerCtrlStep(PECI_Step_WritePL1);
 	}
+
 #endif
 #if (TYPEC_PD_CHARGER)
 	SetPDAdpOcpMode();
@@ -368,8 +368,8 @@ void GetSmartAdapterID(void)
 	u8Adapter_Id = ADP_Oths1;						/* set default is unknown */
 	ECLTemp0 = 0;
 	ECWTemp1 = 0;
-
 #if (TYPEC_PD_CHARGER)
+
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource))
 	{
 #endif
@@ -400,9 +400,9 @@ void GetSmartAdapterID(void)
 		GetPDSmartId(u16PDAdp_SysWatt, OFFSET);
 	}
 
-//#else
-//		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
-//		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
+	//#else
+	//		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
+	//		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
 #endif
 	u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
 }
@@ -570,6 +570,7 @@ void GetBarrelSmartId(UINT8 barrel_adc, UINT8 is_set_barrel_type)
 {
 	UINT8 index;
 #if 0	// 20240313 NEED TO CHECK
+
 	/* set default barrel id/type */
 	if (is_set_barrel_type)
 	{
@@ -584,7 +585,9 @@ void GetBarrelSmartId(UINT8 barrel_adc, UINT8 is_set_barrel_type)
 	{
 		SetAdapterType(ADP_BARL_Oths1);
 	}
+
 #endif
+
 	/* detect barrel id/type via ADC */
 	for (index = 0; index < (sizeof(ADC_BARREL_ID_TBL)/sizeof(pBARREL_ID_DATA)); index++)
 	{
@@ -690,7 +693,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 {
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
-	
+
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable))		/* Barrel adapter plug in */
 	{
 		if (SystemIsS0)

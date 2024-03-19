@@ -439,7 +439,7 @@ typedef struct _SCI_EVT_BUF
 /* uEC_QEvent from 0x292-0x2A7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #if (EC_QEVENT_DEBUG)
-#define u8QEvent_Debug     			ECMEM_U8(OEMRAM2+0xAE)
+	#define u8QEvent_Debug     			ECMEM_U8(OEMRAM2+0xAE)
 #endif
 
 
@@ -498,13 +498,13 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-#define u8WMI_NV_SPL				ECMEM_U8(ECRAM+0x29)	/* for NV DBDC/BIOS modify PL1 via WMI */
-#define u8WMI_NV_sPPT				ECMEM_U8(ECRAM+0x2A)	/* for NV DBDC/BIOS modify PL1 via WMI */
-#define u8WMI_NV_fPPT				ECMEM_U8(ECRAM+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */
+	#define u8WMI_NV_SPL				ECMEM_U8(ECRAM+0x29)	/* for NV DBDC/BIOS modify PL1 via WMI */
+	#define u8WMI_NV_sPPT				ECMEM_U8(ECRAM+0x2A)	/* for NV DBDC/BIOS modify PL1 via WMI */
+	#define u8WMI_NV_fPPT				ECMEM_U8(ECRAM+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */
 #else
-#define u8WMI_NV_PL1				ECMEM_U8(ECRAM+0x29)	/* for NV DBDC/BIOS modify PL1 via WMI */
-#define u8WMI_NV_PL2				ECMEM_U8(ECRAM+0x2A)	/* for NV DBDC/BIOS modify PL1 via WMI */
-#define u8WMI_NV_PL4				ECMEM_U8(ECRAM+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */
+	#define u8WMI_NV_PL1				ECMEM_U8(ECRAM+0x29)	/* for NV DBDC/BIOS modify PL1 via WMI */
+	#define u8WMI_NV_PL2				ECMEM_U8(ECRAM+0x2A)	/* for NV DBDC/BIOS modify PL1 via WMI */
+	#define u8WMI_NV_PL4				ECMEM_U8(ECRAM+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */
 #endif
 
 #define u8Set_CPU_Fan_Percent       ECMEM_U8(ECRAM+0x2C)  	/* Set Fan #1 RPM percentage */
@@ -512,7 +512,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8Get_CPU_Fan_Percent   	ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
 #define u8Get_GPU_Fan_Pwecent   	ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
 #define u16BAT1_Trip_Point      	ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
-#define u16BAT1_Cycle_Count     	ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
+#define u16BAT1_Cycle     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
 #define u8Set_CPU_Fan_PWM			ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
 #define u8Set_GPU_Fan_PWM			ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
 #define u8Fan_Ctrl_Mode				ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
@@ -543,7 +543,7 @@ typedef struct _ACPI_EC_SMBUS
 #define adapter_pin               	BIT3    /* bit3 1: ACIN Pin status is High */
 #define thm_passive_mode           	BIT4    /* bit4 1: Thermal Passive Mode Enable  0:Thermal Active Mode */
 #if (HP_NEW_ACIN_FLOW)
-#define adpid_unknown               BIT5    /* bit5 1: Smart Adpater ID is unknown */
+	#define adpid_unknown               BIT5    /* bit5 1: Smart Adpater ID is unknown */
 #endif
 #define pdadp_lower20V            	BIT6    /* bit6 1: PD adapter volt is lower 20v by "gaming project" need */
 #define pdadp_plugin              	BIT7    /* bit7 1: To nodify BIOS PD adapter plug in to skip smart adapter WMI MSG. */
@@ -764,14 +764,10 @@ typedef struct _BAT_Type_Data
 #define bat_critical              	BIT2	/* bit2 1: indicates battery is in the critical energy state */
 #define bhm_smart_chg				BIT3	///* bit3  1: indicates Battery Health Manage */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define u8BAT1_Rate_L           	ECMEM_U8(ECRAM+0x83) 	/* battery present rate */
-#define u8BAT1_Rate_H           	ECMEM_U8(ECRAM+0x84)
-#define u8BAT1_RmCap_L          	ECMEM_U8(ECRAM+0x85) 	/* battery remaining capacity */
-#define u8BAT1_RmCap_H          	ECMEM_U8(ECRAM+0x86)
-#define u8BAT1_Volt_L           	ECMEM_U8(ECRAM+0x87) 	/* battery present voltage */
-#define u8BAT1_Volt_H           	ECMEM_U8(ECRAM+0x88)
-/* Free 0x0389 */
+/* Free 0x0383 */
+#define u16BAT1_Rate           		ECMEM_U16(ECRAM+0x84) 	/* battery present rate (Current) */
+#define u16BAT1_RmCap          		ECMEM_U16(ECRAM+0x86) 	/* battery remaining capacity */
+#define u16BAT1_Volt           		ECMEM_U16(ECRAM+0x88) 	/* battery present voltage */
 #define u8CPU_Present_Count     	ECMEM_U8(ECRAM+0x8A)
 /* Free 0x038B */
 #define u8Power_Source           	ECMEM_U8(ECRAM+0x8C)  /* _PSR */
@@ -829,15 +825,11 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_Rsoc 				ECMEM_U8(ECRAM+0x96)
-#define u8BAT1_Chg_Curr_L 	    	ECMEM_U8(ECRAM+0x97)
-#define u8BAT1_Chg_Curr_H 	    	ECMEM_U8(ECRAM+0x98)
-#define u8BAT1_Chg_Volt_L 			ECMEM_U8(ECRAM+0x99)
-#define u8BAT1_Chg_Volt_H 			ECMEM_U8(ECRAM+0x9A)
-/* Free 0x039B ~ 0x039C */
-//#define u8BAT1_Avg_Curr_L 		ECMEM_U8(ECRAM+0x9B)
-//#define u8BAT1_Avg_Curr_H 		ECMEM_U8(ECRAM+0x9C)
-#define u8BAT1_Temp_L 				ECMEM_U8(ECRAM+0x9D)
-#define u8BAT1_Temp_H 				ECMEM_U8(ECRAM+0x9E)
+/* Free 0x0397 */
+#define u16BAT1_CC 	    			ECMEM_U16(ECRAM+0x98)	/* Battery Charging Current */
+#define u16BAT1_CV 					ECMEM_U16(ECRAM+0x9A)	/* Battery Charging Voltage */
+#define u16BAT1_Temp 				ECMEM_U16(ECRAM+0x9C)	/* Battery Temperature*/
+/* Free 0x039E */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Fan_AlertMsg 			    ECMEM_U8(ECRAM+0x9F) 	/* FAN self test */
@@ -967,16 +959,14 @@ Bit-4 to 7 : manual mode
 #define u16Fan1_RPM             	ECMEM_U16(ECRAM+0xB0)
 #define u16Fan2_RPM             	ECMEM_U16(ECRAM+0xB2)
 //#define CPU_Speed_Info 			ECMEM_U8(ECRAM+0xB4)  /* write by BIOS */
+#define u16BAT1_SN					ECMEM_U16(ECRAM+0xB4)	/* Battery Serial Number */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB4)
+#define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB6)
 #define ocp_occur					BIT0
 #define otp_occur					BIT1
 #define ocp_throttle_qevent			BIT6
 #define otp_throttle_qevent			BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define u8BAT1_SN_L 		    	ECMEM_U8(ECRAM+0xB5)  /* battery serial number low byte */
-#define u8BAT1_SN_H 				ECMEM_U8(ECRAM+0xB6)  /* battery serial numner high byte */
 #define u8GPU_Temp 					ECMEM_U8(ECRAM+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(ECRAM+0xB8)
 /* Free 0x03B9 */
@@ -1018,10 +1008,10 @@ Bit-4 to 7 : manual mode
 #define u8IR_Temp_Debug				ECMEM_U8(ECRAM+0xC4)
 
 #if (BAT_CSP_SUPPORT)               /* Cell Swelling Prevention */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_CSP_STA              ECMEM_U8(ECRAM+0xC5)  /* for BIOS get battery CSP status */
-#define BCU_BAT_CSP_ACTIVED         BIT7    /* bit7 1: Active   0: not Active */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8BAT1_CSP_STA              ECMEM_U8(ECRAM+0xC5)  /* for BIOS get battery CSP status */
+	#define BCU_BAT_CSP_ACTIVED         BIT7    /* bit7 1: Active   0: not Active */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1044,17 +1034,17 @@ Bit-4 to 7 : manual mode
 #define u8Mpm_LED_flag2 	    	ECMEM_U8(ECRAM+0xC8)
 
 #if LIGHTING_CONTROL
-#define Factory_LIGHT_LED_TEST		ECMEM_U8(ECRAM+0xC9)	/* VOODOO/X_Accent R/G/B */
-//=================================================================================
-#define Backlight4Zone_Red      	0x81
-#define Backlight4Zone_Green    	0x82
-#define Backlight4Zone_Blue     	0x84
-#define BacklightPerKey_alloff		0x85
-#define BacklightPerKey_allon		0x86
+	#define Factory_LIGHT_LED_TEST		ECMEM_U8(ECRAM+0xC9)	/* VOODOO/X_Accent R/G/B */
+	//=================================================================================
+	#define Backlight4Zone_Red      	0x81
+	#define Backlight4Zone_Green    	0x82
+	#define Backlight4Zone_Blue     	0x84
+	#define BacklightPerKey_alloff		0x85
+	#define BacklightPerKey_allon		0x86
 
-#define BacklightPerKey_Red      	0x81
-#define BacklightPerKey_Green   	0x82
-#define BacklightPerKey_Blue     	0x84
+	#define BacklightPerKey_Red      	0x81
+	#define BacklightPerKey_Green   	0x82
+	#define BacklightPerKey_Blue     	0x84
 #endif
 
 #define u8Host_CS_Flag 				ECMEM_U8(ECRAM+0xCA)
@@ -1133,9 +1123,9 @@ Bit-4 to 7 : manual mode
 #define ec_tpd_wake  		        BIT1 	/* bit1 1: enable 0: disable */
 
 #if (HP_TWO_RTC_TIMER)
-#define ec_rtc_wake_in_ac	        BIT2	/* bit2 1: enable 0: disable */
+	#define ec_rtc_wake_in_ac	        BIT2	/* bit2 1: enable 0: disable */
 #else
-#define ec_batlow_wake	            BIT2	/* bit2 1: enable 0: disable */
+	#define ec_batlow_wake	            BIT2	/* bit2 1: enable 0: disable */
 #endif
 
 #define ec_lan_wake 	            BIT3 	/* bit3 1: enable 0: disable */
@@ -1189,15 +1179,15 @@ Bit-4 to 7 : manual mode
 #define u8Suitable_Adapter_Id	    ECMEM_U8(ECRAM+0xEA)
 /* Free 0x03EB */
 #if (HP_GAMING_MODEL && HP_GAMING_NEW_PERFORMANCE_MODE)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
-#define FAN_COOL_MODE_EN				BIT0 	// comfort mode = cooler mode
-#define FAN_COOL_MODE_EN_LAST			BIt1
-#define FAN_FORCE_FULL_SPEED_EN			BIT2 	// 100%duty
-#define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
-#define FAN_FORCE_MAX_SPEED_EN      	BIT4 	// 50dB PWM
-#define FAN_FORCE_MAX_SPEED_EN_LAST 	BIT5 	// 50dB PWM
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
+	#define FAN_COOL_MODE_EN				BIT0 	// comfort mode = cooler mode
+	#define FAN_COOL_MODE_EN_LAST			BIt1
+	#define FAN_FORCE_FULL_SPEED_EN			BIT2 	// 100%duty
+	#define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
+	#define FAN_FORCE_MAX_SPEED_EN      	BIT4 	// 50dB PWM
+	#define FAN_FORCE_MAX_SPEED_EN_LAST 	BIT5 	// 50dB PWM
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
 #define u8Bat_Ocp_Peak 				ECMEM_U8(ECRAM+0xED)
@@ -1230,20 +1220,20 @@ Bit-4 to 7 : manual mode
 #define u8GPUFan_PWM_Diag 		    ECMEM_U8(ECRAM+0xF5)	/* (ECRAM+0xF5) GPU Fan PWM control buffer Diagnostic mode */
 
 #if (HP_BLT_SUPPORT)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_AlertMsg 			ECMEM_U8(ECRAM+0xF6)
-#define bat_msg_601 	            BIT0	/* bit0 */
-#define bat_msg_607  	            BIT4	/* bit4 */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8BAT1_AlertMsg 			ECMEM_U8(ECRAM+0xF6)
+	#define bat_msg_601 	            BIT0	/* bit0 */
+	#define bat_msg_607  	            BIT4	/* bit4 */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-#define APU_MPL 					ECMEM_U8(ECRAM+0xF7)
+	#define APU_MPL 					ECMEM_U8(ECRAM+0xF7)
 #else
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8HDMIStatus 				ECMEM_U8(ECRAM+0xF7)
-#define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8HDMIStatus 				ECMEM_U8(ECRAM+0xF7)
+	#define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1355,7 +1345,7 @@ typedef struct _SYS_AVG_I
 #define u16PreCharge_Threshold		ECMEM_U16(OEMRAM4+0x48)
 #define u16BAT1_Curr_Value 	    	ECMEM_U16(OEMRAM4+0x4A)
 #define u16BAT1_Status          	ECMEM_U16(OEMRAM4+0x4C)
-#define u16BAT1_RmCap				ECMEM_U16(OEMRAM4+0x4E)
+//#define u16BAT1_RmCap_Temp			ECMEM_U16(OEMRAM4+0x4E)
 #define u16Charge_Time				ECMEM_U16(OEMRAM4+0x50)	/* (app) battery charging time */
 #define u16BAT1_OVP			    	ECMEM_U16(OEMRAM4+0x52)
 #define u16BAT1_UVP			    	ECMEM_U16(OEMRAM4+0x54)
@@ -1381,10 +1371,10 @@ typedef struct _SYS_AVG_I
 #define	u16BAT1_OTP					ECMEM_U16(OEMRAM4+0x5E)
 #define	u16BAT1_Chg_Curr			ECMEM_U16(OEMRAM4+0x60)
 #define	u16BAT1_Chg_Volt			ECMEM_U16(OEMRAM4+0x62)
-#define	u16BAT1_Current		    	ECMEM_U16(OEMRAM4+0x64)
-#define	u16BAT1_Voltage		    	ECMEM_U16(OEMRAM4+0x66)
+//#define	u16BAT1_Current		    	ECMEM_U16(OEMRAM4+0x64)
+//#define	u16BAT1_Voltage		    	ECMEM_U16(OEMRAM4+0x66)
 /* Free 0x0468 ~ 0x046D */
-#define	u16BAT1_Temp		    	ECMEM_U16(OEMRAM4+0x6E)	/* (app) battery temperature */
+//#define	u16BAT1_Temp		    	ECMEM_U16(OEMRAM4+0x6E)	/* (app) battery temperature */
 #define	u8BAT1_Fail_Count       	ECMEM_U8(OEMRAM4+0x70)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_Sys_Flag			    ECMEM_U8(OEMRAM4+0x71)
@@ -1395,18 +1385,18 @@ typedef struct _SYS_AVG_I
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #if (HP_BLTE_BEHAVIOR)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_Misc5	            ECMEM_U8(OEMRAM4+0x72)
-#define BAT_LowTempEnv              BIT0    /* bit0 1: Battery Low Temperature environment behaviors */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define	u8BAT1_Misc5	            ECMEM_U8(OEMRAM4+0x72)
+	#define BAT_LowTempEnv              BIT0    /* bit0 1: Battery Low Temperature environment behaviors */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
 #if (HP_BAT_SAFETY_SUPPORT)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Safty_Status         ECMEM_U8(OEMRAM4+0x73)
-#define SafyChgLock                 BIT0
-#define SaftChgLockatFirst          BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8BAT1_Safty_Status         ECMEM_U8(OEMRAM4+0x73)
+	#define SafyChgLock                 BIT0
+	#define SaftChgLockatFirst          BIT7
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
 //#define u8BAT1_Fail_Cause     ECMEM_U8(OEMRAM4+0x74)
@@ -1419,8 +1409,7 @@ typedef struct _SYS_AVG_I
 #define	u16BAT1_Chg_Current			ECMEM_U16(OEMRAM4+0x7A)
 
 #if (HP_BLT_SUPPORT)
-#define	u8LTB_Point_H				ECMEM_U8(OEMRAM4+0x7C)
-#define	u8LTB_Point_L				ECMEM_U8(OEMRAM4+0x7D)
+	#define u16LTB_Point				ECMEM_U16(OEMRAM4+0x7C)
 #endif
 
 /* Free 0x047E ~ 0x047F */
@@ -1468,8 +1457,8 @@ typedef struct _BAT_CSP_ExtInfo
 #define	u8ROSC_Low					ECMEM_U8(OEMRAM4+0xA4)
 
 #if (HP_BAT_CARE_SUPPORT)
-#define	u8RSOC_Chg_High_Limit		ECMEM_U8(OEMRAM4+0xA5)	/* swelling issue */
-#define	u8RSOC_Chg_Low_Limit		ECMEM_U8(OEMRAM4+0xA6)	/* swelling issue */
+	#define	u8RSOC_Chg_High_Limit		ECMEM_U8(OEMRAM4+0xA5)	/* swelling issue */
+	#define	u8RSOC_Chg_Low_Limit		ECMEM_U8(OEMRAM4+0xA6)	/* swelling issue */
 #endif
 
 #define u8BAT_Critical_Time	    	ECMEM_U8(OEMRAM4+0xA7)
@@ -1587,32 +1576,32 @@ typedef struct _EVT_DEB_Data
 #define	u8UART_Chg_Delay_Time  		ECMEM_U8(OEMRAM4+0xE0)
 
 #if (HP_TWO_STEPS_RESET_TIMER)
-#define u8PwrBtn_ReleaseTimer	    ECMEM_U8(OEMRAM4+0xE1)
-#define PWR_BTN_RELEASE_TIME	    50		/* timebase: 10ms */
+	#define u8PwrBtn_ReleaseTimer	    ECMEM_U8(OEMRAM4+0xE1)
+	#define PWR_BTN_RELEASE_TIME	    50		/* timebase: 10ms */
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8HP_2nd_Reset_Time_Flag	ECMEM_U8(OEMRAM4+0xE2)
-#define FIRST_RESET_TIMER_SET 		BIT0	/* bit0 */
-#define FIRST_RESET_TIMER_SET_DONE  BIT1 	/* bit1 */
-#define SECOND_RESET_TIMER_SET  	BIT2	/* bit2 */
-#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* bit3 */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+	#define u8HP_2nd_Reset_Time_Flag	ECMEM_U8(OEMRAM4+0xE2)
+	#define FIRST_RESET_TIMER_SET 		BIT0	/* bit0 */
+	#define FIRST_RESET_TIMER_SET_DONE  BIT1 	/* bit1 */
+	#define SECOND_RESET_TIMER_SET  	BIT2	/* bit2 */
+	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* bit3 */
+	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
-#define DEFAULT_RESET_WDT_TIME				0x07	// set WDT 1 reset counter as 11-second
-#define SECOND_SEGMENT_RESET_WDT_TIME		0x02	// set WDT 1 reset counter as 6-second
-#define BRAM_SET_SIGNATURE					0x55
-#define BRAM_CLR_SIGNATURE					0x00
+	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define DEFAULT_RESET_WDT_TIME				0x07	// set WDT 1 reset counter as 11-second
+	#define SECOND_SEGMENT_RESET_WDT_TIME		0x02	// set WDT 1 reset counter as 6-second
+	#define BRAM_SET_SIGNATURE					0x55
+	#define BRAM_CLR_SIGNATURE					0x00
 #else
-#define u8HP_2nd_Reset_Time_Flag	ECMEM_U8(OEMRAM4+0xE2)
-#define FIRST_RESET_TIMER_SET 		BIT0	/* bit0 */
-#define FIRST_RESET_TIMER_SET_DONE  BIT1 	/* bit1 */
-#define SECOND_RESET_TIMER_SET  	BIT2	/* bit2 */
-#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* bit3 */
+	#define u8HP_2nd_Reset_Time_Flag	ECMEM_U8(OEMRAM4+0xE2)
+	#define FIRST_RESET_TIMER_SET 		BIT0	/* bit0 */
+	#define FIRST_RESET_TIMER_SET_DONE  BIT1 	/* bit1 */
+	#define SECOND_RESET_TIMER_SET  	BIT2	/* bit2 */
+	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* bit3 */
 
-#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
-#define BRAM_SET_SIGNATURE					0x55
-#define BRAM_CLR_SIGNATURE					0x00
+	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define BRAM_SET_SIGNATURE					0x55
+	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
 #define u16DisPwrBtn_Time       	ECMEM_U16(OEMRAM4+0xE4)
 /* Free 0x04E5 ~ 0x04EF */
@@ -1654,9 +1643,9 @@ typedef struct _EVT_DEB_Data
 //#define LID_QkDet       	        BIT5
 
 #if (HP_NEW_ACIN_FLOW)
-#define GetBarrel_ID			    BIT6
+	#define GetBarrel_ID			    BIT6
 #else
-//#define LID_Qevent      	        BIT6
+	//#define LID_Qevent      	        BIT6
 #endif
 
 #define DummyFlag        		    BIT7
@@ -1922,14 +1911,14 @@ typedef struct _AMD_GPU_Data
  * OEM G-Sensor function
 */
 #ifdef HP_GSENSOR
-#define GS_OutX_Buf				ECMEM_PI8(OEMRAM5+0xF8)	/*GS_OutX_Buf[10] : G-sensor data*/
-//#define GS_CalX				ECMEM_I8(OEMRAM5+0xF9)
-/* Free 0x05EA ~ 0x05 */
-#define u8GS_Min_X				ECMEM_I8(OEMRAM5+0xFB)
-#define u8GS_Max_X				ECMEM_I8(OEMRAM5+0xFC)
-#define u8GS_Avg_X				ECMEM_I8(OEMRAM5+0xFD)	/* (app) G-sensor Average X */
-#define	u8GS_X_Time  			ECMEM_U8(OEMRAM5+0xFE)
-//#define 	u8GS_Debug				ECMEM_U8(OEMRAM5+0xFF)
+	#define GS_OutX_Buf				ECMEM_PI8(OEMRAM5+0xF8)	/*GS_OutX_Buf[10] : G-sensor data*/
+	//#define GS_CalX				ECMEM_I8(OEMRAM5+0xF9)
+	/* Free 0x05EA ~ 0x05 */
+	#define u8GS_Min_X				ECMEM_I8(OEMRAM5+0xFB)
+	#define u8GS_Max_X				ECMEM_I8(OEMRAM5+0xFC)
+	#define u8GS_Avg_X				ECMEM_I8(OEMRAM5+0xFD)	/* (app) G-sensor Average X */
+	#define	u8GS_X_Time  			ECMEM_U8(OEMRAM5+0xFE)
+	//#define 	u8GS_Debug				ECMEM_U8(OEMRAM5+0xFF)
 #endif
 
 //*****************************************************************************
@@ -2001,18 +1990,18 @@ typedef struct _AMD_GPU_Data
 #define Safety_62368                BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #if (PLATFORM_ID == AMD_PLATFORM)
-#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM8+0x1A)
-#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM8+0x1B)
-#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM8+0x1C)
-#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM8+0x1D)
-#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM8+0x1E)
-#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM8+0x1F)
-#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM8+0x20)
-#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM8+0x21)
-#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM8+0x22)
-#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM8+0x23)
-#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM8+0x24)
-#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM8+0x25)
+	#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM8+0x1A)
+	#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM8+0x1B)
+	#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM8+0x1C)
+	#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM8+0x1D)
+	#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM8+0x1E)
+	#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM8+0x1F)
+	#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM8+0x20)
+	#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM8+0x21)
+	#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM8+0x22)
+	#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM8+0x23)
+	#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM8+0x24)
+	#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM8+0x25)
 #endif
 
 #define u16ELT_Watt					ECMEM_U16(OEMRAM8+0x26)
@@ -2035,8 +2024,8 @@ typedef struct _AMD_GPU_Data
 
 
 #if (HP_NEW_ACIN_FLOW)
-#define	u16Barrel_detect_Time 		ECMEM_U16(OEMRAM8+0x3C)
-#define	u8Redetect_Adp_Id			ECMEM_U8(OEMRAM8+0x3E)
+	#define	u16Barrel_detect_Time 		ECMEM_U16(OEMRAM8+0x3C)
+	#define	u8Redetect_Adp_Id			ECMEM_U8(OEMRAM8+0x3E)
 #endif
 
 #define u8Adapter_Id        		ECMEM_U8(OEMRAM8+0x3F)
@@ -2078,9 +2067,9 @@ typedef struct _AMD_GPU_Data
 #define u8Ship_Mode_HotKey			ECMEM_U8(OEMRAM8+0x5D)
 
 #if (HP_LID_BAT_STORAGE_MODE)
-#define u16WakeSet_AutoStorage 		ECMEM_U16(OEMRAM8+0x5E)
-#define u8AutoStorage_Wake  		ECMEM_U8(OEMRAM8+0x60)
-#define u8SKU_ID_From_SPI 			ECMEM_U8(OEMRAM8+0x61)
+	#define u16WakeSet_AutoStorage 		ECMEM_U16(OEMRAM8+0x5E)
+	#define u8AutoStorage_Wake  		ECMEM_U8(OEMRAM8+0x60)
+	#define u8SKU_ID_From_SPI 			ECMEM_U8(OEMRAM8+0x61)
 #endif
 
 #define	u8BSTG_ReEnter		    	ECMEM_U8(OEMRAM8+0x62)
@@ -2228,14 +2217,14 @@ typedef struct _PD_Data
  * HP Connected Standby Control Variable
  */
 #ifdef HP_CONNECTEDSTANDBY
-#define	u8Cs_Entry_LedOff	    	ECMEM_U8(OEMRAM8+0xF0)
-#define	u8Cs_Exit_SyncRTC	    	ECMEM_U8(OEMRAM8+0xF1)
-#define u16PanelOff_LEDOff_Time		ECMEM_U16(OEMRAM8+0xF2)
-#define u8ECPowerDown_CurrentMode		ECMEM_U8(OEMRAM8+0xF4)
-#define u8KernelDelay_PowerDownMode		ECMEM_U8(OEMRAM8+0xF5)
-#define u8ECPowerDown_PeriodWakeUpTime	ECMEM_U8(OEMRAM8+0xF6)
-#define u8EC_CSEntry_Delay 				ECMEM_U8(OEMRAM8+0xF7)
-#define u8OEMDelay_PowerDownMode		ECMEM_U16(OEMRAM8+0xF8)
+	#define	u8Cs_Entry_LedOff	    	ECMEM_U8(OEMRAM8+0xF0)
+	#define	u8Cs_Exit_SyncRTC	    	ECMEM_U8(OEMRAM8+0xF1)
+	#define u16PanelOff_LEDOff_Time		ECMEM_U16(OEMRAM8+0xF2)
+	#define u8ECPowerDown_CurrentMode		ECMEM_U8(OEMRAM8+0xF4)
+	#define u8KernelDelay_PowerDownMode		ECMEM_U8(OEMRAM8+0xF5)
+	#define u8ECPowerDown_PeriodWakeUpTime	ECMEM_U8(OEMRAM8+0xF6)
+	#define u8EC_CSEntry_Delay 				ECMEM_U8(OEMRAM8+0xF7)
+	#define u8OEMDelay_PowerDownMode		ECMEM_U16(OEMRAM8+0xF8)
 #endif /* end of (HP_CONNECTEDSTANDBY) */
 
 //*****************************************************************************
@@ -2561,15 +2550,15 @@ typedef struct _EC_Rom_Data
  */
 #define u8BBKVersion				ECMEM_U8(OEMRAMA+0xC0)
 #if (EC_ACPI_ERR12_RETRY)
-#define u8ACPI_DebugTime_Count		ECMEM_U8(OEMRAMA+0xC1)
-#define u8ACPI_DebugTime_Start		ECMEM_U8(OEMRAMA+0xC2)
-#define u8ACPI_DebugTimeOut_Flag    ECMEM_U8(OEMRAMA+0xC3)
+	#define u8ACPI_DebugTime_Count		ECMEM_U8(OEMRAMA+0xC1)
+	#define u8ACPI_DebugTime_Start		ECMEM_U8(OEMRAMA+0xC2)
+	#define u8ACPI_DebugTimeOut_Flag    ECMEM_U8(OEMRAMA+0xC3)
 #endif /* (EC_ACPI_ERR12_RETRY) */
 
 #if (CATERR_DETECTION)
-#define u8CatErr_Assert 			ECMEM_U8(OEMRAMA+0xC4)
+	#define u8CatErr_Assert 			ECMEM_U8(OEMRAMA+0xC4)
 #else
-//#define   u8OS_SKU 			    ECMEM_U8(OEMRAMA+0xC4)
+	//#define   u8OS_SKU 			    ECMEM_U8(OEMRAMA+0xC4)
 #endif /*(CATERR_DETECTION)*/
 //#define u8Q46_DelayTimer      	ECMEM_U8(OEMRAMA+0xC5)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -2763,21 +2752,21 @@ typedef struct _PD_INT_STS
 #endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
 
 #if (TYPEC_PD_TYPE & IFX_PD)
-/* ### 0x0C10 ~ 0x0C1F
- * CCG PD Control Flag
- */
-#define u8IfxPD_FW1_Ver0			ECMEM_U8(OEMRAMC+0x10)
-#define u8IfxPD_FW1_Comma			ECMEM_U8(OEMRAMC+0x11)
-#define u8IfxPD_FW1_Ver1			ECMEM_U8(OEMRAMC+0x12)
-#define IfxPD_Mem_Reserved1			ECMEM_PU8(OEMRAMC+0x13)	/* IfxPD_Mem_Reserved1[13] */
-/* Free 0x0C14 - 0x0C1F */
+	/* ### 0x0C10 ~ 0x0C1F
+	* CCG PD Control Flag
+	*/
+	#define u8IfxPD_FW1_Ver0			ECMEM_U8(OEMRAMC+0x10)
+	#define u8IfxPD_FW1_Comma			ECMEM_U8(OEMRAMC+0x11)
+	#define u8IfxPD_FW1_Ver1			ECMEM_U8(OEMRAMC+0x12)
+	#define IfxPD_Mem_Reserved1			ECMEM_PU8(OEMRAMC+0x13)	/* IfxPD_Mem_Reserved1[13] */
+	/* Free 0x0C14 - 0x0C1F */
 #endif /* end of (TYPEC_PD_TYPE & IFX_PD) */
 
 #if (HP_ALT_MODE_SUPPORT)
-	#if (TYPEC_PD_TYPE & (RTK_PD | IFX_PD))
+#if (TYPEC_PD_TYPE & (RTK_PD | IFX_PD))
 	/* ### 0x0C20 ~ 0x0C3F
-	 * CCG/RTK/TI PD Alt Mode Control Flag
-	 */
+	* CCG/RTK/TI PD Alt Mode Control Flag
+	*/
 	#define PD_User_AltMode_Info	ECMEM_PU8(OEMRAMC+0x20)	/* [0x21:0x20] - PD_User_AltMode_Info[2]*/
 	#define PD_Type_Of_AltMode	    BIT0
 	#define PD_hpAlt_Enter	        BIT1
@@ -2791,103 +2780,103 @@ typedef struct _PD_INT_STS
 	#define PD_ALTCmdDelay			ECMEM_PU8(OEMRAMC+0x22)	/* [0x23:0x22] - PD_ALTCmdDelay[2]*/
 	#define HP_ALT_PWRState			ECMEM_PU8(OEMRAMC+0x24) /* [0x25:0x24] - HP_ALT_PWRState[2]*/
 	#define HP_ALT_LEDSTEP			ECMEM_PU8(OEMRAMC+0x26) /* [0x27:0x26] - HP_ALT_LEDSTEP[2]*/
-	#endif /* end of (TYPEC_PD_TYPE & (RTK_PD | IFX_PD)) */
+#endif /* end of (TYPEC_PD_TYPE & (RTK_PD | IFX_PD)) */
 
-	#if (TYPEC_PD_TYPE & RTK_PD)
+#if (TYPEC_PD_TYPE & RTK_PD)
 	#define RT_HP_ALT_CmdNo			ECMEM_PU8(OEMRAMC+0x28)	/* [0x29:0x28] - RT_HP_ALT_CmdNo[2]*/
 	#define RT_HP_ALT_DebugLed		ECMEM_PU8(OEMRAMC+0x2A)	/* [0x2B:0x2A] - RT_HP_ALT_DebugLed[2]*/
-	#endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
+#endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
 
-	#if (TYPEC_PD_TYPE & TI_PD)
-	#define HPALT_VDMCmdTrig		ECMEM_PU8(OEMRAMC+0x2C)	/* [0x2D:0x2C] - HPALT_VDMCmdTrig[2]*/
-	#define HPALT_VDMCmdWait		ECMEM_PU8(OEMRAMC+0x2E)	/* [0x2F:0x2E] - HPALT_VDMCmdWait[2]*/
+#if (TYPEC_PD_TYPE & TI_PD)
+#define HPALT_VDMCmdTrig		ECMEM_PU8(OEMRAMC+0x2C)	/* [0x2D:0x2C] - HPALT_VDMCmdTrig[2]*/
+#define HPALT_VDMCmdWait		ECMEM_PU8(OEMRAMC+0x2E)	/* [0x2F:0x2E] - HPALT_VDMCmdWait[2]*/
 
-	typedef struct _T_HP_ALT_DATA_
+typedef struct _T_HP_ALT_DATA_
+{
+	union
 	{
-		union
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD UserVIDAltModeExited:     1; /* bit[0] */
-				FIELD UserVIDAltModeEntered:    1; /* bit[1] */
-				FIELD UserVIDAltModeOtherVDM:   1; /* bit[2] */
-				FIELD UserVIDAltModeAttnVDM:    1; /* bit[3] */
-				FIELD GetVWireAttention_Done:   1; /* bit[4] */
-				FIELD HPALTMode:                1; /* bit[5] */
-				FIELD RESERVE:                  2; /* bit[6:7] */
-			} field;
-		} PD_HP_ALT_STATUS; 		/* BYTE 0x00 */
+			FIELD UserVIDAltModeExited:     1; /* bit[0] */
+			FIELD UserVIDAltModeEntered:    1; /* bit[1] */
+			FIELD UserVIDAltModeOtherVDM:   1; /* bit[2] */
+			FIELD UserVIDAltModeAttnVDM:    1; /* bit[3] */
+			FIELD GetVWireAttention_Done:   1; /* bit[4] */
+			FIELD HPALTMode:                1; /* bit[5] */
+			FIELD RESERVE:                  2; /* bit[6:7] */
+		} field;
+	} PD_HP_ALT_STATUS; 		/* BYTE 0x00 */
 
-		union
+	union
+	{
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD HAM_FSM:               4; /* bit[0:3] */
-				FIELD HAM_DETECTED:          1; /* bit[4] */
-				FIELD HAM_SETTING_CONFIG:    1; /* bit[5] */
-				FIELD HAM_VWIRE_ENABLED:     1; /* bit[6] */
-				FIELD HAM_VMD_FAILED:        1; /* bit[7] */
-			} field;
-		} PD_HP_ALT_MODE;			/* BYTE 0x01 */
+			FIELD HAM_FSM:               4; /* bit[0:3] */
+			FIELD HAM_DETECTED:          1; /* bit[4] */
+			FIELD HAM_SETTING_CONFIG:    1; /* bit[5] */
+			FIELD HAM_VWIRE_ENABLED:     1; /* bit[6] */
+			FIELD HAM_VMD_FAILED:        1; /* bit[7] */
+		} field;
+	} PD_HP_ALT_MODE;			/* BYTE 0x01 */
 
-		UINT8 WaitState;			/* BYTE 0x02 */
+	UINT8 WaitState;			/* BYTE 0x02 */
 
-		union
+	union
+	{
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD PWR:           2; /* bit[0:1] */
-				FIELD PWR_LAST:      2; /* bit[2:3] */
-				FIELD PWRLED:        2; /* bit[4:5] */
-				FIELD PWRLED_LAST:   2; /* bit[6:7] */
-			} field;
-		} PD_HP_HOOK_STATE;			/* BYTE 0x03 */
+			FIELD PWR:           2; /* bit[0:1] */
+			FIELD PWR_LAST:      2; /* bit[2:3] */
+			FIELD PWRLED:        2; /* bit[4:5] */
+			FIELD PWRLED_LAST:   2; /* bit[6:7] */
+		} field;
+	} PD_HP_HOOK_STATE;			/* BYTE 0x03 */
 
-		union
+	union
+	{
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD PWRBTN_DEASSERT:  1; /* bit[0] */
-				FIELD PWRBTN_ASSERT:    1; /* bit[1] */
-				FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
-				FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
-				FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
-				FIELD RESERVE:          3; /* bit[5:7] */
-			} field;
-		} PD_HP_HOOK_STATUS;		/* BYTE 0x04 */
+			FIELD PWRBTN_DEASSERT:  1; /* bit[0] */
+			FIELD PWRBTN_ASSERT:    1; /* bit[1] */
+			FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
+			FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
+			FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
+			FIELD RESERVE:          3; /* bit[5:7] */
+		} field;
+	} PD_HP_HOOK_STATUS;		/* BYTE 0x04 */
 
-		union
+	union
+	{
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD DURATION: 7; /* bit[0:6] */
-				FIELD Enable:   1; /* bit[7] */
-			} field;
-		} PD_HP_HOOK_PWRBTN_ASSERT_DURATION;	/* BYTE 0x05 */
+			FIELD DURATION: 7; /* bit[0:6] */
+			FIELD Enable:   1; /* bit[7] */
+		} field;
+	} PD_HP_HOOK_PWRBTN_ASSERT_DURATION;	/* BYTE 0x05 */
 
-		union
+	union
+	{
+		UINT8 byte;
+		struct
 		{
-			UINT8 byte;
-			struct
-			{
-				FIELD HOOK_POWER_BUTTON_CNT:    4; /* bit[0:3] */
-				FIELD TI_HAM_PWRBTN_Pressed:    1; /* bit[4] */
-				FIELD RESERVE:                  3; /* bit[5:7] */
-			} field;
-		} TI_HP_ALT_MODE_MISC_PD; 	/* BYTE 0x06 */
+			FIELD HOOK_POWER_BUTTON_CNT:    4; /* bit[0:3] */
+			FIELD TI_HAM_PWRBTN_Pressed:    1; /* bit[4] */
+			FIELD RESERVE:                  3; /* bit[5:7] */
+		} field;
+	} TI_HP_ALT_MODE_MISC_PD; 	/* BYTE 0x06 */
 
-	} T_HP_ALT_DATA_, *P_HP_ALT_DATA_;
+} T_HP_ALT_DATA_, *P_HP_ALT_DATA_;
 
-	/* [0x36:0x30] - asHPALTDataS[0] */
-	/* [0x3D:0x37] - asHPALTDataS[1] */
-	#define asHPALTDataS			((T_HP_ALT_DATA_*)(OEMRAMC+0x30))
-	#define PD_MemReserved2			ECMEM_PU8(OEMRAMC+0x3E)	/* [0x3F:0x3E] - PD_MemReserved2[2]*/
-	#endif /* end of (TYPEC_PD_TYPE & TI_PD) */
+/* [0x36:0x30] - asHPALTDataS[0] */
+/* [0x3D:0x37] - asHPALTDataS[1] */
+#define asHPALTDataS			((T_HP_ALT_DATA_*)(OEMRAMC+0x30))
+#define PD_MemReserved2			ECMEM_PU8(OEMRAMC+0x3E)	/* [0x3F:0x3E] - PD_MemReserved2[2]*/
+#endif /* end of (TYPEC_PD_TYPE & TI_PD) */
 #endif	/* end of (HP_ALT_MODE_SUPPORT) */
 
 /* ### 0x0C40 ~ 0x0C3F
@@ -2954,9 +2943,9 @@ typedef struct _PD_INT_STS
 
 #if (HP_ALT_MODE_SUPPORT)
 	#if (TYPEC_PD_TYPE & RTK_PD)
-	#define RT_HP_ALT_VDM_BUF		((T_PD_HP_VDM_DATABUF_*)(OEMRAMC+0xB0))
-	#define RT_HP_ALT_VDM_BUF_P0	RT_HP_ALT_VDM_BUF[0]
-	#define RT_HP_ALT_VDM_BUF_P1	RT_HP_ALT_VDM_BUF[1]
+		#define RT_HP_ALT_VDM_BUF		((T_PD_HP_VDM_DATABUF_*)(OEMRAMC+0xB0))
+		#define RT_HP_ALT_VDM_BUF_P0	RT_HP_ALT_VDM_BUF[0]
+		#define RT_HP_ALT_VDM_BUF_P1	RT_HP_ALT_VDM_BUF[1]
 	#endif
 #endif	/* end of (HP_ALT_MODE_SUPPORT) */
 
@@ -4057,8 +4046,8 @@ typedef struct _FAN_ERROR_LOG
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #if (IEC62368_S4_SUPPORT)
-#define	u8StillFan_ErrorCount	ECMEM_U8(OEMRAM17+0x50)
-#define StillFanErrorCNT_MAX	180
+	#define	u8StillFan_ErrorCount	ECMEM_U8(OEMRAM17+0x50)
+	#define StillFanErrorCNT_MAX	180
 #endif
 
 /* Free 0x1752 ~ 0x179F */

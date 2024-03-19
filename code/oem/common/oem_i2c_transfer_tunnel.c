@@ -196,7 +196,6 @@ void handle_i2c_tunnel(void)
 static void i2c_tunnel_init(UINT8 bWIP)
 {
 	UINT16 wMoveCNT;
-
 	u8PFT_I2C_Addr = 0;
 	PFT_I2C_CMD[0] = 0;
 	PFT_I2C_CMD[1] = 0;

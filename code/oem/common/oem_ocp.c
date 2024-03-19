@@ -317,7 +317,7 @@ void SystemPowerManager(void)
 	}
 	else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	{
-		u32PDAdp_Volt = u16BAT1_Voltage;	/* unit is 1mV */
+		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
 #if (ISL9238)
 		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_SYS_I()/4));
 #else
@@ -326,7 +326,7 @@ void SystemPowerManager(void)
 		u32_current_sense = DC_CURRENT_SENSE;
 		u32_current_gain = DC_GAIN;
 		/*
-		 * V = u16BAT1_Voltage / 1000
+		 * V = u16BAT1_Volt / 1000
 		 * I = (u32PDAdp_Curr * 3 / 256) * (1000/u32_current_sense) * (1/u32_current_gain)
 		 * W = V *I * 100
 		 *   = ((u32PDAdp_Volt )/1000)*((((u32PDAdp_Curr*3)/256)/20)/0.01)
@@ -414,7 +414,7 @@ void HandleBatteryModePower(void)
 	UINT32  u32_current_sense;
 	UINT32  u32_current_gain;
 	u16_sys_watt = u16SYSI_Average;
-	u16_sys_voltage = u16BAT1_Voltage;           	/* unit is 1mV */
+	u16_sys_voltage = u16BAT1_Volt;           	/* unit is 1mV */
 	u32_current_sense = DC_CURRENT_SENSE;
 	u32_current_gain = DC_GAIN;
 	u16_sys_current = ((256 * u32_current_sense * u32_current_gain * u16_sys_watt)/(u16_sys_voltage * 300));
@@ -821,9 +821,9 @@ void OcpLevelService(UINT8 now_state)
 	if (u8PowerState_Now == 5)
 	{
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
-			&& IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
-			|| (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed)
-			&& IS_MASK_SET(u8Power_Flag1,adapter_pin)))
+				&& IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
+				|| (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed)
+					&& IS_MASK_SET(u8Power_Flag1,adapter_pin)))
 		{
 			/*
 			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch

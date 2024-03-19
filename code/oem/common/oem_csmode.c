@@ -825,16 +825,15 @@ void service_CsSpecial500ms()
 
 void service_CsSpecial50ms()
 {
-
 	//if (IR_Debounce)
 	//{
 	//	IR_Debounce--;
 	//}
-
 	CS_User_Absent();
 	//Read Battery Info
 	ReadBatInCs();
 #if (TYPEC_PD_SUPPORT)
+
 	if (IS_PD1_IRQ_ASSERT()||IS_PD2_IRQ_ASSERT())
 	{
 		ExternalTimerIRQ = 0;
@@ -854,10 +853,9 @@ void service_CsSpecial1000ms()
 #ifdef PECI_SUPPORT
 #if (PECI_RD_CPU_TEMP)
 
-
 		if (u16PECI_Task_Time==0x00
 				//	&& IS_MASK_CLEAR(BL_toggle, CS_Stop_PECI)
-				)
+		   )
 		{
 			if (u8CPU_TjMax==0x00)		  // Need to read CPU Tjmax
 			{
@@ -907,31 +905,26 @@ void service_CsSpecial1ms(void)
 	}
 
 #endif // End of DISABLE_PWRBTNRST_BY_LID
-
-
 #endif // End of EC8sHWResetSupport
 	SystemStateManager();       // System Power Control
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();
 #endif
 
-
-
-
 	if (SystemNotS0)
 	{
 		u8Host_CS_Flag = FALSE;
 		ExternalTimerIRQ = 0;
 		return;
-	}else
-	{
-		#if (IO830x_SUPPORT)
-		IOExtender_Service(); // 1ms
-		#endif		
-
 	}
-	EventManager(CsTimer1msCounter);      // Polling system event
+	else
+	{
+#if (IO830x_SUPPORT)
+		IOExtender_Service(); // 1ms
+#endif
+	}
 
+	EventManager(CsTimer1msCounter);      // Polling system event
 
 	if ((CsTimer1msCounter%5)==0x00)
 	{
