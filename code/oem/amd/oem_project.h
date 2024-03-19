@@ -205,6 +205,7 @@
  *
  *
 *****************************************************************************/
+
 /* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	#define PECI_SUPPORT                        /* Define : support PECI function */
@@ -265,7 +266,7 @@
 
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
 #if (PS2_interface)
-	#define Hook_Func_DisablePS2				/* hook function to oem check touch pad disable*/
+	#define Hook_Func_DisablePS2					/* hook function to oem check touch pad disable*/
 	#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
 #endif
 
@@ -342,7 +343,7 @@
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
@@ -366,7 +367,6 @@
 #define HP_PWRBTN_RESET_RTC			TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
-#define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
 #define HP_BLT_SUPPORT				TRUE
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
@@ -388,12 +388,17 @@
 #define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
 
 #ifdef CONFIG_ESPI_INTERFACE
-	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #else
-	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #endif
 
-#define PLTRST_WUI63_Support        FALSE   // True : PLT reset to WUI 4 (GPD4 = PLATFORM RESET)
+#ifdef CONFIG_ESPI_INTERFACE
+	#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+#else
+	#define PLTRST_WUI63_Support   	    FALSE
+#endif
+
 #define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
 #define EC_EXTWD_SUPPORT       		FALSE   // True : Real time watch dog 2
 #define EC_DISABLE_SHUTDOWN         FALSE   // True : EC will check ICT_TEST pin to enable/disable software shutdown
@@ -492,7 +497,7 @@
 //--------------------------
 #define NONE_PD						0
 #define TI_PD						BIT0
-#define IFX_PD						BIT1
+#define IFX_PD					BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
 #define MULTI_PD					(BIT7|RTK_PD|TI_PD)			//Or TI only 1 port
 
@@ -501,6 +506,8 @@
 #else
 	#define TYPEC_PD_TYPE				NONE_PD
 #endif
+
+#define PD_MULTI_PORT_SUPPORT		FALSE
 
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_CHARGER				TRUE	// True : support PD charger/adapter/power role
@@ -651,6 +658,8 @@
 	** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
 #define HDMI_ON_LID_CLOSE_SUPPORT	FALSE
+
+
 
 
 //-----------------------------------------------------------------------------

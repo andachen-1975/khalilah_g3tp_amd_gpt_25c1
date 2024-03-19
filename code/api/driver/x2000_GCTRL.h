@@ -5,6 +5,17 @@
  */
 #if EC_Chip_IT513xx //{
 
+#define ELPMSCSR 				ECReg(EC_Register_Base_Address + 0x2080)
+#define ADAPTINES       BIT7    /* 1: This bit is set when adapter in (AC_IN# 1 -> 0) event occurs. */
+#define LIDOES          BIT6    /* 1: This bit is set when LID open (LID_SW# 0 -> 1) event occurs. */
+#define PWRBPWLES       BIT5    /* 1: 1: This bit is set when Power button is pressed with LID open (PWRSW# = 0 & LID_SW# = 1). */
+#define PORACTES        BIT4    /* 1: This bit is set when POR is active. (XLP_OUT high) */
+#define BTNBPES         BIT3    /* 1: This bit is set when the BTN button is pressed. */
+//#define ...       BIT2    /* reserved */
+//#define ...       BIT1    /* reserved */
+#define PWRBPES         BIT0    /* 1: This bit is set when the power button is pressed (PWRSW# = 1 -> 0). */
+
+
 /* Chip ID Byte 1 */ // (R)_05h
 #define ECHIPID1 ECReg(EC_Register_Base_Address + 0x2085)
 

@@ -797,10 +797,25 @@ void FanInitOn(void)
 	/*
 	 * PWM fan
 	 */
-	SetFan1Value(PWM_FanInitValue);
-	SetFan2Value(PWM_FanInitValue);
 	u8Fan_Init_Value = PWM_FanInitValue;
 	u8Fan_Max_Value = PWM_MaxOutValue;
+#ifdef AMD_MODERNSTANDBY_S3
+
+	if (!u8Host_CS_Flag)
+	{
+		SetFan1Value(u8Fan_Init_Value);
+		SetFan2Value(u8Fan_Init_Value);
+	}
+	else
+	{
+		SetFan1Value(0x00);
+		SetFan2Value(0x00);
+	}
+
+#else
+	SetFan1Value(PWM_Fan1Value);
+	SetFan2Value(PWM_Fan2Value);
+#endif
 	u8thm_Skip_Time = SkipCPUTempCnt;
 	u8CPU_temp = INIT_CPU_TEMP;
 	u8CPU_8S_Temp = INIT_CPU_TEMP;

@@ -405,6 +405,11 @@ void OemHWInitialize(void)
 	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
 	Init_IT8300_ID1();  		/* Slave Address 0010001(7Bit) */
 #endif
+
+#if (PMIC_FW_UPDATE)
+	pmic_device_check();
+#endif
+
 }
 
 /*
@@ -538,9 +543,6 @@ void OemFWInitialize(void)
 	}
 
 #endif	/* (BAT_CHARGER_SUPPORT) */
-#if (ITEMCU_UPDATE_SUPPORT)
-	Oem_iTEMCU_RstInit();
-#endif
 #if (TYPEC_PD_ROMLESS)
 	u8PDMode_status = 0x11;
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);

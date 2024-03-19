@@ -1506,18 +1506,13 @@ const struct _EvtTask EvtTaskTBL[] =
 #endif
 
 	{&u8Event_Status    ,evt_lid        ,(UINT8 *) &LID_DEBOUNCE 	,T_LID              ,T_LID_Release      ,GetLID_Status      ,LID_Close      ,LID_Open       ,LID_NC		    },
-
-#if (HP_NEW_ACIN_FLOW)
 	{&u8EVT_Status1     ,Barrel_In      ,(UINT8 *) &BAR_DEBOUNCE    ,T_Barrel_AC        ,T_Barrel_AC        ,GetBARREL_Status   ,BarrelACIn     ,BarrelACOut    ,Barrel_ID_Check},
-#else
-	{&u8EVT_Status1     ,Barrel_In      ,(UINT8 *) &BAR_DEBOUNCE    ,T_Barrel_AC        ,T_Barrel_AC        ,GetBARREL_Status   ,BarrelACIn     ,BarrelACOut    ,NullEvent      },
-#endif
-
 	{&u8EVT_Status1     ,DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE   ,T_EXTEVT_DEBOUNCE  ,T_EXTEVT_DEBOUNCE  ,NullReadEvent      ,NullEvent      ,NullEvent      ,NullEvent      },
 	{&u8Event_Status    ,adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE,T_AC_DEBOUNCE_QK   ,T_AC_DEBOUNCE_QK   ,GetACInStatus      ,AdapterIn_QK   ,AdapterOut_QK  ,NullEvent      },
-	{&u8Event_Status    ,evt_wwan       ,(UINT8 *) &RFD_DEBOUNE     ,T_WWAN_DEBOUNCE    ,T_WWAN_DEBOUNCE    ,GetWLAN_Status     ,WWAN_IN_Func   ,WWAN_OUT_Func  ,NullEvent      },
+	{&u8Event_Status	,evt_wwan,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                       //20180423 add
 	{&u8EVT_Status1     ,HDMI_In        ,(UINT8 *) &HDMI_DEBOUNCE   ,T_HDMI_DEBOUNCE    ,T_HDMI_DEBOUNCE    ,GetHDMI_Status     ,DP_IN_Func     ,DP_OUT_Func    ,NullEvent      },
-	//[*REG]            ,[Flag] 		,[Cunter]					,[Press Time]		,[Release_Time] 	,[read_status]		,[press]		,[release]		,[nochange]
+
+	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]
 };
 
 /*

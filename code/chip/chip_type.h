@@ -166,10 +166,12 @@ typedef long long INT64;
 #define SET_MASK(reg, bit_mask) ((reg) |= (bit_mask))
 #define CLEAR_MASK(reg, bit_mask) ((reg) &= (~(bit_mask)))
 #define IS_MASK_SET(reg, bit_mask) (((reg) & (bit_mask)) != 0)
+#define IS_MASK_SETS(reg, bit_mask)      (((reg)&(bit_mask))==(bit_mask))
 #define IS_MASK_CLEAR(reg, bit_mask) (((reg) & (bit_mask)) == 0)
 #define IS_MASK_VAL(reg, bit_mask)      (((reg)&(bit_mask))==(bit_mask))
 #define INVERSE_REG(reg, bit) ((reg) ^= (0x1 << (bit)))
 #define INVERSE_REG_MASK(reg, bit_mask) ((reg) ^= (bit_mask))
+#define SET_MASK_VAL(reg, mask, val)    ((reg)=((reg)&~(mask))|((val)&(mask)))
 
 
 #define SET_BIT(reg, bit_mask)          ((reg)|=(bit_mask))

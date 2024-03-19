@@ -33,15 +33,17 @@ const BYTE  empty_ucsi_table[]=
 
 #if ((UCSI_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 
+
+
 static BYTE ppm_get_portnum_on_vendor_pd(BYTE portnum_in_total_pd);
 
 const sel_lpm_func  select_lpm_func[] =
 {
 	//	{ 0,read_rt_lpm_event,&rt_lpm_driver},
 	//	{ 0x00,0x00,0x00},
-	{ RT_PD_PORT0_ACCESS_PORTNUM, read_rt_lpm_event,(FUNCT_PTR_V_B *)&rt_lpm_driver},
+	{ RT_PD_PORT0_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *) &rt_lpm_driver},
 #if (PD_PortAll>1)
-	{ RT_PD_PORT1_ACCESS_PORTNUM, read_rt_lpm_event,(FUNCT_PTR_V_B *)&rt_lpm_driver},
+	{ RT_PD_PORT1_ACCESS_PORTNUM,read_rt_lpm_event,(FUNCT_PTR_V_B *) &rt_lpm_driver},
 #endif
 };
 /*------------------------------------------------------------------------------
@@ -89,7 +91,7 @@ static void ucsi_opm_set_alert(void)
 	if (pPPM.u16NotifyMask & NT_CMD_COMPLETED)
 	{
 		//WigglePin(0x81,UCSI_Event);
-		WigglePin(SCIMODE_FORCE, Q_UCSI_CMD_COMPLETE);
+		WigglePin(SCIMODE_FORCE,Q_UCSI_CMD_COMPLETE);
 		// add_p2p_function>>
 		pPPM.q_ack_time = 0;
 		// add_p2p_function<<
@@ -261,7 +263,7 @@ void RtkUcsiReset(void)
 	BYTE u8State_tmp		  = pPPM.u8State;
 	BYTE u8finistateCmd_tmp   = pPPM.u8finistateCmd;
 	BYTE u8finistate_step_tmp = pPPM.u8finistate_step;
-	memcpy(&uECevent_Port_tmp[0], &pPPM.uECevent_Port[0], sizeof(typec_port_status_data)*PPM_NUM_CONNECTORS);
+	memcpy(&uECevent_Port_tmp[0],&pPPM.uECevent_Port[0],sizeof(typec_port_status_data)*PPM_NUM_CONNECTORS);
 	memset((UINT8 *)&pPPM, 0x00, sizeof(T_PPM_HANDLE));
 
 	// modify_ucsi>>
@@ -276,7 +278,7 @@ void RtkUcsiReset(void)
 		pPPM.u8finistate_step = u8finistate_step_tmp;
 	}
 
-	memcpy(&pPPM.uECevent_Port[0], &uECevent_Port_tmp[0], sizeof(typec_port_status_data)*PPM_NUM_CONNECTORS);
+	memcpy(&pPPM.uECevent_Port[0],&uECevent_Port_tmp[0],sizeof(typec_port_status_data)*PPM_NUM_CONNECTORS);
 	pPPM.pUCSI = p;
 }
 
@@ -288,7 +290,7 @@ void rt_ucsi_update_status(BYTE portnum, BYTE CCI3, BYTE u8DataLen, BYTE u8NextS
 	pPPM.pUCSI->unCCI.field.b8DataLen = (u8DataLen > UCSI_MAX_DATA_LENGTH) ? UCSI_MAX_DATA_LENGTH : u8DataLen;
 	ucsi_opm_set_alert();
 
-	if (CCI3 & IDR_ERROR)
+	if (CCI3&IDR_ERROR)
 	{
 		RTKPD_RamDebug(0xC1);
 		RTKPD_RamDebug(CCI3);
@@ -338,7 +340,7 @@ static void ucsi_send_port_notify_event(void)
 			{
 				pPPM.pUCSI->unCCI.field.b7CCI = 1 + i;
 				//WigglePin(0x81,UCSI_Event);
-				WigglePin(SCIMODE_FORCE, Q_UCSI_CMD_COMPLETE);
+				WigglePin(SCIMODE_FORCE,Q_UCSI_CMD_COMPLETE);
 				// add_p2p_function>>
 				pPPM.q_ack_time = 0;
 				// add_p2p_function<<
@@ -576,7 +578,7 @@ static void ucsi_get_connector_capability(void)
 
 	if (pPPM.con_num < PPM_NUM_CONNECTORS)
 	{
-		pPPM.pUCSI->pMsgIn[0] = CON_CAP_ALT_MODE | CON_CAP_USB_3 | CON_CAP_USB_2 | CON_CAP_DRP | CON_CAP_UFP_ONLY | CON_CAP_DFP_ONLY;		// RS5
+		pPPM.pUCSI->pMsgIn[0] = CON_CAP_ALT_MODE|CON_CAP_USB_3|CON_CAP_USB_2|CON_CAP_DRP|CON_CAP_UFP_ONLY|CON_CAP_DFP_ONLY;		// RS5
 		pPPM.pUCSI->pMsgIn[1] = CON_CAP_Provider | CON_CAP_Consumer;
 		rtPPM_CMD_COMPLETED(2);		// if success
 	}
@@ -938,26 +940,26 @@ static void ucsi_get_error_status(void)
 // UCSI function list
 static const FUNCT_PTR_V_V  pfnUCSIFunc[CMD_MAX_IDX] =
 {
-	NULL,										// rt_ppm_null,						// NULL								// 0x00
+	NULL,										// rt_ppm_null,					// NULL						// 0x00
 	ucsi_ppm_reset,								// rt_ppm_reset,					// CMD_PPM_RESET					// 0x01 //Required
-	ucsi_cancel,								// rt_ppm_null,						// CMD_CANCEL						// 0x02 //R
+	ucsi_cancel,								// rt_ppm_null,					// CMD_CANCEL					// 0x02 //R
 	ucsi_connector_reset,						// rt_lpm_con_reset,				// CMD_CONNECTOR_RESET				// 0x03 //R
 	ucsi_ack_cc_ci,								// rt_lpm_ack_cc_ci,				// CMD_ACK_CC_CI					// 0x04 //R
 	ucsi_set_notification,						// rt_lpm_set_notification_enable,	// CMD_SET_NOTIFICATION_ENABLE		// 0x05 //R
 	ucsi_get_capability,						// rt_lpm_get_capability,			// CMD_GET_CAPABILITY				// 0x06 //R
 	ucsi_get_connector_capability,				// rt_lpm_get_connector_capability,	// CMD_GET_CONNECTOR_CAPABILITY		// 0x07 //R
-	ucsi_set_uom,								// rt_lpm_set_uom,					// CMD_SET_UOM						// 0x08 //Optional
-	ucsi_set_uor,								// rt_lpm_set_uor,					// CMD_SET_UOR						// 0x09 //R
-	ucsi_set_pdm,								// rt_lpm_set_pdm,					// CMD_SET_PDM						// 0x0A //O
-	ucsi_set_pdr,								// rt_lpm_set_pdr,					// CMD_SET_PDR						// 0x0B //R
+	ucsi_set_uom,								// rt_lpm_set_uom,				// CMD_SET_UOM					// 0x08 //Optional
+	ucsi_set_uor,								// rt_lpm_set_uor,				// CMD_SET_UOR					// 0x09 //R
+	ucsi_set_pdm,								// rt_lpm_set_pdm,				// CMD_SET_PDM					// 0x0A //O
+	ucsi_set_pdr,								// rt_lpm_set_pdr,				// CMD_SET_PDR					// 0x0B //R
 	ucsi_get_alt_mode,							// rt_lpm_get_alternate_mode,		// CMD_GET_ALTERNATE_MODES			// 0x0C //O
 	ucsi_get_cam_supported,						// rt_lpm_get_cam_supported,		// CMD_GET_CAM_SUPPORTED			// 0x0D //O
 	ucsi_get_current_cam,						// rt_lpm_get_current_cam,			// CMD_GET_CURRENT_CAM				// 0x0E //O
-	ucsi_set_new_cam,							// rt_lpm_set_new_cam,				// CMD_SET_NEW_CAM					// 0x0F //O
-	ucsi_get_pdo,								// rt_lpm_get_pdos,					// CMD_GET_PDOS						// 0x10 //O
+	ucsi_set_new_cam,							// rt_lpm_set_new_cam,				// CMD_SET_NEW_CAM				// 0x0F //O
+	ucsi_get_pdo,								// rt_lpm_get_pdos,				// CMD_GET_PDOS					// 0x10 //O
 	ucsi_get_cable_property,					// rt_lpm_get_cable_property,		// CMD_GET_CABLE_PROPERTY			// 0x11 //O
 	ucsi_get_connector_status,					// rt_lpm_get_connector_status,		// CMD_GET_CONNECTOR_STATUS			// 0x12 //R
-	ucsi_get_error_status						// rt_lpm_get_error_status,			// CMD_GET_ERROR_STATUS				// 0x13 //R
+	ucsi_get_error_status						// rt_lpm_get_error_status,			// CMD_GET_ERROR_STATUS			// 0x13 //R
 };
 
 static void ucsi_command_parser(BYTE u8Cmd)
@@ -1120,7 +1122,7 @@ static void ppm_state_process_cmd(void)
 	{
 		if (con_num < sizeof(select_lpm_func)/sizeof(sel_lpm_func))
 		{
-			if (ppm_cmd_dbg != cmd)
+			if (ppm_cmd_dbg!=cmd)
 			{
 				RTKPD_RamDebug(0xC0);
 				RTKPD_RamDebug(cmd);
@@ -1341,14 +1343,14 @@ void RtkUcsiInit(UINT8 *pBuffer)
 //******************************************************************************
 void RtkUcsiRun(void)
 {
-	if (IS_MASK_SET(asPDDataS[0].Status0, PdStopService))
+	if (IS_MASK_SET(asPDDataS[0].Status0,PdStopService))
 	{
 		return;
 	}
 
-#if (PD_PortAll > 1)
+#if (PD_PortAll>1)
 
-	if (IS_MASK_SET(asPDDataS[1].Status0, PdStopService))
+	if (IS_MASK_SET(asPDDataS[1].Status0,PdStopService))
 	{
 		return;
 	}

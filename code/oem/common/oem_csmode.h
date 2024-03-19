@@ -38,6 +38,7 @@
 	extern void ECPowerDownEnableExternalTimer3(void);
 	extern void CS_User_Absent(void);
 	extern void ChkCsExitVar(void);
+	extern void service_CsSpecial1ms(void);
 
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif

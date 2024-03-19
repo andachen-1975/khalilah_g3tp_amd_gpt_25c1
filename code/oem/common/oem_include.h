@@ -57,6 +57,7 @@
 #include "oem_timer.h"
 #include "oem_ver.h"
 #include "oem_barrel.h"
+#include "oem_charger_drv.h"
 #include "oem_charger.h"
 #include "oem_csmode.h"
 #include "oem_peakshift.h"
@@ -86,5 +87,6 @@
 #include "OEM_LEDDRV_NCT7362.H"
 #include "OEM_LEDDRV_NXP9955B.H"
 #include "OEM_APML.H"
+#include "OEM_PMIC_HAL.H"
 #endif /* OEM_INCLUDE_H_ */
 

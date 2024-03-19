@@ -83,7 +83,7 @@ int main(void)
 			if (CheckEventPending()==0x00)
 			{
 #if DEF_EC_FIRMWARE_DOZE_SUPPORT
-				//  PowerM_Doze();
+				PowerM_Doze();
 #endif /* EC_FEATURE_ONLY */
 				_nop_();
 				_nop_();

@@ -64,6 +64,13 @@ void service_routine_after_any_event(void)
 extern void Test_host_Pd_tunnel(void);
 void Hook_Timer1msEvent(UINT8 EventId)
 {
+#ifdef HP_CONNECTEDSTANDBY
+	if(u8Host_CS_Flag && ExternalTimerIRQ)
+	{
+		service_CsSpecial1ms();
+		return;
+	}
+#endif	
 	/* polling system event */
 	EventManager(EventId);
 	/* system power control */
@@ -275,6 +282,11 @@ void Hook_Timer10msEventA(void)
 #if (SUPPORT_OEM_TMR_COUNT)
 	Time_Flag1.bit.F_10ms_EventA = 1;
 #endif
+
+#if (PMIC_FW_UPDATE)
+	pmic_handler();
+#endif
+
 }
 
 /*
@@ -518,7 +530,7 @@ void Hook_Timer100msEventC(void)
  */
 void Hook_Timer500msEventA(void)
 {
-#if 1
+#if 0
 
 	if (u8Steven_Test0)
 	{
@@ -664,10 +676,6 @@ void Hook_Timer500msEventB(void)
 #endif
 	}
 
-#if (ITEMCU_UPDATE_SUPPORT)
-	/* IT5211FN-56A MCU to do "discrete AMP F/W update" */
-	Oem_iTEMCU_CtrlCenter();
-#endif
 #if (SUPPORT_OEM_TMR_COUNT)
 	Time_Flag1.bit.F_500ms_EventB = 1;
 #endif
@@ -1236,6 +1244,13 @@ UINT8 Hook_Only_Timer1msEvent(void)
 	 * Only_Timer1msEvent : Only Timer1msEvent and Hook_Timer1msEvent function
 	 * All_TimerEvent : All timer events are OK.
 	 */
+#ifdef HP_CONNECTEDSTANDBY
+	if(u8Host_CS_Flag && ExternalTimerIRQ)
+	{
+	return (Only_Timer1msEvent);
+	}
+#endif	
+
 	return (All_TimerEvent);
 }
 

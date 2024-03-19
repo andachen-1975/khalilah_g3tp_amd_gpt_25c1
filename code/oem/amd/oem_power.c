@@ -212,7 +212,7 @@ UINT8 PF_RVCC_ON(void)
 		USBPW_ON_LO();
 		Delay1MS(70);
 		RSMRST_ON();
-		Delay1MS(5);		// Delay 5ms for rsmrst
+		Delay1MS(5);        // Delay 5ms for rsmrst
 		APU_S5_ON();
 		S55V_ON();			// Turn on S5 power
 		S5_ON();
@@ -1460,14 +1460,10 @@ void S0_SXCommVar(void)
 	u8Cs_Exit_SyncRTC = 0;
 #endif // HP_CONNECTEDSTANDBY
 	u8BIOS_SerrLED = 0;
-#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT)
+#if (TYPEC_PD_SUPPORT && Support_I2C_TRANSFER_TUNNEL)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	oem_pd_S0ToSX();
-#if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8System_Flag1,mcu_update_done);
-	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-#endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
@@ -2164,9 +2160,9 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-#if (I2C_TRANSFER_TUNNEL_SUPPORT)
+#if (Support_I2C_TRANSFER_TUNNEL)
 
-	if (IS_MASK_SET(u8System_Status, TBTUpdate))
+	if (IS_MASK_SET(u8System_Status,TBTUpdate))
 	{
 		/*
 		 * To avoid EC enter sleep when need update TBT
@@ -2315,19 +2311,7 @@ void EnterDeepSleep(void)
 	EnableAdapterWakeEvent();
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
-#if (EC_ELPM_SUPPORT)
-	Enable_WakeFromLPM_WAKE_EC();
-#endif //EC_ELPM_SUPPORT
-#if (ESPI_INTERFACE_SUPPORT)
-	//----------------------
-	// LPC Interface
-	//----------------------
-	WUESR4 = BIT2;					// Clear WU42 wakeup status
-	WUENR4 |= BIT2; 				// Enable WU42
-	ISR0 = Int_WKINTAD; 			// Clear INT5 interrupt flag
-	SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
-#endif
-
+	Enable_HostAccess_Wake();
 	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -2449,7 +2433,6 @@ void EnterDeepSleep(void)
 
 		do
 		{
-			PLLCTRL = 1;
 			PowerM_Sleep();					// enter sleep mode
 			_nop_();
 			_nop_();
@@ -2514,24 +2497,8 @@ void EnterDeepSleep(void)
 	DisablePowerButtonWakeEvent();
 	DisableAdapterWakeEvent();
 	DisableLidWakeEvent();
-	DisableBatteryWakeEvent();         //  +20111101
-#if (EC_ELPM_SUPPORT)
-	Disable_WakeFromLPM_WAKE_EC();
-#endif //EC_ELPM_SUPPORT
-#if (ESPI_INTERFACE_SUPPORT)
-
-	//----------------------
-	// LPC Interface
-	//----------------------
-	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
-	{
-		CLEAR_MASK(WUENR4, BIT2);				// Disable WU42
-		WUESR4 = BIT2;							// Clear WU42 wakeup status
-		CLEAR_MASK(IER0, Int_WKINTAD);			// Disable INT5
-		ISR0 = Int_WKINTAD; 					// Clear INT5 interrupt flag
-	}
-
-#endif
+	DisableBatteryWakeEvent();      
+	Disable_HostAccess_Wake();
 
 	if (SystemIsS3)
 	{
@@ -2750,13 +2717,13 @@ void CheckAutoS5S0(void)
 void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
-			&& IS_MASK_CLEAR(u8Event_Status, evt_lid)
-			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
+			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
 			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
-			&& IS_MASK_SET(u8Multiple_Sku, sku_6u))
+			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
+		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 		{
 			PulseSBPowerButton(T_MS_WAKE);
 			PWRSEQ_RamDebug(0xAC);
@@ -2848,10 +2815,6 @@ void Hook_LPCRST(void)
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
-#if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8System_Flag1,mcu_update_done);
-	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-#endif
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (HP_BLT_SUPPORT)
@@ -3544,7 +3507,7 @@ void Disable_WakeFromG1(void)
  */
 void CPU_Prochot_Check(void)
 {
-	if (u8CPU_Prochot_Cause != 0)
+	if (u8CPU_Prochot_Cause !=0)
 	{
 		PCH_PROCHOT_ON();
 	}

@@ -161,12 +161,10 @@ BYTE IO_Externder_Wr(void)
 	return 1;
 }
 
+//WU101,    BIT5,      WUEMR10,WUESR10,Reserved   , Int_WKO101,  IER13,ISR13//  WUI53_GPB0  INT106
+//WU90,     BIT2,      WUEMR9, WUESR9, Reserved   , Int_WKO90   ,IER10,ISR10//  WUI42_GPH6 INT87 
 void IOExtender_IntEnable(void)
 {
-	/*
-	 *  Starmade(G3EA/B) :WUI53,		[IER13.BIT2],	WUENR10,BIT5,	[Pin GPCRB0]    [(INT106)]
-	 *  Wikus(X3C)       :WUI42,		[IER10.BIT7],	WUENR9,BIT2,	[Pin GPCRH6]    [(INT87)]
-	 */
 	WUESR9 = BIT2;
 
 	if (Read_IO8013Alert())
@@ -178,14 +176,14 @@ void IOExtender_IntEnable(void)
 		SET_MASK(WUEMR9, BIT2);     /* 1 : wake-up Falling-edge */
 	}
 
-	ISR10 = BIT7;
-	IER10|= BIT7;
+	ISR10 = Int_WKO90;
+	IER10|= Int_WKO90;
 }
 
 void IOExtender_IntDisable(void)
 {
-	CLEAR_MASK(IER10,BIT7);
-	ISR10 = BIT7;
+	CLEAR_MASK(IER10,Int_WKO90);
+	ISR10 = Int_WKO90;
 	WUESR9 = BIT2;
 }
 

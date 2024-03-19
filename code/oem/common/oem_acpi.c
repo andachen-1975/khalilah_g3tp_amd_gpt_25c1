@@ -518,14 +518,6 @@ void OSSMbusCmd(void)
  */
 UINT8 vOSSMbusWBlcok(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusWBK));
-	}
-	else
-#endif
 	{
 		return (bWSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusWBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, uACPI_EC_SMBus.SMB_BCNT, 0));
 	}
@@ -536,14 +528,6 @@ UINT8 vOSSMbusWBlcok(void)
  */
 UINT8 vOSSMbusRBlcok(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusRBK));
-	}
-	else
-#endif
 	{
 		return (bRSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusRBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 	}
@@ -554,14 +538,6 @@ UINT8 vOSSMbusRBlcok(void)
  */
 UINT8 vOSSMbusRByte(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusRB));
-	}
-	else
-#endif
 	{
 		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 	}
@@ -572,14 +548,6 @@ UINT8 vOSSMbusRByte(void)
  */
 UINT8 vOSSMbusRWord(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusRW));
-	}
-	else
-#endif
 	{
 		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 	}
@@ -590,14 +558,6 @@ UINT8 vOSSMbusRWord(void)
  */
 UINT8 vOSSMbusWByte(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusWB));
-	}
-	else
-#endif
 	{
 		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 	}
@@ -608,14 +568,6 @@ UINT8 vOSSMbusWByte(void)
  */
 UINT8 vOSSMbusWWord(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-
-	if ((uACPI_EC_SMBus.SMB_Channel == 0x03)&&((uACPI_EC_SMBus.SMB_ADDR==0x98)||(uACPI_EC_SMBus.SMB_ADDR==0x9A)))
-	{
-		return (Oem_iTEMCU_acpi_smbus_transfer(SMbusWW));
-	}
-	else
-#endif
 	{
 		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 	}
@@ -1395,21 +1347,6 @@ void hook_oem_Bx_command(UINT8 acpi_cmd)
  */
 void oem_acpi_cmd_C0_mcu_update(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-	//if(IS_MASK_SET(u8System_Flag1,mcu_fw_update)
-	{
-		EC6266_RamDebug(0x66);
-		EC6266_RamDebug(0xC0);
-		CLEAR_MASK(u8System_Flag1,mcu_fw_update);
-		CLEAR_MASK(u8System_Flag1,mcu_update_done);
-		CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-		SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
-		CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
-		CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);
-		CLEAR_MASK(u8MCU_CTRL0,MCU_INIT_FAIL);
-		u8MCU_RetryCount = 0;
-	}
-#endif
 }
 
 /*

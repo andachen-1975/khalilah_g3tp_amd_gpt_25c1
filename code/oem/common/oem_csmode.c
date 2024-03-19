@@ -254,7 +254,6 @@ void ECEnterDeepDozeMode(void)
 		{
 			do
 			{
-				PLLCTRL = 3;
 				PowerM_DeepDoze();		/* enter deep doze mode */
 				_nop_();
 				_nop_();
@@ -485,13 +484,7 @@ void ECPrepareEnterDeepDozeMode(void)
 #if (PLTRST_WUI63_Support)
 	Disable_WUI63();
 #endif
-	/*
-	 * LPC Interface
-	 */
-	WUESR4 = BIT2;                  /* Clear WU42 wakeup status */
-	WUENR4 |= BIT2;                 /* Enable WU42 */
-	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
-	SET_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
+	Enable_HostAccess_Wake();
 	/* clear wakeup status */
 	WUESR1 = 0xFF;
 	WUESR2 = 0xFF;
@@ -546,13 +539,7 @@ void ECExitDeepDozeMode(void)
 	WUESR7 = 0xFF;
 	WUESR8 = 0xFF;
 	WUESR9 = 0xFF;
-	/*
-	 * LPC Interface
-	 */
-	CLEAR_MASK(WUENR4, BIT2);       /* Disable WU42 */
-	WUESR4 = BIT2;                  /* Clear WU42 wakeup status */
-	CLEAR_MASK(IER0, Int_WKINTAD);  /* Disable INT5 */
-	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
+	Disable_HostAccess_Wake();
 	/*
 	 * Disable external timer 1 interrupt
 	 */
@@ -829,4 +816,143 @@ void ChkCsExitVar(void)
 }
 
 
-#endif /*HP_CONNECTEDSTANDBY*/
+
+void service_CsSpecial500ms()
+{
+	ECPowerDownModeManager();
+	//Hook_WOT_ScanCode();
+}
+
+void service_CsSpecial50ms()
+{
+
+	//if (IR_Debounce)
+	//{
+	//	IR_Debounce--;
+	//}
+
+	CS_User_Absent();
+	//Read Battery Info
+	ReadBatInCs();
+#if (TYPEC_PD_SUPPORT)
+	if (IS_PD1_IRQ_ASSERT()||IS_PD2_IRQ_ASSERT())
+	{
+		ExternalTimerIRQ = 0;
+	}
+
+#endif
+}
+
+void service_CsSpecial1000ms()
+{
+	//Read CPU TEMP
+	if (IS_MASK_CLEAR(u8Rtm_Event,cpu_hot_to_s4)
+			&& IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
+			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus)
+			&& IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
+	{
+#ifdef PECI_SUPPORT
+#if (PECI_RD_CPU_TEMP)
+
+
+		if (u16PECI_Task_Time==0x00
+				//	&& IS_MASK_CLEAR(BL_toggle, CS_Stop_PECI)
+				)
+		{
+			if (u8CPU_TjMax==0x00)		  // Need to read CPU Tjmax
+			{
+				PECI_ReadCPUTJMAX();
+
+				if (u8CPU_TjMax)
+				{
+#if (AC_TURBO_ALGORITHM)
+					SetPECIPowerCtrlStep(PECI_Step_Start);
+#endif
+				}
+			}
+			else
+			{
+				PECI_ReadCPUTemp(); 	// Use PECI interface to read cpu temperature
+			}
+		}
+
+#endif
+#endif
+	}
+
+	//#if 0
+	BTP_Function();     // battery trip point function
+	//#endif
+}
+
+
+
+void service_CsSpecial1ms(void)
+{
+	CsTimer1msCounter++;
+
+	if (CsTimer1msCounter>=10)
+	{
+		CsTimer1msCounter = 0x00;
+	}
+
+#ifdef PWRSW_8S_HWRST_SUPPORT
+	// monitor LID_EC pin if low, it mean's LID is close
+	// that need disable HW power button WDT to avoid power button to reset system!!
+#if (DISABLE_PWRBTNRST_BY_LID)
+
+	if (Read_LID())
+	{
+		SET_MASK(GCR9, BIT2);// reset PWSW1EN2
+	}
+
+#endif // End of DISABLE_PWRBTNRST_BY_LID
+
+
+#endif // End of EC8sHWResetSupport
+	SystemStateManager();       // System Power Control
+#if (EC_EXTWD_SUPPORT)
+	ResetExternalWDT();
+#endif
+
+
+
+
+	if (SystemNotS0)
+	{
+		u8Host_CS_Flag = FALSE;
+		ExternalTimerIRQ = 0;
+		return;
+	}else
+	{
+		#if (IO830x_SUPPORT)
+		IOExtender_Service(); // 1ms
+		#endif		
+
+	}
+	EventManager(CsTimer1msCounter);      // Polling system event
+
+
+	if ((CsTimer1msCounter%5)==0x00)
+	{
+		CsTimer5msCounter++;
+
+		if ((CsTimer5msCounter%10)==0) 	// 50 ms
+		{
+			service_CsSpecial50ms();
+		}
+
+		if ((CsTimer5msCounter%100)==0)	// 500 ms
+		{
+			service_CsSpecial500ms();
+		}
+
+		if ((CsTimer5msCounter>=200))
+		{
+			service_CsSpecial1000ms();
+			CsTimer5msCounter = 0x00;
+		}
+	}
+}
+#endif
+

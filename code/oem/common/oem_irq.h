@@ -39,14 +39,12 @@ extern void EnableLidWakeEvent(void);
 extern void DisableLidWakeEvent(void);
 extern void EnableITPIntWakeEvent(void);
 extern void DisableITPIntWakeEvent(void);
-#if (EC_ELPM_SUPPORT)
-	extern void Enable_WakeFromLPM_WAKE_EC(void);
-	extern void Disable_WakeFromLPM_WAKE_EC(void);
-#endif //EC_ELPM_SUPPORT
 #if (TYPEC_PD_SUPPORT)
 	extern void EnablePD1AlertWakeEvent(void);
 	extern void DisablePD1AlertWakeEvent(void);
 #endif
+extern void Enable_HostAccess_Wake(void);
+extern void Disable_HostAccess_Wake(void);
 
 extern void ClearAllWUIStatus(void);
 

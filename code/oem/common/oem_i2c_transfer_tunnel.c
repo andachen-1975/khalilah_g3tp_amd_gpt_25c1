@@ -91,33 +91,24 @@ void handle_i2c_tunnel(void)
 
 				if (IS_MASK_SET(u8PFT_I2C_Addr, PFT_I2C_Is_Read))
 				{
-					switch (System_Pd_type)
+					if (System_Pd_type == RTK_PD)
 					{
-					case RTK_PD:
 						wWrLengthCNT = (PFT_I2C_Byte_Count == 0) ? 0 : 1;
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE)
-														,wWrLengthCNT, &PFT_I2C_CMD[0]
-														,(wPFT_I2C_BYTE_COUNT + 1), &PFT_I2C_DATA[0]);
-						break;
-
-					case IFX_PD:
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE)
-														,2 ,&PFT_I2C_CMD[0]
-														,(wPFT_I2C_BYTE_COUNT), &PFT_I2C_DATA[0]);
-						break;
-
-					case TI_PD:
-					default:
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE)
-														,1 ,&PFT_I2C_CMD[0]
-														,(wPFT_I2C_BYTE_COUNT + 1), &PFT_I2C_DATA[0]);
-						break;
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
+													  wWrLengthCNT, &PFT_I2C_CMD[0],
+													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
+					}
+					else
+					{
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
+													  1, &PFT_I2C_CMD[0],
+													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
 					}
 
 					if (!ret)
 					{
 						/* Exception Handler for I2C read protocol */
-						SET_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
+						SET_MASK(u8PD_FW_Tunnel_Status,PFT_ERROR);
 					}
 					else
 					{
@@ -162,21 +153,18 @@ void handle_i2c_tunnel(void)
 					}
 
 #if (!I2C_RAM_DEBUG)
-					switch (System_Pd_type)
-					{
-					case IFX_PD:
-					case TI_PD:
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE)
-														,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0]
-														,0, &PFT_I2C_DATA[0]);
-						break;
 
-					case RTK_PD:
-					default:
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE)
-														,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_Byte_Count
-														,0 ,&PFT_I2C_DATA[0]);
-						break;
+					if (System_Pd_type == TI_PD)
+					{
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
+													  (wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0],
+													  0, &PFT_I2C_DATA[0]);
+					}
+					else
+					{
+						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
+													  (wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_Byte_Count,
+													  0, &PFT_I2C_DATA[0]);
 					}
 
 					if (!ret)

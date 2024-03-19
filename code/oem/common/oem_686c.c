@@ -994,18 +994,6 @@ void Hook_686C_Cmd_B6(void)
  */
 void Hook_686C_Cmd_C0(void)
 {
-#if (ITEMCU_UPDATE_SUPPORT)
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0xC0);
-	CLEAR_MASK(u8System_Flag1,mcu_fw_update);
-	CLEAR_MASK(u8System_Flag1,mcu_update_done);
-	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-	SET_MASK(u8MCU_CTRL0,MCU_UPDATE);
-	CLEAR_MASK(u8MCU_CTRL0,MCU_ROM_VER);
-	CLEAR_MASK(u8MCU_CTRL0,MCU_FW_VER);
-	CLEAR_MASK(u8MCU_CTRL0,MCU_INIT_FAIL);
-	u8MCU_RetryCount = 0;
-#endif
 }
 
 /*

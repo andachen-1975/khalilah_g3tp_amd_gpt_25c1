@@ -30,8 +30,8 @@ READELF=$(COMPLIER_PREFIX)-readelf
 #
 # Parameter of compiler
 #
-LIBRARY_ARCHITECTURE=rv32imafc
-COMPILER_ABI=ilp32f
+LIBRARY_ARCHITECTURE=rv32imac
+COMPILER_ABI=ilp32
 CDirectives=-g -Os -Wall -Wno-strict-aliasing -Wno-uninitialized -Werror -c -fmessage-length=0\
             -fgnu89-inline -Wno-unused-but-set-variable -Wno-switch-unreachable \
             -march=$(LIBRARY_ARCHITECTURE) -mabi=$(COMPILER_ABI) -mcmodel=medlow -msmall-data-limit=8 -fomit-frame-pointer
@@ -126,6 +126,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_timer.o\
 	$(OBJ_PATH)/oem_barrel.o\
 	$(OBJ_PATH)/oem_peakshift.o\
+	$(OBJ_PATH)/oem_charger_drv.o\
 	$(OBJ_PATH)/oem_charger.o\
 	$(OBJ_PATH)/oem_pd_ti.o\
 	$(OBJ_PATH)/oem_pd_rtk.o\
@@ -135,7 +136,6 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pd_rtk_hp_alt_mode.o\
 	$(OBJ_PATH)/oem_ucsi_rtk.o\
 	$(OBJ_PATH)/oem_csmode.o\
-	$(OBJ_PATH)/oem_ver.o\
 	$(OBJ_PATH)/oem_checksum.o\
 	$(OBJ_PATH)/oem_power.o\
 	$(OBJ_PATH)/oem_uartlib.o\
@@ -145,16 +145,22 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_espi_amd.o\
 	$(OBJ_PATH)/oem_espi_intel.o\
 	$(OBJ_PATH)/oem_ocp.o\
-	$(OBJ_PATH)/oem_io830x.o\
-	$(OBJ_PATH)/oem_io8013.o\
 	$(OBJ_PATH)/oem_swpe.o\
 	$(OBJ_PATH)/oem_main.o\
 	$(OBJ_PATH)/oem_keyboard.o\
+	$(OBJ_PATH)/oem_apml.o\
+	$(OBJ_PATH)/oem_rtc.o\
+	$(OBJ_PATH)/oem_io830x.o\
+	$(OBJ_PATH)/oem_io8013.o\
 	$(OBJ_PATH)/oem_leddrv_nct7362.o\
 	$(OBJ_PATH)/oem_leddrv_nxp9955b.o\
 	$(OBJ_PATH)/oem_leddrv_hal.o\
-	$(OBJ_PATH)/oem_apml.o\
-	$(OBJ_PATH)/oem_rtc.o
+	$(OBJ_PATH)/oem_pmic_mps.o\
+	$(OBJ_PATH)/oem_pmic_aos.o\
+	$(OBJ_PATH)/oem_pmic_richtek.o\
+	$(OBJ_PATH)/oem_pmic_upi.o\
+	$(OBJ_PATH)/oem_pmic_hal.o\
+	$(OBJ_PATH)/oem_ver.o
 
 #
 # ec api obj files

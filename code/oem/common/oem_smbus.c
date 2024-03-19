@@ -904,21 +904,23 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 
 	if (channel == SMbusCh4)
 	{
+#ifdef SMBUS4_SUPPORT
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH4_TBL;
 		smb_table_size = u8SMBus4_TableSize;
 		list_size = (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+#endif		
 	}
 
-#ifdef SMBUS5_SUPPORT
 
 	if (channel == SMbusCh5)
 	{
+#ifdef SMBUS5_SUPPORT
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH5_TBL;
 		smb_table_size = u8SMBus5_TableSize;
 		list_size = (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+#endif
 	}
 
-#endif
 
 	if (index>=smb_table_size)
 	{
@@ -953,6 +955,143 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 	return 0;
 }
 
+
+/************************************************************************************
+
+force_index BIT7 = 0
+  => search channel addr match  as index start.
+
+force_index BIT7 = 1
+  => fource use this value as index start
+
+
+
+
+*************************************************************************************/
+void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_index)
+{
+	UINT8 i,j;
+	UINT8 smb_table_size;
+	UINT8 list_size;
+	const SMBUS_CHANNEL_TB_LIST *smb_ch_tb;
+	smb_table_size = 0;
+
+	if (channel == SMbusCh1)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH1_TBL;
+		smb_table_size = u8SMBus1_TableSize;
+		list_size = (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus0_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh2)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH2_TBL;
+		smb_table_size = u8SMBus2_TableSize;
+		list_size = (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh3)
+	{
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH3_TBL;
+		smb_table_size = u8SMBus3_TableSize;
+		list_size = (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh4)
+	{
+#ifdef SMBUS4_SUPPORT
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH4_TBL;
+		smb_table_size = u8SMBus4_TableSize;
+		list_size = (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
+#else
+		return ;
+#endif		
+	}
+
+
+	if (channel == SMbusCh5)
+	{
+#ifdef SMBUS5_SUPPORT
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH5_TBL;
+		smb_table_size = u8SMBus5_TableSize;
+		list_size = (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
+#else
+		return ;
+#endif
+	}
+
+	if((force_index&CenterQuick))
+	{
+		if((force_index&0x7f)>=smb_table_size)
+			return;
+		*Tmp_XPntr2 = force_index;
+		return;
+	}
+	j = 0;
+	for (i = 0 ; i < list_size ; i++)
+	{
+		if (smb_ch_tb[i].type == smb_tb)
+		{
+			if(((SMBUS_COMMAND_SET*)smb_ch_tb[i].ptr)[0].address == addr)
+			{
+				*Tmp_XPntr2 = (CenterQuick)+j;
+				return ;
+			}
+			
+		}
+		else if (smb_ch_tb[i].type == i2c_tb)
+		{
+			if(((I2C_COMMAND_SET*)smb_ch_tb[i].ptr)[0].address == addr)
+			{
+				*Tmp_XPntr2 = (CenterQuick)+j;
+				return ;
+			}
+		}
+		j += smb_ch_tb[i].tbsize;
+	}
+}
+
+void chk_smbus_center_dev_quick_service(UINT8 channel)
+{
+	if (channel == SMbusCh1)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus0_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh2)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh3)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh4)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
+	}
+
+
+	if (channel == SMbusCh5)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
+	}
+	if(*Tmp_XPntr2&CenterQuick)
+	{
+		*SMBUS_CTRL_TBL[channel].index = (*Tmp_XPntr2&0x7F);
+		*Tmp_XPntr2 = 0;
+	}
+
+	
+
+}
 
 
 //----------------------------------------------------------------------------
@@ -1146,12 +1285,7 @@ void SMBusCenterSelection(UINT8 channel)
 	const SMBUS_COMMAND_SET *smb_cmd_tb_ptr;
 	const I2C_COMMAND_SET *i2c_cmd_tb_ptr;
 
-	//if(!u8Steven_Test1)
-	//	return;
 	tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
-	//tempSMBusindex = u8Steven_Test1;
-	//*SMBUS_CTRL_TBL[channel].index = u8Steven_Test1;
-	//u8Steven_Test1 = 0;
 
 	if (*SMBUS_CTRL_TBL[channel].inusing !=0x00)
 	{
@@ -1194,6 +1328,8 @@ void SMBusCenterSelection(UINT8 channel)
 	}
 	else
 	{
+		//chk_smbus_center_dev_quick_service(channel);
+		//tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 		*SMBUS_CTRL_TBL[channel].timeout = 0x00; /* Clear time-out flag. */
 		smbus_flag = 0x00;              /* Pre-clear need service flag. */
 		ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
@@ -2908,6 +3044,7 @@ void service_smbusX(UINT8 channel)
 						}
 						else
 						{
+							//*asSMBus[channel].SMBusSTA = HOSTA_FINTR;		/* clear bits */
 							SET_MASK(*asSMBus[channel].SMBusIER,asSMBus[channel].IERFlag);
 						}
 					}

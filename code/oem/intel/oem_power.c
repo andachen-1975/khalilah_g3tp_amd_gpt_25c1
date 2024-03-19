@@ -1952,10 +1952,7 @@ void S0_SXCommVar(void)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	oem_pd_S0ToSX();
-#if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8System_Flag1,mcu_update_done);
-	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-#endif
+
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
@@ -2038,7 +2035,7 @@ UINT8 S0_S5Variable(void)
 	MAX6958_init();
 #endif
 #if 0	// NLX
-#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE == IFX_PD))
+#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 
 	if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en)
 			|| (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
@@ -2803,19 +2800,7 @@ void EnterDeepSleep(void)
 	EnableAdapterWakeEvent();
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
-#if (EC_ELPM_SUPPORT)
-	Enable_WakeFromLPM_WAKE_EC();
-#endif //EC_ELPM_SUPPORT
-#if (ESPI_INTERFACE_SUPPORT)
-	//----------------------
-	// LPC Interface
-	//----------------------
-	WUESR4 = BIT2;					// Clear WU42 wakeup status
-	WUENR4 |= BIT2; 				// Enable WU42
-	ISR0 = Int_WKINTAD; 			// Clear INT5 interrupt flag
-	SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
-#endif
-
+	Enable_HostAccess_Wake();
 	if (SystemIsS3)
 	{
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -2937,7 +2922,6 @@ void EnterDeepSleep(void)
 
 		do
 		{
-			PLLCTRL = 1;
 			PowerM_Sleep();					// enter sleep mode
 			_nop_();
 			_nop_();
@@ -3002,24 +2986,8 @@ void EnterDeepSleep(void)
 	DisablePowerButtonWakeEvent();
 	DisableAdapterWakeEvent();
 	DisableLidWakeEvent();
-	DisableBatteryWakeEvent();         //  +20111101
-#if (EC_ELPM_SUPPORT)
-	Disable_WakeFromLPM_WAKE_EC();
-#endif //EC_ELPM_SUPPORT
-#if (ESPI_INTERFACE_SUPPORT)
-
-	//----------------------
-	// LPC Interface
-	//----------------------
-	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
-	{
-		CLEAR_MASK(WUENR4, BIT2);				// Disable WU42
-		WUESR4 = BIT2;							// Clear WU42 wakeup status
-		CLEAR_MASK(IER0, Int_WKINTAD);			// Disable INT5
-		ISR0 = Int_WKINTAD; 					// Clear INT5 interrupt flag
-	}
-
-#endif
+	DisableBatteryWakeEvent();      
+	Disable_HostAccess_Wake();
 
 	if (SystemIsS3)
 	{
@@ -3337,10 +3305,7 @@ void Hook_LPCRST(void)
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
-#if (ITEMCU_UPDATE_SUPPORT)
-	CLEAR_MASK(u8System_Flag1,mcu_update_done);
-	CLEAR_MASK(u8System_Flag1,mcu_update_fail);
-#endif
+
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (HP_BLT_SUPPORT)
@@ -3773,10 +3738,6 @@ void ThermistorHibernation(void)
 					// if use Prochot GPIO to reduce performance!!
 					//--------------------------------------------
 					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-					//--------------------------------------------
-					// if use Prochot Duty to reduce performance!!
-					//--------------------------------------------
-					//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 				}
 			}
 		}
@@ -3786,10 +3747,6 @@ void ThermistorHibernation(void)
 			 * if use Prochot GPIO to reduce performance!!
 			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
-			//--------------------------------------------
-			// if use Prochot Duty to reduce performance!!
-			//--------------------------------------------
-			//CPU_PROCHOT_Duty_Buf[Thermistor_Buffer_Index] = 0;
 		}
 
 		if (u8Thermistor1_Temp >= u8Local_Hot_Temp)
@@ -4274,43 +4231,6 @@ void Disable_WakeFromG1(void)
  */
 void CPU_Prochot_Check(void)
 {
-#if Support_DutyProchot
-	UINT8 Index;
-	//--------------------------------------------
-	// if use Prochot Duty to reduce performance!!
-	//--------------------------------------------
-	u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[CPU_OCP_Buffer_Index];
-
-	for (Index=1; Index<8; Index++)
-	{
-		if (u8CPU_Prochot_Duty < CPU_PROCHOT_Duty_Buf[Index])
-		{
-			u8CPU_Prochot_Duty = CPU_PROCHOT_Duty_Buf[Index];
-		}
-	}
-
-#if (IEC62368_SUPPORT)
-
-	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
-	{
-		if (u8CPU_Prochot_Duty < 200)
-		{
-			u8CPU_Prochot_Duty = 200;
-		}
-	}
-
-#endif
-
-	if (Prochot_PWM != u8CPU_Prochot_Duty)
-	{
-		Prochot_PWM = u8CPU_Prochot_Duty;
-	}
-
-#else
-
-	/*
-	 * if use Prochot GPIO to reduce performance!!
-	 */
 	if (u8CPU_Prochot_Cause !=0)
 	{
 		PCH_PROCHOT_ON();
@@ -4319,8 +4239,6 @@ void CPU_Prochot_Check(void)
 	{
 		PCH_PROCHOT_OFF();
 	}
-
-#endif
 }
 
 /*

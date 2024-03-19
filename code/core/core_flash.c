@@ -414,6 +414,7 @@ void CORE_FLASH_CODE spi_write_status(unsigned char status)
 
 	spi_cmd(SPICmd_WRSR); // Enable Write Status Register
 	ECINDDR = SPIWriteStatus;       // Write SPIWriteStatus to spi status register
+	//ECINDDR = 0x02;					// status 2 byte mode.
 	spi_cmd(SPICmd_ReadStatus); // Enable Write Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();

@@ -1321,7 +1321,6 @@ void Barrel_ID_Check(void)
 {
 	UINT8 Temp_AD_TYPE_ADC;
 	Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
-	//Temp_AD_TYPE_ADC = 40;    //default set 90W
 
 	if (u8Redetect_Adp_Id)
 	{
@@ -1351,11 +1350,11 @@ void Barrel_ID_Check(void)
 					if ((u16Barrel_Watt/2)>=130) // 150 -> 130
 					{
 						Adp150_IN();
-#if (ISL9241)
-						/* add charger ISL9241 control flow for 150W adapter */
-						CLEAR_MASK(u8Charger_Status,ChargerIsBypassMode);
-						//u8ByPass_Step = 0x00;
-#endif
+//#if (ISL9241)
+//						/* add charger ISL9241 control flow for 150W adapter */
+//						CLEAR_MASK(u8Charger_Status,ChargerIsBypassMode);
+//						//u8ByPass_Step = 0x00;
+//#endif
 					}
 				}
 			}
@@ -1373,9 +1372,9 @@ void BarrelACOut(void)
 	u16Barrel_Watt = 0;
 	u16Barrel_Volt = 0;
 	u16Barrel_Curr = 0;
-#if (ISL9241)
-	BarrelRemoveInBypassMode();
-#endif
+//#if (ISL9241)
+//	BarrelRemoveInBypassMode();
+//#endif
 	//u8ByPass_Step = 0x00;
 	u8Redetect_Adp_Id = 0;
 	u16Barrel_detect_Time = 0;
@@ -1411,8 +1410,8 @@ void BarrelACIn(void)
 		if ((u16Barrel_Watt/2)>=130)
 		{
 			Adp150_IN();
-			/* For ISL9241 need set bypass mode!! */
-			SetChargerByPassMode();
+//			/* For ISL9241 need set bypass mode!! */
+//			SetChargerByPassMode();
 		}
 	}
 
@@ -1431,7 +1430,7 @@ void BarrelACOut(void)
 	u16Barrel_Watt = 0;
 	u16Barrel_Volt = 0;
 	u16Barrel_Curr = 0;
-	BarrelRemoveInBypassMode();
+//	BarrelRemoveInBypassMode();
 	//u8ByPass_Step = 0x00;
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);

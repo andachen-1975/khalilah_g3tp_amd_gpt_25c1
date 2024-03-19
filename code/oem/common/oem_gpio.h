@@ -1010,15 +1010,6 @@
 
 #endif
 
-#if (ITEMCU_UPDATE_SUPPORT)
-	//---------- EC to MCU(IT5211FN), let MCU initial TI TAS2557 smart dAMP. --------//
-	#define IS_MCU_IntTrigger()         IS_MASK_CLEAR(GPDRC,BIT(5))  // MCU_INT#
-	#define IS_MCU_Busy()               IS_MASK_CLEAR(GPDRD,BIT(4))  // MCU_STATUS
-	#define MCU_RESET_ON()              {GPCRI4 = OUTPUT ; CLEAR_MASK(GPDRI,BIT(4));}
-	#define MCU_RESET_OFF()             {GPCRI4 = INPUT ;}
-	#define MCU_RESET()                 {MCU_RESET_ON(); DelayXms(10);MCU_RESET_OFF();}
-
-#endif //ITEMCU_UPDATE_SUPPORT
 
 
 #if (HP_X360_MODEL)

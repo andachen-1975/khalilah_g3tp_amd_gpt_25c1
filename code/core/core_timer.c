@@ -238,11 +238,14 @@ void ResetExternalWDT(void)
 //----------------------------------------------------------------------------
 void DisableExternalWDT(void)
 {
+	/* External WDT Stop Count Enable */
+	SET_MASK(ETWCTRL, EWDSCEN);
+	
 	// Cant Disable Key
 	// Set Long WDT Tmr.
-	CLEAR_MASK(ETWCFG,EWDKEYEN);
-	EWDCNTHR = 0x02;
-	EWDCNTLR = 0x58;				// 0x258 sec  ExWdt = 10x ExTmr
+	//CLEAR_MASK(ETWCFG,EWDKEYEN);
+	//EWDCNTHR = 0x02;
+	//EWDCNTLR = 0x58;				// 0x258 sec  ExWdt = 10x ExTmr
 }
 #endif
 /*

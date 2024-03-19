@@ -27,173 +27,143 @@
 	#define ECIRQ_RamDebug(x)   {}
 #endif
 
-/*
- * SOURCE,		    IERx,			WUENRx,		    INTERRUPT SOURCE
- * -------------------------------------------------
- * GPA0(WUI43),		[IER12.BIT0],	WUENR9,BIT3,	[(INT96)]
- * GPA1(WUI44),		[IER12.BIT1],	WUENR9,BIT4,	[(INT97)]
- * GPA2(WUI45),		[IER12.BIT2],	WUENR9,BIT5,	[(INT98)]
- * GPA3(WUI32),		[IER11.BIT0],	WUENR8,BIT0,	[(INT88)]
- * GPA4(WUI33),		[IER11.BIT1],	WUENR8,BIT1,	[(INT89)]
- * GPA5(WUI34),		[IER11.BIT2],	WUENR8,BIT2,	[(INT90)]
- * GPA6(WUI35),		[IER11.BIT3],	WUENR8,BIT3,	[(INT91)]
- * GPA7(WUI52),		[IER13.BIT1],	WUENR10,BIT4,	[(INT105)]
- * -------------------------------------------------
- * GPB0(WUI53),		[IER13.BIT2],	WUENR10,BIT5,	[(INT106)]
- * GPB1(WUI54),		[IER13.BIT3],	WUENR10,BIT6,	[(INT107)]
- * GPB2(WUI36),		[IER11.BIT4],	WUENR8,BIT4,	[(INT92)]
- * PWRSW(GPB3),	    [IER1.BIT6],	WUENR2,BIT5,	[(INT14)]
- * GPB3(WUI55),		[IER13.BIT4],	WUENR10,BIT7,	[(INT108)]
- * GPB4(WUI46),		[IER12.BIT3],	WUENR9,BIT6,	[(INT99)]
- * GPB5(WUI56),		[IER13.BIT5],	WUENR11,BIT0,	[(INT109)]
- * GPB6(WUI57),		[IER13.BIT6],	WUENR11,BIT1,	[(INT110)]
- * -------------------------------------------------
- * GPC0(CRx0)/	    [IER0.BIT5],	WUENR4,BIT1,	[(INT5)]
- * GPH1(CRx1),
- * GPC0(WUI37),		[IER11.BIT5],	WUENR8,BIT5,	[(INT93)]
- * GPC1(WUI59),		[IER14.BIT0],	WUENR11,BIT3,	[(INT112)]
- * SMDAT1(GPC2),	[IER0.BIT5],	WUENR4,BIT4,	[(INT5)]
- * GPC2(WUI47),		[IER12.BIT4],	WUENR9,BIT7,	[(INT100)]
- * GPC3(WUI60),		[IER14.BIT1],	WUENR11,BIT4,	[(INT113)]
- * GPC4(WUI2),	    [IER2.BIT5],	WUENR2,BIT2,	[(INT21)]
- * GPC5(WUI61),		[IER14.BIT2],	WUENR11,BIT5,	[(INT114)]
- * GPC6(WUI3),	    [IER0.BIT6],	WUENR2,BIT3,	[(INT6)]
- * GPC7(WUI38),		[IER11.BIT6],	WUENR8,BIT6,	[(INT94)]
- * -------------------------------------------------
- * GPD0(WUI0),	    [IER0.BIT1],	WUENR2,BIT0,	[(INT1)]
- * GPD1(WUI1),	    [IER3.BIT7],	WUENR2,BIT1,	[(INT31)]
- * GPD2(WUI4),	    [IER2.BIT1],	WUENR2,BIT4,	[(INT17)]
- * GPD3(WUI62),		[IER14.BIT3],	WUENR11,BIT6,	[(INT115)]
- * GPD4(WUI63),		[IER14.BIT4],	WUENR11,BIT7,	[(INT116)]
- * GPD5(WUI64),		[IER14.BIT5],	WUENR12,BIT0,	[(INT117)]
- * GPD6(WUI65),		[IER14.BIT6],	WUENR12,BIT1,	[(INT118)]
- * GPD7(WUI39),		[IER11.BIT7],	WUENR8,BIT7,	[(INT95)]
- * -------------------------------------------------
- * GPE0(WUI24),		[IER9.BIT0],	WUENR7,BIT0,	[(INT72)]
- * GPE1(WUI25),		[IER9.BIT1],	WUENR7,BIT1,	[(INT73)]
- * GPE2(WUI26),		[IER9.BIT2],	WUENR7,BIT2,	[(INT74)]
- * GPE3(WUI27),		[IER9.BIT3],	WUENR7,BIT3,	[(INT75)]
- * GPE4(WUI66),		[IER14.BIT7],	WUENR12,BIT2,	[(INT119)]
- * GPE5(WUI5),	    [IER0.BIT5],	WUENR4,BIT0,	[(INT5)]
- * GPE6(WUI6),		[IER0.BIT5],	WUENR4,BIT5,	[(INT5)]
- * GPE7(WUI7),		[IER0.BIT5],	WUENR4,BIT6,	[(INT5)]
- * -------------------------------------------------
- * PS2CLK0(GPF0),	[IER0.BIT5],	WUENR1,BIT0,	[(INT5)]
- * GPF0(WUI48),		[IER12.BIT5],	WUENR10,BIT0,	[(INT101)]
- * PS2DAT0(GPF1),   [IER0.BIT5],	WUENR1,BIT1,	[(INT5)]
- * GPF1(WUI49),		[IER12.BIT6],	WUENR10,BIT1,	[(INT102)]
- * GPF2(WUI50),		[IER12.BIT7],	WUENR10,BIT2,	[(INT103)]
- * SMDAT0(GPF3),	[IER0.BIT5],	WUENR4,BIT3,	[(INT5)]
- * GPF3(WUI51),		[IER13.BIT0],	WUENR10,BIT3,	[(INT104)]
- * PS2CLK2(GPF4),   [IER0.BIT5],	WUENR1,BIT4,	[(INT5)]
- * GPF4(WUI20),		[IER6.BIT4],	WUENR6,BIT4,	[(INT52)]
- * PS2DAT2(GPF5),	[IER0.BIT5],	WUENR1,BIT5,	[(INT5)]
- * GPF5(WUI21),		[IER6.BIT5],	WUENR6,BIT5,	[(INT53)]
- * GPF6(WUI22),		[IER6.BIT6],	WUENR6,BIT6,	[(INT54)]
- * SMDAT2(GPF7),    [IER0.BIT5],	WUENR4,BIT7,	[(INT5)]
- * GPF7(WUI23),		[IER6.BIT7],	WUENR6,BIT7,	[(INT55)]
- * -------------------------------------------------
- * GPG0(WUI67),		[IER15.BIT0],	WUENR12,BIT3,	[(INT120)]
- * GPG1(WUI68),		[IER15.BIT1],	WUENR12,BIT4,	[(INT121)]
- * GPG2(WUI69),		[IER15.BIT2],	WUENR12,BIT5,	[(INT122)]
- * GPG6(WUI70),		[IER15.BIT3],	WUENR12,BIT6,	[(INT123)]
- * -------------------------------------------------
- * GPH0(WUI16),		[IER6.BIT0],	WUENR6,BIT0,	[(INT48)]
- * GPH1(WUI17),		[IER6.BIT1],	WUENR6,BIT1,	[(INT49)]
- * GPH2(WUI18),		[IER6.BIT2],	WUENR6,BIT2,	[(INT50)]
- * GPH3(WUI19),		[IER6.BIT3],	WUENR6,BIT3,	[(INT51)]
- * GPH4(WUI40),		[IER10.BIT5],	WUENR9,BIT0,	[(INT85)]
- * GPH5(WUI41),		[IER10.BIT6],	WUENR9,BIT1,	[(INT86)]
- * GPH6(WUI42),		[IER10.BIT7],	WUENR9,BIT2,	[(INT87)]
- * GPH7(WUI79),		[IER18.BIT4],	WUENR13,BIT7,	[(INT148)]
- * -------------------------------------------------
- * GPI0(WUI71),		[IER15.BIT4],	WUENR12,BIT7,	[(INT124)]
- * GPI1(WUI72),		[IER15.BIT5],	WUENR13,BIT0,	[(INT125)]
- * GPI2(WUI73),		[IER15.BIT6],	WUENR13,BIT1,	[(INT126)]
- * GPI3(WUI74),		[IER15.BIT7],	WUENR13,BIT2,	[(INT127)]
- * GPI4(WUI28),		[IER9.BIT4],	WUENR7,BIT4,	[(INT76)]
- * GPI5(WUI29),		[IER9.BIT5],	WUENR7,BIT5,	[(INT77)]
- * GPI6(WUI30),		[IER9.BIT6],	WUENR7,BIT6,	[(INT78)]
- * GPI7(WUI31),		[IER9.BIT7],	WUENR7,BIT7,	[(INT79)]
- * -------------------------------------------------
- * GPJ0(WUI80),		[IER16.BIT0],	WUENR14,BIT0,	[(INT128)]
- * GPJ1(WUI81),		[IER16.BIT1],	WUENR14,BIT1,	[(INT129)]
- * GPJ2(WUI82),		[IER16.BIT2],	WUENR14,BIT2,	[(INT130)]
- * GPJ3(WUI83),		[IER16.BIT3],	WUENR14,BIT3,	[(INT131)]
- * GPJ4(WUI84),		[IER16.BIT4],	WUENR14,BIT4,	[(INT132)]
- * GPJ5(WUI85),		[IER16.BIT5],	WUENR14,BIT5,	[(INT133)]
- * GPJ6(WUI86),		[IER16.BIT6],	WUENR14,BIT6,	[(INT134)]
- * GPJ7(WUI87),		[IER16.BIT7],	WUENR14,BIT7,	[(INT135)]
- * -------------------------------------------------
- * SWUC,		    [IER1.BIT4],	WUENR2,BIT6,	[(INT12)]
- * LPC Access,	    [IER0.BIT5],	WUENR4,BIT2,	[(INT5)]
- * -------------------------------------------------
- * KSI0,		    [IER1.BIT5],	WUENR3,BIT0,	[(INT13)]
- * KSI1,		    [IER1.BIT5],	WUENR3,BIT1,	[(INT13)]
- * KSI2,		    [IER1.BIT5],	WUENR3,BIT2,	[(INT13)]
- * KSI3,		    [IER1.BIT5],	WUENR3,BIT3,	[(INT13)]
- * KSI4,		    [IER1.BIT5],	WUENR3,BIT4,	[(INT13)]
- * KSI5,		    [IER1.BIT5],	WUENR3,BIT5,	[(INT13)]
- * KSI6,		    [IER1.BIT5],	WUENR3,BIT6,	[(INT13)]
- * KSI7,		    [IER1.BIT5],	WUENR3,BIT7,	[(INT13)]
- * -------------------------------------------------
- * KBC_OBE,         [IER0.BIT2],    ,               [(INT2)]
- * PMC/PMC1_OBE,    [IER0.BIT3],    ,               [(INT3)]
- * SMBUS #4,        [IER0.BIT4],    ,               [(INT4)]
- * PWM,             [IER0.BIT7],    ,               [(INT7)]
- * ADC,             [IER1.BIT0],    ,               [(INT8)]
- * SMBUS #1,        [IER1.BIT1],    ,               [(INT9)]
- * SMBUS #2,        [IER1.BIT2],    ,               [(INT10)]
- * KB_SCAN,         [IER1.BIT3],    ,               [(INT11)]
- * CIR,             [IER1.BIT7],    ,               [(INT15)]
- * SMBUS #3,        [IER2.BIT0],    ,               [(INT16)]
- * PS/2 CH2,        [IER2.BIT2],    ,               [(INT18)]
- * PS/2 CH0,        [IER2.BIT4],    ,               [(INT20)]
- * SMFI,            [IER2.BIT6],    ,               [(INT22)]
- * KBC_IBF,         [IER3.BIT0],    ,               [(INT24)]
- * PMC/PMC1_IBF,    [IER3.BIT1],    ,               [(INT25)]
- * PMC2_OBE,        [IER3.BIT2],    ,               [(INT26)]
- * PMC2_IBF,        [IER3.BIT3],    ,               [(INT27)]
- * EGPC,            [IER3,BIT5],    ,               [(INT29)]
- * ET1,             [IER3,BIT6],    ,               [(INT30)]
- * GPINT0,          [IER4,BIT0],    ,               [(INT32)]
- * GPINT1,          [IER4,BIT1],    ,               [(INT33)]
- * GPINT2,          [IER4,BIT2],    ,               [(INT34)]
- * GPINT3,          [IER4,BIT3],    ,               [(INT35)]
- * CIR GPINT,       [IER4,BIT4],    ,               [(INT36)]
- * SSPI,            [IER4,BIT5],    ,               [(INT37)]
- * UART1,           [IER4,BIT6],    ,               [(INT38)]
- * UART2,           [IER4,BIT7],    ,               [(INT39)]
- * RTCT ALARM1,     [IER7,BIT0],    ,               [(INT56)]
- * RTCT ALARM2,     [IER7,BIT1],    ,               [(INT57)]
- * ET2,             [IER7,BIT2],    ,               [(INT58)]
- * PMC2X_OBE,       [IER8,BIT0],    ,               [(INT64)]
- * PMC2X_IBF,       [IER8,BIT1],    ,               [(INT65)]
- * PMC3_OBE,        [IER8,BIT2],    ,               [(INT66)]
- * PMC3_IBF,        [IER8,BIT3],    ,               [(INT67)]
- * PMC4_OBE,        [IER8,BIT4],    ,               [(INT68)]
- * PMC4_IBF,        [IER8,BIT5],    ,               [(INT69)]
- * BRAM,            [IER8,BIT7],    ,               [(INT71)]
- * SMCLK_HOLD,      [IER10,BIT1],   ,               [(INT81)]
- * CEC,             [IER10,BIT2],   ,               [(INT82)]
- * H2RAM,           [IER10,BIT3],   ,               [(INT83)]
- * KB SCAN Valid,   [IER10,BIT4],   ,               [(INT84)]
- * PMC5_OBE,        [IER18,BIT5],   ,               [(INT149)]
- * PMC5_IBF,        [IER18,BIT6],   ,               [(INT150)]
- * VC,              [IER18,BIT7],   ,               [(INT151)]
- * PECI,            [IER19,BIT0],   ,               [(INT152)]
- * eSPI,            [IER19,BIT1],   ,               [(INT153)]
- * eSPIVW,          [IER19,BIT2],   ,               [(INT154)]
- * P80/81,          [IER19,BIT3],   ,               [(INT155)]
- * ET3,             [IER19,BIT5],   ,               [(INT157)]
- * PLL,             [IER19,BIT7],   ,               [(INT159)]
- * UART,            [IER21,BIT6],   ,               [(INT174)]
- * ET4,             [IER21,BIT7],   ,               [(INT175)]
- */
+
+//SOURCE  ,WUI_bit,    WUEMRn, WUESRn, WUENRn,     Int_bit    , IERn, ISRn	 //  SOURCE	     
+                             
+//WU10,     BIT0,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  PS2CLK0     INT5
+//WU11,     BIT1,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  PS2DAT0     INT5
+//WU12,     BIT2,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+//WU13,     BIT3,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+//WU14,     BIT4,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+//WU15,     BIT5,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+//WU16,     BIT6,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+//WU17,     BIT7,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  Reserved    None
+
+//WU20,     BIT0,      WUEMR2, WUESR2, Reserved    ,Int_WKO20  , IER0, ISR0 //  WUI0_GPD0   INT1
+//WU21,     BIT1,      WUEMR2, WUESR2, Reserved    ,Int_WKO21  , IER3, ISR3 //  WUI1_GPD1   INT31
+//WU22,     BIT2,      WUEMR2, WUESR2, Reserved    ,Int_WKO22  , IER2, ISR2 //  WUI2_GPC4   INT21
+//WU23,     BIT3,      WUEMR2, WUESR2, Reserved    ,Int_WKO23  , IER0, ISR0 //  WUI3_GPC6   INT6
+//WU24,     BIT4,      WUEMR2, WUESR2, Reserved    ,Int_WKO24  , IER2, ISR2 //  WUI4_GPD2   INT17
+//WU25,     BIT5,      WUEMR2, WUESR2, Reserved    ,Int_WKO25  , IER1, ISR1 //  PWRSW_GPB3  INT14
+//WU26,     BIT6,      WUEMR2, WUESR2, Reserved    ,Int_WKO26  , IER1, ISR1 //  SWUC Wake   INT12
+//WU27,     BIT7,                                                           //  Reserved    None
+
+//WU30,     BIT0,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[0]      INT13
+//WU31,     BIT1,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[1]      INT13
+//WU32,     BIT2,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[2]      INT13
+//WU33,     BIT3,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[3]      INT13
+//WU34,     BIT4,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[4]      INT13
+//WU35,     BIT5,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[5]      INT13
+//WU36,     BIT6,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[6]      INT13
+//WU37,     BIT7,      WUEMR3, WUESR3, WUENR3      ,Int_WKINTC , IER1, ISR1 //  KSI[7]      INT13
+
+//WU40,     BIT0,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  WUI5_GPE5   INT5 & INT163
+//WU41,     BIT1,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  CRX0/CRX1   INT5
+//WU42,     BIT2,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  LPC Access  INT5
+//WU43,     BIT3,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  SMDAT0      INT5
+//WU44,     BIT4,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  SMDAT1      INT5
+//WU45,     BIT5,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  WUI6_GPE6   INT5 & INT166
+//WU46,     BIT6,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  WUI7_GPE7   INT5 & INT168
+//WU47,     BIT7,      WUEMR4, WUESR4, WUENR4      ,Int_WKINTAD ,IER0, ISR0 //  SMDAT2      INT5
+
+//WU50,     BIT0,                                                           //  Reserved    None
+//WU51,     BIT1,                                                           //  Reserved    None
+//WU52,     BIT2,                                                           //  Reserved    None
+//WU53,     BIT3,                                                           //  Reserved    None
+//WU54,     BIT4,                                                           //  Reserved    None
+//WU55,     BIT5,                                                           //  Reserved    None
+//WU56,     BIT6,                                                           //  Reserved    None
+//WU57,     BIT7,                                                           //  Reserved    None
+
+//WU60,     BIT0,      WUEMR6, WUESR6, Reserved    ,Int_WKO60   ,IER6, ISR6 //  WUI16_GPH0  INT48
+//WU61,     BIT1,      WUEMR6, WUESR6, Reserved    ,Int_WKO61   ,IER6, ISR6 //  WUI17_GPH1  INT49
+//WU62,     BIT2,      WUEMR6, WUESR6, Reserved    ,Int_WKO62   ,IER6, ISR6 //  WUI18_GPH2  INT50
+//WU63,     BIT3,      WUEMR6, WUESR6, Reserved    ,Int_WKO63   ,IER6, ISR6 //  WUI19_GPH3  INT51
+//WU64,     BIT4,      WUEMR6, WUESR6, Reserved    ,Int_WKO64   ,IER6, ISR6 //  WUI20_GPF4  INT52
+//WU65,     BIT5,      WUEMR6, WUESR6, Reserved    ,Int_WKO65   ,IER6, ISR6 //  WUI21_GPF5  INT53
+//WU66,     BIT6,      WUEMR6, WUESR6, Reserved    ,Int_WKO66   ,IER6, ISR6 //  WUI22_GPF6  INT54
+//WU67,     BIT7,      WUEMR6, WUESR6, Reserved    ,Int_WKO67   ,IER6, ISR6 //  WUI23_GPF7  INT55
+
+//WU70,     BIT0,      WUEMR7, WUESR7, Reserved    ,Int_WKO70   ,IER9, ISR9 //  WUI24_GPE0  INT72
+//WU71,     BIT1,      WUEMR7, WUESR7, Reserved    ,Int_WKO71   ,IER9, ISR9 //  WUI25_GPE1  INT73
+//WU72,     BIT2,      WUEMR7, WUESR7, Reserved    ,Int_WKO72   ,IER9, ISR9 //  WUI26_GPE2  INT74
+//WU73,     BIT3,      WUEMR7, WUESR7, Reserved    ,Int_WKO73   ,IER9, ISR9 //  WUI27_GPE3  INT75
+//WU74,     BIT4,      WUEMR7, WUESR7, Reserved    ,Int_WKO74   ,IER9, ISR9 //  WUI28_GPI4  INT76
+//WU75,     BIT5,      WUEMR7, WUESR7, Reserved    ,Int_WKO75   ,IER9, ISR9 //  WUI29_GPI5  INT77
+//WU76,     BIT6,      WUEMR7, WUESR7, Reserved    ,Int_WKO76   ,IER9, ISR9 //  WUI30_GPI6  INT78
+//WU77,     BIT7,      WUEMR7, WUESR7, Reserved    ,Int_WKO77   ,IER9, ISR9 //  WUI31_GPI7  INT79
+   
+//WU80,     BIT0,      WUEMR8, WUESR8, Reserved    ,Int_WKO80   ,IER11,ISR11//  WUI32_GPA3  INT88
+//WU81,     BIT1,      WUEMR8, WUESR8, Reserved    ,Int_WKO81   ,IER11,ISR11//  WUI33_GPA4  INT89
+//WU82,     BIT2,      WUEMR8, WUESR8, Reserved    ,Int_WKO82   ,IER11,ISR11//  WUI34_GPA5  INT90
+//WU83,     BIT3,      WUEMR8, WUESR8, Reserved    ,Int_WKO83   ,IER11,ISR11//  WUI35_GPA6  INT91
+//WU84,     BIT4,      WUEMR8, WUESR8, Reserved    ,Int_WKO84   ,IER11,ISR11//  WUI36_GPB2  INT92
+//WU85,     BIT5,      WUEMR8, WUESR8, Reserved    ,Int_WKO85   ,IER11,ISR11//  WUI37_GPC0  INT93
+//WU86,     BIT6,      WUEMR8, WUESR8, Reserved    ,Int_WKO86   ,IER11,ISR11//  WUI38_GPC7  INT94
+//WU87,     BIT7,      WUEMR8, WUESR8, Reserved    ,Int_WKO87   ,IER11,ISR11//  WUI39_GPD7  INT95
+   
+//WU88,     BIT0,      WUEMR9, WUESR9, Reserved    ,Int_WKO88   ,IER10,ISR10//  WUI40_GPH4 INT85 
+//WU89,     BIT1,      WUEMR9, WUESR9, Reserved    ,Int_WKO89   ,IER10,ISR10//  WUI41_GPH5 INT86 
+//WU90,     BIT2,      WUEMR9, WUESR9, Reserved    ,Int_WKO90   ,IER10,ISR10//  WUI42_GPH6 INT87 
+//WU91,     BIT3,      WUEMR9, WUESR9, Reserved    ,Int_WKO91   ,IER12,ISR12//  WUI43_GPA0 INT96 
+//WU92,     BIT4,      WUEMR9, WUESR9, Reserved    ,Int_WKO92   ,IER12,ISR12//  WUI44_GPA1 INT97 
+//WU93,     BIT5,      WUEMR9, WUESR9, Reserved    ,Int_WKO93   ,IER12,ISR12//  WUI45_GPA2 INT98 
+//WU94,     BIT6,                                                           //  Reserved   None
+//WU95,     BIT7,      WUEMR9, WUESR9, Reserved    ,Int_WKO95   ,IER12,ISR12//  WUI47_GPC2 INT100 
+
+//WU96 ,    BIT0,      WUEMR10,WUESR10,Reserved    ,Int_WKO96   ,IER12,ISR12//  WUI48_GPF0  INT101
+//WU97 ,    BIT1,      WUEMR10,WUESR10,Reserved    ,Int_WKO97   ,IER12,ISR12//  WUI49_GPF1  INT102
+//WU98 ,    BIT2,      WUEMR10,WUESR10,Reserved    ,Int_WKO98   ,IER12,ISR12//  WUI50_GPF2  INT103
+//WU99 ,    BIT3,      WUEMR10,WUESR10,Reserved    ,Int_WKO99   ,IER13,ISR13//  WUI51_GPF3  INT104
+//WU100,    BIT4,      WUEMR10,WUESR10,Reserved    ,Int_WKO100  ,IER13,ISR13//  WUI52_GPA7  INT105
+//WU101,    BIT5,      WUEMR10,WUESR10,Reserved    ,Int_WKO101  ,IER13,ISR13//  WUI53_GPB0  INT106
+//WU102,    BIT6,      WUEMR10,WUESR10,Reserved    ,Int_WKO102  ,IER13,ISR13//  WUI54_GPB1  INT107
+//WU103,    BIT7,      WUEMR10,WUESR10,Reserved    ,Int_WKO103  ,IER13,ISR13//  WUI55_GPB3  INT108
+
+
+//WU104,    BIT0,      WUEMR11,WUESR11,Reserved    ,Int_WKO104, IER13, ISR13//  WUI56_GPB5  INT109 
+//WU105,    BIT1,      WUEMR11,WUESR11,Reserved    ,Int_WKO105, IER13, ISR13//  WUI57_GPB6  INT110 
+//WU106,    BIT2,                                                           //  Reserved    None
+//WU107,    BIT3,      WUEMR11,WUESR11,Reserved    ,Int_WKO107, IER14, ISR14//  WUI59_GPC1  INT112 
+//WU108,    BIT4,      WUEMR11,WUESR11,Reserved    ,Int_WKO108, IER14, ISR14//  WUI60_GPC3  INT113 
+//WU109,    BIT5,      WUEMR11,WUESR11,Reserved    ,Int_WKO109, IER14, ISR14//  WUI61_GPC5  INT114 
+//WU110,    BIT6,      WUEMR11,WUESR11,Reserved    ,Int_WKO110, IER14, ISR14//  WUI62_GPD3  INT115 
+//WU111,    BIT7,      WUEMR11,WUESR11,Reserved    ,Int_WKO111, IER14, ISR14//  WUI63_GPD4  INT116 
+
+//WU112,    BIT0,      WUEMR12,WUESR12,Reserved    ,Int_WKO112, IER14, ISR14//  WUI64_GPD5  INT117
+//WU113,    BIT1,      WUEMR12,WUESR12,Reserved    ,Int_WKO113, IER14, ISR14//  WUI65_GPD6  INT118
+//WU114,    BIT2,      WUEMR12,WUESR12,Reserved    ,Int_WKO114, IER14, ISR14//  WUI66_GPE4  INT119
+//WU115,    BIT3,      WUEMR12,WUESR12,Reserved    ,Int_WKO115, IER15, ISR15//  WUI67_GPG0  INT120
+//WU116,    BIT4,      WUEMR12,WUESR12,Reserved    ,Int_WKO116, IER15, ISR15//  WUI68_GPG1  INT121
+//WU117,    BIT5,      WUEMR12,WUESR12,Reserved    ,Int_WKO117, IER15, ISR15//  WUI69_GPG2  INT122
+//WU118,    BIT6,      WUEMR12,WUESR12,Reserved    ,Int_WKO118, IER15, ISR15//  WUI70_GPG6  INT123
+//WU119,    BIT7,      WUEMR12,WUESR12,Reserved    ,Int_WKO119, IER15, ISR15//  WUI71_GPI0  INT124
+
+//WU120,    BIT0,      WUEMR13,WUESR13,Reserved    ,Int_WKO120, IER15, ISR15//  WUI72_GPI1  INT125
+//WU121,    BIT1,      WUEMR13,WUESR13,Reserved    ,Int_WKO121, IER15, ISR15//  WUI73_GPI2  INT126
+//WU122,    BIT2,      WUEMR13,WUESR13,Reserved    ,Int_WKO122, IER15, ISR15//  WUI74_GPI3  INT127
+//WU123,    BIT3,                                                           //  Reserved    None 
+//WU124,    BIT4,                                                           //  Reserved    None 
+//WU125,    BIT5,                                                           //  Reserved    None 
+//WU126,    BIT6,                                                           //  Reserved    None 
+//WU127,    BIT7,      WUEMR13,WUESR13,Reserved    ,Int_WKO127, IER18, ISR18//  WUI79_GPH7  INT148
+
+//WU128,    BIT0,      WUEMR14,WUESR14,Reserved    ,Int_WKO128, IER16, ISR16//  WUI80_GPJ0  INT128 
+//WU129,    BIT1,      WUEMR14,WUESR14,Reserved    ,Int_WKO129, IER16, ISR16//  WUI81_GPJ1  INT129 
+//WU130,    BIT2,                                                           //  Reserved    None 
+//WU131,    BIT3,      WUEMR14,WUESR14,Reserved    ,Int_WKO131, IER16, ISR16//  WUI83_GPJ3  INT131 
+//WU132,    BIT4,      WUEMR14,WUESR14,Reserved    ,Int_WKO132, IER16, ISR16//  WUI84_GPJ4  INT132 
+//WU133,    BIT5,      WUEMR14,WUESR14,Reserved    ,Int_WKO133, IER16, ISR16//  WUI85_GPJ5  INT133 
+//WU134,    BIT6,      WUEMR14,WUESR14,Reserved    ,Int_WKO134, IER16, ISR16//  WUI86_GPJ6  INT134 
+//WU135,    BIT7,      WUEMR14,WUESR14,Reserved    ,Int_WKO135, IER16, ISR16//  WUI87_GPJ7  INT135
+
+
+
 
 /*
  * The function of enable wakeup from battery plug-in/out
  */
+//WU22,     BIT2,      WUEMR2, WUESR2, Reserved    ,Int_WKO22  , IER2, ISR2 //  WUI2_GPC4   INT21
 void EnableBatteryWakeEvent(void)
 {
 	if (GetBat1Status())
@@ -206,9 +176,8 @@ void EnableBatteryWakeEvent(void)
 	}
 
 	WUESR2 = BIT2;					/* Write clear for WU_22 */
-	//SET_MASK(WUENR2, BIT2);         /* Enable WU_22 wakeup event */
-	ISR2 = BIT5;                    /* Write to clear for INT_21 */
-	SET_MASK(IER2,BIT5);            /* Enable INT_21interrupt */
+	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
+	SET_MASK(IER2,Int_WKO22);            /* Enable INT_21interrupt */
 }
 
 /*
@@ -216,8 +185,8 @@ void EnableBatteryWakeEvent(void)
  */
 void DisableBatteryWakeEvent(void)
 {
-	CLEAR_MASK(IER2,BIT5);          /* Disable INT_21 interrupt */
-	ISR2 = BIT5;                    /* Write to clear for INT_21 */
+	CLEAR_MASK(IER2,Int_WKO22);          /* Disable INT_21 interrupt */
+	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
 	//CLEAR_MASK(WUENR2, BIT2);       /* Disable WU_22 wakeup event */
 	WUESR2 = BIT2;					/* Write clear for WU_22 */
 }
@@ -278,6 +247,8 @@ void DisableIKBWakeEvent(void)
 /*
  * The function of enable wake from internal touchpad
  */
+//WU10,     BIT0,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  PS2CLK0     INT5
+//WU11,     BIT1,      WUEMR1, WUESR1, WUENR1      ,Int_WKINTAD, IER0, ISR0 //  PS2DAT0     INT5
 void EnableITPDWakeEvent(void)
 {
 	/* PS2 Interface */
@@ -287,26 +258,6 @@ void EnableITPDWakeEvent(void)
 		WUESR1 = BIT1;              /* Clear WU10 wakeup status */
 		WUENR1 |= BIT1;             /* Enable WU10 */
 	}
-
-	/* 5120 has no PS2 Channel 1 */
-#if 0
-
-	if (IS_MASK_SET(AuxFlags[1], DEVICE_IS_ATTACHED))   /* PS2-1 */
-	{
-		WUEMR1 |= BIT3;             /* PS2DAT1 */
-		WUESR1 = BIT3;              /* Clear WU12 wakeup status */
-		WUENR1 |= BIT3;             /* Enable WU12 */
-	}
-
-#endif
-
-	if (IS_MASK_SET(AuxFlags[2], DEVICE_IS_ATTACHED))   /* PS2-2 */
-	{
-		WUEMR1 |= BIT5;             /* PS2DAT2 */
-		WUESR1 = BIT5;              /* Clear WU14 wakeup status */
-		WUENR1 |= BIT5;             /* Enable WU14 */
-	}
-
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
 	SET_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
 }
@@ -322,25 +273,24 @@ void DisableITPDWakeEvent(void)
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
 }
 
-/*
- *
- */
+
 #if (HP_X360_MODEL)
+//WU102,    BIT6,      WUEMR10,WUESR10,Reserved   , Int_WKO102,  IER13,ISR13//  WUI54_GPB1  INT107
 void Enable_WakeFromDisableKB(void)
 {
 	WUESR10 = BIT6;            		/* Write clear for WU102 */
 
 	if (Read_DISABLEKB())
 	{
-		CLEAR_MASK(WUEMR10, BIT6);  /* wake-up Rising-edge WU102 for SUSB */
+		CLEAR_MASK(WUEMR10, BIT6);  /* wake-up Rising-edge WU102   */
 	}
 	else
 	{
-		SET_MASK(WUEMR10, BIT6);    /* wake-up Falling-edge WU102 for SUSB */
+		SET_MASK(WUEMR10, BIT6);    /* wake-up Falling-edge WU102   */
 	}
 
-	ISR13 = BIT3;       			/* clear int 107 for SUSB */
-	IER13|= BIT3;       			/* enable int 107 for SUSB */
+	ISR13 = Int_WKO102;       		
+	IER13|= Int_WKO102;       		
 }
 
 /*
@@ -348,8 +298,8 @@ void Enable_WakeFromDisableKB(void)
  */
 void Disable_WakeFromDisableKB(void)
 {
-	CLEAR_MASK(IER13,BIT3);
-	ISR13=BIT3;
+	CLEAR_MASK(IER13,Int_WKO102);
+	ISR13=Int_WKO102;
 	WUESR10 = BIT6;
 }
 #endif
@@ -357,11 +307,11 @@ void Disable_WakeFromDisableKB(void)
 /*
  * The function of enable wake from SLP_S3#
  */
+//WU73,     BIT3,      WUEMR7, WUESR7, Reserved   , Int_WKO73   ,IER9, ISR9 //  WUI27_GPE3  INT75
 void EnableSLP_S3WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
 	WUESR7 = BIT3;
-	//WUENR7 |= BIT3;
 
 	if (Read_SUSB())
 	{
@@ -372,8 +322,8 @@ void EnableSLP_S3WakeEvent(void)
 		CLEAR_MASK(WUEMR7, BIT3);  /* wake-up Rising-edge WU99 for SUSB */
 	}
 
-	ISR9 = BIT3;
-	IER9|= BIT3;
+	ISR9 = Int_WKO73;
+	IER9|= Int_WKO73;
 #endif
 }
 
@@ -383,8 +333,8 @@ void EnableSLP_S3WakeEvent(void)
 void DisableSLP_S3WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
-	CLEAR_MASK(IER9,BIT3);
-	ISR9=BIT3;
+	CLEAR_MASK(IER9,Int_WKO73);
+	ISR9=Int_WKO73;
 	WUESR7= BIT3;
 #endif
 }
@@ -392,12 +342,11 @@ void DisableSLP_S3WakeEvent(void)
 /*
  * The function of enable wake from SLP_S4#
  */
+//WU20,     BIT0,      WUEMR2, WUESR2, Reserved    ,Int_WKO20  , IER0, ISR0 //  WUI0_GPD0   INT1
 void EnableSLP_S4WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
 	WUESR2 = BIT0;
-	//WUENR2 |= BIT0;
-
 	if (Read_SUSC())
 	{
 		SET_MASK(WUEMR2, BIT0);     /* wake-up Falling-edge WU20 for SUSC */
@@ -406,9 +355,8 @@ void EnableSLP_S4WakeEvent(void)
 	{
 		CLEAR_MASK(WUEMR2, BIT0);   /* wake-up Rising-edge WU20 for SUSC */
 	}
-
-	ISR0 = BIT1;
-	IER0|= BIT1;
+	ISR0 = Int_WKO20;
+	IER0|= Int_WKO20;
 #endif
 }
 
@@ -418,9 +366,8 @@ void EnableSLP_S4WakeEvent(void)
 void DisableSLP_S4WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
-	CLEAR_MASK(IER0,BIT1);
-	ISR0=BIT1;
-	//CLEAR_MASK(WUENR2, BIT0);
+	CLEAR_MASK(IER0,Int_WKO20);
+	ISR0=Int_WKO20;
 	WUESR2 = BIT0;
 #endif
 }
@@ -428,6 +375,7 @@ void DisableSLP_S4WakeEvent(void)
 /*
  * The function of enable wake from HWPG
  */
+//WU89,     BIT1,      WUEMR9, WUESR9, Reserved   , Int_WKO89   ,IER10,ISR10//  WUI41_GPH5 INT86 
 void EnableHWPGWakeEvent(void)
 {
 	WUESR9 = BIT1;
@@ -442,8 +390,8 @@ void EnableHWPGWakeEvent(void)
 		CLEAR_MASK(WUEMR9, BIT1);   /* wake-up Rising-edge WU89 for HWPG */
 	}
 
-	ISR10 = BIT6;
-	IER10|= BIT6;
+	ISR10 = Int_WKO89;
+	IER10|= Int_WKO89;
 }
 
 /*
@@ -451,9 +399,8 @@ void EnableHWPGWakeEvent(void)
  */
 void DisableHWPGWakeEvent(void)
 {
-	CLEAR_MASK(IER10,BIT6);
-	ISR10=BIT6;
-	//CLEAR_MASK(WUENR9, BIT1);
+	CLEAR_MASK(IER10,Int_WKO89);
+	ISR10=Int_WKO89;
 	WUESR9 = BIT1;
 }
 
@@ -462,12 +409,13 @@ void DisableHWPGWakeEvent(void)
 /*
  * The function of enable wake from PD1 Alert
  */
+//WU85,     BIT5,      WUEMR8, WUESR8, Reserved   , Int_WKO85   ,IER11,ISR11//  WUI37_GPC0  INT93
 void EnablePD1AlertWakeEvent(void)
 {
 	WUESR8 = BIT5;;
 	SET_MASK(WUEMR8, BIT5);    		/* wake-up Falling-edge WU85 */
-	ISR11 = BIT5;
-	IER11|= BIT5;
+	ISR11 = Int_WKO85;
+	IER11|= Int_WKO85;
 }
 
 /*
@@ -475,8 +423,8 @@ void EnablePD1AlertWakeEvent(void)
  */
 void DisablePD1AlertWakeEvent(void)
 {
-	CLEAR_MASK(IER11,BIT5);
-	ISR11 = BIT5;
+	CLEAR_MASK(IER11,Int_WKO85);
+	ISR11 = Int_WKO85;
 	WUESR8 = BIT5;
 }
 
@@ -485,13 +433,14 @@ void DisablePD1AlertWakeEvent(void)
 /*
  * The function of enable wake from Power Button
  */
+//WU25,     BIT5,      WUEMR2, WUESR2, Reserved    ,Int_WKO25  , IER1, ISR1 //  PWRSW_GPB3  INT14
 void EnablePowerButtonWakeEvent(void)
 {
 	WUESR2 = BIT5;
 	//WUENR2 |= BIT5;
 	SET_MASK(WUEMR2, BIT5);    		/* wake-up Falling-edge WU115 */
-	ISR1 = BIT6;
-	IER1|= BIT6;
+	ISR1 = Int_WKO25;
+	IER1|= Int_WKO25;
 }
 
 /*
@@ -499,15 +448,15 @@ void EnablePowerButtonWakeEvent(void)
  */
 void DisablePowerButtonWakeEvent(void)
 {
-	GPCRB3 = INPUT;
-	CLEAR_MASK(IER1,BIT6); //
-	ISR1=BIT6;
+	CLEAR_MASK(IER1,Int_WKO25); //
+	ISR1=Int_WKO25;
 	WUESR2 = BIT5;
 }
 
 /*
  * The function of enable wake from AC Adapter plug-in/out
  */
+//WU114,    BIT2,      WUEMR12,WUESR12,Reserved   , Int_WKO114, IER14, ISR14//  WUI66_GPE4  INT119
 void EnableAdapterWakeEvent(void)
 {
 	WUESR12 = BIT2;
@@ -521,8 +470,8 @@ void EnableAdapterWakeEvent(void)
 		CLEAR_MASK(WUEMR12, BIT2);  /* wake-up Falling-edge WU115 */
 	}
 
-	ISR14 = BIT7;
-	IER14|= BIT7;
+	ISR14 = Int_WKO114;
+	IER14|= Int_WKO114;
 }
 
 /*
@@ -530,14 +479,15 @@ void EnableAdapterWakeEvent(void)
  */
 void DisableAdapterWakeEvent(void)
 {
-	CLEAR_MASK(IER14,BIT7);
-	ISR14=BIT7;
+	CLEAR_MASK(IER14,Int_WKO114);
+	ISR14=Int_WKO114;
 	WUESR12 = BIT2;
 }
 
 /*
  * The function of enable wake from Lid open/close
  */
+//WU102,    BIT6,      WUEMR10,WUESR10,Reserved   , Int_WKO102,  IER13,ISR13//  WUI54_GPB1  INT107
 void EnableLidWakeEvent(void)
 {
 	WUESR10 = BIT6;
@@ -551,8 +501,8 @@ void EnableLidWakeEvent(void)
 		SET_MASK(WUEMR10, BIT6);    /* 1 :  wake-up Falling-edge */
 	}
 
-	ISR13 = BIT3;
-	IER13|= BIT3;
+	ISR13 = Int_WKO102;
+	IER13|= Int_WKO102;
 }
 
 /*
@@ -560,53 +510,23 @@ void EnableLidWakeEvent(void)
  */
 void DisableLidWakeEvent(void)
 {
-	CLEAR_MASK(IER13,BIT3);
-	ISR13=BIT3;
+	CLEAR_MASK(IER13,Int_WKO102);
+	ISR13=Int_WKO102;
 	WUESR10 = BIT6;
 }
 
-#if (EC_ELPM_SUPPORT)
-/*
- * The function of enable wake from ELPM
- */
-void Enable_WakeFromLPM_WAKE_EC(void)
-{
-	WUESR10 = BIT5;
-
-	if (IS_LPM_WAKE_EC_ON()) 		/* is LPM_WAKE_EC low */
-	{
-		CLEAR_MASK(WUEMR10, BIT5);  /* 0 :  wake-up Rising-edge */
-	}
-	else
-	{
-		SET_MASK(WUEMR10, BIT5);    /* 1 :  wake-up Falling-edge */
-	}
-
-	ISR13 = BIT2;
-	IER13|= BIT2;
-}
-
-/*
- * The function of disable wake from ELPM
- */
-void Disable_WakeFromLPM_WAKE_EC(void)
-{
-	CLEAR_MASK(IER13,BIT2);
-	ISR13=BIT2;
-	WUESR10 = BIT5;
-}
-#endif /* (EC_ELPM_SUPPORT) */
 
 /*
  * The function of enable wake from Touchpad Interrupt
  */
+//WU88,     BIT0,      WUEMR9, WUESR9, Reserved   , Int_WKO88   ,IER10,ISR10//  WUI40_GPH4 INT85 
 void EnableITPIntWakeEvent(void)
 {
 	u8TP_WAKE_STATUS = 0;
 	WUESR9 = BIT0;
 	SET_MASK(WUEMR9, BIT0);    	/* 1 :  wake-up Falling-edge */
-	ISR10 = BIT5;
-	IER10|= BIT5;
+	ISR10 = Int_WKO88;
+	IER10|= Int_WKO88;
 }
 
 /*
@@ -614,8 +534,8 @@ void EnableITPIntWakeEvent(void)
  */
 void DisableITPIntWakeEvent(void)
 {
-	CLEAR_MASK(IER10,BIT5); //
-	ISR10=BIT5;
+	CLEAR_MASK(IER10,Int_WKO88); //
+	ISR10=Int_WKO88;
 	WUESR9 = BIT0;
 }
 
@@ -668,6 +588,7 @@ void Monitor_S3_WakeSource(void)
 
 
 #if (LPCRST_WUI4_Support)
+//WU24,     BIT4,      WUEMR2, WUESR2, Reserved    ,Int_WKO24  , IER2, ISR2 //  WUI4_GPD2   INT17
 //------------------------------------------------------------------------------
 // The function of enabling WU4
 //------------------------------------------------------------------------------
@@ -678,10 +599,9 @@ void Enable_WUI4(void)
 	SET_MASK(WUEMR2, BIT4);     // Falling-edge trigger WUI4
 	WUESR2 = BIT4;
 	//SET_MASK(WUENR2, BIT4);     // Enable WUI4
-	SET_MASK(IELMR2, BIT1);     // Edge triggered
-	//SET_MASK(ISR2,BIT1);      // Write to clear WU4 interrupt
-	ISR2 = BIT1;                // Write to clear WU4 interrupt
-	SET_MASK(IER2,BIT1);        // Enable WU4 interrupt
+	SET_MASK(IELMR2, Int_WKO24);     // Edge triggered
+	ISR2 = Int_WKO24;                // Write to clear WU4 interrupt
+	SET_MASK(IER2,Int_WKO24);        // Enable WU4 interrupt
 }
 
 //------------------------------------------------------------------------------
@@ -691,15 +611,15 @@ void Disable_WUI4(void)
 {
 	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD2 = INPUT;
-	CLEAR_MASK(IER2,BIT1);      // Disable WU4 interrupt
-	//SET_MASK(ISR2,BIT1);      // Write to clear WU4 interrupt
-	ISR2 = BIT1;                // Write to clear WU4 interrupt
+	CLEAR_MASK(IER2,Int_WKO24);      // Disable WU4 interrupt
+	ISR2 = Int_WKO24;                // Write to clear WU4 interrupt
 	//CLEAR_MASK(WUENR2, BIT4);   // Disable WUI4
 	WUESR2 = BIT4;
 }
 #endif
 
 #if (PLTRST_WUI63_Support)
+//WU111,    BIT7,      WUEMR11,WUESR11,Reserved   , Int_WKO111, IER14, ISR14//  WUI63_GPD4  INT116
 //------------------------------------------------------------------------------
 // The function of enabling
 //------------------------------------------------------------------------------
@@ -709,9 +629,9 @@ void Enable_WUI63(void)
 	GPCRD4 = ALT;
 	SET_MASK(WUEMR11, BIT7);     // Falling-edge trigger WUI4
 	WUESR11 = BIT7;
-	SET_MASK(IELMR14, BIT4);     // Edge triggered
-	ISR14 = BIT4;                // Write to clear WU4 interrupt
-	SET_MASK(IER14,BIT4);        // Enable WU4 interrupt
+	SET_MASK(IELMR14, Int_WKO111);     // Edge triggered
+	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
+	SET_MASK(IER14,Int_WKO111);        // Enable WU4 interrupt
 }
 
 //------------------------------------------------------------------------------
@@ -721,11 +641,46 @@ void Disable_WUI63(void)
 {
 	CLEAR_MASK(u8EVT_Status1,LPCReset);
 	GPCRD4 = INPUT;
-	CLEAR_MASK(IER14,BIT4);      // Disable WU4 interrupt
-	ISR14 = BIT4;                // Write to clear WU4 interrupt
+	CLEAR_MASK(IER14,Int_WKO111);      // Disable WU4 interrupt
+	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
 	WUESR11 = BIT7;
 }
 #endif /* (PLTRST_WUI63_Support) */
+
+
+
+
+//WU42, 	BIT2,	   WUEMR4, WUESR4, WUENR4	  , Int_WKINTAD ,IER0, ISR0 //	LPC Access	INT5
+void Enable_HostAccess_Wake(void)
+{
+#if (ESPI_INTERFACE_SUPPORT)
+	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
+#endif
+	{
+		WUESR4 = BIT2;					// Clear WU42 wakeup status
+		WUENR4 |= BIT2; 				// Enable WU42
+		ISR0 = Int_WKINTAD; 			// Clear INT5 interrupt flag
+		SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
+	}
+
+}
+
+
+void Disable_HostAccess_Wake(void)
+{
+#if (ESPI_INTERFACE_SUPPORT)
+	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
+#endif
+	{
+		CLEAR_MASK(WUENR4, BIT2);				// Disable WU42
+		WUESR4 = BIT2;							// Clear WU42 wakeup status
+		CLEAR_MASK(IER0, Int_WKINTAD);			// Disable INT5
+		ISR0 = Int_WKINTAD; 					// Clear INT5 interrupt flag
+	}
+}
+
+
+
 
 /*
  *

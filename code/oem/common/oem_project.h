@@ -367,7 +367,6 @@
 #define HP_PWRBTN_RESET_RTC			TRUE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
-#define ITEMCU_UPDATE_SUPPORT       FALSE 	// True : Suooprt ITE IT5211FN-56A MCU to do "discrete AMP F/W update".
 #define HP_BLT_SUPPORT				TRUE
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
@@ -389,12 +388,17 @@
 #define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
 
 #ifdef CONFIG_ESPI_INTERFACE
-	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #else
-	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC/PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
 #endif
 
-#define PLTRST_WUI63_Support        FALSE   // True : PLT reset to WUI 4 (GPD4 = PLATFORM RESET)
+#ifdef CONFIG_ESPI_INTERFACE
+	#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+#else
+	#define PLTRST_WUI63_Support   	    FALSE   
+#endif
+
 #define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
 #define EC_EXTWD_SUPPORT       		FALSE   // True : Real time watch dog 2
 #define EC_DISABLE_SHUTDOWN         FALSE   // True : EC will check ICT_TEST pin to enable/disable software shutdown
@@ -672,6 +676,27 @@
 	#define UART_SMBUS_DEBUG	        FALSE
 #else
 	#define UART_SMBUS_DEBUG	        FALSE
+#endif
+
+
+
+/****************************************************************************
+
+ * PMIC FW UPDATE
+
+ ****************************************************************************/
+
+#define PMIC_FW_UPDATE					TRUE
+#if (PMIC_FW_UPDATE)
+#define PMIC_FW_UPDATE_MPS		 		FALSE
+#define PMIC_FW_UPDATE_UPI              FALSE 
+#define PMIC_FW_UPDATE_RICHTEK			FALSE 
+#define PMIC_FW_UPDATE_AOS				FALSE  
+#else
+#define PMIC_FW_UPDATE_MPS		 		FALSE
+#define PMIC_FW_UPDATE_UPI              FALSE 
+#define PMIC_FW_UPDATE_RICHTEK			FALSE 
+#define PMIC_FW_UPDATE_AOS				FALSE  
 #endif
 
 //-----------------------------------------------------------------------------
