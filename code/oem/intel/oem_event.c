@@ -319,9 +319,6 @@ UINT8 GetAC_Status(void)
 #if (TYPEC_PD_CHARGER)
 	new_state = 0;
 	new_state |= (IS_MASK_SET(u8Barrel_Status3,Adp_PowerSource));
-#if (PD_MULTI_PORT_SUPPORT)
-	new_state |= PD_get_PowerSource(FALSE,FALSE);
-#else
 
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
@@ -331,7 +328,6 @@ UINT8 GetAC_Status(void)
 		new_state |=(IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource));
 	}
 
-#endif
 #else /* (TYPEC_PD_CHARGER) */
 #if (HP_NEW_ACIN_FLOW)
 
@@ -664,9 +660,6 @@ UINT8 GetPSWStatus(void)
 	{
 		new_state = Read_NBSW();
 #if (TYPEC_PD_SUPPORT)
-#if (PD_MULTI_PORT_SUPPORT)
-		new_state |= PD_get_HPAltMode_SendPSW(new_state);
-#else
 #if ((TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && HP_ALT_MODE_SUPPORT)
 
 		if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
@@ -685,7 +678,6 @@ UINT8 GetPSWStatus(void)
 		}
 
 #endif
-#endif	/* (PD_MULTI_PORT_SUPPORT) */
 #endif	/* (TYPEC_PD_SUPPORT) */
 	}
 

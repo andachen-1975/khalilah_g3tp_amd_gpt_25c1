@@ -1489,13 +1489,7 @@ const struct _EvtTask EvtTaskTBL[] =
 {
 	//[*REG]            ,[Flag]         ,[Cunter]                   ,[Press Time]		,[Release_Time]	    ,[read_status]      ,[press]        ,[release]      ,[nochange]
 	{&u8EVT_Status1,Wait_PSW_Off,(UINT8 *) &PSW_DEBOUNCE,T_PSW_DEBOUNCE,T_PSW_DEBOUNCE,GetPSWStatus,PSWPressed,PSWReleased,PSWOverrided   },
-
-#if (TYPEC_PD_CHARGER)
 	{&u8Power_Flag1,adapter_pin,(UINT8 *) &ADP_DEBOUNCE,T_AC_DEBOUNCE,T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,AdpSourceCheck },
-#else
-	{&u8Power_Flag1,adapter_pin,(UINT8 *) &ADP_DEBOUNCE,T_AC_DEBOUNCE,T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,NullEvent      },
-#endif
-
 	{&u8BAT1_Status,bat_in			,(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE,T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
 
 #if (HP_X360_MODEL)
