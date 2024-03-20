@@ -624,6 +624,11 @@ void Hook_Timer500msEventA(void)
 			M1K_READ(0x80,0x000000,0x000802000,1024);
 			break;
 
+		case 0xE2:
+			//read eflash fast
+			ECIndirectFastRead(0,0,0,SPI_selection_internal,256,SPIBuffer);
+			break;
+
 		default:
 			u8Steven_Test0 = 0x00;
 			return;
