@@ -106,6 +106,7 @@ void Core_Initialization(void)
 	Init_Mouse();
 #endif
 	Init_Timers();
+	CheckResetSource();
 	Core_Init_Regs();
 	Core_Init_SMBus();
 	SPCTRL1 +=  P80LEN + ACP80 + ACP81;

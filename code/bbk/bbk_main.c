@@ -31,6 +31,8 @@ void OEM_BOOTBLOCK bbk_main(void)
 #ifdef PWRSW_8S_HWRST_SUPPORT   //
 	pwr_btn_hw_reset(PWRSW_8S_HWRST_SUPPORT);
 #endif
+	RSTStatus = RSTS;
+	SPCTRL4Status = SPCTRL4;
 	BBK_ChangePLLFrequency(ProjectPLLSetting);
 #ifdef BBK_PROTECT_SUPPORT
 	BBK_Mirror_SPITriState();//Tri state

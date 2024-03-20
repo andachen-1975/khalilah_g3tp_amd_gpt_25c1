@@ -662,7 +662,7 @@ typedef struct tmp_ptr
 #define bTMcount SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x25)
 #define diode_key SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x26)	/*REMOVE CHK*/
 
-//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x27)
+#define	SPCTRL4Status	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x27)
 #define TEST_DBG_MIE     SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x28)
 #define TEST_DBG_Mstatus SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02 + 0x2C)
 #define TEST_DBG_EPC   	SD_ulong_32(0x00800100 + 0x30)

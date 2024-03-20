@@ -737,5 +737,66 @@ void Hook_ECExitFollowMode(void)
 }
 
 
+/*
+ * The function use detecting EC chip reset source for debug and store
+ * EC shutdown code
+ */
+void CheckResetSource(void)
+{
+	//move to before main_service
+	//#if (EC_ROM_LOG_SHUTDOWN_CODE)
+	//	DisableAllInterrupt();
+	//	OEM_ShutDownCauseReadBack();
+	//#endif
+	if (SPCTRL4Status&0x02)
+	{
+		/*
+		 * EC reset source is power button timeout
+		 */
+		ShutdownCauseFIFO(SC_ECPWRSWTimeOut);   	/* setup shutdown case */
+#if (HP_TWO_STEPS_RESET_TIMER)
+		u8HP_2nd_Reset_Time_Flag = 0;
+		SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
+#endif
+		return;
+	}
+
+	switch (RSTStatus&0x03)
+	{
+	case 0:
+	case 1:	/* VSTBY Power Up Reset or Warm Reset */
+		ShutdownCauseFIFO(SC_ECColdBoot);	/* setup shutdown case */
+		break;
+
+	case 2: /* Internal Watchdog Reset */
+		ShutdownCauseFIFO(SC_IntWatchDog);  /* setup shutdown case */
+		break;
+
+	case 3:	/* External Watchdog Reset */
+#if (HP_TWO_STEPS_RESET_TIMER)
+		if (BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_SET_SIGNATURE)
+		{
+			ShutdownCauseFIFO(SC_ExtWatchDog_by_PWR_BTN);  /* setup shutdown case */
+			u8HP_2nd_Reset_Time_Flag = 0;
+			SET_MASK(u8HP_2nd_Reset_Time_Flag,FIRST_RESET_TIMER_SET);
+		}
+		else
+		{
+			ShutdownCauseFIFO(SC_ExtWatchDog);	/* setup shutdown case */
+		}
+
+#else
+		ShutdownCauseFIFO(SC_ExtWatchDog);		/* setup shutdown case */
+#endif
+		break;
+	}
+
+#if (HP_TWO_STEPS_RESET_TIMER)
+	BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]=BRAM_CLR_SIGNATURE;
+#endif
+}
+
+
+
 /*-----------------------------------------------------------------------------
  * End of OEM_INIT.C */

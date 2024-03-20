@@ -2950,6 +2950,7 @@ void SystemStateManager(void)
 	}
 }
 
+#if 0
 /*
  * The function use detecting EC chip reset source for debug and store
  * EC shutdown code
@@ -3008,6 +3009,8 @@ void CheckResetSource(void)
 	BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]=BRAM_CLR_SIGNATURE;
 #endif
 }
+#endif
+
 
 /*
  * To assert S.B. power button 300ms
