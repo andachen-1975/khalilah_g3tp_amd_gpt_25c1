@@ -1236,13 +1236,13 @@ void LID_Open(void)
 		if (IS_MASK_CLEAR(u8Power_Flag2,quickweb_mode))
 		{
 			SET_MASK(u8Sys_Wake_Source,lid_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+			#ifdef AMD_MODERNSTANDBY_S3
 			WakeUpReasonFIFO(u8Sys_Wake_Source);
 			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
-#else
+			#else
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton(T_MS_WAKE);
-#endif
+			#endif
 		}
 
 		LED_DimmingMode_Enable();

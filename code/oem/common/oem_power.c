@@ -1493,9 +1493,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
 
-	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	#ifdef AMD_MODERNSTANDBY_S3
+	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/*
 		 * Configure LED state in power on
@@ -1504,12 +1504,12 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_GPIO();
 		PWRLED1_ON();
 	}
-
-#else
+	#else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-#endif
+	#endif
+
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
@@ -3724,16 +3724,25 @@ void ThermistorHibernation(void)
 			{
 				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
 				{
+					/*
+					 * if use Prochot GPIO to reduce performance!!
+					 */
 					SET_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 				}
 				else if (u8Thermistor1_Temp <= u8Thm_Lid_Prochot_Off)
 				{
+					//--------------------------------------------
+					// if use Prochot GPIO to reduce performance!!
+					//--------------------------------------------
 					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 				}
 			}
 		}
 		else
 		{
+			/*
+			 * if use Prochot GPIO to reduce performance!!
+			 */
 			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 		}
 

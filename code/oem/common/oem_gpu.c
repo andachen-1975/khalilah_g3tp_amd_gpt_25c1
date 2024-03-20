@@ -587,9 +587,9 @@ void GpuDynamicBoostHandle(void)
 		{
 			SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
 			ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
-#if (PLATFORM_ID == AMD_PLATFORM)
+			#if (PLATFORM_ID == AMD_PLATFORM)
 			ClearWMISPLSetting();
-#endif
+			#endif
 		}
 		else if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_Rsoc >= NVDC_ON_CAP))
 				 && (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Otp)))
