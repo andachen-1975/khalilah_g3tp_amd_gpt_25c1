@@ -160,6 +160,7 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 void ITE_Flash_Utility(void)
 {
 	DisableAllInterrupt();  /* Disable all interrupt */
+	ec_select_internal_spi();
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
