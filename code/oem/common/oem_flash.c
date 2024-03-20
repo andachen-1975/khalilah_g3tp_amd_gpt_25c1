@@ -463,7 +463,7 @@ void ec_select_internal_spi(void)
 	CLEAR_MASK(FLHCTRL3R,BIT(3));   /* DISABLE FSPI */
 	SET_MASK(FLHCTRL3R, BIT(0));    /* SPI Pin Tri-State */
 	CLEAR_MASK(FLHCTRL3R,BIT(4));   /* Write Clear S/W mirror Code */
-	SET_MASK(HINSTC1, BIT(6));      /* Scan e-flash control byte and 16 byte Signature */
+	//SET_MASK(HINSTC1, BIT(6));      /* Scan e-flash control byte and 16 byte Signature */
 	SET_MASK(FLHCTRL3R,BIT(7));     /* Write Clear Mirror Code Dismatch. */
 }
 
