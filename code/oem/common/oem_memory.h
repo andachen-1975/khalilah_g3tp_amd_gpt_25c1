@@ -269,7 +269,7 @@ extern UINT8 *Tmp_XPntr1;
 /* SMBUS ch #2 control flag */
 #define u8SMBus2_Flag1          	ECMEM_U8(OEMRAM2+0x48)
 #define F_Poll_CPU					BIT0
-#define F_Poll_Thermal_IC1			BIT1
+//#define F_Poll_Thermal_IC1			BIT1
 #define F_Poll_IR_Sensor        	BIT2
 #define F_Poll_GPU		        	BIT3  /* For VGA temprature */
 #define F_Poll_GSensor_X        	BIT4
@@ -278,13 +278,21 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Poll_GSensor_Int      	BIT7
 
 #define u8SMBus2_Flag2          	ECMEM_U8(OEMRAM2+0x49)
-#define F_Poll_Thermal_IC2      	BIT7
+//#define F_Poll_Thermal_IC2      	BIT7
 
 #define u8SMBus2_Flag3          	ECMEM_U8(OEMRAM2+0x4A)
 #define u8SMBus2_Flag4          	ECMEM_U8(OEMRAM2+0x4B)
 
 /* SMBUS ch #3 control flag */
-//#define u8SMBus3_Flag1           ECMEM_U8(OEMRAM2+0x4C)
+#define u8SMBus3_Flag1              ECMEM_U8(OEMRAM2+0x4C)
+#define F_Poll_NCT7719_Local		BIT0
+#define F_Poll_NCT7719_Remote1		BIT1
+#define F_Poll_NCT7719_Remote1_L	BIT2
+#define F_Poll_NCT7719_Remote2		BIT3
+#define F_Poll_NCT7719_Remote2_L	BIT4
+#define F_Poll_G788_Remote			BIT5
+#define F_Poll_G788_Remote_L		BIT6
+
 //#define u8SMBus3_Flag2           ECMEM_U8(OEMRAM2+0x4D)
 //#define u8SMBus3_Flag3           ECMEM_U8(OEMRAM2+0x4E)
 //#define u8SMBus3_Flag4           ECMEM_U8(OEMRAM2+0x4F)
@@ -1501,6 +1509,9 @@ typedef struct _BAT_CSP_ExtInfo
 #define ThrmPassiveModeBK           BIT2
 #define DaulCoreThermalSensor       BIT3
 #define ThermStopService            BIT5
+#define ThmSensor1InitOK            BIT6
+#define ThmSensor2InitOK            BIT7
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ### 0x04C0 ~ 0x04CF ###
@@ -1552,8 +1563,10 @@ typedef struct _EVT_DEB_Data
 #define	u8CPU_Watt_Div				ECMEM_U8(OEMRAM4+0xD2)
 #define	u8Prochot_Duty				ECMEM_U8(OEMRAM4+0xD3)
 #define u8Thermal_Id                ECMEM_U8(OEMRAM4+0xD4)
+#define u8ThmSensorInitIndex_1		ECMEM_U8(OEMRAM4+0xD5)
+#define u8ThmSensorInitIndex_2		ECMEM_U8(OEMRAM4+0xD6)
 
-/* Free 0x04D5 ~ 0x04D9 */
+/* Free 0x04D7 ~ 0x04D9 */
 
 #define u16SBC_InCurr    	    	ECMEM_U16(OEMRAM4+0xDA)	/* (app) Charger Input Current */
 /* Free 0x04DB */

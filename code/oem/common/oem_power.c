@@ -1297,8 +1297,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #endif
 	{ PF_Read_HWPG,         10,     1,  },
 	{ PF_PECI_Enable,       10,     0,  },
-	{ ReadIRThermalID,      0,      0,  },
-	{ InitThermalChip,      0,      1,  },
+	{ ReadThmSensorID,      0,      0,  },
+	{ InitThmSensor1,       0,      1,  },
+	{ InitThmSensor2,       0,      1,  },
 	{ PF_VRON_ON,           150,    0,  },      // orignal
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
@@ -1358,6 +1359,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG,       	100,    1,  },
 	{ PF_PECI_Enable,      	10,     0,  },
 	{ PF_VRON_ON,         	150,    0,  },
+	{ ReadThmSensorID,		0,		0,	},
+	{ InitThmSensor1,		0,		1,	},
+	{ InitThmSensor2,		0,		1,	},
 	{ PF_ECPWROK_ON,        0,      0,  },
 	{ PF_PCH_PROCHOT_OFF,  	0,      0,  },
 	//{ PF_VOLMUTE_OFF,     0,      0,  },

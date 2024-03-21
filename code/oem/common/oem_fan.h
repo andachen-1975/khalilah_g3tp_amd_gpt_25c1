@@ -68,15 +68,6 @@
 #define TemperatureHP       	75      /* Temperature to high point 75'C */
 #define TemperatureTP       	85      /* Temperature to trip point 85'C */
 
-#define WaitThermalInitOK_TO 	100    /* timer base 1ms => waitting thermal init ok flag */
-
-/*
- * Thermal IC sensor define
- */
-#define G781_1_Addr 			0x9A
-#define G753_Addr   			0x90
-#define Read_Local  			0x00
-#define IR_Calipile_Addr 		0x0C
 /*
  * Fan control define
  */

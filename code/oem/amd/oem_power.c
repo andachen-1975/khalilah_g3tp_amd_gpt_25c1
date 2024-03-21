@@ -775,45 +775,45 @@ const sPowerSEQ  asPowerSEQpG3S5[]=
 	{ G3_Rtc_Reset_Complete,   	0,      0,  },
 };
 
-
 /*
  *  Do S5,S4 -> S0 power sequnce
  */
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
-	{ 0x0000, 							0,	  	0,	},	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF, 				0,    		0,  	},
-	{ PF_RVCC_ON, 					70,	  	0,  	},
-	{ PF_Check_ACPRESENT,				130,   	0, 	},
-	//{ Hook_SMIOFF, 		    			0,	  	0, 	},
-	//{ Hook_SCIOFF, 		    			0,	  	0, 	},
-	{ hook_seq_on_gpio1, 		    			0,	  	0, 	},
+	{ 0x0000,                   0,      0,  },	// Dummy step always in the top of tabel
+	{ PF_DNBSWON_OFF,           0,      0,  },
+	{ PF_RVCC_ON,               70,     0,  },
+	{ PF_Check_ACPRESENT,	  	130,    0,  },
+//	{ Hook_SMIOFF,              0,      0,  },
+//	{ Hook_SCIOFF,              0,      0,  },
+	{ hook_seq_on_gpio1,        0,	  	0, 	},
 
-	{ PF_PCH_PROCHOT_OFF,   			0,      	0, 	},
-	{ PF_DNBSWON_ON, 				80,    	0,  	},
+	{ PF_PCH_PROCHOT_OFF,       0,      0,  },
+	{ PF_DNBSWON_ON,           	80,    	0,  },
 #if (ESPI_INTERFACE_SUPPORT)
-	{ PF_INIT_PMIO, 					0,	  	0,  	},	//fox +20180627 for eSPI
+	{ PF_INIT_PMIO,             0,      0,  },
 #endif
-	{ PF_Read_SUSB, 					0,	  	1,  	},
-	{ PF_Read_SUSC, 					0,	  	1,  	},
-	{ PF_DNBSWON_OFF, 				0,	  	0, 	},
-	{ PF_SUSON_ON, 					1,	  	0,  	},
-	{ PF_LANPOWER_ON,       			0,      	0,	},
-	{ PF_USB_ON, 		    			4,	  	0,	},
-	{ PF_VOLMUTE_ON,					0,	  	0,	},
-	{ PF_MAINON_ON, 					10,	  	0,	},
-	//{ Hook_A20ON, 		    			0,	  	0,  	},
-	//{ Hook_KBRSTOFF, 					0,	  	0,  	},
-	{ hook_seq_on_gpio2, 					0,	  	0,  	},
-	{ PF_Read_HWPG, 					20,    	1,  	},
-	{ PF_Read_HWPG, 					90,    	1,  	},
-	//{ PF_Enable_HSPI,       			10,    	0,  	},
-	//{ ReadThermalID,        				90,    	0,  	},
-	{ PF_VRON_ON, 		    			150,  	0,  	},
-	//{ InitThermalChip,      				0,     		1,  	},
-	{ PF_ECPWROK_ON, 				15,   		0,  	},
-	{ Hook_Win_Vkey, 		 			1,     		0,  	},
-	{ S5_S0Variable, 	    				0,     		0,  	},	// always in the end of tabel
+	{ PF_Read_SUSB,             0,      1,  },
+	{ PF_Read_SUSC,             0,      1,  },
+	{ PF_DNBSWON_OFF,           0,      0,  },
+	{ PF_SUSON_ON,              1,      0,  },
+	{ PF_LANPOWER_ON,           0,      0,  },
+	{ PF_USB_ON,                4,      0,  },
+	{ PF_VOLMUTE_ON,            0,      0,  },
+	{ PF_MAINON_ON,            	10,     0,  },
+//	{ Hook_A20ON,               0,      0,  },
+//	{ Hook_KBRSTOFF,            0,      0,  },
+	{ hook_seq_on_gpio2,        0,      0,  },
+	{ PF_Read_HWPG,            	20,     1,  },
+	{ PF_Read_HWPG,            	90,     1,  },
+//	{ PF_Enable_HSPI,          	10,     0,  },
+	{ PF_VRON_ON,             	150,    0,  },
+	{ ReadThmSensorID,          0,      0,  },
+	{ InitThmSensor1,           0,      1,  },
+	{ InitThmSensor2,           0,      1,  },
+	{ PF_ECPWROK_ON,           	15,     0,  },
+	{ Hook_Win_Vkey,            1,      0,  },
+	{ S5_S0Variable,            0,      0,  },	// always in the end of tabel
 };
 
 /*
@@ -821,26 +821,23 @@ const sPowerSEQ  asPowerSEQS5S0[]=
  */
 const sPowerSEQ  asPowerSEQS0S5[]=
 {
-	{ 0x0000, 			    				0,		0,	},	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF, 	    			0,		0,  	},
-	//{ PF_Disable_HSPI,      			0,      	0,  	},
-	{ PF_ECPWROK_OFF, 	   			40,		0,  	},
-	//{ PF_VRON_OFF, 	        			5,		0,  	},					////for SKL power off sequence
-	{ PF_VRON_MAINON_POWEROFF, 		5,		0,  	},	//for SKL power off sequence
-	{ PF_LANPOWER_OFF,      			0,		0,  	},
-	{ PF_USB_OFF, 		   			10,		0,  	},
-	{ PF_MAINON_OFF, 	    			1,		0,  	},
-
-	{ hook_seq_off_gpio1,					0,		0,	},
-	{ hook_seq_off_gpio2,					0,		0,	},
-
-
-	{ PF_Check_ACPRESENT,   			0,      	0,  	},
-	{ PF_SUSON_OFF, 	    				0,		0,  	},
-	{ PF_PCH_PROCHOT_OFF,   			0,      	0,  	},
-	{ PF_RVCC_OFF, 	        				0,		0,  	},
-	{ PF_VOLMUTE_ON,	   				0,		0,  	},
-	{ S0_S5Variable, 	    				0,		0,  	},  	// always in the end of tabel
+	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
+	{ PF_DNBSWON_OFF,  		    0,      0,  },
+//	{ PF_Disable_HSPI,  	    0,      0,  },
+	{ PF_ECPWROK_OFF,   	   	40,     0,  },
+//	{ PF_VRON_OFF,      	    5,      0,  },
+	{ PF_VRON_MAINON_POWEROFF,	5,		0,	},
+	{ PF_LANPOWER_OFF,			0,		0,	},
+	{ PF_USB_OFF,			   	10,		0,	},
+	{ PF_MAINON_OFF, 			1,		0,	},
+	{ hook_seq_off_gpio1,		0,		0,	},
+	{ hook_seq_off_gpio2,		0,		0,	},
+	{ PF_Check_ACPRESENT,		0,		0,	},
+	{ PF_SUSON_OFF,				0,		0,  },
+	{ PF_PCH_PROCHOT_OFF,		0,      0,  },
+	{ PF_RVCC_OFF,				0,		0,  },
+	{ PF_VOLMUTE_ON,			0,		0,  },
+	{ S0_S5Variable,			0,		0,  },  // always in the end of tabel
 };
 
 /*
@@ -848,26 +845,27 @@ const sPowerSEQ  asPowerSEQS0S5[]=
  */
 const sPowerSEQ  asPowerSEQS3S0[]=
 {
-	{ 0x0000,							0,		0,		},	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF,				0,		0,		},
-	//	{ Hook_SMIOFF,						0,		0,		},
-	//	{ Hook_SCIOFF,						0,		0,	},
-	{ hook_seq_on_gpio1,				0,		0,		},
-	{ PF_VOLMUTE_ON,				0,		0,		},
-	{ PF_LANPOWER_ON,					0,			0,		},
-	{ PF_USB_ON,						5,		0,		},
-	{ PF_MAINON_ON, 					1,		0,		},
-	//	{ Hook_A20ON,						0,		0,		},
-	//	{ Hook_KBRSTOFF,					0,		0,		},
-	{ hook_seq_on_gpio1,					0,		0,		},
-	{ PF_Read_HWPG, 					0,		1,		},		// change timer from 110ms
-	//{ PF_Enable_HSPI, 				10, 		0,		},
-	{ PF_VRON_ON,					60, 	0,		},		// change time from 60ms  //@531400
-	{ PF_ECPWROK_ON,				0,			0,		},
-	{ PF_PCH_PROCHOT_OFF,			0,		0,	},
-	{ S3_S0Variable,						0,		0,		},	// always in the end of tabel
-
-
+	{ 0x0000,					0,		0,	},	// Dummy step always in the top of tabel
+	{ PF_DNBSWON_OFF,			0,		0,	},
+//	{ Hook_SMIOFF,				0,		0,	},
+//	{ Hook_SCIOFF,				0,		0,	},
+	{ hook_seq_on_gpio1,		0,		0,	},
+	{ PF_VOLMUTE_ON,			0,		0,	},
+	{ PF_LANPOWER_ON,			0,		0,	},
+	{ PF_USB_ON,				5,		0,	},
+	{ PF_MAINON_ON, 			1,		0,	},
+//	{ Hook_A20ON,				0,		0,	},
+//	{ Hook_KBRSTOFF,			0,		0,	},
+	{ hook_seq_on_gpio1,		0,		0,	},
+	{ PF_Read_HWPG, 			0,		1,	},
+//	{ PF_Enable_HSPI, 			10, 	0,	},
+	{ PF_VRON_ON,				60, 	0,	},
+	{ ReadThmSensorID,			0,		0,	},
+	{ InitThmSensor1,			0,		1,	},
+	{ InitThmSensor2,			0,		1,	},
+	{ PF_ECPWROK_ON,			0,		0,	},
+	{ PF_PCH_PROCHOT_OFF,		0,		0,	},
+	{ S3_S0Variable,			0,		0,	},	// always in the end of tabel
 };
 
 /*
@@ -875,27 +873,25 @@ const sPowerSEQ  asPowerSEQS3S0[]=
  */
 const sPowerSEQ  asPowerSEQS0S3[]=
 {
-	{ 0x0000, 			    		    0,		0,  	},	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF, 	    			0,		0,  	},
-	//{ PF_Disable_HSPI,      			0,      0,  	},
-	{ PF_ECPWROK_OFF, 	    			20,		0,  	},
-	{ PF_VOLMUTE_ON,       				0,	    0,  	},
-	{ PF_VRON_MAINON_POWEROFF, 		    10,		0,  	},	//for SKL power off sequence
-	{ PF_LANPOWER_OFF,      			0,		0,  	},
-	{ PF_USB_OFF, 		   			    10,		0,  	},
+	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
+	{ PF_DNBSWON_OFF, 	    	0,		0,  },
+//	{ PF_Disable_HSPI,      	0,      0,  },
+	{ PF_ECPWROK_OFF, 	    	20,		0,  },
+	{ PF_VOLMUTE_ON,       		0,	    0,  },
+	{ PF_VRON_MAINON_POWEROFF,	10,		0, 	},
+	{ PF_LANPOWER_OFF,      	0,		0, 	},
+	{ PF_USB_OFF,				10,		0,  },
 #ifdef AMD_MODERNSTANDBY_S3
-	{ PF_MAINON_OFF_S3,        			0,      0,      },
+	{ PF_MAINON_OFF_S3,    		0,      0,  },
 #else
-	{ PF_MAINON_OFF,                    0,      0,      },
+	{ PF_MAINON_OFF,            0,      0,  },
 #endif
-	{ PF_PCH_PROCHOT_OFF,   			0,      0,  	},
-	//	{ Hook_KBRSTON, 	    		    0,		0,  	},
-	//	{ Hook_A20OFF,          		    0,		0,  	},
-	{ hook_seq_off_gpio1, 	    		    0,		0,  	},
-	{ S0_S3Variable, 	   	 			0,		0,  	},  	// always in the end of tabel
+	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
+//	{ Hook_KBRSTON, 		    0,		0,  },
+//	{ Hook_A20OFF,      	    0,		0,  },
+	{ hook_seq_off_gpio1, 	    0,		0,  },
+	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel
 };
-
-
 
 
 /*

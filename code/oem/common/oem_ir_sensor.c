@@ -27,6 +27,7 @@
 	#define ECIR_RamDebug(x)   	{}
 #endif
 
+#if 0
 /*
  * SMSC/ Ti TMP007
  */
@@ -82,100 +83,146 @@ UINT8 InitThermalChip_TI_TMP007(void)
 
 	return (initOK);
 }
+#endif
 
 /*
- * Reading thermal Chip ID
+ * Reading thermal sensor ID
  */
-UINT8 ReadIRThermalID(void)
+UINT8 ReadThmSensorID(void)
 {
-#if (TEMP_SENSOR_SUPPORT)
-	UINT8 temp[2];
-	UINT8 counter;
-	UINT8 WRDATA = 0x80;
-	UINT8 RDDATA[6];
-	/* for IR sensor init use!! */
-	/* Enable SMBus interface 2 */
-	Set_EC_SMB_MODE(ThermalSMBusChannel,ALT);
-	DelayXms(5);
-	u8Thermal_Tbl_Index = 0x00;
-	u8Thermal_Id = 0x00;
-	//	u8Thermal_Pid = 0x00;
-
-	for (counter = 0x00; counter<3; counter++)
-	{
-		/* re-try three times */
-		if (bRWSMBus(ThermalSMBusChannel, SMbusRW, IRThermalAddr, TiManifactorID, &temp[0], 0))
-		{
-			/* Check TI_TMP007 */
-			u8Thermal_Id = temp[1];
-			break;
-		}
-		else if (I2CCompatibleWrite2Read(SMbusCh2,0x20,1,&WRDATA,6,&RDDATA[0]))
-		{
-			/* Check Oti IR Chip */
-			u8Thermal_Id = 90;
-			break;
-		}
-	}
-
-	if (u8Thermal_Id==0x49)
-	{
-		for (counter = 0x00; counter<3; counter++)
-		{
-			/* re-try three times */
-			if (bRWSMBus(ThermalSMBusChannel, SMbusRW, IRThermalAddr, TiDeviceID, &temp[0], 0))
-			{
-				//u8Thermal_Pid =  temp[1];
-				break;
-			}
-		}
-	}
-	else if (u8Thermal_Id==90)
-	{
-	}
-	else
-	{
-		u8Thermal_Id = 55;
-	}
-
+	// To Detect Thermal Sensor ID
+#if (TEMP_SENSOR_1_SUPPORT)
+	u8ThmSensorInitIndex_1 = 0;
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+	u8ThmSensorInitIndex_2 = 0;
 #endif
 	return 1;
 }
 
 /*
- * Initial thermal Chip for H/W function action
+ * Initial thermal sensor for H/W function action
  */
-UINT8 InitThermalChip(void)
+UINT8 InitThmSensor1(void)
 {
-#if (TEMP_SENSOR_SUPPORT)
-	UINT8 initOK = 0x00;
+#if (TEMP_SENSOR_1_SUPPORT)
+	UINT8 InitOK = 0x00;
 
-	if (u8Thermal_Id == 0x49)
-	{
-		/* enable for SuperHero */
-		initOK = InitThermalChip_TI_TMP007();
-	}
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-	else if (u8Thermal_Id == 90)
-	{
-		initOK = Oem_OtiIRInit();
-	}
-
-#endif
-	else
-	{
-		initOK = 1;
-	}
-
-	/* Thermal Init OK. */
-	return (initOK);
+	InitOK = InitThmSensorReg1();
+	return (InitOK);
 #else
-	//	SET_MASK(u8Thermal_Flag,ThermalInitOK);
-	/* Thermal Init OK. */
 	return (1);
 #endif
 }
+
+UINT8 InitThmSensor2(void)
+{
+#if (TEMP_SENSOR_2_SUPPORT)
+	UINT8 InitOK = 0x00;
+
+	InitOK = InitThmSensorReg2();
+	return (InitOK);
+#else
+	return (1);
+#endif
+}
+
+/*
+ * Thermal sensor register initial value
+ */
+#if (TEMP_SENSOR_1_SUPPORT)
+const sThermalInitTablt ThmSensorInitReg_1[]=
+{
+	{NCT7719_Addr,	NCT7719_ConversionRate_Cmd,	0x04,				1	},
+	{NCT7719_Addr,	NCT7719_Local_Trip_Cmd,		Disable_Trip_Point,	1	},
+	{NCT7719_Addr,	NCT7719_Remote1_Trip_Cmd,	Disable_Trip_Point,	1	},
+	{NCT7719_Addr,	NCT7719_Remote2_Trip_Cmd,	Disable_Trip_Point,	1	},
+};
+#endif
+
+#if (TEMP_SENSOR_2_SUPPORT)
+const sThermalInitTablt ThmSensorInitReg_2[]=
+{
+	{G788_Addr,		G788_ConversionRate_Cmd,	0x04,				1	},
+	{G788_Addr,		G753_Remotel_Trip_Cmd,		Disable_Trip_Point,	1	},
+};
+#endif
+
+#if (TEMP_SENSOR_1_SUPPORT)
+UINT8 InitThmSensorReg1(void)
+{
+	UINT8 InitOK = 0x00;
+
+	if (u8ThmSensorInitIndex_1 < (sizeof(ThmSensorInitReg_1)/sizeof(sThermalInitTablt)))
+	{
+		if (ThmSensorInitReg_1[u8ThmSensorInitIndex_1].R_Or_W == 0x01)
+		{
+			ECBTemp1 = ThmSensorInitReg_1[u8ThmSensorInitIndex_1].value;
+
+			if (bRWSMBus(ThmSensorSMBUSChannel, SMbusWB,
+						 ThmSensorInitReg_1[u8ThmSensorInitIndex_1].addr, ThmSensorInitReg_1[u8ThmSensorInitIndex_1].cmd, &ECBTemp1, 0))
+			{
+				u8ThmSensorInitIndex_1++;
+			}
+			else
+			{
+				InitOK = 0x01;
+				CLEAR_MASK(u8Thermal_Flag, ThmSensor1InitOK);
+				return (InitOK);
+			}
+		}
+		else
+		{
+			u8ThmSensorInitIndex_1++;
+		}
+	}
+	else
+	{
+		InitOK = 0x01;
+		SET_MASK(u8Thermal_Flag, ThmSensor1InitOK);
+	}
+
+	return (InitOK);
+}
+#endif
+
+#if (TEMP_SENSOR_2_SUPPORT)
+UINT8 InitThmSensorReg2(void)
+{
+	UINT8 InitOK = 0x00;
+
+	if (u8ThmSensorInitIndex_2 < (sizeof(ThmSensorInitReg_2)/sizeof(sThermalInitTablt)))
+	{
+		if (ThmSensorInitReg_2[u8ThmSensorInitIndex_2].R_Or_W == 0x01)
+		{
+			ECBTemp1 = ThmSensorInitReg_2[u8ThmSensorInitIndex_2].value;
+
+			if (bRWSMBus(ThmSensorSMBUSChannel, SMbusWB,
+						 ThmSensorInitReg_2[u8ThmSensorInitIndex_2].addr, ThmSensorInitReg_2[u8ThmSensorInitIndex_2].cmd, &ECBTemp1, 0))
+			{
+				u8ThmSensorInitIndex_2++;
+			}
+			else
+			{
+				InitOK = 0x01;
+				CLEAR_MASK(u8Thermal_Flag, ThmSensor2InitOK);
+				return (InitOK);
+			}
+		}
+		else
+		{
+			u8ThmSensorInitIndex_2++;
+		}
+	}
+	else
+	{
+		InitOK = 0x01;
+		SET_MASK(u8Thermal_Flag, ThmSensor2InitOK);
+	}
+
+	return (InitOK);
+}
+#endif
 
 #ifdef Support_IR_Thml
 const UINT8 IrString[] =

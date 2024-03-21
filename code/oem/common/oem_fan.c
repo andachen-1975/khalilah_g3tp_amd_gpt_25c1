@@ -1719,8 +1719,25 @@ void TemperaturChangeQevent(void)
  */
 void ReadThermalIC(void)
 {
-	SET_MASK(u8SMBus2_Flag2, F_Poll_Thermal_IC2);
-	SET_MASK(u8SMBus2_Flag1, F_Poll_Thermal_IC1);
+	if (IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService))
+	{
+#if (TEMP_SENSOR_1_SUPPORT)
+
+		if (IS_MASK_SET(u8Thermal_Flag, ThmSensor1InitOK))
+		{
+			SET_MASK(u8SMBus3_Flag1, (F_Poll_NCT7719_Local | F_Poll_NCT7719_Remote1 | F_Poll_NCT7719_Remote1_L | F_Poll_NCT7719_Remote2 | F_Poll_NCT7719_Remote2_L));
+		}
+
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+
+		if (IS_MASK_SET(u8Thermal_Flag, ThmSensor2InitOK))
+		{
+			SET_MASK(u8SMBus3_Flag1, (F_Poll_G788_Remote | F_Poll_G788_Remote_L));
+		}
+
+#endif
+	}
 }
 
 #if (IR_SENSOR_SUPPORT)

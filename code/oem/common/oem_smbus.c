@@ -584,6 +584,67 @@ void Error_PollCPU(void)
 	CpuReadFailTask();
 }
 
+#if (TEMP_SENSOR_1_SUPPORT)
+void NCT7719_ReadLocal_OK(void)
+{
+}
+void NCT7719_ReadLocal_Fail(void)
+{
+}
+void NCT7719_ReadRemot1_OK(void)
+{
+}
+void NCT7719_ReadRemote1_Fail(void)
+{
+}
+void NCT7719_ReadRemot1_L_OK(void)
+{
+	if ((ThermalIC1_Float == 0x20) || (ThermalIC1_Float == 0x60) || (ThermalIC1_Float == 0xA0) || (ThermalIC1_Float == 0xE0))
+	{
+		ThermalIC1_Float -= 0x20;
+	}
+}
+void NCT7719_ReadRemote1_L_Fail(void)
+{
+}
+void NCT7719_ReadRemot2_OK(void)
+{
+}
+void NCT7719_ReadRemoe2_Fail(void)
+{
+}
+void NCT7719_ReadRemot2_L_OK(void)
+{
+	if ((ThermalIC2_Float == 0x20) || (ThermalIC2_Float == 0x60) || (ThermalIC2_Float == 0xA0) || (ThermalIC2_Float == 0xE0))
+	{
+		ThermalIC2_Float -= 0x20;
+	}
+}
+void NCT7719_ReadRemote2_L_Fail(void)
+{
+}
+#endif
+
+#if (TEMP_SENSOR_2_SUPPORT)
+void G788_ReadRemotel_OK(void)
+{
+}
+void G788_ReadRemotel_Fail(void)
+{
+}
+
+void G788_ReadRemotel_L_OK(void)
+{
+	if ((ThermalIC3_Float == 0x20) || (ThermalIC3_Float == 0x60) || (ThermalIC3_Float == 0xA0) || (ThermalIC3_Float == 0xE0))
+	{
+		ThermalIC3_Float -= 0x20;
+	}
+}
+void G788_ReadRemotel_L_Fail(void)
+{
+}
+#endif
+
 void HookWriteChgIC(void)
 {
 }
@@ -779,16 +840,6 @@ const SMBUS_COMMAND_SET SMBUS_CPU_SENSOR_TB[] =
 	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8Temp_CPU_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollCPU,	0x00	},
 };
 
-
-#if (TEMP_SENSOR_SUPPORT)
-const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_TB[] =
-{
-	{ Cmd_ReadByte, G753_Addr, Read_Local,   &u8G753_THM_Temp, F_Poll_Thermal_IC2,  &u8SMBus2_Flag2, Hook_PollThermal, Error_PollThermal,  0x00},
-	{ Cmd_ReadByte, G781_1_Addr, Read_Local, &u8G781_THM_Temp,  F_Poll_Thermal_IC1, &u8SMBus2_Flag1, Hook_PollThermal, Error_PollThermal,  0x00},
-};
-#endif
-
-
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
 {
 	/*  SMBus protocol  Addr        ID Index    Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
@@ -802,20 +853,40 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
 #if (VGA_TEMP_SENSOR_SUPPORT)
 	{smb_tb,	(void*) &SMBUS_VGA_TEMP_TB	,sizeof(SMBUS_VGA_TEMP_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif
-#if (TEMP_SENSOR_SUPPORT)
-	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_TB,sizeof(SMBUS_TEMP_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)   },
-#endif
-
 };
 
 //----------------------------------------------------------------------------
 // SMBus channe3 table
 //----------------------------------------------------------------------------
+#if (TEMP_SENSOR_1_SUPPORT)
+const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_1_TB[] =
+{
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_Cmd,	&ThermalIC1_Int,	F_Poll_NCT7719_Remote1,		&u8SMBus3_Flag1,	NCT7719_ReadRemot1_OK,		NCT7719_ReadRemote1_Fail,		0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_L_Cmd,	&ThermalIC1_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot1_L_OK,	NCT7719_ReadRemote1_L_Fail, 	0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_Cmd,	&ThermalIC2_Int,	F_Poll_NCT7719_Remote2,		&u8SMBus3_Flag1,	NCT7719_ReadRemot2_OK,		NCT7719_ReadRemoe2_Fail,		0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_L_Cmd,	&ThermalIC2_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot2_L_OK,	NCT7719_ReadRemote2_L_Fail, 	0x00	},
+};
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_2_TB[] =
+{
+	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_Cmd,		&ThermalIC3_Int,	F_Poll_G788_Remote,			&u8SMBus3_Flag1,	G788_ReadRemotel_OK,		G788_ReadRemotel_Fail,			0x00	},
+	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_L_Cmd, 	&ThermalIC3_Float,	F_Poll_G788_Remote_L,		&u8SMBus3_Flag1,	G788_ReadRemotel_L_OK,		G788_ReadRemotel_L_Fail,		0x00	},
+};
+#endif
+
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
 	{smb_tb,	(void*) &SMBUS_CH3_DBG_TB	,sizeof(SMBUS_CH3_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif
+#if (TEMP_SENSOR_1_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_1_TB,sizeof(SMBUS_TEMP_SENSOR_1_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_2_TB,sizeof(SMBUS_TEMP_SENSOR_2_TB)/sizeof(SMBUS_COMMAND_SET)   },
+#endif
+
 };
 
 //----------------------------------------------------------------------------

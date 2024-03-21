@@ -420,7 +420,8 @@
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
 #define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
-#define TEMP_SENSOR_SUPPORT      	FALSE   // True : Support thermal sensor
+#define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
+#define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
 #define IR_SENSOR_SUPPORT			FALSE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
