@@ -813,6 +813,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ InitThmSensor2,           0,      1,  },
 	{ PF_ECPWROK_ON,           	15,     0,  },
 	{ Hook_Win_Vkey,            1,      0,  },
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,		0,		0,	},
+#endif
 	{ S5_S0Variable,            0,      0,  },	// always in the end of tabel
 };
 
@@ -865,6 +868,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ InitThmSensor2,			0,		1,	},
 	{ PF_ECPWROK_ON,			0,		0,	},
 	{ PF_PCH_PROCHOT_OFF,		0,		0,	},
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,		0,		0,	},
+#endif
 	{ S3_S0Variable,			0,		0,	},	// always in the end of tabel
 };
 

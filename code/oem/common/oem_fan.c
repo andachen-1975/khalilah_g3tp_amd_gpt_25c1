@@ -842,7 +842,6 @@ void FanInitOn(void)
 	u8GPU_OTP_S4_Time = 0x00;
 	u16GPU_OTP_S5_Time = 0x00;
 	//FanTestCnt=0;
-	u8IR_Fail_Time = 0;
 }
 
 /*
@@ -879,8 +878,7 @@ void FanInitOff(void)
 	u8System_Temp=0x00;
 	u8CPU_TjMax = 0x00;
 	u8CPU_TjMax_Read_Time = 0x00;
-	u8IR_Fail_Time = 0;
-	CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
+	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK+ThmSensor1InitOK+ThmSensor1InitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
@@ -1740,32 +1738,6 @@ void ReadThermalIC(void)
 	}
 }
 
-#if (IR_SENSOR_SUPPORT)
-/*
- * Average IR Temperature
- */
-void IRTemperatureAVGStep(UINT8 TTemp)
-{
-	UINT8 i;
-	IR_8S_TempBuff[u8IR_8S_Index & 0x07] =TTemp;
-	u8IR_8S_Index++;
-
-	if (u8IR_8S_Index >= 0x08)
-	{
-		u8IR_8S_Index=0;
-		wTemp1=0;
-
-		for (i = 0; i <= 0x07; i++)
-		{
-			wTemp1+=IR_8S_TempBuff[i];
-		}
-
-		u8IR_8S_Temp=(UINT8)((wTemp1 >> 0x03));
-		u8IR_Sensor_Temp = u8IR_8S_Temp;
-	}
-}
-#endif
-
 /*
  * Calculature CPU average Temperature for thermal control
  */
@@ -2055,104 +2027,6 @@ void DoDptfIntEvent(void)
 	}
 }
 #endif
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-/*
- * Initialize OTI IR thermal IC
- */
-UINT8 Oem_OtiIRInit(void)
-{
-	SET_MASK(u8Thermal_Flag,ThermalInitOK);
-	return 1;
-}
-
-/*
- * Read OTI IR temperature
- */
-void Oem_ReadOtiIRTemperature(void)
-{
-	UINT8 WRDATA = 0x80;
-	UINT8 RDDATA[6];
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,1,&WRDATA,6,&RDDATA[0]))
-	{
-		if (RDDATA[2])
-		{
-			if (RDDATA[2]&0x80)
-			{
-				u8Ambient_Temp = 0;
-			}
-			else
-			{
-				u8Ambient_Temp = 100;
-			}
-		}
-		else
-		{
-			u8Ambient_Temp = (RDDATA[1]*256 + RDDATA[0]) / 200;
-		}
-
-		if (RDDATA[5])
-		{
-			if (RDDATA[5]&0x80)
-			{
-				u8Object_Temp = 0;
-			}
-			else
-			{
-				u8Object_Temp = 100;
-			}
-		}
-		else
-		{
-			u8IR_Sensor_Temp = (RDDATA[4]*256 + RDDATA[3]) / 200;
-		}
-
-		/* for debug use!! */
-		if (u8IR_Dbg_Temp!=0)
-		{
-			u8IR_Sensor_Temp = u8IR_Dbg_Temp;
-		}
-	}
-}
-
-/*
- * Set enter sleep mode of OTI IR thermal IC
- */
-void Oem_SetOtiIRSleep(void)
-{
-	UINT8 WRDATA[2];
-	WRDATA[0]= 0x0E;
-	WRDATA[1]= 0xC9;
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-	{
-		WRDATA[0]= 0x0F;
-		WRDATA[1]= 0x99;
-
-		if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-		{
-			SET_MASK(u8IR_Sensor_Ctrl,IRSleep);
-		}
-	}
-}
-
-/*
- * Set wakeup sleep mode of OTI IR thermal IC
- */
-void Oem_SetOtiIRWakeUp(void)
-{
-	UINT8 WRDATA[2];
-	WRDATA[0]= 0x0E;
-	WRDATA[1]= 0x00;
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-	{
-		CLEAR_MASK(u8IR_Sensor_Ctrl,IRSleep);
-	}
-}
-#endif
-
 
 /*
  * End

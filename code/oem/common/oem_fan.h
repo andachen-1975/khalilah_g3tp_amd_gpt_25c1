@@ -49,22 +49,6 @@
 #define ProductID           	0xFD
 #define ManifactorID        	0xFE
 
-#define Ti_Local_Temp       	0x01
-#define Ti_Config           	0x02
-#define Ti_Object_Temp      	0x03
-#define Ti_Reg_S0           	0x0a
-#define Ti_Reg_A1           	0x0b
-#define Ti_Reg_A2           	0x0c
-#define Ti_Reg_B0           	0x0d
-#define Ti_Reg_B1           	0x0e
-#define Ti_Reg_B2           	0x0f
-#define Ti_Reg_C2           	0x10
-#define Ti_Reg_TC0          	0x11
-#define Ti_Reg_TC1          	0x12
-
-#define TiDeviceID           	0x1f
-#define TiManifactorID       	0x1e
-
 #define TemperatureHP       	75      /* Temperature to high point 75'C */
 #define TemperatureTP       	85      /* Temperature to trip point 85'C */
 
@@ -208,22 +192,9 @@ extern void IRSensorWorkaround(void);
 	#endif
 #endif
 
-
-#if (IR_SENSOR_SUPPORT)
-	extern void IRTemperatureAVGStep(UINT8 TTemp);
-#endif
-
 #ifdef INTEL_DPTF_SUPPORT
 	extern void CheckDPTFdriver(void);
 	extern void DoDptfIntEvent(void);
-#endif
-
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-	extern BYTE Oem_OtiIRInit(void);
-	extern void Oem_ReadOtiIRTemperature(void);
-	extern void Oem_SetOtiIRSleep(void);
-	extern void Oem_SetOtiIRWakeUp(void);
 #endif
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)

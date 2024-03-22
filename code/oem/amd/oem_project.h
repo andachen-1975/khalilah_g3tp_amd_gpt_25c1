@@ -428,15 +428,7 @@
 #define BARREL_RTL_DX_SUPPORT		FALSE
 #define FAN_NOISE_SIGNAL_SUPPORT	FALSE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
-//----------------------------------------------
-#define NONE_IR_SENSOR				0
-#define TI_IR_SENSOR				1
-#define OST_IR_SENSOR				2
-#if (IR_SENSOR_SUPPORT)
-	#define IR_SENSOR_TYPE			OST_IR_SENSOR
-#else
-	#define IR_SENSOR_TYPE			NONE_IR_SENSOR
-#endif
+
 //-----------------------------------------------------------------------------
 // Battery
 //-----------------------------------------------------------------------------

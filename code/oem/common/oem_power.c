@@ -1305,6 +1305,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_ECPWROK_ON,        15,     0,  },
 	{ PF_GPIO33_ON,         0,      0,  },
 	{ PF_TopSwap_OFF,       0,      0,  },
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,	0,		0,	},
+#endif
 	{ S5_S0Variable,        0,      0,  },  // always in the end of tabel
 
 };
@@ -1365,6 +1368,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_ECPWROK_ON,        0,      0,  },
 	{ PF_PCH_PROCHOT_OFF,  	0,      0,  },
 	//{ PF_VOLMUTE_OFF,     0,      0,  },
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,	0,		0,	},
+#endif
 	{ S3_S0Variable,        0,      0,  },  // always in the end of tabel
 
 };

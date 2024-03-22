@@ -2371,7 +2371,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 			SetPL1PL2PL4_Buffer();
 		}
 
-#if (IR_SENSOR_SUPPORT)
+#if 0 //(IR_SENSOR_SUPPORT)		// NEED TO CHECK
 
 		if (!u8KBTPD_Ctrl12,kb_disable_by_sensor) //clamshell mode
 		{

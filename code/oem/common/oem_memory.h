@@ -270,7 +270,7 @@ extern UINT8 *Tmp_XPntr1;
 #define u8SMBus2_Flag1          	ECMEM_U8(OEMRAM2+0x48)
 #define F_Poll_CPU					BIT0
 //#define F_Poll_Thermal_IC1			BIT1
-#define F_Poll_IR_Sensor        	BIT2
+//#define F_Poll_IR_Sensor        	BIT2
 #define F_Poll_GPU		        	BIT3  /* For VGA temprature */
 #define F_Poll_GSensor_X        	BIT4
 #define F_Poll_GSensor_Y        	BIT5
@@ -393,8 +393,8 @@ extern UINT8 *Tmp_XPntr1;
 #define	u8GPU_Offset_Temp			ECMEM_U8(OEMRAM2+0x7D)
 #define u8GPU_Fan_THM_Temp      	ECMEM_U8(OEMRAM2+0x7E)
 #define u8System_Temp      			ECMEM_U8(OEMRAM2+0x7F)
-#define u16IR_Temp			    	ECMEM_U16(OEMRAM2+0x80)
-#define u8IR_Dbg_Temp  				ECMEM_U8(OEMRAM2+0x82)
+//#define u16IR_Temp			    	ECMEM_U16(OEMRAM2+0x80)
+//#define u8IR_Dbg_Temp  				ECMEM_U8(OEMRAM2+0x82)
 #define u8Fan1_Thm_Temp         	ECMEM_U8(OEMRAM2+0x83)
 #define u8Fan_Init_Value        	ECMEM_U8(OEMRAM2+0x84)
 #define u8CPU_Fan_Value         	ECMEM_U8(OEMRAM2+0x85)
@@ -1504,7 +1504,7 @@ typedef struct _BAT_CSP_ExtInfo
 /* Free 0x04BA ~ 0x04BE */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8Thermal_Flag    	        ECMEM_U8(OEMRAM4+0xBF)	/* (app) Thermal Flag */
-#define ThermalInitOK               BIT0
+#define IRSensorInitOK              BIT0
 #define ReadCPUError                BIT1
 #define ThrmPassiveModeBK           BIT2
 #define DaulCoreThermalSensor       BIT3
@@ -2107,7 +2107,7 @@ typedef struct _AMD_GPU_Data
 //#define u8BSHP_Debug 	        	ECMEM_U8(OEMRAM8+0x6B)
 #define u16Ship_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
 /* Free 0x086E ~ 0x0679  */
-#define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
+//#define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
 /* Free 0x087B ~ 0x067F  */
 
 
@@ -3347,31 +3347,111 @@ typedef struct _MBOX_SMBus
 #define MBox_SMBus_BCount       	uMBox_Smbus.u8Data_Len
 #define MBox_SMBus_Data         	uMBox_Smbus.u8Data_Buf
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0F69 ~ 0x0FC6 */
+/* Free 0x0F69 ~ 0x0F6F */
 
-/* ### 0x0FB0 ~ 0x0FC7 ###
- * IR Configuration / Data Variable
+/* ### 0x0F70 ~ 0x0FA7 ###
+ * IR Sensor Configuration / Data Variable
  */
+typedef struct _IR_Value
+{
+	UINT8   u8Version[2];			/* [0x71:0x70] */
+	UINT8	u8K_Value[2];			/* [0x73:0x72] */
+	UINT8	u8D_Value[2];			/* [0x75:0x74] */
+	UINT8	u8O_Value[2];			/* [0x77:0x76] */
+	UINT8	u8KL_Value[2];			/* [0x79:0x78] */
+	UINT8	u8Temp_Data_BK[6];		/* [0x7F:0x7A] */
+} U_IR_Value;
+#define uIR_Value					(*((U_IR_Value*)(OEMRAMF+0x70)))
+#define IR_Version					uIR_Value.u8Version
+#define IR_Kvalue					uIR_Value.u8K_Value
+#define IR_Dvalue					uIR_Value.u8D_Value
+#define IR_Ovalue					uIR_Value.u8O_Value
+#define IR_KLvalue					uIR_Value.u8KL_Value
+#define IR_Temp_Data_BK				uIR_Value.u8Temp_Data_BK
+
+#define u16IR_Access_Fail_Cnt		ECMEM_U16(OEMRAMF+0x80)
+#define u16IR_K_Value_Fail_Cnt		ECMEM_U16(OEMRAMF+0x82)
+#define u16IR_D_Value_Fail_Cnt		ECMEM_U16(OEMRAMF+0x84)
+#define u16IR_O_Value_Fail_Cnt		ECMEM_U16(OEMRAMF+0x86)
+#define u16IR_KL_Value_Fail_Cnt		ECMEM_U16(OEMRAMF+0x88)
+#define u16IR_Rst_Cnt				ECMEM_U16(OEMRAMF+0x8A)
+#define u8IR_Fail_Cnt				ECMEM_U8(OEMRAMF+0x8C)
+#define u8IR_Lock_Cnt				ECMEM_U8(OEMRAMF+0x8D)
+#define u8IR_Error_Status			ECMEM_U8(OEMRAMF+0x8E)
+#define IR_FW_VER_ERROR				BIT0
+#define WRITE_K_VALUE_FAIL			BIT1
+#define WRITE_D_VALUE_FAIL			BIT2
+#define WRITE_O_VALUE_FAIL			BIT3
+#define WRITE_KL_VALUE_FAIL			BIT4
+#define ACCESS_IR_FAIL				BIT5
+#define u8IR_Error_Status_1			ECMEM_U8(OEMRAMF+0x8F)
+#define IR_SENSOR_LOCKED			BIT0
+#define AMBIENT_ABNORMAL			BIT1
+#define OBJECT_ABNORMAL				BIT2
+
 typedef struct _IR_DATA
 {
-	UINT8   u8Data_Buf[8];			/* [0xB7:0xB0] - */
+	UINT8   u8Data_Buf[8];			/* [0x97:0x90] - */
 } U_IR_DATA;
-#define uIR_Data                	(*((U_IR_DATA * )(OEMRAMF+0xB0)))
+#define uIR_Data                	(*((U_IR_DATA * )(OEMRAMF+0x90)))
 #define	IR_8S_TempBuff				uIR_Data.u8Data_Buf
+#define	u8IR_8S_Index	    		ECMEM_U8(OEMRAMF+0x98)
+#define	u8IR_8S_Temp	        	ECMEM_U8(OEMRAMF+0x99)
+#define	u8Ambient_Temp	        	ECMEM_U8(OEMRAMF+0x9A)
+#define	u8Object_Temp	        	ECMEM_U8(OEMRAMF+0x9B)
+#define	u8IR_Debounce	        	ECMEM_U8(OEMRAMF+0x9C)
+#define	u8IR_Debounce2	        	ECMEM_U8(OEMRAMF+0x9D)
+#define u8IR_Sensor_Ctrl			ECMEM_U8(OEMRAMF+0x9E)
+#define DUMP_IR_RAW_DATA			BIT0
+#define IRSleep						BIT1
+#define u8IR_Service_Status			ECMEM_U8(OEMRAMF+0x9F)
+#define SET_PWR_ON_RESET			0x00
+#define READ_FW_VER_STEP1			0x01
+#define READ_FW_VER_STEP2			0x02
+#define READ_K_VALUE_STEP1			0x03
+#define READ_K_VALUE_STEP2			0x04
+#define WRITE_K_LSB_STEP1			0x05
+#define WRITE_K_LSB_STEP2			0x06
+#define WRITE_K_MSB_STEP1			0x07
+#define WRITE_K_MSB_STEP2			0x08
+#define READ_D_VALUE_STEP1			0x09
+#define READ_D_VALUE_STEP2			0x0A
+#define WRITE_D_LSB_STEP1			0x0B
+#define WRITE_D_LSB_STEP2			0x0C
+#define WRITE_D_MSB_STEP1			0x0D
+#define WRITE_D_MSB_STEP2			0x0E
+#define READ_O_VALUE_STEP1			0x0F
+#define READ_O_VALUE_STEP2			0x10
+#define WRITE_O_LSB_STEP1			0x11
+#define WRITE_O_LSB_STEP2			0x12
+#define WRITE_O_MSB_STEP1			0x13
+#define WRITE_O_MSB_STEP2			0x14
+#define READ_KL_VALUE_STEP1			0x15
+#define READ_KL_VALUE_STEP2			0x16
+#define WRITE_KL_LSB_STEP1			0x17
+#define WRITE_KL_LSB_STEP2			0x18
+#define WRITE_KL_MSB_STEP1			0x19
+#define WRITE_KL_MSB_STEP2			0x1A
+#define CHECK_IR_VALUE_DONE			0x1B
+#define READ_IR_SENSOR_TEMP			0x1C
+#define READ_IR_SENSOR_Sleep		0x1D
+#define READ_IR_SENSOR_WakeUp		0x1E
 
-#define	u8IR_8S_Index	    		ECMEM_U8(OEMRAMF+0xB8)
-#define	u8IR_8S_Temp	        	ECMEM_U8(OEMRAMF+0xB9)
-#define	u8IR_Temp	        		ECMEM_U8(OEMRAMF+0xBA)
-#define	u8KBDisable_InitCount   	ECMEM_U8(OEMRAMF+0xBB)
-#define	u8IR_GPU_OTP_Time       	ECMEM_U8(OEMRAMF+0xBC)
-#define u8Ambient_Temp	    		ECMEM_U8(OEMRAMF+0xBD)
-#define u8Object_Temp				ECMEM_U8(OEMRAMF+0xBE)
+#define	u8IR_WR_K_Cnt	    		ECMEM_U8(OEMRAMF+0xA0)
+#define	u8IR_WR_D_Cnt	    		ECMEM_U8(OEMRAMF+0xA1)
+#define	u8IR_WR_O_Cnt	    		ECMEM_U8(OEMRAMF+0xA2)
+#define	u8IR_WR_KL_Cnt	    		ECMEM_U8(OEMRAMF+0xA3)
+#define	u16Total_IR_WR_Cnt	    	ECMEM_U16(OEMRAMF+0xA4)
+#define	u8IR_GPU_OTP_Time       	ECMEM_U8(OEMRAMF+0xA6)
+#define	u8IR_Init_Proc				ECMEM_U8(OEMRAMF+0xA7)
+#define Init_Start					0x00
+#define Init_Done					0x5A
+#define Init_Fail					0xFE
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8IR_Sensor_Ctrl      		ECMEM_U8(OEMRAMF+0xBF)
-#define IRSleep                 	BIT0
-#define IRIsOTI                 	BIT7
+#define	u8KBDisable_InitCount   	ECMEM_U8(OEMRAMF+0xA8)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0FC0 ~ 0x0FC6 */
+/* Free 0x0FA9 ~ 0x0FC6 */
 
 /* ### 0x0FC8 ~ 0x0FF7 ###
  * Power Limit Control  Variable
@@ -3690,7 +3770,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8DC_Prochot_Time       	ECMEM_U8(OEMRAM11+0xE3)
 #define u16Sys_Hot_Time		    	ECMEM_U16(OEMRAM11+0xE4)
 #define u8thm_Skip_Time         	ECMEM_U8(OEMRAM11+0xE6)
-#define u8Thermal_Tbl_Index         ECMEM_U8(OEMRAM11+0xE7)
+//#define u8Thermal_Tbl_Index         ECMEM_U8(OEMRAM11+0xE7)
 #define	u8Thmister_Hot_Time	    	ECMEM_U8(OEMRAM11+0xE8)
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
 #define u8CPU_Prochot_Count	    	ECMEM_U8(OEMRAM11+0xEA)
@@ -3903,13 +3983,6 @@ typedef struct _EC_SMBus
 #define TLC59116_Addr       		BIT0    //0 : nck,  1:ack
 #define NXP9955B_Addr       		BIT1    //0 : nck,  1:ack
 #define NCT7362Y_Addr       		BIT2    //0 : nck,  1:ack
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	IRInitProc					ECMEM_U8(OEMRAM13+0x02)
-#define Init_Start					0x00
-#define Init_Done					0x5A
-#define Init_Fail					0xFE
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

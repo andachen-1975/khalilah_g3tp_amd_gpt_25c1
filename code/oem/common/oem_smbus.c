@@ -180,7 +180,7 @@ const THERMISTORTBL THERMISTOR_TEMP_TBL[]=
 void Hook_ChgCurrent(void)
 {
 	u16BAT1_Chg_Curr = u16BAT1_CC;
-#if (IR_SENSOR_SUPPORT && TYPEC_PD_CHARGER)
+#if 0 // (IR_SENSOR_SUPPORT && TYPEC_PD_CHARGER)	// NEED TO CHECK
 
 	if (u8Thermistor_Temp_Step <((sizeof(THERMISTOR_TEMP_TBL)/sizeof(Thermistor))-1))
 	{
@@ -474,48 +474,6 @@ void Hook_I2C_Ch2_IR_Calipile(void)
 {
 	//	I2C_CENTER_WR_BUFFER[0] = 0x11;
 }
-
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == TI_IR_SENSOR))
-void Read_IR_Sensor_OK(void)
-{
-	if (u8IR_Fail_Time != 0)
-	{
-		u8IR_Fail_Time = 0;
-	}
-
-	u8IR_Temp = (UINT8)(u16IR_Temp >> 7);
-	IRTemperatureAVGStep(u8IR_Temp);
-
-	/* for debug use!! */
-	if (u8IR_Dbg_Temp!=0)
-	{
-		u8IR_Sensor_Temp = u8IR_Dbg_Temp;
-	}
-}
-
-void Read_IR_Sensor_Fail(void)
-{
-	/*
-	 * dynamic change to board sensor
-	 * change to board sensor(thermistor)
-	 */
-	if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
-	{
-		if (++u8IR_Fail_Time >= 5)
-		{
-			CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
-			u8IR_Fail_Time = 0; //mark for debug
-			u8IR_Sensor_Temp = 0;
-			InitThermalTable2();    // re load fan table for board sensor use!!
-		}
-	}
-	else
-	{
-		u8IR_Sensor_Temp = 0;
-	}
-}
-#endif
 
 void Hook_I2C1_OK(void)
 {
@@ -816,16 +774,6 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[] =
 //----------------------------------------------------------------------------
 // SMBus channe2 table
 //----------------------------------------------------------------------------
-
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == TI_IR_SENSOR))
-const SMBUS_COMMAND_SET SMBUS_IR_TB[] =
-{
-	{ Cmd_ReadWord, IRThermalAddr,   Ti_Object_Temp, &u16IR_Temp,  F_Poll_IR_Sensor,   &u8SMBus2_Flag1,   Read_IR_Sensor_OK,  Read_IR_Sensor_Fail,    0x00},
-
-};
-#endif
-
 #if (VGA_TEMP_SENSOR_SUPPORT)
 const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
 {
@@ -833,8 +781,6 @@ const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
 
 };
 #endif
-
-
 const SMBUS_COMMAND_SET SMBUS_CPU_SENSOR_TB[] =
 {
 	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8Temp_CPU_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollCPU,	0x00	},
@@ -847,9 +793,6 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
 	{smb_tb,	(void*) &SMBUS_CH2_DBG_TB	,sizeof(SMBUS_CH2_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif
 	{smb_tb,	(void*) &SMBUS_CPU_SENSOR_TB,sizeof(SMBUS_CPU_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)   },
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == TI_IR_SENSOR))
-	{smb_tb,	(void*) &SMBUS_IR_TB			,sizeof(SMBUS_IR_TB)/sizeof(SMBUS_COMMAND_SET)   },
-#endif
 #if (VGA_TEMP_SENSOR_SUPPORT)
 	{smb_tb,	(void*) &SMBUS_VGA_TEMP_TB	,sizeof(SMBUS_VGA_TEMP_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif

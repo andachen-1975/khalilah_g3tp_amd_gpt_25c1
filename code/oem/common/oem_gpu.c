@@ -93,36 +93,36 @@ void GPUTempManager(void)
 void IRTempManager(void)
 {
 	/* F9 bit 7 not exe bellow */
-	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
+		if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
 		{
-			if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
+			if (IS_MASK_SET(u8Thermal_Flag, IRSensorInitOK))
 			{
 #ifdef HP_CONNECTEDSTANDBY
 
-				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
+				if ((!u8Host_CS_Flag) && (!u8Internal_CS_Flag))
 #endif
 				{
 #if (IR_SENSOR_SUPPORT)
 
-					if ((u8IR_Sensor_Temp>= 37) && (u8GPU_Temp>=75))
+					if ((u8IR_Sensor_Temp >= 37) && (u8GPU_Temp >= 75))
 					{
 						u8IR_GPU_OTP_Time++;
 
-						if (u8IR_GPU_OTP_Time>=30)
+						if (u8IR_GPU_OTP_Time >= 30)
 						{
 							u8IR_GPU_OTP_Time = 0;
-							SET_MASK(u8GPU_Event,ready_send_Q75);
+							SET_MASK(u8GPU_Event, ready_send_Q75);
 							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
 						}
 					}
 
 #endif
 
-					if (IS_MASK_SET(u8GPU_Event,ready_send_Q75) && u8GPU_Temp<=55)
+					if (IS_MASK_SET(u8GPU_Event, ready_send_Q75) && (u8GPU_Temp <= 55))
 					{
-						CLEAR_MASK(u8GPU_Event,ready_send_Q75);
+						CLEAR_MASK(u8GPU_Event, ready_send_Q75);
 						ECQEvent(Q_GPU_UNDER_TEMP_EVENT, SCIMODE_NORMAL);
 					}
 				}
@@ -131,24 +131,24 @@ void IRTempManager(void)
 			{
 #ifdef HP_CONNECTEDSTANDBY
 
-				if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
+				if ((!u8Host_CS_Flag) && (!u8Internal_CS_Flag))
 #endif
 				{
-					if ((u8Thermistor1_Temp>= 45) && (u8GPU_Temp>=75))
+					if ((u8Thermistor1_Temp >= 45) && (u8GPU_Temp >= 75))
 					{
 						u8IR_GPU_OTP_Time++;
 
-						if (u8IR_GPU_OTP_Time>=30)
+						if (u8IR_GPU_OTP_Time >= 30)
 						{
 							u8IR_GPU_OTP_Time = 0;
-							SET_MASK(u8GPU_Event,ready_send_Q75);
+							SET_MASK(u8GPU_Event, ready_send_Q75);
 							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
 						}
 					}
 
-					if (IS_MASK_SET(u8GPU_Event,ready_send_Q75) && u8GPU_Temp<=55)
+					if (IS_MASK_SET(u8GPU_Event, ready_send_Q75) && (u8GPU_Temp <= 55))
 					{
-						CLEAR_MASK(u8GPU_Event,ready_send_Q75);
+						CLEAR_MASK(u8GPU_Event, ready_send_Q75);
 						ECQEvent(Q_GPU_UNDER_TEMP_EVENT, SCIMODE_NORMAL);
 					}
 				}

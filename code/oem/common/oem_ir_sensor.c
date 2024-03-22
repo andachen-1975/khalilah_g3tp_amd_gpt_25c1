@@ -27,64 +27,6 @@
 	#define ECIR_RamDebug(x)   	{}
 #endif
 
-#if 0
-/*
- * SMSC/ Ti TMP007
- */
-const sThermalInitTablt TI_TMP007[]=
-{
-	{Ti_Reg_S0,0x3321,   1       },
-	{Ti_Reg_A1,0x0105,   1       },
-	{Ti_Reg_A2,0xFF9B,   1       },
-	{Ti_Reg_B0,0xFF3A,   1       },
-	{Ti_Reg_B1,0xFF72,   1       },
-	{Ti_Reg_B2,0x0553,   1       },
-	{Ti_Reg_C2,0x0000,   1       },
-	{Ti_Reg_TC0,0x0060,   1       },
-	{Ti_Reg_TC1,0x0000,   1       },
-};
-
-/*
- * Ti Thermal IC Initialize
- */
-UINT8 InitThermalChip_TI_TMP007(void)
-{
-	UINT8 initOK;
-	initOK=0x00;    /* pre-set */
-
-	if (u8Thermal_Tbl_Index<(sizeof(TI_TMP007)/sizeof(sThermalInitTablt)))
-	{
-		if (TI_TMP007[u8Thermal_Tbl_Index].R_Or_W == 0x01)
-		{
-			ECBTemp1 = TI_TMP007[u8Thermal_Tbl_Index].value>>8;		/* low byte */
-			ECBTemp2 = TI_TMP007[u8Thermal_Tbl_Index].value&0xFF;	/* high byte */
-
-			if (bRWSMBus(ThermalSMBusChannel, SMbusWW,
-						 IRThermalAddr, TI_TMP007[u8Thermal_Tbl_Index].cmd, &ECBTemp1, 0))
-			{
-				u8Thermal_Tbl_Index++;
-			}
-			else
-			{
-				initOK = 0x01;
-				return (initOK);
-			}
-		}
-		else
-		{
-			u8Thermal_Tbl_Index++;
-		}
-	}
-	else
-	{
-		initOK = 0x01;
-		SET_MASK(u8Thermal_Flag,ThermalInitOK);
-	}
-
-	return (initOK);
-}
-#endif
-
 /*
  * Reading thermal sensor ID
  */
@@ -224,135 +166,1070 @@ UINT8 InitThmSensorReg2(void)
 }
 #endif
 
-#ifdef Support_IR_Thml
-const UINT8 IrString[] =
+#if (IR_SENSOR_SUPPORT)
+
+void OST_IR_Sensor_Service(void)
 {
-	0xA0,0xA0
-};
+	UINT8 bSuccess = FALSE;
 
-#define IrSensor_Smb_ch 	SMbusCh2
-#define IrSensor_Smb_Addr 	0x18
-
-#define ADDW 				0x18
-#define ADDR 				0x19
-
-#define U0     				64357
-#define M      				172
-#define PTAT25 				13337
-#define nTemperatures 		26
-
-const UINT8 Temperatures[nTemperatures] =
-{
-	10,12,14,16,18,20,22,24,26,28,30,32,34,
-	36,38,40,42,44,46,48,50,52,54,56,58,60
-};
-
-const UINT32 Counts[nTemperatures] =
-{
-	6094453,6160067,6226982,6295215,6364782,
-	6435700,6507985,6581656,6656728,6733218,
-	6811144,6890523,6971372,7053709,7137551,
-	7222915,7309820,7398283,7488321,7579954,
-	7673198,7768072,7864595,7962784,8062657,8164234
-};
-
-UINT8 readByte(UINT8 add);
-UINT32 GetTobj(UINT32 valobj, UINT32 valamb);
-UINT32 GetTamb(UINT32 val);
-UINT32 Interpolate(UINT32 val, UINT8 invert);
-
-void ir_main(void)
-{
-	UINT32 r1 = 0;
-	UINT32 r2 = 0;
-	UINT32 r3 = 0;
-	UINT32 r3a = 0;
-	UINT32 r4 = 0;
-	bRWSMBus(IrSensor_Smb_ch,SMbusWB,0x00,0x04,00,0);
-	Delay1MS(1);
-	r1 = readByte(1);
-	r2 = readByte(2);
-	r3 = readByte(3);
-	r3a = r3;
-	r4 = readByte(4);
-	r1 = r1 << 9;
-	r2 = r2 << 1;
-	r3 = r3 >> 7;
-	r3a = (r3a & 0x7F) << 8;
-	tobj = r1 | r2 | r3;
-	tamb = r3a | r4;
-	getTamb = GetTamb(tamb) - 27315;
-	getTobj = GetTobj(tobj,tamb) - 27315;
-	mbyte = (getTobj >> 8) & 0xFF;
-	lbyte = getTobj & 0xFF;
-}
-
-void writeByte(UINT8 add, UINT8 dat)
-{
-	bRWSMBus(IrSensor_Smb_ch,SMbusWB,IrSensor_Smb_Addr,add,&dat,0);
-}
-
-UINT8 readByte(UINT8 add)
-{
-	UINT8 a = 0x00;
-
-	if (!bRWSMBus(IrSensor_Smb_ch,SMbusRB,IrSensor_Smb_Addr,add,&a,0));
-
+	if (u8IR_Debounce2)
 	{
-		SysRamDebug(add);
+		u8IR_Debounce2--;
 	}
-	return a;
-}
 
-UINT32 GetTobj(UINT32 valobj, UINT32 valamb)
-{
-	UINT32 valobj_corr;
-	UINT32 getTa;
-	UINT32 getInterpolate1;
-	getTa=GetTamb(valamb);
-	getInterpolate1 = Interpolate(getTa, 0);
-	valobj_corr = valobj*100 - U0*100 + getInterpolate1;
-	return Interpolate(valobj_corr, 1);
-}
-
-UINT32 GetTamb(UINT32 val)
-{
-	return (2500 + 27315 + (val - PTAT25) * 100 / M);
-}
-
-UINT32 Interpolate(UINT32 val, UINT8 invert)
-{
-	UINT32 val_high, val_low, result_high, result_low;
-	UINT8 ival;
-	ival = nTemperatures-2;
-
-	while (ival)
+	if (u8IR_Debounce > 0)
 	{
-		if (invert != 1)
+		if (--u8IR_Debounce != 0)
 		{
-			val_low = 27315+Temperatures[ival]*100;
-			val_high = 27315+Temperatures[ival+1]*100;
-			result_low = Counts[ival];
-			result_high = Counts[ival+1];
+			return;
+		}
+	}
+
+	switch (u8IR_Service_Status)
+	{
+	case SET_PWR_ON_RESET:
+		if (Set_OST_IR_Reset())
+		{
+			bSuccess = TRUE;
+			u8IR_Debounce = 20;	//OTI-602 request.
+			u8IR_Service_Status = READ_FW_VER_STEP1;
+		}
+
+		break;
+
+	case READ_FW_VER_STEP1:
+		if (Read_OST_IR_FW_Ver_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = READ_FW_VER_STEP2;
+		}
+
+		break;
+
+	case READ_FW_VER_STEP2:
+		if (Read_OST_IR_FW_Ver_Step2())
+		{
+			if ((IR_Version[0] == OST_IR_FW_VER_D1) && (IR_Version[1] == OST_IR_FW_VER_D2))
+			{
+				bSuccess = TRUE;
+				CLEAR_MASK(u8IR_Error_Status, IR_FW_VER_ERROR);
+				u8IR_Service_Status = READ_K_VALUE_STEP1;
+			}
+			else
+			{
+				SET_MASK(u8IR_Error_Status, IR_FW_VER_ERROR);
+			}
+		}
+
+		break;
+
+	case READ_K_VALUE_STEP1:
+		if (Read_OST_IR_KValue_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = READ_K_VALUE_STEP2;
+		}
+
+		break;
+
+	case READ_K_VALUE_STEP2:
+		if (Read_OST_IR_KValue_Step2())
+		{
+			bSuccess = TRUE;
+
+			if ((IR_Kvalue[0] == OST_IR_K_MSB) && (IR_Kvalue[1] == OST_IR_K_LSB))
+			{
+				CLEAR_MASK(u8IR_Error_Status, WRITE_K_VALUE_FAIL);
+				u8IR_Service_Status = READ_D_VALUE_STEP1;
+			}
+			else
+			{
+				// Oti sensor have write down life times (1000 times)
+				// Each init should finish at 6 times.
+				if ((u8IR_WR_K_Cnt < 6) && (u16Total_IR_WR_Cnt < 600))
+				{
+					// need to update K value
+					u8IR_Service_Status = WRITE_K_LSB_STEP1;
+					Set_OST_IR_Reset();
+					u8IR_Debounce = 10;
+				}
+				else
+				{
+					SET_MASK(u8IR_Error_Status, WRITE_K_VALUE_FAIL);
+					Set_To_Thermistor_Table();
+					ECIR_RamDebug(0x55);
+					ECIR_RamDebug(0x57);
+					u16IR_K_Value_Fail_Cnt++;
+				}
+			}
+		}
+
+		break;
+
+	case WRITE_K_LSB_STEP1:
+		if (Write_OST_IR_K_LSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_K_LSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_K_LSB_STEP2:
+		if (Write_OST_IR_K_LSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_K_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = WRITE_K_MSB_STEP1;
+		}
+
+		break;
+
+	case WRITE_K_MSB_STEP1:
+		if (Write_OST_IR_K_MSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_K_MSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_K_MSB_STEP2:
+		if (Write_OST_IR_K_MSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_K_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = READ_D_VALUE_STEP1;
+		}
+
+		break;
+
+	case READ_D_VALUE_STEP1:
+		if (Read_OST_IR_DValue_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = READ_D_VALUE_STEP2;
+		}
+
+		break;
+
+	case READ_D_VALUE_STEP2:
+		if (Read_OST_IR_DValue_Step2())
+		{
+			bSuccess = TRUE;
+
+			if ((IR_Dvalue[0] == OST_IR_D_MSB) && (IR_Dvalue[1] == OST_IR_D_LSB))
+			{
+				CLEAR_MASK(u8IR_Error_Status, WRITE_D_VALUE_FAIL);
+				//u8IR_Service_Status = READ_O_VALUE_STEP1;
+				u8IR_Service_Status = CHECK_IR_VALUE_DONE;
+			}
+			else
+			{
+				// Oti sensor have write down life times (1000 times)
+				// Each init should finish at 6 times.
+				if ((u8IR_WR_D_Cnt < 6) && (u16Total_IR_WR_Cnt < 600))
+				{
+					// need to update K value
+					u8IR_Service_Status = WRITE_D_LSB_STEP1;
+					Set_OST_IR_Reset();
+					u8IR_Debounce = 10;
+				}
+				else
+				{
+					SET_MASK(u8IR_Error_Status, WRITE_D_VALUE_FAIL);
+					Set_To_Thermistor_Table();
+					ECIR_RamDebug(0x55);
+					ECIR_RamDebug(0x58);
+					u16IR_D_Value_Fail_Cnt++;
+				}
+			}
+		}
+
+		break;
+
+	case WRITE_D_LSB_STEP1:
+		if (Write_OST_IR_D_LSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_D_LSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_D_LSB_STEP2:
+		if (Write_OST_IR_D_LSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_D_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = WRITE_D_MSB_STEP1;
+		}
+
+		break;
+
+	case WRITE_D_MSB_STEP1:
+		if (Write_OST_IR_D_MSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_D_MSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_D_MSB_STEP2:
+		if (Write_OST_IR_D_MSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_D_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			//u8IR_Service_Status = READ_O_VALUE_STEP1;
+			u8IR_Service_Status = CHECK_IR_VALUE_DONE;
+		}
+
+		break;
+
+#if 0	// OTI-602 not support
+
+	case READ_O_VALUE_STEP1:
+		if (Read_OST_IR_OValue_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = READ_O_VALUE_STEP2;
+		}
+
+		break;
+
+	case READ_O_VALUE_STEP2:
+		if (Read_OST_IR_OValue_Step2())
+		{
+			bSuccess = TRUE;
+
+			if ((IR_Ovalue[0] == OST_IR_O_MSB) && (IR_Ovalue[1] == OST_IR_O_LSB))
+			{
+				CLEAR_MASK(u8IR_Error_Status, WRITE_O_VALUE_FAIL);
+				u8IR_Service_Status = READ_KL_VALUE_STEP1;
+			}
+			else
+			{
+				// Oti sensor have write down life times (1000 times)
+				// Each init should finish at 6 times.
+				if ((u8IR_WR_O_Cnt < 6) && (u16Total_IR_WR_Cnt < 600))
+				{
+					// need to update K value
+					u8IR_Service_Status = WRITE_O_LSB_STEP1;
+					Set_OST_IR_Reset();
+					u8IR_Debounce = 10;
+				}
+				else
+				{
+					SET_MASK(u8IR_Error_Status, WRITE_O_VALUE_FAIL);
+					Set_To_Thermistor_Table();
+					ECIR_RamDebug(0x55);
+					ECIR_RamDebug(0x59);
+					u16IR_O_Value_Fail_Cnt++;
+				}
+			}
+		}
+
+		break;
+
+	case WRITE_O_LSB_STEP1:
+		if (Write_OST_IR_O_LSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_O_LSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_O_LSB_STEP2:
+		if (Write_OST_IR_O_LSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_O_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = WRITE_O_MSB_STEP1;
+		}
+
+		break;
+
+	case WRITE_O_MSB_STEP1:
+		if (Write_OST_IR_O_MSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_O_MSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_O_MSB_STEP2:
+		if (Write_OST_IR_O_MSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_O_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = READ_KL_VALUE_STEP1;
+		}
+
+		break;
+
+	case READ_KL_VALUE_STEP1:
+		if (Read_OST_IR_KLValue_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = READ_KL_VALUE_STEP2;
+		}
+
+		break;
+
+	case READ_KL_VALUE_STEP2:
+		if (Read_OST_IR_KLValue_Step2())
+		{
+			bSuccess = TRUE;
+
+			if ((IR_KLvalue[0] == OST_IR_KL_MSB) && (IR_KLvalue[1] == OST_IR_KL_LSB))
+			{
+				CLEAR_MASK(u8IR_Error_Status, WRITE_KL_VALUE_FAIL);
+				u8IR_Service_Status = CHECK_IR_VALUE_DONE;
+			}
+			else
+			{
+				// Oti sensor have write down life times (1000 times)
+				// Each init should finish at 6 times.
+				if ((u8IR_WR_KL_Cnt < 6) && (u16Total_IR_WR_Cnt < 600))
+				{
+					// need to update K value
+					u8IR_Service_Status = WRITE_KL_LSB_STEP1;
+					Set_OST_IR_Reset();
+					u8IR_Debounce = 10;
+				}
+				else
+				{
+					SET_MASK(u8IR_Error_Status, WRITE_KL_VALUE_FAIL);
+					Set_To_Thermistor_Table();
+					ECIR_RamDebug(0x55);
+					ECIR_RamDebug(0x5A);
+					u16IR_KL_Value_Fail_Cnt++;
+				}
+			}
+		}
+
+		break;
+
+	case WRITE_KL_LSB_STEP1:
+		if (Write_OST_IR_KL_LSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_KL_LSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_KL_LSB_STEP2:
+		if (Write_OST_IR_KL_LSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_KL_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = WRITE_KL_MSB_STEP1;
+		}
+
+		break;
+
+	case WRITE_KL_MSB_STEP1:
+		if (Write_OST_IR_KL_MSB_Step1())
+		{
+			bSuccess = TRUE;
+			u8IR_Service_Status = WRITE_KL_MSB_STEP2;
+		}
+
+		break;
+
+	case WRITE_KL_MSB_STEP2:
+		if (Write_OST_IR_KL_MSB_Step2())
+		{
+			bSuccess = TRUE;
+			u8IR_WR_KL_Cnt++;
+			u16Total_IR_WR_Cnt++;
+			u8IR_Service_Status = READ_K_VALUE_STEP1;		// read again
+		}
+
+		break;
+#endif	//OTI-602 not support.
+
+	case CHECK_IR_VALUE_DONE:
+		if (Set_OST_IR_Reset())
+		{
+			bSuccess = TRUE;
+			u8IR_Debounce = 20;
+			u8IR_Service_Status = READ_IR_SENSOR_TEMP;
+			u8IR_Init_Proc = Init_Done;
+		}
+
+		break;
+
+	case READ_IR_SENSOR_TEMP:
+		if (Read_OST_IR_Temp())
+		{
+			bSuccess = TRUE;
+			u8IR_Debounce = 20;
+			u8IR_Debounce2 = 11;
+		}
+
+		break;
+
+	case READ_IR_SENSOR_Sleep:
+		u8IR_Service_Status = READ_IR_SENSOR_WakeUp;
+		break;
+
+	case READ_IR_SENSOR_WakeUp:
+		if (IS_MASK_SET(u8IR_Sensor_Ctrl, IRSleep) && (!u8IR_Debounce2))
+		{
+			if (Oem_SetOtiIRWakeUp())
+			{
+				bSuccess = TRUE;
+				u8IR_Debounce = 20;
+				u8IR_Service_Status = READ_IR_SENSOR_TEMP;
+			}
+		}
+
+		break;
+
+	default:
+		break;
+	}
+
+	if (bSuccess)
+	{
+		u8IR_Fail_Cnt = 0;
+		CLEAR_MASK(u8IR_Error_Status, ACCESS_IR_FAIL);
+	}
+	else
+	{
+		if (++u8IR_Fail_Cnt >= 10)
+		{
+			SET_MASK(u8IR_Error_Status, ACCESS_IR_FAIL);
+			Set_To_Thermistor_Table();
+			ECIR_RamDebug(0x55);
+			ECIR_RamDebug(0x56);
+			ECIR_RamDebug(u8IR_Service_Status);
+			u16IR_Access_Fail_Cnt++;
+		}
+	}
+}
+
+UINT8 Init_OST_IR_Sensor(void)
+{
+	u8Thermal_Id = 90;
+	u8IR_Debounce = 20;
+	u8IR_Debounce2 = 0;
+	u16IR_Rst_Cnt = 0;
+	u8IR_WR_K_Cnt = 0;
+	u8IR_WR_D_Cnt = 0;
+	u8IR_WR_O_Cnt = 0;
+	u8IR_WR_KL_Cnt = 0;
+	u8IR_Fail_Cnt = 0;
+	SET_MASK(u8Thermal_Flag, IRSensorInitOK);
+	u8IR_Service_Status = SET_PWR_ON_RESET;
+	u8IR_Init_Proc = Init_Start;
+
+	return 1;
+}
+
+UINT8 Set_OST_IR_Reset(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x00;
+	I2C_WR_BUFFER[1] = 0x06;
+
+	// 0x00 0x06
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, I2C_WR_BUFFER[0], 1, &I2C_WR_BUFFER[1], 0, 0))
+	{
+		result = TRUE;
+	}
+
+#if 1	// Workaround: Force return TRUE since IR sensor will not respond ACK after send the reset command
+	result = TRUE;
+#endif
+	return result;
+}
+
+UINT8 Read_OST_IR_FW_Ver_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x74;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_FW_Ver_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x86;
+	I2C_WR_BUFFER[1] = 0x21;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 2, &IR_Version[0]))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+// K-Value
+UINT8 Read_OST_IR_KValue_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x30;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_KValue_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x86;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Kvalue[0]))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_K_LSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x31;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_K_LSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_K_LSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_K_MSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x30;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_K_MSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_K_MSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+// D-Value
+UINT8 Read_OST_IR_DValue_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x32;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_DValue_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x86;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Dvalue[0]))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_D_LSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x33;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_D_LSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_D_LSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_D_MSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x32;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_D_MSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_D_MSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+#if 0		// OTI-602 not support
+// O-Value
+UINT8 Read_OST_IR_OValue_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x34;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_OValue_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x86;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Ovalue[0]))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_O_LSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x35;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_O_LSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_O_LSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_O_MSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x34;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_O_MSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_O_MSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+// KL-Value
+UINT8 Read_OST_IR_KLValue_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x36;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_KLValue_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x86;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_KLvalue[0]))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_KL_LSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x37;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_KL_LSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_KL_LSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_KL_MSB_Step1(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x36;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Write_OST_IR_KL_MSB_Step2(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0F;
+	I2C_WR_BUFFER[1] = OST_IR_KL_MSB;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
+#endif
+
+void Oem_SetOtiIRSleep(void)
+{
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0xC9;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		I2C_WR_BUFFER[0] = 0x0F;
+		I2C_WR_BUFFER[1] = 0x99;
+
+		if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+		{
+			SET_MASK(u8IR_Sensor_Ctrl, IRSleep);
+			u8IR_Debounce = 20;
+			u8IR_Debounce2 = 11;
+			u8IR_Service_Status = READ_IR_SENSOR_Sleep;
+		}
+	}
+}
+
+UINT8 Oem_SetOtiIRWakeUp(void)
+{
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x0E;
+	I2C_WR_BUFFER[1] = 0x00;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 0, 0))
+	{
+		CLEAR_MASK(u8IR_Sensor_Ctrl, IRSleep);
+		result = TRUE;
+	}
+
+	return result;
+}
+
+UINT8 Read_OST_IR_Temp(void)
+{
+	UINT8 bSameValueCnt = 0;
+	UINT8 i, Temp_Float;
+	UINT8 result = FALSE;
+
+	I2C_WR_BUFFER[0] = 0x80;
+
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 6, &I2C_RD_BUFFER[0]))
+	{
+		for (i = 0; i < 6; i++)
+		{
+			if (IR_Temp_Data_BK[i] == I2C_RD_BUFFER[i])
+			{
+				bSameValueCnt++;
+			}
+
+			IR_Temp_Data_BK[i] = I2C_RD_BUFFER[i];
+
+			// For debug purpose
+			if (IS_MASK_SET(u8IR_Sensor_Ctrl, DUMP_IR_RAW_DATA))
+			{
+				ECIR_RamDebug(I2C_RD_BUFFER[i]);
+			}
+		}
+
+		//if ((bSameValueCnt >= 6) && IS_MASK_CLEAR(BL_toggle, CS_Leave_LED))			// 6 data are the same?
+		if ((bSameValueCnt >= 6) && ((!u8Host_CS_Flag) || (IS_MASK_SET(u8HP_WMI0, sys_screen_on))))			// 6 data are the same?
+		{
+			if (++u16IR_Rst_Cnt >= 300)		// Reset IR sensor if the data is the same 300 times (IR sensor maybe locked)
+			{
+				u16IR_Rst_Cnt = 0;
+				SET_MASK(u8IR_Error_Status_1, IR_SENSOR_LOCKED);
+				u8IR_Lock_Cnt++;
+				u8IR_Service_Status = CHECK_IR_VALUE_DONE;
+			}
 		}
 		else
 		{
-			val_low = Counts[ival];
-			val_high = Counts[ival+1];
-			result_low = 27315+Temperatures[ival]*100;
-			result_high = 27315+Temperatures[ival+1]*100;
+			u16IR_Rst_Cnt = 0;
+			CLEAR_MASK(u8IR_Error_Status_1, IR_SENSOR_LOCKED);
 		}
 
-		if (val_low <= val && val < val_high)
+		if (I2C_RD_BUFFER[2])
 		{
-			/* weighted mean or linear interpolation */
-			return (result_low + (val - val_low) * (result_high - result_low) / (val_high - val_low));
+			if (I2C_RD_BUFFER[2] & 0x80)
+			{
+				u8Ambient_Temp = 0;
+			}
+			else
+			{
+				u8Ambient_Temp = 100;	  // ???
+			}
+
+			SET_MASK(u8IR_Error_Status_1, AMBIENT_ABNORMAL);
+		}
+		else
+		{
+			CLEAR_MASK(u8IR_Error_Status_1, AMBIENT_ABNORMAL);
+			u8Ambient_Temp = (I2C_RD_BUFFER[1] * 256 + I2C_RD_BUFFER[0]) / 200;
 		}
 
-		ival--;
+		if (I2C_RD_BUFFER[5])
+		{
+			if (I2C_RD_BUFFER[5] & 0x80)
+			{
+				u8Object_Temp = 0;
+			}
+			else
+			{
+				u8Object_Temp = 100;	 // ???
+			}
+
+			SET_MASK(u8IR_Error_Status_1, OBJECT_ABNORMAL);
+		}
+		else
+		{
+			CLEAR_MASK(u8IR_Error_Status_1, OBJECT_ABNORMAL);
+			u8Object_Temp = (I2C_RD_BUFFER[4]*256 + I2C_RD_BUFFER[3]) / 200;
+#if (PLATFORM_ID == AMD_PLATFORM)
+#ifdef AMD_STT_V20
+			// Vanellope use two thermistor and one IR sensor for AMD STT 2.1
+			Thermistor3_Int = u8Object_Temp;
+			Temp_Float = ((I2C_RD_BUFFER[4]*256 + I2C_RD_BUFFER[3]) / 2) % 100;
+			//SysRamDebug(Temp_Float);
+			Thermistor3_Float = ChangeTMFloatFormat(Temp_Float);
+#endif
+#endif
+
+			if (u8Host_CS_Flag)
+			{
+				u8IR_Sensor_Temp = u8Object_Temp;
+			}
+			else
+			{
+				IRTemperatureAVGStep(u8Object_Temp);
+			}
+		}
+
+		// for debug use!!
+		if (u8IR_Temp_Debug != 0)
+		{
+			u8IR_Sensor_Temp = u8IR_Temp_Debug;
+		}
+
+		result = TRUE;
 	}
 
-	return 0;
+	return result;
 }
 
-#endif
+void Set_To_Thermistor_Table(void)
+{
+	u8Thermal_Id = 55;								// Change to thermistor if IR access fail or write K value fail
+	u8IR_Sensor_Temp = 0;							// Clear IR sensor temperature
+	u8IR_Init_Proc = Init_Fail;
+	CLEAR_MASK(u8Thermal_Flag, IRSensorInitOK);		// Clear IR sensor init OK flag
+	InitThermalTable1();
+	InitThermalTable2();
+}
+
+/*
+ * Average IR Temperature
+ */
+void IRTemperatureAVGStep(UINT8 TTemp)
+{
+	UINT8 i;
+	IR_8S_TempBuff[u8IR_8S_Index & 0x07] = TTemp;
+	u8IR_8S_Index++;
+
+	if (u8IR_8S_Index >= 0x08)
+	{
+		u8IR_8S_Index = 0;
+		wTemp1 = 0;
+
+		for (i = 0; i <= 0x07; i++)
+		{
+			wTemp1 += IR_8S_TempBuff[i];
+		}
+
+		u8IR_8S_Temp = (UINT8)((wTemp1 >> 0x03));
+		u8IR_Sensor_Temp = u8IR_8S_Temp;
+	}
+}
+
+#endif  /* (IRSensorSupport) */
+

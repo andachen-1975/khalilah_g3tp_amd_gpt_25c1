@@ -100,6 +100,9 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 			 * modified for may enter Doze when EC WRST
 			 */
 			&& IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_incharge)
+#if (IR_SENSOR_SUPPORT)
+			&& (!u8IR_Debounce2)
+#endif
 			&& IS_MASK_CLEAR(u8BAT1_Status,bat_low))
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
@@ -233,6 +236,14 @@ void ECEnterDeepDozeMode(void)
 	}
 	else
 	{
+#if (IR_SENSOR_SUPPORT)
+
+		if (IS_MASK_CLEAR(u8IR_Sensor_Ctrl, IRSleep))
+		{
+			Oem_SetOtiIRSleep();
+		}
+
+#endif
 		ECPrepareEnterDeepDozeMode();
 #if (EXT3_WAKE_SUPPORT)
 		ECPowerDownEnableExternalTimer3();
@@ -654,7 +665,19 @@ void CS_User_Absent(void)
 				{
 					return;
 				}
-
+#if 0	// NEED TO CHECK
+				// Clear CPU/IR average buffer index, to avoid fan active after resume.
+				bTemp8SIndex = 0;
+				CPU_8S_Temp = 0;
+				CPU_16S_Temp = 0;
+				CPU_64S_Temp = 0;
+				u8CPU_temp = 0;
+#if (IR_SENSOR_SUPPORT)
+				u8IR_8S_Index = 0;
+				u8IR_8S_Temp = 0;
+				u8IR_Sensor_Temp = 0;
+#endif
+#endif
 				u8CS_Absent_Status = 0x01;
 				Fan1FullOff();
 				Fan2FullOff();
@@ -825,10 +848,13 @@ void service_CsSpecial500ms()
 
 void service_CsSpecial50ms()
 {
-	//if (IR_Debounce)
-	//{
-	//	IR_Debounce--;
-	//}
+#if (IR_SENSOR_SUPPORT)
+	if (u8IR_Debounce)
+	{
+		u8IR_Debounce--;
+	}
+#endif
+
 	CS_User_Absent();
 	//Read Battery Info
 	ReadBatInCs();

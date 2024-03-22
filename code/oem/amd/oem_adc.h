@@ -81,7 +81,7 @@ extern void init_HW_VC_tablet_mode(void);
 extern void Thermistor1_ADC(void);
 extern void Thermistor2_ADC(void);
 extern void Thermistor3_ADC(void);
-
+extern UINT8 ChangeTMFloatFormat(UINT8 temp);
 
 #endif  //OEM_ADC_H
 /*-----------------------------------------------------------------------------

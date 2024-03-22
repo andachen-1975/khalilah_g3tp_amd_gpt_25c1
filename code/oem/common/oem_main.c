@@ -360,9 +360,22 @@ void Hook_Timer20msEventB(void)
  */
 void Hook_Timer50msEventA(void)
 {
+#if (IR_SENSOR_SUPPORT)
+	
+		if (SystemIsS0
+				&& IS_MASK_SET(u8Thermal_Flag, IRSensorInitOK)
+				&& IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService)
+				&& (u8Thermal_Id == 90))
+		{
+			OST_IR_Sensor_Service();
+		}
+	
+#endif
+
 #if (LIGHTING_CONTROL)
 
-	if (SystemIsS0 && (IRInitProc != Init_Start) && (LED_Init != Init_Done))
+	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
+	if (SystemIsS0 && (LED_Init != Init_Done))
 	{
 		KB_BL_4ZoneAddrScan();
 	}
@@ -1034,23 +1047,6 @@ void Hook_Timer1SecEventC(void)
 		/* read thermistor3 temp */
 		Thermistor3_ADC();
 #endif
-
-		if (IS_MASK_SET(u8Thermal_Flag,ThermalInitOK))
-		{
-			switch (u8Thermal_Id)
-			{
-			case 0x49 :
-				SET_MASK(u8SMBus2_Flag1,F_Poll_IR_Sensor);
-				break;
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-
-			case 0x90 :
-				/* read IR temp */
-				Oem_ReadOtiIRTemperature();
-				break;
-#endif
-			}
-		}
 	}
 
 	/* NCPP shutdown power on fucntion */
