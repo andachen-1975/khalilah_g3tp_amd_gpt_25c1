@@ -41,6 +41,7 @@ REM ***************************************************************************
 REM Clean build
 REM ***************************************************************************
 :CleanBuild
+call style.bat
 RMDIR .\misc\Obj /S /Q
 
 REM ***************************************************************************
@@ -174,6 +175,7 @@ ECHO.
 GOTO done
 
 :clear
+call style.bat
 del /q .\code\oem\*.c
 del /q .\code\oem\*.h
 del /q .\code\oem\amd\*.bak
