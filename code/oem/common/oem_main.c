@@ -361,17 +361,16 @@ void Hook_Timer20msEventB(void)
 void Hook_Timer50msEventA(void)
 {
 #if (IR_SENSOR_SUPPORT)
-	
-		if (SystemIsS0
-				&& IS_MASK_SET(u8Thermal_Flag, IRSensorInitOK)
-				&& IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService)
-				&& (u8Thermal_Id == 90))
-		{
-			OST_IR_Sensor_Service();
-		}
-	
-#endif
 
+	if (SystemIsS0
+			&& IS_MASK_SET(u8Thermal_Flag, IRSensorInitOK)
+			&& IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService)
+			&& (u8Thermal_Id == 90))
+	{
+		OST_IR_Sensor_Service();
+	}
+
+#endif
 #if (LIGHTING_CONTROL)
 
 	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
@@ -1075,9 +1074,9 @@ void Hook_Timer1MinEvent(void)
  */
 void service_OEM_1(void)
 {
-	#ifdef PM3_SUPPORT
+#ifdef PM3_SUPPORT
 	service_pm3();
-	#endif
+#endif
 }
 
 /*
@@ -1085,9 +1084,9 @@ void service_OEM_1(void)
  */
 void service_OEM_2(void)
 {
-	#ifdef PM4_SUPPORT
+#ifdef PM4_SUPPORT
 	service_pm4();
-	#endif
+#endif
 }
 
 /*
@@ -1437,10 +1436,10 @@ void ECAutoMation(void)
 							Oem_TriggerS5S0();
 						}
 					}
-					#ifdef AMD_MODERNSTANDBY_S3
-					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
-					#endif
 
+#ifdef AMD_MODERNSTANDBY_S3
+					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
+#endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();

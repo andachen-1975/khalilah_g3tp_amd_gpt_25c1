@@ -1493,9 +1493,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
+#ifdef AMD_MODERNSTANDBY_S3
 
-	#ifdef AMD_MODERNSTANDBY_S3
-	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/*
 		 * Configure LED state in power on
@@ -1504,12 +1504,12 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_GPIO();
 		PWRLED1_ON();
 	}
-	#else
+
+#else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-	#endif
-
+#endif
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif

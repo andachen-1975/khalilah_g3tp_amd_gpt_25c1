@@ -784,8 +784,8 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_DNBSWON_OFF,           0,      0,  },
 	{ PF_RVCC_ON,               70,     0,  },
 	{ PF_Check_ACPRESENT,	  	130,    0,  },
-//	{ Hook_SMIOFF,              0,      0,  },
-//	{ Hook_SCIOFF,              0,      0,  },
+	//	{ Hook_SMIOFF,              0,      0,  },
+	//	{ Hook_SCIOFF,              0,      0,  },
 	{ hook_seq_on_gpio1,        0,	  	0, 	},
 
 	{ PF_PCH_PROCHOT_OFF,       0,      0,  },
@@ -801,12 +801,12 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON,                4,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,            	10,     0,  },
-//	{ Hook_A20ON,               0,      0,  },
-//	{ Hook_KBRSTOFF,            0,      0,  },
+	//	{ Hook_A20ON,               0,      0,  },
+	//	{ Hook_KBRSTOFF,            0,      0,  },
 	{ hook_seq_on_gpio2,        0,      0,  },
 	{ PF_Read_HWPG,            	20,     1,  },
 	{ PF_Read_HWPG,            	90,     1,  },
-//	{ PF_Enable_HSPI,          	10,     0,  },
+	//	{ PF_Enable_HSPI,          	10,     0,  },
 	{ PF_VRON_ON,             	150,    0,  },
 	{ ReadThmSensorID,          0,      0,  },
 	{ InitThmSensor1,           0,      1,  },
@@ -826,9 +826,9 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,  		    0,      0,  },
-//	{ PF_Disable_HSPI,  	    0,      0,  },
+	//	{ PF_Disable_HSPI,  	    0,      0,  },
 	{ PF_ECPWROK_OFF,   	   	40,     0,  },
-//	{ PF_VRON_OFF,      	    5,      0,  },
+	//	{ PF_VRON_OFF,      	    5,      0,  },
 	{ PF_VRON_MAINON_POWEROFF,	5,		0,	},
 	{ PF_LANPOWER_OFF,			0,		0,	},
 	{ PF_USB_OFF,			   	10,		0,	},
@@ -850,18 +850,18 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 {
 	{ 0x0000,					0,		0,	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,			0,		0,	},
-//	{ Hook_SMIOFF,				0,		0,	},
-//	{ Hook_SCIOFF,				0,		0,	},
+	//	{ Hook_SMIOFF,				0,		0,	},
+	//	{ Hook_SCIOFF,				0,		0,	},
 	{ hook_seq_on_gpio1,		0,		0,	},
 	{ PF_VOLMUTE_ON,			0,		0,	},
 	{ PF_LANPOWER_ON,			0,		0,	},
 	{ PF_USB_ON,				5,		0,	},
 	{ PF_MAINON_ON, 			1,		0,	},
-//	{ Hook_A20ON,				0,		0,	},
-//	{ Hook_KBRSTOFF,			0,		0,	},
+	//	{ Hook_A20ON,				0,		0,	},
+	//	{ Hook_KBRSTOFF,			0,		0,	},
 	{ hook_seq_on_gpio1,		0,		0,	},
 	{ PF_Read_HWPG, 			0,		1,	},
-//	{ PF_Enable_HSPI, 			10, 	0,	},
+	//	{ PF_Enable_HSPI, 			10, 	0,	},
 	{ PF_VRON_ON,				60, 	0,	},
 	{ ReadThmSensorID,			0,		0,	},
 	{ InitThmSensor1,			0,		1,	},
@@ -881,7 +881,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 {
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
-//	{ PF_Disable_HSPI,      	0,      0,  },
+	//	{ PF_Disable_HSPI,      	0,      0,  },
 	{ PF_ECPWROK_OFF, 	    	20,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
 	{ PF_VRON_MAINON_POWEROFF,	10,		0, 	},
@@ -893,8 +893,8 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_MAINON_OFF,            0,      0,  },
 #endif
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
-//	{ Hook_KBRSTON, 		    0,		0,  },
-//	{ Hook_A20OFF,      	    0,		0,  },
+	//	{ Hook_KBRSTON, 		    0,		0,  },
+	//	{ Hook_A20OFF,      	    0,		0,  },
 	{ hook_seq_off_gpio1, 	    0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel
 };
@@ -1004,9 +1004,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8Power_Flag1,power_on);
+#ifdef AMD_MODERNSTANDBY_S3
 
-	#ifdef AMD_MODERNSTANDBY_S3
-	if(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/*
 		 * Configure LED state in power on
@@ -1015,11 +1015,11 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_GPIO();
 		PWRLED1_ON();
 	}
-	#else
+
+#else
 	PWRLED1_GPIO();
 	PWRLED1_ON();
-	#endif
-
+#endif
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif

@@ -49,7 +49,6 @@ UINT8 InitThmSensor1(void)
 {
 #if (TEMP_SENSOR_1_SUPPORT)
 	UINT8 InitOK = 0x00;
-
 	InitOK = InitThmSensorReg1();
 	return (InitOK);
 #else
@@ -61,7 +60,6 @@ UINT8 InitThmSensor2(void)
 {
 #if (TEMP_SENSOR_2_SUPPORT)
 	UINT8 InitOK = 0x00;
-
 	InitOK = InitThmSensorReg2();
 	return (InitOK);
 #else
@@ -390,7 +388,6 @@ void OST_IR_Sensor_Service(void)
 		}
 
 		break;
-
 #if 0	// OTI-602 not support
 
 	case READ_O_VALUE_STEP1:
@@ -635,14 +632,12 @@ UINT8 Init_OST_IR_Sensor(void)
 	SET_MASK(u8Thermal_Flag, IRSensorInitOK);
 	u8IR_Service_Status = SET_PWR_ON_RESET;
 	u8IR_Init_Proc = Init_Start;
-
 	return 1;
 }
 
 UINT8 Set_OST_IR_Reset(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x00;
 	I2C_WR_BUFFER[1] = 0x06;
 
@@ -661,7 +656,6 @@ UINT8 Set_OST_IR_Reset(void)
 UINT8 Read_OST_IR_FW_Ver_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x74;
 
@@ -676,7 +670,6 @@ UINT8 Read_OST_IR_FW_Ver_Step1(void)
 UINT8 Read_OST_IR_FW_Ver_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x86;
 	I2C_WR_BUFFER[1] = 0x21;
 
@@ -692,7 +685,6 @@ UINT8 Read_OST_IR_FW_Ver_Step2(void)
 UINT8 Read_OST_IR_KValue_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x30;
 
@@ -707,7 +699,6 @@ UINT8 Read_OST_IR_KValue_Step1(void)
 UINT8 Read_OST_IR_KValue_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x86;
 
 	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Kvalue[0]))
@@ -721,7 +712,6 @@ UINT8 Read_OST_IR_KValue_Step2(void)
 UINT8 Write_OST_IR_K_LSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x31;
 
@@ -736,7 +726,6 @@ UINT8 Write_OST_IR_K_LSB_Step1(void)
 UINT8 Write_OST_IR_K_LSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_K_LSB;
 
@@ -751,7 +740,6 @@ UINT8 Write_OST_IR_K_LSB_Step2(void)
 UINT8 Write_OST_IR_K_MSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x30;
 
@@ -766,7 +754,6 @@ UINT8 Write_OST_IR_K_MSB_Step1(void)
 UINT8 Write_OST_IR_K_MSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_K_MSB;
 
@@ -782,7 +769,6 @@ UINT8 Write_OST_IR_K_MSB_Step2(void)
 UINT8 Read_OST_IR_DValue_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x32;
 
@@ -797,7 +783,6 @@ UINT8 Read_OST_IR_DValue_Step1(void)
 UINT8 Read_OST_IR_DValue_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x86;
 
 	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Dvalue[0]))
@@ -811,7 +796,6 @@ UINT8 Read_OST_IR_DValue_Step2(void)
 UINT8 Write_OST_IR_D_LSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x33;
 
@@ -826,7 +810,6 @@ UINT8 Write_OST_IR_D_LSB_Step1(void)
 UINT8 Write_OST_IR_D_LSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_D_LSB;
 
@@ -841,7 +824,6 @@ UINT8 Write_OST_IR_D_LSB_Step2(void)
 UINT8 Write_OST_IR_D_MSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x32;
 
@@ -856,7 +838,6 @@ UINT8 Write_OST_IR_D_MSB_Step1(void)
 UINT8 Write_OST_IR_D_MSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_D_MSB;
 
@@ -873,7 +854,6 @@ UINT8 Write_OST_IR_D_MSB_Step2(void)
 UINT8 Read_OST_IR_OValue_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x34;
 
@@ -888,7 +868,6 @@ UINT8 Read_OST_IR_OValue_Step1(void)
 UINT8 Read_OST_IR_OValue_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x86;
 
 	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Ovalue[0]))
@@ -902,7 +881,6 @@ UINT8 Read_OST_IR_OValue_Step2(void)
 UINT8 Write_OST_IR_O_LSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x35;
 
@@ -917,7 +895,6 @@ UINT8 Write_OST_IR_O_LSB_Step1(void)
 UINT8 Write_OST_IR_O_LSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_O_LSB;
 
@@ -932,7 +909,6 @@ UINT8 Write_OST_IR_O_LSB_Step2(void)
 UINT8 Write_OST_IR_O_MSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x34;
 
@@ -947,7 +923,6 @@ UINT8 Write_OST_IR_O_MSB_Step1(void)
 UINT8 Write_OST_IR_O_MSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_O_MSB;
 
@@ -963,7 +938,6 @@ UINT8 Write_OST_IR_O_MSB_Step2(void)
 UINT8 Read_OST_IR_KLValue_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x36;
 
@@ -978,7 +952,6 @@ UINT8 Read_OST_IR_KLValue_Step1(void)
 UINT8 Read_OST_IR_KLValue_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x86;
 
 	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_KLvalue[0]))
@@ -992,7 +965,6 @@ UINT8 Read_OST_IR_KLValue_Step2(void)
 UINT8 Write_OST_IR_KL_LSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x37;
 
@@ -1007,7 +979,6 @@ UINT8 Write_OST_IR_KL_LSB_Step1(void)
 UINT8 Write_OST_IR_KL_LSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_KL_LSB;
 
@@ -1022,7 +993,6 @@ UINT8 Write_OST_IR_KL_LSB_Step2(void)
 UINT8 Write_OST_IR_KL_MSB_Step1(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x36;
 
@@ -1037,7 +1007,6 @@ UINT8 Write_OST_IR_KL_MSB_Step1(void)
 UINT8 Write_OST_IR_KL_MSB_Step2(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0F;
 	I2C_WR_BUFFER[1] = OST_IR_KL_MSB;
 
@@ -1073,7 +1042,6 @@ void Oem_SetOtiIRSleep(void)
 UINT8 Oem_SetOtiIRWakeUp(void)
 {
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x0E;
 	I2C_WR_BUFFER[1] = 0x00;
 
@@ -1091,7 +1059,6 @@ UINT8 Read_OST_IR_Temp(void)
 	UINT8 bSameValueCnt = 0;
 	UINT8 i, Temp_Float;
 	UINT8 result = FALSE;
-
 	I2C_WR_BUFFER[0] = 0x80;
 
 	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 6, &I2C_RD_BUFFER[0]))

@@ -11,7 +11,7 @@
 
 #ifndef OEM_MMB_H
 #define OEM_MMB_H
-/* 
+/*
  * Thermal Sensor
  */
 #define ThmSensorSMBUSChannel		SMbusCh3
@@ -56,7 +56,7 @@
 #define NCT7719_Remote2_Trip_Cmd	0x1A
 #define Disable_Trip_Point			127
 
-/* 
+/*
  * IR Sensor
  */
 #define IRSensorSMBusChannel		SMbusCh3

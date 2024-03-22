@@ -665,6 +665,7 @@ void CS_User_Absent(void)
 				{
 					return;
 				}
+
 #if 0	// NEED TO CHECK
 				// Clear CPU/IR average buffer index, to avoid fan active after resume.
 				bTemp8SIndex = 0;
@@ -849,12 +850,13 @@ void service_CsSpecial500ms()
 void service_CsSpecial50ms()
 {
 #if (IR_SENSOR_SUPPORT)
+
 	if (u8IR_Debounce)
 	{
 		u8IR_Debounce--;
 	}
-#endif
 
+#endif
 	CS_User_Absent();
 	//Read Battery Info
 	ReadBatInCs();
