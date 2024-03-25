@@ -853,7 +853,7 @@ void OcpLevelService(UINT8 now_state)
 		break;
 	}
 
-	if (u8PowerState_Now == 5)
+	if (u8PowerState_Now == u8PowerState_Max)
 	{
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
 				&& IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
@@ -869,6 +869,17 @@ void OcpLevelService(UINT8 now_state)
 			EnableACAPUProcHot();
 		}
 	}
+	else
+	{
+		DisableACAPUProcHot();
+	}
+
+	#ifdef AMD_STT_V20
+	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	{
+		UpdateAPU_PackagePowerTb(u8PowerState_Now);
+	}
+	#endif
 }
 
 void EnableAPUPowerStateUp(void)

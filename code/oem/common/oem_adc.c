@@ -455,6 +455,30 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 }
 
 /*
+ * Configure Voltage Compare function for critical thermal shutdown service
+ * routine
+ */
+void ConfigHwVc(UINT16 u16hw_protect)
+{
+	CMP0THRDATL = (UINT8) u16hw_protect;
+	CMP0THRDATM = (UINT8) (u16hw_protect >> 8);
+	/* Set ADC6 */
+	VCMP1CTL |= 0x06;
+	/* event produced while the volatge less than threshold level. */
+	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
+	/* Set Scan Period to 5ms */
+	VCMPSCP = 0x0C;
+	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
+	SET_MASK(GCR15, CMP1GPEN);
+	/* Determines the GPIO(GPJ4) active low of the comparator1 */
+	SET_MASK(VCMP1CTL, CMP1GPOL);
+	/* Comparator1 enable */
+	SET_MASK(VCMP1CTL, CMP1EN);
+	GPCRJ4 = ALT;
+
+}
+
+/*
  * Configure Voltage Compare function for critical thermal shutdown
  */
 void init_HW_VC(void)
@@ -469,7 +493,7 @@ void init_HW_VC(void)
 	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		/* Factory mode (MPM unlock) */
-		if ((u8Fake_VCMP1DAT_M == 0) && (u8Fake_VCMP1DAT_L == 0))
+		if (u8Fake_VCMP1DAT == 0)
 		{
 			/* if Factroy simulate shutdown point is 0, load default setting !! */
 			switch (u8Board_Id)
@@ -477,8 +501,7 @@ void init_HW_VC(void)
 			case RPL_CPU_RTK_PD_DIS:
 			case RPL_CPU_CC_LOGIC_DIS:	/* RPL-U 15W DIS */
 				/* define 86C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x34;
+				ConfigHwVc(0x0134);
 				break;
 
 			case RPL_CPU_RTK_PD_UMA:
@@ -487,20 +510,17 @@ void init_HW_VC(void)
 				{
 				case RPL_H : /* RPL-H45W UMA*/
 					/* define 86C to assert alarm */
-					CMP0THRDATM = 0x01;
-					CMP0THRDATL = 0x34;
+					ConfigHwVc(0x0134);
 					break;
 
 				case RPL_P : /* RPL-P 28W UMA */
 					/* define 83C to assert alarm */
-					CMP0THRDATM = 0x01;
-					CMP0THRDATL = 0x4D;
+					ConfigHwVc(0x014D);
 					break;
 
 				default:	/* RPL-U 15W UMA */
 					/* define 83C to assert alarm */
-					CMP0THRDATM = 0x01;
-					CMP0THRDATL = 0x4D;
+					ConfigHwVc(0x014D);
 					break;
 				}
 
@@ -509,29 +529,25 @@ void init_HW_VC(void)
 			case ADLN_CPU_6W_RTK_PD_UMA:
 			case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
 				/* define 68C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0xE1;
+				ConfigHwVc(0x01E1);
 				break;
 
 			case ADLN_CPU_15W_RTK_PD_UMA:
 			case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
 				/* define 92C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x06;
+				ConfigHwVc(0x0106);
 				break;
 
 			default:
 				/* define 83C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x4D;
+				ConfigHwVc(0x014D);
 				break;
 			}
 		}
 		else
 		{
 			/* override thermistor shutdown point by factory command!! */
-			CMP0THRDATM = u8Fake_VCMP1DAT_M;
-			CMP0THRDATL = u8Fake_VCMP1DAT_L;
+			ConfigHwVc(u8Fake_VCMP1DAT);
 		}
 	}
 	else
@@ -542,8 +558,7 @@ void init_HW_VC(void)
 		case RPL_CPU_RTK_PD_DIS:
 		case RPL_CPU_CC_LOGIC_DIS: 	/* RPL-U 15W DIS */
 			/* define 86C to assert alarm */
-			CMP0THRDATM = 0x01;
-			CMP0THRDATL = 0x34;
+			ConfigHwVc(0x0134);
 			break;
 
 		case RPL_CPU_RTK_PD_UMA:
@@ -554,20 +569,17 @@ void init_HW_VC(void)
 			{
 			case RPL_H : /* RPL-H45W UMA*/
 				/* define 86C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x34;
+				ConfigHwVc(0x0134);
 				break;
 
 			case RPL_P : /* RPL-P 28W UMA */
 				/* define 83C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x4D;
+				ConfigHwVc(0x014D);
 				break;
 
 			default:	/* RPL-U 15W UMA */
 				/* define 83C to assert alarm */
-				CMP0THRDATM = 0x01;
-				CMP0THRDATL = 0x4D;
+				ConfigHwVc(0x014D);
 				break;
 			}
 
@@ -576,82 +588,39 @@ void init_HW_VC(void)
 		case ADLN_CPU_6W_RTK_PD_UMA:
 		case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
 			/* define 68C to assert alarm */
-			CMP0THRDATM = 0x01;
-			CMP0THRDATL = 0xE1;
+			ConfigHwVc(0x01E1);
 			break;
 
 		case ADLN_CPU_15W_RTK_PD_UMA:
 		case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
 			/* define 92C to assert alarm */
-			CMP0THRDATM = 0x01;
-			CMP0THRDATL = 0x06;
+			ConfigHwVc(0x0106);
 			break;
 
 		default:
 			/* define 83C to assert alarm */
-			CMP0THRDATM = 0x01;
-			CMP0THRDATL = 0x4D;
+			ConfigHwVc(0x014D);
 			break;
 		}
 	}
 
-	/* Set ADC6 */
-	VCMP1CTL |= 0x06;
-	/* event produced while the volatge less than threshold level. */
-	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-	/* Set Scan Period to 5ms */
-	VCMPSCP = 0x0C;
-	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
-	SET_MASK(GCR15, CMP1GPEN);
-	/* Determines the GPIO(GPJ4) active low of the comparator1 */
-	SET_MASK(VCMP1CTL, CMP1GPOL);
-	/* Comparator1 enable */
-	SET_MASK(VCMP1CTL, CMP1EN);
-	GPCRJ4 = ALT;
 #endif
 }
 
 void init_HW_VC_tablet_mode(void)
 {
-	/* 3V x Data/1023 = 1.57V, Data = 537 =0x219h */
-	CMP0THRDATM = 0x02;
 	/* define 63C to assert alarm */
-	CMP0THRDATL = 0x19;
-	/* Set ADC6 */
-	VCMP1CTL |= 0x06;
-	/* event produced while the volatge less than threshold level. */
-	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-	/* Set Scan Period to 5ms */
-	VCMPSCP = 0x0C;
-	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
-	SET_MASK(GCR15, CMP1GPEN);
-	/* Comparator1 enable */
-	SET_MASK(VCMP1CTL, CMP1EN);
-	/* Determines the GPIO(GPJ4) active low of the comparator1 */
-	SET_MASK(VCMP1CTL, CMP1GPOL);
-	GPCRJ4 = ALT;
+	/* 3V x Data/1023 = 1.57V, Data = 537 =0x219h */
+	ConfigHwVc(0x0219);
+
 }
 
 
 void init_HW_VC_factory_mode(void)
 {
-	/* 3V x Data/1023 = 1.11V, Data = 379 =0x17Bh */
-	CMP0THRDATM = 0x00;
 	/* define 102C to assert alarm */
-	CMP0THRDATL = 0xC8;
-	/* Set ADC6 */
-	VCMP1CTL |= 0x06;
-	/* event produced while the volatge less than threshold level. */
-	CLEAR_MASK(VCMP1CTL, CMP1TMOD);
-	/* Set Scan Period to 5ms */
-	VCMPSCP = 0x0C;
-	/* Enable Comparator1 outpur to THRM_ALERT_HW#1 (GPJ4) */
-	SET_MASK(GCR15, CMP1GPEN);
-	/* Comparator1 enable */
-	SET_MASK(VCMP1CTL, CMP1EN);
-	/* Determines the GPIO(GPJ4) active low of the comparator1 */
-	SET_MASK(VCMP1CTL, CMP1GPOL);
-	GPCRJ4 = ALT;
+	/* 3V x Data/1023 = 1.11V, Data = 379 =0x17Bh */
+	ConfigHwVc(0x00C8);
 }
 
 /*

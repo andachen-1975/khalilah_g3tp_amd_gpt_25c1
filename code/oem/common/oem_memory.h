@@ -1499,8 +1499,7 @@ typedef struct _BAT_CSP_ExtInfo
 /* ### 0x04B8 ~ 0x04BF ###
  * Thermal Control Variable
  */
-#define u8Fake_VCMP1DAT_M       	ECMEM_U8(OEMRAM4+0xB8)
-#define u8Fake_VCMP1DAT_L			ECMEM_U8(OEMRAM4+0xB9)
+#define u8Fake_VCMP1DAT       		ECMEM_U8(OEMRAM4+0xB8)
 /* Free 0x04BA ~ 0x04BE */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8Thermal_Flag    	        ECMEM_U8(OEMRAM4+0xBF)	/* (app) Thermal Flag */
