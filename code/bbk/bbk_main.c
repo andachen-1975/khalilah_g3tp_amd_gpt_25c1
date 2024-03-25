@@ -52,7 +52,7 @@ void OEM_BOOTBLOCK bbk_main(void)
 	//#if (EC_CODE_SIZE == EC_128KB)
 	//	if (BBK_CalculateChkSumbyIndirect(0x2000,0x1F7FD,0x1F7FE,0x1F7FF)!=0x0000)
 	//#else
-	if (BBK_CalculateChkSumbyIndirect(0x2000,0x3F7FD,0x3F7FE,0x3F7FF)!=0x0000)
+	if (BBK_CalculateChkSumbyIndirect(0x2000,0x3EFFD,0x3EFFE,0x3EFFF)!=0x0000)
 		//#endif
 	{
 		BBK_DisableCacheDma();

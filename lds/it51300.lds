@@ -40,8 +40,13 @@ MEMORY
 	/* for 192K e-flash                                             */
 	/* -------------------------------------------------------------*/
 	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00001000, LENGTH = 188K	*/
-	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00001000, LENGTH = 184K	*/ /* reserve 4K size for special used */   
-	   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 177K	   /* reserve 4K size for special used */
+	/*   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 181244 */	 /* reserve 4K size for special used */
+
+	/* -------------------------------------------------------------*/
+	/* for 256k e-flash                                             */
+	/* -------------------------------------------------------------*/     
+	   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	   /* reserve 4K size for special used */
+     ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
 
   /* -------------------------------------------------------------*/
   /* 0x000800000 ~ 0x0008001FF, 512 bytes for CORE feature        */

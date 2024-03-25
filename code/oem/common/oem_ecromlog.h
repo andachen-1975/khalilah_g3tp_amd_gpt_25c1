@@ -90,7 +90,7 @@
 #if (EC_CODE_SIZE == EC_128KB)
 	#define ECLOG_ADDR                 0x01F800
 #else
-	#define ECLOG_ADDR                 0x03F800
+	#define ECLOG_ADDR                 0x03F000
 #endif
 
 

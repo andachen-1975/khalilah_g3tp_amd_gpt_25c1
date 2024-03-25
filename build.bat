@@ -101,7 +101,8 @@ FU /SIZE %EC_ROM_SIZE% iteec.bin %1.bin FF
 
 
 copy %1.bin chksum_temp.bin
-if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE
+REM if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE 
+if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3EFFD 3EFFE
 if %EC_ROM_SIZE% == 128			fu /WCS chksum_temp.bin 2000 1F7FD 1F7FE
 rename chksum_temp.bin %1_c.bin
 
