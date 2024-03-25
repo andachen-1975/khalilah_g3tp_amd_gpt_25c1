@@ -720,6 +720,9 @@ void ClearAllWUIStatus(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 {
+	CLEAR_MASK(IER0, Int_WKO20);
+	ISR0 = Int_WKO20;
+#if 0
 #if defined(CONFIG_ESPI_INTERFACE) && defined(CONFIG_ESPI_NON_VIRTUAL_WIRE)
 	CLEAR_MASK(IER0, Int_WKO20);
 	ISR0 = Int_WKO20;
@@ -727,6 +730,7 @@ void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 	plt_rst_interrupt_trigger();
 	SET_MASK(IER0, Int_WKO20);
 #endif /* CONFIG_ESPI_INTERFACE && CONFIG_ESPI_NON_VIRTUAL_WIRE*/
+#endif
 }
 
 /**
@@ -787,6 +791,8 @@ void ISR_CODE_OEM Hook_IRQ_INT4_SMBusD(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 {
+	CLEAR_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
+	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
 }
 
 /**
@@ -923,6 +929,8 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 {
+	CLEAR_MASK(IER1,Int_WKO25);
+	ISR1 = Int_WKO25;
 }
 
 /**
@@ -970,12 +978,16 @@ void ISR_CODE_OEM Hook_IRQ_INT16_SMBusC(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT17_WKO24(void)
 {
+	CLEAR_MASK(IER2, Int_WKO24);
+	ISR2 = Int_WKO24;
+#if 0
 #if !defined(CONFIG_ESPI_INTERFACE) && !defined(CONFIG_ESPI_NON_VIRTUAL_WIRE)
 	CLEAR_MASK(IER2, Int_WKO24);
 	ISR2 = Int_WKO24;
 	WUESR2 = 0x10;
 	SET_MASK(IER2, Int_WKO24);
 #endif /* !CONFIG_ESPI_INTERFACE && !CONFIG_ESPI_NON_VIRTUAL_WIRE*/
+#endif
 }
 
 /**
@@ -1032,6 +1044,8 @@ void ISR_CODE_OEM Hook_IRQ_INT20_PS2Interrupt0(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT21_WKO22(void)
 {
+	CLEAR_MASK(IER2,Int_WKO22);            /* Enable INT_21interrupt */
+	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
 }
 
 /**
@@ -1950,6 +1964,8 @@ void ISR_CODE_OEM Hook_IRQ_INT74_WKO72(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT75_WKO73(void)
 {
+	CLEAR_MASK(IER9,Int_WKO73);
+	ISR9 = Int_WKO73;
 }
 
 /**
@@ -2104,6 +2120,8 @@ void ISR_CODE_OEM Hook_IRQ_INT84_Null(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
 {
+	CLEAR_MASK(IER10,Int_WKO88);
+	ISR10 = Int_WKO88;
 }
 
 /**
@@ -2118,6 +2136,8 @@ void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT86_WKO89(void)
 {
+	CLEAR_MASK(IER10,Int_WKO89);
+	ISR10 = Int_WKO89;
 }
 
 /**
@@ -2216,6 +2236,8 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT93_WKO85(void)
 {
+	CLEAR_MASK(IER11,Int_WKO85);
+	ISR11 = Int_WKO85;
 }
 
 /**
@@ -2422,6 +2444,8 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT107_WKO102(void)
 {
+	CLEAR_MASK(IER13,Int_WKO102);
+	ISR13 = Int_WKO102;
 }
 
 /**
@@ -2548,6 +2572,8 @@ void ISR_CODE_OEM Hook_IRQ_INT115_WKO110(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT116_WKO111(void)
 {
+	CLEAR_MASK(IER14,Int_WKO111);        // Enable WU4 interrupt
+	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
 }
 
 /**
@@ -2590,6 +2616,8 @@ void ISR_CODE_OEM Hook_IRQ_INT118_WKO113(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT119_WKO114(void)
 {
+	CLEAR_MASK(IER14,Int_WKO114);
+	ISR14 = Int_WKO114;
 }
 
 /**

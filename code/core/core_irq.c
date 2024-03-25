@@ -261,11 +261,9 @@ void ISR_CODE IRQ_INT13_WKINTC(void)
 void ISR_CODE IRQ_INT14_WKO25(void)
 {
 	// Power Switch Inturrupt
-	CLEAR_MASK(IER1, Int_WKO25);
-	ISR1 = Int_WKO25;
-	WUESR2 = 0x20;
+	//WUESR2 = 0x20;
 	Hook_IRQ_INT14_WKO25();
-	SET_MASK(IER1, Int_WKO25);
+	//SET_MASK(IER1, Int_WKO25);
 }
 
 /**
@@ -2934,6 +2932,7 @@ void ISR_CODE IRQ_INT156_Null(void)
  */
 void ISR_CODE IRQ_INT157_ET3(void)
 {
+	Hook_IRQ_INT157_ET3();
 }
 
 /**
@@ -2982,8 +2981,9 @@ void ISR_CODE IRQ_INT160_SMBusE(void)
 {
 	CLEAR_MASK(IER20,Int_SMBUS4);
 	ISR20 = Int_SMBUS4;
-	//u8Service_SMBus5=1;
-	;
+#ifdef SMBUS5_SUPPORT
+	u8Service_SMBus5=1;
+#endif
 }
 
 /**
