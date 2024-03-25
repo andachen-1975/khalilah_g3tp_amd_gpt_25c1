@@ -631,6 +631,93 @@ void Error_PollVGA(void)
 	SetGPUReadFailCounter();
 }
 
+#if (PLATFORM_ID == AMD_PLATFORM)
+void GpuSetDxState(void)
+{
+	if(IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+	{
+		/* system in AC mode */
+		if(IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+		{
+			/* GPU Dx Control by HP OGH */
+			u8GPU_Dx_State = 0xD1;
+		}
+		else
+		{	/* GPU Dx Control by EC */
+			switch(u8PowerState_Now)
+			{
+			case 0 :
+			case 1 :
+			case 2 :
+				u8GPU_Dx_State = 0xD1;
+				break;
+
+			case 3 :
+				u8GPU_Dx_State = 0xD2;
+				break;
+
+			case 4 :
+				u8GPU_Dx_State = 0xD3;
+				break;
+
+			case 5 :
+			case 6 :
+				u8GPU_Dx_State = 0xD5;
+				break;
+
+			default:
+				break;
+			}
+		}
+	}
+	else
+	{
+		/* system in DC mode */
+		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+		{
+			/* NV DBDC is enable */
+			u8GPU_Dx_State = 0xD1;
+		}
+		else
+		{
+			/* GPU Dx Control by EC */
+			switch(u8PowerState_Now)
+			{
+			case 0 :
+			case 1 :
+			case 2 :
+				u8GPU_Dx_State = 0xD2;
+				break;
+
+			case 3 :
+				u8GPU_Dx_State = 0xD3;
+				break;
+
+			case 4 :
+				u8GPU_Dx_State = 0xD4;
+				break;
+
+			case 5 :
+			case 6 :
+				u8GPU_Dx_State = 0xD5;
+				break;
+
+			default:
+				break;
+			}
+		}
+
+	}
+	if ((u8GPU_BIOS_Dx_State != u8GPU_Dx_State)
+		&& IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
+	{
+		/* send event to BIOS throttling VGA STATE */
+		ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+	}
+
+}
+
+#else
 /*
  * Set GPU PROCGOT control buffer duty
  * Compare PL1,PL2,PL4 which Dx State is Lighest!!
@@ -680,6 +767,8 @@ void gpu_get_dx_state(void)
 		}
 	}
 }
+#endif
+
 
 #ifdef AMD_GPU_Power_Control
 /*

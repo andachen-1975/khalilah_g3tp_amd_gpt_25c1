@@ -241,12 +241,15 @@ void Hook_Timer5msEvent(void)
 	{
 		/* CPU prochot control */
 		CPU_Prochot_Check();					// duty prochot function
+		#if (PLATFORM_ID == INTEL_PLATFORM)
 		gpu_get_dx_state();						// D notify workaround
+		#endif
 	}
 
-#ifdef AMD_STT_V20
+	#ifdef AMD_STT_V20
 	apml_mailbox_runtime_service();
-#endif
+	#endif
+
 	/* 5 ms timer task */
 	DelayTask5ms();
 }
@@ -1050,6 +1053,11 @@ void Hook_Timer1SecEventC(void)
 
 	/* NCPP shutdown power on fucntion */
 	UnexpectedShutdown_wD();
+
+	#ifndef AMD_STT_V20
+	/* AMD change power-state (DPLx) to replace CPU throttle by APML */
+	ECCheckOCPSendQevent();
+	#endif
 }
 
 /*
