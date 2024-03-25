@@ -456,6 +456,7 @@ void ClearGPUDxBuffer(void)
 /*
  * Setup GPU D-stae
  */
+#if (PLATFORM_ID==INTEL_PLATFORM)
 void SetupGPUDxState(void)
 {
 	switch (u8PowerState_Now)
@@ -543,7 +544,7 @@ void SetupGPUDxState(void)
 
 	gpu_set_dx_buffer();
 }
-
+#endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
 /*
  * Setting Nvidia Dynamic Boost DC state when AC/DC plug-in/out
  */
@@ -634,17 +635,18 @@ void Error_PollVGA(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 void GpuSetDxState(void)
 {
-	if(IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 	{
 		/* system in AC mode */
-		if(IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+		if (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
 		{
 			/* GPU Dx Control by HP OGH */
 			u8GPU_Dx_State = 0xD1;
 		}
 		else
-		{	/* GPU Dx Control by EC */
-			switch(u8PowerState_Now)
+		{
+			/* GPU Dx Control by EC */
+			switch (u8PowerState_Now)
 			{
 			case 0 :
 			case 1 :
@@ -681,7 +683,7 @@ void GpuSetDxState(void)
 		else
 		{
 			/* GPU Dx Control by EC */
-			switch(u8PowerState_Now)
+			switch (u8PowerState_Now)
 			{
 			case 0 :
 			case 1 :
@@ -706,15 +708,14 @@ void GpuSetDxState(void)
 				break;
 			}
 		}
-
 	}
+
 	if ((u8GPU_BIOS_Dx_State != u8GPU_Dx_State)
-		&& IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
+			&& IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
 	{
 		/* send event to BIOS throttling VGA STATE */
 		ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
 	}
-
 }
 
 #else

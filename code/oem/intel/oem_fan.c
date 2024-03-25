@@ -880,7 +880,7 @@ void FanInitOff(void)
 	u8CPU_TjMax = 0x00;
 	u8CPU_TjMax_Read_Time = 0x00;
 	u8IR_Fail_Time = 0;
-	CLEAR_MASK(u8Thermal_Flag,ThermalInitOK);
+	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
@@ -2045,7 +2045,7 @@ void DoDptfIntEvent(void)
  */
 UINT8 Oem_OtiIRInit(void)
 {
-	SET_MASK(u8Thermal_Flag,ThermalInitOK);
+	SET_MASK(u8Thermal_Flag,IRSensorInitOK);
 	return 1;
 }
 
@@ -2135,6 +2135,20 @@ void Oem_SetOtiIRWakeUp(void)
 	}
 }
 #endif
+
+//-----------------------------------------------------------------------------
+// Initial thermal Chip for H/W function action
+//-----------------------------------------------------------------------------
+UINT8 InitThermalChip(void)
+{
+#if (ThermalSensorSupport)
+	// Initial thermal IC settings
+#endif
+#if (IR_SENSOR_SUPPORT)
+	Init_OST_IR_Sensor();		// Initial IR sensor related flag
+#endif
+	return 1;
+}
 
 /*
  * End

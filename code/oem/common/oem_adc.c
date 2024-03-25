@@ -461,7 +461,7 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 void ConfigHwVc(UINT16 u16hw_protect)
 {
 	CMP0THRDATL = (UINT8) u16hw_protect;
-	CMP0THRDATM = (UINT8) (u16hw_protect >> 8);
+	CMP0THRDATM = (UINT8)(u16hw_protect >> 8);
 	/* Set ADC6 */
 	VCMP1CTL |= 0x06;
 	/* event produced while the volatge less than threshold level. */
@@ -475,7 +475,6 @@ void ConfigHwVc(UINT16 u16hw_protect)
 	/* Comparator1 enable */
 	SET_MASK(VCMP1CTL, CMP1EN);
 	GPCRJ4 = ALT;
-
 }
 
 /*
@@ -612,7 +611,6 @@ void init_HW_VC_tablet_mode(void)
 	/* define 63C to assert alarm */
 	/* 3V x Data/1023 = 1.57V, Data = 537 =0x219h */
 	ConfigHwVc(0x0219);
-
 }
 
 

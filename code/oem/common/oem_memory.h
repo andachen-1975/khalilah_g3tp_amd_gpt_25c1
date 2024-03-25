@@ -269,7 +269,7 @@ extern UINT8 *Tmp_XPntr1;
 /* SMBUS ch #2 control flag */
 #define u8SMBus2_Flag1          	ECMEM_U8(OEMRAM2+0x48)
 #define F_Poll_CPU					BIT0
-//#define F_Poll_Thermal_IC1			BIT1
+#define F_Poll_Thermal_IC1			BIT1
 //#define F_Poll_IR_Sensor        	BIT2
 #define F_Poll_GPU		        	BIT3  /* For VGA temprature */
 #define F_Poll_GSensor_X        	BIT4
@@ -278,7 +278,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Poll_GSensor_Int      	BIT7
 
 #define u8SMBus2_Flag2          	ECMEM_U8(OEMRAM2+0x49)
-//#define F_Poll_Thermal_IC2      	BIT7
+#define F_Poll_Thermal_IC2      	BIT7
 
 #define u8SMBus2_Flag3          	ECMEM_U8(OEMRAM2+0x4A)
 #define u8SMBus2_Flag4          	ECMEM_U8(OEMRAM2+0x4B)
@@ -2106,7 +2106,7 @@ typedef struct _AMD_GPU_Data
 //#define u8BSHP_Debug 	        	ECMEM_U8(OEMRAM8+0x6B)
 #define u16Ship_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
 /* Free 0x086E ~ 0x0679  */
-//#define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
+#define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
 /* Free 0x087B ~ 0x067F  */
 
 

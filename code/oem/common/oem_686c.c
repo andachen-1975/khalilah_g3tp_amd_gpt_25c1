@@ -338,7 +338,7 @@ void Hook_686C_Cmd_71(void)
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
-	
+
 	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 }
 
@@ -1588,8 +1588,7 @@ void Hook_686C_Cmd_B6Data(void)
 			/*
 			 * make sure is MPM unlock mode then can write it
 			 */
-			u8Fake_VCMP1DAT_M = PM2Data[1];
-			u8Fake_VCMP1DAT_L = PM2Data[0];
+			u8Fake_VCMP1DAT = (UINT16)(PM2Data[1] << 8) + PM2Data[0];
 			/*
 			 * re-load foctory setting shutdown point immediately!!
 			 */

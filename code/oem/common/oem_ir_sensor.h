@@ -127,6 +127,7 @@ extern UINT8 InitThmSensorReg2(void);
 	extern UINT8 Read_OST_IR_Temp(void);
 	extern void Set_To_Thermistor_Table(void);
 	extern void IRTemperatureAVGStep(UINT8 TTemp);
+	extern void ReadIRThermalID(void);
 #endif
 #endif
 

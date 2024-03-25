@@ -1297,7 +1297,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #endif
 	{ PF_Read_HWPG,         10,     1,  },
 	{ PF_PECI_Enable,       10,     0,  },
+#if (IR_SENSOR_SUPPORT)
 	{ ReadIRThermalID,      0,      0,  },
+#endif
 	{ InitThermalChip,      0,      1,  },
 	{ PF_VRON_ON,           150,    0,  },      // orignal
 	{ PF_Read_IMVP,         0,      1,  },

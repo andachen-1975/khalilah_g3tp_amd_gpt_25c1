@@ -1198,5 +1198,18 @@ void IRTemperatureAVGStep(UINT8 TTemp)
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Reading thermal Chip ID
+//-----------------------------------------------------------------------------
+void ReadIRThermalID(void)
+{
+	// To detect thermal IC ID
+#if (SupportThermalSensor1)
+	ThermalICInitIndex_1 = 0;
+#endif
+#if (SupportThermalSensor2)
+	ThermalICInitIndex_2 = 0;
+#endif
+}
 #endif  /* (IRSensorSupport) */
 

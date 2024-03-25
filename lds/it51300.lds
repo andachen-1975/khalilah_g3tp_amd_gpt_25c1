@@ -214,6 +214,11 @@ SECTIONS
 		*(.text .text.*)
 	} > ILM_BASE_TEXT
 
+	._oem_checksum ORIGIN(ILM_BASE_CHKSUM) :
+	{
+		KEEP(*(._code_checksum))
+	} > ILM_BASE_CHKSUM
+	
 	/* -----------------------------------------------*/
 	/* -----------------------------------------------*/
 	.rodata :
@@ -263,6 +268,18 @@ SECTIONS
 	PROVIDE (__vma_bss_start = ADDR(.bss));
 	PROVIDE (__bss_size = SIZEOF(.bss));
 	PROVIDE (_end = .);
+
+  .fill :
+  {
+  FILL(0xFFFFFFFF);
+  . = ORIGIN(ILM_BASE_TEXT) + LENGTH(ILM_BASE_TEXT) - 4;
+  BYTE(0xDD)
+  BYTE(0xEE)
+  BYTE(0xAA)
+  BYTE(0xDD)
+   ___rom_at = .;
+  } > ILM_BASE_TEXT
+
 
 	/* ----------------------------------------------- */
 	/* ----------------------------------------------- */

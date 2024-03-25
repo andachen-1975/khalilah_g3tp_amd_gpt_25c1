@@ -874,12 +874,14 @@ void OcpLevelService(UINT8 now_state)
 		DisableACAPUProcHot();
 	}
 
-	#ifdef AMD_STT_V20
+#ifdef AMD_STT_V20
+
 	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{
 		UpdateAPU_PackagePowerTb(u8PowerState_Now);
 	}
-	#endif
+
+#endif
 }
 
 void EnableAPUPowerStateUp(void)

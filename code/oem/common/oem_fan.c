@@ -2028,6 +2028,20 @@ void DoDptfIntEvent(void)
 }
 #endif
 
+//-----------------------------------------------------------------------------
+// Initial thermal Chip for H/W function action
+//-----------------------------------------------------------------------------
+UINT8 InitThermalChip(void)
+{
+#if (ThermalSensorSupport)
+	// Initial thermal IC settings
+#endif
+#if (IR_SENSOR_SUPPORT)
+	Init_OST_IR_Sensor();		// Initial IR sensor related flag
+#endif
+	return 1;
+}
+
 /*
  * End
  */

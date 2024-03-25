@@ -352,13 +352,17 @@ void SetBarrelAdpOCP(void)
 
 	if (u8Smart_Adpater_Status >= ADP_WMI_Light)
 	{
+#if (PLATFORM_ID==INTEL_PLATFORM)
 		GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
 		gpu_set_dx_buffer();
+#endif
 	}
 	else
 	{
+#if (PLATFORM_ID==INTEL_PLATFORM)
 		GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;
 		gpu_set_dx_buffer();
+#endif
 	}
 }
 

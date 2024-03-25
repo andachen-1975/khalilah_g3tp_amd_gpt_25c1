@@ -63,14 +63,14 @@ extern void Hook_PollVGA(void);
 extern void Error_PollVGA(void);
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-extern void GpuSetDxState(void);
+	extern void GpuSetDxState(void);
 #else
-extern void gpu_set_dx_buffer(void);
-extern void gpu_get_dx_state(void);
+	extern void gpu_set_dx_buffer(void);
+	extern void gpu_get_dx_state(void);
 #endif
 
 #ifdef AMD_GPU_POWER_CONTROL
-extern void GPU_Power_Control(void);
+	extern void GPU_Power_Control(void);
 #endif /* AMD_GPU_POWER_CONTROL */
 
 extern void Check_GPU_Prochot(void);
