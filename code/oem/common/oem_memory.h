@@ -3477,6 +3477,7 @@ typedef struct _IR_DATA
 #define u8VGA_WA_Count    	    	ECMEM_U8(OEMRAMF+0xF5)
 #define u8Steven_Test0         		ECMEM_U8(OEMRAMF+0xF6)
 #define u8Steven_Test1         		ECMEM_U8(OEMRAMF+0xF7)
+#define u8Steven_Test2         		ECMEM_U8(OEMRAMF+0xF8)
 
 /* ### 0x0FF8 ~ 0x0FFF ###
  * M.S Wake up Source Variable

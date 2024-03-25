@@ -28,9 +28,6 @@ extern char __vma_data_start, _vma_dm_s, _dm_size;
 // HID API Section define
 
 
-// CheckSum Information define
-#define CheckSumInform_RODATA __attribute__((section("._CheckSumInform_RODATA ")))
-
 
 #define OEM_BOOTBLOCK           __attribute__ ((section ("._oem_bootblock")))
 #define OEM_BOOTBLOCK_RODATA 	__attribute__ ((section ("._oem_bootblock_rodata ")))
@@ -42,12 +39,12 @@ extern char __vma_data_start, _vma_dm_s, _dm_size;
 // #define CORE_FLASH_CODE2        __attribute__ ((section (".core_flash2")))
 // #define CORE_FLASH_CODE3        __attribute__ ((section (".core_flash3")))
 // #define CORE_FLASH_CODE4        __attribute__ ((section (".core_flash4")))
-// #define OEM_VERSION_RODATA __attribute__ ((section ("._OEM_VERSION_RODATA ")))
-// #define OEM_CHECKSUM_RODATA __attribute__ ((section ("._code_checksum ")))
+#define OEM_VERSION_RODATA __attribute__ ((section ("._OEM_VERSION_RODATA ")))
+#define OEM_CHECKSUM_RODATA __attribute__ ((section ("._code_checksum ")))
 
 
-#define OEM_VERSION_RODATA
-#define OEM_CHECKSUM_RODATA
+// #define OEM_VERSION_RODATA
+// #define OEM_CHECKSUM_RODATA
 
 
 #endif /* __MEM_LAYOUT_H__ */

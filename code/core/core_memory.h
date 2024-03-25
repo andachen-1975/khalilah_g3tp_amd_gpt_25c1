@@ -784,7 +784,7 @@ typedef struct _comb_key_offset
 	#define Service_Timer20msEventA SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE0)
 	#define Service_Timer20msEventB SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xE4)
 #endif
-#define u_ECSleepFlagS          (*((BITS_8 *)(SRAM_DATA_CORE_BASE_ADDR+0xF0)))
+#define u_ECSleepFlagS          (*((BITS_8 *)(SRAM_DATA_CORE_BASE_ADDR_02+0xF0)))
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define ECSleepFlagS            u_ECSleepFlagS.byte
 #define DeepSleepMode           u_ECSleepFlagS.fbit.bit0
