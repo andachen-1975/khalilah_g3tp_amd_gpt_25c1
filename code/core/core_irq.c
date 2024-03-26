@@ -967,8 +967,14 @@ void ISR_CODE IRQ_INT30_ET1(void)
 				{
 					Timer1secCounterA ++;
 
+					if ((Timer1secCounterA%10)==0)
+					{
+						Service_Timer10SecEvent++;
+					}
+
 					if (Timer1secCounterA>=60)
 					{
+						Timer1secCounterA = 0x00;
 						Service_Timer1MinEvent++;
 					}
 				}

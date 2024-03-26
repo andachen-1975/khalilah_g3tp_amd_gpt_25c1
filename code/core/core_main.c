@@ -374,6 +374,12 @@ void service_1mS(void)
 			Timer1SecEventC();
 		}
 
+		if (Service_Timer10SecEvent)
+		{
+			Service_Timer10SecEvent = 0;
+			Timer10SecEvent();
+		}
+
 		if (Service_Timer1MinEvent)
 		{
 			Service_Timer1MinEvent = 0;
@@ -753,6 +759,21 @@ void Timer1SecEventB(void)
 void Timer1SecEventC(void)
 {
 	Hook_Timer1SecEventC();
+}
+
+/**
+ * ****************************************************************************
+ * 10sec service function
+ *
+ * @return
+ *
+ * @parameter
+ *
+ * ****************************************************************************
+ */
+void Timer10SecEvent(void)
+{
+	Hook_Timer10SecEvent();
 }
 
 /**

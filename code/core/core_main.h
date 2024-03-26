@@ -50,6 +50,7 @@ void Timer500msEventC(void);
 void Timer1SecEventA(void);
 void Timer1SecEventB(void);
 void Timer1SecEventC(void);
+void Timer10SecEvent(void);
 void Timer1MinEvent(void);
 extern BYTE CheckEventPending(void);
 extern void service_extend_task(void);

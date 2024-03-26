@@ -37,7 +37,7 @@ extern void Hook_Timer500msEventC(void);
 extern void Hook_Timer1SecEventA(void);
 extern void Hook_Timer1SecEventB(void);
 extern void Hook_Timer1SecEventC(void);
-extern void Hook_Time10SecEvent(void);
+extern void Hook_Timer10SecEvent(void);
 extern void Hook_Timer1MinEvent(void);
 extern void service_OEM_1(void);
 extern void service_OEM_2(void);

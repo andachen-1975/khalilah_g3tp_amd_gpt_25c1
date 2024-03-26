@@ -1061,7 +1061,7 @@ void Hook_Timer1SecEventC(void)
 /*
  * Hook 10sec events
  */
-void Hook_Time10SecEvent(void)
+void Hook_Timer10SecEvent(void)
 {
 	CheckAcIcon();
 }
