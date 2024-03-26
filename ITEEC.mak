@@ -159,6 +159,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pmic_aos.o\
 	$(OBJ_PATH)/oem_pmic_richtek.o\
 	$(OBJ_PATH)/oem_pmic_upi.o\
+	$(OBJ_PATH)/oem_anx74xx.o\
 	$(OBJ_PATH)/oem_pmic_hal.o\
 	$(OBJ_PATH)/oem_ver.o
 

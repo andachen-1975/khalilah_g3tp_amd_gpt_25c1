@@ -293,8 +293,20 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Poll_G788_Remote			BIT5
 #define F_Poll_G788_Remote_L		BIT6
 
-//#define u8SMBus3_Flag2           ECMEM_U8(OEMRAM2+0x4D)
-//#define u8SMBus3_Flag3           ECMEM_U8(OEMRAM2+0x4E)
+#define u8SMBus3_Flag2           	ECMEM_U8(OEMRAM2+0x4D)
+#define F_ANX74XX_OP1       		BIT0
+#define F_ANX74XX_OP2       		BIT1
+#define F_ANX74XX_OP3       		BIT2
+#define F_ANX74XX_WR1       		BIT4
+#define F_ANX74XX_WR2       		BIT5
+#define F_ANX74XX_WR3       		BIT6
+
+
+#define u8SMBus3_Flag3           	ECMEM_U8(OEMRAM2+0x4E)
+#define F_ANX74XX_RD1				BIT0
+#define F_ANX74XX_RD2				BIT1
+#define F_ANX74XX_RD3				BIT2
+
 //#define u8SMBus3_Flag4           ECMEM_U8(OEMRAM2+0x4F)
 
 /* SMBUS ch #4 control flag */
@@ -444,7 +456,7 @@ typedef struct _SCI_EVT_BUF
 	UINT8   PD_SCI_Event_Buffer[8];     /* 0x2A6-0x2AD */
 } U_SCI_EVT_BUF;
 #define uEC_QEvent              	(*((U_SCI_EVT_BUF *)(OEMRAM2+0x98)))
-/* uEC_QEvent from 0x292-0x2A7 */
+/* uEC_QEvent from 0x298-0x2AD */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #if (EC_QEVENT_DEBUG)
 	#define u8QEvent_Debug     			ECMEM_U8(OEMRAM2+0xAE)
@@ -663,6 +675,8 @@ typedef struct _ACPI_EC_SMBUS
 #define evt_lid_quick               BIT1    /* bit1 1: lid switch real status for quickly */
 #define adapter_pin_quick           BIT2    /* bit2 1: AC adaptor pin QK */
 #define evt_kbc_disable             BIT3    /* bit3 1: BIOS notify EC disable KB */
+#define bit_anx74xx_rd  			BIT4
+#define bit_anx74xx_wr  			BIT5
 #define evt_wwan               		BIT7    /* bit7 1: this is wwan in event. */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
@@ -1622,7 +1636,20 @@ typedef struct _EVT_DEB_Data
 	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
 #define u16DisPwrBtn_Time       	ECMEM_U16(OEMRAM4+0xE4)
-/* Free 0x04E5 ~ 0x04EF */
+/* Free 0x04E5 ~ 0x04E7 */
+
+typedef struct _ANX_74xx_CTL
+{
+	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register */
+	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register */
+	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register */
+	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register */
+} U_ANX_74xx_CTL;
+#define uANX_74xx_CTL          		(*((U_ANX_74xx_CTL *)(OEMRAM4+0xE8)))
+#define u8Anx74xx_Fail_Times		uANX_74xx_CTL.Anx74xx_Fail
+#define u8Anx74xx_Cmd				uANX_74xx_CTL.Anx74xx_Cmd
+#define u8Amx7484_Index				uANX_74xx_CTL.Anx74xx_Index
+#define ANX74XX_DATA				uANX_74xx_CTL.Anx74xx_Data
 
 /* ### 0x04F0 ~ 0x04FF ###
  * Keybaord Back-Light Control Variable

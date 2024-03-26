@@ -348,12 +348,12 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 	{
 		/*
 		#ifdef HP_GSensor
-				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
+				if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
 		#else
-				if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+				if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
 		#endif
 		*/
-		if (IS_MASK_CLEAR(sEVT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+		if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
 			//moMo [Add] 20141121_1-
 			//moMo [Add] 20150630_2-
 		{

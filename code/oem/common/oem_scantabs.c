@@ -2500,7 +2500,7 @@ void Oem_Update_FnLock_status()
 #if (HP_X360_MODEL)
 			|| (IS_MASK_SET(KBTPMISC2, TPDSendOK))	   //  Tablet mode
 #endif
-			|| IS_MASK_SET(sEVT_STATUS,evt_lid)
+			|| IS_MASK_SET(u8Event_Status,evt_lid)
 			|| IS_MASK_SET(sEVT_STATUS, evt_LID_TABLET)
 	   )
 	{
@@ -2512,7 +2512,7 @@ void Oem_Update_FnLock_status()
 		inhibit = 1;
 	}
 
-	if (IS_MASK_SET(sEVT_STATUS,evt_lid))
+	if (IS_MASK_SET(u8Event_Status,evt_lid))
 	{
 		inhibit = 1;
 	}

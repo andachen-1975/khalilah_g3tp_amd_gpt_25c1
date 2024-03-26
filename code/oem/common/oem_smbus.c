@@ -818,6 +818,20 @@ const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_2_TB[] =
 };
 #endif
 
+const SMBUS_COMMAND_SET SMBUS_HDMI_REDRIVER_TB[] =
+{
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD1,	&ANX74XX_DATA[1],		F_ANX74XX_OP1,	&u8SMBus3_Flag2,	Anx74xxOpMode1_OK,		Anx74xxOpMode_Fail,		0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD2,	&ANX74XX_DATA[2],		F_ANX74XX_OP2,	&u8SMBus3_Flag2,	Anx74xxOpMode2_OK,		Anx74xxOpMode_Fail, 	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD3,	&ANX74XX_DATA[3],		F_ANX74XX_OP3,	&u8SMBus3_Flag2,	Anx74xxOpMode3_OK,		Anx74xxOpMode_Fail,		0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_WR_DATA,	&ANX74XX_DATA[1],		F_ANX74XX_WR1,	&u8SMBus3_Flag2,	Anx74xxWriteMode1_OK,	Anx74xxWriteMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[2],		F_ANX74XX_WR2,	&u8SMBus3_Flag2,	Anx74xxWriteMode2_OK,	Anx74xxWriteMode_Fail, 	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[3],		F_ANX74XX_WR3,	&u8SMBus3_Flag2,	Anx74xxWriteMode3_OK,	Anx74xxWriteMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[1],		F_ANX74XX_RD1,	&u8SMBus3_Flag3,	Anx74xxReadMode1_OK,	Anx74xxReadMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[2],		F_ANX74XX_RD2,	&u8SMBus3_Flag3,	Anx74xxReadMode2_OK,	Anx74xxReadMode_Fail, 	0x00	},
+	{ Cmd_ReadByte,		ANX74XX_ADDR,	AMX74XX_RD_DATA,	&ANX74XX_DATA[3],		F_ANX74XX_RD3,	&u8SMBus3_Flag3,	Anx74xxReadMode3_OK,	Anx74xxReadMode_Fail,	0x00	},
+};
+
+
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
@@ -829,6 +843,7 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 #if (TEMP_SENSOR_2_SUPPORT)
 	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_2_TB,sizeof(SMBUS_TEMP_SENSOR_2_TB)/sizeof(SMBUS_COMMAND_SET)   },
 #endif
+	{smb_tb,	(void*) &SMBUS_HDMI_REDRIVER_TB,sizeof(SMBUS_HDMI_REDRIVER_TB)/sizeof(SMBUS_COMMAND_SET)   },
 
 };
 
