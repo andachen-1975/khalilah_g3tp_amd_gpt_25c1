@@ -42,9 +42,11 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8Thermal_Mode,       	Hook_Setup_95_reg                   },
 	{&u8Sys_Ctrl1,         		Hook_Setup_68_reg                   },
 #if (NVIDIA_DB20_SUPPORT)
+#if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,          	Hook_Setup_29_reg                   },
 	{&u8WMI_NV_sPPT,       		Hook_Setup_2A_reg                   },
 	{&u8WMI_NV_fPPT,         	Hook_Setup_2B_reg                   },
+#endif
 #endif
 #if (HP_OGH_SUPPORT)
 #if (PLATFORM_ID == AMD_PLATFORM)

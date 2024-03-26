@@ -88,5 +88,6 @@
 #include "OEM_LEDDRV_NXP9955B.H"
 #include "OEM_APML.H"
 #include "OEM_PMIC_HAL.H"
+#include "oem_anx74xx.h"
 #endif /* OEM_INCLUDE_H_ */
 

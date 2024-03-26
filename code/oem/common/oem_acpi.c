@@ -1727,6 +1727,16 @@ void Hook_Setup_2B_reg(void)
 
 #endif
 }
+#else
+void Hook_Setup_29_reg(void)
+{
+}
+void Hook_Setup_2A_reg(void)
+{
+}
+void Hook_Setup_2B_reg(void)
+{
+}
 #endif
 
 /*

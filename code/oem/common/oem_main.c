@@ -517,6 +517,8 @@ void Hook_Timer100msEventC(void)
 		SystemWatchdogTimer();
 		/* de-bounce time of hotkey */
 		Hook_HotkeyDebounceTime();
+		/* HDMI redriver firmware programming manager */
+		Anx74xxManager();
 	}
 
 	SystemDleayTimerEvt();
