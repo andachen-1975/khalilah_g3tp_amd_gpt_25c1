@@ -524,9 +524,15 @@ typedef struct _ACPI_EC_SMBUS
 #define u8Set_CPU_Fan_PWM			ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
 #define u8Set_GPU_Fan_PWM			ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
 #define u8Fan_Ctrl_Mode				ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
-#define u8WMI_OGH_PL1				ECMEM_U8(ECRAM+0x37) 	///* OGH modify PL1 via WMI */
-#define u8WMI_OGH_PL2				ECMEM_U8(ECRAM+0x38) 	///* OGH modify PL2 via WMI */
-#define u8WMI_OGH_PL4				ECMEM_U8(ECRAM+0x39) 	///* OGH modify PL4 via WMI */
+#if (PLATFORM_ID == AMD_PLATFORM)
+	#define u8WMI_OGH_SPL				ECMEM_U8(ECRAM+0x37) 	///* OGH modify PL1 via WMI */
+	#define u8WMI_OGH_sPPT				ECMEM_U8(ECRAM+0x38) 	///* OGH modify PL2 via WMI */
+	#define u8WMI_OGH_fPPT				ECMEM_U8(ECRAM+0x39) 	///* OGH modify PL4 via WMI */
+#else
+	#define u8WMI_OGH_PL1				ECMEM_U8(ECRAM+0x37) 	///* OGH modify PL1 via WMI */
+	#define u8WMI_OGH_PL2				ECMEM_U8(ECRAM+0x38) 	///* OGH modify PL2 via WMI */
+	#define u8WMI_OGH_PL4				ECMEM_U8(ECRAM+0x39) 	///* OGH modify PL4 via WMI */
+#endif
 #define u8WMI_PL1_R					ECMEM_U8(ECRAM+0x3A)	///* */
 #define u8WMI_PL2_R					ECMEM_U8(ECRAM+0x3B) 	///* */
 #define u8WMI_PL4_R					ECMEM_U8(ECRAM+0x3C)	///* */
@@ -1258,7 +1264,7 @@ Bit-4 to 7 : manual mode
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Bios_Option_Mode 			ECMEM_U8(ECRAM+0xF9)
-//#define bios_mpm_mode 	        	BIT0	/* bit0 1:BIOS factory mode maintain by BIOS */
+#define bios_mpm_mode 	        	BIT0	/* bit0 1:BIOS factory mode maintain by BIOS */
 #define bios_recovery_mode  	    BIT2	/* bit2 1:BIOS recovery mode */
 #define bios_power_esc_mode		    BIT3	/* bit3 1:Power+ESC to enter Startup Menu mode */
 #define bios_win_v 	           		BIT4	/* bit4 1:notify BIOS preess Win+V to cleas BIOS variable */

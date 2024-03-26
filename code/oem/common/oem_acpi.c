@@ -53,9 +53,6 @@ void MsgOut_QEvent(UINT8 sci_number)
 
 void Hook_Setup_AA_reg(void);
 void Hook_Setup_CA_reg(void);
-void Hook_Setup_29_reg(void);
-void Hook_Setup_2A_reg(void);
-void Hook_Setup_2B_reg(void);
 /*
  * @subroutine - Hook_ACPICommand
  * @function - Hook function of ACPI command
@@ -312,6 +309,18 @@ const sECRamSS  asECRamSS[] =
 	{&u8WMI_NV_PL1,           	Hook_Setup_29_reg                  	},
 	{&u8WMI_NV_PL2,           	Hook_Setup_2A_reg                  	},
 	{&u8WMI_NV_PL4,           	Hook_Setup_2B_reg                  	},
+#endif
+
+#if (HP_OGH_SUPPORT)
+#if (PLATFORM_ID == AMD_PLATFORM)
+	{&u8WMI_OGH_SPL,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_OGH_sPPT,           Hook_Setup_2A_reg                  	},
+	{&u8WMI_OGH_fPPT,           Hook_Setup_2B_reg                  	},
+#else
+	{&u8WMI_OGH_PL1,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_OGH_PL2,           	Hook_Setup_2A_reg                  	},
+	{&u8WMI_OGH_PL4,           	Hook_Setup_2B_reg                  	},
+#endif
 #endif
 };
 
@@ -1673,42 +1682,52 @@ void Hook_Setup_CA_reg(void)
 #endif
 }
 
+#if (PLATFORM_ID == AMD_PLATFORM)
 void Hook_Setup_29_reg(void)
 {
-#if (PLATFORM_ID == AMD_PLATFORM)
-	//	if(u8PowerState_Now==0)
+#if (HP_OGH_SUPPORT)
+	apml_WACnt1=2;
+#else
+
+	if (u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
 		apml_WACnt1=2;
 	}
-#else
+
 #endif
 }
 
 void Hook_Setup_2A_reg(void)
 {
-#if (PLATFORM_ID == AMD_PLATFORM)
-	//	if(u8PowerState_Now==0)
+#if (HP_OGH_SUPPORT)
+	apml_WACnt1=2;
+#else
+
+	if (u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
 		apml_WACnt1=2;
 	}
-#else
+
 #endif
 }
 
 void Hook_Setup_2B_reg(void)
 {
-#if (PLATFORM_ID == AMD_PLATFORM)
-	//	if(u8PowerState_Now==0)
+#if (HP_OGH_SUPPORT)
+	apml_WACnt1=2;
+#else
+
+	if (u8PowerState_Now==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
 		apml_WACnt1=2;
 	}
-#else
+
 #endif
 }
-
+#endif
 
 /*
  * ACPI Write ECRAM 0x50 to ????

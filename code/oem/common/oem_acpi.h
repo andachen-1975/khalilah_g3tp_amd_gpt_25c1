@@ -168,6 +168,10 @@ extern void Hook_Setup_53_reg(void);
 extern void Hook_Setup_54_reg(void);
 extern void Hook_Setup_9F_reg(void);
 extern void Hook_Setup_C8_reg(void);
+extern void Hook_Setup_29_reg(void);
+extern void Hook_Setup_2A_reg(void);
+extern void Hook_Setup_2B_reg(void);
+
 
 #if (MMIO_ECRAM_SUPPORT)
 	extern void Handle_MM_ECRAM(void);

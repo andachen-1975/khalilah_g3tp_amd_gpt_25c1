@@ -642,6 +642,16 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
+#if (HP_OGH_SUPPORT)
+
+					if (u8WMI_OGH_sPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+#endif
 					break;
 
 				case WRITE_sPPT_VALUE :
@@ -652,6 +662,16 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
+#if (HP_OGH_SUPPORT)
+
+					if (u8WMI_OGH_fPPT != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_OGH_fPPT * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+#endif
 					break;
 
 				case WRITE_fPPT_VALUE :
@@ -662,6 +682,16 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
+#if (HP_OGH_SUPPORT)
+
+					if (u8WMI_OGH_SPL != 0)
+					{
+						msgIn = 0;
+						msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
+						apml_power_table_ecram(cmd, msgIn);
+					}
+
+#endif
 					break;
 				}
 
@@ -687,12 +717,18 @@ void apml_mailbox_runtime_service(void)
 				}
 			}
 		}		// DC mode end
-		else	// AC mode start
+		else
 		{
-			step = (apml_runtime_pwr_tbl_currPS&0x7F)-1;
-			i = apml_runtime_pwr_tbl_cmd_step;
-			//for (i = 0 ; i < sizeof(AMD_PWR_TBL_AC)/sizeof(AMD_Pwr_table) ; i++)
+			/* APML in AC mode start */
+			if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_mpm_mode))
 			{
+				/* For Factory Mode - CPU Power lock by AMD System Deck
+				 * EC not to access SPL/sPPT/fPPT/APU and P3T to keep
+				 * CPU Power lock by system deck.
+				 */
+				step = (apml_runtime_pwr_tbl_currPS&0x7F)-1;
+				i = apml_runtime_pwr_tbl_cmd_step;
+
 				if ((u8Thermal_Mode & 0x0F) == quiet_mode)
 				{
 					cmd = AMD_PWR_TBL_AC_QuietMode[i].cmd;
@@ -723,35 +759,59 @@ void apml_mailbox_runtime_service(void)
 				 */
 				switch (cmd)
 				{
+#if (HP_OGH_SUPPORT)
+
 				case WRITE_SPL_VALUE :
-					if (u8WMI_NV_SPL != 0)
+
+					//if (u8WMI_NV_SPL != 0)
+					//{
+					//	msgIn = 0;
+					//	msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
+					//	apml_power_table_ecram(cmd, msgIn);
+					//}
+					if (u8WMI_OGH_SPL != 0)
 					{
 						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
+						msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
 					break;
 
 				case WRITE_sPPT_VALUE :
-					if (u8WMI_NV_sPPT != 0)
+
+					//if (u8WMI_NV_sPPT != 0)
+					//{
+					//	msgIn = 0;
+					//	msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
+					//	apml_power_table_ecram(cmd, msgIn);
+					//}
+					if (u8WMI_OGH_sPPT != 0)
 					{
 						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
+						msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
 					break;
 
 				case WRITE_fPPT_VALUE :
-					if (u8WMI_NV_fPPT != 0)
+
+					//if (u8WMI_NV_fPPT != 0)
+					//{
+					//	msgIn = 0;
+					//	msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
+					//	apml_power_table_ecram(cmd, msgIn);
+					//}
+					if (u8WMI_OGH_fPPT != 0)
 					{
 						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
+						msgIn = (UINT32)u8WMI_OGH_fPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
 					break;
+#endif
 
 				case WRITE_P3T_VALUE :
 					if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
@@ -824,8 +884,7 @@ void apml_mailbox_runtime_service(void)
 					SET_MASK(u8Apml_RunTime_Ctrl, apml_mbox_fail);	// 0x17B0 BIT4
 				}
 			}
-			//DelayXms(100);
-		}		// AC mode end
+		}	/* AC mode end */
 
 		return;
 	}

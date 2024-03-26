@@ -32,15 +32,32 @@
  */
 const sECRamSS asPm2ECRamSS[] =
 {
-	{&u8Sys_Err_Led,          Cmd81_6A_SetSystemErrorLEDPattern   },
-	{&u8PsTime_DataIndex,  SetPeakShiftData                    },
-	{&u8BIOS_Cmd,             DisablePowerButton                  },
+	{&u8Sys_Err_Led,          	Cmd81_6A_SetSystemErrorLEDPattern   },
+	{&u8PsTime_DataIndex,  		SetPeakShiftData                    },
+	{&u8BIOS_Cmd,             	DisablePowerButton                  },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
-	{&u8BAT1_Info_Cmd,         Bat1Information                    },
+	{&u8BAT1_Info_Cmd,         	Bat1Information                     },
 #endif
 	{&u8Sys_Ctrl5,          	Hook_Setup_A1_reg                   },
 	{&u8Thermal_Mode,       	Hook_Setup_95_reg                   },
-	{&u8Sys_Ctrl1,         	Hook_Setup_68_reg                   },
+	{&u8Sys_Ctrl1,         		Hook_Setup_68_reg                   },
+#if (NVIDIA_DB20_SUPPORT)
+	{&u8WMI_NV_SPL,          	Hook_Setup_29_reg                   },
+	{&u8WMI_NV_sPPT,       		Hook_Setup_2A_reg                   },
+	{&u8WMI_NV_fPPT,         	Hook_Setup_2B_reg                   },
+#endif
+#if (HP_OGH_SUPPORT)
+#if (PLATFORM_ID == AMD_PLATFORM)
+	{&u8WMI_OGH_SPL,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_OGH_sPPT,           Hook_Setup_2A_reg                  	},
+	{&u8WMI_OGH_fPPT,           Hook_Setup_2B_reg                  	},
+#else
+	{&u8WMI_OGH_PL1,           	Hook_Setup_29_reg                  	},
+	{&u8WMI_OGH_PL2,           	Hook_Setup_2A_reg                  	},
+	{&u8WMI_OGH_PL4,           	Hook_Setup_2B_reg                  	},
+#endif
+#endif
+
 };
 
 /*

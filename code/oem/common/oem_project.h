@@ -60,7 +60,7 @@
 
 #define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
-
+#define HP_OGH_SUPPORT				TRUE	/* TRUE : Support Omen Gaming Hub */
 
 #define CONFIG_ESPI_INTERFACE
 
