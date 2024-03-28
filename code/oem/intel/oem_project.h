@@ -421,22 +421,15 @@
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
 #define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
-#define TEMP_SENSOR_SUPPORT      	FALSE   // True : Support thermal sensor
+#define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
+#define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
 #define IR_SENSOR_SUPPORT			FALSE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
 #define BARREL_RTL_DX_SUPPORT		FALSE
 #define FAN_NOISE_SIGNAL_SUPPORT	FALSE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
-//----------------------------------------------
-#define NONE_IR_SENSOR				0
-#define TI_IR_SENSOR				1
-#define OST_IR_SENSOR				2
-#if (IR_SENSOR_SUPPORT)
-	#define IR_SENSOR_TYPE			OST_IR_SENSOR
-#else
-	#define IR_SENSOR_TYPE			NONE_IR_SENSOR
-#endif
+
 //-----------------------------------------------------------------------------
 // Battery
 //-----------------------------------------------------------------------------
@@ -705,12 +698,12 @@
 // Note : All default should be disable
 //-----------------------------------------------------------------------------
 #define EC_S3_FASTBOOT_SUPPORT      FALSE	// True : EC wakes up system from S3 automatic
+#define EC_S3_FASTBOOT_TIME         3000	// Time base is 1ms
 #define EC_S4S5_FASTBOOT_SUPPORT    FALSE	// True : EC wakes up system from S4 or S5 automatic
+#define EC_S4S5_FASTBOOT_TIME       3000	// Time base is 1ms
 #define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.
 #define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
-#define EC_S3_FASTBOOT_TIME         3000	// Time base is 1ms
-#define EC_S4S5_FASTBOOT_TIME       3000	// Time base is 1ms
 #define EC_PORT_80H_DEBUG           FALSE	// for db debug
 #define EC_PORT_80H_MAXIM6958_DEBUG	FALSE	// for used with MAXIM IC - MAX6958/MAX6959.
 #define CATERR_DETECTION			TRUE	//

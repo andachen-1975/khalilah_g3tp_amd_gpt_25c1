@@ -514,7 +514,7 @@ void EnableConfigSmartCharger(void)
 /*
  * The function of disable charger
  */
-void DisableCharger(void)
+void DisableCharger(void)		// [CHECKED]
 {
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;

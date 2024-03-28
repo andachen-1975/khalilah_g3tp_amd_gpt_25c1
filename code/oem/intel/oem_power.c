@@ -1297,15 +1297,17 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #endif
 	{ PF_Read_HWPG,         10,     1,  },
 	{ PF_PECI_Enable,       10,     0,  },
-#if (IR_SENSOR_SUPPORT)
-	{ ReadIRThermalID,      0,      0,  },
-#endif
-	{ InitThermalChip,      0,      1,  },
+	{ ReadThmSensorID,		0,		0,	},
+	{ InitThmSensor1,		0,		1,	},
+	{ InitThmSensor2,		0,		1,	},
 	{ PF_VRON_ON,           150,    0,  },      // orignal
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
 	{ PF_GPIO33_ON,         0,      0,  },
 	{ PF_TopSwap_OFF,       0,      0,  },
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,	0,		0,	},
+#endif
 	{ S5_S0Variable,        0,      0,  },  // always in the end of tabel
 
 };
@@ -1360,9 +1362,15 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG,       	100,    1,  },
 	{ PF_PECI_Enable,      	10,     0,  },
 	{ PF_VRON_ON,         	150,    0,  },
+	{ ReadThmSensorID,		0,		0,	},
+	{ InitThmSensor1,		0,		1,	},
+	{ InitThmSensor2,		0,		1,	},
 	{ PF_ECPWROK_ON,        0,      0,  },
 	{ PF_PCH_PROCHOT_OFF,  	0,      0,  },
 	//{ PF_VOLMUTE_OFF,     0,      0,  },
+#if (IR_SENSOR_SUPPORT)
+	{ Init_OST_IR_Sensor,	0,		0,	},
+#endif
 	{ S3_S0Variable,        0,      0,  },  // always in the end of tabel
 
 };
@@ -1977,7 +1985,7 @@ UINT8 S0_S5Variable(void)
 #endif
 	S0_SXCommVar();
 #if (EC_S4S5_FASTBOOT_SUPPORT)
-	u16Do_PwrSeq_Dbg = S4S5FastTestDelayTime;
+	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;
 #endif
 #if (EC_PORT_80H_OUT_DEBUG)
 	P80_CLK_Ctrl() = INPUT;
@@ -2093,7 +2101,7 @@ UINT8 S0_S3Variable(void)
 	P80_DATA_Ctrl() = INPUT;
 #endif
 #if (EC_S3_FASTBOOT_SUPPORT)
-	u16Do_PwrSeq_Dbg = S3FastTestDelayTime;
+	u16Do_PwrSeq_Dbg = EC_S3_FASTBOOT_TIME;
 #endif
 #if (TouchPad_only)
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -3167,7 +3175,7 @@ void Monitor_IMVP_PWRGD(void)
 /*
  * EC auto power on function
  */
-void CheckAutoS5S0(void)
+void CheckAutoS5S0(void)		// [CHECKED]
 {
 	if (u8EC_WDT_Reset)
 	{
@@ -3189,13 +3197,13 @@ void CheckAutoS5S0(void)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin)||IS_MASK_SET(u8BAT1_Status,bat_in))
+		if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
 		{
-			if (BRAM[63]==0x55)
+			if (BRAM[63] == 0x55)
 			{
-				BRAM[63]=0x00;
-				CLEAR_MASK(KBHISR,SYSF);
-				Ccb42_SYS_FLAG=0;
+				BRAM[63] = 0x00;
+				CLEAR_MASK(KBHISR, SYSF);
+				Ccb42_SYS_FLAG = 0;
 				Oem_TriggerS5S0();
 			}
 		}
@@ -3349,7 +3357,7 @@ void SystemStateManager(void)
 		}
 	}
 
-	if (u16Do_PwrSeq_Dbg!=0x00)
+	if (u16Do_PwrSeq_Dbg != 0x00)
 	{
 		u16Do_PwrSeq_Dbg--;
 	}
@@ -3545,11 +3553,11 @@ void DeepSleepGPIOCtrl(void)
 /*
  * The Debug function of waking up from S3.
 */
-void S3FastTestFunc(void)
+void S3FastTestFunc(void)		// [CHECKED]
 {
 	if (SystemIsS3)
 	{
-		if (u16Do_PwrSeq_Dbg==0x00)
+		if (u16Do_PwrSeq_Dbg == 0x00)
 		{
 			PulseSBPowerButton(T_MS_WAKE);
 		}
@@ -3561,13 +3569,13 @@ void S3FastTestFunc(void)
 /*
  * The Debug function of waking up from S4 or S5.
  */
-void S4S5FastTestFunc(void)
+void S4S5FastTestFunc(void)		// [CHECKED]
 {
 	if (SystemIsS5 || SystemIsS4 || SystemIsDS5)
 	{
-		if (u16Do_PwrSeq_Dbg==0x00)
+		if (u16Do_PwrSeq_Dbg == 0x00)
 		{
-			if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+			if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 			{
 				PulseSBPowerButton(T_MS_WAKE);
 				u16Do_PwrSeq_Dbg = 2000;
@@ -3607,7 +3615,7 @@ void SetDelayDoPowerSeqTime(WORD time)
  * (workaroound)
  * Notify event after S3 resume, to recovery resume issue.
  */
-void Check_S3WakeDlyEvt(void)
+void Check_S3WakeDlyEvt(void)		// [CHECKED]
 {
 	if (u8BAT1_S3Wake_Delay_Time != 0)
 	{
@@ -3616,7 +3624,7 @@ void Check_S3WakeDlyEvt(void)
 		if (u8BAT1_S3Wake_Delay_Time == 0)
 		{
 			ECQEvent(Q_S3WAKE_DLY_EVENT, SCIMODE_NORMAL);           // Send this event to notify BIOS to change the battery SOC.
-			CLEAR_MASK(u8BAT1_Status,bat_critical_in_s3);
+			CLEAR_MASK(u8BAT1_Status, bat_critical_in_s3);
 		}
 	}
 }
@@ -4185,11 +4193,11 @@ void Check_F_CC_POLARITY(void)
 
 
 
-void UnexpectedShutdown_wD(void)
+void UnexpectedShutdown_wD(void)		// [CHECKED]
 {
 	if (SystemIsS5)
 	{
-		if (IS_MASK_SET(u8Mcpp_Wa,autopoweron_in_s5))
+		if (IS_MASK_SET(u8Mcpp_Wa, autopoweron_in_s5))
 		{
 			u8Reboot_WDT_Time++;
 

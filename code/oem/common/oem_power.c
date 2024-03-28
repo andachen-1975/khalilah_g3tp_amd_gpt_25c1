@@ -1985,7 +1985,7 @@ UINT8 S0_S5Variable(void)
 #endif
 	S0_SXCommVar();
 #if (EC_S4S5_FASTBOOT_SUPPORT)
-	u16Do_PwrSeq_Dbg = S4S5FastTestDelayTime;
+	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;
 #endif
 #if (EC_PORT_80H_OUT_DEBUG)
 	P80_CLK_Ctrl() = INPUT;
@@ -2101,7 +2101,7 @@ UINT8 S0_S3Variable(void)
 	P80_DATA_Ctrl() = INPUT;
 #endif
 #if (EC_S3_FASTBOOT_SUPPORT)
-	u16Do_PwrSeq_Dbg = S3FastTestDelayTime;
+	u16Do_PwrSeq_Dbg = EC_S3_FASTBOOT_TIME;
 #endif
 #if (TouchPad_only)
 #if (EC_S3_ITPD_WAKE_SUPPORT)
@@ -3552,11 +3552,11 @@ void DeepSleepGPIOCtrl(void)
 /*
  * The Debug function of waking up from S3.
 */
-void S3FastTestFunc(void)
+void S3FastTestFunc(void)		// [CHECKED]
 {
 	if (SystemIsS3)
 	{
-		if (u16Do_PwrSeq_Dbg==0x00)
+		if (u16Do_PwrSeq_Dbg == 0x00)
 		{
 			PulseSBPowerButton(T_MS_WAKE);
 		}
@@ -3568,13 +3568,13 @@ void S3FastTestFunc(void)
 /*
  * The Debug function of waking up from S4 or S5.
  */
-void S4S5FastTestFunc(void)
+void S4S5FastTestFunc(void)		// [CHECKED]
 {
 	if (SystemIsS5 || SystemIsS4 || SystemIsDS5)
 	{
-		if (u16Do_PwrSeq_Dbg==0x00)
+		if (u16Do_PwrSeq_Dbg == 0x00)
 		{
-			if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+			if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 			{
 				PulseSBPowerButton(T_MS_WAKE);
 				u16Do_PwrSeq_Dbg = 2000;
@@ -4188,11 +4188,11 @@ void Check_F_CC_POLARITY(void)
 
 
 
-void UnexpectedShutdown_wD(void)
+void UnexpectedShutdown_wD(void)		// [CHECKED]
 {
 	if (SystemIsS5)
 	{
-		if (IS_MASK_SET(u8Mcpp_Wa,autopoweron_in_s5))
+		if (IS_MASK_SET(u8Mcpp_Wa, autopoweron_in_s5))
 		{
 			u8Reboot_WDT_Time++;
 

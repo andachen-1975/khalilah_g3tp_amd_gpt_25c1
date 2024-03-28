@@ -182,7 +182,6 @@ extern void ResetDebugTemperatureVariable(void);
 extern void Check_GC6_Status(void);
 extern void ReadThermalIC(void);
 extern void IRSensorWorkaround(void);
-extern UINT8 InitThermalChip(void);
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	extern void CheckFanError(void);

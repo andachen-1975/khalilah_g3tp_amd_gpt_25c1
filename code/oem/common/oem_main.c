@@ -978,11 +978,11 @@ void DelayTask1Sec(void)
 /*
  * Hook 1sec events C
  */
-void Hook_Timer1SecEventC(void)
+void Hook_Timer1SecEventC(void)		// [CHECKED]
 {
 #if (BAT_CHARGER_SUPPORT)
 
-	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop)||(u8Bat_Ship_Step == Bat_Ship_mode_Fail))
+	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop) || (u8Bat_Ship_Step == Bat_Ship_mode_Fail))
 	{
 #ifdef HP_BAT_STORAGE_MODE
 
@@ -1033,7 +1033,7 @@ void Hook_Timer1SecEventC(void)
 #if (HP_FAN_RUN_TIME_CHECK)
 #ifdef HP_CONNECTEDSTANDBY
 
-		if ((!u8Host_CS_Flag)&&(!u8Internal_CS_Flag))
+		if ((!u8Host_CS_Flag) && (!u8Internal_CS_Flag))
 #endif
 		{
 			/* to make sure system in S0 NOT in S0ix */
@@ -1052,7 +1052,7 @@ void Hook_Timer1SecEventC(void)
 #endif
 	}
 
-	/* NCPP shutdown power on fucntion */
+	/* MCPP shutdown power on fucntion */
 	UnexpectedShutdown_wD();
 #ifndef AMD_STT_V20
 	/* AMD change power-state (DPLx) to replace CPU throttle by APML */
@@ -1063,7 +1063,7 @@ void Hook_Timer1SecEventC(void)
 /*
  * Hook 10sec events
  */
-void Hook_Timer10SecEvent(void)
+void Hook_Timer10SecEvent(void)		// [CHECKED]
 {
 	CheckAcIcon();
 }
@@ -1071,7 +1071,7 @@ void Hook_Timer10SecEvent(void)
 /*
  * Hook1min events
  */
-void Hook_Timer1MinEvent(void)
+void Hook_Timer1MinEvent(void)		// [CHECKED]
 {
 	/* for factory use */
 	MCPP_WDT();
@@ -1370,19 +1370,19 @@ void TypeCPDManager(void)
 /*
  *
  */
-void ECAutoMation(void)
+void ECAutoMation(void)		// NEED TO CHECK
 {
 	if ((SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
 	{
-		if (IS_MASK_SET(u8EC_PState_Wake,ec_auto_mation))
+		if (IS_MASK_SET(u8EC_PState_Wake, ec_auto_mation))
 		{
-			if ((--u8Auto_Mation_Resume)==0)
+			if ((--u8Auto_Mation_Resume) == 0)
 			{
-				CLEAR_MASK(u8EC_PState_Wake,ec_auto_mation);
+				CLEAR_MASK(u8EC_PState_Wake, ec_auto_mation);
 
 				/* Lid close */
-				if (IS_MASK_SET(u8Event_Status,evt_lid)
-#if (HDMI_ON_LID_CLOSE_SUPPORT)
+				if (IS_MASK_SET(u8Event_Status, evt_lid)
+#if (HDMI_ON_LID_CLOSE_SUPPORT)		// NEED TO CHECK
 						/* It's not meet HDMI IN power on condition */
 						&& Check_HDMI_IN()==0
 #endif
@@ -1392,29 +1392,23 @@ void ECAutoMation(void)
 				}
 
 #if (EC_ELPM_SUPPORT)
-				CLEAR_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);
+				CLEAR_MASK(u8PowerSeq_Flag, eLPM_PWRBTN);
 #endif
 #if (HP_BAT_SAFETY_SUPPORT)
 
-				if ((IS_MASK_SET(u8BAT1_Safty_Status,SafyChgLock))
-						&& ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-							&& ((u8BAT1_Rsoc <= 10)
-								|| (u16BAT1_Temp >T_SMB_58))))
+				if (IS_MASK_SET(u8BAT1_Safty_Status, SafyChgLock)
+						&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_Rsoc <= 10) || (u16BAT1_Temp >T_SMB_58))))
 				{
-					if (u8BatLow_LED_Time==0x00)
+					if (u8BatLow_LED_Time == 0x00)
 					{
 						u8BatLow_LED_Time = 0x0F;
 					}
 				}
-				else if ((IS_MASK_CLEAR(u8BAT1_Safty_Status,SafyChgLock))
-						 && ((IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
-						 && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap)
-							 || (u16BAT1_Temp >T_SMB_58)))
+				else if (IS_MASK_CLEAR(u8BAT1_Safty_Status, SafyChgLock)
+						 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58))))
 #else
-				if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)
-						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
-							|| (u8BAT1_Rsoc <= u8BAT1_Boot_Cap)
-							|| (u16BAT1_Temp > T_SMB_58)))
+				if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
+						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid) || (u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
 					if (u8BatLow_LED_Time == 0x00)
@@ -1424,17 +1418,17 @@ void ECAutoMation(void)
 				}
 				else
 				{
-					if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
+					if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 					{
 						PulseSBPowerButton(T_MS_WAKE);
 					}
 					else
 					{
 						if (CheckSystemAdpTooSmall_PWR_ON()
-								&& (IS_MASK_SET(u8Power_Flag1, adapter_pin))
-								&& (IS_MASK_CLEAR(u8Power_Flag1,power_on)))
+								&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
+								&& IS_MASK_CLEAR(u8Power_Flag1, power_on))
 						{
-							if ((u8BAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+							if ((u8BAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 							{
 								Oem_TriggerS5S0();
 							}
@@ -1446,13 +1440,13 @@ void ECAutoMation(void)
 					}
 
 #ifdef AMD_MODERNSTANDBY_S3
-					SET_MASK(u8Sys_Wake_Source,ec_automation_wake);
+					SET_MASK(u8Sys_Wake_Source, ec_automation_wake);
 #endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();
 #endif
-					CLEAR_MASK(u8Power_Flag3,quick_web_en);
+					CLEAR_MASK(u8Power_Flag3, quick_web_en);
 				}
 			}
 		}

@@ -578,7 +578,7 @@ void GpuDynamicBoostEvent(void)
 /*
  * Setting Nvidia Dynamic Boost DC state in battery discharging
  */
-void GpuDynamicBoostHandle(void)
+void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 {
 	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
 			&& IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)

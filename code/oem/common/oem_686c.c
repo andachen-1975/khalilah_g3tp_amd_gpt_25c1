@@ -931,11 +931,11 @@ void Hook_686C_Cmd_AF(void)
 /*
  * PM2 Command 0xB0 : Enable MCPP WA
  */
-void Hook_686C_Cmd_B0(void)
+void Hook_686C_Cmd_B0(void)		// [CHECKED]
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB0);
-	SET_MASK(u8Mcpp_Wa,mcpp_en);
+	SET_MASK(u8Mcpp_Wa, mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -943,11 +943,11 @@ void Hook_686C_Cmd_B0(void)
 /*
  * PM2 Command 0xB1 : Disable MCPP WA
  */
-void Hook_686C_Cmd_B1(void)
+void Hook_686C_Cmd_B1(void)		// [CHECKED]
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB1);
-	CLEAR_MASK(u8Mcpp_Wa,mcpp_en);
+	CLEAR_MASK(u8Mcpp_Wa, mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -955,7 +955,7 @@ void Hook_686C_Cmd_B1(void)
 /*
  * PM2 Command 0xB2 : Enable MCPP WA and set MCPP counter.
  */
-void Hook_686C_Cmd_B2(void)
+void Hook_686C_Cmd_B2(void)		// [CHECKED]
 {
 	PM2DataCount = 0x01;
 }
@@ -963,7 +963,7 @@ void Hook_686C_Cmd_B2(void)
 /*
  * PM2 Command 0xB3 : MCPP reboot enable and set reboot time
  */
-void Hook_686C_Cmd_B3(void)
+void Hook_686C_Cmd_B3(void)		// [CHECKED]
 {
 	PM2DataCount = 0x01;
 }
@@ -971,9 +971,9 @@ void Hook_686C_Cmd_B3(void)
 /*
  * PM2 Command 0xB4 : MCPP reboot disable
  */
-void Hook_686C_Cmd_B4(void)
+void Hook_686C_Cmd_B4(void)		// [CHECKED]
 {
-	CLEAR_MASK(u8Mcpp_Wa,autopoweron_in_s5);
+	CLEAR_MASK(u8Mcpp_Wa, autopoweron_in_s5);
 }
 
 /*
@@ -1552,7 +1552,7 @@ void Hook_686C_Cmd_A3Data(void)
 /*
  * PM2 Data of command 0xB2 : Enable MCPP work around and set MCPP counter.
  */
-void Hook_686C_Cmd_B2Data(void)  //
+void Hook_686C_Cmd_B2Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
@@ -1567,7 +1567,7 @@ void Hook_686C_Cmd_B2Data(void)  //
 
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB2);
-		SET_MASK(u8Mcpp_Wa,mcpp_en);       // EC RAM 0xA8 bit0 set = 1;
+		SET_MASK(u8Mcpp_Wa, mcpp_en);       // EC RAM 0xA8 bit0 set = 1;
 		u8MCPP_WA_Time1 = 0;
 		u8MCPP_WA_Time2 = 0;
 	}
@@ -1576,7 +1576,7 @@ void Hook_686C_Cmd_B2Data(void)  //
 /*
  * PM2 Data of command 0xB3 : MCPP reboot enable and set reboot time
  */
-void Hook_686C_Cmd_B3Data(void)
+void Hook_686C_Cmd_B3Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
@@ -1589,7 +1589,7 @@ void Hook_686C_Cmd_B3Data(void)
 			u8Reboot_WDT_Timeout_Time = 30;
 		}
 
-		SET_MASK(u8Mcpp_Wa,autopoweron_in_s5);
+		SET_MASK(u8Mcpp_Wa, autopoweron_in_s5);
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB3);
 	}

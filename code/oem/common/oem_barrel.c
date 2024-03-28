@@ -58,10 +58,11 @@ const pPD_ID_DATA WATT_PD_ID_TBL[] =
  * Report AC Adapter status to BIOS ASL to update AC Adapter Icon in OS
  * every 10 sec.
  */
-void CheckAcIcon(void)
+void CheckAcIcon(void)		// [CHECKED]
 {
-	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && CheckSystemAdpTooSmall()
-			&& (IS_MASK_SET(u8Power_Flag1,power_on)))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in)
+			&& CheckSystemAdpTooSmall()
+			&& IS_MASK_SET(u8Power_Flag1, power_on))
 	{
 		/*
 		 * delay 10 seconds to clear AC ICON

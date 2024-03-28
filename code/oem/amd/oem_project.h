@@ -683,12 +683,12 @@
 // Note : All default should be disable
 //-----------------------------------------------------------------------------
 #define EC_S3_FASTBOOT_SUPPORT      FALSE	// True : EC wakes up system from S3 automatic
+#define EC_S3_FASTBOOT_TIME         3000	// Time base is 1ms
 #define EC_S4S5_FASTBOOT_SUPPORT    FALSE	// True : EC wakes up system from S4 or S5 automatic
+#define EC_S4S5_FASTBOOT_TIME       3000	// Time base is 1ms
 #define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.
 #define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
-#define EC_S3_FASTBOOT_TIME         3000	// Time base is 1ms
-#define EC_S4S5_FASTBOOT_TIME       3000	// Time base is 1ms
 #define EC_PORT_80H_DEBUG           FALSE	// for db debug
 #define EC_PORT_80H_MAXIM6958_DEBUG	FALSE	// for used with MAXIM IC - MAX6958/MAX6959.
 #define CATERR_DETECTION			TRUE	//

@@ -648,7 +648,7 @@ UINT8 ChangeTMFloatFormat(UINT8 temp)
 /*
  * Read Temperature from thermistor #1 (ADC #6)
  */
-void Thermistor1_ADC(void)
+void Thermistor1_ADC(void)		// [CHECKED]
 {
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
@@ -660,11 +660,11 @@ void Thermistor1_ADC(void)
 	Thermistor1_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
-	temp_thermistor_adc = (UINT8)(Read_Thermistor1_Temp()>>2);
+	temp_thermistor_adc = (UINT8)(Read_Thermistor1_Temp() >> 2);
 	u8Thermistor1_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 
-	if (u8Thermistor1_Dbg_Temp!=0)
+	if (u8Thermistor1_Dbg_Temp != 0)
 	{
 		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
 	}
@@ -675,23 +675,23 @@ void Thermistor1_ADC(void)
 /*
  * Read Temperature from thermistor #2 (ADC #5)
  */
-void Thermistor2_ADC(void)
+void Thermistor2_ADC(void)		// [CHECKED]
 {
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
 	temp_thermistor_adc = Read_Thermistor2_Temp();
-	u8Thermistor2_Temp = Thermistor_Temperature_Table[temp_thermistor_adc]/100;
+	u8Thermistor2_Temp = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
 	Thermistor2_Int = u8Thermistor2_Temp;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor2_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
-	temp_thermistor_adc = (UINT8)(Read_Thermistor2_Temp()>>2);
+	temp_thermistor_adc = (UINT8)(Read_Thermistor2_Temp() >> 2);
 	u8Thermistor2_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 
-	if (u8Thermistor2_Dbg_Temp!=0)
+	if (u8Thermistor2_Dbg_Temp != 0)
 	{
 		u8Thermistor2_Temp = u8Thermistor2_Dbg_Temp;
 	}
@@ -700,19 +700,19 @@ void Thermistor2_ADC(void)
 /*
  * Read Temperature from thermistor #3 (ADC #4)
  */
-void Thermistor3_ADC(void)
+void Thermistor3_ADC(void)		// [CHECKED]
 {
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
 	temp_thermistor_adc = Read_Thermistor3_Temp();
-	u8Thermistor3_Temp = Thermistor_Temperature_Table[temp_thermistor_adc]/100;
+	u8Thermistor3_Temp = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
 	Thermistor3_Int = u8Thermistor3_Temp;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor3_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
-	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp()>>2);
+	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
 	u8Thermistor3_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 }

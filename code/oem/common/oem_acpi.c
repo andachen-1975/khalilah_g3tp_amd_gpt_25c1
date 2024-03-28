@@ -1564,9 +1564,9 @@ void Hook_Setup_A7_reg(void)
 /*
  * ACPI Write ECRAM 0xA8 to ????
  */
-void Hook_Setup_A8_reg(void)
+void Hook_Setup_A8_reg(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Mcpp_Wa,autopoweron_in_s5))
+	if (IS_MASK_SET(u8Mcpp_Wa, autopoweron_in_s5))
 	{
 		u8Reboot_WDT_Timeout_Time = 30;
 	}

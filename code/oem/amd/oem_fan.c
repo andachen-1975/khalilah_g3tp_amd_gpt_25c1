@@ -1311,85 +1311,89 @@ void FanManager(void)
  * 2. When wrong behavior happened, record the Fan status, target RPM, real RPM.
  */
 #if (HP_FAN_RUN_TIME_CHECK)
-void CheckFanError(void)
+void CheckFanError(void)		// [CHECKED]
 {
+#if (SUPPORT_FAN_90A)
 	UINT16 Temp_RPM;
 	Temp_RPM = u16Target_RPM1;
 	u16Target_0P8_RPM1 = ((Temp_RPM * 80) / 100);
+#endif
 
 	if (u16Target_RPM1 == 0)
 	{
-		CLEAR_MASK(u8Fan_Status,Fan1_Stall);
-		CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+		CLEAR_MASK(u8Fan_Status, Fan1_Stall);
+		CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 	}
 	else
 	{
 		if (u16Fan1_Speed == 0)
 		{
-			SET_MASK(u8Fan_Status,Fan1_Stall);
-			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+			SET_MASK(u8Fan_Status, Fan1_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 		}
 		else
 		{
-			CLEAR_MASK(u8Fan_Status,Fan1_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan1_Stall);
 #if (SUPPORT_FAN_90A)
 
 			if (u16Fan1_Speed < u16Target_0P8_RPM1)
 			{
-				SET_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+				SET_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+				CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 			}
 
 #else
-			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+			CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 #endif
 		}
 	}
 
 	if (IS_SUPPORT_FAN2())
 	{
+#if (SUPPORT_FAN_90A)
 		Temp_RPM = u16Target_RPM2;
 		u16Target_0P8_RPM2 = ((Temp_RPM * 80)/100);
+#endif
 
 		if (u16Target_RPM2 == 0)
 		{
-			CLEAR_MASK(u8Fan_Status,Fan2_Stall);
-			CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+			CLEAR_MASK(u8Fan_Status, Fan2_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 		}
 		else
 		{
 			if (u16Fan2_Speed == 0)
 			{
-				SET_MASK(u8Fan_Status,Fan2_Stall);
-				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+				SET_MASK(u8Fan_Status, Fan2_Stall);
+				CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				CLEAR_MASK(u8Fan_Status,Fan2_Stall);
+				CLEAR_MASK(u8Fan_Status, Fan2_Stall);
 #if (SUPPORT_FAN_90A)
 
 				if (u16Fan2_Speed < u16Target_0P8_RPM2)
 				{
-					SET_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+					SET_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 				}
 				else
 				{
-					CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+					CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 				}
 
 #else
-				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+				CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 #endif
 			}
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Fan_Status,Fan2_Stall);
-		CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+		CLEAR_MASK(u8Fan_Status, Fan2_Stall);
+		CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 	}
 
 	/* Check if fan is supposed to be running but has stalled */
@@ -1401,8 +1405,8 @@ void CheckFanError(void)
 		 * Add Fan speed error counts is current error status indicates not
 		 * reach target speed
 		 */
-		if (IS_MASK_SET(u8Fan_Status,Fan1_Not_Reach_Target_Speed) ||
-				IS_MASK_SET(u8Fan_Status,Fan2_Not_Reach_Target_Speed))
+		if (IS_MASK_SET(u8Fan_Status, Fan1_Not_Reach_Target_Speed)
+				|| IS_MASK_SET(u8Fan_Status, Fan2_Not_Reach_Target_Speed))
 		{
 			u8FanSpeed_Error_Time++;
 		}
@@ -1438,19 +1442,19 @@ void CheckFanError(void)
 
 #endif
 #if (DISABLE_FAN_ERRORS)
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 #else
 
-			if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
+			if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
 			{
 				/* Set diagnostic flag in status byte */
-				SET_MASK(u8Fan_AlertMsg,fan_msg_90b);
+				SET_MASK(u8Fan_AlertMsg, fan_msg_90b);
 			}
 			else
 			{
 				/* Clear diagnostic flag in status byte */
-				CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+				CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 			}
 
 #if (SUPPORT_FAN_90A)
@@ -1459,12 +1463,12 @@ void CheckFanError(void)
 			if (u8FanSpeed_Error_Time > (NUM_FAN_FAIL_CHECK/2))
 			{
 				/* Set diagnostic flag to notify BIOS */
-				SET_MASK(u8Fan_AlertMsg,fan_msg_90a);
+				SET_MASK(u8Fan_AlertMsg, fan_msg_90a);
 			}
 
 #else
 			/* Clear diagnostic flag in status byte */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
 #endif
 #endif	/* (DISABLE_FAN_ERRORS) */
 			u8Fan_Error_Time = 0;		/* Reset count of consecutive errors */
@@ -1473,12 +1477,14 @@ void CheckFanError(void)
 		else
 		{
 			/* Fan already stall over 3 seconds */
-			if ((u8Fan_Error_Time != 0) && (u8Fan_Error_Time % 3 == 0) &&
-					(IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
+			if ((u8Fan_Error_Time != 0)
+					&& (u8Fan_Error_Time % 3 == 0)
+					&& (IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
 			{
 				/* Suppose Fan in lock mode, try enable FanQuickStart function */
-				u8Fan_QuickStart_Status = 0;
-				SET_MASK(u8Fan_QuickStart_Status,Fan_QuickStart_Enable);
+				//u8Fan_QuickStart_Status = 0;
+				//SET_MASK(u8Fan_QuickStart_Status, Fan_QuickStart_Enable);
+				u8Fan_QuickStart_Status = Fan_QuickStart_Enable;
 			}
 		}
 	}
@@ -1492,9 +1498,9 @@ void CheckFanError(void)
 		if ((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0))
 		{
 			/* Ensure Fan speed error bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
 			/* Ensure 90B bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 #if (SUPPORT_FAN_ERROR_LOG)
 
 			if (!u8Fan_LogLock)
@@ -1512,7 +1518,7 @@ void CheckFanError(void)
 /*
  * Clear reset fan error log
  */
-void ResetFanErrorLog(void)
+void ResetFanErrorLog(void)		// [CHECKED]
 {
 	UINT8 i;
 	/* Clean up flags */
@@ -1542,20 +1548,20 @@ void ResetFanErrorLog(void)
 /*
  *
  */
-void FanQuickStart(void)
+void FanQuickStart(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Fan_QuickStart_Status,Fan_QuickStart_Enable))
+	if (IS_MASK_SET(u8Fan_QuickStart_Status, Fan_QuickStart_Enable))
 	{
 		if ((u8Fan_QuickStart_Status & 0x7F) == 0)
 		{
-			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
+			if (IS_MASK_SET(u8Fan_Status, Fan1_Stall))
 			{
 				SetFan1Value(0);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
+				if (IS_MASK_SET(u8Fan_Status, Fan2_Stall))
 				{
 					SetFan2Value(0);
 				}
@@ -1565,14 +1571,14 @@ void FanQuickStart(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
+			if (IS_MASK_SET(u8Fan_Status, Fan1_Stall))
 			{
 				SetFan1Value(u8Fan_Init_Value);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
+				if (IS_MASK_SET(u8Fan_Status, Fan2_Stall))
 				{
 					SetFan2Value(u8Fan_Init_Value);
 				}

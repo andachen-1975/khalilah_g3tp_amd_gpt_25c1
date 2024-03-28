@@ -721,7 +721,7 @@ void SendOvpOffEvent(void)
 /*
  * EC send Q-event to BIOS to throttle system
  */
-void ECCheckOCPSendQevent(void)
+void ECCheckOCPSendQevent(void)		// [CHECKED]
 {
 	switch (u8Throttle_Cause)
 	{

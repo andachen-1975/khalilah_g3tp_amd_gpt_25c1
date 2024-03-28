@@ -284,10 +284,11 @@ void ClrBatCSPExtInfo(void)
  * Battery #1 information manager
  * read battery information
  */
-void Bat1DataManager(void)
+void Bat1DataManager(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && IS_MASK_CLEAR(u8Rtm_Event,stop_smbus)
-			&& IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_shipmode))
+	if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid)
+			&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
+			&& IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_shipmode))
 	{
 		/* Polling battery data */
 		u8SMBus1_Flag3 |= (F_Bat_Temp+F_Bat_Status+F_Bat_Chg_Curr+F_Bat_Volt+F_Bat_Chg_Volt+F_Bat_Dsg_Volt+F_Bat_Dsg_Curr+F_Bat_Curr);
@@ -310,17 +311,17 @@ void Bat1DataManager(void)
  * The routine handle battery disharge command of PCU mode. The PCU mode is the
  * oem command of smart selector.
  */
-void WMI_Bat_2009(void)
+void WMI_Bat_2009(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl1,pcu_mode_enter))
+	if (IS_MASK_SET(u8BAT1_Ctrl1, pcu_mode_enter))
 	{
 		/* Enter PCU Mode */
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl1,pcu_mode_run))
+		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, pcu_mode_run))
 		{
 			/* Run PCU Command */
-			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 			{
-				if (IS_MASK_CLEAR(u8BAT1_Ctrl1,bat1_force_dischg))
+				if (IS_MASK_CLEAR(u8BAT1_Ctrl1, bat1_force_dischg))
 				{
 					/* PCU Force Discharge command */
 					Adp150_OUT();
@@ -334,14 +335,14 @@ void WMI_Bat_2009(void)
 					SetBatDisChgPin();
 				}
 
-				SET_MASK(u8BAT1_Ctrl1,pcu_mode_run);
+				SET_MASK(u8BAT1_Ctrl1, pcu_mode_run);
 			}
 			else
 			{
 				/* Clear PCU Flag */
-				CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
-				CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_run);
-				CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+				CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
+				CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_run);
+				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 			}
 		}
 	}
@@ -350,7 +351,7 @@ void WMI_Bat_2009(void)
 /*
  * Check battery ship mode complete
  */
-void CheckBatShipComplete(void)
+void CheckBatShipComplete(void)		// [CHECKED]
 {
 	if (u8BSHP_WaitFinish != 0)
 	{
@@ -370,17 +371,17 @@ void CheckBatShipComplete(void)
 /*
  * Process Manufactory automation charge function
  */
-void ProcessMfgAutocharge(void)
+void ProcessMfgAutocharge(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Status,bat_in) && (IS_MASK_SET(u8Power_Flag1, adapter_pin)))
+	if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
 		if (u8BAT1_Rsoc < (u8Mfg_RSOC & 0x7F))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 			Adp150_IN();
 			/* Set charging flag for OS */
-			SET_MASK(u8BAT1_State,bat_charging);
-			SET_MASK(u8BAT1_Chg_Status,bat_incharge);
+			SET_MASK(u8BAT1_State, bat_charging);
+			SET_MASK(u8BAT1_Chg_Status, bat_incharge);
 			SetFastChargeControl();
 			CheckTimerProtect();
 			CheckFastChrgVoltage();
@@ -391,7 +392,7 @@ void ProcessMfgAutocharge(void)
 		}
 		else if (u8BAT1_Rsoc > (u8Mfg_RSOC & 0x7F))
 		{
-			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 			Adp150_OUT();
 			/* handle battery discharging */
 			ProcessBatDischarging();
@@ -402,7 +403,7 @@ void ProcessMfgAutocharge(void)
 		}
 		else if (u8BAT1_Rsoc == (u8Mfg_RSOC & 0x7F))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 			Adp150_IN();
 			TurnOffChgBAT1();
 			/* Reset Mfg charge mode */
@@ -491,17 +492,17 @@ void CheckCellOVP(void)
 /*
  * Process battery discharge
  */
-void ProcessBatDischarging(void)
+void ProcessBatDischarging(void)		// [CHECKED]
 {
 	/*
 	 * Process battery discharging
 	 */
-	if (IS_MASK_CLEAR(u8BAT1_State,bat_discharging) && IS_MASK_SET(u8BAT1_Status,bat_in))
+	if (IS_MASK_CLEAR(u8BAT1_State, bat_discharging) && IS_MASK_SET(u8BAT1_Status, bat_in))
 	{
 		/* if not in discharging */
 		TurnOffChgBAT1();
 		/* set battery discharging flag */
-		SET_MASK(u8BAT1_State,bat_discharging);
+		SET_MASK(u8BAT1_State, bat_discharging);
 	}
 	else
 	{
@@ -512,7 +513,7 @@ void ProcessBatDischarging(void)
 		DischargeBatOTP();
 		GpuDynamicBoostHandle();
 
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl1,batlow_wake_on_s3))
+		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, batlow_wake_on_s3))
 		{
 			/* S3 Bat Low Wake */
 			BatLowWakeUp();
@@ -529,41 +530,41 @@ void ProcessBatDischarging(void)
  * battery low and wakeup from sleep (S3) and battery critical low to
  * hibernation (S4).
  */
-void BatLowWakeUp(void)
+void BatLowWakeUp(void)		// [CHCECKED]
 {
 	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap)
 			&& (SystemIsS3)
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 	{
-		if ((--u8BAT_S3Wake_Time)==0)
+		if ((--u8BAT_S3Wake_Time) == 0)
 		{
 			if (SystemIsS3)
 			{
 #ifdef AMD_MODERNSTANDBY_S3
 				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
-				SET_MASK(u8Sys_Wake_Source,bat_wake);
+				SET_MASK(u8Sys_Wake_Source, bat_wake);
 				WakeUpReasonFIFO(u8Sys_Wake_Source);
 #else
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
-				SET_MASK(u8Sys_Wake_Source,bat_wake);
+				SET_MASK(u8Sys_Wake_Source, bat_wake);
 #endif /* end of (AMD_MODERNSTANDBY_S3) */
 			}
 
-			u8BAT1_S3Wake_Delay_Time=15;
-			SET_MASK(u8BAT1_Ctrl1,batlow_wake_on_s3);
+			u8BAT1_S3Wake_Delay_Time = 15;
+			SET_MASK(u8BAT1_Ctrl1, batlow_wake_on_s3);
 			/* Report battery Critical to OS */
-			SET_MASK(u8BAT1_State,bat_critical);
+			SET_MASK(u8BAT1_State, bat_critical);
 			/* For BIOS recognize S3 Critical Low */
-			SET_MASK(u8BAT1_Status,bat_critical_in_s3);
+			SET_MASK(u8BAT1_Status, bat_critical_in_s3);
 			/* reload debounce timer */
-			u8BAT_S3Wake_Time=10;
+			u8BAT_S3Wake_Time = 10;
 		}
 	}
 	else
 	{
-		u8BAT_S3Wake_Time=10;
-		CLEAR_MASK(u8BAT1_Ctrl1,batlow_wake_on_s3);
+		u8BAT_S3Wake_Time = 10;
+		CLEAR_MASK(u8BAT1_Ctrl1, batlow_wake_on_s3);
 	}
 }
 
@@ -571,22 +572,22 @@ void BatLowWakeUp(void)
  * Check battery gausage workable, when battery gausage workable
  * The valid bit will set after battery inforamtion read complete
  */
-void CheckSMBusStatus(void)
+void CheckSMBusStatus(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 	{
 		/* battery gauge is working, enter precharge and type ready */
-		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge))
+		if (IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge))
 		{
 			Transfer2TerminateChrg();
 		}
 		else if (u16Charge_Time >= 3)
 		{
 			SetChargerFlowState(WaitingCharge);
-			u8BAT1_Full_Time=0;
+			u8BAT1_Full_Time = 0;
 			/* set charging flag for OS */
-			SET_MASK(u8BAT1_State,bat_charging);
-			SET_MASK(u8BAT1_Chg_Status,bat_incharge);
+			SET_MASK(u8BAT1_State, bat_charging);
+			SET_MASK(u8BAT1_Chg_Status, bat_incharge);
 			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 			WakeUpChargeBattery();
 		}
@@ -608,11 +609,11 @@ void CheckSMBusStatus(void)
 		else
 #endif
 		{
-			if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid) && (u16Charge_Time == 30))
+			if (IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_valid) && (u16Charge_Time == 30))
 			{
 				/* Count 30 Sec */
 				/* To make sure charge currnet return to 256 mA after 30 sec */
-				u8SBC_ReWrTimer=SCStep_ReEnableCounter-30;
+				u8SBC_ReWrTimer = (SCStep_ReEnableCounter - 30);
 			}
 		}
 	}
@@ -621,19 +622,19 @@ void CheckSMBusStatus(void)
 /*
  * Battery charger state : enter battery fast/normal charging
  */
-void Transfer2FastCharge(void)
+void Transfer2FastCharge(void)		// [CHECKED]
 {
 	SetChargerFlowState(NormalCharge);
-	u8BAT1_Full_Time=0;
-	u8BAT1_OVP_Time=0;
-	u8BAT1_UVP_Time=0;
+	u8BAT1_Full_Time = 0;
+	u8BAT1_OVP_Time = 0;
+	u8BAT1_UVP_Time = 0;
 	NormalChargeBattery();
 }
 
 /*
  * Battery charger state : enter battery terminate/fully charging
  */
-void Transfer2TerminateChrg(void)
+void Transfer2TerminateChrg(void)		// [CHECKED]
 {
 	/* no charging flag for OS */
 	CLEAR_MASK(u8BAT1_State, bat_charging);
@@ -647,7 +648,7 @@ void Transfer2TerminateChrg(void)
 /*
  * battery swelling issue to not charge to fully
  */
-void CheckBatteryRSOC(void)
+void CheckBatteryRSOC(void)		// [CHECKED]
 {
 	if (u8RSOC_Chg_High_Limit)
 	{
@@ -699,7 +700,7 @@ void ReChargeBattery(void)
 /*
  * Turn off battery #1 charging
  */
-void TurnOffChgBAT1(void)
+void TurnOffChgBAT1(void)		// [CHECKED]
 {
 	/* Clr all charging flags, and setting pins */
 	CLEAR_MASK(u8BAT1_State, bat_charging);
@@ -918,17 +919,17 @@ void PollBat1IdentifyData(void)
 /*
  * battery discharging function
  */
-void BatteryDischargeMethod(void)
+void BatteryDischargeMethod(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Power_Flag1,power_on) && IS_BIT_SET(u8BAT1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8Power_Flag1, power_on) && IS_BIT_SET(u8BAT1_Ctrl3, bat_valid))
 	{
 		/* assume not in low state */
-		CLEAR_MASK(u8BAT1_Status,bat_low);
+		CLEAR_MASK(u8BAT1_Status, bat_low);
 
-		if ((u8BAT1_Rsoc <= u8BAT1_Low_Cap) && ((++u8Bat_Low_Time) > 10) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+		if ((u8BAT1_Rsoc <= u8BAT1_Low_Cap) && ((++u8Bat_Low_Time) > 10) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 		{
 			/* set battery low flag */
-			SET_MASK(u8BAT1_Status,bat_low);
+			SET_MASK(u8BAT1_Status, bat_low);
 
 			if (u8BAT1_Warn_Cap != u8BAT1_Rsoc)
 			{
@@ -938,7 +939,7 @@ void BatteryDischargeMethod(void)
 				if (u8BAT1_Rsoc <= u8BAT_S3Wake_Cap)
 				{
 					/* Bat Low Level of Small Memory */
-					SET_MASK(u8BAT1_State,bat_critical);
+					SET_MASK(u8BAT1_State, bat_critical);
 				}
 			}
 		}
@@ -953,29 +954,29 @@ void BatteryDischargeMethod(void)
 /*
  * battery critical low function
  */
-void BatteryCriticalLowMethod(void)
+void BatteryCriticalLowMethod(void)		// [CHECKED]
 {
-	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 	{
 		if (u8BAT1_Rsoc == u8BAT_S3Wake_Cap)
 		{
-			SET_MASK(u8Bat_Critical_Action,Reach_low_0);
+			SET_MASK(u8Bat_Critical_Action, Reach_low_0);
 		}
 
 		if (u8BAT1_Rsoc == (u8BAT_S3Wake_Cap-1))
 		{
-			SET_MASK(u8Bat_Critical_Action,Reach_low_1);
+			SET_MASK(u8Bat_Critical_Action, Reach_low_1);
 		}
 
 		if (u8BAT1_Rsoc == (u8BAT_S3Wake_Cap-2))
 		{
-			SET_MASK(u8Bat_Critical_Action,Reach_low_2);
+			SET_MASK(u8Bat_Critical_Action, Reach_low_2);
 		}
 
 		if ((u8BAT1_Rsoc <= (u8BAT_S3Wake_Cap-1))
-				&& (IS_MASK_SET(u8Bat_Critical_Action,Reach_low_0)
-					|| IS_MASK_SET(u8Bat_Critical_Action,Reach_low_1)
-					|| IS_MASK_SET(u8Bat_Critical_Action,Reach_low_2)))
+				&& (IS_MASK_SET(u8Bat_Critical_Action, Reach_low_0)
+					|| IS_MASK_SET(u8Bat_Critical_Action, Reach_low_1)
+					|| IS_MASK_SET(u8Bat_Critical_Action, Reach_low_2)))
 		{
 			if (u8BAT_Critical_Time <= T_BAT_CRT_LOW_TIME)
 			{
@@ -988,7 +989,7 @@ void BatteryCriticalLowMethod(void)
 /*
  * Setup battery charging pin. Report AC status to O.S
  */
-void SetDischargePin(UINT8 state)
+void SetDischargePin(UINT8 state)		// [CHECKED]
 {
 	if (state)
 	{
@@ -997,7 +998,7 @@ void SetDischargePin(UINT8 state)
 	}
 	else
 	{
-		if ((!CheckSystemAdpTooSmall()) && (IS_MASK_SET(u8Power_Flag1, adapter_pin)))
+		if ((!CheckSystemAdpTooSmall()) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
 			/* Report AC On-line */
 			SetACOnLine();
@@ -1013,14 +1014,14 @@ void SetDischargePin(UINT8 state)
 /*
  * setup battery discharging pin.
  */
-void SetBatDisChgPin(void)
+void SetBatDisChgPin(void)		// [CHECKED]
 {
-	if (CheckSystemAdpTooSmall() && (IS_MASK_SET(u8Power_Flag1, adapter_pin)))
+	if (CheckSystemAdpTooSmall() && IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
 		/* 45W adapter switch to battery mode */
-		if (IS_MASK_SET(u8Power_Flag1,power_on))
+		if (IS_MASK_SET(u8Power_Flag1, power_on))
 		{
-			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && (TYPEC_PD_CHARGER))
 
 			switch (System_Pd_type)
@@ -1029,6 +1030,10 @@ void SetBatDisChgPin(void)
 			case RTK_PD:
 				/* Disable port0(portA) */
 				PD_SetPowerDisable(0);
+				/* Disable port1(portB) */
+#if (PD_PortAll >= 2)
+				PD_SetPowerDisable(1);
+#endif
 				break;
 			}
 
@@ -1043,18 +1048,22 @@ void SetBatDisChgPin(void)
 	}
 	else
 	{
-		if ((IS_MASK_SET(u8Power_Flag1,power_on)) && IS_MASK_SET(u8BAT1_Ctrl1,bat1_force_dischg)
-				&& (IS_MASK_SET(u8Power_Flag1,adapter_in)) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8Power_Flag1, power_on)
+				&& IS_MASK_SET(u8BAT1_Ctrl1, bat1_force_dischg)
+				&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
+				&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
 		}
-		else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && (IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
+		else if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid)
+				 && IS_MASK_SET(u8PsTime_Status, PS_DisableAdapter))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
 		}
-		else if ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		else if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
+				 && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
@@ -1067,14 +1076,15 @@ void SetBatDisChgPin(void)
 		/*
 		 * when battery below 1% EC will reset force discharge mode
 		 */
-		if ((u8BAT1_Rsoc < 0x01) && (u16BAT1_RmCap < 0x0100)
+		if ((u8BAT1_Rsoc < 0x01)
+				&& (u16BAT1_RmCap < 0x0100)
 				&& IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
 			Adp150_IN();
 			CLEAR_MASK(u8BAT1_State,bat_critical);
-			CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
-			CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_run);
+			CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
+			CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_run);
 		}
 	}
 }
@@ -1094,15 +1104,15 @@ void SetBatDisChgPin(void)
 /*
  * Battery fail : save fail cause and stop charging
  */
-void SetBatteryFail(UINT8 FailID)
+void SetBatteryFail(UINT8 FailID)		// NEED TO CHECK
 {
 	SetChargerFlowState(TerminateChrg);
-	SET_MASK(u8BAT1_Status,bat_destroy);;
-	u8BAT1_Fail_Cause=FailID;
+	SET_MASK(u8BAT1_Status, bat_destroy);;
+	u8BAT1_Fail_Cause = FailID;
 
-	if (u8BAT1_Id_Task_Flag!=0xDD)
+	if (u8BAT1_Id_Task_Flag != 0xDD)
 	{
-		u8BAT1_Id_Task_Flag=0xEE;
+		u8BAT1_Id_Task_Flag = 0xEE;
 	}
 }
 
@@ -1211,7 +1221,7 @@ void CheckBatOTPOff(void)
 /*
  * Battery OVP protect : battery over temperature protection in discharged
  */
-void DischargeBatOTP(void)
+void DischargeBatOTP(void)		// NEED TO CHECK
 {
 	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && IS_MASK_SET(u8Power_Flag1,power_on))
 	{
@@ -1256,7 +1266,7 @@ void DischargeBatOTP(void)
  * Low Battery Level= AC & DC: 12%
  * Critical Battery Level = AC & DC: 7%
  */
-void SetBatLowLevel(void)
+void SetBatLowLevel(void)		// [CHECKED]
 {
 	/* 8% Blinking Bat LED */
 	u8BAT1_Low_Cap = HP_Low_battery_level;
@@ -1280,31 +1290,31 @@ void ResetWMIChargeControl(void)
 /*
  * The function of battery Normal / Fast charger
  */
-void NormalChargeBattery(void)
+void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 {
 	UINT16 wTemp = 0;
-	u16SBC_Charge_Current=CURR_CHG_128;
+	u16SBC_Charge_Current = CURR_CHG_128;
 
-	if (IS_MASK_SET(u8Charger_Status,NVDC_Disable_Charger))
+	if (IS_MASK_SET(u8Charger_Status, NVDC_Disable_Charger))
 	{
 		/* set charge currnt to 0 when NVDC mode need disable hybrid power!! */
-		u16SBC_Charge_Current=0;
+		u16SBC_Charge_Current = 0;
 	}
-	else if (SystemIsS0 && (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot) || IS_MASK_SET(u8BAT1_Chg_Status,bat_recharge)))
+	else if (SystemIsS0 && (IS_MASK_SET(u8Sys_Ctrl2, cpu_prochot) || IS_MASK_SET(u8BAT1_Chg_Status, bat_recharge)))
 	{
 		/* set charge current to 128mA when OCP occurred. */
-		u16SBC_Charge_Current=CURR_CHG_128;
+		u16SBC_Charge_Current = CURR_CHG_128;
 	}
 	else
 	{
 		if (u16CellOVP_Curr == 0)
 		{
-			wTemp=((u16BAT1_Chg_Curr*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
+			wTemp = ((u16BAT1_Chg_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
 
 			if (wTemp > CURR_MAXCHG)
 			{
 				/* Modify from 3600 mA to 3920 mA */
-				wTemp=CURR_MAXCHG;
+				wTemp = CURR_MAXCHG;
 			}
 			else
 			{
@@ -1316,19 +1326,19 @@ void NormalChargeBattery(void)
 			if (u16CellOVP_Curr > CURR_MAXCHG)
 			{
 				/* Modify from 3600 mA to 3920 mA */
-				wTemp=CURR_MAXCHG;
+				wTemp = CURR_MAXCHG;
 			}
 			else
 			{
-				wTemp=((u16CellOVP_Curr*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
+				wTemp=((u16CellOVP_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
 			}
 		}
 
-		u16SBC_Charge_Current=wTemp;
+		u16SBC_Charge_Current = wTemp;
 	}
 
-	u16SBC_Charge_Voltage=u16BAT1_Chg_Volt;
-	u16SBC_Input_Current=u16SBC_InCurr;
+	u16SBC_Charge_Voltage = u16BAT1_Chg_Volt;
+	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -1336,44 +1346,43 @@ void NormalChargeBattery(void)
 /*
  * The function of battery Pre-charger
  */
-void PreChargeBattery(void)
+void PreChargeBattery(void)		// [CHECKED]
 {
 	UINT16 wTemp = 0;
-	u16SBC_Charge_Current=CURR_PRECHG_128;
+	u16SBC_Charge_Current = CURR_PRECHG_128;
 
 	if (u16BAT1_Chg_Curr <= 150)
 	{
-		u16SBC_Charge_Current=CURR_PRECHG_128;
+		u16SBC_Charge_Current = CURR_PRECHG_128;
 	}
 	else if (u16BAT1_Chg_Curr < 256)
 	{
 		/* 129~255 mA */
-		u16SBC_Charge_Current=CURR_PRECHG_192;
+		u16SBC_Charge_Current = CURR_PRECHG_192;
 	}
 	else if (u16BAT1_Chg_Curr < 300)
 	{
-		u16SBC_Charge_Current=CURR_PRECHG;
+		u16SBC_Charge_Current = CURR_PRECHG;
 	}
 	else
 	{
-		wTemp = ((u16BAT1_Chg_Curr*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
+		wTemp = ((u16BAT1_Chg_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
 
 		if (wTemp > CURR_MAXCHG)
 		{
 			/* Modify from 3600 mA to 3920 mA */
-			wTemp=CURR_MAXCHG;
+			wTemp = CURR_MAXCHG;
 		}
 		else
 		{
-			//wTemp = u16BAT1_Chg_Curr;
 			//wTemp = ((u16BAT1_Chg_Curr*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
 		}
 
-		u16SBC_Charge_Current=wTemp;
+		u16SBC_Charge_Current = wTemp;
 	}
 
-	u16SBC_Charge_Voltage=u16BAT1_Chg_Volt;
-	u16SBC_Input_Current=u16SBC_InCurr;
+	u16SBC_Charge_Voltage = u16BAT1_Chg_Volt;
+	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -1492,7 +1501,7 @@ UINT8 GetBat1AcpiStatus(void)
 /*
  * if battery RSOC = 0, and RM < 20 mAh, de-bounce 5 times then shutdown system
  */
-void BatLowShutdown(void)
+void BatLowShutdown(void)		// [CHECKED]
 {
 	UINT8 checkshutdown;
 
@@ -1502,27 +1511,27 @@ void BatLowShutdown(void)
 		/* Pre-clear shutdown flag. */
 		checkshutdown = 0x00;
 
-		if ((u8BAT1_Rsoc==0x00) && (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)))
+		if ((u8BAT1_Rsoc == 0x00) && IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 		{
 			/* DC mode and RSOC ==0 */
-			if ((u16BAT1_RmCap<20) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			if ((u16BAT1_RmCap < 20) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 			{
 				/* battery remaining capacity < 50mAh */
 				checkshutdown = 0x01;
 			}
 		}
 
-		if (checkshutdown==0x01)
+		if (checkshutdown == 0x01)
 		{
-			if (++u8BAT1_Dead_Time >5)
+			if (++u8BAT1_Dead_Time > 5)
 			{
 				Oem_RequestTriggerS0S5(SC_BatLow, TurnOffRVCC);
-				u8BAT1_Dead_Time=0x00;
+				u8BAT1_Dead_Time = 0x00;
 			}
 		}
 		else
 		{
-			u8BAT1_Dead_Time=0x00;
+			u8BAT1_Dead_Time = 0x00;
 		}
 	}
 }
@@ -1750,9 +1759,9 @@ void BatteryLowEvent(void)
 /*
  * ACPI Battery Trip Point function
  */
-void BTP_Function(void)
+void BTP_Function(void)		// [CHECKED]
 {
-	if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && IS_MASK_SET(u8BAT1_State,bat_charging))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_SET(u8BAT1_State, bat_charging))
 	{
 		/* battery in charged */
 		if (u16BAT1_RmCap > u16BAT1_Trip_Point)

@@ -842,7 +842,6 @@ void FanInitOn(void)
 	u8GPU_OTP_S4_Time = 0x00;
 	u16GPU_OTP_S5_Time = 0x00;
 	//FanTestCnt=0;
-	u8IR_Fail_Time = 0;
 }
 
 /*
@@ -879,8 +878,7 @@ void FanInitOff(void)
 	u8System_Temp=0x00;
 	u8CPU_TjMax = 0x00;
 	u8CPU_TjMax_Read_Time = 0x00;
-	u8IR_Fail_Time = 0;
-	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK);
+	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK+ThmSensor1InitOK+ThmSensor1InitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
@@ -1313,85 +1311,89 @@ void FanManager(void)
  * 2. When wrong behavior happened, record the Fan status, target RPM, real RPM.
  */
 #if (HP_FAN_RUN_TIME_CHECK)
-void CheckFanError(void)
+void CheckFanError(void)		// [CHECKED]
 {
+#if (SUPPORT_FAN_90A)
 	UINT16 Temp_RPM;
 	Temp_RPM = u16Target_RPM1;
 	u16Target_0P8_RPM1 = ((Temp_RPM * 80) / 100);
+#endif
 
 	if (u16Target_RPM1 == 0)
 	{
-		CLEAR_MASK(u8Fan_Status,Fan1_Stall);
-		CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+		CLEAR_MASK(u8Fan_Status, Fan1_Stall);
+		CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 	}
 	else
 	{
 		if (u16Fan1_Speed == 0)
 		{
-			SET_MASK(u8Fan_Status,Fan1_Stall);
-			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+			SET_MASK(u8Fan_Status, Fan1_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 		}
 		else
 		{
-			CLEAR_MASK(u8Fan_Status,Fan1_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan1_Stall);
 #if (SUPPORT_FAN_90A)
 
 			if (u16Fan1_Speed < u16Target_0P8_RPM1)
 			{
-				SET_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+				SET_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+				CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 			}
 
 #else
-			CLEAR_MASK(u8Fan_Status,Fan1_Not_Reach_Target_Speed);
+			CLEAR_MASK(u8Fan_Status, Fan1_Not_Reach_Target_Speed);
 #endif
 		}
 	}
 
 	if (IS_SUPPORT_FAN2())
 	{
+#if (SUPPORT_FAN_90A)
 		Temp_RPM = u16Target_RPM2;
 		u16Target_0P8_RPM2 = ((Temp_RPM * 80)/100);
+#endif
 
 		if (u16Target_RPM2 == 0)
 		{
-			CLEAR_MASK(u8Fan_Status,Fan2_Stall);
-			CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+			CLEAR_MASK(u8Fan_Status, Fan2_Stall);
+			CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 		}
 		else
 		{
 			if (u16Fan2_Speed == 0)
 			{
-				SET_MASK(u8Fan_Status,Fan2_Stall);
-				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+				SET_MASK(u8Fan_Status, Fan2_Stall);
+				CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 			}
 			else
 			{
-				CLEAR_MASK(u8Fan_Status,Fan2_Stall);
+				CLEAR_MASK(u8Fan_Status, Fan2_Stall);
 #if (SUPPORT_FAN_90A)
 
 				if (u16Fan2_Speed < u16Target_0P8_RPM2)
 				{
-					SET_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+					SET_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 				}
 				else
 				{
-					CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+					CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 				}
 
 #else
-				CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+				CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 #endif
 			}
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Fan_Status,Fan2_Stall);
-		CLEAR_MASK(u8Fan_Status,Fan2_Not_Reach_Target_Speed);
+		CLEAR_MASK(u8Fan_Status, Fan2_Stall);
+		CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 	}
 
 	/* Check if fan is supposed to be running but has stalled */
@@ -1403,8 +1405,8 @@ void CheckFanError(void)
 		 * Add Fan speed error counts is current error status indicates not
 		 * reach target speed
 		 */
-		if (IS_MASK_SET(u8Fan_Status,Fan1_Not_Reach_Target_Speed) ||
-				IS_MASK_SET(u8Fan_Status,Fan2_Not_Reach_Target_Speed))
+		if (IS_MASK_SET(u8Fan_Status, Fan1_Not_Reach_Target_Speed)
+				|| IS_MASK_SET(u8Fan_Status, Fan2_Not_Reach_Target_Speed))
 		{
 			u8FanSpeed_Error_Time++;
 		}
@@ -1440,19 +1442,19 @@ void CheckFanError(void)
 
 #endif
 #if (DISABLE_FAN_ERRORS)
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 #else
 
-			if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
+			if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
 			{
 				/* Set diagnostic flag in status byte */
-				SET_MASK(u8Fan_AlertMsg,fan_msg_90b);
+				SET_MASK(u8Fan_AlertMsg, fan_msg_90b);
 			}
 			else
 			{
 				/* Clear diagnostic flag in status byte */
-				CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+				CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 			}
 
 #if (SUPPORT_FAN_90A)
@@ -1461,12 +1463,12 @@ void CheckFanError(void)
 			if (u8FanSpeed_Error_Time > (NUM_FAN_FAIL_CHECK/2))
 			{
 				/* Set diagnostic flag to notify BIOS */
-				SET_MASK(u8Fan_AlertMsg,fan_msg_90a);
+				SET_MASK(u8Fan_AlertMsg, fan_msg_90a);
 			}
 
 #else
 			/* Clear diagnostic flag in status byte */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
 #endif
 #endif	/* (DISABLE_FAN_ERRORS) */
 			u8Fan_Error_Time = 0;		/* Reset count of consecutive errors */
@@ -1475,12 +1477,14 @@ void CheckFanError(void)
 		else
 		{
 			/* Fan already stall over 3 seconds */
-			if ((u8Fan_Error_Time != 0) && (u8Fan_Error_Time % 3 == 0) &&
-					(IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
+			if ((u8Fan_Error_Time != 0)
+					&& (u8Fan_Error_Time % 3 == 0)
+					&& (IS_MASK_SET(u8Fan_Status,Fan1_Stall) || IS_MASK_SET(u8Fan_Status,Fan2_Stall)))
 			{
 				/* Suppose Fan in lock mode, try enable FanQuickStart function */
-				u8Fan_QuickStart_Status = 0;
-				SET_MASK(u8Fan_QuickStart_Status,Fan_QuickStart_Enable);
+				//u8Fan_QuickStart_Status = 0;
+				//SET_MASK(u8Fan_QuickStart_Status, Fan_QuickStart_Enable);
+				u8Fan_QuickStart_Status = Fan_QuickStart_Enable;
 			}
 		}
 	}
@@ -1494,9 +1498,9 @@ void CheckFanError(void)
 		if ((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0))
 		{
 			/* Ensure Fan speed error bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90a);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
 			/* Ensure 90B bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg,fan_msg_90b);
+			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
 #if (SUPPORT_FAN_ERROR_LOG)
 
 			if (!u8Fan_LogLock)
@@ -1514,7 +1518,7 @@ void CheckFanError(void)
 /*
  * Clear reset fan error log
  */
-void ResetFanErrorLog(void)
+void ResetFanErrorLog(void)		// [CHECKED]
 {
 	UINT8 i;
 	/* Clean up flags */
@@ -1544,20 +1548,20 @@ void ResetFanErrorLog(void)
 /*
  *
  */
-void FanQuickStart(void)
+void FanQuickStart(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Fan_QuickStart_Status,Fan_QuickStart_Enable))
+	if (IS_MASK_SET(u8Fan_QuickStart_Status, Fan_QuickStart_Enable))
 	{
 		if ((u8Fan_QuickStart_Status & 0x7F) == 0)
 		{
-			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
+			if (IS_MASK_SET(u8Fan_Status, Fan1_Stall))
 			{
 				SetFan1Value(0);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
+				if (IS_MASK_SET(u8Fan_Status, Fan2_Stall))
 				{
 					SetFan2Value(0);
 				}
@@ -1567,14 +1571,14 @@ void FanQuickStart(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8Fan_Status,Fan1_Stall))
+			if (IS_MASK_SET(u8Fan_Status, Fan1_Stall))
 			{
 				SetFan1Value(u8Fan_Init_Value);
 			}
 
 			if (IS_SUPPORT_FAN2())
 			{
-				if (IS_MASK_SET(u8Fan_Status,Fan2_Stall))
+				if (IS_MASK_SET(u8Fan_Status, Fan2_Stall))
 				{
 					SetFan2Value(u8Fan_Init_Value);
 				}
@@ -1719,35 +1723,26 @@ void TemperaturChangeQevent(void)
  */
 void ReadThermalIC(void)
 {
-	SET_MASK(u8SMBus2_Flag2, F_Poll_Thermal_IC2);
-	SET_MASK(u8SMBus2_Flag1, F_Poll_Thermal_IC1);
-}
-
-#if (IR_SENSOR_SUPPORT)
-/*
- * Average IR Temperature
- */
-void IRTemperatureAVGStep(UINT8 TTemp)
-{
-	UINT8 i;
-	IR_8S_TempBuff[u8IR_8S_Index & 0x07] =TTemp;
-	u8IR_8S_Index++;
-
-	if (u8IR_8S_Index >= 0x08)
+	if (IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService))
 	{
-		u8IR_8S_Index=0;
-		wTemp1=0;
+#if (TEMP_SENSOR_1_SUPPORT)
 
-		for (i = 0; i <= 0x07; i++)
+		if (IS_MASK_SET(u8Thermal_Flag, ThmSensor1InitOK))
 		{
-			wTemp1+=IR_8S_TempBuff[i];
+			SET_MASK(u8SMBus3_Flag1, (F_Poll_NCT7719_Local | F_Poll_NCT7719_Remote1 | F_Poll_NCT7719_Remote1_L | F_Poll_NCT7719_Remote2 | F_Poll_NCT7719_Remote2_L));
 		}
 
-		u8IR_8S_Temp=(UINT8)((wTemp1 >> 0x03));
-		u8IR_Sensor_Temp = u8IR_8S_Temp;
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+
+		if (IS_MASK_SET(u8Thermal_Flag, ThmSensor2InitOK))
+		{
+			SET_MASK(u8SMBus3_Flag1, (F_Poll_G788_Remote | F_Poll_G788_Remote_L));
+		}
+
+#endif
 	}
 }
-#endif
 
 /*
  * Calculature CPU average Temperature for thermal control
@@ -2038,117 +2033,6 @@ void DoDptfIntEvent(void)
 	}
 }
 #endif
-
-#if (IR_SENSOR_SUPPORT && (IR_SENSOR_TYPE == OST_IR_SENSOR))
-/*
- * Initialize OTI IR thermal IC
- */
-UINT8 Oem_OtiIRInit(void)
-{
-	SET_MASK(u8Thermal_Flag,IRSensorInitOK);
-	return 1;
-}
-
-/*
- * Read OTI IR temperature
- */
-void Oem_ReadOtiIRTemperature(void)
-{
-	UINT8 WRDATA = 0x80;
-	UINT8 RDDATA[6];
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,1,&WRDATA,6,&RDDATA[0]))
-	{
-		if (RDDATA[2])
-		{
-			if (RDDATA[2]&0x80)
-			{
-				u8Ambient_Temp = 0;
-			}
-			else
-			{
-				u8Ambient_Temp = 100;
-			}
-		}
-		else
-		{
-			u8Ambient_Temp = (RDDATA[1]*256 + RDDATA[0]) / 200;
-		}
-
-		if (RDDATA[5])
-		{
-			if (RDDATA[5]&0x80)
-			{
-				u8Object_Temp = 0;
-			}
-			else
-			{
-				u8Object_Temp = 100;
-			}
-		}
-		else
-		{
-			u8IR_Sensor_Temp = (RDDATA[4]*256 + RDDATA[3]) / 200;
-		}
-
-		/* for debug use!! */
-		if (u8IR_Dbg_Temp!=0)
-		{
-			u8IR_Sensor_Temp = u8IR_Dbg_Temp;
-		}
-	}
-}
-
-/*
- * Set enter sleep mode of OTI IR thermal IC
- */
-void Oem_SetOtiIRSleep(void)
-{
-	UINT8 WRDATA[2];
-	WRDATA[0]= 0x0E;
-	WRDATA[1]= 0xC9;
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-	{
-		WRDATA[0]= 0x0F;
-		WRDATA[1]= 0x99;
-
-		if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-		{
-			SET_MASK(u8IR_Sensor_Ctrl,IRSleep);
-		}
-	}
-}
-
-/*
- * Set wakeup sleep mode of OTI IR thermal IC
- */
-void Oem_SetOtiIRWakeUp(void)
-{
-	UINT8 WRDATA[2];
-	WRDATA[0]= 0x0E;
-	WRDATA[1]= 0x00;
-
-	if (I2CCompatibleWrite2Read(SMbusCh2,0x20,2,&WRDATA,0,&WRDATA[0]))
-	{
-		CLEAR_MASK(u8IR_Sensor_Ctrl,IRSleep);
-	}
-}
-#endif
-
-//-----------------------------------------------------------------------------
-// Initial thermal Chip for H/W function action
-//-----------------------------------------------------------------------------
-UINT8 InitThermalChip(void)
-{
-#if (ThermalSensorSupport)
-	// Initial thermal IC settings
-#endif
-#if (IR_SENSOR_SUPPORT)
-	Init_OST_IR_Sensor();		// Initial IR sensor related flag
-#endif
-	return 1;
-}
 
 /*
  * End
