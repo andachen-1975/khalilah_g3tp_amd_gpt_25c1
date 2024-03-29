@@ -177,7 +177,7 @@ void EC_Chk_eSPI_Pltrst(void)
 /*
  * The task for read CPU/APU temperature pass to clear fail counter and flag
  */
-void CpuReadPassTask(void)
+void CpuReadPassTask(void)		// [CHECKED]
 {
 	u8CPU_Temp_FailCount = 0x00;
 	CLEAR_MASK(u8Thermal_Flag, ReadCPUError);
@@ -187,11 +187,11 @@ void CpuReadPassTask(void)
  * The task for read CPU/APU termperature fail to counting. when fail times over
  * limit, EC need pretect system follow thermal design.
  */
-void CpuReadFailTask(void)
+void CpuReadFailTask(void)		// [CHECKED]
 {
 	if (IS_MASK_CLEAR(u8Thermal_Flag, ReadCPUError))
 	{
-		if (++u8CPU_Temp_FailCount>=T_CPUT_READ_FAIL_COUNTER)
+		if (++u8CPU_Temp_FailCount >= T_CPUT_READ_FAIL_COUNTER)
 		{
 			//moMo [Add] 20160726_1+
 			/*

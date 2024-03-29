@@ -272,7 +272,7 @@ void Hook_DesignVolt(void)
 {
 }
 
-void Hook_FullCap(void)
+void Hook_FullCap(void)		// [CHECKED]
 {
 	/*
 	 * FCC change update FCC to OS
@@ -284,7 +284,7 @@ void Hook_FullCap(void)
 		if (u8BAT1_FCC_Chg_Time > T_BAT_FULL_LIMIT)
 		{
 			/* don't update FCC when RSOC < 20% */
-			if (IS_MASK_CLEAR(u8BAT1_Status,bat_low) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+			if (IS_MASK_CLEAR(u8BAT1_Status, bat_low) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 			{
 				u16BAT1_FCC_Last = u16BAT1_FCC;
 				ECQEvent(Q_UPDATE_FCC, SCIMODE_NORMAL);

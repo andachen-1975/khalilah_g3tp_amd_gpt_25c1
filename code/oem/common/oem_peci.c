@@ -918,37 +918,40 @@ UINT8 PECI_ReadPowerLimit2(void)
 //  ----------------------------------------------------------------------------
 //  The function of PECI3.0 CPU temperature read
 //  ----------------------------------------------------------------------------
-void PECI_ReadCPUTemp(void)
+void PECI_ReadCPUTemp(void)		// [CHECKED]
 {
 	UINT16 cputemp;
 	UINT8 tempoffset;
 	UINT8 result = FALSE;
 #ifdef PECI_OVER_ESPI_SUPPORT
 
-	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
+	if (IS_MASK_SET(u8OOB_PECI_Flag, peci_from_oob_enable))
 	{
-		result = OOB_PECI_GetTemp(PECI_CPU_ADDR,PECI_ReadBuffer,PECI_Domain_0,2,1);
+		result = OOB_PECI_GetTemp(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 2, 1);
 	}
 	else
 	{
-		result = PECI_GetTemp(PECI_CPU_ADDR,PECI_ReadBuffer,PECI_Domain_0,2,1);
+		result = PECI_GetTemp(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 2, 1);
 	}
 
 #else
-	result = PECI_GetTemp(PECI_CPU_ADDR,PECI_ReadBuffer,PECI_Domain_0,2,1);
+	result = PECI_GetTemp(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 2, 1);
 #endif
 
 	if (result) // Read OK
 	{
-		cputemp = (PECI_ReadBuffer[1]<<8)+PECI_ReadBuffer[0]; // MSB+LSB
-		cputemp = (~cputemp)+1;                             // 2's complement
-		tempoffset = cputemp>>6;                            // 1/64 degrees centigrade
+		cputemp = (PECI_ReadBuffer[1] << 8) + PECI_ReadBuffer[0];   /* MSB+LSB */
+		cputemp = (~cputemp) + 1;                                   /* 2's complement */
+		tempoffset = cputemp >> 6;                                  /* 1/64 degrees centigrade */
 
-		if (tempoffset<=u8CPU_TjMax)           // PECI thermal reading temperature readings are
+		/*
+		 * PECI thermal reading temperature readings are
+		 * not reliable at temperatures above Tjmax
+		 */
+		if (tempoffset <= u8CPU_TjMax)
 		{
-			// not reliable at temperatures above Tjmax
-			//u8CPU_temp = u8CPU_TjMax-tempoffset; // Save temperature
-			u8Temp_CPU_Temp = u8CPU_TjMax-tempoffset; // Save temperature
+			//u8CPU_temp = u8CPU_TjMax - tempoffset;		/* Save temperature */
+			u8Temp_CPU_Temp = u8CPU_TjMax - tempoffset;		/* Save temperature */
 
 			if (u8CPU_temp == 35)
 			{
@@ -978,7 +981,7 @@ void PECI_ReadCPUTemp(void)
 // ----------------------------------------------------------------------------
 // The function of PECI3.0 Read the Maximum Allowed Processor Temperature
 // ----------------------------------------------------------------------------
-void PECI_ReadCPUTJMAX(void)
+void PECI_ReadCPUTJMAX(void)		// [CHECKED]
 {
 	UINT8 result = FALSE;
 
@@ -986,7 +989,7 @@ void PECI_ReadCPUTJMAX(void)
 	{
 #ifdef PECI_OVER_ESPI_SUPPORT
 
-		if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
+		if (IS_MASK_SET(u8OOB_PECI_Flag, peci_from_oob_enable))
 		{
 			result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_TTR, 0x00, 0x00, 0x05, 0x05);
 		}
@@ -1006,7 +1009,7 @@ void PECI_ReadCPUTJMAX(void)
 		}
 		else
 		{
-			if (++u8CPU_TjMax_Read_Time>=PECI_Read_TjmaxTO)
+			if (++u8CPU_TjMax_Read_Time >= PECI_Read_TjmaxTO)
 			{
 				u8CPU_TjMax_Read_Time = 0x00;
 				CheckCPUTjmaxID();
@@ -1019,12 +1022,12 @@ void PECI_ReadCPUTJMAX(void)
 // ----------------------------------------------------------------------------
 // The function of PECI3.0 DRAM rank channel temperature read
 // ----------------------------------------------------------------------------
-void PECI_ReadDRAMTemperature(void)
+void PECI_ReadDRAMTemperature(void)		// [CHECKED]
 {
 	UINT8 result = FALSE;
 #ifdef PECI_OVER_ESPI_SUPPORT
 
-	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
+	if (IS_MASK_SET(u8OOB_PECI_Flag, peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_DRCTR, 0x00, 0x00, 0x05, 0x05);
 	}
@@ -1904,7 +1907,7 @@ void PECI_PowerCtrlCenter(void)
 // ----------------------------------------------------------------------------
 // Set PECI power control step
 // ----------------------------------------------------------------------------
-void SetPECIPowerCtrlStep(UINT8 step)
+void SetPECIPowerCtrlStep(UINT8 step)		// [CHECKED]
 {
 	u8PECI_Power_Step = step;
 }
@@ -2672,15 +2675,16 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 #endif /* OCP_DPL1_SUPPORT */
 
 #if (PECI_PKG_POWER_SUPPORT)
-void PECI_ReadAccumulatedEnergyStatus(void)
+void PECI_ReadAccumulatedEnergyStatus(void)		// [CHECKED] NEED TO CHECK DATA
 {
-	UINT16 Temp_H,Temp_L;
+	UINT16 Temp_H, Temp_L;
 	UINT32 LTemp;
-	UINT16 WBuf=0;
+	UINT16 WBuf = 0;
 	UINT8 result = FALSE;
+	u8CPU_Watt_Div++;
 #ifdef PECI_OVER_ESPI_SUPPORT
 
-	if (IS_MASK_SET(u8OOB_PECI_Flag,peci_from_oob_enable))
+	if (IS_MASK_SET(u8OOB_PECI_Flag, peci_from_oob_enable))
 	{
 		result = OOB_PECI_RdPkgConfig(PECI_CPU_ADDR, PECI_ReadBuffer, PECI_Domain_0, 0, PECI_Index_AESR, 0xFF, 0x00, 0x05, 0x05);
 	}
@@ -2698,14 +2702,14 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		/*
 		 * Calculate CPU power
 		 */
-		/*BIT 31~   0 */
+		/*BIT 31~0 */
 		/*
 		 * Energy units for this read are determined as per the
 		 * PACKAGE_POWER_SKU_UNIT (PACKAGE_POWER_SKU_UNIT default is 15.3uJ)
 		 */
 		// Save to RAM for calculate!!
-		Temp_H = (UINT16)((PECI_ReadBuffer[3]<<8) + (PECI_ReadBuffer[2]));
-		Temp_L = (UINT16)((PECI_ReadBuffer[1]<<8) + (PECI_ReadBuffer[0]));
+		Temp_H = (UINT16)((PECI_ReadBuffer[3] << 8) + (PECI_ReadBuffer[2]));
+		Temp_L = (UINT16)((PECI_ReadBuffer[1] << 8) + (PECI_ReadBuffer[0]));
 		u32PECI_Accumulated_Energy = ((UINT32)(Temp_H << 16) + Temp_L);
 
 		if (u32PECI_Accumulated_Energy_Last < u32PECI_Accumulated_Energy)
@@ -2715,7 +2719,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		else if (u32PECI_Accumulated_Energy_Last > u32PECI_Accumulated_Energy)
 		{
 			// if accumulated value is overflow!!
-			LTemp = (0xFFFFFFFF-u32PECI_Accumulated_Energy_Last)+u32PECI_Accumulated_Energy;
+			LTemp = (0xFFFFFFFF - u32PECI_Accumulated_Energy_Last) + u32PECI_Accumulated_Energy;
 		}
 		else
 		{
@@ -2728,7 +2732,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		 * unit is 15.3uJ then change to 10mW(unit)
 		 * energy unit is 14, so detect unit is 15.3u * 4 on this project!!
 		 */
-		u16CPU_Watt = (WORD)(((LTemp *(153*4))/100000)/u8CPU_Watt_Div);
+		u16CPU_Watt = (WORD)(((LTemp * (153 * 4)) / 100000) / u8CPU_Watt_Div);
 
 		/*
 		 * Calculate System power
@@ -2737,13 +2741,13 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 		/*
 		 * Calculate Other power
 		 */
-		if ((IS_MASK_SET(u8Power_Flag1,adapter_in)) && (Read_ACIN()))
+		if ((IS_MASK_SET(u8Power_Flag1, adapter_in)) && (Read_ACIN()))
 		{
-			if ((u16BAT1_Rate&0x8000) == 0x8000)
+			if ((u16BAT1_Rate & 0x8000) == 0x8000)
 			{
-				// if battery is discharge mode(hybrid)
-				LTemp = (~u16BAT1_Rate)+1;  	// 2's complement
-				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)LTemp)/10000);
+				// if battery is discharge mode (hybrid)
+				LTemp = (~u16BAT1_Rate) + 1;  	// 2's complement
+				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)LTemp) / 10000);
 
 				if ((u16SYSI_Average - u16CPU_Watt + u16Charge_Watt) > 0)
 				{
@@ -2753,9 +2757,9 @@ void PECI_ReadAccumulatedEnergyStatus(void)
 			else
 			{
 				//if batteyr is charge mode
-				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)u16BAT1_Rate)/10000);
+				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)u16BAT1_Rate) / 10000);
 
-				if ((u16SYSI_Average - u16CPU_Watt - u16Charge_Watt)>0)
+				if ((u16SYSI_Average - u16CPU_Watt - u16Charge_Watt) > 0)
 				{
 					u16Other_Watt = u16SYSI_Average - u16CPU_Watt - u16Charge_Watt;
 				}
