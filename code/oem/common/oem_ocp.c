@@ -584,14 +584,7 @@ void DisableSysProtect(void)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot1))
-		{
-			; 	/* disable P-state up */
-		}
-		else
-		{
-			off = 1;
-		}
+		off = 1;
 	}
 
 	if (off)

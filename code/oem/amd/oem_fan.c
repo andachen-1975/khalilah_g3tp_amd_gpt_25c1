@@ -1630,7 +1630,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (IS_MASK_SET(u8HP_Sys_Flag, SysVeryHot2)))
+	if (CPUTemperature >= (u8CPU_TjMax - 1))
 	{
 		u16CPU_Hot_Time++;
 
@@ -1638,15 +1638,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		{
 			/* Reset counter */
 			u16CPU_Hot_Time = 0x00;
-
-			if (IS_MASK_SET(u8HP_Sys_Flag, SysVeryHot2))
-			{
-				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
-			}
-			else
-			{
-				Oem_RequestTriggerS0S5(SC_CPUHOT, TurnOffRVCC);
-			}
+			Oem_RequestTriggerS0S5(SC_CPUHOT, TurnOffRVCC);
 		}
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{

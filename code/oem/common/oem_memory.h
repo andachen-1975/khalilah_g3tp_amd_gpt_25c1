@@ -1407,8 +1407,6 @@ typedef struct _SYS_AVG_I
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_Sys_Flag			    ECMEM_U8(OEMRAM4+0x71)
 #define HP_FullyCharged             BIT0    /* bit0 1: false RSOC stop charge//swelling issue */
-#define SysVeryHot1                 BIT5    /* bit5 1: Set CPU LFM */
-#define SysVeryHot2                 BIT6    /* bit6 1: Platform enter S4 */
 #define Dim_Recover                 BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 

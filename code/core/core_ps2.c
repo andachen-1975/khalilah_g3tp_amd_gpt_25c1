@@ -1077,7 +1077,6 @@ void ScanAUXDevice(BYTE scan_selection)
 {
 	BYTE index;
 	BYTE timeout;
-	return;
 
 	/* Scan mouse channel */
 	if (scan_selection == ScanMouseChannel)

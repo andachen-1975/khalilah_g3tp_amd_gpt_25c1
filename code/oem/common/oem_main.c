@@ -676,24 +676,12 @@ void Hook_Timer500msEventA(void)
 /*
  * Hook 500ms events B
  */
-void Hook_Timer500msEventB(void)
+void Hook_Timer500msEventB(void)		// [CHECKED]
 {
 	if (SystemIsS0)
 	{
 #if (VGA_TEMP_SENSOR_SUPPORT)
-
-		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en) &&
-				((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS)))
-		{
-			/* read vga temp */
-			ReadGPUThermalSensor();
-		}
-		else
-		{
-			/* set VGA temp to 0 when system turn off GPU or UMA mode !! */
-			u8GPU_Temp = 0;
-		}
-
+		ReadGPUThermalSensor();
 #endif
 	}
 
@@ -705,7 +693,7 @@ void Hook_Timer500msEventB(void)
 /*
  * Hook 500ms events C
  */
-void Hook_Timer500msEventC(void)
+void Hook_Timer500msEventC(void)		// [CHECKED]
 {
 	/* 500 ms timer task */
 	DelayTask500ms();
@@ -714,7 +702,7 @@ void Hook_Timer500msEventC(void)
 #endif
 }
 
-void DelayTask500ms(void)
+void DelayTask500ms(void)		// [CHECKED]
 {
 #ifdef HP_CONNECTEDSTANDBY
 
@@ -725,7 +713,7 @@ void DelayTask500ms(void)
 		if (!u8Cs_Exit_SyncRTC)
 		{
 			ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-			SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
+			SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
 		}
 	}
 

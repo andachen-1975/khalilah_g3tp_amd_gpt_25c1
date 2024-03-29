@@ -2241,13 +2241,8 @@ void DoPowerStatus(void)
 
 #endif
 
-			// for TPC and TPT
-			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
-			{
-				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
-			}
 			// For 4 second override shutdown Kbd lose function after reboot
-			else if (IS_MASK_SET(u8Sys_Ctrl2,force_shutdown))
+			if (IS_MASK_SET(u8Sys_Ctrl2,force_shutdown))
 			{
 				Oem_RequestTriggerS0S5(SC_S0SLPOff, TurnOffRVCC);
 				CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);
@@ -2658,7 +2653,7 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-#if (Support_I2C_TRANSFER_TUNNEL)
+#if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
 	if (IS_MASK_SET(u8System_Status,TBTUpdate))
 	{

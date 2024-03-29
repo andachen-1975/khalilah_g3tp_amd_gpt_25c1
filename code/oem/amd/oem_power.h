@@ -91,7 +91,6 @@
 /* 0x80 - 0x8F */
 #define SC_CPUHOT               0x81    /* System shutdown by CPU too hot, [Monitor CPU_temp or CPU_temp2(if dual code flag set) ] */
 #define SC_VGAHOT               0x84    /* System shutdown by GPU too hot */
-#define TPT_CPUHOT              0x8C    /* CPU very hot shutdown 2 [Monitor CPU_temp] */
 
 /* 0x90 - 0x9F */
 #define SC_CYP_PD_WA            0x9F    /* System shutdown by CYPD WA */

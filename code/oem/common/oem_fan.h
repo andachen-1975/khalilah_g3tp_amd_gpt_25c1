@@ -128,33 +128,6 @@
 #define Read_CPU_Error_Tjmax_100W   90
 #define Read_CPU_Error_Tjmax_105W   90
 
-
-/*
- * TPC/TPT
- */
-#define HotLevel1Time       	1200        /* 1200*0.5= 600 seconds */
-#define HotLevel2Time       	2400        /* 2400*0.5= 1200 seconds */
-
-#define TPT_A1              	115 		/* 90W/65W TPT active point */
-#define TPT_R               	110 		/* 90W/65W TPT release point */
-
-#define TPT_120W_A1         	120 	 	/* 120W TPT active point */
-#define TPT_120W_R          	115 	  	/* 120W TPT release point */
-
-#define TPC_AC_120W         	56          /* 120W platform AC mode system I 3.60A */
-#define TPC_AC_90W          	37          /*  90W platform AC mode system I 2.34A */
-#define TPC_AC_65W          	32          /*  65W platform AC mode system I 2.00A */
-#define TPC_AC_45W          	32          /*  45W platform AC mode system I 2.00A */
-
-#define TPC_DC_120W         	63          /* 120W platform DC mode system I 4.10A */
-#define TPC_DC_90W          	63          /*  90W platform DC mode system I 4.10A */
-#define TPC_DC_65W          	57          /*  65W platform DC mode system I 3.70A */
-#define TPC_DC_45W          	57          /*  45W platform DC mode system I 3.70A */
-
-
-#define Default_Set         	1
-#define Normal_Set          	0
-
 /*
  * Function prototype
  */
