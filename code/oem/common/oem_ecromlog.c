@@ -173,7 +173,7 @@ void Oem_SaveECRomLog(void)
 /*
  * Battery storage mode write debug log in fladh service routine
  */
-void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
+void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)		// [CHECKED]
 {
 	UINT8 i = 0x00;
 	UINT8 offset = 0x00;
@@ -182,9 +182,9 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
 	/*
 	 * set SPI buffer to 0x00 if first service or need erase all!!
 	 */
-	if (EraseAll || (SPIBuffer[ECLOG_STORGEMODE_FLG]==0xFF))
+	if (EraseAll || (SPIBuffer[ECLOG_STORGEMODE_FLG] == 0xFF))
 	{
-		for (i = 0 ; i < ECLOG_STORGEMODE_DATA_SIZE ; i++)
+		for (i = 0; i < ECLOG_STORGEMODE_DATA_SIZE; i++)
 		{
 			SPIBuffer[i] = 0x00;
 		}
@@ -198,57 +198,57 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)
 	/*
 	 * check if Quene index is more than 32-2 = 30 byte then back to 0
 	 */
-	if ((0x02+SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX])>=ECLOG_STORGEMODE_DATA_SIZE)
+	if ((0x02 + SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX]) >= ECLOG_STORGEMODE_DATA_SIZE)
 	{
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] = 0x00;
 	}
 
 	offset  = SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX];
 
-	if (EnterCause==StorgeStopFromPwrBtn)
+	if (EnterCause == StorgeStopFromPwrBtn)
 	{
 		/*
 		 * if exit event is StorgeStopFromPwrBtn then clear signature!!
 		 */
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStopFromPwrBtn<<4)|StorgeStopFromPwrBtn;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStopFromPwrBtn << 4) | StorgeStopFromPwrBtn;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 	}
-	else if (EnterCause==StorgeStopFromACIn)
+	else if (EnterCause == StorgeStopFromACIn)
 	{
 		/*
 		 * if exit event is StorgeStopFromACIn then clear signature!!
 		 */
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStopFromACIn<<4)|StorgeStopFromACIn;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStopFromACIn << 4) | StorgeStopFromACIn;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 	}
-	else if (EnterCause==StorgeStartFromCmd)
+	else if (EnterCause == StorgeStartFromCmd)
 	{
 		/*
 		 * if enter event is StorgeStartFromCmd then clear signature and save current RSOC in ROM!!
 		 */
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStartFromCmd<<4)|StorgeStartFromCmd;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStartFromCmd << 4) | StorgeStartFromCmd;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8BAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_Rsoc;
 	}
-	else if (EnterCause==StorgeExitFromRSOC)
+	else if (EnterCause == StorgeExitFromRSOC)
 	{
 		/*
 		 * if enter event is StorgeExitFromCmd then clear signature and save current RSOC in ROM!!
 		 */
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeExitFromRSOC<<4)|StorgeExitFromRSOC;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeExitFromRSOC << 4) | StorgeExitFromRSOC;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset+1)] = u8BAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_Rsoc;
 	}
 	else
 	{
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (EnterCause<<4);
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (EnterCause << 4);
 	}
 
 	SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
 
-	for (i = 0 ; i < ECLOG_STORGEMODE_DATA_SIZE ; i++)
+	for (i = 0; i < ECLOG_STORGEMODE_DATA_SIZE; i++)
 	{
 		EC_BatRomLog[i] = SPIBuffer[i];
 	}

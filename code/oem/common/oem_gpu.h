@@ -27,14 +27,13 @@
 /*
  * GPU setting
  */
-#define T_GPU_THROTTLE_ON_LIMIT     95      /* GPU temperature to hot throttling */
-#define T_GPU_THROTTLE_OFF_LIMIT        90      /* GPU temperature to hot release */
-#define VGAHotS4Temp            94      /* GPU temperature too hot hebernation */
-#define VGAShDnHotTemp          97      /* GPU temperature too hot shutdown */
-#define VGAShDnHotTemp          97      /* GPU temperature too hot shutdown */
-#define GPUGPSLimit             60      /* GPU GPS target limit temp */
-#define T_GPU_HOT_TO_S5_LIMIT  3       /* GPU too hot shutdown delaytime */
-#define T_GPU_HOT_TO_S4_LIMIT        30      /* GPU too hot S4 delaytime */
+#define T_GPU_THROTTLE_ON_LIMIT     98      /* GPU temperature to hot throttling */
+#define T_GPU_THROTTLE_OFF_LIMIT    93      /* GPU temperature to hot release */
+#define VGAHotS4Temp                102     /* GPU temperature too hot hebernation */
+#define VGAShDnHotTemp              103     /* GPU temperature too hot shutdown */
+#define GPUGPSLimit                 60      /* GPU GPS target limit temp */
+#define T_GPU_HOT_TO_S5_LIMIT       360     /* GPU too hot shutdown delaytime */
+#define T_GPU_HOT_TO_S4_LIMIT       75      /* GPU too hot S4 delaytime */
 
 /*
  * M9x internal thermal sensor (AMD)

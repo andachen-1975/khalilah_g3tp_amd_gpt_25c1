@@ -797,13 +797,9 @@ void CS_User_Absent(void)
 /*
  *
  */
-void ChkCsExitVar(void)
+void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 {
-#if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
-	UINT8 u8_pd_port;
-#endif
-
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 	{
 		/* For factory LED test */
 		return;
@@ -812,26 +808,14 @@ void ChkCsExitVar(void)
 	if (SystemIsS0)
 	{
 		/* Check non-CS mode, clamshell mode, docking, display ON */
-		if (u8Cs_Entry_LedOff
+		if ((!u8Cs_Entry_LedOff)
 				&& (!u8Host_CS_Flag)
-				&& IS_MASK_SET(u8HP_WMI0,sys_screen_on)					/* screen on */
-				&& IS_MASK_CLEAR(u8Event_Status,evt_lid) 				/* lid on */
-				&& IS_MASK_CLEAR(u8KBTPD_Ctrl12,kb_disable_by_sensor)	/* clamshell mode */
-				&& IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+				&& IS_MASK_SET(u8HP_WMI0, sys_screen_on)				/* screen on */
+				&& IS_MASK_CLEAR(u8Event_Status, evt_lid) 				/* lid on */
+				&& IS_MASK_CLEAR(u8KBTPD_Ctrl12, kb_disable_by_sensor))	/* clamshell mode */
 		{
 			LED_DimmingMode_Disable();
 			TurnOnAllLED();
-#if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
-
-			if (System_Pd_type == TI_PD)
-			{
-				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
-				{
-					Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
-				}
-			}
-
-#endif
 #if (TYPEC_PD_SUPPORT)
 			oem_pd_S0iXToS0();
 #endif

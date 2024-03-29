@@ -595,7 +595,7 @@ void TurnOnAllLED(void)
 /*
  * The function of turning off all LED
  */
-void TurnOffAllLED(void)
+void TurnOffAllLED(void)		// [CHECKED]
 {
 	PWRLED1_OFF();
 	NUMLED_OFF();

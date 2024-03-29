@@ -3228,22 +3228,26 @@ void SystemWatchdogTimer(void)
  * 	3. CPU PROCHOT Enable and keep u16Thm_Lid_Prochot_S4_Time time : System enter hibernation
  * 	4. CPU PROCHOT Enable and keep u16Thm_Lid_Prochot_S5_Time time : System shutdown
  */
-void ThermistorHibernation(void)
+void ThermistorHibernation(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
 	{
-		if (IS_MASK_SET(u8Event_Status,evt_lid))
+		if (IS_MASK_SET(u8Event_Status, evt_lid))
 		{
 			if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 			{
 				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
 				{
-					SET_MASK(u8CPU_Prochot_Cause,Thermistor_On);
+					SET_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 				}
 				else if (u8Thermistor1_Temp <= u8Thm_Lid_Prochot_Off)
 				{
-					CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
+					CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 				}
+			}
+			else
+			{
+				CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 			}
 		}
 		else
@@ -3255,10 +3259,10 @@ void ThermistorHibernation(void)
 		{
 			u8Thmister_Hot_Time++;
 
-			if (u8Thmister_Hot_Time >= 10)                    //Debounce time =1s *10 = 10 seconds
+			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
 			{
-				SET_MASK(u8Sys_Ctrl1,local_hot_to_s4);
-				u8CPU_temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
+				SET_MASK(u8Sys_Ctrl1, local_hot_to_s4);
+				u8CPU_temp = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time = 0;
 			}
 		}
@@ -3270,14 +3274,14 @@ void ThermistorHibernation(void)
 	}
 	else
 	{
-		if (u8Thermistor1_Temp >= (u8Local_Hot_Temp+20))
+		if (u8Thermistor1_Temp >= (u8Local_Hot_Temp + 20))
 		{
 			u8Thmister_Hot_Time++;
 			/*
-			if (u8Thmister_Hot_Time >= 10)                    //Debounce time =1s *10 = 10 seconds
+			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
 			{
 				SET_MASK(u8Sys_Ctrl1,local_hot_to_s4);
-				u8CPU_temp = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_temp = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time=0;
 			}
 			*/
@@ -3285,7 +3289,7 @@ void ThermistorHibernation(void)
 		else
 		{
 			//	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
-			u8Thmister_Hot_Time=0;
+			u8Thmister_Hot_Time = 0;
 		}
 	}
 }
@@ -3338,7 +3342,7 @@ void Thermistor62368Protection_Enter_S4(void)
  * The unprotect condition : setting by project power
  * 	2. CPU Temp (NTC) < 60 and u16Other_Watt (w/o CPU) < 20W (uint 10mW)
  */
-void Thermistor62368Protection(void)
+void Thermistor62368Protection(void)		// BY PROJECT
 {
 	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
 	{

@@ -117,11 +117,10 @@ void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
  */
 void UartMsg_ChargerInformation()
 {
-	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger))
+	if (IS_MASK_SET(u8Uart_Msg_Device, Msg_Charger))
 	{
-		if (IS_MASK_SET(u8BAT1_State,bat_charging))
+		if (IS_MASK_SET(u8BAT1_State, bat_charging))
 		{
-			u8UART_Chg_Delay_Time = 10;
 			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
 			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
 			UartMsg_Charger_Register(SBC_C_CTRL2,u16SBC_R_Control2);

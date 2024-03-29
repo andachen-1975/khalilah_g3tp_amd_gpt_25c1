@@ -30,7 +30,7 @@
 /*
  * Monitor GPU temperature from thermal sensor
  */
-void GPUTempManager(void)
+void GPUTempManager(void)		// [CHECKED]
 {
 	UINT8 vga_temp;
 	vga_temp = u8GPU_Temp;
@@ -45,11 +45,11 @@ void GPUTempManager(void)
 	 */
 	if ((vga_temp >= T_GPU_THROTTLE_ON_LIMIT) && (vga_temp < 127))
 	{
-		GPU_PROCHOT_ON();
+		SET_MASK(u8GPU_Prochot_Cause, GPU_Over_Temp);
 	}
 	else if ((vga_temp <= T_GPU_THROTTLE_OFF_LIMIT) && (vga_temp < 127))
 	{
-		GPU_PROCHOT_OFF();
+		CLEAR_MASK(u8GPU_Prochot_Cause, GPU_Over_Temp);
 	}
 
 	/*
@@ -60,7 +60,7 @@ void GPUTempManager(void)
 		if (++u8GPU_OTP_S4_Time > T_GPU_HOT_TO_S4_LIMIT)
 		{
 			u8GPU_OTP_S4_Time = 0x00;
-			SET_MASK(u8Rtm_Event,gpu_hot_to_s4);
+			SET_MASK(u8Rtm_Event, gpu_hot_to_s4);
 			/* Set CPU temperature to Tj_max to notify system into S4 */
 			u8CPU_temp = u8CPU_TjMax;
 		}
@@ -90,7 +90,7 @@ void GPUTempManager(void)
 /*
  * IR Temperature manager : monitor gpu and ir temp
  */
-void IRTempManager(void)
+void IRTempManager(void)		// [CHECKED]
 {
 	/* F9 bit 7 not exe bellow */
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
@@ -116,6 +116,10 @@ void IRTempManager(void)
 							SET_MASK(u8GPU_Event, ready_send_Q75);
 							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
 						}
+					}
+					else
+					{
+						u8IR_GPU_OTP_Time = 0;
 					}
 
 #endif
@@ -144,6 +148,10 @@ void IRTempManager(void)
 							SET_MASK(u8GPU_Event, ready_send_Q75);
 							ECQEvent(Q_GPU_AND_IR_OVER_TEMP_EVENT, SCIMODE_NORMAL);
 						}
+					}
+					else
+					{
+						u8IR_GPU_OTP_Time = 0;
 					}
 
 					if (IS_MASK_SET(u8GPU_Event, ready_send_Q75) && (u8GPU_Temp <= 55))

@@ -280,41 +280,34 @@ void Fan1ThermalManager(void)
 /*
  * The function to decide Fan2 rpm according to the Fan_level of thermal table
  */
-void Fan2ThermalManager(void)
+void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 {
-	UINT8 fan_level_t = u8Fan2_Level; /* 0x537 */
+	UINT8 fan_level_t = u8Fan2_Level;		/* 0x537 */
 	/*
 	 * Get temperature of VGA !!
 	 */
 	u8GPU_Fan_Temp = u8GPU_Temp;
 
-	if (u8GPU_Dbg_Temp != 0) /*0x53B*/
+	if (u8GPU_Dbg_Temp != 0)				/* 0x53B */
 	{
 		u8GPU_Fan_Temp = u8GPU_Dbg_Temp;
 	}
-	else if (u8CPUFan_PWM_Diag != 0) 		/*0x3F4*/
+	else if (u8CPUFan_PWM_Diag != 0) 		/* 0x3F4 */
 	{
 		u8GPU_Fan_Temp = u8CPUFan_PWM_Diag;
 	}
 
 	/*
 	 * Get temperature from thermistor1 !!
+	 * Change to TMs6 from TM5
 	 */
-
-	if (u8Thermistor1_Dbg_Temp != 0)
-	{
-		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
-	}
-
-	/* TMs6 change to TMs6 from TM5 */
 	u8GPU_Fan_THM_Temp = u8Thermistor1_Temp;
 
 	/*
 	 * Determine the fan level according to the GPU & thermistor temperature
 	 */
 
-	if (fan_level_t <
-			((sizeof(ThermalTable2_RPL_15W_UMA) / sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable2_RPL_15W_UMA) / sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
@@ -336,7 +329,7 @@ void Fan2ThermalManager(void)
 				if ((u8GPU_Fan_Temp > *asthermalVarsTable02[u8Fan2_ExcepLv].Fan_On)
 						&& (*asthermalVarsTable02[fan_level_t].Fan_Off == 99))
 				{
-					fan_level_t = u8Fan2_ExcepLv + 1;
+					fan_level_t = (u8Fan2_ExcepLv + 1);
 				}
 			}
 		}
@@ -362,10 +355,15 @@ void Fan2ThermalManager(void)
 	 */
 	if (fan_level_t == 0)
 	{
-		if IS_MASK_SET(u8Rtm_Event,fan_not_always_on)
+		if IS_MASK_SET(u8Rtm_Event, fan_not_always_on)
 		{
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
+		}
+		else
+		{
+			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
+			u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
 		}
 	}
 	else
@@ -1518,7 +1516,7 @@ void CheckFanError(void)		// [CHECKED]
 /*
  * Clear reset fan error log
  */
-void ResetFanErrorLog(void) 	// [CHECKED]
+void ResetFanErrorLog(void)		// [CHECKED]
 {
 	UINT8 i;
 	/* Clean up flags */
@@ -1593,7 +1591,7 @@ void FanQuickStart(void)		// [CHECKED]
 /*
  * Monitor local temperature of thermal sensor
  */
-void MonitorLocalTemprature(void)
+void MonitorLocalTemprature(void)		// [CHECKED] NOT USED
 {
 	if (u8System_Temp >= SysTooHot)
 	{
@@ -1615,23 +1613,23 @@ void MonitorLocalTemprature(void)
 /*
  * Monitor CPU temperature of thermal sensor (per 1 second)
  */
-void MonitorCPUTemprature(void)
+void MonitorCPUTemprature(void)		// [CHECKED]
 {
 	UINT8 CPUTemperature;
 	CPUTemperature = u8CPU_temp;
 
-	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
+	if (IS_MASK_SET(u8Thermal_Flag, DaulCoreThermalSensor))
 	{
-		CPUTemperature = (u8CPU_temp > u8CPU2_temp) ? u8CPU_temp : u8CPU2_temp++;
+		CPUTemperature = (u8CPU_temp > u8CPU2_temp) ? u8CPU_temp : u8CPU2_temp;
 	}
 
-	if (u8CPU_Dbg_Temp)								// debug temp
+	if (u8CPU_Dbg_Temp)
 	{
 		/* debug temp */
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2)))
+	if ((CPUTemperature >= (u8CPU_TjMax - 1)) || (IS_MASK_SET(u8HP_Sys_Flag, SysVeryHot2)))
 	{
 		u16CPU_Hot_Time++;
 
@@ -1640,7 +1638,7 @@ void MonitorCPUTemprature(void)
 			/* Reset counter */
 			u16CPU_Hot_Time = 0x00;
 
-			if (IS_MASK_SET(u8HP_Sys_Flag,SysVeryHot2))
+			if (IS_MASK_SET(u8HP_Sys_Flag, SysVeryHot2))
 			{
 				Oem_RequestTriggerS0S5(TPT_CPUHOT, TurnOffRVCC);
 			}
@@ -1653,31 +1651,31 @@ void MonitorCPUTemprature(void)
 		{
 			/*Set CPU temperature to Tj_max to notify system into S4*/
 			u8CPU_temp = u8CPU_TjMax;
-			SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
+			SET_MASK(u8Rtm_Event, cpu_hot_to_s4);;
 		}
 	}
 	else
 	{
 		/* Reset counter */
 		u16CPU_Hot_Time = 0x00;
-		CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
+		CLEAR_MASK(u8Rtm_Event, cpu_hot_to_s4);
 	}
 }
 
 /*
  * Thermal temperature change Q-event
  */
-void TemperaturChangeQevent(void)
+void TemperaturChangeQevent(void)		// [CHECKED]
 {
 	UINT8 CPUTemperature;
 	CPUTemperature = u8CPU_temp;
 
-	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
+	if (IS_MASK_SET(u8Thermal_Flag, DaulCoreThermalSensor))
 	{
-		CPUTemperature = u8CPU_temp > u8CPU2_temp ? u8CPU_temp : (u8CPU2_temp);
+		CPUTemperature = (u8CPU_temp > u8CPU2_temp) ? u8CPU_temp : u8CPU2_temp;
 	}
 
-	if (u8CPU_Temp_Last==0x00)
+	if (u8CPU_Temp_Last == 0x00)
 	{
 		u8CPU_Temp_Last = CPUTemperature;
 	}
@@ -1686,7 +1684,7 @@ void TemperaturChangeQevent(void)
 		if (CPUTemperature < TemperatureHP)
 		{
 			/* if Cpu temperature < 75'C */
-			if ((CPUTemperature>=(u8CPU_Temp_Last+4))||(CPUTemperature<=(u8CPU_Temp_Last-4)))
+			if ((CPUTemperature >= (u8CPU_Temp_Last + 4)) || (CPUTemperature <= (u8CPU_Temp_Last - 4)))
 			{
 				ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL);
 				u8CPU_Temp_Last = CPUTemperature;
@@ -1700,7 +1698,7 @@ void TemperaturChangeQevent(void)
 		else if (CPUTemperature >= TemperatureTP)
 		{
 			/* if Cpu temperature > 85'C */
-			if ((CPUTemperature>=(u8CPU_Temp_Last+1))||(CPUTemperature<=(u8CPU_Temp_Last-1)))
+			if ((CPUTemperature >= (u8CPU_Temp_Last + 1)) || (CPUTemperature <= (u8CPU_Temp_Last - 1)))
 			{
 				ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL);
 				u8CPU_Temp_Last = CPUTemperature;
@@ -1708,8 +1706,8 @@ void TemperaturChangeQevent(void)
 		}
 		else
 		{
-			/* if Cpu temperature <  85'C */
-			if ((CPUTemperature>=(u8CPU_Temp_Last+2))||(CPUTemperature<=(u8CPU_Temp_Last-2)))
+			/* if Cpu temperature >= 75'C and Cpu temperature < 85'C */
+			if ((CPUTemperature >= (u8CPU_Temp_Last + 2)) || (CPUTemperature <= (u8CPU_Temp_Last - 2)))
 			{
 				ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL);
 				u8CPU_Temp_Last = CPUTemperature;
@@ -1721,7 +1719,7 @@ void TemperaturChangeQevent(void)
 /*
  * Read thermal IC
  */
-void ReadThermalIC(void)
+void ReadThermalIC(void)		// [CHECKED]
 {
 	if (IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService))
 	{
@@ -1968,33 +1966,33 @@ void Check_GC6_Status(void)
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.
  * Hook into 1 sec loop.
  */
-void CheckDPTFdriver(void)
+void CheckDPTFdriver(void)		// [CHECKED] CHECK X3D NEW NOFITY METHOD
 {
-	if (SystemIsS0 && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (SystemIsS0 && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 	{
-		if (IS_MASK_CLEAR(u8Platform_Ctrl,dptf_ready))
+		if (IS_MASK_CLEAR(u8Platform_Ctrl, dptf_ready))
 		{
 			u16DPT_Off_Time += 1;
 
 			/* We have 5 mins to clean up dptf_off_mode indicate DPTF driver dead */
-			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Ctrl,dptf_off_mode))
+			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Ctrl, dptf_off_mode))
 			{
 				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL);      /* Q87 */
-				SET_MASK(u8Platform_Ctrl,dptf_off_mode);
+				SET_MASK(u8Platform_Ctrl, dptf_off_mode);
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8Platform_Ctrl,dptf_ready);
-			CLEAR_MASK(u8Platform_Ctrl,dptf_off_mode);
-			SET_MASK(u8Platform_Ctrl,dptf_driver_en);
+			CLEAR_MASK(u8Platform_Ctrl, dptf_ready);
+			CLEAR_MASK(u8Platform_Ctrl, dptf_off_mode);
+			SET_MASK(u8Platform_Ctrl, dptf_driver_en);
 			u16DPT_Off_Time = 0;
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Platform_Ctrl,dptf_ready);
-		CLEAR_MASK(u8Platform_Ctrl,dptf_off_mode);
+		CLEAR_MASK(u8Platform_Ctrl, dptf_ready);
+		CLEAR_MASK(u8Platform_Ctrl, dptf_off_mode);
 		u16DPT_Off_Time = 0;
 	}
 }
@@ -2002,7 +2000,7 @@ void CheckDPTFdriver(void)
 /*
  * DPTF Interrupt Service Routine
  */
-void DoDptfIntEvent(void)
+void DoDptfIntEvent(void)		// [CHECKED]
 {
 	/*    Intel sample code :
 	 *    If ( (temp>PAT1) || (temp<PAT0) )
@@ -2010,24 +2008,24 @@ void DoDptfIntEvent(void)
 	 *         Send interrupt;
 	 *    }
 	 */
-	if (IS_MASK_SET(u8Platform_Ctrl,dptf_driver_en) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_SET(u8Platform_Ctrl, dptf_driver_en) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 	{
 #if (IR_SENSOR_SUPPORT)
 
-		if ((u8IR_Sensor_Temp > u8ThmSensor1_PSV_Trip1 && u8ThmSensor1_PSV_Trip1 != 0)
-				|| (u8IR_Sensor_Temp < u8ThmSensor1_PSV_Trip0 && u8ThmSensor1_PSV_Trip0 != 0))
+		if (((u8IR_Sensor_Temp > u8ThmSensor1_PSV_Trip1) && (u8ThmSensor1_PSV_Trip1 != 0))
+				|| ((u8IR_Sensor_Temp < u8ThmSensor1_PSV_Trip0) && (u8ThmSensor1_PSV_Trip0 != 0)))
 		{
-			SET_MASK(u8HP_WMI0,sensor_act1);
+			SET_MASK(u8HP_WMI0, sensor_act1);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
 
 #endif
 
 		/* Sensor 2 for Charger */
-		if ((u8Thermistor1_Temp > u8ThmSensor2_PSV_Trip1 && u8ThmSensor2_PSV_Trip1 != 0)
-				|| (u8Thermistor1_Temp < u8ThmSensor2_PSV_Trip0 && u8ThmSensor2_PSV_Trip0 != 0))
+		if (((u8Thermistor1_Temp > u8ThmSensor2_PSV_Trip1) && (u8ThmSensor2_PSV_Trip1 != 0))
+				|| ((u8Thermistor1_Temp < u8ThmSensor2_PSV_Trip0) && (u8ThmSensor2_PSV_Trip0 != 0)))
 		{
-			SET_MASK(u8HP_WMI0,sensor_act2);
+			SET_MASK(u8HP_WMI0, sensor_act2);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
 	}

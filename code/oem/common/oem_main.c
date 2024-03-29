@@ -858,20 +858,18 @@ void Hook_Timer1SecEventA(void)
 /*
  * Hook 1sec events B
  */
-void Hook_Timer1SecEventB(void)
+void Hook_Timer1SecEventB(void)		// [CHECKED]
 {
 	if (SystemIsS0)
 	{
-#if (TEMP_SENSOR_SUPPORT)
 		/* read thermal IC polling */
 		ReadThermalIC();
-#endif
 		Fan2ThermalManager();
 		/* monitor GPU temperature */
 		GPUTempManager();
 		/* Monitor local temperature of thermal sensor */
 		MonitorLocalTemprature();
-		/* Monitor u8CPU_temp(PECI) */
+		/* Monitor u8CPU_temp */
 		MonitorCPUTemprature();
 #if (THERMISTER_S4_SUPPORT)
 		/* thermal thermistor S4 prochot */
@@ -921,28 +919,27 @@ void Hook_Timer1SecEventB(void)
 }
 
 /* Hook at 1sec B routine */
-void DelayTask1Sec(void)
+void DelayTask1Sec(void)		// [CHECKED]
 {
 	/* Stop power button for BIOS flash */
 	if (u8BIOS_Cmd == 0x5E)
 	{
-		if ((--u16DisPwrBtn_Time) == 0)
+		if (--u16DisPwrBtn_Time == 0)
 		{
-			u8BIOS_Cmd=0;
+			u8BIOS_Cmd = 0;
 		}
 	}
 	else
 	{
 		/* Because BIOS flash size is get bigger and eSPI Freq just 20Mhz,
 		 * so BIOS flash time need extend to 7 mins */
-		u16DisPwrBtn_Time=600;
+		u16DisPwrBtn_Time = 600;
 	}
 
-	/* Stop power button for BIOS flash  */
 	/* WA for issue #1034008 -[MAS][INT]Keyboard(except:F2/F3/F12 keys) and touchpad lost function after opened lid with setting */
-	if ((u8S3_Resume_WA1!=0) || (u8S3_Resume_WA2!=0))
+	if ((u8S3_Resume_WA1 != 0) || (u8S3_Resume_WA2 != 0))
 	{
-		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 		{
 			if (u8S3_Resume_WA1 != 0)
 			{
@@ -964,15 +961,6 @@ void DelayTask1Sec(void)
 			}
 		}
 	}
-
-#ifdef UART_DEBUG
-
-	if (u8UART_Chg_Delay_Time!=0)
-	{
-		u8UART_Chg_Delay_Time--;
-	}
-
-#endif /*UART_DEBUG*/
 }
 
 /*

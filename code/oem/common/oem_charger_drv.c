@@ -771,29 +771,29 @@ void NVDC_Ctrl(void)
 {
 }
 
-void Check_NVDC_Disable_Charger(void)
+void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 {
 	UINT32  temp_Adapter_C;
 
-	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
 	{
-		if (IS_MASK_CLEAR(u8Charger_Status,NVDC_Disable_Charger))
+		if (IS_MASK_CLEAR(u8Charger_Status, NVDC_Disable_Charger))
 		{
 			/* check battery capacity is less than 20% and system in bybrid power mode!! */
-			if ((u8BAT1_Rsoc <= 20)&&(u16BAT1_Rate & 0x8000)&&(u16BAT1_Rate <= 0xFED4))
+			if ((u8BAT1_Rsoc <= 20) && (u16BAT1_Rate & 0x8000) && (u16BAT1_Rate <= 0xFED4))
 			{
 				/*
 				 * Battery provide Power ,
 				 * Bat_current <= -300mA, Disable Charger and set 0x3F 0x17C0
 				 */
-				if (++u8NVDC_DisCharge_Time >=5)
+				if (++u8NVDC_DisCharge_Time >= 5)
 				{
 					//SetChargerFlowState(TerminateChrg);
-					SET_MASK(u8Charger_Status,NVDC_Disable_Charger);
+					SET_MASK(u8Charger_Status, NVDC_Disable_Charger);
 					u8NVDC_DisCharge_Time = 0;
 					/* need disable charge current first!! */
-					u16SBC_Charge_Current=0;
-					bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, C_ChargeCurrent, &u16SBC_Charge_Current, 0);
+					u16SBC_Charge_Current = 0;
+					bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, SBC_C_CHG_I, &u16SBC_Charge_Current, 0);
 					EnableConfigSmartCharger();
 				}
 			}
@@ -805,17 +805,17 @@ void Check_NVDC_Disable_Charger(void)
 		else
 		{
 			temp_Adapter_C = u16AC_SYSI_HiLimit;
-			temp_Adapter_C = ((temp_Adapter_C *8)/10);
+			temp_Adapter_C = ((temp_Adapter_C * 8) / 10);
 
 			/* check if average System power < 80% average OCP trig point power!! */
-			if ((u16SYSI_Average < temp_Adapter_C)&&(u8PowerState_Now ==0))
+			if ((u16SYSI_Average < temp_Adapter_C) && (u8PowerState_Now == 0))
 			{
-				if (++u8NVDC_EnCharger_Time >=5)
+				if (++u8NVDC_EnCharger_Time >= 5)
 				{
 #if (BAT_CHARGER_SUPPORT)
 					SetChargerFlowState(PrepareCharge);
 #endif
-					CLEAR_MASK(u8Charger_Status,NVDC_Disable_Charger);
+					CLEAR_MASK(u8Charger_Status, NVDC_Disable_Charger);
 					u8NVDC_EnCharger_Time = 0;
 				}
 			}

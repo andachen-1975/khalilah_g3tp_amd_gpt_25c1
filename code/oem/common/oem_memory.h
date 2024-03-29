@@ -1605,7 +1605,7 @@ typedef struct _EVT_DEB_Data
 #define u8Brightness 			    ECMEM_U8(OEMRAM4+0xDC)	/* brightness */
 #define u8Brightness_Adj 		    ECMEM_U8(OEMRAM4+0xDD)	/* brightness adjust buffer */
 #define u16SSD_PLN_Time             ECMEM_U16(OEMRAM4+0xDE)
-#define	u8UART_Chg_Delay_Time  		ECMEM_U8(OEMRAM4+0xE0)
+//#define	u8UART_Chg_Delay_Time  		ECMEM_U8(OEMRAM4+0xE0)
 
 #if (HP_TWO_STEPS_RESET_TIMER)
 	#define u8PwrBtn_ReleaseTimer	    ECMEM_U8(OEMRAM4+0xE1)
@@ -2051,13 +2051,13 @@ typedef struct _AMD_GPU_Data
 
 #define u16ELT_Watt					ECMEM_U16(OEMRAM8+0x26)
 #define u8GPU_Prochot_Cause			ECMEM_U8(OEMRAM8+0x28)
-#define GPU_AC_TO_DC					BIT0
-#define GPU_Over_Temp					BIT1
-#define GPU_OCP_Peak					BIT2
-//#define GPU_Thermistor_On				BIT3
-#define GPU_Safety_62368_On				BIT4
-//#define GPU_OCP_On					BIT5
-#define GPU_BAT_OTP_ON					BIT7
+#define GPU_AC_TO_DC				BIT0
+#define GPU_Over_Temp				BIT1
+#define GPU_OCP_Peak				BIT2
+//#define GPU_Thermistor_On			BIT3
+#define GPU_Safety_62368_On			BIT4
+//#define GPU_OCP_On				BIT5
+#define GPU_BAT_OTP_ON				BIT7
 
 
 /* Free 0x0829 ~ 0x082E -  */

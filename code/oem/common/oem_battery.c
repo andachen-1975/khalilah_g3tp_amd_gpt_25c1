@@ -137,15 +137,15 @@ void ConfigBATOut(void)
  * battery cell sweeling protection enable function
  * Enable CSP function with command code:  0x4D with 2 bytes data: 0x51 0x42
  */
-void SetBatCSPModeEnable(void)
+void SetBatCSPModeEnable(void)		// [CHECKED] NEED TO CHECK I2C DATA
 {
-	UINT8 wTemp [2];
+	UINT8 wTemp[2];
 	wTemp[0] = 0x42;
 	wTemp[1] = 0x51;
 
 	if (!bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, C_SET_CSP_MODE, &wTemp[0], SMBus_NoPEC))
 	{
-		SET_MASK(u8BAT1_CSP_Debug,SET_CSP_ENABLE_FAIL);
+		SET_MASK(u8BAT1_CSP_Debug, SET_CSP_ENABLE_FAIL);
 	}
 }
 
@@ -153,9 +153,9 @@ void SetBatCSPModeEnable(void)
  * battery cell sweeling protection disable function
  * Disable CSP function with command code: 0x4D with 2 bytes data: 0x15 0x91
  */
-void SetBatCSPModeDisable(void)
+void SetBatCSPModeDisable(void)		// [CHECKED] NEED TO CHECK I2C DATA
 {
-	UINT8 wTemp [2];
+	UINT8 wTemp[2];
 	wTemp[0] = 0x91;
 	wTemp[1] = 0x15;
 
@@ -172,28 +172,28 @@ void SetBatCSPModeDisable(void)
  * b[1] = CSP function meet the cycle count threshold
  * b[6] = CSP function active (Voltage Step down)
  */
-void CheckBatCSPModeState(void)
+void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Command Type 0x56 of Command 1 (Read BIOS Config)
 {
-	if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 	{
 		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_GET_CSP_MODE, &u8BAT1_CSP_Status_L, SMBus_NoPEC))
 		{
-			SET_MASK(u8BAT1_CSP_Debug,GET_CSP_STATUS_FAIL);
+			SET_MASK(u8BAT1_CSP_Debug, GET_CSP_STATUS_FAIL);
 			return;
 		}
 
-		if (IS_MASK_SET(u8BAT1_CSP_Status_L,bat_csp_actived))
+		if (IS_MASK_SET(u8BAT1_CSP_Status_L, bat_csp_actived))
 		{
-			SET_MASK(u8BAT1_CSP_STA,BCU_BAT_CSP_ACTIVED);
+			SET_MASK(u8BAT1_CSP_STA, BCU_BAT_CSP_ACTIVED);
 		}
 		else
 		{
-			CLEAR_MASK(u8BAT1_CSP_STA,BCU_BAT_CSP_ACTIVED);
+			CLEAR_MASK(u8BAT1_CSP_STA, BCU_BAT_CSP_ACTIVED);
 		}
 
-		if (IS_MASK_SET(u8BAT1_CSP_Status_L,bat_csp_enable) != IS_MASK_SET(u8BAT1_Ctrl3,bat_csp_en))
+		if (IS_MASK_SET(u8BAT1_CSP_Status_L, bat_csp_enable) != IS_MASK_SET(u8BAT1_Ctrl3, bat_csp_en))
 		{
-			if (IS_MASK_SET(u8BAT1_Ctrl3,bat_csp_en))
+			if (IS_MASK_SET(u8BAT1_Ctrl3, bat_csp_en))
 			{
 				SetBatCSPModeEnable();
 			}
@@ -209,21 +209,22 @@ void CheckBatCSPModeState(void)
 		u8BAT1_CSP_Status_H = 0;
 		u8BAT1_CSP_STA = 0;
 		u8BAT1_CSP_Debug = 0;
+		u8BAT1_CSP_DataStatus = 0;
 	}
 }
 
 /*
  * Get Battery CSP external information enable
  */
-void GetBatCSPExtInfo(void)
+void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK I2C DATA AND ECRAM ADDRESS FOR BIOS READ
 {
-	UINT8 bTemp [2];
+	UINT8 bTemp[2];
 
-	if (IS_MASK_SET(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN))
+	if (IS_MASK_SET(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN))
 	{
-		CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
+		CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
 
-		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 		{
 			/*
 			 * Step 1: Write Word Command 0x00 with Word Data 0x0066
@@ -236,23 +237,23 @@ void GetBatCSPExtInfo(void)
 				/*
 				 * Step 2: Read Block Data by Command 0x23
 				 */
-				CLEAR_MASK(u8BAT1_CSP_Debug,SET_CSP_EXT_INFO_FAIL);
+				CLEAR_MASK(u8BAT1_CSP_Debug, SET_CSP_EXT_INFO_FAIL);
 
-				if (bRSMBusBlock(SmBat_Ch, SMbusRBK, SmBat_Addr, 0x23, &BatCSPExtInfo[0],28))
+				if (bRSMBusBlock(SmBat_Ch, SMbusRBK, SmBat_Addr, 0x23, &BatCSPExtInfo[0], 28))
 				{
-					SET_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
-					CLEAR_MASK(u8BAT1_CSP_Debug,GET_CSP_EXT_INFO_FAIL);
+					SET_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_DONE);
+					CLEAR_MASK(u8BAT1_CSP_Debug, GET_CSP_EXT_INFO_FAIL);
 					u8BAT1_CSP_DataStatus = READ_CSP_DATA_DONE;
 				}
 				else
 				{
-					SET_MASK(u8BAT1_CSP_Debug,GET_CSP_EXT_INFO_FAIL);
+					SET_MASK(u8BAT1_CSP_Debug, GET_CSP_EXT_INFO_FAIL);
 					u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
 				}
 			}
 			else
 			{
-				SET_MASK(u8BAT1_CSP_Debug,SET_CSP_EXT_INFO_FAIL);
+				SET_MASK(u8BAT1_CSP_Debug, SET_CSP_EXT_INFO_FAIL);
 				u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
 			}
 		}
@@ -275,8 +276,8 @@ void ClrBatCSPExtInfo(void)
 		BatCSPExtInfo[i] = 0;
 	}
 
-	CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
-	CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
+	CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
+	CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_DONE);
 }
 #endif
 

@@ -1260,23 +1260,23 @@ void Hook_686C_Cmd_60Data(void)
  * PM2 Data of command 0x61 : battery CSP mode
  */
 #if (BAT_CSP_SUPPORT)
-void Hook_686C_Cmd_61Data(void)
+void Hook_686C_Cmd_61Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
 		switch (PM2Data[0])
 		{
 		case 0x02:	/* Enable CSP by F10 SCU */
-			SET_MASK(u8BAT1_Ctrl3,bat_csp_en);
+			SET_MASK(u8BAT1_Ctrl3, bat_csp_en);
 			break;
 
 		case 0x03:	/* Disable CSP by F10 SCU */
-			CLEAR_MASK(u8BAT1_Ctrl3,bat_csp_en);
+			CLEAR_MASK(u8BAT1_Ctrl3, bat_csp_en);
 			break;
 
 		case 0x04:
-			SET_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_EN);
-			CLEAR_MASK(u8BAT1_CSP_Flag,GET_CSP_EXT_INFO_DONE);
+			SET_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
+			CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_DONE);
 			u8BAT1_CSP_DataStatus = READ_CSP_DATA_RUNNING;
 			break;
 

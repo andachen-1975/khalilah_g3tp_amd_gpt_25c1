@@ -236,7 +236,7 @@ void ResetExternalWDT(void)
 //----------------------------------------------------------------------------
 // Disable External watch dog
 //----------------------------------------------------------------------------
-void DisableExternalWDT(void)
+void DisableExternalWDT(void)		// [CHECKED]
 {
 	/* External WDT Stop Count Enable */
 	SET_MASK(ETWCTRL, EWDSCEN);
