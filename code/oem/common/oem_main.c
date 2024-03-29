@@ -735,7 +735,7 @@ void DelayTask500ms(void)
 /*
  * Hook 1sec events A
  */
-void Hook_Timer1SecEventA(void)
+void Hook_Timer1SecEventA(void)		// [CHECKED]
 {
 #ifdef UART_DEBUG
 	/* Uart message out */
@@ -754,7 +754,7 @@ void Hook_Timer1SecEventA(void)
 
 		if (!ApuEspiSocInZx())
 		{
-			SET_MASK(u8SMBus2_Flag1,F_Poll_CPU);
+			SET_MASK(u8SMBus2_Flag1, F_Poll_CPU);
 		}
 
 #endif
@@ -776,7 +776,8 @@ void Hook_Timer1SecEventA(void)
 	{
 #if (PECI_RD_DRAM_TEMP)
 
-		if ((u16PECI_Task_Time==0x00)&&((u8PECI_Power_Step==PECI_Step_Algorithm)||(u8PECI_Power_Step==PECI_Step_Stop)))
+		if ((u16PECI_Task_Time == 0x00)
+				&& ((u8PECI_Power_Step == PECI_Step_Algorithm) || (u8PECI_Power_Step == PECI_Step_Stop)))
 		{
 			PECI_ReadDRAMTemperature();
 		}
@@ -791,10 +792,11 @@ void Hook_Timer1SecEventA(void)
 		{
 #if (PECI_RD_CPU_TEMP)
 
-			if ((u16PECI_Task_Time==0x00)&&((u8PECI_Power_Step==PECI_Step_Algorithm)||(u8PECI_Power_Step==PECI_Step_Stop)))
+			if ((u16PECI_Task_Time == 0x00)
+					&&((u8PECI_Power_Step == PECI_Step_Algorithm) || (u8PECI_Power_Step == PECI_Step_Stop)))
 			{
 				/* Need to read CPU Tjmax */
-				if (u8CPU_TjMax==0x00)
+				if (u8CPU_TjMax == 0x00)
 				{
 					/* read cpu Tj max function */
 					PECI_ReadCPUTJMAX();
@@ -815,17 +817,18 @@ void Hook_Timer1SecEventA(void)
 
 #endif
 		}
-	}
 
 #if PECI_PKG_POWER_SUPPORT
 
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && !u8Host_CS_Flag)
-	{
-		/* calculate CPU watt for use */
-		PECI_ReadAccumulatedEnergyStatus();
-	}
+		if (IS_MASK_SET(u8Sys_Ctrl1, acpi_os) && (!u8Host_CS_Flag))
+		{
+			/* calculate CPU watt for use */
+			PECI_ReadAccumulatedEnergyStatus();
+		}
 
 #endif
+	}
+
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 

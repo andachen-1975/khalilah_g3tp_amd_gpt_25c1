@@ -186,15 +186,15 @@ void FanNoiseSignal_Handler(void)
 /*
  * The function to decide Fan1 rpm according to the Fan_level of thermal table
  */
-void Fan1ThermalManager(void)
+void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 {
-	UINT8 fan_level_t = u8Fan1_Level; /* 0x536 */
+	UINT8 fan_level_t = u8Fan1_Level;		/* 0x536 */
 	/*
 	 * Get temperature of CPU !!
 	 */
 	u8CPU_Fan_Temp = u8CPU_temp;
 
-	if (u8CPU_Dbg_Temp != 0)  	/* 0x53A */
+	if (u8CPU_Dbg_Temp != 0)				/* 0x53A */
 	{
 		u8CPU_Fan_Temp = u8CPU_Dbg_Temp;
 	}
@@ -205,18 +205,14 @@ void Fan1ThermalManager(void)
 
 	/*
 	 * Get temperature from thermistor1 !!
+	 * Change to TMs6 from TM5
 	 */
-	if (u8Thermistor1_Dbg_Temp != 0) /* 0x3C3 */
-	{
-		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
-	}
-
 	u8Fan1_Thm_Temp = u8Thermistor1_Temp;
 
 	/*
 	 * Determine the fan level according to the CPU & thermistor temperature
 	 */
-	if (fan_level_t < ((sizeof(ThermalTable1_RPL_15W_UMA)/sizeof(thermal))-1))
+	if (fan_level_t < ((sizeof(ThermalTable1_RPL_15W_UMA)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
@@ -264,10 +260,15 @@ void Fan1ThermalManager(void)
 	 */
 	if (fan_level_t == 0)
 	{
-		if IS_MASK_SET(u8Rtm_Event,fan_not_always_on)
+		if IS_MASK_SET(u8Rtm_Event, fan_not_always_on)
 		{
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
+		}
+		else
+		{
+			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
+			u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan2_Tar_RPM;
 		}
 	}
 	else
@@ -307,7 +308,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	 * Determine the fan level according to the GPU & thermistor temperature
 	 */
 
-	if (fan_level_t < ((sizeof(ThermalTable2_RPL_15W_UMA) / sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable2_RPL_15W_UMA)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
@@ -329,7 +330,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 				if ((u8GPU_Fan_Temp > *asthermalVarsTable02[u8Fan2_ExcepLv].Fan_On)
 						&& (*asthermalVarsTable02[fan_level_t].Fan_Off == 99))
 				{
-					fan_level_t = (u8Fan2_ExcepLv + 1);
+					fan_level_t = u8Fan2_ExcepLv + 1;
 				}
 			}
 		}
@@ -1826,10 +1827,10 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 /*
  * Hook at 1 sec routine + SystemIsS0
  */
-void CheckCPUTjmaxID(void)
+void CheckCPUTjmaxID(void)		// [CHECKED]
 {
 	UINT8 CPUTjmaxID;
-	CPUTjmaxID = u8Sys_Ctrl5>>1;
+	CPUTjmaxID = u8Sys_Ctrl5 >> 1;
 	CPUTjmaxID &= 0x03;
 
 	switch ((CPUTjmaxID))
@@ -1861,13 +1862,13 @@ void CheckCPUTjmaxID(void)
  * 1. Debug use
  * 2. Give dummy value to temperature of CPU & thermistor
  */
-void SetDebugModeCPUTemperature(void)
+void SetDebugModeCPUTemperature(void)	// [CHECKED]
 {
-	if (u8CPU_Dbg_Temp!=0x00)
+	if (u8CPU_Dbg_Temp != 0x00)
 	{
 		u8CPU_temp = u8CPU_Dbg_Temp;
 
-		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
+		if (IS_MASK_SET(u8Thermal_Flag, DaulCoreThermalSensor))
 		{
 			u8CPU2_temp = u8CPU_Dbg_Temp;
 		}
@@ -1876,7 +1877,7 @@ void SetDebugModeCPUTemperature(void)
 	{
 		u8CPU_temp = u8CPUFan_PWM_Diag;
 
-		if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
+		if (IS_MASK_SET(u8Thermal_Flag, DaulCoreThermalSensor))
 		{
 			u8CPU2_temp = u8CPUFan_PWM_Diag;
 		}
@@ -1885,7 +1886,7 @@ void SetDebugModeCPUTemperature(void)
 #if (EC_CPU_85_SUPPORT)
 	u8CPU_temp = FAIL_CPU_TEMP;
 
-	if (IS_MASK_SET(u8Thermal_Flag,DaulCoreThermalSensor))
+	if (IS_MASK_SET(u8Thermal_Flag, DaulCoreThermalSensor))
 	{
 		u8CPU2_temp = FAIL_CPU_TEMP;
 	}

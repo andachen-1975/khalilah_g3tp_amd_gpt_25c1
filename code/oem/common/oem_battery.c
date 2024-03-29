@@ -682,16 +682,16 @@ void CheckBatteryRSOC(void)		// [CHECKED]
 /*
  * Battery charger state : enter battery re-charging
  */
-void ReChargeBattery(void)
+void ReChargeBattery(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Chg_Status,bat_recharge))
+	if (IS_MASK_SET(u8BAT1_Chg_Status, bat_recharge))
 	{
-		u8ReCharger_Time ++;
+		u8ReCharger_Time++;
 
 		if (u8ReCharger_Time > T_BAT_RECHG_TIME)
 		{
 			u8ReCharger_Time = 0;
-			CLEAR_MASK(u8BAT1_Chg_Status,bat_recharge);
+			CLEAR_MASK(u8BAT1_Chg_Status, bat_recharge);
 			BAT_RamDebug(0xCC);
 			BAT_RamDebug(0xCC);
 		}
@@ -1863,7 +1863,7 @@ void CheckBatBusFree(void)
 /*
  * Battery Low Temperature Behavior
  */
-void BatLowTempBehavior(void)
+void BatLowTempBehavior(void)		// NEED TO CHECK
 {
 	UINT8 u8_i2c_rd_byte_count;
 	UINT8 u8_i2c_wr_byte_count;
@@ -2472,7 +2472,7 @@ void HotkeyBatShipMode(UINT8 cmd)
  * Battery Storage Mode Manager - enter storage mode condition
  * 1. command enter storage mode
  */
-void BatStorageModeManager(void)
+void BatStorageModeManager(void)		// NEED TO CHECK
 {
 	/*
 	 * Condition-1: MFG get command then enter storage mode.
