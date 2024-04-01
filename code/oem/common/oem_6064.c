@@ -299,7 +299,7 @@ void ResetKBCModule(void)
 /*
  * 100ms time based
  */
-void MonitorHostOBF(void)
+void MonitorHostOBF(void)		// NEED TO CHECK
 {
 	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 	{

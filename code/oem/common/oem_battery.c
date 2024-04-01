@@ -2453,7 +2453,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 /*
  * battery enter ship mode by hotkey
  */
-void HotkeyBatShipMode(UINT8 cmd)
+void HotkeyBatShipMode(UINT8 cmd)		// NEED TO CHECK
 {
 	if (IS_MASK_CLEAR(u8BAT1_Status,bat_hotkey_shipmode))
 	{

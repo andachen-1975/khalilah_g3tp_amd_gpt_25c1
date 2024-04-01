@@ -2308,9 +2308,9 @@ void ProcessWinKeyBreakScanCode(void)
 //-----------------------------------------------------------------------------
 // for hotkey de-bounce time
 //-----------------------------------------------------------------------------
-void Hook_HotkeyDebounceTime(void)
+void Hook_HotkeyDebounceTime(void)		// [CHECKED]
 {
-	if (u8Hotkey_Delay_Time!=0)
+	if (u8Hotkey_Delay_Time != 0)
 	{
 		u8Hotkey_Delay_Time--;
 	}

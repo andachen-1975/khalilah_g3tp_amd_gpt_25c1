@@ -2373,7 +2373,7 @@ void Reset_AMD_Error_Handle_Flags()
 }
 
 
-void CHK_MUX_Reset()
+void CHK_MUX_Reset()		// NEED TO CHECK
 {
 	UINT8 i;
 	i = AMD_APU_PORT;

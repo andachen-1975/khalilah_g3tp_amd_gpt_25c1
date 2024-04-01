@@ -32,17 +32,16 @@
         The time base is 100ms, When the timer is underflow the event Q09 will
         be generated to notify host a event SCI.
 ---------------------------------------------------------------------------- */
-void SystemDleayTimerEvt(void)
+void SystemDleayTimerEvt(void)		// [CHECKED]
 {
 	/* delay timer event handling routine */
-	if ((IS_MASK_SET(u8Power_Flag1,power_on)) && (u16Sys_Delay_Time != 0))
+	if ((IS_MASK_SET(u8Power_Flag1, power_on)) && (u16Sys_Delay_Time != 0))
 	{
 		/* down counter */
 		if ((--u16Sys_Delay_Time) == 0)
 		{
 			/* issue event if the timer underflow */
 			ECQEvent(Q_DLY_TIMER_EVENT, SCIMODE_NORMAL);
-			//   SysRamDebug(Q_DLY_TIMER_EVENT);
 		}
 	}
 	else

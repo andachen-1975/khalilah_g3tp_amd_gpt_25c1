@@ -73,22 +73,22 @@ const sthermalVars asthermalVarsTable02[]=
 /*
  * UART Message : Fan1 Speed
  */
-void UartMsg_Fan1_RPM(WORD Value)
+void UartMsg_Fan1_RPM(WORD Value)		// [CHECKED]
 {
-	if ((IS_MASK_SET(u8Uart_Msg_Device,Msg_Fan)) && (SystemNotS5))
+	if ((IS_MASK_SET(u8Uart_Msg_Device, Msg_Fan)) && (SystemNotS5))
 	{
-		my_print2(0,"Fan1_RPM:  %d \n\r ",Value);
+		my_print2(0, "Fan1_RPM:  %d \n\r ", Value);
 	}
 }
 
 /*
  * UART Message : Fan2 Speed
  */
-void UartMsg_Fan2_RPM(WORD Value)
+void UartMsg_Fan2_RPM(WORD Value)		// [CHECKED]
 {
-	if ((IS_MASK_SET(u8Uart_Msg_Device,Msg_Fan)) && (SystemNotS5))
+	if ((IS_MASK_SET(u8Uart_Msg_Device, Msg_Fan)) && (SystemNotS5))
 	{
-		my_print2(0,"Fan2_RPM:  %d \n\r ",Value);
+		my_print2(0, "Fan2_RPM:  %d \n\r ", Value);
 	}
 }
 #endif
@@ -96,7 +96,7 @@ void UartMsg_Fan2_RPM(WORD Value)
 /*
  * Ajust the PWM output of Fan1 value according to the argument fan_pwm
  */
-void SetFan1Value(UINT8 fan_pwm)
+void SetFan1Value(UINT8 fan_pwm)		// [CHECKED]
 {
 	u8CPU_Fan_Value = fan_pwm;
 	PWM_Fan1Value = fan_pwm;
@@ -105,7 +105,7 @@ void SetFan1Value(UINT8 fan_pwm)
 /*
  * Ajust the PWM output of Fan2 value according to the argument fan_pwm
  */
-void SetFan2Value(UINT8 fan_pwm)
+void SetFan2Value(UINT8 fan_pwm)		// [CHECKED]
 {
 	u8GPU_Fan_Value = fan_pwm;
 	PWM_Fan2Value = fan_pwm;
@@ -114,20 +114,20 @@ void SetFan2Value(UINT8 fan_pwm)
 /*
  * Setup Fan speed to backward support application and bios
  */
-void SetFan1Speed(UINT16 fan1_speed)
+void SetFan1Speed(UINT16 fan1_speed)		// [CHECKED]
 {
 	u16Fan1_RPM = fan1_speed;
-	u8Fan1RPM_L = (UINT8) fan1_speed;
+	u8Fan1RPM_L = (UINT8)(fan1_speed);
 	u8Fan1RPM_H = (UINT8)(fan1_speed >> 8);
 }
 
 /*
  * Setup Fan2 speed to backward support application and bios
  */
-void SetFan2Speed(UINT16 fan2_speed)
+void SetFan2Speed(UINT16 fan2_speed)		// [CHECKED]
 {
 	u16Fan2_RPM = fan2_speed;
-	u8Fan2RPM_L = (UINT8) fan2_speed;
+	u8Fan2RPM_L = (UINT8)(fan2_speed);
 	u8Fan2RPM_H = (UINT8)(fan2_speed >> 8);
 }
 
@@ -378,15 +378,15 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
  * For 1st fan contorl
  */
 
-void Fan1MainControl(void)
+void Fan1MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
-#ifdef HP_CONNECTEDSTANDBY
+#ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8Host_CS_Flag || u8Internal_CS_Flag)
 	{
 		/* system in CS mode */
-		SetFan1Value(0);
+		SetFan1Value(0x00);
 		return;
 	}
 
@@ -396,14 +396,14 @@ void Fan1MainControl(void)
 	u16Target_RPM1 = fan_rpm_temp * 100;
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 
-	if (((fan_rpm_temp*100)-RPMACC)>u16Fan1_Speed)
+	if ((u16Target_RPM1 - RPMACC) > u16Fan1_Speed)
 #else
-	if (u16Target_RPM1>u16Fan1_Speed)
+	if (u16Target_RPM1 > u16Fan1_Speed)
 #endif
 	{
-		if (u8CPU_Fan_Value<u8Fan_Max_Value)
+		if (u8CPU_Fan_Value < u8Fan_Max_Value)
 		{
-			if (u16Fan1_Speed==0x0000)
+			if (u16Fan1_Speed == 0x0000)
 			{
 				SetFan1Value(u8Fan_Init_Value);
 			}
@@ -417,9 +417,9 @@ void Fan1MainControl(void)
 		u8Fan1_ExpSpeed_Time = 0;
 #endif
 	}
-	else if ((u16Target_RPM1+RPMACC)<u16Fan1_Speed)
+	else if ((u16Target_RPM1 + RPMACC) < u16Fan1_Speed)
 	{
-		if (u8CPU_Fan_Value>u8Fan_Min_Value)
+		if (u8CPU_Fan_Value > u8Fan_Min_Value)
 		{
 			SetFan1Value(--u8CPU_Fan_Value);
 		}
@@ -445,15 +445,15 @@ void Fan1MainControl(void)
  * For 2nd fan contorl
  */
 
-void Fan2MainControl(void)
+void Fan2MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
-#ifdef HP_CONNECTEDSTANDBY
+#ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8Host_CS_Flag || u8Internal_CS_Flag)
 	{
 		/* system in CS mode */
-		SetFan2Value(0);
+		SetFan2Value(0x00);
 		return;
 	}
 
@@ -478,7 +478,7 @@ void Fan2MainControl(void)
 	}
 	else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
 	{
-		if (u8GPU_Fan_Value>u8Fan_Min_Value)
+		if (u8GPU_Fan_Value > u8Fan_Min_Value)
 		{
 			SetFan2Value(--u8GPU_Fan_Value);
 		}
@@ -757,13 +757,13 @@ void InitThermalTable2(void)
 /*
  * Fan full on control
  */
-void Fan1FullOn(void)
+void Fan1FullOn(void)		// [CHECKED]
 {
 	SetFan1Value(u8Fan_Max_Value);
 	u8Fan1_FullOn_Time = FullOnCounter;
 }
 
-void Fan2FullOn(void)
+void Fan2FullOn(void)		// [CHECKED]
 {
 	SetFan2Value(u8Fan_Max_Value);
 	u8Fan2_FullOn_Time = FullOnCounter;
@@ -772,20 +772,20 @@ void Fan2FullOn(void)
 /*
  * Fan full off control
  */
-void Fan1FullOff(void)
+void Fan1FullOff(void)		// [CHECKED]
 {
 	u16Target_RPM1 = 0x0000;
 	u16Fan1_Speed = 0x0000;
 	SetFan1Speed(u16Fan1_Speed);
-	SetFan1Value(0);
+	SetFan1Value(0x00);
 }
 
-void Fan2FullOff(void)
+void Fan2FullOff(void)		// [CHECKED]
 {
 	u16Target_RPM2 = 0x0000;
 	u16Fan2_Speed = 0x0000;
 	SetFan2Speed(u16Fan2_Speed);
-	SetFan2Value(0);
+	SetFan2Value(0x00);
 }
 
 /*
@@ -812,8 +812,8 @@ void FanInitOn(void)
 	}
 
 #else
-	SetFan1Value(PWM_Fan1Value);
-	SetFan2Value(PWM_Fan2Value);
+	SetFan1Value(0x00);
+	SetFan2Value(0x00);
 #endif
 	u8thm_Skip_Time = SkipCPUTempCnt;
 	u8CPU_temp = INIT_CPU_TEMP;
@@ -857,8 +857,8 @@ void FanInitOff(void)
 	u8Fan_Error_Time = 0;
 	/* Reset count of fan error speed status */
 	u8FanSpeed_Error_Time = 0;
-	SetFan1Value(0);
-	SetFan2Value(0);
+	SetFan1Value(0x00);
+	SetFan2Value(0x00);
 	u8Fan1_Level=0x00;
 	u8Fan2_Level=0x00;
 	u8Fan1_CPUTbl_RPM=0x00;
@@ -893,14 +893,14 @@ void FanInitOff(void)
 /*
  * The function of get fan RPM
  */
-void GetFan1Speed(void)
+void GetFan1Speed(void)		// [CHECKED]
 {
 	UINT8 tach_H;
 	UINT8 tach_L;
 	tach_H = F1TMRR;
 	tach_L = F1TLRR;
 
-	if ((Fan1_PWM_TYPE == ALT) && (Fan1_PWM == 0))
+	if ((Fan1_PWM_TYPE == ALT) && (u8CPU_Fan_Value == 0))
 	{
 		/*
 		 * Avoid the Fan tach from keeping non correct (ex: 54xx RPM)
@@ -908,9 +908,9 @@ void GetFan1Speed(void)
 		 */
 		u16Fan1_Speed = 0;
 	}
-	else if ((tach_H!=0x00)||(tach_L!=0x00))
+	else if ((tach_H != 0x00) || (tach_L != 0x00))
 	{
-		u16Fan1_Speed=(4312500/TACH1P/((tach_H*256) + tach_L));
+		u16Fan1_Speed = (4312500/TACH1P/((tach_H*256) + tach_L));
 
 		if (u16Fan1_Speed > RPM1Max)
 		{
@@ -919,7 +919,7 @@ void GetFan1Speed(void)
 	}
 	else
 	{
-		u16Fan1_Speed=0;
+		u16Fan1_Speed = 0;
 	}
 
 	if (u8CPU_Fan_Value == 0)
@@ -933,14 +933,14 @@ void GetFan1Speed(void)
 	SetFan1Speed(u16Fan1_Speed);
 }
 
-void GetFan2Speed(void)
+void GetFan2Speed(void)		// [CHECKED]
 {
 	UINT8 tach_H;
 	UINT8 tach_L;
 	tach_H = F2TMRR;
 	tach_L = F2TLRR;
 
-	if ((Fan2_PWM_TYPE == ALT)&&(Fan2_PWM == 0))
+	if ((Fan2_PWM_TYPE == ALT) && (u8GPU_Fan_Value == 0))
 	{
 		/*
 		 * Avoid the Fan tach from keeping non correct (ex: 54xx RPM)
@@ -948,22 +948,18 @@ void GetFan2Speed(void)
 		 */
 		u16Fan2_Speed = 0;
 	}
-	else if ((tach_H!=0x00)||(tach_L!=0x00))
+	else if ((tach_H != 0x00) || (tach_L != 0x00))
 	{
-		u16Fan2_Speed=(4312500/TACH1P/((tach_H*256) + tach_L));
+		u16Fan2_Speed = (4312500/TACH1P/((tach_H*256) + tach_L));
 
 		if (u16Fan2_Speed > RPM1Max)
 		{
 			u16Fan2_Speed = RPM1Max;
 		}
-
-#ifdef UART_DEBUG
-		UartMsg_Fan2_RPM(u16Fan2_Speed);
-#endif
 	}
 	else
 	{
-		u16Fan2_Speed=0;
+		u16Fan2_Speed = 0;
 	}
 
 	if (u8GPU_Fan_Value == 0)
@@ -971,62 +967,64 @@ void GetFan2Speed(void)
 		u16Fan2_Speed = 0;
 	}
 
+#ifdef UART_DEBUG
+	UartMsg_Fan2_RPM(u16Fan2_Speed);
+#endif
 	SetFan2Speed(u16Fan2_Speed);
 }
 
 
 
-void process_fan1(void)
+void process_fan1(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 {
 	/* for fan1 control method! */
 	if (u8Set_CPU_Fan_Percent != 0xFF)
 	{
-		//GetFan1Speed();
-		if (u16Fan1_Speed==0x0000 && u8Set_CPU_Fan_Percent)
+		u16Target_RPM1 = u8Set_CPU_Fan_Percent * u8Fan1_Tbl_Max;
+
+		if ((u16Fan1_Speed == 0x0000) && u8Set_CPU_Fan_Percent)
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8Set_CPU_Fan_Percent>100)
+			if (u8Set_CPU_Fan_Percent > 100)
 			{
 				/* great then 100% */
 				u8Set_CPU_Fan_Percent = 100;
 			}
-			else if (u8Set_CPU_Fan_Percent == 0)
+
+			if (u8Set_CPU_Fan_Percent == 0)
 			{
-				SetFan1Value(0);
+				SetFan1Value(0x00);
 			}
-			else if ((u8Set_CPU_Fan_Percent*u8Fan1_Tbl_Max)>u16Fan1_Speed)
+			else if (u16Target_RPM1 > u16Fan1_Speed)
 			{
-				if (u8CPU_Fan_Value<u8Fan_Max_Value)
+				if (u8CPU_Fan_Value < u8Fan_Max_Value)
 				{
 					SetFan1Value(++u8CPU_Fan_Value);
 				}
 			}
-			else if ((u8Set_CPU_Fan_Percent*u8Fan1_Tbl_Max)<u16Fan1_Speed)
+			else if (u16Target_RPM1 < u16Fan1_Speed)
 			{
-				if (u8CPU_Fan_Value>u8Fan_Min_Value)
+				if (u8CPU_Fan_Value > u8Fan_Min_Value)
 				{
 					SetFan1Value(--u8CPU_Fan_Value);
 				}
 			}
 		}
-
-		u16Target_RPM1 = u8Set_CPU_Fan_Percent * u8Fan1_Tbl_Max;
 	}
-	else if (u8Fan1_Dbg_RPM==0x00)
+	else if (u8Fan1_Dbg_RPM == 0x00)
 	{
 		/* In normal control mode */
-		//GetFan1Speed();
-		if (u8CPU_Dbg_Temp>0x00 && u8CPU_Dbg_Temp<10)
+		if ((u8CPU_Dbg_Temp > 0) && (u8CPU_Dbg_Temp < 10))
 		{
 			if (u8CPU_Fan_Value != 0x00)
 			{
 				Fan1FullOff();
 			}
 		}
-		else if (u8CPUFan_PWM_Diag>0x00 && u8CPUFan_PWM_Diag<10)
+		else if ((u8CPUFan_PWM_Diag > 0) && (u8CPUFan_PWM_Diag < 10))
 		{
 			if (u8CPU_Fan_Value != 0x00)
 			{
@@ -1035,7 +1033,7 @@ void process_fan1(void)
 		}
 		else
 		{
-			if ((u8Fan1_CPUTbl_RPM!=0x00)||(u8Fan1_VGATbl_RPM!=0x00))
+			if ((u8Fan1_CPUTbl_RPM != 0x00) || (u8Fan1_VGATbl_RPM != 0x00))
 			{
 				Fan1MainControl();
 			}
@@ -1065,8 +1063,9 @@ void process_fan1(void)
 	else
 	{
 		/* In RPM debug mode */
-		//GetFan1Speed();
-		if (u16Fan1_Speed==0x0000)
+		u16Target_RPM1 = u8Fan1_Dbg_RPM * 100;
+
+		if (u16Fan1_Speed == 0x0000)
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
@@ -1074,12 +1073,12 @@ void process_fan1(void)
 		{
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 
-			if (((u8Fan1_Dbg_RPM*100)-RPMACC)>u16Fan1_Speed)
+			if ((u16Target_RPM1 - RPMACC) > u16Fan1_Speed)
 #else
-			if ((u8Fan1_Dbg_RPM*100)>u16Fan1_Speed)
+			if (u16Target_RPM1 > u16Fan1_Speed)
 #endif
 			{
-				if (u8CPU_Fan_Value<u8Fan_Max_Value)
+				if (u8CPU_Fan_Value < u8Fan_Max_Value)
 				{
 					SetFan1Value(++u8CPU_Fan_Value);
 				}
@@ -1088,9 +1087,9 @@ void process_fan1(void)
 				u8Fan1_ExpSpeed_Time = 0;
 #endif
 			}
-			else if (((u8Fan1_Dbg_RPM*100)+RPMACC)<u16Fan1_Speed)
+			else if ((u16Target_RPM1 + RPMACC) < u16Fan1_Speed)
 			{
-				if (u8CPU_Fan_Value>u8Fan_Min_Value)
+				if (u8CPU_Fan_Value > u8Fan_Min_Value)
 				{
 					SetFan1Value(--u8CPU_Fan_Value);
 				}
@@ -1111,25 +1110,24 @@ void process_fan1(void)
 
 #endif
 		}
-
-		u16Target_RPM1 = u8Fan1_Dbg_RPM * 100;
 	}
 }
 
 
-void process_fan2(void)
+void process_fan2(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 {
 	/* for fan2 control method! */
 	if (u8Set_GPU_Fan_Percent != 0xFF)
 	{
-		//GetFan2Speed();
-		if (u16Fan2_Speed==0x0000 && u8Set_GPU_Fan_Percent)
+		u16Target_RPM2 = u8Set_GPU_Fan_Percent * u8Fan2_Tbl_Max;
+
+		if ((u16Fan2_Speed == 0x0000) && u8Set_GPU_Fan_Percent)
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8Set_GPU_Fan_Percent>100)
+			if (u8Set_GPU_Fan_Percent > 100)
 			{
 				/* great then 100% */
 				u8Set_GPU_Fan_Percent = 100;
@@ -1137,38 +1135,35 @@ void process_fan2(void)
 
 			if (u8Set_GPU_Fan_Percent == 0)
 			{
-				SetFan2Value(0);
+				SetFan2Value(0x00);
 			}
-			else if ((u8Set_GPU_Fan_Percent*u8Fan2_Tbl_Max)>u16Fan2_Speed)
+			else if (u16Target_RPM2 > u16Fan2_Speed)
 			{
-				if (u8GPU_Fan_Value<u8Fan_Max_Value)
+				if (u8GPU_Fan_Value < u8Fan_Max_Value)
 				{
 					SetFan2Value(++u8GPU_Fan_Value);
 				}
 			}
-			else if ((u8Set_GPU_Fan_Percent*u8Fan2_Tbl_Max)<u16Fan2_Speed)
+			else if (u16Target_RPM2 < u16Fan2_Speed)
 			{
-				if (u8GPU_Fan_Value>u8Fan_Min_Value)
+				if (u8GPU_Fan_Value > u8Fan_Min_Value)
 				{
 					SetFan2Value(--u8GPU_Fan_Value);
 				}
 			}
 		}
-
-		u16Target_RPM2 = u8Set_GPU_Fan_Percent * u8Fan2_Tbl_Max;
 	}
-	else if (u8Fan2_Dbg_RPM==0x00)
+	else if (u8Fan2_Dbg_RPM == 0x00)
 	{
 		/* In normal control mode */
-		//GetFan2Speed();
-		if (u8GPU_Dbg_Temp>0x00 && u8GPU_Dbg_Temp<10)
+		if ((u8GPU_Dbg_Temp > 0) && (u8GPU_Dbg_Temp < 10))
 		{
 			if (u8GPU_Fan_Value != 0x00)
 			{
 				Fan2FullOff();
 			}
 		}
-		else if (u8CPUFan_PWM_Diag>0x00 && u8CPUFan_PWM_Diag<10)
+		else if ((u8CPUFan_PWM_Diag > 0) && (u8CPUFan_PWM_Diag < 10))
 		{
 			if (u8GPU_Fan_Value != 0x00)
 			{
@@ -1177,7 +1172,7 @@ void process_fan2(void)
 		}
 		else
 		{
-			if ((u8Fan2_CPUTbl_RPM!=0x00)||(u8Fan2_VGATbl_RPM!=0x00))
+			if ((u8Fan2_CPUTbl_RPM != 0x00) || (u8Fan2_VGATbl_RPM != 0x00))
 			{
 				Fan2MainControl();
 			}
@@ -1193,40 +1188,39 @@ void process_fan2(void)
 	else
 	{
 		/* In RPM debug mode */
-		//GetFan2Speed();
-		if (u16Fan2_Speed==0x0000)
+		u16Target_RPM2 = u8Fan2_Dbg_RPM * 100;
+
+		if (u16Fan2_Speed == 0x0000)
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if ((u8Fan2_Dbg_RPM*100)>u16Fan2_Speed)
+			if (u16Target_RPM2 > u16Fan2_Speed)
 			{
-				if (u8GPU_Fan_Value<u8Fan_Max_Value)
+				if (u8GPU_Fan_Value < u8Fan_Max_Value)
 				{
 					SetFan2Value(++u8GPU_Fan_Value);
 				}
 			}
-			else if (((u8Fan2_Dbg_RPM*100)+RPMACC)<u16Fan2_Speed)
+			else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
 			{
-				if (u8GPU_Fan_Value>u8Fan_Min_Value)
+				if (u8GPU_Fan_Value > u8Fan_Min_Value)
 				{
 					SetFan2Value(--u8GPU_Fan_Value);
 				}
 			}
 		}
-
-		u16Target_RPM2 = u8Fan2_Dbg_RPM * 100;
 	}
 
-	u8Get_CPU_Fan_Percent = u16Fan1_Speed/u8Fan1_Tbl_Max;
+	u8Get_CPU_Fan_Percent = u16Fan1_Speed / u8Fan1_Tbl_Max;
 
 	if (u8Get_CPU_Fan_Percent > 100)
 	{
 		u8Get_CPU_Fan_Percent = 100;    /* max. 100% */
 	}
 
-	u8Get_GPU_Fan_Pwecent = u16Fan2_Speed/u8Fan2_Tbl_Max;
+	u8Get_GPU_Fan_Pwecent = u16Fan2_Speed / u8Fan2_Tbl_Max;
 
 	if (u8Get_GPU_Fan_Pwecent > 100)
 	{
@@ -1241,7 +1235,7 @@ void process_fan2(void)
  * 2. Check if the fan speed sync with the thermal table
  * 3. Adjust fan speed to meet thermal requirement
  */
-void FanManager(void)
+void FanManager(void)		// [CHECKED]
 {
 	GetFan1Speed();
 	GetFan2Speed();
@@ -1262,7 +1256,7 @@ void FanManager(void)
 	return;
 #else
 
-	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode) || IS_MASK_SET(u8Bios_Option_Mode,bios_fan_fullon))
+	if (IS_MASK_VAL(u8Bios_Option_Mode, (bios_thm_mpm_mode + bios_fan_fullon)))
 	{
 		if (u8CPU_Fan_Value != u8Fan_Max_Value)
 		{
@@ -1276,31 +1270,31 @@ void FanManager(void)
 			Fan2FullOn();
 		}
 	}
-
-#endif
-
-	if (u8Fan1_FullOn_Time!=0x00)
-	{
-		u8Fan1_FullOn_Time--;
-		//return;
-	}
 	else
 	{
-		process_fan1();
-	}
+		if (u8Fan1_FullOn_Time != 0x00)
+		{
+			u8Fan1_FullOn_Time--;
+		}
+		else
+		{
+			process_fan1();
+		}
 
-	if (u8Fan2_FullOn_Time!=0x00)
-	{
-		u8Fan2_FullOn_Time--;
-		//return;
-	}
-	else
-	{
-		process_fan2();
-	}
+		if (u8Fan2_FullOn_Time != 0x00)
+		{
+			u8Fan2_FullOn_Time--;
+		}
+		else
+		{
+			process_fan2();
+		}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
-	FanNoiseSignal_Handler();
+		FanNoiseSignal_Handler();
+#endif
+	}
+
 #endif
 }
 

@@ -110,11 +110,11 @@ void UartMsgPwrSeqStep(UINT8 step)
 /*
  * UART Debug : The power sequence state change
  */
-void UartMsgPwrStateChg()
+void UartMsgPwrStateChg()		 // [CHECKED]
 {
-	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
+	if (IS_MASK_SET(u8Uart_Msg_Status, Msg_Sts_Seq))
 	{
-		my_print2(0,"PwrStateChg 0x%2x \n\r ",u8System_Pwr_State);
+		my_print2(0, "PwrStateChg 0x%2x \n\r ", u8System_Pwr_State);
 	}
 }
 
@@ -138,11 +138,11 @@ void UartMsgEnterSleep()
 /*
  * setup power sequence state and cleae power sequence variables
  */
-void SetPowerSeqStep(UINT8 u8pwr_step)
+void SetPowerSeqStep(UINT8 u8pwr_step)		// [CHECKED]
 {
-	RamDebug(0xAA);
-	RamDebug(u8pwr_step);
-	u8System_Pwr_State=u8pwr_step;
+	PWRSEQ_RamDebug(0xAA);
+	PWRSEQ_RamDebug(u8pwr_step);
+	u8System_Pwr_State = u8pwr_step;
 	u8Power_Seq_Step = 1;
 	u16Delay_PwrSeq = 0x00;
 }
@@ -1297,9 +1297,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #endif
 	{ PF_Read_HWPG,         10,     1,  },
 	{ PF_PECI_Enable,       10,     0,  },
-	{ ReadThmSensorID,		0,		0,	},
-	{ InitThmSensor1,		0,		1,	},
-	{ InitThmSensor2,		0,		1,	},
+	{ ReadThmSensorID,      0,      0,  },
+	{ InitThmSensor1,       0,      1,  },
+	{ InitThmSensor2,       0,      1,  },
 	{ PF_VRON_ON,           150,    0,  },      // orignal
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
@@ -2408,7 +2408,7 @@ void Oem_TriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 /*
  * System enter suspend to Disk (S4) or shutdown (S5) that decide by O.S
  */
-void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
+void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 {
 #if (EC_DISABLE_SHUTDOWN)
 
@@ -2431,9 +2431,9 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	Disable_WUI63();
 #endif
 
-	if (IS_MASK_SET(u8PowerSeq_Flag,EC_Request_S0S5))
+	if (IS_MASK_SET(u8PowerSeq_Flag, EC_Request_S0S5))
 	{
-		CLEAR_MASK(u8PowerSeq_Flag,EC_Request_S0S5);
+		CLEAR_MASK(u8PowerSeq_Flag, EC_Request_S0S5);
 	}
 	else
 	{
@@ -2445,13 +2445,13 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	UartMsgPwrStateChg();
 #endif
 
-	if (turnoffS5On==KeepingRVCC)
+	if (turnoffS5On == KeepingRVCC)
 	{
-		CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
+		CLEAR_MASK(u8PowerSeq_Flag, Turn_Off_PCH_Power);
 	}
 	else
 	{
-		SET_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
+		SET_MASK(u8PowerSeq_Flag, Turn_Off_PCH_Power);
 	}
 }
 
@@ -3503,7 +3503,6 @@ void CheckResetSource(void)
 	BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]=BRAM_CLR_SIGNATURE;
 #endif
 }
-
 #endif
 
 /*
@@ -3671,10 +3670,8 @@ void PulsePCI_SERR(void)
 	PCI_SERR_Ctrl()=INPUT;
 }
 
-// 20111024 for BIOS test ++>>
-void ResetSystem(void)
+void ResetSystem(void)		// [CHECKED]
 {
-	//u8ShutDown_Cause = 0x06;
 	ShutdownCauseFIFO(0x06);
 	Oem_DoTriggerS0S5(SC_WDTReset, TurnOffRVCC);
 	Delay1MS(200);
@@ -3689,17 +3686,17 @@ void ResetSystem(void)
  * SystemWatchdogTimer at 100ms timer
  * To monitor the system watchdog timer and restart system.
  */
-void SystemWatchdogTimer(void)
+void SystemWatchdogTimer(void)		// [CHECKED]
 {
 	/* software watchdog for system power up */
-	if (((IS_MASK_CLEAR(u8Power_Flag1,power_on))) || (u8CrisisKey_Status != 0) || (u8WDT_100ms == 0))
+	if (IS_MASK_CLEAR(u8Power_Flag1, power_on) || (u8CrisisKey_Status != 0) || (u8WDT_100ms == 0))
 	{
 		u8WDT_100ms = 0;
 	}
 	else
 	{
 		/* power up again to work around for system hangup */
-		if (((--u8WDT_100ms) == 0) && IS_MASK_CLEAR(u8Power_Flag3,wake_on_s3))
+		if (((--u8WDT_100ms) == 0) && IS_MASK_CLEAR(u8Power_Flag3, wake_on_s3))
 		{
 			ResetSystem();
 		}

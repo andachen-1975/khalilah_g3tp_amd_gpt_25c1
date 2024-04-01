@@ -610,13 +610,13 @@ void Enable_WUI4(void)
 //------------------------------------------------------------------------------
 // The function of disable WU4
 //------------------------------------------------------------------------------
-void Disable_WUI4(void)
+void Disable_WUI4(void)		// [CHECKED]
 {
-	CLEAR_MASK(u8EVT_Status1,LPCReset);
+	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD2 = INPUT;
-	CLEAR_MASK(IER2,Int_WKO24);      // Disable WU4 interrupt
-	ISR2 = Int_WKO24;                // Write to clear WU4 interrupt
-	//CLEAR_MASK(WUENR2, BIT4);   // Disable WUI4
+	CLEAR_MASK(IER2, Int_WKO24);    // Disable WU4 interrupt
+	ISR2 = Int_WKO24;               // Write to clear WU4 interrupt
+	//CLEAR_MASK(WUENR2, BIT4);     // Disable WUI4
 	WUESR2 = BIT4;
 }
 #endif
@@ -640,12 +640,12 @@ void Enable_WUI63(void)
 //------------------------------------------------------------------------------
 // The function of disable WU4
 //------------------------------------------------------------------------------
-void Disable_WUI63(void)
+void Disable_WUI63(void)		// [CHECKED]
 {
-	CLEAR_MASK(u8EVT_Status1,LPCReset);
+	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD4 = INPUT;
-	CLEAR_MASK(IER14,Int_WKO111);      // Disable WU4 interrupt
-	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
+	CLEAR_MASK(IER14, Int_WKO111);      // Disable WU4 interrupt
+	ISR14 = Int_WKO111;                 // Write to clear WU4 interrupt
 	WUESR11 = BIT7;
 }
 #endif /* (PLTRST_WUI63_Support) */

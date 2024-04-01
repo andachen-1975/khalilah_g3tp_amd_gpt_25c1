@@ -63,7 +63,7 @@ const ANX74XX_FW Anx74XX_Reg_Tbl[] =
 	{ANX74XX_EXIT,      0x00,   0x00,   0x00},
 };
 
-void Anx74xxManager(void)
+void Anx74xxManager(void)		// NEED TO CHECK
 {
 	if (IS_MASK_SET(u8Event_Status,bit_anx74xx_rd))
 	{

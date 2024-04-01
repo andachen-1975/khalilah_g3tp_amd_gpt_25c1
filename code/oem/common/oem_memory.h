@@ -1887,8 +1887,8 @@ typedef struct _Shutdown_Code
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Fan_LogLock				ECMEM_U8(OEMRAM5+0xCC)
-#define u8Fan1_Tbl_Max          	ECMEM_U8(OEMRAM4+0xCD)
-#define u8Fan2_Tbl_Max          	ECMEM_U8(OEMRAM4+0xCE)
+#define u8Fan1_Tbl_Max          	ECMEM_U8(OEMRAM5+0xCD)
+#define u8Fan2_Tbl_Max          	ECMEM_U8(OEMRAM5+0xCE)
 #define u8Soc_Z_State				ECMEM_U8(OEMRAM5+0xCF)
 
 /* ### 0x05D0 ~ 0x05DF ###

@@ -1512,7 +1512,7 @@ void Hook_66Port(UINT8 p_PM1Cmd)
 /*
  * System shutdown  FIFO, to store 8 shutdown for debugging
  */
-void ShutdownCauseFIFO(unsigned char ShutDnID)
+void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
 {
 	UINT8 i;
 

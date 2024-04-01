@@ -499,9 +499,9 @@ void DelayTask100ms(void)
 /*
  * Hook 100ms events C
  */
-void Hook_Timer100msEventC(void)
+void Hook_Timer100msEventC(void)		// [CHECKED]
 {
-	if ((SystemIsS0) && (!u8Host_CS_Flag))
+	if ((SystemIsS0) && (!u8Host_CS_Flag))		// NEED NEW HP COMMON SPEC.
 	{
 		/* fan control */
 		FanManager();
