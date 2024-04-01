@@ -65,9 +65,9 @@ void Hook_64PortDebug(void)
 
 // 55h FAh ++>
 /*
- * Handle oem command 55 - Enable ITE Scatch ROM ????
+ * Command 55H : Enable ITE Scatch ROM ????
  */
-void Hook_Cmd_55(void)
+void KBC_Cmd_55(void)
 {
 	KB6064_RamDebug(0x60);
 	KB6064_RamDebug(0x55);
@@ -76,9 +76,9 @@ void Hook_Cmd_55(void)
 }
 
 /*
- * Handle oem command 94 - AMI BIOS Flash Utility
+ * Command 94H : AMI BIOS Flash Utility
  */
-void Hook_Cmd_94(void)
+void KBC_Cmd_94(void)
 {
 	KB6064_RamDebug(0x60);
 	KB6064_RamDebug(0x94);
@@ -86,84 +86,14 @@ void Hook_Cmd_94(void)
 }
 
 /*
- * Handle oem command 97 - Control Touchpad LED on/off LED
+ * Command 97H : Control Touchpad LED on/off LED
  */
-void Hook_Cmd_97(void)
+void KBC_Cmd_97(void)
 {
 	SetHandleCmdData(1);
 }
 
-/*
- * Handle oem command B4 - Phoenix BIOS flash utility
- */
-void Hook_Cmd_B4(void)
-{
-	KB6064_RamDebug(0x60);
-	KB6064_RamDebug(0xB4);
-	RamProgram(0x64, FlashBIOS);
-}
-
-/*
- * Handle oem command D8 - Phoenix BIOS flash utility
- */
-void Hook_Cmd_D8(void)
-{
-	KB6064_RamDebug(0x60);
-	KB6064_RamDebug(0xD8);
-	Fan1FullOn();
-	Fan2FullOn();
-	RamProgram(0x64, FlashBIOS);
-}
-
-/*
- * Handle oem command DD - Phoenix ESCD flash utility
- */
-void Hook_Cmd_DD(void)
-{
-	KB6064_RamDebug(0x60);
-	KB6064_RamDebug(0xDD);
-	DNBSWON_OFF();
-	u16PSW_Timer = T_PSWOFF;
-	RamProgram(0x64, UpdateESCD);
-}
-
-/*
- * Handle oem command E3 - Get AC/Battery status
- */
-void Hook_Cmd_E3(void)
-{
-	ResponseKBData(GetBat1Status());
-}
-
-/*
- * Handle oem command E8 - Audio active
- */
-void Hook_Cmd_E8(void)
-{
-	KB6064_RamDebug(0x64);
-	KB6064_RamDebug(0xE8);
-	VOLMUTE_OFF();
-}
-
-/*
- * Handle oem command E9 - Audio shutdown
- */
-void Hook_Cmd_E9(void)
-{
-	VOLMUTE_ON();
-}
-
-/*
- * Handle oem command EA -
- */
-void Hook_Cmd_EA(void)
-{
-}
-
-/*
- * Process command data 97 - touchpad on/off LED
- */
-void Hook_Cmd_97Data(void)
+void KBC_Cmd_97Data(void)
 {
 	switch (KBHIData)
 	{
@@ -205,6 +135,75 @@ void Hook_Cmd_97Data(void)
 	}
 }
 
+
+/*
+ * Command B4H : Phoenix BIOS flash utility
+ */
+void KBC_Cmd_B4(void)
+{
+	KB6064_RamDebug(0x60);
+	KB6064_RamDebug(0xB4);
+	RamProgram(0x64, FlashBIOS);
+}
+
+/*
+ * Command D8H : Phoenix BIOS flash utility
+ */
+void KBC_Cmd_D8(void)
+{
+	KB6064_RamDebug(0x60);
+	KB6064_RamDebug(0xD8);
+	Fan1FullOn();
+	Fan2FullOn();
+	RamProgram(0x64, FlashBIOS);
+}
+
+/*
+ * Command DDH : Phoenix ESCD flash utility
+ */
+void KBC_Cmd_DD(void)
+{
+	KB6064_RamDebug(0x60);
+	KB6064_RamDebug(0xDD);
+	DNBSWON_OFF();
+	u16PSW_Timer = T_PSWOFF;
+	RamProgram(0x64, UpdateESCD);
+}
+
+/*
+ * Command E3H : Get AC/Battery status
+ */
+void KBC_Cmd_E3(void)
+{
+	ResponseKBData(GetBat1Status());
+}
+
+/*
+ * Command E8H : Audio active
+ */
+void KBC_Cmd_E8(void)
+{
+	KB6064_RamDebug(0x64);
+	KB6064_RamDebug(0xE8);
+	VOLMUTE_OFF();
+}
+
+/*
+ * Command E9H : Audio shutdown
+ */
+void KBC_Cmd_E9(void)
+{
+	VOLMUTE_ON();
+}
+
+/*
+ * Command EAH :
+ */
+void KBC_Cmd_EA(void)
+{
+}
+
+
 /*
  * The function of processing 60 port
  * KBHIStep !=0x00 is necssary
@@ -214,7 +213,7 @@ void Hook_60Port(UINT8 KBCData)
 	switch (KBCData)
 	{
 	case 0x97:
-		Hook_Cmd_97Data();
+		KBC_Cmd_97Data();
 		break;
 
 	default:
@@ -230,43 +229,43 @@ void Hook_64Port(BYTE KBCCmd)
 	switch (KBCCmd)
 	{
 	case 0x55:
-		Hook_Cmd_55();
+		KBC_Cmd_55();
 		break;
 
 	case 0x94:
-		Hook_Cmd_94();
+		KBC_Cmd_94();
 		break;
 
 	case 0x97:
-		Hook_Cmd_97();
+		KBC_Cmd_97();
 		break;
 
 	case 0xB4:
-		Hook_Cmd_B4();
+		KBC_Cmd_B4();
 		break;
 
 	case 0xD8:
-		Hook_Cmd_D8();
+		KBC_Cmd_D8();
 		break;
 
 	case 0xDD:
-		Hook_Cmd_DD();
+		KBC_Cmd_DD();
 		break;
 
 	case 0xE3:
-		Hook_Cmd_E3();
+		KBC_Cmd_E3();
 		break;
 
 	case 0xE8:
-		Hook_Cmd_E8();
+		KBC_Cmd_E8();
 		break;
 
 	case 0xE9:
-		Hook_Cmd_E9();
+		KBC_Cmd_E9();
 		break;
 
 	case 0xEA:
-		Hook_Cmd_EA();
+		KBC_Cmd_EA();
 		break;
 
 	default:

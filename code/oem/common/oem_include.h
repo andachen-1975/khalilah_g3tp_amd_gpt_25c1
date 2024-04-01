@@ -89,5 +89,6 @@
 #include "OEM_APML.H"
 #include "OEM_PMIC_HAL.H"
 #include "oem_anx74xx.h"
+#include "oem_board.h"
 #endif /* OEM_INCLUDE_H_ */
 
