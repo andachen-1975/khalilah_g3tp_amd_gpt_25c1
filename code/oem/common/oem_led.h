@@ -71,7 +71,6 @@ extern void LED_DimmingMode_Disable(void);
 extern void InitKBLed(void);
 extern void KB_LED_ON(void);
 extern void KB_LED_OFF(void);
-extern void KBLedManager(void);
 //-----------------------------------------------------------------------------
 #endif  //OEM_LED_H
 /*-----------------------------------------------------------------------------

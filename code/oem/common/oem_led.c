@@ -889,7 +889,7 @@ void LED_DimmingMode_Disable(void)
 /*
  * Setup Keyboard LED pwm level
  */
-void set_kbled_pwm(void)
+void set_kbled_pwm(void)		// [CHECKED]
 {
 	switch (u8KBLed_Status)
 	{
@@ -941,7 +941,7 @@ void KB_LED_OFF(void)
  * Steup Keyboard backlight LED when status change
  * Specification in 2C18 (2018)
  */
-void Restore_2C18_KBLED_Status(void)
+void Restore_2C18_KBLED_Status(void)		// [CHECKED]
 {
 	if (u8KBLed_Status != u8KBLed_Status_Last)
 	{
@@ -954,7 +954,7 @@ void Restore_2C18_KBLED_Status(void)
 /*
  * Enter KBLed off mode
  */
-void EnterKBLedOffState(void)
+void EnterKBLedOffState(void)		// [CHECKED]
 {
 	if (u8KBLed_Status != KBBL_OFF)
 	{
@@ -966,7 +966,7 @@ void EnterKBLedOffState(void)
 /*
  * Enter KBLed full on mode
  */
-void EnterKBLedFullOnState(void)
+void EnterKBLedFullOnState(void)		// [CHECKED]
 {
 	if (u8KBLed_Status != KBBL_FULL)
 	{
@@ -975,9 +975,9 @@ void EnterKBLedFullOnState(void)
 	}
 }
 
-void Check_2C18_KBLED_Status(void)
+void Check_2C18_KBLED_Status(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 	{
 		/* Check if enter Factory test mode!! */
 		return;
@@ -985,19 +985,19 @@ void Check_2C18_KBLED_Status(void)
 
 	if (SystemIsS0)
 	{
-		if (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid))
+		if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Lid) && IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
 		{
 			/* check if LID is open!! */
-			if (IS_MASK_SET(u8Sys_Model,oobe_status))
+			if (IS_MASK_SET(u8Sys_Model, oobe_status))
 			{
 				/* Check if OOBE flag was be set!! */
 				EnterKBLedFullOnState();
 			}
 			else
 			{
-				if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-						&& (IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))
-						&& (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED)))
+				if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+						&& IS_MASK_CLEAR(u8KBLed_Event, Tablet_Leave_LED)
+						&& IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
 				{
 					Restore_2C18_KBLED_Status();
 				}
@@ -1023,19 +1023,19 @@ void Check_2C18_KBLED_Status(void)
 /*
  * chage KB LED status when timeout
  */
-void SetKBLedTimeoutState(void)
+void SetKBLedTimeoutState(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8Sys_Model,oobe_status))
+	if (IS_MASK_CLEAR(u8Sys_Model, oobe_status))
 	{
-		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_Press))             /* no key assert */
-				&&(IS_MASK_CLEAR(u8KBLed_Event,TP_work_onoff))     	/* no touch pad event */
+		if (IS_MASK_CLEAR(u8KBLed_Event, KB_Press)						/* no key assert */
+				&& IS_MASK_CLEAR(u8KBLed_Event, TP_work_onoff)			/* no touch pad event */
 #ifdef HP_CONNECTEDSTANDBY
-				&&(IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))      	/* no MS turn off keyboard */
+				&& IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED)			/* no MS turn off keyboard */
 #endif
-				&&(IS_MASK_CLEAR(u8KBLed_Event,Tablet_Leave_LED))   /* no tabletturn off keyboard */
-				&&(IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Lid)))  /* no lid turn off keyboard */
+				&& IS_MASK_CLEAR(u8KBLed_Event, Tablet_Leave_LED)		/* no tabletturn off keyboard */
+				&& IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Lid))		/* no lid turn off keyboard */
 		{
-			if (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
+			if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout))
 			{
 				/* not meet KBLed timeout */
 				u8KBLed_Timer++;
@@ -1044,14 +1044,14 @@ void SetKBLedTimeoutState(void)
 				{
 					if (u8BIOS_KBLed_Timeout)
 					{
-						SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+						SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 					}
 					else
 					{
 						/* if u8BIOS_KBLed_Timeout value is 0.
 						 * it's mean backlit need always keep on!!
 						 */
-						CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+						CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 					}
 				}
 			}
@@ -1059,26 +1059,9 @@ void SetKBLedTimeoutState(void)
 		else
 		{
 			// clear Timeout flag if other event will be service!!
-			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+			CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 			u8KBLed_Timer = 0;
 		}
-	}
-}
-
-/*
- * KB backlight Led Manager
- */
-void KBLedManager(void)
-{
-	if (Time_Flag1.bit.F_10ms_EventB)
-	{
-		Check_2C18_KBLED_Status();
-	}
-
-	if (Time_Flag2.bit.F_1sec_EventB)
-	{
-		/* keyboard backlight timeout function after key release */
-		SetKBLedTimeoutState();
 	}
 }
 

@@ -327,7 +327,6 @@
  *
  *
  ****************************************************************************/
-#define SUPPORT_OEM_TMR_COUNT		TRUE
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE

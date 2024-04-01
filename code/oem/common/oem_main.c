@@ -127,13 +127,9 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #if (IO8013_SUPPORT||IO830x_SUPPORT)
 	IOExtender_Service();
 #endif
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_1ms_Event = 1;
-#endif
 #if (TYPEC_PD_SUPPORT)
-	TypeCPDManager();
+	oem_pd_1ms();
 #endif
-	KBLedManager();
 #ifdef UART_DEBUG
 	Uart_Center();
 #endif
@@ -263,8 +259,8 @@ void DelayTask5ms(void)
 
 void Hook_Timer5msEventB(void)
 {
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_5ms_Event = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_5ms();
 #endif
 }
 /*
@@ -283,8 +279,8 @@ void Hook_Timer10msEventA(void)
 	NVDC_Ctrl();
 #endif
 	DelayTask10ms();
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_10ms_EventA = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_10ms_A();
 #endif
 #if (PMIC_FW_UPDATE)
 	pmic_handler();
@@ -338,8 +334,9 @@ void Hook_Timer10msEventB(void)
 	/* shutter cammer control */
 	Oem_CamCtrl();
 #endif
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_10ms_EventB = 1;
+	Check_2C18_KBLED_Status();
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_10ms_B();
 #endif
 }
 
@@ -422,8 +419,8 @@ void Hook_Timer100msEventA(void)
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_100ms_EventA = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_100ms_A();
 #endif
 }
 
@@ -446,8 +443,8 @@ void Hook_Timer100msEventB(void)
 	/* charger IC control */
 	ChargerMethod();
 	DelayTask100ms();
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_100ms_EventB = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_100ms_B();
 #endif
 }
 
@@ -668,8 +665,8 @@ void Hook_Timer500msEventA(void)
 	/* EC enter deepdoze */
 	ECPowerDownModeManager();
 #endif /*HP_CONNECTEDSTANDBY*/
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_500ms_EventA = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_500ms_A();
 #endif
 }
 
@@ -685,8 +682,8 @@ void Hook_Timer500msEventB(void)		// [CHECKED]
 #endif
 	}
 
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_500ms_EventB = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_500ms_B();
 #endif
 }
 
@@ -697,8 +694,8 @@ void Hook_Timer500msEventC(void)		// [CHECKED]
 {
 	/* 500 ms timer task */
 	DelayTask500ms();
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag1.bit.F_500ms_EventC = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_500ms_C();
 #endif
 }
 
@@ -841,8 +838,8 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 	BatStorageModeManager();
 #endif
 #endif
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag2.bit.F_1sec_EventA = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_1Sec_A();
 #endif
 }
 
@@ -877,6 +874,8 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #endif
 		/* monitor temp send Qevent */
 		IRTempManager();
+		/* keyboard backlight timeout function after key release */
+		SetKBLedTimeoutState();
 	}
 
 #ifdef INTEL_DPTF_SUPPORT
@@ -904,8 +903,8 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #endif
 	/* 1 sec delay task */
 	DelayTask1Sec();
-#if (SUPPORT_OEM_TMR_COUNT)
-	Time_Flag2.bit.F_1sec_EventB = 1;
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_1Sec_B();
 #endif
 }
 
@@ -1270,81 +1269,6 @@ UINT8 Hook_StartECHandleTask(void)
 	/* To add condition here...  */
 	return (0x00);
 }
-
-#if (TYPEC_PD_SUPPORT)
-/*
- * USB Type-C Power Delivery Manager
- * include the interface between PPM and LPM, UCSI
- */
-void TypeCPDManager(void)
-{
-	if (Time_Flag1.bit.F_1ms_Event)
-	{
-		Time_Flag1.bit.F_1ms_Event= 0;
-		oem_pd_1ms();
-	}
-
-	if (Time_Flag1.bit.F_5ms_Event)
-	{
-		Time_Flag1.bit.F_5ms_Event= 0;
-		oem_pd_5ms();
-	}
-
-	if (Time_Flag1.bit.F_10ms_EventA)
-	{
-		Time_Flag1.bit.F_10ms_EventA= 0;
-		oem_pd_10ms_A();
-	}
-
-	if (Time_Flag1.bit.F_10ms_EventB)
-	{
-		Time_Flag1.bit.F_10ms_EventB = 0;
-		oem_pd_10ms_B();
-	}
-
-	if (Time_Flag1.bit.F_100ms_EventA)
-	{
-		Time_Flag1.bit.F_100ms_EventA =0;
-		oem_pd_100ms_A();
-	}
-
-	if (Time_Flag1.bit.F_100ms_EventB)
-	{
-		Time_Flag1.bit.F_100ms_EventB = 0;
-		oem_pd_100ms_B();
-	}
-
-	if (Time_Flag1.bit.F_500ms_EventA)
-	{
-		Time_Flag1.bit.F_500ms_EventA = 0;
-		oem_pd_500ms_A();
-	}
-
-	if ((Time_Flag1.bit.F_500ms_EventB) && (SystemIsS0))
-	{
-		Time_Flag1.bit.F_500ms_EventB = 0;
-		oem_pd_500ms_B();
-	}
-
-	if (Time_Flag1.bit.F_500ms_EventC)
-	{
-		Time_Flag1.bit.F_500ms_EventC = 0;
-		oem_pd_500ms_C();
-	}
-
-	if (Time_Flag2.bit.F_1sec_EventA)
-	{
-		Time_Flag2.bit.F_1sec_EventA = 0;
-		oem_pd_1Sec_A();
-	}
-
-	if (Time_Flag2.bit.F_1sec_EventB)
-	{
-		Time_Flag2.bit.F_1sec_EventB = 0;
-		oem_pd_1Sec_B();
-	}
-}
-#endif
 
 /*
  *

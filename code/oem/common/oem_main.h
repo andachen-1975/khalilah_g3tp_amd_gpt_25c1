@@ -65,9 +65,5 @@ extern UINT8 Hook_Only_Timer1msEvent(void);
 extern UINT8 OEM_SkipMainServiceFunc(void);
 extern UINT8 Hook_StartECHandleTask(void);
 
-#if (TYPEC_PD_SUPPORT)
-	extern void TypeCPDManager(void);
-#endif
-
 extern void ECAutoMation(void);
 #endif

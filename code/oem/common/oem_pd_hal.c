@@ -452,26 +452,29 @@ void oem_pd_500ms_A(void)
  */
 void oem_pd_500ms_B(void)
 {
-	switch (System_Pd_type)
+	if (SystemIsS0)
 	{
+		switch (System_Pd_type)
+		{
 #if (TYPEC_PD_TYPE & TI_PD)
 
-	case TI_PD :
-		TiSetPDAltModeHighResolutionMode();
-		break;
+		case TI_PD :
+			TiSetPDAltModeHighResolutionMode();
+			break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
 
-	case IFX_PD :
-		IfxSetPDAltModeHighResolutionMode();
-		break;
+		case IFX_PD :
+			IfxSetPDAltModeHighResolutionMode();
+			break;
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
 
-	case RTK_PD :
-		RtkSetPDAltModeHighResolutionMode();
-		break;
+		case RTK_PD :
+			RtkSetPDAltModeHighResolutionMode();
+			break;
 #endif
+		}
 	}
 }
 

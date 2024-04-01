@@ -2144,6 +2144,7 @@ typedef struct _AMD_GPU_Data
 /* ### 0x0880 ~ 0x088F ###
  * Keyboard BackLight Control Variable
  */
+// NEED TO CHANGE RAM ADDRESS TO 0x08FB~0x08FF for F2 diag
 #define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0x80)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
