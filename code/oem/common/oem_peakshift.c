@@ -69,7 +69,7 @@ void InitPeakShiftData(void)
  * 0..128 : Read PeakShift
  * 129..256 : Write PeakShift
  */
-void SetPeakShiftData(void)
+void Hook_DA_PeakShiftData(void)
 {
 	unsigned char i;
 

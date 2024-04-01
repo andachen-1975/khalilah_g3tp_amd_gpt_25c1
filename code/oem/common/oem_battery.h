@@ -317,7 +317,7 @@
 		extern void ResetSMBInfoBuff(void);
 		extern void ProcBatData(UINT8 start, UINT8 size);
 		extern void ProcBatInfo(UINT8 cmd);
-		extern void Bat1Information(void);
+		extern void Hook_AB_Bat1Information(void);
 	#endif /*(EC_HP_WMI07_SUPPORT)*/
 
 	#if (Note_BIOS_Batlow)

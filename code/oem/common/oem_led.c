@@ -765,7 +765,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 /*
  * The setting of system error led
  */
-void SetSystemErrorLEDPattern(UINT8 pattern)
+void SystemErrorLEDPatternEx(UINT8 pattern)
 {
 #ifdef HP_SYSTEM_ERROR_LED
 
@@ -808,10 +808,10 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
  * The setting of system error led via 62/66 or 380/381
  * The command is 0x81 and Offset is 0x6A with data
  */
-void Cmd81_6A_SetSystemErrorLEDPattern(void)
+void Hook_6A_SystemErrorLEDPattern(void)
 {
 #ifdef HP_SYSTEM_ERROR_LED
-	SetSystemErrorLEDPattern(u8Sys_Err_Led);
+	//SystemErrorLEDPatternEx(u8Sys_Err_Led);
 #endif
 	u8CPU_Present_Count = 0;
 	BRAM[61]=0;

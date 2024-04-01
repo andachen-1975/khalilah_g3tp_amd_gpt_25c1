@@ -1697,7 +1697,7 @@ void ProcBatInfo(UINT8 cmd)
 /*
  * ACPI Battery information
  */
-void Bat1Information(void)
+void Hook_AB_Bat1Information(void)
 {
 	/* reset buffer */
 	ResetBatDataBuff();

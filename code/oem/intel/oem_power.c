@@ -4360,7 +4360,7 @@ void Oem_CamCtrl(void)
 #endif  //  SUPPORT_SHUTTERCAM
 
 
-void DisablePowerButton(void)
+void Hook_E5_DisablePowerButton(void)
 {
 	switch (u8BIOS_Cmd)
 	{

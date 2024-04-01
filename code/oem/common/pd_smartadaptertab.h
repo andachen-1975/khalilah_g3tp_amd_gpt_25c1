@@ -16,7 +16,7 @@ const unsigned char PD_SmartAdapterTab[][2] =
 	//====================================
 	// 65W  platform
 	// ID = H-Nibble + L-Nibble
-	//      H-Nibble = Suitable Adapter Type (It is set by BIOS to u8Suitable_Adapter_Id via Hook_Setup_EC_reg())
+	//      H-Nibble = Suitable Adapter Type (It is set by BIOS to u8Suitable_Adapter_Id via Hook_EC_HpAdapterId())
 	//		L-Nibble = Actual Adapter in Type
 	// WMI_STA refer to "eAdapter_WMI"
 	//====================================
@@ -40,7 +40,7 @@ const unsigned char PD_SmartAdapterTab[][2] =
 	//====================================
 	// 65W  platform
 	// ID = H-Nibble + L-Nibble
-	//      H-Nibble = Suitable Adapter Type (It is set by BIOS to u8Suitable_Adapter_Id via Hook_Setup_EC_reg())
+	//      H-Nibble = Suitable Adapter Type (It is set by BIOS to u8Suitable_Adapter_Id via Hook_EC_HpAdapterId())
 	//		L-Nibble = Actual Adapter in Type
 	// WMI_STA refer to "eAdapter_WMI"
 	//====================================

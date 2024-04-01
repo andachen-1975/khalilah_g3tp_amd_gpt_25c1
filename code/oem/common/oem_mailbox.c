@@ -31,7 +31,7 @@
 
 const sECRamSS asMAILBOX_WR_ECRAMFunc[] =
 {
-	{&u8Sys_Err_Led,    Cmd81_6A_SetSystemErrorLEDPattern    },
+	{&u8Sys_Err_Led,    Hook_6A_SystemErrorLEDPattern    },
 };
 
 /*

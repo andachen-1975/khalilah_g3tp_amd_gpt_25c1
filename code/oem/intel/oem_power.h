@@ -287,7 +287,7 @@ extern void InitSleep_ModernStandby(void);
 extern void Hook_ModernStandbyService(void);
 extern void Hook_ModernStandbyService1ms(void);
 extern void SET_ExitMS(UINT8 ExitCode, UINT8 ExitTsec);
-extern void DisablePowerButton(void);
+extern void Hook_E5_DisablePowerButton(void);
 extern void SystemWatchdogTimer(void);
 extern void Set_EC_SMBUS0(BYTE Cmd);
 extern void WakeUpReasonFIFO(UINT8 WakeID);

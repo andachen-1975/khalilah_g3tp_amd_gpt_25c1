@@ -50,3 +50,54 @@ void PrivacyPanelControl(void)		// [CHECKED]
 		}
 	}
 }
+
+#if 0
+void Hook_Setup_F0_DDS_Settin_reg(void)
+{
+	if ((BoardID != GPU_ID1_NV_GN21X6) && (BoardID != GPU_ID2_NV_GN21X4)
+			&& (BoardID != GPU_ID3_NV_GN21X2))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(MPLT_MISC,MVboard_ID))
+		//if (GPU_TYPE == AMD_R22M_E65_75_MV)
+	{
+		PANEL_DDS_Off();	//EC_PWM
+
+		if (IS_MASK_CLEAR(SYS_MISC1,ACPI_OS))
+		{
+			SET_MASK(DeviceFlag, BIOS_Panel_reset);
+			IO_PANEL_RST_OFF();
+		}
+		else
+		{
+			if (IS_MASK_SET(DeviceFlag, BIOS_Panel_reset))
+			{
+				IO_PANEL_RST_OFF();
+			}
+			else
+			{
+				IO_PANEL_RST_ON();
+			}
+		}
+
+		if (IS_MASK_SET(DeviceFlag, BIOS_MUX_CNTL))
+		{
+			IO_MUX_CTRL_BIOS_ON();
+		}
+		else
+		{
+			IO_MUX_CTRL_BIOS_OFF();
+		}
+	}
+}
+
+void Hook_B8_DDS_PWM(void)
+{
+	if (IS_MASK_SET(MPLT_MISC, Cybug_GPU_E7))
+	{
+		DDS_EC_PWM = (BIOS_set_DDS*2) ;
+	}
+}
+#endif

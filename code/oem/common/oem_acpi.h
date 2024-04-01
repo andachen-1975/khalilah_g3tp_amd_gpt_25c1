@@ -151,26 +151,26 @@ extern void WritePCUCmd23_SMI(void);
 extern void ResetSCIEvent(void);
 extern void ResetSMIEvent(void);
 extern void ShutdownCauseFIFO(unsigned char ShutDnID);
-extern void Hook_Setup_A1_reg(void);
-extern void Hook_Setup_95_reg(void);
-extern void Hook_Setup_A7_reg(void);
-extern void Hook_Setup_A8_reg(void);
-
-extern void Hook_Setup_68_reg(void);
-extern void Hook_Setup_F9_reg(void);
-extern void Hook_Setup_EC_reg(void);
-extern void Hook_Setup_F2_reg(void);
+extern void Hook_A1_CpuType(void);
+extern void Hook_95_ThermalMode(void);
+extern void Hook_A7_MultiSku(void);
+extern void Hook_A8_McppWA(void);
+extern void Hook_CA_MsUuidF56(void);
+extern void Hook_68_PDHiResMode(void);
+extern void Hook_F9_BIOSMode(void);
+extern void Hook_EC_HpAdapterId(void);
+extern void Hook_F2_DeviceControl(void);
 extern void Hook_Setup_81_reg(void);
-extern void Hook_Setup_50_reg(void);
-extern void Hook_Setup_43_reg(void);
+extern void Hook_50_PlatformControl(void);
+extern void Hook_43_GPUControl(void);
 extern void Hook_Setup_AE_reg(void);
-extern void Hook_Setup_53_reg(void);
-extern void Hook_Setup_54_reg(void);
-extern void Hook_Setup_9F_reg(void);
+extern void Hook_53_CPUId(void);
+extern void Hook_54_GPUId(void);
+extern void Hook_9F_AlertMsg(void);
 extern void Hook_Setup_C8_reg(void);
-extern void Hook_Setup_29_reg(void);
-extern void Hook_Setup_2A_reg(void);
-extern void Hook_Setup_2B_reg(void);
+extern void Hook_29_PL1_SPL(void);
+extern void Hook_2A_PL2_sPPT(void);
+extern void Hook_2B_PL4_fPPT(void);
 
 
 #if (MMIO_ECRAM_SUPPORT)
