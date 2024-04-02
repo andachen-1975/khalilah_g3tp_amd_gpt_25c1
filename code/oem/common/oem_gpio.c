@@ -223,7 +223,7 @@ void Init_IT8300_ID1(void)
 /*
  * Hook function of SCI low
  */
-void Hook_SCION(void)
+void Hook_SCION(void)		// [CHECKED]
 {
 #if (VW_SCI_SMI_SUPPORT)
 	SET_MASK(VWIDX6, F_IDX6_SCI_VALID);
@@ -236,7 +236,7 @@ void Hook_SCION(void)
 /*
  * Hook function of SCI high
  */
-void Hook_SCIOFF(void)
+void Hook_SCIOFF(void)		// [CHECKED]
 {
 #if (VW_SCI_SMI_SUPPORT)
 	SET_MASK(VWIDX6, F_IDX6_SCI_VALID);

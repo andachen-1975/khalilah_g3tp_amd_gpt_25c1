@@ -526,7 +526,7 @@ void DisableCharger(void)		// [CHECKED]
 /*
  * The function of setting charger CC CV IC
  */
-void ChargerMethod(void)
+void ChargerMethod(void)		// NEED TO CHECK
 {
 	switch (u8SBC_Set_Step)
 	{
@@ -767,7 +767,7 @@ void ChargerMethod(void)
 }
 
 #if (CHARGER_NVDC_SUPPORT)
-void NVDC_Ctrl(void)
+void NVDC_Ctrl(void)		// [CHECKED]
 {
 }
 

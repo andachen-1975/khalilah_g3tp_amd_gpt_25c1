@@ -797,7 +797,7 @@ High performance <- 0 1 2 3 4 5 6 -> Lower performance
 
 */
 
-void GPU_Power_Control()
+void GPU_Power_Control()		// NEED TO CHECK???
 {
 	BYTE  GPU_Power_Level_Current, GPU_Power_Level_Total;
 

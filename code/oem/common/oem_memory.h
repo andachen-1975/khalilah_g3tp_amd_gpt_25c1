@@ -207,7 +207,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Bat_Spec              	BIT2    /* Specification */
 #define F_Bat_Chem              	BIT3    /* Chemistry */
 #define F_Bat_Dev_Name          	BIT4
-#define Cmd_Bat_CT_Label         	BIT5
+#define F_Bat_CT_Label         		BIT5
 #define F_Bat_Mfg_Name          	BIT6
 
 #define u8SMBus1_Flag3          	ECMEM_U8(OEMRAM2+0x41)
@@ -2602,11 +2602,11 @@ typedef struct _EC_Rom_Data
  * EC Control Variable
  */
 #define u8BBKVersion				ECMEM_U8(OEMRAMA+0xC0)
-#if (EC_ACPI_ERR12_RETRY)
+#if (EC_ACPI_ERR13_RETRY)
 	#define u8ACPI_DebugTime_Count		ECMEM_U8(OEMRAMA+0xC1)
 	#define u8ACPI_DebugTime_Start		ECMEM_U8(OEMRAMA+0xC2)
 	#define u8ACPI_DebugTimeOut_Flag    ECMEM_U8(OEMRAMA+0xC3)
-#endif /* (EC_ACPI_ERR12_RETRY) */
+#endif /* (EC_ACPI_ERR13_RETRY) */
 
 #if (CATERR_DETECTION)
 	#define u8CatErr_Assert 			ECMEM_U8(OEMRAMA+0xC4)

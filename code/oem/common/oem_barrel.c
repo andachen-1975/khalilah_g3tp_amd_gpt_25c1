@@ -207,7 +207,7 @@ void ConfigACIn(void)
 /*
  * Reduce power consumption when power adapter plug out
  */
-void SystemPowerInACPlugOut(void)
+void SystemPowerInACPlugOut(void)		// [CHECKED]
 {
 	if (u8DC_Prochot_Time != 0)
 	{
@@ -216,10 +216,7 @@ void SystemPowerInACPlugOut(void)
 
 		if (u8DC_Prochot_Time == 0)
 		{
-			/*
-			 * if use Prochot Duty to reduce performance!!
-			 */
-			CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
+			CLEAR_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 		}
 	}
 }

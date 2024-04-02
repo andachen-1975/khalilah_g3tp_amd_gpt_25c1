@@ -1947,34 +1947,5 @@ void Hook_Setup_9F_reg(void)
 	u8FanSpeed_Error_Time = 0;
 }
 
-#if (EC_ACPI_ERR12_RETRY)
-/*
- *
- */
-void oem_acpi_err12_debug_task(void)
-{
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (SystemIsS0))
-	{
-		if (u8ACPI_DebugTime_Start)
-		{
-			if (u8ACPI_DebugTime_Count<40)
-			{
-				u8ACPI_DebugTime_Count++;
-				Hook_SCION();
-				WNCKR = 0x00;    	/* Delay 15.26 us */
-				WNCKR = 0x00;       /* Delay 15.26 us */
-				Hook_SCIOFF();
-			}
-			else
-			{
-				u8ACPI_DebugTimeOut_Flag++;
-				u8ACPI_DebugTime_Start = 0;
-				u8ACPI_DebugTime_Count = 0;
-			}
-		}
-	}
-}
-#endif /*(EC_ACPI_ERR12_RETRY)*/
-
 /*-----------------------------------------------------------------------------
  * End of OEM_ACPI.C */

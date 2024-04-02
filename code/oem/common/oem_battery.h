@@ -211,7 +211,7 @@
 #define C_CELL3V             	0x3D    /* cell 3 voltage */
 #define C_GET_CSP_MODE          0x4C
 #define C_SET_CSP_MODE          0x4D
-#define CT_LABEL                0x70
+#define C_CT_LABEL              0x70
 
 /* Re-Try times of setting charger */
 #define SCStep_FailCounter      3

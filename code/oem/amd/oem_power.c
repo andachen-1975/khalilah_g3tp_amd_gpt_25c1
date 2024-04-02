@@ -1329,11 +1329,11 @@ UINT8 S3_S0Variable(void)
 /*
  * ????
  */
-void EnableKeyboard(void)
+void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 {
 	if (SystemIsS0)
 	{
-		if (u8KB_S3_On_Time!=0x00)
+		if (u8KB_S3_On_Time != 0x00)
 		{
 			u8KB_S3_On_Time--;
 		}

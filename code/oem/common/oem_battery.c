@@ -714,33 +714,33 @@ void TurnOffChgBAT1(void)		// [CHECKED]
 /*
  * Read battery information complete
  */
-void BatIdentifyDoneMethod(void)
+void BatIdentifyDoneMethod(void)		// [CHECKED]
 {
-	SET_MASK(u8BAT1_Ctrl3,bat_valid);
+	SET_MASK(u8BAT1_Ctrl3, bat_valid);
 	/* ship mode for SMBus error */
-	CLEAR_MASK(u8BAT1_Status,bat_shipmode_error);
+	CLEAR_MASK(u8BAT1_Status, bat_shipmode_error);
 	/* set OTP default to 55'C (2732+550) New battery OTP */
-	u16BAT1_OTP=T_SMB_55;
+	u16BAT1_OTP = T_SMB_55;
 	SetBatOcpMode();
 
 	if (u16BAT1_DVolt > BAT_4CELL_VOLT)
 	{
 		/* design voltage > 14000mV for 4S2P */
 		/* 17.8V pre-cell 4.45V */
-		u16BAT1_OVP=17800;
+		u16BAT1_OVP = 17800;
 		/* 11.8V pre-cell 2.95V */
-		u16BAT1_UVP=11800;
+		u16BAT1_UVP = 11800;
 		/* 12V pre-cell 3.0V */
-		u16PreCharge_Threshold=12000;
+		u16PreCharge_Threshold = 12000;
 	}
 	else
 	{
 		/* 13.35V pre-cell 4.45V */
-		u16BAT1_OVP=13350;
+		u16BAT1_OVP = 13350;
 		/* 11.8V pre-cell 2.95V */
-		u16BAT1_UVP=8850;
+		u16BAT1_UVP = 8850;
 		/* 9V pre-cell 3.0V */
-		u16PreCharge_Threshold=9000;
+		u16PreCharge_Threshold = 9000;
 	}
 }
 
@@ -748,28 +748,32 @@ void BatIdentifyDoneMethod(void)
 /*
  * Check battery information meet HP label
  */
-void CheckBatteryCounterfeit(void)
+void CheckBatteryCounterfeit(void)		// [CHECKED]
 {
-	if ((BAT1_MName[9] == '-') && (BAT1_MName[10] == 'A')
-			&& (BAT1_MName[11] == 0x00) && (BAT1_MName[12] == 0x00)
-			&& (BAT1_MName[13] == 0x00) && (BAT1_MName[14] == 0x00)
+	if ((BAT1_MName[9] == '-')
+			&& (BAT1_MName[10] == 'A')
+			&& (BAT1_MName[11] == 0x00)
+			&& (BAT1_MName[12] == 0x00)
+			&& (BAT1_MName[13] == 0x00)
+			&& (BAT1_MName[14] == 0x00)
 			&& (BAT1_MName[15] == 0x00))
 	{
-		SET_MASK(u8BAT1_Ctrl3,bat_manufactor_name);
+		SET_MASK(u8BAT1_Ctrl3, bat_manufactor_name);
 	}
 	else
 	{
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_manufactor_name);
+		CLEAR_MASK(u8BAT1_Ctrl3, bat_manufactor_name);
 	}
 
-	if ((BAT1_CTLabel[00] == '6') && (BAT1_CTLabel[14] == 0x00)
+	if ((BAT1_CTLabel[00] == '6')
+			&& (BAT1_CTLabel[14] == 0x00)
 			&& (BAT1_CTLabel[15] == 0x01))
 	{
-		SET_MASK(u8BAT1_Ctrl3,bat_hp_ct_label);
+		SET_MASK(u8BAT1_Ctrl3, bat_hp_ct_label);
 	}
 	else
 	{
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_hp_ct_label);
+		CLEAR_MASK(u8BAT1_Ctrl3, bat_hp_ct_label);
 	}
 }
 #endif
@@ -779,7 +783,7 @@ void CheckBatteryCounterfeit(void)
  * This routine will setup a 100ms polling job in SMBus access.
  * And follow the table define to read battery data.
  */
-void ReadBatteryInformation(void)
+void ReadBatteryInformation(void)		// [CHECKED]
 {
 	/*
 	 * Initial a 100ms SMBus polling while battery insert and gauge working
@@ -790,35 +794,35 @@ void ReadBatteryInformation(void)
 	u8BAT1_Id_Time = 100;
 	/* table index=0x00 */
 	u8BAT1_Id_Data_Index = 0x00;
-	u8BAT1_Id_Rd_Step=BAT_ID_SET_READ;
+	u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
 }
 
 const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
 {
-	{F_Bat_Status,				&u8SMBus1_Flag3},
-	{F_Bat_Temp,				&u8SMBus1_Flag3},
-	{F_Bat_RSOC,				&u8SMBus1_Flag4},
-	{F_Bat_Dsg_Volt,				&u8SMBus1_Flag3},
-	{F_Bat_Dsg_Curr,				&u8SMBus1_Flag3},
-	{F_Bat_Rem_Cap,				&u8SMBus1_Flag4},
-	{F_Bat_Full_Cap,			&u8SMBus1_Flag4},
-	{F_Bat_Chg_Curr,				&u8SMBus1_Flag3},
-	{F_Bat_Chg_Curr,				&u8SMBus1_Flag3},
-	{F_Bat_Chg_Volt,				&u8SMBus1_Flag3},
+	{F_Bat_Status,			&u8SMBus1_Flag3},
+	{F_Bat_Temp,			&u8SMBus1_Flag3},
+	{F_Bat_RSOC,			&u8SMBus1_Flag4},
+	{F_Bat_Dsg_Volt,		&u8SMBus1_Flag3},
+	{F_Bat_Dsg_Curr,		&u8SMBus1_Flag3},
+	{F_Bat_Rem_Cap,			&u8SMBus1_Flag4},
+	{F_Bat_Full_Cap,		&u8SMBus1_Flag4},
+	// NEED TO CHECK SERIAL NO.
+	{F_Bat_Chg_Curr,		&u8SMBus1_Flag3},
+	{F_Bat_Chg_Volt,		&u8SMBus1_Flag3},
 	{F_Bat_Max_Error,		&u8SMBus1_Flag2},
 	{F_Bat_Cycle_Count,		&u8SMBus1_Flag4},
 	{F_Bat_Date,			&u8SMBus1_Flag2},
 	{F_Bat_Spec,			&u8SMBus1_Flag2},
 	{F_Bat_Chem,			&u8SMBus1_Flag2},
 	{F_Bat_Dev_Name,		&u8SMBus1_Flag2},
-	{Cmd_Bat_CT_Label,			&u8SMBus1_Flag2},
-	{F_Bat_Mfg_Name,				&u8SMBus1_Flag2}
+	{F_Bat_CT_Label,		&u8SMBus1_Flag2},
+	{F_Bat_Mfg_Name,		&u8SMBus1_Flag2}
 };
 
 /*
  * Read battery identify id after battery plug-in
  */
-void PollBat1IdentifyData(void)
+void PollBat1IdentifyData(void)		// [CHECKED]
 {
 	UINT8 tbl_len = 0;
 	UINT8 idx = 0;
@@ -846,20 +850,18 @@ void PollBat1IdentifyData(void)
 	switch (u8BAT1_Id_Rd_Step)
 	{
 	case BAT_ID_SET_READ:
-		for (idx=0; idx<tbl_len; idx++)
+		for (idx = 0; idx < tbl_len; idx++)
 		{
-			SET_MASK(*BAT1_ID_RDWD_TBL[idx].ConditionVar,
-					 BAT1_ID_RDWD_TBL[idx].Conditionflag);
+			SET_MASK(*BAT1_ID_RDWD_TBL[idx].ConditionVar, BAT1_ID_RDWD_TBL[idx].Conditionflag);
 		}
 
-		u8BAT1_Id_Rd_Step=BAT_ID_READ_COMPLETE;
+		u8BAT1_Id_Rd_Step = BAT_ID_READ_COMPLETE;
 		break;
 
 	case BAT_ID_READ_COMPLETE:
-		for (idx=0; idx<tbl_len; idx++)
+		for (idx = 0; idx < tbl_len; idx++)
 		{
-			if (IS_MASK_SET(*BAT1_ID_RDWD_TBL[idx].ConditionVar,
-							BAT1_ID_RDWD_TBL[idx].Conditionflag))
+			if (IS_MASK_SET(*BAT1_ID_RDWD_TBL[idx].ConditionVar, BAT1_ID_RDWD_TBL[idx].Conditionflag))
 			{
 				break;
 			}
@@ -867,30 +869,30 @@ void PollBat1IdentifyData(void)
 
 		if (idx == tbl_len)
 		{
-			u8BAT1_Id_Rd_Step=BAT_ID_READ_VALID;
+			u8BAT1_Id_Rd_Step = BAT_ID_READ_VALID;
 		}
 
 		break;
 
 	case BAT_ID_READ_VALID:
-		if (IS_MASK_SET(u8BAT1_Sta_L,sta_initialized))
+		if (IS_MASK_SET(u8BAT1_Sta_L, sta_initialized))
 		{
 			BatIdentifyDoneMethod();
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
 			CheckBatteryCounterfeit();
 #endif
-			u8BAT1_Id_Rd_Step=BAT_ID_READ_DONE;
+			u8BAT1_Id_Rd_Step = BAT_ID_READ_DONE;
 		}
 		else
 		{
-			u8BAT1_Id_Rd_Step=BAT_ID_SET_READ;
+			u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
 		}
 
 		break;
 
 	case BAT_ID_READ_DONE:
 		u8BAT1_Id_Task_Flag = 0xDD;
-		u8BAT1_Id_Rd_Step=BAT_ID_SET_READ;
+		u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
 		break;
 
 	default:
@@ -899,14 +901,14 @@ void PollBat1IdentifyData(void)
 
 #if (EC_ELPM_SUPPORT)
 
-	if ((IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN))
+	if (IS_MASK_SET(u8PowerSeq_Flag, eLPM_PWRBTN)
 			/*
 			 * ok or fail, it should be go to next step for power on check.
 			 */
-			&& (u8BAT1_Id_Task_Flag == 0xDD || u8BAT1_Id_Task_Flag == 0xEE))
+			&& ((u8BAT1_Id_Task_Flag == 0xDD) || (u8BAT1_Id_Task_Flag == 0xEE)))
 	{
-		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
-		u8Auto_Mation_Resume=1;
+		SET_MASK(u8EC_PState_Wake, ec_auto_mation);
+		u8Auto_Mation_Resume = 1;
 		/*
 		 * The battery information should be ok,
 		 * it can check power on condition immediately.
@@ -1678,7 +1680,7 @@ void ProcBatInfo(UINT8 cmd)
 		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = U16Cell1_Volt;
 		break;
 
-	case CT_LABEL:      /* 0x70 16bytes */
+	case C_CT_LABEL:    /* 0x70 16bytes */
 		ProcBatData(48,16);
 		uACPI_EC_SMBus.SMB_BCNT = 16;
 		break;

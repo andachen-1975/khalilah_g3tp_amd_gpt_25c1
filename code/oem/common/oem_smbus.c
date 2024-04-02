@@ -716,7 +716,7 @@ const SMBUS_COMMAND_SET SMBUS_BAT_TB[] =
 	{ Cmd_ReadWord,     SmBat_Addr,     C_TEMP,	(UINT8 *) &u16BAT1_Temp,    F_Bat_Temp,      	&u8SMBus1_Flag3,   Hook_Temperature,   Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_BATSTS,	(UINT8 *) &u16BAT1_Status, 	F_Bat_Status,     	&u8SMBus1_Flag3,   Hook_Status,        Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_I,	(UINT8 *) &u16BAT1_CC,		F_Bat_Chg_Curr,     &u8SMBus1_Flag3,   Hook_ChgCurrent,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_VOLT, (UINT8 *) &u16BAT1_CV,   	F_Bat_Chg_Volt,     &u8SMBus1_Flag3,   Hook_ChgVoltage,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_VOLT,	(UINT8 *) &u16BAT1_CV,   	F_Bat_Chg_Volt,     &u8SMBus1_Flag3,   Hook_ChgVoltage,    Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_DCAP,	(UINT8 *) &u16BAT1_DCap,	F_Bat_Dsg_Curr,     &u8SMBus1_Flag3,   Hook_DesignCap,     Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_DVOLT,	(UINT8 *) &u16BAT1_DVolt,   F_Bat_Dsg_Volt,     &u8SMBus1_Flag3,   Hook_DesignVolt,    Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_FCCAP,	(UINT8 *) &u16BAT1_FCC,   	F_Bat_Full_Cap,  	&u8SMBus1_Flag4,   Hook_FullCap,       Error_BAT1,  0x00    },
@@ -728,7 +728,7 @@ const SMBUS_COMMAND_SET SMBUS_BAT_TB[] =
 	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,	(UINT8 *) &BAT1_Spec,  		F_Bat_Spec,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,	(UINT8 *) &BAT1_Chem,  		F_Bat_Chem,     	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,	(UINT8 *) &BAT1_DName,  	F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     CT_LABEL,	(UINT8 *) &BAT1_CTLabel, 	Cmd_Bat_CT_Label,   &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_CT_LABEL,	(UINT8 *) &BAT1_CTLabel, 	F_Bat_CT_Label,		&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,	(UINT8 *) &BAT1_MName,  	F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
 
 

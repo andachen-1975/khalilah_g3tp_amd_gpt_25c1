@@ -464,8 +464,8 @@
 #define AC_LED_OFF()            CLEAR_MASK(GPDRA,BIT(2))                    // AC_LED_ON# (White)
 #define AC_LED_INVERSE()        INVERSE_REG(GPDRA,BIT(2))                   // AC_LED_ON# (White)
 
-#define SystemErrorLED_ON   	CAPLED_ON();
-#define SystemErrorLED_OFF  	CAPLED_OFF();
+#define SystemErrorLED_ON()   	CAPLED_ON()
+#define SystemErrorLED_OFF()  	CAPLED_OFF()
 
 #define Read_KB_BL_DET()        IS_MASK_CLEAR(GPDRC,BIT(6))                 // KB_BL_DET#
 

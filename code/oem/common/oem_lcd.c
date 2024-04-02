@@ -27,14 +27,14 @@
 	#define ECLCD_RamDebug(x)   {}
 #endif
 
-void PrivacyPanelControl(void)
+void PrivacyPanelControl(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Uni_Status,privacy_sku))
+	if (IS_MASK_SET(u8Uni_Status, privacy_sku))
 	{
-		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+		if (SystemIsS0 && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 		{
 			/* Re-Load Privacy panel status!! */
-			if (IS_MASK_SET(u8Uni_Status,privacy_status))
+			if (IS_MASK_SET(u8Uni_Status, privacy_status))
 			{
 				PRIVACY_ON();
 			}

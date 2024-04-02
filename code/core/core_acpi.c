@@ -68,10 +68,10 @@ void service_acpi(void)
 		return;
 	}
 
-#if (EC_ACPI_ERR12_RETRY)
+#if (EC_ACPI_ERR13_RETRY)
 	u8ACPI_DebugTime_Start = 0;
 	u8ACPI_DebugTime_Count = 0;
-#endif /* (EC_ACPI_ERR12_RETRY) */
+#endif /* (EC_ACPI_ERR13_RETRY) */
 	/* Set Burst mode total time (2ms) */
 	SetTotalBurstTime();
 	/* Process Command/Data */
@@ -701,7 +701,7 @@ BYTE CheckBurstMode(void)
 		/* time out */
 		if (BurstModeInstructionDelay==0)
 		{
-#if (EC_ACPI_ERR12_RETRY)
+#if (EC_ACPI_ERR13_RETRY)
 
 			if (IS_MASK_SET(PM1STS,BURST) && (!u8ACPI_DebugTime_Start))
 			{
@@ -709,7 +709,7 @@ BYTE CheckBurstMode(void)
 				u8ACPI_DebugTime_Count = 0;
 			}
 
-#endif /* (EC_ACPI_ERR12_RETRY) */
+#endif /* (EC_ACPI_ERR13_RETRY) */
 #if (EC_ACPI_DEBUG)
 
 			if (IS_MASK_SET(PM1STS,BURST))

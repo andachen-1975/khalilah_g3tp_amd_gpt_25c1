@@ -114,50 +114,54 @@ const UINT16 PowerLEDPattern[]=
  * @note     - None
  */
 
-void ProcessPowerLed(void)
+void ProcessPowerLed(void)		// [CHECKED]
 {
 	/* Power LED control method */
-	u8Pwr_Led_Index=0;					/* pre-set S0 */
-	u8Skip_LED_GPIO=0;
+	u8Pwr_Led_Index = 0;			/* pre-set S0 */
+	u8Skip_LED_GPIO = 0;
 	u16PwrLed_Flash_Time <<= 1;
 
-	if (u16PwrLed_Flash_Time == 0) { u16PwrLed_Flash_Time=0x0001; }
+	if (u16PwrLed_Flash_Time == 0)
+	{
+		u16PwrLed_Flash_Time = 0x0001;
+	}
 
-#ifdef HP_CONNECTEDSTANDBY
+#ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK WITH G3Q
 
-	if (SystemIsS0 && IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on)
-			&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
+	if (SystemIsS0
+			&& IS_MASK_CLEAR(u8HP_WMI0, sys_screen_on)
+			&& IS_MASK_SET(u8Sys_Ctrl1, acpi_os)
 			&& (u16PanelOff_LEDOff_Time == 0)
 			&& u8Host_CS_Flag)
 		/* Add for Connect Standby
 		 * modified Pwr Led off when system enter CS, but not screen off */
 	{
-		u8Pwr_Led_Index=3;
+		u8Pwr_Led_Index = 3;
 	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */
 
-	if (SystemIsS5||SystemIsDS5)	/* pre-set S5 */
+	if (SystemIsS5 || SystemIsDS5)	/* pre-set S5 */
 	{
-		u8Pwr_Led_Index=3;
+		u8Pwr_Led_Index = 3;
 	}
 
 	if (SystemIsS4) 				/* pre-set S4 */
 	{
-		u8Pwr_Led_Index=2;
+		u8Pwr_Led_Index = 2;
 	}
 
-	if (SystemIsS3)	/* pre-set S3 */
+	if (SystemIsS3)					/* pre-set S3 */
 	{
-		u8Pwr_Led_Index=3;
+		u8Pwr_Led_Index = 3;
 	}
 
 #if (SUPER_KB_SUPPORT)
 
-	if (IS_MASK_SET(u8Event_Status,evt_lid))
+	if (IS_MASK_SET(u8Event_Status, evt_lid))
 	{
 		/* check if LID is close!! */
-		u8Pwr_Led_Index=3;
+		u8Pwr_Led_Index = 3;
 	}
 
 #endif
@@ -174,7 +178,7 @@ void ProcessPowerLed(void)
 			PWRLED1_OFF();
 		}
 
-		if (PowerLEDPattern[PWRLED_LEN+u8Pwr_Led_Index] & u16PwrLed_Flash_Time)
+		if (PowerLEDPattern[PWRLED_LEN + u8Pwr_Led_Index] & u16PwrLed_Flash_Time)
 		{
 			//PWRLED2_ON();
 		}
@@ -188,7 +192,7 @@ void ProcessPowerLed(void)
 /*
  * The function use to control battery led
  */
-void ProcessBatteryLed(void)
+void ProcessBatteryLed(void)		// [CHECKED]
 {
 	/*
 	 *	Battery LED control method
@@ -198,27 +202,29 @@ void ProcessBatteryLed(void)
 		return;
 	}
 
+	u8Bat_Led_Index = 0x00;						/* pre-set battery out */
 	u16BatLed_Flash_Time <<= 1;
 
-	if (u16BatLed_Flash_Time == 0) { u16BatLed_Flash_Time=0x0001; }
-
-	u8Bat_Led_Index = 0x00;						/* pre-set battery out */
+	if (u16BatLed_Flash_Time == 0)
+	{
+		u16BatLed_Flash_Time = 0x0001;
+	}
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && !CheckSystemAdpTooSmall())
 	{
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
-		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge || IS_MASK_SET(u8HP_Sys_Flag,HP_FullyCharged))
-				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if ((IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge) || IS_MASK_SET(u8HP_Sys_Flag, HP_FullyCharged))
+				&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 #else
-		if (IS_MASK_SET(u8BAT1_Sta_L,sta_fully_charge) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
 #endif /* (HP_BAT_CARE_SUPPORT) */
 		{
-			u8Bat_Led_Index = 0x03;       			/* Battery is Fully charge */
+			u8Bat_Led_Index = 0x03;				/* Battery is Fully charge */
 		}
-		else if (IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))
+		else if (IS_MASK_SET(u8BAT1_Chg_Status, bat_incharge))
 		{
-			u8Bat_Led_Index = 0x01;       			/* Battery in charge */
+			u8Bat_Led_Index = 0x01;				/* Battery in charge */
 		}
 		else if ((u8BSHP_WaitFinish != 0) || (u8BAT_Data_Ready_Time != 0))
 		{
@@ -228,19 +234,19 @@ void ProcessBatteryLed(void)
 	else
 	{
 		/* Battery only */
-		if (u8BatLow_LED_Time!=0x00)
+		if (u8BatLow_LED_Time != 0x00)
 		{
 			u8Bat_Led_Index = 0x06;
 		}
 		else
 		{
-			if (IS_MASK_SET(u8BAT1_Status,bat_low))
+			if (IS_MASK_SET(u8BAT1_Status, bat_low))
 			{
 				/* Battery capacity low */
 				u8Bat_Led_Index = 0x04;
 
 				/* check if battery capacity is low in power on sequence. */
-				if (IS_MASK_CLEAR(u8Power_Flag1,power_on))
+				if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
 				{
 					/* Battery in discharge */
 					u8Bat_Led_Index = 0x02;
@@ -250,12 +256,12 @@ void ProcessBatteryLed(void)
 			{
 #if (HP_BLT_SUPPORT)
 
-				if (IS_MASK_SET(u8BAT1_AlertMsg,bat_msg_607))
+				if (IS_MASK_SET(u8BAT1_AlertMsg, bat_msg_607))
 				{
 					u8Bat_Led_Index = 0x07;
 
 					/* check if battery capacity is low in power on sequence. */
-					if (IS_MASK_CLEAR(u8Power_Flag1,power_on))
+					if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
 					{
 						/* Battery in discharge */
 						u8Bat_Led_Index = 0x02;
@@ -271,7 +277,7 @@ void ProcessBatteryLed(void)
 		}
 	}
 
-	if (IS_MASK_SET(u8BAT1_Status,bat_destroy))
+	if (IS_MASK_SET(u8BAT1_Status, bat_destroy))
 	{
 		/* Battery in destroy */
 		u8Bat_Led_Index = 0x05;
@@ -281,14 +287,17 @@ void ProcessBatteryLed(void)
 
 	if (System_Pd_type == TI_PD)
 	{
-		if (u8PDSwitch_LED_DelayTimer!=0) { return; }
+		if (u8PDSwitch_LED_DelayTimer != 0)
+		{
+			return;
+		}
 	}
 
 #endif
 
-	if (u8Bat_Led_Index!=0x06)
+	if (u8Bat_Led_Index != 0x06)
 	{
-		u8BatLow_LED_Time=0x00;
+		u8BatLow_LED_Time = 0x00;
 
 		if (BattLEDPattern[u8Bat_Led_Index] & u16BatLed_Flash_Time)
 		{
@@ -301,7 +310,7 @@ void ProcessBatteryLed(void)
 			ECLED_RamDebug(0x02);
 		}
 
-		if (BattLEDPattern[BATLED_LEN+u8Bat_Led_Index] & u16BatLed_Flash_Time)
+		if (BattLEDPattern[BATLED_LEN + u8Bat_Led_Index] & u16BatLed_Flash_Time)
 		{
 			if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)))
 			{
@@ -335,7 +344,7 @@ void ProcessBatteryLed(void)
 /*
  * System LED control manager
  */
-void SystemLedManager(void)
+void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHEN BATTERY IS FULLY AND PLUG IN SYSTEM
 {
 #ifdef HP_SYSTEM_ERROR_LED
 	ProcessSystemErrorLED();
@@ -352,7 +361,7 @@ void SystemLedManager(void)
 		BatteryLowWakeLed();
 	}
 
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 	{
 		return;
 	}
@@ -367,7 +376,7 @@ void SystemLedManager(void)
 #endif /* (HP_CONNECTEDSTANDBY) */
 	u8LED_Task_Time++;
 
-	if (u8LED_Task_Time>=5)
+	if (u8LED_Task_Time >= 5)
 	{
 		u8LED_Task_Time = 0;
 		ProcessPowerLed();
@@ -503,7 +512,7 @@ const UINT16 StorageModeLEDPattern[]=
 /*
  * Process ship / storage mode LED
  */
-void ProcessShipStorageModeLED(void)
+void ProcessShipStorageModeLED(void)		// [CHECKED]
 {
 	if (StorageModeLEDPattern[u8Ship_Mode_Index] & u16Ship_LED_Behavior)
 	{
@@ -527,9 +536,9 @@ void ProcessShipStorageModeLED(void)
 		u8Ship_Mode_Index++;
 	}
 
-	if ((u8Ship_Mode_Index==4)&&(u16Ship_LED_Behavior==0x20))
+	if ((u8Ship_Mode_Index == 4) && (u16Ship_LED_Behavior == 0x20))
 	{
-		if (BSM_LED_Mode==1)
+		if (BSM_LED_Mode == 1)
 		{
 			/* Command Fail */
 			u8Ship_Mode_Index = 0;
@@ -547,7 +556,7 @@ void ProcessShipStorageModeLED(void)
 	if (u16Ship_T5min_Time == 3000)
 	{
 		/* 300s(5 min) -> 3000*100ms */
-		if (BSM_LED_Mode==1)
+		if (BSM_LED_Mode == 1)
 		{
 			/* Fail */
 			u8Ship_T12hr_Time++;
@@ -605,11 +614,11 @@ void TurnOffAllLED(void)		// [CHECKED]
 /*
  * Battery low LED pattern
  */
-void BatteryLowWakeLed(void)
+void BatteryLowWakeLed(void)		// [CHECKED]
 {
-	if (u8BatLow_LED_Time!=0x00)
+	if (u8BatLow_LED_Time != 0x00)
 	{
-		if ((u8BatLow_LED_Time%5)==0x00)
+		if ((u8BatLow_LED_Time % 5) == 0x00)
 		{
 			AC_LED_ON();
 		}
@@ -626,20 +635,21 @@ void BatteryLowWakeLed(void)
 /*
  * System error led behavior in caps lock LED
  */
-void ProcessSystemErrorLED(void)
+void ProcessSystemErrorLED(void)		// [CHECKED]
 {
 #ifdef HP_SYSTEM_ERROR_LED
 
 	if (SystemIsS0)
 	{
-		if ((u8Sys_Err_Led!=0x00) && (u8Bat_Ship_Step == 0)&&(u8CPU_Present_Count == 0))
+		if ((u8Sys_Err_Led != 0x00) && (u8Bat_Ship_Step == 0) && (u8CPU_Present_Count == 0))
 		{
-			if (u8SysErr_Led_Time!=0x00)
+			if (u8SysErr_Led_Time != 0x00)
 			{
 				switch (u8Sys_Err_Led_Step)
 				{
 				case high_nible_on:
-					SystemErrorLED_ON
+					SystemErrorLED_ON();
+
 					if (u8SysErr_Led_Step_Time == 6)
 					{
 						u8SysErr_Led_Step_Time = 0;
@@ -649,13 +659,14 @@ void ProcessSystemErrorLED(void)
 					break;
 
 				case high_nible_off:
-					SystemErrorLED_OFF
+					SystemErrorLED_OFF();
+
 					if (u8SysErr_Led_Step_Time == 6)
 					{
 						u8SysErr_Led_Step_Time = 0;
 						u8SysErr_Led_Time -= 0x10;
 
-						if (u8SysErr_Led_Time&0xF0)
+						if (u8SysErr_Led_Time & 0xF0)
 						{
 							u8Sys_Err_Led_Step = high_nible_on;
 						}
@@ -670,14 +681,15 @@ void ProcessSystemErrorLED(void)
 				case interval_time_4:
 					if (u8SysErr_Led_Step_Time == 4)
 					{
-						u8Sys_Err_Led_Step = low_nible_on;
 						u8SysErr_Led_Step_Time = 0;
+						u8Sys_Err_Led_Step = low_nible_on;
 					}
 
 					break;
 
 				case low_nible_on:
-					SystemErrorLED_ON
+					SystemErrorLED_ON();
+
 					if (u8SysErr_Led_Step_Time == 2)
 					{
 						u8SysErr_Led_Step_Time = 0;
@@ -687,13 +699,14 @@ void ProcessSystemErrorLED(void)
 					break;
 
 				case low_nible_off:
-					SystemErrorLED_OFF
+					SystemErrorLED_OFF();
+
 					if (u8SysErr_Led_Step_Time == 2)
 					{
 						u8SysErr_Led_Step_Time = 0;
 						u8SysErr_Led_Time -= 0x01;
 
-						if (u8SysErr_Led_Time&0x0F)
+						if (u8SysErr_Led_Time & 0x0F)
 						{
 							u8Sys_Err_Led_Step = low_nible_on;
 						}
@@ -710,9 +723,9 @@ void ProcessSystemErrorLED(void)
 				case interval_time_20:
 					if (u8SysErr_Led_Step_Time == 20)
 					{
+						u8SysErr_Led_Step_Time = 0;
 						u8Sys_Err_Led_Step = high_nible_on;
 						u8SysErr_Led_Time = u8Sys_Err_Led;
-						u8SysErr_Led_Step_Time = 0;
 					}
 
 					break;
@@ -722,18 +735,18 @@ void ProcessSystemErrorLED(void)
 			}
 			else
 			{
+				u8SysErr_Led_Step_Time = 0;
 				u8Sys_Err_Led_Step = high_nible_on;
 				u8SysErr_Led_Time = u8Sys_Err_Led;
-				u8SysErr_Led_Step_Time = 0;
 			}
 		}
 	}
 
-	if ((u8CPU_Present_Count) && (SystemIsS0))
+	if (u8CPU_Present_Count && SystemIsS0)
 	{
 		u8CPU_Present_Count--;
 
-		if (u8CPU_Present_Count==0)
+		if (u8CPU_Present_Count == 0)
 		{
 			u8Sys_Err_Led_Step = high_nible_on;
 			u8SysErr_Led_Step_Time = 0;
@@ -779,12 +792,12 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
 			}
 
 #else
-			SystemErrorLED_OFF;
+			SystemErrorLED_OFF();
 #endif
 		}
 		else
 		{
-			SystemErrorLED_OFF;
+			SystemErrorLED_OFF();
 		}
 	}
 
@@ -814,7 +827,7 @@ void S0_SXTurnOffLED(void)
 	CAPLED_OFF();
 	NUMLED_OFF();
 #ifdef HP_SYSTEM_ERROR_LED
-	SystemErrorLED_OFF;
+	SystemErrorLED_OFF();
 #endif
 
 	if (SystemIsS3)

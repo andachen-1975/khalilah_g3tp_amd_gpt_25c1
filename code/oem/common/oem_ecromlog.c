@@ -547,7 +547,7 @@ void OEM_ShutDownCauseUpdate(void)
 /*
  *
  */
-void CheckSystemResumeSource(void)
+void CheckSystemResumeSource(void)		// [CHECKED]
 {
 	if (u8Check_Resume_Ren3 != 0)
 	{
@@ -556,7 +556,7 @@ void CheckSystemResumeSource(void)
 		 */
 		u8Check_Resume_Ren3--;
 
-		if (IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_wake_shipmode))
+		if (IS_MASK_CLEAR(u8BAT1_Chg_Status, bat_wake_shipmode))
 		{
 #ifdef HP_BAT_STORAGE_MODE
 
@@ -577,7 +577,7 @@ void CheckSystemResumeSource(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8BAT1_Chg_Status,bat_block_charge))
+			if (IS_MASK_SET(u8BAT1_Chg_Status, bat_block_charge))
 			{
 #ifdef HP_BAT_SHIP_MODE
 

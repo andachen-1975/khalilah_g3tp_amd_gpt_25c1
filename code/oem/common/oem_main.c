@@ -402,7 +402,7 @@ void Hook_Timer50msEventC(void)
 /*
  * Hook 100ms events A
  */
-void Hook_Timer100msEventA(void)
+void Hook_Timer100msEventA(void)	// [CHECKED]
 {
 #if (BAT_CHARGER_SUPPORT)
 	/* battery first time read data */
@@ -427,7 +427,7 @@ void Hook_Timer100msEventA(void)
 /*
  * Hook 100ms events B
  */
-void Hook_Timer100msEventB(void)
+void Hook_Timer100msEventB(void)		// [CHECKED]
 {
 #ifdef AMD_GPU_POWER_CONTROL
 	GPU_Power_Control();
@@ -449,7 +449,7 @@ void Hook_Timer100msEventB(void)
 }
 
 /* Hook at 100ms routine */
-void DelayTask100ms(void)
+void DelayTask100ms(void)		// [CHECKED]
 {
 	EnableKeyboard();
 #if (EC_ROM_LOG_SUPPORT)
@@ -457,7 +457,7 @@ void DelayTask100ms(void)
 #endif
 
 	/* Delay to keyboard disable */
-	if (u8KBDisable_InitCount!=0)
+	if (u8KBDisable_InitCount != 0)
 	{
 		u8KBDisable_InitCount--;
 	}
@@ -467,13 +467,13 @@ void DelayTask100ms(void)
 		SystemPowerInACPlugOut();
 	}
 
-#if (EC_ACPI_ERR12_RETRY)
+#if (EC_ACPI_ERR13_RETRY)
 
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
+	if (IS_MASK_SET(u8Sys_Ctrl1, acpi_os) && SystemIsS0)
 	{
 		if (u8ACPI_DebugTime_Start)
 		{
-			if (u8ACPI_DebugTime_Count<40)
+			if (u8ACPI_DebugTime_Count < 40)
 			{
 				u8ACPI_DebugTime_Count++;
 				Hook_SCION();
