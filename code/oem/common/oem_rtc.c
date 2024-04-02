@@ -47,7 +47,7 @@ void InitExternalTimer2(void)
 //----------------------------------------------------------------------------
 // EC RTC Time (50ms time base)
 //----------------------------------------------------------------------------
-void RtcTimeCounter(void)
+void RtcTimeCounter(void)		// [CHECKED]
 {
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 	UINT16 timersetting;
@@ -56,60 +56,60 @@ void RtcTimeCounter(void)
 	if (u8PsTime_Minute >= 60)            // 1 Hour
 	{
 		u8PsTime_Minute %= 60;
-		u8PsTime_Hour ++;
+		u8PsTime_Hour++;
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 
-		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrated))
+		if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Calibrated))
 		{
-			// if(SystemNotS0) 							// S3, S4, or S5
-			if (SystemIsS5 || SystemIsDS5)             	// S5
+			// if(SystemNotS0)								// S3, S4, or S5
+			if (SystemIsS5 || SystemIsDS5)					// S5
 			{
-				if (u8RTC_Cal_Delay_Offset==0x00)   		// To start add/sub RTC offset time.
+				if (u8RTC_Cal_Delay_Offset == 0x00)			// To start add/sub RTC offset time.
 				{
-					timersetting = (u8ET2_Reg_H*256) + u8ET2_Reg_L;
+					timersetting = (u8ET2_Reg_H * 256) + u8ET2_Reg_L;
 
 					//****************************************
 					// To adjuset offset here
 					//****************************************
-					if (timersetting>0x8000)    		// EC timer too fast in S0 Calibration
+					if (timersetting > 0x8000)				// EC timer too fast in S0 Calibration
 					{
-						if (IS_MASK_SET(u8Multiple_Sku,ace_15))
+						if (IS_MASK_SET(u8Multiple_Sku, ace_15))
 						{
-							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
-							u8RTC_Cal_Offset=12;
+							SET_MASK(u8RTC_Misc, EC_RTC_Sub);
+							u8RTC_Cal_Offset = 12;
 						}
 						else
 						{
-							if (IS_MASK_SET(u8Sys_Ctrl5,full_keys_mode))
+							if (IS_MASK_SET(u8Sys_Ctrl5, full_keys_mode))
 							{
-								SET_MASK(u8RTC_Misc,EC_RTC_Add);
-								u8RTC_Cal_Offset=10;
+								SET_MASK(u8RTC_Misc, EC_RTC_Add);
+								u8RTC_Cal_Offset = 10;
 							}
 							else
 							{
-								SET_MASK(u8RTC_Misc,EC_RTC_Add);
-								u8RTC_Cal_Offset=bRTC_Cal_Offset_Default;
+								SET_MASK(u8RTC_Misc, EC_RTC_Add);
+								u8RTC_Cal_Offset = bRTC_Cal_Offset_Default;
 							}
 						}
 					}
-					else                        		// EC timer too slow in S0 Calibration
+					else									// EC timer too slow in S0 Calibration
 					{
-						if (IS_MASK_SET(u8Multiple_Sku,ace_15))
+						if (IS_MASK_SET(u8Multiple_Sku, ace_15))
 						{
-							SET_MASK(u8RTC_Misc,EC_RTC_Sub);
-							u8RTC_Cal_Offset=16;
+							SET_MASK(u8RTC_Misc, EC_RTC_Sub);
+							u8RTC_Cal_Offset = 16;
 						}
 						else
 						{
-							if (IS_MASK_SET(u8Sys_Ctrl5,full_keys_mode))
+							if (IS_MASK_SET(u8Sys_Ctrl5, full_keys_mode))
 							{
-								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
-								u8RTC_Cal_Offset=10;
+								SET_MASK(u8RTC_Misc, EC_RTC_Sub);
+								u8RTC_Cal_Offset = 10;
 							}
 							else
 							{
-								SET_MASK(u8RTC_Misc,EC_RTC_Sub);
-								u8RTC_Cal_Offset=bRTC_Cal_Offset_Default;
+								SET_MASK(u8RTC_Misc, EC_RTC_Sub);
+								u8RTC_Cal_Offset = bRTC_Cal_Offset_Default;
 							}
 						}
 					}
@@ -125,16 +125,16 @@ void RtcTimeCounter(void)
 
 #endif
 
-		if (u8PsTime_Hour >= 24)         // 1 Day
+		if (u8PsTime_Hour >= 24)			// 1 Day
 		{
 			u8PsTime_Hour = 0;
-			u16PsTime_MinuteOfDay = 0;     // Start minute of day at 0
+			u16PsTime_MinuteOfDay = 0;		// Start minute of day at 0
 			//u8RTC_Day += 1;
-			u8PsTime_DayOfWeek +=1;
+			u8PsTime_DayOfWeek += 1;
 
 			if (u8PsTime_DayOfWeek == 7)
 			{
-				u8PsTime_DayOfWeek =0;
+				u8PsTime_DayOfWeek = 0;
 			}
 
 			/*
@@ -159,7 +159,7 @@ void RtcTimeCounter(void)
 			*/
 		}
 
-		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
+		if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Calibrating))
 		{
 			u8RTC_Min_Calibration = u8PsTime_Minute;
 			u8RTC_Hours_Calibration = u8PsTime_Hour;

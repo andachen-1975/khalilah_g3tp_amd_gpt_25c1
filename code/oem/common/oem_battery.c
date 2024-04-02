@@ -2005,7 +2005,7 @@ void ClearSystemIBuffer(void)
 /*
  * Clear fail status of ship/storage mode
  */
-void ClearShipStorageModeFailStatus(void)
+void ClearShipStorageModeFailStatus(void)		// [CHECKED]
 {
 	BSM_LED_Mode = 0;
 	u8Bat_Ship_Step = 0;

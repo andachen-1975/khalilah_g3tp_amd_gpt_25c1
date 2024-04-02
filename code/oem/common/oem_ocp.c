@@ -765,7 +765,7 @@ void ECCheckOCPSendQevent(void)		// [CHECKED]
 }
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-void SystemPowerStateManager(void)
+void SystemPowerStateManager(void)		// NEED TO CHECK
 {
 	UINT8 temp_power_state =0;
 

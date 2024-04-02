@@ -9,10 +9,10 @@
 #ifndef OEM_RTC_H
 #define OEM_RTC_H
 
-#define RTC_Min_bHours_Calibration   1
-#define RTC_Max_bHours_Calibration   22
-#define bRTC_Cal_Delay_Offset_Default  3   // delay 2 ~ 3 hours
-#define bRTC_Cal_Offset_Default        8   // 8 seconds
+#define RTC_Min_bHours_Calibration		1
+#define RTC_Max_bHours_Calibration		22
+#define bRTC_Cal_Delay_Offset_Default	3   // delay 2 ~ 3 hours
+#define bRTC_Cal_Offset_Default			8   // 8 seconds
 
 extern void InitExternalTimer2(void);
 extern void RtcTimeCounter(void);

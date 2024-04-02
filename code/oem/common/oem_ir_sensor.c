@@ -166,7 +166,7 @@ UINT8 InitThmSensorReg2(void)
 
 #if (IR_SENSOR_SUPPORT)
 
-void OST_IR_Sensor_Service(void)
+void OST_IR_Sensor_Service(void)		// [CHECKED]
 {
 	UINT8 bSuccess = FALSE;
 

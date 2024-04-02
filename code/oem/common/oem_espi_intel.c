@@ -126,19 +126,19 @@ UINT8 OOB_Check_OOB_Status(void)
 /*
  * eSPI OOB channel function :
  */
-void OOB_Wait_PUT_OOB(void)
+void OOB_Wait_PUT_OOB(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg))
+	if (IS_MASK_SET(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg))
 	{
-		if ((ESOCTRL0 & PUT_OOB_Status) || (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
+		if ((ESOCTRL0 & PUT_OOB_Status) || (IS_MASK_CLEAR(VWIDX3, F_IDX3_PLTRST)))
 		{
 			/* Write clear for next OOB receive */
 			ESOCTRL0 = PUT_OOB_Status;
-			CLEAR_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
+			CLEAR_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
 		}
 		else
 		{
-			SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
+			SET_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
 		}
 	}
 }

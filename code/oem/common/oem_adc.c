@@ -212,13 +212,13 @@ void enable_ADC_fix_channel(void)
 /*
  * The function of scaning ADC channel group #1
  */
-void ScanAdcFixChannel1(void)
+void ScanAdcFixChannel1(void)		// [CHECKED]
 {
 #ifdef FixCh0
 
 	if (IS_MASK_SET(VCH0CTL, BIT7))
 	{
-		u16Fix_Avg_ADC0 = (VCH0DATM*0xFF)+VCH0DATL;
+		u16Fix_Avg_ADC0 = (VCH0DATM << 8) + VCH0DATL;
 		/* write clear data vaild flag and rescan */
 		VCH0CTL |= 0x80;
 	}
@@ -228,7 +228,7 @@ void ScanAdcFixChannel1(void)
 
 	if (IS_MASK_SET(VCH1CTL, BIT7))
 	{
-		u16Fix_Avg_ADC1 = (VCH1DATM << 8)+VCH1DATL;
+		u16Fix_Avg_ADC1 = (VCH1DATM << 8) + VCH1DATL;
 		/* write clear data vaild flag and rescan */
 		VCH1CTL |= 0x80;
 	}
@@ -238,7 +238,7 @@ void ScanAdcFixChannel1(void)
 
 	if (IS_MASK_SET(VCH2CTL, BIT7))
 	{
-		u16Fix_Avg_ADC2 = (VCH2DATM << 8)+VCH2DATL;
+		u16Fix_Avg_ADC2 = (VCH2DATM << 8) + VCH2DATL;
 		/* write clear data vaild flag and rescan */
 		VCH2CTL |= 0x80;
 	}
@@ -248,7 +248,7 @@ void ScanAdcFixChannel1(void)
 
 	if (IS_MASK_SET(VCH3CTL, BIT7))
 	{
-		u16Fix_Avg_ADC3 = (VCH3DATM*0xFF)+VCH3DATL;
+		u16Fix_Avg_ADC3 = (VCH3DATM << 8) + VCH3DATL;
 		/* write clear data vaild flag and rescan */
 		VCH3CTL |= 0x80;
 	}
@@ -259,13 +259,13 @@ void ScanAdcFixChannel1(void)
 /*
  * The function of scaning ADC channel group #2
  */
-void ScanAdcFixChannel2(void)
+void ScanAdcFixChannel2(void)		 // [CHECKED]
 {
 #ifdef FixCh4
 
 	if (IS_MASK_SET(VCH4CTL, BIT7))
 	{
-		u16Fix_Avg_ADC4 = (VCH4DATM << 8)+VCH4DATL;
+		u16Fix_Avg_ADC4 = (VCH4DATM << 8) + VCH4DATL;
 		/* write clear data vaild flag and rescan */
 		VCH4CTL |= 0x80;
 	}
@@ -275,7 +275,7 @@ void ScanAdcFixChannel2(void)
 
 	if (IS_MASK_SET(VCH5CTL, BIT7))
 	{
-		u16Fix_Avg_ADC5 = (VCH5DATM << 8)+VCH5DATL;
+		u16Fix_Avg_ADC5 = (VCH5DATM << 8) + VCH5DATL;
 		/* write clear data vaild flag and rescan */
 		VCH5CTL |= 0x80;
 	}
@@ -285,7 +285,7 @@ void ScanAdcFixChannel2(void)
 
 	if (IS_MASK_SET(VCH6CTL, BIT7))
 	{
-		u16Fix_Avg_ADC6 = (VCH6DATM << 8)+VCH6DATL;
+		u16Fix_Avg_ADC6 = (VCH6DATM << 8) + VCH6DATL;
 		/* write clear data vaild flag and rescan */
 		VCH6CTL |= 0x80;
 	}
@@ -295,7 +295,7 @@ void ScanAdcFixChannel2(void)
 
 	if (IS_MASK_SET(VCH7CTL, BIT7))
 	{
-		u16Fix_Avg_ADC7 = (VCH7DATM << 8)+VCH7DATL;
+		u16Fix_Avg_ADC7 = (VCH7DATM << 8) + VCH7DATL;
 		/* write clear data vaild flag and rescan */
 		VCH7CTL |= 0x80;
 	}

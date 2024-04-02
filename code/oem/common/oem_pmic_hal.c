@@ -94,7 +94,7 @@ void pmic_fw_update_check(void)
 
 
 
-void pmic_handler(void)
+void pmic_handler(void)		// NEED TO CHECK
 {
 #if (PMIC_FW_UPDATE_MPS)
 

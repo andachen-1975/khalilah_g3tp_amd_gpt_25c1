@@ -3587,12 +3587,12 @@ void S4S5FastTestFunc(void)		// [CHECKED]
  * The debug function of EC Q-event
  */
 #if (EC_QEVENT_DEBUG)
-void QEventDebugFunc(void)
+void QEventDebugFunc(void)		// [CHECKED]
 {
-	if (u8QEvent_Debug!=0x00)
+	if (u8QEvent_Debug != 0x00)
 	{
 		ECQEvent(u8QEvent_Debug, SCIMODE_NORMAL);
-		u8QEvent_Debug=0x00;
+		u8QEvent_Debug = 0x00;
 	}
 }
 #endif

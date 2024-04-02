@@ -2291,15 +2291,15 @@ void Hook_SetGPIOScanPinCtrl(void)
 //-----------------------------------------------------------------------------
 //
 //-----------------------------------------------------------------------------
-void ProcessWinKeyBreakScanCode(void)
+void ProcessWinKeyBreakScanCode(void)		// [CHECKED]
 {
 	if (SystemIsS0)
 	{
-		if (Action_Key_Delay_BreakWin!=0x00)
+		if (Action_Key_Delay_BreakWin != 0x00)
 		{
-			if (--Action_Key_Delay_BreakWin==0x00)
+			if (--Action_Key_Delay_BreakWin == 0x00)
 			{
-				e0_prefix_code(0x1F, BREAK_EVENT);  // win key
+				e0_prefix_code(0x1F, BREAK_EVENT);	// win key
 			}
 		}
 	}

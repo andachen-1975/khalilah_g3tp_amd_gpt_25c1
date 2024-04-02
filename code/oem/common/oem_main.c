@@ -266,7 +266,7 @@ void Hook_Timer5msEventB(void)
 /*
  * Hook 10ms events
  */
-void Hook_Timer10msEventA(void)
+void Hook_Timer10msEventA(void)		// [CHECKED]
 {
 #ifdef PECI_OVER_ESPI_SUPPORT
 	/* Leo20230426  */
@@ -296,7 +296,7 @@ void DelayTask10ms(void)
 
 	if (SystemIsS0)
 	{
-		if (u8DPL1_Debounce_Count!=0)
+		if (u8DPL1_Debounce_Count != 0)
 		{
 			u8DPL1_Debounce_Count--;
 		}
@@ -311,7 +311,7 @@ void DelayTask10ms(void)
 /*
  * Hook 10ms events
  */
-void Hook_Timer10msEventB(void)
+void Hook_Timer10msEventB(void)		// [CHECKED]
 {
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel2();
@@ -343,21 +343,21 @@ void Hook_Timer10msEventB(void)
 /*
  * Hook 20ms events
  */
-void Hook_Timer20msEventA(void)
+void Hook_Timer20msEventA(void)		// [CHECKED]
 {
 }
 
 /*
  * Hook 20ms events
  */
-void Hook_Timer20msEventB(void)
+void Hook_Timer20msEventB(void)		// [CHECKED]
 {
 }
 
 /*
  * Hook 50ms events A
  */
-void Hook_Timer50msEventA(void)
+void Hook_Timer50msEventA(void)		// [CHECKED]
 {
 #if (IR_SENSOR_SUPPORT)
 
@@ -384,14 +384,14 @@ void Hook_Timer50msEventA(void)
 /*
  * Hook 50ms events B
  */
-void Hook_Timer50msEventB(void)
+void Hook_Timer50msEventB(void)		// [CHECKED]
 {
 }
 
 /*
  * Hook 50ms events C
  */
-void Hook_Timer50msEventC(void)
+void Hook_Timer50msEventC(void)		// [CHECKED]
 {
 #if (EC_RTC_TIMER_SUPPORT)
 	/* RTC timer counter */
