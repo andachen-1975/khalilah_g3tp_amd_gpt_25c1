@@ -14,5 +14,10 @@
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
-
+extern UINT8 GetGpuIdToDxState(void);
+#if (PLATFORM_ID == AMD_PLATFORM)
+	extern UINT8 GetStmLimitIndex(void);
+#else
+	extern void WABoardIdOverWrite(void);
+#endif
 #endif

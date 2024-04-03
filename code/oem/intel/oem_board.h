@@ -13,6 +13,8 @@
 #define OEM_BOARD_H
 
 extern UINT16 SetupHwVcLimit(void);
-extern INT16 SetupHwVcLimitFactory(void);
+extern UINT16 SetupHwVcLimitFactory(void);
+extern void WABoardIdOverWrite(void);
+extern UINT8 GetGpuIdToDxState(void);
 
 #endif

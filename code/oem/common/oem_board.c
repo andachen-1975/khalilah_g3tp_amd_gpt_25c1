@@ -29,3 +29,26 @@ UINT16 SetupHwVcLimitFactory(void)
 {
 	return 0x0148;
 }
+
+/*
+ * Check GPU id is descrete to control GPU Dx-state
+ */
+UINT8 GetGpuIdToDxState(void)
+{
+	return 0x01;
+}
+
+#if (PLATFORM_ID == AMD_PLATFORM)
+/*
+ * Get AMD STT Power Limit table index of board id
+ */
+UINT8 GetStmLimitIndex(void)
+{
+	return 0;
+}
+#else
+void WABoardIdOverWrite(void)
+{
+}
+
+#endif

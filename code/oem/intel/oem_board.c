@@ -133,3 +133,42 @@ UINT16 SetupHwVcLimitFactory(void)
 
 	return u16hw_vc_limit;
 }
+
+/*
+ * Woarkaround for board id can't get correct CPU type and overwrite when BIOS
+ * write correct cpu type to EC.
+ */
+void WABoardIdOverWrite(void)
+{
+	/*
+	 * Added W/A to correct suitable smart adapter ID for RPL-U 15W as RPL-P/U use the same board ID.
+	 */
+	if (((u8Board_Id == RPL_CPU_RTK_PD_UMA) || (u8Board_Id == RPL_CPU_CC_LOGIC_UMA)) && (u8CPU_ID == 0x01))
+	{
+		if (u8Suitable_Adapter_Id != ADP_BARL_45W)
+		{
+			u8Suitable_Adapter_Id = ADP_BARL_45W;
+
+			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+			{
+				u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
+				SetBarrelAdpOCP();
+			}
+		}
+	}
+}
+
+/*
+ * Check GPU id is descrete to control GPU Dx-state
+ */
+UINT8 GetGpuIdToDxState(void)
+{
+	UINT8 u8Non_gpu_exist = 0;
+
+	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	{
+		u8Non_gpu_exist = 1;
+	}
+
+	return u8Non_gpu_exist;
+}

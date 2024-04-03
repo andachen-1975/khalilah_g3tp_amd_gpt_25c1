@@ -49,7 +49,7 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8WMI_NV_fPPT,         	Hook_2B_PL4_fPPT                },
 #endif
 #endif
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_OGH_SPL,           	Hook_29_PL1_SPL                 },
 	{&u8WMI_OGH_sPPT,           Hook_2A_PL2_sPPT                },
@@ -711,6 +711,9 @@ void PM2_Cmd_86(void)
 {
 	ResetSCIEvent();
 	SET_MASK(u8Sys_Ctrl1,acpi_os);
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();

@@ -561,6 +561,8 @@ void SetupGPUDxState(void)
 	gpu_set_dx_buffer();
 }
 #endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
+
+#if (nVidia_DBDC_SUPPORT)
 /*
  * Setting Nvidia Dynamic Boost DC state when AC/DC plug-in/out
  */
@@ -616,7 +618,7 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 		}
 	}
 }
-
+#endif
 
 void Hook_PollVGA(void)
 {
@@ -758,7 +760,6 @@ void gpu_set_dx_buffer(void)
  */
 void gpu_get_dx_state(void)
 {
-	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
 	{
 		if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en) && (u8GPU_ID != UMA))
 		{

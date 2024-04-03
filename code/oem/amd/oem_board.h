@@ -14,5 +14,7 @@
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
+extern UINT8 GetGpuIdToDxState(void);
+extern UINT8 GetStmLimitIndex(void);
 
 #endif

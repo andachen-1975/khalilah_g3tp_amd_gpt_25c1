@@ -129,7 +129,7 @@ extern void ECCheckOCPSendQevent(void);
 	extern void OcpLevelService(UINT8 now_state);
 	extern void EnableAPUPowerStateUp(void);
 	extern void EnableAPUPowerStateDown(void);
-
+	extern void SetupSystemPowerState(UINT8 table_id);
 #endif
 #endif
 

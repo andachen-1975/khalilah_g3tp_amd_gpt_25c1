@@ -41,17 +41,19 @@ const pBARREL_ID_DATA ADC_BARREL_ID_TBL[] =
 	/*09*/	{	ADP_230W_L,		ADP_230W_H,		ADP_BARL_230W,		BARREL_230W,	BARREL_VOLT,	BARREL_230W_OCP,	},
 	/*10*/	{	ADP_280W_L,		ADP_280W_H,		ADP_BARL_280W,		BARREL_280W,	BARREL_VOLT,	BARREL_280W_OCP,	},
 	/*11*/	{	ADP_330W_L,		ADP_330W_H,		ADP_BARL_330W,		BARREL_330W,	BARREL_VOLT,	BARREL_330W_OCP,	},
+	/*12*/	{	ADP_Unknow_L,	ADP_Unknow_H,	ADP_BARL_45W,		BARREL_45W,		BARREL_VOLT,	BARREL_45W_OCP,		},
 };
 
 const pPD_ID_DATA WATT_PD_ID_TBL[] =
 {
 	/*			bPDW_Lo_Limit	bPDW_Hi_Limit	bPD_Id 		*/
-	/*01*/	{	PD_5W_L,		PD_5W_H,		ADP_PD_Under5W,	},
+	/*01*/	{	PD_5W_L,		PD_5W_H,		ADP_PD_Under5W,		},
 	/*02*/	{	PD_15W_L,		PD_15W_H,		ADP_PD_Under15W,	},
-	/*03*/	{	PD_30W_L,		PD_30W_H,		ADP_PD_30W,	},
-	/*04*/	{	PD_45W_L,		PD_45W_H,		ADP_PD_45W,	},
-	/*05*/	{	PD_65W_L,		PD_65W_H,		ADP_PD_65W,	},
-	/*06*/	{	PD_90W_L,		PD_90W_H,		ADP_PD_90W,	},
+	/*03*/	{	PD_30W_L,		PD_30W_H,		ADP_PD_30W,			},
+	/*04*/	{	PD_45W_L,		PD_45W_H,		ADP_PD_45W,			},
+	/*05*/	{	PD_65W_L,		PD_65W_H,		ADP_PD_65W,			},
+	/*06*/	{	PD_90W_L,		PD_90W_H,		ADP_PD_90W,			},
+	/*07*/	{	PD_100W_L,		PD_100W_H,		ADP_PD_100W,		},
 };
 
 /*
@@ -91,8 +93,11 @@ void ConfigACIn(void)
 		ECBTemp3 = (ECBTemp2 & 0xF0) >> 4;
 		ECBTemp4 = (ECBTemp2 & 0x0F);
 
-		if (((ECBTemp3==StorgeEnterFromFACmd) || (ECBTemp3==StorgeEnterFromReEnter) || (ECBTemp3==StorgeEnterFromHotkey))
-				&& ((ECBTemp4 == StorgeExitFromLid) || (ECBTemp4 == StorgeExitFromUnknow)))
+		if (((ECBTemp3==StorgeEnterFromFACmd)
+				|| (ECBTemp3==StorgeEnterFromReEnter)
+				|| (ECBTemp3==StorgeEnterFromHotkey))
+				&& ((ECBTemp4 == StorgeExitFromLid)
+					|| (ECBTemp4 == StorgeExitFromUnknow)))
 		{
 			OEM_BatteryStorgeModeLogUpdate(0, StorgeStopFromACIn);
 		}
@@ -100,12 +105,12 @@ void ConfigACIn(void)
 
 #endif
 
-	if (BSM_LED_Mode)
+	if (u8Ship_Led_Mode)
 	{
 		/*
 		 * wakeup battery from ship mode
 		 */
-		BSM_LED_Mode = 0;
+		u8Ship_Led_Mode = 0;
 		u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
 	}
 
@@ -143,7 +148,8 @@ void ConfigACIn(void)
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable) || IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+			&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+				|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
 	{
 		SetPDAdpOcpMode();
 	}
@@ -171,26 +177,32 @@ void ConfigACIn(void)
 	u8DPLX_BatLtOtp_Now = 0;
 	u8DPLX_BatLtOtp_Min = 0;
 #endif
+	SetupSystemPowerState(PState_ACIn);
+	OcpLevelService(DPL1_UpdateCurrPS);
 #endif
+#if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
+#endif
 #ifdef AMD_MODERNSTANDBY_S3
 
-	if (!Read_SUSB() && Read_SUSC())					// +20200407
+	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 	{
-		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode			// 20200320
+		/*
+		 * AMD use power button to wakeup system from M.S
+		 */
+		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode
 		SET_MASK(u8Sys_Wake_Source, acin_wake);
 		WakeUpReasonFIFO(u8Sys_Wake_Source);
 	}
 	else
-#else
+#endif
 	{
 		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 	}
 
-#endif
-		//bPD_Message_ID_CNT = 0;
+	//bPD_Message_ID_CNT = 0;
 #ifdef HP_CONNECTEDSTANDBY
-		u8Cs_Entry_LedOff = 0;
+	u8Cs_Entry_LedOff = 0;
 #endif /*HP_CONNECTEDSTANDBY*/
 	ClearShipStorageModeFailStatus();
 #if (IEC62368_SUPPORT)
@@ -261,8 +273,12 @@ void ConfigACOut(void)
 	u8DPLX_BatLtOtp_Now = 0;
 	u8DPLX_BatLtOtp_Min = 0;
 #endif
+	SetupSystemPowerState(PState_ACOut);
+	OcpLevelService(DPL1_UpdateCurrPS);
 #endif
+#if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
+#endif
 #if (BAT_CHARGER_SUPPORT)
 	TurnOffChgBAT1();
 #endif
@@ -296,7 +312,9 @@ void ConfigACOut(void)
 	CLEAR_MASK(u8Sys_Ctrl6, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 #endif
+#if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
+#endif
 #if (Sup_SRDY_Retry)
 	PD_SRDY_Retry[0] = 5;
 	PD_SRDY_Retry[1] = 5;
@@ -413,6 +431,17 @@ void GetSmartAdapterID(void)
  */
 void SetACOnLine(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* WA : Fix P-State not update every second */
+	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+	{
+		SET_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
+		SetupSystemPowerState(PState_ACIn);
+		OcpLevelService(DPL1_UpdateCurrPS);
+	}
+
+#endif
 	SET_MASK(u8Power_Flag1, adapter_in);		/* set default AC IN */
 	u8Power_Source = AC_On_Line;				/* set default AC on line */
 }
@@ -422,6 +451,17 @@ void SetACOnLine(void)
  */
 void SetACOffLine(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* WA : Fix P-State not update every second */
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	{
+		CLEAR_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
+		SetupSystemPowerState(PState_ACOut);
+		OcpLevelService(DPL1_UpdateCurrPS);
+	}
+
+#endif
 	CLEAR_MASK(u8Power_Flag1, adapter_in);		/* report AC absent */
 	u8Power_Source = AC_Off_Line;				/* AC off-line */
 }

@@ -29,3 +29,64 @@ UINT16 SetupHwVcLimitFactory(void)
 {
 	return 0x0148;
 }
+
+/*
+ * Check GPU id is descrete to control GPU Dx-state
+ */
+UINT8 GetGpuIdToDxState(void)
+{
+	return 0x01;
+}
+
+/*
+ * Get AMD STT Power Limit table index of board id
+ */
+UINT8 GetStmLimitIndex(void)
+{
+	UINT8 u8apu_stm_limit_index = 0;
+
+	/* GPU turn on */
+	switch (u8Board_Id)
+	{
+	case GPU_ID1_NV_GN21_X4:
+	case GPU_ID2_NV_GN21_X2:
+		switch (u8Thermal_Mode & 0x0F)
+		{
+		case Performance_Mode:
+			u8apu_stm_limit_index= 2*2+2;
+			break;
+
+		case Normal_Mode :
+			u8apu_stm_limit_index= 2*2+1;
+			break;
+		}
+
+		break;
+
+	case GPU_ID3_NV_GN20P0_R_K2:
+		switch (u8Thermal_Mode & 0x0F)
+		{
+		case Performance_Mode:
+			u8apu_stm_limit_index= 2*1+2;
+			break;
+
+		case Normal_Mode :
+			u8apu_stm_limit_index= 2*1+1;
+			break;
+		}
+
+		break;
+
+	case GPU_ID5_NV_GN20_S7_B_HPT:
+		switch (u8Thermal_Mode & 0x0F)
+		{
+		case Normal_Mode :
+			u8apu_stm_limit_index=1;
+			break;
+		}
+
+		break;
+	}
+
+	return u8apu_stm_limit_index;
+}

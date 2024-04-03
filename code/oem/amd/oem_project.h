@@ -405,11 +405,11 @@
 
 #if (HP_FN_STICK_KEY)
 	#undef KB_FnStickKey
-	#define KB_FnStickKey				TRUE
+	#define KB_FnStickKey			TRUE
 #endif
 
 #define nVidia_PPAB_Support 		FALSE
-
+#define nVidia_DBDC_SUPPORT			TRUE	/* nVidia Dynamic Boost by battery capacity */
 
 //-----------------------------------------------------------------------------
 // Fan & Thermal
@@ -435,6 +435,7 @@
 //#define CHARGER_NVDC_SUPPORT		TRUE	// Move to OEM_ChargerCtrl.H
 #define BAT_CHARGER_SUPPORT         TRUE    // True : Battery function enable
 #define BAT_LOW_SHUTDOWN_SUPPORT  	FALSE   // Battery RSOC = 0 and RM < 20 mAh EC shutdown system.
+#define BAT_OTP_PSTATE_SUPPORT		TRUE	/* Battery OTP to change P-State */
 //-----------------------------------------------------------------------------
 // PECI
 //-----------------------------------------------------------------------------

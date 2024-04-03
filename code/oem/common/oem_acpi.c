@@ -313,7 +313,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8WMI_NV_PL4,           		Hook_2B_PL4_fPPT                },
 #endif
 
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_OGH_SPL,           		Hook_29_PL1_SPL                 },
 	{&u8WMI_OGH_sPPT,           	Hook_2A_PL2_sPPT                },
@@ -955,18 +955,29 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;
 	 */
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	u8KBDisable_InitCount = 40;
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
+#else
+	/* PLATFORM_ID == AMD_PLATFORM */
+	InitThermalTable1();
+	InitThermalTable2();
+	SetupSystemPowerState(PState_Cmd_86H);
+	OcpLevelService(DPL1_UpdateCurrPS);
 #endif
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();
 #endif
+#if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
+#endif
 }
 
 /*
@@ -1530,6 +1541,12 @@ void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
  */
 void Hook_95_ThermalMode(void)
 {
+#if (HP_GAMING_MODEL)
+	SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SetupSystemPowerState(PState_WrECRAM_95H);
+#endif
 	InitThermalTable1();
 	InitThermalTable2();
 	EC6266_RamDebug(0x95);
@@ -1620,7 +1637,9 @@ void Hook_AA_HP_WNI(void)
 		InitThermalTable1();
 		InitThermalTable2();
 		OcpLevelService(DPL1_UpdateCurrPS);
+#if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
+#endif
 #else
 #ifdef HP_CONNECTEDSTANDBY
 
@@ -1683,7 +1702,7 @@ void Hook_CA_MsUuidF56(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 void Hook_29_PL1_SPL(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1698,7 +1717,7 @@ void Hook_29_PL1_SPL(void)
 
 void Hook_2A_PL2_sPPT(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1713,7 +1732,7 @@ void Hook_2A_PL2_sPPT(void)
 
 void Hook_2B_PL4_fPPT(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1871,23 +1890,9 @@ void Hook_54_GPUId(void)
  */
 void Hook_53_CPUId(void)
 {
-	/*
-	 * Added W/A to correct suitable smart adapter ID for RPL-U 15W as RPL-P/U use the same board ID.
-	 */
-	if (((u8Board_Id == RPL_CPU_RTK_PD_UMA) || (u8Board_Id == RPL_CPU_CC_LOGIC_UMA)) && (u8CPU_ID == 0x01))
-	{
-		if (u8Suitable_Adapter_Id != ADP_BARL_45W)
-		{
-			u8Suitable_Adapter_Id = ADP_BARL_45W;
-
-			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
-			{
-				u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
-				SetBarrelAdpOCP();
-			}
-		}
-	}
-
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	WABoardIdOverWrite();
+#endif
 	InitThermalTable1();
 	InitThermalTable2();
 	EC6266_RamDebug(0x53);

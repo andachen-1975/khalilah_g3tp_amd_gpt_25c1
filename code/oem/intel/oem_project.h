@@ -58,7 +58,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE		
+#define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 
 
@@ -410,6 +410,7 @@
 #endif
 
 #define nVidia_PPAB_Support 		TRUE
+#define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
 
 
 //-----------------------------------------------------------------------------
@@ -436,6 +437,7 @@
 //#define CHARGER_NVDC_SUPPORT		TRUE	// Move to OEM_ChargerCtrl.H
 #define BAT_CHARGER_SUPPORT         TRUE    // True : Battery function enable
 #define BAT_LOW_SHUTDOWN_SUPPORT  	FALSE   // Battery RSOC = 0 and RM < 20 mAh EC shutdown system.
+#define BAT_OTP_PSTATE_SUPPORT		FALSE	/* Battery OTP to change P-State */
 //-----------------------------------------------------------------------------
 // PECI
 //-----------------------------------------------------------------------------
