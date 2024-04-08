@@ -202,96 +202,24 @@ UINT8 PF_RSMRST_OFF(void)
 }
 
 
-UINT8 PF_RVCC_ON(void)
+UINT8 PF_RVCC_OFF(void)
 {
-	if (!Read_S5_ON())
+	if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
+			||IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+			||IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)) // 20120604
 	{
-#if (ESPI_INTERFACE_SUPPORT)
-		CLEAR_MASK(ESGCTRL2,ESPIIPG);
-#endif
-		USBPW_ON_LO();
-		Delay1MS(70);
-		RSMRST_ON();
-		Delay1MS(5);        // Delay 5ms for rsmrst
-		APU_S5_ON();
-		S55V_ON();			// Turn on S5 power
-		S5_ON();
-		// 20200215 SSD_PW_ON();
-		//USB_Chrg5V_On();
-		SLP_SUS_ON_ON();
-		Delay1MS(10);
-
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+		;
+	}
+	else    // DC mode or RTC wake up disalbe
+	{
+		if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
 		{
-			ACPRESENT_ON();
+			PWRSEQ_RamDebug(0x60);
+			SetPowerSeqStep(SYSTEM_S5_pG3);
 		}
 		else
 		{
-			ACPRESENT_OFF();
-		}
-
-		RSMRST_OFF();
-		DPWROK_EC_ON();
-	}
-
-	return 1;
-}
-
-void DisableS5_ON(void)
-{
-	RSMRST_ON();
-	Delay1MS(20);       // Delay 20ms for rsmrst
-	SLP_SUS_ON_OFF();
-	DPWROK_EC_OFF();
-	S5_OFF();
-	//@520900-2	SSD_PW_OFF();
-	// 20200215 WLAN_PW_OFF();
-	APU_S5_OFF();
-	Delay1MS(2);
-	ACPRESENT_OFF();
-	PF_DNBSWON_ON();
-	//OEM_SetUSBPowerCharge();
-#if (ESPI_INTERFACE_SUPPORT)
-	RSTS &= 0x3F;
-	DelayXms(1);
-	RSTS |= 0x44;
-	SET_MASK(ESGCTRL2,ESPIIPG);
-#endif
-}
-
-UINT8 PF_RVCC_OFF(void)
-{
-	//	if((IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_SET(EC_PSW, EC_RtcWU))||IS_MASK_SET(ISCT_STATUS,EnableISCT)||IS_MASK_SET(USBCHG_STATUS, USBCHG_En))  // AC mode
-	//moMo [Add] 20140327_2+
-	if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
-	{
-		DisableS5_ON();
-	}
-	else
-	{
-		//moMo [Add] 20140327_2-
-		if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
-				||IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
-				||IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)) // 20120604
-		{
-			;
-		}
-		else    // DC mode or RTC wake up disalbe
-		{
-			if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
-			{
-				DisableS5_ON();
-			}
-			else
-			{
-				//moMo [Add] 20101101_1+
-				//#if S5DelayTurnOffS5On
-				u16Dealy_Prime_Off=DelayToTurnOffS5On;
-				//#else
-				//				DisableS5_ON();
-				//#endif
-				//moMo [Add] 20101101_1-
-			}
+			u16Dealy_Prime_Off=DelayToTurnOffS5On;
 		}
 	}
 
@@ -611,6 +539,7 @@ UINT8 G3_Pch_Power_Off(void)
 		SLP_SUS_ON_OFF();
 		DPWROK_EC_OFF();
 		S5_OFF();
+		APU_S5_OFF();
 #if (TYPEC_PD_SUPPORT)
 
 		if (System_Pd_type == NONE_PD)
@@ -712,6 +641,128 @@ UINT8 G3_Rtc_Reset_Complete(void)
 	return 1;
 }
 
+/*
+ * Power Sequence from S5 to S0
+ */
+/*
+ * Setup PCH GPIOs before PCH power turn on
+ */
+UINT8 S5_Pch_Gpio_PwrSw(void)
+{
+	/*
+	 * Fixed ME status incorrect!
+	 */
+	//	PF_DNBSWON_OFF();
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+#if (ESPI_INTERFACE_SUPPORT)
+		CLEAR_MASK(ESGCTRL2,ESPIIPG);
+#endif
+		/*
+		 * Turn off USB port power plan!!
+		 */
+		USBPW_ON_LO();
+		PWRSEQ_RamDebug(0x10);
+	}
+
+	return 1;
+}
+
+/*
+ * setup PCH resset pins before pch power on
+ */
+UINT8 S5_Pch_Chip_Reset(void)
+{
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		RSMRST_ON();
+		PWRSEQ_RamDebug(0x11);
+	}
+
+	return 1;
+}
+
+/*
+ * Turn on PCH power (S5_ON), the sequence follow
+ * -> VCCPDSW (DSW_ON/S5_ON)
+ * -> DPWROK
+ * => Wait SLP_SUS (PCH)
+ * -> VCCPRIM_3P3 (SLP_SUS_ON)
+ * -> VCCIN_AUX
+ * -> CORE_VID0/CORE_VID1
+ * -> VCC_V1P05EXT_1P05
+ * -> VCC_VNNEXT_1P05
+ * -> RSMRST become High
+ */
+UINT8 S5_Turn_On_Pch_Power(void)
+{
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		APU_S5_ON();
+		S55V_ON();          	/* Turn on 5VS5 power */
+		S5_ON();            	/* Turn on 3VS5 power */
+		PWRSEQ_RamDebug(0x12);
+	}
+
+	return 1;
+}
+
+/*
+ * Turn on DSW (Deep Sleep Well) power
+ */
+UINT8 S5_Turn_On_Suson_Power(void)
+{
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		SLP_SUS_ON_ON();        /* Turn on SUSON for DDR */
+		PWRSEQ_RamDebug(0x13);
+	}
+
+	return 1;
+}
+
+/*
+ * Waiting SLP_SUS ready to prepare enter/exit deep sleep state.
+ * 	-In Prepare Enter deep sleep, turn SLP_SUN power off and wait SUSWARN
+ *	 handshake wirh SUSACK to enter deep S3.
+ *	-In Exit deep sleep, it need turn on S5ON/SLP_SUSN_ON to enter *deep sleep
+ * 	 to normal mode.
+ */
+UINT8 S5_Pch_Gpio_Suson(void)
+{
+	UINT8 result=FALSE;
+
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		result=TRUE;
+	}
+	else
+	{
+		result=TRUE;
+	}
+
+	SET_MASK(u8PowerSeq_Flag,PCH_Power_On);
+	PWRSEQ_RamDebug(0x16);
+	return result;
+}
+
+
+
+/*
+ * DSW Power OK Reset Complete
+ */
+UINT8 S5_DSW_Power_Resume(void)
+{
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		RSMRST_OFF();
+		DPWROK_EC_ON();
+		PWRSEQ_RamDebug(0x14);
+	}
+
+	return 1;
+}
+
 UINT8 hook_seq_on_gpio1(void)
 {
 	Hook_SMIOFF();
@@ -781,11 +832,13 @@ const sPowerSEQ  asPowerSEQpG3S5[]=
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
 	{ 0x0000,                   0,      0,  },	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF,           0,      0,  },
-	{ PF_RVCC_ON,               70,     0,  },
+	{ S5_Pch_Gpio_PwrSw,        70,     0,  },
+	{ S5_Pch_Chip_Reset,        5,     	0,  },
+	{ S5_Turn_On_Pch_Power,		0,		0,	},
+	{ S5_Turn_On_Suson_Power,	10,		0,	},
+	{ S5_DSW_Power_Resume,		0,		0,	},
+	{ S5_Pch_Gpio_Suson,		70,		0,	},
 	{ PF_Check_ACPRESENT,	  	130,    0,  },
-	//	{ Hook_SMIOFF,              0,      0,  },
-	//	{ Hook_SCIOFF,              0,      0,  },
 	{ hook_seq_on_gpio1,        0,	  	0, 	},
 
 	{ PF_PCH_PROCHOT_OFF,       0,      0,  },
