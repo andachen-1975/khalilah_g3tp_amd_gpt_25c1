@@ -44,7 +44,7 @@ void OEM_BBKFLASH2 spi_indirect_entry(void)
 }
 
 __attribute__((optimize("O0")))
-void OEM_BBKFLASH2 spi_indirect_cmd(unsigned char cmd)
+static void OEM_BBKFLASH2 spi_indirect_cmd(unsigned char cmd)
 {
 	ECINDAR1 = 0xFE;
 	ECINDDR = 0xFF; 	// SCE# high level
@@ -53,26 +53,31 @@ void OEM_BBKFLASH2 spi_indirect_cmd(unsigned char cmd)
 }
 
 __attribute__((optimize("O0")))
-void OEM_BBKFLASH2 spi_indirect_exit(void)
+static void OEM_BBKFLASH2 spi_indirect_exit(void)
 {
 	ECINDAR3 = 0x40;		//Exit follow mode
 	ECINDAR2 = 0x00;
 }
 
 __attribute__((optimize("O0")))
-void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
+static void OEM_BBKFLASH2 spi_wait(unsigned char and_status,unsigned char expected_value)
 {
-	spi_indirect_entry();
-	spi_indirect_cmd(SPICmd_ReadStatus);
-
 	while (1)						// waiting spi free
 	{
-		if ((ECINDDR&SPIStatus_BUSY)==0x00)
+		if ((ECINDDR & and_status) == expected_value)
 		{
 			break;
 		}
 	}
+}
 
+
+__attribute__((optimize("O0")))
+void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);
 	spi_indirect_cmd(SPICmd_WREN);
 
 	if (SPIID==SSTID)
@@ -83,15 +88,7 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Status(void)
 	spi_indirect_cmd(SPICmd_WRSR);
 	ECINDDR = SPIWriteStatus;		// Write SPIWriteStatus to spi status register
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
-	while (1)						// waiting spi free
-	{
-		if ((ECINDDR&SPIStatus_BUSY)==0x00)
-		{
-			break;
-		}
-	}
-
+	spi_wait(SPIStatus_BUSY,0x00);// waiting spi free
 	spi_indirect_exit();
 }
 
@@ -101,6 +98,12 @@ void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
 {
 	/*Force spi id = ite spi id */
 	SPIID = ITE8587;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		SPIID = 0xEF;
+	}
+
 #if 0
 	spi_indirect_entry();
 	spi_indirect_cmd(SPICmd_ReadStatus);
@@ -185,14 +188,7 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl)
 {
 	spi_indirect_entry();
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
-	while (1)						// waiting spi free
-	{
-		if ((ECINDDR&SPIStatus_BUSY)==0x00)
-		{
-			break;
-		}
-	}
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 
 	if (Ctrl)
 	{
@@ -213,22 +209,13 @@ void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl)
 
 	spi_indirect_cmd(SPICmd_ReadStatus);
 
-	while (1)						// waiting spi free
+	if (Ctrl)
 	{
-		if (Ctrl)
-		{
-			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x02) // Check write enable and spi not busy
-			{
-				break;
-			}
-		}
-		else
-		{
-			if ((ECINDDR&(SPIStatus_WEL+SPIStatus_BUSY))==0x00) // Check write disable and spi not busy
-			{
-				break;
-			}
-		}
+		spi_wait((SPIStatus_WEL+SPIStatus_BUSY),SPIStatus_WEL);
+	}
+	else
+	{
+		spi_wait((SPIStatus_WEL+SPIStatus_BUSY),0x00);
 	}
 
 	spi_indirect_exit();
@@ -242,15 +229,7 @@ void OEM_BBKFLASH2 BBK_SPI_Erase(void)
 {
 	spi_indirect_entry();
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
-	while (1)						// waiting spi free
-	{
-		if ((ECINDDR&(SPIStatus_BUSY+SPIStatus_WEL))==SPIStatus_WriteEnable)
-		{
-			break;
-		}
-	}
-
+	spi_wait((SPIStatus_WEL+SPIStatus_BUSY),SPIStatus_WEL);
 	spi_indirect_cmd(SPIAEraseCmd);
 
 	for (SPIIndex=0x00; SPIIndex<3; SPIIndex++)
@@ -259,15 +238,7 @@ void OEM_BBKFLASH2 BBK_SPI_Erase(void)
 	}
 
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
-	while (1)						// waiting spi free
-	{
-		if ((ECINDDR&SPIStatus_BUSY)==0x00)
-		{
-			break;
-		}
-	}
-
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 	spi_indirect_exit();
 }
 
@@ -276,19 +247,11 @@ void OEM_BBKFLASH2 BBK_SPI_Erase(void)
 
 
 __attribute__((optimize("O0")))
-void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
+void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_aai(void)
 {
 	spi_indirect_entry();
 	spi_indirect_cmd(SPICmd_ReadStatus);
-
-	while (1)						// waiting spi free
-	{
-		if ((ECINDDR&SPIStatus_BUSY)==0x00)
-		{
-			break;
-		}
-	}
-
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 	spi_indirect_cmd(SPICmd_AAIWordProgram);
 	ECINDDR = SPIAddrCycle[0];		// For 256 bytes function limite
 	ECINDDR = SPIAddrCycle[1];
@@ -304,14 +267,7 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
 		if ((SPIIndex%2)==0x00)
 		{
 			spi_indirect_cmd(SPICmd_ReadStatus);
-
-			while (1)						// waiting spi free
-			{
-				if ((ECINDDR&SPIStatus_BUSY)==0x00)
-				{
-					break;
-				}
-			}
+			spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 
 			if (SPIIndex!=0x00)
 			{
@@ -321,11 +277,40 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void)
 	}
 	while (SPIIndex!=0x00); 				// Send 256 bytes
 
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 	spi_indirect_cmd(SPICmd_WRDI);
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
+	spi_indirect_exit();
+}
+
+
+
+void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_common(void)
+{
+	spi_indirect_entry();
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
+	spi_indirect_cmd(SPICmd_BYTEProgram);
+	ECINDDR = SPIAddrCycle[0];		// For 256 bytes function limite
+	ECINDDR = SPIAddrCycle[1];
+	ECINDDR = SPIAddrCycle[2];
+	SPIIndex = 0x00;
+
+	do
+	{
+		ECINDDR = *SPIDataPointer;
+		SPIIndex++;
+		SPIDataPointer++;
+	}
+	while (SPIIndex!=0x00); 				// Send 256 bytes
+
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
+	spi_indirect_cmd(SPICmd_WRDI);
+	spi_indirect_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);	// waiting spi free
 	spi_indirect_exit();
 }
 

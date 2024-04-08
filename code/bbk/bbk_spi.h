@@ -23,7 +23,8 @@
 		void OEM_BBKFLASH2 BBK_SPI_Write_Status(void);
 		void OEM_BBKFLASH2 BBK_SPI_Write_Enable_ctrl(int Ctrl);
 		void OEM_BBKFLASH2 BBK_SPI_Erase(void);
-		void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes(void);
+		void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_aai(void);
+		void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_common(void);
 
 	#endif
 	void OEM_BOOTBLOCK BBK_SwMirror(void);

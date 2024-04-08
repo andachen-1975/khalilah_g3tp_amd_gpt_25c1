@@ -49,7 +49,7 @@
 /* Auto Address Increment Programming */
 #define SPICmd_AAIProgram 0xAF
 /* eFlash Sector Erase(1K bytes) Command. */
-#define SPICmd_SectorErase 		0xD7
+//#define SPICmd_SectorErase 		0x20
 #define SPICmd_Erase1KByte      0xD7
 /* Erase 4 KByte block of memory array */
 #define SPICmd_Erase4KByte 		0x20

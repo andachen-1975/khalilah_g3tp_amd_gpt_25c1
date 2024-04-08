@@ -544,6 +544,12 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 void Hook_Timer500msEventA(void)
 {
 #if 0
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
 
 	if (u8Steven_Test0)
 	{
@@ -595,7 +601,7 @@ void Hook_Timer500msEventA(void)
 			Do_SPI_Read_ID();
 			Do_SPI_Write_Status(SPIStatus_UnlockAll);
 			Do_SPI_Write_Enable();
-			Do_SPI_Erase(SPICmd_SectorErase,0x3f800);
+			Do_SPI_Erase(erase_cmd,0x3f800);
 			Do_SPI_Write_Disable();
 			break;
 
@@ -614,14 +620,21 @@ void Hook_Timer500msEventA(void)
 			Mirror_SPITriState();
 			Do_SPI_Read_ID();
 			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			SPIBuffer[128] = 0x11;
 			Do_SPI_Write_Enable();
 			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f880);
+			SPIBuffer[128] = 0x22;
 			Do_SPI_Write_Enable();
-			Do_SPI_Write_Byte(&SPIBuffer[129],0x3f881);
+			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f881);
+			SPIBuffer[128] = 0x33;
 			Do_SPI_Write_Enable();
-			Do_SPI_Write_Byte(&SPIBuffer[130],0x3f882);
+			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f882);
+			SPIBuffer[128] = 0x44;
 			Do_SPI_Write_Enable();
-			Do_SPI_Write_Byte(&SPIBuffer[131],0x3f883);
+			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f89A);
+			SPIBuffer[128] = 0x44;
+			Do_SPI_Write_Enable();
+			Do_SPI_Write_Byte(&SPIBuffer[128],0x3f8D0);
 			Do_SPI_Write_Disable();
 			break;
 

@@ -360,6 +360,13 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 {
 	BYTE i,NeedWrite = 0;
 	BYTE idx = 0;
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
 	SPIID = 0x33;
 	BBK_Direct_Map_Core_Flash1();
 	BBK_SPI_Read_ID();
@@ -397,13 +404,23 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 
 		//BBK_CacheDma(0,BBK_SPI_Write_Enable);
 		BBK_SPI_Write_Enable_ctrl(1);
-		SPIAEraseCmd = SPICmd_Erase1KByte;
+		SPIAEraseCmd = erase_cmd;
 		//#if (EC_CODE_SIZE == EC_128KB)
 		//		SPIAddrCycle[0] = 0x01;
 		//#else
 		SPIAddrCycle[0] = 0x03;
+
 		//#endif
-		SPIAddrCycle[1] = 0xFC;
+		if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+		{
+			// 4k base
+			SPIAddrCycle[1] = 0xF0;
+		}
+		else
+		{
+			SPIAddrCycle[1] = 0xFC;
+		}
+
 		SPIAddrCycle[2] = 0x00;
 		//BBK_CacheDma(0,BBK_SPI_Erase);
 		BBK_SPI_Erase();
@@ -418,8 +435,17 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 		//#endif
 		SPIAddrCycle[1] = 0xFF;
 		SPIAddrCycle[2] = 0x00;
+
 		//BBK_CacheDma(0,BBK_SPI_Write_256Bytes);
-		BBK_SPI_Write_256Bytes();
+		if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+		{
+			BBK_SPI_Write_256Bytes_common();
+		}
+		else
+		{
+			BBK_SPI_Write_256Bytes_aai();
+		}
+
 		BBK_SPI_Write_Enable_ctrl(0);
 		SET_MASK(HINSTC1,SCECB);    // Rescan 16 byte signature
 		SET_MASK(FLHCTRL3R,BIT7);

@@ -145,10 +145,17 @@ void Oem_ReadECRomLog(void)
 void Oem_EraseECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
 	ec_select_internal_spi();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
 	Do_SPI_Write_Enable();
-	Do_SPI_Erase(SPICmd_SectorErase,ECLOG_ADDR);
+	Do_SPI_Erase(erase_cmd,ECLOG_ADDR);
 	Do_SPI_Write_Disable();
 #else
 #endif /*MIRROR_CODE_SUPPORT*/
@@ -158,11 +165,18 @@ void Oem_EraseECRomLog(void)
 void Oem_SaveECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
 	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
 	Do_SPI_Write_Enable();
-	Do_SPI_Erase(SPICmd_SectorErase,ECLOG_ADDR);
+	Do_SPI_Erase(erase_cmd,ECLOG_ADDR);
 	Do_SPI_Write_Enable();
 	Do_SPI_Write_256Bytes(SPIBuffer,ECLOG_ADDR);
 	Do_SPI_Write_Disable();
@@ -516,6 +530,13 @@ void OEM_ShutDownCauseUpdate(void)
 {
 	BYTE i;
 	UINT32 addr;
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
 	ec_select_internal_spi();
 	Do_SPI_Read_ID();
 	Do_SPI_Write_Status(SPIStatus_UnlockAll);
@@ -523,7 +544,7 @@ void OEM_ShutDownCauseUpdate(void)
 	if (u8SHDN_Code_Index >= (ECSHDNCODE_LOG_SIZE / sizeof(ShutDnArray)))
 	{
 		Do_SPI_Write_Enable();
-		Do_SPI_Erase(SPICmd_SectorErase, ECLOG_ADDR);
+		Do_SPI_Erase(erase_cmd, ECLOG_ADDR);
 		u8SHDN_Code_Index = 0;
 	}
 

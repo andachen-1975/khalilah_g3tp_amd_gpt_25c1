@@ -157,4 +157,10 @@ void Core_Init_Regs(void)
 		*Tmp_XPntr = Core_reg_init_table[index].initdata;
 		index++;
 	}
+
+	//20240402 add for eflash program write
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		SET_MASK(FLHCTRL6R,FLHCTRL6R_ECINDPP);
+	}
 }

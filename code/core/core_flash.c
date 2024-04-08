@@ -496,10 +496,43 @@ SPI_Write_Word(unsigned char *data_buf, unsigned char data_length, unsigned long
 
 	exit_follow_mode();
 }
-#else
+#endif
 
 __attribute__((optimize("O0"))) void CORE_FLASH_CODE
-SPI_Write_256Bytes(unsigned char *data_buf, unsigned long ulSPIAddress)
+SPI_Write_256Bytes_common(unsigned char *data_buf, unsigned long ulSPIAddress)
+{
+	enter_follow_mode();
+	spi_cmd(SPICmd_ReadStatus);
+	spi_wait(SPIStatus_BUSY,0x00);
+	spi_cmd(SPICmd_BYTEProgram);
+	ECINDDR = ((ulSPIAddress >> 16) & 0xFF);
+	ECINDDR = ((ulSPIAddress >> 8) & 0xFF);
+	//ECINDDR = (ulSPIAddress & 0xFF);
+	ECINDDR = 0x00;
+	SPIIndex = 0x00;
+	//ECINDDR = *data_buf;
+	//SPIIndex++;
+	//data_buf++;
+
+	do
+	{
+		ECINDDR = *data_buf;
+		SPIIndex++;
+		data_buf++;
+	}
+	while (SPIIndex!=0x00); 				// Send 256 bytes
+
+	spi_cmd(SPICmd_ReadStatus); // Read Status Register
+	spi_wait(SPIStatus_BUSY,0x00);
+	spi_cmd(SPICmd_WRDI);
+	spi_cmd(SPICmd_ReadStatus); // Read Status Register
+	spi_wait(SPIStatus_BUSY,0x00);
+	exit_follow_mode();
+}
+
+
+__attribute__((optimize("O0"))) void CORE_FLASH_CODE
+SPI_Write_256Bytes_aai(unsigned char *data_buf, unsigned long ulSPIAddress)
 {
 	enter_follow_mode();
 	spi_cmd(SPICmd_ReadStatus);
@@ -530,14 +563,14 @@ SPI_Write_256Bytes(unsigned char *data_buf, unsigned long ulSPIAddress)
 	while (SPIIndex!=0x00); 				// Send 256 bytes
 
 	spi_cmd(SPICmd_WRDI);
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
-	WNCKR = 0x00;					// Delay 15.26 us
+	spi_cmd(SPICmd_ReadStatus); // Read Status Register
+	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();
 }
 
-#endif
+
+
+
 
 //-----------------------------------------------------------------------------
 // The function of other SPI write 256 bytes
@@ -906,7 +939,18 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
 	DisableAllInterrupt();              				// Disable all interrupt
 	Direct_Map_Core_Flash();
-	SPI_Write_256Bytes(SPIDataPointer,ulSPIAddress);    // Load function to ram
+
+	//20240402 add for eflash program write
+	/* eflash >256 k , erase 4k base, otherwise 1k base */
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		SPI_Write_256Bytes_common(SPIDataPointer,ulSPIAddress);
+	}
+	else
+	{
+		SPI_Write_256Bytes_aai(SPIDataPointer,ulSPIAddress);    // Load function to ram
+	}
+
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
 }

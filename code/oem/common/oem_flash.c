@@ -600,6 +600,12 @@ void Get_BbkLockStatus(void)
 void Check_BbkUnLock(void)
 {
 	UINT8 addrH = 1;
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
 
 	if (IS_EFLASH_256())
 	{
@@ -618,7 +624,7 @@ void Check_BbkUnLock(void)
 			Do_SPI_Read_ID();
 			Do_SPI_Write_Status(SPIStatus_UnlockAll);
 			Do_SPI_Write_Enable();
-			Do_SPI_Erase(SPICmd_Erase1KByte,((addrH<<16)+(0xFC<<8)+0x00));
+			Do_SPI_Erase(erase_cmd,((addrH<<16)+(0xFC<<8)+0x00));
 			Do_SPI_Write_Disable();
 			/* Rescan 16 byte signature */
 			SET_MASK(HINSTC1,SCECB);
