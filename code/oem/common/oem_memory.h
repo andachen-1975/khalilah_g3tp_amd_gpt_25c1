@@ -209,6 +209,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Bat_Dev_Name          	BIT4
 #define F_Bat_CT_Label         		BIT5
 #define F_Bat_Mfg_Name          	BIT6
+#define F_Bat_SN          			BIT7
 
 #define u8SMBus1_Flag3          	ECMEM_U8(OEMRAM2+0x41)
 #define F_Bat_Curr	            	BIT0    /* Current */
@@ -217,7 +218,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Bat_Status	        	BIT3
 #define F_Bat_Chg_Curr		    	BIT4
 #define F_Bat_Chg_Volt		    	BIT5
-#define F_Bat_Dsg_Curr		    	BIT6
+#define F_Bat_Dsg_Cap		    	BIT6
 #define F_Bat_Dsg_Volt		    	BIT7
 
 #define u8SMBus1_Flag4          	ECMEM_U8(OEMRAM2+0x42)
@@ -794,10 +795,13 @@ typedef struct _BAT_Type_Data
 #define bat_critical              	BIT2	/* bit2 1: indicates battery is in the critical energy state */
 #define bhm_smart_chg				BIT3	///* bit3  1: indicates Battery Health Manage */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0383 */
-#define u16BAT1_Rate           		ECMEM_U16(ECRAM+0x84) 	/* battery present rate (Current) */
-#define u16BAT1_RmCap          		ECMEM_U16(ECRAM+0x86) 	/* battery remaining capacity */
-#define u16BAT1_Volt           		ECMEM_U16(ECRAM+0x88) 	/* battery present voltage */
+#define u8BAT1_Rate_L         		ECMEM_U8(ECRAM+0x83) 	/* battery present rate (Current) Low Byte */
+#define u8BAT1_Rate_H         		ECMEM_U8(ECRAM+0x84) 	/* battery present rate (Current) High Byte */
+#define u8BAT1_RmCap_L        		ECMEM_U8(ECRAM+0x85) 	/* battery remaining capacity Low Byte */
+#define u8BAT1_RmCap_H        		ECMEM_U8(ECRAM+0x86) 	/* battery remaining capacity High Byte */
+#define u8BAT1_Volt_L          		ECMEM_U8(ECRAM+0x87) 	/* battery present voltage Low Byte */
+#define u8BAT1_Volt_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
+/* Free 0x0389 */
 #define u8CPU_Present_Count     	ECMEM_U8(ECRAM+0x8A)
 /* Free 0x038B */
 #define u8Power_Source           	ECMEM_U8(ECRAM+0x8C)  /* _PSR */
@@ -855,11 +859,13 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_Rsoc 				ECMEM_U8(ECRAM+0x96)
-/* Free 0x0397 */
-#define u16BAT1_CC 	    			ECMEM_U16(ECRAM+0x98)	/* Battery Charging Current */
-#define u16BAT1_CV 					ECMEM_U16(ECRAM+0x9A)	/* Battery Charging Voltage */
-#define u16BAT1_Temp 				ECMEM_U16(ECRAM+0x9C)	/* Battery Temperature*/
-/* Free 0x039E */
+#define u8BAT1_CC_L    				ECMEM_U8(ECRAM+0x97)	/* Battery Charging Current Low Byte */
+#define u8BAT1_CC_H    				ECMEM_U8(ECRAM+0x98)	/* Battery Charging Current High Byte */
+#define u8BAT1_CV_L					ECMEM_U8(ECRAM+0x99)	/* Battery Charging Voltage Low Byte */
+#define u8BAT1_CV_H					ECMEM_U8(ECRAM+0x9A)	/* Battery Charging Voltage High Byte */
+/* Free 0x039B ~ 0x39C */
+#define u8BAT1_Temp_L 				ECMEM_U8(ECRAM+0x9D)	/* Battery Temperature Low Byte */
+#define u8BAT1_Temp_H 				ECMEM_U8(ECRAM+0x9E)	/* Battery Temperature High Byte */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Fan_AlertMsg 			    ECMEM_U8(ECRAM+0x9F) 	/* FAN self test */
@@ -989,14 +995,15 @@ Bit-4 to 7 : manual mode
 #define u16Fan1_RPM             	ECMEM_U16(ECRAM+0xB0)
 #define u16Fan2_RPM             	ECMEM_U16(ECRAM+0xB2)
 //#define CPU_Speed_Info 			ECMEM_U8(ECRAM+0xB4)  /* write by BIOS */
-#define u16BAT1_SN					ECMEM_U16(ECRAM+0xB4)	/* Battery Serial Number */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB6)
+#define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB4)
 #define ocp_occur					BIT0
 #define otp_occur					BIT1
 #define ocp_throttle_qevent			BIT6
 #define otp_throttle_qevent			BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8BAT1_SN_L					ECMEM_U8(ECRAM+0xB5)	/* Battery Serial Number Low Byte */
+#define u8BAT1_SN_H					ECMEM_U8(ECRAM+0xB6)	/* Battery Serial Number High Byte */
 #define u8GPU_Temp 					ECMEM_U8(ECRAM+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(ECRAM+0xB8)
 /* Free 0x03B9 */
@@ -1375,7 +1382,7 @@ typedef struct _SYS_AVG_I
 #define u16PreCharge_Threshold		ECMEM_U16(OEMRAM4+0x48)
 #define u16BAT1_Curr_Value 	    	ECMEM_U16(OEMRAM4+0x4A)
 #define u16BAT1_Status          	ECMEM_U16(OEMRAM4+0x4C)
-//#define u16BAT1_RmCap_Temp			ECMEM_U16(OEMRAM4+0x4E)
+#define u16BAT1_RmCap				ECMEM_U16(OEMRAM4+0x4E)
 #define u16Charge_Time				ECMEM_U16(OEMRAM4+0x50)	/* (app) battery charging time */
 #define u16BAT1_OVP			    	ECMEM_U16(OEMRAM4+0x52)
 #define u16BAT1_UVP			    	ECMEM_U16(OEMRAM4+0x54)
@@ -1399,12 +1406,13 @@ typedef struct _SYS_AVG_I
 #define	u8BAT1_UVP_Time		    	ECMEM_U8(OEMRAM4+0x5C)
 #define	u8BAT1_OTP_S5_Time	    	ECMEM_U8(OEMRAM4+0x5D)
 #define	u16BAT1_OTP					ECMEM_U16(OEMRAM4+0x5E)
-#define	u16BAT1_Chg_Curr			ECMEM_U16(OEMRAM4+0x60)
-#define	u16BAT1_Chg_Volt			ECMEM_U16(OEMRAM4+0x62)
-//#define	u16BAT1_Current		    	ECMEM_U16(OEMRAM4+0x64)
-//#define	u16BAT1_Voltage		    	ECMEM_U16(OEMRAM4+0x66)
-/* Free 0x0468 ~ 0x046D */
-//#define	u16BAT1_Temp		    	ECMEM_U16(OEMRAM4+0x6E)	/* (app) battery temperature */
+#define	u16BAT1_CC					ECMEM_U16(OEMRAM4+0x60)
+#define	u16BAT1_CV					ECMEM_U16(OEMRAM4+0x62)
+#define	u16BAT1_Rate		    	ECMEM_U16(OEMRAM4+0x64)
+#define	u16BAT1_Volt		    	ECMEM_U16(OEMRAM4+0x66)
+#define u16BAT1_SN					ECMEM_U16(OEMRAM4+0x68)
+/* Free 0x046A ~ 0x046D */
+#define	u16BAT1_Temp		    	ECMEM_U16(OEMRAM4+0x6E)	/* (app) battery temperature */
 #define	u8BAT1_Fail_Count       	ECMEM_U8(OEMRAM4+0x70)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_Sys_Flag			    ECMEM_U8(OEMRAM4+0x71)

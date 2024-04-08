@@ -106,17 +106,25 @@ void ConfigBATOut(void)
 #endif
 	u16BAT1_Status = 0;
 	u16BAT1_Temp = 0;
+	u8BAT1_Temp_L = 0;
+	u8BAT1_Temp_H = 0;
 	u16BAT1_CC = 0;
-	u16BAT1_Chg_Curr = 0;
+	u8BAT1_CC_L = 0;
+	u8BAT1_CC_H = 0;
 	u16BAT1_CV = 0;
-	u16BAT1_Chg_Volt = 0;
+	u8BAT1_CV_L = 0;
+	u8BAT1_CV_H = 0;
 	u16BAT1_FCC = 0;
 	u16BAT1_DVolt = 0;
 	u16BAT1_DCap = 0;
 	/* reset battery remaining cap */
 	u16BAT1_RmCap = 0;
+	u8BAT1_RmCap_L = 0;
+	u8BAT1_RmCap_H = 0;
 	/* reset battery current */
 	u16BAT1_Rate = 0;
+	u8BAT1_Rate_L = 0;
+	u8BAT1_Rate_H = 0;
 	/* clear battery RSOC */
 	u8BAT1_Rsoc = 0;
 	u8BAT1_Fail_Cause=0;
@@ -292,7 +300,7 @@ void Bat1DataManager(void)		// [CHECKED]
 			&& IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_shipmode))
 	{
 		/* Polling battery data */
-		u8SMBus1_Flag3 |= (F_Bat_Temp+F_Bat_Status+F_Bat_Chg_Curr+F_Bat_Volt+F_Bat_Chg_Volt+F_Bat_Dsg_Volt+F_Bat_Dsg_Curr+F_Bat_Curr);
+		u8SMBus1_Flag3 |= (F_Bat_Temp+F_Bat_Status+F_Bat_Chg_Curr+F_Bat_Volt+F_Bat_Chg_Volt+F_Bat_Dsg_Volt+F_Bat_Dsg_Cap+F_Bat_Curr);
 
 		if (u16BAT1_DVolt > BAT_4CELL_VOLT)
 		{
@@ -437,14 +445,14 @@ void CheckCellOVP(void)
 		 * design voltage over 14000mV for 4S
 		 * Set to 4.45V /cell
 		 */
-		wBatCV_temp = ((u16BAT1_Chg_Volt/4)+50);
+		wBatCV_temp = ((u16BAT1_CV/4)+50);
 	}
 	else
 	{
-		wBatCV_temp = ((u16BAT1_Chg_Volt/3)+50);
+		wBatCV_temp = ((u16BAT1_CV/3)+50);
 	}
 
-	if ((u16Cell_Max_Volt > wBatCV_temp) && (u16BAT1_Chg_Volt !=0))
+	if ((u16Cell_Max_Volt > wBatCV_temp) && (u16BAT1_CV !=0))
 	{
 		u8CellOVP_Count++;
 
@@ -805,10 +813,9 @@ const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
 	{F_Bat_Temp,			&u8SMBus1_Flag3},
 	{F_Bat_RSOC,			&u8SMBus1_Flag4},
 	{F_Bat_Dsg_Volt,		&u8SMBus1_Flag3},
-	{F_Bat_Dsg_Curr,		&u8SMBus1_Flag3},
+	{F_Bat_Dsg_Cap,			&u8SMBus1_Flag3},
 	{F_Bat_Rem_Cap,			&u8SMBus1_Flag4},
 	{F_Bat_Full_Cap,		&u8SMBus1_Flag4},
-	// NEED TO CHECK SERIAL NO.
 	{F_Bat_Chg_Curr,		&u8SMBus1_Flag3},
 	{F_Bat_Chg_Volt,		&u8SMBus1_Flag3},
 	{F_Bat_Max_Error,		&u8SMBus1_Flag2},
@@ -818,7 +825,8 @@ const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
 	{F_Bat_Chem,			&u8SMBus1_Flag2},
 	{F_Bat_Dev_Name,		&u8SMBus1_Flag2},
 	{F_Bat_CT_Label,		&u8SMBus1_Flag2},
-	{F_Bat_Mfg_Name,		&u8SMBus1_Flag2}
+	{F_Bat_Mfg_Name,		&u8SMBus1_Flag2},
+	{F_Bat_SN,				&u8SMBus1_Flag2}
 };
 
 /*
@@ -1319,7 +1327,7 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 	{
 		if (u16CellOVP_Curr == 0)
 		{
-			wTemp = ((u16BAT1_Chg_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+			wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
 
 			if (wTemp > CURR_MAXCHG)
 			{
@@ -1328,7 +1336,7 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 			}
 			else
 			{
-				u16SBC_Chg_Curr_Last = u16BAT1_Chg_Curr;
+				u16SBC_Chg_Curr_Last = u16BAT1_CC;
 			}
 		}
 		else
@@ -1347,7 +1355,7 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 		u16SBC_Charge_Current = wTemp;
 	}
 
-	u16SBC_Charge_Voltage = u16BAT1_Chg_Volt;
+	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
@@ -1361,22 +1369,22 @@ void PreChargeBattery(void)		// [CHECKED]
 	UINT16 wTemp = 0;
 	u16SBC_Charge_Current = CURR_PRECHG_128;
 
-	if (u16BAT1_Chg_Curr <= 150)
+	if (u16BAT1_CC <= 150)
 	{
 		u16SBC_Charge_Current = CURR_PRECHG_128;
 	}
-	else if (u16BAT1_Chg_Curr < 256)
+	else if (u16BAT1_CC < 256)
 	{
 		/* 129~255 mA */
 		u16SBC_Charge_Current = CURR_PRECHG_192;
 	}
-	else if (u16BAT1_Chg_Curr < 300)
+	else if (u16BAT1_CC < 300)
 	{
 		u16SBC_Charge_Current = CURR_PRECHG;
 	}
 	else
 	{
-		wTemp = ((u16BAT1_Chg_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+		wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
 
 		if (wTemp > CURR_MAXCHG)
 		{
@@ -1385,13 +1393,13 @@ void PreChargeBattery(void)		// [CHECKED]
 		}
 		else
 		{
-			//wTemp = ((u16BAT1_Chg_Curr*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
+			//wTemp = ((u16BAT1_CC*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
 		}
 
 		u16SBC_Charge_Current = wTemp;
 	}
 
-	u16SBC_Charge_Voltage = u16BAT1_Chg_Volt;
+	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
@@ -1621,11 +1629,11 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_CHG_I:   	/* 0x14 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Chg_Curr;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_CC;
 		break;
 
 	case C_CHG_VOLT:	/* 0x15 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Chg_Volt;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_CV;
 		break;
 
 	case C_BATSTS:      /* 0x16 2bytes */
@@ -1801,12 +1809,12 @@ void BTP_Function(void)		// [CHECKED]
 #if (BAT_CHARGER_SUPPORT)
 const sbatFirstData  BAT1_InCsInfo[ ] =
 {
-	{C_RSOC,        &u8BAT1_RSOC_L    	},
-	{C_CURRENT, (UINT8 *) &u16BAT1_Rate    	},
-	{C_VOLT, (UINT8 *) &u16BAT1_Volt    	},
-	{C_BATSTS,   	&u8BAT1_Sta_L     	},
-	{C_RMCAP, (UINT8 *) &u16BAT1_RmCap      },
-	{C_TEMP, (UINT8 *) &u16BAT1_Temp    	},
+	{C_RSOC,        &u8BAT1_RSOC_L    		},
+	{C_CURRENT, 	&u8BAT1_Rate_L    		},
+	{C_VOLT, 		&u8BAT1_Volt_L    		},
+	{C_BATSTS,   	&u8BAT1_Sta_L     		},
+	{C_RMCAP, 		&u8BAT1_RmCap_L      	},
+	{C_TEMP, 		&u8BAT1_Temp_L    		},
 
 };
 
@@ -2331,7 +2339,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 			{
 				if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 				{
-					if (u16BAT1_Rate == 0 || (u16BAT1_Rate&0x8000))
+					if (u16BAT1_Rate == 0 || (u16BAT1_Rate & 0x8000))
 					{
 						if (u8BSHP_StopChg_Time)
 						{

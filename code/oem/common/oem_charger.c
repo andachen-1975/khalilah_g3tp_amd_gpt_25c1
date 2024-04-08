@@ -78,7 +78,7 @@ void WakeUpChargeBattery(void)		// [CHECKED]
  */
 void ReadChargeCurrent(void)		// [CHECKED]
 {
-	u16BAT1_Chg_Current = u16BAT1_Chg_Curr;
+	u16BAT1_Chg_Current = u16BAT1_CC;
 }
 
 /*
@@ -124,7 +124,7 @@ void CheckEnterPreCharge(void)		// [CHECKED]
 	{
 		SetChargerFlowState(PrepareCharge);
 	}
-	else if (u16BAT1_Chg_Curr == 0)
+	else if (u16BAT1_CC == 0)
 	{
 		CLEAR_MASK(u8BAT1_State, bat_charging);
 		Transfer2TerminateChrg();
@@ -229,7 +229,7 @@ void CheckPreChgVolt(void)		// [CHECKED]
 	{
 		u8BAT1_OVP_Time = 0;
 
-		if ((u16BAT1_Volt > u16PreCharge_Threshold) && (u16BAT1_Chg_Curr > 0x200) && (u16Charge_Time >= 3))
+		if ((u16BAT1_Volt > u16PreCharge_Threshold) && (u16BAT1_CC > 0x200) && (u16Charge_Time >= 3))
 		{
 			/*
 			 * 1. PreChargeThreshold < bat voltage < OverVoltProtection_4S
@@ -256,9 +256,9 @@ void SetFastChargeControl(void)		// [CHECKED]
 {
 	if (u16CellOVP_Curr == 0)
 	{
-		if (u16BAT1_Chg_Curr != 0)
+		if (u16BAT1_CC != 0)
 		{
-			if ((u16SBC_Chg_Curr_Last != u16BAT1_Chg_Curr)
+			if ((u16SBC_Chg_Curr_Last != u16BAT1_CC)
 					&& IS_MASK_CLEAR(u8Sys_Ctrl2, cpu_prochot)
 					&& IS_MASK_CLEAR(u8BAT1_Chg_Status, bat_recharge))
 			{
@@ -300,7 +300,7 @@ void SetFastChargeCurrent(void)		// [CHECKED]
 {
 	if (u16CellOVP_Curr == 0)
 	{
-		if (u16BAT1_Chg_Curr != 0)
+		if (u16BAT1_CC != 0)
 		{
 		}
 		else
@@ -404,13 +404,13 @@ void CheckBatTemp4Fast(void)		// [CHECKED]
 	if ((u16BAT1_Temp < T_SMB_45)
 			&& (u16BAT1_Temp > T_SMB_0)
 			&& IS_MASK_CLEAR(u8BAT1_Status, bat_destroy)
-			&& (u16BAT1_Chg_Curr != 0)
+			&& (u16BAT1_CC != 0)
 			&& IS_MASK_CLEAR(u8HP_Sys_Flag, HP_FullyCharged))
 #else
 	if ((u16BAT1_Temp < T_SMB_45)
 			&& (u16BAT1_Temp > T_SMB_0)
 			&& IS_MASK_CLEAR(u8BAT1_Status, bat_destroy)
-			&& (u16BAT1_Chg_Curr != 0))
+			&& (u16BAT1_CC != 0))
 #endif
 	{
 		Transfer2FastCharge();
@@ -772,13 +772,13 @@ void ChargerManager(void)		// [CHECK]
 #if (HP_BAT_CARE_SUPPORT)
 		else if (IS_MASK_CLEAR(u8BAT1_Chg_Status, bat_incharge)
 				 && IS_MASK_CLEAR(u8BAT1_Sta_L, sta_fully_charge)
-				 && (u16BAT1_Chg_Curr != 0)
+				 && (u16BAT1_CC != 0)
 				 && IS_MASK_CLEAR(u8HP_Sys_Flag, HP_FullyCharged))
 			/* Add for swelling issue */
 #else
 		else if (IS_MASK_CLEAR(u8BAT1_Chg_Status, bat_incharge)
 				 && IS_MASK_CLEAR(u8BAT1_Sta_L, sta_fully_charge)
-				 && (u16BAT1_Chg_Curr != 0))
+				 && (u16BAT1_CC != 0))
 #endif
 		{
 			SetChargerFlowState(PrepareCharge);
