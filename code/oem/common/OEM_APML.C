@@ -642,7 +642,7 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 
 					if (u8WMI_OGH_sPPT != 0)
 					{
@@ -662,7 +662,7 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 
 					if (u8WMI_OGH_fPPT != 0)
 					{
@@ -682,7 +682,7 @@ void apml_mailbox_runtime_service(void)
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 
 					if (u8WMI_OGH_SPL != 0)
 					{
@@ -759,7 +759,7 @@ void apml_mailbox_runtime_service(void)
 				 */
 				switch (cmd)
 				{
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 
 				case WRITE_SPL_VALUE :
 
@@ -1016,48 +1016,7 @@ void STTMinPowerLimit(void)
 			/* System in AC mode */
 			if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
 			{
-				/* GPU turn on */
-				switch (u8Board_Id)
-				{
-				case GPU_ID1_NV_GN21_X4:
-				case GPU_ID2_NV_GN21_X2:
-					switch (u8Thermal_Mode & 0x0F)
-					{
-					case Performance_Mode:
-						u8APU_Min_Power_Index= 2*2+2;
-						break;
-
-					case Normal_Mode :
-						u8APU_Min_Power_Index= 2*2+1;
-						break;
-					}
-
-					break;
-
-				case GPU_ID3_NV_GN20P0_R_K2:
-					switch (u8Thermal_Mode & 0x0F)
-					{
-					case Performance_Mode:
-						u8APU_Min_Power_Index= 2*1+2;
-						break;
-
-					case Normal_Mode :
-						u8APU_Min_Power_Index= 2*1+1;
-						break;
-					}
-
-					break;
-
-				case GPU_ID5_NV_GN20_S7_B_HPT:
-					switch (u8Thermal_Mode & 0x0F)
-					{
-					case Normal_Mode :
-						u8APU_Min_Power_Index=1;
-						break;
-					}
-
-					break;
-				}
+				u8APU_Min_Power_Index = GetStmLimitIndex();
 
 				if (u8APU_Min_Power_Index > 0)
 				{

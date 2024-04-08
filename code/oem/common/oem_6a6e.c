@@ -181,7 +181,7 @@ void PMC3_Cmd_6F(void)
 /*
  * Process PMC3 data 60 : Write data to PECI_PSTWriteBuffer
  */
-void PMC3_Data_60(void)
+void PMC3_Cmd_60Data(void)
 {
 #ifdef PECI_SUPPORT
 	PECI_PSTWriteBuffer();
@@ -191,105 +191,105 @@ void PMC3_Data_60(void)
 /*
  * Process PMC3 data 61
  */
-void PMC3_Data_61(void)
+void PMC3_Cmd_61Data(void)
 {
 }
 
 /*
  * Process PMC3 data 62
  */
-void PMC3_Data_62(void)
+void PMC3_Cmd_62Data(void)
 {
 }
 
 /*
  * Process PMC3 data 63
  */
-void PMC3_Data_63(void)
+void PMC3_Cmd_63Data(void)
 {
 }
 
 /*
  * Process PMC3 data 64
  */
-void PMC3_Data_64(void)
+void PMC3_Cmd_64Data(void)
 {
 }
 
 /*
  * Process PMC3 data 65
  */
-void PMC3_Data_65(void)
+void PMC3_Cmd_65Data(void)
 {
 }
 
 /*
  * Process PMC3 data 66
  */
-void PMC3_Data_66(void)
+void PMC3_Cmd_66Data(void)
 {
 }
 
 /*
  * Process PMC3 data 67
  */
-void PMC3_Data_67(void)
+void PMC3_Cmd_67Data(void)
 {
 }
 
 /*
  * Process PMC3 data 68
  */
-void PMC3_Data_68(void)
+void PMC3_Cmd_68Data(void)
 {
 }
 
 /*
  * Process PMC3 data 69
  */
-void PMC3_Data_69(void)
+void PMC3_Cmd_69Data(void)
 {
 }
 
 /*
  * Process PMC3 data 6A
  */
-void PMC3_Data_6A(void)
+void PMC3_Cmd_6AData(void)
 {
 }
 
 /*
  * Process PMC3 data 6B
  */
-void PMC3_Data_6B(void)
+void PMC3_Cmd_6BData(void)
 {
 }
 
 /*
  * Process PMC3 data 6C
  */
-void PMC3_Data_6C(void)
+void PMC3_Cmd_6CData(void)
 {
 }
 
 /*
  * Process PMC3 data 6D
  */
-void PMC3_Data_6D(void)
+void PMC3_Cmd_6DData(void)
 {
 }
 
 /*
  * Process PMC3 data 6E
  */
-void PMC3_Data_6E(void)
+void PMC3_Cmd_6EData(void)
 {
 }
 
 /*
  * Process PMC3 data 6F
  */
-void PMC3_Data_6F(void)
+void PMC3_Cmd_6FData(void)
 {
 }
 
@@ -306,7 +306,7 @@ void PMC3_Cmd_E1(void)
 }
 
 
-void PMC3_Data_E0(void)
+void PMC3_Cmd_E0Data(void)
 {
 	nVidia_data = PM3Data;
 }
@@ -412,72 +412,72 @@ void Hook_PMC3DatPort(UINT8 pPM3Data)
 #if (nVidia_PPAB_Support)
 
 	case 0xE0:
-		PMC3_Data_E0();
+		PMC3_Cmd_E0Data();
 		break;
 #endif
 
 	case 0x60:
-		PMC3_Data_60();
+		PMC3_Cmd_60Data();
 		break;
 
 	case 0x61:
-		PMC3_Data_61();
+		PMC3_Cmd_61Data();
 		break;
 
 	case 0x62:
-		PMC3_Data_62();
+		PMC3_Cmd_62Data();
 		break;
 
 	case 0x63:
-		PMC3_Data_63();
+		PMC3_Cmd_63Data();
 		break;
 
 	case 0x64:
-		PMC3_Data_64();
+		PMC3_Cmd_64Data();
 		break;
 
 	case 0x65:
-		PMC3_Data_65();
+		PMC3_Cmd_65Data();
 		break;
 
 	case 0x66:
-		PMC3_Data_66();
+		PMC3_Cmd_66Data();
 		break;
 
 	case 0x67:
-		PMC3_Data_67();
+		PMC3_Cmd_67Data();
 		break;
 
 	case 0x68:
-		PMC3_Data_68();
+		PMC3_Cmd_68Data();
 		break;
 
 	case 0x69:
-		PMC3_Data_69();
+		PMC3_Cmd_69Data();
 		break;
 
 	case 0x6A:
-		PMC3_Data_6A();
+		PMC3_Cmd_6AData();
 		break;
 
 	case 0x6B:
-		PMC3_Data_6B();
+		PMC3_Cmd_6BData();
 		break;
 
 	case 0x6C:
-		PMC3_Data_6C();
+		PMC3_Cmd_6CData();
 		break;
 
 	case 0x6D:
-		PMC3_Data_6D();
+		PMC3_Cmd_6DData();
 		break;
 
 	case 0x6E:
-		PMC3_Data_6E();
+		PMC3_Cmd_6EData();
 		break;
 
 	case 0x6F:
-		PMC3_Data_6F();
+		PMC3_Cmd_6FData();
 		break;
 
 	default:

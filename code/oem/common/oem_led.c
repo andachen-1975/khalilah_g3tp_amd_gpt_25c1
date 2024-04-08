@@ -197,7 +197,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 	/*
 	 *	Battery LED control method
 	 */
-	if (BSM_LED_Mode)
+	if (u8Ship_Led_Mode)
 	{
 		return;
 	}
@@ -350,7 +350,7 @@ void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHE
 	ProcessSystemErrorLED();
 #endif
 
-	if (BSM_LED_Mode)
+	if (u8Ship_Led_Mode)
 	{
 		/* ship/storage mode led */
 		ProcessShipStorageModeLED();
@@ -538,7 +538,7 @@ void ProcessShipStorageModeLED(void)		// [CHECKED]
 
 	if ((u8Ship_Mode_Index == 4) && (u16Ship_LED_Behavior == 0x20))
 	{
-		if (BSM_LED_Mode == 1)
+		if (u8Ship_Led_Mode==1)
 		{
 			/* Command Fail */
 			u8Ship_Mode_Index = 0;
@@ -556,7 +556,7 @@ void ProcessShipStorageModeLED(void)		// [CHECKED]
 	if (u16Ship_T5min_Time == 3000)
 	{
 		/* 300s(5 min) -> 3000*100ms */
-		if (BSM_LED_Mode == 1)
+		if (u8Ship_Led_Mode==1)
 		{
 			/* Fail */
 			u8Ship_T12hr_Time++;
@@ -765,7 +765,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 /*
  * The setting of system error led
  */
-void SetSystemErrorLEDPattern(UINT8 pattern)
+void SystemErrorLEDPatternEx(UINT8 pattern)
 {
 #ifdef HP_SYSTEM_ERROR_LED
 
@@ -808,10 +808,10 @@ void SetSystemErrorLEDPattern(UINT8 pattern)
  * The setting of system error led via 62/66 or 380/381
  * The command is 0x81 and Offset is 0x6A with data
  */
-void Cmd81_6A_SetSystemErrorLEDPattern(void)
+void Hook_6A_SystemErrorLEDPattern(void)
 {
 #ifdef HP_SYSTEM_ERROR_LED
-	SetSystemErrorLEDPattern(u8Sys_Err_Led);
+	//SystemErrorLEDPatternEx(u8Sys_Err_Led);
 #endif
 	u8CPU_Present_Count = 0;
 	BRAM[61]=0;

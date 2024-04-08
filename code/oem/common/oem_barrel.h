@@ -53,6 +53,10 @@
 #define ADP_330W_L              215
 #define ADP_330W_H              253
 
+#define ADP_Unknow_L            254
+#define ADP_Unknow_H            255
+
+
 /*
  * Smart Charger OCP setting use TI
  */
@@ -210,7 +214,10 @@ typedef struct BARREL_ID_DATA
 #define PD_65W_L				59
 #define PD_65W_H				83
 #define PD_90W_L				84
-#define PD_90W_H				101
+#define PD_90W_H				91
+#define PD_100W_L				92
+#define PD_100W_H				101
+
 
 typedef struct PD_ID_DATA
 {

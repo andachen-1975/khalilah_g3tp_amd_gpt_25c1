@@ -1523,6 +1523,12 @@ void OEM_SX_S0CommVar(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_Off();
 #endif
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SetupSystemPowerState(PState_SxS0);
+#endif
 	/*
 	 * Configure Thermal Table
 	 */
@@ -2027,6 +2033,9 @@ UINT8 S0_S5Variable(void)
 #if HP_PLN_SUPPORT
 	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SetupSystemPowerState(PState_S0S5);
+#endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
 #endif
@@ -2176,7 +2185,7 @@ void Oem_TriggerS5S0(void)
 	}
 
 #endif
-	BSM_LED_Mode = 0;
+	u8Ship_Led_Mode = 0;
 	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
 	u8Bat_Ship_Step = Bat_Ship_mode_Stop;
 }
@@ -3321,6 +3330,12 @@ void Hook_LPCRST(void)
 	}
 
 #endif
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SetupSystemPowerState(PState_Reboot);
+#endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
 #endif
@@ -4360,7 +4375,7 @@ void Oem_CamCtrl(void)
 #endif  //  SUPPORT_SHUTTERCAM
 
 
-void DisablePowerButton(void)
+void Hook_E5_DisablePowerButton(void)
 {
 	switch (u8BIOS_Cmd)
 	{

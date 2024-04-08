@@ -474,7 +474,7 @@ void ConfigHwVc(UINT16 u16hw_protect)
 	SET_MASK(VCMP1CTL, CMP1GPOL);
 	/* Comparator1 enable */
 	SET_MASK(VCMP1CTL, CMP1EN);
-	GPCRJ4 = ALT;
+	GPCRD7 = ALT;
 }
 
 /*
@@ -494,54 +494,7 @@ void init_HW_VC(void)
 		/* Factory mode (MPM unlock) */
 		if (u8Fake_VCMP1DAT == 0)
 		{
-			/* if Factroy simulate shutdown point is 0, load default setting !! */
-			switch (u8Board_Id)
-			{
-			case RPL_CPU_RTK_PD_DIS:
-			case RPL_CPU_CC_LOGIC_DIS:	/* RPL-U 15W DIS */
-				/* define 86C to assert alarm */
-				ConfigHwVc(0x0134);
-				break;
-
-			case RPL_CPU_RTK_PD_UMA:
-			case RPL_CPU_CC_LOGIC_UMA:
-				switch (u8CPU_ID)
-				{
-				case RPL_H : /* RPL-H45W UMA*/
-					/* define 86C to assert alarm */
-					ConfigHwVc(0x0134);
-					break;
-
-				case RPL_P : /* RPL-P 28W UMA */
-					/* define 83C to assert alarm */
-					ConfigHwVc(0x014D);
-					break;
-
-				default:	/* RPL-U 15W UMA */
-					/* define 83C to assert alarm */
-					ConfigHwVc(0x014D);
-					break;
-				}
-
-				break;
-
-			case ADLN_CPU_6W_RTK_PD_UMA:
-			case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
-				/* define 68C to assert alarm */
-				ConfigHwVc(0x01E1);
-				break;
-
-			case ADLN_CPU_15W_RTK_PD_UMA:
-			case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
-				/* define 92C to assert alarm */
-				ConfigHwVc(0x0106);
-				break;
-
-			default:
-				/* define 83C to assert alarm */
-				ConfigHwVc(0x014D);
-				break;
-			}
+			ConfigHwVc(SetupHwVcLimitFactory());
 		}
 		else
 		{
@@ -551,56 +504,7 @@ void init_HW_VC(void)
 	}
 	else
 	{
-		/* Factory mode (MPM lock) */
-		switch (u8Board_Id)
-		{
-		case RPL_CPU_RTK_PD_DIS:
-		case RPL_CPU_CC_LOGIC_DIS: 	/* RPL-U 15W DIS */
-			/* define 86C to assert alarm */
-			ConfigHwVc(0x0134);
-			break;
-
-		case RPL_CPU_RTK_PD_UMA:
-		case RPL_CPU_CC_LOGIC_UMA:
-
-			/* RPL-P 28W/RPL-U 15W UMA/RPL-H 45W */
-			switch (u8CPU_ID)
-			{
-			case RPL_H : /* RPL-H45W UMA*/
-				/* define 86C to assert alarm */
-				ConfigHwVc(0x0134);
-				break;
-
-			case RPL_P : /* RPL-P 28W UMA */
-				/* define 83C to assert alarm */
-				ConfigHwVc(0x014D);
-				break;
-
-			default:	/* RPL-U 15W UMA */
-				/* define 83C to assert alarm */
-				ConfigHwVc(0x014D);
-				break;
-			}
-
-			break;
-
-		case ADLN_CPU_6W_RTK_PD_UMA:
-		case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
-			/* define 68C to assert alarm */
-			ConfigHwVc(0x01E1);
-			break;
-
-		case ADLN_CPU_15W_RTK_PD_UMA:
-		case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
-			/* define 92C to assert alarm */
-			ConfigHwVc(0x0106);
-			break;
-
-		default:
-			/* define 83C to assert alarm */
-			ConfigHwVc(0x014D);
-			break;
-		}
+		ConfigHwVc(SetupHwVcLimit());
 	}
 
 #endif

@@ -51,8 +51,8 @@ void MsgOut_QEvent(UINT8 sci_number)
 }
 #endif
 
-void Hook_Setup_AA_reg(void);
-void Hook_Setup_CA_reg(void);
+void Hook_AA_HP_WNI(void);
+
 /*
  * @subroutine - Hook_ACPICommand
  * @function - Hook function of ACPI command
@@ -64,10 +64,10 @@ void Hook_Setup_CA_reg(void);
 void Hook_ACPICommand(void)
 {
 #if (ACPI_SMBUS_SUPPORT)
-	OSSMbusCmd();      	/* ACPI SMBus command */
+	OSSMbusCmd();      				/* ACPI SMBus command */
 #endif
 #if (ACPI_SMSELECTOR)
-	ECSelectorComd();   	/* Selector command */
+	ECSelectorComd();   			/* Selector command */
 #endif
 }
 
@@ -237,8 +237,8 @@ void PendingECQEvent(UINT8 sci_number)
  */
 void Get_PendingECQEvent(void)
 {
-	UINT8 sci_number;
 #if (ACPI_QEVENT_PEND)
+	UINT8 sci_number;
 
 	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
 			&& (uEC_QEvent.PD_SCI_Event_Out_Index != uEC_QEvent.PD_SCI_Event_In_Index))
@@ -278,48 +278,50 @@ UINT8 Hook_ReadMapECSpace(UINT8 MapIndex)
  */
 const sECRamSS  asECRamSS[] =
 {
-	{&u8Sys_Err_Led,            Cmd81_6A_SetSystemErrorLEDPattern   },
-	{&u8PsTime_DataIndex,  		SetPeakShiftData                    },
-	{&u8BIOS_Cmd,             	DisablePowerButton                  },
+	{&u8Sys_Err_Led,            	Hook_6A_SystemErrorLEDPattern   },
+	{&u8PsTime_DataIndex,  			Hook_DA_PeakShiftData          	},
+	{&u8BIOS_Cmd,             		Hook_E5_DisablePowerButton      },
+
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
-	{&u8BAT1_Info_Cmd,         	Bat1Information                     },
-#endif
-	{&u8KB_Id,                 	Hook_Setup_Scanner_Pntr             },
-	{&u8Sys_Ctrl5,             	Hook_Setup_A1_reg                   },
-	{&u8Thermal_Mode,          	Hook_Setup_95_reg                   },
-	{&u8Multiple_Sku,           Hook_Setup_A7_reg                   },
-	{&u8Mcpp_Wa,               	Hook_Setup_A8_reg                   },
-	{&u8HP_WMI0,              	Hook_Setup_AA_reg                   },
-	{&u8Bios_Option_Mode,      	Hook_Setup_F9_reg                   },
-	{&u8Suitable_Adapter_Id,	Hook_Setup_EC_reg                   },
-	{&u8Device_Flag1,          	Hook_Setup_F2_reg                   },
-	{&u8Platform_Ctrl,        	Hook_Setup_50_reg                   },
-	{&u8Sys_Ctrl1,            	Hook_Setup_68_reg                   },
-	{&u8Sys_Ctrl1,         		Hook_Setup_43_reg                   },
-	/* {&CPU_Family,    			Hook_Setup_AE_reg              		}, */
-	{&u8CPU_ID,           		Hook_Setup_53_reg                  	},
-	{&u8GPU_ID,           		Hook_Setup_54_reg                  	},
-	{&u8Fan_AlertMsg,           Hook_Setup_9F_reg                  	},
-	{&u8Host_CS_Flag,           Hook_Setup_CA_reg                  	},
-#if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_NV_SPL,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_NV_sPPT,           	Hook_Setup_2A_reg                  	},
-	{&u8WMI_NV_fPPT,           	Hook_Setup_2B_reg                  	},
-#else
-	{&u8WMI_NV_PL1,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_NV_PL2,           	Hook_Setup_2A_reg                  	},
-	{&u8WMI_NV_PL4,           	Hook_Setup_2B_reg                  	},
+	{&u8BAT1_Info_Cmd,         		Hook_AB_Bat1Information         },
 #endif
 
-#if (HP_OGH_SUPPORT)
+	{&u8KB_Id,                 		Hook_Setup_Scanner_Pntr         },
+	{&u8Sys_Ctrl5,             		Hook_A1_CpuType                 },
+	{&u8Thermal_Mode,          		Hook_95_ThermalMode             },
+	{&u8Multiple_Sku,           	Hook_A7_MultiSku               	},
+	{&u8Mcpp_Wa,               		Hook_A8_McppWA               	},
+	{&u8HP_WMI0,              		Hook_AA_HP_WNI               	},
+	{&u8Bios_Option_Mode,      		Hook_F9_BIOSMode               	},
+	{&u8Suitable_Adapter_Id,		Hook_EC_HpAdapterId             },
+	{&u8Device_Flag1,          		Hook_F2_DeviceControl           },
+	{&u8Platform_Ctrl,        		Hook_50_PlatformControl         },
+	{&u8Sys_Ctrl2,            		Hook_68_PDHiResMode             },
+	{&u8Sys_Ctrl1,         			Hook_43_GPUControl              },
+	/* {&CPU_Family,    			Hook_Setup_AE_reg              	}, */
+	{&u8CPU_ID,           			Hook_53_CPUId               	},
+	{&u8GPU_ID,           			Hook_54_GPUId               	},
+	{&u8Fan_AlertMsg,           	Hook_9F_AlertMsg                },
+	{&u8Host_CS_Flag,           	Hook_CA_MsUuidF56               },
 #if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_OGH_SPL,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_OGH_sPPT,           Hook_Setup_2A_reg                  	},
-	{&u8WMI_OGH_fPPT,           Hook_Setup_2B_reg                  	},
+	{&u8WMI_NV_SPL,           		Hook_29_PL1_SPL                 },
+	{&u8WMI_NV_sPPT,           		Hook_2A_PL2_sPPT                },
+	{&u8WMI_NV_fPPT,           		Hook_2B_PL4_fPPT                },
 #else
-	{&u8WMI_OGH_PL1,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_OGH_PL2,           	Hook_Setup_2A_reg                  	},
-	{&u8WMI_OGH_PL4,           	Hook_Setup_2B_reg                  	},
+	{&u8WMI_NV_PL1,           		Hook_29_PL1_SPL                 },
+	{&u8WMI_NV_PL2,           		Hook_2A_PL2_sPPT                },
+	{&u8WMI_NV_PL4,           		Hook_2B_PL4_fPPT                },
+#endif
+
+#if (HP_GAMING_MODEL)
+#if (PLATFORM_ID == AMD_PLATFORM)
+	{&u8WMI_OGH_SPL,           		Hook_29_PL1_SPL                 },
+	{&u8WMI_OGH_sPPT,           	Hook_2A_PL2_sPPT                },
+	{&u8WMI_OGH_fPPT,           	Hook_2B_PL4_fPPT                },
+#else
+	{&u8WMI_OGH_PL1,           		Hook_29_PL1_SPL                 },
+	{&u8WMI_OGH_PL2,           		Hook_2A_PL2_sPPT                },
+	{&u8WMI_OGH_PL4,           		Hook_2B_PL4_fPPT                },
 #endif
 #endif
 };
@@ -527,9 +529,7 @@ void OSSMbusCmd(void)
  */
 UINT8 vOSSMbusWBlcok(void)
 {
-	{
-		return (bWSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusWBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, uACPI_EC_SMBus.SMB_BCNT, 0));
-	}
+	return (bWSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusWBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, uACPI_EC_SMBus.SMB_BCNT, 0));
 }
 
 /*
@@ -537,9 +537,7 @@ UINT8 vOSSMbusWBlcok(void)
  */
 UINT8 vOSSMbusRBlcok(void)
 {
-	{
-		return (bRSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusRBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
-	}
+	return (bRSMBusBlock(uACPI_EC_SMBus.SMB_Channel, SMbusRBK, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 }
 
 /*
@@ -547,9 +545,7 @@ UINT8 vOSSMbusRBlcok(void)
  */
 UINT8 vOSSMbusRByte(void)
 {
-	{
-		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
-	}
+	return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 }
 
 /*
@@ -557,9 +553,7 @@ UINT8 vOSSMbusRByte(void)
  */
 UINT8 vOSSMbusRWord(void)
 {
-	{
-		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
-	}
+	return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusRW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 }
 
 /*
@@ -567,9 +561,7 @@ UINT8 vOSSMbusRWord(void)
  */
 UINT8 vOSSMbusWByte(void)
 {
-	{
-		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
-	}
+	return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWB, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 }
 
 /*
@@ -577,9 +569,7 @@ UINT8 vOSSMbusWByte(void)
  */
 UINT8 vOSSMbusWWord(void)
 {
-	{
-		return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
-	}
+	return (bRWSMBus(uACPI_EC_SMBus.SMB_Channel, SMbusWW, uACPI_EC_SMBus.SMB_ADDR, uACPI_EC_SMBus.SMB_CMD, uACPI_EC_SMBus.SMB_DATA, 0));
 }
 
 /*
@@ -785,100 +775,19 @@ void RetWSelectorACK(void)
 }
 #endif
 
-/*
- * Read EC RAM command
- */
-void Hook_Acpi_Cmd73_Data(void)
-//void oem_acpi_cmd_73_read_ec_ram(void)
-{
-	if (PM1Step == 1)
-	{
-		SendFromAcpi(Hook_ReadMapECSpace(PM1Data));
-	}
-
-	u8Mfg_RSOC = (PM1Data & 0x7F);
-	u8Mfg_RSOC |= 0x80;
-}
-
-void Hook_Acpi_Cmd97_Data(void)
-{
-	if (PM1Step == 1)
-	{
-		switch (PM1Data)
-		{
-		case 0x01:
-			break;
-
-		case 0x02:
-			break;
-
-		case 0x03:
-			break;
-
-		case 0x04:
-			SET_MASK(u8KBLed_Event,TP_work_onoff);
-			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
-			u8KBLed_Timer = 0;
-			break;
-
-		case 0x05:
-			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
-			break;
-
-		default:
-			break;
-		}
-	}
-}
-
-
 
 /*
- * @subroutine - Hook_62Port
- * @function - The hook function of 62 port data
- * @upstream - By call
- * @input    - p_PM1Cmd
- * @return   - None
- * @note     - PM1Step != 0x00 is necessary.
+ * Command 55H :
  */
-void Hook_62Port(UINT8 p_PM1Cmd)
-{
-	EC6266_RamDebug(0x62);
-	EC6266_RamDebug(PM1Data);
-
-	switch (p_PM1Cmd)
-	{
-	case 0x92:
-		ACPI_Cmd_92Data();
-		break;
-
-	case 0x93:
-		ACPI_Cmd_93Data();
-		break;
-
-	case 0x97:
-		Hook_Acpi_Cmd97_Data();
-		break;
-
-	case 0x73 :
-		Hook_Acpi_Cmd73_Data();
-		//oem_acpi_cmd_73_read_ec_ram();
-		break;
-	}
-}
-
-/*
- * Handle ACPI command 55 -
- */
-void Hook_Acpi_Cmd55(void)
+void ACPI_Cmd_55(void)
 {
 	PM1DO=0xFA;
 }
 
 /*
- * Handle ACPI command 5B - In OOBE state
+ * Command 5BH : In OOBE state
  */
-void Hook_Acpi_Cmd5B_OOBE(void)
+void ACPI_Cmd_5B_OOBE(void)
 {
 	/*
 	 * set OOBE flag when force on keyboard back light in OOBE!!
@@ -897,19 +806,19 @@ void Hook_Oem_5X_Command(UINT8 acpi_cmd)
 	switch (acpi_cmd & 0x0F)
 	{
 	case 0x05 :
-		Hook_Acpi_Cmd55();
+		ACPI_Cmd_55();
 		break;
 
 	case 0x0B :
-		Hook_Acpi_Cmd5B_OOBE();
+		ACPI_Cmd_5B_OOBE();
 		break;
 	}
 }
 
 /*
- * Handle ACPI command 70 - Enter Lid Debug Mode
+ * Command 70H : Enter Lid Debug Mode
  */
-void Hook_Acpi_Cmd70_Enter_Lid_Debug(void)
+void ACPI_Cmd_70_Enter_Lid_Debug(void)
 {
 	SET_MASK(u8Uni_Status,lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
@@ -932,9 +841,9 @@ void Hook_Acpi_Cmd70_Enter_Lid_Debug(void)
 }
 
 /*
- * Handle ACPI command 71 - Exit Lid Debug mode and configure by lid status
+ * Command 71H : Exit Lid Debug mode and configure by lid status
  */
-void Hook_Acpi_Cmd71_Exit_Lid_Debug(void)
+void ACPI_Cmd_71_Exit_Lid_Debug(void)
 {
 	/* make sure if Enable LID function will send Qevent to notify O.S */
 	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
@@ -971,6 +880,25 @@ void Hook_Acpi_Cmd71_Exit_Lid_Debug(void)
 }
 
 /*
+ * Command 73H : setup battery capacity of factory test
+ */
+void ACPI_Cmd_73(void)
+{
+	PM1Step = 0x01;
+}
+
+void ACPI_Cmd_73Data(void)
+{
+	if (PM1Step == 1)
+	{
+		SendFromAcpi(Hook_ReadMapECSpace(PM1Data));
+	}
+
+	u8Mfg_RSOC = (PM1Data & 0x7F);
+	u8Mfg_RSOC |= 0x80;
+}
+
+/*
  * Handle ACPI command 7X
  */
 void hook_oem_7x_command(UINT8 acpi_cmd)
@@ -978,19 +906,23 @@ void hook_oem_7x_command(UINT8 acpi_cmd)
 	switch (acpi_cmd & 0x0F)
 	{
 	case 0x00 :
-		Hook_Acpi_Cmd70_Enter_Lid_Debug();
+		ACPI_Cmd_70_Enter_Lid_Debug();
 		break;
 
 	case 0x01 :
-		Hook_Acpi_Cmd71_Exit_Lid_Debug();
+		ACPI_Cmd_71_Exit_Lid_Debug();
+		break;
+
+	case 0x03 :
+		ACPI_Cmd_73();
 		break;
 	}
 }
 
 /*
- * Handle ACPI command 84
+ * Command 84H :
  */
-void Hook_Acpi_Cmd84(void)
+void ACPI_Oem_Cmd_84(void)
 {
 	/*
 	MRESET_OFF();
@@ -1003,17 +935,17 @@ void Hook_Acpi_Cmd84(void)
 }
 
 /*
- * Handle ACPI command 85 : Disable intel ME
+ * Command 85H : Disable intel ME
  */
-void Hook_Acpi_Cmd85_Disable_Intel_ME(void)
+void ACPI_Cmd_85_Disable_Intel_ME(void)
 {
 	BRAM[62] = 0x55;            /* Disable ME function */
 }
 
 /*
- * Hook oem command 0x86 - enter ACPI OS mode
+ * Command 86H - enter ACPI OS mode
  */
-void Hook_Acpi_Cmd86_Enter_Acpi(void)
+void ACPI_Cmd_86_Enter_Acpi(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x86);
@@ -1023,24 +955,35 @@ void Hook_Acpi_Cmd86_Enter_Acpi(void)
 	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;
 	 */
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	u8KBDisable_InitCount = 40;
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
+#else
+	/* PLATFORM_ID == AMD_PLATFORM */
+	InitThermalTable1();
+	InitThermalTable2();
+	SetupSystemPowerState(PState_Cmd_86H);
+	OcpLevelService(DPL1_UpdateCurrPS);
 #endif
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
 	MUTE_LED_CNTL_EC_ON();
 #endif
+#if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
+#endif
 }
 
 /*
- * Hook oem command 0x87 - exit ACPI OS mode
+ * Command 87H - exit ACPI OS mode
  */
-void Hook_Acpi_Cmd87_Exit_Acpi(void)
+void ACPI_Cmd_87_Exit_Acpi(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x87);
@@ -1052,9 +995,9 @@ void Hook_Acpi_Cmd87_Exit_Acpi(void)
 }
 
 /*
- * Hook oem command 0x89 - EC Software Mirror
+ * Command 89H - EC Software Mirror
  */
-void Hook_Acpi_Cmd89_Soft_Mirror(void)
+void ACPI_Cmd_89_Soft_Mirror(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x89);
@@ -1062,9 +1005,9 @@ void Hook_Acpi_Cmd89_Soft_Mirror(void)
 }
 
 /*
- * Hook oem command 0x8A - EC cold start test
+ * Command 8AH - EC cold start test
  */
-void Hook_Acpi_Cmd8A_Coldboot(void)
+void ACPI_Cmd_8A_Coldboot(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8A);
@@ -1073,9 +1016,9 @@ void Hook_Acpi_Cmd8A_Coldboot(void)
 }
 
 /*
- * Hook oem command 0x8A - EC normal shutdowm test
+ * Command 8AH - EC normal shutdowm test
  */
-void Hook_Acpi_Cmd8B_EC_Shutdown(void)
+void ACPI_Cmd_8B_EC_Shutdown(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8B);
@@ -1085,10 +1028,10 @@ void Hook_Acpi_Cmd8B_EC_Shutdown(void)
 }
 
 /*
- * Hook oem command 0x8C - EC watchdog reboot test
+ * Command 8CH - EC watchdog reboot test
  * Flow : S0 -> S5 -> watchdog -> restart (S0)
  */
-void Hook_Acpi_Cmd8C_Watchdog_Reboot(void)
+void ACPI_Cmd_8C_Watchdog_Reboot(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8C);
@@ -1101,10 +1044,10 @@ void Hook_Acpi_Cmd8C_Watchdog_Reboot(void)
 }
 
 /*
- * Hook oem command 0x8D - EC watchdog shutdowm test
+ * Command 8DH - EC watchdog shutdowm test
  * Flow : S0 -> S5 -> watchdog
  */
-void Hook_Acpi_Cmd8D_Sleepboot(void)
+void ACPI_Cmd_8D_Sleepboot(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8D);
@@ -1114,9 +1057,9 @@ void Hook_Acpi_Cmd8D_Sleepboot(void)
 }
 
 /*
- * Hook oem command 0x8E - Enable SMBUS debug mode
+ * Command 8EH - Enable SMBUS debug mode
  */
-void Hook_Acpu_Cmd8E_Smbus_Debug(void)
+void ACPI_Cmd_8E_Smbus_Debug(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8E);
@@ -1124,9 +1067,9 @@ void Hook_Acpu_Cmd8E_Smbus_Debug(void)
 }
 
 /*
- * Hook oem command 0x8E - Disable SMBUS debug mode
+ * Command 8FH - Disable SMBUS debug mode
  */
-void Hook_Acpi_Cmd8F_Exit_Smbus_Debug(void)
+void ACPI_Cmd_8F_Exit_Smbus_Debug(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8F);
@@ -1138,55 +1081,55 @@ void hook_oem_8x_command(UINT8 acpi_cmd)
 	switch (acpi_cmd & 0x0F)
 	{
 	case 0x04 :
-		Hook_Acpi_Cmd84();
+		ACPI_Oem_Cmd_84();
 		break;
 
 	case 0x05 :
-		Hook_Acpi_Cmd85_Disable_Intel_ME();
+		ACPI_Cmd_85_Disable_Intel_ME();
 		break;
 
 	case 0x06 :
-		Hook_Acpi_Cmd86_Enter_Acpi();
+		ACPI_Cmd_86_Enter_Acpi();
 		break;
 
 	case 0x07 :
-		Hook_Acpi_Cmd87_Exit_Acpi();
+		ACPI_Cmd_87_Exit_Acpi();
 		break;
 
 	case 0x09 :
-		Hook_Acpi_Cmd89_Soft_Mirror();
+		ACPI_Cmd_89_Soft_Mirror();
 		break;
 
 	case 0x0A :
-		Hook_Acpi_Cmd8A_Coldboot();
+		ACPI_Cmd_8A_Coldboot();
 		break;
 
 	case 0x0B :
-		Hook_Acpi_Cmd8B_EC_Shutdown();
+		ACPI_Cmd_8B_EC_Shutdown();
 		break;
 
 	case 0x0C :
-		Hook_Acpi_Cmd8C_Watchdog_Reboot();
+		ACPI_Cmd_8C_Watchdog_Reboot();
 		break;
 
 	case 0x0D :
-		Hook_Acpi_Cmd8D_Sleepboot();
+		ACPI_Cmd_8D_Sleepboot();
 		break;
 
 	case 0x0E :
-		Hook_Acpu_Cmd8E_Smbus_Debug();
+		ACPI_Cmd_8E_Smbus_Debug();
 		break;
 
 	case 0x0F :
-		Hook_Acpi_Cmd8F_Exit_Smbus_Debug();
+		ACPI_Cmd_8F_Exit_Smbus_Debug();
 		break;
 	}
 }
 
 /*
- * oem command 0x94 : Turn Fan Full on
+ * Command 94H : Turn Fan Full on
  */
-void Hook_Acpi_Cmd94_Turn_Full_Fans(void)
+void ACPI_Cmd_94_Turn_Full_Fans(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x94);
@@ -1195,9 +1138,9 @@ void Hook_Acpi_Cmd94_Turn_Full_Fans(void)
 }
 
 /*
- * oem command 0x95 : APU initialize done (AMD platform)
+ * Command 95H : APU initialize done (AMD platform)
  */
-void Hook_Acpi_Cmd95_Apu_Init(void)
+void ACPI_Cmd_95_Apu_Init(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x95);
@@ -1205,19 +1148,51 @@ void Hook_Acpi_Cmd95_Apu_Init(void)
 }
 
 /*
- * oem command 0x97 :
+ * Command 97H : Enable/Disable Touchpad function
  */
-void Hook_Acpi_Cmd97(void)
+void ACPI_Cmd_97(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x97);
 	PM1Step = 0x01;
 }
 
+void ACPI_Cmd_97Data(void)
+{
+	if (PM1Step == 1)
+	{
+		switch (PM1Data)
+		{
+		case 0x01:
+			break;
+
+		case 0x02:
+			break;
+
+		case 0x03:
+			break;
+
+		case 0x04:
+			SET_MASK(u8KBLed_Event,TP_work_onoff);
+			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
+			u8KBLed_Timer = 0;
+			break;
+
+		case 0x05:
+			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);
+			break;
+
+		default:
+			break;
+		}
+	}
+}
+
+
 /*
- * oem command 0x98 : write HW protection of
+ * Command 98H : write HW protection of
  */
-void Hook_Acpi_Cmd98_HW_Protect(void)
+void ACPI_Cmd_98_HW_Protect(void)
 {
 #ifdef HP_WRITE_PROTECT
 	HLPC_WriteProtect3();
@@ -1229,9 +1204,9 @@ void Hook_Acpi_Cmd98_HW_Protect(void)
 }
 
 /*
- * oem command 0x9A : enable ship mode
+ * Command 9AH : enable ship mode
  */
-void Hook_Acpi_Cmd9A_Enable_Ship_Mode(void)
+void ACPI_Cmd_9A_Enable_Ship_Mode(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x9A);
@@ -1243,9 +1218,9 @@ void Hook_Acpi_Cmd9A_Enable_Ship_Mode(void)
 }
 
 /*
- * oem command 0x9B : battery disable ship mode
+ * Command 9BH : battery disable ship mode
  */
-void Hook_Acpi_Cmd9B_Disable_Ship_Mode(void)
+void ACPI_Cmd_9B_Disable_Ship_Mode(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x9B);
@@ -1255,9 +1230,9 @@ void Hook_Acpi_Cmd9B_Disable_Ship_Mode(void)
 }
 
 /*
- * oem command 0x9C : battery enter ship mode
+ * Command 9CH : battery enter ship mode
  */
-void Hook_Acpi_Cmd9C_Enter_Ship_Mode(void)
+void ACPI_Cmd_9C_Enter_Ship_Mode(void)
 {
 	/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
 	EC6266_RamDebug(0x66);
@@ -1283,31 +1258,31 @@ void hook_oem_9x_command(UINT8 acpi_cmd)
 		break;
 
 	case 0x04 :
-		Hook_Acpi_Cmd94_Turn_Full_Fans();
+		ACPI_Cmd_94_Turn_Full_Fans();
 		break;
 
 	case 0x05 :
-		Hook_Acpi_Cmd95_Apu_Init();
+		ACPI_Cmd_95_Apu_Init();
 		break;
 
 	case 0x07 :
-		Hook_Acpi_Cmd97();
+		ACPI_Cmd_97();
 		break;
 
 	case 0x08 :
-		Hook_Acpi_Cmd98_HW_Protect();
+		ACPI_Cmd_98_HW_Protect();
 		break;
 
 	case 0x0A :
-		Hook_Acpi_Cmd9A_Enable_Ship_Mode();
+		ACPI_Cmd_9A_Enable_Ship_Mode();
 		break;
 
 	case 0x0B :
-		Hook_Acpi_Cmd9B_Disable_Ship_Mode();
+		ACPI_Cmd_9B_Disable_Ship_Mode();
 		break;
 
 	case 0x0C :
-		Hook_Acpi_Cmd9C_Enter_Ship_Mode();
+		ACPI_Cmd_9C_Enter_Ship_Mode();
 		break;
 	}
 }
@@ -1318,9 +1293,9 @@ void hook_oem_9x_command(UINT8 acpi_cmd)
 
 #if (HP_BAT_SAFETY_SUPPORT)
 /*
- * oem command 0xB4 : battery safy charging lock function
+ * Command B4H : battery safy charging lock function
  */
-void Hook_Acpi_CmdB4_Bat_Safy_Charge(void)
+void ACPI_Cmd_B4_Bat_Safy_Charge(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xB4);
@@ -1341,7 +1316,7 @@ void hook_oem_Bx_command(UINT8 acpi_cmd)
 #if (HP_BAT_SAFETY_SUPPORT)
 
 	case 0x04 :
-		Hook_Acpi_CmdB4_Bat_Safy_Charge();
+		ACPI_Cmd_B4_Bat_Safy_Charge();
 		break;
 #endif /* (HP_BAT_SAFETY_SUPPORT) */
 
@@ -1352,9 +1327,9 @@ void hook_oem_Bx_command(UINT8 acpi_cmd)
 }
 
 /*
- * oem command 0xC0 : MCU update
+ * Command C0H : MCU update
  */
-void oem_acpi_cmd_C0_mcu_update(void)
+void ACPI_Cmd_C0_mcu_update(void)
 {
 }
 
@@ -1366,15 +1341,15 @@ void hook_oem_Cx_command(UINT8 acpi_cmd)
 	switch (acpi_cmd & 0x0F)
 	{
 	case 0x00 :
-		oem_acpi_cmd_C0_mcu_update();
+		ACPI_Cmd_C0_mcu_update();
 		break;
 	}
 }
 
 /*
- * oem command 0xD8 : BIOS flash update
+ * Command D8H : BIOS flash update
  */
-void Hook_Acpi_CmdD8_BIOS_Update(void)
+void ACPI_Cmd_D8_BIOS_Update(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xD8);
@@ -1384,9 +1359,9 @@ void Hook_Acpi_CmdD8_BIOS_Update(void)
 }
 
 /*
- * oem command 0xDD : BIOS ESCD flash update
+ * Command DDH : BIOS ESCD flash update
  */
-void Hook_Acpi_CmdDD_BIOS_ESCD_Update(void)
+void ACPI_Cmd_DD_BIOS_ESCD_Update(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDD);
@@ -1396,9 +1371,9 @@ void Hook_Acpi_CmdDD_BIOS_ESCD_Update(void)
 }
 
 /*
- * oem command 0xDE : Turn off Touch screen module power
+ * Command DEH : Turn off Touch screen module power
  */
-void Hook_Acpi_CmdDE_Touchpad_Disable(void)
+void ACPI_Cmd_DE_Touchpad_Disable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
@@ -1407,9 +1382,9 @@ void Hook_Acpi_CmdDE_Touchpad_Disable(void)
 }
 
 /*
- * oem command 0xDF : Turn on Touch screen module power
+ * Command DFH : Turn on Touch screen module power
  */
-void Hook_Acpi_CmdDF_Touchpad_Enable(void)
+void ACPI_Cmd_DF_Touchpad_Enable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
@@ -1425,7 +1400,7 @@ void hook_oem_Dx_command(UINT8 acpi_cmd)
 	switch (acpi_cmd & 0x0F)
 	{
 	case 0x08 :
-		Hook_Acpi_CmdD8_BIOS_Update();
+		ACPI_Cmd_D8_BIOS_Update();
 		break;
 
 	case 0x0C :
@@ -1433,15 +1408,15 @@ void hook_oem_Dx_command(UINT8 acpi_cmd)
 		break;
 
 	case 0x0D :
-		Hook_Acpi_CmdDD_BIOS_ESCD_Update();
+		ACPI_Cmd_DD_BIOS_ESCD_Update();
 		break;
 
 	case 0x0E :
-		Hook_Acpi_CmdDE_Touchpad_Disable();
+		ACPI_Cmd_DE_Touchpad_Disable();
 		break;
 
 	case 0x0F :
-		Hook_Acpi_CmdDF_Touchpad_Enable();
+		ACPI_Cmd_DF_Touchpad_Enable();
 		break;
 	}
 }
@@ -1510,6 +1485,40 @@ void Hook_66Port(UINT8 p_PM1Cmd)
 }
 
 /*
+ * @subroutine - Hook_62Port
+ * @function - The hook function of 62 port data
+ * @upstream - By call
+ * @input    - p_PM1Cmd
+ * @return   - None
+ * @note     - PM1Step != 0x00 is necessary.
+ */
+void Hook_62Port(UINT8 p_PM1Cmd)
+{
+	EC6266_RamDebug(0x62);
+	EC6266_RamDebug(PM1Data);
+
+	switch (p_PM1Cmd)
+	{
+	case 0x92:
+		ACPI_Cmd_92Data();
+		break;
+
+	case 0x93:
+		ACPI_Cmd_93Data();
+		break;
+
+	case 0x97:
+		ACPI_Cmd_97Data();
+		break;
+
+	case 0x73 :
+		ACPI_Cmd_73Data();
+		break;
+	}
+}
+
+
+/*
  * System shutdown  FIFO, to store 8 shutdown for debugging
  */
 void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
@@ -1530,8 +1539,14 @@ void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
 /*
  * ACPI Write ECRAM 0x95 to reload Thermal table
  */
-void Hook_Setup_95_reg(void)
+void Hook_95_ThermalMode(void)
 {
+#if (HP_GAMING_MODEL)
+	SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SetupSystemPowerState(PState_WrECRAM_95H);
+#endif
 	InitThermalTable1();
 	InitThermalTable2();
 	EC6266_RamDebug(0x95);
@@ -1540,7 +1555,7 @@ void Hook_Setup_95_reg(void)
 /*
  * ACPI Write ECRAM 0xA1 to confirm CPU Tjmax
  */
-void Hook_Setup_A1_reg(void)
+void Hook_A1_CpuType(void)
 {
 	CheckCPUTjmaxID();
 }
@@ -1548,7 +1563,7 @@ void Hook_Setup_A1_reg(void)
 /*
  * ACPI Write ECRAM 0xA7 to reload thermal table and HW shotdown protect
  */
-void Hook_Setup_A7_reg(void)
+void Hook_A7_MultiSku(void)
 {
 	InitThermalTable1();
 	InitThermalTable2();
@@ -1564,7 +1579,7 @@ void Hook_Setup_A7_reg(void)
 /*
  * ACPI Write ECRAM 0xA8 to ????
  */
-void Hook_Setup_A8_reg(void)		// [CHECKED]
+void Hook_A8_McppWA(void)		// [CHECKED]
 {
 	if (IS_MASK_SET(u8Mcpp_Wa, autopoweron_in_s5))
 	{
@@ -1578,7 +1593,7 @@ void Hook_Setup_A8_reg(void)		// [CHECKED]
  * The ECRAM 0xAA use to display on/off for M.S UUID Function #3 (display off)
  * and Function #4 (display on)
  */
-void Hook_Setup_AA_reg(void)
+void Hook_AA_HP_WNI(void)
 {
 	if (IS_MASK_SET(u8HP_WMI0,sys_screen_on))
 	{
@@ -1622,7 +1637,9 @@ void Hook_Setup_AA_reg(void)
 		InitThermalTable1();
 		InitThermalTable2();
 		OcpLevelService(DPL1_UpdateCurrPS);
+#if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
+#endif
 #else
 #ifdef HP_CONNECTEDSTANDBY
 
@@ -1646,7 +1663,7 @@ void Hook_Setup_AA_reg(void)
  * The ECRAM 0xCA use to display on/off for M.S UUID Function #5 (lowest power
   * state entry) and Function #6 (lowest power state exit)
  */
-void Hook_Setup_CA_reg(void)
+void Hook_CA_MsUuidF56(void)
 {
 #if (PLATFORM_ID==AMD_PLATFORM)
 
@@ -1683,9 +1700,9 @@ void Hook_Setup_CA_reg(void)
 }
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-void Hook_Setup_29_reg(void)
+void Hook_29_PL1_SPL(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1698,9 +1715,9 @@ void Hook_Setup_29_reg(void)
 #endif
 }
 
-void Hook_Setup_2A_reg(void)
+void Hook_2A_PL2_sPPT(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1713,9 +1730,9 @@ void Hook_Setup_2A_reg(void)
 #endif
 }
 
-void Hook_Setup_2B_reg(void)
+void Hook_2B_PL4_fPPT(void)
 {
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 	apml_WACnt1=2;
 #else
 
@@ -1728,13 +1745,13 @@ void Hook_Setup_2B_reg(void)
 #endif
 }
 #else
-void Hook_Setup_29_reg(void)
+void Hook_29_PL1_SPL(void)
 {
 }
-void Hook_Setup_2A_reg(void)
+void Hook_2A_PL2_sPPT(void)
 {
 }
-void Hook_Setup_2B_reg(void)
+void Hook_2B_PL4_fPPT(void)
 {
 }
 #endif
@@ -1742,7 +1759,7 @@ void Hook_Setup_2B_reg(void)
 /*
  * ACPI Write ECRAM 0x50 to ????
  */
-void Hook_Setup_50_reg(void)
+void Hook_50_PlatformControl(void)
 {
 	if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
 	{
@@ -1752,7 +1769,7 @@ void Hook_Setup_50_reg(void)
 /*
  * ACPI Write ECRAM 0x43 to clear GPU temperature read Error
  */
-void Hook_Setup_43_reg(void)
+void Hook_43_GPUControl(void)
 {
 	if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
 	{
@@ -1775,7 +1792,7 @@ void Hook_Setup_AE_reg(void)
 /*
  * ACPI Write ECRAM 0x68 to setup PD 2/4 Lane Hi-Resolution mode in PD
  */
-void Hook_Setup_68_reg(void)
+void Hook_68_PDHiResMode(void)
 {
 #if (TYPEC_PD_SUPPORT)
 
@@ -1811,7 +1828,7 @@ void Hook_Setup_68_reg(void)
 /*
  * ACPI Write ECRAM 0xF9 to setup HW thermal protect mode in Normal/factory
  */
-void Hook_Setup_F9_reg(void)
+void Hook_F9_BIOSMode(void)
 {
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
@@ -1836,7 +1853,7 @@ void Hook_Setup_C8_reg(void)
 /*
  * ACPI Write ECRAM 0xC8 to setup Smart Adapter ID
  */
-void Hook_Setup_EC_reg(void)
+void Hook_EC_HpAdapterId(void)
 {
 #if (TYPEC_PD_CHARGER)
 	//u8Suitable_Adapter_Id = X3x_DefaultSystemPower; //X38 90W
@@ -1848,14 +1865,14 @@ void Hook_Setup_EC_reg(void)
 /*
  * ACPI Write ECRAM 0xF2 to
  */
-void Hook_Setup_F2_reg(void)
+void Hook_F2_DeviceControl(void)
 {
 }
 
 /*
  * ACPI Write ECRAM 0x54 to reload thermal table, HW protect and TDP
  */
-void Hook_Setup_54_reg(void)
+void Hook_54_GPUId(void)
 {
 	InitThermalTable1();
 	InitThermalTable2();
@@ -1871,25 +1888,11 @@ void Hook_Setup_54_reg(void)
 /*
  * ACPI Write ECRAM 0x53 to reload thermal table, HW protect and TDP
  */
-void Hook_Setup_53_reg(void)
+void Hook_53_CPUId(void)
 {
-	/*
-	 * Added W/A to correct suitable smart adapter ID for RPL-U 15W as RPL-P/U use the same board ID.
-	 */
-	if (((u8Board_Id == RPL_CPU_RTK_PD_UMA) || (u8Board_Id == RPL_CPU_CC_LOGIC_UMA)) && (u8CPU_ID == 0x01))
-	{
-		if (u8Suitable_Adapter_Id != ADP_BARL_45W)
-		{
-			u8Suitable_Adapter_Id = ADP_BARL_45W;
-
-			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
-			{
-				u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
-				SetBarrelAdpOCP();
-			}
-		}
-	}
-
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	WABoardIdOverWrite();
+#endif
 	InitThermalTable1();
 	InitThermalTable2();
 	EC6266_RamDebug(0x53);
@@ -1938,7 +1941,7 @@ void Handle_MM_ECRAM(void)
 /*
  * ACPI Write ECRAM 0x9F to Clear Fan Error Count
  */
-void Hook_Setup_9F_reg(void)
+void Hook_9F_AlertMsg(void)
 {
 	/* Need BIOS to read u8Fan_AlertMsg status and then write clear this ECRAM */
 	/* Clear the number of consecutive errors */

@@ -63,8 +63,8 @@ extern void ProcessSystemErrorLED(void);
 #define low_nible_on        4
 #define low_nible_off       5
 #define interval_time_20    6
-extern void SetSystemErrorLEDPattern(UINT8 pattern);
-extern void Cmd81_6A_SetSystemErrorLEDPattern(void);
+extern void SystemErrorLEDPatternEx(UINT8 pattern);
+extern void Hook_6A_SystemErrorLEDPattern(void);
 extern void S0_SXTurnOffLED(void);
 extern void LED_DimmingMode_Enable(void);
 extern void LED_DimmingMode_Disable(void);

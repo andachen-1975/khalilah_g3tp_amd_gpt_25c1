@@ -13,7 +13,7 @@
 #define OEM_PEAKSHIFT_H
 
 extern void InitPeakShiftData(void);
-extern void SetPeakShiftData(void);
+extern void Hook_DA_PeakShiftData(void);
 extern void GetPeakShiftState(void);
 extern UINT8 CheckPeakShiftBatLow(void);
 

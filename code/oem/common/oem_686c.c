@@ -28,42 +28,44 @@
 #endif
 
 /*
- * Do hook function when write EC ram Space
+ * Do Hook function when write EC ram Space by ACPI
+ * command  81H
  */
 const sECRamSS asPm2ECRamSS[] =
 {
-	{&u8Sys_Err_Led,          	Cmd81_6A_SetSystemErrorLEDPattern   },
-	{&u8PsTime_DataIndex,  		SetPeakShiftData                    },
-	{&u8BIOS_Cmd,             	DisablePowerButton                  },
+	{&u8Sys_Err_Led,          	Hook_6A_SystemErrorLEDPattern   },
+	{&u8PsTime_DataIndex,  		Hook_DA_PeakShiftData           },
+	{&u8BIOS_Cmd,             	Hook_E5_DisablePowerButton      },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
-	{&u8BAT1_Info_Cmd,         	Bat1Information                     },
+	{&u8BAT1_Info_Cmd,         	Hook_AB_Bat1Information         },
 #endif
-	{&u8Sys_Ctrl5,          	Hook_Setup_A1_reg                   },
-	{&u8Thermal_Mode,       	Hook_Setup_95_reg                   },
-	{&u8Sys_Ctrl1,         		Hook_Setup_68_reg                   },
+	{&u8Sys_Ctrl5,          	Hook_A1_CpuType                 },
+	{&u8Thermal_Mode,       	Hook_95_ThermalMode             },
+	{&u8Sys_Ctrl2,         		Hook_68_PDHiResMode             },
 #if (NVIDIA_DB20_SUPPORT)
 #if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_NV_SPL,          	Hook_Setup_29_reg                   },
-	{&u8WMI_NV_sPPT,       		Hook_Setup_2A_reg                   },
-	{&u8WMI_NV_fPPT,         	Hook_Setup_2B_reg                   },
+	{&u8WMI_NV_SPL,          	Hook_29_PL1_SPL                 },
+	{&u8WMI_NV_sPPT,       		Hook_2A_PL2_sPPT                },
+	{&u8WMI_NV_fPPT,         	Hook_2B_PL4_fPPT                },
 #endif
 #endif
-#if (HP_OGH_SUPPORT)
+#if (HP_GAMING_MODEL)
 #if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_OGH_SPL,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_OGH_sPPT,           Hook_Setup_2A_reg                  	},
-	{&u8WMI_OGH_fPPT,           Hook_Setup_2B_reg                  	},
+	{&u8WMI_OGH_SPL,           	Hook_29_PL1_SPL                 },
+	{&u8WMI_OGH_sPPT,           Hook_2A_PL2_sPPT                },
+	{&u8WMI_OGH_fPPT,           Hook_2B_PL4_fPPT                },
 #else
-	{&u8WMI_OGH_PL1,           	Hook_Setup_29_reg                  	},
-	{&u8WMI_OGH_PL2,           	Hook_Setup_2A_reg                  	},
-	{&u8WMI_OGH_PL4,           	Hook_Setup_2B_reg                  	},
+	{&u8WMI_OGH_PL1,           	Hook_29_PL1_SPL                 },
+	{&u8WMI_OGH_PL2,           	Hook_2A_PL2_sPPT                },
+	{&u8WMI_OGH_PL4,           	Hook_2B_PL4_fPPT                },
 #endif
 #endif
-
+	{&u8Host_CS_Flag,        	Hook_CA_MsUuidF56               },
+	//	{&u8BIOS_DDS_PWM, 			Hook_B8_DDS_PWM			},
 };
 
 /*
- * Command 0x81 - Hook EC Write ECRAM function
+ * Command  81H : Hook EC Write ECRAM function
  * Execute Hook_function when table address equal ECRAM address
  */
 void PM2WriteECRamSpecialFunc(UINT8 *xdptr)
@@ -83,29 +85,30 @@ void PM2WriteECRamSpecialFunc(UINT8 *xdptr)
 }
 
 /*
- * Read external ram Space
+ * Command 92H : Read EC memory (SRAM)
+ * B[1:0] = EC memory address
  */
-void PM2ReadExternalRam()
+void PM2ReadEcMemory()
 {
 	UINT16 u16_addr = 0;
 	u16_addr = ((PM2Data[1] << 8) + PM2Data[0]);
-	Tmp_XPntr = (UINT8 *)(EC_RAMBase + u16_addr);
-	PM2DO = *Tmp_XPntr;
+	PM2DO = *((UINT8 *)(EC_RAMBase + u16_addr));
 }
 
 /*
- * Write external ram Space
+ * Command 93H : Write EC memory (SRAM)
+ * B[2:1] = EC memory address
+ * B[0] = EC memory data
  */
-void PM2Write_External_Ram()
+void PM2WriteEcMemory()
 {
 	UINT16 u16_addr = 0;
 	u16_addr = ((PM2Data[2]<<8) + PM2Data[1]);
-	Tmp_XPntr=(UINT8 *)(EC_RAMBase + u16_addr);
-	*Tmp_XPntr=PM2Data[0];
+	*((UINT8 *)(EC_RAMBase + u16_addr))=PM2Data[0];
 }
 
 /*
- * Automation Protocol
+ * SIT automation test application report value
  */
 void AutomationReport(void)
 {
@@ -149,7 +152,7 @@ const UINT8 HotkeyIDTbl[]=
 };
 
 /*
- *
+ * SIT automation test application protocol
  */
 void AutoMationProtocol(void)
 {
@@ -189,29 +192,49 @@ void AutoMationProtocol(void)
 }
 
 /*
- * Handle 68/6C command 3x.
+ * Handle 68/6C command 3x for SIT automation test tools
  */
 
 /*
- * PM2 Command 0x30 : SIT test protocol
+ * Command 30H : SIT test protocol
+ * B[0] - SIT Value (cmd) of SIT test protocol
  */
-void Hook_686C_Cmd_30(void)
+void PM2_Cmd_30(void)
 {
 	PM2DataCount = 0x01;
 }
 
+void PM2_Cmd_30Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		u8SIT_Value = PM2Data[0];
+		AutoMationProtocol();
+	}
+}
+
 /*
- * PM2 Command 0x31 : auto mation
+ * Command 31H : auto mation application
+ * B[0] -
  */
-void Hook_686C_Cmd_31(void)
+void PM2_Cmd_31(void)
 {
 	PM2DataCount = 0x01;
 }
 
+void PM2_Cmd_31Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		u8Auto_Mation_Resume = PM2Data[0];
+		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
+	}
+}
+
 /*
- * PM2 Command 0x32 : Switch AC/DC mode
+ * Command 32H : Switch AC/DC mode
  */
-void Hook_686C_Cmd_32(void)
+void PM2_Cmd_32(void)
 {
 	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
@@ -250,958 +273,15 @@ void Hook_686C_Cmd_32(void)
 }
 
 /*
- * PM2 Command 0x33 : Check Pad button
+ * Command 33H : Check Pad button
+ * (no support)
  */
-void Hook_686C_Cmd_33(void)
+void PM2_Cmd_33(void)
 {
 	PM2DataCount = 0x01;
 }
 
-
-/*
- * Handle 68/6C command 5x.
- */
-
-/*
- * PM2 Command 0x55 :
- */
-void Hook_686C_Cmd_55(void)
-{
-	PM2DO = 0xFA;
-}
-
-/*
- * Handle 68/6C command 6x.
- */
-
-#if (HP_BAT_CARE_SUPPORT)
-/*
- * PM2 Command 0x60 : battery swelling issue and set full capacity
- */
-void Hook_686C_Cmd_60(void)
-{
-	PM2DataCount = 0x01;
-}
-#endif
-
-#if (BAT_CSP_SUPPORT)
-/*
- * PM2 Command 0x61 : battery CSP (Cell Swelling Protection) command
- */
-void Hook_686C_Cmd_61(void)
-{
-	PM2DataCount = 0x01;
-}
-#endif
-
-/*
- * Handle 68/6C command 7x.
- */
-
-/*
- * PM2 Command 0x70 : Emulation Lid Open
- */
-void Hook_686C_Cmd_70(void)
-{
-	SET_MASK(u8Uni_Status,lid_mpm_mode);
-	/* Set LID_Conrol to input pin */
-	LID_CONTROL_Open();
-
-	if ((SystemIsS0) && (Read_LID()))
-	{
-		/* system in S0 and LID is close */
-		CLEAR_MASK(u8Event_Status,evt_lid);
-		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
-		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		TS_ON_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
-		/* Enable TP wake */
-		TP_EN_OFF_High();
-		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
-	}
-}
-
-/*
- * PM2 Command 0x71 : Emulation Lid Close
- */
-void Hook_686C_Cmd_71(void)
-{
-	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
-
-	if ((SystemIsS0)&&(Read_LID()))
-	{
-		/* system in S0 and LID is close */
-		LID_CONTROL_Close();
-		/*Set the LID status is close. */
-		SET_MASK(u8Event_Status,evt_lid);
-		TS_ON_OFF();
-		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
-		/* disable TP */
-		TP_EN_OFF_Low();
-		/* 1: already send disable scan code. */
-		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
-	}
-	else
-	{
-		/* LID is open */
-		LID_CONTROL_Open();
-		CLEAR_MASK(u8Event_Status,evt_lid);
-		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
-		TS_ON_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
-		/* enable TP wake */
-		TP_EN_OFF_High();
-		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
-	}
-
-	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-}
-
-/*
- * PM2 Command 0x72 : enable factory default (66%) for target percentage
- */
-void Hook_686C_Cmd_72(void)
-{
-	u8Mfg_RSOC = 60;
-	u8Mfg_RSOC |= 0x80;
-}
-
-/*
- * PM2 Command 0x73 : enable factory setting for target percentage
- */
-void Hook_686C_Cmd_73(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0x74 : disable factory setting for target percentage
- */
-void Hook_686C_Cmd_74(void)
-{
-#if (BAT_CHARGER_SUPPORT)
-	u8Mfg_RSOC = 60;
-	u8Mfg_Charge_Flow = 0;
-	CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
-	SetChargerFlowState(PrepareCharge);
-#endif
-}
-
-#if (RTL_UPDATE_SUPPORT)
-/*
- * PM2 Command 0x75 :
- */
-void Hook_686C_Cmd_75(void)
-{
-	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_B_RETIMER_CMD_REG);
-	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_B_RETIMER_CMD_REG);
-	PD_I2C_Write_Buffer[2] = 0x00;
-	PD_I2C_Write_Buffer[3] = 0x01;
-
-	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,4,PD_I2C_Write_Buffer,0,0))
-	{
-		PM2DO = 0x99;
-	}
-	else
-	{
-		PM2DO = 0x66;
-	}
-}
-
-/*
- * PM2 Command 0x76 :
- */
-void Hook_686C_Cmd_76(void)
-{
-	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_CTRL_REG);
-	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_CTRL_REG);
-	PD_I2C_Write_Buffer[2] = 0x01;
-
-	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
-	{
-		PM2DO = 0x99;
-	}
-	else
-	{
-		PM2DO = 0x66;
-	}
-}
-
-/*
- * PM2 Command 0x77 :
- */
-void Hook_686C_Cmd_77(void)
-{
-	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_STS_REG);
-	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_STS_REG);
-
-	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,2,PD_I2C_Read_Buffer))
-	{
-		if (PD_I2C_Read_Buffer[0]&0x01)
-		{
-			PM2DO = 0x99;
-		}
-		else
-		{
-			PM2DO = 0x66;
-		}
-	}
-	else
-	{
-		PM2DO = 0x66;
-	}
-}
-
-/*
- * PM2 Command 0x78 :
- */
-void Hook_686C_Cmd_78(void)
-{
-	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_B_RETIMER_CMD_REG);
-	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_B_RETIMER_CMD_REG);
-	PD_I2C_Write_Buffer[2] = 0x00;
-	PD_I2C_Write_Buffer[3] = 0x00;
-
-	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,4,PD_I2C_Write_Buffer,0,0))
-	{
-		PM2DO = 0x99;
-	}
-	else
-	{
-		PM2DO = 0x66;
-	}
-
-	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_CTRL_REG);
-	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_CTRL_REG);
-	PD_I2C_Write_Buffer[2] = 0x00;
-
-	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
-	{
-		PM2DO = 0x99;
-	}
-	else
-	{
-		PM2DO = 0x66;
-	}
-}
-#endif
-
-/*
- * Handle 68/6C command 8x.
- */
-
-/*
- * PM2 Command 0x80 : Read EC RAM
- */
-void Hook_686C_Cmd_80(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0x81 : Write EC RAM
- */
-void Hook_686C_Cmd_81(void)
-{
-	PM2DataCount = 0x02;
-}
-
-/*
- * PM2 Command 0x86 : Enter ACPI-OS
- */
-void Hook_686C_Cmd_86(void)
-{
-	ResetSCIEvent();
-	SET_MASK(u8Sys_Ctrl1,acpi_os);
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_ON();
-#endif
-}
-
-/*
- * PM2 Command 0x87 : Exit ACPI-OS
- */
-void Hook_686C_Cmd_87(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x87);
-	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_OFF();
-#endif
-}
-
-/*
- * PM2 Command 0x89 : Enable EC code mirror
- */
-void Hook_686C_Cmd_89(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x89);
-	SET_MASK(u8EVT_Status1,EC_SW_Mirror);
-}
-
-/*
- * PM2 Command 0x8A : Cold-boot
- */
-void Hook_686C_Cmd_8A(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8A);
-	Oem_TriggerS0S5(SC_ACPICmd8A, TurnOffRVCC);
-	u8EC_Auto_Power_On = 1;
-}
-
-/*
- * PM2 Command 0x8B : Shutdown
- */
-void Hook_686C_Cmd_8B(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8B);
-	/*
-	 * when System run 8Bh command,
-	 * which can't support Lan/Rtc wake up, need turn S5_On.
-	 */
-	Oem_TriggerS0S5(SC_ACPICmd8B, TurnOffRVCC);
-}
-
-/*
- * PM2 Command 0x8C : Cold-boot with RTC reset
- */
-void Hook_686C_Cmd_8C(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8C);
-	BRAM[63]=0x55;
-	Oem_TriggerS0S5(SC_ACPICmd8C, TurnOffRVCC);
-	u8EC_WDT_Reset = 1;
-}
-
-/*
- * PM2 Command 0x8D : Cold-Reboot
- */
-void Hook_686C_Cmd_8D(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8D);
-	Oem_TriggerS0S5(SC_ACPICmd8D, TurnOffRVCC);
-	BRAM[63]=0x00;
-	u8EC_WDT_Reset = 1;
-}
-
-/*
- * PM2 Command 0x8E : Enable Smbus Utility
- */
-void Hook_686C_Cmd_8E(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8E);
-	SET_MASK(UtilityFlag, SMBusDebug);
-}
-
-/*
- * PM2 Command 0x8F : Disable Smbus Utility
- */
-void Hook_686C_Cmd_8F(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x8F);
-	CLEAR_MASK(UtilityFlag, SMBusDebug);
-}
-
-/*
- * Handle 68/6C command 9x.
- */
-
-/*
- * PM2 Command 0x92 : Oem function of reading EC external ram
- */
-void Hook_686C_Cmd_92(void)
-{
-	PM2DataCount = 0x02;
-}
-
-/*
- * PM2 Command 0x93 : Oem function of writing EC external ram
- */
-void Hook_686C_Cmd_93(void)
-{
-	PM2DataCount = 0x03;
-}
-
-/*
- * PM2 Command 0x94 : Turn on fan and enter EC flash
- */
-void Hook_686C_Cmd_94(void)
-{
-	Fan1FullOn();
-	Fan2FullOn();
-}
-
-/*
- * PM2 Command 0x95 : Enable TOP_SWAP function command!!
- */
-void Hook_686C_Cmd_95(void)
-{
-#if (EC_ROM_LOG_SUPPORT)
-	Oem_ReadECRomLog();
-	SPIBuffer[ECLOG_TOPSWAP_FLG] = 1;
-	Oem_SaveECRomLog();
-#endif
-}
-
-/*
- * PM2 Command 0x96 : Disable TOP_SWAP function command!!
- */
-void Hook_686C_Cmd_96(void)
-{
-#if (EC_ROM_LOG_SUPPORT)
-	Oem_ReadECRomLog();
-	SPIBuffer[ECLOG_TOPSWAP_FLG] = 0;
-	Oem_SaveECRomLog();
-#endif
-}
-
-/*
- * PM2 Command 0x97 : Aux multiplex mode
- */
-void Hook_686C_Cmd_97(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0x98 : HLPC protection function
- */
-void Hook_686C_Cmd_98(void)
-{
-#ifdef HP_WRITE_PROTECT
-	HLPC_WriteProtect3();
-	HLPC_WriteProtect2();
-	HLPC_WriteProtect1();
-	HLPC_WriteProtect0();
-	HLPC_LockProtectRelatedRegisters();
-#endif
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x98);
-}
-
-/*
- * PM2 Command 0x99 : hotkey ship mode command
- */
-void Hook_686C_Cmd_99(void)
-{
-#if (HP_BAT_SHIP_MODE_23C1)
-	/*
-	 * EC put the battery pack into ship mode immediately after confirm the action
-	 * (don't need to check AC status & battery capacity)
-	 */
-#else
-
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
-#endif
-	{
-		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
-		SET_MASK(u8BAT1_Status,bat_hotkey_shipmode);
-		u8BSHP_Control_Hotkey = Bat_Ship_mode_Start;
-	}
-}
-
-/*
- * PM2 Command 0x9A : battery enter ship mode command
- */
-void Hook_686C_Cmd_9A(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9A);
-#ifdef HP_BAT_SHIP_MODE
-	ShipMode_On();
-	/* SMBus error after exit ship mode */
-	SET_MASK(u8BAT1_Status,bat_shipmode_error);
-#endif
-}
-
-/*
- * PM2 Command 0x9B : battery exit ship mode command
- */
-void Hook_686C_Cmd_9B(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9B);
-#ifdef HP_BAT_SHIP_MODE
-	ShipMode_Off();
-#endif
-}
-
-/*
- * PM2 Command 0x9C : start battery enter ship mode command
- */
-void Hook_686C_Cmd_9C(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9C);
-#ifdef HP_BAT_SHIP_MODE
-	u8Bat_Ship_Step = Bat_Ship_mode_Start;
-#endif
-}
-
-/*
- * PM2 Command 0x9D : start battery enter storage mode command
- */
-void Hook_686C_Cmd_9D(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9D);
-	EC686C_RamDebug(u8BAT1_Rsoc);
-#if (EC_ROM_LOG_SUPPORT)
-	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
-#endif
-#ifdef HP_BAT_STORAGE_MODE
-	u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
-#endif  /* HP_BAT_STORAGE_MODE */
-}
-
-/*
- * PM2 Command 0x9E : stop battery enter storage mode command
- */
-void Hook_686C_Cmd_9E(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9E);
-#ifdef HP_BAT_STORAGE_MODE
-	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
-	SET_MASK(u8BSTG_Misc,Po68Cmd9E);
-#endif  /* HP_BAT_STORAGE_MODE */
-}
-
-/*
- * PM2 Command 0x9F : Store PD update in EC ROM log
- */
-void Hook_686C_Cmd_9F(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0x9F);
-#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT && EC_ROM_LOG_SUPPORT)
-	Oem_ReadECRomLog();
-	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
-	Oem_SaveECRomLog();
-	/* BRAM[53] == 1 to control PD reset time , EC power down before */
-	BRAM[53] = 0x01;
-#endif
-}
-
-/*
- * Handle 68/6C command Ax.
- */
-
-/*
- * PM2 Command 0xA0 : Read PD firmware version
- */
-void Hook_686C_Cmd_A0(void)
-{
-	PM2DataCount = 0x02;
-}
-
-/*
- * PM2 Command 0xA1 : Get Fan1 speed
- * transfer ITE fan speed value to CMIT fan speed value
- * For WMI 0x28 command
- * - (30h - Set Fan Target Tach Speed/Aah - Reset Test Values)
- */
-void Hook_686C_Cmd_A1(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0xA2 : Get Fan2 speed
- * transfer ITE fan speed value to CMIT fan speed value
- * For WMI 0x28 command
- * - (30h - Set Fan Target Tach Speed/Aah - Reset Test Values)
- */
-void Hook_686C_Cmd_A2(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0xA3 : Set CPU debug temperature
- * For WMI 0x28 command
- * - (20h - Set CPU Test Values/Aah - Reset Test Values)
- */
-void Hook_686C_Cmd_A3(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0xA4 : Get Fan1 Tachometer value
- * Transfer ITE Fan Tachometer value to CMIT value
- * For WMI 0x28 command (07h - Get Fan Tach Speeds)
- */
-void Hook_686C_Cmd_A4(void)
-{
-	UINT32 u32_temp;
-	UINT8 u8_tach_count;
-
-	if (u16Fan1_Speed == 0)
-	{
-		u8_tach_count = 0xFF;
-	}
-	else if (u16Fan1_Speed < 967)
-	{
-		/*
-		 * Lower than 967 will cause ctemp over 1 byte ( > 0xFF )
-		 * So force tach count = 0xFE which is lowest speed.
-		 */
-		u8_tach_count = 0xFE;
-	}
-	else
-	{
-		/*
-		 * tach count = 7864320 / 32 / rpm
-		 */
-		u32_temp = 7864320;
-		u8_tach_count = (UINT8)((u32_temp / 32) / u16Fan1_Speed);
-	}
-
-	PM2DO = u8_tach_count;
-}
-
-/*
- * PM2 Command 0xA5 : Get Fan2 Tachometer value
- * Transfer ITE Fan Tachometer value to CMIT value
- * For WMI 0x28 command (07h - Get Fan Tach Speeds)
- */
-void Hook_686C_Cmd_A5(void)
-{
-	UINT32 u32_temp;
-	UINT8 u8_tach_count;
-
-	if (u16Fan2_Speed == 0)
-	{
-		u8_tach_count = 0xFF;
-	}
-	else if (u16Fan2_Speed < 967)
-	{
-		/*
-		 * Lower than 967 will cause ctemp over 1 byte ( > 0xFF )
-		 * So force tach count = 0xFE which is lowest speed.
-		 */
-		u8_tach_count = 0xFE;
-	}
-	else
-	{
-		/*
-		 * tach count = 7864320 / 32 / rpm
-		 */
-		u32_temp = 7864320;
-		u8_tach_count = (UINT8)((u32_temp / 32) / u16Fan2_Speed);
-	}
-
-	PM2DO = u8_tach_count;
-}
-
-/*
- * PM2 Command 0xAE : LTE module power on
- */
-void Hook_686C_Cmd_AE(void)
-{
-	LTE_POWER_ON();
-}
-
-/*
- * PM2 Command 0xAF : LTE module power off
- */
-void Hook_686C_Cmd_AF(void)
-{
-	LTE_POWER_OFF();
-}
-
-/*
- * Handle 68/6C command Bx.
- */
-/*
- * PM2 Command 0xB0 : Enable MCPP WA
- */
-void Hook_686C_Cmd_B0(void)		// [CHECKED]
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0xB0);
-	SET_MASK(u8Mcpp_Wa, mcpp_en);
-	u8MCPP_WA_Time1 = 0;
-	u8MCPP_WA_Time2 = 0;
-}
-
-/*
- * PM2 Command 0xB1 : Disable MCPP WA
- */
-void Hook_686C_Cmd_B1(void)		// [CHECKED]
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0xB1);
-	CLEAR_MASK(u8Mcpp_Wa, mcpp_en);
-	u8MCPP_WA_Time1 = 0;
-	u8MCPP_WA_Time2 = 0;
-}
-
-/*
- * PM2 Command 0xB2 : Enable MCPP WA and set MCPP counter.
- */
-void Hook_686C_Cmd_B2(void)		// [CHECKED]
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0xB3 : MCPP reboot enable and set reboot time
- */
-void Hook_686C_Cmd_B3(void)		// [CHECKED]
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Command 0xB4 : MCPP reboot disable
- */
-void Hook_686C_Cmd_B4(void)		// [CHECKED]
-{
-	CLEAR_MASK(u8Mcpp_Wa, autopoweron_in_s5);
-}
-
-/*
- * PM2 Command 0xB5 : Read WLAN device status
- */
-void Hook_686C_Cmd_B5(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0x9F);
-
-	if (IS_MASK_SET(u8Device_Flag,wwan_status))
-	{
-		PM2DO = 0x01;           /* if wwan power on report 1 */
-	}
-	else
-	{
-		PM2DO = 0x00;           /* if wwan power off report 0 */
-	}
-}
-
-/*
- * PM2 Command 0xB6 :  For Factory to set thermistor shutdown point!
- */
-void Hook_686C_Cmd_B6(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0xB6);
-	PM2DataCount = 0x02;
-}
-
-/*
- * Handle 68/6C command Cx.
- */
-
-/*
- * PM2 Command 0xC0 : MCU update command
- */
-void Hook_686C_Cmd_C0(void)
-{
-}
-
-/*
- * Handle 68/6C command Dx.
- */
-/*
- * PM2 Command 0xD8 : BIOS update and turn on Fan for thermal issue
- */
-void Hook_686C_Cmd_D8(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0xD8);
-	Fan1FullOn();
-	Fan2FullOn();
-	RamProgram(0X6C, FlashBIOS);
-}
-
-/*
- * PM2 Command 0xD8 : ESCD update and turn on Fan for thermal issue
- */
-void Hook_686C_Cmd_DD(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0xDD);
-	DNBSWON_OFF();
-	u16PSW_Timer = T_PSWOFF;
-	RamProgram(0X6C, UpdateESCD);
-}
-
-/*
- * PM2 Command 0xDE : turn on power of touch screen
- */
-void Hook_686C_Cmd_DE(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0xDE);
-	TS_ON_OFF();
-	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
-}
-
-/*
- * PM2 Command 0xDF : turn off power of touch screen
- */
-void Hook_686C_Cmd_DF(void)
-{
-	EC686C_RamDebug(0x68);
-	EC686C_RamDebug(0xDF);
-	TS_ON_ON();
-	SET_MASK(u8Platform_Ctrl,touch_screem_en);
-}
-
-/*
- * Handle 68/6C command Ex.
- */
-
-/*
- * PM2 Command 0xE0 : Get UCSI Message from OPM (OS/BIOS)
- */
-#if (UCSI_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
-void Hook_686C_Cmd_E0(void)
-{
-	if (System_Pd_type !=IFX_PD)
-	{
-		return;
-	}
-
-	UCSI_TUNNEL_DEBUG(0x6C);
-	UCSI_TUNNEL_DEBUG(0xE0);
-	pPPM.E0cmd = 1;
-
-	if (IS_MASK_SET(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag))
-	{
-		if ((uEC_QEvent.SCI_Event_In_Index == SCI_Event_Out_Index))
-		{
-			CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
-		}
-	}
-}
-
-/*
- * PM2 Command 0xE1 :
- */
-void Hook_686C_Cmd_E1(void)
-{
-	if (System_Pd_type != IFX_PD)
-	{
-		return;
-	}
-
-	UCSI_TUNNEL_DEBUG(0x6C);
-	UCSI_TUNNEL_DEBUG(0xE1);
-	CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
-}
-#endif
-
-/*
- * PM2 Command 0xE8 : shutdown audio
- */
-void Hook_686C_Cmd_E8(void)
-{
-	EC686C_RamDebug(0x6C);
-	EC686C_RamDebug(0xE8);
-	VOLMUTE_OFF();
-}
-
-/*
- * PM2 Command 0xE9 : shutdown audio
- */
-void Hook_686C_Cmd_E9(void)
-{
-	PF_VOLMUTE_ON();
-}
-
-/*
- * Handle 68/6C command Fx.
- */
-
-/*
- * PM2 Command 0xF0 :
- */
-#if (I2C_TRANSFER_TUNNEL_SUPPORT)
-void Hook_686C_Cmd_F0(void)
-{
-	PM2DataCount = 0x01;
-}
-
-/*
- * PM2 Data 0xF0 : PD FW update enable / disable command
- */
-void Hook_686C_Cmd_F0Data(void)
-{
-	if (PM2DataCount == 0)
-	{
-		switch (PM2Data[0])
-		{
-#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT)
-
-		case PD_FW_UPDATE_START:
-			pd_fw_update_start_stop(TRUE);
-			break;
-
-		case PD_FW_UPDATE_STOP:
-			pd_fw_update_start_stop(FALSE);
-			break;
-
-		case READ_PD_DUAL_FW:
-			break;
-
-		case READ_PD_NEED_ENTER_STORAGE_MODE:
-			break;
-#endif
-		}
-	}
-}
-#endif
-
-/*
- * Handle 68/6C Data.
- */
-
-/*
- * PM2 Data of command 0x30 : for SIT test protocol
- */
-void Hook_686C_Cmd_30Data(void)
-{
-	if (PM2DataCount == 0)
-	{
-		u8SIT_Value = PM2Data[0];
-		AutoMationProtocol();
-	}
-}
-
-/*
- * PM2 Data of command 0x31 : auto mation application
- */
-void Hook_686C_Cmd_31Data(void)
-{
-	if (PM2DataCount == 0)
-	{
-		u8Auto_Mation_Resume = PM2Data[0];
-		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
-	}
-}
-
-/*
- * PM2 Data of command 0x33 : check pad function
- * non support
- */
-void Hook_686C_Cmd_33Data(void)
+void PM2_Cmd_33Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1211,11 +291,89 @@ void Hook_686C_Cmd_33Data(void)
 }
 
 /*
- * PM2 Data of command 0x60 : battery care fully capability
- * swelling issue
+ * Command 0x3F : Setup factory test mode
  */
+void PM2_Cmd_3F(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_3FData(void)
+{
+	UINT8 u8_MFG_status_temp;
+
+	if (PM2DataCount == 0)
+	{
+		switch (PM2Data[0])
+		{
+		case 1:	/* Enable Fn scan code */
+			SET_MASK(u8MPM_Mode,FnKeyScanCode);
+			CLEAR_MASK(u8Sys_Ctrl1,action_key_en);
+			PM2DO = 0xFA;
+			break;
+
+		case 0:	/* Disable Fn scan code */
+			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
+			SET_MASK(u8Sys_Ctrl1,action_key_en);
+			PM2DO = 0xFA;
+			break;
+
+		case 0x0F:
+			u8_MFG_status_temp = 0;
+
+			if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
+			{
+				u8_MFG_status_temp |= BIT0;
+			}
+			else
+			{
+				u8_MFG_status_temp &= ~(BIT0);
+			}
+
+			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
+			{
+				u8_MFG_status_temp |= BIT1;
+			}
+			else
+			{
+				u8_MFG_status_temp &= ~(BIT1);
+			}
+
+			PM2DO = u8_MFG_status_temp;
+
+		default:
+			break;
+		}
+	}
+}
+
+/*
+ * Handle 68/6C command 5x for
+ */
+
+/*
+ * Command 55H : EC xxoo
+ */
+void PM2_Cmd_55(void)
+{
+	PM2DO = 0xFA;
+}
+
+/*
+ * Handle 68/6C command 6x for HP battery care
+ */
+
 #if (HP_BAT_CARE_SUPPORT)
-void Hook_686C_Cmd_60Data(void)
+/*
+ * Command 60H : battery swelling issue and set full capacity
+ * B[0] - set full capacity level for HP battery care feature
+ */
+void PM2_Cmd_60(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_60Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1256,11 +414,18 @@ void Hook_686C_Cmd_60Data(void)
 }
 #endif
 
-/*
- * PM2 Data of command 0x61 : battery CSP mode
- */
+
 #if (BAT_CSP_SUPPORT)
-void Hook_686C_Cmd_61Data(void)		// [CHECKED]
+/*
+ * Command 61H : battery CSP (Cell Swelling Protection) command
+ * B[0] - CSP feature enable/disable
+ */
+void PM2_Cmd_61(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_61Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
@@ -1288,9 +453,92 @@ void Hook_686C_Cmd_61Data(void)		// [CHECKED]
 #endif
 
 /*
- * PM2 Data of command 0x73 : enable factory setting for target percentage
+ * Handle 68/6C command 7x for factoery test application
  */
-void Hook_686C_Cmd_73Data(void)
+
+/*
+ * Command 70H : Emulation Lid Open in factory test
+ */
+void PM2_Cmd_70(void)
+{
+	SET_MASK(u8Uni_Status,lid_mpm_mode);
+	/* Set LID_Conrol to input pin */
+	LID_CONTROL_Open();
+
+	if ((SystemIsS0) && (Read_LID()))
+	{
+		/* system in S0 and LID is close */
+		CLEAR_MASK(u8Event_Status,evt_lid);
+		/* Set the LID status is open. */
+		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+		TS_ON_ON();
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		/* Enable TP wake */
+		TP_EN_OFF_High();
+		/* 0: already send */
+		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+	}
+}
+
+/*
+ * Command 71H : Emulation Lid Close in factory test
+ */
+void PM2_Cmd_71(void)
+{
+	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
+
+	if ((SystemIsS0)&&(Read_LID()))
+	{
+		/* system in S0 and LID is close */
+		LID_CONTROL_Close();
+		/*Set the LID status is close. */
+		SET_MASK(u8Event_Status,evt_lid);
+		TS_ON_OFF();
+		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+		/* disable TP */
+		TP_EN_OFF_Low();
+		/* 1: already send disable scan code. */
+		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+	}
+	else
+	{
+		/* LID is open */
+		LID_CONTROL_Open();
+		CLEAR_MASK(u8Event_Status,evt_lid);
+		/* Set the LID status is open. */
+		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		TS_ON_ON();
+		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		/* enable TP wake */
+		TP_EN_OFF_High();
+		/* 0: already send */
+		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+	}
+
+	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+}
+
+/*
+ * Command 72H : set factory default percentage of battery
+ * B[0] - enable factory default (66%) for target percentage
+ */
+void PM2_Cmd_72(void)
+{
+	u8Mfg_RSOC = 60;
+	u8Mfg_RSOC |= 0x80;
+}
+
+/*
+ * Command 73H : enable factory setting for target percentage
+ * B[0] - target percentage to stop charging
+ */
+void PM2_Cmd_73(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_73Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1299,36 +547,151 @@ void Hook_686C_Cmd_73Data(void)
 	}
 }
 
+
 /*
- * PM2 Data of command 0x7F :
+ * Command 74H : disable factory setting for target percentage (default value)
  */
-void Hook_686C_Cmd_7FData(void)
+void PM2_Cmd_74(void)
 {
-	if (PM2DataCount == 0)
+#if (BAT_CHARGER_SUPPORT)
+	u8Mfg_RSOC = 60;
+	u8Mfg_Charge_Flow = 0;
+	CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+	SetChargerFlowState(PrepareCharge);
+#endif
+}
+
+#if (RTL_UPDATE_SUPPORT)
+/*
+ * Command 75H : xxoo
+ */
+void PM2_Cmd_75(void)
+{
+	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_B_RETIMER_CMD_REG);
+	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_B_RETIMER_CMD_REG);
+	PD_I2C_Write_Buffer[2] = 0x00;
+	PD_I2C_Write_Buffer[3] = 0x01;
+
+	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,4,PD_I2C_Write_Buffer,0,0))
 	{
-		if (PM2Data[0] == 0x5A)
+		PM2DO = 0x99;
+	}
+	else
+	{
+		PM2DO = 0x66;
+	}
+}
+
+/*
+ * Command 76H : xxoo
+ */
+void PM2_Cmd_76(void)
+{
+	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_CTRL_REG);
+	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_CTRL_REG);
+	PD_I2C_Write_Buffer[2] = 0x01;
+
+	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
+	{
+		PM2DO = 0x99;
+	}
+	else
+	{
+		PM2DO = 0x66;
+	}
+}
+
+/*
+ * Command 77H : xxoo
+ */
+void PM2_Cmd_77(void)
+{
+	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_STS_REG);
+	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_STS_REG);
+
+	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,2,PD_I2C_Write_Buffer,2,PD_I2C_Read_Buffer))
+	{
+		if (PD_I2C_Read_Buffer[0]&0x01)
 		{
-			WA_Monitor_SLP_S4();
+			PM2DO = 0x99;
+		}
+		else
+		{
+			PM2DO = 0x66;
 		}
 	}
-}
-
-/*
- * PM2 Data of command 0x80 : Read EC RAM
- */
-void Hook_686C_Cmd_80Data(void)
-{
-	if (PM2DataCount == 0)
+	else
 	{
-		Tmp_XPntr = (UINT8 *)((ECRAM)|(PM2Data[0]));
-		PM2DO = (*Tmp_XPntr);
+		PM2DO = 0x66;
 	}
 }
 
 /*
- * PM2 Data of command 0x81 : Write EC RAM
+ * Command 0x78  : xxoo
  */
-void Hook_686C_Cmd_81Data(void)
+void PM2_Cmd_78(void)
+{
+	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_B_RETIMER_CMD_REG);
+	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_B_RETIMER_CMD_REG);
+	PD_I2C_Write_Buffer[2] = 0x00;
+	PD_I2C_Write_Buffer[3] = 0x00;
+
+	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,4,PD_I2C_Write_Buffer,0,0))
+	{
+		PM2DO = 0x99;
+	}
+	else
+	{
+		PM2DO = 0x66;
+	}
+
+	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(ICL_CTRL_REG);
+	PD_I2C_Write_Buffer[1] = PD_CmdAddr_MSB(ICL_CTRL_REG);
+	PD_I2C_Write_Buffer[2] = 0x00;
+
+	if (I2CCompatibleWrite2Read(IFX_SMBusCH,IFX_ADDR,3,PD_I2C_Write_Buffer,0,0))
+	{
+		PM2DO = 0x99;
+	}
+	else
+	{
+		PM2DO = 0x66;
+	}
+}
+#endif
+
+/*
+ * Handle 68/6C command 8x for ACPI read/write EC RAM
+ */
+
+/*
+ * Command 80H : Read EC RAM
+ * B[0] - address of Read EC Ram
+ */
+void PM2_Cmd_80(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_80Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		PM2DO = (*(UINT8 *)((ECRAM)|(PM2Data[0])));
+	}
+}
+
+/*
+ * Command 81H : Write EC RAM
+ * B[0] - address of Write EC Ram
+ * B[1] - data of Write ECRAM
+ */
+void PM2_Cmd_81(void)
+{
+	PM2DataCount = 0x02;
+}
+
+void PM2_Cmd_81Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1342,33 +705,196 @@ void Hook_686C_Cmd_81Data(void)
 }
 
 /*
- * PM2 Data of command 0x92 : Oem function of reading EC external ram
+ * Command 86H : Enter ACPI-OS
  */
-void Hook_686C_Cmd_92Data(void)
+void PM2_Cmd_86(void)
 {
-	if (PM2DataCount == 0)
-	{
-		PM2ReadExternalRam();
-	}
+	ResetSCIEvent();
+	SET_MASK(u8Sys_Ctrl1,acpi_os);
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
+#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
+	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
+	MUTE_LED_CNTL_EC_ON();
+#endif
 }
 
 /*
- * PM2 Data of command 0x93 : Oem function of writing EC external ram
+ * Command 87H : Exit ACPI-OS
  */
-void Hook_686C_Cmd_93Data(void)
+void PM2_Cmd_87(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x87);
+	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
+	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
+	MUTE_LED_CNTL_EC_OFF();
+#endif
+}
+
+/*
+ * Command 89H : Enable EC code mirror
+ */
+void PM2_Cmd_89(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x89);
+	SET_MASK(u8EVT_Status1,EC_SW_Mirror);
+}
+
+/*
+ * Command 8AH : Cold-boot
+ */
+void PM2_Cmd_8A(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8A);
+	Oem_TriggerS0S5(SC_ACPICmd8A, TurnOffRVCC);
+	u8EC_Auto_Power_On = 1;
+}
+
+/*
+ * Command 8BH : Shutdown
+ */
+void PM2_Cmd_8B(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8B);
+	/*
+	 * when System run 8Bh command,
+	 * which can't support Lan/Rtc wake up, need turn S5_On.
+	 */
+	Oem_TriggerS0S5(SC_ACPICmd8B, TurnOffRVCC);
+}
+
+/*
+ * Command 8CH : Cold-boot with RTC reset
+ */
+void PM2_Cmd_8C(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8C);
+	BRAM[63]=0x55;
+	Oem_TriggerS0S5(SC_ACPICmd8C, TurnOffRVCC);
+	u8EC_WDT_Reset = 1;
+}
+
+/*
+ * Command 8DH : Cold-Reboot
+ */
+void PM2_Cmd_8D(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8D);
+	Oem_TriggerS0S5(SC_ACPICmd8D, TurnOffRVCC);
+	BRAM[63]=0x00;
+	u8EC_WDT_Reset = 1;
+}
+
+/*
+ * Command 8EH : Enable Smbus Utility
+ */
+void PM2_Cmd_8E(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8E);
+	SET_MASK(UtilityFlag, SMBusDebug);
+}
+
+/*
+ * Command 8FH : Disable Smbus Utility
+ */
+void PM2_Cmd_8F(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x8F);
+	CLEAR_MASK(UtilityFlag, SMBusDebug);
+}
+
+/*
+ * Handle 68/6C command 9x for oem function
+ */
+
+/*
+ * Command 92H : Oem function of reading EC memory
+ */
+void PM2_Cmd_92(void)
+{
+	PM2DataCount = 0x02;
+}
+
+void PM2_Cmd_92Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		PM2ReadEcMemory();
+	}
+}
+
+
+/*
+ * Command 93H : Oem function of writing EC memory
+ */
+void PM2_Cmd_93(void)
+{
+	PM2DataCount = 0x03;
+}
+
+void PM2_Cmd_93Data(void)
 {
 	if (PM2DataCount == 0)
 	{
 #ifndef EC_FORMAL_RELEASE
-		PM2Write_External_Ram();
+		PM2WriteEcMemory();
 #endif
 	}
 }
 
+
 /*
- * PM2 Data of command 0x97 : Aux multiplex mode
+ * Command 94H : Turn on fan and enter EC flash
  */
-void Hook_686C_Cmd_97Data(void)
+void PM2_Cmd_94(void)
+{
+	Fan1FullOn();
+	Fan2FullOn();
+}
+
+/*
+ * Command 95H : Enable TOP_SWAP function command!!
+ */
+void PM2_Cmd_95(void)
+{
+#if (EC_ROM_LOG_SUPPORT)
+	Oem_ReadECRomLog();
+	SPIBuffer[ECLOG_TOPSWAP_FLG] = 1;
+	Oem_SaveECRomLog();
+#endif
+}
+
+/*
+ * Command 96H : Disable TOP_SWAP function command!!
+ */
+void PM2_Cmd_96(void)
+{
+#if (EC_ROM_LOG_SUPPORT)
+	Oem_ReadECRomLog();
+	SPIBuffer[ECLOG_TOPSWAP_FLG] = 0;
+	Oem_SaveECRomLog();
+#endif
+}
+
+/*
+ * Command 97H : Aux multiplex mode
+ */
+void PM2_Cmd_97(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_97Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1399,14 +925,161 @@ void Hook_686C_Cmd_97Data(void)
 	}
 }
 
+
 /*
- * PM2 Data of command 0xA0 : Read PD firmware version
+ * Command 98H : HLPC protection EC code in internal flash
  */
-void Hook_686C_Cmd_A0Data(void)
+void PM2_Cmd_98(void)
+{
+#ifdef HP_WRITE_PROTECT
+	HLPC_WriteProtect3();
+	HLPC_WriteProtect2();
+	HLPC_WriteProtect1();
+	HLPC_WriteProtect0();
+	HLPC_LockProtectRelatedRegisters();
+#endif
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x98);
+}
+
+/*
+ * Command 99H : hotkey ship mode command
+ */
+void PM2_Cmd_99(void)
+{
+#if (HP_BAT_SHIP_MODE_23C1)
+	/*
+	 * EC put the battery pack into ship mode immediately after confirm the action
+	 * (don't need to check AC status & battery capacity)
+	 */
+#else
+
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+#endif
+	{
+		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
+		SET_MASK(u8BAT1_Status,bat_hotkey_shipmode);
+		u8BSHP_Control_Hotkey = Bat_Ship_mode_Start;
+	}
+}
+
+/*
+ * Command 9AH : battery enter ship mode command
+ */
+void PM2_Cmd_9A(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9A);
+#ifdef HP_BAT_SHIP_MODE
+	ShipMode_On();
+	/* SMBus error after exit ship mode */
+	SET_MASK(u8BAT1_Status,bat_shipmode_error);
+#endif
+}
+
+/*
+ * Command 9BH : battery exit ship mode command
+ */
+void PM2_Cmd_9B(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9B);
+#ifdef HP_BAT_SHIP_MODE
+	ShipMode_Off();
+#endif
+}
+
+/*
+ * Command 9CH - start battery enter ship mode command
+ */
+void PM2_Cmd_9C(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9C);
+#ifdef HP_BAT_SHIP_MODE
+	u8Bat_Ship_Step = Bat_Ship_mode_Start;
+#endif
+}
+
+/*
+ * Command 9DH - start battery enter storage mode command
+ */
+void PM2_Cmd_9D(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9D);
+	EC686C_RamDebug(u8BAT1_Rsoc);
+#if (EC_ROM_LOG_SUPPORT)
+	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
+#endif
+#ifdef HP_BAT_STORAGE_MODE
+	u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
+#endif  /* HP_BAT_STORAGE_MODE */
+}
+
+/*
+ * Command 9EH : stop battery enter storage mode command
+ */
+void PM2_Cmd_9E(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9E);
+#ifdef HP_BAT_STORAGE_MODE
+	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
+	SET_MASK(u8BSTG_Misc,Po68Cmd9E);
+#endif  /* HP_BAT_STORAGE_MODE */
+}
+
+/*
+ * Command 9FH : Store PD update in EC ROM log
+ */
+void PM2_Cmd_9F(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0x9F);
+#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT && EC_ROM_LOG_SUPPORT)
+	Oem_ReadECRomLog();
+	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
+	Oem_SaveECRomLog();
+	/* BRAM[53] == 1 to control PD reset time , EC power down before */
+	BRAM[53] = 0x01;
+#endif
+}
+
+/*
+ * Handle 68/6C command Ax for PD function
+ */
+
+/*
+ * Command A0H : Read PD firmware version
+ * Data byte 0 -
+ * Data byte 1 -
+  */
+void PM2_Cmd_A0(void)
+{
+	PM2DataCount = 0x02;
+}
+
+void PM2_Cmd_A0Data(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xA0);
 	EC686C_RamDebug(PM2Data[PM2DataCount]);
+#if (DEVIE_INFO_GATHERING_SUPPORT)
+
+	if (PM2DataCount == 0)
+	{
+		if (PM2Data[0] == 0)
+		{
+			PM2DO = uDevice_Info[0].PD_INFO[0].PDversion[0];
+		}
+		else
+		{
+			PM2DO = uDevice_Info[0].PD_INFO[0].PDversion[1];
+		}
+	}
+
+#else
 
 	if (PM2DataCount == 0)
 	{
@@ -1459,14 +1132,22 @@ void Hook_686C_Cmd_A0Data(void)
 			}
 		}
 	}
+
+#endif
 }
 
 /*
- * PM2 Data of command 0xA1 : Read PD firmware version
+ * Command A1H - Get Fan1 speed
+ * transfer ITE fan speed value to CMIT fan speed value
  * For WMI 0x28 command
  * - (30h - Set Fan Target Tach Speed/Aah - Reset Test Values)
  */
-void Hook_686C_Cmd_A1Data(void)
+void PM2_Cmd_A1(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_A1Data(void)
 {
 	UINT32 u32_temp;
 	UINT16 u16_fan_override_rpm;
@@ -1495,12 +1176,19 @@ void Hook_686C_Cmd_A1Data(void)
 	}
 }
 
+
 /*
- * PM2 Data of command 0xA2 : Get Fan2 speed
+ * Command A2H : Get Fan2 speed
+ * transfer ITE fan speed value to CMIT fan speed value
  * For WMI 0x28 command
  * - (30h - Set Fan Target Tach Speed/Aah - Reset Test Values)
  */
-void Hook_686C_Cmd_A2Data(void)
+void PM2_Cmd_A2(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_A2Data(void)
 {
 	UINT32 u32_temp;
 	UINT16 u16_fan_override_rpm;
@@ -1530,11 +1218,16 @@ void Hook_686C_Cmd_A2Data(void)
 }
 
 /*
- * PM2 Data of command 0xA3 : Set CPU debug temperature
+ * Command A3H : Set CPU debug temperature
  * For WMI 0x28 command
  * - (20h - Set CPU Test Values/Aah - Reset Test Values)
  */
-void Hook_686C_Cmd_A3Data(void)
+void PM2_Cmd_A3(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_A3Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1549,10 +1242,127 @@ void Hook_686C_Cmd_A3Data(void)
 	}
 }
 
+
 /*
- * PM2 Data of command 0xB2 : Enable MCPP work around and set MCPP counter.
+ * Command A4H : Get Fan1 Tachometer value
+ * Transfer ITE Fan Tachometer value to CMIT value
+ * For WMI 0x28 command (07h - Get Fan Tach Speeds)
  */
-void Hook_686C_Cmd_B2Data(void)		// [CHECKED]
+void PM2_Cmd_A4(void)
+{
+	UINT32 u32_temp;
+	UINT8 u8_tach_count;
+
+	if (u16Fan1_Speed == 0)
+	{
+		u8_tach_count = 0xFF;
+	}
+	else if (u16Fan1_Speed < 967)
+	{
+		/*
+		 * Lower than 967 will cause ctemp over 1 byte ( > 0xFF )
+		 * So force tach count = 0xFE which is lowest speed.
+		 */
+		u8_tach_count = 0xFE;
+	}
+	else
+	{
+		/*
+		 * tach count = 7864320 / 32 / rpm
+		 */
+		u32_temp = 7864320;
+		u8_tach_count = (UINT8)((u32_temp / 32) / u16Fan1_Speed);
+	}
+
+	PM2DO = u8_tach_count;
+}
+
+/*
+ * PM2 Command 0xA5 : Get Fan2 Tachometer value
+ * Transfer ITE Fan Tachometer value to CMIT value
+ * For WMI 0x28 command (07h - Get Fan Tach Speeds)
+ */
+void PM2_Cmd_A5(void)
+{
+	UINT32 u32_temp;
+	UINT8 u8_tach_count;
+
+	if (u16Fan2_Speed == 0)
+	{
+		u8_tach_count = 0xFF;
+	}
+	else if (u16Fan2_Speed < 967)
+	{
+		/*
+		 * Lower than 967 will cause ctemp over 1 byte ( > 0xFF )
+		 * So force tach count = 0xFE which is lowest speed.
+		 */
+		u8_tach_count = 0xFE;
+	}
+	else
+	{
+		/*
+		 * tach count = 7864320 / 32 / rpm
+		 */
+		u32_temp = 7864320;
+		u8_tach_count = (UINT8)((u32_temp / 32) / u16Fan2_Speed);
+	}
+
+	PM2DO = u8_tach_count;
+}
+
+/*
+ * Command AEH : LTE module power on
+ */
+void PM2_Cmd_AE(void)
+{
+	LTE_POWER_ON();
+}
+
+/*
+ * Command AFH : LTE module power off
+ */
+void PM2_Cmd_AF(void)
+{
+	LTE_POWER_OFF();
+}
+
+/*
+ * Handle 68/6C command Bx for factory test application
+ */
+/*
+ * Command B0H : Enable MCPP WA
+ */
+void PM2_Cmd_B0(void)		// [CHECKED]
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0xB0);
+	SET_MASK(u8Mcpp_Wa, mcpp_en);
+	u8MCPP_WA_Time1 = 0;
+	u8MCPP_WA_Time2 = 0;
+}
+
+/*
+ * Command B1H : Disable MCPP WA
+ */
+void PM2_Cmd_B1(void)		// [CHECKED]
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0xB1);
+	CLEAR_MASK(u8Mcpp_Wa, mcpp_en);
+	u8MCPP_WA_Time1 = 0;
+	u8MCPP_WA_Time2 = 0;
+}
+
+/*
+ * Command B2H : Enable MCPP WA and set MCPP counter.
+ */
+void PM2_Cmd_B2(void)		// [CHECKED]
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_B2Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
@@ -1574,9 +1384,14 @@ void Hook_686C_Cmd_B2Data(void)		// [CHECKED]
 }
 
 /*
- * PM2 Data of command 0xB3 : MCPP reboot enable and set reboot time
+ * Command B3H : MCPP reboot enable and set reboot time
  */
-void Hook_686C_Cmd_B3Data(void)		// [CHECKED]
+void PM2_Cmd_B3(void)		// [CHECKED]
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_B3Data(void)		// [CHECKED]
 {
 	if (PM2DataCount == 0)
 	{
@@ -1596,9 +1411,42 @@ void Hook_686C_Cmd_B3Data(void)		// [CHECKED]
 }
 
 /*
- * PM2 Data of command 0xB6 : For Factory to set thermistor shutdown point!
+ * Command B4H : MCPP reboot disable
  */
-void Hook_686C_Cmd_B6Data(void)
+void PM2_Cmd_B4(void)		// [CHECKED]
+{
+	CLEAR_MASK(u8Mcpp_Wa, autopoweron_in_s5);
+}
+
+/*
+ * Command B5H : Read WLAN device status
+ */
+void PM2_Cmd_B5(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0x9F);
+
+	if (IS_MASK_SET(u8Device_Flag,wwan_status))
+	{
+		PM2DO = 0x01;           /* if wwan power on report 1 */
+	}
+	else
+	{
+		PM2DO = 0x00;           /* if wwan power off report 0 */
+	}
+}
+
+/*
+ * Command B6H :  For Factory to set thermistor shutdown point!
+ */
+void PM2_Cmd_B6(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xB6);
+	PM2DataCount = 0x02;
+}
+
+void PM2_Cmd_B6Data(void)
 {
 	if (PM2DataCount == 0)
 	{
@@ -1617,64 +1465,167 @@ void Hook_686C_Cmd_B6Data(void)
 }
 
 /*
- * PM2 command 0x3F :
+ * Handle 68/6C command Cx for MCU firmware update
  */
-void Hook_686C_Cmd_3F(void)
+
+/*
+ * PM2 Command 0xC0 : MCU update command
+ */
+void PM2_Cmd_C0(void)
+{
+}
+
+/*
+ * Handle 68/6C command Dx for BIOS update
+ */
+/*
+ * Command D8H : BIOS update and turn on Fan for thermal issue
+ */
+void PM2_Cmd_D8(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xD8);
+	Fan1FullOn();
+	Fan2FullOn();
+	RamProgram(0X6C, FlashBIOS);
+}
+
+/*
+ * Command DDH : ESCD update and turn on Fan for thermal issue
+ * [xxoo] BIOS write ESCD no need interface of EC
+ */
+void PM2_Cmd_DD(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xDD);
+	DNBSWON_OFF();
+	u16PSW_Timer = T_PSWOFF;
+	RamProgram(0X6C, UpdateESCD);
+}
+
+/*
+ * Command DEH : turn on power of touch screen
+ */
+void PM2_Cmd_DE(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xDE);
+	TS_ON_OFF();
+	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+}
+
+/*
+ * Command DFH : turn off power of touch screen
+ */
+void PM2_Cmd_DF(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xDF);
+	TS_ON_ON();
+	SET_MASK(u8Platform_Ctrl,touch_screem_en);
+}
+
+/*
+ * Handle 68/6C command Ex for UCSI
+ */
+
+/*
+ * Command E0H : Get UCSI Message from OPM (OS/BIOS)
+ */
+#if (UCSI_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
+void PM2_Cmd_E0(void)
+{
+	if (System_Pd_type !=IFX_PD)
+	{
+		return;
+	}
+
+	UCSI_TUNNEL_DEBUG(0x6C);
+	UCSI_TUNNEL_DEBUG(0xE0);
+	pPPM.E0cmd = 1;
+
+	if (IS_MASK_SET(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag))
+	{
+		if ((uEC_QEvent.SCI_Event_In_Index == SCI_Event_Out_Index))
+		{
+			CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
+		}
+	}
+}
+
+/*
+ * Command E1H :
+ */
+void PM2_Cmd_E1(void)
+{
+	if (System_Pd_type != IFX_PD)
+	{
+		return;
+	}
+
+	UCSI_TUNNEL_DEBUG(0x6C);
+	UCSI_TUNNEL_DEBUG(0xE1);
+	CLEAR_MASK(u8UCSI_OPM_Read_Done,OPM_Read_Done_Flag);
+}
+#endif
+
+/*
+ * Command E8H : shutdown audio codec
+ */
+void PM2_Cmd_E8(void)
+{
+	EC686C_RamDebug(0x6C);
+	EC686C_RamDebug(0xE8);
+	VOLMUTE_OFF();
+}
+
+/*
+ * Command E9H : enable audio codec
+ */
+void PM2_Cmd_E9(void)
+{
+	PF_VOLMUTE_ON();
+}
+
+/*
+ * Handle 68/6C command Fx for PD Firmware update
+ */
+
+/*
+ * PM2 Command 0xF0 : PD FW update enable / disable command
+ */
+#if (I2C_TRANSFER_TUNNEL_SUPPORT)
+void PM2_Cmd_F0(void)
 {
 	PM2DataCount = 0x01;
 }
 
-/*
- * PM2 Data of command 0x3F :
- */
-void Hook_686C_Cmd_3FData(void)
+void PM2_Cmd_F0Data(void)
 {
-	UINT8 u8_MFG_status_temp;
-
 	if (PM2DataCount == 0)
 	{
 		switch (PM2Data[0])
 		{
-		case 1:	/* Enable Fn scan code */
-			SET_MASK(u8MPM_Mode,FnKeyScanCode);
-			CLEAR_MASK(u8Sys_Ctrl1,action_key_en);
-			PM2DO = 0xFA;
+#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT)
+
+		case PD_FW_UPDATE_START:
+			pd_fw_update_start_stop(TRUE);
 			break;
 
-		case 0:	/* Disable Fn scan code */
-			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
-			SET_MASK(u8Sys_Ctrl1,action_key_en);
-			PM2DO = 0xFA;
+		case PD_FW_UPDATE_STOP:
+			pd_fw_update_start_stop(FALSE);
 			break;
 
-		case 0x0F:
-			u8_MFG_status_temp = 0;
-
-			if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
-			{
-				u8_MFG_status_temp |= BIT0;
-			}
-			else
-			{
-				u8_MFG_status_temp &= ~(BIT0);
-			}
-
-			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
-			{
-				u8_MFG_status_temp |= BIT1;
-			}
-			else
-			{
-				u8_MFG_status_temp &= ~(BIT1);
-			}
-
-			PM2DO = u8_MFG_status_temp;
-
-		default:
+		case READ_PD_DUAL_FW:
 			break;
+
+		case READ_PD_NEED_ENTER_STORAGE_MODE:
+			break;
+#endif
 		}
 	}
 }
+#endif
 
 /*
  * The function of debuging 68 port
@@ -1709,91 +1660,91 @@ void Hook_68Port(UINT8 pPM2Cmd)
 	switch (pPM2Cmd)
 	{
 	case 0x30:
-		Hook_686C_Cmd_30Data();
+		PM2_Cmd_30Data();
 		break;
 
 	case 0x31:
-		Hook_686C_Cmd_31Data();
+		PM2_Cmd_31Data();
 		break;
 
 	case 0x33:
-		Hook_686C_Cmd_33Data();
+		PM2_Cmd_33Data();
 		break;
 
 	case 0x3F:
-		Hook_686C_Cmd_3FData();
+		PM2_Cmd_3FData();
 		break;
 #if (HP_BAT_CARE_SUPPORT)
 
 	case 0x60:
-		Hook_686C_Cmd_60Data();
+		PM2_Cmd_60Data();
 		break;
 #endif
 #if (BAT_CSP_SUPPORT)
 
 	case 0x61:
-		Hook_686C_Cmd_61Data();
+		PM2_Cmd_61Data();
 		break;
 #endif
 
 	case 0x73:
-		Hook_686C_Cmd_73Data();
+		PM2_Cmd_73Data();
 
 	case 0x7F:
-		Hook_686C_Cmd_7FData();
+		//Hook_686C_Cmd_7FData();
 		break;
 
 	case 0x80:
-		Hook_686C_Cmd_80Data();
+		PM2_Cmd_80Data();
 		break;
 
 	case 0x81:
-		Hook_686C_Cmd_81Data();
+		PM2_Cmd_81Data();
 		break;
 
 	case 0x92:
-		Hook_686C_Cmd_92Data();
+		PM2_Cmd_92Data();
 		break;
 
 	case 0x93:
-		Hook_686C_Cmd_93Data();
+		PM2_Cmd_93Data();
 		break;
 
 	case 0x97:
-		Hook_686C_Cmd_97Data();
+		PM2_Cmd_97Data();
 		break;
 
 	case 0xA0:
-		Hook_686C_Cmd_A0Data();
+		PM2_Cmd_A0Data();
 		break;
 
 	case 0xA1:
-		Hook_686C_Cmd_A1Data();
+		PM2_Cmd_A1Data();
 		break;
 
 	case 0xA2:
-		Hook_686C_Cmd_A2Data();
+		PM2_Cmd_A2Data();
 		break;
 
 	case 0xA3:
-		Hook_686C_Cmd_A3Data();
+		PM2_Cmd_A3Data();
 		break;
 
 	case 0xB2:
-		Hook_686C_Cmd_B2Data();
+		PM2_Cmd_B2Data();
 		break;
 
 	case 0xB3:
-		Hook_686C_Cmd_B3Data();
+		PM2_Cmd_B3Data();
 		break;
 
 	case 0xB6:
-		Hook_686C_Cmd_B6Data();
+		PM2_Cmd_B6Data();
 		break;
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
 	case 0xF0:
-		Hook_686C_Cmd_F0Data();
+		PM2_Cmd_F0Data();
 		break;
 #endif
 
@@ -1810,85 +1761,85 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 	switch (PM2Cmd)
 	{
 	case 0x30:
-		Hook_686C_Cmd_30();
+		PM2_Cmd_30();
 		break;
 
 	case 0x31:
-		Hook_686C_Cmd_31();
+		PM2_Cmd_31();
 		break;
 
 	case 0x32:
-		Hook_686C_Cmd_32();
+		PM2_Cmd_32();
 		break;
 
 	case 0x33:
-		Hook_686C_Cmd_33();
+		PM2_Cmd_33();
 		break;
 
 	case 0x3F:
-		Hook_686C_Cmd_3F();
+		PM2_Cmd_3F();
 		break;
 
 	case 0x55:
-		Hook_686C_Cmd_55();
+		PM2_Cmd_55();
 		break;
 #if (HP_BAT_CARE_SUPPORT)
 
 	case 0x60:
-		Hook_686C_Cmd_60();
+		PM2_Cmd_60();
 		break;
 #endif
 #if (BAT_CSP_SUPPORT)
 
 	case 0x61:
-		Hook_686C_Cmd_61();
+		PM2_Cmd_61();
 		break;
 #endif
 
 	case 0x70:
-		Hook_686C_Cmd_70();
+		PM2_Cmd_70();
 		break;
 
 	case 0x71:
-		Hook_686C_Cmd_71();
+		PM2_Cmd_71();
 		break;
 
 	case 0x72:
-		Hook_686C_Cmd_72();
+		PM2_Cmd_72();
 		break;
 
 	case 0x73:
-		Hook_686C_Cmd_73();
+		PM2_Cmd_73();
 		break;
 
 	case 0x74:
-		Hook_686C_Cmd_74();
+		PM2_Cmd_74();
 		break;
 #if (RTL_UPDATE_SUPPORT)
 
 	case 0x75:
-		Hook_686C_Cmd_75();
+		PM2_Cmd_75();
 		break;
 
 	case 0x76:
-		Hook_686C_Cmd_76();
+		PM2_Cmd_76();
 		break;
 
 	case 0x77:
-		Hook_686C_Cmd_77();
+		PM2_Cmd_77();
 		break;
 
 	case 0x78:
-		Hook_686C_Cmd_78();
+		PM2_Cmd_78();
 		break;
 #endif
 
 	/*
 	case 0x75:
-	Hook_686C_Cmd_75();
+	PM2_Cmd_75();
 	break;
 	case 0x76:
-	Hook_686C_Cmd_76();
+	PM2_Cmd_76();
 	break;
 	*/
 	case 0x7F:
@@ -1896,206 +1847,206 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 		break;
 
 	case 0x80:
-		Hook_686C_Cmd_80();
+		PM2_Cmd_80();
 		break;
 
 	case 0x81:
-		Hook_686C_Cmd_81();
+		PM2_Cmd_81();
 		break;
 
 	case 0x86:
-		Hook_686C_Cmd_86();
+		PM2_Cmd_86();
 		break;
 
 	case 0x87:
-		Hook_686C_Cmd_87();
+		PM2_Cmd_87();
 		break;
 
 	case 0x89:
-		Hook_686C_Cmd_89();
+		PM2_Cmd_89();
 		break;
 
 	case 0x8A:
-		Hook_686C_Cmd_8A();
+		PM2_Cmd_8A();
 		break;
 
 	case 0x8B:
-		Hook_686C_Cmd_8B();
+		PM2_Cmd_8B();
 		break;
 
 	case 0x8C:
-		Hook_686C_Cmd_8C();
+		PM2_Cmd_8C();
 		break;
 
 	case 0x8D:
-		Hook_686C_Cmd_8D();
+		PM2_Cmd_8D();
 		break;
 
 	case 0x8E:
-		Hook_686C_Cmd_8E();
+		PM2_Cmd_8E();
 		break;
 
 	case 0x8F:
-		Hook_686C_Cmd_8F();
+		PM2_Cmd_8F();
 		break;
 
 	case 0x92:
-		Hook_686C_Cmd_92();
+		PM2_Cmd_92();
 		break;
 
 	case 0x93:
-		Hook_686C_Cmd_93();
+		PM2_Cmd_93();
 		break;
 
 	case 0x94:
-		Hook_686C_Cmd_94();
+		PM2_Cmd_94();
 		break;
 
 	case 0x95:
-		Hook_686C_Cmd_95();
+		PM2_Cmd_95();
 		break;
 
 	case 0x96:
-		Hook_686C_Cmd_96();
+		PM2_Cmd_96();
 		break;
 
 	case 0x97:
-		Hook_686C_Cmd_97();
+		PM2_Cmd_97();
 		break;
 
 	case 0x98:
-		Hook_686C_Cmd_98();
+		PM2_Cmd_98();
 		break;
 
 	case 0x99:
-		Hook_686C_Cmd_99();
+		PM2_Cmd_99();
 		break;
 
 	case 0x9A:
-		Hook_686C_Cmd_9A();
+		PM2_Cmd_9A();
 		break;
 
 	case 0x9B:
-		Hook_686C_Cmd_9B();
+		PM2_Cmd_9B();
 		break;
 
 	case 0x9C:
-		Hook_686C_Cmd_9C();
+		PM2_Cmd_9C();
 		break;
 
 	case 0x9D:
-		Hook_686C_Cmd_9D();
+		PM2_Cmd_9D();
 		break;
 
 	case 0x9E:
-		Hook_686C_Cmd_9E();
+		PM2_Cmd_9E();
 		break;
 
 	case 0x9F:
-		Hook_686C_Cmd_9F();
+		PM2_Cmd_9F();
 		break;
 
 	case 0xA0:
-		Hook_686C_Cmd_A0();
+		PM2_Cmd_A0();
 		break;
 
 	case 0xA1:
-		Hook_686C_Cmd_A1();
+		PM2_Cmd_A1();
 		break;
 
 	case 0xA2:
-		Hook_686C_Cmd_A2();
+		PM2_Cmd_A2();
 		break;
 
 	case 0xA3:
-		Hook_686C_Cmd_A3();
+		PM2_Cmd_A3();
 		break;
 
 	case 0xA4:
-		Hook_686C_Cmd_A4();
+		PM2_Cmd_A4();
 		break;
 
 	case 0xA5:
-		Hook_686C_Cmd_A5();
+		PM2_Cmd_A5();
 		break;
 
 	case 0xAE:
-		Hook_686C_Cmd_AE();
+		PM2_Cmd_AE();
 		break;
 
 	case 0xAF:
-		Hook_686C_Cmd_AF();
+		PM2_Cmd_AF();
 		break;
 
 	case 0xB0:
-		Hook_686C_Cmd_B0();
+		PM2_Cmd_B0();
 		break;
 
 	case 0xB1:
-		Hook_686C_Cmd_B1();
+		PM2_Cmd_B1();
 		break;
 
 	case 0xB2:
-		Hook_686C_Cmd_B2();
+		PM2_Cmd_B2();
 		break;
 
 	case 0xB3:
-		Hook_686C_Cmd_B3();
+		PM2_Cmd_B3();
 		break;
 
 	case 0xB4:
-		Hook_686C_Cmd_B4();
+		PM2_Cmd_B4();
 		break;
 
 	case 0xB5:
-		Hook_686C_Cmd_B5();
+		PM2_Cmd_B5();
 		break;
 
 	case 0xB6:
-		Hook_686C_Cmd_B6();
+		PM2_Cmd_B6();
 		break;
 
 	case 0xC0:
-		Hook_686C_Cmd_C0();
+		PM2_Cmd_C0();
 		break;
 
 	case 0xD8:
-		Hook_686C_Cmd_D8();
+		PM2_Cmd_D8();
 		break;
 
 	case 0xDD:
-		Hook_686C_Cmd_DD();
+		PM2_Cmd_DD();
 		break;
 
 	case 0xDE:
-		Hook_686C_Cmd_DE();
+		PM2_Cmd_DE();
 		break;
 
 	case 0xDF:
-		Hook_686C_Cmd_DF();
+		PM2_Cmd_DF();
 		break;
 #if (UCSI_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 
 	case 0xE0:
-		Hook_686C_Cmd_E0();
+		PM2_Cmd_E0();
 		break;
 
 	case 0xE1:
-		Hook_686C_Cmd_E1();
+		PM2_Cmd_E1();
 		break;
 #endif
 
 	case 0xE8:
-		Hook_686C_Cmd_E8();
+		PM2_Cmd_E8();
 		break;
 
 	case 0xE9:
-		Hook_686C_Cmd_E9();
+		PM2_Cmd_E9();
 		break;
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
 	case 0xF0:
-		Hook_686C_Cmd_F0();
+		PM2_Cmd_F0();
 		break;
 #endif
 

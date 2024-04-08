@@ -512,7 +512,9 @@ void ProcessBatDischarging(void)		// [CHECKED]
 		BatteryDischargeMethod();
 		BatteryCriticalLowMethod();
 		DischargeBatOTP();
+#if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostHandle();
+#endif
 
 		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, batlow_wake_on_s3))
 		{
@@ -1130,11 +1132,12 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 		{
 			SET_MASK(u8BAT1_Ctrl3,bat_otp);
 			u8BAT1_OTP_On_Time = 0;
-#if (PROJECT_PLATFORM == OMEN_HPT)
+#if (BAT_OTP_PSTATE_SUPPORT)
 			/* G3S power team requirement : When battery otp occur
 			 * 1. disable NV DBDC
 			  *2. down P-State
 			 */
+#if (nVidia_DBDC_SUPPORT)
 
 			if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
 			{
@@ -1143,6 +1146,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 				ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
 			}
 			else
+#endif
 			{
 				if (Now_Step < Max_Step)
 				{
@@ -1181,7 +1185,7 @@ void CheckBatOTPOff(void)
 		{
 			if ((++u8BAT1_OTP_Off_Time) >= T_BAT_OTP_LIMIT)
 			{
-#if (PROJECT_PLATFORM == OMEN_HPT)
+#if (BAT_OTP_PSTATE_SUPPORT)
 
 				/* G3S power team requirement : When battery otp release
 				 * 1. up P-State
@@ -1189,12 +1193,15 @@ void CheckBatOTPOff(void)
 				 */
 				if (u8DPLX_BatOtp_Now == 0)
 				{
+#if (nVidia_DBDC_SUPPORT)
+
 					if (IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Otp))
 					{
 						CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 					}
 
-					CLEAR_MASK(BAT_MISC3, BAT_OTP);
+#endif
+					CLEAR_MASK(u8BAT1_Ctrl3, bat_otp);
 				}
 				else
 				{
@@ -1697,7 +1704,7 @@ void ProcBatInfo(UINT8 cmd)
 /*
  * ACPI Battery information
  */
-void Bat1Information(void)
+void Hook_AB_Bat1Information(void)
 {
 	/* reset buffer */
 	ResetBatDataBuff();
@@ -2007,7 +2014,7 @@ void ClearSystemIBuffer(void)
  */
 void ClearShipStorageModeFailStatus(void)		// [CHECKED]
 {
-	BSM_LED_Mode = 0;
+	u8Ship_Led_Mode = 0;
 	u8Bat_Ship_Step = 0;
 	u8Bat_Storage_Ctrl = 0;
 	u16Ship_T5min_Time = 0;
@@ -2056,7 +2063,7 @@ void BatShipModeManager(void)
 							u8Bat_Ship_Step = Bat_Ship_mode_Start;
 						}
 
-						BSM_LED_Mode = 0;
+						u8Ship_Led_Mode = 0;
 
 						if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
 						{
@@ -2069,9 +2076,9 @@ void BatShipModeManager(void)
 					}
 					else
 					{
-						if (BSM_LED_Mode == 0)
+						if (u8Ship_Led_Mode == 0)
 						{
-							BSM_LED_Mode = 1;
+							u8Ship_Led_Mode = 1;
 							u16Ship_LED_Behavior = 0x8000;
 							u8Ship_Mode_Index = 0;
 						}
@@ -2173,7 +2180,7 @@ void BatShipModeMethod(void)
 	BSM_AC_DEBOUNCE = 0;
 	BSM_PSW_DEBOUNCE = 0;
 
-	if (BSM_LED_Mode == 1)
+	if (u8Ship_Led_Mode == 1)
 	{
 		return;
 	}
@@ -2189,7 +2196,7 @@ void BatShipModeMethod(void)
 #endif
 #if (EC_ROM_LOG_SUPPORT)
 	/* Show AC LED indicate */
-	BSM_LED_Mode=0;
+	u8Ship_Led_Mode=0;
 	u8Ship_Mode_Index = 1;
 	u16Ship_LED_Behavior=0x0800;
 
@@ -2437,7 +2444,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		ShipMode_Off();
 		*bat_ship_mode_step = Bat_Ship_mode_Stop;
 		/* show error AC LED indicate!! */
-		BSM_LED_Mode = 1;
+		u8Ship_Led_Mode = 1;
 		u8Ship_Mode_Index = 0;
 		u16Ship_LED_Behavior = 0x8000;
 		BRAM[55] = 0x55;
@@ -2631,7 +2638,7 @@ void BatStorageModeMethod(void)
 	{
 		if ((u8BAT1_Rsoc>=40)&&(u8BAT1_Rsoc<=86))
 		{
-			BSM_LED_Mode =0;
+			u8Ship_Led_Mode =0;
 			u8Ship_Mode_Index = 1;
 			u16Ship_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
@@ -2649,14 +2656,14 @@ void BatStorageModeMethod(void)
 		}
 		else
 		{
-			if (BSM_LED_Mode==0)
+			if (u8Ship_Led_Mode==0)
 			{
 				u16Ship_LED_Behavior = 0x8000;
 			}
 
-			if (BSM_LED_Mode != 1)
+			if (u8Ship_Led_Mode != 1)
 			{
-				BSM_LED_Mode = 1;
+				u8Ship_Led_Mode = 1;
 				BRAM[55] = 0x55;
 #if (EC_ROM_LOG_SUPPORT)
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeExitFromRSOC);
@@ -2675,7 +2682,7 @@ void BatStorageModeMethod(void)
 		if ((u8BAT1_Rsoc>=40)&&(u8BAT1_Rsoc<=86)||(IS_MASK_SET(u8BSTG_Misc,ModeByBatLow)))
 #endif
 		{
-			BSM_LED_Mode =0;
+			u8Ship_Led_Mode =0;
 			u8Ship_Mode_Index = 1;
 			u16Ship_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
@@ -2697,14 +2704,14 @@ void BatStorageModeMethod(void)
 		}
 		else
 		{
-			if (BSM_LED_Mode==0)
+			if (u8Ship_Led_Mode==0)
 			{
 				u16Ship_LED_Behavior = 0x8000;
 			}
 
-			if (BSM_LED_Mode != 1)
+			if (u8Ship_Led_Mode != 1)
 			{
-				BSM_LED_Mode = 1;
+				u8Ship_Led_Mode = 1;
 				BRAM[55] = 0x55;
 #if (EC_ROM_LOG_SUPPORT)
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeExitFromRSOC);
@@ -2718,7 +2725,7 @@ void BatStorageModeMethod(void)
 #if (HP_LID_BAT_STORAGE_MODE)
 	else if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Start_LID)
 	{
-		BSM_LED_Mode =0;
+		u8Ship_Led_Mode =0;
 		u8Ship_Mode_Index = 1;
 		u16Ship_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
@@ -2765,7 +2772,7 @@ void BatStorageModeMethod(void)
 				}
 				else
 				{
-					BSM_LED_Mode =1;
+					u8Ship_Led_Mode =1;
 					BRAM[55]=0x55;
 				}
 			}

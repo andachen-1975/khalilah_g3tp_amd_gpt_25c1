@@ -923,5 +923,132 @@ void EnableAPUPowerStateDown(void)
 	}
 }
 
+/*
+ * Configuration P-State follow thermal mode and KBC setting
+ */
+void SetupSystemPowerState(UINT8 table_id)
+{
+	u8PState_Table_Id = table_id;
+
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	{
+		switch (u8Smart_Adpater_Status)
+		{
+		case ADP_WMI_Light:
+#if (TYPEC_PD_CHARGER)
+
+			/* For Type-C 100W adapter keep P3 */
+			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+					&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+#if (PD_PortAll >= 2)
+						|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)
+#endif
+					   ))
+			{
+				u8DPLX_Sys_Now = 3;
+				u8DPLX_Sys_Min = 3;
+				u8DPLX_Sys_Max = 5;
+			}
+			else
+			{
+				u8DPLX_Sys_Now = 3;
+				u8DPLX_Sys_Min = 3;
+				u8DPLX_Sys_Max = 5;
+			}
+
+#else
+			u8DPLX_Sys_Now = 3;
+			u8DPLX_Sys_Min  = 3;
+			u8DPLX_Sys_Max  = 5;
+#endif	/* end of (TYPEC_PD_CHARGER) */
+			break;
+
+		case ADP_WMI_Small :	/* DC Mode */
+		case ADP_WMI_Unknow :
+			if (IS_MASK_SET(u8BAT1_Status, bat_in)
+					&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			{
+				if (u8BAT1_Rsoc >= 85)
+				{
+					u8DPLX_Sys_Now = 0;
+					u8DPLX_Sys_Min = 0;
+					u8DPLX_Sys_Max = 5;
+				}
+				else
+				{
+					u8DPLX_Sys_Now = 0;
+					u8DPLX_Sys_Min = 0;
+					u8DPLX_Sys_Max = 5;
+				}
+			}
+			else
+			{
+				u8DPLX_Sys_Now = 0;
+				u8DPLX_Sys_Min = 0;
+				u8DPLX_Sys_Max = 5;
+			}
+
+			break;
+
+		case ADP_WMI_Regular:
+		default:
+			if (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+			{
+				/* ADP_WMI_Regular Adapter and control by default */
+				u8DPLX_Sys_Now = 0;
+				u8DPLX_Sys_Min = 0;
+				u8DPLX_Sys_Max = 5;
+			}
+			else
+			{
+				/* ADP_WMI_Regular Adapter and control by OGH */
+				switch (u8Thermal_Mode & 0x0F)
+				{
+				case default_mode :
+					u8DPLX_Sys_Now = 1;
+					u8DPLX_Sys_Min = 1;
+					u8DPLX_Sys_Max = 5;
+					break;
+
+				case performance_mode :
+					u8DPLX_Sys_Now = 0;
+					u8DPLX_Sys_Min = 0;
+					u8DPLX_Sys_Max = 5;
+					break;
+
+				default:
+					break;
+				}
+			}
+
+			break;
+		}
+	}
+	else	 // DC mode.
+	{
+		if (IS_MASK_SET(u8BAT1_Status, bat_in)
+				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		{
+			if (u8BAT1_Rsoc >= 85)
+			{
+				u8DPLX_Sys_Now = 0;
+				u8DPLX_Sys_Min = 0;
+				u8DPLX_Sys_Max = 5;
+			}
+			else
+			{
+				u8DPLX_Sys_Now = 0;
+				u8DPLX_Sys_Min = 0;
+				u8DPLX_Sys_Max = 5;
+			}
+		}
+		else
+		{
+			u8DPLX_Sys_Now = 0;
+			u8DPLX_Sys_Min = 0;
+			u8DPLX_Sys_Max = 5;
+		}
+	}
+}
 #endif
 

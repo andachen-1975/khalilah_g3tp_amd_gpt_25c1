@@ -725,7 +725,9 @@ typedef struct _ACPI_EC_SMBUS
 #define HP_OGH_is_Existed           BIT1
 #define HP_OGH_is_Existed_Last      BIT2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0363 ~ 0x0366 */
+#define u8HP_OGH_Timer             	ECMEM_U8(ECRAM+0x63)
+
+/* Free 0x0364 ~ 0x0366 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uni_Status                ECMEM_U8(ECRAM+0x67)
 #define lid_mpm_mode              	BIT0    /* bit0 1: LID SW debug mode enable */
@@ -1568,7 +1570,7 @@ typedef struct _EVT_DEB_Data
 #define	DEBOUNCE_CONT11				uEvt_Debounce.u8EVT_Res1
 #define	DEBOUNCE_CONT12				uEvt_Debounce.u8EVT_Res2
 #define	PD_IRQ_DEBOUNCE				uEvt_Debounce.u8EVT_PDIRQ
-#define	BSM_LED_Mode	        	uEvt_Debounce.u8EVT_BSM_LED
+#define	u8Ship_Led_Mode	        	uEvt_Debounce.u8EVT_BSM_LED
 #define	BSM_AC_DEBOUNCE				uEvt_Debounce.u8EVT_BSM_AC
 #define	BSM_PSW_DEBOUNCE			uEvt_Debounce.u8EVT_BSM_PSW
 
@@ -2056,6 +2058,17 @@ typedef struct _AMD_GPU_Data
 #define GPU_Safety_62368_On			BIT4
 //#define GPU_OCP_On				BIT5
 #define GPU_BAT_OTP_ON				BIT7
+#define u8PState_Table_Id			ECMEM_U8(OEMRAM8+0x29)
+#define PState_Cmd_86H				0x00
+#define PState_WrECRAM_95H			0x01
+#define PState_ACIn					0x02
+#define PState_ACOut				0x03
+#define PState_ACId					0x04
+#define PState_OGHChange			0x05
+#define PState_SxS0					0x06
+#define PState_S0S5					0x07
+#define PState_Reboot				0x08
+
 
 
 /* Free 0x0829 ~ 0x082E -  */
