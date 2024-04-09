@@ -1320,6 +1320,7 @@ typedef struct _EC_FW_Ver
 #define u8MM_Offset             	ECMEM_U8(OEMRAM4+0x01)
 #define u8MM_RData              	ECMEM_U8(OEMRAM4+0x02)
 #define u8MM_WData              	ECMEM_U8(OEMRAM4+0x03)
+/* Free 0x0404 ~ 0x0407 */
 
 /* ### 0x0408 ~ 0x0417 ###
  * LED Control Variable Location
@@ -1336,8 +1337,7 @@ typedef struct _EC_FW_Ver
 #define	u8BatLow_LED_Time       	ECMEM_U8(OEMRAM4+0x13)
 #define	u8Factory_LED_Store  		ECMEM_U8(OEMRAM4+0x14)
 #define u8BIOS_SerrLED		    	ECMEM_U8(OEMRAM4+0x15)
-//#define u8LED_Step_Debug          ECMEM_U8(OEMRAM4+0x15)
-//#define u16PwrLED_Time          	ECMEM_U16(OEMRAM4+0x16)
+/* Free 0x0416 ~ 0x0417 */
 
 /* ### 0x0418 ~ 0x0437 ###
  * System Current Variable Location
@@ -1350,27 +1350,37 @@ typedef struct _EC_FW_Ver
 #define	u8ShutDown_Cause        	ECMEM_U8(OEMRAM4+0x22)
 #define	u8ShutDown_Cause1	   		ECMEM_U8(OEMRAM4+0x23)	/* (app) EC Shutdown Code */
 #define u16SYSI_Debug				ECMEM_U16(OEMRAM4+0x24)	/* (app) SYS_I Debug */
-/* Free 0x0425 ~ 0x0427 */
-
-typedef struct _SYS_AVG_I
-{
-	UINT8   u8Data_Buf[16];   		/* [0x37:0x28] - u8SYSI_Avg_Buf[16] : 16 words */
-} U_SYS_AVG_I;
-#define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM4+0x28)))
-#define	u8SYSI_Avg_Buf				uSYSI_Avg.u8Data_Buf
+/* Free 0x0426 ~ 0x0437 */
 
 /* ### 0x0438 ~ 0x04AF ###
  * Smart Battery Charger Control Variable Location
  */
-
 #define u8SBC_Get_Step          	ECMEM_U8(OEMRAM4+0x38)
 #define u8SBC_Set_Step          	ECMEM_U8(OEMRAM4+0x39)
 #define u8SBC_Retry_Count       	ECMEM_U8(OEMRAM4+0x3A)
 #define u8SBC_Step_Delay        	ECMEM_U8(OEMRAM4+0x3B)
 #define	u8SBC_Step_Last		    	ECMEM_U8(OEMRAM4+0x3C)
-/* Free 0x043D ~ 0x0445 */
-#define	u8SBC_ReWrTimer	        	ECMEM_U8(OEMRAM4+0x46)
-#define	u8Charge_Proc_Step			ECMEM_U8(OEMRAM4+0x47)	/* (app) Charger Process Step  */
+/* Free 0x043D ~ 0x0440 */
+#define	u8SBC_ReWrTimer	        	ECMEM_U8(OEMRAM4+0x41)
+#define	u8Charge_Proc_Step			ECMEM_U8(OEMRAM4+0x42)	/* (app) Charger Process Step  */
+#define	u8BAT1_CSP_Status_L			ECMEM_U8(OEMRAM4+0x43)
+#define bat_csp_enable              BIT0
+#define bat_csp_actived             BIT6					/* bit6 1: Active   0: not Active */
+#define	u8BAT1_CSP_Status_H			ECMEM_U8(OEMRAM4+0x44)
+#define	u8BAT1_CSP_Flag		        ECMEM_U8(OEMRAM4+0x45)
+#define GET_CSP_EXT_INFO_EN         BIT0
+#define GET_CSP_EXT_INFO_DONE       BIT1
+#define	u8BAT1_CSP_Debug		    ECMEM_U8(OEMRAM4+0x46)
+#define SET_CSP_ENABLE_FAIL         BIT0
+#define SET_CSP_DISABLE_FAIL        BIT1
+#define GET_CSP_STATUS_FAIL         BIT2
+#define SET_CSP_EXT_INFO_FAIL       BIT3
+#define GET_CSP_EXT_INFO_FAIL       BIT4
+#define	u8BAT1_CSP_DataStatus		ECMEM_U8(OEMRAM4+0x47)
+#define READ_CSP_DATA_IDLE			0x00
+#define READ_CSP_DATA_RUNNING		0xA1
+#define READ_CSP_DATA_DONE			0xA5
+#define READ_CSP_DATA_FAIL			0xAE
 
 /* ### 0x0448 ~ 0x04AF ###
  * Smart Battery Control Variable Location
@@ -1449,44 +1459,13 @@ typedef struct _SYS_AVG_I
 #endif
 
 /* Free 0x047E ~ 0x047F */
-#if (BAT_CSP_SUPPORT)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_CSP_Status_L			ECMEM_U8(OEMRAM4+0x80)
-#define bat_csp_enable              BIT0
-#define bat_csp_actived             BIT6    /* bit6 1: Active   0: not Active */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_CSP_Flag		        ECMEM_U8(OEMRAM4+0x81)
-#define GET_CSP_EXT_INFO_EN         BIT0
-#define GET_CSP_EXT_INFO_DONE       BIT1
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_CSP_Debug		    ECMEM_U8(OEMRAM4+0x82)
-#define SET_CSP_ENABLE_FAIL         BIT0
-#define SET_CSP_DISABLE_FAIL        BIT1
-#define GET_CSP_STATUS_FAIL         BIT2
-#define SET_CSP_EXT_INFO_FAIL       BIT3
-#define GET_CSP_EXT_INFO_FAIL       BIT4
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_CSP_DataStatus		ECMEM_U8(OEMRAM4+0x83)
-#define READ_CSP_DATA_IDLE			0x00
-#define READ_CSP_DATA_RUNNING		0xA1
-#define READ_CSP_DATA_DONE			0xA5
-#define READ_CSP_DATA_FAIL			0xAE
-
-/* ### 0x0484:0x049F ###
- * uBIOS_R0_data Location
- */
-typedef struct _BAT_CSP_ExtInfo
+typedef struct _SYS_AVG_I
 {
-	UINT8   u8Data_Buf[28];			/* [0x84:0x9F] */
-} U_BAT_CSP_ExtInfo;
-#define uBAT_CSP_ExtInfo        	(*((U_BAT_CSP_ExtInfo * )(OEMRAM4+0x84)))
-#define	BatCSPExtInfo				uBAT_CSP_ExtInfo.u8Data_Buf
-#define	u8BAT1_CSP_Status_H			ECMEM_U8(OEMRAM4+0xA0)
-#endif	/* end of  (BAT_CSP_SUPPORT) */
-
+	UINT16 u16Data_Buf[16];   		/* [0x80:0x9F] - u16SYSI_Avg_Buf[16] : 16 words */
+} U_SYS_AVG_I;
+#define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM4+0x80)))
+#define	u16SYSI_Avg_Buf				uSYSI_Avg.u16Data_Buf
+/* Free 0x04A0 */
 #define u8BAT_Data_Ready_Time       ECMEM_U8(OEMRAM4+0xA1)
 #define u8BAT_S3Wake_Cap      		ECMEM_U8(OEMRAM4+0xA2)
 #define u8BAT_S3Wake_Time   		ECMEM_U8(OEMRAM4+0xA3)
@@ -1521,7 +1500,6 @@ typedef struct _BAT_CSP_ExtInfo
 #define u8NVDC_DisCharge_Time   	ECMEM_U8(OEMRAM4+0xB1)
 #define u8NVDC_EnCharger_Time   	ECMEM_U8(OEMRAM4+0xB2)
 #define u8NVDC_Step             	ECMEM_U8(OEMRAM4+0xB3)
-//#define u16Nvdc_Temp 		    	ECMEM_U16(OEMRAM4+0xB4)
 /* Free 0x04B4 ~ 0x04B7 */
 
 /* ### 0x04B8 ~ 0x04BF ###
@@ -2640,8 +2618,20 @@ typedef struct _EC_Rom_Data
 #define BIOS_APU_INIT_Done      	BIT4
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8ESCD_Timer				ECMEM_U8(OEMRAM10+0xC7)
-/* Free 0x0AC8 ~ 0x0AF7 */
+#define u8ESCD_Timer				ECMEM_U8(OEMRAMA+0xC7)
+/* Free 0x0AC8 ~ 0x0ACF */
+
+/* ### 0x04D0:0x04EC ###
+ * Battery CSP external information
+ */
+typedef struct _BAT_CSP_ExtInfo
+{
+	UINT8   u8Data_Buf[28];			/* [0xD0:0xEC] */
+} U_BAT_CSP_ExtInfo;
+#define uBAT_CSP_ExtInfo        	(*((U_BAT_CSP_ExtInfo * )(OEMRAMA+0xD0)))
+#define	BatCSPExtInfo				uBAT_CSP_ExtInfo.u8Data_Buf
+
+/* Free 0x0AED ~ 0x0AF7 */
 
 /* ### 0x0AF8 ~ 0x0AFF ###
  * Display Debug Control  Variable

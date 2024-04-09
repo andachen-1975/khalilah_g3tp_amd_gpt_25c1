@@ -99,7 +99,7 @@ typedef struct OCP_DATA
 } pOCP_DATA;
 
 extern void SetBatOcpMode(void);
-extern UINT16 AverageSystemCurrent(UINT8 system_i);
+extern void AverageSystemCurrent(UINT16 u16_sys_i);
 
 #if (TYPEC_PD_CHARGER)
 	extern void SetPDAdpOcpMode(void);

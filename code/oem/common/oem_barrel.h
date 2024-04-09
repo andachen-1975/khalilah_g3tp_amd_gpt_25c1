@@ -126,59 +126,53 @@
 /*
  * Smart Charger OCP setting
  */
-#define	SC_AC40_Peak		    41
-#define SC_AC40_UPLIMIT		    32
-#define SC_AC40_RELEASE		    30
+#define	SC_AC40_Peak			73
+#define SC_AC40_UPLIMIT			56
+#define SC_AC40_RELEASE			54
 
-#define	SC_AC45_Peak		    46
-#define SC_AC45_UPLIMIT		    35
-#define SC_AC45_RELEASE		    33
+#define	SC_AC45_Peak			82
+#define SC_AC45_UPLIMIT			63
+#define SC_AC45_RELEASE			61
 
-#define SC_AC65_Peak		    67
-#define SC_AC65_UPLIMIT		    51
-#define SC_AC65_RELEASE		    49
+#define SC_AC65_Peak			118
+#define SC_AC65_UPLIMIT			91
+#define SC_AC65_RELEASE			89
 
-#define SC_AC90_Peak		    92
-#define SC_AC90_UPLIMIT		    71
-#define SC_AC90_RELEASE		    69
+#define SC_AC90_Peak			164
+#define SC_AC90_UPLIMIT			126
+#define SC_AC90_RELEASE			124
 
-/* 50 for 5.9A */
-#define SC_AC120_Peak	        123
-#define SC_AC120_UPLIMIT        95
-#define SC_AC120_RELEASE	    93
+#define SC_AC120_Peak			218
+#define SC_AC120_UPLIMIT		168
+#define SC_AC120_RELEASE		166
 
-/* 5mOhm
- * 50 for 5.9A, 57 for 7.6A.
- * Set to 5.9A can pass Pirates/ Marlins 135W adapter with N17P-G0 SKU test.
- */
-#define SC_AC135_Peak	        138
-#define SC_AC135_UPLIMIT        106
-#define SC_AC135_RELEASE        104
+#define SC_AC135_Peak			273
+#define SC_AC135_UPLIMIT		189
+#define SC_AC135_RELEASE		187
 
-/* 5mOhm
- * 60 for 7.0A, 50 for 5.9A.
- * Set to 5.9A can pass Pirates/ Marlins 150W adapter with N17P-G1 SKU test.
- */
-#define SC_AC150_Peak	        154
-#define SC_AC150_UPLIMIT        118
-#define SC_AC150_RELEASE        116
+#define SC_AC150_Peak			273
+#define SC_AC150_UPLIMIT		210
+#define SC_AC150_RELEASE		208
 
-#define SC_AC180_Peak	        186
-#define SC_AC180_UPLIMIT        143
-#define SC_AC180_RELEASE        141
+#define SC_AC180_Peak			328
+#define SC_AC180_UPLIMIT		252
+#define SC_AC180_RELEASE		250
 
-/* 5mOhm 145 for 17A (New 200W adapter), 105 for 12.31A (Old 200W adapter) */
-#define SC_AC200_Peak	        207
-#define SC_AC200_UPLIMIT        159
-#define SC_AC200_RELEASE        157
+#define SC_AC200_Peak			464
+#define SC_AC200_UPLIMIT		280
+#define SC_AC200_RELEASE		278
 
-#define SC_AC230_Peak	        238
-#define SC_AC230_UPLIMIT        183
-#define SC_AC230_RELEASE        181
+#define SC_AC230_Peak			492
+#define SC_AC230_UPLIMIT		322
+#define SC_AC230_RELEASE		320
 
-#define SC_AC330_Peak	        238
-#define SC_AC330_UPLIMIT        183
-#define SC_AC330_RELEASE        181
+#define SC_AC280_Peak			492
+#define SC_AC280_UPLIMIT		322
+#define SC_AC280_RELEASE		320
+
+#define SC_AC330_Peak			555
+#define SC_AC330_UPLIMIT		462
+#define SC_AC330_RELEASE		460
 
 #define BARREL_45W				45
 #define BARREL_65W				65

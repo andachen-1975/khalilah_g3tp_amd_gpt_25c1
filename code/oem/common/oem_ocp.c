@@ -41,32 +41,30 @@ const pOCP_DATA OCP_DATA_TBL[]=
 /*
  * Save new data into buffer and get a average
  */
-UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
+void AverageSystemCurrent(UINT16 u16_sys_i)
 {
 	UINT8 i;
-	UINT32 u32_sys_i=0;
-	u8SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u8_sys_i;
+	UINT32 u32_sys_i = 0;
+	u16SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u16_sys_i;
 
 	if (u8YSI_Index < 0x10)
 	{
-		u16SYSI_Average = u8_sys_i;
+		u32_sys_i = u16_sys_i;
 	}
 	else
 	{
-		u32_sys_i = 0;
-
-		if (IS_MASK_CLEAR(u8System_Flag1,sys_i_ok))
+		if (IS_MASK_CLEAR(u8System_Flag1, sys_i_ok))
 		{
-			SET_MASK(u8System_Flag1,sys_i_ok);
+			SET_MASK(u8System_Flag1, sys_i_ok);
 		}
 
-		for (i = 0; i< 0x10 ; i++)
+		for (i = 0; i < 0x10; i++)
 		{
-			u32_sys_i = u32_sys_i + u8SYSI_Avg_Buf[i];
+			u32_sys_i = u32_sys_i + u16SYSI_Avg_Buf[i];
 		}
 
-		/* SystemI = (SystemI /16) */
-		u16SYSI_Average = u32_sys_i >> 4;
+		/* SystemI = (SystemI/16) */
+		u32_sys_i = u32_sys_i >> 4;
 	}
 
 	if (u16SYSI_Debug > 0)
@@ -74,9 +72,12 @@ UINT16 AverageSystemCurrent(UINT8 u8_sys_i)
 		/* for debug purpose */
 		u16SYSI_Average = u16SYSI_Debug;
 	}
+	else
+	{
+		u16SYSI_Average = (UINT16)u32_sys_i;
+	}
 
-	u8YSI_Index = (u8YSI_Index >= 0x1F) ? 0x10 : u8YSI_Index+1;
-	return u16SYSI_Average;
+	u8YSI_Index = (u8YSI_Index >= 0x1F) ? (0x10) : (u8YSI_Index + 1);
 }
 
 /*
@@ -277,7 +278,7 @@ void SystemPowerManager(void)
 #else
 		u32PDAdp_Volt = u16Barrel_Volt;
 #endif
-		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_SYS_I()/4));
+		u32PDAdp_Curr = (UINT8)(Read_SYS_I()/4);
 		u32_current_sense = AC_CURRENT_SENSE;
 		u32_current_gain = AC_GAIN;
 		/*
@@ -291,8 +292,9 @@ void SystemPowerManager(void)
 		  * W = (V * I * 58.6)/(Gain * Current Sense)
 		  */
 		u16_sys_watt = (UINT16)((u32PDAdp_Volt * u32PDAdp_Curr * 586)/(10 * u32_current_gain * u32_current_sense));
+		AverageSystemCurrent(u16_sys_watt);
 
-		if (u16SYSI_Average > u16AC_Ocp_Peak)
+		if (u16_sys_watt > u16AC_Ocp_Peak)
 		{
 			u8OCP_Peak_Time++;
 
@@ -325,11 +327,7 @@ void SystemPowerManager(void)
 	else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
-#if (ISL9238)
-		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_SYS_I()/4));
-#else
-		u32PDAdp_Curr = AverageSystemCurrent((UINT8)(Read_BAT_I()/4));
-#endif
+		u32PDAdp_Curr = (UINT8)(Read_BAT_I()/4);
 		u32_current_sense = DC_CURRENT_SENSE;
 		u32_current_gain = DC_GAIN;
 		/*
@@ -339,6 +337,7 @@ void SystemPowerManager(void)
 		 *   = ((u32PDAdp_Volt )/1000)*((((u32PDAdp_Curr*3)/256)/20)/0.01)
 		 */
 		u16_sys_watt = ((u32PDAdp_Volt * u32PDAdp_Curr * 300)/(256 * u32_current_sense * u32_current_gain));
+		AverageSystemCurrent(u16_sys_watt);
 
 		if ((u32PDAdp_Curr > u8Bat_Ocp_Peak))
 		{
@@ -691,7 +690,7 @@ void ClearCurrentBuffer(void)
 
 	for (i=0; i<16; i++)
 	{
-		u8SYSI_Avg_Buf[i] = 0;
+		u16SYSI_Avg_Buf[i] = 0;
 	}
 
 	u8YSI_Index = 0;
