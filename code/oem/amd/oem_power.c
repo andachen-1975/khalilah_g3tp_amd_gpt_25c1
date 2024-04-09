@@ -1113,15 +1113,11 @@ void OEM_SX_S0CommVar(void)
 	// AC mode in DeepSleep, wake up system every 120 second
 #if (EC_PORT_80H_DEBUG)
 	EC80PortDebugClearBRAM();
-	//SPCTRL1 = 0xC0+Init_I2EC;       // set P80LEN and ACP80 of SPCTRL1
-	SPCTRL1 = (0xC8+INIT_I2EC);
-#if (EC_PORT_80H_OUT_DEBUG)
+	SPCTRL1 = (0xC0 + INIT_I2EC);		/* set P80LEN and ACP80 of SPCTRL1 */
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
-#endif
-#ifdef ITE_RISCV_DBG
-	SPCTRL1 = (0xC8+INIT_I2EC);
 #endif
 #if (EXT3_WAKE_SUPPORT)
 	DeepSleepMode = 0;
@@ -1235,7 +1231,7 @@ UINT8 S5_S0Variable(void)
 	BRAM[60] =0;
 #endif
 	SX_S0CommVar();
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
@@ -1315,7 +1311,7 @@ UINT8 S3_S0Variable(void)
 	SX_S0CommVar();
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
@@ -1391,7 +1387,7 @@ void OEM_S0_SXCommVar(void)
 #if (EC_RTC_TIMER_SUPPORT)
 	CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
 #endif
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
@@ -1497,7 +1493,7 @@ UINT8 S0_S5Variable(void)
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;
 #endif
-#if (EC_PORT_80H_OUT_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
@@ -1553,7 +1549,7 @@ UINT8 S0_S5Variable(void)
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif
-#if (EC_PORT_80H_MAXIM6958_DEBUG)
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
 	MAX6958_init();
 #endif
 #if 0	// NLX
@@ -1609,7 +1605,7 @@ UINT8 S0_S3Variable(void)
 	u8System_Pwr_State=SYSTEM_S3;
 	S0_SXCommVar();
 	SET_MASK(u8Power_Flag1,enter_sus);
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif

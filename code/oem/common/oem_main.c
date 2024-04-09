@@ -199,13 +199,13 @@ void Hook_Timer5msEvent(void)
 #endif	/*PM3_SUPPORT*/
 #endif	/*PECI_SUPPORT*/
 #if (EC_PORT_80H_DEBUG)
-#if (EC_PORT_80H_MAXIM6958_DEBUG)
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
 
 	if (SystemIsS0)
 #endif
 	{
 		/* 80 port debug(smbus) */
-		EC_PORT_80H_DEBUGShowNumber();
+		EC80PortDebugShowNumber();
 	}
 
 #endif

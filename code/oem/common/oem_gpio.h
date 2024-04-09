@@ -280,7 +280,7 @@
 #define PORTE4_CTRL     INPUT           // ACIN
 #define PORTE5_CTRL     OUTPUT          // SUSON
 
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	#define PORTE6_CTRL     OUTPUT     		// 80DAT
 #else
 	#define PORTE6_CTRL     OUTPUT     		// SOUT
@@ -362,7 +362,7 @@
 #define PORTH0_CTRL     OUTPUT          // 5VS5_ON
 #define PORTH1_CTRL     ALT             // MBCLK3
 #define PORTH2_CTRL     ALT 			// MBDATA3
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	#define PORTH3_CTRL     INPUT     		// 80CLK
 #else
 	#define PORTH3_CTRL		OUTPUT     		// DEBUG : 1ms Toggle
@@ -682,7 +682,7 @@
 #define PLN_ON_Hi()
 
 
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()            SET_MASK(GPDRH,BIT3)	// 80CLK
 	#define P80_CLK_LO()            CLEAR_MASK(GPDRH,BIT3)	// 80CLK
 	#define P80_CLK_Ctrl()          GPCRH3

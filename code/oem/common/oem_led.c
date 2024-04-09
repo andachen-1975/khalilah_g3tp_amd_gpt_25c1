@@ -1078,5 +1078,132 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 	}
 }
 
+#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
+/*
+ *
+ */
+void EC80PortDebugSendByte(UINT8 byte)
+{
+	UINT8 num, c;
+	num = byte;
+
+	for (c = 0; c < 8; c++)
+	{
+		P80_CLK_LO();
+
+		if (num & 0x01)
+		{
+			P80_DATA_HI();
+		}
+		else
+		{
+			P80_DATA_LO();
+		}
+
+		P80_CLK_HI();
+		num >>= 1;
+	}
+}
+#endif
+
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
+/*
+ *
+ */
+void MAX6958_init(void)
+{
+	ECBTemp1 = 0x00;                  // Set "Shutdown mode"
+
+	if (bRWSMBus(MAX6958_Channel, SMbusWB, MAX6958_ADDR, MAX6958_CMD_CONFIG, &ECBTemp1, SMBus_NoPEC))
+	{
+	}
+
+	CLEAR_MASK(u8MAX6958_Flag, (p80_init_sta1 + p80_init_sta2 + p80_init_sta1_err + p80_init_sta2_err));
+}
+
+void EC80PortDebugSendByte_MAX6958(UINT8 byte)
+{
+	UINT8 num;
+	num = byte;
+
+	if (IS_MASK_CLEAR(u8MAX6958_Flag, (p80_init_sta1 + p80_init_sta1_err)))
+	{
+		ECBTemp1 = 0x03;                            //Decode mode Digit0-Digit1 only.
+
+		if (bRWSMBus(MAX6958_Channel, SMbusWB, MAX6958_ADDR, MAX6958_CMD_DECODE, &ECBTemp1, SMBus_NoPEC))
+		{
+			SET_MASK(u8MAX6958_Flag, p80_init_sta1);
+		}
+		else
+		{
+			SET_MASK(u8MAX6958_Flag, p80_init_sta1_err);
+		}
+	}
+
+	if (IS_MASK_SET(u8MAX6958_Flag, p80_init_sta1)
+			&& IS_MASK_CLEAR(u8MAX6958_Flag, (p80_init_sta2 + p80_init_sta2_err)))
+	{
+		ECBTemp1 = 0x01;                               // Set Normal Operation
+
+		if (bRWSMBus(MAX6958_Channel, SMbusWB, MAX6958_ADDR, MAX6958_CMD_CONFIG, &ECBTemp1, SMBus_NoPEC))
+		{
+			SET_MASK(u8MAX6958_Flag, p80_init_sta2);
+		}
+		else
+		{
+			SET_MASK(u8MAX6958_Flag, p80_init_sta2_err);
+		}
+	}
+
+	if (IS_MASK_SETS(u8MAX6958_Flag, (p80_init_sta1 + p80_init_sta2)))
+	{
+		ECBTemp1 = (num >> 4);
+
+		if (bRWSMBus(MAX6958_Channel, SMbusWB, MAX6958_ADDR, MAX6958_CMD_DIGIT_0, &ECBTemp1, SMBus_NoPEC))
+		{
+		}
+
+		ECBTemp1 = (num & 0x0F);
+
+		if (bRWSMBus(MAX6958_Channel, SMbusWB, MAX6958_ADDR, MAX6958_CMD_DIGIT_1, &ECBTemp1, SMBus_NoPEC))
+		{
+		}
+	}
+}
+#endif
+
+
+//----------------------------------------------------------------------------
+// Hook at 5ms loop
+//----------------------------------------------------------------------------
+void EC80PortDebugShowNumber(void)
+{
+	if (SystemIsS0)
+	{
+		if (BRAM[EC_P80_Value] != BRAM[EC_P80_ValueBK])
+		{
+			BRAM[EC_P80_ValueBK] = BRAM[EC_P80_Value];
+#if (EC_PORT_80H_DEBUG_GPIO)
+			EC80PortDebugSendByte(BRAM[EC_P80_Value]);
+#endif
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
+			EC80PortDebugSendByte_MAX6958(BRAM[EC_P80_Value]);
+#endif
+		}
+	}
+}
+
+//----------------------------------------------------------------------------
+//
+//----------------------------------------------------------------------------
+void EC80PortDebugClearBRAM(void)
+{
+	BRAM[EC_P80_Value] = 0x00;
+	BRAM[EC_P80_Index] = 0x00;
+	BRAM[EC_P80_ValueBK] = 0x00;
+}
+#endif
+
 /*-----------------------------------------------------------------------------
  * End of OEM_LED.C */

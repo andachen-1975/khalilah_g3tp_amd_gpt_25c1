@@ -619,6 +619,16 @@
 	#define SSD_PLN_OFF()       GPCRJ3=INPUT                                // SSD_PLN
 #endif
 
+#if (EC_PORT_80H_DEBUG_GPIO)
+	#define P80_CLK_HI()
+	#define P80_CLK_LO()
+	#define P80_CLK_Ctrl()
+
+	#define P80_DATA_HI()
+	#define P80_DATA_LO()
+	#define P80_DATA_Ctrl()
+#endif
+
 //-----------------------------------------------------------------------------
 // PWM output
 //-----------------------------------------------------------------------------

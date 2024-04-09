@@ -1672,7 +1672,7 @@ typedef struct _ANX_74xx_CTL
 #define FourZoneKBBLTestMode        ECMEM_U8(OEMRAM4+0xF2)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define uMax6958_Flag               ECMEM_U8(OEMRAM4+0xF3)
+#define u8MAX6958_Flag              ECMEM_U8(OEMRAM4+0xF3)
 #define p80_init_sta1             	BIT0
 #define p80_init_sta2             	BIT1
 #define p80_init_sta1_err         	BIT2

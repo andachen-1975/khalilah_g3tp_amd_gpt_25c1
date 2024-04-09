@@ -13,8 +13,6 @@
 
 #include "../core/core_config.h"
 
-
-#define ITE_RISCV_DBG
 /*
  * Project Setting
  */
@@ -689,14 +687,14 @@
 #define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.
 #define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
-#define EC_PORT_80H_DEBUG           FALSE	// for db debug
-#define EC_PORT_80H_MAXIM6958_DEBUG	FALSE	// for used with MAXIM IC - MAX6958/MAX6959.
+#define EC_PORT_80H_DEBUG           TRUE	// for db debug
+#define EC_PORT_80H_DEBUG_MAXIM6958	TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
 #define CATERR_DETECTION			TRUE	//
 
-#if (!EC_PORT_80H_MAXIM6958_DEBUG)
-	#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+#if (!EC_PORT_80H_DEBUG_MAXIM6958)
+	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #else
-	#define EC_PORT_80H_OUT_DEBUG   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #endif
 
 #define EC_ITPD_WAKE_DEBUG          FALSE
