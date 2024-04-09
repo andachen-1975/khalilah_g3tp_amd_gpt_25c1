@@ -51,7 +51,7 @@
 
 #define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
 #define PLATFORM_ID					AMD_PLATFORM
-#define HP_CONNECTEDSTANDBY			/* Define : Support intel Connected Standby */
+//#define HP_CONNECTEDSTANDBY			/* Define : Support intel Connected Standby */
 #define DISABLE_PWRBTNRST_BY_LID	TRUE
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 

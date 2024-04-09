@@ -1593,7 +1593,7 @@ void OEM_SX_S0CommVar(void)
 	HLPC_WriteProtectEnable2();
 	HLPC_WriteProtectEnable3();
 #endif
-#ifdef HP_GenerateBSODByHotkey
+#ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
 #endif
 #ifdef HP_GSensor
@@ -1818,6 +1818,9 @@ UINT8 S3_S0Variable(void)
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_S3ToS0();
 #endif
+#if KB_OS_INIT_DELAY
+	u8GetKbbufDelay = 150;
+#endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
@@ -1874,7 +1877,7 @@ void OEM_S0_SXCommVar(void)
 	Fan1FullOff();
 	Fan2FullOff();
 	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
-#ifdef HP_GenerateBSODByHotkey
+#ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
 #endif
 	u8BIOS_Cmd =0;
@@ -1887,7 +1890,7 @@ void OEM_S0_SXCommVar(void)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-#if (ECRTCTimerOffset)
+#if (EC_RTC_TIMER_CAL_SUPPORT)
 	u8RTC_Cal_Delay_Offset = bRTC_Cal_Delay_Offset_Default;
 #endif
 	CLEAR_MASK(u8Rtm_Event,(gpu_hot_to_s4+cpu_hot_to_s4));
@@ -1934,13 +1937,6 @@ void S0_SXCommVar(void)
 	OEM_S0_SXCommVar();
 	CLEAR_MASK(u8Bios_Option_Mode,(bios_recovery_mode+bios_thm_mpm_mode+bios_fan_fullon));
 	u8Sys_Wake_Source = 0;
-#if (KB_CLICK_TWICE_WA)
-	SnapState               = 0x00;
-	SnapCnt                 = 0x00;
-	SnapLastTableEntry      = 0x00;
-	SnapKeyActive           = 0x00;
-	SnapKeyActiveTableEntry = 0x00;
-#endif
 	u8BAT_Critical_Time = 0;
 	u8Bat_Critical_Action = 0;
 	EnableConfigSmartCharger();

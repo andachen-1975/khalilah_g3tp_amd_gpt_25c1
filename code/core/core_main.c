@@ -489,6 +489,9 @@ void Timer5msEvent(void)
 	}
 
 	Hook_Timer5msEvent();
+#if (ACPI_QEVENT_PEND)
+	Get_PendingECQEvent();
+#endif
 }
 
 

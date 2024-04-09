@@ -492,14 +492,14 @@ void init_HW_VC(void)
 	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		/* Factory mode (MPM unlock) */
-		if (u8Fake_VCMP1DAT == 0)
+		if (u16Fake_VCMP1DAT == 0)
 		{
 			ConfigHwVc(SetupHwVcLimitFactory());
 		}
 		else
 		{
 			/* override thermistor shutdown point by factory command!! */
-			ConfigHwVc(u8Fake_VCMP1DAT);
+			ConfigHwVc(u16Fake_VCMP1DAT);
 		}
 	}
 	else

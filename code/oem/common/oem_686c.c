@@ -1455,7 +1455,7 @@ void PM2_Cmd_B6Data(void)
 			/*
 			 * make sure is MPM unlock mode then can write it
 			 */
-			u8Fake_VCMP1DAT = (UINT16)(PM2Data[1] << 8) + PM2Data[0];
+			u16Fake_VCMP1DAT = (UINT16)(PM2Data[1] << 8) + PM2Data[0];
 			/*
 			 * re-load foctory setting shutdown point immediately!!
 			 */

@@ -1505,7 +1505,7 @@ typedef struct _SYS_AVG_I
 /* ### 0x04B8 ~ 0x04BF ###
  * Thermal Control Variable
  */
-#define u8Fake_VCMP1DAT       		ECMEM_U8(OEMRAM4+0xB8)
+#define u16Fake_VCMP1DAT       		ECMEM_U16(OEMRAM4+0xB8)
 /* Free 0x04BA ~ 0x04BE */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8Thermal_Flag    	        ECMEM_U8(OEMRAM4+0xBF)	/* (app) Thermal Flag */
@@ -2200,22 +2200,7 @@ typedef struct _PD_Data
 #define PORT2_ADP                   BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define PD_FAStatus             	ECMEM_PU8(OEMRAM8+0xB6)
-#define PD1_FAStatus            	PD_FAStatus[0]	/* 0xB6 */
-#define PD2_FAStatus           		PD_FAStatus[1]	/* 0xB7 */
-#define PORT_PARTNER_CONN_STATUS    BIT0    /* 0: Port not connected to partner 1: Port connected to partner */
-#define CC_POLARITY                 BIT1    /* 0: CC1  1: CC2 */
-#define DFP_ATTACHED                BIT2    /* 0: UFP  1: DFP */
-#define PWR_ATTACHED                BIT3    /* 0: source  1: sink */
-
-#if (TYPEC_PD_TYPE & TI_PD)
-	#define AMD_Err_Handle_MuxR  	    BIT4	/* 1: Need Error Handle do MuxR */
-	#define AMD_Err_Handle_AlExit       BIT5	/* 1: Need Error Handle Exit Alt mode */
-	#define AMD_Err_Handle_ReEntry	    BIT6	/* 1: Need Error Handle Re entry Alt mode */
-	#define AMD_Err_Handle_Done         BIT7	/* 1: Error Handle done */
-#endif
-
-/* Free 0x08B7  */
+/* Free 0x08B6~0x08B7  */
 #define u8PD1_IRQ_Debounce     		ECMEM_U8(OEMRAM8+0xB8)
 #define u8PD2_IRQ_Debounce      	ECMEM_U8(OEMRAM8+0xB9)
 #define u8PL1_SPL_Change        	ECMEM_U8(OEMRAM8+0xBA)
@@ -2236,8 +2221,20 @@ typedef struct _PD_Data
 
 //#define u8PD2_Message_ID_New		ECMEM_U8(OEMRAM8+0xC2)
 //#define u8PD_Message_ID_CNT   	ECMEM_U8(OEMRAM8+0xC3)
-//#define u8PD1_MOSFET_CNT	    	ECMEM_U8(OEMRAM8+0xC4)
-//#define u8PD2_MOSFET_CNT	    	ECMEM_U8(OEMRAM8+0xC5)
+#define PD_FAStatus             	ECMEM_PU8(OEMRAM8+0xC4)
+#define PD1_FAStatus            	PD_FAStatus[0]	/* 0xC4 */
+#define PD2_FAStatus           		PD_FAStatus[1]	/* 0xC5 */
+#define PORT_PARTNER_CONN_STATUS    BIT0    /* 0: Port not connected to partner 1: Port connected to partner */
+#define CC_POLARITY                 BIT1    /* 0: CC1  1: CC2 */
+#define DFP_ATTACHED                BIT2    /* 0: UFP  1: DFP */
+#define PWR_ATTACHED                BIT3    /* 0: source  1: sink */
+
+#if (TYPEC_PD_TYPE & TI_PD)
+	#define AMD_Err_Handle_MuxR  	    BIT4	/* 1: Need Error Handle do MuxR */
+	#define AMD_Err_Handle_AlExit       BIT5	/* 1: Need Error Handle Exit Alt mode */
+	#define AMD_Err_Handle_ReEntry	    BIT6	/* 1: Need Error Handle Re entry Alt mode */
+	#define AMD_Err_Handle_Done         BIT7	/* 1: Error Handle done */
+#endif
 //#define u8PD_Fail_Retry_Time		ECMEM_U8(OEMRAM8+0xC6)
 /* Free 0x08BE ~ 0x08CB  */
 
