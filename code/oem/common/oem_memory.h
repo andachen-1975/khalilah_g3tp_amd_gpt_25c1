@@ -644,6 +644,10 @@ typedef struct _ACPI_EC_SMBUS
 #define wwan_plugin               	BIT0    /* bit0 wwan plug in */
 #define wwan_plugout              	BIT1    /* bit1 wwan plug out */
 #define wwan_Re_plugin            	BIT2    /* bit2 wwan plug out and plug in again */
+#define SSD1_D3Cold_en				BIT4	/* 1: BIOS SSD1 support D3Cold feature */
+#define SSD2_D3Cold_en				BIT5	/* 1: BIOS SSD2 support D3Cold feature */
+#define SSD1_Pwr_on					BIT6	/* 1: BIOS turn on SSD1 power */
+#define SSD2_Pwr_on					BIT7	/* 1: BIOS turn on SSD2 power */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

@@ -262,7 +262,45 @@ UINT8 PF_MAINON_ON(void)
 #if SSD_PowerLostNotify_Support  //@520900-1
 	SSD_PLN_OFF();  //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
-	SSD_PW_ON();					// 20200215 move from PF_RV
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/*
+	 * The AMD NVME D3 Cold control method
+	 * SSD power turn on by BIOS and NVME training in ASL
+	 */
+	if (u8System_Pwr_State == SYSTEM_S3_S0)
+	{
+		if (IS_MASK_SET(u8Wlan_Status,SSD1_D3Cold_en))
+		{
+			if (IS_MASK_SET(u8Wlan_Status,SSD1_Pwr_on))
+			{
+				SSD1_PowerOn();
+			}
+		}
+		else
+		{
+			SSD1_PowerOn();
+		}
+
+		if (IS_MASK_SET(u8Wlan_Status,SSD2_D3Cold_en))
+		{
+			if (IS_MASK_SET(u8Wlan_Status,SSD2_Pwr_on))
+			{
+				SSD2_PowerOn();
+			}
+		}
+		else
+		{
+			SSD2_PowerOn();
+		}
+	}
+	else
+	{
+		SSD1_PowerOn();					// 20200215 move from PF_RV
+		SSD2_PowerOn();					// 20200215 move from PF_RV
+	}
+
+#endif
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
 	//AOCS_ON();
@@ -277,7 +315,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 	EC_MAINON_OFF_GPIO();
 	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
 	TS_ON_OFF();
-	SSD_PW_OFF();
+	SSD1_PowerOff();
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
@@ -289,7 +327,9 @@ UINT8 PF_SSD_ON(void)	//@524300-1 @534400-2  begin
 #if SSD_PowerLostNotify_Support
 	SSD_PLN_OFF();
 #endif //SSD_PowerLostNotify_Support
-	SSD_PW_ON();					// move from PF_RVCC_on
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SSD1_PowerOn();					// move from PF_RVCC_on
+#endif
 	return 1;
 } //@524300-1 @534400-2	end
 
@@ -301,26 +341,28 @@ UINT8 PF_MAINON_OFF(void)
 #if SSD_PowerLostNotify_Support  //@520900-1
 	SSD_PLN_OFF();  //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
-
 	// 20200215 ++> update for SSD power control
-	// -20200407 if(xEC_HostCSFlg==1)	// 20200222
-	//@521601-2	if (!Read_SUSB()&&Read_SUSC())	// +20200407
-	if (u8System_Pwr_State == SYSTEM_S0_S3)  //@@521601-2
-	{
-		if (Read_SSD_DET())
-		{
-			SSD_PW_ON();
-		}
-		else
-		{
-			SSD_PW_OFF();
-		}
-	}
-	else //@520900-2
-	{
-		SSD_PW_OFF();    //@520900-2
-	}
-
+#if (PLATFORM_ID == AMD_PLATFORM)
+	//	if (u8System_Pwr_State == SYSTEM_S0_S3)  //@@521601-2
+	//	{
+	//		if (Read_SSD_DET())
+	//		{
+	//			SSD1_PowerOn();
+	//		}
+	//		else
+	//		{
+	//			SSD1_PowerOff();
+	//		}
+	//	}
+	//	else
+	//	{
+	/*
+	 * NVME SSD D3 Cold power off by EC and follow SLP_S3#
+	 */
+	SSD1_PowerOff();
+	SSD2_PowerOff();
+	//	}
+#endif
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }

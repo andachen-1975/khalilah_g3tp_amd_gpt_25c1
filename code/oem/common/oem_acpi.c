@@ -298,6 +298,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8Platform_Ctrl,        		Hook_50_PlatformControl         },
 	{&u8Sys_Ctrl2,            		Hook_68_PDHiResMode             },
 	{&u8Sys_Ctrl1,         			Hook_43_GPUControl              },
+	{&u8Wlan_Status,         		Hook_4D_DevControl              },
 	/* {&CPU_Family,    			Hook_Setup_AE_reg              	}, */
 	{&u8CPU_ID,           			Hook_53_CPUId               	},
 	{&u8GPU_ID,           			Hook_54_GPUId               	},
@@ -1780,6 +1781,36 @@ void Hook_43_GPUControl(void)
 	{
 		u8VGA_WA_Count=0;
 	}
+}
+
+/*
+ * ACPI Write ECRAM 0x4D to control device state
+ */
+void Hook_4D_DevControl(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/*
+	 * The AMD NVME D3 Cold control method
+	 * SSD power turn on by BIOS ASL and Call by O.S
+	 */
+	if (IS_MASK_SET(u8Wlan_Status,SSD1_D3Cold_en))
+	{
+		if (IS_MASK_SET(u8Wlan_Status,SSD1_Pwr_on))
+		{
+			SSD1_PowerOn();
+		}
+	}
+
+	if (IS_MASK_SET(u8Wlan_Status,SSD2_D3Cold_en))
+	{
+		if (IS_MASK_SET(u8Wlan_Status,SSD2_Pwr_on))
+		{
+			SSD2_PowerOn();
+		}
+	}
+
+#endif
 }
 
 /*

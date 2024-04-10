@@ -416,8 +416,11 @@
 #define SLP_SUS_ON_ON()
 #define SLP_SUS_ON_OFF()
 
-#define SSD_PW_ON()             SET_MASK(GPDRF,BIT(6))                      // SSD_PW
-#define SSD_PW_OFF()            CLEAR_MASK(GPDRF,BIT(6))                    // SSD_PW
+#define SSD1_PowerOn()        		SET_MASK(GPDRF,BIT(6))                      // SSD_PW
+#define SSD1_PowerOff()        		CLEAR_MASK(GPDRF,BIT(6))                    // SSD_PW
+
+#define SSD2_PowerOn()        	  	// SSD_PW
+#define SSD2_PowerOff()             // SSD_PW
 
 #define WLAN_PW_ON()            SET_MASK(GPDRG,BIT(1))                      // WLAN_PW
 #define WLAN_PW_OFF()           CLEAR_MASK(GPDRG,BIT(1))                    // WLAN_PW
