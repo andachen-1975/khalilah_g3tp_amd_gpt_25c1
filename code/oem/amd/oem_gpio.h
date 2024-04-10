@@ -389,6 +389,11 @@
 
 #define S55V_ON()               SET_MASK(GPDRF,BIT(7))                      // 5VS5_ON
 #define S55V_OFF()              CLEAR_MASK(GPDRF,BIT(7))                    // 5VS5_ON
+#define TPM_S0I3_ON()  			/* TPM_S0I3 LO	*/
+#define TPM_S0I3_OFF()         	/* TPM_S0I3 HI	*/
+
+#define EN_5VDDR_USM_ON()		/* EN_5VDDR_USM HI	*/
+#define EN_5VDDR_USM_OFF()		/* EN_5VDDR_USM LO	*/
 
 #define USB_Chrg5V_On()
 #define USB_Chrg5V_Off()
@@ -413,17 +418,22 @@
 #define DPWROK_EC_ON()
 #define DPWROK_EC_OFF()
 
-#define SLP_SUS_ON_ON()
-#define SLP_SUS_ON_OFF()
+#define HDMI_PWR_ON()           /* HDMI_PWR HI	*/
+#define HDMI_PWR_OFF()          /* HDMI_PWR LO	*/
 
-#define SSD1_PowerOn()        		SET_MASK(GPDRF,BIT(6))                      // SSD_PW
-#define SSD1_PowerOff()        		CLEAR_MASK(GPDRF,BIT(6))                    // SSD_PW
+#define SLP_SUSON_ON()
+#define SLP_SUSON_OFF()
 
-#define SSD2_PowerOn()        	  	// SSD_PW
-#define SSD2_PowerOff()             // SSD_PW
+#define SSD1_PWR_ON()        		SET_MASK(GPDRF,BIT(6))                      // SSD_PW
+#define SSD1_PWR_OFF()        		CLEAR_MASK(GPDRF,BIT(6))                    // SSD_PW
+
+#define SSD2_PWR_ON()        	  	// SSD_PW
+#define SSD2_PWR_OFF()             // SSD_PW
 
 #define WLAN_PW_ON()            SET_MASK(GPDRG,BIT(1))                      // WLAN_PW
 #define WLAN_PW_OFF()           CLEAR_MASK(GPDRG,BIT(1))                    // WLAN_PW
+#define GC6_MS_EN_ON()
+#define GC6_MS_EN_OFF()
 
 //-----------------------------------------------------------------------------
 // DGPU
@@ -480,8 +490,8 @@
 #define VOLMUTE_ON()		    CLEAR_MASK(GPDRG,BIT(0));                   // VOLMUTE#
 #define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))                      // VOLMUTE#
 
-#define USBPW_ON_HI()	     	SET_MASK(GPDRJ,BIT(7));	        			// USBPW_ON
-#define USBPW_ON_LO()		    CLEAR_MASK(GPDRJ,BIT(7));					// USBPW_ON
+#define USB_PWR_ON()	     	SET_MASK(GPDRJ,BIT(7));	        			// USBPW_ON
+#define USB_PWR_OFF()		    CLEAR_MASK(GPDRJ,BIT(7));					// USBPW_ON
 
 #define LAN_POWER_ON()
 #define LAN_POWER_OFF()
@@ -494,14 +504,14 @@
 #define PCI_SERR_OFF()          GPCRD7=INPUT;                               // PCI_SERR#
 #define PCI_SERR_Ctrl()         GPCRD7                                      // PCI_SERR#
 
-#define TS_ON_ON()              SET_MASK(GPDRF,BIT(5))                      // TS_ON
-#define TS_ON_OFF()             CLEAR_MASK(GPDRF,BIT(5))                    // TS_ON
+#define TS_PWR_ON()              SET_MASK(GPDRF,BIT(5))                      // TS_ON
+#define TS_PWR_OFF()             CLEAR_MASK(GPDRF,BIT(5))                    // TS_ON
 
 #define TP_LED_OFF()
 #define TP_LED_ON()
 
-#define TP_EN_OFF_High()
-#define TP_EN_OFF_Low()
+#define TP_DISABLE_OFF()
+#define TP_DISABLE_ON()
 
 #define ShipMode_On()           SET_MASK(GPDRC,BIT(7))                      // BATSHHIP
 #define ShipMode_Off()          CLEAR_MASK(GPDRC,BIT(7))                    // BATSHHIP
@@ -516,7 +526,7 @@
 
 #define Read_BAT1_In()          IS_MASK_SET(GPDRC,BIT(4))                   // TEMP_MBAT
 
-#define Read_BarrelACIN()       IS_MASK_SET(GPDRF,BIT(4))                   // ADP_IN
+#define Read_Barrel_In()       IS_MASK_SET(GPDRF,BIT(4))                   // ADP_IN
 
 #define Read_WWAN_DET()         0
 #define Read_HDMI_In()          0
@@ -565,21 +575,6 @@
 
 #define RTC_Reset_ON()          SET_MASK(GPDRJ,BIT(0))                      // EC_RTC_RST
 #define RTC_Reset_OFF()         CLEAR_MASK(GPDRJ,BIT(0))                    // EC_RTC_RST
-
-// Chris Check ++>
-#define USBAPW_ON()	      	//SET_MASK(GPDRI,BIT(5))
-#define USBAPW_OFF()		//CLEAR_MASK(GPDRI,BIT(5))
-
-// 20200514 ++> TP and KB scancode staggered cause OBF
-#define TP_Disable_OFF()       GPCRI0 = INPUT								// TP_EN
-#define TP_Disable_ON()        GPCRI0 = OUTPUT; CLEAR_MASK(GPDRI,BIT(0))	// TP_EN
-
-//@521400-3 #define TP_Disable_ON()		    CLEAR_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);(TestTPDisableCnt==0x00?GPCRI0=INPUT:0);	// TP_EN
-//@521400-3 #define TP_Disable_OFF()     {SET_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));}	// TP_EN
-//#define TP_Disable_OFF()		     CLEAR_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);(TestTPDisableCnt==0x00?GPCRI0=INPUT:0);	// TP_EN high  @521400-3
-//#define TP_Disable_ON()             {SET_MASK(TestTPDisableCtrl,TP_DISABLE_OFF);GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));}	// TP_EN Low  @521400-3
-// 20200514 <++
-// Chris Check <++
 
 /**
 	+------+--------+-------------
@@ -722,7 +717,7 @@
 //------------------------
 #define Read_SLP_SUS()          0
 
-#define Read_EC_PCIE_WAKE()	    0//IS_MASK_SET(GPDRE,BIT(6))// PCI-E_WAKE#
+#define Read_EC_PCIE_WAKE()	    0
 //-----------------------------------------------------------------------------
 // ADC input
 //-----------------------------------------------------------------------------
@@ -730,7 +725,7 @@
 //------------------------
 // For MS mode
 //------------------------
-#define Read_SSD_DET()  		1//IS_MASK_SET(GPDRB,BIT(5))
+#define Read_SSD_DET()  		1
 
 #define GetCAPLedOn()			0
 

@@ -899,7 +899,7 @@ void HotKey_Fn_F3(UINT8 event)
 	{
 		u8KBC_Hotkey = 2;
 		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
-		//TS_ON_OFF();
+		//TS_PWR_OFF();
 	}
 
 	e0_prefix_code(0x5D, event);    // E0 2B
@@ -914,7 +914,7 @@ void HotKey_Fn_F4(UINT8 event)
 	{
 		u8KBC_Hotkey = 3;
 		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
-		//TS_ON_ON();
+		//TS_PWR_ON();
 	}
 
 	e0_prefix_code(0x5D, event);

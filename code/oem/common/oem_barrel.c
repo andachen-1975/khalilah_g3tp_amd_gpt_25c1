@@ -660,7 +660,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 	resault = 0x00;
 	ada = 0;
 
-	if (Read_BarrelACIN())
+	if (Read_Barrel_In())
 	{
 		adp_watt = u16Barrel_Watt;
 		ada = 1;

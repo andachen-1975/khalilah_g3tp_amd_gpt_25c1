@@ -300,12 +300,12 @@ void ECControlTP(void)		// [CHECKED]
 			{
 				if (IS_MASK_SET(u8Event_Status, evt_lid))
 				{
-					TP_EN_OFF_Low();							//enable TP wake
+					TP_DISABLE_ON();							//enable TP wake
 					SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);		//0: already send
 				}
 				else if (IS_MASK_CLEAR(u8Event_Status, evt_kbc_disable))
 				{
-					TP_EN_OFF_High();							//enable TP wake
+					TP_DISABLE_OFF();							//enable TP wake
 					CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);		//0: already send
 				}
 			}
@@ -322,12 +322,12 @@ void ECControlTP(void)		// [CHECKED]
 			{
 				if (IS_MASK_SET(u8Event_Status, evt_lid))
 				{
-					TS_ON_OFF();
+					TS_PWR_OFF();
 					CLEAR_MASK(u8Platform_Ctrl, touch_screem_en);
 				}
 				else
 				{
-					TS_ON_ON();
+					TS_PWR_ON();
 					SET_MASK(u8Platform_Ctrl, touch_screem_en);
 				}
 			}

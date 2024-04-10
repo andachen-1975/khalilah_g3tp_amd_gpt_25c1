@@ -312,7 +312,7 @@
  ****************************************************************************/
 
 #define IO8013_SUPPORT       FALSE 	// True : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       FALSE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO830x_SUPPORT       TRUE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif

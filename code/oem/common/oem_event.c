@@ -203,7 +203,7 @@ void KeyboardDisable(void)
 	if (SystemIsS0)
 	{
 		/* Disable T/P */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 1: already send disable scan code. */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -283,7 +283,7 @@ void KeyboardEnable(void)
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 		{
 			/* Enable T/P by EC scan code. */
-			TP_EN_OFF_High();
+			TP_DISABLE_OFF();
 			/* 0: already send */
 			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
@@ -291,7 +291,7 @@ void KeyboardEnable(void)
 	else
 	{
 		/* disable T/P by EC scan code */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 0: already send */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -1089,11 +1089,11 @@ void LID_Close_Qk(void)
 {
 	u8LidDly_Ctrl_TS = 0;
 	/* turn off TS power. */
-	TS_ON_OFF();
+	TS_PWR_OFF();
 	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 	u8LidDly_Ctrl_TP = 0;
 	/* disable TP */
-	TP_EN_OFF_Low();
+	TP_DISABLE_ON();
 	/* 1: already send disable scan code. */
 	SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	/* 0x03C8 bit0 : KB disable by Lid close. */
@@ -1195,13 +1195,13 @@ void LID_Open(void)
 		{
 			u8LidDly_Ctrl_TP = 0;
 			/* enable TP wake */
-			TP_EN_OFF_High();
+			TP_DISABLE_OFF();
 			/* 0: already send */
 			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
 
 		u8LidDly_Ctrl_TS = 0;
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 
 		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
@@ -1259,12 +1259,12 @@ UINT8 GetBARREL_Status(void)
 	UINT8 new_state;
 #if (HP_NEW_ACIN_FLOW)
 #if (TYPEC_PD_CHARGER)
-	new_state = Read_BarrelACIN();
+	new_state = Read_Barrel_In();
 #else
 	new_state = Read_ACIN();
 #endif
 #else
-	new_state = Read_BarrelACIN();
+	new_state = Read_Barrel_In();
 #endif	/* (HP_NEW_ACIN_FLOW) */
 	return new_state;
 }

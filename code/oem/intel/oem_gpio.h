@@ -637,8 +637,8 @@
 #define ShipMode_Off()
 //#endif
 
-#define TS_ON_ON()
-#define TS_ON_OFF()
+#define TS_PWR_ON()
+#define TS_PWR_OFF()
 
 
 #define HUB_PWR_ON()	// HUB_PWR (X33 to turn on sensor hub and sensor powewr)
@@ -668,8 +668,8 @@
 #define MRESET_ON()             // TP_INTH#_EC#
 #define MRESET_OFF()            // TP_INTH#_EC#
 
-#define TP_EN_OFF_High()        GPCRI0=INPUT; SET_MASK(GPDRI,BIT(0));	// TP_EN
-#define TP_EN_OFF_Low()         GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));// TP_EN
+#define TP_DISABLE_OFF()        GPCRI0=INPUT; SET_MASK(GPDRI,BIT(0));	// TP_EN
+#define TP_DISABLE_ON()         GPCRI0=OUTPUT; CLEAR_MASK(GPDRI,BIT(0));// TP_EN
 #define TP_EN_CTRL				GPCRI0
 
 // support Barrel + PD adapter
@@ -798,7 +798,7 @@
 
 #endif
 
-#define Read_BarrelACIN()       IS_MASK_SET(GPDRD,BIT(4))
+#define Read_Barrel_In()       IS_MASK_SET(GPDRD,BIT(4))
 #define Barrel_enable()
 #define Barrel_disable()
 
@@ -836,8 +836,8 @@
 //------------------------
 // For Deep S4, S5 (DSY)
 //------------------------
-#define SLP_SUS_ON_ON()         SET_MASK(GPDRI,BIT(4))//SET_MASK(GPDRJ,BIT(2))			// SLP_SUS_ON			51366
-#define SLP_SUS_ON_OFF()        CLEAR_MASK(GPDRI,BIT(4))	//CLEAR_MASK(GPDRJ,BIT(2))		// SLP_SUS_ON				51366
+#define SLP_SUSON_ON()         SET_MASK(GPDRI,BIT(4))//SET_MASK(GPDRJ,BIT(2))			// SLP_SUS_ON			51366
+#define SLP_SUSON_OFF()        CLEAR_MASK(GPDRI,BIT(4))	//CLEAR_MASK(GPDRJ,BIT(2))		// SLP_SUS_ON				51366
 #define SLP_SUS_ON_CTRL        GPCRI4 //GPCRJ2							// SLP_SUS_ON			51366
 
 #if (ESPI_INTERFACE_SUPPORT)
@@ -860,11 +860,11 @@
 //------------------------
 
 #if (EC_USB_PORT_LOW_ACTIVE)
-	#define USBPW_ON_HI()           CLEAR_MASK(GPDRJ,BIT(7))	// USBPW_ON
-	#define USBPW_ON_LO()           SET_MASK(GPDRJ,BIT(7))		// USBPW_ON
+	#define USB_PWR_ON()           CLEAR_MASK(GPDRJ,BIT(7))	// USBPW_ON
+	#define USB_PWR_OFF()           SET_MASK(GPDRJ,BIT(7))		// USBPW_ON
 #else
-	#define USBPW_ON_HI()           SET_MASK(GPDRJ,BIT(7))		// USBPW_ON
-	#define USBPW_ON_LO()           CLEAR_MASK(GPDRJ,BIT(7))	// USBPW_ON
+	#define USB_PWR_ON()           SET_MASK(GPDRJ,BIT(7))		// USBPW_ON
+	#define USB_PWR_OFF()           CLEAR_MASK(GPDRJ,BIT(7))	// USBPW_ON
 #endif
 
 #if (EC_USBD_DYNAMIC_CHARGE)
@@ -932,20 +932,20 @@
 	#define IO_RstOn()					{GPCRH0 = OUTPUT ;CLEAR_MASK(GPDRH,BIT(0));}  // IO_WRST# ; IO_RST.
 	#define IO_RstOff() 				{GPCRH0 = INPUT ;}							  // IO_WRST# ; IO_RST.
 
-	#define IOExtender_LANPwr_On()
-	#define IOExtender_LANPwr_Off()
+	#define IO_LAN_PWR_ON()
+	#define IO_LAN_PWR_OFF()
 
-	#define IOExtender_McuRst_On()      	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
-	#define IOExtender_McuRst_Off()     	SET_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
+	#define IO_MCU_RST_ON()      	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
+	#define IO_MCU_RST_OFF()     	SET_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
 
-	#define IOExtender_PanelRst_On()    	SET_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
-	#define IOExtender_PanelRst_Off()   	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
+	#define IO_PANEL_RST_ON()    	SET_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
+	#define IO_PANEL_RST_OFF()   	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
 
-	#define IOExtender_PwmOutputEn_On()     SET_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
-	#define IOExtender_PwmOutputEn_Off()    CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
+	#define IO_PWM_OUT_ON()     SET_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
+	#define IO_PWM_OUT_OFF()    CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
 
-	#define IOExtender_TPLED_On()       	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
-	#define IOExtender_TPLED_Off()      	SET_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
+	#define IO_TP_LED_ON()       	CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
+	#define IO_TP_LED_OFF()      	SET_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
 
 #endif
 
@@ -956,57 +956,57 @@
 	#define IO_RstOff() 					GPCRH7=INPUT;								// IO_RST#
 
 	/* Group C */
-	#define IOEXT_SYSRSTB_ON()				SET_MASK(IO_GPDRC,BIT(0));
-	#define IOEXT_SYSRSTB_OFF() 			CLEAR_MASK(IO_GPDRC,BIT(0));
+	#define IO_SYSRSTB_ON()				SET_MASK(IO_GPDRC,BIT(0));
+	#define IO_SYSRSTB_OFF() 			CLEAR_MASK(IO_GPDRC,BIT(0));
 
-	#define IOEXT_ULL_GPIO1_ON()			SET_MASK(IO_GPDRC,BIT(1));
-	#define IOEXT_ULL_GPIO1_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1));
+	#define IO_ULL_GPIO1_ON()			SET_MASK(IO_GPDRC,BIT(1));
+	#define IO_ULL_GPIO1_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1));
 
-	#define IOEXT_ULL_GPIO2_ON()			SET_MASK(IO_GPDRC,BIT(2));
-	#define IOEXT_ULL_GPIO2_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2));
+	#define IO_ULL_GPIO2_ON()			SET_MASK(IO_GPDRC,BIT(2));
+	#define IO_ULL_GPIO2_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2));
 
-	#define IOEXT_ULL_EN_ON()				SET_MASK(IO_GPDRC,BIT(3));
-	#define IOEXT_ULL_EN_OFF()				CLEAR_MASK(IO_GPDRC,BIT(3));
+	#define IO_ULL_EN_ON()				SET_MASK(IO_GPDRC,BIT(3));
+	#define IO_ULL_EN_OFF()				CLEAR_MASK(IO_GPDRC,BIT(3));
 
-	#define IOEXT_LAN_POWER_ON()			//SET_MASK(IO_GPDRC,BIT(4));
-	#define IOEXT_LAN_POWER_OFF()			//CLEAR_MASK(IO_GPDRC,BIT(4));
+	#define IO_LAN_PWR_ON()			//SET_MASK(IO_GPDRC,BIT(4));
+	#define IO_LAN_PWR_OFF()			//CLEAR_MASK(IO_GPDRC,BIT(4));
 
-	#define IOEXT_USBPW_ON_HI() 			//SET_MASK(IO_GPDRC,BIT(5));
-	#define IOEXT_USBPW_ON_LO() 			//CLEAR_MASK(IO_GPDRC,BIT(5));
+	#define IO_USBPW_ON() 			//SET_MASK(IO_GPDRC,BIT(5));
+	#define IO_USBPW_OFF() 			//CLEAR_MASK(IO_GPDRC,BIT(5));
 
-	#define IOEXT_CAPSLED_ON()				//CLEAR_MASK(IO_GPDRC,BIT(6));
-	#define IOEXT_CAPSLED_OFF() 			//SET_MASK(IO_GPDRC,BIT(6));
-	#define IOEXT_CAPLED_INVERSE()			//INVERSE_REG(IO_GPDRC,BIT(6));
-	#define IS_IOEXT_CAPLED_ON()			//IS_MASK_CLEAR(IO_GPDRC,BIT(6));
+	#define IO_CAPSLED_ON()				//CLEAR_MASK(IO_GPDRC,BIT(6));
+	#define IO_CAPSLED_OFF() 			//SET_MASK(IO_GPDRC,BIT(6));
+	#define IO_CAPLED_INVERSE()			//INVERSE_REG(IO_GPDRC,BIT(6));
+	#define IS_IO_CAPLED_ON()			//IS_MASK_CLEAR(IO_GPDRC,BIT(6));
 
 	/* Group D*/
-	#define IOEXT_MUX_CNTL_BIOS_ON()		//SET_MASK(IO_GPDRD,BIT(0));
-	#define IOEXT_MUX_CNTL_BIOS_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(0));
+	#define IO_MUX_CNTL_BIOS_ON()		//SET_MASK(IO_GPDRD,BIT(0));
+	#define IO_MUX_CNTL_BIOS_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(0));
 
-	#define IOEXT_EC_BKOFF_ON() 			//SET_MASK(IO_GPDRD,BIT(1));
-	#define IOEXT_EC_BKOFF_OFF()			//CLEAR_MASK(IO_GPDRD,BIT(1));
+	#define IO_EC_BKOFF_ON() 			//SET_MASK(IO_GPDRD,BIT(1));
+	#define IO_EC_BKOFF_OFF()			//CLEAR_MASK(IO_GPDRD,BIT(1));
 
-	#define IOEXT_PWM_OUTPUT_EN_ON()		//SET_MASK(IO_GPDRD,BIT(2));
-	#define IOEXT_PWM_OUTPUT_EN_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(2));
+	#define IO_PWM_OUTPUT_EN_ON()		//SET_MASK(IO_GPDRD,BIT(2));
+	#define IO_PWM_OUTPUT_EN_OFF()		//CLEAR_MASK(IO_GPDRD,BIT(2));
 
-	#define IOEXT_PANEL_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(3));
-	#define IOEXT_PANEL_RESET_OFF() 		//SET_MASK(IO_GPDRD,BIT(3));
+	#define IO_PANEL_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(3));
+	#define IO_PANEL_RESET_OFF() 		//SET_MASK(IO_GPDRD,BIT(3));
 
-	#define IOEXT_MCU_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(4));
-	#define IOEXT_MCU_RESET_OFF()			//SET_MASK(IO_GPDRD,BIT(4));
+	#define IO_MCU_RESET_ON()			//CLEAR_MASK(IO_GPDRD,BIT(4));
+	#define IO_MCU_RESET_OFF()			//SET_MASK(IO_GPDRD,BIT(4));
 
 	#define IOExtender_KbGpo1_Off() 		//SET_MASK(IO_GPDRE,BIT4);
 	#define IOExtender_KbGpo1_On()			//CLEAR_MASK(IO_GPDRE,BIT4);
 
 	/* Group E */
-	#define IOEXT_TCON_OD_ON()				//SET_MASK(IO_GPDRE,BIT(5));
-	#define IOEXT_TCON_OD_OFF() 			//CLEAR_MASK(IO_GPDRE,BIT(5));
+	#define IO_TCON_OD_ON()				//SET_MASK(IO_GPDRE,BIT(5));
+	#define IO_TCON_OD_OFF() 			//CLEAR_MASK(IO_GPDRE,BIT(5));
 
-	#define IOEXT_FNLOCK_LED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4));
-	#define IOEXT_FNLOCK_LED_OFF()			SET_MASK(IO_GPDRE,BIT(4));
+	#define IO_FNLOCK_LED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4));
+	#define IO_FNLOCK_LED_OFF()			SET_MASK(IO_GPDRE,BIT(4));
 
-	#define IOEXT_TPLED_ON()				CLEAR_MASK(IO_GPDRE,BIT(6));
-	#define IOEXT_TPLED_OFF()				SET_MASK(IO_GPDRE,BIT(6));
+	#define IO_TPLED_ON()				CLEAR_MASK(IO_GPDRE,BIT(6));
+	#define IO_TPLED_OFF()				SET_MASK(IO_GPDRE,BIT(6));
 
 #endif
 

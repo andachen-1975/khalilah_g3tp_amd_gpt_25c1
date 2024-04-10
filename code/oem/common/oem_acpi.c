@@ -832,10 +832,10 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 		CLEAR_MASK(u8Event_Status,evt_lid);
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
-		TP_EN_OFF_High();
+		TP_DISABLE_OFF();
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -855,10 +855,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		LID_CONTROL_Close();
 		/* Set the LID status is close. */
 		SET_MASK(u8Event_Status,evt_lid);
-		TS_ON_OFF();
+		TS_PWR_OFF();
 		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* disable TP */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 1: already send disable scan */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -869,10 +869,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
-		TP_EN_OFF_High();
+		TP_DISABLE_OFF();
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -1378,7 +1378,7 @@ void ACPI_Cmd_DE_Touchpad_Disable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
-	TS_ON_OFF();
+	TS_PWR_OFF();
 	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
@@ -1389,7 +1389,7 @@ void ACPI_Cmd_DF_Touchpad_Enable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
-	TS_ON_ON();
+	TS_PWR_ON();
 	SET_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
@@ -1625,12 +1625,12 @@ void Hook_AA_HP_WNI(void)
 		if (IS_MASK_CLEAR(u8Power_Flag3,touchpad_disable))
 		{
 			//wait			TP_OFF_LED_OFF();	    //resume TP status
-			TP_EN_OFF_High();
+			TP_DISABLE_OFF();
 		}
 		else
 		{
 			//wait			TP_OFF_LED_ON();	    //resume TP status
-			TP_EN_OFF_Low();
+			TP_DISABLE_ON();
 		}
 
 		/* 6. add turn on panel backlight */
@@ -1651,7 +1651,7 @@ void Hook_AA_HP_WNI(void)
 		}
 
 		u16PanelOff_LEDOff_Time = 200;
-		TS_ON_ON();
+		TS_PWR_ON();
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
 	}
@@ -1798,7 +1798,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8Wlan_Status,SSD1_Pwr_on))
 		{
-			SSD1_PowerOn();
+			SSD1_PWR_ON();
 		}
 	}
 
@@ -1806,7 +1806,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8Wlan_Status,SSD2_Pwr_on))
 		{
-			SSD2_PowerOn();
+			SSD2_PWR_ON();
 		}
 	}
 
