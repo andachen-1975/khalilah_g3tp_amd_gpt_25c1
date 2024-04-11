@@ -3519,12 +3519,222 @@ void Thermistor62368Protection(void)		// BY PROJECT
 /*
  * USB charging mode control routine.
  */
-void OEM_USBPS_CONTROL(UINT8 mode)
+void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 {
+	if (mode == USBMode_CDP)
+	{
+		USBPW_ON_HI();
+		USB_CTRL2_HI();
+#if (EC_USBD_DYNAMIC_CHARGE)
+		TYPEA_SEL_LO(); // ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+		EC_TYPEC_CHG_ON();
+		EC_TYPEC_CHG_HI_ON();
+#endif
+	}
+	else if (mode == USBMode_OFF)
+	{
+		USBPW_ON_LO();
+		USB_CTRL2_LO();
+#if (EC_USBD_DYNAMIC_CHARGE)
+		TYPEA_SEL_LO();// ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+		EC_TYPEC_CHG_OFF();
+		EC_TYPEC_CHG_HI_OFF();
+#endif
+	}
+	else if (mode == USBMode_DCPAUTO)
+	{
+		// USB type-A did NOT support BC1.2 charge!!
+		//USBPW_ON_HI();
+		USBPW_ON_LO();
+		USB_CTRL2_LO();
+#if (EC_USBD_DYNAMIC_CHARGE)
+		TYPEA_SEL_LO();// ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+		EC_TYPEC_CHG_ON();
+		EC_TYPEC_CHG_HI_ON();
+#endif
+	}
+	else if (mode == USBMode_DCPWAKE)
+	{
+		USBPW_ON_HI();
+		USB_CTRL2_HI();
+#if (EC_USBD_DYNAMIC_CHARGE)
+		TYPEA_SEL_LO();// ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+		EC_TYPEC_CHG_ON();
+		EC_TYPEC_CHG_HI_ON();
+#endif
+	}
+
+#if (EC_USBD_DYNAMIC_CHARGE)
+	else if (mode == USBMode_SDP2)
+	{
+		USBPW_ON_HI();
+		USB_CTRL2_HI();
+		TYPEA_SEL_HI();// ILIM_SEL as Low
+	}
+
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
+
+	if (System_Pd_type == TI_PD)
+	{
+		if (mode == USBMode_OFF)
+		{
+			if (IS_MASK_CLEAR(u8EC_PState_Wake, ec_auto_mation))
+			{
+				asPDDataS[PD_Port1].BC12_Status.field.SetPortRole = PD_PORT_SINK;
+#if (PD_PortAll >= 2)
+				asPDDataS[PD_Port2].BC12_Status.field.SetPortRole = PD_PORT_SINK;
+#endif
+			}
+		}
+		else
+		{
+			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC) && IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PowerSource) && SystemNotS0)
+			{
+			}
+			else
+			{
+				asPDDataS[PD_Port1].BC12_Status.field.SetPortRole = PD_PORT_DRP;
+			}
+
+#if (PD_PortAll >= 2)
+
+			// When PD port is power source, it's don't need to switch.
+			// To avoid power drop by re-detect.
+			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC) && IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource) && SystemNotS0)
+			{
+			}
+			else
+			{
+				asPDDataS[PD_Port2].BC12_Status.field.SetPortRole = PD_PORT_DRP;
+			}
+
+#endif
+		}
+	}
+
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+
+	if (System_Pd_type == RTK_PD)
+	{
+#if (PD_PortAll == 1)
+
+		if ((u8Sys_Usb_Mode != mode)
+				&& IS_MASK_VAL(asPDDataS[PD_Port1].Status0, PdRunInNormal+PdRunInit))
+		{
+			u8Sys_Usb_Mode = mode;
+			Oem_Pd_usb_port_power_ctrl(PD_Port1);
+		}
+
+#endif
+#if (PD_PortAll >= 2)
+
+		if ((u8Sys_Usb_Mode != mode)
+				&& IS_MASK_VAL(asPDDataS[PD_Port1].Status0, PdRunInNormal+PdRunInit)
+				&& IS_MASK_SETS(asPDDataS[PD_Port2].Status0, PdRunInNormal+PdRunInit))
+		{
+			u8Sys_Usb_Mode = mode;
+			Oem_Pd_usb_port_power_ctrl(PD_Port1);
+			Oem_Pd_usb_port_power_ctrl(PD_Port2);
+		}
+
+#endif
+	}
+
+#endif
 }
 
-void OEM_MonitorUSBPS(void)
+void OEM_MonitorUSBPS(void)		// [CHECKED]
 {
+	if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)
+	{
+		if (SystemIsS3)
+		{
+			/* OS enter S3 */
+			S55V_ON();
+
+			if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+			{
+				/* AC mode */
+				if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
+				{
+					OEM_USBPS_CONTROL(USBMode_DCPWAKE);
+				}
+				else
+				{
+					OEM_USBPS_CONTROL(USBMode_DCPWAKE);
+				}
+			}
+			else
+			{
+				/* DC Mode */
+				if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC))
+				{
+					OEM_USBPS_CONTROL(USBMode_OFF);
+				}
+				else
+				{
+					if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
+					{
+						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
+					}
+					else
+					{
+						OEM_USBPS_CONTROL(USBMode_OFF);
+					}
+				}
+			}
+		}
+		else
+		{
+			/* OS enter S4/S5 */
+			if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+			{
+				/* AC mode */
+				if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
+				{
+					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
+				}
+				else
+				{
+					OEM_USBPS_CONTROL(USBMode_OFF);
+				}
+			}
+			else
+			{
+				/* DC Mode */
+				if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC))
+				{
+					OEM_USBPS_CONTROL(USBMode_OFF);
+				}
+				else
+				{
+					if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
+					{
+						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
+					}
+					else
+					{
+						OEM_USBPS_CONTROL(USBMode_OFF);
+					}
+				}
+			}
+		}
+	}
+	else if (SystemIsS0)
+	{
+		/* OS in S0 */
+		OEM_USBPS_CONTROL(USBMode_CDP);
+	}
 }
 #endif
 
