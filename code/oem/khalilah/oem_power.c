@@ -1150,7 +1150,7 @@ void OEM_SX_S0CommVar(void)
 	HpOghInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_SxS0);
+	AmdSetSystemPowerState(PState_SxS0);
 #endif
 	/*
 	 * Configure Thermal Table
@@ -1656,7 +1656,7 @@ UINT8 S0_S5Variable(void)
 	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_S0S5);
+	AmdSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
@@ -2946,7 +2946,7 @@ void Hook_LPCRST(void)
 
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_Reboot);
+	AmdSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
@@ -3461,7 +3461,7 @@ void Thermistor62368Protection_Enter_S4(void)
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
-	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
+	if (GetIec62368ValidProject())
 	{
 		return;
 	}

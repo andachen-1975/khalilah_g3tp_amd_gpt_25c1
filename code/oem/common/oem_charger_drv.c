@@ -313,14 +313,6 @@ void SetBarrelAdpOCP(void)
 				u16AC_Ocp_Peak = (UINT16)((u32PDAdp_Volt * temp_Adapter_C * 586)/(10 * u32_current_gain * u32_current_sense));
 				/* Get AC mode Input Current (AC limit) */
 				SmartChargerInputCurrentSetting();
-#if 0
-				/* set ISL9538 0x47 register value!! */
-				INPUT_OPTION1_LO = SmartAdapterTab[bTemp1][5];
-				INPUT_OPTION1_HI = SmartAdapterTab[bTemp1][6];
-				/* set ISL9538 0x3B register value!! */
-				INPUT_OPTION2_LO = SmartAdapterTab[bTemp1][7];
-				INPUT_OPTION2_HI = SmartAdapterTab[bTemp1][8];
-#endif
 				break;
 			}
 

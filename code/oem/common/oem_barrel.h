@@ -85,14 +85,11 @@
 #define ADP_PD_65W              0x05
 #define ADP_PD_90W              0x06
 #define ADP_PD_100W             0x07
-#define ADP_Oths                0x07
-#define No_ADP1                 0x08
-#define OthsADP_PD_Under5W      0x09
-#define OthsADP_PD_Under15W     0x0A
-#define OthsADP_PD_30W          0x0B
-#define OthsADP_PD_45W          0x0C
-#define OthsADP_PD_65W          0x0D
-#define OthsADP_PD_90W          0x0E
+#define	ADP_PD_140W				0x08
+
+#define ADP_PD_NonSupport       0x00
+#define ADP_Oths                0x0D
+#define No_ADP1                 0x0E
 #define ADP_Oths1               0x0F
 
 /* use for Barrel adapter */
@@ -117,7 +114,8 @@
 #define System_45W				0x01	/* System suitable power for X3x series */
 #define System_65W				0x02	/* System suitable power for X3x series */
 #define System_90W				0x03	/* System suitable power for X3x series */
-#define System_135W				0x05	/* System suitable power for X3x series */
+#define System_100W				0x04	/* System suitable power for X3x series */
+#define System_140W				0x05	/* System suitable power for X3x series */
 #define X3x_System200W			0x08	/* System suitable power for X3x series */
 #define X3x_System280W			0x0B	/* System suitable power for X3x series */
 
@@ -209,8 +207,10 @@ typedef struct BARREL_ID_DATA
 #define PD_65W_H				83
 #define PD_90W_L				84
 #define PD_90W_H				91
-#define PD_100W_L				92
+#define PD_100W_L				94
 #define PD_100W_H				101
+#define PD_140W_L				134
+#define PD_140W_H				200
 
 
 typedef struct PD_ID_DATA

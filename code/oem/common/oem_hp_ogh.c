@@ -59,7 +59,7 @@ void HpOghStatus(void)
 				!= IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed_Last))
 		{
 #if (PLATFORM_ID == AMD_PLATFORM)
-			SetupSystemPowerState(PState_OGHChange);
+			AmdSetSystemPowerState(PState_OGHChange);
 #endif
 			InitThermalTable1();
 			InitThermalTable2();

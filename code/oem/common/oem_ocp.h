@@ -7,6 +7,12 @@
  */
 #define BatOCP_ReleaseConstant  4
 
+#define	ps_init					0
+#define ps_reload				1
+#define ps_clear				2
+#define ps_adp_light			3
+#define ps_balance				4
+
 /*
  * Define Dynamic_PL1 setting
  */
@@ -22,6 +28,7 @@
 #define DPL1_LOWEST             0x06
 #define DPL1_Fixed              0x07
 #define DPL1_UpdateCurrPS       0x08
+#define DPL1_MAX_PSTATE			0x05
 
 /*
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
@@ -124,12 +131,14 @@ extern void ClearCurrentBuffer(void);
 extern void SendOvpOffEvent(void);
 extern void ECCheckOCPSendQevent(void);
 
-#if (PLATFORM_ID == AMD_PLATFORM)
-	extern void SystemPowerStateManager(void);
-	extern void OcpLevelService(UINT8 now_state);
-	extern void EnableAPUPowerStateUp(void);
-	extern void EnableAPUPowerStateDown(void);
-	extern void SetupSystemPowerState(UINT8 table_id);
-#endif
+/* AMD Platform Power Control Method */
+extern void AmdSystemPowerStateManager(void);
+extern void AmdOcpLevelService(UINT8 now_state);
+extern void EnableAPUPowerStateUp(void);
+extern void EnableAPUPowerStateDown(void);
+extern void AmdSetSystemPowerState(UINT8 table_id);
+extern void AmdLoadDPL1PState(UINT8 pwr_state);
+
+
 #endif
 

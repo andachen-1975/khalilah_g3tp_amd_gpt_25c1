@@ -323,9 +323,7 @@ void Hook_Timer10msEventB(void)		// [CHECKED]
 		/* Qevent debug */
 		QEventDebugFunc();
 #endif
-#if (PLATFORM_ID == AMD_PLATFORM)
-		SystemPowerStateManager();
-#endif
+		AmdSystemPowerStateManager();	/* DPLx state update in AMD platform */
 	}
 
 	/* control TP/TS enable/disable */

@@ -969,8 +969,8 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	/* PLATFORM_ID == AMD_PLATFORM */
 	InitThermalTable1();
 	InitThermalTable2();
-	SetupSystemPowerState(PState_Cmd_86H);
-	OcpLevelService(DPL1_UpdateCurrPS);
+	AmdSetSystemPowerState(PState_Cmd_86H);
+	AmdOcpLevelService(DPL1_UpdateCurrPS);
 #endif
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
@@ -1546,7 +1546,7 @@ void Hook_95_ThermalMode(void)
 	SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_WrECRAM_95H);
+	AmdSetSystemPowerState(PState_WrECRAM_95H);
 #endif
 	InitThermalTable1();
 	InitThermalTable2();
@@ -1637,7 +1637,7 @@ void Hook_AA_HP_WNI(void)
 		//wait		IO_EC_BKOFF_ON();
 		InitThermalTable1();
 		InitThermalTable2();
-		OcpLevelService(DPL1_UpdateCurrPS);
+		AmdOcpLevelService(DPL1_UpdateCurrPS);
 #if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
 #endif
