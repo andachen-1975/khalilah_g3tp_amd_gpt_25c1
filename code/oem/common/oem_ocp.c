@@ -26,16 +26,16 @@
 const pOCP_DATA OCP_DATA_TBL[]=
 {
 	/*									*/
-	{DC3648_DIS_Peak,	DC3648_DIS,		DC3648_DIS_R,	},
-	{DC3648_Peak,		DC3648,			DC3648_R,		},
-	{DC8400_Peak,		DC8400,			DC8400_R,		},
-	{DC7280_Peak,		DC7280,			DC7280_R,		},
-	{DC6860_Peak,		DC6860,			DC6860_R,		},
-	{Y0MDC5680_Peak,	Y0MDC5680,		Y0MDC5680_R,	},
-	{DC5600_Peak,		DC5600,			DC5600_R,		},
-	{DC5040_Peak,		DC5040,			DC5040_R,		},
-	{DC4960_Peak,		DC4960,			DC4960_R,		},
-	{DC4400_Peak,		DC4400,			DC4400_R,		},
+	{8000,	DC8400_Peak,		DC8400,			DC8400_R,		},
+	{7000,	DC7280_Peak,		DC7280,			DC7280_R,		},
+	{6000,	DC6860_Peak,		DC6860,			DC6860_R,		},
+	{5650,	Y0MDC5680_Peak,		Y0MDC5680,		Y0MDC5680_R,	},
+	{5500,	DC5600_Peak,		DC5600,			DC5600_R,		},
+	{5000,	DC5040_Peak,		DC5040,			DC5040_R,		},
+	{4500,	DC4960_Peak,		DC4960,			DC4960_R,		},
+	{4000,	DC4400_Peak,		DC4400,			DC4400_R,		},
+	{3500,	DC3648_Peak,		DC3648,			DC3648_R,		},
+	{3500,	DC3648_DIS_Peak,	DC3648_DIS,		DC3648_DIS_R,	},
 };
 
 /*
@@ -85,27 +85,25 @@ void AverageSystemCurrent(UINT16 u16_sys_i)
  */
 void SetBatOcpMode(void)
 {
-	if (u16BAT1_DCap >= 3648)
+	int i = 0;
+
+	for (i = 0 ; i < (sizeof(OCP_DATA_TBL)/sizeof(pOCP_DATA)) ; i++)
 	{
-		if ((u8Board_Id == RPL_CPU_RTK_PD_DIS)
-				|| (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+		if (u16BAT1_DCap >= OCP_DATA_TBL[i].u16Dcap_ocp)
 		{
-			u8Bat_Ocp_Peak = OCP_DATA_TBL[0].u8Peak_ocp;
-			u16Bat_Ocp_HiLimit = OCP_DATA_TBL[0].u8Up_ocp;
-			u16Bat_Ocp_LoLimit = OCP_DATA_TBL[0].u8Low_ocp;
+			u8Bat_Ocp_Peak = OCP_DATA_TBL[i].u8Peak_ocp;
+			u16Bat_Ocp_HiLimit = OCP_DATA_TBL[i].u8Up_ocp;
+			u16Bat_Ocp_LoLimit = OCP_DATA_TBL[i].u8Low_ocp;
+
+			if (GetValidBatOcpMode())
+			{
+				u8Bat_Ocp_Peak = OCP_DATA_TBL[i+1].u8Peak_ocp;
+				u16Bat_Ocp_HiLimit = OCP_DATA_TBL[i+1].u8Up_ocp;
+				u16Bat_Ocp_LoLimit = OCP_DATA_TBL[i+1].u8Low_ocp;
+			}
+
+			break;
 		}
-		else
-		{
-			u8Bat_Ocp_Peak = OCP_DATA_TBL[1].u8Peak_ocp;
-			u16Bat_Ocp_HiLimit = OCP_DATA_TBL[1].u8Up_ocp;
-			u16Bat_Ocp_LoLimit = OCP_DATA_TBL[1].u8Low_ocp;
-		}
-	}
-	else
-	{
-		u8Bat_Ocp_Peak = OCP_DATA_TBL[1].u8Peak_ocp;
-		u16Bat_Ocp_HiLimit = OCP_DATA_TBL[1].u8Up_ocp;
-		u16Bat_Ocp_LoLimit = OCP_DATA_TBL[1].u8Low_ocp;
 	}
 }
 

@@ -281,8 +281,18 @@ UINT8 GetIec62368ValidProject(void)
 {
 	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
 	{
-		return 0x01;
+		return 1;
 	}
 
-	return 0x00;
+	return 0;
+}
+
+UINT8 GetValidBatOcpMode(void)
+{
+	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	{
+		return 1;
+	}
+
+	return 0;
 }

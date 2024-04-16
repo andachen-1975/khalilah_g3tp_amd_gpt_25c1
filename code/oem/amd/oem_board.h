@@ -45,5 +45,6 @@ extern UINT16 SetupHwVcLimitFactory(void);
 extern UINT8 GetGpuIdToDxState(void);
 extern UINT8 GetStmLimitIndex(void);
 extern UINT8 GetIec62368ValidProject(void);
+extern UINT8 GetValidBatOcpMode(void);
 
 #endif

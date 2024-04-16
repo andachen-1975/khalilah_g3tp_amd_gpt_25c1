@@ -100,9 +100,10 @@
 
 typedef struct OCP_DATA
 {
-	UINT8 u8Peak_ocp;
-	UINT8 u8Up_ocp;
-	UINT8 u8Low_ocp;
+	UINT16	u16Dcap_ocp;
+	UINT8 	u8Peak_ocp;
+	UINT8 	u8Up_ocp;
+	UINT8 	u8Low_ocp;
 } pOCP_DATA;
 
 extern void SetBatOcpMode(void);

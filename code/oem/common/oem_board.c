@@ -166,3 +166,13 @@ UINT8 GetIec62368ValidProject(void)
 
 	return 0x00;
 }
+
+UINT8 GetValidBatOcpMode(void)
+{
+	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	{
+		return 1;
+	}
+
+	return 0;
+}
