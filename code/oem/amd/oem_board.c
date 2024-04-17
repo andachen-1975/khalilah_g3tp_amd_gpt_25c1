@@ -200,7 +200,7 @@ UINT8 GetIec62368ValidProject(void)
 	return 0x00;
 }
 
-UINT8 GetValidBatOcpMode(void)
+void HookSetBatOCPLimit(void)
 {
-	return 0;
+
 }

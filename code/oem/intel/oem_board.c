@@ -287,12 +287,19 @@ UINT8 GetIec62368ValidProject(void)
 	return 0;
 }
 
-UINT8 GetValidBatOcpMode(void)
+void HookSetBatOCPLimit(void)
 {
-	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
-	{
-		return 1;
-	}
+	u8Bat_Ocp_Peak = DC3648_Peak;
+	u16Bat_Ocp_HiLimit = DC3648;
+	u16Bat_Ocp_LoLimit = DC3648_R;
 
-	return 0;
+	if (u16BAT1_DCap >= 3648)
+	{
+		if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+		{
+			u8Bat_Ocp_Peak = DC3648_DIS_Peak;
+			u16Bat_Ocp_HiLimit = DC3648_DIS;
+			u16Bat_Ocp_LoLimit = DC3648_DIS_R;
+		}
+	}
 }

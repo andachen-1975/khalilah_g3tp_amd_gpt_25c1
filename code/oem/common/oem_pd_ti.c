@@ -1976,8 +1976,8 @@ void Oem_Pd_WdtMonitor(void)
 			}
 		}
 
-		u16PDAdp_SysVolt = 0;
-		u16PDAdp_SysCurr = 0;
+		u16PD_SysVoltage = 0;
+		u16PD_SysCurrent = 0;
 		u32PDAdp_Volt = 0;
 		u32PDAdp_Curr = 0;
 	}
@@ -2620,13 +2620,13 @@ static void Oem_Pd_CheckPortPwr(void)
 		}
 	}
 
-	if ((PortPowerVolt !=u16PDAdp_SysVolt)||(PortPowerCurrent !=u16PDAdp_SysCurr))
+	if ((PortPowerVolt !=u16PD_SysVoltage)||(PortPowerCurrent !=u16PD_SysCurrent))
 	{
-		u16PDAdp_SysVolt = PortPowerVolt;
-		u16PDAdp_SysCurr = PortPowerCurrent;
+		u16PD_SysVoltage = PortPowerVolt;
+		u16PD_SysCurrent = PortPowerCurrent;
 		u32PDAdp_Volt = PortPowerVolt;
 		u32PDAdp_Curr = PortPowerCurrent;
-		u16PDAdp_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
+		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
 		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg); 		//clear force discharge flag
 		SET_MASK(u8Power_Flag2,smart_adp_error);

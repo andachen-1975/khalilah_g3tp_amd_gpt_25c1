@@ -2495,9 +2495,9 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 		pPPM.pollingbatterychargingstatus_time = 0;
 		memset(&pPPM.uECevent_Port[portnum_in_total_pd].status_data[0], 0, 7);
 		pPPM.detect_battcharging = 0;
-		u16PDAdp_SysVolt = 0;
-		u16PDAdp_SysCurr = 0;
-		u16PDAdp_SysWatt = 0;
+		u16PD_SysVoltage = 0;
+		u16PD_SysCurrent = 0;
+		u16PD_SysWatt = 0;
 #if (HP_ALT_MODE_SUPPORT)
 		UsbcHpAltSetModeExit(portnum_in_total_pd);
 #endif
@@ -4985,13 +4985,13 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		}
 	}
 
-	if ((PortPowerVolt != u16PDAdp_SysVolt) || (PortPowerCurrent != u16PDAdp_SysCurr) || (PortPowerWatt != u16PDAdp_SysWatt))
+	if ((PortPowerVolt != u16PD_SysVoltage) || (PortPowerCurrent != u16PD_SysCurrent) || (PortPowerWatt != u16PD_SysWatt))
 	{
-		u16PDAdp_SysVolt = PortPowerVolt;
-		u16PDAdp_SysCurr = PortPowerCurrent;
+		u16PD_SysVoltage = PortPowerVolt;
+		u16PD_SysCurrent = PortPowerCurrent;
 		u32PDAdp_Volt = PortPowerVolt;
 		u32PDAdp_Curr = PortPowerCurrent;
-		u16PDAdp_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);		/* the unit is 0.5W	; */
+		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);		/* the unit is 0.5W	; */
 		/* Reset Adapter parms. */
 		CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);					/* clear force discharge flag */
 		SET_MASK(u8Power_Flag2, smart_adp_error);

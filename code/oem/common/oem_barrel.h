@@ -264,7 +264,6 @@ extern void SetACOnLine(void);
 extern void SetACOffLine(void);
 extern void CheckAcIcon(void);
 extern void ReDetectAdapterID(void);
-extern UINT8 ReadADC(UINT8 ADCValue, UINT8 UpBoundary, UINT8 LoBoundary);
 extern UINT8 ReadPD_W(UINT8 PDValue, UINT8 UpBoundary, UINT8 LoBoundary);
 extern void SetBarrelAdapterType(UINT16 BarrelAdp_W, UINT16 BarrelAdp_V, UINT16 BarrelAdp_C);
 extern void GetBarrelSmartId(UINT8 barrel_adc, UINT8 is_set_barrel_type);

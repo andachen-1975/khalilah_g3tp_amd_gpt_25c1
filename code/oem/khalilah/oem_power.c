@@ -3839,22 +3839,6 @@ void Disable_WakeFromG1(void)
 */
 
 /*
- * CPU PROCHOT manager -
- * - select max duty to control PROHOT
- */
-void CPU_Prochot_Check(void)
-{
-	if (u8CPU_Prochot_Cause !=0)
-	{
-		PCH_PROCHOT_ON();
-	}
-	else
-	{
-		PCH_PROCHOT_OFF();
-	}
-}
-
-/*
  * (WA) Detection SLP_S4#
  */
 void WA_Monitor_SLP_S4(void)

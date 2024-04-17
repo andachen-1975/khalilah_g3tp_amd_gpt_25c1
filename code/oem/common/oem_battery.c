@@ -731,7 +731,7 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	CLEAR_MASK(u8BAT1_Status, bat_shipmode_error);
 	/* set OTP default to 55'C (2732+550) New battery OTP */
 	u16BAT1_OTP = T_SMB_55;
-	SetBatOcpMode();
+	SetBatOCPLimit();
 
 	if (u16BAT1_DVolt > BAT_4CELL_VOLT)
 	{
@@ -1433,7 +1433,7 @@ const sGetSelState code asGetSelState[]=
 	{BIT0,  &SELECTOR_STATE2,   bat_discharging,    &u8BAT1_State     },
 	{BIT1,  &SELECTOR_STATE2,   bbat_dischg,        &BBAT_STATUS    },
 
-	{BIT4,  &SELECTOR_STATE1,   force_discA,        &MBAT_MISC      },
+	{BIT4,  &SELECTOR_STATE1,   bat1_force_dischg,        &u8BAT1_Ctrl1      },
 	//{BIT5,  &SELECTOR_STATE1,   force_chgB,         &BBAT_MISC      },
 	{BIT0,  &SELECTOR_STATE1,   bat_in,        	&u8BAT1_Status },
 	{BIT1,  &SELECTOR_STATE1,   bbat_in,            &BBAT_STATUS    }

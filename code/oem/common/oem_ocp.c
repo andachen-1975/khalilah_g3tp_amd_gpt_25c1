@@ -23,21 +23,6 @@
 	#define ECOCP_RamDebug(x)   {}
 #endif
 
-const pOCP_DATA OCP_DATA_TBL[]=
-{
-	/*									*/
-	{8000,	DC8400_Peak,		DC8400,			DC8400_R,		},
-	{7000,	DC7280_Peak,		DC7280,			DC7280_R,		},
-	{6000,	DC6860_Peak,		DC6860,			DC6860_R,		},
-	{5650,	Y0MDC5680_Peak,		Y0MDC5680,		Y0MDC5680_R,	},
-	{5500,	DC5600_Peak,		DC5600,			DC5600_R,		},
-	{5000,	DC5040_Peak,		DC5040,			DC5040_R,		},
-	{4500,	DC4960_Peak,		DC4960,			DC4960_R,		},
-	{4000,	DC4400_Peak,		DC4400,			DC4400_R,		},
-	{3500,	DC3648_Peak,		DC3648,			DC3648_R,		},
-	{3500,	DC3648_DIS_Peak,	DC3648_DIS,		DC3648_DIS_R,	},
-};
-
 /*
  * Save new data into buffer and get a average
  */
@@ -83,28 +68,10 @@ void AverageSystemCurrent(UINT16 u16_sys_i)
 /*
  * Set battery Over Current Protect limit value
  */
-void SetBatOcpMode(void)
+void SetBatOCPLimit(void)
 {
-	int i = 0;
-
-	for (i = 0 ; i < (sizeof(OCP_DATA_TBL)/sizeof(pOCP_DATA)) ; i++)
-	{
-		if (u16BAT1_DCap >= OCP_DATA_TBL[i].u16Dcap_ocp)
-		{
-			u8Bat_Ocp_Peak = OCP_DATA_TBL[i].u8Peak_ocp;
-			u16Bat_Ocp_HiLimit = OCP_DATA_TBL[i].u8Up_ocp;
-			u16Bat_Ocp_LoLimit = OCP_DATA_TBL[i].u8Low_ocp;
-
-			if (GetValidBatOcpMode())
-			{
-				u8Bat_Ocp_Peak = OCP_DATA_TBL[i+1].u8Peak_ocp;
-				u16Bat_Ocp_HiLimit = OCP_DATA_TBL[i+1].u8Up_ocp;
-				u16Bat_Ocp_LoLimit = OCP_DATA_TBL[i+1].u8Low_ocp;
-			}
-
-			break;
-		}
-	}
+	/* Limit Value by project in board.c */
+	HookSetBatOCPLimit();
 }
 
 #if (TYPEC_PD_CHARGER)
@@ -126,16 +93,16 @@ void SetPDAdpOcpMode(void)
 				u8Smart_Adpater_Status = PD_SmartAdapterTab[bTemp1][1];
 			}
 
-			if ((u16PDAdp_SysVolt != 0) && (u16PDAdp_SysCurr != 0) && (u16PDAdp_SysWatt > 10))
+			if ((u16PD_SysVoltage != 0) && (u16PD_SysCurrent != 0) && (u16PD_SysWatt > 10))
 			{
-				u32PDAdp_Volt = u16PDAdp_SysVolt;
-				u32PDAdp_Curr = u16PDAdp_SysCurr;
-				u32_ac_watt = u16PDAdp_SysWatt;
+				u32PDAdp_Volt = u16PD_SysVoltage;
+				u32PDAdp_Curr = u16PD_SysCurrent;
+				u32_ac_watt = u16PD_SysWatt;
 
 				switch (u8Smart_Adapter_Id & 0xF0)
 				{
 				case (System_45W << 4):
-					if (u16PDAdp_SysWatt >= (65*2))
+					if (u16PD_SysWatt >= (65*2))
 					{
 						u32_ac_watt = (65*2);
 						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
@@ -145,17 +112,17 @@ void SetPDAdpOcpMode(void)
 					else
 					{
 						/* smart boost on charger input current is real ((PD current x10) x 0.9) */
-						u32AC_Limit_Boost_On = (u16PDAdp_SysCurr*9);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
 						/* smart boost off charger input current is real ((PD current x10) x 0.9) */
-						u32ACLimit_BoostOff = (u16PDAdp_SysCurr*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
 						/* smart s5 charger input current is real ((PD current x10) x 1.0) */
-						u32ACLimit_S5 = (u16PDAdp_SysCurr*10);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
 
 				case (System_65W << 4):
-					if (u16PDAdp_SysWatt >= (90*2))
+					if (u16PD_SysWatt >= (90*2))
 					{
 						u32_ac_watt = (90*2);
 						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
@@ -164,15 +131,15 @@ void SetPDAdpOcpMode(void)
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (u16PDAdp_SysCurr*9);
-						u32ACLimit_BoostOff = (u16PDAdp_SysCurr*9);
-						u32ACLimit_S5 = (u16PDAdp_SysCurr*10);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
 
 				case (System_90W << 4):
-					if (u16PDAdp_SysWatt >= (90*2))
+					if (u16PD_SysWatt >= (90*2))
 					{
 						u32_ac_watt = (90*2);
 						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
@@ -181,15 +148,15 @@ void SetPDAdpOcpMode(void)
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (u16PDAdp_SysCurr*9);
-						u32ACLimit_BoostOff = (u16PDAdp_SysCurr*9);
-						u32ACLimit_S5 = (u16PDAdp_SysCurr*10);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
 
 				case (System_100W << 4):
-					if (u16PDAdp_SysWatt >= (90*2))
+					if (u16PD_SysWatt >= (90*2))
 					{
 						u32_ac_watt = (90*2);
 						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
@@ -198,9 +165,9 @@ void SetPDAdpOcpMode(void)
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (u16PDAdp_SysCurr*9);
-						u32ACLimit_BoostOff = (u16PDAdp_SysCurr*9);
-						u32ACLimit_S5 = (u16PDAdp_SysCurr*10);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
@@ -264,13 +231,13 @@ void SystemPowerManager(void)
 	{
 #if (TYPEC_PD_CHARGER)
 
-		if (u16Barrel_Watt >= u16PDAdp_SysWatt)
+		if (u16Barrel_Watt >= u16PD_SysWatt)
 		{
 			u32PDAdp_Volt = u16Barrel_Volt;
 		}
 		else
 		{
-			u32PDAdp_Volt = u16PDAdp_SysVolt; 	/* unit is 50mV */
+			u32PDAdp_Volt = u16PD_SysVoltage; 	/* unit is 50mV */
 		}
 
 #else
@@ -929,6 +896,22 @@ void EnableAPUPowerStateDown(void)
 		{
 			DisableACAPUProcHot();
 		}
+	}
+}
+
+/*
+ * CPU PROCHOT manager -
+ * - select max duty to control PROHOT
+ */
+void CPU_Prochot_Check(void)
+{
+	if (u8CPU_Prochot_Cause !=0)
+	{
+		PCH_PROCHOT_ON();
+	}
+	else
+	{
+		PCH_PROCHOT_OFF();
 	}
 }
 

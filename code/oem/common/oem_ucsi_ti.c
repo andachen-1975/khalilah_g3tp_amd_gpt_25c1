@@ -2283,15 +2283,15 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
 	{
 		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 		{
-			if (ReadPD_W(u16PDAdp_SysWatt, 24, 0) != 0) 				// need to verify on X35/X35A
+			if (ReadPD_W(u16PD_SysWatt, 24, 0) != 0) 				// need to verify on X35/X35A
 			{
 				status = typec_battery_charging_status_not_charging;
 			}
-			//else if(ReadPD_W(u16PDAdp_SysWatt, 80, 26) != 0)
+			//else if(ReadPD_W(u16PD_SysWatt, 80, 26) != 0)
 			//{
 			//    status = typec_battery_charging_status_very_slow_charging;
 			//}
-			//else if(ReadPD_W(u16PDAdp_SysWatt, 44, 28) != 0)
+			//else if(ReadPD_W(u16PD_SysWatt, 44, 28) != 0)
 			//{
 			//    status = typec_battery_charging_status_slow_charging;
 			//}

@@ -223,6 +223,7 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
 		if (u8DC_Prochot_Time == 0)
 		{
 			CLEAR_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+			CLEAR_MASK(u8GPU_Prochot_Cause, GPU_AC_TO_DC);
 		}
 	}
 }
@@ -335,19 +336,6 @@ void SetBarrelAdapterType(WORD BarrelAdp_W, WORD BarrelAdp_V, WORD BarrelAdp_C)
 /*
  *
  */
-UINT8 ReadADC(UINT8 ADCValue, UINT8 UpBoundary,UINT8 LoBoundary)
-{
-	if ((ADCValue >= LoBoundary) && (ADCValue <= UpBoundary))
-	{
-		return (TRUE);
-	}
-
-	return (FALSE);
-}
-
-/*
- *
- */
 UINT8 ReadPD_W(UINT8 PDValue, UINT8 UpBoundary,UINT8 LoBoundary)
 {
 	if ((PDValue >= (LoBoundary*2)) && (PDValue <= (UpBoundary*2)))
@@ -367,13 +355,11 @@ UINT8 ReadPD_W(UINT8 PDValue, UINT8 UpBoundary,UINT8 LoBoundary)
 void GetSmartAdapterID(void)
 {
 #if (TYPEC_PD_CHARGER)
-	UINT8 u8_pd_port;
-	UINT8 OFFSET;
+	UINT8 i, pd_adp_in = 0;
+	UINT8 OFFSET;					/* non-HP PD adapter need +8 */
 #endif
 	UINT8 Temp_AD_TYPE_ADC;
-	u8Adapter_Id = ADP_Oths1;						/* set default is unknown */
-	ECLTemp0 = 0;
-	ECWTemp1 = 0;
+	u8Adapter_Id = ADP_Oths1;		/* set default is unknown */
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource))
@@ -386,24 +372,36 @@ void GetSmartAdapterID(void)
 	}
 	else
 	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		for (i = 0 ; i < PD_PortAll ; i++)
 		{
-			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource))
+			if (IS_MASK_SET(asPDDataS[i].Status3, Pd_PowerSource))
 			{
-				if (asPDDataS[u8_pd_port].SVID != HP_SVID)
-				{
-					/* Non HP adapter plug in!! */
-					OFFSET = 8;
-				}
-				else
-				{
-					/* HP adapter plug in!! */
-					OFFSET = 0;
-				}
+				pd_adp_in = 1;
+				u32PDAdp_Volt = u16PD_SysVoltage;
+				u32PDAdp_Curr = u16PD_SysCurrent;
+				u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
+				//if (asPDDataS[u8_pd_port].SVID != HP_SVID)
+				//{
+				//	/* Non HP adapter plug in!! */
+				//	OFFSET = 8;
+				//}
+				//else
+				//{
+				/* HP adapter plug in!! */
+				OFFSET = 0;
+				//}
+			}
+
+			if (pd_adp_in)
+			{
+				GetPDSmartId(u16PD_SysWatt, OFFSET);
 			}
 		}
 
-		GetPDSmartId(u16PDAdp_SysWatt, OFFSET);
+		if (!pd_adp_in)
+		{
+			u16PD_SysWatt = 0;
+		}
 	}
 
 	//#else
@@ -567,9 +565,22 @@ void ReDetectAdapterID(void)
 		else
 		{
 			SetBarrelAdpOCP();
+
+			if ((u8Smart_Adpater_Status == ADP_WMI_Light)
+					|| (u8Smart_Adpater_Status == ADP_WMI_Regular)
+					|| (u8Smart_Adpater_Status == ADP_WMI_Regular))
+			{
+				/*
+				 * clear force_discharge feature after detect power adapter and
+				 * the power adapter capacity enough to chargeing battery
+				 */
+				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			}
 		}
 
 #endif
+		/* P-state update after power adapter detected */
+		AmdSetSystemPowerState(PState_ACId);
 	}
 }
 
@@ -654,7 +665,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 	}
 	else
 	{
-		adp_watt = u16PDAdp_SysWatt;
+		adp_watt = u16PD_SysWatt;
 		ada = 1;
 	}
 
@@ -773,7 +784,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 				switch (u8Suitable_Adapter_Id)
 				{
 				case (System_45W):
-					if ((u16PDAdp_SysVolt >= 300) && (u16PDAdp_SysWatt >= (25*2)))
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (25*2)))
 					{
 						return 0;
 					}
@@ -785,7 +796,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_65W):
-					if ((u16PDAdp_SysVolt >= 300) && (u16PDAdp_SysWatt >= (45*2)))
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
 					{
 						return 0;
 					}
@@ -808,7 +819,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 				{
 				case (System_65W):
 				case (System_45W):
-					if ((u16PDAdp_SysVolt >= 300) && (u16PDAdp_SysWatt >= (15*2)))
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (15*2)))
 					{
 						return 0;
 					}

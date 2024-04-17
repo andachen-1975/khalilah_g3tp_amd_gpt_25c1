@@ -384,16 +384,23 @@ void AdapterIn(void)
 
 void AdapterOut(void)
 {
+#if (!HP_GAMING_MODEL)
+
 	if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 	{
 		/*
 		 * report PCH AC Adapter plug out to enter deep sleep
 		 */
 		ACPRESENT_OFF();
-		u8DC_Prochot_Time = 10;
-		SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+
+		if (SystemIsS0)
+		{
+			u8DC_Prochot_Time = 10;
+			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+		}
 	}
 
+#endif
 	/*
 	 * Configuration AC Adapter remove
 	 */
@@ -426,7 +433,7 @@ void AdpSourceCheck(void)
 
 	u8AdpSource_Status_Last = ECWTemp1;
 
-	if ((BARREL_PRIORITY_SUPPORT && (u16Barrel_Watt != 0)) || ((u16Barrel_Watt >= u16PDAdp_SysWatt) && (u16Barrel_Watt != 0)))
+	if ((BARREL_PRIORITY_SUPPORT && (u16Barrel_Watt != 0)) || ((u16Barrel_Watt >= u16PD_SysWatt) && (u16Barrel_Watt != 0)))
 	{
 		/*
 		 * barrel adapter is power source and disable PD Adapter
@@ -1346,9 +1353,28 @@ void BarrelACOut(void)
 	u16Barrel_detect_Time = 0;
 	CLEAR_MASK(u8EVT_Status1, GetBarrel_ID);
 	CLEAR_MASK(u8Power_Flag1, adpid_unknown);
+#if (HP_GAMING_MODEL)
+
+	if (Read_S5_ON())
+	{
+		ACPRESENT_OFF();
+
+		if (SystemIsS0)
+		{
+			u8DC_Prochot_Time = 20;
+			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+
+			if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+			{
+				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
+			}
+		}
+	}
+
+#endif
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
-#endif /* UART_DEBUG */
+#endif
 }
 #else
 void BarrelACIn(void)

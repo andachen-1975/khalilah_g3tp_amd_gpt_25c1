@@ -122,7 +122,7 @@ void Hook_Temperature(void)
 	{
 		if (u16BAT1_Temp > T_SMB_10)
 		{
-			SetBatOcpMode();
+			SetBatOCPLimit();
 			CLEAR_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
 		}
 	}
@@ -130,7 +130,7 @@ void Hook_Temperature(void)
 	{
 		if (u16BAT1_Temp <= T_SMB_10)
 		{
-			SetBatOcpMode();
+			SetBatOCPLimit();
 			Caltmp = u8Bat_Ocp_Peak;
 			Caltmp = (Caltmp * 7) /10;
 			u8Bat_Ocp_Peak = Caltmp;

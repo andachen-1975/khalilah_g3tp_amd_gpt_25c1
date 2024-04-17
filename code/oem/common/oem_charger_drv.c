@@ -639,7 +639,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 			}
 
-			//if ((IS_MASK_SET(POWER_FLAG1, adapter_pin))&&(IS_MASK_SET(MBAT_MISC, force_discA)||IS_MASK_SET(PeakShiftState, DisableAdapter)))
+			//if ((IS_MASK_SET(POWER_FLAG1, adapter_pin))&&(IS_MASK_SET(u8BAT1_Ctrl1, bat1_force_dischg)||IS_MASK_SET(PeakShiftState, DisableAdapter)))
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) &&
 					(IS_MASK_SET(u8BAT1_Ctrl1,bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
 			{
@@ -683,10 +683,10 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_CLEAR(u8Barrel_Status3, F_PD_PortEnable))
 			{
-				if (u16PDAdp_SysCurr)
+				if (u16PD_SysCurrent)
 				{
 					// (PD Current*10*1.25)/2
-					u16SBC_AC_Prochot = (u16PDAdp_SysCurr*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+					u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10); // PD Current * 1.25 (with 10m-ohm)
 				}
 				else
 				{

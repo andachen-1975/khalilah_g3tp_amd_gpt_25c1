@@ -72,7 +72,7 @@ extern void Error_PollVGA(void);
 	extern void GPU_Power_Control(void);
 #endif /* AMD_GPU_POWER_CONTROL */
 
-extern void Check_GPU_Prochot(void);
+extern void GPUProchotCheck(void);
 extern void GpuDynamicBoostEvent(void);
 extern void GpuDynamicBoostHandle(void);
 

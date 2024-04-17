@@ -229,7 +229,6 @@ extern void ThermalICShutdown(void);
 extern void UnexpectedShutdown_wD(void);
 extern UINT8 PF_MEStrapPin(void);
 extern void WA_Monitor_SLP_S4(void);
-extern void CPU_Prochot_Check(void);
 extern void INIT_TM1650(void);
 extern void CheckRTCResetReq(void);
 

@@ -635,14 +635,14 @@ void apml_mailbox_runtime_service(void)
 				switch (cmd)
 				{
 				case WRITE_SPL_VALUE :
-					if (u8WMI_NV_SPL != 0)
+					if ((u8WMI_NV_SPL != 0) && (u8PowerState_Now == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_GAMING_MODEL)
+#if (HP_OMEN_OGH)
 
 					if (u8WMI_OGH_sPPT != 0)
 					{
@@ -655,14 +655,14 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_sPPT_VALUE :
-					if (u8WMI_NV_sPPT != 0)
+					if ((u8WMI_NV_sPPT != 0) && (u8PowerState_Now == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_GAMING_MODEL)
+#if (HP_OMEN_OGH)
 
 					if (u8WMI_OGH_fPPT != 0)
 					{
@@ -675,14 +675,14 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_fPPT_VALUE :
-					if (u8WMI_NV_fPPT != 0)
+					if ((u8WMI_NV_fPPT != 0) && (u8PowerState_Now == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
-#if (HP_GAMING_MODEL)
+#if (HP_OMEN_OGH)
 
 					if (u8WMI_OGH_SPL != 0)
 					{
@@ -759,16 +759,9 @@ void apml_mailbox_runtime_service(void)
 				 */
 				switch (cmd)
 				{
-#if (HP_GAMING_MODEL)
+#if (HP_OMEN_OGH)
 
 				case WRITE_SPL_VALUE :
-
-					//if (u8WMI_NV_SPL != 0)
-					//{
-					//	msgIn = 0;
-					//	msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
-					//	apml_power_table_ecram(cmd, msgIn);
-					//}
 					if (u8WMI_OGH_SPL != 0)
 					{
 						msgIn = 0;
@@ -779,13 +772,6 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_sPPT_VALUE :
-
-					//if (u8WMI_NV_sPPT != 0)
-					//{
-					//	msgIn = 0;
-					//	msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
-					//	apml_power_table_ecram(cmd, msgIn);
-					//}
 					if (u8WMI_OGH_sPPT != 0)
 					{
 						msgIn = 0;
@@ -796,13 +782,6 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_fPPT_VALUE :
-
-					//if (u8WMI_NV_fPPT != 0)
-					//{
-					//	msgIn = 0;
-					//	msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
-					//	apml_power_table_ecram(cmd, msgIn);
-					//}
 					if (u8WMI_OGH_fPPT != 0)
 					{
 						msgIn = 0;

@@ -170,20 +170,27 @@ void IRTempManager(void)		// [CHECKED]
  */
 void ReadGPUThermalSensor(void)		// [CHECKED] USE 500MS OR 1 SEC?
 {
-	if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+	if (IS_MASK_CLEAR(u8Rtm_Event, stop_smbus))
 	{
-		if (IS_MASK_CLEAR(u8Uni_Status, gpu_smbus_fail) && IS_MASK_CLEAR(u8Rtm_Event, stop_smbus))
+		if (IS_MASK_CLEAR(u8Uni_Status, gpu_smbus_fail))
 		{
 			if (IS_MASK_CLEAR(u8Uni_Status, nv_gc6_request) && IS_MASK_CLEAR(u8Uni_Status, nv_gc6_ack))
 			{
-				SET_MASK(u8SMBus2_Flag1, F_Poll_GPU);
+				if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+				{
+					SET_MASK(u8SMBus2_Flag1, F_Poll_GPU);
+				}
+				else
+				{
+					/* set VGA temp to 0 when system turn off GPU */
+					u8GPU_Temp = 0x00;
+				}
 			}
 		}
-	}
-	else
-	{
-		/* set VGA temp to 0 when system turn off GPU */
-		u8GPU_Temp = 0x00;
+		else
+		{
+			u8GPU_Temp = 80;
+		}
 	}
 }
 
@@ -852,9 +859,27 @@ void GPU_Power_Control()		// NEED TO CHECK???
 /*
  * Hook at Hook_Timer100msEventB
  */
-void Check_GPU_Prochot(void)
+void GPUProchotCheck(void)
 {
-	// By pass DGPU_PROCHOT Signal
+#if (HP_GAMING_MODEL)
+
+	if (u8GPU_Prochot_Cause != 0)
+	{
+		if (IS_MASK_CLEAR(u8System_Flag3,MODS_Running))
+		{
+			GPU_PROCHOT_ON();
+		}
+		else
+		{
+			GPU_PROCHOT_OFF();
+		}
+	}
+	else
+	{
+		GPU_PROCHOT_OFF();
+	}
+
+#endif
 }
 
 /*-----------------------------------------------------------------------------
