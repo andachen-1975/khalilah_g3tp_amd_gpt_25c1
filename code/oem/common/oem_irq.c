@@ -168,16 +168,16 @@ void EnableBatteryWakeEvent(void)
 {
 	if (GetBat1Status())
 	{
-		CLEAR_MASK(WUEMR2, BIT2); 	/* Rising-edge trigger for WU_22 */
+		CLEAR_MASK(WUEMR2, BIT2);	/* Rising-edge trigger for WU_22 */
 	}
 	else
 	{
-		SET_MASK(WUEMR2, BIT2);    	/* Falling-edge trigger for WU_22 */
+		SET_MASK(WUEMR2, BIT2);		/* Falling-edge trigger for WU_22 */
 	}
 
 	WUESR2 = BIT2;					/* Write clear for WU_22 */
-	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
-	SET_MASK(IER2,Int_WKO22);            /* Enable INT_21interrupt */
+	ISR2 = Int_WKO22;				/* Write to clear for INT_21 */
+	SET_MASK(IER2, Int_WKO22);		/* Enable INT_21interrupt */
 }
 
 /*
@@ -185,9 +185,9 @@ void EnableBatteryWakeEvent(void)
  */
 void DisableBatteryWakeEvent(void)
 {
-	CLEAR_MASK(IER2,Int_WKO22);          /* Disable INT_21 interrupt */
-	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
-	//CLEAR_MASK(WUENR2, BIT2);       /* Disable WU_22 wakeup event */
+	CLEAR_MASK(IER2, Int_WKO22);	/* Disable INT_21 interrupt */
+	ISR2 = Int_WKO22;				/* Write to clear for INT_21 */
+	//CLEAR_MASK(WUENR2, BIT2);		/* Disable WU_22 wakeup event */
 	WUESR2 = BIT2;					/* Write clear for WU_22 */
 }
 
@@ -200,8 +200,8 @@ void DisableBatteryWakeEvent(void)
  */
 void EnableIKBWakeEvent(void)
 {
-	KSOL=0x00;
-	KSOH1=0x00;
+	KSOL = 0x00;
+	KSOH1 = 0x00;
 
 	if (ExtendMatrix)
 	{
@@ -211,7 +211,7 @@ void EnableIKBWakeEvent(void)
 		KSO17CtrlReg = OUTPUT;
 		GPOKSO17L;
 #else
-		KSOH2=0x00;
+		KSOH2 = 0x00;
 #if (GPO_EXT_MATRIX)
 		Hook_SetGPIOScanPinL();
 #endif
@@ -254,9 +254,9 @@ void EnableITPDWakeEvent(void)
 	/* PS2 Interface */
 	if (IS_MASK_SET(AuxFlags[0], DEVICE_IS_ATTACHED))   /* PS2-0 */
 	{
-		WUEMR1 |= BIT1;             /* PS2DAT0 */
+		SET_MASK(WUEMR1, BIT1);     /* PS2DAT0 */
 		WUESR1 = BIT1;              /* Clear WU10 wakeup status */
-		WUENR1 |= BIT1;             /* Enable WU10 */
+		SET_MASK(WUENR1, BIT1);     /* Enable WU10 */
 	}
 
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
@@ -268,8 +268,8 @@ void EnableITPDWakeEvent(void)
  */
 void DisableITPDWakeEvent(void)
 {
-	CLEAR_MASK(WUENR1, (BIT1 + BIT5));
-	WUESR1 = BIT1 + BIT5;           /* Clear PS2 wakeup status */
+	CLEAR_MASK(WUENR1, BIT1);
+	WUESR1 = BIT1;           		/* Clear PS2 wakeup status */
 	CLEAR_MASK(IER0, Int_WKINTAD);  /* Disable INT5 */
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
 }
@@ -291,7 +291,7 @@ void Enable_WakeFromDisableKB(void)
 	}
 
 	ISR13 = Int_WKO102;
-	IER13|= Int_WKO102;
+	SET_MASK(IER13, Int_WKO102);
 }
 
 /*
@@ -299,8 +299,8 @@ void Enable_WakeFromDisableKB(void)
  */
 void Disable_WakeFromDisableKB(void)
 {
-	CLEAR_MASK(IER13,Int_WKO102);
-	ISR13=Int_WKO102;
+	CLEAR_MASK(IER13, Int_WKO102);
+	ISR13 = Int_WKO102;
 	WUESR10 = BIT6;
 }
 #endif
@@ -324,7 +324,7 @@ void EnableSLP_S3WakeEvent(void)
 	}
 
 	ISR9 = Int_WKO73;
-	IER9|= Int_WKO73;
+	SET_MASK(IER9, Int_WKO73);
 #endif
 }
 
@@ -334,9 +334,9 @@ void EnableSLP_S3WakeEvent(void)
 void DisableSLP_S3WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
-	CLEAR_MASK(IER9,Int_WKO73);
-	ISR9=Int_WKO73;
-	WUESR7= BIT3;
+	CLEAR_MASK(IER9, Int_WKO73);
+	ISR9 = Int_WKO73;
+	WUESR7 = BIT3;
 #endif
 }
 
@@ -359,7 +359,7 @@ void EnableSLP_S4WakeEvent(void)
 	}
 
 	ISR0 = Int_WKO20;
-	IER0|= Int_WKO20;
+	SET_MASK(IER0, Int_WKO20);
 #endif
 }
 
@@ -369,8 +369,8 @@ void EnableSLP_S4WakeEvent(void)
 void DisableSLP_S4WakeEvent(void)
 {
 #if (!ESPI_INTERFACE_SUPPORT)
-	CLEAR_MASK(IER0,Int_WKO20);
-	ISR0=Int_WKO20;
+	CLEAR_MASK(IER0, Int_WKO20);
+	ISR0 = Int_WKO20;
 	WUESR2 = BIT0;
 #endif
 }
@@ -394,7 +394,7 @@ void EnableHWPGWakeEvent(void)
 	}
 
 	ISR10 = Int_WKO89;
-	IER10|= Int_WKO89;
+	SET_MASK(IER10, Int_WKO89);
 }
 
 /*
@@ -402,8 +402,8 @@ void EnableHWPGWakeEvent(void)
  */
 void DisableHWPGWakeEvent(void)
 {
-	CLEAR_MASK(IER10,Int_WKO89);
-	ISR10=Int_WKO89;
+	CLEAR_MASK(IER10, Int_WKO89);
+	ISR10 = Int_WKO89;
 	WUESR9 = BIT1;
 }
 
@@ -418,7 +418,7 @@ void EnablePD1AlertWakeEvent(void)
 	WUESR8 = BIT5;;
 	SET_MASK(WUEMR8, BIT5);    		/* wake-up Falling-edge WU85 */
 	ISR11 = Int_WKO85;
-	IER11|= Int_WKO85;
+	SET_MASK(IER11, Int_WKO85);
 }
 
 /*
@@ -426,7 +426,7 @@ void EnablePD1AlertWakeEvent(void)
  */
 void DisablePD1AlertWakeEvent(void)
 {
-	CLEAR_MASK(IER11,Int_WKO85);
+	CLEAR_MASK(IER11, Int_WKO85);
 	ISR11 = Int_WKO85;
 	WUESR8 = BIT5;
 }
@@ -443,7 +443,7 @@ void EnablePowerButtonWakeEvent(void)
 	//WUENR2 |= BIT5;
 	SET_MASK(WUEMR2, BIT5);    		/* wake-up Falling-edge WU115 */
 	ISR1 = Int_WKO25;
-	IER1|= Int_WKO25;
+	SET_MASK(IER1, Int_WKO25);
 }
 
 /*
@@ -451,8 +451,8 @@ void EnablePowerButtonWakeEvent(void)
  */
 void DisablePowerButtonWakeEvent(void)
 {
-	CLEAR_MASK(IER1,Int_WKO25); //
-	ISR1=Int_WKO25;
+	CLEAR_MASK(IER1, Int_WKO25);
+	ISR1 = Int_WKO25;
 	WUESR2 = BIT5;
 }
 
@@ -474,7 +474,7 @@ void EnableAdapterWakeEvent(void)
 	}
 
 	ISR14 = Int_WKO114;
-	IER14|= Int_WKO114;
+	SET_MASK(IER14, Int_WKO114);
 }
 
 /*
@@ -482,8 +482,8 @@ void EnableAdapterWakeEvent(void)
  */
 void DisableAdapterWakeEvent(void)
 {
-	CLEAR_MASK(IER14,Int_WKO114);
-	ISR14=Int_WKO114;
+	CLEAR_MASK(IER14, Int_WKO114);
+	ISR14 = Int_WKO114;
 	WUESR12 = BIT2;
 }
 
@@ -505,7 +505,7 @@ void EnableLidWakeEvent(void)
 	}
 
 	ISR13 = Int_WKO102;
-	IER13|= Int_WKO102;
+	SET_MASK(IER13, Int_WKO102);
 }
 
 /*
@@ -513,8 +513,8 @@ void EnableLidWakeEvent(void)
  */
 void DisableLidWakeEvent(void)
 {
-	CLEAR_MASK(IER13,Int_WKO102);
-	ISR13=Int_WKO102;
+	CLEAR_MASK(IER13, Int_WKO102);
+	ISR13 = Int_WKO102;
 	WUESR10 = BIT6;
 }
 
@@ -529,7 +529,7 @@ void EnableITPIntWakeEvent(void)
 	WUESR9 = BIT0;
 	SET_MASK(WUEMR9, BIT0);    	/* 1 :  wake-up Falling-edge */
 	ISR10 = Int_WKO88;
-	IER10|= Int_WKO88;
+	SET_MASK(IER10, Int_WKO88);
 }
 
 /*
@@ -537,8 +537,8 @@ void EnableITPIntWakeEvent(void)
  */
 void DisableITPIntWakeEvent(void)
 {
-	CLEAR_MASK(IER10,Int_WKO88); //
-	ISR10=Int_WKO88;
+	CLEAR_MASK(IER10, Int_WKO88);
+	ISR10 = Int_WKO88;
 	WUESR9 = BIT0;
 }
 
@@ -552,7 +552,7 @@ void Monitor_S3_WakeSource(void)
 
 	if (SystemIsS3)
 	{
-		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_tpd_wake))
+		if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_SET(u8EC_PState_Wake, ec_tpd_wake))
 		{
 			/* LID open */
 			if (!u8TP_WAKE_STATUS2)
@@ -561,7 +561,7 @@ void Monitor_S3_WakeSource(void)
 				{
 					u8TP_WAKE_STATUS2 = 1;
 					u8TP_WAKE_STATUS = 0;
-					SET_MASK(u8Sys_Wake_Source,tpd_wake);
+					SET_MASK(u8Sys_Wake_Source, tpd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
 					WakeUpReasonFIFO(u8Sys_Wake_Source);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
@@ -573,7 +573,7 @@ void Monitor_S3_WakeSource(void)
 				{
 					u8TP_WAKE_STATUS2 = 2;
 					u8TP_WAKE_STATUS = 0;
-					SET_MASK(u8Sys_Wake_Source,tpd_wake);
+					SET_MASK(u8Sys_Wake_Source, tpd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
 					WakeUpReasonFIFO(u8Sys_Wake_Source);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
@@ -597,26 +597,26 @@ void Monitor_S3_WakeSource(void)
 //------------------------------------------------------------------------------
 void Enable_WUI4(void)
 {
-	CLEAR_MASK(u8EVT_Status1,LPCReset);
+	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD2 = ALT;
-	SET_MASK(WUEMR2, BIT4);     // Falling-edge trigger WUI4
+	SET_MASK(WUEMR2, BIT4);			/* Falling-edge trigger WUI4 */
 	WUESR2 = BIT4;
-	//SET_MASK(WUENR2, BIT4);     // Enable WUI4
-	SET_MASK(IELMR2, Int_WKO24);     // Edge triggered
-	ISR2 = Int_WKO24;                // Write to clear WU4 interrupt
-	SET_MASK(IER2,Int_WKO24);        // Enable WU4 interrupt
+	//SET_MASK(WUENR2, BIT4);			/* Enable WUI4 */
+	SET_MASK(IELMR2, Int_WKO24);	/* Edge triggered */
+	ISR2 = Int_WKO24;				/* Write to clear WU4 interrupt */
+	SET_MASK(IER2, Int_WKO24);		/* Enable WU4 interrupt */
 }
 
 //------------------------------------------------------------------------------
 // The function of disable WU4
 //------------------------------------------------------------------------------
-void Disable_WUI4(void)		// [CHECKED]
+void Disable_WUI4(void)
 {
 	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD2 = INPUT;
-	CLEAR_MASK(IER2, Int_WKO24);    // Disable WU4 interrupt
-	ISR2 = Int_WKO24;               // Write to clear WU4 interrupt
-	//CLEAR_MASK(WUENR2, BIT4);     // Disable WUI4
+	CLEAR_MASK(IER2, Int_WKO24);	/* Disable WU4 interrupt */
+	ISR2 = Int_WKO24;				/* Write to clear WU4 interrupt */
+	//CLEAR_MASK(WUENR2, BIT4);		/* Disable WUI4 */
 	WUESR2 = BIT4;
 }
 #endif
@@ -628,43 +628,40 @@ void Disable_WUI4(void)		// [CHECKED]
 //------------------------------------------------------------------------------
 void Enable_WUI63(void)
 {
-	CLEAR_MASK(u8EVT_Status1,LPCReset);
+	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD4 = ALT;
-	SET_MASK(WUEMR11, BIT7);     // Falling-edge trigger WUI4
+	SET_MASK(WUEMR11, BIT7);		/* Falling-edge trigger WUI4 */
 	WUESR11 = BIT7;
-	SET_MASK(IELMR14, Int_WKO111);     // Edge triggered
-	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
-	SET_MASK(IER14,Int_WKO111);        // Enable WU4 interrupt
+	SET_MASK(IELMR14, Int_WKO111);	/* Edge triggered */
+	ISR14 = Int_WKO111;				/* Write to clear WU4 interrupt */
+	SET_MASK(IER14, Int_WKO111);	/* Enable WU4 interrupt */
 }
 
 //------------------------------------------------------------------------------
 // The function of disable WU4
 //------------------------------------------------------------------------------
-void Disable_WUI63(void)		// [CHECKED]
+void Disable_WUI63(void)
 {
 	CLEAR_MASK(u8EVT_Status1, LPCReset);
 	GPCRD4 = INPUT;
-	CLEAR_MASK(IER14, Int_WKO111);      // Disable WU4 interrupt
-	ISR14 = Int_WKO111;                 // Write to clear WU4 interrupt
+	CLEAR_MASK(IER14, Int_WKO111);	/* Disable WU4 interrupt */
+	ISR14 = Int_WKO111;				/* Write to clear WU4 interrupt */
 	WUESR11 = BIT7;
 }
 #endif /* (PLTRST_WUI63_Support) */
-
-
-
 
 //WU42, 	BIT2,	   WUEMR4, WUESR4, WUENR4	  , Int_WKINTAD ,IER0, ISR0 //	LPC Access	INT5
 void Enable_HostAccess_Wake(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 
-	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
+	if (IS_MASK_CLEAR(ESGCTRL2, ESPIIPG))
 #endif
 	{
-		WUESR4 = BIT2;					// Clear WU42 wakeup status
-		WUENR4 |= BIT2; 				// Enable WU42
-		ISR0 = Int_WKINTAD; 			// Clear INT5 interrupt flag
-		SET_MASK(IER0, Int_WKINTAD);	// Enable INT5
+		WUESR4 = BIT2;					/* Clear WU42 wakeup status */
+		SET_MASK(WUENR4, BIT2);			/* Enable WU42 */
+		ISR0 = Int_WKINTAD;				/* Clear INT5 interrupt flag */
+		SET_MASK(IER0, Int_WKINTAD);	/* Enable INT5 */
 	}
 }
 
@@ -673,18 +670,15 @@ void Disable_HostAccess_Wake(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 
-	if (IS_MASK_CLEAR(ESGCTRL2,ESPIIPG))
+	if (IS_MASK_CLEAR(ESGCTRL2, ESPIIPG))
 #endif
 	{
-		CLEAR_MASK(WUENR4, BIT2);				// Disable WU42
-		WUESR4 = BIT2;							// Clear WU42 wakeup status
-		CLEAR_MASK(IER0, Int_WKINTAD);			// Disable INT5
-		ISR0 = Int_WKINTAD; 					// Clear INT5 interrupt flag
+		CLEAR_MASK(WUENR4, BIT2);		/* Disable WU42 */
+		WUESR4 = BIT2;					/* Clear WU42 wakeup status */
+		CLEAR_MASK(IER0, Int_WKINTAD);	/* Disable INT5 */
+		ISR0 = Int_WKINTAD;				/* Clear INT5 interrupt flag */
 	}
 }
-
-
-
 
 /*
  *
@@ -710,7 +704,7 @@ void ClearAllWUIStatus(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[20]
+ * Hook WKO[20] - For SUSC Status Change
  *
  * @return
  *
@@ -718,10 +712,18 @@ void ClearAllWUIStatus(void)
  *
  * ****************************************************************************
  */
+//WU20,     BIT0,      WUEMR2, WUESR2, Reserved    ,Int_WKO20  , IER0, ISR0 //  WUI0_GPD0   INT1
 void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 {
 	CLEAR_MASK(IER0, Int_WKO20);
 	ISR0 = Int_WKO20;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(u8Host_CS_Flag)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+	}
+#endif /*HP_CONNECTEDSTANDBY*/
 #if 0
 #if defined(CONFIG_ESPI_INTERFACE) && defined(CONFIG_ESPI_NON_VIRTUAL_WIRE)
 	CLEAR_MASK(IER0, Int_WKO20);
@@ -773,10 +775,6 @@ void ISR_CODE_OEM Hook_IRQ_INT3_PMCPMC1OBE(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT4_SMBusD(void)
 {
-	CLEAR_MASK(IER0,Int_SMBUS3);
-	ISR0 = Int_SMBUS3;
-	u8Service_SMBus4=SMBus_NeedService;
-	F_Service_SMBUS=1;
 }
 
 /**
@@ -791,8 +789,101 @@ void ISR_CODE_OEM Hook_IRQ_INT4_SMBusD(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 {
-	CLEAR_MASK(IER0, Int_WKINTAD);    /* Enable INT5 */
+	CLEAR_MASK(IER0, Int_WKINTAD);	/* Disable INT5 */
 	ISR0 = Int_WKINTAD;             /* Clear INT5 interrupt flag */
+
+	if (SystemIsS3)
+	{
+		u8EC_Wake_DS3_Flag = TRUE;
+	}
+
+#ifdef HP_CONNECTEDSTANDBY
+	//if(u8Host_CS_Flag)
+	{
+		u8Internal_CS_Flag = FALSE;
+	}
+#endif /*HP_CONNECTEDSTANDBY*/
+
+	if (IS_MASK_SET(WUESR1, BIT1))	/* PS2---1 */
+	{
+#ifdef HP_CONNECTEDSTANDBY
+		//if(u8Host_CS_Flag)
+		{
+			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+		}
+#endif /*HP_CONNECTEDSTANDBY*/
+		CLEAR_MASK(WUENR1, BIT1);
+		//SET_MASK(WUESR1, BIT1);
+		WUESR1 = BIT1;
+	}
+
+#if 0
+
+	if (IS_MASK_SET(WUESR1,BIT3))   /* PS2---2 */
+	{
+#ifdef HP_CONNECTEDSTANDBY
+		//if(u8Host_CS_Flag)
+		{
+			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+		}
+#endif /*HP_CONNECTEDSTANDBY*/
+		CLEAR_MASK(WUENR1, BIT3);
+		//SET_MASK(WUESR1, BIT3);
+		WUESR1 = BIT3;
+	}
+
+	if (IS_MASK_SET(WUESR1,BIT5))   /* PS2---3 */
+	{
+#ifdef HP_CONNECTEDSTANDBY
+		//if(u8Host_CS_Flag)
+		{
+			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+		}
+#endif /*HP_CONNECTEDSTANDBY*/
+		CLEAR_MASK(WUENR1, BIT5);
+		//SET_MASK(WUESR1, BIT5);
+		WUESR1 = BIT5;
+	}
+
+#endif
+
+	if (IS_MASK_SET(WUESR4, BIT2))	/* LPC */
+	{
+#ifdef HP_CONNECTEDSTANDBY
+		//if(u8Host_CS_Flag)
+		{
+			SET_MASK(u16EC_CS_Wake_Source, evt_espi_cmd);
+		}
+#endif /*HP_CONNECTEDSTANDBY*/
+		CLEAR_MASK(WUENR4, BIT2);
+		//SET_MASK(WUESR4, BIT2);
+		WUESR4 = BIT2;
+	}
+
+#if 0
+
+	if (IS_MASK_SET(WUESR4,BIT0))   //GPE5
+	{
+		CLEAR_MASK(WUENR4, BIT0);
+		//SET_MASK(WUESR4, BIT0);
+		WUESR4 = BIT0
+	}
+
+	if (IS_MASK_SET(WUESR4,BIT5))   //GPE6
+	{
+		CLEAR_MASK(WUENR4, BIT5);
+		//SET_MASK(WUESR4, BIT5);
+		WUESR4 = BIT5;
+	}
+
+	if (IS_MASK_SET(WUESR4,BIT6))   //GPE7
+	{
+		CLEAR_MASK(WUENR4, BIT6);
+		//SET_MASK(WUESR4, BIT6);
+		WUESR4 = BIT6;
+	}
+
+#endif
 }
 
 /**
@@ -849,11 +940,6 @@ void ISR_CODE_OEM Hook_IRQ_INT8_ADC(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT9_SMBusA(void)
 {
-	CLEAR_MASK(IER1,Int_SMBUS0);
-	//SET_MASK(ISR1,Int_SMBUS0);
-	ISR1 = Int_SMBUS0;
-	u8Service_SMBus1=SMBus_NeedService;
-	F_Service_SMBUS=1;
 }
 
 /**
@@ -868,11 +954,6 @@ void ISR_CODE_OEM Hook_IRQ_INT9_SMBusA(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT10_SMBusB(void)
 {
-	CLEAR_MASK(IER1,Int_SMBUS1);
-	//SET_MASK(ISR1,Int_SMBUS1);
-	ISR1 = Int_SMBUS1;
-	u8Service_SMBus2=SMBus_NeedService;
-	F_Service_SMBUS=1;
 }
 
 /**
@@ -915,11 +996,25 @@ void ISR_CODE_OEM Hook_IRQ_INT12_WKO26(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
 {
+	WUENR3 = 0x00;              	/* Disable WU20 ~ WU27 (KSI0 ~ KSI7) */
+	WUESR3 = 0xFF;                  /* Clear WU20 ~ WU27 wakeup status */
+	CLEAR_MASK(IER1, Int_WKINTC);   /* Disable INT13 */
+	ISR1 = Int_WKINTC;              /* Write to clear INT13 */
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		if (!Read_LID())			/* if LID is open then set wake source event!! */
+		{
+			u8Internal_CS_Flag = FALSE;
+			SET_MASK(u16EC_CS_Wake_Source, evt_anykey);
+		}
+	}
+#endif
 }
 
 /**
  * ****************************************************************************
- * Hook WKO[25]
+ * Hook WKO[25] - For Power Switch
  *
  * @return
  *
@@ -927,10 +1022,19 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
  *
  * ****************************************************************************
  */
+//WU25,     BIT5,      WUEMR2, WUESR2, Reserved    ,Int_WKO25  , IER1, ISR1 //  PWRSW_GPB3  INT14
 void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 {
-	CLEAR_MASK(IER1,Int_WKO25);
-	ISR1 = Int_WKO25;
+	CLEAR_MASK(IER1, Int_WKO25);	/* Disable INT14 Pwr-switch Interrupt */
+	ISR1 = Int_WKO25;				/* Clear INT14 pending Status */
+	WUESR2 = BIT5;                  /* Power switch Interrupt (WU25) */
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_pwr_button);
+	}
+#endif
 }
 
 /**
@@ -959,11 +1063,6 @@ void ISR_CODE_OEM Hook_IRQ_INT15_CIR(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT16_SMBusC(void)
 {
-	CLEAR_MASK(IER2,Int_SMBUS2);
-	//SET_MASK(ISR2,Int_SMBUS2);
-	ISR2 = Int_SMBUS2;
-	u8Service_SMBus3=SMBus_NeedService;
-	F_Service_SMBUS=1;
 }
 
 /**
@@ -976,10 +1075,15 @@ void ISR_CODE_OEM Hook_IRQ_INT16_SMBusC(void)
  *
  * ****************************************************************************
  */
+//WU24,     BIT4,      WUEMR2, WUESR2, Reserved    ,Int_WKO24  , IER2, ISR2 //  WUI4_GPD2   INT17
 void ISR_CODE_OEM Hook_IRQ_INT17_WKO24(void)
 {
-	CLEAR_MASK(IER2, Int_WKO24);
-	ISR2 = Int_WKO24;
+#if (LPCRST_WUI4_Support)
+	CLEAR_MASK(IER2, Int_WKO24);	/* Disable WU4 interrupt */
+	ISR2 = Int_WKO24;				/* Write to clear WU4 interrupt */
+	WUESR2 = BIT4;
+	SET_MASK(u8EVT_Status1, LPCReset);
+#endif
 #if 0
 #if !defined(CONFIG_ESPI_INTERFACE) && !defined(CONFIG_ESPI_NON_VIRTUAL_WIRE)
 	CLEAR_MASK(IER2, Int_WKO24);
@@ -1042,10 +1146,11 @@ void ISR_CODE_OEM Hook_IRQ_INT20_PS2Interrupt0(void)
  *
  * ****************************************************************************
  */
+//WU22,     BIT2,      WUEMR2, WUESR2, Reserved    ,Int_WKO22  , IER2, ISR2 //  WUI2_GPC4   INT21
 void ISR_CODE_OEM Hook_IRQ_INT21_WKO22(void)
 {
-	CLEAR_MASK(IER2,Int_WKO22);            /* Enable INT_21interrupt */
-	ISR2 = Int_WKO22;                    /* Write to clear for INT_21 */
+	CLEAR_MASK(IER2, Int_WKO22);		/* Enable INT_21interrupt */
+	ISR2 = Int_WKO22;					/* Write to clear for INT_21 */
 }
 
 /**
@@ -1575,52 +1680,52 @@ void ISR_CODE_OEM Hook_IRQ_INT57_RTCTAlarm2(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 {
-	BYTE i = 0;
 #if (EC_RTC_TIMER_SUPPORT)
-	CLEAR_MASK(IER7, Int_ET2Intr); 	/* Disable external timer 2 interrupt */
-	ISR7 = Int_ET2Intr;				/* Write to clear external timer 2 interrupt */
+	BYTE i = 0;
+	CLEAR_MASK(IER7, Int_ET2Intr);		/* Disable external timer 2 interrupt */
+	ISR7 = Int_ET2Intr;					/* Write to clear external timer 2 interrupt */
 
 	/* Exit if time is being set via ECRAM commands */
-	if (IS_MASK_SET(u8PsTime_Status,PS_DisableTimeOfDay))
+	if (IS_MASK_SET(u8PsTime_Status, PS_DisableTimeOfDay))
 	{
 		SET_MASK(IER7, Int_ET2Intr);	/* Enable external timer 2 interrupt */
 		return;
 	}
 
-	if (ET2CNTLH2R==0x00)
+	if (ET2CNTLH2R == 0x00)
 	{
-		u8PsTime_Second ++; 		/* 1 sec time */
+		u8PsTime_Second++;				/* 1 sec time */
 		GetPeakShiftState();
 	}
 	else
 	{
-		if (u8RTC_TimeBase_Changed==0x00)
+		if (u8RTC_TimeBase_Changed == 0x00)
 		{
-			u8PsTime_Second +=30;	  /* 30 sec time */
+			u8PsTime_Second += 30;		/* 30 sec time */
 		}
 		else
 		{
-			u8RTC_TimeBase_Changed=0x00;
-			u8PsTime_Second ++; 	  /* 1 sec time */
+			u8RTC_TimeBase_Changed = 0x00;
+			u8PsTime_Second++;			/* 1 sec time */
 		}
 	}
 
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 
-	if (SystemIsS5 || SystemIsDS5)	/* S5 */
+	if (SystemIsS5 || SystemIsDS5)		/* S5 */
 	{
-		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Add))
+		if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Add))
 		{
-			u8PsTime_Second+=u8RTC_Cal_Offset;
-			CLEAR_MASK(u8RTC_Misc,EC_RTC_Add);
+			u8PsTime_Second += u8RTC_Cal_Offset;
+			CLEAR_MASK(u8RTC_Misc, EC_RTC_Add);
 		}
 
-		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Sub))
+		if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Sub))
 		{
-			if (u8PsTime_Second>u8RTC_Cal_Offset)
+			if (u8PsTime_Second > u8RTC_Cal_Offset)
 			{
-				u8PsTime_Second-=u8RTC_Cal_Offset;
-				CLEAR_MASK(u8RTC_Misc,EC_RTC_Sub);
+				u8PsTime_Second -= u8RTC_Cal_Offset;
+				CLEAR_MASK(u8RTC_Misc, EC_RTC_Sub);
 			}
 		}
 	}
@@ -1645,15 +1750,15 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	{
 		ET2CNTLH2R = u8RTC_30Sec_H2R;
 		ET2CNTLHR = u8RTC_30Sec_HR;
-		ET2CNTLLR = u8RTC_30Sec_LR; /* Re-load 30sec timer */
-		u8RTC_TimeBase_Changed = 0; 	/* IOIC */
+		ET2CNTLLR = u8RTC_30Sec_LR;		/* Re-load 30sec timer */
+		u8RTC_TimeBase_Changed = 0;		/* IOIC */
 		//u8RTC_Sec +=30;
 	}
 	else
 	{
 		/* protect ET2 setting less then 500 msec modify to default. */
 #if (EC_EXT2_WA)
-		if ((u8ET2_Reg_H < 0x70)||(u8ET2_Reg_H > 0x90))
+		if ((u8ET2_Reg_H < 0x70) || (u8ET2_Reg_H > 0x90))
 		{
 			u8ET2_Reg_H = 0x80;
 			u8ET2_Reg_L = 0x00;
@@ -1666,38 +1771,38 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 #endif
 		ET2CNTLH2R = 0x00;
 		ET2CNTLHR = u8ET2_Reg_H;
-		ET2CNTLLR = u8ET2_Reg_L;	/* Re-load 1sec timer */
+		ET2CNTLLR = u8ET2_Reg_L;		/* Re-load 1sec timer */
 	}
 
-	if (u8PsTime_Second >= 60)		  /* 1 min time */
+	if (u8PsTime_Second >= 60)			/* 1 min time */
 	{
 		u8PsTime_Second %= 60;
-		u8PsTime_Minute ++;
-		u16PsTime_MinuteOfDay++;	   /* Increment minute of the day (0 to 1439) */
+		u8PsTime_Minute++;
+		u16PsTime_MinuteOfDay++;		/* Increment minute of the day (0 to 1439) */
 
-		if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
+		if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Calibrating))
 		{
 			u8Mins_Calibration++;
 
-			if (u8Mins_Calibration==60)
+			if (u8Mins_Calibration == 60)
 			{
-				u8Mins_Calibration=0x00;
+				u8Mins_Calibration = 0x00;
 
-				if (u8Hours_Calibration!=0xFF)
+				if (u8Hours_Calibration != 0xFF)
 				{
 					u8Hours_Calibration++;
 				}
 
 				ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-				SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
+				SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
 				//SysRamDebug(0x31);
 			}
-			else if (u8Mins_Calibration==30)
+			else if (u8Mins_Calibration == 30)
 			{
-				if (IS_MASK_CLEAR(u8RTC_Misc,EC_RTC_Calibrated))
+				if (IS_MASK_CLEAR(u8RTC_Misc, EC_RTC_Calibrated))
 				{
 					ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-					SET_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
+					SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
 					//SysRamDebug(0x32);
 				}
 			}
@@ -1716,7 +1821,7 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 #endif
 
 	/* IOIC */
-	if (IS_MASK_SET(u8RTC_Misc,EC_RTC_Calibrating))
+	if (IS_MASK_SET(u8RTC_Misc, EC_RTC_Calibrating))
 	{
 		u8RTC_Sec_Calibration = u8PsTime_Second;
 		u8RTC_Min_Calibration = u8PsTime_Minute;
@@ -1954,7 +2059,7 @@ void ISR_CODE_OEM Hook_IRQ_INT74_WKO72(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[73]
+ * Hook WKO[73] - For SUSB Status Change
  *
  * @return
  *
@@ -1962,10 +2067,18 @@ void ISR_CODE_OEM Hook_IRQ_INT74_WKO72(void)
  *
  * ****************************************************************************
  */
+//WU73,     BIT3,      WUEMR7, WUESR7, Reserved    ,Int_WKO73   ,IER9, ISR9 //  WUI27_GPE3  INT75
 void ISR_CODE_OEM Hook_IRQ_INT75_WKO73(void)
 {
-	CLEAR_MASK(IER9,Int_WKO73);
+	CLEAR_MASK(IER9, Int_WKO73);
 	ISR9 = Int_WKO73;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+	}
+#endif
 }
 
 /**
@@ -2104,13 +2217,13 @@ void ISR_CODE_OEM Hook_IRQ_INT83_H2RAMLPC(void)
  *
  * ****************************************************************************
  */
-void ISR_CODE_OEM Hook_IRQ_INT84_Null(void)
+void ISR_CODE_OEM Hook_IRQ_INT84_KB_Valid(void)
 {
 }
 
 /**
  * ****************************************************************************
- * Hook WKO[88]
+ * Hook WKO[88] - For TP Wake
  *
  * @return
  *
@@ -2118,15 +2231,18 @@ void ISR_CODE_OEM Hook_IRQ_INT84_Null(void)
  *
  * ****************************************************************************
  */
+//WU88,     BIT0,      WUEMR9, WUESR9, Reserved    ,Int_WKO88   ,IER10,ISR10//  WUI40_GPH4 INT85
 void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
 {
-	CLEAR_MASK(IER10,Int_WKO88);
+	CLEAR_MASK(IER10, Int_WKO88);
 	ISR10 = Int_WKO88;
+	WUESR9 = BIT0;
+	u8TP_WAKE_STATUS = 1;
 }
 
 /**
  * ****************************************************************************
- * Hook WKO[89]
+ * Hook WKO[89] - For HWPG Status Change
  *
  * @return
  *
@@ -2134,10 +2250,18 @@ void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
  *
  * ****************************************************************************
  */
+//WU89,     BIT1,      WUEMR9, WUESR9, Reserved    ,Int_WKO89   ,IER10,ISR10//  WUI41_GPH5 INT86
 void ISR_CODE_OEM Hook_IRQ_INT86_WKO89(void)
 {
-	CLEAR_MASK(IER10,Int_WKO89);
+	CLEAR_MASK(IER10, Int_WKO89);
 	ISR10 = Int_WKO89;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+	}
+#endif
 }
 
 /**
@@ -2212,7 +2336,7 @@ void ISR_CODE_OEM Hook_IRQ_INT91_WKO83(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[84]
+ * Hook WKO[84] - For Disable KB GPIO of 360 project
  *
  * @return
  *
@@ -2220,13 +2344,23 @@ void ISR_CODE_OEM Hook_IRQ_INT91_WKO83(void)
  *
  * ****************************************************************************
  */
+//WU84,     BIT4,      WUEMR8, WUESR8, Reserved    ,Int_WKO84   ,IER11,ISR11//  WUI36_GPB2  INT92
 void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
 {
+	CLEAR_MASK(IER11, Int_WKO84);
+	ISR11 = Int_WKO84;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_kb_disable);
+	}
+#endif
 }
 
 /**
  * ****************************************************************************
- * Hook WKO[85]
+ * Hook WKO[85] - For PD Int 1
  *
  * @return
  *
@@ -2234,10 +2368,19 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
  *
  * ****************************************************************************
  */
+//WU85,     BIT5,      WUEMR8, WUESR8, Reserved    ,Int_WKO85   ,IER11,ISR11//  WUI37_GPC0  INT93
 void ISR_CODE_OEM Hook_IRQ_INT93_WKO85(void)
 {
-	CLEAR_MASK(IER11,Int_WKO85);
+	CLEAR_MASK(IER11, Int_WKO85);
 	ISR11 = Int_WKO85;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		u8CS_Absent_Status = 0x01;
+		SET_MASK(u16EC_CS_Wake_Source, evt_pd1_Chg);
+	}
+#endif
 }
 
 /**
@@ -2420,16 +2563,6 @@ void ISR_CODE_OEM Hook_IRQ_INT105_WKO100(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 {
-	CLEAR_MASK(IER13, BIT2);
-	ISR13 = BIT2;
-	WUESR10 = BIT5;
-#ifdef HP_CONNECTEDSTANDBY
-	//if(xEC_HostCSFlg)
-	{
-		u8Internal_CS_Flag = FALSE;
-		u16EC_CS_Wake_Source |= evt_anykey;
-	}
-#endif
 }
 
 /**
@@ -2442,10 +2575,18 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
  *
  * ****************************************************************************
  */
+//WU102,    BIT6,      WUEMR10,WUESR10,Reserved    ,Int_WKO102  ,IER13,ISR13//  WUI54_GPB1  INT107
 void ISR_CODE_OEM Hook_IRQ_INT107_WKO102(void)
 {
-	CLEAR_MASK(IER13,Int_WKO102);
+	CLEAR_MASK(IER13, Int_WKO102);
 	ISR13 = Int_WKO102;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_Lid_Chg);
+	}
+#endif
 }
 
 /**
@@ -2570,10 +2711,23 @@ void ISR_CODE_OEM Hook_IRQ_INT115_WKO110(void)
  *
  * ****************************************************************************
  */
+//WU111,    BIT7,      WUEMR11,WUESR11,Reserved    ,Int_WKO111, IER14, ISR14//  WUI63_GPD4  INT116
 void ISR_CODE_OEM Hook_IRQ_INT116_WKO111(void)
 {
-	CLEAR_MASK(IER14,Int_WKO111);        // Enable WU4 interrupt
-	ISR14 = Int_WKO111;                // Write to clear WU4 interrupt
+	CLEAR_MASK(IER14, Int_WKO111);
+	ISR14 = Int_WKO111;
+#if (PLTRST_WUI63_Support)
+	WUESR11 = BIT7;
+	SET_MASK(u8EVT_Status1, LPCReset);
+#else
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_adp_chg);
+	}
+#endif
+#endif
 }
 
 /**
@@ -2606,7 +2760,7 @@ void ISR_CODE_OEM Hook_IRQ_INT118_WKO113(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[114]
+ * Hook WKO[114] - For ACIN Status Change
  *
  * @return
  *
@@ -2614,10 +2768,18 @@ void ISR_CODE_OEM Hook_IRQ_INT118_WKO113(void)
  *
  * ****************************************************************************
  */
+//WU114,    BIT2,      WUEMR12,WUESR12,Reserved    ,Int_WKO114, IER14, ISR14//  WUI66_GPE4  INT119
 void ISR_CODE_OEM Hook_IRQ_INT119_WKO114(void)
 {
-	CLEAR_MASK(IER14,Int_WKO114);
+	CLEAR_MASK(IER14, Int_WKO114);
 	ISR14 = Int_WKO114;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_ac_chg);
+	}
+#endif
 }
 
 /**
@@ -3154,7 +3316,7 @@ void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 
 	if (u8Host_CS_Flag)
 	{
-		SET_MASK(u16EC_CS_Wake_Source,evt_ext_Timer);
+		SET_MASK(u16EC_CS_Wake_Source, evt_ext_Timer);
 	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */

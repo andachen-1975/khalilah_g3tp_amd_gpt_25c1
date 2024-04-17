@@ -99,6 +99,10 @@ void ISR_CODE IRQ_INT3_PMCPMC1OBE(void)
  */
 void ISR_CODE IRQ_INT4_SMBusD(void)
 {
+	CLEAR_MASK(IER0, Int_SMBUS3);
+	ISR0 = Int_SMBUS3;
+	u8Service_SMBus4 = SMBus_NeedService;
+	F_Service_SMBUS = 1;
 	Hook_IRQ_INT4_SMBusD();
 }
 
@@ -174,6 +178,10 @@ void ISR_CODE IRQ_INT8_ADC(void)
  */
 void ISR_CODE IRQ_INT9_SMBusA(void)
 {
+	CLEAR_MASK(IER1, Int_SMBUS0);
+	ISR1 = Int_SMBUS0;
+	u8Service_SMBus1 = SMBus_NeedService;
+	F_Service_SMBUS = 1;
 	Hook_IRQ_INT9_SMBusA();
 }
 
@@ -189,6 +197,10 @@ void ISR_CODE IRQ_INT9_SMBusA(void)
  */
 void ISR_CODE IRQ_INT10_SMBusB(void)
 {
+	CLEAR_MASK(IER1, Int_SMBUS1);
+	ISR1 = Int_SMBUS1;
+	u8Service_SMBus2 = SMBus_NeedService;
+	F_Service_SMBUS = 1;
 	Hook_IRQ_INT10_SMBusB();
 }
 
@@ -241,10 +253,6 @@ void ISR_CODE IRQ_INT12_WKO26(void)
  */
 void ISR_CODE IRQ_INT13_WKINTC(void)
 {
-	// Any Key Interrupt
-	CLEAR_MASK(IER1, Int_WKINTC);
-	ISR1 = Int_WKINTC;
-	WUESR3 = 0xFF;
 	Hook_IRQ_INT13_WKINTC();
 }
 
@@ -260,10 +268,7 @@ void ISR_CODE IRQ_INT13_WKINTC(void)
  */
 void ISR_CODE IRQ_INT14_WKO25(void)
 {
-	// Power Switch Inturrupt
-	//WUESR2 = 0x20;
 	Hook_IRQ_INT14_WKO25();
-	//SET_MASK(IER1, Int_WKO25);
 }
 
 /**
@@ -293,6 +298,10 @@ void ISR_CODE IRQ_INT15_CIR(void)
  */
 void ISR_CODE IRQ_INT16_SMBusC(void)
 {
+	CLEAR_MASK(IER2, Int_SMBUS2);
+	ISR2 = Int_SMBUS2;
+	u8Service_SMBus3 = SMBus_NeedService;
+	F_Service_SMBUS = 1;
 	Hook_IRQ_INT16_SMBusC();
 }
 
@@ -324,118 +333,7 @@ void ISR_CODE IRQ_INT17_WKO24(void)
 void ISR_CODE IRQ_INT18_Null(void)
 {
 }
-#if 0 //[51300_ps2]
-// IT51300 just support PS2Interrupt0
-void ISR_CODE IRQ_INT18_PS2Interrupt2(void)
-{
-#if PS2_interface
-#if TouchPad_only
-	// Disable PS2 interrupt 2
-	CLEAR_MASK(IER2, Int_PS2_2);
-	// Write to clear pending interrupt
-	ISR2 = Int_PS2_2;
 
-	if (SendtoAUXFlag)
-	{
-		for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-				PS2DataPinStatusCounter++)
-		{
-			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT5))
-			{
-				break;
-			}
-			else
-			{
-				// Delay 15.26 us
-				WNCKR = 0x00;
-			}
-		}
-	}
-
-	// Inhibit clock pin1
-	PSCTL1 = PS2_InhibitMode;
-	// Inhibit clock pin2
-	PSCTL2 = PS2_InhibitMode;
-	// Inhibit clock pin3
-	PSCTL3 = PS2_InhibitMode;
-	// Set PS2 2 service flag
-	PS2_IRQ_Channel = 2;
-	// Set main service flag
-	F_Service_PS2 = 1;
-	// clear start bit flag
-	PS2StartBit = 0;
-	PS2_SSIRQ_Channel = 0xFF;
-	PS2PortxData[2] = PSDAT3;
-#else
-
-	// Transaction done interrupt
-	if (IS_MASK_SET(PSSTS3, TDS))
-	{
-		// Disable PS2 interrupt 2
-		CLEAR_MASK(IER2, Int_PS2_2);
-		// Write to clear pending interrupt
-		ISR2 = Int_PS2_2;
-
-		if (SendtoAUXFlag)
-		{
-			for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-					PS2DataPinStatusCounter++)
-			{
-				// DATA Line Status is high
-				if (IS_MASK_SET(PSSTS3, DLS))
-				{
-					break;
-				}
-				else
-				{
-					// Delay 15.26 us
-					WNCKR = 0x00;
-				}
-			}
-		}
-		else
-		{
-		}
-
-		// Inhibit clock pin1
-		PSCTL1 = PS2_InhibitMode;
-		// Inhibit clock pin2
-		PSCTL2 = PS2_InhibitMode;
-		// Inhibit clock pin3
-		PSCTL3 = PS2_InhibitMode;
-		// Set PS2 2 service flag
-		PS2_IRQ_Channel = 2;
-		// Set main service flag
-		F_Service_PS2 = 1;
-		// clear start bit flag
-		PS2StartBit = 0;
-		PS2_SSIRQ_Channel = 0xFF;
-		PS2PortxData[2] = PSDAT3;
-	}
-	else     // Start bit interrupt
-	{
-		// Inhibit clock pin1
-		PSCTL1 = PS2_InhibitMode;
-		// Inhibit clock pin2
-		PSCTL2 = PS2_InhibitMode;
-		// Disable all PS2 interrupt
-		IER2 &= ~(Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		// Write to clear all PS2 pending interrupt
-		ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		// Set start bit flag
-		PS2StartBit = 1;
-		PS2_SSIRQ_Channel = 2;
-		// Enable PS2 interrupt 2
-		SET_MASK(IER2, Int_PS2_2);
-	}
-
-#endif //PS2_interface
-#endif
-	Hook_IRQ_INT18_PS2Interrupt2();
-}
-
-#endif //[51300_ps2]
 /**
  * ****************************************************************************
  * Null
@@ -450,117 +348,6 @@ void ISR_CODE IRQ_INT19_Null(void)
 {
 }
 
-#if 0 //[51300_ps2]
-// IT51300 just support PS2Interrupt0
-void ISR_CODE IRQ_INT19_PS2Interrupt1(void)
-{
-#if PS2_interface
-#if TouchPad_only
-	// Disable PS2 interrupt 1
-	CLEAR_MASK(IER2, Int_PS2_1);
-	// Write to clear pending interrupt
-	ISR2 = Int_PS2_1;
-
-	if (SendtoAUXFlag)
-	{
-		for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-				PS2DataPinStatusCounter++)
-		{
-			// DATA Line Status is high
-			if (IS_MASK_SET(GPDRF, BIT3))
-			{
-				break;
-			}
-			else
-			{
-				// Delay 15.26 us
-				WNCKR = 0x00;
-			}
-		}
-	}
-
-	// Inhibit clock pin1
-	PSCTL1 = PS2_InhibitMode;
-	// Inhibit clock pin2
-	PSCTL2 = PS2_InhibitMode;
-	// Inhibit clock pin3
-	PSCTL3 = PS2_InhibitMode;
-	// Set PS2 1 service flag
-	PS2_IRQ_Channel = 1;
-	// Set main service flag
-	F_Service_PS2 = 1;
-	// clear start bit flag
-	PS2StartBit = 0;
-	PS2_SSIRQ_Channel = 0xFF;
-	PS2PortxData[1] = PSDAT2;
-#else
-
-	// Transaction done interrupt
-	if (IS_MASK_SET(PSSTS2, TDS))
-	{
-		// Disable PS2 interrupt 1
-		CLEAR_MASK(IER2, Int_PS2_1);
-		// Write to clear pending interrupt
-		ISR2 = Int_PS2_1;
-
-		if (SendtoAUXFlag)
-		{
-			for (PS2DataPinStatusCounter = 0x00; PS2DataPinStatusCounter < 5;
-					PS2DataPinStatusCounter++)
-			{
-				// DATA Line Status is high
-				if (IS_MASK_SET(PSSTS2, DLS))
-				{
-					break;
-				}
-				else
-				{
-					// Delay 15.26 us
-					WNCKR = 0x00;
-				}
-			}
-		}
-		else
-		{
-		}
-
-		// Inhibit clock pin1
-		PSCTL1 = PS2_InhibitMode;
-		// Inhibit clock pin2
-		PSCTL2 = PS2_InhibitMode;
-		// Inhibit clock pin3
-		PSCTL3 = PS2_InhibitMode;
-		// Set PS2 1 service flag
-		PS2_IRQ_Channel = 1;
-		// Set main service flag
-		F_Service_PS2 = 1;
-		// clear start bit flag
-		PS2StartBit = 0;
-		PS2_SSIRQ_Channel = 0xFF;
-		PS2PortxData[1] = PSDAT2;
-	}
-	else     // Start bit interrupt
-	{
-		// Inhibit clock pin1
-		PSCTL1 = PS2_InhibitMode;
-		// Inhibit clock pin3
-		PSCTL3 = PS2_InhibitMode;
-		// Disable all PS2 interrupt
-		IER2 &= ~(Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		// Write to clear all PS2 pending interrupt
-		ISR2 = (Int_PS2_0 + Int_PS2_1 + Int_PS2_2);
-		// Set start bit flag
-		PS2StartBit = 1;
-		PS2_SSIRQ_Channel = 1;
-		// Enable PS2 interrupt 1
-		SET_MASK(IER2, Int_PS2_1);
-	}
-
-#endif //PS2_interface
-#endif
-	Hook_IRQ_INT19_PS2Interrupt1();
-}
-#endif //[51300_ps2]
 /**
  * ****************************************************************************
  * PS/2 Interrupt port 0
@@ -658,7 +445,7 @@ void ISR_CODE IRQ_INT20_PS2Interrupt0(void)
 		PS2_SSIRQ_Channel = 0xFF;
 		PS2PortxData[0] = PSDAT1;
 	}
-	else     // Start bit interrupt
+	else	 // Start bit interrupt
 	{
 		// Inhibit clock pin2
 		//[51300_ps2] PSCTL2 = PS2_InhibitMode;
@@ -758,11 +545,11 @@ void ISR_CODE IRQ_INT24_KBCIBF(void)
  */
 void ISR_CODE IRQ_INT25_PMCPMC1IBF(void)
 {
-	if (IS_MASK_SET(PM2STS, P_IBF))   // 68/6C input buffer full
+	if (IS_MASK_SET(PM2STS, P_IBF))		/* 68/6C input buffer full */
 	{
 		F_Service_PCI3 = 1;
 	}
-	else     // 62/66 input buffer full
+	else						    	/* 62/66 input buffer full */
 	{
 		F_Service_PCI2 = 1;
 	}
@@ -1373,6 +1160,8 @@ void ISR_CODE IRQ_INT55_WKO67(void)
  */
 void ISR_CODE IRQ_INT56_RTCTAlarm1(void)
 {
+	CLEAR_MASK(IER7, Int_RTCTAlarm1);
+	ISR7 = Int_RTCTAlarm1;
 	Hook_IRQ_INT56_RTCTAlarm1();
 }
 
@@ -1403,7 +1192,6 @@ void ISR_CODE IRQ_INT57_RTCTAlarm2(void)
  */
 void ISR_CODE IRQ_INT58_ET2(void)
 {
-	ISR7 = Int_ET2Intr;
 	Hook_IRQ_INT58_ET2();
 }
 
@@ -1806,7 +1594,7 @@ void ISR_CODE IRQ_INT84_KB_Valid(void)
 	ISR10 = Int_KBSDVIntr;
 	/* Post service request to scan internal keyboard. */
 	F_Service_KEY = 1;
-	Hook_IRQ_INT84_Null();
+	Hook_IRQ_INT84_KB_Valid();
 #endif /* #ifdef KB_HW_KeyScan #endif */
 }
 
@@ -2938,6 +2726,10 @@ void ISR_CODE IRQ_INT156_Null(void)
  */
 void ISR_CODE IRQ_INT157_ET3(void)
 {
+	CLEAR_MASK(IER19, Int_ET3Intr);
+	ISR19 = Int_ET3Intr;
+	ET3CNTLLR = 0x00;
+	ExternalTimerIRQ = 1;
 	Hook_IRQ_INT157_ET3();
 }
 
@@ -3751,239 +3543,239 @@ void ISR_CODE IRQ_INTxxx_Reserved(void)
  */
 const ISR_RODATA FUNCT_PTR_V_V IRQ_Service[] =
 {
-	IRQ_INT0_Null, //   INT0	Reserved
-	IRQ_INT1_WKO20, //   INT1	WUC interrupt WUI0
-	IRQ_INT2_KBCOBE, //   INT2	KBC output buffer empty interrupt
-	IRQ_INT3_PMCPMC1OBE, //   INT3	PMC output buffer empty interrupt
-	IRQ_INT4_SMBusD, //   INT4	SMBus D Interrupt
-	IRQ_INT5_WKINTAD, //   INT5	WUC interrupt (WU10 ~ WU15)(WU40~47)
-	IRQ_INT6_WKO23, //   INT6	WKO[23]
-	IRQ_INT7_PWM, //   INT7	PWM interrupt
+	IRQ_INT0_Null,						//   INT0	Reserved
+	IRQ_INT1_WKO20,						//   INT1	WUC interrupt WUI0
+	IRQ_INT2_KBCOBE,					//   INT2	KBC output buffer empty interrupt
+	IRQ_INT3_PMCPMC1OBE,				//   INT3	PMC output buffer empty interrupt
+	IRQ_INT4_SMBusD,					//   INT4	SMBus D Interrupt
+	IRQ_INT5_WKINTAD,					//   INT5	WUC interrupt (WU10 ~ WU15)(WU40~47)
+	IRQ_INT6_WKO23,						//   INT6	WKO[23]
+	IRQ_INT7_PWM,						//   INT7	PWM interrupt
 
-	IRQ_INT8_ADC, //   INT8  	ADC Interrupt
-	IRQ_INT9_SMBusA, //   INT9  	SMB0 Interrupt
-	IRQ_INT10_SMBusB, //   INT10 	SMB1 Interrupt
-	IRQ_INT11_KBMatrixScan, //   INT11 	Key matrix scan Int
-	IRQ_INT12_WKO26, //   INT12	WKO[26]
-	IRQ_INT13_WKINTC, //   INT13	WUC interrupt KSI wake-up (WU30~37)
-	IRQ_INT14_WKO25, //   INT14	WKO[25]
-	IRQ_INT15_CIR, //   INT15 	CIR interrupt
+	IRQ_INT8_ADC,						//   INT8  	ADC Interrupt
+	IRQ_INT9_SMBusA,					//   INT9  	SMB0 Interrupt
+	IRQ_INT10_SMBusB,					//   INT10 	SMB1 Interrupt
+	IRQ_INT11_KBMatrixScan,				//   INT11 	Key matrix scan Int
+	IRQ_INT12_WKO26,					//   INT12	WKO[26]
+	IRQ_INT13_WKINTC,					//   INT13	WUC interrupt KSI wake-up (WU30~37)
+	IRQ_INT14_WKO25,					//   INT14	WKO[25]
+	IRQ_INT15_CIR,						//   INT15 	CIR interrupt
 
-	IRQ_INT16_SMBusC, //   INT16	SMB2 Interrupt
-	IRQ_INT17_WKO24, //   INT17	WKO[24]
-	IRQ_INT18_Null, //   INT18  --
-	IRQ_INT19_Null, //   INT19  --
-	IRQ_INT20_PS2Interrupt0, //   INT20 	PS2 P0 Interrupt
-	IRQ_INT21_WKO22, //   INT21	WKO[22]
-	IRQ_INT22_SMFISemaphore, //   INT22  SMFI Semaphore Interrupt
-	IRQ_INT23_Null, //   INT23  --
+	IRQ_INT16_SMBusC,					//   INT16	SMB2 Interrupt
+	IRQ_INT17_WKO24,					//   INT17	WKO[24]
+	IRQ_INT18_Null,						//   INT18  --
+	IRQ_INT19_Null,						//   INT19  --
+	IRQ_INT20_PS2Interrupt0,			//   INT20 	PS2 P0 Interrupt
+	IRQ_INT21_WKO22,					//   INT21	WKO[22]									NEED TO CHECK
+	IRQ_INT22_SMFISemaphore,			//   INT22  SMFI Semaphore Interrupt
+	IRQ_INT23_Null,						//   INT23  --
 
-	IRQ_INT24_KBCIBF, //   INT24 	KBC input buffer empty interrupt
-	IRQ_INT25_PMCPMC1IBF, //   INT25 	PMC input buffer empty interrupt
-	IRQ_INT26_PMC2OBE, //   INT26  PMC2 Output Buffer Empty Intr.
-	IRQ_INT27_PMC2IBF, //   INT27  PMC2 Input Buffer Full Intr.
-	IRQ_INT28_GINTofGPD5, //   INT28  GINT from function 1 of GPD5
-	IRQ_INT29_Null, //   INT29  --
-	IRQ_INT30_ET1, //   INT30	External Timer 1 Interrupt
-	IRQ_INT31_WKO21, //   INT31		WKO[21]
+	IRQ_INT24_KBCIBF,					//   INT24 	KBC input buffer empty interrupt
+	IRQ_INT25_PMCPMC1IBF,				//   INT25 	PMC input buffer empty interrupt
+	IRQ_INT26_PMC2OBE,					//   INT26  PMC2 Output Buffer Empty Intr.
+	IRQ_INT27_PMC2IBF,					//   INT27  PMC2 Input Buffer Full Intr.
+	IRQ_INT28_GINTofGPD5,				//   INT28  GINT from function 1 of GPD5
+	IRQ_INT29_Null,						//   INT29  --
+	IRQ_INT30_ET1,						//   INT30	External Timer 1 Interrupt				NEED TO CHECK
+	IRQ_INT31_WKO21,					//   INT31	WKO[21]
 
-	IRQ_INT32_GPINT0, //   INT32  GPINT0
-	IRQ_INT33_GPINT1, //   INT33  GPINT1
-	IRQ_INT34_GPINT2, //   INT34  GPINT2
-	IRQ_INT35_GPINT3, //   INT35  GPINT3
-	IRQ_INT36_CIRGPINT, //   INT36  CIR GPINT
-	IRQ_INT37_SSPI, //   INT37  SSPI Interrupt
-	IRQ_INT38_UART1, //   INT38  UART1 Interrupt
-	IRQ_INT39_UART2, //   INT39  UART2 Interrupt
+	IRQ_INT32_GPINT0,					//   INT32  GPINT0
+	IRQ_INT33_GPINT1,					//   INT33  GPINT1
+	IRQ_INT34_GPINT2,					//   INT34  GPINT2
+	IRQ_INT35_GPINT3,					//   INT35  GPINT3
+	IRQ_INT36_CIRGPINT,					//   INT36  CIR GPINT
+	IRQ_INT37_SSPI,						//   INT37  SSPI Interrupt
+	IRQ_INT38_UART1,					//   INT38  UART1 Interrupt
+	IRQ_INT39_UART2,					//   INT39  UART2 Interrupt
 
-	IRQ_INT40_WKO50, //   INT40  WKO[50]
-	IRQ_INT41_WKO51, //   INT41  WKO[51]
-	IRQ_INT42_WKO52, //   INT42  WKO[52]
-	IRQ_INT43_WKO53, //   INT43  WKO[53]
-	IRQ_INT44_WKO54, //   INT44  WKO[54]
-	IRQ_INT45_WKO55, //   INT45  WKO[55]
-	IRQ_INT46_WKO56, //   INT46  WKO[56]
-	IRQ_INT47_WKO57, //   INT47  WKO[57]
+	IRQ_INT40_WKO50,					//   INT40  WKO[50]
+	IRQ_INT41_WKO51,					//   INT41  WKO[51]
+	IRQ_INT42_WKO52,					//   INT42  WKO[52]
+	IRQ_INT43_WKO53,					//   INT43  WKO[53]
+	IRQ_INT44_WKO54,					//   INT44  WKO[54]
+	IRQ_INT45_WKO55,					//   INT45  WKO[55]
+	IRQ_INT46_WKO56,					//   INT46  WKO[56]
+	IRQ_INT47_WKO57,					//   INT47  WKO[57]
 
-	IRQ_INT48_WKO60, //   INT48  WKO[60]
-	IRQ_INT49_WKO61, //   INT49  WKO[61]
-	IRQ_INT50_WKO62, //   INT50  WKO[62]
-	IRQ_INT51_WKO63, //   INT51  WKO[63]
-	IRQ_INT52_WKO64, //   INT52  WKO[64]
-	IRQ_INT53_WKO65, //   INT53  WKO[65]
-	IRQ_INT54_WKO66, //   INT54  WKO[66]
-	IRQ_INT55_WKO67, //   INT55  WKO[67]
+	IRQ_INT48_WKO60,					//   INT48  WKO[60]
+	IRQ_INT49_WKO61,					//   INT49  WKO[61]
+	IRQ_INT50_WKO62,					//   INT50  WKO[62]
+	IRQ_INT51_WKO63,					//   INT51  WKO[63]
+	IRQ_INT52_WKO64,					//   INT52  WKO[64]
+	IRQ_INT53_WKO65,					//   INT53  WKO[65]
+	IRQ_INT54_WKO66,					//   INT54  WKO[66]
+	IRQ_INT55_WKO67,					//   INT55  WKO[67]
 
-	IRQ_INT56_RTCTAlarm1,   //   INT56  RTCT Alarm1
-	IRQ_INT57_RTCTAlarm2,   //   INT57  RTCT Alarm2
-	IRQ_INT58_ET2, //   INT58  External Timer 2 Interrupt
-	IRQ_INT59_DeferredSPIInstruction, //   INT59  Deferred SPI Instruction
-	IRQ_INT60_Null, //   INT60  --
-	IRQ_INT61_Null, //   INT61  --
-	IRQ_INT62_Null, //   INT62  --
-	IRQ_INT63_Null, //   INT63  --
+	IRQ_INT56_RTCTAlarm1,				//   INT56  RTCT Alarm1
+	IRQ_INT57_RTCTAlarm2,				//   INT57  RTCT Alarm2
+	IRQ_INT58_ET2,						//   INT58  External Timer 2 Interrupt				NEED TO CHECK
+	IRQ_INT59_DeferredSPIInstruction,	//   INT59  Deferred SPI Instruction
+	IRQ_INT60_Null,						//   INT60  --
+	IRQ_INT61_Null,						//   INT61  --
+	IRQ_INT62_Null,						//   INT62  --
+	IRQ_INT63_Null,						//   INT63  --
 
-	IRQ_INT64_PMC2EXOBE, //   INT64  PMC2EX Output Buffer Empty Intr.
-	IRQ_INT65_PMC2EXIBF, //   INT65  PMC2EX Input Buffer Full Intr.
-	IRQ_INT66_PMC3OBE, //   INT66  PMC3 Output Buffer Empty Intr.
-	IRQ_INT67_PMC3IBF, //   INT67  PMC3 Input Buffer Full Intr.
-	IRQ_INT68_PMC4OBE, //   INT68  PMC4 Output Buffer Empty Intr.
-	IRQ_INT69_PMC4IBF, //   INT69  PMC4 Input Buffer Full Intr.
-	IRQ_INT70_Null, //   INT70  --
-	IRQ_INT71_I2BRAM, //   INT71  I2BRAM Interrupt
+	IRQ_INT64_PMC2EXOBE,				//   INT64  PMC2EX Output Buffer Empty Intr.
+	IRQ_INT65_PMC2EXIBF,				//   INT65  PMC2EX Input Buffer Full Intr.
+	IRQ_INT66_PMC3OBE,					//   INT66  PMC3 Output Buffer Empty Intr.
+	IRQ_INT67_PMC3IBF,					//   INT67  PMC3 Input Buffer Full Intr.
+	IRQ_INT68_PMC4OBE,					//   INT68  PMC4 Output Buffer Empty Intr.
+	IRQ_INT69_PMC4IBF,					//   INT69  PMC4 Input Buffer Full Intr.
+	IRQ_INT70_Null,						//   INT70  --
+	IRQ_INT71_I2BRAM,					//   INT71  I2BRAM Interrupt
 
-	IRQ_INT72_WKO70, //   INT72  WKO[70]
-	IRQ_INT73_WKO71, //   INT73  WKO[71]
-	IRQ_INT74_WKO72, //   INT74  WKO[72]
-	IRQ_INT75_WKO73, //   INT75  WKO[73]
-	IRQ_INT76_WKO74, //   INT76  WKO[74]
-	IRQ_INT77_WKO75, //   INT77  WKO[75]
-	IRQ_INT78_WKO76, //   INT78  WKO[76]
-	IRQ_INT79_WKO77, //   INT79  WKO[77]
+	IRQ_INT72_WKO70,					//   INT72  WKO[70]
+	IRQ_INT73_WKO71,					//   INT73  WKO[71]
+	IRQ_INT74_WKO72,					//   INT74  WKO[72]
+	IRQ_INT75_WKO73,					//   INT75  WKO[73]
+	IRQ_INT76_WKO74,					//   INT76  WKO[74]
+	IRQ_INT77_WKO75, 					//   INT77  WKO[75]
+	IRQ_INT78_WKO76,					//   INT78  WKO[76]
+	IRQ_INT79_WKO77,					//   INT79  WKO[77]
 
-	IRQ_INT80_Null, //   INT80  --
-	IRQ_INT81_SMBusClockHeld, //   INT81  SMBus clock held interrupt.
-	IRQ_INT82_CEC, //   INT82  CEC interrupt.
-	IRQ_INT83_H2RAMLPC, //   INT83  H2RAM LPC Trigger.
-	IRQ_INT84_KB_Valid, //   INT84  KB scan data valid int
-	IRQ_INT85_WKO88, //   INT85  WKO[88]
-	IRQ_INT86_WKO89, //   INT86  WKO[89]
-	IRQ_INT87_WKO90, //   INT87  WKO[90]
+	IRQ_INT80_Null,						//   INT80  --
+	IRQ_INT81_SMBusClockHeld,			//   INT81  SMBus clock held interrupt.
+	IRQ_INT82_CEC,						//   INT82  CEC interrupt.
+	IRQ_INT83_H2RAMLPC,					//   INT83  H2RAM LPC Trigger.
+	IRQ_INT84_KB_Valid,					//   INT84  KB scan data valid int
+	IRQ_INT85_WKO88,					//   INT85  WKO[88]
+	IRQ_INT86_WKO89,					//   INT86  WKO[89]
+	IRQ_INT87_WKO90,					//   INT87  WKO[90]
 
-	IRQ_INT88_WKO80, //   INT88  WKO[80]
-	IRQ_INT89_WKO81, //   INT89  WKO[81]
-	IRQ_INT90_WKO82, //   INT90  WKO[82]
-	IRQ_INT91_WKO83, //   INT91  WKO[83]
-	IRQ_INT92_WKO84, //   INT92  WKO[84]
-	IRQ_INT93_WKO85, //   INT93  WKO[85]
-	IRQ_INT94_WKO86, //   INT94  WKO[86]
-	IRQ_INT95_WKO87, //   INT95  WKO[87]
+	IRQ_INT88_WKO80,					//   INT88  WKO[80]
+	IRQ_INT89_WKO81,					//   INT89  WKO[81]
+	IRQ_INT90_WKO82,					//   INT90  WKO[82]
+	IRQ_INT91_WKO83,					//   INT91  WKO[83]
+	IRQ_INT92_WKO84,					//   INT92  WKO[84]
+	IRQ_INT93_WKO85,					//   INT93  WKO[85]
+	IRQ_INT94_WKO86,					//   INT94  WKO[86]
+	IRQ_INT95_WKO87,					//   INT95  WKO[87]
 
-	IRQ_INT96_WKO91, //   INT96  WKO[91]
-	IRQ_INT97_WKO92, //   INT97  WKO[92]
-	IRQ_INT98_WKO93, //   INT98  WKO[93]
-	IRQ_INT99_WKO94, //   INT99  WKO[94]
-	IRQ_INT100_WKO95, //   INT100 WKO[95]
-	IRQ_INT101_WKO96, //   INT101 WKO[96]
-	IRQ_INT102_WKO97, //   INT102 WKO[97]
-	IRQ_INT103_WKO98, //   INT103 WKO[98]
+	IRQ_INT96_WKO91,					//   INT96  WKO[91]
+	IRQ_INT97_WKO92,					//   INT97  WKO[92]
+	IRQ_INT98_WKO93,					//   INT98  WKO[93]
+	IRQ_INT99_WKO94,					//   INT99  WKO[94]
+	IRQ_INT100_WKO95,					//   INT100 WKO[95]
+	IRQ_INT101_WKO96,					//   INT101 WKO[96]
+	IRQ_INT102_WKO97,					//   INT102 WKO[97]
+	IRQ_INT103_WKO98,					//   INT103 WKO[98]
 
-	IRQ_INT104_WKO99, //   INT104 WKO[99]
-	IRQ_INT105_WKO100, //   INT105 WKO[100]
-	IRQ_INT106_WKO101, //   INT106 WKO[101]
-	IRQ_INT107_WKO102, //   INT107 WKO[102]
-	IRQ_INT108_WKO103, //   INT108 WKO[103]
-	IRQ_INT109_WKO104, //   INT109 WKO[104]
-	IRQ_INT110_WKO105, //   INT110 WKO[105]
-	IRQ_INT111_WKO106, //   INT111 WKO[106]
+	IRQ_INT104_WKO99,					//   INT104 WKO[99]
+	IRQ_INT105_WKO100,					//   INT105 WKO[100]
+	IRQ_INT106_WKO101,					//   INT106 WKO[101]
+	IRQ_INT107_WKO102,					//   INT107 WKO[102]
+	IRQ_INT108_WKO103,					//   INT108 WKO[103]
+	IRQ_INT109_WKO104,					//   INT109 WKO[104]
+	IRQ_INT110_WKO105,					//   INT110 WKO[105]
+	IRQ_INT111_WKO106,					//   INT111 WKO[106]
 
-	IRQ_INT112_WKO107, //   INT112 WKO[107]
-	IRQ_INT113_WKO108, //   INT113 WKO[108]
-	IRQ_INT114_WKO109, //   INT114 WKO[109]
-	IRQ_INT115_WKO110, //   INT115 WKO[110]
-	IRQ_INT116_WKO111, //   INT116 WKO[111]
-	IRQ_INT117_WKO112, //   INT117 WKO[112]
-	IRQ_INT118_WKO113, //   INT118 WKO[113]
-	IRQ_INT119_WKO114, //   INT119 WKO[114]
+	IRQ_INT112_WKO107,					//   INT112 WKO[107]
+	IRQ_INT113_WKO108,					//   INT113 WKO[108]
+	IRQ_INT114_WKO109,					//   INT114 WKO[109]
+	IRQ_INT115_WKO110,					//   INT115 WKO[110]
+	IRQ_INT116_WKO111,					//   INT116 WKO[111]
+	IRQ_INT117_WKO112,					//   INT117 WKO[112]
+	IRQ_INT118_WKO113,					//   INT118 WKO[113]
+	IRQ_INT119_WKO114,					//   INT119 WKO[114]
 
-	IRQ_INT120_WKO115, //   INT120 WKO[115]
-	IRQ_INT121_WKO116, //   INT121 WKO[116]
-	IRQ_INT122_WKO117, //   INT122 WKO[117]
-	IRQ_INT123_WKO118, //   INT123 WKO[118]
-	IRQ_INT124_WKO119, //   INT124 WKO[119]
-	IRQ_INT125_WKO120, //   INT125 WKO[120]
-	IRQ_INT126_WKO121, //   INT126 WKO[121]
-	IRQ_INT127_WKO122, //   INT127 WKO[122]
+	IRQ_INT120_WKO115,					//   INT120 WKO[115]
+	IRQ_INT121_WKO116,					//   INT121 WKO[116]
+	IRQ_INT122_WKO117,					//   INT122 WKO[117]
+	IRQ_INT123_WKO118,					//   INT123 WKO[118]
+	IRQ_INT124_WKO119,					//   INT124 WKO[119]
+	IRQ_INT125_WKO120,					//   INT125 WKO[120]
+	IRQ_INT126_WKO121,					//   INT126 WKO[121]
+	IRQ_INT127_WKO122,					//   INT127 WKO[122]
 
-	IRQ_INT128_WKO128, //   INT128 WKO[128]
-	IRQ_INT129_WKO129, //   INT129 WKO[129]
-	IRQ_INT130_WKO130, //   INT130 WKO[130]
-	IRQ_INT131_WKO131, //   INT131 WKO[131]
-	IRQ_INT132_WKO132, //   INT132 WKO[132]
-	IRQ_INT133_WKO133, //   INT133 WKO[133]
-	IRQ_INT134_WKO134, //   INT134 WKO[134]
-	IRQ_INT135_WKO135, //   INT134 WKO[135]
+	IRQ_INT128_WKO128,					//   INT128 WKO[128]
+	IRQ_INT129_WKO129,					//   INT129 WKO[129]
+	IRQ_INT130_WKO130,					//   INT130 WKO[130]
+	IRQ_INT131_WKO131,					//   INT131 WKO[131]
+	IRQ_INT132_WKO132,					//   INT132 WKO[132]
+	IRQ_INT133_WKO133,					//   INT133 WKO[133]
+	IRQ_INT134_WKO134,					//   INT134 WKO[134]
+	IRQ_INT135_WKO135,					//   INT134 WKO[135]
 
-	IRQ_INT136_WKO136, //   INT134 WKO[136]
-	IRQ_INT137_WKO137, //   INT134 WKO[137]
-	IRQ_INT138_WKO138, //   INT134 WKO[138]
-	IRQ_INT139_WKO139, //   INT134 WKO[139]
-	IRQ_INT140_WKO140, //   INT134 WKO[140]
-	IRQ_INT141_WKO141, //   INT134 WKO[141]
-	IRQ_INT142_WKO142, //   INT134 WKO[142]
-	IRQ_INT143_Null, //   INT143 --
+	IRQ_INT136_WKO136,					//   INT134 WKO[136]
+	IRQ_INT137_WKO137,					//   INT134 WKO[137]
+	IRQ_INT138_WKO138,					//   INT134 WKO[138]
+	IRQ_INT139_WKO139,					//   INT134 WKO[139]
+	IRQ_INT140_WKO140,					//   INT134 WKO[140]
+	IRQ_INT141_WKO141,					//   INT134 WKO[141]
+	IRQ_INT142_WKO142,					//   INT134 WKO[142]
+	IRQ_INT143_Null,					//   INT143 --
 
-	IRQ_INT144_WKO123, //   INT144 WKO[123]
-	IRQ_INT145_WKO124, //   INT145 WKO[124]
-	IRQ_INT146_WKO125, //   INT146 WKO[125]
-	IRQ_INT147_WKO126, //   INT147 WKO[126]
-	IRQ_INT148_WKO127, //   INT148 WKO[127]
-	IRQ_INT149_PMC5OBE, //   INT149 PMC5 output buffer empty interrupt.
-	IRQ_INT150_PMC5IBF, //   INT150 PMC5 input buffer full interrupt.
-	IRQ_INT151_VCI, //   INT151 Voltage comparator interrupt.
+	IRQ_INT144_WKO123,					//   INT144 WKO[123]
+	IRQ_INT145_WKO124,					//   INT145 WKO[124]
+	IRQ_INT146_WKO125,					//   INT146 WKO[125]
+	IRQ_INT147_WKO126,					//   INT147 WKO[126]
+	IRQ_INT148_WKO127,					//   INT148 WKO[127]
+	IRQ_INT149_PMC5OBE,					//   INT149 PMC5 output buffer empty interrupt.
+	IRQ_INT150_PMC5IBF,					//   INT150 PMC5 input buffer full interrupt.
+	IRQ_INT151_VCI,						//   INT151 Voltage comparator interrupt.
 
-	IRQ_INT152_PECI, //   INT152 PECI
-	IRQ_INT153_eSPI, //   INT153 eSPI
-	IRQ_INT154_eSPIVW, //   INT154 eSPI_VW
-	IRQ_INT155_P80P81, //   INT155 P80/P81
-	IRQ_INT156_Null, //   INT156 --
-	IRQ_INT157_ET3, //   INT157 External Timer 3 Interrupt
-	IRQ_INT158_SW, //   INT158 SoftWare
-	IRQ_INT159_PLL, //   INT159 PLL Frequency Change Event
+	IRQ_INT152_PECI,					//   INT152 PECI
+	IRQ_INT153_eSPI,					//   INT153 eSPI
+	IRQ_INT154_eSPIVW,					//   INT154 eSPI_VW
+	IRQ_INT155_P80P81,					//   INT155 P80/P81
+	IRQ_INT156_Null,					//   INT156 --
+	IRQ_INT157_ET3,						//   INT157 External Timer 3 Interrupt
+	IRQ_INT158_SW,						//   INT158 SoftWare
+	IRQ_INT159_PLL,						//   INT159 PLL Frequency Change Event
 
-	IRQ_INT160_SMBusE, //   INT160 SMBus E Interrupt
-	IRQ_INT161_SMBusF, //   INT161 SMBus F Interrupt
-	IRQ_INT162_Crypto, //   INT162 Crypto
-	IRQ_INT163_WKO40, //   INT163 WKO[40]
-	IRQ_INT164_Null, //   INT164 --
-	IRQ_INT165_Null, //   INT165 --
-	IRQ_INT166_WKO45, //   INT166 WKO[45]
-	IRQ_INT167_Null, //   INT167 --
+	IRQ_INT160_SMBusE,					//   INT160 SMBus E Interrupt
+	IRQ_INT161_SMBusF,					//   INT161 SMBus F Interrupt
+	IRQ_INT162_Crypto,					//   INT162 Crypto
+	IRQ_INT163_WKO40,					//   INT163 WKO[40]
+	IRQ_INT164_Null,					//   INT164 --
+	IRQ_INT165_Null,					//   INT165 --
+	IRQ_INT166_WKO45,					//   INT166 WKO[45]
+	IRQ_INT167_Null,					//   INT167 --
 
-	IRQ_INT168_WKO46, //   INT168 WKO[46]
-	IRQ_INT169_Null, //   INT169 --
-	IRQ_INT170_WKO144, //   INT170 WKO[144]
-	IRQ_INT171_WKO145, //   INT171 WKO[145]
-	IRQ_INT172_WKO146, //   INT172 WKO[146]
-	IRQ_INT173_WKO147, //   INT173 WKO[147]
-	IRQ_INT174_Debug_UART, //   INT174 Debug UART
-	IRQ_INT175_ET4, //   INT175 External Timer 4 Interrupt
+	IRQ_INT168_WKO46,					//   INT168 WKO[46]
+	IRQ_INT169_Null,					//   INT169 --
+	IRQ_INT170_WKO144,					//   INT170 WKO[144]
+	IRQ_INT171_WKO145,					//   INT171 WKO[145]
+	IRQ_INT172_WKO146,					//   INT172 WKO[146]
+	IRQ_INT173_WKO147,					//   INT173 WKO[147]
+	IRQ_INT174_Debug_UART,				//   INT174 Debug UART
+	IRQ_INT175_ET4,						//   INT175 External Timer 4 Interrupt
 
-	IRQ_INT176_WKO148, //   INT176 WKO[148]
-	IRQ_INT177_WKO149, //   INT177 WKO[149]
-	IRQ_INT178_WKO150, //   INT178 WKO[150]
-	IRQ_INT179_WKO151, //   INT179 WKO[151]
-	IRQ_INT180_I3C_Master1, //   INT180 I3C Master 1
-	IRQ_INT181_I3C_Master2, //   INT181 I3C Master 2
-	IRQ_INT182_I3C_Slave1, //   INT182 I3C Slave 1
-	IRQ_INT183_I3C_Slave2, //   INT183 I3C Slave 2
+	IRQ_INT176_WKO148,					//   INT176 WKO[148]
+	IRQ_INT177_WKO149,					//   INT177 WKO[149]
+	IRQ_INT178_WKO150,					//   INT178 WKO[150]
+	IRQ_INT179_WKO151,					//   INT179 WKO[151]
+	IRQ_INT180_I3C_Master1,				//   INT180 I3C Master 1
+	IRQ_INT181_I3C_Master2,				//   INT181 I3C Master 2
+	IRQ_INT182_I3C_Slave1,				//   INT182 I3C Slave 1
+	IRQ_INT183_I3C_Slave2,				//   INT183 I3C Slave 2
 
-	IRQ_INT184_USB, //   INT184 USB
-	IRQ_INT185_USB_WDT, //   INT185 USB WDT
-	IRQ_INT186_WKO152, //   INT186 WKO[152]
-	IRQ_INT187_WKO153, //   INT187 WKO[153]
-	IRQ_INT188_WKO154, //   INT188 WKO[154]
-	IRQ_INT189_WKO155, //   INT189 WKO[155]
-	IRQ_INT190_WKO156, //   INT190 WKO[156]
-	IRQ_INT191_WKO157, //   INT191 WKO[157]
+	IRQ_INT184_USB,						//   INT184 USB
+	IRQ_INT185_USB_WDT,					//   INT185 USB WDT
+	IRQ_INT186_WKO152,					//   INT186 WKO[152]
+	IRQ_INT187_WKO153,					//   INT187 WKO[153]
+	IRQ_INT188_WKO154,					//   INT188 WKO[154]
+	IRQ_INT189_WKO155,					//   INT189 WKO[155]
+	IRQ_INT190_WKO156,					//   INT190 WKO[156]
+	IRQ_INT191_WKO157,					//   INT191 WKO[157]
 
-	IRQ_INT192_WKO158, //   INT192 WKO[158]
-	IRQ_INT193_WKO159, //   INT193 WKO[159]
-	IRQ_INT194_WKO160, //   INT194 WKO[160]
-	IRQ_INT195_WKO161, //   INT195 WKO[161]
-	IRQ_INT196_Null, //   INT196 --
-	IRQ_INT197_Null, //   INT197 --
-	IRQ_INT198_Null, //   INT198 --
-	IRQ_INT199_Null, //   INT199 --
+	IRQ_INT192_WKO158,					//   INT192 WKO[158]
+	IRQ_INT193_WKO159,					//   INT193 WKO[159]
+	IRQ_INT194_WKO160,					//   INT194 WKO[160]
+	IRQ_INT195_WKO161,					//   INT195 WKO[161]
+	IRQ_INT196_Null,					//   INT196 --
+	IRQ_INT197_Null,					//   INT197 --
+	IRQ_INT198_Null,					//   INT198 --
+	IRQ_INT199_Null,					//   INT199 --
 
-	IRQ_INT200_Null, //   INT200 --
-	IRQ_INT201_Null, //   INT201 --
-	IRQ_INT202_PMU_Calibration, //   INT202 PMU Calibration
-	IRQ_INT203_SMB_SlaveC, //   INT203 SMB_SlaveC
-	IRQ_INT204_SMB_SlaveB, //   INT204 SMB_SlaveB
-	IRQ_INT205_SMB_SlaveA, //   INT205 SMB_SlaveA
-	IRQ_INT206_Null, //   INT206 --
-	IRQ_INT207_Null, //   INT207 --
+	IRQ_INT200_Null,					//   INT200 --
+	IRQ_INT201_Null,					//   INT201 --
+	IRQ_INT202_PMU_Calibration,			//   INT202 PMU Calibration
+	IRQ_INT203_SMB_SlaveC,				//   INT203 SMB_SlaveC
+	IRQ_INT204_SMB_SlaveB,				//   INT204 SMB_SlaveB
+	IRQ_INT205_SMB_SlaveA,				//   INT205 SMB_SlaveA
+	IRQ_INT206_Null,					//   INT206 --
+	IRQ_INT207_Null,					//   INT207 --
 };
 
 /**

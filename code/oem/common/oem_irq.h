@@ -133,7 +133,7 @@ extern void Hook_IRQ_INT80_Null(void);
 extern void Hook_IRQ_INT81_SMBusClockHeld(void);
 extern void Hook_IRQ_INT82_CEC(void);
 extern void Hook_IRQ_INT83_H2RAMLPC(void);
-extern void Hook_IRQ_INT84_Null(void);
+extern void Hook_IRQ_INT84_KB_Valid(void);
 extern void Hook_IRQ_INT85_WKO88(void);
 extern void Hook_IRQ_INT86_WKO89(void);
 extern void Hook_IRQ_INT87_WKO90(void);
