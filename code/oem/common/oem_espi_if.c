@@ -156,19 +156,19 @@ BYTE EC_Chk_eSPI_BootLoad(void)
  */
 void EC_Chk_eSPI_Pltrst(void)
 {
-	if (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST))
+	if (IS_MASK_CLEAR(VWIDX3, F_IDX3_PLTRST))
 	{
-		if (IS_MASK_CLEAR(u8ESPI_Status,VM_PLTRST_LOW))
+		if (IS_MASK_CLEAR(u8ESPI_Status, VM_PLTRST_LOW))
 		{
-			SET_MASK(u8ESPI_Status,VM_PLTRST_LOW);
+			SET_MASK(u8ESPI_Status, VM_PLTRST_LOW);
 		}
 	}
 	else
 	{
-		if (IS_MASK_SET(u8ESPI_Status,VM_PLTRST_LOW))
+		if (IS_MASK_SET(u8ESPI_Status, VM_PLTRST_LOW))
 		{
-			CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
-			SET_MASK(u8EVT_Status1,LPCReset);
+			CLEAR_MASK(u8ESPI_Status, VM_PLTRST_LOW);
+			SET_MASK(u8EVT_Status1, LPCReset);
 		}
 	}
 }

@@ -213,22 +213,27 @@
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT  	TRUE
 		#define VW_SCI_SMI_SUPPORT			TRUE
+		#define VW_PLTRST_SUPPORT			TRUE
 		#define PECI_OVER_ESPI_SUPPORT
 	#else
 		#define ESPI_INTERFACE_SUPPORT  FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
+		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERNSTANDBY_S3
-	#define AMD_STT_V20       			/* Define : Support System Temperature Tracking */
+	#define AMD_STT_V20
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
 		#define VW_SCI_SMI_SUPPORT		FALSE
+		#define VW_PLTRST_SUPPORT		TRUE
 	#else
 		#define ESPI_INTERFACE_SUPPORT	FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
+		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
+	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
@@ -386,15 +391,16 @@
 #define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
 
 #ifdef CONFIG_ESPI_INTERFACE
-	#define LPCRST_WUI4_Support   	    FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#if (VW_PLTRST_SUPPORT)
+		#define LPCRST_WUI4_Support   	    FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+		#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+	#else
+		#define LPCRST_WUI4_Support 		TRUE	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+		#define PLTRST_WUI63_Support		FALSE	// True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+	#endif
 #else
 	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
-#endif
-
-#ifdef CONFIG_ESPI_INTERFACE
 	#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
-#else
-	#define PLTRST_WUI63_Support   	    FALSE
 #endif
 
 #define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode

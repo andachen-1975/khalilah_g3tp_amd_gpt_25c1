@@ -111,7 +111,9 @@ void Hook_Timer1msEvent(UINT8 EventId)
 
 	if (SystemIsS0)
 	{
+#if (VW_PLTRST_SUPPORT)
 		EC_Chk_eSPI_Pltrst();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 		ApuEspiSocInZx();				/* ENABLE : need run time update status */
 #endif
