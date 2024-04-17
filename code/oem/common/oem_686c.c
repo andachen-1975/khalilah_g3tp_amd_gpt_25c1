@@ -472,10 +472,10 @@ void PM2_Cmd_70(void)
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* Enable TP wake */
-		TP_EN_OFF_High();
+		TP_DISABLE_OFF();
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -494,10 +494,10 @@ void PM2_Cmd_71(void)
 		LID_CONTROL_Close();
 		/*Set the LID status is close. */
 		SET_MASK(u8Event_Status,evt_lid);
-		TS_ON_OFF();
+		TS_PWR_OFF();
 		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* disable TP */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 1: already send disable scan code. */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -508,10 +508,10 @@ void PM2_Cmd_71(void)
 		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8Event_Status,evt_lid_quick);
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 		/* enable TP wake */
-		TP_EN_OFF_High();
+		TP_DISABLE_OFF();
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -1465,6 +1465,39 @@ void PM2_Cmd_B6Data(void)
 }
 
 /*
+ * Command B7H :  For control GPU GC6 power
+ * Data : 	0x00 : Turn Off GPU Power
+ * 			0x01 : Turn On GPU Power
+ */
+void PM2_Cmd_B7(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xB6);
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_B7Data(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (PM2DataCount == 0)
+	{
+		if (PM2Data[0])
+		{
+			GC6_MS_EN_ON();
+			CLEAR_MASK(u8System_Flag1,nv_gc6_pwroff);
+		}
+		else
+		{
+			GC6_MS_EN_OFF();
+			SET_MASK(u8System_Flag1,nv_gc6_pwroff);
+		}
+	}
+
+#endif
+}
+
+/*
  * Handle 68/6C command Cx for MCU firmware update
  */
 
@@ -1510,7 +1543,7 @@ void PM2_Cmd_DE(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
-	TS_ON_OFF();
+	TS_PWR_OFF();
 	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
@@ -1521,7 +1554,7 @@ void PM2_Cmd_DF(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
-	TS_ON_ON();
+	TS_PWR_ON();
 	SET_MASK(u8Platform_Ctrl,touch_screem_en);
 }
 
@@ -1740,6 +1773,10 @@ void Hook_68Port(UINT8 pPM2Cmd)
 
 	case 0xB6:
 		PM2_Cmd_B6Data();
+		break;
+
+	case 0xB7:
+		PM2_Cmd_B7Data();
 		break;
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
@@ -2004,6 +2041,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xB6:
 		PM2_Cmd_B6();
+		break;
+
+	case 0xB7:
+		PM2_Cmd_B7();
 		break;
 
 	case 0xC0:

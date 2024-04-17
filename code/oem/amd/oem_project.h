@@ -58,7 +58,7 @@
 
 #define HP_GAMING_MODEL				FALSE	//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
-
+#define HP_OMEN_OGH					FALSE
 
 #define CONFIG_ESPI_INTERFACE
 
@@ -594,6 +594,23 @@
 #endif
 
 #define CC_LOGIC_SUPPORT				FALSE		// Ture : support CC logic (TPS25810, TypeC DFT controller)
+
+//-----------------------------------------------------------------------------
+// Other
+//-----------------------------------------------------------------------------
+#define SUPPORT_ADP_45W		TRUE	// Platform support 45W adapter
+#define SUPPORT_ADP_65W		TRUE	// Platform support 65W adapter
+#define SUPPORT_ADP_90W		FALSE	// Platform support 90W adapter
+#define SUPPORT_ADP_120W	FALSE	// Platform support 120W adapter
+#define SUPPORT_ADP_135W	FALSE	// Platform support 135W adapter
+#define SUPPORT_ADP_150W	FALSE	// Platform support 150W adapter
+#define SUPPORT_ADP_180W	FALSE	// Platform support 180W adapter
+#define SUPPORT_ADP_200W	FALSE	// Platform support 200W adapter
+#define SUPPORT_ADP_230W    FALSE	// Platform support 230W adapter
+#define SUPPORT_ADP_330W	FALSE	// Platform support 330W adapter
+
+#define SATColNum			5	// The Column Number of SmartAdapterTab
+
 //
 //-----------------------------------------------------------------------------
 // Other

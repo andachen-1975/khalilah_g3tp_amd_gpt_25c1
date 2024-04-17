@@ -54,6 +54,7 @@ const pPD_ID_DATA WATT_PD_ID_TBL[] =
 	/*05*/	{	PD_65W_L,		PD_65W_H,		ADP_PD_65W,			},
 	/*06*/	{	PD_90W_L,		PD_90W_H,		ADP_PD_90W,			},
 	/*07*/	{	PD_100W_L,		PD_100W_H,		ADP_PD_100W,		},
+	/*08*/	{	PD_140W_L,		PD_140W_H,		ADP_PD_140W,		},
 };
 
 /*
@@ -144,7 +145,7 @@ void ConfigACIn(void)
 		SetPECIPowerCtrlStep(PECI_Step_WritePL1);
 	}
 
-#endif
+#endif	/* Enf of PECI_SUPPORT */
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
@@ -160,7 +161,7 @@ void ConfigACIn(void)
 
 #else
 	SetBarrelAdpOCP();
-#endif
+#endif	/* End of PD Charger Support */
 	/* For SMBUS_2ST_SUPPORT */
 	ClearSystemIBuffer();
 #if (BAT_CHARGER_SUPPORT)
@@ -169,16 +170,9 @@ void ConfigACIn(void)
 	ChargerManager();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	u8DPLX_BatOtp_Max = 5;
-	u8DPLX_BatOtp_Now = 0;
-	u8DPLX_BatOtp_Min = 0;
-#if (HP_BLTE_BEHAVIOR)
-	u8DPLX_BatLtOtp_Max = 0;
-	u8DPLX_BatLtOtp_Now = 0;
-	u8DPLX_BatLtOtp_Min = 0;
-#endif
-	SetupSystemPowerState(PState_ACIn);
-	OcpLevelService(DPL1_UpdateCurrPS);
+	AmdLoadDPL1PState(ps_clear);
+	AmdSetSystemPowerState(PState_ACIn);
+	AmdOcpLevelService(DPL1_UpdateCurrPS);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
@@ -244,7 +238,7 @@ void ConfigACOut(void)
 	u8Smart_Adapter_Id = No_ADP;            		/* reset Adapter ID */
 	u8Smart_Adpater_Status = ADP_WMI_Unknow;
 	CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
-	CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);         	/* clear force discharge flag */
+	CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);    /* clear force discharge flag */
 	CLEAR_MASK(u8BAT1_Ctrl1, mpm_stop_chg);
 	CLEAR_MASK(u8BAT1_Ctrl3, bat_otp);      		/* New battery OTP */
 	/* reset charging control flow */
@@ -265,16 +259,9 @@ void ConfigACOut(void)
 #endif
 	ClearSystemIBuffer();
 #if (PLATFORM_ID == AMD_PLATFORM)
-	u8DPLX_BatOtp_Max = 5;
-	u8DPLX_BatOtp_Now = 0;
-	u8DPLX_BatOtp_Min = 0;
-#if (HP_BLTE_BEHAVIOR)
-	u8DPLX_BatLtOtp_Max = 0;
-	u8DPLX_BatLtOtp_Now = 0;
-	u8DPLX_BatLtOtp_Min = 0;
-#endif
-	SetupSystemPowerState(PState_ACOut);
-	OcpLevelService(DPL1_UpdateCurrPS);
+	AmdLoadDPL1PState(ps_clear);
+	AmdSetSystemPowerState(PState_ACOut);
+	AmdOcpLevelService(DPL1_UpdateCurrPS);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
@@ -437,8 +424,8 @@ void SetACOnLine(void)
 	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 	{
 		SET_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
-		SetupSystemPowerState(PState_ACIn);
-		OcpLevelService(DPL1_UpdateCurrPS);
+		AmdSetSystemPowerState(PState_ACIn);
+		AmdOcpLevelService(DPL1_UpdateCurrPS);
 	}
 
 #endif
@@ -457,8 +444,8 @@ void SetACOffLine(void)
 	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
 	{
 		CLEAR_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
-		SetupSystemPowerState(PState_ACOut);
-		OcpLevelService(DPL1_UpdateCurrPS);
+		AmdSetSystemPowerState(PState_ACOut);
+		AmdOcpLevelService(DPL1_UpdateCurrPS);
 	}
 
 #endif
@@ -660,7 +647,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 	resault = 0x00;
 	ada = 0;
 
-	if (Read_BarrelACIN())
+	if (Read_Barrel_In())
 	{
 		adp_watt = u16Barrel_Watt;
 		ada = 1;
@@ -700,7 +687,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 
 			break;
 
-		case (System_135W << 4):	/* X38C 150W */
+		case (System_100W << 4):	/* X38C 150W */
 			if (adp_watt >= (65*2))
 			{
 				resault = 0;

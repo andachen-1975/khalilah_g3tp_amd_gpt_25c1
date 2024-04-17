@@ -30,11 +30,11 @@
  *      If the project doesn't use the channel. Please mark the define.
  */
 
-//#define FixCh0        ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable) */
+#define FixCh0        	ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable) */
 #define FixCh1          ADCChannel_1    /* Save to u16Fix_Avg_ADC1  (switchable) */
 #define FixCh2          ADCChannel_2    /* Save to u16Fix_Avg_ADC2  (switchable) AD_TYPE */
-//#define FixCh3        ADCChannel_3    /* Save to u16Fix_Avg_ADC3  (switchable) */
-//#define FixCh4                          /* only for ADC channel 4 (Fixed) THERMISTOR2 */
+#define FixCh3        	ADCChannel_3    /* Save to u16Fix_Avg_ADC3  (switchable) */
+#define FixCh4                          /* only for ADC channel 4 (Fixed) THERMISTOR2 */
 #define FixCh5                          /* only for ADC channel 5 (Fixed) THERMISTOR1 */
 #define FixCh6                          /* only for ADC channel 6 (Fixed) THERMISTOR_SHDN */
 #define FixCh7                          /* only for ADC channel 7 (Fixed) SYS_I */
@@ -42,15 +42,16 @@
 /*
  * ADC input
  */
+#define Read_KBZoneLED				u16Fix_Avg_ADC0
 #define Read_AD_TYPE()				u16Fix_Avg_ADC1 	/* AD_TYPE (aka Smart Adapter ID) */
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* ADAPTER_SEL_EC/BOARD_ID_EC (aka EC Board ID) */
 //#define Read_AD_AIR()     		u16Fix_Avg_ADC3
-#define Read_BAT_I()				u16Fix_Avg_ADC4 	/* BAT_I for ISL95522AHRZ-T */
+#define Read_BAT_I()				u16Fix_Avg_ADC3 	/* BAT_I for ISL95522AHRZ-T */
 
 #if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
 	#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* Thermistor_Ambient (ADC0) */
 #else
-	#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
+	#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC4	  	/* THRM_MOINTOR2 (ADC4) */
 #endif
 
 #define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5	/* THRM_MOINTOR1 (ADC5)		TM5400 */

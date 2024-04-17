@@ -422,7 +422,7 @@ void PF_LANPOWER_ON(void)
  */
 void PF_USB_ON(void)
 {
-	USBPW_ON_HI();
+	USB_PWR_ON();
 	USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 	TYPEA_SEL_LO(); // ILIM_SEL as High
@@ -474,7 +474,7 @@ UINT8 PF_USB_OFF(void)
 			OEM_USBPS_CONTROL(USBMode_DCPWAKE);
 #else
 			// Non-USB charge function!!
-			USBPW_ON_HI();
+			USB_PWR_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
@@ -489,7 +489,7 @@ UINT8 PF_USB_OFF(void)
 #if (EC_USB_CHARGER)
 
 			/* DC Mode */
-			//USBPW_ON_HI();            // legacy USB port
+			//USB_PWR_ON();            // legacy USB port
 			if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
 			{
 				OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -501,7 +501,7 @@ UINT8 PF_USB_OFF(void)
 
 #else
 			/* Non-USB charge function!! */
-			USBPW_ON_LO();
+			USB_PWR_OFF();
 			USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO();// ILIM_SEL as High
@@ -517,7 +517,7 @@ UINT8 PF_USB_OFF(void)
 	{
 #if (!EC_USB_CHARGER)
 		// Non-USB charge function!!
-		USBPW_ON_LO();            // legacy USB port
+		USB_PWR_OFF();            // legacy USB port
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -736,7 +736,7 @@ UINT8 G3_Pch_Power_Off(void)
 {
 	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
-		SLP_SUS_ON_OFF();
+		SLP_SUSON_OFF();
 		MRESET_ON();
 		DPWROK_EC_OFF();
 		BAT_LOW_LOW();
@@ -864,7 +864,7 @@ UINT8 S5_Pch_Gpio_PwrSw(void)
 		/*
 		 * Turn off USB port power plan!!
 		 */
-		USBPW_ON_LO();
+		USB_PWR_OFF();
 		PWRSEQ_RamDebug(0x10);
 	}
 
@@ -953,7 +953,7 @@ UINT8 S5_Get_Pch_SLP_SUS(void)
 	{
 		if (!Read_SLP_SUS())    	/* Low Active */
 		{
-			SLP_SUS_ON_ON();
+			SLP_SUSON_ON();
 			MRESET_ON();
 			PWRSEQ_RamDebug(0x15);
 
@@ -991,7 +991,7 @@ UINT8 PF_Read_1_5PWRGD(void)
 		RSMRST_OFF();
 		PWRSEQ_RamDebug(0x19);
 #if (IO8013_SUPPORT)
-		IOExtender_McuRst_Off();
+		IO_MCU_RST_OFF();
 #endif
 		return (1);
 	}
@@ -1404,7 +1404,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
  */
 UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 {
-	SLP_SUS_ON_OFF();
+	SLP_SUSON_OFF();
 	DPWROK_EC_OFF();
 	Delay1MS(2);
 	S5_OFF();
@@ -1433,7 +1433,7 @@ UINT8 PF_S5_WAIT_SLP_SUS(void)
  */
 UINT8 PF_S5_SLP_SUS_ON_ON(void)
 {
-	SLP_SUS_ON_ON();
+	SLP_SUSON_ON();
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
@@ -1527,7 +1527,7 @@ void OEM_SX_S0CommVar(void)
 	HpOghInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_SxS0);
+	AmdSetSystemPowerState(PState_SxS0);
 #endif
 	/*
 	 * Configure Thermal Table
@@ -1631,7 +1631,7 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 	{
 		/* Lid is open */
-		TP_EN_OFF_High();                    	//enable TP wake
+		TP_DISABLE_OFF();                    	//enable TP wake
 		CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);    	//0: already send
 	}
@@ -1664,7 +1664,7 @@ void OEM_SX_S0CommVar(void)
 
 #endif
 #if (IO8013_SUPPORT)
-	IOExtender_McuRst_Off();
+	IO_MCU_RST_OFF();
 #endif
 }
 
@@ -2016,7 +2016,7 @@ UINT8 S0_S5Variable(void)
 
 #endif
 	Led_Data = 0;
-	TP_EN_OFF_Low();                        // Disable T/P
+	TP_DISABLE_ON();                        // Disable T/P
 #if (ESPI_INTERFACE_SUPPORT)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
@@ -2026,13 +2026,13 @@ UINT8 S0_S5Variable(void)
 	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_S0S5);
+	AmdSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
 #endif
 #if (IO8013_SUPPORT)
-	IOExtender_McuRst_On();
+	IO_MCU_RST_ON();
 #endif
 #if AMD_MUX_ERROR_SUPPORT
 	// Do error handle each time of S4/S5.
@@ -3837,7 +3837,7 @@ void Thermistor62368Protection_Enter_S4(void)
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
-	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
+	if (GetIec62368ValidProject())
 	{
 		return;
 	}
@@ -3930,7 +3930,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO(); // ILIM_SEL as High
@@ -3942,7 +3942,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_OFF)
 	{
-		USBPW_ON_LO();
+		USB_PWR_OFF();
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -3955,8 +3955,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	else if (mode == USBMode_DCPAUTO)
 	{
 		// USB type-A did NOT support BC1.2 charge!!
-		//USBPW_ON_HI();
-		USBPW_ON_LO();
+		//USB_PWR_ON();
+		USB_PWR_OFF();
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -3968,7 +3968,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -3982,7 +3982,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 		TYPEA_SEL_HI();// ILIM_SEL as Low
 	}
@@ -4106,10 +4106,10 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (!Read_S55V())
 					{
-						USBPW_ON_LO();
+						USB_PWR_OFF();
 						S55V_ON();
 						DelayXms(5);
-						USBPW_ON_HI();
+						USB_PWR_ON();
 					}
 
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -4132,10 +4132,10 @@ void OEM_MonitorUSBPS(void)
 					{
 						if (!Read_S55V())   //if 3VS5 have power then keep 5VS5 power
 						{
-							USBPW_ON_LO();
+							USB_PWR_OFF();
 							S55V_ON();
 							DelayXms(5);
-							USBPW_ON_HI();
+							USB_PWR_ON();
 						}
 
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);

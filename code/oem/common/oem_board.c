@@ -14,6 +14,107 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+const sBoardID Board_ID_TBL[]=
+{
+	/*  Lv,             		lo_limit,            		Hi_limit,
+		u8Adapter_Id,       		u8GPU_ID,						PD_ID */
+	{
+		RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
+		ADP_BARL_65W,				NV_N17S,					RTK_PD
+	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{
+		RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
+		ADP_BARL_65W,				NV_N18S, 					NONE_PD
+	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{
+		RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
+		ADP_BARL_65W,				UMA,						RTK_PD
+	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{
+		RPL_CPU_CC_LOGIC_UMA,		SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,
+		ADP_BARL_65W,				UMA,						NONE_PD
+	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{
+		ADLN_CPU_6W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,
+		ADP_BARL_45W,				UMA,						NONE_PD
+	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{
+		ADLN_CPU_6W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{
+		ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
+		ADP_BARL_45W,				UMA,						NONE_PD
+	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{
+		ADLN_CPU_15W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL8_L, 	SELECT_BOARD_ID_LEVEL8_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{
+		ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
+		ADP_BARL_45W,				UMA,						RTK_PD
+	},  /* Level 9, Range: 0.4922V ~ 0V */
+};
+
+/*
+ * The function of reading board ID in early boot
+ */
+void init_get_board_hwid(void)
+{
+	u8Board_Id = NULL_BOARDID;
+#ifndef FORCE_BOARD
+	UINT8 index,u8_pd_port;
+#endif
+	u8_pd_port = 0;
+#ifdef FORCE_BOARD
+	u8Board_Id = RPL_CPU_RTK_PD_UMA;
+	u8Suitable_Adapter_Id = ADP_BARL_65W;
+	u8GPU_TYPE = UMA;
+	System_Pd_type = RTK_PD;
+#else
+	/* Init ADC2 and read ADC value */
+	get_ADC_value(2, &ECWTemp0);
+	GPCRI2 = ALT;
+	u16Fix_Avg_ADC2 = ECWTemp0;
+
+	for (index =0; index < (sizeof(Board_ID_TBL)/sizeof(sBoardID)); index++)
+	{
+		/* To set u8Board_Id if the ADC value has met */
+		if (u16Fix_Avg_ADC2 >= Board_ID_TBL[index].u16Low_limit
+				&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
+		{
+			u8Board_Id = Board_ID_TBL[index].u8Level;
+			u8Suitable_Adapter_Id = Board_ID_TBL[index].u8Adapter_id;
+			//u8Adapter_Id=u8Suitable_Adapter_Id;
+			u8GPU_TYPE = Board_ID_TBL[index].u8Gpu_id;
+			//u8GPU_ID = Board_ID_TBL[index].u8Gpu_id;
+			System_Pd_type = Board_ID_TBL[index].u8Pd_id;
+#if (TYPEC_PD_SUPPORT)
+#if (DEVIE_INFO_GATHERING_SUPPORT)
+
+			for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+			{
+				uDevice_Info[0].PD_INFO[u8_pd_port].PDvendor = System_Pd_type;
+			}
+
+#endif
+#endif
+			break;
+		}
+	}
+
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+
+	if (System_Pd_type == RTK_PD)
+	{
+		TYPE_C_AOU_ON();
+		S55V_ON();
+	}
+
+#endif
+}
+
 /*
  * Setup EC internal hardware voltage compare function by project and board
  */
@@ -52,3 +153,26 @@ void WABoardIdOverWrite(void)
 }
 
 #endif
+
+/*
+ *
+ */
+UINT8 GetIec62368ValidProject(void)
+{
+	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
+	{
+		return 0x01;
+	}
+
+	return 0x00;
+}
+
+UINT8 GetValidBatOcpMode(void)
+{
+	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	{
+		return 1;
+	}
+
+	return 0;
+}

@@ -2278,7 +2278,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 				break;
 
-			case System_135W:
+			case System_100W:
 				if (u32Adp_Watt >= (25*2))
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))

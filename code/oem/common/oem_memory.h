@@ -537,6 +537,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8Set_CPU_Fan_PWM			ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
 #define u8Set_GPU_Fan_PWM			ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
 #define u8Fan_Ctrl_Mode				ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
+
 #if (PLATFORM_ID == AMD_PLATFORM)
 	#define u8WMI_OGH_SPL				ECMEM_U8(ECRAM+0x37) 	///* OGH modify PL1 via WMI */
 	#define u8WMI_OGH_sPPT				ECMEM_U8(ECRAM+0x38) 	///* OGH modify PL2 via WMI */
@@ -546,6 +547,7 @@ typedef struct _ACPI_EC_SMBUS
 	#define u8WMI_OGH_PL2				ECMEM_U8(ECRAM+0x38) 	///* OGH modify PL2 via WMI */
 	#define u8WMI_OGH_PL4				ECMEM_U8(ECRAM+0x39) 	///* OGH modify PL4 via WMI */
 #endif
+
 #define u8WMI_PL1_R					ECMEM_U8(ECRAM+0x3A)	///* */
 #define u8WMI_PL2_R					ECMEM_U8(ECRAM+0x3B) 	///* */
 #define u8WMI_PL4_R					ECMEM_U8(ECRAM+0x3C)	///* */
@@ -591,7 +593,7 @@ typedef struct _ACPI_EC_SMBUS
 #define number_key					BIT0	///* Number key sku */
 #define camera_status             	BIT1    /* bit1 1 : CAM OFF	 , 0 : CAM ON */
 #define sys_i_ok                    BIT2    /* bit2 1: System I averager OK */
-#define mcu_fw_update             	BIT3
+#define nv_gc6_pwroff             	BIT3	/* bit3 1: NV dGPU GC6 power off event */
 #define kbled_status                BIT4    /* bit4 1: keyboard LED status */
 #define oobe_kbled_status           BIT5    /* bit5 1: F5 not toggle in OOBE */
 #define mcu_update_done             BIT6    /* bit6 update done = 1 , update fail = 0 => update success */
@@ -2025,20 +2027,18 @@ typedef struct _AMD_GPU_Data
 #define AC_DC_Event                 BIT6
 #define Safety_62368                BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#if (PLATFORM_ID == AMD_PLATFORM)
-	#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM8+0x1A)
-	#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM8+0x1B)
-	#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM8+0x1C)
-	#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM8+0x1D)
-	#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM8+0x1E)
-	#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM8+0x1F)
-	#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM8+0x20)
-	#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM8+0x21)
-	#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM8+0x22)
-	#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM8+0x23)
-	#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM8+0x24)
-	#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM8+0x25)
-#endif
+#define u8DPLX_PwrOcp_Max			ECMEM_U8(OEMRAM8+0x1A)
+#define u8DPLX_PwrOcp_Now			ECMEM_U8(OEMRAM8+0x1B)
+#define u8DPLX_PwrOcp_Min			ECMEM_U8(OEMRAM8+0x1C)
+#define u8DPLX_BatOtp_Max			ECMEM_U8(OEMRAM8+0x1D)
+#define u8DPLX_BatOtp_Now			ECMEM_U8(OEMRAM8+0x1E)
+#define u8DPLX_BatOtp_Min			ECMEM_U8(OEMRAM8+0x1F)
+#define u8DPLX_Sys_Max				ECMEM_U8(OEMRAM8+0x20)
+#define u8DPLX_Sys_Now				ECMEM_U8(OEMRAM8+0x21)
+#define u8DPLX_Sys_Min				ECMEM_U8(OEMRAM8+0x22)
+#define u8DPLX_BatLtOtp_Max			ECMEM_U8(OEMRAM8+0x23)
+#define u8DPLX_BatLtOtp_Now			ECMEM_U8(OEMRAM8+0x24)
+#define u8DPLX_BatLtOtp_Min			ECMEM_U8(OEMRAM8+0x25)
 
 #define u16ELT_Watt					ECMEM_U16(OEMRAM8+0x26)
 #define u8GPU_Prochot_Cause			ECMEM_U8(OEMRAM8+0x28)

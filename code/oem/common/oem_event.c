@@ -203,7 +203,7 @@ void KeyboardDisable(void)
 	if (SystemIsS0)
 	{
 		/* Disable T/P */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 1: already send disable scan code. */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -283,7 +283,7 @@ void KeyboardEnable(void)
 		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 		{
 			/* Enable T/P by EC scan code. */
-			TP_EN_OFF_High();
+			TP_DISABLE_OFF();
 			/* 0: already send */
 			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
@@ -291,7 +291,7 @@ void KeyboardEnable(void)
 	else
 	{
 		/* disable T/P by EC scan code */
-		TP_EN_OFF_Low();
+		TP_DISABLE_ON();
 		/* 0: already send */
 		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
@@ -1089,11 +1089,11 @@ void LID_Close_Qk(void)
 {
 	u8LidDly_Ctrl_TS = 0;
 	/* turn off TS power. */
-	TS_ON_OFF();
+	TS_PWR_OFF();
 	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
 	u8LidDly_Ctrl_TP = 0;
 	/* disable TP */
-	TP_EN_OFF_Low();
+	TP_DISABLE_ON();
 	/* 1: already send disable scan code. */
 	SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	/* 0x03C8 bit0 : KB disable by Lid close. */
@@ -1195,13 +1195,13 @@ void LID_Open(void)
 		{
 			u8LidDly_Ctrl_TP = 0;
 			/* enable TP wake */
-			TP_EN_OFF_High();
+			TP_DISABLE_OFF();
 			/* 0: already send */
 			CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 		}
 
 		u8LidDly_Ctrl_TS = 0;
-		TS_ON_ON();
+		TS_PWR_ON();
 		SET_MASK(u8Platform_Ctrl,touch_screem_en);
 
 		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
@@ -1259,12 +1259,12 @@ UINT8 GetBARREL_Status(void)
 	UINT8 new_state;
 #if (HP_NEW_ACIN_FLOW)
 #if (TYPEC_PD_CHARGER)
-	new_state = Read_BarrelACIN();
+	new_state = Read_Barrel_In();
 #else
 	new_state = Read_ACIN();
 #endif
 #else
-	new_state = Read_BarrelACIN();
+	new_state = Read_Barrel_In();
 #endif	/* (HP_NEW_ACIN_FLOW) */
 	return new_state;
 }
@@ -1488,22 +1488,22 @@ void DP_OUT_Func(void)
 const struct _EvtTask EvtTaskTBL[] =
 {
 	//[*REG]            ,[Flag]         ,[Cunter]                   ,[Press Time]		,[Release_Time]	    ,[read_status]      ,[press]        ,[release]      ,[nochange]
-	{&u8EVT_Status1,Wait_PSW_Off,(UINT8 *) &PSW_DEBOUNCE,T_PSW_DEBOUNCE,T_PSW_DEBOUNCE,GetPSWStatus,PSWPressed,PSWReleased,PSWOverrided   },
-	{&u8Power_Flag1,adapter_pin,(UINT8 *) &ADP_DEBOUNCE,T_AC_DEBOUNCE,T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,AdpSourceCheck },
-	{&u8BAT1_Status,bat_in			,(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE,T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
+	{&u8EVT_Status1,	Wait_PSW_Off,	(UINT8 *) &PSW_DEBOUNCE,T_PSW_DEBOUNCE,T_PSW_DEBOUNCE,GetPSWStatus,PSWPressed,PSWReleased,PSWOverrided   },
+	{&u8Power_Flag1,	adapter_pin,	(UINT8 *) &ADP_DEBOUNCE,T_AC_DEBOUNCE,T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,AdpSourceCheck },
+	{&u8BAT1_Status,	bat_in,	(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE,T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
 
 #if (HP_X360_MODEL)
-	{&u8Event_Status,evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status,KeyboardDisable,KeyboardEnable,NullEvent      },
+	{&u8Event_Status,	evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status,KeyboardDisable,KeyboardEnable,NullEvent      },
 #else
-	{&u8EVT_Status1,DummyFlag,(UINT8 *) &EVT3_DEBOUNCE,T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
+	{&u8EVT_Status1,	DummyFlag,	(UINT8 *) &EVT3_DEBOUNCE,T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
 #endif
 
-	{&u8Event_Status,evt_lid,(UINT8 *) &LID_DEBOUNCE 	,T_LID,T_LID_Release,GetLID_Status,LID_Close,LID_Open,LID_NC		    },
-	{&u8EVT_Status1,Barrel_In,(UINT8 *) &BAR_DEBOUNCE,T_Barrel_AC,T_Barrel_AC,GetBARREL_Status,BarrelACIn,BarrelACOut,Barrel_ID_Check},
-	{&u8EVT_Status1,DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE,T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
-	{&u8Event_Status,adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE,T_AC_DEBOUNCE_QK,T_AC_DEBOUNCE_QK,GetACInStatus,AdapterIn_QK,AdapterOut_QK,NullEvent      },
-	{&u8Event_Status	,evt_wwan,(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                       //20180423 add
-	{&u8EVT_Status1,HDMI_In,(UINT8 *) &HDMI_DEBOUNCE,T_HDMI_DEBOUNCE,T_HDMI_DEBOUNCE,GetHDMI_Status,DP_IN_Func,DP_OUT_Func,NullEvent      },
+	{&u8Event_Status,	evt_lid,	(UINT8 *) &LID_DEBOUNCE 	,T_LID,T_LID_Release,GetLID_Status,LID_Close,LID_Open,LID_NC		    },
+	{&u8EVT_Status1,	Barrel_In,	(UINT8 *) &BAR_DEBOUNCE,T_Barrel_AC,T_Barrel_AC,GetBARREL_Status,BarrelACIn,BarrelACOut,Barrel_ID_Check},
+	{&u8EVT_Status1,	DummyFlag,	(UINT8 *) &EVT6_DEBOUNCE,T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
+	{&u8Event_Status,	adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE,T_AC_DEBOUNCE_QK,T_AC_DEBOUNCE_QK,GetACInStatus,AdapterIn_QK,AdapterOut_QK,NullEvent      },
+	{&u8Event_Status,	evt_wwan,	(UINT8 *) &RFD_DEBOUNE 	,T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                        //20180423 add
+	{&u8EVT_Status1,	HDMI_In,	(UINT8 *) &HDMI_DEBOUNCE,T_HDMI_DEBOUNCE,T_HDMI_DEBOUNCE,GetHDMI_Status,DP_IN_Func,DP_OUT_Func,NullEvent      },
 
 	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]
 };

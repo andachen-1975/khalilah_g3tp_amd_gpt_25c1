@@ -243,14 +243,14 @@ UINT8 PF_MAINON_ON_Kioxia(void)	 //@524300-1 @534400-2
 {
 	//RamDebug(0x13);
 	MAINON_ON();
-	TS_ON_ON();
+	TS_PWR_ON();
 	//moMo [Add] 20140311_1-
 	//moMo [Add] 20140317_3+
 	//GPDRJ |= 0x02;//for GPCRJ1 = (INPUT + PULL_UP); // DISC2_EC
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
 	//AOCS_ON();
-	TP_Disable_ON();// 20200514 for TP issue delay 500ms after sus on.
+	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
 	return 1;
 }
 
@@ -258,7 +258,7 @@ UINT8 PF_MAINON_ON(void)
 {
 	//RamDebug(0x13);
 	MAINON_ON();
-	TS_ON_ON();
+	TS_PWR_ON();
 #if SSD_PowerLostNotify_Support  //@520900-1
 	SSD_PLN_OFF();  //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
@@ -274,37 +274,37 @@ UINT8 PF_MAINON_ON(void)
 		{
 			if (IS_MASK_SET(u8Wlan_Status,SSD1_Pwr_on))
 			{
-				SSD1_PowerOn();
+				SSD1_PWR_ON();
 			}
 		}
 		else
 		{
-			SSD1_PowerOn();
+			SSD1_PWR_ON();
 		}
 
 		if (IS_MASK_SET(u8Wlan_Status,SSD2_D3Cold_en))
 		{
 			if (IS_MASK_SET(u8Wlan_Status,SSD2_Pwr_on))
 			{
-				SSD2_PowerOn();
+				SSD2_PWR_ON();
 			}
 		}
 		else
 		{
-			SSD2_PowerOn();
+			SSD2_PWR_ON();
 		}
 	}
 	else
 	{
-		SSD1_PowerOn();					// 20200215 move from PF_RV
-		SSD2_PowerOn();					// 20200215 move from PF_RV
+		SSD1_PWR_ON();					// 20200215 move from PF_RV
+		SSD2_PWR_ON();					// 20200215 move from PF_RV
 	}
 
 #endif
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
 	//AOCS_ON();
-	TP_Disable_ON();// 20200514 for TP issue delay 500ms after sus on.
+	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
 	return 1;
 }
 
@@ -314,8 +314,8 @@ UINT8 PF_MAINON_OFF_S3(void)
 {
 	EC_MAINON_OFF_GPIO();
 	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
-	TS_ON_OFF();
-	SSD1_PowerOff();
+	TS_PWR_OFF();
+	SSD1_PWR_OFF();
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
@@ -328,7 +328,7 @@ UINT8 PF_SSD_ON(void)	//@524300-1 @534400-2  begin
 	SSD_PLN_OFF();
 #endif //SSD_PowerLostNotify_Support
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SSD1_PowerOn();					// move from PF_RVCC_on
+	SSD1_PWR_ON();					// move from PF_RVCC_on
 #endif
 	return 1;
 } //@524300-1 @534400-2	end
@@ -337,7 +337,7 @@ UINT8 PF_MAINON_OFF(void)
 {
 	EC_MAINON_OFF_GPIO();
 	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
-	TS_ON_OFF();
+	TS_PWR_OFF();
 #if SSD_PowerLostNotify_Support  //@520900-1
 	SSD_PLN_OFF();  //@520900-1
 #endif //SSD_PowerLostNotify_Support  //@520900-1
@@ -347,11 +347,11 @@ UINT8 PF_MAINON_OFF(void)
 	//	{
 	//		if (Read_SSD_DET())
 	//		{
-	//			SSD1_PowerOn();
+	//			SSD1_PWR_ON();
 	//		}
 	//		else
 	//		{
-	//			SSD1_PowerOff();
+	//			SSD1_PWR_OFF();
 	//		}
 	//	}
 	//	else
@@ -359,8 +359,8 @@ UINT8 PF_MAINON_OFF(void)
 	/*
 	 * NVME SSD D3 Cold power off by EC and follow SLP_S3#
 	 */
-	SSD1_PowerOff();
-	SSD2_PowerOff();
+	SSD1_PWR_OFF();
+	SSD2_PWR_OFF();
 	//	}
 #endif
 	PCI_SERR_Ctrl()=INPUT;
@@ -505,7 +505,7 @@ UINT8 PF_VOLMUTE_OFF(void)
 
 UINT8 PF_USB_ON(void)
 {
-	USBPW_ON_HI();
+	USB_PWR_ON();
 	TYPEC_CHG_ON();
 	TYPEC_CHG_HI_ON();
 	return 1;
@@ -513,7 +513,7 @@ UINT8 PF_USB_ON(void)
 
 UINT8 PF_USB_OFF(void)
 {
-	USBPW_ON_LO();			// legacy USB port
+	USB_PWR_OFF();			// legacy USB port
 	TYPEC_CHG_OFF();
 	TYPEC_CHG_HI_OFF();
 	return 1;
@@ -578,7 +578,7 @@ UINT8 G3_Pch_Power_Off(void)
 {
 	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
-		SLP_SUS_ON_OFF();
+		SLP_SUSON_OFF();
 		DPWROK_EC_OFF();
 		S5_OFF();
 		APU_S5_OFF();
@@ -703,7 +703,7 @@ UINT8 S5_Pch_Gpio_PwrSw(void)
 		/*
 		 * Turn off USB port power plan!!
 		 */
-		USBPW_ON_LO();
+		USB_PWR_OFF();
 		PWRSEQ_RamDebug(0x10);
 	}
 
@@ -756,7 +756,7 @@ UINT8 S5_Turn_On_Suson_Power(void)
 {
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
 	{
-		SLP_SUS_ON_ON();        /* Turn on SUSON for DDR */
+		SLP_SUSON_ON();        /* Turn on SUSON for DDR */
 		PWRSEQ_RamDebug(0x13);
 	}
 
@@ -1000,7 +1000,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
  */
 UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 {
-	SLP_SUS_ON_OFF();
+	SLP_SUSON_OFF();
 	DPWROK_EC_OFF();
 	Delay1MS(2);
 	S5_OFF();
@@ -1029,7 +1029,7 @@ UINT8 PF_S5_WAIT_SLP_SUS(void)
  */
 UINT8 PF_S5_SLP_SUS_ON_ON(void)
 {
-	SLP_SUS_ON_ON();
+	SLP_SUSON_ON();
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
@@ -1122,7 +1122,7 @@ void OEM_SX_S0CommVar(void)
 	HpOghInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_SxS0);
+	AmdSetSystemPowerState(PState_SxS0);
 #endif
 	/*
 	 * Configure Thermal Table
@@ -1230,7 +1230,7 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 	{
 		/* Lid is open */
-		TP_EN_OFF_High();                    	//enable TP wake
+		TP_DISABLE_OFF();                    	//enable TP wake
 		CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);    	//0: already send
 	}
@@ -1263,7 +1263,7 @@ void OEM_SX_S0CommVar(void)
 
 #endif
 #if (IO8013_SUPPORT)
-	IOExtender_McuRst_Off();
+	IO_MCU_RST_OFF();
 #endif
 }
 
@@ -1615,7 +1615,7 @@ UINT8 S0_S5Variable(void)
 
 #endif
 	Led_Data = 0;
-	TP_EN_OFF_Low();                        // Disable T/P
+	TP_DISABLE_ON();                        // Disable T/P
 #if (ESPI_INTERFACE_SUPPORT)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
@@ -1625,13 +1625,13 @@ UINT8 S0_S5Variable(void)
 	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_S0S5);
+	AmdSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
 #endif
 #if (IO8013_SUPPORT)
-	IOExtender_McuRst_On();
+	IO_MCU_RST_ON();
 #endif
 #if AMD_MUX_ERROR_SUPPORT
 	// Do error handle each time of S4/S5.
@@ -2915,7 +2915,7 @@ void Hook_LPCRST(void)
 
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SetupSystemPowerState(PState_Reboot);
+	AmdSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
@@ -3430,7 +3430,7 @@ void Thermistor62368Protection_Enter_S4(void)
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
-	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
+	if (GetIec62368ValidProject())
 	{
 		return;
 	}

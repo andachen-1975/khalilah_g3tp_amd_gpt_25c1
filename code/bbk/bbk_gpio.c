@@ -127,7 +127,7 @@ const OEM_BOOTBLOCK_RODATA sInitGPIOReg bbk_asInitGPIOReg[] =
 
 	{ &GPCRJ0,  PORTJ0_CTRL     },
 	{ &GPCRJ1,  PORTJ1_CTRL     },
-	{ &GPCRJ2,  PORTJ2_CTRL     },
+	//{ &GPCRJ2,  PORTJ2_CTRL     },
 	{ &GPCRJ3,  PORTJ3_CTRL     },
 	{ &GPCRJ4,  PORTJ4_CTRL     },
 	{ &GPCRJ5,  PORTJ5_CTRL     },
