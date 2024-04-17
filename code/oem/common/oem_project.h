@@ -641,12 +641,15 @@
 #define EC_LPM_RTC_TIMER_SUPPORT        FALSE   // True: enable RTC timer (PCF8563) for wake up LPM.
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
+
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
 #define EC_EXT2_WA               	TRUE    //
 #define HOST_OBF_WA           		FALSE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
+//#define PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
+
 //-----------------------------------------------------------------------------
 // Project work run
 //-----------------------------------------------------------------------------

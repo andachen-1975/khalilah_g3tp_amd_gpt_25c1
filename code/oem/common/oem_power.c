@@ -3298,6 +3298,14 @@ void Hook_LPCRST(void)
 			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
+
+#ifdef BOE_PANEL_NOISE_WA
+		/*
+		 * Disable EC Panel backlight control function
+		 * Panel backlight control back to GPU/APU
+		*/
+		IO_EC_BKOFF_ON();
+#endif
 	}
 
 	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));

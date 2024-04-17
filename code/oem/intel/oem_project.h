@@ -647,6 +647,8 @@
 #define EC_EXT2_WA               	TRUE    //
 #define HOST_OBF_WA           		FALSE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
+//#define PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
+
 //-----------------------------------------------------------------------------
 // Project work run
 //-----------------------------------------------------------------------------

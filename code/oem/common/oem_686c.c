@@ -1494,12 +1494,16 @@ void PM2_Cmd_B7Data(void)
  */
 
 /*
- * PM2 Command 0xC0 : MCU update command
+ * PM2 Command 0xC0 : Turn on Panel Backlight
+ * Add workaround : Turn Off Panel backLight before warnreset and turn on at
+ * eSPI_Reset (from eSPI VW) and enable panel backlight control by EC.
  */
+#ifdef BOE_PANEL_NOISE_WA
 void PM2_Cmd_C0(void)
 {
+	IO_EC_BKOFF_OFF();
 }
-
+#endif
 /*
  * Handle 68/6C command Dx for BIOS update
  */
@@ -2038,10 +2042,12 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 	case 0xB7:
 		PM2_Cmd_B7();
 		break;
+#ifdef BOE_PANEL_NOISE_WA
 
 	case 0xC0:
 		PM2_Cmd_C0();
 		break;
+#endif
 
 	case 0xD8:
 		PM2_Cmd_D8();

@@ -640,7 +640,6 @@
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
 
 
-
 #define MonitorThermistor_ADC			TRUE	//wait check
 #define SSD_PowerLostNotify_Support		TRUE
 //-----------------------------------------------------------------------------
@@ -649,6 +648,8 @@
 #define EC_EXT2_WA               	TRUE    //
 #define HOST_OBF_WA           		FALSE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
+//#define PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
+
 //-----------------------------------------------------------------------------
 // Project work run
 //-----------------------------------------------------------------------------
