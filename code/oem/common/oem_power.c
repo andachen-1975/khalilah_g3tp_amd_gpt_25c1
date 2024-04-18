@@ -1593,7 +1593,7 @@ void OEM_SX_S0CommVar(void)
 	HLPC_WriteProtectEnable2();
 	HLPC_WriteProtectEnable3();
 #endif
-#ifdef HP_GenerateBSODByHotkey
+#ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
 #endif
 #ifdef HP_GSensor
@@ -1609,15 +1609,11 @@ void OEM_SX_S0CommVar(void)
 	// AC mode in DeepSleep, wake up system every 120 second
 #if (EC_PORT_80H_DEBUG)
 	EC80PortDebugClearBRAM();
-	//SPCTRL1 = 0xC0+Init_I2EC;       // set P80LEN and ACP80 of SPCTRL1
-	SPCTRL1 = (0xC8+INIT_I2EC);
-#if (EC_PORT_80H_OUT_DEBUG)
+	SPCTRL1 = (0xC0 + INIT_I2EC);		/* set P80LEN and ACP80 of SPCTRL1 */
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
-#endif
-#ifdef ITE_RISCV_DBG
-	SPCTRL1 = (0xC8+INIT_I2EC);
 #endif
 #if (EXT3_WAKE_SUPPORT)
 	DeepSleepMode = 0;
@@ -1731,7 +1727,7 @@ UINT8 S5_S0Variable(void)
 	BRAM[60] =0;
 #endif
 	SX_S0CommVar();
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
@@ -1811,7 +1807,7 @@ UINT8 S3_S0Variable(void)
 	SX_S0CommVar();
 	CLEAR_MASK(u8AMP_State,AMP_StartupMono);
 	CLEAR_MASK(u8Power_Flag1,enter_sus);
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
@@ -1821,6 +1817,9 @@ UINT8 S3_S0Variable(void)
 #endif
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_S3ToS0();
+#endif
+#if KB_OS_INIT_DELAY
+	u8GetKbbufDelay = 150;
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -1878,7 +1877,7 @@ void OEM_S0_SXCommVar(void)
 	Fan1FullOff();
 	Fan2FullOff();
 	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
-#ifdef HP_GenerateBSODByHotkey
+#ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
 #endif
 	u8BIOS_Cmd =0;
@@ -1887,11 +1886,11 @@ void OEM_S0_SXCommVar(void)
 #if (EC_RTC_TIMER_SUPPORT)
 	CLEAR_MASK(u8RTC_Misc,EC_RTC_Calibrating);
 #endif
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-#if (ECRTCTimerOffset)
+#if (EC_RTC_TIMER_CAL_SUPPORT)
 	u8RTC_Cal_Delay_Offset = bRTC_Cal_Delay_Offset_Default;
 #endif
 	CLEAR_MASK(u8Rtm_Event,(gpu_hot_to_s4+cpu_hot_to_s4));
@@ -1938,13 +1937,6 @@ void S0_SXCommVar(void)
 	OEM_S0_SXCommVar();
 	CLEAR_MASK(u8Bios_Option_Mode,(bios_recovery_mode+bios_thm_mpm_mode+bios_fan_fullon));
 	u8Sys_Wake_Source = 0;
-#if (KB_CLICK_TWICE_WA)
-	SnapState               = 0x00;
-	SnapCnt                 = 0x00;
-	SnapLastTableEntry      = 0x00;
-	SnapKeyActive           = 0x00;
-	SnapKeyActiveTableEntry = 0x00;
-#endif
 	u8BAT_Critical_Time = 0;
 	u8Bat_Critical_Action = 0;
 	EnableConfigSmartCharger();
@@ -1993,7 +1985,7 @@ UINT8 S0_S5Variable(void)
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;
 #endif
-#if (EC_PORT_80H_OUT_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
@@ -2049,7 +2041,7 @@ UINT8 S0_S5Variable(void)
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif
-#if (EC_PORT_80H_MAXIM6958_DEBUG)
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
 	MAX6958_init();
 #endif
 #if 0	// NLX
@@ -2105,7 +2097,7 @@ UINT8 S0_S3Variable(void)
 	u8System_Pwr_State=SYSTEM_S3;
 	S0_SXCommVar();
 	SET_MASK(u8Power_Flag1,enter_sus);
-#if (EC_PORT_80H_DEBUG)
+#if (EC_PORT_80H_DEBUG_GPIO)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
@@ -3848,7 +3840,7 @@ void Thermistor62368Protection_Enter_S4(void)
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
-	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
+	if (GetIec62368ValidProject())
 	{
 		return;
 	}

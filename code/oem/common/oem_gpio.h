@@ -798,7 +798,7 @@
 
 #endif
 
-#define Read_BarrelACIN()       IS_MASK_SET(GPDRD,BIT(4))
+#define Read_Barrel_In()       IS_MASK_SET(GPDRD,BIT(4))
 #define Barrel_enable()
 #define Barrel_disable()
 
@@ -1009,6 +1009,7 @@
 	#define IO_TPLED_OFF()				SET_MASK(IO_GPDRE,BIT(6));
 
 #endif
+
 
 
 
