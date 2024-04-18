@@ -121,13 +121,26 @@ void UartMsg_ChargerInformation()
 	{
 		if (IS_MASK_SET(u8BAT1_State, bat_charging))
 		{
+#ifdef ISL95522
 			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
 			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
+			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
 			UartMsg_Charger_Register(SBC_C_CTRL2,u16SBC_R_Control2);
 			UartMsg_Charger_Register(SBC_C_CTRL1,u16SBC_R_Control1);
-			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
 			UartMsg_Charger_Register(SBC_C_AC_PHOT,u16SBC_R_AC_Prochot);
 			UartMsg_Charger_Register(SBC_C_DC_PHOT,u16SBC_R_DC_Prochot);
+#endif
+#ifdef BQ24800
+			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
+			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
+			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
+			UartMsg_Charger_Register(SBC_C_OPTION0,u16SBC_CHG_OPTION0);
+			UartMsg_Charger_Register(SBC_C_OPTION1,u16SBC_CHG_OPTION1);
+			UartMsg_Charger_Register(SBC_C_OPTION2,u16SBC_CHG_OPTION2);
+			UartMsg_Charger_Register(SBC_C_OPTION3,u16SBC_CHG_OPTION3);
+			UartMsg_Charger_Register(SBC_C_PROCHOT0,u16SBC_PHOT_OPTION0);
+			UartMsg_Charger_Register(SBC_C_PROCHOT1,u16SBC_PHOT_OPTION1);
+#endif
 		}
 	}
 }

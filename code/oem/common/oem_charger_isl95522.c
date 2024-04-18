@@ -12,9 +12,9 @@
 /* Include all header file */
 #include "..\include.h"
 #include "oem_include.h"
+
+#ifdef ISL95522
 #include "SmartAdapterTab.h"
-
-
 
 #ifdef UART_DEBUG
 /*
@@ -375,27 +375,27 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 {
 
 	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_Input_Current,  	F_SBC_Input_Curr,		&u8SMBus1_Flag6,   HookWriteChgIC,	HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_Charge_Voltage,  	F_SBC_Chg_Volt,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_SBC_Chhg_Curr,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_Prochot_Dbc,		F_SBC_Prochot_Dbc,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_Prochot_Dur,		F_SBC_Prochot_Dur,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_Input_Current,  	F_Set_Input_Curr,		&u8SMBus1_Flag6,   HookWriteChgIC,	HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_Charge_Voltage,  	F_Set_Chg_Volt,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_Set_Chg_Curr,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_Prochot_Dbc,		F_Set_Prochot_Dbc,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_Prochot_Dur,		F_Set_Prochot_Dur,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_Control2,			F_SBC_Set_Opt2,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_Control1,			F_SBC_Set_Opt1,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_AC_Prochot,		F_SBC_AC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot,		F_SBC_DC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_SBC_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_Control2,			F_Set_Opt2,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_Control1,			F_Set_Opt1,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_AC_Prochot,		F_Set_AC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot,		F_Set_DC_Prochot,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_SBC_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_R_Charge_Current, F_SBC_Get_Chg_Curr,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_R_Prochot_Dbc,	F_SBC_Get_Prochot_Dbc,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_R_Prochot_Dur,	F_SBC_Get_Prochot_Dur,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_R_Control2,		F_SBC_Get_Opt2,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_R_Charge_Current, F_Get_Chg_Curr,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DBC,	(UINT8 *) &u16SBC_R_Prochot_Dbc,	F_Get_Prochot_Dbc,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_PHOT_DUR,	(UINT8 *) &u16SBC_R_Prochot_Dur,	F_Get_Prochot_Dur,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL2,	(UINT8 *) &u16SBC_R_Control2,		F_Get_Opt2,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_R_Control1,		F_SBC_Get_Opt1,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_R_AC_Prochot,		F_SBC_Get_AC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot,		F_SBC_Get_DC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL1,	(UINT8 *) &u16SBC_R_Control1,		F_Get_Opt1,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_R_AC_Prochot,		F_Get_AC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot,		F_Get_DC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 
 };
 
@@ -525,8 +525,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 	case SCSTEP_CHG_RD_REG :
 		if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_shipmode))
 		{
-			u8SMBus1_Flag8 |= (F_SBC_Get_Input_Curr+F_SBC_Get_Chg_Volt+F_SBC_Get_Chg_Curr+F_SBC_Get_Prochot_Dbc+F_SBC_Get_Prochot_Dur+F_SBC_Get_Opt2+F_SBC_Get_Opt1);
-			u8SMBus1_Flag9 |= (F_SBC_Get_AC_Prochot+F_SBC_Get_DC_Prochot);
+			u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Prochot_Dbc+F_Get_Prochot_Dur+F_Get_Opt2+F_Get_Opt1);
+			u8SMBus1_Flag9 |= (F_Get_AC_Prochot+F_Get_DC_Prochot);
 			SetChargerState(SCSTEP_CHG_WR_REG);
 		}
 
@@ -732,8 +732,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * Write smart charger settings
 			 */
-			u8SMBus1_Flag6|=(F_SBC_Input_Curr+F_SBC_Chg_Volt+F_SBC_Chhg_Curr+F_SBC_Prochot_Dbc+F_SBC_Prochot_Dur+F_SBC_Set_Opt2+F_SBC_Set_Opt1);
-			u8SMBus1_Flag7|=(F_SBC_AC_Prochot+F_SBC_DC_Prochot);
+			u8SMBus1_Flag6|=(F_Set_Input_Curr+F_Set_Chg_Volt+F_Set_Chg_Curr+F_Set_Prochot_Dbc+F_Set_Prochot_Dur+F_Set_Opt2+F_Set_Opt1);
+			u8SMBus1_Flag7|=(F_Set_AC_Prochot+F_Set_DC_Prochot);
 			SetChargerState(SCSTEP_CHG_WR_REG_COMPLETE);
 		}
 
@@ -842,4 +842,4 @@ void BarrelRemoveInBypassMode(void)
 
 #endif
 
-
+#endif	/* end of ISL95522 */

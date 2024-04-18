@@ -1,0 +1,830 @@
+/*
+ * TITLE: OEM_CHARGER_DRV.C - charger ic control routine
+ *
+ * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+/* Include all header file */
+#include "..\include.h"
+#include "oem_include.h"
+
+#ifdef BQ24800
+#include "SmartAdapterTab.h"
+
+#ifdef UART_DEBUG
+/*
+ * UART Message : battery charger configuration
+ */
+void UartMsgEnableConfigSmartCharger()
+{
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger) && IS_MASK_SET(u8BAT1_State,bat_charging))
+	{
+		my_print2(0,"ConfigCharger \n\r ");
+	}
+}
+#endif
+
+
+/*
+ * The function of setting input current
+ */
+
+void SmartChargerInputCurrentSetting(void)
+{
+	UINT32  Barrel_Adapter_W;
+	UINT32  Barrel_Adapter_V;
+	/*
+	 * u8Smart_Adapter_Id = H-Nibble + L-Nibble
+	 *      H-Nibble = Suitable Adapter Type (Platform required)
+	 *		L-Nibble = Actual Adapter in Type
+	 * WMI_STA refer to "eAdapter_WMI"
+	 */
+	Barrel_Adapter_V = u16Barrel_Volt;
+
+	switch (u8Suitable_Adapter_Id)
+	{
+	case (ADP_BARL_45W):
+		if (u16Barrel_Watt <= (45*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (65*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_65W):
+		if (u16Barrel_Watt <= (65*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (90*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_90W):
+		if (u16Barrel_Watt <= (90*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (120*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_120W):
+		if (u16Barrel_Watt <= (120*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (135*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_135W):
+		if (u16Barrel_Watt <= (135*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (150*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_150W):
+		if (u16Barrel_Watt <= (150*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (180*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_180W):
+		if (u16Barrel_Watt <= (180*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (200*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_200W):
+		if (u16Barrel_Watt <= (200*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (230*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_230W):
+		if (u16Barrel_Watt <= (230*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (280*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_280W):
+		if (u16Barrel_Watt <= (280*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (330*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	case (ADP_BARL_330W):
+		if (u16Barrel_Watt <= (330*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (330*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+
+	default:
+		if (u16Barrel_Watt <= (45*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (65*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+		}
+
+		break;
+	}
+}
+
+/*
+ * Set Barrel Adapter Over Current Protection
+ */
+void SetBarrelAdpOCP(void)
+{
+	UINT32  temp_Adapter_C;
+	UINT32  u32_current_sense;
+	UINT32  u32_current_gain;
+	bTemp1=0;
+
+	if ((u16Barrel_Volt != 0) && (u16Barrel_Curr != 0) && (u16Barrel_Watt > 10))
+	{
+		u32PDAdp_Volt = u16Barrel_Volt;
+		u32PDAdp_Curr = u16Barrel_Curr;
+		u32_current_sense = AC_CURRENT_SENSE;
+		u32_current_gain = AC_GAIN;
+
+		do
+		{
+			if (((SmartAdapterTab[bTemp1][0]) == u8Smart_Adapter_Id)
+					|| ((SmartAdapterTab[bTemp1][0]) == 0xFF))
+			{
+				if ((SmartAdapterTab[bTemp1][1]) != ADP_WMI_Null)
+				{
+					/* ID for WMI */
+					u8Smart_Adpater_Status = SmartAdapterTab[bTemp1][1];
+				}
+
+				/*
+				 * V = u32PDAdp_Volt *50/1000
+				 * I = (u32PDAdp_Curr * 3/256)*(1000/u32_current_sense)*(1/u32_current_gain)
+				 * W = V* I*100   (unit is 10mW)
+				 *   = ((u32PDAdp_Volt *50)/1000)*((((u32PDAdp_Curr*3)/256)/20)/0.01)
+				 *   = ((u32PDAdp_Volt * u32PDAdp_Curr * 75)/256)
+				 *   = (V * I * 58.6)/(Gain * Current Sense)
+				 */
+				/* AC mode OCP high limit (HiLim) */
+				temp_Adapter_C = SmartAdapterTab[bTemp1][2];
+				u16AC_SYSI_HiLimit = (UINT16)((u32PDAdp_Volt * temp_Adapter_C * 586)/(10 * u32_current_gain * u32_current_sense));
+				/* AC mode OCP Low limit (LoLim) */
+				temp_Adapter_C = SmartAdapterTab[bTemp1][3];
+				u16AC_SYSI_LoLimit = (UINT16)((u32PDAdp_Volt * temp_Adapter_C * 586)/(10 * u32_current_gain * u32_current_sense));
+				/* OCP_Peak */
+				temp_Adapter_C = SmartAdapterTab[bTemp1][4];
+				u16AC_Ocp_Peak = (UINT16)((u32PDAdp_Volt * temp_Adapter_C * 586)/(10 * u32_current_gain * u32_current_sense));
+				/* Get AC mode Input Current (AC limit) */
+				SmartChargerInputCurrentSetting();
+				break;
+			}
+
+			bTemp1++;
+		}
+		while (((SmartAdapterTab[bTemp1][0]) != 0xFF) && (bTemp1 < (sizeof(SmartAdapterTab)/SATColNum)));
+	}
+	else
+	{
+		u16AC_SYSI_HiLimit = 0;
+		u16AC_SYSI_LoLimit = 0;
+		u16AC_Ocp_Peak = 0;
+		u32AC_Limit_Boost_On = 0;
+		u32ACLimit_BoostOff = 0;
+		u32ACLimit_S5 = 0;
+	}
+
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_Ctrl1,bat1_force_dischg))
+	{
+		/* set AC ICON to enable */
+		SetACOnLine();
+	}
+	else
+	{
+		SetACOffLine();
+		u8Adapter_Id=No_ADP;
+		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
+	}
+
+	if (u8Smart_Adpater_Status >= ADP_WMI_Light)
+	{
+#if (PLATFORM_ID==INTEL_PLATFORM)
+		GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
+		gpu_set_dx_buffer();
+#endif
+	}
+	else
+	{
+#if (PLATFORM_ID==INTEL_PLATFORM)
+		GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;
+		gpu_set_dx_buffer();
+#endif
+	}
+}
+
+
+#if (BAT_CHARGER_SUPPORT)
+
+extern void HookChgFail(void);
+extern void HookWriteChgIC(void);
+extern void Hook_Null(void);
+
+
+/********************************************************
+NOTE !!!
+Manual setting SMBUS_CHG_TABLE_SIZE in oem_charger.h
+********************************************************/
+
+const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
+{
+
+	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_Input_Current,  	F_Set_Input_Curr,		&u8SMBus1_Flag6,   HookWriteChgIC,	HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_Charge_Voltage,  	F_Set_Chg_Volt,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_Charge_Current,  	F_Set_Chg_Curr,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_OPTION0,	(UINT8 *) &u16SBC_CHG_OPTION0,		F_Set_Charge_OT0,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_OPTION1,	(UINT8 *) &u16SBC_CHG_OPTION1,		F_Set_Charge_OT1,		&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_OPTION2,	(UINT8 *) &u16SBC_CHG_OPTION2,			F_Set_Charge_OT2,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_OPTION3,	(UINT8 *) &u16SBC_CHG_OPTION3,			F_Set_Charge_OT3,			&u8SMBus1_Flag6,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_PROCHOT0,	(UINT8 *) &u16SBC_PHOT_OPTION0,		F_Set_Prochot_OP0,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_PROCHOT1,	(UINT8 *) &u16SBC_PHOT_OPTION1,		F_Set_Prochot_OP1,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_I,	(UINT8 *) &u16SBC_R_Charge_Current, F_Get_Chg_Curr,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_OPTION0,	(UINT8 *) &u16SBC_R_CHG_OPTION0,	F_Get_Charge_OT0,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_OPTION1,	(UINT8 *) &u16SBC_R_CHG_OPTION1,	F_Get_Charge_OT1,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_OPTION2,	(UINT8 *) &u16SBC_R_CHG_OPTION2,		F_Get_Charge_OT2,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_OPTION3,	(UINT8 *) &u16SBC_R_CHG_OPTION3,		F_Get_Charge_OT3,			&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_PROCHOT0,	(UINT8 *) &u16SBC_R_PHOT_OPTION0,		F_Get_Prochot_OP0,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_PROCHOT1,	(UINT8 *) &u16SBC_R_PHOT_OPTION1,		F_Get_Prochot_OP1,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+
+};
+
+
+/*
+ * Write wData to battery charger
+ */
+UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
+{
+	return bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, bCmd, (UINT8 *) wData, 0);
+}
+
+
+/*
+ * Initialize battery charger in power-on-reset state
+ * The smbus center not workable, use direct smbus access in each step.
+ */
+void InitCharger(void)
+{
+	/*
+	 * Configuration Charge Option
+	 */
+	u16SBC_CHG_OPTION0 = BQ24800_0x12_Setting;
+	write_bat_charger(SBC_C_OPTION0, &u16SBC_CHG_OPTION0);
+	u16SBC_CHG_OPTION0 = BQ24800_0x3B_Setting;
+	write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
+	u16SBC_CHG_OPTION0 = BQ24800_0x38_Setting;
+	write_bat_charger(SBC_C_OPTION2, &u16SBC_CHG_OPTION2);
+	u16SBC_CHG_OPTION0 = BQ24800_0x37_Setting;
+	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION3);
+	/*
+	 * Configuration PROCHOT Option
+	 */
+	u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting;
+	write_bat_charger(SBC_C_OPTION0, &u16SBC_PHOT_OPTION0);
+	u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting;
+	write_bat_charger(SBC_C_OPTION1, &u16SBC_PHOT_OPTION1);
+	/*
+	 * Configuration Min System Voltage
+	 */
+	u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting;
+	write_bat_charger(SBC_C_SYS_MIN_V, &u16SBC_MIN_SYS_VOLT);
+	/*
+	 * Configuration Min System Voltage
+	 */
+	u16SBC_DISCHG_I = BQ24800_0x39_Setting;
+	write_bat_charger(SBC_C_DC_I, &u16SBC_DISCHG_I);
+}
+
+
+
+/*
+ * The function of checking config smart charger time-out
+ */
+UINT8 RetryToSetCharger(void)
+{
+	UINT8 timeout;
+	timeout = 0x00;
+
+	if (++u8SBC_Retry_Count>=SCStep_FailCounter)
+	{
+		u8SBC_Set_Step = SCSTEP_FAIL;
+		timeout = 0x01;
+	}
+
+	return (timeout);
+}
+
+/*
+ * Setup charger state and clear access fail count
+ */
+void SetChargerState(UINT8 nextChargerState)
+{
+	u8SBC_Set_Step = nextChargerState;
+	/* reset time-out counter */
+	u8SBC_Retry_Count = 0x00;
+}
+
+/*
+ * The function of start config smart charger
+ */
+void EnableConfigSmartCharger(void)
+{
+#ifdef UART_DEBUG
+	UartMsgEnableConfigSmartCharger();
+#endif
+	SetChargerState(SCSTEP_CHG_RD_REG);
+	u8SBC_ReWrTimer = 0x00;
+}
+
+/*
+ * The function of disable charger
+ */
+void DisableCharger(void)		// [CHECKED]
+{
+	u16SBC_Chg_Curr_Last = 0;
+	u16SBC_Charge_Current = 0;
+	u16SBC_Charge_Voltage = 0;
+	u16SBC_Input_Current = u16SBC_InCurr;
+	EnableConfigSmartCharger();
+}
+
+/*
+ * The function of setting charger CC CV IC
+ */
+void ChargerMethod(void)		// NEED TO CHECK
+{
+	switch (u8SBC_Set_Step)
+	{
+	case SCSTEP_CHG_RD_REG :
+		if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_shipmode))
+		{
+			u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Charge_OT0+F_Get_Charge_OT1+F_Get_Charge_OT2+F_Get_Charge_OT3);
+			u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1);
+			SetChargerState(SCSTEP_CHG_WR_REG);
+		}
+
+		break;
+
+	case SCSTEP_CHG_WR_REG:
+		if ((!u8SMBus1_Flag8) && (!u8SMBus1_Flag9))
+		{
+			/*
+			 * Setting smart charger input current
+			 */
+			if ((IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)) &&
+					(u8BAT1_Rsoc > Hybrid_boot_on_RSOC) &&
+					(u16BAT1_Temp <= T_SMB_60) &&
+					(IS_MASK_SET(u8Power_Flag1,adapter_in)) &&
+					(u8Smart_Adpater_Status == 0x01))
+			{
+				/* Enable hybrid power boost */
+				CLEAR_MASK(u8System_Status,HybridBoostOff);
+				u16SBC_InCurr = u32AC_Limit_Boost_On;
+			}
+			else if ((IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)) ||
+					 (u8BAT1_Rsoc <= Hybrid_boot_off_RSOC) ||
+					 (u16BAT1_Temp > T_SMB_60) ||
+					 (u8Smart_Adpater_Status != 0x01) ||
+					 (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+			{
+				/* Disable hybrid power boost */
+				SET_MASK(u8System_Status,HybridBoostOff);
+				u16SBC_InCurr = u32ACLimit_BoostOff;
+			}
+
+			if (SystemIsS5 || SystemIsDS5 || SystemIsS3)
+			{
+				/* if system is in S4/S5 then total power add 5W~~ */
+				u16SBC_InCurr = u32ACLimit_S5;
+			}
+
+			if (u16SBC_InCurr == 0)
+			{
+				u16SBC_Input_Current = 0x0A00;
+			}
+			else
+			{
+				u16SBC_Input_Current = (UINT16)((u16SBC_InCurr * AC_CURRENT_SENSE)/AC_SENSE_BASE);
+			}
+
+			/*
+			 * Setting charge option #0-#3
+			 */
+			/*
+			 * Battery Learn Mode Check
+			 */
+			if (IS_MASK_SET(u8Power_Flag1, adapter_pin)
+					&& (IS_MASK_SET(u8BAT1_Ctrl1,bat1_force_dischg)
+						|| IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
+			{
+				/* setup enter learn mode */
+				SET_MASK(u16SBC_R_CHG_OPTION0,REG12_EN_LEARN);
+			}
+			else
+			{
+				/* setup exit learn mode */
+				CLEAR_MASK(u16SBC_R_CHG_OPTION0,REG12_EN_LEARN);
+			}
+
+			/*
+			 * Battery Charger Power Mode Check
+			 */
+			if (IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))
+			{
+				/* setup enter performance mode */
+				SET_MASK(u16SBC_R_CHG_OPTION0,REG12_EN_LWPWR);
+			}
+			else
+			{
+				/* setup enter low power mode */
+				CLEAR_MASK(u16SBC_R_CHG_OPTION0,REG12_EN_LWPWR);
+			}
+
+			u16SBC_CHG_OPTION0 = u16SBC_R_CHG_OPTION0;
+			u16SBC_CHG_OPTION1 = u16SBC_R_CHG_OPTION1;
+			u16SBC_CHG_OPTION2 = u16SBC_R_CHG_OPTION2;
+
+			/*
+			 * Hybrid Power Boost Check
+			 */
+			if (IS_MASK_CLEAR(u8System_Status,HybridBoostOff))
+			{
+				/* Enable hybrid power boost */
+				SET_MASK(u16SBC_R_CHG_OPTION3,REG37_EN_HYBRID_BOOST);
+			}
+			else
+			{
+				/* Disable hybrid power boost */
+				CLEAR_MASK(u16SBC_R_CHG_OPTION3,REG37_EN_HYBRID_BOOST);
+			}
+
+			u16SBC_CHG_OPTION3 = u16SBC_R_CHG_OPTION3;
+			/*
+			 * Setting prochot option #0-#1
+			 */
+			u16SBC_PHOT_OPTION0 = u16SBC_R_PHOT_OPTION0;
+			u16SBC_PHOT_OPTION1 = u16SBC_R_PHOT_OPTION1;
+#if 0		/* ooxx checking */
+			u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS0;
+
+			if (Read_ACIN() && (!Read_BAT1_In()))			// AC and BATT in
+			{
+				// if both AC and Batt plug in !!
+				if (SystemIsS5)
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS5;
+				}
+				else
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS0;
+				}
+			}
+			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+			{
+				if (SystemIsS5)
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_ACS5;
+				}
+				else
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_ACS0;
+				}
+			}
+			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+			{
+				if (SystemIsS5)
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS5;
+				}
+				else
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS0;
+				}
+			}
+			else
+			{
+				if (SystemIsS5)
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS5;
+				}
+				else
+				{
+					u16SBC_Control1 = ISL95522_0x3D_Setting_DCS0;
+				}
+			}
+
+			/*
+			 * Setting smart charger AC prochot
+			*/
+			u16SBC_AC_Prochot = u16SBC_R_AC_Prochot;
+
+			if (IS_MASK_CLEAR(u8Barrel_Status3, F_PD_PortEnable))
+			{
+				if (u16PD_SysCurrent)
+				{
+					// (PD Current*10*1.25)/2
+					u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+				}
+				else
+				{
+					u16SBC_AC_Prochot = 0x0FDF;
+					//ECLTemp0 = 0x0FDF;		// 0x0D80 = 3456mA * 2 = 6912mA => Around 7.0A (witn 10m-ohm)
+				}
+			}
+			else // Barrel adapter
+			{
+				switch (u8Smart_Adapter_Id & 0xF)
+				{
+				case ADP_BARL_45W:
+					u16SBC_AC_Prochot = ISL95522_0x47_Setting_45W;
+					break;
+
+				case ADP_BARL_65W:
+					u16SBC_AC_Prochot = ISL95522_0x47_Setting_65W;
+					break;
+
+				case ADP_BARL_90W:
+				case ADP_BARL_120W:
+				case ADP_BARL_135W:
+				case ADP_BARL_150W:
+				case ADP_BARL_180W:
+				case ADP_BARL_200W:
+				case ADP_BARL_230W:
+				case ADP_BARL_280W:
+				case ADP_BARL_330W:
+					u16SBC_AC_Prochot = ISL95522_0x47_Setting_90W;
+					break;
+
+				default:
+					u16SBC_AC_Prochot = ISL95522_0x47_Setting_Default;
+					break;
+				}
+			}
+
+			/*
+			 * Setting smart charger DC prochot
+			 */
+			u16SBC_DC_Prochot = u16SBC_R_DC_Prochot;
+#endif
+			/*
+			 * Write smart charger settings
+			 */
+			u8SMBus1_Flag6|=(F_Set_Input_Curr+F_Set_Chg_Volt+F_Set_Chg_Curr+F_Set_Charge_OT0+F_Set_Charge_OT1+F_Set_Charge_OT2+F_Set_Charge_OT3);
+			u8SMBus1_Flag7|=(F_Set_Prochot_OP0+F_Set_Prochot_OP1);
+			SetChargerState(SCSTEP_CHG_WR_REG_COMPLETE);
+		}
+
+		break;
+
+	case SCSTEP_CHG_WR_REG_COMPLETE:
+		if ((!u8SMBus1_Flag6) && (!u8SMBus1_Flag7))
+		{
+			SetChargerState(SCSTEP_IDLE);
+		}
+
+		break;
+
+	case SCSTEP_IDLE:
+		break;
+
+	case SCSTEP_FAIL:
+		break;
+
+	default:
+		break;
+	}
+}
+
+#if (CHARGER_NVDC_SUPPORT)
+void NVDC_Ctrl(void)		// [CHECKED]
+{
+}
+
+void Check_NVDC_Disable_Charger(void)		// [CHECKED]
+{
+	UINT32  temp_Adapter_C;
+
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	{
+		if (IS_MASK_CLEAR(u8Charger_Status, NVDC_Disable_Charger))
+		{
+			/* check battery capacity is less than 20% and system in bybrid power mode!! */
+			if ((u8BAT1_Rsoc <= 20) && (u16BAT1_Rate & 0x8000) && (u16BAT1_Rate <= 0xFED4))
+			{
+				/*
+				 * Battery provide Power ,
+				 * Bat_current <= -300mA, Disable Charger and set 0x3F 0x17C0
+				 */
+				if (++u8NVDC_DisCharge_Time >= 5)
+				{
+					//SetChargerFlowState(TerminateChrg);
+					SET_MASK(u8Charger_Status, NVDC_Disable_Charger);
+					u8NVDC_DisCharge_Time = 0;
+					/* need disable charge current first!! */
+					u16SBC_Charge_Current = 0;
+					bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, SBC_C_CHG_I, &u16SBC_Charge_Current, 0);
+					EnableConfigSmartCharger();
+				}
+			}
+			else
+			{
+				u8NVDC_DisCharge_Time = 0;
+			}
+		}
+		else
+		{
+			temp_Adapter_C = u16AC_SYSI_HiLimit;
+			temp_Adapter_C = ((temp_Adapter_C * 8) / 10);
+
+			/* check if average System power < 80% average OCP trig point power!! */
+			if ((u16SYSI_Average < temp_Adapter_C) && (u8PowerState_Now == 0))
+			{
+				if (++u8NVDC_EnCharger_Time >= 5)
+				{
+#if (BAT_CHARGER_SUPPORT)
+					SetChargerFlowState(PrepareCharge);
+#endif
+					CLEAR_MASK(u8Charger_Status, NVDC_Disable_Charger);
+					u8NVDC_EnCharger_Time = 0;
+				}
+			}
+			else
+			{
+				u8NVDC_EnCharger_Time = 0;
+			}
+		}
+	}
+	else
+	{
+		u8NVDC_EnCharger_Time = 0;
+		u8NVDC_DisCharge_Time = 0;
+	}
+}
+#endif
+
+/*
+ *
+ */
+void SetChargerByPassMode(void)
+{
+}
+
+/*
+ *
+ */
+void BarrelRemoveInBypassMode(void)
+{
+}
+
+
+#endif
+
+#endif	/* end of ISL95522 */
