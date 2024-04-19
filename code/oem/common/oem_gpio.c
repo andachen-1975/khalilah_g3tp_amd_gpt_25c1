@@ -34,10 +34,22 @@ const sInitGPIOReg asInitGPIOReg[] =
 {
 	{ &GCR,     GCR_INIT        },
 	{ &GCR2,    GCR2_INIT       },
-	{ &GCR19,   GCR19_INIT      },
-	{ &GCR20,   GCR20_INIT      },
-	{ &GCR21,   GCR21_INIT      },
-	{ &GCR22,   GCR22_INIT      },
+#ifdef GPIO_VOLT_SEL_SUPPORT
+	{ &GCR19,	GCR19_INIT		},
+	{ &GCR20,	GCR20_INIT		},
+	{ &GCR21,	GCR21_INIT		},
+	{ &GCR22,	GCR22_INIT		},
+	{ &GPAVSR,	GPAVSR_INIT 	},
+	{ &GPBVSR,	GPBVSR_INIT 	},
+	{ &GPCVSR,	GPCVSR_INIT 	},
+	{ &GPDVSR,	GPDVSR_INIT 	},
+	{ &GPEVSR,	GPEVSR_INIT 	},
+	{ &GPFVSR,	GPFVSR_INIT 	},
+	{ &GPGVSR,	GPGVSR_INIT 	},
+	{ &GPHVSR,	GPHVSR_INIT 	},
+	{ &GPIVSR,	GPIVSR_INIT 	},
+	{ &GPJVSR,	GPJVSR_INIT 	},
+#endif
 
 	{ &GPDRA,   PORTA_INIT      },  /* Port A Data port Init */
 	{ &GPDRB,   PORTB_INIT      },  /* Port B Data port Init */
@@ -52,10 +64,13 @@ const sInitGPIOReg asInitGPIOReg[] =
 
 	{ &GPOTA, 	GPOTA_INIT		},
 	{ &GPOTB,  	GPOTB_INIT		},
+	{ &GPOTC,  	GPOTC_INIT		},
 	{ &GPOTD,  	GPOTD_INIT		},
 	{ &GPOTE,  	GPOTE_INIT		},
 	{ &GPOTF,  	GPOTF_INIT		},
+	{ &GPOTG,  	GPOTG_INIT		},
 	{ &GPOTH,  	GPOTH_INIT		},
+	{ &GPOTI,  	GPOTI_INIT		},
 	{ &GPOTJ,  	GPOTJ_INIT		},
 
 	{ &GPCRA0,  PORTA0_CTRL     },

@@ -79,18 +79,19 @@
 
 #define GCR2_INIT			0x00
 
-/* General Control 19 Register (GCR19)
- * GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
- * BIT7     - GPB5 Input Voltage Selection
- * BIT6     - GPB6 Input Voltage Selection
- * BIT5     - GPC1 Input Voltage Selection
- * BIT4     - GPC2 Input Voltage Selection
- * BIT3     - GPC7 Input Voltage Selection
- * BIT2     - GPD0 Input Voltage Selection
- * BIT1     - GPD1 Input Voltage Selection
- * BIT0     - GPD2 Input Voltage Selection
- */
 #ifdef GPIO_VOLT_SEL_SUPPORT
+	/* General Control 19 Register (GCR19)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7 	- GPB5 Input Voltage Selection
+	* BIT6 	- GPB6 Input Voltage Selection
+	* BIT5 	- GPC1 Input Voltage Selection
+	* BIT4 	- GPC2 Input Voltage Selection
+	* BIT3 	- GPC7 Input Voltage Selection
+	* BIT2 	- GPD0 Input Voltage Selection
+	* BIT1 	- GPD1 Input Voltage Selection
+	* BIT0 	- GPD2 Input Voltage Selection
+	*/
+
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
 		#define GCR19_INIT          0x01
@@ -98,47 +99,175 @@
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
 	#endif /* ESPI_INTERFACE_SUPPORT */
-#endif /* GPIO_VOLT_SEL_SUPPORT */
 
-/* General Control 20 Register (GCR20)
- * GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
- * BIT7     - GPD3 Input Voltage Selection
- * BIT6     - GPD4 Input Voltage Selection
- * BIT5     - GPE0 Input Voltage Selection
- * BIT4     - GPE6 Input Voltage Selection
- * BIT3     - GPE7 Input Voltage Selection
- * BIT2     - GPF2 Input Voltage Selection
- * BIT1     - GPF3 Input Voltage Selection
- * BIT0     - GPF4 Input Voltage Selection
- */
-#define GCR20_INIT              0x00
+	/* General Control 20 Register (GCR20)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7 	- GPD3 Input Voltage Selection
+	* BIT6 	- GPD4 Input Voltage Selection
+	* BIT5 	- GPE0 Input Voltage Selection
+	* BIT4 	- GPE6 Input Voltage Selection
+	* BIT3 	- GPE7 Input Voltage Selection
+	* BIT2 	- GPF2 Input Voltage Selection
+	* BIT1 	- GPF3 Input Voltage Selection
+	* BIT0 	- GPF4 Input Voltage Selection
+	*/
+	#define GCR20_INIT              0x00
 
-/* General Control 21 Register (GCR21)
- * GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
- * BIT7     - GPF5 Input Voltage Selection
- * BIT6     - GPF6 Input Voltage Selection
- * BIT5     - GPF7 Input Voltage Selection
- * BIT4     - GPG1 Input Voltage Selection
- * BIT3     - GPG6 Input Voltage Selection
- * BIT2     - GPH0 Input Voltage Selection
- * BIT1     - GPH1 Input Voltage Selection
- * BIT0     - GPH2 Input Voltage Selection
- */
-#define GCR21_INIT              0x00
+	/* General Control 21 Register (GCR21)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7 	- GPF5 Input Voltage Selection
+	* BIT6 	- GPF6 Input Voltage Selection
+	* BIT5 	- GPF7 Input Voltage Selection
+	* BIT4 	- GPG1 Input Voltage Selection
+	* BIT3 	- GPG6 Input Voltage Selection
+	* BIT2 	- GPH0 Input Voltage Selection
+	* BIT1 	- GPH1 Input Voltage Selection
+	* BIT0 	- GPH2 Input Voltage Selection
+	*/
+	#define GCR21_INIT              0x00
 
-/* General Control 22 Register (GCR22)
- * GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
- * BIT7     - VCC Power Domain Select
- * BIT3     - GPA4 Input Voltage Selection
- * BIT2     - GPA5 Input Voltage Selection
- */
+	/* General Control 22 Register (GCR22)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7 	- VCC Power Domain Select
+	* BIT3 	- GPA4 Input Voltage Selection
+	* BIT2 	- GPA5 Input Voltage Selection
+	*/
 
-#ifdef GPIO_VOLT_SEL_SUPPORT
 	#if (SUPPORT_VCC_1V8)
 		#define GCR22_INIT          (0x00|0x80)
 	#else
 		#define GCR22_INIT          (0x00|0x00)
 	#endif /* SUPPORT_VCC_1V8 */
+
+	/* GPA Voltage Selection Register (GPAVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - GPA7 Input Voltage Selection
+	* BIT6     - GPA6 Input Voltage Selection
+	* BIT5     - Reserved
+	* BIT4     - Reserved
+	* BIT3     - GPA3 Input Voltage Selection
+	* BIT2     - GPA2 Input Voltage Selection
+	* BIT1     - GPA1 Input Voltage Selection
+	* BIT0     - GPA0 Input Voltage Selection
+	*/
+	#define GPAVSR_INIT				0x00
+
+	/* GPB Voltage Selection Register (GPBVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - Reserved
+	* BIT6     - Reserved
+	* BIT5     - Reserved
+	* BIT4     - Reserved
+	* BIT3     - Reserved
+	* BIT2     - GPB2 Input Voltage Selection
+	* BIT1     - Reserved
+	* BIT0     - Reserved
+	*/
+	#define GPBVSR_INIT				0x00
+
+	/* GPC Voltage Selection Register (GPCVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - Reserved
+	* BIT6     - GPC6 Input Voltage Selection
+	* BIT5     - GPC5 Input Voltage Selection
+	* BIT4     - GPC4 Input Voltage Selection
+	* BIT3     - GPC3 Input Voltage Selection
+	* BIT2     - Reserved
+	* BIT1     - Reserved
+	* BIT0     - GPC0 Input Voltage Selection
+	*/
+	#define GPCVSR_INIT				0x00
+
+	/* GPD Voltage Selection Register (GPDVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - GPD7 Input Voltage Selection
+	* BIT6     - GPD6 Input Voltage Selection
+	* BIT5     - GPD5 Input Voltage Selection
+	* BIT4     - Reserved
+	* BIT3     - Reserved
+	* BIT2     - Reserved
+	* BIT1     - Reserved
+	* BIT0     - Reserved
+	*/
+	#define GPDVSR_INIT				0x00
+
+	/* GPE Voltage Selection Register (GPEVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - Reserved
+	* BIT6     - Reserved
+	* BIT5     - GPE5 Input Voltage Selection
+	* BIT4     - Reserved
+	* BIT3     - GPE3 Input Voltage Selection
+	* BIT2     - GPE2 Input Voltage Selection
+	* BIT1     - GPE1 Input Voltage Selection
+	* BIT0     - Reserved
+	*/
+	#define GPEVSR_INIT				0x00
+
+	/* GPF Voltage Selection Register (GPFVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - Reserved
+	* BIT6     - Reserved
+	* BIT5     - Reserved
+	* BIT4     - Reserved
+	* BIT3     - Reserved
+	* BIT2     - Reserved
+	* BIT1     - GPF1 Input Voltage Selection
+	* BIT0     - GPF0 Input Voltage Selection
+	*/
+	#define GPFVSR_INIT				0x00
+
+	/* GPG Voltage Selection Register (GPGVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - Reserved
+	* BIT6     - Reserved
+	* BIT5     - Reserved
+	* BIT4     - Reserved
+	* BIT3     - Reserved
+	* BIT2     - GPG2 Input Voltage Selection
+	* BIT1     - Reserved
+	* BIT0     - GPG0 Input Voltage Selection
+	*/
+	#define GPGVSR_INIT				0x00
+
+	/* GPH Voltage Selection Register (GPHVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - GPH7 Input Voltage Selection
+	* BIT6     - GPH6 Input Voltage Selection
+	* BIT5     - GPH5 Input Voltage Selection
+	* BIT4     - GPH4 Input Voltage Selection
+	* BIT3     - GPH3 Input Voltage Selection
+	* BIT2     - Reserved
+	* BIT1     - Reserved
+	* BIT0     - Reserved
+	*/
+	#define GPHVSR_INIT				0x00
+
+	/* GPI Voltage Selection Register (GPIVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - GPI7 Input Voltage Selection
+	* BIT6     - GPI6 Input Voltage Selection
+	* BIT5     - GPI5 Input Voltage Selection
+	* BIT4     - GPI4 Input Voltage Selection
+	* BIT3     - GPI3 Input Voltage Selection
+	* BIT2     - GPI2 Input Voltage Selection
+	* BIT1     - GPI1 Input Voltage Selection
+	* BIT0     - GPI0 Input Voltage Selection
+	*/
+	#define GPIVSR_INIT				0x00
+
+	/* GPJ Voltage Selection Register (GPJVSR)
+	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
+	* BIT7     - GPJ7 Input Voltage Selection
+	* BIT6     - GPJ6 Input Voltage Selection
+	* BIT5     - GPJ5 Input Voltage Selection
+	* BIT4     - GPJ4 Input Voltage Selection
+	* BIT3     - GPJ3 Input Voltage Selection
+	* BIT2     - GPJ2 Input Voltage Selection
+	* BIT1     - GPJ1 Input Voltage Selection
+	* BIT0     - GPJ0 Input Voltage Selection
+	*/
+	#define GPJVSR_INIT				0x00
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /*-----------------------------------------------------------------------------
@@ -188,6 +317,7 @@
  */
 
 #define PORTC_INIT      0x00                // PORT Data
+#define GPOTC_INIT      0x00                // PORT GPO TYPE
 
 #define PORTC0_CTRL     INPUT               // ID2 (non PD)/PDEC_I2EC_IRQ# (PD)
 #define PORTC1_CTRL     ALT                 // MCLK1  (for AMD APU thermal sensor and 80 port debug card)
@@ -263,6 +393,7 @@
  */
 
 #define PORTG_INIT      0x00                // PORT Data
+#define GPOTG_INIT      0x00                // PORT GPO TYPE
 
 #define PORTG0_CTRL     OUTPUT              // VOLMUTE#
 #define PORTG1_CTRL     OUTPUT              // WLAN_PW
@@ -300,6 +431,7 @@
  */
 
 #define PORTI_INIT      0x00                // PORT Data
+#define GPOTI_INIT      0x00                // PORT GPO TYPE
 
 #define PORTI0_CTRL     OUTPUT              // TP_EN
 #define PORTI1_CTRL     ALT                 // AD_TYPE
