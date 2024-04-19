@@ -2901,6 +2901,9 @@ void Hook_LPCRST(void)
 		*/
 		IO_EC_BKOFF_ON();
 #endif
+
+		/* Avid 24C1 HP BIOS PM request default GPU state is off in reboot */
+		CLEAR_MASK(u8Sys_Ctrl1,dgpu_en);
 	}
 
 	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));
