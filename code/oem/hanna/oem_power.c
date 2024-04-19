@@ -423,7 +423,7 @@ void PF_LANPOWER_ON(void)
 void PF_USB_ON(void)
 {
 	USB_PWR_ON();
-	USB_CTRL2_HI();
+	USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
 	TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
@@ -502,7 +502,7 @@ UINT8 PF_USB_OFF(void)
 #else
 			/* Non-USB charge function!! */
 			USB_PWR_OFF();
-			USB_CTRL2_LO();
+			USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -518,7 +518,7 @@ UINT8 PF_USB_OFF(void)
 #if (!EC_USB_CHARGER)
 		// Non-USB charge function!!
 		USB_PWR_OFF();            // legacy USB port
-		USB_CTRL2_LO();
+		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -677,9 +677,9 @@ UINT8 PF_GPIO33_ON(void)
 	return 1;
 }
 
-UINT8 PF_TopSwap_OFF(void)
+UINT8 PF_TOP_SWAP_OFF(void)
 {
-	TopSwap_OFF();
+	TOP_SWAP_OFF();
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -1012,11 +1012,11 @@ UINT8 PF_TopSwapStrapPin(void)
 {
 	if (IS_MASK_SET(u8Power_Flag3,topswap_pin) || IS_MASK_SET(u8Power_Flag3,bios_topswap_en))
 	{
-		TopSwap_ON();
+		TOP_SWAP_ON();
 	}
 	else
 	{
-		TopSwap_OFF();
+		TOP_SWAP_OFF();
 	}
 
 	/* Only for consistancy of function type Change function type from
@@ -1304,7 +1304,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
 	{ PF_GPIO33_ON,         0,      0,  },
-	{ PF_TopSwap_OFF,       0,      0,  },
+	{ PF_TOP_SWAP_OFF,      0,      0,  },
 #if (IR_SENSOR_SUPPORT)
 	{ Init_OST_IR_Sensor,	0,		0,	},
 #endif
@@ -3934,7 +3934,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	if (mode == USBMode_CDP)
 	{
 		USB_PWR_ON();
-		USB_CTRL2_HI();
+		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
@@ -3946,7 +3946,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	else if (mode == USBMode_OFF)
 	{
 		USB_PWR_OFF();
-		USB_CTRL2_LO();
+		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -3960,7 +3960,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		// USB type-A did NOT support BC1.2 charge!!
 		//USB_PWR_ON();
 		USB_PWR_OFF();
-		USB_CTRL2_LO();
+		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -3972,7 +3972,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	else if (mode == USBMode_DCPWAKE)
 	{
 		USB_PWR_ON();
-		USB_CTRL2_HI();
+		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -3986,7 +3986,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	else if (mode == USBMode_SDP2)
 	{
 		USB_PWR_ON();
-		USB_CTRL2_HI();
+		USBCTRL2_ON();
 		TYPEA_SEL_HI();// ILIM_SEL as Low
 	}
 
@@ -4107,14 +4107,6 @@ void OEM_MonitorUSBPS(void)
 				// AC mode
 				if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
 				{
-					if (!Read_S55V())
-					{
-						USB_PWR_OFF();
-						S55V_ON();
-						DelayXms(5);
-						USB_PWR_ON();
-					}
-
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 				}
 				else
@@ -4133,14 +4125,6 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
 					{
-						if (!Read_S55V())   //if 3VS5 have power then keep 5VS5 power
-						{
-							USB_PWR_OFF();
-							S55V_ON();
-							DelayXms(5);
-							USB_PWR_ON();
-						}
-
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 					}
 					else

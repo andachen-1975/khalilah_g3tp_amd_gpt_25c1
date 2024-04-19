@@ -72,7 +72,7 @@
 *****************************************************************************/
 #define SMBUS_CENTER_SUPPORT  				/* Define : for SMBus service center */
 //#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
-//#define SMCLK2_PIN_SEL_SUPPORT      			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
+//#define SMCLK2_PIN_SEL_SUPPORT			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
 
 #define SMBUS4_SUPPORT        			/* Define : Support SMBUS channel D */
 #define SMBUS5_SUPPORT        			/* Define : Support SMBUS channel E */
@@ -251,7 +251,7 @@
  *
  *
 *****************************************************************************/
-#define PS2_interface				TRUE
+#define PS2_interface				FALSE
 #define TouchPad_only       	    TRUE    /* True : Only touch pad device in this project */
 /*
  * Note : If TouchPad_only is set, remeber to call
@@ -317,7 +317,7 @@
  ****************************************************************************/
 
 #define IO8013_SUPPORT       FALSE 	// True : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       FALSE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO830x_SUPPORT       TRUE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
@@ -499,7 +499,7 @@
 #define TI_PD						BIT0
 #define IFX_PD					BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
-#define MULTI_PD					(BIT7|RTK_PD)			//Or TI only 1 port
+#define MULTI_PD					(BIT7|RTK_PD|TI_PD)			//Or TI only 1 port
 
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
@@ -726,8 +726,8 @@
 #define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.
 #define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
-#define EC_PORT_80H_DEBUG           FALSE	// for db debug
-#define EC_PORT_80H_DEBUG_MAXIM6958	FALSE	// for used with MAXIM IC - MAX6958/MAX6959.
+#define EC_PORT_80H_DEBUG           TRUE	// for db debug
+#define EC_PORT_80H_DEBUG_MAXIM6958	TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
 #define CATERR_DETECTION			TRUE	//
 
 #if (!EC_PORT_80H_DEBUG_MAXIM6958)

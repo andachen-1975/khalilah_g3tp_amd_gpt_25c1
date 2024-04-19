@@ -543,8 +543,8 @@
 /*
  * ACZ_SPKR (aka TopSwap, topswap functional strap pin)
  */
-#define TopSwap_ON()            GPCRB5=OUTPUT; SET_MASK(GPDRB,BIT(5))
-#define TopSwap_OFF()           GPCRB5=INPUT; CLEAR_MASK(GPDRB,BIT(5))
+#define TOP_SWAP_ON()            GPCRB5=OUTPUT; SET_MASK(GPDRB,BIT(5))
+#define TOP_SWAP_OFF()           GPCRB5=INPUT; CLEAR_MASK(GPDRB,BIT(5))
 
 
 

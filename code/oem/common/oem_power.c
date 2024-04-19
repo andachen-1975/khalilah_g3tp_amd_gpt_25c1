@@ -677,9 +677,9 @@ UINT8 PF_GPIO33_ON(void)
 	return 1;
 }
 
-UINT8 PF_TopSwap_OFF(void)
+UINT8 PF_TOP_SWAP_OFF(void)
 {
-	TopSwap_OFF();
+	TOP_SWAP_OFF();
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -1012,11 +1012,11 @@ UINT8 PF_TopSwapStrapPin(void)
 {
 	if (IS_MASK_SET(u8Power_Flag3,topswap_pin) || IS_MASK_SET(u8Power_Flag3,bios_topswap_en))
 	{
-		TopSwap_ON();
+		TOP_SWAP_ON();
 	}
 	else
 	{
-		TopSwap_OFF();
+		TOP_SWAP_OFF();
 	}
 
 	/* Only for consistancy of function type Change function type from
@@ -1304,7 +1304,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
 	{ PF_GPIO33_ON,         0,      0,  },
-	{ PF_TopSwap_OFF,       0,      0,  },
+	{ PF_TOP_SWAP_OFF,      0,      0,  },
 #if (IR_SENSOR_SUPPORT)
 	{ Init_OST_IR_Sensor,	0,		0,	},
 #endif

@@ -30,41 +30,25 @@
  *      If the project doesn't use the channel. Please mark the define.
  */
 
-//#define FixCh0        ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable) */
-#define FixCh1          ADCChannel_1    /* Save to u16Fix_Avg_ADC1  (switchable) */
-#define FixCh2          ADCChannel_2    /* Save to u16Fix_Avg_ADC2  (switchable) AD_TYPE */
-//#define FixCh3        ADCChannel_3    /* Save to u16Fix_Avg_ADC3  (switchable) */
-//#define FixCh4                          /* only for ADC channel 4 (Fixed) THERMISTOR2 */
-#define FixCh5                          /* only for ADC channel 5 (Fixed) THERMISTOR1 */
-#define FixCh6                          /* only for ADC channel 6 (Fixed) THERMISTOR_SHDN */
-#define FixCh7                          /* only for ADC channel 7 (Fixed) SYS_I */
+//#define FixCh0        ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable)	*/
+#define FixCh1          ADCChannel_1    /* Save to u16Fix_Avg_ADC1  (switchable)	*/
+#define FixCh2          ADCChannel_2    /* Save to u16Fix_Avg_ADC2  (switchable)	*/
+#define FixCh3          ADCChannel_3    /* Save to u16Fix_Avg_ADC3  (switchable)	*/
+#define FixCh4                          /* only for ADC channel 4 (Fixed)			*/
+#define FixCh5                          /* only for ADC channel 5 (Fixed)			*/
+#define FixCh6                          /* only for ADC channel 6 (Fixed)			*/
+#define FixCh7                          /* only for ADC channel 7 (Fixed)			*/
 
 /*
  * ADC input
  */
-#define Read_AD_TYPE()				u16Fix_Avg_ADC1 	/* AD_TYPE (aka Smart Adapter ID) */
-#define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* ADAPTER_SEL_EC/BOARD_ID_EC (aka EC Board ID) */
-//#define Read_AD_AIR()     		u16Fix_Avg_ADC3
-#define Read_BAT_I()				u16Fix_Avg_ADC4 	/* BAT_I for ISL95522AHRZ-T */
-
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* Thermistor_Ambient (ADC0) */
-#else
-	#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
-#endif
-
-#define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5	/* THRM_MOINTOR1 (ADC5)		TM5400 */
-#define Read_Thermistor1_Temp() 	u16Fix_Avg_ADC6 /* THRM_MOINTOR_SHDN (ADC6)	TM5401 */
-#define Read_SYS_I()            	u16Fix_Avg_ADC7 /* SYS_I (ADC7) */
-
-/*
- * For BSYS_I feature
- * Note:
- * There are for second ADC pin to monitor battery power if charger IC support
- * (1) default BSYS_I @ GPI3 (ADC3)
- * (2) If don't suuport please define to 0
- */
-#define Read_ABat_I()           	0
+#define Read_AD_TYPE()				u16Fix_Avg_ADC1		/* (ADC1) AD_TYPE			*/
+#define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
+#define Read_BAT_I()				u16Fix_Avg_ADC3 	/* (ADC3) BAT_I				*/
+#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC4		/* (ADC4) TM_ADC4			*/
+#define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5		/* (ADC5) TM_ADC5			*/
+#define Read_Thermistor1_Temp() 	u16Fix_Avg_ADC6		/* (ADC6) TM_ADC6			*/
+#define Read_SYS_I()            	u16Fix_Avg_ADC7		/* (ADC7) SYS_I				*/
 
 /*
  * External Calling Prototype
