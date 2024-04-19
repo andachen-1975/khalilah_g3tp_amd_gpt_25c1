@@ -126,8 +126,9 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_timer.o\
 	$(OBJ_PATH)/oem_barrel.o\
 	$(OBJ_PATH)/oem_peakshift.o\
-	$(OBJ_PATH)/oem_charger_drv.o\
 	$(OBJ_PATH)/oem_charger.o\
+	$(OBJ_PATH)/oem_charger_isl95522.o\
+	$(OBJ_PATH)/oem_charger_bq24800.o\
 	$(OBJ_PATH)/oem_pd_ti.o\
 	$(OBJ_PATH)/oem_pd_rtk.o\
 	$(OBJ_PATH)/oem_pd_hal.o\
