@@ -662,15 +662,15 @@
 /*
  * GPPC_R2_EC_R (aka GPIO33, ME functional strap pin)
  */
-#define GPIO33_ON()             CLEAR_MASK(GPDRD,BIT(4))                    /* EC_ME_UNLOCK	LO*/
-#define GPIO33_OFF()            SET_MASK(GPDRD,BIT(4))                      /* EC_ME_UNLOCK	HI*/
-#define GPIO33_PinType          GPCRD4                                      /* EC_ME_UNLOCK	*/
+#define ME_UNLOCK()             SET_MASK(GPDRD,BIT(4))      /* EC_ME_UNLOCK	HI	*/
+#define ME_LOCK()               CLEAR_MASK(GPDRD,BIT(4))    /* EC_ME_UNLOCK	LO	*/
+#define ME_UNLOCK_PinType       GPCRD4                      /* EC_ME_UNLOCK		*/
 
 /*
  * ACZ_SPKR (aka TopSwap, topswap functional strap pin)
  */
-#define TOP_SWAP_ON()            GPCRA6=OUTPUT; SET_MASK(GPDRA,BIT(6))      /* TOP_SWAP_EC HI	*/
-#define TOP_SWAP_OFF()           GPCRA6=OUTPUT; CLEAR_MASK(GPDRA,BIT(6))    /* TOP_SWAP_EC LO	*/
+#define TOP_SWAP_ON()           SET_MASK(GPDRA,BIT(6))      /* TOP_SWAP_EC HI	*/
+#define TOP_SWAP_OFF()          CLEAR_MASK(GPDRA,BIT(6))    /* TOP_SWAP_EC LO	*/
 
 #define BAT_LOW_LOW()
 #define BAT_LOW_HIGH()
@@ -799,11 +799,6 @@
 #define MRESET_ON()             /**/
 #define MRESET_OFF()            /**/
 
-#define EC_TYPEC_CHG_ON()		//SET_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
-#define EC_TYPEC_CHG_OFF()		//CLEAR_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
-#define EC_TYPEC_CHG_HI_ON()	//SET_MASK(GPDRI, BIT(4))		// EC_TYPEC_CHG_HI		//51366
-#define EC_TYPEC_CHG_HI_OFF()	//CLEAR_MASK(GPDRI, BIT(4))		// EC_TYPEC_CHG_HI		//51366
-
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT() IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
 	#define IS_PD2_IRQ_ASSERT() 0
@@ -837,20 +832,20 @@
 	|  1   |   1    |  3.0A (DCP)
 	+------+--------+-------------
 **/
-#define TYPEC_CHG_ON() 		    SET_MASK(GPDRB,BIT(2))          /* USB_BC_ON	*/
-#define TYPEC_CHG_OFF()	        CLEAR_MASK(GPDRB,BIT(2))        /* USB_BC_ON	*/
+#define TYPEC_CHG_ON()
+#define TYPEC_CHG_OFF()
 
 #define TYPEC_CHG_HI_ON()
 #define TYPEC_CHG_HI_OFF()
 
-#define TYPEA_CHG_ON()
-#define TYPEA_CHG_OFF()
+#define TYPEA_CHG_ON() 	        SET_MASK(GPDRB,BIT(2))          /* USB_BC_ON HI	*/
+#define TYPEA_CHG_OFF()	        CLEAR_MASK(GPDRB,BIT(2))        /* USB_BC_ON LO	*/
 
-#define TYPEA_CHG_HI_ON()
-#define TYPEA_CHG_HI_OFF()
+#define TYPEA_CHG_HI_ON()       SET_MASK(GPDRJ,BIT(1))          /* ILIM_SET HI	*/
+#define TYPEA_CHG_HI_OFF()      CLEAR_MASK(GPDRJ,BIT(1))        /* ILIM_SET LO	*/
 
-#define USBCTRL2_ON()			SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2	*/
-#define USBCTRL2_OFF()			CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2	*/
+#define USBCTRL2_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
+#define USBCTRL2_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	#define IS_SUPPORT_FAN2()	TRUE	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/

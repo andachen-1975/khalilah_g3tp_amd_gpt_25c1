@@ -23,18 +23,13 @@
 #define OEM_BALABALA				4
 #define OMEN_HPT					5
 
-//#define PROJECT_PLATFORM			OPP_LNL		/* EE is  */
-//#define PROJECT_PLATFORM			OPP_ARL		/* EE is  */
-//#define PROJECT_PLATFORM			OPP_MTL		/* EE is  */
 #define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */
-//#define PROJECT_PLATFORM			OPP_ADLN	/* EE is Ashen/Ziv	*/
-//#define PROJECT_PLATFORM			OPP_JSL
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
 
-//#define FORCE_BOARD
+#define FORCE_BOARD		// For Pre-DB test
 
 
 /****************************************************************************
@@ -360,7 +355,7 @@
 #define HP_BAT_SHIP_MODE                  	/* Ship mode doesn't support of volks 20121120 doesn't support */
 #define HP_BAT_STORAGE_MODE                 /* Battery Storage mode control. */
 #define HP_BAT_SHIP_MODE_23C1		TRUE	/* Since 23C1 project change from storage mode to ship mode */
-#define HP_LID_BAT_STORAGE_MODE		TRUE
+#define HP_LID_BAT_STORAGE_MODE		FALSE
 #define ENTER_BAT_STORAGE_MODE		0
 #define ENTER_BAT_SHIP_MODE			1
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
@@ -375,7 +370,7 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
-#define HP_PLN_SUPPORT				TRUE
+#define HP_PLN_SUPPORT				FALSE
 /*
  * Control ACPI
  */
@@ -423,7 +418,7 @@
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
+#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
@@ -636,7 +631,7 @@
 #define EC_RTC_TIMER_CAL_SUPPORT        TRUE    // True : To add/sub offset time of EC RTC time in S5,S4,and S3.
 #define EC_THERMISTOR_SUPPORT       	TRUE    //
 #define EC_ADAPTER_RECHECK      		TRUE    //
-#define EC_USB_CHARGER                  FALSE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
+#define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
 #define EC_USBD_DYNAMIC_CHARGE			FALSE	// True: Support USB dynamic charge with ILIM_SEL pin (CDP and SDP2 switch on S0)
 #define EC_USB_PORT_LOW_ACTIVE			FALSE	// True: USBC port control from active high to low due to eLPM support and avoid leakage current
 #define EC_ACPI_ERR13_RETRY             FALSE   // ACPI Error (13) workaround select, TRUE : 80/81/82 SCI retry.  FALSE : 82 SCI retry
@@ -738,7 +733,7 @@
 
 #define EC_ITPD_WAKE_DEBUG          FALSE
 #define EC_ACPI_DEBUG               FALSE
-#define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
+#define DEBUG_DISABLE_ALL_PROTECT	TRUE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
 //------------------------------------------------------------
 // Debug Message function
@@ -748,6 +743,7 @@
 /*
  * Battery Charger IC
  */
+#define BQ24800
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H
 /*-----------------------------------------------------------------------------

@@ -5155,15 +5155,15 @@ static void rtkOem_Pd_SetPortLimit(UINT8 port)
 		if (IS_MASK_SET(asPDDataS[port].PwrStat, PD_Limit))
 		{
 			/* Keep 1.5A */
-			EC_TYPEC_CHG_ON();
-			EC_TYPEC_CHG_HI_OFF();
+			TYPEC_CHG_ON();
+			TYPEC_CHG_HI_OFF();
 			SET_MASK(asPDDataS[port].Status3, PdPortPwrLimit);
 		}
 		else
 		{
 			/* Keep 3A */
-			EC_TYPEC_CHG_OFF();
-			EC_TYPEC_CHG_HI_ON();
+			TYPEC_CHG_OFF();
+			TYPEC_CHG_HI_ON();
 			CLEAR_MASK(asPDDataS[port].Status3, PdPortPwrLimit);
 		}
 

@@ -581,7 +581,7 @@ void InitOemVariable(void)
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)
-	SEI_MASK(u8Sys_Model,usb_charge_en);
+	SET_MASK(u8Sys_Model, usb_charge_en);
 #endif
 	/* 8% Blinking Bat LED */
 	u8BAT1_Low_Cap = HP_Low_battery_level;

@@ -352,11 +352,7 @@
 #define PORTC3_CTRL     INPUT+PULL_DW   // NC
 #define PORTC4_CTRL     INPUT           // TEMP_MBAT
 #define PORTC5_CTRL     INPUT+PULL_DW   // NC
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	#define PORTC6_CTRL		OUTPUT		// DGPU_PROCHOT_EC#
-#else
-	#define PORTC6_CTRL     INPUT     	// NC
-#endif
+#define PORTC6_CTRL     INPUT     	    // NC
 #define PORTC7_CTRL     ALT          	// PDEC_I2C_SCL
 
 /*-----------------------------------------------------------------------------
@@ -616,10 +612,11 @@
 
 #define TYPE_C_AOU_ON()
 #define TYPE_C_AOU_OFF()
-#define EC_TYPEC_CHG_ON()		//SET_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
-#define EC_TYPEC_CHG_OFF()		//CLEAR_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
-#define EC_TYPEC_CHG_HI_ON()	//SET_MASK(GPDRI, BIT(4))		// EC_TYPEC_CHG_HI		//51366
-#define EC_TYPEC_CHG_HI_OFF()	//CLEAR_MASK(GPDRI, BIT(4))	// EC_TYPEC_CHG_HI		//51366
+
+#define TYPEC_CHG_ON()		//SET_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
+#define TYPEC_CHG_OFF()		//CLEAR_MASK(GPDRH, BIT(6))		// EC_TYPEC_CHG		//51366
+#define TYPEC_CHG_HI_ON()	//SET_MASK(GPDRI, BIT(4))		// EC_TYPEC_CHG_HI		//51366
+#define TYPEC_CHG_HI_OFF()	//CLEAR_MASK(GPDRI, BIT(4))	// EC_TYPEC_CHG_HI		//51366
 
 #if (TYPEC_PD_TYPE & RTK_PD)
 	#define S55V_ON()           SET_MASK(GPDRH,BIT(0)); TYPE_C_AOU_ON(); // 5VS5_ON#
@@ -668,9 +665,9 @@
 /*
  * GPPC_R2_EC_R (aka GPIO33, ME functional strap pin)
  */
-#define GPIO33_ON()             CLEAR_MASK(GPDRG,BIT(1))
-#define GPIO33_OFF()            SET_MASK(GPDRG,BIT(1))
-#define GPIO33_PinType          GPCRG1
+#define ME_UNLOCK()             SET_MASK(GPDRG,BIT(1))
+#define ME_LOCK()               CLEAR_MASK(GPDRG,BIT(1))
+#define ME_UNLOCK_PinType       GPCRG1
 
 /*
  * ACZ_SPKR (aka TopSwap, topswap functional strap pin)
@@ -1015,15 +1012,8 @@
 	#define USB_CTRL2_LO()          // USB_CTRL2
 #endif
 
-
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	#define BAT_DISABLE_ODL_HI()		// BAT_DISABLE_ODL
-	#define BAT_DISABLE_ODL_LO()		// BAT_DISABLE_ODL
-
-#else
-	#define BAT_DISABLE_ODL_HI()		// BAT_DISABLE_ODL
-	#define BAT_DISABLE_ODL_LO()		// BAT_DISABLE_ODL
-#endif
+#define BAT_DISABLE_ODL_HI()		// BAT_DISABLE_ODL
+#define BAT_DISABLE_ODL_LO()		// BAT_DISABLE_ODL
 
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT()     IS_MASK_CLEAR(GPDRC,BIT(0))	// PDEC_I2C_IRQ#

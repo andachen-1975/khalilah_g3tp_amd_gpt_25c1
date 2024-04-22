@@ -64,13 +64,13 @@ void init_get_board_hwid(void)
 	u8Board_Id = NULL_BOARDID;
 #ifndef FORCE_BOARD
 	UINT8 index,u8_pd_port;
-#endif
 	u8_pd_port = 0;
+#endif
 #ifdef FORCE_BOARD
-	u8Board_Id = RPL_CPU_RTK_PD_UMA;
-	u8Suitable_Adapter_Id = ADP_BARL_65W;
-	u8GPU_TYPE = UMA;
-	System_Pd_type = RTK_PD;
+	u8Board_Id = GPU_ID1_NV_GN21_X4;
+	u8Suitable_Adapter_Id = ADP_BARL_230W;
+	u8GPU_TYPE = NV_GN21;
+	System_Pd_type = TI_PD;
 #else
 	/* Init ADC2 and read ADC value */
 	get_ADC_value(2, &ECWTemp0);

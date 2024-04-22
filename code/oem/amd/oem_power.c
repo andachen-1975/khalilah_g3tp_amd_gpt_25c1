@@ -3523,59 +3523,59 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 {
 	if (mode == USBMode_CDP)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_OFF)
 	{
-		USBPW_ON_LO();
+		USB_PWR_OFF();
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_OFF();
-		EC_TYPEC_CHG_HI_OFF();
+		TYPEC_CHG_OFF();
+		TYPEC_CHG_HI_OFF();
 #endif
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
 		// USB type-A did NOT support BC1.2 charge!!
-		//USBPW_ON_HI();
-		USBPW_ON_LO();
+		//USB_PWR_ON();
+		USB_PWR_OFF();
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
-		USBPW_ON_HI();
+		USB_PWR_ON();
 		USB_CTRL2_HI();
 		TYPEA_SEL_HI();// ILIM_SEL as Low
 	}

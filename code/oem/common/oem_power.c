@@ -428,8 +428,8 @@ void PF_USB_ON(void)
 	TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-	EC_TYPEC_CHG_ON();
-	EC_TYPEC_CHG_HI_ON();
+	TYPEC_CHG_ON();
+	TYPEC_CHG_HI_ON();
 #endif
 }
 
@@ -479,8 +479,8 @@ UINT8 PF_USB_OFF(void)
 			TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-			EC_TYPEC_CHG_ON();
-			EC_TYPEC_CHG_HI_ON();
+			TYPEC_CHG_ON();
+			TYPEC_CHG_HI_ON();
 #endif
 #endif
 		}
@@ -507,8 +507,8 @@ UINT8 PF_USB_OFF(void)
 			TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-			EC_TYPEC_CHG_OFF();
-			EC_TYPEC_CHG_HI_OFF();
+			TYPEC_CHG_OFF();
+			TYPEC_CHG_HI_OFF();
 #endif
 #endif
 		}
@@ -523,8 +523,8 @@ UINT8 PF_USB_OFF(void)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_OFF();
-		EC_TYPEC_CHG_HI_OFF();
+		TYPEC_CHG_OFF();
+		TYPEC_CHG_HI_OFF();
 #endif
 #endif
 	}
@@ -573,9 +573,6 @@ UINT8 PF_MAINON_OFF(void)
 {
 	MAINON_OFF();
 	LTE_POWER_OFF();
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	MUTE_LED_CNTL_EC_OFF();		// 20220906 Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved)
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -667,9 +664,9 @@ UINT8 PF_ECPWROK_OFF(void)
 /*
  * Intel ME in production mode to update ME FW
  */
-UINT8 PF_GPIO33_ON(void)
+UINT8 PF_ME_LOCK(void)
 {
-	GPIO33_PinType=INPUT;   // Enable ME function
+	ME_UNLOCK_PinType=INPUT;   // Enable ME function
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -687,10 +684,10 @@ UINT8 PF_TOP_SWAP_OFF(void)
 	return 1;
 }
 
-void PF_GPIO33_OFF(void)
+void PF_ME_UNLOCK(void)
 {
-	GPIO33_OFF();           // Disable ME function
-	GPIO33_PinType=OUTPUT;
+	ME_UNLOCK();           // Disable ME function
+	ME_UNLOCK_PinType=OUTPUT;
 }
 
 
@@ -1036,7 +1033,7 @@ UINT8 PF_MEStrapPin(void)
 	{
 		BRAM[62]=0x00;
 		/* pin is High : Lock ME function */
-		PF_GPIO33_OFF();
+		PF_ME_UNLOCK();
 	}
 	else
 	{
@@ -1045,12 +1042,12 @@ UINT8 PF_MEStrapPin(void)
 				IS_MASK_SET(u8Disable_ME_Hotkey,DME_Hotkey3))
 		{
 			/* pin is High : Lock ME function */
-			PF_GPIO33_OFF();
+			PF_ME_UNLOCK();
 		}
 		else
 		{
 			/* pin is LOW : un Lock ME function */
-			PF_GPIO33_ON();
+			PF_ME_LOCK();
 		}
 	}
 
@@ -1303,7 +1300,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_VRON_ON,           150,    0,  },      // orignal
 	{ PF_Read_IMVP,         0,      1,  },
 	{ PF_ECPWROK_ON,        15,     0,  },
-	{ PF_GPIO33_ON,         0,      0,  },
+	{ PF_ME_LOCK,         0,      0,  },
 	{ PF_TOP_SWAP_OFF,      0,      0,  },
 #if (IR_SENSOR_SUPPORT)
 	{ Init_OST_IR_Sensor,	0,		0,	},
@@ -1320,7 +1317,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 
 	{ 0x0000,               0,      0,  },  // Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,       0,      0,  },
-	{ PF_GPIO33_ON,         0,      0,  },
+	{ PF_ME_LOCK,         0,      0,  },
 	{ PF_PECI_Disable,      0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{PD_InfoPowerState_S5,	0,	0,	},
@@ -1383,7 +1380,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 
 	{ 0x0000,               0,      0,  }, 	/* Dummy step always in the top of tabel */
 	{ PF_DNBSWON_OFF,       0,      0,  },
-	{ PF_GPIO33_ON,         0,      0,  },
+	{ PF_ME_LOCK,         0,      0,  },
 	{ PF_PECI_Disable,      0,      0,  },
 	{ PF_ECPWROK_OFF,       20,     0,  },
 	{ PF_VOLMUTE_ON,        0,      0,  },
@@ -3939,8 +3936,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_OFF)
@@ -3951,8 +3948,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_OFF();
-		EC_TYPEC_CHG_HI_OFF();
+		TYPEC_CHG_OFF();
+		TYPEC_CHG_HI_OFF();
 #endif
 	}
 	else if (mode == USBMode_DCPAUTO)
@@ -3965,8 +3962,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_DCPWAKE)
@@ -3977,8 +3974,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 

@@ -46,13 +46,7 @@
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* ADAPTER_SEL_EC/BOARD_ID_EC (aka EC Board ID) */
 //#define Read_AD_AIR()     		u16Fix_Avg_ADC3
 #define Read_BAT_I()				u16Fix_Avg_ADC4 	/* BAT_I for ISL95522AHRZ-T */
-
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* Thermistor_Ambient (ADC0) */
-#else
-	#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
-#endif
-
+#define Read_Thermistor3_Temp() 	0	  	/* THRM_MOINTOR2 (ADC4) */
 #define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5	/* THRM_MOINTOR1 (ADC5)		TM5400 */
 #define Read_Thermistor1_Temp() 	u16Fix_Avg_ADC6 /* THRM_MOINTOR_SHDN (ADC6)	TM5401 */
 #define Read_SYS_I()            	u16Fix_Avg_ADC7 /* SYS_I (ADC7) */

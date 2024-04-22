@@ -714,10 +714,6 @@ void PM2_Cmd_86(void)
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_ON();
-#endif
 }
 
 /*
@@ -728,10 +724,6 @@ void PM2_Cmd_87(void)
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x87);
 	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_OFF();
-#endif
 }
 
 /*

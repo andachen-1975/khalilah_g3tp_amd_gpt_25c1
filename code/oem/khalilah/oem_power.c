@@ -3560,8 +3560,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 		TYPEA_SEL_LO(); // ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_OFF)
@@ -3572,8 +3572,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_OFF();
-		EC_TYPEC_CHG_HI_OFF();
+		TYPEC_CHG_OFF();
+		TYPEC_CHG_HI_OFF();
 #endif
 	}
 	else if (mode == USBMode_DCPAUTO)
@@ -3586,8 +3586,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 	else if (mode == USBMode_DCPWAKE)
@@ -3598,8 +3598,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
-		EC_TYPEC_CHG_ON();
-		EC_TYPEC_CHG_HI_ON();
+		TYPEC_CHG_ON();
+		TYPEC_CHG_HI_ON();
 #endif
 	}
 

@@ -1168,7 +1168,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 			u8Throttle_Cause = throttle_bat_otp_on;
 			EnableDCAPUProcHot();
 			EnableSysProtect();
-#endif /* end of (PROJECT_PLATFORM == OMEN_HPT) */
+#endif
 #ifdef UART_DEBUG
 			UartMsg_PS_Chg(u8Throttle_Cause);
 #endif

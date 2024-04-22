@@ -972,10 +972,6 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	AmdSetSystemPowerState(PState_Cmd_86H);
 	AmdOcpLevelService(DPL1_UpdateCurrPS);
 #endif
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_ON();
-#endif
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
 #endif
@@ -989,10 +985,6 @@ void ACPI_Cmd_87_Exit_Acpi(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x87);
 	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
-#if ((PROJECT_PLATFORM == OPP_ADLN) || (PROJECT_PLATFORM == OPP_JSL))
-	/* Add "MUTE_LED_CNTL_EC" control as HW requested (Reserved) */
-	MUTE_LED_CNTL_EC_OFF();
-#endif
 }
 
 /*

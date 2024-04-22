@@ -23,12 +23,7 @@
 #define OEM_BALABALA				4
 #define OMEN_HPT					5
 
-//#define PROJECT_PLATFORM			OPP_LNL		/* EE is  */
-//#define PROJECT_PLATFORM			OPP_ARL		/* EE is  */
-//#define PROJECT_PLATFORM			OPP_MTL		/* EE is  */
 #define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */
-//#define PROJECT_PLATFORM			OPP_ADLN	/* EE is Ashen/Ziv	*/
-//#define PROJECT_PLATFORM			OPP_JSL
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1

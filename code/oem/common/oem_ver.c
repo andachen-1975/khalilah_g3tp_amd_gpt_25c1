@@ -38,28 +38,12 @@
 	---------------------------------------------------------------------------- */
 const OEM_VERSION_RODATA CBYTE oem_version_table[] =
 {
-#if (PROJECT_PLATFORM == OPP_RPL)
 	"$Rev$"								/* RevSignature */
 	"010400"							/* CustomerRev */
 	"Sebastian 1.0_RPL_PD_23C1" 		/* CustomerInfo */
 	"#2023/06/01"						/* QuantaBuildDate */
 	"0PDI/0PDJ_RPLP/U"					/* QuantaModelName */
 	"ITE 5120"							/* KBCInformation*/
-#elif (PROJECT_PLATFORM == OPP_ADLN)
-	"$Rev$"								/* RevSignature */
-	"622100"							/* CustomerRev */
-	"Sebastian 1.0_ADLN_23C1" 			/* CustomerInfo */
-	"#2023/02/09"						/* QuantaBuildDate */
-	"0PDL_ADLN"							/* QuantaModelName */
-	"ITE 5120"							/* KBCInformation*/
-#elif (PROJECT_PLATFORM == OPP_JSL)
-	"$Rev$"								/* RevSignature */
-	"630700"							/* CustomerRev */
-	"Sebastian 1.0_JSL_23C1" 			/* CustomerInfo */
-	"#2022/09/15"						/* QuantaBuildDate */
-	"0PDK_JSL"							/* QuantaModelName */
-	"ITE 5120"							/* KBCInformation*/
-#endif
 };
 
 void LoadECVerToRam(void)

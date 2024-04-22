@@ -294,6 +294,7 @@ void Hook_A20ON(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 #else
+	GATEA20_ON();
 #endif
 }
 
@@ -304,6 +305,7 @@ void Hook_A20OFF(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 #else
+	GATEA20_OFF();
 #endif
 }
 
@@ -313,13 +315,7 @@ void Hook_A20OFF(void)
 void Hook_KBRSTON(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
-	/* eSPI SCI#, SMI#, RCIN# */
-	//    VWIDX6 |= (F_IDX6_RCIN_VALID +
-	//               F_IDX6_SMI_VALID +
-	//               F_IDX6_SCI_VALID +
-	//               F_IDX6_RCIN +
-	//               F_IDX6_SMI +
-	//               F_IDX6_SCI);
+	//TODO:
 #else
 	KBRST_LO();
 #endif  /* (ESPI_INTERFACE_SUPPORT) */
@@ -385,6 +381,15 @@ void EC_MAINON_OFF_GPIO(void)
 	GPCRF0 = INPUT;         // PS2 interface
 	GPCRF1 = INPUT;
 #endif
+#if 0	// CHECK
+#ifdef SMCLK2_PIN_SEL_SUPPORT
+	GPCRC7 = INPUT;
+	GPCRF7 = INPUT;
+#else
+	GPCRF6 = INPUT; 		// SMBus interface 2
+	GPCRF7 = INPUT;
+#endif
+#endif
 	ClearSMBus2Variables();
 }
 
@@ -399,6 +404,15 @@ void EC_HWPG_ON_GPIO(void)
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = ALT;           // PS2 interface
 	GPCRF1 = ALT;
+#endif
+#if 0	// CHECK
+#ifdef SMCLK2_PIN_SEL_SUPPORT
+	GPCRC7 = ALT;
+	GPCRF7 = ALT;
+#else
+	GPCRF6 = ALT;           // SMBus interface 2
+	GPCRF7 = ALT;
+#endif
 #endif
 }
 
