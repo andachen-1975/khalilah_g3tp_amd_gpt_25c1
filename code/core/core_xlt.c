@@ -1217,6 +1217,15 @@ void control_effect(BYTE state, BYTE event)
 		else if (state & LAlt)
 		{
 			simple_code(0x11, event);
+
+			if (event == MAKE_EVENT)
+			{
+				SET_MASK(u8Sys_Ctrl_Key,LALT_MAKE);
+			}
+			else
+			{
+				CLEAR_MASK(u8Sys_Ctrl_Key,LALT_MAKE);
+			}
 		}
 		else if (state & LCtrl)
 		{
@@ -1298,6 +1307,15 @@ void control_effect_e0(BYTE state, BYTE event)
 		if (state & RAlt)
 		{
 			e0_prefix_code(0x11, event);
+
+			if (event == MAKE_EVENT)
+			{
+				SET_MASK(u8Sys_Ctrl_Key,RALT_MAKE);
+			}
+			else
+			{
+				CLEAR_MASK(u8Sys_Ctrl_Key,RALT_MAKE);
+			}
 		}
 
 		if (state & RCtrl)

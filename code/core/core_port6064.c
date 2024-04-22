@@ -1704,6 +1704,7 @@ void KeyboardCmd(BYTE nKB60DAT)
 		Clear_Fn_Keys();
 		ack = 0xFA;
 		ack1 = 0xAA;
+		u8Sys_Ctrl_Key = 0;
 
 		for (index = 0x00; index < 3; index++)
 		{

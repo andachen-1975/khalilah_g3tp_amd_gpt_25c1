@@ -70,6 +70,7 @@ void common_reset(void)
 	Timer_A.byte = 0; /* Clear Timer A events */
 	Timer_B.byte = 0; /* Clear Timer B events */
 	Scanner_State = 0; /* Clear scanner state */
+	u8Sys_Ctrl_Key = 0;
 }
 
 /**

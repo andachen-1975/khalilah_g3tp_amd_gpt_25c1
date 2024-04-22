@@ -49,6 +49,11 @@
 #define ScanCode_TouchPad_ON   			0x78    // Enable   make:0xE0 0X57 ; break: 0xE0 0xD7
 #define ScanCode_TouchPad_OFF  			0x07    // Disable  make:0xE0 0x58 ; break: 0xE0 0xD8
 
+#define T_ACDC_AUTO_ON					300		/* 600 sec */
+#define T_ACDC_AUTO_OFF					300		/* 600 sec*/
+#define T_LID_AUTO_ON					100		/* 100 sec */
+#define T_LID_AUTO_OFF					3600	/* 3600 sec*/
+
 struct _EvtTask
 {
 	UINT8   		*EvtREG;

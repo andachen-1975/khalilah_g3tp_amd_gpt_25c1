@@ -369,6 +369,11 @@ void AdapterIn(void)
 		ACPRESENT_ON();
 	}
 
+#ifdef Lid_AutoMode
+	CLEAR_MASK(u8Event_Pending,lid_auto_mode_en);
+	u16AutoMode_OffTimer = 0;
+	u16AutoMode_OnTimer = 0;
+#endif
 #if (BAT_CHARGER_SUPPORT)
 #if (HP_BAT_CARE_SUPPORT)
 	/* swelling issue */
@@ -384,6 +389,11 @@ void AdapterIn(void)
 
 void AdapterOut(void)
 {
+#ifdef Lid_AutoMode
+	CLEAR_MASK(u8Event_Pending,lid_auto_mode_en);
+	u16AutoMode_OffTimer = 0;
+	u16AutoMode_OnTimer = 0;
+#endif
 #if (!HP_GAMING_MODEL)
 
 	if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
@@ -1506,6 +1516,97 @@ void DP_OUT_Func(void)
 	UartMsgDp(0);
 #endif /* UART_DEBUG */
 }
+
+#ifdef AcDc_AutoMode
+
+/*
+ * Run Lid auto test mode routine
+ * In ACPI and S0 with 10 min, send Q8A with lid status to notify system
+ * enter sleep mode.
+ * In ACPI and MS mode, send power button to notify system turn on from M.S
+ * The EC will enter sleep mode in Lid auto test mode
+ */
+void AcDcAutoModeManager(void)
+{
+	if (IS_MASK_CLEAR(u8Event_Pending,acdc_auto_mode_en))
+	{
+		return;
+	}
+
+	if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os) || (!SystemIsS0))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(u8AutoMode_Status,acdc_auto_state))
+	{
+		if (u16AutoMode_OffTimer < T_ACDC_AUTO_OFF)
+		{
+			u16AutoMode_OffTimer++;
+		}
+		else
+		{
+			u16AutoMode_OffTimer = 0;
+			u16AutoMode_OnTimer = 0;
+			CLEAR_MASK(u8AutoMode_Status,acdc_auto_state);
+		}
+	}
+	else if (IS_MASK_CLEAR(u8AutoMode_Status,acdc_auto_state))
+	{
+		if (u16AutoMode_OnTimer < T_ACDC_AUTO_ON)
+		{
+			u16AutoMode_OnTimer++;
+		}
+		else
+		{
+			u16AutoMode_OnTimer = 0;
+			u16AutoMode_OffTimer = 0;
+			SET_MASK(u8AutoMode_Status,acdc_auto_state);
+			u8AutoMode_Run ++;
+		}
+	}
+}
+#endif	/* end of AcDc_AutoMode */
+
+#ifdef Lid_AutoMode
+void LidAutoModeManager(void)
+{
+	if (IS_MASK_CLEAR(u8Event_Pending,lid_auto_mode_en))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(BL_toggle,CS_Leave_LED)
+			&& IS_MASK_SET(u8AutoMode_Status,lid_auto_state))
+	{
+		if (u16AutoMode_OffTimer < T_LID_AUTO_OFF)
+		{
+			u16AutoMode_OffTimer++;
+		}
+		else
+		{
+			u16AutoMode_OffTimer = 0;
+			u16AutoMode_OnTimer = 0;
+			CLEAR_MASK(u8AutoMode_Status,lid_auto_state);
+		}
+	}
+	else if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0
+			 && IS_MASK_CLEAR(u8AutoMode_Status,lid_auto_state))
+	{
+		if (u16AutoMode_OnTimer < T_LID_AUTO_ON)
+		{
+			u16AutoMode_OnTimer++;
+		}
+		else
+		{
+			u16AutoMode_OnTimer = 0;
+			u16AutoMode_OffTimer = 0;
+			SET_MASK(u8AutoMode_Status,lid_auto_state);
+			u8AutoMode_Run ++;
+		}
+	}
+}
+#endif
 
 /*
  * Device insert/remove debounce routine.

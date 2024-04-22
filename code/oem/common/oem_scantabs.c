@@ -1325,21 +1325,146 @@ void HotKey_Fn_Key45(UINT8 event)
 			// RALT Break
 		{
 			Buffer_Key(0xE0);    // Right Alt break
+			Buffer_Key(0xF0);
+			Buffer_Key(0x11);
+			// Key45 Make/Break				// Europe 2
+			Buffer_Key(0x61);
+			Buffer_Key(0xF0);
+			Buffer_Key(0x61);
+			// RALT Make - workaround		// Right Alt make
+			Buffer_Key(0xE0);
+			Buffer_Key(0x11);
 		}
+	}
+}
+#endif
 
-		Buffer_Key(0xF0);
-		Buffer_Key(0x11);
-		// Key45 Make/Break				// Europe 2
-		Buffer_Key(0x61);
-		Buffer_Key(0xF0);
-		Buffer_Key(0x61);
-		// RALT Make - workaround		// Right Alt make
-		Buffer_Key(0xE0);
-		Buffer_Key(0x11);
+void HotKey_Key53(BYTE event)
+{
+	if (event==MAKE_EVENT)
+	{
+		if (check_keyscan_buffer_enough())
+		{
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			{
+				// RALT Break
+				e0_prefix_code(0x11, BREAK_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, BREAK_EVENT);
+			}
+
+			// Key45 Make/Break
+			simple_code(0x61, MAKE_EVENT);
+			simple_code(0x61, BREAK_EVENT);
+
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			{
+				// RALT Make
+				e0_prefix_code(0x11, MAKE_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, MAKE_EVENT);
+			}
+		}
 	}
 }
 
+void HotKey_Key54(BYTE event)
+{
+	if (event==MAKE_EVENT)
+	{
+		if (check_keyscan_buffer_enough())
+		{
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			{
+				// RALT Break
+				e0_prefix_code(0x11, BREAK_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, BREAK_EVENT);
+			}
+
+			// Key45 Make/Break
+			simple_code(0x12, MAKE_EVENT);
+			simple_code(0x61, MAKE_EVENT);
+			simple_code(0x61, BREAK_EVENT);
+			simple_code(0x12, BREAK_EVENT);
+
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			{
+				// RALT Make
+				e0_prefix_code(0x11, MAKE_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, MAKE_EVENT);
+			}
+		}
+	}
+}
+
+
+void HotKey_Fn_L(BYTE event)
+{
+	switch (u8KB_Id)
+	{
+	case KB_Non_Jap_Keyboard : 	/* Non-JP Keyboard_Table */
+	case KB_Jap_Keyboard : 		/* JP keyboard */
+	case KB_US2_EMEA_UK : 		/* EMEA UK keyboard(US2) */
+	case KB_US4_LA : 			/* LA KB (US4) */
+	case KB_UK2_BRZL : 			// BZ keyboard(UK2)
+	case KB_US5_Europe : 		/**/
+	default:
+		simple_code(0x61,event);
+		break;
+#if (SUPPORT_HP_US3_KB)
+
+	case KB_US3_BRZL :	// BZ keyboard (US3)
+	case KB_US7_Brazil :
+		simple_code(0x4A,event);
+		break;
 #endif
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Copilot
+//----------------------------------------------------------------------------
+void HotKey_Copilot(BYTE event)
+{
+	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8Bios_Option_Mode, uefi_F2_HP_diag))
+	{
+		/* F2 Diag Mode and factory mode */
+		simple_code(0x57, event);		/* F23 */
+	}
+	else if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
+	{
+		switch (event)
+		{
+		case MAKE_EVENT:
+			e0_prefix_code(0x1F, event);  	/* win key */
+			simple_code(0x12, event);		/* shift key */
+			simple_code(0x57, event);		/* F23 */
+			break;
+
+		case BREAK_EVENT:
+			simple_code(0x57, event);		/* F23 */
+			simple_code(0x12, event);		/* shift key */
+			e0_prefix_code(0x1F, event);	/* win key */
+			break;
+		}
+	}
+
+#ifdef AcDc_AutoMode
+	CLEAR_MASK(u8Event_Pending,acdc_auto_mode_en);
+	u16AutoMode_OffTimer = 0;
+	u16AutoMode_OnTimer = 0;
+#endif
+}
 
 const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 {
@@ -2535,7 +2660,7 @@ void Oem_Update_FnLock_status()
 	//if(IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl)))
 	//	inhibit = 1;
 
-	if (IS_MASK_CLEAR(SYS_MISC1,ACPI_OS))
+	if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
 	{
 		inhibit = 1;
 	}

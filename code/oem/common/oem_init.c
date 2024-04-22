@@ -611,6 +611,18 @@ void InitOemVariable(void)
 	u8Fan1_Tbl_Max = 60;
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
 	u8Fan2_Tbl_Max = 60;
+#ifdef AcDc_AutoMode
+	u16AutoMode_OnTimer = 0;
+	u16AutoMode_OffTimer = 0;
+	//	SET_MASK(u8Event_Pending,acdc_auto_mode_en);
+	CLEAR_MASK(u8AutoMode_Status,acdc_auto_state);
+#endif
+#ifdef Lid_AutoMode
+	u16AutoMode_OnTimer = 0;
+	u16AutoMode_OffTimer = 0;
+	//	SET_MASK(u8Event_Pending,lid_auto_mode_en);
+	CLEAR_MASK(u8AutoMode_Status,lid_auto_state);
+#endif
 }
 
 /**

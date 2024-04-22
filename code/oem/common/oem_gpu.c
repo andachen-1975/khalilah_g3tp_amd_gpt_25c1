@@ -630,6 +630,7 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 void Hook_PollVGA(void)
 {
 #ifdef GPU_STATUS_FAIL_WA
+
 	if (IS_MASK_CLEAR(u8Sys_Ctrl1,dgpu_en))
 	{
 		/*
@@ -643,13 +644,12 @@ void Hook_PollVGA(void)
 			u8VGA_WA_Count=0;
 		}
 	}
-#endif
 
+#endif
 	ClearGPUReadFailCounter();
 #if (VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)
 	VGATemperatureAVGStep();
 #endif
-
 }
 
 /*

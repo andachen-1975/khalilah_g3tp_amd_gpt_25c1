@@ -1615,6 +1615,7 @@ UINT8 S0_S5Variable(void)
 
 #endif
 	Led_Data = 0;
+	u8Sys_Ctrl_Key = 0;
 	TP_DISABLE_ON();                        // Disable T/P
 #if (ESPI_INTERFACE_SUPPORT)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
@@ -1709,6 +1710,7 @@ UINT8 S0_S3Variable(void)
 	u8TP_WAKE_STATUS2 = 0;
 #endif
 #endif
+	u8Sys_Ctrl_Key = 0;
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS3();
@@ -2901,7 +2903,6 @@ void Hook_LPCRST(void)
 		*/
 		IO_EC_BKOFF_ON();
 #endif
-
 		/* Avid 24C1 HP BIOS PM request default GPU state is off in reboot */
 		CLEAR_MASK(u8Sys_Ctrl1,dgpu_en);
 	}

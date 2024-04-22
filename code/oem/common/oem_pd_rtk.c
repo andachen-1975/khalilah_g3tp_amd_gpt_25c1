@@ -408,6 +408,22 @@ static UINT8 i2c_rt_lpm_get_status(UINT8 portnum_on_vendor_pd)
 static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
 	rt_lpm_get_status_status_data_s *s = (rt_lpm_get_status_status_data_s*)(PD_I2C_Read_Buffer);
+#ifdef AMD_BOOTTIME_TYPEC_DISK
+
+	/* AMD WA for detect USB Disk Plug in need 2 sec in boot time */
+	if (s->connect_status)
+	{
+		if (s->port_partner_usb)
+		{
+			SET_MASK(u8Event_Pending,evt_usbdisk);
+		}
+	}
+	else
+	{
+		CLEAR_MASK(u8Event_Pending,evt_usbdisk);
+	}
+
+#endif
 
 	if ((s->connect_status) && (s->power_dir == typec_connector_op_consumer)
 			&& (s->port_opt_mode == PWR_PD))

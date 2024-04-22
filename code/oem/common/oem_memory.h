@@ -426,6 +426,14 @@ extern UINT8 *Tmp_XPntr1;
 //#define TP_ON_Check                 BIT6
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Touchpad_Mode_Last    	ECMEM_U8(OEMRAM2+0x73)
+#define u8Sys_Ctrl_Key				ECMEM_U8(OEMRAM2+0x74)
+#define RALT_MAKE				BIT0
+#define LALT_MAKE				BIT1
+#define RCTL_MAKE				BIT2
+#define LCTL_MAKE				BIT3
+#define RSHIFT_MAKE				BIT4
+#define LSHIFT_MAKE				BIT5
+
 
 /* ### 0x0278 ~ 0x0297 ###
  * Thermal Temperature Variable Location
@@ -494,8 +502,12 @@ typedef struct _SCI_EVT_BUF
 #if (EC_QEVENT_DEBUG)
 	#define u8QEvent_Debug     			ECMEM_U8(OEMRAM2+0xAE)
 #endif
-
-
+#define	u16AutoMode_OnTimer				ECMEM_U16(OEMRAM2+0xB0)
+#define	u16AutoMode_OffTimer			ECMEM_U16(OEMRAM2+0xB2)
+#define	u8AutoMode_Run					ECMEM_U8(OEMRAM2+0xB4)
+#define u8AutoMode_Status				ECMEM_U8(OEMRAM2+0xB5)
+#define lid_auto_state					BIT0
+#define acdc_auto_state					BIT1
 
 /* ### 0x02B8 ~ 0x02FF ###
  * Smart Battery Charger Register Variable
@@ -715,6 +727,15 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Event_Pending             ECMEM_U8(ECRAM+0x4E)  /* event pending(Legacy mode) */
 #define evt_lid_change            	BIT0    /* bit0 lid switch is changed */
+#ifdef AcDc_AutoMode
+	#define acdc_auto_mode_en			BIT6
+#endif
+#ifdef	Lid_AutoMode
+	#define lid_auto_mode_en			BIT6
+#endif
+#ifdef AMD_BOOTTIME_TYPEC_DISK
+	#define evt_usbdisk					BIT7	/* 1 : USB Disk attached */
+#endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8PD_Message_ID         	ECMEM_U8(ECRAM+0x4F)	/* HP System Event Utility Massage Id */
@@ -1096,6 +1117,16 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x03BE ~ 0x03BF */
 #define u8KB_Id 					ECMEM_U8(ECRAM+0xC0)  /* Keyboard BIOS ID */
+#define KB_Non_Jap_Keyboard		0	/* for US/UK keyboard */
+#define KB_Jap_Keyboard			2	/* Japanese Keyboard */
+#define KB_US2_EMEA_UK			3	/* UK need check , . < > with R-Alt */
+#define KB_UK2_BRZL				4	/* no use */
+#define KB_US3_BRZL				5	/* Brazil need check keypad + */
+#define KB_US4_LA				6	/* UK need check , . < > with R-Alt */
+#define KB_US5_Europe			7	/* Normal UK */
+#define KB_US6_Korea			8	/* Korea check R-Alt/L-Alt */
+#define KB_US7_Brazil			9	/* Brazil */
+
 #define u8PowerState_Min 			ECMEM_U8(ECRAM+0xC1)
 #define Performance_Mode			0x00
 #define DC_Mode						0x00
@@ -1355,6 +1386,7 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Bios_Option_Mode 			ECMEM_U8(ECRAM+0xF9)
 #define bios_mpm_mode 	        	BIT0	/* bit0 1:BIOS factory mode maintain by BIOS */
+#define uefi_F2_HP_diag				BIT1	/* bit1 1:Enter (F2) HP BIOS Diag */
 #define bios_recovery_mode  	    BIT2	/* bit2 1:BIOS recovery mode */
 #define bios_power_esc_mode		    BIT3	/* bit3 1:Power+ESC to enter Startup Menu mode */
 #define bios_win_v 	           		BIT4	/* bit4 1:notify BIOS preess Win+V to cleas BIOS variable */
