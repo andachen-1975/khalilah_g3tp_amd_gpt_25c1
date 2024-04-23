@@ -1716,7 +1716,12 @@ void EventManager(UINT8 device_id)
 				if (device_id == 0)
 				{
 					/* special deboune time setting of power button  */
-					if ((SystemIsS0) && (u8Host_CS_Flag==0) && (u8Internal_CS_Flag==0))
+					if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
+					{
+						/* For Factory Auto Test Process */
+						(*Tmp_XPntr1) = 1;
+					}
+					else if ((SystemIsS0) && (u8Host_CS_Flag==0) && (u8Internal_CS_Flag==0))
 					{
 						/* for super KBD spec!!
 						 * Check system is in S0
