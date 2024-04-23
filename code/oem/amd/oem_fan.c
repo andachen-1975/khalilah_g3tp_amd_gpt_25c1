@@ -2240,7 +2240,7 @@ void Check_GC6_Status(void)
 		}
 		else
 		{
-			if (IS_MASK_SET(u8SMBus2_Flag1, F_Poll_GPU))
+			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
 			{
 				/* EC not ready into GC6 */
 				;
@@ -2258,7 +2258,7 @@ void Check_GC6_Status(void)
 		if (IS_MASK_SET(u8Uni_Status,nv_gc6_ack))
 		{
 			/* EC in GC6 status!! */
-			if (IS_MASK_SET(u8SMBus2_Flag1, F_Poll_GPU))
+			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
 			{
 				/* EC not ready leave GC6 */
 			}

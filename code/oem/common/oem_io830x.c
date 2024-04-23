@@ -16,9 +16,8 @@
 
 
 #if (IO830x_SUPPORT)
-
-#define IOExtenderAddr		0x42
 #define IOExtenderChannel	SMbusCh2
+#define IOExtenderAddr		0x42
 
 #define Read_IO8308Alert()			Read_IOAlert()
 

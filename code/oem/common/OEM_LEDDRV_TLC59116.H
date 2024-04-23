@@ -2,7 +2,7 @@
 #define OEM_LEDDRV_TLC59116_H
 
 #if LIGHTING_CONTROL
-	#define SmLed_Ch            SMbusCh3
+	#define SmLed_Ch            SMbusCh5
 	//#define TLC_SMB_ADDR        0xC2 //Voodoo and X BARA/BARB
 	//#define TLC_SMB_ADDR1       0xC4 //X-BARC/BARD
 	//#define TLC_SMB_ADDR2       0xC0 //power bottom/rear/TOP
@@ -40,20 +40,20 @@
 	#define TLC59116_EFLAG1     0x1D
 	#define TLC59116_EFLAG2     0x1E
 
-	#define Mode0           0x00
-	#define Mode1           0x01
-	#define Mode2           0x02
-	#define Mode3           0x03
-	#define Mode4           0x04
-	#define XLIGHT_MAX_NUM  22
-	#define WSLIGHT_MAX_NUM 37
+	#define Mode0               0x00
+	#define Mode1               0x01
+	#define Mode2               0x02
+	#define Mode3               0x03
+	#define Mode4               0x04
+	#define XLIGHT_MAX_NUM      22
+	#define WSLIGHT_MAX_NUM     37
 	//TLC59108 for power bottom use
 	#define TLC_SMB_ADDR1       0x80
 
-	#define StayLow         0x00
-	#define Low_High        0x01
-	#define StayHigh        0x02
-	#define High_Low        0x03
+	#define StayLow             0x00
+	#define Low_High            0x01
+	#define StayHigh            0x02
+	#define High_Low            0x03
 
 	extern void OMCC_led_task_reload(void);
 	extern void TLC59116_initial_data(void);

@@ -26,6 +26,7 @@ enum
 	PCB_SENSOR_GPU = 2
 };
 
+#define AMD_AMPL_Channel			SMbusCh2
 #define AMD_APML_ADDR 				(0x78) /* I2C address of APML slave 0x3C(7 bit) */
 #define NVDC_ON_CAP					40
 /*

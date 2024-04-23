@@ -297,13 +297,13 @@ void SBRMI_WRITE(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
 {
 	// I2C protocol
 	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; [Data] ACK; P
-	bRWSMBus(SMbusCh2, SMbusWB, slvAddr, reg, pData, 0);
+	bRWSMBus(AMD_AMPL_Channel, SMbusWB, slvAddr, reg, pData, 0);
 }
 void SBRMI_READ(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
 {
 	// I2C protocol
 	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; Sr [(slvAddr << 1) | 1] ACK; [Data] ACK; P
-	bRWSMBus(SMbusCh2, SMbusRB, slvAddr, reg, pData, 0);
+	bRWSMBus(AMD_AMPL_Channel, SMbusRB, slvAddr, reg, pData, 0);
 }
 
 #if 0

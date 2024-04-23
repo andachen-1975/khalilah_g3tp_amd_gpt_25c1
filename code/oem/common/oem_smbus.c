@@ -668,14 +668,14 @@ const SMBUS_COMMAND_SET SMBUS_CH2_DBG_TB[] =
 const SMBUS_COMMAND_SET SMBUS_CH3_DBG_TB[] =
 {
 	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
-	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
-	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
+	{ Cmd_WriteBlock	,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag3, Hook_SMB3Debug, Error_SMB3Debug,	 0x00},
 
 };
 
@@ -684,14 +684,14 @@ const SMBUS_COMMAND_SET SMBUS_CH3_DBG_TB[] =
 const SMBUS_COMMAND_SET SMBUS_CH4_DBG_TB[] =
 {
 	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
-	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
-	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
+	{ Cmd_WriteBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB4Debug, Error_SMB4Debug,	 0x00},
 
 };
 #endif
@@ -699,14 +699,14 @@ const SMBUS_COMMAND_SET SMBUS_CH4_DBG_TB[] =
 const SMBUS_COMMAND_SET SMBUS_CH5_DBG_TB[] =
 {
 	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
-	{ Cmd_RecvByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_SendByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadByte, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteByte,0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadWord, 0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteWord,0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteBlock,0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadByte, 	0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
 
 };
 #endif
@@ -716,73 +716,60 @@ const SMBUS_COMMAND_SET SMBUS_CH5_DBG_TB[] =
 //----------------------------------------------------------------------------
 // SMBus channe1 table
 //----------------------------------------------------------------------------
-
-
 #if (BAT_CHARGER_SUPPORT)
-
 const SMBUS_COMMAND_SET SMBUS_BAT_TB[] =
 {
-	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable        Hook func           Error func
+	// SMBus protocol   Addr            cmd         Date address        		active flag     	Variable           Hook func           Error func
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL1V,	(UINT8 *) &U16Cell1_Volt,	F_Bat_Cell1_Volt,  	&u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL2V,	(UINT8 *) &u16Cell2_Volt,   F_Bat_Cell2_Volt,  	&u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL3V,	(UINT8 *) &u16Cell3_Volt,   F_Bat_Cell3_Volt,  	&u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CELL4V,	(UINT8 *) &u16Cell4_Volt,   F_Bat_Cell4_Volt,  	&u8SMBus1_Flag4,   Hook_CellVolt,      Error_Null,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CURRENT,	(UINT8 *) &u16BAT1_Rate,	F_Bat_Curr,     	&u8SMBus1_Flag3,   Hook_Current,       Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_VOLT,	(UINT8 *) &u16BAT1_Volt,    F_Bat_Volt,      	&u8SMBus1_Flag3,   Hook_Voltage,       Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_TEMP,	(UINT8 *) &u16BAT1_Temp,    F_Bat_Temp,      	&u8SMBus1_Flag3,   Hook_Temperature,   Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_VOLT	,	(UINT8 *) &u16BAT1_Volt,    F_Bat_Volt,      	&u8SMBus1_Flag3,   Hook_Voltage,       Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_TEMP	,	(UINT8 *) &u16BAT1_Temp,    F_Bat_Temp,      	&u8SMBus1_Flag3,   Hook_Temperature,   Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_BATSTS,	(UINT8 *) &u16BAT1_Status, 	F_Bat_Status,     	&u8SMBus1_Flag3,   Hook_Status,        Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_I,	(UINT8 *) &u16BAT1_CC,		F_Bat_Chg_Curr,     &u8SMBus1_Flag3,   Hook_ChgCurrent,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_I	,	(UINT8 *) &u16BAT1_CC,		F_Bat_Chg_Curr,     &u8SMBus1_Flag3,   Hook_ChgCurrent,    Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CHG_VOLT,	(UINT8 *) &u16BAT1_CV,   	F_Bat_Chg_Volt,     &u8SMBus1_Flag3,   Hook_ChgVoltage,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DCAP,	(UINT8 *) &u16BAT1_DCap,	F_Bat_Dsg_Cap,     	&u8SMBus1_Flag3,   Hook_DesignCap,     Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DVOLT,	(UINT8 *) &u16BAT1_DVolt,   F_Bat_Dsg_Volt,     &u8SMBus1_Flag3,   Hook_DesignVolt,    Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_FCCAP,	(UINT8 *) &u16BAT1_FCC,   	F_Bat_Full_Cap,  	&u8SMBus1_Flag4,   Hook_FullCap,       Error_BAT1,  0x00    },
-	{ Cmd_ReadByte,     SmBat_Addr,     C_RSOC,     &u8BAT1_RSOC_L,      		F_Bat_RSOC,      	&u8SMBus1_Flag4,   Hook_RSOC,          Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_RMCAP,	(UINT8 *) &u16BAT1_RmCap,   F_Bat_Rem_Cap,      &u8SMBus1_Flag4,   Hook_RMCap,         Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_CYCLE,	(UINT8 *) &u16BAT1_Cycle, 	F_Bat_Cycle_Count,	&u8SMBus1_Flag4,   Hook_CycleCount,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DCAP	,	(UINT8 *) &u16BAT1_DCap,	F_Bat_Dsg_Cap,     	&u8SMBus1_Flag3,   Hook_DesignCap,     Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DVOLT	,	(UINT8 *) &u16BAT1_DVolt,   F_Bat_Dsg_Volt,     &u8SMBus1_Flag3,   Hook_DesignVolt,    Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_FCCAP	,	(UINT8 *) &u16BAT1_FCC,   	F_Bat_Full_Cap,  	&u8SMBus1_Flag4,   Hook_FullCap,       Error_BAT1,  0x00    },
+	{ Cmd_ReadByte,     SmBat_Addr,     C_RSOC	,	&u8BAT1_RSOC_L,      		F_Bat_RSOC,      	&u8SMBus1_Flag4,   Hook_RSOC,          Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_RMCAP	,	(UINT8 *) &u16BAT1_RmCap,   F_Bat_Rem_Cap,      &u8SMBus1_Flag4,   Hook_RMCap,         Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_CYCLE	,	(UINT8 *) &u16BAT1_Cycle, 	F_Bat_Cycle_Count,	&u8SMBus1_Flag4,   Hook_CycleCount,    Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_MAX_ERR,	(UINT8 *) &BAT1_MaxErr,  	F_Bat_Max_Error,  	&u8SMBus1_Flag2,   Hook_Null,      	   Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE,	(UINT8 *) &BAT1_Date,  		F_Bat_Date,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC,	(UINT8 *) &BAT1_Spec,  		F_Bat_Spec,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM,	(UINT8 *) &BAT1_Chem,  		F_Bat_Chem,     	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME,	(UINT8 *) &BAT1_DName,  	F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_DATE	,	(UINT8 *) &BAT1_Date,  		F_Bat_Date,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC	,	(UINT8 *) &BAT1_Spec,  		F_Bat_Spec,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM	,	(UINT8 *) &BAT1_Chem,  		F_Bat_Chem,     	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME	,	(UINT8 *) &BAT1_DName,  	F_Bat_Dev_Name,     &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_CT_LABEL,	(UINT8 *) &BAT1_CTLabel, 	F_Bat_CT_Label,		&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME,	(UINT8 *) &BAT1_MName,  	F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
-	{ Cmd_ReadWord,     SmBat_Addr,     C_SNO,	(UINT8 *) &u16BAT1_SN,  	F_Bat_SN,  	   		&u8SMBus1_Flag2,   Hook_SerialNumber,  Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME	,	(UINT8 *) &BAT1_MName,  	F_Bat_Mfg_Name,     &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
+	{ Cmd_ReadWord,     SmBat_Addr,     C_SNO	,	(UINT8 *) &u16BAT1_SN,  	F_Bat_SN,  	   		&u8SMBus1_Flag2,   Hook_SerialNumber,  Error_BAT1,  0x00    },
 
 };
-
-
-
-
 #endif
-
-
 
 const I2C_COMMAND_SET SMBUS_CH1_I2C_TB[] =
 {
 	// for reference ,
-	// address   	Conditionflag            ConditionVar    wr_len       rd_len     	prepare_func		hookfunc		errorfunc
-	{ SmBat_Addr,F_I2C_Test0,       &u8SMBus1_Flag5,   1,      4,     Hook_I2C_Ch1_DummySet,   Hook_I2C1_OK,       Hook_I2C1_FAIL},
-	{ SmBat_Addr,F_I2C_Test1,       &u8SMBus1_Flag5,   0,      2,     Hook_I2C_Ch1_DummySet,   Hook_I2C1_OK,       Hook_I2C1_FAIL},
-	{ Charger_Addr,F_I2C_Test2,		&u8SMBus1_Flag5,   3,	   0,	  Hook_I2C_Ch1_DummySet2,	Hook_I2C1_OK,		Hook_I2C1_FAIL},
-
+	// address          Conditionflag   ConditionVar        wr_len  rd_len  prepare_func                hookfunc		    errorfunc
+	{ SmBat_Addr,		F_I2C_Test0,	&u8SMBus1_Flag5,	1,		4,		Hook_I2C_Ch1_DummySet,		Hook_I2C1_OK,		Hook_I2C1_FAIL	},
+	{ SmBat_Addr,		F_I2C_Test1,	&u8SMBus1_Flag5,	0,		2,		Hook_I2C_Ch1_DummySet,		Hook_I2C1_OK,		Hook_I2C1_FAIL	},
+	{ Charger_Addr,		F_I2C_Test2,	&u8SMBus1_Flag5,	3,		0,		Hook_I2C_Ch1_DummySet2,		Hook_I2C1_OK,		Hook_I2C1_FAIL	},
 };
 
-
 extern const SMBUS_COMMAND_SET SMBUS_CHG_TB[];
-
 
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
-	{smb_tb,	(void*) &SMBUS_CH1_DBG_TB,sizeof(SMBUS_CH1_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CH1_DBG_TB	,sizeof(SMBUS_CH1_DBG_TB)/sizeof(SMBUS_COMMAND_SET)	},
 #endif
 #if (BAT_CHARGER_SUPPORT)
-	{smb_tb,	(void*) &SMBUS_BAT_TB,sizeof(SMBUS_BAT_TB)/sizeof(SMBUS_COMMAND_SET)   },
-	//	{smb_tb,	(void*)&SMBUS_CHG_TB    ,sizeof(SMBUS_CHG_TB)/sizeof(SMBUS_COMMAND_SET)   },
-	{smb_tb,	(void*) &SMBUS_CHG_TB,SMBUS_CHG_TABLE_SIZE   },
+	{smb_tb,	(void*) &SMBUS_BAT_TB		,sizeof(SMBUS_BAT_TB)/sizeof(SMBUS_COMMAND_SET)		},
+	//{smb_tb,	(void*) &SMBUS_CHG_TB		,sizeof(SMBUS_CHG_TB)/sizeof(SMBUS_COMMAND_SET)		},
+	{smb_tb,	(void*) &SMBUS_CHG_TB		,SMBUS_CHG_TABLE_SIZE								},
 #endif
-	{i2c_tb,	(void*) &SMBUS_CH1_I2C_TB,sizeof(SMBUS_CH1_I2C_TB)/sizeof(I2C_COMMAND_SET)   },
-
+	{i2c_tb,	(void*) &SMBUS_CH1_I2C_TB	,sizeof(SMBUS_CH1_I2C_TB)/sizeof(I2C_COMMAND_SET)	},
 };
 
 
@@ -790,76 +777,75 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[] =
 //----------------------------------------------------------------------------
 // SMBus channe2 table
 //----------------------------------------------------------------------------
-#if (VGA_TEMP_SENSOR_SUPPORT)
-const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
-{
-	{ Cmd_ReadByte, VGASensorAddr,  VGASensorCmd,   &u8Temp_GPU_Temp, F_Poll_GPU,  &u8SMBus2_Flag1,   Hook_PollVGA,   Error_PollVGA,  0x00    },
-
-};
-#endif
 const SMBUS_COMMAND_SET SMBUS_CPU_SENSOR_TB[] =
 {
-	{ Cmd_ReadByte, CPUThermalAddr, CPURemoteCmd,	&u8Temp_CPU_Temp, F_Poll_CPU,	&u8SMBus2_Flag1,	Hook_PollCPU,	Error_PollCPU,	0x00	},
+	{ Cmd_ReadByte,		CPUThermalAddr,	CPURemoteCmd,			&u8Temp_CPU_Temp,	F_Poll_CPU,					&u8SMBus2_Flag1,	Hook_PollCPU,				Error_PollCPU,				0x00	},
 };
 
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
 {
 	/*  SMBus protocol  Addr        ID Index    Useless             Useless         Useless         Hook ok             Hook Fail       Useless  */
 #ifdef SMBUS_TOOL_SUPPORT
-	{smb_tb,	(void*) &SMBUS_CH2_DBG_TB	,sizeof(SMBUS_CH2_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CH2_DBG_TB	,sizeof(SMBUS_CH2_DBG_TB)/sizeof(SMBUS_COMMAND_SET)		},
 #endif
-	{smb_tb,	(void*) &SMBUS_CPU_SENSOR_TB,sizeof(SMBUS_CPU_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)   },
-#if (VGA_TEMP_SENSOR_SUPPORT)
-	{smb_tb,	(void*) &SMBUS_VGA_TEMP_TB	,sizeof(SMBUS_VGA_TEMP_TB)/sizeof(SMBUS_COMMAND_SET)   },
-#endif
+	{smb_tb,	(void*) &SMBUS_CPU_SENSOR_TB,sizeof(SMBUS_CPU_SENSOR_TB)/sizeof(SMBUS_COMMAND_SET)	},
 };
 
 //----------------------------------------------------------------------------
 // SMBus channe3 table
 //----------------------------------------------------------------------------
+#if (VGA_TEMP_SENSOR_SUPPORT)
+const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
+{
+	{ Cmd_ReadByte,		VGASensorAddr,	VGASensorCmd,			&u8Temp_GPU_Temp,	F_Poll_GPU,					&u8SMBus3_Flag1,	Hook_PollVGA,				Error_PollVGA,				0x00    },
+};
+#endif
 #if (TEMP_SENSOR_1_SUPPORT)
 const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_1_TB[] =
 {
-	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_Cmd,	&ThermalIC1_Int,	F_Poll_NCT7719_Remote1,		&u8SMBus3_Flag1,	NCT7719_ReadRemot1_OK,		NCT7719_ReadRemote1_Fail,		0x00	},
-	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_L_Cmd,	&ThermalIC1_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot1_L_OK,	NCT7719_ReadRemote1_L_Fail, 	0x00	},
-	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_Cmd,	&ThermalIC2_Int,	F_Poll_NCT7719_Remote2,		&u8SMBus3_Flag1,	NCT7719_ReadRemot2_OK,		NCT7719_ReadRemoe2_Fail,		0x00	},
-	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_L_Cmd,	&ThermalIC2_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot2_L_OK,	NCT7719_ReadRemote2_L_Fail, 	0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_Cmd,	&ThermalIC1_Int,	F_Poll_NCT7719_Remote1,		&u8SMBus3_Flag1,	NCT7719_ReadRemot1_OK,		NCT7719_ReadRemote1_Fail,	0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote1_L_Cmd,	&ThermalIC1_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot1_L_OK,	NCT7719_ReadRemote1_L_Fail, 0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_Cmd,	&ThermalIC2_Int,	F_Poll_NCT7719_Remote2,		&u8SMBus3_Flag1,	NCT7719_ReadRemot2_OK,		NCT7719_ReadRemoe2_Fail,	0x00	},
+	{ Cmd_ReadByte,		NCT7719_Addr,	NCT7719_Remote2_L_Cmd,	&ThermalIC2_Float,	F_Poll_NCT7719_Remote1_L,	&u8SMBus3_Flag1,	NCT7719_ReadRemot2_L_OK,	NCT7719_ReadRemote2_L_Fail, 0x00	},
 };
 #endif
 #if (TEMP_SENSOR_2_SUPPORT)
 const SMBUS_COMMAND_SET SMBUS_TEMP_SENSOR_2_TB[] =
 {
-	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_Cmd,		&ThermalIC3_Int,	F_Poll_G788_Remote,			&u8SMBus3_Flag1,	G788_ReadRemotel_OK,		G788_ReadRemotel_Fail,			0x00	},
-	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_L_Cmd, 	&ThermalIC3_Float,	F_Poll_G788_Remote_L,		&u8SMBus3_Flag1,	G788_ReadRemotel_L_OK,		G788_ReadRemotel_L_Fail,		0x00	},
+	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_Cmd,		&ThermalIC3_Int,	F_Poll_G788_Remote,			&u8SMBus3_Flag1,	G788_ReadRemotel_OK,		G788_ReadRemotel_Fail,		0x00	},
+	{ Cmd_ReadByte, 	G788_Addr,		G788_Remote1_L_Cmd, 	&ThermalIC3_Float,	F_Poll_G788_Remote_L,		&u8SMBus3_Flag1,	G788_ReadRemotel_L_OK,		G788_ReadRemotel_L_Fail,	0x00	},
 };
 #endif
 
 const SMBUS_COMMAND_SET SMBUS_HDMI_REDRIVER_TB[] =
 {
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD1,	&ANX74XX_DATA[1],		F_ANX74XX_OP1,	&u8SMBus3_Flag2,	Anx74xxOpMode1_OK,		Anx74xxOpMode_Fail,		0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD2,	&ANX74XX_DATA[2],		F_ANX74XX_OP2,	&u8SMBus3_Flag2,	Anx74xxOpMode2_OK,		Anx74xxOpMode_Fail, 	0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD3,	&ANX74XX_DATA[3],		F_ANX74XX_OP3,	&u8SMBus3_Flag2,	Anx74xxOpMode3_OK,		Anx74xxOpMode_Fail,		0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_WR_DATA,	&ANX74XX_DATA[1],		F_ANX74XX_WR1,	&u8SMBus3_Flag2,	Anx74xxWriteMode1_OK,	Anx74xxWriteMode_Fail,	0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[2],		F_ANX74XX_WR2,	&u8SMBus3_Flag2,	Anx74xxWriteMode2_OK,	Anx74xxWriteMode_Fail, 	0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[3],		F_ANX74XX_WR3,	&u8SMBus3_Flag2,	Anx74xxWriteMode3_OK,	Anx74xxWriteMode_Fail,	0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[1],		F_ANX74XX_RD1,	&u8SMBus3_Flag3,	Anx74xxReadMode1_OK,	Anx74xxReadMode_Fail,	0x00	},
-	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[2],		F_ANX74XX_RD2,	&u8SMBus3_Flag3,	Anx74xxReadMode2_OK,	Anx74xxReadMode_Fail, 	0x00	},
-	{ Cmd_ReadByte,		ANX74XX_ADDR,	AMX74XX_RD_DATA,	&ANX74XX_DATA[3],		F_ANX74XX_RD3,	&u8SMBus3_Flag3,	Anx74xxReadMode3_OK,	Anx74xxReadMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD1,	&ANX74XX_DATA[1],	F_ANX74XX_OP1,	&u8SMBus3_Flag2,	Anx74xxOpMode1_OK,		Anx74xxOpMode_Fail,		0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD2,	&ANX74XX_DATA[2],	F_ANX74XX_OP2,	&u8SMBus3_Flag2,	Anx74xxOpMode2_OK,		Anx74xxOpMode_Fail, 	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_CMD3,	&ANX74XX_DATA[3],	F_ANX74XX_OP3,	&u8SMBus3_Flag2,	Anx74xxOpMode3_OK,		Anx74xxOpMode_Fail,		0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_WR_DATA,	&ANX74XX_DATA[1],	F_ANX74XX_WR1,	&u8SMBus3_Flag2,	Anx74xxWriteMode1_OK,	Anx74xxWriteMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[2],	F_ANX74XX_WR2,	&u8SMBus3_Flag2,	Anx74xxWriteMode2_OK,	Anx74xxWriteMode_Fail, 	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[3],	F_ANX74XX_WR3,	&u8SMBus3_Flag2,	Anx74xxWriteMode3_OK,	Anx74xxWriteMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_REG_ADDR,	&ANX74XX_DATA[1],	F_ANX74XX_RD1,	&u8SMBus3_Flag3,	Anx74xxReadMode1_OK,	Anx74xxReadMode_Fail,	0x00	},
+	{ Cmd_WriteByte,	ANX74XX_ADDR,	ANX74XX_OP_RD_WR,	&ANX74XX_DATA[2],	F_ANX74XX_RD2,	&u8SMBus3_Flag3,	Anx74xxReadMode2_OK,	Anx74xxReadMode_Fail, 	0x00	},
+	{ Cmd_ReadByte,		ANX74XX_ADDR,	AMX74XX_RD_DATA,	&ANX74XX_DATA[3],	F_ANX74XX_RD3,	&u8SMBus3_Flag3,	Anx74xxReadMode3_OK,	Anx74xxReadMode_Fail,	0x00	},
 };
 
 
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
-	{smb_tb,	(void*) &SMBUS_CH3_DBG_TB	,sizeof(SMBUS_CH3_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CH3_DBG_TB		,sizeof(SMBUS_CH3_DBG_TB)/sizeof(SMBUS_COMMAND_SET)			},
+#endif
+#if (VGA_TEMP_SENSOR_SUPPORT)
+	{smb_tb,	(void*) &SMBUS_VGA_TEMP_TB		,sizeof(SMBUS_VGA_TEMP_TB)/sizeof(SMBUS_COMMAND_SET)		},
 #endif
 #if (TEMP_SENSOR_1_SUPPORT)
-	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_1_TB,sizeof(SMBUS_TEMP_SENSOR_1_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_1_TB	,sizeof(SMBUS_TEMP_SENSOR_1_TB)/sizeof(SMBUS_COMMAND_SET)	},
 #endif
 #if (TEMP_SENSOR_2_SUPPORT)
-	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_2_TB,sizeof(SMBUS_TEMP_SENSOR_2_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_TEMP_SENSOR_2_TB	,sizeof(SMBUS_TEMP_SENSOR_2_TB)/sizeof(SMBUS_COMMAND_SET)	},
 #endif
-	{smb_tb,	(void*) &SMBUS_HDMI_REDRIVER_TB,sizeof(SMBUS_HDMI_REDRIVER_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_HDMI_REDRIVER_TB	,sizeof(SMBUS_HDMI_REDRIVER_TB)/sizeof(SMBUS_COMMAND_SET)	},
 
 };
 
@@ -869,25 +855,24 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH3_TBL[] =
 #ifdef HP_GSENSOR
 const SMBUS_COMMAND_SET SMBUS_GGSENSR_TBL[] =
 {
-	{ Cmd_ReadByte, AccelAddr,  OutX,       &u8GS_OutX,       F_Poll_GSensor_X,   &u8SMBus2_Flag1,   Hook_GSX,   Error_GS,   0x00    },
-	{ Cmd_ReadByte, AccelAddr,  OutY,       &u8GS_OutY,       F_Poll_GSensor_Y,   &u8SMBus2_Flag1,   Hook_GSY,   Error_GS,   0x00    },
-	{ Cmd_ReadByte, AccelAddr,  OutZ,       &u8GS_OutZ,       F_Poll_GSensor_Z,   &u8SMBus2_Flag1,   Hook_GSZ,   Error_GS,   0x00    },
-	{ Cmd_ReadByte, AccelAddr,  INT2_SRC,   &u8GS_INT2_SRC,   F_Poll_GSensor_Int,&u8SMBus2_Flag1,   Hook_GSINT, Error_GS,   0x00    },
-
+	{ Cmd_ReadByte,	AccelAddr,	OutX,		&u8GS_OutX,		F_Poll_GSensor_X,	&u8SMBus2_Flag1,	Hook_GSX,	Error_GS,	0x00	},
+	{ Cmd_ReadByte,	AccelAddr,	OutY,		&u8GS_OutY,		F_Poll_GSensor_Y,	&u8SMBus2_Flag1,	Hook_GSY,	Error_GS,	0x00	},
+	{ Cmd_ReadByte,	AccelAddr,	OutZ,		&u8GS_OutZ,		F_Poll_GSensor_Z,	&u8SMBus2_Flag1,	Hook_GSZ,	Error_GS,	0x00	},
+	{ Cmd_ReadByte,	AccelAddr,	INT2_SRC,	&u8GS_INT2_SRC,	F_Poll_GSensor_Int,	&u8SMBus2_Flag1,	Hook_GSINT,	Error_GS,	0x00	},
 };
 #endif
 
 #ifdef SMBUS4_SUPPORT
 //----------------------------------------------------------------------------
-// SMBus channe3 table
+// SMBus channe4 table
 //----------------------------------------------------------------------------
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH4_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
-	{smb_tb,	(void*) &SMBUS_CH4_DBG_TB	,sizeof(SMBUS_CH4_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CH4_DBG_TB	,sizeof(SMBUS_CH4_DBG_TB)/sizeof(SMBUS_COMMAND_SET)		},
 #endif
 #ifdef HP_GSENSOR
-	{smb_tb,	(void*) &SMBUS_GGSENSR_TBL	,sizeof(SMBUS_GGSENSR_TBL)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_GGSENSR_TBL	,sizeof(SMBUS_GGSENSR_TBL)/sizeof(SMBUS_COMMAND_SET)	},
 #endif
 };
 #endif
@@ -900,7 +885,7 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH4_TBL[] =
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH5_TBL[] =
 {
 #ifdef SMBUS_TOOL_SUPPORT
-	{smb_tb,	(void*) &SMBUS_CH5_DBG_TB	,sizeof(SMBUS_CH5_DBG_TB)/sizeof(SMBUS_COMMAND_SET)   },
+	{smb_tb,	(void*) &SMBUS_CH5_DBG_TB	,sizeof(SMBUS_CH5_DBG_TB)/sizeof(SMBUS_COMMAND_SET)		},
 #endif
 };
 #endif

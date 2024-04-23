@@ -2,7 +2,7 @@
 #define OEM_LEDDRV_NXP9955B_H
 
 #if LIGHTING_CONTROL
-	#define SmLed_Ch            SMbusCh3
+	#define SmLed_Ch            SMbusCh5
 	#define NXP_SMB_ADDR        0x02 //Voodoo and X-RAY R/G/B
 
 	#define NXP9955B_MODE1      0x00
@@ -35,18 +35,18 @@
 
 	#define NXP9955B_IREFALL    0x40
 
-	#define Mode0           0x00
-	#define Mode1           0x01
-	#define Mode2           0x02
+	#define Mode0               0x00
+	#define Mode1               0x01
+	#define Mode2               0x02
 
-	#define Mode4           0x04
-	#define XLIGHT_MAX_NUM  22
-	#define WSLIGHT_MAX_NUM 37
+	#define Mode4               0x04
+	#define XLIGHT_MAX_NUM      22
+	#define WSLIGHT_MAX_NUM     37
 
-	#define StayLow         0x00
-	#define Low_High        0x01
-	#define StayHigh        0x02
-	#define High_Low        0x03
+	#define StayLow             0x00
+	#define Low_High            0x01
+	#define StayHigh            0x02
+	#define High_Low            0x03
 
 #endif
 

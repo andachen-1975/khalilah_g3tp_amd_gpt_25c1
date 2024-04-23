@@ -15,7 +15,7 @@
 /*
  *VGA thermal sensor define
  */
-#define VGASensorChannel        SMbusCh2 	/* CH4 -> CH2 */
+#define VGASensorChannel        SMbusCh3
 #define VGASensorAddr           0x9E    	/* VGA thermal sensor address */
 #define VGASensorCmd            0x00    	/* Read VGA temperature */
 /*
@@ -38,6 +38,7 @@
 /*
  * M9x internal thermal sensor (AMD)
  */
+#define AMDVGASensorChannel		SMbusCh2 	/* CH4 -> CH2 */
 #define GpuIthrmAddr            0x82
 #define InitM93                 0x01
 #define InitM93_D               0x02

@@ -178,7 +178,7 @@ void ReadGPUThermalSensor(void)		// [CHECKED] USE 500MS OR 1 SEC?
 			{
 				if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
 				{
-					SET_MASK(u8SMBus2_Flag1, F_Poll_GPU);
+					SET_MASK(u8SMBus3_Flag1, F_Poll_GPU);
 				}
 				else
 				{
@@ -255,7 +255,7 @@ void InitAMDGPU(void)
 			break;
 		}
 
-		if (bWSMBusBlock(VGASensorChannel, SMbusWBK,
+		if (bWSMBusBlock(AMDVGASensorChannel, SMbusWBK,
 						 GpuIthrmAddr, InitM93_temp, &AMDGPUData[0],4, 0))
 		{
 			if (u8AMD_Init_Index >= 2)
@@ -379,7 +379,7 @@ void MonitorGPUPG(void)
 		{
 			if (!u8Rtm_Event,stop_smbus)
 			{
-				if (bRSMBusBlock(VGASensorChannel, SMbusRBK, GpuIthrmAddr, ReadM93Tx, &AMD_GPU_Temp_Buf[0], 0))
+				if (bRSMBusBlock(AMDVGASensorChannel, SMbusRBK, GpuIthrmAddr, ReadM93Tx, &AMD_GPU_Temp_Buf[0], 0))
 				{
 					Hook_PollVGA();
 				}

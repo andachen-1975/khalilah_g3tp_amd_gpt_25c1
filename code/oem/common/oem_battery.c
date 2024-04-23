@@ -370,7 +370,7 @@ void CheckBatShipComplete(void)		// [CHECKED]
 		if ((u8BSHP_WaitFinish == 0) && (SystemIsS5))
 		{
 			CLEAR_MASK(u8BAT1_Status,bat_in);
-			(bRWSMBus(SMbusCh1, SMbusRW, SmBat_Addr,C_RC_ALARM, &Test_RAM1, 0)) ;
+			(bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr,C_RC_ALARM, &Test_RAM1, 0)) ;
 		}
 
 #endif
@@ -607,7 +607,7 @@ void CheckSMBusStatus(void)		// [CHECKED]
 	{
 #if 0
 
-		if (bRWSMBus(SMbusCh1, SMbusRW, SmBat_Addr,C_RSOC, &u8BAT1_RSOC_L, 0))    // Re-try reading smbus
+		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr,C_RSOC, &u8BAT1_RSOC_L, 0))    // Re-try reading smbus
 		{
 			if (u8BAT1_Id_Task_Flag!=0xFF)
 			{

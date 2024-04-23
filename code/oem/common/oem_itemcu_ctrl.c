@@ -880,11 +880,11 @@ BYTE iTEMCU_GetFwVersion(void)
 	SEND[2] = 0x0D;
 	SEND[1] = 0xF0;
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		SEND[0] = _ACPI_WMI_CMD_RBLK_RET;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],6,&ECBLKTemp[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],6,&ECBLKTemp[0]))
 		{
 			for (i = 0 ; i < 6 ; i ++)
 			{
@@ -1151,11 +1151,11 @@ void Oem_iTEMCU_SyncR0(void)
 	ret = 0;
 	CLEAR_MASK(MCU_CTRL0,MCU_GETR0_DONE);
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		SEND[0] = _ACPI_WMI_CMD_RBLK_RET;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],4,&ECBLKTemp[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],4,&ECBLKTemp[0]))
 		{
 			MCU_SYS_MISC4	= ECBLKTemp[0];
 			McuR0Len	= (ECBLKTemp[1]<<8);
@@ -1199,11 +1199,11 @@ void Oem_iTEMCU_RstInit(void) // call from CORE_MAIN.C
 		SEND[2] = 0x0B;
 		SEND[1] = 0xFD;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
 		{
 			SEND[0] = _ACPI_WMI_CMD_RBYTE;
 
-			if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],1,&ECBLKTemp[0]))
+			if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],1,&ECBLKTemp[0]))
 			{
 				MCU_GPIOStat	= ECBLKTemp[0];
 
@@ -1261,12 +1261,12 @@ BYTE Oem_iTEMCU_SyncAll(void)
 	SEND[1] = 0x00;
 	ret = 0;
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		SEND[0] = _ACPI_WMI_CMD_RBLK_RET;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],4,&ECBLKTemp[0]))
-			//if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],8,&ECBLKTemp[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],4,&ECBLKTemp[0]))
+			//if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],8,&ECBLKTemp[0]))
 		{
 			MCU_PWRSTATUS	= ECBLKTemp[0];
 			MCU_SYS_MISC3	= ECBLKTemp[1];
@@ -1284,11 +1284,11 @@ BYTE Oem_iTEMCU_SyncAll(void)
 	SEND[2] = 0x0B;
 	SEND[1] = 0xFD;
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		SEND[0] = _ACPI_WMI_CMD_RBYTE;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&SEND[0],1,&ECBLKTemp[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&SEND[0],1,&ECBLKTemp[0]))
 		{
 			MCU_GPIOStat	= ECBLKTemp[0];
 			ret = 2;
@@ -1387,7 +1387,7 @@ BYTE Oem_iTEMCU_acpi_smbus_transfer(BYTE mode)
 	MBOXI2CTEMP[3+4] = SMB_CMD;	//0xA04		//MBox_SMB_CMD
 	MBOXI2CTEMP[3+6] = 0x02;	//0xA06		//MBox_SMB_Channel		5211 MCU to AMP channel
 
-	if (!I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,wr_len,&MBOXI2CTEMP[0],0,&ECBLKTemp[0]))
+	if (!I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,wr_len,&MBOXI2CTEMP[0],0,&ECBLKTemp[0]))
 	{
 		return 0;
 	}
@@ -1397,11 +1397,11 @@ BYTE Oem_iTEMCU_acpi_smbus_transfer(BYTE mode)
 	MBOXI2CTEMP[2] = 0x0A;
 	MBOXI2CTEMP[1] = 0x00;
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&MBOXI2CTEMP,0,&MBOXI2CTEMP[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&MBOXI2CTEMP,0,&MBOXI2CTEMP[0]))
 	{
 		MBOXI2CTEMP[0] = _ACPI_WMI_CMD_RBLK_RET;
 
-		if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&MBOXI2CTEMP[0],rd_len,&MBOXI2CTEMP[0]))
+		if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&MBOXI2CTEMP[0],rd_len,&MBOXI2CTEMP[0]))
 		{
 			if (MBOXI2CTEMP[2] != MBox_SMB_STS_OK)
 			{
@@ -1436,11 +1436,11 @@ BYTE Oem_iTEMCU_acpi_smbus_transfer(BYTE mode)
 					rd_len = 32;
 				}
 
-				if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,3,&MBOXI2CTEMP,0,&MBOXI2CTEMP[0]))
+				if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,3,&MBOXI2CTEMP,0,&MBOXI2CTEMP[0]))
 				{
 					MBOXI2CTEMP[0] = _ACPI_WMI_CMD_RBLK_RET;
 
-					if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,1,&MBOXI2CTEMP[0],rd_len,&SMB_DATA))
+					if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,1,&MBOXI2CTEMP[0],rd_len,&SMB_DATA))
 					{
 						return 1;
 					}
@@ -1462,7 +1462,7 @@ BYTE Oem_iTEMCU_WritePwrStatus(void)
 	SEND[1] = 0x00;
 	SEND[3] = SysPowState;
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,4,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,4,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		MCU_PWRSTATUS	= SysPowState;
 		return TRUE;
@@ -1486,7 +1486,7 @@ BYTE Oem_iTEMCU_WriteAmpVerbStatus(void)
 		SEND[1] = 0x00;
 	}
 
-	if (I2CCompatibleWrite2Read(SMbusCh4,iTEMCUOemAddr,2,&SEND[0],0,&ECBLKTemp[0]))
+	if (I2CCompatibleWrite2Read(iTEMCUSmbCh,iTEMCUOemAddr,2,&SEND[0],0,&ECBLKTemp[0]))
 	{
 		if (IS_MASK_SET(SYS_MISC3,AmpVerbTBOk))
 		{

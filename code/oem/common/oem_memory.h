@@ -303,8 +303,8 @@ extern UINT8 *Tmp_XPntr1;
 #define u8SMBus2_Flag1          	ECMEM_U8(OEMRAM2+0x48)
 #define F_Poll_CPU					BIT0
 #define F_Poll_Thermal_IC1			BIT1
-//#define F_Poll_IR_Sensor        	BIT2
-#define F_Poll_GPU		        	BIT3  /* For VGA temprature */
+//#define							BIT2
+//#define							BIT3
 #define F_Poll_GSensor_X        	BIT4
 #define F_Poll_GSensor_Y        	BIT5
 #define F_Poll_GSensor_Z        	BIT6
@@ -325,6 +325,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Poll_NCT7719_Remote2_L	BIT4
 #define F_Poll_G788_Remote			BIT5
 #define F_Poll_G788_Remote_L		BIT6
+#define F_Poll_GPU					BIT7	/* For VGA temprature */
 
 #define u8SMBus3_Flag2           	ECMEM_U8(OEMRAM2+0x4D)
 #define F_ANX74XX_OP1       		BIT0

@@ -1004,18 +1004,18 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	BYTE checksmbus;
 	/* Pre-set smbus interface can be used */
 	checksmbus = SMBus_CanUse;
-#ifndef SMBUS5_SUPPORT
-
-	if (channel==SMbusCh5)
+#ifndef SMBUS4_SUPPORT
+	
+	if (channel==SMbusCh4)
 	{
 		checksmbus = SMBus_CanNotUse;			// Interface can't be used
 		return (checksmbus);					// return result
 	}
-
+	
 #endif
-#ifndef SMBUS4_SUPPORT
+#ifndef SMBUS5_SUPPORT
 
-	if (channel==SMbusCh4)
+	if (channel==SMbusCh5)
 	{
 		checksmbus = SMBus_CanNotUse;			// Interface can't be used
 		return (checksmbus);					// return result

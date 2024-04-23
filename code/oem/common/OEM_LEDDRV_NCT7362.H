@@ -2,13 +2,8 @@
 #define OEM_LEDDRV_NCT7362_H
 
 #if LIGHTING_CONTROL
-	//	#define NCT7362_SMB_CHN		//SMbusCh3
-	//	#define NCT7362_SMB_CHN		SMbusCh4	// FOR Demo board TEST only.
-
-	#define SmLed_Ch			SMbusCh3
-	//	#define SmLed_Ch			SMbusCh4	// FOR Demo board TEST only.
-
-	#define NCT7362_SMB_ADDR	0x46
+	#define SmLed_Ch						SMbusCh5
+	#define NCT7362_SMB_ADDR				0x46
 	//ADDRESS: AD0 : 0  AD1: 0  AD2: 1
 
 	// D7 D6 D5 D4 D3 D2 D1 D0
@@ -76,11 +71,11 @@
 	Bit7-Bit4: Reserved
 	*/
 
-	#define NCT7362_REG_GPIO1_DIN		0x10		//GPIO1 Input Port Register
+	#define NCT7362_REG_GPIO1_DIN			0x10		//GPIO1 Input Port Register
 	/*
 	POR (default: xxxxxxxx)
 	*/
-	#define NCT7362_REG_GPIO1_DOUT		0x11		//GPIO1 Output Port Register
+	#define NCT7362_REG_GPIO1_DOUT			0x11		//GPIO1 Output Port Register
 	/*
 	POR (default: 00000000)
 	*/
@@ -192,7 +187,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_GPIO_SEL0		0x20		//GPIO00~GPIO04 Pin Function Configuration Register
+	#define NCT7362_REG_GPIO_SEL0			0x20		//GPIO00~GPIO04 Pin Function Configuration Register
 	/*
 	Bit1-0: GPIO00 pin function configuration(NCT7362Y)
 	=11, Reserved
@@ -217,7 +212,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_GPIO_SEL1		0x21		//GPIO04~GPIO07 Pin Function Configuration Register
+	#define NCT7362_REG_GPIO_SEL1			0x21		//GPIO04~GPIO07 Pin Function Configuration Register
 	/*
 	Bit1-0: GPIO04 pin function configuration(NCT7362Y/7360Y)
 	=11, Reserved
@@ -244,7 +239,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_GPIO_SEL2		0x22		//GPIO10~GPIO13 Pin Function Configuration Register
+	#define NCT7362_REG_GPIO_SEL2			0x22		//GPIO10~GPIO13 Pin Function Configuration Register
 	/*
 	Bit1-0: GPIO10 pin function configuration(NCT7362Y/7360Y)
 	=11, Reserved
@@ -269,7 +264,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_GPIO_SEL3		0x23		//GPIO14~GPIO17 Pin Function Configuration Register
+	#define NCT7362_REG_GPIO_SEL3			0x23		//GPIO14~GPIO17 Pin Function Configuration Register
 	/*
 	Bit1-0: GPIO14 pin function configuration(NCT7362Y)
 	=11, Reserved
@@ -312,14 +307,14 @@
 	=0, Fading LED is disable
 	POR (default: 00000000)
 	*/
-	#define NCT7362_REG_FADING_DARK_CTRL		0x2B		//Fading LED Dark Cycle Register
+	#define NCT7362_REG_FADING_DARK_CTRL	0x2B		//Fading LED Dark Cycle Register
 	/*
 	This register configures the dark cycle control of the fading LED. Section 6.7 Fading LED Output has more detail description.
 	Bit7-0: Dark Cycle register
 	=00h ~ FFh (0~255)
 	POR (default: 00000000)
 	*/
-	#define NCT7362_REG_FADING_BRIGHT_CTRL		0x2C		//Fading LED Bright Cycle Register
+	#define NCT7362_REG_FADING_BRIGHT_CTRL	0x2C		//Fading LED Bright Cycle Register
 	/*
 	This register configures the bright cycle control of the fading LED. Section 6.7 Fading LED Output has more detail description.
 
@@ -328,7 +323,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_EN_PWM0		0x38		//PWM0~7 Enable Register
+	#define NCT7362_REG_EN_PWM0				0x38		//PWM0~7 Enable Register
 	/*
 	Bit[7-0]: PWMx enabled/disabled register, where x = 7~0.
 	=0, disabled. The PWMx pin will drive low if the pin is selected to be PWM function.
@@ -337,7 +332,7 @@
 	*NCT7360Y only supports PWM4~7.
 	POR (default: 00000000)
 	*/
-	#define NCT7362_REG_EN_PWM1		0x39		//PWM8~15 Enable Register
+	#define NCT7362_REG_EN_PWM1				0x39		//PWM8~15 Enable Register
 	/*
 	Bit[7-0]: PWMx enabled/disabled register, where x = 15~8.
 	=0, disabled. The PWMx pin will drive low if the pin is selected to be PWM function.
@@ -346,7 +341,7 @@
 	*NCT7360Y only supports PWM8~11.
 	POR (default: 00000000)
 	*/
-	#define NCT7362_REG_GPIO0_R_ON		0xE0		//GPIO00~GPIO07 Pull-Up Control register
+	#define NCT7362_REG_GPIO0_R_ON			0xE0		//GPIO00~GPIO07 Pull-Up Control register
 	/*
 	This register configures the internal weak pull-up resistor of GPIO00~GPIO07 I/O pins. The weak pull-up resistor typically is 100Kohm.
 	If a bit in this register is set (written with ��1��), the weak pull-up resistor is present.
@@ -377,7 +372,7 @@
 	=0, weak pull-up resistor is absent
 	POR (default: 00000000)
 	*/
-	#define NCT7362_REG_GPIO1_R_ON		0xE1		//GPIO10~GPIO17 Pull-Up Control register
+	#define NCT7362_REG_GPIO1_R_ON			0xE1		//GPIO10~GPIO17 Pull-Up Control register
 	/*
 	This register configures the internal weak pull-up resistor of GPIO10~GPIO17 I/O pins. The weak pull-up resistor typically is 100Kohm.
 	If a bit in this register is set (written with ��1��), the weak pull-up resistor is present.
@@ -481,7 +476,7 @@
 	POR (default: 00000000)
 	*/
 
-	#define NCT7362_REG_SW_RST		0xFB		//Reset Configuration register
+	#define NCT7362_REG_SW_RST				0xFB		//Reset Configuration register
 	/*
 	Bit6-Bit0: Reserved
 	Bit7: Software reset configuration register
@@ -490,9 +485,9 @@
 	POR (default: 00000000)
 	*/
 
-	#define Mode0           0x00
-	#define Mode1           0x01
-	#define Mode2           0x02
+	#define Mode0           		0x00
+	#define Mode1           		0x01
+	#define Mode2           		0x02
 
 	#define NCT_Zone1_Red           0x90
 	#define NCT_Zone1_Green         0x92
