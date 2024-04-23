@@ -1205,26 +1205,19 @@ void HotKey_Fn_F12(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_ESC(UINT8 event)
 {
-#ifdef WEB_OS_SUPPORT
+	/* 24C1 HP common spec change
+	 * Fn+ESC drops scancode and use Q-Event to notify WMI Event ID 0x1D (8615)
+	 * for the system information hotkey
+	 */
+	if (event == MAKE_EVENT)
+	{
+		if (u8SKU_ID != PerKey)
+		{
+			/* USB HID = LCtrl+LAlt+S */
+			u8WMI_Hotkey = WMI_FNESC_event;			// ID 0x46 in EC RAM 0x3A2
+			ECQEvent(Q_FN_ESC, SCIMODE_NORMAL);		// Q61
+		}
 
-	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
-	{
-	}
-	else if (IS_MASK_SET(u8Power_Flag2,linux_os) || IS_MASK_SET(u8Power_Flag2,suse_os))     // uBuntuOS
-	{
-		if (event != REPEAT_EVENT)
-		{
-			e0_prefix_code(0x08, event);            // E0 64
-		}
-	}
-	else
-#endif
-	{
-		if (event != REPEAT_EVENT)
-		{
-			u8KBC_Hotkey = 13;
-			e0_prefix_code(0x76, event);            // E0 01
-		}
 	}
 }
 
