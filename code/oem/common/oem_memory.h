@@ -744,7 +744,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Platform_Ctrl             ECMEM_U8(ECRAM+0x50)
 #define dual_fan_active           	BIT0    /* bit0 1: System has dual fan */
-#define touch_screem_en             BIT1    /* bit1 1: TS is ON, TS is OFF. */
+#define touch_screen_en             BIT1    /* bit1 1: TS is ON, TS is OFF. */
 #define dptf_driver_en              BIT3    /* bit3 1: DPTF driver has installed. */
 #define critical_action_in_s3       BIT4    /* bit4 EC set to BIOS reference */
 #define dptf_ready                  BIT5    /* bit5 BIOS every 5 minutes will write 1 */

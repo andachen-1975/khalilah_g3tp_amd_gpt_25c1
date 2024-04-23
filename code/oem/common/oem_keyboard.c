@@ -53,17 +53,13 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		}
 	}
 
-#if 0
-
-	if (IS_MASK_SET(POWER_FLAG3, WINLock_Dev_Off))	//FN+F12 WIN KEY DISABLE
+	if (IS_MASK_SET(u8Power_Flag3, win_key_lock))	// FN+F12 WIN KEY DISABLE
 	{
-		if (table_entry==0x82)
+		if (table_entry == LWin_Key)
 		{
 			return 0xff;
 		}
 	}
-
-#endif
 
 	// 20120518 for Narrator ++>
 	if (ActionMode_AnyHotkeyMake==0x01)             // Make

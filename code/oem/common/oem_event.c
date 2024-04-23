@@ -1132,7 +1132,7 @@ void LID_Close_Qk(void)
 	u8LidDly_Ctrl_TS = 0;
 	/* turn off TS power. */
 	TS_PWR_OFF();
-	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
 	u8LidDly_Ctrl_TP = 0;
 	/* disable TP */
 	TP_DISABLE_ON();
@@ -1265,7 +1265,7 @@ void LID_Open(void)
 
 		u8LidDly_Ctrl_TS = 0;
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl, touch_screen_en);
 
 		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
 		{

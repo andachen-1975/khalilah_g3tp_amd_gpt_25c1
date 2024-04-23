@@ -307,21 +307,27 @@ void PM2_Cmd_3FData(void)
 		switch (PM2Data[0])
 		{
 		case 1:	/* Enable Fn scan code */
-			SET_MASK(u8MPM_Mode,FnKeyScanCode);
-			CLEAR_MASK(u8Sys_Ctrl1,action_key_en);
+			SET_MASK(u8MPM_Mode, FnKeyScanCode);
+			CLEAR_MASK(u8Sys_Ctrl1, action_key_en);
+			CLEAR_MASK(u8Power_Flag3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
-			CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
-			SET_MASK(u8Sys_Ctrl1,action_key_en);
+			CLEAR_MASK(u8MPM_Mode, FnKeyScanCode);
+#if HP_GAMING_MODEL
+			CLEAR_MASK(u8Sys_Ctrl1, action_key_en);
+#else
+			SET_MASK(u8Sys_Ctrl1, action_key_en);
+#endif
+			CLEAR_MASK(u8Power_Flag3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
 			PM2DO = 0xFA;
 			break;
 
 		case 0x0F:
 			u8_MFG_status_temp = 0;
 
-			if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
+			if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode))
 			{
 				u8_MFG_status_temp |= BIT0;
 			}
@@ -330,7 +336,7 @@ void PM2_Cmd_3FData(void)
 				u8_MFG_status_temp &= ~(BIT0);
 			}
 
-			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
+			if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))
 			{
 				u8_MFG_status_temp |= BIT1;
 			}
@@ -461,23 +467,23 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
  */
 void PM2_Cmd_70(void)
 {
-	SET_MASK(u8Uni_Status,lid_mpm_mode);
+	SET_MASK(u8Uni_Status, lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* system in S0 and LID is close */
-		CLEAR_MASK(u8Event_Status,evt_lid);
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		CLEAR_MASK(u8Event_Status, evt_lid);
+		CLEAR_MASK(u8Event_Status, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* Enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
 }
 
@@ -486,36 +492,36 @@ void PM2_Cmd_70(void)
  */
 void PM2_Cmd_71(void)
 {
-	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
+	CLEAR_MASK(u8Uni_Status, lid_mpm_mode);
 
-	if ((SystemIsS0)&&(Read_LID()))
+	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* system in S0 and LID is close */
 		LID_CONTROL_Close();
 		/*Set the LID status is close. */
-		SET_MASK(u8Event_Status,evt_lid);
+		SET_MASK(u8Event_Status, evt_lid);
 		TS_PWR_OFF();
-		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+		CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
 		/* 1: already send disable scan code. */
-		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
 	else
 	{
 		/* LID is open */
 		LID_CONTROL_Open();
-		CLEAR_MASK(u8Event_Status,evt_lid);
+		CLEAR_MASK(u8Event_Status, evt_lid);
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		CLEAR_MASK(u8Event_Status, evt_lid_quick);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
-	
+
 	/*
 	 * This purpose instead of gathering physical LID_EMU status.
 	 * For factory lid test
@@ -1544,7 +1550,7 @@ void PM2_Cmd_DE(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
 	TS_PWR_OFF();
-	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
 }
 
 /*
@@ -1555,7 +1561,7 @@ void PM2_Cmd_DF(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
 	TS_PWR_ON();
-	SET_MASK(u8Platform_Ctrl,touch_screem_en);
+	SET_MASK(u8Platform_Ctrl, touch_screen_en);
 }
 
 /*
