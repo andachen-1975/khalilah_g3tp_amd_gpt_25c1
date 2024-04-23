@@ -141,7 +141,7 @@ void ProcessPowerLed(void)		// [CHECKED]
 
 #endif /* (HP_CONNECTEDSTANDBY) */
 
-	if (SystemIsS5 || SystemIsDS5)	/* pre-set S5 */
+	if ((SystemIsS5 || SystemIsDS5) || (u8System_Pwr_State == SYSTEM_EC_WDTRST))	/* pre-set S5 */
 	{
 		u8Pwr_Led_Index = 3;
 	}
