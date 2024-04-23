@@ -1000,6 +1000,7 @@ void LED_DimmingMode_Enable(void)
 	/* Prescaler = 3 */
 	/*	C0CPRS = 0x02; */
 	/*	CTR = 0xFF;	   */
+	PWMPOL = 0x01;
 	ZTIER = 0x02;
 	/* PWM0 dimming enable!! */
 	PWM0LHE = 0x01;
@@ -1016,6 +1017,7 @@ void LED_DimmingMode_Disable(void)
 	}
 
 	ZTIER = 0x00;
+	PWMPOL = 0x00;
 	PWM0LHE = 0x00;		// PWM0 dimming disable!!
 	PWM0LCR1 = 0x00;
 	PWM0LCR2 = 0x00;
