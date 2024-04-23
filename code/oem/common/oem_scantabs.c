@@ -1068,7 +1068,6 @@ void HotKey_Fn_ESC(UINT8 event)
 			u8WMI_Hotkey = WMI_FNESC_event;			// ID 0x46 in EC RAM 0x3A2
 			ECQEvent(Q_FN_ESC, SCIMODE_NORMAL);		// Q61
 		}
-
 	}
 }
 

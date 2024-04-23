@@ -1817,7 +1817,6 @@ UINT8 S5_S0Variable(void)
 	}
 
 	SET_MASK(u8GPU_Event,need_send_Q46);
-	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
 #ifdef UART_DEBUG
 	UartMsgEnterS5toS0();
 #endif
@@ -3348,6 +3347,11 @@ void Hook_LPCRST(void)
 			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
+
+#if (HP_BLT_SUPPORT)
+		// If system status is not resume form S3!!
+		BatteryAlertMessage();
+#endif
 	}
 
 	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));
@@ -3357,18 +3361,8 @@ void Hook_LPCRST(void)
 	UcsiInit(UCSI_Data);
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
-	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
-#if (HP_BLT_SUPPORT)
-
-	if (u8Sleep_Type != 0x03)
-	{
-		// If system status is not resume form S3!!
-		BatteryAlertMessage();
-	}
-
-#endif
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif

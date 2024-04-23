@@ -884,8 +884,10 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #if (CHARGER_NVDC_SUPPORT)
 		Check_NVDC_Disable_Charger();
 #endif
+#if 0
 		/* monitor temp send Qevent */
-		IRTempManager();
+		NVidiaTc75Manager();
+#endif
 		/* keyboard backlight timeout function after key release */
 		SetKBLedTimeoutState();
 	}

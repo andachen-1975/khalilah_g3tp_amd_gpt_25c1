@@ -465,8 +465,6 @@ extern UINT8 *Tmp_XPntr1;
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8GPU_Event	    			ECMEM_U8(OEMRAM2+0x90)
-#define ready_send_Q75     			BIT0	/* bit0 */
-#define ready_send_Q77     			BIT1	/* bit1 */
 #define need_send_Q46       		BIT2  	/* bit2 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 

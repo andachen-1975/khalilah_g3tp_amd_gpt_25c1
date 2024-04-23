@@ -1365,7 +1365,6 @@ UINT8 S5_S0Variable(void)
 	}
 
 	SET_MASK(u8GPU_Event,need_send_Q46);
-	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
 #ifdef UART_DEBUG
 	UartMsgEnterS5toS0();
 #endif
@@ -2905,6 +2904,11 @@ void Hook_LPCRST(void)
 #endif
 		/* Avid 24C1 HP BIOS PM request default GPU state is off in reboot */
 		CLEAR_MASK(u8Sys_Ctrl1,dgpu_en);
+		CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
+#if (HP_BLT_SUPPORT)
+		// If system status is not resume form S3!!
+		BatteryAlertMessage();
+#endif
 	}
 
 	CLEAR_MASK(u8Platform_Ctrl,(dptf_driver_en+button_driver_en));
@@ -2914,21 +2918,9 @@ void Hook_LPCRST(void)
 	UcsiInit(UCSI_Data);
 #endif
 	SET_MASK(u8GPU_Event,need_send_Q46);
-	CLEAR_MASK(u8GPU_Event,ready_send_Q75);
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
-#if (HP_BLT_SUPPORT)
-
-	if (u8Sleep_Type != 0x03)
-	{
-		// If system status is not resume form S3!!
-		BatteryAlertMessage();
-	}
-
-#endif
-#if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
-#endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
 #endif

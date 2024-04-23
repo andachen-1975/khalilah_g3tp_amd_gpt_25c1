@@ -46,7 +46,9 @@
 #define GPUTempOffset           0
 
 extern void GPUTempManager(void);
-extern void IRTempManager(void);
+#if 0
+	extern void NVidiaTc75Manager(void);
+#endif
 extern void ReadGPUThermalSensor(void);
 extern void ClearGPUReadFailCounter(void);
 extern void SetGPUReadFailCounter(void);
