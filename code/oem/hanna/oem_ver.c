@@ -36,15 +36,15 @@
 /* ----------------------------------------------------------------------------
 	Customer informations
 	---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA CBYTE oem_version_table[] =
-{
-	"$Rev$"								/* RevSignature */
-	"000001"							/* CustomerRev */
-	"Hanna 1.0 ARL-H 25C1" 				/* CustomerInfo */
-	"#2024/04/22"						/* QuantaBuildDate */
-	"G3T/G3TA"							/* QuantaModelName */
-	"ITE 51366"							/* KBCInformation*/
-};
+const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "000001";
+const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 ARL-H 25C1";
+/* ----------------------------------------------------------------------------
+Quanta internal information
+---------------------------------------------------------------------------- */
+const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/04/23";
+const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3T/G3TA";
+const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 
 void LoadECVerToRam(void)
 {
@@ -52,7 +52,7 @@ void LoadECVerToRam(void)
 
 	for (i=0; i<=5; i++)
 	{
-		EC_Ver_Ram_Buf[i]=oem_version_table[EC_FW_INDEX+i];
+		EC_Ver_Ram_Buf[i]=CustomerRev[i];
 	}
 
 	u8PsByte0=CustomerName;
