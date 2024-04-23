@@ -92,7 +92,8 @@ void Send_Scan2(uKEY key, BYTE event)
 
 		/* KB_HW_KeyScan */
 #endif
-		Hook_keyboard(key.field.input, key.field.output);
+		/* Move to keyboard scanner service */
+		//Hook_keyboard(key.field.input, key.field.output);
 
 		// MSC wake workaround //
 		//OEM_IN_KERNAL

@@ -1695,6 +1695,12 @@ void service_scan(void)
 {
 	BYTE scan_activity;
 
+	/*
+	 * For HP specification requirement, any key wakeup from M.S
+	 * need include FnKey
+	 */
+	Hook_keyboard(0x00, 0x00);
+
 	if (Timer_A.fbit.TMR_SCAN == 0)
 	{
 		Timer_A.fbit.TMR_SCAN = 1; // Activate scan timer.
@@ -2592,6 +2598,12 @@ void service_scan(void)
 	BYTE kso_index, ksi_index;
 	BYTE ksitemp;
 	BYTE *SDRPointer;
+
+	/*
+	 * For HP specification requirement, any key wakeup from M.S
+	 * need include FnKey
+	 */
+	Hook_keyboard(0x00, 0x00);
 
 	//-----------------------------------------------------
 	// All key is pressed
