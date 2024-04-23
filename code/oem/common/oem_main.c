@@ -527,15 +527,14 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 	/* AMD PD WA */
 	CHK_MUX_Reset();
 #endif
-
 	/*
 	 * Support Hotkey force function.
 	 */
-	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-	{
-		/* ship mode hotkey */
-		HotkeyBatShipMode(u8BSHP_Control_Hotkey);
-	}
+	//	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+	//	{
+	/* ship mode hotkey */
+	HotkeyBatShipMode(u8BSHP_Control_Hotkey);
+	//	}
 }
 
 /*
