@@ -2218,7 +2218,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 		//----------------------------
 		// check PD1 adapter message!!
 		//----------------------------
-		if (SystemIsS0)
+		if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
 		{
 			switch (u8Suitable_Adapter_Id)
 			{
@@ -3396,7 +3396,7 @@ BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
 
 	if ((IS_MASK_SET(MBAT_STATUS, bat_in))
 			&&(IS_MASK_CLEAR(MBAT_STATUS, bat_destroy))
-			&&(IS_MASK_SET(BAT_MISC3, BAT_TYPE_Valid))
+			&&(IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
 	   )
 #endif
 	{

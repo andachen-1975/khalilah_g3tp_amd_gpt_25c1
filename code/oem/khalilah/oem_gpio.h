@@ -680,6 +680,9 @@
 #define CAPLED_OFF()            IO_CAPSLED_OFF()
 #define CAPLED_INVERSE()        // INVERSE_REG(GPDRA,BIT(7))                   // CAPSLED#
 
+#define FNLK_LED_ON()
+#define FNLK_LED_OFF()
+
 #define PWRLED1_ON()            SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
 #define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
 #define PWRLED1_PWM()           GPCRA0 = ALT; DCR0 = 0x64   	/* PWR_LED DIM ON	*/

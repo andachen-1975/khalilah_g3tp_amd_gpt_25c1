@@ -515,7 +515,11 @@ void PM2_Cmd_71(void)
 		/* 0: already send */
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 	}
-
+	
+	/*
+	 * This purpose instead of gathering physical LID_EMU status.
+	 * For factory lid test
+	 */
 	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 }
 

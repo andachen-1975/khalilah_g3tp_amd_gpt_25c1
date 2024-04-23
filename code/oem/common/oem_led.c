@@ -56,22 +56,22 @@ void OEM_Write_Leds(UINT8 data_byte)
 
 	if (data_byte & BIT1)
 	{
-		Hook_NUMLED_ON();
+		NUMLED_ON();
 	}
 	else
 	{
-		Hook_NUMLED_OFF();
+		NUMLED_OFF();
 	}
 
 	if (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
 	{
 		if (data_byte & BIT2)
 		{
-			Hook_CAPLED_ON();
+			CAPLED_ON();
 		}
 		else
 		{
-			Hook_CAPLED_OFF();
+			CAPLED_OFF();
 		}
 	}
 }
@@ -498,6 +498,36 @@ void SetLedOverrideCtrl(void)
 	else
 	{
 		KB_LED_OFF();
+	}
+
+	/* Touchpad Disable LED */
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_tpled))
+	{
+		TP_LED_ON();
+	}
+	else
+	{
+		TP_LED_OFF();
+	}
+
+	/* Fn-Shift LED */
+	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_fnled))
+	{
+		FNLK_LED_ON();
+	}
+	else
+	{
+		FNLK_LED_OFF();
+	}
+
+	/* Number Lock LED */
+	if (IS_MASK_SET(u8Mpm_LED_flag2,mpm_numled))
+	{
+		NUMLED_ON();
+	}
+	else
+	{
+		NUMLED_OFF();
 	}
 }
 

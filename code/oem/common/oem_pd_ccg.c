@@ -2019,7 +2019,7 @@ static BYTE OemPd_ErrRecovry_PWRcheck(void)
 	if ((IS_MASK_CLEAR(MBAT_STATUS,bat_in)
 			//|| (IS_MASK_SET(u8Power_Flag1, adapter_in))//AC only PD cann't charg for USB device
 			|| IS_MASK_SET(MBAT_STATUS,bat_destroy)
-			|| IS_MASK_CLEAR(BAT_MISC3, BAT_TYPE_Valid)
+			|| IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
 			|| wBatCell1V <= 3100
 			|| wBatCell2V <= 3100
 			|| wBatCell3V <= 3100)  // 3cell Refer to NLH project to use cell voltage (project use 3 cells and 4 cells)

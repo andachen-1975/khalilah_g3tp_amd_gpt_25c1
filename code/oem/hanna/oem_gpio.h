@@ -708,10 +708,12 @@
 }
 #endif
 
-
 #define CAPLED_ON()             IO_CAPSLED_ON()
 #define CAPLED_OFF()            IO_CAPSLED_OFF()
 #define CAPLED_INVERSE()        // INVERSE_REG(GPDRA,BIT(7))                   // CAPSLED#
+
+#define FNLK_LED_ON()
+#define FNLK_LED_OFF()
 
 #define PWRLED1_ON()            SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
 #define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/

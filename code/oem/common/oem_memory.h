@@ -1157,15 +1157,20 @@ Bit-4 to 7 : manual mode
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Mpm_LED_flag1 	        ECMEM_U8(ECRAM+0xC7)
-#define mpm_pwrled            		BIT0	/* bit0 1 : power led in factory mode */
-#define mpm_acled             		BIT1	/* bit1 1 : ac led in factory mode */
-#define mpm_chgled            		BIT2	/* bit2 1 : charger led in factory mode */
-#define mpm_capsled           		BIT3	/* bit3 1 : caps lock led in factory mode */
-#define mpm_kbled             		BIT4	/* bit4 1 : keyboard backlight led in factory mode */
+#define mpm_pwrled            		BIT0	/* bit0 1 : Power Led for factory test */
+#define mpm_acled             		BIT1	/* bit1 1 : AC Led for factory test */
+#define mpm_chgled            		BIT2	/* bit2 1 : Charger Led for factory test */
+#define mpm_capsled           		BIT3	/* bit3 1 : Caps Lock Led for factory test */
+#define mpm_kbled             		BIT4	/* bit4 1 : Keyboard Backlight Led for factory test */
+#define mpm_tpled					BIT5	/* bit5 1 : Touchpad disable Led for factory test */
+#define mpm_fnled					BIT6	/* bit6 1 : Fn Led for factory test */
 #define mpm_led_en            		BIT7    /* bit7 1 : enter factory led mode */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Reserve for individual project factrory testing */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Mpm_LED_flag2 	    	ECMEM_U8(ECRAM+0xC8)
+#define mpm_numled            		BIT0	/* bit0 1 : Num Lock Led for factory test */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #if LIGHTING_CONTROL
 	#define Factory_LIGHT_LED_TEST		ECMEM_U8(ECRAM+0xC9)	/* VOODOO/X_Accent R/G/B */

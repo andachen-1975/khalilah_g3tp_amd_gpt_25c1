@@ -1606,22 +1606,22 @@ void Hook_AA_HP_WNI(void)
 		if (IS_MASK_CLEAR(u8Sys_Ctrl1, action_key_en))
 		{
 			/* Action mode is disable, FN Lock is turn on */
-			//wait			FNLK_LED_OFF();
+			FNLK_LED_OFF();
 		}
 		else
 		{
-			//wait			FNLK_LED_ON();
+			FNLK_LED_ON();
 		}
 
 		/* 5. setup touchpad disable led */
 		if (IS_MASK_CLEAR(u8Power_Flag3,touchpad_disable))
 		{
-			//wait			TP_OFF_LED_OFF();	    //resume TP status
+			TP_LED_OFF();	    //resume TP status
 			TP_DISABLE_OFF();
 		}
 		else
 		{
-			//wait			TP_OFF_LED_ON();	    //resume TP status
+			TP_LED_ON();	    //resume TP status
 			TP_DISABLE_ON();
 		}
 
@@ -1670,13 +1670,13 @@ void Hook_CA_MsUuidF56(void)
 		//}
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
-		//wait		NUMLK_LED_OFF();
+		NUMLED_OFF();
 		/* 3. Turn off keyboard backlight */
 #ifdef HP_CONNECTEDSTANDBY
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
 		/* 4. Turn off Touchpad disable LED */
-		//wait		TP_OFF_LED_OFF();
+		TP_LED_OFF();
 	}
 	else
 	{

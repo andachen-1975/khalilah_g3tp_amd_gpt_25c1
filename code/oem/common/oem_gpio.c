@@ -340,36 +340,6 @@ void Hook_KBRSTOFF(void)
 }
 
 /*
- * Hook function of NUM LED ON
- */
-void Hook_NUMLED_ON(void)
-{
-}
-
-/*
- * Hook function of NUM LED OFF
- */
-void Hook_NUMLED_OFF(void)
-{
-}
-
-/*
- * Hook function of CAP LED ON
- */
-void Hook_CAPLED_ON(void)
-{
-	CAPLED_ON();
-}
-
-/*
- * Hook function of CAP LED OFF
- */
-void Hook_CAPLED_OFF(void)
-{
-	CAPLED_OFF();
-}
-
-/*
  *
  */
 void EC_MAINON_OFF_GPIO(void)

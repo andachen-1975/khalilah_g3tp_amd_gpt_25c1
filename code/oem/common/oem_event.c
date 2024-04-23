@@ -381,6 +381,31 @@ void AdapterIn(void)
 #endif
 #endif
 	ConfigACIn();
+#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON	// 20240207 added for M1 EC(M1EC) function.
+
+	if (SysPowState == SYSTEM_S5)
+	{
+		if (Read_S5_ON())
+		{
+			PF_DNBSWON_ON();
+		}
+		else
+		{
+			if (CheckSystemAdpTooSmall() && IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8Power_Flag1, power_on))
+			{
+				if ((u8BAT1_RSOC_L > BOOT_CAP) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+				{
+					Oem_TriggerS5S0();
+				}
+			}
+			else
+			{
+				Oem_TriggerS5S0();
+			}
+		}
+	}
+
+#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
 }
 
 /*
@@ -1129,6 +1154,8 @@ void LID_Close(void)
 	LID_CONTROL_Close();
 	TP_LED_OFF();
 	CAPLED_OFF();
+	NUMLED_OFF();
+	FNLK_LED_OFF();
 
 	if (SystemIsS0)
 	{
@@ -1200,6 +1227,25 @@ void LID_Open(void)
 		else
 		{
 			CAPLED_OFF();
+		}
+
+		if (Led_Data & BIT1)
+		{
+			NUMLED_ON();
+		}
+		else
+		{
+			NUMLED_OFF();
+		}
+
+		if (IS_MASK_CLEAR(u8Sys_Ctrl1,action_key_en))
+		{
+			/* Action mode is disable, FN Lock is turn on */
+			FNLK_LED_OFF();
+		}
+		else
+		{
+			FNLK_LED_ON();
 		}
 	}
 
