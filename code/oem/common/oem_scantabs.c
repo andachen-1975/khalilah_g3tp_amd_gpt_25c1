@@ -697,91 +697,19 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F1 (Help)
+// The function of hotkey Fn + F1 (Display switch request)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F1(UINT8 event)
 {
-	/*
-	if((IS_MASK_SET(POWER_FLAG2, QuickWebMode)) // QuickWeb
-	    ||(IS_MASK_SET(POWER_FLAG2, SUSEOS)))   // uBuntuOS  +20120504
+	if (IS_MASK_SET(u8Power_Flag2, win7_os) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
 	{
-	    if(event!=REPEAT_EVENT)
-	    {
-	        simple_code(0x05, event);           // F1
-	    }
-	}
-	else if(IS_MASK_SET(POWER_FLAG2, LinuxOS))  // +20111124 ++>
-	{
-	    if(event != REPEAT_EVENT)
-	    {
-	        e0_prefix_code(0x31, event);        // E0 31
-	    }
-	}
-	else
-	{
-	*/
-	if (event!=REPEAT_EVENT)
-	{
-		if (event==MAKE_EVENT)
+		if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))	/* HP action key */
 		{
-			if (IS_BIT_CLEAR(u8Uni_Status,privacy_sku))
+			if (event == MAKE_EVENT)					/* send win+P scan code */
 			{
-				//Non-Privacy panel
-				u8KBC_Hotkey = 1;
-				e0_prefix_code(0x1F, event);
-				simple_code(0x05, event);       // Win+F1
-			}
-			else
-			{
-				//Privacy panel
-				if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+				if (Action_Key_Delay_BreakWin == 0x00)
 				{
-					if (IS_MASK_SET(u8Uni_Status,privacy_sku))
-					{
-						PRIVACY_ON();
-						SET_MASK(u8Uni_Status,privacy_status);
-						ECQEvent(Q_PRIVACY_EVT, SCIMODE_NORMAL);
-					}
-					else
-					{
-						PRIVACY_OFF();
-						CLEAR_MASK(u8Uni_Status,privacy_status);
-						ECQEvent(Q_PRIVACY_EVT, SCIMODE_NORMAL);
-					}
-				}
-				else
-				{
-					PRIVACY_OFF();
-					CLEAR_MASK(u8Uni_Status,privacy_status);
-				}
-			}
-		}
-		else
-		{
-			if (IS_MASK_SET(u8Uni_Status,privacy_sku))
-			{
-				//Non-Privacy panel
-				simple_code(0x05, event);
-				e0_prefix_code(0x1F, event);
-			}
-		}
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F2 (Display switch request)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F2(UINT8 event)
-{
-	if (IS_MASK_SET(u8Power_Flag2,win7_os) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
-	{
-		if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en)) // HP action key
-		{
-			if (event==MAKE_EVENT)                  // send win+P scan code
-			{
-				if (Action_Key_Delay_BreakWin==0x00)
-				{
-					// for HP request
+					/* for HP request */
 					if (Scanner_State_ALT)
 					{
 						e0_prefix_code(0x1F, event);
@@ -804,22 +732,22 @@ void HotKey_Fn_F2(UINT8 event)
 				simple_code(0x4D, event);
 			}
 
-			if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
+			if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))
 			{
-				Action_Key_Delay_BreakWin = 120;    // Delay 1.2 sec for win key break scan code
+				Action_Key_Delay_BreakWin = 120;		/* Delay 1.2 sec for win key break scan code */
 			}
 		}
-		else                                        // nonaction mode
+		else											/* non-action mode */
 		{
 			if (!Scanner_State_FN)
 			{
-				if (event==REPEAT_EVENT)
+				if (event == REPEAT_EVENT)
 				{
 					simple_code(0x4D, event);
 				}
 				else
 				{
-					if (event==MAKE_EVENT)
+					if (event == MAKE_EVENT)
 					{
 						if (Scanner_State_ALT)
 						{
@@ -851,9 +779,9 @@ void HotKey_Fn_F2(UINT8 event)
 			}
 			else
 			{
-				if (event==MAKE_EVENT)              // send win+P scan code
+				if (event == MAKE_EVENT)				/* send win+P scan code */
 				{
-					if (FN_Key_Break!=0x4D)
+					if (FN_Key_Break != 0x4D)
 					{
 						e0_prefix_code(0x1F, event);
 
@@ -881,7 +809,7 @@ void HotKey_Fn_F2(UINT8 event)
 	}
 	else
 	{
-		if (event==MAKE_EVENT)              // send Qevent
+		if (event == MAKE_EVENT)						/* send Qevent */
 		{
 			ECQEvent(Q_DISPLAY_TOGGLE, SCIMODE_NORMAL);
 		}
@@ -891,218 +819,70 @@ void HotKey_Fn_F2(UINT8 event)
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F3 (Brightness Down)
+// The function of hotkey Fn + F2 (Brightness Down)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F3(UINT8 event)
+void HotKey_Fn_F2(UINT8 event)
 {
-	if (event!=BREAK_EVENT)
+	if (event != BREAK_EVENT)
 	{
 		u8KBC_Hotkey = 2;
 		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
-		//TS_PWR_OFF();
 	}
 
-	e0_prefix_code(0x5D, event);    // E0 2B
+	e0_prefix_code(0x5D, event);		/* E0 2B */
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F4 (Brightness Up)
+// The function of hotkey Fn + F3 (Brightness Up)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F4(UINT8 event)
+void HotKey_Fn_F3(UINT8 event)
 {
-	if (event!=BREAK_EVENT)
+	if (event != BREAK_EVENT)
 	{
 		u8KBC_Hotkey = 3;
 		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
-		//TS_PWR_ON();
 	}
 
-	e0_prefix_code(0x5D, event);
+	e0_prefix_code(0x5D, event);		/* E0 2B */
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F5 (Mute)
+// The function of hotkey Fn + F4 (Keyboard Backlight)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F5(UINT8 event)
+void HotKey_Fn_F4(UINT8 event)
 {
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))		// QuickWeb
-	{
-		if (event!=REPEAT_EVENT)
-		{
-			e0_prefix_code(0x23,event);             // Mute Scan code
-		}
-	}
-	else if (IS_MASK_SET(u8Power_Flag2,linux_os))
-	{
-		//e0_prefix_code(0x15, event);              // E0 10
-		e0_prefix_code(0x23, event);                // E0 20
-	}
-	else if (event!=REPEAT_EVENT)
-#endif
-		if (event != REPEAT_EVENT)
-		{
-			u8KBC_Hotkey = 5;
-			e0_prefix_code(0x23, event);                 // Mute Scan code
-		}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F6 (Volume Down)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F6(UINT8 event)
-{
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
-	{
-		e0_prefix_code(0x21,event);                 // VolDn Scan code
-	}
-	else if (IS_MASK_SET(u8Power_Flag2,linux_os))     //
-	{
-		if (event != REPEAT_EVENT)
-		{
-			//e0_prefix_code(0x34, event);          // E0 22
-			e0_prefix_code(0x21, event);            // E0 2E
-		}
-	}
-	else
-#endif
-	{
-		u8KBC_Hotkey = 6;
-		e0_prefix_code(0x21, event);                 // VolDn Scan code
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F7 (Volumn Up)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F7(UINT8 event)
-{
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))      // QuickWeb
-	{
-		e0_prefix_code(0x32,event);                 // VolUp Scan code
-	}
-	else if (IS_MASK_SET(u8Power_Flag2,linux_os))     //
-	{
-		if (event != REPEAT_EVENT)
-		{
-			//e0_prefix_code(0x3B, event);          // E0 24
-			e0_prefix_code(0x32, event);            // E0 30
-		}
-	}
-	else
-#endif
-	{
-		u8KBC_Hotkey = 7;
-		e0_prefix_code(0x32, event);                 // VolUp Scan code
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F8 (Mic Mute)	// Need sync CH code
-//----------------------------------------------------------------------------
-void HotKey_Fn_F8(UINT8 event)
-{
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(u8Power_Flag2,linux_os))			//
-	{
-		if (event != REPEAT_EVENT)
-		{
-			//e0_prefix_code(0x46, event);			// E0 0A
-			e0_prefix_code(0x15, event);			// E0 10
-		}
-	}
-	else
-#endif
-	{
-		u8KBC_Hotkey = 8;
-		e0_prefix_code(0x15, event); 				// Previous Track
-	}
-}
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F9 (Previous Key)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F9(UINT8 event)
-{
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(u8Power_Flag2,linux_os))			//
-	{
-		//e0_prefix_code(0x20, event);				// E0 67
-		e0_prefix_code(0x34, event);				// E0 22
-	}
-	else if (event!=REPEAT_EVENT)
-#endif
-		if (event != REPEAT_EVENT)
-		{
-			u8KBC_Hotkey = 9;
-			e0_prefix_code(0x34, event); 				// Play/Pause
-		}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F10 (Play/Pause)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F10(UINT8 event)
-{
-#ifdef WEB_OS_SUPPORT
-
-	if (IS_MASK_SET(POWER_FLAG2, LinuxOS))
-	{
-		e0_prefix_code(0x28, event);                // E0 68
-		e0_prefix_code(0x4D, event);                // E0 19
-	}
-	else
-#endif
-	{
-		u8KBC_Hotkey = 10;
-		e0_prefix_code(0x4D,event);                 // Next Track
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F11 (Keyboard Backlight)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F11(UINT8 event)
-{
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 	{
 		return;
 	}
 
-	// When Lid close, EC do not need send SCI event of F3 key.
-	//if(u8KBTPD_Ctrl12,kb_disable_by_lid)
-	//    return;
-
-	if (event==MAKE_EVENT)
+	if (event == MAKE_EVENT)
 	{
 #ifdef HP_CONNECTEDSTANDBY
 
 		/* Service F11 key backlit function!! */
-		if (((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-				&& (IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout)))
-				|| ((IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-					&& (IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-					&& (u8KBLed_Status_Last == KBBL_OFF)))
+		if ((IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED) && IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout))
+				|| (IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED)
+					&& IS_MASK_SET(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+					&& (u8KBLed_Status_Last == KBBL_OFF))
+		   )
 #else
 
 		/* Service F11 key backlit function!! */
-		if ((IS_MASK_CLEAR(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-				||((IS_MASK_SET(u8KBLed_Event,KB_BL_OFF_BY_Timeout))
-				   &&(u8KBLed_Status_Last == KBBL_OFF)))
+		if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+				|| (IS_MASK_SET(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+					&& (u8KBLed_Status_Last == KBBL_OFF))
+		   )
 #endif /*HP_CONNECTEDSTANDBY*/
 		{
 			/* Clear OOBE flag and status!! */
-			if (IS_MASK_SET(u8Sys_Model,oobe_status))
+			if (IS_MASK_SET(u8Sys_Model, oobe_status))
 			{
-				CLEAR_MASK(u8System_Flag1,oobe_kbled_status);
-				CLEAR_MASK(u8Sys_Model,oobe_status);
+				CLEAR_MASK(u8System_Flag1, oobe_kbled_status);
+				CLEAR_MASK(u8Sys_Model, oobe_status);
 			}
+
+#if 1	// NEED TO ADD 1/4 ZONE KBBL STEP
 
 			/* Change Backlit status!! */
 			if (u8KBLed_Status_Last < KBBL_HALF)
@@ -1115,12 +895,13 @@ void HotKey_Fn_F11(UINT8 event)
 			}
 		}
 
+#endif
 #ifdef HP_CONNECTEDSTANDBY
 		else
 		{
 			/* recovery status after timeout */
-			e0_prefix_code(0x3F, event);        // E0 5F
-			CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
+			e0_prefix_code(0x3F, event);		/* E0 5F */
+			CLEAR_MASK(u8KBLed_Event, CS_Leave_LED);
 		}
 
 #else
@@ -1135,33 +916,107 @@ void HotKey_Fn_F11(UINT8 event)
 #endif /*HP_CONNECTEDSTANDBY*/
 	}
 
-#ifdef WEB_OS_SUPPORT
-
-	// Stop
-	if (IS_MASK_SET(u8Power_Flag2,quickweb_mode))   		// QuickWeb
-	{
-	}
-	else
-	{
-		if (event!=REPEAT_EVENT)
-		{
-			e0_prefix_code(0x3B,event);         // Stop
-		}
-	}
-
-	u8KBC_Hotkey = 11;
-	e0_prefix_code(0x3A,event);                 // F11
-#endif
-
-	if (IS_MASK_SET(u8Power_Flag2,linux_os))
+	if (IS_MASK_SET(u8Power_Flag2, linux_os))
 	{
 		if (event != REPEAT_EVENT)
 		{
-			e0_prefix_code(0x3F, event);        // E0 5F
+			e0_prefix_code(0x3F, event);		/* E0 5F */
 		}
 		else
 		{
-			simple_code(0x03, event);           // F5
+			simple_code(0x03, event);			/* F5 */
+		}
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F5 (Mute)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F5(UINT8 event)
+{
+	if (event != REPEAT_EVENT)
+	{
+		u8KBC_Hotkey = 5;
+		e0_prefix_code(0x23, event);		/* Mute Scan code */
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F6 (Volume Down)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F6(UINT8 event)
+{
+	u8KBC_Hotkey = 6;
+	e0_prefix_code(0x21, event);			/* VolDn Scan code */
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F7 (Volumn Up)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F7(UINT8 event)
+{
+	u8KBC_Hotkey = 7;
+	e0_prefix_code(0x32, event);			/* VolUp Scan code */
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F8 (Previous Key)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F8(UINT8 event)
+{
+	u8KBC_Hotkey = 8;
+	e0_prefix_code(0x15,event);				/* Previous Track */
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F9 (Play/Pause)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F9(UINT8 event)
+{
+	if (event != REPEAT_EVENT)
+	{
+		u8KBC_Hotkey = 9;
+		e0_prefix_code(0x34, event);		/* Play/Pause */
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F10 (Next Key)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F10(UINT8 event)
+{
+	u8KBC_Hotkey = 10;
+	e0_prefix_code(0x4D,event);				/* Next Track */
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F11 (Touchpad ON/OFF)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F11(UINT8 event)
+{
+	if (event == MAKE_EVENT)
+	{
+		// 1 touchpad off, 0: touchpad on (default)
+		if (IS_MASK_SET(u8Power_Flag3, touchpad_disable))
+		{
+			CLEAR_MASK(u8Power_Flag3, touchpad_disable);	// set touchpad on
+			TP_LED_OFF();
+			u8WMI_Hotkey = WMI_TP_En_event;
+			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+			TP_DISABLE_OFF();
+		}
+		else
+		{
+			SET_MASK(u8Power_Flag3, touchpad_disable);	// set touchpad off
+			u8WMI_Hotkey = WMI_TP_Dis_event;
+			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+			TP_DISABLE_ON();
+#ifdef HP_CONNECTEDSTANDBY
+
+			if (IS_MASK_SET(u8HP_WMI0, sys_screen_on) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+#endif
+			{
+				TP_LED_ON();
+			}
 		}
 	}
 }
@@ -1171,31 +1026,27 @@ void HotKey_Fn_F11(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F12(UINT8 event)
 {
-	if (!(u8Hotkey_Delay_Time))
+	if (event == MAKE_EVENT)
 	{
-		/*
-		if(IS_MASK_SET(POWER_FLAG2, QuickWebMode))      // QuickWeb
+		if (IS_MASK_SET(u8Power_Flag3, win_key_lock))
 		{
-		    if(event!=REPEAT_EVENT)
-		    {
-		        e0_prefix_code(0x63, event);
-		    }
+			CLEAR_MASK(u8Power_Flag3, win_key_lock);
+			u8WMI_Hotkey = WMI_WinKey_En_event;
+			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
+			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+			mcukeyboard_fsm_handler();
+#endif
 		}
-		else if(IS_MASK_SET(POWER_FLAG2, LinuxOS))
+		else
 		{
-		    e0_prefix_code(0x4D, event);                // E0 19
-		}
-		*/
-		//else need send scan code and Qevent for QuickWeb
-		if (event==MAKE_EVENT)
-		{
-			u8KBC_Hotkey = 12;
-			ECQEvent(Q_WIRELESS_ON_OFF, SCIMODE_NORMAL);
-		}
-
-		if (event==BREAK_EVENT)
-		{
-			u8Hotkey_Delay_Time=15;                         //100ms time base
+			SET_MASK(u8Power_Flag3, win_key_lock);
+			u8WMI_Hotkey = WMI_WinKey_Dis_event;
+			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
+			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+			mcukeyboard_fsm_handler();
+#endif
 		}
 	}
 }
@@ -1457,6 +1308,37 @@ void HotKey_Copilot(BYTE event)
 	u16AutoMode_OffTimer = 0;
 	u16AutoMode_OnTimer = 0;
 #endif
+}
+
+//----------------------------------------------------------------------------
+// The function of OMEN Key
+//----------------------------------------------------------------------------
+void HotKey_Fn_OMEN(BYTE event)
+{
+	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
+	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_CLEAR(u8Sys_Ctrl1, acpi_os))
+	{
+		simple_code(0x30, event);	/* OMEN Key (F18) */
+	}
+	else
+	{
+		if (event == MAKE_EVENT)
+		{
+			u8WMI_Hotkey = WMI_VoodooKey_event;
+			ECQEvent(Q_OMCC, SCIMODE_NORMAL);
+		}
+	}
+}
+
+//----------------------------------------------------------------------------
+// The function of Calculator Key
+//----------------------------------------------------------------------------
+void Calculator(BYTE event)
+{
+	if (event == MAKE_EVENT)
+	{
+		e0_prefix_code(0x2B, event);	/* Calculator */
+	}
 }
 
 const FUNCT_PTR_V_B HotKey_Fn_Fx[] =

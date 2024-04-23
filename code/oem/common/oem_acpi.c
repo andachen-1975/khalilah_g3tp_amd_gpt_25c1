@@ -821,7 +821,7 @@ void Hook_Oem_5X_Command(UINT8 acpi_cmd)
  */
 void ACPI_Cmd_70_Enter_Lid_Debug(void)
 {
-	SET_MASK(u8Uni_Status,lid_mpm_mode);
+	SET_MASK(u8Uni_Status, lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
@@ -829,15 +829,15 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 	{
 		/* if in S0 and LID is close */
 		/* Set the LID status is open */
-		CLEAR_MASK(u8Event_Status,evt_lid);
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		CLEAR_MASK(u8Event_Status, evt_lid);
+		CLEAR_MASK(u8Event_Status, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
 }
 
@@ -847,36 +847,40 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 void ACPI_Cmd_71_Exit_Lid_Debug(void)
 {
 	/* make sure if Enable LID function will send Qevent to notify O.S */
-	CLEAR_MASK(u8Uni_Status,lid_mpm_mode);
+	CLEAR_MASK(u8Uni_Status, lid_mpm_mode);
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* if LID_EC is low state */
 		LID_CONTROL_Close();
 		/* Set the LID status is close. */
-		SET_MASK(u8Event_Status,evt_lid);
+		SET_MASK(u8Event_Status, evt_lid);
 		TS_PWR_OFF();
-		CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+		CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
 		/* 1: already send disable scan */
-		SET_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
 	else
 	{
 		/* if LID_EC is high state */
 		LID_CONTROL_Open();
-		CLEAR_MASK(u8Event_Status,evt_lid);
+		CLEAR_MASK(u8Event_Status, evt_lid);
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status,evt_lid_quick);
+		CLEAR_MASK(u8Event_Status, evt_lid_quick);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl,touch_screem_en);
+		SET_MASK(u8Platform_Ctrl, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
+		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
 	}
 
+	/*
+	 * This purpose instead of gathering physical LID_EMU status.
+	 * For factory lid test
+	 */
 	ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 }
 
@@ -1371,7 +1375,7 @@ void ACPI_Cmd_DE_Touchpad_Disable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
 	TS_PWR_OFF();
-	CLEAR_MASK(u8Platform_Ctrl,touch_screem_en);
+	CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
 }
 
 /*
@@ -1382,7 +1386,7 @@ void ACPI_Cmd_DF_Touchpad_Enable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
 	TS_PWR_ON();
-	SET_MASK(u8Platform_Ctrl,touch_screem_en);
+	SET_MASK(u8Platform_Ctrl, touch_screen_en);
 }
 
 /*
