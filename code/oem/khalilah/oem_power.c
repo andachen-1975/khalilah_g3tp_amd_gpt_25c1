@@ -1561,6 +1561,7 @@ UINT8 S5_S0Variable(void)
 	/* RTK PD WA */
 	oem_pd_S5ToS0();
 #endif
+	SET_MASK(u8System_Flag3,bCold_Boot);
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_EC);
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Seq);
 	SET_MASK(u8Uart_Msg_IO_Flag,Msg_QEvt);
@@ -1717,6 +1718,7 @@ void OEM_S0_SXCommVar(void)
 #if (HP_BLT_SUPPORT)
 	u8BAT1_ALERT_MSG = 0;
 #endif
+	CLEAR_MASK(u8System_Flag3,bCold_Boot);
 }
 
 /*

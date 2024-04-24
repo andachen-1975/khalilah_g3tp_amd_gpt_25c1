@@ -1361,10 +1361,12 @@ typedef struct _BAT_Type_Data
 #define gpu_Dx_ready				BIT0	/* 1: GPU driver ready Dx EVENT */
 #define MODS_Running				BIT1	/* 1: MODS_Running */
 #define MODS_Error_CHK				BIT2	/* 1: MODS_Error_CHK */
-#define F_APU_MPL					BIT4
-#define F_AmdInZ8					BIT5	/* 1: AMD in Z8 */
-#define F_WarmBoot					BIT6
-#define F_ColdBoot					BIT7
+#if (PLATFORM_ID == AMD_PLATFORM)
+	#define F_APU_MPL					BIT4
+	#define F_AmdInZ8					BIT5	/* 1: AMD in Z8 */
+	#define bWarm_Boot					BIT6
+	#define bCold_Boot					BIT7
+#endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
