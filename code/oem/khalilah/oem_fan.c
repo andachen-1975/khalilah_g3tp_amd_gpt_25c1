@@ -38,329 +38,41 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 //              Fan table 1
 //===========================================================================
 
-
-
-const thermal ThermalTable1_RPL_15W_UMA[] = // RPL 15W UMA
+const thermal ThermalTable1_KR_GN21[] =
 {
-	{  0, 99,  46,  0, 25,  0  }, // Level 0
-	{  0, 99,  50, 44, 27,  0  }, // Level 1
-	{  0, 99,  54, 48, 30,  0  }, // Level 2
-	{  0, 99,  57, 52, 34,  0  }, // Level 3
-	{ 70, 64,  68, 55, 38,  0  }, // Level 4
-	{ 80, 68,  70, 63, 42,  0  }, // Level 5
-	{ 86, 76,  74, 64, 46,  0  }, // Level 6
-	{127, 82, 127, 72, 48,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_RPL_15W_UMA_Backlit[] = // RPL 15W UMA with KB backlit //check
-{
-	{  0, 99,  46,  0, 25,  0  }, // Level 0
-	{  0, 99,  50, 44, 27,  0  }, // Level 1
-	{  0, 99,  54, 48, 30,  0  }, // Level 2
-	{  0, 99,  57, 52, 34,  0  }, // Level 3
-	{ 70, 64,  68, 55, 38,  0  }, // Level 4
-	{ 80, 68,  70, 63, 42,  0  }, // Level 5
-	{ 86, 76,  74, 64, 46,  0  }, // Level 6
-	{127, 82, 127, 72, 48,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_RPL_28W_UMA[] = // RPL 28W UMA //check
-{
-	{  0, 99,  46,  0, 25, 34  }, // Level 0
-	{  0, 99,  50, 44, 25, 34  }, // Level 1
-	{  0, 99,  54, 48, 25, 37  }, // Level 2
-	{  0, 99,  56, 52, 25, 41  }, // Level 3
-	{ 65, 61,  58, 54, 38, 42  }, // Level 4
-	{ 70, 63,  60, 56, 40, 46  }, // Level 5
-	{ 72, 68,  62, 58, 49, 46  }, // Level 6
-	{ 74, 70,  64, 60, 55, 51  }, // Level 7
-	{ 76, 72,  66, 62, 59, 55  }, // Level 8
-	{127, 74, 127, 64, 64, 60  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal cThermalTable1_RPL_28W_UMA_Backlit[] = // RPL 28W UMA with KB backlit //check
-{
-	{  0, 99,  46,  0, 25,  0  }, // Level 0
-	{  0, 99,  50, 44, 27,  0  }, // Level 1
-	{  0, 99,  54, 48, 30,  0  }, // Level 2
-	{  0, 99,  57, 52, 34,  0  }, // Level 3
-	{ 70, 64,  68, 55, 38,  0  }, // Level 4
-	{ 80, 68,  70, 63, 42,  0  }, // Level 5
-	{ 86, 76,  74, 64, 46,  0  }, // Level 6
-	{127, 82, 127, 72, 48,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_RPL_15W_DIS[] = // RPL 15W DIS //check
-{
-	{  0, 99,  46,  0, 30, 28  }, // Level 0
-	{  0, 99,  50, 44, 30, 28  }, // Level 1
-	{  0, 99,  54, 48, 33, 28  }, // Level 2
-	{  0, 99,  56, 52, 36, 34  }, // Level 3
-	{ 65, 61,  58, 54, 37, 39  }, // Level 4
-	{ 70, 63,  60, 56, 40, 42  }, // Level 5
-	{ 72, 68,  62, 58, 44, 41  }, // Level 6
-	{ 74, 70,  64, 60, 50, 48  }, // Level 7
-	{ 76, 72,  66, 62, 56, 53  }, // Level 8
-	{127, 74, 127, 64, 60, 57  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_RPL_15W_DIS_Backlit[] = // RPL 15W DIS with KB backlit //check
-{
-	{  0, 99,  46,  0, 30, 28  }, // Level 0
-	{  0, 99,  50, 44, 30, 28  }, // Level 1
-	{  0, 99,  54, 48, 33, 28  }, // Level 2
-	{  0, 99,  56, 52, 36, 34  }, // Level 3
-	{ 65, 61,  58, 54, 37, 39  }, // Level 4
-	{ 70, 63,  60, 56, 40, 42  }, // Level 5
-	{ 72, 68,  62, 58, 44, 41  }, // Level 6
-	{ 74, 70,  64, 60, 50, 48  }, // Level 7
-	{ 76, 72,  66, 62, 56, 53  }, // Level 8
-	{127, 74, 127, 64, 60, 57  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_ADL_N_6W_UMA[] = // ADL-N 6W UMA //check
-{
-	{  0, 99,  52,  0, 25,  0  }, // Level 0
-	{  0, 99,  54, 48, 29,  0  }, // Level 1
-	{  0, 99,  56, 53, 33,  0  }, // Level 2
-	{  0, 99,  58, 55, 35,  0  }, // Level 3
-	{ 66, 64,  60, 57, 37,  0  }, // Level 4
-	{ 80, 68,  62, 59, 40,  0  }, // Level 5
-	{ 86, 76,  64, 61, 42,  0  }, // Level 6
-	{127, 82, 127, 63, 43,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_ADL_N_6W_UMA_Backlit[] = // ADL-N 6W UMA with KB backlit //check
-{
-	{  0, 99,  46,  0, 25,  0  }, // Level 0
-	{  0, 99,  50, 44, 27,  0  }, // Level 1
-	{  0, 99,  54, 48, 30,  0  }, // Level 2
-	{  0, 99,  57, 52, 34,  0  }, // Level 3
-	{ 70, 64,  68, 55, 38,  0  }, // Level 4
-	{ 80, 68,  70, 63, 42,  0  }, // Level 5
-	{ 86, 76,  74, 64, 46,  0  }, // Level 6
-	{127, 82, 127, 72, 48,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_ADL_N_15W_UMA[] = // ADL-N 15W UMA //check
-{
-	{  0, 99,  52,  0, 25,  0  }, // Level 0
-	{  0, 99,  54, 48, 29,  0  }, // Level 1
-	{  0, 99,  56, 53, 33,  0  }, // Level 2
-	{  0, 99,  58, 55, 35,  0  }, // Level 3
-	{ 66, 64,  60, 57, 37,  0  }, // Level 4
-	{ 80, 68,  72, 59, 40,  0  }, // Level 5
-	{ 86, 76,  76, 66, 42,  0  }, // Level 6
-	{127, 82, 127, 72, 43,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable1_ADL_N_15W_UMA_Backlit[] = // ADL-N 15W UMA with KB backlit //check
-{
-	{  0, 99,  46,  0, 25,  0  }, // Level 0
-	{  0, 99,  50, 44, 27,  0  }, // Level 1
-	{  0, 99,  54, 48, 30,  0  }, // Level 2
-	{  0, 99,  57, 52, 34,  0  }, // Level 3
-	{ 70, 64,  68, 55, 38,  0  }, // Level 4
-	{ 80, 68,  70, 63, 42,  0  }, // Level 5
-	{ 86, 76,  74, 64, 46,  0  }, // Level 6
-	{127, 82, 127, 72, 48,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  42,   0,  50,   0,  21,  19  }, // Level 0
+	{   0,  99,  44,  38,  53,  47,  25,  23  }, // Level 1
+	{   0,  99,  46,  40,  56,  50,  29,  27  }, // Level 2
+	{   0,  99,  48,  42,  59,  53,  32,  30  }, // Level 3
+	{  85,  99,  53,  44,  65,  56,  35,  33  }, // Level 4
+	{  87,  64,  53,  49,  65,  62,  39,  37  }, // Level 5
+	{  89,  68,  53,  49,  65,  99,  43,  41  }, // Level 6
+	{  95,  72,  95,  49,  95,  99,  46,  44  }, // Level 7
+	{ 127,  92, 127,  92, 127,  92,  53,  51  }, // Level 8
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
 };
 
 //===========================================================================
 //              Fan table 2
 //===========================================================================
-const thermal ThermalTable2_RPL_15W_UMA[] = // RPL 15W UMA //check
+const thermal ThermalTable2_KR_GN21[] =
 {
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_RPL_15W_UMA_Backlit[] = // RPL 15W UMA with KB backlit //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_RPL_28W_UMA[] = // RPL 28W UMA //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_RPL_28W_UMA_Backlit[] = // RPL 28W UMA with KB backlit //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_RPL_15W_DIS[] = // RPL 15W DIS //check
-{
-	{ 62, 99,   0, 99, 44, 41  }, // Level 0
-	{ 64, 58,   0, 99, 50, 48  }, // Level 1
-	{ 66, 60,   0, 99, 56, 53  }, // Level 2
-	{ 90, 62,   0, 99, 60, 57  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_RPL_15W_DIS_Backlit[] = // RPL 15W DIS with KB backlit //check
-{
-	{ 62, 99,   0, 99, 44, 41  }, // Level 0
-	{ 64, 58,   0, 99, 50, 48  }, // Level 1
-	{ 66, 60,   0, 99, 56, 53  }, // Level 2
-	{ 90, 62,   0, 99, 60, 57  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_ADL_N_6W_UMA[] = // ADL-N 6W UMA //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_ADL_N_6W_UMA_Backlit[] = // ADL-N 6W UMA with KB backlit //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_ADL_N_15W_UMA[] = // ADL-N 15W UMA //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
-};
-
-const thermal ThermalTable2_ADL_N_15W_UMA_Backlit[] = // ADL-N 15W UMA with KB backlit //check
-{
-	{  0,  0,   0,  0,  0,  0  }, // Level 0
-	{  0,  0,   0,  0,  0,  0  }, // Level 1
-	{  0,  0,   0,  0,  0,  0  }, // Level 2
-	{  0,  0,   0,  0,  0,  0  }, // Level 3
-	{  0,  0,   0,  0,  0,  0  }, // Level 4
-	{  0,  0,   0,  0,  0,  0  }, // Level 5
-	{  0,  0,   0,  0,  0,  0  }, // Level 6
-	{  0,  0,   0,  0,  0,  0  }, // Level 7
-	{  0,  0,   0,  0,  0,  0  }, // Level 8
-	{  0,  0,   0,  0,  0,  0  }, // Level 9
-	{  0,  0,   0,  0,  0,  0  }, // Level 10
-	{  0,  0,   0,  0,  0,  0  }, // Level 11
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{  52,   0,  40,   0,  51,   0,  21,  19  }, // Level 0
+	{  54,  49,  40,  37,  53,  48,  25,  23  }, // Level 1
+	{  56,  51,  42,  37,  55,  50,  29,  27  }, // Level 2
+	{  58,  53,  44,  39,  57,  52,  32,  30  }, // Level 3
+	{  60,  55,  46,  41,  59,  54,  35,  33  }, // Level 4
+	{  62,  57,  48,  43,  61,  56,  39,  37  }, // Level 5
+	{  64,  59,  50,  45,  63,  58,  43,  41  }, // Level 6
+	{  95,  61,  95,  47,  95,  60,  46,  44  }, // Level 7
+	{ 127,  90, 127,  90, 127,  90,  53,  51  }, // Level 8
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
 };
 
 /*
@@ -533,22 +245,31 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	}
 
 	/*
-	 * Get temperature from thermistor1 !!
-	 * Change to TMs6 from TM5
+	 * Get temperature from IR Sensor or thermistor1 !!
 	 */
-	u8Fan1_Thm_Temp = u8Thermistor1_Temp;
+#if (IR_SENSOR_SUPPORT)
+
+	if (u8Thermal_Id == Use_IR_Sensor)
+	{
+		u8CPU_Thm_Temp = u8IR_Sensor_Temp;
+	}
+	else
+#endif
+	{
+		u8CPU_Thm_Temp = u8Thermistor1_Temp;
+	}
 
 	/*
 	 * Determine the fan level according to the CPU & thermistor temperature
 	 */
-	if (fan_level_t < ((sizeof(ThermalTable1_RPL_15W_UMA)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
 		 * the upward threshold !!
 		 */
 		if ((u8CPU_Fan_Temp > *asthermalVarsTable01[fan_level_t].Fan_On) &&
-				(u8Fan1_Thm_Temp > *asthermalVarsTable01[fan_level_t].Fan_NTC_On))
+				(u8CPU_Thm_Temp > *asthermalVarsTable01[fan_level_t].Fan_Snsr_On))
 		{
 			fan_level_t += 1;
 		}
@@ -576,7 +297,7 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		 * the downward threshold !!
 		 */
 		if ((u8CPU_Fan_Temp < *asthermalVarsTable01[fan_level_t].Fan_Off) &&
-				(u8Fan1_Thm_Temp < *asthermalVarsTable01[fan_level_t].Fan_NTC_Off))
+				(u8CPU_Thm_Temp < *asthermalVarsTable01[fan_level_t].Fan_Snsr_Off))
 		{
 			fan_level_t -= 1;
 		}
@@ -628,23 +349,32 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	}
 
 	/*
-	 * Get temperature from thermistor1 !!
-	 * Change to TMs6 from TM5
+	 * Get temperature from IR sensor or thermistor1 !!
 	 */
-	u8GPU_Fan_THM_Temp = u8Thermistor1_Temp;
+#if (IR_SENSOR_SUPPORT)
+
+	if (u8Thermal_Id == Use_IR_Sensor)
+	{
+		u8GPU_Fan_Thm_Temp = u8IR_Sensor_Temp;
+	}
+	else
+#endif
+	{
+		u8GPU_Fan_Thm_Temp = u8Thermistor1_Temp;
+	}
 
 	/*
 	 * Determine the fan level according to the GPU & thermistor temperature
 	 */
 
-	if (fan_level_t < ((sizeof(ThermalTable2_RPL_15W_UMA)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
 		 * the upward threshold !!
 		 */
 		if ((u8GPU_Fan_Temp > *asthermalVarsTable02[fan_level_t].Fan_On)
-				&& (u8GPU_Fan_THM_Temp > *asthermalVarsTable02[fan_level_t].Fan_NTC_On))
+				&& (u8GPU_Fan_Thm_Temp > *asthermalVarsTable02[fan_level_t].Fan_Snsr_On))
 		{
 			fan_level_t += 1;
 		}
@@ -672,7 +402,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		 * the downward threshold !!
 		 */
 		if ((u8GPU_Fan_Temp < *asthermalVarsTable02[fan_level_t].Fan_Off)
-				&& (u8GPU_Fan_THM_Temp < *asthermalVarsTable02[fan_level_t].Fan_NTC_Off))
+				&& (u8GPU_Fan_Thm_Temp < *asthermalVarsTable02[fan_level_t].Fan_Snsr_Off))
 		{
 			fan_level_t -= 1;
 		}
@@ -825,160 +555,44 @@ void InitThermalTable1(void)
 
 	switch (u8Board_Id)
 	{
-	case RPL_CPU_RTK_PD_DIS:
-	case RPL_CPU_CC_LOGIC_DIS:
-		/* RPL-U 15W DIS */
-		u8Fan1_ExcepLv = 0;
-		u8Fan1_Tbl_Max = 60;			/* set Fan 1 Max RPM = 60 * 100 = 6000 */
-		u8Fan2_Tbl_Max = 57;			/* set Fan 1 Max RPM = 57 * 100 = 5700 */
-		/* if DIS sku!!
-		 * N17 did NOT service D-Notify
-		 */
-		u8Thm_Dx_Threshold_H = 0;
-		u8Thm_Dx_Threshold_L = 0;
-		u8Local_Hot_Temp = 85;
-		/* it's mean disable thermistor hot to hibernation!! */
-		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-		u8Thm_Lid_Prochot_On = 0;
-		u8Thm_Lid_Prochot_Off = 0;
-		u16Thm_Lid_Prochot_S4_Time = 0;
-		u16Thm_Lid_Prochot_S5_Time = 0;
-
-		while (index<(sizeof(ThermalTable1_RPL_15W_DIS)/sizeof(thermal)))
-		{
-			*asthermalVarsTable01[index].Fan_On=ThermalTable1_RPL_15W_DIS[index].CFan_On;
-			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_RPL_15W_DIS[index].CFan_Off;
-			*asthermalVarsTable01[index].Fan_NTC_On=ThermalTable1_RPL_15W_DIS[index].CFan_NTC_On;
-			*asthermalVarsTable01[index].Fan_NTC_Off=ThermalTable1_RPL_15W_DIS[index].CFan_NTC_Off;
-			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_RPL_15W_DIS[index].CFan1_Tar_RPM;
-			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_RPL_15W_DIS[index].CFan2_Tar_RPM;
-			index++;
-		}
-
-		SET_MASK(u8Platform_Ctrl,dual_fan_active);
-		break;
-
-	case RPL_CPU_RTK_PD_UMA:
-	case RPL_CPU_CC_LOGIC_UMA:
 	default:
-
-		/* RPL-P 28W/RPL-U 15W UMA */
-		if (u8CPU_ID == 0x02)
-		{
-			/* RPL-P 28W UMA */
-			u8Fan1_ExcepLv = 0;
-			u8Fan1_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			u8Fan2_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			/* if UMA sku please set 0!! */
-			u8Thm_Dx_Threshold_H = 0;
-			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = 82;
-			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-			u8Thm_Lid_Prochot_On = 80;
-			u8Thm_Lid_Prochot_Off = 65;
-			u16Thm_Lid_Prochot_S4_Time = 0;
-			u16Thm_Lid_Prochot_S5_Time = 0;
-
-			while (index<(sizeof(ThermalTable1_RPL_28W_UMA)/sizeof(thermal)))
-			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_RPL_28W_UMA[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_RPL_28W_UMA[index].CFan_Off;
-				*asthermalVarsTable01[index].Fan_NTC_On=ThermalTable1_RPL_28W_UMA[index].CFan_NTC_On;
-				*asthermalVarsTable01[index].Fan_NTC_Off=ThermalTable1_RPL_28W_UMA[index].CFan_NTC_Off;
-				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_RPL_28W_UMA[index].CFan1_Tar_RPM;
-				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_RPL_28W_UMA[index].CFan2_Tar_RPM;
-				index++;
-			}
-		}
-		else
-		{
-			/* RPL-U 15W UMA */
-			u8Fan1_ExcepLv = 0;
-			u8Fan1_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			u8Fan2_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			/* if UMA sku please set 0!! */
-			u8Thm_Dx_Threshold_H = 0;
-			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = 82;
-			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-			u8Thm_Lid_Prochot_On = 80;
-			u8Thm_Lid_Prochot_Off = 65;
-			u16Thm_Lid_Prochot_S4_Time = 0;
-			u16Thm_Lid_Prochot_S5_Time = 0;
-
-			while (index<(sizeof(ThermalTable1_RPL_15W_UMA)/sizeof(thermal)))
-			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_RPL_15W_UMA[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_RPL_15W_UMA[index].CFan_Off;
-				*asthermalVarsTable01[index].Fan_NTC_On=ThermalTable1_RPL_15W_UMA[index].CFan_NTC_On;
-				*asthermalVarsTable01[index].Fan_NTC_Off=ThermalTable1_RPL_15W_UMA[index].CFan_NTC_Off;
-				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_RPL_15W_UMA[index].CFan1_Tar_RPM;
-				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_RPL_15W_UMA[index].CFan2_Tar_RPM;
-				index++;
-			}
-		}
-
-		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
-		break;
-
-	case ADLN_CPU_6W_RTK_PD_UMA:
-	case ADLN_CPU_6W_CC_LOGIC_UMA:
-		/* ADL-N 6W */
 		u8Fan1_ExcepLv = 0;
-		u8Fan1_Tbl_Max = 43;			/*	set Fan 1 Max RPM = 43 * 100 = 4300 */
-		u8Fan2_Tbl_Max = 43;			/*	set Fan 2 Max RPM = 43 * 100 = 4300 */
+		u8Fan1_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+		u8Fan2_Tbl_Max = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
 		/* if UMA sku please set 0!! */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
-		u8Local_Hot_Temp = 66;
+		u8Local_Hot_Temp = 82;
 		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-		u8Thm_Lid_Prochot_On = 63;
-		u8Thm_Lid_Prochot_Off = 58;
+		u8Thm_Lid_Prochot_On = 80;
+		u8Thm_Lid_Prochot_Off = 65;
 		u16Thm_Lid_Prochot_S4_Time = 0;
 		u16Thm_Lid_Prochot_S5_Time = 0;
 
-		while (index<(sizeof(ThermalTable1_ADL_N_6W_UMA)/sizeof(thermal)))
+		while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
 		{
-			*asthermalVarsTable01[index].Fan_On=ThermalTable1_ADL_N_6W_UMA[index].CFan_On;
-			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ADL_N_6W_UMA[index].CFan_Off;
-			*asthermalVarsTable01[index].Fan_NTC_On=ThermalTable1_ADL_N_6W_UMA[index].CFan_NTC_On;
-			*asthermalVarsTable01[index].Fan_NTC_Off=ThermalTable1_ADL_N_6W_UMA[index].CFan_NTC_Off;
-			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ADL_N_6W_UMA[index].CFan1_Tar_RPM;
-			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ADL_N_6W_UMA[index].CFan2_Tar_RPM;
+			*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
+			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+			if (u8Thermal_Id == Use_IR_Sensor)
+			{
+				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_IR_On;
+				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_IR_Off;
+			}
+			else
+#endif
+			{
+				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_NTC_On;
+				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_NTC_Off;
+			}
+
+			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_KR_GN21[index].CFan1_Tar_RPM;
+			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_KR_GN21[index].CFan2_Tar_RPM;
 			index++;
 		}
 
-		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
-		break;
-
-	case ADLN_CPU_15W_RTK_PD_UMA:
-	case ADLN_CPU_15W_CC_LOGIC_UMA:
-		/* ADL-N 15W */
-		u8Fan1_ExcepLv = 0;
-		u8Fan1_Tbl_Max = 43;			/*	set Fan 1 Max RPM = 43 * 100 = 4300 */
-		u8Fan2_Tbl_Max = 43;			/*	set Fan 2 Max RPM = 43 * 100 = 4300 */
-		/* if UMA sku please set 0!! */
-		u8Thm_Dx_Threshold_H = 0;
-		u8Thm_Dx_Threshold_L = 0;
-		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-		u8Local_Hot_Temp = 90;
-		u8Thm_Lid_Prochot_On = 78;
-		u8Thm_Lid_Prochot_Off = 74;
-		u16Thm_Lid_Prochot_S4_Time = 0;
-		u16Thm_Lid_Prochot_S5_Time = 0;
-
-		while (index<(sizeof(ThermalTable1_ADL_N_15W_UMA)/sizeof(thermal)))
-		{
-			*asthermalVarsTable01[index].Fan_On=ThermalTable1_ADL_N_15W_UMA[index].CFan_On;
-			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ADL_N_15W_UMA[index].CFan_Off;
-			*asthermalVarsTable01[index].Fan_NTC_On=ThermalTable1_ADL_N_15W_UMA[index].CFan_NTC_On;
-			*asthermalVarsTable01[index].Fan_NTC_Off=ThermalTable1_ADL_N_15W_UMA[index].CFan_NTC_Off;
-			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ADL_N_15W_UMA[index].CFan1_Tar_RPM;
-			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ADL_N_15W_UMA[index].CFan2_Tar_RPM;
-			index++;
-		}
-
-		CLEAR_MASK(u8Platform_Ctrl,dual_fan_active);
+		SET_MASK(u8Platform_Ctrl, dual_fan_active);
 		break;
 	}
 }
@@ -994,88 +608,27 @@ void InitThermalTable2(void)
 
 	switch (u8Board_Id)
 	{
-	case RPL_CPU_RTK_PD_DIS:
-	case RPL_CPU_CC_LOGIC_DIS:
-
-		/* RPL-U 15W DIS */
-		while (index<(sizeof(ThermalTable2_RPL_15W_DIS)/sizeof(thermal)))
-		{
-			*asthermalVarsTable02[index].Fan_On=ThermalTable2_RPL_15W_DIS[index].CFan_On;
-			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_RPL_15W_DIS[index].CFan_Off;
-			*asthermalVarsTable02[index].Fan_NTC_On=ThermalTable2_RPL_15W_DIS[index].CFan_NTC_On;
-			*asthermalVarsTable02[index].Fan_NTC_Off=ThermalTable2_RPL_15W_DIS[index].CFan_NTC_Off;
-			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_RPL_15W_DIS[index].CFan1_Tar_RPM;
-			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_RPL_15W_DIS[index].CFan2_Tar_RPM;
-			index++;
-		}
-
-		break;
-
-	case RPL_CPU_RTK_PD_UMA:
-	case RPL_CPU_CC_LOGIC_UMA:
 	default:
-
-		/* RPL-P 28W/RPL-U 15W UMA */
-		if (u8CPU_ID == 0x02)
+		while (index<(sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)))
 		{
-			// RPL-P 28W UMA
-			while (index<(sizeof(ThermalTable2_RPL_28W_UMA)/sizeof(thermal)))
+			*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
+			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_KR_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+			if (u8Thermal_Id == Use_IR_Sensor)
 			{
-				*asthermalVarsTable02[index].Fan_On=ThermalTable2_RPL_28W_UMA[index].CFan_On;
-				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_RPL_28W_UMA[index].CFan_Off;
-				*asthermalVarsTable02[index].Fan_NTC_On=ThermalTable2_RPL_28W_UMA[index].CFan_NTC_On;
-				*asthermalVarsTable02[index].Fan_NTC_Off=ThermalTable2_RPL_28W_UMA[index].CFan_NTC_Off;
-				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_RPL_28W_UMA[index].CFan1_Tar_RPM;
-				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_RPL_28W_UMA[index].CFan2_Tar_RPM;
-				index++;
+				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_IR_On;
+				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_IR_On;
 			}
-		}
-		else
-		{
-			/* RPL-U 15W UMA */
-			while (index<(sizeof(ThermalTable2_RPL_15W_UMA)/sizeof(thermal)))
+			else
+#endif
 			{
-				*asthermalVarsTable02[index].Fan_On=ThermalTable2_RPL_15W_UMA[index].CFan_On;
-				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_RPL_15W_UMA[index].CFan_Off;
-				*asthermalVarsTable02[index].Fan_NTC_On=ThermalTable2_RPL_15W_UMA[index].CFan_NTC_On;
-				*asthermalVarsTable02[index].Fan_NTC_Off=ThermalTable2_RPL_15W_UMA[index].CFan_NTC_Off;
-				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_RPL_15W_UMA[index].CFan1_Tar_RPM;
-				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_RPL_15W_UMA[index].CFan2_Tar_RPM;
-				index++;
+				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_NTC_On;
+				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_NTC_Off;
 			}
-		}
 
-		break;
-
-	case ADLN_CPU_6W_RTK_PD_UMA:
-	case ADLN_CPU_6W_CC_LOGIC_UMA:
-
-		/* ADL-N 6W */
-		while (index<(sizeof(ThermalTable2_ADL_N_6W_UMA)/sizeof(thermal)))
-		{
-			*asthermalVarsTable02[index].Fan_On=ThermalTable2_ADL_N_6W_UMA[index].CFan_On;
-			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ADL_N_6W_UMA[index].CFan_Off;
-			*asthermalVarsTable02[index].Fan_NTC_On=ThermalTable2_ADL_N_6W_UMA[index].CFan_NTC_On;
-			*asthermalVarsTable02[index].Fan_NTC_Off=ThermalTable2_ADL_N_6W_UMA[index].CFan_NTC_Off;
-			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ADL_N_6W_UMA[index].CFan1_Tar_RPM;
-			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ADL_N_6W_UMA[index].CFan2_Tar_RPM;
-			index++;
-		}
-
-		break;
-
-	case ADLN_CPU_15W_RTK_PD_UMA:
-	case ADLN_CPU_15W_CC_LOGIC_UMA:
-
-		/* ADL-N 15W */
-		while (index<(sizeof(ThermalTable2_ADL_N_15W_UMA)/sizeof(thermal)))
-		{
-			*asthermalVarsTable02[index].Fan_On=ThermalTable2_ADL_N_15W_UMA[index].CFan_On;
-			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ADL_N_15W_UMA[index].CFan_Off;
-			*asthermalVarsTable02[index].Fan_NTC_On=ThermalTable2_ADL_N_15W_UMA[index].CFan_NTC_On;
-			*asthermalVarsTable02[index].Fan_NTC_Off=ThermalTable2_ADL_N_15W_UMA[index].CFan_NTC_Off;
-			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ADL_N_15W_UMA[index].CFan1_Tar_RPM;
-			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ADL_N_15W_UMA[index].CFan2_Tar_RPM;
+			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_KR_GN21[index].CFan1_Tar_RPM;
+			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_KR_GN21[index].CFan2_Tar_RPM;
 			index++;
 		}
 

@@ -180,20 +180,22 @@ extern void IRSensorWorkaround(void);
  */
 typedef struct thermalstruct
 {
-	UINT8    CFan_On;
-	UINT8    CFan_Off;
-	UINT8    CFan_NTC_On;
-	UINT8    CFan_NTC_Off;
-	UINT8    CFan1_Tar_RPM;
-	UINT8    CFan2_Tar_RPM;
+	UINT8	CFan_On;
+	UINT8	CFan_Off;
+	UINT8	CFan_IR_On;
+	UINT8	CFan_IR_Off;
+	UINT8	CFan_NTC_On;
+	UINT8	CFan_NTC_Off;
+	UINT8	CFan1_Tar_RPM;
+	UINT8	CFan2_Tar_RPM;
 } thermal;
 
 typedef struct thermalVars
 {
 	UINT8   *Fan_On;
 	UINT8   *Fan_Off;
-	UINT8   *Fan_NTC_On;
-	UINT8   *Fan_NTC_Off;
+	UINT8   *Fan_Snsr_On;
+	UINT8   *Fan_Snsr_Off;
 	UINT8   *Fan1_Tar_RPM;
 	UINT8   *Fan2_Tar_RPM;
 } sthermalVars;

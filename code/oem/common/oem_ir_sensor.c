@@ -620,7 +620,7 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 
 UINT8 Init_OST_IR_Sensor(void)
 {
-	u8Thermal_Id = 90;
+	u8Thermal_Id = Use_IR_Sensor;
 	u8IR_Debounce = 20;
 	u8IR_Debounce2 = 0;
 	u16IR_Rst_Cnt = 0;
@@ -1166,7 +1166,7 @@ UINT8 Read_OST_IR_Temp(void)
 
 void Set_To_Thermistor_Table(void)
 {
-	u8Thermal_Id = 55;								// Change to thermistor if IR access fail or write K value fail
+	u8Thermal_Id = Use_Thermistor;					// Change to thermistor if IR access fail or write K value fail
 	u8IR_Sensor_Temp = 0;							// Clear IR sensor temperature
 	u8IR_Init_Proc = Init_Fail;
 	CLEAR_MASK(u8Thermal_Flag, IRSensorInitOK);		// Clear IR sensor init OK flag

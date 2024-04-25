@@ -611,6 +611,10 @@ void InitOemVariable(void)
 	u8Fan1_Tbl_Max = 60;
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
 	u8Fan2_Tbl_Max = 60;
+	/* Default use thermistor trip to load to fan table */
+	u8Thermal_Id = Use_Thermistor;
+	InitThermalTable1();
+	InitThermalTable2();
 #ifdef AcDc_AutoMode
 	u16AutoMode_OnTimer = 0;
 	u16AutoMode_OffTimer = 0;

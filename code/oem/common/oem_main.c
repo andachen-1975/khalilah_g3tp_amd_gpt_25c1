@@ -364,7 +364,7 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
 	if (SystemIsS0
 			&& IS_MASK_SET(u8Thermal_Flag, IRSensorInitOK)
 			&& IS_MASK_CLEAR(u8Thermal_Flag, ThermStopService)
-			&& (u8Thermal_Id == 90))
+			&& (u8Thermal_Id == Use_IR_Sensor))
 	{
 		OST_IR_Sensor_Service();
 	}

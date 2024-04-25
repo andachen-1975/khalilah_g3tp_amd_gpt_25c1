@@ -850,7 +850,8 @@
 #define USBCTRL2_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
 
 #if (HP_FAN_RUN_TIME_CHECK)
-	#define IS_SUPPORT_FAN2()	TRUE	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
+	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
+	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8Platform_Ctrl, dual_fan_active)
 #endif
 
 #if SSD_PowerLostNotify_Support

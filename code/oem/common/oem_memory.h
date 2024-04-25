@@ -445,11 +445,11 @@ extern UINT8 *Tmp_XPntr1;
 #define u8GPU_AVG_Temp          	ECMEM_U8(OEMRAM2+0x7B)
 #define u8Temp_GPU_Temp             ECMEM_U8(OEMRAM2+0x7C)
 #define	u8GPU_Offset_Temp			ECMEM_U8(OEMRAM2+0x7D)
-#define u8GPU_Fan_THM_Temp      	ECMEM_U8(OEMRAM2+0x7E)
+#define u8GPU_Fan_Thm_Temp      	ECMEM_U8(OEMRAM2+0x7E)
 #define u8System_Temp      			ECMEM_U8(OEMRAM2+0x7F)
 //#define u16IR_Temp			    	ECMEM_U16(OEMRAM2+0x80)
 //#define u8IR_Dbg_Temp  				ECMEM_U8(OEMRAM2+0x82)
-#define u8Fan1_Thm_Temp         	ECMEM_U8(OEMRAM2+0x83)
+#define u8CPU_Thm_Temp         		ECMEM_U8(OEMRAM2+0x83)
 #define u8Fan_Init_Value        	ECMEM_U8(OEMRAM2+0x84)
 #define u8CPU_Fan_Value         	ECMEM_U8(OEMRAM2+0x85)
 #define u8Fan_Max_Value         	ECMEM_U8(OEMRAM2+0x86)
@@ -1671,6 +1671,8 @@ typedef struct _EVT_DEB_Data
 #define	u8CPU_Watt_Div				ECMEM_U8(OEMRAM4+0xD2)
 #define	u8Prochot_Duty				ECMEM_U8(OEMRAM4+0xD3)
 #define u8Thermal_Id                ECMEM_U8(OEMRAM4+0xD4)
+#define Use_IR_Sensor				0x5A					/* 0x5A = 90 */
+#define Use_Thermistor				0x37					/* 0x37 = 55 */
 #define u8ThmSensorInitIndex_1		ECMEM_U8(OEMRAM4+0xD5)
 #define u8ThmSensorInitIndex_2		ECMEM_U8(OEMRAM4+0xD6)
 
