@@ -325,6 +325,10 @@ const sECRamSS  asECRamSS[] =
 	{&u8WMI_OGH_PL4,           		Hook_2B_PL4_fPPT                },
 #endif
 #endif
+#if (HP_SW_FAN_SUPPORT)
+	{&u8Set_CPU_Fan_PWM,			Hook_34_CPUFanRPM				},
+	{&u8Set_GPU_Fan_PWM,			Hook_35_GPUFanRPM				},
+#endif
 };
 
 /*
@@ -1693,6 +1697,38 @@ void Hook_CA_MsUuidF56(void)
 		}
 	}
 
+#endif
+}
+
+void Hook_34_CPUFanRPM(void)
+{
+#if (HP_SW_FAN_SUPPORT == FALSE)
+	
+	if (u8Set_CPU_Fan_PWM == 0xFF)
+	{
+		u8Fan1_Dbg_RPM = 0;
+	}
+	else
+	{
+		u8Fan1_Dbg_RPM = u8Set_CPU_Fan_PWM ;
+	}
+	
+#endif
+}
+
+void Hook_35_GPUFanRPM(void)
+{
+#if (HP_SW_FAN_SUPPORT == FALSE)
+	
+	if (u8Set_GPU_Fan_PWM == 0xFF)
+	{
+		u8Fan2_Dbg_RPM = 0;
+	}
+	else
+	{
+		u8Fan2_Dbg_RPM = u8Set_GPU_Fan_PWM;
+	}
+	
 #endif
 }
 

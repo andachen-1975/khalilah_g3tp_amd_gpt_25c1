@@ -157,6 +157,8 @@ extern void Hook_Setup_C8_reg(void);
 extern void Hook_29_PL1_SPL(void);
 extern void Hook_2A_PL2_sPPT(void);
 extern void Hook_2B_PL4_fPPT(void);
+extern void Hook_34_CPUFanRPM(void);
+extern void Hook_35_GPUFanRPM(void);
 extern void Hook_43_GPUControl(void);
 extern void Hook_4D_DevControl(void);
 extern void Hook_50_PlatformControl(void);

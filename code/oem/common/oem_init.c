@@ -607,6 +607,8 @@ void InitOemVariable(void)
 #endif
 	u8Set_CPU_Fan_Percent = 0xFF;
 	u8Set_GPU_Fan_Percent = 0xFF;
+	u8Set_CPU_Fan_PWM = 0xFF;
+	u8Set_GPU_Fan_PWM = 0xFF;
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */
 	u8Fan1_Tbl_Max = 60;
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */

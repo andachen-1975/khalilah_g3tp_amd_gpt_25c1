@@ -602,7 +602,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8Set_CPU_Fan_Percent       ECMEM_U8(ECRAM+0x2C)  	/* Set Fan #1 RPM percentage */
 #define u8Set_GPU_Fan_Percent       ECMEM_U8(ECRAM+0x2D)  	/* Set Fan #2 RPM percentage */
 #define u8Get_CPU_Fan_Percent   	ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
-#define u8Get_GPU_Fan_Pwecent   	ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
+#define u8Get_GPU_Fan_Percent   	ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
 #define u16BAT1_Trip_Point      	ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
 #define u16BAT1_Cycle     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
 #define u8Set_CPU_Fan_PWM			ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
@@ -1317,17 +1317,15 @@ Bit-4 to 7 : manual mode
 #define u8Report_Value 				ECMEM_U8(ECRAM+0xE9) 	/* automation protocol */
 #define u8Suitable_Adapter_Id	    ECMEM_U8(ECRAM+0xEA)
 /* Free 0x03EB */
-#if (HP_GAMING_MODEL && HP_GAMING_NEW_PERFORMANCE_MODE)
-	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	#define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
-	#define FAN_COOL_MODE_EN				BIT0 	// comfort mode = cooler mode
-	#define FAN_COOL_MODE_EN_LAST			BIt1
-	#define FAN_FORCE_FULL_SPEED_EN			BIT2 	// 100%duty
-	#define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
-	#define FAN_FORCE_MAX_SPEED_EN      	BIT4 	// 50dB PWM
-	#define FAN_FORCE_MAX_SPEED_EN_LAST 	BIT5 	// 50dB PWM
-	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#endif
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
+#define FAN_COOL_MODE_EN				BIT0 	// comfort mode = cooler mode
+#define FAN_COOL_MODE_EN_LAST			BIT1
+#define FAN_FORCE_FULL_SPEED_EN			BIT2 	// 100%duty
+#define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
+#define FAN_FORCE_MAX_SPEED_EN      	BIT4 	// 50dB PWM
+#define FAN_FORCE_MAX_SPEED_EN_LAST 	BIT5 	// 50dB PWM
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Bat_Ocp_Peak 				ECMEM_U8(ECRAM+0xED)
 #define u8WDT_100ms 				ECMEM_U8(ECRAM+0xEE)

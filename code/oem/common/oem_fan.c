@@ -516,7 +516,7 @@ void Fan2MainControl(void)		// [CHECKED]
 		return;
 	}
 
-#endif
+#endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
 	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
 	u16Target_RPM2 = fan_rpm_temp * 100;
@@ -858,28 +858,28 @@ void GetFan2Speed(void)		// [CHECKED]
 	SetFan2Speed(u16Fan2_Speed);
 }
 
-
-
-void process_fan1(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
+void process_fan1(void)		// [CHECKED]
 {
 	/* for fan1 control method! */
 	if (u8Set_CPU_Fan_Percent != 0xFF)
 	{
+		u8Fan_Ctrl_Mode = 0x01;
+
+		if (u8Set_CPU_Fan_Percent > 100)
+		{
+			/* great then 100% */
+			u8Set_CPU_Fan_Percent = 100;
+		}
+
 		u16Target_RPM1 = u8Set_CPU_Fan_Percent * u8Fan1_Tbl_Max;
 
-		if ((u16Fan1_Speed == 0x0000) && u8Set_CPU_Fan_Percent)
+		if ((u16Fan1_Speed == 0) && (u16Target_RPM1 != 0))
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8Set_CPU_Fan_Percent > 100)
-			{
-				/* great then 100% */
-				u8Set_CPU_Fan_Percent = 100;
-			}
-
-			if (u8Set_CPU_Fan_Percent == 0)
+			if (u16Target_RPM1 == 0)
 			{
 				SetFan1Value(0x00);
 			}
@@ -899,58 +899,13 @@ void process_fan1(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 			}
 		}
 	}
-	else if (u8Fan1_Dbg_RPM == 0x00)
-	{
-		/* In normal control mode */
-		if ((u8CPU_Dbg_Temp > 0) && (u8CPU_Dbg_Temp < 10))
-		{
-			if (u8CPU_Fan_Value != 0x00)
-			{
-				Fan1FullOff();
-			}
-		}
-		else if ((u8CPUFan_PWM_Diag > 0) && (u8CPUFan_PWM_Diag < 10))
-		{
-			if (u8CPU_Fan_Value != 0x00)
-			{
-				Fan1FullOff();
-			}
-		}
-		else
-		{
-			if ((u8Fan1_CPUTbl_RPM != 0x00) || (u8Fan1_VGATbl_RPM != 0x00))
-			{
-				Fan1MainControl();
-			}
-			else
-			{
-				if (u8CPU_Fan_Value != 0x00)
-				{
-					Fan1FullOff();
-				}
-
-#if (FAN_NOISE_SIGNAL_SUPPORT)
-
-				if (u16Fan1_ExpSpeed_Last != 0)
-				{
-					u8Fan1_ExpSpeed_Time = 0;
-					u16Fan1_ExpSpeed_Last = 0;
-				}
-				else if (u8Fan1_ExpSpeed_Time < EXP_SPEED_CHECK_MAX_TIME)
-				{
-					u8Fan1_ExpSpeed_Time++;
-				}
-
-#endif
-			}
-		}
-	}
-	else
+	else if (u8Fan1_Dbg_RPM != 0x00)
 	{
 		/* In RPM debug mode */
+		u8Fan_Ctrl_Mode = 0x02;
 		u16Target_RPM1 = u8Fan1_Dbg_RPM * 100;
 
-		if (u16Fan1_Speed == 0x0000)
+		if (u16Fan1_Speed == 0)
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
@@ -996,29 +951,143 @@ void process_fan1(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 #endif
 		}
 	}
+
+#if (HP_SW_FAN_SUPPORT)
+	else if ((u8Set_CPU_Fan_PWM != 0xFF) 	// In HPCC control mode
+			 && IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed)
+#if 0 //(HPCC_Ctrl_AC)
+			 &&(IS_MASK_SET(POWER_FLAG1, adapter_in))
+#endif // (HPCC_Ctrl_AC)
+			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+			 && IS_MASK_CLEAR(u8OGH_Status, fan_automode_ogh_en)
+#if 0 //(IEC62368_SUPPORT)
+			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
+			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
+			 && IS_MASK_CLEAR(SpecialFanControl, TempOvertrigger)
+#endif
+			)
+	{
+		u8Fan_Ctrl_Mode = 0x03;
+
+		if (IS_MASK_CLEAR(u8Rtm_Event, fan_not_always_on)
+				&& (u8Set_CPU_Fan_PWM == 0)
+				&& (u8Set_GPU_Fan_PWM == 0)
+		   )
+		{
+			u16Target_RPM1 = Fan1AlwaysOnSpeed;
+		}
+		else
+		{
+			u16Target_RPM1 = u8Set_CPU_Fan_PWM * 100;
+		}
+
+		if ((u16Fan1_Speed == 0) && (u16Target_RPM1 != 0))
+		{
+			SetFan1Value(u8Fan_Init_Value);
+		}
+		else
+		{
+			if (u16Target_RPM1 == 0)
+			{
+				SetFan1Value(0x00);
+			}
+			else if (u16Target_RPM1 > u16Fan1_Speed)
+			{
+				if (u8CPU_Fan_Value < u8Fan_Max_Value)
+				{
+					SetFan1Value(++u8CPU_Fan_Value);
+				}
+			}
+			else if ((u16Target_RPM1 + RPMACC) < u16Fan1_Speed)
+			{
+				if (u8CPU_Fan_Value > u8Fan_Min_Value)
+				{
+					SetFan1Value(--u8CPU_Fan_Value);
+				}
+			}
+		}
+	}
+
+#endif
+	else
+	{
+		/* In normal control mode */
+		u8Fan_Ctrl_Mode = 0x04;
+
+		if ((u8CPU_Dbg_Temp > 0) && (u8CPU_Dbg_Temp < 10))
+		{
+			if (u8CPU_Fan_Value != 0x00)
+			{
+				Fan1FullOff();
+			}
+		}
+		else if ((u8CPUFan_PWM_Diag > 0) && (u8CPUFan_PWM_Diag < 10))
+		{
+			if (u8CPU_Fan_Value != 0x00)
+			{
+				Fan1FullOff();
+			}
+		}
+		else
+		{
+			if ((u8Fan1_CPUTbl_RPM != 0x00) || (u8Fan1_VGATbl_RPM != 0x00))
+			{
+				Fan1MainControl();
+			}
+			else
+			{
+				if (u8CPU_Fan_Value != 0x00)
+				{
+					Fan1FullOff();
+				}
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+
+				if (u16Fan1_ExpSpeed_Last != 0)
+				{
+					u8Fan1_ExpSpeed_Time = 0;
+					u16Fan1_ExpSpeed_Last = 0;
+				}
+				else if (u8Fan1_ExpSpeed_Time < EXP_SPEED_CHECK_MAX_TIME)
+				{
+					u8Fan1_ExpSpeed_Time++;
+				}
+
+#endif
+			}
+		}
+	}
+
+	u8Get_CPU_Fan_Percent = u16Fan1_Speed / u8Fan1_Tbl_Max;
+
+	if (u8Get_CPU_Fan_Percent > 100)
+	{
+		u8Get_CPU_Fan_Percent = 100;    /* max. 100% */
+	}
 }
 
-
-void process_fan2(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
+void process_fan2(void)		// [CHECKED]
 {
 	/* for fan2 control method! */
 	if (u8Set_GPU_Fan_Percent != 0xFF)
 	{
+		u8Fan_Ctrl_Mode |= 0x10;
+
+		if (u8Set_GPU_Fan_Percent > 100)
+		{
+			/* great then 100% */
+			u8Set_GPU_Fan_Percent = 100;
+		}
+
 		u16Target_RPM2 = u8Set_GPU_Fan_Percent * u8Fan2_Tbl_Max;
 
-		if ((u16Fan2_Speed == 0x0000) && u8Set_GPU_Fan_Percent)
+		if ((u16Fan2_Speed == 0) && (u16Target_RPM2 != 0))
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
 		else
 		{
-			if (u8Set_GPU_Fan_Percent > 100)
-			{
-				/* great then 100% */
-				u8Set_GPU_Fan_Percent = 100;
-			}
-
-			if (u8Set_GPU_Fan_Percent == 0)
+			if (u16Target_RPM2 == 0)
 			{
 				SetFan2Value(0x00);
 			}
@@ -1038,9 +1107,97 @@ void process_fan2(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 			}
 		}
 	}
-	else if (u8Fan2_Dbg_RPM == 0x00)
+	else if (u8Fan2_Dbg_RPM != 0x00)
+	{
+		/* In RPM debug mode */
+		u8Fan_Ctrl_Mode |= 0x20;
+		u16Target_RPM2 = u8Fan2_Dbg_RPM * 100;
+
+		if (u16Fan2_Speed == 0x0000)
+		{
+			SetFan2Value(u8Fan_Init_Value);
+		}
+		else
+		{
+			if (u16Target_RPM2 > u16Fan2_Speed)
+			{
+				if (u8GPU_Fan_Value < u8Fan_Max_Value)
+				{
+					SetFan2Value(++u8GPU_Fan_Value);
+				}
+			}
+			else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
+			{
+				if (u8GPU_Fan_Value > u8Fan_Min_Value)
+				{
+					SetFan2Value(--u8GPU_Fan_Value);
+				}
+			}
+		}
+	}
+
+#if (HP_SW_FAN_SUPPORT)
+	else if ((u8Set_GPU_Fan_PWM != 0xFF)	// In HPCC control mode
+			 && IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed)
+#if 0 //(HPCC_Ctrl_AC)
+			 &&(IS_MASK_SET(POWER_FLAG1, adapter_in))
+#endif // (HPCC_Ctrl_AC)
+			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+			 && IS_MASK_CLEAR(u8OGH_Status, fan_automode_ogh_en)
+#if 0 //(IEC62368_SUPPORT)
+			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
+			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
+			 && IS_MASK_CLEAR(SpecialFanControl, TempOvertrigger)
+#endif
+			)
+	{
+		u8Fan_Ctrl_Mode |= 0x30;
+
+		if (IS_MASK_CLEAR(u8Rtm_Event, fan_not_always_on)
+				&& (u8Set_CPU_Fan_PWM == 0)
+				&& (u8Set_GPU_Fan_PWM == 0)
+		   )
+		{
+			u16Target_RPM2 = Fan2AlwaysOnSpeed;
+		}
+		else
+		{
+			u16Target_RPM2 = u8Set_GPU_Fan_PWM * 100;
+		}
+
+		if ((u16Fan2_Speed == 0) && (u16Target_RPM2 != 0))
+		{
+			SetFan2Value(u8Fan_Init_Value);
+		}
+		else
+		{
+			if (u16Target_RPM2 == 0)
+			{
+				SetFan2Value(0x00);
+			}
+			else if (u16Target_RPM2 > u16Fan2_Speed)
+			{
+				if (u8GPU_Fan_Value < u8Fan_Max_Value)
+				{
+					SetFan1Value(++u8GPU_Fan_Value);
+				}
+			}
+			else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
+			{
+				if (u8GPU_Fan_Value > u8Fan_Min_Value)
+				{
+					SetFan1Value(--u8GPU_Fan_Value);
+				}
+			}
+		}
+	}
+
+#endif
+	else
 	{
 		/* In normal control mode */
+		u8Fan_Ctrl_Mode |= 0x40;
+
 		if ((u8GPU_Dbg_Temp > 0) && (u8GPU_Dbg_Temp < 10))
 		{
 			if (u8GPU_Fan_Value != 0x00)
@@ -1070,46 +1227,12 @@ void process_fan2(void)		// [CHECKED] NEED TO ADD SW FAN CONTROL
 			}
 		}
 	}
-	else
+
+	u8Get_GPU_Fan_Percent = u16Fan2_Speed / u8Fan2_Tbl_Max;
+
+	if (u8Get_GPU_Fan_Percent > 100)
 	{
-		/* In RPM debug mode */
-		u16Target_RPM2 = u8Fan2_Dbg_RPM * 100;
-
-		if (u16Fan2_Speed == 0x0000)
-		{
-			SetFan2Value(u8Fan_Init_Value);
-		}
-		else
-		{
-			if (u16Target_RPM2 > u16Fan2_Speed)
-			{
-				if (u8GPU_Fan_Value < u8Fan_Max_Value)
-				{
-					SetFan2Value(++u8GPU_Fan_Value);
-				}
-			}
-			else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
-			{
-				if (u8GPU_Fan_Value > u8Fan_Min_Value)
-				{
-					SetFan2Value(--u8GPU_Fan_Value);
-				}
-			}
-		}
-	}
-
-	u8Get_CPU_Fan_Percent = u16Fan1_Speed / u8Fan1_Tbl_Max;
-
-	if (u8Get_CPU_Fan_Percent > 100)
-	{
-		u8Get_CPU_Fan_Percent = 100;    /* max. 100% */
-	}
-
-	u8Get_GPU_Fan_Pwecent = u16Fan2_Speed / u8Fan2_Tbl_Max;
-
-	if (u8Get_GPU_Fan_Pwecent > 100)
-	{
-		u8Get_GPU_Fan_Pwecent = 100;    /* max. 100% */
+		u8Get_GPU_Fan_Percent = 100;    /* max. 100% */
 	}
 }
 
@@ -1779,6 +1902,8 @@ void ResetDebugTemperatureVariable(void)
 	u8GPUFan_PWM_Diag = 0x00;
 	u8Set_CPU_Fan_Percent = 0xFF;
 	u8Set_GPU_Fan_Percent = 0xFF;
+	u8Set_CPU_Fan_PWM = 0xFF;
+	u8Set_GPU_Fan_PWM = 0xFF;
 }
 
 /*

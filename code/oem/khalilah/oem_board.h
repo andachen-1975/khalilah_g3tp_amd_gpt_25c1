@@ -108,6 +108,12 @@ typedef enum
 #define DC4960              61
 #define DC4960_R            (DC4960-BatOCP_ReleaseConstant)
 
+/*
+ * Fan Always on RPM
+ */
+#define Fan1AlwaysOnSpeed		2100	/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed	   	0		/* Fan 2 Set always on when HPCC exist */
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern UINT8 GetGpuIdToDxState(void);
