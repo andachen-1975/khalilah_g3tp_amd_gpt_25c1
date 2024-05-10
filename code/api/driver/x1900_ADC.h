@@ -200,6 +200,15 @@ enum _ADC_CMPSNP_enum
 
 /* Voltage Compare Channel 2 Control Register */
 #define VCMP2CTL ECReg(EC_Register_Base_Address + 0x194C)
+#define CMP2EN          BIT(7)
+#define CMP2INTEN       BIT(6)
+#define CMP2TMOD        BIT(5)
+#define CMP2ELSM        BIT(4)
+#define CMP2GPOL        BIT(3)
+#define CMP2CSEL2       BIT(2)
+#define CMP2CSEL1       BIT(1)
+#define CMP2CSEL0       BIT(0)
+
 /* Voltage Compare 2 Threshold Data Buffer MSB */
 #define CMP2THRDATM ECReg(EC_Register_Base_Address + 0x194D)
 /* Voltage Compare 2 Threshold Data Buffer LSB */
