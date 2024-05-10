@@ -2564,6 +2564,7 @@ typedef struct _T_DEVICE_INFO
 #define PWRbuttonPressed            BIT0    /* bit0 1: power button pressed during EC init AMP */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
+#define PC_Beep_Duration			ECMEM_U8(OEMRAM9+0xB2)
 //#ifdef HP_SMARTAMP
 //	#define u8AMP_SPI_POSL			ECMEM_U8(OEMRAM9+0xB2)
 //	#define u8AMP_SPI_POSM			ECMEM_U8(OEMRAM9+0xB3)

@@ -1439,31 +1439,15 @@ void PM2_Cmd_B5(void)
 }
 
 /*
- * Command B6H :  For Factory to set thermistor shutdown point!
+ * Command B6H :  For HP PC Beep Sound
  */
 void PM2_Cmd_B6(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xB6);
-	PM2DataCount = 0x02;
-}
-
-void PM2_Cmd_B6Data(void)
-{
-	if (PM2DataCount == 0)
-	{
-		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
-		{
-			/*
-			 * make sure is MPM unlock mode then can write it
-			 */
-			u16Fake_VCMP1DAT = (UINT16)(PM2Data[1] << 8) + PM2Data[0];
-			/*
-			 * re-load foctory setting shutdown point immediately!!
-			 */
-			init_HW_VC();
-		}
-	}
+#if (HP_PC_BEEPSOUND_SUPPORT)
+	PC_Beep_PWM_ON(50);
+#endif //HP_PC_BEEPSOUND_SUPPORT
 }
 
 /*
@@ -1497,6 +1481,34 @@ void PM2_Cmd_B7Data(void)
 	}
 
 #endif
+}
+
+/*
+ * Command B9H :  For Factory to set thermistor shutdown point!
+ */
+void PM2_Cmd_B9(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xB9);
+	PM2DataCount = 0x02;
+}
+
+void PM2_Cmd_B9Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+		{
+			/*
+			 * make sure is MPM unlock mode then can write it
+			 */
+			u16Fake_VCMP1DAT = (UINT16)(PM2Data[1] << 8) + PM2Data[0];
+			/*
+			 * re-load foctory setting shutdown point immediately!!
+			 */
+			init_HW_VC();
+		}
+	}
 }
 
 /*
@@ -1777,12 +1789,12 @@ void Hook_68Port(UINT8 pPM2Cmd)
 		PM2_Cmd_B3Data();
 		break;
 
-	case 0xB6:
-		PM2_Cmd_B6Data();
-		break;
-
 	case 0xB7:
 		PM2_Cmd_B7Data();
+		break;
+
+	case 0xB9:
+		PM2_Cmd_B9Data();
 		break;
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
@@ -2051,6 +2063,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xB7:
 		PM2_Cmd_B7();
+		break;
+
+	case 0xB9:
+		PM2_Cmd_B9();
 		break;
 #ifdef BOE_PANEL_NOISE_WA
 

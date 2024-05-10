@@ -1317,6 +1317,9 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 
 	{ 0x0000,               0,      0,  },  // Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,       0,      0,  },
+#if (HP_PC_BEEPSOUND_SUPPORT)
+	{ PF_TOP_SWAP_OFF,		0,		0,	},	// for leakage (aka PC beep)
+#endif //HP_PC_BEEPSOUND_SUPPORT	
 	{ PF_ME_LOCK,         0,      0,  },
 	{ PF_PECI_Disable,      0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))

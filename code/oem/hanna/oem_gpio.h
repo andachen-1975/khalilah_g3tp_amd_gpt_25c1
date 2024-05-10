@@ -961,15 +961,22 @@
 //-----------------------------------------------------------------------------
 // PWM output
 //-----------------------------------------------------------------------------
-#define PWM_KB_LED              DCR3			/* KB_LED_EN# (PWM3)	*/
-#define PWM_KB_Lv0              CTR3            /* 0%					*/
-#define PWM_KB_Lv1              0               /* 100%					*/
-#define PWM_KB_Lv2              (CTR3 >> 1)     /* 50%					*/
+#define PWM_KB_LED                  DCR3			/* KB_LED_EN# (PWM3)	*/
+#define PWM_KB_Lv0                  CTR3            /* 0%					*/
+#define PWM_KB_Lv1                  0               /* 100%					*/
+#define PWM_KB_Lv2                  (CTR3 >> 1)     /* 50%					*/
 
-#define Fan1_PWM                DCR4            /* FAN1_PWM (PWM4)		*/
-#define Fan2_PWM                DCR5            /* FAN2_PWM (PWM5)		*/
-#define Fan1_PWM_TYPE 	       	GPCRA4
-#define Fan2_PWM_TYPE 	       	GPCRA5
+#define Fan1_PWM                    DCR4            /* FAN1_PWM (PWM4)		*/
+#define Fan2_PWM                    DCR5            /* FAN2_PWM (PWM5)		*/
+#define Fan1_PWM_TYPE               GPCRA4
+#define Fan2_PWM_TYPE               GPCRA5
+
+#if (HP_PC_BEEPSOUND_SUPPORT)
+	#define PC_Beep_PWM				DCR6            /* TOP_SWAP_EC (PWM6)	*/
+	#define PC_Beep_PWM_Lv1         (CTR3 >> 1)     /* 50%					*/
+	#define PC_Beep_PWM_ON(x)		GPCRA6=ALT; PC_Beep_PWM=PC_Beep_PWM_Lv1; PC_Beep_Duration = x;
+	#define PC_Beep_PWM_OFF()		GPCRA6=OUTPUT; CLEAR_MASK(GPDRA,BIT(6));
+#endif	//HP_PC_BEEPSOUND_SUPPORT
 
 //-----------------------------------------------------------------------------
 // DAC output

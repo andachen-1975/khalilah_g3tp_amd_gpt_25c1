@@ -1308,6 +1308,18 @@ void ACPI_Cmd_B4_Bat_Safy_Charge(void)
 #endif
 
 /*
+ * Command B6H :  For HP PC Beep Sound
+ */
+void ACPI_Cmd_B6_PC_Beep(void)
+{
+	EC6266_RamDebug(0x66);
+	EC6266_RamDebug(0xB6);
+#if (HP_PC_BEEPSOUND_SUPPORT)
+	PC_Beep_PWM_ON(50);
+#endif //HP_PC_BEEPSOUND_SUPPORT
+}
+
+/*
  * oem command 0xBx
  */
 void hook_oem_Bx_command(UINT8 acpi_cmd)
@@ -1320,6 +1332,10 @@ void hook_oem_Bx_command(UINT8 acpi_cmd)
 		ACPI_Cmd_B4_Bat_Safy_Charge();
 		break;
 #endif /* (HP_BAT_SAFETY_SUPPORT) */
+
+	case 0x06 :
+		ACPI_Cmd_B6_PC_Beep();
+		break;
 
 	case 0x0B :
 		ACPI_Cmd_BB();

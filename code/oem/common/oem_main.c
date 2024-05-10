@@ -308,6 +308,19 @@ void DelayTask10ms(void)
 #ifdef HP_ACTION_KEY
 	ProcessWinKeyBreakScanCode();
 #endif
+#if (HP_PC_BEEPSOUND_SUPPORT)
+
+	if (PC_Beep_Duration)
+	{
+		PC_Beep_Duration--;
+
+		if (!PC_Beep_Duration)
+		{
+			PC_Beep_PWM_OFF();
+		}
+	}
+
+#endif //HP_PC_BEEPSOUND_SUPPORT
 }
 
 /*
