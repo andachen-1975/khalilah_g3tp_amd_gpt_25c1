@@ -133,36 +133,6 @@
 
 #define nVidia_data				ECMEM_U8(OEMRAM1F+0x00)
 
-
-#define IO_DebounceCnt			SD_Ptr_uchar_8(OEMRAM1F+0x00)	// 16 bytes
-#define IO_STATUS0				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_InitOK	BIT0
-#define IO_InitFail	BIT1
-#define IO_Stop		BIT7
-#define IO_KeyRd				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRB				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRC				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRD				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRE				ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRB_BACKUP			ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRC_BACKUP			ECMEM_U8(OEMRAM1F+0x00)
-//#define IO_IAP_BOOT_STATUS_ON		BIT0
-//#define IO_MUX_CNTL_BIOS_ON		BIT1
-//#define IO_EC_BKOFF_EN			BIT2
-//#define IO_ISP_BOOT_CTRL_ON		BIT3
-#define IO_GPDRD_BACKUP			ECMEM_U8(OEMRAM1F+0x00)
-#define IO_GPDRE_BACKUP			ECMEM_U8(OEMRAM1F+0x00)
-//#define IO_TP_LED_ON				BIT0
-//#define IO_PWM_Output_EN			BIT2
-//#define IO_PANEL_RESET_ON			BIT3
-//#define IO_KB_GPO1_ON				BIT4
-//#define IO_MCU_RESET_ON			BIT5
-
-#define IO_InitFailCnt		ECMEM_U16(OEMRAM1F+0x00)
-#define IO_InitDelayCnt		ECMEM_U16(OEMRAM1F+0x00)
-#define IO_KeyRdTemp		ECMEM_U16(OEMRAM1F+0x00)
-
-
 //-----------------------------------------------------------------------------
 #endif  //OEM_PRJ_MEMORY_H
 /*-----------------------------------------------------------------------------
