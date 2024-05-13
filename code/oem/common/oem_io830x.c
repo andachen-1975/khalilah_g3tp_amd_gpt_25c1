@@ -13,15 +13,11 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-
-
 #if (IO830x_SUPPORT)
 #define IOExtenderChannel	SMbusCh2
 #define IOExtenderAddr		0x42
 
-#define Read_IO8308Alert()			Read_IOAlert()
-
-#define USE_IT8300		FALSE	// FALSE : use 8308
+#define USE_IT8300			FALSE	/* True: Use IT8300/False: Use IT8308 */
 
 void IOExtender_Init(void)
 {
@@ -119,7 +115,6 @@ void IOExtender_Init(void)
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRE6, &data1, 0))	{ return; }
 
-	//IO_GPDRC = 0x0C;
 	IO_GPDRC = 0x00;
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGC, &IO_GPDRC, 0)) { return; }
@@ -132,8 +127,8 @@ void IOExtender_Init(void)
 
 	IO_GPDRD_BACKUP = IO_GPDRD;
 #endif
-	//IO_GPDRE = 0x29;
-	IO_GPDRE = 0x50;
+
+	IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &IO_GPDRE, 0)) { return; }
 
@@ -204,7 +199,7 @@ void IOExtender_Service(void)
 
 	IOExtender_SwDebounce();
 
-	if (Read_IO8308Alert())
+	if (Read_IOAlert())
 	{
 		data1 = 0x5a;
 #if 1

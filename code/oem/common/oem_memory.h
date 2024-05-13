@@ -678,7 +678,7 @@ typedef struct _ACPI_EC_SMBUS
 #define acpi_os                   	BIT2    /* bit2 1: system in ACPI environment */
 #define action_key_en               BIT3    /* bit3 1: Apple mode */
 #define dgpu_en                     BIT4    /* bit4 1: nVidia 0:UMA */
-#define fn_switch_auto				BIT5	///* bit5 1: FnSwitch Auto enable, it's allow Fn+SHIFT to switch Fn lock status.*/
+#define fn_switch_auto				BIT5	/* bit5 1: FnSwitch Auto enable, it's allow Fn+SHIFT to switch Fn lock status.*/
 #define dpl1_wr_fail                BIT6    /* bit6 1: DPL1 Write FAIL 0: DPL Write PASS */
 #define local_hot_to_s4          	BIT7    /* bit7 1: Thermister temperature over heart  0: Normal */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -3738,116 +3738,35 @@ typedef struct _PD_I2C_DATA_BUF
 #define PD_I2C_Read_Buffer     		uPD_I2C_Data.u8Read_Buf
 #define PD_I2C_Write_Buffer     	uPD_I2C_Data.u8Write_Buf
 
-/* ### 0x1184:0x11AF ###
- * MCU Firmware Update Data Buffer Variable Location
+/* Free 0x1184 ~ 0x118F */
+
+/* ### 0x1190:0x11AF ###
+ * IO Expender Location
  */
-#if (ITEMCU_UPDATE_SUPPORT)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_CTRL0 				ECMEM_U8(OEMRAM11+0x84)
-#define MCU_ROM_VER    	        	BIT0    /* bit0 */
-#define MCU_FW_VER     	        	BIT1    /* bit1 */
-#define MCU_INIT_DONE  	        	BIT2    /* bit2 */
-#define MCU_GETR0_DONE 	        	BIT3    /* bit3 */
-#define MCU_UPDATE_R0  	        	BIT4    /* bit4 */
-#define MCU_UPDATE     	        	BIT6    /* bit6 */
-#define MCU_INIT_FAIL  	        	BIT7    /* bit7 */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_CTRL1 				ECMEM_U8(OEMRAM11+0x85)
-#define BiosHasR0               	BIT0
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define	u8MCU_CTRL2 				ECMEM_U8(OEMRAM11+0x86)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_SYS_Misc4 	    	ECMEM_U8(OEMRAM11+0x87)
-#define McuHasR0                	BIT0
-#define McuHasWrongR0           	BIT1
-#define McuR0InitOK             	BIT4
-#define McuR0InitFail           	BIT5
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define	u8MCU_Pwr_Status 			ECMEM_U8(OEMRAM11+0x88)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_SYS_Misc3 	    	ECMEM_U8(OEMRAM11+0x89)
-//#define Amp1InitOK     	        BIT0    /* bit0 */
-//#define Amp2InitOK     	        BIT1    /* bit1 */
-//#define Amp1InitFail   	        BIT2    /* bit2 */
-//#define Amp2InitFail   	        BIT3    /* bit3 */
-//#define AmpDataExist   	        BIT4    /* bit4 */
-//#define AmpPwrOn       	        BIT5    /* bit5 */
-//#define amp1_done      	        BIT6    /* bit6 */
-//#define amp_verb_table_ready   	BIT7    /* bit7 */
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_AmpId 		    	ECMEM_U8(OEMRAM11+0x8A)
-//#define SpeakerFG               	BIT0
-//#define SpeakerZylux            	BIT1
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_Set_AMP_Step 			ECMEM_U8(OEMRAM11+0x8B)
-#define AMP1_KAlreadyInit       	BIT0
-#define AMP_StartupMono         	BIT1
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_DBG0 					ECMEM_U8(OEMRAM11+0x8C)
-#define FORCE_ROM_CLR           	BIT0
-#define FORCE_Triger_Flash_Cmd  	BIT1
-#define FORCE_R0_CLR            	BIT2
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define	u8MCU_DBG1 					ECMEM_U8(OEMRAM11+0x8D)
-#define	u8MCU_DBG2 					ECMEM_U8(OEMRAM11+0x8E)
-#define	u8MCU_WaitTime 				ECMEM_U8(OEMRAM11+0x8F)
-#define	u8MCU_SyncTime 				ECMEM_U8(OEMRAM11+0x90)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8MCU_GPIO_State 			ECMEM_U8(OEMRAM11+0x91)
-#define GPIO_SPEFAKER_FG        	BIT0
-#define GPIO_EAPD               	BIT1
-#define GPIO_5VS5               	BIT2
-#define GPIO_PltRst             	BIT3
-#define GPIO_SusB               	BIT4
-#define GPIO_SusC               	BIT5
-#define GPIO_VerbReady          	BIT6
-#define GPIO_Valid              	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define	u8MCU_RetryCount 			ECMEM_U8(OEMRAM11+0x92)
-#define	u8Flash_Part_Id 			ECMEM_U8(OEMRAM11+0x94)
-#define	u8Flash_Write_Cmd 			ECMEM_U8(OEMRAM11+0x95)
-#define	u8Flash_Read_Cmd 			ECMEM_U8(OEMRAM11+0x96)
-#define	u8Flash_Erase_Cmd 			ECMEM_U8(OEMRAM11+0x97)
-#define	u16Flash_Erase_Size			ECMEM_U16(OEMRAM11+0x98)
-#define	u16Flash_Total_Block		ECMEM_U16(OEMRAM11+0x9A)
-
-typedef struct _MCU_DATA
+typedef struct _IO_Debounce_Buf
 {
-	UINT8   u8BIOS_Checksum;		/* [0x9C] - */
-	UINT8   u8MCU_Checksum;			/* [0x9D] - */
-	UINT16  u16BIOS_FW_Size;		/* [0x9F:0x9E] - */
-	UINT16  u16MCU_FW_Size;			/* [0xA1:0xA0] - */
-	UINT8   u8MCU_Rom_Ver[6];		/* [0xA7:0xA2] - */
-	UINT8   u8MCU_Ver[6];			/* [0xAD:0xA8] - */
-} U_MCU_DATA;
-#define uMCU_Data               	(*((U_MCU_DATA * )(OEMRAM11+0x9C)))
-#define	bBIOS_R0_ChkSum				uMCU_Data.u8BIOS_Checksum
-#define	bMcu_R0_ChkSum 				uMCU_Data.u8MCU_Checksum
-#define	wBIOS_R0_Len 				uMCU_Data.u16BIOS_FW_Size
-#define	wMcu_R0_Len 				uMCU_Data.u16MCU_FW_Size
-#define	MCU_Fw_Rom_Ver 				uMCU_Data.u8MCU_Rom_Ver
-#define	MCU_Fw_Ver	 				uMCU_Data.u8MCU_Ver
+	UINT8	u8Debounce_Cnt[16]; 	/* [0x90:0x9F] - */
+} U_IO_Debounce_Buf;
 
-//#define	u8MCU_DBG3 				ECMEM_U8(OEMRAM11+0xAE)
-//#define	u8MCU_DBG4 				ECMEM_U8(OEMRAM11+0xAF)
+#define uIO_Debounce_Buf            (*((U_IO_Debounce_Buf * )(OEMRAM11+0x90)))
+#define IO_DebounceCnt				uIO_Debounce_Buf.u8Debounce_Cnt
+#define IO_STATUS0                  ECMEM_U8(OEMRAM11+0xA0)
+#define IO_InitOK                   BIT0
+#define IO_InitFail                 BIT1
+#define IO_Stop                     BIT7
+#define IO_KeyRd                    ECMEM_U8(OEMRAM11+0xA1)
+#define IO_GPDRB                    ECMEM_U8(OEMRAM11+0xA2)
+#define IO_GPDRC                    ECMEM_U8(OEMRAM11+0xA3)
+#define IO_GPDRD                    ECMEM_U8(OEMRAM11+0xA4)
+#define IO_GPDRE                    ECMEM_U8(OEMRAM11+0xA5)
+#define IO_GPDRB_BACKUP             ECMEM_U8(OEMRAM11+0xA6)
+#define IO_GPDRC_BACKUP             ECMEM_U8(OEMRAM11+0xA7)
+#define IO_GPDRD_BACKUP             ECMEM_U8(OEMRAM11+0xA8)
+#define IO_GPDRE_BACKUP             ECMEM_U8(OEMRAM11+0xA9)
+#define IO_InitFailCnt              ECMEM_U8(OEMRAM11+0xAA)
+#define IO_KeyRdTemp                ECMEM_U8(OEMRAM11+0xAB)
+#define IO_InitDelayCnt             ECMEM_U16(OEMRAM11+0xAC)
 /* Free 0x11AE ~ 0x11AF */
-#endif /* end of (ITEMCU_UPDATE_SUPPORT) */
 
 /* ### 0x11B0 ~ 0x11EF ###
  * Thermal Counter Variable Location

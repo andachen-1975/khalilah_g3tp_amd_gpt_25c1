@@ -400,24 +400,33 @@ UINT8 PF_MAINON_ON(void)
  */
 UINT8 S0_Dev_Pwr_On(void)
 {
-#if (SUPPORT_ITE_IO_EXPENDER)		// PS CHECK
+#if (IO830x_SUPPORT)		// PS CHECK
 
-	if (IS_MASK_CLEAR(POWER_FLAG3, TPD_Dev_Off))
+	if (Led_Data_CAPS)
 	{
-		TP_LED_OFF();	//resume TP status
+		CAPLED_ON();
 	}
 	else
 	{
-		TP_LED_ON();	//resume TP status
+		CAPLED_OFF();
 	}
 
-	if (IS_MASK_SET(SYS_MISC1, ActionMode)) // Action mode disable, FN Lock is turn on
+	if (IS_MASK_CLEAR(u8Power_Flag3, touchpad_disable))
 	{
-		FNLOCK_LED_ON();
+		TP_LED_OFF();
 	}
 	else
 	{
-		FNLOCK_LED_OFF();
+		TP_LED_ON();
+	}
+
+	if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en)) // Action mode disable, FN Lock is turn on
+	{
+		FNLK_LED_ON();
+	}
+	else
+	{
+		FNLK_LED_OFF();
 	}
 
 	Change_KBLED_PWM();

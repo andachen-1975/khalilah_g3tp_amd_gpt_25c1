@@ -3,8 +3,6 @@
 
 
 #if (IO830x_SUPPORT)
-
-
 	/* Register Map */
 	#define IO_GISR			0x00
 	/* Port Data Register */

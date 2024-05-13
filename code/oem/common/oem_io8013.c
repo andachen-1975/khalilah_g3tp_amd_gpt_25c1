@@ -15,13 +15,8 @@
 #include "oem_include.h"
 
 #if (IO8013_SUPPORT)
-
-
 #define IOExtenderAddr      0x40
 #define IOExtenderChannel   SMbusCh4
-
-#define Read_IO8013Alert()			Read_IOAlert()
-
 
 void IOExtender_Init(void)
 {
@@ -124,7 +119,7 @@ void IOExtender_Service(void)
 		return;
 	}
 
-	if (Read_IO8013Alert())
+	if (Read_IOAlert())
 	{
 		/*
 		 * 1. read back gpi value ,
@@ -167,7 +162,7 @@ void IOExtender_IntEnable(void)
 {
 	WUESR9 = BIT2;
 
-	if (Read_IO8013Alert())
+	if (Read_IOAlert())
 	{
 		CLEAR_MASK(WUEMR9, BIT2);   /* 0 : wake-up Rising-edge */
 	}

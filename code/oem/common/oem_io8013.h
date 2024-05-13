@@ -12,7 +12,6 @@
 #ifndef OEM_IO8013_H
 #define OEM_IO8013_H
 
-
 //control Register
 #define I2CGPIOCR           0x05    // I2C GPIO Control Register
 

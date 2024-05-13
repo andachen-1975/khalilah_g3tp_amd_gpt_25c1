@@ -267,7 +267,6 @@ extern void CheckRTCResetReq(void);
 	extern void Oem_CamCtrl(void);
 #endif
 
-
 /*-----------------------------------------------------------------------------
  * ModernStandby Calling Prototype
  *---------------------------------------------------------------------------*/
