@@ -694,7 +694,8 @@ void ISR_CODE IRQ_INT30_ET1(void)
 			{
 				Timer10msCounterB = 0x00;
 			}
-			else if ((Timer10msCounterB%5)==0)	/*0,5*/
+
+			if ((Timer10msCounterB%5)==0)	/*0,5*/
 			{
 				Service_Timer50msEventA++;
 			}
@@ -726,7 +727,8 @@ void ISR_CODE IRQ_INT30_ET1(void)
 				{
 					Timer100msCounterA = 0x00;
 				}
-				else if ((Timer100msCounterA%5)==0)	/*0,5*/
+
+				if ((Timer100msCounterA%5)==0)	/*0,5*/
 				{
 					Service_Timer500msEventA++;
 				}
