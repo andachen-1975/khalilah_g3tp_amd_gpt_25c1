@@ -153,6 +153,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_rtc.o\
 	$(OBJ_PATH)/oem_io830x.o\
 	$(OBJ_PATH)/oem_io8013.o\
+	$(OBJ_PATH)/oem_leddrv_tlc59116.o\
 	$(OBJ_PATH)/oem_leddrv_nct7362.o\
 	$(OBJ_PATH)/oem_leddrv_nxp9955b.o\
 	$(OBJ_PATH)/oem_leddrv_hal.o\

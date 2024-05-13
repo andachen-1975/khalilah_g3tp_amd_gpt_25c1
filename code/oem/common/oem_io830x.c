@@ -127,7 +127,6 @@ void IOExtender_Init(void)
 
 	IO_GPDRD_BACKUP = IO_GPDRD;
 #endif
-
 	IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &IO_GPDRE, 0)) { return; }

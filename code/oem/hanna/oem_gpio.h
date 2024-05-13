@@ -508,7 +508,7 @@
 #define PORTI_INIT      0x00            /* PORT DATA			*/
 #define GPOTI_INIT		0x00        	/* PORT GPO TYPE		*/
 
-#define PORTI0_CTRL     INPUT           /* KB4Z_ID				*/
+#define PORTI0_CTRL     ALT             /* (ADC0) KB4Z_ID		*/
 #define PORTI1_CTRL     ALT             /* (ADC1) AD_TYPE (aka Smart Adapter ID)	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
 #define PORTI3_CTRL     ALT             /* (ADC3) BAT_I			*/

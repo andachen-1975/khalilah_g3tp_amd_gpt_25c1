@@ -23,9 +23,9 @@ typedef struct Led_4Zonestruct
 
 extern void ClearLEDBuffer(void);
 extern void KBLedPowerInit(void);
-extern void LedWmiMode4Pattern(void);
-extern void FactoryFourZoneControl(void);
-extern void FactoryLightingFourZoneControlZone(UINT8 Red, UINT8 Green, UINT8 Blue);
+extern void LedWmiMode4Pattern(UINT8 percent);
+extern void NewFactoryFourZoneControl(void);
+extern void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue);
 extern void KBLedDrvManager(void);
 extern void ExitFactoryFourZoneControl(void);
 

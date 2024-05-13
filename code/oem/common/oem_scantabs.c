@@ -882,8 +882,6 @@ void HotKey_Fn_F4(UINT8 event)
 				CLEAR_MASK(u8Sys_Model, oobe_status);
 			}
 
-#if 1	// NEED TO ADD 1/4 ZONE KBBL STEP
-
 			/* Change Backlit status!! */
 			if (u8KBLed_Status_Last < KBBL_HALF)
 			{
@@ -893,9 +891,33 @@ void HotKey_Fn_F4(UINT8 event)
 			{
 				u8KBLed_Status_Last = KBBL_OFF;
 			}
+
+			/* Only for OGH get KB Brightness status */
+			if (u8SKU_ID == FourZone_RGB)
+			{
+				if (u8KBLed_Status_Last == KBBL_FULL)
+				{
+					u8Wmi_Brightness = 100;
+					u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+					u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+				}
+				else if (u8KBLed_Status_Last == KBBL_HALF)
+				{
+					u8Wmi_Brightness = 50;
+					u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+					u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+				}
+				else
+				{
+					u8Wmi_Brightness = 0;
+					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+					u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+				}
+
+				ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
+			}
 		}
 
-#endif
 #ifdef HP_CONNECTEDSTANDBY
 		else
 		{

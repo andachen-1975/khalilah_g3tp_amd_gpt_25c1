@@ -55,21 +55,21 @@
 	#define StayHigh            0x02
 	#define High_Low            0x03
 
-	extern void OMCC_led_task_reload(void);
-	extern void TLC59116_initial_data(void);
-	extern void OMCC_led_task_4zoneKBlighting(void);
-	extern void tlc59116_led_init(void);
-	extern void tlc59116_led_on_off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3);
+	extern void TLC59116_OGH_Led_Task_Reload(void);
+	extern void TLC59116_Initial_Data(void);
+	extern void TLC59116_OGH_Led_Task_4ZoneKBLighting(void);
+	extern void TLC59116_Led_Init(void);
+	extern void TLC59116_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3);
 	//	extern void LedWmiMode1Pattern(UINT8 Red, UINT8 Green, UINT8 Blue);
-	extern void tlc59116_LedWmiMode4Pattern(void);		// define at OEM_LED.h
-	extern void tlc59116_LedWmiModeReset(void);
+	extern void TLC59116_LedWmiMode4Pattern(UINT8 percent);		// define at OEM_LED.h
+	extern void TLC59116_LedWmiModeReset(void);
 	//	extern void LedWmiMode1Pattern_S3(void);
-	extern void LedenterS3(void);
+	extern void TLC59116_LedenterS3(void);
 	//	extern void LedResumeS3(void);
-	extern void tlc59116_ClearAllLedbuffer(void);
-	extern void tlc59116_factory_lighting4Zone_control_zone(UINT8 Red, UINT8 Green, UINT8 Blue);
-	extern void tlc59116_New_Factory_4Zone_Control(void);
-	extern void Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
+	extern void TLC59116_ClearAllLedBuffer(void);
+	extern void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue);
+	extern void TLC59116_New_Factory_4Zone_Control(void);
+	extern void TLC59116_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
 
 #endif
 #endif

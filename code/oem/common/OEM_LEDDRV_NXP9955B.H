@@ -51,22 +51,23 @@
 #endif
 
 #if LIGHTING_CONTROL
-	extern void NXP9955B_OMCC_led_task_reload(void);
-	extern void NXP9955B_initial_data(void);
-	extern void NXP9955B_OMCC_led_task_4zoneKBlighting(void);
-	extern void NXP9955B_led_init(void);
-	extern void NXP9955B_led_on_off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3, UINT8 led4, UINT8 led5, UINT8 iref);
-	extern void NXP9955B_LedWmiMode4Pattern(void);
+	extern void NXP9955B_OGH_Led_Task_Reload(void);
+	extern void NXP9955B_Initial_Data(void);
+	extern void NXP9955B_OGH_Led_Task_4ZoneKBLighting(void);
+	extern void NXP9955B_Led_Init(void);
+	extern void NXP9955B_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3, UINT8 led4, UINT8 led5, UINT8 iref);
+	//	extern void NXP9955B_LedWmiMode4Pattern(void);
+	extern void NXP9955B_LedWmiMode4Pattern(UINT8 percent);
 	//	extern void NXP9955B_LedWmiMode1Pattern(UINT8 Red, UINT8 Green, UINT8 Blue);
 	extern void NXP9955B_LedWmiModeReset(void);
 	//	extern void NXP9955B_LedWmiMode1Pattern_S3(void);
 	extern void NXP9955B_LedenterS3(void);
 	//	extern void NXP9955B_LedResumeS3(void);
-	extern void NXP9955B_Clear_AllLedbuffer(void);
-	extern void NXP9955B_factory_lighting4Zone_control_zone(UINT8 Red, UINT8 Green, UINT8 Blue);
+	extern void NXP9955B_ClearAllLedBuffer(void);
+	extern void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue);
 
 	extern void NXP9955B_New_Factory_4Zone_Control(void);
-	extern void NXP9955B_Get_4Zone_KBBL_RGB(BYTE ColorMode, BYTE *RedValue, BYTE *GreenValue, BYTE *BlueValue);
+	extern void NXP9955B_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
 
 #endif
 #endif

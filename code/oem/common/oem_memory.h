@@ -1284,12 +1284,10 @@ Bit-4 to 7 : manual mode
 /* HP WMI 2BH return KB Type in Omen WMI (2023/12/07)
  */
 #define u8SKU_ID					ECMEM_U8(ECRAM+0xE2)
-#define KBLED_Normal   				0x00
-#define FourZone_Numpad    			0x01	/* <= 4 Zone RGB */
-#define FourZone    				0x02	/* <= 4 Zone RGB */
-#define PerKey          			0x03
-#define OneZone_Numpad				0x04
-#define OneZone						0x05
+#define OneZone_White				0x00
+#define FourZone_RGB				0x01
+#define PerKey						0x02
+#define OneZone_RGB					0x03
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -2236,32 +2234,23 @@ typedef struct _AMD_GPU_Data
 /* Free 0x086B  */
 //#define u8BSHP_Debug 	        	ECMEM_U8(OEMRAM8+0x6B)
 #define u16Ship_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
-/* Free 0x086E ~ 0x0679  */
+/* Free 0x086E ~ 0x0879  */
 #define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
-/* Free 0x087B ~ 0x067F  */
-
+/* Free 0x087B ~ 0x087F  */
 
 /* ### 0x0880 ~ 0x088F ###
- * Keyboard BackLight Control Variable
+ * HP Connected Standby Control Variable
  */
-// NEED TO CHANGE RAM ADDRESS TO 0x08FB~0x08FF for F2 diag
-#define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0x80)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8KBLed_Event               ECMEM_U8(OEMRAM8+0x81)
-#define BL_OFF_flag                 BIT0
-#define BL_ON_flag                  BIT1
-#define KB_BL_OFF_BY_Lid            BIT2
-#define Tablet_Leave_LED            BIT3
-#define KB_Press                    BIT4
-#define TP_work_onoff               BIT5
-#define KB_BL_OFF_BY_Timeout        BIT6
-#define CS_Leave_LED                BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-#define u8KBLed_Status              ECMEM_U8(OEMRAM8+0x82)	/* original BL status */
-#define u8KBLed_Status_Last         ECMEM_U8(OEMRAM8+0x83)	/* save BL status */
-/* Free 0x0884 ~ 0x088F  */
+#ifdef HP_CONNECTEDSTANDBY
+	#define	u8Cs_Entry_LedOff               ECMEM_U8(OEMRAM8+0x80)
+	#define	u8Cs_Exit_SyncRTC               ECMEM_U8(OEMRAM8+0x81)
+	#define u16PanelOff_LEDOff_Time         ECMEM_U16(OEMRAM8+0x82)
+	#define u8ECPowerDown_CurrentMode       ECMEM_U8(OEMRAM8+0x84)
+	#define u8KernelDelay_PowerDownMode     ECMEM_U8(OEMRAM8+0x85)
+	#define u8ECPowerDown_PeriodWakeUpTime  ECMEM_U8(OEMRAM8+0x86)
+	#define u8EC_CSEntry_Delay              ECMEM_U8(OEMRAM8+0x87)
+	#define u8OEMDelay_PowerDownMode        ECMEM_U16(OEMRAM8+0x88)
+#endif /* end of (HP_CONNECTEDSTANDBY) */
 
 /* ### 0x08A0 ~ 0x08C7 ###
  * PD Control Variable
@@ -2364,18 +2353,23 @@ typedef struct _PD_Data
 //#define	u16ByPass_Temp 		    ECMEM_U16(OEMRAM8+0xF0)
 
 /* ### 0x08F0 ~ 0x08FF ###
- * HP Connected Standby Control Variable
+ * Keyboard BackLight Control Variable
  */
-#ifdef HP_CONNECTEDSTANDBY
-	#define	u8Cs_Entry_LedOff	    	ECMEM_U8(OEMRAM8+0xF0)
-	#define	u8Cs_Exit_SyncRTC	    	ECMEM_U8(OEMRAM8+0xF1)
-	#define u16PanelOff_LEDOff_Time		ECMEM_U16(OEMRAM8+0xF2)
-	#define u8ECPowerDown_CurrentMode		ECMEM_U8(OEMRAM8+0xF4)
-	#define u8KernelDelay_PowerDownMode		ECMEM_U8(OEMRAM8+0xF5)
-	#define u8ECPowerDown_PeriodWakeUpTime	ECMEM_U8(OEMRAM8+0xF6)
-	#define u8EC_CSEntry_Delay 				ECMEM_U8(OEMRAM8+0xF7)
-	#define u8OEMDelay_PowerDownMode		ECMEM_U16(OEMRAM8+0xF8)
-#endif /* end of (HP_CONNECTEDSTANDBY) */
+/* Free 0x08F0 ~ 0x08FA  */
+/* Keep ECRAM 0x08FB~0x8FF for Keyboard backlight test of F2 diagnostic */
+#define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0xFB)
+#define u8KBLed_Event               ECMEM_U8(OEMRAM8+0xFC)
+#define BL_OFF_flag                 BIT0
+#define BL_ON_flag                  BIT1
+#define KB_BL_OFF_BY_Lid            BIT2
+#define Tablet_Leave_LED            BIT3
+#define KB_Press                    BIT4
+#define TP_work_onoff               BIT5
+#define KB_BL_OFF_BY_Timeout        BIT6
+#define CS_Leave_LED                BIT7
+/* Free 0x08FD */
+#define u8KBLed_Status              ECMEM_U8(OEMRAM8+0xFE)	/* original BL status */
+#define u8KBLed_Status_Last         ECMEM_U8(OEMRAM8+0xFF)	/* save BL status */
 
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -4030,7 +4024,7 @@ typedef struct _EC_SMBus
 //*******************************************************************************
 #if (LIGHTING_CONTROL)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	LED_DRIVER					ECMEM_U8(OEMRAM13+0x00)
+#define	LED_Driver					ECMEM_U8(OEMRAM13+0x00)
 #define TLC59116_INIT       		BIT0
 #define TLC59116_STOP       		BIT1
 #define NXP9955B_INIT       		BIT2

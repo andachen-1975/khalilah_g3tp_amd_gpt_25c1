@@ -1795,6 +1795,7 @@ UINT8 S5_S0Variable(void)
 	while (ITE_DBG00);
 
 #endif
+	GetKBBL_SKU_ID();
 	return 1;
 }
 
@@ -1909,6 +1910,10 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
+#if (LIGHTING_CONTROL)
+	LED_Init = 0;						/* Start LED Driver IC initial process */
+	LED_Driver = 0;
+#endif
 #if (HP_BLT_SUPPORT)
 	u8BAT1_AlertMsg = 0;
 #endif

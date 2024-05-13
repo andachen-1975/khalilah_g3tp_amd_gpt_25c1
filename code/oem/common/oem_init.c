@@ -600,6 +600,9 @@ void InitOemVariable(void)
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
+#if (LIGHTING_CONTROL)
+	KBLedPowerInit();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	u8CPU_TjMax = 115;
 #else

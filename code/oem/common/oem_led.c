@@ -932,20 +932,44 @@ void LED_DimmingMode_Disable(void)
 /*
  * Setup Keyboard LED pwm level
  */
-void set_kbled_pwm(void)		// [CHECKED]
+void Set_KBLED_PWM(void)		// [CHECKED]
 {
 	switch (u8KBLed_Status)
 	{
 	case KBBL_OFF:
 		PWM_KB_LED = PWM_KB_Lv0;
+#if (LIGHTING_CONTROL)
+
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			LedWmiMode4Pattern(0);
+		}
+
+#endif
 		break;
 
 	case KBBL_FULL:
 		PWM_KB_LED = PWM_KB_Lv1;
+#if (LIGHTING_CONTROL)
+
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			LedWmiMode4Pattern(100);
+		}
+
+#endif
 		break;
 
 	case KBBL_HALF:
 		PWM_KB_LED = PWM_KB_Lv2;
+#if (LIGHTING_CONTROL)
+
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			LedWmiMode4Pattern(50);
+		}
+
+#endif
 		break;
 	}
 }
@@ -958,9 +982,12 @@ void InitKBLed(void)
 	/*
 	 * Force Set backlit default off when EC first init!!
 	 */
-	u8KBLed_Status = KBBL_OFF;
-	u8KBLed_Status_Last = KBBL_OFF;
-	set_kbled_pwm();
+	//u8KBLed_Status = KBBL_OFF;
+	//u8KBLed_Status_Last = KBBL_OFF;
+	// For DB stage
+	u8KBLed_Status = KBBL_FULL;
+	u8KBLed_Status_Last = KBBL_FULL;
+	Set_KBLED_PWM();
 	u8BIOS_KBLed_Timeout = KeyboardBacklightOffTimer;
 }
 
@@ -990,7 +1017,7 @@ void Restore_2C18_KBLED_Status(void)		// [CHECKED]
 	{
 		/* Restore keyboard backlight status */
 		u8KBLed_Status = u8KBLed_Status_Last;
-		set_kbled_pwm();
+		Set_KBLED_PWM();
 	}
 }
 
@@ -1002,7 +1029,7 @@ void EnterKBLedOffState(void)		// [CHECKED]
 	if (u8KBLed_Status != KBBL_OFF)
 	{
 		u8KBLed_Status = KBBL_OFF;
-		set_kbled_pwm();
+		Set_KBLED_PWM();
 	}
 }
 
@@ -1014,7 +1041,7 @@ void EnterKBLedFullOnState(void)		// [CHECKED]
 	if (u8KBLed_Status != KBBL_FULL)
 	{
 		u8KBLed_Status = KBBL_FULL;
-		set_kbled_pwm();
+		Set_KBLED_PWM();
 	}
 }
 
@@ -1085,11 +1112,14 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 
 				if (u8KBLed_Timer >= u8BIOS_KBLed_Timeout)
 				{
+#if 0	// Disable for DB stage
+
 					if (u8BIOS_KBLed_Timeout)
 					{
 						SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 					}
 					else
+#endif
 					{
 						/* if u8BIOS_KBLed_Timeout value is 0.
 						 * it's mean backlit need always keep on!!
@@ -1106,6 +1136,35 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 			u8KBLed_Timer = 0;
 		}
 	}
+}
+
+/*
+ * Get Keyboard Backlight ID
+ */
+void GetKBBL_SKU_ID(void)
+{
+	u8SKU_ID = OneZone_White;
+#if (LIGHTING_CONTROL)
+
+	if (Read_KBBL_ID() > (1024 - 40))	/* 3V = FourZone RGB */
+	{
+		u8SKU_ID = FourZone_RGB;
+	}
+	else if (Read_KBBL_ID() < 40)		/* 0V = OneZone PWM */
+	{
+		u8SKU_ID = OneZone_White;
+	}
+	else
+	{
+		u8SKU_ID = PerKey;				/* (Other) 1.5V = Perkey */
+	}
+
+	LED_Init = 0;						/* Start LED Driver IC initial process */
+	LED_Driver = 0;
+#endif
+#if (HP_GAMING_EXT_MCU_KEYBOARD)		// NEED TO CHECK 0430
+	Hook_Disable_Hwkey_Scan();
+#endif
 }
 
 #if (EC_PORT_80H_DEBUG)

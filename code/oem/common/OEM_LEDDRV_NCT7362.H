@@ -507,17 +507,17 @@
 
 
 
-	extern void NCT7362_OMCC_led_task_reload(void);
-	extern void NCT7362_initial_data(void);
-	extern void NCT7362_OMCC_led_task_4zoneKBlighting(void);
-	extern void NCT7362_led_init(void);
-	extern void NCT7362_led_on_off(void);
-	extern void NCT7362_LedWmiMode4Pattern(void);
+	extern void NCT7362_OGH_Led_Task_Reload(void);
+	extern void NCT7362_Initial_Data(void);
+	extern void NCT7362_OGH_Led_Task_4ZoneKBLighting(void);
+	extern void NCT7362_Led_Init(void);
+	extern void NCT7362_Led_On_Off(void);
+	extern void NCT7362_LedWmiMode4Pattern(UINT8 percent);
 	extern void NCT7362_LedWmiModeReset(void);
 	extern void NCT7362_LedenterS3(void);
-	extern void NCT7362_Clear_AllLedbuffer(void);
-	extern void NCT7362_factory_lighting4Zone_control_zone(UINT8 Red, UINT8 Green, UINT8 Blue);
+	extern void NCT7362_ClearAllLedBuffer(void);
+	extern void NCT7362_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue);
 	extern void NCT7362_New_Factory_4Zone_Control(void);
-	extern void NCT7362_Get_4Zone_KBBL_RGB(BYTE ColorMode, BYTE *RedValue, BYTE *GreenValue, BYTE *BlueValue);
+	extern void NCT7362_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
 #endif
 #endif

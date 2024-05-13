@@ -15,13 +15,13 @@ const BL_Addr Led_4Zone_Addresstable[] =
 {
 	//		Address				ACK
 #ifdef SUPPORT_LEDDRV_TLC59116
-	{TLC_SMB_ADDR,		TLC59116_Addr,	tlc59116_led_init},	// Bit0 ; OMEN set 1 ; Victus17 set 0
+	{TLC_SMB_ADDR,		TLC59116_Addr,	TLC59116_Led_Init},	// Bit0 ; OMEN set 1 ; Victus17 set 0
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
-	{NXP_SMB_ADDR,		NXP9955B_Addr,	NXP9955B_led_init},	// Bit1 ; OMEN set 1 ; Victus17 set 0
+	{NXP_SMB_ADDR,		NXP9955B_Addr,	NXP9955B_Led_Init},	// Bit1 ; OMEN set 1 ; Victus17 set 0
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
-	{NCT7362_SMB_ADDR,	NCT7362Y_Addr,	NCT7362_led_init},	// Bit2 ; OMEN set 0 ; Victus17 set 1
+	{NCT7362_SMB_ADDR,	NCT7362Y_Addr,	NCT7362_Led_Init},	// Bit2 ; OMEN set 0 ; Victus17 set 1
 #endif
 };
 
@@ -29,11 +29,11 @@ void KB_BL_4ZoneAddrScan(void)
 {
 	BYTE i;
 
-	for (i=0x00; i<(sizeof(Led_4Zone_Addresstable)/sizeof(BL_Addr)); i++)
+	for (i = 0x00; i < (sizeof(Led_4Zone_Addresstable)/sizeof(BL_Addr)); i++)
 	{
-		if (I2CCompatibleWrite2Read(SmLed_Ch,	Led_4Zone_Addresstable[i].Address,1,0,0,0))
+		if (I2CCompatibleWrite2Read(SmLed_Ch, Led_4Zone_Addresstable[i].Address, 1, 0, 0, 0))
 		{
-			SET_MASK(LED_Address,Led_4Zone_Addresstable[i].ACK);
+			SET_MASK(LED_Address, Led_4Zone_Addresstable[i].ACK);
 			(Led_4Zone_Addresstable[i].Init)();
 			LED_Init = Init_Done;
 		}
@@ -49,19 +49,19 @@ void ClearLEDBuffer(void)
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		tlc59116_ClearAllLedbuffer();
+		TLC59116_ClearAllLedBuffer();
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
 	case NXP9955B_Addr :
-		NXP9955B_Clear_AllLedbuffer();
+		NXP9955B_ClearAllLedBuffer();
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 	case NCT7362Y_Addr :
-		NCT7362_Clear_AllLedbuffer();
+		NCT7362_ClearAllLedBuffer();
 		break;
 #endif
 	}
@@ -74,58 +74,67 @@ void KBLedPowerInit(void)
 {
 	u8Wmi_ColorMode = Mode0;
 	u8ColorMode = u8Wmi_ColorMode;
-	u8Wmi_Brightness = 100;
-	//2017/6/29 Johnny add for OCC adjust percent +
-	//PercentZone5 = 100;
-	//PercentZone6 = 100;
-	//PercentZone7 = 100;
-	//PercentZone8 = 100;
-	//2017/6/29 Johnny add for OCC adjust percent -
+	/* OGH FourZone Default Value */
+	u8Red_Color0 = 0x0F;
+	u8Green_Color0 = 0x84;
+	u8Blue_Color0 = 0xFA;
+	u8Red_Color1 = 0x71;
+	u8Green_Color1 = 0x0F;
+	u8Blue_Color1 =  0xFA;
+	u8Red_Color2 = 0xF9;
+	u8Green_Color2 = 0x35;
+	u8Blue_Color2 = 0x0F;
+	u8Red_Color3 = 0xFA;
+	u8Green_Color3 = 0xAC;
+	u8Blue_Color3 = 0x0F;
+	u8Wmi_Brightness = 0;
+	u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+	u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
 #ifdef SUPPORT_LEDDRV_TLC59116
-	TLC59116_initial_data();
+	TLC59116_Initial_Data();
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
-	NXP9955B_initial_data();
+	NXP9955B_Initial_Data();
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
-	NCT7362_initial_data();
+	NCT7362_Initial_Data();
 #endif
 }
 /*
  */
-void LedWmiMode4Pattern(void)
+void LedWmiMode4Pattern(UINT8 percent)
 {
 	switch (LED_Address)
 	{
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		tlc59116_LedWmiMode4Pattern();
+		TLC59116_LedWmiMode4Pattern(percent);
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
 	case NXP9955B_Addr :
-		NXP9955B_LedWmiMode4Pattern();
+		NXP9955B_LedWmiMode4Pattern(percent);
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 	case NCT7362Y_Addr :
-		NCT7362_LedWmiMode4Pattern();
+		NCT7362_LedWmiMode4Pattern(percent);
 		break;
 #endif
 	}
 }
 
-void FactoryFourZoneControl(void)
+void NewFactoryFourZoneControl(void)
 {
 	switch (LED_Address)
 	{
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		tlc59116_New_Factory_4Zone_Control();
+		TLC59116_New_Factory_4Zone_Control();
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
@@ -143,29 +152,26 @@ void FactoryFourZoneControl(void)
 	}
 }
 
-void FactoryLightingFourZoneControlZone(UINT8 Red, UINT8 Green, UINT8 Blue)
+void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
 	switch (LED_Address)
 	{
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		tlc59116_factory_lighting4Zone_control_zone(Red, Green, Blue);
+		TLC59116_Factory_4Zone_Lighting_Control(Red, Green, Blue);
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
 	case NXP9955B_Addr :
-		NXP9955B_factory_lighting4Zone_control_zone(Red, Green, Blue);
+		NXP9955B_Factory_4Zone_Lighting_Control(Red, Green, Blue);
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 	case NCT7362Y_Addr :
-		//		Red ^= 0xFF;
-		//		Green ^= 0xFF;
-		//		Blue ^= 0xFF;
-		NCT7362_factory_lighting4Zone_control_zone(Red, Green, Blue);
+		NCT7362_Factory_4Zone_Lighting_Control(Red, Green, Blue);
 		break;
 #endif
 	}
@@ -178,21 +184,21 @@ void ExitFactoryFourZoneControl(void)
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		tlc59116_ClearAllLedbuffer();
-		tlc59116_LedWmiModeReset();
+		TLC59116_ClearAllLedBuffer();
+		TLC59116_LedWmiModeReset();
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
 	case NXP9955B_Addr :
-		NXP9955B_Clear_AllLedbuffer();
+		NXP9955B_ClearAllLedBuffer();
 		NXP9955B_LedWmiModeReset();
 		break;
 #endif
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 	case NCT7362Y_Addr :
-		NCT7362_Clear_AllLedbuffer();
+		NCT7362_ClearAllLedBuffer();
 		NCT7362_LedWmiModeReset();
 		break;
 #endif
@@ -210,14 +216,14 @@ void KBLedDrvManager(void)
 #ifdef SUPPORT_LEDDRV_TLC59116
 
 	case TLC59116_Addr :
-		if (IS_MASK_CLEAR(LED_DRIVER, TLC59116_INIT))
+		if (IS_MASK_CLEAR(LED_Driver, TLC59116_INIT))
 		{
-			tlc59116_led_init();	// initial fail retry 100ms
+			TLC59116_Led_Init();	// initial fail retry 100ms
 		}
-		else if (u8SKU_ID != KBLED_Normal)
+		else if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			OMCC_led_task_reload();
-			OMCC_led_task_4zoneKBlighting();
+			TLC59116_OGH_Led_Task_Reload();
+			TLC59116_OGH_Led_Task_4ZoneKBLighting();
 		}
 
 		break;
@@ -225,14 +231,14 @@ void KBLedDrvManager(void)
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
 	case NXP9955B_Addr :
-		if (IS_MASK_CLEAR(LED_DRIVER, NXP9955B_INIT))
+		if (IS_MASK_CLEAR(LED_Driver, NXP9955B_INIT))
 		{
-			NXP9955B_led_init();	// initial fail retry 100ms
+			NXP9955B_Led_Init();	// initial fail retry 100ms
 		}
-		else if (u8SKU_ID != KBLED_Normal)
+		else if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			NXP9955B_OMCC_led_task_reload();
-			NXP9955B_OMCC_led_task_4zoneKBlighting();
+			NXP9955B_OGH_Led_Task_Reload();
+			NXP9955B_OGH_Led_Task_4ZoneKBLighting();
 		}
 
 		break;
@@ -240,14 +246,14 @@ void KBLedDrvManager(void)
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 	case NCT7362Y_Addr :
-		if (IS_MASK_CLEAR(LED_DRIVER, NCT7362Y_INIT))
+		if (IS_MASK_CLEAR(LED_Driver, NCT7362Y_INIT))
 		{
-			NCT7362_led_init();		// initial fail retry 100ms
+			NCT7362_Led_Init();		// initial fail retry 100ms
 		}
-		else if (u8SKU_ID != KBLED_Normal)
+		else if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			NCT7362_OMCC_led_task_reload();
-			NCT7362_OMCC_led_task_4zoneKBlighting();
+			NCT7362_OGH_Led_Task_Reload();
+			NCT7362_OGH_Led_Task_4ZoneKBLighting();
 		}
 
 		break;

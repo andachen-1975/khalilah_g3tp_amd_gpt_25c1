@@ -334,10 +334,10 @@
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
+#define LIGHTING_CONTROL			TRUE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
-	//	#define SUPPORT_LEDDRV_TLC59116
-	#define SUPPORT_LEDDRV_NXP9955B
+	//#define SUPPORT_LEDDRV_TLC59116
+	//#define SUPPORT_LEDDRV_NXP9955B
 	#define SUPPORT_LEDDRV_NCT7362
 #endif
 

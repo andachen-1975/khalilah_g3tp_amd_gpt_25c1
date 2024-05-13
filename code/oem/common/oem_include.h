@@ -84,6 +84,7 @@
 #include "oem_swpe.h"
 #include "oem_keyboard.h"
 #include "OEM_LEDDRV_HAL.H"
+#include "OEM_LEDDRV_TLC59116.H"
 #include "OEM_LEDDRV_NCT7362.H"
 #include "OEM_LEDDRV_NXP9955B.H"
 #include "OEM_APML.H"

@@ -56,7 +56,7 @@ extern void Hook_Restore_LED_status(void);
 extern void Restore_2C18_KBLED_Status(void);
 extern void EnterKBLedOffState(void);
 extern void EnterKBLedFullOnState(void);
-extern void set_kbled_pwm(void);
+extern void Set_KBLED_PWM(void);
 extern void Check_2C18_KBLED_Status(void);
 extern void SetLedOverrideCtrl(void);
 extern void ProcessShipStorageModeLED(void);
@@ -78,6 +78,7 @@ extern void LED_DimmingMode_Disable(void);
 extern void InitKBLed(void);
 extern void KB_LED_ON(void);
 extern void KB_LED_OFF(void);
+extern void GetKBBL_SKU_ID(void);
 
 #if (EC_PORT_80H_DEBUG)
 	#if (EC_PORT_80H_DEBUG_GPIO)

@@ -30,7 +30,7 @@
  *      If the project doesn't use the channel. Please mark the define.
  */
 
-//#define FixCh0        ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable)	*/
+#define FixCh0          ADCChannel_0    /* Save to u16Fix_Avg_ADC0  (switchable)	*/
 #define FixCh1          ADCChannel_1    /* Save to u16Fix_Avg_ADC1  (switchable)	*/
 #define FixCh2          ADCChannel_2    /* Save to u16Fix_Avg_ADC2  (switchable)	*/
 #define FixCh3          ADCChannel_3    /* Save to u16Fix_Avg_ADC3  (switchable)	*/
@@ -42,6 +42,7 @@
 /*
  * ADC input
  */
+#define Read_KBBL_ID()				u16Fix_Avg_ADC0		/* (ADC0) KB4Z_ID			*/
 #define Read_AD_TYPE()				u16Fix_Avg_ADC1		/* (ADC1) AD_TYPE			*/
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
 #define Read_BAT_I()				u16Fix_Avg_ADC3 	/* (ADC3) BAT_I				*/
