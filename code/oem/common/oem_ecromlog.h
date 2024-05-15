@@ -87,11 +87,11 @@
 
 
 
-#if (EC_CODE_SIZE == EC_128KB)
-	#define ECLOG_ADDR                 0x01F800
-#else
-	#define ECLOG_ADDR                 0x03F000
-#endif
+//#if (EC_CODE_SIZE == EC_128KB)
+//	#define ECLOG_ADDR                 0x01F800
+//#else
+#define ECLOG_ADDR                 0x03F000
+//#endif
 
 
 
@@ -112,13 +112,13 @@
 
 
 
-#if (EC_CODE_SIZE == EC_128KB)
-	#define ECSHDNCODE_LOG_ADDRH            0x01	/* 0x1F900 = 126K + 256 */
-	#define ECSHDNCODE_LOG_ADDR				0x01F900
-#else
-	#define ECSHDNCODE_LOG_ADDRH            0x03	/* 0x3F900 = 254K + 256 */
-	#define ECSHDNCODE_LOG_ADDR             0x03F900	/* 0x3F900 = 126K + 256 */
-#endif
+//#if (EC_CODE_SIZE == EC_128KB)
+//	#define ECSHDNCODE_LOG_ADDRH            0x01	/* 0x1F900 = 126K + 256 */
+//	#define ECSHDNCODE_LOG_ADDR				0x01F900
+//#else
+#define ECSHDNCODE_LOG_ADDRH            0x03	/* 0x3F900 = 254K + 256 */
+#define ECSHDNCODE_LOG_ADDR             0x03F900	/* 0x3F900 = 126K + 256 */
+//#endif
 
 #define ECSHDNCODE_LOG_ADDRM            0xF9	// Shutdown code range = 0x1F900 ~ 0x1FBFF
 #define ECSHDNCODE_LOG_ADDRL            0x00	// Totally, 768-Byte with 32 * 3 per cycle 

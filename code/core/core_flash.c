@@ -415,7 +415,7 @@ void CORE_FLASH_CODE spi_write_status(unsigned char status)
 
 	spi_cmd(SPICmd_WRSR); // Enable Write Status Register
 	ECINDDR = SPIWriteStatus;       // Write SPIWriteStatus to spi status register
-	//ECINDDR = 0x02;					// status 2 byte mode.
+	ECINDDR = 0x02;					// status 2 byte mode.
 	spi_cmd(SPICmd_ReadStatus); // Enable Write Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();
@@ -822,11 +822,10 @@ void Do_SPI_Write_Status(BYTE statusvalue)
 	SPIWriteStatus = statusvalue;
 
 	/* eflash >256 k , write unlock status need 2 bytes*/
-	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
-	{
-		return;
-	}
-
+	//if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	//{
+	//	return;
+	//}
 	DisableAllInterrupt();              // Disable all interrupt
 	Direct_Map_Core_Flash();
 	spi_write_status(SPIWriteStatus);

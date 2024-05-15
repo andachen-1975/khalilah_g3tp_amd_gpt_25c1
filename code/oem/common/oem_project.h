@@ -160,8 +160,8 @@
 #define EC_256KB					1
 #define EC_CODE_SIZE				EC_256KB
 
-#define IS_EFLASH_256()		(EC_CODE_SIZE == EC_256KB)
-#define IS_EFLASH_128()		(EC_CODE_SIZE == EC_128KB)
+#define IS_EFLASH_256()				1//(EC_CODE_SIZE == EC_256KB)
+//#define IS_EFLASH_128()				(EC_CODE_SIZE == EC_128KB)
 
 
 #ifdef MIRROR_WRITEONCE_SUPPORT
