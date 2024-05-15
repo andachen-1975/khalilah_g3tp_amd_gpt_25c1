@@ -308,6 +308,9 @@ void OemHWInitialize(void)
 #if (PMIC_FW_UPDATE)
 	pmic_device_check();
 #endif
+#if (HP_PC_BEEPSOUND_SUPPORT)
+	Init_PC_Beep_Freq();
+#endif
 }
 
 /*
@@ -708,7 +711,17 @@ void CheckResetSource(void)
 #endif
 }
 
-
-
+#if (HP_PC_BEEPSOUND_SUPPORT)
+/*
+ * Initial PC Beep Frequency (PWM6)
+ */
+void Init_PC_Beep_Freq(void)
+{
+	C4CPRS = 0x40;				/* FBase = 9200K/200 = 46 KHZ */
+	C4MCPRS = 0x00;				/* F[C4] = 46KHz/(64+1) = 718 HZ */
+	PCFSR = 0x8E;				/* PCFS1 set to 9200KHZ */
+	PCSSGH = 0x5A;				/* Select Channel 6 to F[C4] */
+}
+#endif
 /*-----------------------------------------------------------------------------
  * End of OEM_INIT.C */
