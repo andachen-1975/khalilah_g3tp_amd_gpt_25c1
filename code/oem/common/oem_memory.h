@@ -2539,10 +2539,7 @@ typedef struct _T_DEVICE_INFO
  */
 #define u8PS_Week               	ECMEM_U8(OEMRAM9+0xA8)
 #define u8PS_Day                	ECMEM_U8(OEMRAM9+0xA9)
-#define	u8PsByte0					ECMEM_U8(OEMRAM9+0xAA)
-#define	u8PsByte1					ECMEM_U8(OEMRAM9+0xAB)
-#define	u8PsByte2					ECMEM_U8(OEMRAM9+0xAC)	/* (app) Peak Shift Byte #2 */
-/* Free 0x09AD ~ 0x09AF  */
+/* Free 0x09AA ~ 0x09AF  */
 
 /* ### 0x09B0 ~ 0x09BF ###
  * 0xBF:0xB0 : Smart Amp Control Variable
@@ -2651,7 +2648,7 @@ typedef struct _T_DEVICE_INFO
 #define	u8Fan2_ExcepLv				ECMEM_U8(OEMRAMA+0x18)	/* (app) Fan #2 Expect Level */
 /* Free 0x0A19 ~ 0x0A1F */
 
-/* ### 0x0A20 ~ 0x0A9F ###
+/* ### 0x0A20 ~ 0x0A7F ###
  * Battery information : 96 bytes for battery information
  */
 typedef struct _BAT_Info_Data_Buffer
@@ -2665,7 +2662,6 @@ typedef struct _BAT_Info_Data_Buffer
 	UINT8 u8BAT_Device_Name[16];	/* 0x4F:0x40 */
 	UINT8 u8BAT_Label[16];			/* 0x5F:0x50 */
 	UINT8 u8BAT_Manu_Name[32];		/* 0x7F:0x60 */
-	UINT8 u8TI_I2C_Name[32];		/* 0x9F:0x80 */
 } U_BAT_Info_Data_Buffer;
 #define uBAT_Info_Data          	(*((U_BAT_Info_Data_Buffer *)(OEMRAMA+0x20)))
 #define BAT1_MaxErr                 uBAT_Info_Data.u8BAT_MaxErr
@@ -2677,6 +2673,13 @@ typedef struct _BAT_Info_Data_Buffer
 #define BAT1_CTLabel                uBAT_Info_Data.u8BAT_Label
 #define BAT1_MName                  uBAT_Info_Data.u8BAT_Manu_Name
 #define	SMBInfoBuff					ECMEM_PU8(OEMRAMA+0x20)	/* SMBInfoBuff[96] */
+
+/* ### 0x0A90 ~ 0x0A92 ###
+ * OEM EC Feature Parameter
+ */
+#define	u8PsByte0					ECMEM_U8(OEMRAMA+0x90)
+#define	u8PsByte1					ECMEM_U8(OEMRAMA+0x91)	/* (app) */
+#define	u8PsByte2					ECMEM_U8(OEMRAMA+0x92)	/* (app) */
 
 /* ### 0x0AA0 ~ 0x0ABF ###
  * EC ROM log data
