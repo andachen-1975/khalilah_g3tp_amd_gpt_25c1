@@ -124,53 +124,54 @@
 /*
  * Smart Charger OCP setting
  */
-#define	SC_AC40_Peak			73
-#define SC_AC40_UPLIMIT			56
-#define SC_AC40_RELEASE			54
+#define	SC_AC40_Peak			21
+#define SC_AC40_UPLIMIT			18
+#define SC_AC40_RELEASE			16
 
-#define	SC_AC45_Peak			82
-#define SC_AC45_UPLIMIT			63
-#define SC_AC45_RELEASE			61
+#define	SC_AC45_Peak			24
+#define SC_AC45_UPLIMIT			20
+#define SC_AC45_RELEASE			18
 
-#define SC_AC65_Peak			118
-#define SC_AC65_UPLIMIT			91
-#define SC_AC65_RELEASE			89
+#define SC_AC65_Peak			34
+#define SC_AC65_UPLIMIT			28
+#define SC_AC65_RELEASE			26
 
-#define SC_AC90_Peak			164
-#define SC_AC90_UPLIMIT			126
-#define SC_AC90_RELEASE			124
+#define SC_AC90_Peak			47
+#define SC_AC90_UPLIMIT			39
+#define SC_AC90_RELEASE			37
 
-#define SC_AC120_Peak			218
-#define SC_AC120_UPLIMIT		168
-#define SC_AC120_RELEASE		166
+#define SC_AC120_Peak			63
+#define SC_AC120_UPLIMIT		53
+#define SC_AC120_RELEASE		51
 
-#define SC_AC135_Peak			273
-#define SC_AC135_UPLIMIT		189
-#define SC_AC135_RELEASE		187
+#define SC_AC135_Peak			85
+#define SC_AC135_UPLIMIT		59
+#define SC_AC135_RELEASE		57
 
-#define SC_AC150_Peak			273
-#define SC_AC150_UPLIMIT		210
-#define SC_AC150_RELEASE		208
+#define SC_AC150_Peak			85
+#define SC_AC150_UPLIMIT		66
+#define SC_AC150_RELEASE		64
 
-#define SC_AC180_Peak			328
-#define SC_AC180_UPLIMIT		252
-#define SC_AC180_RELEASE		250
+#define SC_AC180_Peak			95
+#define SC_AC180_UPLIMIT		79
+#define SC_AC180_RELEASE		77
 
-#define SC_AC200_Peak			464
-#define SC_AC200_UPLIMIT		280
-#define SC_AC200_RELEASE		278
+#define SC_AC200_Peak			145
+#define SC_AC200_UPLIMIT		88
+#define SC_AC200_RELEASE		86
 
-#define SC_AC230_Peak			492
-#define SC_AC230_UPLIMIT		322
-#define SC_AC230_RELEASE		320
+#define SC_AC230_Peak			171
+#define SC_AC230_UPLIMIT		101
+#define SC_AC230_RELEASE		99
 
-#define SC_AC280_Peak			492
-#define SC_AC280_UPLIMIT		322
-#define SC_AC280_RELEASE		320
+// CHECK WITH POWER TEAM
+#define SC_AC280_Peak			171
+#define SC_AC280_UPLIMIT		101
+#define SC_AC280_RELEASE		99
 
-#define SC_AC330_Peak			555
-#define SC_AC330_UPLIMIT		462
-#define SC_AC330_RELEASE		460
+#define SC_AC330_Peak			205
+#define SC_AC330_UPLIMIT		144
+#define SC_AC330_RELEASE		142
 
 #define BARREL_45W				45
 #define BARREL_65W				65

@@ -57,8 +57,10 @@
 	#define SCSTEP_CHG_RD_REG           0x00
 	#define SCSTEP_CHG_WR_REG           0x01
 	#define SCSTEP_CHG_WR_REG_COMPLETE  0x02
-	#define SCSTEP_FAIL                 0x03
-	#define SCSTEP_IDLE				    0x04
+	#define SCSTEP_CHG_RB_REG			0x03
+	#define SCSTEP_CHG_RB_REG_COMPLETE	0x04
+	#define SCSTEP_FAIL                 0x05
+	#define SCSTEP_IDLE				    0x06
 
 	/*
 	* BQ24800 REG 0x12 Charge Option #0
@@ -150,7 +152,7 @@
 	#define REG3B_CMP_DEG_L				BIT4
 	#define REG3B_EN_FET_LATCHOFF		BIT3
 	#define REG3B_EN_SHIP_DCHG			BIT1
-	#define BQ24800_0x3B_Setting		0xC220
+	#define BQ24800_0x3B_Setting		0xC200
 
 	/*
 	* BQ24800 REG 0x38 Charge Option #2
@@ -186,7 +188,7 @@
 	#define REG38_EN_EXTILIM			BIT7
 	#define REG38_EN_BATT_BOOST			BIT6
 	#define REG38_VBOOST				BIT5
-	#define BQ24800_0x38_Setting		0x0080
+	#define BQ24800_0x38_Setting		0x0000
 
 	/*
 	* BQ24800 REG 0x37 Charge Option #3
@@ -250,7 +252,7 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	#define BQ24800_0x37_Setting		0x1240
+	#define BQ24800_0x37_Setting		0x1A40
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0
@@ -304,7 +306,7 @@
 	#define REG3C_PROCHOT_CLEAR			BIT2
 	#define REG3C_INOM_DEG				BIT1
 	#define REG3C_INOM_VTH				BIT0
-	#define BQ24800_0x3C_Setting		0x4A54
+	#define BQ24800_0x3C_Setting		0x7254
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
@@ -338,7 +340,7 @@
 	#define REG3D_PROCHOT_PROFILE_B2	BIT2
 	#define REG3D_PROCHOT_PROFILE_B1	BIT1
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
-	#define BQ24800_0x3D_Setting		0x8120
+	#define BQ24800_0x3D_Setting		0x622B
 
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
@@ -376,7 +378,7 @@
 	/*
 	* BQ24800 REG 0x39 Discharge Current
 	*/
-	#define BQ24800_0x39_Setting		0x1800	/* 6144mA */
+	#define BQ24800_0x39_Setting		0x7E00	/* 6144mA */
 	#define REG39_DC_MASK				0x7E00
 
 	/*
@@ -478,8 +480,8 @@
 	#define T_FASTCHG_OVP_LIMIT         15
 	#define T_FASTCHG_UVP_LIMIT         15
 
-	#define AC_CURRENT_SENSE        10      /* The project AC current sense is 10mOhm */
-	#define DC_CURRENT_SENSE  	    10      /* The project DC current sense is 10mOhm */
+	#define AC_CURRENT_SENSE        5       /* The project AC current sense is 10mOhm */
+	#define DC_CURRENT_SENSE  	    5       /* The project DC current sense is 10mOhm */
 	#define CHG_CURRENT_SENSE       10      /* The Project CHG current sense is 10mOhm */
 
 	/*
@@ -492,15 +494,16 @@
 	* Use in Charging Current, DC Protect
 	*/
 	#define DC_SENSE_BASE           10
-	#define AC_GAIN             	32      /* for define AC GAIN */
-	#define DC_GAIN             	32      /* for define DC GAIN */
+	#define AC_GAIN             	20      /* for define AC GAIN */
+	#define DC_GAIN             	16      /* for define DC GAIN */
 
 	#define VOLT_WUCHG_4S 	 		17400
 	#define VOLT_WUCHG_3S 	 		13050
 	#define VOLT_WUCHG_2S 	 		8700
 	#define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
-	#define CURR_WUCHG				((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
+	//#define CURR_WUCHG				((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
+	#define CURR_WUCHG				((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 	#define CURR_O2WUCHG			((2048 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 	#define CURR_PRECHG  			((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 	#define CURR_PRECHG_128     	((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)

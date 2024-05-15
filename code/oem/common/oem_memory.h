@@ -246,57 +246,57 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Set_Chg_Volt          	BIT1
 #define F_Set_Chg_Curr	        	BIT2
 #ifdef ISL95522
-	#define F_Set_Prochot_Dbc			BIT3
-	#define F_Set_Prochot_Dur			BIT4
-	#define F_Set_Opt2	        		BIT5
-	#define F_Set_Opt1          		BIT6
+	#define F_Set_Prochot_Dbc       BIT3
+	#define F_Set_Prochot_Dur       BIT4
+	#define F_Set_Opt2              BIT5
+	#define F_Set_Opt1              BIT6
 #endif
 
 #ifdef BQ24800
-	#define F_Set_Charge_OT0			BIT3
-	#define F_Set_Charge_OT1			BIT4
-	#define F_Set_Charge_OT2       		BIT5
-	#define F_Set_Charge_OT3          		BIT6
+	#define F_Set_Charge_OT0		BIT3
+	#define F_Set_Charge_OT1		BIT4
+	#define F_Set_Charge_OT2        BIT5
+	#define F_Set_Charge_OT3        BIT6
 #endif
 
 #define u8SMBus1_Flag7          	ECMEM_U8(OEMRAM2+0x45)
 #ifdef ISL95522
-	#define F_Set_AC_Prochot        	BIT0
-	#define F_Set_DC_Prochot        	BIT1
+	#define F_Set_AC_Prochot        BIT0
+	#define F_Set_DC_Prochot        BIT1
 #endif
 
 #ifdef BQ24800
-	#define F_Set_Prochot_OP0        	BIT0
-	#define F_Set_Prochot_OP1        	BIT1
+	#define F_Set_Prochot_OP0       BIT0
+	#define F_Set_Prochot_OP1       BIT1
 #endif
 
 #define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
-#define F_Get_Input_Curr    	BIT0
-#define F_Get_Chg_Volt      	BIT1
-#define F_Get_Chg_Curr	    	BIT2
+#define F_Get_Input_Curr            BIT0
+#define F_Get_Chg_Volt              BIT1
+#define F_Get_Chg_Curr              BIT2
 #ifdef ISL95522
-	#define F_Get_Prochot_Dbc		BIT3
-	#define F_Get_Prochot_Dur		BIT4
-	#define F_Get_Opt2          	BIT5
-	#define F_Get_Opt1          	BIT6
+	#define F_Get_Prochot_Dbc       BIT3
+	#define F_Get_Prochot_Dur       BIT4
+	#define F_Get_Opt2              BIT5
+	#define F_Get_Opt1              BIT6
 #endif
 
 #ifdef BQ24800
-	#define F_Get_Charge_OT0		BIT3
-	#define F_Get_Charge_OT1		BIT4
-	#define F_Get_Charge_OT2       	BIT5
-	#define F_Get_Charge_OT3       	BIT6
+	#define F_Get_Charge_OT0        BIT3
+	#define F_Get_Charge_OT1        BIT4
+	#define F_Get_Charge_OT2        BIT5
+	#define F_Get_Charge_OT3        BIT6
 #endif
 
 #define u8SMBus1_Flag9          	ECMEM_U8(OEMRAM2+0x47)
 #ifdef ISL95522
-	#define F_Get_AC_Prochot    	BIT0
-	#define F_Get_DC_Prochot    	BIT1
+	#define F_Get_AC_Prochot        BIT0
+	#define F_Get_DC_Prochot        BIT1
 #endif
 
 #ifdef BQ24800
-	#define F_Get_Prochot_OP0    	BIT0
-	#define F_Get_Prochot_OP1    	BIT1
+	#define F_Get_Prochot_OP0       BIT0
+	#define F_Get_Prochot_OP1       BIT1
 #endif
 
 /* SMBUS ch #2 control flag */
