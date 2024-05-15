@@ -3364,7 +3364,7 @@ void Hook_LPCRST(void)
 			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
-
+		CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
 #if (HP_BLT_SUPPORT)
 		// If system status is not resume form S3!!
 		BatteryAlertMessage();

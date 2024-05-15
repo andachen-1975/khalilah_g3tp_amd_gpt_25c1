@@ -983,6 +983,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
 #endif
+	CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
 }
 
 /*

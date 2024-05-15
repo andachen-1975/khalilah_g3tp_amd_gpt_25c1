@@ -724,6 +724,7 @@ void PM2_Cmd_86(void)
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif
+	CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
 }
 
 /*

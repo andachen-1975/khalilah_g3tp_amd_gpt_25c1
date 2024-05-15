@@ -532,7 +532,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 		bit_num++;
 	}
 
-#ifdef HP_ACTION_KEY		//OEM_IN_KERNAL
+#ifdef HP_FnLockToggling		//OEM_IN_KERNAL
 
 	if (((comb & BIT(6))&&(comb & BIT(5))))
 	{
