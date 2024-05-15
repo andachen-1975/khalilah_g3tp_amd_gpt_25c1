@@ -166,11 +166,11 @@ void HLPC_WriteProtect0(void)
 	P0BA0R = 0x00;
 	P0BA1R = 0x00;
 	HLPC_Protect0Mode(ProtectMode_WriteProtection);
-#if (EC_CODE_SIZE == EC_128KB)
-	HLPC_Protect0Size(ProtectSize_128K);
-#else
+	//#if (EC_CODE_SIZE == EC_128KB)
+	//	HLPC_Protect0Size(ProtectSize_128K);
+	//#else
 	HLPC_Protect0Size(ProtectSize_256K);
-#endif
+	//#endif
 #else
 	/* 0x336000 ~0x338000 8K */
 	P0BA0R = 0x3;
