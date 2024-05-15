@@ -123,7 +123,8 @@ const sREG_INIT_DEF reg_init_table[] =
 	{ &DCR5,0x00               	},      /* Default */
 	{ &DCR6,0x00               	},      /* Default */
 	{ &DCR7,0x00               	},      /* Default */
-
+	{ &GCR5,0x02				},		/* FAN2 SIGNAL enable */
+	{ &TSWCTLR,0x01				},		/* Select to TACH1B*/
 };
 
 /*
