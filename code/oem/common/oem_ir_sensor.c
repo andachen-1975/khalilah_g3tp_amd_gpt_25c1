@@ -1056,8 +1056,13 @@ UINT8 Oem_SetOtiIRWakeUp(void)
 
 UINT8 Read_OST_IR_Temp(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
+#ifdef AMD_STT_V20
+	UINT8 Temp_Float;
+#endif
+#endif
 	UINT8 bSameValueCnt = 0;
-	UINT8 i, Temp_Float;
+	UINT8 i;
 	UINT8 result = FALSE;
 	I2C_WR_BUFFER[0] = 0x80;
 

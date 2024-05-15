@@ -51,7 +51,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				FALSE	//TRUE
+#define HP_GAMING_MODEL				TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 #define HP_OMEN_OGH					FALSE
 #define HP_SW_FAN_SUPPORT			TRUE
@@ -238,7 +238,8 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-#define MMIO_BIOS_MEMORY_ADDR		0xFE400000
+//#define MMIO_BIOS_MEMORY_ADDR		0xFE400000
+#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
 
 /****************************************************************************
  *
@@ -424,7 +425,7 @@
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
-#define IR_SENSOR_SUPPORT			FALSE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
+#define IR_SENSOR_SUPPORT			TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
 #define BARREL_RTL_DX_SUPPORT		FALSE
@@ -447,7 +448,7 @@
 	#define PECI_RD_DRAM_TEMP		FALSE
 	#define PECI_RD_PKG_TEMP		FALSE
 	#define AC_TURBO_ALGORITHM		TRUE
-	#define DYNAMIC_PL1_SUPPORT		TRUE	// True : support Dynamic PL1 function.
+	#define DYNAMIC_PL1_SUPPORT		FALSE // For Pre-DB test//TRUE	// True : support Dynamic PL1 function.
 	#define OCP_DPL1_SUPPORT        TRUE    // Ture : support OCP DPL1 function
 	#define PECIPL1_Enable          TRUE    // True : Enables PECI power limit 1.
 	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
@@ -494,9 +495,9 @@
 //--------------------------
 #define NONE_PD						0
 #define TI_PD						BIT0
-#define IFX_PD					BIT1
+#define IFX_PD						BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
-#define MULTI_PD					(BIT7|RTK_PD|TI_PD)			//Or TI only 1 port
+#define MULTI_PD					(BIT7|TI_PD)			//Or TI only 1 port
 
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
@@ -551,19 +552,19 @@
 	#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
 #endif
 
-#if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE == TI_PD))
+#if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE & TI_PD))
 	#define AMD_MUX_ERROR_SUPPORT 			TRUE
 #else
 	#define AMD_MUX_ERROR_SUPPORT 			FALSE
 #endif
 
-#if(TYPEC_PD_TYPE == TI_PD)
+#if(TYPEC_PD_TYPE & TI_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS		    FALSE   	// True : Support PD flash-less process.
 	#define TI_65988_SET_PDR_WA         TRUE    	//
-	#define Sup_SRDY_Retry				TRUE
-	#define Sup_EPR_Change				TRUE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define Sup_SRDY_Retry				FALSE
+	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
@@ -603,15 +604,15 @@
 //-----------------------------------------------------------------------------
 // Other
 //-----------------------------------------------------------------------------
-#define SUPPORT_ADP_45W		TRUE	// Platform support 45W adapter
-#define SUPPORT_ADP_65W		TRUE	// Platform support 65W adapter
+#define SUPPORT_ADP_45W		FALSE	// Platform support 45W adapter
+#define SUPPORT_ADP_65W		FALSE	// Platform support 65W adapter
 #define SUPPORT_ADP_90W		FALSE	// Platform support 90W adapter
 #define SUPPORT_ADP_120W	FALSE	// Platform support 120W adapter
-#define SUPPORT_ADP_135W	FALSE	// Platform support 135W adapter
+#define SUPPORT_ADP_135W	TRUE	// Platform support 135W adapter
 #define SUPPORT_ADP_150W	FALSE	// Platform support 150W adapter
 #define SUPPORT_ADP_180W	FALSE	// Platform support 180W adapter
 #define SUPPORT_ADP_200W	FALSE	// Platform support 200W adapter
-#define SUPPORT_ADP_230W    FALSE	// Platform support 230W adapter
+#define SUPPORT_ADP_230W    TRUE	// Platform support 230W adapter
 #define SUPPORT_ADP_330W	FALSE	// Platform support 330W adapter
 
 #define SATColNum			5	// The Column Number of SmartAdapterTab

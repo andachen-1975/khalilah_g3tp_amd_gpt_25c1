@@ -3991,6 +3991,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
+		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
@@ -4016,6 +4017,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
+		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
@@ -4028,6 +4030,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
+		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
@@ -4165,6 +4168,12 @@ void OEM_MonitorUSBPS(void)
 				/* AC Mode */
 				if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
 				{
+					if (!Read_S55V())
+					{
+						S55V_ON();
+						DelayXms(5);
+					}
+
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 				}
 				else
@@ -4183,6 +4192,12 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
 					{
+						if (!Read_S55V())
+						{
+							S55V_ON();
+							DelayXms(5);
+						}
+
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 					}
 					else

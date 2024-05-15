@@ -603,6 +603,7 @@
 
 #define S55V_ON()               SET_MASK(GPDRJ,BIT(3))      /* 5VS5_ON HI	*/
 #define S55V_OFF()              CLEAR_MASK(GPDRJ,BIT(3))    /* 5VS5_ON LO	*/
+#define Read_S55V()             IS_MASK_SET(GPDRJ,BIT(3))	/* 5VS5_ON GPIO	*/
 
 #define TPM_S0I3_ON()  			/* TPM_S0I3 LO	*/
 #define TPM_S0I3_OFF()         	/* TPM_S0I3 HI	*/

@@ -83,7 +83,7 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #endif
 #if ((TYPEC_PD_SUPPORT) || (I2C_TRANSFER_TUNNEL_SUPPORT))
 	/* test PD flash tunnel function */
-	Test_host_Pd_tunnel();
+	//Test_host_Pd_tunnel();
 	/* PD flash tunnel function */
 	handle_i2c_tunnel();
 #endif

@@ -1160,6 +1160,45 @@ void PECI_ACTurboControlAlgorithm(void)
 		return;
 	}
 }
+#if 1
+const WORD DPL1_45WCPU_AC_TABLE[] =
+{
+	//step 	00    01   02   03   04   05   06   07
+	//===========================================//
+	65,  45,  45,  35,  25,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const WORD DPL2_45WCPU_AC_TABLE[] =
+{
+	//step 	00    01   02   03   04   05   06   07
+	//===========================================//
+	80,  80,  56,  45,  35,  10,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const WORD DPL4_45WCPU_AC_TABLE[] =
+{
+	//step 	00    01   02   03   04   05   06   07
+	//===========================================//
+	159, 159, 90,  70,  55,  10,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+
+const WORD DPL1_45WCPU_DC_TABLE[] =
+{
+	//step 00    01   02   03   04   05   06   07
+	//============================================
+	35,  30,  25,  25,  10,  10,  10,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const WORD DPL2_45WCPU_DC_TABLE[] =
+{
+	//step 	00    01   02   03   04   05   06   07
+	//===========================================//
+	45,  40,  35,  30,  10,  10,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const WORD DPL4_45WCPU_DC_TABLE[] =
+{
+	//step 	00    01   02   03   04   05   06   07
+	//===========================================//
+	105, 60,  55,  30,  10,  10,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+#endif
 
 // ADL-P/RPL 15W
 const WORD ADL_P_RPL_DPL1_15W_TABLE1_AC[]=
@@ -1340,58 +1379,10 @@ void TDP_DefaultSetting(void)
 			// AC mode!!
 			switch (u8Board_Id)
 			{
-			case RPL_CPU_RTK_PD_DIS:
-			case RPL_CPU_CC_LOGIC_DIS:
-				// RPL-U 15W DIS
-				PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_AC[0] << 3);
-				PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_AC[0] << 3);
-				PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_AC[0] << 3);
-				break;
-
-			case RPL_CPU_RTK_PD_UMA:
-			case RPL_CPU_CC_LOGIC_UMA:
-
-				/* RPL-U/RPL-P/RPL-H UMA */
-				switch (u8CPU_ID)
-				{
-				case RPL_H : /* RPL-H45W UMA*/
-				case RPL_P : /* RPL-H428 UMA*/
-					// RPL-P 28W UMA
-					PowerLimit1TDP = (ADL_P_RPL_DPL1_28W_TABLE1_AC[0] << 3);
-					PowerLimit2Max = (ADL_P_RPL_DPL2_28W_TABLE1_AC[0] << 3);
-					PowerLimit4Max = (ADL_P_RPL_DPL4_28W_TABLE1_AC[0] << 3);
-					break;
-
-				default :
-					// RPL-U 15W UMA
-					PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_AC[0] << 3);
-					PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_AC[0] << 3);
-					PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_AC[0] << 3);
-					break;
-				};
-
-				break;
-
-			case ADLN_CPU_6W_RTK_PD_UMA:
-			case ADLN_CPU_6W_CC_LOGIC_UMA:
-				// ADL-N 6W
-				PowerLimit1TDP = (ADL_N_DPL1_6W_TABLE1_AC[0] << 3);
-				PowerLimit2Max = (ADL_N_DPL2_6W_TABLE1_AC[0] << 3);
-				PowerLimit4Max = (ADL_N_DPL4_6W_TABLE1_AC[0] << 3);
-				break;
-
-			case ADLN_CPU_15W_RTK_PD_UMA:
-			case ADLN_CPU_15W_CC_LOGIC_UMA:
-				// ADL-N 15W
-				PowerLimit1TDP = (ADL_N_DPL1_15W_TABLE1_AC[0] << 3);
-				PowerLimit2Max = (ADL_N_DPL2_15W_TABLE1_AC[0] << 3);
-				PowerLimit4Max = (ADL_N_DPL4_15W_TABLE1_AC[0] << 3);
-				break;
-
 			default:
-				PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_AC[0] << 3);
-				PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_AC[0] << 3);
-				PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_AC[0] << 3);
+				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] << 3);
+				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] << 3);
+				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] << 3);
 				break;
 			}
 		}
@@ -1400,58 +1391,10 @@ void TDP_DefaultSetting(void)
 			// DC mode!!
 			switch (u8Board_Id)
 			{
-			case RPL_CPU_RTK_PD_DIS:
-			case RPL_CPU_CC_LOGIC_DIS:
-				// RPL-U 15W DIS
-				PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_DC[0] << 3);
-				PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_DC[0] << 3);
-				PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_DC[0] << 3);
-				break;
-
-			case RPL_CPU_RTK_PD_UMA:
-			case RPL_CPU_CC_LOGIC_UMA:
-
-				/* RPL-U/RPL-P/RPL-H UMA */
-				switch (u8CPU_ID)
-				{
-				case RPL_H : /* RPL-H45W UMA*/
-				case RPL_P : /* RPL-H428 UMA*/
-					// RPL-P 28W UMA
-					PowerLimit1TDP = (ADL_P_RPL_DPL1_28W_TABLE1_DC[0] << 3);
-					PowerLimit2Max = (ADL_P_RPL_DPL2_28W_TABLE1_DC[0] << 3);
-					PowerLimit4Max = (ADL_P_RPL_DPL4_28W_TABLE1_DC[0] << 3);
-					break;
-
-				default:
-					// RPL-U 15W UMA
-					PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_DC[0] << 3);
-					PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_DC[0] << 3);
-					PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_DC[0] << 3);
-					break;
-				};
-
-				break;
-
-			case ADLN_CPU_6W_RTK_PD_UMA:
-			case ADLN_CPU_6W_CC_LOGIC_UMA:
-				// ADL-N 6W
-				PowerLimit1TDP = (ADL_N_DPL1_6W_TABLE1_DC[0] << 3);
-				PowerLimit2Max = (ADL_N_DPL2_6W_TABLE1_DC[0] << 3);
-				PowerLimit4Max = (ADL_N_DPL4_6W_TABLE1_DC[0] << 3);
-				break;
-
-			case ADLN_CPU_15W_RTK_PD_UMA:
-			case ADLN_CPU_15W_CC_LOGIC_UMA:
-				// ADL-N 15W
-				PowerLimit1TDP = (ADL_N_DPL1_15W_TABLE1_DC[0] << 3);
-				PowerLimit2Max = (ADL_N_DPL2_15W_TABLE1_DC[0] << 3);
-				PowerLimit4Max = (ADL_N_DPL4_15W_TABLE1_DC[0] << 3);
-				break;
-
 			default:
-				PowerLimit1TDP = (ADL_P_RPL_DPL1_15W_TABLE1_DC[0] << 3);
-				PowerLimit2Max = (ADL_P_RPL_DPL2_15W_TABLE1_DC[0] << 3);
-				PowerLimit4Max = (ADL_P_RPL_DPL4_15W_TABLE1_DC[0] << 3);
+				PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[0] << 3);
+				PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[0] << 3);
+				PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[0] << 3);
 				break;
 			}
 		}
@@ -1464,58 +1407,10 @@ void TDP_DefaultSetting(void)
 			// AC mode!!
 			switch (u8Board_Id)
 			{
-			case RPL_CPU_RTK_PD_DIS:
-			case RPL_CPU_CC_LOGIC_DIS:
-				// RPL-U 15W DIS
-				PowerLimit1TDP = NonACPI_RPL_15W_AC_PL1Setting;
-				PowerLimit2Max = NonACPI_RPL_15W_AC_PL2Setting;
-				PowerLimit4Max = NonACPI_RPL_15W_AC_PL4Setting;
-				break;
-
-			case RPL_CPU_RTK_PD_UMA:
-			case RPL_CPU_CC_LOGIC_UMA:
-
-				/* RPL-U/RPL-P/RPL-H UMA */
-				switch (u8CPU_ID)
-				{
-				case RPL_H : /* RPL-H45W UMA*/
-				case RPL_P : /* RPL-H428 UMA*/
-					// RPL-P 28W UMA
-					PowerLimit1TDP = NonACPI_RPL_28W_AC_PL1Setting;
-					PowerLimit2Max = NonACPI_RPL_28W_AC_PL2Setting;
-					PowerLimit4Max = NonACPI_RPL_28W_AC_PL4Setting;
-					break;
-
-				default:
-					// RPL-U 15W UMA
-					PowerLimit1TDP = NonACPI_RPL_15W_AC_PL1Setting;
-					PowerLimit2Max = NonACPI_RPL_15W_AC_PL2Setting;
-					PowerLimit4Max = NonACPI_RPL_15W_AC_PL4Setting;
-					break;
-				};
-
-				break;
-
-			case ADLN_CPU_6W_RTK_PD_UMA:
-			case ADLN_CPU_6W_CC_LOGIC_UMA:
-				// ADL-N 6W
-				PowerLimit1TDP = NonACPI_ADL_6W_AC_PL1Setting;
-				PowerLimit2Max = NonACPI_ADL_6W_AC_PL2Setting;
-				PowerLimit4Max = NonACPI_ADL_6W_AC_PL4Setting;
-				break;
-
-			case ADLN_CPU_15W_RTK_PD_UMA:
-			case ADLN_CPU_15W_CC_LOGIC_UMA:
-				// ADL-N 15W
-				PowerLimit1TDP = NonACPI_ADL_15W_AC_PL1Setting;
-				PowerLimit2Max = NonACPI_ADL_15W_AC_PL2Setting;
-				PowerLimit4Max = NonACPI_ADL_15W_AC_PL4Setting;;
-				break;
-
 			default:
-				PowerLimit1TDP = (10*8);
-				PowerLimit2Max = (10*8);
-				PowerLimit4Max = (36*8);
+				PowerLimit1TDP = (35*8);
+				PowerLimit2Max = (45*8);
+				PowerLimit4Max = (159*8);
 				break;
 			}
 		}
@@ -1524,58 +1419,10 @@ void TDP_DefaultSetting(void)
 			// DC mode!!
 			switch (u8Board_Id)
 			{
-			case RPL_CPU_RTK_PD_DIS:
-			case RPL_CPU_CC_LOGIC_DIS:
-				// RPL-U 15W DIS
-				PowerLimit1TDP = NonACPI_RPL_15W_DC_PL1Setting;
-				PowerLimit2Max = NonACPI_RPL_15W_DC_PL2Setting;
-				PowerLimit4Max = NonACPI_RPL_15W_DC_PL4Setting;
-				break;
-
-			case RPL_CPU_RTK_PD_UMA:
-			case RPL_CPU_CC_LOGIC_UMA:
-
-				/* RPL-U/RPL-P/RPL-H UMA */
-				switch (u8CPU_ID)
-				{
-				case RPL_H : /* RPL-H45W UMA*/
-				case RPL_P : /* RPL-H428 UMA*/
-					// RPL-P 28W UMA
-					PowerLimit1TDP = NonACPI_RPL_28W_DC_PL1Setting;
-					PowerLimit2Max = NonACPI_RPL_28W_DC_PL2Setting;
-					PowerLimit4Max = NonACPI_RPL_28W_DC_PL4Setting;
-					break;
-
-				default:
-					// RPL-U 15W UMA
-					PowerLimit1TDP = NonACPI_RPL_15W_DC_PL1Setting;
-					PowerLimit2Max = NonACPI_RPL_15W_DC_PL2Setting;
-					PowerLimit4Max = NonACPI_RPL_15W_DC_PL4Setting;
-					break;
-				}
-
-				break;
-
-			case ADLN_CPU_6W_RTK_PD_UMA:
-			case ADLN_CPU_6W_CC_LOGIC_UMA:
-				// ADL-N 6W
-				PowerLimit1TDP = NonACPI_ADL_6W_DC_PL1Setting;
-				PowerLimit2Max = NonACPI_ADL_6W_DC_PL2Setting;
-				PowerLimit4Max = NonACPI_ADL_6W_DC_PL4Setting;
-				break;
-
-			case ADLN_CPU_15W_RTK_PD_UMA:
-			case ADLN_CPU_15W_CC_LOGIC_UMA:
-				// ADL-N 15W
-				PowerLimit1TDP = NonACPI_ADL_15W_DC_PL1Setting;
-				PowerLimit2Max = NonACPI_ADL_15W_DC_PL2Setting;
-				PowerLimit4Max = NonACPI_ADL_15W_DC_PL4Setting;;
-				break;
-
 			default:
-				PowerLimit1TDP = (10*8);
-				PowerLimit2Max = (10*8);
-				PowerLimit4Max = (36*8);
+				PowerLimit1TDP = (35*8);
+				PowerLimit2Max = (45*8);
+				PowerLimit4Max = (105*8);
 				break;
 			}
 		}
@@ -2554,58 +2401,10 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	{
 		switch (u8Board_Id)
 		{
-		case RPL_CPU_RTK_PD_DIS:
-		case RPL_CPU_CC_LOGIC_DIS:
-			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			break;
-
-		case RPL_CPU_RTK_PD_UMA:
-		case RPL_CPU_CC_LOGIC_UMA:
-
-			/* RPL-U/RPL-P/RPL-H UMA */
-			switch (u8CPU_ID)
-			{
-			case RPL_H : /* RPL-H45W UMA*/
-			case RPL_P : /* RPL-H428 UMA*/
-				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_AC[u8PowerState_Now] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_AC[u8PowerState_Now] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_AC[u8PowerState_Now] << 3);
-				break;
-
-			default:
-				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
-				break;
-			};
-
-			break;
-
-		case ADLN_CPU_6W_RTK_PD_UMA:
-		case ADLN_CPU_6W_CC_LOGIC_UMA:
-			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_AC[u8PowerState_Now] << 3);
-			break;
-
-		case ADLN_CPU_15W_RTK_PD_UMA:
-		case ADLN_CPU_15W_CC_LOGIC_UMA:
-			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			break;
-
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_AC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_AC[u8PowerState_Now] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
 			break;
 		}
 	}
@@ -2613,58 +2412,10 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	{
 		switch (u8Board_Id)
 		{
-		case RPL_CPU_RTK_PD_DIS:
-		case RPL_CPU_CC_LOGIC_DIS:
-			// RPL-U 15W DIS
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			break;
-
-		case RPL_CPU_RTK_PD_UMA:
-		case RPL_CPU_CC_LOGIC_UMA:
-
-			/* RPL-U/RPL-P/RPL-H UMA */
-			switch (u8CPU_ID)
-			{
-			case RPL_H : /* RPL-H45W UMA*/
-			case RPL_P : /* RPL-H428 UMA*/
-				// RPL-P 28W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_28W_TABLE1_DC[u8PowerState_Now] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_28W_TABLE1_DC[u8PowerState_Now] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_28W_TABLE1_DC[u8PowerState_Now] << 3);
-				break;
-
-			default:
-				// RPL-U 15W UMA
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
-				break;
-			};
-
-			break;
-
-		case ADLN_CPU_6W_RTK_PD_UMA:
-		case ADLN_CPU_6W_CC_LOGIC_UMA:
-			// ADL-N 6W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_6W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_6W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_6W_TABLE1_DC[u8PowerState_Now] << 3);
-			break;
-
-		case ADLN_CPU_15W_RTK_PD_UMA:
-		case ADLN_CPU_15W_CC_LOGIC_UMA:
-			// ADL-N 15W
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_N_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			break;
-
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL1_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL2_15W_TABLE1_DC[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (ADL_P_RPL_DPL4_15W_TABLE1_DC[u8PowerState_Now] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
 			break;
 		}
 	}

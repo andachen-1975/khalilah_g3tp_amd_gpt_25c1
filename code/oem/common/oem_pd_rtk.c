@@ -5477,7 +5477,6 @@ void RtkSetPDAltModeHighResolutionMode(void)
 
 #if (TYPEC_PD_TYPE)		//((TYPEC_PD_SUPPORT) && )
 
-	123
 #endif
 #endif
 

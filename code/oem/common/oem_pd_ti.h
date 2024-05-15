@@ -13,7 +13,7 @@
 #define OEM_PD_TI_H
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
-#define TI_PD1_SMB_ADDR     0x42	// 8-bit represent
+#define TI_PD1_SMB_ADDR     0x40	// 8-bit represent
 #define TI_PD2_SMB_ADDR     0x48	// 8-bit represent
 
 #define TPS65988_REG_TBTVID						0x00	// RO w/ Length 4-Byte
