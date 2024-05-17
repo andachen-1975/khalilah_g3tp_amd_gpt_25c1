@@ -140,7 +140,7 @@
 #define PLLFreqSetting09        0x09    // 48Mhz MHZ PLL frequency
 
 
-#define ProjectPLLSetting		PLLFreqSetting07
+#define ProjectPLLSetting		PLLFreqSetting03
 
 
 /****************************************************************************
