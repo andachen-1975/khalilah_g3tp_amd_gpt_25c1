@@ -1,7 +1,7 @@
 #ifndef OEM_LEDDRV_TLC59116_H
 #define OEM_LEDDRV_TLC59116_H
 
-#if LIGHTING_CONTROL
+#if (LIGHTING_CONTROL)
 	#define SmLed_Ch            SMbusCh5
 	//#define TLC_SMB_ADDR        0xC2 //Voodoo and X BARA/BARB
 	//#define TLC_SMB_ADDR1       0xC4 //X-BARC/BARD
@@ -70,6 +70,7 @@
 	extern void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue);
 	extern void TLC59116_New_Factory_4Zone_Control(void);
 	extern void TLC59116_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
+	extern void TLC59116_LedPwrOnAnimationColorSet(void);
 
 #endif
 #endif

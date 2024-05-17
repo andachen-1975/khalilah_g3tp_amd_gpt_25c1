@@ -160,8 +160,8 @@
 #define EC_256KB					1
 #define EC_CODE_SIZE				EC_256KB
 
-#define IS_EFLASH_256()		1	//(EC_CODE_SIZE == EC_256KB)
-//#define IS_EFLASH_128()		(EC_CODE_SIZE == EC_128KB)
+#define IS_EFLASH_256()				1//(EC_CODE_SIZE == EC_256KB)
+//#define IS_EFLASH_128()				(EC_CODE_SIZE == EC_128KB)
 
 
 #ifdef MIRROR_WRITEONCE_SUPPORT
@@ -334,11 +334,15 @@
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
+#define LIGHTING_CONTROL					FALSE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
 	//#define SUPPORT_LEDDRV_TLC59116
 	//#define SUPPORT_LEDDRV_NXP9955B
 	#define SUPPORT_LEDDRV_NCT7362
+	#define HP_4ZONE_PWRON_ANIMATION		TRUE
+	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
+#else
+	#define HP_4ZONE_PWRON_ANIMATION		FALSE
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */

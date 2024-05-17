@@ -16,15 +16,14 @@
 
 void NXP9955B_Led_Init(void)
 {
-	UINT8 u8Temp;
-	u8Temp = 0xA1;
+	UINT8 u8Temp = 0xA1;
 
-	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr) || IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))	// NEED TO CHECK 0430
+	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr) || IS_MASK_SET(u8KBLed_Event, CS_Leave_LED))	// NEED TO CHECK 0430
 	{
 		return;
 	}
 
-	if ((u8SKU_ID == OneZone_White)||(IS_MASK_SET(LED_Driver, NXP9955B_INIT)))
+	if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NXP9955B_INIT)))
 	{
 		return;
 	}
@@ -43,14 +42,14 @@ void NXP9955B_Led_Init(void)
 		return;
 	}
 
-#if HP_NEW_4ZONE_PWRON_LED
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation))
 	{
-		CLEAR_MASK(xLEDSpecialMode, LedPwrOn_Animation);
-		NXP9955B_FourZoneKBBL_Off();
+		CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		NXP9955B_LedWmiMode4Pattern(0);
 		NXP9955B_Led_On_Off(0xFF, 0xFF, 0xFF, 0xAA, 0xAA, 0xAA, 0x3F);	  /* set all channels on */
-		SET_MASK(xLEDSpecialMode, LedPwrOn_Animation);
+		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 		return;
 	}
 
@@ -80,10 +79,6 @@ void NXP9955B_Led_Init(void)
 		break;
 	}
 
-	//	if (!I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0))
-	//	{
-	//		CLEAR_MASK(LED_Driver, NXP9955B_INIT);
-	//	}
 	NXP9955B_Led_On_Off(0xFF, 0xFF, 0xFF, 0xAA, 0xAA, 0xAA, 0x3F);    /* set all channels on */
 }
 
@@ -173,9 +168,9 @@ void NXP9955B_OGH_Led_Task_4ZoneKBLighting(void)
 
 void NXP9955B_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3, UINT8 led4, UINT8 led5, UINT8 iref)
 {
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -188,7 +183,6 @@ void NXP9955B_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3, UINT8 l
 	bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_LEDOUT4, &led4, 0);
 	bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_LEDOUT5, &led5, 0);
 	bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_IREFALL, &iref, 0);
-	//======================================================================
 }
 /* BIOS will set wmi command ok bit5 after wmi called,
  * then EC will do the reload led color mode, once reloaded clear bit5.
@@ -204,9 +198,9 @@ void NXP9955B_LedWmiMode4Pattern(UINT8 percent)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -222,19 +216,40 @@ void NXP9955B_LedWmiMode4Pattern(UINT8 percent)
 		NXP9955B_UpdateRGB_OGHPatch(&RedColor2, &GreenColor2, &BlueColor2, &RedColor2, &GreenColor2, &BlueColor2);
 		NXP9955B_UpdateRGB_OGHPatch(&RedColor3, &GreenColor3, &BlueColor3, &RedColor3, &GreenColor3, &BlueColor3);
 #endif
-		I2C_WR_BUFFER[0] = 0x8A;
-		I2C_WR_BUFFER[1] = u8Red_Color0;		// PWM0 duty
-		I2C_WR_BUFFER[2] = u8Green_Color0;		// PWM1 duty
-		I2C_WR_BUFFER[3] = u8Blue_Color0;		// PWM2 duty
-		I2C_WR_BUFFER[4] = u8Red_Color1;		// PWM3 duty
-		I2C_WR_BUFFER[5] = u8Green_Color1;		// PWM4 duty
-		I2C_WR_BUFFER[6] = u8Blue_Color1;		// PWM5 duty
-		I2C_WR_BUFFER[7] = u8Red_Color2;		// PWM6 duty
-		I2C_WR_BUFFER[8] = u8Green_Color2;		// PWM7 duty
-		I2C_WR_BUFFER[9] = u8Blue_Color2;		// PWM8 duty
-		I2C_WR_BUFFER[10] =u8Red_Color3;		// PWM9 duty
-		I2C_WR_BUFFER[11] =u8Green_Color3;		// PWM10 duty
-		I2C_WR_BUFFER[12] =u8Blue_Color3;		// PWM11 duty
+
+		if (percent != 0)
+		{
+			I2C_WR_BUFFER[0] = 0x8A;
+			I2C_WR_BUFFER[1] = u8Red_Color0;		// PWM0 duty
+			I2C_WR_BUFFER[2] = u8Green_Color0;		// PWM1 duty
+			I2C_WR_BUFFER[3] = u8Blue_Color0;		// PWM2 duty
+			I2C_WR_BUFFER[4] = u8Red_Color1;		// PWM3 duty
+			I2C_WR_BUFFER[5] = u8Green_Color1;		// PWM4 duty
+			I2C_WR_BUFFER[6] = u8Blue_Color1;		// PWM5 duty
+			I2C_WR_BUFFER[7] = u8Red_Color2;		// PWM6 duty
+			I2C_WR_BUFFER[8] = u8Green_Color2;		// PWM7 duty
+			I2C_WR_BUFFER[9] = u8Blue_Color2;		// PWM8 duty
+			I2C_WR_BUFFER[10] = u8Red_Color3;		// PWM9 duty
+			I2C_WR_BUFFER[11] = u8Green_Color3;		// PWM10 duty
+			I2C_WR_BUFFER[12] = u8Blue_Color3;		// PWM11 duty
+		}
+		else
+		{
+			I2C_WR_BUFFER[0] = 0x8A;
+			I2C_WR_BUFFER[1] = 0x00;				// PWM0 duty
+			I2C_WR_BUFFER[2] = 0x00;				// PWM1 duty
+			I2C_WR_BUFFER[3] = 0x00;				// PWM2 duty
+			I2C_WR_BUFFER[4] = 0x00;				// PWM3 duty
+			I2C_WR_BUFFER[5] = 0x00;				// PWM4 duty
+			I2C_WR_BUFFER[6] = 0x00;				// PWM5 duty
+			I2C_WR_BUFFER[7] = 0x00;				// PWM6 duty
+			I2C_WR_BUFFER[8] = 0x00;				// PWM7 duty
+			I2C_WR_BUFFER[9] = 0x00;				// PWM8 duty
+			I2C_WR_BUFFER[10] = 0x00;				// PWM9 duty
+			I2C_WR_BUFFER[11] = 0x00;				// PWM10 duty
+			I2C_WR_BUFFER[12] = 0x00;				// PWM11 duty
+		}
+
 		I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, &I2C_WR_BUFFER[0], 0, 0);
 
 		/*
@@ -264,9 +279,9 @@ void NXP9955B_ClearAllLedBuffer(void)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -325,6 +340,36 @@ void NXP9955B_LedenterS3(void)
 	NXP9955B_ClearAllLedBuffer();
 }
 
+void NXP9955B_LedPwrOnAnimationColorSet(void)
+{
+	UINT8 bTemp;
+
+	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr))
+	{
+		return;
+	}
+
+	I2C_WR_BUFFER[0] = 0x8A;
+	I2C_WR_BUFFER[1] = LEDSpecialBuf[0].Color[0];
+	I2C_WR_BUFFER[2] = LEDSpecialBuf[0].Color[1];
+	I2C_WR_BUFFER[3] = LEDSpecialBuf[0].Color[2];
+	I2C_WR_BUFFER[4] = LEDSpecialBuf[1].Color[0];
+	I2C_WR_BUFFER[5] = LEDSpecialBuf[1].Color[1];
+	I2C_WR_BUFFER[6] = LEDSpecialBuf[1].Color[2];
+	I2C_WR_BUFFER[7] = LEDSpecialBuf[2].Color[0];
+	I2C_WR_BUFFER[8] = LEDSpecialBuf[2].Color[1];
+	I2C_WR_BUFFER[9] = LEDSpecialBuf[2].Color[2];
+	I2C_WR_BUFFER[10] = LEDSpecialBuf[3].Color[0];
+	I2C_WR_BUFFER[11] = LEDSpecialBuf[3].Color[1];
+	I2C_WR_BUFFER[12] = LEDSpecialBuf[3].Color[2];
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, &I2C_WR_BUFFER[0], 0, 0);
+	bTemp = 0xFF;
+
+	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
+	{
+	}
+}
+
 void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
 	UINT8 bTemp;
@@ -334,9 +379,9 @@ void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -356,7 +401,7 @@ void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	I2C_WR_BUFFER[10] = Red;    // PWM9 duty  R
 	I2C_WR_BUFFER[11] = Green;  // PWM10 duty G
 	I2C_WR_BUFFER[12] = Blue;   // PWM11 duty B
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, &I2C_WR_BUFFER[0], 0, 0);
 	bTemp = 0xFF;
 
 	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
@@ -366,16 +411,16 @@ void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 
 void NXP9955B_New_Factory_4Zone_Control(void)
 {
-	UINT8 Red, Green, Blue;
+	UINT8 Red, Green, Blue, bTemp;
 
 	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr))
 	{
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -384,26 +429,31 @@ void NXP9955B_New_Factory_4Zone_Control(void)
 	NXP9955B_ClearAllLedBuffer();
 	I2C_WR_BUFFER[0] = 0x8A;
 	// For Zone1 test
-	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
+	NXP9955B_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[1] = Red;     // PWM0 duty  R
 	I2C_WR_BUFFER[2] = Green;   // PWM1 duty  G
 	I2C_WR_BUFFER[3] = Blue;    // PWM2 duty  B
 	// For Zone2 test
-	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
+	NXP9955B_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[4] = Red;     // PWM3 duty  R
 	I2C_WR_BUFFER[5] = Green;   // PWM4 duty  G
 	I2C_WR_BUFFER[6] = Blue;    // PWM5 duty  B
 	// For Zone3 test
-	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
+	NXP9955B_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[7] = Red;     // PWM6 duty  R
 	I2C_WR_BUFFER[8] = Green;   // PWM7 duty  G
 	I2C_WR_BUFFER[9] = Blue;    // PWM8 duty  B
 	// For Zone4 test
-	NXP9955B_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
+	NXP9955B_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[10] = Red;    // PWM9 duty  R
 	I2C_WR_BUFFER[11] = Green;  // PWM10 duty G
 	I2C_WR_BUFFER[12] = Blue;   // PWM11 duty B
-	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR,13, &I2C_WR_BUFFER[0], 0, 0);
+	I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, &I2C_WR_BUFFER[0], 0, 0);
+	bTemp = 0xFF;
+
+	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
+	{
+	}
 }
 
 void NXP9955B_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue)

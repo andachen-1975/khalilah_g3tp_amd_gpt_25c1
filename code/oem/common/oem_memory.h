@@ -1171,19 +1171,12 @@ Bit-4 to 7 : manual mode
 #define mpm_numled            		BIT0	/* bit0 1 : Num Lock Led for factory test */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#if LIGHTING_CONTROL
-	#define Factory_LIGHT_LED_TEST		ECMEM_U8(ECRAM+0xC9)	/* VOODOO/X_Accent R/G/B */
-	//=================================================================================
-	#define Backlight4Zone_Red      	0x81
-	#define Backlight4Zone_Green    	0x82
-	#define Backlight4Zone_Blue     	0x84
-	#define BacklightPerKey_alloff		0x85
-	#define BacklightPerKey_allon		0x86
-
-	#define BacklightPerKey_Red      	0x81
-	#define BacklightPerKey_Green   	0x82
-	#define BacklightPerKey_Blue     	0x84
-#endif
+#define u8Mpm_KB_BL_Ctrl            ECMEM_U8(ECRAM+0xC9)
+#define mpm_KB_BL_Red               0x81
+#define mpm_KB_BL_Green             0x82
+#define mpm_KB_BL_Blue              0x84
+#define mpm_KB_BL_AllOff            0x85
+#define mpm_KB_BL_AllOn             0x86
 
 #define u8Host_CS_Flag 				ECMEM_U8(ECRAM+0xCA)
 #define u8Internal_CS_Flag 			ECMEM_U8(ECRAM+0xCB)
@@ -1741,14 +1734,14 @@ typedef struct _ANX_74xx_CTL
 /* ### 0x04F0 ~ 0x04FF ###
  * Keybaord Back-Light Control Variable
  */
-#define FourZoneKBBLMode1         	ECMEM_U8(OEMRAM4+0xF0)
-#define FourZoneKBBLMode2         	ECMEM_U8(OEMRAM4+0xF1)
-#define Backlight_Off           	0x00
-#define Backlight_Red           	0x01
-#define Backlight_Green         	0x02
-#define Backlight_Blue          	0x03
-#define Backlight_White         	0x04
-#define FourZoneKBBLTestMode        ECMEM_U8(OEMRAM4+0xF2)
+#define u8FourZoneKBBLMode1         ECMEM_U8(OEMRAM4+0xF0)
+#define u8FourZoneKBBLMode2         ECMEM_U8(OEMRAM4+0xF1)
+#define Backlight_Off               0x00
+#define Backlight_Red               0x01
+#define Backlight_Green             0x02
+#define Backlight_Blue              0x03
+#define Backlight_White             0x04
+#define u8FourZoneKBBLTestMode      ECMEM_U8(OEMRAM4+0xF2)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8MAX6958_Flag              ECMEM_U8(OEMRAM4+0xF3)
@@ -3400,7 +3393,6 @@ typedef struct _Msg_Out_Buf
 /* Free 0x0EB8 ~ 0x0EBF */
 #endif
 
-//#if (LIGHTING_CONTROL)
 /* Free 0x0EC0 ~ 0x0EC3 */
 #define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)
 #define u8FactoryLedTestG_Custom	ECMEM_U8(OEMRAME+0xC5)
@@ -4025,7 +4017,6 @@ typedef struct _EC_SMBus
 //  0x9300-0x93FF   OEM RAM 13
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*******************************************************************************
-#if (LIGHTING_CONTROL)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	LED_Driver					ECMEM_U8(OEMRAM13+0x00)
 #define TLC59116_INIT       		BIT0
@@ -4115,8 +4106,38 @@ typedef struct _ColorZone
 #define Voodoo_ColorMode      		ECMEM_U8(OEMRAM13+0x5B)
 #define Breathing_ColorMode   		ECMEM_U8(OEMRAM13+0x5C)
 #define ColorCycle_ColorMode  		ECMEM_U8(OEMRAM13+0x5D)
-#endif
-/* Free 0x135E ~ 0x13FF */
+/* Free 0x135E ~ 0x135F */
+
+/* ### 0x1360 ~ 0x138F ###
+ * HP 4 Zone Power On Animation
+ */
+typedef struct _RGB_Data
+{
+	UINT8 Color[3];
+} U_RGB_Data;
+
+typedef struct _Animation_Data
+{
+	U_RGB_Data Zone[4];
+} U_Animation_Data;
+
+#define uLEDSpecialBuf				(*((U_Animation_Data *)(OEMRAM13+0x60)))
+#define LEDSpecialBuf				uLEDSpecialBuf.Zone
+
+#define uLEDSpecialTargetBuf		(*((U_Animation_Data *)(OEMRAM13+0x70)))
+#define LEDSpecialTargetBuf			uLEDSpecialTargetBuf.Zone
+
+#define u8LEDSpecialMode			ECMEM_U8(OEMRAM13+0x80)
+#define LedPwrOn_Animation			BIT0
+#define LedLoadPwrOnDefault 		BIT1
+#define LedPwrOn_DelaySync			BIT2
+#define u8LEDSpecialModeDlyCnt		ECMEM_U8(OEMRAM13+0x81)
+#define u8LEDSpecialModeIndex		ECMEM_U8(OEMRAM13+0x82)
+#define u8LEDSpecialModeStep		ECMEM_U8(OEMRAM13+0x83)
+#define u8LEDSpecialModeTableSize	ECMEM_U8(OEMRAM13+0x84)
+#define u8LEDSpecialModeRunCnt		ECMEM_U8(OEMRAM13+0x85)
+
+/* Free 0x1390 ~ 0x13FF */
 
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

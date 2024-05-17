@@ -40,33 +40,6 @@ void KB_BL_4ZoneAddrScan(void)
 	}
 }
 
-
-
-void ClearLEDBuffer(void)
-{
-	switch (LED_Address)
-	{
-#ifdef SUPPORT_LEDDRV_TLC59116
-
-	case TLC59116_Addr :
-		TLC59116_ClearAllLedBuffer();
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NXP9955B
-
-	case NXP9955B_Addr :
-		NXP9955B_ClearAllLedBuffer();
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NCT7362
-
-	case NCT7362Y_Addr :
-		NCT7362_ClearAllLedBuffer();
-		break;
-#endif
-	}
-}
-
 /*
  * Keyboard LED driver IC power on initialize variables
  */
@@ -100,8 +73,57 @@ void KBLedPowerInit(void)
 	NCT7362_Initial_Data();
 #endif
 }
-/*
- */
+
+void ClearLEDBuffer(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_ClearAllLedBuffer();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_ClearAllLedBuffer();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_ClearAllLedBuffer();
+		break;
+#endif
+	}
+}
+
+void LedWmiModeReset(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_LedWmiModeReset();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_LedWmiModeReset();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_LedWmiModeReset();
+		break;
+#endif
+	}
+}
+
 void LedWmiMode4Pattern(UINT8 percent)
 {
 	switch (LED_Address)
@@ -179,30 +201,8 @@ void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
 
 void ExitFactoryFourZoneControl(void)
 {
-	switch (LED_Address)
-	{
-#ifdef SUPPORT_LEDDRV_TLC59116
-
-	case TLC59116_Addr :
-		TLC59116_ClearAllLedBuffer();
-		TLC59116_LedWmiModeReset();
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NXP9955B
-
-	case NXP9955B_Addr :
-		NXP9955B_ClearAllLedBuffer();
-		NXP9955B_LedWmiModeReset();
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NCT7362
-
-	case NCT7362Y_Addr :
-		NCT7362_ClearAllLedBuffer();
-		NCT7362_LedWmiModeReset();
-		break;
-#endif
-	}
+	ClearLEDBuffer();
+	LedWmiModeReset();
 }
 
 /*
@@ -260,4 +260,301 @@ void KBLedDrvManager(void)
 #endif
 	}
 }
+
+#if (HP_4ZONE_PWRON_ANIMATION)
+#define LED_DELAY_SYNC_T0		100
+#define LED_DELAY_SYNC_T1		50
+
+const Led_RGB PwrOnRGBZone0[] =		// Zone 0 (Right)
+{
+	{{ 255,  50,   0 }},
+	{{ 255,  10,  48 }},
+	{{ 191,  15, 250 }},
+	{{   0,  12, 245 }},
+	{{  15, 255, 120 }},
+	{{  21, 255,  10 }},
+	{{ 255, 255,  10 }},
+	{{ 255,  50,   0 }},
+};
+
+const Led_RGB PwrOnRGBZone1[] =		// Zone 1 (Mid)
+{
+	{{ 255,  15,   1 }},
+	{{ 255,   4,  94 }},
+	{{  90,   0, 255 }},
+	{{   0,  50, 150 }},
+	{{   0, 232,  61 }},
+	{{  28, 250,   0 }},
+	{{ 255, 180,   0 }},
+	{{ 255,  15,   1 }},
+};
+
+const Led_RGB PwrOnRGBZone2[] =		// Zone 2 (Left)
+{
+	{{ 255,   1,   1 }},
+	{{ 250,  15, 132 }},
+	{{  37,   0, 216 }},
+	{{  35, 142, 251 }},
+	{{  40, 255,  50 }},
+	{{  90, 255,   5 }},
+	{{ 255, 133,   0 }},
+	{{ 255,   1,   1 }},
+};
+
+const Led_RGB PwrOnRGBZone3[] =		// Zone 3 (WASD)
+{
+	{{ 255,  10,  22 }},
+	{{ 250,  15, 230 }},
+	{{   0,   0, 255 }},
+	{{  10, 255, 242 }},
+	{{  20, 255,   5 }},
+	{{ 155, 255,  10 }},
+	{{ 255,  50,   0 }},
+	{{ 255,  10,  22 }},
+};
+
+const UINT8 PwrOnLedFPS[8] =
+{
+	15,
+	15,
+	15,
+	15,
+	15,
+	15,
+	15,
+	10,
+};
+
+const Led_RGB *PwrOnRGBZone[] =
+{
+	PwrOnRGBZone0,
+	PwrOnRGBZone1,
+	PwrOnRGBZone2,
+	PwrOnRGBZone3,
+};
+
+void LedPwrOnAnimationColorSet(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_LedPwrOnAnimationColorSet();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_LedPwrOnAnimationColorSet();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_LedPwrOnAnimationColorSet();
+		break;
+#endif
+	}
+}
+
+void LedPwrOnDelaySyncDefaultInit(void)
+{
+	SET_MASK(u8LEDSpecialMode, LedPwrOn_DelaySync);
+	u8LEDSpecialModeDlyCnt = LED_DELAY_SYNC_T0;
+}
+
+void LedPwrOnDelaySyncDefaultRun(void)
+{
+	if (u8LEDSpecialModeDlyCnt)
+	{
+		u8LEDSpecialModeDlyCnt--;
+
+		if (u8LEDSpecialModeDlyCnt == LED_DELAY_SYNC_T1)
+		{
+			/* Set all off */
+			CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_DelaySync);
+			ClearLEDBuffer();
+			SET_MASK(u8LEDSpecialMode, LedPwrOn_DelaySync);
+		}
+
+		if (!u8LEDSpecialModeDlyCnt)
+		{
+			/* Restore LED settings */
+			CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_DelaySync);
+			//if (FourZoneKBBLTestMode)	// NEED TO CHECK 0517
+			//{
+			//	NewFactoryFourZoneControl();
+			//}
+			//else
+			{
+				LedWmiModeReset();
+			}
+		}
+	}
+}
+
+void LedPwrOnAnimationDefaultLoad(UINT8 TurnOnLED)
+{
+	/* Zone 0 */
+	LEDSpecialBuf[0].Color[0] = PwrOnRGBZone0[0].Color[0];
+	LEDSpecialBuf[0].Color[1] = PwrOnRGBZone0[0].Color[1];
+	LEDSpecialBuf[0].Color[2] = PwrOnRGBZone0[0].Color[2];
+	/* Zone 1 */
+	LEDSpecialBuf[1].Color[0] = PwrOnRGBZone1[0].Color[0];
+	LEDSpecialBuf[1].Color[1] = PwrOnRGBZone1[0].Color[1];
+	LEDSpecialBuf[1].Color[2] = PwrOnRGBZone1[0].Color[2];
+	/* Zone 2 */
+	LEDSpecialBuf[2].Color[0] = PwrOnRGBZone2[0].Color[0];
+	LEDSpecialBuf[2].Color[1] = PwrOnRGBZone2[0].Color[1];
+	LEDSpecialBuf[2].Color[2] = PwrOnRGBZone2[0].Color[2];
+	/* Zone 3 */
+	LEDSpecialBuf[3].Color[0] = PwrOnRGBZone3[0].Color[0];
+	LEDSpecialBuf[3].Color[1] = PwrOnRGBZone3[0].Color[1];
+	LEDSpecialBuf[3].Color[2] = PwrOnRGBZone3[0].Color[2];
+	SET_MASK(u8LEDSpecialMode, LedLoadPwrOnDefault);
+	u8LEDSpecialModeTableSize = sizeof(PwrOnRGBZone3)/sizeof(Led_RGB);
+	//u8LEDSpecialModeDlyCnt 	= 100;
+	u8LEDSpecialModeDlyCnt = 0;
+	u8LEDSpecialModeIndex = 0;
+	u8LEDSpecialModeStep = 0;
+
+	if (!TurnOnLED)
+	{
+		return;
+	}
+
+	LedPwrOnAnimationColorSet();
+}
+
+
+void LedPwrOnAnimationColorRun(void)
+{
+	UINT8 i,j;
+	UINT8 Frame = 0;
+	UINT16 TargetColor = 0;
+	UINT16 CurrentColor = 0;
+	UINT16 Delta = 0;
+	const Led_RGB *Temp_Zone;
+	const Led_RGB *TargetRGB;
+	const Led_RGB *CurrentRGB;
+	Frame = PwrOnLedFPS[u8LEDSpecialModeIndex];
+
+	if (IS_MASK_CLEAR(u8LEDSpecialMode, LedLoadPwrOnDefault))
+	{
+		LedPwrOnAnimationDefaultLoad(1);
+		return;
+	}
+
+	if (u8LEDSpecialModeDlyCnt)
+	{
+		u8LEDSpecialModeDlyCnt--;
+		return;
+	}
+
+	for (i = 0 ; i < 4; i++)	// Zone
+	{
+		Temp_Zone = PwrOnRGBZone[i];
+
+		if ((u8LEDSpecialModeIndex+1) >= u8LEDSpecialModeTableSize)
+		{
+			TargetRGB = &Temp_Zone[0];
+		}
+		else
+		{
+			TargetRGB = &Temp_Zone[u8LEDSpecialModeIndex+1];
+		}
+
+		CurrentRGB = &Temp_Zone[u8LEDSpecialModeIndex];
+
+		for (j = 0 ; j < 3 ; j++)	// RGB
+		{
+			CurrentColor = CurrentRGB->Color[j];
+			TargetColor = TargetRGB->Color[j];
+			LEDSpecialTargetBuf[i].Color[j] = TargetColor;
+
+			if (TargetColor >= CurrentColor)
+			{
+				Delta = TargetColor-CurrentColor;
+			}
+			else
+			{
+				Delta = CurrentColor-TargetColor;
+			}
+
+			if (u8LEDSpecialModeStep < Frame)
+			{
+				wTemp1 = (Delta*u8LEDSpecialModeStep)/Frame;
+
+				if (TargetColor >= CurrentColor)
+				{
+					LEDSpecialBuf[i].Color[j] = CurrentColor + wTemp1;
+				}
+				else
+				{
+					LEDSpecialBuf[i].Color[j] = CurrentColor - wTemp1;
+				}
+			}
+			else
+			{
+				LEDSpecialBuf[i].Color[j] = TargetColor;
+			}
+		}
+	}
+
+	//u8LEDSpecialModeDlyCnt = 4;
+	u8LEDSpecialModeDlyCnt = 3;
+	u8LEDSpecialModeStep++;
+
+	if (u8LEDSpecialModeStep>=Frame)
+	{
+		u8LEDSpecialModeStep = 0;
+		u8LEDSpecialModeIndex++;
+
+		if (u8LEDSpecialModeIndex >= u8LEDSpecialModeTableSize)
+		{
+			if (u8LEDSpecialModeRunCnt && IS_MASK_CLEAR(u8Sys_Ctrl1, acpi_os))
+			{
+				if (u8LEDSpecialModeRunCnt)
+				{
+					u8LEDSpecialModeRunCnt--;
+				}
+
+				LedPwrOnAnimationDefaultLoad(0);
+			}
+			else
+			{
+				/* End */
+				u8LEDSpecialModeRunCnt = 0;
+				u8LEDSpecialModeIndex = 0;
+				CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_Animation+LedLoadPwrOnDefault);
+				LedPwrOnDelaySyncDefaultInit();
+			}
+		}
+	}
+
+	LedPwrOnAnimationColorSet();
+}
+
+void FourZoneLed_SpecialCtrl(void)
+{
+	if ((u8SKU_ID != FourZone_RGB) || (LED_Init != Init_Done) || (!u8LEDSpecialMode))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation))
+	{
+		LedPwrOnAnimationColorRun();
+		return;
+	}
+
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_DelaySync))
+	{
+		LedPwrOnDelaySyncDefaultRun();
+		return;
+	}
+}
+
+#endif
 #endif

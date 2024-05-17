@@ -387,13 +387,13 @@ void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHE
 /*
  * LED control in factory mode
  */
-void Hook_Factory_LED_control(UINT8 Index)
+void Hook_Factory_LED_Control(UINT8 Index)
 {
-	if ((Index==0xC7)||(Index==0xC8))
+	if ((Index == 0xC7) || (Index == 0xC8))
 	{
-		if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+		if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 		{
-			if (u8Factory_LED_Store==0)
+			if (u8Factory_LED_Store == 0)
 			{
 				u8Factory_LED_Store = 0x80;
 				Hook_Save_LED_status();
@@ -421,7 +421,7 @@ void Hook_Save_LED_status(void)
 		u8Factory_LED_Store |= 0x08;
 	}
 
-	if (IS_MASK_SET(u8System_Flag1,kbled_status))
+	if (IS_MASK_SET(u8System_Flag1, kbled_status))
 	{
 		/* Keyboard backlight LED */
 		u8Factory_LED_Store |= 0x10;
@@ -450,7 +450,7 @@ void Hook_Restore_LED_status()
 void SetLedOverrideCtrl(void)
 {
 	/* Power LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_pwrled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_pwrled))
 	{
 		PWRLED1_ON();
 	}
@@ -460,28 +460,28 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* AC LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_acled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_acled))
 	{
 		AC_LED_ON();
 		BATLED1_OFF();
 	}
 
 	/* Charger LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_chgled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_chgled))
 	{
 		BATLED1_ON();
 		AC_LED_OFF();
 	}
 
 	/* Charger LED */
-	if ((u8Mpm_LED_flag1 & 0x06)==0)
+	if ((u8Mpm_LED_flag1 & 0x06) == 0)
 	{
 		BATLED1_OFF();
 		AC_LED_OFF();
 	}
 
 	/* CAP LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_capsled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_capsled))
 	{
 		CAPLED_ON();
 	}
@@ -491,7 +491,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* KB LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_kbled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_kbled))
 	{
 		KB_LED_ON();
 	}
@@ -501,7 +501,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Touchpad Disable LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_tpled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_tpled))
 	{
 		TP_LED_ON();
 	}
@@ -511,7 +511,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Fn-Shift LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_fnled))
+	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_fnled))
 	{
 		FNLK_LED_ON();
 	}
@@ -521,7 +521,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Number Lock LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag2,mpm_numled))
+	if (IS_MASK_SET(u8Mpm_LED_flag2, mpm_numled))
 	{
 		NUMLED_ON();
 	}
@@ -530,6 +530,86 @@ void SetLedOverrideCtrl(void)
 		NUMLED_OFF();
 	}
 }
+#if (LIGHTING_CONTROL)
+/*
+ * Keyboard backlight control in factory mode
+ */
+void Hook_Factory_KB_BL_Control(UINT8 Index)
+{
+	if (Index == 0xC9)
+	{
+		if (u8Mpm_KB_BL_Ctrl & 0x80)
+		{
+			SetKBBLOverrideCtrl();
+		}
+		else
+		{
+			ExitFactoryFourZoneControl();
+		}
+	}
+}
+
+/*
+ * control KB BL (4 zone/Perkey) from factory command
+ */
+void SetKBBLOverrideCtrl(void)
+{
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		switch (u8Mpm_KB_BL_Ctrl)
+		{
+		case mpm_KB_BL_Red:
+			FactoryFourZoneLightingControl(0xFF, 0x00, 0x00);
+			break;
+
+		case mpm_KB_BL_Green:
+			FactoryFourZoneLightingControl(0x00, 0xFF, 0x00);
+			break;
+
+		case mpm_KB_BL_Blue:
+			FactoryFourZoneLightingControl(0x00, 0x00, 0xFF);
+			break;
+
+		case mpm_KB_BL_AllOff:
+			FactoryFourZoneLightingControl(0x00, 0x00, 0x00);
+			break;;
+
+		case mpm_KB_BL_AllOn:
+			FactoryFourZoneLightingControl(0xFF, 0xFF, 0xFF);
+			break;;
+
+		default:
+			ExitFactoryFourZoneControl();
+			break;
+		}
+	}
+
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+	else if (u8SKU_ID == PerKey)
+	{
+		switch (u8Mpm_KB_BL_Ctrl)
+		{
+		case mpm_KB_BL_Red:
+			//MCUKB_backlihgtTestR();
+			break;
+
+		case mpm_KB_BL_Green:
+			//MCUKB_backlihgtTestG();
+			break;
+
+		case mpm_KB_BL_Blue:
+			//MCUKB_backlihgtTestB();
+			break;
+
+		default:
+			//MCUKB_backlihgtTestOFF();
+			break;
+		}
+	}
+
+#endif
+}
+#endif
 
 const UINT16 StorageModeLEDPattern[]=
 {

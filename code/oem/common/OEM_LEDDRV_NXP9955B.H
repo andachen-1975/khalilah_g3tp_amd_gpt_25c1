@@ -1,7 +1,7 @@
 #ifndef OEM_LEDDRV_NXP9955B_H
 #define OEM_LEDDRV_NXP9955B_H
 
-#if LIGHTING_CONTROL
+#if (LIGHTING_CONTROL)
 	#define SmLed_Ch            SMbusCh5
 	#define NXP_SMB_ADDR        0x02 //Voodoo and X-RAY R/G/B
 
@@ -48,9 +48,6 @@
 	#define StayHigh            0x02
 	#define High_Low            0x03
 
-#endif
-
-#if LIGHTING_CONTROL
 	extern void NXP9955B_OGH_Led_Task_Reload(void);
 	extern void NXP9955B_Initial_Data(void);
 	extern void NXP9955B_OGH_Led_Task_4ZoneKBLighting(void);
@@ -68,6 +65,6 @@
 
 	extern void NXP9955B_New_Factory_4Zone_Control(void);
 	extern void NXP9955B_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
-
+	extern void NXP9955B_LedPwrOnAnimationColorSet(void);
 #endif
 #endif

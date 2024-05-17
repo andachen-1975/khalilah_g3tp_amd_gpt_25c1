@@ -18,7 +18,7 @@ void TLC59116_Led_Init(void)
 {
 	UINT8 u8Temp = 0xA1;
 
-	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr) || IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))	// NEED TO CHECK 0430
+	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr) || IS_MASK_SET(u8KBLed_Event, CS_Leave_LED))	// NEED TO CHECK 0430
 	{
 		return;
 	}
@@ -42,14 +42,14 @@ void TLC59116_Led_Init(void)
 		return;
 	}
 
-#if HP_NEW_4ZONE_PWRON_LED
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation))
 	{
-		CLEAR_MASK(xLEDSpecialMode, LedPwrOn_Animation);
+		CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 		TLC59116_LedWmiMode4Pattern(0);
 		TLC59116_Led_On_Off(0xFF, 0xFF, 0xFF, 0xFF);    /* set all channels on */
-		SET_MASK(xLEDSpecialMode, LedPwrOn_Animation);
+		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 		return;
 	}
 
@@ -168,9 +168,9 @@ void TLC59116_OGH_Led_Task_4ZoneKBLighting(void)
 
 void TLC59116_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3)
 {
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -195,9 +195,9 @@ void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -268,7 +268,7 @@ void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 				percent = 100;
 			}
 
-			u8Temp_duty = (UINT16)((0xFF * percent) / 100);
+			u8Temp_duty = (UINT16)((0xFF * percent)/100);
 
 			if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &u8Temp_duty, 0))
 			{
@@ -284,9 +284,9 @@ void TLC59116_ClearAllLedBuffer(void)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -309,7 +309,7 @@ void TLC59116_ClearAllLedBuffer(void)
 	I2C_WR_BUFFER[14] = 0x00;    // PWM13 duty
 	I2C_WR_BUFFER[15] = 0x00;    // PWM14 duty
 	I2C_WR_BUFFER[16] = 0x00;    // PWM15 duty
-	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR,17, &I2C_WR_BUFFER[0], 0, 0);
+	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &I2C_WR_BUFFER[0], 0, 0);
 }
 
 void TLC59116_LedWmiModeReset(void)
@@ -349,6 +349,40 @@ void TLC59116_LedenterS3(void)
 	TLC59116_ClearAllLedBuffer();
 }
 
+void TLC59116_LedPwrOnAnimationColorSet(void)
+{
+	UINT8 bTemp;
+
+	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
+	{
+		return;
+	}
+
+	I2C_WR_BUFFER[0] = 0xA2;
+	I2C_WR_BUFFER[1] = LEDSpecialBuf[0].Color[0];
+	I2C_WR_BUFFER[2] = LEDSpecialBuf[0].Color[1];
+	I2C_WR_BUFFER[3] = LEDSpecialBuf[0].Color[2];
+	I2C_WR_BUFFER[4] = LEDSpecialBuf[1].Color[0];
+	I2C_WR_BUFFER[5] = LEDSpecialBuf[1].Color[1];
+	I2C_WR_BUFFER[6] = LEDSpecialBuf[1].Color[2];
+	I2C_WR_BUFFER[7] = LEDSpecialBuf[2].Color[0];
+	I2C_WR_BUFFER[8] = LEDSpecialBuf[2].Color[1];
+	I2C_WR_BUFFER[9] = LEDSpecialBuf[2].Color[2];
+	I2C_WR_BUFFER[10] = LEDSpecialBuf[3].Color[0];
+	I2C_WR_BUFFER[11] = LEDSpecialBuf[3].Color[1];
+	I2C_WR_BUFFER[12] = LEDSpecialBuf[3].Color[2];
+	I2C_WR_BUFFER[13] = 0x00;
+	I2C_WR_BUFFER[14] = 0x00;
+	I2C_WR_BUFFER[15] = 0x00;
+	I2C_WR_BUFFER[16] = 0x00;
+	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &I2C_WR_BUFFER[0], 0, 0);
+	bTemp = 0xFF;
+
+	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
+	{
+	}
+}
+
 void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
 	UINT8 bTemp;
@@ -358,9 +392,9 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -384,7 +418,7 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	I2C_WR_BUFFER[14] = Green;  // PWM13 duty G
 	I2C_WR_BUFFER[15] = Blue;   // PWM14 duty B
 	I2C_WR_BUFFER[16] = Red;    // PWM15 duty R
-	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR,17, &I2C_WR_BUFFER[0], 0, 0);
+	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &I2C_WR_BUFFER[0], 0, 0);
 	bTemp = 0xFF;
 
 	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
@@ -394,16 +428,16 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 
 void TLC59116_New_Factory_4Zone_Control(void)
 {
-	UINT8 Red, Green, Blue;
+	UINT8 Red, Green, Blue, bTemp;
 
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
 	{
 		return;
 	}
 
-#if (HP_NEW_4ZONE_PWRON_LED)
+#if (HP_4ZONE_PWRON_ANIMATION)
 
-	if (IS_MASK_SET(xLEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation|LedPwrOn_DelaySync))
 	{
 		return;
 	}
@@ -412,22 +446,22 @@ void TLC59116_New_Factory_4Zone_Control(void)
 	TLC59116_ClearAllLedBuffer();
 	I2C_WR_BUFFER[0] = 0xA2;
 	// For Zone1 test
-	TLC59116_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
+	TLC59116_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode1 & 0x0F), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[1] = Red;     // PWM0 duty  R
 	I2C_WR_BUFFER[2] = Green;   // PWM1 duty  G
 	I2C_WR_BUFFER[3] = Blue;    // PWM2 duty  B
 	// For Zone2 test
-	TLC59116_Get_4Zone_KBBL_RGB((FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
+	TLC59116_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode1 >> 4), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[4] = Red;     // PWM3 duty  R
 	I2C_WR_BUFFER[5] = Green;   // PWM4 duty  G
 	I2C_WR_BUFFER[6] = Blue;    // PWM5 duty  B
 	// For Zone3 test
-	TLC59116_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
+	TLC59116_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode2 & 0x0F), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[7] = Red;     // PWM6 duty  R
 	I2C_WR_BUFFER[8] = Green;   // PWM7 duty  G
 	I2C_WR_BUFFER[9] = Blue;    // PWM8 duty  B
 	// For Zone4 test
-	TLC59116_Get_4Zone_KBBL_RGB((FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
+	TLC59116_Get_4Zone_KBBL_RGB((u8FourZoneKBBLMode2 >> 4), &Red, &Green, &Blue);
 	I2C_WR_BUFFER[10] = Red;    // PWM9 duty  R
 	I2C_WR_BUFFER[11] = Green;  // PWM10 duty G
 	I2C_WR_BUFFER[12] = Blue;   // PWM11 duty B
@@ -435,7 +469,12 @@ void TLC59116_New_Factory_4Zone_Control(void)
 	I2C_WR_BUFFER[14] = 0;      // PWM13 duty G
 	I2C_WR_BUFFER[15] = 0;      // PWM14 duty B
 	I2C_WR_BUFFER[16] = 0;      // PWM15 duty R
-	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR,17, &I2C_WR_BUFFER[0], 0, 0);
+	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &I2C_WR_BUFFER[0], 0, 0);
+	bTemp = 0xFF;
+
+	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
+	{
+	}
 }
 
 void TLC59116_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue)

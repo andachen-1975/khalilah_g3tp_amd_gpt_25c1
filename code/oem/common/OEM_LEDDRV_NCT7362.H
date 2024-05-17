@@ -1,7 +1,7 @@
 #ifndef OEM_LEDDRV_NCT7362_H
 #define OEM_LEDDRV_NCT7362_H
 
-#if LIGHTING_CONTROL
+#if (LIGHTING_CONTROL)
 	#define SmLed_Ch						SMbusCh5
 	#define NCT7362_SMB_ADDR				0x46
 	//ADDRESS: AD0 : 0  AD1: 0  AD2: 1
@@ -519,5 +519,6 @@
 	extern void NCT7362_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue);
 	extern void NCT7362_New_Factory_4Zone_Control(void);
 	extern void NCT7362_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue);
+	extern void NCT7362_LedPwrOnAnimationColorSet(void);
 #endif
 #endif

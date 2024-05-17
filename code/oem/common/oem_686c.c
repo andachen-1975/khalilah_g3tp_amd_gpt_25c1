@@ -710,7 +710,10 @@ void PM2_Cmd_81Data(void)
 #if (EC_ACPI_WR_HOOK_SUPPORT)
 		PM2WriteECRamSpecialFunc(Tmp_XPntr);
 #endif
-		Hook_Factory_LED_control(PM2Data[1]);
+		Hook_Factory_LED_Control(PM2Data[1]);
+#if (LIGHTING_CONTROL)
+		Hook_Factory_KB_BL_Control(PM2Data[1]);
+#endif
 	}
 }
 
@@ -1679,6 +1682,56 @@ void PM2_Cmd_F0Data(void)
 }
 #endif
 
+#if (LIGHTING_CONTROL)
+void PM2_Cmd_F1(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_F1Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		u8FourZoneKBBLMode1 = PM2Data[0];		/* Color setting for Zone1 and Zone2 */
+	}
+}
+
+void PM2_Cmd_F2(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_F2Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		u8FourZoneKBBLMode2 = PM2Data[0];		/* Color setting for Zone3 and Zone4 */
+	}
+}
+
+void PM2_Cmd_F3(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_F3Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		u8FourZoneKBBLTestMode = PM2Data[0];
+
+		if (u8FourZoneKBBLTestMode)
+		{
+			NewFactoryFourZoneControl();
+		}
+		else
+		{
+			ExitFactoryFourZoneControl();
+		}
+	}
+}
+#endif
+
 /*
  * The function of debuging 68 port
  */
@@ -1801,6 +1854,20 @@ void Hook_68Port(UINT8 pPM2Cmd)
 
 	case 0xF0:
 		PM2_Cmd_F0Data();
+		break;
+#endif
+#if (LIGHTING_CONTROL)
+
+	case 0xF1:
+		PM2_Cmd_F1Data();
+		break;
+
+	case 0xF2:
+		PM2_Cmd_F2Data();
+		break;
+
+	case 0xF3:
+		PM2_Cmd_F3Data();
 		break;
 #endif
 
@@ -2113,6 +2180,20 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xF0:
 		PM2_Cmd_F0();
+		break;
+#endif
+#if (LIGHTING_CONTROL)
+
+	case 0xF1:
+		PM2_Cmd_F1();
+		break;
+
+	case 0xF2:
+		PM2_Cmd_F2();
+		break;
+
+	case 0xF3:
+		PM2_Cmd_F3();
 		break;
 #endif
 

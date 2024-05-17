@@ -21,12 +21,20 @@ typedef struct Led_4Zonestruct
 #define CountValue   				1
 #define Increment_individual		0xA0
 
-extern void ClearLEDBuffer(void);
+typedef struct Led_RGB_S
+{
+	UINT8 Color[3];
+} Led_RGB;
+
 extern void KBLedPowerInit(void);
+extern void ClearLEDBuffer(void);
+extern void LedWmiModeReset(void);
 extern void LedWmiMode4Pattern(UINT8 percent);
 extern void NewFactoryFourZoneControl(void);
 extern void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue);
 extern void KBLedDrvManager(void);
 extern void ExitFactoryFourZoneControl(void);
-
+#if (HP_4ZONE_PWRON_ANIMATION)
+	extern void FourZoneLed_SpecialCtrl(void);
+#endif
 #endif

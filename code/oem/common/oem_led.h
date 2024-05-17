@@ -49,7 +49,8 @@
  *---------------------------------------------------------------------------*/
 extern void OEM_Write_Leds(UINT8 data_byte);
 extern void SystemLedManager(void);
-extern void Hook_Factory_LED_control(UINT8 Index);
+extern void Hook_Factory_LED_Control(UINT8 Index);
+extern void Hook_Factory_KB_BL_Control(UINT8 Index);
 extern void SetKBLedTimeoutState(void);
 extern void Hook_Save_LED_status(void);
 extern void Hook_Restore_LED_status(void);
@@ -59,6 +60,7 @@ extern void EnterKBLedFullOnState(void);
 extern void Set_KBLED_PWM(void);
 extern void Check_2C18_KBLED_Status(void);
 extern void SetLedOverrideCtrl(void);
+extern void SetKBBLOverrideCtrl(void);
 extern void ProcessShipStorageModeLED(void);
 extern void TurnOnAllLED(void);
 extern void TurnOffAllLED(void);

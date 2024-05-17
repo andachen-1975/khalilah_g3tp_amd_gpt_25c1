@@ -1424,6 +1424,19 @@ UINT8 S5_S0Variable(void)
 
 #endif
 	GetKBBL_SKU_ID();
+#if (HP_4ZONE_PWRON_ANIMATION)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		CLEAR_MASK(u8LEDSpecialMode, LedLoadPwrOnDefault);
+	}
+
+#endif
+	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red));	// Default Zone1 = Red, Zone2 = Green
+	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
+	u8FourZoneKBBLTestMode = 0;
 	return 1;
 }
 
@@ -1539,6 +1552,8 @@ void OEM_S0_SXCommVar(void)
 	u8Ship_Mode_HotKey = 0;
 	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
+	u8Mpm_LED_flag2 = 0;
+	u8Mpm_KB_BL_Ctrl = 0;
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
@@ -2958,6 +2973,28 @@ void Hook_LPCRST(void)
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
 #endif
+#if (HP_4ZONE_PWRON_ANIMATION)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
+		{
+			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+			CLEAR_MASK(u8LEDSpecialMode, LedLoadPwrOnDefault);
+		}
+		else
+		{
+			//still run ,need add cun +1	?
+			//u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES+1;
+			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+		}
+	}
+
+#endif
+	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red)); 	// Default Zone1 = Red, Zone2 = Green
+	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
+	u8FourZoneKBBLTestMode = 0;
 }
 
 /*

@@ -328,6 +328,9 @@ void DelayTask10ms(void)
  */
 void Hook_Timer10msEventB(void)		// [CHECKED]
 {
+#if (HP_4ZONE_PWRON_ANIMATION)
+	FourZoneLed_SpecialCtrl();
+#endif
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel2();
 #endif
