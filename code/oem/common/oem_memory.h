@@ -3329,14 +3329,14 @@ typedef struct _PFT_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _PECI_PL_Data
 {
-	UINT8 u8WPL1_Buf[8];      		/* [0x97:0x90] - PECI_WPL1_Buffer[4] */
-	UINT8 u8WPL2_Buf[8];      		/* [0x9F:0x98] - PECI_WPL2_Buffer[4] */
-	UINT8 u8WPL4_Buf[8];      		/* [0xA7:0xA0] - PECI_WPL4_Buffer[4] */
+	UINT16 u16WPL1_Buf[4];      		/* [0x97:0x90] - PECI_WPL1_Buffer[4] */
+	UINT16 u16WPL2_Buf[4];      		/* [0x9F:0x98] - PECI_WPL2_Buffer[4] */
+	UINT16 u16WPL4_Buf[4];      		/* [0xA7:0xA0] - PECI_WPL4_Buffer[4] */
 } U_PECI_PL_Data;
 #define uPECI_PL_Data           	(*((U_PECI_PL_Data *)(OEMRAME+0x90)))
-#define PECI_WPL1_Buffer     		uPECI_PL_Data.u8WPL1_Buf
-#define PECI_WPL2_Buffer      		uPECI_PL_Data.u8WPL2_Buf
-#define PECI_WPL4_Buffer      		uPECI_PL_Data.u8WPL4_Buf
+#define PECI_WPL1_Buffer     		uPECI_PL_Data.u16WPL1_Buf
+#define PECI_WPL2_Buffer      		uPECI_PL_Data.u16WPL2_Buf
+#define PECI_WPL4_Buffer      		uPECI_PL_Data.u16WPL4_Buf
 #define PECI_OCP_Buffer_Index           0
 #define PECI_ThermistorDPF_Buffer_Index 1
 #define PECI_OMC_Buffer_Index           2

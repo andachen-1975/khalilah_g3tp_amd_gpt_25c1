@@ -820,7 +820,6 @@ void __attribute__((section(".core_flash_reset_immu"))) flash_update_loop(void)
 void Do_SPI_Write_Status(BYTE statusvalue)
 {
 	SPIWriteStatus = statusvalue;
-
 	/* eflash >256 k , write unlock status need 2 bytes*/
 	//if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
 	//{

@@ -581,15 +581,15 @@
 // Power sequnce
 //------------------------------------------------------------------------------
 #define DNBSWON_ON()            GPCRD1=OUTPUT; CLEAR_MASK(GPDRD,BIT(1))     /* DNBSWON#	LO	*/
-#define DNBSWON_OFF()           GPCRD1=INPUT;                               /* DNBSWON# HI	*/
+#define DNBSWON_OFF()           GPCRD1=INPUT                                /* DNBSWON# HI	*/
 
 #define RSMRST_ON()             CLEAR_MASK(GPDRG,BIT(6)) 	/* RSMRST# LO	*/
 #define RSMRST_OFF()            SET_MASK(GPDRG,BIT(6))      /* RSMRST# HI	*/
 #define RSMRST_CTRL             GPCRG6                      /* RSMRST# GPIO	*/
 #define IS_RSMRST_HI()          IS_MASK_SET(GPDRG,BIT(6))   /* RSMRST# is HI 	*/
 
-#define S5_ON()                 SET_MASK(GPDRG,BIT(2));     /* S5_ON	*/
-#define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2));   /* S5_ON	*/
+#define S5_ON()                 SET_MASK(GPDRG,BIT(2))      /* S5_ON	*/
+#define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2))    /* S5_ON	*/
 #define S5_ON_CTRL              GPCRG2                      /* S5_ON GPIO	*/
 
 #define DSW_ON_EN()
@@ -611,7 +611,7 @@
 #define EN_5VDDR_USM_ON()		SET_MASK(GPDRF,BIT(1))		/* EN_5VDDR_USM HI	*/
 #define EN_5VDDR_USM_OFF()		CLEAR_MASK(GPDRF,BIT(1))	/* EN_5VDDR_USM LO	*/
 
-#define ACPRESENT_ON()          GPCRH6=INPUT;                               /* AC_PRESENT_EC HI	*/
+#define ACPRESENT_ON()          GPCRH6=INPUT                                /* AC_PRESENT_EC HI	*/
 #define ACPRESENT_OFF()         GPCRH6=OUTPUT; CLEAR_MASK(GPDRH,BIT(6))     /* AC_PRESENT_EC LO	*/
 
 #if (DEBUG_DISABLE_ALL_PROTECT)
@@ -681,11 +681,11 @@
 //-----------------------------------------------------------------------------
 
 #if (DEBUG_DISABLE_ALL_PROTECT)
-	#define GPU_PROCHOT_ON()    GPCRF4=INPUT;                               /* DGPU_PROCHOT_EC# HI	*/
-	#define GPU_PROCHOT_OFF()   GPCRF4=INPUT;                               /* DGPU_PROCHOT_EC# HI	*/
+	#define GPU_PROCHOT_ON()    GPCRF4=INPUT                                /* DGPU_PROCHOT_EC# HI	*/
+	#define GPU_PROCHOT_OFF()   GPCRF4=INPUT                                /* DGPU_PROCHOT_EC# HI	*/
 #else
-	#define GPU_PROCHOT_ON()    GPCRF4=OUTPUT; CLEAR_MASK(GPDRF,BIT(4));	/* DGPU_PROCHOT_EC# LO	*/
-	#define GPU_PROCHOT_OFF()   GPCRF4=INPUT;                               /* DGPU_PROCHOT_EC# HI	*/
+	#define GPU_PROCHOT_ON()    GPCRF4=OUTPUT; CLEAR_MASK(GPDRF,BIT(4))     /* DGPU_PROCHOT_EC# LO	*/
+	#define GPU_PROCHOT_OFF()   GPCRF4=INPUT                                /* DGPU_PROCHOT_EC# HI	*/
 #endif
 
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5))      /* GPU_FW_ON HI	*/
@@ -752,8 +752,8 @@
 #define LAN_POWER_ON()			IO_LAN_PWR_ON()
 #define LAN_POWER_OFF()			IO_LAN_PWR_OFF()
 
-#define LID_CONTROL_Close()     GPCRJ5=OUTPUT; CLEAR_MASK(GPDRJ,BIT(5));    /* EMU_LID LO	*/
-#define LID_CONTROL_Open()      GPCRJ5=PORTJ5_CTRL;                         /* EMU_LID HI	*/
+#define LID_CONTROL_Close()     GPCRJ5=OUTPUT; CLEAR_MASK(GPDRJ,BIT(5))     /* EMU_LID LO	*/
+#define LID_CONTROL_Open()      GPCRJ5=PORTJ5_CTRL                          /* EMU_LID HI	*/
 
 #define PCI_SERR_ON()           CLEAR_MASK(GPDRH,BIT(5))     	/* PCI_SERR#	*/
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
@@ -763,7 +763,7 @@
 #define TS_PWR_OFF()            /* TS_PWR_OFF LO	*/
 
 #define TP_DISABLE_ON()			GPCRJ4=OUTPUT; CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
-#define TP_DISABLE_OFF()		GPCRJ4=INPUT; SET_MASK(GPDRJ,BIT(4));       /* TP DISABLE HI	*/
+#define TP_DISABLE_OFF()		GPCRJ4=INPUT; SET_MASK(GPDRJ,BIT(4))        /* TP DISABLE HI	*/
 #define TP_EN_CTRL				GPCRJ4
 
 #define ShipMode_On()           SET_MASK(GPDRC,BIT(0))			/* BATSHHIP HI	*/
@@ -893,47 +893,47 @@
 #endif
 
 #if (IO830x_SUPPORT)
-	#define Read_IOAlert()			IS_MASK_CLEAR(GPDRB,BIT(0))		/* IO_INT#			*/
+	#define Read_IOAlert()			IS_MASK_CLEAR(GPDRB,BIT(0))     /* IO_INT#			*/
 
-	#define IO_RstOn()				GPCRH0=OUTPUT; CLEAR_MASK(GPDRH,BIT(0));	/* IO_RST#	*/
-	#define IO_RstOff() 			GPCRH0=INPUT;								/* IO_RST#	*/
+	#define IO_RstOn()				GPCRH0=OUTPUT; CLEAR_MASK(GPDRH,BIT(0))     /* IO_RST#	*/
+	#define IO_RstOff() 			GPCRH0=INPUT                                /* IO_RST#	*/
 
 	/* Group C */
-	#define IO_SYSRSTB_ON()			SET_MASK(IO_GPDRC,BIT(0));		/* SYSRSTB_R HI		*/
-	#define IO_SYSRSTB_OFF() 		CLEAR_MASK(IO_GPDRC,BIT(0));	/* SYSRSTB_R LO		*/
+	#define IO_SYSRSTB_ON()			SET_MASK(IO_GPDRC,BIT(0))       /* SYSRSTB_R HI		*/
+	#define IO_SYSRSTB_OFF() 		CLEAR_MASK(IO_GPDRC,BIT(0))     /* SYSRSTB_R LO		*/
 
-	#define IO_ULL_EN_ON()			SET_MASK(IO_GPDRC,BIT(1));		/* ULL_EN HI		*/
-	#define IO_ULL_EN_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1));	/* ULL_EN LO		*/
+	#define IO_ULL_EN_ON()			SET_MASK(IO_GPDRC,BIT(1))       /* ULL_EN HI		*/
+	#define IO_ULL_EN_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1))     /* ULL_EN LO		*/
 
-	#define IO_LCD_OD_ON()			SET_MASK(IO_GPDRC,BIT(2));		/* LCD_OD HI		*/
-	#define IO_LCD_OD_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2));	/* LCD_OD LO		*/
+	#define IO_LCD_OD_ON()			SET_MASK(IO_GPDRC,BIT(2))       /* LCD_OD HI		*/
+	#define IO_LCD_OD_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2))     /* LCD_OD LO		*/
 
-	#define IO_EN_PWM_MUX_ON()		SET_MASK(IO_GPDRC,BIT(3));		/* EN_PWM_MUX HI	*/
-	#define IO_EN_PWM_MUX_OFF()		CLEAR_MASK(IO_GPDRC,BIT(3));	/* EN_PWM_MUX LO	*/
+	#define IO_EN_PWM_MUX_ON()		SET_MASK(IO_GPDRC,BIT(3))       /* EN_PWM_MUX HI	*/
+	#define IO_EN_PWM_MUX_OFF()		CLEAR_MASK(IO_GPDRC,BIT(3))     /* EN_PWM_MUX LO	*/
 
 	/* Group E */
-	#define IO_EC_BKOFF_ON()		SET_MASK(IO_GPDRE,BIT(0));		/* EC_BKOFF HI		*/
-	#define IO_EC_BKOFF_OFF()		CLEAR_MASK(IO_GPDRE,BIT(0));	/* EC_BKOFF LO		*/
+	#define IO_EC_BKOFF_ON()		SET_MASK(IO_GPDRE,BIT(0))       /* EC_BKOFF HI		*/
+	#define IO_EC_BKOFF_OFF()		CLEAR_MASK(IO_GPDRE,BIT(0))     /* EC_BKOFF LO		*/
 
-	#define IO_MUX_CNTL_BIOS_ON()	SET_MASK(IO_GPDRE,BIT(2));		/* MUX_CNTL_EC HI	*/
-	#define IO_MUX_CNTL_BIOS_OFF()	CLEAR_MASK(IO_GPDRE,BIT(2));	/* MUX_CNTL_EC LO	*/
+	#define IO_MUX_CNTL_BIOS_ON()	SET_MASK(IO_GPDRE,BIT(2))       /* MUX_CNTL_EC HI	*/
+	#define IO_MUX_CNTL_BIOS_OFF()	CLEAR_MASK(IO_GPDRE,BIT(2))     /* MUX_CNTL_EC LO	*/
 
-	#define IO_PANEL_RESET_ON()		CLEAR_MASK(IO_GPDRE,BIT(3));	/* PANEL_RESET LO	*/
-	#define IO_PANEL_RESET_OFF()	SET_MASK(IO_GPDRE,BIT(3));		/* PANEL_RESET OFF	*/
+	#define IO_PANEL_RESET_ON()		CLEAR_MASK(IO_GPDRE,BIT(3))     /* PANEL_RESET LO	*/
+	#define IO_PANEL_RESET_OFF()	SET_MASK(IO_GPDRE,BIT(3))       /* PANEL_RESET OFF	*/
 
-	#define IO_CAPSLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4));		/* CAPS_LOCK_LED# LO		*/
-	#define IO_CAPSLED_OFF()		SET_MASK(IO_GPDRE,BIT(4));			/* CAPS_LOCK_LED# HI		*/
-	#define IO_CAPLED_INVERSE()		INVERSE_REG_MASK(IO_GPDRE,BIT(4));	/* CAPS_LOCK_LED# TOGGLE	*/
-	#define IS_IO_CAPLED_ON()		IS_MASK_CLEAR(IO_GPDRE,BIT(4));
+	#define IO_CAPSLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4))         /* CAPS_LOCK_LED# LO		*/
+	#define IO_CAPSLED_OFF()		SET_MASK(IO_GPDRE,BIT(4))           /* CAPS_LOCK_LED# HI		*/
+	#define IO_CAPLED_INVERSE()		INVERSE_REG_MASK(IO_GPDRE,BIT(4))   /* CAPS_LOCK_LED# TOGGLE	*/
+	#define IS_IO_CAPLED_ON()		IS_MASK_CLEAR(IO_GPDRE,BIT(4))
 
 	#define IO_FNLOCK_LED_ON()
 	#define IO_FNLOCK_LED_OFF()
 
-	#define IO_TPLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(5));	/* TPLED# LO		*/
-	#define IO_TPLED_OFF()			SET_MASK(IO_GPDRE,BIT(5));		/* TPLED# HI		*/
+	#define IO_TPLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(5))     /* TPLED# LO		*/
+	#define IO_TPLED_OFF()			SET_MASK(IO_GPDRE,BIT(5))       /* TPLED# HI		*/
 
-	#define IO_LAN_PWR_ON()			SET_MASK(IO_GPDRE,BIT(6));		/* LAN_POWER HI		*/
-	#define IO_LAN_PWR_OFF()		CLEAR_MASK(IO_GPDRE,BIT(6));	/* LAN_POWER LO		*/
+	#define IO_LAN_PWR_ON()			SET_MASK(IO_GPDRE,BIT(6))       /* LAN_POWER HI		*/
+	#define IO_LAN_PWR_OFF()		CLEAR_MASK(IO_GPDRE,BIT(6))     /* LAN_POWER LO		*/
 #endif
 
 //-----------------------------------------------------------------------------
@@ -991,7 +991,7 @@
 
 #define Read_HWPG()             IS_MASK_SET(GPDRC,BIT(7))   /* HWPG 		*/
 #define Read_1_5PWRGD()         1
-#define Read_IMVP_PWRGD()       IS_MASK_SET(GPDRD, BIT(3))  /* IMVP_PWRGD_R */
+#define Read_IMVP_PWRGD()       IS_MASK_SET(GPDRD,BIT(3))   /* IMVP_PWRGD_R */
 
 #define Read_NBSW()             IS_MASK_CLEAR(GPDRB,BIT(3)) /* NBSWON1#		*/
 
@@ -1024,7 +1024,7 @@
 
 #define Read_SSD_DET()  		1
 
-#define GetCAPLedOn()			0
+#define GetCAPLedOn()			IS_IO_CAPLED_ON()
 
 #if (HP_X360_MODEL)
 	#define Read_LID_TABLET()	0
