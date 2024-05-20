@@ -21,7 +21,7 @@
 
 void IOExtender_Init(void)
 {
-	BYTE data1 = 0;
+	UINT8 data1 = 0;
 	data1 = (INPUT+PULL_DW);
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRA0, &data1, 0))	{ return; }
@@ -115,83 +115,83 @@ void IOExtender_Init(void)
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRE6, &data1, 0))	{ return; }
 
-	IO_GPDRC = 0x00;
+	u8IO_GPDRC = 0x00;
 
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGC, &IO_GPDRC, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGC, &u8IO_GPDRC, 0)) { return; }
 
-	IO_GPDRC_BACKUP = IO_GPDRC;
+	u8IO_GPDRC_BACKUP = u8IO_GPDRC;
 #if (USE_IT8300)
-	IO_GPDRD = 0x00;
+	u8IO_GPDRD = 0x00;
 
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGD, &IO_GPDRD, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGD, &u8IO_GPDRD, 0)) { return; }
 
-	IO_GPDRD_BACKUP = IO_GPDRD;
+	u8IO_GPDRD_BACKUP = u8IO_GPDRD;
 #endif
-	IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
+	u8IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
 
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &IO_GPDRE, 0)) { return; }
+	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &u8IO_GPDRE, 0)) { return; }
 
-	IO_GPDRE_BACKUP = IO_GPDRE;
+	u8IO_GPDRE_BACKUP = u8IO_GPDRE;
 	bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_PDRGA, &data1, 0);
-	IO_KeyRd = ~data1;
-	IO_KeyRdTemp = IO_KeyRd;
+	u8IO_KeyRd = ~data1;
+	u8IO_KeyRdTemp = u8IO_KeyRd;
 #if (USE_IT8300)
 	bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_PDRGB, &data1, 0);
-	IO_GPDRB = data1;
-	IO_GPDRB_BACKUP = data1;
+	u8IO_GPDRB = data1;
+	u8IO_GPDRB_BACKUP = data1;
 #endif
-	SET_MASK(IO_STATUS0, IO_InitOK);
+	SET_MASK(u8IO_Status, IO_InitOK);
 	return ;
 }
 
 void IOExtender_Service(void)
 {
-	BYTE data1;
-	BYTE data2;
+	UINT8 data1;
+	UINT8 data2;
 
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
 	{
-		IO_STATUS0 = 0;
-		IO_KeyRd = 0xFF;
-		IO_KeyRdTemp = IO_KeyRd;
-		IO_InitDelayCnt = 200;		// Delay 200ms init
-		IO_InitFailCnt = 0;
+		u8IO_Status = 0;
+		u8IO_KeyRd = 0xFF;
+		u8IO_KeyRdTemp = u8IO_KeyRd;
+		u16IO_InitDelayCnt = 200;		// Delay 200ms init
+		u8IO_InitFailCnt = 0;
 		return;
 	}
 
-	if (IO_InitDelayCnt)
+	if (u16IO_InitDelayCnt)
 	{
-		IO_InitDelayCnt--;
+		u16IO_InitDelayCnt--;
 		return;
 	}
 
-	if (IS_MASK_SET(IO_STATUS0, IO_Stop))
+	if (IS_MASK_SET(u8IO_Status, IO_Stop))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(IO_STATUS0, IO_InitOK+IO_InitFail))
+	if (IS_MASK_CLEAR(u8IO_Status, IO_InitOK+IO_InitFail))
 	{
 		IOExtender_Init();
 
-		if (IS_MASK_CLEAR(IO_STATUS0, IO_InitOK))
+		if (IS_MASK_CLEAR(u8IO_Status, IO_InitOK))
 		{
-			IO_InitFailCnt++;
+			u8IO_InitFailCnt++;
 			IO_RstOn();
 			DelayXms(10);
 			IO_RstOff();
-			IO_InitDelayCnt = 200;
+			u16IO_InitDelayCnt = 200;
 		}
 
-		if (IO_InitFailCnt > 10)
+		if (u8IO_InitFailCnt > 10)
 		{
-			SET_MASK(IO_STATUS0, IO_InitFail);
+			SET_MASK(u8IO_Status, IO_InitFail);
 		}
 
 		return;
 	}
 
-	if (IS_MASK_SET(IO_STATUS0, IO_InitFail))
+	if (IS_MASK_SET(u8IO_Status, IO_InitFail))
 	{
 		return;
 	}
@@ -207,8 +207,8 @@ void IOExtender_Service(void)
 		{
 			if (bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_PDRGA, &data2, 0))
 			{
-				IO_KeyRdTemp = ~data2;
-				//IO_KeyRd = ~data2;
+				u8IO_KeyRdTemp = ~data2;
+				//u8IO_KeyRd = ~data2;
 				//F_Service_KEY = 1;
 			}
 
@@ -216,8 +216,8 @@ void IOExtender_Service(void)
 
 			if (bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_PDRGB, &data2, 0))
 			{
-				IO_GPDRB = data2;
-				IO_GPDRB_BACKUP = data2;
+				u8IO_GPDRB = data2;
+				u8IO_GPDRB_BACKUP = data2;
 			}
 
 #endif
@@ -229,8 +229,8 @@ void IOExtender_Service(void)
 		{
 			if (bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_PDRGA, &data2, 0))
 			{
-				IO_KeyRdTemp = ~data2;
-				//IO_KeyRd = ~data2;
+				u8IO_KeyRdTemp = ~data2;
+				//u8IO_KeyRd = ~data2;
 				//F_Service_KEY = 1;
 			}
 		}
@@ -239,29 +239,29 @@ void IOExtender_Service(void)
 	}
 	else
 	{
-		if (IO_GPDRC_BACKUP != IO_GPDRC)
+		if (u8IO_GPDRC_BACKUP != u8IO_GPDRC)
 		{
-			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGC, &IO_GPDRC, 0)) { return; }
+			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGC, &u8IO_GPDRC, 0)) { return; }
 
-			IO_GPDRC_BACKUP = IO_GPDRC;
+			u8IO_GPDRC_BACKUP = u8IO_GPDRC;
 		}
 
 #if (USE_IT8300)
 
-		if (IO_GPDRD_BACKUP != IO_GPDRD)
+		if (u8IO_GPDRD_BACKUP != u8IO_GPDRD)
 		{
-			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGD, &IO_GPDRD, 0)) { return; }
+			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGD, &u8IO_GPDRD, 0)) { return; }
 
-			IO_GPDRD_BACKUP = IO_GPDRD;
+			u8IO_GPDRD_BACKUP = u8IO_GPDRD;
 		}
 
 #endif
 
-		if (IO_GPDRE_BACKUP != IO_GPDRE)
+		if (u8IO_GPDRE_BACKUP != u8IO_GPDRE)
 		{
-			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &IO_GPDRE, 0)) { return; }
+			if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &u8IO_GPDRE, 0)) { return; }
 
-			IO_GPDRE_BACKUP = IO_GPDRE;
+			u8IO_GPDRE_BACKUP = u8IO_GPDRE;
 		}
 	}
 }
@@ -276,7 +276,7 @@ void IOExtender_SwDebounce(void)
 
 	for (i=0; i<8; i++)
 	{
-		if (IS_MASK_SET(IO_KeyRdTemp,BIT(i)) != IS_MASK_SET(IO_KeyRd,BIT(i)))
+		if (IS_MASK_SET(u8IO_KeyRdTemp,BIT(i)) != IS_MASK_SET(u8IO_KeyRd,BIT(i)))
 		{
 			IO_DebounceCnt[i]++;
 
@@ -284,11 +284,11 @@ void IOExtender_SwDebounce(void)
 			{
 				F_Service_KEY = 1;
 				IO_DebounceCnt[i] = 0;
-				CLEAR_MASK(IO_KeyRd, BIT(i));
+				CLEAR_MASK(u8IO_KeyRd, BIT(i));
 
-				if (IS_MASK_SET(IO_KeyRdTemp, BIT(i)))
+				if (IS_MASK_SET(u8IO_KeyRdTemp, BIT(i)))
 				{
-					SET_MASK(IO_KeyRd, BIT(i));
+					SET_MASK(u8IO_KeyRd, BIT(i));
 				}
 			}
 		}

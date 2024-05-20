@@ -808,9 +808,9 @@ UINT8 G3_Pch_Power_Off_1(void)
 		}
 
 		DSW_ON_DIS();           /* Turn off DSW_ON for CPU */
-#if (IO830x_SUPPORT)
-		CLEAR_MASK(IO_STATUS0, IO_InitOK);
-		CLEAR_MASK(IO_STATUS0, IO_InitFail);
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
+		CLEAR_MASK(u8IO_Status, IO_InitOK);
+		CLEAR_MASK(u8IO_Status, IO_InitFail);
 #endif
 		CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);
 		ACPRESENT_OFF();
@@ -2910,9 +2910,9 @@ void EnterDeepSleep(void)
 		EnableSLP_S4WakeEvent();
 		//HWPG
 		EnableHWPGWakeEvent();
-#if (IO8013_SUPPORT)
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 
-		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
 			IOExtender_IntEnable();
 		}
@@ -3098,9 +3098,9 @@ void EnterDeepSleep(void)
 		DisableSLP_S4WakeEvent();
 		//HWPG
 		DisableHWPGWakeEvent();
-#if (IO8013_SUPPORT)
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 
-		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
 			IOExtender_IntDisable();
 		}

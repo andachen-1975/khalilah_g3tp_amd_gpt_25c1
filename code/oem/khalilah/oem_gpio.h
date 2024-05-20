@@ -676,8 +676,8 @@
 #endif
 
 
-#define CAPLED_ON()             IO_CAPSLED_ON()
-#define CAPLED_OFF()            IO_CAPSLED_OFF()
+#define CAPLED_ON()             IO_CAPS_LED_ON()
+#define CAPLED_OFF()            IO_CAPS_LED_OFF()
 #define CAPLED_INVERSE()        // INVERSE_REG(GPDRA,BIT(7))                   // CAPSLED#
 
 #define FNLK_LED_ON()
@@ -725,8 +725,8 @@
 #define TS_PWR_ON()             /* TS_PWR_ON HI		*/
 #define TS_PWR_OFF()            /* TS_PWR_OFF LO	*/
 
-#define TP_LED_OFF()			IO_TPLED_OFF()					/* IO_TPLED_OFF */
-#define TP_LED_ON()				IO_TPLED_ON()					/* IO_TPLED_ON */
+#define TP_LED_OFF()			IO_TP_LED_OFF()					/* IO_TP_LED_OFF */
+#define TP_LED_ON()				IO_TP_LED_ON()					/* IO_TP_LED_ON */
 
 #define TP_DISABLE_OFF()		SET_MASK(GPDRJ,BIT(4))			/* TP DISABLE HI	*/
 #define TP_DISABLE_ON()			CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
@@ -839,24 +839,24 @@
 #endif
 
 #if (IO8013_SUPPORT)
-	#define Read_IOAlert()		IS_MASK_CLEAR(GPDRB,BIT(0))  //IO_INT#
-	#define IO_RstOn()			{GPCRH0 = OUTPUT ;CLEAR_MASK(GPDRH,BIT(0));}  // IO_WRST# ; IO_RST.
-	#define IO_RstOff() 		{GPCRH0 = INPUT ;}							  // IO_WRST# ; IO_RST.
+	#define Read_IOAlert()		    IS_MASK_CLEAR(GPDRB,BIT(0))  //IO_INT#
+	#define IO_RstOn()			    {GPCRH0 = OUTPUT ;CLEAR_MASK(GPDRH,BIT(0));}  // IO_WRST# ; IO_RST.
+	#define IO_RstOff() 		    {GPCRH0 = INPUT ;}							  // IO_WRST# ; IO_RST.
 
 	#define IO_LAN_PWR_ON()
 	#define IO_LAN_PWR_OFF()
 
-	#define IO_MCU_RST_ON()     CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
-	#define IO_MCU_RST_OFF()    SET_MASK(u8IO_GPIO_Get_Reg1,IO_MCU_RST_ON);
+	#define IO_MCU_RST_ON() 		CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(5));
+	#define IO_MCU_RST_OFF()		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(5));
 
-	#define IO_PANEL_RST_ON()   SET_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
-	#define IO_PANEL_RST_OFF()  CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PANEL_RST_ON);
+	#define IO_PANEL_RST_ON()		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(3));
+	#define IO_PANEL_RST_OFF()		CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(3));
 
-	#define IO_PWM_OUT_ON()     SET_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
-	#define IO_PWM_OUT_OFF()    CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_PWM_OUT_EN);
+	#define IO_PWM_OUT_ON() 		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(2));
+	#define IO_PWM_OUT_OFF()		CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(2));
 
-	#define IO_TP_LED_ON()      CLEAR_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
-	#define IO_TP_LED_OFF()     SET_MASK(u8IO_GPIO_Get_Reg1,IO_TP_LED_ON);
+	#define IO_TP_LED_ON()			CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(0));
+	#define IO_TP_LED_OFF() 		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(0));
 
 #endif
 
@@ -867,8 +867,8 @@
 	#define IO_RstOff() 			GPCRH0=INPUT;								// IO_RST#
 
 	/* Group C */
-	#define IO_SYSRSTB_ON()			SET_MASK(IO_GPDRC,BIT(0));
-	#define IO_SYSRSTB_OFF() 		CLEAR_MASK(IO_GPDRC,BIT(0));
+	#define IO_SYSRSTB_ON()			SET_MASK(u8IO_GPDRC,BIT(0));
+	#define IO_SYSRSTB_OFF() 		CLEAR_MASK(u8IO_GPDRC,BIT(0));
 
 	#define IO_ULL_GPIO1_ON()
 	#define IO_ULL_GPIO1_OFF()
@@ -876,14 +876,14 @@
 	#define IO_ULL_GPIO2_ON()
 	#define IO_ULL_GPIO2_OFF()
 
-	#define IO_ULL_EN_ON()			SET_MASK(IO_GPDRC,BIT(1));
-	#define IO_ULL_EN_OFF()			CLEAR_MASK(IO_GPDRC,BIT(1));
+	#define IO_ULL_EN_ON()			SET_MASK(u8IO_GPDRC,BIT(1));
+	#define IO_ULL_EN_OFF()			CLEAR_MASK(u8IO_GPDRC,BIT(1));
 
-	#define IO_LCD_OD_ON()			SET_MASK(IO_GPDRC,BIT(2));
-	#define IO_LCD_OD_OFF()			CLEAR_MASK(IO_GPDRC,BIT(2));
+	#define IO_LCD_OD_ON()			SET_MASK(u8IO_GPDRC,BIT(2));
+	#define IO_LCD_OD_OFF()			CLEAR_MASK(u8IO_GPDRC,BIT(2));
 
-	#define IO_EN_PWM_MUX_ON()		SET_MASK(IO_GPDRC,BIT(3));
-	#define IO_EN_PWM_MUX_OFF()		CLEAR_MASK(IO_GPDRC,BIT(3));
+	#define IO_EN_PWM_MUX_ON()		SET_MASK(u8IO_GPDRC,BIT(3));
+	#define IO_EN_PWM_MUX_OFF()		CLEAR_MASK(u8IO_GPDRC,BIT(3));
 
 	#define IO_USBPW_ON()
 	#define IO_USBPW_OFF()
@@ -900,19 +900,19 @@
 	#define IOExtender_KbGpo1_On()
 
 	/* Group E */
-	#define IO_EC_BKOFF_ON()		CLEAR_MASK(IO_GPDRE,BIT(0));
-	#define IO_EC_BKOFF_OFF()		SET_MASK(IO_GPDRE,BIT(0));
+	#define IO_EC_BKOFF_ON()		CLEAR_MASK(u8IO_GPDRE,BIT(0));
+	#define IO_EC_BKOFF_OFF()		SET_MASK(u8IO_GPDRE,BIT(0));
 
-	#define IO_MUX_CNTL_BIOS_ON()	SET_MASK(IO_GPDRE,BIT(2));
-	#define IO_MUX_CNTL_BIOS_OFF()	CLEAR_MASK(IO_GPDRE,BIT(2));
+	#define IO_MUX_CNTL_BIOS_ON()	SET_MASK(u8IO_GPDRE,BIT(2));
+	#define IO_MUX_CNTL_BIOS_OFF()	CLEAR_MASK(u8IO_GPDRE,BIT(2));
 
-	#define IO_PANEL_RESET_ON()		CLEAR_MASK(IO_GPDRE,BIT(3));
-	#define IO_PANEL_RESET_OFF()	SET_MASK(IO_GPDRE,BIT(3));
+	#define IO_PANEL_RESET_ON()		CLEAR_MASK(u8IO_GPDRE,BIT(3));
+	#define IO_PANEL_RESET_OFF()	SET_MASK(u8IO_GPDRE,BIT(3));
 
-	#define IO_CAPSLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(4));
-	#define IO_CAPSLED_OFF()		SET_MASK(IO_GPDRE,BIT(4));
-	#define IO_CAPLED_INVERSE()
-	#define IS_IO_CAPLED_ON()
+	#define IO_CAPS_LED_ON()		CLEAR_MASK(u8IO_GPDRE,BIT(4));
+	#define IO_CAPS_LED_OFF()		SET_MASK(u8IO_GPDRE,BIT(4));
+	#define IO_CAPS_LED_INVERSE()
+	#define IS_IO_CAPS_LED_ON()
 
 	#define IO_TCON_OD_ON()
 	#define IO_TCON_OD_OFF()
@@ -920,11 +920,11 @@
 	#define IO_FNLOCK_LED_ON()
 	#define IO_FNLOCK_LED_OFF()
 
-	#define IO_TPLED_ON()			CLEAR_MASK(IO_GPDRE,BIT(5));
-	#define IO_TPLED_OFF()			SET_MASK(IO_GPDRE,BIT(5));
+	#define IO_TP_LED_ON()			CLEAR_MASK(u8IO_GPDRE,BIT(5));
+	#define IO_TP_LED_OFF()			SET_MASK(u8IO_GPDRE,BIT(5));
 
-	#define IO_LAN_PWR_ON()			SET_MASK(IO_GPDRE,BIT(6));
-	#define IO_LAN_PWR_OFF()		CLEAR_MASK(IO_GPDRE,BIT(6));
+	#define IO_LAN_PWR_ON()			SET_MASK(u8IO_GPDRE,BIT(6));
+	#define IO_LAN_PWR_OFF()		CLEAR_MASK(u8IO_GPDRE,BIT(6));
 #endif
 
 //-----------------------------------------------------------------------------

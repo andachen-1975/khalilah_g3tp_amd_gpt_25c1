@@ -126,7 +126,7 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #if (EXTEND_KEYBOARD_FROM_GPIO)
 	IOKey_Service();
 #endif
-#if (IO8013_SUPPORT||IO830x_SUPPORT)
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 	IOExtender_Service();
 #endif
 #if (TYPEC_PD_SUPPORT)

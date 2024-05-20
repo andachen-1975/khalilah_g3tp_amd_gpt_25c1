@@ -592,6 +592,10 @@ UINT8 G3_Pch_Power_Off(void)
 #endif
 		}
 
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))		/* IO expender use S5 power rail */
+		CLEAR_MASK(u8IO_Status, IO_InitOK);
+		CLEAR_MASK(u8IO_Status, IO_InitFail);
+#endif
 		CLEAR_MASK(u8PowerSeq_Flag,PCH_Power_On);
 		ACPRESENT_OFF();
 		PF_DNBSWON_ON();
@@ -1701,10 +1705,6 @@ UINT8 S0_S5Variable(void)
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
-#if (IO830x_SUPPORT)
-	CLEAR_MASK(IO_STATUS0,IO_InitOK);
-	CLEAR_MASK(IO_STATUS0,IO_InitFail);
-#endif
 	return 1;
 }
 
@@ -2446,9 +2446,9 @@ void EnterDeepSleep(void)
 		EnableSLP_S4WakeEvent();
 		//HWPG
 		EnableHWPGWakeEvent();
-#if (IO8013_SUPPORT)
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 
-		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
 			IOExtender_IntEnable();
 		}
@@ -2634,9 +2634,9 @@ void EnterDeepSleep(void)
 		DisableSLP_S4WakeEvent();
 		//HWPG
 		DisableHWPGWakeEvent();
-#if (IO8013_SUPPORT)
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 
-		if (IS_MASK_SET(u8IO_Status0,IO_InitOK))
+		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
 			IOExtender_IntDisable();
 		}

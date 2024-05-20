@@ -2526,7 +2526,7 @@ void HW_KB_Check_TM(void)
 	//OEM_IN_KERNAL
 #if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 
-	if (bscan_matrix[MAX_SCAN_LINES-1]!=(~IO_KeyRd))
+	if (bscan_matrix[MAX_SCAN_LINES-1] != (~u8IO_KeyRd))
 	{
 		F_Service_KEY = 1;	  // Request scanner service.
 	}
@@ -2680,7 +2680,7 @@ void service_scan(void)
 
 #if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 	kso_index = MAX_SCAN_LINES-1;
-	ksitemp = ~IO_KeyRd;					// Read KSI and inverse
+	ksitemp = ~u8IO_KeyRd;					// Read KSI and inverse
 	ksitemp = ksitemp ^ bscan_matrix[kso_index];
 
 	if (ksitemp!=0x00)										// Status change (make-->brak, or break-->make)
@@ -2808,7 +2808,7 @@ void service_scan(void)
 	//#if (Support_IO8308)
 #if (SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT)
 	kso_index = MAX_SCAN_LINES-1;
-	ksitemp = ~IO_KeyRd;					// Read KSI and inverse
+	ksitemp = ~u8IO_KeyRd;					// Read KSI and inverse
 	ksitemp = ksitemp ^ bscan_matrix[kso_index];
 
 	if (check_keyscan_buffer_half_full() == 0x00)

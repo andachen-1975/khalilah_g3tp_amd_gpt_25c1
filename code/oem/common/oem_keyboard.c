@@ -171,23 +171,23 @@ UINT8 check_keyscan_buffer_enough(void)
 #define IOdebounce	9	//ms
 void IOKey_SwDebounce(void)
 {
-	BYTE i;
+	UINT8 i;
 
-	for (i = 0 ; i<8 ; i++)
+	for (i = 0 ; i < 8 ; i++)
 	{
-		if (IS_MASK_SET(IO_KeyRdTemp,BIT(i))!=IS_MASK_SET(IO_KeyRd,BIT(i)))
+		if (IS_MASK_SET(u8IO_KeyRdTemp,BIT(i)) != IS_MASK_SET(u8IO_KeyRd,BIT(i)))
 		{
 			IO_DebounceCnt[i]++;
 
-			if (IO_DebounceCnt[i]>=IOdebounce)
+			if (IO_DebounceCnt[i] >= IOdebounce)
 			{
 				F_Service_KEY = 1;
 				IO_DebounceCnt[i] = 0;
-				CLEAR_MASK(IO_KeyRd,BIT(i));
+				CLEAR_MASK(u8IO_KeyRd, BIT(i));
 
-				if (IS_MASK_SET(IO_KeyRdTemp,BIT(i)))
+				if (IS_MASK_SET(u8IO_KeyRdTemp, BIT(i)))
 				{
-					SET_MASK(IO_KeyRd,BIT(i));
+					SET_MASK(u8IO_KeyRd, BIT(i));
 				}
 			}
 		}
@@ -203,17 +203,17 @@ void IOKey_Service(void)
 {
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
 	{
-		IO_KeyRd = 0xFF;
-		IO_KeyRdTemp = IO_KeyRd;
+		u8IO_KeyRd = 0xFF;
+		u8IO_KeyRdTemp = u8IO_KeyRd;
 		return;
 	}
 
 	IOKey_SwDebounce();
-	IO_KeyRdTemp = 0xff;
+	u8IO_KeyRdTemp = 0xff;
 
 	if (Read_IOKey0())
 	{
-		CLEAR_MASK(IO_KeyRdTemp,BIT0);
+		CLEAR_MASK(u8IO_KeyRdTemp, BIT0);
 		//#if (SUPPORT_ENE_SHUTTERCAM)
 		//
 		//		if (xEC_HostCSFlg)

@@ -3727,11 +3727,50 @@ typedef struct _PD_I2C_DATA_BUF
 #define PD_I2C_Read_Buffer     		uPD_I2C_Data.u8Read_Buf
 #define PD_I2C_Write_Buffer     	uPD_I2C_Data.u8Write_Buf
 
-/* Free 0x1184 ~ 0x118F */
+/* Free 0x1184 ~ 0x1187 */
 
-/* ### 0x1190:0x11AF ###
+/* ### 0x1188:0x11AF ###
  * IO Expender Location
  */
+//#if (IO8013_SUPPORT)
+#define u8IO_GPIO_Get_Reg0      ECMEM_U8(OEMRAM11+0x88)
+//#define IO_IAP_BOOT_STATUS_ON   BIT0
+//#define IO_ISP_BOOT_CTRL_ON	  BIT3
+
+#define u8IO_GPIO_Get_Reg1      ECMEM_U8(OEMRAM11+0x89)
+//#define IO_TP_LED_ON			  BIT0
+//#define IO_PWM_OUT_EN 		  BIT2
+//#define IO_PANEL_RST_ON		  BIT3
+//#define IO_KB_GPO1_ON 		  BIT4
+//#define IO_MCU_RST_ON 		  BIT5
+
+#define u8IO_GPIO_Set_Reg0      ECMEM_U8(OEMRAM11+0x8A)
+//#define IO_IAP_BOOT_STATUS_ON   BIT0
+//#define IO_ISP_BOOT_CTRL_ON     BIT3
+
+#define u8IO_GPIO_Set_Reg1      ECMEM_U8(OEMRAM11+0x8B)
+//#define IO_TP_LED_ON            BIT0
+//#define IO_PWM_OUT_EN           BIT2
+//#define IO_PANEL_RST_ON         BIT3
+//#define IO_KB_GPO1_ON           BIT4
+//#define IO_MCU_RST_ON           BIT5
+
+#define u8GPI_Pin_Status        ECMEM_U8(OEMRAM11+0x8C)
+#define GPI0_WWAN_DET           BIT0
+#define GPI5_DISABLE_KB         BIT5
+
+#define u8GPO_Pin_Status        ECMEM_U8(OEMRAM11+0x8D)
+#define GPO1_WWAN_PWR_OFF       BIT1
+#define GPO2_ISH_PWR_OFF        BIT2
+#define GPO3_TP_DISABLE         BIT3
+#define GPO4_CAPSLED            BIT4
+#define GPO6_TS_OFF             BIT6
+#define GPO7_TS_RST             BIT7
+
+#define u8GPO_Pin_Status_Mirror ECMEM_U8(OEMRAM11+0x8E)
+#define u8IO_DBG                ECMEM_U8(OEMRAM11+0x8F)
+//#endif // IO8013_SUPPORT
+
 typedef struct _IO_Debounce_Buf
 {
 	UINT8	u8Debounce_Cnt[16]; 	/* [0x90:0x9F] - */
@@ -3739,22 +3778,22 @@ typedef struct _IO_Debounce_Buf
 
 #define uIO_Debounce_Buf            (*((U_IO_Debounce_Buf * )(OEMRAM11+0x90)))
 #define IO_DebounceCnt				uIO_Debounce_Buf.u8Debounce_Cnt
-#define IO_STATUS0                  ECMEM_U8(OEMRAM11+0xA0)
+#define u8IO_Status                 ECMEM_U8(OEMRAM11+0xA0)
 #define IO_InitOK                   BIT0
 #define IO_InitFail                 BIT1
 #define IO_Stop                     BIT7
-#define IO_KeyRd                    ECMEM_U8(OEMRAM11+0xA1)
-#define IO_GPDRB                    ECMEM_U8(OEMRAM11+0xA2)
-#define IO_GPDRC                    ECMEM_U8(OEMRAM11+0xA3)
-#define IO_GPDRD                    ECMEM_U8(OEMRAM11+0xA4)
-#define IO_GPDRE                    ECMEM_U8(OEMRAM11+0xA5)
-#define IO_GPDRB_BACKUP             ECMEM_U8(OEMRAM11+0xA6)
-#define IO_GPDRC_BACKUP             ECMEM_U8(OEMRAM11+0xA7)
-#define IO_GPDRD_BACKUP             ECMEM_U8(OEMRAM11+0xA8)
-#define IO_GPDRE_BACKUP             ECMEM_U8(OEMRAM11+0xA9)
-#define IO_InitFailCnt              ECMEM_U8(OEMRAM11+0xAA)
-#define IO_KeyRdTemp                ECMEM_U8(OEMRAM11+0xAB)
-#define IO_InitDelayCnt             ECMEM_U16(OEMRAM11+0xAC)
+#define u8IO_GPDRB                  ECMEM_U8(OEMRAM11+0xA1)
+#define u8IO_GPDRC                  ECMEM_U8(OEMRAM11+0xA2)
+#define u8IO_GPDRD                  ECMEM_U8(OEMRAM11+0xA3)
+#define u8IO_GPDRE                  ECMEM_U8(OEMRAM11+0xA4)
+#define u8IO_GPDRB_BACKUP           ECMEM_U8(OEMRAM11+0xA5)
+#define u8IO_GPDRC_BACKUP           ECMEM_U8(OEMRAM11+0xA6)
+#define u8IO_GPDRD_BACKUP           ECMEM_U8(OEMRAM11+0xA7)
+#define u8IO_GPDRE_BACKUP           ECMEM_U8(OEMRAM11+0xA8)
+#define u8IO_KeyRd                  ECMEM_U8(OEMRAM11+0xA9)
+#define u8IO_KeyRdTemp              ECMEM_U8(OEMRAM11+0xAA)
+#define u8IO_InitFailCnt            ECMEM_U8(OEMRAM11+0xAB)
+#define u16IO_InitDelayCnt          ECMEM_U16(OEMRAM11+0xAC)
 /* Free 0x11AE ~ 0x11AF */
 
 /* ### 0x11B0 ~ 0x11EF ###

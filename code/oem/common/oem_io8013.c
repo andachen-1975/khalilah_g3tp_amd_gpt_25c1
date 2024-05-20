@@ -20,8 +20,7 @@
 
 void IOExtender_Init(void)
 {
-	//BYTE failCnt = 0;
-	BYTE data1 = 0;
+	UINT8 data1 = 0;
 	/*
 	 * X3C(Wikus) U4900 IT8013FN/CX
 	 * ---------------------------------------------
@@ -73,48 +72,46 @@ void IOExtender_Init(void)
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusRB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status_Mirror, 0)) { return; }
 
-	SET_MASK(u8IO_Status0,IO_InitOK);
+	SET_MASK(u8IO_Status, IO_InitOK);
 	return ;
 }
 
 
 void IOExtender_Service(void)
 {
-	//BYTE data1;
-	//BYTE data2;
-	if (u8IO_delayTimer1)
+	if (u16IO_InitDelayCnt)
 	{
-		u8IO_delayTimer1--;
+		u16IO_InitDelayCnt--;
 		return;
 	}
 
-	if (IS_MASK_SET(u8IO_Status0,IO_Stop))
+	if (IS_MASK_SET(u8IO_Status, IO_Stop))
 	{
 		return;
 	}
 
-	if (IS_MASK_CLEAR(u8IO_Status0,IO_InitOK+IO_InitFail))
+	if (IS_MASK_CLEAR(u8IO_Status, IO_InitOK+IO_InitFail))
 	{
 		IOExtender_Init();
 
-		if (IS_MASK_CLEAR(u8IO_Status0,IO_InitOK))
+		if (IS_MASK_CLEAR(u8IO_Status, IO_InitOK))
 		{
-			u8IO_delayTimer0++;
+			u8IO_InitFailCnt++;
 			IO_RstOn();
 			DelayXms(10);
 			IO_RstOff();
-			u8IO_delayTimer1 = 200;
+			u16IO_InitDelayCnt = 200;
 		}
 
-		if (u8IO_delayTimer0>10)
+		if (u8IO_InitFailCnt > 10)
 		{
-			SET_MASK(u8IO_Status0,IO_InitFail);
+			SET_MASK(u8IO_Status, IO_InitFail);
 		}
 
 		return;
 	}
 
-	if (IS_MASK_SET(u8IO_Status0,IO_InitFail))
+	if (IS_MASK_SET(u8IO_Status, IO_InitFail))
 	{
 		return;
 	}
@@ -138,7 +135,7 @@ void IOExtender_Service(void)
 	{
 	}
 
-	if (u8GPO_Pin_Status_Mirror!=u8GPO_Pin_Status)
+	if (u8GPO_Pin_Status_Mirror != u8GPO_Pin_Status)
 	{
 		if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPIOSOV, &u8GPO_Pin_Status, 0)) { return; }
 
