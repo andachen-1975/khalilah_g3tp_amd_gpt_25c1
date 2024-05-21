@@ -1639,17 +1639,7 @@ void Hook_AA_HP_WNI(void)
 		}
 
 		/* 5. setup touchpad disable led */
-		if (IS_MASK_CLEAR(u8Power_Flag3,touchpad_disable))
-		{
-			TP_LED_OFF();	    //resume TP status
-			TP_DISABLE_OFF();
-		}
-		else
-		{
-			TP_LED_ON();	    //resume TP status
-			TP_DISABLE_ON();
-		}
-
+		SetupTouchpadLed();
 		/* 6. add turn on panel backlight */
 		//wait		IO_EC_BKOFF_ON();
 		InitThermalTable1();
@@ -1720,7 +1710,7 @@ void Hook_CA_MsUuidF56(void)
 void Hook_34_CPUFanRPM(void)
 {
 #if (HP_SW_FAN_SUPPORT == FALSE)
-	
+
 	if (u8Set_CPU_Fan_PWM == 0xFF)
 	{
 		u8Fan1_Dbg_RPM = 0;
@@ -1729,14 +1719,14 @@ void Hook_34_CPUFanRPM(void)
 	{
 		u8Fan1_Dbg_RPM = u8Set_CPU_Fan_PWM ;
 	}
-	
+
 #endif
 }
 
 void Hook_35_GPUFanRPM(void)
 {
 #if (HP_SW_FAN_SUPPORT == FALSE)
-	
+
 	if (u8Set_GPU_Fan_PWM == 0xFF)
 	{
 		u8Fan2_Dbg_RPM = 0;
@@ -1745,7 +1735,7 @@ void Hook_35_GPUFanRPM(void)
 	{
 		u8Fan2_Dbg_RPM = u8Set_GPU_Fan_PWM;
 	}
-	
+
 #endif
 }
 

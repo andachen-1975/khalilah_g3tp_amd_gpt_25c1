@@ -1323,7 +1323,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_DNBSWON_OFF,       0,      0,  },
 #if (HP_PC_BEEPSOUND_SUPPORT)
 	{ PF_TOP_SWAP_OFF,		0,		0,	},	// for leakage (aka PC beep)
-#endif //HP_PC_BEEPSOUND_SUPPORT	
+#endif //HP_PC_BEEPSOUND_SUPPORT
 	{ PF_ME_LOCK,           0,      0,  },
 	{ PF_PECI_Disable,      0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
@@ -1635,7 +1635,7 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 	{
 		/* Lid is open */
-		TP_DISABLE_OFF();                    	//enable TP wake
+		SetupTouchpadLed();                    	//enable TP wake
 		CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);    	//0: already send
 	}

@@ -201,75 +201,137 @@ UINT8 PF_RSMRST_OFF(void)
 	return 1;
 }
 
-
-UINT8 PF_RVCC_OFF(void)
+/*
+ * Enable MUTE (shutdown) audio amplifier to fix bo when amplifier power on
+ */
+UINT8 PF_VOLMUTE_ON(void)
 {
-	if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
-			||IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
-			||IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake)) // 20120604
+	VOLMUTE_ON();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
+	return 1;
+}
+
+/*
+ * Disable MUTE (shutdown) audio amplifier after audio chipset ready to play
+ */
+void PF_VOLMUTE_OFF(void)
+{
+	VOLMUTE_OFF();
+}
+
+/*
+ * Report system power source to chipset, chipset will to control deep sleep
+ * mode, normal sleep or performance mode by power source type
+ */
+UINT8 PF_Check_ACPRESENT(void)
+{
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
-		;
+		ACPRESENT_ON();
 	}
-	else    // DC mode or RTC wake up disalbe
+	else
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
-		{
-			PWRSEQ_RamDebug(0x60);
-			SetPowerSeqStep(SYSTEM_S5_pG3);
-		}
-		else
-		{
-			u16Dealy_Prime_Off=DelayToTurnOffS5On;
-		}
+		ACPRESENT_OFF();
 	}
 
-	CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
-	return 1;
+	return 1;                  /* Only for consistancy of function type.
+	                            * Change function type from (void *)(funcPtr)(void)
+	                            * to (UINT8 *)(funcPtr)(void)
+	                            */
 }
 
-UINT8 PF_SUSON_ON(void)
+/*
+ * Assert CPU PROCHOT to reduction power consumprtion in system off
+ */
+UINT8 PF_PCH_PROCHOT_ON(void)
 {
-	SUSON_ON();
+	PCH_PROCHOT_ON();
 	return 1;
 }
 
-UINT8 PF_SUSON_OFF(void)
+/*
+ * disable CPU PROCHOT (throttle) function
+ */
+UINT8 PF_PCH_PROCHOT_OFF(void)
 {
-	SUSON_OFF();
-	GC6_MS_EN_OFF();			/* GC6 disable */
+	PCH_PROCHOT_OFF();
+	/* Only for consistancy of function type Change function type from
+	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
-UINT8 PF_EN_5VDDR_USM_ON(void)
+//moMo [Add] 20140207_2+
+/*
+ * Read PCH SLP_S3# status to enter/exit S3 or Deep S3.
+ * u16RTC_Reset_Time (workaround) -
+ *		SLP_S3# not become high over 2.5 sec after PCH power button press.
+ *		It will reset RTC at next booting after hold power button shutdown by EC
+ */
+UINT8 PF_Read_SUSB(void)
 {
-	EN_5VDDR_USM_ON();
-	return 1;
+	if (Read_SUSB())
+	{
+		SET_MASK(u8PowerSeq_Flag, slps3_on);
+		u16RTC_Reset_Time = 0;
+		return (1);
+	}
+	else
+	{
+		CLEAR_MASK(u8PowerSeq_Flag, slps3_on);
+		u16RTC_Reset_Time++;
+	}
+
+#if 0 // If DCI enabling to disable this
+
+	if ((u16RTC_Reset_Time >=1000)&&(u16RTC_Reset_Time <1010))
+	{
+		//RSMRST_ON();
+	}
+	else
+	{
+		//RSMRST_OFF();
+	}
+
+	if (u16RTC_Reset_Time >=2500)
+	{
+		// To trigger RTC reset before system power on
+		BRAM[56] = 0x55;
+		// To trigger system auto power on
+		BRAM[63] = 0x55;
+		ExternalWDTNow();
+	}
+
+#endif
+	return (0);
 }
 
-UINT8 PF_EN_5VDDR_USM_OFF(void)
+/*
+ * Read PCH SLP_S4# status to enter/exit S4/S5 or Deep S4/S5.
+ */
+UINT8 PF_Read_SUSC(void)
 {
-	EN_5VDDR_USM_OFF();
-	return 1;
+	if (Read_SUSC())
+	{
+		SET_MASK(u8PowerSeq_Flag,slps5_on);
+		return (1);
+	}
+	else
+	{
+		CLEAR_MASK(u8PowerSeq_Flag,slps5_on);
+	}
+
+	return (0);
 }
 
-UINT8 PF_MAINON_ON_Kioxia(void)	 //@524300-1 @534400-2
-{
-	//RamDebug(0x13);
-	MAINON_ON();
-	TS_PWR_ON();
-	//moMo [Add] 20140311_1-
-	//moMo [Add] 20140317_3+
-	//GPDRJ |= 0x02;//for GPCRJ1 = (INPUT + PULL_UP); // DISC2_EC
-	PCI_SERR_Ctrl()=OUTPUT;
-	PCI_SERR_OFF();
-	//AOCS_ON();
-	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
-	return 1;
-}
-
+/*
+ * Turn on periphernal device power. this power only work in S0
+ */
 UINT8 PF_MAINON_ON(void)
 {
-	//RamDebug(0x13);
 	MAINON_ON();
 	TS_PWR_ON();
 	LAN_RST_OFF();
@@ -281,9 +343,14 @@ UINT8 PF_MAINON_ON(void)
 		GC6_MS_EN_ON();			/* GC6 Enable */
 	}
 
-#if SSD_PowerLostNotify_Support  //@520900-1
-	SSD_PLN_OFF();  //@520900-1
-#endif //SSD_PowerLostNotify_Support  //@520900-1
+	return 1;
+}
+
+void PF_SSD_ON(void)
+{
+#if HP_PLN_SUPPORT
+	SSD_PLN_OFF();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/*
@@ -318,18 +385,218 @@ UINT8 PF_MAINON_ON(void)
 	}
 	else
 	{
-		SSD1_PWR_ON();					// 20200215 move from PF_RV
-		SSD2_PWR_ON();					// 20200215 move from PF_RV
+		SSD1_PWR_ON();
+		SSD2_PWR_ON();
 	}
 
 #endif
-	PCI_SERR_Ctrl()=OUTPUT;
+}
+
+/*
+ * Trun on device power
+ */
+UINT8 S0_Dev_Pwr_On(void)
+{
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	{
+		/* Normal S0 */
+#if (IO830x_SUPPORT)		// PS CHECK
+		if (Led_Data_CAPS)
+		{
+			CAPLED_ON();
+		}
+		else
+		{
+			CAPLED_OFF();
+		}
+
+		if (IS_MASK_CLEAR(u8Power_Flag3, touchpad_disable))
+		{
+			TP_LED_OFF();
+		}
+		else
+		{
+			TP_LED_ON();
+		}
+
+		if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en)) // Action mode disable, FN Lock is turn on
+		{
+			FNLK_LED_ON();
+		}
+		else
+		{
+			FNLK_LED_OFF();
+		}
+
+#endif
+		Set_KBLED_PWM();		// NEED TO CHECK 0430
+	}
+	else
+	{
+		/* Wake From M.S (S3)*/
+#if (IO830x_SUPPORT)		// PS CHECK
+		CAPLED_OFF();
+		TP_LED_OFF();
+		FNLK_LED_OFF();
+#endif
+	}
+
+	OVDD_EN_ON();
+	PF_SSD_ON();
+#if (EC_USB_CHARGER)
+	OEM_USBPS_CONTROL(USBMode_CDP);
+#endif	/*(EC_USB_CHARGER) */
+	LTE_POWER_ON();
 	PCI_SERR_OFF();
-	//AOCS_ON();
-	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
+/*
+ * Turn on Ethernet module power include local and wireless LAN module
+ */
+UINT8 PF_LANPOWER_ON(void)
+{
+	HUB_PWR_ON();
+	LAN_POWER_ON();
+	WLAN_POWER_ON();
+	return 0x01;
+}
+
+/*
+ * Turn on USB port power and setting BC 1.2 mode
+ */
+UINT8 PF_USB_ON(void)
+{
+	/* For TYPE-A Non USB Charge Port */
+	USB_PWR_ON();
+	/* For TYPE-A USB Charge Port */
+	TYPEA_CHG_ON();
+	TYPEA_CHG_HI_ON();
+	USBCTRL2_ON();
+#if (EC_USBD_DYNAMIC_CHARGE)
+	TYPEA_SEL_LO(); // ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+	TYPEC_CHG_ON();
+	TYPEC_CHG_HI_ON();
+#endif
+	return 0x01;
+}
+
+/*
+ * Turn off Ethernet module power
+ */
+UINT8 PF_LANPOWER_OFF(void)
+{
+	if (IS_MASK_SET(u8EC_PState_Wake, ec_lan_wake))
+	{
+		// Don't turn off lan power for wake on lan
+	}
+	else
+	{
+		/* for Non-vPro mode */
+		LAN_POWER_OFF();
+
+		/* modify wlan_pw state in AMD modern standby */
+		if (!Read_SUSB()&&Read_SUSC())
+		{
+			WLAN_PW_ON();
+		}
+		else
+		{
+			WLAN_PW_OFF();
+		}
+	}
+
+	return 0x01;
+}
+
+/*
+ * Turn off USB port power and only call in sleeping mode
+ */
+UINT8 PF_USB_OFF(void)
+{
+	if (Read_SUSC())
+	{
+		/* If OS enter S3 */
+		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+		{
+			/* For TYPE-A Non USB Charge */
+			USB_PWR_ON();
+			/* For TYPE-A USB Charge */
+#if (EC_USB_CHARGER)
+			OEM_USBPS_CONTROL(USBMode_DCPWAKE);
+#else
+			// Non-USB charge function!!
+#if (EC_USBD_DYNAMIC_CHARGE)
+			TYPEA_SEL_LO(); // ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+			TYPEC_CHG_ON();
+			TYPEC_CHG_HI_ON();
+#endif
+#endif
+		}
+		else
+		{
+			/* For TYPE-A Non USB Charge */
+#if (Support_AMD_ModernStandby)
+			USB_PWR_ON();
+#else
+			USB_PWR_OFF();
+#endif
+#if (EC_USB_CHARGER)
+
+			/* DC Mode */
+			if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
+			{
+				OEM_USBPS_CONTROL(USBMode_DCPAUTO);
+			}
+			else
+			{
+				OEM_USBPS_CONTROL(USBMode_OFF);
+			}
+
+#else
+			/* Non-USB charge function!! */
+#if (EC_USBD_DYNAMIC_CHARGE)
+			TYPEA_SEL_LO();// ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+			TYPEC_CHG_OFF();
+			TYPEC_CHG_HI_OFF();
+#endif
+#endif
+		}
+	}
+	else                        // OS enter S4/S5
+	{
+		/* If OS enter S4/S5 */
+		/* For TYPE-A Non USB Charge */
+		USB_PWR_OFF();
+#if (!EC_USB_CHARGER)
+		// Non-USB charge function!!
+#if (EC_USBD_DYNAMIC_CHARGE)
+		TYPEA_SEL_LO();// ILIM_SEL as High
+#endif
+#if (CC_LOGIC_SUPPORT)
+		TYPEC_CHG_OFF();
+		TYPEC_CHG_HI_OFF();
+#endif
+#endif
+	}
+
+	HUB_PWR_OFF();
+	return 1;
+}
+
+/*
+ * Turn off periphernal device power.
+ */
 #if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_MODERNSTANDBY_S3
 UINT8 PF_MAINON_OFF_S3(void)
@@ -346,25 +613,18 @@ UINT8 PF_MAINON_OFF_S3(void)
 #endif
 #endif
 
-UINT8 PF_SSD_ON(void)	//@524300-1 @534400-2  begin
-{
-#if SSD_PowerLostNotify_Support
-	SSD_PLN_OFF();
-#endif //SSD_PowerLostNotify_Support
-#if (PLATFORM_ID == AMD_PLATFORM)
-	SSD1_PWR_ON();					// move from PF_RVCC_on
-#endif
-	return 1;
-} //@524300-1 @534400-2	end
 
+/*
+ * Turn off periphernal device power.
+ */
 UINT8 PF_MAINON_OFF(void)
 {
 	EC_MAINON_OFF_GPIO();
 	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
 	TS_PWR_OFF();
-#if SSD_PowerLostNotify_Support  //@520900-1
-	SSD_PLN_OFF();  //@520900-1
-#endif //SSD_PowerLostNotify_Support  //@520900-1
+#if HP_PLN_SUPPORT
+	SSD_PLN_OFF();
+#endif
 	// 20200215 ++> update for SSD power control
 #if (PLATFORM_ID == AMD_PLATFORM)
 	//	if (u8System_Pwr_State == SYSTEM_S0_S3)  //@@521601-2
@@ -391,72 +651,28 @@ UINT8 PF_MAINON_OFF(void)
 	return 1;
 }
 
+/*
+ * Turn on CPU Core power. this power only work in S0
+ */
 UINT8 PF_VRON_ON(void)
 {
 	VRON_ON();
 	return 1;
 }
 
+/*
+ * Turn off CPU Core power.
+ */
 UINT8 PF_VRON_OFF(void)
 {
 	VRON_OFF();
 	return 1;
 }
-UINT8 PF_VRON_MAINON_POWEROFF(void) //instead of VRON_OFF and MAINON_OFF
-{
-	VRON_OFF();
-	MAINON_OFF();	//power off sequence <10us for SKL
-	return 1;
-}
-UINT8 PF_ECPWROK_ON(void)
-{
-	ECPWROK_ON();
-	return 1;
-}
-UINT8 Hook_Win_Vkey(void)
-{
-	return 1;
-}
-
-UINT8 PF_ECPWROK_OFF(void)
-{
-	ECPWROK_OFF();
-	return 1;
-}
-//moMo [Add] 20140207_2+
-UINT8 PF_Read_SUSB(void)
-{
-	if (Read_SUSB())
-	{
-		SET_MASK(u8PowerSeq_Flag,slps3_on);
-		return (1);
-	}
-	else
-	{
-		CLEAR_MASK(u8PowerSeq_Flag,slps3_on);
-	}
-
-	return (0);
-}
 
 /*
- * Read PCH SLP_S4# status to enter/exit S4/S5 or Deep S4/S5.
+ * detect HW power good ready to booting. EC will shutdown power off if HW
+ * power good not ready over 500ms to protect CPU.
  */
-UINT8 PF_Read_SUSC(void)
-{
-	if (Read_SUSC())
-	{
-		SET_MASK(u8PowerSeq_Flag,slps5_on);
-		return (1);
-	}
-	else
-	{
-		CLEAR_MASK(u8PowerSeq_Flag,slps5_on);
-	}
-
-	return (0);
-}
-
 UINT8 PF_Read_HWPG(void)
 {
 	if (Read_HWPG())
@@ -472,7 +688,7 @@ UINT8 PF_Read_HWPG(void)
 
 		if (u16HWPG_Timer>T_HWPG)
 		{
-			Oem_TriggerS0S5(SC_HWPGSx_S0Off,TurnOffRVCC);
+			Oem_DoTriggerS0S5(SC_HWPGSx_S0Off, TurnOffRVCC);
 			u16HWPG_Timer = 0x00;
 		}
 
@@ -480,112 +696,38 @@ UINT8 PF_Read_HWPG(void)
 	}
 }
 
-UINT8 PF_LANPOWER_ON(void)
+/*
+ * Send EC (System) Power OK to PCH to ready to BIOS booting.
+ * 	IMVP_PG -> PCH_PWROK -> EC_PWROK -> SYS_PWROK -> PLTRST(PCH)
+ *		-> CPURST(CPU) -> BIOS booting (System)
+ */
+UINT8 PF_ECPWROK_ON(void)
 {
-	LAN_POWER_ON();
-	WLAN_PW_ON();
+	ECPWROK_ON();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
 
-UINT8 PF_LANPOWER_OFF(void)
+/*
+ * Assert EC Power OK (Low) to enter sleep mode
+ */
+UINT8 PF_ECPWROK_OFF(void)
 {
-	//moMo [Fix] 20140103_1+
-	//if(IS_MASK_SET(EC_PSW, EC_LanWU) && IS_MASK_SET(POWER_FLAG1,adapter_in))
-	if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake))
-		//moMo [Fix] 20140103_1-
-	{
-		// Don't turn off lan power for wake on lan
-	}
-	else
-	{
-		LAN_POWER_OFF();
-
-		// +20200222 ++> modify wlan_pw state in modern standby
-		if (!Read_SUSB()&&Read_SUSC())					// +20200407
-		{
-			WLAN_PW_ON();
-		}
-		else
-		{
-			WLAN_PW_OFF();
-		}
-
-		// 20200222 <--
-	}
-
+	ECPWROK_OFF();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
-
-UINT8 PF_VOLMUTE_ON(void)
-{
-	VOLMUTE_ON();
-	return 1;
-}
-UINT8 PF_VOLMUTE_OFF(void)
-{
-	VOLMUTE_OFF();
-	return 1;
-}
-
-UINT8 PF_USB_ON(void)
-{
-	USB_PWR_ON();
-	TYPEC_CHG_ON();
-	TYPEC_CHG_HI_ON();
-	return 1;
-}
-
-UINT8 PF_USB_OFF(void)
-{
-	USB_PWR_OFF();			// legacy USB port
-	TYPEC_CHG_OFF();
-	TYPEC_CHG_HI_OFF();
-	return 1;
-}
-
-
-
-//moMo [Add] 20120117_2-
-
-UINT8 PF_ACPRESENT_ON(void)
-{
-	ACPRESENT_ON();
-	return 1;
-}
-
-UINT8 PF_Check_ACPRESENT(void)
-{
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
-	{
-		ACPRESENT_ON();
-	}
-	else
-	{
-		ACPRESENT_OFF();
-	}
-
-	return 1;
-}
-
-
-UINT8 PF_PCH_PROCHOT_ON(void)
-{
-	PCH_PROCHOT_ON_SC();
-	return 1;
-}
-
-UINT8 PF_PCH_PROCHOT_OFF(void)//S0 to Sx, Sx to S0
-{
-	PCH_PROCHOT_OFF_SC();
-	return 1;
-}
-
-
 
 /*
  * Power Sequence from pG3 to S5
  */
-UINT8 G3_Pch_Rsmrst_On(void)
+UINT8 PF_G3_PCH_RSMRST_ON(void)
 {
 	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
@@ -598,7 +740,7 @@ UINT8 G3_Pch_Rsmrst_On(void)
 /*
  * Turn off pch power to chip RTC reset
  */
-UINT8 G3_Pch_Power_Off(void)
+UINT8 PF_G3_PCH_PWR_OFF(void)
 {
 	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
 	{
@@ -616,11 +758,12 @@ UINT8 G3_Pch_Power_Off(void)
 #endif
 		}
 
-#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))		/* IO expender use S5 power rail */
-		CLEAR_MASK(u8IO_Status, IO_InitOK);
-		CLEAR_MASK(u8IO_Status, IO_InitFail);
+#if (IO830x_SUPPORT)
+		CLEAR_MASK(IO_STATUS0, IO_InitOK);
+		CLEAR_MASK(IO_STATUS0, IO_InitFail);
 #endif
-		CLEAR_MASK(u8PowerSeq_Flag,PCH_Power_On);
+		CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);
+		CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
 		ACPRESENT_OFF();
 		PF_DNBSWON_ON();
 	}
@@ -628,7 +771,7 @@ UINT8 G3_Pch_Power_Off(void)
 	return 1;
 }
 
-UINT8 G3_Espi_Reset_On(void)
+UINT8 PF_G3_ESPI_RST_ON(void)
 {
 	//#if (ESPI_INTERFACE_SUPPORT)
 	//	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
@@ -640,69 +783,69 @@ UINT8 G3_Espi_Reset_On(void)
 }
 
 
-UINT8 G3_Espi_Reset_Complete(void)
+UINT8 PF_G3_ESPI_RST_DONE(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 
-	if (IS_MASK_CLEAR(u8EVT_Status1,EC_SW_Mirror))
+	if (IS_MASK_CLEAR(u8EVT_Status1, EC_SW_Mirror))
 	{
 		RSTS &= 0x3F;
 		WNCKR = 0x00;               // Delay 15.26 us
 		WNCKR = 0x00;               // Delay 15.26 us
 		RSTS |= 0x44;
-		SET_MASK(ESGCTRL2,ESPIIPG);
+		SET_MASK(ESGCTRL2, ESPIIPG);
 	}
 
 #endif
 	return 1;
 }
 
-UINT8 G3_Rtc_Reset_On(void)
+UINT8 PF_G3_RTC_RST_ON(void)
 {
 	RTC_Reset_ON();
 	return 1;
 }
 
-UINT8 G3_Rtc_Reset_Off(void)
+UINT8 PF_G3_RTC_RST_OFF(void)
 {
 	RTC_Reset_OFF();
 	return 1;
 }
 
-UINT8 G3_Rtc_Reset_Complete(void)
+UINT8 PF_G3_RTC_RST_DONE(void)
 {
-	if (BRAM[56]==0x55)
+	if (BRAM[56] == 0x55)
 	{
-		BRAM[56]=0;
+		BRAM[56] = 0;
 	}
 	else
 	{
-#if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
+#if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
-		if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
+		if (((u8CrisisKey_Status & 0x84) == 0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET))
 #else
-		if ((u8CrisisKey_Status&0x84)==0x84)
+		if ((u8CrisisKey_Status & 0x84) == 0x84)
 #endif
 		{
 			u8CrisisKey_Status &= 0x7B;
-			SET_MASK(u8Bios_Option_Mode,bios_win_v);
+			SET_MASK(u8Bios_Option_Mode, bios_win_v);
 			/* hot key to disable top swap feaute !! */
 #if (EC_ROM_LOG_SUPPORT)
 			Oem_ReadECRomLog();
 			SPIBuffer[ECLOG_TOPSWAP_FLG] = 0;
 			Oem_SaveECRomLog();
 #endif
-			CLEAR_MASK(u8Power_Flag3,topswap_pin);
-#if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
+			CLEAR_MASK(u8Power_Flag3, topswap_pin);
+#if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
-			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
+			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET))
 			{
 				/* Indicator for which condition it triggered */
 				PWRSEQ_RamDebug(0xA5);
 			}
 
-			CLEAR_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
-			SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET_DONE);
+			CLEAR_MASK(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET);
+			SET_MASK(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET_DONE);
 #endif
 		}
 	}
@@ -717,16 +860,17 @@ UINT8 G3_Rtc_Reset_Complete(void)
 /*
  * Setup PCH GPIOs before PCH power turn on
  */
-UINT8 S5_Pch_Gpio_PwrSw(void)
+UINT8 PF_RVCC_GPIO_ON(void)
 {
 	/*
 	 * Fixed ME status incorrect!
 	 */
-	//	PF_DNBSWON_OFF();
-	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	PF_DNBSWON_OFF();
+
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
 	{
 #if (ESPI_INTERFACE_SUPPORT)
-		CLEAR_MASK(ESGCTRL2,ESPIIPG);
+		CLEAR_MASK(ESGCTRL2, ESPIIPG);
 #endif
 		/*
 		 * Turn off USB port power plan!!
@@ -741,9 +885,9 @@ UINT8 S5_Pch_Gpio_PwrSw(void)
 /*
  * setup PCH resset pins before pch power on
  */
-UINT8 S5_Pch_Chip_Reset(void)
+UINT8 PF_RVCC_CPU_RST(void)
 {
-	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
 	{
 		RSMRST_ON();
 		PWRSEQ_RamDebug(0x11);
@@ -764,9 +908,9 @@ UINT8 S5_Pch_Chip_Reset(void)
  * -> VCC_VNNEXT_1P05
  * -> RSMRST become High
  */
-UINT8 S5_Turn_On_Pch_Power(void)
+UINT8 PF_RVCC_ON(void)
 {
-	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
 	{
 		APU_S5_ON();
 		S55V_ON();          	/* Turn on 5VS5 power */
@@ -781,7 +925,7 @@ UINT8 S5_Turn_On_Pch_Power(void)
 /*
  * Turn on DSW (Deep Sleep Well) power
  */
-UINT8 S5_Turn_On_Suson_Power(void)
+UINT8 PF_RVCC_SLP_SUS_ON(void)
 {
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
 	{
@@ -793,13 +937,27 @@ UINT8 S5_Turn_On_Suson_Power(void)
 }
 
 /*
+ * DSW Power OK Reset Complete
+ */
+UINT8 PF_RVCC_DSW_ON(void)
+{
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
+	{
+		//		RSMRST_OFF();
+		DPWROK_EC_ON();
+		PWRSEQ_RamDebug(0x14);
+	}
+
+	return 1;
+}
+/*
  * Waiting SLP_SUS ready to prepare enter/exit deep sleep state.
- * 	-In Prepare Enter deep sleep, turn SLP_SUN power off and wait SUSWARN
+ * 	-In Prepare Enter deep sleep, turn SLP_SUS power off and wait SUSWARN
  *	 handshake wirh SUSACK to enter deep S3.
- *	-In Exit deep sleep, it need turn on S5ON/SLP_SUSN_ON to enter *deep sleep
+ *	-In Exit deep sleep, it need turn on S5_ON/SLP_SUS to enter *deep sleep
  * 	 to normal mode.
  */
-UINT8 S5_Pch_Gpio_Suson(void)
+UINT8 PF_RVCC_DEEP_SLP(void)
 {
 	UINT8 result=FALSE;
 
@@ -817,37 +975,91 @@ UINT8 S5_Pch_Gpio_Suson(void)
 	return result;
 }
 
-
-
 /*
- * DSW Power OK Reset Complete
+ * Turn on Suspend Power (DDR Power). This power need keep when system
+ * enter suspend.
  */
-UINT8 S5_DSW_Power_Resume(void)
+UINT8 PF_SUSON_ON(void)
 {
-	if (IS_MASK_CLEAR(u8PowerSeq_Flag,PCH_Power_On))
-	{
-		RSMRST_OFF();
-		DPWROK_EC_ON();
-		PWRSEQ_RamDebug(0x14);
-	}
-
+	SUSON_ON();
 	return 1;
 }
 
-UINT8 hook_seq_on_gpio1(void)
+
+/*
+ * Turn off Resume VCC power of PCH and need keep resumce VCC power for
+ * system wakeup
+ */
+UINT8 PF_RVCC_OFF(void)
+{
+	if (IS_MASK_SET(u8EC_PState_Wake,ec_lan_wake)
+#if (HP_TWO_RTC_TIMER)
+			|| (IS_MASK_SET(u8EC_PState_Wake, ec_rtc_wake_in_ac) && IS_MASK_SET(u8Power_Flag1, adapter_in))
+#endif
+			||IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake)
+			||IS_MASK_SET(u8EC_PState_Wake,ec_bt_wake))
+	{
+		;
+	}
+	else
+	{
+		/*
+		 * DC mode or RTC wake up disalbe
+		 */
+		/* Non-vPro sku */
+		//if (IS_MASK_SET(u8PowerSeq_Flag, Turn_Off_PCH_Power))
+		//{
+		//	PWRSEQ_RamDebug(0x60);
+		//	SetPowerSeqStep(SYSTEM_S5_pG3);
+		//}
+		//else
+		//{
+		u16Dealy_Prime_Off = DelayToTurnOffS5On;
+		//}
+	}
+
+	//CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
+	return 1;
+}
+
+
+
+/*
+ * Turn off Suspend Power (DDR Power).
+ */
+UINT8 PF_SUSON_OFF(void)
+{
+	SUSON_OFF();
+	GC6_MS_EN_OFF();			/* GC6 disable */
+	return 1;
+}
+
+UINT8 PF_EN_5VDDR_USM_ON(void)
+{
+	EN_5VDDR_USM_ON();
+	return 1;
+}
+
+UINT8 PF_EN_5VDDR_USM_OFF(void)
+{
+	EN_5VDDR_USM_OFF();
+	return 1;
+}
+
+UINT8 PF_KBC_EVENT_OFF(void)
 {
 	Hook_SMIOFF();
 	Hook_SCIOFF();
 	return 1;
 }
-UINT8 hook_seq_on_gpio2(void)
+UINT8 PF_KBC_RST_OFF(void)
 {
 	Hook_A20ON();
 	Hook_KBRSTOFF();
 	return 1;
 }
 
-UINT8 hook_seq_off_gpio1(void)
+UINT8 PF_KBC_RST_ON(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
 	Hook_KBRSTOFF();
@@ -858,15 +1070,67 @@ UINT8 hook_seq_off_gpio1(void)
 	return 1;
 }
 
-UINT8 hook_seq_off_gpio2(void)
+/*
+ * Turn off Sensor Hub power
+ */
+UINT8 PF_HUB_PWR_OFF(void)
 {
-#if (ESPI_INTERFACE_SUPPORT)
-#else
-	Hook_SMIOFF();
-	Hook_SCIOFF();
-#endif
+	HUB_PWR_OFF();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
 	return 1;
 }
+
+#if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
+/*
+ * Turn on TYPE-C PD IC port power
+ */
+void PF_USB_TypeC_S3_ON(void)
+{
+	if (System_Pd_type != IFX_PD)
+	{
+		return;
+	}
+
+	u8PD_PortEnable_Count = 2;
+	CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
+}
+
+/*
+ * Turn off TYPE-C PD IC port power
+ */
+void PF_USB_TypeC_S3_OFF(void)
+{
+	if (System_Pd_type != IFX_PD)
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(u8Power_Flag1,adapter_in))		// AC mode
+	{
+		;
+	}
+	else	// DC mode
+	{
+		if (IS_MASK_CLEAR(u8Sys_Model,usb_charge_en))	// F10 USB charge item is disable.
+		{
+			u8PD_DoProc = OEM_Disable_PORTAll;
+			CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
+		}
+		else										// F10 USB charge item is enable.
+		{
+			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
+					&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
+			{
+				u8PD_DoProc = OEM_Disable_PORTAll;
+				CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
+			}
+		}
+	}
+}
+#endif
 
 /*
  *  Do G3 -> S0 power sequnce (RTCreset + S5 )
@@ -874,11 +1138,10 @@ UINT8 hook_seq_off_gpio2(void)
 const sPowerSEQ  asPowerSEQS5pG3[]=
 {
 	{ 0x0000,               	0,      0,  },  // Dummy step always in the top of tabel
-	{ G3_Pch_Rsmrst_On,     	20,     0,  },
-	{ G3_Pch_Power_Off,     	0,      0,  },
-	{ G3_Espi_Reset_On,     	2,     	0,  },
-	{ G3_Espi_Reset_Complete,   50,     0,  },
-	{ PF_VOLMUTE_ON,        	0,      0,  },
+	{ PF_G3_PCH_RSMRST_ON,     	20,     0,  },
+	{ PF_G3_PCH_PWR_OFF,     	0,      0,  },
+	{ PF_G3_ESPI_RST_ON,     	2,     	0,  },
+	{ PF_G3_ESPI_RST_DONE,   	50,     0,  },
 	{ S0_S5Variable,        	0,      0,  },  // always in the end of tabel
 };
 
@@ -888,13 +1151,13 @@ const sPowerSEQ  asPowerSEQS5pG3[]=
 const sPowerSEQ  asPowerSEQpG3S5[]=
 {
 	{ 0x0000,               	0,      0,  },  // Dummy step always in the top of tabel
-	{ G3_Pch_Rsmrst_On,     	20,     0,  },
-	{ G3_Pch_Power_Off,     	0,      0,  },
-	{ G3_Espi_Reset_On,     	2,     	0,  },
-	{ G3_Espi_Reset_Complete,   50,     0,  },
-	{ G3_Rtc_Reset_On,   		100,    0,  },
-	{ G3_Rtc_Reset_Off,   		0,      0,  },
-	{ G3_Rtc_Reset_Complete,   	0,      0,  },
+	{ PF_G3_PCH_RSMRST_ON,     	20,     0,  },
+	{ PF_G3_PCH_PWR_OFF,     	0,      0,  },
+	{ PF_G3_ESPI_RST_ON,     	2,     	0,  },
+	{ PF_G3_ESPI_RST_DONE,   50,     0,  },
+	{ PF_G3_RTC_RST_ON,   		100,    0,  },
+	{ PF_G3_RTC_RST_OFF,   		0,      0,  },
+	{ PF_G3_RTC_RST_DONE,   	0,      0,  },
 };
 
 /*
@@ -903,41 +1166,35 @@ const sPowerSEQ  asPowerSEQpG3S5[]=
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
 	{ 0x0000,                   0,      0,  },	// Dummy step always in the top of tabel
-	{ S5_Pch_Gpio_PwrSw,        70,     0,  },
-	{ S5_Pch_Chip_Reset,        5,     	0,  },
-	{ S5_Turn_On_Pch_Power,		0,		0,	},
-	{ S5_Turn_On_Suson_Power,	10,		0,	},
-	{ S5_DSW_Power_Resume,		0,		0,	},
-	{ S5_Pch_Gpio_Suson,		70,		0,	},
-	{ PF_Check_ACPRESENT,	  	130,    0,  },
-	{ hook_seq_on_gpio1,        0,	  	0, 	},
+	{ PF_RVCC_GPIO_ON,        	70,     0,  },	/* Turn on PCH power (RVCC) */
+	{ PF_RVCC_CPU_RST,        	5,     	0,  },
+	{ PF_RVCC_ON,				0,		0,	},
+	{ PF_RVCC_SLP_SUS_ON,		10,		0,	},
+	{ PF_RVCC_DSW_ON,			0,		0,	},
+	{ PF_RVCC_DEEP_SLP,			70,		0,	},
+	{ PF_Check_ACPRESENT,	  	130,    0,  },	/* Check AC adapter status */
+	{ PF_KBC_EVENT_OFF,        0,	  	0, 	},
 
 	{ PF_PCH_PROCHOT_OFF,       0,      0,  },
 	{ PF_DNBSWON_ON,           	80,    	0,  },
 #if (ESPI_INTERFACE_SUPPORT)
 	{ PF_INIT_PMIO,             0,      0,  },
 #endif
-	{ PF_Read_SUSB,             0,      1,  },
-	{ PF_Read_SUSC,             0,      1,  },
-	{ PF_DNBSWON_OFF,           0,      0,  },
-	{ PF_SUSON_ON,              30,     0,  },
-	{ PF_EN_5VDDR_USM_OFF, 		30,     0,  },
-	{ PF_LANPOWER_ON,           0,      0,  },
-	{ PF_USB_ON,                4,      0,  },
+	{ PF_Read_SUSB,             0,      1,  },	/* check PCH SLP_S3# high */
+	{ PF_Read_SUSC,             0,      1,  },	/* check PCH SLP_S5# high */
+	{ PF_DNBSWON_OFF,           0,      0,  },	/* de-assert power button to PCH */
+	{ PF_SUSON_ON,              30,     0,  },	/* Turn on DDR power */
+	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
+	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_VOLMUTE_ON,            0,      0,  },
-	{ PF_MAINON_ON,            	10,     0,  },
-	//	{ Hook_A20ON,               0,      0,  },
-	//	{ Hook_KBRSTOFF,            0,      0,  },
-	{ hook_seq_on_gpio2,        0,      0,  },
-	{ PF_Read_HWPG,            	20,     1,  },
-	{ PF_Read_HWPG,            	90,     1,  },
-	//	{ PF_Enable_HSPI,          	10,     0,  },
-	{ PF_VRON_ON,             	150,    0,  },
+	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
+	{ PF_KBC_RST_OFF,        	0,      0,  },
+	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
+	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
-	{ PF_ECPWROK_ON,           	15,     0,  },
-	{ Hook_Win_Vkey,            1,      0,  },
+	{ PF_ECPWROK_ON,           	15,     0,  },	/* EC power ready to PCIe reset */
 #if (IR_SENSOR_SUPPORT)
 	{ Init_OST_IR_Sensor,		0,		0,	},
 #endif
@@ -950,22 +1207,18 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF,  		    0,      0,  },
-	{ PF_EN_5VDDR_USM_ON,   	0,      0,  },
-	//	{ PF_Disable_HSPI,  	    0,      0,  },
-	{ PF_ECPWROK_OFF,   	   	40,     0,  },
-	{ PF_EN_5VDDR_USM_OFF, 		50,     0,  },
-	//	{ PF_VRON_OFF,      	    5,      0,  },
-	{ PF_VRON_MAINON_POWEROFF,	5,		0,	},
-	{ PF_LANPOWER_OFF,			0,		0,	},
-	{ PF_USB_OFF,			   	10,		0,	},
-	{ PF_MAINON_OFF, 			1,		0,	},
-	{ hook_seq_off_gpio1,		0,		0,	},
-	{ hook_seq_off_gpio2,		0,		0,	},
-	{ PF_Check_ACPRESENT,		0,		0,	},
-	{ PF_SUSON_OFF,				0,		0,  },
-	{ PF_PCH_PROCHOT_OFF,		0,      0,  },
-	{ PF_RVCC_OFF,				0,		0,  },
+	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
+	{ PF_ECPWROK_OFF,   	   	40,     0,  },	/* assert EC Power OK */
+	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power  */
+	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
+	{ PF_LANPOWER_OFF,			5,		0,	},	/* Turn off LAN power */
+	{ PF_USB_OFF,				5,		0,	},	/* Turn off USB power */
+	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
+	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
+	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
+	{ PF_SUSON_OFF,				0,		0,  },	/* Turn off DDR power */
+	{ PF_PCH_PROCHOT_OFF,		0,      0,  },	/* */
+	{ PF_RVCC_OFF,				0,		0,  },	/* Check Turn Off RVCC power */
 	{ PF_VOLMUTE_ON,			0,		0,  },
 	{ S0_S5Variable,			0,		0,  },  // always in the end of tabel
 };
@@ -977,17 +1230,14 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 {
 	{ 0x0000,					0,		0,	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,			0,		0,	},
-	//	{ Hook_SMIOFF,				0,		0,	},
-	//	{ Hook_SCIOFF,				0,		0,	},
-	{ hook_seq_on_gpio1,		0,		0,	},
+	{ PF_KBC_EVENT_OFF,			0,		0,	},
 	{ PF_VOLMUTE_ON,			0,		0,	},
-	{ PF_LANPOWER_ON,			0,		0,	},
-	{ PF_USB_ON,				5,		0,	},
+	{ PF_LANPOWER_ON, 			5,     	0,  },
+	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MAINON_ON, 			1,		0,	},
-	//	{ Hook_A20ON,				0,		0,	},
-	//	{ Hook_KBRSTOFF,			0,		0,	},
-	{ hook_seq_on_gpio1,		0,		0,	},
-	{ PF_Read_HWPG, 			0,		1,	},
+	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
+	{ PF_KBC_RST_OFF,			0,		0,	},
+	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 	{ PF_VRON_ON,				60, 	0,	},
 	{ ReadThmSensorID,			0,		0,	},
@@ -1011,18 +1261,17 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	//	{ PF_Disable_HSPI,      	0,      0,  },
 	{ PF_ECPWROK_OFF, 	    	20,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
-	{ PF_VRON_MAINON_POWEROFF,	10,		0, 	},
-	{ PF_LANPOWER_OFF,      	0,		0, 	},
-	{ PF_USB_OFF,				10,		0,  },
+	{ PF_VRON_OFF,				0,		0, 	},
+	{ PF_LANPOWER_OFF,			5,		0,	},
+	{ PF_USB_OFF,				5,		0,	},
+	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
 #ifdef AMD_MODERNSTANDBY_S3
-	{ PF_MAINON_OFF_S3,    		0,      0,  },
+	{ PF_MAINON_OFF_S3,    		10,     0,  },
 #else
-	{ PF_MAINON_OFF,            0,      0,  },
+	{ PF_MAINON_OFF,            10,     0,  },
 #endif
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
-	//	{ Hook_KBRSTON, 		    0,		0,  },
-	//	{ Hook_A20OFF,      	    0,		0,  },
-	{ hook_seq_off_gpio1, 	    0,		0,  },
+	{ PF_KBC_RST_ON, 	    	0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel
 };
 
@@ -1144,6 +1393,7 @@ void OEM_SX_S0CommVar(void)
 	}
 
 #else
+	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
 	PWRLED1_ON();
 #endif
@@ -1262,7 +1512,7 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
 	{
 		/* Lid is open */
-		TP_DISABLE_OFF();                    	//enable TP wake
+		SetupTouchpadLed();	/* setup TP status and LED */
 		CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);    	//0: already send
 	}
@@ -1324,7 +1574,6 @@ void SX_S0CommVar(void)
 	SET_MASK(u8Sys_Ctrl5,full_keys_mode);           // default full keyboard
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
 	CLEAR_MASK(u8Sys_Ctrl1,local_hot_to_s4);
-	TPM_S0I3_OFF();
 	EnableConfigSmartCharger();
 	oem_pd_SXToS0();
 
@@ -1440,7 +1689,7 @@ UINT8 S5_S0Variable(void)
 #endif
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red));	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
-	u8FourZoneKBBLTestMode = 0;
+	u8FourZoneKBBLTestMode = 0; 										// Default turn off
 	return 1;
 }
 
@@ -1535,7 +1784,6 @@ void OEM_S0_SXCommVar(void)
 	P80_CLK_Ctrl() = INPUT;
 	P80_DATA_Ctrl() = INPUT;
 #endif
-	TPM_S0I3_ON();
 #if (EC_RTC_TIMER_CAL_SUPPORT)
 	u8RTC_Cal_Delay_Offset = bRTC_Cal_Delay_Offset_Default;
 #endif
@@ -1669,7 +1917,7 @@ UINT8 S0_S5Variable(void)
 
 #endif
 	Led_Data = 0;
-	TP_DISABLE_ON();                        // Disable T/P
+	TP_DISABLE_ON();  			/* Disable T/P */
 #if (ESPI_INTERFACE_SUPPORT)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
@@ -2820,34 +3068,37 @@ void Monitor_IMVP_PWRGD(void)
  */
 void CheckAutoS5S0(void)		// [CHECKED]
 {
-	if (u8EC_WDT_Reset)
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,Turn_Off_PCH_Power))
 	{
-		u8EC_WDT_Reset = 0;
-		SetDelayDoPowerSeqTime(1000);
-		u8System_Pwr_State = SYSTEM_EC_WDTRST;
+		if (u8EC_WDT_Reset)
+		{
+			u8EC_WDT_Reset = 0;
+			SetDelayDoPowerSeqTime(1000);
+			u8System_Pwr_State = SYSTEM_EC_WDTRST;
 #if HP_PLN_SUPPORT
-		NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
+			NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
 #endif
 #ifdef UART_DEBUG
-		UartMsgPwrStateChg();
+			UartMsgPwrStateChg();
 #endif
-	}
-	else if (u8EC_Auto_Power_On)
-	{
-		u8EC_Auto_Power_On = 0;
-		SetDelayDoPowerSeqTime(1000);
-		Oem_TriggerS5S0();
-	}
-	else
-	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
+		}
+		else if (u8EC_Auto_Power_On)
 		{
-			if (BRAM[63] == 0x55)
+			u8EC_Auto_Power_On = 0;
+			SetDelayDoPowerSeqTime(1000);
+			Oem_TriggerS5S0();
+		}
+		else
+		{
+			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
 			{
-				BRAM[63] = 0x00;
-				CLEAR_MASK(KBHISR, SYSF);
-				Ccb42_SYS_FLAG = 0;
-				Oem_TriggerS5S0();
+				if (BRAM[63] == 0x55)
+				{
+					BRAM[63] = 0x00;
+					CLEAR_MASK(KBHISR, SYSF);
+					Ccb42_SYS_FLAG = 0;
+					Oem_TriggerS5S0();
+				}
 			}
 		}
 	}
@@ -2917,7 +3168,7 @@ void Hook_LPCRST(void)
 	u8S3_Resume_WA1 = 30;  						// when ACPI mode after 30sec(1sec*30)
 	u8S3_Resume_WA2 = 180; 						// just check with 30+180sec=210sec.
 	u8S3_Resume_WA3 = 6;
-	u8Sys_Wake_Source= 0;
+	u8Sys_Wake_Source = 0;
 	CLEAR_MASK(u8KBTPD_Ctrl1,tpd_send_ok);
 
 	if (u8BIOS_SerrLED == 0)
@@ -2971,6 +3222,9 @@ void Hook_LPCRST(void)
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8Bios_Option_Mode,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
+#if (HP_GAMING_MODEL)
+	HpOghInit();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
 #endif
@@ -3330,6 +3584,12 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
 			}
 		}
 	}
+
+	if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
+	{
+		PWRSEQ_RamDebug(0x60);
+		SetPowerSeqStep(SYSTEM_S5_pG3);
+	}
 }
 
 /*
@@ -3598,14 +3858,15 @@ void Thermistor62368Protection(void)		// BY PROJECT
 /*
  * USB charging mode control routine.
  */
-void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
+void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
-		USB_PWR_ON();
-		USB_CTRL2_HI();
+		TYPEA_CHG_ON();
+		TYPEA_CHG_HI_ON();
+		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
-		TYPEA_SEL_LO(); // ILIM_SEL as High
+		TYPEA_SEL_LO();	// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
 		TYPEC_CHG_ON();
@@ -3614,10 +3875,11 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 	}
 	else if (mode == USBMode_OFF)
 	{
-		USB_PWR_OFF();
-		USB_CTRL2_LO();
+		TYPEA_CHG_OFF();
+		TYPEA_CHG_HI_OFF();
+		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
-		TYPEA_SEL_LO();// ILIM_SEL as High
+		TYPEA_SEL_LO();	// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
 		TYPEC_CHG_OFF();
@@ -3626,12 +3888,11 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
-		// USB type-A did NOT support BC1.2 charge!!
-		//USB_PWR_ON();
-		USB_PWR_OFF();
-		USB_CTRL2_LO();
+		TYPEA_CHG_ON();
+		TYPEA_CHG_HI_ON();
+		USBCTRL2_OFF();
 #if (EC_USBD_DYNAMIC_CHARGE)
-		TYPEA_SEL_LO();// ILIM_SEL as High
+		TYPEA_SEL_LO();	// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
 		TYPEC_CHG_ON();
@@ -3640,10 +3901,11 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
-		USB_PWR_ON();
-		USB_CTRL2_HI();
+		TYPEA_CHG_ON();
+		TYPEA_CHG_HI_ON();
+		USBCTRL2_ON();
 #if (EC_USBD_DYNAMIC_CHARGE)
-		TYPEA_SEL_LO();// ILIM_SEL as High
+		TYPEA_SEL_LO();	// ILIM_SEL as High
 #endif
 #if (CC_LOGIC_SUPPORT)
 		TYPEC_CHG_ON();
@@ -3654,9 +3916,8 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
-		USB_PWR_ON();
-		USB_CTRL2_HI();
-		TYPEA_SEL_HI();// ILIM_SEL as Low
+		USBCTRL2_ON();
+		TYPEA_SEL_HI();	// ILIM_SEL as Low
 	}
 
 #endif
@@ -3666,7 +3927,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 	{
 		if (mode == USBMode_OFF)
 		{
-			if (IS_MASK_CLEAR(u8EC_PState_Wake, ec_auto_mation))
+			if (IS_MASK_CLEAR(u8EC_PState_Wake,ec_auto_mation))
 			{
 				asPDDataS[PD_Port1].BC12_Status.field.SetPortRole = PD_PORT_SINK;
 #if (PD_PortAll >= 2)
@@ -3676,7 +3937,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 		}
 		else
 		{
-			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC) && IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PowerSource) && SystemNotS0)
+			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else
@@ -3688,7 +3949,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 
 			// When PD port is power source, it's don't need to switch.
 			// To avoid power drop by re-detect.
-			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC) && IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource) && SystemNotS0)
+			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else
@@ -3707,8 +3968,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 	{
 #if (PD_PortAll == 1)
 
-		if ((u8Sys_Usb_Mode != mode)
-				&& IS_MASK_VAL(asPDDataS[PD_Port1].Status0, PdRunInNormal+PdRunInit))
+		if ((u8Sys_Usb_Mode != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit))
 		{
 			u8Sys_Usb_Mode = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
@@ -3717,9 +3977,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 #endif
 #if (PD_PortAll >= 2)
 
-		if ((u8Sys_Usb_Mode != mode)
-				&& IS_MASK_VAL(asPDDataS[PD_Port1].Status0, PdRunInNormal+PdRunInit)
-				&& IS_MASK_SETS(asPDDataS[PD_Port2].Status0, PdRunInNormal+PdRunInit))
+		if ((u8Sys_Usb_Mode != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit) && IS_MASK_SETS(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
 		{
 			u8Sys_Usb_Mode = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
@@ -3732,18 +3990,18 @@ void OEM_USBPS_CONTROL(UINT8 mode)	// NEED TO CHECK G3Q AND G3S
 #endif
 }
 
-void OEM_MonitorUSBPS(void)		// [CHECKED]
+void OEM_MonitorUSBPS(void)
 {
 	if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)
 	{
 		if (SystemIsS3)
 		{
-			/* OS enter S3 */
+			/* If OS enter S3 */
 			S55V_ON();
 
 			if (IS_MASK_SET(u8Power_Flag1, adapter_in))
 			{
-				/* AC mode */
+				/* AC Mode */
 				if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
 				{
 					OEM_USBPS_CONTROL(USBMode_DCPWAKE);
@@ -3775,12 +4033,18 @@ void OEM_MonitorUSBPS(void)		// [CHECKED]
 		}
 		else
 		{
-			/* OS enter S4/S5 */
+			/* If OS enter S4/S5 */
 			if (IS_MASK_SET(u8Power_Flag1, adapter_in))
 			{
-				/* AC mode */
+				/* AC Mode */
 				if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
 				{
+					if (!Read_S55V())
+					{
+						S55V_ON();
+						DelayXms(5);
+					}
+
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 				}
 				else
@@ -3797,8 +4061,14 @@ void OEM_MonitorUSBPS(void)		// [CHECKED]
 				}
 				else
 				{
-					if (IS_MASK_SET(u8Sys_Model,usb_charge_en))
+					if (IS_MASK_SET(u8Sys_Model, usb_charge_en))
 					{
+						if (!Read_S55V())
+						{
+							S55V_ON();
+							DelayXms(5);
+						}
+
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 					}
 					else
@@ -3809,9 +4079,9 @@ void OEM_MonitorUSBPS(void)		// [CHECKED]
 			}
 		}
 	}
-	else if (SystemIsS0)
+	else if (SystemIsS0) // if OS in S0
 	{
-		/* OS in S0 */
+		/* If OS in S0 */
 		OEM_USBPS_CONTROL(USBMode_CDP);
 	}
 }
@@ -3994,7 +4264,7 @@ void Oem_CamCtrl(void)
 
 				//CLEAR_MASK(GCR34,CAMINCTL);
 				//u8Shutter_Gatting_Time = 30;
-				if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode)) //Fn right key
+				if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))	//Fn right key
 				{
 					e0_prefix_(0x1D, MAKE_EVENT);            // E0 11
 				}
@@ -4086,6 +4356,7 @@ void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 }
 
 
+
 /*
  * Detect Crisis key (Win + V) and boot to BIOS/EC flash recovery
  */
@@ -4093,7 +4364,7 @@ void CheckRTCResetReq(void)
 {
 	if ((u8Power_Seq_Step == 1) && (u16Delay_PwrSeq == 0x00))
 	{
-		if (BRAM[56]==0x55)
+		if (BRAM[56] == 0x55)
 		{
 			/* System rtc reset requirement */
 			SetPowerSeqStep(SYSTEM_pG3_S5);
@@ -4102,9 +4373,9 @@ void CheckRTCResetReq(void)
 		{
 			/* hotkey hold */
 #if (HP_TWO_STEPS_RESET_TIMER)
-			if (((u8CrisisKey_Status&0x84)==0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET))
+			if (((u8CrisisKey_Status & 0x84) == 0x84) || IS_MASK_SET(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET))
 #else
-			if ((u8CrisisKey_Status&0x84)==0x84)
+			if ((u8CrisisKey_Status & 0x84) == 0x84)
 #endif
 			{
 				SetPowerSeqStep(SYSTEM_pG3_S5);

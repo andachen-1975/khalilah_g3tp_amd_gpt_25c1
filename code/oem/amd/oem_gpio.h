@@ -455,7 +455,7 @@
 #define PORTJ0_CTRL     OUTPUT              // EC_RTC_RST
 #define PORTJ1_CTRL     OUTPUT+PULL_UP      // MUTE_LED_CNTL_EC
 #define PORTJ2_CTRL     OUTPUT              // EC_TYPEC_CHG_HI
-#if SSD_PowerLostNotify_Support
+#if HP_PLN_SUPPORT
 	#define PORTJ3_CTRL	INPUT               // SSD_PLN#
 #else
 	#define PORTJ3_CTRL INPUT+PULL_DW       // (N.C) FAN2SIG#
@@ -740,7 +740,7 @@
 	#define IS_SUPPORT_FAN2()		FALSE// TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)
 #endif
 
-#if SSD_PowerLostNotify_Support
+#if HP_PLN_SUPPORT
 	#define SSD_PLN_ON()        GPCRJ3=OUTPUT; CLEAR_MASK(GPDRJ,BIT(3))     // SSD_PLN
 	#define SSD_PLN_OFF()       GPCRJ3=INPUT                                // SSD_PLN
 #endif

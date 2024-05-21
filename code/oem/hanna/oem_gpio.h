@@ -855,7 +855,7 @@
 	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8Platform_Ctrl, dual_fan_active)
 #endif
 
-#if SSD_PowerLostNotify_Support
+#if HP_PLN_SUPPORT
 	#define SSD_PLN_ON()        GPCRH7=OUTPUT; CLEAR_MASK(GPDRH,BIT(7))     /* SSD_PLN	*/
 	#define SSD_PLN_OFF()       GPCRH7=INPUT                                /* SSD_PLN	*/
 #endif

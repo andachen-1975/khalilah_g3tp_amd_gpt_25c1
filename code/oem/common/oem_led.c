@@ -915,6 +915,23 @@ void SystemErrorLEDPatternEx(UINT8 pattern)
 }
 
 /*
+ * Setup Touchpad status and touchpad disable LED
+ */
+void SetupTouchpadLed(void)
+{
+	if (IS_MASK_SET(u8Power_Flag3, touchpad_disable))
+	{
+		TP_DISABLE_ON();
+		TP_LED_ON();
+	}
+	else
+	{
+		TP_DISABLE_OFF();
+		TP_LED_OFF();
+	}
+}
+
+/*
  * The setting of system error led via 62/66 or 380/381
  * The command is 0x81 and Offset is 0x6A with data
  */

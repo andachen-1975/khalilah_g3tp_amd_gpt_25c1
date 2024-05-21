@@ -1622,7 +1622,7 @@ void LidAutoModeManager(void)
 		return;
 	}
 
-	if (IS_MASK_SET(BL_toggle,CS_Leave_LED)
+	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)
 			&& IS_MASK_SET(u8AutoMode_Status,lid_auto_state))
 	{
 		if (u16AutoMode_OffTimer < T_LID_AUTO_OFF)

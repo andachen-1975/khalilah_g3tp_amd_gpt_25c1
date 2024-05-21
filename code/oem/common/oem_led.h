@@ -81,6 +81,7 @@ extern void InitKBLed(void);
 extern void KB_LED_ON(void);
 extern void KB_LED_OFF(void);
 extern void GetKBBL_SKU_ID(void);
+extern void SetupTouchpadLed(void);
 
 #if (EC_PORT_80H_DEBUG)
 	#if (EC_PORT_80H_DEBUG_GPIO)

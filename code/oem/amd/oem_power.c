@@ -212,18 +212,18 @@ UINT8 PF_RVCC_OFF(void)
 	}
 	else    // DC mode or RTC wake up disalbe
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
-		{
-			PWRSEQ_RamDebug(0x60);
-			SetPowerSeqStep(SYSTEM_S5_pG3);
-		}
-		else
-		{
-			u16Dealy_Prime_Off=DelayToTurnOffS5On;
-		}
+		//if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
+		//{
+		//	PWRSEQ_RamDebug(0x60);
+		//	SetPowerSeqStep(SYSTEM_S5_pG3);
+		//}
+		//else
+		//{
+		u16Dealy_Prime_Off=DelayToTurnOffS5On;
+		//}
 	}
 
-	CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
+	//CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
 	return 1;
 }
 
@@ -239,29 +239,14 @@ UINT8 PF_SUSON_OFF(void)
 	return 1;
 }
 
-UINT8 PF_MAINON_ON_Kioxia(void)	 //@524300-1 @534400-2
-{
-	//RamDebug(0x13);
-	MAINON_ON();
-	TS_PWR_ON();
-	//moMo [Add] 20140311_1-
-	//moMo [Add] 20140317_3+
-	//GPDRJ |= 0x02;//for GPCRJ1 = (INPUT + PULL_UP); // DISC2_EC
-	PCI_SERR_Ctrl()=OUTPUT;
-	PCI_SERR_OFF();
-	//AOCS_ON();
-	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
-	return 1;
-}
-
 UINT8 PF_MAINON_ON(void)
 {
 	//RamDebug(0x13);
 	MAINON_ON();
 	TS_PWR_ON();
-#if SSD_PowerLostNotify_Support  //@520900-1
-	SSD_PLN_OFF();  //@520900-1
-#endif //SSD_PowerLostNotify_Support  //@520900-1
+#if HP_PLN_SUPPORT
+	SSD_PLN_OFF();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/*
@@ -303,8 +288,6 @@ UINT8 PF_MAINON_ON(void)
 #endif
 	PCI_SERR_Ctrl()=OUTPUT;
 	PCI_SERR_OFF();
-	//AOCS_ON();
-	TP_DISABLE_ON();// 20200514 for TP issue delay 500ms after sus on.
 	return 1;
 }
 
@@ -324,9 +307,9 @@ UINT8 PF_MAINON_OFF_S3(void)
 
 UINT8 PF_SSD_ON(void)	//@524300-1 @534400-2  begin
 {
-#if SSD_PowerLostNotify_Support
+#if HP_PLN_SUPPORT
 	SSD_PLN_OFF();
-#endif //SSD_PowerLostNotify_Support
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	SSD1_PWR_ON();					// move from PF_RVCC_on
 #endif
@@ -338,9 +321,9 @@ UINT8 PF_MAINON_OFF(void)
 	EC_MAINON_OFF_GPIO();
 	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
 	TS_PWR_OFF();
-#if SSD_PowerLostNotify_Support  //@520900-1
-	SSD_PLN_OFF();  //@520900-1
-#endif //SSD_PowerLostNotify_Support  //@520900-1
+#if HP_PLN_SUPPORT
+	SSD_PLN_OFF();
+#endif
 	// 20200215 ++> update for SSD power control
 #if (PLATFORM_ID == AMD_PLATFORM)
 	//	if (u8System_Pwr_State == SYSTEM_S0_S3)  //@@521601-2
@@ -546,13 +529,13 @@ UINT8 PF_Check_ACPRESENT(void)
 
 UINT8 PF_PCH_PROCHOT_ON(void)
 {
-	PCH_PROCHOT_ON_SC();
+	PCH_PROCHOT_ON();
 	return 1;
 }
 
 UINT8 PF_PCH_PROCHOT_OFF(void)//S0 to Sx, Sx to S0
 {
-	PCH_PROCHOT_OFF_SC();
+	PCH_PROCHOT_OFF();
 	return 1;
 }
 
@@ -597,6 +580,7 @@ UINT8 G3_Pch_Power_Off(void)
 		CLEAR_MASK(u8IO_Status, IO_InitFail);
 #endif
 		CLEAR_MASK(u8PowerSeq_Flag,PCH_Power_On);
+		CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);
 		ACPRESENT_OFF();
 		PF_DNBSWON_ON();
 	}
@@ -647,7 +631,7 @@ UINT8 G3_Rtc_Reset_Off(void)
 
 UINT8 G3_Rtc_Reset_Complete(void)
 {
-	if (BRAM[56]==0x55)
+	if (BRAM[56] == 0x55)
 	{
 		BRAM[56]=0;
 	}
@@ -853,7 +837,6 @@ const sPowerSEQ  asPowerSEQS5pG3[]=
 	{ G3_Pch_Power_Off,     	0,      0,  },
 	{ G3_Espi_Reset_On,     	2,     	0,  },
 	{ G3_Espi_Reset_Complete,   50,     0,  },
-	{ PF_VOLMUTE_ON,        	0,      0,  },
 	{ S0_S5Variable,        	0,      0,  },  // always in the end of tabel
 };
 
@@ -900,13 +883,10 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON,                4,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,            	10,     0,  },
-	//	{ Hook_A20ON,               0,      0,  },
-	//	{ Hook_KBRSTOFF,            0,      0,  },
 	{ hook_seq_on_gpio2,        0,      0,  },
-	{ PF_Read_HWPG,            	20,     1,  },
+	{ PF_VRON_ON,             	50,     0,  },
 	{ PF_Read_HWPG,            	90,     1,  },
 	//	{ PF_Enable_HSPI,          	10,     0,  },
-	{ PF_VRON_ON,             	150,    0,  },
 	{ ReadThmSensorID,          0,      0,  },
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
@@ -927,11 +907,10 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_DNBSWON_OFF,  		    0,      0,  },
 	//	{ PF_Disable_HSPI,  	    0,      0,  },
 	{ PF_ECPWROK_OFF,   	   	40,     0,  },
-	//	{ PF_VRON_OFF,      	    5,      0,  },
-	{ PF_VRON_MAINON_POWEROFF,	5,		0,	},
+	{ PF_VRON_OFF,      	    0,      0,  },
+	{ PF_MAINON_OFF, 			1,		0,	},
 	{ PF_LANPOWER_OFF,			0,		0,	},
 	{ PF_USB_OFF,			   	10,		0,	},
-	{ PF_MAINON_OFF, 			1,		0,	},
 	{ hook_seq_off_gpio1,		0,		0,	},
 	{ hook_seq_off_gpio2,		0,		0,	},
 	{ PF_Check_ACPRESENT,		0,		0,	},
@@ -959,9 +938,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	//	{ Hook_A20ON,				0,		0,	},
 	//	{ Hook_KBRSTOFF,			0,		0,	},
 	{ hook_seq_on_gpio1,		0,		0,	},
+	{ PF_VRON_ON,				60, 	0,	},
 	{ PF_Read_HWPG, 			0,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
-	{ PF_VRON_ON,				60, 	0,	},
 	{ ReadThmSensorID,			0,		0,	},
 	{ InitThmSensor1,			0,		1,	},
 	{ InitThmSensor2,			0,		1,	},
@@ -983,7 +962,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	//	{ PF_Disable_HSPI,      	0,      0,  },
 	{ PF_ECPWROK_OFF, 	    	20,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
-	{ PF_VRON_MAINON_POWEROFF,	10,		0, 	},
+	{ PF_VRON_OFF,				10,		0, 	},
 	{ PF_LANPOWER_OFF,      	0,		0, 	},
 	{ PF_USB_OFF,				10,		0,  },
 #ifdef AMD_MODERNSTANDBY_S3
@@ -2791,34 +2770,37 @@ void Monitor_IMVP_PWRGD(void)
  */
 void CheckAutoS5S0(void)		// [CHECKED]
 {
-	if (u8EC_WDT_Reset)
+	if (IS_MASK_CLEAR(u8PowerSeq_Flag,Turn_Off_PCH_Power))
 	{
-		u8EC_WDT_Reset = 0;
-		SetDelayDoPowerSeqTime(1000);
-		u8System_Pwr_State = SYSTEM_EC_WDTRST;
+		if (u8EC_WDT_Reset)
+		{
+			u8EC_WDT_Reset = 0;
+			SetDelayDoPowerSeqTime(1000);
+			u8System_Pwr_State = SYSTEM_EC_WDTRST;
 #if HP_PLN_SUPPORT
-		NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
+			NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
 #endif
 #ifdef UART_DEBUG
-		UartMsgPwrStateChg();
+			UartMsgPwrStateChg();
 #endif
-	}
-	else if (u8EC_Auto_Power_On)
-	{
-		u8EC_Auto_Power_On = 0;
-		SetDelayDoPowerSeqTime(1000);
-		Oem_TriggerS5S0();
-	}
-	else
-	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
+		}
+		else if (u8EC_Auto_Power_On)
 		{
-			if (BRAM[63] == 0x55)
+			u8EC_Auto_Power_On = 0;
+			SetDelayDoPowerSeqTime(1000);
+			Oem_TriggerS5S0();
+		}
+		else
+		{
+			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
 			{
-				BRAM[63] = 0x00;
-				CLEAR_MASK(KBHISR, SYSF);
-				Ccb42_SYS_FLAG = 0;
-				Oem_TriggerS5S0();
+				if (BRAM[63] == 0x55)
+				{
+					BRAM[63] = 0x00;
+					CLEAR_MASK(KBHISR, SYSF);
+					Ccb42_SYS_FLAG = 0;
+					Oem_TriggerS5S0();
+				}
 			}
 		}
 	}
@@ -3300,6 +3282,12 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
 				}
 			}
 		}
+	}
+
+	if (IS_MASK_SET(u8PowerSeq_Flag,Turn_Off_PCH_Power))
+	{
+		PWRSEQ_RamDebug(0x60);
+		SetPowerSeqStep(SYSTEM_S5_pG3);
 	}
 }
 

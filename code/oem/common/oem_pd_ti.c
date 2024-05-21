@@ -324,47 +324,47 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 	PD_I2C_Write_Buffer[1] = 10;
 #endif /* AMD_MUX_ERROR_SUPPORT */
 	/*
-	 * BIT(7) : RdoReceivedFromSink
-	 * BIT(6) : Reserved
+	 * BIT(7) : SourceCapUpdated
+	 * BIT(6) : FRSwapComplete
 	 * BIT(5) : DRSwapComplete
 	 * BIT(4) : PRSwapComplete
 	 * BIT(3) : PlugInsertOrRemoval
 	 * BIT(2) : Reserved
 	 * BIT(1) : HardReset
-	 * BIT(0) : SoftReset
+	 * BIT(0) : Reserved
 	 */
 	PD_I2C_Write_Buffer[2] = 0x18;
 	/*
-	 * BIT(7) : SinkCapMsgReady
-	 * BIT(6) : SourceCapMsgReady
-	 * BIT(5) : NewContractAsProv
-	 * BIT(4) : NewContractAsCons
-	 * BIT(3) : VDMReceived
-	 * BIT(2) : AttentionReceived
-	 * BIT(1) : Overcurrent
-	 * BIT(0) : BIST
+	 * BIT(15) : Reserved
+	 * BIT(14) : SourceCapMsgReady
+	 * BIT(13) : NewContractAsProv
+	 * BIT(12) : NewContractAsCons
+	 * BIT(11) : VDMReceived
+	 * BIT(10) : AttentionReceived
+	 * BIT(9) : Overcurrent
+	 * BIT(8) : Reserved
 	 */
 	PD_I2C_Write_Buffer[3] = 0x78;
 	/*
-	 * BIT(7) : PPswitchChanged
-	 * BIT(6) : HighVoltageWarning
-	 * BIT(5) : UsbHostPresentNoLonger
-	 * BIT(4) : UsbHostPresent
-	 * BIT(3) : GotoMinReceived
-	 * BIT(2) : Reserved
-	 * BIT(1) : SwapRequested
-	 * BIT(0) : Reserved
+	 * BIT(23) : PPswitchChanged
+	 * BIT(22) : Reserved
+	 * BIT(21) : UsbHostPresentNoLonger
+	 * BIT(20) : UsbHostPresent
+	 * BIT(19) : Reserved
+	 * BIT(18) : DRSwapRequested
+	 * BIT(17) : PRSwapRequested
+	 * BIT(16) : Reserved
 	 */
 	PD_I2C_Write_Buffer[4] = 0x00;
 	/*
-	 * BIT(7) : Cmd2Complete
-	 * BIT(6) : Cmd1Complete
-	 * BIT(5) : ADCHighThreshold
-	 * BIT(4) : ADCLowThreshold
-	 * BIT(3) : PDStatusUpdate
-	 * BIT(2) : StatusUpdate
-	 * BIT(1) : DataStatusUpdate
-	 * BIT(0) : PowerStatusUpdate
+	 * BIT(31) : Cmd2Complete
+	 * BIT(30) : Cmd1Complete
+	 * BIT(29) : Reserved
+	 * BIT(28) : Reserved
+	 * BIT(27) : PDStatusUpdate
+	 * BIT(26) : StatusUpdate
+	 * BIT(25) : DataStatusUpdate
+	 * BIT(24) : PowerStatusUpdate
 	 */
 #if (HP_ALT_MODE_SUPPORT)
 	PD_I2C_Write_Buffer[5] = 0xCF;
@@ -383,25 +383,25 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 	 */
 	PD_I2C_Write_Buffer[6] = 0x00;
 	/*
-	 * BIT(7) : Reserved
-	 * BIT(6) : Error_UnableToSource
-	 * BIT(5) : Reserved
-	 * BIT(4) : Reserved
-	 * BIT(3) : Reserved
-	 * BIT(2) : SnkTransition
-	 * BIT(1) : Error_DischargeFailed
-	 * BIT(0) : Reserved
+	 * BIT(15) : Reserved
+	 * BIT(14) : Error_UnableToSource
+	 * BIT(13) : Reserved
+	 * BIT(12) : ProcHotNotification
+	 * BIT(11) : PlugEarlyNotification
+	 * BIT(10) : SnkTransition
+	 * BIT(9) : Reserved
+	 * BIT(8) : Reserved
 	 */
 	PD_I2C_Write_Buffer[7] = 0x00;
 	/*
-	 * BIT(7) : Reserved
-	 * BIT(6) : Reserved
-	 * BIT(5) : Reserved
-	 * BIT(4) : ExitModeComplete
-	 * BIT(3) : DiscoverModesComplete
-	 * BIT(2) : Reserved
-	 * BIT(1) : VDMEnteredMode
-	 * BIT(0) : Reserved
+	 * BIT(23) : Reserved
+	 * BIT(22) : Reserved
+	 * BIT(21) : Reserved
+	 * BIT(20) : ExitModeComplete
+	 * BIT(19) : DiscoverModesComplete
+	 * BIT(18) : Reserved
+	 * BIT(17) : AMEntered
+	 * BIT(16) : AMEntryFail
 	 */
 #if AMD_MUX_ERROR_SUPPORT
 	PD_I2C_Write_Buffer[8] = 0x10;
@@ -409,14 +409,14 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 	PD_I2C_Write_Buffer[8] = 0x00;
 #endif /* AMD_MUX_ERROR_SUPPORT */
 	/*
-	 * BIT(7) : Intel_VID_StatusUpdate
-	 * BIT(6) : DP_SID_StatusUpdate
-	 * BIT(5) : Reserved
-	 * BIT(4) : Reserved
-	 * BIT(3) : UserVIDAltModeOtherVDM
-	 * BIT(2) : UserVIDAlrModeAttnVDM
-	 * BIT(1) : UserVIDAltModeExited
-	 * BIT(0) : UserVIDAltModeEntered
+	 * BIT(31) : Intel_VID_StatusUpdate
+	 * BIT(30) : DP_SID_StatusUpdate
+	 * BIT(29) : Reserved
+	 * BIT(28) : Reserved
+	 * BIT(27) : UserVIDAltModeOtherVDM
+	 * BIT(26) : UserVIDAlrModeAttnVDM
+	 * BIT(25) : UserVIDAltModeExited
+	 * BIT(24) : UserVIDAltModeEntered
 	 */
 #if (HP_ALT_MODE_SUPPORT)
 	PD_I2C_Write_Buffer[9] = 0x0F;
@@ -425,7 +425,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 #endif
 #if AMD_MUX_ERROR_SUPPORT
 	/*
-	 * BIT(7) : Reserved
+	 * BIT(7) : NotSupportedReceived
 	 * BIT(6) : Ack_Timeout
 	 * BIT(5) : Reserved
 	 * BIT(4) : Reserved
@@ -436,14 +436,14 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)
 	 */
 	PD_I2C_Write_Buffer[10] = 0x00;
 	/*
-	 * BIT(7) : AlertMessageReceived
-	 * BIT(6) : ChunkRequestReceived
-	 * BIT(5) : ChunkResponseReceived
-	 * BIT(4) : FRSsignalReceived
-	 * BIT(3) : Reserved
-	 * BIT(2) : Reserved
-	 * BIT(1) : Reserved
-	 * BIT(0) : Reserved
+	 * BIT(15) : AlertMessageReceived
+	 * BIT(14) : ChunkRequestReceived
+	 * BIT(13) : ChunkResponseReceived
+	 * BIT(12) : FRSsignalReceived
+	 * BIT(11) : Reserved
+	 * BIT(10) : Reserved
+	 * BIT(9) : Reserved
+	 * BIT(8) : Reserved
 	 */
 	PD_I2C_Write_Buffer[11] = 0x01; //Set bit 8 of UINT8 9~10
 #endif /* AMD_MUX_ERROR_SUPPORT */

@@ -884,7 +884,7 @@ void service_CsSpecial1000ms()
 #if (PECI_RD_CPU_TEMP)
 
 		if (u16PECI_Task_Time==0x00
-				//	&& IS_MASK_CLEAR(BL_toggle, CS_Stop_PECI)
+				//	&& IS_MASK_CLEAR(u8KBLed_Event, CS_Stop_PECI)
 		   )
 		{
 			if (u8CPU_TjMax==0x00)		  // Need to read CPU Tjmax

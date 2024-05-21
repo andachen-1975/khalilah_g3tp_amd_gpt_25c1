@@ -37,13 +37,13 @@
 	Customer informations
 	---------------------------------------------------------------------------- */
 const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "010400";
-const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Sebastian 1.0_RPL_PD_23C1";
+const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "9900Q1";
+const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KR_25C1";
 /* ----------------------------------------------------------------------------
 Quanta internal information
 ---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/04/23";
-const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3T_";
+const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/05/21";
+const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_";
 const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 
 void LoadECVerToRam(void)

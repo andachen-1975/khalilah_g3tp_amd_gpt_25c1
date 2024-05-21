@@ -374,7 +374,7 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
-#define HP_PLN_SUPPORT				TRUE
+#define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
 /*
  * Control ACPI
@@ -646,9 +646,7 @@
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
 
-
 #define MonitorThermistor_ADC			TRUE	//wait check
-#define SSD_PowerLostNotify_Support		TRUE
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
