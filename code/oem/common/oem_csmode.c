@@ -476,7 +476,8 @@ void ECPrepareEnterDeepDozeMode(void)
 	CGCTRL2R = 0xFF;
 	CGCTRL3R = 0xFF;
 	EnablePowerButtonWakeEvent();
-	EnableAdapterWakeEvent();
+	EnableACINWakeEvent();
+	EnableADPINWakeEvent();
 	EnableLidWakeEvent();
 	EnableIKBWakeEvent();
 	EnableITPDWakeEvent();
@@ -496,6 +497,14 @@ void ECPrepareEnterDeepDozeMode(void)
 	Disable_WUI63();
 #endif
 	Enable_HostAccess_Wake();
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
+
+	if (IS_MASK_SET(u8IO_Status, IO_InitOK))
+	{
+		EnableIOExtenderWakeEevnt();
+	}
+
+#endif
 	/* clear wakeup status */
 	WUESR1 = 0xFF;
 	WUESR2 = 0xFF;
@@ -558,7 +567,8 @@ void ECExitDeepDozeMode(void)
 	DisableExternalTimer3();
 #endif
 	DisablePowerButtonWakeEvent();
-	DisableAdapterWakeEvent();
+	DisableACINWakeEvent();
+	DisableADPINWakeEvent();
 	DisableLidWakeEvent();
 	DisableITPDWakeEvent();
 	DisableIKBWakeEvent();
@@ -567,6 +577,14 @@ void ECExitDeepDozeMode(void)
 	DisableHWPGWakeEvent();
 #if (HP_X360_MODEL)
 	Disable_WakeFromDisableKB();
+#endif
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
+
+	if (IS_MASK_SET(u8IO_Status, IO_InitOK))
+	{
+		DisableIOExtenderWakeEevnt();
+	}
+
 #endif
 #if (TYPEC_PD_SUPPORT)
 	DisablePD1AlertWakeEvent();

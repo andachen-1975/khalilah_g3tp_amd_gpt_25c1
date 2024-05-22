@@ -33,8 +33,10 @@ extern void DisableSLP_S3WakeEvent(void);
 #endif
 extern void EnablePowerButtonWakeEvent(void);
 extern void DisablePowerButtonWakeEvent(void);
-extern void EnableAdapterWakeEvent(void);
-extern void DisableAdapterWakeEvent(void);
+extern void EnableACINWakeEvent(void);
+extern void DisableACINWakeEvent(void);
+extern void EnableADPINWakeEvent(void);
+extern void DisableADPINWakeEvent(void);
 extern void EnableLidWakeEvent(void);
 extern void DisableLidWakeEvent(void);
 extern void EnableITPIntWakeEvent(void);
@@ -45,6 +47,8 @@ extern void DisableITPIntWakeEvent(void);
 #endif
 extern void Enable_HostAccess_Wake(void);
 extern void Disable_HostAccess_Wake(void);
+extern void EnableIOExtenderWakeEevnt(void);
+extern void DisableIOExtenderWakeEevnt(void);
 
 extern void ClearAllWUIStatus(void);
 

@@ -33,7 +33,6 @@
    Q  |  W |  E |  R | 	A |  S |  D |  F
 */
 extern void IOExtender_Service(void);
-extern void IOExtender_IntEnable(void);
-extern void IOExtender_IntDisable(void);
 
 #endif
+

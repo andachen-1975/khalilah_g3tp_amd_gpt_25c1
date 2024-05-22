@@ -316,11 +316,11 @@ void EnableSLP_S3WakeEvent(void)
 
 	if (Read_SUSB())
 	{
-		SET_MASK(WUEMR7, BIT3);    /* wake-up Falling-edge WU99 for SUSB */
+		SET_MASK(WUEMR7, BIT3);    /* wake-up Falling-edge WU73 for SUSB */
 	}
 	else
 	{
-		CLEAR_MASK(WUEMR7, BIT3);  /* wake-up Rising-edge WU99 for SUSB */
+		CLEAR_MASK(WUEMR7, BIT3);  /* wake-up Rising-edge WU73 for SUSB */
 	}
 
 	ISR9 = Int_WKO73;
@@ -378,23 +378,22 @@ void DisableSLP_S4WakeEvent(void)
 /*
  * The function of enable wake from HWPG
  */
-//WU89,     BIT1,      WUEMR9, WUESR9, Reserved   , Int_WKO89   ,IER10,ISR10//  WUI41_GPH5 INT86
+//WU86,     BIT6,      WUEMR8, WUESR8, Reserved    ,Int_WKO86   ,IER11,ISR11//  WUI38_GPC7  INT94
 void EnableHWPGWakeEvent(void)
 {
-	WUESR9 = BIT1;
-	//WUENR9 |= BIT1;
+	WUESR8 = BIT6;
 
 	if (Read_HWPG())
 	{
-		SET_MASK(WUEMR9, BIT1);     /* wake-up Falling-edge WU89 for HWPG */
+		SET_MASK(WUEMR8, BIT6);     /* wake-up Falling-edge WU86 for HWPG */
 	}
 	else
 	{
-		CLEAR_MASK(WUEMR9, BIT1);   /* wake-up Rising-edge WU89 for HWPG */
+		CLEAR_MASK(WUEMR8, BIT6);   /* wake-up Rising-edge WU86 for HWPG */
 	}
 
-	ISR10 = Int_WKO89;
-	SET_MASK(IER10, Int_WKO89);
+	ISR11 = Int_WKO86;
+	SET_MASK(IER11, Int_WKO86);
 }
 
 /*
@@ -402,9 +401,9 @@ void EnableHWPGWakeEvent(void)
  */
 void DisableHWPGWakeEvent(void)
 {
-	CLEAR_MASK(IER10, Int_WKO89);
-	ISR10 = Int_WKO89;
-	WUESR9 = BIT1;
+	CLEAR_MASK(IER11, Int_WKO86);
+	ISR11 = Int_WKO86;
+	WUESR8 = BIT6;
 }
 
 
@@ -412,13 +411,13 @@ void DisableHWPGWakeEvent(void)
 /*
  * The function of enable wake from PD1 Alert
  */
-//WU85,     BIT5,      WUEMR8, WUESR8, Reserved   , Int_WKO85   ,IER11,ISR11//  WUI37_GPC0  INT93
+//WU71,     BIT1,      WUEMR7, WUESR7, Reserved    ,Int_WKO71   ,IER9, ISR9 //  WUI25_GPE1  INT73
 void EnablePD1AlertWakeEvent(void)
 {
-	WUESR8 = BIT5;;
-	SET_MASK(WUEMR8, BIT5);    		/* wake-up Falling-edge WU85 */
-	ISR11 = Int_WKO85;
-	SET_MASK(IER11, Int_WKO85);
+	WUESR7 = BIT1;
+	SET_MASK(WUEMR7, BIT1);    		/* wake-up Falling-edge WU71 */
+	ISR9 = Int_WKO71;
+	SET_MASK(IER9, Int_WKO71);
 }
 
 /*
@@ -426,9 +425,9 @@ void EnablePD1AlertWakeEvent(void)
  */
 void DisablePD1AlertWakeEvent(void)
 {
-	CLEAR_MASK(IER11, Int_WKO85);
-	ISR11 = Int_WKO85;
-	WUESR8 = BIT5;
+	CLEAR_MASK(IER9, Int_WKO71);
+	ISR9 = Int_WKO71;
+	WUESR7 = BIT1;
 }
 
 #endif
@@ -440,8 +439,7 @@ void DisablePD1AlertWakeEvent(void)
 void EnablePowerButtonWakeEvent(void)
 {
 	WUESR2 = BIT5;
-	//WUENR2 |= BIT5;
-	SET_MASK(WUEMR2, BIT5);    		/* wake-up Falling-edge WU115 */
+	SET_MASK(WUEMR2, BIT5);    		/* wake-up Falling-edge WU25 */
 	ISR1 = Int_WKO25;
 	SET_MASK(IER1, Int_WKO25);
 }
@@ -457,20 +455,20 @@ void DisablePowerButtonWakeEvent(void)
 }
 
 /*
- * The function of enable wake from AC Adapter plug-in/out
+ * The function of enable wake from ACIN
  */
 //WU114,    BIT2,      WUEMR12,WUESR12,Reserved   , Int_WKO114, IER14, ISR14//  WUI66_GPE4  INT119
-void EnableAdapterWakeEvent(void)
+void EnableACINWakeEvent(void)
 {
 	WUESR12 = BIT2;
 
 	if (Read_ACIN())
 	{
-		SET_MASK(WUEMR12, BIT2);    /* wake-up Falling-edge WU115 */
+		SET_MASK(WUEMR12, BIT2);    /* wake-up Falling-edge WU114 */
 	}
 	else
 	{
-		CLEAR_MASK(WUEMR12, BIT2);  /* wake-up Falling-edge WU115 */
+		CLEAR_MASK(WUEMR12, BIT2);  /* wake-up Falling-edge WU114 */
 	}
 
 	ISR14 = Int_WKO114;
@@ -478,13 +476,44 @@ void EnableAdapterWakeEvent(void)
 }
 
 /*
- * The function of disable wake from AC Adapter plug-in/out
+ * The function of disable wake from ACIN
  */
-void DisableAdapterWakeEvent(void)
+void DisableACINWakeEvent(void)
 {
 	CLEAR_MASK(IER14, Int_WKO114);
 	ISR14 = Int_WKO114;
 	WUESR12 = BIT2;
+}
+
+/*
+ * The function of enable wake from ADP_IN
+ */
+//WU104,	BIT0,	   WUEMR11,WUESR11,Reserved    ,Int_WKO104, IER13, ISR13//	WUI56_GPB5	INT109
+void EnableADPINWakeEvent(void)		// OK
+{
+	WUESR11 = BIT0;
+
+	if (Read_Barrel_In())
+	{
+		SET_MASK(WUEMR11, BIT0);    /* wake-up Falling-edge WU104 */
+	}
+	else
+	{
+		CLEAR_MASK(WUEMR11, BIT0);  /* wake-up Falling-edge WU104 */
+	}
+
+	ISR13 = Int_WKO104;
+	SET_MASK(IER13, Int_WKO104);
+}
+
+/*
+ * The function of disable wake from ADP_IN
+ */
+void DisableADPINWakeEvent(void)
+{
+	CLEAR_MASK(IER13, Int_WKO104);
+	ISR13 = Int_WKO104;
+	WUESR11 = BIT0;
 }
 
 /*
@@ -679,6 +708,24 @@ void Disable_HostAccess_Wake(void)
 		ISR0 = Int_WKINTAD;				/* Clear INT5 interrupt flag */
 	}
 }
+
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
+//WU101,    BIT5,      WUEMR10,WUESR10,Reserved   , Int_WKO101,  IER13,ISR13//  WUI53_GPB0  INT106
+void EnableIOExtenderWakeEevnt(void)
+{
+	WUESR10 = BIT5;
+	SET_MASK(WUEMR10, BIT5);            /* 1 :  wake-up Falling-edge */
+	ISR13 = Int_WKO101;
+	SET_MASK(IER13, Int_WKO101);
+}
+
+void DisableIOExtenderWakeEevnt(void)
+{
+	CLEAR_MASK(IER13, Int_WKO101);
+	ISR13 = Int_WKO101;
+	WUESR10 = BIT5;
+}
+#endif
 
 /*
  *
@@ -2031,7 +2078,7 @@ void ISR_CODE_OEM Hook_IRQ_INT72_WKO70(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[71]
+ * Hook WKO[71] - For PD Int 1
  *
  * @return
  *
@@ -2039,8 +2086,19 @@ void ISR_CODE_OEM Hook_IRQ_INT72_WKO70(void)
  *
  * ****************************************************************************
  */
+//WU71, 	BIT1,	   WUEMR7, WUESR7, Reserved    ,Int_WKO71	,IER9, ISR9 //	WUI25_GPE1	INT73
 void ISR_CODE_OEM Hook_IRQ_INT73_WKO71(void)
 {
+	CLEAR_MASK(IER9, Int_WKO71);
+	ISR9 = Int_WKO71;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		u8CS_Absent_Status = 0x01;
+		SET_MASK(u16EC_CS_Wake_Source, evt_pd1_Chg);
+	}
+#endif
 }
 
 /**
@@ -2242,7 +2300,7 @@ void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[89] - For HWPG Status Change
+ * Hook WKO[89]
  *
  * @return
  *
@@ -2250,18 +2308,8 @@ void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
  *
  * ****************************************************************************
  */
-//WU89,     BIT1,      WUEMR9, WUESR9, Reserved    ,Int_WKO89   ,IER10,ISR10//  WUI41_GPH5 INT86
 void ISR_CODE_OEM Hook_IRQ_INT86_WKO89(void)
 {
-	CLEAR_MASK(IER10, Int_WKO89);
-	ISR10 = Int_WKO89;
-#ifdef HP_CONNECTEDSTANDBY
-	//if(xEC_HostCSFlg)
-	{
-		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
-	}
-#endif
 }
 
 /**
@@ -2360,7 +2408,7 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[85] - For PD Int 1
+ * Hook WKO[85]
  *
  * @return
  *
@@ -2368,24 +2416,13 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
  *
  * ****************************************************************************
  */
-//WU85,     BIT5,      WUEMR8, WUESR8, Reserved    ,Int_WKO85   ,IER11,ISR11//  WUI37_GPC0  INT93
 void ISR_CODE_OEM Hook_IRQ_INT93_WKO85(void)
 {
-	CLEAR_MASK(IER11, Int_WKO85);
-	ISR11 = Int_WKO85;
-#ifdef HP_CONNECTEDSTANDBY
-	//if(xEC_HostCSFlg)
-	{
-		u8Internal_CS_Flag = FALSE;
-		u8CS_Absent_Status = 0x01;
-		SET_MASK(u16EC_CS_Wake_Source, evt_pd1_Chg);
-	}
-#endif
 }
 
 /**
  * ****************************************************************************
- * Hook WKO[86]
+ * Hook WKO[86] - For HWPG Status Change
  *
  * @return
  *
@@ -2393,8 +2430,18 @@ void ISR_CODE_OEM Hook_IRQ_INT93_WKO85(void)
  *
  * ****************************************************************************
  */
+//WU86,     BIT6,      WUEMR8, WUESR8, Reserved    ,Int_WKO86   ,IER11,ISR11//  WUI38_GPC7  INT94
 void ISR_CODE_OEM Hook_IRQ_INT94_WKO86(void)
 {
+	CLEAR_MASK(IER11, Int_WKO86);
+	ISR11 = Int_WKO86;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+	}
+#endif
 }
 
 /**
@@ -2553,7 +2600,7 @@ void ISR_CODE_OEM Hook_IRQ_INT105_WKO100(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[101]
+ * Hook WKO[101] - For IO_INT# Status Change
  *
  * @return
  *
@@ -2561,8 +2608,18 @@ void ISR_CODE_OEM Hook_IRQ_INT105_WKO100(void)
  *
  * ****************************************************************************
  */
+//WU101,	BIT5,	   WUEMR10,WUESR10,Reserved   , Int_WKO101,  IER13,ISR13//	WUI53_GPB0	INT106
 void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 {
+	CLEAR_MASK(IER13, Int_WKO101);
+	ISR13 = Int_WKO101;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_IOExt_int);
+	}
+#endif
 }
 
 /**
@@ -2605,7 +2662,7 @@ void ISR_CODE_OEM Hook_IRQ_INT108_WKO103(void)
 
 /**
  * ****************************************************************************
- * Hook WKO[104]
+ * Hook WKO[104] - For ADP_IN Status Change
  *
  * @return
  *
@@ -2613,8 +2670,18 @@ void ISR_CODE_OEM Hook_IRQ_INT108_WKO103(void)
  *
  * ****************************************************************************
  */
+//WU104,	BIT0,	   WUEMR11,WUESR11,Reserved    ,Int_WKO104, IER13, ISR13//	WUI56_GPB5	INT109
 void ISR_CODE_OEM Hook_IRQ_INT109_WKO104(void)
 {
+	CLEAR_MASK(IER13, Int_WKO104);
+	ISR13 = Int_WKO104;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8Internal_CS_Flag = FALSE;
+		SET_MASK(u16EC_CS_Wake_Source, evt_adp_chg);
+	}
+#endif
 }
 
 /**

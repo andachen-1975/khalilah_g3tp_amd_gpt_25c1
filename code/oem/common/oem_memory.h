@@ -1185,7 +1185,7 @@ Bit-4 to 7 : manual mode
 #define u16EC_CS_Wake_Source 		ECMEM_U16(ECRAM+0xCC)     /* Tablet Win Btn */
 #define evt_adp_chg					BIT0 	/* bit0  */
 #define evt_ac_chg  		        BIT1 	/* bit1  */
-#define evt_bat_full	            BIT2	/* bit2  */
+#define evt_IOExt_int	            BIT2	/* bit2  */
 #define evt_anykey	 	            BIT3 	/* bit3  */
 #define evt_Lid_Chg		        	BIT4	/* bit4  */
 #define evt_espi_cmd 		        BIT5	/* bit5  */

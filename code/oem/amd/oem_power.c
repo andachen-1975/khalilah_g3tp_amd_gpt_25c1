@@ -2181,18 +2181,20 @@ UINT8 CheckEnterDeepSleep(void)
 #if (HP_TWO_RTC_TIMER)
 
 	if ((SystemIsS5 || SystemIsDS5)
-			&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
-				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
-				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
-				&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake_in_ac)
-					|| IS_MASK_SET(u8EC_PState_Wake,ec_rtc_wake_in_ac))
-				&& IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+			&& (IS_MASK_CLEAR(u8EC_PState_Wake, ec_lan_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake, ec_rtc_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake, ec_bt_wake)
+				&& (IS_MASK_CLEAR(u8EC_PState_Wake, ec_rtc_wake_in_ac)
+					|| IS_MASK_SET(u8EC_PState_Wake, ec_rtc_wake_in_ac))
+				&& IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+			&& IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 #else
 	if ((SystemIsS5 || SystemIsDS5)
-			&& (IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
-				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
-				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
-				&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_intel_debug)))
+			&& (IS_MASK_CLEAR(u8EC_PState_Wake, ec_lan_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake, ec_rtc_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake, ec_bt_wake)
+				&& IS_MASK_CLEAR(u8EC_PState_Wake, ec_intel_debug))
+			&& IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 #endif
 	{
 		DeepSleepGPIOCtrl();    // turn off S5_on
@@ -2416,7 +2418,8 @@ void EnterDeepSleep(void)
 	 */
 	ClearAllWUIStatus();
 	EnablePowerButtonWakeEvent();
-	EnableAdapterWakeEvent();
+	EnableACINWakeEvent();
+	EnableADPINWakeEvent();
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
 	Enable_HostAccess_Wake();
@@ -2450,7 +2453,7 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
-			IOExtender_IntEnable();
+			EnableIOExtenderWakeEevnt();
 		}
 
 #endif
@@ -2604,7 +2607,8 @@ void EnterDeepSleep(void)
 #endif
 	ClearAllWUIStatus();
 	DisablePowerButtonWakeEvent();
-	DisableAdapterWakeEvent();
+	DisableACINWakeEvent();
+	DisableADPINWakeEvent();
 	DisableLidWakeEvent();
 	DisableBatteryWakeEvent();
 	Disable_HostAccess_Wake();
@@ -2638,7 +2642,7 @@ void EnterDeepSleep(void)
 
 		if (IS_MASK_SET(u8IO_Status, IO_InitOK))
 		{
-			IOExtender_IntDisable();
+			DisableIOExtenderWakeEevnt();
 		}
 
 #endif

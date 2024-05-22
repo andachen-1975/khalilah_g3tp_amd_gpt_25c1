@@ -299,28 +299,5 @@ void IOExtender_SwDebounce(void)
 	}
 }
 
-
-//WU101,    BIT5,      WUEMR10,WUESR10,Reserved   , Int_WKO101,  IER13,ISR13//  WUI53_GPB0  INT106
-void IOExtender_IntEnable(void)
-{
-	WUESR10 = BIT5;
-	SET_MASK(WUEMR10, BIT5);            // 1 :  wake-up Falling-edge
-	ISR13 = Int_WKO101;
-	IER13 |= Int_WKO101;
-}
-
-
-
-void IOExtender_IntDisable(void)
-{
-	CLEAR_MASK(IER13, Int_WKO101);
-	ISR13 = Int_WKO101;
-	WUESR10 = BIT5;
-}
-
-
 #endif
-
-
-
 

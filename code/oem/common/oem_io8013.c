@@ -153,31 +153,5 @@ BYTE IO_Externder_Wr(void)
 	return 1;
 }
 
-//WU101,    BIT5,      WUEMR10,WUESR10,Reserved   , Int_WKO101,  IER13,ISR13//  WUI53_GPB0  INT106
-//WU90,     BIT2,      WUEMR9, WUESR9, Reserved   , Int_WKO90   ,IER10,ISR10//  WUI42_GPH6 INT87
-void IOExtender_IntEnable(void)
-{
-	WUESR9 = BIT2;
-
-	if (Read_IOAlert())
-	{
-		CLEAR_MASK(WUEMR9, BIT2);   /* 0 : wake-up Rising-edge */
-	}
-	else
-	{
-		SET_MASK(WUEMR9, BIT2);     /* 1 : wake-up Falling-edge */
-	}
-
-	ISR10 = Int_WKO90;
-	IER10|= Int_WKO90;
-}
-
-void IOExtender_IntDisable(void)
-{
-	CLEAR_MASK(IER10,Int_WKO90);
-	ISR10 = Int_WKO90;
-	WUESR9 = BIT2;
-}
-
 #endif /* (IO8013_SUPPORT) */
 
