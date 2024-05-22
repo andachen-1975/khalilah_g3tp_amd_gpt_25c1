@@ -4090,8 +4090,9 @@ inline unsigned int hal_global_int_ctl(int int_op)
  */
 void EnableGlobalInt(void)
 {
-	//csr_set(mie, MIE_MEIE);
-	hal_global_int_ctl(HAL_ENABLE_INTERRUPTS);
+	csr_set(mie, MIE_MEIE);
+	csr_set(mstatus, MSTATUS_MIE);
+	//hal_global_int_ctl(HAL_ENABLE_INTERRUPTS);
 }
 
 /**
@@ -4106,8 +4107,8 @@ void EnableGlobalInt(void)
  */
 void DisableGlobalInt(void)
 {
-	//csr_clear(mie, MIE_MEIE);
-	hal_global_int_ctl(HAL_DISABLE_INTERRUPTS);
+	csr_clear(mie, MIE_MEIE);
+	//hal_global_int_ctl(HAL_DISABLE_INTERRUPTS);
 }
 
 /**
@@ -4123,6 +4124,7 @@ void DisableGlobalInt(void)
 void EnableExternalInt(void)
 {
 	csr_set(mie, MIE_MEIE);
+	csr_set(mstatus, MSTATUS_MIE);
 }
 
 

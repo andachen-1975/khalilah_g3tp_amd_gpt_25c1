@@ -428,9 +428,9 @@ void OEM_BOOTBLOCK BBK_CheckSumFailProcess(void)
 #endif
 static void OEM_BOOTBLOCK BBK_DisableGlobalInt(void)
 {
-	csr_clear(mstatus, MSTATUS_MIE);
-	csr_clear(mie, MIE_MEIE);
+	//csr_clear(mstatus, MSTATUS_MIE);
 	//csr_clear(mie, MIE_MEIE);
+	csr_clear(mie, MIE_MEIE);
 }
 
 //------------------------------------------------------------------------------
