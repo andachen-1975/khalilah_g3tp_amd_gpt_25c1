@@ -758,9 +758,9 @@ UINT8 PF_G3_PCH_PWR_OFF(void)
 #endif
 		}
 
-#if (IO830x_SUPPORT)
-		CLEAR_MASK(IO_STATUS0, IO_InitOK);
-		CLEAR_MASK(IO_STATUS0, IO_InitFail);
+#if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
+		CLEAR_MASK(u8IO_Status, IO_InitOK);
+		CLEAR_MASK(u8IO_Status, IO_InitFail);
 #endif
 		CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);
 		CLEAR_MASK(u8PowerSeq_Flag,Turn_Off_PCH_Power);

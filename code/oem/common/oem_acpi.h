@@ -171,7 +171,8 @@ extern void Hook_A1_CpuType(void);
 extern void Hook_A7_MultiSku(void);
 extern void Hook_A8_McppWA(void);
 extern void Hook_CA_MsUuidF56(void);
-extern void Hook_EC_HpAdapterId(void);
+extern void Hook_EA_HpAdapterId(void);
+extern void Hook_EC_OGHFullFanMode(void);
 extern void Hook_F2_DeviceControl(void);
 extern void Hook_F9_BIOSMode(void);
 

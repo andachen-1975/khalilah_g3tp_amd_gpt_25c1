@@ -49,6 +49,10 @@ void HpOghStatus(void)
 			{
 				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
+				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN);
+				//	CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
+				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_MAX_SPEED_EN);
+				//	CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_MAX_SPEED_EN_LAST);
 				u8Set_CPU_Fan_Percent = 0xFF;
 				u8Set_GPU_Fan_Percent = 0xFF;
 				u8Thermal_Mode &= 0xF0;	/* timeout to deafult mode */

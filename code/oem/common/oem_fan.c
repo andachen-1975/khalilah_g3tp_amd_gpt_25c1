@@ -55,6 +55,23 @@ const thermal ThermalTable1_ARL_H_GN21[] =
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
 };
 
+const thermal ThermalTable1_FullSpeed[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
+};
+
 //===========================================================================
 //              Fan table 2
 //===========================================================================
@@ -73,6 +90,24 @@ const thermal ThermalTable2_ARL_H_GN21[] =
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+};
+
+const thermal ThermalTable2_FullSpeed[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
 };
 
 /*
@@ -552,10 +587,11 @@ void InitThermalTable1(void)
 {
 	UINT8 index;
 	index = 0x00;
+#if (HP_GAMING_MODEL)
 
-	switch (u8Board_Id)
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
+			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 	{
-	default:
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Tbl_Max = 60;			/* set Fan 1 Max RPM = 60 * 100 = 6000 */
 		u8Fan2_Tbl_Max = 57;			/* set Fan 1 Max RPM = 57 * 100 = 5700 */
@@ -571,32 +607,80 @@ void InitThermalTable1(void)
 		u8Thm_Lid_Prochot_Off = 0;
 		u16Thm_Lid_Prochot_S4_Time = 0;
 		u16Thm_Lid_Prochot_S5_Time = 0;
+		u8Fan1_Level = 1;
+		u8Fan2_Level = 1;
 
-		while (index<(sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)))
+		while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 		{
-			*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_H_GN21[index].CFan_On;
-			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_H_GN21[index].CFan_Off;
+			*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
+			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 			if (u8Thermal_Id == Use_IR_Sensor)
 			{
-				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_IR_On;
-				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_IR_Off;
+				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_IR_On;
+				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_IR_Off;
 			}
 			else
 #endif
 			{
-				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_NTC_On;
-				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_NTC_Off;
+				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_NTC_On;
+				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_NTC_Off;
 			}
 
-			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan1_Tar_RPM;
-			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan2_Tar_RPM;
+			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed[index].CFan1_Tar_RPM;
+			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed[index].CFan2_Tar_RPM;
 			index++;
 		}
+	}
+	else
+#endif	/* end of HP_GAMING_MODEL */
+	{
+		switch (u8Board_Id)
+		{
+		default:
+			u8Fan1_ExcepLv = 0;
+			u8Fan1_Tbl_Max = 60;			/* set Fan 1 Max RPM = 60 * 100 = 6000 */
+			u8Fan2_Tbl_Max = 57;			/* set Fan 1 Max RPM = 57 * 100 = 5700 */
+			/* if DIS sku!!
+			 * N17 did NOT service D-Notify
+			 */
+			u8Thm_Dx_Threshold_H = 0;
+			u8Thm_Dx_Threshold_L = 0;
+			u8Local_Hot_Temp = 85;
+			/* it's mean disable thermistor hot to hibernation!! */
+			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
+			u8Thm_Lid_Prochot_On = 0;
+			u8Thm_Lid_Prochot_Off = 0;
+			u16Thm_Lid_Prochot_S4_Time = 0;
+			u16Thm_Lid_Prochot_S5_Time = 0;
 
-		SET_MASK(u8Platform_Ctrl, dual_fan_active);
-		break;
+			while (index<(sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)))
+			{
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_H_GN21[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_H_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan2_Tar_RPM;
+				index++;
+			}
+
+			SET_MASK(u8Platform_Ctrl, dual_fan_active);
+			break;
+		}
 	}
 }
 
@@ -608,34 +692,65 @@ void InitThermalTable2(void)
 	UINT8 index;
 	index = 0x00;
 	u8Fan2_ExcepLv = 0;
+#if (HP_GAMING_MODEL)
 
-	switch (u8Board_Id)
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
+			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 	{
-	default:
-		while (index<(sizeof(ThermalTable2_ARL_H_GN21)/sizeof(thermal)))
+		while (index<(sizeof(ThermalTable2_FullSpeed)/sizeof(thermal)))
 		{
-			*asthermalVarsTable02[index].Fan_On=ThermalTable2_ARL_H_GN21[index].CFan_On;
-			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ARL_H_GN21[index].CFan_Off;
+			*asthermalVarsTable02[index].Fan_On=ThermalTable2_FullSpeed[index].CFan_On;
+			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_FullSpeed[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 			if (u8Thermal_Id == Use_IR_Sensor)
 			{
-				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
-				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
+				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed[index].CFan_IR_On;
+				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_IR_On;
 			}
 			else
 #endif
 			{
-				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_NTC_On;
-				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_NTC_Off;
+				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed[index].CFan_NTC_On;
+				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_NTC_Off;
 			}
 
-			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan1_Tar_RPM;
-			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan2_Tar_RPM;
+			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_FullSpeed[index].CFan1_Tar_RPM;
+			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed[index].CFan2_Tar_RPM;
 			index++;
 		}
+	}
+	else
+#endif	/* end of HP_GAMING_MODEL */
+	{
+		switch (u8Board_Id)
+		{
+		default:
+			while (index<(sizeof(ThermalTable2_ARL_H_GN21)/sizeof(thermal)))
+			{
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_ARL_H_GN21[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ARL_H_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
 
-		break;
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan2_Tar_RPM;
+				index++;
+			}
+
+			break;
+		}
 	}
 }
 

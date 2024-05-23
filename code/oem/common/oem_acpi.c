@@ -293,7 +293,8 @@ const sECRamSS  asECRamSS[] =
 	{&u8Mcpp_Wa,               		Hook_A8_McppWA               	},
 	{&u8HP_WMI0,              		Hook_AA_HP_WNI               	},
 	{&u8Bios_Option_Mode,      		Hook_F9_BIOSMode               	},
-	{&u8Suitable_Adapter_Id,		Hook_EC_HpAdapterId             },
+	{&u8MISC_FLAG1,					Hook_EC_OGHFullFanMode          },
+	{&u8Suitable_Adapter_Id,		Hook_EA_HpAdapterId             },
 	{&u8Device_Flag1,          		Hook_F2_DeviceControl           },
 	{&u8Platform_Ctrl,        		Hook_50_PlatformControl         },
 	{&u8Sys_Ctrl2,            		Hook_68_PDHiResMode             },
@@ -1921,9 +1922,34 @@ void Hook_Setup_C8_reg(void)
 }
 
 /*
- * ACPI Write ECRAM 0xC8 to setup Smart Adapter ID
+ * ACPI Write ECRAM 0xEC to setup OGH Fan Full Mode
  */
-void Hook_EC_HpAdapterId(void)
+void Hook_EC_OGHFullFanMode(void)
+{
+#if (HP_GAMING_MODEL)
+	//	if(	IS_MASK_SET(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN) !=
+	//	 	IS_MASK_SET(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST))
+	{
+		InitThermalTable1();
+		InitThermalTable2();
+
+		if (IS_MASK_SET(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN))
+		{
+			SET_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
+		}
+		else
+		{
+			CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
+		}
+
+	}
+#endif
+}
+
+/*
+ * ACPI Write ECRAM 0xEA to setup Smart Adapter ID
+ */
+void Hook_EA_HpAdapterId(void)
 {
 #if (TYPEC_PD_CHARGER)
 	//u8Suitable_Adapter_Id = X3x_DefaultSystemPower; //X38 90W
