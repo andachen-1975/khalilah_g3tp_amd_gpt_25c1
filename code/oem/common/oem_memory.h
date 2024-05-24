@@ -2743,92 +2743,34 @@ typedef struct _BAT_CSP_ExtInfo
 //  OEM RAM B
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
-
-/* ### 0x0B00 ~ 0x0B07 ###
- * UART Address List
- */
+/* Free 0x0B00 ~ 0x0B2F */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef struct _UART_Addr_Buffer
+#define u8PDT_FW_Tunnel_Status      ECMEM_U8(OEMRAMB+0x30)
+#define PDT_BUSY                	BIT0
+#define PDT_ERROR               	BIT1
+#define	u8PDT_I2C_Channel			ECMEM_U8(OEMRAMB+0x31)
+#define	u8PDT_FW_Tunnel_Misc		ECMEM_U8(OEMRAMB+0x32)
+#define PDT_WIP                 	BIT0
+#define	u8PDT_I2C_Addr		    	ECMEM_U8(OEMRAMB+0x33)
+#define PDT_I2C_Is_Read         	BIT0    /* bit0 1: I2C read, 0: I2C write */
+typedef struct _PDT_Data
 {
-	UINT8 u8List_Buf[8];       		/* [0x07:0x00] - UartSupportAddrList[8] */
-} U_UART_Addr_Buffer;
-#define uUART_Addr              	(*((U_UART_Addr_Buffer *)(OEMRAMB+0x00)))
-#define UartSupportAddrList     	uUART_Addr.u8List_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0B08 ~ 0x0B0F */
-#define u8Uart_Head 				ECMEM_U8(OEMRAMB+0x10)
-#define u8Uart_Tail 				ECMEM_U8(OEMRAMB+0x11)
-
-/* ### 0x0A10 ~ 0x1F
- * The Tx Debug Control Flag
- */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uart_Status 			    ECMEM_U8(OEMRAMB+0x13)
-//#define UartOutEn                   BIT0
-#define UartInitDone                BIT1
-
-#define UartOutputChg				BIT3
-#define UartOutFromKSI				BIT4
-#define UartOutFromGPE6				BIT5
-#define UartSmbPrntFlg              BIT6
-#define UartOneShotFlg              BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0B14 ~ 0x0B1B */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uart_Msg_Status           ECMEM_U8(OEMRAMB+0x1C)
-#define Msg_Sts_EC                  BIT0
-#define Msg_Sts_Seq                 BIT1
-#define Msg_Sts_Polling             BIT2
+	UINT8   u8Cmd_Buf[2];			/* [0x35:0x34] - */
+	UINT8   u8Byte_Count;			/* [0x36] - */
+	UINT8   u8Byte_CRC;				/* [0x37] - */
+	UINT8   u8DummyByte[8];			/* [0x3F:0x38] - */
+	UINT8   u8Data_Buf[32];			/* [0x5F:0x40] - */
+} U_PDT_Data;
+#define uPDT_Data               	(*((U_PDT_Data *)(OEMRAMB+0x34)))
+#define	PDT_I2C_CMD					uPDT_Data.u8Cmd_Buf
+#define	PDT_I2C_Byte_Count			uPDT_Data.u8Byte_Count
+#define	PDT_I2C_CRC_Check_Byte		uPDT_Data.u8Byte_CRC
+#define PDT_I2C_DATA				uPDT_Data.u8Data_Buf
+#define PDT_I2C_DATA_SIZE			32
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uart_Msg_IO_Flag          ECMEM_U8(OEMRAMB+0x1D)
-#define Msg_IO_6064                 BIT0
-#define Msg_IO_6266                 BIT1
-#define Msg_IO_686C                 BIT2
-#define Msg_IO_MBOX                 BIT3
-#define Msg_PS_Chg                  BIT4
-#define Msg_QEvt                    BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uart_Msg_SMBus            ECMEM_U8(OEMRAMB+0x1E)
-#define Msg_Smb0                    BIT0
-#define Msg_Smb1                    BIT1
-#define Msg_Smb2                    BIT2
-#define Msg_Smb3                    BIT3
-#define Msg_Smb4                    BIT4
-#define Msg_Smb5                    BIT5
-#define Msg_SmbSupportAddr          BIT6    /* bit6 1: only UartSupportAddrList show msg */
-#define Msg_SmbAll                  BIT7    /* bit7 1: all channel show msg */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uart_Msg_Device           ECMEM_U8(OEMRAMB+0x1F)
-#define Msg_Charger                 BIT0
-#define Msg_PD                      BIT1
-#define Msg_Temperature             BIT2
-#define Msg_Battery                 BIT3
-#define Msg_Power                   BIT4
-#define Msg_Fan                     BIT5
-#define Msg_ECInputEvent            BIT6
-#define Msg_Adapter                 BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* ### 0xB20 ~ 0xBFF ###
- * UART Print Buffer
- */
-typedef struct _UART_Data_Buffer
-{
-	UINT8   u8Print_Buf[192];   	/* [0xFF:0x20] PrintBuf[192]*/
-} U_UART_Data_Buffer;
-#define uUART_Data              	(*((U_UART_Data_Buffer *)(OEMRAMB+0x20)))
-#define PrintBuf					uUART_Data.u8Print_Buf
-#define Print_Buf_Len				192
-
-/* Free 0x0BE0 ~ 0x0BFF */
+/* Free 0x0B60 ~ 0x0BFF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //  OEM RAM C
@@ -3312,12 +3254,13 @@ typedef struct _PFT_Data
 #define PFT_WIP                 	BIT0
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define	u8PFT_I2C_CHANNEL			ECMEM_U8(OEMRAME+0x89)
+#define	u8PFT_I2C_Channel			ECMEM_U8(OEMRAME+0x89)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8I2C_Channel_Use_Status	ECMEM_U8(OEMRAME+0x8A)
 #define I2C_Channel_Use_STATUS_NAP      0x00
 #define I2C_Channel_Use_STATUS_PD       0x01	/* for IFX FW update tunnel */
 #define I2C_Channel_Use_STATUS_Color    0x02	/* for dream color tunnel */
+#define I2C_Channel_Use_STATUS_Tool     0x03    /* for PD dump tool tunnel */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x0E8B */
 #define u32Adp_Watt					ECMEM_U32(OEMRAME+0x8C)
@@ -4380,7 +4323,89 @@ typedef struct _SENSOR_BUF				/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 //  0x9A00-0x9AFF   OEM RAM 1A
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*******************************************************************************
-/* Free 0x1A00 ~ 0x1AFF */
+/* ### 0x9A00 ~ 0x9A07 ###
+ * UART Address List
+ */
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+typedef struct _UART_Addr_Buffer
+{
+	UINT8 u8List_Buf[8];       		/* [0x07:0x00] - UartSupportAddrList[8] */
+} U_UART_Addr_Buffer;
+#define uUART_Addr              	(*((U_UART_Addr_Buffer *)(OEMRAM1A+0x00)))
+#define UartSupportAddrList     	uUART_Addr.u8List_Buf
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+/* Free 0x9A08 ~ 0x9A0F */
+
+/* ### 0x9A10 ~ 0x9A1F ###
+ * The Tx Debug Control Flag
+ */
+#define u8Uart_Head 				ECMEM_U8(OEMRAM1A+0x10)
+#define u8Uart_Tail 				ECMEM_U8(OEMRAM1A+0x11)
+/* Free 0x9A12 */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Uart_Status 			    ECMEM_U8(OEMRAM1A+0x13)
+//#define UartOutEn                   BIT0
+#define UartInitDone                BIT1
+
+#define UartOutputChg				BIT3
+#define UartOutFromKSI				BIT4
+#define UartOutFromGPE6				BIT5
+#define UartSmbPrntFlg              BIT6
+#define UartOneShotFlg              BIT7
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+/* Free 0x9A14 ~ 0x9A1B */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Uart_Msg_Status           ECMEM_U8(OEMRAM1A+0x1C)
+#define Msg_Sts_EC                  BIT0
+#define Msg_Sts_Seq                 BIT1
+#define Msg_Sts_Polling             BIT2
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Uart_Msg_IO_Flag          ECMEM_U8(OEMRAM1A+0x1D)
+#define Msg_IO_6064                 BIT0
+#define Msg_IO_6266                 BIT1
+#define Msg_IO_686C                 BIT2
+#define Msg_IO_MBOX                 BIT3
+#define Msg_PS_Chg                  BIT4
+#define Msg_QEvt                    BIT7
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Uart_Msg_SMBus            ECMEM_U8(OEMRAM1A+0x1E)
+#define Msg_Smb0                    BIT0
+#define Msg_Smb1                    BIT1
+#define Msg_Smb2                    BIT2
+#define Msg_Smb3                    BIT3
+#define Msg_Smb4                    BIT4
+#define Msg_Smb5                    BIT5
+#define Msg_SmbSupportAddr          BIT6    /* bit6 1: only UartSupportAddrList show msg */
+#define Msg_SmbAll                  BIT7    /* bit7 1: all channel show msg */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Uart_Msg_Device           ECMEM_U8(OEMRAM1A+0x1F)
+#define Msg_Charger                 BIT0
+#define Msg_PD                      BIT1
+#define Msg_Temperature             BIT2
+#define Msg_Battery                 BIT3
+#define Msg_Power                   BIT4
+#define Msg_Fan                     BIT5
+#define Msg_ECInputEvent            BIT6
+#define Msg_Adapter                 BIT7
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* ### 0x9A20 ~ 0x9AFF ###
+ * UART Print Buffer
+ */
+typedef struct _UART_Data_Buffer
+{
+	UINT8   u8Print_Buf[192];   	/* [0xFF:0x20] PrintBuf[192]*/
+} U_UART_Data_Buffer;
+#define uUART_Data              	(*((U_UART_Data_Buffer *)(OEMRAM1A+0x20)))
+#define PrintBuf					uUART_Data.u8Print_Buf
+#define Print_Buf_Len				192
 
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

@@ -12,12 +12,14 @@
 #ifndef OEM_686C_H
 #define OEM_686C_H
 
-#define GET_PD_FW_RAM_START		         0xF0
-#define GET_PD_FW_RAM_LENGTH	         0xF1
-#define READ_PD_DUAL_FW			         0x01
-#define READ_PD_NEED_ENTER_STORAGE_MODE	 0x02
-#define PD_FW_UPDATE_START		         0x5A
-#define PD_FW_UPDATE_STOP		         0xA5
+#define GET_PD_FW_RAM_START                 0xF0
+#define GET_PD_FW_RAM_LENGTH                0xF1
+#define READ_PD_DUAL_FW                     0x01
+#define READ_PD_NEED_ENTER_STORAGE_MODE     0x02
+#define PD_DUMP_TOOL_START                  0x03
+#define PD_DUMP_TOOL_STOP                   0x04
+#define PD_FW_UPDATE_START		            0x5A
+#define PD_FW_UPDATE_STOP		            0xA5
 
 
 

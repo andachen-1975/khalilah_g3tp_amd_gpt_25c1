@@ -82,109 +82,245 @@ void handle_i2c_tunnel(void)
 	{
 		if ((u8I2C_Channel_Use_Status != I2C_Channel_Use_STATUS_NAP))
 		{
-			if ((u8PFT_I2C_Addr > 0) && IS_MASK_SET(u8PD_FW_Tunnel_Misc, PFT_WIP))
+			if (u8I2C_Channel_Use_Status == I2C_Channel_Use_STATUS_PD)
 			{
-				SET_MASK(u8PD_FW_Tunnel_Status, PFT_BUSY);
-				CLEAR_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
-				wPFT_I2C_BYTE_COUNT = (UINT16)PFT_I2C_Byte_Count;
-				wPFT_I2C_BYTE_COUNT = (wPFT_I2C_BYTE_COUNT > 128) ? 128 : wPFT_I2C_BYTE_COUNT;
-
-				if (IS_MASK_SET(u8PFT_I2C_Addr, PFT_I2C_Is_Read))
+				if ((u8PFT_I2C_Addr > 0) && IS_MASK_SET(u8PD_FW_Tunnel_Misc, PFT_WIP))
 				{
-					if (System_Pd_type == RTK_PD)
-					{
-						wWrLengthCNT = (PFT_I2C_Byte_Count == 0) ? 0 : 1;
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
-													  wWrLengthCNT, &PFT_I2C_CMD[0],
-													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
-					}
-					else
-					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
-													  1, &PFT_I2C_CMD[0],
-													  (wPFT_I2C_BYTE_COUNT+1), &PFT_I2C_DATA[0]);
-					}
+					SET_MASK(u8PD_FW_Tunnel_Status, PFT_BUSY);
+					CLEAR_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
+					wPFT_I2C_BYTE_COUNT = (UINT16)PFT_I2C_Byte_Count;
+					wPFT_I2C_BYTE_COUNT = (wPFT_I2C_BYTE_COUNT > 128) ? 128 : wPFT_I2C_BYTE_COUNT;
 
-					if (!ret)
+					if (IS_MASK_SET(u8PFT_I2C_Addr, PFT_I2C_Is_Read))
 					{
-						/* Exception Handler for I2C read protocol */
-						SET_MASK(u8PD_FW_Tunnel_Status,PFT_ERROR);
+						switch (System_Pd_type)
+						{
+						case RTK_PD:
+							wWrLengthCNT = (PFT_I2C_Byte_Count == 0) ? 0 : 1;
+							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+														  ,wWrLengthCNT, &PFT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT + 1), &PFT_I2C_DATA[0]);
+							break;
+
+						case IFX_PD:
+							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+														  ,2,&PFT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT), &PFT_I2C_DATA[0]);
+							break;
+
+						case TI_PD:
+						default:
+							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+														  ,1,&PFT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT + 1), &PFT_I2C_DATA[0]);
+							break;
+						}
+
+						if (!ret)
+						{
+							/* Exception Handler for I2C read protocol */
+							SET_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
+						}
+						else
+						{
+							switch (System_Pd_type)
+							{
+							case RTK_PD:
+							case TI_PD:
+								for (wMoveCNT = 0; wMoveCNT < wPFT_I2C_BYTE_COUNT; wMoveCNT++)
+								{
+									PFT_I2C_DATA[wMoveCNT] = PFT_I2C_DATA[wMoveCNT + 1];
+									PFT_I2C_DATA[wMoveCNT + 1] = 0;
+								}
+
+								break;
+							}
+						}
 					}
 					else
 					{
 						switch (System_Pd_type)
 						{
 						case RTK_PD:
+							PFT_I2C_CRC_Check_Byte = PFT_I2C_Byte_Count;
+							PFT_I2C_Byte_Count = PFT_I2C_CMD[0];
+							break;
+
+						case IFX_PD:
 						case TI_PD:
-							for (wMoveCNT = 0; wMoveCNT < wPFT_I2C_BYTE_COUNT; wMoveCNT++)
+							for (wMoveCNT = wPFT_I2C_BYTE_COUNT; wMoveCNT > 0; wMoveCNT--)
 							{
-								PFT_I2C_DATA[wMoveCNT] = PFT_I2C_DATA[wMoveCNT + 1];
-								PFT_I2C_DATA[wMoveCNT + 1] = 0;
+								PFT_I2C_DATA[wMoveCNT + 1] = PFT_I2C_DATA[wMoveCNT - 1];
 							}
 
+							PFT_I2C_DATA[0] = PFT_I2C_CMD[0];
+							PFT_I2C_DATA[1] = PFT_I2C_CMD[1];
+							break;
+
+						default :
+							PFT_I2C_Byte_Count = PFT_I2C_CMD[0];
+							PFT_I2C_CRC_Check_Byte = wPFT_I2C_BYTE_COUNT;
 							break;
 						}
-					}
-				}
-				else
-				{
-					switch (System_Pd_type)
-					{
-					case RTK_PD:
-						PFT_I2C_CRC_Check_Byte = PFT_I2C_Byte_Count;
-						PFT_I2C_Byte_Count = PFT_I2C_CMD[0];
-						break;
-
-					case IFX_PD:
-					case TI_PD:
-						for (wMoveCNT = wPFT_I2C_BYTE_COUNT; wMoveCNT > 0; wMoveCNT--)
-						{
-							PFT_I2C_DATA[wMoveCNT + 1] = PFT_I2C_DATA[wMoveCNT - 1];
-						}
-
-						PFT_I2C_DATA[0] = PFT_I2C_CMD[0];
-						PFT_I2C_DATA[1] = PFT_I2C_CMD[1];
-						break;
-
-					default :
-						PFT_I2C_Byte_Count = PFT_I2C_CMD[0];
-						PFT_I2C_CRC_Check_Byte = wPFT_I2C_BYTE_COUNT;
-						break;
-					}
 
 #if (!I2C_RAM_DEBUG)
 
-					if (System_Pd_type == TI_PD)
-					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
-													  (wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0],
-													  0, &PFT_I2C_DATA[0]);
-					}
-					else
-					{
-						ret = I2CCompatibleWrite2Read(u8PFT_I2C_CHANNEL, (u8PFT_I2C_Addr & 0xFE),
-													  (wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_Byte_Count,
-													  0, &PFT_I2C_DATA[0]);
-					}
-
-					if (!ret)
-					{
-						/* Exception Handler for I2C write protocol */
-						SET_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
-					}
-					else
-					{
-						for (wMoveCNT = 0; wMoveCNT < (wPFT_I2C_BYTE_COUNT + 2); wMoveCNT++)
+						switch (System_Pd_type)
 						{
-							PFT_I2C_DATA[wMoveCNT] = 0x00;
+						case IFX_PD:
+						case TI_PD:
+							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+														  ,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0]
+														  ,0, &PFT_I2C_DATA[0]);
+							break;
+
+						case RTK_PD:
+						default:
+							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+														  ,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_Byte_Count
+														  ,0,&PFT_I2C_DATA[0]);
+							break;
 						}
-					}
+
+						if (!ret)
+						{
+							/* Exception Handler for I2C write protocol */
+							SET_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
+						}
+						else
+						{
+							for (wMoveCNT = 0; wMoveCNT < (wPFT_I2C_BYTE_COUNT + 2); wMoveCNT++)
+							{
+								PFT_I2C_DATA[wMoveCNT] = 0x00;
+							}
+						}
 
 #endif
-				}
+					}
 
-				CLEAR_MASK(u8PD_FW_Tunnel_Status, PFT_BUSY);
-				u8PFT_I2C_Addr = 0;
+					CLEAR_MASK(u8PD_FW_Tunnel_Status, PFT_BUSY);
+					u8PFT_I2C_Addr = 0;
+				}
+			}
+			else if (u8I2C_Channel_Use_Status == I2C_Channel_Use_STATUS_Tool)
+			{
+				if ((u8PDT_I2C_Addr > 0) && IS_MASK_SET(u8PDT_FW_Tunnel_Misc, PDT_WIP))
+				{
+					SET_MASK(u8PDT_FW_Tunnel_Status, PDT_BUSY);
+					CLEAR_MASK(u8PDT_FW_Tunnel_Status, PDT_ERROR);
+					wPFT_I2C_BYTE_COUNT = (UINT16)PDT_I2C_Byte_Count;
+					wPFT_I2C_BYTE_COUNT = (wPFT_I2C_BYTE_COUNT > 32) ? 32 : wPFT_I2C_BYTE_COUNT;
+
+					if (IS_MASK_SET(u8PDT_I2C_Addr, PDT_I2C_Is_Read))
+					{
+						switch (System_Pd_type)
+						{
+						case RTK_PD:
+							wWrLengthCNT = (PDT_I2C_Byte_Count == 0) ? 0 : 1;
+							ret = I2CCompatibleWrite2Read(u8PDT_I2C_Channel, (u8PDT_I2C_Addr & 0xFE)
+														  ,wWrLengthCNT, &PDT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT + 1), &PDT_I2C_DATA[0]);
+							break;
+
+						case IFX_PD:
+							ret = I2CCompatibleWrite2Read(u8PDT_I2C_Channel, (u8PDT_I2C_Addr & 0xFE)
+														  ,2,&PDT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT), &PDT_I2C_DATA[0]);
+							break;
+
+						case TI_PD:
+						default:
+							ret = I2CCompatibleWrite2Read(u8PDT_I2C_Channel, (u8PDT_I2C_Addr & 0xFE)
+														  ,1,&PDT_I2C_CMD[0]
+														  ,(wPFT_I2C_BYTE_COUNT + 1), &PDT_I2C_DATA[0]);
+							break;
+						}
+
+						if (!ret)
+						{
+							/* Exception Handler for I2C read protocol */
+							SET_MASK(u8PDT_FW_Tunnel_Status, PDT_ERROR);
+						}
+						else
+						{
+							switch (System_Pd_type)
+							{
+							case RTK_PD:
+							case TI_PD:
+								for (wMoveCNT = 0; wMoveCNT < wPFT_I2C_BYTE_COUNT; wMoveCNT++)
+								{
+									PDT_I2C_DATA[wMoveCNT] = PDT_I2C_DATA[wMoveCNT + 1];
+									PDT_I2C_DATA[wMoveCNT + 1] = 0;
+								}
+
+								break;
+							}
+						}
+					}
+					else
+					{
+						switch (System_Pd_type)
+						{
+						case RTK_PD:
+							PDT_I2C_CRC_Check_Byte = PDT_I2C_Byte_Count;
+							PDT_I2C_DATA[0] = PDT_I2C_CMD[0];
+							break;
+
+						case IFX_PD:
+						case TI_PD:
+							for (wMoveCNT = wPFT_I2C_BYTE_COUNT; wMoveCNT > 0; wMoveCNT--)
+							{
+								PDT_I2C_DATA[wMoveCNT + 1] = PDT_I2C_DATA[wMoveCNT - 1];
+							}
+
+							PDT_I2C_DATA[0] = PDT_I2C_CMD[0];
+							PDT_I2C_DATA[1] = PDT_I2C_CMD[1];
+							break;
+
+						default :
+							PDT_I2C_Byte_Count = PDT_I2C_CMD[0];
+							PDT_I2C_CRC_Check_Byte = wPFT_I2C_BYTE_COUNT;
+							break;
+						}
+
+#if (!I2C_RAM_DEBUG)
+
+						switch (System_Pd_type)
+						{
+						case IFX_PD:
+						case TI_PD:
+							ret = I2CCompatibleWrite2Read(u8PDT_I2C_Channel, (u8PDT_I2C_Addr & 0xFE)
+														  ,(wPFT_I2C_BYTE_COUNT + 2), &PDT_I2C_DATA[0]
+														  ,0, &PDT_I2C_DATA[0]);
+							break;
+
+						case RTK_PD:
+						default:
+							ret = I2CCompatibleWrite2Read(u8PDT_I2C_Channel, (u8PDT_I2C_Addr & 0xFE)
+														  ,(wPFT_I2C_BYTE_COUNT + 2), &PDT_I2C_Byte_Count
+														  ,0,&PDT_I2C_DATA[0]);
+							break;
+						}
+
+						if (!ret)
+						{
+							/* Exception Handler for I2C write protocol */
+							SET_MASK(u8PD_FW_Tunnel_Status, PFT_ERROR);
+						}
+						else
+						{
+							for (wMoveCNT = 0; wMoveCNT < (wPFT_I2C_BYTE_COUNT + 2); wMoveCNT++)
+							{
+								PDT_I2C_DATA[wMoveCNT] = 0x00;
+							}
+						}
+
+#endif
+					}
+
+					CLEAR_MASK(u8PDT_FW_Tunnel_Status, PDT_BUSY);
+					u8PDT_I2C_Addr = 0;
+				}
 			}
 		}
 	}
@@ -251,7 +387,7 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 #endif
 		}
 
-		u8PFT_I2C_CHANNEL = SmPD_Ch;
+		u8PFT_I2C_Channel = SmPD_Ch;
 		u8I2C_Channel_Use_Status = I2C_Channel_Use_STATUS_PD;
 		i2c_tunnel_init(TRUE);
 	}
@@ -368,6 +504,45 @@ void PDFWupdateReset(void)		// 20240315 NEED TO CHECK
 		}
 	}
 }
-#endif
 
+static void pd_dump_tool_i2c_tunnel_init(UINT8 bWIP)
+{
+	UINT16 wMoveCNT;
+	u8PDT_I2C_Addr = 0;
+	PDT_I2C_CMD[0] = 0;
+	PDT_I2C_CMD[1] = 0;
+	PDT_I2C_Byte_Count = 0;
+	PDT_I2C_CRC_Check_Byte = 0;
+
+	for (wMoveCNT = 0; wMoveCNT < PDT_I2C_DATA_SIZE; wMoveCNT++)
+	{
+		PDT_I2C_DATA[wMoveCNT] = 0x00;
+	}
+
+	if (bWIP)
+	{
+		SET_MASK(u8PDT_FW_Tunnel_Misc, PFT_WIP);
+	}
+	else
+	{
+		CLEAR_MASK(u8PDT_FW_Tunnel_Misc, PFT_WIP);
+	}
+}
+
+void pd_dump_tool_start_stop(BYTE bFSM)
+{
+	if (bFSM)
+	{
+		u8I2C_Channel_Use_Status = I2C_Channel_Use_STATUS_Tool;
+		pd_dump_tool_i2c_tunnel_init(TRUE);
+	}
+	else
+	{
+		u8I2C_Channel_Use_Status = I2C_Channel_Use_STATUS_NAP;
+		u8PDT_FW_Tunnel_Status = 0;
+		pd_dump_tool_i2c_tunnel_init(FALSE);
+	}
+}
+
+#endif
 #endif

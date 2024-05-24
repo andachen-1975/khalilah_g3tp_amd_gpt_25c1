@@ -1676,6 +1676,14 @@ void PM2_Cmd_F0Data(void)
 
 		case READ_PD_NEED_ENTER_STORAGE_MODE:
 			break;
+
+		case PD_DUMP_TOOL_START:
+			pd_dump_tool_start_stop(TRUE);
+			break;
+
+		case PD_DUMP_TOOL_STOP:
+			pd_dump_tool_start_stop(FALSE);
+			break;
 #endif
 		}
 	}
