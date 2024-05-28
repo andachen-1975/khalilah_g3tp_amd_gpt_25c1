@@ -10,15 +10,12 @@
  */
 
 /*
- * [Kernel Memory Range] 0x00080000 ~ 0x000801FF 512 bytes
- *
- * 0x00080000-0x000800FF   Kernel code RAM 0
- * 0x00080100-0x000801FF   Kernel code RAM 1
- *
- * [OEM Memory Range] 0x00080200 ~ 0x00080FFF 3.5K bytes
+ * [Project Memory Range]
  *
  * 0x00080600-0x000806FF   OEM RAM 6
- * 0x00080700-0x000807FF   OEM RAM 7
+ * 0x00080700-0x0008077F   OEM RAM 7
+ * 0x00081E00-0x00081EFF   OEM RAM 1E
+ * 0x00081F00-0x00081FFF   OEM RAM 1E
  *
  *---------------------------------------------------------------------------*/
 #ifndef OEM_PRJ_MEMORY_H
