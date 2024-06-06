@@ -2381,7 +2381,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		break;
 	}
 
-	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
+	if (GetGpuIdToDxState())
 	{
 		SetupGPUDxState();
 	}

@@ -97,7 +97,11 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS)
+		#if (PROJECT_PLATFORM == OMEN_ARL)
+			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS)
+		#else
+			#define GCR19_INIT          (0x00|GPD2VS)
+		#endif
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -205,7 +209,11 @@
 	* BIT1     - GPE1 Input Voltage Selection
 	* BIT0     - Reserved
 	*/
-	#define GPEVSR_INIT				(0x00|GPE3VS)
+	#if (PROJECT_PLATFORM == OMEN_ARL)
+		#define GPEVSR_INIT				(0x00|GPE3VS)
+	#else
+		#define GPEVSR_INIT				0x00
+	#endif
 
 	/* GPF Voltage Selection Register (GPFVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
@@ -244,7 +252,11 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
+	#if (PROJECT_PLATFORM == OMEN_ARL)
+		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
+	#else
+		#define GPHVSR_INIT				0x00
+	#endif
 
 	/* GPI Voltage Selection Register (GPIVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
@@ -372,8 +384,13 @@
 #define PORTD_INIT      0x80            /* PORT DATA 			*/
 #define GPOTD_INIT		0x02            /* PORT GPO TYPE 		*/
 
-#define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
-#define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
+	#define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
+#else
+	#define PORTD0_CTRL     OUTPUT          /* SLP_SUS_ON			*/
+	#define PORTD1_CTRL     INPUT           /* DNBSWON# (3.3V/OD) 	*/
+#endif
 #define PORTD2_CTRL     INPUT           /* ESPI_RESET# (It is necessary to check GCR_Init set to GPD2 if LPC is supported) */
 #define PORTD3_CTRL     INPUT           /* IMVP_PWRGD			*/
 #define PORTD4_CTRL     OUTPUT          /* EC_ME_UNLOCK			*/
@@ -402,7 +419,11 @@
 #define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
-#define PORTE3_CTRL     INPUT           /* SLP_S0# (1.8V INPUT)	*/
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define PORTE3_CTRL     INPUT           /* SLP_S0# (1.8V INPUT)	*/
+#else
+	#define PORTE3_CTRL     INPUT           /* SLP_S0# (3.3V INPUT)	*/
+#endif
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     OUTPUT          /* HDMI_POWER_EN		*/
@@ -484,9 +505,15 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     INPUT           /* H_CATERR#_EC			*/
-#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
-#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
-#define PORTH6_CTRL     INPUT           /* AC_PRESENT_EC (1.8V/OD)	*/
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
+	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
+	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
+#else
+	#define PORTH4_CTRL     OUTPUT          /* DSWROK_EC 			*/
+	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (3.3V/OD)	*/
+	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (3.3V/OD)	*/
+#endif
 #define PORTH7_CTRL     INPUT           /* SSD_PLN#				*/
 
 /*-----------------------------------------------------------------------------
@@ -636,11 +663,19 @@
 #define HDMI_PWR_ON()           SET_MASK(GPDRE,BIT(6))		/* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()          CLEAR_MASK(GPDRE,BIT(6))    /* HDMI_PWR LO	*/
 
-#define DPWROK_EC_ON()			/**/
-#define DPWROK_EC_OFF()			/**/
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define DPWROK_EC_ON()		/**/
+	#define DPWROK_EC_OFF()		/**/
 
-#define SLP_SUSON_ON()			/**/
-#define SLP_SUSON_OFF()			/**/
+	#define SLP_SUSON_ON()		/**/
+	#define SLP_SUSON_OFF()		/**/
+#else
+	#define DPWROK_EC_ON()		SET_MASK(GPDRH,BIT(4))		/* DSWROK_EC HI	*/
+	#define DPWROK_EC_OFF()		CLEAR_MASK(GPDRH,BIT(4))	/* DSWROK_EC LO	*/
+
+	#define SLP_SUSON_ON()		SET_MASK(GPDRD,BIT(0))		/* SLP_SUS_ON HI*/
+	#define SLP_SUSON_OFF()		CLEAR_MASK(GPDRD,BIT(0))	/* SLP_SUS_ON LO*/
+#endif
 
 #define SSD1_PWR_ON()        	/* SSD1_PWR_ON HI	*/
 #define SSD1_PWR_OFF()        	/* SSD1_PWR_ON LO	*/
@@ -975,8 +1010,8 @@
 		#define Read_SUSB()     IS_MASK_SET(GPDRE,BIT3)   	/* SLP_S3#_R (aka SUSB#)	*/
 		#define Read_SUSC()     IS_MASK_SET(GPDRD,BIT0)     /* SLP_S5# (aka SUSC#)		*/
 	#else
-		#define Read_SUSB()     IS_MASK_SET(VWIDX2, F_IDX2_SLP_S3)
-		#define Read_SUSC()     IS_MASK_SET(VWIDX2, F_IDX2_SLP_S4)
+		#define Read_SUSB()     IS_MASK_SET(VWIDX2,F_IDX2_SLP_S3)
+		#define Read_SUSC()     IS_MASK_SET(VWIDX2,F_IDX2_SLP_S4)
 	#endif
 #else
 	#define Read_SUSB()         IS_MASK_SET(GPDRE,BIT3)     /* SLP_S3#_R (aka SUSB#)	*/

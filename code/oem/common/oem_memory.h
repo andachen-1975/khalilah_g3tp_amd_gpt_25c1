@@ -3047,7 +3047,7 @@ typedef struct _T_HP_ALT_DATA_
 #define u8AdpSource_Status			ECMEM_U8(OEMRAMC+0x41)
 #define u16PD_SysVoltage			ECMEM_U16(OEMRAMC+0x42) /* unit is 50mV. */
 #define u16PD_SysCurrent			ECMEM_U16(OEMRAMC+0x44) /* unit is 10mA. */
-#define u16PD_SysWatt			ECMEM_U16(OEMRAMC+0x46) /* unit is 0.5W. */
+#define u16PD_SysWatt				ECMEM_U16(OEMRAMC+0x46) /* unit is 0.5W. */
 #define u8AdpSource_Status_Last		ECMEM_U8(OEMRAMC+0x48)
 /* 0x0C49 - 0x0C4E define in top of OEMRAMC */
 #define u8PD_Init_Timer				ECMEM_U8(OEMRAMC+0x4F)

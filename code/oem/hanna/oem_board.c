@@ -16,44 +16,16 @@
 
 const sBoardID Board_ID_TBL[]=
 {
-	/*  Lv,             		lo_limit,            		Hi_limit,
-		u8Adapter_Id,       		u8GPU_ID,						PD_ID */
-	{
-		RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
-		ADP_BARL_65W,				NV_N17S,					RTK_PD
-	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{
-		RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
-		ADP_BARL_65W,				NV_N18S, 					NONE_PD
-	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{
-		RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
-		ADP_BARL_65W,				UMA,						RTK_PD
-	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{
-		RPL_CPU_CC_LOGIC_UMA,		SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,
-		ADP_BARL_65W,				UMA,						NONE_PD
-	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{
-		ADLN_CPU_6W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,
-		ADP_BARL_45W,				UMA,						NONE_PD
-	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
-	{
-		ADLN_CPU_6W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
-	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
-	{
-		ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
-		ADP_BARL_45W,				UMA,						NONE_PD
-	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
-	{
-		ADLN_CPU_15W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL8_L, 	SELECT_BOARD_ID_LEVEL8_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
-	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
-	{
-		ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
-	},  /* Level 9, Range: 0.4922V ~ 0V */
+	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	ARL_H_GN21_X4_145W,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	ARL_H_GN21_X4_80W,	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_135W,	NV_GN21,	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
 };
 
 /*
@@ -67,7 +39,7 @@ void init_get_board_hwid(void)
 	u8_pd_port = 0;
 #endif
 #ifdef FORCE_BOARD
-	u8Board_Id = GPU_ID1_NV_GN21_X4;
+	u8Board_Id = ARL_H_GN21_X4_145W;
 	u8Suitable_Adapter_Id = ADP_BARL_230W;
 	u8GPU_TYPE = NV_GN21;
 	System_Pd_type = TI_PD;
@@ -125,51 +97,19 @@ UINT16 SetupHwVcLimit(void)
 	/* Non Factory mode (MPM lock) */
 	switch (u8Board_Id)
 	{
-	case RPL_CPU_RTK_PD_DIS:
-	case RPL_CPU_CC_LOGIC_DIS: 	/* RPL-U 15W DIS */
+	case ARL_H_GN21_X4_145W:
 		/* define 86C to assert alarm */
 		u16hw_vc_limit = 0x0134;
 		break;
 
-	case RPL_CPU_RTK_PD_UMA:
-	case RPL_CPU_CC_LOGIC_UMA:
-
-		/* RPL-P 28W/RPL-U 15W UMA/RPL-H 45W */
-		switch (u8CPU_ID)
-		{
-		case RPL_H : /* RPL-H45W UMA*/
-			/* define 86C to assert alarm */
-			u16hw_vc_limit = 0x0134;
-			break;
-
-		case RPL_P : /* RPL-P 28W UMA */
-			/* define 83C to assert alarm */
-			u16hw_vc_limit = 0x014D;
-			break;
-
-		default:	/* RPL-U 15W UMA */
-			/* define 83C to assert alarm */
-			u16hw_vc_limit = 0x014D;
-			break;
-		}
-
-		break;
-
-	case ADLN_CPU_6W_RTK_PD_UMA:
-	case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
-		/* define 68C to assert alarm */
-		u16hw_vc_limit = 0x0E1;
-		break;
-
-	case ADLN_CPU_15W_RTK_PD_UMA:
-	case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
-		/* define 92C to assert alarm */
-		u16hw_vc_limit = 0x0106;
+	case ARL_H_GN21_X4_80W:
+		/* define 86C to assert alarm */
+		u16hw_vc_limit = 0x0134;
 		break;
 
 	default:
 		/* define 83C to assert alarm */
-		u16hw_vc_limit = 0x014D;
+		u16hw_vc_limit = 0x0134;
 		break;
 	}
 
@@ -186,49 +126,19 @@ UINT16 SetupHwVcLimitFactory(void)
 	/* if Factroy simulate shutdown point is 0, load default setting !! */
 	switch (u8Board_Id)
 	{
-	case RPL_CPU_RTK_PD_DIS:
-	case RPL_CPU_CC_LOGIC_DIS:	/* RPL-U 15W DIS */
-		/* define 86C to assert alarm */
-		u16hw_vc_limit = 0x0134;
+	case ARL_H_GN21_X4_145W:
+		/* define 102C to assert alarm */
+		u16hw_vc_limit = 0x00E2;
 		break;
 
-	case RPL_CPU_RTK_PD_UMA:
-	case RPL_CPU_CC_LOGIC_UMA:
-		switch (u8CPU_ID)
-		{
-		case RPL_H : /* RPL-H45W UMA*/
-			/* define 86C to assert alarm */
-			u16hw_vc_limit = 0x0134;
-			break;
-
-		case RPL_P : /* RPL-P 28W UMA */
-			/* define 83C to assert alarm */
-			u16hw_vc_limit = 0x014D;
-			break;
-
-		default:	/* RPL-U 15W UMA */
-			/* define 83C to assert alarm */
-			u16hw_vc_limit = 0x014D;
-			break;
-		}
-
-		break;
-
-	case ADLN_CPU_6W_RTK_PD_UMA:
-	case ADLN_CPU_6W_CC_LOGIC_UMA:	/* ADL-N 6W */
-		/* define 68C to assert alarm */
-		u16hw_vc_limit = 0x01E1;
-		break;
-
-	case ADLN_CPU_15W_RTK_PD_UMA:
-	case ADLN_CPU_15W_CC_LOGIC_UMA:	/* ADL-N 15W */
-		/* define 92C to assert alarm */
-		u16hw_vc_limit = 0x0106;
+	case ARL_H_GN21_X4_80W:
+		/* define 102C to assert alarm */
+		u16hw_vc_limit = 0x00E2;;
 		break;
 
 	default:
-		/* define 83C to assert alarm */
-		u16hw_vc_limit = 0x014D;
+		/* define 102C to assert alarm */
+		u16hw_vc_limit = 0x00E2;
 		break;
 	}
 
@@ -241,6 +151,8 @@ UINT16 SetupHwVcLimitFactory(void)
  */
 void WABoardIdOverWrite(void)
 {
+#if 0
+
 	/*
 	 * Added W/A to correct suitable smart adapter ID for RPL-U 15W as RPL-P/U use the same board ID.
 	 */
@@ -257,6 +169,8 @@ void WABoardIdOverWrite(void)
 			}
 		}
 	}
+
+#endif
 }
 
 /*
@@ -264,6 +178,9 @@ void WABoardIdOverWrite(void)
  */
 UINT8 GetGpuIdToDxState(void)
 {
+#if 1
+	return TRUE;
+#else
 	UINT8 u8Non_gpu_exist = 0;
 
 	if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
@@ -272,6 +189,7 @@ UINT8 GetGpuIdToDxState(void)
 	}
 
 	return u8Non_gpu_exist;
+#endif
 }
 
 /*
@@ -279,12 +197,17 @@ UINT8 GetGpuIdToDxState(void)
  */
 UINT8 GetIec62368ValidProject(void)
 {
+#if 1
+	return TRUE;
+#else
+
 	if ((u8Board_Id != RPL_CPU_RTK_PD_UMA) && (u8Board_Id != RPL_CPU_CC_LOGIC_UMA))
 	{
 		return 1;
 	}
 
 	return 0;
+#endif
 }
 
 void HookSetBatOCPLimit(void)

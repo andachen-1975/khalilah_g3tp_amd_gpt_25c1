@@ -17,19 +17,17 @@
  * Project Setting
  */
 
-#define OPP_RPL						1
-#define OPP_ADLN					2
-#define OPP_JSL						3
-#define OEM_BALABALA				4
-#define OMEN_HPT					5
+#define OMEN_ARL					1
+#define OMEN_RPL					2
 
-#define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */
+#define PROJECT_PLATFORM			OMEN_ARL
+//#define PROJECT_PLATFORM			OMEN_RPL
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
 
-#define FORCE_BOARD		// For Pre-DB test
+//#define FORCE_BOARD		// For Pre-DB test
 
 
 /****************************************************************************
@@ -377,7 +375,11 @@
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
-#define HP_PC_BEEPSOUND_SUPPORT		TRUE
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
+#else
+	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
+#endif
 /*
  * Control ACPI
  */
