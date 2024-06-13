@@ -1019,7 +1019,7 @@ void ACPI_Cmd_8A_Coldboot(void)
 }
 
 /*
- * Command 8AH - EC normal shutdowm test
+ * Command 8BH - EC normal shutdowm test
  */
 void ACPI_Cmd_8B_EC_Shutdown(void)
 {

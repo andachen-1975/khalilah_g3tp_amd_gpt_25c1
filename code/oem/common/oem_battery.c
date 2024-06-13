@@ -2072,15 +2072,7 @@ void BatShipModeManager(void)
 						}
 
 						u8Ship_Led_Mode = 0;
-
-						if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
-						{
-							SetPowerSeqStep(SYSTEM_S5_pG3);
-						}
-						else
-						{
-							BatShipModeMethod();
-						}
+						BatShipModeMethod();
 					}
 					else
 					{
@@ -2198,6 +2190,7 @@ void BatShipModeMethod(void)
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
+	DisableS5_ON();
 #ifdef PWRSW_8S_HWRST_SUPPORT
 	/* reset PWSW1EN2 */
 	SET_MASK(GCR9, BIT2);

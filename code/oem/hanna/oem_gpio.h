@@ -615,8 +615,8 @@
 #define RSMRST_CTRL             GPCRG6                      /* RSMRST# GPIO	*/
 #define IS_RSMRST_HI()          IS_MASK_SET(GPDRG,BIT(6))   /* RSMRST# is HI 	*/
 
-#define S5_ON()                 SET_MASK(GPDRG,BIT(2))      /* S5_ON	*/
-#define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2))    /* S5_ON	*/
+#define S5_ON()                 SET_MASK(GPDRG,BIT(2)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);        /* S5_ON	*/
+#define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2)); CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* S5_ON	*/
 #define S5_ON_CTRL              GPCRG2                      /* S5_ON GPIO	*/
 
 #define DSW_ON_EN()

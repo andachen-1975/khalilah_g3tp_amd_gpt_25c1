@@ -776,7 +776,7 @@ void PM2_Cmd_8B(void)
 }
 
 /*
- * Command 8CH : Cold-boot with RTC reset
+ * Command 8CH : EC watchdog Cold-boot
  */
 void PM2_Cmd_8C(void)
 {
@@ -788,7 +788,7 @@ void PM2_Cmd_8C(void)
 }
 
 /*
- * Command 8DH : Cold-Reboot
+ * Command 8DH : EC watchdog shutdown
  */
 void PM2_Cmd_8D(void)
 {

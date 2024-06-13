@@ -230,8 +230,8 @@ extern void UnexpectedShutdown_wD(void);
 extern UINT8 PF_MEStrapPin(void);
 extern void WA_Monitor_SLP_S4(void);
 extern void INIT_TM1650(void);
-extern void CheckRTCResetReq(void);
-
+extern UINT8 PF_RVCC_ON(void);
+extern void DisableS5_ON(void);
 
 #if (EC_SLEEP_SUPPORT)
 	extern void EnterDeepSleep(void);
