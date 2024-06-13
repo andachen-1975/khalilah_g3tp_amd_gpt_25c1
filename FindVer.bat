@@ -21,7 +21,7 @@ for /f "delims="" tokens=1" %%a in (%var2%) do (
 
 REM set xxx=%%���n���ťզb%�e��
 set EC_VER1=_%var0:~-7,6%
-set EC_MODEL=%var3:~0,3%
+set EC_MODEL=%var3:~0,4%
 
 REM echo %EC_VER1%
 REM echo %EC_MODEL%

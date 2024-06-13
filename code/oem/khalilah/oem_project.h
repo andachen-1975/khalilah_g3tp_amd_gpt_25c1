@@ -17,13 +17,10 @@
  * Project Setting
  */
 
-#define OPP_RPL						1
-#define OPP_ADLN					2
-#define OPP_JSL						3
-#define OEM_BALABALA				4
-#define OMEN_HPT					5
+#define OMEN_G3TP					1	/* AMD Krackan G3TP and G3TQ */
+#define OMEN_G3TR					2	/* AMD Strix Point G3TR */
 
-#define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */
+#define PROJECT_PLATFORM			OMEN_G3TR	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
