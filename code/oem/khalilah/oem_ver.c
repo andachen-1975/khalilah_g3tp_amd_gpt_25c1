@@ -36,15 +36,27 @@
 /* ----------------------------------------------------------------------------
 	Customer informations
 	---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "9900Q1";
-const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KR_25C1";
+#if (PROJECT_PLATFORM == OMEN_G3TP)
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4300T1";
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KR_25C1";
+#elif (PROJECT_PLATFORM == OMEN_G3TR)
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4200T1";
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
+#endif
 /* ----------------------------------------------------------------------------
 Quanta internal information
 ---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/05/21";
-const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_";
-const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+#if (PROJECT_PLATFORM == OMEN_G3TP)
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/06/13";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ_";
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+#elif (PROJECT_PLATFORM == OMEN_G3TR)
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/06/13";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TR_";
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+#endif
 
 void LoadECVerToRam(void)
 {
