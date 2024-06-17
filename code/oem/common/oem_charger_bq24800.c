@@ -418,19 +418,19 @@ void InitCharger(void)
 	 */
 	u16SBC_CHG_OPTION0 = BQ24800_0x12_Setting;
 	write_bat_charger(SBC_C_OPTION0, &u16SBC_CHG_OPTION0);
-	u16SBC_CHG_OPTION0 = BQ24800_0x3B_Setting;
+	u16SBC_CHG_OPTION1 = BQ24800_0x3B_Setting;
 	write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
-	u16SBC_CHG_OPTION0 = BQ24800_0x38_Setting;
+	u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting;
 	write_bat_charger(SBC_C_OPTION2, &u16SBC_CHG_OPTION2);
-	u16SBC_CHG_OPTION0 = BQ24800_0x37_Setting;
+	u16SBC_CHG_OPTION3 = BQ24800_0x37_Setting;
 	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION3);
 	/*
 	 * Configuration PROCHOT Option
 	 */
 	u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting;
-	write_bat_charger(SBC_C_OPTION0, &u16SBC_PHOT_OPTION0);
+	write_bat_charger(SBC_C_PROCHOT0, &u16SBC_PHOT_OPTION0);
 	u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting;
-	write_bat_charger(SBC_C_OPTION1, &u16SBC_PHOT_OPTION1);
+	write_bat_charger(SBC_C_PROCHOT1, &u16SBC_PHOT_OPTION1);
 	/*
 	 * Configuration Min System Voltage
 	 */

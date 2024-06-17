@@ -1355,6 +1355,14 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 		u16SBC_Charge_Current = wTemp;
 	}
 
+#ifdef BQ24800	// NEED TO CHECK 0617
+
+	if ((u16SBC_Charge_Current < CURR_CHG_256) && (u16SBC_Charge_Current != 0))
+	{
+		u16SBC_Charge_Current = CURR_CHG_256;
+	}
+
+#endif
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
@@ -1399,6 +1407,14 @@ void PreChargeBattery(void)		// [CHECKED]
 		u16SBC_Charge_Current = wTemp;
 	}
 
+#ifdef BQ24800	// NEED TO CHECK 0617
+
+	if ((u16SBC_Charge_Current < CURR_CHG_256) && (u16SBC_Charge_Current != 0))
+	{
+		u16SBC_Charge_Current = CURR_CHG_256;
+	}
+
+#endif
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
