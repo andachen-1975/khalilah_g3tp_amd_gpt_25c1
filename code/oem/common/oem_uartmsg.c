@@ -26,7 +26,7 @@
 
 #ifdef UART_DEBUG
 /*
- * CPU_Temp&u8Thermistor1_Temp
+ * CPU_Temp & u8THERMISTORx_TEMP
  */
 void UartMsg_CPU_Temp(UINT16 Value)
 {
@@ -52,9 +52,9 @@ void UartMsg_TempInformation()
 	{
 		if (SystemNotS5)
 		{
-			UartMsg_CPU_Temp(u8CPU_temp);						//u8CPU_temp
-			UartMsg_Thermistor1_Temp(u8Thermistor1_Temp);		//Thermistor_Temp
-			UartMsg_Thermistor2_Temp(u8Thermistor2_Temp);		//u8Thermistor1_Temp
+			UartMsg_CPU_Temp(u8CPU_TEMP);						//u8CPU_TEMP
+			UartMsg_Thermistor1_Temp(u8THERMISTOR1_TEMP);		//Thermistor_Temp
+			UartMsg_Thermistor2_Temp(u8THERMISTOR2_TEMP);		//u8THERMISTOR1_TEMP
 		}
 	}
 }

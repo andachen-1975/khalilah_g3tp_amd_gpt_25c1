@@ -1148,7 +1148,7 @@ UINT8 Read_OST_IR_Temp(void)
 
 			if (u8Host_CS_Flag)
 			{
-				u8IR_Sensor_Temp = u8Object_Temp;
+				u8IR_SENSOR_TEMP = u8Object_Temp;
 			}
 			else
 			{
@@ -1157,9 +1157,9 @@ UINT8 Read_OST_IR_Temp(void)
 		}
 
 		// for debug use!!
-		if (u8IR_Temp_Debug != 0)
+		if (u8IR_DBG_TEMP != 0)
 		{
-			u8IR_Sensor_Temp = u8IR_Temp_Debug;
+			u8IR_SENSOR_TEMP = u8IR_DBG_TEMP;
 		}
 
 		result = TRUE;
@@ -1171,7 +1171,7 @@ UINT8 Read_OST_IR_Temp(void)
 void Set_To_Thermistor_Table(void)
 {
 	u8Thermal_Id = Use_Thermistor;					// Change to thermistor if IR access fail or write K value fail
-	u8IR_Sensor_Temp = 0;							// Clear IR sensor temperature
+	u8IR_SENSOR_TEMP = 0;							// Clear IR sensor temperature
 	u8IR_Init_Proc = Init_Fail;
 	CLEAR_MASK(u8Thermal_Flag, IRSensorInitOK);		// Clear IR sensor init OK flag
 	InitThermalTable1();
@@ -1198,7 +1198,7 @@ void IRTemperatureAVGStep(UINT8 TTemp)
 		}
 
 		u8IR_8S_Temp = (UINT8)((wTemp1 >> 0x03));
-		u8IR_Sensor_Temp = u8IR_8S_Temp;
+		u8IR_SENSOR_TEMP = u8IR_8S_Temp;
 	}
 }
 

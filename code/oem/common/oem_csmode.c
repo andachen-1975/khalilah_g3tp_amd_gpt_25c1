@@ -679,7 +679,7 @@ void CS_User_Absent(void)
 
 			if (u8Host_CS_Flag)
 			{
-				if ((u8Temp_CPU_Temp > EC_CSTEMP_CRITICAL_1))
+				if ((u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL_1))
 				{
 					return;
 				}
@@ -690,11 +690,11 @@ void CS_User_Absent(void)
 				CPU_8S_Temp = 0;
 				CPU_16S_Temp = 0;
 				CPU_64S_Temp = 0;
-				u8CPU_temp = 0;
+				u8CPU_TEMP = 0;
 #if (IR_SENSOR_SUPPORT)
 				u8IR_8S_Index = 0;
 				u8IR_8S_Temp = 0;
-				u8IR_Sensor_Temp = 0;
+				u8IR_SENSOR_TEMP = 0;
 #endif
 #endif
 				u8CS_Absent_Status = 0x01;
@@ -753,7 +753,7 @@ void CS_User_Absent(void)
 			 */
 			if (u8Host_CS_Flag)
 			{
-				if (u8Temp_CPU_Temp < EC_CSTEMP_CRITICAL_1)
+				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 				{
 					u8Internal_CS_Flag = TRUE;
 					u8CS_Absent_Status = 0x02;
@@ -779,7 +779,7 @@ void CS_User_Absent(void)
 			{
 				if (u8Internal_CS_Flag)
 				{
-					if (u8Temp_CPU_Temp > EC_CSTEMP_CRITICAL)
+					if (u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL)
 					{
 						u8Internal_CS_Flag = FALSE;
 						u8CS_Absent_Status = 0x01;

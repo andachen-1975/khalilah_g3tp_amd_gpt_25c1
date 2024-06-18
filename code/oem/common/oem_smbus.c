@@ -191,7 +191,7 @@ void Hook_ChgCurrent(void)
 
 	if (u8Thermistor_Temp_Step <((sizeof(THERMISTOR_TEMP_TBL)/sizeof(Thermistor))-1))
 	{
-		if (u8IR_Sensor_Temp> THERMISTOR_TEMP_TBL[u8Thermistor_Temp_Step].TFanOn)
+		if (u8IR_SENSOR_TEMP> THERMISTOR_TEMP_TBL[u8Thermistor_Temp_Step].TFanOn)
 		{
 			u8Thermistor_Temp_Step += 1;
 		}
@@ -199,7 +199,7 @@ void Hook_ChgCurrent(void)
 
 	if (u8Thermistor_Temp_Step>0)
 	{
-		if (u8IR_Sensor_Temp< THERMISTOR_TEMP_TBL[u8Thermistor_Temp_Step].TFanOff)
+		if (u8IR_SENSOR_TEMP< THERMISTOR_TEMP_TBL[u8Thermistor_Temp_Step].TFanOff)
 		{
 			u8Thermistor_Temp_Step-=1;
 		}
@@ -779,7 +779,7 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH1_TBL[] =
 //----------------------------------------------------------------------------
 const SMBUS_COMMAND_SET SMBUS_CPU_SENSOR_TB[] =
 {
-	{ Cmd_ReadByte,		CPUThermalAddr,	CPURemoteCmd,			&u8Temp_CPU_Temp,	F_Poll_CPU,					&u8SMBus2_Flag1,	Hook_PollCPU,				Error_PollCPU,				0x00	},
+	{ Cmd_ReadByte,		CPUThermalAddr,	CPURemoteCmd,			&u8CPU_RTL_TEMP,	F_Poll_CPU,					&u8SMBus2_Flag1,	Hook_PollCPU,				Error_PollCPU,				0x00	},
 };
 
 const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
@@ -797,7 +797,7 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH2_TBL[] =
 #if (VGA_TEMP_SENSOR_SUPPORT)
 const SMBUS_COMMAND_SET SMBUS_VGA_TEMP_TB[] =
 {
-	{ Cmd_ReadByte,		VGASensorAddr,	VGASensorCmd,			&u8Temp_GPU_Temp,	F_Poll_GPU,					&u8SMBus3_Flag1,	Hook_PollVGA,				Error_PollVGA,				0x00    },
+	{ Cmd_ReadByte,		VGASensorAddr,	VGASensorCmd,			&u8GPU_Rtl_Temp,	F_Poll_GPU,					&u8SMBus3_Flag1,	Hook_PollVGA,				Error_PollVGA,				0x00    },
 };
 #endif
 #if (TEMP_SENSOR_1_SUPPORT)

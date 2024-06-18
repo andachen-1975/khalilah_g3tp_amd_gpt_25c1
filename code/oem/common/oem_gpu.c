@@ -62,7 +62,7 @@ void GPUTempManager(void)		// [CHECKED]
 			u8GPU_OTP_S4_Time = 0x00;
 			SET_MASK(u8Rtm_Event, gpu_hot_to_s4);
 			/* Set CPU temperature to Tj_max to notify system into S4 */
-			u8CPU_temp = u8CPU_TjMax;
+			u8CPU_TEMP = u8CPU_TjMax;
 		}
 	}
 	else
@@ -145,9 +145,9 @@ void InitAMDGPU(void)
 {
 	UINT8 AMDGPUData[4],data_index,InitM93_temp;
 
-	for (u8AMD_Init_Index = 0; u8AMD_Init_Index < 3; u8AMD_Init_Index++)
+	for (u8AMD_INIT_INDEX = 0; u8AMD_INIT_INDEX < 3; u8AMD_INIT_INDEX++)
 	{
-		switch (u8AMD_Init_Index)
+		switch (u8AMD_INIT_INDEX)
 		{
 		case    0:
 			for (data_index=0; data_index<=3; data_index++)
@@ -180,7 +180,7 @@ void InitAMDGPU(void)
 		if (bWSMBusBlock(AMDVGASensorChannel, SMbusWBK,
 						 GpuIthrmAddr, InitM93_temp, &AMDGPUData[0],4, 0))
 		{
-			if (u8AMD_Init_Index >= 2)
+			if (u8AMD_INIT_INDEX >= 2)
 			{
 				SET_MASK(u8Sys_Ctrl1,amd_gpu_ready);
 				u8GPU_PwrDebounce_Trigger = 0;
@@ -254,7 +254,7 @@ void MonitorGPUPG(void)
 		AMD_GPU_Temp_Buf[1] = 0;
 		AMD_GPU_Temp_Buf[2] = 0;
 		AMD_GPU_Temp_Buf[3] = 0;
-		u8GPU_AVG_Temp = 0;
+		u8GPU_Avg_Temp = 0;
 		break;
 
 	case 0x01:
@@ -332,7 +332,7 @@ void VGATemperatureAVGStep(void)
 	UINT16 temp;
 	UINT8 u8_gpu_temp,i;
 #if (VGA_TEMP_SENSOR_SUPPORT)
-	u8_gpu_temp = u8Temp_GPU_Temp;
+	u8_gpu_temp = u8GPU_Rtl_Temp;
 #endif /* (VGA_TEMP_SENSOR_SUPPORT) */
 #if (AMD_THERMAL_SUPPORT)
 	u8_gpu_temp = AMD_GPU_Temp_Buf[3];
@@ -350,8 +350,8 @@ void VGATemperatureAVGStep(void)
 
 		for (i=0; i<4; i++)	{ temp += GPU_Temp_Buf[i]; }
 
-		u8GPU_AVG_Temp = (UINT8)(temp >> 2);
-		u8GPU_Temp = u8GPU_AVG_Temp;
+		u8GPU_Avg_Temp = (UINT8)(temp >> 2);
+		u8GPU_Temp = u8GPU_Avg_Temp;
 	}
 }
 #endif /*(VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)*/
@@ -558,12 +558,12 @@ void Hook_PollVGA(void)
 		/*
 		 * workaround for VGA flag missing
 		 */
-		u8VGA_WA_Count++;
+		u8GPU_Enable_WA_Timer++;
 
-		if (u8VGA_WA_Count >= 20)
+		if (u8GPU_Enable_WA_Timer >= 20)
 		{
 			SET_MASK(u8Sys_Ctrl1,dgpu_en);
-			u8VGA_WA_Count=0;
+			u8GPU_Enable_WA_Timer=0;
 		}
 	}
 

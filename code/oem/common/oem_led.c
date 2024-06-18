@@ -751,7 +751,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
-		if ((u8Sys_Err_Led != 0x00) && (u8Bat_Ship_Step == 0) && (u8CPU_Present_Count == 0))
+		if ((u8Sys_Err_Led != 0x00) && (u8Bat_Ship_Step == 0) && (u16CPU_Present_Count == 0))
 		{
 			if (u8SysErr_Led_Time != 0x00)
 			{
@@ -852,11 +852,11 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 		}
 	}
 
-	if (u8CPU_Present_Count && SystemIsS0)
+	if (u16CPU_Present_Count && SystemIsS0)
 	{
-		u8CPU_Present_Count--;
+		u16CPU_Present_Count--;
 
-		if (u8CPU_Present_Count == 0)
+		if (u16CPU_Present_Count == 0)
 		{
 			u8Sys_Err_Led_Step = high_nible_on;
 			u8SysErr_Led_Step_Time = 0;
@@ -940,7 +940,7 @@ void Hook_6A_SystemErrorLEDPattern(void)
 #ifdef HP_SYSTEM_ERROR_LED
 	//SystemErrorLEDPatternEx(u8Sys_Err_Led);
 #endif
-	u8CPU_Present_Count = 0;
+	u16CPU_Present_Count = 0;
 	BRAM[61]=0;
 	u8BIOS_SerrLED = 1;
 }

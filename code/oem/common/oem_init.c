@@ -612,14 +612,14 @@ void InitOemVariable(void)
 #else
 	u8CPU_TjMax = 100;
 #endif
-	u8Set_CPU_Fan_Percent = 0xFF;
-	u8Set_GPU_Fan_Percent = 0xFF;
-	u8Set_CPU_Fan_PWM = 0xFF;
-	u8Set_GPU_Fan_PWM = 0xFF;
+	u8SET_FAN1_PERCENT = 0xFF;
+	u8SET_FAN2_PERCENT = 0xFF;
+	u8SET_FAN1_PWM = 0xFF;
+	u8SET_FAN2_PWM = 0xFF;
 	/* default set Fan 1 Max RPM = 60 * 100 = 6000 */
-	u8Fan1_Tbl_Max = 60;
+	u8Fan1_Max_Speed = 60;
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
-	u8Fan2_Tbl_Max = 60;
+	u8Fan2_Max_Speed = 60;
 	/* Default use thermistor trip to load to fan table */
 	u8Thermal_Id = Use_Thermistor;
 	InitThermalTable1();

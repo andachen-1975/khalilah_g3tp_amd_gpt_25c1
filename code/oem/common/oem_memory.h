@@ -115,6 +115,7 @@ typedef enum
 	NV_GN18 = 0x03,					/* Support VGA turbo mode */
 	NV_GN20 = 0x04,
 	NV_GN21 = 0x05,
+	NV_GN22 = 0x06,
 	NV_GPU_MAX_INDEX = 0x0F,
 	/* AMD GPUs: 0x11 ~ 0x1F */
 	AMD_R17M_P1_70_40W = 0x11,		/* AMD GPUs: 0x01 ~ 0x0F */
@@ -325,7 +326,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_Poll_NCT7719_Remote2_L	BIT4
 #define F_Poll_G788_Remote			BIT5
 #define F_Poll_G788_Remote_L		BIT6
-#define F_Poll_GPU					BIT7	/* For VGA temprature */
+#define F_Poll_GPU					BIT7	/* For GPU temprature */
 
 #define u8SMBus3_Flag2           	ECMEM_U8(OEMRAM2+0x4D)
 #define F_ANX74XX_OP1       		BIT0
@@ -440,24 +441,23 @@ extern UINT8 *Tmp_XPntr1;
  * Thermal Temperature Variable Location
  */
 #define u8CPU_8S_Temp           	ECMEM_U8(OEMRAM2+0x78)
-#define u8Core2_AVG_Temp        	ECMEM_U8(OEMRAM2+0x79)
+#define u8Core2_Avg_Temp        	ECMEM_U8(OEMRAM2+0x79)
 #define u8CPU_Temp_Last		    	ECMEM_U8(OEMRAM2+0x7A)
-#define u8GPU_AVG_Temp          	ECMEM_U8(OEMRAM2+0x7B)
-#define u8Temp_GPU_Temp             ECMEM_U8(OEMRAM2+0x7C)
+#define u8GPU_Avg_Temp          	ECMEM_U8(OEMRAM2+0x7B)
+#define u8GPU_Rtl_Temp             	ECMEM_U8(OEMRAM2+0x7C)
 #define	u8GPU_Offset_Temp			ECMEM_U8(OEMRAM2+0x7D)
-#define u8GPU_Fan_Thm_Temp      	ECMEM_U8(OEMRAM2+0x7E)
-#define u8System_Temp      			ECMEM_U8(OEMRAM2+0x7F)
+#define u8Fan2_Sensor_Temp      	ECMEM_U8(OEMRAM2+0x7E)
 //#define u16IR_Temp			    	ECMEM_U16(OEMRAM2+0x80)
 //#define u8IR_Dbg_Temp  				ECMEM_U8(OEMRAM2+0x82)
-#define u8CPU_Thm_Temp         		ECMEM_U8(OEMRAM2+0x83)
+#define u8Fan1_Sensor_Temp         	ECMEM_U8(OEMRAM2+0x83)
 #define u8Fan_Init_Value        	ECMEM_U8(OEMRAM2+0x84)
-#define u8CPU_Fan_Value         	ECMEM_U8(OEMRAM2+0x85)
+#define u8Fan1_Value         		ECMEM_U8(OEMRAM2+0x85)
 #define u8Fan_Max_Value         	ECMEM_U8(OEMRAM2+0x86)
 #define u8Fan_Min_Value         	ECMEM_U8(OEMRAM2+0x87)
-#define u8GPU_Fan_Value         	ECMEM_U8(OEMRAM2+0x88)
+#define u8Fan2_Value         		ECMEM_U8(OEMRAM2+0x88)
 #define	u8Thm_Dx_Threshold_H		ECMEM_U8(OEMRAM2+0x89)
 #define	u8Thm_Dx_Threshold_L		ECMEM_U8(OEMRAM2+0x8A)
-#define u8VGA_Dx_Status        		ECMEM_U8(OEMRAM2+0x8B)
+#define u8GPU_Dx_Status        		ECMEM_U8(OEMRAM2+0x8B)
 #define	u8Thermistor_Temp_HiLimit	ECMEM_U8(OEMRAM2+0x8C)
 #define	u8Thermistor_Temp_LoLimit	ECMEM_U8(OEMRAM2+0x8D)
 #define	u8Local_Hot_Temp			ECMEM_U8(OEMRAM2+0x8E)
@@ -599,15 +599,15 @@ typedef struct _ACPI_EC_SMBUS
 	#define u8WMI_NV_PL4				ECMEM_U8(ECRAM+0x2B)	/* for NV DBDC/BIOS modify PL4 via WMI */
 #endif
 
-#define u8Set_CPU_Fan_Percent       ECMEM_U8(ECRAM+0x2C)  	/* Set Fan #1 RPM percentage */
-#define u8Set_GPU_Fan_Percent       ECMEM_U8(ECRAM+0x2D)  	/* Set Fan #2 RPM percentage */
-#define u8Get_CPU_Fan_Percent   	ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
-#define u8Get_GPU_Fan_Percent   	ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
+#define u8SET_FAN1_PERCENT       	ECMEM_U8(ECRAM+0x2C)  	/* Set Fan #1 RPM percentage */
+#define u8SET_FAN2_PERCENT       	ECMEM_U8(ECRAM+0x2D)  	/* Set Fan #2 RPM percentage */
+#define u8GET_FAN1_PERCENT   		ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
+#define u8GET_FAN2_PERCENT   		ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
 #define u16BAT1_Trip_Point      	ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
 #define u16BAT1_Cycle     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
-#define u8Set_CPU_Fan_PWM			ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
-#define u8Set_GPU_Fan_PWM			ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
-#define u8Fan_Ctrl_Mode				ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
+#define u8SET_FAN1_PWM				ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
+#define u8SET_FAN2_PWM				ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
+#define u8FAN_CTRL_OWNER			ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
 
 #if (PLATFORM_ID == AMD_PLATFORM)
 	#define u8WMI_OGH_SPL				ECMEM_U8(ECRAM+0x37) 	///* OGH modify PL1 via WMI */
@@ -704,12 +704,12 @@ typedef struct _ACPI_EC_SMBUS
 #define bbk_lock_en               	BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8AMD_Init_Index			ECMEM_U8(ECRAM+0x46)	///**/
-#define u8G753_THM_Temp         	ECMEM_U8(ECRAM+0x47)  /* G752 thermal IC temp */
-#define u8IR_Sensor_Temp        	ECMEM_U8(ECRAM+0x48)  /* IR sensor temp for tool log data */
-#define u8Thermistor2_Temp      	ECMEM_U8(ECRAM+0x49)  /* GPI5 thermistor temp, TM5 */
-#define u8Thermistor3_Temp      	ECMEM_U8(ECRAM+0x4A)  /* GPI4 thermistor temp, TM4 */
-#define u8G781_THM_Temp         	ECMEM_U8(ECRAM+0x4B)  /* G781 thermal IC temp */
+#define u8AMD_INIT_INDEX			ECMEM_U8(ECRAM+0x46)	///**/
+#define u8G753_SENSOR_TEMP         	ECMEM_U8(ECRAM+0x47)  /* G752 thermal IC temp */
+#define u8IR_SENSOR_TEMP        	ECMEM_U8(ECRAM+0x48)  /* IR sensor temp for tool log data */
+#define u8THERMISTOR2_TEMP      	ECMEM_U8(ECRAM+0x49)  /* GPI5 thermistor temp, TM5 */
+#define u8THERMISTOR3_TEMP      	ECMEM_U8(ECRAM+0x4A)  /* GPI4 thermistor temp, TM4 */
+#define u8G781_SENSOR_TEMP         	ECMEM_U8(ECRAM+0x4B)  /* G781 thermal IC temp */
 #define u8Bat_Storage_Ctrl          ECMEM_U8(ECRAM+0x4C)  /* battery storage mode control used, tool write this byte. */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -770,13 +770,12 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_ID                	ECMEM_U8(ECRAM+0x53)	/* CPU ID */
 #define u8GPU_ID                	ECMEM_U8(ECRAM+0x54)	/* GPU ID */
 #define u8Sleep_Type            	ECMEM_U8(ECRAM+0x55)	/* System Sleep Type */
-#define u8NV_Status					ECMEM_U8(ECRAM+0x56)	///* Status Of NV VGA Driver */
-#define nv_driver_en				BIT0	///* */
-#define u8Temp_CPU_Temp             ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
-#define u8CPU_temp              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
-#define u8Thermistor1_Temp      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
-#define u8BCU_HW_Cycle              ECMEM_U8(ECRAM+0x5B)	///* */
-#define u8CPU2_temp            	 	ECMEM_U8(ECRAM+0x5C)  	/* CPU Core #2 Temperature */
+//#define 							ECMEM_U8(ECRAM+0x56)
+#define u8CPU_RTL_TEMP             	ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
+#define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
+#define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
+//#define               			ECMEM_U8(ECRAM+0x5B)
+#define u8CORE2_TEMP            	ECMEM_U8(ECRAM+0x5C)  	/* CPU Core #2 Temperature */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8System_Status   	        ECMEM_U8(ECRAM+0x5D)
@@ -790,7 +789,7 @@ typedef struct _ACPI_EC_SMBUS
 #define GS_Stats_Flag               BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8System_temp            	ECMEM_U8(ECRAM+0x5E)	///* System Temperature for Fan Control */
+#define u8SYSTEM_TEMP            	ECMEM_U8(ECRAM+0x5E)	///* System Temperature for Fan Control */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Power_Flag3               ECMEM_U8(ECRAM+0x5F)
 #define quick_web_en            	BIT0    /* bit0 1: 1 Power on via quick button*/
@@ -888,7 +887,7 @@ typedef struct _BAT_Type_Data
 #define u8BAT1_Volt_L          		ECMEM_U8(ECRAM+0x87) 	/* battery present voltage Low Byte */
 #define u8BAT1_Volt_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
 /* Free 0x0389 */
-#define u8CPU_Present_Count     	ECMEM_U8(ECRAM+0x8A)
+
 /* Free 0x038B */
 #define u8Power_Source           	ECMEM_U8(ECRAM+0x8C)  /* _PSR */
 /* 0: Off-line
@@ -1078,8 +1077,8 @@ Bit-4 to 7 : manual mode
 #define F_VGA_nVidia				0x20	/* GPU type is NVIDIA N16S-GT(25W) */
 #define F_VGA_AMD     				0x10	/* AMD Meso XT S3 (25W) */
 
-#define u16Fan1_RPM             	ECMEM_U16(ECRAM+0xB0)
-#define u16Fan2_RPM             	ECMEM_U16(ECRAM+0xB2)
+#define u16FAN1_RPM             	ECMEM_U16(ECRAM+0xB0)
+#define u16FAN2_RPM             	ECMEM_U16(ECRAM+0xB2)
 //#define CPU_Speed_Info 			ECMEM_U8(ECRAM+0xB4)  /* write by BIOS */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB4)
@@ -1136,9 +1135,9 @@ Bit-4 to 7 : manual mode
 #define DC_Mode_lower40				0x03
 #define DC_TempLow					0x04
 
-#define u8ThermalID					ECMEM_U8(ECRAM+0xC2)
-#define u8Thermistor1_Dbg_Temp 		ECMEM_U8(ECRAM+0xC3)
-#define u8IR_Temp_Debug				ECMEM_U8(ECRAM+0xC4)
+#define u8SENSOR_ID					ECMEM_U8(ECRAM+0xC2)	/* Thermal Sensor Chip Id */
+#define u8THERMISTOR1_DBG_TEMP 		ECMEM_U8(ECRAM+0xC3)
+#define u8IR_DBG_TEMP				ECMEM_U8(ECRAM+0xC4)
 
 #if (BAT_CSP_SUPPORT)               /* Cell Swelling Prevention */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1210,8 +1209,8 @@ Bit-4 to 7 : manual mode
 
 #define u8BAT1_RSOC_L 				ECMEM_U8(ECRAM+0xD0)
 #define u8BAT1_RSOC_H 				ECMEM_U8(ECRAM+0xD1)
-#define u8ThmSensor1_PSV_Trip1		ECMEM_U8(ECRAM+0xD2) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
-#define u8ThmSensor2_PSV_Trip1		ECMEM_U8(ECRAM+0xD3) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
+#define u8SENSOR1_PSV_TRIP1			ECMEM_U8(ECRAM+0xD2) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
+#define u8SENSOR2_PSV_TRIP1			ECMEM_U8(ECRAM+0xD3) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
 
 #define u16PsTime_Data				ECMEM_U16(ECRAM+0xD4)	/* PickShift Data */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -1267,8 +1266,8 @@ Bit-4 to 7 : manual mode
 #define ec_intel_debug		        BIT7	/* bit7  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8ThmSensor1_PSV_Trip0  	ECMEM_U8(ECRAM+0xDC) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
-#define u8ThmSensor2_PSV_Trip0  	ECMEM_U8(ECRAM+0xDD) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
+#define u8SENSOR1_PSV_TRIP0  		ECMEM_U8(ECRAM+0xDC) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
+#define u8SENSOR2_PSV_TRIP0  		ECMEM_U8(ECRAM+0xDD) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
 #define u8GPU_Dx_State 				ECMEM_U8(ECRAM+0xDE)
 #define u8GPU_BIOS_Dx_State 		ECMEM_U8(ECRAM+0xDF)
 #define u16Sys_Delay_Time 			ECMEM_U16(ECRAM+0xE0)
@@ -1344,8 +1343,8 @@ Bit-4 to 7 : manual mode
 #define hdmi_plug_in		        BIT7	/* bit7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HotkeyDelayTime			ECMEM_U8(ECRAM+0xF3)
-#define u8CPUFan_PWM_Diag 		    ECMEM_U8(ECRAM+0xF4)	/* (ECRAM+0xF4) CPU Fan PWM control buffer Diagnostic mode */
-#define u8GPUFan_PWM_Diag 		    ECMEM_U8(ECRAM+0xF5)	/* (ECRAM+0xF5) GPU Fan PWM control buffer Diagnostic mode */
+#define u8FAN1_PWM_DIAG 		    ECMEM_U8(ECRAM+0xF4)	/* (ECRAM+0xF4) CPU Fan PWM control buffer Diagnostic mode */
+#define u8FAN2_PWM_DIAG 		    ECMEM_U8(ECRAM+0xF5)	/* (ECRAM+0xF5) GPU Fan PWM control buffer Diagnostic mode */
 
 #if (HP_BLT_SUPPORT)
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1366,8 +1365,8 @@ Bit-4 to 7 : manual mode
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8System_Flag3				ECMEM_U8(ECRAM+0xF8)
-//#define NV_VGA_FORCE_NOTIFY_WA	  BIT0	 /* 1: Notify when NV VGA ready from BIOS notify then do Q_OCPVGADstate() */
-#define VGA_Dx_Ready				BIT0	/* 1: VGA driver ready Dx EVENT */
+//#define NV_VGA_FORCE_NOTIFY_WA	  BIT0	 /* 1: Notify when NV GPU ready from BIOS notify then do Q_OCPVGADstate() */
+#define gpu_Dx_ready				BIT0	/* 1: GPU driver ready Dx EVENT */
 #define MODS_Running				BIT1	/* 1: MODS_Running */
 #define MODS_Error_CHK				BIT2	/* 1: MODS_Error_CHK */
 #define F_APU_MPL					BIT4
@@ -1576,7 +1575,7 @@ typedef struct _SYS_AVG_I
 #define Reach_low_2                 BIT2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x04A9 ~ 0x04AF */
-
+#define u16CPU_Present_Count     	ECMEM_U16(OEMRAM4+0xAA)
 /* ### 0x04B0 ~ 0x04BF ###
  * NVDC Smart Battery Charger Comtrol Variable
  */
@@ -1854,8 +1853,8 @@ typedef struct _ANX_74xx_CTL
 #define	u8Fan1_VGATbl_RPM			ECMEM_U8(OEMRAM5+0x35)
 #define	u8Fan1_Level				ECMEM_U8(OEMRAM5+0x36)
 #define	u8Fan2_Level				ECMEM_U8(OEMRAM5+0x37)
-#define	u8CPU_Fan_Temp	        	ECMEM_U8(OEMRAM5+0x38)
-#define	u8GPU_Fan_Temp	        	ECMEM_U8(OEMRAM5+0x39)
+#define	u8Fan1_Temp	        		ECMEM_U8(OEMRAM5+0x38)
+#define	u8Fan2_Temp	        		ECMEM_U8(OEMRAM5+0x39)
 #define	u8CPU_Dbg_Temp	        	ECMEM_U8(OEMRAM5+0x3A)	/* (app) CPU Debug Temperature */
 #define	u8GPU_Dbg_Temp	        	ECMEM_U8(OEMRAM5+0x3B)	/* (app) GPU Debug Temperature */
 //#define	u8Temperature3			ECMEM_U8(OEMRAM5+0x3C)	/* for ec monitor tool use adjust GPU temp */
@@ -1969,9 +1968,9 @@ typedef struct _Shutdown_Code
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Fan_LogLock				ECMEM_U8(OEMRAM5+0xCC)
-#define u8Fan1_Tbl_Max          	ECMEM_U8(OEMRAM5+0xCD)
-#define u8Fan2_Tbl_Max          	ECMEM_U8(OEMRAM5+0xCE)
-#define u8Soc_Z_State				ECMEM_U8(OEMRAM5+0xCF)
+#define u8Fan1_Max_Speed          	ECMEM_U8(OEMRAM5+0xCD)
+#define u8Fan2_Max_Speed          	ECMEM_U8(OEMRAM5+0xCE)
+#define u8APU_Z_State				ECMEM_U8(OEMRAM5+0xCF)
 
 /* ### 0x05D0 ~ 0x05DF ###
  * G-sensor Control Variables
@@ -3609,7 +3608,7 @@ typedef struct _IR_DATA
 #define u16PECI_DCMode_PL4	    	ECMEM_U16(OEMRAMF+0xE6)
 /* Free 0x0FE8 ~ 0x0FF4 */
 //#define ThermistorCnt	    		ECMEM_U8(OEMRAMF+0xFC)
-#define u8VGA_WA_Count    	    	ECMEM_U8(OEMRAMF+0xF5)
+#define u8GPU_Enable_WA_Timer    	ECMEM_U8(OEMRAMF+0xF5)
 #define u8Steven_Test0         		ECMEM_U8(OEMRAMF+0xF6)
 #define u8Steven_Test1         		ECMEM_U8(OEMRAMF+0xF7)
 #define u8Steven_Test2         		ECMEM_U8(OEMRAMF+0xF8)
@@ -3821,6 +3820,7 @@ typedef struct _CPU_TEMP_DATA
 	UINT8   CPU_Temp_64s_Index;		/* [0xC7] - */
 } U_CPU_TEMP_DATA;
 #define uCPU_Temp_Data          	(*((U_CPU_TEMP_DATA *)(OEMRAM11+0xB5)))
+#define CPU_8S_Temp_Data_Buf		uCPU_Temp_Data.CPU_8S_TempBuf
 #define u8Core2_Temp_Index      	ECMEM_U8(OEMRAM11+0xC8)  /* The index of cpu core2 offset */
 //#define u8CPU_Temp_PL1_Time	    ECMEM_U8(OEMRAM11+0xC9)
 #define u16DPT_Off_Time				ECMEM_U16(OEMRAM11+0xCA)
@@ -3828,7 +3828,7 @@ typedef struct _CPU_TEMP_DATA
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _GPU_Data
 {
-	UINT8 u8Data_Buf[4];        	/* [0xCF:0xCC] - data_Buff[4] : VGA data */
+	UINT8 u8Data_Buf[4];        	/* [0xCF:0xCC] - data_Buff[4] : GPU data */
 } U_GPU_Data;
 #define uGPU_Data               	(*((U_GPU_Data *)(OEMRAM11+0xCC)))
 #define	GPU_Dx_Data_Buf				uGPU_Data.u8Data_Buf

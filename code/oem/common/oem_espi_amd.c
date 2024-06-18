@@ -27,14 +27,14 @@
 UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 {
 	UINT8 soc_in_zx = FALSE;
-	u8Soc_Z_State = VW_SMTSVWD;
+	u8APU_Z_State = VW_SMTSVWD;
 
-	if (IS_MASK_SET(u8Soc_Z_State, F_VWIDX33_Z8_VAILID))
+	if (IS_MASK_SET(u8APU_Z_State, F_VWIDX33_Z8_VAILID))
 	{
 		/*
 		 * detect AMD CPU enter sleep state(Z8/Z9/...)
 		 */
-		if (IS_MASK_SET(u8Soc_Z_State, F_VWIDX33_Z8))
+		if (IS_MASK_SET(u8APU_Z_State, F_VWIDX33_Z8))
 		{
 			if (IS_MASK_CLEAR(u8System_Flag3, F_AmdInZ8))
 			{

@@ -327,8 +327,8 @@ const sECRamSS  asECRamSS[] =
 #endif
 #endif
 #if (HP_SW_FAN_SUPPORT)
-	{&u8Set_CPU_Fan_PWM,			Hook_34_CPUFanRPM				},
-	{&u8Set_GPU_Fan_PWM,			Hook_35_GPUFanRPM				},
+	{&u8SET_FAN1_PWM,			Hook_34_CPUFanRPM				},
+	{&u8SET_FAN2_PWM,			Hook_35_GPUFanRPM				},
 #endif
 };
 
@@ -354,7 +354,7 @@ void WriteECRamSpecialFunc(UINT8 *xdptr)
 
 /*
  * 0PDx EC RAM protect list.
- * (1) 0x58			- "u8CPU_temp"
+ * (1) 0x58			- "u8CPU_TEMP"
  * (2) 0x69 bit6	- "bat_valid			BIT6	// 1: for battery type valid"
  * (4) 0xFA~ 0xFF	- "EC_Ver_Ram_Buf"
  * (7) 0xBD			- "PD_IC_Type_BoardID".
@@ -1712,13 +1712,13 @@ void Hook_34_CPUFanRPM(void)
 {
 #if (HP_SW_FAN_SUPPORT == FALSE)
 
-	if (u8Set_CPU_Fan_PWM == 0xFF)
+	if (u8SET_FAN1_PWM == 0xFF)
 	{
 		u8Fan1_Dbg_RPM = 0;
 	}
 	else
 	{
-		u8Fan1_Dbg_RPM = u8Set_CPU_Fan_PWM ;
+		u8Fan1_Dbg_RPM = u8SET_FAN1_PWM ;
 	}
 
 #endif
@@ -1728,13 +1728,13 @@ void Hook_35_GPUFanRPM(void)
 {
 #if (HP_SW_FAN_SUPPORT == FALSE)
 
-	if (u8Set_GPU_Fan_PWM == 0xFF)
+	if (u8SET_FAN2_PWM == 0xFF)
 	{
 		u8Fan2_Dbg_RPM = 0;
 	}
 	else
 	{
-		u8Fan2_Dbg_RPM = u8Set_GPU_Fan_PWM;
+		u8Fan2_Dbg_RPM = u8SET_FAN2_PWM;
 	}
 
 #endif
@@ -1819,7 +1819,7 @@ void Hook_43_GPUControl(void)
 	}
 	else
 	{
-		u8VGA_WA_Count=0;
+		u8GPU_Enable_WA_Timer=0;
 	}
 }
 

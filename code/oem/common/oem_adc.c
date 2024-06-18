@@ -558,22 +558,22 @@ void Thermistor1_ADC(void)		// [CHECKED]
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
 	temp_thermistor_adc = Read_Thermistor1_Temp();
-	u8Thermistor1_Temp = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	Thermistor1_Int = u8Thermistor1_Temp;
+	u8THERMISTOR1_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
+	Thermistor1_Int = u8THERMISTOR1_TEMP;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor1_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor1_Temp() >> 2);
-	u8Thermistor1_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR1_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 
-	if (u8Thermistor1_Dbg_Temp != 0)
+	if (u8THERMISTOR1_DBG_TEMP != 0)
 	{
-		u8Thermistor1_Temp = u8Thermistor1_Dbg_Temp;
+		u8THERMISTOR1_TEMP = u8THERMISTOR1_DBG_TEMP;
 	}
 
-	BRAM[60] = u8Thermistor1_Temp;
+	BRAM[60] = u8THERMISTOR1_TEMP;
 }
 
 /*
@@ -585,19 +585,19 @@ void Thermistor2_ADC(void)		// [CHECKED]
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
 	temp_thermistor_adc = Read_Thermistor2_Temp();
-	u8Thermistor2_Temp = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	Thermistor2_Int = u8Thermistor2_Temp;
+	u8THERMISTOR2_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
+	Thermistor2_Int = u8THERMISTOR2_TEMP;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor2_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor2_Temp() >> 2);
-	u8Thermistor2_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR2_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 
 	if (u8Thermistor2_Dbg_Temp != 0)
 	{
-		u8Thermistor2_Temp = u8Thermistor2_Dbg_Temp;
+		u8THERMISTOR2_TEMP = u8Thermistor2_Dbg_Temp;
 	}
 }
 
@@ -610,14 +610,14 @@ void Thermistor3_ADC(void)		// [CHECKED]
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
 	temp_thermistor_adc = Read_Thermistor3_Temp();
-	u8Thermistor3_Temp = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	Thermistor3_Int = u8Thermistor3_Temp;
+	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
+	Thermistor3_Int = u8THERMISTOR3_TEMP;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor3_Float = ChangeTMFloatFormat(temp_thermistor_float);
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
-	u8Thermistor3_Temp = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
 }
 

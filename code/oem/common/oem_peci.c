@@ -950,29 +950,29 @@ void PECI_ReadCPUTemp(void)		// [CHECKED]
 		 */
 		if (tempoffset <= u8CPU_TjMax)
 		{
-			//u8CPU_temp = u8CPU_TjMax - tempoffset;		/* Save temperature */
-			u8Temp_CPU_Temp = u8CPU_TjMax - tempoffset;		/* Save temperature */
+			//u8CPU_TEMP = u8CPU_TjMax - tempoffset;		/* Save temperature */
+			u8CPU_RTL_TEMP = u8CPU_TjMax - tempoffset;		/* Save temperature */
 
-			if (u8CPU_temp == 35)
+			if (u8CPU_TEMP == 35)
 			{
-				u8CPU_temp = u8Temp_CPU_Temp;
+				u8CPU_TEMP = u8CPU_RTL_TEMP;
 			}
 
-			CPUTemperatureAverage(u8Temp_CPU_Temp);
+			CPUTemperatureAverage(u8CPU_RTL_TEMP);
 			CpuReadPassTask();
 		}
 		else
 		{
 			CpuReadFailTask();
-			u8Temp_CPU_Temp = u8Thermistor1_Temp;
-			CPUTemperatureAverage(u8Temp_CPU_Temp);
+			u8CPU_RTL_TEMP = u8THERMISTOR1_TEMP;
+			CPUTemperatureAverage(u8CPU_RTL_TEMP);
 		}
 	}
 	else        // Read fail
 	{
 		CpuReadFailTask();
-		u8Temp_CPU_Temp = u8Thermistor1_Temp;
-		CPUTemperatureAverage(u8Temp_CPU_Temp);
+		u8CPU_RTL_TEMP = u8THERMISTOR1_TEMP;
+		CPUTemperatureAverage(u8CPU_RTL_TEMP);
 	}
 
 	SetDebugModeCPUTemperature();
@@ -2006,7 +2006,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 		break;
 	}
 
-	temperature_DPTF = u8Thermistor1_Temp;
+	temperature_DPTF = u8THERMISTOR1_TEMP;
 #ifdef HP_CONNECTEDSTANDBY
 
 	if (((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
@@ -2123,7 +2123,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 
 		if (u8PL1_SPL_Change >= DPL1_TChgSamplePeriod)      // charger
 		{
-			if (u8IR_Sensor_Temp >= u8Thermistor_Temp_HiLimit)
+			if (u8IR_SENSOR_TEMP >= u8Thermistor_Temp_HiLimit)
 			{
 				if ((PowerLimit1TDP + u16Dynamic_Watts) > u16PL1_LoLimit_Watt)
 				{
@@ -2132,7 +2132,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 					SetPECIPowerCtrlStep(PECI_Step_WritePL1);
 				}
 			}
-			else if (u8IR_Sensor_Temp <= u8Thermistor_Temp_LoLimit)
+			else if (u8IR_SENSOR_TEMP <= u8Thermistor_Temp_LoLimit)
 			{
 				if ((PowerLimit1TDP + u16Dynamic_Watts) < u16PL1_HiLimit_Watt)
 				{

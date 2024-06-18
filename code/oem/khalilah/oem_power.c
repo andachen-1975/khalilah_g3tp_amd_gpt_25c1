@@ -1428,7 +1428,7 @@ void OEM_SX_S0CommVar(void)
 	if (u8BIOS_SerrLED == 0)
 	{
 		u8Sys_Err_Led = 0;
-		u8CPU_Present_Count = 15;
+		u16CPU_Present_Count = 700;
 	}
 
 #if 0
@@ -3108,7 +3108,7 @@ void Hook_LPCRST(void)
 	if (u8BIOS_SerrLED == 0)
 	{
 		u8Sys_Err_Led = 0;
-		u8CPU_Present_Count = 15;
+		u16CPU_Present_Count = 700;
 	}
 
 	u8BAT_Critical_Time = 0;
@@ -3577,11 +3577,11 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 			{
-				if (u8Thermistor1_Temp >= u8Thm_Lid_Prochot_On)
+				if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
 				{
 					SET_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 				}
-				else if (u8Thermistor1_Temp <= u8Thm_Lid_Prochot_Off)
+				else if (u8THERMISTOR1_TEMP <= u8Thm_Lid_Prochot_Off)
 				{
 					CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 				}
@@ -3596,14 +3596,14 @@ void ThermistorHibernation(void)		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
 		}
 
-		if (u8Thermistor1_Temp >= u8Local_Hot_Temp)
+		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
 			u8Thmister_Hot_Time++;
 
 			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
 			{
 				SET_MASK(u8Sys_Ctrl1, local_hot_to_s4);
-				u8CPU_temp = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_TEMP = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time = 0;
 			}
 		}
@@ -3615,14 +3615,14 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 	else
 	{
-		if (u8Thermistor1_Temp >= (u8Local_Hot_Temp + 20))
+		if (u8THERMISTOR1_TEMP >= (u8Local_Hot_Temp + 20))
 		{
 			u8Thmister_Hot_Time++;
 			/*
 			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
 			{
 				SET_MASK(u8Sys_Ctrl1,local_hot_to_s4);
-				u8CPU_temp = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_TEMP = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
 				u8Thmister_Hot_Time=0;
 			}
 			*/
@@ -3655,13 +3655,13 @@ void Thermistor62368Protection_Enter_S4(void)
 			u8StillFan_ErrorCount = 0;
 		}
 
-		if ((u8Thermistor2_Temp >= 63) && (u8StillFan_ErrorCount >= StillFanErrorCNT_MAX))
+		if ((u8THERMISTOR2_TEMP >= 63) && (u8StillFan_ErrorCount >= StillFanErrorCNT_MAX))
 		{
 			u8OCP_Thm_Abnormal_Time++;
 
 			if (u8OCP_Thm_Abnormal_Time >= 5)
 			{
-				u8CPU_temp = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
 				SET_MASK(u8Rtm_Event,cpu_hot_to_s4);;
 			}
 		}
@@ -3693,7 +3693,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		// 62368 for 28W CPU
-		if ((u8Thermistor2_Temp > 63) && (u16Other_Watt > 2500) && (u8BAT1_Rsoc < 12))
+		if ((u8THERMISTOR2_TEMP > 63) && (u16Other_Watt > 2500) && (u8BAT1_Rsoc < 12))
 		{
 			u8OCP_Thm_On_Time++;
 
@@ -3708,7 +3708,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			u8OCP_Thm_On_Time = 0;
 		}
 
-		if ((u8Thermistor2_Temp < 60) && (u16Other_Watt < 2500) && (u8BAT1_Rsoc > 12))
+		if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2500) && (u8BAT1_Rsoc > 12))
 		{
 			u8OCP_Thm_Off_Time++;
 
@@ -3727,7 +3727,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			if (u8CPU_ID == 0x02)
 			{
 				// 62368 for 28W CPU
-				if ((u8Thermistor2_Temp > 64) && (u16Other_Watt > 2000) && (u8BAT1_Rsoc <= 20))
+				if ((u8THERMISTOR2_TEMP > 64) && (u16Other_Watt > 2000) && (u8BAT1_Rsoc <= 20))
 				{
 					u8OCP_Thm_On_Time++;
 
@@ -3741,7 +3741,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 					u8OCP_Thm_On_Time = 0;
 				}
 
-				if ((u8Thermistor2_Temp < 60) && (u16Other_Watt < 2000))
+				if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2000))
 				{
 					u8OCP_Thm_Off_Time++;
 

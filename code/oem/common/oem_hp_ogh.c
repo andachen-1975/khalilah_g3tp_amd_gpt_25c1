@@ -20,8 +20,8 @@
 void HpOghInit(void)
 {
 	u8HP_OGH_FLAG = 0;
-	u8Set_CPU_Fan_Percent = 0xFF;
-	u8Set_GPU_Fan_Percent = 0xFF;
+	u8SET_FAN1_PERCENT = 0xFF;
+	u8SET_FAN2_PERCENT = 0xFF;
 	u8HP_OGH_Timer = 0;
 }
 
@@ -53,8 +53,8 @@ void HpOghStatus(void)
 				//	CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
 				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_MAX_SPEED_EN);
 				//	CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_MAX_SPEED_EN_LAST);
-				u8Set_CPU_Fan_Percent = 0xFF;
-				u8Set_GPU_Fan_Percent = 0xFF;
+				u8SET_FAN1_PERCENT = 0xFF;
+				u8SET_FAN2_PERCENT = 0xFF;
 				u8Thermal_Mode &= 0xF0;	/* timeout to deafult mode */
 			}
 		}

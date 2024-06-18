@@ -853,7 +853,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 				&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
 				&& IS_MASK_CLEAR(u8Sys_Ctrl1, local_hot_to_s4))
 		{
-			CPUTemperatureAverage(u8Temp_CPU_Temp);
+			CPUTemperatureAverage(u8CPU_RTL_TEMP);
 		}
 	}
 
@@ -885,7 +885,7 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		GPUTempManager();
 		/* Monitor local temperature of thermal sensor */
 		MonitorLocalTemprature();
-		/* Monitor u8CPU_temp */
+		/* Monitor u8CPU_TEMP */
 		MonitorCPUTemprature();
 #if (THERMISTER_S4_SUPPORT)
 		/* thermal thermistor S4 prochot */
@@ -895,7 +895,7 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		/* thermal 62368 protect */
 		Thermistor62368Protection();
 #endif
-		/* Monitor u8CPU_temp or u8CPU2_temp, if temp 75C, 85C, then issue SCI. */
+		/* Monitor u8CPU_TEMP or u8CORE2_TEMP, if temp 75C, 85C, then issue SCI. */
 		TemperaturChangeQevent();
 #if (CHARGER_NVDC_SUPPORT)
 		Check_NVDC_Disable_Charger();
