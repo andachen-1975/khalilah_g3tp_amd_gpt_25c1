@@ -273,6 +273,13 @@
 #define PECI_functionDelayTime  100
 
 #ifdef PECI_SUPPORT
+	extern const UINT8 DPL1_45WCPU_AC_TABLE[];
+	extern const UINT8 DPL2_45WCPU_AC_TABLE[];
+	extern const UINT8 DPL4_45WCPU_AC_TABLE[];
+	extern const UINT8 DPL1_45WCPU_DC_TABLE[];
+	extern const UINT8 DPL2_45WCPU_DC_TABLE[];
+	extern const UINT8 DPL4_45WCPU_DC_TABLE[];
+
 	extern void PECI_ClearTCVariables(void);
 	extern UINT8 PECI_ReadPowerUnit(void);
 	extern UINT8 PECI_WritePowerLimit1(UINT16 watts);

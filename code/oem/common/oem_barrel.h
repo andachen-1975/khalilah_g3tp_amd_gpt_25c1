@@ -115,7 +115,9 @@
 #define System_65W				0x02	/* System suitable power for X3x series */
 #define System_90W				0x03	/* System suitable power for X3x series */
 #define System_100W				0x04	/* System suitable power for X3x series */
+#define System_135W				0x05	/* System suitable power for X3x series */
 #define System_140W				0x05	/* System suitable power for X3x series */
+#define System_230W				0x09	/* System suitable power for X3x series */
 #define X3x_System200W			0x08	/* System suitable power for X3x series */
 #define X3x_System280W			0x0B	/* System suitable power for X3x series */
 
@@ -164,10 +166,9 @@
 #define SC_AC230_UPLIMIT		101
 #define SC_AC230_RELEASE		99
 
-// CHECK WITH POWER TEAM
-#define SC_AC280_Peak			171
-#define SC_AC280_UPLIMIT		101
-#define SC_AC280_RELEASE		99
+#define SC_AC280_Peak			196
+#define SC_AC280_UPLIMIT		123
+#define SC_AC280_RELEASE		121
 
 #define SC_AC330_Peak			205
 #define SC_AC330_UPLIMIT		144

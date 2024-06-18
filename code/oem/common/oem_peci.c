@@ -1160,210 +1160,43 @@ void PECI_ACTurboControlAlgorithm(void)
 		return;
 	}
 }
-#if 1
-const WORD DPL1_45WCPU_AC_TABLE[] =
+
+const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	65,  45,  45,  35,  25,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	77,  45,  45,  35,  25,  21,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
-const WORD DPL2_45WCPU_AC_TABLE[] =
+const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	80,  80,  56,  45,  35,  10,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	77,  77,  56,  45,  35,  30,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
-const WORD DPL4_45WCPU_AC_TABLE[] =
+const UINT8 DPL4_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	159, 159, 90,  70,  55,  10,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	168, 168,  90,  70,  55,  47,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
-const WORD DPL1_45WCPU_DC_TABLE[] =
+const UINT8 DPL1_45WCPU_DC_TABLE[] =
 {
 	//step 00    01   02   03   04   05   06   07
 	//============================================
-	35,  30,  25,  25,  10,  10,  10,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	39,  30,  24,  19,  15,  12,  10,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
-const WORD DPL2_45WCPU_DC_TABLE[] =
+const UINT8 DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	45,  40,  35,  30,  10,  10,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	49,  38,  32,  27,  23,  20,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
-const WORD DPL4_45WCPU_DC_TABLE[] =
+const UINT8 DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	105, 60,  55,  30,  10,  10,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-#endif
-
-// ADL-P/RPL 15W
-const WORD ADL_P_RPL_DPL1_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	25,  20,  16,  13,  10,   8,   6,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL2_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	41,  33,  26,  21,  17,  13,   6,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL4_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	87,  65,  49,  37,  28,  21,   6,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL1_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	21,  17,  13,  11,   9,   7,   6,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const WORD ADL_P_RPL_DPL2_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	30,  24,  19,  15,  12,  10,   6,   		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const WORD ADL_P_RPL_DPL4_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	36,  27,  20,  15,  11,   9,   6,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-// ADL-P/RPL 28W
-const WORD ADL_P_RPL_DPL1_28W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	45,  36,  19,  15,  12,   9,   9,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL2_28W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	80,  51,  41,  33,  26,  21,   9,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL4_28W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	127, 51,  41,  33,  26,  21,   9,    			//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_P_RPL_DPL1_28W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	21,  17,  13,  11,   9,   7,   6,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const WORD ADL_P_RPL_DPL2_28W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	30,  24,  19,  15,  12,  10,   6,   		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const WORD ADL_P_RPL_DPL4_28W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	36,  29,  23,  18,  15,  12,   6,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-
-// ADL-N 15W
-const WORD ADL_N_DPL1_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	25,  22,  19,  15,  12,   9,   9,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL2_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	35,  29,  24,  19,  16,  13,   9,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL4_15W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	58,  47,  38,  31,  25,  20,   9,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL1_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	21,  18,  15,  12,  10,   9,   9,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const WORD ADL_N_DPL2_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	30,  25,  21,  17,  14,  12,   9,   		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const WORD ADL_N_DPL4_15W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	55,  45,  36,  29,  24,  19,   9,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-
-// ADL-N 6W
-const WORD ADL_N_DPL1_6W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	10,   9,   8,   7,   7,   6,   6,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL2_6W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	25,  20,  16,  13,  10,   8,   6,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL4_6W_TABLE1_AC[]=
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	58,  44,  33,  24,  18,  14,   6,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const WORD ADL_N_DPL1_6W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	10,   9,   8,   7,   7,   6,   6,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const WORD ADL_N_DPL2_6W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	25,  20,  16,  13,  10,   8,   6,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const WORD ADL_N_DPL4_6W_TABLE1_DC[]=
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	55,  41,  31,  23,  17,  13,   6,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	74,  63,  53,  45,  39,  33,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 void TDP_DefaultSetting(void)
@@ -1408,9 +1241,9 @@ void TDP_DefaultSetting(void)
 			switch (u8Board_Id)
 			{
 			default:
-				PowerLimit1TDP = (35*8);
-				PowerLimit2Max = (45*8);
-				PowerLimit4Max = (159*8);
+				PowerLimit1TDP = (45*8);
+				PowerLimit2Max = (77*8);
+				PowerLimit4Max = (168*8);
 				break;
 			}
 		}
@@ -1420,9 +1253,9 @@ void TDP_DefaultSetting(void)
 			switch (u8Board_Id)
 			{
 			default:
-				PowerLimit1TDP = (35*8);
-				PowerLimit2Max = (45*8);
-				PowerLimit4Max = (105*8);
+				PowerLimit1TDP = (39*8);
+				PowerLimit2Max = (49*8);
+				PowerLimit4Max = (74*8);
 				break;
 			}
 		}
@@ -2328,12 +2161,16 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 // ----------------------------------------------------------------------------
 void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 {
-	if (u8DPL1_Debounce_Count!=0 && event!=DPL1_SettErr && event!=DPL1_LOWEST) //if debouns time !=0
+	if ((u8DPL1_Debounce_Count != 0)
+			&& (event != DPL1_SettErr)
+			&& (event != DPL1_LOWEST)
+	   )
 	{
 		return;
 	}
 
-	u8PowerState_Max=6;
+	//u8PowerState_Max=6;
+	u8PowerState_Max=5;
 
 	switch (event)
 	{
@@ -2341,7 +2178,6 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		if ((u8Throttle_Cause == throttle_ac_ocp_peak_on) || (u8Throttle_Cause == throttle_bat_ocp_peak_on))
 		{
 			u8PowerState_Now = u8PowerState_Max;
-			//SET_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
 		}
 		else
 		{
@@ -2354,20 +2190,19 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		break;
 
 	case DPL1_StepDn:
-		if (u8PowerState_Now > 0)
+		if (u8PowerState_Now > u8PowerState_Min)
 		{
 			u8PowerState_Now--;
-
-			if (u8PowerState_Now == 0)
-			{
-				//CLEAR_MASK(PECIAlreadySet, ACDCModeChangeIsSet);
-			}
+		}
+		else
+		{
+			u8PowerState_Now = u8PowerState_Min;
 		}
 
 		break;
 
 	case DPL1_LOWEST://Set u8PowerState_Now = 10 & write the default PL1 to PECI
-		u8PowerState_Now = 6 ;
+		u8PowerState_Now = u8PowerState_Max;
 		break;
 
 	case DPL1_StepRST://Set u8PowerState_Now = 0 & write the default PL1 to PECI
@@ -2389,12 +2224,12 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 	if (u8PowerState_Now == u8PowerState_Max)
 	{
 		EnableACAPUProcHot();
-		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
-		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+		SET_MASK(u8Sys_Ctrl2, cpu_prochot);
+		SET_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
 	}
 	else
 	{
-		CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+		CLEAR_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
 	}
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))

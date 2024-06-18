@@ -126,14 +126,14 @@ void SmartChargerInputCurrentSetting(void)
 			Barrel_Adapter_W = u16Barrel_Watt;
 			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
 			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
-			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
 		}
 		else
 		{
 			Barrel_Adapter_W = (150*2);
 			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
 			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
-			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
 		}
 
 		break;
@@ -198,14 +198,14 @@ void SmartChargerInputCurrentSetting(void)
 			Barrel_Adapter_W = u16Barrel_Watt;
 			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
 			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
-			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
 		}
 		else
 		{
 			Barrel_Adapter_W = (280*2);
 			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
 			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO)/Barrel_Adapter_V);
-			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
 		}
 
 		break;
@@ -427,15 +427,15 @@ void InitCharger(void)
 	/*
 	 * Configuration PROCHOT Option
 	 */
-	u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting;
+	u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_Init;
 	write_bat_charger(SBC_C_PROCHOT0, &u16SBC_PHOT_OPTION0);
-	u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting;
+	u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_Init;
 	write_bat_charger(SBC_C_PROCHOT1, &u16SBC_PHOT_OPTION1);
 	/*
 	 * Configuration Min System Voltage
 	 */
-	u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting;
-	write_bat_charger(SBC_C_SYS_MIN_V, &u16SBC_MIN_SYS_VOLT);
+	//u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting;
+	//write_bat_charger(SBC_C_SYS_MIN_V, &u16SBC_MIN_SYS_VOLT);
 	/*
 	 * Configuration Discharge Current
 	 */
@@ -598,15 +598,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * IDCHG Buffer Enable
 			 */
-			if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
-			{
-				/* Enable IDCHG output */
-				SET_MASK(u16SBC_CHG_OPTION1, REG3B_EN_IDCHG);
-			}
-			else
+			if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_CLEAR(u8BAT1_Status, bat_in))
 			{
 				/* Disable IDCHG output */
 				CLEAR_MASK(u16SBC_CHG_OPTION1, REG3B_EN_IDCHG);
+			}
+			else
+			{
+				/* Enable IDCHG output */
+				SET_MASK(u16SBC_CHG_OPTION1, REG3B_EN_IDCHG);
 			}
 
 			/*
@@ -624,10 +624,96 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 
 			/*
-			 * Setting prochot option #0-#1
+			 * Setting prochot option #0
 			 */
 			u16SBC_PHOT_OPTION0 = u16SBC_R_PHOT_OPTION0;
+
+			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
+			{
+				if (u16PD_SysCurrent)
+				{
+					u16SBC_PHOT_OPTION0 = 0x0A54;		// NEED TO CHECK WITH POWER TEAM 0618
+				}
+				else
+				{
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_Init;
+				}
+			}
+			else // Barrel adapter
+			{
+				switch (u8Smart_Adapter_Id & 0x0F)
+				{
+				case ADP_BARL_45W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_45W;
+					break;
+
+				case ADP_BARL_65W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_65W;
+					break;
+
+				case ADP_BARL_90W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_90W;
+					break;
+
+				case ADP_BARL_120W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_120W;
+					break;
+
+				case ADP_BARL_135W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_135W;
+					break;
+
+				case ADP_BARL_150W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_150W;
+					break;
+
+				case ADP_BARL_180W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_180W;
+					break;
+
+				case ADP_BARL_200W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_200W;
+					break;
+
+				case ADP_BARL_230W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_230W;
+					break;
+
+				case ADP_BARL_280W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_280W;
+					break;
+
+				case ADP_BARL_330W:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_330W;
+					break;
+
+				default:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_Init;
+					break;
+				}
+			}
+
+			/*
+			 * Setting prochot option #1
+			 */
 			u16SBC_PHOT_OPTION1 = u16SBC_R_PHOT_OPTION1;
+
+			if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			{
+				if (u16BAT1_DVolt >= 15400)		/* 4Cell */
+				{
+					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_4S1P;
+				}
+				else							/* 3Cell */
+				{
+					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_3S2P;
+				}
+			}
+			else
+			{
+				u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_Init;
+			}
+
 #if 0		/* ooxx checking */
 			u16SBC_Control1 = ISL95522_0x3D_Setting_AC_DCS0;
 
@@ -853,8 +939,5 @@ void SetChargerByPassMode(void)
 void BarrelRemoveInBypassMode(void)
 {
 }
-
-
 #endif
-
 #endif	/* end of ISL95522 */
