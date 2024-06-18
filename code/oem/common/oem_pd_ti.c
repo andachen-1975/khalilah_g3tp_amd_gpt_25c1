@@ -2101,8 +2101,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)
 {
 	UINT8 bSuccess = 0;
 
-	if ((IS_MASK_CLEAR(u8BAT1_Status,bat_in) || (IS_MASK_SET(u8BAT1_Status,bat_destroy))
-			|| IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid)
+	if ((IS_MASK_CLEAR(u8BAT1_STATUS,bat_in) || (IS_MASK_SET(u8BAT1_STATUS,bat_destroy))
+			|| IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid)
 			|| (u16BAT1_RmCap <20))    //avoid battery discharging to empty
 			&& IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable))
 	{
@@ -2628,7 +2628,7 @@ static void Oem_Pd_CheckPortPwr(void)
 		u32PDAdp_Curr = PortPowerCurrent;
 		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
-		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg); 		//clear force discharge flag
+		CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg); 		//clear force discharge flag
 		SET_MASK(u8Power_Flag2,smart_adp_error);
 	}
 
@@ -3394,9 +3394,9 @@ BYTE Ti_Set_EPR_Valid(BYTE Port_x, BYTE bCtrl)
 	BYTE ret=0;
 #if 0
 
-	if ((IS_MASK_SET(MBAT_STATUS, bat_in))
-			&&(IS_MASK_CLEAR(MBAT_STATUS, bat_destroy))
-			&&(IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	if ((IS_MASK_SET(u8BAT1_STATUS, bat_in))
+			&&(IS_MASK_CLEAR(u8BAT1_STATUS, bat_destroy))
+			&&(IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	   )
 #endif
 	{

@@ -22,7 +22,7 @@
  */
 void UartMsgEnableConfigSmartCharger()
 {
-	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger) && IS_MASK_SET(u8BAT1_State,bat_charging))
+	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger) && IS_MASK_SET(u8BAT1_STATE,bat_charging))
 	{
 		my_print2(0,"ConfigCharger \n\r ");
 	}
@@ -330,7 +330,7 @@ void SetBarrelAdpOCP(void)
 		u32ACLimit_S5 = 0;
 	}
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_Ctrl1,bat1_force_dischg))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_MISC,bat1_force_dischg))
 	{
 		/* set AC ICON to enable */
 		SetACOnLine();
@@ -504,7 +504,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 	switch (u8SBC_Set_Step)
 	{
 	case SCSTEP_CHG_RD_REG :
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_shipmode))
+		if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_shipmode))
 		{
 			u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Charge_OT0+F_Get_Charge_OT1+F_Get_Charge_OT2+F_Get_Charge_OT3);
 			u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1);
@@ -519,8 +519,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * Setting smart charger input current
 			 */
-			if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid)
-					&& (u8BAT1_Rsoc > Hybrid_boot_on_RSOC)
+			if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid)
+					&& (u8BAT1_RSOC > Hybrid_boot_on_RSOC)
 					&& (u16BAT1_Temp <= T_SMB_60)
 					&& IS_MASK_SET(u8Power_Flag1, adapter_in)
 					&& (u8Smart_Adpater_Status == 0x01)
@@ -530,8 +530,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 				CLEAR_MASK(u8System_Status, HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
-			else if (IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_valid)
-					 || (u8BAT1_Rsoc <= Hybrid_boot_off_RSOC)
+			else if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid)
+					 || (u8BAT1_RSOC <= Hybrid_boot_off_RSOC)
 					 || (u16BAT1_Temp > T_SMB_60)
 					 || (u8Smart_Adpater_Status != ADP_WMI_Regular)
 					 || IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
@@ -569,7 +569,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			 * Battery Learn Mode Check
 			 */
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin)
-					&& (IS_MASK_SET(u8BAT1_Ctrl1, bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status, PS_DisableAdapter))
+					&& (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status, PS_DisableAdapter))
 			   )
 			{
 				/* setup enter learn mode */
@@ -584,7 +584,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * Battery Charge Inhibit
 			 */
-			if (IS_MASK_SET(u8BAT1_Chg_Status, bat_incharge))
+			if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_incharge))
 			{
 				/* Enable charge */
 				CLEAR_MASK(u16SBC_CHG_OPTION0, REG12_CHRG_INHIBIT);
@@ -598,7 +598,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * IDCHG Buffer Enable
 			 */
-			if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_CLEAR(u8BAT1_Status, bat_in))
+			if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_CLEAR(u8BAT1_STATUS, bat_in))
 			{
 				/* Disable IDCHG output */
 				CLEAR_MASK(u16SBC_CHG_OPTION1, REG3B_EN_IDCHG);
@@ -698,9 +698,9 @@ void ChargerMethod(void)		// NEED TO CHECK
 			 */
 			u16SBC_PHOT_OPTION1 = u16SBC_R_PHOT_OPTION1;
 
-			if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (u16BAT1_DVolt >= 15400)		/* 4Cell */
+				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
 				{
 					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_4S1P;
 				}
@@ -873,7 +873,7 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 		if (IS_MASK_CLEAR(u8Charger_Status, NVDC_Disable_Charger))
 		{
 			/* check battery capacity is less than 20% and system in bybrid power mode!! */
-			if ((u8BAT1_Rsoc <= 20) && (u16BAT1_Rate & 0x8000) && (u16BAT1_Rate <= 0xFED4))
+			if ((u8BAT1_RSOC <= 20) && (u16BAT1_Rate & 0x8000) && (u16BAT1_Rate <= 0xFED4))
 			{
 				/*
 				 * Battery provide Power ,

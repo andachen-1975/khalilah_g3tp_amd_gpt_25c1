@@ -2838,7 +2838,7 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 			SET_MASK(asPDDataS[portnum_in_total_pd].Status0, (PdRunInNormal + PdRunInit));
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_IC_STS);
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[1], rtSet_SrcPDO);
-			u8Sys_Usb_Mode = 0xFF;
+			u8SYS_USB_MODE = 0xFF;
 			u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 			return lpm_oem_func_finish;
 		}
@@ -4417,7 +4417,7 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 		}
 	}
 
-	if (u8Sys_Usb_Mode == USBMode_OFF)
+	if (u8SYS_USB_MODE == USBMode_OFF)
 	{
 		if ((!ada))
 		{
@@ -4425,7 +4425,7 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 #if (TYPEC_PD_CHARGER)
 			if (IS_MASK_SET(asPDDataS[portNum].Status1, PdCurPowrRole)) // Only allow device as sink to set port sink role to avoid PD hard reset
 #else
-			if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_CLEAR(u8BAT1_Status, bat_destroy))
+			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_CLEAR(u8BAT1_STATUS, bat_destroy))
 #endif
 			{
 				if (IS_MASK_CLEAR(u8RtkPD_Port_Cfg, (Rtk_Set_Port_Sink << portNum)))
@@ -5009,7 +5009,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		u32PDAdp_Curr = PortPowerCurrent;
 		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);		/* the unit is 0.5W	; */
 		/* Reset Adapter parms. */
-		CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);					/* clear force discharge flag */
+		CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);					/* clear force discharge flag */
 		SET_MASK(u8Power_Flag2, smart_adp_error);
 	}
 
@@ -5419,7 +5419,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable)															// (1) Barrel ADP only.
-			|| (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid) && (u8BAT1_RSOC_L > 3))	// (2) with battery > 3%.
+			|| (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid) && (u8BAT1_RSOC_L > 3))	// (2) with battery > 3%.
 	   )
 	{
 		if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))					// F10 setting is enable  (EC ram 0x368 bit7 is 1)

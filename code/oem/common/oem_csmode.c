@@ -99,11 +99,11 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 			/*
 			 * modified for may enter Doze when EC WRST
 			 */
-			&& IS_MASK_CLEAR(u8BAT1_Chg_Status,bat_incharge)
+			&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS,bat_incharge)
 #if (IR_SENSOR_SUPPORT)
 			&& (!u8IR_Debounce2)
 #endif
-			&& IS_MASK_CLEAR(u8BAT1_Status,bat_low))
+			&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
 	}

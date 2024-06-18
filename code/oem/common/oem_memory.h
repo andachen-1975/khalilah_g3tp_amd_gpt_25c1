@@ -143,7 +143,7 @@ extern UINT8 *Tmp_XPntr1;
 #define u8System_Sta_Step       	ECMEM_U8(OEMRAM2+0x06)
 #define u8EC_Auto_Power_On      	ECMEM_U8(OEMRAM2+0x07)
 #define u16Delay_PwrSeq         	ECMEM_U16(OEMRAM2+0x08)
-#define u8CS_Bat_Info_Step      	ECMEM_U8(OEMRAM2+0x0A)
+#define u8CS_BAT1_Info_Step      	ECMEM_U8(OEMRAM2+0x0A)
 #define u8Power_State_Timer     	ECMEM_U8(OEMRAM2+0x0B)
 #define u16PSW_Timer            	ECMEM_U16(OEMRAM2+0x0C)
 #define u16HWPG_Timer           	ECMEM_U16(OEMRAM2+0x0E)
@@ -203,34 +203,34 @@ extern UINT8 *Tmp_XPntr1;
  */
 /* SMBUS ch #1 control flag */
 #define u8SMBus1_Flag2          	ECMEM_U8(OEMRAM2+0x40)
-#define F_Bat_Max_Error         	BIT0
-#define F_Bat_Date			    	BIT1
-#define F_Bat_Spec              	BIT2    /* Specification */
-#define F_Bat_Chem              	BIT3    /* Chemistry */
-#define F_Bat_Dev_Name          	BIT4
-#define F_Bat_CT_Label         		BIT5
-#define F_Bat_Mfg_Name          	BIT6
-#define F_Bat_SN          			BIT7
+#define F_BAT1_Max_Error         	BIT0
+#define F_BAT1_Date			    	BIT1
+#define F_BAT1_Spec              	BIT2    /* Specification */
+#define F_BAT1_Chem              	BIT3    /* Chemistry */
+#define F_BAT1_Dev_Name          	BIT4
+#define F_BAT1_CT_Label         	BIT5
+#define F_BAT1_Mfg_Name          	BIT6
+#define F_BAT1_SN          			BIT7
 
 #define u8SMBus1_Flag3          	ECMEM_U8(OEMRAM2+0x41)
-#define F_Bat_Curr	            	BIT0    /* Current */
-#define F_Bat_Volt		        	BIT1    /* Voltage */
-#define F_Bat_Temp	            	BIT2    /* Termperature */
-#define F_Bat_Status	        	BIT3
-#define F_Bat_Chg_Curr		    	BIT4
-#define F_Bat_Chg_Volt		    	BIT5
-#define F_Bat_Dsg_Cap		    	BIT6
-#define F_Bat_Dsg_Volt		    	BIT7
+#define F_BAT1_Curr	            	BIT0    /* Current */
+#define F_BAT1_Volt		        	BIT1    /* Voltage */
+#define F_BAT1_Temp	            	BIT2    /* Termperature */
+#define F_BAT1_Status	        	BIT3
+#define F_BAT1_Chg_Curr		    	BIT4
+#define F_BAT1_Chg_Volt		    	BIT5
+#define F_BAT1_Dsg_Cap		    	BIT6
+#define F_BAT1_Dsg_Volt		    	BIT7
 
 #define u8SMBus1_Flag4          	ECMEM_U8(OEMRAM2+0x42)
-#define F_Bat_Full_Cap          	BIT0
-#define F_Bat_RSOC	            	BIT1
-#define F_Bat_Rem_Cap	        	BIT2    /* Remaining Capacity */
-#define F_Bat_Cycle_Count	    	BIT3
-#define F_Bat_Cell1_Volt	    	BIT4
-#define F_Bat_Cell2_Volt	    	BIT5
-#define F_Bat_Cell3_Volt	    	BIT6
-#define F_Bat_Cell4_Volt	    	BIT7
+#define F_BAT1_Full_Cap          	BIT0
+#define F_BAT1_RSOC	            	BIT1
+#define F_BAT1_Rem_Cap	        	BIT2    /* Remaining Capacity */
+#define F_BAT1_Cycle_Count	    	BIT3
+#define F_BAT1_Cell1_Volt	    	BIT4
+#define F_BAT1_Cell2_Volt	    	BIT5
+#define F_BAT1_Cell3_Volt	    	BIT6
+#define F_BAT1_Cell4_Volt	    	BIT7
 
 #define u8SMBus1_Flag5          	ECMEM_U8(OEMRAM2+0x43)
 #define F_I2C_Test0             	BIT0
@@ -603,8 +603,8 @@ typedef struct _ACPI_EC_SMBUS
 #define u8SET_FAN2_PERCENT       	ECMEM_U8(ECRAM+0x2D)  	/* Set Fan #2 RPM percentage */
 #define u8GET_FAN1_PERCENT   		ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
 #define u8GET_FAN2_PERCENT   		ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
-#define u16BAT1_Trip_Point      	ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
-#define u16BAT1_Cycle     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
+#define u16BAT_TRIP_POINT      		ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
+#define u16BAT1_CYCLE     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
 #define u8SET_FAN1_PWM				ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
 #define u8SET_FAN2_PWM				ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
 #define u8FAN_CTRL_OWNER			ECMEM_U8(ECRAM+0x36)	///* Fan contol mode */
@@ -623,7 +623,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8WMI_PL2_R					ECMEM_U8(ECRAM+0x3B) 	///* */
 #define u8WMI_PL4_R					ECMEM_U8(ECRAM+0x3C)	///* */
 /* Free 0x033D */
-#define u8Sys_Usb_Mode				ECMEM_U8(ECRAM+0x3E)	/* USB Charger Mode from SETUP Menu */
+#define u8SYS_USB_MODE				ECMEM_U8(ECRAM+0x3E)	/* USB Charger Mode from SETUP Menu */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Sys_Ctrl6					ECMEM_U8(ECRAM+0x3F)	///**/
@@ -710,7 +710,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8THERMISTOR2_TEMP      	ECMEM_U8(ECRAM+0x49)  /* GPI5 thermistor temp, TM5 */
 #define u8THERMISTOR3_TEMP      	ECMEM_U8(ECRAM+0x4A)  /* GPI4 thermistor temp, TM4 */
 #define u8G781_SENSOR_TEMP         	ECMEM_U8(ECRAM+0x4B)  /* G781 thermal IC temp */
-#define u8Bat_Storage_Ctrl          ECMEM_U8(ECRAM+0x4C)  /* battery storage mode control used, tool write this byte. */
+#define u8BAT1_STORAGE_MODE_STEP    ECMEM_U8(ECRAM+0x4C)  /* battery storage mode control used, tool write this byte. */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Wlan_Status               ECMEM_U8(ECRAM+0x4D)
@@ -803,7 +803,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Auto_Mation_Resume      	ECMEM_U8(ECRAM+0x60)
-#define u8Bat_Ship_Step             ECMEM_U8(ECRAM+0x61)	/* The Status of Battery Ship Mode */
+#define u8BAT1_SHIP_MODE_STEP       ECMEM_U8(ECRAM+0x61)	/* The Status of Battery Ship Mode */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_OGH_FLAG              	ECMEM_U8(ECRAM+0x62)
@@ -830,7 +830,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8Sys_Ctrl2                 ECMEM_U8(ECRAM+0x68)
 #define pd_rom_exist				BIT0	/* bit0 1: PD chip with ROM part, 0: PD chip without ROM part */
 #define pd1_rom_exit				BIT1	/* bit1 1: PD chip with ROM part, 0: PD chip without ROM part */
-#define gpu_ocp_protect           	BIT2   	/* bit2 1: GPU_AC_BATT enable */
+#define gpu_ocp_protect           	BIT2   	/* bit2 1: GPU over current protect */
 #define poll_g_sensor               BIT3   	/* bit3 1: Need to polling G-sensor */
 #define force_shutdown             	BIT4   	/* bit4 1: 4 sec force shutdow flag for assert RSMRST */
 #define cpu_prochot               	BIT5   	/* bit5 1: H_Procehot enable */
@@ -839,53 +839,53 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Ctrl3                ECMEM_U8(ECRAM+0x69)
-#define bat_otp                   	BIT0	/* bit0 1: Battery over temperature 65'C */
-#define bat_shipmode             	BIT1	/* bit1 1: bat_shipmode_error */
-#define bat_csp_en            		BIT2	/* bit2 1: Battery CSP mode enable flag */
-#define bat_low_temp                BIT3	/* bit3 1: BATTERY LOW TEMPERATURE */
-#define bat_hp_ct_label             BIT4	/* bit4 1: HP CT_Level, 0: none HP */
-#define bat_manufactor_name      	BIT5	/* bit5 1: HP manufacture name 0: none HP */
-#define bat_valid            		BIT6	/* bit6 1: faor battery type valid */
+#define u8BAT1_MISC3                ECMEM_U8(ECRAM+0x69)
+#define bat1_otp                   	BIT0	/* bit0 1: battery over temperature 65'C */
+#define bat1_shipmode             	BIT1	/* bit1 1: batttery ship mode error */
+#define bat1_csp_en            		BIT2	/* bit2 1: battery CSP mode enable flag */
+#define bat1_low_temp               BIT3	/* bit3 1: battery low temperature */
+#define bat1_hp_ct_label            BIT4	/* bit4 1: HP CT_Level, 0: none HP */
+#define bat1_manufactor_name      	BIT5	/* bit5 1: HP manufacture name 0: none HP */
+#define bat1_valid            		BIT6	/* bit6 1: battery data valid */
 #define scu_mode                  	BIT7	/* bit7 1: F10 bios setup menu. */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8Sys_Err_Led           	ECMEM_U8(ECRAM+0x6A)	/* warning led for system boot fail */
-#define u8BAT1_Boot_Cap         	ECMEM_U8(ECRAM+0x6B)  	/* battery capability to block system power on */
+#define u8BAT_BOOT_CAP         		ECMEM_U8(ECRAM+0x6B)  	/* battery capability to block system power on */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8PD_Source_Port			ECMEM_U8(ECRAM+0x6C)	/* the power source of PD port */
 #define source_pd_port1				BIT0
 #define source_pd_port2				BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Warn_Cap         	ECMEM_U8(ECRAM+0x6D)  	/* battery low threshold(S0~S3) (%) (also pulse batt led) */
-#define u8BAT1_Low_Cap          	ECMEM_U8(ECRAM+0x6E)  	/* battery low threshold(S4) (%) */
-#define u8BAT1_Fail_Cause       	ECMEM_U8(ECRAM+0x6F)  	/* battery fail cause ID */
-#define u16BAT1_DCap            	ECMEM_U16(ECRAM+0x70) 	/* battery design capacity */
+#define u8BAT_WARN_CAP         		ECMEM_U8(ECRAM+0x6D)  	/* battery low threshold(S0~S3) (%) (also pulse batt led) */
+#define u8BAT_LOW_CAP          		ECMEM_U8(ECRAM+0x6E)  	/* battery low threshold(S4) (%) */
+#define u8BAT1_FAIL_ID       		ECMEM_U8(ECRAM+0x6F)  	/* battery fail cause ID */
+#define u16BAT1_DCAP            	ECMEM_U16(ECRAM+0x70) 	/* battery design capacity */
 #define u16BAT1_FCC          		ECMEM_U16(ECRAM+0x72) 	/* battery last full charge capacity */
-#define u16BAT1_DVolt           	ECMEM_U16(ECRAM+0x74) 	/* battery design voltage(word) */
-#define u8WMI_Charge_Mode       	ECMEM_U8(ECRAM+0x76)  	/* WMI control mode for battery charge/discharge */
+#define u16BAT1_DVOLT           	ECMEM_U16(ECRAM+0x74) 	/* battery design voltage(word) */
+#define u8WMI_CHARGE_MODE       	ECMEM_U8(ECRAM+0x76)  	/* WMI control mode for battery charge/discharge */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _BAT_Type_Data
 {
 	UINT8   u8Data_Buf[11];     	/* [0x81:0x77] - MBAT_TYPE[11] (11 bytes) manufacturer name */
 } U_BAT_Type_Data;
 #define uBAT_Type_Data         		(*((U_BAT_Type_Data *)(ECRAM+0x77)))
-#define BAT1_Type_Buf           	uBAT_Type_Data.u8Data_Buf
+#define BAT1_TYPE           		uBAT_Type_Data.u8Data_Buf
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_State            	ECMEM_U8(ECRAM+0x82)
+#define u8BAT1_STATE            	ECMEM_U8(ECRAM+0x82)
 #define bat_discharging           	BIT0	/* bit0 1: indicates battery is in discharging */
 #define bat_charging              	BIT1	/* bit1 1: indicates battery is in charging */
 #define bat_critical              	BIT2	/* bit2 1: indicates battery is in the critical energy state */
 #define bhm_smart_chg				BIT3	///* bit3  1: indicates Battery Health Manage */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Rate_L         		ECMEM_U8(ECRAM+0x83) 	/* battery present rate (Current) Low Byte */
-#define u8BAT1_Rate_H         		ECMEM_U8(ECRAM+0x84) 	/* battery present rate (Current) High Byte */
-#define u8BAT1_RmCap_L        		ECMEM_U8(ECRAM+0x85) 	/* battery remaining capacity Low Byte */
-#define u8BAT1_RmCap_H        		ECMEM_U8(ECRAM+0x86) 	/* battery remaining capacity High Byte */
-#define u8BAT1_Volt_L          		ECMEM_U8(ECRAM+0x87) 	/* battery present voltage Low Byte */
-#define u8BAT1_Volt_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
+#define u8BAT1_RATE_L         		ECMEM_U8(ECRAM+0x83) 	/* battery present rate (Current) Low Byte */
+#define u8BAT1_RATE_H         		ECMEM_U8(ECRAM+0x84) 	/* battery present rate (Current) High Byte */
+#define u8BAT1_RMCAP_L        		ECMEM_U8(ECRAM+0x85) 	/* battery remaining capacity Low Byte */
+#define u8BAT1_RMCAP_H        		ECMEM_U8(ECRAM+0x86) 	/* battery remaining capacity High Byte */
+#define u8BAT1_VOLT_L          		ECMEM_U8(ECRAM+0x87) 	/* battery present voltage Low Byte */
+#define u8BAT1_VOLT_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
 /* Free 0x0389 */
 
 /* Free 0x038B */
@@ -893,22 +893,22 @@ typedef struct _BAT_Type_Data
 /* 0: Off-line
  * 1: On-line */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Sta_L        		ECMEM_U8(ECRAM+0x8D)  /* _STA */
-#define _fully_discharge            BIT4	/* bit4 */
+#define u8BAT1_STA_L        		ECMEM_U8(ECRAM+0x8D)  /* _STA */
+#define sta_fully_discharge            BIT4	/* bit4 */
 #define sta_fully_charge            BIT5	/* bit5 */
 #define sta_discharging             BIT6	/* bit6 */
 #define sta_initialized             BIT7	/* bit7 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Sta_H            	ECMEM_U8(ECRAM+0x8E)  /* _STA */
+#define u8BAT1_STA_H            	ECMEM_U8(ECRAM+0x8E)  /* _STA */
 #define sta_remTime_alarm           BIT0
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8BAT1_FCC_Chg_Time     	ECMEM_U8(ECRAM+0x8F)
+#define u8BAT1_FCC_DELAY_TIME     	ECMEM_U8(ECRAM+0x8F)
 #define OMCC_Set_GPU_Dx				ECMEM_U8(ECRAM+0x90)	///**/
 #define OMCC_GPU_Dx					ECMEM_U8(ECRAM+0x91)	///**/
-#define u16BAT1_FCC_Last        	ECMEM_U16(ECRAM+0x92) /* FCC update by Battery */
+#define u16BAT1_FCC_LAST        	ECMEM_U16(ECRAM+0x92) /* FCC update by Battery */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8GSensor_Status            ECMEM_U8(ECRAM+0x94)
 #define gs_support                  BIT0    /* bit0 1: Platform support G-sensor */
@@ -943,17 +943,17 @@ Bit-4 to 7 : manual mode
 #define quiet_mode                	BIT3	/* bit3 1: if thermal in quiet mode */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8BAT1_Rsoc 				ECMEM_U8(ECRAM+0x96)
+#define u8BAT1_RSOC 				ECMEM_U8(ECRAM+0x96)
 #define u8BAT1_CC_L    				ECMEM_U8(ECRAM+0x97)	/* Battery Charging Current Low Byte */
 #define u8BAT1_CC_H    				ECMEM_U8(ECRAM+0x98)	/* Battery Charging Current High Byte */
 #define u8BAT1_CV_L					ECMEM_U8(ECRAM+0x99)	/* Battery Charging Voltage Low Byte */
 #define u8BAT1_CV_H					ECMEM_U8(ECRAM+0x9A)	/* Battery Charging Voltage High Byte */
 /* Free 0x039B ~ 0x39C */
-#define u8BAT1_Temp_L 				ECMEM_U8(ECRAM+0x9D)	/* Battery Temperature Low Byte */
-#define u8BAT1_Temp_H 				ECMEM_U8(ECRAM+0x9E)	/* Battery Temperature High Byte */
+#define u8BAT1_TEMP_L 				ECMEM_U8(ECRAM+0x9D)	/* Battery Temperature Low Byte */
+#define u8BAT1_TEMP_H 				ECMEM_U8(ECRAM+0x9E)	/* Battery Temperature High Byte */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Fan_AlertMsg 			    ECMEM_U8(ECRAM+0x9F) 	/* FAN self test */
+#define u8FAN_FLAG 			    	ECMEM_U8(ECRAM+0x9F) 	/* FAN self test */
 #define fan_msg_90a         		BIT6	/* bit6 1 : fan speed not reach speed (90A)  */
 #define fan_msg_90b                 BIT7	/* bit7 1 : fan is fail (no speed) (90B) */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -999,7 +999,7 @@ Bit-4 to 7 : manual mode
 #define u8Smart_Adapter_Id 			ECMEM_U8(ECRAM+0xA3)	/* smart adapter	 */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Status 				ECMEM_U8(ECRAM+0xA4)
+#define u8BAT1_STATUS 				ECMEM_U8(ECRAM+0xA4)
 #define bat_in                    	BIT0	/* bit0 1: first battery exist */
 #define bat_destroy               	BIT2	/* bit2 1: first battery mulfunction */
 #define bat_hotkey_shipmode       	BIT3	/* bit3 1: press hotkey let battery enter ship mode in setupmenu */
@@ -1009,7 +1009,7 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Chg_Status 			ECMEM_U8(ECRAM+0xA5)
+#define u8BAT1_CHARGE_STATUS 		ECMEM_U8(ECRAM+0xA5)
 #define bat_block_charge 		    BIT0	/* bit0 1: Block Main battery charge */
 #define bat_wake_shipmode	  		BIT1 	/* bit1 1: Battery Wake From Ship mode, 0 : battery storage mode or non set */
 #define bat_overtemp  		    	BIT2	/* bit2 1: first battery over heat */
@@ -1021,12 +1021,12 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_Ctrl1 	            ECMEM_U8(ECRAM+0xA6)
+#define u8BAT1_MISC 	            ECMEM_U8(ECRAM+0xA6)
 #define bat1_force_dischg  		    BIT1 	/* bit1 1: discharge first battery by host request */
 #define mpm_stop_chg  			    BIT2	/* bit2 1: Mfg utility Stop battery charge */
 #define pcu_mode_enter 	        	BIT3 	/* bit3 1: enter charge/discharge debug mode (from PCU command) */
 #define pcu_mode_run		        BIT4	/* bit4 1: Run debug mode after get PCU command */
-#define batlow_wake_on_s3  			BIT5	/* bit5 1: Had sent out S3 wake event */
+#define bat1_low_wake_on_s3  		BIT5	/* bit5 1: Had sent out S3 wake event */
 #if (BARREL_RTL_DX_SUPPORT)
 	#define bat_dx_notify_change        BIT6	/* bit6  1: Dx notify change */
 #endif
@@ -1058,7 +1058,7 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BAT1_Info_Cmd 		    ECMEM_U8(ECRAM+0xAB)
+#define	u8BAT1_INFO_CMD 		    ECMEM_U8(ECRAM+0xAB)
 //#define DiscretePower   BIT0            // 1: discrete power
 //#define SB_VGA_SIGNAL   BIT1            // 1: SB signal
 //#define VGA_PWR_OK      BIT2            // 1:
@@ -1087,8 +1087,8 @@ Bit-4 to 7 : manual mode
 #define ocp_throttle_qevent			BIT6
 #define otp_throttle_qevent			BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_SN_L					ECMEM_U8(ECRAM+0xB5)	/* Battery Serial Number Low Byte */
-#define u8BAT1_SN_H					ECMEM_U8(ECRAM+0xB6)	/* Battery Serial Number High Byte */
+#define u8BAT1_SN_L					ECMEM_U8(ECRAM+0xB5)	/* battery Serial Number Low Byte */
+#define u8BAT1_SN_H					ECMEM_U8(ECRAM+0xB6)	/* battery Serial Number High Byte */
 #define u8GPU_Temp 					ECMEM_U8(ECRAM+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(ECRAM+0xB8)
 /* Free 0x03B9 */
@@ -1234,7 +1234,7 @@ Bit-4 to 7 : manual mode
 #define NV_DBDC_Disable				BIT7	/* 1: DBDC Enable/disable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
-#define u8WMI_Ship_Storage_Status	ECMEM_U8(ECRAM+0xD7)	/* It is read by BIOS self */
+#define u8WMI_SHIP_STORAGE_STATUS	ECMEM_U8(ECRAM+0xD7)	/* It is read by BIOS self */
 //(bit 0-3 for Primary battery)
 //00h = Ship mode
 //01h = Storage mode
@@ -1317,7 +1317,7 @@ Bit-4 to 7 : manual mode
 #define FAN_FORCE_MAX_SPEED_EN_LAST 	BIT5 	// 50dB PWM
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8Bat_Ocp_Peak 				ECMEM_U8(ECRAM+0xED)
+#define u8BAT1_OCP_PEAK 			ECMEM_U8(ECRAM+0xED)
 #define u8WDT_100ms 				ECMEM_U8(ECRAM+0xEE)
 /* Free 0x03EF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1332,7 +1332,7 @@ Bit-4 to 7 : manual mode
 //#define thmhot_to_s4		        BIT7	/* bit7 1: Notify thermal process hot to BIOS to do S4 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8Bat_Low_Time 				ECMEM_U8(ECRAM+0xF1) 	/* battery low delay */
+#define u8BAT1_LOW_TIMER 			ECMEM_U8(ECRAM+0xF1) 	/* battery low delay */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Device_Flag1 				ECMEM_U8(ECRAM+0xF2)
@@ -1348,7 +1348,7 @@ Bit-4 to 7 : manual mode
 
 #if (HP_BLT_SUPPORT)
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	#define u8BAT1_AlertMsg 			ECMEM_U8(ECRAM+0xF6)
+	#define u8BAT1_ALERT_MSG 			ECMEM_U8(ECRAM+0xF6)
 	#define bat_msg_601 	            BIT0	/* bit0 */
 	#define bat_msg_607  	            BIT4	/* bit4 */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1416,17 +1416,17 @@ typedef struct _EC_FW_Ver
 /* ### 0x0408 ~ 0x0417 ###
  * LED Control Variable Location
  */
-#define u16PwrLed_Flash_Time    	ECMEM_U16(OEMRAM4+0x08)
-#define u16BatLed_Flash_Time    	ECMEM_U16(OEMRAM4+0x0A)
+#define u16PWR_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x08)
+#define u16BAT_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x0A)
 #define u8LED_Task_Time       		ECMEM_U8(OEMRAM4+0x0C)
-#define u8Bat_Led_Index             ECMEM_U8(OEMRAM4+0x0D)
-#define u8Pwr_Led_Index             ECMEM_U8(OEMRAM4+0x0E)
-#define u8Skip_LED_GPIO             ECMEM_U8(OEMRAM4+0x0F)
-#define u8Sys_Err_Led_Step   		ECMEM_U8(OEMRAM4+0x10)
-#define u8SysErr_Led_Step_Time		ECMEM_U8(OEMRAM4+0x11)
-#define u8SysErr_Led_Time			ECMEM_U8(OEMRAM4+0x12)
-#define	u8BatLow_LED_Time       	ECMEM_U8(OEMRAM4+0x13)
-#define	u8Factory_LED_Store  		ECMEM_U8(OEMRAM4+0x14)
+#define u8BAT_LED_Index             ECMEM_U8(OEMRAM4+0x0D)
+#define u8PWR_LED_Index             ECMEM_U8(OEMRAM4+0x0E)
+#define u8SKIP_LED_GPIO             ECMEM_U8(OEMRAM4+0x0F)
+#define u8SYS_ERR_LED_Step   		ECMEM_U8(OEMRAM4+0x10)
+#define u8SYS_ERR_LED_Step_Time		ECMEM_U8(OEMRAM4+0x11)
+#define u8SYS_ERR_LED_Time			ECMEM_U8(OEMRAM4+0x12)
+#define	u8BAT_LOW_LED_Time       	ECMEM_U8(OEMRAM4+0x13)
+#define	u8FACTORY_LED_Store  		ECMEM_U8(OEMRAM4+0x14)
 #define u8BIOS_SerrLED		    	ECMEM_U8(OEMRAM4+0x15)
 /* Free 0x0416 ~ 0x0417 */
 
@@ -1467,7 +1467,7 @@ typedef struct _EC_FW_Ver
 #define GET_CSP_STATUS_FAIL         BIT2
 #define SET_CSP_EXT_INFO_FAIL       BIT3
 #define GET_CSP_EXT_INFO_FAIL       BIT4
-#define	u8BAT1_CSP_DataStatus		ECMEM_U8(OEMRAM4+0x47)
+#define	u8BAT1_CSP_Data_Status		ECMEM_U8(OEMRAM4+0x47)
 #define READ_CSP_DATA_IDLE			0x00
 #define READ_CSP_DATA_RUNNING		0xA1
 #define READ_CSP_DATA_DONE			0xA5
@@ -1477,7 +1477,6 @@ typedef struct _EC_FW_Ver
  * Smart Battery Control Variable Location
  */
 //#define u8BAT1_Curr               ECMEM_U8(OEMRAM4+0xE5)
-//#define	BAT1_MaxErr			    ECMEM_U16(OEMRAM4+0x5E)
 //#define	wBatDC					ECMEM_U16(OEMRAM4+0x62)
 
 #define u16PreCharge_Threshold		ECMEM_U16(OEMRAM4+0x48)
@@ -1489,7 +1488,7 @@ typedef struct _EC_FW_Ver
 #define u16BAT1_UVP			    	ECMEM_U16(OEMRAM4+0x54)
 #define	u8BAT1_OVP_Time		    	ECMEM_U8(OEMRAM4+0x56)
 #define	u8BAT1_Full_Time			ECMEM_U8(OEMRAM4+0x57)
-#define u8BAT1_Id_Rd_Step           ECMEM_U8(OEMRAM4+0x58)
+#define u8BAT1_Id_Read_Step         ECMEM_U8(OEMRAM4+0x58)
 #define BAT_ID_SET_READ         	0
 #define BAT_ID_READ_COMPLETE    	1
 #define BAT_ID_READ_VALID       	2
@@ -1523,7 +1522,7 @@ typedef struct _EC_FW_Ver
 
 #if (HP_BLTE_BEHAVIOR)
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	#define	u8BAT1_Misc5	            ECMEM_U8(OEMRAM4+0x72)
+	#define	u8BAT1_MISC5	            ECMEM_U8(OEMRAM4+0x72)
 	#define BAT_LowTempEnv              BIT0    /* bit0 1: Battery Low Temperature environment behaviors */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
@@ -1536,7 +1535,7 @@ typedef struct _EC_FW_Ver
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
-//#define u8BAT1_Fail_Cause     ECMEM_U8(OEMRAM4+0x74)
+//#define u8BAT1_FAIL_ID     ECMEM_U8(OEMRAM4+0x74)
 #define	u8Mfg_Charge_Flow			ECMEM_U8(OEMRAM4+0x74)
 #define	u8Mfg_RSOC					ECMEM_U8(OEMRAM4+0x75)	/* (app) bat cap setting of factory */
 #define	u8BAT1_Id_Time    	    	ECMEM_U8(OEMRAM4+0x76)
@@ -1557,19 +1556,19 @@ typedef struct _SYS_AVG_I
 #define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM4+0x80)))
 #define	u16SYSI_Avg_Buf				uSYSI_Avg.u16Data_Buf
 /* Free 0x04A0 */
-#define u8BAT_Data_Ready_Time       ECMEM_U8(OEMRAM4+0xA1)
-#define u8BAT_S3Wake_Cap      		ECMEM_U8(OEMRAM4+0xA2)
-#define u8BAT_S3Wake_Time   		ECMEM_U8(OEMRAM4+0xA3)
-#define	u8ROSC_Low					ECMEM_U8(OEMRAM4+0xA4)
+#define u8BAT1_Data_Ready_Time      ECMEM_U8(OEMRAM4+0xA1)
+#define u8BAT_S3WAKE_CAP      		ECMEM_U8(OEMRAM4+0xA2)
+#define u8BAT1_S3WAKE_Time   		ECMEM_U8(OEMRAM4+0xA3)
+#define	u8BAT1_ROSC_Low				ECMEM_U8(OEMRAM4+0xA4)
 
 #if (HP_BAT_CARE_SUPPORT)
-	#define	u8RSOC_Chg_High_Limit		ECMEM_U8(OEMRAM4+0xA5)	/* swelling issue */
-	#define	u8RSOC_Chg_Low_Limit		ECMEM_U8(OEMRAM4+0xA6)	/* swelling issue */
+	#define	u8BAT1_RSOC_Chg_HiLimit		ECMEM_U8(OEMRAM4+0xA5)	/* swelling issue */
+	#define	u8BAT1_RSOC_Chg_LoLimit		ECMEM_U8(OEMRAM4+0xA6)	/* swelling issue */
 #endif
 
-#define u8BAT_Critical_Time	    	ECMEM_U8(OEMRAM4+0xA7)
+#define u8BAT1_Critical_Time	    ECMEM_U8(OEMRAM4+0xA7)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Bat_Critical_Action	    ECMEM_U8(OEMRAM4+0xA8)
+#define u8BAT1_Critical_Action	    ECMEM_U8(OEMRAM4+0xA8)
 #define Reach_low_0                 BIT0
 #define Reach_low_1                 BIT1
 #define Reach_low_2                 BIT2
@@ -1628,9 +1627,9 @@ typedef struct _EVT_DEB_Data
 	UINT8 u8EVT_Res1;           	/* 0x4CA : */
 	UINT8 u8EVT_Res2;           	/* 0x4CB : */
 	UINT8 u8EVT_PDIRQ;          	/* 0x4CC : TYPE-C PD IRQ */
-	UINT8 u8EVT_BSM_LED;        	/* 0x4CD : BAT BSM LED mode */
-	UINT8 u8EVT_BSM_AC;         	/* 0x4CE : AC debounce in BSM */
-	UINT8 u8EVT_BSM_PSW;        	/* 0x4CF : Power Button debonce in BSM */
+	UINT8 u8EVT_SHIP_LED;        	/* 0x4CD : BAT BSM LED mode */
+	UINT8 u8EVT_SHIP_AC;         	/* 0x4CE : AC debounce in BSM */
+	UINT8 u8EVT_SHIP_PSW;        	/* 0x4CF : Power Button debonce in BSM */
 } U_EVT_DEB_Data;
 #define uEvt_Debounce           	(*((U_EVT_DEB_Data *)(OEMRAM4+0xC0)))
 #define	PSW_DEBOUNCE				uEvt_Debounce.u8EVT_PSW
@@ -1647,9 +1646,9 @@ typedef struct _EVT_DEB_Data
 #define	DEBOUNCE_CONT11				uEvt_Debounce.u8EVT_Res1
 #define	DEBOUNCE_CONT12				uEvt_Debounce.u8EVT_Res2
 #define	PD_IRQ_DEBOUNCE				uEvt_Debounce.u8EVT_PDIRQ
-#define	u8Ship_Led_Mode	        	uEvt_Debounce.u8EVT_BSM_LED
-#define	BSM_AC_DEBOUNCE				uEvt_Debounce.u8EVT_BSM_AC
-#define	BSM_PSW_DEBOUNCE			uEvt_Debounce.u8EVT_BSM_PSW
+#define	u8SHIP_LED_Mode	        	uEvt_Debounce.u8EVT_SHIP_LED
+#define	u8SHIP_AC_DEBOUNCE			uEvt_Debounce.u8EVT_SHIP_AC
+#define	u8SHIP_PSW_DEBOUNCE			uEvt_Debounce.u8EVT_SHIP_PSW
 
 /* ### 0x04D0 ~ 0x04EF ###
  * CPU Control Variable
@@ -2193,11 +2192,11 @@ typedef struct _AMD_GPU_Data
 #define u8BSHP_Wait_Time			ECMEM_U8(OEMRAM8+0x53)
 #define u16BSHP_Complete_Time   	ECMEM_U16(OEMRAM8+0x54)
 #define u16BSHP_LED_Time			ECMEM_U16(OEMRAM8+0x56)
-#define u16Ship_LED_Behavior 		ECMEM_U16(OEMRAM8+0x58)
-#define u8BSHP_Nack_Time			ECMEM_U8(OEMRAM8+0x5A)
+#define u16SHIP_LED_Behavior 		ECMEM_U16(OEMRAM8+0x58)
+#define u8SHIP_Nack_Time			ECMEM_U8(OEMRAM8+0x5A)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	u8BSTG_Misc			        ECMEM_U8(OEMRAM8+0x5B)
+#define	u8STORAGE_MISC				ECMEM_U8(OEMRAM8+0x5B)
 #define ModeByBatLow                BIT0
 #define ModeByBatS0                 BIT1
 #define ModeByBatS3Enter            BIT2
@@ -2206,8 +2205,8 @@ typedef struct _AMD_GPU_Data
 #define Po68Cmd9E                   BIT5
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8Ship_Mode_Index			ECMEM_U8(OEMRAM8+0x5C)
-#define u8Ship_Mode_HotKey			ECMEM_U8(OEMRAM8+0x5D)
+#define u8SHIP_Index				ECMEM_U8(OEMRAM8+0x5C)
+#define u8SHIP_HotKey				ECMEM_U8(OEMRAM8+0x5D)
 
 #if (HP_LID_BAT_STORAGE_MODE)
 	#define u16WakeSet_AutoStorage 		ECMEM_U16(OEMRAM8+0x5E)
@@ -2215,18 +2214,18 @@ typedef struct _AMD_GPU_Data
 	#define u8SKU_ID_From_SPI 			ECMEM_U8(OEMRAM8+0x61)
 #endif
 
-#define	u8BSTG_ReEnter		    	ECMEM_U8(OEMRAM8+0x62)
+#define	u8STORAGE_ReEnter		    ECMEM_U8(OEMRAM8+0x62)
 #define u8BSHP_WakeS3_Time      	ECMEM_U8(OEMRAM8+0x63)  /* battery wake from S3 when battery will enter ship mode */
-#define u8BSFM_EnterS3_Time     	ECMEM_U8(OEMRAM8+0x64)  /* Low battery to S3 when battery will enter ship mode */
+#define u8SHIP_EnterS3_Time     	ECMEM_U8(OEMRAM8+0x64)  /* Low battery to S3 when battery will enter ship mode */
 #define u8BSHP_Start_Time       	ECMEM_U8(OEMRAM8+0x65)  /* battery ready to enter ship mode */
-#define u8bBSTG_WakeS3_Time     	ECMEM_U8(OEMRAM8+0x66)  /* battery wake from S3 when battery will enter storage mode */
-#define u8BSTG_EnterS3_Time     	ECMEM_U8(OEMRAM8+0x67)  /* low battery to S3 when battery will enter storage mode */
-#define u8BSTG_Start_Time       	ECMEM_U8(OEMRAM8+0x68)  /* battery ready to enter storage mode */
-#define u8BSHP_Control_Hotkey 		ECMEM_U8(OEMRAM8+0x69)
-#define u8Ship_T12hr_Time	    	ECMEM_U8(OEMRAM8+0x6A)
+#define u8STORAGE_WakeS3_Time     	ECMEM_U8(OEMRAM8+0x66)  /* battery wake from S3 when battery will enter storage mode */
+#define u8STORAGE_EnterS3_Time     	ECMEM_U8(OEMRAM8+0x67)  /* low battery to S3 when battery will enter storage mode */
+#define u8STORAGE_Start_Time       	ECMEM_U8(OEMRAM8+0x68)  /* battery ready to enter storage mode */
+#define u8SHP_Control_Hotkey 		ECMEM_U8(OEMRAM8+0x69)
+#define u8SHIP_T12HR_Time	    	ECMEM_U8(OEMRAM8+0x6A)
 /* Free 0x086B  */
 //#define u8BSHP_Debug 	        	ECMEM_U8(OEMRAM8+0x6B)
-#define u16Ship_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
+#define u16SHIP_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
 /* Free 0x086E ~ 0x0879  */
 #define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
 /* Free 0x087B ~ 0x087F  */
@@ -2259,8 +2258,8 @@ typedef struct _PD_Data
 
 #define	u16AC_SYSI_HiLimit	    	ECMEM_U16(OEMRAM8+0xA4)	/* (app) SYS_I High Limit of AC */
 #define	u16AC_SYSI_LoLimit	    	ECMEM_U16(OEMRAM8+0xA6)	/* (app) SYS_I Low Limit of AC */
-#define	u16Bat_Ocp_HiLimit	    	ECMEM_U16(OEMRAM8+0xA8)	/* (app) SYS_I High Limit of DC */
-#define	u16Bat_Ocp_LoLimit	    	ECMEM_U16(OEMRAM8+0xAA)	/* (app) SYS_I Low Limit of DC */
+#define	u16BAT1_OCP_HiLimit	    	ECMEM_U16(OEMRAM8+0xA8)	/* (app) SYS_I High Limit of DC */
+#define	u16BAT1_OCP_LoLimit	    	ECMEM_U16(OEMRAM8+0xAA)	/* (app) SYS_I Low Limit of DC */
 
 #define u8PDSwitch_LED_DelayTimer   ECMEM_U8(OEMRAM8+0xAC)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -2657,14 +2656,14 @@ typedef struct _BAT_Info_Data_Buffer
 	UINT8 u8BAT_Manu_Name[32];		/* 0x7F:0x60 */
 } U_BAT_Info_Data_Buffer;
 #define uBAT_Info_Data          	(*((U_BAT_Info_Data_Buffer *)(OEMRAMA+0x20)))
-#define BAT1_MaxErr                 uBAT_Info_Data.u8BAT_MaxErr
-#define BAT1_Cycle_Count        	uBAT_Info_Data.u8BAT_Cycle_Count
-#define BAT1_Date                   uBAT_Info_Data.u8BAT_Date
-#define BAT1_Spec                   uBAT_Info_Data.u8BAT_Spec
-#define BAT1_Chem                   uBAT_Info_Data.u8BAT_Chem
-#define BAT1_DName                  uBAT_Info_Data.u8BAT_Device_Name
-#define BAT1_CTLabel                uBAT_Info_Data.u8BAT_Label
-#define BAT1_MName                  uBAT_Info_Data.u8BAT_Manu_Name
+#define BAT1_MAXERR                 uBAT_Info_Data.u8BAT_MaxErr
+#define BAT1_CYCLE_COUNT        	uBAT_Info_Data.u8BAT_Cycle_Count
+#define BAT1_DATE                   uBAT_Info_Data.u8BAT_Date
+#define BAT1_SPEC                   uBAT_Info_Data.u8BAT_Spec
+#define BAT1_CHEM                   uBAT_Info_Data.u8BAT_Chem
+#define BAT1_DNAME                  uBAT_Info_Data.u8BAT_Device_Name
+#define BAT1_CT_LABEL               uBAT_Info_Data.u8BAT_Label
+#define BAT1_MNAME                  uBAT_Info_Data.u8BAT_Manu_Name
 #define	SMBInfoBuff					ECMEM_PU8(OEMRAMA+0x20)	/* SMBInfoBuff[96] */
 
 /* ### 0x0A90 ~ 0x0A92 ###
@@ -2742,7 +2741,7 @@ typedef struct _BAT_CSP_ExtInfo
 	UINT8   u8Data_Buf[28];			/* [0x00:0x1C] */
 } U_BAT_CSP_ExtInfo;
 #define uBAT_CSP_ExtInfo        	(*((U_BAT_CSP_ExtInfo * )(OEMRAMB+0x00)))
-#define	BatCSPExtInfo				uBAT_CSP_ExtInfo.u8Data_Buf
+#define	BAT1_CSP_ExtInfo			uBAT_CSP_ExtInfo.u8Data_Buf
 
 /* Free 0x0B1D ~ 0x0B1F */
 

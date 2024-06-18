@@ -393,7 +393,7 @@ void AdapterIn(void)
 		{
 			if (CheckSystemAdpTooSmall() && IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8Power_Flag1, power_on))
 			{
-				if ((u8BAT1_RSOC_L > BOOT_CAP) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+				if ((u8BAT1_RSOC_L > BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 				{
 					Oem_TriggerS5S0();
 				}
@@ -521,7 +521,7 @@ void AdpSourceCheck(void)
 
 		SET_MASK(u8Barrel_Status3, Adp_PortEnable);
 
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, bat1_force_dischg))
+		if (IS_MASK_CLEAR(u8BAT1_MISC, bat1_force_dischg))
 		{
 			Barrel_enable();
 		}
@@ -568,7 +568,7 @@ void AdpSourceCheck(void)
 				/*
 				 * battery force discharging
 				 */
-				if (IS_MASK_SET(u8BAT1_Ctrl1, bat1_force_dischg))
+				if (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg))
 				{
 					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable)
 							&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3, PdPortLearn))
@@ -788,23 +788,23 @@ void PSWPressed(void)
 #if (HP_BAT_SAFETY_SUPPORT)
 
 			if (IS_MASK_SET(u8BAT1_Safty_Status, SafyChgLock)
-					&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_Rsoc <= 10) || (u16BAT1_Temp > T_SMB_58))))
+					&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_RSOC <= 10) || (u16BAT1_Temp > T_SMB_58))))
 			{
-				if (u8BatLow_LED_Time == 0x00)
+				if (u8BAT_LOW_LED_Time == 0x00)
 				{
-					u8BatLow_LED_Time = 0x0F;
+					u8BAT_LOW_LED_Time = 0x0F;
 				}
 			}
 			else if (IS_MASK_CLEAR(u8BAT1_Safty_Status, SafyChgLock)
-					 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58))))
+					 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58))))
 #else
 			if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
-					&& (IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_valid) || (u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
+					&& (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid) || (u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58)))
 #endif
 			{
-				if (u8BatLow_LED_Time == 0x00)
+				if (u8BAT_LOW_LED_Time == 0x00)
 				{
-					u8BatLow_LED_Time = 0x0F;
+					u8BAT_LOW_LED_Time = 0x0F;
 				}
 			}
 			else
@@ -831,7 +831,7 @@ void PSWPressed(void)
 							&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
 							&& IS_MASK_CLEAR(u8Power_Flag1,power_on))
 					{
-						if ((u8BAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+						if ((u8BAT1_RSOC > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 						{
 							Oem_TriggerS5S0();
 						}
@@ -852,10 +852,10 @@ void PSWPressed(void)
 
 				if (IS_MASK_SET(u8Power_Flag1, adapter_in))
 				{
-					if (u8Bat_Ship_Step != Bat_Ship_mode_Stop)
+					if (u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Stop)
 					{
 						ClearShipStorageModeFailStatus();
-						u8Bat_Ship_Step = Bat_Ship_mode_Stop;
+						u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Stop;
 					}
 				}
 
@@ -1184,7 +1184,7 @@ void LID_Close(void)
 				|| (ECBTemp3==StorgeEnterFromHotkey))
 				&& (ECBTemp4 ==StorgeExitFromLid))
 		{
-			if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
+			if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			{
 				u8Check_Resume_Ren3 = 100;
 			}
@@ -1663,7 +1663,7 @@ const struct _EvtTask EvtTaskTBL[] =
 	//[*REG]            ,[Flag]         ,[Cunter]                   ,[Press Time]		,[Release_Time]	    ,[read_status]      ,[press]        ,[release]      ,[nochange]
 	{&u8EVT_Status1,	Wait_PSW_Off,	(UINT8 *) &PSW_DEBOUNCE,T_PSW_DEBOUNCE,T_PSW_DEBOUNCE,GetPSWStatus,PSWPressed,PSWReleased,PSWOverrided   },
 	{&u8Power_Flag1,	adapter_pin,	(UINT8 *) &ADP_DEBOUNCE,T_AC_DEBOUNCE,T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,AdpSourceCheck },
-	{&u8BAT1_Status,	bat_in,	(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE,T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
+	{&u8BAT1_STATUS,	bat_in,	(UINT8 *) &BAT1_DEBOUNCE,T_BAT_DEBOUNCE,T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
 
 #if (HP_X360_MODEL)
 	{&u8Event_Status,	evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE,T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status,KeyboardDisable,KeyboardEnable,NullEvent      },

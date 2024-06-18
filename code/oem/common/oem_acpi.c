@@ -283,7 +283,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8BIOS_Cmd,             		Hook_E5_DisablePowerButton      },
 
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
-	{&u8BAT1_Info_Cmd,         		Hook_AB_Bat1Information         },
+	{&u8BAT1_INFO_CMD,         		Hook_AB_Bat1Information         },
 #endif
 
 	{&u8KB_Id,                 		Hook_Setup_Scanner_Pntr         },
@@ -303,7 +303,7 @@ const sECRamSS  asECRamSS[] =
 	/* {&CPU_Family,    			Hook_Setup_AE_reg              	}, */
 	{&u8CPU_ID,           			Hook_53_CPUId               	},
 	{&u8GPU_ID,           			Hook_54_GPUId               	},
-	{&u8Fan_AlertMsg,           	Hook_9F_AlertMsg                },
+	{&u8FAN_FLAG,           	Hook_9F_AlertMsg                },
 	{&u8Host_CS_Flag,           	Hook_CA_MsUuidF56               },
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,           		Hook_29_PL1_SPL                 },
@@ -355,7 +355,7 @@ void WriteECRamSpecialFunc(UINT8 *xdptr)
 /*
  * 0PDx EC RAM protect list.
  * (1) 0x58			- "u8CPU_TEMP"
- * (2) 0x69 bit6	- "bat_valid			BIT6	// 1: for battery type valid"
+ * (2) 0x69 bit6	- "bat1_valid			BIT6	// 1: for battery type valid"
  * (4) 0xFA~ 0xFF	- "EC_Ver_Ram_Buf"
  * (7) 0xBD			- "PD_IC_Type_BoardID".
  * (8) 0xBE/0xBF	- "PD_IC_Version1/2".
@@ -1216,7 +1216,7 @@ void ACPI_Cmd_9A_Enable_Ship_Mode(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_On();
 	/* ship mode for SMBus error */
-	SET_MASK(u8BAT1_Status,bat_shipmode_error);
+	SET_MASK(u8BAT1_STATUS,bat_shipmode_error);
 #endif
 }
 
@@ -1241,7 +1241,7 @@ void ACPI_Cmd_9C_Enter_Ship_Mode(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x9C);
 #ifdef HP_BAT_SHIP_MODE
-	u8Bat_Ship_Step = Bat_Ship_mode_Start;
+	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
 #endif
 }
 
@@ -2039,7 +2039,7 @@ void Handle_MM_ECRAM(void)
  */
 void Hook_9F_AlertMsg(void)
 {
-	/* Need BIOS to read u8Fan_AlertMsg status and then write clear this ECRAM */
+	/* Need BIOS to read fan flag status and then write clear this ECRAM */
 	/* Clear the number of consecutive errors */
 	u8Fan_Error_Time = 0;
 	/* Reset count of fan error speed status */

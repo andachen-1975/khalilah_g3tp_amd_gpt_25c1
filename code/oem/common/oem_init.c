@@ -296,7 +296,7 @@ void OemHWInitialize(void)
 	}
 
 #endif
-	u8Sys_Usb_Mode = 0xFF;
+	u8SYS_USB_MODE = 0xFF;
 #ifdef UART_DEBUG
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
@@ -348,11 +348,11 @@ void OemFWInitialize(void)
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-	u16Ship_LED_Behavior = 0x8000;
+	u16SHIP_LED_Behavior = 0x8000;
 #if (HP_BAT_SHIP_MODE_23C1)
-	u8WMI_Ship_Storage_Status = 0x00;		/* 00h = Ship mode */
+	u8WMI_SHIP_STORAGE_STATUS = 0x00;		/* 00h = Ship mode */
 #else
-	u8WMI_Ship_Storage_Status = 0x01;		/* 01h = Storage mode */
+	u8WMI_SHIP_STORAGE_STATUS = 0x01;		/* 01h = Storage mode */
 #endif
 
 	if ((BRAM[57] != 'Q') || (BRAM[58] != 'C') || (BRAM[59] != 'I'))
@@ -434,8 +434,8 @@ void OemFWInitialize(void)
 
 	if ((u8BAT1_RSOC_L>10) && (u8ShutDown_Cause == SC_ECPWRSWTimeOut))
 	{
-		SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
-		SET_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
+		SET_MASK(u8BAT1_MISC,bat1_force_dischg);
+		SET_MASK(u8BAT1_MISC,pcu_mode_enter);
 		/* handle battery discharging */
 		ProcessBatDischarging();
 		ReloadLearnSetting();
@@ -540,8 +540,8 @@ void ClearPCUVariables(BYTE state)
 
 	if (state)
 	{
-		CLEAR_MASK(u8BAT1_Ctrl1,pcu_mode_run);
-		CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+		CLEAR_MASK(u8BAT1_MISC,pcu_mode_run);
+		CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
 	}
 }
 
@@ -552,9 +552,9 @@ void ClearPCUVariables(BYTE state)
 void SetDefaultVariables(void)
 {
 	/* PWR LED control */
-	u16PwrLed_Flash_Time = 0x0001;
+	u16PWR_LED_Flash_Time = 0x0001;
 	/* BAT LED control */
-	u16BatLed_Flash_Time = 0x0001;
+	u16BAT_LED_Flash_Time = 0x0001;
 
 	if (!Read_LID())
 	{
@@ -588,11 +588,11 @@ void InitOemVariable(void)
 	SET_MASK(u8Sys_Model, usb_charge_en);
 #endif
 	/* 8% Blinking Bat LED */
-	u8BAT1_Low_Cap = HP_Low_battery_level;
+	u8BAT_LOW_CAP = HP_Low_battery_level;
 	/* 6% Reserve cap Can NOT power on level */
-	u8BAT1_Boot_Cap = HP_Reserve_battery_level;
+	u8BAT_BOOT_CAP = HP_Reserve_battery_level;
 	/* 3% S3 Bat Low Wake */
-	u8BAT_S3Wake_Cap = HP_Critical_battery_level;
+	u8BAT_S3WAKE_CAP = HP_Critical_battery_level;
 	u8BAT1_OTP_S5_Time = 0;
 	u8BAT1_OTP_On_Time = 0;
 	u8BAT1_OTP_Off_Time = 0;

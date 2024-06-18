@@ -170,18 +170,18 @@ UINT8 GetIec62368ValidProject(void)
 void HookSetBatOCPLimit(void)
 {
 	/* Default Value */
-	u8Bat_Ocp_Peak = DC3648_Peak;
-	u16Bat_Ocp_HiLimit = DC3648;
-	u16Bat_Ocp_LoLimit = DC3648_R;
+	u8BAT1_OCP_PEAK = DC3648_Peak;
+	u16BAT1_OCP_HiLimit = DC3648;
+	u16BAT1_OCP_LoLimit = DC3648_R;
 
-	if (u16BAT1_DCap >= 3648)
+	if (u16BAT1_DCAP >= 3648)
 	{
 		if ((u8Board_Id == RPL_CPU_RTK_PD_DIS) || (u8Board_Id == RPL_CPU_CC_LOGIC_DIS))
 		{
 			/* Discrete GPU SKU */
-			u8Bat_Ocp_Peak = DC3648_DIS_Peak;
-			u16Bat_Ocp_HiLimit = DC3648_DIS;
-			u16Bat_Ocp_LoLimit = DC3648_DIS_R;
+			u8BAT1_OCP_PEAK = DC3648_DIS_Peak;
+			u16BAT1_OCP_HiLimit = DC3648_DIS;
+			u16BAT1_OCP_LoLimit = DC3648_DIS_R;
 		}
 	}
 }

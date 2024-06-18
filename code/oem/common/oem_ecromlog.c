@@ -243,7 +243,7 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)		// [CHECK
 		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeStartFromCmd << 4) | StorgeStartFromCmd;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_RSOC;
 	}
 	else if (EnterCause == StorgeExitFromRSOC)
 	{
@@ -253,7 +253,7 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)		// [CHECK
 		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + offset] = (StorgeExitFromRSOC << 4) | StorgeExitFromRSOC;
 		SPIBuffer[ECLOG_STORGEMODE_FLG] = 0;
 		SPIBuffer[ECLOG_STORGEMODE_QUENE_IDX] += 1;
-		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_Rsoc;
+		SPIBuffer[ECLOG_STORGEMODE_DATA_IDX + (offset + 1)] = u8BAT1_RSOC;
 	}
 	else
 	{
@@ -291,8 +291,8 @@ void CheckWakeFromBatStorageMode(void)
 					|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter))
 			{
 				/* Block battery charger and wait enter Ship Mode!! */
-				SET_MASK(u8BAT1_Chg_Status,bat_block_charge);		/* for ship mode disable charger */
-				SET_MASK(u8BAT1_Chg_Status,bat_wake_shipmode);
+				SET_MASK(u8BAT1_CHARGE_STATUS,bat_block_charge);		/* for ship mode disable charger */
+				SET_MASK(u8BAT1_CHARGE_STATUS,bat_wake_shipmode);
 				/*
 				 * delay 3s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -312,7 +312,7 @@ void CheckWakeFromBatStorageMode(void)
 				 * Clear signature!!
 				 */
 				SPIBuffer[ECLOG_STORGEMODE_FLG] = 0x00;
-				SET_MASK(u8BAT1_Chg_Status,bat_wake_shipmode);
+				SET_MASK(u8BAT1_CHARGE_STATUS,bat_wake_shipmode);
 				/*
 				 * delay 1s then re enter ship mode if ship mode status did NOT clear!!
 				 */
@@ -324,7 +324,7 @@ void CheckWakeFromBatStorageMode(void)
 				 * It takes 1 second for set wake charge finished to CheckSMBusStatus.
 				 * So the count needs to be reduced 1 second
 				 */
-				u8BAT_Data_Ready_Time = (300-100);
+				u8BAT1_Data_Ready_Time = (300-100);
 			}
 			else
 			{
@@ -577,28 +577,28 @@ void CheckSystemResumeSource(void)		// [CHECKED]
 		 */
 		u8Check_Resume_Ren3--;
 
-		if (IS_MASK_CLEAR(u8BAT1_Chg_Status, bat_wake_shipmode))
+		if (IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_wake_shipmode))
 		{
 #ifdef HP_BAT_STORAGE_MODE
 
 			if (u8Check_Resume_Ren3 == 0)
 			{
-				u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
-				u8BSTG_ReEnter = TRUE;
+				u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
+				u8STORAGE_ReEnter = TRUE;
 			}
 
 			if (Read_ACIN())
 			{
 				/* Check AC Adapter Plug-in */
 				u8Check_Resume_Ren3 = 0;
-				u8BSTG_ReEnter = FALSE;
+				u8STORAGE_ReEnter = FALSE;
 			}
 
 #endif
 		}
 		else
 		{
-			if (IS_MASK_SET(u8BAT1_Chg_Status, bat_block_charge))
+			if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_block_charge))
 			{
 #ifdef HP_BAT_SHIP_MODE
 
@@ -610,8 +610,8 @@ void CheckSystemResumeSource(void)		// [CHECKED]
 					}
 					else
 					{
-						u8Bat_Ship_Step = Bat_Ship_mode_Start;
-						u8BSTG_ReEnter = TRUE;
+						u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
+						u8STORAGE_ReEnter = TRUE;
 						ReadBatteryInformation();
 					}
 				}

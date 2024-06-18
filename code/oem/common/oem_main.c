@@ -549,7 +549,7 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 	//	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 	//	{
 	/* ship mode hotkey */
-	HotkeyBatShipMode(u8BSHP_Control_Hotkey);
+	HotkeyBatShipMode(u8SHP_Control_Hotkey);
 	//	}
 }
 
@@ -990,11 +990,11 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 {
 #if (BAT_CHARGER_SUPPORT)
 
-	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop) || (u8Bat_Ship_Step == Bat_Ship_mode_Fail))
+	if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop) || (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Fail))
 	{
 #ifdef HP_BAT_STORAGE_MODE
 
-		if ((u8Bat_Storage_Ctrl != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
+		if ((u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
 		{
 			;
 		}
@@ -1330,23 +1330,23 @@ void ECAutoMation(void)		// NEED TO CHECK
 #if (HP_BAT_SAFETY_SUPPORT)
 
 				if (IS_MASK_SET(u8BAT1_Safty_Status, SafyChgLock)
-						&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_Rsoc <= 10) || (u16BAT1_Temp >T_SMB_58))))
+						&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_RSOC <= 10) || (u16BAT1_Temp >T_SMB_58))))
 				{
-					if (u8BatLow_LED_Time == 0x00)
+					if (u8BAT_LOW_LED_Time == 0x00)
 					{
-						u8BatLow_LED_Time = 0x0F;
+						u8BAT_LOW_LED_Time = 0x0F;
 					}
 				}
 				else if (IS_MASK_CLEAR(u8BAT1_Safty_Status, SafyChgLock)
-						 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58))))
+						 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58))))
 #else
 				if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
-						&& (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_valid) || (u8BAT1_Rsoc <= u8BAT1_Boot_Cap) || (u16BAT1_Temp > T_SMB_58)))
+						&& (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid) || (u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
-					if (u8BatLow_LED_Time == 0x00)
+					if (u8BAT_LOW_LED_Time == 0x00)
 					{
-						u8BatLow_LED_Time = 0x0F;
+						u8BAT_LOW_LED_Time = 0x0F;
 					}
 				}
 				else
@@ -1361,7 +1361,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 								&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
 								&& IS_MASK_CLEAR(u8Power_Flag1, power_on))
 						{
-							if ((u8BAT1_Rsoc > u8BAT1_Boot_Cap) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+							if ((u8BAT1_RSOC > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 							{
 								Oem_TriggerS5S0();
 							}

@@ -627,7 +627,7 @@ void oem_pd_S5ToS0(void)
 
 	if (System_Pd_type == RTK_PD)
 	{
-		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
+		if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
 				&& (u8BAT1_RSOC_L >= 3))
 		{
 			for (u8_pd_port=0 ; u8_pd_port<PD_PortAll ; u8_pd_port++)
@@ -643,12 +643,12 @@ void oem_pd_S5ToS0(void)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
 #endif //(Sup_EPR_Change)
 #if (TYPEC_PD_TYPE & RTK_PD)
-	
+
 	if (System_Pd_type == RTK_PD)
 	{
 		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 	}
-	
+
 #endif
 }
 
@@ -658,12 +658,12 @@ void oem_pd_S5ToS0(void)
 void oem_pd_S3ToS0(void)
 {
 #if (TYPEC_PD_TYPE & RTK_PD)
-	
+
 	if (System_Pd_type == RTK_PD)
 	{
 		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 	}
-	
+
 #endif
 }
 
@@ -689,12 +689,12 @@ void oem_pd_S0ToS5(void)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
 #endif //(Sup_EPR_Change)
 #if (TYPEC_PD_TYPE & RTK_PD)
-	
+
 	if (System_Pd_type == RTK_PD)
 	{
 		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 	}
-	
+
 #endif
 }
 
@@ -717,12 +717,12 @@ void oem_pd_S0ToS3(void)
 
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
-	
+
 	if (System_Pd_type == RTK_PD)
 	{
 		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 	}
-	
+
 #endif
 }
 

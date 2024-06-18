@@ -56,18 +56,18 @@ void UartMsg_ChgStepFlow()
 void ConfigBATIn(void)
 {
 	/* Set battery in flag */
-	SET_MASK(u8BAT1_Status,bat_in);
+	SET_MASK(u8BAT1_STATUS,bat_in);
 	/* Clear battery valid flag and set after get battery information */
-	CLEAR_MASK(u8BAT1_Ctrl3,bat_valid);
+	CLEAR_MASK(u8BAT1_MISC3,bat1_valid);
 	/* Clear factory flag */
-	CLEAR_MASK(u8BAT1_Ctrl1,mpm_stop_chg);
+	CLEAR_MASK(u8BAT1_MISC,mpm_stop_chg);
 	/* Clear battery in charged flag */
-	CLEAR_MASK(u8BAT1_Chg_Status,bat_incharge);
+	CLEAR_MASK(u8BAT1_CHARGE_STATUS,bat_incharge);
 	/* Exit debug mode */
-	u8BAT1_Ctrl1 &= 0xE1;
+	u8BAT1_MISC &= 0xE1;
 	/* WMI Charger Mode Value */
-	u8WMI_Charge_Mode=0x80;
-	// if (u8BAT_Data_Ready_Time==0)
+	u8WMI_CHARGE_MODE=0x80;
+	// if (u8BAT1_Data_Ready_Time==0)
 	{
 		/* read battery information from SMBus, per 100ms */
 		ReadBatteryInformation();
@@ -88,26 +88,26 @@ void ConfigBATOut(void)
 	u8Mfg_Charge_Flow = 0;
 	/* Reset Factory Battery learning command and set default 66% */
 	u8Mfg_RSOC = 60;
-	CLEAR_MASK(u8BAT1_Ctrl3,bat_valid);
+	CLEAR_MASK(u8BAT1_MISC3,bat1_valid);
 	/* set no battery flag */
-	CLEAR_MASK(u8BAT1_Status,bat_in);
+	CLEAR_MASK(u8BAT1_STATUS,bat_in);
 	/* clear battery destroy flag */
-	CLEAR_MASK(u8BAT1_Status,bat_destroy);;
+	CLEAR_MASK(u8BAT1_STATUS,bat_destroy);;
 	/* S3 Bat Low Wake */
-	CLEAR_MASK(u8BAT1_Status,bat_critical_in_s3);
-	CLEAR_MASK(u8BAT1_State,bat_critical);
-	CLEAR_MASK(u8BAT1_Ctrl1,batlow_wake_on_s3);
+	CLEAR_MASK(u8BAT1_STATUS,bat_critical_in_s3);
+	CLEAR_MASK(u8BAT1_STATE,bat_critical);
+	CLEAR_MASK(u8BAT1_MISC,bat1_low_wake_on_s3);
 	/* clear battery full flag */
-	CLEAR_MASK(u8BAT1_Sta_L,sta_fully_charge);
+	CLEAR_MASK(u8BAT1_STA_L,sta_fully_charge);
 	/* Clear battery low temperature flag */
-	CLEAR_MASK(u8BAT1_Ctrl3,bat_low_temp);
+	CLEAR_MASK(u8BAT1_MISC3,bat1_low_temp);
 #if (HP_BLTE_BEHAVIOR)
-	CLEAR_MASK(u8BAT1_Misc5,BAT_LowTempEnv);
+	CLEAR_MASK(u8BAT1_MISC5,BAT_LowTempEnv);
 #endif
 	u16BAT1_Status = 0;
 	u16BAT1_Temp = 0;
-	u8BAT1_Temp_L = 0;
-	u8BAT1_Temp_H = 0;
+	u8BAT1_TEMP_L = 0;
+	u8BAT1_TEMP_H = 0;
 	u16BAT1_CC = 0;
 	u8BAT1_CC_L = 0;
 	u8BAT1_CC_H = 0;
@@ -115,28 +115,28 @@ void ConfigBATOut(void)
 	u8BAT1_CV_L = 0;
 	u8BAT1_CV_H = 0;
 	u16BAT1_FCC = 0;
-	u16BAT1_DVolt = 0;
-	u16BAT1_DCap = 0;
+	u16BAT1_DVOLT = 0;
+	u16BAT1_DCAP = 0;
 	/* reset battery remaining cap */
 	u16BAT1_RmCap = 0;
-	u8BAT1_RmCap_L = 0;
-	u8BAT1_RmCap_H = 0;
+	u8BAT1_RMCAP_L = 0;
+	u8BAT1_RMCAP_H = 0;
 	/* reset battery current */
 	u16BAT1_Rate = 0;
-	u8BAT1_Rate_L = 0;
-	u8BAT1_Rate_H = 0;
+	u8BAT1_RATE_L = 0;
+	u8BAT1_RATE_H = 0;
 	/* clear battery RSOC */
-	u8BAT1_Rsoc = 0;
-	u8BAT1_Fail_Cause=0;
+	u8BAT1_RSOC = 0;
+	u8BAT1_FAIL_ID=0;
 	U16Cell1_Volt = 0;
 	u16Cell2_Volt = 0;
 	u16Cell3_Volt = 0;
 	u16Cell4_Volt = 0;
 	u16CellOVP_Curr = 0;
 	/* exit debug mode */
-	u8BAT1_Ctrl1 &= 0xE1;
+	u8BAT1_MISC &= 0xE1;
 	/* WMICHG */
-	u8WMI_Charge_Mode=0x80;
+	u8WMI_CHARGE_MODE=0x80;
 	ResetSMBInfoBuff();
 }
 
@@ -182,7 +182,7 @@ void SetBatCSPModeDisable(void)		// [CHECKED] NEED TO CHECK I2C DATA
  */
 void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Command Type 0x56 of Command 1 (Read BIOS Config)
 {
-	if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
 		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_GET_CSP_MODE, &u8BAT1_CSP_Status_L, SMBus_NoPEC))
 		{
@@ -199,9 +199,9 @@ void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Com
 			CLEAR_MASK(u8BAT1_CSP_STA, BCU_BAT_CSP_ACTIVED);
 		}
 
-		if (IS_MASK_SET(u8BAT1_CSP_Status_L, bat_csp_enable) != IS_MASK_SET(u8BAT1_Ctrl3, bat_csp_en))
+		if (IS_MASK_SET(u8BAT1_CSP_Status_L, bat_csp_enable) != IS_MASK_SET(u8BAT1_MISC3, bat1_csp_en))
 		{
-			if (IS_MASK_SET(u8BAT1_Ctrl3, bat_csp_en))
+			if (IS_MASK_SET(u8BAT1_MISC3, bat1_csp_en))
 			{
 				SetBatCSPModeEnable();
 			}
@@ -217,7 +217,7 @@ void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Com
 		u8BAT1_CSP_Status_H = 0;
 		u8BAT1_CSP_STA = 0;
 		u8BAT1_CSP_Debug = 0;
-		u8BAT1_CSP_DataStatus = 0;
+		u8BAT1_CSP_Data_Status = 0;
 	}
 }
 
@@ -232,7 +232,7 @@ void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK I2C DATA AND ECRAM ADDRE
 	{
 		CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
 
-		if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			/*
 			 * Step 1: Write Word Command 0x00 with Word Data 0x0066
@@ -247,27 +247,27 @@ void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK I2C DATA AND ECRAM ADDRE
 				 */
 				CLEAR_MASK(u8BAT1_CSP_Debug, SET_CSP_EXT_INFO_FAIL);
 
-				if (bRSMBusBlock(SmBat_Ch, SMbusRBK, SmBat_Addr, 0x23, &BatCSPExtInfo[0], 28))
+				if (bRSMBusBlock(SmBat_Ch, SMbusRBK, SmBat_Addr, 0x23, &BAT1_CSP_ExtInfo[0], 28))
 				{
 					SET_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_DONE);
 					CLEAR_MASK(u8BAT1_CSP_Debug, GET_CSP_EXT_INFO_FAIL);
-					u8BAT1_CSP_DataStatus = READ_CSP_DATA_DONE;
+					u8BAT1_CSP_Data_Status = READ_CSP_DATA_DONE;
 				}
 				else
 				{
 					SET_MASK(u8BAT1_CSP_Debug, GET_CSP_EXT_INFO_FAIL);
-					u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
+					u8BAT1_CSP_Data_Status = READ_CSP_DATA_FAIL;
 				}
 			}
 			else
 			{
 				SET_MASK(u8BAT1_CSP_Debug, SET_CSP_EXT_INFO_FAIL);
-				u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
+				u8BAT1_CSP_Data_Status = READ_CSP_DATA_FAIL;
 			}
 		}
 		else
 		{
-			u8BAT1_CSP_DataStatus = READ_CSP_DATA_FAIL;
+			u8BAT1_CSP_Data_Status = READ_CSP_DATA_FAIL;
 		}
 	}
 }
@@ -281,7 +281,7 @@ void ClrBatCSPExtInfo(void)
 
 	for (i = 0; i < 28; i++)
 	{
-		BatCSPExtInfo[i] = 0;
+		BAT1_CSP_ExtInfo[i] = 0;
 	}
 
 	CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
@@ -295,24 +295,24 @@ void ClrBatCSPExtInfo(void)
  */
 void Bat1DataManager(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid)
+	if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid)
 			&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
-			&& IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_shipmode))
+			&& IS_MASK_CLEAR(u8BAT1_MISC3, bat1_shipmode))
 	{
 		/* Polling battery data */
-		u8SMBus1_Flag3 |= (F_Bat_Temp+F_Bat_Status+F_Bat_Chg_Curr+F_Bat_Volt+F_Bat_Chg_Volt+F_Bat_Dsg_Volt+F_Bat_Dsg_Cap+F_Bat_Curr);
+		u8SMBus1_Flag3 |= (F_BAT1_Temp+F_BAT1_Status+F_BAT1_Chg_Curr+F_BAT1_Volt+F_BAT1_Chg_Volt+F_BAT1_Dsg_Volt+F_BAT1_Dsg_Cap+F_BAT1_Curr);
 
-		if (u16BAT1_DVolt > BAT_4CELL_VOLT)
+		if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 		{
 			/* design voltage over 14000mV for 4S */
-			u8SMBus1_Flag4 |= (F_Bat_Full_Cap+F_Bat_RSOC+F_Bat_Rem_Cap+F_Bat_Cell1_Volt+F_Bat_Cell2_Volt+F_Bat_Cell3_Volt+F_Bat_Cell4_Volt+F_Bat_Cycle_Count);
+			u8SMBus1_Flag4 |= (F_BAT1_Full_Cap+F_BAT1_RSOC+F_BAT1_Rem_Cap+F_BAT1_Cell1_Volt+F_BAT1_Cell2_Volt+F_BAT1_Cell3_Volt+F_BAT1_Cell4_Volt+F_BAT1_Cycle_Count);
 		}
 		else
 		{
-			u8SMBus1_Flag4 |= (F_Bat_Full_Cap+F_Bat_RSOC+F_Bat_Rem_Cap+F_Bat_Cell1_Volt+F_Bat_Cell2_Volt+F_Bat_Cell3_Volt+F_Bat_Cycle_Count);
+			u8SMBus1_Flag4 |= (F_BAT1_Full_Cap+F_BAT1_RSOC+F_BAT1_Rem_Cap+F_BAT1_Cell1_Volt+F_BAT1_Cell2_Volt+F_BAT1_Cell3_Volt+F_BAT1_Cycle_Count);
 		}
 
-		u8SMBus1_Flag2 |= (F_Bat_Max_Error);
+		u8SMBus1_Flag2 |= (F_BAT1_Max_Error);
 	}
 }
 
@@ -322,15 +322,15 @@ void Bat1DataManager(void)		// [CHECKED]
  */
 void WMI_Bat_2009(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl1, pcu_mode_enter))
+	if (IS_MASK_SET(u8BAT1_MISC, pcu_mode_enter))
 	{
 		/* Enter PCU Mode */
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, pcu_mode_run))
+		if (IS_MASK_CLEAR(u8BAT1_MISC, pcu_mode_run))
 		{
 			/* Run PCU Command */
-			if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (IS_MASK_CLEAR(u8BAT1_Ctrl1, bat1_force_dischg))
+				if (IS_MASK_CLEAR(u8BAT1_MISC, bat1_force_dischg))
 				{
 					/* PCU Force Discharge command */
 					Adp150_OUT();
@@ -344,14 +344,14 @@ void WMI_Bat_2009(void)		// [CHECKED]
 					SetBatDisChgPin();
 				}
 
-				SET_MASK(u8BAT1_Ctrl1, pcu_mode_run);
+				SET_MASK(u8BAT1_MISC, pcu_mode_run);
 			}
 			else
 			{
 				/* Clear PCU Flag */
-				CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
-				CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_run);
-				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+				CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
+				CLEAR_MASK(u8BAT1_MISC, pcu_mode_run);
+				CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
 			}
 		}
 	}
@@ -369,7 +369,7 @@ void CheckBatShipComplete(void)		// [CHECKED]
 
 		if ((u8BSHP_WaitFinish == 0) && (SystemIsS5))
 		{
-			CLEAR_MASK(u8BAT1_Status,bat_in);
+			CLEAR_MASK(u8BAT1_STATUS,bat_in);
 			(bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr,C_RC_ALARM, &Test_RAM1, 0)) ;
 		}
 
@@ -382,15 +382,15 @@ void CheckBatShipComplete(void)		// [CHECKED]
  */
 void ProcessMfgAutocharge(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
 	{
-		if (u8BAT1_Rsoc < (u8Mfg_RSOC & 0x7F))
+		if (u8BAT1_RSOC < (u8Mfg_RSOC & 0x7F))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
 			Adp150_IN();
 			/* Set charging flag for OS */
-			SET_MASK(u8BAT1_State, bat_charging);
-			SET_MASK(u8BAT1_Chg_Status, bat_incharge);
+			SET_MASK(u8BAT1_STATE, bat_charging);
+			SET_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
 			SetFastChargeControl();
 			CheckTimerProtect();
 			CheckFastChrgVoltage();
@@ -399,9 +399,9 @@ void ProcessMfgAutocharge(void)		// [CHECKED]
 			/* Set bit4 = charge */
 			u8Mfg_Charge_Flow |= 0x10;
 		}
-		else if (u8BAT1_Rsoc > (u8Mfg_RSOC & 0x7F))
+		else if (u8BAT1_RSOC > (u8Mfg_RSOC & 0x7F))
 		{
-			SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			SET_MASK(u8BAT1_MISC, bat1_force_dischg);
 			Adp150_OUT();
 			/* handle battery discharging */
 			ProcessBatDischarging();
@@ -410,9 +410,9 @@ void ProcessMfgAutocharge(void)		// [CHECKED]
 			/* Set bit5 = discharge */
 			u8Mfg_Charge_Flow |= 0x20;
 		}
-		else if (u8BAT1_Rsoc == (u8Mfg_RSOC & 0x7F))
+		else if (u8BAT1_RSOC == (u8Mfg_RSOC & 0x7F))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
 			Adp150_IN();
 			TurnOffChgBAT1();
 			/* Reset Mfg charge mode */
@@ -439,7 +439,7 @@ void CheckCellOVP(void)
 	UINT8 temp;
 	UINT16 wBatCV_temp;
 
-	if (u16BAT1_DVolt > BAT_4CELL_VOLT)
+	if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 	{
 		/*
 		 * design voltage over 14000mV for 4S
@@ -506,12 +506,12 @@ void ProcessBatDischarging(void)		// [CHECKED]
 	/*
 	 * Process battery discharging
 	 */
-	if (IS_MASK_CLEAR(u8BAT1_State, bat_discharging) && IS_MASK_SET(u8BAT1_Status, bat_in))
+	if (IS_MASK_CLEAR(u8BAT1_STATE, bat_discharging) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 	{
 		/* if not in discharging */
 		TurnOffChgBAT1();
 		/* set battery discharging flag */
-		SET_MASK(u8BAT1_State, bat_discharging);
+		SET_MASK(u8BAT1_STATE, bat_discharging);
 	}
 	else
 	{
@@ -524,7 +524,7 @@ void ProcessBatDischarging(void)		// [CHECKED]
 		GpuDynamicBoostHandle();
 #endif
 
-		if (IS_MASK_CLEAR(u8BAT1_Ctrl1, batlow_wake_on_s3))
+		if (IS_MASK_CLEAR(u8BAT1_MISC, bat1_low_wake_on_s3))
 		{
 			/* S3 Bat Low Wake */
 			BatLowWakeUp();
@@ -543,11 +543,11 @@ void ProcessBatDischarging(void)		// [CHECKED]
  */
 void BatLowWakeUp(void)		// [CHCECKED]
 {
-	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap)
+	if ((u8BAT1_RSOC <= u8BAT_S3WAKE_CAP)
 			&& (SystemIsS3)
-			&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
-		if ((--u8BAT_S3Wake_Time) == 0)
+		if ((--u8BAT1_S3WAKE_Time) == 0)
 		{
 			if (SystemIsS3)
 			{
@@ -563,19 +563,19 @@ void BatLowWakeUp(void)		// [CHCECKED]
 			}
 
 			u8BAT1_S3Wake_Delay_Time = 15;
-			SET_MASK(u8BAT1_Ctrl1, batlow_wake_on_s3);
+			SET_MASK(u8BAT1_MISC, bat1_low_wake_on_s3);
 			/* Report battery Critical to OS */
-			SET_MASK(u8BAT1_State, bat_critical);
+			SET_MASK(u8BAT1_STATE, bat_critical);
 			/* For BIOS recognize S3 Critical Low */
-			SET_MASK(u8BAT1_Status, bat_critical_in_s3);
+			SET_MASK(u8BAT1_STATUS, bat_critical_in_s3);
 			/* reload debounce timer */
-			u8BAT_S3Wake_Time = 10;
+			u8BAT1_S3WAKE_Time = 10;
 		}
 	}
 	else
 	{
-		u8BAT_S3Wake_Time = 10;
-		CLEAR_MASK(u8BAT1_Ctrl1, batlow_wake_on_s3);
+		u8BAT1_S3WAKE_Time = 10;
+		CLEAR_MASK(u8BAT1_MISC, bat1_low_wake_on_s3);
 	}
 }
 
@@ -585,10 +585,10 @@ void BatLowWakeUp(void)		// [CHCECKED]
  */
 void CheckSMBusStatus(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+	if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
 		/* battery gauge is working, enter precharge and type ready */
-		if (IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge))
+		if (IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge))
 		{
 			Transfer2TerminateChrg();
 		}
@@ -597,8 +597,8 @@ void CheckSMBusStatus(void)		// [CHECKED]
 			SetChargerFlowState(WaitingCharge);
 			u8BAT1_Full_Time = 0;
 			/* set charging flag for OS */
-			SET_MASK(u8BAT1_State, bat_charging);
-			SET_MASK(u8BAT1_Chg_Status, bat_incharge);
+			SET_MASK(u8BAT1_STATE, bat_charging);
+			SET_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
 			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 			WakeUpChargeBattery();
 		}
@@ -620,7 +620,7 @@ void CheckSMBusStatus(void)		// [CHECKED]
 		else
 #endif
 		{
-			if (IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_valid) && (u16Charge_Time == 30))
+			if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid) && (u16Charge_Time == 30))
 			{
 				/* Count 30 Sec */
 				/* To make sure charge currnet return to 256 mA after 30 sec */
@@ -648,7 +648,7 @@ void Transfer2FastCharge(void)		// [CHECKED]
 void Transfer2TerminateChrg(void)		// [CHECKED]
 {
 	/* no charging flag for OS */
-	CLEAR_MASK(u8BAT1_State, bat_charging);
+	CLEAR_MASK(u8BAT1_STATE, bat_charging);
 	/* switch to terminate charge step */
 	SetChargerFlowState(TerminateChrg);
 	DisableCharger();
@@ -661,20 +661,20 @@ void Transfer2TerminateChrg(void)		// [CHECKED]
  */
 void CheckBatteryRSOC(void)		// [CHECKED]
 {
-	if (u8RSOC_Chg_High_Limit)
+	if (u8BAT1_RSOC_Chg_HiLimit)
 	{
 		if (IS_MASK_CLEAR(u8HP_Sys_Flag, HP_FullyCharged))
 		{
-			if (u8BAT1_Rsoc >= u8RSOC_Chg_High_Limit)
+			if (u8BAT1_RSOC >= u8BAT1_RSOC_Chg_HiLimit)
 			{
-				if (u8RSOC_Chg_High_Limit != 100)
+				if (u8BAT1_RSOC_Chg_HiLimit != 100)
 				{
 					SET_MASK(u8HP_Sys_Flag, HP_FullyCharged);
 					Transfer2TerminateChrg();
 				}
 			}
 		}
-		else if (u8BAT1_Rsoc < u8RSOC_Chg_Low_Limit)
+		else if (u8BAT1_RSOC < u8BAT1_RSOC_Chg_LoLimit)
 		{
 			CLEAR_MASK(u8HP_Sys_Flag, HP_FullyCharged);
 		}
@@ -694,14 +694,14 @@ void CheckBatteryRSOC(void)		// [CHECKED]
  */
 void ReChargeBattery(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8BAT1_Chg_Status, bat_recharge))
+	if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_recharge))
 	{
 		u8ReCharger_Time++;
 
 		if (u8ReCharger_Time > T_BAT_RECHG_TIME)
 		{
 			u8ReCharger_Time = 0;
-			CLEAR_MASK(u8BAT1_Chg_Status, bat_recharge);
+			CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_recharge);
 			BAT_RamDebug(0xCC);
 			BAT_RamDebug(0xCC);
 		}
@@ -714,10 +714,10 @@ void ReChargeBattery(void)		// [CHECKED]
 void TurnOffChgBAT1(void)		// [CHECKED]
 {
 	/* Clr all charging flags, and setting pins */
-	CLEAR_MASK(u8BAT1_State, bat_charging);
+	CLEAR_MASK(u8BAT1_STATE, bat_charging);
 	/* clear battery discharging flag */
-	CLEAR_MASK(u8BAT1_State, bat_discharging);
-	CLEAR_MASK(u8BAT1_Chg_Status, bat_incharge);
+	CLEAR_MASK(u8BAT1_STATE, bat_discharging);
+	CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
 	DisableCharger();
 }
 
@@ -726,14 +726,14 @@ void TurnOffChgBAT1(void)		// [CHECKED]
  */
 void BatIdentifyDoneMethod(void)		// [CHECKED]
 {
-	SET_MASK(u8BAT1_Ctrl3, bat_valid);
+	SET_MASK(u8BAT1_MISC3, bat1_valid);
 	/* ship mode for SMBus error */
-	CLEAR_MASK(u8BAT1_Status, bat_shipmode_error);
+	CLEAR_MASK(u8BAT1_STATUS, bat_shipmode_error);
 	/* set OTP default to 55'C (2732+550) New battery OTP */
 	u16BAT1_OTP = T_SMB_55;
 	SetBatOCPLimit();
 
-	if (u16BAT1_DVolt > BAT_4CELL_VOLT)
+	if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 	{
 		/* design voltage > 14000mV for 4S2P */
 		/* 17.8V pre-cell 4.45V */
@@ -760,30 +760,30 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
  */
 void CheckBatteryCounterfeit(void)		// [CHECKED]
 {
-	if ((BAT1_MName[9] == '-')
-			&& (BAT1_MName[10] == 'A')
-			&& (BAT1_MName[11] == 0x00)
-			&& (BAT1_MName[12] == 0x00)
-			&& (BAT1_MName[13] == 0x00)
-			&& (BAT1_MName[14] == 0x00)
-			&& (BAT1_MName[15] == 0x00))
+	if ((BAT1_MNAME[9] == '-')
+			&& (BAT1_MNAME[10] == 'A')
+			&& (BAT1_MNAME[11] == 0x00)
+			&& (BAT1_MNAME[12] == 0x00)
+			&& (BAT1_MNAME[13] == 0x00)
+			&& (BAT1_MNAME[14] == 0x00)
+			&& (BAT1_MNAME[15] == 0x00))
 	{
-		SET_MASK(u8BAT1_Ctrl3, bat_manufactor_name);
+		SET_MASK(u8BAT1_MISC3, bat1_manufactor_name);
 	}
 	else
 	{
-		CLEAR_MASK(u8BAT1_Ctrl3, bat_manufactor_name);
+		CLEAR_MASK(u8BAT1_MISC3, bat1_manufactor_name);
 	}
 
-	if ((BAT1_CTLabel[00] == '6')
-			&& (BAT1_CTLabel[14] == 0x00)
-			&& (BAT1_CTLabel[15] == 0x01))
+	if ((BAT1_CT_LABEL[00] == '6')
+			&& (BAT1_CT_LABEL[14] == 0x00)
+			&& (BAT1_CT_LABEL[15] == 0x01))
 	{
-		SET_MASK(u8BAT1_Ctrl3, bat_hp_ct_label);
+		SET_MASK(u8BAT1_MISC3, bat1_hp_ct_label);
 	}
 	else
 	{
-		CLEAR_MASK(u8BAT1_Ctrl3, bat_hp_ct_label);
+		CLEAR_MASK(u8BAT1_MISC3, bat1_hp_ct_label);
 	}
 }
 #endif
@@ -804,29 +804,29 @@ void ReadBatteryInformation(void)		// [CHECKED]
 	u8BAT1_Id_Time = 100;
 	/* table index=0x00 */
 	u8BAT1_Id_Data_Index = 0x00;
-	u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
+	u8BAT1_Id_Read_Step = BAT_ID_SET_READ;
 }
 
 const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
 {
-	{F_Bat_Status,			&u8SMBus1_Flag3},
-	{F_Bat_Temp,			&u8SMBus1_Flag3},
-	{F_Bat_RSOC,			&u8SMBus1_Flag4},
-	{F_Bat_Dsg_Volt,		&u8SMBus1_Flag3},
-	{F_Bat_Dsg_Cap,			&u8SMBus1_Flag3},
-	{F_Bat_Rem_Cap,			&u8SMBus1_Flag4},
-	{F_Bat_Full_Cap,		&u8SMBus1_Flag4},
-	{F_Bat_Chg_Curr,		&u8SMBus1_Flag3},
-	{F_Bat_Chg_Volt,		&u8SMBus1_Flag3},
-	{F_Bat_Max_Error,		&u8SMBus1_Flag2},
-	{F_Bat_Cycle_Count,		&u8SMBus1_Flag4},
-	{F_Bat_Date,			&u8SMBus1_Flag2},
-	{F_Bat_Spec,			&u8SMBus1_Flag2},
-	{F_Bat_Chem,			&u8SMBus1_Flag2},
-	{F_Bat_Dev_Name,		&u8SMBus1_Flag2},
-	{F_Bat_CT_Label,		&u8SMBus1_Flag2},
-	{F_Bat_Mfg_Name,		&u8SMBus1_Flag2},
-	{F_Bat_SN,				&u8SMBus1_Flag2}
+	{F_BAT1_Status,			&u8SMBus1_Flag3},
+	{F_BAT1_Temp,			&u8SMBus1_Flag3},
+	{F_BAT1_RSOC,			&u8SMBus1_Flag4},
+	{F_BAT1_Dsg_Volt,		&u8SMBus1_Flag3},
+	{F_BAT1_Dsg_Cap,			&u8SMBus1_Flag3},
+	{F_BAT1_Rem_Cap,			&u8SMBus1_Flag4},
+	{F_BAT1_Full_Cap,		&u8SMBus1_Flag4},
+	{F_BAT1_Chg_Curr,		&u8SMBus1_Flag3},
+	{F_BAT1_Chg_Volt,		&u8SMBus1_Flag3},
+	{F_BAT1_Max_Error,		&u8SMBus1_Flag2},
+	{F_BAT1_Cycle_Count,		&u8SMBus1_Flag4},
+	{F_BAT1_Date,			&u8SMBus1_Flag2},
+	{F_BAT1_Spec,			&u8SMBus1_Flag2},
+	{F_BAT1_Chem,			&u8SMBus1_Flag2},
+	{F_BAT1_Dev_Name,		&u8SMBus1_Flag2},
+	{F_BAT1_CT_Label,		&u8SMBus1_Flag2},
+	{F_BAT1_Mfg_Name,		&u8SMBus1_Flag2},
+	{F_BAT1_SN,				&u8SMBus1_Flag2}
 };
 
 /*
@@ -848,16 +848,16 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 	}
 	else
 	{
-		if (u8BAT_Data_Ready_Time != 0)
+		if (u8BAT1_Data_Ready_Time != 0)
 		{
-			u8BAT_Data_Ready_Time--;
+			u8BAT1_Data_Ready_Time--;
 			return;
 		}
 	}
 
 	tbl_len = (sizeof(BAT1_ID_RDWD_TBL) / sizeof(POLL_BAT_STEP));
 
-	switch (u8BAT1_Id_Rd_Step)
+	switch (u8BAT1_Id_Read_Step)
 	{
 	case BAT_ID_SET_READ:
 		for (idx = 0; idx < tbl_len; idx++)
@@ -865,7 +865,7 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 			SET_MASK(*BAT1_ID_RDWD_TBL[idx].ConditionVar, BAT1_ID_RDWD_TBL[idx].Conditionflag);
 		}
 
-		u8BAT1_Id_Rd_Step = BAT_ID_READ_COMPLETE;
+		u8BAT1_Id_Read_Step = BAT_ID_READ_COMPLETE;
 		break;
 
 	case BAT_ID_READ_COMPLETE:
@@ -879,30 +879,30 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 
 		if (idx == tbl_len)
 		{
-			u8BAT1_Id_Rd_Step = BAT_ID_READ_VALID;
+			u8BAT1_Id_Read_Step = BAT_ID_READ_VALID;
 		}
 
 		break;
 
 	case BAT_ID_READ_VALID:
-		if (IS_MASK_SET(u8BAT1_Sta_L, sta_initialized))
+		if (IS_MASK_SET(u8BAT1_STA_L, sta_initialized))
 		{
 			BatIdentifyDoneMethod();
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
 			CheckBatteryCounterfeit();
 #endif
-			u8BAT1_Id_Rd_Step = BAT_ID_READ_DONE;
+			u8BAT1_Id_Read_Step = BAT_ID_READ_DONE;
 		}
 		else
 		{
-			u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
+			u8BAT1_Id_Read_Step = BAT_ID_SET_READ;
 		}
 
 		break;
 
 	case BAT_ID_READ_DONE:
 		u8BAT1_Id_Task_Flag = 0xDD;
-		u8BAT1_Id_Rd_Step = BAT_ID_SET_READ;
+		u8BAT1_Id_Read_Step = BAT_ID_SET_READ;
 		break;
 
 	default:
@@ -934,33 +934,33 @@ void PollBat1IdentifyData(void)		// [CHECKED]
  */
 void BatteryDischargeMethod(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Power_Flag1, power_on) && IS_BIT_SET(u8BAT1_Ctrl3, bat_valid))
+	if (IS_MASK_SET(u8Power_Flag1, power_on) && IS_BIT_SET(u8BAT1_MISC3, bat1_valid))
 	{
 		/* assume not in low state */
-		CLEAR_MASK(u8BAT1_Status, bat_low);
+		CLEAR_MASK(u8BAT1_STATUS, bat_low);
 
-		if ((u8BAT1_Rsoc <= u8BAT1_Low_Cap) && ((++u8Bat_Low_Time) > 10) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+		if ((u8BAT1_RSOC <= u8BAT_LOW_CAP) && ((++u8BAT1_LOW_TIMER) > 10) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 		{
 			/* set battery low flag */
-			SET_MASK(u8BAT1_Status, bat_low);
+			SET_MASK(u8BAT1_STATUS, bat_low);
 
-			if (u8BAT1_Warn_Cap != u8BAT1_Rsoc)
+			if (u8BAT_WARN_CAP != u8BAT1_RSOC)
 			{
-				u8BAT1_Warn_Cap = u8BAT1_Rsoc;
+				u8BAT_WARN_CAP = u8BAT1_RSOC;
 				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 
-				if (u8BAT1_Rsoc <= u8BAT_S3Wake_Cap)
+				if (u8BAT1_RSOC <= u8BAT_S3WAKE_CAP)
 				{
 					/* Bat Low Level of Small Memory */
-					SET_MASK(u8BAT1_State, bat_critical);
+					SET_MASK(u8BAT1_STATE, bat_critical);
 				}
 			}
 		}
 	}
 	else
 	{
-		u8Bat_Low_Time = 0;
-		u8BAT1_Warn_Cap = u8BAT1_Low_Cap;
+		u8BAT1_LOW_TIMER = 0;
+		u8BAT_WARN_CAP = u8BAT_LOW_CAP;
 	}
 }
 
@@ -969,31 +969,31 @@ void BatteryDischargeMethod(void)		// [CHECKED]
  */
 void BatteryCriticalLowMethod(void)		// [CHECKED]
 {
-	if ((u8BAT1_Rsoc <= u8BAT_S3Wake_Cap) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+	if ((u8BAT1_RSOC <= u8BAT_S3WAKE_CAP) && IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
 	{
-		if (u8BAT1_Rsoc == u8BAT_S3Wake_Cap)
+		if (u8BAT1_RSOC == u8BAT_S3WAKE_CAP)
 		{
-			SET_MASK(u8Bat_Critical_Action, Reach_low_0);
+			SET_MASK(u8BAT1_Critical_Action, Reach_low_0);
 		}
 
-		if (u8BAT1_Rsoc == (u8BAT_S3Wake_Cap-1))
+		if (u8BAT1_RSOC == (u8BAT_S3WAKE_CAP-1))
 		{
-			SET_MASK(u8Bat_Critical_Action, Reach_low_1);
+			SET_MASK(u8BAT1_Critical_Action, Reach_low_1);
 		}
 
-		if (u8BAT1_Rsoc == (u8BAT_S3Wake_Cap-2))
+		if (u8BAT1_RSOC == (u8BAT_S3WAKE_CAP-2))
 		{
-			SET_MASK(u8Bat_Critical_Action, Reach_low_2);
+			SET_MASK(u8BAT1_Critical_Action, Reach_low_2);
 		}
 
-		if ((u8BAT1_Rsoc <= (u8BAT_S3Wake_Cap-1))
-				&& (IS_MASK_SET(u8Bat_Critical_Action, Reach_low_0)
-					|| IS_MASK_SET(u8Bat_Critical_Action, Reach_low_1)
-					|| IS_MASK_SET(u8Bat_Critical_Action, Reach_low_2)))
+		if ((u8BAT1_RSOC <= (u8BAT_S3WAKE_CAP-1))
+				&& (IS_MASK_SET(u8BAT1_Critical_Action, Reach_low_0)
+					|| IS_MASK_SET(u8BAT1_Critical_Action, Reach_low_1)
+					|| IS_MASK_SET(u8BAT1_Critical_Action, Reach_low_2)))
 		{
-			if (u8BAT_Critical_Time <= T_BAT_CRT_LOW_TIME)
+			if (u8BAT1_Critical_Time <= T_BAT_CRT_LOW_TIME)
 			{
-				u8BAT_Critical_Time++;
+				u8BAT1_Critical_Time++;
 			}
 		}
 	}
@@ -1034,7 +1034,7 @@ void SetBatDisChgPin(void)		// [CHECKED]
 		/* 45W adapter switch to battery mode */
 		if (IS_MASK_SET(u8Power_Flag1, power_on))
 		{
-			SET_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			SET_MASK(u8BAT1_MISC, bat1_force_dischg);
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && (TYPEC_PD_CHARGER))
 
 			switch (System_Pd_type)
@@ -1062,21 +1062,21 @@ void SetBatDisChgPin(void)		// [CHECKED]
 	else
 	{
 		if (IS_MASK_SET(u8Power_Flag1, power_on)
-				&& IS_MASK_SET(u8BAT1_Ctrl1, bat1_force_dischg)
+				&& IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg)
 				&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
-				&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+				&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
 		}
-		else if (IS_MASK_SET(u8BAT1_Ctrl3, bat_valid)
+		else if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid)
 				 && IS_MASK_SET(u8PsTime_Status, PS_DisableAdapter))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
 		}
 		else if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
-				 && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+				 && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			ReloadLearnSetting();
 			SetDischargePin(TRUE);
@@ -1089,15 +1089,15 @@ void SetBatDisChgPin(void)		// [CHECKED]
 		/*
 		 * when battery below 1% EC will reset force discharge mode
 		 */
-		if ((u8BAT1_Rsoc < 0x01)
+		if ((u8BAT1_RSOC < 0x01)
 				&& (u16BAT1_RmCap < 0x0100)
 				&& IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
-			CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
 			Adp150_IN();
-			CLEAR_MASK(u8BAT1_State,bat_critical);
-			CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
-			CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_run);
+			CLEAR_MASK(u8BAT1_STATE,bat_critical);
+			CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
+			CLEAR_MASK(u8BAT1_MISC, pcu_mode_run);
 		}
 	}
 }
@@ -1120,8 +1120,8 @@ void SetBatDisChgPin(void)		// [CHECKED]
 void SetBatteryFail(UINT8 FailID)		// NEED TO CHECK
 {
 	SetChargerFlowState(TerminateChrg);
-	SET_MASK(u8BAT1_Status, bat_destroy);;
-	u8BAT1_Fail_Cause = FailID;
+	SET_MASK(u8BAT1_STATUS, bat_destroy);;
+	u8BAT1_FAIL_ID = FailID;
 
 	if (u8BAT1_Id_Task_Flag != 0xDD)
 	{
@@ -1138,7 +1138,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 	{
 		if ((++u8BAT1_OTP_On_Time) >= T_BAT_OTP_LIMIT)
 		{
-			SET_MASK(u8BAT1_Ctrl3,bat_otp);
+			SET_MASK(u8BAT1_MISC3,bat1_otp);
 			u8BAT1_OTP_On_Time = 0;
 #if (BAT_OTP_PSTATE_SUPPORT)
 			/* G3S power team requirement : When battery otp occur
@@ -1185,7 +1185,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
  */
 void CheckBatOTPOff(void)
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_otp))
+	if (IS_MASK_SET(u8BAT1_MISC3,bat1_otp))
 	{
 		wTemp1 = T_SMB_54;
 
@@ -1209,7 +1209,7 @@ void CheckBatOTPOff(void)
 					}
 
 #endif
-					CLEAR_MASK(u8BAT1_Ctrl3, bat_otp);
+					CLEAR_MASK(u8BAT1_MISC3, bat1_otp);
 				}
 				else
 				{
@@ -1218,7 +1218,7 @@ void CheckBatOTPOff(void)
 
 				u8BAT1_OTP_Off_Time=0;
 #else
-				CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
+				CLEAR_MASK(u8BAT1_MISC3,bat1_otp);
 				u16BAT1_OTP = T_SMB_55;
 				u8Throttle_Cause = throttle_bat_otp_off;
 				DisableDCAPUProcHot();
@@ -1241,7 +1241,7 @@ void CheckBatOTPOff(void)
  */
 void DischargeBatOTP(void)		// NEED TO CHECK
 {
-	if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid) && IS_MASK_SET(u8Power_Flag1,power_on))
+	if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid) && IS_MASK_SET(u8Power_Flag1,power_on))
 	{
 #if (PLATFORM_ID == AMD_PLATFORM)
 		CheckBatOTPOn(u8DPLX_BatOtp_Now,u8DPLX_BatOtp_Max);
@@ -1268,7 +1268,7 @@ void DischargeBatOTP(void)		// NEED TO CHECK
 	else
 	{
 		/* power off and battery not ready */
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_otp);
+		CLEAR_MASK(u8BAT1_MISC3,bat1_otp);
 		u16BAT1_OTP = T_SMB_55;
 	}
 }
@@ -1287,11 +1287,11 @@ void DischargeBatOTP(void)		// NEED TO CHECK
 void SetBatLowLevel(void)		// [CHECKED]
 {
 	/* 8% Blinking Bat LED */
-	u8BAT1_Low_Cap = HP_Low_battery_level;
+	u8BAT_LOW_CAP = HP_Low_battery_level;
 	/* 6% Reserve cap Can NOT power on level */
-	u8BAT1_Boot_Cap = HP_Reserve_battery_level;
+	u8BAT_BOOT_CAP = HP_Reserve_battery_level;
 	/* 3% S3 Bat Low Wake */
-	u8BAT_S3Wake_Cap = HP_Critical_battery_level;
+	u8BAT_S3WAKE_CAP = HP_Critical_battery_level;
 }
 
 /*
@@ -1299,9 +1299,9 @@ void SetBatLowLevel(void)		// [CHECKED]
  */
 void ResetWMIChargeControl(void)
 {
-	if (u8WMI_Charge_Mode!=0x80)
+	if (u8WMI_CHARGE_MODE!=0x80)
 	{
-		u8WMI_Charge_Mode = 0x40;
+		u8WMI_CHARGE_MODE = 0x40;
 	}
 }
 
@@ -1318,7 +1318,7 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 		/* set charge currnt to 0 when NVDC mode need disable hybrid power!! */
 		u16SBC_Charge_Current = 0;
 	}
-	else if (SystemIsS0 && (IS_MASK_SET(u8Sys_Ctrl2, cpu_prochot) || IS_MASK_SET(u8BAT1_Chg_Status, bat_recharge)))
+	else if (SystemIsS0 && (IS_MASK_SET(u8Sys_Ctrl2, cpu_prochot) || IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_recharge)))
 	{
 		/* set charge current to 128mA when OCP occurred. */
 		u16SBC_Charge_Current = CURR_CHG_128;
@@ -1445,13 +1445,13 @@ const sGetSelState code asGetSelState[]=
 {
 	//{BIT4,  &SELECTOR_STATE2,   abat_inUSE,         &ABAT_MISC      },
 	//{BIT5,  &SELECTOR_STATE2,   bbat_inUSE,         &BBAT_MISC      },
-	{BIT5,  &SELECTOR_STATE2,   bat_in,        	&u8BAT1_Status },
-	{BIT0,  &SELECTOR_STATE2,   bat_discharging,    &u8BAT1_State     },
+	{BIT5,  &SELECTOR_STATE2,   bat_in,        	&u8BAT1_STATUS },
+	{BIT0,  &SELECTOR_STATE2,   bat_discharging,    &u8BAT1_STATE     },
 	{BIT1,  &SELECTOR_STATE2,   bbat_dischg,        &BBAT_STATUS    },
 
-	{BIT4,  &SELECTOR_STATE1,   bat1_force_dischg,        &u8BAT1_Ctrl1      },
+	{BIT4,  &SELECTOR_STATE1,   bat1_force_dischg,        &u8BAT1_MISC      },
 	//{BIT5,  &SELECTOR_STATE1,   force_chgB,         &BBAT_MISC      },
-	{BIT0,  &SELECTOR_STATE1,   bat_in,        	&u8BAT1_Status },
+	{BIT0,  &SELECTOR_STATE1,   bat_in,        	&u8BAT1_STATUS },
 	{BIT1,  &SELECTOR_STATE1,   bbat_in,            &BBAT_STATUS    }
 };
 
@@ -1478,7 +1478,7 @@ void GetSelectorState(void)
 		ITempB01++;
 	}
 
-	if (IS_MASK_SET(u8BAT1_Chg_Status,bat_incharge))
+	if (IS_MASK_SET(u8BAT1_CHARGE_STATUS,bat_incharge))
 	{
 		SELECTOR_STATE2^=0x0F;
 	}
@@ -1502,10 +1502,10 @@ void GetSelectorState(void)
 const sMBatState  asMBatState[]=
 {
 	{BIT0,  adapter_in,        		&u8Power_Flag1        	},
-	{BIT1,  bat_in,          		&u8BAT1_Status     	},
-	{BIT2,  bat_incharge,      	&u8BAT1_Chg_Status 	},
-	{BIT3,  bat_discharging, 		&u8BAT1_State      	},
-	{BIT5,  bat_low,         		&u8BAT1_Status     	},
+	{BIT1,  bat_in,          		&u8BAT1_STATUS     	},
+	{BIT2,  bat_incharge,      	&u8BAT1_CHARGE_STATUS 	},
+	{BIT3,  bat_discharging, 		&u8BAT1_STATE      	},
+	{BIT5,  bat_low,         		&u8BAT1_STATUS     	},
 };
 
 /*
@@ -1545,10 +1545,10 @@ void BatLowShutdown(void)		// [CHECKED]
 		/* Pre-clear shutdown flag. */
 		checkshutdown = 0x00;
 
-		if ((u8BAT1_Rsoc == 0x00) && IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+		if ((u8BAT1_RSOC == 0x00) && IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 		{
 			/* DC mode and RSOC ==0 */
-			if ((u16BAT1_RmCap < 20) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+			if ((u16BAT1_RmCap < 20) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
 				/* battery remaining capacity < 50mAh */
 				checkshutdown = 0x01;
@@ -1633,7 +1633,7 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_MAX_ERR: 	/* 0x0C 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = *(UINT16 *)&BAT1_MaxErr;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = *(UINT16 *)&BAT1_MAXERR;
 		break;
 
 	case C_RMCAP:   	/* 0x0F 2bytes */
@@ -1657,15 +1657,15 @@ void ProcBatInfo(UINT8 cmd)
 		break;
 
 	case C_CYCLE:       /* 0x17 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_Cycle;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_CYCLE;
 		break;
 
 	case C_DCAP:        /* 0x18 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_DCap;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_DCAP;
 		break;
 
 	case C_DVOLT:       /* 0x19 2bytes */
-		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_DVolt;
+		(*(UINT16 *)uACPI_EC_SMBus.SMB_DATA) = u16BAT1_DVOLT;
 		break;
 
 	case C_SPEC: 		/* 0x1A 2bytes */
@@ -1722,7 +1722,7 @@ void ProcBatInfo(UINT8 cmd)
 	}
 
 	/* Data ready to use, and clear to inform bios to get information. */
-	u8BAT1_Info_Cmd = 0;
+	u8BAT1_INFO_CMD = 0;
 }
 
 /*
@@ -1732,8 +1732,8 @@ void Hook_AB_Bat1Information(void)
 {
 	/* reset buffer */
 	ResetBatDataBuff();
-	/* read bat data by u8BAT1_Info_Cmd */
-	ProcBatInfo(u8BAT1_Info_Cmd);
+	/* read bat data by u8BAT1_INFO_CMD */
+	ProcBatInfo(u8BAT1_INFO_CMD);
 }
 #endif /* (EC_HP_WMI07_SUPPORT) */
 
@@ -1742,9 +1742,9 @@ void Hook_AB_Bat1Information(void)
  */
 void OCPSetChargeCurrent(void)
 {
-	if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	{
-		if (IS_MASK_CLEAR(u8BAT1_Sta_L,sta_fully_charge))
+		if (IS_MASK_CLEAR(u8BAT1_STA_L,sta_fully_charge))
 		{
 			/* set charge current to 128mA immediatly. */
 			NormalChargeBattery();
@@ -1757,7 +1757,7 @@ void OCPSetChargeCurrent(void)
  */
 void SetBatFailCounter(void)
 {
-	if (IS_MASK_CLEAR(u8BAT1_Status,bat_shipmode_error) && (u8BAT_Data_Ready_Time==0) && (u8BSHP_WaitFinish==0))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_shipmode_error) && (u8BAT1_Data_Ready_Time==0) && (u8BSHP_WaitFinish==0))
 	{
 		if (++u8BAT1_Fail_Count >= T_BAT_FAIL_LIMIT)
 		{
@@ -1775,15 +1775,15 @@ void BatteryLowEvent(void)
 {
 	if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
 	{
-		if (u8ROSC_Low==0)
+		if (u8BAT1_ROSC_Low==0)
 		{
-			u8ROSC_Low = u8BAT1_Low_Cap;
+			u8BAT1_ROSC_Low = u8BAT_LOW_CAP;
 		}
 
-		if (u8BAT1_Rsoc < u8ROSC_Low)
+		if (u8BAT1_RSOC < u8BAT1_ROSC_Low)
 		{
 			ECQEvent(Q_BATTERY_LOW, SCIMODE_NORMAL);
-			u8ROSC_Low = u8BAT1_Rsoc;
+			u8BAT1_ROSC_Low = u8BAT1_RSOC;
 		}
 	}
 }
@@ -1795,10 +1795,10 @@ void BatteryLowEvent(void)
  */
 void BTP_Function(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_SET(u8BAT1_State, bat_charging))
+	if (IS_MASK_SET(u8Power_Flag1, adapter_in) && IS_MASK_SET(u8BAT1_STATE, bat_charging))
 	{
 		/* battery in charged */
-		if (u16BAT1_RmCap > u16BAT1_Trip_Point)
+		if (u16BAT1_RmCap > u16BAT_TRIP_POINT)
 		{
 			/* RmCap > BTP */
 			ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
@@ -1810,7 +1810,7 @@ void BTP_Function(void)		// [CHECKED]
 	else
 	{
 		/* battery in discharged */
-		if (u16BAT1_RmCap < u16BAT1_Trip_Point)
+		if (u16BAT1_RmCap < u16BAT_TRIP_POINT)
 		{
 			/* RmCap < BTP */
 			ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
@@ -1826,11 +1826,11 @@ void BTP_Function(void)		// [CHECKED]
 const sbatFirstData  BAT1_InCsInfo[ ] =
 {
 	{C_RSOC,        &u8BAT1_RSOC_L    		},
-	{C_CURRENT, 	&u8BAT1_Rate_L    		},
-	{C_VOLT, 		&u8BAT1_Volt_L    		},
-	{C_BATSTS,   	&u8BAT1_Sta_L     		},
-	{C_RMCAP, 		&u8BAT1_RmCap_L      	},
-	{C_TEMP, 		&u8BAT1_Temp_L    		},
+	{C_CURRENT, 	&u8BAT1_RATE_L    		},
+	{C_VOLT, 		&u8BAT1_VOLT_L    		},
+	{C_BATSTS,   	&u8BAT1_STA_L     		},
+	{C_RMCAP, 		&u8BAT1_RMCAP_L      	},
+	{C_TEMP, 		&u8BAT1_TEMP_L    		},
 
 };
 
@@ -1839,14 +1839,14 @@ const sbatFirstData  BAT1_InCsInfo[ ] =
  */
 void ReadBatInCs(void)
 {
-	if (IS_MASK_CLEAR(u8BAT1_Status,bat_in))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in))
 	{
 		return;
 	}
 
-	if (u8CS_Bat_Info_Step < (sizeof(BAT1_InCsInfo)/sizeof(sbatFirstData)))
+	if (u8CS_BAT1_Info_Step < (sizeof(BAT1_InCsInfo)/sizeof(sbatFirstData)))
 	{
-		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, BAT1_InCsInfo[u8CS_Bat_Info_Step].Cmd, BAT1_InCsInfo[u8CS_Bat_Info_Step].Var, SMBus_NoPEC))
+		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, BAT1_InCsInfo[u8CS_BAT1_Info_Step].Cmd, BAT1_InCsInfo[u8CS_BAT1_Info_Step].Var, SMBus_NoPEC))
 		{
 			if (++u8BAT1_Fail_Count>=T_BAT_FAIL_LIMIT)
 			{
@@ -1857,11 +1857,11 @@ void ReadBatInCs(void)
 			}
 		}
 
-		u8CS_Bat_Info_Step++;
+		u8CS_BAT1_Info_Step++;
 	}
 	else
 	{
-		u8CS_Bat_Info_Step = 0;
+		u8CS_BAT1_Info_Step = 0;
 	}
 }
 #endif /*BAT_CHARGER_SUPPORT*/
@@ -1901,9 +1901,9 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 	UINT8 u8_i2c_rd_byte_count;
 	UINT8 u8_i2c_wr_byte_count;
 
-	if (IS_MASK_CLEAR(u8BAT1_Status,bat_in) || IS_MASK_SET(u8BAT1_Ctrl3,bat_shipmode))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in) || IS_MASK_SET(u8BAT1_MISC3,bat1_shipmode))
 	{
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_low_temp);
+		CLEAR_MASK(u8BAT1_MISC3,bat1_low_temp);
 		return;
 	}
 
@@ -1938,12 +1938,12 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 	{
 		if (PD_I2C_Write_Buffer[0x0D]&0x40)
 		{
-			SET_MASK(u8BAT1_Ctrl3,bat_low_temp);
+			SET_MASK(u8BAT1_MISC3,bat1_low_temp);
 			u16LTB_Point = u16BAT1_Temp;
 		}
 		else
 		{
-			CLEAR_MASK(u8BAT1_Ctrl3,bat_low_temp);
+			CLEAR_MASK(u8BAT1_MISC3,bat1_low_temp);
 		}
 	}
 }
@@ -1954,11 +1954,11 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 void BatteryAlertMessage(void)
 {
 	UINT8 bBatCapLow, bBatLowTemp;
-	u8BAT1_AlertMsg = 0;
+	u8BAT1_ALERT_MSG = 0;
 
-	if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	{
-		if ((u16BAT1_DCap >> 2) >= u16BAT1_FCC)
+		if ((u16BAT1_DCAP >> 2) >= u16BAT1_FCC)
 		{
 			/* (Battery DC/4) >= Battery FCC */
 			bBatCapLow = TRUE;
@@ -1968,7 +1968,7 @@ void BatteryAlertMessage(void)
 			bBatCapLow = FALSE;
 		}
 
-		if (IS_MASK_SET(u8BAT1_Ctrl3,bat_low_temp))
+		if (IS_MASK_SET(u8BAT1_MISC3,bat1_low_temp))
 		{
 			bBatLowTemp = TRUE;
 		}
@@ -1983,35 +1983,35 @@ void BatteryAlertMessage(void)
 			{
 				if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 				{
-					CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_601);
-					SET_MASK(u8BAT1_AlertMsg,bat_msg_607);
+					CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
+					SET_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 				}
 				else
 				{
-					CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_601);
-					CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_607);
+					CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
+					CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 				}
 			}
 			else
 			{
-				SET_MASK(u8BAT1_AlertMsg,bat_msg_601);
-				CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_607);
+				SET_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
+				CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_601);
-			CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_607);
+			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
+			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_601);
-		CLEAR_MASK(u8BAT1_AlertMsg,bat_msg_607);
+		CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
+		CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 	}
 
 	BAT_RamDebug(0x7B);
-	BAT_RamDebug(u8BAT1_AlertMsg);
+	BAT_RamDebug(u8BAT1_ALERT_MSG);
 }
 #endif
 
@@ -2038,12 +2038,12 @@ void ClearSystemIBuffer(void)
  */
 void ClearShipStorageModeFailStatus(void)		// [CHECKED]
 {
-	u8Ship_Led_Mode = 0;
-	u8Bat_Ship_Step = 0;
-	u8Bat_Storage_Ctrl = 0;
-	u16Ship_T5min_Time = 0;
-	u8Ship_T12hr_Time = 0;
-	u16Ship_LED_Behavior = 0;
+	u8SHIP_LED_Mode = 0;
+	u8BAT1_SHIP_MODE_STEP = 0;
+	u8BAT1_STORAGE_MODE_STEP = 0;
+	u16SHIP_T5min_Time = 0;
+	u8SHIP_T12HR_Time = 0;
+	u16SHIP_LED_Behavior = 0;
 }
 
 #ifdef HP_BAT_SHIP_MODE
@@ -2059,47 +2059,47 @@ void BatShipModeManager(void)
 	/*
 	 * Condition-1: MFG get command then enter ship mode.
 	 */
-	if (u8Bat_Ship_Step != Bat_Ship_mode_Stop)  // 0x361
+	if (u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Stop)  // 0x361
 	{
-		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_Sta_L, 0))
+		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
 		{
-			//            display_char(u8BAT1_Sta_L);
+			//            display_char(u8BAT1_STA_L);
 		}
 
-		if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
 			if ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
 					&& (!Read_ACIN())
 					&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-					&& IS_MASK_SET(u8BAT1_Sta_L,sta_discharging)
+					&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
 					&& (u8PD_SrvDone_Time == 0))
 			{
 #if (HP_BAT_SHIP_MODE_23C1)
 
-				if ((u8Bat_Ship_Step == Bat_Ship_mode_Start_SCU)
-						|| (u8Bat_Ship_Step == Bat_Ship_mode_Start))
+				if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start_SCU)
+						|| (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start))
 				{
-					if (((u8BAT1_Rsoc >= 40) && (u8BAT1_Rsoc <= 86))
-							|| (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow)))
+					if (((u8BAT1_RSOC >= 40) && (u8BAT1_RSOC <= 86))
+							|| (IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow)))
 					{
-						if (u8Bat_Ship_Step == Bat_Ship_mode_Start_SCU)
+						if (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start_SCU)
 						{
-							u8Bat_Ship_Step = Bat_Ship_mode_Start;
+							u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
 						}
 
-						u8Ship_Led_Mode = 0;
+						u8SHIP_LED_Mode = 0;
 						BatShipModeMethod();
 					}
 					else
 					{
-						if (u8Ship_Led_Mode == 0)
+						if (u8SHIP_LED_Mode == 0)
 						{
-							u8Ship_Led_Mode = 1;
-							u16Ship_LED_Behavior = 0x8000;
-							u8Ship_Mode_Index = 0;
+							u8SHIP_LED_Mode = 1;
+							u16SHIP_LED_Behavior = 0x8000;
+							u8SHIP_Index = 0;
 						}
 
-						SET_MASK(u8SMBus1_Flag4, u8BAT1_Rsoc);
+						SET_MASK(u8SMBus1_Flag4, u8BAT1_RSOC);
 					}
 				}
 
@@ -2117,10 +2117,10 @@ void BatShipModeManager(void)
 	 * enter ship mode.
 	 */
 	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-			&& (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
+			&& (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-			&& (u8BAT1_Rsoc <= (u8BAT_S3Wake_Cap-1)))
+			&& (u8BAT1_RSOC <= (u8BAT_S3WAKE_CAP-1)))
 	{
 		if (u8BSHP_Start_Time < 0x10)
 		{
@@ -2132,9 +2132,9 @@ void BatShipModeManager(void)
 			/*
 			 * just check 2 second, becasue EC enter deep sleep within 3 seconds.
 			 */
-			u8Bat_Ship_Step = Bat_Ship_mode_Start;
+			u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
 			/* set flag, did not need blink LED. */
-			SET_MASK(u8BSTG_Misc,ModeByBatLow);
+			SET_MASK(u8STORAGE_MISC,ModeByBatLow);
 		}
 	}
 	else
@@ -2146,39 +2146,39 @@ void BatShipModeManager(void)
 	 * Condition-3: When battery RSOC lower than critical level, but system had
 	 * enter S3 mode, EC need trigger _HOT event.
 	 */
-	if ((u8Bat_Ship_Step == Bat_Ship_mode_Stop)
+	if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop)
 			&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-			&& (u8BAT1_Rsoc <= u8BAT_S3Wake_Cap))
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
+			&& (u8BAT1_RSOC <= u8BAT_S3WAKE_CAP))
 	{
 		if (SystemIsS0)
 		{
 			u8BSHP_WakeS3_Time=0;
-			u8BSFM_EnterS3_Time++;
-			CLEAR_MASK(u8BSTG_Misc,ModeByBatS3Enter);
+			u8SHIP_EnterS3_Time++;
+			CLEAR_MASK(u8STORAGE_MISC,ModeByBatS3Enter);
 
-			if (u8BSFM_EnterS3_Time >= 30) 		/* 1s*30 = 30sec. */
+			if (u8SHIP_EnterS3_Time >= 30) 		/* 1s*30 = 30sec. */
 			{
-				SET_MASK(u8BSTG_Misc,ModeByBatS0);
+				SET_MASK(u8STORAGE_MISC,ModeByBatS0);
 				SET_MASK(u8Platform_Ctrl,critical_action_in_s3);
 			}
 		}
 		else if (SystemIsS3)
 		{
-			u8BSFM_EnterS3_Time=0;
+			u8SHIP_EnterS3_Time=0;
 			u8BSHP_WakeS3_Time++;
-			SET_MASK(u8BSTG_Misc,ModeByBatS3Enter);
+			SET_MASK(u8STORAGE_MISC,ModeByBatS3Enter);
 
 			if (u8BSHP_WakeS3_Time >= 30) 		/* 1s*30 = 30sec */
 			{
-				SET_MASK(u8BSTG_Misc,ModeByBatS3);
+				SET_MASK(u8STORAGE_MISC,ModeByBatS3);
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 		{
-			u8BSFM_EnterS3_Time = 0;
+			u8SHIP_EnterS3_Time = 0;
 			u8BSHP_WakeS3_Time = 0;
 		}
 	}
@@ -2193,10 +2193,10 @@ void BatShipModeMethod(void)
 {
 	UINT8 ada_in = 0;
 	UINT8 pwr_btn_press = 0;
-	BSM_AC_DEBOUNCE = 0;
-	BSM_PSW_DEBOUNCE = 0;
+	u8SHIP_AC_DEBOUNCE = 0;
+	u8SHIP_PSW_DEBOUNCE = 0;
 
-	if (u8Ship_Led_Mode == 1)
+	if (u8SHIP_LED_Mode == 1)
 	{
 		return;
 	}
@@ -2213,16 +2213,16 @@ void BatShipModeMethod(void)
 #endif
 #if (EC_ROM_LOG_SUPPORT)
 	/* Show AC LED indicate */
-	u8Ship_Led_Mode=0;
-	u8Ship_Mode_Index = 1;
-	u16Ship_LED_Behavior=0x0800;
+	u8SHIP_LED_Mode=0;
+	u8SHIP_Index = 1;
+	u16SHIP_LED_Behavior=0x0800;
 
-	if (u8BSTG_ReEnter)
+	if (u8STORAGE_ReEnter)
 	{
 		/* Save enter ship mode event!! */
 		OEM_BatteryStorgeModeLogUpdate(0, ShipModeEnterFromReEnter);
 	}
-	else if (u8BAT1_Rsoc >= u8BAT_S3Wake_Cap)
+	else if (u8BAT1_RSOC >= u8BAT_S3WAKE_CAP)
 	{
 		/* Save enter ship mode event!! */
 		OEM_BatteryStorgeModeLogUpdate(0, ShipModeEnterFromFACmd);
@@ -2237,49 +2237,49 @@ void BatShipModeMethod(void)
 
 	while (1)
 	{
-		if ((u8BSTG_ReEnter == 0)
-				&& (IS_MASK_CLEAR(u8BSTG_Misc,ModeByBatLow)))
+		if ((u8STORAGE_ReEnter == 0)
+				&& (IS_MASK_CLEAR(u8STORAGE_MISC,ModeByBatLow)))
 		{
 			/* Check if enter ship mode event is NOT re-entery!! */
 			ProcessShipStorageModeLED();
 		}
 
-		if ((u16Ship_T5min_Time >=30) /* 3 Sec */
-				|| (u8BSTG_ReEnter == 1)
-				|| (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow))
+		if ((u16SHIP_T5min_Time >=30) /* 3 Sec */
+				|| (u8STORAGE_ReEnter == 1)
+				|| (IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow))
 		   )
 		{
-			SetBatShipModeStep(u8Bat_Ship_Step,&u8Bat_Ship_Step);
+			SetBatShipModeStep(u8BAT1_SHIP_MODE_STEP,&u8BAT1_SHIP_MODE_STEP);
 		}
 
 		if (Read_ACIN())
 		{
 			/* Check Ac Adapter in */
-			BSM_AC_DEBOUNCE++;
+			u8SHIP_AC_DEBOUNCE++;
 
-			if (BSM_AC_DEBOUNCE > T_AC_SHIP_IN)
+			if (u8SHIP_AC_DEBOUNCE > T_AC_SHIP_IN)
 			{
 				ada_in = 1;
 			}
 		}
 		else
 		{
-			BSM_AC_DEBOUNCE = 0;
+			u8SHIP_AC_DEBOUNCE = 0;
 		}
 
 		if (Read_NBSW())
 		{
 			/* Check power button pressed */
-			BSM_PSW_DEBOUNCE++;
+			u8SHIP_PSW_DEBOUNCE++;
 
-			if (BSM_PSW_DEBOUNCE > T_PWR_SW_SHIP_IN)
+			if (u8SHIP_PSW_DEBOUNCE > T_PWR_SW_SHIP_IN)
 			{
 				pwr_btn_press = 1;
 			}
 		}
 		else
 		{
-			BSM_PSW_DEBOUNCE = 0;
+			u8SHIP_PSW_DEBOUNCE = 0;
 		}
 
 		if (ada_in&&pwr_btn_press)
@@ -2309,9 +2309,9 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		/*
 		 * battery ship mode : start command (0x01)
 		 */
-		if (IS_MASK_SET(u8BAT1_Status,bat_in))
+		if (IS_MASK_SET(u8BAT1_STATUS,bat_in))
 		{
-			SET_MASK(u8BAT1_Ctrl3,bat_shipmode);
+			SET_MASK(u8BAT1_MISC3,bat1_shipmode);
 
 			/* disable EC deep sleep */
 			if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
@@ -2408,7 +2408,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		else
 		{
 			u16BSHP_Complete_Time = 300; // 30sec
-			u8BSHP_Nack_Time = 0;
+			u8SHIP_Nack_Time = 0;
 			*bat_ship_mode_step = Bat_Ship_mode_Check_NACK;
 		}
 
@@ -2427,9 +2427,9 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 			if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 			{
 				/* check smbus NACK */
-				u8BSHP_Nack_Time++;
+				u8SHIP_Nack_Time++;
 
-				if (u8BSHP_Nack_Time>3)
+				if (u8SHIP_Nack_Time>3)
 				{
 					*bat_ship_mode_step = Bat_Ship_mode_Success;
 				}
@@ -2448,7 +2448,7 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		 * battery ship mode : ship mode success (0x10)
 		 * battery enter ship mode success
 		 */
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_shipmode);
+		CLEAR_MASK(u8BAT1_MISC3,bat1_shipmode);
 		ShipMode_Off();
 		break;
 
@@ -2457,13 +2457,13 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		 * battery ship mode : ship mode fail (0x11)
 		 * battery enter ship mode fail
 		 */
-		CLEAR_MASK(u8BAT1_Ctrl3,bat_shipmode);
+		CLEAR_MASK(u8BAT1_MISC3,bat1_shipmode);
 		ShipMode_Off();
 		*bat_ship_mode_step = Bat_Ship_mode_Stop;
 		/* show error AC LED indicate!! */
-		u8Ship_Led_Mode = 1;
-		u8Ship_Mode_Index = 0;
-		u16Ship_LED_Behavior = 0x8000;
+		u8SHIP_LED_Mode = 1;
+		u8SHIP_Index = 0;
+		u16SHIP_LED_Behavior = 0x8000;
 		BRAM[55] = 0x55;
 		break;
 
@@ -2481,13 +2481,13 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
  */
 void HotkeyBatShipMode(UINT8 cmd)		// NEED TO CHECK
 {
-	if (IS_MASK_CLEAR(u8BAT1_Status,bat_hotkey_shipmode))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_hotkey_shipmode))
 	{
 		/* no hotkey pressed */
 		return;
 	}
 
-	SetBatShipModeStep(cmd, &u8BSHP_Control_Hotkey);
+	SetBatShipModeStep(cmd, &u8SHP_Control_Hotkey);
 }
 #endif	/* HP_BAT_SHIP_MODE */
 
@@ -2503,18 +2503,18 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	/*
 	 * Condition-1: MFG get command then enter storage mode.
 	 */
-	if (u8Bat_Storage_Ctrl != Bat_Storage_mode_Stop)  // 0x34C
+	if (u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop)  // 0x34C
 	{
-		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_Sta_L, 0))
+		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
 		{
-			//            display_char(u8BAT1_Sta_L);
+			//            display_char(u8BAT1_STA_L);
 		}
 
-		if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
 			if ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)) && (!Read_ACIN())
 					&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-					&& IS_MASK_SET(u8BAT1_Sta_L,sta_discharging)
+					&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
 					&& (u8PD_SrvDone_Time == 0))
 			{
 				BatStorageModeMethod();
@@ -2529,67 +2529,67 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	 * storage mode.
 	 */
 	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-			&& (u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
+			&& (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-			&& (u8BAT1_Rsoc <= (u8BAT_S3Wake_Cap-1)))
+			&& (u8BAT1_RSOC <= (u8BAT_S3WAKE_CAP-1)))
 	{
-		if (u8BSTG_Start_Time < 0x10)
+		if (u8STORAGE_Start_Time < 0x10)
 		{
-			u8BSTG_Start_Time ++;
+			u8STORAGE_Start_Time ++;
 		}
 
-		if (u8BSTG_Start_Time > 2)
+		if (u8STORAGE_Start_Time > 2)
 		{
 			/* just check 2 second, becasue EC enter deep sleep within 3 seconds. */
-			u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
+			u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
 			/* set flag, did not need blink LED. */
-			SET_MASK(u8BSTG_Misc,ModeByBatLow);
+			SET_MASK(u8STORAGE_MISC,ModeByBatLow);
 		}
 	}
 	else
 	{
-		u8BSTG_Start_Time = 0;
+		u8STORAGE_Start_Time = 0;
 	}
 
 	/*
 	 * Condition-3: When battery RSOC lower than critical level, but system had
 	 * enter S3 mode, EC need trigger _HOT event.
 	 */
-	if ((u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
+	if ((u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
-			&& (u8BAT1_Rsoc <= u8BAT_S3Wake_Cap))
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
+			&& (u8BAT1_RSOC <= u8BAT_S3WAKE_CAP))
 	{
 		if (SystemIsS0)
 		{
-			u8bBSTG_WakeS3_Time = 0;
-			u8BSTG_EnterS3_Time++;
-			CLEAR_MASK(u8BSTG_Misc,ModeByBatS3Enter);
+			u8STORAGE_WakeS3_Time = 0;
+			u8STORAGE_EnterS3_Time++;
+			CLEAR_MASK(u8STORAGE_MISC,ModeByBatS3Enter);
 
-			if (u8BSTG_EnterS3_Time >= 30) 	/* 1s*30 = 30sec. */
+			if (u8STORAGE_EnterS3_Time >= 30) 	/* 1s*30 = 30sec. */
 			{
-				SET_MASK(u8BSTG_Misc,ModeByBatS0);
+				SET_MASK(u8STORAGE_MISC,ModeByBatS0);
 				SET_MASK(u8Platform_Ctrl,critical_action_in_s3);
 			}
 		}
 		else if (SystemIsS3)
 		{
-			u8BSTG_EnterS3_Time = 0;
-			u8bBSTG_WakeS3_Time++;
-			SET_MASK(u8BSTG_Misc,ModeByBatS3Enter);
+			u8STORAGE_EnterS3_Time = 0;
+			u8STORAGE_WakeS3_Time++;
+			SET_MASK(u8STORAGE_MISC,ModeByBatS3Enter);
 
-			if (u8bBSTG_WakeS3_Time >= 30) 	/* 1s*30 = 30sec */
+			if (u8STORAGE_WakeS3_Time >= 30) 	/* 1s*30 = 30sec */
 			{
-				SET_MASK(u8BSTG_Misc,ModeByBatS3);
+				SET_MASK(u8STORAGE_MISC,ModeByBatS3);
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 		{
-			u8BSTG_EnterS3_Time = 0;
-			u8bBSTG_WakeS3_Time = 0;
+			u8STORAGE_EnterS3_Time = 0;
+			u8STORAGE_WakeS3_Time = 0;
 		}
 	}
 
@@ -2600,27 +2600,27 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	 * Condition-3: "Auto_storage_mode" When system is in S4/S5 and lid is close after 10's, then enter storage mode
 	 */
 	if ((IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))				/* System is DC mode */
-			&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)					/* Battery is valid */
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)					/* Battery is valid */
 			&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_lan_wake)
 			&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_rtc_wake)
 			&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_bt_wake)
 			&& IS_MASK_CLEAR(u8EC_PState_Wake,ec_intel_debug)	/* RTC or others wake up event are disable */
 			&& IS_MASK_CLEAR(u8Sys_Ctrl5,acin_auto_poweron)			/* Auto power on when adapter detected function is disable */
 			&& IS_MASK_SET(u8Multiple_Sku,sku_6u)					/* Only for 6U SKU */
-			&& (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
-			&& (u8Bat_Storage_Ctrl == Bat_Storage_mode_Stop)
+			&& (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop)
+			&& (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)		/* System is S5 */
-			&& (u8BAT1_Rsoc >= u8BAT_S3Wake_Cap)		/* Battery RSOC >= Battery critical level */
+			&& (u8BAT1_RSOC >= u8BAT_S3WAKE_CAP)		/* Battery RSOC >= Battery critical level */
 			&& IS_MASK_SET(u8Event_Status,evt_lid))					/* Lid is close */
 	{
-		if (u8BSTG_Start_Time < AutoStorageMode_Cnt)
+		if (u8STORAGE_Start_Time < AutoStorageMode_Cnt)
 		{
-			u8BSTG_Start_Time++;
+			u8STORAGE_Start_Time++;
 		}
 
-		u8BSTG_Start_Time += u8AutoStorage_Wake;
+		u8STORAGE_Start_Time += u8AutoStorage_Wake;
 
-		if (u8BSTG_Start_Time >= AutoStorageMode_Cnt)
+		if (u8STORAGE_Start_Time >= AutoStorageMode_Cnt)
 		{
 			if (!Read_LID())
 			{
@@ -2628,13 +2628,13 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 			}
 			else
 			{
-				u8Bat_Storage_Ctrl = Bat_Storage_mode_Start_LID;
+				u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start_LID;
 			}
 		}
 	}
 	else
 	{
-		u8BSTG_Start_Time = 0;
+		u8STORAGE_Start_Time = 0;
 		u8AutoStorage_Wake = 0;
 	}
 
@@ -2651,16 +2651,16 @@ void BatStorageModeMethod(void)
 	UINT8 pwr_btn_press = 0;
 	UINT8 PD_in = 0;
 
-	if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Start_SCU)
+	if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Start_SCU)
 	{
-		if ((u8BAT1_Rsoc>=40)&&(u8BAT1_Rsoc<=86))
+		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86))
 		{
-			u8Ship_Led_Mode =0;
-			u8Ship_Mode_Index = 1;
-			u16Ship_LED_Behavior = 0x0800;
+			u8SHIP_LED_Mode =0;
+			u8SHIP_Index = 1;
+			u16SHIP_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
 
-			if (u8BSTG_ReEnter)
+			if (u8STORAGE_ReEnter)
 			{
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeEnterFromReEnter);
 			}
@@ -2673,14 +2673,14 @@ void BatStorageModeMethod(void)
 		}
 		else
 		{
-			if (u8Ship_Led_Mode==0)
+			if (u8SHIP_LED_Mode==0)
 			{
-				u16Ship_LED_Behavior = 0x8000;
+				u16SHIP_LED_Behavior = 0x8000;
 			}
 
-			if (u8Ship_Led_Mode != 1)
+			if (u8SHIP_LED_Mode != 1)
 			{
-				u8Ship_Led_Mode = 1;
+				u8SHIP_LED_Mode = 1;
 				BRAM[55] = 0x55;
 #if (EC_ROM_LOG_SUPPORT)
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeExitFromRSOC);
@@ -2690,25 +2690,25 @@ void BatStorageModeMethod(void)
 			return;
 		}
 	}
-	else if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Start)
+	else if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Start)
 	{
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
 
-		if ((u8BAT1_Rsoc>=40)&&(u8BAT1_Rsoc<=86))
+		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86))
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-		if ((u8BAT1_Rsoc>=40)&&(u8BAT1_Rsoc<=86)||(IS_MASK_SET(u8BSTG_Misc,ModeByBatLow)))
+		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86)||(IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow)))
 #endif
 		{
-			u8Ship_Led_Mode =0;
-			u8Ship_Mode_Index = 1;
-			u16Ship_LED_Behavior = 0x0800;
+			u8SHIP_LED_Mode =0;
+			u8SHIP_Index = 1;
+			u16SHIP_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
 
-			if (u8BSTG_ReEnter)
+			if (u8STORAGE_ReEnter)
 			{
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeEnterFromReEnter);
 			}
-			else if (u8BAT1_Rsoc >= u8BAT_S3Wake_Cap)
+			else if (u8BAT1_RSOC >= u8BAT_S3WAKE_CAP)
 			{
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeEnterFromFACmd);
 			}
@@ -2721,14 +2721,14 @@ void BatStorageModeMethod(void)
 		}
 		else
 		{
-			if (u8Ship_Led_Mode==0)
+			if (u8SHIP_LED_Mode==0)
 			{
-				u16Ship_LED_Behavior = 0x8000;
+				u16SHIP_LED_Behavior = 0x8000;
 			}
 
-			if (u8Ship_Led_Mode != 1)
+			if (u8SHIP_LED_Mode != 1)
 			{
-				u8Ship_Led_Mode = 1;
+				u8SHIP_LED_Mode = 1;
 				BRAM[55] = 0x55;
 #if (EC_ROM_LOG_SUPPORT)
 				OEM_BatteryStorgeModeLogUpdate(0, StorgeExitFromRSOC);
@@ -2740,19 +2740,19 @@ void BatStorageModeMethod(void)
 	}
 
 #if (HP_LID_BAT_STORAGE_MODE)
-	else if (u8Bat_Storage_Ctrl == Bat_Storage_mode_Start_LID)
+	else if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Start_LID)
 	{
-		u8Ship_Led_Mode =0;
-		u8Ship_Mode_Index = 1;
-		u16Ship_LED_Behavior = 0x0800;
+		u8SHIP_LED_Mode =0;
+		u8SHIP_Index = 1;
+		u16SHIP_LED_Behavior = 0x0800;
 #if (EC_ROM_LOG_SUPPORT)
 		OEM_BatteryStorgeModeLogUpdate(0, StorgeEnterFromLid);
 #endif
 	}
 
 #endif
-	BSM_AC_DEBOUNCE = 0;
-	BSM_PSW_DEBOUNCE = 0;
+	u8SHIP_AC_DEBOUNCE = 0;
+	u8SHIP_PSW_DEBOUNCE = 0;
 	PD_IRQ_DEBOUNCE = 0;
 	TurnOffAllLED();
 	DisableAllInterrupt();
@@ -2762,7 +2762,7 @@ void BatStorageModeMethod(void)
 
 	while (1)
 	{
-		switch (u8Bat_Storage_Ctrl)
+		switch (u8BAT1_STORAGE_MODE_STEP)
 		{
 		case  Bat_Storage_mode_Start:         /* 0x01 */
 		case  Bat_Storage_mode_Start_SCU:     /* 0x02 */
@@ -2775,21 +2775,21 @@ void BatStorageModeMethod(void)
 			 * - if EC need re-enter again
 			 */
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
-			if ((u16Ship_T5min_Time >= 30) || (u8BSTG_ReEnter == 1))
+			if ((u16SHIP_T5min_Time >= 30) || (u8STORAGE_ReEnter == 1))
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-			if ((u16Ship_T5min_Time >= 30) || (IS_MASK_SET(u8BSTG_Misc,ModeByBatLow))
-					|| (u8BSTG_ReEnter == 1))
+			if ((u16SHIP_T5min_Time >= 30) || (IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow))
+					|| (u8STORAGE_ReEnter == 1))
 #endif
 			{
 				ECWTemp0 = Bat_Storage_mode_data;
 
 				if (bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, BattCmdStorageMode, (UINT8 *)&ECWTemp0, 0))
 				{
-					u8Bat_Storage_Ctrl = Bat_Storage_mode_WaitOff;
+					u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_WaitOff;
 				}
 				else
 				{
-					u8Ship_Led_Mode =1;
+					u8SHIP_LED_Mode =1;
 					BRAM[55]=0x55;
 				}
 			}
@@ -2806,9 +2806,9 @@ void BatStorageModeMethod(void)
 
 #if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
 
-		if (u8BSTG_ReEnter == 0)
+		if (u8STORAGE_ReEnter == 0)
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-		if ((u8BSTG_ReEnter == 0) && (IS_MASK_CLEAR(u8BSTG_Misc,ModeByBatLow)))
+		if ((u8STORAGE_ReEnter == 0) && (IS_MASK_CLEAR(u8STORAGE_MISC,ModeByBatLow)))
 #endif
 		{
 			/* Check if enter ship mode event is NOT re-entery!! */
@@ -2818,31 +2818,31 @@ void BatStorageModeMethod(void)
 		/* Check power button pressed */
 		if (Read_NBSW())
 		{
-			BSM_PSW_DEBOUNCE++;
+			u8SHIP_PSW_DEBOUNCE++;
 
-			if (BSM_PSW_DEBOUNCE > T_PD_IN)
+			if (u8SHIP_PSW_DEBOUNCE > T_PD_IN)
 			{
 				pwr_btn_press = 1;
 			}
 		}
 		else
 		{
-			BSM_PSW_DEBOUNCE = 0;
+			u8SHIP_PSW_DEBOUNCE = 0;
 		}
 
 		if (Read_ACIN())
 		{
 			/* Check Ac in */
-			BSM_AC_DEBOUNCE++;
+			u8SHIP_AC_DEBOUNCE++;
 
-			if (BSM_AC_DEBOUNCE > T_AC_STORAGE_IN)
+			if (u8SHIP_AC_DEBOUNCE > T_AC_STORAGE_IN)
 			{
 				ada_in = 1;
 			}
 		}
 		else
 		{
-			BSM_AC_DEBOUNCE = 0;
+			u8SHIP_AC_DEBOUNCE = 0;
 		}
 
 #if (TYPEC_PD_SUPPORT)

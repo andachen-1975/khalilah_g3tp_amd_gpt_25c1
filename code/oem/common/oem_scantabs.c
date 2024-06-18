@@ -365,22 +365,22 @@ void Ship_Storage_Set_Win(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8Ship_Mode_HotKey &= (~0x01);
+		u8SHIP_HotKey &= (~0x01);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8Ship_Mode_HotKey |= (0x01);
+		u8SHIP_HotKey |= (0x01);
 	}
 }
 void Ship_Storage_Set_BS(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8Ship_Mode_HotKey &= (~0x02);
+		u8SHIP_HotKey &= (~0x02);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8Ship_Mode_HotKey |= (0x02);
+		u8SHIP_HotKey |= (0x02);
 	}
 }
 void BIOS_Setting_LCtrl(UINT8 event)
@@ -544,7 +544,7 @@ void DCModeDelayPowerOn(void)
 {
 	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))  // DC mode
 	{
-		if (u8BAT1_Rsoc > 50)
+		if (u8BAT1_RSOC > 50)
 		{
 			SetDelayDoPowerSeqTime(50);
 		}

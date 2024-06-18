@@ -212,14 +212,14 @@ UINT8 GetIec62368ValidProject(void)
 
 void HookSetBatOCPLimit(void)
 {
-	u8Bat_Ocp_Peak = DC4550_Peak;
-	u16Bat_Ocp_HiLimit = DC4550;
-	u16Bat_Ocp_LoLimit = DC4550_R;
+	u8BAT1_OCP_PEAK = DC4550_Peak;
+	u16BAT1_OCP_HiLimit = DC4550;
+	u16BAT1_OCP_LoLimit = DC4550_R;
 
-	if (u16BAT1_DCap > 4550)
+	if (u16BAT1_DCAP > 4550)
 	{
-		u8Bat_Ocp_Peak = DC7170_Peak;
-		u16Bat_Ocp_HiLimit = DC7170;
-		u16Bat_Ocp_LoLimit = DC7170_R;
+		u8BAT1_OCP_PEAK = DC7170_Peak;
+		u16BAT1_OCP_HiLimit = DC7170;
+		u16BAT1_OCP_LoLimit = DC7170_R;
 	}
 }

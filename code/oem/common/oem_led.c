@@ -63,7 +63,7 @@ void OEM_Write_Leds(UINT8 data_byte)
 		NUMLED_OFF();
 	}
 
-	if (u8Bat_Ship_Step == Bat_Ship_mode_Stop)
+	if (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop)
 	{
 		if (data_byte & BIT2)
 		{
@@ -117,13 +117,13 @@ const UINT16 PowerLEDPattern[]=
 void ProcessPowerLed(void)		// [CHECKED]
 {
 	/* Power LED control method */
-	u8Pwr_Led_Index = 0;			/* pre-set S0 */
-	u8Skip_LED_GPIO = 0;
-	u16PwrLed_Flash_Time <<= 1;
+	u8PWR_LED_Index = 0;			/* pre-set S0 */
+	u8SKIP_LED_GPIO = 0;
+	u16PWR_LED_Flash_Time <<= 1;
 
-	if (u16PwrLed_Flash_Time == 0)
+	if (u16PWR_LED_Flash_Time == 0)
 	{
-		u16PwrLed_Flash_Time = 0x0001;
+		u16PWR_LED_Flash_Time = 0x0001;
 	}
 
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK WITH G3Q
@@ -136,24 +136,24 @@ void ProcessPowerLed(void)		// [CHECKED]
 		/* Add for Connect Standby
 		 * modified Pwr Led off when system enter CS, but not screen off */
 	{
-		u8Pwr_Led_Index = 3;
+		u8PWR_LED_Index = 3;
 	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */
 
 	if ((SystemIsS5 || SystemIsDS5) || (u8System_Pwr_State == SYSTEM_EC_WDTRST))	/* pre-set S5 */
 	{
-		u8Pwr_Led_Index = 3;
+		u8PWR_LED_Index = 3;
 	}
 
 	if (SystemIsS4) 				/* pre-set S4 */
 	{
-		u8Pwr_Led_Index = 2;
+		u8PWR_LED_Index = 2;
 	}
 
 	if (SystemIsS3)					/* pre-set S3 */
 	{
-		u8Pwr_Led_Index = 3;
+		u8PWR_LED_Index = 3;
 	}
 
 #if (SUPER_KB_SUPPORT)
@@ -161,14 +161,14 @@ void ProcessPowerLed(void)		// [CHECKED]
 	if (IS_MASK_SET(u8Event_Status, evt_lid))
 	{
 		/* check if LID is close!! */
-		u8Pwr_Led_Index = 3;
+		u8PWR_LED_Index = 3;
 	}
 
 #endif
 
-	if (!u8Skip_LED_GPIO)
+	if (!u8SKIP_LED_GPIO)
 	{
-		if (PowerLEDPattern[u8Pwr_Led_Index] & u16PwrLed_Flash_Time)
+		if (PowerLEDPattern[u8PWR_LED_Index] & u16PWR_LED_Flash_Time)
 		{
 			/* setup power LED */
 			PWRLED1_ON();
@@ -178,7 +178,7 @@ void ProcessPowerLed(void)		// [CHECKED]
 			PWRLED1_OFF();
 		}
 
-		if (PowerLEDPattern[PWRLED_LEN + u8Pwr_Led_Index] & u16PwrLed_Flash_Time)
+		if (PowerLEDPattern[PWRLED_LEN + u8PWR_LED_Index] & u16PWR_LED_Flash_Time)
 		{
 			//PWRLED2_ON();
 		}
@@ -197,90 +197,90 @@ void ProcessBatteryLed(void)		// [CHECKED]
 	/*
 	 *	Battery LED control method
 	 */
-	if (u8Ship_Led_Mode)
+	if (u8SHIP_LED_Mode)
 	{
 		return;
 	}
 
-	u8Bat_Led_Index = 0x00;						/* pre-set battery out */
-	u16BatLed_Flash_Time <<= 1;
+	u8BAT_LED_Index = 0x00;						/* pre-set battery out */
+	u16BAT_LED_Flash_Time <<= 1;
 
-	if (u16BatLed_Flash_Time == 0)
+	if (u16BAT_LED_Flash_Time == 0)
 	{
-		u16BatLed_Flash_Time = 0x0001;
+		u16BAT_LED_Flash_Time = 0x0001;
 	}
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && !CheckSystemAdpTooSmall())
 	{
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
-		if ((IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge) || IS_MASK_SET(u8HP_Sys_Flag, HP_FullyCharged))
-				&& IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+		if ((IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge) || IS_MASK_SET(u8HP_Sys_Flag, HP_FullyCharged))
+				&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 #else
-		if (IS_MASK_SET(u8BAT1_Sta_L, sta_fully_charge) && IS_MASK_SET(u8BAT1_Ctrl3, bat_valid))
+		if (IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 #endif /* (HP_BAT_CARE_SUPPORT) */
 		{
-			u8Bat_Led_Index = 0x03;				/* Battery is Fully charge */
+			u8BAT_LED_Index = 0x03;				/* Battery is Fully charge */
 		}
-		else if (IS_MASK_SET(u8BAT1_Chg_Status, bat_incharge))
+		else if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_incharge))
 		{
-			u8Bat_Led_Index = 0x01;				/* Battery in charge */
+			u8BAT_LED_Index = 0x01;				/* Battery in charge */
 		}
-		else if ((u8BSHP_WaitFinish != 0) || (u8BAT_Data_Ready_Time != 0))
+		else if ((u8BSHP_WaitFinish != 0) || (u8BAT1_Data_Ready_Time != 0))
 		{
-			u8Bat_Led_Index = 0x01;				/* battery wait for data ready from Shipmode. */
+			u8BAT_LED_Index = 0x01;				/* battery wait for data ready from Shipmode. */
 		}
 	}
 	else
 	{
 		/* Battery only */
-		if (u8BatLow_LED_Time != 0x00)
+		if (u8BAT_LOW_LED_Time != 0x00)
 		{
-			u8Bat_Led_Index = 0x06;
+			u8BAT_LED_Index = 0x06;
 		}
 		else
 		{
-			if (IS_MASK_SET(u8BAT1_Status, bat_low))
+			if (IS_MASK_SET(u8BAT1_STATUS, bat_low))
 			{
 				/* Battery capacity low */
-				u8Bat_Led_Index = 0x04;
+				u8BAT_LED_Index = 0x04;
 
 				/* check if battery capacity is low in power on sequence. */
 				if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
 				{
 					/* Battery in discharge */
-					u8Bat_Led_Index = 0x02;
+					u8BAT_LED_Index = 0x02;
 				}
 			}
 			else
 			{
 #if (HP_BLT_SUPPORT)
 
-				if (IS_MASK_SET(u8BAT1_AlertMsg, bat_msg_607))
+				if (IS_MASK_SET(u8BAT1_ALERT_MSG, bat_msg_607))
 				{
-					u8Bat_Led_Index = 0x07;
+					u8BAT_LED_Index = 0x07;
 
 					/* check if battery capacity is low in power on sequence. */
 					if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
 					{
 						/* Battery in discharge */
-						u8Bat_Led_Index = 0x02;
+						u8BAT_LED_Index = 0x02;
 					}
 				}
 				else
 #endif
 				{
 					/* Battery in discharge */
-					u8Bat_Led_Index = 0x02;
+					u8BAT_LED_Index = 0x02;
 				}
 			}
 		}
 	}
 
-	if (IS_MASK_SET(u8BAT1_Status, bat_destroy))
+	if (IS_MASK_SET(u8BAT1_STATUS, bat_destroy))
 	{
 		/* Battery in destroy */
-		u8Bat_Led_Index = 0x05;
+		u8BAT_LED_Index = 0x05;
 	}
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
@@ -295,11 +295,11 @@ void ProcessBatteryLed(void)		// [CHECKED]
 
 #endif
 
-	if (u8Bat_Led_Index != 0x06)
+	if (u8BAT_LED_Index != 0x06)
 	{
-		u8BatLow_LED_Time = 0x00;
+		u8BAT_LOW_LED_Time = 0x00;
 
-		if (BattLEDPattern[u8Bat_Led_Index] & u16BatLed_Flash_Time)
+		if (BattLEDPattern[u8BAT_LED_Index] & u16BAT_LED_Flash_Time)
 		{
 			BATLED1_ON();
 			ECLED_RamDebug(0x01);
@@ -310,7 +310,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 			ECLED_RamDebug(0x02);
 		}
 
-		if (BattLEDPattern[BATLED_LEN + u8Bat_Led_Index] & u16BatLed_Flash_Time)
+		if (BattLEDPattern[BATLED_LEN + u8BAT_LED_Index] & u16BAT_LED_Flash_Time)
 		{
 			if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)))
 			{
@@ -332,9 +332,9 @@ void ProcessBatteryLed(void)		// [CHECKED]
 
 #if (HP_BLT_SUPPORT)
 
-		if ((u8Bat_Led_Index == 0x07) && (u16BatLed_Flash_Time == 0x0800))
+		if ((u8BAT_LED_Index == 0x07) && (u16BAT_LED_Flash_Time == 0x0800))
 		{
-			u16BatLed_Flash_Time = 0;
+			u16BAT_LED_Flash_Time = 0;
 		}
 
 #endif
@@ -350,7 +350,7 @@ void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHE
 	ProcessSystemErrorLED();
 #endif
 
-	if (u8Ship_Led_Mode)
+	if (u8SHIP_LED_Mode)
 	{
 		/* ship/storage mode led */
 		ProcessShipStorageModeLED();
@@ -393,9 +393,9 @@ void Hook_Factory_LED_Control(UINT8 Index)
 	{
 		if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
 		{
-			if (u8Factory_LED_Store == 0)
+			if (u8FACTORY_LED_Store == 0)
 			{
-				u8Factory_LED_Store = 0x80;
+				u8FACTORY_LED_Store = 0x80;
 				Hook_Save_LED_status();
 			}
 
@@ -405,7 +405,7 @@ void Hook_Factory_LED_Control(UINT8 Index)
 		{
 			/* restore LED status */
 			Hook_Restore_LED_status();
-			u8Factory_LED_Store = 0;
+			u8FACTORY_LED_Store = 0;
 		}
 	}
 }
@@ -418,13 +418,13 @@ void Hook_Save_LED_status(void)
 	if (GetCAPLedOn())
 	{
 		/* Cap LED */
-		u8Factory_LED_Store |= 0x08;
+		u8FACTORY_LED_Store |= 0x08;
 	}
 
 	if (IS_MASK_SET(u8System_Flag1, kbled_status))
 	{
 		/* Keyboard backlight LED */
-		u8Factory_LED_Store |= 0x10;
+		u8FACTORY_LED_Store |= 0x10;
 	}
 }
 
@@ -624,7 +624,7 @@ const UINT16 StorageModeLEDPattern[]=
  */
 void ProcessShipStorageModeLED(void)		// [CHECKED]
 {
-	if (StorageModeLEDPattern[u8Ship_Mode_Index] & u16Ship_LED_Behavior)
+	if (StorageModeLEDPattern[u8SHIP_Index] & u16SHIP_LED_Behavior)
 	{
 		/* setup AC/CHG LED */
 		BATLED1_OFF();
@@ -638,45 +638,45 @@ void ProcessShipStorageModeLED(void)		// [CHECKED]
 		ECLED_RamDebug(0x06);
 	}
 
-	u16Ship_LED_Behavior >>= 1;
+	u16SHIP_LED_Behavior >>= 1;
 
-	if (u16Ship_LED_Behavior == 0)
+	if (u16SHIP_LED_Behavior == 0)
 	{
-		u16Ship_LED_Behavior = 0x8000;
-		u8Ship_Mode_Index++;
+		u16SHIP_LED_Behavior = 0x8000;
+		u8SHIP_Index++;
 	}
 
-	if ((u8Ship_Mode_Index == 4) && (u16Ship_LED_Behavior == 0x20))
+	if ((u8SHIP_Index == 4) && (u16SHIP_LED_Behavior == 0x20))
 	{
-		if (u8Ship_Led_Mode==1)
+		if (u8SHIP_LED_Mode==1)
 		{
 			/* Command Fail */
-			u8Ship_Mode_Index = 0;
-			u16Ship_LED_Behavior = 0x8000;
+			u8SHIP_Index = 0;
+			u16SHIP_LED_Behavior = 0x8000;
 		}
 		else
 		{
-			u8Ship_Mode_Index = 1;
-			u16Ship_LED_Behavior = 0x0800;
+			u8SHIP_Index = 1;
+			u16SHIP_LED_Behavior = 0x0800;
 		}
 	}
 
-	u16Ship_T5min_Time++;
+	u16SHIP_T5min_Time++;
 
-	if (u16Ship_T5min_Time == 3000)
+	if (u16SHIP_T5min_Time == 3000)
 	{
 		/* 300s(5 min) -> 3000*100ms */
-		if (u8Ship_Led_Mode==1)
+		if (u8SHIP_LED_Mode==1)
 		{
 			/* Fail */
-			u8Ship_T12hr_Time++;
+			u8SHIP_T12HR_Time++;
 
-			if (u8Ship_T12hr_Time == 144)
+			if (u8SHIP_T12HR_Time == 144)
 			{
 				ClearShipStorageModeFailStatus();
 			}
 
-			u16Ship_T5min_Time = 0;
+			u16SHIP_T5min_Time = 0;
 		}
 		else
 		{
@@ -726,9 +726,9 @@ void TurnOffAllLED(void)		// [CHECKED]
  */
 void BatteryLowWakeLed(void)		// [CHECKED]
 {
-	if (u8BatLow_LED_Time != 0x00)
+	if (u8BAT_LOW_LED_Time != 0x00)
 	{
-		if ((u8BatLow_LED_Time % 5) == 0x00)
+		if ((u8BAT_LOW_LED_Time % 5) == 0x00)
 		{
 			AC_LED_ON();
 		}
@@ -738,7 +738,7 @@ void BatteryLowWakeLed(void)		// [CHECKED]
 		}
 
 		BATLED1_OFF();
-		u8BatLow_LED_Time--;
+		u8BAT_LOW_LED_Time--;
 	}
 }
 
@@ -751,19 +751,19 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
-		if ((u8Sys_Err_Led != 0x00) && (u8Bat_Ship_Step == 0) && (u16CPU_Present_Count == 0))
+		if ((u8Sys_Err_Led != 0x00) && (u8BAT1_SHIP_MODE_STEP == 0) && (u16CPU_Present_Count == 0))
 		{
-			if (u8SysErr_Led_Time != 0x00)
+			if (u8SYS_ERR_LED_Time != 0x00)
 			{
-				switch (u8Sys_Err_Led_Step)
+				switch (u8SYS_ERR_LED_Step)
 				{
 				case high_nible_on:
 					SystemErrorLED_ON();
 
-					if (u8SysErr_Led_Step_Time == 6)
+					if (u8SYS_ERR_LED_Step_Time == 6)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8Sys_Err_Led_Step = high_nible_off;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Step = high_nible_off;
 					}
 
 					break;
@@ -771,28 +771,28 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 				case high_nible_off:
 					SystemErrorLED_OFF();
 
-					if (u8SysErr_Led_Step_Time == 6)
+					if (u8SYS_ERR_LED_Step_Time == 6)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8SysErr_Led_Time -= 0x10;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Time -= 0x10;
 
-						if (u8SysErr_Led_Time & 0xF0)
+						if (u8SYS_ERR_LED_Time & 0xF0)
 						{
-							u8Sys_Err_Led_Step = high_nible_on;
+							u8SYS_ERR_LED_Step = high_nible_on;
 						}
 						else
 						{
-							u8Sys_Err_Led_Step = interval_time_4;
+							u8SYS_ERR_LED_Step = interval_time_4;
 						}
 					}
 
 					break;
 
 				case interval_time_4:
-					if (u8SysErr_Led_Step_Time == 4)
+					if (u8SYS_ERR_LED_Step_Time == 4)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8Sys_Err_Led_Step = low_nible_on;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Step = low_nible_on;
 					}
 
 					break;
@@ -800,10 +800,10 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 				case low_nible_on:
 					SystemErrorLED_ON();
 
-					if (u8SysErr_Led_Step_Time == 2)
+					if (u8SYS_ERR_LED_Step_Time == 2)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8Sys_Err_Led_Step = low_nible_off;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Step = low_nible_off;
 					}
 
 					break;
@@ -811,43 +811,43 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 				case low_nible_off:
 					SystemErrorLED_OFF();
 
-					if (u8SysErr_Led_Step_Time == 2)
+					if (u8SYS_ERR_LED_Step_Time == 2)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8SysErr_Led_Time -= 0x01;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Time -= 0x01;
 
-						if (u8SysErr_Led_Time & 0x0F)
+						if (u8SYS_ERR_LED_Time & 0x0F)
 						{
-							u8Sys_Err_Led_Step = low_nible_on;
+							u8SYS_ERR_LED_Step = low_nible_on;
 						}
 						else
 						{
-							u8Sys_Err_Led_Step = interval_time_20;
-							u8SysErr_Led_Time = u8Sys_Err_Led;
-							u8SysErr_Led_Step_Time = 0;
+							u8SYS_ERR_LED_Step = interval_time_20;
+							u8SYS_ERR_LED_Time = u8Sys_Err_Led;
+							u8SYS_ERR_LED_Step_Time = 0;
 						}
 					}
 
 					break;
 
 				case interval_time_20:
-					if (u8SysErr_Led_Step_Time == 20)
+					if (u8SYS_ERR_LED_Step_Time == 20)
 					{
-						u8SysErr_Led_Step_Time = 0;
-						u8Sys_Err_Led_Step = high_nible_on;
-						u8SysErr_Led_Time = u8Sys_Err_Led;
+						u8SYS_ERR_LED_Step_Time = 0;
+						u8SYS_ERR_LED_Step = high_nible_on;
+						u8SYS_ERR_LED_Time = u8Sys_Err_Led;
 					}
 
 					break;
 				}
 
-				u8SysErr_Led_Step_Time++;
+				u8SYS_ERR_LED_Step_Time++;
 			}
 			else
 			{
-				u8SysErr_Led_Step_Time = 0;
-				u8Sys_Err_Led_Step = high_nible_on;
-				u8SysErr_Led_Time = u8Sys_Err_Led;
+				u8SYS_ERR_LED_Step_Time = 0;
+				u8SYS_ERR_LED_Step = high_nible_on;
+				u8SYS_ERR_LED_Time = u8Sys_Err_Led;
 			}
 		}
 	}
@@ -858,13 +858,13 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 
 		if (u16CPU_Present_Count == 0)
 		{
-			u8Sys_Err_Led_Step = high_nible_on;
-			u8SysErr_Led_Step_Time = 0;
+			u8SYS_ERR_LED_Step = high_nible_on;
+			u8SYS_ERR_LED_Step_Time = 0;
 
 			if (u8Sys_Err_Led == 0)
 			{
 				u8Sys_Err_Led = 0x53;
-				u8SysErr_Led_Time = u8Sys_Err_Led;
+				u8SYS_ERR_LED_Time = u8Sys_Err_Led;
 			}
 		}
 	}
@@ -882,13 +882,13 @@ void SystemErrorLEDPatternEx(UINT8 pattern)
 	if (pattern<0x80)
 	{
 		u8Sys_Err_Led = pattern;    // Set pattern
-		u8Sys_Err_Led_Step = 0x00;  // Reset index
+		u8SYS_ERR_LED_Step = 0x00;  // Reset index
 
 		if (u8Sys_Err_Led==0x00)
 		{
 #ifdef HP_SYSTEM_ERROR_CAPSLK_LED
 
-			if (u8Bat_Ship_Step == 0)
+			if (u8BAT1_SHIP_MODE_STEP == 0)
 			{
 				/* caps lock led from keyboard command */
 				if (Led_Data_CAPS)

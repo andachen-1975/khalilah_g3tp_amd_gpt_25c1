@@ -93,7 +93,7 @@ void UartMsg_BatteryInformation(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
-		UartMsg_Bat_RSOC(u8BAT1_Rsoc);			/* RSOC */
+		UartMsg_Bat_RSOC(u8BAT1_RSOC);			/* RSOC */
 		UartMsg_Bat_Current(u16BAT1_Rate);	/* Battery Current */
 		UartMsg_Bat_Volt(u16BAT1_Volt);			/* Battery Volt */
 	}
@@ -119,7 +119,7 @@ void UartMsg_ChargerInformation()
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device, Msg_Charger))
 	{
-		if (IS_MASK_SET(u8BAT1_State, bat_charging))
+		if (IS_MASK_SET(u8BAT1_STATE, bat_charging))
 		{
 #ifdef ISL95522
 			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);

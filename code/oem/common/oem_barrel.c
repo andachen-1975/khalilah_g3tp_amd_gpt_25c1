@@ -106,32 +106,32 @@ void ConfigACIn(void)
 
 #endif
 
-	if (u8Ship_Led_Mode)
+	if (u8SHIP_LED_Mode)
 	{
 		/*
 		 * wakeup battery from ship mode
 		 */
-		u8Ship_Led_Mode = 0;
-		u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
+		u8SHIP_LED_Mode = 0;
+		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Stop;
 	}
 
 #endif /* HP_BAT_STORAGE_MODE */
 	/*
 	 * clear disachrging flags of battery
 	 */
-	CLEAR_MASK(u8BAT1_Ctrl1, batlow_wake_on_s3);
-	CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
-	CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_run);
-	CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
-	CLEAR_MASK(u8BAT1_Status, bat_low);
-	CLEAR_MASK(u8BAT1_Status, bat_critical_in_s3);
-	CLEAR_MASK(u8BAT1_State, bat_critical);
-	CLEAR_MASK(u8BAT1_Chg_Status, bat_incharge);
-	CLEAR_MASK(u8BAT1_Ctrl3, bat_otp);
+	CLEAR_MASK(u8BAT1_MISC, bat1_low_wake_on_s3);
+	CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
+	CLEAR_MASK(u8BAT1_MISC, pcu_mode_run);
+	CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
+	CLEAR_MASK(u8BAT1_STATUS, bat_low);
+	CLEAR_MASK(u8BAT1_STATUS, bat_critical_in_s3);
+	CLEAR_MASK(u8BAT1_STATE, bat_critical);
+	CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
+	CLEAR_MASK(u8BAT1_MISC3, bat1_otp);
 #if (HP_BLT_SUPPORT)
-	CLEAR_MASK(u8BAT1_AlertMsg, bat_msg_607);
+	CLEAR_MASK(u8BAT1_ALERT_MSG, bat_msg_607);
 #endif
-	u8Bat_Ship_Step = Bat_Ship_mode_Stop;
+	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Stop;
 	u8DC_Prochot_Time = 0;
 	PCH_PROCHOT_OFF();
 	CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
@@ -238,10 +238,10 @@ void ConfigACOut(void)
 #endif
 	u8Smart_Adapter_Id = No_ADP;            		/* reset Adapter ID */
 	u8Smart_Adpater_Status = ADP_WMI_Unknow;
-	CLEAR_MASK(u8BAT1_Ctrl1, pcu_mode_enter);
-	CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);    /* clear force discharge flag */
-	CLEAR_MASK(u8BAT1_Ctrl1, mpm_stop_chg);
-	CLEAR_MASK(u8BAT1_Ctrl3, bat_otp);      		/* New battery OTP */
+	CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
+	CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);    /* clear force discharge flag */
+	CLEAR_MASK(u8BAT1_MISC, mpm_stop_chg);
+	CLEAR_MASK(u8BAT1_MISC3, bat1_otp);      		/* New battery OTP */
 	/* reset charging control flow */
 	SetChargerFlowState(NoBatteryToCharging);
 	CheckAdapterID();
@@ -280,12 +280,12 @@ void ConfigACOut(void)
 	u8PDO1_Retry_Time = 0;
 	u8PDO2_Retry_Time = 0;
 
-	if ((u8BAT1_Fail_Cause != Bat_PreChargeOVP)
-			&& (u8BAT1_Fail_Cause != Bat_FastChargeOVP)
-			&& (u8BAT1_Fail_Cause != Bat_FastChargeUVP))
+	if ((u8BAT1_FAIL_ID != Bat_PreChargeOVP)
+			&& (u8BAT1_FAIL_ID != Bat_FastChargeOVP)
+			&& (u8BAT1_FAIL_ID != Bat_FastChargeUVP))
 	{
-		u8BAT1_Fail_Cause = 0;
-		CLEAR_MASK(u8BAT1_Status, bat_destroy);
+		u8BAT1_FAIL_ID = 0;
+		CLEAR_MASK(u8BAT1_STATUS, bat_destroy);
 	}
 
 #ifdef HP_CONNECTEDSTANDBY
@@ -456,7 +456,7 @@ void SetACOffLine(void)
  */
 void  CheckAdapterID(void)
 {
-	u8WMI_Charge_Mode = 0x80;
+	u8WMI_CHARGE_MODE = 0x80;
 	/*
 	 * Check Adapter ID support
 	 */
@@ -574,7 +574,7 @@ void ReDetectAdapterID(void)
 				 * clear force_discharge feature after detect power adapter and
 				 * the power adapter capacity enough to chargeing battery
 				 */
-				CLEAR_MASK(u8BAT1_Ctrl1, bat1_force_dischg);
+				CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);
 			}
 		}
 

@@ -1131,7 +1131,7 @@ void PF_USB_TypeC_S3_OFF(void)
 		}
 		else										// F10 USB charge item is enable.
 		{
-			if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid)
+			if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
 					&& (u8BAT1_RSOC_L < USBMode_OFF_RSOC))
 			{
 				u8PD_DoProc = OEM_Disable_PORTAll;
@@ -1495,7 +1495,7 @@ void OEM_SX_S0CommVar(void)
 	u8GS_Bx_Threshold=0x03;
 	u8GS_Mobile_Time=0x02;
 #endif
-	u8ROSC_Low = 0x00;
+	u8BAT1_ROSC_Low = 0x00;
 	SET_MASK(u8GSensor_Status,gs_support);    		//[GS] support Cool Sense
 	SET_MASK(u8GSensor_Status,cool_sense_support);    //[GS] support Cool Sense
 	SET_MASK(u8GSensor_Status,gs_motion_state);      //[GS]
@@ -1582,8 +1582,8 @@ void SX_S0CommVar(void)
 	//#endif
 	OEM_SX_S0CommVar();
 	CLEAR_MASK(u8EVT_Status1,Wait_PSW_Off);   		// Re-debounce power button for passing DNBSWON to PCH
-	CLEAR_MASK(u8BAT1_Chg_Status,bat_block_charge);   // for ship mode disable charger
-	CLEAR_MASK(u8BAT1_Status,bat_shipmode_error);   // ship mode for SMBus error
+	CLEAR_MASK(u8BAT1_CHARGE_STATUS,bat_block_charge);   // for ship mode disable charger
+	CLEAR_MASK(u8BAT1_STATUS,bat_shipmode_error);   // ship mode for SMBus error
 	CLEAR_MASK(u8Rtm_Event,stop_smbus);          	//
 	SET_MASK(u8Sys_Ctrl5,full_keys_mode);           // default full keyboard
 	CLEAR_MASK(u8Sys_Ctrl2,force_shutdown);       	//
@@ -1778,7 +1778,7 @@ void OEM_S0_SXCommVar(void)
 	u16EC_S0_To_S5_WDT = 0x00;
 	u8EC_S0_To_S5_Retry = 0x00;
 	u8Disable_ME_Hotkey=0x00;
-	CLEAR_MASK(u8BAT1_Status,bat_critical_in_s3);
+	CLEAR_MASK(u8BAT1_STATUS,bat_critical_in_s3);
 	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
 	// Follow spec
 	S0_SXTurnOffLED();
@@ -1803,20 +1803,20 @@ void OEM_S0_SXCommVar(void)
 #endif
 	CLEAR_MASK(u8Rtm_Event,(gpu_hot_to_s4+cpu_hot_to_s4));
 
-	if ((u8Ship_Mode_HotKey==0x03) && IS_MASK_SET(u8BAT1_Ctrl3,scu_mode))
+	if ((u8SHIP_HotKey==0x03) && IS_MASK_SET(u8BAT1_MISC3,scu_mode))
 	{
 		/*
 		 * WinKey + Backspace Key
 		 */
 #if (HP_BAT_SHIP_MODE_23C1)
-		u8Bat_Ship_Step = Bat_Ship_mode_Start_SCU;
+		u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start_SCU;
 #else
-		u8Bat_Storage_Ctrl = Bat_Storage_mode_Start_SCU;
+		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start_SCU;
 #endif
 	}
 
-	u8Ship_Mode_HotKey = 0;
-	CLEAR_MASK(u8BAT1_Ctrl3,scu_mode);
+	u8SHIP_HotKey = 0;
+	CLEAR_MASK(u8BAT1_MISC3,scu_mode);
 	u8Mpm_LED_flag1 = 0;
 	u8Mpm_LED_flag2 = 0;
 	u8Mpm_KB_BL_Ctrl = 0;
@@ -1825,7 +1825,7 @@ void OEM_S0_SXCommVar(void)
 	LED_Driver = 0;
 #endif
 #if (HP_BLT_SUPPORT)
-	u8BAT1_AlertMsg = 0;
+	u8BAT1_ALERT_MSG = 0;
 #endif
 }
 
@@ -1851,8 +1851,8 @@ void S0_SXCommVar(void)
 	OEM_S0_SXCommVar();
 	CLEAR_MASK(u8Bios_Option_Mode,(bios_recovery_mode+bios_thm_mpm_mode+bios_fan_fullon));
 	u8Sys_Wake_Source = 0;
-	u8BAT_Critical_Time = 0;
-	u8Bat_Critical_Action = 0;
+	u8BAT1_Critical_Time = 0;
+	u8BAT1_Critical_Action = 0;
 	EnableConfigSmartCharger();
 
 	// set TP_OFF pin to input function to avoid leakage
@@ -1923,7 +1923,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8KBTPD_Ctrl12,kb_disable_by_sensor);
 #if (HP_BAT_SAFETY_SUPPORT)
 
-	if (u8BAT1_Rsoc <= 10)
+	if (u8BAT1_RSOC <= 10)
 	{
 		CLEAR_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
 	}
@@ -2087,9 +2087,9 @@ void Oem_TriggerS5S0(void)
 	}
 
 #endif
-	u8Ship_Led_Mode = 0;
-	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
-	u8Bat_Ship_Step = Bat_Ship_mode_Stop;
+	u8SHIP_LED_Mode = 0;
+	u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Stop;
+	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Stop;
 }
 
 
@@ -2160,7 +2160,7 @@ void DoPowerStatus(void)
 			}
 			else
 			{
-				if ((u8BAT1_Rsoc <= u8BAT1_Boot_Cap) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+				if ((u8BAT1_RSOC <= u8BAT_BOOT_CAP) && (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
 				{
 					Oem_DoTriggerS0S5(SC_S0SLPOff, TurnOffRVCC);
 				}
@@ -2491,7 +2491,7 @@ UINT8 CheckEnterDeepSleep(void)
 
 	if (IS_MASK_SET(u8Power_Flag1, adapter_in)
 			&& Read_ACIN()
-			&& IS_MASK_SET(u8BAT1_Chg_Status, bat_incharge))	/* AC present */
+			&& IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_incharge))	/* AC present */
 	{
 		result = 0x01;
 	}
@@ -2542,17 +2542,17 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if (u8BatLow_LED_Time != 0x00)					/* Battery Low LED */
+	if (u8BAT_LOW_LED_Time != 0x00)					/* Battery Low LED */
 	{
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8BAT1_Ctrl3, bat_otp))
+	if (IS_MASK_SET(u8BAT1_MISC3, bat1_otp))
 	{
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8BAT1_Status, bat_in) && IS_MASK_CLEAR(u8BAT1_Ctrl3, bat_valid))
+	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid))
 	{
 		result = 0x01;
 	}
@@ -2567,7 +2567,7 @@ UINT8 CheckEnterDeepSleep(void)
 		result = 0x01;
 	}
 
-	if ((u8Bat_Ship_Step) || (u8Bat_Storage_Ctrl))
+	if ((u8BAT1_SHIP_MODE_STEP) || (u8BAT1_STORAGE_MODE_STEP))
 	{
 		result = 0x01;
 	}
@@ -2590,15 +2590,15 @@ UINT8 CheckEnterDeepSleep(void)
 #ifdef HP_BAT_STORAGE_MODE
 
 	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
-			&& (u8Bat_Storage_Ctrl != 0x00)
+			&& (u8BAT1_STORAGE_MODE_STEP != 0x00)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
 	{
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8BSTG_Misc, ModeByBatS3Enter)
-			|| IS_MASK_SET(u8BSTG_Misc, ModeByBatS0)
-			|| IS_MASK_SET(u8BSTG_Misc, ModeByBatS3))
+	if (IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3Enter)
+			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS0)
+			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3))
 	{
 		result = 0x01;
 	}
@@ -2804,14 +2804,14 @@ void EnterDeepSleep(void)
 	 */
 #if (HP_LID_BAT_STORAGE_MODE)
 
-	if (!u8BSTG_Start_Time) // For auto storage mode
+	if (!u8STORAGE_Start_Time) // For auto storage mode
 	{
 		u32_wake_time = 120 * 32;
 		u16WakeSet_AutoStorage = 0;
 	}
 	else
 	{
-		u16WakeSet_AutoStorage = (AutoStorageMode_Cnt - u8BSTG_Start_Time - 1) * 32;
+		u16WakeSet_AutoStorage = (AutoStorageMode_Cnt - u8STORAGE_Start_Time - 1) * 32;
 		u32_wake_time = (UINT32) u16WakeSet_AutoStorage;
 	}
 
@@ -3137,7 +3137,7 @@ void CheckAutoS5S0(void)		// [CHECKED]
 	}
 	else
 	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_Status, bat_in))
+		if (IS_MASK_SET(u8Power_Flag1, adapter_pin) || IS_MASK_SET(u8BAT1_STATUS, bat_in))
 		{
 			if (BRAM[63] == 0x55)
 			{
@@ -3157,8 +3157,8 @@ void CheckACINPowerOn(void)
 {
 	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5)
 			&& IS_MASK_CLEAR(u8Event_Status,evt_lid)
-			&& ((u8BAT1_Rsoc > u8BAT_S3Wake_Cap)
-				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			&& ((u8BAT1_RSOC > u8BAT_S3WAKE_CAP)
+				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
 			//		&& IS_MASK_SET(u8Sys_Ctrl5,acin_auto_poweron)
 			&& IS_MASK_SET(u8Multiple_Sku,sku_6u))
@@ -3224,8 +3224,8 @@ void Hook_LPCRST(void)
 		u16CPU_Present_Count = 100;
 	}
 
-	u8BAT_Critical_Time = 0;
-	u8Bat_Critical_Action = 0;
+	u8BAT1_Critical_Time = 0;
+	u8BAT1_Critical_Action = 0;
 
 	if (u8Sleep_Type !=0x03)
 	{
@@ -3583,7 +3583,7 @@ void Check_S3WakeDlyEvt(void)		// [CHECKED]
 		if (u8BAT1_S3Wake_Delay_Time == 0)
 		{
 			ECQEvent(Q_S3WAKE_DLY_EVENT, SCIMODE_NORMAL);           // Send this event to notify BIOS to change the battery SOC.
-			CLEAR_MASK(u8BAT1_Status, bat_critical_in_s3);
+			CLEAR_MASK(u8BAT1_STATUS, bat_critical_in_s3);
 		}
 	}
 }
@@ -3755,7 +3755,7 @@ void Thermistor62368Protection_Enter_S4(void)
 {
 	if (u8System_Pwr_State == SYSTEM_S0)
 	{
-		if (u8Fan_AlertMsg,fan_msg_90b)
+		if (u8FAN_FLAG,fan_msg_90b)
 		{
 			if (u8StillFan_ErrorCount < StillFanErrorCNT_MAX)
 			{
@@ -3805,7 +3805,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
 	{
 		// 62368 for 28W CPU
-		if ((u8THERMISTOR2_TEMP > 63) && (u16Other_Watt > 2500) && (u8BAT1_Rsoc < 12))
+		if ((u8THERMISTOR2_TEMP > 63) && (u16Other_Watt > 2500) && (u8BAT1_RSOC < 12))
 		{
 			u8OCP_Thm_On_Time++;
 
@@ -3820,7 +3820,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			u8OCP_Thm_On_Time = 0;
 		}
 
-		if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2500) && (u8BAT1_Rsoc > 12))
+		if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2500) && (u8BAT1_RSOC > 12))
 		{
 			u8OCP_Thm_Off_Time++;
 
@@ -3839,7 +3839,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			if (u8CPU_ID == 0x02)
 			{
 				// 62368 for 28W CPU
-				if ((u8THERMISTOR2_TEMP > 64) && (u16Other_Watt > 2000) && (u8BAT1_Rsoc <= 20))
+				if ((u8THERMISTOR2_TEMP > 64) && (u16Other_Watt > 2000) && (u8BAT1_RSOC <= 20))
 				{
 					u8OCP_Thm_On_Time++;
 
@@ -3964,7 +3964,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 		}
 		else
 		{
-			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
+			if ((u8BAT1_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port1].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else
@@ -3976,7 +3976,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 
 			// When PD port is power source, it's don't need to switch.
 			// To avoid power drop by re-detect.
-			if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
+			if ((u8BAT1_RSOC <= USBMode_OFF_RSOC)&&(IS_MASK_SET(asPDDataS[PD_Port2].Status3,Pd_PowerSource))&&(SystemNotS0))
 			{
 			}
 			else
@@ -3995,18 +3995,18 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	{
 #if (PD_PortAll == 1)
 
-		if ((u8Sys_Usb_Mode != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit))
+		if ((u8SYS_USB_MODE != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit))
 		{
-			u8Sys_Usb_Mode = mode;
+			u8SYS_USB_MODE = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
 		}
 
 #endif
 #if (PD_PortAll >= 2)
 
-		if ((u8Sys_Usb_Mode != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit) && IS_MASK_SETS(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
+		if ((u8SYS_USB_MODE != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit) && IS_MASK_SETS(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
 		{
-			u8Sys_Usb_Mode = mode;
+			u8SYS_USB_MODE = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
 			Oem_Pd_usb_port_power_ctrl(PD_Port2);
 		}
@@ -4040,7 +4040,7 @@ void OEM_MonitorUSBPS(void)
 			else
 			{
 				// DC Mode
-				if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC))
+				if ((u8BAT1_RSOC <= USBMode_OFF_RSOC))
 				{
 					OEM_USBPS_CONTROL(USBMode_OFF);
 				}
@@ -4082,7 +4082,7 @@ void OEM_MonitorUSBPS(void)
 			else
 			{
 				// DC Mode
-				if ((u8BAT1_Rsoc <= USBMode_OFF_RSOC))
+				if ((u8BAT1_RSOC <= USBMode_OFF_RSOC))
 				{
 					OEM_USBPS_CONTROL(USBMode_OFF);
 				}

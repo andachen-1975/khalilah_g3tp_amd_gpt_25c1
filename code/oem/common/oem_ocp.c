@@ -323,7 +323,7 @@ void SystemPowerManager(void)
 			HandleAdapterModePower();
 		}
 	}
-	else if (IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+	else if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
 		u32PDAdp_Curr = (UINT8)(Read_BAT_I()/4);
@@ -338,7 +338,7 @@ void SystemPowerManager(void)
 		u16_sys_watt = ((u32PDAdp_Volt * u32PDAdp_Curr * 300)/(256 * u32_current_sense * u32_current_gain));
 		AverageSystemCurrent(u16_sys_watt);
 
-		if ((u32PDAdp_Curr > u8Bat_Ocp_Peak))
+		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK))
 		{
 			u8OCP_Peak_Time++;
 
@@ -441,7 +441,7 @@ void HandleBatteryModePower(void)
 	u32_current_gain = DC_GAIN;
 	u16_sys_current = ((256 * u32_current_sense * u32_current_gain * u16_sys_watt)/(u16_sys_voltage * 300));
 
-	if ((u16_sys_current > u16Bat_Ocp_HiLimit))
+	if ((u16_sys_current > u16BAT1_OCP_HiLimit))
 	{
 		u8Throttle_On_Time++;
 
@@ -465,9 +465,9 @@ void HandleBatteryModePower(void)
 		u8Throttle_On_Time=0;
 #if 1
 
-		if ((u16_sys_current < u16Bat_Ocp_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
+		if ((u16_sys_current < u16BAT1_OCP_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
 		{
-			if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
+			if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_otp))
 			{
 				u16Throttle_Off_Time++;
 
@@ -509,9 +509,9 @@ void HandleBatteryModePower(void)
 
 		if (u16Other_Watt > u16ELT_Watt)
 		{
-			if (u16_sys_current < u16Bat_Ocp_LoLimit)
+			if (u16_sys_current < u16BAT1_OCP_LoLimit)
 			{
-				if (IS_MASK_CLEAR(u8BAT1_Ctrl3,bat_otp))
+				if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_otp))
 				{
 					u16Throttle_Off_Time++;
 
@@ -624,7 +624,7 @@ void DisableACAPUProcHot(void)
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
+			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
 #endif
 		}
 	}
@@ -657,7 +657,7 @@ void DisableDCAPUProcHot(void)
 			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8BAT1_Chg_Status,bat_recharge);
+			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
 #endif
 		}
 	}
@@ -986,10 +986,10 @@ void AmdSetSystemPowerState(UINT8 table_id)
 
 		case ADP_WMI_Small :	/* DC Mode */
 		case ADP_WMI_Unknow :
-			if (IS_MASK_SET(u8BAT1_Status, bat_in)
-					&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+			if (IS_MASK_SET(u8BAT1_STATUS, bat_in)
+					&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 			{
-				if (u8BAT1_Rsoc >= 85)
+				if (u8BAT1_RSOC >= 85)
 				{
 					AmdLoadDPL1PState(ps_reload);
 				}
@@ -1035,10 +1035,10 @@ void AmdSetSystemPowerState(UINT8 table_id)
 	}
 	else	 // DC mode.
 	{
-		if (IS_MASK_SET(u8BAT1_Status, bat_in)
-				&& IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_STATUS, bat_in)
+				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
-			if (u8BAT1_Rsoc >= 85)
+			if (u8BAT1_RSOC >= 85)
 			{
 				AmdLoadDPL1PState(ps_reload);
 			}

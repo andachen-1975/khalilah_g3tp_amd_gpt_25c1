@@ -611,7 +611,7 @@ void apml_mailbox_runtime_service(void)
 				}
 				else
 				{
-					if (u8BAT1_Rsoc < NVDC_ON_CAP)
+					if (u8BAT1_RSOC < NVDC_ON_CAP)
 					{
 						cmd = AMD_PWR_TBL_DC_less_40[i].cmd;
 						msgIn = 0;

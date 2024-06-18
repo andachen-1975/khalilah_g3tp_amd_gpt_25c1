@@ -37,7 +37,7 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8PsTime_DataIndex,  		Hook_DA_PeakShiftData           },
 	{&u8BIOS_Cmd,             	Hook_E5_DisablePowerButton      },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
-	{&u8BAT1_Info_Cmd,         	Hook_AB_Bat1Information         },
+	{&u8BAT1_INFO_CMD,         	Hook_AB_Bat1Information         },
 #endif
 	{&u8Sys_Ctrl5,          	Hook_A1_CpuType                 },
 	{&u8Thermal_Mode,       	Hook_95_ThermalMode             },
@@ -238,12 +238,12 @@ void PM2_Cmd_32(void)
 {
 	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
 	{
-		if (IS_MASK_SET(u8BAT1_Status,bat_in) && IS_MASK_SET(u8BAT1_Ctrl3,bat_valid))
+		if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
-			CLEAR_MASK(u8BAT1_Chg_Status,bat_incharge);
-			CLEAR_MASK(u8BAT1_State,bat_charging);
-			SET_MASK(u8BAT1_State,bat_discharging);
-			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_CHARGE_STATUS,bat_incharge);
+			CLEAR_MASK(u8BAT1_STATE,bat_charging);
+			SET_MASK(u8BAT1_STATE,bat_discharging);
+			SET_MASK(u8BAT1_MISC,bat1_force_dischg);
 			Adp150_OUT();
 			PM2DO = 0xCD;		/* switch to DC mode */
 		}
@@ -257,8 +257,8 @@ void PM2_Cmd_32(void)
 		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
 		{
 			SET_MASK(u8Power_Flag1,adapter_in);
-			CLEAR_MASK(u8BAT1_State,bat_discharging);
-			CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+			CLEAR_MASK(u8BAT1_STATE,bat_discharging);
+			CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
 			Adp150_IN();
 			PM2DO = 0xCA;       /* switch to AC mode */
 #ifdef HP_Maruko
@@ -386,23 +386,23 @@ void PM2_Cmd_60Data(void)
 		switch (PM2Data[0])
 		{
 		case 0:
-			u8RSOC_Chg_High_Limit = 100;
-			u8RSOC_Chg_Low_Limit = 91;
+			u8BAT1_RSOC_Chg_HiLimit = 100;
+			u8BAT1_RSOC_Chg_LoLimit = 91;
 			break;
 
 		case 1:
-			u8RSOC_Chg_High_Limit = 80;
-			u8RSOC_Chg_Low_Limit = 76;
+			u8BAT1_RSOC_Chg_HiLimit = 80;
+			u8BAT1_RSOC_Chg_LoLimit = 76;
 			break;
 
 		case 2:
-			u8RSOC_Chg_High_Limit = 50;
-			u8RSOC_Chg_Low_Limit = 46;
+			u8BAT1_RSOC_Chg_HiLimit = 50;
+			u8BAT1_RSOC_Chg_LoLimit = 46;
 			break;
 
 		default:
-			u8RSOC_Chg_High_Limit = 80;
-			u8RSOC_Chg_Low_Limit = 76;
+			u8BAT1_RSOC_Chg_HiLimit = 80;
+			u8BAT1_RSOC_Chg_LoLimit = 76;
 			break;
 		}
 
@@ -438,17 +438,17 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
 		switch (PM2Data[0])
 		{
 		case 0x02:	/* Enable CSP by F10 SCU */
-			SET_MASK(u8BAT1_Ctrl3, bat_csp_en);
+			SET_MASK(u8BAT1_MISC3, bat1_csp_en);
 			break;
 
 		case 0x03:	/* Disable CSP by F10 SCU */
-			CLEAR_MASK(u8BAT1_Ctrl3, bat_csp_en);
+			CLEAR_MASK(u8BAT1_MISC3, bat1_csp_en);
 			break;
 
 		case 0x04:
 			SET_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_EN);
 			CLEAR_MASK(u8BAT1_CSP_Flag, GET_CSP_EXT_INFO_DONE);
-			u8BAT1_CSP_DataStatus = READ_CSP_DATA_RUNNING;
+			u8BAT1_CSP_Data_Status = READ_CSP_DATA_RUNNING;
 			break;
 
 		default:
@@ -566,7 +566,7 @@ void PM2_Cmd_74(void)
 #if (BAT_CHARGER_SUPPORT)
 	u8Mfg_RSOC = 60;
 	u8Mfg_Charge_Flow = 0;
-	CLEAR_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
+	CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
 	SetChargerFlowState(PrepareCharge);
 #endif
 }
@@ -964,8 +964,8 @@ void PM2_Cmd_99(void)
 #endif
 	{
 		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
-		SET_MASK(u8BAT1_Status,bat_hotkey_shipmode);
-		u8BSHP_Control_Hotkey = Bat_Ship_mode_Start;
+		SET_MASK(u8BAT1_STATUS,bat_hotkey_shipmode);
+		u8SHP_Control_Hotkey = Bat_Ship_mode_Start;
 	}
 }
 
@@ -979,7 +979,7 @@ void PM2_Cmd_9A(void)
 #ifdef HP_BAT_SHIP_MODE
 	ShipMode_On();
 	/* SMBus error after exit ship mode */
-	SET_MASK(u8BAT1_Status,bat_shipmode_error);
+	SET_MASK(u8BAT1_STATUS,bat_shipmode_error);
 #endif
 }
 
@@ -1003,7 +1003,7 @@ void PM2_Cmd_9C(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9C);
 #ifdef HP_BAT_SHIP_MODE
-	u8Bat_Ship_Step = Bat_Ship_mode_Start;
+	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
 #endif
 }
 
@@ -1014,12 +1014,12 @@ void PM2_Cmd_9D(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9D);
-	EC686C_RamDebug(u8BAT1_Rsoc);
+	EC686C_RamDebug(u8BAT1_RSOC);
 #if (EC_ROM_LOG_SUPPORT)
 	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
 #endif
 #ifdef HP_BAT_STORAGE_MODE
-	u8Bat_Storage_Ctrl = Bat_Storage_mode_Start;
+	u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
 #endif  /* HP_BAT_STORAGE_MODE */
 }
 
@@ -1031,8 +1031,8 @@ void PM2_Cmd_9E(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9E);
 #ifdef HP_BAT_STORAGE_MODE
-	u8Bat_Storage_Ctrl = Bat_Storage_mode_Stop;
-	SET_MASK(u8BSTG_Misc,Po68Cmd9E);
+	u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Stop;
+	SET_MASK(u8STORAGE_MISC,Po68Cmd9E);
 #endif  /* HP_BAT_STORAGE_MODE */
 }
 

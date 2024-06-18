@@ -368,15 +368,15 @@ void SetBarrelAdpDxState(void)
 		}
 		else
 		{
-			if (u8BAT1_Rsoc <= 15)
+			if (u8BAT1_RSOC <= 15)
 			{
-				SET_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
+				SET_MASK(u8BAT1_MISC,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
 				gpu_set_dx_buffer();
 			}
-			else if ((u8BAT1_Rsoc >= 20) || IS_MASK_CLEAR(u8BAT1_Ctrl1,bat_dx_notify_change))
+			else if ((u8BAT1_RSOC >= 20) || IS_MASK_CLEAR(u8BAT1_MISC,bat_dx_notify_change))
 			{
-				CLEAR_MASK(u8BAT1_Ctrl1,bat_dx_notify_change);
+				CLEAR_MASK(u8BAT1_MISC,bat_dx_notify_change);
 				GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD1;
 				gpu_set_dx_buffer();
 			}
@@ -508,7 +508,7 @@ void GpuDynamicBoostEvent(void)
 		}
 		else
 		{
-			if (u8BAT1_Rsoc < NVDC_ON_CAP)
+			if (u8BAT1_RSOC < NVDC_ON_CAP)
 			{
 				SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
 				ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
@@ -531,7 +531,7 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 			&& IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)
 			&& SystemIsS0)
 	{
-		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_Rsoc < NVDC_ON_CAP))
+		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_RSOC < NVDC_ON_CAP))
 		{
 			SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
 			ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
@@ -539,7 +539,7 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 			ClearWMISPLSetting();
 #endif
 		}
-		else if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_Rsoc >= NVDC_ON_CAP))
+		else if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_RSOC >= NVDC_ON_CAP))
 				 && (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Otp)))
 		{
 			CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Disable);

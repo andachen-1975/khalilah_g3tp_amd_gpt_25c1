@@ -562,7 +562,7 @@ void lpm_con_reset(void)
 	con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	hard_reset = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x80;
 
-	if (IS_MASK_CLEAR(u8BAT1_Status,bat_in) || IS_MASK_SET(u8BAT1_Status,bat_destroy))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in) || IS_MASK_SET(u8BAT1_STATUS,bat_destroy))
 	{
 		PPM_SET_ERROR(ERR_CMD_FAIL_DUE_TO_DEAD_BAT);
 		PPM_CMD_ERROR(0);

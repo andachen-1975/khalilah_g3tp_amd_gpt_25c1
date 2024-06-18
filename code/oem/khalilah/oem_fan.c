@@ -1550,19 +1550,19 @@ void CheckFanError(void)		// [CHECKED]
 
 #endif
 #if (DISABLE_FAN_ERRORS)
-			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
-			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
+			CLEAR_MASK(u8FAN_FLAG, fan_msg_90a);
+			CLEAR_MASK(u8FAN_FLAG, fan_msg_90b);
 #else
 
 			if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
 			{
 				/* Set diagnostic flag in status byte */
-				SET_MASK(u8Fan_AlertMsg, fan_msg_90b);
+				SET_MASK(u8FAN_FLAG, fan_msg_90b);
 			}
 			else
 			{
 				/* Clear diagnostic flag in status byte */
-				CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
+				CLEAR_MASK(u8FAN_FLAG, fan_msg_90b);
 			}
 
 #if (SUPPORT_FAN_90A)
@@ -1571,12 +1571,12 @@ void CheckFanError(void)		// [CHECKED]
 			if (u8FanSpeed_Error_Time > (NUM_FAN_FAIL_CHECK/2))
 			{
 				/* Set diagnostic flag to notify BIOS */
-				SET_MASK(u8Fan_AlertMsg, fan_msg_90a);
+				SET_MASK(u8FAN_FLAG, fan_msg_90a);
 			}
 
 #else
 			/* Clear diagnostic flag in status byte */
-			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
+			CLEAR_MASK(u8FAN_FLAG, fan_msg_90a);
 #endif
 #endif	/* (DISABLE_FAN_ERRORS) */
 			u8Fan_Error_Time = 0;		/* Reset count of consecutive errors */
@@ -1606,9 +1606,9 @@ void CheckFanError(void)		// [CHECKED]
 		if ((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0))
 		{
 			/* Ensure Fan speed error bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90a);
+			CLEAR_MASK(u8FAN_FLAG, fan_msg_90a);
 			/* Ensure 90B bit is clear as thermal team request */
-			CLEAR_MASK(u8Fan_AlertMsg, fan_msg_90b);
+			CLEAR_MASK(u8FAN_FLAG, fan_msg_90b);
 #if (SUPPORT_FAN_ERROR_LOG)
 
 			if (!u8Fan_LogLock)

@@ -474,8 +474,8 @@ void PDFWupdateReset(void)		// 20240315 NEED TO CHECK
 #endif
 #if (BAT_CHARGER_SUPPORT)
 			/* let system into learning mode */
-			SET_MASK(u8BAT1_Ctrl1,bat1_force_dischg);
-			SET_MASK(u8BAT1_Ctrl1,pcu_mode_enter);
+			SET_MASK(u8BAT1_MISC,bat1_force_dischg);
+			SET_MASK(u8BAT1_MISC,pcu_mode_enter);
 			/* handle battery discharging */
 			ProcessBatDischarging();
 			ReloadLearnSetting();
