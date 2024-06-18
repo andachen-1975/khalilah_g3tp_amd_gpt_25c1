@@ -33,6 +33,10 @@ typedef enum
 	ADLN_CPU_15W_CC_LOGIC_UMA	= 0x14,		// CC logic 25810,  CPU 15W,    (1 Fan),	UMA,        w/ 45W adapter,     0PDL.
 	JSL_CPU_6W_RTK_PD_UMA 		= 0x15,		// RTK PD 5456H,    CPU 6W,     (Fanless),	UMA,        W/ 45W adapter,     0PDK. (Project drop)
 
+	KR_CPU_TI_PD_GN21			= 0x20,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	STX_CPU_TI_PD_GN22			= 0x21,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN22,        w/ 200W adapter,   G3TR.
+	KR_CPU_TI_PD_GN22			= 0x22,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN22,        w/ 200W adapter,   G3TQ.
+
 	GPU_ID1_NV_GN21_X4          = 0x81,
 	GPU_ID2_NV_GN21_X2          = 0x82,
 	GPU_ID3_NV_GN20P0_R_K2      = 0x83,

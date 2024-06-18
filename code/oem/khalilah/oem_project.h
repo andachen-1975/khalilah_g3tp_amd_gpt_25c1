@@ -609,8 +609,8 @@
 #define SUPPORT_ADP_135W	FALSE	// Platform support 135W adapter
 #define SUPPORT_ADP_150W	FALSE	// Platform support 150W adapter
 #define SUPPORT_ADP_180W	FALSE	// Platform support 180W adapter
-#define SUPPORT_ADP_200W	FALSE	// Platform support 200W adapter
-#define SUPPORT_ADP_230W    TRUE	// Platform support 230W adapter
+#define SUPPORT_ADP_200W	TRUE	// Platform support 200W adapter
+#define SUPPORT_ADP_230W    FALSE	// Platform support 230W adapter
 #define SUPPORT_ADP_280W    FALSE	// Platform support 280W adapter
 #define SUPPORT_ADP_330W	FALSE	// Platform support 330W adapter
 
