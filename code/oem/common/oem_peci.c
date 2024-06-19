@@ -1204,10 +1204,10 @@ void TDP_DefaultSetting(void)
 	// Initial power limit 1/2/4
 	BYTE Index;
 
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
 		// if in ACPI Mode!!
-		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 		{
 			// AC mode!!
 			switch (u8Board_Id)
@@ -1235,7 +1235,7 @@ void TDP_DefaultSetting(void)
 	else
 	{
 		// if in Non-ACPI Mode!!
-		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 		{
 			// AC mode!!
 			switch (u8Board_Id)
@@ -1383,7 +1383,7 @@ void PECI_PowerCtrlAlgorithm(void)
 		{
 			u8PECI_Error_Time = 0;
 			TDP_DefaultSetting();
-			CLEAR_MASK(u8Device_Flag1,thermister_pl1);
+			CLEAR_MASK(u8DEVICE_FLAG1,thermister_pl1);
 			SetPECIPowerCtrlStep(PECI_Step_WritePL1);
 		}
 		else
@@ -1425,7 +1425,7 @@ void PECI_PowerCtrlAlgorithm(void)
 
 #if 0
 
-			if (IS_MASK_CLEAR(u8Sys_Ctrl2,cpu_prochot))
+			if (IS_MASK_CLEAR(u8SYS_MISC2,cpu_prochot))
 			{
 				//PCH_PROCHOT_OFF();
 			}
@@ -1521,7 +1521,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				u8PECI_Cal_EnergyTime = 0;
 
-				if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!u8Host_CS_Flag))
+				if (IS_MASK_SET(u8SYS_MISC1,acpi_os) && (!u8Host_CS_Flag))
 				{
 #if (PECI_PKG_POWER_SUPPORT)
 					PECI_ReadAccumulatedEnergyStatus(); 	// calculate CPU watt for use
@@ -2009,11 +2009,11 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	temperature_DPTF = u8THERMISTOR1_TEMP;
 #ifdef HP_CONNECTEDSTANDBY
 
-	if (((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
-			||(IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))) && (!u8Host_CS_Flag))
+	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
+			||(IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))) && (!u8Host_CS_Flag))
 #else
-	if ((IS_MASK_SET(u8Platform_Ctrl,dptf_off_mode) || IS_MASK_CLEAR(u8Platform_Ctrl,dptf_driver_en))
-			||IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+	if ((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
+			||IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 #endif /*HP_CONNECTEDSTANDBY*/
 	{
 		u8Thm_PL1_SPL_Change++;
@@ -2056,66 +2056,70 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 
 #if 0 //(IR_SENSOR_SUPPORT)		// NEED TO CHECK
 
-		if (!u8KBTPD_Ctrl12,kb_disable_by_sensor) //clamshell mode
+		if (!u8KBTP_MISC2,kb_disable_by_sensor) //clamshell mode
 		{
-			if (IS_MASK_SET(u8Thermal_Mode,quiet_mode))
+			switch (u8THERMAL_MODE & 0x0F)
 			{
+			case quiet_mode :
 				u16PL1_HiLimit_Watt = PL1_Quiet_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Quiet_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Quiet_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Quiet_DnLimit;
-			}
-			else if (IS_MASK_SET(u8Thermal_Mode,cooler_mode))  //cooler mode //check
-			{
+				break;
+
+			case cooler_mode :  //cooler mode //check
 				u16PL1_HiLimit_Watt = PL1_Cooler_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Cooler_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Cooler_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Cooler_DnLimit;
-			}
-			else if (IS_MASK_SET(u8Thermal_Mode,performance_mode)) // performance mode
-			{
+				break;
+
+			case performance_mode: // performance mode
 				u16PL1_HiLimit_Watt = PL1_Perf_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Perf_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Perf_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Perf_DnLimit;
-			}
-			else    //Normal Mode   //Check
-			{
+				break;
+
+			default:    //Normal Mode   //Check
 				u16PL1_HiLimit_Watt = PL1_Normal_UpLimit_W;
 				u16PL1_LoLimit_Watt = PL1_Normal_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = Thermistor_Temp_Normal_UpLimit;
 				u8Thermistor_Temp_LoLimit = Thermistor_Temp_Normal_DnLimit;
+				break;
 			}
 		}
 		else //tablet mode
 		{
-			if (IS_MASK_SET(u8Thermal_Mode,quiet_mode))
+			switch (u8THERMAL_MODE & 0x0F)
 			{
+			case quiet_mode:
 				u16PL1_HiLimit_Watt = T_PL1_Quiet_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Quiet_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Quiet_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Quiet_DnLimit;
-			}
-			else if (IS_MASK_SET(u8Thermal_Mode,cooler_mode))  //cooler mode //check
-			{
+				break;
+
+			case cooler_mode:  //cooler mode //check
 				u16PL1_HiLimit_Watt = T_PL1_Cooler_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Cooler_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Cooler_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Cooler_DnLimit;
-			}
-			else if (IS_MASK_SET(u8Thermal_Mode,performance_mode)) // performance mode
-			{
+				break;
+
+			case performance_mode: // performance mode
 				u16PL1_HiLimit_Watt = T_PL1_Perf_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Perf_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Perf_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Perf_DnLimit;
-			}
-			else    //Normal Mode
-			{
+				break;
+
+			default:    //Normal Mode
 				u16PL1_HiLimit_Watt = T_PL1_Normal_UpLimit_W;
 				u16PL1_LoLimit_Watt = T_PL1_Normal_DnLimit_W;
 				u8Thermistor_Temp_HiLimit = T_Thermistor_Temp_Normal_UpLimit;
 				u8Thermistor_Temp_LoLimit = T_Thermistor_Temp_Normal_DnLimit;
+				break;
 			}
 		}
 
@@ -2169,47 +2173,47 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		return;
 	}
 
-	//u8PowerState_Max=6;
-	u8PowerState_Max=5;
+	//u8DPLX_MAX=6;
+	u8DPLX_MAX=5;
 
 	switch (event)
 	{
 	case DPL1_StepUp:
 		if ((u8Throttle_Cause == throttle_ac_ocp_peak_on) || (u8Throttle_Cause == throttle_bat_ocp_peak_on))
 		{
-			u8PowerState_Now = u8PowerState_Max;
+			u8DPLX = u8DPLX_MAX;
 		}
 		else
 		{
-			if (u8PowerState_Now < u8PowerState_Max)
+			if (u8DPLX < u8DPLX_MAX)
 			{
-				u8PowerState_Now++;
+				u8DPLX++;
 			}
 		}
 
 		break;
 
 	case DPL1_StepDn:
-		if (u8PowerState_Now > u8PowerState_Min)
+		if (u8DPLX > u8DPLX_MIN)
 		{
-			u8PowerState_Now--;
+			u8DPLX--;
 		}
 		else
 		{
-			u8PowerState_Now = u8PowerState_Min;
+			u8DPLX = u8DPLX_MIN;
 		}
 
 		break;
 
-	case DPL1_LOWEST://Set u8PowerState_Now = 10 & write the default PL1 to PECI
-		u8PowerState_Now = u8PowerState_Max;
+	case DPL1_LOWEST://Set u8DPLX = 10 & write the default PL1 to PECI
+		u8DPLX = u8DPLX_MAX;
 		break;
 
-	case DPL1_StepRST://Set u8PowerState_Now = 0 & write the default PL1 to PECI
-		//u8PowerState_Now = 0 ;
+	case DPL1_StepRST://Set u8DPLX = 0 & write the default PL1 to PECI
+		//u8DPLX = 0 ;
 		break;
 
-	case DPL1_SettErr://dont set the u8PowerState_Now and re write the DPL1 value
+	case DPL1_SettErr://dont set the u8DPLX and re write the DPL1 value
 		break;
 
 	case DPL1_Fixed:
@@ -2221,10 +2225,10 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		SetupGPUDxState();
 	}
 
-	if (u8PowerState_Now == u8PowerState_Max)
+	if (u8DPLX == u8DPLX_MAX)
 	{
 		EnableACAPUProcHot();
-		SET_MASK(u8Sys_Ctrl2, cpu_prochot);
+		SET_MASK(u8SYS_MISC2, cpu_prochot);
 		SET_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
 	}
 	else
@@ -2232,14 +2236,14 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		CLEAR_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
 	}
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		switch (u8Board_Id)
 		{
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] << 3);
 			break;
 		}
 	}
@@ -2248,9 +2252,9 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		switch (u8Board_Id)
 		{
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8PowerState_Now] << 3);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] << 3);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] << 3);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] << 3);
 			break;
 		}
 	}
@@ -2327,7 +2331,7 @@ void PECI_ReadAccumulatedEnergyStatus(void)		// [CHECKED] NEED TO CHECK DATA
 		/*
 		 * Calculate Other power
 		 */
-		if ((IS_MASK_SET(u8Power_Flag1, adapter_in)) && (Read_ACIN()))
+		if ((IS_MASK_SET(u8POWER_FLAG1, adapter_in)) && (Read_ACIN()))
 		{
 			if ((u16BAT1_Rate & 0x8000) == 0x8000)
 			{

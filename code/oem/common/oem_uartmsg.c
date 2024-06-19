@@ -180,7 +180,7 @@ void MsgOutAdatperChg()
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Adapter))
 	{
-		my_print2(0,"Adapter is: 0x%x \n\r ",(UINT16)u8Smart_Adapter_Id);
+		my_print2(0,"Adapter is: 0x%x \n\r ",(UINT16)u8SMART_ADAPTER_ID);
 	}
 }
 
@@ -194,16 +194,16 @@ void UartMsg_PS_Chg(UINT8 cause)
 
 	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_PS_Chg))
 	{
-		if (last_ps != u8PowerState_Now)
+		if (last_ps != u8DPLX)
 		{
-			last_ps =u8PowerState_Now;
+			last_ps =u8DPLX;
 			show = 1;
 		}
 	}
 
 	if (show)
 	{
-		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8PowerState_Now,(unsigned int)cause);
+		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8DPLX,(unsigned int)cause);
 	}
 }
 

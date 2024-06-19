@@ -99,7 +99,7 @@ void KBC_Cmd_97Data(void)
 	{
 	case 0x01:	/* Disable TPD */
 #if 0
-		SET_MASK(u8Power_Flag3,touchpad_disable);
+		SET_MASK(u8POWER_FLAG3,touchpad_disable);
 		TP_LED_ON();              		/* Touchpad is disabled */
 		KB6064_RamDebug(0x60);
 		KB6064_RamDebug(0x97);
@@ -109,7 +109,7 @@ void KBC_Cmd_97Data(void)
 
 	case 0x02:	/* Enable TPD */
 #if 0
-		CLEAR_MASK(u8Power_Flag3,touchpad_disable);
+		CLEAR_MASK(u8POWER_FLAG3,touchpad_disable);
 		TP_LED_OFF();               	/* Touchpad is enabled */
 		KB6064_RamDebug(0x60);
 		KB6064_RamDebug(0x97);
@@ -300,7 +300,7 @@ void ResetKBCModule(void)
  */
 void MonitorHostOBF(void)		// NEED TO CHECK
 {
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if ((SystemIsS0) && IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
 		/* system in S0 and ACPI mode */
 		if (IS_MASK_SET(KBHISR,OBF) && IS_MASK_CLEAR(KBHISR,P_IBF))

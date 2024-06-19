@@ -130,7 +130,7 @@ void ProcessPowerLed(void)		// [CHECKED]
 
 	if (SystemIsS0
 			&& IS_MASK_CLEAR(u8HP_WMI0, sys_screen_on)
-			&& IS_MASK_SET(u8Sys_Ctrl1, acpi_os)
+			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
 			&& (u16PanelOff_LEDOff_Time == 0)
 			&& u8Host_CS_Flag)
 		/* Add for Connect Standby
@@ -158,7 +158,7 @@ void ProcessPowerLed(void)		// [CHECKED]
 
 #if (SUPER_KB_SUPPORT)
 
-	if (IS_MASK_SET(u8Event_Status, evt_lid))
+	if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 	{
 		/* check if LID is close!! */
 		u8PWR_LED_Index = 3;
@@ -210,7 +210,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 		u16BAT_LED_Flash_Time = 0x0001;
 	}
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && !CheckSystemAdpTooSmall())
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && !CheckSystemAdpTooSmall())
 	{
 		/* AC adapter plug in */
 #if (HP_BAT_CARE_SUPPORT)
@@ -246,7 +246,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 				u8BAT_LED_Index = 0x04;
 
 				/* check if battery capacity is low in power on sequence. */
-				if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
+				if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on))
 				{
 					/* Battery in discharge */
 					u8BAT_LED_Index = 0x02;
@@ -261,7 +261,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 					u8BAT_LED_Index = 0x07;
 
 					/* check if battery capacity is low in power on sequence. */
-					if (IS_MASK_CLEAR(u8Power_Flag1, power_on))
+					if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on))
 					{
 						/* Battery in discharge */
 						u8BAT_LED_Index = 0x02;
@@ -312,7 +312,7 @@ void ProcessBatteryLed(void)		// [CHECKED]
 
 		if (BattLEDPattern[BATLED_LEN + u8BAT_LED_Index] & u16BAT_LED_Flash_Time)
 		{
-			if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin)))
+			if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin)))
 			{
 				BATLED1_OFF();
 				AC_LED_OFF();
@@ -421,7 +421,7 @@ void Hook_Save_LED_status(void)
 		u8FACTORY_LED_Store |= 0x08;
 	}
 
-	if (IS_MASK_SET(u8System_Flag1, kbled_status))
+	if (IS_MASK_SET(u8SYSTEM_FLAG1, kbled_status))
 	{
 		/* Keyboard backlight LED */
 		u8FACTORY_LED_Store |= 0x10;
@@ -919,7 +919,7 @@ void SystemErrorLEDPatternEx(UINT8 pattern)
  */
 void SetupTouchpadLed(void)
 {
-	if (IS_MASK_SET(u8Power_Flag3, touchpad_disable))
+	if (IS_MASK_SET(u8POWER_FLAG3, touchpad_disable))
 	{
 		TP_DISABLE_ON();
 		TP_LED_ON();
@@ -961,7 +961,7 @@ void S0_SXTurnOffLED(void)
 	{
 #ifdef AMD_MODERNSTANDBY_S3
 
-		if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
+		if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 		{
 			LED_DimmingMode_Enable();
 		}
@@ -1085,7 +1085,7 @@ void InitKBLed(void)
 	u8KBLed_Status = KBBL_FULL;
 	u8KBLed_Status_Last = KBBL_FULL;
 	Set_KBLED_PWM();
-	u8BIOS_KBLed_Timeout = KeyboardBacklightOffTimer;
+	u8BIOS_KBLED_TIMEOUT = KeyboardBacklightOffTimer;
 }
 
 /*
@@ -1155,7 +1155,7 @@ void Check_2C18_KBLED_Status(void)		// [CHECKED]
 		if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Lid) && IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
 		{
 			/* check if LID is open!! */
-			if (IS_MASK_SET(u8Sys_Model, oobe_status))
+			if (IS_MASK_SET(u8SYS_MODEL, oobe_status))
 			{
 				/* Check if OOBE flag was be set!! */
 				EnterKBLedFullOnState();
@@ -1192,7 +1192,7 @@ void Check_2C18_KBLED_Status(void)		// [CHECKED]
  */
 void SetKBLedTimeoutState(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8Sys_Model, oobe_status))
+	if (IS_MASK_CLEAR(u8SYS_MODEL, oobe_status))
 	{
 		if (IS_MASK_CLEAR(u8KBLed_Event, KB_Press)						/* no key assert */
 				&& IS_MASK_CLEAR(u8KBLed_Event, TP_work_onoff)			/* no touch pad event */
@@ -1207,18 +1207,18 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 				/* not meet KBLed timeout */
 				u8KBLed_Timer++;
 
-				if (u8KBLed_Timer >= u8BIOS_KBLed_Timeout)
+				if (u8KBLed_Timer >= u8BIOS_KBLED_TIMEOUT)
 				{
 #if 0	// Disable for DB stage
 
-					if (u8BIOS_KBLed_Timeout)
+					if (u8BIOS_KBLED_TIMEOUT)
 					{
 						SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 					}
 					else
 #endif
 					{
-						/* if u8BIOS_KBLed_Timeout value is 0.
+						/* if u8BIOS_KBLED_TIMEOUT value is 0.
 						 * it's mean backlit need always keep on!!
 						 */
 						CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);

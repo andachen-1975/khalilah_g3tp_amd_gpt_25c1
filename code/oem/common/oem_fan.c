@@ -228,7 +228,7 @@ void FanNoiseSignal_Handler(void)
 {
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
 			&& SystemIsS0
-			&& IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
 		if (u16Target_RPM1 == 0)
 		{
@@ -345,7 +345,7 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	 */
 	if (fan_level_t == 0)
 	{
-		if IS_MASK_SET(u8Rtm_Event, fan_not_always_on)
+		if IS_MASK_SET(u8RTM_EVENT, fan_not_always_on)
 		{
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
@@ -450,7 +450,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	 */
 	if (fan_level_t == 0)
 	{
-		if IS_MASK_SET(u8Rtm_Event, fan_not_always_on)
+		if IS_MASK_SET(u8RTM_EVENT, fan_not_always_on)
 		{
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
@@ -678,7 +678,7 @@ void InitThermalTable1(void)
 				index++;
 			}
 
-			SET_MASK(u8Platform_Ctrl, dual_fan_active);
+			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 			break;
 		}
 	}
@@ -837,7 +837,7 @@ void FanInitOn(void)
 
 	CpuReadPassTask();
 	ClearGPUReadFailCounter();
-	// CLEAR_MASK(u8Rtm_Event,fan_not_always_on);
+	// CLEAR_MASK(u8RTM_EVENT,fan_not_always_on);
 	u8GPU_OTP_S4_Time = 0x00;
 	u16GPU_OTP_S5_Time = 0x00;
 	//FanTestCnt=0;
@@ -880,11 +880,11 @@ void FanInitOff(void)
 	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK+ThmSensor1InitOK+ThmSensor1InitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
-	CLEAR_MASK(u8Rtm_Event,cpu_hot_to_s4);
-	CLEAR_MASK(u8Rtm_Event,gpu_hot_to_s4);
-	// u8Rtm_Event,Gpu2HotThrot=0;
-	CLEAR_MASK(u8Uni_Status,gpu_smbus_fail);
-	CLEAR_MASK(u8Uni_Status,local_sensor_fail);
+	CLEAR_MASK(u8RTM_EVENT,cpu_hot_to_s4);
+	CLEAR_MASK(u8RTM_EVENT,gpu_hot_to_s4);
+	// u8RTM_EVENT,Gpu2HotThrot=0;
+	CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
+	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	FanNoiseSignal_Init();
 #endif
@@ -1074,7 +1074,7 @@ void process_fan1(void)		// [CHECKED]
 			 &&(IS_MASK_SET(POWER_FLAG1, adapter_in))
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-			 && IS_MASK_CLEAR(u8OGH_Status, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
 #if 0 //(IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
@@ -1084,7 +1084,7 @@ void process_fan1(void)		// [CHECKED]
 	{
 		u8FAN_CTRL_OWNER = 0x03;
 
-		if (IS_MASK_CLEAR(u8Rtm_Event, fan_not_always_on)
+		if (IS_MASK_CLEAR(u8RTM_EVENT, fan_not_always_on)
 				&& (u8SET_FAN1_PWM == 0)
 				&& (u8SET_FAN2_PWM == 0)
 		   )
@@ -1258,7 +1258,7 @@ void process_fan2(void)		// [CHECKED]
 			 &&(IS_MASK_SET(POWER_FLAG1, adapter_in))
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-			 && IS_MASK_CLEAR(u8OGH_Status, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
 #if 0 //(IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
@@ -1268,7 +1268,7 @@ void process_fan2(void)		// [CHECKED]
 	{
 		u8FAN_CTRL_OWNER |= 0x30;
 
-		if (IS_MASK_CLEAR(u8Rtm_Event, fan_not_always_on)
+		if (IS_MASK_CLEAR(u8RTM_EVENT, fan_not_always_on)
 				&& (u8SET_FAN1_PWM == 0)
 				&& (u8SET_FAN2_PWM == 0)
 		   )
@@ -1379,7 +1379,7 @@ void FanManager(void)		// [CHECKED]
 	return;
 #else
 
-	if (IS_MASK_VAL(u8Bios_Option_Mode, (bios_thm_mpm_mode + bios_fan_fullon)))
+	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (bios_thm_mpm_mode + bios_fan_fullon)))
 	{
 		if (u8Fan1_Value != u8Fan_Max_Value)
 		{
@@ -1562,7 +1562,7 @@ void CheckFanError(void)		// [CHECKED]
 			CLEAR_MASK(u8FAN_FLAG, fan_msg_90b);
 #else
 
-			if (IS_MASK_CLEAR(u8Bios_Option_Mode, bios_thm_mpm_mode))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, bios_thm_mpm_mode))
 			{
 				/* Set diagnostic flag in status byte */
 				SET_MASK(u8FAN_FLAG, fan_msg_90b);
@@ -1761,14 +1761,14 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		{
 			/*Set CPU temperature to Tj_max to notify system into S4*/
 			u8CPU_TEMP = u8CPU_TjMax;
-			SET_MASK(u8Rtm_Event, cpu_hot_to_s4);;
+			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);;
 		}
 	}
 	else
 	{
 		/* Reset counter */
 		u16CPU_Hot_Time = 0x00;
-		CLEAR_MASK(u8Rtm_Event, cpu_hot_to_s4);
+		CLEAR_MASK(u8RTM_EVENT, cpu_hot_to_s4);
 	}
 }
 
@@ -1925,7 +1925,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 	}
 
 	/* process every 1s!! */
-	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode)) //timebase 1 sec
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_thm_mpm_mode)) //timebase 1 sec
 	{
 #if (DYNAMIC_PL1_SUPPORT)
 		PeciDynamicPL1Function();
@@ -1939,7 +1939,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 void CheckCPUTjmaxID(void)		// [CHECKED]
 {
 	UINT8 CPUTjmaxID;
-	CPUTjmaxID = u8Sys_Ctrl5 >> 1;
+	CPUTjmaxID = u8SYS_MISC5 >> 1;
 	CPUTjmaxID &= 0x03;
 
 	switch ((CPUTjmaxID))
@@ -2026,10 +2026,10 @@ void ResetDebugTemperatureVariable(void)
  */
 void Check_GC6_Status(void)
 {
-	if (IS_MASK_SET(u8Uni_Status,nv_gc6_request))
+	if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_request))
 	{
 		/* BIOS request into GC6 status!! */
-		if (IS_MASK_SET(u8Uni_Status,nv_gc6_ack))
+		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
 		{
 			/* EC ready into GC6 status!! */
 			;
@@ -2044,14 +2044,14 @@ void Check_GC6_Status(void)
 			else
 			{
 				/* EC ready into GC6 */
-				SET_MASK(u8Uni_Status,nv_gc6_ack);
+				SET_MASK(u8SYS_MISC3,nv_gc6_ack);
 			}
 		}
 	}
 	else
 	{
 		/* BIOS request leave GC6 status!! */
-		if (IS_MASK_SET(u8Uni_Status,nv_gc6_ack))
+		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
 		{
 			/* EC in GC6 status!! */
 			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
@@ -2061,7 +2061,7 @@ void Check_GC6_Status(void)
 			else
 			{
 				/* EC ready leave GC6 */
-				CLEAR_MASK(u8Uni_Status,nv_gc6_ack);
+				CLEAR_MASK(u8SYS_MISC3,nv_gc6_ack);
 			}
 		}
 		else
@@ -2080,31 +2080,31 @@ void Check_GC6_Status(void)
  */
 void CheckDPTFdriver(void)		// [CHECKED] CHECK X3D NEW NOFITY METHOD
 {
-	if (SystemIsS0 && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+	if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 	{
-		if (IS_MASK_CLEAR(u8Platform_Ctrl, dptf_ready))
+		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_ready))
 		{
 			u16DPT_Off_Time += 1;
 
 			/* We have 5 mins to clean up dptf_off_mode indicate DPTF driver dead */
-			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8Platform_Ctrl, dptf_off_mode))
+			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
 			{
 				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL);      /* Q87 */
-				SET_MASK(u8Platform_Ctrl, dptf_off_mode);
+				SET_MASK(u8PLATFORM_MISC, dptf_off_mode);
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8Platform_Ctrl, dptf_ready);
-			CLEAR_MASK(u8Platform_Ctrl, dptf_off_mode);
-			SET_MASK(u8Platform_Ctrl, dptf_driver_en);
+			CLEAR_MASK(u8PLATFORM_MISC, dptf_ready);
+			CLEAR_MASK(u8PLATFORM_MISC, dptf_off_mode);
+			SET_MASK(u8PLATFORM_MISC, dptf_driver_en);
 			u16DPT_Off_Time = 0;
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Platform_Ctrl, dptf_ready);
-		CLEAR_MASK(u8Platform_Ctrl, dptf_off_mode);
+		CLEAR_MASK(u8PLATFORM_MISC, dptf_ready);
+		CLEAR_MASK(u8PLATFORM_MISC, dptf_off_mode);
 		u16DPT_Off_Time = 0;
 	}
 }
@@ -2120,7 +2120,7 @@ void DoDptfIntEvent(void)		// [CHECKED]
 	 *         Send interrupt;
 	 *    }
 	 */
-	if (IS_MASK_SET(u8Platform_Ctrl, dptf_driver_en) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 	{
 #if (IR_SENSOR_SUPPORT)
 

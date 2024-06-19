@@ -244,10 +244,10 @@ void OemHWInitialize(void)
 	CheckWakeFromBatStorageMode();
 	OEM_Update_PD_Check();
 
-	if (IS_MASK_SET(u8Power_Flag3,save_rom_flag))
+	if (IS_MASK_SET(u8POWER_FLAG3,save_rom_flag))
 	{
 		Oem_SaveECRomLog();
-		CLEAR_MASK(u8Power_Flag3,save_rom_flag);
+		CLEAR_MASK(u8POWER_FLAG3,save_rom_flag);
 	}
 
 #endif
@@ -366,7 +366,7 @@ void OemFWInitialize(void)
 	{
 #if (HP_PWRBTN_RESET_RTC)
 
-		if (u8ShutDown_Cause == SC_ECPWRSWTimeOut)
+		if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
 		{
 			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE))
 			{
@@ -419,11 +419,11 @@ void OemFWInitialize(void)
 	if (Oem_ReadTopSwapSpi(0xFC0000, 256))
 #endif
 	{
-		SET_MASK(u8Power_Flag3,bios_topswap_en);
+		SET_MASK(u8POWER_FLAG3,bios_topswap_en);
 	}
 	else
 	{
-		CLEAR_MASK(u8Power_Flag3,bios_topswap_en);
+		CLEAR_MASK(u8POWER_FLAG3,bios_topswap_en);
 	}
 
 #endif /* (PLATFORM_ID == INTEL_PLATFORM) */
@@ -432,7 +432,7 @@ void OemFWInitialize(void)
 	u8BAT1_RSOC_L = 0;
 	bRWSMBus(SmBat_Ch, SMbusRB, SmBat_Addr, C_RSOC,&u8BAT1_RSOC_L, 0);
 
-	if ((u8BAT1_RSOC_L>10) && (u8ShutDown_Cause == SC_ECPWRSWTimeOut))
+	if ((u8BAT1_RSOC_L>10) && (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut))
 	{
 		SET_MASK(u8BAT1_MISC,bat1_force_dischg);
 		SET_MASK(u8BAT1_MISC,pcu_mode_enter);
@@ -558,7 +558,7 @@ void SetDefaultVariables(void)
 
 	if (!Read_LID())
 	{
-		SET_MASK(u8Event_Status,evt_lid);
+		SET_MASK(u8EVENT_STATUS,evt_lid);
 	}
 
 	/* LED Ship Mode control */
@@ -585,7 +585,7 @@ void InitOemVariable(void)
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)
-	SET_MASK(u8Sys_Model, usb_charge_en);
+	SET_MASK(u8SYS_MODEL, usb_charge_en);
 #endif
 	/* 8% Blinking Bat LED */
 	u8BAT_LOW_CAP = HP_Low_battery_level;
@@ -627,13 +627,13 @@ void InitOemVariable(void)
 #ifdef AcDc_AutoMode
 	u16AutoMode_OnTimer = 0;
 	u16AutoMode_OffTimer = 0;
-	//	SET_MASK(u8Event_Pending,acdc_auto_mode_en);
+	//	SET_MASK(u8EVENT_PENDING,acdc_auto_mode_en);
 	CLEAR_MASK(u8AutoMode_Status,acdc_auto_state);
 #endif
 #ifdef Lid_AutoMode
 	u16AutoMode_OnTimer = 0;
 	u16AutoMode_OffTimer = 0;
-	//	SET_MASK(u8Event_Pending,lid_auto_mode_en);
+	//	SET_MASK(u8EVENT_PENDING,lid_auto_mode_en);
 	CLEAR_MASK(u8AutoMode_Status,lid_auto_state);
 #endif
 }

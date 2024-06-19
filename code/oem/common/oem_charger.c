@@ -267,7 +267,7 @@ void SetFastChargeControl(void)		// [CHECKED]
 		if (u16BAT1_CC != 0)
 		{
 			if ((u16SBC_Chg_Curr_Last != u16BAT1_CC)
-					&& IS_MASK_CLEAR(u8Sys_Ctrl2, cpu_prochot)
+					&& IS_MASK_CLEAR(u8SYS_MISC2, cpu_prochot)
 					&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_recharge))
 			{
 				NormalChargeBattery();
@@ -451,7 +451,7 @@ void DoWmiCharge(void)		// [CHECKED]
 
 	if ((u8WMI_CHARGE_MODE & 0x80) == 0x00)
 	{
-		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 		{
 			u8WMI_CHARGE_MODE = (Cmd_Fail + WMI_Charge);
 			CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
@@ -517,7 +517,7 @@ void DoWmiTrickleCharge(void)		// [CHECKED]
 {
 	if ((u8WMI_CHARGE_MODE & 0x80) == 0x00)
 	{
-		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 		{
 			u8WMI_CHARGE_MODE = (Cmd_Fail + WMI_TrickleCharge);
 			CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
@@ -743,7 +743,7 @@ void ChargerManager(void)		// [CHECK]
 			}
 		}
 	}
-	else if ((IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	else if ((IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 			 && (!CheckSystemAdpTooSmall())
 			 && IS_MASK_SET(u8BAT1_STATUS, bat_in)
 			 && IS_MASK_CLEAR(u8BAT1_MISC, bat1_force_dischg))

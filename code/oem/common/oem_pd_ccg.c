@@ -1248,7 +1248,7 @@ static void PD_ChkPdPortStatus(BYTE PortN)
 		{
 			if (((asPDDataS[PortN].ContractVolt* 5)/100)< 20)
 			{
-				CLEAR_MASK(u8Power_Flag1, PdAdp_lower20V);
+				CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
 			}
 
 			asPDDataS[PortN].Pd_TypeCStatus = 0;
@@ -2017,7 +2017,7 @@ static void OemPd_Intertupt_handle(void)
 static BYTE OemPd_ErrRecovry_PWRcheck(void)
 {
 	if ((IS_MASK_CLEAR(u8BAT1_STATUS,bat_in)
-			//|| (IS_MASK_SET(u8Power_Flag1, adapter_in))//AC only PD cann't charg for USB device
+			//|| (IS_MASK_SET(u8POWER_FLAG1, adapter_in))//AC only PD cann't charg for USB device
 			|| IS_MASK_SET(u8BAT1_STATUS,bat_destroy)
 			|| IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid)
 			|| wBatCell1V <= 3100
@@ -2991,7 +2991,7 @@ void IfxSetPDAltModeHighResolutionMode()
 	//	WORD CmdAddr_temp = 0;
 	//	CmdAddr_temp = CY_PD_REG_EC_DP_MUX_CONTROL_P0 + (0x1000 * Port_Num);
 
-	if (IS_MASK_SET(u8Sys_Ctrl1, HighResolutionMode))					// F10 setting.
+	if (IS_MASK_SET(u8SYS_MISC1, HighResolutionMode))					// F10 setting.
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Need to set PD register 0x104F/0x204F to 0x01 to enable high resolution
 		{
@@ -3090,7 +3090,7 @@ void PD_InfoPowerState_S0(void)
 	if (OemPd_ErrRecovry_PWRcheck()
 			// To avoid command conflict for power status notify and USB charging en/disable
 			// Due to it's need to setup port disable/enable both power status notify and USBcharging.
-			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8Power_Flag1, adapter_in)&& u8BAT1_RSOC <= USBMode_OFF_RSOC)
+			|| (IS_MASK_SET(SYS_MODEL, EC_USB_CHARGER_En)&&IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)&& u8BAT1_RSOC <= USBMode_OFF_RSOC)
 			|| IS_MASK_CLEAR(SYS_MODEL, EC_USB_CHARGER_En))
 	{
 		PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_SYS_PWR_STATE);
@@ -3511,7 +3511,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 #endif
 		   )
 		{
-			switch (u8Suitable_Adapter_Id)
+			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case (X3x_System200W):
 				if (u32Adp_Watt >= (100*2))
@@ -3529,11 +3529,11 @@ static void PD_Check_Smart_Ada(BYTE Port)
 
 							if (((u32PDAdp_Volt * 5)/100)< 20)
 							{
-								SET_MASK(u8Power_Flag1, PdAdp_lower20V);
+								SET_MASK(u8POWER_FLAG1, PdAdp_lower20V);
 							}
 							else
 							{
-								CLEAR_MASK(u8Power_Flag1, PdAdp_lower20V);
+								CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
 							}
 						}
 					}
@@ -3565,11 +3565,11 @@ static void PD_Check_Smart_Ada(BYTE Port)
 
 							if (((u32PDAdp_Volt * 5)/100)< 20)
 							{
-								SET_MASK(u8Power_Flag1, PdAdp_lower20V);
+								SET_MASK(u8POWER_FLAG1, PdAdp_lower20V);
 							}
 							else
 							{
-								CLEAR_MASK(u8Power_Flag1, PdAdp_lower20V);
+								CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
 							}
 						}
 					}
@@ -3614,12 +3614,12 @@ static void PD_Check_Smart_Ada(BYTE Port)
 	if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable)
 			&& (IS_MASK_SET(asPDDataS[0].PwrStat,PD_Ada) || IS_MASK_SET(asPDDataS[1].PwrStat,PD_Ada)))
 	{
-		SET_MASK(u8Power_Flag1, PdAdp_plugin);
+		SET_MASK(u8POWER_FLAG1, PdAdp_plugin);
 		//RamDebug(0x22);
 	}
 	else
 	{
-		CLEAR_MASK(u8Power_Flag1, PdAdp_plugin);
+		CLEAR_MASK(u8POWER_FLAG1, PdAdp_plugin);
 		//RamDebug(0x33);
 	}
 
@@ -3794,7 +3794,7 @@ static void Oem_Pd_CheckPortPwr(void)
 		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
 		CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg); 		//clear force discharge flag
-		SET_MASK(u8Power_Flag2, smart_adp_error);
+		SET_MASK(u8POWER_FLAG2, smart_adp_error);
 	}
 
 	//------------------//

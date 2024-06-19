@@ -426,7 +426,7 @@ void oem_pd_500ms_A(void)
 		 * PD workround : The PD interrupt will keep low, causing the SUSC/B
 		 * signal of the PCH to not be sent
 		 */
-		if (IS_MASK_SET(u8Sys_Wake_Source,pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
+		if (IS_MASK_SET(u8SYS_WAKE_SOURCE,pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
 		{
 			if (!Read_SUSB())
 			{

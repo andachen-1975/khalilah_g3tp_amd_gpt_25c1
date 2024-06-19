@@ -450,7 +450,7 @@ void PDFWupdateReset(void)		// 20240315 NEED TO CHECK
 	BYTE i;
 #endif
 
-	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && IS_MASK_SET(u8System_Status,TBTUpdate))
+	if ((SystemIsS4 || SystemIsS5 || SystemIsDS5) && IS_MASK_SET(u8SYSTEM_STATUS,TBTUpdate))
 	{
 		// is PD chipset is C version!!
 		if (u8PD_TBT_Update_RST_Time!=0x00)

@@ -594,7 +594,7 @@ void TiPDSetPortRole(void)
 	UINT8 u8_pd_port;
 
 	if ((System_Pd_type == TI_PD) && (SystemIsDS5 || SystemIsS5)
-			&& IS_MASK_SET(u8Event_Status,evt_lid))
+			&& IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 	{
 		if (!Read_HDMI_In())
 		{
@@ -1277,11 +1277,11 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)
 		SET_MASK(asPDDataS[Port_Num].DataStat,PdData_HPD);
 #if (EC_ELPM_SUPPORT)
 
-		if (IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN) && IS_MASK_SET(u8Event_Status,evt_lid))
+		if (IS_MASK_SET(u8PowerSeq_Flag,eLPM_PWRBTN) && IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 		{
 			/* LID close */
-			SET_MASK(u8EC_PState_Wake,ec_auto_mation);
-			u8Auto_Mation_Resume=2;
+			SET_MASK(u8EC_PSW,ec_automation);
+			u8AUTOMATION_RESUME=2;
 		}
 
 #endif /* EC_ELPM_SUPPORT */
@@ -1634,7 +1634,7 @@ void PD_Port_Init(UINT8 Port_Num)
 	{
 		if ((PD_I2C_Read_Buffer[0]==0x41) &&(PD_I2C_Read_Buffer[1]==0x50)&&(PD_I2C_Read_Buffer[2]==0x50)) //'APP'
 		{
-			if (IS_MASK_SET(u8Power_Flag3,pd_fw_update))
+			if (IS_MASK_SET(u8POWER_FLAG3,pd_fw_update))
 			{
 				BRAM[53]=0x00;			// BRAM[53] = 0, EC power down before
 #if (EC_ROM_LOG_SUPPORT)
@@ -1642,7 +1642,7 @@ void PD_Port_Init(UINT8 Port_Num)
 				SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x00;
 				Oem_SaveECRomLog();
 #endif
-				CLEAR_MASK(u8Power_Flag3,pd_fw_update);
+				CLEAR_MASK(u8POWER_FLAG3,pd_fw_update);
 				u8EC_Auto_Power_On = 1;
 			}
 
@@ -2220,7 +2220,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 		//----------------------------
 		if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
 		{
-			switch (u8Suitable_Adapter_Id)
+			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case System_65W:
 			case System_45W:
@@ -2629,7 +2629,7 @@ static void Oem_Pd_CheckPortPwr(void)
 		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);  //the unit is 0.5W	;
 		//Reset Adapter parms.
 		CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg); 		//clear force discharge flag
-		SET_MASK(u8Power_Flag2,smart_adp_error);
+		SET_MASK(u8POWER_FLAG2,smart_adp_error);
 	}
 
 	//------------------//
@@ -3296,7 +3296,7 @@ void TiSetPDAltModeHighResolutionMode()
 {
 	UINT8 Port_Num=0;
 
-	if (IS_MASK_SET(u8Sys_Ctrl2,high_resolution_mode))
+	if (IS_MASK_SET(u8SYS_MISC2,high_resolution_mode))
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Need to set PD register 0x51 UINT82 to 0x14 if enable high resolution
 		{

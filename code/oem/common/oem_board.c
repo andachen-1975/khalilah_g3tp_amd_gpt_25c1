@@ -68,7 +68,7 @@ void init_get_board_hwid(void)
 	u8_pd_port = 0;
 #ifdef FORCE_BOARD
 	u8Board_Id = RPL_CPU_RTK_PD_UMA;
-	u8Suitable_Adapter_Id = ADP_BARL_65W;
+	u8SUITABLE_ADAPTER_ID = ADP_BARL_65W;
 	u8GPU_TYPE = UMA;
 	System_Pd_type = RTK_PD;
 #else
@@ -84,8 +84,8 @@ void init_get_board_hwid(void)
 				&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
 		{
 			u8Board_Id = Board_ID_TBL[index].u8Level;
-			u8Suitable_Adapter_Id = Board_ID_TBL[index].u8Adapter_id;
-			//u8Adapter_Id=u8Suitable_Adapter_Id;
+			u8SUITABLE_ADAPTER_ID = Board_ID_TBL[index].u8Adapter_id;
+			//u8Adapter_Id=u8SUITABLE_ADAPTER_ID;
 			u8GPU_TYPE = Board_ID_TBL[index].u8Gpu_id;
 			//u8GPU_ID = Board_ID_TBL[index].u8Gpu_id;
 			System_Pd_type = Board_ID_TBL[index].u8Pd_id;

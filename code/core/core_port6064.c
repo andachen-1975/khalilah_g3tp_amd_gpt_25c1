@@ -655,7 +655,7 @@ void Cmd_AE(void)
 #if KB_OS_INIT_DELAY
 
 	//if (Ccb42_DISAB_KEY && uSys_Misc1.bit.F_ACPI_OS)
-	if (Ccb42_DISAB_KEY &&IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (Ccb42_DISAB_KEY &&IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
 		u8GetKbbufDelay = 150;
 	}
@@ -1002,7 +1002,7 @@ void Cmd_60Data(void)
 	Ccb42 = KBHIData;
 #if KB_OS_INIT_DELAY
 
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
 		if (((ccb42tmp&BIT4)!=0) && (!Ccb42_DISAB_KEY))
 		{

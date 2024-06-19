@@ -513,7 +513,7 @@ void LedPwrOnAnimationColorRun(void)
 
 		if (u8LEDSpecialModeIndex >= u8LEDSpecialModeTableSize)
 		{
-			if (u8LEDSpecialModeRunCnt && IS_MASK_CLEAR(u8Sys_Ctrl1, acpi_os))
+			if (u8LEDSpecialModeRunCnt && IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 			{
 				if (u8LEDSpecialModeRunCnt)
 				{

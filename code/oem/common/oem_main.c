@@ -212,7 +212,7 @@ void Hook_Timer5msEvent(void)
 
 #endif
 
-	if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
+	if ((SystemIsS0) && IS_MASK_SET(u8SYS_MISC1,dgpu_en))
 	{
 		/* VGA GC6 control */
 		Check_GC6_Status();
@@ -485,7 +485,7 @@ void DelayTask100ms(void)		// [CHECKED]
 
 #if (EC_ACPI_ERR13_RETRY)
 
-	if (IS_MASK_SET(u8Sys_Ctrl1, acpi_os) && SystemIsS0)
+	if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && SystemIsS0)
 	{
 		if (u8ACPI_DebugTime_Start)
 		{
@@ -546,7 +546,7 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 	/*
 	 * Support Hotkey force function.
 	 */
-	//	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+	//	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 	//	{
 	/* ship mode hotkey */
 	HotkeyBatShipMode(u8SHP_Control_Hotkey);
@@ -797,11 +797,11 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 #endif
 
-		if (IS_BIT_CLEAR(u8Rtm_Event, cpu_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, gpu_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, bat_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
-				&& IS_MASK_CLEAR(u8Sys_Ctrl1, local_hot_to_s4))
+		if (IS_BIT_CLEAR(u8RTM_EVENT, cpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, gpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, bat_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)
+				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4))
 		{
 #if (PECI_RD_CPU_TEMP)
 
@@ -833,7 +833,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 #if PECI_PKG_POWER_SUPPORT
 
-		if (IS_MASK_SET(u8Sys_Ctrl1, acpi_os) && (!u8Host_CS_Flag))
+		if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && (!u8Host_CS_Flag))
 		{
 			/* calculate CPU watt for use */
 			PECI_ReadAccumulatedEnergyStatus();
@@ -847,11 +847,11 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
-		if (IS_MASK_CLEAR(u8Rtm_Event, cpu_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, gpu_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, bat_hot_to_s4)
-				&& IS_MASK_CLEAR(u8Rtm_Event, stop_smbus)
-				&& IS_MASK_CLEAR(u8Sys_Ctrl1, local_hot_to_s4))
+		if (IS_MASK_CLEAR(u8RTM_EVENT, cpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, gpu_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, bat_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)
+				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4))
 		{
 			CPUTemperatureAverage(u8CPU_RTL_TEMP);
 		}
@@ -942,11 +942,11 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 void DelayTask1Sec(void)		// [CHECKED]
 {
 	/* Stop power button for BIOS flash */
-	if (u8BIOS_Cmd == 0x5E)
+	if (u8BIOS_CMD == 0x5E)
 	{
 		if (--u16DisPwrBtn_Time == 0)
 		{
-			u8BIOS_Cmd = 0;
+			u8BIOS_CMD = 0;
 		}
 	}
 	else
@@ -959,7 +959,7 @@ void DelayTask1Sec(void)		// [CHECKED]
 	/* WA for issue #1034008 -[MAS][INT]Keyboard(except:F2/F3/F12 keys) and touchpad lost function after opened lid with setting */
 	if ((u8S3_Resume_WA1 != 0) || (u8S3_Resume_WA2 != 0))
 	{
-		if ((SystemIsS0) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+		if ((SystemIsS0) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
 			if (u8S3_Resume_WA1 != 0)
 			{
@@ -1307,14 +1307,14 @@ void ECAutoMation(void)		// NEED TO CHECK
 {
 	if ((SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
 	{
-		if (IS_MASK_SET(u8EC_PState_Wake, ec_auto_mation))
+		if (IS_MASK_SET(u8EC_PSW, ec_automation))
 		{
-			if ((--u8Auto_Mation_Resume) == 0)
+			if ((--u8AUTOMATION_RESUME) == 0)
 			{
-				CLEAR_MASK(u8EC_PState_Wake, ec_auto_mation);
+				CLEAR_MASK(u8EC_PSW, ec_automation);
 
 				/* Lid close */
-				if (IS_MASK_SET(u8Event_Status, evt_lid)
+				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid)
 #if (HDMI_ON_LID_CLOSE_SUPPORT)		// NEED TO CHECK
 						/* It's not meet HDMI IN power on condition */
 						&& Check_HDMI_IN()==0
@@ -1330,7 +1330,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 #if (HP_BAT_SAFETY_SUPPORT)
 
 				if (IS_MASK_SET(u8BAT1_Safty_Status, SafyChgLock)
-						&& (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin) && ((u8BAT1_RSOC <= 10) || (u16BAT1_Temp >T_SMB_58))))
+						&& (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin) && ((u8BAT1_RSOC <= 10) || (u16BAT1_Temp >T_SMB_58))))
 				{
 					if (u8BAT_LOW_LED_Time == 0x00)
 					{
@@ -1338,9 +1338,9 @@ void ECAutoMation(void)		// NEED TO CHECK
 					}
 				}
 				else if (IS_MASK_CLEAR(u8BAT1_Safty_Status, SafyChgLock)
-						 && (IS_MASK_CLEAR(u8Power_Flag1, adapter_in) && ((u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58))))
+						 && (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && ((u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58))))
 #else
-				if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in)
+				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
 						&& (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid) || (u8BAT1_RSOC <= u8BAT_BOOT_CAP) || (u16BAT1_Temp > T_SMB_58)))
 #endif
 				{
@@ -1358,8 +1358,8 @@ void ECAutoMation(void)		// NEED TO CHECK
 					else
 					{
 						if (CheckSystemAdpTooSmall_PWR_ON()
-								&& IS_MASK_SET(u8Power_Flag1, adapter_pin)
-								&& IS_MASK_CLEAR(u8Power_Flag1, power_on))
+								&& IS_MASK_SET(u8POWER_FLAG1, adapter_pin)
+								&& IS_MASK_CLEAR(u8POWER_FLAG1, power_on))
 						{
 							if ((u8BAT1_RSOC > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 							{
@@ -1373,13 +1373,13 @@ void ECAutoMation(void)		// NEED TO CHECK
 					}
 
 #ifdef AMD_MODERNSTANDBY_S3
-					SET_MASK(u8Sys_Wake_Source, ec_automation_wake);
+					SET_MASK(u8SYS_WAKE_SOURCE, ec_automation_wake);
 #endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);
 					Enable_Any_Key_Irq();
 #endif
-					CLEAR_MASK(u8Power_Flag3, quick_web_en);
+					CLEAR_MASK(u8POWER_FLAG3, quick_web_en);
 				}
 			}
 		}

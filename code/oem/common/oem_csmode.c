@@ -55,7 +55,7 @@ UINT8 Hook_ECCheckWakeSource(void)
 {
 	UINT8 WakeFlg = FALSE;
 
-	if (u16EC_CS_Wake_Source & 0x7FFF)
+	if (u16EC_CS_WAKE_SOURCE & 0x7FFF)
 	{
 		WakeFlg = TRUE;
 	}
@@ -275,7 +275,7 @@ void ECEnterDeepDozeMode(void)
 				_nop_();
 				_nop_();
 			}
-			while (((!u16EC_CS_Wake_Source)
+			while (((!u16EC_CS_WAKE_SOURCE)
 					&&(IS_MASK_CLEAR(PM1STS, P_IBF))
 					&& (IS_MASK_CLEAR(PM2STS, P_IBF)))
 					&&(u8Host_CS_Flag));
@@ -466,7 +466,7 @@ void ECPrepareEnterDeepDozeMode(void)
 	IER2=0x00;
 	IER3=0x00;
 	IER4=0x00;
-	u16EC_CS_Wake_Source = 0;
+	u16EC_CS_WAKE_SOURCE = 0;
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
@@ -658,7 +658,7 @@ void CS_User_Absent(void)
 			/*
 			 * EC Standard operation
 			 */
-			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8SYS_MISC1,acpi_os))
 			{
 				if (u16PanelOff_LEDOff_Time!=0)
 				{
@@ -705,7 +705,7 @@ void CS_User_Absent(void)
 				EnterKBLedOffState();
 #if (SUPER_KB_SUPPORT)
 
-				if (IS_MASK_CLEAR(u8Event_Status,evt_lid))
+				if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 				{
 					LED_DimmingMode_Enable();
 				}
@@ -829,8 +829,8 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 		if ((!u8Cs_Entry_LedOff)
 				&& (!u8Host_CS_Flag)
 				&& IS_MASK_SET(u8HP_WMI0, sys_screen_on)				/* screen on */
-				&& IS_MASK_CLEAR(u8Event_Status, evt_lid) 				/* lid on */
-				&& IS_MASK_CLEAR(u8KBTPD_Ctrl12, kb_disable_by_sensor))	/* clamshell mode */
+				&& IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) 				/* lid on */
+				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
 		{
 			LED_DimmingMode_Disable();
 			TurnOnAllLED();
@@ -875,10 +875,10 @@ void service_CsSpecial50ms()
 void service_CsSpecial1000ms()
 {
 	//Read CPU TEMP
-	if (IS_MASK_CLEAR(u8Rtm_Event,cpu_hot_to_s4)
-			&& IS_MASK_CLEAR(u8Rtm_Event,bat_hot_to_s4)
-			&& IS_MASK_CLEAR(u8Rtm_Event,stop_smbus)
-			&& IS_MASK_CLEAR(u8Sys_Ctrl1,local_hot_to_s4))
+	if (IS_MASK_CLEAR(u8RTM_EVENT,cpu_hot_to_s4)
+			&& IS_MASK_CLEAR(u8RTM_EVENT,bat_hot_to_s4)
+			&& IS_MASK_CLEAR(u8RTM_EVENT,stop_smbus)
+			&& IS_MASK_CLEAR(u8SYS_MISC1,local_hot_to_s4))
 	{
 #ifdef PECI_SUPPORT
 #if (PECI_RD_CPU_TEMP)

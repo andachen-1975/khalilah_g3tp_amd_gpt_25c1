@@ -38,9 +38,9 @@ void AverageSystemCurrent(UINT16 u16_sys_i)
 	}
 	else
 	{
-		if (IS_MASK_CLEAR(u8System_Flag1, sys_i_ok))
+		if (IS_MASK_CLEAR(u8SYSTEM_FLAG1, sys_i_ok))
 		{
-			SET_MASK(u8System_Flag1, sys_i_ok);
+			SET_MASK(u8SYSTEM_FLAG1, sys_i_ok);
 		}
 
 		for (i = 0; i < 0x10; i++)
@@ -85,12 +85,12 @@ void SetPDAdpOcpMode(void)
 
 	do
 	{
-		if ((PD_SmartAdapterTab[bTemp1][0]) == u8Smart_Adapter_Id)
+		if ((PD_SmartAdapterTab[bTemp1][0]) == u8SMART_ADAPTER_ID)
 		{
 			if ((PD_SmartAdapterTab[bTemp1][1]) != ADP_WMI_Null)
 			{
 				/* ID for WMI */
-				u8Smart_Adpater_Status = PD_SmartAdapterTab[bTemp1][1];
+				u8SMART_ADAPTER_STATUS = PD_SmartAdapterTab[bTemp1][1];
 			}
 
 			if ((u16PD_SysVoltage != 0) && (u16PD_SysCurrent != 0) && (u16PD_SysWatt > 10))
@@ -99,7 +99,7 @@ void SetPDAdpOcpMode(void)
 				u32PDAdp_Curr = u16PD_SysCurrent;
 				u32_ac_watt = u16PD_SysWatt;
 
-				switch (u8Smart_Adapter_Id & 0xF0)
+				switch (u8SMART_ADAPTER_ID & 0xF0)
 				{
 				case (System_45W << 4):
 					if (u16PD_SysWatt >= (65*2))
@@ -232,7 +232,7 @@ void SetPDAdpOcpMode(void)
 
 		if ((PD_SmartAdapterTab[bTemp1][0]) == 0xFF)
 		{
-			u8Smart_Adpater_Status = ADP_WMI_Unknow;
+			u8SMART_ADAPTER_STATUS = ADP_WMI_Unknow;
 			u16AC_SYSI_HiLimit = ((5*2)*50);
 			u16AC_SYSI_LoLimit = (((5-2)*2)*50);
 			u16AC_Ocp_Peak = (((5+5)*2)*50);
@@ -259,9 +259,9 @@ void SystemPowerManager(void)
 	UINT32 u32_current_sense;
 	UINT32 u32_current_gain;
 
-	if (IS_MASK_CLEAR(u8Power_Flag1,power_on))	{ return; }
+	if (IS_MASK_CLEAR(u8POWER_FLAG1,power_on))	{ return; }
 
-	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 	{
 #if (TYPEC_PD_CHARGER)
 
@@ -304,8 +304,8 @@ void SystemPowerManager(void)
 				u16OCP_Peak_Value = u16SYSI_Average;
 #if (PLATFORM_ID == AMD_PLATFORM)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
-				SET_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
-				u8DPLX_PwrOcp_Now = u8PowerState_Max;
+				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
+				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
 				AmdOcpLevelService(DPL1_LOWEST);
 #else
 				EnableACAPUProcHot();
@@ -349,8 +349,8 @@ void SystemPowerManager(void)
 				u16OCP_Peak_Value = u16_sys_watt;
 #if (PLATFORM_ID == AMD_PLATFORM)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
-				SET_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
-				u8DPLX_PwrOcp_Now = u8PowerState_Max;
+				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
+				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
 				AmdOcpLevelService(DPL1_LOWEST);
 #else
 				EnableDCAPUProcHot();
@@ -397,7 +397,7 @@ void HandleAdapterModePower(void)
 	{
 		u8Throttle_On_Time=0;
 
-		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
+		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8SYSTEM_FLAG1,sys_i_ok))
 		{
 			u16Throttle_Off_Time++;
 
@@ -407,7 +407,7 @@ void HandleAdapterModePower(void)
 				u8Throttle_Cause = throttle_ac_ocp_off;
 #if (PLATFORM_ID == AMD_PLATFORM)
 				CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
-				CLEAR_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+				CLEAR_MASK(u8SYS_MISC2,gpu_ocp_protect);
 				EnableAPUPowerStateDown();
 #else
 				DisableACAPUProcHot();
@@ -465,7 +465,7 @@ void HandleBatteryModePower(void)
 		u8Throttle_On_Time=0;
 #if 1
 
-		if ((u16_sys_current < u16BAT1_OCP_LoLimit) && IS_MASK_SET(u8System_Flag1,sys_i_ok))
+		if ((u16_sys_current < u16BAT1_OCP_LoLimit) && IS_MASK_SET(u8SYSTEM_FLAG1,sys_i_ok))
 		{
 			if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_otp))
 			{
@@ -477,7 +477,7 @@ void HandleBatteryModePower(void)
 					u8Throttle_Cause = throttle_bat_ocp_off;
 #if (PLATFORM_ID == AMD_PLATFORM)
 					CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
-					CLEAR_MASK(u8Sys_Ctrl2,gpu_ocp_protect);
+					CLEAR_MASK(u8SYS_MISC2,gpu_ocp_protect);
 					EnableAPUPowerStateDown();
 #else
 					DisableDCAPUProcHot();
@@ -496,7 +496,7 @@ void HandleBatteryModePower(void)
 
 #else
 
-		if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+		if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
 		{
 			// if GPU is turn on then set external Loading Trig u32Adp_Watt to 40W!!
 			u16ELT_Watt = 4000;		// set 40W!!
@@ -517,7 +517,7 @@ void HandleBatteryModePower(void)
 
 					if (u16Throttle_Off_Time>=250)  //set debounce 250*20ms= 5seconds
 					{
-						//if(u8PowerState_Now <= (u8PowerState_Max-1))
+						//if(u8DPLX <= (u8DPLX_MAX-1))
 						//{
 						//  CLEAR_MASK(GPUProHot_State, DC2OCP_G);
 						//}
@@ -572,10 +572,10 @@ void DisableSysProtect(void)
 	u16Throttle_Off_Time = 0;
 	u8OCP_Peak_Time = 0;
 
-	if (((IS_MASK_SET(u8Power_Flag1,adapter_in))) && ((u8Smart_Adpater_Status==ADP_WMI_Small)
-			|| (u8Smart_Adpater_Status==ADP_WMI_Low_Performance)))
+	if (((IS_MASK_SET(u8POWER_FLAG1,adapter_in))) && ((u8SMART_ADAPTER_STATUS==ADP_WMI_Small)
+			|| (u8SMART_ADAPTER_STATUS==ADP_WMI_Low_Performance)))
 	{
-		if ((u8Smart_Adpater_Status==ADP_WMI_Low_Performance) || (u8Smart_Adpater_Status==ADP_WMI_Small))
+		if ((u8SMART_ADAPTER_STATUS==ADP_WMI_Low_Performance) || (u8SMART_ADAPTER_STATUS==ADP_WMI_Small))
 		{
 			off = 1;
 		}
@@ -604,7 +604,7 @@ void EnableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
+		SET_MASK(u8SYS_MISC2,cpu_prochot);
 		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -619,9 +619,9 @@ void DisableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
+		if (IS_MASK_SET(u8SYS_MISC2,cpu_prochot))
 		{
-			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
+			CLEAR_MASK(u8SYS_MISC2,cpu_prochot);
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
@@ -637,7 +637,7 @@ void EnableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		SET_MASK(u8Sys_Ctrl2,cpu_prochot);
+		SET_MASK(u8SYS_MISC2,cpu_prochot);
 		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
@@ -652,9 +652,9 @@ void DisableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl2,cpu_prochot))
+		if (IS_MASK_SET(u8SYS_MISC2,cpu_prochot))
 		{
-			CLEAR_MASK(u8Sys_Ctrl2,cpu_prochot);
+			CLEAR_MASK(u8SYS_MISC2,cpu_prochot);
 			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
 #if (BAT_CHARGER_SUPPORT)
 			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
@@ -669,9 +669,9 @@ void DisableDCAPUProcHot(void)
 #if (OCP_DPL1_SUPPORT)
 void ConfigDCmodeOCPlevel(void)
 {
-	/* New u8PowerState_Now shall be u8PowerState_Now - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
+	/* New u8DPLX shall be u8DPLX - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
 	/* Set level to 4 */
-	u8PowerState_Now = 3;
+	u8DPLX = 3;
 	OCP_DPL1(DPL1_StepUp);
 	u8Throttle_Cause = 0x00;
 #ifdef UART_DEBUG
@@ -693,7 +693,7 @@ void ClearCurrentBuffer(void)
 	}
 
 	u8YSI_Index = 0;
-	CLEAR_MASK(u8System_Flag1,sys_i_ok);
+	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
 }
 
 /*
@@ -717,10 +717,10 @@ void ECCheckOCPSendQevent(void)		// [CHECKED]
 	switch (u8Throttle_Cause)
 	{
 	case throttle_bat_otp_on :
-		if (IS_MASK_CLEAR(u8Ocp_Otp_Status, otp_throttle_qevent))
+		if (IS_MASK_CLEAR(u8OCP_OTP_STATUS, otp_throttle_qevent))
 		{
-			SET_MASK(u8Ocp_Otp_Status, otp_occur);
-			SET_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
+			SET_MASK(u8OCP_OTP_STATUS, otp_occur);
+			SET_MASK(u8OCP_OTP_STATUS, otp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
 
@@ -730,20 +730,20 @@ void ECCheckOCPSendQevent(void)		// [CHECKED]
 	case throttle_bat_ocp_on:
 	case throttle_bat_ocp_peak_on:
 	case throttle_ac_ocp_peak_on:
-		if (IS_MASK_CLEAR(u8Ocp_Otp_Status, ocp_throttle_qevent))
+		if (IS_MASK_CLEAR(u8OCP_OTP_STATUS, ocp_throttle_qevent))
 		{
-			SET_MASK(u8Ocp_Otp_Status, ocp_occur);
-			SET_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
+			SET_MASK(u8OCP_OTP_STATUS, ocp_occur);
+			SET_MASK(u8OCP_OTP_STATUS, ocp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
 
 		break;
 
 	case throttle_bat_otp_off:
-		if (IS_MASK_SET(u8Ocp_Otp_Status, otp_throttle_qevent))
+		if (IS_MASK_SET(u8OCP_OTP_STATUS, otp_throttle_qevent))
 		{
-			CLEAR_MASK(u8Ocp_Otp_Status, otp_occur);
-			CLEAR_MASK(u8Ocp_Otp_Status, otp_throttle_qevent);
+			CLEAR_MASK(u8OCP_OTP_STATUS, otp_occur);
+			CLEAR_MASK(u8OCP_OTP_STATUS, otp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
 
@@ -751,10 +751,10 @@ void ECCheckOCPSendQevent(void)		// [CHECKED]
 
 	case throttle_ac_ocp_off:
 	case throttle_bat_ocp_off:
-		if (IS_MASK_SET(u8Ocp_Otp_Status, ocp_throttle_qevent))
+		if (IS_MASK_SET(u8OCP_OTP_STATUS, ocp_throttle_qevent))
 		{
-			CLEAR_MASK(u8Ocp_Otp_Status, ocp_occur);
-			CLEAR_MASK(u8Ocp_Otp_Status, ocp_throttle_qevent);
+			CLEAR_MASK(u8OCP_OTP_STATUS, ocp_occur);
+			CLEAR_MASK(u8OCP_OTP_STATUS, ocp_throttle_qevent);
 			ECQEvent(Q_OCPOTP_OCCUR, SCIMODE_NORMAL);
 		}
 
@@ -770,7 +770,7 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
 #if (PLATFORM_ID == AMD_PLATFORM)
 	UINT8 temp_power_state =0;
 
-	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
 	{
 		return;
 	}
@@ -801,11 +801,11 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
 		temp_power_state = u8DPLX_BatLtOtp_Now;
 	}
 
-	if (temp_power_state > u8PowerState_Now)
+	if (temp_power_state > u8DPLX)
 	{
 		AmdOcpLevelService(DPL1_StepUp);
 	}
-	else if (temp_power_state < u8PowerState_Now)
+	else if (temp_power_state < u8DPLX)
 	{
 		AmdOcpLevelService(DPL1_StepDn);
 	}
@@ -821,7 +821,7 @@ void AmdOcpLevelService(UINT8 now_state)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
 
-	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
 	{
 		return;
 	}
@@ -829,38 +829,38 @@ void AmdOcpLevelService(UINT8 now_state)
 	switch (now_state)
 	{
 	case DPL1_StepUp :
-		if (u8PowerState_Now < u8PowerState_Max)
+		if (u8DPLX < u8DPLX_MAX)
 		{
-			u8PowerState_Now ++;
+			u8DPLX ++;
 		}
 
 		u8Power_State_Timer = 10;
 		break;
 
 	case DPL1_StepDn :
-		if (u8PowerState_Now > u8PowerState_Min)
+		if (u8DPLX > u8DPLX_MIN)
 		{
-			u8PowerState_Now --;
+			u8DPLX --;
 		}
 
 		u8Power_State_Timer = 10;
 		break;
 
 	case DPL1_LOWEST :
-		u8PowerState_Now = 5;
+		u8DPLX = 5;
 		break;
 
 	case DPL1_StepRST:
-		u8PowerState_Now = 0;
+		u8DPLX = 0;
 		break;
 	}
 
-	if (u8PowerState_Now == u8PowerState_Max)
+	if (u8DPLX == u8DPLX_MAX)
 	{
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
-				&& IS_MASK_CLEAR(u8Power_Flag1,adapter_pin))
+				&& IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin))
 				|| (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed)
-					&& IS_MASK_SET(u8Power_Flag1,adapter_pin)))
+					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
 		{
 			/*
 			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch
@@ -878,9 +878,9 @@ void AmdOcpLevelService(UINT8 now_state)
 
 #ifdef AMD_STT_V20
 
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		UpdateAPU_PackagePowerTb(u8PowerState_Now);
+		UpdateAPU_PackagePowerTb(u8DPLX);
 	}
 
 #endif
@@ -889,7 +889,7 @@ void AmdOcpLevelService(UINT8 now_state)
 
 void EnableAPUPowerStateUp(void)
 {
-	if (u8DPLX_PwrOcp_Now > u8PowerState_Now)
+	if (u8DPLX_PwrOcp_Now > u8DPLX)
 	{
 		return;
 	}
@@ -904,12 +904,12 @@ void EnableAPUPowerStateDown(void)
 {
 	int u32_adapter_type = 0;
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in)
-			&&((u8Smart_Adpater_Status == ADP_WMI_Small)
-			   || (u8Smart_Adpater_Status == ADP_WMI_Low_Performance)))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)
+			&&((u8SMART_ADAPTER_STATUS == ADP_WMI_Small)
+			   || (u8SMART_ADAPTER_STATUS == ADP_WMI_Low_Performance)))
 	{
-		if ((u8Smart_Adpater_Status == ADP_WMI_Small)
-				|| (u8Smart_Adpater_Status == ADP_WMI_Low_Performance))
+		if ((u8SMART_ADAPTER_STATUS == ADP_WMI_Small)
+				|| (u8SMART_ADAPTER_STATUS == ADP_WMI_Low_Performance))
 		{
 			u32_adapter_type=1;
 		}
@@ -926,7 +926,7 @@ void EnableAPUPowerStateDown(void)
 			u8DPLX_PwrOcp_Now--;
 		}
 
-		if (u8PowerState_Now < u8DPLX_PwrOcp_Max)
+		if (u8DPLX < u8DPLX_PwrOcp_Max)
 		{
 			DisableACAPUProcHot();
 		}
@@ -957,9 +957,9 @@ void AmdSetSystemPowerState(UINT8 table_id)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	u8PState_Table_Id = table_id;
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
-		switch (u8Smart_Adpater_Status)
+		switch (u8SMART_ADAPTER_STATUS)
 		{
 		case ADP_WMI_Light:
 #if (TYPEC_PD_CHARGER)
@@ -1015,9 +1015,9 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			else
 			{
 				/* ADP_WMI_Regular Adapter and control by OGH */
-				switch (u8Thermal_Mode & 0x0F)
+				switch (u8THERMAL_MODE & 0x0F)
 				{
-				case default_mode :
+				case balance_mode :
 					AmdLoadDPL1PState(ps_balance);
 					break;
 
@@ -1061,9 +1061,9 @@ void AmdLoadDPL1PState(UINT8 pwr_state)
 	switch (pwr_state)
 	{
 	case ps_init:
-		u8PowerState_Now = 0;
-		u8PowerState_Min = 0;
-		u8PowerState_Max = DPL1_MAX_PSTATE;
+		u8DPLX = 0;
+		u8DPLX_MIN = 0;
+		u8DPLX_MAX = DPL1_MAX_PSTATE;
 		u8DPLX_Sys_Now = 0;
 		u8DPLX_Sys_Min = 0;
 		u8DPLX_Sys_Max = DPL1_MAX_PSTATE;

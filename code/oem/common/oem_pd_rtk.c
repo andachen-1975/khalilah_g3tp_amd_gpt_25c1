@@ -415,12 +415,12 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 	{
 		if (s->port_partner_usb)
 		{
-			SET_MASK(u8Event_Pending,evt_usbdisk);
+			SET_MASK(u8EVENT_PENDING,evt_usbdisk);
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8Event_Pending,evt_usbdisk);
+		CLEAR_MASK(u8EVENT_PENDING,evt_usbdisk);
 	}
 
 #endif
@@ -588,7 +588,7 @@ UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		break;
 
 	case rt_ucsi_lpm_read_event_4:
-		if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+		if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 		{
 			return lpm_readevent_finish;
 		}
@@ -3925,7 +3925,7 @@ static UINT8 i2c_rt_lpm_set_dp_cfg_vdo(UINT8 portnum_on_vendor_pd)
 	UINT8 u8RTK_PD_HiRes_Data;
 	_rt_lpm_set_vdo_s *s = (_rt_lpm_set_vdo_s*)(PD_I2C_Write_Buffer);
 
-	if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))
+	if (IS_MASK_SET(u8SYS_MISC2, high_resolution_mode))
 	{
 		u8RTK_PD_HiRes_Data = 0x04;	/* (PinD,(4Lane) DisplayPort Config.) [CC log -> DP Config: 0x806] */
 	}
@@ -4814,7 +4814,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 		if (SystemIsS0)
 		{
-			switch (u8Suitable_Adapter_Id)
+			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case (ADP_BARL_45W):
 
@@ -5010,7 +5010,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);		/* the unit is 0.5W	; */
 		/* Reset Adapter parms. */
 		CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);					/* clear force discharge flag */
-		SET_MASK(u8Power_Flag2, smart_adp_error);
+		SET_MASK(u8POWER_FLAG2, smart_adp_error);
 	}
 
 	/*
@@ -5128,7 +5128,7 @@ static void Oem_Pd_CheckPortLimit(void)
 #endif
 #if 0		//(IEC62368_SUPPORT)
 
-	if (IS_MASK_SET(u8Sys_Ctrl1, thm_iec_62368))
+	if (IS_MASK_SET(u8SYS_MISC1, thm_iec_62368))
 	{
 		for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{
@@ -5422,7 +5422,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 			|| (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid) && (u8BAT1_RSOC_L > 3))	// (2) with battery > 3%.
 	   )
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))					// F10 setting is enable  (EC ram 0x368 bit7 is 1)
+		if (IS_MASK_SET(u8SYS_MISC2, high_resolution_mode))					// F10 setting is enable  (EC ram 0x368 bit7 is 1)
 		{
 			if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))	// Set PD to "Enable" HI_RES(high resolution).
 			{
@@ -5448,7 +5448,7 @@ void RtkSetPDAltModeHighResolutionMode(void)
 
 #else
 
-	if (IS_MASK_SET(u8Sys_Ctrl2, high_resolution_mode))						// F10 setting is enable  (EC ram 0x368 bit7 is 1)
+	if (IS_MASK_SET(u8SYS_MISC2, high_resolution_mode))						// F10 setting is enable  (EC ram 0x368 bit7 is 1)
 	{
 		if (IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))		// Set PD to "Enable" HI_RES(high resolution).
 		{

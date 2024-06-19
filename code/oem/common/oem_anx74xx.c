@@ -65,15 +65,15 @@ const ANX74XX_FW Anx74XX_Reg_Tbl[] =
 
 void Anx74xxManager(void)		// NEED TO CHECK
 {
-	if (IS_MASK_SET(u8Event_Status,bit_anx74xx_rd))
+	if (IS_MASK_SET(u8EVENT_STATUS,bit_anx74xx_rd))
 	{
-		CLEAR_MASK(u8Event_Status,bit_anx74xx_rd);
+		CLEAR_MASK(u8EVENT_STATUS,bit_anx74xx_rd);
 		Anx74xxReadEqSetting();
 	}
 
-	if (IS_MASK_SET(u8Event_Status,bit_anx74xx_wr))
+	if (IS_MASK_SET(u8EVENT_STATUS,bit_anx74xx_wr))
 	{
-		CLEAR_MASK(u8Event_Status,bit_anx74xx_wr);
+		CLEAR_MASK(u8EVENT_STATUS,bit_anx74xx_wr);
 		Anx74xxWriteEqSetting();
 	}
 }

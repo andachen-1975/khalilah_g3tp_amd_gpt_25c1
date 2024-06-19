@@ -22,7 +22,7 @@ void HpOghInit(void)
 	u8HP_OGH_FLAG = 0;
 	u8SET_FAN1_PERCENT = 0xFF;
 	u8SET_FAN2_PERCENT = 0xFF;
-	u8HP_OGH_Timer = 0;
+	u8HP_OGH_TIMER = 0;
 }
 
 /*
@@ -37,15 +37,15 @@ void HpOghStatus(void)
 		{
 			CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 			SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
-			u8HP_OGH_Timer = 120;
+			u8HP_OGH_TIMER = 120;
 		}
 
 		/* OGH Timer counting */
-		if (u8HP_OGH_Timer > 0)
+		if (u8HP_OGH_TIMER > 0)
 		{
-			u8HP_OGH_Timer --;
+			u8HP_OGH_TIMER --;
 
-			if (u8HP_OGH_Timer == 0)
+			if (u8HP_OGH_TIMER == 0)
 			{
 				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
@@ -55,7 +55,7 @@ void HpOghStatus(void)
 				//	CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_MAX_SPEED_EN_LAST);
 				u8SET_FAN1_PERCENT = 0xFF;
 				u8SET_FAN2_PERCENT = 0xFF;
-				u8Thermal_Mode &= 0xF0;	/* timeout to deafult mode */
+				u8THERMAL_MODE &= 0xF0;	/* timeout to deafult mode */
 			}
 		}
 

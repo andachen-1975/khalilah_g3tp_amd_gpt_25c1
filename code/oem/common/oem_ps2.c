@@ -276,7 +276,7 @@ BYTE Hook_DisableInternalTB(void)
 #if (TouchPad_only)                 // For Touchpad only project.
 	result = InternalTB_Enable;     // return internal tb enable or disable here by condition.
 
-	if (IS_MASK_SET(u8Event_Status,evt_lid))
+	if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 	{
 		result = InternalTB_Disable;
 	}
@@ -298,15 +298,15 @@ void ECControlTP(void)		// [CHECKED]
 		{
 			if (SystemIsS0)
 			{
-				if (IS_MASK_SET(u8Event_Status, evt_lid))
+				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 				{
 					TP_DISABLE_ON();							//enable TP wake
-					SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);		//0: already send
+					SET_MASK(u8KBTP_MISC1, tpd_send_ok);		//0: already send
 				}
-				else if (IS_MASK_CLEAR(u8Event_Status, evt_kbc_disable))
+				else if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_kbc_disable))
 				{
 					TP_DISABLE_OFF();							//enable TP wake
-					CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);		//0: already send
+					CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);		//0: already send
 				}
 			}
 		}
@@ -320,15 +320,15 @@ void ECControlTP(void)		// [CHECKED]
 		{
 			if (SystemIsS0)
 			{
-				if (IS_MASK_SET(u8Event_Status, evt_lid))
+				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 				{
 					TS_PWR_OFF();
-					CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
+					CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 				}
 				else
 				{
 					TS_PWR_ON();
-					SET_MASK(u8Platform_Ctrl, touch_screen_en);
+					SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 				}
 			}
 		}
@@ -348,17 +348,17 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 	{
 		/*
 		#ifdef HP_GSensor
-				if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
+				if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) && (IS_MASK_CLEAR(GS_Status2,TabletMode) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) && (GSTabletStatusCnt == 0)) // LID open
 		#else
-				if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+				if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
 		#endif
 		*/
-		if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) && IS_MASK_CLEAR(KBTPMISC2, KBDisableByUnKnowAngle)) // LID open
 			//moMo [Add] 20141121_1-
 			//moMo [Add] 20150630_2-
 		{
 			PowerOffClearTPPendingData();
-			SET_MASK(u8Sys_Wake_Source, tpd_wake);
+			SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
 			PulseSBPowerButton(T_MS_WAKE);
 #endif
@@ -379,7 +379,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		if (Hook_DisableInternalTB() == InternalTB_Disable)
 		{
 			PowerOffClearTPPendingData();
-			SET_MASK(u8Sys_Wake_Source, tpd_wake);
+			SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
 		}
 		else
 		{

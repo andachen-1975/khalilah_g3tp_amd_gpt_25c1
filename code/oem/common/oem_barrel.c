@@ -63,9 +63,9 @@ const pPD_ID_DATA WATT_PD_ID_TBL[] =
  */
 void CheckAcIcon(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in)
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)
 			&& CheckSystemAdpTooSmall()
-			&& IS_MASK_SET(u8Power_Flag1, power_on))
+			&& IS_MASK_SET(u8POWER_FLAG1, power_on))
 	{
 		/*
 		 * delay 10 seconds to clear AC ICON
@@ -185,8 +185,8 @@ void ConfigACIn(void)
 		 * AMD use power button to wakeup system from M.S
 		 */
 		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode
-		SET_MASK(u8Sys_Wake_Source, acin_wake);
-		WakeUpReasonFIFO(u8Sys_Wake_Source);
+		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
+		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	}
 	else
 #endif
@@ -200,7 +200,7 @@ void ConfigACIn(void)
 #endif /*HP_CONNECTEDSTANDBY*/
 	ClearShipStorageModeFailStatus();
 #if (IEC62368_SUPPORT)
-	CLEAR_MASK(u8Sys_Ctrl6, thm_iec_62368);
+	CLEAR_MASK(u8SYS_MISC6, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 #endif
 	CheckACINPowerOn();
@@ -236,8 +236,8 @@ void ConfigACOut(void)
 #if (BAT_CHARGER_SUPPORT)
 	DisableCharger();
 #endif
-	u8Smart_Adapter_Id = No_ADP;            		/* reset Adapter ID */
-	u8Smart_Adpater_Status = ADP_WMI_Unknow;
+	u8SMART_ADAPTER_ID = No_ADP;            		/* reset Adapter ID */
+	u8SMART_ADAPTER_STATUS = ADP_WMI_Unknow;
 	CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
 	CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);    /* clear force discharge flag */
 	CLEAR_MASK(u8BAT1_MISC, mpm_stop_chg);
@@ -275,7 +275,7 @@ void ConfigACOut(void)
 	u8Mfg_Charge_Flow = 0;
 	/* modify Reset Factory Battery learning command and set default 66% */
 	u8Mfg_RSOC = 60;
-	CLEAR_MASK(u8Mcpp_Wa, autopoweron_in_s5);
+	CLEAR_MASK(u8MCPP_WA, autopoweron_in_s5);
 	u8PD_Message_ID = 0;
 	u8PDO1_Retry_Time = 0;
 	u8PDO2_Retry_Time = 0;
@@ -297,7 +297,7 @@ void ConfigACOut(void)
 	gpu_set_dx_buffer();
 #endif
 #if (IEC62368_SUPPORT)
-	CLEAR_MASK(u8Sys_Ctrl6, thm_iec_62368);
+	CLEAR_MASK(u8SYS_MISC6, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 #endif
 #if (nVidia_DBDC_SUPPORT)
@@ -366,7 +366,7 @@ void GetSmartAdapterID(void)
 	{
 #endif
 		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
-		u8Smart_Adpater_Status = ADP_WMI_Regular;	/* default normal adapter */
+		u8SMART_ADAPTER_STATUS = ADP_WMI_Regular;	/* default normal adapter */
 		GetBarrelSmartId(Temp_AD_TYPE_ADC, FALSE);
 #if (TYPEC_PD_CHARGER)
 	}
@@ -408,7 +408,7 @@ void GetSmartAdapterID(void)
 	//		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
 	//		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
 #endif
-	u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
+	u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 }
 
 /*
@@ -419,16 +419,16 @@ void SetACOnLine(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/* WA : Fix P-State not update every second */
-	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
 	{
-		SET_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
+		SET_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
 		AmdSetSystemPowerState(PState_ACIn);
 		AmdOcpLevelService(DPL1_UpdateCurrPS);
 	}
 
 #endif
-	SET_MASK(u8Power_Flag1, adapter_in);		/* set default AC IN */
-	u8Power_Source = AC_On_Line;				/* set default AC on line */
+	SET_MASK(u8POWER_FLAG1, adapter_in);		/* set default AC IN */
+	u8BAT1_PSR = AC_On_Line;				/* set default AC on line */
 }
 
 /*
@@ -439,16 +439,16 @@ void SetACOffLine(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/* WA : Fix P-State not update every second */
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
-		CLEAR_MASK(u8Power_Flag1, adapter_in);	/* set default AC IN */
+		CLEAR_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
 		AmdSetSystemPowerState(PState_ACOut);
 		AmdOcpLevelService(DPL1_UpdateCurrPS);
 	}
 
 #endif
-	CLEAR_MASK(u8Power_Flag1, adapter_in);		/* report AC absent */
-	u8Power_Source = AC_Off_Line;				/* AC off-line */
+	CLEAR_MASK(u8POWER_FLAG1, adapter_in);		/* report AC absent */
+	u8BAT1_PSR = AC_Off_Line;				/* AC off-line */
 }
 
 /*
@@ -466,10 +466,10 @@ void  CheckAdapterID(void)
 	 * Check System power support
 	 */
 
-	//u8Smart_Adapter_Id=u8Adapter_Id+0xC0;  // 45W
-	//u8Smart_Adapter_Id = u8Adapter_Id+(u8Suitable_Adapter_Id & 0xF0);
+	//u8SMART_ADAPTER_ID=u8Adapter_Id+0xC0;  // 45W
+	//u8SMART_ADAPTER_ID = u8Adapter_Id+(u8SUITABLE_ADAPTER_ID & 0xF0);
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		if (CheckSystemAdpTooSmall())
 		{
@@ -493,19 +493,19 @@ void  CheckAdapterID(void)
 
 		if ((u8Adapter_Id == ADP_Oths1) || (u8Adapter_Id == ADP_Oths))
 		{
-			SET_MASK(u8Power_Flag2, smart_adp_error);
+			SET_MASK(u8POWER_FLAG2, smart_adp_error);
 		}
 		else
 		{
-			CLEAR_MASK(u8Power_Flag2, smart_adp_error);
+			CLEAR_MASK(u8POWER_FLAG2, smart_adp_error);
 		}
 	}
 	else
 	{
 		SetACOffLine();
 		u8Adapter_Id = No_ADP;
-		u8Smart_Adapter_Id &= 0xF0;
-		CLEAR_MASK(u8Power_Flag2, smart_adp_error);
+		u8SMART_ADAPTER_ID &= 0xF0;
+		CLEAR_MASK(u8POWER_FLAG2, smart_adp_error);
 	}
 
 	/* For OPP 0PA/0P5 project only */
@@ -519,7 +519,7 @@ void  CheckAdapterID(void)
  */
 void ReDetectAdapterID(void)
 {
-	if (IS_MASK_SET(u8Power_Flag2, smart_adp_error) && IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8POWER_FLAG2, smart_adp_error) && IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		GetSmartAdapterID();
 
@@ -527,7 +527,7 @@ void ReDetectAdapterID(void)
 		{
 			SetACOffLine();
 			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
-			CLEAR_MASK(u8Power_Flag2, smart_adp_error);
+			CLEAR_MASK(u8POWER_FLAG2, smart_adp_error);
 		}
 		else
 		{
@@ -545,7 +545,7 @@ void ReDetectAdapterID(void)
 				{
 					u8ACIn_Delay = 0;
 					EnableConfigSmartCharger();
-					CLEAR_MASK(u8Power_Flag2, smart_adp_error);
+					CLEAR_MASK(u8POWER_FLAG2, smart_adp_error);
 				}
 			}
 			else
@@ -566,9 +566,9 @@ void ReDetectAdapterID(void)
 		{
 			SetBarrelAdpOCP();
 
-			if ((u8Smart_Adpater_Status == ADP_WMI_Light)
-					|| (u8Smart_Adpater_Status == ADP_WMI_Regular)
-					|| (u8Smart_Adpater_Status == ADP_WMI_Regular))
+			if ((u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
+					|| (u8SMART_ADAPTER_STATUS == ADP_WMI_Regular)
+					|| (u8SMART_ADAPTER_STATUS == ADP_WMI_Low_Performance))
 			{
 				/*
 				 * clear force_discharge feature after detect power adapter and
@@ -671,7 +671,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 
 	if (ada)
 	{
-		switch (u8Suitable_Adapter_Id)
+		switch (u8SUITABLE_ADAPTER_ID)
 		{
 		case (System_65W << 4):		/* X36 65W */
 		case (System_45W << 4): 	/* X36 65W */
@@ -719,7 +719,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 	return resault;
 #else
 
-	if (u8Smart_Adpater_Status >= ADP_WMI_Small)
+	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
 	{
 		return 1;
 	}
@@ -737,7 +737,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 	{
 		if (SystemIsS0)
 		{
-			switch (u8Suitable_Adapter_Id)
+			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case (System_45W):
 				if (u16Barrel_Watt >= (25*2))
@@ -781,7 +781,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 		{
 			if (SystemIsS0)
 			{
-				switch (u8Suitable_Adapter_Id)
+				switch (u8SUITABLE_ADAPTER_ID)
 				{
 				case (System_45W):
 					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (25*2)))
@@ -815,7 +815,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 			}
 			else if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5 || (u8System_Pwr_State == SYSTEM_S5_S0))
 			{
-				switch (u8Suitable_Adapter_Id)
+				switch (u8SUITABLE_ADAPTER_ID)
 				{
 				case (System_65W):
 				case (System_45W):
@@ -844,7 +844,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 	return 0;
 #else
 
-	if (u8Smart_Adpater_Status >= ADP_WMI_Small)
+	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
 	{
 		return 1;
 	}

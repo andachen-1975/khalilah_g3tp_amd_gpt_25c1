@@ -51,7 +51,7 @@ int main(void)
 #if HP_PWRBTN_RESET_RTC
 
 	//avoid system auto pwr on,when user keep press pwr btn after pwrbtn reset.
-	if ((Read_NBSW()) && (u8ShutDown_Cause == SC_ECPWRSWTimeOut))
+	if ((Read_NBSW()) && (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut))
 	{
 		SET_MASK(u8EVT_Status1, Wait_PSW_Off);
 	}

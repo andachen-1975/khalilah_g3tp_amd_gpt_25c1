@@ -336,7 +336,7 @@ void CheckWakeFromBatStorageMode(void)
 			}
 
 			SPIBuffer[ECLOG_STORGEMODE_DATA_IDX+ECBTemp1-1] = ECBTemp2;
-			SET_MASK(u8Power_Flag3,save_rom_flag);
+			SET_MASK(u8POWER_FLAG3,save_rom_flag);
 		}
 	}
 
@@ -371,11 +371,11 @@ void OEM_Update_PD_Check(void)
 {
 	if (SPIBuffer[ECLOG_PD_IC_UPDATE] == 0x01)
 	{
-		SET_MASK(u8Power_Flag3,pd_fw_update); 	/* 1: PD IC FW need to update */
+		SET_MASK(u8POWER_FLAG3,pd_fw_update); 	/* 1: PD IC FW need to update */
 	}
 	else
 	{
-		CLEAR_MASK(u8Power_Flag3,pd_fw_update);  	/* 0: PD IC FW don't need to update */
+		CLEAR_MASK(u8POWER_FLAG3,pd_fw_update);  	/* 0: PD IC FW don't need to update */
 	}
 
 	/* check Top Swap flag was be set or not!! */
@@ -384,11 +384,11 @@ void OEM_Update_PD_Check(void)
 	switch (ECBTemp1)
 	{
 	case 1:
-		SET_MASK(u8Power_Flag3,topswap_pin);
+		SET_MASK(u8POWER_FLAG3,topswap_pin);
 		break;
 
 	default:
-		CLEAR_MASK(u8Power_Flag3,topswap_pin);
+		CLEAR_MASK(u8POWER_FLAG3,topswap_pin);
 		break;
 	}
 
@@ -397,11 +397,11 @@ void OEM_Update_PD_Check(void)
 
 	if (u8SKU_ID_From_SPI == 0x5A)
 	{
-		SET_MASK(u8Multiple_Sku,sku_6u);
+		SET_MASK(u8SYS_MISC4,sku_6u);
 	}
 	else
 	{
-		CLEAR_MASK(u8Multiple_Sku,sku_6u);
+		CLEAR_MASK(u8SYS_MISC4,sku_6u);
 	}
 
 #endif

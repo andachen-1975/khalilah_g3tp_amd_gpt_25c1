@@ -281,10 +281,10 @@ void MPS_Update_Function(void)
 
 	Update_Table = MPS_All_Table[Table_Index];
 	Table_Size = MPS_All_Table_Size[Table_Index];
-	SET_MASK(u8Rtm_Event, stop_smbus);//Avoid SMbus cmd overlap
+	SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 	GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		if (bRWSMBus(Charger_SMBusCh, SMbusRB, 0x20, 0x28, &ID1, 1)) //Check if Address is "0x20" and read "PRODUCT_ID"
 		{
@@ -374,7 +374,7 @@ void MPS_Update_Function(void)
 
 #endif
 	GPU_FW_OFF();
-	CLEAR_MASK(u8Rtm_Event, stop_smbus);
+	CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 }
 BYTE MPS_Update_Write(void)
 {
@@ -534,7 +534,7 @@ void MPS_Manual_Compare(void)
 
 		Update_Table = MPS_All_Table[Table_Index];
 		Table_Size = MPS_All_Table_Size[Table_Index];
-		SET_MASK(u8Rtm_Event, stop_smbus);//Avoid SMbus cmd overlap
+		SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 		GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 
 		//Delay1MS(2);
@@ -576,7 +576,7 @@ void MPS_Manual_Compare(void)
 		while (index < Table_Size); // Confirm the date is correct
 
 		GPU_FW_OFF();
-		CLEAR_MASK(u8Rtm_Event, stop_smbus);
+		CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 		SET_MASK(MPS_FW_COMPARE_FLAG, MPS_FW_CMP_DONE);
 
 		if (bResult == Table_Size)

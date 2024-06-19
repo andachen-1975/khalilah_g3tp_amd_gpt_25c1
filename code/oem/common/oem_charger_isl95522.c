@@ -39,14 +39,14 @@ void SmartChargerInputCurrentSetting(void)
 	UINT32  Barrel_Adapter_W;
 	UINT32  Barrel_Adapter_V;
 	/*
-	 * u8Smart_Adapter_Id = H-Nibble + L-Nibble
+	 * u8SMART_ADAPTER_ID = H-Nibble + L-Nibble
 	 *      H-Nibble = Suitable Adapter Type (Platform required)
 	 *		L-Nibble = Actual Adapter in Type
 	 * WMI_STA refer to "eAdapter_WMI"
 	 */
 	Barrel_Adapter_V = u16Barrel_Volt;
 
-	switch (u8Suitable_Adapter_Id)
+	switch (u8SUITABLE_ADAPTER_ID)
 	{
 	case (ADP_BARL_45W):
 		if (u16Barrel_Watt <= (45*2))
@@ -285,13 +285,13 @@ void SetBarrelAdpOCP(void)
 
 		do
 		{
-			if (((SmartAdapterTab[bTemp1][0]) == u8Smart_Adapter_Id)
+			if (((SmartAdapterTab[bTemp1][0]) == u8SMART_ADAPTER_ID)
 					|| ((SmartAdapterTab[bTemp1][0]) == 0xFF))
 			{
 				if ((SmartAdapterTab[bTemp1][1]) != ADP_WMI_Null)
 				{
 					/* ID for WMI */
-					u8Smart_Adpater_Status = SmartAdapterTab[bTemp1][1];
+					u8SMART_ADAPTER_STATUS = SmartAdapterTab[bTemp1][1];
 				}
 
 				/*
@@ -330,7 +330,7 @@ void SetBarrelAdpOCP(void)
 		u32ACLimit_S5 = 0;
 	}
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_MISC,bat1_force_dischg))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_MISC,bat1_force_dischg))
 	{
 		/* set AC ICON to enable */
 		SetACOnLine();
@@ -339,10 +339,10 @@ void SetBarrelAdpOCP(void)
 	{
 		SetACOffLine();
 		u8Adapter_Id=No_ADP;
-		CLEAR_MASK(u8Power_Flag2,smart_adp_error);
+		CLEAR_MASK(u8POWER_FLAG2,smart_adp_error);
 	}
 
-	if (u8Smart_Adpater_Status >= ADP_WMI_Light)
+	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Light)
 	{
 #if (PLATFORM_ID==INTEL_PLATFORM)
 		GPU_Dx_Data_Buf[F_ACDC_Index] = 0xD4;
@@ -541,21 +541,21 @@ void ChargerMethod(void)		// NEED TO CHECK
 			if ((IS_MASK_SET(u8BAT1_MISC3,bat1_valid)) &&
 					(u8BAT1_RSOC > Hybrid_boot_on_RSOC) &&
 					(u16BAT1_Temp <= T_SMB_60) &&
-					(IS_MASK_SET(u8Power_Flag1,adapter_in)) &&
-					(u8Smart_Adpater_Status == 0x01))
+					(IS_MASK_SET(u8POWER_FLAG1,adapter_in)) &&
+					(u8SMART_ADAPTER_STATUS == 0x01))
 			{
 				/* Enable hybrid power boost */
-				CLEAR_MASK(u8System_Status,HybridBoostOff);
+				CLEAR_MASK(u8SYSTEM_STATUS,HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else if ((IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid)) ||
 					 (u8BAT1_RSOC <= Hybrid_boot_off_RSOC) ||
 					 (u16BAT1_Temp > T_SMB_60) ||
-					 (u8Smart_Adpater_Status != 0x01) ||
-					 (IS_MASK_CLEAR(u8Power_Flag1,adapter_in)))
+					 (u8SMART_ADAPTER_STATUS != 0x01) ||
+					 (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in)))
 			{
 				/* Disable hybrid power boost */
-				SET_MASK(u8System_Status,HybridBoostOff);
+				SET_MASK(u8SYSTEM_STATUS,HybridBoostOff);
 				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}
 
@@ -640,7 +640,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 
 			//if ((IS_MASK_SET(POWER_FLAG1, adapter_pin))&&(IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg)||IS_MASK_SET(PeakShiftState, DisableAdapter)))
-			if (IS_MASK_SET(u8Power_Flag1, adapter_pin) &&
+			if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) &&
 					(IS_MASK_SET(u8BAT1_MISC,bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status,PS_DisableAdapter)))
 			{
 				u16SBC_Control1 |= (BIT1);					// Learn Mode (BIT1)
@@ -663,7 +663,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			// Check hybrid power boost bit
 			//if (IS_MASK_CLEAR(SystemStatus, HybridBoostOff))
-			if (IS_MASK_CLEAR(u8System_Status,HybridBoostOff))
+			if (IS_MASK_CLEAR(u8SYSTEM_STATUS,HybridBoostOff))
 			{
 				// Enable hybrid power boost bit
 				u16SBC_Control1 &= ~(BIT10);				// Turbo/Boost Mode (BIT10)
@@ -697,7 +697,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			else // Barrel adapter
 #endif
 			{
-				switch (u8Smart_Adapter_Id & 0xF)
+				switch (u8SMART_ADAPTER_ID & 0xF)
 				{
 				case ADP_BARL_45W:
 					u16SBC_AC_Prochot = ISL95522_0x47_Setting_45W;
@@ -767,7 +767,7 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 {
 	UINT32  temp_Adapter_C;
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
 		if (IS_MASK_CLEAR(u8Charger_Status, NVDC_Disable_Charger))
 		{
@@ -800,7 +800,7 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 			temp_Adapter_C = ((temp_Adapter_C * 8) / 10);
 
 			/* check if average System power < 80% average OCP trig point power!! */
-			if ((u16SYSI_Average < temp_Adapter_C) && (u8PowerState_Now == 0))
+			if ((u16SYSI_Average < temp_Adapter_C) && (u8DPLX == 0))
 			{
 				if (++u8NVDC_EnCharger_Time >= 5)
 				{

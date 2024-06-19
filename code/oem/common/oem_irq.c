@@ -581,7 +581,7 @@ void Monitor_S3_WakeSource(void)
 
 	if (SystemIsS3)
 	{
-		if (IS_MASK_CLEAR(u8Event_Status, evt_lid) && IS_MASK_SET(u8EC_PState_Wake, ec_tpd_wake))
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) && IS_MASK_SET(u8EC_PSW, ec_tpd_wake))
 		{
 			/* LID open */
 			if (!u8TP_WAKE_STATUS2)
@@ -590,9 +590,9 @@ void Monitor_S3_WakeSource(void)
 				{
 					u8TP_WAKE_STATUS2 = 1;
 					u8TP_WAKE_STATUS = 0;
-					SET_MASK(u8Sys_Wake_Source, tpd_wake);
+					SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
-					WakeUpReasonFIFO(u8Sys_Wake_Source);
+					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
 #else
 					PulseSBPowerButton(T_MS_WAKE);
@@ -602,9 +602,9 @@ void Monitor_S3_WakeSource(void)
 				{
 					u8TP_WAKE_STATUS2 = 2;
 					u8TP_WAKE_STATUS = 0;
-					SET_MASK(u8Sys_Wake_Source, tpd_wake);
+					SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
-					WakeUpReasonFIFO(u8Sys_Wake_Source);
+					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
 #else
 					PulseSBPowerButton(T_MS_WAKE);
@@ -768,7 +768,7 @@ void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 	//if(u8Host_CS_Flag)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif /*HP_CONNECTEDSTANDBY*/
 #if 0
@@ -856,7 +856,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 #ifdef HP_CONNECTEDSTANDBY
 		//if(u8Host_CS_Flag)
 		{
-			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
 #endif /*HP_CONNECTEDSTANDBY*/
 		CLEAR_MASK(WUENR1, BIT1);
@@ -871,7 +871,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 #ifdef HP_CONNECTEDSTANDBY
 		//if(u8Host_CS_Flag)
 		{
-			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
 #endif /*HP_CONNECTEDSTANDBY*/
 		CLEAR_MASK(WUENR1, BIT3);
@@ -884,7 +884,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 #ifdef HP_CONNECTEDSTANDBY
 		//if(u8Host_CS_Flag)
 		{
-			SET_MASK(u16EC_CS_Wake_Source, evt_touchpad);
+			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
 #endif /*HP_CONNECTEDSTANDBY*/
 		CLEAR_MASK(WUENR1, BIT5);
@@ -899,7 +899,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 #ifdef HP_CONNECTEDSTANDBY
 		//if(u8Host_CS_Flag)
 		{
-			SET_MASK(u16EC_CS_Wake_Source, evt_espi_cmd);
+			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_espi_cmd);
 		}
 #endif /*HP_CONNECTEDSTANDBY*/
 		CLEAR_MASK(WUENR4, BIT2);
@@ -1053,7 +1053,7 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
 		if (!Read_LID())			/* if LID is open then set wake source event!! */
 		{
 			u8Internal_CS_Flag = FALSE;
-			SET_MASK(u16EC_CS_Wake_Source, evt_anykey);
+			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_anykey);
 		}
 	}
 #endif
@@ -1079,7 +1079,7 @@ void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_pwr_button);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_pwr_button);
 	}
 #endif
 }
@@ -2096,7 +2096,7 @@ void ISR_CODE_OEM Hook_IRQ_INT73_WKO71(void)
 	{
 		u8Internal_CS_Flag = FALSE;
 		u8CS_Absent_Status = 0x01;
-		SET_MASK(u16EC_CS_Wake_Source, evt_pd1_Chg);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_pd1_Chg);
 	}
 #endif
 }
@@ -2134,7 +2134,7 @@ void ISR_CODE_OEM Hook_IRQ_INT75_WKO73(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif
 }
@@ -2401,7 +2401,7 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_kb_disable);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_kb_disable);
 	}
 #endif
 }
@@ -2439,7 +2439,7 @@ void ISR_CODE_OEM Hook_IRQ_INT94_WKO86(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_abnormal);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif
 }
@@ -2617,7 +2617,7 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_IOExt_int);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_IOExt_int);
 	}
 #endif
 }
@@ -2641,7 +2641,7 @@ void ISR_CODE_OEM Hook_IRQ_INT107_WKO102(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_Lid_Chg);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_Lid_Chg);
 	}
 #endif
 }
@@ -2679,7 +2679,7 @@ void ISR_CODE_OEM Hook_IRQ_INT109_WKO104(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_adp_chg);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_adp_chg);
 	}
 #endif
 }
@@ -2791,7 +2791,7 @@ void ISR_CODE_OEM Hook_IRQ_INT116_WKO111(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_adp_chg);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_adp_chg);
 	}
 #endif
 #endif
@@ -2844,7 +2844,7 @@ void ISR_CODE_OEM Hook_IRQ_INT119_WKO114(void)
 	//if(xEC_HostCSFlg)
 	{
 		u8Internal_CS_Flag = FALSE;
-		SET_MASK(u16EC_CS_Wake_Source, evt_ac_chg);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_ac_chg);
 	}
 #endif
 }
@@ -3383,7 +3383,7 @@ void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 
 	if (u8Host_CS_Flag)
 	{
-		SET_MASK(u16EC_CS_Wake_Source, evt_ext_Timer);
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_ext_Timer);
 	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */

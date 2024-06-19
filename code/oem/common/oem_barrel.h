@@ -108,7 +108,7 @@
 #define ADP_BARL_Oths1          0x0F
 
 /*
- * -- u8Suitable_Adapter_Id for X3x series --
+ * -- u8SUITABLE_ADAPTER_ID for X3x series --
  * -- by Individual project requirements    --
  */
 #define System_45W				0x01	/* System suitable power for X3x series */

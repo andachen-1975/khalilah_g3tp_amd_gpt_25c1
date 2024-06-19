@@ -712,7 +712,7 @@ void RTVCore_Handler(void)
 #if 0
 #if (TYPEC_PD_SUPPORT&TI_PD)
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_in)&&(IS_MASK_CLEAR(learn_mode_status,pd_chger_stop_learn)))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)&&(IS_MASK_CLEAR(learn_mode_status,pd_chger_stop_learn)))
 	{
 		return;
 	}

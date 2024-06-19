@@ -34,14 +34,14 @@
 const sECRamSS asPm2ECRamSS[] =
 {
 	{&u8Sys_Err_Led,          	Hook_6A_SystemErrorLEDPattern   },
-	{&u8PsTime_DataIndex,  		Hook_DA_PeakShiftData           },
-	{&u8BIOS_Cmd,             	Hook_E5_DisablePowerButton      },
+	{&u8PEAKSHIFT_DATA_INDEX,  	Hook_DA_PeakShiftData           },
+	{&u8BIOS_CMD,             	Hook_E5_DisablePowerButton      },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
 	{&u8BAT1_INFO_CMD,         	Hook_AB_Bat1Information         },
 #endif
-	{&u8Sys_Ctrl5,          	Hook_A1_CpuType                 },
-	{&u8Thermal_Mode,       	Hook_95_ThermalMode             },
-	{&u8Sys_Ctrl2,         		Hook_68_PDHiResMode             },
+	{&u8SYS_MISC5,          	Hook_A1_CpuType                 },
+	{&u8THERMAL_MODE,       	Hook_95_ThermalMode             },
+	{&u8SYS_MISC2,         		Hook_68_PDHiResMode             },
 #if (NVIDIA_DB20_SUPPORT)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,          	Hook_29_PL1_SPL                 },
@@ -112,7 +112,7 @@ void PM2WriteEcMemory()
  */
 void AutomationReport(void)
 {
-	PM2DO = u8Report_Value;
+	PM2DO = u8REPORT_VALUE;
 }
 
 /*
@@ -165,17 +165,17 @@ void AutoMationProtocol(void)
 	{
 	case 0x00:      /* Make 	*/
 		Send_Key(u8_keyID, MAKE_EVENT);
-		u8Report_Value = u8SIT_Value | 0xc0;
+		u8REPORT_VALUE = u8SIT_Value | 0xc0;
 		break;
 
 	case 0x20:      /* Repeat	*/
 		Send_Key(u8_keyID, REPEAT_EVENT);
-		u8Report_Value = u8SIT_Value | 0xc0;
+		u8REPORT_VALUE = u8SIT_Value | 0xc0;
 		break;
 
 	case 0x40:      /* Break	*/
 		Send_Key(u8_keyID, BREAK_EVENT);
-		u8Report_Value = u8SIT_Value | 0xc0;
+		u8REPORT_VALUE = u8SIT_Value | 0xc0;
 		break;
 
 	case 0x80:      /* Return value report	*/
@@ -226,8 +226,8 @@ void PM2_Cmd_31Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		u8Auto_Mation_Resume = PM2Data[0];
-		SET_MASK(u8EC_PState_Wake,ec_auto_mation);
+		u8AUTOMATION_RESUME = PM2Data[0];
+		SET_MASK(u8EC_PSW,ec_automation);
 	}
 }
 
@@ -236,7 +236,7 @@ void PM2_Cmd_31Data(void)
  */
 void PM2_Cmd_32(void)
 {
-	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 	{
 		if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
@@ -254,9 +254,9 @@ void PM2_Cmd_32(void)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 		{
-			SET_MASK(u8Power_Flag1,adapter_in);
+			SET_MASK(u8POWER_FLAG1,adapter_in);
 			CLEAR_MASK(u8BAT1_STATE,bat_discharging);
 			CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
 			Adp150_IN();
@@ -308,19 +308,19 @@ void PM2_Cmd_3FData(void)
 		{
 		case 1:	/* Enable Fn scan code */
 			SET_MASK(u8MPM_Mode, FnKeyScanCode);
-			CLEAR_MASK(u8Sys_Ctrl1, action_key_en);
-			CLEAR_MASK(u8Power_Flag3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
+			CLEAR_MASK(u8SYS_MISC1, action_key_en);
+			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
 			CLEAR_MASK(u8MPM_Mode, FnKeyScanCode);
 #if HP_GAMING_MODEL
-			CLEAR_MASK(u8Sys_Ctrl1, action_key_en);
+			CLEAR_MASK(u8SYS_MISC1, action_key_en);
 #else
-			SET_MASK(u8Sys_Ctrl1, action_key_en);
+			SET_MASK(u8SYS_MISC1, action_key_en);
 #endif
-			CLEAR_MASK(u8Power_Flag3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
+			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
 			PM2DO = 0xFA;
 			break;
 
@@ -336,7 +336,7 @@ void PM2_Cmd_3FData(void)
 				u8_MFG_status_temp &= ~(BIT0);
 			}
 
-			if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))
+			if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 			{
 				u8_MFG_status_temp |= BIT1;
 			}
@@ -406,7 +406,7 @@ void PM2_Cmd_60Data(void)
 			break;
 		}
 
-		if (IS_MASK_CLEAR(u8Power_Flag1, adapter_pin))
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 		{
 #if (BAT_CHARGER_SUPPORT)
 			CheckBatteryRSOC();
@@ -467,7 +467,7 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
  */
 void PM2_Cmd_70(void)
 {
-	SET_MASK(u8Uni_Status, lid_mpm_mode);
+	SET_MASK(u8SYS_MISC3, lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
@@ -475,15 +475,15 @@ void PM2_Cmd_70(void)
 	{
 		/* system in S0 and LID is close */
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status, evt_lid);
-		CLEAR_MASK(u8Event_Status, evt_lid_quick);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl, touch_screen_en);
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* Enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 }
 
@@ -492,34 +492,34 @@ void PM2_Cmd_70(void)
  */
 void PM2_Cmd_71(void)
 {
-	CLEAR_MASK(u8Uni_Status, lid_mpm_mode);
+	CLEAR_MASK(u8SYS_MISC3, lid_mpm_mode);
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* system in S0 and LID is close */
 		LID_CONTROL_Close();
 		/*Set the LID status is close. */
-		SET_MASK(u8Event_Status, evt_lid);
+		SET_MASK(u8EVENT_STATUS, evt_lid);
 		TS_PWR_OFF();
-		CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
+		CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
 		/* 1: already send disable scan code. */
-		SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		SET_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 	else
 	{
 		/* LID is open */
 		LID_CONTROL_Open();
-		CLEAR_MASK(u8Event_Status, evt_lid);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status, evt_lid_quick);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl, touch_screen_en);
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 
 	/*
@@ -723,11 +723,11 @@ void PM2_Cmd_81Data(void)
 void PM2_Cmd_86(void)
 {
 	ResetSCIEvent();
-	SET_MASK(u8Sys_Ctrl1,acpi_os);
+	SET_MASK(u8SYS_MISC1,acpi_os);
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif
-	CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
+	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 }
 
 /*
@@ -737,7 +737,7 @@ void PM2_Cmd_87(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x87);
-	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 }
 
 /*
@@ -960,7 +960,7 @@ void PM2_Cmd_99(void)
 	 */
 #else
 
-	if (IS_MASK_SET(u8Power_Flag1, adapter_pin))
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 #endif
 	{
 		/* CTRL + SHIFT + ALT + S in SCU to invoke enter ship mode menu */
@@ -1343,7 +1343,7 @@ void PM2_Cmd_B0(void)		// [CHECKED]
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB0);
-	SET_MASK(u8Mcpp_Wa, mcpp_en);
+	SET_MASK(u8MCPP_WA, mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -1355,7 +1355,7 @@ void PM2_Cmd_B1(void)		// [CHECKED]
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0xB1);
-	CLEAR_MASK(u8Mcpp_Wa, mcpp_en);
+	CLEAR_MASK(u8MCPP_WA, mcpp_en);
 	u8MCPP_WA_Time1 = 0;
 	u8MCPP_WA_Time2 = 0;
 }
@@ -1383,7 +1383,7 @@ void PM2_Cmd_B2Data(void)		// [CHECKED]
 
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB2);
-		SET_MASK(u8Mcpp_Wa, mcpp_en);       // EC RAM 0xA8 bit0 set = 1;
+		SET_MASK(u8MCPP_WA, mcpp_en);       // EC RAM 0xA8 bit0 set = 1;
 		u8MCPP_WA_Time1 = 0;
 		u8MCPP_WA_Time2 = 0;
 	}
@@ -1410,7 +1410,7 @@ void PM2_Cmd_B3Data(void)		// [CHECKED]
 			u8Reboot_WDT_Timeout_Time = 30;
 		}
 
-		SET_MASK(u8Mcpp_Wa, autopoweron_in_s5);
+		SET_MASK(u8MCPP_WA, autopoweron_in_s5);
 		EC686C_RamDebug(0x6C);
 		EC686C_RamDebug(0xB3);
 	}
@@ -1421,7 +1421,7 @@ void PM2_Cmd_B3Data(void)		// [CHECKED]
  */
 void PM2_Cmd_B4(void)		// [CHECKED]
 {
-	CLEAR_MASK(u8Mcpp_Wa, autopoweron_in_s5);
+	CLEAR_MASK(u8MCPP_WA, autopoweron_in_s5);
 }
 
 /*
@@ -1432,7 +1432,7 @@ void PM2_Cmd_B5(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9F);
 
-	if (IS_MASK_SET(u8Device_Flag,wwan_status))
+	if (IS_MASK_SET(u8DEVICE_FLAG,wwan_status))
 	{
 		PM2DO = 0x01;           /* if wwan power on report 1 */
 	}
@@ -1475,12 +1475,12 @@ void PM2_Cmd_B7Data(void)
 		if (PM2Data[0])
 		{
 			GC6_MS_EN_ON();
-			CLEAR_MASK(u8System_Flag1,nv_gc6_pwroff);
+			CLEAR_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
 		}
 		else
 		{
 			GC6_MS_EN_OFF();
-			SET_MASK(u8System_Flag1,nv_gc6_pwroff);
+			SET_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
 		}
 	}
 
@@ -1501,7 +1501,7 @@ void PM2_Cmd_B9Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+		if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
 		{
 			/*
 			 * make sure is MPM unlock mode then can write it
@@ -1566,7 +1566,7 @@ void PM2_Cmd_DE(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
 	TS_PWR_OFF();
-	CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
+	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
 /*
@@ -1577,7 +1577,7 @@ void PM2_Cmd_DF(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
 	TS_PWR_ON();
-	SET_MASK(u8Platform_Ctrl, touch_screen_en);
+	SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
 /*

@@ -2281,7 +2281,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
 
 	if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)) 	// modified for correct status ode for solving UCSI and incorrect message prompt out
 	{
-		if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 		{
 			if (ReadPD_W(u16PD_SysWatt, 24, 0) != 0) 				// need to verify on X35/X35A
 			{
@@ -2380,7 +2380,7 @@ void CHK_MUX_Reset()		// NEED TO CHECK
 
 	if (MUX_Reset_Deffered_Timer > 0)
 	{
-		if (IS_MASK_SET(u8Power_Flag1,power_on))
+		if (IS_MASK_SET(u8POWER_FLAG1,power_on))
 		{
 			MUX_Reset_Deffered_Timer--;
 
@@ -2392,7 +2392,7 @@ void CHK_MUX_Reset()		// NEED TO CHECK
 			}
 		}
 
-		if (MUX_Reset_Deffered_Timer == 0) && (u8Power_Flag1,power_on))
+		if (MUX_Reset_Deffered_Timer == 0) && (u8POWER_FLAG1,power_on))
 		{
 			for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
 			{

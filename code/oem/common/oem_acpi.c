@@ -123,7 +123,7 @@ void ECQEvent(UINT8 sci_number, UINT8 sci_mode)
 
 	if (sci_mode != SCIMODE_FORCE)
 	{
-		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 		{
 			return;
 		}
@@ -189,7 +189,7 @@ void ECQEvent(UINT8 sci_number, UINT8 sci_mode)
 
 	if (sci_mode == SCIMODE_FORCE)
 	{
-		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 		{
 			return;
 		}
@@ -240,7 +240,7 @@ void Get_PendingECQEvent(void)
 #if (ACPI_QEVENT_PEND)
 	UINT8 sci_number;
 
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os)
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os)
 			&& (uEC_QEvent.PD_SCI_Event_Out_Index != uEC_QEvent.PD_SCI_Event_In_Index))
 	{
 		sci_number = uEC_QEvent.PD_SCI_Event_Buffer[uEC_QEvent.PD_SCI_Event_Out_Index];
@@ -279,31 +279,31 @@ UINT8 Hook_ReadMapECSpace(UINT8 MapIndex)
 const sECRamSS  asECRamSS[] =
 {
 	{&u8Sys_Err_Led,            	Hook_6A_SystemErrorLEDPattern   },
-	{&u8PsTime_DataIndex,  			Hook_DA_PeakShiftData          	},
-	{&u8BIOS_Cmd,             		Hook_E5_DisablePowerButton      },
+	{&u8PEAKSHIFT_DATA_INDEX,  		Hook_DA_PeakShiftData          	},
+	{&u8BIOS_CMD,             		Hook_E5_DisablePowerButton      },
 
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
 	{&u8BAT1_INFO_CMD,         		Hook_AB_Bat1Information         },
 #endif
 
-	{&u8KB_Id,                 		Hook_Setup_Scanner_Pntr         },
-	{&u8Sys_Ctrl5,             		Hook_A1_CpuType                 },
-	{&u8Thermal_Mode,          		Hook_95_ThermalMode             },
-	{&u8Multiple_Sku,           	Hook_A7_MultiSku               	},
-	{&u8Mcpp_Wa,               		Hook_A8_McppWA               	},
+	{&u8KB_ID,                 		Hook_Setup_Scanner_Pntr         },
+	{&u8SYS_MISC5,             		Hook_A1_CpuType                 },
+	{&u8THERMAL_MODE,          		Hook_95_ThermalMode             },
+	{&u8SYS_MISC4,           		Hook_A7_MultiSku               	},
+	{&u8MCPP_WA,               		Hook_A8_McppWA               	},
 	{&u8HP_WMI0,              		Hook_AA_HP_WNI               	},
-	{&u8Bios_Option_Mode,      		Hook_F9_BIOSMode               	},
+	{&u8BIOS_OPTION_MODE,      		Hook_F9_BIOSMode               	},
 	{&u8MISC_FLAG1,					Hook_EC_OGHFullFanMode          },
-	{&u8Suitable_Adapter_Id,		Hook_EA_HpAdapterId             },
-	{&u8Device_Flag1,          		Hook_F2_DeviceControl           },
-	{&u8Platform_Ctrl,        		Hook_50_PlatformControl         },
-	{&u8Sys_Ctrl2,            		Hook_68_PDHiResMode             },
-	{&u8Sys_Ctrl1,         			Hook_43_GPUControl              },
-	{&u8Wlan_Status,         		Hook_4D_DevControl              },
+	{&u8SUITABLE_ADAPTER_ID,		Hook_EA_HpAdapterId             },
+	{&u8DEVICE_FLAG1,          		Hook_F2_DeviceControl           },
+	{&u8PLATFORM_MISC,        		Hook_50_PlatformControl         },
+	{&u8SYS_MISC2,            		Hook_68_PDHiResMode             },
+	{&u8SYS_MISC1,         			Hook_43_GPUControl              },
+	{&u8DEVICE_FLAG2,         		Hook_4D_DevControl              },
 	/* {&CPU_Family,    			Hook_Setup_AE_reg              	}, */
 	{&u8CPU_ID,           			Hook_53_CPUId               	},
 	{&u8GPU_ID,           			Hook_54_GPUId               	},
-	{&u8FAN_FLAG,           	Hook_9F_AlertMsg                },
+	{&u8FAN_FLAG,           		Hook_9F_AlertMsg                },
 	{&u8Host_CS_Flag,           	Hook_CA_MsUuidF56               },
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,           		Hook_29_PL1_SPL                 },
@@ -327,8 +327,8 @@ const sECRamSS  asECRamSS[] =
 #endif
 #endif
 #if (HP_SW_FAN_SUPPORT)
-	{&u8SET_FAN1_PWM,			Hook_34_CPUFanRPM				},
-	{&u8SET_FAN2_PWM,			Hook_35_GPUFanRPM				},
+	{&u8SET_FAN1_PWM,				Hook_34_CPUFanRPM				},
+	{&u8SET_FAN2_PWM,				Hook_35_GPUFanRPM				},
 #endif
 };
 
@@ -476,7 +476,7 @@ void OSSMbusCmd(void)
 		uACPI_EC_SMBus.SMB_STS = 0x00;
 		uACPI_EC_SMBus.SMB_PRTC &= 0x0F;
 
-		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 		{
 			/* For PCU utiltiy */
 			for (u8_retry=0x00; u8_retry<5; u8_retry++)
@@ -798,8 +798,8 @@ void ACPI_Cmd_5B_OOBE(void)
 	/*
 	 * set OOBE flag when force on keyboard back light in OOBE!!
 	 */
-	SET_MASK(u8System_Flag1,oobe_kbled_status);
-	CLEAR_MASK(u8Sys_Model,oobe_status);;
+	SET_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
+	CLEAR_MASK(u8SYS_MODEL,oobe_status);;
 	u8KBLed_Status = KBBL_OFF;
 	u8KBLed_Status_Last = KBBL_OFF;
 }
@@ -826,7 +826,7 @@ void Hook_Oem_5X_Command(UINT8 acpi_cmd)
  */
 void ACPI_Cmd_70_Enter_Lid_Debug(void)
 {
-	SET_MASK(u8Uni_Status, lid_mpm_mode);
+	SET_MASK(u8SYS_MISC3, lid_mpm_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
@@ -834,15 +834,15 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 	{
 		/* if in S0 and LID is close */
 		/* Set the LID status is open */
-		CLEAR_MASK(u8Event_Status, evt_lid);
-		CLEAR_MASK(u8Event_Status, evt_lid_quick);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl, touch_screen_en);
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 }
 
@@ -852,34 +852,34 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 void ACPI_Cmd_71_Exit_Lid_Debug(void)
 {
 	/* make sure if Enable LID function will send Qevent to notify O.S */
-	CLEAR_MASK(u8Uni_Status, lid_mpm_mode);
+	CLEAR_MASK(u8SYS_MISC3, lid_mpm_mode);
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
 		/* if LID_EC is low state */
 		LID_CONTROL_Close();
 		/* Set the LID status is close. */
-		SET_MASK(u8Event_Status, evt_lid);
+		SET_MASK(u8EVENT_STATUS, evt_lid);
 		TS_PWR_OFF();
-		CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
+		CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
 		/* 1: already send disable scan */
-		SET_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		SET_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 	else
 	{
 		/* if LID_EC is high state */
 		LID_CONTROL_Open();
-		CLEAR_MASK(u8Event_Status, evt_lid);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		/* Set the LID status is open. */
-		CLEAR_MASK(u8Event_Status, evt_lid_quick);
+		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		TS_PWR_ON();
-		SET_MASK(u8Platform_Ctrl, touch_screen_en);
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
 		/* 0: already send */
-		CLEAR_MASK(u8KBTPD_Ctrl1, tpd_send_ok);
+		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 	}
 
 	/*
@@ -960,7 +960,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x86);
 	ResetSCIEvent();
-	SET_MASK(u8Sys_Ctrl1,acpi_os);
+	SET_MASK(u8SYS_MISC1,acpi_os);
 	/*
 	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;
@@ -984,7 +984,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
 #endif
-	CLEAR_MASK(u8Bios_Option_Mode, uefi_F2_HP_diag);
+	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 }
 
 /*
@@ -994,7 +994,7 @@ void ACPI_Cmd_87_Exit_Acpi(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x87);
-	CLEAR_MASK(u8Sys_Ctrl1,acpi_os);
+	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 }
 
 /*
@@ -1397,7 +1397,7 @@ void ACPI_Cmd_DE_Touchpad_Disable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
 	TS_PWR_OFF();
-	CLEAR_MASK(u8Platform_Ctrl, touch_screen_en);
+	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
 /*
@@ -1408,7 +1408,7 @@ void ACPI_Cmd_DF_Touchpad_Enable(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
 	TS_PWR_ON();
-	SET_MASK(u8Platform_Ctrl, touch_screen_en);
+	SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
 /*
@@ -1551,7 +1551,7 @@ void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
 	}
 
 	ShutDnArray[0] = ShutDnID;
-	u8ShutDown_Cause = ShutDnID;
+	u8SHUTDOWN_CAUSE = ShutDnID;
 	u8ShutDown_Cause1 = ShutDnID;
 }
 
@@ -1600,7 +1600,7 @@ void Hook_A7_MultiSku(void)
  */
 void Hook_A8_McppWA(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Mcpp_Wa, autopoweron_in_s5))
+	if (IS_MASK_SET(u8MCPP_WA, autopoweron_in_s5))
 	{
 		u8Reboot_WDT_Timeout_Time = 30;
 	}
@@ -1629,7 +1629,7 @@ void Hook_AA_HP_WNI(void)
 #endif
 
 		/* 4. setup Fn Lock LED */
-		if (IS_MASK_CLEAR(u8Sys_Ctrl1, action_key_en))
+		if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
 		{
 			/* Action mode is disable, FN Lock is turn on */
 			FNLK_LED_OFF();
@@ -1747,7 +1747,7 @@ void Hook_29_PL1_SPL(void)
 	apml_WACnt1=2;
 #else
 
-	if (u8PowerState_Now==0)
+	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
 		apml_WACnt1=2;
@@ -1762,7 +1762,7 @@ void Hook_2A_PL2_sPPT(void)
 	apml_WACnt1=2;
 #else
 
-	if (u8PowerState_Now==0)
+	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
 		apml_WACnt1=2;
@@ -1777,7 +1777,7 @@ void Hook_2B_PL4_fPPT(void)
 	apml_WACnt1=2;
 #else
 
-	if (u8PowerState_Now==0)
+	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
 		apml_WACnt1=2;
@@ -1802,7 +1802,7 @@ void Hook_2B_PL4_fPPT(void)
  */
 void Hook_50_PlatformControl(void)
 {
-	if (IS_MASK_SET(u8Platform_Ctrl,button_driver_en))
+	if (IS_MASK_SET(u8PLATFORM_MISC,button_driver_en))
 	{
 	}
 }
@@ -1812,10 +1812,10 @@ void Hook_50_PlatformControl(void)
  */
 void Hook_43_GPUControl(void)
 {
-	if (IS_MASK_SET(u8Sys_Ctrl1,dgpu_en))
+	if (IS_MASK_SET(u8SYS_MISC1,dgpu_en))
 	{
 		ClearGPUReadFailCounter();
-		CLEAR_MASK(u8Uni_Status,gpu_smbus_fail);
+		CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
 	}
 	else
 	{
@@ -1834,17 +1834,17 @@ void Hook_4D_DevControl(void)
 	 * The AMD NVME D3 Cold control method
 	 * SSD power turn on by BIOS ASL and Call by O.S
 	 */
-	if (IS_MASK_SET(u8Wlan_Status,SSD1_D3Cold_en))
+	if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_D3Cold_en))
 	{
-		if (IS_MASK_SET(u8Wlan_Status,SSD1_Pwr_on))
+		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 		{
 			SSD1_PWR_ON();
 		}
 	}
 
-	if (IS_MASK_SET(u8Wlan_Status,SSD2_D3Cold_en))
+	if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_D3Cold_en))
 	{
-		if (IS_MASK_SET(u8Wlan_Status,SSD2_Pwr_on))
+		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 		{
 			SSD2_PWR_ON();
 		}
@@ -1901,7 +1901,7 @@ void Hook_68_PDHiResMode(void)
  */
 void Hook_F9_BIOSMode(void)
 {
-	if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
 	{
 		init_HW_VC();
 	}
@@ -1952,8 +1952,8 @@ void Hook_EC_OGHFullFanMode(void)
 void Hook_EA_HpAdapterId(void)
 {
 #if (TYPEC_PD_CHARGER)
-	//u8Suitable_Adapter_Id = X3x_DefaultSystemPower; //X38 90W
-	//u8Smart_Adapter_Id=u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
+	//u8SUITABLE_ADAPTER_ID = X3x_DefaultSystemPower; //X38 90W
+	//u8SMART_ADAPTER_ID=u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 	//SetPDAdpOcpMode();
 #endif
 }

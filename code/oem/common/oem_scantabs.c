@@ -207,11 +207,11 @@ void CrisisHotkey_Comb_B(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8CrisisKey_Status &= (~0x01);
+		u8CRISIS_KEY_STATUS &= (~0x01);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8CrisisKey_Status |= 0x01;
+		u8CRISIS_KEY_STATUS |= 0x01;
 	}
 }
 
@@ -222,11 +222,11 @@ void CrisisHotkey_LWin(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8CrisisKey_Status &= (~0x04);
+		u8CRISIS_KEY_STATUS &= (~0x04);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8CrisisKey_Status |= 0x04;
+		u8CRISIS_KEY_STATUS |= 0x04;
 	}
 }
 
@@ -241,13 +241,13 @@ void CrisisHotkey_LCtrl(UINT8 event)
 
 		if (!(u8CrisisKey_Status_Step & 0x50))
 		{
-			u8CrisisKey_Status &= (~0x10);
+			u8CRISIS_KEY_STATUS &= (~0x10);
 		}
 	}
 	else if (event == MAKE_EVENT)
 	{
 		u8CrisisKey_Status_Step |= 0x10;
-		u8CrisisKey_Status |= 0x10;
+		u8CRISIS_KEY_STATUS |= 0x10;
 	}
 }
 
@@ -262,13 +262,13 @@ void CrisisHotkey_LAlt(UINT8 event)
 
 		if (!(u8CrisisKey_Status_Step & 0xA0))
 		{
-			u8CrisisKey_Status &= (~0x20);
+			u8CRISIS_KEY_STATUS &= (~0x20);
 		}
 	}
 	else if (event == MAKE_EVENT)
 	{
 		u8CrisisKey_Status_Step |= 0x20;
-		u8CrisisKey_Status |= 0x20;
+		u8CRISIS_KEY_STATUS |= 0x20;
 	}
 }
 
@@ -283,13 +283,13 @@ void CrisisHotkey_RCtrl(UINT8 event)
 
 		if (!(u8CrisisKey_Status_Step & 0x50))
 		{
-			u8CrisisKey_Status &= (~0x10);
+			u8CRISIS_KEY_STATUS &= (~0x10);
 		}
 	}
 	else if (event == MAKE_EVENT)
 	{
 		u8CrisisKey_Status_Step |= 0x40;
-		u8CrisisKey_Status |= 0x10;
+		u8CRISIS_KEY_STATUS |= 0x10;
 	}
 }
 
@@ -304,13 +304,13 @@ void CrisisHotkey_RAlt(UINT8 event)
 
 		if (!(u8CrisisKey_Status_Step & 0xA0))
 		{
-			u8CrisisKey_Status &= (~0x20);
+			u8CRISIS_KEY_STATUS &= (~0x20);
 		}
 	}
 	else if (event == MAKE_EVENT)
 	{
 		u8CrisisKey_Status_Step |= 0x80;
-		u8CrisisKey_Status |= 0x20;
+		u8CRISIS_KEY_STATUS |= 0x20;
 	}
 }
 
@@ -319,22 +319,22 @@ void CrisisHotkey_F11(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		CLEAR_MASK(u8Bios_Option_Mode, bios_recovery_mode);
+		CLEAR_MASK(u8BIOS_OPTION_MODE, bios_recovery_mode);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		SET_MASK(u8Bios_Option_Mode, bios_recovery_mode);
+		SET_MASK(u8BIOS_OPTION_MODE, bios_recovery_mode);
 	}
 }
 void DebugHotkey_D(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8CrisisKey_Status &= (~0x02);
+		u8CRISIS_KEY_STATUS &= (~0x02);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8CrisisKey_Status |= 0x02;
+		u8CRISIS_KEY_STATUS |= 0x02;
 	}
 }
 
@@ -342,11 +342,11 @@ void DebugHotkey_Esc(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		CLEAR_MASK(u8Bios_Option_Mode, bios_power_esc_mode);
+		CLEAR_MASK(u8BIOS_OPTION_MODE, bios_power_esc_mode);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		SET_MASK(u8Bios_Option_Mode, bios_power_esc_mode);
+		SET_MASK(u8BIOS_OPTION_MODE, bios_power_esc_mode);
 	}
 }
 
@@ -354,11 +354,11 @@ void DebugHotkey_V(UINT8 event)
 {
 	if (event == BREAK_EVENT)
 	{
-		u8CrisisKey_Status &= (~0x80);
+		u8CRISIS_KEY_STATUS &= (~0x80);
 	}
 	else if (event == MAKE_EVENT)
 	{
-		u8CrisisKey_Status |= (0x80);
+		u8CRISIS_KEY_STATUS |= (0x80);
 	}
 }
 void Ship_Storage_Set_Win(UINT8 event)
@@ -408,7 +408,7 @@ void BIOS_Setting_F10(UINT8 event)
 
 		if (u8BIOS_Menu_HotKey == 0x03)
 		{
-			SET_MASK(u8Bios_Option_Mode, bios_advance_mode);
+			SET_MASK(u8BIOS_OPTION_MODE, bios_advance_mode);
 		}
 	}
 }
@@ -449,7 +449,7 @@ void CheckBootHotKey(UINT8 matrix, UINT8 event)
 		}
 	}
 
-	u8CrisisKey_Status = 0x00;
+	u8CRISIS_KEY_STATUS = 0x00;
 }
 void CheckS0HotKey(UINT8 matrix, UINT8 event)
 {
@@ -542,7 +542,7 @@ void CheckDisableME(UINT8 matrix, UINT8 event)
 
 void DCModeDelayPowerOn(void)
 {
-	if (IS_MASK_CLEAR(u8Power_Flag1, adapter_in))  // DC mode
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))  // DC mode
 	{
 		if (u8BAT1_RSOC > 50)
 		{
@@ -674,7 +674,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 
 	if (SystemIsS0)
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+		if (IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
 #ifdef HP_BSOD_HOTKEY
 			CheckBSODHotKey(table_entry, event);
@@ -686,7 +686,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 			CheckBiosDebugHotKey(table_entry, event);
 		}
 
-		if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8Bios_Option_Mode, uefi_F2_HP_diag))
+		if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 		{
 			CheckFnKeyPressed(table_entry,event);
 		}
@@ -698,9 +698,9 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F1(UINT8 event)
 {
-	if (IS_MASK_SET(u8Power_Flag2, win7_os) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+	if (IS_MASK_SET(u8POWER_FLAG2, win7_os) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))	/* HP action key */
+		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))	/* HP action key */
 		{
 			if (event == MAKE_EVENT)					/* send win+P scan code */
 			{
@@ -729,7 +729,7 @@ void HotKey_Fn_F1(UINT8 event)
 				simple_code(0x4D, event);
 			}
 
-			if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en))
+			if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 			{
 				Action_Key_Delay_BreakWin = 120;		/* Delay 1.2 sec for win key break scan code */
 			}
@@ -812,7 +812,7 @@ void HotKey_Fn_F1(UINT8 event)
 		}
 	}
 
-	u8KBC_Hotkey = 4;
+	u8KBC_HOTKEY = 4;
 }
 
 //----------------------------------------------------------------------------
@@ -822,7 +822,7 @@ void HotKey_Fn_F2(UINT8 event)
 {
 	if (event != BREAK_EVENT)
 	{
-		u8KBC_Hotkey = 2;
+		u8KBC_HOTKEY = 2;
 		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
 	}
 
@@ -836,7 +836,7 @@ void HotKey_Fn_F3(UINT8 event)
 {
 	if (event != BREAK_EVENT)
 	{
-		u8KBC_Hotkey = 3;
+		u8KBC_HOTKEY = 3;
 		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
 	}
 
@@ -873,10 +873,10 @@ void HotKey_Fn_F4(UINT8 event)
 #endif /*HP_CONNECTEDSTANDBY*/
 		{
 			/* Clear OOBE flag and status!! */
-			if (IS_MASK_SET(u8Sys_Model, oobe_status))
+			if (IS_MASK_SET(u8SYS_MODEL, oobe_status))
 			{
-				CLEAR_MASK(u8System_Flag1, oobe_kbled_status);
-				CLEAR_MASK(u8Sys_Model, oobe_status);
+				CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+				CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			}
 
 			/* Change Backlit status!! */
@@ -935,7 +935,7 @@ void HotKey_Fn_F4(UINT8 event)
 #endif /*HP_CONNECTEDSTANDBY*/
 	}
 
-	if (IS_MASK_SET(u8Power_Flag2, linux_os))
+	if (IS_MASK_SET(u8POWER_FLAG2, linux_os))
 	{
 		if (event != REPEAT_EVENT)
 		{
@@ -955,7 +955,7 @@ void HotKey_Fn_F5(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
 	{
-		u8KBC_Hotkey = 5;
+		u8KBC_HOTKEY = 5;
 		e0_prefix_code(0x23, event);		/* Mute Scan code */
 	}
 }
@@ -965,7 +965,7 @@ void HotKey_Fn_F5(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F6(UINT8 event)
 {
-	u8KBC_Hotkey = 6;
+	u8KBC_HOTKEY = 6;
 	e0_prefix_code(0x21, event);			/* VolDn Scan code */
 }
 
@@ -974,7 +974,7 @@ void HotKey_Fn_F6(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F7(UINT8 event)
 {
-	u8KBC_Hotkey = 7;
+	u8KBC_HOTKEY = 7;
 	e0_prefix_code(0x32, event);			/* VolUp Scan code */
 }
 
@@ -983,7 +983,7 @@ void HotKey_Fn_F7(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F8(UINT8 event)
 {
-	u8KBC_Hotkey = 8;
+	u8KBC_HOTKEY = 8;
 	e0_prefix_code(0x15,event);				/* Previous Track */
 }
 //----------------------------------------------------------------------------
@@ -993,7 +993,7 @@ void HotKey_Fn_F9(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
 	{
-		u8KBC_Hotkey = 9;
+		u8KBC_HOTKEY = 9;
 		e0_prefix_code(0x34, event);		/* Play/Pause */
 	}
 }
@@ -1003,7 +1003,7 @@ void HotKey_Fn_F9(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F10(UINT8 event)
 {
-	u8KBC_Hotkey = 10;
+	u8KBC_HOTKEY = 10;
 	e0_prefix_code(0x4D,event);				/* Next Track */
 }
 
@@ -1015,23 +1015,23 @@ void HotKey_Fn_F11(UINT8 event)
 	if (event == MAKE_EVENT)
 	{
 		// 1 touchpad off, 0: touchpad on (default)
-		if (IS_MASK_SET(u8Power_Flag3, touchpad_disable))
+		if (IS_MASK_SET(u8POWER_FLAG3, touchpad_disable))
 		{
-			CLEAR_MASK(u8Power_Flag3, touchpad_disable);	// set touchpad on
+			CLEAR_MASK(u8POWER_FLAG3, touchpad_disable);	// set touchpad on
 			TP_LED_OFF();
-			u8WMI_Hotkey = WMI_TP_En_event;
+			u8WMI_HOTKEY = WMI_TP_En_event;
 			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 			TP_DISABLE_OFF();
 		}
 		else
 		{
-			SET_MASK(u8Power_Flag3, touchpad_disable);	// set touchpad off
-			u8WMI_Hotkey = WMI_TP_Dis_event;
+			SET_MASK(u8POWER_FLAG3, touchpad_disable);	// set touchpad off
+			u8WMI_HOTKEY = WMI_TP_Dis_event;
 			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 			TP_DISABLE_ON();
 #ifdef HP_CONNECTEDSTANDBY
 
-			if (IS_MASK_SET(u8HP_WMI0, sys_screen_on) && IS_MASK_SET(u8Sys_Ctrl1, acpi_os))
+			if (IS_MASK_SET(u8HP_WMI0, sys_screen_on) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 #endif
 			{
 				TP_LED_ON();
@@ -1047,10 +1047,10 @@ void HotKey_Fn_F12(UINT8 event)
 {
 	if (event == MAKE_EVENT)
 	{
-		if (IS_MASK_SET(u8Power_Flag3, win_key_lock))
+		if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
 		{
-			CLEAR_MASK(u8Power_Flag3, win_key_lock);
-			u8WMI_Hotkey = WMI_WinKey_En_event;
+			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
+			u8WMI_HOTKEY = WMI_WinKey_En_event;
 			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 #if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
 			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
@@ -1059,8 +1059,8 @@ void HotKey_Fn_F12(UINT8 event)
 		}
 		else
 		{
-			SET_MASK(u8Power_Flag3, win_key_lock);
-			u8WMI_Hotkey = WMI_WinKey_Dis_event;
+			SET_MASK(u8POWER_FLAG3, win_key_lock);
+			u8WMI_HOTKEY = WMI_WinKey_Dis_event;
 			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 #if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
 			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
@@ -1084,7 +1084,7 @@ void HotKey_Fn_ESC(UINT8 event)
 		if (u8SKU_ID != PerKey)
 		{
 			/* USB HID = LCtrl+LAlt+S */
-			u8WMI_Hotkey = WMI_FNESC_event;			// ID 0x46 in EC RAM 0x3A2
+			u8WMI_HOTKEY = WMI_FNESC_event;			// ID 0x46 in EC RAM 0x3A2
 			ECQEvent(Q_FN_ESC, SCIMODE_NORMAL);		// Q61
 		}
 	}
@@ -1113,11 +1113,11 @@ void HotKey_Fn_LEFT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PowerState_Now != 0)
+			if (u8DPLX != 0)
 			{
 				ECQEvent(Q_SYS_OVP_OFF, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8F(u8PowerState_Now);
+				UartMsg_PState_Event_8F(u8DPLX);
 #endif
 			}
 
@@ -1140,11 +1140,11 @@ void HotKey_Fn_RIGHT(UINT8 event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			if (u8PowerState_Now < u8PowerState_Max)
+			if (u8DPLX < u8DPLX_MAX)
 			{
 				ECQEvent(Q_SYS_OVP_ON, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8E(u8PowerState_Now);
+				UartMsg_PState_Event_8E(u8DPLX);
 #endif
 			}
 
@@ -1172,7 +1172,7 @@ void HotKey_Fn_Space(UINT8 event)
 
 void HotKey_Fn_PrtSc(UINT8 event)
 {
-	if (IS_MASK_SET(u8Multiple_Sku,ace_14))  // if panel size is 14"
+	if (IS_MASK_SET(u8SYS_MISC4,ace_14))  // if panel size is 14"
 	{
 		e0_prefix_code(0x7C, event);     // PrtSc scan code
 	}
@@ -1280,7 +1280,7 @@ void HotKey_Key54(BYTE event)
 
 void HotKey_Fn_L(BYTE event)
 {
-	switch (u8KB_Id)
+	switch (u8KB_ID)
 	{
 	case KB_Non_Jap_Keyboard : 	/* Non-JP Keyboard_Table */
 	case KB_Jap_Keyboard : 		/* JP keyboard */
@@ -1306,12 +1306,12 @@ void HotKey_Fn_L(BYTE event)
 //----------------------------------------------------------------------------
 void HotKey_Copilot(BYTE event)
 {
-	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8Bios_Option_Mode, uefi_F2_HP_diag))
+	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 	{
 		/* F2 Diag Mode and factory mode */
 		simple_code(0x57, event);		/* F23 */
 	}
-	else if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && SystemIsS0)
+	else if (IS_MASK_SET(u8SYS_MISC1,acpi_os) && SystemIsS0)
 	{
 		switch (event)
 		{
@@ -1330,7 +1330,7 @@ void HotKey_Copilot(BYTE event)
 	}
 
 #ifdef AcDc_AutoMode
-	CLEAR_MASK(u8Event_Pending,acdc_auto_mode_en);
+	CLEAR_MASK(u8EVENT_PENDING,acdc_auto_mode_en);
 	u16AutoMode_OffTimer = 0;
 	u16AutoMode_OnTimer = 0;
 #endif
@@ -1342,7 +1342,7 @@ void HotKey_Copilot(BYTE event)
 void HotKey_Fn_OMEN(BYTE event)
 {
 	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
-	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_CLEAR(u8Sys_Ctrl1, acpi_os))
+	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
 		simple_code(0x30, event);	/* OMEN Key (F18) */
 	}
@@ -1350,7 +1350,7 @@ void HotKey_Fn_OMEN(BYTE event)
 	{
 		if (event == MAKE_EVENT)
 		{
-			u8WMI_Hotkey = WMI_VoodooKey_event;
+			u8WMI_HOTKEY = WMI_VoodooKey_event;
 			ECQEvent(Q_OMCC, SCIMODE_NORMAL);
 		}
 	}
@@ -2173,9 +2173,9 @@ const UINT8 sskey3_80_table[] =
 //-----------------------------------------------------------------------------
 void CheckKBS3Wake(void)
 {
-	SET_MASK(u8Sys_Wake_Source,kbd_wake);
+	SET_MASK(u8SYS_WAKE_SOURCE,kbd_wake);
 #ifdef AMD_MODERNSTANDBY_S3
-	WakeUpReasonFIFO(u8Sys_Wake_Source);
+	WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	PulseSBPowerButton(T_MS_WAKE_AMD);
 #else
 	PulseSBPowerButton(T_MS_WAKE);
@@ -2192,7 +2192,7 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 
 	if (SystemIsS3)
 	{
-		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
+		if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid) && IS_MASK_SET(u8EC_PSW,ec_anykey_wake)) // LID open
 		{
 			CheckKBS3Wake();
 		}
@@ -2211,7 +2211,7 @@ void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 
 	if (SystemIsS3)
 	{
-		if (IS_MASK_CLEAR(u8Event_Status,evt_lid) && IS_MASK_SET(u8EC_PState_Wake,ec_anykey_wake)) // LID open
+		if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid) && IS_MASK_SET(u8EC_PSW,ec_anykey_wake)) // LID open
 		{
 			CheckKBS3Wake();
 		}
@@ -2230,7 +2230,7 @@ void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
  * ------------------------------------------------------------------------ */
 void Hook_Setup_Scanner_Pntr(void)
 {
-	switch (u8KB_Id)
+	switch (u8KB_ID)
 	{
 	case 0: //Non-JP Keyboard_Table
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
@@ -2261,7 +2261,7 @@ void Hook_Setup_Scanner_Pntr(void)
 
 #if (HP_US3_KB_SUPPORT)
 
-	if (u8KB_Id == 0x05)
+	if (u8KB_ID == 0x05)
 	{
 		Extendkey_Table_Pntr = &Ext_Keyboard_BZ_Tables[0];	// BZ keyboard (US3)
 	}
@@ -2345,9 +2345,9 @@ BYTE Hook_calc_index_comb_BIT6(void)
 #ifdef HP_ACTION_KEY			//OEM_IN_KERNAL
 
 	// Combination has HP hotkey.
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en)) // HP action key
+		if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // HP action key
 		{
 			if ((Scanner_State&=(BIT1+BIT2+BIT3+BIT4))==0x00 && WindowsKey==0)	 // Ctrl or Alt or Shift Win are not pressed
 			{
@@ -2432,11 +2432,11 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 			FN_Key_Break_HS = 0x00;
 		}
 
-		if (IS_MASK_SET(u8Sys_Model,fnf2_1st_make))
+		if (IS_MASK_SET(u8SYS_MODEL,fnf2_1st_make))
 		{
 			// send Fn+F2 break scan code
 			e0_prefix_code(0x13,BREAK_EVENT);
-			CLEAR_MASK(u8Sys_Model,fnf2_1st_make);
+			CLEAR_MASK(u8SYS_MODEL,fnf2_1st_make);
 		}
 	}
 	else
@@ -2490,7 +2490,7 @@ code_byte : HotKey_Fn_Fx[] pntr
 void Hook_costomer_function(BYTE code_byte, BYTE event)
 {
 	//OEM_IN_KERNAL
-	if (IS_MASK_SET(u8Sys_Ctrl1, action_key_en)) // HP action key mode
+	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // HP action key mode
 	{
 		if (code_byte<12)                   // F1 ~ F12
 		{
@@ -2521,7 +2521,7 @@ void Oem_Update_FnLock_status()
 #if (HP_X360_MODEL)
 			|| (IS_MASK_SET(KBTPMISC2, TPDSendOK))	   //  Tablet mode
 #endif
-			|| IS_MASK_SET(u8Event_Status,evt_lid)
+			|| IS_MASK_SET(u8EVENT_STATUS,evt_lid)
 			|| IS_MASK_SET(sEVT_STATUS, evt_LID_TABLET)
 	   )
 	{
@@ -2533,7 +2533,7 @@ void Oem_Update_FnLock_status()
 		inhibit = 1;
 	}
 
-	if (IS_MASK_SET(u8Event_Status,evt_lid))
+	if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 	{
 		inhibit = 1;
 	}
@@ -2556,7 +2556,7 @@ void Oem_Update_FnLock_status()
 	//if(IS_MASK_SET(temp_scanner_state.byte,(LAlt|RAlt|LCtrl|RCtrl)))
 	//	inhibit = 1;
 
-	if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+	if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 	{
 		inhibit = 1;
 	}
@@ -2578,7 +2578,7 @@ void Oem_Update_FnLock_status()
 		*/
 		mode = 0;
 
-		if (IS_MASK_SET(u8Sys_Ctrl1,action_key_en))
+		if (IS_MASK_SET(u8SYS_MISC1,action_key_en))
 		{
 			mode|=BIT2;
 		}

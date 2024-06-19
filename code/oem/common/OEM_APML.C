@@ -80,7 +80,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
  */
 void AMD_STT_Manager(void)
 {
-	if (IS_MASK_SET(u8Sys_Ctrl1,acpi_os) && (!ApuEspiSocInZx()))
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os) && (!ApuEspiSocInZx()))
 	{
 		if (u8APML_Counter != 0)
 		{
@@ -271,7 +271,7 @@ UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 	{
 		apml_runtime_pwr_tbl_waitPS = step+1;
 
-		if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
 			apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
 		}
@@ -280,7 +280,7 @@ UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 	{
 		apml_runtime_pwr_tbl_currPS = step+1;
 
-		if (IS_MASK_CLEAR(u8Power_Flag1,adapter_in))
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
 			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
 		}
@@ -601,7 +601,7 @@ void apml_mailbox_runtime_service(void)
 			{
 				msgIn = 0;
 
-				if ((u8Thermal_Mode & 0x0F) == quiet_mode)
+				if ((u8THERMAL_MODE & 0x0F) == quiet_mode)
 				{
 					cmd = AMD_PWR_TBL_DC_QuietMode[i].cmd;
 					msgIn = 0;
@@ -635,7 +635,7 @@ void apml_mailbox_runtime_service(void)
 				switch (cmd)
 				{
 				case WRITE_SPL_VALUE :
-					if ((u8WMI_NV_SPL != 0) && (u8PowerState_Now == 0))
+					if ((u8WMI_NV_SPL != 0) && (u8DPLX == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
@@ -655,7 +655,7 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_sPPT_VALUE :
-					if ((u8WMI_NV_sPPT != 0) && (u8PowerState_Now == 0))
+					if ((u8WMI_NV_sPPT != 0) && (u8DPLX == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
@@ -675,7 +675,7 @@ void apml_mailbox_runtime_service(void)
 					break;
 
 				case WRITE_fPPT_VALUE :
-					if ((u8WMI_NV_fPPT != 0) && (u8PowerState_Now == 0))
+					if ((u8WMI_NV_fPPT != 0) && (u8DPLX == 0))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
@@ -720,7 +720,7 @@ void apml_mailbox_runtime_service(void)
 		else
 		{
 			/* APML in AC mode start */
-			if (IS_MASK_CLEAR(u8Bios_Option_Mode,bios_mpm_mode))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_mpm_mode))
 			{
 				/* For Factory Mode - CPU Power lock by AMD System Deck
 				 * EC not to access SPL/sPPT/fPPT/APU and P3T to keep
@@ -729,7 +729,7 @@ void apml_mailbox_runtime_service(void)
 				step = (apml_runtime_pwr_tbl_currPS&0x7F)-1;
 				i = apml_runtime_pwr_tbl_cmd_step;
 
-				if ((u8Thermal_Mode & 0x0F) == quiet_mode)
+				if ((u8THERMAL_MODE & 0x0F) == quiet_mode)
 				{
 					cmd = AMD_PWR_TBL_AC_QuietMode[i].cmd;
 					msgIn = 0;
@@ -737,7 +737,7 @@ void apml_mailbox_runtime_service(void)
 					apml_pwr_table_Index = 0x10;
 					apml_power_table_ecram(cmd, msgIn);
 				}
-				else if (u8Smart_Adpater_Status == ADP_WMI_Light)
+				else if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
 				{
 					cmd = AMD_PWR_TBL_AC_Light[i].cmd;
 					msgIn = 0;
@@ -979,9 +979,9 @@ void STTMinPowerLimit(void)
 {
 	BYTE u8APU_Min_Power_Index=0;
 
-	if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+	if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 	{
-		switch (u8Thermal_Mode & 0x0F)
+		switch (u8THERMAL_MODE & 0x0F)
 		{
 		case quiet_mode :
 			/* Quiet Mode keep default value and no change */
@@ -989,11 +989,11 @@ void STTMinPowerLimit(void)
 			u8MPL_Event = APU_MPL;
 			break;
 
-		case Performance_Mode:
-		case Normal_Mode:
+		case performance_mode:
+		case balance_mode:
 
 			/* System in AC mode */
-			if (IS_MASK_SET(u8Sys_Ctrl1, dgpu_en))
+			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
 			{
 				u8APU_Min_Power_Index = GetStmLimitIndex();
 
@@ -1001,11 +1001,11 @@ void STTMinPowerLimit(void)
 				{
 					u8APU_Min_Power_Index --;
 
-					if (IS_MASK_CLEAR(u8System_Flag3,F_APU_MPL))
+					if (IS_MASK_CLEAR(u8SYSTEM_FLAG3,F_APU_MPL))
 					{
 						if (u8GPU_Temp > APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_HiTemp)
 						{
-							SET_MASK(u8System_Flag3,F_APU_MPL);
+							SET_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
 							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8HiPower;
 						}
 						else
@@ -1017,7 +1017,7 @@ void STTMinPowerLimit(void)
 					{
 						if (u8GPU_Temp < APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_LoTemp)
 						{
-							CLEAR_MASK(u8System_Flag3,F_APU_MPL);
+							CLEAR_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
 							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
 						}
 					}
@@ -1026,7 +1026,7 @@ void STTMinPowerLimit(void)
 			else
 			{
 				/* GPU OFF */
-				CLEAR_MASK(u8System_Flag3,F_APU_MPL);
+				CLEAR_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
 				APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
 			}
 
@@ -1042,14 +1042,14 @@ void STTMinPowerLimit(void)
 	else
 	{
 		/* DC mode */
-		switch (u8Thermal_Mode & 0x0F)
+		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case Performance_Mode:
+		case performance_mode:
 			APU_MPL = 25;
 			u8MPL_Event = APU_MPL;
 			break;
 
-		case Normal_Mode:
+		case balance_mode:
 			APU_MPL = 20;
 			u8MPL_Event = APU_MPL;
 			break;

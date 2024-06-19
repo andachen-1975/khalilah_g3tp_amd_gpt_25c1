@@ -489,7 +489,7 @@ void init_HW_VC(void)
 	 * Actual VCMP1DAT = Desired - 2degC for experience design by Joms
 	 */
 
-	if (IS_MASK_SET(u8Bios_Option_Mode,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
 	{
 		/* Factory mode (MPM unlock) */
 		if (u16Fake_VCMP1DAT == 0)

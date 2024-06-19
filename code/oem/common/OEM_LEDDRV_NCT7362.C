@@ -129,8 +129,8 @@ void NCT7362_OGH_Led_Task_Reload(void)
 	if (u8Wmi_Brightness_ON_OFF_back != u8Wmi_Brightness_ON_OFF)
 	{
 		/* Clear OOBE status when OGH cmd is coming */
-		CLEAR_MASK(u8Sys_Model, oobe_status);
-		CLEAR_MASK(u8System_Flag1, oobe_kbled_status);
+		CLEAR_MASK(u8SYS_MODEL, oobe_status);
+		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 		CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 		u8KBLed_Timer = 0;
 
@@ -175,7 +175,7 @@ void NCT7362_OGH_Led_Task_4ZoneKBLighting(void)
 	if (SystemIsS0
 			&& IS_MASK_SET(LED_Driver, NCT7362Y_INIT)
 			/* NEED TO CHECK 0430 */
-			&& IS_MASK_CLEAR(u8Event_Status, evt_lid)
+			&& IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid)
 			&& (!u8Host_CS_Flag)
 			&& IS_MASK_SET(u8HP_WMI0, sys_screen_on)
 			/* NEED TO CHECK 0430 */

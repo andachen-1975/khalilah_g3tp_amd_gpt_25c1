@@ -36,26 +36,26 @@ UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 		 */
 		if (IS_MASK_SET(u8APU_Z_State, F_VWIDX33_Z8))
 		{
-			if (IS_MASK_CLEAR(u8System_Flag3, F_AmdInZ8))
+			if (IS_MASK_CLEAR(u8SYSTEM_FLAG3, F_AmdInZ8))
 			{
 				CpuReadPassTask();
 				//CAPLED_ON();
 				//SysRamDebug(0x13);
 			}
 
-			SET_MASK(u8System_Flag3, F_AmdInZ8);
+			SET_MASK(u8SYSTEM_FLAG3, F_AmdInZ8);
 			soc_in_zx = TRUE;
 		}
 		else
 		{
-			if (IS_MASK_SET(u8System_Flag3, F_AmdInZ8))
+			if (IS_MASK_SET(u8SYSTEM_FLAG3, F_AmdInZ8))
 			{
 				CpuReadPassTask();
 				//CAPLED_OFF();
 				//SysRamDebug(0x31);
 			}
 
-			CLEAR_MASK(u8System_Flag3, F_AmdInZ8);
+			CLEAR_MASK(u8SYSTEM_FLAG3, F_AmdInZ8);
 		}
 	}
 

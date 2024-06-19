@@ -626,7 +626,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8SYS_USB_MODE				ECMEM_U8(ECRAM+0x3E)	/* USB Charger Mode from SETUP Menu */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Ctrl6					ECMEM_U8(ECRAM+0x3F)	///**/
+#define u8SYS_MISC6					ECMEM_U8(ECRAM+0x3F)	///**/
 #define Thrm_S4_hot_evt				BIT0	///**/
 #define RVCC_Emergency				BIT1	///**/
 #define EC_RTC_Reset_CNT			BIT2	///* EC RTC(EC_RTC_RST) reset by ResetRTC_CNT >= 4.5sec(TGL-H), 2.5sec(TGL-U) */
@@ -636,21 +636,21 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Power_Flag1               ECMEM_U8(ECRAM+0x40)
+#define u8POWER_FLAG1               ECMEM_U8(ECRAM+0x40)
 #define adapter_in                	BIT0    /* bit0 1: AC adapter exist */
 #define power_on                  	BIT1    /* bit1 1: system power on */
 #define enter_sus                 	BIT2    /* bit2 1: host enter suspend to RAM mode */
 #define adapter_pin               	BIT3    /* bit3 1: ACIN Pin status is High */
 #define thm_passive_mode           	BIT4    /* bit4 1: Thermal Passive Mode Enable  0:Thermal Active Mode */
 #if (HP_NEW_ACIN_FLOW)
-	#define adpid_unknown               BIT5    /* bit5 1: Smart Adpater ID is unknown */
+	#define adpid_unknown              	BIT5    /* bit5 1: Smart Adpater ID is unknown */
 #endif
 #define pdadp_lower20V            	BIT6    /* bit6 1: PD adapter volt is lower 20v by "gaming project" need */
 #define pdadp_plugin              	BIT7    /* bit7 1: To nodify BIOS PD adapter plug in to skip smart adapter WMI MSG. */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Power_Flag2               ECMEM_U8(ECRAM+0x41)
+#define u8POWER_FLAG2               ECMEM_U8(ECRAM+0x41)
 #define win7_os                    	BIT0    /* bit0 1: Windows 7 OS */
 #define quickweb_mode              	BIT1    /* bit1 1: BIOS boot to QW mode */
 #define suse_os                    	BIT3    /* bit3 1: SUSE OS & uBuntuOS */
@@ -660,11 +660,11 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8System_Flag1              ECMEM_U8(ECRAM+0x42)
+#define u8SYSTEM_FLAG1              ECMEM_U8(ECRAM+0x42)
 #define number_key					BIT0	///* Number key sku */
 #define camera_status             	BIT1    /* bit1 1 : CAM OFF	 , 0 : CAM ON */
 #define sys_i_ok                    BIT2    /* bit2 1: System I averager OK */
-#define nv_gc6_pwroff             	BIT3	/* bit3 1: NV dGPU GC6 power off event */
+#define gc6_pwroff_in_uma_mode      BIT3	/* bit3 1: NV dGPU GC6 power off event */
 #define kbled_status                BIT4    /* bit4 1: keyboard LED status */
 #define oobe_kbled_status           BIT5    /* bit5 1: F5 not toggle in OOBE */
 #define mcu_update_done             BIT6    /* bit6 update done = 1 , update fail = 0 => update success */
@@ -672,7 +672,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Ctrl1			        ECMEM_U8(ECRAM+0x43)
+#define u8SYS_MISC1			        ECMEM_U8(ECRAM+0x43)
 #define amd_gpu_init                BIT0
 #define amd_gpu_ready               BIT1
 #define acpi_os                   	BIT2    /* bit2 1: system in ACPI environment */
@@ -684,7 +684,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Rtm_Event			        ECMEM_U8(ECRAM+0x44)
+#define u8RTM_EVENT			        ECMEM_U8(ECRAM+0x44)
 #define thrm_table                	BIT0    /* bit0 1: change to CPU fan table, 0: board sensor fan table */
 #define bat_hot_to_s4               BIT1    /* bit1 1: Battery for S4 */
 #define fan_not_always_on           BIT2    /* bit2 1: Fan don't support fan-always-on */
@@ -695,7 +695,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Model			        ECMEM_U8(ECRAM+0x45)  /* machine model ID */
+#define u8SYS_MODEL			        ECMEM_U8(ECRAM+0x45)  /* machine model ID */
 #define oobe_status                 BIT0
 #define fnf2_1st_make               BIT3	/* bit3 */
 #define usb_charge_en         		BIT4    /* bit4 1: enable USB charge 0: disable USB charge */
@@ -713,7 +713,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8BAT1_STORAGE_MODE_STEP    ECMEM_U8(ECRAM+0x4C)  /* battery storage mode control used, tool write this byte. */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Wlan_Status               ECMEM_U8(ECRAM+0x4D)
+#define u8DEVICE_FLAG2              ECMEM_U8(ECRAM+0x4D)
 #define wwan_plugin               	BIT0    /* bit0 wwan plug in */
 #define wwan_plugout              	BIT1    /* bit1 wwan plug out */
 #define wwan_Re_plugin            	BIT2    /* bit2 wwan plug out and plug in again */
@@ -724,7 +724,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Event_Pending             ECMEM_U8(ECRAM+0x4E)  /* event pending(Legacy mode) */
+#define u8EVENT_PENDING             ECMEM_U8(ECRAM+0x4E)  /* event pending(Legacy mode) */
 #define evt_lid_change            	BIT0    /* bit0 lid switch is changed */
 #ifdef AcDc_AutoMode
 	#define acdc_auto_mode_en			BIT6
@@ -740,7 +740,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8PD_Message_ID         	ECMEM_U8(ECRAM+0x4F)	/* HP System Event Utility Massage Id */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Platform_Ctrl             ECMEM_U8(ECRAM+0x50)
+#define u8PLATFORM_MISC             ECMEM_U8(ECRAM+0x50)
 #define dual_fan_active           	BIT0    /* bit0 1: System has dual fan */
 #define touch_screen_en             BIT1    /* bit1 1: TS is ON, TS is OFF. */
 #define dptf_driver_en              BIT3    /* bit3 1: DPTF driver has installed. */
@@ -752,12 +752,12 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8OGH_Status             	ECMEM_U8(ECRAM+0x51)	/* 1A command Set BIOS auto fan.  0: Disable  1: Enable */
+#define u8OGH_STATUS             	ECMEM_U8(ECRAM+0x51)	/* 1A command Set BIOS auto fan.  0: Disable  1: Enable */
 #define fan_automode_ogh_en			BIT0    ///* BIOS auto fan.  0: Disable  1: Enable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Event_Status             	ECMEM_U8(ECRAM+0x52)
+#define u8EVENT_STATUS             	ECMEM_U8(ECRAM+0x52)
 #define evt_lid                   	BIT0    /* bit0 1: lid switch real status */
 #define evt_lid_quick               BIT1    /* bit1 1: lid switch real status for quickly */
 #define adapter_pin_quick           BIT2    /* bit2 1: AC adaptor pin QK */
@@ -778,7 +778,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CORE2_TEMP            	ECMEM_U8(ECRAM+0x5C)  	/* CPU Core #2 Temperature */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8System_Status   	        ECMEM_U8(ECRAM+0x5D)
+#define u8SYSTEM_STATUS   	        ECMEM_U8(ECRAM+0x5D)
 #define SysTurboOff                 BIT0
 #define KBLED_Support               BIT1    /* bit1 1 : backlit module, Low: non backlit module */
 #define AC_Prochot                  BIT2
@@ -791,7 +791,7 @@ typedef struct _ACPI_EC_SMBUS
 
 #define u8SYSTEM_TEMP            	ECMEM_U8(ECRAM+0x5E)	///* System Temperature for Fan Control */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Power_Flag3               ECMEM_U8(ECRAM+0x5F)
+#define u8POWER_FLAG3               ECMEM_U8(ECRAM+0x5F)
 #define quick_web_en            	BIT0    /* bit0 1: 1 Power on via quick button*/
 #define pd_fw_update              	BIT1    /* bit1 1: PD IC need to update */
 #define bios_topswap_en           	BIT2    /* bit2 1: BIOS inform Enable TOP SWAP pin */
@@ -802,7 +802,7 @@ typedef struct _ACPI_EC_SMBUS
 #define topswap_pin               	BIT7    /* bit7 1: Enable TOP SWAP pin */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8Auto_Mation_Resume      	ECMEM_U8(ECRAM+0x60)
+#define u8AUTOMATION_RESUME      	ECMEM_U8(ECRAM+0x60)
 #define u8BAT1_SHIP_MODE_STEP       ECMEM_U8(ECRAM+0x61)	/* The Status of Battery Ship Mode */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -811,11 +811,11 @@ typedef struct _ACPI_EC_SMBUS
 #define HP_OGH_is_Existed           BIT1
 #define HP_OGH_is_Existed_Last      BIT2
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8HP_OGH_Timer             	ECMEM_U8(ECRAM+0x63)
+#define u8HP_OGH_TIMER             	ECMEM_U8(ECRAM+0x63)
 
 /* Free 0x0364 ~ 0x0366 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Uni_Status                ECMEM_U8(ECRAM+0x67)
+#define u8SYS_MISC3                ECMEM_U8(ECRAM+0x67)
 #define lid_mpm_mode              	BIT0    /* bit0 1: LID SW debug mode enable */
 #define pcie_ssd                  	BIT1    /* bit1 1: PCIE SSD 0: SATA SSD */
 #define nv_gc6_ack                  BIT2    /* bit2 1: notify OS EC ready to enter GC6 0: EC is non-GC6 status */
@@ -827,7 +827,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Ctrl2                 ECMEM_U8(ECRAM+0x68)
+#define u8SYS_MISC2                 ECMEM_U8(ECRAM+0x68)
 #define pd_rom_exist				BIT0	/* bit0 1: PD chip with ROM part, 0: PD chip without ROM part */
 #define pd1_rom_exit				BIT1	/* bit1 1: PD chip with ROM part, 0: PD chip without ROM part */
 #define gpu_ocp_protect           	BIT2   	/* bit2 1: GPU over current protect */
@@ -889,7 +889,7 @@ typedef struct _BAT_Type_Data
 /* Free 0x0389 */
 
 /* Free 0x038B */
-#define u8Power_Source           	ECMEM_U8(ECRAM+0x8C)  /* _PSR */
+#define u8BAT1_PSR           		ECMEM_U8(ECRAM+0x8C)  /* _PSR */
 /* 0: Off-line
  * 1: On-line */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -906,8 +906,8 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_FCC_DELAY_TIME     	ECMEM_U8(ECRAM+0x8F)
-#define OMCC_Set_GPU_Dx				ECMEM_U8(ECRAM+0x90)	///**/
-#define OMCC_GPU_Dx					ECMEM_U8(ECRAM+0x91)	///**/
+#define OMCC_SET_GPU_DX				ECMEM_U8(ECRAM+0x90)	///**/
+#define OMCC_GPU_DX					ECMEM_U8(ECRAM+0x91)	///**/
 #define u16BAT1_FCC_LAST        	ECMEM_U16(ECRAM+0x92) /* FCC update by Battery */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8GSensor_Status            ECMEM_U8(ECRAM+0x94)
@@ -920,27 +920,30 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* following.
-bit-0 to 3 : thermal mode
-0: Mode 0 - Default (Balance)
-1: Mode 1 - Turbo (Performance)
-2: Mode 2 - cooler
+/* Avid 24C1 - Redefine thermal mode bit */
+/* WMI Command 20008H (Consumer Gaming Input Control Related Command)
+   WMI Command 20008H 28H Byte 3 = 0x00 */
+/*
+	bit-0 to 3 : thermal mode
+	0: Mode 0 - Default (Balance)
+	1: Mode 1 - Turbo (Performance)
+	2: Mode 2 - cooler
 
-Bit-4 to 7 : manual mode
-0 : not manual mode
-1: Mode 1
-2: Mode 2
-3. Mode 3
-4: Mode 4
-5: Mode 5
-6: Mode 6
-7: Mode 7
+	bit-4 to 7 : manual mode
+	0 : not manual mode
+	1: Mode 1
+	2: Mode 2
+	3. Mode 3
+	4: Mode 4
+	5: Mode 5
+	6: Mode 6
+	7: Mode 7
 */
-#define u8Thermal_Mode			    ECMEM_U8(ECRAM+0x95)
-#define default_mode               	BIT0	/* bit0 1: if thermal in normal mode */
-#define cooler_mode                 BIT1	/* bit1 1: if thermal in cooler mode */
-#define performance_mode            BIT2	/* bit2 1: if thermal in Performance mode */
-#define quiet_mode                	BIT3	/* bit3 1: if thermal in quiet mode */
+#define u8THERMAL_MODE			    ECMEM_U8(ECRAM+0x95)
+#define balance_mode               	0x00	/* 0x00 : if thermal in normal mode */
+#define performance_mode            0x01	/* 0x01 : if thermal in Performance mode */
+#define cooler_mode                 0x02	/* 0x02 : if thermal in cooler mode */
+#define quiet_mode                	0x03	/* 0x03 : if thermal in quiet mode */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_RSOC 				ECMEM_U8(ECRAM+0x96)
@@ -959,16 +962,16 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* [0xA7:0xA0] - HP QLB WMI ECRAM  */
-#define u8KBC_Hotkey				ECMEM_U8(ECRAM+0xA0)	/* KBC hotkey function query */
+#define u8KBC_HOTKEY				ECMEM_U8(ECRAM+0xA0)	/* KBC hotkey function query */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Ctrl5                 ECMEM_U8(ECRAM+0xA1)
+#define u8SYS_MISC5              ECMEM_U8(ECRAM+0xA1)
 #define F_CPU_Type                  BIT1	/* bit1-bit2 */
 #define acin_auto_poweron           BIT6    /* bit6 1: Enable 0: Disable (Power on when AC detected for 6U SKU) */
 #define full_keys_mode              BIT7	/* bit7 1 : 17" keyboard */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8WMI_Hotkey 				ECMEM_U8(ECRAM+0xA2)
+#define u8WMI_HOTKEY 				ECMEM_U8(ECRAM+0xA2)
 
 /* Below items are only for OMEN API */
 
@@ -996,7 +999,7 @@ Bit-4 to 7 : manual mode
 #define WMI_HP_HUB_ShortPress		0x00 	/* HP_Hub short press */
 #define WMI_HP_HUB_LongPress		0x01 	/* HP_Hub Long press */
 
-#define u8Smart_Adapter_Id 			ECMEM_U8(ECRAM+0xA3)	/* smart adapter	 */
+#define u8SMART_ADAPTER_ID 			ECMEM_U8(ECRAM+0xA3)	/* smart adapter	 */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8BAT1_STATUS 				ECMEM_U8(ECRAM+0xA4)
@@ -1033,7 +1036,7 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Multiple_Sku 	           	ECMEM_U8(ECRAM+0xA7)
+#define u8SYS_MISC4 	           	ECMEM_U8(ECRAM+0xA7)
 #define sysmodel_sp8 	            BIT2 	/* bit2 1: SP8 model */
 #define ace_14  		            BIT3	/* bit3 1: 14" LCD */
 #define ace_15 	                	BIT4 	/* bit4 1: 15" LCD */
@@ -1042,14 +1045,14 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Mcpp_Wa 					ECMEM_U8(ECRAM+0xA8)
+#define u8MCPP_WA 					ECMEM_U8(ECRAM+0xA8)
 #define mcpp_en  		            BIT0 	/* bit0 1: For SWPE enable this bit. */
 #define mcpp_bios_write  	        BIT1	/* bit1 1: For BIOS write */
 #define mcpp_lan_boot 	            BIT2 	/* bit2 1: For BIOS write if in LAN boot condition */
 #define autopoweron_in_s5	        BIT3	/* bit3 1: S5 auto power on enable 0:disable */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8Shutdown_Cause			ECMEM_U8(ECRAM+0xA9)	///* */
+#define u8SHUTDOWN_CAUSE			ECMEM_U8(ECRAM+0xA9)	///* */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_WMI0 					ECMEM_U8(ECRAM+0xAA)
 #define sensor_act1                	BIT2	/* bit2 Intel DPTF thermal sensor status register, sensor 1 */
@@ -1069,8 +1072,8 @@ Bit-4 to 7 : manual mode
 //#define EC_M93_STRP     BIT7            // 0: M93
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x03AC */
-#define u8Smart_Adpater_Status  	ECMEM_U8(ECRAM+0xAD)
-#define u8BIOS_KBLed_Timeout 		ECMEM_U8(ECRAM+0xAE)
+#define u8SMART_ADAPTER_STATUS  	ECMEM_U8(ECRAM+0xAD)
+#define u8BIOS_KBLED_TIMEOUT 		ECMEM_U8(ECRAM+0xAE)
 
 #define u8GPU_TYPE              	ECMEM_U8(ECRAM+0xAF)	/* VGA type */
 #define F_VGA_UMA					0x00	/* for UMA type */
@@ -1081,7 +1084,7 @@ Bit-4 to 7 : manual mode
 #define u16FAN2_RPM             	ECMEM_U16(ECRAM+0xB2)
 //#define CPU_Speed_Info 			ECMEM_U8(ECRAM+0xB4)  /* write by BIOS */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Ocp_Otp_Status			ECMEM_U8(ECRAM+0xB4)
+#define u8OCP_OTP_STATUS			ECMEM_U8(ECRAM+0xB4)
 #define ocp_occur					BIT0
 #define otp_occur					BIT1
 #define ocp_throttle_qevent			BIT6
@@ -1092,8 +1095,8 @@ Bit-4 to 7 : manual mode
 #define u8GPU_Temp 					ECMEM_U8(ECRAM+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(ECRAM+0xB8)
 /* Free 0x03B9 */
-#define u8PowerState_Now 			ECMEM_U8(ECRAM+0xBA)
-#define u8PowerState_Max 			ECMEM_U8(ECRAM+0xBB)  /* ir is relied on individual project requirements */
+#define u8DPLX 						ECMEM_U8(ECRAM+0xBA)
+#define u8DPLX_MAX 					ECMEM_U8(ECRAM+0xBB)  /* ir is relied on individual project requirements */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8PD_Status					ECMEM_U8(ECRAM+0xBC)	///**/
 #define PD_Port0_Plug   			BIT0         // 1: PD port0 plug in(PD-ADP or device).
@@ -1114,7 +1117,7 @@ Bit-4 to 7 : manual mode
 #define OOXX_PD         			BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x03BE ~ 0x03BF */
-#define u8KB_Id 					ECMEM_U8(ECRAM+0xC0)  /* Keyboard BIOS ID */
+#define u8KB_ID 					ECMEM_U8(ECRAM+0xC0)  /* Keyboard BIOS ID */
 #define KB_Non_Jap_Keyboard		0	/* for US/UK keyboard */
 #define KB_Jap_Keyboard			2	/* Japanese Keyboard */
 #define KB_US2_EMEA_UK			3	/* UK need check , . < > with R-Alt */
@@ -1125,16 +1128,7 @@ Bit-4 to 7 : manual mode
 #define KB_US6_Korea			8	/* Korea check R-Alt/L-Alt */
 #define KB_US7_Brazil			9	/* Brazil */
 
-#define u8PowerState_Min 			ECMEM_U8(ECRAM+0xC1)
-#define Performance_Mode			0x00
-#define DC_Mode						0x00
-#define Normal_Mode  				0x01
-#define Non_OMMC_HPCC				0x02
-#define AC_Light_Mode				0x03
-#define AC_safety_Mode				0x03
-#define DC_Mode_lower40				0x03
-#define DC_TempLow					0x04
-
+#define u8DPLX_MIN 					ECMEM_U8(ECRAM+0xC1)
 #define u8SENSOR_ID					ECMEM_U8(ECRAM+0xC2)	/* Thermal Sensor Chip Id */
 #define u8THERMISTOR1_DBG_TEMP 		ECMEM_U8(ECRAM+0xC3)
 #define u8IR_DBG_TEMP				ECMEM_U8(ECRAM+0xC4)
@@ -1147,7 +1141,7 @@ Bit-4 to 7 : manual mode
 #endif
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8KBTPD_Ctrl12 	            ECMEM_U8(ECRAM+0xC6)
+#define u8KBTP_MISC2 	            ECMEM_U8(ECRAM+0xC6)
 #define kb_disable_by_lid     	    BIT0    /* bit0 1: for Lid close, then EC disable KB. */
 #define kb_disable_by_sensor  	    BIT1    /* bit1 1: for EC get Sensor fusion notify EC. */
 #define tpd_disable          	    BIT4    /* bit4 1: for Lid_EC close then disable TP. */
@@ -1181,7 +1175,7 @@ Bit-4 to 7 : manual mode
 #define u8Internal_CS_Flag 			ECMEM_U8(ECRAM+0xCB)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u16EC_CS_Wake_Source 		ECMEM_U16(ECRAM+0xCC)     /* Tablet Win Btn */
+#define u16EC_CS_WAKE_SOURCE 		ECMEM_U16(ECRAM+0xCC)     /* Tablet Win Btn */
 #define evt_adp_chg					BIT0 	/* bit0  */
 #define evt_ac_chg  		        BIT1 	/* bit1  */
 #define evt_IOExt_int	            BIT2	/* bit2  */
@@ -1202,7 +1196,7 @@ Bit-4 to 7 : manual mode
 
 #define	u8CS_Absent_Status			ECMEM_U8(ECRAM+0xCE)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8KBTPD_Ctrl1 	            ECMEM_U8(ECRAM+0xCF)
+#define u8KBTP_MISC1 	            ECMEM_U8(ECRAM+0xCF)
 #define tpd_send_ok                 BIT0	/* bit0 TP Disable(Pin / Disable Scan code) Send OK */
 #define kb_disable_unknown_angle    BIT2	/* bit2 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1212,9 +1206,9 @@ Bit-4 to 7 : manual mode
 #define u8SENSOR1_PSV_TRIP1			ECMEM_U8(ECRAM+0xD2) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
 #define u8SENSOR2_PSV_TRIP1			ECMEM_U8(ECRAM+0xD3) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
 
-#define u16PsTime_Data				ECMEM_U16(ECRAM+0xD4)	/* PickShift Data */
+#define u16PEAKSHIFT_DATA			ECMEM_U16(ECRAM+0xD4)	/* PickShift Data */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
-//#define u8Sys_Wake_Source			ECMEM_U8(ECRAM+0xD6)	/* Follw intel to 0xE7 */
+//#define u8SYS_WAKE_SOURCE			ECMEM_U8(ECRAM+0xD6)	/* Follw intel to 0xE7 */
 //#define LID_Wake					BIT0
 //#define PWBTN_Wake				BIT1
 //#define TP_Wake					BIT2
@@ -1245,11 +1239,11 @@ Bit-4 to 7 : manual mode
 //30h = Lid power up storage mode
 #define u8BAT1_HP_RSOC_L 			ECMEM_U8(ECRAM+0xD8)  /* for SM-Bus Spec */
 #define u8BAT1_HP_RSOC_H 			ECMEM_U8(ECRAM+0xD9)  /* for SM-Bus Spec */
-#define u8PsTime_DataIndex 	    	ECMEM_U8(ECRAM+0xDA)  /* PeakShift Index */
+#define u8PEAKSHIFT_DATA_INDEX 	    ECMEM_U8(ECRAM+0xDA)  /* PeakShift Index */
 
 /* Power Sources which are able to Wakeup system */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8EC_PState_Wake 	    	ECMEM_U8(ECRAM+0xDB)  /* _EC_PSW */
+#define u8EC_PSW 	    			ECMEM_U8(ECRAM+0xDB)  /* _EC_PSW */
 #define ec_anykey_wake		        BIT0	/* bit0 1: enable 0: disable */
 #define ec_tpd_wake  		        BIT1 	/* bit1 1: enable 0: disable */
 
@@ -1262,14 +1256,14 @@ Bit-4 to 7 : manual mode
 #define ec_lan_wake 	            BIT3 	/* bit3 1: enable 0: disable */
 #define ec_rtc_wake		            BIT4	/* bit4 1: enable 0: disable */
 #define ec_bt_wake	  		        BIT5	/* bit5 1: enable 0: disable */
-#define ec_auto_mation		        BIT6	/* bit6 1: enable 0: disable for auto mation protocol */
+#define ec_automation		        BIT6	/* bit6 1: enable 0: disable for auto mation protocol */
 #define ec_intel_debug		        BIT7	/* bit7  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8SENSOR1_PSV_TRIP0  		ECMEM_U8(ECRAM+0xDC) 	/* Thermal Sensor PSV trip point for CPU thermal sensor */
 #define u8SENSOR2_PSV_TRIP0  		ECMEM_U8(ECRAM+0xDD) 	/* Thermal Sensor PSV trip point for Charger thermal sensor */
-#define u8GPU_Dx_State 				ECMEM_U8(ECRAM+0xDE)
-#define u8GPU_BIOS_Dx_State 		ECMEM_U8(ECRAM+0xDF)
+#define u8EC_GPU_DX_STATE 			ECMEM_U8(ECRAM+0xDE)
+#define u8BIOS_GPU_DX_STATE 		ECMEM_U8(ECRAM+0xDF)
 #define u16Sys_Delay_Time 			ECMEM_U16(ECRAM+0xE0)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1283,16 +1277,16 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Ctrl4					ECMEM_U8(ECRAM+0xE3)
+#define u8SYSTEM_FLAG2				ECMEM_U8(ECRAM+0xE3)
 #define GPU_VCore_IC_Type       	BIT1  // 0: MPS288x IC; 1: UPI-uP9512R.
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8GPU_BIOS_PwrStep 	    	ECMEM_U8(ECRAM+0xE4)
-#define u8BIOS_Cmd 					ECMEM_U8(ECRAM+0xE5)
-#define u8ReCharger_Time 			ECMEM_U8(ECRAM+0xE6)
+#define u8GPU_BIOS_PWR_STEP 	    ECMEM_U8(ECRAM+0xE4)
+#define u8BIOS_CMD 					ECMEM_U8(ECRAM+0xE5)
+#define u8RECHARGE_TIMER 			ECMEM_U8(ECRAM+0xE6)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Sys_Wake_Source 		    ECMEM_U8(ECRAM+0xE7)
+#define u8SYS_WAKE_SOURCE 		    ECMEM_U8(ECRAM+0xE7)
 #define lid_wake		            BIT0	/* bit0 system wake up source is LID event! */
 #define pwrbtn_wake  	            BIT1 	/* bit1 system wake up source is Power button event! */
 #define tpd_wake	                BIT2	/* bit2 system wake up source is touchpad  event! */
@@ -1303,9 +1297,9 @@ Bit-4 to 7 : manual mode
 #define ec_automation_wake			BIT7	/* bit7 system wake up */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8CrisisKey_Status 			ECMEM_U8(ECRAM+0xE8) 	/* Crisis support in matrix */
-#define u8Report_Value 				ECMEM_U8(ECRAM+0xE9) 	/* automation protocol */
-#define u8Suitable_Adapter_Id	    ECMEM_U8(ECRAM+0xEA)
+#define u8CRISIS_KEY_STATUS 		ECMEM_U8(ECRAM+0xE8) 	/* Crisis support in matrix */
+#define u8REPORT_VALUE 				ECMEM_U8(ECRAM+0xE9) 	/* automation protocol */
+#define u8SUITABLE_ADAPTER_ID	    ECMEM_U8(ECRAM+0xEA)
 /* Free 0x03EB */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
@@ -1321,7 +1315,7 @@ Bit-4 to 7 : manual mode
 #define u8WDT_100ms 				ECMEM_U8(ECRAM+0xEE)
 /* Free 0x03EF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Device_Flag 			    ECMEM_U8(ECRAM+0xF0)
+#define u8DEVICE_FLAG 			    ECMEM_U8(ECRAM+0xF0)
 //#define auto_brightness		    BIT0	/* bit0 1: auto switch brightness */
 //#define brightness_down_count     BIT1 	/* bit1 1: decrease brightness count */
 #define wwan_status	            	BIT2	/* bit2 1: Record WWAN power */
@@ -1335,7 +1329,7 @@ Bit-4 to 7 : manual mode
 #define u8BAT1_LOW_TIMER 			ECMEM_U8(ECRAM+0xF1) 	/* battery low delay */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Device_Flag1 				ECMEM_U8(ECRAM+0xF2)
+#define u8DEVICE_FLAG1 				ECMEM_U8(ECRAM+0xF2)
 //#define bios_mefw_update 	        BIT2 	/* bit2 1: BIOS Update ME FW */
 //#define fw_update_statue          BIT3	/* bit3 1: BIOS Update ME FW Sta */
 #define bios_wwan_led		        BIT5	/* bit5 1: WWAN Signal Enable */
@@ -1354,17 +1348,10 @@ Bit-4 to 7 : manual mode
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
-#if (PLATFORM_ID == AMD_PLATFORM)
-	#define APU_MPL 					ECMEM_U8(ECRAM+0xF7)
-#else
-	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	#define u8HDMIStatus 				ECMEM_U8(ECRAM+0xF7)
-	#define BIOS_NotifyHDMIPlugIn   	BIT0	/* 1: BIOS notify EC HDMI plug in */
-	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#endif
+#define APU_MPL 					ECMEM_U8(ECRAM+0xF7)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8System_Flag3				ECMEM_U8(ECRAM+0xF8)
+#define u8SYSTEM_FLAG3				ECMEM_U8(ECRAM+0xF8)
 //#define NV_VGA_FORCE_NOTIFY_WA	  BIT0	 /* 1: Notify when NV GPU ready from BIOS notify then do Q_OCPVGADstate() */
 #define gpu_Dx_ready				BIT0	/* 1: GPU driver ready Dx EVENT */
 #define MODS_Running				BIT1	/* 1: MODS_Running */
@@ -1376,7 +1363,7 @@ Bit-4 to 7 : manual mode
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Bios_Option_Mode 			ECMEM_U8(ECRAM+0xF9)
+#define u8BIOS_OPTION_MODE 			ECMEM_U8(ECRAM+0xF9)
 #define bios_mpm_mode 	        	BIT0	/* bit0 1:BIOS factory mode maintain by BIOS */
 #define uefi_F2_HP_diag				BIT1	/* bit1 1:Enter (F2) HP BIOS Diag */
 #define bios_recovery_mode  	    BIT2	/* bit2 1:BIOS recovery mode */
@@ -1438,7 +1425,7 @@ typedef struct _EC_FW_Ver
 #define	u8SYSI_Avg_Debug        	ECMEM_U8(OEMRAM4+0x1A)
 /* Free 0x041B ~ 0x041F */
 #define u16SYSI_Average				ECMEM_U16(OEMRAM4+0x20)	/* (app) SYS_I Average Current  */
-#define	u8ShutDown_Cause        	ECMEM_U8(OEMRAM4+0x22)
+//#define	u8SHUTDOWN_CAUSE        	ECMEM_U8(OEMRAM4+0x22)
 #define	u8ShutDown_Cause1	   		ECMEM_U8(OEMRAM4+0x23)	/* (app) EC Shutdown Code */
 #define u16SYSI_Debug				ECMEM_U16(OEMRAM4+0x24)	/* (app) SYS_I Debug */
 /* Free 0x0426 ~ 0x0437 */

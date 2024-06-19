@@ -550,7 +550,7 @@ void Oem_GetBatterySaftyLock(void)
 	{
 		SET_MASK(u8BAT1_Safty_Status,SafyChgLock);
 
-		if (BRAM[61]==0x55 && u8ShutDown_Cause == SC_ExtWatchDog)
+		if (BRAM[61]==0x55 && u8SHUTDOWN_CAUSE == SC_ExtWatchDog)
 		{
 			BRAM[61]=0x00;
 			SET_MASK(u8BAT1_Safty_Status,SaftChgLockatFirst);
@@ -585,12 +585,12 @@ void Get_BbkLockStatus(void)
 	SpiFlash_Addr = 0;
 	SpiFlash_Addr = (((UINT32)addrH << 16) + 0xFF00);
 	Do_SPI_Read_256Bytes(SPIBuffer, SpiFlash_Addr);
-	CLEAR_MASK(u8Sys_Model,bbk_lock_en);
+	CLEAR_MASK(u8SYS_MODEL,bbk_lock_en);
 
 	if ((SPIBuffer[0xFF]==0x5A)&&(SPIBuffer[0xFE]==0x5A)
 			&&(SPIBuffer[0xFD]==0xA5)&&(SPIBuffer[0xFC]==0xA5))
 	{
-		SET_MASK(u8Sys_Model,bbk_lock_en);
+		SET_MASK(u8SYS_MODEL,bbk_lock_en);
 	}
 }
 
@@ -612,9 +612,9 @@ void Check_BbkUnLock(void)
 		addrH = 3;
 	}
 
-	if (IS_MASK_SET(u8Sys_Model,bbk_wait_unlock))
+	if (IS_MASK_SET(u8SYS_MODEL,bbk_wait_unlock))
 	{
-		if (IS_MASK_SET(u8Sys_Model,bbk_lock_en))
+		if (IS_MASK_SET(u8SYS_MODEL,bbk_lock_en))
 		{
 #ifdef PWRSW_8S_HWRST_SUPPORT
 			/* reset PWSW1EN2 */
@@ -631,8 +631,8 @@ void Check_BbkUnLock(void)
 			SET_MASK(FLHCTRL3R,BIT7);
 		}
 
-		CLEAR_MASK(u8Sys_Model,bbk_lock_en);
-		CLEAR_MASK(u8Sys_Model,bbk_wait_unlock);
+		CLEAR_MASK(u8SYS_MODEL,bbk_lock_en);
+		CLEAR_MASK(u8SYS_MODEL,bbk_wait_unlock);
 	}
 }
 #endif /* BBK_PROTECT_SUPPORT */

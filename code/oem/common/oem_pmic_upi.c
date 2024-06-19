@@ -158,7 +158,7 @@ void UPI_Update_Function(void)
 
 	Update_Table = UPI_All_Table[Table_Index];
 	Table_Size = UPI_All_Table_Size[Table_Index];
-	SET_MASK(u8Rtm_Event, stop_smbus);//Avoid SMbus cmd overlap
+	SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 	GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 	//if (IS_MASK_SET(POWER_FLAG1, adapter_pin))
 	{
@@ -219,7 +219,7 @@ void UPI_Update_Function(void)
 		}
 	}
 	GPU_FW_OFF();
-	CLEAR_MASK(u8Rtm_Event, stop_smbus);
+	CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 	CLEAR_MASK(UPI_FW_COMPARE_FLAG, UPI_FW_Force_Update);
 }
 
@@ -416,7 +416,7 @@ void UPI_Manual_Compare(void)
 
 		Update_Table = UPI_All_Table[Table_Index];
 		Table_Size = UPI_All_Table_Size[Table_Index];
-		SET_MASK(u8Rtm_Event, stop_smbus);//Avoid SMbus cmd overlap
+		SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 		GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 
 		//Delay1MS(2);
@@ -459,7 +459,7 @@ void UPI_Manual_Compare(void)
 		while (index < Table_Size); // Confirm the date is correct
 
 		GPU_FW_OFF();
-		CLEAR_MASK(u8Rtm_Event, stop_smbus);
+		CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 		SET_MASK(UPI_FW_COMPARE_FLAG, UPI_FW_CMP_DONE);
 
 		if (bResult == Table_Size)

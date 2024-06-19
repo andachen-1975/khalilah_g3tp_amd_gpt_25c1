@@ -53,7 +53,7 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		break;
 
 	case pln_Mode_pwrsw_press:
-		if (IS_MASK_CLEAR(u8Sys_Ctrl1,acpi_os))
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 		{
 			PLN_ON_Lo();
 		}

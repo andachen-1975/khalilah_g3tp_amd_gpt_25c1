@@ -73,26 +73,26 @@ void Hook_DA_PeakShiftData(void)
 {
 	unsigned char i;
 
-	if (u8PsTime_DataIndex < 128)
+	if (u8PEAKSHIFT_DATA_INDEX < 128)
 	{
 		/* Index for write */
-		if (u8PsTime_DataIndex < 28)
+		if (u8PEAKSHIFT_DATA_INDEX < 28)
 		{
 			/* 0~27 for one week setting */
-			u16PeakShift_Data[u8PsTime_DataIndex] = u16PsTime_Data;
+			u16PeakShift_Data[u8PEAKSHIFT_DATA_INDEX] = u16PEAKSHIFT_DATA;
 			CLEAR_MASK(u8PsTime_Status,PS_PowerLoss);
 		}
-		else if (u8PsTime_DataIndex == 28)
+		else if (u8PEAKSHIFT_DATA_INDEX == 28)
 		{
 			/* 28 for u8PsTime_Hour and u8PsTime_Minute update */
-			u8PsTime_Minute = (UINT8) u16PsTime_Data;
-			u8PsTime_Hour = (UINT8) u16PsTime_Data >> 8;
+			u8PsTime_Minute = (UINT8) u16PEAKSHIFT_DATA;
+			u8PsTime_Hour = (UINT8) u16PEAKSHIFT_DATA >> 8;
 			u16PsTime_MinuteOfDay = u8PsTime_Hour * 60 + u8PsTime_Minute;
 		}
-		else if (u8PsTime_DataIndex == 29)
+		else if (u8PEAKSHIFT_DATA_INDEX == 29)
 		{
 			/* 29 for u8PsTime_DayOfWeek and u8PsTime_Second update */
-			i=(unsigned char)u16PsTime_Data;
+			i=(unsigned char)u16PEAKSHIFT_DATA;
 
 			if (i>6)
 			{
@@ -100,15 +100,15 @@ void Hook_DA_PeakShiftData(void)
 			}
 
 			u8PsTime_DayOfWeek = i;
-			u8PsTime_Second = u16PsTime_Data >> 8;
+			u8PsTime_Second = u16PEAKSHIFT_DATA >> 8;
 			CLEAR_MASK(u8PsTime_Status,PS_DisableTimeOfDay);
 			Hook_HostSyncRTCTime();
 		}
-		else if (u8PsTime_DataIndex == 30)
+		else if (u8PEAKSHIFT_DATA_INDEX == 30)
 		{
 			/* 30 for GlobalEnable update */
 			/* Bit0 for GlobalEnable */
-			if (u16PsTime_Data & 0x0001)
+			if (u16PEAKSHIFT_DATA & 0x0001)
 			{
 				SET_MASK(u8PsTime_Status,PS_GlobalEnable);
 			}
@@ -124,41 +124,41 @@ void Hook_DA_PeakShiftData(void)
 				InitPeakShiftData();
 			}
 		}
-		else if (u8PsTime_DataIndex == 31)
+		else if (u8PEAKSHIFT_DATA_INDEX == 31)
 		{
 			/* 31 for bPsTime Battery Capacity Limit update */
-			u8PsTime_BatCapLimit = (unsigned char) u16PsTime_Data;
+			u8PsTime_BatCapLimit = (unsigned char) u16PEAKSHIFT_DATA;
 		}
 	}
 	else
 	{
 		/* Index+128 for read back */
-		if (u8PsTime_DataIndex < (128+28))
+		if (u8PEAKSHIFT_DATA_INDEX < (128+28))
 		{
 			/* 128~(128+27) for read one week setting */
-			u16PsTime_Data = u16PeakShift_Data[(u8PsTime_DataIndex-128)];
+			u16PEAKSHIFT_DATA = u16PeakShift_Data[(u8PEAKSHIFT_DATA_INDEX-128)];
 		}
-		else if (u8PsTime_DataIndex == (28+128))
+		else if (u8PEAKSHIFT_DATA_INDEX == (28+128))
 		{
 			/* (128+28) for read u8PsTime_Hour and u8PsTime_Minute update */
-			u16PsTime_Data = (u8PsTime_Hour << 8) | u8PsTime_Minute;
+			u16PEAKSHIFT_DATA = (u8PsTime_Hour << 8) | u8PsTime_Minute;
 		}
-		else if (u8PsTime_DataIndex == (29+128))
+		else if (u8PEAKSHIFT_DATA_INDEX == (29+128))
 		{
 			/* (128+29) for read u8PsTime_DayOfWeek and u8PsTime_Second update */
-			u16PsTime_Data = u8PsTime_DayOfWeek;
+			u16PEAKSHIFT_DATA = u8PsTime_DayOfWeek;
 		}
-		else if (u8PsTime_DataIndex == (30+128))
+		else if (u8PEAKSHIFT_DATA_INDEX == (30+128))
 		{
 			/* (128+30) for read GlobalEnable update */
-			u16PsTime_Data = u8PsTime_Status;
+			u16PEAKSHIFT_DATA = u8PsTime_Status;
 		}
-		else if (u8PsTime_DataIndex == (31+128))
+		else if (u8PEAKSHIFT_DATA_INDEX == (31+128))
 		{
 			/* (128+31) for read u8PsTime_BatCapLimit update */
-			u16PsTime_Data = u8PsTime_BatCapLimit;
+			u16PEAKSHIFT_DATA = u8PsTime_BatCapLimit;
 		}
-		else if (u8PsTime_DataIndex == 0xFF)
+		else if (u8PEAKSHIFT_DATA_INDEX == 0xFF)
 		{
 			/* 0xFF for stop EcTime update */
 			SET_MASK(u8PsTime_Status,PS_DisableTimeOfDay);

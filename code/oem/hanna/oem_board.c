@@ -40,7 +40,7 @@ void init_get_board_hwid(void)
 #endif
 #ifdef FORCE_BOARD
 	u8Board_Id = ARL_H_GN21_X4_145W;
-	u8Suitable_Adapter_Id = ADP_BARL_230W;
+	u8SUITABLE_ADAPTER_ID = ADP_BARL_230W;
 	u8GPU_TYPE = NV_GN21;
 	System_Pd_type = TI_PD;
 #else
@@ -56,8 +56,8 @@ void init_get_board_hwid(void)
 				&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
 		{
 			u8Board_Id = Board_ID_TBL[index].u8Level;
-			u8Suitable_Adapter_Id = Board_ID_TBL[index].u8Adapter_id;
-			//u8Adapter_Id=u8Suitable_Adapter_Id;
+			u8SUITABLE_ADAPTER_ID = Board_ID_TBL[index].u8Adapter_id;
+			//u8Adapter_Id=u8SUITABLE_ADAPTER_ID;
 			u8GPU_TYPE = Board_ID_TBL[index].u8Gpu_id;
 			//u8GPU_ID = Board_ID_TBL[index].u8Gpu_id;
 			System_Pd_type = Board_ID_TBL[index].u8Pd_id;
@@ -158,13 +158,13 @@ void WABoardIdOverWrite(void)
 	 */
 	if (((u8Board_Id == RPL_CPU_RTK_PD_UMA) || (u8Board_Id == RPL_CPU_CC_LOGIC_UMA)) && (u8CPU_ID == 0x01))
 	{
-		if (u8Suitable_Adapter_Id != ADP_BARL_45W)
+		if (u8SUITABLE_ADAPTER_ID != ADP_BARL_45W)
 		{
-			u8Suitable_Adapter_Id = ADP_BARL_45W;
+			u8SUITABLE_ADAPTER_ID = ADP_BARL_45W;
 
-			if (IS_MASK_SET(u8Power_Flag1,adapter_in))
+			if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 			{
-				u8Smart_Adapter_Id = u8Adapter_Id + (u8Suitable_Adapter_Id << 4);
+				u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 				SetBarrelAdpOCP();
 			}
 		}
