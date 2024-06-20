@@ -724,7 +724,7 @@ UINT8 GetPSWStatus(void)
  */
 void PSWPressed(void)
 {
-	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode))
+	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode))
 	{
 		/* keyboard power button */
 		e0_prefix_code(0x66, MAKE_EVENT);
@@ -1111,7 +1111,7 @@ UINT8 GetLID_Status(void)
 {
 	UINT8 new_state = 0;
 
-	if (IS_MASK_SET(u8SYS_MISC3,lid_mpm_mode))
+	if (IS_MASK_SET(u8SYS_MISC3,lid_factory_mode))
 	{
 		/* always report LID open */
 		new_state = 0x00;
@@ -1194,7 +1194,7 @@ void LID_Close(void)
 #endif
 #endif
 
-	if (u8Host_CS_Flag)
+	if (u8HOST_CS_FLAG)
 	{
 		LED_DimmingMode_Disable();
 	}
@@ -1212,7 +1212,7 @@ void LID_Open(void)
 	LID_CONTROL_Open();
 	u8Check_Resume_Ren3 = 0;
 
-	if (IS_MASK_CLEAR(u8Mpm_LED_flag1,mpm_led_en)&&(SystemIsS0)&&(!u8Host_CS_Flag))
+	if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode)&&(SystemIsS0)&&(!u8HOST_CS_FLAG))
 	{
 		/*
 		 * Fix caps lock LED would flash once when open lid with caps
@@ -1661,22 +1661,22 @@ void LidAutoModeManager(void)
 const struct _EvtTask EvtTaskTBL[] =
 {
 	//[*REG]            ,[Flag]         ,[Cunter]                   ,[Press Time]		,[Release_Time]	    ,[read_status]      ,[press]        ,[release]      ,[nochange]
-	{&u8EVT_Status1,	Wait_PSW_Off,	(UINT8 *) &PSW_DEBOUNCE,	T_PSW_DEBOUNCE,		T_PSW_DEBOUNCE,GetPSWStatus,PSWPressed,PSWReleased,PSWOverrided   },
-	{&u8POWER_FLAG1,	adapter_pin,	(UINT8 *) &ADP_DEBOUNCE,	T_AC_DEBOUNCE,		T_AC_DEBOUNCE,GetAC_Status,AdapterIn,AdapterOut,AdpSourceCheck },
-	{&u8BAT1_STATUS,	bat_in,			(UINT8 *) &BAT1_DEBOUNCE,	T_BAT_DEBOUNCE,		T_BAT_DEBOUNCE,GetBat1Status,Battery1In,Battery1Out,NullEvent      },
+	{&u8EVT_Status1,	Wait_PSW_Off,	(UINT8 *) &PSW_DEBOUNCE,	T_PSW_DEBOUNCE,		T_PSW_DEBOUNCE,		GetPSWStatus,		PSWPressed,		PSWReleased,	PSWOverrided   },
+	{&u8POWER_FLAG1,	adapter_pin,	(UINT8 *) &ADP_DEBOUNCE,	T_AC_DEBOUNCE,		T_AC_DEBOUNCE,		GetAC_Status,		AdapterIn,		AdapterOut,		AdpSourceCheck },
+	{&u8BAT1_STATUS,	bat_in,	(UINT8 *) &BAT1_DEBOUNCE,	T_BAT_DEBOUNCE,		T_BAT_DEBOUNCE,		GetBat1Status,		Battery1In,		Battery1Out,	NullEvent      },
 
 #if (HP_X360_MODEL)
-	{&u8EVENT_STATUS,	evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE,		T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status,KeyboardDisable,KeyboardEnable,NullEvent      },
+	{&u8EVENT_STATUS,	evt_kbc_disable,(UINT8 *) &GS_DEBOUNCE,		T_DISABLEKB_DEBOUNCE,T_ENABLEKB_DEBOUNCE,GetKB_Status,		KeyboardDisable,	KeyboardEnable,NullEvent      },
 #else
-	{&u8EVT_Status1,	DummyFlag,		(UINT8 *) &EVT3_DEBOUNCE,	T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
+	{&u8EVT_Status1,	DummyFlag,	(UINT8 *) &EVT3_DEBOUNCE,	T_EXTEVT_DEBOUNCE,	T_EXTEVT_DEBOUNCE,	NullReadEvent,		NullEvent,		NullEvent,		NullEvent      },
 #endif
 
-	{&u8EVENT_STATUS,	evt_lid,		(UINT8 *) &LID_DEBOUNCE,	T_LID,T_LID_Release,GetLID_Status,LID_Close,LID_Open,LID_NC		    },
-	{&u8EVT_Status1,	Barrel_In,		(UINT8 *) &BAR_DEBOUNCE,	T_Barrel_AC,T_Barrel_AC,GetBARREL_Status,BarrelACIn,BarrelACOut,Barrel_ID_Check},
-	{&u8EVT_Status1,	DummyFlag,		(UINT8 *) &EVT6_DEBOUNCE,	T_EXTEVT_DEBOUNCE,T_EXTEVT_DEBOUNCE,NullReadEvent,NullEvent,NullEvent,NullEvent      },
-	{&u8EVENT_STATUS,	adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE,T_AC_DEBOUNCE_QK,T_AC_DEBOUNCE_QK,GetACInStatus,AdapterIn_QK,AdapterOut_QK,NullEvent      },
-	{&u8EVENT_STATUS,	evt_wwan,		(UINT8 *) &RFD_DEBOUNE,		T_WWAN_DEBOUNCE,T_WWAN_DEBOUNCE,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func,NullEvent	    },                        //20180423 add
-	{&u8EVT_Status1,	HDMI_In,		(UINT8 *) &HDMI_DEBOUNCE,	T_HDMI_DEBOUNCE,T_HDMI_DEBOUNCE,GetHDMI_Status,DP_IN_Func,DP_OUT_Func,NullEvent      },
+	{&u8EVENT_STATUS,	evt_lid,	(UINT8 *) &LID_DEBOUNCE,	T_LID,				T_LID_Release,		GetLID_Status,		LID_Close,		LID_Open,			LID_NC		    },
+	{&u8EVT_Status1,	Barrel_In,	(UINT8 *) &BAR_DEBOUNCE,	T_Barrel_AC,		T_Barrel_AC,		GetBARREL_Status,	BarrelACIn,		BarrelACOut,		Barrel_ID_Check},
+	{&u8EVT_Status1,	DummyFlag,	(UINT8 *) &EVT6_DEBOUNCE,	T_EXTEVT_DEBOUNCE,	T_EXTEVT_DEBOUNCE,	NullReadEvent,		NullEvent,		NullEvent,			NullEvent      },
+	{&u8EVENT_STATUS,	adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE,T_AC_DEBOUNCE_QK,	T_AC_DEBOUNCE_QK,	GetACInStatus,		AdapterIn_QK,	AdapterOut_QK,		NullEvent      },
+	{&u8EVENT_STATUS,	evt_wwan,	(UINT8 *) &RFD_DEBOUNE,		T_WWAN_DEBOUNCE,	T_WWAN_DEBOUNCE,	GetWLAN_Status,		WWAN_IN_Func,	WWAN_OUT_Func,		NullEvent	    },                         //20180423 add
+	{&u8EVT_Status1,	HDMI_In,	(UINT8 *) &HDMI_DEBOUNCE,	T_HDMI_DEBOUNCE,	T_HDMI_DEBOUNCE,	GetHDMI_Status,		DP_IN_Func,		DP_OUT_Func,		NullEvent      },
 
 	// [*REG]		, [Flag]		, [Cunter]			, [Time]			, [press]			, [release]			, [nochange]
 };
@@ -1716,12 +1716,12 @@ void EventManager(UINT8 device_id)
 				if (device_id == 0)
 				{
 					/* special deboune time setting of power button  */
-					if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))
+					if (IS_MASK_SET(u8FACTORY_MODE,FnKeyScanCode))
 					{
 						/* For Factory Auto Test Process */
 						(*Tmp_XPntr1) = 1;
 					}
-					else if ((SystemIsS0) && (u8Host_CS_Flag==0) && (u8Internal_CS_Flag==0))
+					else if ((SystemIsS0) && (u8HOST_CS_FLAG==0) && (u8CS_INTERNAL_FLAG==0))
 					{
 						/* for super KBD spec!!
 						 * Check system is in S0

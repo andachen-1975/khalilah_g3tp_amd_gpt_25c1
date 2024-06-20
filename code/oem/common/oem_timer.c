@@ -35,10 +35,10 @@
 void SystemDleayTimerEvt(void)		// [CHECKED]
 {
 	/* delay timer event handling routine */
-	if ((IS_MASK_SET(u8POWER_FLAG1, power_on)) && (u16Sys_Delay_Time != 0))
+	if ((IS_MASK_SET(u8POWER_FLAG1, power_on)) && (u16SYS_DELAY_TIMER != 0))
 	{
 		/* down counter */
-		if ((--u16Sys_Delay_Time) == 0)
+		if ((--u16SYS_DELAY_TIMER) == 0)
 		{
 			/* issue event if the timer underflow */
 			ECQEvent(Q_DLY_TIMER_EVENT, SCIMODE_NORMAL);
@@ -47,7 +47,7 @@ void SystemDleayTimerEvt(void)		// [CHECKED]
 	else
 	{
 		/* reset delay timer if system off */
-		u16Sys_Delay_Time = 0;
+		u16SYS_DELAY_TIMER = 0;
 	}
 }
 

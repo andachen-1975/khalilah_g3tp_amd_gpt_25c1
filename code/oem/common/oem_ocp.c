@@ -770,7 +770,7 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
 #if (PLATFORM_ID == AMD_PLATFORM)
 	UINT8 temp_power_state =0;
 
-	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
 		return;
 	}
@@ -821,7 +821,7 @@ void AmdOcpLevelService(UINT8 now_state)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
 
-	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
 		return;
 	}

@@ -96,7 +96,7 @@ void Send_Scan2(uKEY key, BYTE event)
 
 		// MSC wake workaround //
 		//OEM_IN_KERNAL
-		if (u8Host_CS_Flag)
+		if (u8HOST_CS_FLAG)
 		{
 			Send_Key(0x1A, MAKE_EVENT);
 		}

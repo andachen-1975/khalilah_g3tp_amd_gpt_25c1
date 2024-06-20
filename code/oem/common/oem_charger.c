@@ -690,7 +690,7 @@ void ChargerManager(void)		// [CHECK]
 #endif
 		}
 	}
-	else if (IS_MASK_SET(u8BAT1_MISC, mpm_stop_chg)
+	else if (IS_MASK_SET(u8BAT1_MISC, bat1_factory_stop_charge)
 			 || IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_block_charge)
 			 || IS_MASK_SET(u8BAT1_STATUS, bat_hotkey_shipmode)
 			 || IS_MASK_SET(u8BAT1_MISC3, bat1_shipmode))

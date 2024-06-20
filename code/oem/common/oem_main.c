@@ -66,7 +66,7 @@ void Hook_Timer1msEvent(UINT8 EventId)
 {
 #ifdef HP_CONNECTEDSTANDBY
 
-	if (u8Host_CS_Flag && ExternalTimerIRQ)
+	if (u8HOST_CS_FLAG && ExternalTimerIRQ)
 	{
 		service_CsSpecial1ms();
 		return;
@@ -235,7 +235,7 @@ void Hook_Timer5msEvent(void)
 	CS_User_Absent();
 #endif /*HP_CONNECTEDSTANDBY*/
 
-	if ((SystemIsS0) && (!u8Host_CS_Flag))
+	if ((SystemIsS0) && (!u8HOST_CS_FLAG))
 	{
 		/* CPU prochot control */
 		CPU_Prochot_Check();					// duty prochot function
@@ -514,7 +514,7 @@ void DelayTask100ms(void)		// [CHECKED]
  */
 void Hook_Timer100msEventC(void)		// [CHECKED]
 {
-	if ((SystemIsS0) && (!u8Host_CS_Flag))		// NEED NEW HP COMMON SPEC.
+	if ((SystemIsS0) && (!u8HOST_CS_FLAG))		// NEED NEW HP COMMON SPEC.
 	{
 		/* fan control */
 		FanManager();
@@ -833,7 +833,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 #if PECI_PKG_POWER_SUPPORT
 
-		if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && (!u8Host_CS_Flag))
+		if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && (!u8HOST_CS_FLAG))
 		{
 			/* calculate CPU watt for use */
 			PECI_ReadAccumulatedEnergyStatus();
@@ -1041,7 +1041,7 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 #if (HP_FAN_RUN_TIME_CHECK)
 #ifdef HP_CONNECTEDSTANDBY
 
-		if ((!u8Host_CS_Flag) && (!u8Internal_CS_Flag))
+		if ((!u8HOST_CS_FLAG) && (!u8CS_INTERNAL_FLAG))
 #endif
 		{
 			/* to make sure system in S0 NOT in S0ix */
@@ -1261,7 +1261,7 @@ UINT8 Hook_Only_Timer1msEvent(void)
 	 * All_TimerEvent : All timer events are OK.
 	 */
 #ifdef HP_CONNECTEDSTANDBY
-	if (u8Host_CS_Flag && ExternalTimerIRQ)
+	if (u8HOST_CS_FLAG && ExternalTimerIRQ)
 	{
 		return (Only_Timer1msEvent);
 	}

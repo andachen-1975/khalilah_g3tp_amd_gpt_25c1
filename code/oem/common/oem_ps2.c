@@ -391,7 +391,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 
 #ifdef AMD_MODERNSTANDBY_S3
 
-	if (u8Host_CS_Flag)
+	if (u8HOST_CS_FLAG)
 	{
 		return TRUE;
 	}

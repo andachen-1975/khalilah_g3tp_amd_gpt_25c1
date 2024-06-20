@@ -2647,7 +2647,7 @@ static void Oem_Pd_CheckPortPwr(void)
 				{
 					PD_GetSVID(u8_pd_port);
 					asPDCntS[u8_pd_port].SvidRetry ++;
-					asPDDataS[u8_pd_port].SVIDMsgID = u8PD_Message_ID;	// do nothing
+					asPDDataS[u8_pd_port].SVIDMsgID = u8PD_MESSAGE_ID;	// do nothing
 				}
 			}
 			else
@@ -2657,9 +2657,9 @@ static void Oem_Pd_CheckPortPwr(void)
 
 			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource))
 			{
-				if (u8PD_Message_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
+				if (u8PD_MESSAGE_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
 				{
-					u8PD_Message_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
+					u8PD_MESSAGE_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
 					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
 				}
 			}

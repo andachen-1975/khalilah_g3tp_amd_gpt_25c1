@@ -407,7 +407,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 	}
 
 	ECBTemp1 = (HP_ALT_PWRState[port]);
-	ECBTemp2 = (u8System_Pwr_State + u8Host_CS_Flag);
+	ECBTemp2 = (u8System_Pwr_State + u8HOST_CS_FLAG);
 
 	// SYNC STATUS
 	if ((ECBTemp1 != ECBTemp2) || RT_HP_ALT_DebugLed[port])
@@ -469,7 +469,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 		else if (HP_ALT_LEDSTEP[port] == 3)
 		{
 			// Breath
-			if (u8Host_CS_Flag ||(RT_HP_ALT_DebugLed[port] & 0x80))
+			if (u8HOST_CS_FLAG ||(RT_HP_ALT_DebugLed[port] & 0x80))
 			{
 				if (RT_HP_ALT_DebugLed[port])
 				{
@@ -477,7 +477,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 				}
 				else
 				{
-					HP_ALT_PWRState[port] = (SYSTEM_S0 + u8Host_CS_Flag);
+					HP_ALT_PWRState[port] = (SYSTEM_S0 + u8HOST_CS_FLAG);
 				}
 
 				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON | HP_ALT_VW_PWR_LED_PATTERN_ON | HP_ALT_VW_PWR_LED_PATTERN_SELECT), 0x00);

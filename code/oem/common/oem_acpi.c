@@ -278,7 +278,7 @@ UINT8 Hook_ReadMapECSpace(UINT8 MapIndex)
  */
 const sECRamSS  asECRamSS[] =
 {
-	{&u8Sys_Err_Led,            	Hook_6A_SystemErrorLEDPattern   },
+	{&u8SYS_ERR_LED,            	Hook_6A_SystemErrorLEDPattern   },
 	{&u8PEAKSHIFT_DATA_INDEX,  		Hook_DA_PeakShiftData          	},
 	{&u8BIOS_CMD,             		Hook_E5_DisablePowerButton      },
 
@@ -304,7 +304,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8CPU_ID,           			Hook_53_CPUId               	},
 	{&u8GPU_ID,           			Hook_54_GPUId               	},
 	{&u8FAN_FLAG,           		Hook_9F_AlertMsg                },
-	{&u8Host_CS_Flag,           	Hook_CA_MsUuidF56               },
+	{&u8HOST_CS_FLAG,           	Hook_CA_MsUuidF56               },
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,           		Hook_29_PL1_SPL                 },
 	{&u8WMI_NV_sPPT,           		Hook_2A_PL2_sPPT                },
@@ -826,7 +826,7 @@ void Hook_Oem_5X_Command(UINT8 acpi_cmd)
  */
 void ACPI_Cmd_70_Enter_Lid_Debug(void)
 {
-	SET_MASK(u8SYS_MISC3, lid_mpm_mode);
+	SET_MASK(u8SYS_MISC3, lid_factory_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
@@ -852,7 +852,7 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 void ACPI_Cmd_71_Exit_Lid_Debug(void)
 {
 	/* make sure if Enable LID function will send Qevent to notify O.S */
-	CLEAR_MASK(u8SYS_MISC3, lid_mpm_mode);
+	CLEAR_MASK(u8SYS_MISC3, lid_factory_mode);
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
@@ -1026,7 +1026,7 @@ void ACPI_Cmd_8B_EC_Shutdown(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x8B);
 	/* set sleep type is S5 */
-	u8Sleep_Type = 0x05;
+	u8SLEEP_TYPE = 0x05;
 	Oem_TriggerS0S5(SC_ACPICmd8B, TurnOffRVCC);
 }
 
@@ -1652,7 +1652,7 @@ void Hook_AA_HP_WNI(void)
 #else
 #ifdef HP_CONNECTEDSTANDBY
 
-		if (u8Cs_Entry_LedOff && (!u8Host_CS_Flag))
+		if (u8Cs_Entry_LedOff && (!u8HOST_CS_FLAG))
 		{
 			/* Not in CS mode */
 			u8Cs_Entry_LedOff = 0;
@@ -1676,7 +1676,7 @@ void Hook_CA_MsUuidF56(void)
 {
 #if (PLATFORM_ID==AMD_PLATFORM)
 
-	if (u8Host_CS_Flag)
+	if (u8HOST_CS_FLAG)
 	{
 		/* enter lowest power state entry */
 		//Keep_KBBL_OFF_KBLED_Status();
@@ -1901,7 +1901,7 @@ void Hook_68_PDHiResMode(void)
  */
 void Hook_F9_BIOSMode(void)
 {
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
 		init_HW_VC();
 	}

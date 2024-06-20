@@ -1470,9 +1470,9 @@ void OEM_SX_S0CommVar(void)
 	u8GS_Mobile_Time=0x02;
 #endif
 	u8BAT1_ROSC_Low = 0x00;
-	SET_MASK(u8GSensor_Status,gs_support);    		//[GS] support Cool Sense
-	SET_MASK(u8GSensor_Status,cool_sense_support);    //[GS] support Cool Sense
-	SET_MASK(u8GSensor_Status,gs_motion_state);      //[GS]
+	SET_MASK(u8GSENSOR_STATUS,gs_support);    		//[GS] support Cool Sense
+	SET_MASK(u8GSENSOR_STATUS,cool_sense_support);    //[GS] support Cool Sense
+	SET_MASK(u8GSENSOR_STATUS,gs_motion_state);      //[GS]
 	SET_MASK(u8SYS_MISC2,poll_g_sensor);              		//Auto Polling GS in S0
 	CLEAR_MASK(u8POWER_FLAG1,enter_sus);
 	// AC mode in DeepSleep, wake up system every 120 second
@@ -1492,9 +1492,9 @@ void OEM_SX_S0CommVar(void)
 #endif
 	ClearShipStorageModeFailStatus();
 
-	if (u8Sleep_Type !=0x03)
+	if (u8SLEEP_TYPE !=0x03)
 	{
-		u8Sleep_Type = 0;
+		u8SLEEP_TYPE = 0;
 	}
 
 	if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
@@ -1511,7 +1511,7 @@ void OEM_SX_S0CommVar(void)
 
 	if (u8BIOS_SerrLED == 0)
 	{
-		u8Sys_Err_Led = 0;
+		u8SYS_ERR_LED = 0;
 		u16CPU_Present_Count = 100;
 	}
 
@@ -1753,12 +1753,12 @@ void OEM_S0_SXCommVar(void)
 	u8EC_S0_To_S5_Retry = 0x00;
 	u8Disable_ME_Hotkey=0x00;
 	CLEAR_MASK(u8BAT1_STATUS,bat_critical_in_s3);
-	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
+	CLEAR_MASK(u8FACTORY_MODE,FnKeyScanCode);
 	// Follow spec
 	S0_SXTurnOffLED();
 	Fan1FullOff();
 	Fan2FullOff();
-	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
+	CLEAR_MASK(u8GSENSOR_STATUS,gs_motion_state);
 #ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
 #endif
@@ -1791,9 +1791,9 @@ void OEM_S0_SXCommVar(void)
 
 	u8SHIP_HotKey = 0;
 	CLEAR_MASK(u8BAT1_MISC3,scu_mode);
-	u8Mpm_LED_flag1 = 0;
-	u8Mpm_LED_flag2 = 0;
-	u8Mpm_KB_BL_Ctrl = 0;
+	u8FACTORY_LED_TEST1 = 0;
+	u8FACTORY_LED_TEST2 = 0;
+	u8FACTORY_LIGHT_LED_TEST = 0;
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
@@ -1823,7 +1823,7 @@ void S0_SXCommVar(void)
 	InitSMBus();
 	MouseDriverIn = 0;
 	OEM_S0_SXCommVar();
-	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+bios_thm_mpm_mode+bios_fan_fullon));
+	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+thermal_factory_mode+bios_fan_fullon));
 	u8SYS_WAKE_SOURCE = 0;
 	u8BAT1_Critical_Time = 0;
 	u8BAT1_Critical_Action = 0;
@@ -1889,7 +1889,7 @@ UINT8 S0_S5Variable(void)
 	u8Thmister_Hot_Time = 0;
 	u8SYS_WAKE_SOURCE=0;
 
-	if (u8Sleep_Type == 0x05)
+	if (u8SLEEP_TYPE == 0x05)
 	{
 	}
 
@@ -3162,7 +3162,7 @@ void Hook_LPCRST(void)
 #endif
 	ResetSCIEvent();
 	VOLMUTE_ON();
-	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+bios_fan_fullon+bios_thm_mpm_mode));
+	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+bios_fan_fullon+thermal_factory_mode));
 	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 	u8CrisisKey_Status_Step = 0x00;
 	InitSMBus();
@@ -3171,7 +3171,7 @@ void Hook_LPCRST(void)
 #ifdef PECI_SUPPORT
 	PECI_SetFunctionDelay(PECI_DelayTime);  	// Delay 5sec   // 5000(5000*1ms)
 #endif
-	CLEAR_MASK(u8MPM_Mode,FnKeyScanCode);
+	CLEAR_MASK(u8FACTORY_MODE,FnKeyScanCode);
 	u8TPD_Mode = F_TP_Enable;               	// Default enable touch pad
 	u8Touchpad_Mode_Last = u8TPD_Mode;
 #ifdef HP_WRITE_PROTECT
@@ -3182,7 +3182,7 @@ void Hook_LPCRST(void)
 #endif
 	CLEAR_MASK(u8POWER_FLAG2,quickweb_mode);
 	CLEAR_MASK(u8POWER_FLAG3,quick_web_en);
-	CLEAR_MASK(u8GSensor_Status,gs_motion_state);
+	CLEAR_MASK(u8GSENSOR_STATUS,gs_motion_state);
 	CLEAR_MASK(u8SYS_MISC1,amd_gpu_ready);
 	CLEAR_MASK(u8SYS_MISC1,amd_gpu_init);
 	u8Mfg_Charge_Flow &= 0x0F;                        // Reset Mfg charge mode
@@ -3194,14 +3194,14 @@ void Hook_LPCRST(void)
 
 	if (u8BIOS_SerrLED == 0)
 	{
-		u8Sys_Err_Led = 0;
+		u8SYS_ERR_LED = 0;
 		u16CPU_Present_Count = 100;
 	}
 
 	u8BAT1_Critical_Time = 0;
 	u8BAT1_Critical_Action = 0;
 
-	if (u8Sleep_Type !=0x03)
+	if (u8SLEEP_TYPE !=0x03)
 	{
 		/* If system status is not resume form S3!! */
 		if (IS_MASK_SET(u8SYS_MODEL,oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1,oobe_kbled_status))
@@ -3620,14 +3620,14 @@ void ResetSystem(void)		// [CHECKED]
 void SystemWatchdogTimer(void)		// [CHECKED]
 {
 	/* software watchdog for system power up */
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u8WDT_100ms == 0))
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u8WDT_100MS == 0))
 	{
-		u8WDT_100ms = 0;
+		u8WDT_100MS = 0;
 	}
 	else
 	{
 		/* power up again to work around for system hangup */
-		if (((--u8WDT_100ms) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
+		if (((--u8WDT_100MS) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
 		{
 			ResetSystem();
 		}
@@ -3650,7 +3650,7 @@ void SystemWatchdogTimer(void)		// [CHECKED]
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 		{
@@ -3769,7 +3769,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 		return;
 	}
 
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
 		// 62368 for 28W CPU
 		if ((u8THERMISTOR2_TEMP > 63) && (u16Other_Watt > 2500) && (u8BAT1_RSOC < 12))
@@ -4216,7 +4216,7 @@ void Oem_CamCtrl(void)
 {
 	if (SystemIsS0)
 	{
-		if (u8Host_CS_Flag)
+		if (u8HOST_CS_FLAG)
 		{
 			CLEAR_MASK(GCR34,CAMINCTL);
 			u8Shutter_Gatting_Time = 2;
@@ -4259,7 +4259,7 @@ void Oem_CamCtrl(void)
 
 				//CLEAR_MASK(GCR34,CAMINCTL);
 				//u8Shutter_Gatting_Time = 30;
-				if (IS_MASK_SET(u8MPM_Mode,FnKeyScanCode))	//Fn right key
+				if (IS_MASK_SET(u8FACTORY_MODE,FnKeyScanCode))	//Fn right key
 				{
 					e0_prefix_(0x1D, MAKE_EVENT);            // E0 11
 				}
@@ -4281,14 +4281,14 @@ void Hook_E5_DisablePowerButton(void)
 	{
 	case 0x5E :
 		/* for BIOS flash process need turn on Fan to avoid thermal shutdown!! */
-		SET_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+bios_thm_mpm_mode));
+		SET_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
 		DNBSWON_OFF();
 		/* initialize counter, Counter size: Word */
 		u16PSW_Timer = T_PSWOFF;
 		break;
 
 	case 0x00 :
-		CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+bios_thm_mpm_mode));
+		CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
 		break;
 	}
 }

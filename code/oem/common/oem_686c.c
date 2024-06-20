@@ -33,7 +33,7 @@
  */
 const sECRamSS asPm2ECRamSS[] =
 {
-	{&u8Sys_Err_Led,          	Hook_6A_SystemErrorLEDPattern   },
+	{&u8SYS_ERR_LED,          	Hook_6A_SystemErrorLEDPattern   },
 	{&u8PEAKSHIFT_DATA_INDEX,  	Hook_DA_PeakShiftData           },
 	{&u8BIOS_CMD,             	Hook_E5_DisablePowerButton      },
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
@@ -60,7 +60,7 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8WMI_OGH_PL4,           	Hook_2B_PL4_fPPT                },
 #endif
 #endif
-	{&u8Host_CS_Flag,        	Hook_CA_MsUuidF56               },
+	{&u8HOST_CS_FLAG,        	Hook_CA_MsUuidF56               },
 	//	{&u8BIOS_DDS_PWM, 			Hook_B8_DDS_PWM			},
 };
 
@@ -307,14 +307,14 @@ void PM2_Cmd_3FData(void)
 		switch (PM2Data[0])
 		{
 		case 1:	/* Enable Fn scan code */
-			SET_MASK(u8MPM_Mode, FnKeyScanCode);
+			SET_MASK(u8FACTORY_MODE, FnKeyScanCode);
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
 			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
 			PM2DO = 0xFA;
 			break;
 
 		case 0:	/* Disable Fn scan code */
-			CLEAR_MASK(u8MPM_Mode, FnKeyScanCode);
+			CLEAR_MASK(u8FACTORY_MODE, FnKeyScanCode);
 #if HP_GAMING_MODEL
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
 #else
@@ -327,7 +327,7 @@ void PM2_Cmd_3FData(void)
 		case 0x0F:
 			u8_MFG_status_temp = 0;
 
-			if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode))
+			if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode))
 			{
 				u8_MFG_status_temp |= BIT0;
 			}
@@ -467,7 +467,7 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
  */
 void PM2_Cmd_70(void)
 {
-	SET_MASK(u8SYS_MISC3, lid_mpm_mode);
+	SET_MASK(u8SYS_MISC3, lid_factory_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
 
@@ -492,7 +492,7 @@ void PM2_Cmd_70(void)
  */
 void PM2_Cmd_71(void)
 {
-	CLEAR_MASK(u8SYS_MISC3, lid_mpm_mode);
+	CLEAR_MASK(u8SYS_MISC3, lid_factory_mode);
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
@@ -1501,7 +1501,7 @@ void PM2_Cmd_B9Data(void)
 {
 	if (PM2DataCount == 0)
 	{
-		if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_thm_mpm_mode))
+		if (IS_MASK_SET(u8BIOS_OPTION_MODE,thermal_factory_mode))
 		{
 			/*
 			 * make sure is MPM unlock mode then can write it

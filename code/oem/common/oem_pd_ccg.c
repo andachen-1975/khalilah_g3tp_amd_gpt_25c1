@@ -3816,19 +3816,19 @@ static void Oem_Pd_CheckPortPwr(void)
 			{
 				if (asPDDataS[0].ContractWatt>asPDDataS[1].ContractWatt)
 				{
-					if (u8PD_Message_ID != (asPDDataS[0].SVIDMsgID)
+					if (u8PD_MESSAGE_ID != (asPDDataS[0].SVIDMsgID)
 							&& u8PdAdp_MSGID_Time == 0)
 					{
-						u8PD_Message_ID = (asPDDataS[0].SVIDMsgID);
+						u8PD_MESSAGE_ID = (asPDDataS[0].SVIDMsgID);
 						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
 					}
 				}
 				else
 				{
-					if (u8PD_Message_ID != (asPDDataS[1].SVIDMsgID)
+					if (u8PD_MESSAGE_ID != (asPDDataS[1].SVIDMsgID)
 							&& u8PdAdp_MSGID_Time == 0)
 					{
-						u8PD_Message_ID = (asPDDataS[1].SVIDMsgID);
+						u8PD_MESSAGE_ID = (asPDDataS[1].SVIDMsgID);
 						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
 					}
 				}
@@ -3860,10 +3860,10 @@ static void Oem_Pd_CheckPortPwr(void)
 				{
 					PD_GetSVID(i);
 					asPDDataS[i].SvidRetry ++;
-					asPDDataS[i].SVIDMsgID = u8PD_Message_ID;	// do nothing
+					asPDDataS[i].SVIDMsgID = u8PD_MESSAGE_ID;	// do nothing
 					//SET_MASK(u8SMBus2_Flag3,GetPD1IdentSop);
 					//PD1SvidReset ++;
-					//bPD1_Message_ID_New = u8PD_Message_ID;	// do nothing
+					//bPD1_Message_ID_New = u8PD_MESSAGE_ID;	// do nothing
 				}
 			}
 			else
@@ -3875,10 +3875,10 @@ static void Oem_Pd_CheckPortPwr(void)
 
 			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[i].Status3,Pd_PowerSource))
 			{
-				if (u8PD_Message_ID != (asPDDataS[i].SVIDMsgID)
+				if (u8PD_MESSAGE_ID != (asPDDataS[i].SVIDMsgID)
 						&& u8PdAdp_MSGID_Time == 0)
 				{
-					u8PD_Message_ID = (asPDDataS[i].SVIDMsgID);
+					u8PD_MESSAGE_ID = (asPDDataS[i].SVIDMsgID);
 					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
 				}
 			}
@@ -3894,7 +3894,7 @@ static void Oem_Pd_CheckPortPwr(void)
 	if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdPortConnect)
 			&& IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdPortConnect))
 	{
-		u8PD_Message_ID = 0;
+		u8PD_MESSAGE_ID = 0;
 	}
 }
 

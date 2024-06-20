@@ -1521,7 +1521,7 @@ void PECI_PowerCtrlAlgorithm(void)
 			{
 				u8PECI_Cal_EnergyTime = 0;
 
-				if (IS_MASK_SET(u8SYS_MISC1,acpi_os) && (!u8Host_CS_Flag))
+				if (IS_MASK_SET(u8SYS_MISC1,acpi_os) && (!u8HOST_CS_FLAG))
 				{
 #if (PECI_PKG_POWER_SUPPORT)
 					PECI_ReadAccumulatedEnergyStatus(); 	// calculate CPU watt for use
@@ -2010,7 +2010,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 #ifdef HP_CONNECTEDSTANDBY
 
 	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
-			||(IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))) && (!u8Host_CS_Flag))
+			||(IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))) && (!u8HOST_CS_FLAG))
 #else
 	if ((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
 			||IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))

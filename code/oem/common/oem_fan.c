@@ -372,7 +372,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	/*
 	 * Get temperature of VGA !!
 	 */
-	u8Fan2_Temp = u8GPU_Temp;
+	u8Fan2_Temp = u8GPU_TEMP;
 
 	if (u8GPU_Dbg_Temp != 0)				/* 0x53B */
 	{
@@ -477,7 +477,7 @@ void Fan1MainControl(void)		// [CHECKED]
 	UINT8 fan_rpm_temp;
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
-	if (u8Host_CS_Flag || u8Internal_CS_Flag)
+	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
 	{
 		/* system in CS mode */
 		SetFan1Value(0x00);
@@ -544,7 +544,7 @@ void Fan2MainControl(void)		// [CHECKED]
 	UINT8 fan_rpm_temp;
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
-	if (u8Host_CS_Flag || u8Internal_CS_Flag)
+	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
 	{
 		/* system in CS mode */
 		SetFan2Value(0x00);
@@ -800,7 +800,7 @@ void FanInitOn(void)
 	u8Fan_Max_Value = PWM_MaxOutValue;
 #ifdef AMD_MODERNSTANDBY_S3
 
-	if (!u8Host_CS_Flag)
+	if (!u8HOST_CS_FLAG)
 	{
 		SetFan1Value(u8Fan_Init_Value);
 		SetFan2Value(u8Fan_Init_Value);
@@ -820,7 +820,7 @@ void FanInitOn(void)
 	u8CPU_8S_Temp = INIT_CPU_TEMP;
 	u8CPU_8S_Temp_Index = 0x00;
 #if (VGA_TEMP_SENSOR_SUPPORT)
-	u8GPU_Temp = InitVGATemp;
+	u8GPU_TEMP = InitVGATemp;
 	u8GPU_Avg_Temp = InitVGATemp;
 	u8CPU_Temp_Index = 0x00;
 #endif
@@ -870,7 +870,7 @@ void FanInitOff(void)
 	u8CPU_8S_Temp = 0x00;
 	u8Core2_Avg_Temp = 0x00;
 #if (VGA_TEMP_SENSOR_SUPPORT)
-	u8GPU_Temp = 0x00;
+	u8GPU_TEMP = 0x00;
 	u8GPU_Avg_Temp = 0x00;
 #endif
 	u8CPU_Temp_Last=0x00;
@@ -1379,7 +1379,7 @@ void FanManager(void)		// [CHECKED]
 	return;
 #else
 
-	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (bios_thm_mpm_mode + bios_fan_fullon)))
+	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)))
 	{
 		if (u8Fan1_Value != u8Fan_Max_Value)
 		{
@@ -1562,7 +1562,7 @@ void CheckFanError(void)		// [CHECKED]
 			CLEAR_MASK(u8FAN_FLAG, fan_msg_90b);
 #else
 
-			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, bios_thm_mpm_mode))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
 			{
 				/* Set diagnostic flag in status byte */
 				SET_MASK(u8FAN_FLAG, fan_msg_90b);
@@ -1925,7 +1925,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 	}
 
 	/* process every 1s!! */
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_thm_mpm_mode)) //timebase 1 sec
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)) //timebase 1 sec
 	{
 #if (DYNAMIC_PL1_SUPPORT)
 		PeciDynamicPL1Function();

@@ -95,7 +95,7 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 	 * To add OEM feature condition for Idle / deep doze / deep sleep
 	 */
 
-	if ((u8Host_CS_Flag && u8Internal_CS_Flag)
+	if ((u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
 			/*
 			 * modified for may enter Doze when EC WRST
 			 */
@@ -278,7 +278,7 @@ void ECEnterDeepDozeMode(void)
 			while (((!u16EC_CS_WAKE_SOURCE)
 					&&(IS_MASK_CLEAR(PM1STS, P_IBF))
 					&& (IS_MASK_CLEAR(PM2STS, P_IBF)))
-					&&(u8Host_CS_Flag));
+					&&(u8HOST_CS_FLAG));
 		}
 
 		PLLCTRL = 1;                /* restore to default */
@@ -651,7 +651,7 @@ void CS_User_Absent(void)
 
 	if (SystemIsS0)
 	{
-		switch (u8CS_Absent_Status)
+		switch (u8CS_ABSENT_STATUS)
 		{
 		case 0x00:
 
@@ -677,7 +677,7 @@ void CS_User_Absent(void)
 				}
 			}
 
-			if (u8Host_CS_Flag)
+			if (u8HOST_CS_FLAG)
 			{
 				if ((u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL_1))
 				{
@@ -697,7 +697,7 @@ void CS_User_Absent(void)
 				u8IR_SENSOR_TEMP = 0;
 #endif
 #endif
-				u8CS_Absent_Status = 0x01;
+				u8CS_ABSENT_STATUS = 0x01;
 				Fan1FullOff();
 				Fan2FullOff();
 				SET_MASK(u8KBLed_Event,CS_Leave_LED);
@@ -751,12 +751,12 @@ void CS_User_Absent(void)
 			/*
 			 * User Absent
 			 */
-			if (u8Host_CS_Flag)
+			if (u8HOST_CS_FLAG)
 			{
 				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 				{
-					u8Internal_CS_Flag = TRUE;
-					u8CS_Absent_Status = 0x02;
+					u8CS_INTERNAL_FLAG = TRUE;
+					u8CS_ABSENT_STATUS = 0x02;
 				}
 			}
 			else
@@ -764,8 +764,8 @@ void CS_User_Absent(void)
 				/*
 				 * Host back to Normal S0
 				 */
-				u8CS_Absent_Status = 0x00;
-				u8Internal_CS_Flag = FALSE;
+				u8CS_ABSENT_STATUS = 0x00;
+				u8CS_INTERNAL_FLAG = FALSE;
 			}
 
 			break;
@@ -775,27 +775,27 @@ void CS_User_Absent(void)
 			/*
 			 * EC Pervasive Idle
 			 */
-			if (u8Host_CS_Flag)
+			if (u8HOST_CS_FLAG)
 			{
-				if (u8Internal_CS_Flag)
+				if (u8CS_INTERNAL_FLAG)
 				{
 					if (u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL)
 					{
-						u8Internal_CS_Flag = FALSE;
-						u8CS_Absent_Status = 0x01;
+						u8CS_INTERNAL_FLAG = FALSE;
+						u8CS_ABSENT_STATUS = 0x01;
 					}
 				}
 				else
 				{
 					/* Wake source to notify host */
-					u8Internal_CS_Flag = TRUE;
+					u8CS_INTERNAL_FLAG = TRUE;
 				}
 			}
 			else
 			{
 				/* Host back to Normal S0 */
-				u8Internal_CS_Flag = FALSE;
-				u8CS_Absent_Status = 0x00;
+				u8CS_INTERNAL_FLAG = FALSE;
+				u8CS_ABSENT_STATUS = 0x00;
 			}
 
 			break;
@@ -806,9 +806,9 @@ void CS_User_Absent(void)
 	}
 	else
 	{
-		u8CS_Absent_Status = 0;
-		u8Internal_CS_Flag = FALSE;
-		u8Host_CS_Flag = FALSE;
+		u8CS_ABSENT_STATUS = 0;
+		u8CS_INTERNAL_FLAG = FALSE;
+		u8HOST_CS_FLAG = FALSE;
 	}
 }
 
@@ -817,7 +817,7 @@ void CS_User_Absent(void)
  */
 void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
 		/* For factory LED test */
 		return;
@@ -827,7 +827,7 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 	{
 		/* Check non-CS mode, clamshell mode, docking, display ON */
 		if ((!u8Cs_Entry_LedOff)
-				&& (!u8Host_CS_Flag)
+				&& (!u8HOST_CS_FLAG)
 				&& IS_MASK_SET(u8HP_WMI0, sys_screen_on)				/* screen on */
 				&& IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) 				/* lid on */
 				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
@@ -943,7 +943,7 @@ void service_CsSpecial1ms(void)
 
 	if (SystemNotS0)
 	{
-		u8Host_CS_Flag = FALSE;
+		u8HOST_CS_FLAG = FALSE;
 		ExternalTimerIRQ = 0;
 		return;
 	}

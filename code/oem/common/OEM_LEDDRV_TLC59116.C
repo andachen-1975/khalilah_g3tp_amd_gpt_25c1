@@ -132,7 +132,7 @@ void TLC59116_OGH_Led_Task_4ZoneKBLighting(void)
 		return;
 	}
 
-	if (u8Mpm_LED_flag1 & 0x80)          //for factory LED test
+	if (u8FACTORY_LED_TEST1 & 0x80)          //for factory LED test
 	{
 		return;
 	}
@@ -144,7 +144,7 @@ void TLC59116_OGH_Led_Task_4ZoneKBLighting(void)
 			&& IS_MASK_SET(LED_Driver, TLC59116_INIT)
 			/* NEED TO CHECK 0430 */
 			&& IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid)
-			&& (!u8Host_CS_Flag)
+			&& (!u8HOST_CS_FLAG)
 			&& IS_MASK_SET(u8HP_WMI0, sys_screen_on)
 			/* NEED TO CHECK 0430 */
 	   )
@@ -204,7 +204,7 @@ void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 
 #endif
 
-	if (SystemIsS0 && (!u8Host_CS_Flag))
+	if (SystemIsS0 && (!u8HOST_CS_FLAG))
 	{
 #if 0
 		//Check OGH color to patch

@@ -1084,7 +1084,7 @@ UINT8 Read_OST_IR_Temp(void)
 			}
 		}
 
-		if ((bSameValueCnt >= 6) && ((!u8Host_CS_Flag) || (IS_MASK_SET(u8HP_WMI0, sys_screen_on))))			// 6 data are the same?
+		if ((bSameValueCnt >= 6) && ((!u8HOST_CS_FLAG) || (IS_MASK_SET(u8HP_WMI0, sys_screen_on))))			// 6 data are the same?
 		{
 			if (++u16IR_Rst_Cnt >= 300)		// Reset IR sensor if the data is the same 300 times (IR sensor maybe locked)
 			{
@@ -1146,7 +1146,7 @@ UINT8 Read_OST_IR_Temp(void)
 #endif
 #endif
 
-			if (u8Host_CS_Flag)
+			if (u8HOST_CS_FLAG)
 			{
 				u8IR_SENSOR_TEMP = u8Object_Temp;
 			}

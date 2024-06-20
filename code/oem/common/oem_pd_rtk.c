@@ -5029,9 +5029,9 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		{
 			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PowerSource))
 			{
-				if ((u8PD_Message_ID != (asPDDataS[u8_pd_port].SVIDMsgID)) && (u8PdAdp_MSGID_Time == 0))
+				if ((u8PD_MESSAGE_ID != (asPDDataS[u8_pd_port].SVIDMsgID)) && (u8PdAdp_MSGID_Time == 0))
 				{
-					u8PD_Message_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
+					u8PD_MESSAGE_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
 					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
 				}
 			}
@@ -5050,7 +5050,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 #endif
 	   )
 	{
-		u8PD_Message_ID = 0;
+		u8PD_MESSAGE_ID = 0;
 	}
 
 #endif
@@ -5374,7 +5374,7 @@ UINT8 is_rt_pd_process(UINT8 portID)
 		{
 			if (IS_MASK_SET(PD_User_AltMode_Info[u8_pd_port], PD_hpAlt_Enter))
 			{
-				if (HP_ALT_PWRState[u8_pd_port] != (u8System_Pwr_State + u8Host_CS_Flag))
+				if (HP_ALT_PWRState[u8_pd_port] != (u8System_Pwr_State + u8HOST_CS_FLAG))
 				{
 					return TRUE;
 				}
@@ -5385,7 +5385,7 @@ UINT8 is_rt_pd_process(UINT8 portID)
 	{
 		if (IS_MASK_SET(PD_User_AltMode_Info[portID], PD_hpAlt_Enter))
 		{
-			if (HP_ALT_PWRState[portID] != (u8System_Pwr_State + u8Host_CS_Flag))
+			if (HP_ALT_PWRState[portID] != (u8System_Pwr_State + u8HOST_CS_FLAG))
 			{
 				return TRUE;
 			}

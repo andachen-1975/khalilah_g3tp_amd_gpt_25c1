@@ -47,7 +47,7 @@
  */
 void OEM_Write_Leds(UINT8 data_byte)
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag1,mpm_led_en))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1,factory_led_mode))
 	{
 		return;
 	}
@@ -132,7 +132,7 @@ void ProcessPowerLed(void)		// [CHECKED]
 			&& IS_MASK_CLEAR(u8HP_WMI0, sys_screen_on)
 			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
 			&& (u16PanelOff_LEDOff_Time == 0)
-			&& u8Host_CS_Flag)
+			&& u8HOST_CS_FLAG)
 		/* Add for Connect Standby
 		 * modified Pwr Led off when system enter CS, but not screen off */
 	{
@@ -361,7 +361,7 @@ void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHE
 		BatteryLowWakeLed();
 	}
 
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
 		return;
 	}
@@ -391,7 +391,7 @@ void Hook_Factory_LED_Control(UINT8 Index)
 {
 	if ((Index == 0xC7) || (Index == 0xC8))
 	{
-		if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
+		if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 		{
 			if (u8FACTORY_LED_Store == 0)
 			{
@@ -450,7 +450,7 @@ void Hook_Restore_LED_status()
 void SetLedOverrideCtrl(void)
 {
 	/* Power LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_pwrled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_pwrled))
 	{
 		PWRLED1_ON();
 	}
@@ -460,28 +460,28 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* AC LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_acled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_acled))
 	{
 		AC_LED_ON();
 		BATLED1_OFF();
 	}
 
 	/* Charger LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_chgled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_chgled))
 	{
 		BATLED1_ON();
 		AC_LED_OFF();
 	}
 
 	/* Charger LED */
-	if ((u8Mpm_LED_flag1 & 0x06) == 0)
+	if ((u8FACTORY_LED_TEST1 & 0x06) == 0)
 	{
 		BATLED1_OFF();
 		AC_LED_OFF();
 	}
 
 	/* CAP LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_capsled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_capled))
 	{
 		CAPLED_ON();
 	}
@@ -491,7 +491,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* KB LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_kbled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_kbled))
 	{
 		KB_LED_ON();
 	}
@@ -501,7 +501,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Touchpad Disable LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_tpled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_tpled))
 	{
 		TP_LED_ON();
 	}
@@ -511,7 +511,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Fn-Shift LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_fnled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_fnled))
 	{
 		FNLK_LED_ON();
 	}
@@ -521,7 +521,7 @@ void SetLedOverrideCtrl(void)
 	}
 
 	/* Number Lock LED */
-	if (IS_MASK_SET(u8Mpm_LED_flag2, mpm_numled))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST2, factory_numled))
 	{
 		NUMLED_ON();
 	}
@@ -538,7 +538,7 @@ void Hook_Factory_KB_BL_Control(UINT8 Index)
 {
 	if (Index == 0xC9)
 	{
-		if (u8Mpm_KB_BL_Ctrl & 0x80)
+		if (u8FACTORY_LIGHT_LED_TEST & 0x80)
 		{
 			SetKBBLOverrideCtrl();
 		}
@@ -556,25 +556,25 @@ void SetKBBLOverrideCtrl(void)
 {
 	if (u8SKU_ID == FourZone_RGB)
 	{
-		switch (u8Mpm_KB_BL_Ctrl)
+		switch (u8FACTORY_LIGHT_LED_TEST)
 		{
-		case mpm_KB_BL_Red:
+		case factory_kb_led_red:
 			FactoryFourZoneLightingControl(0xFF, 0x00, 0x00);
 			break;
 
-		case mpm_KB_BL_Green:
+		case factory_kb_led_green:
 			FactoryFourZoneLightingControl(0x00, 0xFF, 0x00);
 			break;
 
-		case mpm_KB_BL_Blue:
+		case factory_kb_led_blue:
 			FactoryFourZoneLightingControl(0x00, 0x00, 0xFF);
 			break;
 
-		case mpm_KB_BL_AllOff:
+		case factory_kb_led_all_off:
 			FactoryFourZoneLightingControl(0x00, 0x00, 0x00);
 			break;;
 
-		case mpm_KB_BL_AllOn:
+		case factory_kb_led_all_on:
 			FactoryFourZoneLightingControl(0xFF, 0xFF, 0xFF);
 			break;;
 
@@ -587,17 +587,17 @@ void SetKBBLOverrideCtrl(void)
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
 	else if (u8SKU_ID == PerKey)
 	{
-		switch (u8Mpm_KB_BL_Ctrl)
+		switch (u8FACTORY_LIGHT_LED_TEST)
 		{
-		case mpm_KB_BL_Red:
+		case factory_kb_led_red:
 			//MCUKB_backlihgtTestR();
 			break;
 
-		case mpm_KB_BL_Green:
+		case factory_kb_led_green:
 			//MCUKB_backlihgtTestG();
 			break;
 
-		case mpm_KB_BL_Blue:
+		case factory_kb_led_blue:
 			//MCUKB_backlihgtTestB();
 			break;
 
@@ -751,7 +751,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
-		if ((u8Sys_Err_Led != 0x00) && (u8BAT1_SHIP_MODE_STEP == 0) && (u16CPU_Present_Count == 0))
+		if ((u8SYS_ERR_LED != 0x00) && (u8BAT1_SHIP_MODE_STEP == 0) && (u16CPU_Present_Count == 0))
 		{
 			if (u8SYS_ERR_LED_Time != 0x00)
 			{
@@ -823,7 +823,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 						else
 						{
 							u8SYS_ERR_LED_Step = interval_time_20;
-							u8SYS_ERR_LED_Time = u8Sys_Err_Led;
+							u8SYS_ERR_LED_Time = u8SYS_ERR_LED;
 							u8SYS_ERR_LED_Step_Time = 0;
 						}
 					}
@@ -835,7 +835,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 					{
 						u8SYS_ERR_LED_Step_Time = 0;
 						u8SYS_ERR_LED_Step = high_nible_on;
-						u8SYS_ERR_LED_Time = u8Sys_Err_Led;
+						u8SYS_ERR_LED_Time = u8SYS_ERR_LED;
 					}
 
 					break;
@@ -847,7 +847,7 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 			{
 				u8SYS_ERR_LED_Step_Time = 0;
 				u8SYS_ERR_LED_Step = high_nible_on;
-				u8SYS_ERR_LED_Time = u8Sys_Err_Led;
+				u8SYS_ERR_LED_Time = u8SYS_ERR_LED;
 			}
 		}
 	}
@@ -861,10 +861,10 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 			u8SYS_ERR_LED_Step = high_nible_on;
 			u8SYS_ERR_LED_Step_Time = 0;
 
-			if (u8Sys_Err_Led == 0)
+			if (u8SYS_ERR_LED == 0)
 			{
-				u8Sys_Err_Led = 0x53;
-				u8SYS_ERR_LED_Time = u8Sys_Err_Led;
+				u8SYS_ERR_LED = 0x53;
+				u8SYS_ERR_LED_Time = u8SYS_ERR_LED;
 			}
 		}
 	}
@@ -881,10 +881,10 @@ void SystemErrorLEDPatternEx(UINT8 pattern)
 
 	if (pattern<0x80)
 	{
-		u8Sys_Err_Led = pattern;    // Set pattern
+		u8SYS_ERR_LED = pattern;    // Set pattern
 		u8SYS_ERR_LED_Step = 0x00;  // Reset index
 
-		if (u8Sys_Err_Led==0x00)
+		if (u8SYS_ERR_LED==0x00)
 		{
 #ifdef HP_SYSTEM_ERROR_CAPSLK_LED
 
@@ -938,7 +938,7 @@ void SetupTouchpadLed(void)
 void Hook_6A_SystemErrorLEDPattern(void)
 {
 #ifdef HP_SYSTEM_ERROR_LED
-	//SystemErrorLEDPatternEx(u8Sys_Err_Led);
+	//SystemErrorLEDPatternEx(u8SYS_ERR_LED);
 #endif
 	u16CPU_Present_Count = 0;
 	BRAM[61]=0;
@@ -1144,7 +1144,7 @@ void EnterKBLedFullOnState(void)		// [CHECKED]
 
 void Check_2C18_KBLED_Status(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
 		/* Check if enter Factory test mode!! */
 		return;

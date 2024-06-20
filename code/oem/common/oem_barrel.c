@@ -240,7 +240,7 @@ void ConfigACOut(void)
 	u8SMART_ADAPTER_STATUS = ADP_WMI_Unknow;
 	CLEAR_MASK(u8BAT1_MISC, pcu_mode_enter);
 	CLEAR_MASK(u8BAT1_MISC, bat1_force_dischg);    /* clear force discharge flag */
-	CLEAR_MASK(u8BAT1_MISC, mpm_stop_chg);
+	CLEAR_MASK(u8BAT1_MISC, bat1_factory_stop_charge);
 	CLEAR_MASK(u8BAT1_MISC3, bat1_otp);      		/* New battery OTP */
 	/* reset charging control flow */
 	SetChargerFlowState(NoBatteryToCharging);
@@ -276,7 +276,7 @@ void ConfigACOut(void)
 	/* modify Reset Factory Battery learning command and set default 66% */
 	u8Mfg_RSOC = 60;
 	CLEAR_MASK(u8MCPP_WA, autopoweron_in_s5);
-	u8PD_Message_ID = 0;
+	u8PD_MESSAGE_ID = 0;
 	u8PDO1_Retry_Time = 0;
 	u8PDO2_Retry_Time = 0;
 

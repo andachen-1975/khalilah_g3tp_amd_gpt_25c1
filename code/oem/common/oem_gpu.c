@@ -33,7 +33,7 @@
 void GPUTempManager(void)		// [CHECKED]
 {
 	UINT8 vga_temp;
-	vga_temp = u8GPU_Temp;
+	vga_temp = u8GPU_TEMP;
 
 	if (u8GPU_Dbg_Temp != 0)
 	{
@@ -105,13 +105,13 @@ void ReadGPUThermalSensor(void)		// [CHECKED] USE 500MS OR 1 SEC?
 				else
 				{
 					/* set VGA temp to 0 when system turn off GPU */
-					u8GPU_Temp = 0x00;
+					u8GPU_TEMP = 0x00;
 				}
 			}
 		}
 		else
 		{
-			u8GPU_Temp = 80;
+			u8GPU_TEMP = 80;
 		}
 	}
 }
@@ -249,7 +249,7 @@ void MonitorGPUPG(void)
 		u16GPU_HWPG_Fail_Time = 0;
 		CLEAR_MASK(u8SYS_MISC1,amd_gpu_init);
 		CLEAR_MASK(u8SYS_MISC1,amd_gpu_ready);
-		u8GPU_Temp = 0;
+		u8GPU_TEMP = 0;
 		AMD_GPU_Temp_Buf[0] = 0;
 		AMD_GPU_Temp_Buf[1] = 0;
 		AMD_GPU_Temp_Buf[2] = 0;
@@ -342,7 +342,7 @@ void VGATemperatureAVGStep(void)
 
 	if (u8CPU_Temp_Index < 4)
 	{
-		u8GPU_Temp = u8_gpu_temp+u8GPU_Offset_Temp;
+		u8GPU_TEMP = u8_gpu_temp+u8GPU_Offset_Temp;
 	}
 	else
 	{
@@ -351,7 +351,7 @@ void VGATemperatureAVGStep(void)
 		for (i=0; i<4; i++)	{ temp += GPU_Temp_Buf[i]; }
 
 		u8GPU_Avg_Temp = (UINT8)(temp >> 2);
-		u8GPU_Temp = u8GPU_Avg_Temp;
+		u8GPU_TEMP = u8GPU_Avg_Temp;
 	}
 }
 #endif /*(VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)*/

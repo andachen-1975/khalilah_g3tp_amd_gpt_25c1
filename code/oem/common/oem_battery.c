@@ -60,7 +60,7 @@ void ConfigBATIn(void)
 	/* Clear battery valid flag and set after get battery information */
 	CLEAR_MASK(u8BAT1_MISC3,bat1_valid);
 	/* Clear factory flag */
-	CLEAR_MASK(u8BAT1_MISC,mpm_stop_chg);
+	CLEAR_MASK(u8BAT1_MISC,bat1_factory_stop_charge);
 	/* Clear battery in charged flag */
 	CLEAR_MASK(u8BAT1_CHARGE_STATUS,bat_incharge);
 	/* Exit debug mode */
@@ -1851,7 +1851,7 @@ void ReadBatInCs(void)
 			if (++u8BAT1_Fail_Count>=T_BAT_FAIL_LIMIT)
 			{
 				/* Shutdown */
-				u8Host_CS_Flag = 0;
+				u8HOST_CS_FLAG = 0;
 				ExternalTimerIRQ = 0;
 				Oem_DoTriggerS0S5(SC_CS_BatFail, TurnOffRVCC);
 			}

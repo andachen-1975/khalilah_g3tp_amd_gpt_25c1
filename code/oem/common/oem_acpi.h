@@ -31,7 +31,7 @@
 #define Q_ROTATE_DOWN               0x03        /* Landscape flipped */
 #define Q_ROTATE_RIGHT              0x04        /* Portrait flipped */
 
-#define Q_DLY_TIMER_EVENT           0x09        /* System Delay Timer Event, [u16Sys_Delay_Time, 0x3E0] */
+#define Q_DLY_TIMER_EVENT           0x09        /* System Delay Timer Event, [u16SYS_DELAY_TIMER, 0x3E0] */
 #define Q_HIBERNATION               0x0C        /* Hibernation Q-event */
 #define Q_DISPLAY_TOGGLE            0x0D        /* Display toggle */
 

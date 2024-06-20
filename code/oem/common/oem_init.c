@@ -571,7 +571,7 @@ void SetDefaultVariables(void)
 void InitOemVariable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
-	u8Sleep_Type = 5;
+	u8SLEEP_TYPE = 5;
 	/* set default learn value!! */
 	u8Mfg_RSOC = 60;
 	/* Delay 2sec for EC H.W. reset */

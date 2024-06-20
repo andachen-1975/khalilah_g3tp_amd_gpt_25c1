@@ -720,7 +720,7 @@ void apml_mailbox_runtime_service(void)
 		else
 		{
 			/* APML in AC mode start */
-			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_mpm_mode))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_factory_mode))
 			{
 				/* For Factory Mode - CPU Power lock by AMD System Deck
 				 * EC not to access SPL/sPPT/fPPT/APU and P3T to keep
@@ -1003,7 +1003,7 @@ void STTMinPowerLimit(void)
 
 					if (IS_MASK_CLEAR(u8SYSTEM_FLAG3,F_APU_MPL))
 					{
-						if (u8GPU_Temp > APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_HiTemp)
+						if (u8GPU_TEMP > APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_HiTemp)
 						{
 							SET_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
 							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8HiPower;
@@ -1015,7 +1015,7 @@ void STTMinPowerLimit(void)
 					}
 					else
 					{
-						if (u8GPU_Temp < APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_LoTemp)
+						if (u8GPU_TEMP < APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_LoTemp)
 						{
 							CLEAR_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
 							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;

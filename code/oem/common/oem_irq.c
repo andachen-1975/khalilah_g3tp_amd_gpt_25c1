@@ -765,9 +765,9 @@ void ISR_CODE_OEM Hook_IRQ_INT1_WKO20(void)
 	CLEAR_MASK(IER0, Int_WKO20);
 	ISR0 = Int_WKO20;
 #ifdef HP_CONNECTEDSTANDBY
-	//if(u8Host_CS_Flag)
+	//if(u8HOST_CS_FLAG)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif /*HP_CONNECTEDSTANDBY*/
@@ -845,16 +845,16 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 	}
 
 #ifdef HP_CONNECTEDSTANDBY
-	//if(u8Host_CS_Flag)
+	//if(u8HOST_CS_FLAG)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 	}
 #endif /*HP_CONNECTEDSTANDBY*/
 
 	if (IS_MASK_SET(WUESR1, BIT1))	/* PS2---1 */
 	{
 #ifdef HP_CONNECTEDSTANDBY
-		//if(u8Host_CS_Flag)
+		//if(u8HOST_CS_FLAG)
 		{
 			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
@@ -869,7 +869,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 	if (IS_MASK_SET(WUESR1,BIT3))   /* PS2---2 */
 	{
 #ifdef HP_CONNECTEDSTANDBY
-		//if(u8Host_CS_Flag)
+		//if(u8HOST_CS_FLAG)
 		{
 			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
@@ -882,7 +882,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 	if (IS_MASK_SET(WUESR1,BIT5))   /* PS2---3 */
 	{
 #ifdef HP_CONNECTEDSTANDBY
-		//if(u8Host_CS_Flag)
+		//if(u8HOST_CS_FLAG)
 		{
 			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_touchpad);
 		}
@@ -897,7 +897,7 @@ void ISR_CODE_OEM Hook_IRQ_INT5_WKINTAD(void)
 	if (IS_MASK_SET(WUESR4, BIT2))	/* LPC */
 	{
 #ifdef HP_CONNECTEDSTANDBY
-		//if(u8Host_CS_Flag)
+		//if(u8HOST_CS_FLAG)
 		{
 			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_espi_cmd);
 		}
@@ -1052,7 +1052,7 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
 	{
 		if (!Read_LID())			/* if LID is open then set wake source event!! */
 		{
-			u8Internal_CS_Flag = FALSE;
+			u8CS_INTERNAL_FLAG = FALSE;
 			SET_MASK(u16EC_CS_WAKE_SOURCE, evt_anykey);
 		}
 	}
@@ -1078,7 +1078,7 @@ void ISR_CODE_OEM Hook_IRQ_INT14_WKO25(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_pwr_button);
 	}
 #endif
@@ -2094,8 +2094,8 @@ void ISR_CODE_OEM Hook_IRQ_INT73_WKO71(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
-		u8CS_Absent_Status = 0x01;
+		u8CS_INTERNAL_FLAG = FALSE;
+		u8CS_ABSENT_STATUS = 0x01;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_pd1_Chg);
 	}
 #endif
@@ -2133,7 +2133,7 @@ void ISR_CODE_OEM Hook_IRQ_INT75_WKO73(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif
@@ -2400,7 +2400,7 @@ void ISR_CODE_OEM Hook_IRQ_INT92_WKO84(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_kb_disable);
 	}
 #endif
@@ -2438,7 +2438,7 @@ void ISR_CODE_OEM Hook_IRQ_INT94_WKO86(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_abnormal);
 	}
 #endif
@@ -2616,7 +2616,7 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_IOExt_int);
 	}
 #endif
@@ -2640,7 +2640,7 @@ void ISR_CODE_OEM Hook_IRQ_INT107_WKO102(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_Lid_Chg);
 	}
 #endif
@@ -2678,7 +2678,7 @@ void ISR_CODE_OEM Hook_IRQ_INT109_WKO104(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_adp_chg);
 	}
 #endif
@@ -2790,7 +2790,7 @@ void ISR_CODE_OEM Hook_IRQ_INT116_WKO111(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_adp_chg);
 	}
 #endif
@@ -2843,7 +2843,7 @@ void ISR_CODE_OEM Hook_IRQ_INT119_WKO114(void)
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{
-		u8Internal_CS_Flag = FALSE;
+		u8CS_INTERNAL_FLAG = FALSE;
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_ac_chg);
 	}
 #endif
@@ -3381,7 +3381,7 @@ void ISR_CODE_OEM Hook_IRQ_INT157_ET3(void)
 {
 #ifdef HP_CONNECTEDSTANDBY
 
-	if (u8Host_CS_Flag)
+	if (u8HOST_CS_FLAG)
 	{
 		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_ext_Timer);
 	}

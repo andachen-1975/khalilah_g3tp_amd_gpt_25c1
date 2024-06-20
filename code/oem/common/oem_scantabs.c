@@ -686,7 +686,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 			CheckBiosDebugHotKey(table_entry, event);
 		}
 
-		if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
+		if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 		{
 			CheckFnKeyPressed(table_entry,event);
 		}
@@ -848,7 +848,7 @@ void HotKey_Fn_F3(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F4(UINT8 event)
 {
-	if (IS_MASK_SET(u8Mpm_LED_flag1, mpm_led_en))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
 		return;
 	}
@@ -1306,7 +1306,7 @@ void HotKey_Fn_L(BYTE event)
 //----------------------------------------------------------------------------
 void HotKey_Copilot(BYTE event)
 {
-	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
+	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 	{
 		/* F2 Diag Mode and factory mode */
 		simple_code(0x57, event);		/* F23 */
@@ -1342,7 +1342,7 @@ void HotKey_Copilot(BYTE event)
 void HotKey_Fn_OMEN(BYTE event)
 {
 	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
-	if (IS_MASK_SET(u8MPM_Mode, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
 		simple_code(0x30, event);	/* OMEN Key (F18) */
 	}
