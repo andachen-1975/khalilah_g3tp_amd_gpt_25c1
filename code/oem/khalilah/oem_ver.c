@@ -33,29 +33,36 @@
 #define PS_WiFi_LED     		0   /* bit4 */
 #define PS_BAT_ADT      		1   /* bit5 */
 #define PS_Pstate       		1   /* bit6 */
+
 /* ----------------------------------------------------------------------------
-	Customer informations
-	---------------------------------------------------------------------------- */
+	EC Firmware Informations
+   -------------------------------------------------------------------------- */
 #if (PROJECT_PLATFORM == OMEN_G3TP)
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4300T1";
+	/* ------------------------------------------------------------------------
+	* Quanta internal information
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/06/13";
+	/* ------------------------------------------------------------------------
+	* Customer informations
+	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KR_25C1";
-#elif (PROJECT_PLATFORM == OMEN_G3TR)
+	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4300T1";
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4200T1";
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
-#endif
-/* ----------------------------------------------------------------------------
-Quanta internal information
----------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OMEN_G3TP)
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/06/13";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ_";
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 #elif (PROJECT_PLATFORM == OMEN_G3TR)
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/06/13";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TR_";
+	/* ------------------------------------------------------------------------
+	* Quanta internal information
+	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TR";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/06/13";
+	/* ------------------------------------------------------------------------
+	* Customer informations
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
+	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4200T1";
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
 
 void LoadECVerToRam(void)

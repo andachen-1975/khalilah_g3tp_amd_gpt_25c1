@@ -34,17 +34,18 @@
 #define PS_BAT_ADT      		1   /* bit5 */
 #define PS_Pstate       		1   /* bit6 */
 /* ----------------------------------------------------------------------------
-	Customer informations
-	---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "010400";
-const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Sebastian 1.0_RPL_PD_23C1";
-/* ----------------------------------------------------------------------------
 Quanta internal information
 ---------------------------------------------------------------------------- */
-const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "#2024/04/23";
-const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3T_";
 const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3T";
+const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/04/23";
+
+/* ----------------------------------------------------------------------------
+	Customer informations
+	---------------------------------------------------------------------------- */
+const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Sebastian 1.0_RPL_PD_23C1";
+const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "010400";
+const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 
 void LoadECVerToRam(void)
 {

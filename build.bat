@@ -93,18 +93,19 @@ GOTO OK
 del /q .\code\oem\*.c
 del /q .\code\oem\*.h
 del /q .\code\oem\common\*.bak
-del /q .\code\oem\amd\*.bak
-del /q .\code\oem\intel\*.bak
+del /q .\code\oem\%1%\*.bak
 del /q iteec.adx
 
-FU /SIZE %EC_ROM_SIZE% iteec.bin %1.bin FF
+FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
-copy %1.bin chksum_temp.bin
+copy temp.bin %1.bin
 REM if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE
-if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3EFFD 3EFFE
-if %EC_ROM_SIZE% == 128			fu /WCS chksum_temp.bin 2000 1F7FD 1F7FE
-call FindVer.bat %1
-rename chksum_temp.bin %EC_VER%.bin
+if %EC_ROM_SIZE% == 256			fu /WCS %1.bin 2000 3EFFD 3EFFE
+if %EC_ROM_SIZE% == 128			fu /WCS %1.bin 2000 1F7FD 1F7FE
+
+rem call FindVer.bat %1
+rem rename chksum_temp.bin %EC_VER%.bin
+EC_CHECKSUM %1.bin
 
 :: ****************************************************************************
 :: To merge bbk bin file
