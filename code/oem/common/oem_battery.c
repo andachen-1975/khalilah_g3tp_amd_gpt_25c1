@@ -143,13 +143,13 @@ void ConfigBATOut(void)
 #if (BAT_CSP_SUPPORT)
 /*
  * battery cell sweeling protection enable function
- * Enable CSP function with command code:  0x4D with 2 bytes data: 0x51 0x42
+ * Enable CSP function with command code:  0x4D with 1 word data: 0x4251
  */
-void SetBatCSPModeEnable(void)		// [CHECKED] NEED TO CHECK I2C DATA
+void SetBatCSPModeEnable(void)
 {
 	UINT8 wTemp[2];
-	wTemp[0] = 0x42;
-	wTemp[1] = 0x51;
+	wTemp[0] = 0x51;
+	wTemp[1] = 0x42;
 
 	if (!bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, C_SET_CSP_MODE, &wTemp[0], SMBus_NoPEC))
 	{
@@ -159,13 +159,13 @@ void SetBatCSPModeEnable(void)		// [CHECKED] NEED TO CHECK I2C DATA
 
 /*
  * battery cell sweeling protection disable function
- * Disable CSP function with command code: 0x4D with 2 bytes data: 0x15 0x91
+ * Disable CSP function with command code: 0x4D with 1 word data: 0x9115
  */
-void SetBatCSPModeDisable(void)		// [CHECKED] NEED TO CHECK I2C DATA
+void SetBatCSPModeDisable(void)
 {
 	UINT8 wTemp[2];
-	wTemp[0] = 0x91;
-	wTemp[1] = 0x15;
+	wTemp[0] = 0x15;
+	wTemp[1] = 0x91;
 
 	if (!bRWSMBus(SmBat_Ch, SMbusWW, SmBat_Addr, C_SET_CSP_MODE, &wTemp[0], SMBus_NoPEC))
 	{
@@ -180,7 +180,7 @@ void SetBatCSPModeDisable(void)		// [CHECKED] NEED TO CHECK I2C DATA
  * b[1] = CSP function meet the cycle count threshold
  * b[6] = CSP function active (Voltage Step down)
  */
-void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Command Type 0x56 of Command 1 (Read BIOS Config)
+void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK WMI Command Type 0x56 of Command 1 (Read BIOS Config)
 {
 	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
@@ -224,7 +224,7 @@ void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK I2C DATA AND WMI Com
 /*
  * Get Battery CSP external information enable
  */
-void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK I2C DATA AND ECRAM ADDRESS FOR BIOS READ
+void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK ECRAM ADDRESS FOR BIOS READ
 {
 	UINT8 bTemp[2];
 
@@ -235,7 +235,7 @@ void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK I2C DATA AND ECRAM ADDRE
 		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			/*
-			 * Step 1: Write Word Command 0x00 with Word Data 0x0066
+			 * Step 1: Write Word Command 0x00 with 1 word data 0x0066
 			 */
 			bTemp[0] = 0x66;
 			bTemp[1] = 0x00;
