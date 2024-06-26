@@ -269,6 +269,7 @@ extern UINT8 *Tmp_XPntr1;
 #ifdef BQ24800
 	#define F_Set_Prochot_OP0       BIT0
 	#define F_Set_Prochot_OP1       BIT1
+	#define F_Set_Min_Sys_Volt		BIT2
 #endif
 
 #define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
@@ -298,6 +299,7 @@ extern UINT8 *Tmp_XPntr1;
 #ifdef BQ24800
 	#define F_Get_Prochot_OP0       BIT0
 	#define F_Get_Prochot_OP1       BIT1
+	#define F_Get_Min_Sys_Volt		BIT2
 #endif
 
 /* SMBUS ch #2 control flag */
@@ -511,9 +513,9 @@ typedef struct _SCI_EVT_BUF
 /* ### 0x02B8 ~ 0x02FF ###
  * Smart Battery Charger Register Variable
  */
-#define u16SBC_Input_Current    	ECMEM_U16(OEMRAM2+0xB8)
-#define u16SBC_Charge_Current   	ECMEM_U16(OEMRAM2+0xBA)
-#define u16SBC_Charge_Voltage   	ECMEM_U16(OEMRAM2+0xBC)
+#define u16SBC_Input_Current    	ECMEM_U16(OEMRAM2+0xB8)		/* 0x3F */
+#define u16SBC_Charge_Current   	ECMEM_U16(OEMRAM2+0xBA)		/* 0x14 */
+#define u16SBC_Charge_Voltage   	ECMEM_U16(OEMRAM2+0xBC)		/* 0x15 */
 #define u16SBC_Chg_Curr_Last    	ECMEM_U16(OEMRAM2+0xBE)
 
 #ifdef ISL95522
@@ -529,20 +531,20 @@ typedef struct _SCI_EVT_BUF
 #endif
 
 #ifdef BQ24800
-	#define u16SBC_CHG_OPTION0          ECMEM_U16(OEMRAM2+0xC0)
-	#define u16SBC_CHG_OPTION1          ECMEM_U16(OEMRAM2+0xC2)
-	#define u16SBC_CHG_OPTION2          ECMEM_U16(OEMRAM2+0xC4)
-	#define u16SBC_CHG_OPTION3          ECMEM_U16(OEMRAM2+0xC6)
-	#define u16SBC_PHOT_OPTION0         ECMEM_U16(OEMRAM2+0xC8)
-	#define u16SBC_PHOT_OPTION1         ECMEM_U16(OEMRAM2+0xCA)
-	#define u16SBC_DISCHG_I      		ECMEM_U16(OEMRAM2+0xCC)
-	#define u16SBC_MIN_SYS_VOLT         ECMEM_U16(OEMRAM2+0xCE)
+	#define u16SBC_CHG_OPTION0      ECMEM_U16(OEMRAM2+0xC0)		/* 0x12 */
+	#define u16SBC_CHG_OPTION1      ECMEM_U16(OEMRAM2+0xC2)		/* 0x3B */
+	#define u16SBC_CHG_OPTION2      ECMEM_U16(OEMRAM2+0xC4)		/* 0x38 */
+	#define u16SBC_CHG_OPTION3      ECMEM_U16(OEMRAM2+0xC6)		/* 0x37 */
+	#define u16SBC_PHOT_OPTION0     ECMEM_U16(OEMRAM2+0xC8)		/* 0x3C */
+	#define u16SBC_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xCA)		/* 0x3D */
+	#define u16SBC_DISCHG_I         ECMEM_U16(OEMRAM2+0xCC)		/* 0x39 */
+	#define u16SBC_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xCE)		/* 0x3E */
 #endif
 /* Free 0x02D2 ~ 0x02DF */
 
-#define u16SBC_R_Input_Current      ECMEM_U16(OEMRAM2+0xE0)
-#define u16SBC_R_Charge_Current     ECMEM_U16(OEMRAM2+0xE2)
-#define u16SBC_R_Charge_Voltage     ECMEM_U16(OEMRAM2+0xE4)
+#define u16SBC_R_Input_Current      ECMEM_U16(OEMRAM2+0xE0)		/* 0x3F */
+#define u16SBC_R_Charge_Current     ECMEM_U16(OEMRAM2+0xE2)		/* 0x14 */
+#define u16SBC_R_Charge_Voltage     ECMEM_U16(OEMRAM2+0xE4)		/* 0x15 */
 
 #ifdef ISL95522
 	#define u16SBC_R_T1                 ECMEM_U16(OEMRAM2+0xE6)
@@ -556,14 +558,14 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_R_DC_Prochot         ECMEM_U16(OEMRAM2+0xF6)
 #endif
 #ifdef BQ24800
-	#define u16SBC_R_CHG_OPTION0      	ECMEM_U16(OEMRAM2+0xE6)
-	#define u16SBC_R_CHG_OPTION1        ECMEM_U16(OEMRAM2+0xE8)
-	#define u16SBC_R_CHG_OPTION2        ECMEM_U16(OEMRAM2+0xEA)
-	#define u16SBC_R_CHG_OPTION3        ECMEM_U16(OEMRAM2+0xEC)
-	#define u16SBC_R_PHOT_OPTION0    	ECMEM_U16(OEMRAM2+0xEE)
-	#define u16SBC_R_PHOT_OPTION1       ECMEM_U16(OEMRAM2+0xF0)
-	#define u16SBC_R_DISCHG_I    		ECMEM_U16(OEMRAM2+0xF2)
-	#define u16SBC_R_MIN_SYS_VOLT       ECMEM_U16(OEMRAM2+0xF4)
+	#define u16SBC_R_CHG_OPTION0      	ECMEM_U16(OEMRAM2+0xE6)	/* 0x12 */
+	#define u16SBC_R_CHG_OPTION1        ECMEM_U16(OEMRAM2+0xE8)	/* 0x3B */
+	#define u16SBC_R_CHG_OPTION2        ECMEM_U16(OEMRAM2+0xEA)	/* 0x38 */
+	#define u16SBC_R_CHG_OPTION3        ECMEM_U16(OEMRAM2+0xEC)	/* 0x37 */
+	#define u16SBC_R_PHOT_OPTION0    	ECMEM_U16(OEMRAM2+0xEE)	/* 0x3C */
+	#define u16SBC_R_PHOT_OPTION1       ECMEM_U16(OEMRAM2+0xF0)	/* 0x3D */
+	#define u16SBC_R_DISCHG_I    		ECMEM_U16(OEMRAM2+0xF2)	/* 0x39 */
+	#define u16SBC_R_MIN_SYS_VOLT       ECMEM_U16(OEMRAM2+0xF4)	/* 0x3E */
 	#define u16SBC_R_DC_PHOT_STA        ECMEM_U16(OEMRAM2+0xF6)
 #endif
 /* Free 0x02F8 ~ 0x02FF */
@@ -816,7 +818,7 @@ typedef struct _ACPI_EC_SMBUS
 /* Free 0x0364 ~ 0x0366 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8SYS_MISC3                	ECMEM_U8(ECRAM+0x67)
-#define lid_factory_mode              	BIT0    /* 1: LID SW debug mode enable */
+#define lid_factory_mode            BIT0    /* 1: LID SW debug mode enable */
 #define pcie_ssd                  	BIT1    /* 1: PCIE SSD 0: SATA SSD */
 #define nv_gc6_ack                  BIT2    /* 1: notify OS EC ready to enter GC6 0: EC is non-GC6 status */
 #define nv_gc6_request              BIT3    /* 1: BIOS request EC enter GC6       0: BIOS is non-GC6 status */
@@ -1374,7 +1376,7 @@ typedef struct _BAT_Type_Data
 #define bios_win_v 	           		BIT4	/* 1: notify BIOS preess Win+V to cleas BIOS variable */
 #define bios_advance_mode  	        BIT5 	/* 1: when press Ctrl+F10 then set this flag to notify BIOS enter advance mode!! */
 #define bios_fan_fullon  	        BIT6	/* 1: thermal Fan full on mode */
-#define thermal_factory_mode	BIT7	/* 1: thermal Factory mode */
+#define thermal_factory_mode		BIT7	/* 1: thermal Factory mode */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
