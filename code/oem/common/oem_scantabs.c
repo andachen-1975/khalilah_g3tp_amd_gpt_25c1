@@ -1356,6 +1356,17 @@ void HotKey_Fn_OMEN(BYTE event)
 	}
 }
 
+//----------------------------------------------------------------------------
+// The function of Calculator
+//----------------------------------------------------------------------------
+void Calculator(BYTE event)
+{
+	if (event != REPEAT_EVENT)
+	{
+		e0_prefix_code(0x2B, event);
+	}
+}
+
 const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 {
 	HotKey_Fn_F1,       // Fn + F1          [D0]
@@ -1380,8 +1391,9 @@ const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 	HotKey_Fn_PrtSc,    // Fn + PrtSc       [E3]
 	HotKey_Fn_Insert,	// Fn + Insert		[E4]
 	HotKey_Fn_OMEN,	    // OGH Key          [E5] (Inform OMEN command)
+	Calculator, 		// Calculator		[E6] (Calculator)
 #if (HP_US3_KB_SUPPORT)
-	HotKey_Fn_Key45,    // Key45            [E6]
+	HotKey_Fn_Key45,	// Key45			[E7]
 #endif
 };
 
@@ -2018,7 +2030,7 @@ const UINT8 sskey2_overlay_table[] =
 	0xC3, 0xE3, //  Print Scr       Fn+Print Scr    // 0xF2
 	0x29, 0xE2, //  space           Fn_space        // 0xF3
 	0xE5, 0xE5, //	OGH Key		    OGH Key         // 0xF4
-	0xAB, 0xAB, //	calc key 		calc key 		// 0xF5
+	0xE6, 0xE6, //	calc key 		calc key 		// 0xF5
 #if (HP_US3_KB_SUPPORT)
 	0x79, 0x6D, //  Keypad_+        BZ_Keypad_.     // 0xF6
 #endif
@@ -2162,8 +2174,9 @@ const UINT8 sskey3_80_table[] =
 	19, DO_COSTOMER_FUNCTION,           // Function PrtSc           [E3h]
 	20, DO_COSTOMER_FUNCTION,           // Function Insert          [E4h]
 	21, DO_COSTOMER_FUNCTION,           // Function OGH Key         [E5h]
+	22, DO_COSTOMER_FUNCTION,			// Function Calculator		[E6h]
 #if (HP_US3_KB_SUPPORT)
-	22, DO_COSTOMER_FUNCTION,           // Function Key45           [E6h]
+	23, DO_COSTOMER_FUNCTION,			// Function Key45			[E7h]
 #endif
 };
 
