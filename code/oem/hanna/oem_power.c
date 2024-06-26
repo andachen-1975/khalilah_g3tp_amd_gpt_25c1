@@ -2837,11 +2837,12 @@ void EnterDeepSleep(void)
 	}
 
 #endif //EC_ELPM_SUPPORT
-	EnableAllInterrupt();
+	//EnableAllInterrupt();
 
 	if (IS_MASK_SET(IER1,Int_WKO25))		// INT14 Pwr-switch Interrupt been clear
 	{
 #if (EC_RTC_TIMER_SUPPORT)
+		DeepSleepWakeUpIRQ = 0;
 
 		do
 		{
