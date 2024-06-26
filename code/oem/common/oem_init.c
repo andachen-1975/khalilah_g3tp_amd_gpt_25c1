@@ -610,7 +610,7 @@ void InitOemVariable(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	u8CPU_TjMax = 115;
 #else
-	u8CPU_TjMax = 100;
+	u8CPU_TjMax = 0x00;
 #endif
 	u8SET_FAN1_PERCENT = 0xFF;
 	u8SET_FAN2_PERCENT = 0xFF;
