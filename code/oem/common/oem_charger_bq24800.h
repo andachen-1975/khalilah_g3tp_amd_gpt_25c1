@@ -371,7 +371,9 @@
 	/*
 	* BQ24800 REG 0x3E Minimum System Voltage
 	*/
-	#define BQ24800_0x3E_Setting		0x3138	/* 12600mV (3Cell) */
+	#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_3S2P
+	#define BQ24800_0x3E_Setting_4S1P	0x2F00
+	#define BQ24800_0x3E_Setting_3S2P	0x2300
 	#define REG3E_MSV_MASK				0x3F00
 	/*
 	* BQ24800 REG 0x14 Charge Current
@@ -512,7 +514,8 @@
 	#define DC_GAIN             	16      /* for define DC GAIN */
 
 	#define VOLT_WUCHG_4S 	 		17400
-	#define VOLT_WUCHG_3S 	 		13050
+	//define VOLT_WUCHG_3S 	 		13050
+	#define VOLT_WUCHG_3S 	 		13296
 	#define VOLT_WUCHG_2S 	 		8700
 	#define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
@@ -528,7 +531,7 @@
 	#define CURR_MAXCHG         	((8192 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 
 	#if (BAT_CHARGER_SUPPORT)
-		#define SMBUS_CHG_TABLE_SIZE 		18		/* Manual setting*/
+		#define SMBUS_CHG_TABLE_SIZE 		20		/* Manual setting*/
 	#endif
 
 	extern void InitCharger(void);
