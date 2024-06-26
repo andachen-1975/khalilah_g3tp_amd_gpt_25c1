@@ -184,7 +184,7 @@ void InstructionDelayXms(DWORD ms)
 
 	while (ms)
 	{
-		for (l_1ms_counter = 0x00; l_1ms_counter < 70; l_1ms_counter++)
+		for (l_1ms_counter = 0x00; l_1ms_counter < 66; l_1ms_counter++)
 		{
 			/* Delay 15.26 us */
 			WNCKR = 0x00;
