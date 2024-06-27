@@ -572,6 +572,16 @@
 #define PORTJ7_CTRL     OUTPUT          /* USBPW_ON				*/
 
 /*-----------------------------------------------------------------------------
+ * GPIO Port M Registers define
+ *----------------------------------------------------------------------------*/
+/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+ * --------------------------------------------------------------------------
+ * GPM6(HDMI_HPD#_PCH)	GPI			0			0			0
+ */
+
+#define PORTM6_CTRL    	INPUT           /* HDMI_HPD#_PCH		*/
+
+/*-----------------------------------------------------------------------------
  * GPIO define for Reserved
  *---------------------------------------------------------------------------*/
 
@@ -814,7 +824,7 @@
 #define PLN_ON_Lo()
 
 #define Read_WWAN_DET()         0
-#define Read_HDMI_In()          0
+#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRM,BIT(6))     /* HDMI_HPD#_PCH*/
 
 #define TYPE_C_AOU_ON()			/**/
 #define TYPE_C_AOU_OFF()		/**/
