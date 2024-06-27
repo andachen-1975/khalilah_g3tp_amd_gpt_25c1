@@ -33,6 +33,7 @@
  * ****************************************************************************
  */
 extern void DisableAllInterrupt(void);
+extern void InitDisableInterrupt(void);
 extern void EnableAllInterrupt(void);
 extern void EnableKBCIBFInt(void);
 extern void EnablePMCIBFInt(void);

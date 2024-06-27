@@ -659,11 +659,11 @@ void Hook_ECExitFollowMode(void)
  */
 void CheckResetSource(void)
 {
-	//move to before main_service
-	//#if (EC_ROM_LOG_SHUTDOWN_CODE)
-	//	DisableAllInterrupt();
-	//	OEM_ShutDownCauseReadBack();
-	//#endif
+#if (EC_ROM_LOG_SHUTDOWN_CODE)
+	DisableAllInterrupt();
+	OEM_ShutDownCauseReadBack();
+#endif
+
 	if (SPCTRL4Status&0x02)
 	{
 		/*

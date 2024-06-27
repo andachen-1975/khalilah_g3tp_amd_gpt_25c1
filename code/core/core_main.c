@@ -25,6 +25,7 @@ int __attribute__((section(".func__main"))) main(void);
 int main(void)
 {
 	DisableAllInterrupt();
+	InitDisableInterrupt();
 	_init_sp_();
 	DisableCacheDma();
 
@@ -45,9 +46,6 @@ int main(void)
 		OemFWInitialize();
 	}
 
-#if (EC_ROM_LOG_SHUTDOWN_CODE)
-	OEM_ShutDownCauseReadBack();
-#endif
 #if HP_PWRBTN_RESET_RTC
 
 	//avoid system auto pwr on,when user keep press pwr btn after pwrbtn reset.

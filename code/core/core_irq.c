@@ -3906,6 +3906,41 @@ void EnablePMC4IBFInt(void)
 
 /**
  * ****************************************************************************
+ * The function of disable all interrupts
+ *
+ * @return
+ *
+ * @parameter
+ *
+ * ****************************************************************************
+ */
+void InitDisableInterrupt(void)
+{
+	IER0 = 0;
+	IER1 = 0;
+	IER2 = 0;
+	IER3 = 0;
+	IER4 = 0;
+	IER5 = 0;
+	IER6 = 0;
+	IER7 = 0;
+	IER8 = 0;
+	IER9 = 0;
+	IER10 = 0;
+	IER11 = 0;
+	IER12 = 0;
+	IER13 = 0;
+	IER14 = 0;
+	IER15 = 0;
+	IER16 = 0;
+	IER17 = 0;
+	IER18 = 0;
+	IER19 = 0;
+	IER20 = 0;
+}
+
+/**
+ * ****************************************************************************
  * The function of enabling interrupts
  *
  * @return
