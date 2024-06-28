@@ -543,6 +543,15 @@
 #define PORTJ5_CTRL     OUTPUT      /* EMU_LID		*/
 #define PORTJ6_CTRL     ALT       	/* FAN2SIG		*/
 #define PORTJ7_CTRL     OUTPUT      /* USBPW_ON		*/
+/*-----------------------------------------------------------------------------
+ * GPIO Port M Registers define
+ *----------------------------------------------------------------------------*/
+/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+ * --------------------------------------------------------------------------
+ * GPM6(ESPI_ALERT#)	ALT			0			0			0
+ */
+
+#define PORTM6_CTRL    	ALT           /* HDMI_HPD#_PCH		*/
 
 /*-----------------------------------------------------------------------------
  * GPIO define for Reserved
