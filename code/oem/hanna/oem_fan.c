@@ -708,7 +708,7 @@ void InitThermalTable2(void)
 			if (u8Thermal_Id == Use_IR_Sensor)
 			{
 				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed[index].CFan_IR_On;
-				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_IR_On;
+				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_IR_Off;
 			}
 			else
 #endif
@@ -737,7 +737,7 @@ void InitThermalTable2(void)
 				if (u8Thermal_Id == Use_IR_Sensor)
 				{
 					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
-					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_IR_Off;
 				}
 				else
 #endif
@@ -2013,6 +2013,7 @@ void ResetDebugTemperatureVariable(void)
 {
 	u8CPU_Dbg_Temp = 0x00;
 	u8GPU_Dbg_Temp = 0x00;
+	u8THERMISTOR1_DBG_TEMP = 0x00;
 	u8Fan1_Dbg_RPM = 0x00;
 	u8Fan2_Dbg_RPM = 0x00;
 	u8FAN1_PWM_DIAG = 0x00;
