@@ -213,11 +213,11 @@ void SetFan2Speed(UINT16 fan2_speed)		// [CHECKED]
  */
 void FanNoiseSignal_Init(void)
 {
-	u8FanLevel_Last = 0xFF;
-	u8Fan1_ImpactScore = 0xFF;
-	u8Fan1_ImpactScore_Last = 0xFF;
+	//u8FanLevel_Last = 0xFF;
+	//u8Fan1_ImpactScore = 0xFF;
+	//u8Fan1_ImpactScore_Last = 0xFF;
 	u8Fan1_ExpSpeed_Time = 0;
-	u16Fan1_ExpSpeed = 0;
+	//u16Fan1_ExpSpeed = 0;
 	u16Fan1_ExpSpeed_Last = 0;
 }
 
@@ -230,31 +230,33 @@ void FanNoiseSignal_Handler(void)
 			&& SystemIsS0
 			&& IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		if (u16Target_RPM1 == 0)
-		{
-			u8Fan1_ImpactScore = 0xFF;
-		}
-		else if (u16Target_RPM1 <= 2700)
-		{
-			u8Fan1_ImpactScore = 0x00;
-		}
-		else if (u16Target_RPM1 <= 3300)
-		{
-			u8Fan1_ImpactScore = 0x01;
-		}
-		else if (u16Target_RPM1 <= 3900)
-		{
-			u8Fan1_ImpactScore = 0x02;
-		}
-		else
-		{
-			u8Fan1_ImpactScore = 0x03;
-		}
-
+		//		if (u16Target_RPM1 == 0)
+		//		{
+		//			u8Fan1_ImpactScore = 0xFF;
+		//		}
+		//		else if (u16Target_RPM1 <= 2700)
+		//		{
+		//			u8Fan1_ImpactScore = 0x00;
+		//		}
+		//		else if (u16Target_RPM1 <= 3300)
+		//		{
+		//			u8Fan1_ImpactScore = 0x01;
+		//		}
+		//		else if (u16Target_RPM1 <= 3900)
+		//		{
+		//			u8Fan1_ImpactScore = 0x02;
+		//		}
+		//		else
+		//		{
+		//			u8Fan1_ImpactScore = 0x03;
+		//		}
+		/* EC send Q-event to notify BIOS when fan speed stable
+		 * BIOS will base on fan speed to
+		 */
 		u16Fan1_ExpSpeed_Last = u16Target_RPM1;
-		u8Fan1_ImpactScore_Last = u8Fan1_ImpactScore;
+		//		u8Fan1_ImpactScore_Last = u8Fan1_ImpactScore;
 		ECQEvent(Q_FAN_NOISE_SIGNAL, SCIMODE_NORMAL);
-		u8Fan1_ExpSpeed_Time = 0XFF;
+		u8Fan1_ExpSpeed_Time = 0xFF;
 	}
 }
 #endif

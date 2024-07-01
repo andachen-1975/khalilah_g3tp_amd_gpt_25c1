@@ -64,7 +64,13 @@
 #define PWM_MinOutValue     	40            /* 20% */
 
 #define FullOnCounter       	20      	  /* time base 100ms */
-#define RPMACC              	0       	  /* + 0 rpm ACC */
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+	#define RPMACC              	40       	  /* + 0 rpm ACC */
+#else
+	#define RPMACC              	0       	  /* + 0 rpm ACC */
+#endif
+
 #define RPM1Max             	10000         /* rpm max value for softwave filter */
 
 /*

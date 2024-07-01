@@ -90,7 +90,7 @@
 #endif
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
-	#define Q_FAN_NOISE_SIGNAL      0x82
+	#define Q_FAN_NOISE_SIGNAL      0x86
 #endif
 
 #define Q_DPTF_CHECK                0x89        //for DPTF dead or been remove, EC used Q89 to notify change to fix PL1 mode
