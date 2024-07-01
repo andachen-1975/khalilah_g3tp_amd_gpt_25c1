@@ -498,7 +498,8 @@ void SetupGPUDxState(void)
 void GpuDynamicBoostEvent(void)
 {
 	if (IS_MASK_SET(u8SYS_MISC1,acpi_os)
-			&& SystemIsS0)
+			&& SystemIsS0
+			&& (u8BAT1_Cell == 3))
 	{
 		if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 		{
@@ -529,7 +530,8 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 {
 	if (IS_MASK_SET(u8SYS_MISC1,acpi_os)
 			&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin)
-			&& SystemIsS0)
+			&& SystemIsS0
+			&& (u8BAT1_Cell == 3))
 	{
 		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_RSOC < NVDC_ON_CAP))
 		{

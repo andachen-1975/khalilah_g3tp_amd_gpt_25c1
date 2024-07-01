@@ -2623,6 +2623,7 @@ typedef struct _T_DEVICE_INFO
 #define	u16Cell4_Volt				ECMEM_U16(OEMRAMA+0x06)	/* (app) Cell4 Voltage */
 #define u16Cell_Max_Volt			ECMEM_U16(OEMRAMA+0x08)
 #define	u8Cell_Count				ECMEM_U8(OEMRAMA+0x0A)
+#define	u8BAT1_Cell					ECMEM_U8(OEMRAMA+0x0B)
 #define u16CellOVP_Curr		    	ECMEM_U16(OEMRAMA+0x10)
 //#define u16CellTestV				ECMEM_U16(OEMRAMA+0x12)
 #define	u8CellOVP_Count				ECMEM_U8(OEMRAMA+0x14)

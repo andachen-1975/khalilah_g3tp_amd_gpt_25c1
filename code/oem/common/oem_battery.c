@@ -301,18 +301,14 @@ void Bat1DataManager(void)		// [CHECKED]
 	{
 		/* Polling battery data */
 		u8SMBus1_Flag3 |= (F_BAT1_Temp+F_BAT1_Status+F_BAT1_Chg_Curr+F_BAT1_Volt+F_BAT1_Chg_Volt+F_BAT1_Dsg_Volt+F_BAT1_Dsg_Cap+F_BAT1_Curr);
+		u8SMBus1_Flag4 |= (F_BAT1_Full_Cap+F_BAT1_RSOC+F_BAT1_Rem_Cap+F_BAT1_Cell1_Volt+F_BAT1_Cell2_Volt+F_BAT1_Cell3_Volt+F_BAT1_Cycle_Count);
+		u8SMBus1_Flag2 |= (F_BAT1_Max_Error);
 
 		if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 		{
 			/* design voltage over 14000mV for 4S */
-			u8SMBus1_Flag4 |= (F_BAT1_Full_Cap+F_BAT1_RSOC+F_BAT1_Rem_Cap+F_BAT1_Cell1_Volt+F_BAT1_Cell2_Volt+F_BAT1_Cell3_Volt+F_BAT1_Cell4_Volt+F_BAT1_Cycle_Count);
+			u8SMBus1_Flag4 |= F_BAT1_Cell4_Volt;
 		}
-		else
-		{
-			u8SMBus1_Flag4 |= (F_BAT1_Full_Cap+F_BAT1_RSOC+F_BAT1_Rem_Cap+F_BAT1_Cell1_Volt+F_BAT1_Cell2_Volt+F_BAT1_Cell3_Volt+F_BAT1_Cycle_Count);
-		}
-
-		u8SMBus1_Flag2 |= (F_BAT1_Max_Error);
 	}
 }
 
@@ -735,7 +731,8 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 
 	if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 	{
-		/* design voltage > 14000mV for 4S2P */
+		/* design voltage > 14000mV for 4SxP */
+		u8BAT1_Cell = 4;
 		/* 17.8V pre-cell 4.45V */
 		u16BAT1_OVP = 17800;
 		/* 11.8V pre-cell 2.95V */
@@ -745,6 +742,7 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	}
 	else
 	{
+		u8BAT1_Cell = 3;
 		/* 13.35V pre-cell 4.45V */
 		u16BAT1_OVP = 13350;
 		/* 11.8V pre-cell 2.95V */
