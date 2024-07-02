@@ -17,24 +17,23 @@
 /*-----------------------------------------------------------------------------
  * Local Parameter Process Definition
  *---------------------------------------------------------------------------*/
-#define HPALT_GetVWire_LEN      8
 #define DEBUG_TIPDFW            FALSE
 
 /*-----------------------------------------------------------------------------
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if DEBUG_TIPDFW
-	#define TIAlt_RamDebug(x)        RamDebug(x)
+	#define TIAlt_RamDebug(x)		RamDebug(x)
 #else
-	#define TIAlt_RamDebug(x)        {}
+	#define TIAlt_RamDebug(x)		{}
 #endif
 
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
 
-#define HPALT_AM1_ADDR  0x08    // The root HOOK address for PD1
-#define HPALT_AM2_ADDR  0x09    // The root HOOK address for PD2
-#define HPALT_BC_ADDR   0x3FFFF // Broadcast from host
-#define HPALT_HOST_ADDR 0x00    // To the host
+#define HPALT_AM1_ADDR  0x08	/* The root HOOK address for PD1 */
+#define HPALT_AM2_ADDR  0x09	/* The root HOOK address for PD2 */
+#define HPALT_BC_ADDR   0x3FFFF /* Broadcast from host */
+#define HPALT_HOST_ADDR 0x00    /* To the host */
 
 /*
  * Refer dcoument "HP Alt Mode - ODM Training" [BEGIN]
@@ -99,7 +98,7 @@ const UINT8 HPALT_GetVWire_Attention[PD_PortAll][8] =
 #endif
 };
 
-const UINT8 HPALT_GetVWire[PD_PortAll][HPALT_GetVWire_LEN] =
+const UINT8 HPALT_GetVWire[PD_PortAll][8] =
 {
 	{
 		0x13,   /** Get_vwire **/
@@ -137,6 +136,25 @@ const UINT8 HPALT_GetVWire_Busy[4] =
 	0x03,
 };
 
+const UINT8 HPALT_SetVWire_PWRLED_Deassert[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x01,   /** De-assert **/
+	0x10,   /** Virual wire index = 0x10 **/
+	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	0x00,
+	//-----------------
+};
+
 const UINT8 HPALT_SetVWire_PWRLED_On[] =
 {
 	0x12,   /** Set_vwire **/
@@ -146,22 +164,12 @@ const UINT8 HPALT_SetVWire_PWRLED_On[] =
 	//-----------------
 	(HPALT_BC_ADDR & 0xFF),
 	((HPALT_BC_ADDR & 0xFF00) >> 8),
-	(0x30 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 3 **/
-	0x00,
-	//-----------------
-	0x01,   /** De-assert **/
-	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
 	0x00,
 	//-----------------
 	0x02,   /** Assert **/
 	0x10,   /** Virual wire index = 0x10 **/
 	0x10,   /** PWR_LED **/
-	0x00,
-	//-----------------
-	0x08,   /** One-Shot **/
-	0x12,   /** Virual wire index = 0x12 **/
-	0x01,   /** PWR_BTN **/
 	0x00,
 	//-----------------
 };
@@ -177,22 +185,12 @@ const UINT8 HPALT_SetVWire_PWRLED_Breath[] =
 	//-----------------
 	(HPALT_BC_ADDR & 0xFF),
 	((HPALT_BC_ADDR & 0xFF00) >> 8),
-	(0x30 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 3 **/
-	0x00,
-	//-----------------
-	0x01,   /** De-assert **/
-	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
 	0x00,
 	//-----------------
 	0x02,   /** Assert **/
 	0x10,   /** Virual wire index = 0x10 **/
 	0x70,   /** PWR_LED/PWR_LED_BREATH **/
-	0x00,
-	//-----------------
-	0x08,   /** One-Shot **/
-	0x12,   /** Virual wire index = 0x12 **/
-	0x01,   /** PWR_BTN **/
 	0x00,
 	//-----------------
 };
@@ -206,12 +204,7 @@ const UINT8 HPALT_SetVWire_PWRLED_Blink[] =
 	//-----------------
 	(HPALT_BC_ADDR & 0xFF),
 	((HPALT_BC_ADDR & 0xFF00) >> 8),
-	(0x30 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 3 **/
-	0x00,
-	//-----------------
-	0x01,   /** De-assert **/
-	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
 	0x00,
 	//-----------------
 	0x02,   /** Assert **/
@@ -219,38 +212,9 @@ const UINT8 HPALT_SetVWire_PWRLED_Blink[] =
 	0x30,   /** PWR_LED/PWR_LED_BLINK **/
 	0x00,
 	//-----------------
-	0x08,   /** One-Shot **/
-	0x12,   /** Virual wire index = 0x12 **/
-	0x01,   /** PWR_BTN **/
-	0x00,
-	//-----------------
 };
-#endif // S3_PWRLED_BREATH_SUPPORT
-#endif // HP_S3_PWRLED_DIM
-
-const UINT8 HPALT_SetVWire_PWRLED_Off[] =
-{
-	0x12,   /** Set_vwire **/
-	0x81,
-	0xF0,
-	0x03,
-	//-----------------
-	(HPALT_BC_ADDR & 0xFF),
-	((HPALT_BC_ADDR & 0xFF00) >> 8),
-	(0x20 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 2 **/
-	0x00,
-	//-----------------
-	0x01,   /** De-assert **/
-	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
-	0x00,
-	//-----------------
-	0x08,   /** One-Shot **/
-	0x12,   /** Virual wire index = 0x12 **/
-	0x01,   /** PWR_BTN **/
-	0x00,
-	//-----------------
-};
+#endif
+#endif
 
 const UINT8 HPALT_GetVWire_MSG_HEADER[PD_PortAll][8] =
 {
@@ -308,20 +272,21 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 	b[13]: Fan over-speed fault
 	b[15:14]: Reserved
 	**/
-	if (PD_I2C_Read_Buffer[10]==0x12 && IS_MASK_SET(PD_I2C_Read_Buffer[11], BIT0))
+	if ((PD_I2C_Read_Buffer[10] == 0x12) && IS_MASK_SET(PD_I2C_Read_Buffer[11], BIT0))
 	{
-		asHPALTDataS[portID].PD_HP_HOOK_STATUS.byte = 0;
+		asHPALTDataS[portID].PD_HP_HOOK_STATUS.byte &= 0xE0;	/* Clear PWRBTN behavior. */
 
 		switch (PD_I2C_Read_Buffer[9])
 		{
-		case 0x01: //Power button is released
+		/* Power button is released */
+		case 0x01:
 			asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_DEASSERT = 1;
 
 			if (asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.Enable)
 			{
 				if (u16PSW_Timer != 0)
 				{
-					// Power button release has not done in IFX_HPALT_PWRBTN_Handler()
+					/* Power button release has not done in IFX_HPALT_PWRBTN_Handler() */
 					TIAlt_RamDebug(0x01);
 					PSWReleased();
 					asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.DURATION = 0;
@@ -331,13 +296,14 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 			asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.byte = 0;
 			break;
 
-		case 0x02: // Power button pressed
+		/* Power button pressed */
+		case 0x02:
 			asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT = 1;
 
 			if (!asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.Enable)
 			{
 				asHPALTDataS[portID].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed = 1;
-				// Indicate HOOK's power button total pressed count
+				/* Indicate HOOK's power button total pressed count */
 				asHPALTDataS[portID].TI_HP_ALT_MODE_MISC_PD.field.HOOK_POWER_BUTTON_CNT++;
 				TIAlt_RamDebug(0x02);
 				PSWPressed();
@@ -347,15 +313,15 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 			asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.Enable = 1;
 			break;
 
-		case 0x03: //
+		case 0x03:
 			asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_TOGGLE = 1;
 			break;
 
-		case 0x04: //
+		case 0x04:
 			asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_TOGGLE = 1;
 			break;
 
-		case 0x05: //
+		case 0x05:
 			asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_TOGGLE = 1;
 			break;
 		}
@@ -383,11 +349,14 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 {
 	if (!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done)
 	{
-		if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_Attention[portID][0],sizeof(HPALT_GetVWire_Attention[0])))
+		if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_Attention[portID][0], \
+								 sizeof(HPALT_GetVWire_Attention[0])))
 		{
-			if (PD_HPALT_SetVDMsBuf(portID,(UINT8 *)&HPALT_GetVWire[portID][0],sizeof(HPALT_GetVWire[0])))
+			if (PD_HPALT_SetVDMsBuf(portID, \
+									(UINT8 *)&HPALT_GetVWire[portID][0], \
+									sizeof(HPALT_GetVWire[0])))
 			{
-				//Set up HAM_GetVWireAttention_Done after I2C ok
+				/* Set up HAM_GetVWireAttention_Done after I2C ok */
 				asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 1;
 			}
 		}
@@ -418,7 +387,7 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 		}
 		else
 		{
-			// HPALT_GetVWire_Busy[] or other unknow condition
+			/* HPALT_GetVWire_Busy[] or other unknow condition */
 			PD_HPALT_SetVDMsBuf(portID, \
 								(UINT8 *)&HPALT_GetVWire[portID][0], \
 								sizeof(HPALT_GetVWire[0]));
@@ -428,7 +397,7 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 
 void PD_ClearHPALTVariables(UINT8 portID)
 {
-	// release Hook power button, if it's press state.
+	/* release Hook power button, if it's press state. */
 	if (asHPALTDataS[portID].PD_HP_ALT_STATUS.field.HPALTMode
 			&& asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT)
 	{
@@ -436,7 +405,7 @@ void PD_ClearHPALTVariables(UINT8 portID)
 	}
 
 	asHPALTDataS[portID].PD_HP_HOOK_STATUS.byte = 0;
-	asHPALTDataS[portID].PD_HP_HOOK_STATE.byte = 0xCC; // Set IFX_HP_HOOK_PWR_LAST & IFX_HP_HOOK_PWRLED_LAST as HOOK_at_Reset
+	asHPALTDataS[portID].PD_HP_HOOK_STATE.byte = 0xCC;	/* Set IFX_HP_HOOK_PWR_LAST & IFX_HP_HOOK_PWRLED_LAST as HOOK_at_Reset */
 	asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.byte = 0;
 	asHPALTDataS[portID].TI_HP_ALT_MODE_MISC_PD.byte = 0;
 	asHPALTDataS[portID].PD_HP_ALT_MODE.byte = 0;
@@ -459,14 +428,16 @@ void Hook_SyncPWRLED_Status(UINT8 portID, UINT8 pwr_state)
 
 void PD_SetHOOKPWRConfig(UINT8 portID, UINT8 pwr_state)
 {
-	// [NOTE]
-	// Because that is called by PD_HPAltModeHandler(),
-	// using common variable to deal with by itself
-	// such as _PD_HP_HOOK_STATE_TEMP, _PD_HP_ALT_MODE_TEMP and PD_HP_ALT_MODE_WaitState_TEMP
+	/*
+	 * [NOTE]
+	 * Because that is called by PD_HPAltModeHandler(),
+	 * using common variable to deal with by itself
+	 * such as _PD_HP_HOOK_STATE_TEMP, _PD_HP_ALT_MODE_TEMP and PD_HP_ALT_MODE_WaitState_TEMP
+	 */
 	asHPALTDataS[portID].PD_HP_HOOK_STATE.field.PWRLED = pwr_state;
 	asHPALTDataS[portID].PD_HP_HOOK_STATE.field.PWR = pwr_state;
-	// --------------------------------------------------------------------
-	// Set HOOK's Power LED shall de-assert all before set desired behavior
+	/* --------------------------------------------------------------------
+	 * Set HOOK's Power LED shall de-assert all before set desired behavior */
 	asHPALTDataS[portID].PD_HP_ALT_MODE.field.HAM_FSM = HPALT_setVWIRE_PWRLED;
 	asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT = 0;
 	/* -------------------------------------------------------------------- */
@@ -484,62 +455,79 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 #endif
 	UINT8 bSuccess = FALSE;
 	UINT8 bDummyByte[1]= {0};
-	// -----------------------------------------------------------------------------------------
-	// -- Refer to VDMs - PD and VDM (Table 4-21) at page 119 of TPS65988_HostInterface_V0.96 --
-	// -----------------------------------------------------------------------------------------
+	UINT8 TI_wrVWire_MSG_CNT = 0x00;
+	UINT8 TI_VDMs_CMD2_CNT = 0x00;
+	/*
+	 * -----------------------------------------------------------------------------------------
+	 * -- Refer to VDMs - PD and VDM (Table 4-21) at page 119 of TPS65988_HostInterface_V0.96 --
+	 * -----------------------------------------------------------------------------------------
+	 */
 	UINT8 bIndex;
-	TI_wrVWire_MSG_CNT[portID] = bSize + 3;
-	TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+0] = TPS65988_REG_DATA2;
-	TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+1] = bSize + 1;
-	TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+2] = (bSize >> 2);	// Number of VDOs, One VDO has 4-byte data length bit[2:0] Max = 7
+
+	if (IS_MASK_CLEAR(asPDDataS[portID].Status1, PdCurDataRole))
+	{
+		return bSuccess;
+	}
+
+	if (!Chk_4CC_CMD_Empty_noWait(portID, TPS65988_REG_CMD2))
+	{
+		return bSuccess;
+	}
+
+	TI_wrVWire_MSG_CNT = bSize + 3;
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA2;
+	PD_I2C_Write_Buffer[1] = (bSize + 1);
+	PD_I2C_Write_Buffer[2] = (bSize >> 2);	/* Number of VDOs, One VDO has 4-byte data length bit[2:0] Max = 7 */
 
 	for (bIndex = 0; bIndex < bSize; bIndex++)
 	{
-		TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+ 3] = *(UINT8 *)(MSG + bIndex);
+		PD_I2C_Write_Buffer[bIndex + 3] = *(UINT8 *)(MSG + bIndex);
 	}
 
-	if ((TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+3]==0x13)&&(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+4]==0x81)&&
-			(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+5]==0xF0)&&(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+6]==0x03))
+	if ((PD_I2C_Write_Buffer[3] == 0x13)
+			&& (PD_I2C_Write_Buffer[4] == 0x81)
+			&& (PD_I2C_Write_Buffer[5] == 0xF0)
+			&& (PD_I2C_Write_Buffer[6] == 0x03))
 	{
-		//HPALT_GetVWire
-		if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT  == 1)
+		/* HPALT_GetVWire */
+		if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT == 1)
 		{
-			HPALT_VDMCmdTrig[portID]= 1;
+			HPALT_VDMCmdTrig[portID] = 1;
 		}
 	}
 
 	TIAlt_RamDebug(0xA1);
 	TIAlt_RamDebug(TPS65988_REG_DATA2);
 
-	for (DebugTest = 0 ; DebugTest < bSize+1 ; DebugTest++)
+	for (DebugTest = 0; DebugTest < bSize+1; DebugTest++)
 	{
-		TIAlt_RamDebug(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+DebugTest + 1]);
+		TIAlt_RamDebug(PD_I2C_Write_Buffer[DebugTest + 1]);
 	}
 
 	if (I2CCompatibleWrite2Read(SmPD_Ch, PDAddr[portID], \
-								TI_wrVWire_MSG_CNT[portID], &TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+0], \
+								TI_wrVWire_MSG_CNT, &PD_I2C_Write_Buffer[0], \
 								0, &bDummyByte[0]))
 	{
-		Chk_4CC_CMD_Empty(portID,TPS65988_REG_CMD2);
-		TI_VDMs_CMD2_CNT[portID] = 6;
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+0] = TPS65988_REG_CMD2;
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+1] = 4;
-		// VDMs
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+2] = 0x56; // 'V'
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+3] = 0x44; // 'D'
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+4] = 0x4D; // 'M'
-		TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+5] = 0x73; // 's'
+		//Chk_4CC_CMD_Empty(portID,TPS65988_REG_CMD2);
+		TI_VDMs_CMD2_CNT = 6;
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD2;
+		PD_I2C_Write_Buffer[1] = 4;
+		/* VDMs */
+		PD_I2C_Write_Buffer[2] = 0x56;	/* V */
+		PD_I2C_Write_Buffer[3] = 0x44;	/* D */
+		PD_I2C_Write_Buffer[4] = 0x4D;	/* M */
+		PD_I2C_Write_Buffer[5] = 0x73;	/* s */
 
 		if (I2CCompatibleWrite2Read(SmPD_Ch, PDAddr[portID], \
-									TI_VDMs_CMD2_CNT[portID], &TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+0], \
+									TI_VDMs_CMD2_CNT, &PD_I2C_Write_Buffer[0], \
 									0, &bDummyByte[0]))
 		{
 			TIAlt_RamDebug(0xA2);
 			TIAlt_RamDebug(TPS65988_REG_CMD2);
 
-			for (DebugTest = 0 ; DebugTest < 4 ; DebugTest++)
+			for (DebugTest = 0; DebugTest < 4; DebugTest++)
 			{
-				TIAlt_RamDebug(TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+DebugTest + 2]);
+				TIAlt_RamDebug(PD_I2C_Write_Buffer[DebugTest + 2]);
 			}
 
 			bSuccess = TRUE;
@@ -560,18 +548,20 @@ void TiPDHPAltModeHandler(UINT8 portID)
 
 	if (HPALT_VDMCmdWait[portID])
 	{
-		//Wait VDM cmd recievd data (WA)
-		HPALT_VDMCmdWait[portID] --;
+		/* Wait VDM cmd recievd data (WA) */
+		HPALT_VDMCmdWait[portID]--;
 		return;
 	}
 
 	if ((!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered)
 			|| IS_MASK_SET(asPDDataS[portID].Status0, PdStopService)
-			|| (portID == PD_Port1 && u8PD1_IRQ_Debounce != 0)
-			|| (portID == PD_Port2 && u8PD2_IRQ_Debounce != 0)
-			|| asPDDataS[portID].SVID != HP_SVID)
+			|| ((portID == PD_Port1) && (u8PD1_IRQ_Debounce != 0))
+#if (PD_PortAll >= 2)
+			|| ((portID == PD_Port2) && (u8PD2_IRQ_Debounce != 0))
+#endif
+			|| (asPDDataS[portID].SVID != HP_SVID))
 	{
-		// Port 1 is busy or invalided
+		/* Port 1/2 is busy or invalided */
 		return;
 	}
 
@@ -599,20 +589,28 @@ void TiPDHPAltModeHandler(UINT8 portID)
 								(UINT8 *)&HPALT_SetConfig[portID][0], \
 								sizeof(HPALT_SetConfig[0])))
 		{
-			// HPALT_SetConfig is success
+			/* HPALT_SetConfig is success */
 			switch (u8System_Pwr_State)
 			{
 			case SYSTEM_S0:
-				PD_SetHOOKPWRConfig(portID,HOOK_at_S0);
+				if (!u8HOST_CS_FLAG)
+				{
+					PD_SetHOOKPWRConfig(portID, HOOK_at_S0);
+				}
+				else
+				{
+					PD_SetHOOKPWRConfig(portID, HOOK_at_S3);
+				}
+
 				break;
 
 			case SYSTEM_S3:
-				PD_SetHOOKPWRConfig(portID,HOOK_at_S3);
+				PD_SetHOOKPWRConfig(portID, HOOK_at_S3);
 				break;
 
 			case SYSTEM_S4:
 			case SYSTEM_S5:
-				PD_SetHOOKPWRConfig(portID,HOOK_at_S4S5);
+				PD_SetHOOKPWRConfig(portID, HOOK_at_S4S5);
 				break;
 			}
 		}
@@ -637,9 +635,17 @@ void TiPDHPAltModeHandler(UINT8 portID)
 				switch (asHPALTDataS[portID].PD_HP_HOOK_STATE.field.PWRLED)
 				{
 				case HOOK_at_S4S5:
-					if (PD_HPALT_SetVDMsBuf(portID, \
-											(UINT8 *)&HPALT_SetVWire_PWRLED_Off[0], \
-											sizeof(HPALT_SetVWire_PWRLED_Off)))
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
 					{
 						bSuccess = TRUE;
 					}
@@ -653,14 +659,49 @@ void TiPDHPAltModeHandler(UINT8 portID)
 				case HOOK_at_S3:
 #if (HP_S3_PWRLED_DIM)
 #if (S3_PWRLED_BREATH_SUPPORT)
-					if (PD_HPALT_SetVDMsBuf(portID, \
-											(UINT8 *)&HPALT_SetVWire_PWRLED_Breath[0], \
-											sizeof(HPALT_SetVWire_PWRLED_Breath)))
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Breath[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Breath)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+
 #else
-					if (PD_HPALT_SetVDMsBuf(portID \
-											(UINT8 *)&HPALT_SetVWire_PWRLED_Blink[0], \
-											sizeof(HPALT_SetVWire_PWRLED_Blink)))
+
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Blink[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Blink)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+
 #endif
+
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
 					{
 						bSuccess = TRUE;
 					}
@@ -673,9 +714,26 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					break;
 
 				case HOOK_at_S0:
-					if (PD_HPALT_SetVDMsBuf(portID, \
-											(UINT8 *)&HPALT_SetVWire_PWRLED_On[0], \
-											sizeof(HPALT_SetVWire_PWRLED_On)))
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_On[0], \
+												sizeof(HPALT_SetVWire_PWRLED_On)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
 					{
 						bSuccess = TRUE;
 					}
@@ -716,9 +774,9 @@ void PD_HPAltPwrBtnHandler(UINT8 portID)
 				asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.DURATION++;
 				DURATION_Temp = (asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.DURATION & 0x7F);
 
-				if ((DURATION_Temp %10) == 0) // indeed polling about 1 sec.
+				if ((DURATION_Temp % 10) == 0)	/* indeed polling about 1 sec. */
 				{
-					// Redetect hook's power button
+					/* Redetect hook's power button */
 					PD_GetVID_OTHER_VDM(portID);
 				}
 			}
@@ -736,17 +794,17 @@ void PD_HPAltPwrBtnHandler(UINT8 portID)
  */
 UINT8 TiPDGetPowerButtonPressed(void)
 {
-	UINT8 power_button_pressed=FALSE, u8_pd_port;
+	UINT8 power_button_pressed = FALSE, u8_pd_port;
 
 	if (System_Pd_type != TI_PD)
 	{
 		return  power_button_pressed;
 	}
 
-	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
-		if (asHPALTDataS[u8_pd_port].PD_HP_ALT_STATUS.field.HPALTMode &&
-				asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed)
+		if (asHPALTDataS[u8_pd_port].PD_HP_ALT_STATUS.field.HPALTMode
+				&& asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed)
 		{
 			/* Hook's power button has been pressed */
 			power_button_pressed = TRUE;
@@ -765,11 +823,11 @@ void TiPDSetPowerButtonRelease(void)
 		return;
 	}
 
-	for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		asHPALTDataS[u8_pd_port].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed = 0;
 	}
 }
 #else
 const unsigned char TiALTPD[]  = "NoTiALT";
-#endif /* HP_ALT_MODE_SUPPORT */
+#endif
