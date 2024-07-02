@@ -2315,9 +2315,15 @@ typedef struct _PD_Data
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8PD_RomLess_Proc		    ECMEM_U8(OEMRAM8+0xBD)
-#define PD_HasSPI                   BIT0
-#define PD_PatchOk                  BIT6
-#define PD_PatchFail                BIT7
+#define PD_HasSPI					BIT0
+#define PD2_HasSPI					BIT1
+#define PD_Patching					BIT2
+#define PD2_Patching				BIT3
+#define PD_PatchOk					BIT4
+#define PD2_PatchOk					BIT5
+#define PD_PatchFail				BIT6
+#define PD2_PatchFail				BIT7
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 //#define PD1BC12_STS_BK			ECMEM_U8(OEMRAM8+0xBE)
@@ -3024,7 +3030,7 @@ typedef struct _T_HP_ALT_DATA_
 			FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
 			FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
 			FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
-			FIELD RESERVE:          3; /* bit[5:7] */
+			FIELD LED_VDO_CNT:      3; /* bit[5:7] */
 		} field;
 	} PD_HP_HOOK_STATUS;		/* BYTE 0x04 */
 
@@ -4247,38 +4253,35 @@ typedef struct _FAN_ERROR_LOG
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
 #if (TYPEC_PD_TYPE & TI_PD)
-#if (HP_ALT_MODE_SUPPORT)
+#define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
+#define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-typedef struct _TiPD_Data
+/* Free 0x17A2 ~ 0x17AF */
+
+typedef struct _TiPDMisc_Data
 {
-	UINT8 u8VW_MSG_Count[2];        	/* [0xA1:0xA0] - TI_wrVWire_MSG_CNT[2] */
-	UINT8 u8VW_MSG_Buf[64];         	/* [0xE1:0xA2] - TI_wrVWire_MSG[2][32] */
-	UINT8 u8VDMs_Cmd2_Count[2];     	/* [0xE3:0xE2] - TI_VDMs_CMD2_CNT[2] */
-	UINT8 u8VDMs_Cmd2[12];          	/* [0xEF:0xE4] - TI_VDMs_CMD2[2][6] */
-	UINT8 u8ti_4ccc_cmd_wait[2];		/* [0xF1:0xF0] - TI_VDMs_CMD2[2] */
-	UINT8 u8ti_4ccc_cmd_wait_cnt[2];	/* [0xF3:0xF2] - TI_VDMs_CMD2[2] */
-	UINT8 PD_SRDY_Retry[2];				/* [0xF5:0xF4] - TI_VDMs_CMD2[2] */
-	UINT8 PD_SRDY_Wait_Cnt[2];			/* [0xF7:0xF6] - TI_VDMs_CMD2[2] */
-} U_TiPD_Data;
-#define uTiPD_Data              	(*((U_TiPD_Data *)(OEMRAM17+0xA0)))
+	UINT8 u8TI_SRDY_Retry_Cnt[2];       /* [0xB1:0xB0] - TI_SRDY_Retry_Cnt[2]	*/
+	UINT8 u8TI_SRDY_Retry_Delay[2];     /* [0xB3:0xB2] - TI_SRDY_Retry_Delay[2]	*/
+	UINT8 u8TI_PS_Rdy_En_Dly[2];        /* [0xB5:0xB4] - TI_PS_Rdy_En_Dly[2]	*/
+	UINT8 u8TI_SetPwrRdy_WA[2];         /* [0xB7:0xB6] - TI_SetPwrRdy_WA[2]		*/
+	UINT8 u8TI_SetPwrRdy_Dbg[2];        /* [0xB9:0xB8] - TI_SetPwrRdy_Dbg[2]	*/
+} U_TiPDMisc_Data;
+#define uTiPDMisc_Data              (*((U_TiPDMisc_Data *)(OEMRAM17+0xB0)))
 
-#define TI_wrVWire_MSG_Len			32
-#define TI_VDMs_CMD2_Len			6
-#define TI_wrVWire_MSG_CNT 			uTiPD_Data.u8VW_MSG_Count
-#define TI_wrVWire_MSG 				uTiPD_Data.u8VW_MSG_Buf
-#define TI_VDMs_CMD2_CNT   			uTiPD_Data.u8VDMs_Cmd2_Count
-#define TI_VDMs_CMD2    			uTiPD_Data.u8VDMs_Cmd2
-#define ti_4ccc_cmd_wait			uTiPD_Data.u8ti_4ccc_cmd_wait
-#define ti_4ccc_cmd_wait_cnt 		uTiPD_Data.u8ti_4ccc_cmd_wait_cnt
+#define TI_SRDY_Retry_Cnt           uTiPDMisc_Data.u8TI_SRDY_Retry_Cnt		/* PD_SRDY_Retry */
+#define Default_SDRY_Retry_Cnt		5
 
-#define ucsi_cmd_wait				BIT0
-#define cmd_fail					BIT5
-#define cmd_timeout					BIT6
-#define cmd_ok						BIT7
+#define TI_SRDY_Retry_Delay         uTiPDMisc_Data.u8TI_SRDY_Retry_Delay	/* PD_SRDY_Wait_Cnt */
+#define TI_PS_Rdy_En_Dly            uTiPDMisc_Data.u8TI_PS_Rdy_En_Dly		/* ti_ps_rdy_wait */
+#define TI_PS_Rdy_To_Set_Path_Dly	5		/* Delay 50ms */
+#define TI_SetPwrRdy_WA             uTiPDMisc_Data.u8TI_SetPwrRdy_WA		/* ti_set_pwr_ready_wa */
+#define TI_ReConnect_Retry          1
+#define TI_SetPwrRdy_Dbg            uTiPDMisc_Data.u8TI_SetPwrRdy_Dbg		/* ti_set_pwr_ready_debug_log */
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#endif /* (HP_ALT_MODE_SUPPORT) */
+
+
 #endif /* (TYPEC_PD_TYPE & TI_PD) */
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 /* Free 0x17F8 ~ 0x17FF */

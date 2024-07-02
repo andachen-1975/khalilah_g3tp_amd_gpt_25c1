@@ -10,7 +10,7 @@
 #define _UCSI_COMMON_DEF_H_
 
 #if (UCSI_SUPPORT)
-#if (PD_PortAll>1)
+#if (PD_PortAll > 1)
 	#define PPM_NUM_CONNECTORS		PD_PortAll
 #else
 	#define PPM_NUM_CONNECTORS		1
@@ -22,7 +22,7 @@ typedef struct _T_UCSI_DATA_
 {
 	/* BCD version of the UCSI Spec.(PPM->OPM) */
 	//WORD u16Version;			// 0x00 - 0x01
-	BYTE ucsiversion[2];			// 0x00 - 0x01
+	BYTE ucsiversion[2];		// 0x00 - 0x01
 	WORD u16Reserved;			// 0x02 - 0x03
 
 	/* USB Type-C Command Status & Connector Change Indication(PPM->OPM) */
@@ -31,32 +31,32 @@ typedef struct _T_UCSI_DATA_
 		BYTE byte[4];
 		struct
 		{
-			FIELD b1Reserved: 1;		//00: Reserved(1)
-			FIELD b7CCI: 7;			//01: Connector Change Indicator(7)
-			FIELD b8DataLen: 8;		//08: Data Length(8)
-			FIELD b8Reserved: 8;		//16: Reserved(8)
-			FIELD b24Reserved: 1;		//24: Reserved(1)
-			FIELD b1IdrNotSupported: 1;	//25: Not Supported Indicator(1)
+			FIELD b1Reserved: 1;			//00: Reserved(1)
+			FIELD b7CCI: 7;					//01: Connector Change Indicator(7)
+			FIELD b8DataLen: 8;				//08: Data Length(8)
+			FIELD b8Reserved: 8;			//16: Reserved(8)
+			FIELD b24Reserved: 1;			//24: Reserved(1)
+			FIELD b1IdrNotSupported: 1;		//25: Not Supported Indicator(1)
 			FIELD b1IdrCancelCompleted: 1;	//26: Cancel Completed Indicator(1)
 			FIELD b1IdrResetCompleted: 1;	//27: Reset Completed Indicator(1)
-			FIELD b1IdrBusy: 1;		//28: Busy Indicator(1)
-			FIELD b1IdrAckCmd: 1;		//29: Ack Cmd Indicator(1)
-			FIELD b1IdrError: 1;		//30: Error Indicator(1)
-			FIELD b1IdrCmdCompleted: 1;	//31: Cmd Completed Indicator(1)
+			FIELD b1IdrBusy: 1;				//28: Busy Indicator(1)
+			FIELD b1IdrAckCmd: 1;			//29: Ack Cmd Indicator(1)
+			FIELD b1IdrError: 1;			//30: Error Indicator(1)
+			FIELD b1IdrCmdCompleted: 1;		//31: Cmd Completed Indicator(1)
 		} field;
 	} unCCI;
-
 
 	/* USB Type-C Control(OPM->PPM) */
 	struct
 	{
-		BYTE u8Cmd;		//Command
+		BYTE u8Cmd;			//Command
 		BYTE u8DataLen;		//Data Length
 		BYTE pCmdSpec[6];	//Command Specific
 	} stControl;
 
 	/* USB Type-C Message In(PPM->OPM) */
 	BYTE pMsgIn[16];
+
 	/* USB Type-C Message Out(OPM->PPM) */
 	BYTE pMsgOut[16];
 } T_UCSI_DATA, *P_UCSI_DATA;
@@ -109,12 +109,12 @@ typedef struct T_CONNECTOR_STATUS
 			FIELD b8PartnerFlag_Reserve: 5;
 			FIELD b3PartnerType: 3;
 		} field;
-	} MessageIn_2;			// 0x02 - 0x03
+	} MessageIn_2;				// 0x02 - 0x03
 
-	BYTE u8RequestDataObj0; 	// 0x04
-	BYTE u8RequestDataObj1;	// 0x05
-	BYTE u8RequestDataObj2; 	// 0x06
-	BYTE u8RequestDataObj3;	// 0x07
+	BYTE u8RequestDataObj0;		// 0x04
+	BYTE u8RequestDataObj1;		// 0x05
+	BYTE u8RequestDataObj2;		// 0x06
+	BYTE u8RequestDataObj3;		// 0x07
 
 	union
 	{
@@ -125,7 +125,7 @@ typedef struct T_CONNECTOR_STATUS
 			FIELD b4PvdrCapLimitReason: 4;
 			FIELD b2Reserved: 2;
 		} field;
-	} MessageIn_7;			// 0x08
+	} MessageIn_7;				// 0x08
 
 } T_CONNECTOR_STATUS, *P_CONNECTOR_STATUS;
 
@@ -141,8 +141,6 @@ typedef struct T_GET_PDOS
 	BYTE SourceCapType: 2;
 } T_GET_PDOS, *P_GET_PDOS;
 
-
-
 typedef struct T_GET_PDOS_STATUS
 {
 	BYTE PDO[4];
@@ -150,8 +148,6 @@ typedef struct T_GET_PDOS_STATUS
 	BYTE PDO2[4];
 	BYTE PDO3[4];
 } T_GET_PDOS_STATUS, *P_GET_PDOS_STATUS;
-
-
 
 enum PPM_STATE
 {
@@ -174,10 +170,8 @@ enum PPM_STATE
 
 typedef union _typec_port_status_
 {
-	// 0xDA0 begin
-
 	//WORD word;
-	BYTE status_data[7]; //@0x0F~0x15
+	BYTE status_data[7];				/* [15:0F] */
 	struct
 	{
 		FIELD b3PowerOpMode: 3;
@@ -188,16 +182,16 @@ typedef union _typec_port_status_
 		//FIELD b8PartnerFlag_Reserve: 5;
 		//FIELD b3PartnerType: 3;		   //[0x10]
 
-		FIELD b3PartnerType: 3;		//[0x0F]
-		FIELD b8PartnerFlag: 8;   	//[0x10]
+		FIELD b3PartnerType: 3;			/* [0x0F] */
+		FIELD b8PartnerFlag: 8;			/* [0x10] */
 
-		FIELD RDO0: 8;
-		FIELD RDO1: 8;
-		FIELD RDO2: 8;
-		FIELD RDO3: 8;				  //[0x14]
+		FIELD RDO0: 8;					/* [0x11] */
+		FIELD RDO1: 8;					/* [0x12] */
+		FIELD RDO2: 8;					/* [0x13] */
+		FIELD RDO3: 8;					/* [0x14] */
 		FIELD batterychargingstatus: 2;
 		FIELD providecaplimitreason: 4;
-		FIELD reserve: 2;
+		FIELD reserve: 2;				/* [0x15] */
 	} field;
 } typec_port_status_data;
 #endif
@@ -212,18 +206,19 @@ typedef struct _UCSI_Data
 	UINT8   u8MGO_Buf[16];     		/* [FF:F0] - (It shall be fixed at this address for BIOS/PPM access) */
 } U_UCSI_Data;
 
+//#pragma pack(1)
 typedef struct _T_PPM_HANDLE_
 {
-	P_UCSI_DATA pUCSI;				/* [0x0D31:0x0D30] - */
-	BYTE con_num;					/* [0x0D32] - */
-	WORD u32CmdTimeout;				/* [0x0D34:0x0D33] - */
-	BYTE E0cmd;						/* [0x0D35] */
-	WORD u16NotifyMask;				/* [0x0D37:0x0D36] - */
-	WORD u16ErrorInfo;				/* [0x0D39:0x0D38] - */
-	BYTE u8State;					/* [0x0D3A] - */
-	BYTE u8finistateCmd;			/* [0x0D3B] - */
-	BYTE u8finistate_step;			/* [0x0D3C] - */
-	WORD u16Event[PPM_NUM_CONNECTORS];	/* [0x0D3E:0x0D3D]/[0x0D40:0x0D3D] - */
+	P_UCSI_DATA pUCSI;							/* [0x0D33:0x0D30] - */
+	BYTE con_num;								/* [0x0D34]/[0x0D35:0x0D34] for data alignment - */
+	WORD u32CmdTimeout;							/* [0x0D37:0x0D36] - */
+	BYTE E0cmd;									/* [0x0D38]/[0x0D39:0x0D38] for data alignment - */
+	WORD u16NotifyMask;							/* [0x0D3B:0x0D3A] - */
+	WORD u16ErrorInfo;							/* [0x0D3D:0x0D3C] - */
+	BYTE u8State;								/* [0x0D3E] - */
+	BYTE u8finistateCmd;						/* [0x0D3F] - */
+	BYTE u8finistate_step;						/* [0x0D40]/[0x0D41:0x0D40] for data alignment - */
+	WORD u16Event[PPM_NUM_CONNECTORS];			/* [0x0D43:0x0D42] - 1port */ /* [0x0D43:0x0D42]/[0x0D45:0x0D44] - 2port */
 
 #if (TYPEC_PD_TYPE & RTK_PD)
 	typec_port_status_data uECevent_Port[PPM_NUM_CONNECTORS];	/* [0x0D45:0x0D3F]/[0x0D4E:0x0D41] - */
@@ -238,8 +233,8 @@ typedef struct _T_PPM_HANDLE_
 #endif
 
 #if (TYPEC_PD_TYPE & TI_PD)
-	BYTE u8ProcessCmd;
-	BYTE u8ProcessCmd_step;
+	BYTE u8ProcessCmd;							/* [0x0D44] - 1port */ /* [0x0D46] - 2port */
+	BYTE u8ProcessCmd_step;						/* [0x0D45] - 1port */ /* [0x0D47] - 2port*/
 	union
 	{
 		WORD word;
@@ -252,7 +247,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD b8PartnerFlag_Reserve: 5;
 			FIELD b3PartnerType: 3;
 		} field;
-	} u16ECevent_Port[PPM_NUM_CONNECTORS];		// 0x12 -  0x15
+	} u16ECevent_Port[PPM_NUM_CONNECTORS];		/* [0x0D47:0x0D46] - 1port */ /* [0x0D49:0x0D48]/[0x0D4B:0x0D4A] - 2port */
 
 	union
 	{
@@ -263,7 +258,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD cam_mode_change: 1;
 			FIELD b2BatteryChargingStatus: 2;
 		} field;
-	} u8ECevent1_Port[PPM_NUM_CONNECTORS];		// 0x16 -  0x17
+	} u8ECevent1_Port[PPM_NUM_CONNECTORS];		/* [0x0D48]/[0x0D49:0x0D48] for align - 1port*/ /* [0x0D4C]/[0x0D4D] - 2port */
 
 	union
 	{
@@ -277,7 +272,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD b8PartnerFlag_Reserve: 5;
 			FIELD b3PartnerType: 3;
 		} field;
-	} u16ECevent_Port_last[PPM_NUM_CONNECTORS]; // 0x18 -  0x1B
+	} u16ECevent_Port_last[PPM_NUM_CONNECTORS]; /* [0x0D4B:0x0D4A] - 1port */ /* [0x0D4F:0x0D4E]/[0x0D51:0x0D50] - 2port */
 
 	union
 	{
@@ -288,16 +283,18 @@ typedef struct _T_PPM_HANDLE_
 			FIELD cam_mode_change: 1;
 			FIELD b2BatteryChargingStatus: 2;
 		} field;
-	} u8ECevent1_Port_last[PPM_NUM_CONNECTORS]; // 0x1C -  0x1D
+	} u8ECevent1_Port_last[PPM_NUM_CONNECTORS];	/* [0x0D4C] - 1port*/ /* [0x0D52]/[0x0D53] - 2port */
 
 	struct
 	{
-		BYTE Notify_PDO[4];  // 4 bytes - PDO	// 0x1E-  0x21
-		BYTE Notify_RDO[4];  // 4 bytes - RDO	// 0x22-  0x25
-	} u16EC_P_RDO[PPM_NUM_CONNECTORS];			// 0x1E - 0x2D	 16 bytes
+		BYTE Notify_PDO[4];  // 4 bytes - PDO	/* [0x0D50:0x0D4D] - 1port */ /* [0x0D57:0x0D54]/[0x0D5F:0x0D5C] - 2port */
+		BYTE Notify_RDO[4];  // 4 bytes - RDO	/* [0x0D54:0x0D51] - 1port */ /* [0x0D5B:0x0D58]/[0x0D63:0x0D60] - 2port */
+	} u16EC_P_RDO[PPM_NUM_CONNECTORS];
 #endif
 
-} T_PPM_HANDLE, *P_PPM_HANDLE;
+	//} T_PPM_HANDLE, *P_PPM_HANDLE;
+} T_PPM_HANDLE;
+
 
 
 enum _POWER_OPERATION_MODE_
@@ -310,7 +307,6 @@ enum _POWER_OPERATION_MODE_
 	PWR_TYPEC_3A
 };
 
-// -
 enum _USB_OPERATION_MODE_ROLE_
 {
 	USB_OP_DFP = 0,
@@ -342,7 +338,6 @@ enum _CONNECTOR_PARTNER_TYPE_
 	TYPE_DEBUG_ACCESSORY,
 	TYPE_AUDIO_ADAPTER_ACCESSORY
 };
-
 
 enum _typec_power_operation_value_
 {
@@ -401,45 +396,44 @@ enum _typec_battery_charging_status_
 // Command: Table A-1
 enum _ucsi_cmd_
 {
-	CMD_RESERVED,			// 0x00
-	CMD_PPM_RESET,			// 0x01 //Required
-	CMD_CANCEL,			// 0x02 //R
-	CMD_CONNECTOR_RESET,		// 0x03 //R
-	CMD_ACK_CC_CI,			// 0x04 //R
-	CMD_SET_NOTIFICATION_ENABLE,	// 0x05 //R
-	CMD_GET_CAPABILITY,		// 0x06 //R
-	CMD_GET_CONNECTOR_CAPABILITY,	// 0x07 //R
-	CMD_SET_UOM,			// 0x08 //Optional
-	CMD_SET_UOR,			// 0x09 //R
-	CMD_SET_PDM,			// 0x0A //O
-	CMD_SET_PDR,			// 0x0B //R
-	CMD_GET_ALTERNATE_MODES,	// 0x0C //O
-	CMD_GET_CAM_SUPPORTED,		// 0x0D //O
-	CMD_GET_CURRENT_CAM,		// 0x0E //O
-	CMD_SET_NEW_CAM,		// 0x0F //O
-	CMD_GET_PDOS,			// 0x10 //O
-	CMD_GET_CABLE_PROPERTY,		// 0x11 //O
-	CMD_GET_CONNECTOR_STATUS,	// 0x12 //R
-	CMD_GET_ERROR_STATUS,		// 0x13 //R
-	CMD_MAX_IDX			// 0x14
+	CMD_RESERVED,					// 0x00
+	CMD_PPM_RESET,                  // 0x01 //Required
+	CMD_CANCEL,                     // 0x02 //R
+	CMD_CONNECTOR_RESET,            // 0x03 //R
+	CMD_ACK_CC_CI,                  // 0x04 //R
+	CMD_SET_NOTIFICATION_ENABLE,    // 0x05 //R
+	CMD_GET_CAPABILITY,             // 0x06 //R
+	CMD_GET_CONNECTOR_CAPABILITY,   // 0x07 //R
+	CMD_SET_UOM,                    // 0x08 //Optional
+	CMD_SET_UOR,                    // 0x09 //R
+	CMD_SET_PDM,                    // 0x0A //O
+	CMD_SET_PDR,                    // 0x0B //R
+	CMD_GET_ALTERNATE_MODES,        // 0x0C //O
+	CMD_GET_CAM_SUPPORTED,          // 0x0D //O
+	CMD_GET_CURRENT_CAM,            // 0x0E //O
+	CMD_SET_NEW_CAM,                // 0x0F //O
+	CMD_GET_PDOS,                   // 0x10 //O
+	CMD_GET_CABLE_PROPERTY,         // 0x11 //O
+	CMD_GET_CONNECTOR_STATUS,       // 0x12 //R
+	CMD_GET_ERROR_STATUS,           // 0x13 //R
+	CMD_MAX_IDX                     // 0x14
 };
 
 // Parameter values: Table A-2
-#define UCSI_VERSION				0x0100 //v1.0
-#define UCSI_MAX_DATA_LENGTH			0x10
-#define UCSI_MAX_NUM_ALT_MODE			0x80
+#define UCSI_VERSION				        0x0100 //v1.0
+#define UCSI_MAX_DATA_LENGTH			    0x10
+#define UCSI_MAX_NUM_ALT_MODE			    0x80
 #define UCSI_MIN_TIME_TO_RESPOND_WITH_BUSY	0x0A
 #define UCSI_GET_ERROR_STATUS_DATA_LENGTH	0x10
 
-
 // Indicator: Table 3-2
-#define IDR_NOT_SUPPORTED               BIT1
-#define IDR_CANCEL_COMPLETED            BIT2
-#define IDR_RESET_COMPLETED             BIT3
-#define IDR_BUSY                        BIT4
-#define IDR_ACK_CMD                     BIT5
-#define IDR_ERROR                       BIT6
-#define IDR_CMD_COMPLETED               BIT7
+#define IDR_NOT_SUPPORTED                   BIT1
+#define IDR_CANCEL_COMPLETED                BIT2
+#define IDR_RESET_COMPLETED                 BIT3
+#define IDR_BUSY                            BIT4
+#define IDR_ACK_CMD                         BIT5
+#define IDR_ERROR                           BIT6
+#define IDR_CMD_COMPLETED                   BIT7
 
 // Notification: Table 4-9
 #define NT_CMD_COMPLETED                    BIT0  //Required
@@ -516,7 +510,5 @@ enum _ucsi_cmd_
 
 
 #endif
-
-
 #endif
 
