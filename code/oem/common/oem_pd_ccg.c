@@ -3979,10 +3979,7 @@ void IfxT500msTask(void)
 
 void IfxPDPowerOnInit(void)
 {
-	if (System_Pd_type == IFX_PD)
-	{
-		u8PD_Init_Timer = 20;
-	}
+	u8PD_Init_Timer = 20;
 }
 
 #endif
