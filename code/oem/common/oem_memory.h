@@ -1362,10 +1362,10 @@ typedef struct _BAT_Type_Data
 #define MODS_Running				BIT1	/* 1: MODS_Running */
 #define MODS_Error_CHK				BIT2	/* 1: MODS_Error_CHK */
 #if (PLATFORM_ID == AMD_PLATFORM)
-	#define F_APU_MPL					BIT4
-	#define F_AmdInZ8					BIT5	/* 1: AMD in Z8 */
-	#define bWarm_Boot					BIT6
-	#define bCold_Boot					BIT7
+	#define F_APU_MPL				BIT4
+	#define F_AmdInZ8				BIT5	/* 1: AMD in Z8 */
+	#define bWarm_Boot				BIT6
+	#define bCold_Boot				BIT7
 #endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
@@ -1931,10 +1931,12 @@ typedef struct _PECI_Stress
  */
 typedef struct _Shutdown_Code
 {
-	UINT8 u8Data_Buf[8];        	/* [0xBF:0xB0] - shutdown code array */
+	UINT8 u8Data_Buf[8];        	/* [0xB7:0xB0] - shutdown code array */
+	UINT8 u8Rtc_Data_Buf[8];       	/* [0xBF:0xB8] - RTC shutdown code array */
 } U_Shutdown_Code;
 #define uShutdown_Code          	(*((U_Shutdown_Code *)(OEMRAM5+0xB0)))	/* (app) shutdown code */
 #define	ShutDnArray					uShutdown_Code.u8Data_Buf
+#define RTC_Shutdown_Code			uShutdown_Code.u8Rtc_Data_Buf
 #define ShutdownArraySize			8
 
 /* ### 0x05C0 - 0x05CF ###

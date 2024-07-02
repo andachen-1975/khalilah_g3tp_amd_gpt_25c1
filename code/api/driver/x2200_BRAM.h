@@ -5,8 +5,19 @@
  */
 #if EC_Chip_IT513xx //{
 
-	#define En_flash_access     ECReg(EC_Register_Base_Address+0x2230)
-	#define En_flash_access1    ECReg(EC_Register_Base_Address+0x2231)
+	#define En_flash_access     	ECReg(EC_Register_Base_Address+0x2230)
+	#define En_flash_access1    	ECReg(EC_Register_Base_Address+0x2231)
+
+	#define BRAM0					ECReg_Ptr(EC_Register_Base_Address+0x2240)
+	/*
+	* BRAM0[07:00] (0x2240) : shutdown code backup
+	* BRAM0[1F:10] (0x2250) : USBCHG
+	* BRAM0[2F:20] (0x2260) :
+	* BRAM0[3F:30] (0x2270) :
+	*/
+	#define SHUTDOWM_BASE		0x00
+	#define BRAM_USBCHG_EN_IDX	0x10
+
 
 	#define BSRAM			ECReg_Ptr(EC_Register_Base_Address+0x2270)
 	#define	BSRAM80			ECReg(EC_Register_Base_Address+0x2280)

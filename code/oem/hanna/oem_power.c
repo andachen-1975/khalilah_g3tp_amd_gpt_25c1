@@ -2338,6 +2338,8 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 	{
 		SET_MASK(u8PowerSeq_Flag, Turn_Off_PCH_Power);
 	}
+
+	StoreBramSetting();
 }
 
 /*

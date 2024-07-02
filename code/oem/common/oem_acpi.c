@@ -1548,11 +1548,15 @@ void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
 	for (i = 7; i > 0; i--)
 	{
 		ShutDnArray[i] = ShutDnArray[i-1];
+		/* update shutdown code to RTC RAM */
+		BRAM0[SHUTDOWM_BASE+i] = BRAM0[SHUTDOWM_BASE+i-1];
 	}
 
 	ShutDnArray[0] = ShutDnID;
 	u8SHUTDOWN_CAUSE = ShutDnID;
 	u8ShutDown_Cause1 = ShutDnID;
+	/* update shutdown code to RTC RAM */
+	BRAM0[SHUTDOWM_BASE] = ShutDnID;
 }
 
 /*

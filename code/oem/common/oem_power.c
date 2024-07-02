@@ -1672,7 +1672,7 @@ UINT8 S5_S0Variable(void)
 	oem_pd_S5ToS0();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	SET_MASK(u8System_Flag3,bCold_Boot);
+	SET_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 #endif
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_EC);
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Seq);
@@ -1831,7 +1831,7 @@ void OEM_S0_SXCommVar(void)
 	u8BAT1_ALERT_MSG = 0;
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	CLEAR_MASK(u8System_Flag3,bCold_Boot);
+	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 #endif
 }
 
@@ -2370,6 +2370,8 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 	{
 		SET_MASK(u8PowerSeq_Flag, Turn_Off_PCH_Power);
 	}
+
+	StoreBramSetting();
 }
 
 /*

@@ -364,6 +364,7 @@ void OemFWInitialize(void)
 	}
 	else
 	{
+		ReloadBramShutdownCode();
 #if (HP_PWRBTN_RESET_RTC)
 
 		if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
@@ -620,6 +621,7 @@ void InitOemVariable(void)
 	u8Fan1_Max_Speed = 60;
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
 	u8Fan2_Max_Speed = 60;
+	ReloadBramSetting();
 	/* Default use thermistor trip to load to fan table */
 	u8Thermal_Id = Use_Thermistor;
 	InitThermalTable1();
@@ -724,5 +726,60 @@ void Init_PC_Beep_Freq(void)
 	PCSSGH = 0x5A;				/* Select Channel 6 to F[C4] */
 }
 #endif
+
+/*
+ * Load shutdown code from RTC to SRAM
+ */
+void ReloadBramShutdownCode(void)
+{
+	BYTE i;
+
+	for (i=0; i<8; i++)
+	{
+		RTC_Shutdown_Code[i]= BRAM0[SHUTDOWM_BASE+i];
+	}
+}
+
+void ReloadBramSetting(void)
+{
+#if (EC_USB_CHARGER)
+	UINT8 usbchg_en = BRAM0[BRAM_USBCHG_EN_IDX];
+
+	switch (usbchg_en)
+	{
+	case 1:
+		SET_MASK(u8SYS_MODEL, usb_charge_en);
+		break;
+
+	case 0:
+		CLEAR_MASK(u8SYS_MODEL, usb_charge_en);
+		break;
+
+	default:
+		/* default enable USB charging.	*/
+		SET_MASK(u8SYS_MODEL, usb_charge_en);
+		BRAM0[BRAM_USBCHG_EN_IDX]=0x01;
+		break;
+	}
+
+#endif
+}
+
+void StoreBramSetting(void)
+{
+#if (EC_USB_CHARGER)
+
+	if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
+	{
+		BRAM0[BRAM_USBCHG_EN_IDX] = 0x01;
+	}
+	else
+	{
+		BRAM0[BRAM_USBCHG_EN_IDX] = 0x00;
+	}
+
+#endif
+}
+
 /*-----------------------------------------------------------------------------
  * End of OEM_INIT.C */

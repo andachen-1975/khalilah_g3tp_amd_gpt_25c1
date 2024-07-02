@@ -1694,7 +1694,6 @@ void CheckEtKeystm(uKEY key)
 void service_scan(void)
 {
 	BYTE scan_activity;
-
 	/*
 	 * For HP specification requirement, any key wakeup from M.S
 	 * need include FnKey
@@ -2598,7 +2597,6 @@ void service_scan(void)
 	BYTE kso_index, ksi_index;
 	BYTE ksitemp;
 	BYTE *SDRPointer;
-
 	/*
 	 * For HP specification requirement, any key wakeup from M.S
 	 * need include FnKey

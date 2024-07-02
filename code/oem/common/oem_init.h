@@ -79,5 +79,8 @@ extern void ClearPCUVariables(BYTE state);
 extern void InitOemVariable(void);
 extern void Hook_ECExitFollowMode(void);
 extern void Init_PC_Beep_Freq(void);
+extern void ReloadBramShutdownCode(void);
+extern void StoreBramSetting(void);
+extern void ReloadBramSetting(void);
 #endif
 
