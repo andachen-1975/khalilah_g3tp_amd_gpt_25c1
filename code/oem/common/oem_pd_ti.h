@@ -58,6 +58,7 @@
 #define TPS65988_REG_POWER_STATUS				0x3F	// RO w/ Length 2-Byte
 
 #define TPS65988_REG_PD_STATUS					0x40	// RO w/ Length 4-Byte
+#define TPS65988_REG_PD3_STATUS				    0x41	// RO w/ Length 8-Byte PD3 Status Register
 #define TPS65988_REG_TX_IDENT					0x47	// RW w/ Length 49-Byte
 #define TPS65988_REG_RX_IDENT_SOP				0x48	// RO w/ Length 25-Byte
 #define TPS65988_REG_RX_IDENT_SOP2				0x49	// RO w/ Length 25-Byte
@@ -179,8 +180,10 @@ extern UINT8 PD_GetPDFlashStatus(UINT8 Port_Num);
 extern void Hook_SMBPdGetIntEvtOk(UINT8 PortN);
 extern void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num);
 extern void Hook_SMBPdGetStatusOk(UINT8 Port_Num);
+extern void Hook_SMBPdGetPdStatusOk(UINT8 Port_Num);
 extern void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num);
 extern void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num);
+extern void Hook_CheckActivePDO(void);
 
 extern void Oem_Pd_SetPortLimit(UINT8 port);
 extern UINT8 is_ti_pd_process(UINT8 portID);
@@ -213,13 +216,17 @@ extern const sPDIntrS asPDIntrS[];
 extern UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd);
 extern BYTE Wait_4CC_CMD_ret(BYTE Port);
 extern BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum);
-extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
+extern void PD_PatchLoadCode(UINT8 port); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
 extern void TiSetSystemStatusToPD(void);
 
-#if (Sup_EPR_Change)
+extern void Ti_Port_Reconnect(BYTE Port);
+extern UINT8 Chk_4CC_CMD_Empty_noWait(UINT8 Port, UINT8 cmd);
+extern UINT8 PD_Chk4ccCmdEmpty(UINT8 Port_Num);
+
+#if (SUPPORT_EPR_CHANGE)
 	extern void Ti_Monitor_CHANGE_EPR(BYTE Port_x);
-#endif //(Sup_EPR_Change)
+#endif
 
 #if (HP_ALT_MODE_SUPPORT)
 	extern UINT8 PD_GetVID_STATUS(UINT8 Port_Num);

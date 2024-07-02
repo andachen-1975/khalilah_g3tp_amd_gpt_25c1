@@ -569,31 +569,46 @@
 #endif
 
 #if(TYPEC_PD_TYPE & TI_PD)
-	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
+	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS		    FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         TRUE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			TRUE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #endif
 

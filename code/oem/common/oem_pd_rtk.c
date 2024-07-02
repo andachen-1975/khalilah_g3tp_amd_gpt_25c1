@@ -102,10 +102,7 @@ const sRtkPDConfigS  asRtkPDConfigS[] =
  */
 void RtkPDPowerOnInit(void)
 {
-	if (System_Pd_type == RTK_PD)
-	{
-		pPPM.power_on_delay = 1200;
-	}
+	pPPM.power_on_delay = 1200;
 }
 
 /*
@@ -5545,9 +5542,6 @@ void RtkSetPDAltModeHighResolutionMode(void)
 #endif /* (TYPEC_PD_CHARGER) */
 }
 #else
-
-#if (TYPEC_PD_TYPE)		//((TYPEC_PD_SUPPORT) && )
-
-#endif
+const CBYTE RtkPD[]  = "NotRTKPD";
 #endif
 
