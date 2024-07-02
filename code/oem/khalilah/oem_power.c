@@ -1367,9 +1367,6 @@ const sPowerSEQ  asPowerSEQDS5S5[]=
  */
 void OEM_SX_S0CommVar(void)
 {
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-	UINT8 u8_pd_port;
-#endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8POWER_FLAG1,power_on);
 #ifdef AMD_MODERN_STANDBY_S3
@@ -1528,17 +1525,6 @@ void OEM_SX_S0CommVar(void)
 	u8KBLed_Timer = 0;
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-
-	if (System_Pd_type == TI_PD)
-	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
-		}
-	}
-
-#endif
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
