@@ -756,6 +756,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 
 UINT8 CheckSystemAdpTooSmall(void)
 {
+	return 0;	// for DB test
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
 

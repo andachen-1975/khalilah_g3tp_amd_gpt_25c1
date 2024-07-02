@@ -44,7 +44,6 @@
 	//extern UINT8 IS_USBPD_Procing(UINT8 portID);
 	extern UINT8 Is_Pd_Processing(UINT8 portID);
 	extern UINT8 Is_Pd_Int_Active(void);
-	extern UINT8 is_pd_processing(UINT8 portID);
 	extern void oem_pd_S5ToS0(void);
 	extern void oem_pd_S3ToS0(void);
 	extern void oem_pd_S0ToS5(void);
@@ -53,6 +52,7 @@
 	extern void oem_pd_S0ToS0iX(void);
 	extern void oem_pd_SXToS0(void);
 	extern void oem_pd_S0ToSX(void);
+	extern void oem_pd_power_on_init(void);
 #endif
 
 #endif  /* OEM_PD_HAL_H */

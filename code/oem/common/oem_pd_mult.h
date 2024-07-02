@@ -79,6 +79,7 @@ typedef struct _T_PD_DATA_
 #define PdCurPowrRole				BIT3	// 0: Source  1: Sink
 #define PdCurContract				BIT4	// 0: No Contract exists  1: Contract Exists
 #define PdPowrConnect				BIT5	// 1: connection present  0: No connection
+#define PdSnkReady					BIT6	// 1 : Ti PS_RDY has been received.
 
 /* [0x52] - Status3 */
 #define Pd_PowerSource				BIT0	// 1: Power From this Port
@@ -180,6 +181,7 @@ typedef struct _T_PD_DATA_
 #define tiGet_OTP_Config	BIT0
 #define tiGet_CusVer		BIT1
 #define tiClr_DeadBat 		BIT2
+#define tiGet_ActivePDO     BIT3
 
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 
