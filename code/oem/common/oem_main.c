@@ -464,6 +464,9 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 	DelayTask100ms();
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_100ms_B();
+#if 1//(Support_HP_ADP_PDO_SELECT)	// NEED TO CHECK 0613
+	Hook_CheckActivePDO();
+#endif
 #endif
 }
 
