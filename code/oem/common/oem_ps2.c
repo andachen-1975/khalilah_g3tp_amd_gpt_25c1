@@ -359,7 +359,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		{
 			PowerOffClearTPPendingData();
 			SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 			PulseSBPowerButton(T_MS_WAKE);
 #endif
 		}
@@ -389,7 +389,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		return TRUE;
 	}
 
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (u8HOST_CS_FLAG)
 	{

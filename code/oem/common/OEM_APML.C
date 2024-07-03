@@ -92,9 +92,9 @@ void AMD_STT_Manager(void)
 			UpdateAPU2APU();
 			UpdateRemote2APU();
 			UpdateGPU2APU();
-		#ifdef AMD_STT_MIN_LIMIT
+#ifdef AMD_STT_MIN_LIMIT
 			AmdSttMinLimit();
-		#endif
+#endif
 		}
 	}
 }

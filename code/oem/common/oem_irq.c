@@ -591,7 +591,7 @@ void Monitor_S3_WakeSource(void)
 					u8TP_WAKE_STATUS2 = 1;
 					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
 #else
@@ -603,7 +603,7 @@ void Monitor_S3_WakeSource(void)
 					u8TP_WAKE_STATUS2 = 2;
 					u8TP_WAKE_STATUS = 0;
 					SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 					PulseSBPowerButton(T_MS_WAKE_AMD);
 #else

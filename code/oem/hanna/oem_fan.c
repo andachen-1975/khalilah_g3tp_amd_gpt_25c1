@@ -800,7 +800,7 @@ void FanInitOn(void)
 	 */
 	u8Fan_Init_Value = PWM_FanInitValue;
 	u8Fan_Max_Value = PWM_MaxOutValue;
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (!u8HOST_CS_FLAG)
 	{

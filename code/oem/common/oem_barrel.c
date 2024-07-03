@@ -177,7 +177,7 @@ void ConfigACIn(void)
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
 #endif
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 	{

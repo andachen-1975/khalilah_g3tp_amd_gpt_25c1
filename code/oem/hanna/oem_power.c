@@ -1372,7 +1372,7 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8POWER_FLAG1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
@@ -1734,7 +1734,7 @@ void OEM_S0_SXCommVar(void)
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8POWER_FLAG1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
 	{

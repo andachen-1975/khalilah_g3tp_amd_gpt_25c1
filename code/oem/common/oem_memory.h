@@ -1838,7 +1838,7 @@ typedef struct _ANX_74xx_CTL
 #define	u8CPUTbl_Fan2RPM_Step7 		ECMEM_U8(OEMRAM5+0x2E)	/* (app) Thermal Table */
 #define	u8CPUTbl_Fan2RPM_Step8 		ECMEM_U8(OEMRAM5+0x2F)	/* (app) Thermal Table */
 
-#define	u8Fan1RPM_H 		    	ECMEM_U8(OEMRAM5+0x30)	/* (app) Fan1 Speed  */
+#define	u8Fan1RPM_H 		    	ECMEM_U8(OEMRAM5+0x30)	/* (app) Fan1 Speed */
 #define	u8Fan1RPM_L 		    	ECMEM_U8(OEMRAM5+0x31)	/* (app) Fan1 Speed */
 #define	u8Fan2RPM_H					ECMEM_U8(OEMRAM5+0x32)	/* (app) Fan2 Speed */
 #define	u8Fan2RPM_L					ECMEM_U8(OEMRAM5+0x33)	/* (app) Fan2 Speed */

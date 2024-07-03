@@ -1284,7 +1284,7 @@ void LID_Open(void)
 		if (IS_MASK_CLEAR(u8POWER_FLAG2,quickweb_mode))
 		{
 			SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
 #else

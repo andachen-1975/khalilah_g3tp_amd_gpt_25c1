@@ -1649,8 +1649,17 @@ void Hook_AA_MsUuidF34(void)
 		SetupTouchpadLed();
 		/* 6. add turn on panel backlight */
 		//wait		IO_EC_BKOFF_ON();
+#if (HP_AMD_FAN_POLICY_25C1)
+		/*
+		 * Reload IR Thermal Table after M.S fn-4 (Display On)
+		 * The Thermal Table initialize at IR sensor initialize done not
+		 * at this moment.
+		 */
+		Init_OST_IR_Sensor();
+#else
 		InitThermalTable1();
 		InitThermalTable2();
+#endif
 		AmdOcpLevelService(DPL1_UpdateCurrPS);
 #if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
@@ -1673,6 +1682,16 @@ void Hook_AA_MsUuidF34(void)
 	else
 	{
 		/* MSFT MS UUID function #3 - Display Off */
+#if (HP_AMD_FAN_POLICY_25C1)
+		/*
+		 * Load EC default thermal table with board sensor to control fan in M.S
+		 */
+		u8Thermal_Id = Use_Thermistor;	/* change to select board sensor */
+		u8THERMAL_MODE &= 0xF0;			/* change to default mode */
+		InitThermalTable1();
+		InitThermalTable2();
+		/* select fan level */
+#endif
 	}
 }
 

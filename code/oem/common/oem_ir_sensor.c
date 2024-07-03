@@ -564,6 +564,14 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 			u8IR_Debounce = 20;
 			u8IR_Service_Status = READ_IR_SENSOR_TEMP;
 			u8IR_Init_Proc = Init_Done;
+#if (HP_AMD_FAN_POLICY_25C1)
+			/*
+			 * The Fan control by IR temperature when IR sensor initialize
+			 * complete.
+			 */
+			InitThermalTable1();
+			InitThermalTable2();
+#endif
 		}
 
 		break;
@@ -620,18 +628,29 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 
 UINT8 Init_OST_IR_Sensor(void)
 {
-	u8Thermal_Id = Use_IR_Sensor;
-	u8IR_Debounce = 20;
-	u8IR_Debounce2 = 0;
-	u16IR_Rst_Cnt = 0;
-	u8IR_WR_K_Cnt = 0;
-	u8IR_WR_D_Cnt = 0;
-	u8IR_WR_O_Cnt = 0;
-	u8IR_WR_KL_Cnt = 0;
-	u8IR_Fail_Cnt = 0;
-	SET_MASK(u8Thermal_Flag, IRSensorInitOK);
-	u8IR_Service_Status = SET_PWR_ON_RESET;
-	u8IR_Init_Proc = Init_Start;
+#if (HP_AMD_FAN_POLICY_25C1)
+
+	/*
+	 * The Fan control by default theraml table with board sensor
+	 * and not to initialize when system wake to M.S fn-#6
+	 */
+	if (!u8HOST_CS_FLAG)
+#endif
+	{
+		u8Thermal_Id = Use_IR_Sensor;
+		u8IR_Debounce = 20;
+		u8IR_Debounce2 = 0;
+		u16IR_Rst_Cnt = 0;
+		u8IR_WR_K_Cnt = 0;
+		u8IR_WR_D_Cnt = 0;
+		u8IR_WR_O_Cnt = 0;
+		u8IR_WR_KL_Cnt = 0;
+		u8IR_Fail_Cnt = 0;
+		SET_MASK(u8Thermal_Flag, IRSensorInitOK);
+		u8IR_Service_Status = SET_PWR_ON_RESET;
+		u8IR_Init_Proc = Init_Start;
+	}
+
 	return 1;
 }
 

@@ -350,6 +350,18 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
 		}
+
+#if (HP_AMD_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_CPUTbl_RPM = 0x00;
+			u8Fan2_CPUTbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
@@ -455,6 +467,18 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
 		}
+
+#if (HP_AMD_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_VGATbl_RPM = 0x00;
+			u8Fan2_VGATbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
@@ -792,19 +816,26 @@ void FanInitOn(void)
 	 */
 	u8Fan_Init_Value = PWM_FanInitValue;
 	u8Fan_Max_Value = PWM_MaxOutValue;
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (!u8HOST_CS_FLAG)
 	{
 		SetFan1Value(u8Fan_Init_Value);
 		SetFan2Value(u8Fan_Init_Value);
 	}
+
+#if (!HP_AMD_FAN_POLICY_25C1)
+	/*
+	 * The Fan control by default thermal table not to turn off when SLP_S3#
+	 * resume (become high)
+	 */
 	else
 	{
 		SetFan1Value(0x00);
 		SetFan2Value(0x00);
 	}
 
+#endif
 #else
 	SetFan1Value(0x00);
 	SetFan2Value(0x00);
@@ -842,23 +873,27 @@ void FanInitOn(void)
  */
 void FanInitOff(void)
 {
-	u16Target_RPM1 = 0x0000;
-	u16Target_RPM2 = 0x0000;
-	u16Target_0P8_RPM1 = 0x0000;
-	u16Target_0P8_RPM2 = 0x0000;
+#if (HP_AMD_FAN_POLICY_25C1)
+
+	/*
+	 * The Fan control by default thermal table not to turn off when SLP_S3#
+	 * enter sleep (become low)
+	 */
+	if (!u8HOST_CS_FLAG)
+#endif
+	{
+		u16Target_RPM1 = 0x0000;
+		u16Target_RPM2 = 0x0000;
+		u16Target_0P8_RPM1 = 0x0000;
+		u16Target_0P8_RPM2 = 0x0000;
+		u8CPU_TjMax = 0x00;
+	}
+
 	u8Fan_QuickStart_Status = 0;
 	/* Clear the number of consecutive errors */
 	u8Fan_Error_Time = 0;
 	/* Reset count of fan error speed status */
 	u8FanSpeed_Error_Time = 0;
-	SetFan1Value(0x00);
-	SetFan2Value(0x00);
-	u8Fan1_Level=0x00;
-	u8Fan2_Level=0x00;
-	u8Fan1_CPUTbl_RPM=0x00;
-	u8Fan1_VGATbl_RPM=0x00;
-	u8Fan2_CPUTbl_RPM=0x00;
-	u8Fan2_VGATbl_RPM=0x00;
 	u8CPU_TEMP=0x00;
 	u8CORE2_TEMP=0x00;
 	u8CPU_8S_Temp = 0x00;
@@ -869,7 +904,6 @@ void FanInitOff(void)
 #endif
 	u8CPU_Temp_Last=0x00;
 	u8SYSTEM_TEMP=0x00;
-	u8CPU_TjMax = 0x00;
 	u8CPU_TjMax_Read_Time = 0x00;
 	CLEAR_MASK(u8Thermal_Flag,IRSensorInitOK+ThmSensor1InitOK+ThmSensor1InitOK);
 	CLEAR_MASK(u8Thermal_Flag,ReadCPUError);
@@ -1358,22 +1392,25 @@ void FanManager(void)		// [CHECKED]
 	GetFan2Speed();
 #if (EC_FAN_ALWAYS_ON_SUPPORT)
 
-	if (u8Fan1_Value != u8Fan_Max_Value)
+	if (SystemIsS0)
 	{
-		/* fan1 one full on */
-		Fan1FullOn();
-	}
+		if (u8Fan1_Value != u8Fan_Max_Value)
+		{
+			/* fan1 one full on */
+			Fan1FullOn();
+		}
 
-	if (u8Fan2_Value != u8Fan_Max_Value)
-	{
-		/* fan2 one full on */
-		Fan2FullOn();
+		if (u8Fan2_Value != u8Fan_Max_Value)
+		{
+			/* fan2 one full on */
+			Fan2FullOn();
+		}
 	}
 
 	return;
 #else
 
-	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)))
+	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)) && SystemIsS0)
 	{
 		if (u8Fan1_Value != u8Fan_Max_Value)
 		{
@@ -1408,7 +1445,12 @@ void FanManager(void)		// [CHECKED]
 		}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
-		FanNoiseSignal_Handler();
+
+		if (SystemIsS0)
+		{
+			FanNoiseSignal_Handler();
+		}
+
 #endif
 	}
 

@@ -547,7 +547,7 @@ void BatLowWakeUp(void)		// [CHCECKED]
 		{
 			if (SystemIsS3)
 			{
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
@@ -555,7 +555,7 @@ void BatLowWakeUp(void)		// [CHCECKED]
 				/* send a power button to wake up system */
 				PulseSBPowerButton(T_MS_WAKE);
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
-#endif /* end of (AMD_MODERNSTANDBY_S3) */
+#endif /* end of (AMD_MODERN_STANDBY_S3) */
 			}
 
 			u8BAT1_S3Wake_Delay_Time = 15;

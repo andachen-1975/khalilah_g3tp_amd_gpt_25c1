@@ -598,7 +598,7 @@ UINT8 PF_USB_OFF(void)
  * Turn off periphernal device power.
  */
 #if (PLATFORM_ID == AMD_PLATFORM)
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	EC_MAINON_OFF_GPIO();
@@ -1169,7 +1169,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_LANPOWER_OFF,			5,		0,	},
 	{ PF_USB_OFF,				5,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 	{ PF_MAINON_OFF_S3,    		10,     0,  },
 #else
 	{ PF_MAINON_OFF,            10,     0,  },
@@ -1284,7 +1284,7 @@ void OEM_SX_S0CommVar(void)
 #endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8POWER_FLAG1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
@@ -1651,7 +1651,7 @@ void OEM_S0_SXCommVar(void)
 	ResetDebugTemperatureVariable();
 	FanInitOff();
 	CLEAR_MASK(u8POWER_FLAG1,power_on);
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
 	{
@@ -1673,8 +1673,19 @@ void OEM_S0_SXCommVar(void)
 	CLEAR_MASK(u8FACTORY_MODE,FnKeyScanCode);
 	// Follow spec
 	S0_SXTurnOffLED();
-	Fan1FullOff();
-	Fan2FullOff();
+#if (HP_AMD_FAN_POLICY_25C1)
+
+	/*
+	 * The Fan control by default theraml table with board sensor  and not to
+	 * turn off fans when system enter M.S fn-#5 and SLP_S3# become low
+	 */
+	if (!u8HOST_CS_FLAG)
+#endif
+	{
+		Fan1FullOff();
+		Fan2FullOff();
+	}
+
 	CLEAR_MASK(u8GSENSOR_STATUS,gs_motion_state);
 #ifdef HP_BSOD_HOTKEY
 	u8BSOD_Hotkey = 0x00;
@@ -2370,30 +2381,34 @@ UINT8 CheckEnterDeepSleep(void)
 		return (0);
 	}
 
-	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) != Read_ACIN())	/* Check ACIN delay is completed. */
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) != Read_ACIN())
 	{
+		/* AC in software de-bounce , it mean the AC status is changing */
 		result = 0x01;
 	}
 
-	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) != Read_Barrel_In())	/* Check Adp_in delay is completed. */
+	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) != Read_Barrel_In())
 	{
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)
 			&& Read_ACIN()
-			&& IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_incharge))	/* AC present */
+			&& IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_incharge))
 	{
+		/* AC in and charging battery EC need write CC/CV/IC to charger to */
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8MCPP_WA, autopoweron_in_s5))
 	{
+		/* Factory Tool Auto Power On feature */
 		result = 0x01;
 	}
 
 	if (!(SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5))
 	{
+		/* The system state of EC enter sleep mode */
 		result = 0x01;
 	}
 
@@ -2401,6 +2416,7 @@ UINT8 CheckEnterDeepSleep(void)
 
 	if (Is_Pd_Int_Active())
 	{
+		/* PD state change and wait EC service */
 		result = 0x01;
 	}
 
@@ -2430,36 +2446,43 @@ UINT8 CheckEnterDeepSleep(void)
 
 	if (IS_MASK_SET(u8EVT_Status1, Wait_PSW_Off))	/* power switch pressed */
 	{
+		/* Power button had pressed */
 		result = 0x01;
 	}
 
 	if (u8BAT_LOW_LED_Time != 0x00)					/* Battery Low LED */
 	{
+		/* Waiting for Battery Low LED blinking complete */
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8BAT1_MISC3, bat1_otp))
 	{
+		/* Waiting for Battery temperature back to normal */
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid))
 	{
+		/* Waiting for Battery initialized */
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8BIOS_OPTION_MODE, bios_recovery_mode) || (u8CRISIS_KEY_STATUS != 0))
 	{
+		/* BIOS in recovery mode */
 		result = 0x01;
 	}
 
 	if (IS_MASK_SET(u8EC_PSW, ec_automation))
 	{
+		/* Test application auto power on mode */
 		result = 0x01;
 	}
 
 	if ((u8BAT1_SHIP_MODE_STEP) || (u8BAT1_STORAGE_MODE_STEP))
 	{
+		/* Battery in ship/storage mode procedure */
 		result = 0x01;
 	}
 
@@ -2467,9 +2490,7 @@ UINT8 CheckEnterDeepSleep(void)
 
 	if (IS_MASK_SET(u8SYSTEM_STATUS, TBTUpdate))
 	{
-		/*
-		 * To avoid EC enter sleep when need update TBT
-		 */
+		/* avoid EC enter sleep when need update TBT */
 		result = 0x01;
 	}
 
@@ -2495,6 +2516,18 @@ UINT8 CheckEnterDeepSleep(void)
 	}
 
 	if (u8Check_Resume_Ren3 != 0)
+	{
+		result = 0x01;
+	}
+
+#endif
+#if (HP_AMD_FAN_POLICY_25C1)
+	/*
+	 * The Fan keep rolling when temperature still high (Fan_Level > 0)
+	 * System enter sleep whem temperature colling
+	 */
+
+	if (u8HOST_CS_FLAG && ((u8Fan1_Level != 0) || (u8Fan2_Level != 0)))
 	{
 		result = 0x01;
 	}
@@ -2605,6 +2638,36 @@ void EnterDeepSleep(void)
 	KSOH1 = 0xFF;
 	KSOH2 = 0xFF;
 	TurnOffAllLED();
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (!u8HOST_CS_FLAG)
+	{
+		/* In S4/S5 */
+		Fan1FullOff();
+		Fan2FullOff();
+		ResetDebugTemperatureVariable();
+	}
+
+#if (HP_AMD_FAN_POLICY_25C1)
+	/*
+	 * The Fan stop when system in battery mode and Fan Always On
+	 * disable with adapter mode in M.S fn-#5 and SLP_S3# become low
+	 */
+	else
+	{
+		/* In M.S (S3) */
+		ResetDebugTemperatureVariable();
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+				|| IS_MASK_SET(u8RTM_EVENT, fan_not_always_on))
+		{
+			Fan1FullOff();
+			Fan2FullOff();
+		}
+	}
+
+#endif
+#endif	/* end of (AMD_MODERN_STANDBY_S3) */
 #if (HP_TWO_RTC_TIMER)
 
 	if ((SystemIsS5 || SystemIsDS5)

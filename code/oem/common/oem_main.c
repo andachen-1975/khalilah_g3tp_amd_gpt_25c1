@@ -514,7 +514,12 @@ void DelayTask100ms(void)		// [CHECKED]
  */
 void Hook_Timer100msEventC(void)		// [CHECKED]
 {
-	if ((SystemIsS0) && (!u8HOST_CS_FLAG))		// NEED NEW HP COMMON SPEC.
+#ifdef HP_AMD_FAN_POLICY_25C1
+
+	if ((SystemIsS0) || (u8HOST_CS_FLAG))		// NEED NEW HP COMMON SPEC.
+#else
+	if ((SystemIsS0) && (!u8HOST_CS_FLAG))
+#endif
 	{
 		/* fan control */
 		FanManager();
@@ -758,11 +763,22 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 	/* BBK protect */
 	Check_BbkUnLock();
 #endif
+	/* Fan control by default thermal table when system in MS fn-#5 and fn-#6
+	 * EC still control fan speed when temperature over limit when EC wakeup
+	 */
+#ifdef HP_AMD_FAN_POLICY_25C1
 
+	if ((SystemIsS0) || u8HOST_CS_FLAG)
+#else
 	if (SystemIsS0)
+#endif
 	{
 		/* fan1 RPM control */
 		Fan1ThermalManager();
+	}
+
+	if (SystemIsS0)
+	{
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 		if (!ApuEspiSocInZx())
@@ -880,7 +896,6 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 	{
 		/* read thermal IC polling */
 		ReadThermalIC();
-		Fan2ThermalManager();
 		/* monitor GPU temperature */
 		GPUTempManager();
 		/* Monitor local temperature of thermal sensor */
@@ -906,6 +921,16 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #endif
 		/* keyboard backlight timeout function after key release */
 		SetKBLedTimeoutState();
+	}
+
+#ifdef HP_AMD_FAN_POLICY_25C1
+
+	if ((SystemIsS0) && u8HOST_CS_FLAG)
+#else
+	if (SystemIsS0)
+#endif
+	{
+		Fan2ThermalManager();
 	}
 
 #ifdef INTEL_DPTF_SUPPORT
@@ -1050,6 +1075,18 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 		}
 
 #endif	/*HP_FAN_RUN_TIME_CHECK*/
+	}
+
+#if (HP_AMD_FAN_POLICY_25C1)
+
+	/* Fan control by default thermal table when system in MS fn-#5 and fn-#5
+	 * EC still control fan speed when temperature over limit when EC wakeup
+	 */
+	if ((SystemIsS0) || u8HOST_CS_FLAG)
+#else
+	if (SystemIsS0)
+#endif
+	{
 #if (EC_THERMISTOR_SUPPORT)
 		/* read thermistor1 temp */
 		Thermistor1_ADC();
@@ -1372,7 +1409,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 						}
 					}
 
-#ifdef AMD_MODERNSTANDBY_S3
+#ifdef AMD_MODERN_STANDBY_S3
 					SET_MASK(u8SYS_WAKE_SOURCE, ec_automation_wake);
 #endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)

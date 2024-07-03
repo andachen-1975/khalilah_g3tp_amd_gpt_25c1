@@ -17,8 +17,8 @@
  * Project Setting
  */
 
-#define OMEN_G3TP					1	/* AMD Krackan G3TP and G3TQ */
-#define OMEN_G3TR					2	/* AMD Strix Point G3TR */
+#define OMEN_G3TP					0x81	/* AMD Krackan G3TP and G3TQ */
+#define OMEN_G3TR					0x82	/* AMD Strix Point G3TR */
 
 #define PROJECT_PLATFORM			OMEN_G3TR	/* EE is Nash Wang */
 
@@ -217,7 +217,7 @@
 	#endif
 
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERNSTANDBY_S3
+	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20
 	#define AMD_STT_MIN_LIMIT
 	#ifdef CONFIG_ESPI_INTERFACE
@@ -375,6 +375,8 @@
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		TRUE
+#define HP_AMD_FAN_POLICY_25C1		TRUE
+
 /*
  * Control ACPI
  */
