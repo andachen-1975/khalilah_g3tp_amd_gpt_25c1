@@ -62,6 +62,10 @@ const sECRamSS asPm2ECRamSS[] =
 #endif
 	{&u8HOST_CS_FLAG,        	Hook_CA_MsUuidF56               },
 	//	{&u8BIOS_DDS_PWM, 			Hook_B8_DDS_PWM			},
+#ifdef HP_LID_AUTO_WAKE_24C2
+	{&u8SYSTEM_STATUS,          Hook_5D_LidAutoResume           },
+#endif
+
 };
 
 /*

@@ -167,6 +167,7 @@ extern void Hook_4D_DevControl(void);
 extern void Hook_50_PlatformControl(void);
 extern void Hook_53_CPUId(void);
 extern void Hook_54_GPUId(void);
+extern void Hook_5D_LidAutoResume(void);
 extern void Hook_68_PDHiResMode(void);
 extern void Hook_95_ThermalMode(void);
 extern void Hook_9F_AlertMsg(void);
@@ -178,7 +179,6 @@ extern void Hook_EA_HpAdapterId(void);
 extern void Hook_EC_OGHFullFanMode(void);
 extern void Hook_F2_DeviceControl(void);
 extern void Hook_F9_BIOSMode(void);
-
 
 #if (MMIO_ECRAM_SUPPORT)
 	extern void Handle_MM_ECRAM(void);

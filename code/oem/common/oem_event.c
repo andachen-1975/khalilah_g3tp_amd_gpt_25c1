@@ -1302,6 +1302,31 @@ void LID_Open(void)
 	}
 
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
+#ifdef HP_LID_AUTO_WAKE_24C2
+
+	if ((SystemIsS5 || SystemIsS4)
+			&& IS_MASK_SET(u8SYSTEM_STATUS,LID_auto_Resume_Enable)
+			//&& IS_MASK_SET(SYS_FLAG,MPMState)
+			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)		// MPM unlock
+			&& IS_MASK_CLEAR(u8SYSTEM_FLAG3,HP_BCU_ignoreResume))	// BCU ignore
+	{
+		// When ��HP system power state notification�� driver is not presented in DM or working improperly.
+		// BIOS cannot receive power state notification from driver,
+		// then the system would resume from both of S4 and S5 automatically when lid is opened.
+		if (IS_MASK_SET(u8SYSTEM_STATUS,LID_auto_Resume_driver)
+				&& IS_MASK_CLEAR(u8SYSTEM_STATUS,LID_auto_Resume_Notify))
+		{
+			// do nothing.
+		}
+		else
+		{
+			CLEAR_MASK(u8SYSTEM_STATUS,LID_auto_Resume_Notify);
+			SET_MASK(u8EC_PSW, ec_automation);
+			u8AUTOMATION_RESUME = 1;
+		}
+	}
+
+#endif
 #ifdef UART_DEBUG
 	UartMsgLidStatus(0);
 #endif /* UART_DEBUG */

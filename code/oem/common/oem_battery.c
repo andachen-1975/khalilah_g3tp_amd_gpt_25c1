@@ -2028,7 +2028,7 @@ void ClearSystemIBuffer(void)
 	u8YSI_Index = 0;
 	u8Throttle_On_Time = 0;
 	u16Throttle_Off_Time = 0;
-	CLEAR_MASK(u8SYSTEM_STATUS, SysTurboOff);
+	//	CLEAR_MASK(u8SYSTEM_STATUS, SysTurboOff);
 }
 
 /*

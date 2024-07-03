@@ -380,6 +380,7 @@
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #endif
+//#define HP_LID_AUTO_WAKE_24C2
 /*
  * Control ACPI
  */

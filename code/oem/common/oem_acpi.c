@@ -330,6 +330,11 @@ const sECRamSS  asECRamSS[] =
 	{&u8SET_FAN1_PWM,				Hook_34_CPUFanRPM				},
 	{&u8SET_FAN2_PWM,				Hook_35_GPUFanRPM				},
 #endif
+#ifdef HP_LID_AUTO_WAKE_24C2
+	{&u8SYSTEM_STATUS,           	Hook_5D_LidAutoResume           },
+#endif
+
+
 };
 
 /*
@@ -1827,6 +1832,33 @@ void Hook_50_PlatformControl(void)
 	{
 	}
 }
+
+#ifdef HP_LID_AUTO_WAKE_24C2
+void Hook_5D_LidAutoResume(void)
+{
+	// The state should be load default to ��No�� if the HPIC0014 is working properly
+	// or the F10 setup option Auto Resume is changed from disabled to enabled
+	// or EC reset (also includes battery storage/ship mode).
+	if (IS_MASK_SET(u8SYSTEM_STATUS,LID_auto_Resume_Enable))
+	{
+		if (IS_MASK_CLEAR(u8SYSTEM_STATUS,LID_auto_Resume_Enable_BK))
+		{
+			SET_MASK(u8SYSTEM_STATUS,LID_auto_Resume_Enable_BK);
+			CLEAR_MASK(u8SYSTEM_FLAG3,HP_BCU_ignoreResume);
+		}
+	}
+	else
+	{
+		CLEAR_MASK(u8SYSTEM_STATUS,LID_auto_Resume_Enable_BK);
+	}
+
+	if (IS_MASK_SET(u8SYSTEM_STATUS,LID_auto_Resume_driver))
+	{
+		CLEAR_MASK(u8SYSTEM_FLAG3,HP_BCU_ignoreResume);
+	}
+}
+#endif // HP_LID_AUTO_WAKE_24C2
+
 
 /*
  * ACPI Write ECRAM 0x43 to clear GPU temperature read Error

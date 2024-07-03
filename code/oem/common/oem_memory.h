@@ -781,14 +781,26 @@ typedef struct _ACPI_EC_SMBUS
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8SYSTEM_STATUS   	        ECMEM_U8(ECRAM+0x5D)
-#define SysTurboOff                 BIT0
-#define KBLED_Support               BIT1    /* 1 : backlit module, Low: non backlit module */
-#define AC_Prochot                  BIT2
+#ifdef HP_LID_AUTO_WAKE_24C2
+	#define LID_auto_Resume_driver 	BIT0		// HPIC0014 driver
+	#define LID_auto_Resume_Notify 	BIT1		// 1: driver notify is S4
+	#define LID_auto_Resume_Enable 	BIT2		// 1: Support LID open resume S4 enable (F10 menus)
+#else
+	#define SysTurboOff				BIT0
+	#define AC_Prochot				BIT2
+#endif
+
 #define HybridBoostOff              BIT3
 #define ECRestPD                    BIT4
 #define TBTUpdate                   BIT5    /* 1 : TBT update flag */
-#define GS_DebugLED                 BIT6
-#define GS_Stats_Flag               BIT7
+#define KBLED_Support               BIT6    /* 1 : backlit module, Low: non backlit module */
+//#define GS_DebugLED                 BIT6
+
+#ifdef HP_LID_AUTO_WAKE_24C2
+	#define LID_auto_Resume_Enable_BK BIT7
+#else
+	#define GS_Stats_Flag               BIT7
+#endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8SYSTEM_TEMP            	ECMEM_U8(ECRAM+0x5E)	///* System Temperature for Fan Control */
@@ -1361,6 +1373,7 @@ typedef struct _BAT_Type_Data
 #define gpu_Dx_ready				BIT0	/* 1: GPU driver ready Dx EVENT */
 #define MODS_Running				BIT1	/* 1: MODS_Running */
 #define MODS_Error_CHK				BIT2	/* 1: MODS_Error_CHK */
+#define HP_BCU_ignoreResume 		BIT3	// 1: BCU notify ignore LID auto resume
 #if (PLATFORM_ID == AMD_PLATFORM)
 	#define F_APU_MPL				BIT4
 	#define F_AmdInZ8				BIT5	/* 1: AMD in Z8 */
