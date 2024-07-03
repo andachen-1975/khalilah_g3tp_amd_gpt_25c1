@@ -78,6 +78,7 @@ extern void Error_PollVGA(void);
 extern void GPUProchotCheck(void);
 extern void GpuDynamicBoostEvent(void);
 extern void GpuDynamicBoostHandle(void);
+extern void GpuClearDplxSetting(void);
 
 
 #endif

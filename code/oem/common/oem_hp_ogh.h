@@ -11,9 +11,13 @@
 #ifndef _OEM_HP_OGH_H
 #define _OEM_HP_OGH_H
 
+#define T_OGH_1ST_RUN_TIME					60
+#define T_OGH_TIMEOUT						120
+
 #if (HP_GAMING_MODEL)
 	extern void HpOghInit(void);
 	extern void HpOghStatus(void);
+	extern void HpOghClearDplxSetting(void);
 #endif
 
 #endif  /* _OEM_HPPLN_H */

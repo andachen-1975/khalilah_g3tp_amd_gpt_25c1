@@ -728,6 +728,7 @@ void PM2_Cmd_86(void)
 	HpOghInit();
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
+	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 }
 
 /*

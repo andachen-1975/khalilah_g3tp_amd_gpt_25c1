@@ -1954,6 +1954,8 @@ UINT8 S0_S5Variable(void)
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_ON();
 #endif
+	HpOghClearDplxSetting();
+	GpuClearDplxSetting();
 #if AMD_MUX_ERROR_SUPPORT
 	// Do error handle each time of S4/S5.
 	Reset_AMD_Error_Handle_Flags();
@@ -3277,6 +3279,8 @@ void Hook_LPCRST(void)
 	SET_MASK(u8GPU_Event,need_send_Q46);
 	CLEAR_MASK(u8BIOS_OPTION_MODE,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
+	HpOghClearDplxSetting();
+	GpuClearDplxSetting();
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif

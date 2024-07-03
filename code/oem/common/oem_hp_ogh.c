@@ -37,7 +37,7 @@ void HpOghStatus(void)
 		{
 			CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 			SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
-			u8HP_OGH_TIMER = 120;
+			u8HP_OGH_TIMER = T_OGH_TIMEOUT;
 		}
 
 		/* OGH Timer counting */
@@ -56,6 +56,8 @@ void HpOghStatus(void)
 				u8SET_FAN1_PERCENT = 0xFF;
 				u8SET_FAN2_PERCENT = 0xFF;
 				u8THERMAL_MODE &= 0xF0;	/* timeout to deafult mode */
+				HpOghClearDplxSetting();
+				ECQEvent(Q_OMCC_TIMEOUT, SCIMODE_NORMAL);
 			}
 		}
 
@@ -79,4 +81,26 @@ void HpOghStatus(void)
 		}
 	}
 }
+
+/* HP Omen Gaming Hub thermal control method -
+ * Thermal control mode from OGH to default mode when OGH touch timeout
+ * clear SPL/sPPT/fPPT of OGH setting
+ */
+void HpOghClearDplxSetting(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8WMI_OGH_SPL = 0;
+	u8WMI_OGH_sPPT = 0;
+	u8WMI_OGH_fPPT = 0;
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_SPL);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
+	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
+#else
+	u8WMI_OGH_PL1 = 0;
+	u8WMI_OGH_PL2 = 0;
+	u8WMI_OGH_PL4 = 0;
+#endif
+}
+
 #endif

@@ -199,6 +199,8 @@ void ConfigACIn(void)
 	u8Cs_Entry_LedOff = 0;
 #endif /*HP_CONNECTEDSTANDBY*/
 	ClearShipStorageModeFailStatus();
+	HpOghClearDplxSetting();
+	GpuClearDplxSetting();
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC6, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
@@ -300,6 +302,8 @@ void ConfigACOut(void)
 	CLEAR_MASK(u8SYS_MISC6, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 #endif
+	HpOghClearDplxSetting();
+	GpuClearDplxSetting();
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
 #endif

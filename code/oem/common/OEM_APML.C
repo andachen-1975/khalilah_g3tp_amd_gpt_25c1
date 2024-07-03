@@ -1067,15 +1067,5 @@ void STTMinPowerLimit(void)
 
 #endif
 
-void ClearWMISPLSetting(void)
-{
-	u8WMI_NV_SPL = 0;
-	u8WMI_NV_sPPT = 0;
-	u8WMI_NV_fPPT = 0;
-	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_SPL);
-	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
-	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
-	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
-}
 
 #endif // (PLATFORM_ID == AMD_PLATFORM)

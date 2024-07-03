@@ -537,9 +537,7 @@ void GpuDynamicBoostHandle(void)		// NEED TO CHECK
 		{
 			SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
 			ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
-#if (PLATFORM_ID == AMD_PLATFORM)
-			ClearWMISPLSetting();
-#endif
+			GpuClearDplxSetting();
 		}
 		else if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable) && (u8BAT1_RSOC >= NVDC_ON_CAP))
 				 && (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Otp)))
@@ -809,5 +807,25 @@ void GPUProchotCheck(void)
 #endif
 }
 
+/* Nvidia Dynamic Boost in battery method -
+ * When Nvidia DB disable or power source change , the function will clear
+ * SPL/sPPT/fPPT of Nvidia DB setting.
+ */
+void GpuClearDplxSetting(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+	u8WMI_NV_SPL = 0;
+	u8WMI_NV_sPPT = 0;
+	u8WMI_NV_fPPT = 0;
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_SPL);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
+	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
+	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
+#else
+	u8WMI_NV_PL1 = 0;
+	u8WMI_NV_PL2 = 0;
+	u8WMI_NV_PL4 = 0;
+#endif
+}
 /*-----------------------------------------------------------------------------
  * End */

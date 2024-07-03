@@ -171,7 +171,7 @@ extern UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32
 extern UINT8 UpdateAPU_PackagePowerTb(UINT8 step);
 extern void apml_mailbox_runtime_service(void);
 extern void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn);
-extern void ClearWMISPLSetting(void);
+
 extern void STTMinPowerLimit(void);
 
 typedef struct AMD_power_manage_struct

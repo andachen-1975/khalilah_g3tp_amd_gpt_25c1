@@ -51,7 +51,7 @@ void MsgOut_QEvent(UINT8 sci_number)
 }
 #endif
 
-void Hook_AA_HP_WNI(void);
+void Hook_AA_MsUuidF34(void);
 
 /*
  * @subroutine - Hook_ACPICommand
@@ -291,7 +291,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8THERMAL_MODE,          		Hook_95_ThermalMode             },
 	{&u8SYS_MISC4,           		Hook_A7_MultiSku               	},
 	{&u8MCPP_WA,               		Hook_A8_McppWA               	},
-	{&u8HP_WMI0,              		Hook_AA_HP_WNI               	},
+	{&u8HP_WMI0,              		Hook_AA_MsUuidF34               	},
 	{&u8BIOS_OPTION_MODE,      		Hook_F9_BIOSMode               	},
 	{&u8MISC_FLAG1,					Hook_EC_OGHFullFanMode          },
 	{&u8SUITABLE_ADAPTER_ID,		Hook_EA_HpAdapterId             },
@@ -985,6 +985,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	GpuDynamicBoostEvent();
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
+	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 }
 
 /*
@@ -1616,10 +1617,11 @@ void Hook_A8_McppWA(void)		// [CHECKED]
  * The ECRAM 0xAA use to display on/off for M.S UUID Function #3 (display off)
  * and Function #4 (display on)
  */
-void Hook_AA_HP_WNI(void)
+void Hook_AA_MsUuidF34(void)
 {
 	if (IS_MASK_SET(u8HP_WMI0,sys_screen_on))
 	{
+		/* MSFT MS UUID function #4 - Display On */
 #if (PLATFORM_ID==AMD_PLATFORM)
 		/* 1. Change to normal power LED */
 		LED_DimmingMode_Disable();
@@ -1666,9 +1668,11 @@ void Hook_AA_HP_WNI(void)
 		TS_PWR_ON();
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
+		u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 	}
 	else
 	{
+		/* MSFT MS UUID function #3 - Display Off */
 	}
 }
 
@@ -1683,16 +1687,13 @@ void Hook_CA_MsUuidF56(void)
 	if (u8HOST_CS_FLAG)
 	{
 		/* enter lowest power state entry */
-		//Keep_KBBL_OFF_KBLED_Status();
-		//if (IS_MASK_CLEAR(MS_DBG_Flag, MS_DBG_1))
-		//{
+		/* 1. Start Dimming power LED */
 		LED_DimmingMode_Enable();
-		//}
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
 		NUMLED_OFF();
-		/* 3. Turn off keyboard backlight */
 #ifdef HP_CONNECTEDSTANDBY
+		/* 3. Turn off keyboard backlight */
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
 		/* 4. Turn off Touchpad disable LED */
@@ -1700,13 +1701,10 @@ void Hook_CA_MsUuidF56(void)
 	}
 	else
 	{
-		if (IS_MASK_SET(u8PowerSeq_Flag,slps3_on))
-		{
-			/* 1. Change to normal power LED */
-			LED_DimmingMode_Disable();
-			PWRLED1_GPIO();
-			PWRLED1_ON();
-		}
+		/* 1. Change to normal power LED */
+		LED_DimmingMode_Disable();
+		PWRLED1_GPIO();
+		PWRLED1_ON();
 	}
 
 #endif
