@@ -92,7 +92,9 @@ void AMD_STT_Manager(void)
 			UpdateAPU2APU();
 			UpdateRemote2APU();
 			UpdateGPU2APU();
-			STTMinPowerLimit();
+		#ifdef AMD_STT_MIN_LIMIT
+			AmdSttMinLimit();
+		#endif
 		}
 	}
 }
@@ -698,7 +700,7 @@ void apml_mailbox_runtime_service(void)
 					break;
 				}
 
-#endif
+#endif	/* end of  (NVIDIA_DB20_SUPPORT) */
 				ret = apml_mailbox_service2(AMD_APML_ADDR, cmd, &msgIn, 0, 40);
 
 				if (ret == apml_mbox_ret_ok)	// 0x02 is okay
@@ -793,7 +795,7 @@ void apml_mailbox_runtime_service(void)
 					}
 
 					break;
-#endif
+#endif	/* end of (HP_OMEN_OGH) */
 
 				case WRITE_P3T_VALUE :
 					if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
@@ -958,6 +960,7 @@ void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
 	}
 }
 
+#ifdef AMD_STT_MIN_LIMIT
 /*
  * Dynamic STT Min Limit power setting function
  * The STT Min Limit Power value will dynamic change when gou termperature meet
@@ -978,7 +981,7 @@ const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
  * Base on GPU type and temperature to control (Send Q-event) to BIOS to change
  * APU STT min power limit value.
  */
-void STTMinPowerLimit(void)
+void AmdSttMinLimit(void)
 {
 	BYTE u8APU_Min_Power_Index=0;
 
@@ -988,7 +991,7 @@ void STTMinPowerLimit(void)
 		{
 		case quiet_mode :
 			/* Quiet Mode keep default value and no change */
-			APU_MPL = 25;
+			APU_MPL = K_STT_ML_AC_Q_MODE;
 			u8MPL_Event = APU_MPL;
 			break;
 
@@ -1048,24 +1051,24 @@ void STTMinPowerLimit(void)
 		switch (u8THERMAL_MODE & 0x0F)
 		{
 		case performance_mode:
-			APU_MPL = 25;
+			APU_MPL = K_STT_ML_DC_P_MODE;
 			u8MPL_Event = APU_MPL;
 			break;
 
 		case balance_mode:
-			APU_MPL = 20;
+			APU_MPL = K_STT_ML_DC_B_MODE;
 			u8MPL_Event = APU_MPL;
 			break;
 
 		case quiet_mode :
-			APU_MPL = 15;
+			APU_MPL = K_STT_ML_DC_Q_MODE;
 			u8MPL_Event = APU_MPL;
 			break;
 		}
 	}
 }
+#endif 	/* end of (AMD_STT_MIN_LIMIT) */
+#endif	/* end of (AMD_STT_V20) */
 
-#endif
 
-
-#endif // (PLATFORM_ID == AMD_PLATFORM)
+#endif /* end of (PLATFORM_ID == AMD_PLATFORM) */

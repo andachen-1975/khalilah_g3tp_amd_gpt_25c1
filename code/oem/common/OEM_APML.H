@@ -155,6 +155,11 @@ enum
 #define SBRMI_40_SWInterrupt			0x40
 #define SBRMI_41_CoreNum				0x41
 
+#define K_STT_ML_DC_P_MODE				25
+#define K_STT_ML_DC_B_MODE				20
+#define K_STT_ML_DC_Q_MODE				15
+#define K_STT_ML_AC_Q_MODE				25
+
 
 #if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_STT_V20
@@ -172,7 +177,7 @@ extern UINT8 UpdateAPU_PackagePowerTb(UINT8 step);
 extern void apml_mailbox_runtime_service(void);
 extern void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn);
 
-extern void STTMinPowerLimit(void);
+extern void AmdSttMinLimit(void);
 
 typedef struct AMD_power_manage_struct
 {

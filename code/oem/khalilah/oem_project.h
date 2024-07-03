@@ -219,6 +219,7 @@
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERNSTANDBY_S3
 	#define AMD_STT_V20
+	#define AMD_STT_MIN_LIMIT
 	#ifdef CONFIG_ESPI_INTERFACE
 		#define ESPI_INTERFACE_SUPPORT	TRUE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -556,7 +557,7 @@
 	#define AMD_MUX_ERROR_SUPPORT 			FALSE
 #endif
 
-#if(TYPEC_PD_TYPE == TI_PD)
+#if(TYPEC_PD_TYPE & TI_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS		    FALSE   	// True : Support PD flash-less process.
