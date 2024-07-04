@@ -170,9 +170,9 @@ void ConfigACIn(void)
 	ChargerManager();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	AmdLoadDPL1PState(ps_clear);
+	ApuSetPowerState(ps_clear);
 	AmdSetSystemPowerState(PState_ACIn);
-	AmdOcpLevelService(DPL1_UpdateCurrPS);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
@@ -262,9 +262,9 @@ void ConfigACOut(void)
 #endif
 	ClearSystemIBuffer();
 #if (PLATFORM_ID == AMD_PLATFORM)
-	AmdLoadDPL1PState(ps_clear);
+	ApuSetPowerState(ps_clear);
 	AmdSetSystemPowerState(PState_ACOut);
-	AmdOcpLevelService(DPL1_UpdateCurrPS);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
@@ -427,7 +427,7 @@ void SetACOnLine(void)
 	{
 		SET_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
 		AmdSetSystemPowerState(PState_ACIn);
-		AmdOcpLevelService(DPL1_UpdateCurrPS);
+		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 	}
 
 #endif
@@ -447,7 +447,7 @@ void SetACOffLine(void)
 	{
 		CLEAR_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
 		AmdSetSystemPowerState(PState_ACOut);
-		AmdOcpLevelService(DPL1_UpdateCurrPS);
+		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 	}
 
 #endif

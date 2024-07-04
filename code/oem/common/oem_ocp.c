@@ -306,7 +306,7 @@ void SystemPowerManager(void)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
 				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
 				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
-				AmdOcpLevelService(DPL1_LOWEST);
+				ApuOcpLevelMethod(DPLX_SET_LOWEST);
 #else
 				EnableACAPUProcHot();
 #endif
@@ -351,7 +351,7 @@ void SystemPowerManager(void)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
 				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
 				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
-				AmdOcpLevelService(DPL1_LOWEST);
+				ApuOcpLevelMethod(DPLX_SET_LOWEST);
 #else
 				EnableDCAPUProcHot();
 #endif
@@ -556,7 +556,7 @@ void EnableSysProtect(void)
 	if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 	{
 #if (OCP_DPL1_SUPPORT)
-		OCP_DPL1(DPL1_StepUp);
+		OCP_DPL1(DPLX_STEP_UP);
 #endif
 	}
 }
@@ -590,7 +590,7 @@ void DisableSysProtect(void)
 		if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 		{
 #if	(OCP_DPL1_SUPPORT)
-			OCP_DPL1(DPL1_StepDn);
+			OCP_DPL1(DPLX_STEP_DOWN);
 #endif
 		}
 	}
@@ -669,10 +669,10 @@ void DisableDCAPUProcHot(void)
 #if (OCP_DPL1_SUPPORT)
 void ConfigDCmodeOCPlevel(void)
 {
-	/* New u8DPLX shall be u8DPLX - 1 due to invoke OCP_DPL1(DPL1_StepUp) */
+	/* New u8DPLX shall be u8DPLX - 1 due to invoke OCP_DPL1(DPLX_STEP_UP) */
 	/* Set level to 4 */
 	u8DPLX = 3;
-	OCP_DPL1(DPL1_StepUp);
+	OCP_DPL1(DPLX_STEP_UP);
 	u8Throttle_Cause = 0x00;
 #ifdef UART_DEBUG
 	UartMsg_PS_Chg(u8Throttle_Cause);
@@ -704,7 +704,7 @@ void SendOvpOffEvent(void)
 	if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 	{
 #if (OCP_DPL1_SUPPORT)
-		OCP_DPL1(DPL1_StepDn);
+		OCP_DPL1(DPLX_STEP_DOWN);
 #endif
 	}
 }
@@ -803,11 +803,11 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
 
 	if (temp_power_state > u8DPLX)
 	{
-		AmdOcpLevelService(DPL1_StepUp);
+		ApuOcpLevelMethod(DPLX_STEP_UP);
 	}
 	else if (temp_power_state < u8DPLX)
 	{
-		AmdOcpLevelService(DPL1_StepDn);
+		ApuOcpLevelMethod(DPLX_STEP_DOWN);
 	}
 
 #endif
@@ -817,7 +817,7 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
  * Service DPLx state change to notify system by APML method and handle CPU
  * PROCHOT# when P-state update to max.
  */
-void AmdOcpLevelService(UINT8 now_state)
+void ApuOcpLevelMethod(UINT8 now_state)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
 
@@ -828,7 +828,7 @@ void AmdOcpLevelService(UINT8 now_state)
 
 	switch (now_state)
 	{
-	case DPL1_StepUp :
+	case DPLX_STEP_UP :
 		if (u8DPLX < u8DPLX_MAX)
 		{
 			u8DPLX ++;
@@ -837,7 +837,7 @@ void AmdOcpLevelService(UINT8 now_state)
 		u8Power_State_Timer = 10;
 		break;
 
-	case DPL1_StepDn :
+	case DPLX_STEP_DOWN :
 		if (u8DPLX > u8DPLX_MIN)
 		{
 			u8DPLX --;
@@ -846,11 +846,11 @@ void AmdOcpLevelService(UINT8 now_state)
 		u8Power_State_Timer = 10;
 		break;
 
-	case DPL1_LOWEST :
+	case DPLX_SET_LOWEST :
 		u8DPLX = 5;
 		break;
 
-	case DPL1_StepRST:
+	case DPLX_SET_RESET:
 		u8DPLX = 0;
 		break;
 	}
@@ -884,7 +884,8 @@ void AmdOcpLevelService(UINT8 now_state)
 	}
 
 #endif
-#endif
+	GpuSetDeviceState();
+#endif	/* end of (PLATFORM_ID == AMD_PLATFORM) */
 }
 
 void EnableAPUPowerStateUp(void)
@@ -972,15 +973,15 @@ void AmdSetSystemPowerState(UINT8 table_id)
 #endif
 					   ))
 			{
-				AmdLoadDPL1PState(ps_adp_light);
+				ApuSetPowerState(ps_adp_light);
 			}
 			else
 			{
-				AmdLoadDPL1PState(ps_adp_light);
+				ApuSetPowerState(ps_adp_light);
 			}
 
 #else
-			AmdLoadDPL1PState(ps_adp_light);
+			ApuSetPowerState(ps_adp_light);
 #endif	/* end of (TYPEC_PD_CHARGER) */
 			break;
 
@@ -991,16 +992,16 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			{
 				if (u8BAT1_RSOC >= 85)
 				{
-					AmdLoadDPL1PState(ps_reload);
+					ApuSetPowerState(ps_reload);
 				}
 				else
 				{
-					AmdLoadDPL1PState(ps_reload);
+					ApuSetPowerState(ps_reload);
 				}
 			}
 			else
 			{
-				AmdLoadDPL1PState(ps_reload);
+				ApuSetPowerState(ps_reload);
 			}
 
 			break;
@@ -1010,7 +1011,7 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			if (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed))
 			{
 				/* ADP_WMI_Regular Adapter and control by default */
-				AmdLoadDPL1PState(ps_reload);
+				ApuSetPowerState(ps_reload);
 			}
 			else
 			{
@@ -1018,11 +1019,11 @@ void AmdSetSystemPowerState(UINT8 table_id)
 				switch (u8THERMAL_MODE & 0x0F)
 				{
 				case balance_mode :
-					AmdLoadDPL1PState(ps_balance);
+					ApuSetPowerState(ps_balance);
 					break;
 
 				case performance_mode :
-					AmdLoadDPL1PState(ps_reload);
+					ApuSetPowerState(ps_reload);
 					break;
 
 				default:
@@ -1040,53 +1041,53 @@ void AmdSetSystemPowerState(UINT8 table_id)
 		{
 			if (u8BAT1_RSOC >= 85)
 			{
-				AmdLoadDPL1PState(ps_reload);
+				ApuSetPowerState(ps_reload);
 			}
 			else
 			{
-				AmdLoadDPL1PState(ps_reload);
+				ApuSetPowerState(ps_reload);
 			}
 		}
 		else
 		{
-			AmdLoadDPL1PState(ps_reload);
+			ApuSetPowerState(ps_reload);
 		}
 	}
 
 #endif
 }
 
-void AmdLoadDPL1PState(UINT8 pwr_state)
+void ApuSetPowerState(UINT8 pwr_state)
 {
 	switch (pwr_state)
 	{
 	case ps_init:
 		u8DPLX = 0;
 		u8DPLX_MIN = 0;
-		u8DPLX_MAX = DPL1_MAX_PSTATE;
+		u8DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX_Sys_Now = 0;
 		u8DPLX_Sys_Min = 0;
-		u8DPLX_Sys_Max = DPL1_MAX_PSTATE;
+		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
 		u8DPLX_BatOtp_Now = 0;
 		u8DPLX_BatOtp_Min = 0;
-		u8DPLX_BatOtp_Max = DPL1_MAX_PSTATE;
+		u8DPLX_BatOtp_Max = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
 		u8DPLX_BatLtOtp_Now = 0;
 		u8DPLX_BatLtOtp_Min = 0;
-		u8DPLX_BatLtOtp_Max = DPL1_MAX_PSTATE;
+		u8DPLX_BatLtOtp_Max = DPLX_MAX_PSTATE;
 #endif
 		break;
 
 	case ps_reload:
 		u8DPLX_Sys_Now = 0;
 		u8DPLX_Sys_Min = 0;
-		u8DPLX_Sys_Max = DPL1_MAX_PSTATE;
+		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
 		break;
 
 	case ps_clear:
 		u8DPLX_BatOtp_Now = 0;
 		u8DPLX_BatOtp_Min = 0;
-		u8DPLX_BatOtp_Max = DPL1_MAX_PSTATE;
+		u8DPLX_BatOtp_Max = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
 		u8DPLX_BatLtOtp_Now = 0;
 		u8DPLX_BatLtOtp_Min = 0;
@@ -1097,13 +1098,13 @@ void AmdLoadDPL1PState(UINT8 pwr_state)
 	case ps_adp_light:
 		u8DPLX_Sys_Now = 3;
 		u8DPLX_Sys_Min = 3;
-		u8DPLX_Sys_Max = DPL1_MAX_PSTATE;
+		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
 		break;
 
 	case ps_balance :
 		u8DPLX_Sys_Now = 1;
 		u8DPLX_Sys_Min = 1;
-		u8DPLX_Sys_Max = DPL1_MAX_PSTATE;
+		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
 		break;
 	}
 }

@@ -2166,8 +2166,8 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 {
 	if ((u8DPL1_Debounce_Count != 0)
-			&& (event != DPL1_SettErr)
-			&& (event != DPL1_LOWEST)
+			&& (event != DPLX_SET_ERROR)
+			&& (event != DPLX_SET_LOWEST)
 	   )
 	{
 		return;
@@ -2178,7 +2178,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 
 	switch (event)
 	{
-	case DPL1_StepUp:
+	case DPLX_STEP_UP:
 		if ((u8Throttle_Cause == throttle_ac_ocp_peak_on) || (u8Throttle_Cause == throttle_bat_ocp_peak_on))
 		{
 			u8DPLX = u8DPLX_MAX;
@@ -2193,7 +2193,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 
 		break;
 
-	case DPL1_StepDn:
+	case DPLX_STEP_DOWN:
 		if (u8DPLX > u8DPLX_MIN)
 		{
 			u8DPLX--;
@@ -2205,18 +2205,18 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 
 		break;
 
-	case DPL1_LOWEST://Set u8DPLX = 10 & write the default PL1 to PECI
+	case DPLX_SET_LOWEST://Set u8DPLX = 10 & write the default PL1 to PECI
 		u8DPLX = u8DPLX_MAX;
 		break;
 
-	case DPL1_StepRST://Set u8DPLX = 0 & write the default PL1 to PECI
+	case DPLX_SET_RESET://Set u8DPLX = 0 & write the default PL1 to PECI
 		//u8DPLX = 0 ;
 		break;
 
-	case DPL1_SettErr://dont set the u8DPLX and re write the DPL1 value
+	case DPLX_SET_ERROR://dont set the u8DPLX and re write the DPL1 value
 		break;
 
-	case DPL1_Fixed:
+	case DPLX_SET_FIXED:
 		break;
 	}
 

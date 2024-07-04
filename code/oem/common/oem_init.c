@@ -582,7 +582,7 @@ void InitOemVariable(void)
 	LoadECVerToRam();
 	//CPU_Speed_Info = 0x70;
 #if (PLATFORM_ID == AMD_PLATFORM)
-	AmdLoadDPL1PState(ps_init);
+	ApuSetPowerState(ps_init);
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)

@@ -76,13 +76,13 @@
 //-----------------------------------------------------------------------------
 // OCP Dynamic PL1 fucntion
 //-----------------------------------------------------------------------------
-#define DPL1_StepUp             0x01
-#define DPL1_StepDn             0x02
-#define DPL1_StepRST            0x03
-#define DPL1_SettErr            0x04
-#define DPL1_SetDone            0x05
-#define DPL1_LOWEST             0x06
-#define DPL1_Fixed              0x07
+#define DPLX_STEP_UP             0x01
+#define DPLX_STEP_DOWN             0x02
+#define DPLX_SET_RESET            0x03
+#define DPLX_SET_ERROR            0x04
+#define DPLX_SET_DONE            0x05
+#define DPLX_SET_LOWEST             0x06
+#define DPLX_SET_FIXED              0x07
 
 //-------------------------------------------------------
 //          clamshell mode

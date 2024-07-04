@@ -20,15 +20,16 @@
 /*
  * OCP Dynamic PL1 fucntion
  */
-#define DPL1_StepUp             0x01
-#define DPL1_StepDn             0x02
-#define DPL1_StepRST            0x03
-#define DPL1_SettErr            0x04
-#define DPL1_SetDone            0x05
-#define DPL1_LOWEST             0x06
-#define DPL1_Fixed              0x07
-#define DPL1_UpdateCurrPS       0x08
-#define DPL1_MAX_PSTATE			0x05
+#define DPLX_STEP_UP             		0x01
+#define DPLX_STEP_DOWN             		0x02
+#define DPLX_SET_RESET            		0x03
+#define DPLX_SET_ERROR            		0x04
+#define DPLX_SET_DONE            		0x05
+#define DPLX_SET_LOWEST             	0x06
+#define DPLX_SET_FIXED              	0x07
+#define DPLX_SET_POWER_STATE       		0x08
+
+#define DPLX_MAX_PSTATE					0x05
 
 
 extern void SetBatOCPLimit(void);
@@ -60,11 +61,11 @@ extern void ECCheckOCPSendQevent(void);
 
 /* AMD Platform Power Control Method */
 extern void AmdSystemPowerStateManager(void);
-extern void AmdOcpLevelService(UINT8 now_state);
+extern void ApuOcpLevelMethod(UINT8 now_state);
 extern void EnableAPUPowerStateUp(void);
 extern void EnableAPUPowerStateDown(void);
 extern void AmdSetSystemPowerState(UINT8 table_id);
-extern void AmdLoadDPL1PState(UINT8 pwr_state);
+extern void ApuSetPowerState(UINT8 pwr_state);
 
 
 #endif

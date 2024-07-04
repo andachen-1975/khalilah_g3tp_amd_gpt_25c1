@@ -984,7 +984,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	InitThermalTable1();
 	InitThermalTable2();
 	AmdSetSystemPowerState(PState_Cmd_86H);
-	AmdOcpLevelService(DPL1_UpdateCurrPS);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
@@ -1665,7 +1665,7 @@ void Hook_AA_MsUuidF34(void)
 		InitThermalTable1();
 		InitThermalTable2();
 #endif
-		AmdOcpLevelService(DPL1_UpdateCurrPS);
+		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
 #endif
@@ -1869,6 +1869,9 @@ void Hook_43_GPUControl(void)
 	{
 		ClearGPUReadFailCounter();
 		CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
+#if (PLATFORM_ID == AMD_PLATFORM)
+		GpuSetDeviceState();				/* update GPU Dx state */
+#endif
 	}
 	else
 	{
