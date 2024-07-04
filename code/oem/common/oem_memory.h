@@ -1420,22 +1420,24 @@ typedef struct _EC_FW_Ver
 #define u8MM_WData              	ECMEM_U8(OEMRAM4+0x03)
 /* Free 0x0404 ~ 0x0407 */
 
-/* ### 0x0408 ~ 0x0417 ###
+#define u8Adapter_Id        		ECMEM_U8(OEMRAM4+0x08)
+#define	u8Adapter_Id_Last			ECMEM_U8(OEMRAM4+0x09)
+
+/* ### 0x040A ~ 0x0417 ###
  * LED Control Variable Location
  */
-#define u16PWR_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x08)
-#define u16BAT_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x0A)
-#define u8LED_Task_Time       		ECMEM_U8(OEMRAM4+0x0C)
-#define u8BAT_LED_Index             ECMEM_U8(OEMRAM4+0x0D)
-#define u8PWR_LED_Index             ECMEM_U8(OEMRAM4+0x0E)
-#define u8SKIP_LED_GPIO             ECMEM_U8(OEMRAM4+0x0F)
-#define u8SYS_ERR_LED_Step   		ECMEM_U8(OEMRAM4+0x10)
-#define u8SYS_ERR_LED_Step_Time		ECMEM_U8(OEMRAM4+0x11)
-#define u8SYS_ERR_LED_Time			ECMEM_U8(OEMRAM4+0x12)
-#define	u8BAT_LOW_LED_Time       	ECMEM_U8(OEMRAM4+0x13)
-#define	u8FACTORY_LED_Store  		ECMEM_U8(OEMRAM4+0x14)
-#define u8BIOS_SerrLED		    	ECMEM_U8(OEMRAM4+0x15)
-/* Free 0x0416 ~ 0x0417 */
+#define u16PWR_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x0A)
+#define u16BAT_LED_Flash_Time    	ECMEM_U16(OEMRAM4+0x0C)
+#define u8LED_Task_Time       		ECMEM_U8(OEMRAM4+0x0E)
+#define u8BAT_LED_Index             ECMEM_U8(OEMRAM4+0x0F)
+#define u8PWR_LED_Index             ECMEM_U8(OEMRAM4+0x10)
+#define u8SKIP_LED_GPIO             ECMEM_U8(OEMRAM4+0x11)
+#define u8SYS_ERR_LED_Step   		ECMEM_U8(OEMRAM4+0x12)
+#define u8SYS_ERR_LED_Step_Time		ECMEM_U8(OEMRAM4+0x13)
+#define u8SYS_ERR_LED_Time			ECMEM_U8(OEMRAM4+0x14)
+#define	u8BAT_LOW_LED_Time       	ECMEM_U8(OEMRAM4+0x15)
+#define	u8FACTORY_LED_Store  		ECMEM_U8(OEMRAM4+0x16)
+#define u8BIOS_SerrLED		    	ECMEM_U8(OEMRAM4+0x17)
 
 /* ### 0x0418 ~ 0x0437 ###
  * System Current Variable Location
@@ -2179,8 +2181,6 @@ typedef struct _AMD_GPU_Data
 	#define	u8Redetect_Adp_Id			ECMEM_U8(OEMRAM8+0x3E)
 #endif
 
-#define u8Adapter_Id        		ECMEM_U8(OEMRAM8+0x3F)
-#define	u8Adapter_Id_Last			ECMEM_U8(OEMRAM8+0x40) 	/* add de-bounce time 2.5 second */
 #define	u8ACIn_Delay				ECMEM_U8(OEMRAM8+0x41)	/* add de-bounce time 2.5 second */
 #define u8PdAdp_MSGID_Time			ECMEM_U8(OEMRAM8+0x42)
 //#define u8ByPass_Step		    	ECMEM_U8(OEMRAM8+0x43)
