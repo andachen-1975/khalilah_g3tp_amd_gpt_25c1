@@ -16,18 +16,18 @@
 
 const sBoardID Board_ID_TBL[]=
 {
-	/*  Lv,             		lo_limit,            		Hi_limit,
-		u8Adapter_Id,       		u8GPU_ID,						PD_ID */
+	/*  Lv,             			lo_limit,            		Hi_limit,
+		Barrel Id,       			GPU Id,						PD Id 		*/
 	{
-		RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
-		ADP_BARL_65W,				NV_N17S,					RTK_PD
+		KR_CPU_TI_PD_GN21,			SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
+		ADP_BARL_230W,				NV_GN21,					TI_PD
 	},  /* Level 1, Range: 3V ~ 2.8096V */
 	{
-		RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
+		RPL_CPU_CC_LOGIC_DIS, 		SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
 		ADP_BARL_65W,				NV_N18S, 					NONE_PD
 	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
 	{
-		RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
+		RPL_CPU_RTK_PD_UMA,			SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
 		ADP_BARL_65W,				UMA,						RTK_PD
 	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
 	{
@@ -43,7 +43,7 @@ const sBoardID Board_ID_TBL[]=
 		ADP_BARL_200W,				NV_GN21,					TI_PD
 	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
 	{
-		ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
+		ADLN_CPU_15W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
 		ADP_BARL_45W,				UMA,						NONE_PD
 	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
 	{
@@ -51,7 +51,7 @@ const sBoardID Board_ID_TBL[]=
 		ADP_BARL_45W,				UMA,						RTK_PD
 	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
 	{
-		ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
+		ADLN_CPU_15W_RTK_PD_UMA,  	SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
 		ADP_BARL_45W,				UMA,						RTK_PD
 	},  /* Level 9, Range: 0.4922V ~ 0V */
 };

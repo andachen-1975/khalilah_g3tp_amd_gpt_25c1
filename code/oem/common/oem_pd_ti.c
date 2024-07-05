@@ -2306,6 +2306,39 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 				break;
 
+			case System_230W:
+				if (u32Adp_Watt >= (25*2))
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+
+					if (u32Adp_Watt >= (100*2))
+					{
+						(asPDDataS[Port].SVIDMsgID)=10;  // 100W PD ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
+				}
+
+				break;
+
 			default:
 				break;
 			}

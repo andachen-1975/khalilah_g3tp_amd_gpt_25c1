@@ -83,7 +83,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 	{ WRITE_P3T_VALUE,		{227	,227	,227	,227	,227	,227	}},	// P3T
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_DC[] =			// BAT RSOC > 40 %
+const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{45		,20		,15		,15		,15		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -93,12 +93,32 @@ const AMD_Pwr_table AMD_PWR_TBL_DC[] =			// BAT RSOC > 40 %
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_DC_less_40[] =	// BAT RSOC < 40 %
+const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40[] =	// BAT RSOC < 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{35		,20		,15		,15		,15		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{35		,20		,15		,15		,15		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{35		,20		,15		,15		,15		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL[] =			// BAT RSOC > 40 %
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{25		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ 0x3B,					{45		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{25		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 };
@@ -673,9 +693,9 @@ void apml_mailbox_runtime_service(void)
 				{
 					if (u8BAT1_RSOC < NVDC_ON_CAP)
 					{
-						cmd = AMD_PWR_TBL_DC_less_40[i].cmd;
+						cmd = AMD_PWR_TBL_DC_6CELL_less_40[i].cmd;
 						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC_less_40[i].Var[step] * 1000;	// Unit: mW
+						msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40[i].Var[step] * 1000;	// Unit: mW
 						apml_runtime_pwr_tbl_No = 60;
 						apml_pwr_table_Index = 0x02;
 						apml_power_table_ecram(cmd, msgIn);
@@ -691,9 +711,38 @@ void apml_mailbox_runtime_service(void)
 						}
 
 #endif
-						cmd = AMD_PWR_TBL_DC[i].cmd;
+						cmd = AMD_PWR_TBL_DC_6CELL[i].cmd;
 						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC[i].Var[step] * 1000;			// Unit: mW
+						msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL[i].Var[step] * 1000;			// Unit: mW
+						apml_pwr_table_Index = 0x03;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+				}
+				else
+				{
+					if (u8BAT1_RSOC < NVDC_ON_CAP)
+					{
+						cmd = AMD_PWR_TBL_DC_4CELL_less_40[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40[i].Var[step] * 1000;	// Unit: mW
+						apml_runtime_pwr_tbl_No = 60;
+						apml_pwr_table_Index = 0x02;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+					else
+					{
+#ifdef APML_ACPI_DBG
+
+						if ((ThermalMode & 0x0F) == NormalMode)
+						{
+							i=4;
+							apml_runtime_pwr_tbl_cmd_step = i;
+						}
+
+#endif
+						cmd = AMD_PWR_TBL_DC_4CELL[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL[i].Var[step] * 1000;			// Unit: mW
 						apml_pwr_table_Index = 0x03;
 						apml_power_table_ecram(cmd, msgIn);
 					}
@@ -772,7 +821,7 @@ void apml_mailbox_runtime_service(void)
 			{
 				i = i+1;
 
-				if (i >=sizeof(AMD_PWR_TBL_DC)/sizeof(AMD_Pwr_table))
+				if (i >=sizeof(AMD_PWR_TBL_DC_QuietMode)/sizeof(AMD_Pwr_table))
 				{
 					apml_runtime_pwr_tbl_cmd_step = 0;
 					CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);

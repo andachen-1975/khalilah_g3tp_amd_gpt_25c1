@@ -588,7 +588,7 @@ void GpuSetDeviceState(void)
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
 			&& IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 		{
 			/* system in AC mode */
 			if (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
@@ -604,21 +604,24 @@ void GpuSetDeviceState(void)
 				case 0 :
 				case 1 :
 				case 2 :
+				case 3 :
 					u8EC_GPU_DX_STATE = 0xD1;
 					break;
 
-				case 3 :
+				case 4 :
+				case 5 :
+				case 6 :
 					u8EC_GPU_DX_STATE = 0xD2;
 					break;
 
-				case 4 :
-					u8EC_GPU_DX_STATE = 0xD3;
-					break;
+				//case 4 :
+				//	u8EC_GPU_DX_STATE = 0xD3;
+				//	break;
 
-				case 5 :
-				case 6 :
-					u8EC_GPU_DX_STATE = 0xD5;
-					break;
+				//case 5 :
+				//case 6 :
+				//	u8EC_GPU_DX_STATE = 0xD5;
+				//	break;
 
 				default:
 					break;
@@ -639,25 +642,33 @@ void GpuSetDeviceState(void)
 				switch (u8DPLX)
 				{
 				case 0 :
-				case 1 :
-				case 2 :
-					u8EC_GPU_DX_STATE = 0xD2;
+					//				case 1 :
+					//				case 2 :
+					u8EC_GPU_DX_STATE = 0xD1;
 					break;
 
-				case 3 :
-					u8EC_GPU_DX_STATE = 0xD3;
-					break;
+				//				case 3 :
+				//					u8EC_GPU_DX_STATE = 0xD3;
+				//					break;
 
-				case 4 :
-					u8EC_GPU_DX_STATE = 0xD4;
-					break;
+				//				case 4 :
+				//					u8EC_GPU_DX_STATE = 0xD4;
+				//					break;
 
-				case 5 :
-				case 6 :
-					u8EC_GPU_DX_STATE = 0xD5;
-					break;
+				//				case 5 :
+				//				case 6 :
+				//					u8EC_GPU_DX_STATE = 0xD5;
+				//					break;
 
 				default:
+
+					/* Disable DB 2.0 */
+					if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+					{
+						SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+						ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+					}
+
 					break;
 				}
 			}
