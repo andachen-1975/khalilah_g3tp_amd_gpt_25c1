@@ -177,14 +177,14 @@ void ConfigACIn(void)
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
 #endif
-#ifdef AMD_MODERN_STANDBY_S3
+#ifdef WIN11_24H2_WAKE_EVENT
 
-	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+	if (SystemIsS3)
 	{
 		/*
-		 * AMD use power button to wakeup system from M.S
+		 * AMD suggestion Q-event to wakeup system when AC change in M.S
 		 */
-		PulseSBPowerButton(T_MS_WAKE_AMD); //for MS mode
+		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
 		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	}
@@ -272,7 +272,23 @@ void ConfigACOut(void)
 #if (BAT_CHARGER_SUPPORT)
 	TurnOffChgBAT1();
 #endif
-	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	if (SystemIsS3)
+	{
+		/*
+		 * AMD suggestion Q-event to notify system when AC change in M.S
+		 */
+		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
+		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+	}
+	else
+#endif
+	{
+		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+	}
+
 	u16CellOVP_Curr = 0;
 	u8Mfg_Charge_Flow = 0;
 	/* modify Reset Factory Battery learning command and set default 66% */

@@ -547,8 +547,12 @@ void BatLowWakeUp(void)		// [CHCECKED]
 		{
 			if (SystemIsS3)
 			{
-#ifdef AMD_MODERN_STANDBY_S3
-				PulseSBPowerButton(T_MS_WAKE_AMD);               // send a power button to wake up system 20200320
+#ifdef WIN11_24H2_WAKE_EVENT
+				/*
+				 * AMD suggestion Q-event to notify system when battery low
+				 * event in M.S
+				 */
+				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #else
@@ -2171,7 +2175,16 @@ void BatShipModeManager(void)
 			{
 				SET_MASK(u8STORAGE_MISC,ModeByBatS3);
 				/* send a power button to wake up system */
-				PulseSBPowerButton(T_MS_WAKE);
+#ifdef WIN11_24H2_WAKE_EVENT
+				/*
+				 * AMD suggestion Q-event to notify system when battery low
+				 * event in M.S
+				 */
+				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
+				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+				//PulseSBPowerButton(T_MS_WAKE);
+#endif
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
@@ -2580,8 +2593,17 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 			if (u8STORAGE_WakeS3_Time >= 30) 	/* 1s*30 = 30sec */
 			{
 				SET_MASK(u8STORAGE_MISC,ModeByBatS3);
+#ifdef WIN11_24H2_WAKE_EVENT
+				/*
+				 * AMD suggestion Q-event to notify system when battery low
+				 * event in M.S
+				 */
+				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
+				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 				/* send a power button to wake up system */
-				PulseSBPowerButton(T_MS_WAKE);
+				//PulseSBPowerButton(T_MS_WAKE);
+#endif
 			}
 		}
 		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)

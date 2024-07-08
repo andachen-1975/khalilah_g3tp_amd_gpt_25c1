@@ -2187,9 +2187,12 @@ const UINT8 sskey3_80_table[] =
 void CheckKBS3Wake(void)
 {
 	SET_MASK(u8SYS_WAKE_SOURCE,kbd_wake);
-#ifdef AMD_MODERN_STANDBY_S3
 	WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
-	PulseSBPowerButton(T_MS_WAKE_AMD);
+#ifdef WIN11_24H2_WAKE_EVENT
+	/*
+	 * SCI pin to wake up system
+	 */
+	ACPI_Gen_Int(QeventSCI);
 #else
 	PulseSBPowerButton(T_MS_WAKE);
 #endif

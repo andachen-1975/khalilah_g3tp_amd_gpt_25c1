@@ -1244,7 +1244,6 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 {
 
 	{ 0x0000,               0,      0,  },  // Dummy step always in the top of tabel
-	{ PF_DNBSWON_OFF,       0,      0,  },
 	{ S5_Pch_Gpio_PwrOn,  	0,      0,  },
 	{ S0_Usb_Dev_Pwr_On,    5,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
@@ -1266,6 +1265,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 #if (IR_SENSOR_SUPPORT)
 	{ Init_OST_IR_Sensor,	0,		0,	},
 #endif
+	{ PF_DNBSWON_OFF,       0,      0,  },
 	{ S3_S0Variable,        0,      0,  },  // always in the end of tabel
 
 };
@@ -1569,8 +1569,22 @@ void OEM_SX_S0CommVar(void)
 void SX_S0CommVar(void)
 {
 	u8System_Pwr_State=SYSTEM_S0;
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	/*
+	 * Keep EC Q-Event when system from M.S and OS will query wake source when
+	 * resume.
+	 */
+	if (!u8SYS_WAKE_SOURCE)
+	{
+		ResetSCIEvent();
+		ResetSMIEvent();
+	}
+
+#else
 	ResetSCIEvent();
 	ResetSMIEvent();
+#endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();
 #endif
@@ -1723,6 +1737,18 @@ UINT8 S3_S0Variable(void)
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
 	u8KB_S3_On_Time = 30;
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	/*
+	 * Add send key when user any key wake on M.S
+	 */
+	if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+	{
+		simple_code(0x47, MAKE_EVENT);            // undefine key make code
+		simple_code(0x47, BREAK_EVENT);           // undefine key break code
+	}
+
+#endif
 #ifdef UART_DEBUG
 	UartMsgEnterS3toS0();
 #endif

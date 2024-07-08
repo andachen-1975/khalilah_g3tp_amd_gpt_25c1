@@ -1168,6 +1168,20 @@ void LID_Close(void)
 		SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
 	}
 
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	if (SystemIsS3)
+	{
+		SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
+		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+		/*
+		 * AMD suggestion use Q-Event to notify system when lid status
+		 * change in M.S
+		 */
+		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+	}
+
+#endif
 	EVT_RamDebug(0xA1);
 #ifdef HP_BAT_STORAGE_MODE
 #if (EC_ROM_LOG_SUPPORT)
@@ -1284,9 +1298,13 @@ void LID_Open(void)
 		if (IS_MASK_CLEAR(u8POWER_FLAG2,quickweb_mode))
 		{
 			SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
-#ifdef AMD_MODERN_STANDBY_S3
 			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
-			PulseSBPowerButton(T_MS_WAKE_AMD);     // If support wake from S3 via LID 20200320
+#ifdef WIN11_24H2_WAKE_EVENT
+			/*
+			 * AMD suggestion use Q-Event to notify system when lid status
+			 * change in M.S
+			 */
+			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 #else
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton(T_MS_WAKE);
