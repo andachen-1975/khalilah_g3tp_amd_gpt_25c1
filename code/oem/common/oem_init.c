@@ -700,6 +700,9 @@ void CheckResetSource(void)
 	DisableAllInterrupt();
 	OEM_ShutDownCauseReadBack();
 #endif
+#ifdef HP_25C1_BATTERY_CHANGED
+	GetBatteryChangedData();
+#endif
 
 	if (SPCTRL4Status&0x02)
 	{

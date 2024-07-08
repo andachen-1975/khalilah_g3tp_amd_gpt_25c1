@@ -772,7 +772,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
  * Platform and small smart adapter with this combination is able to charge battery
  * in power off (S4/ S5) and sleep (S3) mode, but power on notebook from battery
  * pack when original notebook is off.
- * 
+ *
  */
 UINT8 CheckSystemAdpTooSmall(void)
 {
@@ -796,6 +796,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 			}
 		}
 	}
+
 #else
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
@@ -907,7 +908,6 @@ UINT8 CheckSystemAdpTooSmall(void)
 			return 0;
 		}
 	}
-
 
 #else
 

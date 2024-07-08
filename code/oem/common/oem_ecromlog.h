@@ -13,6 +13,12 @@
 
 //*****************************************************************************
 
+/* The ITE 51366 internal SPI Flash Mapping Table
+ * 0000:0000 - 0003:FFFF => EC Bin File
+ * 0004:0000 - 0004:0FFF => EC shutdown code
+ * 0004:1000 - 0004:1FFF => HP 25C1 battery changed feature
+ */
+
 /*-----------------------------------------------------------------------------
  * Parameter & Label Process Definition
  *---------------------------------------------------------------------------*/
@@ -121,9 +127,32 @@
 //#endif
 
 #define ECSHDNCODE_LOG_ADDRM            0xF9	// Shutdown code range = 0x1F900 ~ 0x1FBFF
-#define ECSHDNCODE_LOG_ADDRL            0x00	// Totally, 768-Byte with 32 * 3 per cycle 
+#define ECSHDNCODE_LOG_ADDRL            0x00	// Totally, 768-Byte with 32 * 3 per cycle
 #define ECSHDNCODE_LOG_SIZE				(0x1FBFF - 0x1F900 + 1)
 #define ECSHDNCODE_LOG_BLOCK_SIZE		256
+
+#ifdef HP_25C1_BATTERY_CHANGED
+	/*
+	* From 25C1, BIOS/EC performs the Battery Changed Check to indicate the
+	* original battery was replaced for users. BIOS/EC checks manufacture name
+	* and CT label of battery pack.
+	*
+	* The data format
+	* B[15:0] - battery CT Label
+	* B[47:16] - battery manufacture
+	*/
+	#if (EC_CODE_SIZE == EC_128KB)
+		#define ECBAT1DATA_LOG_ADDR		0x01FC00	/* 0x01FC00 = 127K */
+		#define ECBAT1DATA_LOG_SIZE		1024
+	#else
+		#define ECBAT1DATA_LOG_ADDR		0x041000	/* 0x041C00 = 260K-264K */
+		#define ECBAT1DATA_LOG_SIZE		4096
+	#endif
+	#define ECBAT1DATA_LOG_BLOCK_SIZE	256
+	#define K_ECBAT1DATA_PAGE			64
+	#define K_ECBAT1DATA_SIZE			48
+#endif
+
 
 /*-----------------------------------------------------------------------------
  * Data Structure Prototype
@@ -147,6 +176,11 @@ extern void OEM_Update_PD_Check(void);
 	extern void CheckSystemResumeSource(void);
 #endif
 
+#ifdef HP_25C1_BATTERY_CHANGED
+	extern UINT8 CheckBatteryChanged(void);
+	extern void GetBatteryChangedData(void);
+	extern void SetBatteryChangedData(void);
+#endif
 //-----------------------------------------------------------------------------
 #endif  //OEM_ECROMLOG_H
 /*-----------------------------------------------------------------------------

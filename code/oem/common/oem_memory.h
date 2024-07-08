@@ -1518,6 +1518,7 @@ typedef struct _BAT_Type_Data
 	#define u8BAT1_ALERT_MSG 			ECMEM_U8(ECRAM+0xF6)
 	#define bat_msg_601 	            BIT0	/* 1: */
 	#define bat_msg_607  	            BIT4	/* 1: */
+	#define bat1_msg_666				BIT7	/* 1: battery had changed */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
@@ -2236,6 +2237,16 @@ typedef struct _AMD_GPU_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#ifdef HP_25C1_BATTERY_CHANGED
+typedef struct _BAT_DATA_LAST
+{
+	UINT8 u8Data_Buf[48];        	/* [0008F:0080] - Battery CT Label */
+	/* [00AF:0090] - Battery Manufactor */
+} uBAT_DATA_LAST;
+#define uBAT_DATA_LAST          	(*((uBAT_DATA_LAST *)(OEMRAM7+0x80)))	/* (app) shutdown code */
+#define	u8HP_BAT1_DATA				uBAT_DATA_LAST.u8Data_Buf
+#define u8HP_BAT1_INDEX				ECMEM_U8(OEMRAM7+0xB0)
+#endif
 
 /* [FF:F0] - Backward Compatibile to IT5570 */
 #define	u16Fan1_Speed    			ECMEM_U16(OEMRAM7+0xF0)

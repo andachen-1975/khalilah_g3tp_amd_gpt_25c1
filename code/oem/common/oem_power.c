@@ -1738,6 +1738,14 @@ UINT8 S5_S0Variable(void)
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red));	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0;
+#ifdef HP_25C1_BATTERY_CHANGED
+
+	if (CheckBatteryChanged())
+	{
+		SET_MASK(u8BAT1_ALERT_MSG,bat1_msg_666);
+	}
+
+#endif
 	return 1;
 }
 
@@ -2040,6 +2048,9 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (EC_PORT_80H_DEBUG_MAXIM6958)
 	MAX6958_init();
+#endif
+#ifdef HP_25C1_BATTERY_CHANGED
+	SetBatteryChangedData();
 #endif
 #if 0	// NLX
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))

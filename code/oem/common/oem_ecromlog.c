@@ -622,5 +622,189 @@ void CheckSystemResumeSource(void)		// [CHECKED]
 
 #endif /*(EC_ROM_LOG_SUPPORT)*/
 
+#ifdef HP_25C1_BATTERY_CHANGED
+void GetBatteryChangedData(void)
+{
+	UINT32 bat1_data_last = 0;
+	int page_index, data_index;
+	UINT8 erase_cmd = SPICmd_Erase1KByte;
+#ifdef MIRROR_CODE_SUPPORT
+	bat1_data_last = ECBAT1DATA_LOG_ADDR;
+	u8HP_BAT1_INDEX = 0;
+
+	do
+	{
+		/* Raad a block data as 256-Byte */
+		memset(SPIBuffer,0,256);
+		ec_select_internal_spi();
+		Do_SPI_Read_ID();
+		Do_SPI_Read_256Bytes(SPIBuffer,bat1_data_last);
+
+		/*
+		 * Searching previous battery data
+		 * To set one block size (64-Bytes) of one battery
+		 * Using scan apprach (since the last byte - siezof(ShutDnArray)) for each block
+		 *
+		 */
+		for (page_index = 0 ; page_index < 4 ; page_index++)
+		{
+			if ((SPIBuffer[K_ECBAT1DATA_PAGE * page_index] == 0xFF)
+					&& (SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 1] == 0xFF)
+					&& (SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 2] == 0xFF)
+					&& (SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 3] == 0xFF))
+			{
+				/* Last battery data in this block */
+				ECROM_LOG_RamDebug(0x70);
+				break;
+			}
+			else if ((SPIBuffer[K_ECBAT1DATA_PAGE * page_index] != 'Q')
+					 && (SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 1] != 'C')
+					 && (SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 2] != 'I'))
+			{
+				/* The data is incorrect */
+				if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+				{
+					erase_cmd = SPICmd_Erase4KByte;
+				}
+
+				ec_select_internal_spi();
+				Do_SPI_Read_ID();
+				Do_SPI_Write_Status(SPIStatus_UnlockAll);
+				Do_SPI_Write_Enable();
+				Do_SPI_Erase(erase_cmd,ECBAT1DATA_LOG_ADDR);
+				Do_SPI_Write_Disable();
+			}
+			else
+			{
+				u8HP_BAT1_INDEX = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 3];
+
+				for (data_index=0; data_index<K_ECBAT1DATA_SIZE; data_index++)
+				{
+					u8HP_BAT1_DATA[data_index] = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 0x10 + data_index];
+				}
+
+				ECROM_LOG_RamDebug(0x71);
+				ECROM_LOG_RamDebug(SPIBuffer[K_ECBAT1DATA_PAGE * page_index]);
+				ECROM_LOG_RamDebug(SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 1]);
+				ECROM_LOG_RamDebug(SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 2]);
+				ECROM_LOG_RamDebug(SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 3]);
+			}
+		}
+
+		if (page_index == 4)
+		{
+			/* select next page */
+			bat1_data_last += 256;
+			ECROM_LOG_RamDebug(0x72);
+		}
+		else
+		{
+			ECROM_LOG_RamDebug(0x73);
+			break;
+		}
+	}
+	while (u8HP_BAT1_INDEX  < 64);
+
+#else
+#endif /*MIRROR_CODE_SUPPORT*/
+}
+
+UINT8 CheckBatteryChanged(void)
+{
+	int i=0;
+
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_factory_mode)
+			&& (IS_MASK_SET(u8BAT1_STATUS,bat_in)
+				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)))
+	{
+		/* battery function not active in factory mode */
+		for (i = 0 ; i < K_ECBAT1DATA_SIZE ; i++)
+		{
+			if (SMBInfoBuff[48+i] != u8HP_BAT1_DATA[i])
+			{
+				ECROM_LOG_RamDebug(0x74);
+				return 1;
+			}
+		}
+	}
+
+	ECROM_LOG_RamDebug(0x75);
+	return 0;
+}
+
+void SetBatteryChangedData(void)
+{
+	int i;
+	UINT32 bat1_data_last;
+	UINT8 erase_cmd = SPICmd_Erase1KByte;
+
+	if (!CheckBatteryChanged())
+	{
+		return;
+	}
+
+#ifdef MIRROR_CODE_SUPPORT
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		ECROM_LOG_RamDebug(0x76);
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
+	ec_select_internal_spi();
+	Do_SPI_Read_ID();
+	Do_SPI_Write_Status(SPIStatus_UnlockAll);
+
+	if (u8HP_BAT1_INDEX >= (ECBAT1DATA_LOG_SIZE / K_ECBAT1DATA_PAGE))
+	{
+		Do_SPI_Write_Enable();
+		Do_SPI_Erase(erase_cmd,ECBAT1DATA_LOG_ADDR);
+		u8HP_BAT1_INDEX = 0;
+		ECROM_LOG_RamDebug(0x77);
+		//Do_SPI_Write_Enable();
+		//Do_SPI_Write_256Bytes(SPIBuffer,ECLOG_ADDR);
+		//Do_SPI_Write_Disable();
+	}
+
+	bat1_data_last = ECBAT1DATA_LOG_ADDR + u8HP_BAT1_INDEX * K_ECBAT1DATA_PAGE;
+	u8HP_BAT1_INDEX ++;
+	ECROM_LOG_RamDebug(0x78);
+
+	for (i = 0 ; i < K_ECBAT1DATA_SIZE ; i++)
+	{
+		u8HP_BAT1_DATA[i] = SMBInfoBuff[48+i];
+	}
+
+	ECROM_LOG_RamDebug(0x79);
+	/* Write Battery Data Index */
+	Do_SPI_Write_Enable();
+	SPIBuffer[0] = 'Q';
+	Do_SPI_Write_Byte(&SPIBuffer[0], (bat1_data_last));
+	Do_SPI_Write_Enable();
+	SPIBuffer[0] = 'C';
+	Do_SPI_Write_Byte(&SPIBuffer[0], (bat1_data_last + 1));
+	Do_SPI_Write_Enable();
+	SPIBuffer[0] = 'I';
+	Do_SPI_Write_Byte(&SPIBuffer[0], (bat1_data_last + 2));
+	Do_SPI_Write_Enable();
+	SPIBuffer[0] = u8HP_BAT1_INDEX;
+	Do_SPI_Write_Byte(&SPIBuffer[0], (bat1_data_last + 3));
+	ECROM_LOG_RamDebug(0x7A);
+	/* Write new battery data */
+	bat1_data_last += 0x10;
+
+	for (i = 0 ; i < K_ECBAT1DATA_SIZE ; i++)
+	{
+		Do_SPI_Write_Enable();
+		Do_SPI_Write_Byte(&u8HP_BAT1_DATA[i], (bat1_data_last + i));
+	}
+
+	Do_SPI_Write_Disable();
+#else
+#endif
+}
+#endif	/* end of  (HP_25C1_BATTERY_CHANGED) */
+
+
 /*-----------------------------------------------------------------------------
  * End of OEM_HSPI.C */

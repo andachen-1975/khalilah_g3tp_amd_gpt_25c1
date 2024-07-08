@@ -374,6 +374,44 @@ void PM2_Cmd_55(void)
 	PM2DO = 0xFA;
 }
 
+void PM2_Cmd_5A(void)
+{
+	PM2DataCount = 0x01;
+}
+
+
+void PM2_Cmd_5A_Data(void)
+{
+#ifdef HP_AMD_FAN_POLICY_25C1
+	UINT8 erase_cmd = SPICmd_Erase1KByte;
+#endif
+
+	if (PM2DataCount == 0)
+	{
+		switch (PM2Data[0])
+		{
+		case 0xA5:
+#ifdef HP_AMD_FAN_POLICY_25C1
+			if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+			{
+				erase_cmd = SPICmd_Erase4KByte;
+			}
+
+			ec_select_internal_spi();
+			Do_SPI_Read_ID();
+			Do_SPI_Write_Status(SPIStatus_UnlockAll);
+			Do_SPI_Write_Enable();
+			Do_SPI_Erase(erase_cmd,ECBAT1DATA_LOG_ADDR);
+			Do_SPI_Write_Disable();
+#endif
+			break;
+
+		default:
+			break;
+		}
+	}
+}
+
 /*
  * Handle 68/6C command 6x for HP battery care
  */
@@ -1806,6 +1844,10 @@ void Hook_68Port(UINT8 pPM2Cmd)
 	case 0x3F:
 		PM2_Cmd_3FData();
 		break;
+
+	case 0x5A:
+		PM2_Cmd_5A_Data();
+		break;
 #if (HP_BAT_CARE_SUPPORT)
 
 	case 0x60:
@@ -1932,6 +1974,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0x55:
 		PM2_Cmd_55();
+		break;
+
+	case 0x5A:
+		PM2_Cmd_5A();
 		break;
 #if (HP_BAT_CARE_SUPPORT)
 

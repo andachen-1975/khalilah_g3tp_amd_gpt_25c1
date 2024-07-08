@@ -412,6 +412,7 @@
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #endif
 //#define HP_LID_AUTO_WAKE_24C2
+//#define HP_25C1_BATTERY_CHANGED
 /*
  * Control ACPI
  */
