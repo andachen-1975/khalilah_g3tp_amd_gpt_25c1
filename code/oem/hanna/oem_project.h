@@ -169,9 +169,8 @@
 	#if (EC_CODE_SIZE == EC_128KB)
 		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
 	#elif (EC_CODE_SIZE == EC_256KB)
-		//#define BBkMirrorSize               0xFD 	/* Mirror Size (254 KB) */  // for 256 k eflash
-		//#define BBkMirrorSize               0xFB 	/* Mirror Size (252 KB) */  // for 256 k eflash
-		#define BBkMirrorSize               0xFC 	/* Mirror Size (252 KB) */ // for 512 k eflash only use 256 k
+		//#define BBkMirrorSize 			  0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
+		#define BBkMirrorSize				0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
 	#endif
 
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
