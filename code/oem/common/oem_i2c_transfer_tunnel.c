@@ -147,7 +147,6 @@ void handle_i2c_tunnel(void)
 							break;
 
 						case IFX_PD:
-						case TI_PD:
 							for (wMoveCNT = wPFT_I2C_BYTE_COUNT; wMoveCNT > 0; wMoveCNT--)
 							{
 								PFT_I2C_DATA[wMoveCNT + 1] = PFT_I2C_DATA[wMoveCNT - 1];
@@ -155,6 +154,20 @@ void handle_i2c_tunnel(void)
 
 							PFT_I2C_DATA[0] = PFT_I2C_CMD[0];
 							PFT_I2C_DATA[1] = PFT_I2C_CMD[1];
+							break;
+
+						case TI_PD:
+							if (PFT_I2C_CRC_Check_Byte != 0xA5)
+							{
+								for (wMoveCNT = wPFT_I2C_BYTE_COUNT; wMoveCNT > 0; wMoveCNT--)
+								{
+									PFT_I2C_DATA[wMoveCNT + 1] = PFT_I2C_DATA[wMoveCNT - 1];
+								}
+
+								PFT_I2C_DATA[0] = PFT_I2C_CMD[0];
+								PFT_I2C_DATA[1] = PFT_I2C_CMD[1];
+							}
+
 							break;
 
 						default :
@@ -168,10 +181,26 @@ void handle_i2c_tunnel(void)
 						switch (System_Pd_type)
 						{
 						case IFX_PD:
-						case TI_PD:
 							ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
 														  ,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0]
 														  ,0, &PFT_I2C_DATA[0]);
+							break;
+
+						case TI_PD:
+							if (PFT_I2C_CRC_Check_Byte != 0xA5)
+							{
+								ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+															  ,(wPFT_I2C_BYTE_COUNT + 2), &PFT_I2C_DATA[0]
+															  ,0, &PFT_I2C_DATA[0]);
+							}
+							else
+							{
+								/* Write stream data */
+								ret = I2CCompatibleWrite2Read(u8PFT_I2C_Channel, (u8PFT_I2C_Addr & 0xFE)
+															  ,(wPFT_I2C_BYTE_COUNT), &PFT_I2C_DATA[0]
+															  ,0, &PFT_I2C_DATA[0]);
+							}
+
 							break;
 
 						case RTK_PD:
