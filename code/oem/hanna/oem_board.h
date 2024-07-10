@@ -45,8 +45,40 @@ typedef enum
 /*
  * Fan Always on RPM
  */
-#define Fan1AlwaysOnSpeed		2100	/* Fan 1 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed		1900	/* Fan 1 Set always on when HPCC exist */
 #define Fan2AlwaysOnSpeed	   	0		/* Fan 2 Set always on when HPCC exist */
+
+/*
+ * CPU setting
+ */
+#define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */
+#define CPUTooHotTimer_HOT  	75      /* debounce 75sec (time base is 1sec) */
+#define CpuTooHotOffset     	10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
+#define SysTooHot           	104     /* Local temperature too hot ( because doesn't enable) */
+#define SysTooHotTimer     		40      /* debounce 40sec (time base is 1sec) */
+#define SkipCPUTempCnt      	5
+
+/*
+ * Local Temperature setting
+ */
+
+/*
+ * CPU PROCHOT : Local Temperature Trigger Value
+ */
+#define TLOCAL_PROCHOT_ON				72
+#define TLOCAL_PROCHOT_OFF				70
+
+/*
+ * EC Shutdown : Local Temperature over limit and timeout
+ */
+#define TLOCAL_LID_CLOSE_SHUTDOWN       74
+#define TIME_LOCAL_SHUTDOWN				10
+
+/*
+ * EC Hiberantion : Local Temperature over limit and timeout
+ */
+#define TLOCAL_HOT_S4             		97
+#define TIME_LOCAL_HOT_S4				20
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);

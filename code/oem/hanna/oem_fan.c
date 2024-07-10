@@ -41,35 +41,35 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_ARL_H_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  42,   0,  50,   0,  21,  19  }, // Level 0
-	{   0,  99,  44,  38,  53,  47,  25,  23  }, // Level 1
-	{   0,  99,  46,  40,  56,  50,  29,  27  }, // Level 2
-	{   0,  99,  48,  42,  59,  53,  32,  30  }, // Level 3
-	{  85,  99,  53,  44,  65,  56,  35,  33  }, // Level 4
-	{  87,  64,  53,  49,  65,  62,  39,  37  }, // Level 5
-	{  89,  68,  53,  49,  65,  99,  43,  41  }, // Level 6
-	{  95,  72,  95,  49,  95,  99,  46,  44  }, // Level 7
-	{ 127,  92, 127,  92, 127,  92,  53,  51  }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+	{   0,  99,  32,   0,  47,  45,  19,   0  }, // Level 0
+	{   0,  99,  33,  30,  50,  47,  19,  17  }, // Level 1
+	{   0,  99,  34,  31,  52,  49,  22,  19  }, // Level 2
+	{   0,  99,  36,  33,  54,  51,  24,  21  }, // Level 3
+	{  70,  99,  38,  34,  57,  53,  26,  23  }, // Level 4
+	{  86,  68,   0,  35,   0,  55,  28,  26  }, // Level 5
+	{  89,  77,   0,  99,   0,  99,  28,  31  }, // Level 6
+	{  90,  85,   0,  99,   0,  99,  31,  33  }, // Level 7
+	{  92,  86,   0,  99,   0,  99,  35,  38  }, // Level 8
+	{  93,  87,   0,  99,   0,  99,  40,  42  }, // Level 9
+	{  95,  89,   0,  99,   0,  99,  43,  45  }, // Level 10
+	{ 127,  90,   0,  99,   0,  99,  46,  49  }, // Level 11
 };
 
 const thermal ThermalTable1_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  46,   49 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 7
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 8
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 9
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 10
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 11
 };
 
 //===========================================================================
@@ -77,37 +77,36 @@ const thermal ThermalTable1_FullSpeed[] =
 //===========================================================================
 const thermal ThermalTable2_ARL_H_GN21[] =
 {
-	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  52,   0,  40,   0,  51,   0,  21,  19  }, // Level 0
-	{  54,  49,  40,  37,  53,  48,  25,  23  }, // Level 1
-	{  56,  51,  42,  37,  55,  50,  29,  27  }, // Level 2
-	{  58,  53,  44,  39,  57,  52,  32,  30  }, // Level 3
-	{  60,  55,  46,  41,  59,  54,  35,  33  }, // Level 4
-	{  62,  57,  48,  43,  61,  56,  39,  37  }, // Level 5
-	{  64,  59,  50,  45,  63,  58,  43,  41  }, // Level 6
-	{  95,  61,  95,  47,  95,  60,  46,  44  }, // Level 7
-	{ 127,  90, 127,  90, 127,  90,  53,  51  }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  32,   0,  47,  45,  19,   0  }, // Level 0
+	{   0,  99,  33,  30,  50,  47,  19,  17  }, // Level 1
+	{   0,  99,  34,  31,  52,  49,  22,  19  }, // Level 2
+	{   0,  99,  36,  33,  54,  51,  24,  21  }, // Level 3
+	{  68,  99,  38,  34,  57,  53,  26,  23  }, // Level 4
+	{  70,  66,   0,  35,   0,  55,  28,  26  }, // Level 5
+	{  72,  68,   0,  99,   0,  99,  28,  31  }, // Level 6
+	{  73,  70,   0,  99,   0,  99,  31,  33  }, // Level 7
+	{  74,  72,   0,  99,   0,  99,  35,  38  }, // Level 8
+	{  76,  73,   0,  99,   0,  99,  40,  42  }, // Level 9
+	{  77,  75,   0,  99,   0,  99,  43,  45  }, // Level 10
+	{ 127,  76,   0,  99,   0,  99,  46,  49  }, // Level 11
 };
 
 const thermal ThermalTable2_FullSpeed[] =
 {
-	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
+	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  46,   49 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  46,   49 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 7
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 8
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 9
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 10
+	{ 127, 127, 127, 127, 127, 127,  46,   49 }, // Level 11
 };
 
 /*
@@ -595,20 +594,20 @@ void InitThermalTable1(void)
 			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 	{
 		u8Fan1_ExcepLv = 0;
-		u8Fan1_Max_Speed = 60;			/* set Fan 1 Max RPM = 60 * 100 = 6000 */
-		u8Fan2_Max_Speed = 57;			/* set Fan 1 Max RPM = 57 * 100 = 5700 */
+		u8Fan1_Max_Speed = 46;			/* set Fan 1 Max RPM = 46 * 100 = 4600 */
+		u8Fan2_Max_Speed = 49;			/* set Fan 1 Max RPM = 49 * 100 = 4900 */
 		/* if DIS sku!!
 		 * N17 did NOT service D-Notify
 		 */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
-		u8Local_Hot_Temp = 85;
-		/* it's mean disable thermistor hot to hibernation!! */
-		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-		u8Thm_Lid_Prochot_On = 0;
-		u8Thm_Lid_Prochot_Off = 0;
-		u16Thm_Lid_Prochot_S4_Time = 0;
-		u16Thm_Lid_Prochot_S5_Time = 0;
+		u8Local_Hot_Temp = TLOCAL_HOT_S4;
+		u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
+		/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+		u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
+		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
+		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+		u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 		u8Fan1_Level = 1;
 		u8Fan2_Level = 1;
 
@@ -642,20 +641,20 @@ void InitThermalTable1(void)
 		{
 		default:
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = 60;			/* set Fan 1 Max RPM = 60 * 100 = 6000 */
-			u8Fan2_Max_Speed = 57;			/* set Fan 1 Max RPM = 57 * 100 = 5700 */
+			u8Fan1_Max_Speed = 46;			/* set Fan 1 Max RPM = 46 * 100 = 4600 */
+			u8Fan2_Max_Speed = 49;			/* set Fan 1 Max RPM = 49 * 100 = 4900 */
 			/* if DIS sku!!
 			 * N17 did NOT service D-Notify
 			 */
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = 85;
-			/* it's mean disable thermistor hot to hibernation!! */
-			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-			u8Thm_Lid_Prochot_On = 0;
-			u8Thm_Lid_Prochot_Off = 0;
-			u16Thm_Lid_Prochot_S4_Time = 0;
-			u16Thm_Lid_Prochot_S5_Time = 0;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
+			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+			u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 
 			while (index<(sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)))
 			{
@@ -1749,7 +1748,8 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) && (u8CPU_TjMax != 0))
+	//if ((CPUTemperature >= (u8CPU_TjMax - 1)) && (u8CPU_TjMax != 0))
+	if ((CPUTemperature >= (u8CPU_TjMax - 2)) && (u8CPU_TjMax != 0))
 	{
 		u16CPU_Hot_Time++;
 

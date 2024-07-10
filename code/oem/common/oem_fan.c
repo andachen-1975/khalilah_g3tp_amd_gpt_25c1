@@ -602,13 +602,13 @@ void InitThermalTable1(void)
 		 */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
-		u8Local_Hot_Temp = 85;
-		/* it's mean disable thermistor hot to hibernation!! */
-		/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-		u8Thm_Lid_Prochot_On = 0;
-		u8Thm_Lid_Prochot_Off = 0;
-		u16Thm_Lid_Prochot_S4_Time = 0;
-		u16Thm_Lid_Prochot_S5_Time = 0;
+		u8Local_Hot_Temp = TLOCAL_HOT_S4;
+		u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
+		/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+		u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
+		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
+		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+		u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 		u8Fan1_Level = 1;
 		u8Fan2_Level = 1;
 
@@ -649,13 +649,13 @@ void InitThermalTable1(void)
 			 */
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = 85;
-			/* it's mean disable thermistor hot to hibernation!! */
-			/* it's mean disable LID Prochot enable thermistor hot to hibernation!! */
-			u8Thm_Lid_Prochot_On = 0;
-			u8Thm_Lid_Prochot_Off = 0;
-			u16Thm_Lid_Prochot_S4_Time = 0;
-			u16Thm_Lid_Prochot_S5_Time = 0;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
+			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+			u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 
 			while (index<(sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)))
 			{

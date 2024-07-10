@@ -1760,8 +1760,10 @@ typedef struct _ANX_74xx_CTL
 
 #define	u8Thm_Lid_Prochot_On	    ECMEM_U8(OEMRAM4+0xF4)
 #define u8Thm_Lid_Prochot_Off  	    ECMEM_U8(OEMRAM4+0xF5)
-#define	u16Thm_Lid_Prochot_S5_Time	ECMEM_U16(OEMRAM4+0xF6)
-#define u16Thm_Lid_Prochot_S4_Time 	ECMEM_U16(OEMRAM4+0xF8)
+#define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF6)
+#define u8Thm_Lid_Shutdown_Time		ECMEM_U8(OEMRAM4+0xF7)
+#define u8Thm_Lid_Shutdown_Cnt		ECMEM_U8(OEMRAM4+0xF8)
+
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
 
@@ -3873,8 +3875,8 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8DC_Prochot_Time       	ECMEM_U8(OEMRAM11+0xE3)
 #define u16Sys_Hot_Time		    	ECMEM_U16(OEMRAM11+0xE4)
 #define u8thm_Skip_Time         	ECMEM_U8(OEMRAM11+0xE6)
-//#define u8Thermal_Tbl_Index         ECMEM_U8(OEMRAM11+0xE7)
-#define	u8Thmister_Hot_Time	    	ECMEM_U8(OEMRAM11+0xE8)
+#define u8Thmister_Hot_Time         ECMEM_U8(OEMRAM11+0xE7)
+#define	u8Thmister_Hot_Cnt	    	ECMEM_U8(OEMRAM11+0xE8)
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
 #define u8CPU_Prochot_Count	    	ECMEM_U8(OEMRAM11+0xEA)
 /* Free 0x11EB ~ 0x11EF */

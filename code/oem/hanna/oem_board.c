@@ -98,18 +98,18 @@ UINT16 SetupHwVcLimit(void)
 	switch (u8Board_Id)
 	{
 	case ARL_H_GN21_X4_145W:
-		/* define 86C to assert alarm */
-		u16hw_vc_limit = 0x0134;
+		/* define 100C to assert alarm */
+		u16hw_vc_limit = 0x00D3;
 		break;
 
 	case ARL_H_GN21_X4_80W:
-		/* define 86C to assert alarm */
-		u16hw_vc_limit = 0x0134;
+		/* define 100C to assert alarm */
+		u16hw_vc_limit = 0x00D3;
 		break;
 
 	default:
-		/* define 83C to assert alarm */
-		u16hw_vc_limit = 0x0134;
+		/* define 100C to assert alarm */
+		u16hw_vc_limit = 0x00D3;
 		break;
 	}
 

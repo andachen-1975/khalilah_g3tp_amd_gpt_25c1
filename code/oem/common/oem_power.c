@@ -3730,71 +3730,95 @@ void SystemWatchdogTimer(void)		// [CHECKED]
  * The protect condition : setting by project power
  * 	1. CPU Temp (NTC) >= u8Thm_Lid_Prochot_On and Lid close : CPU PROCHOT Enable
  * 	2. CPU Temp (NTC) <= u8Thm_Lid_Prochot_Off and Lid close : CPU PROCHOT Disable
- * 	3. CPU PROCHOT Enable and keep u16Thm_Lid_Prochot_S4_Time time : System enter hibernation
- * 	4. CPU PROCHOT Enable and keep u16Thm_Lid_Prochot_S5_Time time : System shutdown
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
+			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
+			&& (Read_HDMI_In() == 0)
+	   )
 	{
-		if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
+		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 		{
-			if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
+			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
 			{
-				if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
-				{
-					SET_MASK(u8CPU_Prochot_Cause, Thermistor_On);
-				}
-				else if (u8THERMISTOR1_TEMP <= u8Thm_Lid_Prochot_Off)
-				{
-					CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
-				}
+				SET_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 			}
-			else
+			else if (u8THERMISTOR1_TEMP <= u8Thm_Lid_Prochot_Off)
 			{
 				CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8CPU_Prochot_Cause,Thermistor_On);
+			CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		}
 
+		if (u8Thm_Lid_Shutdown_Temp != 0)
+		{
+			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
+			{
+				u8Thm_Lid_Shutdown_Cnt++;
+
+				if (u8Thm_Lid_Shutdown_Cnt >= u8Thm_Lid_Shutdown_Time)
+				{
+					Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
+					u8Thm_Lid_Shutdown_Cnt = 0;
+				}
+			}
+			else
+			{
+				u8Thm_Lid_Shutdown_Cnt = 0;
+			}
+		}
+		else
+		{
+			u8Thm_Lid_Shutdown_Cnt = 0;
+		}
+	}
+	else
+	{
+		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
+		u8Thm_Lid_Shutdown_Cnt = 0;
+	}
+
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	{
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
-			u8Thmister_Hot_Time++;
+			u8Thmister_Hot_Cnt++;
 
-			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
+			if (u8Thmister_Hot_Cnt >= u8Thmister_Hot_Time)		/* Debounce time = 1s * 20 = 20 seconds */
 			{
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
-				u8CPU_TEMP = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
+				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
 				u8Thmister_Hot_Time = 0;
 			}
 		}
 		else
 		{
-			//CLEAR_MASK(u8SYS_MISC1,local_hot_to_s4);
-			u8Thmister_Hot_Time = 0;
+			u8Thmister_Hot_Cnt = 0;
 		}
 	}
 	else
 	{
 		if (u8THERMISTOR1_TEMP >= (u8Local_Hot_Temp + 20))
 		{
-			u8Thmister_Hot_Time++;
-			/*
-			if (u8Thmister_Hot_Time >= 10)					// Debounce time =1s *10 = 10 seconds
+			u8Thmister_Hot_Cnt++;
+#if 0
+
+			if (u8Thmister_Hot_Cnt >= u8Thmister_Hot_Time)					/* Debounce time =1s *10 = 10 seconds */
 			{
 				SET_MASK(u8SYS_MISC1,local_hot_to_s4);
-				u8CPU_TEMP = u8CPU_TjMax;					// Set CPU temperature to Tj_max to notify system into S4
-				u8Thmister_Hot_Time=0;
+				u8CPU_TEMP = u8CPU_TjMax;					/* Set CPU temperature to Tj_max to notify system into S4 */
+				u8Thmister_Hot_Cnt = 0;
 			}
-			*/
+
+#endif
 		}
 		else
 		{
-			//	CLEAR_MASK(u8SYS_MISC1,local_hot_to_s4);
-			u8Thmister_Hot_Time = 0;
+			u8Thmister_Hot_Cnt = 0;
 		}
 	}
 }

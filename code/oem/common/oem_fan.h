@@ -107,16 +107,6 @@
  */
 
 /*
- * CPU setting
- */
-#define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */
-#define CPUTooHotTimer_HOT  	10      /* debounce 10sec (time base is 1sec) */
-#define CpuTooHotOffset     	10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
-#define SysTooHot           	104     /* Local temperature too hot ( because doesn't enable) */
-#define SysTooHotTimer     		40      /* debounce 40sec (time base is 1sec) */
-#define SkipCPUTempCnt      	5
-
-/*
  * CPU Tjmax setting
  */
 #define CPU_Tjmax_ID_85W    	0x01    /* u8SYS_MISC5 [2:1] */
