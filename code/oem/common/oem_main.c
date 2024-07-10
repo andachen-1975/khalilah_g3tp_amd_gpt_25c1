@@ -238,7 +238,9 @@ void Hook_Timer5msEvent(void)
 	if ((SystemIsS0) && (!u8HOST_CS_FLAG))
 	{
 		/* CPU prochot control */
-		CPU_Prochot_Check();					// duty prochot function
+		CPU_Prochot_Check();
+		/* GPU prochot control */
+		GPU_Prochot_Check();
 #if (PLATFORM_ID == INTEL_PLATFORM)
 		gpu_get_dx_state();						// D notify workaround
 #endif

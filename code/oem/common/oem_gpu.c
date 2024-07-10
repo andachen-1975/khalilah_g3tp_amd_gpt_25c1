@@ -799,7 +799,7 @@ void GPU_Power_Control()		// NEED TO CHECK???
 /*
  * Hook at Hook_Timer100msEventB
  */
-void GPUProchotCheck(void)
+void GPU_Prochot_Check(void)
 {
 #if (HP_GAMING_MODEL)
 
