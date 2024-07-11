@@ -100,13 +100,6 @@
 #define Cmd_Unknow              0x60
 #define Cmd_SMBFail             0x70
 
-/*
- * battery level setting
- */
-#define HP_Low_battery_level        8
-#define HP_Reserve_battery_level    6
-#define HP_Critical_battery_level   3
-
 #define AC_Off_Line             	0
 #define AC_On_Line              	1
 

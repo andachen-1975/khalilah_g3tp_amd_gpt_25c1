@@ -80,6 +80,14 @@ typedef enum
 #define TLOCAL_HOT_S4             		97
 #define TIME_LOCAL_HOT_S4				20
 
+/*
+ * HP battery level setting
+ */
+#define HP_Low_battery_level        	8
+#define HP_Reserve_battery_level    	6
+#define HP_Critical_battery_level   	3
+
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern void WABoardIdOverWrite(void);
