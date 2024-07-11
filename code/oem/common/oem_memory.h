@@ -108,19 +108,23 @@ typedef enum
  */
 typedef enum
 {
-	UMA = 0,						/* UMA always set to "0" */
-	/* Nvidia GPUs: 0x01 ~ 0x0F */
-	NV_N17S = 0x01,
-	NV_N18S = 0x02,					/* Support VGA turbo mode */
-	NV_GN18 = 0x03,					/* Support VGA turbo mode */
-	NV_GN20 = 0x04,
-	NV_GN21 = 0x05,
-	NV_GN22 = 0x06,
-	NV_GPU_MAX_INDEX = 0x0F,
-	/* AMD GPUs: 0x11 ~ 0x1F */
-	AMD_R17M_P1_70_40W = 0x11,		/* AMD GPUs: 0x01 ~ 0x0F */
-	AMD_R17M_E1_90_85W,
-	AMD_GPU_MAX_INDEX = 0x1F,
+	UMA = 						0,	/* UMA always set to "0" */
+	/* Nvidia GPUs: 0x01 ~ 0x3F */
+	NV_GN20 = 					0x04,
+	NV_GN20_S7_B = 				0x05,
+	NV_GN20_P0_R_K2 = 			0x06,
+	NV_GN21 = 					0x08,
+	NV_GN21_X2 = 				0x09,
+	NV_GN21_X4 = 				0x0A,
+	NV_GN21_X6 = 				0x0B,
+	NV_GN22 = 					0x10,
+	NV_GN22_X2 = 				0x11,
+	NV_GN22_X4 = 				0x12,
+	NV_GN22_X6 = 				0x13,
+
+	/* AMD GPUs: 0x40 ~ 0x7F */
+	AMD_R17M_P1_70_40W = 		0x80,		/* AMD GPUs: 0x01 ~ 0x0F */
+	AMD_R17M_E1_90_85W = 		0x81,
 } eGPU_ID;
 
 //*****************************************************************************
