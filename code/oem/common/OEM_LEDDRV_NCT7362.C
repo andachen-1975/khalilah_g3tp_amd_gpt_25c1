@@ -261,13 +261,7 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 
 	if (SystemIsS0 && (!u8HOST_CS_FLAG))
 	{
-#if 0
-		//Check OGH color to patch
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor, &GreenColor, &BlueColor, &RedColor, &GreenColor, &BlueColor);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor1, &GreenColor1, &BlueColor1, &RedColor1, &GreenColor1, &BlueColor1);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor2, &GreenColor2, &BlueColor2, &RedColor2, &GreenColor2, &BlueColor2);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor3, &GreenColor3, &BlueColor3, &RedColor3, &GreenColor3, &BlueColor3);
-#endif
+		FourZoneLed_OGH_RGB_Patch(&u8Red_Color0, &PatchColorZone[0]);
 
 		/*
 		 * If percent = 0xFF, only update RGB value
@@ -287,18 +281,18 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 
 		KbledRamDebug(0x18);
 		KbledRamDebug(percent);
-		ColorZone[0] = (UINT16)((u8Red_Color0*percent)/100);
-		ColorZone[1] = (UINT16)((u8Green_Color0*percent)/100);
-		ColorZone[2] = (UINT16)((u8Blue_Color0*percent)/100);
-		ColorZone[3] = (UINT16)((u8Red_Color1*percent)/100);
-		ColorZone[4] = (UINT16)((u8Green_Color1*percent)/100);
-		ColorZone[5] = (UINT16)((u8Blue_Color1*percent)/100);
-		ColorZone[6] = (UINT16)((u8Red_Color2*percent)/100);
-		ColorZone[7] = (UINT16)((u8Green_Color2*percent)/100);
-		ColorZone[8] = (UINT16)((u8Blue_Color2*percent)/100);
-		ColorZone[9] = (UINT16)((u8Red_Color3*percent)/100);
-		ColorZone[10]= (UINT16)((u8Green_Color3*percent)/100);
-		ColorZone[11]= (UINT16)((u8Blue_Color3*percent)/100);
+		ColorZone[0] = (UINT16)((PatchColorZone[0]*percent)/100);
+		ColorZone[1] = (UINT16)((PatchColorZone[1]*percent)/100);
+		ColorZone[2] = (UINT16)((PatchColorZone[2]*percent)/100);
+		ColorZone[3] = (UINT16)((PatchColorZone[3]*percent)/100);
+		ColorZone[4] = (UINT16)((PatchColorZone[4]*percent)/100);
+		ColorZone[5] = (UINT16)((PatchColorZone[5]*percent)/100);
+		ColorZone[6] = (UINT16)((PatchColorZone[6]*percent)/100);
+		ColorZone[7] = (UINT16)((PatchColorZone[7]*percent)/100);
+		ColorZone[8] = (UINT16)((PatchColorZone[8]*percent)/100);
+		ColorZone[9] = (UINT16)((PatchColorZone[9]*percent)/100);
+		ColorZone[10]= (UINT16)((PatchColorZone[10]*percent)/100);
+		ColorZone[11]= (UINT16)((PatchColorZone[11]*percent)/100);
 
 		//=======================
 		//	 ZONE 1 ~ ZONE 4

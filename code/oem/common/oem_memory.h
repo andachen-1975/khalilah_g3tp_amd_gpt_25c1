@@ -4076,7 +4076,6 @@ typedef struct _EC_SMBus
 //  OEM RAM 13 (0008:1300 ~ 0008:13FF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	LED_Driver					ECMEM_U8(OEMRAM13+0x00)
 #define TLC59116_INIT       		BIT0
 #define TLC59116_STOP       		BIT1
@@ -4084,88 +4083,33 @@ typedef struct _EC_SMBus
 #define NXP9955B_STOP       		BIT3
 #define NCT7362Y_INIT       		BIT4
 #define NCT7362Y_STOP       		BIT5
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	LED_Address					ECMEM_U8(OEMRAM13+0x01)
 #define TLC59116_Addr       		BIT0    //0 : nck,  1:ack
 #define NXP9955B_Addr       		BIT1    //0 : nck,  1:ack
 #define NCT7362Y_Addr       		BIT2    //0 : nck,  1:ack
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define	LED_Init					ECMEM_U8(OEMRAM13+0x03)
+#define	LED_Init					ECMEM_U8(OEMRAM13+0x02)
 #define Init_Done					0x5A
 #define Init_Fail					0xFE
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x1304 ~ 0x130F */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+#define OGH_RGB_Patch_MISC			ECMEM_U8(OEMRAM13+0x03)
+#define SkipPatch					BIT0
+
+#define u8ColorMode            		ECMEM_U8(OEMRAM13+0x04)
+/* Free 0x1305 ~ 0x130F */
+
 typedef struct _ColorZone
 {
 	UINT8   u8ColorZoneBuf[12];		/* [0x1C:0x10] - */
 } U_ColorZone;
 #define uColorZone            		(*((U_ColorZone *)(OEMRAM13+0x10)))
 #define ColorZone					uColorZone.u8ColorZoneBuf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x131D ~ 0x1324 */
-
-#define RedColor4             		ECMEM_U8(OEMRAM13+0x25)
-#define GreenColor4           		ECMEM_U8(OEMRAM13+0x26)
-#define BlueColor4            		ECMEM_U8(OEMRAM13+0x27)
-#define RedColor5             		ECMEM_U8(OEMRAM13+0x28)
-#define GreenColor5           		ECMEM_U8(OEMRAM13+0x29)
-#define BlueColor5            		ECMEM_U8(OEMRAM13+0x2A)
-#define RedColor6             		ECMEM_U8(OEMRAM13+0x2B)
-#define GreenColor6           		ECMEM_U8(OEMRAM13+0x2C)
-#define BlueColor6            		ECMEM_U8(OEMRAM13+0x2D)
-#define RedColor7             		ECMEM_U8(OEMRAM13+0x2E)
-#define GreenColor7           		ECMEM_U8(OEMRAM13+0x2F)
-#define BlueColor7            		ECMEM_U8(OEMRAM13+0x30)
-#define RedColorMode1         		ECMEM_U8(OEMRAM13+0x31)
-#define GreenColorMode1       		ECMEM_U8(OEMRAM13+0x32)
-#define BlueColorMode1        		ECMEM_U8(OEMRAM13+0x33)
-#define FactoryLedTestR       		ECMEM_U8(OEMRAM13+0x34)
-#define FactoryLedTestG       		ECMEM_U8(OEMRAM13+0x35)
-#define FactoryLedTestB       		ECMEM_U8(OEMRAM13+0x36)
-#define u8ColorMode            		ECMEM_U8(OEMRAM13+0x37)
-/* Free 0x1338 ~ 0x1339 */
-#define Voodoo_count          		ECMEM_U8(OEMRAM13+0x3A)
-#define Breathing_Time        		ECMEM_U8(OEMRAM13+0x3B)
-#define Breathing_RedColor    		ECMEM_U8(OEMRAM13+0x3C)
-#define Breathing_GreenColor  		ECMEM_U8(OEMRAM13+0x3D)
-#define Breathing_BlueColor   		ECMEM_U8(OEMRAM13+0x3E)
-#define Breathing_RedColor1   		ECMEM_U8(OEMRAM13+0x3F)
-#define Breathing_GreenColor1 		ECMEM_U8(OEMRAM13+0x40)
-#define Breathing_BlueColor1  		ECMEM_U8(OEMRAM13+0x41)
-#define Breathing_RedColor2   		ECMEM_U8(OEMRAM13+0x42)
-#define Breathing_GreenColor2 		ECMEM_U8(OEMRAM13+0x43)
-#define Breathing_BlueColor2  		ECMEM_U8(OEMRAM13+0x44)
-#define Breathing_RedColor3   		ECMEM_U8(OEMRAM13+0x45)
-#define Breathing_GreenColor3 		ECMEM_U8(OEMRAM13+0x46)
-#define Breathing_BlueColor3  		ECMEM_U8(OEMRAM13+0x47)
-#define COLORIDX_Breathing    		ECMEM_U8(OEMRAM13+0x48)
-#define Breathing_Count       		ECMEM_U8(OEMRAM13+0x49)
-#define ColorCycle_Count1     		ECMEM_U8(OEMRAM13+0x4A)
-/* Free 0x134B */
-#define Breathing_Count1      		ECMEM_U8(OEMRAM13+0x4C)
-#define Breathing_Count2      		ECMEM_U8(OEMRAM13+0x4D)
-#define Breathing_Count8      		ECMEM_U8(OEMRAM13+0x4E)
-#define COLORIDX_ColorCycle   		ECMEM_U8(OEMRAM13+0x4F)
-#define Breathing_RedSum      		ECMEM_U8(OEMRAM13+0x50)
-#define Breathing_GreenSum    		ECMEM_U8(OEMRAM13+0x51)
-#define Breathing_BlueSum     		ECMEM_U8(OEMRAM13+0x52)
-#define ColorCycle_Count      		ECMEM_U8(OEMRAM13+0x53)
-#define Breathing_RedCount    		ECMEM_U8(OEMRAM13+0x54)
-/* Free 0x1355 */
-#define Breathing_GreenCount  		ECMEM_U8(OEMRAM13+0x56)
-/* Free 0x1357 */
-#define Breathing_BlueCount   		ECMEM_U8(OEMRAM13+0x58)
-/* Free 0x1359 */
-#define Colorcycle_Percent    		ECMEM_U8(OEMRAM13+0x5A)
-#define Voodoo_ColorMode      		ECMEM_U8(OEMRAM13+0x5B)
-#define Breathing_ColorMode   		ECMEM_U8(OEMRAM13+0x5C)
-#define ColorCycle_ColorMode  		ECMEM_U8(OEMRAM13+0x5D)
-/* Free 0x135E ~ 0x135F */
+/* Free 0x131D ~ 0x131F */
+#define uPatchColorZone            	(*((U_ColorZone *)(OEMRAM13+0x20)))
+#define PatchColorZone				uPatchColorZone.u8ColorZoneBuf
+/* Free 0x132D ~ 0x132F */
+/* Free 0x1330 ~ 0x135F */
 
 /* ### 0x1360 ~ 0x138F ###
  * HP 4 Zone Power On Animation

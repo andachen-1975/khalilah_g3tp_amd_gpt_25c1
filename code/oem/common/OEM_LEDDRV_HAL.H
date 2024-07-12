@@ -23,7 +23,9 @@ typedef struct Led_4Zonestruct
 
 typedef struct Led_RGB_S
 {
-	UINT8 Color[3];
+	UINT8 Red;
+	UINT8 Green;
+	UINT8 Blue;
 } Led_RGB;
 
 extern void KBLedPowerInit(void);
@@ -37,4 +39,5 @@ extern void ExitFactoryFourZoneControl(void);
 #if (HP_4ZONE_PWRON_ANIMATION)
 	extern void FourZoneLed_SpecialCtrl(void);
 #endif
+extern void FourZoneLed_OGH_RGB_Patch(UINT8 *OGH_Org, UINT8 *OGH_Patch);
 #endif

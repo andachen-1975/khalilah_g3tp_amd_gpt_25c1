@@ -265,7 +265,7 @@ void KBLedDrvManager(void)
 #define LED_DELAY_SYNC_T0		100
 #define LED_DELAY_SYNC_T1		50
 
-const Led_RGB PwrOnRGBZone0[] =		// Zone 0 (Right)
+const U_RGB_Data PwrOnRGBZone0[] =		// Zone 0 (Right)
 {
 	{{ 255,  50,   0 }},
 	{{ 255,  10,  48 }},
@@ -277,7 +277,7 @@ const Led_RGB PwrOnRGBZone0[] =		// Zone 0 (Right)
 	{{ 255,  50,   0 }},
 };
 
-const Led_RGB PwrOnRGBZone1[] =		// Zone 1 (Mid)
+const U_RGB_Data PwrOnRGBZone1[] =		// Zone 1 (Mid)
 {
 	{{ 255,  15,   1 }},
 	{{ 255,   4,  94 }},
@@ -289,7 +289,7 @@ const Led_RGB PwrOnRGBZone1[] =		// Zone 1 (Mid)
 	{{ 255,  15,   1 }},
 };
 
-const Led_RGB PwrOnRGBZone2[] =		// Zone 2 (Left)
+const U_RGB_Data PwrOnRGBZone2[] =		// Zone 2 (Left)
 {
 	{{ 255,   1,   1 }},
 	{{ 250,  15, 132 }},
@@ -301,7 +301,7 @@ const Led_RGB PwrOnRGBZone2[] =		// Zone 2 (Left)
 	{{ 255,   1,   1 }},
 };
 
-const Led_RGB PwrOnRGBZone3[] =		// Zone 3 (WASD)
+const U_RGB_Data PwrOnRGBZone3[] =		// Zone 3 (WASD)
 {
 	{{ 255,  10,  22 }},
 	{{ 250,  15, 230 }},
@@ -325,7 +325,7 @@ const UINT8 PwrOnLedFPS[8] =
 	10,
 };
 
-const Led_RGB *PwrOnRGBZone[] =
+const U_RGB_Data *PwrOnRGBZone[] =
 {
 	PwrOnRGBZone0,
 	PwrOnRGBZone1,
@@ -413,7 +413,7 @@ void LedPwrOnAnimationDefaultLoad(UINT8 TurnOnLED)
 	LEDSpecialBuf[3].Color[1] = PwrOnRGBZone3[0].Color[1];
 	LEDSpecialBuf[3].Color[2] = PwrOnRGBZone3[0].Color[2];
 	SET_MASK(u8LEDSpecialMode, LedLoadPwrOnDefault);
-	u8LEDSpecialModeTableSize = sizeof(PwrOnRGBZone3)/sizeof(Led_RGB);
+	u8LEDSpecialModeTableSize = sizeof(PwrOnRGBZone3)/sizeof(U_RGB_Data);
 	//u8LEDSpecialModeDlyCnt 	= 100;
 	u8LEDSpecialModeDlyCnt = 0;
 	u8LEDSpecialModeIndex = 0;
@@ -435,9 +435,9 @@ void LedPwrOnAnimationColorRun(void)
 	UINT16 TargetColor = 0;
 	UINT16 CurrentColor = 0;
 	UINT16 Delta = 0;
-	const Led_RGB *Temp_Zone;
-	const Led_RGB *TargetRGB;
-	const Led_RGB *CurrentRGB;
+	const U_RGB_Data *Temp_Zone;
+	const U_RGB_Data *TargetRGB;
+	const U_RGB_Data *CurrentRGB;
 	Frame = PwrOnLedFPS[u8LEDSpecialModeIndex];
 
 	if (IS_MASK_CLEAR(u8LEDSpecialMode, LedLoadPwrOnDefault))
@@ -557,4 +557,106 @@ void FourZoneLed_SpecialCtrl(void)
 }
 
 #endif
+#if (HP_4ZONE_OGH_RGB_PATCH)
+const Led_RGB OGH_Org_Color[] =
+{
+	{ 234,   0,  42 },	/* Red				0xEA/0x00/0x2A	*/
+	{ 249,  53,  15 },	/* Omen Red			0xF9/0x35/0x0F	*/
+	{ 250, 113,  15 },	/* Orange			0xFA/0x71/0x0F	*/
+	{ 250, 172,  15 },	/* Mustard			0xFA/0xAC/0x0F	*/
+	{ 250, 211,  15 },	/* Yellow			0xFA/0xD3/0x0F	*/
+	{ 250, 250,  15 },	/* Bright Yellow	0xFA/0xFA/0x0F	*/
+	{ 132, 250,  15 },	/* Lime				0x84/0xFA/0x0F	*/
+	{  15, 250,  54 },	/* Green			0x0F/0xFA/0x36	*/
+	{  15, 250, 132 },	/* Teal				0x0F/0xFA/0x84	*/
+	{  15, 250, 211 },	/* Cyan				0x0F/0xFA/0xD3	*/
+	{  15, 211, 250 },	/* Baby Blue		0x0F/0xD3/0xFA	*/
+	{  15, 132, 250 },	/* Blue				0x0F/0x84/0xFA	*/
+	{  15,  54, 250 },	/* Dark Bule		0x0F/0x36/0xFA	*/
+	{ 113,  15, 250 },	/* Purple			0x71/0x0F/0xFA	*/
+	{ 191,  15, 250 },	/* Magenta			0xBF/0x0F/0xFA	*/
+	{ 250,  15, 231 },	/* Pink				0xFA/0x0F/0xE7	*/
+	{ 250,  15, 132 },	/* Barbie			0xFA/0x0F/0x84	*/
+	{ 255, 255, 255 },	/* White			0xFF/0xFF/0xFF	*/
+};
+
+const Led_RGB OGH_Patch_Color[] =
+{
+	{ 255,   0,   0 },	/* Red				0xFF/0x00/0x00	*/
+	{ 255,  15,   1 },	/* Omen Red			0xFF/0x0F/0x01	*/
+	{ 255,  50,   0 },	/* Orange			0xFF/0x32/0x00	*/
+	{ 255, 133,   0 },	/* Mustard			0xFF/0x85/0x00	*/
+	{ 255, 180,   0 },	/* Yellow			0xFF/0xB4/0x00	*/
+	{ 255, 255,  10 },	/* Bright Yellow	0xFF/0xFF/0x0A	*/
+	{  90, 255,   5 },	/* Lime				0x5A/0xFF/0x05	*/
+	{  20, 255,   5 },	/* Green			0x14/0xFF/0x05	*/
+	{  40, 255,  50 },	/* Teal				0x28/0xFF/0x32	*/
+	{  15, 255, 120 },	/* Cyan				0x0F/0xFF/0x78	*/
+	{   0,   0,   0 },	/* Baby Blue		*/
+	{   0,  50, 150 },	/* Blue				0x00/0x32/0x96	*/
+	{   0,   0, 255 },	/* Dark Bule		0x00/0x00/0xFF	*/
+	{  90,   0, 255 },	/* Purple			0x5A/0x00/0xFF	*/
+	{   0,   0,   0 },	/* Magenta			*/
+	{   0,   0,   0 },	/* Pink				*/
+	{   0,   0,   0 },	/* Barbie			*/
+	{   0,   0,   0 },	/* White			*/
+};
+#endif
+
+void FourZoneLed_OGH_RGB_Patch(UINT8 *RGB_Org, UINT8 *RGB_Mod)
+{
+#if (HP_4ZONE_OGH_RGB_PATCH)
+	UINT8 i, j;
+
+	/* i = 0~3 => Zone1/2/3/4 */
+	for (i = 0; i < 4; i++)
+	{
+		if (IS_MASK_CLEAR(OGH_RGB_Patch_MISC, SkipPatch))
+		{
+			for (j = 0; j < (sizeof(OGH_Org_Color)/sizeof(Led_RGB)); j++)
+			{
+				if ((OGH_Org_Color[j].Red == *((RGB_Org+(i*3))+0))
+						&& (OGH_Org_Color[j].Green == *((RGB_Org+(i*3))+1))
+						&& (OGH_Org_Color[j].Blue == *((RGB_Org+(i*3))+2)))
+				{
+					if ((OGH_Patch_Color[j].Red == 0x00)
+							&& (OGH_Patch_Color[j].Green == 0x00)
+							&& (OGH_Patch_Color[j].Blue == 0x00))
+					{
+						/* If RGB patch code = 0x00, use orignal OGH RGB */
+						*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+						*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+						*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+					}
+					else
+					{
+						*((RGB_Mod+(i*3))+0) = OGH_Patch_Color[j].Red;
+						*((RGB_Mod+(i*3))+1) = OGH_Patch_Color[j].Green;
+						*((RGB_Mod+(i*3))+2) = OGH_Patch_Color[j].Blue;
+					}
+				}
+			}
+		}
+		else
+		{
+			/* Skip OGH RGB patch */
+			*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+			*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+			*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+		}
+	}
+
+#else
+	UINT8 i;
+
+	/* i = 0~3 => Zone1/2/3/4 */
+	for (i = 0; i < 4; i++)
+	{
+		*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+		*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+		*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+	}
+
+#endif
+}
 #endif

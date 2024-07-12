@@ -209,29 +209,23 @@ void NXP9955B_LedWmiMode4Pattern(UINT8 percent)
 
 	if (SystemIsS0 && (!u8HOST_CS_FLAG))
 	{
-#if 0
-		//Check OGH color to patch
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor, &GreenColor, &BlueColor, &RedColor, &GreenColor, &BlueColor);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor1, &GreenColor1, &BlueColor1, &RedColor1, &GreenColor1, &BlueColor1);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor2, &GreenColor2, &BlueColor2, &RedColor2, &GreenColor2, &BlueColor2);
-		NXP9955B_UpdateRGB_OGHPatch(&RedColor3, &GreenColor3, &BlueColor3, &RedColor3, &GreenColor3, &BlueColor3);
-#endif
+		FourZoneLed_OGH_RGB_Patch(&u8Red_Color0, &PatchColorZone[0]);
 
 		if (percent != 0)
 		{
 			I2C_WR_BUFFER[0] = 0x8A;
-			I2C_WR_BUFFER[1] = u8Red_Color0;		// PWM0 duty
-			I2C_WR_BUFFER[2] = u8Green_Color0;		// PWM1 duty
-			I2C_WR_BUFFER[3] = u8Blue_Color0;		// PWM2 duty
-			I2C_WR_BUFFER[4] = u8Red_Color1;		// PWM3 duty
-			I2C_WR_BUFFER[5] = u8Green_Color1;		// PWM4 duty
-			I2C_WR_BUFFER[6] = u8Blue_Color1;		// PWM5 duty
-			I2C_WR_BUFFER[7] = u8Red_Color2;		// PWM6 duty
-			I2C_WR_BUFFER[8] = u8Green_Color2;		// PWM7 duty
-			I2C_WR_BUFFER[9] = u8Blue_Color2;		// PWM8 duty
-			I2C_WR_BUFFER[10] = u8Red_Color3;		// PWM9 duty
-			I2C_WR_BUFFER[11] = u8Green_Color3;		// PWM10 duty
-			I2C_WR_BUFFER[12] = u8Blue_Color3;		// PWM11 duty
+			I2C_WR_BUFFER[1] = PatchColorZone[0];		// PWM0 duty
+			I2C_WR_BUFFER[2] = PatchColorZone[1];		// PWM1 duty
+			I2C_WR_BUFFER[3] = PatchColorZone[2];		// PWM2 duty
+			I2C_WR_BUFFER[4] = PatchColorZone[3];		// PWM3 duty
+			I2C_WR_BUFFER[5] = PatchColorZone[4];		// PWM4 duty
+			I2C_WR_BUFFER[6] = PatchColorZone[5];		// PWM5 duty
+			I2C_WR_BUFFER[7] = PatchColorZone[6];		// PWM6 duty
+			I2C_WR_BUFFER[8] = PatchColorZone[7];		// PWM7 duty
+			I2C_WR_BUFFER[9] = PatchColorZone[8];		// PWM8 duty
+			I2C_WR_BUFFER[10] = PatchColorZone[9];		// PWM9 duty
+			I2C_WR_BUFFER[11] = PatchColorZone[10];		// PWM10 duty
+			I2C_WR_BUFFER[12] = PatchColorZone[11];		// PWM11 duty
 		}
 		else
 		{

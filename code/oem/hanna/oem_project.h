@@ -339,8 +339,10 @@
 	#define SUPPORT_LEDDRV_NCT7362
 	#define HP_4ZONE_PWRON_ANIMATION		TRUE
 	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
+	#define HP_4ZONE_OGH_RGB_PATCH			TRUE
 #else
 	#define HP_4ZONE_PWRON_ANIMATION		FALSE
+	#define HP_4ZONE_OGH_RGB_PATCH			FALSE
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
