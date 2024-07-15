@@ -56,7 +56,7 @@
 #define ShipModeEnterFromFACmd		0x6
 #define ShipModeEnterFromReEnter    0x7
 #define StorgeStartFromCmd       	0x8
-#define ShipModeStartFromCmd       	0x9
+#define ShipModeEnterFromHotkey     0x9
 #define ShipModeEnterFromBatLow    	0xb
 //#define StorgeEnterFrom               0x6
 //#define StorgeEnterFrom               0x7

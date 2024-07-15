@@ -305,7 +305,8 @@ void CheckWakeFromBatStorageMode(void)
 
 			if (((ECBTemp2>>4)==ShipModeEnterFromFACmd)
 					|| ((ECBTemp2>>4)==ShipModeEnterFromReEnter)
-					|| ((ECBTemp2>>4)==ShipModeEnterFromBatLow))
+					|| ((ECBTemp2>>4)==ShipModeEnterFromBatLow)
+					|| ((ECBTemp2>>4)==ShipModeEnterFromHotkey))
 			{
 				/*
 				 * Wake from Ship Mode!!
@@ -320,11 +321,8 @@ void CheckWakeFromBatStorageMode(void)
 				/*
 				 * Battery supplier suggestion EC/Bios code should be after 3sec to
 				 * report normal SMBus data for next interface (BIOS or others).
-				 *
-				 * It takes 1 second for set wake charge finished to CheckSMBusStatus.
-				 * So the count needs to be reduced 1 second
 				 */
-				u8BAT1_Data_Ready_Time = (300-100);
+				u8BAT1_Data_Ready_Time = 40;
 			}
 			else
 			{

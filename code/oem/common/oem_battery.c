@@ -1903,7 +1903,9 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 	UINT8 u8_i2c_rd_byte_count;
 	UINT8 u8_i2c_wr_byte_count;
 
-	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in) || IS_MASK_SET(u8BAT1_MISC3,bat1_shipmode))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in)
+			|| IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid)
+			|| IS_MASK_SET(u8BAT1_MISC3,bat1_shipmode))
 	{
 		CLEAR_MASK(u8BAT1_MISC3,bat1_low_temp);
 		return;
@@ -2388,6 +2390,8 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		break;
 
 	case Bat_Ship_mode_SendCmd :
+		/* Save enter ship mode event!! */
+		OEM_BatteryStorgeModeLogUpdate(0, ShipModeEnterFromHotkey);
 		/*
 		 * battery ship mode : ship command (0x03)
 		 * send ship command to battery enter ship mode

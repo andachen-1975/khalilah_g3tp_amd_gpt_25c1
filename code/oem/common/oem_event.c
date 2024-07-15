@@ -1073,7 +1073,25 @@ void PSWOverrided(void)
  */
 UINT8 GetBat1Status(void)
 {
-	return (!Read_BAT1_In());
+	UINT8 new_state = 0;
+
+	if (u8BSHP_WaitFinish != 0)
+	{
+		new_state = 0;
+	}
+	else
+	{
+		if (Read_BAT1_In())
+		{
+			new_state = 0;
+		}
+		else
+		{
+			new_state = 1;
+		}
+	}
+
+	return new_state;
 }
 
 /*
