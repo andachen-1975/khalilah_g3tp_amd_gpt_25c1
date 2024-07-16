@@ -965,29 +965,6 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
 	SPIDataPointer = DataPointer;
-#if 0
-
-	if (EC_Indirect_Selection==SPI_selection_internal)	// internal
-	{
-		SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-		SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
-	}
-	else									// external
-	{
-#ifdef BIOS_32M_SUPPORT
-		SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
-		SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
-		SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);
-		SPIAddrCycle[0] = ((ulSPIAddress >> 24) & 0x0F);
-#else
-		SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
-		SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
-		SPIAddrCycle[0] = ((ulSPIAddress >> 16) & 0xFF);
-#endif
-	}
-
-#endif
 	SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
 	SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
 	SPIAddrCycle[1] = ((ulSPIAddress >> 16) & 0xFF);

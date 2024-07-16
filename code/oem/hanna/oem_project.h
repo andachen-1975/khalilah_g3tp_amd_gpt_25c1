@@ -39,8 +39,6 @@
 *****************************************************************************/
 
 //#define EC_FORMAL_RELEASE
-//#define BIOS_32M_SUPPORT					/* Define : 4-bytes address of BIOS ROM */
-
 
 #define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
 #define PLATFORM_ID					INTEL_PLATFORM
