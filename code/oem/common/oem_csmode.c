@@ -668,11 +668,12 @@ void CS_User_Absent(void)
 
 				if (u16PanelOff_LEDOff_Time==0)
 				{
-					SET_MASK(u8KBLed_Event,CS_Leave_LED);
+					SET_MASK(u8KBLed_Event, CS_Leave_LED);
+					CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
+					NUMLED_OFF();
 					CAPLED_OFF();
-					/*
-					 *  check if time out flag/Tablet flag/CS mode flag was be set!!
-					 */
+					TP_LED_OFF();
+					FNLK_LED_OFF();
 					EnterKBLedOffState();
 				}
 			}
@@ -700,8 +701,12 @@ void CS_User_Absent(void)
 				u8CS_ABSENT_STATUS = 0x01;
 				Fan1FullOff();
 				Fan2FullOff();
-				SET_MASK(u8KBLed_Event,CS_Leave_LED);
+				SET_MASK(u8KBLed_Event, CS_Leave_LED);
+				CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
+				NUMLED_OFF();
 				CAPLED_OFF();
+				TP_LED_OFF();
+				FNLK_LED_OFF();
 				EnterKBLedOffState();
 #if (SUPER_KB_SUPPORT)
 
@@ -832,7 +837,6 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 				&& IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid) 				/* lid on */
 				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
 		{
-			LED_DimmingMode_Disable();
 			TurnOnAllLED();
 #if (TYPEC_PD_SUPPORT)
 			oem_pd_S0iXToS0();

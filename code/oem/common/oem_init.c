@@ -227,7 +227,7 @@ void OemHWInitialize(void)
 	ChangePLLFrequency(ProjectPLLSetting);
 	InitECRegs();
 	LED_DimmingMode_Disable();
-	PWRLED1_PWM();
+	//PWRLED1_PWM();
 #ifdef MIRROR_CODE_SUPPORT
 	Mirror_SPITriState();
 #ifdef  MIRROR_WRITEONCE_SUPPORT

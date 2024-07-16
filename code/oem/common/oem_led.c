@@ -126,21 +126,6 @@ void ProcessPowerLed(void)		// [CHECKED]
 		u16PWR_LED_Flash_Time = 0x0001;
 	}
 
-#ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK WITH G3Q
-
-	if (SystemIsS0
-			&& IS_MASK_CLEAR(u8HP_WMI0, sys_screen_on)
-			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
-			&& (u16PanelOff_LEDOff_Time == 0)
-			&& u8HOST_CS_FLAG)
-		/* Add for Connect Standby
-		 * modified Pwr Led off when system enter CS, but not screen off */
-	{
-		u8PWR_LED_Index = 3;
-	}
-
-#endif /* (HP_CONNECTEDSTANDBY) */
-
 	if ((SystemIsS5 || SystemIsDS5) || (u8System_Pwr_State == SYSTEM_EC_WDTRST))	/* pre-set S5 */
 	{
 		u8PWR_LED_Index = 3;
@@ -690,6 +675,15 @@ void ProcessShipStorageModeLED(void)		// [CHECKED]
  */
 void TurnOnAllLED(void)
 {
+	if (Led_Data & BIT1)
+	{
+		NUMLED_ON();
+	}
+	else
+	{
+		NUMLED_OFF();
+	}
+
 	/* Sync. caps lock led from keyboard command */
 	if (Led_Data_CAPS)
 	{
@@ -700,12 +694,31 @@ void TurnOnAllLED(void)
 		CAPLED_OFF();
 	}
 
+	if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
+	{
+		TP_LED_OFF();
+	}
+	else
+	{
+		TP_LED_ON();
+	}
+
+	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
+	{
+		FNLK_LED_ON();
+	}
+	else
+	{
+		FNLK_LED_OFF();
+	}
+
+	LED_DimmingMode_Disable();
 	PWRLED1_ON();
 #ifdef HP_CONNECTEDSTANDBY
 
-	if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+	if (IS_MASK_SET(u8KBLed_Event, CS_Leave_LED))
 	{
-		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
+		CLEAR_MASK(u8KBLed_Event, CS_Leave_LED);
 	}
 
 #endif
@@ -953,6 +966,7 @@ void S0_SXTurnOffLED(void)
 	TP_LED_OFF();
 	CAPLED_OFF();
 	NUMLED_OFF();
+	FNLK_LED_OFF();
 #ifdef HP_SYSTEM_ERROR_LED
 	SystemErrorLED_OFF();
 #endif
@@ -979,8 +993,6 @@ void S0_SXTurnOffLED(void)
 		LED_DimmingMode_Disable();
 		PWRLED1_GPIO();
 	}
-
-	PWRLED1_OFF();	// ???? checking with HW pull down
 }
 
 /*

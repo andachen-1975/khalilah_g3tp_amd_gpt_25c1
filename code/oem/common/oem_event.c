@@ -1168,11 +1168,10 @@ void LID_Close_Qk(void)
 void LID_Close(void)
 {
 	LID_Close_Qk();
-	//LID_Close_Qk();
 	LID_CONTROL_Close();
-	TP_LED_OFF();
-	CAPLED_OFF();
 	NUMLED_OFF();
+	CAPLED_OFF();
+	TP_LED_OFF();
 	FNLK_LED_OFF();
 
 	if (SystemIsS0)

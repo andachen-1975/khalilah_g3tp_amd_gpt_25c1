@@ -332,6 +332,50 @@ UINT8 PF_Read_SUSC(void)
  */
 UINT8 PF_MAINON_ON(void)
 {
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+	{
+		/* Normal S0 */
+#if (IO830x_SUPPORT)		// PS CHECK
+		if (Led_Data_CAPS)
+		{
+			CAPLED_ON();
+		}
+		else
+		{
+			CAPLED_OFF();
+		}
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
+		{
+			TP_LED_OFF();
+		}
+		else
+		{
+			TP_LED_ON();
+		}
+
+		if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
+		{
+			FNLK_LED_ON();
+		}
+		else
+		{
+			FNLK_LED_OFF();
+		}
+
+#endif
+		Set_KBLED_PWM();		// NEED TO CHECK 0430
+	}
+	else
+	{
+		/* Wake From M.S (S3)*/
+#if (IO830x_SUPPORT)		// PS CHECK
+		CAPLED_OFF();
+		TP_LED_OFF();
+		FNLK_LED_OFF();
+#endif
+	}
+
 	MAINON_ON();
 	TS_PWR_ON();
 	LAN_RST_OFF();
@@ -397,50 +441,6 @@ void PF_SSD_ON(void)
  */
 UINT8 S0_Dev_Pwr_On(void)
 {
-	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-	{
-		/* Normal S0 */
-#if (IO830x_SUPPORT)		// PS CHECK
-		if (Led_Data_CAPS)
-		{
-			CAPLED_ON();
-		}
-		else
-		{
-			CAPLED_OFF();
-		}
-
-		if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
-		{
-			TP_LED_OFF();
-		}
-		else
-		{
-			TP_LED_ON();
-		}
-
-		if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
-		{
-			FNLK_LED_ON();
-		}
-		else
-		{
-			FNLK_LED_OFF();
-		}
-
-#endif
-		Set_KBLED_PWM();		// NEED TO CHECK 0430
-	}
-	else
-	{
-		/* Wake From M.S (S3)*/
-#if (IO830x_SUPPORT)		// PS CHECK
-		CAPLED_OFF();
-		TP_LED_OFF();
-		FNLK_LED_OFF();
-#endif
-	}
-
 	OVDD_EN_ON();
 	PF_SSD_ON();
 #if (EC_USB_CHARGER)

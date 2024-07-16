@@ -387,19 +387,6 @@ UINT8 PF_Read_SUSC(void)
  */
 UINT8 PF_MAINON_ON(void)
 {
-	MAINON_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
-	return 1;
-}
-
-/*
- * Trun on device power
- */
-UINT8 S0_Dev_Pwr_On(void)
-{
 #if (IO830x_SUPPORT)		// PS CHECK
 
 	if (Led_Data_CAPS)
@@ -429,8 +416,20 @@ UINT8 S0_Dev_Pwr_On(void)
 		FNLK_LED_OFF();
 	}
 
-	Set_KBLED_PWM();		// NEED TO CHECK 0430
 #endif
+	MAINON_ON();
+	/* Only for consistancy of function type.
+	 * Change function type from (void *)(funcPtr)(void)
+	 * to (UINT8 *)(funcPtr)(void)
+	 */
+	return 1;
+}
+
+/*
+ * Trun on device power
+ */
+UINT8 S0_Dev_Pwr_On(void)
+{
 	OVDD_EN_ON();
 #if (EC_USB_CHARGER)
 	OEM_USBPS_CONTROL(USBMode_CDP);
