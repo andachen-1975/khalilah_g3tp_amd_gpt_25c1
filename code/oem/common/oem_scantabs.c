@@ -554,8 +554,10 @@ void DCModeDelayPowerOn(void)
 //-----------------------------------------------------------------
 // The function of checking to generate BSOD by hotkey
 //-----------------------------------------------------------------
-#define BSODHotkey_RCtrl    0x8D        // RIGHT CTRL
-#define BSODHotkey_RShift   0x89        // RIGHT SHIFT
+//#define BSODHotkey_RCtrl    0x8D        // RIGHT CTRL
+//#define BSODHotkey_RShift   0x89        // RIGHT SHIFT
+#define BSODHotkey_RCtrl    0x8C        // Left CTRL
+#define BSODHotkey_RShift   0x88        // Left SHIFT
 #define BSODHotkey_LWin     0x82        // Left Window
 #define BSODHotkey_Esc      0xEC        // ESC
 
