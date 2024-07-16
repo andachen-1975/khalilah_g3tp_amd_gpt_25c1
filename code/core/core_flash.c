@@ -995,7 +995,7 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	DisableAllInterrupt();              // Disable all interrupt
 	Direct_Map_Core_Flash3();
 
-	if (SPIAddrCycle[3])
+	if (SPIAddrCycle[0])
 	{
 		SPI_Read_256Bytes_Ex(DataPointer,ulSPIAddress);
 	}
