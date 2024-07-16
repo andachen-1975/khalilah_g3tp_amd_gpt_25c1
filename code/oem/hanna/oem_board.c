@@ -34,22 +34,32 @@ const sBoardID Board_ID_TBL[]=
 void init_get_board_hwid(void)
 {
 	u8Board_Id = NULL_BOARDID;
+	UINT8 u8_pd_port;
 #ifndef FORCE_BOARD
-	UINT8 index,u8_pd_port;
-	u8_pd_port = 0;
+	UINT8 index;
 #endif
 #ifdef FORCE_BOARD
 	u8Board_Id = ARL_H_GN21_X4_145W;
 	u8SUITABLE_ADAPTER_ID = ADP_BARL_230W;
 	u8GPU_TYPE = NV_GN21;
 	System_Pd_type = TI_PD;
+#if (TYPEC_PD_SUPPORT)
+#if (DEVIE_INFO_GATHERING_SUPPORT)
+
+	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	{
+		uDevice_Info[0].PD_INFO[u8_pd_port].PDvendor = System_Pd_type;
+	}
+
+#endif
+#endif
 #else
 	/* Init ADC2 and read ADC value */
 	get_ADC_value(2, &ECWTemp0);
 	GPCRI2 = ALT;
 	u16Fix_Avg_ADC2 = ECWTemp0;
 
-	for (index =0; index < (sizeof(Board_ID_TBL)/sizeof(sBoardID)); index++)
+	for (index = 0; index < (sizeof(Board_ID_TBL)/sizeof(sBoardID)); index++)
 	{
 		/* To set u8Board_Id if the ADC value has met */
 		if (u16Fix_Avg_ADC2 >= Board_ID_TBL[index].u16Low_limit
