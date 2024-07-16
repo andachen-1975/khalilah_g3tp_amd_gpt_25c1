@@ -27,7 +27,7 @@
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
 
-//#define FORCE_BOARD		// For Pre-DB test
+#define FORCE_BOARD		// For Pre-DB test
 
 
 /****************************************************************************
@@ -233,8 +233,11 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-//#define MMIO_BIOS_MEMORY_ADDR		0xFE400000
-#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
+#if (PROJECT_PLATFORM == OMEN_ARL)
+	#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
+#else
+	#define MMIO_BIOS_MEMORY_ADDR		0xFE400000		// For RPL CPU
+#endif
 
 /****************************************************************************
  *
@@ -435,7 +438,7 @@
 #define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
 #define BARREL_RTL_DX_SUPPORT		FALSE
-#define FAN_NOISE_SIGNAL_SUPPORT	FALSE	// True: Support HP Fan Noise Signal Implement
+#define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
 
 //-----------------------------------------------------------------------------
@@ -743,7 +746,7 @@
 
 #define EC_ITPD_WAKE_DEBUG          FALSE
 #define EC_ACPI_DEBUG               FALSE
-#define DEBUG_DISABLE_ALL_PROTECT	TRUE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
+#define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
 //------------------------------------------------------------
 // Debug Message function
