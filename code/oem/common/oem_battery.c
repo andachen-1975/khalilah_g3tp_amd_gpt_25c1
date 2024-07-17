@@ -1239,7 +1239,7 @@ void CheckBatOTPOff(void)
 }
 
 /*
- * Battery OVP protect : battery over temperature protection in discharged
+ * Battery OTP protect : battery over temperature protection in discharged
  */
 void DischargeBatOTP(void)		// NEED TO CHECK
 {

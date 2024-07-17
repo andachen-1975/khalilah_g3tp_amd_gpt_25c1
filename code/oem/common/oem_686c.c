@@ -1460,7 +1460,7 @@ void PM2_Cmd_B6(void)
 }
 
 /*
- * Command B7H :  For control GPU GC6 power
+ * Command B7H :  For control GPU GC6 power (AMD Only)
  * Data : 	0x00 : Turn Off GPU Power
  * 			0x01 : Turn On GPU Power
  */

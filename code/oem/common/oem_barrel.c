@@ -136,6 +136,13 @@ void ConfigACIn(void)
 	PCH_PROCHOT_OFF();
 	CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 	CheckAdapterID();
+#if (PLATFORM_ID == AMD_PLATFORM)
+	/* AMD power management of AC in */
+	ApuSetPowerState(ps_clear);
+	AmdSetSystemPowerState(PState_ACIn);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#else
+	/* Intel power management of AC in*/
 #ifdef PECI_SUPPORT
 	TDP_DefaultSetting();
 
@@ -146,6 +153,7 @@ void ConfigACIn(void)
 	}
 
 #endif	/* Enf of PECI_SUPPORT */
+#endif
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
@@ -168,11 +176,6 @@ void ConfigACIn(void)
 	TurnOffChgBAT1();
 	/* For 3C14 battery charge LED behavior */
 	ChargerManager();
-#endif
-#if (PLATFORM_ID == AMD_PLATFORM)
-	ApuSetPowerState(ps_clear);
-	AmdSetSystemPowerState(PState_ACIn);
-	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
@@ -247,6 +250,13 @@ void ConfigACOut(void)
 	/* reset charging control flow */
 	SetChargerFlowState(NoBatteryToCharging);
 	CheckAdapterID();
+#if (PLATFORM_ID == AMD_PLATFORM)
+	/* AMD power management of AC out */
+	ApuSetPowerState(ps_clear);
+	AmdSetSystemPowerState(PState_ACOut);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#else
+	/* Intel power management of AC out */
 #ifdef PECI_SUPPORT
 	TDP_DefaultSetting();
 
@@ -257,15 +267,11 @@ void ConfigACOut(void)
 	}
 
 #endif
+#endif
 #if (TYPEC_PD_CHARGER)
 	SetPDAdpOcpMode();
 #endif
 	ClearSystemIBuffer();
-#if (PLATFORM_ID == AMD_PLATFORM)
-	ApuSetPowerState(ps_clear);
-	AmdSetSystemPowerState(PState_ACOut);
-	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
-#endif
 #if (nVidia_DBDC_SUPPORT)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DBDC_Otp);
 #endif
