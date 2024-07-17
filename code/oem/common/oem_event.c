@@ -383,7 +383,7 @@ void AdapterIn(void)
 	ConfigACIn();
 #ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON	// 20240207 added for M1 EC(M1EC) function.
 
-	if (SysPowState == SYSTEM_S5)
+	if (SystemIsS5 && (BRAM[63] != 0x55))
 	{
 		if (Read_S5_ON())
 		{
@@ -393,7 +393,7 @@ void AdapterIn(void)
 		{
 			if (CheckSystemAdpTooSmall() && IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && IS_MASK_CLEAR(u8POWER_FLAG1, power_on))
 			{
-				if ((u8BAT1_RSOC_L > BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
+				if ((u8BAT1_RSOC_L > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 				{
 					Oem_TriggerS5S0();
 				}

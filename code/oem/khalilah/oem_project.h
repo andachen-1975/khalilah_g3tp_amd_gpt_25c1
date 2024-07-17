@@ -605,7 +605,7 @@
 #define CC_LOGIC_SUPPORT				FALSE		// Ture : support CC logic (TPS25810, TypeC DFT controller)
 
 //-----------------------------------------------------------------------------
-// Other
+// Barrel Adapter
 //-----------------------------------------------------------------------------
 #define SUPPORT_ADP_45W		FALSE	// Platform support 45W adapter
 #define SUPPORT_ADP_65W		FALSE	// Platform support 65W adapter
@@ -648,6 +648,7 @@
 #define EC_LPM_RTC_TIMER_SUPPORT        FALSE   // True: enable RTC timer (PCF8563) for wake up LPM.
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
+//#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// define for factory M1 BIOS
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------

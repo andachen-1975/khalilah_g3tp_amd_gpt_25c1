@@ -48,7 +48,11 @@
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KR_25C1";
-	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4300T1";
+	#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "43001M";
+	#else
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4300T1";
+	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3TR)
 	/* ------------------------------------------------------------------------
@@ -61,7 +65,11 @@
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
-	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4200T1";
+	#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "42001M";
+	#else
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "4200T1";
+	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
 
