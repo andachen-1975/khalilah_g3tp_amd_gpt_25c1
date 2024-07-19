@@ -1296,14 +1296,14 @@ void process_fan2(void)		// [CHECKED]
 			{
 				if (u8Fan2_Value < u8Fan_Max_Value)
 				{
-					SetFan1Value(++u8Fan2_Value);
+					SetFan2Value(++u8Fan2_Value);
 				}
 			}
 			else if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
 			{
 				if (u8Fan2_Value > u8Fan_Min_Value)
 				{
-					SetFan1Value(--u8Fan2_Value);
+					SetFan2Value(--u8Fan2_Value);
 				}
 			}
 		}
