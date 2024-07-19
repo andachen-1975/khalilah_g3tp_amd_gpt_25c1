@@ -31,6 +31,13 @@
 
 //#define FORCE_BOARD
 
+#define SUPPORT_M1_EC				FALSE
+
+#if (SUPPORT_M1_EC)
+	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+#else
+	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
+#endif
 
 /****************************************************************************
  *

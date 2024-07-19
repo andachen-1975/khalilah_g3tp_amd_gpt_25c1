@@ -381,7 +381,7 @@ void AdapterIn(void)
 #endif
 #endif
 	ConfigACIn();
-#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON	// 20240207 added for M1 EC(M1EC) function.
+#if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
 
 	if (SystemIsS5 && (BRAM[63] != 0x55))
 	{

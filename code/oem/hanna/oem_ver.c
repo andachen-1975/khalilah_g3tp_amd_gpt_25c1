@@ -44,7 +44,7 @@
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 ARL-H 25C1";
-	#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "99001M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "9900D8";
@@ -61,7 +61,7 @@
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 RPL-H/HX 25C1";
-	#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "98001M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "980001";

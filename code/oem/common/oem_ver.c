@@ -44,7 +44,7 @@ const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/04/23";
 	Customer informations
 	---------------------------------------------------------------------------- */
 const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Sebastian 1.0_RPL_PD_23C1";
-#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+#if (SUPPORT_M1_EC)
 	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "01041M";
 #else
 	const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "010400";

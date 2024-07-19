@@ -28,6 +28,13 @@
 
 //#define FORCE_BOARD
 
+#define SUPPORT_M1_EC				FALSE
+
+#if (SUPPORT_M1_EC)
+	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+#else
+	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
+#endif
 
 /****************************************************************************
  *
@@ -648,7 +655,7 @@
 #define EC_LPM_RTC_TIMER_SUPPORT        FALSE   // True: enable RTC timer (PCF8563) for wake up LPM.
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
-//#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// define for factory M1 BIOS
+
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
