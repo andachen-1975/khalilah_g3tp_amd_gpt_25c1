@@ -607,6 +607,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 	TS_PWR_OFF();
 	TPM_S0I3_ON();
 	SSD1_PWR_OFF();
+	SSD2_PWR_OFF();
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
@@ -1092,6 +1093,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
+	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	0,      0,  },
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
@@ -1138,6 +1140,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MAINON_ON, 			1,		0,	},
+	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
 	{ PF_KBC_RST_OFF,			0,		0,	},
 	{ PF_Read_HWPG, 			10,		1,	},

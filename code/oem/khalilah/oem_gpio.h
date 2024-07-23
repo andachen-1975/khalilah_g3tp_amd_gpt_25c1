@@ -648,11 +648,11 @@
 #define SLP_SUSON_ON()			/**/
 #define SLP_SUSON_OFF()			/**/
 
-#define SSD1_PWR_ON()        	/* SSD1_PWR_ON HI	*/
-#define SSD1_PWR_OFF()        	/* SSD1_PWR_ON LO	*/
+#define SSD1_PWR_ON()        	SET_MASK(u8IO_GPDRC,BIT(0))		/* SSD1_PWR_ON HI	*/
+#define SSD1_PWR_OFF()        	CLEAR_MASK(u8IO_GPDRC,BIT(0)) 	/* SSD1_PWR_ON LO	*/
 
-#define SSD2_PWR_ON()        	/* SSD2_PWR_ON HI	*/
-#define SSD2_PWR_OFF()          /* SSD2_PWR_ON LO	*/
+#define SSD2_PWR_ON()        	SET_MASK(u8IO_GPDRC,BIT(1))		/* SSD2_PWR_ON HI	*/
+#define SSD2_PWR_OFF()          CLEAR_MASK(u8IO_GPDRC,BIT(1))	/* SSD2_PWR_ON LO	*/
 
 #define WLAN_PW_ON()            /* WLAN_PWR_ON HI	*/
 #define WLAN_PW_OFF()           /* WLAN_PWR_ON LO	*/
@@ -881,11 +881,11 @@
 	#define IO_RstOff()             GPCRH0=INPUT                                /* IO_RST#	*/
 
 	/* Group C */
-	#define IO_SYSRSTB_ON()         SET_MASK(u8IO_GPDRC,BIT(0))     /* SYSRSTB_R HI		*/
-	#define IO_SYSRSTB_OFF()        CLEAR_MASK(u8IO_GPDRC,BIT(0))   /* SYSRSTB_R LO		*/
+	#define IO_SYSRSTB_ON()         /* SYSRSTB_R HI		*/
+	#define IO_SYSRSTB_OFF()        /* SYSRSTB_R LO		*/
 
-	#define IO_ULL_EN_ON()          SET_MASK(u8IO_GPDRC,BIT(1))     /* ULL_EN HI		*/
-	#define IO_ULL_EN_OFF()         CLEAR_MASK(u8IO_GPDRC,BIT(1))   /* ULL_EN LO		*/
+	#define IO_ULL_EN_ON()          /* ULL_EN HI		*/
+	#define IO_ULL_EN_OFF()         /* ULL_EN LO		*/
 
 	#define IO_LCD_OD_ON()          SET_MASK(u8IO_GPDRC,BIT(2))     /* LCD_OD HI		*/
 	#define IO_LCD_OD_OFF()         CLEAR_MASK(u8IO_GPDRC,BIT(2))   /* LCD_OD LO		*/
