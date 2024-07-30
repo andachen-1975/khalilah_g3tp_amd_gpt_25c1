@@ -59,6 +59,7 @@
 #define HP_SW_FAN_SUPPORT			TRUE
 
 #define CONFIG_ESPI_INTERFACE
+#define PRE_DB_SUPPORT				FALSE
 
 
 /****************************************************************************

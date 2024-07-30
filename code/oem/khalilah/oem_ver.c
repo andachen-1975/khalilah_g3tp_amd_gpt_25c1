@@ -43,7 +43,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/07/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/07/26";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/

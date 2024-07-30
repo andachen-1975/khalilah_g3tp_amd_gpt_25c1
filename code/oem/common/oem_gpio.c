@@ -196,6 +196,18 @@ void Init_GPIO(void)
 	GPCRM3 = 0x06;
 	GPCRM4 = 0x06;              /* CLK */
 	GPCRM5 = 0x00;              /* CS */
+#if (PLATFORM_ID==AMD_Platform)
+	GPCRM6 = 0x00;				/* ALERT */
+	RSTS &= 0x3F;
+	DelayXms(1);
+	RSTS |= 0x44;
+	SET_MASK(ESGCTRL2,ESPIIPG);
+	//DPWROK_EC_OFF();
+	ESGCTRL1 |= 0x80;	 /* BIT7: eSPI Interrupt Enable */
+	//ESGCTRL1 |= 0x8A;	 /* BIT7: eSPI Interrupt Enable  and BIT3 and BIT1 for no limit of WAIT_STATE*/ //@F7A_CH023
+	ESGCTRL2 |= 0x10;	 /* BIT4: eSPI To WUC Enable */
+	VW_SMTSVWI = 0x33;
+#else
 	SET_MASK(ESGCTRL2,ESPIIPG);
 	CLEAR_MASK(VWCTRL2,F_SW_DSW_PWROK);
 	WNCKR = 0x00;               /* Delay 15.26 us */
@@ -204,6 +216,7 @@ void Init_GPIO(void)
 	ESGCTRL1 |= 0x80;           /* BIT7: eSPI Interrupt Enable */
 	ESGCTRL2 |= 0x10;           /* BIT4: eSPI To WUC Enable */
 	SET_MASK(VWCTRL2,F_DSW_PWROK_SOURCE);
+#endif
 #endif
 #ifdef SMCLK2_PIN_SEL_SUPPORT
 	GCR7 |= SMCLK2PS;
@@ -214,9 +227,9 @@ void Init_GPIO(void)
 #ifdef SMBUS5_SUPPORT
 	GCR15 |= SMB4EN;
 #endif
-#if (PLATFORM_ID==AMD_PLATFORM)
-	VW_SMTSVWI = 0x33;
-#endif
+	//#if (PLATFORM_ID==AMD_PLATFORM)
+	//	VW_SMTSVWI = 0x33;
+	//#endif
 }
 
 #if (IT8300_SUPPORT)
