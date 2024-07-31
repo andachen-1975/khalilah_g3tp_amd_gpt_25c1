@@ -1189,13 +1189,13 @@ void LID_Close(void)
 
 	if (SystemIsS3)
 	{
-		SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
-		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 		/*
 		 * AMD suggestion use Q-Event to notify system when lid status
 		 * change in M.S
 		 */
-		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+		ACPI_Gen_Int(QEVENT_SCI);
+		SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
+		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	}
 
 #endif
@@ -1321,7 +1321,7 @@ void LID_Open(void)
 			 * AMD suggestion use Q-Event to notify system when lid status
 			 * change in M.S
 			 */
-			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+			ACPI_Gen_Int(QEVENT_SCI);
 #else
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton(T_MS_WAKE);

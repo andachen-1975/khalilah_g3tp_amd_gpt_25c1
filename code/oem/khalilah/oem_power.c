@@ -1464,22 +1464,8 @@ void OEM_SX_S0CommVar(void)
 void SX_S0CommVar(void)
 {
 	u8System_Pwr_State=SYSTEM_S0;
-#ifdef WIN11_24H2_WAKE_EVENT
-	/*
-	 * Keep EC Q-Event when system from M.S and OS will query wake source when
-	 * resume.
-	 */
-
-	if (!u8SYS_WAKE_SOURCE)
-	{
-		ResetSCIEvent();
-		ResetSMIEvent();
-	}
-
-#else
 	ResetSCIEvent();
 	ResetSMIEvent();
-#endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();
 #endif
@@ -1632,13 +1618,29 @@ UINT8 S3_S0Variable(void)
 	u8KB_S3_On_Time = 30;
 #ifdef WIN11_24H2_WAKE_EVENT
 	/*
-	 * Add send key when user any key wake on M.S
+	 * Keep EC Q-Event when system from M.S and OS will query wake source when
+	 * resume.
 	 */
 
-	if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+	if (u8SYS_WAKE_SOURCE != 0)
 	{
-		simple_code(0x47, MAKE_EVENT);            // undefine key make code
-		simple_code(0x47, BREAK_EVENT);           // undefine key break code
+		if (IS_MASK_SET(u8SYS_WAKE_SOURCE, acin_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE, bat_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,lid_wake))
+		{
+			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+		{
+			simple_code(0x47, MAKE_EVENT);            // undefine key make code
+			simple_code(0x47, BREAK_EVENT);           // undefine key break code
+		}
 	}
 
 #endif
@@ -1848,7 +1850,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8POWER_FLAG3,quick_web_en);
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
 	u8Thmister_Hot_Time = 0;
-	u8SYS_WAKE_SOURCE=0;
+	u8SYS_WAKE_SOURCE = 0;
 
 	if (u8SLEEP_TYPE == 0x05)
 	{
