@@ -327,6 +327,14 @@ UINT8 PF_Read_SUSC(void)
 	return (0);
 }
 
+UINT8 PF_MainOnGPIO(void)
+{
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
+	return 1;
+}
+
 /*
  * Turn on periphernal device power. this power only work in S0
  */
@@ -392,9 +400,6 @@ UINT8 PF_MAINON_ON(void)
 
 void PF_SSD_ON(void)
 {
-#if HP_PLN_SUPPORT
-	SSD_PLN_OFF();
-#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/*
@@ -595,16 +600,28 @@ UINT8 PF_USB_OFF(void)
 }
 
 /*
+ * Trun off device power
+ */
+UINT8 PF_MainOffGPIO(void)
+{
+	EC_MAINON_OFF_GPIO();
+	OVDD_EN_OFF();
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
+#endif
+	return 1;
+}
+
+/*
  * Turn off periphernal device power.
  */
 #if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_MODERN_STANDBY_S3
 UINT8 PF_MAINON_OFF_S3(void)
 {
-	EC_MAINON_OFF_GPIO();
 	LAN_RST_ON();
 	MAINON_OFF();
-	TS_PWR_OFF();
+	LTE_POWER_OFF();
 	TPM_S0I3_ON();
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
@@ -620,33 +637,14 @@ UINT8 PF_MAINON_OFF_S3(void)
  */
 UINT8 PF_MAINON_OFF(void)
 {
-	EC_MAINON_OFF_GPIO();
-	//MAINON_OFF(); remove to PF_VRON_OFF for SKL
-	TS_PWR_OFF();
-#if HP_PLN_SUPPORT
-	SSD_PLN_OFF();
-#endif
-	// 20200215 ++> update for SSD power control
+	MAINON_OFF();
+	LTE_POWER_OFF();
 #if (PLATFORM_ID == AMD_PLATFORM)
-	//	if (u8System_Pwr_State == SYSTEM_S0_S3)  //@@521601-2
-	//	{
-	//		if (Read_SSD_DET())
-	//		{
-	//			SSD1_PWR_ON();
-	//		}
-	//		else
-	//		{
-	//			SSD1_PWR_OFF();
-	//		}
-	//	}
-	//	else
-	//	{
-	/*
-	 * NVME SSD D3 Cold power off by EC and follow SLP_S3#
+	/* AMD NVME D3 cold control flow
+	 * NVME(SSD) power off control by EC
 	 */
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
-	//	}
 #endif
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
@@ -1091,6 +1089,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_SUSON_ON,              30,     0,  },	/* Turn on DDR power */
 	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
+	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
 	{ S0_Dev_Pwr_On,            10,     0,  },
@@ -1116,6 +1115,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
 	{ PF_ECPWROK_OFF,   	   	40,     0,  },	/* assert EC Power OK */
 	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power  */
+	{ PF_MainOffGPIO,           1,      0,  },
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
 	{ PF_LANPOWER_OFF,			5,		0,	},	/* Turn off LAN power */
 	{ PF_USB_OFF,				5,		0,	},	/* Turn off USB power */
@@ -1139,6 +1139,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_VOLMUTE_ON,			0,		0,	},
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
+	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
@@ -1172,6 +1173,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_LANPOWER_OFF,			5,		0,	},
 	{ PF_USB_OFF,				5,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
+	{ PF_MainOffGPIO,           1,      0,  },
 #ifdef AMD_MODERN_STANDBY_S3
 	{ PF_MAINON_OFF_S3,    		10,     0,  },
 #else

@@ -311,7 +311,7 @@
  * GPB3(NBSWON#_EC)		GPI			0			0			0
  * GPB4(N/A)
  * GPB5(ADP_IN)			GPI			0			0			0
- * GPB6(H_PROCHOT#_EC)	GPO			0			1			1
+ * GPB6(H_PROCHOT#_EC)	GPI			0			1			1
  * GPB7(N/A)
  */
 
@@ -325,7 +325,7 @@
 //#define PortB4_Ctrl   ALT         /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                  /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
 #define PORTB5_CTRL     INPUT       /* ADP_IN  		*/
-#define PORTB6_CTRL     OUTPUT      /* H_PROCHOT	*/
+#define PORTB6_CTRL     INPUT      	/* H_PROCHOT	*/
 //#define PortB7_Ctrl   INPUT       /* N/A (No use on IT5570/IT5120/IT51366) */
 
 /*-----------------------------------------------------------------------------
@@ -418,7 +418,7 @@
  * GPF1(EN_5VDDR_USM)	GPO			0			0			0
  * GPF2(MBCLK)			ALT			0			0			0
  * GPF3(MBDATA)			ALT			0			0			0
- * GPF4(GPU_PROCHOT)	GPO			0			1			1
+ * GPF4(GPU_PROCHOT)	GPI			0			1			1
  * GPF5(GPU_FW_EC)		GPO			0			0			0
  * GPF6(GPUT_CLK)		ALT			0			0			0
  * GPF7(GPUT_DATA)		ALT			0			0			0
@@ -431,7 +431,7 @@
 #define PORTF1_CTRL     OUTPUT      /* EN_5VDDR_USM	*/
 #define PORTF2_CTRL     ALT         /* MBCLK		*/
 #define PORTF3_CTRL     ALT         /* MBDATA		*/
-#define PORTF4_CTRL     OUTPUT      /* GPU_PROCHOT_EC	*/
+#define PORTF4_CTRL     INPUT      	/* GPU_PROCHOT_EC	*/
 #define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC	*/
 #define PORTF6_CTRL     ALT      	/* GPUCLK		*/
 #define PORTF7_CTRL     ALT      	/* GPUDAT		*/
@@ -768,8 +768,10 @@
 #define Barrel_enable()			SET_MASK(GPDRF,BIT(0))          /* BARREL_EN HI */
 #define Barrel_disable()        CLEAR_MASK(GPDRF,BIT(0))        /* BARREL_EN LO */
 
-#define PLN_ON_Hi()
-#define PLN_ON_Lo()
+#if HP_PLN_SUPPORT
+	#define PLN_ON_Hi()				SET_MASK(GPDRH,BIT(7))
+	#define PLN_ON_Lo()				CLEAR_MASK(GPDRH,BIT(7))
+#endif
 
 #define Read_WWAN_DET()         0
 #define Read_HDMI_In()          IS_MASK_SET(GPDRA,BIT(6))
@@ -845,10 +847,10 @@
 	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8PLATFORM_MISC, dual_fan_active)
 #endif
 
-#if HP_PLN_SUPPORT
-	#define SSD_PLN_ON()        CLEAR_MASK(GPDRH,BIT(7))     	// SSD_PLN
-	#define SSD_PLN_OFF()       SET_MASK(GPDRH,BIT(7))                                // SSD_PLN
-#endif
+//#if HP_PLN_SUPPORT
+//	#define SSD_PLN_ON()        CLEAR_MASK(GPDRH,BIT(7))     	// SSD_PLN
+//	#define SSD_PLN_OFF()       SET_MASK(GPDRH,BIT(7))                                // SSD_PLN
+//#endif
 
 #if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()
