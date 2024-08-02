@@ -479,7 +479,7 @@
  */
 
 #define PORTH_INIT      0xA1        /* PORT DATA		*/
-#define GPOTH_INIT      0xA1        /* PORT GPO TYPE	*/
+#define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
 
 #define PORTH0_CTRL     OUTPUT     	/* IO_RST#		*/
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL */
