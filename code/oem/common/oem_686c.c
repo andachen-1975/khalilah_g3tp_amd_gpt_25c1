@@ -733,6 +733,9 @@ void PM2_Cmd_86(void)
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
+#ifdef AMD_STT_V20
+	u8APML_Counter = 3;
+#endif
 }
 
 /*

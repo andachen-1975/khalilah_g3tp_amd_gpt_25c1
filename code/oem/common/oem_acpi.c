@@ -983,6 +983,9 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	/* PLATFORM_ID == AMD_PLATFORM */
 	InitThermalTable1();
 	InitThermalTable2();
+#ifdef AMD_STT_V20
+	u8APML_Counter = 2;
+#endif
 	AmdSetSystemPowerState(PState_Cmd_86H);
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
