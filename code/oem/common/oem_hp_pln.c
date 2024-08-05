@@ -44,16 +44,12 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		break;
 
 	case pln_Mode_main_off:
-		if (u16SSD_PLN_Time < T_NON_CS_PLN)
-		{
-			PLN_ON_Lo();
-			u16SSD_PLN_Time = 0;
-		}
-
+		u16SSD_PLN_Time = 0;
+		PLN_ON_Lo();
 		break;
 
 	case pln_Mode_pwrsw_press:
-		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os) && IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
 			PLN_ON_Lo();
 		}
@@ -61,23 +57,22 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		break;
 
 	case pln_Mode_pwrsw_hold:
-		u16SSD_PLN_Time ++;
-
-		if (u16SSD_PLN_Time == T_NON_CS_PLN)
+		if(IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
-			PLN_ON_Lo();
+			u16SSD_PLN_Time ++;
+			if (u16SSD_PLN_Time == T_NON_CS_PLN)
+			{
+				PLN_ON_Lo();
+			}
 		}
-
 		break;
 
 	case pln_Mode_pwrsw_release:
-		if ((u16SSD_PLN_Time >= T_NON_CS_PLN) && SystemIsS0)
+		if(IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
-			/* The power button hold > 2sec and  < 4 sec */
 			PLN_ON_Hi();
+			u16SSD_PLN_Time = 0;
 		}
-
-		u16SSD_PLN_Time = 0;
 		break;
 
 	case pln_Mode_sys_off:

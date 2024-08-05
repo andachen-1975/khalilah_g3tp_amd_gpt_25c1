@@ -1351,6 +1351,7 @@ typedef struct _BAT_Type_Data
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8DEVICE_FLAG1 				ECMEM_U8(ECRAM+0xF2)
+#define bios_pln_en					BIT0	/* 1: SSD PLN enable */
 //#define bios_mefw_update 	        BIT2 	/* 1: BIOS Update ME FW */
 //#define fw_update_statue          BIT3	/* 1: BIOS Update ME FW Sta */
 #define bios_wwan_led		        BIT5	/* 1: WWAN Signal Enable */
