@@ -1613,7 +1613,7 @@ void lpm_get_current_cam(void)		// [CHECKED]
 	}
 
 	/* Check is enter DP mode or not */
-	if (IS_MASK_SET(asPDDataS[con_num].DataStat, PdData_DP) && IS_MASK_VAL(asPDDataS[con_num].Status1, PdPortConnect|PdCurContract))
+	if (IS_MASK_SET(asPDDataS[con_num].DataStat, PdData_DP) && IS_MASK_SETS(asPDDataS[con_num].Status1, PdPortConnect|PdCurContract))
 	{
 		pPPM.pUCSI->pMsgIn[0] = BIT0;
 	}
