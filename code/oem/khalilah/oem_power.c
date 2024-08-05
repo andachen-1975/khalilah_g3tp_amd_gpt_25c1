@@ -3104,37 +3104,34 @@ void Monitor_IMVP_PWRGD(void)
  */
 void CheckAutoS5S0(void)		// [CHECKED]
 {
-	if (IS_MASK_CLEAR(u8PowerSeq_Flag,Turn_Off_PCH_Power))
+	if (u8EC_WDT_Reset)
 	{
-		if (u8EC_WDT_Reset)
-		{
-			u8EC_WDT_Reset = 0;
-			SetDelayDoPowerSeqTime(1000);
-			u8System_Pwr_State = SYSTEM_EC_WDTRST;
+		u8EC_WDT_Reset = 0;
+		SetDelayDoPowerSeqTime(1000);
+		u8System_Pwr_State = SYSTEM_EC_WDTRST;
 #if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
+		NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
 #endif
 #ifdef UART_DEBUG
-			UartMsgPwrStateChg();
+		UartMsgPwrStateChg();
 #endif
-		}
-		else if (u8EC_Auto_Power_On)
+	}
+	else if (u8EC_Auto_Power_On)
+	{
+		u8EC_Auto_Power_On = 0;
+		SetDelayDoPowerSeqTime(1000);
+		Oem_TriggerS5S0();
+	}
+	else
+	{
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) || IS_MASK_SET(u8BAT1_STATUS, bat_in))
 		{
-			u8EC_Auto_Power_On = 0;
-			SetDelayDoPowerSeqTime(1000);
-			Oem_TriggerS5S0();
-		}
-		else
-		{
-			if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) || IS_MASK_SET(u8BAT1_STATUS, bat_in))
+			if (BRAM[63] == 0x55)
 			{
-				if (BRAM[63] == 0x55)
-				{
-					BRAM[63] = 0x00;
-					CLEAR_MASK(KBHISR, SYSF);
-					Ccb42_SYS_FLAG = 0;
-					Oem_TriggerS5S0();
-				}
+				BRAM[63] = 0x00;
+				CLEAR_MASK(KBHISR, SYSF);
+				Ccb42_SYS_FLAG = 0;
+				Oem_TriggerS5S0();
 			}
 		}
 	}
