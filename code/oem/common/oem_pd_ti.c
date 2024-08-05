@@ -2560,7 +2560,8 @@ void Oem_Pd_WdtMonitor(void)		// NEED TO CHECK 0528
 	{
 		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource))		/* Power source from PD, but no AC in. */
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource)			/* Power source from PD, but no AC in. */
+					&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3, PdPortLearn))	/* And not in learning mode            */
 			{
 				reinit = 1;
 			}
