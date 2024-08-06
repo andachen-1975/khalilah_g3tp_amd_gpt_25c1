@@ -305,7 +305,7 @@ void SystemPowerManager(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
 				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
-				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
+				u8OCP_DPLX = u8DPLX_MAX;
 				ApuOcpLevelMethod(DPLX_SET_LOWEST);
 #else
 				EnableACAPUProcHot();
@@ -350,7 +350,7 @@ void SystemPowerManager(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
 				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
-				u8DPLX_PwrOcp_Now = u8DPLX_MAX;
+				u8OCP_DPLX = u8DPLX_MAX;
 				ApuOcpLevelMethod(DPLX_SET_LOWEST);
 #else
 				EnableDCAPUProcHot();
@@ -781,24 +781,24 @@ void AmdSystemPowerStateManager(void)		// NEED TO CHECK
 		return;
 	}
 
-	if (u8DPLX_Sys_Now > temp_power_state)
+	if (u8SYS_DPLX > temp_power_state)
 	{
-		temp_power_state = u8DPLX_Sys_Now;
+		temp_power_state = u8SYS_DPLX;
 	}
 
-	if (u8DPLX_PwrOcp_Now > temp_power_state)
+	if (u8OCP_DPLX > temp_power_state)
 	{
-		temp_power_state = u8DPLX_PwrOcp_Now;
+		temp_power_state = u8OCP_DPLX;
 	}
 
-	if (u8DPLX_BatOtp_Now > temp_power_state)
+	if (u8OTP_DPLX > temp_power_state)
 	{
-		temp_power_state = u8DPLX_BatOtp_Now;
+		temp_power_state = u8OTP_DPLX;
 	}
 
-	if (u8DPLX_BatLtOtp_Now > temp_power_state)
+	if (u8BATLT_DPLX > temp_power_state)
 	{
-		temp_power_state = u8DPLX_BatLtOtp_Now;
+		temp_power_state = u8BATLT_DPLX;
 	}
 
 	if (temp_power_state > u8DPLX)
@@ -890,14 +890,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 
 void EnableAPUPowerStateUp(void)
 {
-	if (u8DPLX_PwrOcp_Now > u8DPLX)
+	if (u8OCP_DPLX > u8DPLX)
 	{
 		return;
 	}
 
-	if (u8DPLX_PwrOcp_Now < u8DPLX_PwrOcp_Max)
+	if (u8OCP_DPLX < u8OCP_DPLX_MAX)
 	{
-		u8DPLX_PwrOcp_Now++;
+		u8OCP_DPLX++;
 	}
 }
 
@@ -922,12 +922,12 @@ void EnableAPUPowerStateDown(void)
 
 	if (u32_adapter_type)
 	{
-		if (u8DPLX_PwrOcp_Now > u8DPLX_PwrOcp_Min)
+		if (u8OCP_DPLX > u8OCP_DPLX_MIN)
 		{
-			u8DPLX_PwrOcp_Now--;
+			u8OCP_DPLX--;
 		}
 
-		if (u8DPLX < u8DPLX_PwrOcp_Max)
+		if (u8DPLX < u8OCP_DPLX_MAX)
 		{
 			DisableACAPUProcHot();
 		}
@@ -1065,46 +1065,49 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8DPLX = 0;
 		u8DPLX_MIN = 0;
 		u8DPLX_MAX = DPLX_MAX_PSTATE;
-		u8DPLX_Sys_Now = 0;
-		u8DPLX_Sys_Min = 0;
-		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
-		u8DPLX_BatOtp_Now = 0;
-		u8DPLX_BatOtp_Min = 0;
-		u8DPLX_BatOtp_Max = DPLX_MAX_PSTATE;
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
+		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8OTP_DPLX = 0;
+		u8OTP_DPLX_MIN = 0;
+		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8OCP_DPLX_MIN = 0;
+		u8OCP_DPLX = 0;
+		u8OCP_DPLX_MAX = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
-		u8DPLX_BatLtOtp_Now = 0;
-		u8DPLX_BatLtOtp_Min = 0;
-		u8DPLX_BatLtOtp_Max = DPLX_MAX_PSTATE;
+		u8BATLT_DPLX = 0;
+		u8BATLT_DPLX_MIN = 0;
+		u8BATLT_DPLX_MAX = DPLX_MAX_PSTATE;
 #endif
 		break;
 
 	case ps_reload:
-		u8DPLX_Sys_Now = 0;
-		u8DPLX_Sys_Min = 0;
-		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
+		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		break;
 
 	case ps_clear:
-		u8DPLX_BatOtp_Now = 0;
-		u8DPLX_BatOtp_Min = 0;
-		u8DPLX_BatOtp_Max = DPLX_MAX_PSTATE;
+		u8OTP_DPLX = 0;
+		u8OTP_DPLX_MIN = 0;
+		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
-		u8DPLX_BatLtOtp_Now = 0;
-		u8DPLX_BatLtOtp_Min = 0;
-		u8DPLX_BatLtOtp_Max = 0;
+		u8BATLT_DPLX = 0;
+		u8BATLT_DPLX_MIN = 0;
+		u8BATLT_DPLX_MAX = 0;
 #endif
 		break;
 
 	case ps_adp_light:
-		u8DPLX_Sys_Now = 3;
-		u8DPLX_Sys_Min = 3;
-		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
+		u8SYS_DPLX = 3;
+		u8SYS_DPLX_MIN = 3;
+		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		break;
 
 	case ps_balance :
-		u8DPLX_Sys_Now = 1;
-		u8DPLX_Sys_Min = 1;
-		u8DPLX_Sys_Max = DPLX_MAX_PSTATE;
+		u8SYS_DPLX = 1;
+		u8SYS_DPLX_MIN = 1;
+		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		break;
 	}
 }

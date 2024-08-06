@@ -964,6 +964,48 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 		u8BAT1_LOW_TIMER = 0;
 		u8BAT_WARN_CAP = u8BAT_LOW_CAP;
 	}
+
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* setup P-state follow battery capacity */
+	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
+	{
+		switch (u8THERMAL_MODE & 0x0F)
+		{
+		case quiet_mode :
+			if (u8BAT1_RSOC > 10)
+			{
+				u8SYS_DPLX = 4;
+			}
+			else
+			{
+				u8SYS_DPLX = 5;
+			}
+
+			break;
+
+		default:
+			if (u8BAT1_RSOC > 85)
+			{
+				u8SYS_DPLX = 0;
+			}
+			else
+			{
+				if (u8BAT1_RSOC < 10)
+				{
+					u8SYS_DPLX = 4;
+				}
+				else
+				{
+					u8SYS_DPLX = 0;
+				}
+			}
+
+			break;
+		}
+	}
+
+#endif
 }
 
 /*
@@ -1122,7 +1164,7 @@ void SetBatDisChgPin(void)		// [CHECKED]
 void SetBatteryFail(UINT8 FailID)		// NEED TO CHECK
 {
 	SetChargerFlowState(TerminateChrg);
-	SET_MASK(u8BAT1_STATUS, bat_destroy);;
+	SET_MASK(u8BAT1_STATUS, bat_destroy);
 	u8BAT1_FAIL_ID = FailID;
 
 	if (u8BAT1_Id_Task_Flag != 0xDD)
@@ -1160,7 +1202,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 			{
 				if (Now_Step < Max_Step)
 				{
-					u8DPLX_BatOtp_Now++;
+					u8OTP_DPLX++;
 				}
 			}
 
@@ -1201,7 +1243,7 @@ void CheckBatOTPOff(void)
 				 * 1. up P-State
 				  *2. enable NV DBDC
 				 */
-				if (u8DPLX_BatOtp_Now == 0)
+				if (u8OTP_DPLX == 0)
 				{
 #if (nVidia_DBDC_SUPPORT)
 
@@ -1215,7 +1257,7 @@ void CheckBatOTPOff(void)
 				}
 				else
 				{
-					u8DPLX_BatOtp_Now--;
+					u8OTP_DPLX--;
 				}
 
 				u8BAT1_OTP_Off_Time=0;
@@ -1246,7 +1288,7 @@ void DischargeBatOTP(void)		// NEED TO CHECK
 	if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid) && IS_MASK_SET(u8POWER_FLAG1,power_on))
 	{
 #if (PLATFORM_ID == AMD_PLATFORM)
-		CheckBatOTPOn(u8DPLX_BatOtp_Now,u8DPLX_BatOtp_Max);
+		CheckBatOTPOn(u8OTP_DPLX,u8OTP_DPLX_MAX);
 #else
 		CheckBatOTPOn(u8DPLX,u8DPLX_MAX);
 #endif
