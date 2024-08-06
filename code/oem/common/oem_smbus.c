@@ -114,6 +114,12 @@ void Hook_Temperature(void)
 #if (HP_BLTE_BEHAVIOR)
 	UINT16 Caltmp;
 #endif /*(HP_BLTE_BEHAVIOR)*/
+
+	if (u16BAT1_DbgTemp)
+	{
+		u16BAT1_Temp += u16BAT1_DbgTemp;
+	}
+
 	u8BAT1_TEMP_L = (UINT8)u16BAT1_Temp;
 	u8BAT1_TEMP_H = (UINT8)(u16BAT1_Temp >> 8);
 #if (HP_BLTE_BEHAVIOR)

@@ -1525,7 +1525,8 @@ typedef struct _EC_FW_Ver
 #define	u16BAT1_Rate		    	ECMEM_U16(OEMRAM4+0x64)
 #define	u16BAT1_Volt		    	ECMEM_U16(OEMRAM4+0x66)
 #define u16BAT1_SN					ECMEM_U16(OEMRAM4+0x68)
-/* Free 0x046A ~ 0x046D */
+#define u16BAT1_DbgTemp				ECMEM_U16(OEMRAM4+0x6A)
+/* Free 0x046C ~ 0x046D */
 #define	u16BAT1_Temp		    	ECMEM_U16(OEMRAM4+0x6E)	/* (app) battery temperature */
 #define	u8BAT1_Fail_Count       	ECMEM_U8(OEMRAM4+0x70)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

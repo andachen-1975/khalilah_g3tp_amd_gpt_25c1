@@ -2011,17 +2011,18 @@ void SetDebugModeCPUTemperature(void)	// [CHECKED]
  */
 void ResetDebugTemperatureVariable(void)
 {
-	u8CPU_Dbg_Temp = 0x00;
-	u8GPU_Dbg_Temp = 0x00;
-	u8THERMISTOR1_DBG_TEMP = 0x00;
-	u8Fan1_Dbg_RPM = 0x00;
-	u8Fan2_Dbg_RPM = 0x00;
-	u8FAN1_PWM_DIAG = 0x00;
-	u8FAN2_PWM_DIAG = 0x00;
+	u8CPU_Dbg_Temp = 0;
+	u8GPU_Dbg_Temp = 0;
+	u8THERMISTOR1_DBG_TEMP = 0;
+	u8Fan1_Dbg_RPM = 0;
+	u8Fan2_Dbg_RPM = 0;
+	u8FAN1_PWM_DIAG = 0;
+	u8FAN2_PWM_DIAG = 0;
 	u8SET_FAN1_PERCENT = 0xFF;
 	u8SET_FAN2_PERCENT = 0xFF;
 	u8SET_FAN1_PWM = 0xFF;
 	u8SET_FAN2_PWM = 0xFF;
+	u16BAT1_DbgTemp = 0;
 }
 
 /*
