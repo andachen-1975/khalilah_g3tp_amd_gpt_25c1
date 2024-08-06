@@ -315,8 +315,8 @@
  * GPB7(N/A)
  */
 
-#define PORTB_INIT      0x50            /* PORT DATA			*/
-#define GPOTB_INIT		0x40            /* PORT GPO TYPE		*/
+#define PORTB_INIT      0x10            /* PORT DATA			*/
+#define GPOTB_INIT		0x00            /* PORT GPO TYPE		*/
 
 #define PORTB0_CTRL     INPUT       /* IO_INIT#		*/
 #define PORTB1_CTRL     INPUT       /* LID_EC#		*/
@@ -325,7 +325,11 @@
 //#define PortB4_Ctrl   ALT         /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                  /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
 #define PORTB5_CTRL     INPUT       /* ADP_IN  		*/
-#define PORTB6_CTRL     INPUT      	/* H_PROCHOT	*/
+#if (DEBUG_DISABLE_ALL_PROTECT)
+	#define PORTB6_CTRL     INPUT      	/* H_PROCHOT	*/
+#else
+	#define PORTB6_CTRL     OUTPUT      /* H_PROCHOT	*/
+#endif
 //#define PortB7_Ctrl   INPUT       /* N/A (No use on IT5570/IT5120/IT51366) */
 
 /*-----------------------------------------------------------------------------
@@ -431,7 +435,11 @@
 #define PORTF1_CTRL     OUTPUT      /* EN_5VDDR_USM	*/
 #define PORTF2_CTRL     ALT         /* MBCLK		*/
 #define PORTF3_CTRL     ALT         /* MBDATA		*/
-#define PORTF4_CTRL     INPUT      	/* GPU_PROCHOT_EC	*/
+#if (DEBUG_DISABLE_ALL_PROTECT)
+	#define PORTF4_CTRL     INPUT      	/* GPU_PROCHOT_EC	*/
+#else
+	#define PORTF4_CTRL     OUTPUT     	/* GPU_PROCHOT_EC	*/
+#endif
 #define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC	*/
 #define PORTF6_CTRL     ALT      	/* GPUCLK		*/
 #define PORTF7_CTRL     ALT      	/* GPUDAT		*/
@@ -620,15 +628,9 @@
 #define ACPRESENT_ON()          SET_MASK(GPDRH,BIT(6))		/* AC_PRESENT_EC HI	*/
 #define ACPRESENT_OFF()         CLEAR_MASK(GPDRH,BIT(6))    /* AC_PRESENT_EC LO	*/
 
-#if (DEBUG_DISABLE_ALL_PROTECT)
-	#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
-	#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
-	#define IS_PCH_PROHOT_ON()  0                           /* H_PROCHOT#_EC */
-#else
-	#define PCH_PROCHOT_ON()    SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC HI	*/
-	#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
-	#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
-#endif
+#define PCH_PROCHOT_ON()    	SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC HI	*/
+#define PCH_PROCHOT_OFF()   	CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
+#define IS_PCH_PROHOT_ON()  	IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
 
 #define SUSON_ON()              SET_MASK(GPDRE,BIT(5))		/* SUSON HI		*/
 #define SUSON_OFF()             CLEAR_MASK(GPDRE,BIT(5))    /* SUSON LO		*/
@@ -674,13 +676,8 @@
 //-----------------------------------------------------------------------------
 // DGPU
 //-----------------------------------------------------------------------------
-#if (DEBUG_DISABLE_ALL_PROTECT)
-	#define GPU_PROCHOT_ON()		SET_MASK(GPDRF,BIT(4)) 		/* GPU_PROCHOT_ON HI	*/
-	#define GPU_PROCHOT_OFF()		SET_MASK(GPDRF,BIT(4)) 		/* GPU_PROCHOT_ON HI	*/
-#else
-	#define GPU_PROCHOT_ON()		SET_MASK(GPDRF,BIT(4)) 		/* GPU_PROCHOT_ON HI	*/
-	#define GPU_PROCHOT_OFF()		CLEAR_MASK(GPDRF,BIT(4))    /* GPU_PROCHOT_ON LO	*/
-#endif
+#define GPU_PROCHOT_ON()		CLEAR_MASK(GPDRF,BIT(4)) 	/* GPU_PROCHOT_ON HI	*/
+#define GPU_PROCHOT_OFF()		SET_MASK(GPDRF,BIT(4))    	/* GPU_PROCHOT_ON LO	*/
 
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
 #define GPU_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/

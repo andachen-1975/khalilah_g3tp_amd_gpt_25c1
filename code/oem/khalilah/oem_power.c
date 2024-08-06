@@ -2678,7 +2678,6 @@ void EnterDeepSleep(void)
 		/* In S4/S5 */
 		Fan1FullOff();
 		Fan2FullOff();
-		ResetDebugTemperatureVariable();
 	}
 
 #if (HP_AMD_FAN_POLICY_25C1)
@@ -2689,8 +2688,6 @@ void EnterDeepSleep(void)
 	else
 	{
 		/* In M.S (S3) */
-		ResetDebugTemperatureVariable();
-
 		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
 				|| IS_MASK_SET(u8RTM_EVENT, fan_not_always_on))
 		{

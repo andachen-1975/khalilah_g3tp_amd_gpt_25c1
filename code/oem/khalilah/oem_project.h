@@ -753,7 +753,7 @@
 
 #define EC_ITPD_WAKE_DEBUG          FALSE
 #define EC_ACPI_DEBUG               FALSE
-#define DEBUG_DISABLE_ALL_PROTECT	TRUE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
+#define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
 //------------------------------------------------------------
 // Debug Message function
