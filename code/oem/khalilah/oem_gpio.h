@@ -94,8 +94,13 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		// In eSPI mode the LPCRST pin is support 1.8v only
-		#define GCR19_INIT          (0x00|GPD1VS|GPD2VS)
+		#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3TR))
+			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
+			#define GCR19_INIT          (0x00|GPD2VS)
+		#else
+			// In eSPI mode the LPCRST pin is support 1.8v only
+			#define GCR19_INIT          (0x00|GPD1VS|GPD2VS)
+		#endif
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -540,8 +545,8 @@
  * GPJ7(USBPW_ON)		GPO			0			0			0
  */
 
-#define PORTJ_INIT      0x30        /* PORT Data		*/
-#define GPOTJ_INIT      0x30        /* PORT GPO TYPE	*/
+#define PORTJ_INIT      0x20        /* PORT Data		*/
+#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
 #define PORTJ1_CTRL     OUTPUT    	/* ILIM_SET		*/
