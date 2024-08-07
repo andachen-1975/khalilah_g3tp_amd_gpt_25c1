@@ -3796,6 +3796,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
 				u8Thmister_Hot_Time = 0;
+				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 			}
 		}
 		else
@@ -3815,6 +3816,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 				SET_MASK(u8SYS_MISC1,local_hot_to_s4);
 				u8CPU_TEMP = u8CPU_TjMax;					/* Set CPU temperature to Tj_max to notify system into S4 */
 				u8Thmister_Hot_Cnt = 0;
+				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 			}
 
 #endif
@@ -3853,7 +3855,8 @@ void Thermistor62368Protection_Enter_S4(void)
 			if (u8OCP_Thm_Abnormal_Time >= 5)
 			{
 				u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
-				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);;
+				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);
+				ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);
 			}
 		}
 		else

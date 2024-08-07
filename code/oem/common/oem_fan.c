@@ -1763,7 +1763,8 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		{
 			/*Set CPU temperature to Tj_max to notify system into S4*/
 			u8CPU_TEMP = u8CPU_TjMax;
-			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);;
+			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
+			ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
 		}
 	}
 	else

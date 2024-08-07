@@ -63,6 +63,7 @@ void GPUTempManager(void)		// [CHECKED]
 			SET_MASK(u8RTM_EVENT, gpu_hot_to_s4);
 			/* Set CPU temperature to Tj_max to notify system into S4 */
 			u8CPU_TEMP = u8CPU_TjMax;
+			ShutdownCauseFIFO(S4_GPU_HOT_TO_S4);
 		}
 	}
 	else

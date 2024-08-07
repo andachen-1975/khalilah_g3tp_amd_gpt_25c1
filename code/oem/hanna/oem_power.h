@@ -78,6 +78,11 @@
 
 /* 0x40 - 0x4F */
 #define SC_SystemS4             0x44    /* System into S4 */
+#define S4_CPU_HOT_TO_S4		0x45	/* CPU hot to S4 */
+#define S4_GPU_HOT_TO_S4		0x46
+#define S4_BOARD_HOT_TO_S4		0x47
+#define S4_IEC_62368_HOT_TO_S4	0x48
+
 
 /* 0x50 - 0x5F */
 #define SC_SystemS5             0x55    /* System into S5 */
