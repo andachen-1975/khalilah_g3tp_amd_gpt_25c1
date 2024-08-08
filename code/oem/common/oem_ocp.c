@@ -876,14 +876,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		DisableACAPUProcHot();
 	}
 
-#ifdef AMD_STT_V20
-
-	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
-	{
-		UpdateAPU_PackagePowerTb(u8DPLX);
-	}
-
-#endif
+	UpdateAPU_PackagePowerTb(u8DPLX);
 	GpuSetDeviceState();
 #endif	/* end of (PLATFORM_ID == AMD_PLATFORM) */
 }

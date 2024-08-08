@@ -1301,6 +1301,9 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_ON();
 	}
 
+#ifdef AMD_STT_V20
+	u8APML_Counter = 4;
+#endif
 #else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();

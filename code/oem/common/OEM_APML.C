@@ -59,8 +59,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{25		,25		,25		,25		,25		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{227	,227	,227	,227	,227	,227	}},	// P3T
+	{ 0x3B,					{25		,25		,25		,25		,25		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
@@ -69,8 +69,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
 	{ WRITE_SPL_VALUE,		{35		,35		,35		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{35		,35		,35		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{110	,110	,110	,110	,110	,110	}},	// P3T
+	{ 0x3B,					{35		,35		,35		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_AC[] =
@@ -79,8 +79,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{65		,65		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{54		,45		,40		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{227	,227	,227	,227	,227	,227	}},	// P3T
+	{ 0x3B,					{54		,45		,40		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
@@ -89,8 +89,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
 	{ WRITE_SPL_VALUE,		{45		,20		,15		,15		,15		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{45		,20		,15		,15		,15		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{45		,20		,15		,15		,15		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{45		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+	{ 0x3B,					{45		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40[] =	// BAT RSOC < 40 %
@@ -99,8 +99,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40[] =	// BAT RSOC < 40 %
 	{ WRITE_SPL_VALUE,		{35		,20		,15		,15		,15		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{35		,20		,15		,15		,15		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{35		,20		,15		,15		,15		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL[] =			// BAT RSOC > 40 %
@@ -109,8 +109,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL[] =			// BAT RSOC > 40 %
 	{ WRITE_SPL_VALUE,		{25		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{45		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+	{ 0x3B,					{45		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
@@ -119,8 +119,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
 	{ WRITE_SPL_VALUE,		{25		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+	{ 0x3B,					{35		,20		,15		,15		,15		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
@@ -129,8 +129,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,12		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{25		,25		,25		,25		,25		,10		}},	// APU only	(PPT APU ONLY)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+	{ 0x3B,					{25		,25		,25		,25		,25		,10		}},	// APU only	(PPT APU ONLY)
 };
 
 /*
@@ -145,6 +145,11 @@ void AMD_STT_Manager(void)
 		if (u8APML_Counter != 0)
 		{
 			u8APML_Counter--;
+
+			if ((u8APML_Counter == 0) && IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+			{
+				ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+			}
 		}
 
 		if (u8APML_Counter == 0)
@@ -157,10 +162,6 @@ void AMD_STT_Manager(void)
 #ifdef AMD_STT_MIN_LIMIT
 				AmdSttMinLimit();
 #endif
-			}
-			else
-			{
-				ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 			}
 		}
 	}
@@ -704,7 +705,7 @@ void apml_mailbox_runtime_service(void)
 					{
 #ifdef APML_ACPI_DBG
 
-						if ((ThermalMode & 0x0F) == NormalMode)
+						if ((u8THERMAL_MODE & 0x0F) == balance_mode)
 						{
 							i=4;
 							apml_runtime_pwr_tbl_cmd_step = i;
@@ -733,7 +734,7 @@ void apml_mailbox_runtime_service(void)
 					{
 #ifdef APML_ACPI_DBG
 
-						if ((ThermalMode & 0x0F) == NormalMode)
+						if ((u8THERMAL_MODE & 0x0F) == balance_mode)
 						{
 							i=4;
 							apml_runtime_pwr_tbl_cmd_step = i;
@@ -874,7 +875,7 @@ void apml_mailbox_runtime_service(void)
 				{
 #ifdef APML_ACPI_DBG
 
-					if ((ThermalMode & 0x0F) == NormalMode)
+					if ((u8THERMAL_MODE & 0x0F) == balance_mode)
 					{
 						i=4;
 						apml_runtime_pwr_tbl_cmd_step = i;
@@ -891,7 +892,7 @@ void apml_mailbox_runtime_service(void)
 				{
 #ifdef APML_ACPI_DBG
 
-					if ((ThermalMode & 0x0F) == NormalMode)
+					if ((u8THERMAL_MODE & 0x0F) == balance_mode)
 					{
 						i=4;
 						apml_runtime_pwr_tbl_cmd_step = i;
@@ -953,13 +954,15 @@ void apml_mailbox_runtime_service(void)
 							if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 							{
 								msgIn = 0;
-								msgIn = (LWORD)145 * 1000;
+								msgIn = (UINT32)(145 * 1000);
 							}
 							else
 #endif
+							{
 								msgIn = 0;
+								msgIn = (UINT32)(150 * 1000);
+							}
 
-							msgIn = (UINT32)150 * 1000;
 							break;
 
 						case ADP_BARL_150W :
@@ -967,13 +970,15 @@ void apml_mailbox_runtime_service(void)
 							if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 							{
 								msgIn = 0;
-								msgIn = (LWORD)160 * 1000;
+								msgIn = (UINT32)(160 * 1000);
 							}
 							else
 #endif
+							{
 								msgIn = 0;
+								msgIn = (UINT32)(165 * 1000);
+							}
 
-							msgIn = (UINT32)165 * 1000;
 							break;
 
 						case ADP_BARL_180W :
@@ -981,13 +986,15 @@ void apml_mailbox_runtime_service(void)
 							if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 							{
 								msgIn = 0;
-								msgIn = (LWORD)195 * 1000;
+								msgIn = (UINT32)(195 * 1000);
 							}
 							else
 #endif
+							{
 								msgIn = 0;
+								msgIn = (UINT32)200 * 1000;
+							}
 
-							msgIn = (UINT32)200 * 1000;
 							break;
 
 						case ADP_BARL_200W :
@@ -998,13 +1005,15 @@ void apml_mailbox_runtime_service(void)
 							if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 							{
 								msgIn = 0;
-								msgIn = (LWORD)220 * 1000;
+								msgIn = (UINT32)(220 * 1000);
 							}
 							else
 #endif
+							{
 								msgIn = 0;
+								msgIn = (UINT32)(227 * 1000);
+							}
 
-							msgIn = (UINT32)227 * 1000;
 							break;
 						}
 
