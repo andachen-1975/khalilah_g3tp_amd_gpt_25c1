@@ -1665,8 +1665,8 @@ UINT8 S5_S0Variable(void)
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-	CLEAR_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
-	CLEAR_MASK(u8SYS_MODEL,oobe_status);
+	CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+	CLEAR_MASK(u8SYS_MODEL, oobe_status);
 
 	if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 	{
@@ -1927,6 +1927,36 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+
+	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
+	{
+		/* if keep in OOBE status then clear OOBE flag first!! */
+		CLEAR_MASK(u8SYS_MODEL, oobe_status);
+		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+		/* Change backlit stauts to default off mode!! */
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+
+		if (u8SKU_ID == PerKey)
+		{
+			MCUKB_backlihgtOff();
+		}
+		else
+#endif
+		{
+			u8KBLed_Status = KBBL_OFF;
+			u8KBLed_Status_Last = KBBL_OFF;
+			Set_KBLED_PWM();
+
+			/* For OGH get KB brightness status */
+			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+			{
+				u8Wmi_Brightness = 0;
+				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+			}
+		}
+	}
+
 #ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
@@ -3280,22 +3310,42 @@ void Hook_LPCRST(void)
 	u8BAT1_Critical_Time = 0;
 	u8BAT1_Critical_Action = 0;
 
-	if (u8SLEEP_TYPE !=0x03)
+	if (u8SLEEP_TYPE != 0x03)
 	{
 		/* If system status is not resume form S3!! */
-		if (IS_MASK_SET(u8SYS_MODEL,oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1,oobe_kbled_status))
+		if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 		{
 			/* if keep in OOBE status then clear OOBE flag first!! */
-			CLEAR_MASK(u8SYS_MODEL,oobe_status);
-			CLEAR_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
+			CLEAR_MASK(u8SYS_MODEL, oobe_status);
+			CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
-			//u8KBLed_Status = KBBL_OFF;
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+
+			if (u8SKU_ID == PerKey)
+			{
+				MCUKB_backlihgtOff();
+			}
+			else
+#endif
+			{
+				u8KBLed_Status = KBBL_OFF;
+				u8KBLed_Status_Last = KBBL_OFF;
+				Set_KBLED_PWM();
+
+				/* For OGH get KB brightness status */
+				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+				{
+					u8Wmi_Brightness = 0;
+					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+				}
+			}
 		}
 		else
 		{
 			u8KBLed_Timer = 0;
-			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
-			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
+			CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
+			CLEAR_MASK(u8KBLed_Event, TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
 

@@ -86,11 +86,11 @@ void NCT7362_Led_Init(void)
 	case Mode0:
 	case Mode1:
 	case Mode2:
-		if (u8KBLed_Status_Last == KBBL_FULL)
+		if (u8KBLed_Status == KBBL_FULL)
 		{
 			NCT7362_LedWmiMode4Pattern(100);
 		}
-		else if (u8KBLed_Status_Last == KBBL_HALF)
+		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			NCT7362_LedWmiMode4Pattern(50);
 		}
@@ -360,11 +360,11 @@ void NCT7362_LedWmiModeReset(void)
 	switch (u8ColorMode)
 	{
 	case Mode0:
-		if (u8KBLed_Status_Last == KBBL_FULL)
+		if (u8KBLed_Status == KBBL_FULL)
 		{
 			NCT7362_LedWmiMode4Pattern(100);
 		}
-		else if (u8KBLed_Status_Last == KBBL_HALF)
+		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			NCT7362_LedWmiMode4Pattern(50);
 		}

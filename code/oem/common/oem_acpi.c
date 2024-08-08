@@ -803,10 +803,29 @@ void ACPI_Cmd_5B_OOBE(void)
 	/*
 	 * set OOBE flag when force on keyboard back light in OOBE!!
 	 */
-	SET_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
-	CLEAR_MASK(u8SYS_MODEL,oobe_status);;
-	u8KBLed_Status = KBBL_OFF;
-	u8KBLed_Status_Last = KBBL_OFF;
+	SET_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+	SET_MASK(u8SYS_MODEL, oobe_status);;
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+
+	if (u8SKU_ID == PerKey)
+	{
+		MCUKB_backlihgtOn();
+	}
+	else
+#endif
+	{
+		u8KBLed_Status = KBBL_FULL;
+		u8KBLed_Status_Last = KBBL_FULL;
+		Set_KBLED_PWM();
+
+		/* For OGH get KB brightness status */
+		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+		{
+			u8Wmi_Brightness = 100;
+			u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+			u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
+		}
+	}
 }
 
 /*

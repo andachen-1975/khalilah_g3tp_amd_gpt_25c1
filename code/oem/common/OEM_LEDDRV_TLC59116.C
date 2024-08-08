@@ -60,11 +60,11 @@ void TLC59116_Led_Init(void)
 	case Mode0:
 	case Mode1:
 	case Mode2:
-		if (u8KBLed_Status_Last == KBBL_FULL)
+		if (u8KBLed_Status == KBBL_FULL)
 		{
 			TLC59116_LedWmiMode4Pattern(100);
 		}
-		else if (u8KBLed_Status_Last == KBBL_HALF)
+		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			TLC59116_LedWmiMode4Pattern(50);
 		}
@@ -318,11 +318,11 @@ void TLC59116_LedWmiModeReset(void)
 	switch (u8ColorMode)
 	{
 	case Mode0:
-		if (u8KBLed_Status_Last == KBBL_FULL)
+		if (u8KBLed_Status == KBBL_FULL)
 		{
 			TLC59116_LedWmiMode4Pattern(100);
 		}
-		else if (u8KBLed_Status_Last == KBBL_HALF)
+		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			TLC59116_LedWmiMode4Pattern(50);
 		}
