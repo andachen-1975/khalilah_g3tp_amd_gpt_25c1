@@ -1099,7 +1099,11 @@ void InitKBLed(void)
 	u8KBLed_Status = KBBL_FULL;
 	u8KBLed_Status_Last = KBBL_FULL;
 	Set_KBLED_PWM();
-	u8BIOS_KBLED_TIMEOUT = KeyboardBacklightOffTimer;
+#if (HP_GAMING_MODEL)
+	u8BIOS_KBLED_TIMEOUT = 0x00;						/* Never */
+#else
+	u8BIOS_KBLED_TIMEOUT = KeyboardBacklightOffTimer;	/* 30sec */
+#endif
 }
 
 /*
@@ -1223,14 +1227,11 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 
 				if (u8KBLed_Timer >= u8BIOS_KBLED_TIMEOUT)
 				{
-#if 0	// Disable for DB stage
-
 					if (u8BIOS_KBLED_TIMEOUT)
 					{
 						SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 					}
 					else
-#endif
 					{
 						/* if u8BIOS_KBLED_TIMEOUT value is 0.
 						 * it's mean backlit need always keep on!!
