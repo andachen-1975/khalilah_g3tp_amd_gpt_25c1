@@ -1093,11 +1093,8 @@ void InitKBLed(void)
 	/*
 	 * Force Set backlit default off when EC first init!!
 	 */
-	//u8KBLed_Status = KBBL_OFF;
-	//u8KBLed_Status_Last = KBBL_OFF;
-	// For DB stage
-	u8KBLed_Status = KBBL_FULL;
-	u8KBLed_Status_Last = KBBL_FULL;
+	u8KBLed_Status = KBBL_OFF;
+	u8KBLed_Status_Last = KBBL_OFF;
 	Set_KBLED_PWM();
 #if (HP_GAMING_MODEL)
 	u8BIOS_KBLED_TIMEOUT = 0x00;						/* Never */
