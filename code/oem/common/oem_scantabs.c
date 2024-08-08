@@ -892,7 +892,7 @@ void HotKey_Fn_F4(UINT8 event)
 			}
 
 			/* Only for OGH get KB Brightness status */
-			if (u8SKU_ID == FourZone_RGB)
+			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 			{
 				if (u8KBLed_Status_Last == KBBL_FULL)
 				{
