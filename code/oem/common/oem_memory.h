@@ -184,6 +184,7 @@ extern UINT8 *Tmp_XPntr1;
 #define u8Reboot_WDT_Time       	ECMEM_U8(OEMRAM2+0x1E)
 #define u8TP_WAKE_STATUS           	ECMEM_U8(OEMRAM2+0x1F)
 #define u8TP_WAKE_STATUS2           ECMEM_U8(OEMRAM2+0x20)
+#define u8SLEEP_WAIT_FLAG			ECMEM_U8(OEMRAM2+0x21)
 //#define u8PwrBtn_Delay_Time		ECMEM_U8(OEMRAM2+0x21)
 //#define u16Power_On_WDT         	ECMEM_U16(OEMRAM2+0x22)
 //#define u16IMVP_PWRGD_Timer     	ECMEM_U16(OEMRAM2+0x24)

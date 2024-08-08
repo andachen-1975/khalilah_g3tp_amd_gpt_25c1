@@ -549,7 +549,7 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 			/* For TYPE-A Non USB Charge */
-#if (Support_AMD_ModernStandby)
+#ifdef AMD_MODERN_STANDBY_S3
 			USB_PWR_ON();
 #else
 			USB_PWR_OFF();
@@ -578,11 +578,11 @@ UINT8 PF_USB_OFF(void)
 #endif
 		}
 	}
-	else                        // OS enter S4/S5
+	else	// OS enter S4/S5
 	{
 		/* If OS enter S4/S5 */
 		/* For TYPE-A Non USB Charge */
-		USB_PWR_OFF();
+		//		USB_PWR_OFF();		/* keep power for USB TYPE-A Charger */
 #if (!EC_USB_CHARGER)
 		// Non-USB charge function!!
 #if (EC_USBD_DYNAMIC_CHARGE)
@@ -2406,11 +2406,13 @@ UINT8 CheckEnterDeepSleep(void)
 
 	if (u8BSHP_WaitFinish != 0x00)
 	{
+		u8SLEEP_WAIT_FLAG=0x01;
 		return (0);
 	}
 
 	if ((u16Dealy_Prime_Off != 0x00) || (SystemNotS5))
 	{
+		u8SLEEP_WAIT_FLAG=0x02;
 		return (0);
 	}
 
@@ -2418,11 +2420,13 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		/* AC in software de-bounce , it mean the AC status is changing */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x03;
 	}
 
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) != Read_Barrel_In())
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x04;
 	}
 
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)
@@ -2431,18 +2435,21 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		/* AC in and charging battery EC need write CC/CV/IC to charger to */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x05;
 	}
 
 	if (IS_MASK_SET(u8MCPP_WA, autopoweron_in_s5))
 	{
 		/* Factory Tool Auto Power On feature */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x06;
 	}
 
 	if (!(SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5))
 	{
 		/* The system state of EC enter sleep mode */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x07;
 	}
 
 #if (TYPEC_PD_SUPPORT)
@@ -2451,28 +2458,37 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		/* PD state change and wait EC service */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x08;
 	}
 
 	if (Is_Pd_Processing(PD_PortAll))
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x09;
 	}
 
 	if (u8PD_SrvDone_Time != 0)
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0A;
 	}
 
 #endif
 #if ((Support_PD_Type&TI_PD) && (Support_PD_Charger))	// NEED TO CHECK 0607
 
 	if (IS_MASK_SET(asPDDataS[PD_Port1].Status3,PdPortEnable) != IS_MASK_SET(asPDDataS[PD_Port1].Status3,PdPowerEnable))
-	{ resault = 0x01; }
+	{
+		resault = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0B;
+	}
 
 #if (PD_PortAll>1)
 
 	if (IS_MASK_SET(asPDDataS[PD_Port2].Status3,PdPortEnable) != IS_MASK_SET(asPDDataS[PD_Port2].Status3,PdPowerEnable))
-	{ resault = 0x01; }
+	{
+		resault = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0C;
+	}
 
 #endif
 #endif
@@ -2481,42 +2497,49 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		/* Power button had pressed */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0D;
 	}
 
 	if (u8BAT_LOW_LED_Time != 0x00)					/* Battery Low LED */
 	{
 		/* Waiting for Battery Low LED blinking complete */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0E;
 	}
 
 	if (IS_MASK_SET(u8BAT1_MISC3, bat1_otp))
 	{
 		/* Waiting for Battery temperature back to normal */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x0F;
 	}
 
 	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid))
 	{
 		/* Waiting for Battery initialized */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x10;
 	}
 
 	if (IS_MASK_SET(u8BIOS_OPTION_MODE, bios_recovery_mode) || (u8CRISIS_KEY_STATUS != 0))
 	{
 		/* BIOS in recovery mode */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x11;
 	}
 
 	if (IS_MASK_SET(u8EC_PSW, ec_automation))
 	{
 		/* Test application auto power on mode */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x12;
 	}
 
 	if ((u8BAT1_SHIP_MODE_STEP) || (u8BAT1_STORAGE_MODE_STEP))
 	{
 		/* Battery in ship/storage mode procedure */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x13;
 	}
 
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
@@ -2525,6 +2548,7 @@ UINT8 CheckEnterDeepSleep(void)
 	{
 		/* avoid EC enter sleep when need update TBT */
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x14;
 	}
 
 #endif
@@ -2539,6 +2563,7 @@ UINT8 CheckEnterDeepSleep(void)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x15;
 	}
 
 	if (IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3Enter)
@@ -2546,11 +2571,13 @@ UINT8 CheckEnterDeepSleep(void)
 			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3))
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x16;
 	}
 
 	if (u8Check_Resume_Ren3 != 0)
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x17;
 	}
 
 #endif
@@ -2563,6 +2590,7 @@ UINT8 CheckEnterDeepSleep(void)
 	if (u8HOST_CS_FLAG && ((u8Fan1_Level != 0) || (u8Fan2_Level != 0)))
 	{
 		result = 0x01;
+		u8SLEEP_WAIT_FLAG=0x18;
 	}
 
 #endif
@@ -2592,7 +2620,7 @@ UINT8 CheckEnterDeepSleep(void)
 	switch (result)
 	{
 	case 0:
-		return (1);
+		result = 0x01;
 		break;
 
 	case 1:
@@ -2601,15 +2629,15 @@ UINT8 CheckEnterDeepSleep(void)
 #if (EXT3_WAKE_SUPPORT)
 		DeepSleepMode = 0;
 #endif
-		return (0);
+		result = 0x00;
 		break;
 
 	case 2:
-		return (0);
+		result = 0x00;
 		break;
 	}
 
-	return (0);	/* For new keil c compiler */
+	return result;	/* For new keil c compiler */
 }
 #endif
 
