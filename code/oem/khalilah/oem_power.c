@@ -455,7 +455,6 @@ void PF_SSD_ON(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_D3Cold_en))
 		{
-			/* WA : normally SSD1_Pwr_on not to high   */
 			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 			{
 				SSD1_PWR_ON();
@@ -468,7 +467,6 @@ void PF_SSD_ON(void)
 
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_D3Cold_en))
 		{
-			/* WA : normally SSD2_Pwr_on not to high  */
 			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 			{
 				SSD2_PWR_ON();
@@ -664,7 +662,6 @@ UINT8 PF_MainOffGPIO(void)
  * Turn off periphernal device power.
  */
 #if (PLATFORM_ID == AMD_PLATFORM)
-
 #ifdef AMD_MODERN_STANDBY_S3
 UINT8 PF_MAINON_OFF_S3(void)
 {
@@ -672,28 +669,12 @@ UINT8 PF_MAINON_OFF_S3(void)
 	MAINON_OFF();
 	LTE_POWER_OFF();
 	TPM_S0I3_ON();
-	/* AMD NVME D3 cold control flow
-	 * NVME(SSD) power off control by EC when system enter S3
-	 * and clear power on control flag.
-	 */
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
-
-	if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_D3Cold_en))
-	{
-		CLEAR_MASK(u8DEVICE_FLAG2,SSD1_Pwr_on);
-	}
-
-	if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_D3Cold_en))
-	{
-		CLEAR_MASK(u8DEVICE_FLAG2,SSD2_Pwr_on);
-	}
-
 	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
 #endif
-
 #endif
 
 
@@ -706,7 +687,7 @@ UINT8 PF_MAINON_OFF(void)
 	LTE_POWER_OFF();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD NVME D3 cold control flow
-	 * NVME(SSD) power off control by EC when system enter S4/S5
+	 * NVME(SSD) power off control by EC
 	 */
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
