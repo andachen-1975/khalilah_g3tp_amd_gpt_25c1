@@ -264,7 +264,52 @@ UINT8 PF_PCH_PROCHOT_OFF(void)
 	return 1;
 }
 
-//moMo [Add] 20140207_2+
+/*
+ * Setting GPIO before PCH resume from Sleep
+ */
+UINT8 S5_Pch_Gpio_PwrOn(void)
+{
+	Hook_SMIOFF();
+	Hook_SCIOFF();
+	PF_PCH_PROCHOT_OFF();
+	return 1;
+}
+
+/*
+ * Setting GPIO before PCH resume from Sleep
+ */
+UINT8 S5_Pch_Gpio_PwrOff(void)
+{
+	Hook_SMION();
+	Hook_SCION();
+	return 1;
+}
+
+
+/*
+ * Setting GPIO before PCH resume from Sleep
+ */
+UINT8 S0_Pch_Gpio_PwrOn(void)
+{
+	Hook_A20ON();
+	Hook_KBRSTOFF();
+	return 1;
+}
+
+/*
+ * Setting GPIO before PCH resume from Sleep
+ */
+UINT8 S0_Pch_Gpio_PwrOff(void)
+{
+#if (ESPI_INTERFACE_SUPPORT)
+	Hook_KBRSTOFF();
+#else
+	Hook_A20OFF();
+	Hook_KBRSTON();
+#endif
+	return 1;
+}
+
 /*
  * Read PCH SLP_S3# status to enter/exit S3 or Deep S3.
  * u16RTC_Reset_Time (workaround) -
@@ -548,15 +593,12 @@ UINT8 PF_USB_OFF(void)
 		}
 		else
 		{
-			/* For TYPE-A Non USB Charge */
-#ifdef AMD_MODERN_STANDBY_S3
-			USB_PWR_ON();
-#else
-			USB_PWR_OFF();
-#endif
 #if (EC_USB_CHARGER)
-
 			/* DC Mode */
+#ifdef WA_USB_CHARGER_PWR
+			//USB_PWR_ON();
+#endif
+
 			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 			{
 				OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -568,6 +610,9 @@ UINT8 PF_USB_OFF(void)
 
 #else
 			/* Non-USB charge function!! */
+#ifdef WA_USB_CHARGER_PWR
+			USB_PWR_OFF();
+#endif
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -581,10 +626,11 @@ UINT8 PF_USB_OFF(void)
 	else	// OS enter S4/S5
 	{
 		/* If OS enter S4/S5 */
-		/* For TYPE-A Non USB Charge */
-		//		USB_PWR_OFF();		/* keep power for USB TYPE-A Charger */
 #if (!EC_USB_CHARGER)
-		// Non-USB charge function!!
+		/* For TYPE-A Non USB Charge */
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_OFF();
+#endif
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -3984,6 +4030,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_ON();
+#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
@@ -3997,6 +4046,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_OFF)
 	{
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_OFF();
+#endif
 		TYPEA_CHG_OFF();
 		TYPEA_CHG_HI_OFF();
 		USBCTRL2_OFF();
@@ -4010,6 +4062,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_ON();
+#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_OFF();
@@ -4023,6 +4078,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_ON();
+#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
@@ -4038,6 +4096,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
+#ifdef WA_USB_CHARGER_PWR
+		USB_PWR_ON();
+#endif
 		USBCTRL2_ON();
 		TYPEA_SEL_HI();	// ILIM_SEL as Low
 	}
@@ -4163,8 +4224,14 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (!Read_S55V())
 					{
+#ifdef WA_USB_CHARGER_PWR
+						USB_PWR_OFF();
+#endif
 						S55V_ON();
 						DelayXms(5);
+#ifdef WA_USB_CHARGER_PWR
+						USB_PWR_ON();
+#endif
 					}
 
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -4187,8 +4254,14 @@ void OEM_MonitorUSBPS(void)
 					{
 						if (!Read_S55V())
 						{
+#ifdef WA_USB_CHARGER_PWR
+							USB_PWR_OFF();
+#endif
 							S55V_ON();
 							DelayXms(5);
+#ifdef WA_USB_CHARGER_PWR
+							USB_PWR_ON();
+#endif
 						}
 
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
