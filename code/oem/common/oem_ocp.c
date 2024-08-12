@@ -1105,6 +1105,67 @@ void ApuSetPowerState(UINT8 pwr_state)
 	}
 }
 
+void IntelSetSystemPowerState(UINT8 table_id)
+{
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	u8PState_Table_Id = table_id;
 
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+	{
+		switch (u8SMART_ADAPTER_STATUS)
+		{
+		case ADP_WMI_Light:
+			u8DPLX_MIN = DPLX_AC_LIGHT;
+			break;
 
+		case ADP_WMI_Small :	/* DC Mode */
+		case ADP_WMI_Unknow :
+			u8DPLX_MIN = DPLX_DC_MODE;
+			break;
+
+		case ADP_WMI_Regular:
+		default:
+#if (HP_GAMING_MODEL)
+			if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+			{
+				/* ADP_WMI_Regular Adapter and control by default */
+				u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+			}
+			else
+			{
+				/* ADP_WMI_Regular Adapter and control by OGH */
+				switch (u8THERMAL_MODE & 0x0F)
+				{
+				case balance_mode :
+					u8DPLX_MIN = DPLX_BALANCE;
+					break;
+
+				case performance_mode :
+					u8DPLX_MIN = DPLX_PERFORMANCE;
+					break;
+
+				default:
+					u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+					break;
+				}
+			}
+
+#else
+			u8DPLX_MIN = DPLX_INITIAL;
+#endif
+			break;
+		}
+	}
+	else
+	{
+		/* DC mode. */
+		u8DPLX_MIN = DPLX_DC_MODE;
+	}
+
+	RamDebug(0xFA);
+	RamDebug(u8PState_Table_Id);
+	RamDebug(u8DPLX_MIN);
+	SetCPUPLxSetting();
+#endif
+}
 

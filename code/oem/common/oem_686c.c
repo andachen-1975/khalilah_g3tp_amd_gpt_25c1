@@ -47,17 +47,22 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8WMI_NV_SPL,          	Hook_29_PL1_SPL                 },
 	{&u8WMI_NV_sPPT,       		Hook_2A_PL2_sPPT                },
 	{&u8WMI_NV_fPPT,         	Hook_2B_PL4_fPPT                },
+#else
+	{&u8WMI_NV_PL1, 			Hook_29_PL1_SPL 				},
+	{&u8WMI_NV_PL2,				Hook_2A_PL2_sPPT				},
+	{&u8WMI_NV_PL4,				Hook_2B_PL4_fPPT				},
+	{&u8NV_Status,				Hook_56_NV_Status				},
 #endif
 #endif
 #if (HP_GAMING_MODEL)
 #if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_OGH_SPL,           	Hook_29_PL1_SPL                 },
-	{&u8WMI_OGH_sPPT,           Hook_2A_PL2_sPPT                },
-	{&u8WMI_OGH_fPPT,           Hook_2B_PL4_fPPT                },
+	{&u8WMI_OGH_SPL,           	Hook_37_PL1_SPL                 },
+	{&u8WMI_OGH_sPPT,           Hook_38_PL2_sPPT                },
+	{&u8WMI_OGH_fPPT,           Hook_39_PL4_fPPT                },
 #else
-	{&u8WMI_OGH_PL1,           	Hook_29_PL1_SPL                 },
-	{&u8WMI_OGH_PL2,           	Hook_2A_PL2_sPPT                },
-	{&u8WMI_OGH_PL4,           	Hook_2B_PL4_fPPT                },
+	{&u8WMI_OGH_PL1,           	Hook_37_PL1_SPL                 },
+	{&u8WMI_OGH_PL2,           	Hook_38_PL2_sPPT                },
+	{&u8WMI_OGH_PL4,           	Hook_39_PL4_fPPT                },
 #endif
 #endif
 	{&u8HOST_CS_FLAG,        	Hook_CA_MsUuidF56               },

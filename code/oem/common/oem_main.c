@@ -849,16 +849,6 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 #endif
 		}
-
-#if PECI_PKG_POWER_SUPPORT
-
-		if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && (!u8HOST_CS_FLAG))
-		{
-			/* calculate CPU watt for use */
-			PECI_ReadAccumulatedEnergyStatus();
-		}
-
-#endif
 	}
 
 #endif

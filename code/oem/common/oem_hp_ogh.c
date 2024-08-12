@@ -66,6 +66,8 @@ void HpOghStatus(void)
 		{
 #if (PLATFORM_ID == AMD_PLATFORM)
 			AmdSetSystemPowerState(PState_OGHChange);
+#else
+			IntelSetSystemPowerState(PState_OGHChange);
 #endif
 			InitThermalTable1();
 			InitThermalTable2();

@@ -143,8 +143,9 @@ void ConfigACIn(void)
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #else
 	/* Intel power management of AC in*/
+	IntelSetSystemPowerState(PState_ACIn);
 #ifdef PECI_SUPPORT
-	TDP_DefaultSetting();
+	//TDP_DefaultSetting();
 
 	if (SystemIsS0)
 	{
@@ -257,8 +258,9 @@ void ConfigACOut(void)
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #else
 	/* Intel power management of AC out */
+	IntelSetSystemPowerState(PState_ACOut);
 #ifdef PECI_SUPPORT
-	TDP_DefaultSetting();
+	//TDP_DefaultSetting();
 
 	if (SystemIsS0)
 	{
@@ -484,7 +486,7 @@ void SetACOffLine(void)
 /*
  * Check Once when AC IN/OUT
  */
-void  CheckAdapterID(void)
+void CheckAdapterID(void)
 {
 	u8WMI_CHARGE_MODE = 0x80;
 	/*
@@ -539,9 +541,9 @@ void  CheckAdapterID(void)
 	}
 
 	/* For OPP 0PA/0P5 project only */
-#ifdef PECI_SUPPORT
-	TDP_DefaultSetting();
-#endif
+	//#ifdef PECI_SUPPORT
+	//	TDP_DefaultSetting();
+	//#endif
 }
 
 /*
@@ -610,7 +612,11 @@ void ReDetectAdapterID(void)
 
 #endif
 		/* P-state update after power adapter detected */
+#if (PLATFORM_ID == AMD_PLATFORM)
 		AmdSetSystemPowerState(PState_ACId);
+#else
+		IntelSetSystemPowerState(PState_ACId);
+#endif
 	}
 }
 

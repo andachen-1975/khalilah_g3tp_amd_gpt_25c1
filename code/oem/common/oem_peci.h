@@ -201,6 +201,7 @@
 	extern UINT8 PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData, UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern UINT8 PECI_RdIAMSR(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 Retry, UINT8 ProcessorID, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern void OCP_DPL1(UINT8 event);
+	extern void PECI_ReadAccumulatedEnergyStatus(void);
 
 #endif
 // ----------------------------------------------------------------------------
@@ -279,6 +280,9 @@
 	extern const UINT8 DPL1_45WCPU_DC_TABLE[];
 	extern const UINT8 DPL2_45WCPU_DC_TABLE[];
 	extern const UINT8 DPL4_45WCPU_DC_TABLE[];
+	extern const UINT8 NV_DPL1_45WCPU_DC_TABLE[];
+	extern const UINT8 NV_DPL2_45WCPU_DC_TABLE[];
+	extern const UINT8 NV_DPL4_45WCPU_DC_TABLE[];
 
 	extern void PECI_ClearTCVariables(void);
 	extern UINT8 PECI_ReadPowerUnit(void);
@@ -322,6 +326,10 @@
 	//	extern UINT8 PECI_WritePowerLimit3(UINT16 watts);
 	extern  void PECI_SETPL4Watts(UINT16 watts);
 	//extern void VGA_DPL1_Setting(void);
+
+	extern void SetPL1PL2PL4_Buffer(void);
+	extern void ComparePL1PL2PL4SetLowest(void);
+	extern void SetCPUPLxSetting(void);
 
 #endif
 #endif

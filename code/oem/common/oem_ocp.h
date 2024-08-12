@@ -29,6 +29,15 @@
 #define DPLX_SET_FIXED              	0x07
 #define DPLX_SET_POWER_STATE       		0x08
 
+#define DPLX_INITIAL					0x00
+#define DPLX_PERFORMANCE				0x00
+#define DPLX_DC_MODE					0x00
+#define DPLX_BALANCE					0x01
+#define DPLX_NO_OGH_HPCC				0x02
+#define DPLX_AC_LIGHT					0x03
+#define DPLX_AC_SAFETY					0x03
+#define DPLX_DC_LOWER_40				0x03
+#define DPLX_DC_LOW_TEMP				0x04
 #define DPLX_MAX_PSTATE					0x05
 
 
@@ -66,6 +75,7 @@ extern void EnableAPUPowerStateUp(void);
 extern void EnableAPUPowerStateDown(void);
 extern void AmdSetSystemPowerState(UINT8 table_id);
 extern void ApuSetPowerState(UINT8 pwr_state);
+extern void IntelSetSystemPowerState(UINT8 table_id);
 
 
 #endif

@@ -160,6 +160,9 @@ extern void Hook_Setup_C8_reg(void);
 extern void Hook_29_PL1_SPL(void);
 extern void Hook_2A_PL2_sPPT(void);
 extern void Hook_2B_PL4_fPPT(void);
+extern void Hook_37_PL1_SPL(void);
+extern void Hook_38_PL2_sPPT(void);
+extern void Hook_39_PL4_fPPT(void);
 extern void Hook_34_CPUFanRPM(void);
 extern void Hook_35_GPUFanRPM(void);
 extern void Hook_43_GPUControl(void);
@@ -179,6 +182,7 @@ extern void Hook_EA_HpAdapterId(void);
 extern void Hook_EC_OGHFullFanMode(void);
 extern void Hook_F2_DeviceControl(void);
 extern void Hook_F9_BIOSMode(void);
+extern void Hook_56_NV_Status(void);
 
 #if (MMIO_ECRAM_SUPPORT)
 	extern void Handle_MM_ECRAM(void);

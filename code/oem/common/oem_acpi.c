@@ -291,7 +291,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8THERMAL_MODE,          		Hook_95_ThermalMode             },
 	{&u8SYS_MISC4,           		Hook_A7_MultiSku               	},
 	{&u8MCPP_WA,               		Hook_A8_McppWA               	},
-	{&u8HP_WMI0,              		Hook_AA_MsUuidF34               	},
+	{&u8HP_WMI0,              		Hook_AA_MsUuidF34               },
 	{&u8BIOS_OPTION_MODE,      		Hook_F9_BIOSMode               	},
 	{&u8MISC_FLAG1,					Hook_EC_OGHFullFanMode          },
 	{&u8SUITABLE_ADAPTER_ID,		Hook_EA_HpAdapterId             },
@@ -305,6 +305,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8GPU_ID,           			Hook_54_GPUId               	},
 	{&u8FAN_FLAG,           		Hook_9F_AlertMsg                },
 	{&u8HOST_CS_FLAG,           	Hook_CA_MsUuidF56               },
+#if (NVIDIA_DB20_SUPPORT)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	{&u8WMI_NV_SPL,           		Hook_29_PL1_SPL                 },
 	{&u8WMI_NV_sPPT,           		Hook_2A_PL2_sPPT                },
@@ -313,17 +314,18 @@ const sECRamSS  asECRamSS[] =
 	{&u8WMI_NV_PL1,           		Hook_29_PL1_SPL                 },
 	{&u8WMI_NV_PL2,           		Hook_2A_PL2_sPPT                },
 	{&u8WMI_NV_PL4,           		Hook_2B_PL4_fPPT                },
+	{&u8NV_Status,					Hook_56_NV_Status				},
 #endif
-
+#endif
 #if (HP_GAMING_MODEL)
 #if (PLATFORM_ID == AMD_PLATFORM)
-	{&u8WMI_OGH_SPL,           		Hook_29_PL1_SPL                 },
-	{&u8WMI_OGH_sPPT,           	Hook_2A_PL2_sPPT                },
-	{&u8WMI_OGH_fPPT,           	Hook_2B_PL4_fPPT                },
+	{&u8WMI_OGH_SPL,           		Hook_37_PL1_SPL                 },
+	{&u8WMI_OGH_sPPT,           	Hook_38_PL2_sPPT                },
+	{&u8WMI_OGH_fPPT,           	Hook_39_PL4_fPPT                },
 #else
-	{&u8WMI_OGH_PL1,           		Hook_29_PL1_SPL                 },
-	{&u8WMI_OGH_PL2,           		Hook_2A_PL2_sPPT                },
-	{&u8WMI_OGH_PL4,           		Hook_2B_PL4_fPPT                },
+	{&u8WMI_OGH_PL1,           		Hook_37_PL1_SPL                 },
+	{&u8WMI_OGH_PL2,           		Hook_38_PL2_sPPT                },
+	{&u8WMI_OGH_PL4,           		Hook_39_PL4_fPPT                },
 #endif
 #endif
 #if (HP_SW_FAN_SUPPORT)
@@ -996,12 +998,13 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	pd_fw_update_start_stop(FALSE);
 #endif
 	u8KBDisable_InitCount = 40;
-#if (PLATFORM_ID==INTEL_PLATFORM)
-	TDP_DefaultSetting();
-#else
-	/* PLATFORM_ID == AMD_PLATFORM */
 	InitThermalTable1();
 	InitThermalTable2();
+#if (PLATFORM_ID==INTEL_PLATFORM)
+	//TDP_DefaultSetting();
+	IntelSetSystemPowerState(PState_Cmd_86H);
+#else
+	/* PLATFORM_ID == AMD_PLATFORM */
 #ifdef AMD_STT_V20
 	u8APML_Counter = 2;
 #endif
@@ -1597,6 +1600,8 @@ void Hook_95_ThermalMode(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_WrECRAM_95H);
+#else
+	IntelSetSystemPowerState(PState_WrECRAM_95H);
 #endif
 	InitThermalTable1();
 	InitThermalTable2();
@@ -1836,14 +1841,109 @@ void Hook_2B_PL4_fPPT(void)
 #else
 void Hook_29_PL1_SPL(void)
 {
+	if (u8WMI_NV_PL1 != 0)
+	{
+		PECI_WPL1_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL1 * 8);
+	}
+	else
+	{
+		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
+		{
+			PECI_WPL1_Buffer[PECI_NV_Buffer_Index]  = (NV_DPL1_45WCPU_DC_TABLE[0] * 8);
+		}
+		else
+		{
+			PECI_WPL1_Buffer[PECI_NV_Buffer_Index]  = (DPL1_45WCPU_DC_TABLE[0] * 8);
+		}
+	}
 }
 void Hook_2A_PL2_sPPT(void)
 {
+	if (u8WMI_NV_PL2 != 0)
+	{
+		PECI_WPL2_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL2 * 8);
+	}
+	else
+	{
+		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
+		{
+			PECI_WPL2_Buffer[PECI_NV_Buffer_Index]  = (NV_DPL2_45WCPU_DC_TABLE[0] * 8);
+		}
+		else
+		{
+			PECI_WPL2_Buffer[PECI_NV_Buffer_Index]  = (DPL2_45WCPU_DC_TABLE[0] * 8);
+		}
+	}
 }
 void Hook_2B_PL4_fPPT(void)
 {
+	if (u8WMI_NV_PL4 != 0)
+	{
+		PECI_WPL4_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL4 * 8);
+	}
+	else
+	{
+		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
+		{
+			PECI_WPL4_Buffer[PECI_NV_Buffer_Index]  = (NV_DPL4_45WCPU_DC_TABLE[0] * 8);
+		}
+		else
+		{
+			PECI_WPL4_Buffer[PECI_NV_Buffer_Index]  = (DPL4_45WCPU_DC_TABLE[0] * 8);
+		}
+	}
 }
 #endif
+
+#if (PLATFORM_ID == AMD_PLATFORM)
+void Hook_37_PL1_SPL(void)
+{
+}
+
+void Hook_38_PL2_sPPT(void)
+{
+}
+
+void Hook_39_PL4_fPPT(void)
+{
+}
+#else
+void Hook_37_PL1_SPL(void)
+{
+	if (u8WMI_OGH_PL1 != 0)
+	{
+		PECI_WPL1_Buffer[PECI_OGH_Buffer_Index]  = (u8WMI_OGH_PL1 * 8);
+	}
+	else
+	{
+		PECI_WPL1_Buffer[PECI_OGH_Buffer_Index]  = (DPL1_45WCPU_AC_TABLE[0] * 8);
+	}
+}
+void Hook_38_PL2_sPPT(void)
+{
+	if (u8WMI_OGH_PL2 != 0)
+	{
+		PECI_WPL2_Buffer[PECI_OGH_Buffer_Index]  = (u8WMI_OGH_PL2 * 8);
+	}
+	else
+	{
+		PECI_WPL2_Buffer[PECI_OGH_Buffer_Index]  = (DPL2_45WCPU_AC_TABLE[0] * 8);
+	}
+}
+void Hook_39_PL4_fPPT(void)
+{
+	if (u8WMI_OGH_PL4 != 0)
+	{
+		PECI_WPL4_Buffer[PECI_OGH_Buffer_Index]  = (u8WMI_OGH_PL4 * 8);
+	}
+	else
+	{
+		PECI_WPL4_Buffer[PECI_OGH_Buffer_Index]  = (DPL4_45WCPU_AC_TABLE[0] * 8);
+	}
+}
+#endif
+
+
 
 /*
  * ACPI Write ECRAM 0x50 to ????
@@ -2075,6 +2175,27 @@ void Hook_53_CPUId(void)
 #endif
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
+#endif
+}
+
+void Hook_56_NV_Status(void)
+{
+#if (PLATFORM_ID == INTEL_PLATFORM)
+
+	if (IS_MASK_SET(u8NV_Status, nv_driver_en_last) != IS_MASK_SET(u8NV_Status, nv_driver_en))
+	{
+		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
+		{
+			SET_MASK(u8NV_Status, nv_driver_en_last);
+		}
+		else
+		{
+			CLEAR_MASK(u8NV_Status, nv_driver_en_last);
+		}
+
+		IntelSetSystemPowerState(PState_NV_Status);
+	}
+
 #endif
 }
 

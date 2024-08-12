@@ -1397,6 +1397,8 @@ void OEM_SX_S0CommVar(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_SxS0);
+#else
+	IntelSetSystemPowerState(PState_SxS0);
 #endif
 	/*
 	 * Configure Thermal Table
@@ -1945,6 +1947,8 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
+#else
+	IntelSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
@@ -1954,6 +1958,7 @@ UINT8 S0_S5Variable(void)
 #endif
 	HpOghClearDplxSetting();
 	GpuClearDplxSetting();
+	u8NV_Status = 0;
 #if AMD_MUX_ERROR_SUPPORT
 	// Do error handle each time of S4/S5.
 	Reset_AMD_Error_Handle_Flags();
@@ -3293,11 +3298,14 @@ void Hook_LPCRST(void)
 	u8BIOS_Menu_HotKey=0;
 	HpOghClearDplxSetting();
 	GpuClearDplxSetting();
+	u8NV_Status = 0;
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
+#else
+	IntelSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();

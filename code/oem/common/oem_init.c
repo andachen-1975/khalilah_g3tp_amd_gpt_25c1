@@ -583,6 +583,15 @@ void InitOemVariable(void)
 	//CPU_Speed_Info = 0x70;
 #if (PLATFORM_ID == AMD_PLATFORM)
 	ApuSetPowerState(ps_init);
+#else
+#if (HP_GAMING_MODEL)
+	u8DPLX = DPLX_NO_OGH_HPCC;
+	u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+#else
+	u8DPLX = DPLX_INITIAL;
+	u8DPLX_MIN = DPLX_INITIAL;
+#endif
+	u8DPLX_MAX = DPLX_MAX_PSTATE;
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)

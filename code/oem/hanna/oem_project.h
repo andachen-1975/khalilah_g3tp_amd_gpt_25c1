@@ -464,13 +464,13 @@
 	#define PECI_RD_DRAM_TEMP		FALSE
 	#define PECI_RD_PKG_TEMP		FALSE
 	#define AC_TURBO_ALGORITHM		TRUE
-	#define DYNAMIC_PL1_SUPPORT		FALSE // For Pre-DB test//TRUE	// True : support Dynamic PL1 function.
+	#define DYNAMIC_PL1_SUPPORT		FALSE	// True : support Dynamic PL1 function.
 	#define OCP_DPL1_SUPPORT        TRUE    // Ture : support OCP DPL1 function
 	#define PECIPL1_Enable          TRUE    // True : Enables PECI power limit 1.
 	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
 	//#define PECIPL3_Enable        TRUE    // True : Enables PECI power limit 3.
 	#define PECIPL4_Enable          TRUE    // True : Enables PECI power limit 4.
-	#define PECI_PKG_POWER_SUPPORT	FALSE
+	#define PECI_PKG_POWER_SUPPORT	TRUE
 #else
 	#define PECI_RD_CPU_TEMP		FALSE	// 1 : Getting CPU temperature via PECI interface
 	#define PECI_RD_DRAM_TEMP		FALSE
@@ -617,8 +617,9 @@
 
 #define CC_LOGIC_SUPPORT				FALSE		// Ture : support CC logic (TPS25810, TypeC DFT controller)
 #define WA_USB_CHARGER_PWR							// define for DB, EE will fix on SI
+
 //-----------------------------------------------------------------------------
-// Other
+// Barrel Adapter
 //-----------------------------------------------------------------------------
 #define SUPPORT_ADP_45W		FALSE	// Platform support 45W adapter
 #define SUPPORT_ADP_65W		FALSE	// Platform support 65W adapter

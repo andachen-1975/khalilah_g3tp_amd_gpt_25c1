@@ -777,7 +777,9 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_ID                	ECMEM_U8(ECRAM+0x53)	/* CPU ID */
 #define u8GPU_ID                	ECMEM_U8(ECRAM+0x54)	/* GPU ID */
 #define u8SLEEP_TYPE            	ECMEM_U8(ECRAM+0x55)	/* System Sleep Type */
-//#define 							ECMEM_U8(ECRAM+0x56)
+#define u8NV_Status					ECMEM_U8(ECRAM+0x56)	///* Status Of NV VGA Driver */
+#define nv_driver_en				BIT0	///* */
+#define nv_driver_en_last			BIT4
 #define u8CPU_RTL_TEMP             	ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
 #define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
 #define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
@@ -2165,6 +2167,8 @@ typedef struct _AMD_GPU_Data
 #define PState_SxS0					0x06
 #define PState_S0S5					0x07
 #define PState_Reboot				0x08
+#define PState_PECI_Init			0x09
+#define PState_NV_Status			0x0A
 
 
 
@@ -2192,6 +2196,8 @@ typedef struct _AMD_GPU_Data
 
 #define	u8ACIn_Delay				ECMEM_U8(OEMRAM8+0x41)	/* add de-bounce time 2.5 second */
 #define u8PdAdp_MSGID_Time			ECMEM_U8(OEMRAM8+0x42)
+#define u8Factory_MODS				ECMEM_U8(OEMRAM8+0x43)
+#define MODS_ON						BIT0
 //#define u8ByPass_Step		    	ECMEM_U8(OEMRAM8+0x43)
 /* Free 0x0843  */
 #define u32PDAdp_Volt       		ECMEM_U32(OEMRAM8+0x44)
@@ -3358,10 +3364,17 @@ typedef struct _PECI_PL_Data
 #define PECI_WPL1_Buffer     		uPECI_PL_Data.u16WPL1_Buf
 #define PECI_WPL2_Buffer      		uPECI_PL_Data.u16WPL2_Buf
 #define PECI_WPL4_Buffer      		uPECI_PL_Data.u16WPL4_Buf
-#define PECI_OCP_Buffer_Index           0
-#define PECI_ThermistorDPF_Buffer_Index 1
-#define PECI_OMC_Buffer_Index           2
-#define VGAtemp_Buffer_Index            3
+#if (HP_GAMING_MODEL)
+	#define PECI_OCP_Buffer_Index           0
+	#define VGAtemp_Buffer_Index            1
+	#define PECI_NV_Buffer_Index       	    2
+	#define PECI_OGH_Buffer_Index   	    3
+#else
+	#define PECI_OCP_Buffer_Index           0
+	#define PECI_ThermistorDPF_Buffer_Index 1
+	#define PECI_OMC_Buffer_Index           2
+	#define VGAtemp_Buffer_Index            3
+#endif
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u16PECI_PL1Watts        	ECMEM_U16(OEMRAME+0xA8)
@@ -3621,7 +3634,7 @@ typedef struct _IR_DATA
 #define u16Other_Watt   			ECMEM_I16(OEMRAMF+0xDC)
 #define u16Charge_Watt   			ECMEM_I16(OEMRAMF+0xDE)
 #define u16PECI_PL4_wrWatt	    	ECMEM_U16(OEMRAMF+0xE0)
-#define u16PECI_Read_PL4        	ECMEM_U16(OEMRAMF+0xE2)
+#define u16PECI_RDPL4        	    ECMEM_U16(OEMRAMF+0xE2)
 #define u16PECI_Max_PL4		    	ECMEM_U16(OEMRAMF+0xE4)
 #define u16PECI_DCMode_PL4	    	ECMEM_U16(OEMRAMF+0xE6)
 /* Free 0x0FE8 ~ 0x0FF4 */
