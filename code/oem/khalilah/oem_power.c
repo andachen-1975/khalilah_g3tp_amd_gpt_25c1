@@ -1382,6 +1382,8 @@ void OEM_SX_S0CommVar(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_SxS0);
+#else
+	IntelSetSystemPowerState(PState_SxS0);
 #endif
 	/*
 	 * Configure Thermal Table
@@ -1976,6 +1978,8 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
+#else
+	IntelSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
@@ -3405,6 +3409,8 @@ void Hook_LPCRST(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
+#else
+	IntelSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef UART_DEBUG
 	UartMsgLpcRst();
