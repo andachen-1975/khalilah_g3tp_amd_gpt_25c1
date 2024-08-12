@@ -382,7 +382,7 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	 */
 	VCH0CTL = adcCh;
 	/* Keep data buffer disable */
-	CLEAR_BIT(ADCGCR,ADCDBKEN);
+	CLEAR_MASK(ADCGCR,ADCDBKEN);
 	/* Enable ADC module */
 	SET_MASK(ADCCFG,ADCEN);
 	/* setup 80ms timeout */

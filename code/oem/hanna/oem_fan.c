@@ -1380,7 +1380,7 @@ void FanManager(void)		// [CHECKED]
 	return;
 #else
 
-	if (IS_MASK_VAL(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)))
+	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)))
 	{
 		if (u8Fan1_Value != u8Fan_Max_Value)
 		{

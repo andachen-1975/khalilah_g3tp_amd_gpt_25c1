@@ -936,7 +936,7 @@ void PollBat1IdentifyData(void)		// [CHECKED]
  */
 void BatteryDischargeMethod(void)		// [CHECKED]
 {
-	if (IS_MASK_SET(u8POWER_FLAG1, power_on) && IS_BIT_SET(u8BAT1_MISC3, bat1_valid))
+	if (IS_MASK_SET(u8POWER_FLAG1, power_on) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
 		/* assume not in low state */
 		CLEAR_MASK(u8BAT1_STATUS, bat_low);

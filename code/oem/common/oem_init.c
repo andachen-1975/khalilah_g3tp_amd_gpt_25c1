@@ -390,7 +390,7 @@ void OemFWInitialize(void)
 	/* LIDSWDIS : 1, PWRBPWLES always 1 after exit LPM */
 	/* LIDSWDIS : 0, PWRBPWLES is 1, if LID open and PWRBTN press */
 
-	if (IS_MASK_VAL(ELPMSCSR,PWRBPES))
+	if (IS_MASK_SETS(ELPMSCSR,PWRBPES))
 	{
 		/* check LPM wake up by power button */
 		SET_MASK(u8PowerSeq_Flag,eLPM_PWRBTN);	/* set up auto power on */

@@ -57,22 +57,25 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		break;
 
 	case pln_Mode_pwrsw_hold:
-		if(IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
+		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
 			u16SSD_PLN_Time ++;
+
 			if (u16SSD_PLN_Time == T_NON_CS_PLN)
 			{
 				PLN_ON_Lo();
 			}
 		}
+
 		break;
 
 	case pln_Mode_pwrsw_release:
-		if(IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
+		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
 			PLN_ON_Hi();
 			u16SSD_PLN_Time = 0;
 		}
+
 		break;
 
 	case pln_Mode_sys_off:

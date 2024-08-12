@@ -349,7 +349,7 @@ UINT8 chk_pdr_result(UINT8 port)
 
 	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
 
-	if (IS_MASK_VAL(asPDDataS[port].RSP_STATUS,(PD_PRSwapComplete+PD_Cmd1Complete)))
+	if (IS_MASK_SETS(asPDDataS[port].RSP_STATUS,(PD_PRSwapComplete+PD_Cmd1Complete)))
 	{
 		ret = 1;
 		TIPD_RamDebug(0xF2);
@@ -1508,7 +1508,7 @@ void lpm_get_current_cam(void)
 	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
 
 	/* Check is enter DP mode or not */
-	if (IS_MASK_SET(asPDDataS[con_num].DataStat,PdData_DP) && IS_MASK_VAL(asPDDataS[con_num].Status1,PdPortConnect|PdCurContract))
+	if (IS_MASK_SET(asPDDataS[con_num].DataStat,PdData_DP) && IS_MASK_SETS(asPDDataS[con_num].Status1,PdPortConnect|PdCurContract))
 	{
 		pPPM.pUCSI->pMsgIn[0] = BIT0;
 	}
@@ -2254,7 +2254,7 @@ static UINT8 ppm_check_supported_cam_change(UINT8 portnum)
 
 	/* Check is enter DP mode or not */
 	if (IS_MASK_SET(asPDDataS[portnum].DataStat,PdData_DP)
-			&& IS_MASK_VAL(asPDDataS[portnum].Status1,PdPortConnect|PdCurContract))
+			&& IS_MASK_SETS(asPDDataS[portnum].Status1,PdPortConnect|PdCurContract))
 	{
 		status = 1;
 	}

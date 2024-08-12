@@ -163,22 +163,19 @@ typedef long long INT64;
 
 
 /* MASK operation macros */
-#define SET_MASK(reg, bit_mask) ((reg) |= (bit_mask))
-#define CLEAR_MASK(reg, bit_mask) ((reg) &= (~(bit_mask)))
-#define IS_MASK_SET(reg, bit_mask) (((reg) & (bit_mask)) != 0)
-#define IS_MASK_SETS(reg, bit_mask)      (((reg)&(bit_mask))==(bit_mask))
-#define IS_MASK_CLEAR(reg, bit_mask) (((reg) & (bit_mask)) == 0)
-#define IS_MASK_VAL(reg, bit_mask)      (((reg)&(bit_mask))==(bit_mask))
-#define INVERSE_REG(reg, bit) ((reg) ^= (0x1 << (bit)))
-#define INVERSE_REG_MASK(reg, bit_mask) ((reg) ^= (bit_mask))
-#define SET_MASK_VAL(reg, mask, val)    ((reg)=((reg)&~(mask))|((val)&(mask)))
+#define SET_MASK(reg, bit_mask)			((reg) |= (bit_mask))
+#define CLEAR_MASK(reg, bit_mask)		((reg) &= (~(bit_mask)))
+#define INVERSE_MASK(reg, bit_mask) 	((reg) ^= (bit_mask))
+#define IS_MASK_SET(reg, bit_mask)		(((reg) & (bit_mask)) != 0)
+#define IS_MASK_SETS(reg, bit_mask)		(((reg) & (bit_mask)) == (bit_mask))
+#define IS_MASK_CLEAR(reg, bit_mask)	(((reg) & (bit_mask)) == 0)
+#define SET_MASK_VAL(reg, mask, val)    ((reg) = ((reg) & ~(mask)) | ((val) & (mask)))
 
-
-#define SET_BIT(reg, bit_mask)          ((reg)|=(bit_mask))
-#define CLEAR_BIT(reg, bit_mask)        ((reg)&=(~(bit_mask)))
-#define IS_BIT_SET(reg, bit_mask)       (((reg)&(bit_mask))!=0)
-#define IS_BIT_CLEAR(reg, bit_mask)     (((reg)&(bit_mask))==0)
-
+#define SET_BIT(reg, bit)				((reg) |= (0x1 << (bit)))
+#define CLR_BIT(reg, bit)				((reg) &= (~(0x1 << (bit))))
+#define INVERSE_BIT(reg, bit)			((reg) ^= (0x1 << (bit)))
+#define IS_BIT_SET(reg, bit)			(((reg) & (0x1 << (bit))) != 0)
+#define IS_BIT_CLEAR(reg, bit)			(((reg) & (0x1 << (bit))) == 0)
 
 /*
  * Name: Byte_Mask, Word_Mask, Cpl_Byte_Mask, Cpl_Word_Mask

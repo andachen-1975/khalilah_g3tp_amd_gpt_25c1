@@ -703,7 +703,7 @@ UINT8 GetPSWStatus(void)
 			{
 				for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 				{
-					if (IS_MASK_VAL(PD_User_AltMode_Info[u8_pd_port],0x9F))
+					if (IS_MASK_SETS(PD_User_AltMode_Info[u8_pd_port],0x9F))
 					{
 						new_state = 1;
 						u8_pd_port = PD_PortAll+1;

@@ -705,7 +705,7 @@
 
 #define CAPLED_ON()             GPCRA7 = OUTPUT ; CLEAR_MASK(GPDRA,BIT(7))
 #define CAPLED_OFF()            GPCRA7 = OUTPUT ; SET_MASK(GPDRA,BIT(7))
-#define CAPLED_INVERSE()        INVERSE_REG(GPDRA,BIT(7))
+#define CAPLED_INVERSE()        INVERSE_MASK(GPDRA,BIT(7))
 #define GetCAPLedOn()			IS_MASK_CLEAR(GPDRA,BIT(7))
 
 
@@ -716,7 +716,7 @@
 #define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))
 #define PWRLED1_PWM()           GPCRA0 = ALT    ; DCR0 = 0x64;
 #define PWRLED1_GPIO()          GPCRA0 = OUTPUT ; DCR0 = 0x00;
-#define PWRLED_INVERSE()        INVERSE_REG(GPDRA,BIT(0))
+#define PWRLED_INVERSE()        INVERSE_MASK(GPDRA,BIT(0))
 
 // GPA1 is Amber, GPA2 is white
 #define BATLED1_ON()            CLEAR_MASK(GPDRA,BIT(1));     // MBATLED0# (Amber)
@@ -729,7 +729,7 @@
 
 #define AC_LED_ON()             CLEAR_MASK(GPDRA,BIT(2))		// AC_LED_ON# (White)
 #define AC_LED_OFF()            SET_MASK(GPDRA,BIT(2))		 	// AC_LED_ON# (White)
-#define AC_LED_INVERSE()        INVERSE_REG(GPDRA,BIT(2))		// AC_LED_ON# (White)
+#define AC_LED_INVERSE()        INVERSE_MASK(GPDRA,BIT(2))		// AC_LED_ON# (White)
 
 
 #define SystemErrorLED_ON()     CAPLED_ON()
@@ -1098,7 +1098,7 @@
 
 	#define IO_CAPS_LED_ON()		//CLEAR_MASK(u8IO_GPDRC,BIT(6));
 	#define IO_CAPS_LED_OFF() 		//SET_MASK(u8IO_GPDRC,BIT(6));
-	#define IO_CAPS_LED_INVERSE()	//INVERSE_REG(u8IO_GPDRC,BIT(6));
+	#define IO_CAPS_LED_INVERSE()	//INVERSE_MASK(u8IO_GPDRC,BIT(6));
 	#define IS_IO_CAPS_LED_ON()		//IS_MASK_CLEAR(u8IO_GPDRC,BIT(6));
 
 	/* Group D*/

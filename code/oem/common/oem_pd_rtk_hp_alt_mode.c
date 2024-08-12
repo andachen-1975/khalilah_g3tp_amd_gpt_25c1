@@ -37,7 +37,7 @@ static void HpAltSendDiscoverModeVdm(UINT8 port);
  */
 void RtkPDHPAltModeHandler(UINT8 port)
 {
-	if (!IS_MASK_VAL(asPDDataS[port].Status0, (PdRunInNormal + PdRunInit)))
+	if (!IS_MASK_SETS(asPDDataS[port].Status0, (PdRunInNormal + PdRunInit)))
 	{
 		return;
 	}

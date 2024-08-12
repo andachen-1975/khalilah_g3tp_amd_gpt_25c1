@@ -816,7 +816,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 #endif
 
-		if (IS_BIT_CLEAR(u8RTM_EVENT, cpu_hot_to_s4)
+		if (IS_MASK_CLEAR(u8RTM_EVENT, cpu_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, gpu_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, bat_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)

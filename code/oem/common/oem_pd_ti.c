@@ -2435,7 +2435,7 @@ static void Oem_Pd_CheckPortPwr(void)
 
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
-		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Ada+PD_Enable))
+		if (IS_MASK_SETS(asPDDataS[u8_pd_port].PwrStat,PD_Ada+PD_Enable))
 		{
 			if (asPDDataS[u8_pd_port].ContractWatt)
 			{
@@ -2641,7 +2641,7 @@ static void Oem_Pd_CheckPortPwr(void)
 
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
-		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat,PD_Enable)&&(u8_pd_port==PortNum))
+		if (IS_MASK_SETS(asPDDataS[u8_pd_port].PwrStat,PD_Enable)&&(u8_pd_port==PortNum))
 		{
 			SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PowerSource);
 		}
@@ -2741,7 +2741,7 @@ static void Oem_Pd_CheckPortLimit(void)
 			}
 		}
 
-		if (IS_MASK_VAL(asPDDataS[u8_pd_port].Status1,PdPortConnect+PdCurPowrRole))
+		if (IS_MASK_SETS(asPDDataS[u8_pd_port].Status1,PdPortConnect+PdCurPowrRole))
 		{
 			//PD is device.
 			SET_MASK(asPDDataS[u8_pd_port].PwrStat,PD_Dev);

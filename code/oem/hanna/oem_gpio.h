@@ -768,14 +768,14 @@
 #define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
 #define PWRLED1_PWM()           GPCRA0 = ALT; DCR0 = 0x64   	/* PWR_LED DIM ON	*/
 #define PWRLED1_GPIO()          GPCRA0 = OUTPUT; DCR0 = 0x00    /* PWR_LED DIM OFF	*/
-#define PWRLED_INVERSE()        INVERSE_REG_MASK(GPDRA,BIT(0))  /* PWR_LED TOGGLE	*/
+#define PWRLED_INVERSE()        INVERSE_MASK(GPDRA,BIT(0))      /* PWR_LED TOGGLE	*/
 
 #define BATLED1_ON()            SET_MASK(GPDRA,BIT(1))       	/* MBATLED0 (Amber) HI */
 #define BATLED1_OFF()           CLEAR_MASK(GPDRA,BIT(1))        /* MBATLED0 (Amber) LO	*/
 
 #define AC_LED_ON()             SET_MASK(GPDRA,BIT(2))          /* AC_LED_ON (White) HI	*/
 #define AC_LED_OFF()            CLEAR_MASK(GPDRA,BIT(2))        /* AC_LED_ON (White) LO	*/
-#define AC_LED_INVERSE()        INVERSE_REG_MASK(GPDRA,BIT(2))  /* AC_LED_ON (White) TOGGLE	*/
+#define AC_LED_INVERSE()        INVERSE_MASK(GPDRA,BIT(2))      /* AC_LED_ON (White) TOGGLE	*/
 
 #define SystemErrorLED_ON()   	CAPLED_ON()
 #define SystemErrorLED_OFF()  	CAPLED_OFF()
@@ -968,7 +968,7 @@
 
 	#define IO_CAPS_LED_ON()        CLEAR_MASK(u8IO_GPDRE,BIT(4))         /* CAPS_LOCK_LED# LO		*/
 	#define IO_CAPS_LED_OFF()       SET_MASK(u8IO_GPDRE,BIT(4))           /* CAPS_LOCK_LED# HI		*/
-	#define IO_CAPS_LED_INVERSE()   INVERSE_REG_MASK(u8IO_GPDRE,BIT(4))   /* CAPS_LOCK_LED# TOGGLE	*/
+	#define IO_CAPS_LED_INVERSE()   INVERSE_MASK(u8IO_GPDRE,BIT(4))       /* CAPS_LOCK_LED# TOGGLE	*/
 	#define IS_IO_CAPS_LED_ON()     IS_MASK_CLEAR(u8IO_GPDRE,BIT(4))
 
 	#define IO_FNLOCK_LED_ON()

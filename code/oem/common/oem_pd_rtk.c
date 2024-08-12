@@ -4956,7 +4956,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
-		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat, (PD_Ada+PD_Enable)))
+		if (IS_MASK_SETS(asPDDataS[u8_pd_port].PwrStat, (PD_Ada+PD_Enable)))
 		{
 			RTKPD_RamDebug(0x05);
 
@@ -4987,7 +4987,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
-		if (IS_MASK_VAL(asPDDataS[u8_pd_port].PwrStat, PD_Enable) && (u8_pd_port == PortNum))
+		if (IS_MASK_SETS(asPDDataS[u8_pd_port].PwrStat, PD_Enable) && (u8_pd_port == PortNum))
 		{
 			RTKPD_RamDebug(0x09);
 			SET_MASK(asPDDataS[u8_pd_port].Status3, Pd_PowerSource);
@@ -5093,7 +5093,7 @@ static void Oem_Pd_CheckPortLimit(void)
 			}
 		}
 
-		if (IS_MASK_VAL(asPDDataS[pd_dev].Status1, (PdPortConnect+PdCurPowrRole)))
+		if (IS_MASK_SETS(asPDDataS[pd_dev].Status1, (PdPortConnect+PdCurPowrRole)))
 		{
 			/* PD is device. */
 			SET_MASK(asPDDataS[pd_dev].PwrStat, PD_Dev);

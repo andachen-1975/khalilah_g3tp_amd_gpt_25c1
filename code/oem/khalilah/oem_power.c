@@ -4170,7 +4170,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	{
 #if (PD_PortAll == 1)
 
-		if ((u8SYS_USB_MODE != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit))
+		if ((u8SYS_USB_MODE != mode) && IS_MASK_SETS(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit))
 		{
 			u8SYS_USB_MODE = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
@@ -4179,7 +4179,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #endif
 #if (PD_PortAll >= 2)
 
-		if ((u8SYS_USB_MODE != mode) && IS_MASK_VAL(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit) && IS_MASK_SETS(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
+		if ((u8SYS_USB_MODE != mode) && IS_MASK_SETS(asPDDataS[PD_Port1].Status0,PdRunInNormal+PdRunInit) && IS_MASK_SETS(asPDDataS[PD_Port2].Status0,PdRunInNormal+PdRunInit))
 		{
 			u8SYS_USB_MODE = mode;
 			Oem_Pd_usb_port_power_ctrl(PD_Port1);
