@@ -417,7 +417,8 @@ UINT8 PF_MAINON_ON(void)
 		}
 
 #endif
-		Set_KBLED_PWM();		// NEED TO CHECK 0430
+		//		u8KBLed_Status = u8KBLed_Status_Last;
+		//		Set_KBLED_PWM();		// NEED TO CHECK 0430
 	}
 	else
 	{
