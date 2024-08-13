@@ -1092,6 +1092,9 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 
 	/* MCPP shutdown power on fucntion */
 	UnexpectedShutdown_wD();
+#if (HP_GAMING_MODEL)
+	HpOghStatus();
+#endif
 #ifndef AMD_STT_V20
 	/* AMD change power-state (DPLx) to replace CPU throttle by APML */
 	ECCheckOCPSendQevent();

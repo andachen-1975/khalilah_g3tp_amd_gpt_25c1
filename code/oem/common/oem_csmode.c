@@ -704,14 +704,12 @@ void CS_User_Absent(void)
 #endif
 				u8CS_ABSENT_STATUS = 0x01;
 #if (HP_INTEL_FAN_POLICY_25C1)
-				// re-load fan table------------
-				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
-				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
-				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN);
-				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
+#if (HP_GAMING_MODEL)
+				HpOghInit();
+#else
 				InitThermalTable1();
 				InitThermalTable2();
-				//------------------------------
+#endif
 #else
 				Fan1FullOff();
 				Fan2FullOff();
@@ -781,7 +779,7 @@ void CS_User_Absent(void)
 #if (IR_SENSOR_SUPPORT)
 						&& (!u8IR_Debounce2)
 #endif
-						&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
+						&& IS_MASK_CLEAR(u8BAT1_STATUS, bat_low))
 #else
 				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 #endif

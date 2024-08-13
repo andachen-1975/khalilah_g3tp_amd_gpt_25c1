@@ -1379,17 +1379,15 @@ void OEM_SX_S0CommVar(void)
 #endif
 #if (HP_GAMING_MODEL)
 	HpOghInit();
+#else
+	InitThermalTable1();
+	InitThermalTable2();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_SxS0);
 #else
 	IntelSetSystemPowerState(PState_SxS0);
 #endif
-	/*
-	 * Configure Thermal Table
-	 */
-	InitThermalTable1();
-	InitThermalTable2();
 	InitSMBus();
 #if (MAILBOX_RW_ECRAM)
 	ClearMBoxBuffer();
@@ -3406,6 +3404,9 @@ void Hook_LPCRST(void)
 	GpuClearDplxSetting();
 #if (HP_GAMING_MODEL)
 	HpOghInit();
+#else
+	InitThermalTable1();
+	InitThermalTable2();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
