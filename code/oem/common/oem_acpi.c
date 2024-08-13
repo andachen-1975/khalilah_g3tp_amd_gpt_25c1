@@ -1663,9 +1663,7 @@ void Hook_AA_MsUuidF34(void)
 		/* 2. Restore CAPLED status		*/
 		OEM_Write_Leds(Led_Data);
 		/* 3. Turn on keyboard backlight */
-#ifdef HP_CONNECTEDSTANDBY
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
-#endif
 
 		/* 4. setup Fn Lock LED */
 		if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
@@ -1744,10 +1742,8 @@ void Hook_CA_MsUuidF56(void)
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
 		NUMLED_OFF();
-#ifdef HP_CONNECTEDSTANDBY
 		/* 3. Turn off keyboard backlight */
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
-#endif
 		/* 4. Turn off Touchpad disable LED */
 		TP_LED_OFF();
 	}
