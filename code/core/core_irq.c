@@ -4029,6 +4029,12 @@ void Section_General_Exception General_Exception(void)
 	RamDebug(0xA5);
 	RamDebug(0x5A);
 	RamDebug(0xFE);
+	BRAM[57] = 'E';
+	BRAM[58] = 'C';
+	BRAM[59] = 'P';
+	BRAM[63] = TEST_TMR_IDX;
+	BRAM[62] = TEST_SERVICE_IDX;
+	BRAM[61] = IVECT_BackUp;
 
 	while (1)
 	{

@@ -355,6 +355,19 @@ void OemFWInitialize(void)
 	u8WMI_SHIP_STORAGE_STATUS = 0x01;		/* 01h = Storage mode */
 #endif
 
+	if ((BRAM[57] == 'E') && (BRAM[58] == 'C') && (BRAM[59] == 'P'))
+	{
+		TEST_TMR_IDX_R = BRAM[63];
+		TEST_SERVICE_IDX_R = BRAM[62];
+		TEST_VECT_ID_R = BRAM[61] ;
+		BRAM[57] = 'Q';
+		BRAM[58] = 'C';
+		BRAM[59] = 'I';
+		BRAM[63] = 0;
+		BRAM[62] = 0;
+		BRAM[61] = 0;
+	}
+
 	if ((BRAM[57] != 'Q') || (BRAM[58] != 'C') || (BRAM[59] != 'I'))
 	{
 		ClearBRAM();

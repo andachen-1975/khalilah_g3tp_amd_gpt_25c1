@@ -163,6 +163,7 @@ void main_service(void)
 			/* new event need service */
 			if (F_Service_All[service_index]!=0x00)
 			{
+				TEST_SERVICE_IDX = service_index;
 				F_Service_All[service_index]=0x00;
 				/* Dispatch to service handler */
 				(service_table[service_index])();
@@ -242,6 +243,7 @@ void service_unlock(void)
  */
 void service_1mS(void)
 {
+	TEST_TMR_IDX = 1;
 	Timer1msEvent();
 	Timer1msCnt++;
 
@@ -249,6 +251,8 @@ void service_1mS(void)
 	{
 		Timer1msCnt = 0x00;
 	}
+
+	TEST_TMR_IDX = 2;
 
 	if (Hook_Only_Timer1msEvent()==Only_Timer1msEvent)
 	{
@@ -260,130 +264,153 @@ void service_1mS(void)
 	{
 		if (Service_Timer5msEventA)
 		{
+			TEST_TMR_IDX = 3;
 			Service_Timer5msEventA = 0;
 			Timer5msEventA();
 		}
 
 		if (Service_Timer5msEventB)
 		{
+			TEST_TMR_IDX = 4;
 			Service_Timer5msEventB = 0;
 			Timer5msEventB();
 		}
 
 		if (Service_Timer10msEventA)
 		{
+			TEST_TMR_IDX = 5;
 			Service_Timer10msEventA = 0;
 			Timer10msEventA();
 		}
 
 		if (Service_Timer10msEventB)
 		{
+			TEST_TMR_IDX = 6;
 			Service_Timer10msEventB = 0;
 			Timer10msEventB();
 		}
 
 		if (Service_Timer10msEventC)
 		{
+			TEST_TMR_IDX = 7;
 			Service_Timer10msEventC = 0;
 			Timer10msEventC();
 		}
 
 		if (Service_Timer20msEventA)
 		{
+			TEST_TMR_IDX = 8;
 			Service_Timer20msEventA = 0;
 			Timer20msEventA();
 		}
 
 		if (Service_Timer20msEventB)
 		{
+			TEST_TMR_IDX = 9;
 			Service_Timer20msEventB = 0;
 			Timer20msEventB();
 		}
 
 		if (Service_Timer50msEventA)
 		{
+			TEST_TMR_IDX = 10;
 			Service_Timer50msEventA = 0;
 			Timer50msEventA();
 		}
 
 		if (Service_Timer50msEventB)
 		{
+			TEST_TMR_IDX = 11;
 			Service_Timer50msEventB = 0;
 			Timer50msEventB();
 		}
 
 		if (Service_Timer50msEventC)
 		{
+			TEST_TMR_IDX = 12;
 			Service_Timer50msEventC = 0;
 			Timer50msEventC();
 		}
 
 		if (Service_Timer100msEventA)
 		{
+			TEST_TMR_IDX = 13;
 			Service_Timer100msEventA = 0;
 			Timer100msEventA();
 		}
 
 		if (Service_Timer100msEventB)
 		{
+			TEST_TMR_IDX = 14;
 			Service_Timer100msEventB = 0;
 			Timer100msEventB();
 		}
 
 		if (Service_Timer100msEventC)
 		{
+			TEST_TMR_IDX = 15;
 			Service_Timer100msEventC = 0;
 			Timer100msEventC();
 		}
 
 		if (Service_Timer500msEventA)
 		{
+			TEST_TMR_IDX = 16;
 			Service_Timer500msEventA = 0;
 			Timer500msEventA();
 		}
 
 		if (Service_Timer500msEventB)
 		{
+			TEST_TMR_IDX = 17;
 			Service_Timer500msEventB = 0;
 			Timer500msEventB();
 		}
 
 		if (Service_Timer500msEventC)
 		{
+			TEST_TMR_IDX = 18;
 			Service_Timer500msEventC = 0;
 			Timer500msEventC();
 		}
 
 		if (Service_Timer1SecEventA)
 		{
+			TEST_TMR_IDX = 19;
 			Service_Timer1SecEventA = 0;
 			Timer1SecEventA();
 		}
 
 		if (Service_Timer1SecEventB)
 		{
+			TEST_TMR_IDX = 20;
 			Service_Timer1SecEventB = 0;
 			Timer1SecEventB();
 		}
 
 		if (Service_Timer1SecEventC)
 		{
+			TEST_TMR_IDX = 21;
 			Service_Timer1SecEventC = 0;
 			Timer1SecEventC();
 		}
 
 		if (Service_Timer10SecEvent)
 		{
+			TEST_TMR_IDX = 22;
 			Service_Timer10SecEvent = 0;
 			Timer10SecEvent();
 		}
 
 		if (Service_Timer1MinEvent)
 		{
+			TEST_TMR_IDX = 23;
 			Service_Timer1MinEvent = 0;
 			Timer1MinEvent();
 		}
 	}
+
+	TEST_TMR_IDX = 24;
 }
 
 /**

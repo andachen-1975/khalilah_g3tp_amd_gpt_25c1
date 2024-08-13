@@ -793,11 +793,14 @@ typedef struct _comb_key_offset
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF1)
-//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)
-//#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
+#define	TEST_TMR_IDX			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF1)
+#define	TEST_SERVICE_IDX		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF2)
+#define	TEST_VECT_ID			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF3)
 #define IVECT_BackUp			SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xF4)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
+#define	TEST_TMR_IDX_R			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF8)
+#define	TEST_SERVICE_IDX_R		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xF9)
+#define	TEST_VECT_ID_R			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xFA)
 
 #if 0
 typedef volatile union _Time_Flag1
