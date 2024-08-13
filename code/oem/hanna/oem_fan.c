@@ -351,6 +351,18 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
 		}
+
+#if (HP_INTEL_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_CPUTbl_RPM = 0x00;
+			u8Fan2_CPUTbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
@@ -456,6 +468,18 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
 		}
+
+#if (HP_INTEL_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_VGATbl_RPM = 0x00;
+			u8Fan2_VGATbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
@@ -476,6 +500,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 void Fan1MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
+#if (HP_INTEL_FAN_POLICY_25C1 == FALSE)
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
@@ -486,6 +511,7 @@ void Fan1MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
+#endif
 	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
 	fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
 	u16Target_RPM1 = fan_rpm_temp * 100;
@@ -543,6 +569,7 @@ void Fan1MainControl(void)		// [CHECKED]
 void Fan2MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
+#if (HP_INTEL_FAN_POLICY_25C1 == FALSE)
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
@@ -553,6 +580,7 @@ void Fan2MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
+#endif
 	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
 	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
 	u16Target_RPM2 = fan_rpm_temp * 100;

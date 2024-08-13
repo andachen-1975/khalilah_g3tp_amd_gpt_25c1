@@ -94,7 +94,10 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 	/*
 	 * To add OEM feature condition for Idle / deep doze / deep sleep
 	 */
+#if (HP_INTEL_FAN_POLICY_25C1)
 
+	if (u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
+#else
 	if ((u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
 			/*
 			 * modified for may enter Doze when EC WRST
@@ -104,6 +107,7 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 			&& (!u8IR_Debounce2)
 #endif
 			&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
+#endif
 	{
 		ECLastPDMode = EC_PD_DeepDoze;
 	}
@@ -699,8 +703,19 @@ void CS_User_Absent(void)
 #endif
 #endif
 				u8CS_ABSENT_STATUS = 0x01;
+#if (HP_INTEL_FAN_POLICY_25C1)
+				// re-load fan table------------
+				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
+				CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
+				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN);
+				CLEAR_MASK(u8MISC_FLAG1,FAN_FORCE_FULL_SPEED_EN_LAST);
+				InitThermalTable1();
+				InitThermalTable2();
+				//------------------------------
+#else
 				Fan1FullOff();
 				Fan2FullOff();
+#endif
 				SET_MASK(u8KBLed_Event, CS_Leave_LED);
 				CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
 				NUMLED_OFF();
@@ -758,7 +773,18 @@ void CS_User_Absent(void)
 			 */
 			if (u8HOST_CS_FLAG)
 			{
+#if (HP_INTEL_FAN_POLICY_25C1)
+
+				if ((u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
+						&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+						&& ((u16Target_RPM1 == 0) && (u16Target_RPM2 == 0))
+#if (IR_SENSOR_SUPPORT)
+						&& (!u8IR_Debounce2)
+#endif
+						&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
+#else
 				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
+#endif
 				{
 					u8CS_INTERNAL_FLAG = TRUE;
 					u8CS_ABSENT_STATUS = 0x02;
@@ -788,6 +814,9 @@ void CS_User_Absent(void)
 					{
 						u8CS_INTERNAL_FLAG = FALSE;
 						u8CS_ABSENT_STATUS = 0x01;
+#if (HP_INTEL_FAN_POLICY_25C1)
+						ExternalTimerIRQ = 0x00;
+#endif
 					}
 				}
 				else

@@ -516,11 +516,11 @@ void DelayTask100ms(void)		// [CHECKED]
  */
 void Hook_Timer100msEventC(void)		// [CHECKED]
 {
-#ifdef HP_AMD_FAN_POLICY_25C1
+#if (HP_AMD_FAN_POLICY_25C1 || HP_INTEL_FAN_POLICY_25C1)
 
-	if ((SystemIsS0) || (u8HOST_CS_FLAG))		// NEED NEW HP COMMON SPEC.
+	if (SystemIsS0 || u8HOST_CS_FLAG)
 #else
-	if ((SystemIsS0) && (!u8HOST_CS_FLAG))
+	if (SystemIsS0 && !u8HOST_CS_FLAG)
 #endif
 	{
 		/* fan control */
@@ -769,9 +769,9 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 	/* Fan control by default thermal table when system in MS fn-#5 and fn-#6
 	 * EC still control fan speed when temperature over limit when EC wakeup
 	 */
-#ifdef HP_AMD_FAN_POLICY_25C1
+#if (HP_AMD_FAN_POLICY_25C1 || HP_INTEL_FAN_POLICY_25C1)
 
-	if ((SystemIsS0) || u8HOST_CS_FLAG)
+	if (SystemIsS0 || u8HOST_CS_FLAG)
 #else
 	if (SystemIsS0)
 #endif
@@ -916,9 +916,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		SetKBLedTimeoutState();
 	}
 
-#ifdef HP_AMD_FAN_POLICY_25C1
+#if (HP_AMD_FAN_POLICY_25C1 || HP_INTEL_FAN_POLICY_25C1)
 
-	if ((SystemIsS0) && u8HOST_CS_FLAG)
+	if (SystemIsS0 || u8HOST_CS_FLAG)
 #else
 	if (SystemIsS0)
 #endif
