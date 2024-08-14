@@ -1056,12 +1056,18 @@ void PM2_Cmd_9F(void)
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x9F);
-#if (TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT && EC_ROM_LOG_SUPPORT)
+#if 0 //(TYPEC_PD_SUPPORT && I2C_TRANSFER_TUNNEL_SUPPORT && EC_ROM_LOG_SUPPORT)
 	Oem_ReadECRomLog();
 	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
 	Oem_SaveECRomLog();
 	/* BRAM[53] == 1 to control PD reset time , EC power down before */
 	BRAM[53] = 0x01;
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD) && (TYPEC_PD_ROMLESS))
+	Oem_ReadECRomLog();
+	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
+	Oem_SaveECRomLog();
+	BRAM[46] = 0x01;
 #endif
 }
 
