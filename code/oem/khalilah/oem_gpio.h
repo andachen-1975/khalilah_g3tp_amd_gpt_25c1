@@ -158,7 +158,7 @@
 	* BIT1     - GPA1 Input Voltage Selection
 	* BIT0     - GPA0 Input Voltage Selection
 	*/
-	#define GPAVSR_INIT				0x00
+	#define GPAVSR_INIT				(0x00|GPA6VS)
 
 	/* GPB Voltage Selection Register (GPBVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
