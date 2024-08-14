@@ -159,7 +159,8 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_leddrv_nct7362.o\
 	$(OBJ_PATH)/oem_leddrv_nxp9955b.o\
 	$(OBJ_PATH)/oem_leddrv_hal.o\
-	$(OBJ_PATH)/oem_pmic_mps.o\
+	$(OBJ_PATH)/oem_pmic_mps_cpu.o\
+	$(OBJ_PATH)/oem_pmic_mps_gpu.o\
 	$(OBJ_PATH)/oem_pmic_aos.o\
 	$(OBJ_PATH)/oem_pmic_richtek.o\
 	$(OBJ_PATH)/oem_pmic_upi.o\

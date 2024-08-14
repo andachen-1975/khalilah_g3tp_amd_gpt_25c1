@@ -14,7 +14,16 @@
 #ifndef OEM_PMIC_HAL_H
 #define OEM_PMIC_HAL_H
 
+enum pmic_enum
+{
+	pmic_mps_cpu = 1,
+	pmic_mps_gpu,
+	pmic_upi,
+	pmic_aos,
+	pmic_ricktek,
+	pmic_unknow,
 
+};
 
 extern void pmic_handler(void);
 extern void pmic_Init_to_s0(void);

@@ -716,14 +716,16 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE					TRUE
+#define PMIC_FW_UPDATE						TRUE
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
+	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
-	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
+	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE

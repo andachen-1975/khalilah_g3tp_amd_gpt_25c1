@@ -3019,7 +3019,11 @@ typedef struct _PDT_Data
 #define PDT_I2C_DATA_SIZE			32
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* Free 0x0B60 ~ 0x0BFF */
+/* Free 0x0B60 ~ 0x0BEF */
+
+#define u32PDROM_Addr			ECMEM_U32(OEMRAMB+0xF0)
+#define u32PDROM_Size			ECMEM_U32(OEMRAMB+0xF4)
+/* Free 0x0BF8 ~ 0x0BFF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //  OEM RAM C (0008:0C00 ~ 0008:0CFF)
@@ -4549,6 +4553,35 @@ typedef struct _MSG_INFO
 #define MSG_INDEX               	uMsg_Info.u8Msg_Index
 #define MSG_DATA                	uMsg_Info.u8Msg_Data
 #define MSG_RAM_LEN             	256
+
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 1E (0008:1E00 ~ 0008:1EFF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+#define u16MPS_CPU_Device_ID_Tbl		ECMEM_U16(OEMRAM1E+0x00)
+#define u16MPS_CPU_Config_ID_Tbl		ECMEM_U16(OEMRAM1E+0x02)
+#define u16MPS_CPU_Version_ID_Tbl		ECMEM_U16(OEMRAM1E+0x04)
+#define u16MPS_CPU_Checksum_Tbl			ECMEM_U16(OEMRAM1E+0x06)
+
+#define u16MPS_CPU_Device_ID			ECMEM_U16(OEMRAM1E+0x08)
+#define u16MPS_CPU_Config_ID			ECMEM_U16(OEMRAM1E+0x0A)
+#define u16MPS_CPU_Version_ID			ECMEM_U16(OEMRAM1E+0x0C)
+#define u16MPS_CPU_Checksum				ECMEM_U16(OEMRAM1E+0x0E)
+
+#define u16MPS_CPU_Device_ID_After		ECMEM_U16(OEMRAM1E+0x10)
+#define u16MPS_CPU_Config_ID_After		ECMEM_U16(OEMRAM1E+0x12)
+#define u16MPS_CPU_Version_ID_After		ECMEM_U16(OEMRAM1E+0x14)
+#define u16MPS_CPU_Checksum_After		ECMEM_U16(OEMRAM1E+0x16)
+
+
+#define u8MPS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x20)
+#define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
+#define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
+#define MPS_CPU_Force_Update			BIT0
+
+#define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
+#define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif  //OEM_MEMORY_H

@@ -12,38 +12,17 @@
 /* Include all header file */
 #include "..\include.h"
 #include "oem_include.h"
-#include "oem_pmic_aos.h"
-#include "oem_pmic_mps.h"
-#include "oem_pmic_richtek.h"
-#include "oem_pmic_upi.h"
 
 #if (PMIC_FW_UPDATE)
-
-enum pmic_enum
-{
-	pmic_mps = 1,
-	pmic_upi,
-	pmic_aos,
-	pmic_ricktek,
-	pmic_unknow,
-
-};
-
-UINT8 u8_PMIC_Device_Type;
-UINT8 u8_PMIC_Device_Status;
-
-
-//#define PMIC_FW_UPDATE_MPS
-//#define PMIC_FW_UPDATE_UPI
-//#define PMIC_FW_UPDATE_RICHTEK
-//#define PMIC_FW_UPDATE_AOS
-
 
 void pmic_device_check(void)
 {
 	UINT8 pmic_type = pmic_unknow;
-#if (PMIC_FW_UPDATE_MPS)
-	pmic_type = pmic_mps;
+#if (PMIC_FW_UPDATE_MPS_CPU)
+	pmic_type = pmic_mps_cpu;
+#endif
+#if (PMIC_FW_UPDATE_MPS_GPU)
+	pmic_type = pmic_mps_gpu;
 #endif
 #if (PMIC_FW_UPDATE_UPI)
 	pmic_type = pmic_upi;
@@ -57,14 +36,11 @@ void pmic_device_check(void)
 	u8_PMIC_Device_Type = pmic_type;
 }
 
-
-
-
 void pmic_fw_update_check(void)
 {
-#if (PMIC_FW_UPDATE_MPS)
+#if (PMIC_FW_UPDATE_MPS_CPU)
 
-	if (u8_PMIC_Device_Type == pmic_mps)
+	if (u8_PMIC_Device_Type == pmic_mps_cpu)
 	{
 	}
 
@@ -72,6 +48,13 @@ void pmic_fw_update_check(void)
 #if (PMIC_FW_UPDATE_UPI)
 
 	if (u8_PMIC_Device_Type == pmic_upi)
+	{
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_MPS_GPU)
+
+	if (u8_PMIC_Device_Type == pmic_mps_gpu)
 	{
 	}
 
@@ -92,15 +75,21 @@ void pmic_fw_update_check(void)
 #endif
 }
 
-
-
 void pmic_handler(void)		// NEED TO CHECK
 {
-#if (PMIC_FW_UPDATE_MPS)
+#if (PMIC_FW_UPDATE_MPS_CPU)
 
-	if (u8_PMIC_Device_Type == pmic_mps)
+	if (u8_PMIC_Device_Type == pmic_mps_cpu)
 	{
-		MPS_Handler();
+		MPS_CPU_Handler();
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_MPS_GPU)
+
+	if (u8_PMIC_Device_Type == pmic_mps_gpu)
+	{
+		MPS_GPU_Handler();
 	}
 
 #endif
@@ -129,14 +118,21 @@ void pmic_handler(void)		// NEED TO CHECK
 #endif
 }
 
-
 void pmic_Init_to_s0(void)
 {
-#if (PMIC_FW_UPDATE_MPS)
+#if (PMIC_FW_UPDATE_MPS_CPU)
 
-	if (u8_PMIC_Device_Type == pmic_mps)
+	if (u8_PMIC_Device_Type == pmic_mps_cpu)
 	{
-		MPS_Sx_to_S0_init();
+		MPS_CPU_Sx_to_S0_init();
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_MPS_GPU)
+
+	if (u8_PMIC_Device_Type == pmic_mps_gpu)
+	{
+		MPS_GPU_Sx_to_S0_init();
 	}
 
 #endif
@@ -167,9 +163,16 @@ void pmic_Init_to_s0(void)
 
 void pmic_Init_to_sX(void)
 {
-#if (PMIC_FW_UPDATE_MPS)
+#if (PMIC_FW_UPDATE_MPS_CPU)
 
-	if (u8_PMIC_Device_Type == pmic_mps)
+	if (u8_PMIC_Device_Type == pmic_mps_cpu)
+	{
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_MPS_GPU)
+
+	if (u8_PMIC_Device_Type == pmic_mps_gpu)
 	{
 	}
 

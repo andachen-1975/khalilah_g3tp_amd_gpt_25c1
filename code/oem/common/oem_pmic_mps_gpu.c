@@ -182,7 +182,7 @@ const MPS_update MP2888A_Dummy_CmdTable[] =
 //The one of 34 parapeter of Fsw be modified from 400Khz to 300Khz, it will let OCP point reduce to around 25%
 //cause NVDD shutdown & other 33items parameter be modify also cause un-expect behavior
 //============================================================================================================
-const BYTE *MPS_All_Table[] =
+const BYTE *MPS_GPU_All_Table[] =
 {
 	MP2888A_Dummy_CmdTable,			// 0
 	MP2888A_Dummy_CmdTable,			// 1
@@ -194,7 +194,7 @@ const BYTE *MPS_All_Table[] =
 	MP2888A_Dummy_CmdTable,			// 7
 	MP2888A_Dummy_CmdTable,			// 8
 };
-const BYTE code *MPS_All_Table_Size[] =
+const BYTE code *MPS_GPU_All_Table_Size[] =
 {
 	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
 	sizeof(MP2888A_Dummy_CmdTable)/sizeof(MPS_update),
@@ -244,8 +244,8 @@ BYTE Get_MPS_CMD_Index(BYTE cmd)
 	MPS_update *Update_Table;
 	BYTE Table_Size, Table_Index;
 	Table_Index = Get_MPS_Table_Index();
-	Update_Table = MPS_All_Table[Table_Index];
-	Table_Size = MPS_All_Table_Size[Table_Index];
+	Update_Table = MPS_GPU_All_Table[Table_Index];
+	Table_Size = MPS_GPU_All_Table_Size[Table_Index];
 
 	for (i = 0; i < Table_Size; i++)
 	{
@@ -279,8 +279,8 @@ void MPS_Update_Function(void)
 		return;
 	}
 
-	Update_Table = MPS_All_Table[Table_Index];
-	Table_Size = MPS_All_Table_Size[Table_Index];
+	Update_Table = MPS_GPU_All_Table[Table_Index];
+	Table_Size = MPS_GPU_All_Table_Size[Table_Index];
 	SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 	GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 
@@ -386,8 +386,8 @@ BYTE MPS_Update_Write(void)
 	MPS_update *Update_Table;
 	BYTE Table_Size, Table_Index;
 	Table_Index = Get_MPS_Table_Index();
-	Update_Table = MPS_All_Table[Table_Index];
-	Table_Size = MPS_All_Table_Size[Table_Index];
+	Update_Table = MPS_GPU_All_Table[Table_Index];
+	Table_Size = MPS_GPU_All_Table_Size[Table_Index];
 
 	do
 	{
@@ -465,8 +465,8 @@ BYTE MPS_Update_Read(void)
 	MPS_update *Update_Table;
 	BYTE Table_Size, Table_Index;
 	Table_Index = Get_MPS_Table_Index();
-	Update_Table = MPS_All_Table[Table_Index];
-	Table_Size = MPS_All_Table_Size[Table_Index];
+	Update_Table = MPS_GPU_All_Table[Table_Index];
+	Table_Size = MPS_GPU_All_Table_Size[Table_Index];
 	Delay1MS(2);
 
 	do
@@ -532,8 +532,8 @@ void MPS_Manual_Compare(void)
 			return;
 		}
 
-		Update_Table = MPS_All_Table[Table_Index];
-		Table_Size = MPS_All_Table_Size[Table_Index];
+		Update_Table = MPS_GPU_All_Table[Table_Index];
+		Table_Size = MPS_GPU_All_Table_Size[Table_Index];
 		SET_MASK(u8RTM_EVENT, stop_smbus);//Avoid SMbus cmd overlap
 		GPU_FW_ON();  //Need GPU_FW_EC turn to high to perform update FW
 
@@ -590,12 +590,12 @@ void MPS_Manual_Compare(void)
 	}
 }
 
-void MPS_Handler(void)
+void MPS_GPU_Handler(void)
 {
 	MPS_Manual_Compare();
 }
 
-void MPS_Sx_to_S0_init(void)
+void MPS_GPU_Sx_to_S0_init(void)
 {
 	MPS_Update_Function();
 }

@@ -11,8 +11,8 @@
  * written permission of Insyde Software Corporation.
  *---------------------------------------------------------------------------*/
 
-#ifndef OEM_PMIC_MPS_H
-#define OEM_PMIC_MPS_H
+#ifndef OEM_PMIC_MPS_GPU_H
+#define OEM_PMIC_MPS_GPU_H
 
 typedef struct MPS_updatestruct
 {
@@ -27,8 +27,8 @@ typedef struct MPS_updatestruct
 //extern BYTE MPS_Update_Write(void);
 //extern BYTE MPS_Update_Read(void);
 //extern void MPS_Manual_Compare(void);
-extern void MPS_Handler(void);
-extern void MPS_Sx_to_S0_init(void);
+extern void MPS_GPU_Handler(void);
+extern void MPS_GPU_Sx_to_S0_init(void);
 //========================================
 
-#endif /* OEM_PMIC_MPS_H */
+#endif /* OEM_PMIC_MPS_GPU_H */
