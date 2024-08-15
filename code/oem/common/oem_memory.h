@@ -443,6 +443,7 @@ extern UINT8 *Tmp_XPntr1;
 #define RSHIFT_MAKE					BIT4	/* 1: */
 #define LSHIFT_MAKE					BIT5	/* 1: */
 
+#define u8Fn_P_Timer				ECMEM_U8(OEMRAM2+0x75)
 
 /* ### 0x0278 ~ 0x0297 ###
  * Thermal Temperature Variable Location
