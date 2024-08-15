@@ -959,6 +959,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 /* Hook at 1sec B routine */
 void DelayTask1Sec(void)		// [CHECKED]
 {
+	/* For Fn+P key repeat time */
+	u8Fn_P_Timer ++;
+
 	/* Stop power button for BIOS flash */
 	if (u8BIOS_CMD == 0x5E)
 	{
