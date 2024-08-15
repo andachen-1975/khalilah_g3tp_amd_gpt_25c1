@@ -1232,32 +1232,35 @@ void HotKey_Fn_Key45(UINT8 event)
 
 void HotKey_Key53(BYTE event)
 {
-	if (event==MAKE_EVENT)
+	if ((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK))
 	{
-		if (check_keyscan_buffer_enough())
+		if (event==MAKE_EVENT)
 		{
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			if (check_keyscan_buffer_enough())
 			{
-				// RALT Break
-				e0_prefix_code(0x11, BREAK_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, BREAK_EVENT);
-			}
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Break
+					e0_prefix_code(0x11, BREAK_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, BREAK_EVENT);
+				}
 
-			// Key45 Make/Break
-			simple_code(0x61, MAKE_EVENT);
-			simple_code(0x61, BREAK_EVENT);
+				// Key45 Make/Break
+				simple_code(0x61, MAKE_EVENT);
+				simple_code(0x61, BREAK_EVENT);
 
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
-			{
-				// RALT Make
-				e0_prefix_code(0x11, MAKE_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, MAKE_EVENT);
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Make
+					e0_prefix_code(0x11, MAKE_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, MAKE_EVENT);
+				}
 			}
 		}
 	}
@@ -1265,34 +1268,37 @@ void HotKey_Key53(BYTE event)
 
 void HotKey_Key54(BYTE event)
 {
-	if (event==MAKE_EVENT)
+	if ((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK))
 	{
-		if (check_keyscan_buffer_enough())
+		if (event==MAKE_EVENT)
 		{
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			if (check_keyscan_buffer_enough())
 			{
-				// RALT Break
-				e0_prefix_code(0x11, BREAK_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, BREAK_EVENT);
-			}
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Break
+					e0_prefix_code(0x11, BREAK_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, BREAK_EVENT);
+				}
 
-			// Key45 Make/Break
-			simple_code(0x12, MAKE_EVENT);
-			simple_code(0x61, MAKE_EVENT);
-			simple_code(0x61, BREAK_EVENT);
-			simple_code(0x12, BREAK_EVENT);
+				// Key45 Make/Break
+				simple_code(0x12, MAKE_EVENT);
+				simple_code(0x61, MAKE_EVENT);
+				simple_code(0x61, BREAK_EVENT);
+				simple_code(0x12, BREAK_EVENT);
 
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
-			{
-				// RALT Make
-				e0_prefix_code(0x11, MAKE_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, MAKE_EVENT);
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Make
+					e0_prefix_code(0x11, MAKE_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, MAKE_EVENT);
+				}
 			}
 		}
 	}
@@ -1303,10 +1309,11 @@ void HotKey_Fn_L(BYTE event)
 {
 	switch (u8KB_ID)
 	{
-	case KB_Non_Jap_Keyboard : 	/* Non-JP Keyboard_Table */
-	case KB_Jap_Keyboard : 		/* JP keyboard */
+	//	case KB_Non_Jap_Keyboard : 	/* Non-JP Keyboard_Table */
+	//	case KB_Jap_Keyboard : 		/* JP keyboard */
 	case KB_US2_EMEA_UK : 		/* EMEA UK keyboard(US2) */
-	case KB_US4_LA : 			/* LA KB (US4) */
+
+	//	case KB_US4_LA : 			/* LA KB (US4) */
 	case KB_UK2_BRZL : 			// BZ keyboard(UK2)
 	case KB_US5_Europe : 		/**/
 	default:
