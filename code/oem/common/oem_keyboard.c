@@ -16,12 +16,18 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 
 	if (SystemNotS0)
 	{
-		return 0xff;
+		return 0xFF;
+	}
+
+	if (u8KB_S3_On_Time != 0)
+	{
+		/* wait 3 sec for OS ready to recieve key code */
+		return 0xFF;
 	}
 
 	if (u8BIOS_CMD == 0x5E)
 	{
-		return 0xff;
+		return 0xFF;
 	}
 
 	// 20140813 >>>
