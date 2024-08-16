@@ -670,6 +670,8 @@ UINT8 PF_MainOffGPIO(void)
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	LAN_RST_ON();
+	/* AMD EDS power group S3/S0 turn off at the same time */
+	VRON_OFF();
 	MAINON_OFF();
 	LTE_POWER_OFF();
 	TPM_S0I3_ON();
@@ -703,6 +705,8 @@ UINT8 PF_MAINON_OFF_S3(void)
  */
 UINT8 PF_MAINON_OFF(void)
 {
+	/* AMD EDS power group S3/S0 turn off at the same time */
+	VRON_OFF();
 	MAINON_OFF();
 	LTE_POWER_OFF();
 #if (PLATFORM_ID == AMD_PLATFORM)
@@ -730,7 +734,9 @@ UINT8 PF_VRON_ON(void)
  */
 UINT8 PF_VRON_OFF(void)
 {
-	VRON_OFF();
+	/* AMD EDS power group S3/S0 turn off at the same time , VRON power trun
+	   off move to main power on */
+	//	VRON_OFF();
 	return 1;
 }
 
@@ -1179,10 +1185,10 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
-	{ PF_ECPWROK_OFF,   	   	40,     0,  },	/* assert EC Power OK */
-	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power  */
-	{ PF_MainOffGPIO,           1,      0,  },
+	{ PF_MainOffGPIO,           0,      0,  },
+	//	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power , move to PF_MAINON_OFF  */
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
+	{ PF_ECPWROK_OFF,   	   	5,      0,  },	/* assert EC Power OK */
 	{ PF_LANPOWER_OFF,			5,		0,	},	/* Turn off LAN power */
 	{ PF_USB_OFF,				5,		0,	},	/* Turn off USB power */
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
@@ -1212,7 +1218,11 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_KBC_RST_OFF,			0,		0,	},
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
+#ifdef AMD_MODERN_STANDBY_S3
+	{ PF_VRON_ON,				55, 	0,	},
+#else
 	{ PF_VRON_ON,				60, 	0,	},
+#endif
 	{ ReadThmSensorID,			0,		0,	},
 	{ InitThmSensor1,			0,		1,	},
 	{ InitThmSensor2,			0,		1,	},
@@ -1233,18 +1243,14 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
 	//	{ PF_Disable_HSPI,      	0,      0,  },
-	{ PF_ECPWROK_OFF, 	    	20,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
-	{ PF_VRON_OFF,				0,		0, 	},
-	{ PF_LANPOWER_OFF,			5,		0,	},
-	{ PF_USB_OFF,				5,		0,	},
+	{ PF_LANPOWER_OFF,			0,		0,	},
+	{ PF_USB_OFF,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
-	{ PF_MainOffGPIO,           1,      0,  },
-#ifdef AMD_MODERN_STANDBY_S3
-	{ PF_MAINON_OFF_S3,    		10,     0,  },
-#else
-	{ PF_MAINON_OFF,            10,     0,  },
-#endif
+	{ PF_MainOffGPIO,           0,      0,  },
+	//	{ PF_VRON_OFF,				0,		0, 	},	/* move to PF_MAINON_OFF_S3 */
+	{ PF_MAINON_OFF_S3,    		5,     0,  	},
+	{ PF_ECPWROK_OFF, 	    	5,		0,  },
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
 	{ PF_KBC_RST_ON, 	    	0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel
