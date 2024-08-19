@@ -1669,9 +1669,18 @@ UINT8 S5_S0Variable(void)
 
 	if (u8SKU_ID == FourZone_RGB)
 	{
-		u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
-		u8LEDSpecialMode = 0;
-		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		/* Disable power on animation if keyboard backlight status is OFF */
+		if (u8KBLed_Status_Last == KBBL_OFF)
+		{
+			u8LEDSpecialModeRunCnt = 0;
+			u8LEDSpecialMode = 0;
+		}
+		else
+		{
+			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			u8LEDSpecialMode = 0;
+			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		}
 	}
 
 #endif
@@ -3315,17 +3324,26 @@ void Hook_LPCRST(void)
 
 	if (u8SKU_ID == FourZone_RGB)
 	{
-		if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
+		/* Disable power on animation if keyboard backlight status is OFF */
+		if (u8KBLed_Status_Last == KBBL_OFF)
 		{
-			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			u8LEDSpecialModeRunCnt = 0;
 			u8LEDSpecialMode = 0;
-			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 		}
 		else
 		{
-			//still run ,need add cun +1	?
-			//u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES+1;
-			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
+			{
+				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+				u8LEDSpecialMode = 0;
+				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+			}
+			else
+			{
+				//still run ,need add cun +1	?
+				//u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES+1;
+				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			}
 		}
 	}
 
