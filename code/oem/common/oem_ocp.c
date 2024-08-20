@@ -401,7 +401,7 @@ void HandleAdapterModePower(void)
 		{
 			u16Throttle_Off_Time++;
 
-			if (u16Throttle_Off_Time >= 200)
+			if (u16Throttle_Off_Time >= T_SYS_AC_OCP_REL)
 			{
 				/* set debounce 200*5ms = 1s */
 				u8Throttle_Cause = throttle_ac_ocp_off;
@@ -471,7 +471,7 @@ void HandleBatteryModePower(void)
 			{
 				u16Throttle_Off_Time++;
 
-				if (u16Throttle_Off_Time >= 200)
+				if (u16Throttle_Off_Time >= T_SYS_DC_OCP_REL)
 				{
 					/* set debounce 200*5ms= 1s */
 					u8Throttle_Cause = throttle_bat_ocp_off;
