@@ -215,7 +215,7 @@
 /* if smbus polling battery data fail number greater then
  * T_BAT_FAIL_LIMIT --> battery fail
  */
-#define T_BAT_FAIL_LIMIT        100
+#define T_BAT_FAIL_LIMIT        600
 
 /* battery UVP and OVP protect point for 3S/4S battery */
 #define OverVoltProtection_2S_9000      9000    /* 12.9V  pre-cell 4.5V  for 2 cells */

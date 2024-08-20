@@ -588,19 +588,22 @@ void CheckSMBusStatus(void)		// [CHECKED]
 	if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
 		/* battery gauge is working, enter precharge and type ready */
-		if (IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge))
+		if (u16Charge_Time >= 5)		/* Change to 5 sec for meet HP spec. */
 		{
-			Transfer2TerminateChrg();
-		}
-		else if (u16Charge_Time >= 3)
-		{
-			SetChargerFlowState(WaitingCharge);
-			u8BAT1_Full_Time = 0;
-			/* set charging flag for OS */
-			SET_MASK(u8BAT1_STATE, bat_charging);
-			SET_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
-			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
-			WakeUpChargeBattery();
+			if (IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge))
+			{
+				Transfer2TerminateChrg();
+			}
+			else
+			{
+				SetChargerFlowState(WaitingCharge);
+				u8BAT1_Full_Time = 0;
+				/* set charging flag for OS */
+				SET_MASK(u8BAT1_STATE, bat_charging);
+				SET_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
+				ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+				WakeUpChargeBattery();
+			}
 		}
 	}
 	else
@@ -1469,7 +1472,7 @@ void PreChargeBattery(void)		// [CHECKED]
  */
 void clear_bat1_fail_counter(void)
 {
-	u8BAT1_Fail_Count = 0x00;
+	u16BAT1_Fail_Count = 0x00;
 }
 
 /*
@@ -1803,9 +1806,9 @@ void SetBatFailCounter(void)
 {
 	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_shipmode_error) && (u8BAT1_Data_Ready_Time==0) && (u8BSHP_WaitFinish==0))
 	{
-		if (++u8BAT1_Fail_Count >= T_BAT_FAIL_LIMIT)
+		if (++u16BAT1_Fail_Count >= T_BAT_FAIL_LIMIT)
 		{
-			/* >= 100 times */
+			/* >= 600 times */
 			SetBatteryFail(Bat_SMBUSError);
 		}
 	}
@@ -1892,7 +1895,7 @@ void ReadBatInCs(void)
 	{
 		if (!bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, BAT1_InCsInfo[u8CS_BAT1_Info_Step].Cmd, BAT1_InCsInfo[u8CS_BAT1_Info_Step].Var, SMBus_NoPEC))
 		{
-			if (++u8BAT1_Fail_Count>=T_BAT_FAIL_LIMIT)
+			if (++u16BAT1_Fail_Count>=T_BAT_FAIL_LIMIT)
 			{
 				/* Shutdown */
 				u8HOST_CS_FLAG = 0;
