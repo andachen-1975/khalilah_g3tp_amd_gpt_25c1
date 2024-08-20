@@ -3994,18 +3994,15 @@ typedef struct _GPU_AVG_Temp_Data
 #define SMBus5_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x70)
 /* Free 0x1274 ~ 0x127F */
 
-#define SMBus0_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x80)
-#define SMBus1_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x81)
-#define SMBus2_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x82)
-#define SMBus3_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x83)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define SMBus4_Center_Quick_idx		ECMEM_U8(OEMRAM1A+0x84)
+#define SMBus0_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x80)
+#define SMBus1_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x81)
+#define SMBus2_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x82)
+#define SMBus3_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x83)
+#define SMBus4_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x84)
 #define CenterQuick					BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x1285 ~ 0x1287 */
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define uSmbusX_Status              ECMEM_U8(OEMRAM1A+0x88)
+#define uSmbusX_Status              ECMEM_U8(OEMRAM12+0x88)
 #define SMBus1_OK                 	BIT0    /* 1 : SMBUS #1 access success */
 #define SMBus1_Fail               	BIT1    /* 1 : SMBUS #1 access fail */
 #define SMBus2_OK                 	BIT2    /* 1 : SMBUS #2 access success */
@@ -4014,21 +4011,16 @@ typedef struct _GPU_AVG_Temp_Data
 #define SMBus3_Fail               	BIT5    /* 1 : SMBUS #3 access fail */
 #define SMBus4_OK                 	BIT6    /* 1 : SMBUS #4 access success */
 #define SMBus4_Fail               	BIT7    /* 1 : SMBUS #4 access fail */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define uSmbusX2_Status             ECMEM_U8(OEMRAM1A+0x89)
+#define uSmbusX2_Status             ECMEM_U8(OEMRAM12+0x89)
 #define SMBus5_OK                 	BIT0    /* 1 : SMBUS #5 access success */
 #define SMBus5_Fail               	BIT1    /* 1 : SMBUS #5 access fail */
 #define SMBus6_OK                 	BIT2    /* 1 : SMBUS #6 access success */
 #define SMBus6_Fail               	BIT3    /* 1 : SMBUS #6 access fail */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8SMBus_Select          	ECMEM_U8(OEMRAM1A+0x8A)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define SMBus_CenterI2cBufLock		ECMEM_U8(OEMRAM1A+0x8B)
+#define u8SMBus_Select          	ECMEM_U8(OEMRAM12+0x8A)
+#define SMBus_CenterI2cBufLock		ECMEM_U8(OEMRAM12+0x8B)
 #define CenterBufLock				BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x128C ~ 0x128F */
 
 /* ### 0x1290-0x129F ###
@@ -4037,7 +4029,6 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8EC_SMBusFlag1				ECMEM_U8(OEMRAM12+0x90)
 #define u8EC_SMBusFlag2				ECMEM_U8(OEMRAM12+0x91)
 #define u8EC_SMBusFlag3				ECMEM_U8(OEMRAM12+0x92)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8EC_SMBusFlag4				ECMEM_U8(OEMRAM12+0x93)
 #define DB_S    BIT0
 #define DB_R    BIT1
@@ -4047,7 +4038,6 @@ typedef struct _GPU_AVG_Temp_Data
 #define DB_WW   BIT5
 #define DB_RBB  BIT6
 #define DB_WBB  BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x1294 ~ 0x1297 */
 
 #define u8EC_SMBusAddr				ECMEM_U8(OEMRAM12+0x98)
@@ -4058,35 +4048,13 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8SMbus_Byte_Count			ECMEM_U8(OEMRAM12+0x9D)
 /* Free 0x129E ~ 0x129F */
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _EC_SMBus
 {
 	UINT8 u8Data_Buf[32];			/* [0xBF:0xA0] - SMBUS Center Data Buffer for ITE Tool */
 } U_EC_SMBus;
 #define uEC_SMBus               	(*((U_EC_SMBus *)(OEMRAM12+0xA0)))
 #define DB_SMBusData				uEC_SMBus.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x12C0 ~ 0x12EF */
-
-//#define	u8Amp_delay_Init_Time	ECMEM_U8(OEMRAM12+0xD0)
-
-/* ### 0x12F0 ~ 0x12FF ###
- * PMIC IC Configuration Variable
- */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//#define u8PMIC_Step				ECMEM_U8(OEMRAM12+0xF0)
-//#define F_PMIC_Stop				0x00
-//#define F_PMIC_Start				0x01
-//#define F_PMIC_CTRL1				0x02
-//#define F_PMIC_CTRL2				0x03
-//#define F_PMIC_CTRL3				0x04
-//#define F_PMIC_CTRL4				0x05
-//#define F_PMIC_Success			0x10
-//#define F_PMIC_Fail				0x20
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//#define u8PMIC_Data				ECMEM_U8(OEMRAM12+0xF1)
-//#define u8PMIC_ErrCNT				ECMEM_U8(OEMRAM12+0xF2)
-
+/* Free 0x12C0 ~ 0x12FF */
 
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
