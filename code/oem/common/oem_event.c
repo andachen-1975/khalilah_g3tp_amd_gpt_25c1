@@ -728,6 +728,7 @@ void PSWPressed(void)
 	{
 		/* keyboard power button */
 		e0_prefix_code(0x66, MAKE_EVENT);
+		e0_prefix_code(0x66, BREAK_EVENT);
 		return;
 	}
 
