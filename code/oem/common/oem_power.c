@@ -518,11 +518,11 @@ UINT8 PF_USB_OFF(void)
 	}
 	else                        // OS enter S4/S5
 	{
-#if (!EC_USB_CHARGER)
-		// Non-USB charge function!!
-#ifdef WA_USB_CHARGER_PWR
+#ifndef WA_USB_CHARGER_PWR
 		USB_PWR_OFF();            // legacy USB port
 #endif
+#if (!EC_USB_CHARGER)
+		// Non-USB charge function!!
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High

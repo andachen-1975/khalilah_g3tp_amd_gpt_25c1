@@ -628,12 +628,11 @@ UINT8 PF_USB_OFF(void)
 	}
 	else	// OS enter S4/S5
 	{
-		/* If OS enter S4/S5 */
-#if (!EC_USB_CHARGER)
-		/* For TYPE-A Non USB Charge */
-#ifdef WA_USB_CHARGER_PWR
+		/* For TYPE-A Non USB Charge port */
+#ifndef WA_USB_CHARGER_PWR
 		USB_PWR_OFF();
 #endif
+#if (!EC_USB_CHARGER)
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
