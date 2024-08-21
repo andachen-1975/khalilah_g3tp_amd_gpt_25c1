@@ -692,7 +692,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 		CLEAR_MASK(u8DEVICE_FLAG2,SSD2_Pwr_on);
 	}
 
-	PCI_SERR_Ctrl()=INPUT;
+	//	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
 #endif
@@ -716,7 +716,7 @@ UINT8 PF_MAINON_OFF(void)
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
 #endif
-	PCI_SERR_Ctrl()=INPUT;
+	//	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
 
@@ -3791,11 +3791,11 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
  */
 void PulsePCI_SERR(void)
 {
-	PCI_SERR_Ctrl() = OUTPUT;
+	//	PCI_SERR_Ctrl() = OUTPUT;
 	PCI_SERR_ON();
 	DelayXms(10);
 	PCI_SERR_OFF();
-	PCI_SERR_Ctrl() = INPUT;
+	//	PCI_SERR_Ctrl() = INPUT;
 }
 
 void ResetSystem(void)		// [CHECKED]
