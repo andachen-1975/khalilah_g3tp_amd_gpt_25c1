@@ -40,24 +40,43 @@ typedef struct MP2900_updatestruct
 #define MPS_VR_SMBusCh				Charger_SMBusCh
 
 #define MPS_PAGE0					0x00
+#define MPS_PAGE1					0x01
+
 
 #define MPS_CLEAR_FAULTS			0x03
 #define MPS_STORE_USER_ALL			0x15
 #define MPS_RESTORE_USER_ALL		0x16
 
-#define MPS_MFR_SYS_PW				0x50
-#define MPS_MFR_INPUT_PW			0x51
-#define MPS_CHECK_SUM_USER			0x77
-#define MPS_STATUS_CML				0x7E
+#ifdef PMIC_MPS_2825
+	#define MPS_MFR_SYS_PW				0x82
+	#define MPS_MFR_INPUT_PW			0xD0
+	#define MPS_CHECK_SUM_USER			0xAE
+	#define MPS_STATUS_CML				0xBE
+#else
+	#define MPS_MFR_SYS_PW				0x50
+	#define MPS_MFR_INPUT_PW			0x51
+	#define MPS_CHECK_SUM_USER			0x77
+	#define MPS_STATUS_CML				0x7E
+#endif
 
-#define MPS_VENDOR_ID				0x92
-#define MPS_CONFIG_ID				0x93
-#define MPS_VERSION_ID				0x94
+#ifdef PMIC_MPS_2825
+	#define MPS_VENDOR_ID				0x78
+	#define MPS_CONFIG_ID				0x85	/* PAGE 0 */
+	#define MPS_VERSION_ID				0x85	/* PAGE 1 */
+#else
+	#define MPS_VENDOR_ID				0x92
+	#define MPS_CONFIG_ID				0x93
+	#define MPS_VERSION_ID				0x94
+#endif
 
 #define MPS_BYTE					0x01
 #define MPS_WORD					0x02
 
-#define MPS_DEFAULT_PW				0x00A5
+#ifdef PMIC_MPS_2825
+	#define MPS_DEFAULT_PW				0x5AA5
+#else
+	#define MPS_DEFAULT_PW				0x00A5
+#endif
 
 #define Err_No_Found_Table_Index	0x01
 #define Err_DeviceID_Not_Match		0x02

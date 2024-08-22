@@ -291,8 +291,6 @@ UINT8 S5_Pch_Gpio_PwrOff(void)
  */
 UINT8 S0_Pch_Gpio_PwrOn(void)
 {
-	Hook_A20ON();
-	Hook_KBRSTOFF();
 #if (PMIC_FW_UPDATE)
 
 	if (u8System_Pwr_State != SYSTEM_S3_S0)
@@ -1173,7 +1171,8 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_SSD_ON,				10,		0,	},
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
 	{ S0_Dev_Pwr_On,            10,     0,  },
-	{ PF_KBC_RST_OFF,        	0,      0,  },
+	{ PF_KBC_RST_OFF,        	1,      0,  },
+	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
@@ -1224,6 +1223,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
 	{ PF_KBC_RST_OFF,			0,		0,	},
+	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 #ifdef AMD_MODERN_STANDBY_S3
