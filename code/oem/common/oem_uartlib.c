@@ -160,9 +160,20 @@ void UartMsgInit(void)
 UINT8 UartSendData(UINT8 bTxData)
 {
 #ifdef UART_FROM_KSI5
+
+	if (IS_MASK_CLEAR(GCR34,UARTTXDKSI5))
+	{
+		return 1;
+	}
+
 	DBG_UART_SCON = 0x40;
 	DBG_UART_SBUFR = bTxData;
 #else
+
+	if (IS_MASK_CLEAR(GCR15,BIT7)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
+	{
+		return 1;
+	}
 
 	if (!(UART1_LSR&0x20))
 	{
@@ -180,6 +191,11 @@ static void wait_empty(void)
 	WORD cnt = 0;
 #ifdef UART_FROM_KSI5
 
+	if (IS_MASK_CLEAR(GCR34,UARTTXDKSI5))
+	{
+		return;
+	}
+
 	//DelayXms(1);
 	do
 	{
@@ -189,6 +205,11 @@ static void wait_empty(void)
 	while (((cnt++)<66) && (!(DBG_UART_SCON&BIT1)));
 
 #else
+
+	if (IS_MASK_CLEAR(GCR15,BIT7)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
+	{
+		return;
+	}
 
 	do
 	{
