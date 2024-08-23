@@ -4532,13 +4532,14 @@ void Hook_E5_DisablePowerButton(void)
 	case 0x5E :
 		/* for BIOS flash process need turn on Fan to avoid thermal shutdown!! */
 		SET_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
-		DNBSWON_OFF();
+		DNBSWON_DISABLE();
 		/* initialize counter, Counter size: Word */
 		u16PSW_Timer = T_PSWOFF;
 		break;
 
 	case 0x00 :
 		CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
+		DNBSWON_ENABLE();
 		break;
 	}
 }

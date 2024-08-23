@@ -427,7 +427,7 @@
  * GPF1(EN_5VDDR_USM)	GPO			0			0			0
  * GPF2(MBCLK)			ALT			0			0			0
  * GPF3(MBDATA)			ALT			0			0			0
- * GPF4(GPU_PROCHOT)	GPI			0			1			1
+ * GPF4(GPU_PROCHOT#)	GPO			0			1			1
  * GPF5(GPU_FW_EC)		GPO			0			0			0
  * GPF6(GPUT_CLK)		ALT			0			0			0
  * GPF7(GPUT_DATA)		ALT			0			0			0
@@ -604,6 +604,9 @@
 //------------------------------------------------------------------------------
 #define DNBSWON_ON()            CLEAR_MASK(GPDRD,BIT(1))  	/* DNBSWON#	LO	*/
 #define DNBSWON_OFF()           SET_MASK(GPDRD,BIT(1))      /* DNBSWON# HI	*/
+#define DNBSWON_DISABLE()		GPCRD1=INPUT
+#define DNBSWON_ENABLE()		GPCRD1=OUTPUT
+
 
 #define RSMRST_ON()             CLEAR_MASK(GPDRG,BIT(6)) 	/* RSMRST# LO	*/
 #define RSMRST_OFF()            SET_MASK(GPDRG,BIT(6))      /* RSMRST# HI	*/
