@@ -64,7 +64,7 @@
 
 //const UINT8  KB_S3WakeUP_Tables[];
 //const UINT8  EtKey_S3WakeUP_Tables[];
-const FUNCT_PTR_V_B  HotKey_Fn_Fx[28];
+const FUNCT_PTR_V_B  HotKey_Fn_Fx[30];
 
 extern void Hook_Setup_Scanner_Pntr(void);
 extern void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus);
