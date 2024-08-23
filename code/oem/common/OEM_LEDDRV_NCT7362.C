@@ -139,12 +139,14 @@ void NCT7362_OGH_Led_Task_Reload(void)
 			if (u8KBLed_Status_Last == KBBL_OFF)
 			{
 				u8Wmi_Brightness = 100;
+				u8KBLed_Status = KBBL_FULL;
 				u8KBLed_Status_Last = KBBL_FULL;
 			}
 		}
 		else
 		{
 			u8Wmi_Brightness = 0;
+			u8KBLed_Status = KBBL_OFF;
 			u8KBLed_Status_Last = KBBL_OFF;
 		}
 
@@ -276,7 +278,18 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 		}
 		else
 		{
-			percent = 100;
+			if (u8KBLed_Status == KBBL_FULL)
+			{
+				percent = 100;
+			}
+			else if (u8KBLed_Status == KBBL_HALF)
+			{
+				percent = 50;
+			}
+			else
+			{
+				percent = 0;
+			}
 		}
 
 		KbledRamDebug(0x18);

@@ -613,6 +613,12 @@ void FourZoneLed_OGH_RGB_Patch(UINT8 *RGB_Org, UINT8 *RGB_Mod)
 	{
 		if (IS_MASK_CLEAR(OGH_RGB_Patch_MISC, SkipPatch))
 		{
+			/* Set orignal OGH RGB first */
+			*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+			*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+			*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue 	*/
+
+			/* To find OGH path color */
 			for (j = 0; j < (sizeof(OGH_Org_Color)/sizeof(Led_RGB)); j++)
 			{
 				if ((OGH_Org_Color[j].Red == *((RGB_Org+(i*3))+0))
@@ -634,6 +640,8 @@ void FourZoneLed_OGH_RGB_Patch(UINT8 *RGB_Org, UINT8 *RGB_Mod)
 						*((RGB_Mod+(i*3))+1) = OGH_Patch_Color[j].Green;
 						*((RGB_Mod+(i*3))+2) = OGH_Patch_Color[j].Blue;
 					}
+
+					break;
 				}
 			}
 		}

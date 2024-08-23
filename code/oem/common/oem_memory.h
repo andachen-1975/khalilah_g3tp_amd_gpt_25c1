@@ -2081,6 +2081,14 @@ typedef struct _AMD_GPU_Data
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
+/* [FF:F0] - Backward Compatibile to IT5570 */
+#define	u16Fan1_Speed    			ECMEM_U16(OEMRAM7+0xF0)
+#define u16Fan2_Speed           	ECMEM_U16(OEMRAM7+0xF2)
+#define u16Barrel_Volt				ECMEM_U16(OEMRAM7+0xF4)
+#define u16Barrel_Curr				ECMEM_U16(OEMRAM7+0xF6)
+#define u16Barrel_Watt				ECMEM_U16(OEMRAM7+0xF8)
+#define u16fPPT_Watt				ECMEM_U16(OEMRAM7+0xFA)
+/* Free 0x07FC ~ 0x07FF */
 
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -3432,19 +3440,14 @@ typedef struct _Msg_Out_Buf
 #define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)
 #define u8FactoryLedTestG_Custom	ECMEM_U8(OEMRAME+0xC5)
 #define u8FactoryLedTestB_Custom	ECMEM_U8(OEMRAME+0xC6)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Wmi_Brightness_ON_OFF		ECMEM_U16(OEMRAME+0xC8)
-#define OMCC_ON_OFF					BIT7	//0:all off 1:all on bios write
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8Wmi_Brightness_ON_OFF_back	ECMEM_U16(OEMRAME+0xCA)
-#define OMCC_ON_OFF					BIT7	//0:all off 1:all on ec backup
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /* Free 0x0ECC ~ 0x0ECF */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* ### 0x0EE0 ~ 0x0EFF ###
+ * OGH 4 zone color data (DO NOT add other ECRAM or move these ECRAM)
+ */
 #define u8Led_WmiCmd             	ECMEM_U8(OEMRAME+0xE0)
 #define Led_Bios_OK          		BIT5       // BIOS set BIOS menu ok
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Wmi_Brightness         	ECMEM_U8(OEMRAME+0xE1)
 #define u8Wmi_ColorMode          	ECMEM_U8(OEMRAME+0xE2)
 #define u8Red_Color0              	ECMEM_U8(OEMRAME+0xE3)
@@ -3460,16 +3463,12 @@ typedef struct _Msg_Out_Buf
 #define u8Green_Color3           	ECMEM_U8(OEMRAME+0xED)
 #define u8Blue_Color3            	ECMEM_U8(OEMRAME+0xEE)
 /* Free 0x0EEF */
-//#endif
 
-/* [FF:F0] - Backward Compatibile to IT5570 */
-#define	u16Fan1_Speed    			ECMEM_U16(OEMRAME+0xF0)
-#define u16Fan2_Speed           	ECMEM_U16(OEMRAME+0xF2)
-#define u16Barrel_Volt				ECMEM_U16(OEMRAME+0xF4)
-#define u16Barrel_Curr				ECMEM_U16(OEMRAME+0xF6)
-#define u16Barrel_Watt				ECMEM_U16(OEMRAME+0xF8)
-#define u16fPPT_Watt				ECMEM_U16(OEMRAME+0xFA)
-/* Free 0x0EFC ~ 0x0EFF */
+/* 0x0EF0 ~ 0x0EFB (ASL Code: BRGB) DO NOT USE */
+#define u8Wmi_Brightness_ON_OFF		ECMEM_U8(OEMRAME+0xFC)
+#define OMCC_ON_OFF					BIT7	//0:all off 1:all on bios write
+#define u8Wmi_Brightness_ON_OFF_back	ECMEM_U8(OEMRAME+0xFD)
+#define OMCC_ON_OFF					BIT7	//0:all off 1:all on ec backup
 
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
