@@ -471,13 +471,19 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 	if (event!=MAKE_EVENT)
 	{
 		offset = get_comb_index_flg(table_entry);
-
-		if (event==BREAK_EVENT)
+		//if (offset)
 		{
-			CheckFnKeyBundledFlag(table_entry, event);
-			clr_comb_index_flg(table_entry,0);
-		}
+			if (event==BREAK_EVENT)
+			{
+				CheckFnKeyBundledFlag(table_entry, event);
+				clr_comb_index_flg(table_entry,0);
 
+				if (comb & BIT(7))
+				{
+					Hook_calc_index_comb_BIT7(table_entry,event);
+				}
+			}
+		}
 		return (offset);
 	}
 
@@ -617,7 +623,7 @@ BYTE calc_index_comb(BYTE comb, BYTE table_entry, BYTE event)
 	if (comb & BIT(7))
 	{
 		/* Combination has Hook_calc_index_comb_BIT7 */
-		if (Hook_calc_index_comb_BIT7() == 0xFF)
+		if (Hook_calc_index_comb_BIT7(table_entry,event) == 0xFF)
 		{
 			offset |= Byte_Mask(bit_num);
 		}
@@ -1087,12 +1093,34 @@ void cursor_numlock(BYTE scan_code, BYTE event)
  */
 void special_code(BYTE code_byte, BYTE event)
 {
-	const CBYTE key126_normal_mk[] =
-	{0xE1,0x14,0x77,0xE1,0xF0,0x14,0xF0,0x77,0x00};
-	const CBYTE key126_ctrl_mk[] = { 0xE0, 0x7E, 0xE0, 0xF0, 0x7E, 0x00 };
+	const CBYTE key126_normal_mk[] = {0xE1,0x14,0x77,0xE1,0xF0,0x14,0xF0,0x77,0x00};
+	const CBYTE key126_ctrl_mk[]   = {0xE0,0x7E,0xE0,0xF0,0x7E,0x00};
+	#if (HP_US3_KB_SUPPORT)
+	const CBYTE Special_BZ_Key_mk[]= {0x59,0x61,0xF0,0x61,0xF0,0x59,0x00};		/* LSHFIT + Key45 */
+	const CBYTE R_ALT_Break_Key[]  = {0xE0,0xF0,0x11,0x00};
+	const CBYTE R_ALT_Make_Key[]   = {0xE0,0x11,0x00};
+	#endif
 
 	/* Print Scr */
-	if (code_byte == 2)
+	if (code_byte == 3)
+	{
+#if (HP_US3_KB_SUPPORT)
+
+		if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
+		{
+			if (check_keyscan_buffer_enough())
+			{
+				Buffer_String(R_ALT_Break_Key);
+				/* Shift(Make) + Key45(Make) + Key45(Break) + Shift(Break) */
+				Buffer_String(Special_BZ_Key_mk);
+				/* workaround */
+				Buffer_String(R_ALT_Make_Key);
+			}
+		}
+
+#endif
+	}
+	else if (code_byte == 2)
 	{
 		/* PS2 scan code mode */
 		if (PS2_Scan_Code_To_USB_HID() == 0x00)
@@ -1308,14 +1336,29 @@ void control_effect_e0(BYTE state, BYTE event)
 		if (state & RAlt)
 		{
 			e0_prefix_code(0x11, event);
+#if (HP_US3_KB_SUPPORT)
 
 			if (event == MAKE_EVENT)
 			{
-				SET_MASK(u8Sys_Ctrl_Key,RALT_MAKE);
+				if (IS_MASK_CLEAR(uControl_Flag, (RALT_7_Make+RALT_8_Make)))
+				{
+					SET_MASK(uControl_Flag, CTRLB_RALT);
+				}
+			}
+			else if (event == BREAK_EVENT)
+			{
+				CLEAR_MASK(uControl_Flag, CTRLB_RALT);
+			}
+
+#endif
+
+			if (event == MAKE_EVENT)
+			{
+				SET_MASK(u8Sys_Ctrl_Key, RALT_MAKE);
 			}
 			else
 			{
-				CLEAR_MASK(u8Sys_Ctrl_Key,RALT_MAKE);
+				CLEAR_MASK(u8Sys_Ctrl_Key, RALT_MAKE);
 			}
 		}
 
