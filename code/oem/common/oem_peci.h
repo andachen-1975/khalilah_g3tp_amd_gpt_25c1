@@ -330,6 +330,7 @@
 	extern void SetPL1PL2PL4_Buffer(void);
 	extern void ComparePL1PL2PL4SetLowest(void);
 	extern void SetCPUPLxSetting(void);
+	extern void GPUTemp_DPL1_Setting(void);
 
 #endif
 #endif

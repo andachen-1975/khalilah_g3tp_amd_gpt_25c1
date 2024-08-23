@@ -401,9 +401,9 @@ void HandleAdapterModePower(void)
 		{
 			u16Throttle_Off_Time++;
 
-			if (u16Throttle_Off_Time >= 800)
+			if (u16Throttle_Off_Time >= 200)
 			{
-				/* set debounce 800*5ms = 4s */
+				/* set debounce 200*5ms = 1s */
 				u8Throttle_Cause = throttle_ac_ocp_off;
 #if (PLATFORM_ID == AMD_PLATFORM)
 				CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
@@ -471,9 +471,9 @@ void HandleBatteryModePower(void)
 			{
 				u16Throttle_Off_Time++;
 
-				if (u16Throttle_Off_Time >= 1000)
+				if (u16Throttle_Off_Time >= 200)
 				{
-					/* set debounce 1000*5ms= 5seconds */
+					/* set debounce 200*5ms= 1s */
 					u8Throttle_Cause = throttle_bat_ocp_off;
 #if (PLATFORM_ID == AMD_PLATFORM)
 					CLEAR_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
@@ -604,8 +604,10 @@ void EnableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		SET_MASK(u8SYS_MISC2,cpu_prochot);
-		SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+		SET_MASK(u8SYS_MISC2, cpu_prochot);
+#if (PLATFORM_ID == AMD_PLATFORM)
+		SET_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+#endif
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -619,12 +621,14 @@ void DisableACAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (IS_MASK_SET(u8SYS_MISC2,cpu_prochot))
+		if (IS_MASK_SET(u8SYS_MISC2, cpu_prochot))
 		{
-			CLEAR_MASK(u8SYS_MISC2,cpu_prochot);
-			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+			CLEAR_MASK(u8SYS_MISC2, cpu_prochot);
+#if (PLATFORM_ID == AMD_PLATFORM)
+			CLEAR_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+#endif
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
+			SET_MASK(u8BAT1_CHARGE_STATUS, bat_recharge);
 #endif
 		}
 	}
@@ -637,8 +641,10 @@ void EnableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		SET_MASK(u8SYS_MISC2,cpu_prochot);
-		//SET_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+		SET_MASK(u8SYS_MISC2, cpu_prochot);
+#if (PLATFORM_ID == AMD_PLATFORM)
+		SET_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+#endif
 #if (BAT_CHARGER_SUPPORT)
 		OCPSetChargeCurrent();
 #endif
@@ -652,12 +658,14 @@ void DisableDCAPUProcHot(void)
 {
 	if (!u8DC_Prochot_Time)
 	{
-		if (IS_MASK_SET(u8SYS_MISC2,cpu_prochot))
+		if (IS_MASK_SET(u8SYS_MISC2, cpu_prochot))
 		{
-			CLEAR_MASK(u8SYS_MISC2,cpu_prochot);
-			CLEAR_MASK(u8CPU_Prochot_Cause,CPU_OCP_Peak);
+			CLEAR_MASK(u8SYS_MISC2, cpu_prochot);
+#if (PLATFORM_ID == AMD_PLATFORM)
+			CLEAR_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+#endif
 #if (BAT_CHARGER_SUPPORT)
-			SET_MASK(u8BAT1_CHARGE_STATUS,bat_recharge);
+			SET_MASK(u8BAT1_CHARGE_STATUS, bat_recharge);
 #endif
 		}
 	}

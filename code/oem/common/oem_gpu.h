@@ -60,13 +60,14 @@ extern void SetGPUReadFailCounter(void);
 
 extern void VGATemperatureAVGStep(void);
 extern void ClearGPUDxBuffer(void);
-extern void SetupGPUDxState(void);
 extern void Hook_PollVGA(void);
 extern void Error_PollVGA(void);
 
 #if (PLATFORM_ID == AMD_PLATFORM)
 	extern void GpuSetDeviceState(void);
 #else
+	extern void SetupGPUDxState(void);
+	extern void OGH_GPUDxState(void);
 	extern void gpu_set_dx_buffer(void);
 	extern void gpu_get_dx_state(void);
 #endif

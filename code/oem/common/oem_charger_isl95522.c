@@ -342,6 +342,8 @@ void SetBarrelAdpOCP(void)
 		CLEAR_MASK(u8POWER_FLAG2,smart_adp_error);
 	}
 
+#if 0
+
 	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Light)
 	{
 #if (PLATFORM_ID==INTEL_PLATFORM)
@@ -356,6 +358,8 @@ void SetBarrelAdpOCP(void)
 		gpu_set_dx_buffer();
 #endif
 	}
+
+#endif
 }
 
 

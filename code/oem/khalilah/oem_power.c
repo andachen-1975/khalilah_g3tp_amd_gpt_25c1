@@ -1574,7 +1574,7 @@ void SX_S0CommVar(void)
 	}
 
 	// reset VGADx state buffer!!
-	ClearGPUDxBuffer();
+	//ClearGPUDxBuffer();
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);

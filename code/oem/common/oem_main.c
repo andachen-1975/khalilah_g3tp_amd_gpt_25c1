@@ -241,7 +241,7 @@ void Hook_Timer5msEvent(void)
 		CPU_Prochot_Check();
 		/* GPU prochot control */
 		GPU_Prochot_Check();
-#if (PLATFORM_ID == INTEL_PLATFORM)
+#if 0 //(PLATFORM_ID == INTEL_PLATFORM)
 		gpu_get_dx_state();						// D notify workaround
 #endif
 	}
@@ -701,6 +701,9 @@ void Hook_Timer500msEventA(void)
 	/* EC enter deepdoze */
 	ECPowerDownModeManager();
 #endif /*HP_CONNECTEDSTANDBY*/
+#if ((PLATFORM_ID == INTEL_PLATFORM) && HP_GAMING_MODEL)
+	OGH_GPUDxState();
+#endif
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_500ms_A();
 #endif
@@ -907,6 +910,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		TemperaturChangeQevent();
 #if (CHARGER_NVDC_SUPPORT)
 		Check_NVDC_Disable_Charger();
+#endif
+#if ((PLATFORM_ID == INTEL_PLATFORM) && HP_GAMING_MODEL)
+		GPUTemp_DPL1_Setting();
 #endif
 #if 0
 		/* monitor temp send Qevent */

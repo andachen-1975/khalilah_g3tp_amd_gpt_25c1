@@ -1430,6 +1430,55 @@ void SetPL1PL2PL4_Buffer(void)
 #endif
 }
 
+void GPUTemp_DPL1_Setting(void)
+{
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+	{
+		if (IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+		{
+			PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+		}
+		else
+		{
+			if (u8GPU_TEMP > 70)
+			{
+				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (35*8);
+			}
+			else if (u8GPU_TEMP > 65)
+			{
+				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (40*8);
+			}
+			else if (u8GPU_TEMP < 60)
+			{
+				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[DPLX_NO_OGH_HPCC] * 8);
+			}
+		}
+	}
+	else
+	{
+		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+		{
+			if (u8BAT1_RSOC < 40)
+			{
+				if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+				{
+					u8DPLX_MIN = DPLX_DC_LOWER_40;
+					PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[DPLX_DC_LOWER_40] * 8);
+				}
+			}
+
+			if (IS_MASK_SET(u8BAT1_MISC5, BAT_LowTempEnv))
+			{
+				if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+				{
+					u8DPLX_MIN = DPLX_DC_LOW_TEMP;
+					PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[DPLX_DC_LOW_TEMP] * 8);
+				}
+			}
+		}
+	}
+}
+
 void ComparePL1PL2PL4SetLowest(void)//Compare PL1,PL2,PL4 which watts is lowest
 {
 	UINT8 Index = 0;
@@ -2384,10 +2433,15 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		EnableACAPUProcHot();
 		SET_MASK(u8SYS_MISC2, cpu_prochot);
 		SET_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+		SET_MASK(u8SYS_MISC2, gpu_ocp_protect);
+		SET_MASK(u8GPU_Prochot_Cause, GPU_OCP_Peak);
 	}
 	else
 	{
+		CLEAR_MASK(u8SYS_MISC2, cpu_prochot);
 		CLEAR_MASK(u8CPU_Prochot_Cause, CPU_OCP_Peak);
+		CLEAR_MASK(u8SYS_MISC2, gpu_ocp_protect);
+		CLEAR_MASK(u8GPU_Prochot_Cause, GPU_OCP_Peak);
 	}
 
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))

@@ -928,8 +928,8 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_FCC_DELAY_TIME     	ECMEM_U8(ECRAM+0x8F)
-#define OMCC_SET_GPU_DX				ECMEM_U8(ECRAM+0x90)	///**/
-#define OMCC_GPU_DX					ECMEM_U8(ECRAM+0x91)	///**/
+#define u8OGH_GPU_DX_STATE			ECMEM_U8(ECRAM+0x90)
+#define u8BIOS_OGH_GPU_DX_STATE		ECMEM_U8(ECRAM+0x91)
 #define u16BAT1_FCC_LAST        	ECMEM_U16(ECRAM+0x92) /* FCC update by Battery */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8GSENSOR_STATUS            ECMEM_U8(ECRAM+0x94)

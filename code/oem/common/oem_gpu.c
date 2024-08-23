@@ -357,7 +357,7 @@ void VGATemperatureAVGStep(void)
 }
 #endif /*(VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)*/
 
-#if (BARREL_RTL_DX_SUPPORT)
+#if 0 // (BARREL_RTL_DX_SUPPORT)
 void SetBarrelAdpDxState(void)
 {
 	if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
@@ -386,6 +386,7 @@ void SetBarrelAdpDxState(void)
 }
 #endif
 
+#if 0
 /*
  * Clear GPU D-state Buffer
  */
@@ -398,99 +399,7 @@ void ClearGPUDxBuffer(void)
 		GPU_Dx_Data_Buf[Index] = 0xD1;
 	}
 }
-
-/*
- * Setup GPU D-stae
- */
-#if (PLATFORM_ID==INTEL_PLATFORM)
-void SetupGPUDxState(void)
-{
-	switch (u8DPLX)
-	{
-	case 0:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
-		}
-
-		break;
-
-	case 1:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD1;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
-		}
-
-		break;
-
-	case 2:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD2;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
-		}
-
-		break;
-
-	case 3:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
-		}
-
-		break;
-
-	case 4:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD3;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
-		}
-
-		break;
-
-	case 5:
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
-		}
-		else
-		{
-			GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD4;
-		}
-
-		break;
-
-	case 6:
-		GPU_Dx_Data_Buf[F_PECI_OCP_Index] = 0xD5;
-		SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
-		break;
-
-	default:
-		break;
-	}
-
-	gpu_set_dx_buffer();
-}
-#endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
+#endif
 
 #if (nVidia_DBDC_SUPPORT)
 /*
@@ -686,6 +595,132 @@ void GpuSetDeviceState(void)
 
 #else
 /*
+ * Setup GPU D-stae
+ */
+void SetupGPUDxState(void)
+{
+	switch (u8DPLX)
+	{
+	case 0:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+
+		break;
+
+	case 1:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+
+		break;
+
+	case 2:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+
+		break;
+
+	case 3:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD2;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD1;
+		}
+
+		break;
+
+	case 4:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD2;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD5;
+		}
+
+		break;
+
+	case 5:
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+		{
+			u8EC_GPU_DX_STATE = 0xD5;
+		}
+		else
+		{
+			u8EC_GPU_DX_STATE = 0xD5;
+		}
+
+		break;
+
+	default:
+		break;
+	}
+
+	if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE) && IS_MASK_SET(u8SYS_MISC1, dgpu_en))
+	{
+		if (u8EC_GPU_DX_STATE >= u8OGH_GPU_DX_STATE)
+		{
+			/* send event to BIOS throttling VGA STATE */
+			ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+		}
+		else
+		{
+			u8BIOS_GPU_DX_STATE = u8EC_GPU_DX_STATE;
+		}
+	}
+}
+
+void OGH_GPUDxState(void)
+{
+	if (SystemIsS0)
+	{
+		if (IS_MASK_SET(u8SYS_MISC1, acpi_os))
+		{
+			if (u8BIOS_OGH_GPU_DX_STATE != u8OGH_GPU_DX_STATE)
+			{
+				if (u8OGH_GPU_DX_STATE >= u8BIOS_GPU_DX_STATE)
+				{
+					/* send event to BIOS throttling VGA STATE */
+					ECQEvent(Q_OGH_VGA_DSTATE, SCIMODE_NORMAL);
+				}
+				else
+				{
+					/* assume OMCC had set done */
+					u8BIOS_OGH_GPU_DX_STATE = u8OGH_GPU_DX_STATE;
+				}
+			}
+		}
+	}
+	else
+	{
+		u8OGH_GPU_DX_STATE = 0xD1;
+		u8BIOS_OGH_GPU_DX_STATE = 0xD1;
+	}
+}
+
+#if 0
+/*
  * Set GPU PROCGOT control buffer duty
  * Compare PL1,PL2,PL4 which Dx State is Lighest!!
  */
@@ -708,31 +743,31 @@ void gpu_set_dx_buffer(void)
  */
 void gpu_get_dx_state(void)
 {
+	//if (IS_MASK_SET(u8SYS_MISC1,dgpu_en) && (u8GPU_ID != UMA))
+	if (IS_MASK_SET(u8SYS_MISC1,dgpu_en))
 	{
-		if (IS_MASK_SET(u8SYS_MISC1,dgpu_en) && (u8GPU_ID != UMA))
-		{
 #if (SUPPORT_BARREL_RUNTIME_DxNotify)
-			SetBarrelAdpDxState();
+		SetBarrelAdpDxState();
 #endif
 
-			if (u8GPU_Dx_Delay_Time > 0)
-			{
-				u8GPU_Dx_Delay_Time--;
+		if (u8GPU_Dx_Delay_Time > 0)
+		{
+			u8GPU_Dx_Delay_Time--;
+		}
 
-				if (u8GPU_Dx_Delay_Time == 0)
-				{
-					if (u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
-					{
-						/*delay 5*20 = 100ms */
-						u8GPU_Dx_Delay_Time = 20;
-						/* send event to BIOS throttling VGA STATE */
-						ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
-					}
-				}
+		if (u8GPU_Dx_Delay_Time == 0)
+		{
+			if (u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
+			{
+				/*delay 5*20 = 100ms */
+				u8GPU_Dx_Delay_Time = 20;
+				/* send event to BIOS throttling VGA STATE */
+				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
 			}
 		}
 	}
 }
+#endif
 #endif
 
 

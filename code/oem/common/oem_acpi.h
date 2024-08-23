@@ -89,6 +89,7 @@
 #if (UCSI_SUPPORT)
 	#define Q_UCSI_CMD_COMPLETE     0x81
 #endif
+#define	Q_OGH_VGA_DSTATE 			0x85
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	#define Q_FAN_NOISE_SIGNAL      0x86
