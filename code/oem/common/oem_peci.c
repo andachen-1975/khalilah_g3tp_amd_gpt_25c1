@@ -1160,57 +1160,57 @@ const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	77,  45,  45,  35,  25,  21,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	77,  45,  45,  35,  25,  21,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	77,  77,  56,  45,  35,  30,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	77,  77,  56,  45,  35,  30,			//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_AC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	168, 168,  90,  70,  55,  47,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	168, 168,  90,  70,  55,  47,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
 {
 	//step 00    01   02   03   04   05   06   07
 	//============================================
-	39,  30,  24,  19,  15,  12,  10,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	35,  30,  25,  25,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	49,  38,  32,  27,  23,  20,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	45,  40,  35,  30,  10,  10,			//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	74,  63,  53,  45,  39,  33,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	70,  60,  55,  30,  10,  10,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
 {
 	//step 00    01   02   03   04   05   06   07
 	//============================================
-	45,  30,  24,  19,  15,  12,  10,   		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	45,  30,  25,  25,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 NV_DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	56,  38,  32,  27,  23,  20,  10,    		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	56,  40,  35,  30,  10,  10,			//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	70,  63,  53,  45,  39,  33,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	70,  60,  55,  30,  10,  10,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 void TDP_DefaultSetting(void)
