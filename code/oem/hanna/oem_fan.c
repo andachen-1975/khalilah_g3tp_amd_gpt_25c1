@@ -50,7 +50,7 @@ const thermal ThermalTable1_ARL_H_GN21[] =
 	{  89,  77,   0,  99,   0,  99,  28,  31  }, // Level 6
 	{  90,  85,   0,  99,   0,  99,  31,  33  }, // Level 7
 	{  92,  86,   0,  99,   0,  99,  35,  38  }, // Level 8
-	{  93,  87,   0,  99,   0,  99,  40,  42  }, // Level 9
+	{  93,  87,   0,  99,   0,  99,  41,  44  }, // Level 9
 	{  95,  89,   0,  99,   0,  99,  43,  45  }, // Level 10
 	{ 127,  90,   0,  99,   0,  99,  46,  49  }, // Level 11
 };
@@ -87,7 +87,7 @@ const thermal ThermalTable2_ARL_H_GN21[] =
 	{  72,  68,   0,  99,   0,  99,  28,  31  }, // Level 6
 	{  73,  70,   0,  99,   0,  99,  31,  33  }, // Level 7
 	{  74,  72,   0,  99,   0,  99,  35,  38  }, // Level 8
-	{  76,  73,   0,  99,   0,  99,  40,  42  }, // Level 9
+	{  76,  73,   0,  99,   0,  99,  41,  44  }, // Level 9
 	{  77,  75,   0,  99,   0,  99,  43,  45  }, // Level 10
 	{ 127,  76,   0,  99,   0,  99,  46,  49  }, // Level 11
 };
@@ -2044,7 +2044,7 @@ void ResetDebugTemperatureVariable(void)
 	u8GPU_Dbg_Temp = 0x00;
 	u8THERMISTOR1_DBG_TEMP = 0x00;
 
-	if (IS_MASK_SET(u8Factory_MODS, MODS_ON))
+	if (IS_MASK_CLEAR(u8Factory_MODS, MODS_ON))
 	{
 		u8Fan1_Dbg_RPM = 0x00;
 		u8Fan2_Dbg_RPM = 0x00;
