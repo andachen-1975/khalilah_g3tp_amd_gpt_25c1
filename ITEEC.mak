@@ -127,8 +127,10 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_barrel.o\
 	$(OBJ_PATH)/oem_peakshift.o\
 	$(OBJ_PATH)/oem_charger.o\
+	$(OBJ_PATH)/oem_charger_isl9241.o\
 	$(OBJ_PATH)/oem_charger_isl95522.o\
 	$(OBJ_PATH)/oem_charger_bq24800.o\
+	$(OBJ_PATH)/oem_charger_bq25728.o\
 	$(OBJ_PATH)/oem_pd_ti.o\
 	$(OBJ_PATH)/oem_pd_rtk.o\
 	$(OBJ_PATH)/oem_pd_hal.o\
@@ -165,6 +167,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pmic_hal.o\
 	$(OBJ_PATH)/oem_board.o\
 	$(OBJ_PATH)/oem_hp_ogh.o\
+	$(OBJ_PATH)/oem_powerlimit.o\
 	$(OBJ_PATH)/oem_ver.o
 
 #

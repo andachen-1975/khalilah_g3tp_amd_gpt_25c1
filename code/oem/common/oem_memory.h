@@ -247,65 +247,146 @@ extern UINT8 *Tmp_XPntr1;
 #define F_I2C_Test6             	BIT6
 #define F_I2C_Test7	            	BIT7
 
-#define u8SMBus1_Flag6          	ECMEM_U8(OEMRAM2+0x44)
-#define F_Set_Input_Curr        	BIT0
-#define F_Set_Chg_Volt          	BIT1
-#define F_Set_Chg_Curr	        	BIT2
-#ifdef ISL95522
-	#define F_Set_Prochot_Dbc       BIT3
-	#define F_Set_Prochot_Dur       BIT4
+#ifdef ISL9241
+	#define u8SMBus1_Flag6          ECMEM_U8(OEMRAM2+0x44)
+	#define F_Set_Input_Curr        BIT0
+	#define F_Set_Chg_Volt          BIT1
+	#define F_Set_Chg_Curr	        BIT2
+	//#define F_Set_Prochot_Dbc       BIT3
+	//#define F_Set_Prochot_Dur       BIT4
+	#define F_Set_Opt0              BIT4
 	#define F_Set_Opt2              BIT5
 	#define F_Set_Opt1              BIT6
-#endif
 
-#ifdef BQ24800
-	#define F_Set_Charge_OT0		BIT3
-	#define F_Set_Charge_OT1		BIT4
-	#define F_Set_Charge_OT2        BIT5
-	#define F_Set_Charge_OT3        BIT6
-#endif
-
-#define u8SMBus1_Flag7          	ECMEM_U8(OEMRAM2+0x45)
-#ifdef ISL95522
+	#define u8SMBus1_Flag7          ECMEM_U8(OEMRAM2+0x45)
 	#define F_Set_AC_Prochot        BIT0
 	#define F_Set_DC_Prochot        BIT1
-#endif
+	#define F_Set_Opt3              BIT2
+	#define F_Set_Opt4              BIT3
+	#define F_Set_Opt7              BIT4
+	#define F_Set_ACok              BIT5
+	#define F_Set_Min_Sys_Volt      BIT6
 
-#ifdef BQ24800
-	#define F_Set_Prochot_OP0       BIT0
-	#define F_Set_Prochot_OP1       BIT1
-	#define F_Set_Min_Sys_Volt		BIT2
-#endif
-
-#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
-#define F_Get_Input_Curr            BIT0
-#define F_Get_Chg_Volt              BIT1
-#define F_Get_Chg_Curr              BIT2
-#ifdef ISL95522
-	#define F_Get_Prochot_Dbc       BIT3
-	#define F_Get_Prochot_Dur       BIT4
+	#define u8SMBus1_Flag8          ECMEM_U8(OEMRAM2+0x46)
+	#define F_Get_Input_Curr		BIT0
+	#define F_Get_Chg_Volt         	BIT1
+	#define F_Get_Chg_Curr			BIT2
+	//#define F_Get_Prochot_Dbc       BIT3
+	//#define F_Get_Prochot_Dur       BIT4
+	#define F_Get_Opt0              BIT4
 	#define F_Get_Opt2              BIT5
 	#define F_Get_Opt1              BIT6
-#endif
 
-#ifdef BQ24800
-	#define F_Get_Charge_OT0        BIT3
-	#define F_Get_Charge_OT1        BIT4
-	#define F_Get_Charge_OT2        BIT5
-	#define F_Get_Charge_OT3        BIT6
-#endif
 
-#define u8SMBus1_Flag9          	ECMEM_U8(OEMRAM2+0x47)
-#ifdef ISL95522
+	#define u8SMBus1_Flag9			ECMEM_U8(OEMRAM2+0x47)
 	#define F_Get_AC_Prochot        BIT0
 	#define F_Get_DC_Prochot        BIT1
+	#define F_Get_Opt3              BIT2
+	#define F_Get_Opt4              BIT3
+	#define F_Get_Opt7              BIT4
+	#define F_Get_ACok              BIT5
+	#define F_Get_Min_Sys_Volt      BIT6
+
+#endif
+
+#ifdef BQ25728
+	#define u8SMBus1_Flag6          	ECMEM_U8(OEMRAM2+0x44)
+	#define F_Set_Input_Curr        	BIT0
+	#define F_Set_Chg_Volt          	BIT1
+	#define F_Set_Chg_Curr	        	BIT2
+	#define F_Set_Charge_OP0			BIT3
+	#define F_Set_Charge_OP1			BIT4
+	#define F_Set_Charge_OP2        	BIT5
+	#define F_Set_Charge_OP3        	BIT6
+	#define F_Set_Charge_OP4        	BIT7
+
+	#define u8SMBus1_Flag7				ECMEM_U8(OEMRAM2+0x45)
+	#define F_Set_Prochot_OP0       	BIT0
+	#define F_Set_Prochot_OP1       	BIT1
+	#define F_Set_Min_Sys_Volt			BIT2
+	#define F_Set_Prochot_STA			BIT3
+	#define F_Set_Charger_STA			BIT4
+	#define F_Set_Input_Curr_H			BIT5
+
+	#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
+	#define F_Get_Input_Curr            BIT0
+	#define F_Get_Chg_Volt              BIT1
+	#define F_Get_Chg_Curr              BIT2
+	#define F_Get_Charge_OP0        	BIT3
+	#define F_Get_Charge_OP1        	BIT4
+	#define F_Get_Charge_OP2        	BIT5
+	#define F_Get_Charge_OP3        	BIT6
+	#define F_Get_Charge_OP4        	BIT7
+
+	#define u8SMBus1_Flag9          	ECMEM_U8(OEMRAM2+0x47)
+	#define F_Get_Prochot_OP0       	BIT0
+	#define F_Get_Prochot_OP1       	BIT1
+	#define F_Get_Min_Sys_Volt			BIT2
+	#define F_Get_Prochot_STA			BIT3
+	#define F_Get_Charger_STA			BIT4
+	#define F_Get_Input_Curr_H			BIT5
+#endif
+
+#ifdef ISL95522
+	#define u8SMBus1_Flag6          	ECMEM_U8(OEMRAM2+0x44)
+	#define F_Set_Input_Curr        	BIT0
+	#define F_Set_Chg_Volt          	BIT1
+	#define F_Set_Chg_Curr	        	BIT2
+	#define F_Set_Prochot_Dbc       	BIT3
+	#define F_Set_Prochot_Dur       	BIT4
+	#define F_Set_Opt2              	BIT5
+	#define F_Set_Opt1              	BIT6
+
+	#define u8SMBus1_Flag7          	ECMEM_U8(OEMRAM2+0x45)
+	#define F_Set_AC_Prochot        	BIT0
+	#define F_Set_DC_Prochot        	BIT1
+
+	#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
+	#define F_Get_Input_Curr            BIT0
+	#define F_Get_Chg_Volt              BIT1
+	#define F_Get_Chg_Curr              BIT2
+	#define F_Get_Prochot_Dbc       	BIT3
+	#define F_Get_Prochot_Dur       	BIT4
+	#define F_Get_Opt2              	BIT5
+	#define F_Get_Opt1              	BIT6
+
+	#define u8SMBus1_Flag9          	ECMEM_U8(OEMRAM2+0x47)
+	#define F_Get_AC_Prochot        	BIT0
+	#define F_Get_DC_Prochot        	BIT1
+
 #endif
 
 #ifdef BQ24800
-	#define F_Get_Prochot_OP0       BIT0
-	#define F_Get_Prochot_OP1       BIT1
-	#define F_Get_Min_Sys_Volt		BIT2
+	#define u8SMBus1_Flag6          	ECMEM_U8(OEMRAM2+0x44)
+	#define F_Set_Input_Curr        	BIT0
+	#define F_Set_Chg_Volt          	BIT1
+	#define F_Set_Chg_Curr	        	BIT2
+
+	#define F_Set_Charge_OT0			BIT3
+	#define F_Set_Charge_OT1			BIT4
+	#define F_Set_Charge_OT2        	BIT5
+	#define F_Set_Charge_OT3        	BIT6
+
+	#define u8SMBus1_Flag7
+	#define F_Set_Prochot_OP0       	BIT0
+	#define F_Set_Prochot_OP1       	BIT1
+	#define F_Set_Min_Sys_Volt			BIT2
+
+	#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
+	#define F_Get_Input_Curr            BIT0
+	#define F_Get_Chg_Volt              BIT1
+	#define F_Get_Chg_Curr              BIT2
+	#define F_Get_Charge_OT0        	BIT3
+	#define F_Get_Charge_OT1        	BIT4
+	#define F_Get_Charge_OT2        	BIT5
+	#define F_Get_Charge_OT3        	BIT6
+
+	#define u8SMBus1_Flag9          	ECMEM_U8(OEMRAM2+0x47)
+	#define F_Get_Prochot_OP0       	BIT0
+	#define F_Get_Prochot_OP1       	BIT1
+	#define F_Get_Min_Sys_Volt			BIT2
 #endif
+
 
 /* SMBUS ch #2 control flag */
 #define u8SMBus2_Flag1          	ECMEM_U8(OEMRAM2+0x48)
@@ -487,8 +568,15 @@ extern UINT8 *Tmp_XPntr1;
 #endif
 //#define u8Core2_Temp            	ECMEM_U8(OEMRAM2+0x8E)
 //#define u8Thermal_Pid      	    ECMEM_U8(OEMRAM2+0x8F)  ///* Thermal IC Product ID */
-/* Free 0x0282 ~ 0x0297 */
-
+/* Free 0x0291 ~ 0x0297 */
+#if HP_US3_KB_SUPPORT
+	#define Control_Byte_status			ECMEM_U8(OEMRAM2+0x90)
+	#define CTRLB_RALT       BIT0
+	#define RALT_7_Make      BIT1
+	#define RALT_8_Make      BIT2
+	#define RALT_BZ_En       BIT4
+	#define US_KB_Support_BR BIT7
+#endif
 /* ### 0x0298 ~ 0x02B7 ###
  * ACPI-EC Notify Variable Location
  */
@@ -524,6 +612,36 @@ typedef struct _SCI_EVT_BUF
 #define u16SBC_Charge_Voltage   	ECMEM_U16(OEMRAM2+0xBC)		/* 0x15 */
 #define u16SBC_Chg_Curr_Last    	ECMEM_U16(OEMRAM2+0xBE)
 
+#ifdef ISL9241
+	//#define u16SBC_Prochot_Dbc      ECMEM_U16(OEMRAM2+0xC4)		// 0x39
+	//#define u16SBC_Prochot_Dur      ECMEM_U16(OEMRAM2+0xC6)		// 0x3A
+	#define u16SBC_Control0         ECMEM_U16(OEMRAM2+0xC4)		// 0x39
+
+	#define u16SBC_Control1         ECMEM_U16(OEMRAM2+0xC8)		// 0x3C
+	#define u16SBC_Control2         ECMEM_U16(OEMRAM2+0xCA)     // 0x3D
+	#define u16SBC_Min_Chg_Volt  	ECMEM_U16(OEMRAM2+0xCC)		// 0x3E
+	#define u16SBC_AC_Prochot       ECMEM_U16(OEMRAM2+0xCE)     // 0x47
+	#define u16SBC_DC_Prochot       ECMEM_U16(OEMRAM2+0xD0)		// 0x48
+
+	#define u16SBC_Control3         ECMEM_U16(OEMRAM2+0xD2)		// 0x4C
+	#define u16SBC_Control4         ECMEM_U16(OEMRAM2+0xD4)     // 0x4E
+	#define u16SBC_Control7  		ECMEM_U16(OEMRAM2+0xD6)		// 0x38
+	#define u16SBC_ACOK       		ECMEM_U16(OEMRAM2+0xD8)     // 0x40
+#endif
+
+#ifdef BQ25728
+	#define u16SBC_CHG_OPTION0      ECMEM_U16(OEMRAM2+0xC0)		/* 0x12 */
+	#define u16SBC_CHG_OPTION1      ECMEM_U16(OEMRAM2+0xC2)		/* 0x30 */
+	#define u16SBC_CHG_OPTION2      ECMEM_U16(OEMRAM2+0xC4)		/* 0x31 */
+	#define u16SBC_CHG_OPTION3      ECMEM_U16(OEMRAM2+0xC6)		/* 0x32 */
+	#define u16SBC_CHG_OPTION4      ECMEM_U16(OEMRAM2+0xC8)		/* 0x36 */
+	#define u16SBC_PHOT_STATUS      ECMEM_U16(OEMRAM2+0xCA)		/* 0x21 */
+	#define u16SBC_PHOT_OPTION0     ECMEM_U16(OEMRAM2+0xD0)		/* 0x33 */
+	#define u16SBC_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xD2)		/* 0x34 */
+	#define u16SBC_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xD4)		/* 0x3E */
+	#define u16SBC_CHG_STA     		ECMEM_U16(OEMRAM2+0xD4)		/* 0x20 */
+#endif
+
 #ifdef ISL95522
 	#define u16SBC_T1               ECMEM_U16(OEMRAM2+0xC0)
 	#define u16SBC_T2               ECMEM_U16(OEMRAM2+0xC2)
@@ -551,6 +669,35 @@ typedef struct _SCI_EVT_BUF
 #define u16SBC_R_Input_Current      ECMEM_U16(OEMRAM2+0xE0)		/* 0x3F */
 #define u16SBC_R_Charge_Current     ECMEM_U16(OEMRAM2+0xE2)		/* 0x14 */
 #define u16SBC_R_Charge_Voltage     ECMEM_U16(OEMRAM2+0xE4)		/* 0x15 */
+
+#ifdef ISL9241
+	//#define u16SBC_R_Prochot_Dbc        ECMEM_U16(OEMRAM2+0xEA)
+	//#define u16SBC_R_Prochot_Dur        ECMEM_U16(OEMRAM2+0xEC)
+	#define u16SBC_R_Control0			ECMEM_U16(OEMRAM2+0xE6)
+	#define u16SBC_R_Control1    	    ECMEM_U16(OEMRAM2+0xE8)
+	#define u16SBC_R_Control2           ECMEM_U16(OEMRAM2+0xEA)
+	#define u16SBC_R_Min_Chg_Volt	    ECMEM_U16(OEMRAM2+0xEC)
+	#define u16SBC_R_AC_Prochot         ECMEM_U16(OEMRAM2+0xEE)
+	#define u16SBC_R_DC_Prochot         ECMEM_U16(OEMRAM2+0xF0)
+
+	#define u16SBC_R_Control3         	ECMEM_U16(OEMRAM2+0xF2)		// 0x4C
+	#define u16SBC_R_Control4         	ECMEM_U16(OEMRAM2+0xF4)     // 0x4E
+	#define u16SBC_R_Control7  			ECMEM_U16(OEMRAM2+0xF8)		// 0x38
+	#define u16SBC_R_ACOK       		ECMEM_U16(OEMRAM2+0xFA)     // 0x40
+#endif
+
+#ifdef BQ25728
+	#define u16SBC_R_CHG_OPTION0      ECMEM_U16(OEMRAM2+0xE6)		/* 0x12 */
+	#define u16SBC_R_CHG_OPTION1      ECMEM_U16(OEMRAM2+0xE8)		/* 0x30 */
+	#define u16SBC_R_CHG_OPTION2      ECMEM_U16(OEMRAM2+0xEA)		/* 0x31 */
+	#define u16SBC_R_CHG_OPTION3      ECMEM_U16(OEMRAM2+0xEC)		/* 0x32 */
+	#define u16SBC_R_CHG_OPTION4      ECMEM_U16(OEMRAM2+0xEE)		/* 0x36 */
+	#define u16SBC_R_PHOT_STATUS      ECMEM_U16(OEMRAM2+0xF0)		/* 0x21 */
+	#define u16SBC_R_PHOT_OPTION0     ECMEM_U16(OEMRAM2+0xF2)		/* 0x33 */
+	#define u16SBC_R_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xF4)		/* 0x34 */
+	#define u16SBC_R_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xF4)		/* 0x3E */
+	#define u16SBC_R_CHG_STA          ECMEM_U16(OEMRAM2+0xD4)		/* 0x20 */
+#endif
 
 #ifdef ISL95522
 	#define u16SBC_R_T1                 ECMEM_U16(OEMRAM2+0xE6)
@@ -1609,7 +1756,16 @@ typedef struct _SYS_AVG_I
 #define u8NVDC_DisCharge_Time   	ECMEM_U8(OEMRAM4+0xB1)
 #define u8NVDC_EnCharger_Time   	ECMEM_U8(OEMRAM4+0xB2)
 #define u8NVDC_Step             	ECMEM_U8(OEMRAM4+0xB3)
-/* Free 0x04B4 ~ 0x04B7 */
+
+#define u8HPSysFlag					ECMEM_U8(OEMRAM4+0xB4)
+#define FullyCharge     			BIT0            // 1: false RSOC stop charge//swelling issue
+#define SysOVPTYP1      			BIT1            // 1: CPU over 99'C
+#define SysOVPTYP2      			BIT2            // 1: thermistor1 over temperature (LID open)
+#define SysOVPTYP3      			BIT3            // 1: thermistor1 over temperature (LID close)
+#define SysVeryHot1     			BIT5            // 1: Set CPU LFM
+#define SysVeryHot2     			BIT6            // 1: Platform enter S4, 90D?
+
+/* Free 0x04B5 ~ 0x04B7 */
 
 /* ### 0x04B8 ~ 0x04BF ###
  * Thermal Control Variable

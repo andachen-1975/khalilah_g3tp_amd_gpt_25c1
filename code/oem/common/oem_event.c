@@ -1169,7 +1169,9 @@ void LID_Close_Qk(void)
 void LID_Close(void)
 {
 	LID_Close_Qk();
+#ifndef SUP_LID_DISABLE
 	LID_CONTROL_Close();
+#endif
 	NUMLED_OFF();
 	CAPLED_OFF();
 	TP_LED_OFF();
@@ -1241,7 +1243,9 @@ void LID_Close(void)
  */
 void LID_Open(void)
 {
+#ifndef SUP_LID_DISABLE
 	LID_CONTROL_Open();
+#endif
 	u8Check_Resume_Ren3 = 0;
 
 	if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode)&&(SystemIsS0)&&(!u8HOST_CS_FLAG))

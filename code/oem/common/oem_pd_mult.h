@@ -162,7 +162,7 @@ typedef struct _T_PD_DATA_
 #define rtSet_PRSwap			BIT7
 
 #define rtSet_Alert				BIT0
-
+#define rtSet_Mod_ID			BIT1	// for Unify PD FW, set mode Id by project device.
 
 
 /*

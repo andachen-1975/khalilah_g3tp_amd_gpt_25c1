@@ -89,6 +89,8 @@
 #if (UCSI_SUPPORT)
 	#define Q_UCSI_CMD_COMPLETE     0x81
 #endif
+#define Q_THERMISTOR_OVT_LIDO       0x83        // thermistor over temperature with LID open status
+#define Q_THERMISTOR_OVT_LIDC       0x84        // thermistor over temperature with LID close status
 #define	Q_OGH_VGA_DSTATE 			0x85
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)

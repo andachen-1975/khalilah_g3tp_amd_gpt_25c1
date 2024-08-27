@@ -597,6 +597,7 @@ void GpuSetDeviceState(void)
 /*
  * Setup GPU D-stae
  */
+#ifndef SEPERATE_POWER_LIMIT
 void SetupGPUDxState(void)
 {
 	switch (u8DPLX)
@@ -767,8 +768,9 @@ void gpu_get_dx_state(void)
 		}
 	}
 }
-#endif
-#endif
+#endif // (0)
+#endif // (SEPERATE_POWER_LIMIT) 
+#endif // (PLATFORM_ID == AMD_PLATFORM)
 
 
 #ifdef AMD_GPU_Power_Control

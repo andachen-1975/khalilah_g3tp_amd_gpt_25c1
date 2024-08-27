@@ -68,8 +68,24 @@ FORCE_SET_POWER_SWITCH				0x08		0x21		0
 SET_TPC_DISCONNECT					0x08		0x23		0
 ACK_POWER_CTRL_REQ					0x08		0x24		0
 SET_BYPASS_SVID						0x08		0x26		0
-SET_BC12							0x08		0x28		0
-SET_SMBUS_DISABLE					0x08		0x29		0
+SET_BBR_CTS							0x08		0x27		0	Add by 3.3.26
+SET_BC12							0x08		0x28		0	Del by 3.3.26
+SET_SMBUS_DISABLE					0x08		0x29		0   Del by 3.3.26
+SET_SYS_PWR_STATE					0x08		0x2B		0
+SET_SYS_PID							0x08		0x2C		0
+SET_TBT_MODE_ENABLE					0x08		0x2D		0
+SET_DP_ALT_MODE_ENABLE				0x08		0x2E		0
+SEND_GET_STATUS						0x08		0xB1		0
+SET_SOURCE_CAPABILITIES_EXT_MSG		0x08		0x30		0
+SET_SINK_CAPABILITIES_EXT_MSG		0x08		0x31		0
+SET_BATTERY_CAPABILITY				0x08		0x32		0
+SET_BATTERY_STAUTS					0x08		0x33		0
+SET_ALERT							0x08		0x35		0
+NOT_SUPPORT							0x08		0x36		0
+SET_POWER_PRESENCE					0x08		0x37		0
+SET_MOD_ID							0x08		0x38		0
+SET_SYS_FUNCTION					0x08		0x39		0
+DATA_RESET							0x08		0xDD		0
 GET_PDO								0x08		0x83		1 + 4*N (N = PDO NUM)
 GET_RDO								0x08		0x84		5
 GET_TPC_RP							0x08		0x85		2
@@ -85,6 +101,15 @@ GET_AMS_STATUS						0x08		0xA2		3
 GET_CSD								0x08		0xF0		2
 GET_BYPASS_SVID						0x08		0xA6		1 + N*2	(N = SVID NUM)
 GET_CURRENT_PARTNER_SRC_PDO			0x08		0xA7		5
+GET_BATTERY_CAP						0x08		0xB2		5
+GET_BATTERY_STATUS					0x08		0xB3		10
+GET_ALERT							0x08		0xB5		4
+GET_IDENTITY_SVDM					0x08		0xB6		VDO NUM *4
+GET_SVID_SVDM						0x08		0xB7		SVID VDO NUM
+GET_POWER_SWITCH_STATE				0x08		0xB8		2
+GET_MOD_ID							0x08		0xB9		1
+GET_SYS_FUNCTION					0x08		0xBA		1
+
 GET_STATUS							0x09		NONE		16
 ACK_CC_CI							0x0A		NONE		0
 PPM_RESET							0x0E		0x01		0
@@ -487,6 +512,12 @@ enum _rt_oem_lpm_set_alert_
 {
 	rt_pd_set_alert_init,
 	rt_pd_set_alert_wait_ping_suscess,
+};
+
+enum _rt_oem_lpm_set_mod_id_
+{
+	rt_pd_set_mod_id_init,
+	rt_pd_set_mod_id_wait_ping_suscess,
 };
 
 typedef struct _decode_typec_vdm_data_
@@ -893,6 +924,15 @@ typedef struct _rt_lpm_set_alert_
 	UINT8 port_num;
 	UINT8 ADO[4];
 }  rt_lpm_set_alert_s;
+
+typedef struct _rt_lpm_set_mod_id_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 mod_id;
+}  rt_lpm_set_mod_id_s;
 
 /*
  * Realtek_Smbus_Slave_Control_Interface_release_V3.2.1_20180413

@@ -855,6 +855,9 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 	SET_MASK(u8SYS_MISC3, lid_factory_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
+#ifdef SUP_LID_DISABLE
+	LID_DISABLE_ON();
+#endif
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
@@ -879,6 +882,9 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 {
 	/* make sure if Enable LID function will send Qevent to notify O.S */
 	CLEAR_MASK(u8SYS_MISC3, lid_factory_mode);
+#ifdef SUP_LID_DISABLE
+	LID_DISABLE_OFF();
+#endif
 
 	if ((SystemIsS0) && (Read_LID()))
 	{

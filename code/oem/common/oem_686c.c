@@ -479,6 +479,9 @@ void PM2_Cmd_70(void)
 	SET_MASK(u8SYS_MISC3, lid_factory_mode);
 	/* Set LID_Conrol to input pin */
 	LID_CONTROL_Open();
+#ifdef SUP_LID_DISABLE
+	LID_DISABLE_ON();
+#endif
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
@@ -502,6 +505,9 @@ void PM2_Cmd_70(void)
 void PM2_Cmd_71(void)
 {
 	CLEAR_MASK(u8SYS_MISC3, lid_factory_mode);
+#ifdef SUP_LID_DISABLE
+	LID_DISABLE_OFF();
+#endif
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
