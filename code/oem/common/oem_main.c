@@ -449,7 +449,7 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 {
 #ifdef AMD_GPU_POWER_CONTROL
 	GPU_Power_Control();
-#endif /* AMD_THERMAL_SUPPORT */
+#endif
 #if (LIGHTING_CONTROL)
 
 	if (SystemIsS0)
@@ -483,32 +483,10 @@ void DelayTask100ms(void)		// [CHECKED]
 	if (SystemIsS0)
 	{
 		SystemPowerInACPlugOut();
-	}
-
 #if (EC_ACPI_ERR13_RETRY)
-
-	if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && SystemIsS0)
-	{
-		if (u8ACPI_DebugTime_Start)
-		{
-			if (u8ACPI_DebugTime_Count < 40)
-			{
-				u8ACPI_DebugTime_Count++;
-				Hook_SCION();
-				WNCKR = 0x00; /* Delay 15.26 us */
-				WNCKR = 0x00; /* Delay 15.26 us */
-				Hook_SCIOFF();
-			}
-			else
-			{
-				u8ACPI_DebugTimeOut_Flag++;
-				u8ACPI_DebugTime_Start = 0;
-				u8ACPI_DebugTime_Count = 0;
-			}
-		}
-	}
-
+		Hook_Acpi_Error_13_WA();
 #endif
+	}
 }
 
 /*

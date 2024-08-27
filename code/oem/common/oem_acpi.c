@@ -2235,5 +2235,36 @@ void Hook_9F_AlertMsg(void)
 	u8FanSpeed_Error_Time = 0;
 }
 
+/*
+ * From ITE capture eSPI waceform experience -
+ * When ACPI Error #13 happen, the host enable burst mode, but not handle
+ * I/O 62/66 task (interrupt but other task) and host not get data over 5 sec
+ * EC workaround is add SCI to host to handle I/O 62/66 every 100ms
+ */
+#if (EC_ACPI_ERR13_RETRY)
+void Hook_Acpi_Error_13_WA(void)
+{
+	if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && SystemIsS0)
+	{
+		if (u8ACPI_DebugTime_Start)
+		{
+			if (u8ACPI_DebugTime_Count < 40)
+			{
+				u8ACPI_DebugTime_Count++;
+				Hook_SCION();
+				WNCKR = 0x00; /* Delay 15.26 us */
+				WNCKR = 0x00; /* Delay 15.26 us */
+				Hook_SCIOFF();
+			}
+			else
+			{
+				u8ACPI_DebugTimeOut_Flag++;
+				u8ACPI_DebugTime_Start = 0;
+				u8ACPI_DebugTime_Count = 0;
+			}
+		}
+	}
+}
+#endif
 /*-----------------------------------------------------------------------------
  * End of OEM_ACPI.C */

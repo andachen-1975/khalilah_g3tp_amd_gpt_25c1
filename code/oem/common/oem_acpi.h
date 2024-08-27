@@ -188,6 +188,10 @@ extern void Hook_F2_DeviceControl(void);
 extern void Hook_F9_BIOSMode(void);
 extern void Hook_56_NV_Status(void);
 
+#if (EC_ACPI_ERR13_RETRY)
+	extern void Hook_Acpi_Error_13_WA(void);
+#endif
+
 #if (MMIO_ECRAM_SUPPORT)
 	extern void Handle_MM_ECRAM(void);
 #endif
