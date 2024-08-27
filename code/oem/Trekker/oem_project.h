@@ -22,7 +22,7 @@
 #define ENVY_ARL_UMA				2
 #define ENVY_RPL					3
 
-#define Platform_Sel				3
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -685,7 +685,7 @@
 #define SUP_KB_LED_PWR
 #define SUP_LID_DISABLE		// ("LID_Disable" substitute "EMU_LID")
 #define SUP_FN_AUTO
-//#define SEPERATE_POWER_LIMIT
+#define SEPARATE_POWER_LIMIT
 #define SUP_HW_VC_CH
 
 //-----------------------------------------------------------------------------

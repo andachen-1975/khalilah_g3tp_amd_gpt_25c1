@@ -1156,7 +1156,7 @@ void PECI_ACTurboControlAlgorithm(void)
 	}
 }
 
-#ifndef SEPERATE_POWER_LIMIT
+#ifndef SEPARATE_POWER_LIMIT
 
 const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
@@ -1316,7 +1316,7 @@ void TDP_DefaultSetting(void)
 		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
 	}
 }
-#endif // (Seperate_Power_Limit)
+
 
 void SetCPUPLxSetting(void)
 {
@@ -1373,6 +1373,8 @@ void SetCPUPLxSetting(void)
 		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
 	}
 }
+
+#endif // (SEPARATE_POWER_LIMIT)
 
 //Compare PL1,PL2,PL4 which watts is lowest
 void SetPL1PL2PL4_Buffer(void)
@@ -2447,7 +2449,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		CLEAR_MASK(u8GPU_Prochot_Cause, GPU_OCP_Peak);
 	}
 
-#ifdef SEPERATE_POWER_LIMIT
+#ifdef SEPARATE_POWER_LIMIT
 	Set_PLx_OCP_Buff();
 #else
 
@@ -2502,7 +2504,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (35*8);
 	}
 
-#endif // (#ifndef SEPERATE_POWER_LIMIT)
+#endif // (#ifndef SEPARATE_POWER_LIMIT)
 	SetPL1PL2PL4_Buffer();
 	u8DPL1_Debounce_Count = 3;//Set DPL1 Debounce time ,time base 500ms
 }

@@ -14,7 +14,7 @@
 #include "oem_include.h"
 
 
-#ifdef Seperate_Power_Limit
+#ifdef SEPARATE_POWER_LIMIT
 
 const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {

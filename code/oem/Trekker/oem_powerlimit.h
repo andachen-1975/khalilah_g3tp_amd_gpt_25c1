@@ -12,7 +12,7 @@
 #define OEM_POWERLIMIT_H
 
 
-
+#define DPLX_MAX_PSTATE					0x06
 
 
 
