@@ -764,8 +764,39 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 #endif
 }
 
+/*
+ * According HP spec "HPQ_Consumer_Smart_Adapter_ID_Detection_Specification_Rev_0.6(official)"
+ *
+ *  3.4.Small Smart Adapter Range
+ *
+ * Platform and small smart adapter with this combination is able to charge battery
+ * in power off (S4/ S5) and sleep (S3) mode, but power on notebook from battery
+ * pack when original notebook is off.
+ * 
+ */
 UINT8 CheckSystemAdpTooSmall(void)
 {
+#if (HP_GAMING_MODEL)
+
+	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
+	{
+		if ((u8Adapter_Id == ADP_Oths1) || (u8Adapter_Id == ADP_Oths))
+		{
+			return 0;
+		}
+		else
+		{
+			if ((SystemIsS3) || (SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
+			{
+				return 0;
+			}
+			else
+			{
+				return 1;
+			}
+		}
+	}
+#else
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
 
@@ -877,7 +908,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 		}
 	}
 
-	return 0;
+
 #else
 
 	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
@@ -885,7 +916,8 @@ UINT8 CheckSystemAdpTooSmall(void)
 		return 1;
 	}
 
-	return 0;
 #endif
+#endif /* end of (HP_GAMING_MODEL)*/
+	return 0;
 }
 
