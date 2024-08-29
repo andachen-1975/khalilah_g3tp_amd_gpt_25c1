@@ -444,7 +444,7 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-void PF_SSD_ON(void)
+UINT8 PF_SSD_ON(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
 
@@ -487,6 +487,7 @@ void PF_SSD_ON(void)
 	}
 
 #endif
+	return 1;
 }
 
 /*
@@ -495,7 +496,6 @@ void PF_SSD_ON(void)
 UINT8 S0_Dev_Pwr_On(void)
 {
 	OVDD_EN_ON();
-	PF_SSD_ON();
 #if (EC_USB_CHARGER)
 	OEM_USBPS_CONTROL(USBMode_CDP);
 #endif	/*(EC_USB_CHARGER) */
@@ -1162,6 +1162,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
+	{ PF_SSD_ON,				10,		0,	},
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	0,      0,  },
