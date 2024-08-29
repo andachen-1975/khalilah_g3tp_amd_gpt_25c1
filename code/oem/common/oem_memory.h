@@ -4185,6 +4185,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8EC_SMBusFlag2				ECMEM_U8(OEMRAM12+0x91)
 #define u8EC_SMBusFlag3				ECMEM_U8(OEMRAM12+0x92)
 #define u8EC_SMBusFlag4				ECMEM_U8(OEMRAM12+0x93)
+#define u8EC_SMBusFlag5				ECMEM_U8(OEMRAM12+0x94)
 #define DB_S    BIT0
 #define DB_R    BIT1
 #define DB_RB   BIT2

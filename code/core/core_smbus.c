@@ -34,18 +34,18 @@ const sSMBus asSMBus[] =
 		&HOCTL_D, &TRASLA_D, &HOCMD_D, &HOSTA_D, &D0REG_D, &D1REG_D, &HOBDB_D,
 		&IER0, &ISR0, Int_SMBUS3, &PECERC_D
 	},
-#ifdef SMBUS4_SUPPORT
+	//#ifdef SMBUS4_SUPPORT
 	{
 		&HOCTL_E, &TRASLA_E, &HOCMD_E, &HOSTA_E, &D0REG_E, &D1REG_E, &HOBDB_E,
 		&IER20, &ISR20, Int_SMBUS4, &PECERC_E
 	},
-#endif
-#ifdef SMBUS5_SUPPORT
+	//#endif
+	//#ifdef SMBUS5_SUPPORT
 	{
 		&HOCTL_F, &TRASLA_F, &HOCMD_F, &HOSTA_F, &D0REG_F, &D1REG_F, &HOBDB_F,
 		&IER20, &ISR20, Int_SMBUS5, &PECERC_E
 	},
-#endif
+	//#endif
 
 };
 
@@ -65,18 +65,18 @@ const sResetSMBusS asResetSMBusS[] =
 		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF, (BIT6 + BIT7),
 		&SMBus3RecoverCunt
 	},
-#ifdef SMBUS4_SUPPORT
+	//#ifdef SMBUS4_SUPPORT
 	{
 		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH, (BIT1 + BIT2),
 		&SMBus4RecoverCunt
 	},
-#endif
-#ifdef SMBUS5_SUPPORT
+	//#endif
+	//#ifdef SMBUS5_SUPPORT
 	{
 		&HOSTA_E, &HOCTL2_E, &SMBPCTL_E, &GPCRE0, &GPCRE7, &GPDRE, (BIT1 + BIT7),
 		&SMBus5RecoverCunt
 	},
-#endif
+	//#endif
 };
 #endif
 
@@ -1005,13 +1005,13 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	/* Pre-set smbus interface can be used */
 	checksmbus = SMBus_CanUse;
 #ifndef SMBUS4_SUPPORT
-	
+
 	if (channel==SMbusCh4)
 	{
 		checksmbus = SMBus_CanNotUse;			// Interface can't be used
 		return (checksmbus);					// return result
 	}
-	
+
 #endif
 #ifndef SMBUS5_SUPPORT
 
