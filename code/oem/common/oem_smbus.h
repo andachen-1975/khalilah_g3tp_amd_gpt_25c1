@@ -15,7 +15,7 @@
 /*-----------------------------------------------------------------------------
  * Parameter & Label Process Definition
  *---------------------------------------------------------------------------*/
-#define TotalSMBusChannel   4
+#define TotalSMBusChannel   5
 #define ACK_Done            0x33
 #define ACK_Error           0x44
 #define ACK_Start           0xFF
