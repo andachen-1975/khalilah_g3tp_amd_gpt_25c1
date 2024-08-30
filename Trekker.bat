@@ -1,1 +1,1 @@
-build Trekker all
+build_s Trekker all

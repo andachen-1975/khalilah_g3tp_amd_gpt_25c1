@@ -705,14 +705,14 @@ const SMBUS_COMMAND_SET SMBUS_CH4_DBG_TB[] =
 const SMBUS_COMMAND_SET SMBUS_CH5_DBG_TB[] =
 {
 	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
-	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadByte, 	0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
-	{ Cmd_WriteBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag5, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadByte, 	0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
+	{ Cmd_WriteBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag4, Hook_SMB5Debug, Error_SMB5Debug,	 0x00},
 
 };
 #endif
@@ -906,8 +906,6 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 	const SMBUS_CHANNEL_TB_LIST *smb_ch_tb;
 	*type = unknow_tb;
 	smb_table_size = 0;
-	smb_ch_tb = NULL;
-	list_size = 0;
 
 	if (channel == SMbusCh1)
 	{
@@ -948,9 +946,9 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 #endif
 	}
 
-	if ((smb_table_size==0)||(list_size==0)||(smb_ch_tb==NULL)||(index>=smb_table_size))
+	if (index>=smb_table_size)
 	{
-		return NULL;
+		return 0;
 	}
 
 	j = smb_ch_tb[0].tbsize ;
@@ -978,7 +976,7 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 		}
 	}
 
-	return NULL;
+	return 0;
 }
 
 
@@ -1283,14 +1281,16 @@ void service_smbus(void)
 		//service_smbus4();
 	}
 
+#ifdef SMBUS5_SUPPORT
+
 	if (u8Service_SMBus5==SMBus_NeedService)
 	{
 		u8Service_SMBus5=SMBus_ClearService;
-#ifdef SMBUS5_SUPPORT
 		service_smbusX(SMbusCh5);
-#endif
-		//service_smbus5();
+		//service_smbus4();
 	}
+
+#endif
 }
 
 //----------------------------------------------------------------------------
@@ -1332,9 +1332,6 @@ void SMBusCenterSelection(UINT8 channel)
 				i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
 				CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
 				i2c_cmd_tb_ptr->errorfunc();
-			}
-			else
-			{
 			}
 
 			*SMBUS_CTRL_TBL[channel].inusing = 0x00;
@@ -1633,25 +1630,7 @@ void SMBusCenterSelection(UINT8 channel)
 //----------------------------------------------------------------------------
 void SMBusCenter(void)
 {
-	u8SMBus_Select++;
-#ifndef SMBUS4_SUPPORT
-
-	if (u8SMBus_Select==SMbusCh4)
-	{
-		u8SMBus_Select++;
-	}
-
-#endif
-#ifndef SMBUS5_SUPPORT
-
-	if (u8SMBus_Select==SMbusCh5)
-	{
-		u8SMBus_Select++;
-	}
-
-#endif
-
-	if (u8SMBus_Select >= TotalSMBusChannel)
+	if (++u8SMBus_Select >= TotalSMBusChannel)
 	{
 		u8SMBus_Select=0x00;
 	}

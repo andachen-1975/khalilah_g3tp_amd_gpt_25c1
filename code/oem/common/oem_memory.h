@@ -367,7 +367,7 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Set_Charge_OT2        	BIT5
 	#define F_Set_Charge_OT3        	BIT6
 
-	#define u8SMBus1_Flag7				ECMEM_U8(OEMRAM2+0x45)
+	#define u8SMBus1_Flag7
 	#define F_Set_Prochot_OP0       	BIT0
 	#define F_Set_Prochot_OP1       	BIT1
 	#define F_Set_Min_Sys_Volt			BIT2
@@ -4185,7 +4185,6 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8EC_SMBusFlag2				ECMEM_U8(OEMRAM12+0x91)
 #define u8EC_SMBusFlag3				ECMEM_U8(OEMRAM12+0x92)
 #define u8EC_SMBusFlag4				ECMEM_U8(OEMRAM12+0x93)
-#define u8EC_SMBusFlag5				ECMEM_U8(OEMRAM12+0x94)
 #define DB_S    BIT0
 #define DB_R    BIT1
 #define DB_RB   BIT2

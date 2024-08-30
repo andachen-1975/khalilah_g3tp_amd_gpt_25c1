@@ -40,7 +40,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7J";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/07";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/29";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -57,7 +57,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JA";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/07";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/29";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -65,7 +65,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "8301M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "830001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "830000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else	//if (PROJECT_PLATFORM == ENVY_RPL)
@@ -74,7 +74,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JB";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/07";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/08/29";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -82,7 +82,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "82001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "820001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "820000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

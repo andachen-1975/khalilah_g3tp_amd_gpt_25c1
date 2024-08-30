@@ -1799,29 +1799,47 @@ void Hook_35_GPUFanRPM(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 void Hook_29_PL1_SPL(void)
 {
+#if (HP_GAMING_MODEL)
+	apml_WACnt1=2;
+#else
+
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
 		apml_WACnt1=2;
 	}
+
+#endif
 }
 
 void Hook_2A_PL2_sPPT(void)
 {
+#if (HP_GAMING_MODEL)
+	apml_WACnt1=2;
+#else
+
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
 		apml_WACnt1=2;
 	}
+
+#endif
 }
 
 void Hook_2B_PL4_fPPT(void)
 {
+#if (HP_GAMING_MODEL)
+	apml_WACnt1=2;
+#else
+
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
 		apml_WACnt1=2;
 	}
+
+#endif
 }
 #else
 void Hook_29_PL1_SPL(void)
@@ -1881,22 +1899,17 @@ void Hook_2B_PL4_fPPT(void)
 #endif
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (HP_GAMING_MODEL)
 void Hook_37_PL1_SPL(void)
 {
-	apml_WACnt1=2;
 }
 
 void Hook_38_PL2_sPPT(void)
 {
-	apml_WACnt1=2;
 }
 
 void Hook_39_PL4_fPPT(void)
 {
-	apml_WACnt1=2;
 }
-#endif 	/* end of HP_GAMING_MODEL (OGH Gamming) */
 #else
 void Hook_37_PL1_SPL(void)
 {
@@ -2235,36 +2248,5 @@ void Hook_9F_AlertMsg(void)
 	u8FanSpeed_Error_Time = 0;
 }
 
-/*
- * From ITE capture eSPI waceform experience -
- * When ACPI Error #13 happen, the host enable burst mode, but not handle
- * I/O 62/66 task (interrupt but other task) and host not get data over 5 sec
- * EC workaround is add SCI to host to handle I/O 62/66 every 100ms
- */
-#if (EC_ACPI_ERR13_RETRY)
-void Hook_Acpi_Error_13_WA(void)
-{
-	if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && SystemIsS0)
-	{
-		if (u8ACPI_DebugTime_Start)
-		{
-			if (u8ACPI_DebugTime_Count < 40)
-			{
-				u8ACPI_DebugTime_Count++;
-				Hook_SCION();
-				WNCKR = 0x00; /* Delay 15.26 us */
-				WNCKR = 0x00; /* Delay 15.26 us */
-				Hook_SCIOFF();
-			}
-			else
-			{
-				u8ACPI_DebugTimeOut_Flag++;
-				u8ACPI_DebugTime_Start = 0;
-				u8ACPI_DebugTime_Count = 0;
-			}
-		}
-	}
-}
-#endif
 /*-----------------------------------------------------------------------------
  * End of OEM_ACPI.C */
