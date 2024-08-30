@@ -367,7 +367,7 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Set_Charge_OT2        	BIT5
 	#define F_Set_Charge_OT3        	BIT6
 
-	#define u8SMBus1_Flag7
+	#define u8SMBus1_Flag7				ECMEM_U8(OEMRAM2+0x45)
 	#define F_Set_Prochot_OP0       	BIT0
 	#define F_Set_Prochot_OP1       	BIT1
 	#define F_Set_Min_Sys_Volt			BIT2

@@ -904,6 +904,10 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 	UINT8 smb_table_size;
 	UINT8 list_size;
 	const SMBUS_CHANNEL_TB_LIST *smb_ch_tb;
+	*type = unknow_tb;
+	smb_table_size = 0;
+	smb_ch_tb = NULL;
+	list_size = 0;
 
 	if (channel == SMbusCh1)
 	{
