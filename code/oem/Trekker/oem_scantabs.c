@@ -160,14 +160,14 @@ const UINT8 Ext_Keyboard_Tables[] =
 const UINT8 Ext_Keyboard_BZ_Tables[] =
 {
 	//16   17   18          // 19X8 Scan Table
-	0xED,0x6C,/*q*/0x00,
-	0x7C,0x75,/*w*/0x00,
-	0x7B,0x7D,/*e*/0x00,
-	0x74,0xF7,/*r*/0x00,
-	0x71,0x7A,/*a*/0x00,
-	0x73,0x72,/*s*/0x00,
-	0x6B,0x69,/*d*/0x00,
-	0x70,0x81,/*f*/0x00,
+	0xED,0x6C,/*q*/0x15,
+	0x7C,0x75,/*w*/0x1D,
+	0x7B,0x7D,/*e*/0x24,
+	0x74,0xF6,/*r*/0x2D,
+	0x71,0x7A,/*a*/0x1C,
+	0x73,0x72,/*s*/0x1B,
+	0x6B,0x69,/*d*/0x23,
+	0x70,0x81,/*f*/0x2B,
 };
 #endif
 
@@ -1372,7 +1372,7 @@ void HotKey_Fn_Insert(UINT8 event)
 #if (HP_US3_KB_SUPPORT)
 void HotKey_Fn_Key45(UINT8 event)
 {
-	if (event==MAKE_EVENT)
+	if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
 	{
 		if (check_keyscan_buffer_enough())
 			// RALT Break
@@ -1906,7 +1906,7 @@ const UINT8 ss2_BC[] =
 const UINT8 ss2_BD[] =
 {
 	0x3D,
-	0xE4,   // Key 45
+	0xE7,   // Key 45
 };
 
 const UINT8 ss2_BE[] =
@@ -2196,10 +2196,10 @@ const A2_TABLE sskey2_A2_table[] =
 	{0x00, ss2_BD },    /* index = 21h */   // 0xBD
 	{0x00, ss2_BE },    /* index = 22h */   // 0xBE
 #endif
-	{0x04, ss2_BF },    /* index = 23h */   // 0xBF
+	{0x04, ss2_BF },    /* index = 23h */   // 0xBF (ALT + 53)
 
-	{0x04, ss2_C0 },    /* index = 24h */   // 0xC0
-	{0x20, ss2_C1 },    /* index = 25h */   // 0xC1
+	{0x04, ss2_C0 },    /* index = 24h */   // 0xC0 (ALT + 54)
+	{0x20, ss2_C1 },    /* index = 25h */   // 0xC1 (Copilot)
 	{0x20, ss2_C2 },    /* index = 26h */   // 0xC2
 	{0x20, ss2_C3 },    /* index = 27h */   // 0xC3
 	{0x20, ss2_C4 },    /* index = 28h */   // 0xC4
@@ -2371,7 +2371,7 @@ const UINT8 sskey3_80_table[] =
 	0x41, DO_E0_PREFIX_CODE,            // Euro Sign        [C4h]
 	0x49, DO_E0_PREFIX_CODE,            // Dollar Sign      [C5h]
 #if (HP_US3_KB_SUPPORT)
-	0x02, DO_SPECIAL_CODE,              // BZ- Shift+key45	[C6h]
+	0x03, DO_SPECIAL_CODE,              // BZ- Shift+key45	[C6h]
 #else
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C6h]
 #endif
@@ -2536,7 +2536,7 @@ void Hook_Setup_Scanner_Pntr(void)
 
 #if (HP_US3_KB_SUPPORT)
 
-	if (u8KB_ID == 0x05)
+	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
 	{
 		Extendkey_Table_Pntr = &Ext_Keyboard_BZ_Tables[0];	// BZ keyboard (US3)
 	}
@@ -2644,40 +2644,40 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 	//BYTE BR_Flag = 0;
 
 	//if(IS_MASK_SET(Control_Byte_status, US_KB_Support_BR)) // For BR specail key 7 & 8
-	if ((u8KB_ID == 0x05) || (u8KB_ID == 0x09))
+	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
 	{
 		if (p_event == MAKE_EVENT)
 		{
-			Control_Byte_status |= BIT(p_table_entry-0xBD+1); // RALT_7_Make OR RALT_8_Make
+			uControl_Flag |= BIT(p_table_entry-0xBD+1); // RALT_7_Make OR RALT_8_Make
 		}
 		else if ((p_event == BREAK_EVENT))
 		{
-			Control_Byte_status &= ~(BIT(p_table_entry-0xBD+1)); // RALT_7_Make OR RALT_8_Make
+			uControl_Flag &= ~(BIT(p_table_entry-0xBD+1)); // RALT_7_Make OR RALT_8_Make
 		}
 
 		if (p_event == MAKE_EVENT)
 		{
-			if (IS_MASK_SET(Control_Byte_status,CTRLB_RALT)
-					&& IS_MASK_SET(Control_Byte_status,(RALT_7_Make + RALT_8_Make)))
+			if (IS_MASK_SET(uControl_Flag,CTRLB_RALT)
+					&& IS_MASK_SET(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 			{
-				SET_MASK(Control_Byte_status,RALT_BZ_En);
+				SET_MASK(uControl_Flag,RALT_BZ_En);
 				return 1;
 			}
 		}
 		else if (p_event == REPEAT_EVENT)
 		{
-			if (IS_MASK_SET(Control_Byte_status,RALT_BZ_En))
+			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
 				return 1;
 			}
 		}
 		else if (p_event == BREAK_EVENT)
 		{
-			if (IS_MASK_SET(Control_Byte_status,RALT_BZ_En))
+			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
-				if (IS_MASK_CLEAR(Control_Byte_status,(RALT_7_Make + RALT_8_Make)))
+				if (IS_MASK_CLEAR(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 				{
-					CLEAR_MASK(Control_Byte_status,RALT_BZ_En);
+					CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 				}
 
 				return 1;
@@ -2686,12 +2686,12 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 	}
 	else
 	{
-		if (IS_MASK_SET(Control_Byte_status,RALT_BZ_En)
-				&& IS_MASK_SET(Control_Byte_status,RALT_7_Make+RALT_8_Make))
+		if (IS_MASK_SET(uControl_Flag,RALT_BZ_En)
+				&& IS_MASK_SET(uControl_Flag,RALT_7_Make+RALT_8_Make))
 		{
-			CLEAR_MASK(Control_Byte_status,RALT_BZ_En);
-			CLEAR_MASK(Control_Byte_status,RALT_7_Make);
-			CLEAR_MASK(Control_Byte_status,RALT_8_Make);
+			CLEAR_MASK(uControl_Flag,RALT_BZ_En);
+			CLEAR_MASK(uControl_Flag,RALT_7_Make);
+			CLEAR_MASK(uControl_Flag,RALT_8_Make);
 			return 1;
 		}
 	}
