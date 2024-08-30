@@ -503,7 +503,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
 		u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
 	}
-	
+
 	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_fan_fullon))
 	{
 #if (PROJECT_PLATFORM==ENVY_ARL_DIS)
@@ -1939,6 +1939,10 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 				uCPU_Temp_Data.bCPU_16S_Temp=(UINT8)((wTemp1 >> 1));
 			}
 
+#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
+			/* compare 16s/8s average temperature!! */
+			u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
+#endif
 			uCPU_Temp_Data.CPU_Temp_32s_Index++;
 
 			if (uCPU_Temp_Data.CPU_Temp_32s_Index >= 4)
@@ -1963,8 +1967,10 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 					uCPU_Temp_Data.bCPU_64S_Temp = (UINT8)(wTemp1 >> 1);
 				}
 
+#ifndef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
 				/* compare 32s/8s average temperature!! */
 				u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
+#endif
 			}
 		}
 	}

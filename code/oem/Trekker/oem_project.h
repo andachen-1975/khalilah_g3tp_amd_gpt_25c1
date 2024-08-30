@@ -48,6 +48,18 @@
 #endif
 
 /****************************************************************************
+ *  PROJECT Special function (Setting) define
+*****************************************************************************/
+// G7J, G7JA, G7JB
+#define SUP_5VSTB_RST
+#define SUP_KB_LED_PWR
+#define SUP_LID_DISABLE			// ("LID_Disable" substitute "EMU_LID")
+#define SUP_FN_AUTO
+#define SEPARATE_POWER_LIMIT
+#define SUP_HW_VC_CH
+#define SUP_CPUT_AVG_CHANGE		// For HP & Thermal define > to 16s/8s (Rising/Falling).
+
+/****************************************************************************
  *
  *
  *  PROJECT CONFIG
@@ -680,13 +692,6 @@
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
 
 
-// G7J, G7JA, G7JB
-#define SUP_5VSTB_RST
-#define SUP_KB_LED_PWR
-#define SUP_LID_DISABLE		// ("LID_Disable" substitute "EMU_LID")
-#define SUP_FN_AUTO
-#define SEPARATE_POWER_LIMIT
-#define SUP_HW_VC_CH
 
 //-----------------------------------------------------------------------------
 // WORK AROUND
