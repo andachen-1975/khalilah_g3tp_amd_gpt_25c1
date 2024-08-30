@@ -700,7 +700,7 @@
 
  ****************************************************************************/
 
-#define UART_DEBUG
+//#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE
