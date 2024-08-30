@@ -503,6 +503,18 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
 		u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
 	}
+	
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,bios_fan_fullon))
+	{
+#if (PROJECT_PLATFORM==ENVY_ARL_DIS)
+		u8Fan1_VGATbl_RPM = Fan_FlashBIOS_RPM1_DIS;
+		u8Fan2_VGATbl_RPM = Fan_FlashBIOS_RPM2_DIS;
+#else	//(PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL)
+		u8Fan1_VGATbl_RPM = Fan_FlashBIOS_RPM1_UMA;
+		u8Fan2_VGATbl_RPM = Fan_FlashBIOS_RPM2_UMA;
+#endif
+		return;
+	}
 }
 
 /*
