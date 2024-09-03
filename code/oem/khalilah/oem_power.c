@@ -602,11 +602,10 @@ UINT8 PF_USB_OFF(void)
 		}
 		else
 		{
-#if (EC_USB_CHARGER)
 			/* DC Mode */
-#ifdef WA_USB_CHARGER_PWR
-			//USB_PWR_ON();
-#endif
+			//USB_PWR_ON();					/* For TYPE-A Non USB Charge */
+			USB_PWR_OFF();
+#if (EC_USB_CHARGER)
 
 			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 			{
@@ -619,9 +618,6 @@ UINT8 PF_USB_OFF(void)
 
 #else
 			/* Non-USB charge function!! */
-#ifdef WA_USB_CHARGER_PWR
-			USB_PWR_OFF();
-#endif
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -635,9 +631,7 @@ UINT8 PF_USB_OFF(void)
 	else	// OS enter S4/S5
 	{
 		/* For TYPE-A Non USB Charge port */
-#ifndef WA_USB_CHARGER_PWR
 		USB_PWR_OFF();
-#endif
 #if (!EC_USB_CHARGER)
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -4100,9 +4094,6 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_ON();
-#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
@@ -4116,9 +4107,6 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_OFF)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_OFF();
-#endif
 		TYPEA_CHG_OFF();
 		TYPEA_CHG_HI_OFF();
 		USBCTRL2_OFF();
@@ -4132,9 +4120,6 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_ON();
-#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_OFF();
@@ -4148,9 +4133,6 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_ON();
-#endif
 		TYPEA_CHG_ON();
 		TYPEA_CHG_HI_ON();
 		USBCTRL2_ON();
@@ -4166,9 +4148,6 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_ON();
-#endif
 		USBCTRL2_ON();
 		TYPEA_SEL_HI();	// ILIM_SEL as Low
 	}
@@ -4294,14 +4273,8 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (!Read_S55V())
 					{
-#ifdef WA_USB_CHARGER_PWR
-						USB_PWR_OFF();
-#endif
 						S55V_ON();
 						DelayXms(5);
-#ifdef WA_USB_CHARGER_PWR
-						USB_PWR_ON();
-#endif
 					}
 
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -4324,14 +4297,8 @@ void OEM_MonitorUSBPS(void)
 					{
 						if (!Read_S55V())
 						{
-#ifdef WA_USB_CHARGER_PWR
-							USB_PWR_OFF();
-#endif
 							S55V_ON();
 							DelayXms(5);
-#ifdef WA_USB_CHARGER_PWR
-							USB_PWR_ON();
-#endif
 						}
 
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);

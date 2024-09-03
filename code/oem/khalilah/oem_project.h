@@ -610,7 +610,6 @@
 #endif
 
 #define CC_LOGIC_SUPPORT				FALSE		// Ture : support CC logic (TPS25810, TypeC DFT controller)
-#define WA_USB_CHARGER_PWR							// define for DB, EE will fix on SI
 
 //-----------------------------------------------------------------------------
 // Barrel Adapter
