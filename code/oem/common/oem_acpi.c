@@ -2068,7 +2068,8 @@ void Hook_68_PDHiResMode(void)
 #if (TYPEC_PD_TYPE & TI_PD)
 
 	case TI_PD:
-		TiSetPDAltModeHighResolutionMode();
+		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
+		//TiSetPDAltModeHighResolutionMode();
 		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
@@ -2077,6 +2078,7 @@ void Hook_68_PDHiResMode(void)
 		/*
 		 * F10 HI_RES, wait PD FW-v2.14 or later then this fuction workable.
 		 */
+		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 		//	IfxSetPDAltModeHighResolutionMode();
 		break;
 #endif
