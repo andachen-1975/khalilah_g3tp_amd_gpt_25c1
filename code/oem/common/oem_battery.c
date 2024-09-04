@@ -72,10 +72,6 @@ void ConfigBATIn(void)
 		/* read battery information from SMBus, per 100ms */
 		ReadBatteryInformation();
 	}
-#if (HP_BLT_SUPPORT)
-	/* check LTemp status if plug in battery!! */
-	BatLowTempBehavior();
-#endif
 }
 
 /*
@@ -895,6 +891,10 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 			BatIdentifyDoneMethod();
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
 			CheckBatteryCounterfeit();
+#endif
+#if (HP_BLT_SUPPORT)
+			/* check LTemp status if battery data is vaild!! */
+			BatLowTempBehavior();
 #endif
 			u8BAT1_Id_Read_Step = BAT_ID_READ_DONE;
 		}
