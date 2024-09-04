@@ -513,7 +513,7 @@
 	#define AC_GAIN             	20      /* for define AC GAIN */
 	#define DC_GAIN             	16      /* for define DC GAIN */
 
-	#define VOLT_WUCHG_4S 	 		17400
+	#define VOLT_WUCHG_4S 	 		17600
 	//define VOLT_WUCHG_3S 	 		13050
 	#define VOLT_WUCHG_3S 	 		13296
 	#define VOLT_WUCHG_2S 	 		8700

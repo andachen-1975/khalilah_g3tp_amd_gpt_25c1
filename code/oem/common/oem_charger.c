@@ -67,7 +67,15 @@ void CheckWakeupChargeTimeout(void)		// [CHECKED]
  */
 void WakeUpChargeBattery(void)		// [CHECKED]
 {
-	u16SBC_Charge_Voltage = VOLT_WUCHG;
+	if (u8BAT1_Cell == 4)
+	{
+		u16SBC_Charge_Voltage = VOLT_WUCHG_4S;
+	}
+	else
+	{
+		u16SBC_Charge_Voltage = VOLT_WUCHG_3S;
+	}
+
 	u16SBC_Charge_Current = CURR_WUCHG;
 #ifdef BQ24800	// NEED TO CHECK 0617
 

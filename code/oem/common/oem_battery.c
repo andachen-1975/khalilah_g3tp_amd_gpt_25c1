@@ -121,6 +121,10 @@ void ConfigBATOut(void)
 	u16BAT1_Rate = 0;
 	u8BAT1_RATE_L = 0;
 	u8BAT1_RATE_H = 0;
+	/* reset battery voltage */
+	u16BAT1_Volt = 0;
+	u8BAT1_VOLT_L = 0;
+	u8BAT1_VOLT_H = 0;
 	/* clear battery RSOC */
 	u8BAT1_RSOC = 0;
 	u8BAT1_FAIL_ID=0;
@@ -132,7 +136,9 @@ void ConfigBATOut(void)
 	/* exit debug mode */
 	u8BAT1_MISC &= 0xE1;
 	/* WMICHG */
-	u8WMI_CHARGE_MODE=0x80;
+	u8WMI_CHARGE_MODE = 0x80;
+	/* clear battery cell */
+	u8BAT1_Cell = 0;
 	ResetSMBInfoBuff();
 }
 
