@@ -302,13 +302,13 @@ void PMC3_Cmd_E0(void)
 
 void PMC3_Cmd_E1(void)
 {
-	PM3DO = nVidia_data;
+	PM3DO = u8NV_data;
 }
 
 
 void PMC3_Cmd_E0Data(void)
 {
-	nVidia_data = PM3Data;
+	u8NV_data = PM3Data;
 }
 
 #endif
@@ -549,7 +549,7 @@ void Hook_PMC4CmdPort(BYTE PMCmd)
 	else if (PMCmd == 0xE1)
 	{
 		//return NV data
-		PMC4Output(nVidia_data);
+		PMC4Output(u8NV_data);
 	}
 }
 
@@ -560,7 +560,7 @@ void Hook_PMC4DatPort(BYTE PMData)
 {
 	if (PM4Cmd == 0xE0)
 	{
-		nVidia_data = PMData;
+		u8NV_data = PMData;
 	}
 }
 

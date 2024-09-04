@@ -4070,7 +4070,8 @@ typedef struct _GPU_AVG_Temp_Data
 #define	u8Thmister_Hot_Cnt	    	ECMEM_U8(OEMRAM11+0xE8)
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
 #define u8CPU_Prochot_Count	    	ECMEM_U8(OEMRAM11+0xEA)
-/* Free 0x11EB ~ 0x11EF */
+#define u8NV_data					ECMEM_U8(OEMRAM11+0xEB)
+/* Free 0x11EC ~ 0x11EF */
 //#define u8Thermister_PL1_Time	    ECMEM_U8(OEMRAM11+0xEA)
 //#define SysThermalErrCnt			ECMEM_U8(OEMRAM11+0x63)
 //#define u8HotS4_Dbg				ECMEM_U8(OEMRAM11+0xBD)
