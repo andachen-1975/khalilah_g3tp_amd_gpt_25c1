@@ -335,8 +335,9 @@ const sECRamSS  asECRamSS[] =
 #ifdef HP_LID_AUTO_WAKE_24C2
 	{&u8SYSTEM_STATUS,           	Hook_5D_LidAutoResume           },
 #endif
-
-
+#if (HP_BAT_CARE_SUPPORT)
+	{&u8OGH_STATUS,					Hook_51_HP_BHM					},
+#endif
 };
 
 /*
@@ -1944,6 +1945,33 @@ void Hook_50_PlatformControl(void)
 	{
 	}
 }
+
+#if (HP_BAT_CARE_SUPPORT)
+void Hook_51_HP_BHM(void)
+{
+	if (IS_MASK_SET(u8OGH_STATUS, hp_bhm_en))
+	{
+		u8BAT1_RSOC_Chg_HiLimit = 80;
+		u8BAT1_RSOC_Chg_LoLimit = 76;
+		/*
+				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
+				{
+					CheckBatteryRSOC();
+				}
+				else
+				{
+					//	CLEAR_MASK(u8HP_Sys_Flag,HP_FullyCharged);
+				}
+		*/
+	}
+	else
+	{
+		u8BAT1_RSOC_Chg_HiLimit = 0;
+		u8BAT1_RSOC_Chg_LoLimit = 0;
+		CLEAR_MASK(u8HP_Sys_Flag, HP_FullyCharged);
+	}
+}
+#endif
 
 #ifdef HP_LID_AUTO_WAKE_24C2
 void Hook_5D_LidAutoResume(void)

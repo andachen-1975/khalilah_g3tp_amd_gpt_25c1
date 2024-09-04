@@ -172,6 +172,7 @@ extern void Hook_35_GPUFanRPM(void);
 extern void Hook_43_GPUControl(void);
 extern void Hook_4D_DevControl(void);
 extern void Hook_50_PlatformControl(void);
+extern void Hook_51_HP_BHM(void);
 extern void Hook_53_CPUId(void);
 extern void Hook_54_GPUId(void);
 extern void Hook_5D_LidAutoResume(void);

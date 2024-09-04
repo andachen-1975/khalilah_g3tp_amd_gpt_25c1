@@ -909,6 +909,7 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8OGH_STATUS             	ECMEM_U8(ECRAM+0x51)	/* 1A command Set BIOS auto fan.  0: Disable  1: Enable */
 #define fan_automode_ogh_en			BIT0    ///* BIOS auto fan.  0: Disable  1: Enable */
+#define hp_bhm_en					BIT1
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
