@@ -18,6 +18,7 @@
 		extern UINT8 PD_GetPowerPath(UINT8 Port_Num);
 		extern UINT8 PD_SetPowerDisable(UINT8 Port_Num);
 		extern UINT8 PD_SetPowerEnable(UINT8 Port_Num);
+		extern UINT8 PD_GetAdapterPortEnable(void);
 	#endif
 
 	#if (HP_ALT_MODE_SUPPORT)
