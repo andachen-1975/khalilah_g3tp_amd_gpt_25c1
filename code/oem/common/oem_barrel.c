@@ -158,8 +158,7 @@ void ConfigACIn(void)
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
-				|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+			&& PD_GetAdapterPortEnable())
 	{
 		SetPDAdpOcpMode();
 	}
@@ -590,7 +589,7 @@ void ReDetectAdapterID(void)
 #if (TYPEC_PD_CHARGER)
 
 		if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-				&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable) || IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+				&& PD_GetAdapterPortEnable())
 		{
 			SetPDAdpOcpMode();
 		}
