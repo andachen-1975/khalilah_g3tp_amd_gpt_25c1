@@ -968,11 +968,7 @@ void AmdSetSystemPowerState(UINT8 table_id)
 
 			/* For Type-C 100W adapter keep P3 */
 			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-					&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
-#if (PD_PortAll >= 2)
-						|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)
-#endif
-					   ))
+					&& PD_GetAdapterPortEnable())
 			{
 				ApuSetPowerState(ps_adp_light);
 			}
