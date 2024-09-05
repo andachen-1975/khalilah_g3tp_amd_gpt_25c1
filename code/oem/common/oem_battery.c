@@ -1371,7 +1371,8 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 		/* set charge currnt to 0 when NVDC mode need disable hybrid power!! */
 		u16SBC_Charge_Current = 0;
 	}
-	else if (SystemIsS0 && (IS_MASK_SET(u8SYS_MISC2, cpu_prochot) || IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_recharge)))
+	else if (SystemIsS0 && (IS_MASK_SET(u8SYS_MISC2, cpu_prochot)
+							|| IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_recharge)))
 	{
 		/* set charge current to 128mA when OCP occurred. */
 		u16SBC_Charge_Current = CURR_CHG_128;
@@ -1380,7 +1381,23 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 	{
 		if (u16CellOVP_Curr == 0)
 		{
-			wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+			//	#if (TYPEC_PD_CHARGER)
+			//			if (PD_GetAdapterPortEnable())
+			//			{
+			//				if (u16BAT1_CC >= 1500)
+			//				{
+			//					wTemp = ((1500 * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+			//				}
+			//				else
+			//				{
+			//					wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+			//				}
+			//			}
+			//			else
+			//	#endif
+			{
+				wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+			}
 
 			if (wTemp > CURR_MAXCHG)
 			{
