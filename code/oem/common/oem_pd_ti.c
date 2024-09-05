@@ -115,7 +115,6 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 {
 #if (TYPEC_PD_ROMLESS)
 	UINT8 i, Port_Num;
-
 #if (PD_ONE_CHIP_ONE_PORT)
 	Port_Num = PD_PortAll;
 #else
@@ -151,14 +150,14 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 
 #else
 #if (SUPPORT_M1_EC)
-	#if (SUPPORT_TI_6699x_TFU_APPCONFIG)
+#if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 
 	if (!TI_PD_TFU_AppConfig())
 	{
 		u8PD_Init_DelayTimer = 30;
 	}
 
-	#endif
+#endif
 #else
 	//u8PD_Init_DelayTimer = 20;
 	u8PD_Init_DelayTimer = 30;

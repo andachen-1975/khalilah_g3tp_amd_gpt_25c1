@@ -203,6 +203,24 @@ UINT8 PD_SetPowerEnable(UINT8 Port_Num)		// NEED TO CHECK 0521
 
 	return power_enable;
 }
+
+UINT8 PD_GetAdapterPortEnable(void)
+{
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable))
+	{
+		return TRUE;
+	}
+
+#if (PD_PortAll >= 2)
+
+	if (IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable))
+	{
+		return TRUE;
+	}
+
+#endif
+	return FALSE;
+}
 #endif /*(TYPEC_PD_CHARGER)*/
 
 
