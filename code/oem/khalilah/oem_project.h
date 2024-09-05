@@ -377,6 +377,7 @@
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define HP_BLT_SUPPORT				TRUE
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
+//#define HP_BLT_LCAP_DEBUG					/* When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB

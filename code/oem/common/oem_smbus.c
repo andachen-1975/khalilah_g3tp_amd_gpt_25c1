@@ -291,6 +291,13 @@ void Hook_FullCap(void)		// [CHECKED]
 	/*
 	 * FCC change update FCC to OS
 	 */
+#ifdef HP_BLT_LCAP_DEBUG
+	if (u16BAT1_FCC_DEBUG != 0)
+	{
+		u16BAT1_FCC = u16BAT1_FCC_DEBUG;
+	}
+#endif
+
 	if (u16BAT1_FCC_LAST != u16BAT1_FCC)
 	{
 		u8BAT1_FCC_DELAY_TIME++;

@@ -2256,6 +2256,7 @@ typedef struct _BAT_DATA_LAST
 #define u16Barrel_Curr				ECMEM_U16(OEMRAM7+0xF6)
 #define u16Barrel_Watt				ECMEM_U16(OEMRAM7+0xF8)
 #define u16fPPT_Watt				ECMEM_U16(OEMRAM7+0xFA)
+#define u16BAT1_FCC_DEBUG			ECMEM_U16(OEMRAM7+0xFC)	/* Add debug ram HP_BLT_LCAP_DEBUG to battery low temp and cap testing */
 /* Free 0x07FC ~ 0x07FF */
 
 //*****************************************************************************
