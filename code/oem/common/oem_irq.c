@@ -1840,16 +1840,18 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 					u8Hours_Calibration++;
 				}
 
-				ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-				SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
+				SET_MASK(u8PsTime_Status,PS_sync_time_event);
+				//ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
+				//SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
 				//SysRamDebug(0x31);
 			}
 			else if (u8Mins_Calibration == 30)
 			{
 				if (IS_MASK_CLEAR(u8RTC_Misc, EC_RTC_Calibrated))
 				{
-					ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-					SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
+					SET_MASK(u8PsTime_Status,PS_sync_time_event);
+					//ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
+					//SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
 					//SysRamDebug(0x32);
 				}
 			}
