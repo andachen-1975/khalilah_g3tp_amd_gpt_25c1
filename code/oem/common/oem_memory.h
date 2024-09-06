@@ -1026,6 +1026,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8PD_Source_Port			ECMEM_U8(ECRAM+0x6C)	/* the power source of PD port */
 #define source_pd_port1				BIT0
 #define source_pd_port2				BIT1
+#define source_barrel				BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8BAT_WARN_CAP         		ECMEM_U8(ECRAM+0x6D)  	/* battery low threshold(S0~S3) (%) (also pulse batt led) */
 #define u8BAT_LOW_CAP          		ECMEM_U8(ECRAM+0x6E)  	/* battery low threshold(S4) (%) */

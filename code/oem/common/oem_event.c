@@ -524,10 +524,12 @@ void AdpSourceCheck(void)
 		if (IS_MASK_CLEAR(u8BAT1_MISC, bat1_force_dischg))
 		{
 			Barrel_enable();
+			SET_MASK(u8PD_Source_Port, source_barrel);
 		}
 		else
 		{
 			Barrel_disable();
+			CLEAR_MASK(u8PD_Source_Port, source_barrel);
 		}
 	}
 	else
@@ -623,6 +625,7 @@ void AdpSourceCheck(void)
 							SET_MASK(asPDDataS[u8_pd_port].Status3, Pd_PortEnable);
 							SET_MASK(u8POWER_FLAG2, smart_adp_error);
 							Barrel_disable();
+							CLEAR_MASK(u8PD_Source_Port, source_barrel);
 						}
 					}
 					else
@@ -1474,6 +1477,7 @@ void BarrelACOut(void)
 	u16Barrel_detect_Time = 0;
 	CLEAR_MASK(u8EVT_Status1, GetBarrel_ID);
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
+	CLEAR_MASK(u8PD_Source_Port, source_barrel);
 #if (HP_GAMING_MODEL)
 
 	if (Read_S5_ON())

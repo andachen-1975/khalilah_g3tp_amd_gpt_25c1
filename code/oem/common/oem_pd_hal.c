@@ -109,6 +109,11 @@ UINT8 PD_SetPowerDisable(UINT8 Port_Num)
 #endif
 	}
 
+	if (power_disable)
+	{
+		CLEAR_MASK(u8PD_Source_Port, (source_pd_port1 << Port_Num));
+	}
+
 	return power_disable;
 }
 
@@ -139,6 +144,11 @@ UINT8 PD_SetPowerEnable(UINT8 Port_Num)
 		power_enable = TiPDSetPowerEnable(Port_Num);
 		break;
 #endif
+	}
+
+	if (power_enable)
+	{
+		SET_MASK(u8PD_Source_Port, (source_pd_port1 << Port_Num));
 	}
 
 	return power_enable;
