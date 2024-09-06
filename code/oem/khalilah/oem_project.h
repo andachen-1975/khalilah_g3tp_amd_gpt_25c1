@@ -709,7 +709,7 @@
 	#define UART_SMBUS_DEBUG	        FALSE
 #endif
 
-#define EC_HANG_DEBUG
+
 
 /****************************************************************************
 

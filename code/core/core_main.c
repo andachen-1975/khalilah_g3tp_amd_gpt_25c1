@@ -165,16 +165,6 @@ void main_service(void)
 			{
 				TEST_SERVICE_IDX = service_index;
 				F_Service_All[service_index]=0x00;
-#ifdef EC_HANG_DEBUG
-				uServiceIdx++;
-
-				if (uServiceIdx>0xF)
-				{
-					uServiceIdx = 0;
-				}
-
-				uServiceDbg[uServiceIdx] = service_index;
-#endif
 				/* Dispatch to service handler */
 				(service_table[service_index])();
 #ifdef DEF_SERVICE_ROUTINE_AFTER_ANY_EVENT

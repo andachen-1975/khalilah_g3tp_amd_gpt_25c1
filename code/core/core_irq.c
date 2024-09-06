@@ -3794,35 +3794,17 @@ ulong_32 l_temp_evect;
 void Section_Isr_Int1 Isr_Int1(void)
 {
 	l_temp_evect = csr_read(mcause);
-#ifdef EC_HANG_DEBUG
-
-	if (uIVectIdx<0xf)		/*for debug*/
-	{
-		uIVectIdx++;
-	}
-	else
-	{
-		uIVectIdx=0;
-	}
-
-#endif
 
 	if (IS_MASK_SET(l_temp_evect, BIT31))   // if=1, is int, if =0 exception
 	{
 		l_temp_evect = IVECT;
 		IVECT_BackUp = l_temp_evect;
-#ifdef EC_HANG_DEBUG
-		uIVectDbg[uIVectIdx] = IVECT_BackUp;	/*for debug*/
-#endif
 		/* Dispatch to service handler. */
 		(IRQ_Service[(l_temp_evect - 0x10)])();
 		Hook_Isr_Int1();
 	}
 	else
 	{
-#ifdef EC_HANG_DEBUG
-		uIVectDbg[uIVectIdx] = 0xCC;	/*for debug*/
-#endif
 		General_Exception();
 	}
 }
