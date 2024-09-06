@@ -296,6 +296,7 @@ void Hook_FullCap(void)		// [CHECKED]
 	{
 		u16BAT1_FCC = u16BAT1_FCC_DEBUG;
 	}
+
 #endif
 
 	if (u16BAT1_FCC_LAST != u16BAT1_FCC)
@@ -1444,8 +1445,8 @@ void SMBusCenterSelection(UINT8 channel)
 					i2c_cmd_tb_ptr->prepare_func();
 					//SMBus1_BlockPtr[0]  = (volatile unsigned long)(&i2C_Ch1WrBuf[0]);
 					//SMBus1_BlockPtr2[0] = (volatile unsigned long)(&i2C_Ch1RdBuf[0]);
-					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_buf;
-					SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0] = (volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_buf;
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr = SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_buf;
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr = SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_buf;
 
 					if (table_type == i2c_tb)
 					{
@@ -1458,14 +1459,14 @@ void SMBusCenterSelection(UINT8 channel)
 			{
 				if (smbus_address==0x01)
 				{
-					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)(&DB_SMBusData[0]);
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr = DB_SMBusData;
 				}
 				else
 				{
-					SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)smbus_data;
+					*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr = smbus_data;
 				}
 
-				*asSMBus[channel].SMBusBData = ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+				*asSMBus[channel].SMBusBData = **SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr;
 #if 0
 
 				if (channel== SMbusCh1)
@@ -2909,7 +2910,7 @@ void service_smbusX(UINT8 channel)
 					/* Only Byte Done Status or Finish Interrupt bit is set. */
 					if (*SMBUS_CTRL_TBL[channel].bytecount==0x00)
 					{
-						SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0] = (volatile unsigned long)smbus_data;
+						*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr = smbus_data;
 						*SMBUS_CTRL_TBL[channel].bytecount = *asSMBus[channel].SMBusData0;
 
 						if (smbus_Bcunt)
@@ -2933,7 +2934,7 @@ void service_smbusX(UINT8 channel)
 							uACPI_EC_SMBus.SMB_BCNT = *SMBUS_CTRL_TBL[channel].bytecount;
 							u8EC_SMBusBCount = *SMBUS_CTRL_TBL[channel].bytecount;
 							/* read data1 */
-							ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]) = *asSMBus[channel].SMBusBData;
+							**SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr = *asSMBus[channel].SMBusBData;
 							ECBTemp1 = *SMBUS_CTRL_TBL[channel].bytecount;
 							ECBTemp1--;
 							*SMBUS_CTRL_TBL[channel].bytecount=ECBTemp1;
@@ -2942,8 +2943,8 @@ void service_smbusX(UINT8 channel)
 					}
 					else
 					{
-						(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
-						ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0])=*asSMBus[channel].SMBusBData;
+						(*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr)++;
+						**SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr=*asSMBus[channel].SMBusBData;
 						//*SMBUS_CTRL_TBL[channel].bytecount--;
 						ECBTemp1 = *SMBUS_CTRL_TBL[channel].bytecount;
 						ECBTemp1--;
@@ -2999,8 +3000,8 @@ void service_smbusX(UINT8 channel)
 					}
 					else
 					{
-						(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
-						*asSMBus[channel].SMBusBData=ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+						(*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr)++;
+						*asSMBus[channel].SMBusBData=**SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr;
 						*asSMBus[channel].SMBusSTA=0xFE;
 						SET_MASK(*asSMBus[channel].SMBusIER, asSMBus[channel].IERFlag);
 					}
@@ -3037,8 +3038,8 @@ void service_smbusX(UINT8 channel)
 							if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_len != 0x00)
 							{
 								/* process write */
-								(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]++;
-								*asSMBus[channel].SMBusBData = ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr[0]);
+								(*SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr)++;
+								*asSMBus[channel].SMBusBData = **SMB_CENTER_I2C_INFO_TB[channel].i2c_wr_blk_ptr;
 								*asSMBus[channel].SMBusSTA = HOSTA_BDS; /* clear bits */
 							}
 							else
@@ -3067,12 +3068,12 @@ void service_smbusX(UINT8 channel)
 						else if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len)
 						{
 							/* read flow control */
-							ECMEM_U8(SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0]) = *asSMBus[channel].SMBusBData;
+							**SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr = *asSMBus[channel].SMBusBData;
 							//*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len--;
 							ECBTemp1 = *SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len;
 							ECBTemp1--;
 							*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len = ECBTemp1;
-							(volatile unsigned long)SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr[0]++;   /* point to next address of variable */
+							(*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_blk_ptr)++;   /* point to next address of variable */
 
 							if (*SMB_CENTER_I2C_INFO_TB[channel].i2c_rd_len == 1)
 							{

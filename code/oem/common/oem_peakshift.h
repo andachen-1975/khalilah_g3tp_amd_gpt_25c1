@@ -16,6 +16,7 @@ extern void InitPeakShiftData(void);
 extern void Hook_DA_PeakShiftData(void);
 extern void GetPeakShiftState(void);
 extern UINT8 CheckPeakShiftBatLow(void);
+extern void SynchronizePeakShiftTime(void);
 
 
 #endif

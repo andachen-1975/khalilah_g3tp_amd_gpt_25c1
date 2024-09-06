@@ -158,6 +158,7 @@ void DelayTask1ms(void)
 	}
 
 #endif
+	SynchronizePeakShiftTime();
 	/*
 	 * AMD Renoir SB power button event timing sample scale max is 20ms,
 	 * So need change SB power button counter timing to 1ms period
