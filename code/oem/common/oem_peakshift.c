@@ -270,15 +270,4 @@ void GetPeakShiftState(void)
 	}
 }
 
-void SynchronizePeakShiftTime(void)
-{
-	if (IS_MASK_SET(u8PsTime_Status,PS_sync_time_event)
-			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
-			&& SystemIsS0)
-	{
-		CLEAR_MASK(u8PsTime_Status,PS_sync_time_event);
-		SET_MASK(u8RTC_Misc, EC_RTC_QEventUpdate);
-		ECQEvent(Q_UPDATE_RTC, SCIMODE_NORMAL);
-	}
-}
 

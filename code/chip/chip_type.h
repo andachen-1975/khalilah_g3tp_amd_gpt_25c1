@@ -152,7 +152,7 @@ typedef long long INT64;
 #define SD_Ptr_ulong_32(x) ((unsigned long *)(x))
 
 
-#define ECMEM_PPU8(x)	((unsigned char **)(x))
+
 #define ECMEM_PU8(x)    ((unsigned char *)(x))
 #define ECMEM_PU16(x)   ((unsigned short *)(x))
 #define ECMEM_PU32(x)   ((unsigned long *)(x))
