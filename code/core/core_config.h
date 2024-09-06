@@ -23,8 +23,8 @@
 #else
 	#define DEF_MAIN_SERVICE_WITH_PRIORITY 	1
 #endif
-//#define DEF_EC_FIRMWARE_DOZE_SUPPORT 1
-#define DEF_EC_FIRMWARE_DOZE_SUPPORT 		0
+#define DEF_EC_FIRMWARE_DOZE_SUPPORT 1
+//#define DEF_EC_FIRMWARE_DOZE_SUPPORT 		0
 
 /*
  * ****************************************************************************

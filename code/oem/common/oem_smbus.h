@@ -114,8 +114,8 @@ typedef struct _SMBUS_CENTER_RELSULT_STRC
 
 typedef struct _SMBUS_CENTER_I2C_BUF_INFO_TBL_
 {
-	UINT32          *i2c_wr_blk_ptr;
-	UINT32          *i2c_rd_blk_ptr;
+	UINT8           **i2c_wr_blk_ptr;
+	UINT8           **i2c_rd_blk_ptr;
 	UINT8           *i2c_wr_len;
 	UINT8           *i2c_rd_len;
 	UINT8           *i2c_wr_buf;

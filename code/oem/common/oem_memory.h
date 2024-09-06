@@ -462,6 +462,8 @@ extern UINT8 *Tmp_XPntr1;
 //#define u8SMBus8_Flag3           ECMEM_U8(OEMRAM2+0x62)
 //#define u8SMBus8_Flag4           ECMEM_U8(OEMRAM2+0x63)
 
+#define uIVectIdx				ECMEM_U8(OEMRAM2+0x4F)
+#define uIVectDbg               SD_Ptr_uchar_8(OEMRAM2+0x50)
 
 
 /* ### 0x0264 ~ 0x0277 ###
@@ -2616,6 +2618,7 @@ typedef struct _PeakShift_Cmd
 #define PS_DisableCharging          BIT2	/* 1: if charging should be disabled (if battery has capacity) */
 #define PS_PowerLoss          	    BIT3    /* 1: if EC Peak Power Shift data erased due to EC reset */
 #define PS_DisableTimeOfDay         BIT4	/* 1: indicates that time should not be updated since it is in the process of being set */
+#define PS_sync_time_event			BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define	u8PsTime_BatCapLimit    	ECMEM_U8(OEMRAM9+0x3F)
@@ -4160,18 +4163,18 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8I2C5_Rd_Len           	ECMEM_U8(OEMRAM12+0x34)
 /* Free 0x1235 ~ 0x1237 */
 
-#define SMBus1_BlockPtr				ECMEM_PU32(OEMRAM12+0x40)
-#define SMBus2_BlockPtr				ECMEM_PU32(OEMRAM12+0x44)
-#define SMBus3_BlockPtr				ECMEM_PU32(OEMRAM12+0x48)
-#define SMBus4_BlockPtr				ECMEM_PU32(OEMRAM12+0x4C)
-#define SMBus5_BlockPtr				ECMEM_PU32(OEMRAM12+0x50)
+#define SMBus1_BlockPtr				ECMEM_PPU8(OEMRAM12+0x40)
+#define SMBus2_BlockPtr				ECMEM_PPU8(OEMRAM12+0x44)
+#define SMBus3_BlockPtr				ECMEM_PPU8(OEMRAM12+0x48)
+#define SMBus4_BlockPtr				ECMEM_PPU8(OEMRAM12+0x4C)
+#define SMBus5_BlockPtr				ECMEM_PPU8(OEMRAM12+0x50)
 /* Free 0x1254 ~ 0x126F */
 
-#define SMBus1_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x60)
-#define SMBus2_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x64)
-#define SMBus3_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x68)
-#define SMBus4_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x6C)
-#define SMBus5_BlockPtr2        	ECMEM_PU32(OEMRAM12+0x70)
+#define SMBus1_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x60)
+#define SMBus2_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x64)
+#define SMBus3_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x68)
+#define SMBus4_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x6C)
+#define SMBus5_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x70)
 /* Free 0x1274 ~ 0x127F */
 
 #define SMBus0_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x80)
@@ -4236,6 +4239,8 @@ typedef struct _EC_SMBus
 #define uEC_SMBus               	(*((U_EC_SMBus *)(OEMRAM12+0xA0)))
 #define DB_SMBusData				uEC_SMBus.u8Data_Buf
 /* Free 0x12C0 ~ 0x12FF */
+#define uServiceIdx					ECMEM_U8(OEMRAM12+0xEF)
+#define uServiceDbg               	SD_Ptr_uchar_8(OEMRAM12+0xF0)
 
 //*******************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
