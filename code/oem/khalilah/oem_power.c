@@ -945,9 +945,15 @@ UINT8 PF_RVCC_ON(void)
 
 void DisableS5_ON(void)
 {
+#if (PLATFORM_ID==INTEL_PLATFORM)
+
 	/* Non-vPro */
 	if (IS_MASK_CLEAR(u8EVT_Status1, EC_SW_Mirror))
+#endif
 	{
+		/* AMD platform audio power plan is S5, need turn off S5 power
+		   immediately to fix audio noise.
+		 */
 		RSMRST_ON();				/* */
 		Delay1MS(20);				/* delay 20ms for RSMRST# stable */
 		SLP_SUSON_OFF();			/* non AMD platform */
@@ -975,13 +981,16 @@ void DisableS5_ON(void)
 		ACPRESENT_OFF();			/* PCH_AC_PRESENT assert Low for power consumption */
 		PF_DNBSWON_ON();			/* PCH_DNBSW_ON assert Low for power consumption */
 #if (ESPI_INTERFACE_SUPPORT)
+#if (PLATFORM_ID==INTEL_PLATFORM)
 
 		if (IS_MASK_CLEAR(u8EVT_Status1, EC_SW_Mirror))
+#endif
 		{
-			RSTS &= 0x3F;
+			/* AMD Platform eSPI on +3V need reset when power off */
+			RSTS &= 0x3F;			/* Turn Off EC VCC power */
 			DelayXms(1);
-			RSTS |= 0x44;
-			SET_MASK(ESGCTRL2, ESPIIPG);
+			RSTS |= 0x44;			/* Turn on EC VCC power and reset */
+			SET_MASK(ESGCTRL2, ESPIIPG);	/* Gating eSPI Interface */
 		}
 
 #endif
@@ -1849,11 +1858,9 @@ void OEM_S0_SXCommVar(void)
 	u8FACTORY_LED_TEST1 = 0;
 	u8FACTORY_LED_TEST2 = 0;
 	u8FACTORY_LIGHT_LED_TEST = 0;
-
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
