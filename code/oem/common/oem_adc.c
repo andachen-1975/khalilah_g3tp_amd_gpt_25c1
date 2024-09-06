@@ -467,7 +467,8 @@ void ConfigHwVc(UINT16 u16hw_protect)
 	/* event produced while the volatge less than threshold level. */
 	CLEAR_MASK(VCMP2CTL, CMP2TMOD);
 	/* Set Scan Period to 5ms */
-	VCMPSCP = 0x0C;
+	VCMPSCP &= 0x0F;
+	VCMPSCP |= 0xC0;
 	/* Enable Comparator2 outpur to THRM_ALERT_HW#1 (GPD7) */
 	SET_MASK(GCR15, CMP2GPEN);
 	/* Determines the GPIO(GPD7) active low of the comparator2 */
