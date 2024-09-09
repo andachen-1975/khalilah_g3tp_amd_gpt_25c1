@@ -1898,7 +1898,7 @@ UINT8 PD_Chk4ccCmdEmpty(UINT8 Port_Num)		// NEED TO CHECK 0528
 
 	if (PD_IntRBuf[3] & 0x80)
 	{
-		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD2;
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 	}
 	else
 	{
@@ -1955,7 +1955,7 @@ UINT8 PD_Get4ccCmdRet(UINT8 Port_Num)		// NEED TO CHECK 0528
 		//CLEAR_MASK(TI_4CC_Cmd_Wait[Port_Num],ucsi_cmd_wait);
 		if (PD_IntRBuf[3] & 0x80)
 		{
-			PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA2;
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 		}
 		else
 		{
@@ -3687,8 +3687,8 @@ BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum)
 	}
 	else
 	{
-		Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD2);
-		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA2;
+		Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	}
 
 	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1,&PD_I2C_Write_Buffer[0],2,&PD_I2C_Read_Buffer[0]))
@@ -3713,7 +3713,7 @@ UINT8 Wait_4CC_CMD_ret(UINT8 Port)	// [CHECKED]
 				{
 					if (PD_I2C_Read_Buffer[3] & 0x80)
 					{
-						PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA2;
+						PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 					}
 					else	/* if(PD_I2C_Read_Buffer[3] & 0x40) */
 					{
