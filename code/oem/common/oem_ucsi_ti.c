@@ -1108,7 +1108,7 @@ void lpm_set_pdr(void)		// [CHECKED]
 						&& IS_MASK_SET(asPDDataS[con_num].Status1, PdPowrConnect))
 				{
 					TIUCSI_RamDebug(0xB6);
-					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD2);
+					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD1);
 					PPM_CMD_COMPLETED(0, 0);
 				}
 			}
@@ -1244,7 +1244,7 @@ void lpm_set_pdr(void)		// [CHECKED]
 						&& IS_MASK_SET(asPDDataS[con_num].Status1, PdPowrConnect))
 				{
 					TIUCSI_RamDebug(0xC6);
-					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD2);
+					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD1);
 					PPM_CMD_COMPLETED(0,0);
 				}
 			}
