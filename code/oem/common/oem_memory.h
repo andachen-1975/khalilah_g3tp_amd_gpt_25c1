@@ -3209,7 +3209,7 @@ typedef struct _T_HP_ALT_DATA_
 			FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
 			FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
 			FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
-			FIELD RESERVE:          3; /* bit[5:7] */
+			FIELD LED_VDO_CNT:      3; /* bit[5:7] */
 		} field;
 	} PD_HP_HOOK_STATUS;		/* BYTE 0x04 */
 

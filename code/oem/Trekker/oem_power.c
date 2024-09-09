@@ -1835,11 +1835,9 @@ void OEM_S0_SXCommVar(void)
 	u8FACTORY_LED_TEST1 = 0;
 	u8FACTORY_LED_TEST2 = 0;
 	u8FACTORY_LIGHT_LED_TEST = 0;
-
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
@@ -3723,14 +3721,14 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 			{
-				u8Thm_Lid_Shutdown_Cnt++;
+				u16Thm_Lid_Shutdown_Cnt++;
 
-				if (((u8Thm_Lid_Shutdown_Cnt >= 10) && IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))  //Debounce time = 1s *10 = 10 seconds
-						|| ((u8Thm_Lid_Shutdown_Cnt >= 3) && IS_MASK_SET(u8EVENT_STATUS, evt_lid)))
+				if (((u16Thm_Lid_Shutdown_Cnt >= 10) && IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))  //Debounce time = 1s *10 = 10 seconds
+						|| ((u16Thm_Lid_Shutdown_Cnt >= 3) && IS_MASK_SET(u8EVENT_STATUS, evt_lid)))
 				{
 					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 					u8CPU_TEMP = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
-					u8Thm_Lid_Shutdown_Cnt=0;
+					u16Thm_Lid_Shutdown_Cnt=0;
 
 					if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
 					{
@@ -3759,7 +3757,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			else
 			{
 				//CLEAR_MASK(SYS_MISC1, Local2Hot);
-				u8Thm_Lid_Shutdown_Cnt=0;
+				u16Thm_Lid_Shutdown_Cnt=0;
 			}
 		}
 	}
@@ -3767,13 +3765,13 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		if (u8THERMISTOR1_TEMP >= (u8Thm_Lid_Shutdown_Temp+20))
 		{
-			u8Thm_Lid_Shutdown_Cnt++;
+			u16Thm_Lid_Shutdown_Cnt++;
 
-			if (u8Thm_Lid_Shutdown_Cnt >= 10)                    //Debounce time =1s *10 = 10 seconds
+			if (u16Thm_Lid_Shutdown_Cnt >= 10)                    //Debounce time =1s *10 = 10 seconds
 			{
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 				u8CPU_TEMP = u8CPU_TjMax;                 // Set CPU temperature to Tj_max to notify system into S4 in BIOSThrmFAMode mode.
-				u8Thm_Lid_Shutdown_Cnt=0;
+				u16Thm_Lid_Shutdown_Cnt=0;
 				RamDebug(0xF3);
 				//Thrm_CPU_OT_Shdn_ID = 0x04;
 			}
@@ -3781,7 +3779,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 		else
 		{
 			//CLEAR_MASK(SYS_MISC1, Local2Hot);
-			u8Thm_Lid_Shutdown_Cnt=0;
+			u16Thm_Lid_Shutdown_Cnt=0;
 		}
 	}
 
@@ -3812,28 +3810,28 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 			{
-				u8Thm_Lid_Shutdown_Cnt++;
+				u16Thm_Lid_Shutdown_Cnt++;
 
-				if (u8Thm_Lid_Shutdown_Cnt >= u8Thm_Lid_Shutdown_Time)
+				if (u16Thm_Lid_Shutdown_Cnt >= u16Thm_Lid_Shutdown_Time)
 				{
 					Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
-					u8Thm_Lid_Shutdown_Cnt = 0;
+					u16Thm_Lid_Shutdown_Cnt = 0;
 				}
 			}
 			else
 			{
-				u8Thm_Lid_Shutdown_Cnt = 0;
+				u16Thm_Lid_Shutdown_Cnt = 0;
 			}
 		}
 		else
 		{
-			u8Thm_Lid_Shutdown_Cnt = 0;
+			u16Thm_Lid_Shutdown_Cnt = 0;
 		}
 	}
 	else
 	{
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
-		u8Thm_Lid_Shutdown_Cnt = 0;
+		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))

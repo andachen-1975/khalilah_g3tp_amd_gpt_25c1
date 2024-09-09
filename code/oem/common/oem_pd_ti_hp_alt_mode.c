@@ -24,9 +24,9 @@
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
 #if DEBUG_TIPDFW
-	#define TIPD_RamDebug(x)        RamDebug(x)
+	#define TIAlt_RamDebug(x)        RamDebug(x)
 #else
-	#define TIPD_RamDebug(x)        {}
+	#define TIAlt_RamDebug(x)        {}
 #endif
 
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
@@ -322,7 +322,7 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 				if (u16PSW_Timer != 0)
 				{
 					// Power button release has not done in IFX_HPALT_PWRBTN_Handler()
-					TIPD_RamDebug(0x01);
+					TIAlt_RamDebug(0x01);
 					PSWReleased();
 					asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.DURATION = 0;
 				}
@@ -339,7 +339,7 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 				asHPALTDataS[portID].TI_HP_ALT_MODE_MISC_PD.field.TI_HAM_PWRBTN_Pressed = 1;
 				// Indicate HOOK's power button total pressed count
 				asHPALTDataS[portID].TI_HP_ALT_MODE_MISC_PD.field.HOOK_POWER_BUTTON_CNT++;
-				TIPD_RamDebug(0x02);
+				TIAlt_RamDebug(0x02);
 				PSWPressed();
 				asHPALTDataS[portID].PD_HP_HOOK_PWRBTN_ASSERT_DURATION.field.DURATION = 0;
 			}
@@ -401,8 +401,8 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 		else if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_MSG_HEADER[portID][0], \
 									  sizeof(HPALT_GetVWire_MSG_HEADER[0])))
 		{
-			TIPD_RamDebug(0xA3);
-			TIPD_RamDebug(0xD1);
+			TIAlt_RamDebug(0xA3);
+			TIAlt_RamDebug(0xD1);
 			TI_HOOK_Power_Button_Handler(portID);
 		}
 	}
@@ -411,8 +411,8 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 		if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_MSG_HEADER[portID][0], \
 								 sizeof(HPALT_GetVWire_MSG_HEADER[0])))
 		{
-			TIPD_RamDebug(0xA3);
-			TIPD_RamDebug(0xD2);
+			TIAlt_RamDebug(0xA3);
+			TIAlt_RamDebug(0xD2);
 			TI_HOOK_Power_Button_Handler(portID);
 			asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 0;
 		}
@@ -451,6 +451,9 @@ void Hook_SyncPWRLED_Status(UINT8 portID, UINT8 pwr_state)
 		asHPALTDataS[portID].PD_HP_HOOK_STATE.field.PWR = pwr_state;
 		asHPALTDataS[portID].WaitState = 0;
 		asHPALTDataS[portID].PD_HP_ALT_MODE.field.HAM_FSM = HPALT_setVWIRE_PWRLED;
+		asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT = 0;
+		TIAlt_RamDebug(0xA6);
+		TIAlt_RamDebug(pwr_state);
 	}
 }
 
@@ -465,8 +468,11 @@ void PD_SetHOOKPWRConfig(UINT8 portID, UINT8 pwr_state)
 	// --------------------------------------------------------------------
 	// Set HOOK's Power LED shall de-assert all before set desired behavior
 	asHPALTDataS[portID].PD_HP_ALT_MODE.field.HAM_FSM = HPALT_setVWIRE_PWRLED;
-	// --------------------------------------------------------------------
-	asHPALTDataS[portID].WaitState = 2;	// Wait for 2-second
+	asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT = 0;
+	/* -------------------------------------------------------------------- */
+	asHPALTDataS[portID].WaitState = 2;		/* Wait for 2-second */
+	TIAlt_RamDebug(0xB6);
+	TIAlt_RamDebug(pwr_state);
 }
 
 UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
@@ -502,12 +508,12 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 		}
 	}
 
-	TIPD_RamDebug(0xA1);
-	TIPD_RamDebug(TPS65988_REG_DATA2);
+	TIAlt_RamDebug(0xA1);
+	TIAlt_RamDebug(TPS65988_REG_DATA2);
 
 	for (DebugTest = 0 ; DebugTest < bSize+1 ; DebugTest++)
 	{
-		TIPD_RamDebug(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+DebugTest + 1]);
+		TIAlt_RamDebug(TI_wrVWire_MSG[(portID * TI_wrVWire_MSG_Len)+DebugTest + 1]);
 	}
 
 	if (I2CCompatibleWrite2Read(SmPD_Ch, PDAddr[portID], \
@@ -528,12 +534,12 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 									TI_VDMs_CMD2_CNT[portID], &TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+0], \
 									0, &bDummyByte[0]))
 		{
-			TIPD_RamDebug(0xA2);
-			TIPD_RamDebug(TPS65988_REG_CMD2);
+			TIAlt_RamDebug(0xA2);
+			TIAlt_RamDebug(TPS65988_REG_CMD2);
 
 			for (DebugTest = 0 ; DebugTest < 4 ; DebugTest++)
 			{
-				TIPD_RamDebug(TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+DebugTest + 2]);
+				TIAlt_RamDebug(TI_VDMs_CMD2[(portID*TI_VDMs_CMD2_Len)+DebugTest + 2]);
 			}
 
 			bSuccess = TRUE;
