@@ -469,13 +469,13 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 		return bSuccess;
 	}
 
-	if (!Chk_4CC_CMD_Empty_noWait(portID, TPS65988_REG_CMD2))
+	if (!Chk_4CC_CMD_Empty_noWait(portID, TPS65988_REG_CMD1))
 	{
 		return bSuccess;
 	}
 
 	TI_wrVWire_MSG_CNT = bSize + 3;
-	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA2;
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	PD_I2C_Write_Buffer[1] = (bSize + 1);
 	PD_I2C_Write_Buffer[2] = (bSize >> 2);	/* Number of VDOs, One VDO has 4-byte data length bit[2:0] Max = 7 */
 
@@ -497,7 +497,7 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 	}
 
 	TIAlt_RamDebug(0xA1);
-	TIAlt_RamDebug(TPS65988_REG_DATA2);
+	TIAlt_RamDebug(TPS65988_REG_DATA1);
 
 	for (DebugTest = 0; DebugTest < bSize+1; DebugTest++)
 	{
@@ -508,9 +508,9 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 								TI_wrVWire_MSG_CNT, &PD_I2C_Write_Buffer[0], \
 								0, &bDummyByte[0]))
 	{
-		//Chk_4CC_CMD_Empty(portID,TPS65988_REG_CMD2);
+		//Chk_4CC_CMD_Empty(portID,TPS65988_REG_CMD1);
 		TI_VDMs_CMD2_CNT = 6;
-		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD2;
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 		PD_I2C_Write_Buffer[1] = 4;
 		/* VDMs */
 		PD_I2C_Write_Buffer[2] = 0x56;	/* V */
@@ -523,7 +523,7 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 									0, &bDummyByte[0]))
 		{
 			TIAlt_RamDebug(0xA2);
-			TIAlt_RamDebug(TPS65988_REG_CMD2);
+			TIAlt_RamDebug(TPS65988_REG_CMD1);
 
 			for (DebugTest = 0; DebugTest < 4; DebugTest++)
 			{
