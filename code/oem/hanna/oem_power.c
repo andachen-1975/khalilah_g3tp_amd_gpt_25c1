@@ -1819,11 +1819,9 @@ void OEM_S0_SXCommVar(void)
 	u8FACTORY_LED_TEST1 = 0;
 	u8FACTORY_LED_TEST2 = 0;
 	u8FACTORY_LIGHT_LED_TEST = 0;
-
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
@@ -3781,28 +3779,28 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 			{
-				u8Thm_Lid_Shutdown_Cnt++;
+				u16Thm_Lid_Shutdown_Cnt++;
 
-				if (u8Thm_Lid_Shutdown_Cnt >= u8Thm_Lid_Shutdown_Time)
+				if (u16Thm_Lid_Shutdown_Cnt >= u16Thm_Lid_Shutdown_Time)
 				{
 					Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
-					u8Thm_Lid_Shutdown_Cnt = 0;
+					u16Thm_Lid_Shutdown_Cnt = 0;
 				}
 			}
 			else
 			{
-				u8Thm_Lid_Shutdown_Cnt = 0;
+				u16Thm_Lid_Shutdown_Cnt = 0;
 			}
 		}
 		else
 		{
-			u8Thm_Lid_Shutdown_Cnt = 0;
+			u16Thm_Lid_Shutdown_Cnt = 0;
 		}
 	}
 	else
 	{
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
-		u8Thm_Lid_Shutdown_Cnt = 0;
+		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))

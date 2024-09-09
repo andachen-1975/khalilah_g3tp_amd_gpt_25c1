@@ -628,7 +628,7 @@ void InitThermalTable1(void)
 		u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
 		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
 		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-		u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 		u8Fan1_Level = 1;
 		u8Fan2_Level = 1;
 
@@ -673,7 +673,7 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-			u8Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 
 			while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
 			{

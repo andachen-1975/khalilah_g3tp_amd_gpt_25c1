@@ -1894,7 +1894,8 @@ typedef struct _EVT_DEB_Data
 	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
 #define u16DisPwrBtn_Time       	ECMEM_U16(OEMRAM4+0xE4)
-/* Free 0x04E5 ~ 0x04E7 */
+#define	u8Thm_Lid_Prochot_On	    ECMEM_U8(OEMRAM4+0xE6)
+#define u8Thm_Lid_Prochot_Off  	    ECMEM_U8(OEMRAM4+0xE7)
 
 typedef struct _ANX_74xx_CTL
 {
@@ -1929,12 +1930,10 @@ typedef struct _ANX_74xx_CTL
 #define p80_init_sta2_err         	BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define	u8Thm_Lid_Prochot_On	    ECMEM_U8(OEMRAM4+0xF4)
-#define u8Thm_Lid_Prochot_Off  	    ECMEM_U8(OEMRAM4+0xF5)
-#define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF6)
-#define u8Thm_Lid_Shutdown_Time		ECMEM_U8(OEMRAM4+0xF7)
-#define u8Thm_Lid_Shutdown_Cnt		ECMEM_U8(OEMRAM4+0xF8)
-
+#define u16Thm_Lid_Shutdown_Time	ECMEM_U16(OEMRAM4+0xF4)
+#define u16Thm_Lid_Shutdown_Cnt		ECMEM_U16(OEMRAM4+0xF6)
+#define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF8)
+/* Free 0x04F9 */
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
 
