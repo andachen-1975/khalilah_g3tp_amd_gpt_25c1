@@ -403,15 +403,15 @@
 
 #ifdef CONFIG_ESPI_INTERFACE
 	#if (VW_PLTRST_SUPPORT)
-		#define LPCRST_WUI4_Support   	    FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
-		#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+		#define LPCRST_WUI4_Support		FALSE   // True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+		#define PLTRST_WUI63_Support    FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 	#else
-		#define LPCRST_WUI4_Support 		TRUE	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
-		#define PLTRST_WUI63_Support		FALSE	// True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+		#define LPCRST_WUI4_Support 	TRUE	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+		#define PLTRST_WUI63_Support	FALSE	// True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 	#endif
 #else
-	#define LPCRST_WUI4_Support   	    TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
-	#define PLTRST_WUI63_Support        FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+	#define LPCRST_WUI4_Support		TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define PLTRST_WUI63_Support    FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 #endif
 
 #define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
@@ -421,7 +421,7 @@
 
 #if (HP_FN_STICK_KEY)
 	#undef KB_FnStickKey
-	#define KB_FnStickKey				TRUE
+	#define KB_FnStickKey			TRUE
 #endif
 
 #define nVidia_PPAB_Support 		TRUE
@@ -439,10 +439,10 @@
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
 #define IR_SENSOR_SUPPORT			TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IR_SENSOR_SLEEP_SUPPORT		FALSE	// True : Support IR sensor sleep mode
-#define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
+#define IEC62368_SUPPORT			FALSE	//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
 #define BARREL_RTL_DX_SUPPORT		FALSE
-#define FAN_NOISE_SIGNAL_SUPPORT	FALSE	// True: Support HP Fan Noise Signal Implement
+#define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
 
 //-----------------------------------------------------------------------------
