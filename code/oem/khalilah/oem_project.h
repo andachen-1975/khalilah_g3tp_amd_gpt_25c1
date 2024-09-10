@@ -665,7 +665,7 @@
 #define HOST_OBF_WA           		FALSE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
 #define BOE_PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
-											/* Khalilah project to fix Panel T10 timing  */
+/* Khalilah project to fix Panel T10 timing  */
 
 //-----------------------------------------------------------------------------
 // Project work run
@@ -746,7 +746,7 @@
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
 #define EC_PORT_80H_DEBUG           TRUE	// for db debug
 #define EC_PORT_80H_DEBUG_MAXIM6958	TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
-#define CATERR_DETECTION			TRUE	//
+#define CATERR_DETECTION			FALSE	//
 
 #if (!EC_PORT_80H_DEBUG_MAXIM6958)
 	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
