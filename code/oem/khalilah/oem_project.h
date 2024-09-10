@@ -46,16 +46,16 @@
 
 //#define EC_FORMAL_RELEASE
 
-#define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
 #define PLATFORM_ID					AMD_PLATFORM
-//#define HP_CONNECTEDSTANDBY			/* Define : Support intel Connected Standby */
+#define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
+//#define HP_CONNECTEDSTANDBY				/* Define : Support intel Connected Standby */
 #define DISABLE_PWRBTNRST_BY_LID	TRUE
-#define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
+#define PWRSW_8S_HWRST_SUPPORT		5		/* Define : Support Power button hold 8 sec EC HW reset */
 
 
 #define HP_GAMING_MODEL				TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
-#define HP_OMEN_OGH					FALSE
+#define HP_OMEN_OGH					TRUE	/* True : OGH control SPL/sPPT/fPPT by WMI */
 #define HP_SW_FAN_SUPPORT			TRUE
 
 #define CONFIG_ESPI_INTERFACE
@@ -71,8 +71,8 @@
 //#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
 //#define SMCLK2_PIN_SEL_SUPPORT			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
 
-#define SMBUS4_SUPPORT        			/* Define : Support SMBUS channel D */
-#define SMBUS5_SUPPORT        			/* Define : Support SMBUS channel E */
+#define SMBUS4_SUPPORT        				/* Define : Support SMBUS channel D */
+#define SMBUS5_SUPPORT        				/* Define : Support SMBUS channel E */
 
 /****************************************************************************
  *
@@ -98,9 +98,9 @@
 #define INIT_SWCBALR        		0x2E    /* I/O Port Low  Byte */
 
 #ifdef EC_FORMAL_RELEASE
-	#define INIT_I2EC					0x02    /* Enable I2EC R */
+	#define INIT_I2EC				0x02    /* Enable I2EC R */
 #else
-	#define INIT_I2EC    				0x03   	/* Enable I2EC R/W */
+	#define INIT_I2EC    			0x03   	/* Enable I2EC R/W */
 #endif /*EC_FORMAL_RELEASE*/
 
 
@@ -135,13 +135,13 @@
  *
 *****************************************************************************/
 
-#define PLLFreqSetting01        0x01    // 18 MHZ PLL frequency
-#define PLLFreqSetting03        0x03    // 32.3 MHZ PLL frequency
-#define PLLFreqSetting07        0x07    // 64.5 MHZ PLL frequency
-#define PLLFreqSetting09        0x09    // 48Mhz MHZ PLL frequency
+#define PLLFreqSetting01        	0x01    // 18 MHZ PLL frequency
+#define PLLFreqSetting03        	0x03    // 32.3 MHZ PLL frequency
+#define PLLFreqSetting07        	0x07    // 64.5 MHZ PLL frequency
+#define PLLFreqSetting09        	0x09    // 48Mhz MHZ PLL frequency
 
 
-#define ProjectPLLSetting		PLLFreqSetting03
+#define ProjectPLLSetting			PLLFreqSetting03
 
 
 /****************************************************************************
@@ -152,7 +152,7 @@
  *
 *****************************************************************************/
 
-#define MIRROR_CODE_SUPPORT             			/* Define : Support iTE mirror code : download from BIOS flash*/
+#define MIRROR_CODE_SUPPORT             	/* Define : Support iTE mirror code : download from BIOS flash*/
 #define BBK_CHECKSUM_SUPPORT
 //#define BBK_PROTECT_SUPPORT
 //#define MIRROR_WRITEONCE_SUPPORT
@@ -161,35 +161,35 @@
 #define EC_256KB					1
 #define EC_CODE_SIZE				EC_256KB
 
-#define IS_EFLASH_256()				1//(EC_CODE_SIZE == EC_256KB)
-//#define IS_EFLASH_128()				(EC_CODE_SIZE == EC_128KB)
+#define IS_EFLASH_256()				1		// (EC_CODE_SIZE == EC_256KB)
+//#define IS_EFLASH_128()					// (EC_CODE_SIZE == EC_128KB)
 
 
 #ifdef MIRROR_WRITEONCE_SUPPORT
-	#define BBkMirrorSize               0x00  	/* Mirror Size (0x7F = 128 KB) */
+	#define BBkMirrorSize           0x00  	/* Mirror Size (0x7F = 128 KB) */
 #else
 
 	#if (EC_CODE_SIZE == EC_128KB)
-		#define BBkMirrorSize    	        0x7D	/* Mirror Size (126 KB) */
+		#define BBkMirrorSize    	0x7D	/* Mirror Size (126 KB) */
 	#elif (EC_CODE_SIZE == EC_256KB)
-		//#define BBkMirrorSize 			  0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
-		#define BBkMirrorSize				0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
+		//#define BBkMirrorSize 	0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
+		#define BBkMirrorSize		0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
 	#endif
 
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
 
 
 #ifdef CONFIG_ESPI_INTERFACE
-	#define EC_Signature_7th 0xA4 				/* eSPI */
+	#define EC_Signature_7th 		0xA4	/* eSPI */
 #else
-	#define EC_Signature_7th 0xA5 				/* LPC */
+	#define EC_Signature_7th 		0xA5	/* LPC */
 #endif
 #ifdef MIRROR_CODE_SUPPORT
-	#define EC_Signature_Flag           0x95	/* Mirror Enable */
-	#define EC_Signature_Addr           BBkMirrorSize
+	#define EC_Signature_Flag       0x95	/* Mirror Enable */
+	#define EC_Signature_Addr       BBkMirrorSize
 #else
-	#define EC_Signature_Flag 			0xB5	/* Mirror Disable */
-	#define EC_Signature_Addr 			0xAA
+	#define EC_Signature_Flag 		0xB5	/* Mirror Disable */
+	#define EC_Signature_Addr 		0xAA
 #endif
 
 
@@ -203,15 +203,15 @@
 
 /* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
-	#define PECI_SUPPORT                        /* Define : support PECI function */
-	#define PM3_SUPPORT                    	    /* Define : For intel PECI stress tool and other OEM command via PMC3 */
+	#define PECI_SUPPORT                   	/* Define : support PECI function */
+	#define PM3_SUPPORT                    	/* Define : For intel PECI stress tool and other OEM command via PMC3 */
 	#define PM4_SUPPORT
 	//#define AMD_GPU_POWER_CONTROL
 
 	#ifdef CONFIG_ESPI_INTERFACE
-		#define ESPI_INTERFACE_SUPPORT  	TRUE
-		#define VW_SCI_SMI_SUPPORT			TRUE
-		#define VW_PLTRST_SUPPORT			TRUE
+		#define ESPI_INTERFACE_SUPPORT  TRUE
+		#define VW_SCI_SMI_SUPPORT		TRUE
+		#define VW_PLTRST_SUPPORT		TRUE
 		#define PECI_OVER_ESPI_SUPPORT
 	#else
 		#define ESPI_INTERFACE_SUPPORT  FALSE
@@ -259,17 +259,17 @@
  */
 
 #if (TouchPad_only)
-	#define MultiplexedModes    		    FALSE   /* 1 : Support multiplexed modes. */
-	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MultiplexedModes    	FALSE   /* 1 : Support multiplexed modes. */
+	#define PS2IFHotPlugHotSwap     0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #else
-	#define MultiplexedModes    		    TRUE    /* 1 : Support multiplexed modes. */
-	#define PS2IFHotPlugHotSwap         0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MultiplexedModes    	TRUE    /* 1 : Support multiplexed modes. */
+	#define PS2IFHotPlugHotSwap     0       /* 1 : Support PS2 interface hot-plug, hot-swap */
 #endif
 
 //#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
 #if (PS2_interface)
-	#define Hook_Func_DisablePS2				/* hook function to oem check touch pad disable*/
-	#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
+	#define Hook_Func_DisablePS2			/* hook function to oem check touch pad disable*/
+	#define Hook_Func_CheckPS2Wake			/* hook function to oem check check s3 tp wake*/
 #endif
 
 /****************************************************************************
