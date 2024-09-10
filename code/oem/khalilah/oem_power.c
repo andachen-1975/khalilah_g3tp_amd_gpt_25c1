@@ -3419,11 +3419,18 @@ void Hook_LPCRST(void)
 		}
 
 #ifdef BOE_PANEL_NOISE_WA
+
 		/*
 		 * Disable EC Panel backlight control function
 		 * Panel backlight control back to GPU/APU
 		*/
-		IO_EC_BKOFF_ON();
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+		{
+			/* workaround only in Lid is Open */
+			LID_CONTROL_Open();
+		}
+
+		// IO_EC_BKOFF_ON();
 #endif
 		CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 #if (HP_BLT_SUPPORT)

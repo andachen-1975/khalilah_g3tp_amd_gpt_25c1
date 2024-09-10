@@ -1584,7 +1584,13 @@ void PM2_Cmd_B9Data(void)
 #ifdef BOE_PANEL_NOISE_WA
 void PM2_Cmd_C0(void)
 {
-	IO_EC_BKOFF_OFF();
+	if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+	{
+		/* workaround only in Lid is Open */
+		LID_CONTROL_Close();
+	}
+
+	//	IO_EC_BKOFF_OFF();
 }
 #endif
 /*
