@@ -369,10 +369,10 @@ void EC_MAINON_OFF_GPIO(void)
 {
 #if (PS2_interface)
 	PS2DeviceInactive();    // For touchpad issue
-#endif
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = INPUT;         // PS2 interface
 	GPCRF1 = INPUT;
+#endif
 #endif
 #if 0	// CHECK
 #ifdef SMCLK2_PIN_SEL_SUPPORT
@@ -393,10 +393,10 @@ void EC_HWPG_ON_GPIO(void)
 {
 #if (PS2_interface)
 	PS2DeviceInactive();    // For touchpad issue
-#endif
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = ALT;           // PS2 interface
 	GPCRF1 = ALT;
+#endif
 #endif
 #if 0	// CHECK
 #ifdef SMCLK2_PIN_SEL_SUPPORT

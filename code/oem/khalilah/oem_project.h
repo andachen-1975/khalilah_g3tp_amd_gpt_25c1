@@ -565,7 +565,7 @@
 #endif
 
 #if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE & TI_PD))
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE
+	#define AMD_MUX_ERROR_SUPPORT 			FALSE	/* */
 #else
 	#define AMD_MUX_ERROR_SUPPORT 			FALSE
 #endif
@@ -638,10 +638,10 @@
 #define EC_LED_SUPPORT              	TRUE    // True : support LED control function
 #define EC_ACPI_WR_HOOK_SUPPORT        	TRUE    // True : Hook function For ACPI command 0x81 write EC space
 #define EC_S3_KBD_WAKE_SUPPORT          TRUE    // True : support S3 wake up from internal keyboard
-#define EC_S3_ITPD_WAKE_SUPPORT         TRUE    // True : support S3 wake up from internal touchpad
+#define EC_S3_ITPD_WAKE_SUPPORT         FALSE   // True : support S3 wake up from internal touchpad
 #define INSYDE_BIOS_SUPPORT             TRUE    // True : BIOS code base is used Insyde BIOS
 #define EC_S5_KEYSCAN_OFF_SUPPORT       FALSE   // True : EC doesn't scan keyboard in S5 S4
-//#define EC_S5_ADC_OFF_SUPPORT           FALSE   // True : EC Disable DAC module in S5 S4
+//#define EC_S5_ADC_OFF_SUPPORT         FALSE   // True : EC Disable DAC module in S5 S4
 #define EC_DC_CRISIS_HOTKEY_SUPPORT     TRUE    // True : Support DC mode crisis hotkey checking.
 #define EC_RTC_TIMER_SUPPORT           	TRUE    // True : Support EC external timer2 emulates RTC function.
 #define EC_RTC_TIMER_CAL_SUPPORT        TRUE    // True : To add/sub offset time of EC RTC time in S5,S4,and S3.
