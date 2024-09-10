@@ -1359,7 +1359,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 
 				/* Lid close */
 				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid)
-#if (HDMI_ON_LID_CLOSE_SUPPORT)		// NEED TO CHECK
+#if (LID_OFF_PWRON_HDMI_SUPPORT)		// NEED TO CHECK
 						/* It's not meet HDMI IN power on condition */
 						&& (Read_HDMI_In() == 0)
 #endif

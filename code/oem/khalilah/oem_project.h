@@ -616,19 +616,19 @@
 //-----------------------------------------------------------------------------
 // Barrel Adapter
 //-----------------------------------------------------------------------------
-#define SUPPORT_ADP_45W		FALSE	// Platform support 45W adapter
-#define SUPPORT_ADP_65W		FALSE	// Platform support 65W adapter
-#define SUPPORT_ADP_90W		FALSE	// Platform support 90W adapter
-#define SUPPORT_ADP_120W	FALSE	// Platform support 120W adapter
-#define SUPPORT_ADP_135W	FALSE	// Platform support 135W adapter
-#define SUPPORT_ADP_150W	FALSE	// Platform support 150W adapter
-#define SUPPORT_ADP_180W	FALSE	// Platform support 180W adapter
-#define SUPPORT_ADP_200W	FALSE	// Platform support 200W adapter
-#define SUPPORT_ADP_230W    TRUE	// Platform support 230W adapter
-#define SUPPORT_ADP_280W    FALSE	// Platform support 280W adapter
-#define SUPPORT_ADP_330W	FALSE	// Platform support 330W adapter
+#define SUPPORT_ADP_45W				FALSE	// Platform support 45W adapter
+#define SUPPORT_ADP_65W				FALSE	// Platform support 65W adapter
+#define SUPPORT_ADP_90W				FALSE	// Platform support 90W adapter
+#define SUPPORT_ADP_120W			FALSE	// Platform support 120W adapter
+#define SUPPORT_ADP_135W			FALSE	// Platform support 135W adapter
+#define SUPPORT_ADP_150W			FALSE	// Platform support 150W adapter
+#define SUPPORT_ADP_180W			FALSE	// Platform support 180W adapter
+#define SUPPORT_ADP_200W			FALSE	// Platform support 200W adapter
+#define SUPPORT_ADP_230W    		TRUE	// Platform support 230W adapter
+#define SUPPORT_ADP_280W    		FALSE	// Platform support 280W adapter
+#define SUPPORT_ADP_330W			FALSE	// Platform support 330W adapter
 
-#define SATColNum			5	// The Column Number of SmartAdapterTab
+#define SATColNum					5		// The Column Number of SmartAdapterTab
 
 //
 //-----------------------------------------------------------------------------
@@ -665,7 +665,8 @@
 #define HOST_OBF_WA           		FALSE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
 #define BOE_PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
-/* Khalilah project to fix Panel T10 timing  */
+											/* Khalilah project to fix Panel T10 timing  */
+
 //-----------------------------------------------------------------------------
 // Project work run
 //-----------------------------------------------------------------------------
@@ -674,16 +675,14 @@
 #define HP_BAT_SAFETY_SUPPORT		FALSE
 #define HP_BAT_COUNTERFEIT_SUPPORT	TRUE	// enable
 #define HP_BAT_CARE_SUPPORT			TRUE
+
 /*
 	TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
 	** Battery Care Function (100%): The battery charge stops at 91~100%.
 	** Battery Care Function (80%): The battery charge stops at 76~80%.
 	** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
-#define HDMI_ON_LID_CLOSE_SUPPORT	FALSE
-
-
-
+#define LID_OFF_PWRON_HDMI_SUPPORT	TRUE
 
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash

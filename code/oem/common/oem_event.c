@@ -757,7 +757,7 @@ void PSWPressed(void)
 #if 0 // (TYPEC_PD_TYPE & RTK_PD)	// 20240313 NEED TO CHECK
 			|| RtkPDGetPowerButtonPressed()
 #endif
-#if (HDMI_ON_LID_CLOSE_SUPPORT)
+#if (LID_OFF_PWRON_HDMI_SUPPORT)
 			/* Lid Close HDMI Plug IN or Display Dongle Plug IN */
 			|| Read_HDMI_In()
 #endif
