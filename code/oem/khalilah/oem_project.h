@@ -238,7 +238,7 @@
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
-#define AMD_THERMAL_SUPPORT 	    FALSE   /* True : Support AMD VGA thermal sensor */
+#define AMD_THERMAL_SUPPORT 	    FALSE   /* TRUE : Support AMD VGA thermal sensor */
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
@@ -252,7 +252,7 @@
  *
 *****************************************************************************/
 #define PS2_interface				FALSE
-#define TouchPad_only       	    TRUE    /* True : Only touch pad device in this project */
+#define TouchPad_only       	    TRUE    /* TRUE : Only touch pad device in this project */
 /*
  * Note : If TouchPad_only is set, remeber to call
  * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
@@ -279,33 +279,33 @@
  *
  *
  ****************************************************************************/
-//#define KB_FnStickKey           0       	/* True : for Fn stick key function */
+//#define KB_FnStickKey           	0      	/* TRUE : for Fn stick key function */
 #define KB_HW_KeyScan                       /* To support hardward keyscan */
 
 #ifdef KB_HW_KeyScan
-	#define KB_CLICK_TWICE_DEBOUNCE		35		/* ignore same key in 35 ms */
+	#define KB_CLICK_TWICE_DEBOUNCE	35		/* ignore same key in 35 ms */
 #else
-	#define GPO_EXT_MATRIX     			FALSE 	/* True : for sw scan ,using GPO Pin scan keyboard */
+	#define GPO_EXT_MATRIX     		FALSE 	/* TRUE : for sw scan ,using GPO Pin scan keyboard */
 	#if (GPO_EXT_MATRIX)
-		#define GPOKeyPin1H		        SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
-		#define GPOKeyPin1L		        CLEAR_MASK(GPDRF,BIT(0))
-		#define GPOKeyPin1Ctl	        GPCRF0  // GPCRF0
+		#define GPOKeyPin1H		    SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
+		#define GPOKeyPin1L		    CLEAR_MASK(GPDRF,BIT(0))
+		#define GPOKeyPin1Ctl	    GPCRF0  // GPCRF0
 	#endif
 #endif
 #define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
 
 
 /*delay get keyboard buf when os init/disable/enable kb (AD/AE) */
-#define KB_OS_INIT_DELAY				TRUE
+#define KB_OS_INIT_DELAY			TRUE	/* TRUE : Key occur in AD/AE command */
 #if 0
-	#define KB_SKIP_FIND_PATH_LINE			11
+	#define KB_SKIP_FIND_PATH_LINE	11
 #endif
 
 //OEM_IN_KERNAL
 //#define OEMCheckInKernal
 
-#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT		TRUE	/*kernal keyboard scan extend io source */
-#define EXTEND_KEYBOARD_FROM_GPIO					FALSE	/*True : from ec gpio pin , FALSE : from io extender */
+#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* kernal keyboard scan extend io source */
+#define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* TRUE : from ec gpio pin , FALSE : from io extender */
 
 /****************************************************************************
  *
@@ -315,8 +315,8 @@
  *
  ****************************************************************************/
 
-#define IO8013_SUPPORT       FALSE 	// True : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       TRUE 	// True : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO8013_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8013 IC function
+#define IO830x_SUPPORT       		TRUE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
@@ -337,7 +337,7 @@
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL					TRUE	/* TRUE: For gaming model of lighting control */
+#define LIGHTING_CONTROL			TRUE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
 	//#define SUPPORT_LEDDRV_TLC59116
 	//#define SUPPORT_LEDDRV_NXP9955B
@@ -351,11 +351,11 @@
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           TRUE      /* Define for HP Fn stick key function */
+#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
-	#define HP_SYSTEM_ERROR_CAPSLK_LED		    /* Define for system error led == caps lock led */
+	#define HP_SYSTEM_ERROR_CAPSLK_LED		/* Define for system error led == caps lock led */
 #endif
 //#define HP_GSENSOR                        /* Define for HP Mobile mode or desktop mode */
 
@@ -383,7 +383,7 @@
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
-//#define HP_LID_AUTO_WAKE_24C2
+#define HP_LID_AUTO_WAKE_24C2
 #define HP_AMD_FAN_POLICY_25C1		TRUE
 #define HP_25C1_BATTERY_CHANGED
 
