@@ -103,7 +103,7 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 			 * modified for may enter Doze when EC WRST
 			 */
 			&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS,bat_incharge)
-#if (IR_SENSOR_SUPPORT)
+#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
 			&& (!u8IR_Debounce2)
 #endif
 			&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
@@ -240,7 +240,7 @@ void ECEnterDeepDozeMode(void)
 	}
 	else
 	{
-#if (IR_SENSOR_SUPPORT)
+#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
 
 		if (IS_MASK_CLEAR(u8IR_Sensor_Ctrl, IRSleep))
 		{
@@ -776,7 +776,7 @@ void CS_User_Absent(void)
 				if ((u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 						&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
 						&& ((u16Target_RPM1 == 0) && (u16Target_RPM2 == 0))
-#if (IR_SENSOR_SUPPORT)
+#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
 						&& (!u8IR_Debounce2)
 #endif
 						&& IS_MASK_CLEAR(u8BAT1_STATUS, bat_low))
@@ -882,11 +882,11 @@ void service_CsSpecial500ms()
 
 void service_CsSpecial50ms()
 {
-#if (IR_SENSOR_SUPPORT)
+#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
 
-	if (u8IR_Debounce)
+	if (u8IR_Debounce2)
 	{
-		u8IR_Debounce--;
+		u8IR_Debounce2--;
 	}
 
 #endif
