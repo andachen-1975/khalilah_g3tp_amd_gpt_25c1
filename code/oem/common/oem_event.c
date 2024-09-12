@@ -419,9 +419,8 @@ void AdapterOut(void)
 	u16AutoMode_OffTimer = 0;
 	u16AutoMode_OnTimer = 0;
 #endif
-#if (!HP_GAMING_MODEL)
 
-	if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
+	if (Read_S5_ON())
 	{
 		/*
 		 * report PCH AC Adapter plug out to enter deep sleep
@@ -430,12 +429,16 @@ void AdapterOut(void)
 
 		if (SystemIsS0)
 		{
-			u8DC_Prochot_Time = 10;
+			u8DC_Prochot_Time = 20;
 			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+
+			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
+			{
+				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
+			}
 		}
 	}
 
-#endif
 	/*
 	 * Configuration AC Adapter remove
 	 */
@@ -1478,25 +1481,6 @@ void BarrelACOut(void)
 	CLEAR_MASK(u8EVT_Status1, GetBarrel_ID);
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
 	CLEAR_MASK(u8PD_Source_Port, source_barrel);
-#if (HP_GAMING_MODEL)
-
-	if (Read_S5_ON())
-	{
-		ACPRESENT_OFF();
-
-		if (SystemIsS0)
-		{
-			u8DC_Prochot_Time = 20;
-			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
-
-			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
-			{
-				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
-			}
-		}
-	}
-
-#endif
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
 #endif
