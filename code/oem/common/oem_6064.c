@@ -292,7 +292,7 @@ void ResetKBCModule(void)
 	/* Disable KBC IRQ */
 	KBIRQR = 0x00;
 	KBHICR = (BIT3+BIT6);
-	HostOBFResetTime++;
+	u8HOST_OBF_RST_TIMER ++;
 }
 
 /*
@@ -306,14 +306,15 @@ void MonitorHostOBF(void)		// NEED TO CHECK
 		if (IS_MASK_SET(KBHISR,OBF) && IS_MASK_CLEAR(KBHISR,P_IBF))
 		{
 			/* OBF and IBE */
-			if (++HostOBFCheckTimer > 100)
+			if (++u8HOST_OBF_CHK_TIMER > 100)
 			{
 				/* 10 seconds, 100ms time based */
-				HostOBFCheckTimer = 0x00;
+				u8HOST_OBF_CHK_TIMER = 0x00;
 
-				if (HostOBFResetTime<50)
+				if (u8HOST_OBF_RST_TIMER < 50)
 				{
 					/* Re-try 50 time */
+					Clear_Key();
 					ResetKBCModule();
 
 					if (Ccb42_SYS_FLAG)
@@ -336,24 +337,26 @@ void MonitorHostOBF(void)		// NEED TO CHECK
 							GENIRQ=1;
 						}
 					}
-					else
-					{
-						/* Mouse data */
-						if ((MouseDriverIn == 1)
-								&& (Ccb42_DISAB_AUX == 0)
-								&& (Ccb42_INTR_AUX))
-						{
-							ResetMSPendingData();
-							/* Reset command */
-							Send2Port((Main_MOUSE_CHN - 1), 0xFF, SendCmdToMS);
-						}
-					}
+
+					/* Touchpad is I2C Type */
+					//else
+					//{
+					/* Mouse data */
+					//	if ((MouseDriverIn == 1)
+					//			&& (Ccb42_DISAB_AUX == 0)
+					//			&& (Ccb42_INTR_AUX))
+					//	{
+					//		ResetMSPendingData();
+					//		/* Reset command */
+					//		Send2Port((Main_MOUSE_CHN - 1), 0xFF, SendCmdToMS);
+					//	}
+					//}
 				}
 			}
 		}
 		else
 		{
-			HostOBFCheckTimer = 0x00;
+			u8HOST_OBF_CHK_TIMER = 0x00;
 		}
 	}
 }

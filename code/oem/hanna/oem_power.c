@@ -1496,7 +1496,7 @@ void OEM_SX_S0CommVar(void)
 	DeepSleepMode = 0;
 #endif
 #if (HOST_OBF_WA)
-	HostOBFResetTime = 0x00;
+	u8HOST_OBF_RST_TIMER = 0x00;
 #endif
 	ClearShipStorageModeFailStatus();
 

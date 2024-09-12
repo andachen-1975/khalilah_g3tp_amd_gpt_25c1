@@ -606,6 +606,7 @@ typedef struct _SCI_EVT_BUF
 #define lid_auto_state				BIT0	/* 1: */
 #define acdc_auto_state				BIT1	/* 1: */
 
+
 /* ### 0x02B8 ~ 0x02FF ###
  * Smart Battery Charger Register Variable
  */
@@ -2249,6 +2250,11 @@ typedef struct _BAT_DATA_LAST
 #define uBAT_DATA_LAST          	(*((uBAT_DATA_LAST *)(OEMRAM7+0x80)))	/* (app) shutdown code */
 #define	u8HP_BAT1_DATA				uBAT_DATA_LAST.u8Data_Buf
 #define u8HP_BAT1_INDEX				ECMEM_U8(OEMRAM7+0xB0)
+#endif
+
+#if (HOST_OBF_WA)
+	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB2)
+	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB3)
 #endif
 
 /* [FF:F0] - Backward Compatibile to IT5570 */

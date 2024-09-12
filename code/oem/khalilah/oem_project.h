@@ -662,7 +662,7 @@
 // WORK AROUND
 //-----------------------------------------------------------------------------
 #define EC_EXT2_WA               	TRUE    //
-#define HOST_OBF_WA           		FALSE   // OBF
+#define HOST_OBF_WA           		TRUE   	// OBF
 #define SUPPORT_SHUTTERCAM			FALSE
 #define BOE_PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
 /* Khalilah project to fix Panel T10 timing  */
@@ -749,9 +749,9 @@
 #define CATERR_DETECTION			FALSE	//
 
 #if (!EC_PORT_80H_DEBUG_MAXIM6958)
-	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO  FALSE	// ENABLE for DB debug send 80 port data to gpio
 #else
-	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO  FALSE	// ENABLE for DB debug send 80 port data to gpio
 #endif
 
 #define EC_ITPD_WAKE_DEBUG          FALSE

@@ -38,6 +38,7 @@
 #define Q_BRIGHTNESS_DOWN           0x10        /* Brightness Down Event */
 #define Q_BRIGHTNESS_UP             0x11        /* Brightness Up Event */
 #define Q_WIRELESS_ON_OFF           0x15        /* Wrieless On/Off */
+#define Q_HOST_KBC_OBF				0x19		/* Notify BIOS read OBF */
 
 #define Q_POWER_MANAGEMENT          0x20        /* Power management event */
 #define Q_BAT_COUNTERFEIT           0x21        /* BATTERY is Counterfeit */
