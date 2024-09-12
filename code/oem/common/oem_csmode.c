@@ -956,17 +956,17 @@ void service_CsSpecial1ms(void)
 	}
 
 #ifdef PWRSW_8S_HWRST_SUPPORT
-	// monitor LID_EC pin if low, it mean's LID is close
-	// that need disable HW power button WDT to avoid power button to reset system!!
+	/* monitor LID_EC pin if low, it mean's LID is close
+	 * that need disable HW power button WDT to avoid power button to reset system!! */
 #if (DISABLE_PWRBTNRST_BY_LID)
 
 	if (Read_LID())
 	{
-		SET_MASK(GCR9, BIT2);// reset PWSW1EN2
+		SET_MASK(GCR9, BIT2);	/* reset PWSW1EN2 */
 	}
 
-#endif // End of DISABLE_PWRBTNRST_BY_LID
-#endif // End of EC8sHWResetSupport
+#endif
+#endif
 	SystemStateManager();       // System Power Control
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();

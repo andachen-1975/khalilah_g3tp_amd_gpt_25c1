@@ -120,6 +120,24 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	}
 
 #endif
+#ifdef PWRSW_8S_HWRST_SUPPORT
+
+	if (u8BIOS_CMD == 0x5E)
+	{
+		SET_MASK(GCR9, BIT2);	/* reset PWSW1EN2 */
+	}
+
+	/* monitor LID_EC pin if low, it mean's LID is close
+	 * that need disable HW power button WDT to avoid power button to reset system!! */
+#if (DISABLE_PWRBTNRST_BY_LID)
+
+	if (Read_LID())
+	{
+		SET_MASK(GCR9, BIT2);	/* reset PWSW1EN2 */
+	}
+
+#endif
+#endif
 #ifdef SMBUS_CENTER_SUPPORT
 	SMBusCenter();
 #endif
