@@ -436,9 +436,13 @@ void InitCharger(void)
 	u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
 	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION3);
 	u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_DC;
-	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION4);
+	write_bat_charger(SBC_C_OPTION4, &u16SBC_CHG_OPTION4);
 	u16SBC_CHG_STA = BQ25728_0x20_Setting_DC;
 	write_bat_charger(SBC_C_CHG_STA, &u16SBC_CHG_STA);
+	u16SBC_Input_Current = 0x3600;
+	write_bat_charger(SBC_C_IIN_DPM, &u16SBC_Input_Current);
+	u16SBC_Input_Current = 0x3600;
+	write_bat_charger(SBC_C_INN_HOST, &u16SBC_Input_Current);
 	/*
 	 * Configuration PROCHOT Option
 	 */
@@ -562,11 +566,101 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0x0A00;
+				u16SBC_Input_Current = 0x6000;
 			}
 			else
 			{
-				u16SBC_Input_Current = (UINT16)((u16SBC_InCurr * AC_CURRENT_SENSE)/AC_SENSE_BASE);
+				if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+				{
+					u16SBC_Input_Current = 0X6000;
+				}
+				else // AC only & AC+DC
+				{
+					//u16SBC_Input_Current = (UINT16)((u16SBC_InCurr * AC_CURRENT_SENSE)/AC_SENSE_BASE);
+					switch (u8SMART_ADAPTER_ID & 0x0F)
+					{
+					case ADP_PD_140W:
+					case ADP_PD_100W:
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = 0X6000;
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = 0X5900;
+							}
+							else
+							{
+								u16SBC_Input_Current = 0X6300;
+							}
+						}
+
+						break;
+
+					case ADP_PD_90W:
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = 0X5400;
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = 0X5000;
+							}
+							else
+							{
+								u16SBC_Input_Current = 0X5900;
+							}
+						}
+
+						break;
+
+					case ADP_PD_65W:
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = 0X3C00;
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = 0X3A00;
+							}
+							else
+							{
+								u16SBC_Input_Current = 0X4000;
+							}
+						}
+
+						break;
+
+					case ADP_PD_45W:
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = 0X3400;
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = 0X3600;
+							}
+							else
+							{
+								u16SBC_Input_Current = 0X3A00;
+							}
+						}
+
+						break;
+
+					default :
+						u16SBC_Input_Current = 0X6000;
+						break;
+					}
+				}
 			}
 
 			/*
@@ -587,7 +681,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* setup enter learn mode */
-				SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+				//SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
 			}
 			else
 			{
@@ -640,18 +734,18 @@ void ChargerMethod(void)		// NEED TO CHECK
 				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P;
-					u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
+					//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
 				else							/* 3Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
-					u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_3S;
+					//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_3S;
 				}
 			}
 			else
 			{
 				u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_Init;
-				u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
+				//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 			}
 
 			/*

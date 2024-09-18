@@ -875,6 +875,19 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 					break;
 
+				case (System_100W):
+				case (System_90W):
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
 				default:
 					break;
 				}
@@ -885,6 +898,8 @@ UINT8 CheckSystemAdpTooSmall(void)
 			{
 				switch (u8SUITABLE_ADAPTER_ID)
 				{
+				case (System_100W):
+				case (System_90W):
 				case (System_65W):
 				case (System_45W):
 					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (15*2)))

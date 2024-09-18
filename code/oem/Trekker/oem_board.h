@@ -19,8 +19,12 @@
 typedef enum
 {
 	NULL_BOARDID,
-	ARL_H_GN21_X4_145W	= 0x01,
-	ARL_H_GN21_X4_80W	= 0x02,
+	ARL_H_GN21		= 0x01,
+	ARL_H_UMA		= 0x02,
+	RPL_H_UMA		= 0x03,
+
+	//ARL_H_GN21_X4_145W	= 0x01,
+	//ARL_H_GN21_X4_80W	= 0x02,
 
 	//GPU_ID1_NV_GN21_X4          = 0x81,
 	//GPU_ID2_NV_GN21_X2          = 0x82,
