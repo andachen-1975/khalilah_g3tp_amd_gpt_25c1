@@ -106,9 +106,9 @@
 	/*
 	* BQ25728 REG 0x12 Charge Option 0
 	*/
-	#define BQ25728_0x12_Setting_AC			0x664E
-	#define BQ25728_0x12_Setting_DC			0x664E
-	#define BQ25728_0x12_Setting_AC_DC		0x664E
+	#define BQ25728_0x12_Setting_AC			0x064E
+	#define BQ25728_0x12_Setting_DC			0x064E
+	#define BQ25728_0x12_Setting_AC_DC		0x064E
 
 	/*
 	* BQ25728 REG 0x30 Charge Option 1 (default 0x3300)
@@ -148,9 +148,9 @@
 	/*
 	* BQ25728 REG 0x21 Prochot Status (default 0x)
 	*/
-	#define BQ25728_0x21_Setting_AC			0x80B7
-	#define BQ25728_0x21_Setting_DC			0x80B7
-	#define BQ25728_0x21_Setting_AC_DC		0x80B7
+	#define BQ25728_0x21_Setting_AC			0xB800
+	#define BQ25728_0x21_Setting_DC			0xB800
+	#define BQ25728_0x21_Setting_AC_DC		0xB800
 
 	/*
 	* BQ25728 REG 0x33 Prochot Option 0 (default 0x4A81)
@@ -168,13 +168,6 @@
 	#define BQ25728_0x34_Setting_DC_3S		0x4EBB
 	#define BQ25728_0x34_Setting_AC_DC		0x3EBB
 
-	/*
-	* BQ24800 REG 0x3E Minimum System Voltage
-	*/
-	#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_3S2P
-	#define BQ24800_0x3E_Setting_4S1P	0x2F00
-	#define BQ24800_0x3E_Setting_3S2P	0x2300
-	#define REG3E_MSV_MASK				0x3F00
 
 	/*
 	* 0x47 AC Prochot# ISL9238C

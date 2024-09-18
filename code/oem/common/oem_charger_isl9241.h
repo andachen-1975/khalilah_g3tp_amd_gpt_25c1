@@ -99,16 +99,16 @@
 	/*
 	* ISL9241 0x3C Control1
 	*/
-	#define ISL9241_0x3C_Setting_AC			0x028B
-	#define ISL9241_0x3C_Setting_DC			0x029B
-	#define ISL9241_0x3C_Setting_AC_DC		0x028B
+	#define ISL9241_0x3C_Setting_AC			0x0283
+	#define ISL9241_0x3C_Setting_DC			0x0293
+	#define ISL9241_0x3C_Setting_AC_DC		0x0283
 
 	/*
 	* ISL9241 0x3D Control2
 	*/
-	#define ISL9241_0x3D_Setting_AC			0x6000
-	#define ISL9241_0x3D_Setting_DC			0x6000
-	#define ISL9241_0x3D_Setting_AC_DC		0x6000
+	#define ISL9241_0x3D_Setting_AC			0x6200
+	#define ISL9241_0x3D_Setting_DC			0x6200
+	#define ISL9241_0x3D_Setting_AC_DC		0x6200
 
 	/*
 	* ISL9241 0x4C Control3
@@ -130,7 +130,10 @@
 	#define ISL9241_0x38_Setting_AC			0xC400
 	#define ISL9241_0x38_Setting_DC			0xC400
 	#define ISL9241_0x38_Setting_AC_DC		0xC400
-
+	/*
+	* ISL9241 0x39 Control7
+	*/
+	#define ISL9241_0x39_Setting			0x0000
 	/*
 	* ISL9241 0x40 ACOK Reference
 	*/
@@ -141,9 +144,9 @@
 	/*
 	* ISL9241 0x3E MinChargeVoltage
 	*/
-	#define ISL9241_0x3E_Setting_AC			0x2EC0
-	#define ISL9241_0x3E_Setting_DC			0x2EC0
-	#define ISL9241_0x3E_Setting_AC_DC		0x2EC0
+	#define ISL9241_0x3E_Setting_AC			0x3000
+	#define ISL9241_0x3E_Setting_DC			0x3000
+	#define ISL9241_0x3E_Setting_AC_DC		0x3000
 
 	/*
 	* ISL9241 0x47 AC Prochot
@@ -265,7 +268,7 @@
 	#define CURR_MAXCHG         	((6000 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 
 	#if (BAT_CHARGER_SUPPORT)
-		#define SMBUS_CHG_TABLE_SIZE 		26		/* Manual setting*/
+		#define SMBUS_CHG_TABLE_SIZE 		24		/* Manual setting*/
 	#endif
 
 	extern void InitCharger(void);

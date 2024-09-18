@@ -212,7 +212,7 @@
 	#if (PROJECT_PLATFORM == ENVY_RPL)
 		#define GPEVSR_INIT				0x00
 	#else
-		#define GPEVSR_INIT				(0x00|GPE3VS)
+		#define GPEVSR_INIT				(0x00)
 	#endif
 
 	/* GPF Voltage Selection Register (GPFVSR)
@@ -282,7 +282,7 @@
 	* BIT1     - GPJ1 Input Voltage Selection
 	* BIT0     - GPJ0 Input Voltage Selection
 	*/
-	#define GPJVSR_INIT				(0x00|GPJ5VS)
+	#define GPJVSR_INIT				(0x00)
 #endif /* GPIO_VOLT_SEL_SUPPORT */
 
 /*-----------------------------------------------------------------------------
@@ -552,7 +552,7 @@
  * GPJ7(USBPW_ON)		GPO			0			0			0
  */
 
-#define PORTJ_INIT      0x00            /* PORT DATA			*/
+#define PORTJ_INIT      0x20            /* PORT DATA			*/
 #define GPOTJ_INIT		0x10            /* PORT GPO TYPE		*/
 
 #define PORTJ0_CTRL     OUTPUT          /* EC_RTC_RST			*/
@@ -999,8 +999,8 @@
 // PWM output
 //-----------------------------------------------------------------------------
 #define PWM_KB_LED                  DCR3			/* KB_LED_EN# (PWM3)	*/
-#define PWM_KB_Lv0                  CTR3            /* 0%					*/
-#define PWM_KB_Lv1                  0               /* 100%					*/
+#define PWM_KB_Lv0                  0	            /* 0%					*/
+#define PWM_KB_Lv1                  CTR3           	/* 100%					*/
 #define PWM_KB_Lv2                  (CTR3 >> 1)     /* 50%					*/
 
 #define Fan1_PWM                    DCR4            /* FAN1_PWM (PWM4)		*/

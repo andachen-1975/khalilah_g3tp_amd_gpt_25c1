@@ -384,11 +384,11 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_AC_Prochot,		F_Set_AC_Prochot,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_DC_Prochot,		F_Set_DC_Prochot,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_MIN_CHG_V,	(UINT8 *) &u16SBC_Min_Chg_Volt,		F_Set_Opt3,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL3,	(UINT8 *) &u16SBC_Control3,			F_Set_Opt4,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL4,	(UINT8 *) &u16SBC_Control4,			F_Set_Opt7,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CTRL7,	(UINT8 *) &u16SBC_Control7,			F_Set_ACok,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_ACOK_Ref,	(UINT8 *) &u16SBC_ACOK,				F_Set_Min_Sys_Volt,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_MIN_CHG_V,(UINT8 *) &u16SBC_Min_Chg_Volt,		F_Set_Min_Sys_Volt,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL3,	(UINT8 *) &u16SBC_Control3,			F_Set_Opt3,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_CTRL4,	(UINT8 *) &u16SBC_Control4,			F_Set_Opt4,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CTRL7,	(UINT8 *) &u16SBC_Control7,			F_Set_Opt7,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	//{ Cmd_WriteWord,    Charger_Addr,   SBC_C_ACOK_Ref,	(UINT8 *) &u16SBC_ACOK,				F_Set_ACok,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_INPUT_CURR,	(UINT8 *) &u16SBC_R_Input_Current,  F_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
@@ -399,11 +399,11 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_AC_PHOT,	(UINT8 *) &u16SBC_R_AC_Prochot,		F_Get_AC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_DC_PHOT,	(UINT8 *) &u16SBC_R_DC_Prochot,		F_Get_DC_Prochot,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_MIN_CHG_V,	(UINT8 *) &u16SBC_R_Min_Chg_Volt,	F_Set_Opt3,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL3,	(UINT8 *) &u16SBC_R_Control3,		F_Set_Opt4,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL4,	(UINT8 *) &u16SBC_R_Control4,		F_Set_Opt7,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,    	Charger_Addr,   SBC_C_CTRL7,	(UINT8 *) &u16SBC_R_Control7,		F_Set_ACok,			&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
-	{ Cmd_ReadWord,    	Charger_Addr,   SBC_C_ACOK_Ref,	(UINT8 *) &u16SBC_R_ACOK,			F_Set_Min_Sys_Volt,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_MIN_CHG_V,(UINT8 *) &u16SBC_R_Min_Chg_Volt,	F_Get_Min_Sys_Volt,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL3,	(UINT8 *) &u16SBC_R_Control3,		F_Get_Opt3,			&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_CTRL4,	(UINT8 *) &u16SBC_R_Control4,		F_Get_Opt4,			&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,    	Charger_Addr,   SBC_C_CTRL7,	(UINT8 *) &u16SBC_R_Control7,		F_Get_Opt7,			&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	//{ Cmd_ReadWord,    	Charger_Addr,   SBC_C_ACOK_Ref,	(UINT8 *) &u16SBC_R_ACOK,			F_Get_ACok,			&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 
 };
 
@@ -424,35 +424,40 @@ UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
 void InitCharger(void)
 {
 	/*
+	 * set 0x39 Charger Control0
+	 */
+	u16SBC_Control0 = ISL9241_0x39_Setting;
+	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control1);
+	/*
 	 * set 0x3C Charger Control1
 	 */
-	u16SBC_Control2 = ISL9241_0x3C_Setting_DC;
+	u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
 	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control1);
 	/*
 	 * set 0x3D Charger Control2
 	 */
-	u16SBC_Control1 = ISL9241_0x3D_Setting_DC;
+	u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
 	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control2);
 	/*
 	 * set 0x3C Charger Control3
 	 */
-	u16SBC_Control2 = ISL9241_0x4C_Setting_DC;
+	u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
 	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control3);
 	/*
 	 * set 0x3D Charger Control4
 	 */
-	u16SBC_Control1 = ISL9241_0x4E_Setting_DC;
+	u16SBC_Control4 = ISL9241_0x4E_Setting_DC;
 	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control4);
 	/*
 	 * set 0x3C Charger Control7
 	 */
-	u16SBC_Control2 = ISL9241_0x38_Setting_DC;
+	u16SBC_Control7 = ISL9241_0x38_Setting_DC;
 	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control7);
 	/*
 	 * set 0x3D ACOK Reference
 	 */
-	u16SBC_Control1 = ISL9241_0x40_Setting_DC;
-	write_bat_charger(SBC_C_CTRL1, &u16SBC_ACOK);
+	//u16SBC_ACOK = ISL9241_0x40_Setting_DC;
+	//write_bat_charger(SBC_C_CTRL1, &u16SBC_ACOK);
 	/*
 	 * set 0x3E MinChargeVoltage
 	 */
@@ -534,7 +539,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 		if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_shipmode))
 		{
 			u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Opt0+F_Get_Opt2+F_Get_Opt1);
-			u8SMBus1_Flag9 |= (F_Get_AC_Prochot+F_Get_DC_Prochot+F_Get_Opt3+F_Get_Opt4+F_Get_Opt7+F_Get_ACok+F_Get_Min_Sys_Volt);
+			u8SMBus1_Flag9 |= (F_Get_AC_Prochot+F_Get_DC_Prochot+F_Get_Opt3+F_Get_Opt4+F_Get_Opt7+F_Get_Min_Sys_Volt);
 			SetChargerState(SCSTEP_CHG_WR_REG);
 		}
 
@@ -575,7 +580,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0x0A00;
+				u16SBC_Input_Current = 0x17FC;//0x0A00;
 			}
 			else
 			{
@@ -597,7 +602,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				// if both AC and Batt plug in !!
 				if (SystemIsS5)
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_AC_DC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_AC_DC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_AC_DC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_AC_DC;
@@ -607,20 +612,20 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 				else
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_AC;
-					u16SBC_Control1 = ISL9241_0x3C_Setting_AC;
-					u16SBC_Control2 = ISL9241_0x3D_Setting_AC;
-					u16SBC_Control3 = ISL9241_0x4C_Setting_AC;
-					u16SBC_Control4 = ISL9241_0x4E_Setting_AC;
-					u16SBC_Control7 = ISL9241_0x38_Setting_AC;
-					u16SBC_Min_Chg_Volt = ISL9241_0x3E_Setting_AC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
+					u16SBC_Control1 = ISL9241_0x3C_Setting_AC_DC;
+					u16SBC_Control2 = ISL9241_0x3D_Setting_AC_DC;
+					u16SBC_Control3 = ISL9241_0x4C_Setting_AC_DC;
+					u16SBC_Control4 = ISL9241_0x4E_Setting_AC_DC;
+					u16SBC_Control7 = ISL9241_0x38_Setting_AC_DC;
+					u16SBC_Min_Chg_Volt = ISL9241_0x3E_Setting_AC_DC;
 				}
 			}
 			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 			{
 				if (SystemIsS5)
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_AC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_AC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_AC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_AC;
@@ -630,7 +635,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 				else
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_AC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_AC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_AC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_AC;
@@ -643,7 +648,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (SystemIsS5)
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_DC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
@@ -653,7 +658,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 				else
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_DC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
@@ -666,7 +671,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (SystemIsS5)
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_DC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
@@ -676,7 +681,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 				else
 				{
-					u16SBC_ACOK = ISL9241_0x3D_Setting_DC;
+					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
 					u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
 					u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
 					u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
@@ -707,36 +712,34 @@ void ChargerMethod(void)		// NEED TO CHECK
 			//{
 			//	u16SBC_Control1 &= ~(BIT12);				// Enable Charging (BIT12)
 			//}
-
 			// Check hybrid power boost bit
-			if (IS_MASK_CLEAR(u8SYSTEM_STATUS,HybridBoostOff))
-			{
-				// Enable hybrid power boost bit
-				u16SBC_Control0 &= ~(BIT0);				// Turbo/Boost Mode (BIT0)
-			}
-			else
-			{
-				// Disable hybrid power boost bit
-				u16SBC_Control0 |= (BIT0); 				// Turbo/Boost Mode (BIT0)
-			}
-
+			//if (IS_MASK_CLEAR(u8SYSTEM_STATUS,HybridBoostOff))
+			//{
+			// Enable hybrid power boost bit
+			//	u16SBC_Control0 &= ~(BIT0);				// Turbo/Boost Mode (BIT0)
+			//}
+			//else
+			//{
+			// Disable hybrid power boost bit
+			//	u16SBC_Control0 |= (BIT0); 				// Turbo/Boost Mode (BIT0)
+			//}
 #endif
 			/*
 			 * Setting smart charger AC prochot
 			*/
 			u16SBC_AC_Prochot = u16SBC_R_AC_Prochot;
-#if 0 // Chris check
+#if 1 // Chris check
 
-			if (IS_MASK_CLEAR(u8Barrel_Status3, F_PD_PortEnable))
+			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 			{
 				if (u16PD_SysCurrent)
 				{
 					// (PD Current*10*1.25)/2
-					u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+					u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10)/2; // PD Current * 1.25 (with 10m-ohm)
 				}
 				else
 				{
-					u16SBC_AC_Prochot = 0x0FDF;
+					u16SBC_AC_Prochot = 0x09C2;//0x0FDF;
 					//ECLTemp0 = 0x0FDF;		// 0x0D80 = 3456mA * 2 = 6912mA => Around 7.0A (witn 10m-ohm)
 				}
 			}
@@ -779,7 +782,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			 * Write smart charger settings
 			 */
 			u8SMBus1_Flag6|=(F_Set_Input_Curr+F_Set_Chg_Volt+F_Set_Chg_Curr+F_Set_Opt0+F_Set_Opt2+F_Set_Opt1);
-			u8SMBus1_Flag7|=(F_Set_AC_Prochot+F_Set_DC_Prochot+F_Set_Opt3+F_Set_Opt4+F_Set_Opt7+F_Set_ACok+F_Set_Min_Sys_Volt);
+			u8SMBus1_Flag7|=(F_Set_AC_Prochot+F_Set_DC_Prochot+F_Set_Opt3+F_Set_Opt4+F_Set_Opt7+F_Set_Min_Sys_Volt);
 			SetChargerState(SCSTEP_CHG_WR_REG_COMPLETE);
 		}
 

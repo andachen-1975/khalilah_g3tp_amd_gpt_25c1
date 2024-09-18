@@ -169,14 +169,11 @@ UINT8 InitThmSensorReg2(void)
 void OST_IR_Sensor_Service(void)		// [CHECKED]
 {
 	UINT8 bSuccess = FALSE;
-#if (IR_SENSOR_SLEEP_SUPPORT)
 
 	if (u8IR_Debounce2)
 	{
 		u8IR_Debounce2--;
 	}
-
-#endif
 
 	if (u8IR_Debounce > 0)
 	{
@@ -584,13 +581,10 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 		{
 			bSuccess = TRUE;
 			u8IR_Debounce = 20;
-#if (IR_SENSOR_SLEEP_SUPPORT)
 			u8IR_Debounce2 = 11;
-#endif
 		}
 
 		break;
-#if (IR_SENSOR_SLEEP_SUPPORT)
 
 	case READ_IR_SENSOR_Sleep:
 		u8IR_Service_Status = READ_IR_SENSOR_WakeUp;
@@ -608,7 +602,6 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 		}
 
 		break;
-#endif
 
 	default:
 		break;
@@ -1045,7 +1038,6 @@ UINT8 Write_OST_IR_KL_MSB_Step2(void)
 }
 #endif
 
-#if (IR_SENSOR_SLEEP_SUPPORT)
 void Oem_SetOtiIRSleep(void)
 {
 	I2C_WR_BUFFER[0] = 0x0E;
@@ -1080,7 +1072,6 @@ UINT8 Oem_SetOtiIRWakeUp(void)
 
 	return result;
 }
-#endif
 
 UINT8 Read_OST_IR_Temp(void)
 {

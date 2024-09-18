@@ -3895,28 +3895,28 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 			{
-				u16Thm_Lid_Shutdown_Cnt++;
+				u8Thm_Lid_Shutdown_Cnt++;
 
-				if (u16Thm_Lid_Shutdown_Cnt >= u16Thm_Lid_Shutdown_Time)
+				if (u8Thm_Lid_Shutdown_Cnt >= u8Thm_Lid_Shutdown_Time)
 				{
 					Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
-					u16Thm_Lid_Shutdown_Cnt = 0;
+					u8Thm_Lid_Shutdown_Cnt = 0;
 				}
 			}
 			else
 			{
-				u16Thm_Lid_Shutdown_Cnt = 0;
+				u8Thm_Lid_Shutdown_Cnt = 0;
 			}
 		}
 		else
 		{
-			u16Thm_Lid_Shutdown_Cnt = 0;
+			u8Thm_Lid_Shutdown_Cnt = 0;
 		}
 	}
 	else
 	{
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
-		u16Thm_Lid_Shutdown_Cnt = 0;
+		u8Thm_Lid_Shutdown_Cnt = 0;
 	}
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))

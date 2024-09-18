@@ -103,7 +103,7 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 			 * modified for may enter Doze when EC WRST
 			 */
 			&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS,bat_incharge)
-#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
+#if (IR_SENSOR_SUPPORT)
 			&& (!u8IR_Debounce2)
 #endif
 			&& IS_MASK_CLEAR(u8BAT1_STATUS,bat_low))
@@ -240,7 +240,7 @@ void ECEnterDeepDozeMode(void)
 	}
 	else
 	{
-#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
+#if (IR_SENSOR_SUPPORT)
 
 		if (IS_MASK_CLEAR(u8IR_Sensor_Ctrl, IRSleep))
 		{
@@ -776,7 +776,7 @@ void CS_User_Absent(void)
 				if ((u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 						&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
 						&& ((u16Target_RPM1 == 0) && (u16Target_RPM2 == 0))
-#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
+#if (IR_SENSOR_SUPPORT)
 						&& (!u8IR_Debounce2)
 #endif
 						&& IS_MASK_CLEAR(u8BAT1_STATUS, bat_low))
@@ -882,11 +882,11 @@ void service_CsSpecial500ms()
 
 void service_CsSpecial50ms()
 {
-#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
+#if (IR_SENSOR_SUPPORT)
 
-	if (u8IR_Debounce2)
+	if (u8IR_Debounce)
 	{
-		u8IR_Debounce2--;
+		u8IR_Debounce--;
 	}
 
 #endif
@@ -956,17 +956,17 @@ void service_CsSpecial1ms(void)
 	}
 
 #ifdef PWRSW_8S_HWRST_SUPPORT
-	/* monitor LID_EC pin if low, it mean's LID is close
-	 * that need disable HW power button WDT to avoid power button to reset system!! */
+	// monitor LID_EC pin if low, it mean's LID is close
+	// that need disable HW power button WDT to avoid power button to reset system!!
 #if (DISABLE_PWRBTNRST_BY_LID)
 
 	if (Read_LID())
 	{
-		SET_MASK(GCR9, BIT2);	/* reset PWSW1EN2 */
+		SET_MASK(GCR9, BIT2);// reset PWSW1EN2
 	}
 
-#endif
-#endif
+#endif // End of DISABLE_PWRBTNRST_BY_LID
+#endif // End of EC8sHWResetSupport
 	SystemStateManager();       // System Power Control
 #if (EC_EXTWD_SUPPORT)
 	ResetExternalWDT();
