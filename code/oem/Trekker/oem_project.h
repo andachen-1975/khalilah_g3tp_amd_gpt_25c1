@@ -329,7 +329,7 @@
 //OEM_IN_KERNAL
 //#define OEMCheckInKernal
 
-#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT		TRUE	/*kernal keyboard scan extend io source */
+#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT		FALSE	/*kernal keyboard scan extend io source */
 #define EXTEND_KEYBOARD_FROM_GPIO					FALSE	/*True : from ec gpio pin , FALSE : from io extender */
 
 /****************************************************************************
