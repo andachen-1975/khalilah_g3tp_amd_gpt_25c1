@@ -775,13 +775,13 @@
 #define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
 #define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
 #define EC_PORT_80H_DEBUG           TRUE	// for db debug
-#define EC_PORT_80H_DEBUG_MAXIM6958	TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
+#define EC_PORT_80H_DEBUG_MAXIM6958	FALSE	// for used with MAXIM IC - MAX6958/MAX6959.
 #define CATERR_DETECTION			FALSE	//
 
-#if (!EC_PORT_80H_DEBUG_MAXIM6958)
+#if (EC_PORT_80H_DEBUG_MAXIM6958)
 	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #else
-	#define EC_PORT_80H_DEBUG_GPIO   	FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO   	TRUE	// ENABLE for DB debug send 80 port data to gpio
 #endif
 
 #define EC_ITPD_WAKE_DEBUG          FALSE
