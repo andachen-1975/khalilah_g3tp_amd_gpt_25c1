@@ -1079,7 +1079,7 @@ void PrtScCut(UINT8 event)
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F1 (Emoji)
+// The function of hotkey Fn + F2 (Emoji)
 //----------------------------------------------------------------------------
 void EmojiKey(UINT8 event)
 {
@@ -1087,32 +1087,25 @@ void EmojiKey(UINT8 event)
 	if (event == MAKE_EVENT)
 	{
 		u8KBC_HOTKEY = 15;
-		// WIN Make
-		Buffer_Key(0xE0);
-		Buffer_Key(0x1F);
-		// CTRL Make
-		Buffer_Key(0x14);
-		// ALT Make
-		Buffer_Key(0x11);
-		// SHIFT Make
-		Buffer_Key(0x59);
-		// Space Make/Break
-		Buffer_Key(0x29);
-		Buffer_Key(0xF0);
-		Buffer_Key(0x29);
-		// SHIFT Break
-		Buffer_Key(0xF0);
-		Buffer_Key(0x59);
-		// ALT Break
-		Buffer_Key(0xF0);
-		Buffer_Key(0x11);
-		// CTRL Break
-		Buffer_Key(0xF0);
-		Buffer_Key(0x14);
-		// WIN Break
-		Buffer_Key(0xE0);
-		Buffer_Key(0xF0);
-		Buffer_Key(0x1F);
+
+		switch (event)
+		{
+		case MAKE_EVENT:
+			e0_prefix_code(0x1F, event);  	// WIN key
+			simple_code(0x14, event);		// CTRL key
+			simple_code(0x11, event);		// ALT key
+			simple_code(0x59, event);		// SHIFT key
+			simple_code(0x29, event);		// SPACE key
+			break;
+
+		case BREAK_EVENT:
+			simple_code(0x29, event);		// SPACE key
+			simple_code(0x59, event);		// SHIFT key
+			simple_code(0x11, event);		// ALT key
+			simple_code(0x14, event);		// CTRL key
+			e0_prefix_code(0x1F, event);  	// WIN key
+			break;
+		}
 	}
 }
 
@@ -1121,19 +1114,20 @@ void EmojiKey(UINT8 event)
 //----------------------------------------------------------------------------
 void HP_Hub_Hotkey(UINT8 event)//HP Hub Hotkey
 {
-	if (u8HotkeyDelayTime == 0)
+	if (u8Hotkey_Delay_Time == 0)
 	{
 		if (event == MAKE_EVENT)
 		{
-			u8KBC_HOTKEY = 15;
+			u8KBC_HOTKEY = 16;
 			u8WMI_HOTKEY = WMI_HP_HUB_ShortPress;   //@520800-1
 			//ECQEvent(Q_BEZEL, SCIMODE_NORMAL);	 //@520800-1
-			u8HotkeyDelayTime = 10; //@520800-1
+			u8Hotkey_Delay_Time = 10; //@520800-1
 		}
 		else if (event == REPEAT_EVENT)
 		{
 			if (u8WMI_HOTKEY != WMI_HP_HUB_LongPress)
 			{
+				u8KBC_HOTKEY = 17;
 				u8WMI_HOTKEY = WMI_HP_HUB_LongPress;	  //@520800-1
 				ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);  //@520800-1
 			}
@@ -1142,12 +1136,12 @@ void HP_Hub_Hotkey(UINT8 event)//HP Hub Hotkey
 
 	if (event == BREAK_EVENT)
 	{
-		if (u8HotkeyDelayTime != 0)
+		if (u8Hotkey_Delay_Time != 0)
 		{
 			ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);  //@520800-1
 		}
 
-		u8HotkeyDelayTime = 0;
+		u8Hotkey_Delay_Time = 0;
 	}
 }
 
@@ -1485,6 +1479,8 @@ void HotKey_Fn_L(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Copilot(UINT8 event)
 {
+	u8KBC_HOTKEY = 17;
+
 	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 	{
 		/* F2 Diag Mode and factory mode */
@@ -1943,8 +1939,8 @@ const UINT8 ss2_C0[] =
 /* Copilot & Fn+Copilot -> App */
 const UINT8 ss2_C1[] =
 {
-	0xE8,	/* Copilot	*/
-	0xE8,	/* Copilot	*/
+	0xE9,	/* Copilot	*/
+	0xE9,	/* Copilot	*/
 	//0x84,	/* App		*/
 };
 
@@ -2270,7 +2266,7 @@ const UINT8 sskey2_overlay_table[] =
 	0x88, 0xE8, //  LShift        	HotKey_Fn_LShift// 0xF9
 };
 
-// Reserved 0xF1 ~ 0xFF
+// Reserved 0xFA ~ 0xFF
 
 /* ----------------------------------------------------------------------------
  * Insyde Software Key Number 2
