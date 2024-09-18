@@ -947,10 +947,10 @@ void apml_mailbox_runtime_service(void)
 				case WRITE_P3T_VALUE :
 					if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
 					{
-
 						msgIn = 0;
 						msgIn = (UINT32)175 * 1000;
 #if 0
+
 						switch (u8Adapter_Id & 0x0F)
 						{
 						case ADP_BARL_135W :
@@ -1020,6 +1020,7 @@ void apml_mailbox_runtime_service(void)
 
 							break;
 						}
+
 #endif
 					}
 					else

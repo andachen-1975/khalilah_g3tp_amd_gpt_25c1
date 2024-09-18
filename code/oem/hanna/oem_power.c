@@ -1819,11 +1819,9 @@ void OEM_S0_SXCommVar(void)
 	u8FACTORY_LED_TEST1 = 0;
 	u8FACTORY_LED_TEST2 = 0;
 	u8FACTORY_LIGHT_LED_TEST = 0;
-
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;

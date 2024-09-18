@@ -426,6 +426,24 @@ UINT8 PF_MAINON_ON(void)
 }
 
 /*
+ * Turn on KB LED PWR
+ */
+UINT8 PF_KB_LED_PWR_ON(void)
+{
+	KB_LED_PWR_ON();
+	return 1;
+}
+/*
+ * Turn off KB LED PWR
+ */
+UINT8 PF_KB_LED_PWR_OFF(void)
+{
+	KB_LED_PWR_OFF();
+	return 1;
+}
+
+
+/*
  * Trun on device power
  */
 UINT8 S0_Dev_Pwr_On(void)
@@ -618,6 +636,7 @@ UINT8 PF_MAINON_OFF(void)
 {
 	MAINON_OFF();
 	LTE_POWER_OFF();
+	KB_LED_PWR_OFF();
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -1185,6 +1204,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,             1,      0,  },
+	{ PF_KB_LED_PWR_ON,         0,      0,  },
 	{ PF_TS_RST_HI,             0, 		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
@@ -1227,6 +1247,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 #endif
 	{ PF_ECPWROK_OFF,           40,     0,  },
 	{ PF_MainOffGPIO,           1,      0,  },
+	{ PF_KB_LED_PWR_OFF,        0,      0,  },
 	{ PF_MAINON_OFF,            0,      0,  },
 	{ PF_TS_RST_LO,             0, 		0,	},
 	{ PF_VRON_OFF,              5,      0,  },
@@ -1835,11 +1856,9 @@ void OEM_S0_SXCommVar(void)
 	u8FACTORY_LED_TEST1 = 0;
 	u8FACTORY_LED_TEST2 = 0;
 	u8FACTORY_LIGHT_LED_TEST = 0;
-
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-
 #if (LIGHTING_CONTROL)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
