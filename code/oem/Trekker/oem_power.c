@@ -1438,6 +1438,9 @@ void OEM_SX_S0CommVar(void)
 		PWRLED1_ON();
 	}
 
+#ifdef AMD_STT_V20
+	u8APML_Counter = 5;
+#endif
 #else
 	LED_DimmingMode_Disable();
 	PWRLED1_GPIO();
@@ -1448,15 +1451,15 @@ void OEM_SX_S0CommVar(void)
 #endif
 #if (HP_GAMING_MODEL)
 	HpOghInit();
+#else
+	InitThermalTable1();
+	InitThermalTable2();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_SxS0);
+#else
+	IntelSetSystemPowerState(PState_SxS0);
 #endif
-	/*
-	 * Configure Thermal Table
-	 */
-	InitThermalTable1();
-	InitThermalTable2();
 	InitSMBus();
 #if (MAILBOX_RW_ECRAM)
 	ClearMBoxBuffer();
@@ -1597,8 +1600,22 @@ void OEM_SX_S0CommVar(void)
 void SX_S0CommVar(void)
 {
 	u8System_Pwr_State=SYSTEM_S0;
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	/*
+	 * Keep EC Q-Event when system from M.S and OS will query wake source when
+	 * resume.
+	 */
+	if (!u8SYS_WAKE_SOURCE)
+	{
+		ResetSCIEvent();
+		ResetSMIEvent();
+	}
+
+#else
 	ResetSCIEvent();
 	ResetSMIEvent();
+#endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();
 #endif
@@ -1699,6 +1716,9 @@ UINT8 S5_S0Variable(void)
 	/* RTK PD WA */
 	oem_pd_S5ToS0();
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	SET_MASK(u8SYSTEM_FLAG3,bCold_Boot);
+#endif
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_EC);
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Seq);
 	SET_MASK(u8Uart_Msg_IO_Flag,Msg_QEvt);
@@ -1723,9 +1743,18 @@ UINT8 S5_S0Variable(void)
 
 	if (u8SKU_ID == FourZone_RGB)
 	{
-		u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
-		u8LEDSpecialMode = 0;
-		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		/* Disable power on animation if keyboard backlight status is OFF */
+		if (u8KBLed_Status_Last == KBBL_OFF)
+		{
+			u8LEDSpecialModeRunCnt = 0;
+			u8LEDSpecialMode = 0;
+		}
+		else
+		{
+			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			u8LEDSpecialMode = 0;
+			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		}
 	}
 
 #endif
@@ -1756,6 +1785,18 @@ UINT8 S3_S0Variable(void)
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
 	u8KB_S3_On_Time = 30;
+#ifdef WIN11_24H2_WAKE_EVENT
+
+	/*
+	 * Add send key when user any key wake on M.S
+	 */
+	if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+	{
+		simple_code(0x65, MAKE_EVENT);            // undefine key make code
+		simple_code(0x65, BREAK_EVENT);           // undefine key break code
+	}
+
+#endif
 #ifdef UART_DEBUG
 	UartMsgEnterS3toS0();
 #endif
@@ -1931,6 +1972,36 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+
+	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
+	{
+		/* if keep in OOBE status then clear OOBE flag first!! */
+		CLEAR_MASK(u8SYS_MODEL, oobe_status);
+		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+		/* Change backlit stauts to default off mode!! */
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+
+		if (u8SKU_ID == PerKey)
+		{
+			MCUKB_backlihgtOff();
+		}
+		else
+#endif
+		{
+			u8KBLed_Status = KBBL_OFF;
+			u8KBLed_Status_Last = KBBL_OFF;
+			Set_KBLED_PWM();
+
+			/* For OGH get KB brightness status */
+			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+			{
+				u8Wmi_Brightness = 0;
+				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+			}
+		}
+	}
+
 #ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
@@ -1980,6 +2051,8 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
+#else
+	IntelSetSystemPowerState(PState_S0S5);
 #endif
 #if (TYPEC_PD_TYPE)
 	oem_pd_S0ToS5();
@@ -2852,7 +2925,21 @@ void EnterDeepSleep(void)
 
 	if (!u8STORAGE_Start_Time) // For auto storage mode
 	{
-		u32_wake_time = 120 * 32;
+#if (HP_AMD_FAN_POLICY_25C1)
+
+		if (u8HOST_CS_FLAG)
+		{
+			/*
+			 * The EC enter deep sleep mode time interval is 60 sec in M.S
+			 * to sync with intel project
+			 */
+			u32_wake_time = 60 * 32;
+		}
+
+#endif
+		{
+			u32_wake_time = 120 * 32;
+		}
 		u16WakeSet_AutoStorage = 0;
 	}
 	else
@@ -2909,12 +2996,11 @@ void EnterDeepSleep(void)
 	}
 
 #endif //EC_ELPM_SUPPORT
-	//EnableAllInterrupt();
+	EnableAllInterrupt();
 
 	if (IS_MASK_SET(IER1,Int_WKO25))		// INT14 Pwr-switch Interrupt been clear
 	{
 #if (EC_RTC_TIMER_SUPPORT)
-		DeepSleepWakeUpIRQ = 0;
 
 		do
 		{
@@ -3281,9 +3367,29 @@ void Hook_LPCRST(void)
 		{
 			/* if keep in OOBE status then clear OOBE flag first!! */
 			CLEAR_MASK(u8SYS_MODEL,oobe_status);
-			CLEAR_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
+			CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
-			//u8KBLed_Status = KBBL_OFF;
+#if (HP_GAMING_EXT_MCU_KEYBOARD)
+
+			if (u8SKU_ID == PerKey)
+			{
+				MCUKB_backlihgtOff();
+			}
+			else
+#endif
+			{
+				u8KBLed_Status = KBBL_OFF;
+				u8KBLed_Status_Last = KBBL_OFF;
+				Set_KBLED_PWM();
+
+				/* For OGH get KB brightness status */
+				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+				{
+					u8Wmi_Brightness = 0;
+					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+				}
+			}
 		}
 		else
 		{

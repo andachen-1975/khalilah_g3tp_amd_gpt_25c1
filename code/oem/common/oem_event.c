@@ -419,7 +419,6 @@ void AdapterOut(void)
 	u16AutoMode_OffTimer = 0;
 	u16AutoMode_OnTimer = 0;
 #endif
-#if (!HP_GAMING_MODEL)
 
 	if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 	{
@@ -435,7 +434,6 @@ void AdapterOut(void)
 		}
 	}
 
-#endif
 	/*
 	 * Configuration AC Adapter remove
 	 */

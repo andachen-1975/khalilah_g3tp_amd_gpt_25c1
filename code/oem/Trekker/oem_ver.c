@@ -48,7 +48,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "860000";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "8600X1";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
