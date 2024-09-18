@@ -368,6 +368,19 @@ void OemFWInitialize(void)
 	u8WMI_SHIP_STORAGE_STATUS = 0x01;		/* 01h = Storage mode */
 #endif
 
+	if ((BRAM[57] == 'E') && (BRAM[58] == 'C') && (BRAM[59] == 'P'))
+	{
+		TEST_TMR_IDX_R = BRAM[63];
+		TEST_SERVICE_IDX_R = BRAM[62];
+		TEST_VECT_ID_R = BRAM[61] ;
+		BRAM[57] = 'Q';
+		BRAM[58] = 'C';
+		BRAM[59] = 'I';
+		BRAM[63] = 0;
+		BRAM[62] = 0;
+		BRAM[61] = 0;
+	}
+
 	if ((BRAM[57] != 'Q') || (BRAM[58] != 'C') || (BRAM[59] != 'I'))
 	{
 		ClearBRAM();
@@ -599,6 +612,15 @@ void InitOemVariable(void)
 	//CPU_Speed_Info = 0x70;
 #if (PLATFORM_ID == AMD_PLATFORM)
 	ApuSetPowerState(ps_init);
+#else
+#if (HP_GAMING_MODEL)
+	u8DPLX = DPLX_NO_OGH_HPCC;
+	u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+#else
+	u8DPLX = DPLX_INITIAL;
+	u8DPLX_MIN = DPLX_INITIAL;
+#endif
+	u8DPLX_MAX = DPLX_MAX_PSTATE;
 #endif
 	CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Otp);
 #if (EC_USB_CHARGER)
@@ -680,6 +702,9 @@ void CheckResetSource(void)
 #if (EC_ROM_LOG_SHUTDOWN_CODE)
 	DisableAllInterrupt();
 	OEM_ShutDownCauseReadBack();
+#endif
+#ifdef HP_25C1_BATTERY_CHANGED
+	GetBatteryChangedData();
 #endif
 
 	if (SPCTRL4Status&0x02)

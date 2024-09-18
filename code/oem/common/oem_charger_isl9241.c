@@ -427,32 +427,32 @@ void InitCharger(void)
 	 * set 0x39 Charger Control0
 	 */
 	u16SBC_Control0 = ISL9241_0x39_Setting;
-	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control1);
+	write_bat_charger(SBC_C_CTRL0, &u16SBC_Control1);
 	/*
 	 * set 0x3C Charger Control1
 	 */
 	u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
-	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control1);
+	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control1);
 	/*
 	 * set 0x3D Charger Control2
 	 */
 	u16SBC_Control2 = ISL9241_0x3D_Setting_DC;
-	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control2);
+	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control2);
 	/*
 	 * set 0x3C Charger Control3
 	 */
 	u16SBC_Control3 = ISL9241_0x4C_Setting_DC;
-	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control3);
+	write_bat_charger(SBC_C_CTRL3, &u16SBC_Control3);
 	/*
 	 * set 0x3D Charger Control4
 	 */
 	u16SBC_Control4 = ISL9241_0x4E_Setting_DC;
-	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control4);
+	write_bat_charger(SBC_C_CTRL4, &u16SBC_Control4);
 	/*
 	 * set 0x3C Charger Control7
 	 */
 	u16SBC_Control7 = ISL9241_0x38_Setting_DC;
-	write_bat_charger(SBC_C_CTRL2, &u16SBC_Control7);
+	write_bat_charger(SBC_C_CTRL7, &u16SBC_Control7);
 	/*
 	 * set 0x3D ACOK Reference
 	 */
@@ -473,6 +473,8 @@ void InitCharger(void)
 	 */
 	u16SBC_DC_Prochot = ISL9241_0x48_Setting;
 	write_bat_charger(SBC_C_DC_PHOT, &u16SBC_DC_Prochot);
+	// Init CV
+	u16SBC_Charge_Voltage = VOLT_WUCHG_4S;
 }
 
 
@@ -523,7 +525,7 @@ void DisableCharger(void)		// [CHECKED]
 {
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;
-	u16SBC_Charge_Voltage = 0;
+	u16SBC_Charge_Voltage = VOLT_WUCHG;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
@@ -580,7 +582,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0x17FC;//0x0A00;
+				u16SBC_Input_Current = 0x9C4;//0x0A00;
 			}
 			else
 			{
@@ -734,12 +736,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (u16PD_SysCurrent)
 				{
-					// (PD Current*10*1.25)/2
-					u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10)/2; // PD Current * 1.25 (with 10m-ohm)
+					if (Read_BAT1_In()) // AC only.
+					{
+						u16SBC_AC_Prochot = 0x0800;
+					}
+					else
+					{
+						// (PD Current*10*1.25)/2
+						u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+					}
 				}
 				else
 				{
-					u16SBC_AC_Prochot = 0x09C2;//0x0FDF;
+					u16SBC_AC_Prochot = 0x0800;
 					//ECLTemp0 = 0x0FDF;		// 0x0D80 = 3456mA * 2 = 6912mA => Around 7.0A (witn 10m-ohm)
 				}
 			}
