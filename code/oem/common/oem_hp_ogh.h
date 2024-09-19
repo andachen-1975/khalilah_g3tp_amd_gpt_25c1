@@ -17,8 +17,9 @@
 #if (HP_GAMING_MODEL)
 	extern void HpOghInit(void);
 	extern void HpOghStatus(void);
-	extern void HpOghClearDplxSetting(void);
 #endif
+extern void HpOghClearDplxSetting(void);
+
 
 #endif  /* _OEM_HPPLN_H */
 /*-----------------------------------------------------------------------------

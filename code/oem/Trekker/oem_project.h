@@ -76,7 +76,7 @@
 #define PWRSW_8S_HWRST_SUPPORT			5			/* Define : Support Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				TRUE
+#define HP_GAMING_MODEL				FALSE//TRUE
 #define HP_GAMING_PKEY				FALSE	//TRUE
 #define HP_OMEN_OGH					FALSE
 #define HP_SW_FAN_SUPPORT			TRUE

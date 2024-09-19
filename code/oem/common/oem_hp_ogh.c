@@ -87,7 +87,7 @@ void HpOghStatus(void)
 		}
 	}
 }
-
+#endif
 /* HP Omen Gaming Hub thermal control method -
  * Thermal control mode from OGH to default mode when OGH touch timeout
  * clear SPL/sPPT/fPPT of OGH setting
@@ -109,4 +109,4 @@ void HpOghClearDplxSetting(void)
 #endif
 }
 
-#endif
+
