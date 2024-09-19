@@ -241,7 +241,7 @@
 	#define T_FASTCHG_OVP_LIMIT         15
 	#define T_FASTCHG_UVP_LIMIT         15
 
-	#define AC_CURRENT_SENSE        5       /* The project AC current sense is 10mOhm */
+	#define AC_CURRENT_SENSE        10       /* The project AC current sense is 10mOhm */
 	#define DC_CURRENT_SENSE  	    5       /* The project DC current sense is 10mOhm */
 	#define CHG_CURRENT_SENSE       10      /* The Project CHG current sense is 10mOhm */
 
@@ -254,7 +254,7 @@
 	* The datasheet RS2 define sense is 10mOhm
 	* Use in Charging Current, DC Protect
 	*/
-	#define DC_SENSE_BASE           5
+	#define DC_SENSE_BASE           10
 	#define AC_GAIN             	20      /* IADPT_GAIN = 0 : 20, IADPT_GAIN = 0 : 40 */
 	#define DC_GAIN             	16      /* IBAT_GAIN = 0 : 8, IBAT_GAIN = 0 : 16  */
 

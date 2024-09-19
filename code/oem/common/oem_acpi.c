@@ -1825,8 +1825,11 @@ void Hook_2B_PL4_fPPT(void)
 	}
 }
 #else
+
 void Hook_29_PL1_SPL(void)
 {
+#if (HP_GAMING_MODEL)
+
 	if (u8WMI_NV_PL1 != 0)
 	{
 		PECI_WPL1_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL1 * 8);
@@ -1842,9 +1845,13 @@ void Hook_29_PL1_SPL(void)
 			PECI_WPL1_Buffer[PECI_NV_Buffer_Index]  = (DPL1_45WCPU_DC_TABLE[0] * 8);
 		}
 	}
+
+#endif // (HP_GAMING_MODEL)
 }
 void Hook_2A_PL2_sPPT(void)
 {
+#if (HP_GAMING_MODEL)
+
 	if (u8WMI_NV_PL2 != 0)
 	{
 		PECI_WPL2_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL2 * 8);
@@ -1860,9 +1867,13 @@ void Hook_2A_PL2_sPPT(void)
 			PECI_WPL2_Buffer[PECI_NV_Buffer_Index]  = (DPL2_45WCPU_DC_TABLE[0] * 8);
 		}
 	}
+
+#endif // (HP_GAMING_MODEL)
 }
 void Hook_2B_PL4_fPPT(void)
 {
+#if (HP_GAMING_MODEL)
+
 	if (u8WMI_NV_PL4 != 0)
 	{
 		PECI_WPL4_Buffer[PECI_NV_Buffer_Index]  = (u8WMI_NV_PL4 * 8);
@@ -1878,7 +1889,10 @@ void Hook_2B_PL4_fPPT(void)
 			PECI_WPL4_Buffer[PECI_NV_Buffer_Index]  = (DPL4_45WCPU_DC_TABLE[0] * 8);
 		}
 	}
+
+#endif // (HP_GAMING_MODEL)
 }
+
 #endif
 
 #if (PLATFORM_ID == AMD_PLATFORM)
@@ -1899,6 +1913,9 @@ void Hook_39_PL4_fPPT(void)
 }
 #endif 	/* end of HP_GAMING_MODEL (OGH Gamming) */
 #else
+
+#if (HP_GAMING_MODEL)
+
 void Hook_37_PL1_SPL(void)
 {
 	if (u8WMI_OGH_PL1 != 0)
@@ -1932,6 +1949,7 @@ void Hook_39_PL4_fPPT(void)
 		PECI_WPL4_Buffer[PECI_OGH_Buffer_Index]  = (DPL4_45WCPU_AC_TABLE[0] * 8);
 	}
 }
+#endif //(HP_GAMING_MODEL)
 #endif
 
 
