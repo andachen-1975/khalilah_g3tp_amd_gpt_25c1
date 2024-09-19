@@ -2256,6 +2256,12 @@ typedef struct _BAT_DATA_LAST
 	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB2)
 	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB3)
 #endif
+/* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
+#define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM7+0xC0)
+#define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM7+0xC1)
+#define apml_pwr_data_Cmd32_sPPT		ECMEM_U8(OEMRAM7+0xC2)
+#define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM7+0xC3)
+#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM7+0xC4)
 
 /* [FF:F0] - Backward Compatibile to IT5570 */
 #define	u16Fan1_Speed    			ECMEM_U16(OEMRAM7+0xF0)
@@ -4463,11 +4469,11 @@ typedef struct _ITE_SIGN
 //*******************************************************************************
 #define apml_pwr_table_Index			ECMEM_U8(OEMRAM19+0x90)
 #define apml_pwr_table_Misc				ECMEM_U8(OEMRAM19+0x91)
-#define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM19+0x92)
-#define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM19+0x93)
-#define apml_pwr_data_Cmd32_sPPT		ECMEM_U8(OEMRAM19+0x94)
-#define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM19+0x95)
-#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM19+0x96)
+//#define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM19+0x92)
+//#define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM19+0x93)
+//#define apml_pwr_data_Cmd32_sPPT		ECMEM_U8(OEMRAM19+0x94)
+//#define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM19+0x95)
+//#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM19+0x96)
 /* Free 0x1997 */
 #define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x98)
 #define apml_WACnt1						ECMEM_U8(OEMRAM19+0x99)
