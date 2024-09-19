@@ -1084,28 +1084,25 @@ void PrtScCut(UINT8 event)
 void EmojiKey(UINT8 event)
 {
 	//WIN+CTRL+ALT+SHIFT+SPACE form 23C2
-	if (event == MAKE_EVENT)
+	u8KBC_HOTKEY = 15;
+
+	switch (event)
 	{
-		u8KBC_HOTKEY = 15;
+	case MAKE_EVENT:
+		e0_prefix_code(0x1F, event);  	// WIN key
+		simple_code(0x14, event);		// CTRL key
+		simple_code(0x11, event);		// ALT key
+		simple_code(0x59, event);		// SHIFT key
+		simple_code(0x29, event);		// SPACE key
+		break;
 
-		switch (event)
-		{
-		case MAKE_EVENT:
-			e0_prefix_code(0x1F, event);  	// WIN key
-			simple_code(0x14, event);		// CTRL key
-			simple_code(0x11, event);		// ALT key
-			simple_code(0x59, event);		// SHIFT key
-			simple_code(0x29, event);		// SPACE key
-			break;
-
-		case BREAK_EVENT:
-			simple_code(0x29, event);		// SPACE key
-			simple_code(0x59, event);		// SHIFT key
-			simple_code(0x11, event);		// ALT key
-			simple_code(0x14, event);		// CTRL key
-			e0_prefix_code(0x1F, event);  	// WIN key
-			break;
-		}
+	case BREAK_EVENT:
+		simple_code(0x29, event);		// SPACE key
+		simple_code(0x59, event);		// SHIFT key
+		simple_code(0x11, event);		// ALT key
+		simple_code(0x14, event);		// CTRL key
+		e0_prefix_code(0x1F, event);  	// WIN key
+		break;
 	}
 }
 
