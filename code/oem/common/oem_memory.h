@@ -791,6 +791,7 @@ typedef struct _ACPI_EC_SMBUS
 #define EC_RTC_Reset_HotKey			BIT3	///* EC RTC(EC_RTC_RST) reset by Hotkey (Win + V key) */
 #define PD_Pwr_Path_Disable			BIT4	///* 0: PD CCGx power path is enable ; 1: PD CCGx power path is disable. */
 #define thm_iec_62368               BIT5    /* 1: thermal temp over 62368 trig point!! */
+#define fan_override				BIT6	/* 1: thermal 62368 protect level #1 */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

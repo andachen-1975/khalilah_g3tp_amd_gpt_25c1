@@ -38,8 +38,8 @@ typedef enum
 /*
  * Fan Always on RPM
  */
-#define Fan1AlwaysOnSpeed		2100	/* Fan 1 Set always on when HPCC exist */
-#define Fan2AlwaysOnSpeed	   	0		/* Fan 2 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed		1900	/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed	   	1600	/* Fan 2 Set always on when HPCC exist */
 
 /*
  * CPU setting
@@ -56,16 +56,16 @@ typedef enum
  */
 
 /*
- * CPU PROCHOT : Local Temperature Trigger Value
+ * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
 #define TLOCAL_PROCHOT_ON				72
-#define TLOCAL_PROCHOT_OFF				70
+#define TLOCAL_PROCHOT_OFF				68
 
 /*
- * EC Shutdown : Local Temperature over limit and timeout
+ * EC Shutdown : Local Temperature over limit and timeout in Lid Close
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN       74
-#define TIME_LOCAL_SHUTDOWN				10
+#define TLOCAL_LID_CLOSE_SHUTDOWN       72
+#define TIME_LOCAL_SHUTDOWN				300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
