@@ -1417,7 +1417,7 @@ UINT8 Get_MPS_CPU_Table_Index(void)
 	//index = 2;
 #ifdef PMIC_MPS_2825
 	index = 4;
-#else
+#else /* PMIC_MPS_2900 */
 	index = 3;
 #endif
 
@@ -1610,7 +1610,7 @@ void MPS_CPU_Update_Function(void)
 								}
 
 								//MPS_Set_Page(MPS_PAGE0)
-#else
+#else /* PMIC_MPS_2900 */
 
 								if (MPS_Read_Reg(MPS_VERSION_ID, &u16MPS_CPU_Version_ID, MPS_WORD))
 								{
@@ -1656,17 +1656,20 @@ void MPS_CPU_Update_Function(void)
 				break;
 
 			case MPS_Check_Device_ID:
-
 				/* 4. Device ID Match? */
-				if (u16MPS_CPU_Device_ID_Tbl == u16MPS_CPU_Device_ID)
-				{
 #ifdef PMIC_MPS_2825
+				if ((u16MPS_CPU_Device_ID_Tbl & 0xFF00)== (u16MPS_CPU_Device_ID & 0xFF00))
+				{
 					u8MPS_CPU_Update_Step = MPS_PW_Unlock;
-#else
-					u8MPS_CPU_Update_Step = MPS_Check_CRC_Fault;
-#endif
 				}
 				else
+#else /* PMIC_MPS_2900 */
+				if (u16MPS_CPU_Device_ID_Tbl == u16MPS_CPU_Device_ID)
+				{
+					u8MPS_CPU_Update_Step = MPS_Check_CRC_Fault;
+				}
+				else
+#endif
 				{
 					/* Fault 1: The fault1 means the configure file is not matching the chip.
 					 * User need check if the configure file is correct. */
@@ -1689,14 +1692,23 @@ void MPS_CPU_Update_Function(void)
 					if (MPS_Read_Reg(MPS_STATUS_CML, &u16Status, MPS_WORD))
 					{
 						u8Result = TRUE;
-
 						/* BIT4: MTP_CRC ERROR - Indicates the status of the CRC error during an MTP communication flag. */
+#ifdef PMIC_MPS_2825
+
+						if (IS_MASK_SET(u16Status, BIT(2)))
+						{
+							/* Page0 Clear Fault (03h) */
+							u8MPS_CPU_Update_Step = MPS_Clear_Fault;		// FAULT CHECK OK REWRITE ONEC
+						}
+						else
+#else /* PMIC_MPS_2900 */
 						if (IS_MASK_SET(u16Status, BIT(4)))
 						{
 							/* Page0 Clear Fault (03h) */
 							u8MPS_CPU_Update_Step = MPS_Clear_Fault;		// FAULT CHECK OK REWRITE ONEC
 						}
 						else
+#endif
 						{
 							u8MPS_CPU_Update_Step = MPS_Check_Others_ID;
 						}
@@ -1724,7 +1736,7 @@ void MPS_CPU_Update_Function(void)
 				{
 #ifdef PMIC_MPS_2825
 					u8MPS_CPU_Update_Step = MPS_Write_Data;
-#else
+#else	/* PMIC_MPS_2900 */
 					u8MPS_CPU_Update_Step = MPS_PW_Unlock;
 #endif
 				}
@@ -1743,7 +1755,7 @@ void MPS_CPU_Update_Function(void)
 						u8Result = TRUE;
 #ifdef PMIC_MPS_2825
 						u8MPS_CPU_Update_Step = MPS_Check_CRC_Fault;
-#else
+#else /* PMIC_MPS_2900 */
 						u8MPS_CPU_Update_Step = MPS_Write_Data;
 #endif
 					}
@@ -1856,7 +1868,7 @@ void MPS_CPU_Update_Function(void)
 							}
 
 							//MPS_Set_Page(MPS_PAGE0)
-#else
+#else /* PMIC_MPS_2900 */
 							MPS_Read_Reg(MPS_VERSION_ID, &u16MPS_CPU_Version_ID_After, MPS_WORD);
 #endif
 							u16MPS_CPU_Version_ID_After = (u16MPS_CPU_Version_ID_After & 0x00FF);
@@ -1869,7 +1881,7 @@ void MPS_CPU_Update_Function(void)
 								u8Checksum_Fail++;
 #ifdef PMIC_MPS_2825
 								u8MPS_CPU_Update_Step = MPS_Write_Data;
-#else
+#else /* PMIC_MPS_2900 */
 								u8MPS_CPU_Update_Step = MPS_PW_Unlock;
 #endif
 							}
@@ -1956,7 +1968,7 @@ void MPS_CPU_Update_Function(void)
 						u8Result = TRUE;
 #ifdef PMIC_MPS_2825
 						u8MPS_CPU_Update_Step = MPS_Write_Data;
-#else
+#else /* PMIC_MPS_2900 */
 						u8MPS_CPU_Update_Step = MPS_PW_Unlock;
 #endif
 					}
@@ -2069,7 +2081,7 @@ UINT8 MPS_CPU_Update_Write(void)
 	MPS_Write_Reg(MPS_STORE_USER_ALL, 0x00, 0x00, 0x00);
 #ifdef PMIC_MPS_2825
 	Delay1MS(520);
-#else
+#else /* PMIC_MPS_2900 */
 	Delay1MS(500);
 #endif
 	MPS_Write_Reg(MPS_RESTORE_USER_ALL, 0x00, 0x00, 0x00);
