@@ -28,7 +28,10 @@
 #endif
 
 
-#define NUM_FAN_FAIL_CHECK 15
+#define NUM_FAN_FAIL_CHECK 			15
+#define K_FAN1_MAX_SPEED			46
+#define K_FAN2_MAX_SPEED			49
+
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
 const UINT8 GSTemp_CoolerTb_Y63[5]= {3,3,3,3,3};
@@ -642,8 +645,8 @@ void InitThermalTable1(void)
 			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 	{
 		u8Fan1_ExcepLv = 0;
-		u8Fan1_Max_Speed = 46;			/* set Fan 1 Max RPM = 46 * 100 = 4600 */
-		u8Fan2_Max_Speed = 49;			/* set Fan 1 Max RPM = 49 * 100 = 4900 */
+		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 46 * 100 = 4600 */
+		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;	/* set Fan 1 Max RPM = 49 * 100 = 4900 */
 		/* if DIS sku!!
 		 * N17 did NOT service D-Notify
 		 */
@@ -689,8 +692,8 @@ void InitThermalTable1(void)
 		{
 		default:
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = 46;			/* set Fan 1 Max RPM = 46 * 100 = 4600 */
-			u8Fan2_Max_Speed = 49;			/* set Fan 1 Max RPM = 49 * 100 = 4900 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 46 * 100 = 4600 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;			/* set Fan 1 Max RPM = 49 * 100 = 4900 */
 			/* if DIS sku!!
 			 * N17 did NOT service D-Notify
 			 */

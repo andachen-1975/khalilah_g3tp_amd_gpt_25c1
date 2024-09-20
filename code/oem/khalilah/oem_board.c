@@ -102,7 +102,14 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
-	return 0x0148;
+	UINT16 hw_shutdown_temp = 0x0FA;	/* Thermal Table 105'C */
+
+	if ((u8THERMAL_MODE & 0x0F) == performance_mode)
+	{
+		hw_shutdown_temp = 0x0A0;		/* Thermal Table 125'C = disable */
+	}
+
+	return hw_shutdown_temp;
 }
 
 /*

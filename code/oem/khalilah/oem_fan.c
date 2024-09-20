@@ -16,7 +16,7 @@
 /*
  * Local Parameter Process Definition
  */
-#define DEBUG_EC_FAN			FALSE
+#define DEBUG_EC_FAN				FALSE
 
 /*
  * Depends on parameter definition
@@ -28,11 +28,20 @@
 #endif
 
 
-#define NUM_FAN_FAIL_CHECK 15
+#define NUM_FAN_FAIL_CHECK 			15
+#define K_FAN1_MAX_SPEED			48
+#define K_FAN2_MAX_SPEED			51
+
+#define K_FAN1_OVERRIDE_SPEED		48
+#define K_FAN2_OVERRIDE_SPEED		51
+#define T_FAN_OVERRIDE_ON_TEMP		88
+#define T_FAN_OVERRIDE_OFF_TEMP		83
+
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
 const UINT8 GSTemp_CoolerTb_Y63[5]= {3,3,3,3,3};
 const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
+
 
 //===========================================================================
 //              Fan table 1
@@ -41,35 +50,35 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_KR_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  42,   0,  50,   0,  21,  19  }, // Level 0
-	{   0,  99,  44,  38,  53,  47,  25,  23  }, // Level 1
-	{   0,  99,  46,  40,  56,  50,  29,  27  }, // Level 2
-	{   0,  99,  48,  42,  59,  53,  32,  30  }, // Level 3
-	{  85,  99,  53,  44,  65,  56,  35,  33  }, // Level 4
-	{  87,  64,  53,  49,  65,  62,  39,  37  }, // Level 5
-	{  89,  68,  53,  49,  65,  99,  43,  41  }, // Level 6
-	{  95,  72,  95,  49,  95,  99,  46,  44  }, // Level 7
-	{ 127,  92, 127,  92, 127,  92,  53,  51  }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
+	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
+	{  70,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
+	{  86,  68,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{  89,  77,   0,  99,   0,  99,  30,  33  }, // Level 5
+	{  90,  85,   0,  99,   0,  99,  33,  35  }, // Level 6
+	{  92,  86,   0,  99,   0,  99,  35,  38  }, // Level 7
+	{  93,  87,   0,  99,   0,  99,  42,  44  }, // Level 8
+	{  95,  89,   0,  99,   0,  99,  45,  47  }, // Level 9
+	{ 127,  90,   0,  99,   0,  99,  48,  51  }, // Level 10
+	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
 const thermal ThermalTable1_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  48,   51 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 11
 };
 //===========================================================================
 //              Fan table 2
@@ -77,36 +86,36 @@ const thermal ThermalTable1_FullSpeed[] =
 const thermal ThermalTable2_KR_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  52,   0,  40,   0,  51,   0,  21,  19  }, // Level 0
-	{  54,  49,  40,  37,  53,  48,  25,  23  }, // Level 1
-	{  56,  51,  42,  37,  55,  50,  29,  27  }, // Level 2
-	{  58,  53,  44,  39,  57,  52,  32,  30  }, // Level 3
-	{  60,  55,  46,  41,  59,  54,  35,  33  }, // Level 4
-	{  62,  57,  48,  43,  61,  56,  39,  37  }, // Level 5
-	{  64,  59,  50,  45,  63,  58,  43,  41  }, // Level 6
-	{  95,  61,  95,  47,  95,  60,  46,  44  }, // Level 7
-	{ 127,  90, 127,  90, 127,  90,  53,  51  }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
+	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
+	{  68,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
+	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{  72,  68,   0,  99,   0,  99,  30,  33  }, // Level 5
+	{  73,  70,   0,  99,   0,  99,  33,  35  }, // Level 6
+	{  74,  72,   0,  99,   0,  99,  35,  38  }, // Level 7
+	{  76,  73,   0,  99,   0,  99,  42,  44  }, // Level 8
+	{  77,  75,   0,  99,   0,  99,  45,  47  }, // Level 9
+	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
+	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
 const thermal ThermalTable2_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  53,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  53,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  53,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,    0 }, // Level 11
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  48,   51 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 11
 };
 /*
  * Smart Fan control table setting
@@ -509,8 +518,17 @@ void Fan1MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
-	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
-	fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
+
+	if (IS_MASK_SET(u8SYS_MISC6,fan_override))
+	{
+		fan_rpm_temp = K_FAN1_OVERRIDE_SPEED;
+	}
+	else
+	{
+		/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
+		fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
+	}
+
 	u16Target_RPM1 = fan_rpm_temp * 100;
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 
@@ -576,8 +594,17 @@ void Fan2MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
-	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
-	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
+
+	if (IS_MASK_SET(u8SYS_MISC6,fan_override))
+	{
+		fan_rpm_temp = K_FAN1_OVERRIDE_SPEED;
+	}
+	else
+	{
+		/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
+		fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
+	}
+
 	u16Target_RPM2 = fan_rpm_temp * 100;
 
 	if (u16Target_RPM2 > u16Fan2_Speed)
@@ -617,8 +644,8 @@ void InitThermalTable1(void)
 			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 	{
 		u8Fan1_ExcepLv = 0;
-		u8Fan1_Max_Speed = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-		u8Fan2_Max_Speed = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;	/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
 		/* if UMA sku please set 0!! */
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
@@ -662,8 +689,8 @@ void InitThermalTable1(void)
 		{
 		default:
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			u8Fan2_Max_Speed = 44;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
 			/* if UMA sku please set 0!! */
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
@@ -1105,10 +1132,10 @@ void process_fan1(void)		// [CHECKED]
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
-#if 0 //(IEC62368_SUPPORT)
-			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
-			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
-			 && IS_MASK_CLEAR(SpecialFanControl, TempOvertrigger)
+#if (IEC62368_SUPPORT)
+			 && IS_MASK_CLEAR(u8SYS_MISC6,fan_override)
+			 //			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
+			 //			 && IS_MASK_CLEAR(SpecialFanControl, TempOvertrigger)
 #endif
 			)
 	{

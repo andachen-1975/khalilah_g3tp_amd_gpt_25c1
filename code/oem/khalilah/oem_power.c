@@ -1588,6 +1588,7 @@ void SX_S0CommVar(void)
 	//ClearGPUDxBuffer();
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+	CLEAR_MASK(u8SYS_MISC6,fan_override);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 }
@@ -1920,6 +1921,7 @@ void S0_SXCommVar(void)
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC1, thm_iec_62368);
+	CLEAR_MASK(u8SYS_MISC6,fan_override);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	u8CPU_Prochot_Cause = 0;
@@ -3926,8 +3928,12 @@ void ThermistorHibernation(void)		// [CHECKED]
 		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	if ((IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+			|| ((u8THERMAL_MODE & 0x0F) != performance_mode))
 	{
+		/*
+		 * CPU hot to S4 disble in Factory mode and OGH performance mode
+		 */
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
 			u8Thmister_Hot_Cnt++;
@@ -3975,36 +3981,9 @@ void ThermistorHibernation(void)		// [CHECKED]
 #if (IEC62368_S4_SUPPORT)
 void Thermistor62368Protection_Enter_S4(void)
 {
-	if (u8System_Pwr_State == SYSTEM_S0)
-	{
-		if (u8FAN_FLAG,fan_msg_90b)
-		{
-			if (u8StillFan_ErrorCount < StillFanErrorCNT_MAX)
-			{
-				u8StillFan_ErrorCount++;
-			}
-		}
-		else
-		{
-			u8StillFan_ErrorCount = 0;
-		}
-
-		if ((u8THERMISTOR2_TEMP >= 63) && (u8StillFan_ErrorCount >= StillFanErrorCNT_MAX))
-		{
-			u8OCP_Thm_Abnormal_Time++;
-
-			if (u8OCP_Thm_Abnormal_Time >= 5)
-			{
-				u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
-				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);
-				ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);
-			}
-		}
-		else
-		{
-			u8OCP_Thm_Abnormal_Time = 0;
-		}
-	}
+	SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);
+	u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
+	ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);
 }
 #endif
 
@@ -4012,95 +3991,74 @@ void Thermistor62368Protection_Enter_S4(void)
  * When meet protect condition, turn on CPU PROCHOT function
  *
  * The protect condition : setting by project power
- * 	1. CPU Temp (NTC) >= 64 and Battery Capacity < 20% and
- *     u16Other_Watt (w/o CPU) > 20W (uint 10mW)
+ * 	1. Local sensor #2 temp > 56'C and local sensor #2 temp > local senser #1
+ *     temp that keep over 8 sec.
+ * 	   (1) Fan Turn on override mode
+ *	   (2) CPU PROCHOT assert
  *
- * The unprotect condition : setting by project power
- * 	2. CPU Temp (NTC) < 60 and u16Other_Watt (w/o CPU) < 20W (uint 10mW)
+ * 	2. when condition #1 occur, both local sensor #1 and local sensor #2 temp
+ *     > 65 that keep 3 sec, system enter hibernation.
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
-	if (GetIec62368ValidProject())
+	if (SystemIsS0
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
+			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
+			&& IS_MASK_SET(u8POWER_FLAG1,adapter_in)
+			&& ((u8THERMAL_MODE & 0x0F) == balance_mode))
 	{
-		return;
-	}
-
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-	{
-		// 62368 for 28W CPU
-		if ((u8THERMISTOR2_TEMP > 63) && (u16Other_Watt > 2500) && (u8BAT1_RSOC < 12))
+		/*
+		 * The TM5 > 56'C and TM5 > TM6 keep 8 sec
+		 */
+		if ((u8THERMISTOR2_TEMP > 56) && (u8THERMISTOR2_TEMP > u8THERMISTOR1_TEMP))
 		{
 			u8OCP_Thm_On_Time++;
 
-			if (u8OCP_Thm_On_Time >= 5)
+			if (u8OCP_Thm_On_Time >= 8)
 			{
 				SET_MASK(u8SYS_MISC6,thm_iec_62368);
+				SET_MASK(u8SYS_MISC6,fan_override);
 				SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
 			}
 		}
 		else
 		{
 			u8OCP_Thm_On_Time = 0;
+			CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+			CLEAR_MASK(u8SYS_MISC6,fan_override);
+			CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 		}
 
-		if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2500) && (u8BAT1_RSOC > 12))
+		if (IS_MASK_SET(u8SYS_MISC6,thm_iec_62368))
 		{
-			u8OCP_Thm_Off_Time++;
-
-			if (u8OCP_Thm_Off_Time >= 5)
+			if ((u8THERMISTOR2_TEMP > 65) && (u8THERMISTOR1_TEMP > 65))
 			{
-				CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-				CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+				u8OCP_Thm_Off_Time++;
+
+				if (u8OCP_Thm_Off_Time >= 3)
+				{
+#if (IEC62368_S4_SUPPORT)
+					Thermistor62368Protection_Enter_S4();
+#endif
+				}
+			}
+			else
+			{
+				u8OCP_Thm_Off_Time = 0;
 			}
 		}
 		else
 		{
 			u8OCP_Thm_Off_Time = 0;
 		}
-
-		/*	// Chris check
-			if (u8CPU_ID == 0x02)
-			{
-				// 62368 for 28W CPU
-				if ((u8THERMISTOR2_TEMP > 64) && (u16Other_Watt > 2000) && (u8BAT1_RSOC <= 20))
-				{
-					u8OCP_Thm_On_Time++;
-
-					if (u8OCP_Thm_On_Time >=8)
-					{
-						SET_MASK(u8SYS_MISC6,thm_iec_62368);
-					}
-				}
-				else
-				{
-					u8OCP_Thm_On_Time = 0;
-				}
-
-				if ((u8THERMISTOR2_TEMP < 60) && (u16Other_Watt < 2000))
-				{
-					u8OCP_Thm_Off_Time++;
-
-					if (u8OCP_Thm_Off_Time >=8)
-					{
-						CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-					}
-				}
-				else
-				{
-					u8OCP_Thm_Off_Time = 0;
-				}
-			}
-		*/
-#if (IEC62368_S4_SUPPORT)
-		//else
-		{
-			// 62368 for 15W CPU w/ GPU SKU
-			//if (u8GPU_ID == NV_GN18)
-			{
-				Thermistor62368Protection_Enter_S4();
-			}
-		}
-#endif
+	}
+	else
+	{
+		u8OCP_Thm_Off_Time = 0;
+		u8OCP_Thm_On_Time = 0;
+		CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+		CLEAR_MASK(u8SYS_MISC6,fan_override);
+		CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 	}
 }
 #endif
