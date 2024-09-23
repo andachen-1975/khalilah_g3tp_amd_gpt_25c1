@@ -311,7 +311,7 @@ void Disable_WakeFromDisableKB(void)
 //WU73,     BIT3,      WUEMR7, WUESR7, Reserved   , Int_WKO73   ,IER9, ISR9 //  WUI27_GPE3  INT75
 void EnableSLP_S3WakeEvent(void)
 {
-#if (!ESPI_INTERFACE_SUPPORT)
+#if ((!ESPI_INTERFACE_SUPPORT) || (PLATFORM_ID == AMD_PLATFORM))
 	WUESR7 = BIT3;
 
 	if (Read_SUSB())
@@ -333,7 +333,7 @@ void EnableSLP_S3WakeEvent(void)
  */
 void DisableSLP_S3WakeEvent(void)
 {
-#if (!ESPI_INTERFACE_SUPPORT)
+#if ((!ESPI_INTERFACE_SUPPORT) || (PLATFORM_ID == AMD_PLATFORM))
 	CLEAR_MASK(IER9, Int_WKO73);
 	ISR9 = Int_WKO73;
 	WUESR7 = BIT3;
@@ -346,7 +346,7 @@ void DisableSLP_S3WakeEvent(void)
 //WU20,     BIT0,      WUEMR2, WUESR2, Reserved    ,Int_WKO20  , IER0, ISR0 //  WUI0_GPD0   INT1
 void EnableSLP_S4WakeEvent(void)
 {
-#if (!ESPI_INTERFACE_SUPPORT)
+#if ((!ESPI_INTERFACE_SUPPORT) || (PLATFORM_ID == AMD_PLATFORM))
 	WUESR2 = BIT0;
 
 	if (Read_SUSC())
@@ -368,7 +368,7 @@ void EnableSLP_S4WakeEvent(void)
  */
 void DisableSLP_S4WakeEvent(void)
 {
-#if (!ESPI_INTERFACE_SUPPORT)
+#if ((!ESPI_INTERFACE_SUPPORT) || (PLATFORM_ID == AMD_PLATFORM))
 	CLEAR_MASK(IER0, Int_WKO20);
 	ISR0 = Int_WKO20;
 	WUESR2 = BIT0;
