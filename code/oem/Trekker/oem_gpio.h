@@ -328,7 +328,11 @@
  */
 
 #define PORTB_INIT      0x10            /* PORT DATA			*/
-#define GPOTB_INIT		0x44            /* PORT GPO TYPE		*/
+#if(PROJECT_PLATFORM == ENVY_RPL)
+	#define GPOTB_INIT		0x04            /* PORT GPO TYPE		*/
+#else
+	#define GPOTB_INIT		0x44            /* PORT GPO TYPE		*/
+#endif
 
 #define PORTB0_CTRL     INPUT           /* 				*/
 #define PORTB1_CTRL     INPUT           /* LID_EC#				*/
@@ -652,9 +656,15 @@
 	#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
 	#define IS_PCH_PROHOT_ON()  0                           /* H_PROCHOT#_EC */
 #else
-	#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC HI	*/
-	#define PCH_PROCHOT_OFF()   SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC LO	*/
-	#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
+	#if(PROJECT_PLATFORM == ENVY_RPL)
+		#define PCH_PROCHOT_ON()    SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC HI	*/
+		#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
+		#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
+	#else
+		#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC HI	*/
+		#define PCH_PROCHOT_OFF()   SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC LO	*/
+		#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
+	#endif
 #endif
 
 #define SUSON_ON()              SET_MASK(GPDRE,BIT(5))		/* SUSON HI		*/
