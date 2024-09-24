@@ -462,8 +462,13 @@ void ConfigHwVc(UINT16 u16hw_protect)
 {
 	CMP2THRDATL = (UINT8) u16hw_protect;
 	CMP2THRDATM = (UINT8)(u16hw_protect >> 8);
+#ifdef SUP_HW_VC_CH
+	/* Set ADCx For project */
+	VCMP2CTL |= Prj_HW_VC_Chx;
+#else
 	/* Set ADC6 */
 	VCMP2CTL |= 0x06;
+#endif
 	/* event produced while the volatge less than threshold level. */
 	CLEAR_MASK(VCMP2CTL, CMP2TMOD);
 	/* Set Scan Period to 5ms */
@@ -620,6 +625,11 @@ void Thermistor3_ADC(void)		// [CHECKED]
 	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
 	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
+
+	if (u8Thermistor3_Dbg_Temp != 0)
+	{
+		u8THERMISTOR3_TEMP = u8Thermistor3_Dbg_Temp;
+	}
 }
 
 /*-----------------------------------------------------------------------------

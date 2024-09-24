@@ -2213,7 +2213,8 @@ typedef struct _AMD_GPU_Data
 	#define u16Fan1_ExpSpeed		ECMEM_U16(OEMRAM5+0xEC)
 	#define u16Fan1_ExpSpeed_Last	ECMEM_U16(OEMRAM5+0xEE)
 #endif
-/* Free 0x05F0 ~ 0x05F7 */
+#define u8Thermistor3_Dbg_Temp		ECMEM_U16(OEMRAM5+0xF0)
+/* Free 0x05F1 ~ 0x05F7 */
 
 /* ### 0x05F8 ~ 0x05FF ###
  * OEM G-Sensor function
