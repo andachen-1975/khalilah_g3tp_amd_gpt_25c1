@@ -681,7 +681,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* setup enter learn mode */
-				//SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+				SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
 			}
 			else
 			{
