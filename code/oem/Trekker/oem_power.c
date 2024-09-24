@@ -4324,12 +4324,15 @@ void OEM_MonitorUSBPS(void)
 				/* AC Mode */
 				if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 				{
+#if 0
+
 					if (!Read_S55V())
 					{
 						S55V_ON();
 						DelayXms(5);
 					}
 
+#endif
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 				}
 				else
@@ -4348,12 +4351,15 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 					{
+#if 0
+
 						if (!Read_S55V())
 						{
 							S55V_ON();
 							DelayXms(5);
 						}
 
+#endif
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 					}
 					else
