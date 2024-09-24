@@ -2058,6 +2058,15 @@ void BatteryAlertMessage(void)
 			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
 			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 		}
+
+#ifdef HP_25C1_BATTERY_CHANGED
+
+		if (CheckBatteryChanged())
+		{
+			SET_MASK(u8BAT1_ALERT_MSG,bat1_msg_changed);
+		}
+
+#endif
 	}
 	else
 	{

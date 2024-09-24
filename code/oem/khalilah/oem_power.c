@@ -1696,14 +1696,6 @@ UINT8 S5_S0Variable(void)
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red));	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0; 										// Default turn off
-#ifdef HP_25C1_BATTERY_CHANGED
-
-	if (CheckBatteryChanged())
-	{
-		SET_MASK(u8BAT1_ALERT_MSG,bat1_msg_666);
-	}
-
-#endif
 	return 1;
 }
 

@@ -1524,7 +1524,7 @@ typedef struct _BAT_Type_Data
 	#define u8BAT1_ALERT_MSG 			ECMEM_U8(ECRAM+0xF6)
 	#define bat_msg_601 	            BIT0	/* 1: */
 	#define bat_msg_607  	            BIT4	/* 1: */
-	#define bat1_msg_666				BIT7	/* 1: battery had changed */
+	#define bat1_msg_changed			BIT7	/* 1: battery had changed */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
