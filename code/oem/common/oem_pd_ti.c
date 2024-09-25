@@ -116,6 +116,22 @@ void TiPDPowerOnInit(void)
 	{
 		u8PD_Init_Timer = 20;
 	}
+
+#else
+#if (SUPPORT_M1_EC)
+#if (SUPPORT_TI_6699x_TFU_APPCONFIG)
+
+	if (!TI_PD_TFU_AppConfig())
+	{
+		u8PD_Init_DelayTimer = 30;
+	}
+
+#endif
+#else
+	//u8PD_Init_DelayTimer = 20;
+	u8PD_Init_DelayTimer = 30;
+#endif	/* SUPPORT_M1_EC */
+#endif
 }
 
 

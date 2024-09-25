@@ -39,9 +39,9 @@ extern char __vma_data_start, _vma_dm_s, _dm_size;
 // #define CORE_FLASH_CODE2        __attribute__ ((section (".core_flash2")))
 // #define CORE_FLASH_CODE3        __attribute__ ((section (".core_flash3")))
 // #define CORE_FLASH_CODE4        __attribute__ ((section (".core_flash4")))
-#define OEM_VERSION_RODATA __attribute__ ((section ("._OEM_VERSION_RODATA ")))
-#define OEM_CHECKSUM_RODATA __attribute__ ((section ("._code_checksum ")))
-
+#define OEM_VERSION_RODATA      __attribute__ ((section ("._OEM_VERSION_RODATA ")))
+#define OEM_CHECKSUM_RODATA     __attribute__ ((section ("._code_checksum ")))
+#define OEM_TFU_RODATA          __attribute__ ((section ("._code_tfu ")))
 
 // #define OEM_VERSION_RODATA
 // #define OEM_CHECKSUM_RODATA

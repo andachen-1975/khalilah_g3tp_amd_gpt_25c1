@@ -1049,7 +1049,7 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_STATE            	ECMEM_U8(ECRAM+0x82)
+#define u8BAT1_STATE            	ECMEM_U8(ECRAM+0x82)	/* _BST ASL */
 #define bat_discharging           	BIT0	/* 1: indicates battery is in discharging */
 #define bat_charging              	BIT1	/* 1: indicates battery is in charging */
 #define bat_critical              	BIT2	/* 1: indicates battery is in the critical energy state */
@@ -4615,6 +4615,24 @@ typedef struct _MSG_INFO
 
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+
+/*
+use for tfu update
+#define TFU_RAM_BUFFER_SIZE 				64		//(0x200)
+#define gDataPayload 			u8_buf
+#define gTFUBufferMaxSize 		TFU_RAM_BUFFER_SIZE
+*/
+
+
+#define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
+#define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
+/*reserved 1 byte for 2 pd chip */
+#define u8_TFUProcRetry 				ECMEM_U8(OEMRAM1E+0x3B)
+#define MAX_TFUUPDATE_RETRY				3
+#define u8_TFUdebug0 					ECMEM_U8(OEMRAM1E+0x3C)
+
+#define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
+
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif  //OEM_MEMORY_H

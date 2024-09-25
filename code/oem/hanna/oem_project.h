@@ -33,8 +33,14 @@
 
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+	#if (PROJECT_PLATFORM == OMEN_ARL)
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
+	#else
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#endif
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
+	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 #endif
 
 /****************************************************************************

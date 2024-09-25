@@ -100,5 +100,8 @@
 #include "oem_board.h"
 #include "oem_hp_ogh.h"
 #include "oem_powerlimit.h"
+#if (SUPPORT_TI_6699x_TFU_APPCONFIG)
+	#include "ti_tfu.h"
+#endif
 #endif /* OEM_INCLUDE_H_ */
 
