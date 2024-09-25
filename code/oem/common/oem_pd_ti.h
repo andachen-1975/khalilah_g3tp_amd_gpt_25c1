@@ -216,6 +216,7 @@ extern BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum);
 extern void PD_PatchLoadCode(void); // TYPEC_PD_ROMLESS
 extern void TiSetPDAltModeHighResolutionMode(void);
 extern void TiSetSystemStatusToPD(void);
+extern void Ti_Port_Reconnect(BYTE Port);
 
 #if (Sup_EPR_Change)
 	extern void Ti_Monitor_CHANGE_EPR(BYTE Port_x);

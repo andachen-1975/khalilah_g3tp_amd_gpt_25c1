@@ -627,6 +627,30 @@ UINT8 Is_Pd_Processing(UINT8 portID)
 	return in_process;
 }
 
+void oem_pd_power_on_init(void)
+{
+	switch (System_Pd_type)
+	{
+#if (TYPEC_PD_TYPE & RTK_PD)
+
+	case RTK_PD :
+		RtkPDPowerOnInit();
+		break;
+#endif
+#if (TYPEC_PD_TYPE & IFX_PD)
+
+	case IFX_PD :
+		IfxPDPowerOnInit();
+		break;
+#endif
+#if (TYPEC_PD_TYPE & TI_PD)
+
+	case TI_PD :
+		TiPDPowerOnInit();
+		break;
+#endif
+	}
+}
 /*
  * setup power state from shutdown (S5) to system on (S0)
  */
