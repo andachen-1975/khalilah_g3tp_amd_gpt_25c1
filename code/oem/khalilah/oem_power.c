@@ -380,9 +380,6 @@ UINT8 PF_Read_SUSC(void)
 
 UINT8 PF_MainOnGPIO(void)
 {
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-#endif
 	return 1;
 }
 
@@ -465,11 +462,17 @@ UINT8 PF_SSD_ON(void)
 			/* WA : normally SSD1_Pwr_on not to high   */
 			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 			{
+#if HP_PLN_SUPPORT
+				NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
 				SSD1_PWR_ON();
 			}
 		}
 		else
 		{
+#if HP_PLN_SUPPORT
+			NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
 			SSD1_PWR_ON();
 		}
 
@@ -478,16 +481,25 @@ UINT8 PF_SSD_ON(void)
 			/* WA : normally SSD2_Pwr_on not to high  */
 			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 			{
+#if HP_PLN_SUPPORT
+				NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
 				SSD2_PWR_ON();
 			}
 		}
 		else
 		{
+#if HP_PLN_SUPPORT
+			NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
 			SSD2_PWR_ON();
 		}
 	}
 	else
 	{
+#if HP_PLN_SUPPORT
+		NVMe_SSD_PLN_Mode(pln_Mode_main_on);
+#endif
 		SSD1_PWR_ON();
 		SSD2_PWR_ON();
 	}
@@ -654,9 +666,6 @@ UINT8 PF_MainOffGPIO(void)
 {
 	EC_MAINON_OFF_GPIO();
 	OVDD_EN_OFF();
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
-#endif
 	return 1;
 }
 
@@ -678,6 +687,9 @@ UINT8 PF_MAINON_OFF_S3(void)
 	 * NVME(SSD) power off control by EC when system enter S3
 	 * and clear power on control flag.
 	 */
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
+#endif
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
 
@@ -712,6 +724,9 @@ UINT8 PF_MAINON_OFF(void)
 	/* AMD NVME D3 cold control flow
 	 * NVME(SSD) power off control by EC when system enter S4/S5
 	 */
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
+#endif
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
 #endif
