@@ -1661,10 +1661,11 @@ typedef struct _EC_FW_Ver
 #define	u8BAT1_OVP_Time		    	ECMEM_U8(OEMRAM4+0x56)
 #define	u8BAT1_Full_Time			ECMEM_U8(OEMRAM4+0x57)
 #define u8BAT1_Id_Read_Step         ECMEM_U8(OEMRAM4+0x58)
-#define BAT_ID_SET_READ         	0
-#define BAT_ID_READ_COMPLETE    	1
-#define BAT_ID_READ_VALID       	2
-#define BAT_ID_READ_DONE        	3
+#define BAT_ID_GET_VALID			0
+#define BAT_ID_SET_READ         	1
+#define BAT_ID_READ_COMPLETE    	2
+#define BAT_ID_READ_VALID       	3
+#define BAT_ID_READ_DONE        	4
 
 /*
  * The u8BAT1_Id_Task_Flag value
