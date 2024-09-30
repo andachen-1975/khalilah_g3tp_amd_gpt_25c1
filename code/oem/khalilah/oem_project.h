@@ -28,14 +28,12 @@
 
 //#define FORCE_BOARD
 
-#define SUPPORT_M1_EC				TRUE
+#define SUPPORT_M1_EC				FALSE
 
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
-	#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
-	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 #endif
 
 /****************************************************************************
