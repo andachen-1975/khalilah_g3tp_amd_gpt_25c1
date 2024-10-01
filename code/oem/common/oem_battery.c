@@ -100,18 +100,27 @@ void ConfigBATOut(void)
 #if (HP_BLTE_BEHAVIOR)
 	CLEAR_MASK(u8BAT1_MISC5,BAT_LowTempEnv);
 #endif
+	/* reset battery status */
 	u16BAT1_Status = 0;
+	u8BAT1_STA_L = 0;
+	u8BAT1_STA_H = 0;
+	/* reset battery temperature */
 	u16BAT1_Temp = 0;
 	u8BAT1_TEMP_L = 0;
 	u8BAT1_TEMP_H = 0;
+	/* reset battery chargning current */
 	u16BAT1_CC = 0;
 	u8BAT1_CC_L = 0;
 	u8BAT1_CC_H = 0;
+	/* reset battery chargning voltage */
 	u16BAT1_CV = 0;
 	u8BAT1_CV_L = 0;
 	u8BAT1_CV_H = 0;
+	/* reset battery FCC */
 	u16BAT1_FCC = 0;
+	/* reset battery design voltage */
 	u16BAT1_DVOLT = 0;
+	/* reset battery design capacity */
 	u16BAT1_DCAP = 0;
 	/* reset battery remaining cap */
 	u16BAT1_RmCap = 0;
@@ -869,7 +878,7 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 	switch (u8BAT1_Id_Read_Step)
 	{
 	case BAT_ID_GET_VALID :
-		if (IS_MASK_CLEAR(u8SMBus1_Flag3,F_BAT1_Status))
+		if (IS_MASK_CLEAR(u8SMBus1_Flag3, F_BAT1_Status))
 		{
 			if (IS_MASK_SET(u8BAT1_STA_L, sta_initialized))
 			{
@@ -877,7 +886,7 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 			}
 			else
 			{
-				SET_MASK(u8SMBus1_Flag3,F_BAT1_Status);
+				SET_MASK(u8SMBus1_Flag3, F_BAT1_Status);
 			}
 		}
 
