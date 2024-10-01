@@ -139,8 +139,6 @@ BYTE OEM_Hook_Skip_Scan(BYTE event)
 	return 0xff;
 }
 
-
-#if (HP_US3_KB_SUPPORT)
 UINT8 check_keyscan_buffer_enough(void)
 {
 	UINT8 pending_size = 0;
@@ -163,9 +161,6 @@ UINT8 check_keyscan_buffer_enough(void)
 
 	return (result);
 }
-#endif
-
-
 
 #if (EXTEND_KEYBOARD_FROM_GPIO)
 

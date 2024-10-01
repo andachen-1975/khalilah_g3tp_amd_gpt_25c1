@@ -571,14 +571,7 @@ extern UINT8 *Tmp_XPntr1;
 //#define u8Core2_Temp            	ECMEM_U8(OEMRAM2+0x8E)
 //#define u8Thermal_Pid      	    ECMEM_U8(OEMRAM2+0x8F)  ///* Thermal IC Product ID */
 /* Free 0x0291 ~ 0x0297 */
-#if HP_US3_KB_SUPPORT
-	#define Control_Byte_status			ECMEM_U8(OEMRAM2+0x90)
-	#define CTRLB_RALT       BIT0
-	#define RALT_7_Make      BIT1
-	#define RALT_8_Make      BIT2
-	#define RALT_BZ_En       BIT4
-	#define US_KB_Support_BR BIT7
-#endif
+
 /* ### 0x0298 ~ 0x02B7 ###
  * ACPI-EC Notify Variable Location
  */
