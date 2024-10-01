@@ -1296,6 +1296,8 @@ void LID_Open(void)
 #if (HP_X360_MODEL)
 
 		if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_kbc_disable))
+#elif (HP_GAMING_MODEL)
+		if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
 #endif
 		{
 			u8LidDly_Ctrl_TP = 0;
