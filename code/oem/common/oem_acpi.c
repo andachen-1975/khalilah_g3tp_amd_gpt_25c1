@@ -1976,7 +1976,8 @@ void Hook_51_HP_BHM(void)
 	if (IS_MASK_SET(u8OGH_STATUS, hp_bhm_en))
 	{
 		u8BAT1_RSOC_Chg_HiLimit = 80;
-		u8BAT1_RSOC_Chg_LoLimit = 76;
+		//u8BAT1_RSOC_Chg_LoLimit = 76;
+		u8BAT1_RSOC_Chg_LoLimit = 80;		// For HP request
 		/*
 				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 				{
