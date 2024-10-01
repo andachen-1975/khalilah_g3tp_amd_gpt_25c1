@@ -487,12 +487,10 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 #if (EC_USB_CHARGER)
-			/* DC Mode */
-#ifdef WA_USB_CHARGER_PWR
-			//USB_PWR_ON();
-#endif
 
-			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
+			/* DC Mode */
+			//USB_PWR_ON();            // legacy USB port
+			if (IS_MASK_SET(u8SYS_MODEL,usb_charge_en))
 			{
 				OEM_USBPS_CONTROL(USBMode_DCPAUTO);
 			}
@@ -503,9 +501,8 @@ UINT8 PF_USB_OFF(void)
 
 #else
 			/* Non-USB charge function!! */
-#ifdef WA_USB_CHARGER_PWR
 			USB_PWR_OFF();
-#endif
+			USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO();// ILIM_SEL as High
 #endif
@@ -518,11 +515,9 @@ UINT8 PF_USB_OFF(void)
 	}
 	else                        // OS enter S4/S5
 	{
-#ifndef WA_USB_CHARGER_PWR
-		USB_PWR_OFF();            // legacy USB port
-#endif
 #if (!EC_USB_CHARGER)
 		// Non-USB charge function!!
+		USB_PWR_OFF();            // legacy USB port
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -4058,9 +4053,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 {
 	if (mode == USBMode_CDP)
 	{
-#ifdef WA_USB_CHARGER_PWR
 		USB_PWR_ON();
-#endif
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO(); // ILIM_SEL as High
@@ -4072,9 +4065,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_OFF)
 	{
-#ifdef WA_USB_CHARGER_PWR
 		USB_PWR_OFF();
-#endif
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -4086,9 +4077,9 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPAUTO)
 	{
-#ifdef WA_USB_CHARGER_PWR
-		USB_PWR_ON();
-#endif
+		// USB type-A did NOT support BC1.2 charge!!
+		//USB_PWR_ON();
+		USB_PWR_OFF();
 		USB_CTRL2_LO();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -4100,9 +4091,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 	}
 	else if (mode == USBMode_DCPWAKE)
 	{
-#ifdef WA_USB_CHARGER_PWR
 		USB_PWR_ON();
-#endif
 		USB_CTRL2_HI();
 #if (EC_USBD_DYNAMIC_CHARGE)
 		TYPEA_SEL_LO();// ILIM_SEL as High
@@ -4116,9 +4105,7 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #if (EC_USBD_DYNAMIC_CHARGE)
 	else if (mode == USBMode_SDP2)
 	{
-#ifdef WA_USB_CHARGER_PWR
 		USB_PWR_ON();
-#endif
 		USB_CTRL2_HI();
 		TYPEA_SEL_HI();// ILIM_SEL as Low
 	}
@@ -4242,14 +4229,10 @@ void OEM_MonitorUSBPS(void)
 				{
 					if (!Read_S55V())
 					{
-#ifdef WA_USB_CHARGER_PWR
 						USB_PWR_OFF();
-#endif
 						S55V_ON();
 						DelayXms(5);
-#ifdef WA_USB_CHARGER_PWR
 						USB_PWR_ON();
-#endif
 					}
 
 					OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -4272,14 +4255,10 @@ void OEM_MonitorUSBPS(void)
 					{
 						if (!Read_S55V())   //if 3VS5 have power then keep 5VS5 power
 						{
-#ifdef WA_USB_CHARGER_PWR
 							USB_PWR_OFF();
-#endif
 							S55V_ON();
 							DelayXms(5);
-#ifdef WA_USB_CHARGER_PWR
 							USB_PWR_ON();
-#endif
 						}
 
 						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
