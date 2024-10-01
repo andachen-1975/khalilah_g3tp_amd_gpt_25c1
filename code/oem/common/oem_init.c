@@ -467,21 +467,18 @@ void OemFWInitialize(void)
 		ProcessBatDischarging();
 		ReloadLearnSetting();
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
-		TiPDPowerOnInit();
+
+		if (System_Pd_type == TI_PD)
+		{
+			u8PD_Init_Timer = 20;
+		}
+
 #endif
 	}
 
 #endif	/* (BAT_CHARGER_SUPPORT) */
-#if (TYPEC_PD_ROMLESS)
-	u8PDMode_status = 0x11;
-	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
-	PD_GetPDFlashStatus(0);
-#endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & IFX_PD))
-	IfxPDPowerOnInit();
-#endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-	RtkPDPowerOnInit();
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_power_on_init();
 #endif
 }
 

@@ -112,10 +112,56 @@ void Hook_Fail(void)
 
 void TiPDPowerOnInit(void)
 {
-	if (System_Pd_type == TI_PD)
+#if (TYPEC_PD_ROMLESS)
+	UINT8 i, Port_Num;
+#if (PD_ONE_CHIP_ONE_PORT)
+	Port_Num = PD_PortAll;
+#else
+	Port_Num = 1;
+#endif
+
+	for (i = 0; i < Port_Num; i++)
 	{
-		u8PD_Init_Timer = 20;
+		u8PDMode_status = 0x11;
+		CLEAR_MASK(u8PD_RomLess_Proc, (PD_HasSPI << i));
+		PD_GetPDFlashStatus(i);
+
+		if (BRAM[46] == 0x01)
+		{
+			u8PD_Init_Timer = 1;
+			u8PD_Init_DelayTimer = 0;
+		}
+		else
+		{
+			if (u8PDMode_status == 0xFF)		/* with PD flash part */
+			{
+				u8PD_Init_DelayTimer = 30;		/* change 20 to 30 */
+			}
+			else if (u8PDMode_status == 0xEE)	/* without PD flash */
+			{
+				u8PD_Init_DelayTimer = 1;
+				SET_MASK(u8PD_RomLess_Proc, (PD_Patching << i));
+			}
+		}
+
+		PD_PatchLoadCode(i);
 	}
+
+#else
+#if (SUPPORT_M1_EC)
+#if (SUPPORT_TI_6699x_TFU_APPCONFIG)
+
+	if (!TI_PD_TFU_AppConfig())
+	{
+		u8PD_Init_DelayTimer = 30;
+	}
+
+#endif
+#else
+	//u8PD_Init_DelayTimer = 20;
+	u8PD_Init_DelayTimer = 30;
+#endif	/* SUPPORT_M1_EC */
+#endif
 }
 
 
@@ -1987,6 +2033,17 @@ void Oem_Pd_WdtMonitor(void)
 		u16PD_SysCurrent = 0;
 		u32PDAdp_Volt = 0;
 		u32PDAdp_Curr = 0;
+	}
+}
+
+void Ti_Port_Reconnect(UINT8 Port)
+{
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer, 0))
+	{
+		if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer, u8SMbus_Byte_Count, 0))
+		{
+			//force reconnect
+		}
 	}
 }
 

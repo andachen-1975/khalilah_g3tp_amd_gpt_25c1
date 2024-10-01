@@ -811,7 +811,9 @@ void ReadBatteryInformation(void)		// [CHECKED]
 	u8BAT1_Id_Time = 100;
 	/* table index=0x00 */
 	u8BAT1_Id_Data_Index = 0x00;
-	u8BAT1_Id_Read_Step = BAT_ID_SET_READ;
+	u8BAT1_STA_L = 0;
+	u8BAT1_Id_Read_Step = BAT_ID_GET_VALID;
+	SET_MASK(u8SMBus1_Flag3,F_BAT1_Status);
 }
 
 const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
@@ -866,12 +868,28 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 
 	switch (u8BAT1_Id_Read_Step)
 	{
+	case BAT_ID_GET_VALID :
+		if (IS_MASK_CLEAR(u8SMBus1_Flag3,F_BAT1_Status))
+		{
+			if (IS_MASK_SET(u8BAT1_STA_L, sta_initialized))
+			{
+				u8BAT1_Id_Read_Step = BAT_ID_SET_READ;
+			}
+			else
+			{
+				SET_MASK(u8SMBus1_Flag3,F_BAT1_Status);
+			}
+		}
+
+		break;
+
 	case BAT_ID_SET_READ:
 		for (idx = 0; idx < tbl_len; idx++)
 		{
 			SET_MASK(*BAT1_ID_RDWD_TBL[idx].ConditionVar, BAT1_ID_RDWD_TBL[idx].Conditionflag);
 		}
 
+		u8SMBus1_Index = 0;
 		u8BAT1_Id_Read_Step = BAT_ID_READ_COMPLETE;
 		break;
 
@@ -2058,6 +2076,15 @@ void BatteryAlertMessage(void)
 			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_601);
 			CLEAR_MASK(u8BAT1_ALERT_MSG,bat_msg_607);
 		}
+
+#ifdef HP_25C1_BATTERY_CHANGED
+
+		if (CheckBatteryChanged())
+		{
+			SET_MASK(u8BAT1_ALERT_MSG,bat1_msg_changed);
+		}
+
+#endif
 	}
 	else
 	{

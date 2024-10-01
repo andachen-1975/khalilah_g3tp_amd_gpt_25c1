@@ -53,6 +53,7 @@
 	extern void oem_pd_S0ToS0iX(void);
 	extern void oem_pd_SXToS0(void);
 	extern void oem_pd_S0ToSX(void);
+	extern void oem_pd_power_on_init(void);
 #endif
 
 #endif  /* OEM_PD_HAL_H */

@@ -1049,7 +1049,7 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8BAT1_STATE            	ECMEM_U8(ECRAM+0x82)
+#define u8BAT1_STATE            	ECMEM_U8(ECRAM+0x82)	/* _BST ASL */
 #define bat_discharging           	BIT0	/* 1: indicates battery is in discharging */
 #define bat_charging              	BIT1	/* 1: indicates battery is in charging */
 #define bat_critical              	BIT2	/* 1: indicates battery is in the critical energy state */
@@ -1524,7 +1524,7 @@ typedef struct _BAT_Type_Data
 	#define u8BAT1_ALERT_MSG 			ECMEM_U8(ECRAM+0xF6)
 	#define bat_msg_601 	            BIT0	/* 1: */
 	#define bat_msg_607  	            BIT4	/* 1: */
-	#define bat1_msg_666				BIT7	/* 1: battery had changed */
+	#define bat1_msg_changed			BIT7	/* 1: battery had changed */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif /* (HP_BLT_SUPPORT) */
 
@@ -1661,10 +1661,11 @@ typedef struct _EC_FW_Ver
 #define	u8BAT1_OVP_Time		    	ECMEM_U8(OEMRAM4+0x56)
 #define	u8BAT1_Full_Time			ECMEM_U8(OEMRAM4+0x57)
 #define u8BAT1_Id_Read_Step         ECMEM_U8(OEMRAM4+0x58)
-#define BAT_ID_SET_READ         	0
-#define BAT_ID_READ_COMPLETE    	1
-#define BAT_ID_READ_VALID       	2
-#define BAT_ID_READ_DONE        	3
+#define BAT_ID_GET_VALID			0
+#define BAT_ID_SET_READ         	1
+#define BAT_ID_READ_COMPLETE    	2
+#define BAT_ID_READ_VALID       	3
+#define BAT_ID_READ_DONE        	4
 
 /*
  * The u8BAT1_Id_Task_Flag value
@@ -4615,6 +4616,24 @@ typedef struct _MSG_INFO
 
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+
+/*
+use for tfu update
+#define TFU_RAM_BUFFER_SIZE 				64		//(0x200)
+#define gDataPayload 			u8_buf
+#define gTFUBufferMaxSize 		TFU_RAM_BUFFER_SIZE
+*/
+
+
+#define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
+#define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
+/*reserved 1 byte for 2 pd chip */
+#define u8_TFUProcRetry 				ECMEM_U8(OEMRAM1E+0x3B)
+#define MAX_TFUUPDATE_RETRY				3
+#define u8_TFUdebug0 					ECMEM_U8(OEMRAM1E+0x3C)
+
+#define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
+
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif  //OEM_MEMORY_H
