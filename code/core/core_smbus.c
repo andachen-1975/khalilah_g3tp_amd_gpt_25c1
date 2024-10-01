@@ -457,6 +457,11 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
 									}
 								}
 
+								if (bcount > 32)
+								{
+									bcount = 32;
+								}
+
 								Hook_GetSMBusReadBlockByteCount(bcount);
 							}
 
