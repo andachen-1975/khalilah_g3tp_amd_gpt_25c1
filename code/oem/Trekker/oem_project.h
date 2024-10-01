@@ -407,7 +407,7 @@
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
 #if (PROJECT_PLATFORM == ENVY_RPL)
-	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
+	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #endif
