@@ -2454,6 +2454,7 @@ typedef struct _BAT_DATA_LAST
 	#define u8ECPowerDown_PeriodWakeUpTime  ECMEM_U8(OEMRAM8+0x86)
 	#define u8EC_CSEntry_Delay              ECMEM_U8(OEMRAM8+0x87)
 	#define u8OEMDelay_PowerDownMode        ECMEM_U16(OEMRAM8+0x88)
+	#define u16CS_Wait_Thermal_Ready		ECMEM_U16(OEMRAM8+0x8A)
 #endif /* end of (HP_CONNECTEDSTANDBY) */
 
 /* ### 0x08A0 ~ 0x08C7 ###

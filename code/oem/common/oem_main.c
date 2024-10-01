@@ -71,6 +71,10 @@ void Hook_Timer1msEvent(UINT8 EventId)
 		service_CsSpecial1ms();
 		return;
 	}
+	else
+	{
+		ExternalTimerIRQ = 0;
+	}
 
 #endif
 	/* polling system event */
