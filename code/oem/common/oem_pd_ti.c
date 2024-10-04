@@ -156,13 +156,56 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 	{
 		u8PD_Init_DelayTimer = 30;
 	}
+	else	/* MOD ID */
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_CUSTUSE;
+	}
 
-#endif
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[0].address, 1, PD_I2C_Write_Buffer, 9, PD_I2C_Read_Buffer))
+	{
+		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+		PD_I2C_Write_Buffer[1] = 2;
+		PD_I2C_Write_Buffer[2] = 0x01;
+		PD_I2C_Write_Buffer[3] = 0x0E;
+
+		if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[0].address, 4, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		{
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+			PD_I2C_Write_Buffer[1] = 4;
+			PD_I2C_Write_Buffer[2] = 0x43; /* C */
+			PD_I2C_Write_Buffer[3] = 0x46; /* F */
+			PD_I2C_Write_Buffer[4] = 0x47; /* G */
+			PD_I2C_Write_Buffer[5] = 0x69; /* i */
+
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[0].address, 6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			{
+				DelayXms(10);
+
+				if (Chk_4CC_CMD_Empty(0, TPS65988_REG_CMD1))
+				{
+					PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+
+					if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[0].address, 1, PD_I2C_Write_Buffer, 65, PD_I2C_Read_Buffer))
+					{
+						PD_I2C_Write_Buffer[0] = TPS65988_REG_CUSTUSE;
+
+						if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[0].address, 1, PD_I2C_Write_Buffer, 9, PD_I2C_Read_Buffer))
+						{
+						}
+					}
+				}
+			}
+		}
+	}
+
+	//u8PD_Init_DelayTimer = 20;
+	u8PD_Init_DelayTimer = 30;
+#endif	/* end of SUPPORT_TI_6699x_TFU_APPCONFIG */
 #else
 	//u8PD_Init_DelayTimer = 20;
 	u8PD_Init_DelayTimer = 30;
-#endif	/* SUPPORT_M1_EC */
-#endif
+#endif	/* end of SUPPORT_M1_EC */
+#endif	/* end of TYPEC_PD_ROMLESS */
 }
 
 #if AMD_MUX_ERROR_SUPPORT
