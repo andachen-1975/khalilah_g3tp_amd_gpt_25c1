@@ -2088,6 +2088,9 @@ UINT8 S0_S5Variable(void)
 	}
 
 #endif
+#if (UCSI_SUPPORT)
+	UcsiInit(UCSI_Data);
+#endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
