@@ -439,7 +439,7 @@ void OemFWInitialize(void)
 	 * When BIOS update not complete, the symbol not clear and EC need
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (SUPPORT_BIOS_ROM_32MB)
 
 	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
 #else
