@@ -1096,7 +1096,7 @@ void PM2_Cmd_9E(void)
 /*
  * Command 9FH : Store PD update in EC ROM log
  */
-void PM2_Cmd_9F(void)
+void PM2_Cmd_9F(void)		// NEED TO CHECK 0613
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x9F);

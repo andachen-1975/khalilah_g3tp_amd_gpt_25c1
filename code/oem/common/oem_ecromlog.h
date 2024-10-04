@@ -169,6 +169,7 @@ extern void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause);
 extern void CheckWakeFromBatStorageMode(void);
 extern void OEM_BatteryStorgeModeLogClr(void);
 extern void OEM_Update_PD_Check(void);
+extern UINT8 Oem_Search_PD_Header(UINT8 Port_Num);
 
 #if (EC_ROM_LOG_SUPPORT)
 	extern void Oem_ReadECRomLog(void);

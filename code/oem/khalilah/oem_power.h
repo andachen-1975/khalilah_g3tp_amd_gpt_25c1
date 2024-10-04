@@ -135,6 +135,7 @@
 #define SystemIsS3          	u8System_Pwr_State==SYSTEM_S3
 #define SystemIsS4          	u8System_Pwr_State==SYSTEM_S4
 #define SystemIsS5          	u8System_Pwr_State==SYSTEM_S5
+#define SystemIsS5S0        	u8System_Pwr_State==SYSTEM_S5_S0
 
 #define SystemNotS0         	u8System_Pwr_State!=SYSTEM_S0
 #define SystemNotS3         	u8System_Pwr_State!=SYSTEM_S3
@@ -272,7 +273,6 @@ extern void DisableS5_ON(void);
 #if (SUPPORT_SHUTTERCAM)
 	extern void Oem_CamCtrl(void);
 #endif
-
 
 /*-----------------------------------------------------------------------------
  * ModernStandby Calling Prototype

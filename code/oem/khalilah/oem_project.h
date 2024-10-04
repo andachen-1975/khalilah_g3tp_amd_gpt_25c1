@@ -527,28 +527,23 @@
 	#define HP_ALT_MODE_SUPPORT				TRUE	// True : Support Hook Dock via HP ALT Mode only power led is valided
 
 	#if (TYPEC_PD_TYPE & IFX_PD)
-		#define TYPEC_PD_GET_DP_STATUS			TRUE
+		#define TYPEC_PD_GET_DP_STATUS		TRUE
 	#else
-		#define TYPEC_PD_GET_DP_STATUS			FALSE
+		#define TYPEC_PD_GET_DP_STATUS		FALSE
 	#endif
 
 	#if (HP_ALT_MODE_SUPPORT)
-		#define S3_PWRLED_BREATH_SUPPORT		TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
-
-		#ifdef HP_CONNECTEDSTANDBY
-			#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-		#else
-			#define HP_S3_PWRLED_DIM				TRUE	//
-		#endif /*HP_CONNECTEDSTANDBY*/
+		#define S3_PWRLED_BREATH_SUPPORT	TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define HP_S3_PWRLED_DIM			TRUE	//
 	#else
-		#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-		#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define S3_PWRLED_BREATH_SUPPORT	FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define HP_S3_PWRLED_DIM			FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
 	#endif
 
 	#if (TYPEC_PD_TYPE & RTK_PD)
-		#define RTK_PD_GETVDO_WA				TRUE
+		#define RTK_PD_GETVDO_WA			TRUE
 	#else
-		#define RTK_PD_GETVDO_WA				FALSE
+		#define RTK_PD_GETVDO_WA			FALSE
 	#endif
 
 #else
@@ -572,31 +567,46 @@
 #endif
 
 #if(TYPEC_PD_TYPE & TI_PD)
-	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
+	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS		    FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         TRUE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			TRUE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #endif
 

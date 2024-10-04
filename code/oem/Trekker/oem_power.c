@@ -1421,9 +1421,6 @@ const sPowerSEQ  asPowerSEQDS5S5[]=
  */
 void OEM_SX_S0CommVar(void)
 {
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-	UINT8 u8_pd_port;
-#endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8POWER_FLAG1,power_on);
 #ifdef AMD_MODERN_STANDBY_S3
@@ -1578,17 +1575,6 @@ void OEM_SX_S0CommVar(void)
 	u8KBLed_Timer = 0;
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-
-	if (System_Pd_type == TI_PD)
-	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
-		}
-	}
-
-#endif
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
@@ -1693,8 +1679,8 @@ UINT8 S5_S0Variable(void)
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
-	CLEAR_MASK(u8SYSTEM_FLAG1,oobe_kbled_status);
-	CLEAR_MASK(u8SYS_MODEL,oobe_status);
+	CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+	CLEAR_MASK(u8SYS_MODEL, oobe_status);
 
 	if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 	{
@@ -3352,13 +3338,13 @@ void Hook_LPCRST(void)
 	u8BAT1_Critical_Time = 0;
 	u8BAT1_Critical_Action = 0;
 
-	if (u8SLEEP_TYPE !=0x03)
+	if (u8SLEEP_TYPE != 0x03)
 	{
 		/* If system status is not resume form S3!! */
-		if (IS_MASK_SET(u8SYS_MODEL,oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1,oobe_kbled_status))
+		if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 		{
 			/* if keep in OOBE status then clear OOBE flag first!! */
-			CLEAR_MASK(u8SYS_MODEL,oobe_status);
+			CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
@@ -3386,8 +3372,8 @@ void Hook_LPCRST(void)
 		else
 		{
 			u8KBLed_Timer = 0;
-			CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
-			CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
+			CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
+			CLEAR_MASK(u8KBLed_Event, TP_work_onoff);	// clear kacklit timeout counter!!
 			//Restore_2C18_KBLED_Status();
 		}
 
@@ -4425,7 +4411,7 @@ void UnexpectedShutdown_wD(void)		// [CHECKED]
 
 
 /*
-#if (Support_HP_ALT_MODE && !(Support_PD_Charger))
+#if (HP_ALT_MODE_SUPPORT && !(Support_PD_Charger))
 void Enable_WakeFromG1(void)
 {
 	SET_MASK(WUESR12, BIT4);    // Write clear for WU116

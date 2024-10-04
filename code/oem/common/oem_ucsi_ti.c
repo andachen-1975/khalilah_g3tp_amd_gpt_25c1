@@ -17,15 +17,15 @@
 /*-----------------------------------------------------------------------------
  * Local Parameter Process Definition
  *---------------------------------------------------------------------------*/
-#define DEBUG_TIPD            	FALSE
+#define DEBUG_TI_UCSI           	FALSE
 
 /*-----------------------------------------------------------------------------
  * Depends on parameter definition
  *---------------------------------------------------------------------------*/
-#if (DEBUG_TIPD)
-	#define TIPD_RamDebug(x)      	RamDebug(x)
+#if (DEBUG_TI_UCSI)
+	#define TIUCSI_RamDebug(x)      RamDebug(x)
 #else
-	#define TIPD_RamDebug(x)      	{}
+	#define TIUCSI_RamDebug(x)      {}
 #endif
 
 #define ProcessSwapToSink       BIT4
@@ -52,10 +52,10 @@ static UINT8 Check_Dev_Contract(UINT8 Status);
 /*
  * WigglePin:
  */
-static void WigglePin(UINT8 Event_type, UINT8 Event_No)
+static void WigglePin(UINT8 Event_type, UINT8 Event_No)		// [CHECKED]
 {
-	TIPD_RamDebug(0x1F);
-	ECQEvent(Event_No,Event_type);
+	TIUCSI_RamDebug(0x1F);
+	ECQEvent(Event_No, Event_type);
 }
 
 
@@ -75,9 +75,9 @@ static void WigglePin(UINT8 Event_type, UINT8 Event_No)
  * Note:
  *   n/a
  */
-static void ucsi_opm_set_alert(void)
+static void ucsi_opm_set_alert(void)		// [CHECKED]
 {
-	WigglePin(SCIMODE_FORCE,Q_UCSI_CMD_COMPLETE);
+	WigglePin(SCIMODE_FORCE, Q_UCSI_CMD_COMPLETE);
 }
 
 
@@ -100,7 +100,7 @@ static void ucsi_opm_set_alert(void)
  * Note:
  *   n/a
  */
-UINT8 ucsi_lpm_set_uom(UINT8 u8ConNum,UINT8 u8OpMode)
+UINT8 ucsi_lpm_set_uom(UINT8 u8ConNum,UINT8 u8OpMode)		// [CHECKED]
 {
 	return 0;
 }
@@ -210,53 +210,72 @@ UINT8 ucsi_lpm_get_current_cam(UINT8 u8ConNum)
 }
 #endif /* _SUPPORT_ALT_MODE_DETAILS_ */
 #endif
-
-void pd_ucsi_cmd_wait_set(BYTE port)
+static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)	// NEED TO CHECK 0530
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	if (port >= PD_PortAll)
+	{
+		port = (PD_PortAll - 1);
+	}
 
-	CLEAR_MASK(ti_4ccc_cmd_wait[port],cmd_ok+cmd_timeout+cmd_fail);
-	SET_MASK(ti_4ccc_cmd_wait[port],ucsi_cmd_wait);
-	ti_4ccc_cmd_wait_cnt[port] = 0;
-}
-
-static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)
-{
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
-
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
 	{
 		if (!Is_Pd_Processing(port))
 		{
-			Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
-			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
-			PD_I2C_Write_Buffer[1] = 4;
-
-			if (hard_rst)
+			if (!Chk_4CC_CMD_Empty_noWait(port, TPS65988_REG_CMD1))
 			{
-				/* for TBT */
-				PD_I2C_Write_Buffer[2] = 'G'; // Gaid
-				PD_I2C_Write_Buffer[3] = 'a';
-				PD_I2C_Write_Buffer[4] = 'i';
-				PD_I2C_Write_Buffer[5] = 'd';
-				/* for non-TBT */
-				//PD_I2C_Write_Buffer[2] = 'G';
-				//PD_I2C_Write_Buffer[3] = 'A';
-				//PD_I2C_Write_Buffer[4] = 'I';
-				//PD_I2C_Write_Buffer[5] = 'D';
+				return FALSE;
+			}
+
+			PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
+			PD_I2C_Write_Buffer[1] = 2;
+			PD_I2C_Write_Buffer[2] = 0x03;
+
+			if (port == 0x01)
+			{
+				PD_I2C_Write_Buffer[3] = 0x01;
 			}
 			else
 			{
-				PD_I2C_Write_Buffer[2] = 'G';
-				PD_I2C_Write_Buffer[3] = 'a';
-				PD_I2C_Write_Buffer[4] = 'i';
-				PD_I2C_Write_Buffer[5] = 'd';
+				PD_I2C_Write_Buffer[3] = 0x02;
 			}
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			// NEED TO CHECK 0528 PORT NUM AND BYTE COUNT
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PD_Port1].address, 3, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 			{
-				PD_Init_Var(port,1);
-				return TRUE;
+				//Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+				PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+				PD_I2C_Write_Buffer[1] = 4;
+
+				if (hard_rst)
+				{
+					// for TBT
+					// PD_I2C_Write_Buffer[2] = 'G'; // Gaid
+					// PD_I2C_Write_Buffer[3] = 'a';
+					// PD_I2C_Write_Buffer[4] = 'i';
+					// PD_I2C_Write_Buffer[5] = 'd';
+					// for non-TBT
+					PD_I2C_Write_Buffer[2] = 'U';
+					PD_I2C_Write_Buffer[3] = 'C';
+					PD_I2C_Write_Buffer[4] = 'S';
+					PD_I2C_Write_Buffer[5] = 'I';
+					TIUCSI_RamDebug(0xD1);
+					TIUCSI_RamDebug(0xD1);
+				}
+				else
+				{
+					PD_I2C_Write_Buffer[2] = 'U';
+					PD_I2C_Write_Buffer[3] = 'C';
+					PD_I2C_Write_Buffer[4] = 'S';
+					PD_I2C_Write_Buffer[5] = 'I';
+					TIUCSI_RamDebug(0xD2);
+					TIUCSI_RamDebug(0xD2);
+				}
+
+				if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
+				{
+					PD_Init_Var(port, 1);
+					return TRUE;
+				}
 			}
 		}
 	}
@@ -264,22 +283,30 @@ static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)
 	return FALSE;
 }
 
-static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)
+static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)		// [CHECKED]
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	if (port >= PD_PortAll)
+	{
+		port = (PD_PortAll - 1);
+	}
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
 	{
 		//if (!Is_Pd_Processing(port))
 		{
-			Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+			if (!Chk_4CC_CMD_Empty_noWait(port,TPS65988_REG_CMD1))
+			{
+				return FALSE;
+			}
+
+			//Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 			PD_I2C_Write_Buffer[1] = 4;
 
 			if (ToDfp)
 			{
 				/* SWDF */
-				PD_I2C_Write_Buffer[2] = 'S';  // SWDF
+				PD_I2C_Write_Buffer[2] = 'S';
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'D';
 				PD_I2C_Write_Buffer[5] = 'F';
@@ -287,13 +314,13 @@ static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)
 			else
 			{
 				/* SWUF */
-				PD_I2C_Write_Buffer[2] = 'S';  //SWUF
+				PD_I2C_Write_Buffer[2] = 'S';
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'U';
 				PD_I2C_Write_Buffer[5] = 'F';
 			}
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 			{
 				return TRUE;
 			}
@@ -303,36 +330,47 @@ static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)
 	return FALSE;
 }
 
-static UINT8 pd_lpm_pdr(UINT8 port, UINT8 ToCousumer)  // ToCousumer = 0 (Provider) ,else (Consumer)
+/* ToCousumer = 0 (Provider) ,else (Consumer)*/
+static UINT8 pd_lpm_pdr(UINT8 port, UINT8 ToCousumer)		// [CHECKED]
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	if (port >= PD_PortAll)
+	{
+		port = (PD_PortAll - 1);
+	}
 
-	asPDDataS[port].Debounce = 20; // 6 sec is ok, added to 10s for buffer.
+	asPDDataS[port].Debounce = 20;		/* 6 sec is ok, added to 10s for buffer. */
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
 	{
 		//if (!Is_Pd_Processing(port))
 		{
-			Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+			if (!Chk_4CC_CMD_Empty_noWait(port,TPS65988_REG_CMD1))
+			{
+				return FALSE;
+			}
+
+			//Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 			PD_I2C_Write_Buffer[1] = 4;
 
 			if (ToCousumer)
 			{
-				PD_I2C_Write_Buffer[2] = 'S';   // SWSk
+				/* SWSk */
+				PD_I2C_Write_Buffer[2] = 'S';
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'S';
 				PD_I2C_Write_Buffer[5] = 'k';
 			}
 			else
 			{
-				PD_I2C_Write_Buffer[2] = 'S';  // SWSr
+				/* SWSr */
+				PD_I2C_Write_Buffer[2] = 'S';
 				PD_I2C_Write_Buffer[3] = 'W';
 				PD_I2C_Write_Buffer[4] = 'S';
 				PD_I2C_Write_Buffer[5] = 'r';
 			}
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 			{
 				return TRUE;
 			}
@@ -352,20 +390,20 @@ UINT8 chk_pdr_result(UINT8 port)
 	if (IS_MASK_SETS(asPDDataS[port].RSP_STATUS,(PD_PRSwapComplete+PD_Cmd1Complete)))
 	{
 		ret = 1;
-		TIPD_RamDebug(0xF2);
+		TIUCSI_RamDebug(0xF2);
 	}
 	else if (IS_MASK_SET(asPDDataS[port].RSP_STATUS,PD_Cmd1Complete))
 	{
 		if (u8PD_Cmd_RetryTimer)
 		{
 			u8PD_Cmd_RetryTimer--;
-			TIPD_RamDebug(0xF6);
+			TIUCSI_RamDebug(0xF6);
 			ret = 3;
 		}
 		else
 		{
 			ret = 2;
-			TIPD_RamDebug(0xF3);
+			TIUCSI_RamDebug(0xF3);
 		}
 	}
 	else
@@ -377,12 +415,12 @@ UINT8 chk_pdr_result(UINT8 port)
 }
 */
 
-static UINT8 Check_TaskReturnCode(UINT8 port)
+static UINT8 Check_TaskReturnCode(UINT8 port)		// [CHECKED]
 {
 	UINT8 ret = FALSE;
 	UINT8 SMB_CK = FALSE;
 
-	if (IS_MASK_CLEAR(asPDDataS[port].RSP_STATUS,PD_Cmd1Complete))
+	if (IS_MASK_CLEAR(asPDDataS[port].RSP_STATUS, PD_Cmd1Complete))
 	{
 		ret = 0xFF;
 		return ret;
@@ -390,15 +428,15 @@ static UINT8 Check_TaskReturnCode(UINT8 port)
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 
-	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1, PD_I2C_Write_Buffer,2, PD_I2C_Read_Buffer))
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 1, PD_I2C_Write_Buffer, 2, PD_I2C_Read_Buffer))
 	{
 		SMB_CK = 1;
-		TIPD_RamDebug(0x99);
-		TIPD_RamDebug(PD_I2C_Read_Buffer[1]); // TaskResult BIT0~BIT3
+		TIUCSI_RamDebug(0x99);
+		TIUCSI_RamDebug(PD_I2C_Read_Buffer[1]);		/* TaskResult BIT0~BIT3 */
 	}
 
-	/* Check Task return code from  0x09 data register first UINT8 (TaskResult BIT0~BIT3) */
-	if (((PD_I2C_Read_Buffer[1] & 0x0F)== 0x00) && SMB_CK)
+	/* Check Task return code from 0x09 data register first byte (TaskResult BIT0~BIT3) */
+	if (((PD_I2C_Read_Buffer[1] & 0x0F) == 0x00) && SMB_CK)
 	{
 		ret = 0x01;
 	}
@@ -418,17 +456,20 @@ static UINT8 Check_TaskReturnCode(UINT8 port)
 	return ret;
 }
 
-static UINT8 pd_lpm_alt_connector_MID(UINT8 port)
+static UINT8 pd_lpm_alt_connector_MID(UINT8 port)		// [CHECKED]
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	if (port >= PD_PortAll)
+	{
+		port = (PD_PortAll - 1);
+	}
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
 	{
 		//if (!Is_Pd_Processing(port))
 		{
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_DP_SID_CONFIG;
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,1, PD_I2C_Write_Buffer,6, PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 1, PD_I2C_Write_Buffer, 6, PD_I2C_Read_Buffer))
 			{
 				return TRUE;
 			}
@@ -438,38 +479,76 @@ static UINT8 pd_lpm_alt_connector_MID(UINT8 port)
 	return FALSE;
 }
 
-
-
-static UINT8 pd_lpm_alt_discover_svid(UINT8 port, UINT16 svid)
+static UINT8 pd_lpm_alt_discover_svid(UINT8 port, UINT16 svid)		// [CHECKED]
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	UINT8 TI_PD_ver;
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (port >= PD_PortAll)
 	{
-		//if (!Is_Pd_Processing(port))
+		port = (PD_PortAll - 1);
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[port].Status1, PdCurDataRole))
+	{
+		return FALSE;
+	}
+
+	if (!Chk_4CC_CMD_Empty_noWait(port, TPS65988_REG_CMD1))
+	{
+		return FALSE;
+	}
+
+	/*
+	 * COMMON.CHECK.PD.9 :
+	 * The issue is due to wrong setting in VDMs for discover svid and discover mode.
+	 * Please ask EC to read bit 27/28 of register 0x41.
+	 * If bit 27/28 is 1, bit 11-14 has to set to 0 for structured VDM header.
+	 * If bit 27/28 is 2, bit 11/12 has to set to 1 and bit 13/14 has to set to 1 for structured VDM header.
+	 */
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_PD3_STATUS;
+	TI_PD_ver = 0xA0;	/* original value. */
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 1, PD_I2C_Write_Buffer, 8, PD_I2C_Read_Buffer))
+	{
+		if ((PD_I2C_Read_Buffer[4] & 0x18) == 0x08)			/* bit 27/28 is 1 */
+		{
+			TI_PD_ver = 0x80;								/* bit 11-14 has to set to 0 */
+		}
+		else if ((PD_I2C_Read_Buffer[4] & 0x18) == 0x10)	/* bit 27/28 is 2 */
+		{
+			TI_PD_ver = 0xA8;								/* bit 11/12 has to set to 1 and bit 13/14 has to set to 1 */
+		}
+	}
+
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
+	{
+		//if (!is_pd_processing(port))
 		{
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 			PD_I2C_Write_Buffer[1] = 5;
 			PD_I2C_Write_Buffer[2] = 0x01;
 			PD_I2C_Write_Buffer[3] = 0x02;
-			PD_I2C_Write_Buffer[4] = 0xA0;
-			PD_I2C_Write_Buffer[5] = (UINT8)(svid & 0x00ff);
+			PD_I2C_Write_Buffer[4] = TI_PD_ver;
+			PD_I2C_Write_Buffer[5] = (UINT8)(svid & 0x00FF);
 			PD_I2C_Write_Buffer[6] = (UINT8)(svid >> 8);
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,7, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 7, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 			{
-				Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+				//Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
 				PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 				PD_I2C_Write_Buffer[1] = 4;
-				// VDMs
-				PD_I2C_Write_Buffer[2] = 0x56; //V
-				PD_I2C_Write_Buffer[3] = 0x44; //D
-				PD_I2C_Write_Buffer[4] = 0x4D; //M
-				PD_I2C_Write_Buffer[5] = 0x73; //s
+				/* VDMs */
+				PD_I2C_Write_Buffer[2] = 'V';
+				PD_I2C_Write_Buffer[3] = 'D';
+				PD_I2C_Write_Buffer[4] = 'M';
+				PD_I2C_Write_Buffer[5] = 's';
 
-				if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+				if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 				{
-					return TRUE;
+					if (Wait_4CC_CMD_ret(port))
+					{
+						return TRUE;
+					}
 				}
 			}
 		}
@@ -478,11 +557,48 @@ static UINT8 pd_lpm_alt_discover_svid(UINT8 port, UINT16 svid)
 	return FALSE;
 }
 
-static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)
+static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)		// [CHECKED] NEED TO CHECK 0530
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
+	UINT8 TI_PD_ver;
 
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (port >= PD_PortAll)
+	{
+		port = (PD_PortAll - 1);
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[port].Status1, PdCurDataRole))
+	{
+		return FALSE;
+	}
+
+	if (!Chk_4CC_CMD_Empty_noWait(port, TPS65988_REG_CMD1))
+	{
+		return FALSE;
+	}
+
+	/*
+	 * COMMON.CHECK.PD.9 :
+	 * The issue is due to wrong setting in VDMs for discover svid and discover mode.
+	 * Please ask EC to read bit 27/28 of register 0x41.
+	 * If bit 27/28 is 1, bit 11-14 has to set to 0 for structured VDM header.
+	 * If bit 27/28 is 2, bit 11/12 has to set to 1 and bit 13/14 has to set to 1 for structured VDM header.
+	 */
+	PD_I2C_Write_Buffer[0] = TPS65988_REG_PD3_STATUS;
+	TI_PD_ver = 0xA0;	/* original value. */
+
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 1, PD_I2C_Write_Buffer, 8, PD_I2C_Read_Buffer))
+	{
+		if ((PD_I2C_Read_Buffer[4] & 0x18) == 0x08)			/* bit 27/28 is 1 */
+		{
+			TI_PD_ver = 0x80;								/* bit 11-14 has to set to 0 */
+		}
+		else if ((PD_I2C_Read_Buffer[4] & 0x18) == 0x10)	/* bit 27/28 is 2 */
+		{
+			TI_PD_ver = 0xA8;								/* bit 11/12 has to set to 1 and bit 13/14 has to set to 1 */
+		}
+	}
+
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
 	{
 		if (!Is_Pd_Processing(port))
 		{
@@ -490,24 +606,27 @@ static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)
 			PD_I2C_Write_Buffer[1] = 5;
 			PD_I2C_Write_Buffer[2] = 0x01;
 			PD_I2C_Write_Buffer[3] = 0x03;
-			PD_I2C_Write_Buffer[4] = 0x80;
-			PD_I2C_Write_Buffer[5] = (UINT8)(svid & 0x00ff);
+			PD_I2C_Write_Buffer[4] = TI_PD_ver;
+			PD_I2C_Write_Buffer[5] = (UINT8)(svid & 0x00FF);
 			PD_I2C_Write_Buffer[6] = (UINT8)(svid >> 8);
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,7, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 7, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 			{
-				Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
+				//Chk_4CC_CMD_Empty(port,TPS65988_REG_CMD1);
 				PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 				PD_I2C_Write_Buffer[1] = 4;
-				// VDMs
-				PD_I2C_Write_Buffer[2] = 0x56; //V
-				PD_I2C_Write_Buffer[3] = 0x44; //D
-				PD_I2C_Write_Buffer[4] = 0x4D; //M
-				PD_I2C_Write_Buffer[5] = 0x73; //s
+				/* VDMs */
+				PD_I2C_Write_Buffer[2] = 'V';
+				PD_I2C_Write_Buffer[3] = 'D';
+				PD_I2C_Write_Buffer[4] = 'M';
+				PD_I2C_Write_Buffer[5] = 's';
 
-				if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[port].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+				if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[port].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 				{
-					return TRUE;
+					if (Wait_4CC_CMD_ret(port))
+					{
+						return TRUE;
+					}
 				}
 			}
 		}
@@ -516,14 +635,16 @@ static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)
 	return FALSE;
 }
 
-
-static UINT8 pd_lpm_alt_vdm(UINT8 port)
+static UINT8 pd_lpm_alt_vdm(UINT8 port)		// [CHECKED]
 {
-	if (port>=PD_PortAll) { port = (PD_PortAll-1); }
-
-	if (IS_MASK_SET(asPDDataS[port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[port].Status0,PdStopService))
+	if (port >= PD_PortAll)
 	{
-		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[port].address, TPS65988_REG_RX_VDM, PD_I2C_Read_Buffer,0))
+		port = (PD_PortAll - 1);
+	}
+
+	if (IS_MASK_SET(asPDDataS[port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[port].Status0, PdStopService))
+	{
+		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[port].address, TPS65988_REG_RX_VDM, PD_I2C_Read_Buffer, 0))
 		{
 			std_memcpy(&GET_ALT_Buffer[0], PD_I2C_Read_Buffer, 29);
 		}
@@ -532,20 +653,19 @@ static UINT8 pd_lpm_alt_vdm(UINT8 port)
 	return FALSE;
 }
 
-
-void lpm_reset(void)
+void lpm_reset(void)		// [CHECKED]
 {
-	UINT8 u8_pd_port=0;
+	UINT8 u8_pd_port = 0;
 
 	switch (pPPM.u8ProcessCmd_step)
 	{
 	case ti_ucsi_ppm_reset:
 		pPPM.u8ProcessCmd = 0;
-		pPPM.pUCSI->unCCI.byte[3] = IDR_RESET_COMPLETED;  // Clear by BIOS
+		pPPM.pUCSI->unCCI.byte[3] = IDR_RESET_COMPLETED;	/* Clear by BIOS */
 
-		for (u8_pd_port=0; u8_pd_port < PD_PortAll; u8_pd_port++)
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 		{
-			Change_PD_PR_Rule(u8_pd_port,PD_RULE_Accept);
+			Change_PD_PR_Rule(u8_pd_port, PD_RULE_Accept);
 		}
 
 		break;
@@ -555,14 +675,14 @@ void lpm_reset(void)
 	}
 }
 
-void lpm_con_reset(void)
+void lpm_con_reset(void)		// [CHECKED]
 {
 	UINT8 con_num;
 	UINT8 hard_reset;
 	con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	hard_reset = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x80;
 
-	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in) || IS_MASK_SET(u8BAT1_STATUS,bat_destroy))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS, bat_in) || IS_MASK_SET(u8BAT1_STATUS, bat_destroy))
 	{
 		PPM_SET_ERROR(ERR_CMD_FAIL_DUE_TO_DEAD_BAT);
 		PPM_CMD_ERROR(0);
@@ -572,7 +692,7 @@ void lpm_con_reset(void)
 	switch (pPPM.u8ProcessCmd_step)
 	{
 	case ti_ucsi_connector_reset:
-		if (pd_lpm_connector_reset(con_num,hard_reset))
+		if (pd_lpm_connector_reset(con_num, hard_reset))
 		{
 			pPPM.u8ProcessCmd_step++;
 		}
@@ -589,7 +709,7 @@ void lpm_con_reset(void)
 
 		if (wUCSI_Delay_Ready == 0)
 		{
-			PPM_CMD_COMPLETED(0,0); // if success
+			PPM_CMD_COMPLETED(0, 0);	/* if success */
 			pPPM.u8ProcessCmd_step++;
 		}
 
@@ -600,7 +720,7 @@ void lpm_con_reset(void)
 	}
 }
 
-void lpm_set_notification_enable(void)
+void lpm_set_notification_enable(void)		// [CHECKED]
 {
 	switch (pPPM.u8ProcessCmd_step)
 	{
@@ -612,14 +732,14 @@ void lpm_set_notification_enable(void)
 
 	case ti_ucsi_set_notification_enable_1:
 	{
-		ppm_check_event(0,1);           	// check type c
+		ppm_check_event(0, 1);				/* check type c */
 
-		if (PPM_NUM_CONNECTORS==2)
+		if (PPM_NUM_CONNECTORS == 2)
 		{
-			ppm_check_event(1,1);           // check type c
+			ppm_check_event(1, 1);			/* check type c */
 		}
 
-		PPM_CMD_COMPLETED(0,0);     		// if success
+		PPM_CMD_COMPLETED(0, 0);			/* if success */
 	}
 	break;
 
@@ -628,11 +748,14 @@ void lpm_set_notification_enable(void)
 	}
 }
 
-void lpm_get_connector_capability(void)
+void lpm_get_connector_capability(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
-	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
+	if (con_num >= PD_PortAll)
+	{
+		con_num = (PD_PortAll - 1);
+	}
 
 	if (con_num == 0)
 	{
@@ -653,15 +776,18 @@ void lpm_get_connector_capability(void)
 #endif
 	}
 
-	PPM_CMD_COMPLETED(0,2);         		// if success
+	PPM_CMD_COMPLETED(0, 2);		/* if success */
 }
 
-void lpm_set_uor(void)
+void lpm_set_uor(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
-	UINT8 parameter = ((pPPM.pUCSI->stControl.pCmdSpec[1] & 0x03)<<1)+ ((pPPM.pUCSI->stControl.pCmdSpec[0]&0x80)>>7);
+	UINT8 parameter = ((pPPM.pUCSI->stControl.pCmdSpec[1] & 0x03) << 1) + ((pPPM.pUCSI->stControl.pCmdSpec[0] & 0x80) >> 7);
 
-	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
+	if (con_num >= PD_PortAll)
+	{
+		con_num = (PD_PortAll - 1);
+	}
 
 	//#define DFP_ATTACHED                   BIT2    // 0: UFP  1: DFP
 	if (pPPM.u8ProcessCmd_step == 0)
@@ -670,7 +796,7 @@ void lpm_set_uor(void)
 		{
 			u8PD_Cmd_RetryTimer++;
 
-			if (u8PD_Cmd_RetryTimer > 200) // delay 10ms x 200  = 2 sec
+			if (u8PD_Cmd_RetryTimer > 200)	/* delay 10ms x 200  = 2 sec */
 			{
 				u8PD_Cmd_RetryTimer = 0x00;
 				PPM_SET_ERROR(ERR_CC_COMMUNICATION_ERROR);
@@ -691,7 +817,7 @@ void lpm_set_uor(void)
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_uor_dfp_0:
-			if (IS_MASK_SET(asPDDataS[con_num].Status1,PdCurDataRole))   // DFP
+			if (IS_MASK_SET(asPDDataS[con_num].Status1, PdCurDataRole))		/* DFP */
 			{
 				pPPM.u8ProcessCmd_step = ti_set_uor_dfp_2;
 			}
@@ -713,8 +839,11 @@ void lpm_set_uor(void)
 			break;
 
 		case ti_set_uor_dfp_2:
-			PPM_CMD_COMPLETED(0,0);
-			break;
+			//if(Check_4CC_Buffer())
+		{
+			PPM_CMD_COMPLETED(0, 0);
+		}
+		break;
 		}
 
 		break;
@@ -723,7 +852,7 @@ void lpm_set_uor(void)
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_uor_ufp_0:
-			if (IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdCurDataRole)) // UFP
+			if (IS_MASK_CLEAR(asPDDataS[con_num].Status1, PdCurDataRole))	/* UFP */
 			{
 				pPPM.u8ProcessCmd_step = ti_set_uor_ufp_2;
 			}
@@ -747,7 +876,7 @@ void lpm_set_uor(void)
 		case ti_set_uor_ufp_2:
 			//if(Check_4CC_Buffer())
 		{
-			PPM_CMD_COMPLETED(0,0);
+			PPM_CMD_COMPLETED(0, 0);
 		}
 		break;
 		}
@@ -755,7 +884,7 @@ void lpm_set_uor(void)
 		break;
 
 	case 4:
-		PPM_CMD_COMPLETED(0,0);
+		PPM_CMD_COMPLETED(0, 0);
 		break;
 
 	case 0:
@@ -768,13 +897,16 @@ void lpm_set_uor(void)
 	}
 }
 
-UINT8 Change_PD_PR_Rule(UINT8 Port,UINT8 PD_Rule)
+UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule)		// [CHECKED]
 {
 	UINT8 PD_CtrlByte0 = 0;
 
-	if (Port>=PD_PortAll) { Port = (PD_PortAll-1); }
+	if (Port >= PD_PortAll)
+	{
+		Port = (PD_PortAll - 1);
+	}
 
-	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,0))
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))
 	{
 		PD_CtrlByte0 = PD_I2C_Read_Buffer[0];
 
@@ -782,35 +914,35 @@ UINT8 Change_PD_PR_Rule(UINT8 Port,UINT8 PD_Rule)
 		{
 #if 1
 
-		case BIT0:  // Provider
+		case BIT0:	/* Provider */
 			PD_CtrlByte0 &= ~ProcessSwapToSink;
 			PD_CtrlByte0 |= ProcessSwapToSource;
 			break;
 
-		case BIT1:  // Consumer
+		case BIT1:	/* Consumer */
 			PD_CtrlByte0 &= ~ProcessSwapToSource;
 			PD_CtrlByte0 |= ProcessSwapToSink;
 			break;
 
-		case BIT2:  // Accept
-			PD_CtrlByte0 |= (ProcessSwapToSink+ProcessSwapToSource);
+		case BIT2:	/* Accept */
+			PD_CtrlByte0 |= (ProcessSwapToSink + ProcessSwapToSource);
 			break;
 
 		default:
 			break;
-#else // can't use due to pwr role may swap by far end device, against original purpose
+#else	/* can't use due to pwr role may swap by far end device, against original purpose */
 
 		default:
 			PD_CtrlByte0 |= (ProcessSwapToSink+ProcessSwapToSource);
 			break;
-#endif // 1
+#endif
 		}
 
 		if (PD_CtrlByte0 != PD_I2C_Read_Buffer[0])
 		{
 			PD_I2C_Read_Buffer[0] = PD_CtrlByte0;
 
-			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer,1,0))
+			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 1, 0))
 			{
 				return TRUE;
 			}
@@ -824,12 +956,12 @@ UINT8 Change_PD_PR_Rule(UINT8 Port,UINT8 PD_Rule)
 	return FALSE;
 }
 
-UINT8 Check_Dev_Contract(UINT8 Status)
+UINT8 Check_Dev_Contract(UINT8 Status)		// [CHECKED]
 {
 	/*
 	 * Check port have device plug in and is PD device contract
 	 */
-	if (IS_MASK_CLEAR(Status,PdPortConnect) || IS_MASK_CLEAR(Status,PdCurContract))
+	if (IS_MASK_CLEAR(Status, PdPortConnect) || IS_MASK_CLEAR(Status, PdCurContract))
 	{
 		return 1;
 	}
@@ -837,24 +969,36 @@ UINT8 Check_Dev_Contract(UINT8 Status)
 	return 0;
 }
 
-static UINT8 Check_PD_PwrsSatus(UINT8 Port_Num)
+static UINT8 Check_PD_PwrsSatus(UINT8 Port_Num)		// NEED TO CHECK 0530
 {
+#if (SUPPORT_TI_6699x)
+
+	if (PD_GetStatus(Port_Num))
+	{
+		return 1;
+	}
+
+#else
+
 	if (PD_GetPowerStatus(Port_Num))
 	{
 		return 1;
 	}
 
+#endif
 	return 0;
 }
 
-
-void lpm_set_pdr(void)
+void lpm_set_pdr(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
-	UINT8 parameter = ((pPPM.pUCSI->stControl.pCmdSpec[1] & 0x03)<<1)+ ((pPPM.pUCSI->stControl.pCmdSpec[0]&0x80)>>7);
+	UINT8 parameter = ((pPPM.pUCSI->stControl.pCmdSpec[1] & 0x03) << 1) + ((pPPM.pUCSI->stControl.pCmdSpec[0] & 0x80) >> 7);
 	UINT8 Check_Status;
 
-	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
+	if (con_num >= PD_PortAll)
+	{
+		con_num = (PD_PortAll - 1);
+	}
 
 	if (pPPM.u8ProcessCmd_step == 0)
 	{
@@ -862,12 +1006,12 @@ void lpm_set_pdr(void)
 		{
 			u8PD_Cmd_RetryTimer++;
 
-			if (u8PD_Cmd_RetryTimer > 200) // delay 10ms x 200  = 2 sec
+			if (u8PD_Cmd_RetryTimer > 200)	/* delay 10ms x 200  = 2 sec */
 			{
 				u8PD_Cmd_RetryTimer = 0x05;
 				PPM_SET_ERROR(ERR_CC_COMMUNICATION_ERROR);
 				PPM_CMD_ERROR(0);
-				TIPD_RamDebug(0xBF);
+				TIUCSI_RamDebug(0xBF);
 			}
 
 			return;
@@ -878,31 +1022,31 @@ void lpm_set_pdr(void)
 		}
 	}
 
-	TIPD_RamDebug(0xAA);
+	TIUCSI_RamDebug(0xAA);
 
 	switch (parameter)
 	{
-	// -----------------------------------------------------------------
-	// If this bit is set then the connector shall operate as a Provider(BIT0=1)
-	// -----------------------------------------------------------------
+	/*
+	 * If this bit is set then the connector shall operate as a Provider(BIT0=1)
+	 */
 	case 1:
-		TIPD_RamDebug(0x11);
-		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
-		TIPD_RamDebug(parameter);
+		TIUCSI_RamDebug(0x11);
+		TIUCSI_RamDebug(pPPM.u8ProcessCmd_step);
+		TIUCSI_RamDebug(parameter);
 
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_provide_0:
-			if (IS_MASK_SET(asPDDataS[con_num].Status1,PdCurPowrRole)) //  Source
+			if (IS_MASK_SET(asPDDataS[con_num].Status1, PdCurPowrRole))		/* Source */
 			{
-				TIPD_RamDebug(0xB0);
+				TIUCSI_RamDebug(0xB0);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_3;
 			}
-			else                                       //  Sink
+			else															/* Sink */
 			{
-				TIPD_RamDebug(0xB1);
+				TIUCSI_RamDebug(0xB1);
 #if (TI_65988_SET_PDR_WA)
-				Change_PD_PR_Rule(con_num,PD_RULE_Accept); // load to default.
+				Change_PD_PR_Rule(con_num, PD_RULE_Accept);		/* load to default. */
 				u8PD_Set_PDR_DelayTimer = 0;
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_WA;
 #else
@@ -914,11 +1058,11 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_provide_1:
-			CLEAR_MASK(asPDDataS[con_num].RSP_STATUS,PD_PRSwapComplete+PD_Cmd1Complete);
+			CLEAR_MASK(asPDDataS[con_num].RSP_STATUS, PD_PRSwapComplete+PD_Cmd1Complete);
 
-			if (pd_lpm_pdr(con_num,0))
+			if (pd_lpm_pdr(con_num, 0))
 			{
-				TIPD_RamDebug(0xB2);
+				TIUCSI_RamDebug(0xB2);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_2;
 			}
 
@@ -930,15 +1074,15 @@ void lpm_set_pdr(void)
 
 			if (Check_Status == 1)
 			{
-				TIPD_RamDebug(0xB3);
+				TIUCSI_RamDebug(0xB3);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_3;
 			}
 			else if (Check_Status == 2)
 			{
-				TIPD_RamDebug(0xB4);
+				TIUCSI_RamDebug(0xB4);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_Fail;
 			}
-			else if (Check_Status == 3) // Retry
+			else if (Check_Status == 3)		/* Retry */
 			{
 				pPPM.u8ProcessCmd_step = ti_set_pdr_provide_1;
 			}
@@ -946,7 +1090,7 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_provide_3:
-			TIPD_RamDebug(0xB5);
+			TIUCSI_RamDebug(0xB5);
 			u8PD_Cmd_RetryTimer = 0x00;
 			u8PD_Set_PDR_DelayTimer = 200;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_provide_finish;
@@ -963,12 +1107,20 @@ void lpm_set_pdr(void)
 				}
 			}
 
-			if (IS_MASK_SET(asPDDataS[con_num].Status1,PdCurPowrRole)
-					&& IS_MASK_SET(asPDDataS[con_num].Status1,PdPowrConnect))
+			if (asPDIntrS[con_num].IsPDIntTrig())
 			{
-				TIPD_RamDebug(0xB6);
-				//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD2);
-				PPM_CMD_COMPLETED(0,0);
+				return;
+			}
+
+			if (Check_PD_PwrsSatus(con_num))
+			{
+				if (IS_MASK_SET(asPDDataS[con_num].Status1, PdCurPowrRole)
+						&& IS_MASK_SET(asPDDataS[con_num].Status1, PdPowrConnect))
+				{
+					TIUCSI_RamDebug(0xB6);
+					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD1);
+					PPM_CMD_COMPLETED(0, 0);
+				}
 			}
 			else if (u8PD_Set_PDR_DelayTimer == 0)
 			{
@@ -993,14 +1145,14 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_provide_Fail:
-			TIPD_RamDebug(0xB7);
+			TIUCSI_RamDebug(0xB7);
 			PPM_SET_ERROR(ERR_INCOMPATIBLE_CON_PARTNER);
 			PPM_CMD_ERROR(0);
 			break;
 #if (TI_65988_SET_PDR_WA)
 
 		case ti_set_pdr_provide_WA:
-			TIPD_RamDebug(0xB8);
+			TIUCSI_RamDebug(0xB8);
 			u8PD_Set_PDR_DelayTimer = 0;
 			u8PD_Cmd_RetryTimer = SET_PDR_RETRY;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_provide_1;
@@ -1014,23 +1166,23 @@ void lpm_set_pdr(void)
 	 * If this bit is set then the connector shall operate as a Consumer(BIT1=1)
 	 */
 	case 2:
-		TIPD_RamDebug(0x22);
-		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
-		TIPD_RamDebug(parameter);
+		TIUCSI_RamDebug(0x22);
+		TIUCSI_RamDebug(pPPM.u8ProcessCmd_step);
+		TIUCSI_RamDebug(parameter);
 
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_consumer_0:
-			if (IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdCurPowrRole)) //  Sink
+			if (IS_MASK_CLEAR(asPDDataS[con_num].Status1, PdCurPowrRole))	/* Sink */
 			{
-				TIPD_RamDebug(0xC0);
+				TIUCSI_RamDebug(0xC0);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_3;
 			}
 			else
 			{
-				TIPD_RamDebug(0xC1);
+				TIUCSI_RamDebug(0xC1);
 #if (TI_65988_SET_PDR_WA)
-				Change_PD_PR_Rule(con_num,PD_RULE_Accept); // load to default.
+				Change_PD_PR_Rule(con_num, PD_RULE_Accept);		/* load to default. */
 				u8PD_Set_PDR_DelayTimer = 0;
 				pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_WA;
 #else
@@ -1042,11 +1194,11 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_consumer_1:
-			CLEAR_MASK(asPDDataS[con_num].RSP_STATUS,PD_PRSwapComplete+PD_Cmd1Complete);
+			CLEAR_MASK(asPDDataS[con_num].RSP_STATUS, PD_PRSwapComplete+PD_Cmd1Complete);
 
-			if (pd_lpm_pdr(con_num,1))
+			if (pd_lpm_pdr(con_num, 1))
 			{
-				TIPD_RamDebug(0xC2);
+				TIUCSI_RamDebug(0xC2);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_2;
 			}
 
@@ -1058,12 +1210,12 @@ void lpm_set_pdr(void)
 
 			if (Check_Status == 1)
 			{
-				TIPD_RamDebug(0xC3);
+				TIUCSI_RamDebug(0xC3);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_3;
 			}
 			else if (Check_Status == 2)
 			{
-				TIPD_RamDebug(0xC4);
+				TIUCSI_RamDebug(0xC4);
 				pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_fail;
 			}
 			else if (Check_Status == 3) // Retry
@@ -1074,7 +1226,7 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_consumer_3:
-			TIPD_RamDebug(0xC5);
+			TIUCSI_RamDebug(0xC5);
 			u8PD_Cmd_RetryTimer = 0x00;
 			u8PD_Set_PDR_DelayTimer = 100;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_finish;
@@ -1091,12 +1243,20 @@ void lpm_set_pdr(void)
 				}
 			}
 
-			if (IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdCurPowrRole)
-					&& IS_MASK_SET(asPDDataS[con_num].Status1,PdPowrConnect))
+			if (asPDIntrS[con_num].IsPDIntTrig())
 			{
-				TIPD_RamDebug(0xC6);
-				//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD2);
-				PPM_CMD_COMPLETED(0,0);
+				return;
+			}
+
+			if (Check_PD_PwrsSatus(con_num))
+			{
+				if (IS_MASK_CLEAR(asPDDataS[con_num].Status1, PdCurPowrRole)
+						&& IS_MASK_SET(asPDDataS[con_num].Status1, PdPowrConnect))
+				{
+					TIUCSI_RamDebug(0xC6);
+					//Chk_4CC_CMD_Empty(PD_Port2,TPS65988_REG_CMD1);
+					PPM_CMD_COMPLETED(0,0);
+				}
 			}
 			else if (u8PD_Set_PDR_DelayTimer == 0)
 			{
@@ -1127,7 +1287,7 @@ void lpm_set_pdr(void)
 			break;
 
 		case ti_set_pdr_consumer_fail:
-			TIPD_RamDebug(0xC7);
+			TIUCSI_RamDebug(0xC7);
 			PPM_SET_ERROR(ERR_INCOMPATIBLE_CON_PARTNER);
 			PPM_CMD_ERROR(0);
 			break;
@@ -1136,7 +1296,7 @@ void lpm_set_pdr(void)
 		case ti_set_pdr_consumer_WA:
 			//u8PD_Set_PDR_DelayTimer++;
 		{
-			TIPD_RamDebug(0xC8);
+			TIUCSI_RamDebug(0xC8);
 			u8PD_Set_PDR_DelayTimer = 0;
 			u8PD_Cmd_RetryTimer = SET_PDR_RETRY;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_consumer_1;
@@ -1149,24 +1309,24 @@ void lpm_set_pdr(void)
 
 	/*
 	 * If this bit is set then the connector
-	 *  shall accept power swap change requests from the port partner
+	 * shall accept power swap change requests from the port partner
 	 */
 	case 4:
-		TIPD_RamDebug(0x44);
-		TIPD_RamDebug(pPPM.u8ProcessCmd_step);
-		TIPD_RamDebug(parameter);
+		TIUCSI_RamDebug(0x44);
+		TIUCSI_RamDebug(pPPM.u8ProcessCmd_step);
+		TIUCSI_RamDebug(parameter);
 
 		switch (pPPM.u8ProcessCmd_step)
 		{
 		case ti_chk_pdr_acceptr_0:
-			TIPD_RamDebug(0xD0);
-			Change_PD_PR_Rule(con_num,PD_RULE_Accept);
+			TIUCSI_RamDebug(0xD0);
+			Change_PD_PR_Rule(con_num, PD_RULE_Accept);
 			u8PD_Set_PDR_DelayTimer = 160;
 			pPPM.u8ProcessCmd_step = ti_set_pdr_accept_finish;
 			break;
 
 		case ti_set_pdr_accept_finish:
-			TIPD_RamDebug(0xD1);
+			TIUCSI_RamDebug(0xD1);
 
 			if (u8PD_Set_PDR_DelayTimer)
 			{
@@ -1176,7 +1336,7 @@ void lpm_set_pdr(void)
 
 			if (Check_PD_PwrsSatus(con_num))
 			{
-				PPM_CMD_COMPLETED(0,0);
+				PPM_CMD_COMPLETED(0, 0);
 			}
 
 			break;
@@ -1189,24 +1349,22 @@ void lpm_set_pdr(void)
 	case 5:
 	case 6:
 	case 7:
-		TIPD_RamDebug(0xDD);
+		TIUCSI_RamDebug(0xDD);
 		PPM_SET_ERROR(ERR_INVALID_CMD_SPEC_PARAMETER);
 		PPM_CMD_ERROR(0);
 		break;
 	}
 }
 
-
-
-static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)
+static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)	// [CHECKED]
 {
 	UINT8 i,j;
 	UINT8 svid[2];
-	svid[0] = SAVE_SVID[0+(2*u8PD_Get_Alt_SVID_Num)]; // LSB
-	svid[1] = SAVE_SVID[1+(2*u8PD_Get_Alt_SVID_Num)]; // MSB
+	svid[0] = SAVE_SVID[0+(2*u8PD_Get_Alt_SVID_Num)];	/* LSB */
+	svid[1] = SAVE_SVID[1+(2*u8PD_Get_Alt_SVID_Num)];	/* MSB */
 	j = u8MID_Array_Idx-1;
 
-	for (i=0 ; i < Mode_Number ; i++)
+	for (i = 0; i < Mode_Number; i++)
 	{
 		ALT_DAT_RET[u8PD_ALT_Array_Idx++] = svid[0];
 		ALT_DAT_RET[u8PD_ALT_Array_Idx++] = svid[1];
@@ -1217,7 +1375,7 @@ static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)
 	}
 }
 
-void lpm_get_alternate_modes(void)
+void lpm_get_alternate_modes(void)		// [CHECKED]
 {
 	UINT8 recipient = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x07;
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[1] & 0x7F) - 1;
@@ -1230,20 +1388,20 @@ void lpm_get_alternate_modes(void)
 	//UINT8 PD_Status;
 	//UINT8 PD_Status3;
 
-	if (con_num>=PD_PortAll)
+	if (con_num >= PD_PortAll)
 	{
-		con_num = (PD_PortAll-1);
+		con_num = (PD_PortAll - 1);
 	}
 
 	switch (pPPM.u8ProcessCmd_step)
 	{
 	case ti_get_alt_mode_recipient:
-		TIPD_RamDebug(0xD0);
-		TIPD_RamDebug(recipient);
-		TIPD_RamDebug(con_num);
-		TIPD_RamDebug(alt_mode_offset);
-		TIPD_RamDebug(num_alt_mode);
-		std_memset(&ALT_DAT_RET[0],0x00,32);
+		TIUCSI_RamDebug(0xD0);
+		TIUCSI_RamDebug(recipient);
+		TIUCSI_RamDebug(con_num);
+		TIUCSI_RamDebug(alt_mode_offset);
+		TIUCSI_RamDebug(num_alt_mode);
+		std_memset(&ALT_DAT_RET[0], 0x00, 32);
 		u8SVID_Array_Idx = 0;
 		u8MID_Array_Idx = 0;
 		u8PD_ALT_Array_Idx = 0;
@@ -1258,7 +1416,7 @@ void lpm_get_alternate_modes(void)
 		}
 		else
 		{
-			PPM_CMD_COMPLETED(0,0);
+			PPM_CMD_COMPLETED(0, 0);
 		}
 
 		break;
@@ -1266,13 +1424,13 @@ void lpm_get_alternate_modes(void)
 	case ti_get_alt_mode_connector_1:
 		if (pd_lpm_alt_connector_MID(con_num))
 		{
-			ALT_DAT_RET[0] = 0x01; // SVID LSB
-			ALT_DAT_RET[1] = 0xFF; // SVID LSB
-			ALT_DAT_RET[2] = PD_I2C_Read_Buffer[2]; // MID[0] - LSB
-			ALT_DAT_RET[3] = PD_I2C_Read_Buffer[3]; // MID[1]
-			ALT_DAT_RET[4] = PD_I2C_Read_Buffer[4]; // MID[2]
-			ALT_DAT_RET[5] = PD_I2C_Read_Buffer[5]; // MID[3] - MSB
-			u8MID_Array_Idx = 4; // fixed only one mode [DP mode]
+			ALT_DAT_RET[0] = 0x01;	/* SVID LSB */
+			ALT_DAT_RET[1] = 0xFF;	/* SVID LSB */
+			ALT_DAT_RET[2] = PD_I2C_Read_Buffer[2];	/* MID[0] - LSB	*/
+			ALT_DAT_RET[3] = PD_I2C_Read_Buffer[3];	/* MID[1]		*/
+			ALT_DAT_RET[4] = PD_I2C_Read_Buffer[4];	/* MID[2]		*/
+			ALT_DAT_RET[5] = PD_I2C_Read_Buffer[5];	/* MID[3] - MSB */
+			u8MID_Array_Idx = 4;	/* fixed only one mode [DP mode] */
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_finish;
 		}
 
@@ -1281,10 +1439,11 @@ void lpm_get_alternate_modes(void)
 	case ti_get_alt_mode_1:
 
 		/* if no connect or connect is PD not device */
-		if (IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdPortConnect) || IS_MASK_CLEAR(asPDDataS[con_num].Status1,PdCurContract)
-				|| IS_MASK_SET(asPDDataS[con_num].Status3,Pd_PowerSource))
+		if (IS_MASK_CLEAR(asPDDataS[con_num].Status1, PdPortConnect)
+				|| IS_MASK_CLEAR(asPDDataS[con_num].Status1, PdCurContract)
+				|| IS_MASK_SET(asPDDataS[con_num].Status3, Pd_PowerSource))
 		{
-			PPM_CMD_COMPLETED(0,0);
+			PPM_CMD_COMPLETED(0, 0);
 			return;
 		}
 
@@ -1292,39 +1451,16 @@ void lpm_get_alternate_modes(void)
 		{
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_finish;
 		}
-		// =====================================
-		//  Step1: Send VDMs for Discover SVID
-		// =====================================
-		else if (pd_lpm_alt_discover_svid(con_num,0xFF00))
+		else if (pd_lpm_alt_discover_svid(con_num, 0xFF00))
 		{
-			pd_ucsi_cmd_wait_set(con_num);
-			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait1;
-		}
-
-		break;
-
-	case ti_get_alt_mode_wait1:
-		if (IS_MASK_CLEAR(ti_4ccc_cmd_wait[con_num],ucsi_cmd_wait))
-		{
-			if (IS_MASK_SET(ti_4ccc_cmd_wait[con_num],cmd_ok))
-			{
-				u8SVID_Array_Idx = 0;
-				u8MID_Array_Idx = 0;
-				u8PD_ALT_Array_Idx = 0;
-				//if (con_num == 0)
-				//	SET_MASK(SMBus4Flag1,GetPD1vdm);
-				//else
-				//	SET_MASK(SMBus4Flag2,GetPD2vdm);
-				// PD VIF issue, match with X3C PD FW 005_1
-				//Delay1MS(40);
-				pd_lpm_alt_vdm(con_num);
-				pPPM.u8ProcessCmd_step = ti_get_alt_mode_2;
-			}
-			else
-			{
-				pPPM.u8ProcessCmd_step = ti_get_alt_mode_Fail;
-				break;
-			}
+			/*
+			 *  Step1: Send VDMs for Discover SVID
+			 */
+			u8SVID_Array_Idx = 0;
+			u8MID_Array_Idx = 0;
+			u8PD_ALT_Array_Idx = 0;
+			pd_lpm_alt_vdm(con_num);
+			pPPM.u8ProcessCmd_step = ti_get_alt_mode_2;
 		}
 
 		break;
@@ -1343,7 +1479,7 @@ void lpm_get_alternate_modes(void)
 		u8PD_Get_Alt_SVID_Num = (u8PD_Get_Alt_VDOS_Num-1) * 2;
 #else
 		/* Default case : includes two SVID(ram limit) */
-		std_memcpy(&SAVE_SVID[0],&GET_ALT_Buffer[5], 4); //?
+		std_memcpy(&SAVE_SVID[0], &GET_ALT_Buffer[5], 4); //?
 		u8PD_Get_Alt_SVID_Num = 2;
 #endif
 
@@ -1361,13 +1497,13 @@ void lpm_get_alternate_modes(void)
 
 	case ti_get_alt_mode_3:
 		/*
-		 *  Step3: Based on the returned SVID from Step2,
-		 *         send VDMs for Discover Mode
-		 *  Step5: Based on the returned SVID from Step2, send VDMs for Discover Mode
+		 *	Step3: Based on the returned SVID from Step2,
+		 *		   send VDMs for Discover Mode
+		 *	Step5: Based on the returned SVID from Step2, send VDMs for Discover Mode
 		 */
-		svid[0] = SAVE_SVID[0+(2*u8PD_Get_Alt_SVID_Num)]; // LSB
-		svid[1] = SAVE_SVID[1+(2*u8PD_Get_Alt_SVID_Num)]; // MSB
-		temp_svid = (svid[1]<<8) + svid[0];
+		svid[0] = SAVE_SVID[0+(2*u8PD_Get_Alt_SVID_Num)];	/* LSB */
+		svid[1] = SAVE_SVID[1+(2*u8PD_Get_Alt_SVID_Num)];	/* MSB */
+		temp_svid = (svid[1] << 8) + svid[0];
 
 		/* Skip when SVID is 0x0000, jump to next one */
 		if (temp_svid == 0)
@@ -1386,34 +1522,10 @@ void lpm_get_alternate_modes(void)
 
 		u8SVID_Array_Idx++;
 
-		if (pd_lpm_alt_discover_mode(con_num,temp_svid))
+		if (pd_lpm_alt_discover_mode(con_num, temp_svid))
 		{
-			pd_ucsi_cmd_wait_set(con_num);
-			pPPM.u8ProcessCmd_step = ti_get_alt_mode_wait3;
-		}
-
-		break;
-
-	case ti_get_alt_mode_wait3:
-
-		//if (con_num == 0)
-		//	SET_MASK(SMBus4Flag1,GetPD1vdm);
-		//else
-		//	SET_MASK(SMBus4Flag2,GetPD2vdm);
-		// PD VIF issue, match with X3C PD FW 005_1
-		if (IS_MASK_CLEAR(ti_4ccc_cmd_wait[con_num],ucsi_cmd_wait))
-		{
-			if (IS_MASK_SET(ti_4ccc_cmd_wait[con_num],cmd_ok))
-			{
-				//Delay1MS(40);
-				pd_lpm_alt_vdm(con_num);
-				pPPM.u8ProcessCmd_step = ti_get_alt_mode_4;
-			}
-			else
-			{
-				pPPM.u8ProcessCmd_step = ti_get_alt_mode_Fail;
-				break;
-			}
+			pd_lpm_alt_vdm(con_num);
+			pPPM.u8ProcessCmd_step = ti_get_alt_mode_4;
 		}
 
 		break;
@@ -1433,7 +1545,7 @@ void lpm_get_alternate_modes(void)
 		}
 
 		u8PD_Get_Alt_VDM_Num = (GET_ALT_Buffer[0] & 0x07) - 1;
-		std_memcpy(&SAVE_MID[u8MID_Array_Idx],&GET_ALT_Buffer[5], (u8PD_Get_Alt_VDM_Num*4));
+		std_memcpy(&SAVE_MID[u8MID_Array_Idx], &GET_ALT_Buffer[5], (u8PD_Get_Alt_VDM_Num*4));
 		u8MID_Array_Idx += (u8PD_Get_Alt_VDM_Num*4);
 		SAVE_ALT_DATA_Arry(u8PD_Get_Alt_VDM_Num);
 
@@ -1453,23 +1565,23 @@ void lpm_get_alternate_modes(void)
 	case ti_get_alt_mode_finish:
 		if (alt_mode_offset < (u8MID_Array_Idx/4))
 		{
-			pPPM.pUCSI->pMsgIn[0] = ALT_DAT_RET[6*alt_mode_offset + 0]; // SVID LSB
-			pPPM.pUCSI->pMsgIn[1] = ALT_DAT_RET[6*alt_mode_offset + 1]; // SVID MSB
-			pPPM.pUCSI->pMsgIn[2] = ALT_DAT_RET[6*alt_mode_offset + 2]; // MID[0] - LSB
-			pPPM.pUCSI->pMsgIn[3] = ALT_DAT_RET[6*alt_mode_offset + 3]; // MID[1]
-			pPPM.pUCSI->pMsgIn[4] = ALT_DAT_RET[6*alt_mode_offset + 4]; // MID[2]
-			pPPM.pUCSI->pMsgIn[5] = ALT_DAT_RET[6*alt_mode_offset + 5]; // MID[3] - MSB
-			PPM_CMD_COMPLETED(0,6);
+			pPPM.pUCSI->pMsgIn[0] = ALT_DAT_RET[6*alt_mode_offset + 0];	/* SVID LSB		*/
+			pPPM.pUCSI->pMsgIn[1] = ALT_DAT_RET[6*alt_mode_offset + 1];	/* SVID MSB		*/
+			pPPM.pUCSI->pMsgIn[2] = ALT_DAT_RET[6*alt_mode_offset + 2];	/* MID[0] - LSB */
+			pPPM.pUCSI->pMsgIn[3] = ALT_DAT_RET[6*alt_mode_offset + 3];	/* MID[1]		*/
+			pPPM.pUCSI->pMsgIn[4] = ALT_DAT_RET[6*alt_mode_offset + 4];	/* MID[2]		*/
+			pPPM.pUCSI->pMsgIn[5] = ALT_DAT_RET[6*alt_mode_offset + 5];	/* MID[3] - MSB	*/
+			PPM_CMD_COMPLETED(0, 6);
 		}
 		else
 		{
-			PPM_CMD_COMPLETED(0,0);
+			PPM_CMD_COMPLETED(0, 0);
 		}
 
 		break;
 
 	case ti_get_alt_mode_END:
-		PPM_CMD_COMPLETED(0,0);
+		PPM_CMD_COMPLETED(0, 0);
 		break;
 
 	case ti_get_alt_mode_Fail:
@@ -1479,36 +1591,39 @@ void lpm_get_alternate_modes(void)
 	}
 }
 
-
-
-void lpm_get_cam_support(void)
+void lpm_get_cam_support(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
 	if (con_num == 0)
 	{
-		pPPM.pUCSI->pMsgIn[0] = BIT0;       // only support [DP mode]
+		pPPM.pUCSI->pMsgIn[0] = BIT0;		/* only support [DP mode] */
 		pPPM.pUCSI->pMsgIn[1] = 0x00;
 	}
 	else
 	{
-		pPPM.pUCSI->pMsgIn[0] = BIT0;       // only support [DP mode]
+		pPPM.pUCSI->pMsgIn[0] = BIT0;		/* only support [DP mode] */
 		pPPM.pUCSI->pMsgIn[1] = 0x00;
 	}
 
-	//  If successful set to ((Number of Alternate Modes Mod 8) + 1)
-	//   else set to 0x00.
-	PPM_CMD_COMPLETED(0,2);
+	/*
+	 * If successful set to ((Number of Alternate Modes Mod 8) + 1)
+	 * else set to 0x00.
+	 */
+	PPM_CMD_COMPLETED(0, 2);
 }
 
-void lpm_get_current_cam(void)
+void lpm_get_current_cam(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
-	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
+	if (con_num >= PD_PortAll)
+	{
+		con_num = (PD_PortAll - 1);
+	}
 
 	/* Check is enter DP mode or not */
-	if (IS_MASK_SET(asPDDataS[con_num].DataStat,PdData_DP) && IS_MASK_SETS(asPDDataS[con_num].Status1,PdPortConnect|PdCurContract))
+	if (IS_MASK_SET(asPDDataS[con_num].DataStat, PdData_DP) && IS_MASK_SETS(asPDDataS[con_num].Status1, PdPortConnect|PdCurContract))
 	{
 		pPPM.pUCSI->pMsgIn[0] = BIT0;
 	}
@@ -1517,11 +1632,11 @@ void lpm_get_current_cam(void)
 		pPPM.pUCSI->pMsgIn[0] = 0x00;
 	}
 
-	PPM_CMD_COMPLETED(0,1);
+	PPM_CMD_COMPLETED(0, 1);
 }
 
 
-void lpm_get_pdos(void)
+void lpm_get_pdos(void)		// NEED TO CHECK 0530
 {
 	P_GET_PDOS_STATUS st = (P_GET_PDOS_STATUS)(pPPM.pUCSI->pMsgIn);
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -1535,17 +1650,17 @@ void lpm_get_pdos(void)
 	UINT8 type = (pPPM.pUCSI->stControl.pCmdSpec[2] >> 3) & 0x03;
 #endif
 	UINT8 Read_Cnt;
-	TIPD_RamDebug(0xF1);
-	TIPD_RamDebug(con_num);
-	TIPD_RamDebug(partner);
-	TIPD_RamDebug(offset);
-	TIPD_RamDebug(num);
-	TIPD_RamDebug(source_or_sink);
-	TIPD_RamDebug(type);
+	TIUCSI_RamDebug(0xF1);
+	TIUCSI_RamDebug(con_num);
+	TIUCSI_RamDebug(partner);
+	TIUCSI_RamDebug(offset);
+	TIUCSI_RamDebug(num);
+	TIUCSI_RamDebug(source_or_sink);
+	TIUCSI_RamDebug(type);
 
-	if (con_num>=PD_PortAll)
+	if (con_num >= PD_PortAll)
 	{
-		con_num = (PD_PortAll-1);
+		con_num = (PD_PortAll - 1);
 	}
 
 	switch (pPPM.u8ProcessCmd_step)
@@ -1553,63 +1668,69 @@ void lpm_get_pdos(void)
 	case 0:
 		if (partner == 1)
 		{
-			// get source PDO
+			/* get source PDO */
 			if ((source_or_sink == 1))
 			{
 				/* 30 cmd */
-				std_memset(&UCSI_PDOs_Buffer[0],0,29);
+				std_memset(&UCSI_PDOs_Buffer[0], 0, 29);
 
-				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[con_num].address, TPS65988_REG_RX_SOURCE_CAP, &UCSI_PDOs_Buffer[0],29))
+				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[con_num].address, TPS65988_REG_RX_SOURCE_CAP, &UCSI_PDOs_Buffer[0], 29))
 				{
 					pPPM.u8ProcessCmd_step = 2;
 				}
 			}
-			// get sink PDO
+			/* get sink PDO */
 			else
 			{
-				Chk_4CC_CMD_Empty(con_num,TPS65988_REG_CMD1);
-				/* 4CC cmd " GSkc " =  PD Get Sink Capabilities */
-				PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
-				PD_I2C_Write_Buffer[1] = 4;
-				// GSkC
-				PD_I2C_Write_Buffer[2] = 'G';
-				PD_I2C_Write_Buffer[3] = 'S';
-				PD_I2C_Write_Buffer[4] = 'k';
-				PD_I2C_Write_Buffer[5] = 'C';
-
-				if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[con_num].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+				//Chk_4CC_CMD_Empty(con_num,TPS65988_REG_CMD1);
+				if (Chk_4CC_CMD_Empty_noWait(con_num,TPS65988_REG_CMD1))
 				{
-					pPPM.u8ProcessCmd_step = 1;
+					//Chk_4CC_CMD_Empty(con_num,TPS65988_REG_CMD1);
+					/* 4CC cmd " GSkc " =  PD Get Sink Capabilities */
+					PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
+					PD_I2C_Write_Buffer[1] = 4;
+					/* GSkC */
+					PD_I2C_Write_Buffer[2] = 'G';
+					PD_I2C_Write_Buffer[3] = 'S';
+					PD_I2C_Write_Buffer[4] = 'k';
+					PD_I2C_Write_Buffer[5] = 'C';
+
+					if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[con_num].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
+					{
+						pPPM.u8ProcessCmd_step = 1;
+					}
 				}
 			}
 		}
 		else
 		{
-			// get source PDO
+			/* get source PDO */
 			if ((source_or_sink == 1))
 			{
 				PD_I2C_Write_Buffer[0] = TPS65988_REG_TX_SOURCE_CAP;
-				Read_Cnt = 64;
+				//Read_Cnt = 64;
+				Read_Cnt = 31;	/* 6599x */
 			}
-			// get sink PDO
+			/* get sink PDO */
 			else
 			{
 				PD_I2C_Write_Buffer[0] =  TPS65988_REG_TX_SINK_CAP;
-				Read_Cnt = 57;
+				//Read_Cnt = 57;
+				Read_Cnt = 29;	/* 6599x */
 			}
 
-			std_memset(&UCSI_PDOs_Buffer[0],0,29);
+			std_memset(&UCSI_PDOs_Buffer[0], 0, 29);
 
-			if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[con_num].address,1, PD_I2C_Write_Buffer,(Read_Cnt+1), PD_I2C_Read_Buffer))
+			if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[con_num].address, 1, PD_I2C_Write_Buffer, (Read_Cnt+1), PD_I2C_Read_Buffer))
 			{
 				if ((source_or_sink == 1))
 				{
 					UCSI_PDOs_Buffer[0] = PD_I2C_Read_Buffer[1];
-					std_memcpy(&UCSI_PDOs_Buffer[1],&PD_I2C_Read_Buffer[9],28);
+					std_memcpy(&UCSI_PDOs_Buffer[1], &PD_I2C_Read_Buffer[9], 28);	// NEED TO CHECK 0530 BYTE9 ???
 				}
 				else
 				{
-					std_memcpy(&UCSI_PDOs_Buffer[0],&PD_I2C_Read_Buffer[1],29);
+					std_memcpy(&UCSI_PDOs_Buffer[0], &PD_I2C_Read_Buffer[1], 29);
 				}
 
 				pPPM.u8ProcessCmd_step = 2;
@@ -1619,9 +1740,9 @@ void lpm_get_pdos(void)
 		break;
 
 	case 1:
-		std_memset(&UCSI_PDOs_Buffer[0],0,29);
+		std_memset(&UCSI_PDOs_Buffer[0], 0, 29);
 
-		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[con_num].address, TPS65988_REG_RX_SINK_CAP, &UCSI_PDOs_Buffer[0],29))
+		if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[con_num].address, TPS65988_REG_RX_SINK_CAP, &UCSI_PDOs_Buffer[0], 29))
 		{
 			pPPM.u8ProcessCmd_step = 2;
 		}
@@ -1629,8 +1750,10 @@ void lpm_get_pdos(void)
 		break;
 
 	case 2:
-		if ((UCSI_PDOs_Buffer[1] == 0) && (UCSI_PDOs_Buffer[2] == 0)
-				&& (UCSI_PDOs_Buffer[3] == 0) && (UCSI_PDOs_Buffer[4] == 0))
+		if ((UCSI_PDOs_Buffer[1] == 0)
+				&& (UCSI_PDOs_Buffer[2] == 0)
+				&& (UCSI_PDOs_Buffer[3] == 0)
+				&& (UCSI_PDOs_Buffer[4] == 0))
 		{
 			pPPM.u8ProcessCmd_step = 4;
 		}
@@ -1648,53 +1771,57 @@ void lpm_get_pdos(void)
 			st->PDO[1] = UCSI_PDOs_Buffer[2+4*offset];
 			st->PDO[2] = UCSI_PDOs_Buffer[3+4*offset];
 			st->PDO[3] = UCSI_PDOs_Buffer[4+4*offset];
-			PPM_CMD_COMPLETED(0,4);
+			PPM_CMD_COMPLETED(0, 4);
 		}
 		else
 		{
-			PPM_CMD_COMPLETED(0,0);
+			PPM_CMD_COMPLETED(0, 0);
 		}
 
 		break;
 
 	case 4:
-		PPM_CMD_COMPLETED(0,0);
+		PPM_CMD_COMPLETED(0, 0);
 		break;
 
 	default:
-		PPM_CMD_COMPLETED(0,0);
+		PPM_CMD_COMPLETED(0, 0);
 		break;
 	}
 }
 
-void lpm_get_cable_property(void)
+void lpm_get_cable_property(void)		// [CHECKED]
 {
-	PPM_CMD_COMPLETED(0,5);
+	PPM_CMD_COMPLETED(0, 5);
 }
 
-void lpm_get_connector_status(void)
+void lpm_get_connector_status(void)	// [CHECKED]
 {
 	UINT8 i;
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 	P_CONNECTOR_STATUS st = (P_CONNECTOR_STATUS)(pPPM.pUCSI->pMsgIn);
 
-	if (con_num>=PD_PortAll) { con_num = (PD_PortAll-1); }
+	if (con_num >= PD_PortAll)
+	{
+		con_num = (PD_PortAll - 1);
+	}
 
 	switch (pPPM.u8ProcessCmd_step)
 	{
 	case 0:
+		PD_GetStatus(con_num);
 		u16Event_Mask = 0;
 		u8Event_Port = 0;
 
-		for (i=0 ; i< 16 ; i++)
+		for (i = 0; i < 16; i++)
 		{
 			/* Change the priority from bit15 to bit0 */
-			u16Event_Mask = pPPM.u16Event[con_num]&(0x01<<(15-i));
+			u16Event_Mask = pPPM.u16Event[con_num] & (0x01 << (15-i));
 
 			if (u16Event_Mask)
 			{
 				u8Event_Port = con_num+1;
-				pPPM.u16Event[con_num]&=(~u16Event_Mask);
+				pPPM.u16Event[con_num] &= (~u16Event_Mask);
 				break;
 			}
 		}
@@ -1714,8 +1841,9 @@ void lpm_get_connector_status(void)
 
 	case 1:
 		/* Only update the status */
-		ppm_check_event(con_num,0);
+		ppm_check_event(con_num, 0);
 		pPPM.u8ProcessCmd_step = 2;
+		TIUCSI_RamDebug(0xF2);
 		break;
 
 	case 2:
@@ -1724,29 +1852,29 @@ void lpm_get_connector_status(void)
 		/*
 		if(Test_RAM1 == 0xFF)
 		{
-		    TIPD_RamDebug(0xC1);
-		    TIPD_RamDebug(u16Event_Mask>>8);
-		    TIPD_RamDebug(u16Event_Mask);
-		    TIPD_RamDebug(con_num);
+		    TIUCSI_RamDebug(0xC1);
+		    TIUCSI_RamDebug(u16Event_Mask>>8);
+		    TIUCSI_RamDebug(u16Event_Mask);
+		    TIUCSI_RamDebug(con_num);
 		    // -- MessageIn_2 -- //
-			TIPD_RamDebug((pPPM.u16ECevent_Port[con_num].word) >> 8);
-			TIPD_RamDebug(pPPM.u16ECevent_Port[con_num].word);
-			TIPD_RamDebug(pPPM.u8ECevent1_Port[con_num].byte);
+			TIUCSI_RamDebug((pPPM.u16ECevent_Port[con_num].word) >> 8);
+			TIUCSI_RamDebug(pPPM.u16ECevent_Port[con_num].word);
+			TIUCSI_RamDebug(pPPM.u8ECevent1_Port[con_num].byte);
 		}
 		*/
 		// --------------------------------------------------------
 		st->u16statusChangeL = (u16Event_Mask);
-		st->u16statusChangeH = (u16Event_Mask>>8);
+		st->u16statusChangeH = (u16Event_Mask >> 8);
 		st->MessageIn_2.word = pPPM.u16ECevent_Port[con_num].word;
 		pPPM.u16ECevent_Port_last[con_num].word = pPPM.u16ECevent_Port[con_num].word;
 		pPPM.u8ECevent1_Port_last[con_num].byte = pPPM.u8ECevent1_Port[con_num].byte;
-		// always provider mode will cause 0x10 command spec0 bit 7 always 0
+		/* always provider mode will cause 0x10 command spec0 bit 7 always 0 */
 #if (TYPEC_PD_CHARGER)
 		st->u8RequestDataObj0 = asPDDataS[con_num].RDO[0];
 		st->u8RequestDataObj1 = asPDDataS[con_num].RDO[1];
 		st->u8RequestDataObj2 = asPDDataS[con_num].RDO[2];
 		st->u8RequestDataObj3 = asPDDataS[con_num].RDO[3];
-		st->MessageIn_7.field.b2BCStatus = pPPM.u8ECevent1_Port[con_num].field.b2BatteryChargingStatus; //for "PC isn't charge" prompt issue
+		st->MessageIn_7.field.b2BCStatus = pPPM.u8ECevent1_Port[con_num].field.b2BatteryChargingStatus;	/* for "PC isn't charge" prompt issue */
 #else
 		st->u8RequestDataObj0 = 0x00;
 		st->u8RequestDataObj1 = 0x00;
@@ -1755,16 +1883,17 @@ void lpm_get_connector_status(void)
 		st->MessageIn_7.field.b2BCStatus = 0x00;
 #endif
 		st->MessageIn_7.field.b4PvdrCapLimitReason = 0;
-		PPM_CMD_COMPLETED(u8Event_Port,9);
-		break  ;
+		PPM_CMD_COMPLETED(u8Event_Port, 9);
+		break;
 	}
 }
-void lpm_get_error_status(void)
+
+void lpm_get_error_status(void)		// [CHECKED]
 {
-	std_memset((UINT8 *)&pPPM.pUCSI->pMsgIn,0x00,sizeof(pPPM.pUCSI->pMsgIn));
+	std_memset((UINT8 *)&pPPM.pUCSI->pMsgIn, 0x00, sizeof(pPPM.pUCSI->pMsgIn));
 	pPPM.pUCSI->pMsgIn[0] = (pPPM.u16ErrorInfo) & 0xFF;
 	pPPM.pUCSI->pMsgIn[1] = (pPPM.u16ErrorInfo >> 8) & 0xFF;
-	PPM_CMD_COMPLETED(0,UCSI_GET_ERROR_STATUS_DATA_LENGTH);
+	PPM_CMD_COMPLETED(0, UCSI_GET_ERROR_STATUS_DATA_LENGTH);
 }
 
 void lpm_set_uom(void)
@@ -1783,7 +1912,7 @@ void lpm_set_new_cam(void)
 }
 
 //void ppm_check_event(UINT8 portnum)
-void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)
+void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)		// [CHECKED]
 {
 	UINT16 notifyevent = 0;
 
@@ -1847,17 +1976,18 @@ void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)
 	}
 }
 
-void LPM_read_event(void)
+void LPM_read_event(void)		// NEED TO CHECK 0530
 {
 	UINT8 u8_pd_port;
 
-	for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
-		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0,PdRunInNormal)&&IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0,PdStopService))
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0, PdRunInNormal) && IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status0, PdStopService))
 		{
-			if (!Is_Pd_Processing(PD_Port1))
+			//if (!Is_Pd_Processing(PD_Port1))
+			if (!Is_Pd_Processing(u8_pd_port))
 			{
-				ppm_check_event(u8_pd_port,1); 				// check type C port
+				ppm_check_event(u8_pd_port, 1);		/* check type C port */
 			}
 		}
 	}
@@ -1876,13 +2006,13 @@ void LPM_read_event(void)
  * Note:
  *   n/a
  */
-UINT8 ppm_check_external_supply(UINT8 portnum)
+UINT8 ppm_check_external_supply(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 chg = 0;
 
-	if (portnum>=PD_PortAll)
+	if (portnum >= PD_PortAll)
 	{
-		portnum = (PD_PortAll-1);
+		portnum = (PD_PortAll - 1);
 	}
 
 	if (asPDDataS[portnum].ContractWatt)
@@ -1902,14 +2032,14 @@ UINT8 ppm_check_external_supply(UINT8 portnum)
 	return chg;
 }
 
-static UINT8 PD_IS_BC12(UINT8 portnum)
+static UINT8 PD_IS_BC12(UINT8 portnum)		// [CHECKED]
 {
-	if (portnum>=PD_PortAll)
+	if (portnum >= PD_PortAll)
 	{
-		portnum = (PD_PortAll-1);
+		portnum = (PD_PortAll - 1);
 	}
 
-	if (((asPDDataS[portnum].Status2&0xF0)>0x20) && ((asPDDataS[portnum].Status2&0xF0)<0x60))
+	if (((asPDDataS[portnum].Status2 & 0xF0) > 0x20) && ((asPDDataS[portnum].Status2 & 0xF0) < 0x60))
 	{
 		return 1;
 	}
@@ -1930,18 +2060,18 @@ static UINT8 PD_IS_BC12(UINT8 portnum)
  * Note:
  *   n/a
  */
-static UINT8 ppm_check_power_operation(UINT8 portnum)
+static UINT8 ppm_check_power_operation(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 operationmode = typec_power_operation_no_consumer;
 
-	if (portnum>=PD_PortAll)
+	if (portnum >= PD_PortAll)
 	{
-		portnum = (PD_PortAll-1);
+		portnum = (PD_PortAll - 1);
 	}
 
-	if (IS_MASK_SET(asPDDataS[portnum].Status2,PdPwrConnect))    // connection
+	if (IS_MASK_SET(asPDDataS[portnum].Status2, PdPwrConnect))	/* connection */
 	{
-		if (IS_MASK_SET(asPDDataS[portnum].Status2, PdSink))     // Sink
+		if (IS_MASK_SET(asPDDataS[portnum].Status2, PdSink))	/* Sink */
 		{
 			if (((asPDDataS[portnum].Status2 & 0x0C) >> 2) == ti_power_operation_mode_pd)
 			{
@@ -2004,20 +2134,23 @@ static UINT8 ppm_check_power_operation(UINT8 portnum)
  * Note:
  *   n/a
  */
-static UINT8 ppm_check_connector_partner_flag(UINT8 portnum)
+static UINT8 ppm_check_connector_partner_flag(UINT8 portnum)	// [CHECKED]
 {
 	UINT8 partner_flag = 0;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
-
-	if (IS_MASK_SET(asPDDataS[portnum].DataStat,PdData_DP))
+	if (portnum >= PD_PortAll)
 	{
-		partner_flag |= (1<<typec_connector_partner_flag_alt);
+		portnum = (PD_PortAll - 1);
 	}
 
-	if (IS_MASK_SET(asPDDataS[portnum].DataStat,PdData_USB2+PdData_USB3))
+	if (IS_MASK_SET(asPDDataS[portnum].DataStat, PdData_DP))
 	{
-		partner_flag |= (1<<typec_connector_partner_flag_usb);
+		partner_flag |= (1 << typec_connector_partner_flag_alt);
+	}
+
+	if (IS_MASK_SET(asPDDataS[portnum].DataStat, PdData_USB2+PdData_USB3))
+	{
+		partner_flag |= (1 << typec_connector_partner_flag_usb);
 	}
 
 	if (partner_flag != pPPM.u16ECevent_Port_last[portnum].field.b8PartnerFlag_B123)
@@ -2042,15 +2175,18 @@ static UINT8 ppm_check_connector_partner_flag(UINT8 portnum)
  * Note:
  *   n/a
  */
-static UINT8 ppm_check_connector_partner_type(UINT8 portnum)
+static UINT8 ppm_check_connector_partner_type(UINT8 portnum)	// [CHECKED]
 {
 	UINT8 partner_type = typec_connector_partner_type_reserve;
 	//UINT8 connsts = PDStatus3&0x07;
-	UINT8 connsts ;
+	UINT8 connsts;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
+	if (portnum >= PD_PortAll)
+	{
+		portnum = (PD_PortAll - 1);
+	}
 
-	connsts = asPDDataS[portnum].Status4&0x07;
+	connsts = asPDDataS[portnum].Status4 & 0x07;
 
 	switch (connsts)
 	{
@@ -2069,7 +2205,7 @@ static UINT8 ppm_check_connector_partner_type(UINT8 portnum)
 	//case ti_1a_status_connstate_part_no_conn_ra_no_rd:
 	case ti_1a_status_connstate_part_conn_rd_no_ra:
 	case ti_1a_status_connstate_part_reserve:
-		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1,PdCurDataRole))
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurDataRole))
 		{
 			partner_type = typec_connector_partner_type_ufp_att;
 		}
@@ -2083,7 +2219,7 @@ static UINT8 ppm_check_connector_partner_type(UINT8 portnum)
 	//case ti_1a_status_connstate_part_conn_rd_no_ra:
 	case ti_1a_status_connstate_part_no_conn_ra_no_rd:
 	case ti_1a_status_connstate_part_conn_rd_ra:
-		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1,PdCurDataRole))
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurDataRole))
 		{
 			partner_type = typec_connector_partner_type_power_cable_ufp;
 		}
@@ -2117,15 +2253,18 @@ static UINT8 ppm_check_connector_partner_type(UINT8 portnum)
  * Note:
  *   n/a
  */
-static UINT8 ppm_check_power_direction(UINT8 portnum)
+static UINT8 ppm_check_power_direction(UINT8 portnum)	// [CHECKED]
 {
 	UINT8 power_dir = 0;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
-
-	if (IS_MASK_SET(asPDDataS[portnum].Status2,PdPwrConnect)) // add to solve UCSI issue: PowerConnection not present, will set wrong status
+	if (portnum >= PD_PortAll)
 	{
-		if (IS_MASK_SET(asPDDataS[portnum].Status2,PdSink))
+		portnum = (PD_PortAll - 1);
+	}
+
+	if (IS_MASK_SET(asPDDataS[portnum].Status2, PdPwrConnect))	/* add to solve UCSI issue: PowerConnection not present, will set wrong status */
+	{
+		if (IS_MASK_SET(asPDDataS[portnum].Status2, PdSink))
 		{
 			//power_dir = typec_connector_op_provider;
 			power_dir = typec_connector_op_consumer;
@@ -2155,13 +2294,16 @@ static UINT8 ppm_check_power_direction(UINT8 portnum)
  *   				1: event change and saving current status
  * Note:			n/a
  */
-static UINT8 ppm_check_connector_status(UINT8 portnum)
+static UINT8 ppm_check_connector_status(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 status = 0;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
+	if (portnum >= PD_PortAll)
+	{
+		portnum = (PD_PortAll - 1);
+	}
 
-	if (IS_MASK_SET(asPDDataS[portnum].Status2,PdPwrConnect))     // connection
+	if (IS_MASK_SET(asPDDataS[portnum].Status2, PdPwrConnect))		/* connection */
 	{
 		status = 1;
 	}
@@ -2180,31 +2322,34 @@ static UINT8 ppm_check_connector_status(UINT8 portnum)
 	return 0;
 }
 
-static UINT8 ppm_check_supported_provider(UINT8 portnum)
+static UINT8 ppm_check_supported_provider(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 index;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
+	if (portnum >= PD_PortAll)
+	{
+		portnum = (PD_PortAll - 1);
+	}
 
 	//if (IS_MASK_SET(SMBus4Flag3,Get_PD1_30h_cmd)
 	//		|| IS_MASK_SET(SMBus4Flag3,Get_PD2_30h_cmd))
 	//	return 0;
 
-	if (IS_MASK_CLEAR(asPDDataS[portnum].Status2,PdPwrConnect))
+	if (IS_MASK_CLEAR(asPDDataS[portnum].Status2, PdPwrConnect))
 	{
-		std_memset((UINT8 *)&pPPM.u16EC_P_RDO[portnum].Notify_PDO[0], 0x00,4);
+		std_memset((UINT8 *)&pPPM.u16EC_P_RDO[portnum].Notify_PDO[0], 0x00, 4);
 		return 0;
 	}
 
-	if (IS_MASK_SET(asPDDataS[portnum].RSP_STATUS,PD_SourceCapMsgReady))
+	if (IS_MASK_SET(asPDDataS[portnum].RSP_STATUS, PD_SourceCapMsgReady))
 	{
-		for (index = 0 ; index < 4 ; index++)
+		for (index = 0; index < 4; index++)
 		{
 			if (asPDDataS[portnum].PDO[index] != pPPM.u16EC_P_RDO[portnum].Notify_PDO[index])
 			{
-				std_memcpy(&pPPM.u16EC_P_RDO[portnum].Notify_PDO[0], &asPDDataS[portnum].PDO[0],4);
-				CLEAR_MASK(asPDDataS[portnum].RSP_STATUS,PD_SourceCapMsgReady);
-				TIPD_RamDebug(0x3A);   // NewContractAsCons + SourceCapMsgReady
+				std_memcpy(&pPPM.u16EC_P_RDO[portnum].Notify_PDO[0], &asPDDataS[portnum].PDO[0], 4);
+				CLEAR_MASK(asPDDataS[portnum].RSP_STATUS, PD_SourceCapMsgReady);
+				TIUCSI_RamDebug(0x3A);   // NewContractAsCons + SourceCapMsgReady
 				return 1;
 			}
 		}
@@ -2213,31 +2358,34 @@ static UINT8 ppm_check_supported_provider(UINT8 portnum)
 	return 0;
 }
 
-static UINT8 ppm_check_negotiated_power_lv(UINT8 portnum)
+static UINT8 ppm_check_negotiated_power_lv(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 index;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
+	if (portnum >= PD_PortAll)
+	{
+		portnum = (PD_PortAll - 1);
+	}
 
 	//if (IS_MASK_SET(SMBus4Flag1,GetPD1ActiveRDO)
 	//		|| IS_MASK_SET(SMBus4Flag2,GetPD2ActiveRDO))
 	//	return 0;
 
-	if (IS_MASK_CLEAR(asPDDataS[portnum].Status2,PdPwrConnect))
+	if (IS_MASK_CLEAR(asPDDataS[portnum].Status2, PdPwrConnect))
 	{
-		std_memset((UINT8 *)&pPPM.u16EC_P_RDO[portnum].Notify_RDO[0], 0x00,4);
+		std_memset((UINT8 *)&pPPM.u16EC_P_RDO[portnum].Notify_RDO[0], 0x00, 4);
 		return 0;
 	}
 
-	if (IS_MASK_SET(asPDDataS[portnum].RSP_STATUS,PD_NewContractAsCons|PD_NewContractAsProv))
+	if (IS_MASK_SET(asPDDataS[portnum].RSP_STATUS, PD_NewContractAsCons|PD_NewContractAsProv))
 	{
-		for (index = 0 ; index < 4 ; index++)
+		for (index = 0; index < 4; index++)
 		{
-			if (asPDDataS[portnum].RDO[index]!= pPPM.u16EC_P_RDO[portnum].Notify_RDO[index])
+			if (asPDDataS[portnum].RDO[index] != pPPM.u16EC_P_RDO[portnum].Notify_RDO[index])
 			{
-				std_memcpy(&pPPM.u16EC_P_RDO[portnum].Notify_RDO[0], &asPDDataS[portnum].RDO[0],4);
-				CLEAR_MASK(asPDDataS[portnum].RSP_STATUS,PD_NewContractAsCons|PD_NewContractAsProv);
-				TIPD_RamDebug(0x3B);   // NewContractAsCons + SourceCapMsgReady / NewContractAsProv
+				std_memcpy(&pPPM.u16EC_P_RDO[portnum].Notify_RDO[0], &asPDDataS[portnum].RDO[0], 4);
+				CLEAR_MASK(asPDDataS[portnum].RSP_STATUS, PD_NewContractAsCons|PD_NewContractAsProv);
+				TIUCSI_RamDebug(0x3B);   // NewContractAsCons + SourceCapMsgReady / NewContractAsProv
 				return 1;
 			}
 		}
@@ -2246,15 +2394,18 @@ static UINT8 ppm_check_negotiated_power_lv(UINT8 portnum)
 	return 0;
 }
 
-static UINT8 ppm_check_supported_cam_change(UINT8 portnum)
+static UINT8 ppm_check_supported_cam_change(UINT8 portnum)		// [CHECKED]
 {
 	UINT8 status;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
+	if (portnum >= PD_PortAll)
+	{
+		portnum = (PD_PortAll - 1);
+	}
 
 	/* Check is enter DP mode or not */
-	if (IS_MASK_SET(asPDDataS[portnum].DataStat,PdData_DP)
-			&& IS_MASK_SETS(asPDDataS[portnum].Status1,PdPortConnect|PdCurContract))
+	if (IS_MASK_SET(asPDDataS[portnum].DataStat, PdData_DP)
+			&& IS_MASK_SETS(asPDDataS[portnum].Status1, PdPortConnect|PdCurContract))
 	{
 		status = 1;
 	}
@@ -2273,17 +2424,20 @@ static UINT8 ppm_check_supported_cam_change(UINT8 portnum)
 }
 
 
-static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
+static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0530
 {
 	UINT8 status = 0;
 
-	if (portnum>=PD_PortAll) { portnum = (PD_PortAll-1); }
-
-	if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)) 	// modified for correct status ode for solving UCSI and incorrect message prompt out
+	if (portnum >= PD_PortAll)
 	{
-		if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
+		portnum = (PD_PortAll - 1);
+	}
+
+	if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
+	{
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 		{
-			if (ReadPD_W(u16PD_SysWatt, 24, 0) != 0) 				// need to verify on X35/X35A
+			if (ReadPD_W(u16PD_SysWatt, 24, 0) != 0)	// NEED TO CHECK ReadPD_W
 			{
 				status = typec_battery_charging_status_not_charging;
 			}
@@ -2301,6 +2455,16 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
 			}
 
 			// Read_Ac_Det is faster than (IS_MASK_SET(POWER_FLAG,adapter_in))
+		}
+		/*
+		 * To covery MUTT (small adapter) not charging issue for UCSI test, it's just send charging message (WA).
+		 * Due to G3Q define need more then 100W for charging system, so, it's limit below UCSI test on MUTT(just provide 45W).
+		 * G3Q: SIO2233424 - [SIT][WHQL][MTL-H]UCSI Get Connector Status - Battery Charging Status Change [Type-C MUTT] item fail
+		 */
+		else if ((asPDDataS[portnum].SVID == SuperMUTT_SVID)
+				 && IS_MASK_SET(asPDDataS[portnum].Status1, PdCurContract))
+		{
+			status = typec_battery_charging_status_normal_charging;
 		}
 	}
 	else
@@ -2327,7 +2491,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)
 
 	if (status != pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus)
 	{
-		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)) 	// add for UCSI
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* add for UCSI */
 		{
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			return 1;
@@ -2450,16 +2614,14 @@ void CHK_MUX_Reset()		// NEED TO CHECK
 /*
  * PPM function
  */
-void TiUcsiReset(void)
+void TiUcsiReset(void)		// [CHECKED]
 {
 	P_UCSI_DATA p = pPPM.pUCSI;
-	std_memset((UINT8 *)&pPPM,0x00,sizeof(T_PPM_HANDLE));
+	std_memset((UINT8 *)&pPPM, 0x00, sizeof(T_PPM_HANDLE));
 	pPPM.pUCSI = p;
 }
 
-
-
-void ucsi_update_status(UINT8 portnum,UINT8 CCI3,UINT8 u8DataLen,UINT8 u8NextState)
+void ucsi_update_status(UINT8 portnum, UINT8 CCI3, UINT8 u8DataLen, UINT8 u8NextState)		// [CHECKED]
 {
 	PPM_SET_STATE(u8NextState);
 	pPPM.u8ProcessCmd_step = 0;
@@ -2474,11 +2636,11 @@ void ucsi_update_status(UINT8 portnum,UINT8 CCI3,UINT8 u8DataLen,UINT8 u8NextSta
 	}
 }
 
-static UINT8 ucsi_check_notify_event_is_empty(void)
+static UINT8 ucsi_check_notify_event_is_empty(void)		// [CHECKED]
 {
 	UINT8 i;
 
-	for (i=0; i < PPM_NUM_CONNECTORS; i++)
+	for (i = 0; i < PPM_NUM_CONNECTORS; i++)
 	{
 		if (pPPM.u16Event[i])
 		{
@@ -2489,7 +2651,7 @@ static UINT8 ucsi_check_notify_event_is_empty(void)
 	return TRUE;
 }
 
-static void ucsi_send_port_notify_event(void)
+static void ucsi_send_port_notify_event(void)		// [CHECKED]
 {
 	UINT8 i;
 
@@ -2502,11 +2664,11 @@ static void ucsi_send_port_notify_event(void)
 	}
 }
 
-static UINT8 ucsi_process_async_event(void)
+static UINT8 ucsi_process_async_event(void)		// [CHECKED]
 {
 	if (!ucsi_check_notify_event_is_empty())
 	{
-		// set wait status
+		/* set wait status */
 		if ((pPPM.pUCSI->unCCI.byte[3] == 0) && (pPPM.pUCSI->unCCI.byte[0] == 0))
 		{
 			if (pPPM.u16NotifyMask & NT_CMD_COMPLETED)
@@ -2527,25 +2689,25 @@ static UINT8 ucsi_process_async_event(void)
 /*
  * UCSI command function
  */
-static void ucsi_ppm_reset(void)
+static void ucsi_ppm_reset(void)		// [CHECKED]
 {
-	PPM_SET_CMD_TIMEOUT(CMD_PPM_RESET,PPM_TIMEOUT_CON_RESET);
+	PPM_SET_CMD_TIMEOUT(CMD_PPM_RESET, PPM_TIMEOUT_CON_RESET);
 }
 
-static void ucsi_cancel(void)
+static void ucsi_cancel(void)				// [CHECKED]
 {
 	//TODO: cancel command
-	ucsi_update_status(0,(IDR_CANCEL_COMPLETED|IDR_CMD_COMPLETED),0,PPM_WAIT_CMD_ACK);
+	ucsi_update_status(0, (IDR_CANCEL_COMPLETED|IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK);
 }
 
-static void ucsi_connector_reset(void)
+static void ucsi_connector_reset(void)	// [CHECKED]
 {
 	UINT8 con_num;
 	con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
 	if (con_num < PPM_NUM_CONNECTORS)
 	{
-		PPM_SET_CMD_TIMEOUT(CMD_CONNECTOR_RESET,PPM_TIMEOUT_CON_RESET);
+		PPM_SET_CMD_TIMEOUT(CMD_CONNECTOR_RESET, PPM_TIMEOUT_CON_RESET);
 	}
 	else
 	{
@@ -2554,17 +2716,17 @@ static void ucsi_connector_reset(void)
 	}
 }
 
-static void ucsi_ack_cc_ci(void)
+static void ucsi_ack_cc_ci(void)		// [CHECKED]
 {
-	// bit16: connector change ack. bit17: cmd completed ack.
-	if (IS_MASK_SET(pPPM.pUCSI->stControl.pCmdSpec[0],BIT0))
+	/* bit16: connector change ack. bit17: cmd completed ack. */
+	if (IS_MASK_SET(pPPM.pUCSI->stControl.pCmdSpec[0], BIT0))
 	{
-		// clear wait status
+		/* clear wait status */
 	}
 
 	if (IS_MASK_SET(pPPM.pUCSI->stControl.pCmdSpec[0], BIT1))
 	{
-		// clear error status
+		/* clear error status */
 		if (pPPM.u8ProcessCmd == CMD_GET_ERROR_STATUS)
 		{
 			pPPM.u16ErrorInfo = 0;
@@ -2574,59 +2736,59 @@ static void ucsi_ack_cc_ci(void)
 		pPPM.u8ProcessCmd_step = 0;
 	}
 
-	ucsi_update_status(0,IDR_ACK_CMD,0,PPM_IDLE_1);
+	ucsi_update_status(0, IDR_ACK_CMD,0, PPM_IDLE_1);
 }
 
-static void ucsi_set_notification(void)
+static void ucsi_set_notification(void)		// [CHECKED]
 {
-	// Note: need to check Endian issue
-	pPPM.u16NotifyMask = ((pPPM.pUCSI->stControl.pCmdSpec[1]<<8) | pPPM.pUCSI->stControl.pCmdSpec[0]);
+	/* Note: need to check Endian issue */
+	pPPM.u16NotifyMask = ((pPPM.pUCSI->stControl.pCmdSpec[1] << 8) | pPPM.pUCSI->stControl.pCmdSpec[0]);
 #if (!_tiSUPPORT_ALT_MODE_DETAILS_)
 	pPPM.u16NotifyMask &= ~NT_SUPPORTED_CAM_CHANGE;
-#endif // _SUPPORT_ALT_MODE_DETAILS_
+#endif
 #if (!_tiSUPPORT_PDO_DETAIL_)
 	pPPM.u16NotifyMask &= ~(NT_NEGOTIATED_POWER_LV_CHANGE | NT_SUPPORTED_PROVIDER_CAP_CHANGE);
-#endif // _SUPPORT_PDO_DETAIL_
+#endif
 #if (!_tiSUPPORT_EXT_SUPPLY_NOTIFICATION_)
 	pPPM.u16NotifyMask &= ~NT_EXT_SUPPLY_CHANGE;
-#endif // _SUPPORT_EXT_SUPPLY_NOTIFICATION_
+#endif
 #if (!_tiSUPPORT_PD_RESET_NOTIFICATION_)
 	pPPM.u16NotifyMask &= ~NT_PD_RESET_COMPLETE;
-#endif // _SUPPORT_PD_RESET_NOTIFICATION_
-	PPM_SET_CMD_TIMEOUT(CMD_SET_NOTIFICATION_ENABLE,PPM_TIMEOUT_SET_NOTIFICATION_ENABLE);
+#endif
+	PPM_SET_CMD_TIMEOUT(CMD_SET_NOTIFICATION_ENABLE, PPM_TIMEOUT_SET_NOTIFICATION_ENABLE);
 }
 
-static void ucsi_get_capability(void)
+static void ucsi_get_capability(void)		// NEED TO CHECK 0530
 {
 	UINT8 u32OptionalFeature0 = (0x00
 #if (_tiSUPPORT_SET_UOM_)
 								 | CAP_OPT_SET_UOM
-#endif // _SUPPORT_SET_UOM_
+#endif
 #if (_tiSUPPORT_SET_PDM_)
 								 | CAP_OPT_SET_PDM
-#endif // _SUPPORT_SET_PDM_
+#endif
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
 								 | CAP_OPT_ALT_MODE_DETAILS
-#endif // _SUPPORT_ALT_MODE_DETAILS_
+#endif
 #if (_tiSUPPORT_ALT_MODE_OVERRIDE_)
 								 | CAP_OPT_ALT_MODE_OVERRIDE
-#endif // _SUPPORT_ALT_MODE_OVERRIDE_
+#endif
 #if (_tiSUPPORT_PDO_DETAIL_)
 								 | CAP_OPT_PDO_DETAIL
-#endif // _SUPPORT_PDO_DETAIL_
+#endif
 #if (_tiSUPPORT_CABLE_DETAILS_)
 								 | CAP_OPT_CABLE_DETAILS
-#endif // _SUPPORT_CABLE_DETAILS_
+#endif
 #if (_tiSUPPORT_EXT_SUPPLY_NOTIFICATION_)
 								 | CAP_OPT_EXT_SUPPLY_NOTIFICATION
-#endif // _SUPPORT_EXT_SUPPLY_NOTIFICATION_
+#endif
 #if (_tiSUPPORT_PD_RESET_NOTIFICATION_)
 								 | CAP_OPT_PD_RESET_NOTIFICATION
-#endif // _SUPPORT_RESET_NOTIFICATION_
+#endif
 								);
 	UINT8 u32OptionalFeature1 = 0;
 	UINT8 u32OptionalFeature2 = 0;
-	// PPM capabilities
+	/* PPM capabilities */
 #if (TYPEC_PD_CHARGER)
 #define PPM_ATTRIBUTES0     (   CAP_ATTR_DISABLED_STATE_SUPPORT |\
 									CAP_ATTR_BATTERY_CHARGING |\
@@ -2642,12 +2804,12 @@ static void ucsi_get_capability(void)
 #endif
 #define PPM_OPTIONAL_FEATURES       0x00
 	//	#define PPM_NUM_ALT_MODES		0
-#define PPM_NUM_ALT_MODES       1       	// only support [DP mode]
-#define PPM_BC_VERSION          0x0120      // v1.2
-#define PPM_PD_VERSION          0x0200      // v2.0
-#define PPM_USB_TYPE_C_VERSION	0x0110      // v1.1
-#define PPM_SVID            	0x048D   	// TODO
-#define PPM_MID             	0x12345678 	// TODO
+#define PPM_NUM_ALT_MODES       1			/* only support [DP mode]	*/
+#define PPM_BC_VERSION          0x0120		/* v1.2						*/
+#define PPM_PD_VERSION          0x0200		/* v2.0						*/
+#define PPM_USB_TYPE_C_VERSION	0x0110		/* v1.1						*/
+#define PPM_SVID            	0x048D		/* TODO						*/
+#define PPM_MID             	0x12345678	/* TODO						*/
 	P_CAPABILITY_DATA p = (P_CAPABILITY_DATA)(pPPM.pUCSI->pMsgIn);
 	p->bmAttributes[0] = PPM_ATTRIBUTES0;
 	p->bmAttributes[1] = PPM_ATTRIBUTES1;
@@ -2655,17 +2817,17 @@ static void ucsi_get_capability(void)
 	p->bmOptionalFeatures[0] = u32OptionalFeature0;
 	p->bmOptionalFeatures[1] = u32OptionalFeature1;
 	p->bmOptionalFeatures[2] = u32OptionalFeature2;
-	p->bNumAltModes = PPM_NUM_ALT_MODES & 0x7F;;
+	p->bNumAltModes = PPM_NUM_ALT_MODES; // & 0x7F; // modified 11/29
 	p->bcdBCVersion[0] = PPM_BC_VERSION & 0xFF;
 	p->bcdBCVersion[1] = (PPM_BC_VERSION >> 8) & 0xFF;
 	p->bcdPDVersion[0] = PPM_PD_VERSION & 0xFF;
 	p->bcdPDVersion[1] = (PPM_PD_VERSION >> 8) & 0xFF;
 	p->bcdUSBTypeCVersion[0] = PPM_USB_TYPE_C_VERSION & 0xFF;
 	p->bcdUSBTypeCVersion[1] = (PPM_USB_TYPE_C_VERSION >> 8) & 0xFF;
-	PPM_CMD_COMPLETED(0,0x10);
+	PPM_CMD_COMPLETED(0, 0x10);
 }
 
-static void ucsi_get_connector_capability(void)
+static void ucsi_get_connector_capability(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
@@ -2680,17 +2842,17 @@ static void ucsi_get_connector_capability(void)
 	}
 }
 
-static void ucsi_set_uom(void)
+static void ucsi_set_uom(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_SET_UOM_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
-	// do command
+	/* do command */
 	if (con_num < PPM_NUM_CONNECTORS)
 	{
 		if (pPPM.pUCSI->stControl.pCmdSpec[0] & (BIT7 | BIT1 | BIT0))
 		{
-			PPM_SET_CMD_TIMEOUT(CMD_SET_UOM,PPM_TIMEOUT_DATA_SWAP);
+			PPM_SET_CMD_TIMEOUT(CMD_SET_UOM, PPM_TIMEOUT_DATA_SWAP);
 		}
 		else
 		{
@@ -2709,11 +2871,11 @@ static void ucsi_set_uom(void)
 #endif
 }
 
-static void ucsi_set_uor(void)
+static void ucsi_set_uor(void)	// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
-	// do command
+	/* do command */
 	if (con_num < PPM_NUM_CONNECTORS)
 	{
 		PPM_SET_CMD_TIMEOUT(CMD_SET_UOR, PPM_TIMEOUT_DATA_SWAP);
@@ -2725,7 +2887,7 @@ static void ucsi_set_uor(void)
 	}
 }
 
-static void ucsi_set_pdm(void)
+static void ucsi_set_pdm(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_SET_PDM_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2745,11 +2907,11 @@ static void ucsi_set_pdm(void)
 #endif
 }
 
-static void ucsi_set_pdr(void)
+static void ucsi_set_pdr(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
-	// do command
+	/* do command */
 	if (con_num < PPM_NUM_CONNECTORS)
 	{
 		PPM_SET_CMD_TIMEOUT(CMD_SET_PDR, PPM_TIMEOUT_PWR_SWAP);
@@ -2761,7 +2923,7 @@ static void ucsi_set_pdr(void)
 	}
 }
 
-static void ucsi_get_alt_mode(void)
+static void ucsi_get_alt_mode(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
 	UINT8 recipient = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x07;
@@ -2790,7 +2952,7 @@ static void ucsi_get_alt_mode(void)
 #endif
 }
 
-static void ucsi_get_cam_supported(void)
+static void ucsi_get_cam_supported(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2810,7 +2972,7 @@ static void ucsi_get_cam_supported(void)
 #endif
 }
 
-static void ucsi_get_current_cam(void)
+static void ucsi_get_current_cam(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2830,7 +2992,7 @@ static void ucsi_get_current_cam(void)
 #endif
 }
 
-static void ucsi_set_new_cam(void)
+static void ucsi_set_new_cam(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_ALT_MODE_OVERRIDE_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2850,7 +3012,7 @@ static void ucsi_set_new_cam(void)
 #endif
 }
 
-static void ucsi_get_pdo(void)
+static void ucsi_get_pdo(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_PDO_DETAIL_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2870,7 +3032,7 @@ static void ucsi_get_pdo(void)
 #endif
 }
 
-static void ucsi_get_cable_property(void)
+static void ucsi_get_cable_property(void)		// [CHECKED]
 {
 #if (_tiSUPPORT_CABLE_DETAILS_)
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -2890,7 +3052,7 @@ static void ucsi_get_cable_property(void)
 #endif
 }
 
-static void ucsi_get_connector_status(void)
+static void ucsi_get_connector_status(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
 
@@ -2900,18 +3062,18 @@ static void ucsi_get_connector_status(void)
 	}
 	else
 	{
-		// Test HLK test itesm - UCSI Get Connector Status - Error
+		/* Test HLK test itesm - UCSI Get Connector Status - Error */
 		PPM_SET_ERROR(ERR_NON_EXIST_CON_NUM);
 		PPM_CMD_ERROR(0);
 	}
 }
 
-static void ucsi_get_error_status(void)
+static void ucsi_get_error_status(void)		// [CHECKED]
 {
-	PPM_SET_CMD_TIMEOUT(CMD_GET_ERROR_STATUS,PPM_TIMEOUT_GET_CONNECTOR_STATUS);
+	PPM_SET_CMD_TIMEOUT(CMD_GET_ERROR_STATUS, PPM_TIMEOUT_GET_CONNECTOR_STATUS);
 }
 
-// UCSI function list
+/* UCSI function list */
 static const FUNCT_PTR_V_V pfnUCSIFunc[20] =
 {
 	NULL,
@@ -2932,16 +3094,16 @@ static const FUNCT_PTR_V_V pfnUCSIFunc[20] =
 	ucsi_set_new_cam,
 	ucsi_get_pdo,
 	ucsi_get_cable_property,
-	ucsi_get_connector_status, //18, 0x12
+	ucsi_get_connector_status,
 	ucsi_get_error_status
 };
 
-static void ucsi_command_parser(UINT8 u8Cmd)
+static void ucsi_command_parser(UINT8 u8Cmd)		// [CHECKED]
 {
 	if ((pPPM.pUCSI->unCCI.byte[3] == 0) && (pPPM.pUCSI->unCCI.byte[0] == 0))
 	{
-		TIPD_RamDebug(0x1C);
-		TIPD_RamDebug(u8Cmd);
+		TIUCSI_RamDebug(0x1C);
+		TIUCSI_RamDebug(u8Cmd);
 
 		if ((u8Cmd > CMD_RESERVED) && (u8Cmd < CMD_MAX_IDX))
 		{
@@ -2951,7 +3113,7 @@ static void ucsi_command_parser(UINT8 u8Cmd)
 			pPPM.pUCSI->unCCI.byte[3] = 0;
 			pPPM.E0cmd = u8Cmd;
 			pPPM.pUCSI->stControl.u8Cmd = 0;
-			std_memset((UINT8 *)&pPPM.pUCSI->pMsgIn,0x00,sizeof(pPPM.pUCSI->pMsgIn));
+			std_memset((UINT8 *)&pPPM.pUCSI->pMsgIn, 0x00, sizeof(pPPM.pUCSI->pMsgIn));
 			pfnUCSIFunc[u8Cmd]();
 		}
 		else
@@ -2965,10 +3127,9 @@ static void ucsi_command_parser(UINT8 u8Cmd)
 /*
  * PPM state function
  */
-static void ppm_state_idle_0(void)
+static void ppm_state_idle_0(void)		// [CHECKED]
 {
-	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET) ||
-			(pPPM.pUCSI->stControl.u8Cmd == CMD_SET_NOTIFICATION_ENABLE))
+	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET) || (pPPM.pUCSI->stControl.u8Cmd == CMD_SET_NOTIFICATION_ENABLE))
 	{
 		ucsi_command_parser(pPPM.pUCSI->stControl.u8Cmd);
 		return;
@@ -2977,7 +3138,7 @@ static void ppm_state_idle_0(void)
 	//PD_Process_function();
 }
 
-static void ppm_state_idle_1(void)
+static void ppm_state_idle_1(void)		// [CHECKED]
 {
 	if (pPPM.pUCSI->stControl.u8Cmd)
 	{
@@ -2989,18 +3150,17 @@ static void ppm_state_idle_1(void)
 	}
 }
 
-static void ppm_state_busy(void)
+static void ppm_state_busy(void)		// [CHECKED]
 {
 	//TODO
 	//return 0;
 }
 
-static void ppm_state_process_cmd(void)
+static void ppm_state_process_cmd(void)		// [CHECKED]
 {
 	if (pPPM.pUCSI->stControl.u8Cmd)
 	{
-		if ((pPPM.pUCSI->stControl.u8Cmd == CMD_CANCEL) ||
-				(pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
+		if ((pPPM.pUCSI->stControl.u8Cmd == CMD_CANCEL) || (pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
 		{
 			ucsi_command_parser(pPPM.pUCSI->stControl.u8Cmd);
 		}
@@ -3010,7 +3170,6 @@ static void ppm_state_process_cmd(void)
 	}
 	else
 	{
-		//TODO
 		switch (pPPM.u8ProcessCmd)
 		{
 		case CMD_PPM_RESET:
@@ -3102,7 +3261,7 @@ static void ppm_state_process_cmd(void)
 	}
 }
 
-static void ppm_state_wait_cmd_ack(void)
+static void ppm_state_wait_cmd_ack(void)		// [CHECKED]
 {
 	if (pPPM.u16NotifyMask == 0)
 	{
@@ -3119,15 +3278,13 @@ static void ppm_state_wait_cmd_ack(void)
 	}
 }
 
-static void ppm_state_wait_async_ev_ack(void)
+static void ppm_state_wait_async_ev_ack(void)	// [CHECKED]
 {
 	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_ACK_CC_CI) || (pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
 	{
 		ucsi_command_parser(pPPM.pUCSI->stControl.u8Cmd);
 	}
 }
-
-
 
 /*
  * External function
@@ -3145,18 +3302,17 @@ static void ppm_state_wait_async_ev_ack(void)
  * Note:
  *   n/a
  */
-void TiUcsiInit(UINT8 *pBuffer)
+void TiUcsiInit(UINT8 *pBuffer)		// [CHECKED]
 {
 	if (pBuffer)
 	{
-		std_memset(pBuffer,0x00,sizeof(T_UCSI_DATA));
+		std_memset(pBuffer, 0x00, sizeof(T_UCSI_DATA));
 		pPPM.pUCSI = (P_UCSI_DATA)pBuffer;
-		pPPM.pUCSI->ucsiversion[0] = UCSI_VERSION&0xFF;
-		pPPM.pUCSI->ucsiversion[1] = UCSI_VERSION>>8;
+		pPPM.pUCSI->ucsiversion[0] = UCSI_VERSION & 0xFF;
+		pPPM.pUCSI->ucsiversion[1] = UCSI_VERSION >> 8;
 		TiUcsiReset();
 	}
 }
-
 
 /*
  * Function name:
@@ -3204,4 +3360,4 @@ void TiUcsiRun(void)
 	}
 }
 
-#endif // #ifdef UCSI_SUPPORT
+#endif

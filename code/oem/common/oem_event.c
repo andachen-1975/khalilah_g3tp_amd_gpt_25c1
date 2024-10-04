@@ -566,31 +566,27 @@ void AdpSourceCheck(void)
 			}
 
 #endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & (IFX_PD | RTK_PD)) && (TYPEC_PD_CHARGER))
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_CHARGER))
 
-			if ((System_Pd_type == IFX_PD) || (System_Pd_type == RTK_PD))
+			/*
+			 * battery force discharging
+			 */
+			if (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg))
 			{
-				/*
-				 * battery force discharging
-				 */
-				if (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg))
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable)
+						&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3, PdPortLearn))
 				{
-					if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable)
-							&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3, PdPortLearn))
-					{
-						PD_SetPowerDisable(u8_pd_port);
-						SET_MASK(asPDDataS[u8_pd_port].Status3, PdPortLearn);
-					}
-
+					PD_SetPowerDisable(u8_pd_port);
+					SET_MASK(asPDDataS[u8_pd_port].Status3, PdPortLearn);
 					return;
 				}
-				else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable)
-						 && IS_MASK_SET(asPDDataS[u8_pd_port].Status3, PdPortLearn))
-				{
-					PD_SetPowerEnable(u8_pd_port);
-					CLEAR_MASK(asPDDataS[u8_pd_port].Status3, PdPortLearn);
-					return;
-				}
+			}
+			else if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable)
+					 && IS_MASK_SET(asPDDataS[u8_pd_port].Status3, PdPortLearn))
+			{
+				PD_SetPowerEnable(u8_pd_port);
+				CLEAR_MASK(asPDDataS[u8_pd_port].Status3, PdPortLearn);
+				return;
 			}
 
 #endif

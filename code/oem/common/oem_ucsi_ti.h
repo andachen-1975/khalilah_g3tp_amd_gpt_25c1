@@ -21,17 +21,14 @@
 #define _tiSUPPORT_ALT_MODE_OVERRIDE_         0
 
 #if (TYPEC_PD_CHARGER)
-	#define _tiSUPPORT_PDO_DETAIL_                1
+	#define _tiSUPPORT_PDO_DETAIL_            1
 #else
-	#define _tiSUPPORT_PDO_DETAIL_                0
+	#define _tiSUPPORT_PDO_DETAIL_            0
 #endif
 
 #define _tiSUPPORT_CABLE_DETAILS_             0
 #define _tiSUPPORT_EXT_SUPPLY_NOTIFICATION_   0
 #define _tiSUPPORT_PD_RESET_NOTIFICATION_     0
-
-
-
 
 // LPM event
 /* 0~15: Table 4-46 */
@@ -58,7 +55,6 @@
 //  #define LPM_EV_VDM_EXIT                 BIT7
 
 
-
 #define Wait_PD_Ready_Cnt   800 // 10ms x 800 = 8 sec
 
 typedef struct PSCS
@@ -71,101 +67,7 @@ typedef struct PSCS
 } sPSCS1;
 
 #define OEM_PD_EVENT_IDLE                   0xFF
-//#define TI_PD1_SMB_ADDR       0x46
 
-#define PD_PWR_STAT_S5 0x05
-#define PD_PWR_STAT_S4 0x04
-#define PD_PWR_STAT_S3 0x03
-#define PD_PWR_STAT_S0 0x00
-
-/*
- * PD_INT_MASK #8
- * BIT(59) : UserVIDAltModeOtherVDM
- * BIT(58) : UserVIDAltModeAttnVDM
- * BIT(57) : UserVIDAltModeExited
- * BIT(56) : UserVIDAltModeEntered
- */
-#define PD1_INTMASK_BYTE8 0x0C
-
-/*
- * PD_INT_MASK #7
- * BIT(52) : ExitModeComplete
- * BIT(51) : DiscoverModesComplete
- * BIT(47) : VDMEnteredMode
- */
-#define PD1_INTMASK_BYTE7 0x00
-
-/*
- * PD_INT_MASK #6
- * BIT(46) : Error_UnableToSource
- * BIT(42) : SnkTransition
- * BIT(41) : Error_DischargeFailed
- */
-#define PD1_INTMASK_BYTE6 0x00
-
-/*
- * PD_INT_MASK #5
- * BIT(39) : Error_MessageData
- * BIT(38) : Error_ProtocolError
- * BIT(36) : Error MissingGetCapMsg
- * BIT(35) : Error PowerEventOccurred
- * BIT(34) : Error Can ProvideVoltOrCurLater
- * BIT(33) : Error Can not ProvideVoltOrCur
- * BIT(32) : Error DeviceIncompatible
- */
-#define PD1_INTMASK_BYTE5 0x00
-
-
-/*
- * PD_INT_MASK #4
- * BIT(31) : Cmd2Complete
- * BIT(30) : Cmd1Complete
- * BIT(29) : ADCHighThreshold
- * BIT(28) : ADCLowThreshold
- * BIT(27) : PDStatusUpdate
- * BIT(26) : StatusUpdate
- * BIT(25) : DataStatusUpdate
- * BIT(24) : PowerStatusUpdate
- */
-#define PD1_INTMASK_BYTE4 0xCF
-
-/*
- * PD_INT_MASK #3
- * BIT(23) : PPswitchChanged
- * BIT(22) : HighVoltageWarning
- * BIT(21) : UsbHostPresentNoLonger
- * BIT(20) : UsbHostPresent
- * BIT(19) : GotoMinReceived
- * BIT(17) : SwapRequested
- */
-#define PD1_INTMASK_BYTE3 0x00
-
-/*
- * PD_INT_MASK #2
- * BIT(15) : SinkCapMsgReady
- * BIT(14) : SourceCapMsgReady
- * BIT(13) : NewContractAsProv
- * BIT(12) : NewContractAsCons
- * BIT(11) : VDMReceived
- * BIT(10) : AttentionReceived
- * BIT(9)  : Overcurrent
- * BIT(8)  : BIST
- */
-#define PD1_INTMASK_BYTE2 0x38
-
-/*
- * PD_INT_MASK #1
- * BIT(7) : RdoReceivedFromSink
- * BIT(5) : DRSwapComplete
- * BIT(4) : PRSwapComplete
- * BIT(3) : PlugInsertOrRemoval
- * BIT(1) : HardReset
- * BIT(0) : SoftReset
- */
-#define PD1_INTMASK_BYTE1 0x0B
-
-//#define PDPORT_1    0
-//#define PDPORT_2    1
 #define PD_RULE_Provider    BIT0
 #define PD_RULE_Consumer    BIT1
 #define PD_RULE_Accept      BIT2
@@ -344,8 +246,6 @@ enum _ti_set_pdr_accept_no_
 	ti_set_pdr_accept_finish,
 };
 
-
-
 enum _ti_get_alt_mode_no_
 {
 	ti_get_alt_mode_recipient,
@@ -375,12 +275,11 @@ enum _ti_get_alt_mode_no_
 
 //  #define PPM_SET_CMD_WAIT(cmd, event)    do{pPPM.u8ProcessCmd = (cmd);}while(0)
 
-#define PPM_CMD_NOT_SUPPORT(portn)      ucsi_update_status(portn,(IDR_NOT_SUPPORTED | IDR_CMD_COMPLETED),0,PPM_WAIT_CMD_ACK)
-#define PPM_CMD_ERROR(portn)            ucsi_update_status(portn,(IDR_ERROR | IDR_CMD_COMPLETED),0,PPM_WAIT_CMD_ACK)
-#define PPM_CMD_COMPLETED(portn,len)    ucsi_update_status(portn,IDR_CMD_COMPLETED,(len),PPM_WAIT_CMD_ACK)
-#define PPM_CMD_COMPLETED_GOTO_IDLE0(portn) ucsi_update_status(portn,IDR_CMD_COMPLETED,0,PPM_IDLE_0)
-#define PPM_CMD_WAIT(portn)                 ucsi_update_status(portn,IDR_BUSY,0,PPM_PROCESS_CMD)
-
+#define PPM_CMD_NOT_SUPPORT(portn)          ucsi_update_status(portn, (IDR_NOT_SUPPORTED | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK)
+#define PPM_CMD_ERROR(portn)                ucsi_update_status(portn, (IDR_ERROR | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK)
+#define PPM_CMD_COMPLETED(portn,len)        ucsi_update_status(portn, IDR_CMD_COMPLETED, (len), PPM_WAIT_CMD_ACK)
+#define PPM_CMD_COMPLETED_GOTO_IDLE0(portn) ucsi_update_status(portn, IDR_CMD_COMPLETED,0, PPM_IDLE_0)
+#define PPM_CMD_WAIT(portn)                 ucsi_update_status(portn, IDR_BUSY, 0, PPM_PROCESS_CMD)
 
 // OPM function
 //void ucsi_opm_set_alert(void);
@@ -420,7 +319,7 @@ extern UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule);
 	extern void CHK_AMD_Error_Handle(void);
 	extern void Reset_AMD_Error_Handle_Flags(void);
 	extern void CHK_MUX_Reset(void);
-#endif //AMD_MUX_ERROR_SUPPORT
+#endif
 
 extern void  TiUcsiInit(UINT8 *pBuffer);
 extern void  TiUcsiRun(void);

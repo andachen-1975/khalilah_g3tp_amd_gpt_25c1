@@ -1248,7 +1248,7 @@ static void PD_ChkPdPortStatus(BYTE PortN)
 		{
 			if (((asPDDataS[PortN].ContractVolt* 5)/100)< 20)
 			{
-				CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
+				CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
 			}
 
 			asPDDataS[PortN].Pd_TypeCStatus = 0;
@@ -3529,11 +3529,11 @@ static void PD_Check_Smart_Ada(BYTE Port)
 
 							if (((u32PDAdp_Volt * 5)/100)< 20)
 							{
-								SET_MASK(u8POWER_FLAG1, PdAdp_lower20V);
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
 							}
 							else
 							{
-								CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
 							}
 						}
 					}
@@ -3565,11 +3565,11 @@ static void PD_Check_Smart_Ada(BYTE Port)
 
 							if (((u32PDAdp_Volt * 5)/100)< 20)
 							{
-								SET_MASK(u8POWER_FLAG1, PdAdp_lower20V);
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
 							}
 							else
 							{
-								CLEAR_MASK(u8POWER_FLAG1, PdAdp_lower20V);
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
 							}
 						}
 					}
@@ -3614,12 +3614,12 @@ static void PD_Check_Smart_Ada(BYTE Port)
 	if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PortEnable)
 			&& (IS_MASK_SET(asPDDataS[0].PwrStat,PD_Ada) || IS_MASK_SET(asPDDataS[1].PwrStat,PD_Ada)))
 	{
-		SET_MASK(u8POWER_FLAG1, PdAdp_plugin);
+		SET_MASK(u8POWER_FLAG1, pdadp_plugin);
 		//RamDebug(0x22);
 	}
 	else
 	{
-		CLEAR_MASK(u8POWER_FLAG1, PdAdp_plugin);
+		CLEAR_MASK(u8POWER_FLAG1, pdadp_plugin);
 		//RamDebug(0x33);
 	}
 
@@ -3979,10 +3979,7 @@ void IfxT500msTask(void)
 
 void IfxPDPowerOnInit(void)
 {
-	if (System_Pd_type == IFX_PD)
-	{
-		u8PD_Init_Timer = 20;
-	}
+	u8PD_Init_Timer = 20;
 }
 
 #endif

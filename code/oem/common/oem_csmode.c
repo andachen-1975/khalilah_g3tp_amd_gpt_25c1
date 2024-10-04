@@ -659,10 +659,6 @@ void ECPowerDownEnableExternalTimer3(void)
  */
 void CS_User_Absent(void)
 {
-#if (HP_ALT_MODE_SUPPORT)
-	UINT8 u8_pd_port;
-#endif
-
 	if (SystemIsS0)
 	{
 		switch (u8CS_ABSENT_STATUS)
@@ -748,25 +744,6 @@ void CS_User_Absent(void)
 				/* Power LED at the outside of keyboard */
 				/* Always dimming due to LED outside of keyboard */
 				LED_DimmingMode_Enable();
-#endif
-#if (HP_ALT_MODE_SUPPORT)
-
-				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
-				{
-					PD_HPAltModeHandler(u8_pd_port);
-				}
-
-#if (TYPEC_PD_TYPE & TI_PD)
-
-				if (System_Pd_type == TI_PD)
-				{
-					for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
-					{
-						Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
-					}
-				}
-
-#endif
 #endif
 #if (TYPEC_PD_SUPPORT)
 				oem_pd_S0ToS0iX();
