@@ -680,8 +680,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 					&& (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg) || IS_MASK_SET(u8PsTime_Status, PS_DisableAdapter))
 			   )
 			{
-				/* setup enter learn mode */
-				SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+				if (IS_MASK_SET(u8BAT1_STATUS,bat_in))
+				{
+					/* setup enter learn mode */
+					SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+				}
 			}
 			else
 			{

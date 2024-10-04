@@ -273,7 +273,8 @@
 	#define CURR_CHG_128        	((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 	#define CURR_CHG_256        	((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
 	#define CURR_CHG_384     		((384  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_MAXCHG         	((8192 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
+	#define CURR_MAXCHG         	((4450 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
+
 
 	#if (BAT_CHARGER_SUPPORT)
 		#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
