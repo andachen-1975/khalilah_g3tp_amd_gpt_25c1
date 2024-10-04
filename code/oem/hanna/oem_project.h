@@ -226,6 +226,11 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 
+	#if (PROJECT_PLATFORM == OMEN_ARL)
+		#define SUPPORT_BIOS_ROM_32MB	TRUE	/* ARL: Use 32MB BIOS ROM */
+	#else
+		#define SUPPORT_BIOS_ROM_32MB	FALSE	/* RPL: Use 16MB BIOS ROM */
+	#endif
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20
