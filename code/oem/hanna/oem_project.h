@@ -17,17 +17,19 @@
  * Project Setting
  */
 
-#define OMEN_ARL					1
-#define OMEN_RPL					2
+#define G3T_G3TB_G3U_ARL			0x01
+#define G3TA_RPL_HR					0x02
+#define G3TC_RPL_HXR				0x03
 
-#define PROJECT_PLATFORM			OMEN_ARL
-//#define PROJECT_PLATFORM			OMEN_RPL
+#define PROJECT_PLATFORM			G3T_G3TB_G3U_ARL
+//#define PROJECT_PLATFORM			G3TA_RPL_HR
+//#define PROJECT_PLATFORM			G3TC_RPL_HXR
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
 
-#define FORCE_BOARD		// For Pre-DB test
+//#define FORCE_BOARD
 
 #define SUPPORT_M1_EC				FALSE
 
@@ -226,7 +228,7 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 
-	#if (PROJECT_PLATFORM == OMEN_ARL)
+	#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 		#define SUPPORT_BIOS_ROM_32MB	TRUE	/* ARL: Use 32MB BIOS ROM */
 	#else
 		#define SUPPORT_BIOS_ROM_32MB	FALSE	/* RPL: Use 16MB BIOS ROM */
@@ -254,7 +256,7 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
 #else
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE400000		// For RPL CPU
@@ -397,14 +399,14 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_PLN_SUPPORT				FALSE
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #endif
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
-//#define HP_25C1_BATTERY_CHANGED
+#define HP_25C1_BATTERY_CHANGED
 /*
  * Control ACPI
  */
@@ -452,7 +454,7 @@
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
+#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
@@ -590,7 +592,7 @@
 #endif
 
 #if(TYPEC_PD_TYPE & TI_PD)
-	#if (PROJECT_PLATFORM == OMEN_ARL)
+	#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
 		#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 		#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
@@ -669,8 +671,8 @@
 #define SUPPORT_ADP_65W				FALSE	// Platform support 65W adapter
 #define SUPPORT_ADP_90W				FALSE	// Platform support 90W adapter
 #define SUPPORT_ADP_120W			FALSE	// Platform support 120W adapter
-#define SUPPORT_ADP_135W			TRUE	// Platform support 135W adapter
-#define SUPPORT_ADP_150W			FALSE	// Platform support 150W adapter
+#define SUPPORT_ADP_135W			FALSE	// Platform support 135W adapter
+#define SUPPORT_ADP_150W			TRUE	// Platform support 150W adapter
 #define SUPPORT_ADP_180W			FALSE	// Platform support 180W adapter
 #define SUPPORT_ADP_200W			FALSE	// Platform support 200W adapter
 #define SUPPORT_ADP_230W    		TRUE	// Platform support 230W adapter
@@ -711,7 +713,7 @@
 // WORK AROUND
 //-----------------------------------------------------------------------------
 #define EC_EXT2_WA               	TRUE    //
-#define HOST_OBF_WA           		FALSE   // OBF
+#define HOST_OBF_WA           		TRUE   // OBF
 #define SUPPORT_SHUTTERCAM			FALSE
 //-----------------------------------------------------------------------------
 // Project work run
@@ -728,7 +730,7 @@
 	** Battery Care Function (80%): The battery charge stops at 76~80%.
 	** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
-#define LID_OFF_PWRON_HDMI_SUPPORT	TRUE
+#define LID_OFF_PWRON_HDMI_SUPPORT	FALSE
 
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash
@@ -755,7 +757,7 @@
 	#define UART_SMBUS_DEBUG	        FALSE
 #endif
 
-
+#define EC_HANG_DEBUG
 
 /****************************************************************************
 
@@ -763,14 +765,21 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE					TRUE
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
+	#define PMIC_FW_UPDATE					TRUE
+#else
+	#define PMIC_FW_UPDATE					FALSE
+#endif
+
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
+	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
-	#define PMIC_FW_UPDATE_MPS		 		FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU			FALSE
+	#define PMIC_FW_UPDATE_MPS_GPU			FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE

@@ -14,20 +14,49 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 const sBoardID Board_ID_TBL[]=
 {
-	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
-	{	ARL_H_GN21_X4_145W,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{	ARL_H_GN21_X4_80W,	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_135W,	NV_GN21,	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
+	/*  Lv,                 	lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	ARL_H_GN21_145W_4PHASE,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	ARL_H_GN22_80W,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_150W,	NV_GN22,	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	ARL_H_GN21_145W_5PHASE,	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	ARL_H_GN22_145W_5PHASE,	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_230W,	NV_GN22,	TI_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
 };
-
+#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
+const sBoardID Board_ID_TBL[]=
+{
+	/*  Lv,                 	lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	RPL_HR_GN22_145W,		SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN22,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
+};
+#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
+const sBoardID Board_ID_TBL[]=
+{
+	/*  Lv,                 	lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	RPL_HXR_GN22_145W,		SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN22,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
+};
+#endif
 /*
  * The function of reading board ID in early boot
  */
@@ -39,7 +68,7 @@ void init_get_board_hwid(void)
 	UINT8 index;
 #endif
 #ifdef FORCE_BOARD
-	u8Board_Id = ARL_H_GN21_X4_145W;
+	u8Board_Id = ARL_H_GN21_145W_4PHASE;
 	u8SUITABLE_ADAPTER_ID = ADP_BARL_230W;
 	u8GPU_TYPE = NV_GN21;
 	System_Pd_type = TI_PD;
@@ -103,26 +132,70 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 	UINT16 u16hw_vc_limit=0;
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
 	/* Non Factory mode (MPM lock) */
 	switch (u8Board_Id)
 	{
-	case ARL_H_GN21_X4_145W:
-		/* define 100C to assert alarm */
-		u16hw_vc_limit = 0x00D3;
+	case ARL_H_GN21_145W_4PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 
-	case ARL_H_GN21_X4_80W:
-		/* define 100C to assert alarm */
-		u16hw_vc_limit = 0x00D3;
+	case ARL_H_GN22_80W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	case ARL_H_GN21_145W_5PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	case ARL_H_GN22_145W_5PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 
 	default:
-		/* define 100C to assert alarm */
-		u16hw_vc_limit = 0x00D3;
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 	}
 
+#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
+
+	/* Non Factory mode (MPM lock) */
+	switch (u8Board_Id)
+	{
+	case RPL_HR_GN22_145W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	default:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+	}
+
+#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
+
+	/* Non Factory mode (MPM lock) */
+	switch (u8Board_Id)
+	{
+	case RPL_HXR_GN22_145W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	default:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+	}
+
+#endif
 	return u16hw_vc_limit;
 }
 
@@ -132,26 +205,71 @@ UINT16 SetupHwVcLimit(void)
 UINT16 SetupHwVcLimitFactory(void)
 {
 	UINT16 u16hw_vc_limit=0;
-
 	/* if Factroy simulate shutdown point is 0, load default setting !! */
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
+
+	/* Non Factory mode (MPM lock) */
 	switch (u8Board_Id)
 	{
-	case ARL_H_GN21_X4_145W:
-		/* define 102C to assert alarm */
-		u16hw_vc_limit = 0x00E2;
+	case ARL_H_GN21_145W_4PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 
-	case ARL_H_GN21_X4_80W:
-		/* define 102C to assert alarm */
-		u16hw_vc_limit = 0x00E2;;
+	case ARL_H_GN22_80W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	case ARL_H_GN21_145W_5PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	case ARL_H_GN22_145W_5PHASE:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 
 	default:
-		/* define 102C to assert alarm */
-		u16hw_vc_limit = 0x00E2;
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
 		break;
 	}
 
+#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
+
+	/* Non Factory mode (MPM lock) */
+	switch (u8Board_Id)
+	{
+	case RPL_HR_GN22_145W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	default:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+	}
+
+#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
+
+	/* Non Factory mode (MPM lock) */
+	switch (u8Board_Id)
+	{
+	case RPL_HXR_GN22_145W:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+
+	default:
+		/* define 105C to assert alarm */
+		u16hw_vc_limit = 0x00B8;
+		break;
+	}
+
+#endif
 	return u16hw_vc_limit;
 }
 

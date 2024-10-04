@@ -1157,62 +1157,71 @@ void PECI_ACTurboControlAlgorithm(void)
 }
 
 #ifndef SEPARATE_POWER_LIMIT
-
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	77,  45,  45,  35,  25,  21,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	77,  45,  45,  35,  25,  21,
 };
 const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	77,  77,  56,  45,  35,  30,			//write to CPU DPL2 u32Adp_Watt (DPL W)
+	77,  77,  56,  45,  35,  30,
 };
 const UINT8 DPL4_45WCPU_AC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	168, 168,  90,  70,  55,  47,			//write to CPU DPL4 u32Adp_Watt (DPL W)
+	168, 168,  90,  70,  55,  47,
 };
+#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
+const UINT8 DPL1_45WCPU_AC_TABLE[] =
+{
+	82,  45,  45,  35,  25,  21,
+};
+const UINT8 DPL2_45WCPU_AC_TABLE[] =
+{
+	82,  82,  56,  45,  35,  30,
+};
+const UINT8 DPL4_45WCPU_AC_TABLE[] =
+{
+	155, 155,  90,  70,  55,  47,
+};
+#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
+const UINT8 DPL1_45WCPU_AC_TABLE[] =
+{
+	90,  55,  45,  35,  25,  20,
+};
+const UINT8 DPL2_45WCPU_AC_TABLE[] =
+{
+	90, 130,  56,  45,  35,  30,
+};
+const UINT8 DPL4_45WCPU_AC_TABLE[] =
+{
+	200, 200,  90,  70,  55,  47,
+};
+#endif
 
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
 {
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	35,  30,  25,  25,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
+	35,  30,  25,  25,  15,  10,
 };
 const UINT8 DPL2_45WCPU_DC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	45,  40,  35,  30,  10,  10,			//write to CPU DPL2 u32Adp_Watt (DPL W)
+	45,  40,  35,  30,  15,  10,
 };
 const UINT8 DPL4_45WCPU_DC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	70,  60,  55,  30,  10,  10,			//write to CPU DPL4 u32Adp_Watt (DPL W)
+	70,  60,  55,  30,  15,  10,
 };
 
 const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
 {
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	45,  30,  25,  25,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
+	45,  30,  25,  25,  15,  10,
 };
 const UINT8 NV_DPL2_45WCPU_DC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	56,  40,  35,  30,  10,  10,			//write to CPU DPL2 u32Adp_Watt (DPL W)
+	56,  40,  35,  30,  15,  10,
 };
 const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 {
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	70,  60,  55,  30,  10,  10,			//write to CPU DPL4 u32Adp_Watt (DPL W)
+	70,  60,  55,  30,  15,  10,
 };
 
 void TDP_DefaultSetting(void)
@@ -1316,7 +1325,6 @@ void TDP_DefaultSetting(void)
 		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
 	}
 }
-
 
 void SetCPUPLxSetting(void)
 {

@@ -223,6 +223,7 @@
 	#endif
 
 	#define SUPPORT_BIOS_ROM_32MB		FALSE
+
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20

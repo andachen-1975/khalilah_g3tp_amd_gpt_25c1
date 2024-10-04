@@ -97,7 +97,7 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		#if (PROJECT_PLATFORM == OMEN_ARL)
+		#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS)
 		#else
 			#define GCR19_INIT          (0x00|GPD2VS)
@@ -209,7 +209,7 @@
 	* BIT1     - GPE1 Input Voltage Selection
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == OMEN_ARL)
+	#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 		#define GPEVSR_INIT				(0x00|GPE3VS)
 	#else
 		#define GPEVSR_INIT				0x00
@@ -252,7 +252,7 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == OMEN_ARL)
+	#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
 	#else
 		#define GPHVSR_INIT				0x00
@@ -384,7 +384,7 @@
 #define PORTD_INIT      0x80            /* PORT DATA 			*/
 #define GPOTD_INIT		0x02            /* PORT GPO TYPE 		*/
 
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
 	#define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
 #else
@@ -419,7 +419,7 @@
 #define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define PORTE3_CTRL     INPUT           /* SLP_S0# (1.8V INPUT)	*/
 #else
 	#define PORTE3_CTRL     INPUT           /* SLP_S0# (3.3V INPUT)	*/
@@ -505,7 +505,7 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     INPUT           /* H_CATERR#_EC			*/
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
 	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
 	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
@@ -673,7 +673,7 @@
 #define HDMI_PWR_ON()           SET_MASK(GPDRE,BIT(6))		/* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()          CLEAR_MASK(GPDRE,BIT(6))    /* HDMI_PWR LO	*/
 
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#define DPWROK_EC_ON()		/**/
 	#define DPWROK_EC_OFF()		/**/
 

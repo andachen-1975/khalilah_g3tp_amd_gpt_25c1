@@ -564,31 +564,59 @@ void OEM_ShutDownCauseUpdate(void)
 #endif /*(EC_ROM_LOG_SHUTDOWN_CODE)*/
 
 #if (SUPPORT_PD_HEADER)
-/* For PD_IC_1 */
-/* ------ Region 1 : Normal ------ */
-#define PD0_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+#if (PROJECT_PLATFORM == G3TA_RPL_HR)
+	/* For PD_IC_1 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD0_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
 
-/* ------ Region 1 : RMT --------- */
-#define PD0_R1_RMT_Addr			0x006A8000
+	/* ------ Region 1 : RMT --------- */
+	#define PD0_R1_RMT_Addr			0x006A8000
 
-/* ------ Region 0 : Normal ------ */
-#define PD0_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+	/* ------ Region 0 : Normal ------ */
+	#define PD0_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
 
-/* ------ Region 0 : RMT --------- */
-#define PD0_R0_RMT_Addr			0x006AC000
+	/* ------ Region 0 : RMT --------- */
+	#define PD0_R0_RMT_Addr			0x006AC000
 
-/* For PD_IC_2 */
-/* ------ Region 1 : Normal ------ */
-#define PD1_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+	/* For PD_IC_2 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD1_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
 
-/* ------ Region 1 : RMT --------- */
-#define PD1_R1_RMT_Addr			0x006A8000
+	/* ------ Region 1 : RMT --------- */
+	#define PD1_R1_RMT_Addr			0x006A8000
 
-/* ------ Region 0 : Normal ------ */
-#define PD1_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+	/* ------ Region 0 : Normal ------ */
+	#define PD1_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
 
-/* ------ Region 0 : RMT --------- */
-#define PD1_R0_RMT_Addr			0x006AC000
+	/* ------ Region 0 : RMT --------- */
+	#define PD1_R0_RMT_Addr			0x006AC000
+#elif (PROJECT_PLATFORM == G3TC_RPL_HXR)
+	/* For PD_IC_1 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD0_R1_Normal_Addr		0x006A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD0_R1_RMT_Addr			0x005A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD0_R0_Normal_Addr		0x006AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD0_R0_RMT_Addr			0x005AC000
+
+	/* For PD_IC_2 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD1_R1_Normal_Addr		0x006A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD1_R1_RMT_Addr			0x005A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD1_R0_Normal_Addr		0x006AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD1_R0_RMT_Addr			0x005AC000
+#endif
 
 #define PD_Sign_Size			8
 #define PD_FW_Size_offset		0x10
