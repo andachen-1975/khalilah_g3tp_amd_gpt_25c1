@@ -81,6 +81,19 @@ typedef enum
 #define TIME_LOCAL_HOT_S4				20
 
 /*
+ * OST IR Sensor K/D/O/KL values
+ */
+#define OST_IR_K_MSB        		0x00	// Modify this value by project
+#define OST_IR_K_LSB        		0x60	// Modify this value by project
+#define OST_IR_D_MSB        		0x86	// Modify this value by project
+#define OST_IR_D_LSB        		0xD6	// Modify this value by project
+
+#define OST_IR_O_MSB				0x01	// Modify this value by project
+#define OST_IR_O_LSB				0x00	// Modify this value by project
+#define OST_IR_KL_MSB				0x00	// Modify this value by project
+#define OST_IR_KL_LSB				0x60	// Modify this value by project
+
+/*
  * HP battery level setting
  */
 #define HP_Low_battery_level        	8
