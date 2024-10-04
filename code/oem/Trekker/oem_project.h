@@ -410,7 +410,7 @@
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_PLN_SUPPORT				FALSE
 #if (PROJECT_PLATFORM == ENVY_RPL)
-	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
+	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #endif
