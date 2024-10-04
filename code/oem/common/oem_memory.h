@@ -816,7 +816,7 @@ typedef struct _ACPI_EC_SMBUS
 #define number_key					BIT0	///* Number key sku */
 #define camera_status             	BIT1    /* 1 : CAM OFF	 , 0 : CAM ON */
 #define sys_i_ok                    BIT2    /* 1: System I averager OK */
-#define gc6_pwroff_in_uma_mode      BIT3	/* 1: NV dGPU GC6 power off event */
+#define uma_only_mode      BIT3	/* 1: NV dGPU GC6 power off event */
 #define kbled_status                BIT4    /* 1: keyboard LED status */
 #define oobe_kbled_status           BIT5    /* 1: F5 not toggle in OOBE */
 #define mcu_update_done             BIT6    /* update done = 1 , update fail = 0 => update success */

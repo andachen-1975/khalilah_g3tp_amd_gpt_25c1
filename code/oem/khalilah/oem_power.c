@@ -438,7 +438,7 @@ UINT8 PF_MAINON_ON(void)
 	LAN_RST_OFF();
 	TPM_S0I3_OFF();
 
-	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode)
+	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode)
 			|| (u8System_Pwr_State == SYSTEM_S3_S0))
 	{
 		GC6_MS_EN_ON();			/* GC6 Enable */
@@ -1959,7 +1959,7 @@ UINT8 S0_S5Variable(void)
 		}
 	}
 
-	CLEAR_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
+	CLEAR_MASK(u8SYSTEM_FLAG1,uma_only_mode);
 #ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
