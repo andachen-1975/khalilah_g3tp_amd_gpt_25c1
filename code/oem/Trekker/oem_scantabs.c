@@ -56,7 +56,6 @@ const UINT8 Keyboard_US2_Tables[] =
 	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xE6,
 };
 
-#if (HP_US3_KB_SUPPORT)
 const UINT8 Keyboard_BZ_Tables[] =
 {
 	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
@@ -69,7 +68,6 @@ const UINT8 Keyboard_BZ_Tables[] =
 	0x00,0x16,0x26,0x64,0x25,0x1E,0xBE,0x00,0xBD,0x00,0x45,0x46,0x64,0x8A,0xC7,0xE7,
 	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xE6,
 };
-#endif
 
 const UINT8 Keyboard_US4_Tables[] =
 {
@@ -156,7 +154,6 @@ const UINT8 Ext_Keyboard_Tables[] =
 	0x70,0x81,/*f*/0x2B,
 };
 
-#if (HP_US3_KB_SUPPORT)
 const UINT8 Ext_Keyboard_BZ_Tables[] =
 {
 	//16   17   18          // 19X8 Scan Table
@@ -169,7 +166,6 @@ const UINT8 Ext_Keyboard_BZ_Tables[] =
 	0x6B,0x69,/*d*/0x23,
 	0x70,0x81,/*f*/0x2B,
 };
-#endif
 
 //-----------------------------------------------------------------
 // The function of checking boot hotkey
@@ -1360,7 +1356,6 @@ void HotKey_Fn_Insert(UINT8 event)
 {
 }
 
-#if (HP_US3_KB_SUPPORT)
 void HotKey_Fn_Key45(UINT8 event)
 {
 	if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
@@ -1381,7 +1376,6 @@ void HotKey_Fn_Key45(UINT8 event)
 		}
 	}
 }
-#endif
 
 void HotKey_Key53(UINT8 event)
 {
@@ -1588,11 +1582,7 @@ const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 	HotKey_Fn_Insert,	// Fn + Insert		[E4]
 	HotKey_Fn_OMEN,	    // OGH Key          [E5] (Inform OMEN command)
 	Calculator, 		// Calculator		[E6] (Calculator)
-#if (HP_US3_KB_SUPPORT)
 	HotKey_Fn_Key45,	// Key45			[E7]
-#else
-	HotKey_Fn_Key45,	// Key45			[E7]
-#endif
 	HotKey_Fn_LSHIFT,     // Fn + Shift     [E8h]
 	HotKey_Copilot,       // Copilot        [E9h]
 	HotKey_Fn_L,       	  // Fn + L         [EAh]
@@ -1895,7 +1885,6 @@ const UINT8 ss2_BC[] =
 };
 
 // for aviod call wrong index.
-#if (HP_US3_KB_SUPPORT)
 const UINT8 ss2_BD[] =
 {
 	0x3D,
@@ -1907,18 +1896,6 @@ const UINT8 ss2_BE[] =
 	0x3E,
 	0xC6,   // LShift + key 45
 };
-#else
-const UINT8 ss2_BD[] =
-{
-	0x00,
-};
-
-const UINT8 ss2_BE[] =
-{
-	0x00,
-};
-
-#endif
 
 /* , and Alt + , */
 const UINT8 ss2_BF[] =
@@ -2182,15 +2159,9 @@ const A2_TABLE sskey2_A2_table[] =
 	{0x00, ss2_BA },    /* index = 1Eh */   // 0xBA
 	{0x00, ss2_BB },    /* index = 1Fh */   // 0xBB
 	{0x00, ss2_BC },    /* index = 20h */   // 0xBC
-#if (HP_US3_KB_SUPPORT)
 	{0x80, ss2_BD },    /* index = 21h */   // 0xBD
 	{0x80, ss2_BE },    /* index = 22h */   // 0xBE
-#else
-	{0x00, ss2_BD },    /* index = 21h */   // 0xBD
-	{0x00, ss2_BE },    /* index = 22h */   // 0xBE
-#endif
 	{0x04, ss2_BF },    /* index = 23h */   // 0xBF (ALT + 53)
-
 	{0x04, ss2_C0 },    /* index = 24h */   // 0xC0 (ALT + 54)
 	{0x20, ss2_C1 },    /* index = 25h */   // 0xC1 (Copilot)
 	{0x20, ss2_C2 },    /* index = 26h */   // 0xC2
@@ -2255,9 +2226,7 @@ const UINT8 sskey2_overlay_table[] =
 	0x29, 0xE2, //  space           Fn_space        // 0xF3
 	0xE5, 0xE5, //	OGH Key		    OGH Key         // 0xF4
 	0xE6, 0xE6, //	calc key 		calc key 		// 0xF5
-#if (HP_US3_KB_SUPPORT)
 	0x79, 0x6D, //  Keypad_+        BZ_Keypad_.     // 0xF6
-#endif
 	0xC0, 0xC2, //  Del        		Insert     		// 0xF7
 	0x4B, 0xEA, //  L        		HotKey_Fn_L     // 0xF8
 	0x88, 0xE8, //  LShift        	HotKey_Fn_LShift// 0xF9
@@ -2363,11 +2332,7 @@ const UINT8 sskey3_80_table[] =
 	0x7C, DO_E0_PREFIX_CODE,            // Print Screen     [C3h]
 	0x41, DO_E0_PREFIX_CODE,            // Euro Sign        [C4h]
 	0x49, DO_E0_PREFIX_CODE,            // Dollar Sign      [C5h]
-#if (HP_US3_KB_SUPPORT)
 	0x03, DO_SPECIAL_CODE,              // BZ- Shift+key45	[C6h]
-#else
-	0x00, DO_SIMPLE_CODE,               // Reserved         [C6h]
-#endif
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C7h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C8h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C9h]
@@ -2402,11 +2367,7 @@ const UINT8 sskey3_80_table[] =
 	20, DO_COSTOMER_FUNCTION,           // Function Insert          [E4h]
 	21, DO_COSTOMER_FUNCTION,           // Function OGH Key         [E5h]
 	22, DO_COSTOMER_FUNCTION,			// Function Calculator		[E6h]
-#if (HP_US3_KB_SUPPORT)
 	23, DO_COSTOMER_FUNCTION,			// Function Key45			[E7h]
-#else
-	23, DO_COSTOMER_FUNCTION,			// Function Key45			[E7h]
-#endif
 	24, DO_COSTOMER_FUNCTION,           // Function Fn+Shift        [E8h]
 	25, DO_COSTOMER_FUNCTION,           // Function Copilot      	[E9h]
 	26, DO_COSTOMER_FUNCTION,           // Function + L	      		[EAh]
@@ -2499,12 +2460,10 @@ void Hook_Setup_Scanner_Pntr(void)
 	case 4: // BZ keyboard(UK2)
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
 		break;
-#if (HP_US3_KB_SUPPORT)
 
 	case 5:	// BZ keyboard (US3)
 		Scanner_Table_Pntr = &Keyboard_BZ_Tables[0];
 		break;
-#endif
 
 	case 6:	// US4 "<" ">"
 		Scanner_Table_Pntr = &Keyboard_US4_Tables[0];
@@ -2527,14 +2486,11 @@ void Hook_Setup_Scanner_Pntr(void)
 		break;
 	}
 
-#if (HP_US3_KB_SUPPORT)
-
 	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
 	{
 		Extendkey_Table_Pntr = &Ext_Keyboard_BZ_Tables[0];	// BZ keyboard (US3)
 	}
 	else
-#endif
 	{
 		Extendkey_Table_Pntr = &Ext_Keyboard_Tables[0];
 	}
@@ -2628,7 +2584,6 @@ BYTE Hook_calc_index_comb_BIT6(void)
 	return (0x00);
 }
 
-#if HP_US3_KB_SUPPORT
 //-----------------------------------------------------------------------------
 // Return : 0xFF --> sskey2_A2_table contains bit7
 //-----------------------------------------------------------------------------
@@ -2691,9 +2646,6 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 
 	return 0;
 }
-#endif
-
-
 
 /**
  * ****************************************************************************

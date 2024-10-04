@@ -404,7 +404,6 @@
 #define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
-#define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
 #if (PROJECT_PLATFORM == ENVY_RPL)
 	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
