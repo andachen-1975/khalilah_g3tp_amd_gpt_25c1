@@ -34,6 +34,9 @@ const sInitGPIOReg asInitGPIOReg[] =
 {
 	{ &GCR,     GCR_INIT        },
 	{ &GCR2,    GCR2_INIT       },
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	{ &GCR15,   GCR15_INIT		},
+#endif
 #ifdef GPIO_VOLT_SEL_SUPPORT
 	{ &GCR19,	GCR19_INIT		},
 	{ &GCR20,	GCR20_INIT		},

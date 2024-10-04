@@ -1753,7 +1753,7 @@ void Hook_CA_MsUuidF56(void)
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 		/* 4. Turn off Touchpad disable LED */
 		TP_LED_OFF();
-#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3TR))
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
 #if (TYPEC_PD_TYPE)
 		/* Khalilah Projects need follow common spec blink in MS function #5 */
 		oem_pd_S0ToS3();
