@@ -847,7 +847,7 @@ UINT8 CheckBatteryChanged(void)
 {
 	int i=0;
 
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_factory_mode)
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
 			&& (IS_MASK_SET(u8BAT1_STATUS,bat_in)
 				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)))
 	{
