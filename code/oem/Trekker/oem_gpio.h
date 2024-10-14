@@ -488,7 +488,7 @@
  * GPH0(NUM_LOCK_LED_E#)GPO			0			0			0
  * GPH1(MBCLK3)			ALT			0			0			0
  * GPH2(MBDAT3)			ALT			0			0			0
- * GPH3( )				GPI			0			0			0
+ * GPH3(S05V_ON)		GPO			0			0			0
  * GPH4(NC)				GPI			0			0			0
  * GPH5(PCI_SERR#)		GPO			0			0			0
  * GPH6(AC_PRESENT_EC)	GPO			0			0			0
@@ -501,7 +501,7 @@
 #define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
-#define PORTH3_CTRL     INPUT           /* 			*/
+#define PORTH3_CTRL     OUTPUT          /* S05V_ON */
 #if (PROJECT_PLATFORM == ENVY_RPL)
 	#define PORTH4_CTRL     OUTPUT          /* DSWROK_EC 			*/
 	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (3.3V/OD)	*/
@@ -638,6 +638,9 @@
 #define S55V_ON()               //SET_MASK(GPDRJ,BIT(3))      /* 5VS5_ON HI	*/
 #define S55V_OFF()              //CLEAR_MASK(GPDRJ,BIT(3))    /* 5VS5_ON LO	*/
 #define Read_S55V()             0//IS_MASK_SET(GPDRJ,BIT(3))	/* 5VS5_ON GPIO	*/
+
+#define S05V_ON()               SET_MASK(GPDRH,BIT(3))      /* 5VS0_ON HI	*/
+#define S05V_OFF()              CLEAR_MASK(GPDRH,BIT(3))    /* 5VS0_ON LO	*/
 
 #define TPM_S0I3_ON()  			/* TPM_S0I3 LO	*/
 #define TPM_S0I3_OFF()         	/* TPM_S0I3 HI	*/

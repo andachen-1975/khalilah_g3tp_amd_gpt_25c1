@@ -983,6 +983,7 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(50);
 		RSMRST_ON();
 		Delay1MS(5);		/* Delay 5ms for rsmrst */
+		S05V_ON();
 		S5_ON();			/* Turn on 3VS5 power */
 		S55V_ON();			/* Turn on 5VS5 power */
 		Delay1MS(15);
@@ -1016,6 +1017,7 @@ void DisableS5_ON(void)
 		EN_5V_DDR_OFF();
 		BAT_LOW_LOW();
 		S5_OFF();
+		S05V_OFF();
 #if (TYPEC_PD_SUPPORT)
 
 		if (System_Pd_type == NONE_PD)
@@ -1331,6 +1333,7 @@ UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 	EN_5V_DDR_OFF();
 	Delay1MS(2);
 	S5_OFF();
+	S05V_OFF();
 	DSW_ON_DIS();		// Turn off DSW_ON for CPU
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
