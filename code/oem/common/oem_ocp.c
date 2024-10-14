@@ -1149,6 +1149,7 @@ void IntelSetSystemPowerState(UINT8 table_id)
 					break;
 
 				case performance_mode :
+				case extreme_mode :
 					u8DPLX_MIN = DPLX_PERFORMANCE;
 					break;
 

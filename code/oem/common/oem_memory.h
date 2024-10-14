@@ -1112,6 +1112,8 @@ typedef struct _BAT_Type_Data
 #define performance_mode            0x01	/* HP OGH thermal mode in Performance mode */
 #define cooler_mode                 0x02	/* HP OGH thermal mode in cooler mode */
 #define quiet_mode                	0x03	/* HP OGH thermal mode in quiet mode */
+#define extreme_mode                0x04	/* HP OGH thermal mode in extreme mode(Unleash Mode) */
+
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8BAT1_RSOC 				ECMEM_U8(ECRAM+0x96)
