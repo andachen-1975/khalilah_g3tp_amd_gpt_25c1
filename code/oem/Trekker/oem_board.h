@@ -38,13 +38,13 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC4550_Peak				52
-#define DC4550					48
-#define DC4550_R				40
+#define DC4550_Peak				66
+#define DC4550					51
+#define DC4550_R				45
 
-#define DC7170_Peak				65
-#define DC7170					53
-#define DC7170_R				45
+#define DC7170_Peak				88
+#define DC7170					56
+#define DC7170_R				50
 
 /*
  * Fan Always on RPM

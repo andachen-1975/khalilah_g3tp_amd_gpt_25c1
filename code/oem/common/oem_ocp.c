@@ -297,7 +297,12 @@ void SystemPowerManager(void)
 		{
 			u8OCP_Peak_Time++;
 
+#ifdef SUP_OCP_LIMIT_TIMES
+
+			if (u8OCP_Peak_Time >= AC_OCP_Peak_times)
+#else
 			if (u8OCP_Peak_Time >= 16)
+#endif
 			{
 				/* check if peak AC is 16*5ms=80ms */
 				u8Throttle_Cause = throttle_ac_ocp_peak_on;
@@ -342,7 +347,12 @@ void SystemPowerManager(void)
 		{
 			u8OCP_Peak_Time++;
 
+#ifdef SUP_OCP_LIMIT_TIMES
+
+			if (u8OCP_Peak_Time >= BAT_OCP_Peak_times)
+#else
 			if (u8OCP_Peak_Time >= 16)
+#endif
 			{
 				/* check if peak AC is 16*5ms=80ms */
 				u8Throttle_Cause = throttle_bat_ocp_peak_on;
@@ -378,7 +388,12 @@ void HandleAdapterModePower(void)
 	{
 		u8Throttle_On_Time++;
 
+#ifdef SUP_OCP_LIMIT_TIMES
+
+		if (u8Throttle_On_Time >= AC_OCP_times)
+#else
 		if (u8Throttle_On_Time >= 64)
+#endif
 		{
 			/* set debounce 64*5ms = 320ms */
 			u8Throttle_Cause = throttle_ac_ocp_on;
@@ -444,8 +459,12 @@ void HandleBatteryModePower(void)
 	if ((u16_sys_current > u16BAT1_OCP_HiLimit))
 	{
 		u8Throttle_On_Time++;
+#ifdef SUP_OCP_LIMIT_TIMES
 
+		if (u8Throttle_On_Time >= BAT_OCP_times)
+#else
 		if (u8Throttle_On_Time >= 64)
+#endif
 		{
 			/* set debounce 64*5ms=320ms */
 			u8Throttle_Cause = throttle_bat_ocp_on;
