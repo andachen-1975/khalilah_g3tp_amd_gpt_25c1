@@ -328,6 +328,15 @@ UINT8 GetAC_Status(void)
 		new_state |= (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource));
 	}
 
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+
+	if (u8PwrSourceDebounce)
+	{
+		new_state = IS_MASK_SET(u8POWER_FLAG1,adapter_pin);
+	}
+
+#endif //(SUP_PD_PWR_SWITCH_DELAY)
+
 #else /* (TYPEC_PD_CHARGER) */
 #if (HP_NEW_ACIN_FLOW)
 
@@ -414,6 +423,9 @@ void AdapterIn(void)
 
 void AdapterOut(void)
 {
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+	u8PwrSourceDebounce = T_MultPowerSwap_DEBOUNCE;
+#endif
 #ifdef Lid_AutoMode
 	CLEAR_MASK(u8EVENT_PENDING,lid_auto_mode_en);
 	u16AutoMode_OffTimer = 0;
@@ -456,6 +468,16 @@ void AdpSourceCheck(void)
 	UINT8 ret = 0;
 	UINT8 trig = 0;
 	ECWTemp1 = 0;
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+
+	// Add debounce for power switch, as EE measure, they found MOS brun after power source switch.
+	if (u8PwrSourceDebounce)
+	{
+		u8PwrSourceDebounce--;
+		return;
+	}
+
+#endif
 	/*
 	 * Power Source detection (ECWTemp1)
 	 * b[0] : PD.PORT0
@@ -566,6 +588,83 @@ void AdpSourceCheck(void)
 			}
 
 #endif
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+
+			// set port disable first.
+			if ((IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable) != IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
+					&&(IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)))
+			{
+				if (PD_SetPowerDisable(u8_pd_port))
+				{
+					//ret = PD_GetPowerPath(u8_pd_port);
+					CLEAR_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
+					SET_MASK(u8POWER_FLAG2, smart_adp_error);
+					u8PwrSourceDebounce = T_MultPowerSwap_DEBOUNCE; // times base 10ms
+					return;
+				}
+				else
+				{
+					return;
+				}
+			}
+		}
+
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+#if ((TYPEC_PD_TYPE & TI_PD) || (TYPEC_PD_TYPE & RTK_PD))
+
+			if ((System_Pd_type == RTK_PD) || (System_Pd_type == TI_PD))
+			{
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].Status0, PdStopService))
+				{
+					break;
+				}
+			}
+
+#endif
+#if (TYPEC_PD_TYPE & IFX_PD)
+
+			if (System_Pd_type == IFX_PD)
+			{
+				if (IS_MASK_SET(u8PD_Select_Flag1, PD_Flash)
+						|| IS_MASK_SET(u8PD_Select_Flag1, PD_Flash_done)
+						|| u8PD_Init_Timer)
+				{
+					break;
+				}
+			}
+
+#endif
+
+			if ((IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable) != IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
+					&&(IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)))
+			{
+				if (PD_SetPowerEnable(u8_pd_port))
+				{
+#if (BatteryChargeFunc)
+
+					if (IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_InCharge))
+					{
+						TurnOffChgMBAT();
+						ProcessCharging();        // Jerry +20140610> for 3C14 battery charge LED behavior
+					}
+
+#endif
+					ret = PD_GetPowerPath(u8_pd_port);
+					SET_MASK(asPDDataS[u8_pd_port].Status3,Pd_PortEnable);
+					//SET_MASK(bAdpSourcePort, (Source_PD_Port1 << u8_pd_port));
+					SET_MASK(u8POWER_FLAG2, smart_adp_error);
+					u8PwrSourceDebounce = T_MultPowerSwap_DEBOUNCE; // times base 10ms
+					return;
+				}
+				else
+				{
+					return;
+				}
+			}
+		}
+
+#else //(SUP_PD_PWR_SWITCH_DELAY)
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_CHARGER))
 
 			/*
@@ -590,7 +689,12 @@ void AdpSourceCheck(void)
 			}
 
 #endif
+#endif //(SUP_PD_PWR_SWITCH_DELAY)
+#ifdef SUP_PD_PWR_SWITCH_DELAY
 
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+#endif //(SUP_PD_PWR_SWITCH_DELAY)
 			/* PD adapter is power source!! */
 			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PortEnable)
 					!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable))

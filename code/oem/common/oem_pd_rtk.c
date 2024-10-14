@@ -2409,9 +2409,23 @@ static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)
 static void rt_check_int_event(UINT8 portnum_in_total_pd)
 {
 	UINT16 notifyevent = 0;
+#ifdef SUP_PD_PWR_SWITCH_DELAY	
+	UINT8 u8ConnectSta = 0;
+#endif	
 	rt_lpm_get_status_status_data_s *s = (rt_lpm_get_status_status_data_s*)(PD_I2C_Read_Buffer);
 	notifyevent = ((s->statuschangeH.byte << 8) | s->statuschangeL.byte);
 
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status1, PdCurContract)
+			&& IS_MASK_SET(asPDDataS[PD_Port2].Status1, PdCurContract)
+	   )
+	{
+		u8ConnectSta = 2;
+	}
+
+#endif	
+	
 	if (notifyevent)
 	{
 		pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & notifyevent);
@@ -2505,6 +2519,15 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 	}
 	else
 	{
+#ifdef SUP_PD_PWR_SWITCH_DELAY
+
+		if (u8ConnectSta == 2)
+		{
+			u8PwrSourceDebounce = T_MultPowerSwap_DEBOUNCE;
+			//RamDebug(0xCA);
+		}
+
+#endif
 		rt_PD_Init_Var(portnum_in_total_pd,0);
 		pPPM.pollingbatterychargingstatus_time = 0;
 		memset(&pPPM.uECevent_Port[portnum_in_total_pd].status_data[0], 0, 7);
