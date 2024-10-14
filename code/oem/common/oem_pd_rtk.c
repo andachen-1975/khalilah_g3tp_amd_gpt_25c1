@@ -2531,9 +2531,15 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 		pPPM.pollingbatterychargingstatus_time = 0;
 		memset(&pPPM.uECevent_Port[portnum_in_total_pd].status_data[0], 0, 7);
 		pPPM.detect_battcharging = 0;
-		u16PD_SysVoltage = 0;
-		u16PD_SysCurrent = 0;
-		u16PD_SysWatt = 0;
+
+		if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+				&&IS_MASK_CLEAR(asPDDataS[PD_Port2].Status3, Pd_PortEnable))
+		{
+			u16PD_SysVoltage = 0;
+			u16PD_SysCurrent = 0;
+			u16PD_SysWatt = 0;
+		}
+
 #if (HP_ALT_MODE_SUPPORT)
 		UsbcHpAltSetModeExit(portnum_in_total_pd);
 #endif
