@@ -583,7 +583,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_100W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X6000;
+							u16SBC_Input_Current = 0X6400;
 						}
 						else	// AC+DC
 						{
@@ -602,7 +602,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_90W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X5400;
+							u16SBC_Input_Current = 0X5A10;
 						}
 						else	// AC+DC
 						{
@@ -621,7 +621,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_65W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X3C00;
+							u16SBC_Input_Current = 0X4110;
 						}
 						else	// AC+DC
 						{
@@ -640,7 +640,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_45W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X3400;
+							u16SBC_Input_Current = 0X3C10;
 						}
 						else	// AC+DC
 						{
@@ -666,12 +666,72 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * Setting charge option #0-#4 STA
 			 */
-			u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
-			u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
-			u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
-			u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
-			u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_DC;
-			u16SBC_CHG_STA = BQ25728_0x20_Setting_DC;
+			if (Read_ACIN() && (!Read_BAT1_In()))			// AC and BATT in
+			{
+				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC_DC;
+				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC_DC;
+				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC_DC;
+				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC_DC;
+				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC_DC;
+				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC_DC;
+
+				// PROCHOT Option 0&1 0x33 & 0x34
+				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
+				}
+				else							/* 3Cell */
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
+				}
+			}
+			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+			{
+				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC;
+				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
+				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
+				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC;
+				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC;
+				// PROCHOT Option 0&1 0x33 & 0x34
+				u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_AC;
+				u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_AC;
+			}
+			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+			{
+				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
+				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
+				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
+				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_DC;
+				u16SBC_CHG_STA = BQ25728_0x20_Setting_DC;
+
+				// PROCHOT Option 0&1 0x33 & 0x34
+				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
+				}
+				else							/* 3Cell */
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
+				}
+			}
+			else
+			{
+				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC;
+				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
+				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
+				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC;
+				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC;
+				// PROCHOT Option 0&1
+				u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_AC;
+				u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_AC;
+			}
 
 			/*
 			 * Battery Learn Mode Check
@@ -724,7 +784,6 @@ void ChargerMethod(void)		// NEED TO CHECK
 			 * Setting prochot option #0
 			 */
 			u16SBC_PHOT_STATUS = BQ25728_0x21_Setting_DC;
-			u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 
 			/*
 			 * 1. Setting minimun system voltage
@@ -737,18 +796,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P;
-					//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
 				else							/* 3Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
-					//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_3S;
 				}
 			}
 			else
 			{
 				u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_Init;
-				//u16SBC_CHG_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 			}
 
 			/*
