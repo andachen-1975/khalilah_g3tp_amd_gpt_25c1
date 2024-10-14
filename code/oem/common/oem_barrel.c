@@ -132,9 +132,9 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8BAT1_ALERT_MSG, bat_msg_607);
 #endif
 	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Stop;
-	u8DC_Prochot_Time = 0;
-	PCH_PROCHOT_OFF();
-	CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
+	//u8DC_Prochot_Time = 0;
+	//PCH_PROCHOT_OFF();
+	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 	CheckAdapterID();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD power management of AC in */
