@@ -520,6 +520,13 @@ enum _rt_oem_lpm_set_mod_id_
 	rt_pd_set_mod_id_wait_ping_suscess,
 };
 
+enum _rt_oem_lpm_get_mod_id_
+{
+	rt_pd_get_mod_id_cmd,
+	rt_pd_get_mod_id_wait_ping_success,
+	rt_pd_get_mod_id_done,
+};
+
 typedef struct _decode_typec_vdm_data_
 {
 	union
@@ -932,7 +939,17 @@ typedef struct _rt_lpm_set_mod_id_
 	UINT8 sub_cmd;
 	UINT8 port_num;
 	UINT8 mod_id;
+	UINT8 intel_palt;
+	UINT8 redriver_type;
 }  rt_lpm_set_mod_id_s;
+
+typedef struct _rt_lpm_get_mod_id_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+} rt_lpm_get_mod_id_s;
 
 /*
  * Realtek_Smbus_Slave_Control_Interface_release_V3.2.1_20180413

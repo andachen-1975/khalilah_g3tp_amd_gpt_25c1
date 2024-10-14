@@ -59,6 +59,8 @@ static void rt_lpm_set_pdr(UINT8 portnum_on_vendor_pd);
 static void rt_lpm_set_uom(UINT8 portnum_on_vendor_pd);
 static void rt_lpm_set_pdm(UINT8 portnum_on_vendor_pd);
 static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd);
+static UINT8 rt_lpm_set_mod_id(UINT8 portnum_on_vendor_pd);
+static UINT8 rt_lpm_get_mod_id(UINT8 portnum_on_vendor_pd);
 
 static UINT8 rt_PD_null(UINT8 portnum_on_vendor_pd, UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd, UINT8 portnum_in_total_pd);
@@ -77,6 +79,7 @@ static UINT8 rt_PD_SetPrSwap(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_p
 static UINT8 rt_PD_Set_DP_CFG_VDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
@@ -2727,8 +2730,13 @@ const FUNCT_PTR_B_BS  realtek_pd_oem_driver[]=
 	rt_PD_SetPrSwap,				/* FlowVar[1],BIT7	rtSet_PRSwap */
 
 	rt_PD_SetAlert,					/* FlowVar[2],BIT0	rtSet_Alert */
+#ifdef RTK_Unify_Mod_ID
 	rt_PD_SetModId,					/* FlowVar[2],BIT1  rtSet_Mod_ID */
+	rt_PD_GetModId,					/* FlowVar[2],BIT2  rtGet_Mod_ID */
+#else
+	rt_PD_null,						/* FlowVar[2],BIT1 */
 	rt_PD_null,						/* FlowVar[2],BIT2 */
+#endif
 	rt_PD_null,						/* FlowVar[2],BIT3 */
 	rt_PD_null,						/* FlowVar[2],BIT4 */
 	rt_PD_null,						/* FlowVar[2],BIT5 */
@@ -3513,6 +3521,20 @@ static UINT8 rt_check_ic_status(UINT8 portnum_on_vendor_pd)
 		uDevice_Info[0].PD_INFO[portnum_on_vendor_pd].PDversion[0] = PD_I2C_Read_Buffer[3];
 		uDevice_Info[0].PD_INFO[portnum_on_vendor_pd].PDversion[1] = PD_I2C_Read_Buffer[4];
 #endif
+#ifdef RTK_Unify_Mod_ID
+
+		if (PD_I2C_Read_Buffer[26] == 1)
+		{
+			SET_MASK(asPDDataS[0].FlowVar[2], rtSet_Mod_ID);
+			RamDebug(0xCE);
+		}
+		else
+		{
+			RamDebug(0xCF);
+			RamDebug(PD_I2C_Read_Buffer[26]);
+		}
+
+#endif
 	}
 
 	return 1;
@@ -4209,27 +4231,134 @@ static UINT8 rt_lpm_set_alert(UINT8 portnum_on_vendor_pd)
 	 0x08	|	NA
 	 0x09	|	Port 1 : DPMF w/o Mux
 	 		|	Port 2 : TBT w/ single retimer
-	 0x0A	|	DPMF w/o MUX
-	 0x0B	|	DPMF w/ MUX (PS8818)
+	 0x0A	|	NA
+	 0x0B	|	NA
+	 0x0C	|	Port 1 : TBT w/ single retimer
+	 		|	Port 2 : DPMF w/ Re-driver
+	 0x0D	|	Port 1 : DPMF w/ Re-driver
+	 		|	Port 2 : DPMF w/0 Re-driver
+-------------------------------------------------------------------
+ INTEL_PLAT	|	INTEL Dual Port Design (RTS5458P)
+	 0x01	|	LNL
+	 0x02	|	ARL/MTL
+	 0x03	|	RPL/ADL
+-------------------------------------------------------------------
+RedriverType|	INTEL Dual Port Design (RTS5458P)
+	 0x01	|	No re-driver
+	 0x02	|	TUSB1044RNQR
+	 0x03	|	PS8818
+
 
 */
+#ifdef RTK_Unify_Mod_ID
 static UINT8 rt_lpm_set_mod_id(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_set_mod_id_s *s = (rt_lpm_set_mod_id_s*)(PD_I2C_Write_Buffer);
 	s->cmd = 0x08;
-	s->wr_data_len = 0x03;
+	s->wr_data_len = 0x05;
 	s->sub_cmd = 0x38;
 	s->port_num = 0;
-#ifdef RTK_Unify_Mod_ID
 	s->mod_id = Prj_Unify_mod_id;	// mod id depends on prj pd conncet device.
-#else
-	s->mod_id = 0x00;				// mod id depends on prj pd conncet device.
-#endif
+	s->intel_palt = 0x01;
+	s->redriver_type = 0x01;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
-								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+								   ,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+static UINT8 rt_lpm_get_mod_id(UINT8 portnum_on_vendor_pd)
+{
+	rt_lpm_get_mod_id_s *s = (rt_lpm_get_mod_id_s*)(PD_I2C_Write_Buffer);
+	s->cmd = 0x08;
+	s->wr_data_len = 0x02;
+	s->sub_cmd = 0xB9;
+	s->port_num = 0;
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+
+static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_set_mod_id_init:
+		if (rt_lpm_set_mod_id(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_set_mod_id_wait_ping_suscess:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[2], rtGet_Mod_ID);
+				//RamDebug(0xCC);
+				return lpm_oem_func_finish;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				return lpm_oem_func_fail;
+			}
+		}
+
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
+
+/*
+ *	This command is used to Get mod id, if return error, means can’t support mod id config by smbus command.
+ */
+static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_get_mod_id_cmd:
+		if (rt_lpm_get_mod_id(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_get_mod_id_wait_ping_success:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			//if ((PD_I2C_Read_Buffer[0] & 0x03) == rt_i2c_command_finish_success)
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				pPPM.u8finistate_step++;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				return lpm_oem_func_fail;
+			}
+		}
+
+		break;
+
+	case rt_pd_get_mod_id_done:
+		if (i2c_rt_lpm_ext_get_MESSAGEOUT(portnum_on_vendor_pd))
+		{
+			//rt_check_mod_id(portnum_in_total_pd);
+			return lpm_oem_func_finish;
+		}
+
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
+#endif // (ifdef RTK_Unify_Mod_ID)	
 
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
@@ -4260,40 +4389,6 @@ static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd
 				return lpm_oem_func_finish; // Backward compatible if PD FW has not supported.
 #endif
 				//return lpm_oem_func_fail;
-			}
-		}
-
-		break;
-	}
-
-	return lpm_oem_func_notfinish;
-}
-
-
-static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
-{
-	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
-
-	switch (pPPM.u8finistate_step)
-	{
-	case rt_pd_set_mod_id_init:
-		if (rt_lpm_set_mod_id(portnum_on_vendor_pd))
-		{
-			pPPM.u8finistate_step++;
-		}
-
-		break;
-
-	case rt_pd_set_mod_id_wait_ping_suscess:
-		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
-		{
-			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
-			{
-				return lpm_oem_func_finish;
-			}
-			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
-			{
-				return lpm_oem_func_fail;
 			}
 		}
 

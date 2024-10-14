@@ -164,7 +164,7 @@ typedef struct _T_PD_DATA_
 
 #define rtSet_Alert				BIT0
 #define rtSet_Mod_ID			BIT1	// for Unify PD FW, set mode Id by project device.
-
+#define rtGet_Mod_ID			BIT2	// for Unify PD FW, Get mode Id by project device.
 
 /*
  * TI FlowVar[PD_FLOWSIZE] ; Offset : 0x5F-0x61
