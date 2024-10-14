@@ -296,7 +296,6 @@ void SystemPowerManager(void)
 		if (u16_sys_watt > u16AC_Ocp_Peak)
 		{
 			u8OCP_Peak_Time++;
-
 #ifdef SUP_OCP_LIMIT_TIMES
 
 			if (u8OCP_Peak_Time >= AC_OCP_Peak_times)
@@ -346,7 +345,6 @@ void SystemPowerManager(void)
 		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK))
 		{
 			u8OCP_Peak_Time++;
-
 #ifdef SUP_OCP_LIMIT_TIMES
 
 			if (u8OCP_Peak_Time >= BAT_OCP_Peak_times)
@@ -387,7 +385,6 @@ void HandleAdapterModePower(void)
 	if (u16SYSI_Average > u16AC_SYSI_HiLimit)
 	{
 		u8Throttle_On_Time++;
-
 #ifdef SUP_OCP_LIMIT_TIMES
 
 		if (u8Throttle_On_Time >= AC_OCP_times)
