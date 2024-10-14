@@ -743,7 +743,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					else
 					{
 						// (PD Current*10*1.25)/2
-						u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10); // PD Current * 1.25 (with 10m-ohm)
+						u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10)/2; // PD Current * 1.25 (with 10m-ohm)
 					}
 				}
 				else
