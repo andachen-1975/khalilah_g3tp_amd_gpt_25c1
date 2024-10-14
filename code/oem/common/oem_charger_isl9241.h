@@ -151,11 +151,11 @@
 	/*
 	* ISL9241 0x47 AC Prochot
 	*/
-	#define ISL9241_0x47_Setting_45W		0x0680
-	#define ISL9241_0x47_Setting_65W		0x0700
-	#define ISL9241_0x47_Setting_90W		0x0A00
-	#define ISL9241_0x47_Setting_100W		0x0B00
-	#define ISL9241_0x47_Setting_Default	0x0B00
+	#define ISL9241_0x47_Setting_45W		0x0700
+	#define ISL9241_0x47_Setting_65W		0x0780
+	#define ISL9241_0x47_Setting_90W		0x0A80
+	#define ISL9241_0x47_Setting_100W		0x0C00
+	#define ISL9241_0x47_Setting_Default	0x0700
 
 	/*
 	* ISL9241 0x48 DC Prochot
