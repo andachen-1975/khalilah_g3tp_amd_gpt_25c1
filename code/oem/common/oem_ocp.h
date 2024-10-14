@@ -45,8 +45,13 @@
 	#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 #else
-	#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+	#ifdef SUP_OCP_LIMIT_TIMES
+		#define T_SYS_AC_OCP_REL			AC_OCP_R_times		/* 800 * 5ms = 4.0 sec */
+		#define T_SYS_DC_OCP_REL			BAT_OCP_R_times		/* 800 * 5ms = 4.0 sec */
+	#else
+		#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+		#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+	#endif
 #endif
 
 

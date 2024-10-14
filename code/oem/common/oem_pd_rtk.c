@@ -2409,12 +2409,11 @@ static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)
 static void rt_check_int_event(UINT8 portnum_in_total_pd)
 {
 	UINT16 notifyevent = 0;
-#ifdef SUP_PD_PWR_SWITCH_DELAY	
+#ifdef SUP_PD_PWR_SWITCH_DELAY
 	UINT8 u8ConnectSta = 0;
-#endif	
+#endif
 	rt_lpm_get_status_status_data_s *s = (rt_lpm_get_status_status_data_s*)(PD_I2C_Read_Buffer);
 	notifyevent = ((s->statuschangeH.byte << 8) | s->statuschangeL.byte);
-
 #ifdef SUP_PD_PWR_SWITCH_DELAY
 
 	if (IS_MASK_SET(asPDDataS[PD_Port1].Status1, PdCurContract)
@@ -2424,8 +2423,8 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 		u8ConnectSta = 2;
 	}
 
-#endif	
-	
+#endif
+
 	if (notifyevent)
 	{
 		pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & notifyevent);

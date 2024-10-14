@@ -336,7 +336,6 @@ UINT8 GetAC_Status(void)
 	}
 
 #endif //(SUP_PD_PWR_SWITCH_DELAY)
-
 #else /* (TYPEC_PD_CHARGER) */
 #if (HP_NEW_ACIN_FLOW)
 
@@ -695,6 +694,7 @@ void AdpSourceCheck(void)
 		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{
 #endif //(SUP_PD_PWR_SWITCH_DELAY)
+
 			/* PD adapter is power source!! */
 			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PortEnable)
 					!= IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable))
