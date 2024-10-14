@@ -2132,6 +2132,9 @@ void Hook_F9_BIOSMode(void)
 	{
 		/* Factory mode thermal thermister setting!! */
 		init_HW_VC_factory_mode();
+#if ((PLATFORM_ID == INTEL_PLATFORM) && (HP_GAMING_MODEL))
+		IntelSetSystemPowerState(PState_Factory_Mode);
+#endif
 	}
 }
 

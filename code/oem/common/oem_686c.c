@@ -36,6 +36,7 @@ const sECRamSS asPm2ECRamSS[] =
 	{&u8SYS_ERR_LED,          	Hook_6A_SystemErrorLEDPattern   },
 	{&u8PEAKSHIFT_DATA_INDEX,  	Hook_DA_PeakShiftData           },
 	{&u8BIOS_CMD,             	Hook_E5_DisablePowerButton      },
+	{&u8BIOS_OPTION_MODE,      	Hook_F9_BIOSMode               	},
 #if (EC_HP_WMI07_SUPPORT && BAT_CHARGER_SUPPORT)
 	{&u8BAT1_INFO_CMD,         	Hook_AB_Bat1Information         },
 #endif

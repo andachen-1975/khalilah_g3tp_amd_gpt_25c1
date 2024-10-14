@@ -1134,29 +1134,36 @@ void IntelSetSystemPowerState(UINT8 table_id)
 		case ADP_WMI_Regular:
 		default:
 #if (HP_GAMING_MODEL)
-			if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
 			{
-				/* ADP_WMI_Regular Adapter and control by default */
-				u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+				if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+				{
+					/* ADP_WMI_Regular Adapter and control by default */
+					u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+				}
+				else
+				{
+					/* ADP_WMI_Regular Adapter and control by OGH */
+					switch (u8THERMAL_MODE & 0x0F)
+					{
+					case balance_mode :
+						u8DPLX_MIN = DPLX_BALANCE;
+						break;
+
+					case performance_mode :
+					case extreme_mode :
+						u8DPLX_MIN = DPLX_PERFORMANCE;
+						break;
+
+					default:
+						u8DPLX_MIN = DPLX_NO_OGH_HPCC;
+						break;
+					}
+				}
 			}
 			else
 			{
-				/* ADP_WMI_Regular Adapter and control by OGH */
-				switch (u8THERMAL_MODE & 0x0F)
-				{
-				case balance_mode :
-					u8DPLX_MIN = DPLX_BALANCE;
-					break;
-
-				case performance_mode :
-				case extreme_mode :
-					u8DPLX_MIN = DPLX_PERFORMANCE;
-					break;
-
-				default:
-					u8DPLX_MIN = DPLX_NO_OGH_HPCC;
-					break;
-				}
+				u8DPLX_MIN = DPLX_PERFORMANCE;
 			}
 
 #else

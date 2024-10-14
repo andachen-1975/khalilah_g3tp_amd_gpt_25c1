@@ -2359,7 +2359,7 @@ typedef struct _BAT_DATA_LAST
 #define PState_Reboot				0x08
 #define PState_PECI_Init			0x09
 #define PState_NV_Status			0x0A
-
+#define PState_Factory_Mode			0x0B
 
 
 /* Free 0x0829 ~ 0x082E -  */
