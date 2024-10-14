@@ -9,7 +9,7 @@
  */
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 {
-	if (IS_MASK_SET(u8KBTP_MISC2,kb_disable_by_sensor) && (event!=BREAK_EVENT))
+	if (IS_MASK_SET(u8KBTP_MISC2, kb_disable_by_sensor) && (event != BREAK_EVENT))
 	{
 		return 0xFF;
 	}
@@ -30,25 +30,21 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		return 0xFF;
 	}
 
-	// 20140813 >>>
-	// Pressed key -> LID close already -> key released -> Lid open  ==> EC action is
-	// just let break key send out. when no any key is pressed, then seal keyboard(do not send make/break both)
-	if (IS_MASK_SET(u8EVENT_STATUS,evt_lid_quick) && (event!= BREAK_EVENT))
+	/*
+	 * Pressed key -> LID close already -> key released -> Lid open  ==> EC action is
+	 * just let break key send out. when no any key is pressed, then seal keyboard(do not send make/break both)
+	 */
+	if (IS_MASK_SET(u8EVENT_STATUS, evt_lid) && (event != BREAK_EVENT))
 	{
-		return 0xff;
+		return 0xFF;
 	}
 
-	if (IS_MASK_SET(u8KBTP_MISC1,tpd_send_ok)  && (event!= BREAK_EVENT))  // Tablet mode/LID close, then do not send key
-	{
-		return 0xff;
-	}
-
-	// 2013042401 for shift stick issue ++>
+	/* For shift stick issue */
 	if (table_entry == Right_Shift_key)
 	{
-		if (event==MAKE_EVENT)
+		if (event == MAKE_EVENT)
 		{
-			if ((FnStickKey||temp_scanner_state.field.tFN))
+			if ((FnStickKey || temp_scanner_state.field.tFN))
 			{
 				FnRShiftFlg = 1;
 			}
@@ -59,38 +55,38 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		}
 	}
 
-	if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))	// FN+F12 WIN KEY DISABLE
+	/* For Fn+F12 win key disable */
+	if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
 	{
 		if (table_entry == LWin_Key)
 		{
-			return 0xff;
+			return 0xFF;
 		}
 	}
 
-	// 20120518 for Narrator ++>
-	if (ActionMode_AnyHotkeyMake==0x01)             // Make
+	/* For Narrator */
+	if (ActionMode_AnyHotkeyMake == 0x01)					/* Make */
 	{
-		if ((table_entry<0xAD)||(table_entry>0xB8)) // Not F1 ~ F12
+		if ((table_entry < 0xAD) || (table_entry > 0xB8))	/* Not F1 ~ F12 */
 		{
-			//            return;
-			if (Action_Key_Delay_BreakWin!=0x00)
+			if (Action_Key_Delay_BreakWin != 0x00)
 			{
-				Action_Key_Delay_BreakWin=0x00;
-				e0_prefix_code(0x1F, BREAK_EVENT);  // win key
+				Action_Key_Delay_BreakWin = 0x00;
+				e0_prefix_code(0x1F, BREAK_EVENT);			/* win key */
 			}
 		}
 	}
-	else                                            // Break
+	else													/* Break */
 	{
-		if (Action_Key_Delay_BreakWin!=0x00)
+		if (Action_Key_Delay_BreakWin != 0x00)
 		{
-			if (event==MAKE_EVENT)
+			if (event == MAKE_EVENT)
 			{
-				//if (table_entry!=0xB0)              // F4 +20120524
-				if (table_entry!=0xAD)              // F1 +20200818
+				//if (table_entry != 0xB0)					/* F4 */
+				if (table_entry != 0xAD)					/* F1 (Display switch, need to modify by project) */
 				{
-					Action_Key_Delay_BreakWin=0x00;
-					e0_prefix_code(0x1F, BREAK_EVENT);  // win key
+					Action_Key_Delay_BreakWin = 0x00;
+					e0_prefix_code(0x1F, BREAK_EVENT);		/* win key */
 				}
 			}
 		}
@@ -98,13 +94,13 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 
 #ifdef HP_ACTION_KEY
 
-	if (table_entry==0x82 || table_entry==0x83) // Windows key
+	if (table_entry == LWin_Key || table_entry == RWin_Key)	/* Left/Right win key */
 	{
-		if (event==MAKE_EVENT)
+		if (event == MAKE_EVENT)
 		{
 			WindowsKey = 1;
 		}
-		else if (event==BREAK_EVENT)
+		else if (event == BREAK_EVENT)
 		{
 			WindowsKey = 0;
 		}
@@ -139,8 +135,6 @@ BYTE OEM_Hook_Skip_Scan(BYTE event)
 	return 0xff;
 }
 
-
-#if (HP_US3_KB_SUPPORT)
 UINT8 check_keyscan_buffer_enough(void)
 {
 	UINT8 pending_size = 0;
@@ -163,9 +157,6 @@ UINT8 check_keyscan_buffer_enough(void)
 
 	return (result);
 }
-#endif
-
-
 
 #if (EXTEND_KEYBOARD_FROM_GPIO)
 

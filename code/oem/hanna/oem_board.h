@@ -19,9 +19,14 @@
 typedef enum
 {
 	NULL_BOARDID,
-	ARL_H_GN21_X4_145W	= 0x01,
-	ARL_H_GN21_X4_80W	= 0x02,
+	ARL_H_GN21_145W_4PHASE	= 0x01,
+	ARL_H_GN22_80W			= 0x02,
+	ARL_H_GN21_145W_5PHASE	= 0x03,
+	ARL_H_GN22_145W_5PHASE	= 0x04,
 
+	RPL_HR_GN22_145W		= 0x11,
+
+	RPL_HXR_GN22_145W		= 0x21,
 	//GPU_ID1_NV_GN21_X4          = 0x81,
 	//GPU_ID2_NV_GN21_X2          = 0x82,
 	//GPU_ID3_NV_GN20P0_R_K2      = 0x83,
@@ -34,19 +39,19 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC4550_Peak			52
-#define DC4550				48
-#define DC4550_R			40
+#define DC4550_Peak				52
+#define DC4550					48
+#define DC4550_R				40
 
-#define DC7170_Peak			65
-#define DC7170				53
-#define DC7170_R			45
+#define DC7170_Peak				65
+#define DC7170					53
+#define DC7170_R				45
 
 /*
  * Fan Always on RPM
  */
 #define Fan1AlwaysOnSpeed		1900	/* Fan 1 Set always on when HPCC exist */
-#define Fan2AlwaysOnSpeed	   	0		/* Fan 2 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed		1600	/* Fan 2 Set always on when HPCC exist */
 
 /*
  * CPU setting
@@ -65,27 +70,40 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value
  */
-#define TLOCAL_PROCHOT_ON				72
-#define TLOCAL_PROCHOT_OFF				70
+#define TLOCAL_PROCHOT_ON			72
+#define TLOCAL_PROCHOT_OFF			68
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN       74
-#define TIME_LOCAL_SHUTDOWN				10
+#define TLOCAL_LID_CLOSE_SHUTDOWN	72
+#define TIME_LOCAL_SHUTDOWN			300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             		97
-#define TIME_LOCAL_HOT_S4				20
+#define TLOCAL_HOT_S4             	97
+#define TIME_LOCAL_HOT_S4			20
+
+/*
+ * OST IR Sensor K/D/O/KL values
+ */
+#define OST_IR_K_MSB        		0x00	// Modify this value by project
+#define OST_IR_K_LSB        		0x60	// Modify this value by project
+#define OST_IR_D_MSB        		0x86	// Modify this value by project
+#define OST_IR_D_LSB        		0xD6	// Modify this value by project
+
+#define OST_IR_O_MSB				0x01	// Modify this value by project
+#define OST_IR_O_LSB				0x00	// Modify this value by project
+#define OST_IR_KL_MSB				0x00	// Modify this value by project
+#define OST_IR_KL_LSB				0x60	// Modify this value by project
 
 /*
  * HP battery level setting
  */
-#define HP_Low_battery_level        	8
-#define HP_Reserve_battery_level    	6
-#define HP_Critical_battery_level   	3
+#define HP_Low_battery_level        8
+#define HP_Reserve_battery_level    6
+#define HP_Critical_battery_level   3
 
 
 extern UINT16 SetupHwVcLimit(void);

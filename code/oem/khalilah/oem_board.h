@@ -27,13 +27,13 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC4550_Peak			52
-#define DC4550				48
-#define DC4550_R			40
+#define DC4550_Peak				52
+#define DC4550					48
+#define DC4550_R				40
 
-#define DC7170_Peak			65
-#define DC7170				53
-#define DC7170_R			45
+#define DC7170_Peak				65
+#define DC7170					53
+#define DC7170_R				45
 
 /*
  * Fan Always on RPM
@@ -58,27 +58,40 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
-#define TLOCAL_PROCHOT_ON				72
-#define TLOCAL_PROCHOT_OFF				68
+#define TLOCAL_PROCHOT_ON			72
+#define TLOCAL_PROCHOT_OFF			68
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout in Lid Close
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN       72
-#define TIME_LOCAL_SHUTDOWN				300
+#define TLOCAL_LID_CLOSE_SHUTDOWN	72
+#define TIME_LOCAL_SHUTDOWN			300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             		97
-#define TIME_LOCAL_HOT_S4				20
+#define TLOCAL_HOT_S4             	97
+#define TIME_LOCAL_HOT_S4			20
+
+/*
+ * OST IR Sensor K/D/O/KL values
+ */
+#define OST_IR_K_MSB        		0x00	// Modify this value by project
+#define OST_IR_K_LSB        		0x80	// Modify this value by project
+#define OST_IR_D_MSB        		0x81	// Modify this value by project
+#define OST_IR_D_LSB        		0x2C	// Modify this value by project
+
+#define OST_IR_O_MSB				0x01	// Modify this value by project
+#define OST_IR_O_LSB				0x00	// Modify this value by project
+#define OST_IR_KL_MSB				0x00	// Modify this value by project
+#define OST_IR_KL_LSB				0x60	// Modify this value by project
 
 /*
  * HP battery level setting
  */
-#define HP_Low_battery_level        	8
-#define HP_Reserve_battery_level    	6
-#define HP_Critical_battery_level   	3
+#define HP_Low_battery_level        8
+#define HP_Reserve_battery_level    6
+#define HP_Critical_battery_level   3
 
 
 extern UINT16 SetupHwVcLimit(void);

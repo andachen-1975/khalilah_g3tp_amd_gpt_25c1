@@ -68,15 +68,7 @@
 #define OST_IR_FW_VER_D1			0x2F
 #define OST_IR_FW_VER_D2			0x02	// 01: T62 02: T63
 
-#define OST_IR_K_MSB        		0x00	// Modify this value by project
-#define OST_IR_K_LSB        		0x80	// Modify this value by project
-#define OST_IR_D_MSB        		0x81	// Modify this value by project
-#define OST_IR_D_LSB        		0x2C	// Modify this value by project
-
-#define OST_IR_O_MSB				0x01	// Modify this value by project
-#define OST_IR_O_LSB				0x00	// Modify this value by project
-#define OST_IR_KL_MSB				0x00	// Modify this value by project
-#define OST_IR_KL_LSB				0x60	// Modify this value by project
+/* Move OST IR sensor K/D/O/KL values to oem_board.h of each project */
 
 typedef struct ThermalInitTablt
 {

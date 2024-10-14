@@ -1753,7 +1753,7 @@ void Hook_CA_MsUuidF56(void)
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 		/* 4. Turn off Touchpad disable LED */
 		TP_LED_OFF();
-#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3TR))
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
 #if (TYPEC_PD_TYPE)
 		/* Khalilah Projects need follow common spec blink in MS function #5 */
 		oem_pd_S0ToS3();
@@ -1976,7 +1976,8 @@ void Hook_51_HP_BHM(void)
 	if (IS_MASK_SET(u8OGH_STATUS, hp_bhm_en))
 	{
 		u8BAT1_RSOC_Chg_HiLimit = 80;
-		u8BAT1_RSOC_Chg_LoLimit = 76;
+		//u8BAT1_RSOC_Chg_LoLimit = 76;
+		u8BAT1_RSOC_Chg_LoLimit = 80;		// For HP request
 		/*
 				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 				{

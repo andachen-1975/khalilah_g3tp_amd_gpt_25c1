@@ -17,10 +17,11 @@
  * Project Setting
  */
 
-#define OMEN_G3TP					0x80	/* AMD Krackan G3TP and G3TQ */
-#define OMEN_G3TR					0x81	/* AMD Strix Point G3TR */
+#define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
+#define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -221,6 +222,7 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 
+	#define SUPPORT_BIOS_ROM_32MB		FALSE
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20
@@ -382,7 +384,6 @@
 //#define HP_BLT_LCAP_DEBUG					/* When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
-#define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				TRUE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #define HP_LID_AUTO_WAKE_24C2
@@ -528,28 +529,23 @@
 	#define HP_ALT_MODE_SUPPORT				TRUE	// True : Support Hook Dock via HP ALT Mode only power led is valided
 
 	#if (TYPEC_PD_TYPE & IFX_PD)
-		#define TYPEC_PD_GET_DP_STATUS			TRUE
+		#define TYPEC_PD_GET_DP_STATUS		TRUE
 	#else
-		#define TYPEC_PD_GET_DP_STATUS			FALSE
+		#define TYPEC_PD_GET_DP_STATUS		FALSE
 	#endif
 
 	#if (HP_ALT_MODE_SUPPORT)
-		#define S3_PWRLED_BREATH_SUPPORT		TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
-
-		#ifdef HP_CONNECTEDSTANDBY
-			#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-		#else
-			#define HP_S3_PWRLED_DIM				TRUE	//
-		#endif /*HP_CONNECTEDSTANDBY*/
+		#define S3_PWRLED_BREATH_SUPPORT	TRUE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define HP_S3_PWRLED_DIM			TRUE	//
 	#else
-		#define HP_S3_PWRLED_DIM				FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
-		#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define S3_PWRLED_BREATH_SUPPORT	FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
+		#define HP_S3_PWRLED_DIM			FALSE	// Ture: Support S3 power led for Hook Dock via HP ALT Mode
 	#endif
 
 	#if (TYPEC_PD_TYPE & RTK_PD)
-		#define RTK_PD_GETVDO_WA				TRUE
+		#define RTK_PD_GETVDO_WA			TRUE
 	#else
-		#define RTK_PD_GETVDO_WA				FALSE
+		#define RTK_PD_GETVDO_WA			FALSE
 	#endif
 
 #else
@@ -573,31 +569,46 @@
 #endif
 
 #if(TYPEC_PD_TYPE & TI_PD)
-	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
+	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS		    FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         TRUE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			TRUE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE    	//
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
+	#define SUPPORT_PD_HEADER			FALSE
+	#define SUPPORT_PD_BC12				FALSE
 	#define TI_65988_SET_PDR_WA         FALSE
-	#define Sup_SRDY_Retry				FALSE
-	#define Sup_EPR_Change				FALSE		// True : Support change EPR to SPR on S5, for reduce power.
+	#define SUPPORT_SINK_READY			FALSE
+	#define SUPPORT_SRDY_RETRY			FALSE
+	#define SUPPORT_EPR_CHANGE			FALSE		// True : Support change EPR to SPR on S5, for reduce power.
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
+	#define SUPPORT_TI_6699x			FALSE
+	#define PD_ONE_CHIP_ONE_PORT		FALSE
 
 #endif
 

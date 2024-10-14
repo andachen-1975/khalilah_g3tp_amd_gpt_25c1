@@ -369,11 +369,11 @@ void OEM_Update_PD_Check(void)
 {
 	if (SPIBuffer[ECLOG_PD_IC_UPDATE] == 0x01)
 	{
-		SET_MASK(u8POWER_FLAG3,pd_fw_update); 	/* 1: PD IC FW need to update */
+		SET_MASK(u8POWER_FLAG3, pd_fw_update);		/* 1: PD IC FW need to update */
 	}
 	else
 	{
-		CLEAR_MASK(u8POWER_FLAG3,pd_fw_update);  	/* 0: PD IC FW don't need to update */
+		CLEAR_MASK(u8POWER_FLAG3, pd_fw_update);	/* 0: PD IC FW don't need to update */
 	}
 
 	/* check Top Swap flag was be set or not!! */
@@ -563,6 +563,140 @@ void OEM_ShutDownCauseUpdate(void)
 }
 #endif /*(EC_ROM_LOG_SHUTDOWN_CODE)*/
 
+#if (SUPPORT_PD_HEADER)
+#if (PROJECT_PLATFORM == G3TA_RPL_HR)
+	/* For PD_IC_1 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD0_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD0_R1_RMT_Addr			0x006A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD0_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD0_R0_RMT_Addr			0x006AC000
+
+	/* For PD_IC_2 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD1_R1_Normal_Addr		0x007A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD1_R1_RMT_Addr			0x006A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD1_R0_Normal_Addr		0x007AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD1_R0_RMT_Addr			0x006AC000
+#elif (PROJECT_PLATFORM == G3TC_RPL_HXR)
+	/* For PD_IC_1 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD0_R1_Normal_Addr		0x006A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD0_R1_RMT_Addr			0x005A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD0_R0_Normal_Addr		0x006AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD0_R0_RMT_Addr			0x005AC000
+
+	/* For PD_IC_2 */
+	/* ------ Region 1 : Normal ------ */
+	#define PD1_R1_Normal_Addr		0x006A8000		/* HP_DUMPROM_PD_FIRMWARE_BIOS_BINDING_OFFSET */
+
+	/* ------ Region 1 : RMT --------- */
+	#define PD1_R1_RMT_Addr			0x005A8000
+
+	/* ------ Region 0 : Normal ------ */
+	#define PD1_R0_Normal_Addr		0x006AC000		/* HP_DUMPROM_PD_FIRMWARE_UPDATE_OFFSET */
+
+	/* ------ Region 0 : RMT --------- */
+	#define PD1_R0_RMT_Addr			0x005AC000
+#endif
+
+#define PD_Sign_Size			8
+#define PD_FW_Size_offset		0x10
+#define PD_FW_bin_offset		0x80
+
+const UINT8 PD_Signature[PD_Sign_Size] = 		/* For PD Header */
+{
+	'$', '_', 'P', 'D', 'F', 'W', '_', '$'
+};
+
+const UINT32 aPD0_Addr[] =
+{
+	PD0_R1_Normal_Addr,		/* R1 Normal	*/
+	PD0_R0_Normal_Addr,		/* R0 Normal	*/
+	PD0_R1_RMT_Addr,		/* R1 RMT		*/
+	PD0_R0_RMT_Addr,		/* R0 RMT		*/
+};
+
+const UINT32 aPD1_Addr[] =
+{
+	PD1_R1_Normal_Addr,		/* R1 Normal	*/
+	PD1_R0_Normal_Addr,		/* R0 Normal	*/
+	PD1_R1_RMT_Addr,		/* R1 RMT		*/
+	PD1_R0_RMT_Addr,		/* R0 RMT		*/
+};
+
+UINT8 Oem_Search_PD_Header(UINT8 Port_Num)
+{
+	UINT8 i, j;
+	UINT8 u8Temp, u8TblSize;
+	UINT8 findit = 0;
+	const UINT32 *ssPD_Addr;
+	Mirror_SPILink();
+	DelayXms(50);
+	Do_SPI_Read_ID();
+
+	if (Port_Num == 0)
+	{
+		u8TblSize = sizeof(aPD0_Addr)/sizeof(UINT32);
+		ssPD_Addr = &aPD0_Addr[0];
+	}
+	else
+	{
+		u8TblSize = sizeof(aPD1_Addr)/sizeof(UINT32);
+		ssPD_Addr = &aPD1_Addr[0];
+	}
+
+	for (u8Temp = 0; u8Temp < u8TblSize; u8Temp++)
+	{
+		Do_SPI_Read_256Bytes(SPIBuffer, ssPD_Addr[u8Temp]);
+		i = 0;
+
+		for (j = 0; j < PD_Sign_Size; j++)
+		{
+			{
+				if (PD_Signature[j] != SPIBuffer[j])
+				{
+					i++;
+				}
+			}
+		}
+
+		if (i == 0)
+		{
+			findit = 1;
+			u32PDROM_Addr = ssPD_Addr[u8Temp] + PD_FW_bin_offset;
+			u32PDROM_Size = 0;
+			u32PDROM_Size = (UINT32)(SPIBuffer[PD_FW_Size_offset + 3] << 24);
+			u32PDROM_Size |= (UINT32)(SPIBuffer[PD_FW_Size_offset + 2] << 16);
+			u32PDROM_Size |= (UINT32)(SPIBuffer[PD_FW_Size_offset + 1] << 8);
+			u32PDROM_Size |= (UINT32)(SPIBuffer[PD_FW_Size_offset]);
+			break;
+		}
+	}
+
+	Mirror_SPITriState();
+	return findit;
+}
+#endif
+
 /*
  *
  */
@@ -713,7 +847,7 @@ UINT8 CheckBatteryChanged(void)
 {
 	int i=0;
 
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_factory_mode)
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
 			&& (IS_MASK_SET(u8BAT1_STATUS,bat_in)
 				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)))
 	{

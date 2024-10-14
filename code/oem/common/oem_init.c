@@ -393,16 +393,16 @@ void OemFWInitialize(void)
 		ReloadBramShutdownCode();
 #if (HP_PWRBTN_RESET_RTC)
 
-		if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
-			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE))
+			BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+		}
+		else if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		{
+			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_SET_SIGNATURE))
 			{
 				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_CLR_SIGNATURE;
-				SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
-			}
-			else
-			{
-				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+				SET_MASK(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET);
 			}
 		}
 
@@ -439,7 +439,7 @@ void OemFWInitialize(void)
 	 * When BIOS update not complete, the symbol not clear and EC need
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
-#if (PROJECT_PLATFORM == OMEN_ARL)
+#if (SUPPORT_BIOS_ROM_32MB)
 
 	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
 #else
@@ -459,7 +459,7 @@ void OemFWInitialize(void)
 	u8BAT1_RSOC_L = 0;
 	bRWSMBus(SmBat_Ch, SMbusRB, SmBat_Addr, C_RSOC,&u8BAT1_RSOC_L, 0);
 
-	if ((u8BAT1_RSOC_L>10) && (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut))
+	if ((u8BAT1_RSOC_L>10) && ((u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut) || (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)))
 	{
 		SET_MASK(u8BAT1_MISC,bat1_force_dischg);
 		SET_MASK(u8BAT1_MISC,pcu_mode_enter);
@@ -706,7 +706,19 @@ void CheckResetSource(void)
 		/*
 		 * EC reset source is power button timeout
 		 */
+#if (HP_PWRBTN_RESET_RTC)
+		if (BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_CLR_SIGNATURE)
+		{
+			ShutdownCauseFIFO(SC_ExtWatchDog_by_PWR_BTN);  /* setup shutdown case */
+		}
+		else
+		{
+			ShutdownCauseFIFO(SC_ECPWRSWTimeOut);	/* setup shutdown case */
+		}
+
+#else
 		ShutdownCauseFIFO(SC_ECPWRSWTimeOut);   	/* setup shutdown case */
+#endif
 #if (HP_TWO_STEPS_RESET_TIMER)
 		u8HP_2nd_Reset_Time_Flag = 0;
 		SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);

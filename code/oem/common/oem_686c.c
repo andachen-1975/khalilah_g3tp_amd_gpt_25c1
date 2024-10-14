@@ -1096,7 +1096,7 @@ void PM2_Cmd_9E(void)
 /*
  * Command 9FH : Store PD update in EC ROM log
  */
-void PM2_Cmd_9F(void)
+void PM2_Cmd_9F(void)		// NEED TO CHECK 0613
 {
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(0x9F);
@@ -1538,12 +1538,12 @@ void PM2_Cmd_B7Data(void)
 		if (PM2Data[0])
 		{
 			GC6_MS_EN_ON();
-			CLEAR_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
+			CLEAR_MASK(u8SYSTEM_FLAG1,uma_only_mode);
 		}
 		else
 		{
 			GC6_MS_EN_OFF();
-			SET_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
+			SET_MASK(u8SYSTEM_FLAG1,uma_only_mode);
 		}
 	}
 

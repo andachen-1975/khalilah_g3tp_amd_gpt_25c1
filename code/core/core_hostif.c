@@ -726,6 +726,12 @@ BYTE translate_to_pc(BYTE data_word, BYTE break_prefix_flag)
  */
 const CBYTE Core_initsio_table[]=
 {
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	/* Configure and Enable Serial Port #1 01h(UART1) */
+	0x07,0x01,  	/* Select Logical Device 01h(UART1) */
+	0x30,0x01,  	/* Enable Logical Device 01h(UART1) */
+#endif
+
 	/* Configure and Enable Logical Device 06h(KBD) */
 	0x07,0x06,		/* Select Logical Device 06h(KBD) */
 	0x70,0x01,		/* Set IRQ=01h for Logical Device 06h(KBD) */

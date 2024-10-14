@@ -117,6 +117,7 @@
 #define System_100W				0x04	/* System suitable power for X3x series */
 #define System_135W				0x05	/* System suitable power for X3x series */
 #define System_140W				0x05	/* System suitable power for X3x series */
+#define System_150W				0x06
 #define System_230W				0x09	/* System suitable power for X3x series */
 #define X3x_System200W			0x08	/* System suitable power for X3x series */
 #define X3x_System280W			0x0B	/* System suitable power for X3x series */

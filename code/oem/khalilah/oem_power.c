@@ -438,7 +438,7 @@ UINT8 PF_MAINON_ON(void)
 	LAN_RST_OFF();
 	TPM_S0I3_OFF();
 
-	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode)
+	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode)
 			|| (u8System_Pwr_State == SYSTEM_S3_S0))
 	{
 		GC6_MS_EN_ON();			/* GC6 Enable */
@@ -1382,9 +1382,6 @@ const sPowerSEQ  asPowerSEQDS5S5[]=
  */
 void OEM_SX_S0CommVar(void)
 {
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-	UINT8 u8_pd_port;
-#endif
 	u8System_Sta_Step = 0x00;
 	SET_MASK(u8POWER_FLAG1,power_on);
 #ifdef AMD_MODERN_STANDBY_S3
@@ -1543,17 +1540,6 @@ void OEM_SX_S0CommVar(void)
 	u8KBLed_Timer = 0;
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
-#if ((TYPEC_PD_TYPE & TI_PD) && Support_HP_ALT_MODE)
-
-	if (System_Pd_type == TI_PD)
-	{
-		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
-		{
-			Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S0);
-		}
-	}
-
-#endif
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
@@ -1973,7 +1959,7 @@ UINT8 S0_S5Variable(void)
 		}
 	}
 
-	CLEAR_MASK(u8SYSTEM_FLAG1,gc6_pwroff_in_uma_mode);
+	CLEAR_MASK(u8SYSTEM_FLAG1,uma_only_mode);
 #ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 #endif
@@ -4353,7 +4339,7 @@ void UnexpectedShutdown_wD(void)		// [CHECKED]
 
 
 /*
-#if (Support_HP_ALT_MODE && !(Support_PD_Charger))
+#if (HP_ALT_MODE_SUPPORT && !(Support_PD_Charger))
 void Enable_WakeFromG1(void)
 {
 	SET_MASK(WUESR12, BIT4);    // Write clear for WU116

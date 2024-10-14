@@ -210,9 +210,11 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 #endif
 	CheckACINPowerOn();
-#if (Sup_SRDY_Retry)
-	PD_SRDY_Retry[0] = 5;
-	PD_SRDY_Retry[1] = 5;
+#if (SUPPORT_SRDY_RETRY)
+	TI_SRDY_Retry_Cnt[0] = Default_SDRY_Retry_Cnt;
+#if (PD_PortAll >= 2)
+	TI_SRDY_Retry_Cnt[1] = Default_SDRY_Retry_Cnt;
+#endif
 #endif
 }
 
@@ -335,9 +337,11 @@ void ConfigACOut(void)
 #if (nVidia_DBDC_SUPPORT)
 	GpuDynamicBoostEvent();
 #endif
-#if (Sup_SRDY_Retry)
-	PD_SRDY_Retry[0] = 5;
-	PD_SRDY_Retry[1] = 5;
+#if (SUPPORT_SRDY_RETRY)
+	TI_SRDY_Retry_Cnt[0] = Default_SDRY_Retry_Cnt;
+#if (PD_PortAll >= 2)
+	TI_SRDY_Retry_Cnt[1] = Default_SDRY_Retry_Cnt;
+#endif
 #endif
 }
 
@@ -831,6 +835,30 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				break;
 
+			case (System_150W):
+				if (u16Barrel_Watt >= (65*2))
+				{
+					return 0;
+				}
+				else
+				{
+					return 1;
+				}
+
+				break;
+
+			case (System_230W):
+				if (u16Barrel_Watt >= (135*2))
+				{
+					return 0;
+				}
+				else
+				{
+					return 1;
+				}
+
+				break;
+
 			default:
 				break;
 			}
@@ -845,14 +873,14 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 	for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 	{
-		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PortEnable))
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, Pd_PowerSource))
 		{
 			if (SystemIsS0)
 			{
 				switch (u8SUITABLE_ADAPTER_ID)
 				{
 				case (System_45W):
-					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (25*2)))
+					if (u16PD_SysWatt >= (25*2))
 					{
 						return 0;
 					}
@@ -864,7 +892,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_65W):
-					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+					if (u16PD_SysWatt >= (45*2))
 					{
 						return 0;
 					}
@@ -875,9 +903,9 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 					break;
 
-				case (System_100W):
 				case (System_90W):
-					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+				case (System_100W):
+					if (u16PD_SysWatt >= (45*2))
 					{
 						return 0;
 					}
@@ -886,6 +914,30 @@ UINT8 CheckSystemAdpTooSmall(void)
 						return 1;
 					}
 
+					break;
+
+				case (System_150W):
+					if (u16PD_SysWatt >= (65*2))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
+				case (System_230W):
+					if (u16PD_SysWatt >= (90*2))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+				
 					break;
 
 				default:
@@ -898,11 +950,13 @@ UINT8 CheckSystemAdpTooSmall(void)
 			{
 				switch (u8SUITABLE_ADAPTER_ID)
 				{
-				case (System_100W):
-				case (System_90W):
-				case (System_65W):
 				case (System_45W):
-					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (15*2)))
+				case (System_65W):
+				case (System_90W):
+				case (System_100W):
+				case (System_150W):
+				case (System_230W):
+					if (u16PD_SysWatt >= (15*2))
 					{
 						return 0;
 					}

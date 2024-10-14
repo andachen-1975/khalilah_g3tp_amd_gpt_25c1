@@ -96,7 +96,17 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 	 */
 #if (HP_INTEL_FAN_POLICY_25C1)
 
-	if (u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
+	if ((u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
+			/*
+			 * modified for may enter Doze when EC WRST
+			 */
+			&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+			&& ((u16Target_RPM1 == 0) && (u8Fan1_Value == 0))
+			&& ((u16Target_RPM2 == 0) && (u8Fan2_Value == 0))
+#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
+			&& (!u8IR_Debounce2)
+#endif
+			&& IS_MASK_CLEAR(u8BAT1_STATUS, bat_low))
 #else
 	if ((u8HOST_CS_FLAG && u8CS_INTERNAL_FLAG)
 			/*
@@ -649,10 +659,6 @@ void ECPowerDownEnableExternalTimer3(void)
  */
 void CS_User_Absent(void)
 {
-#if (HP_ALT_MODE_SUPPORT)
-	UINT8 u8_pd_port;
-#endif
-
 	if (SystemIsS0)
 	{
 		switch (u8CS_ABSENT_STATUS)
@@ -703,6 +709,7 @@ void CS_User_Absent(void)
 #endif
 #endif
 				u8CS_ABSENT_STATUS = 0x01;
+				u16CS_Wait_Thermal_Ready = 600;		/* Delay 3s for wait thermal table ready */
 #if (HP_INTEL_FAN_POLICY_25C1)
 #if (HP_GAMING_MODEL)
 				HpOghInit();
@@ -738,25 +745,6 @@ void CS_User_Absent(void)
 				/* Always dimming due to LED outside of keyboard */
 				LED_DimmingMode_Enable();
 #endif
-#if (HP_ALT_MODE_SUPPORT)
-
-				for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
-				{
-					PD_HPAltModeHandler(u8_pd_port);
-				}
-
-#if (TYPEC_PD_TYPE & TI_PD)
-
-				if (System_Pd_type == TI_PD)
-				{
-					for (u8_pd_port=0; u8_pd_port<PD_PortAll; u8_pd_port++)
-					{
-						Hook_SyncPWRLED_Status(u8_pd_port,HOOK_at_S3);
-					}
-				}
-
-#endif
-#endif
 #if (TYPEC_PD_SUPPORT)
 				oem_pd_S0ToS0iX();
 #endif
@@ -765,24 +753,20 @@ void CS_User_Absent(void)
 			break;
 
 		case 0x01:
+			if (u16CS_Wait_Thermal_Ready)
+			{
+				if (--u16CS_Wait_Thermal_Ready)
+				{
+					return;
+				}
+			}
 
 			/*
 			 * User Absent
 			 */
 			if (u8HOST_CS_FLAG)
 			{
-#if (HP_INTEL_FAN_POLICY_25C1)
-
-				if ((u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
-						&& IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
-						&& ((u16Target_RPM1 == 0) && (u16Target_RPM2 == 0))
-#if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
-						&& (!u8IR_Debounce2)
-#endif
-						&& IS_MASK_CLEAR(u8BAT1_STATUS, bat_low))
-#else
 				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
-#endif
 				{
 					u8CS_INTERNAL_FLAG = TRUE;
 					u8CS_ABSENT_STATUS = 0x02;

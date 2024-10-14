@@ -84,7 +84,7 @@ UINT8 PD_GetPowerPath(UINT8 Port_Num)
 /*
  * Set Power Disable
  */
-UINT8 PD_SetPowerDisable(UINT8 Port_Num)
+UINT8 PD_SetPowerDisable(UINT8 Port_Num)		// NEED TO CHECK 0521
 {
 	UINT8 power_disable = FALSE;
 
@@ -120,7 +120,7 @@ UINT8 PD_SetPowerDisable(UINT8 Port_Num)
 /*
  * Set Power Enable
  */
-UINT8 PD_SetPowerEnable(UINT8 Port_Num)
+UINT8 PD_SetPowerEnable(UINT8 Port_Num)		// NEED TO CHECK 0521
 {
 	UINT8 power_enable = FALSE;
 
@@ -141,7 +141,57 @@ UINT8 PD_SetPowerEnable(UINT8 Port_Num)
 #if (TYPEC_PD_TYPE & TI_PD)
 
 	case TI_PD :
+#if 0 // 1
 		power_enable = TiPDSetPowerEnable(Port_Num);
+#else
+
+		if (TiPDSetPowerEnable(Port_Num))
+		{
+#if (Support_PD_pwr_switch_DelayNew)
+			PwrSourceDebounce = T_MultPowerSwap_DEBOUNCE; // times base 10ms
+#endif
+#if (SUPPORT_SRDY_RETRY)
+			TI_SetPwrRdy_WA[Port_Num] = 0;
+#endif
+#if 0 // (SUPPORT_SINK_READY)
+
+			//Port 1 need learning mode setting,avoid PD internal MOS damage.
+			//port 2 is EPR port,no need
+			if (Port_Num == PD_Port1)
+			{
+				if (IS_MASK_CLEAR(learn_mode_status, pd_chger_start_learn_cnt))
+				{
+					if (IS_MASK_SET(INPUT_OPTION1_HI,BIT4)) //DC mode.
+					{
+						SET_MASK(learn_mode_status, pd_chger_start_learn_cnt);
+						learn_mode_cnt=0;
+						EnableConfigSmartCharger();
+					}
+					else
+					{
+						learn_mode_cnt=0;
+						CLEAR_MASK(learn_mode_status, pd_chger_start_learn_cnt);
+						SET_MASK(learn_mode_status,pd_chger_stop_learn+pd_chger_start_learn_done);
+					}
+				}
+			}
+
+			if (Port_Num==PD_Port2)
+			{
+				learn_mode_cnt=0;
+				CLEAR_MASK(learn_mode_status, pd_chger_start_learn_cnt);
+				SET_MASK(learn_mode_status,pd_chger_stop_learn+pd_chger_start_learn_done);
+			}
+
+#endif
+			power_enable = TRUE;
+		}
+		else
+		{
+			power_enable = FALSE;
+		}
+
+#endif
 		break;
 #endif
 	}
@@ -252,7 +302,7 @@ void UcsiRun(void)
 {
 	switch (System_Pd_type)
 	{
-#if 0 // (TYPEC_PD_TYPE & RTK_PD) it's has call RtkUcsiRun in 1ms.
+#if 0	/* (TYPEC_PD_TYPE & RTK_PD) it's has call RtkUcsiRun in 1ms. */
 
 	case RTK_PD :
 		RtkUcsiRun();
@@ -363,7 +413,7 @@ void oem_pd_10ms_A(void)
  */
 void oem_pd_10ms_B(void)
 {
-#if ((UCSI_SUPPORT) && (TYPEC_PD_TYPE != RTK_PD))
+#if (UCSI_SUPPORT)
 	UcsiRun();
 #endif
 }
@@ -436,13 +486,13 @@ void oem_pd_500ms_A(void)
 		 * PD workround : The PD interrupt will keep low, causing the SUSC/B
 		 * signal of the PCH to not be sent
 		 */
-		if (IS_MASK_SET(u8SYS_WAKE_SOURCE,pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
+		if (IS_MASK_SET(u8SYS_WAKE_SOURCE, pwrbtn_wake) && (IS_MASK_SET(PD1_FAStatus, PORT_PARTNER_CONN_STATUS)))
 		{
 			if (!Read_SUSB())
 			{
 				u8PD_RST_Count2++;
 
-				if (u8PD_RST_Count2>=4)
+				if (u8PD_RST_Count2 >= 4)
 				{
 					PD_Reset_CMD();
 					DelayXms(50);
@@ -523,9 +573,12 @@ void oem_pd_1Sec_A(void)
 {
 #if (TYPEC_PD_TYPE & TI_PD)
 
-	if (u8PDSwitch_LED_DelayTimer != 0)
+	if (System_Pd_type == TI_PD)
 	{
-		u8PDSwitch_LED_DelayTimer--;
+		if (u8PDSwitch_LED_DelayTimer != 0)
+		{
+			u8PDSwitch_LED_DelayTimer--;
+		}
 	}
 
 #endif
@@ -574,11 +627,17 @@ UINT8 Is_Pd_Int_Active(void)
 {
 	UINT8 ret = 0;
 
-	if (IS_PD1_IRQ_ASSERT()) { ret = 0x01; }
+	if (IS_PD1_IRQ_ASSERT())
+	{
+		ret = 0x01;
+	}
 
 #if (PD_PortAll > 1)
 
-	if (IS_PD2_IRQ_ASSERT()) { ret = 0x01; }
+	if (IS_PD2_IRQ_ASSERT())
+	{
+		ret = 0x01;
+	}
 
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)
@@ -598,7 +657,7 @@ UINT8 Is_Pd_Int_Active(void)
 /*
  *
  */
-UINT8 Is_Pd_Processing(UINT8 portID)
+UINT8 Is_Pd_Processing(UINT8 portID)		// NEED TO CHECK 0521
 {
 	UINT8 in_process = 0;
 
@@ -651,11 +710,24 @@ void oem_pd_power_on_init(void)
 #endif
 	}
 }
+
 /*
  * setup power state from shutdown (S5) to system on (S0)
  */
 void oem_pd_S5ToS0(void)
 {
+#if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
+	UINT8 u8_pd_port;
+
+	if (System_Pd_type == TI_PD)
+	{
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S0);
+		}
+	}
+
+#endif
 #if 0 //(TYPEC_PD_TYPE & RTK_PD) // RTK PD WA
 	UINT8 u8_pd_port;
 
@@ -672,10 +744,10 @@ void oem_pd_S5ToS0(void)
 	}
 
 #endif
-#if (Sup_EPR_Change)
+#if (SUPPORT_EPR_CHANGE)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
-#endif //(Sup_EPR_Change)
+#endif
 #if (TYPEC_PD_TYPE & RTK_PD)
 
 	if (System_Pd_type == RTK_PD)
@@ -691,6 +763,18 @@ void oem_pd_S5ToS0(void)
  */
 void oem_pd_S3ToS0(void)
 {
+#if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
+	UINT8 u8_pd_port;
+
+	if (System_Pd_type == TI_PD)
+	{
+		for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
+		{
+			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S0);
+		}
+	}
+
+#endif
 #if (TYPEC_PD_TYPE & RTK_PD)
 
 	if (System_Pd_type == RTK_PD)
@@ -704,10 +788,10 @@ void oem_pd_S3ToS0(void)
 /*
  * setup power state from system on (S0) to shutdown (S5)
  */
-void oem_pd_S0ToS5(void)
+void oem_pd_S0ToS5(void)	// NEED TO CHECK 0521
 {
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
-	UINT8 u8_pd_port = 0;
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == TI_PD)
 	{
@@ -718,10 +802,10 @@ void oem_pd_S0ToS5(void)
 	}
 
 #endif
-#if (Sup_EPR_Change)
+#if (SUPPORT_EPR_CHANGE)
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR);
 	SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
-#endif //(Sup_EPR_Change)
+#endif
 #if (TYPEC_PD_TYPE & RTK_PD)
 
 	if (System_Pd_type == RTK_PD)
@@ -739,7 +823,7 @@ void oem_pd_S0ToS5(void)
 void oem_pd_S0ToS3(void)
 {
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT && HP_S3_PWRLED_DIM)
-	UINT8 u8_pd_port = 0;
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == TI_PD)
 	{
@@ -766,7 +850,7 @@ void oem_pd_S0ToS3(void)
 void oem_pd_S0ToS0iX(void)
 {
 #if(HP_ALT_MODE_SUPPORT)
-	UINT8 u8_pd_port=0;
+	UINT8 u8_pd_port;
 
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
@@ -792,8 +876,8 @@ void oem_pd_S0ToS0iX(void)
  */
 void oem_pd_S0iXToS0(void)
 {
-#if (HP_ALT_MODE_SUPPORT && (TYPEC_PD_TYPE & TI_PD))
-	UINT8 u8_pd_port=0;
+#if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == TI_PD)
 	{
@@ -809,7 +893,7 @@ void oem_pd_S0iXToS0(void)
 void oem_pd_SXToS0(void)
 {
 #if (TYPEC_PD_TYPE & TI_PD)
-	int u8_pd_port;
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == TI_PD)
 	{
@@ -826,13 +910,14 @@ void oem_pd_SXToS0(void)
 void oem_pd_S0ToSX(void)
 {
 #if (TYPEC_PD_TYPE & TI_PD)
+	UINT8 u8_pd_port;
 
 	if (System_Pd_type == TI_PD)
 	{
-		TiCheck_PD_BC12(PD_Port1);
-#if (PD_PortAll >= 2)
-		TiCheck_PD_BC12(PD_Port2);
-#endif
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			TiCheck_PD_BC12(u8_pd_port);
+		}
 	}
 
 	TiSetSystemStatusToPD();

@@ -1095,17 +1095,13 @@ void special_code(BYTE code_byte, BYTE event)
 {
 	const CBYTE key126_normal_mk[] = {0xE1,0x14,0x77,0xE1,0xF0,0x14,0xF0,0x77,0x00};
 	const CBYTE key126_ctrl_mk[]   = {0xE0,0x7E,0xE0,0xF0,0x7E,0x00};
-#if (HP_US3_KB_SUPPORT)
 	const CBYTE Special_BZ_Key_mk[]= {0x59,0x61,0xF0,0x61,0xF0,0x59,0x00};		/* LSHFIT + Key45 */
 	const CBYTE R_ALT_Break_Key[]  = {0xE0,0xF0,0x11,0x00};
 	const CBYTE R_ALT_Make_Key[]   = {0xE0,0x11,0x00};
-#endif
 
 	/* Print Scr */
 	if (code_byte == 3)
 	{
-#if (HP_US3_KB_SUPPORT)
-
 		if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
 		{
 			if (check_keyscan_buffer_enough())
@@ -1117,8 +1113,6 @@ void special_code(BYTE code_byte, BYTE event)
 				Buffer_String(R_ALT_Make_Key);
 			}
 		}
-
-#endif
 	}
 	else if (code_byte == 2)
 	{
@@ -1336,7 +1330,6 @@ void control_effect_e0(BYTE state, BYTE event)
 		if (state & RAlt)
 		{
 			e0_prefix_code(0x11, event);
-#if (HP_US3_KB_SUPPORT)
 
 			if (event == MAKE_EVENT)
 			{
@@ -1349,8 +1342,6 @@ void control_effect_e0(BYTE state, BYTE event)
 			{
 				CLEAR_MASK(uControl_Flag, CTRLB_RALT);
 			}
-
-#endif
 
 			if (event == MAKE_EVENT)
 			{

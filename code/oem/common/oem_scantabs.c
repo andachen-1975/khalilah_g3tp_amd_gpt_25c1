@@ -103,7 +103,6 @@ const UINT8 Keyboard_US6_Tables[] =
 	0x16,0x00,0x00,0x89,0x00,0x1E,0x26,0x25,0xE6,0x98,0x99,0xE7,0x2E,0x34,0x1A,0x21,
 };
 
-#if (HP_US3_KB_SUPPORT)
 const UINT8 Keyboard_BZ_Tables[] =
 {
 	//  Scanner Table 1
@@ -119,7 +118,6 @@ const UINT8 Keyboard_BZ_Tables[] =
 	0x00,0x00,0x00,0x00,0x8A,0x8E,0x67,0x69,0x72,0x70,0x71,0x64,0x13,0x51,0x84,0x4A,
 	0x16,0x00,0x00,0x89,0x00,0x1E,0x26,0x25,0xE6,0x98,0x99,0xE7,0x2E,0x34,0x1A,0x21,
 };
-#endif
 
 /**
 	 MY16  MY17
@@ -158,26 +156,11 @@ const UINT8 Ext_Keyboard_Tables[] =
 	0xE9,0xED,/*e*/0x24,
 	0xEA,0x7C,/*r*/0x2D,
 	0x7D,0x7B,/*a*/0x1C,
-	0x00,0x79,/*s*/0x1B,
-	0x7A,0x81,/*d*/0x23,
-	0x2A,0x29,/*f*/0x2B,
-};
-
-#if (HP_US3_KB_SUPPORT)
-const UINT8 Ext_Keyboard_BZ_Tables[] =
-{
-	//16   17   18          // 19X8 Scan Table
-	0xB7,0xB8,/*q*/0x15,
-	0x00,0x77,/*w*/0x1D,
-	0xE9,0xED,/*e*/0x24,
-	0xEA,0x7C,/*r*/0x2D,
-	0x7D,0x7B,/*a*/0x1C,
 	//	0x00,0x79,/*s*/0x1B,
 	0x00,0xF6,/*s*/0x1B,
 	0x7A,0x81,/*d*/0x23,
 	0x2A,0x29,/*f*/0x2B,
 };
-#endif
 
 //-----------------------------------------------------------------
 // The function of checking boot hotkey
@@ -1223,7 +1206,6 @@ void HotKey_Fn_Insert(UINT8 event)
 {
 }
 
-#if (HP_US3_KB_SUPPORT)
 void HotKey_Fn_Key45(UINT8 event)
 {
 	if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
@@ -1244,7 +1226,6 @@ void HotKey_Fn_Key45(UINT8 event)
 		}
 	}
 }
-#endif
 
 void HotKey_Key53(BYTE event)
 {
@@ -1337,13 +1318,11 @@ void HotKey_Fn_L(BYTE event)
 	case KB_US5_Europe : 		/* EMEA UK keyboard with Copilot (US5) */
 		simple_code(0x61,event);
 		break;
-#if (HP_US3_KB_SUPPORT)
 
 	case KB_US3_BRZL :			/* BZRL keyboard (US3) */
 	case KB_US7_Brazil :		/* BZRL keyboard with Copilot (US7) */
 		simple_code(0x4A,event);
 		break;
-#endif
 
 	default:					/* L Key */
 		simple_code(0x4B,event);
@@ -1409,6 +1388,26 @@ void HotKey_RATL(BYTE event)
 }
 
 //----------------------------------------------------------------------------
+// The function of Keypad + for BZ keyboard
+//----------------------------------------------------------------------------
+void HotKey_Keypad_Plus(BYTE event)
+{
+	switch (u8KB_ID)
+	{
+	/* Brazilian Keypad . */
+	case KB_US3_BRZL:		/* BZRL keyboard (US3) */
+	case KB_US7_Brazil:		/* BZRL keyboard with Copilot (US7) */
+		simple_code(0x6D, event);
+		break;
+
+	/* Keypad + */
+	default:
+		simple_code(0x79,event);
+		break;
+	}
+}
+
+//----------------------------------------------------------------------------
 // The function of OMEN Key
 //----------------------------------------------------------------------------
 void HotKey_Fn_OMEN(BYTE event)
@@ -1464,15 +1463,14 @@ const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 	HotKey_Fn_Insert,	// Fn + Insert		[E4]
 	HotKey_Fn_OMEN,	    // OGH Key          [E5] (Inform OMEN command)
 	Calculator, 		// Calculator		[E6] (Calculator)
-#if (HP_US3_KB_SUPPORT)
 	HotKey_Fn_Key45,	// Key45			[E7]
-#endif
 	HotKey_Copilot,		// Copilot          [E8]
 	HotKey_Fn_L,       	// Fn + L           [E9]
 	HotKey_Key53,	  	// ALT Key53		[EA]
 	HotKey_Key54,	  	// ALT Key54		[EB]
 	HotKey_LATL,	  	// Fn + LALT 		[EC]
 	HotKey_RATL,	  	// Fn + RALT		[ED]
+	HotKey_Keypad_Plus,	// Fn + Keypad_+	[EE]
 };
 
 
@@ -1752,8 +1750,6 @@ const UINT8 ss2_B9[] =  // Shift/Pause/Break
 	0x92,   // Ctrl+Fn
 };
 
-// for aviod call wrong index.
-#if (HP_US3_KB_SUPPORT)
 const UINT8 ss2_BA[] =
 {
 	0x3D,
@@ -1765,17 +1761,6 @@ const UINT8 ss2_BB[] =
 	0x3E,
 	0xC6,   /* LShift + key 45 */
 };
-#else
-const UINT8 ss2_BA[] =
-{
-	0x00,
-};
-
-const UINT8 ss2_BB[] =
-{
-	0x00,
-};
-#endif
 
 /* , and Alt + , */
 const UINT8 ss2_BC[] =
@@ -2043,15 +2028,8 @@ const A2_TABLE sskey2_A2_table[] =
 	{0x60, ss2_B8 },    /* index = 1Ch */   // 0xB8
 	// F1~F12 hotkeys <--
 	{0x28, ss2_B9 },    /* index = 1Dh */   // 0xB9 Pause/Break
-#if (HP_US3_KB_SUPPORT)
 	{0x80, ss2_BA },    /* index = 1Eh */   // 0xBA
 	{0x80, ss2_BB },    /* index = 1Fh */   // 0xBB
-#else
-	{0x00, ss2_BA },    /* index = 1Eh */   // 0xBA
-	{0x00, ss2_BB },    /* index = 1Fh */   // 0xBB
-#endif
-	//	{0x00, ss2_BC },    /* index = 20h */   // 0xBC
-	//	{0x00, ss2_BD },    /* index = 21h */   // 0xBD
 	{0x04, ss2_BC },    /* index = 20h */   // 0xBC (ALT + 53)
 	{0x04, ss2_BD },    /* index = 21h */   // 0xBD (ALT + 54)
 	{0x20, ss2_BE },    /* index = 22h */   // 0xBE (Fn + L-ALT)
@@ -2122,9 +2100,7 @@ const UINT8 sskey2_overlay_table[] =
 	0x29, 0xE2, //  space           Fn_space        // 0xF3
 	0xE5, 0xE5, //	OGH Key		    OGH Key         // 0xF4
 	0xE6, 0xE6, //	calc key 		calc key 		// 0xF5
-	//#if (HP_US3_KB_SUPPORT)
-	0x79, 0x6D, //  Keypad_+        BZ_Keypad_.     // 0xF6
-	//#endif
+	0x79, 0xEE, //  Keypad_+        Fn+Keypad_+     // 0xF6
 	0x4B, 0xE9, //  L        		HotKey_Fn_L     // 0xF7
 };
 
@@ -2228,11 +2204,7 @@ const UINT8 sskey3_80_table[] =
 	0x7C, DO_E0_PREFIX_CODE,            // Print Screen     [C3h]
 	0x41, DO_E0_PREFIX_CODE,            // Euro Sign        [C4h]
 	0x49, DO_E0_PREFIX_CODE,            // Dollar Sign      [C5h]
-#if (HP_US3_KB_SUPPORT)
-	0x03, DO_SPECIAL_CODE,              // BZ- Shift+key45	[C6h]
-#else
-	0x00, DO_SIMPLE_CODE,               // Reserved         [C6h]
-#endif
+	0x03, DO_SPECIAL_CODE,              // BZ - Shift+key45	[C6h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C7h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C8h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C9h]
@@ -2267,15 +2239,14 @@ const UINT8 sskey3_80_table[] =
 	20, DO_COSTOMER_FUNCTION,           // Function Insert          [E4h]
 	21, DO_COSTOMER_FUNCTION,           // Function OGH Key         [E5h]
 	22, DO_COSTOMER_FUNCTION,			// Function Calculator		[E6h]
-	//#if (HP_US3_KB_SUPPORT)
 	23, DO_COSTOMER_FUNCTION,			// Function Key45			[E7h]
-	//#endif
 	24, DO_COSTOMER_FUNCTION,			// Function Copilot         [E8h]
 	25, DO_COSTOMER_FUNCTION,           // Function + L	      		[E9h]
 	26, DO_COSTOMER_FUNCTION,           // ALT + 53		     		[EAh]
 	27, DO_COSTOMER_FUNCTION,           // ALT + 54		      		[EBh]
-	28, DO_COSTOMER_FUNCTION,           // Function key + LALT		[EDh]
-	29, DO_COSTOMER_FUNCTION,           // Function key + RALT		[EEh]
+	28, DO_COSTOMER_FUNCTION,           // Function key + LALT		[ECh]
+	29, DO_COSTOMER_FUNCTION,           // Function key + RALT		[EDh]
+	30, DO_COSTOMER_FUNCTION,           // Function key + Keypad_+	[EEh]
 };
 
 // Reserved 0xE0 ~ 0xFF
@@ -2346,45 +2317,33 @@ void Hook_Setup_Scanner_Pntr(void)
 {
 	switch (u8KB_ID)
 	{
-	case KB_Non_Jap_Keyboard :
-	case KB_Jap_Keyboard :
-	case KB_UK2_BRZL :
+	case KB_Non_Jap_Keyboard :	/* 0 */
+	case KB_Jap_Keyboard :		/* 2 */
+	case KB_UK2_BRZL :			/* 4 */
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
 		break;
 
-	case KB_US2_EMEA_UK :
-	case KB_US5_Europe :
-	case KB_US4_LA :
+	case KB_US2_EMEA_UK :		/* 3 */
+	case KB_US4_LA :			/* 6 */
+	case KB_US5_Europe :		/* 7 */
 		Scanner_Table_Pntr = &Keyboard_US2_Tables[0];
 		break;
 
-	case KB_US6_Korea :
+	case KB_US6_Korea :			/* 8 */
 		Scanner_Table_Pntr = &Keyboard_US6_Tables[0];
 		break;
-#if (HP_US3_KB_SUPPORT)
 
-	case KB_US7_Brazil :
-	case KB_US3_BRZL :
+	case KB_US3_BRZL :			/* 5 */
+	case KB_US7_Brazil :		/* 9 */
 		Scanner_Table_Pntr = &Keyboard_BZ_Tables[0];
 		break;
-#endif
 
 	default:
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
 		break;
 	}
 
-#if (HP_US3_KB_SUPPORT)
-
-	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
-	{
-		Extendkey_Table_Pntr = &Ext_Keyboard_BZ_Tables[0];	// BZ keyboard (US3)
-	}
-	else
-#endif
-	{
-		Extendkey_Table_Pntr = &Ext_Keyboard_Tables[0];
-	}
+	Extendkey_Table_Pntr = &Ext_Keyboard_Tables[0];
 }
 
 
@@ -2480,8 +2439,6 @@ BYTE Hook_calc_index_comb_BIT6(void)
 //-----------------------------------------------------------------------------
 BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 {
-#if (HP_US3_KB_SUPPORT)
-
 	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
 	{
 		if (p_event == MAKE_EVENT)
@@ -2534,7 +2491,6 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 		}
 	}
 
-#endif
 	return 0;
 }
 
