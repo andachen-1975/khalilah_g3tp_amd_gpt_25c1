@@ -635,7 +635,7 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_PHOT_OPTION0     ECMEM_U16(OEMRAM2+0xD0)		/* 0x33 */
 	#define u16SBC_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xD2)		/* 0x34 */
 	#define u16SBC_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xD4)		/* 0x3E */
-	#define u16SBC_CHG_STA     		ECMEM_U16(OEMRAM2+0xD4)		/* 0x20 */
+	#define u16SBC_CHG_STA     		ECMEM_U16(OEMRAM2+0xD6)		/* 0x20 */
 #endif
 
 #ifdef ISL95522
@@ -691,8 +691,8 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_R_PHOT_STATUS      ECMEM_U16(OEMRAM2+0xF0)		/* 0x21 */
 	#define u16SBC_R_PHOT_OPTION0     ECMEM_U16(OEMRAM2+0xF2)		/* 0x33 */
 	#define u16SBC_R_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xF4)		/* 0x34 */
-	#define u16SBC_R_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xF4)		/* 0x3E */
-	#define u16SBC_R_CHG_STA          ECMEM_U16(OEMRAM2+0xD4)		/* 0x20 */
+	#define u16SBC_R_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xF6)		/* 0x3E */
+	#define u16SBC_R_CHG_STA          ECMEM_U16(OEMRAM2+0xf8)		/* 0x20 */
 #endif
 
 #ifdef ISL95522
