@@ -106,23 +106,23 @@
 	/*
 	* BQ25728 REG 0x12 Charge Option 0
 	*/
-	#define BQ25728_0x12_Setting_AC			0x064E
+	#define BQ25728_0x12_Setting_AC			0x064D
 	#define BQ25728_0x12_Setting_DC			0x064E
 	#define BQ25728_0x12_Setting_AC_DC		0x064E
 
 	/*
 	* BQ25728 REG 0x30 Charge Option 1 (default 0x3300)
 	*/
-	#define BQ25728_0x30_Setting_AC			0xB700
-	#define BQ25728_0x30_Setting_DC			0xB700
-	#define BQ25728_0x30_Setting_AC_DC		0xB700
+	#define BQ25728_0x30_Setting_AC			0xB720
+	#define BQ25728_0x30_Setting_DC			0xB720
+	#define BQ25728_0x30_Setting_AC_DC		0xB720
 
 	/*
 	* BQ25728 REG 0x31 Charge Option 2 (default 0x00B7)
 	*/
-	#define BQ25728_0x31_Setting_AC			0x80B7
-	#define BQ25728_0x31_Setting_DC			0x80B7
-	#define BQ25728_0x31_Setting_AC_DC		0x80B7
+	#define BQ25728_0x31_Setting_AC			0xD0B7
+	#define BQ25728_0x31_Setting_DC			0xA0B7
+	#define BQ25728_0x31_Setting_AC_DC		0xE0B7
 
 	/*
 	* BQ25728 REG 0x32 Charge Option 3 (default 0x0434)
@@ -155,18 +155,19 @@
 	/*
 	* BQ25728 REG 0x33 Prochot Option 0 (default 0x4A81)
 	*/
-	#define BQ25728_0x33_Setting_AC			0x3A81
-	#define BQ25728_0x33_Setting_DC			0x3A81
-	#define BQ25728_0x33_Setting_AC_DC		0x3A81
+	#define BQ25728_0x33_Setting_AC			0x02FD
+	#define BQ25728_0x33_Setting_DC			0x0281
+	#define BQ25728_0x33_Setting_AC_DC		0x0281
 
 	/*
 	* BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)
 	*/
-	#define BQ25728_0x34_Setting_AC			0x3EBB
+	#define BQ25728_0x34_Setting_AC			0x3EBF
 	#define BQ25728_0x34_Setting_DC			0x3EBB
 	#define BQ25728_0x34_Setting_DC_4S		0x3EBB
 	#define BQ25728_0x34_Setting_DC_3S		0x4EBB
-	#define BQ25728_0x34_Setting_AC_DC		0x3EBB
+	#define BQ25728_0x34_Setting_AC_DC_4S	0x3EBB
+	#define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
 
 	/*
