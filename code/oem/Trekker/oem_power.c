@@ -1939,6 +1939,7 @@ void S0_SXCommVar(void)
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
 	u8CPU_Prochot_Cause = 0;
+	u8GPU_Prochot_Cause = 0;
 #ifdef AMD_STT_V20
 	apml_clear_param();
 #endif

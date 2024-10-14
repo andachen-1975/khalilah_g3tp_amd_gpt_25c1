@@ -508,9 +508,11 @@ void DelayTask100ms(void)		// [CHECKED]
 		u8KBDisable_InitCount--;
 	}
 
+	SystemPowerInACPlugOut();
+
 	if (SystemIsS0)
 	{
-		SystemPowerInACPlugOut();
+		//SystemPowerInACPlugOut();
 #if (EC_ACPI_ERR13_RETRY)
 		Hook_Acpi_Error_13_WA();
 #endif
