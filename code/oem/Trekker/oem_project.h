@@ -58,6 +58,9 @@
 #define SEPARATE_POWER_LIMIT
 #define SUP_HW_VC_CH
 #define SUP_CPUT_AVG_CHANGE		// For HP & Thermal define > to 16s/8s (Rising/Falling).
+#define SUP_PD_PWR_SWITCH_DELAY
+#define T_MultPowerSwap_DEBOUNCE    50     // 1500 ms  (timebase: 10 ms)   // (Support_PD_pwr_switch_Delay)
+
 
 /****************************************************************************
  *

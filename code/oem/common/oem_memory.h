@@ -3064,7 +3064,9 @@ typedef struct _PDT_Data
 
 #define u32PDROM_Addr			ECMEM_U32(OEMRAMB+0xF0)	// Chris 0823 check
 #define u32PDROM_Size			ECMEM_U32(OEMRAMB+0xF4)	// Chris 0823 check
-/* Free 0x0BF8 ~ 0x0BFF */
+#define u8PwrSourceDebounce		ECMEM_U8(OEMRAMB+0xF8)
+/* Free 0x0BF9 ~ 0x0BFF */
+
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //  OEM RAM C (0008:0C00 ~ 0008:0CFF)
