@@ -9,6 +9,8 @@
 #ifndef _UCSI_COMMON_DEF_H_
 #define _UCSI_COMMON_DEF_H_
 
+#include "oem_pd_common_def.h"
+
 #if (UCSI_SUPPORT)
 #if (PD_PortAll > 1)
 	#define PPM_NUM_CONNECTORS		PD_PortAll
