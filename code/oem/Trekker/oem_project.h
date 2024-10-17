@@ -21,15 +21,21 @@
 #define ENVY_ARL_DIS				1
 #define ENVY_ARL_UMA				2
 #define ENVY_RPL					3
+#define ENVY_ARL_UMA_14				4
+#define ENVY_RPL_14					5
 
-#define Platform_Sel				1
+#define Platform_Sel				3
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
 #elif (Platform_Sel == 2)
 	#define PROJECT_PLATFORM			ENVY_ARL_UMA
-#else //if (Platform_Sel == 3)
+#elif (Platform_Sel == 3)
 	#define PROJECT_PLATFORM			ENVY_RPL
+#elif (Platform_Sel == 4)
+	#define PROJECT_PLATFORM			ENVY_ARL_UMA_14
+#else// (Platform_Sel == 5)
+	#define PROJECT_PLATFORM			ENVY_RPL_14
 #endif
 
 //-----------------------------------------------------------
@@ -277,7 +283,7 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-#if (PROJECT_PLATFORM == ENVY_RPL)
+#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE400000		// For RPL CPU
 #else
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
@@ -420,7 +426,7 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_PLN_SUPPORT				FALSE
-#if (PROJECT_PLATFORM == ENVY_RPL)
+#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
@@ -824,11 +830,15 @@
  * Battery Charger IC
  */
 
-#if PROJECT_PLATFORM == ENVY_ARL_DIS
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define	ISL9241
-#elif PROJECT_PLATFORM == ENVY_ARL_UMA
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
 	#define	BQ25728
-#else // (PROJECT_PLATFORM == ENVY_RPL)
+#elif (PROJECT_PLATFORM == ENVY_RPL)
+	#define	BQ25728
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+	#define	BQ25728
+#else // (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define	BQ25728
 #endif
 

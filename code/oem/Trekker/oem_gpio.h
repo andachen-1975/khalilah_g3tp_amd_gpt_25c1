@@ -97,7 +97,7 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		#if (PROJECT_PLATFORM == ENVY_RPL)
+		#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 			#define GCR19_INIT          (0x00|GPD2VS)
 		#else
 			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS|GPB6VS)
@@ -209,7 +209,7 @@
 	* BIT1     - GPE1 Input Voltage Selection
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == ENVY_RPL)
+	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 		#define GPEVSR_INIT				0x00
 	#else
 		#define GPEVSR_INIT				(0x00)
@@ -252,7 +252,7 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == ENVY_RPL)
+	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 		#define GPHVSR_INIT				0x00
 	#else
 		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
@@ -328,7 +328,7 @@
  */
 
 #define PORTB_INIT      0x10            /* PORT DATA			*/
-#if(PROJECT_PLATFORM == ENVY_RPL)
+#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 	#define GPOTB_INIT		0x04            /* PORT GPO TYPE		*/
 #else
 	#define GPOTB_INIT		0x44            /* PORT GPO TYPE		*/
@@ -502,7 +502,7 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     OUTPUT          /* S05V_ON */
-#if (PROJECT_PLATFORM == ENVY_RPL)
+#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 	#define PORTH4_CTRL     OUTPUT          /* DSWROK_EC 			*/
 	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (3.3V/OD)	*/
 	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (3.3V/OD)	*/
@@ -659,7 +659,7 @@
 	#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
 	#define IS_PCH_PROHOT_ON()  0                           /* H_PROCHOT#_EC */
 #else
-	#if(PROJECT_PLATFORM == ENVY_RPL)
+	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 		#define PCH_PROCHOT_ON()    SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC HI	*/
 		#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
 		#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
@@ -682,7 +682,7 @@
 #define HDMI_PWR_ON()           	/* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()              /* HDMI_PWR LO	*/
 
-#if (PROJECT_PLATFORM == ENVY_RPL)
+#if (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define DPWROK_EC_ON()		SET_MASK(GPDRH ,BIT(4))		/* DSWROK_EC HI	*/
 	#define DPWROK_EC_OFF()		CLEAR_MASK(GPDRH,BIT(4))	/* DSWROK_EC LO	*/
 

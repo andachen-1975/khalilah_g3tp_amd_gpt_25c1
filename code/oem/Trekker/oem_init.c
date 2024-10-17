@@ -439,7 +439,7 @@ void OemFWInitialize(void)
 	 * When BIOS update not complete, the symbol not clear and EC need
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
-#if (PROJECT_PLATFORM == ENVY_RPL)
+#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 
 	if (Oem_ReadTopSwapSpi(0x00FE0000, 256))
 #else

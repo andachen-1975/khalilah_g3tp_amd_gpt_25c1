@@ -16,6 +16,7 @@
 /*
  * Local Parameter Definition
  */
+
 #define DEBUG_POWERSTEP             FALSE
 #define SUPPORT_POWER_SAVING        FALSE
 #define SUPPORT_CHECK_TIMEOUT       FALSE
@@ -3834,7 +3835,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 
 			if (u8THERMISTOR3_TEMP >= u8Thm_Lid_Shutdown_Temp)
-#else // (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL)
+#else // (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 #endif
 			{

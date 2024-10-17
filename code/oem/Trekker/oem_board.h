@@ -22,6 +22,7 @@ typedef enum
 	ARL_H_GN21		= 0x01,
 	ARL_H_UMA		= 0x02,
 	RPL_H_UMA		= 0x03,
+	ARL_U_UMA		= 0x04,
 
 	//ARL_H_GN21_X4_145W	= 0x01,
 	//ARL_H_GN21_X4_80W	= 0x02,
@@ -38,6 +39,10 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
+#define DC8810_Peak				75
+#define DC8810					66
+#define DC8810_R				57
+
 #define DC4550_Peak				66
 #define DC4550					51
 #define DC4550_R				45
@@ -81,7 +86,7 @@ typedef enum
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define Local_Hot_wLID					80		// 80C, LID close mode.
 	#define Local_HOT_C						85		// 85C, LID open to clamshell mode
-#else
+#else // ENVY_ARL_UMA || ENVY_RPL || ENVY_ARL_UMA_14 || ENVY_RPL_14
 	#define Local_Hot_wLID					85		// 80C, LID close mode.
 	#define Local_HOT_C						88		// 85C, LID open to clamshell mode
 #endif
