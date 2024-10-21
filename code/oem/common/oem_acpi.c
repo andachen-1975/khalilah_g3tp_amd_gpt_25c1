@@ -2124,18 +2124,15 @@ void Hook_68_PDHiResMode(void)
  */
 void Hook_F9_BIOSMode(void)
 {
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-	{
-		init_HW_VC();
-	}
-	else
-	{
-		/* Factory mode thermal thermister setting!! */
-		init_HW_VC_factory_mode();
+	init_HW_VC();
 #if ((PLATFORM_ID == INTEL_PLATFORM) && (HP_GAMING_MODEL))
+
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	{
 		IntelSetSystemPowerState(PState_Factory_Mode);
-#endif
 	}
+
+#endif
 }
 
 /*

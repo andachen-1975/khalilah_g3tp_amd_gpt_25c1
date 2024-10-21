@@ -52,6 +52,8 @@ typedef enum
  */
 #define Fan1AlwaysOnSpeed		1900	/* Fan 1 Set always on when HPCC exist */
 #define Fan2AlwaysOnSpeed		1600	/* Fan 2 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed_G3U	1700	/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed_G3U	2000	/* Fan 2 Set always on when HPCC exist */
 
 /*
  * CPU setting
@@ -70,20 +72,26 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value
  */
-#define TLOCAL_PROCHOT_ON			72
-#define TLOCAL_PROCHOT_OFF			68
+#define TLOCAL_PROCHOT_ON				72
+#define TLOCAL_PROCHOT_OFF				68
+#define TLOCAL_PROCHOT_ON_G3U			72
+#define TLOCAL_PROCHOT_OFF_G3U			68
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN	72
-#define TIME_LOCAL_SHUTDOWN			300
+#define TLOCAL_LID_CLOSE_SHUTDOWN		72
+#define TIME_LOCAL_SHUTDOWN				300
+#define TLOCAL_LID_CLOSE_SHUTDOWN_G3U	72
+#define TIME_LOCAL_SHUTDOWN_G3U			300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             	97
-#define TIME_LOCAL_HOT_S4			20
+#define TLOCAL_HOT_S4             		97
+#define TIME_LOCAL_HOT_S4				20
+#define TLOCAL_HOT_S4_G3U           	97
+#define TIME_LOCAL_HOT_S4_G3U			20
 
 /*
  * OST IR Sensor K/D/O/KL values

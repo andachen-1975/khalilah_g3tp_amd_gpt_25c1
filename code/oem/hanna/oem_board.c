@@ -132,7 +132,6 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 	UINT16 u16hw_vc_limit=0;
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
 	/* Non Factory mode (MPM lock) */
 	switch (u8Board_Id)
@@ -157,33 +156,11 @@ UINT16 SetupHwVcLimit(void)
 		u16hw_vc_limit = 0x00B8;
 		break;
 
-	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-	}
-
-#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
-
-	/* Non Factory mode (MPM lock) */
-	switch (u8Board_Id)
-	{
 	case RPL_HR_GN22_145W:
 		/* define 105C to assert alarm */
 		u16hw_vc_limit = 0x00B8;
 		break;
 
-	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-	}
-
-#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
-
-	/* Non Factory mode (MPM lock) */
-	switch (u8Board_Id)
-	{
 	case RPL_HXR_GN22_145W:
 		/* define 105C to assert alarm */
 		u16hw_vc_limit = 0x00B8;
@@ -195,7 +172,6 @@ UINT16 SetupHwVcLimit(void)
 		break;
 	}
 
-#endif
 	return u16hw_vc_limit;
 }
 
@@ -205,10 +181,8 @@ UINT16 SetupHwVcLimit(void)
 UINT16 SetupHwVcLimitFactory(void)
 {
 	UINT16 u16hw_vc_limit=0;
-	/* if Factroy simulate shutdown point is 0, load default setting !! */
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
-	/* Non Factory mode (MPM lock) */
+	/* Factory mode (MPM unlock) */
 	switch (u8Board_Id)
 	{
 	case ARL_H_GN21_145W_4PHASE:
@@ -231,33 +205,11 @@ UINT16 SetupHwVcLimitFactory(void)
 		u16hw_vc_limit = 0x00B8;
 		break;
 
-	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-	}
-
-#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
-
-	/* Non Factory mode (MPM lock) */
-	switch (u8Board_Id)
-	{
 	case RPL_HR_GN22_145W:
 		/* define 105C to assert alarm */
 		u16hw_vc_limit = 0x00B8;
 		break;
 
-	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-	}
-
-#else /* (PROJECT_PLATFORM == G3TC_RPL_HXR) */
-
-	/* Non Factory mode (MPM lock) */
-	switch (u8Board_Id)
-	{
 	case RPL_HXR_GN22_145W:
 		/* define 105C to assert alarm */
 		u16hw_vc_limit = 0x00B8;
@@ -269,7 +221,6 @@ UINT16 SetupHwVcLimitFactory(void)
 		break;
 	}
 
-#endif
 	return u16hw_vc_limit;
 }
 
