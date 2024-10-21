@@ -1198,6 +1198,19 @@ const UINT8 DPL4_45WCPU_AC_TABLE[] =
 };
 #endif
 
+const UINT8 DPL1_45WCPU_AC_LIGHT_UMA_TABLE[] =
+{
+	45,  45,  45,  45,  25,  21,
+};
+const UINT8 DPL2_45WCPU_AC_LIGHT_UMA_TABLE[] =
+{
+	70,  70,  70,  70,  35,  30,
+};
+const UINT8 DPL4_45WCPU_AC_LIGHT_UMA_TABLE[] =
+{
+	100, 100,  100,  100,  55,  47,
+};
+
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
 {
 	35,  30,  25,  25,  15,  10,
@@ -1342,9 +1355,21 @@ void SetCPUPLxSetting(void)
 			PowerLimit2Max = (DPL2_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
 			PowerLimit4Max = (DPL4_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
 #else
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+
+			if (IS_MASK_SET(u8SYSTEM_FLAG1, uma_only_mode)
+					&& (u8SMART_ADAPTER_STATUS == ADP_WMI_Light))
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX_MIN] * 8);
+			}
+			else
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			}
+
 #endif
 		}
 		else
@@ -2466,9 +2491,20 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		switch (u8Board_Id)
 		{
 		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			if (IS_MASK_SET(u8SYSTEM_FLAG1, uma_only_mode)
+					&& (u8SMART_ADAPTER_STATUS == ADP_WMI_Light))
+			{
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_LIGHT_UMA_TABLE[u8DPLX] * 8);
+			}
+			else
+			{
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			}
+
 			break;
 		}
 	}
