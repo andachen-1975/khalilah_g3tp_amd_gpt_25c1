@@ -1472,24 +1472,31 @@ void GPUTemp_DPL1_Setting(void)
 {
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
-		if (IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+		if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
 		{
-			PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			if (IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+			{
+				//PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			}
+			else
+			{
+				if (u8GPU_TEMP > 70)
+				{
+					PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (30*8);
+				}
+				else if (u8GPU_TEMP > 65)
+				{
+					PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (40*8);
+				}
+				else if (u8GPU_TEMP < 60)
+				{
+					PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[DPLX_NO_OGH_HPCC] * 8);
+				}
+			}
 		}
 		else
 		{
-			if (u8GPU_TEMP > 70)
-			{
-				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (35*8);
-			}
-			else if (u8GPU_TEMP > 65)
-			{
-				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (40*8);
-			}
-			else if (u8GPU_TEMP < 60)
-			{
-				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[DPLX_NO_OGH_HPCC] * 8);
-			}
+			//PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
 		}
 	}
 	else
