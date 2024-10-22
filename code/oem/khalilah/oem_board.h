@@ -44,6 +44,7 @@ typedef enum
 /*
  * CPU setting
  */
+#define APU_TjMax				105		/* the tjmax of APU */
 #define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */
 #define CPUTooHotTimer_HOT  	75      /* debounce 75sec (time base is 1sec) */
 #define CpuTooHotOffset     	10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */

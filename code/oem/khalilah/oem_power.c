@@ -1460,7 +1460,7 @@ void OEM_SX_S0CommVar(void)
 	SET_MASK(u8DEVICE_FLAG,bios_wwan_en);   /* default : turn on WWAN power */
 	SET_MASK(u8DEVICE_FLAG1,bios_wwan_led);  /* default : Enable WWAN LED Signal */
 #if (PLATFORM_ID == AMD_PLATFORM)
-	u8CPU_TjMax = 115;
+	u8CPU_TjMax = APU_TjMax;
 #else
 	u8CPU_TjMax = 0x00;
 #endif
