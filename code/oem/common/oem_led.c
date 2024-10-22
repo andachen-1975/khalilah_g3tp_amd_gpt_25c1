@@ -703,6 +703,19 @@ void TurnOnAllLED(void)
 		TP_LED_ON();
 	}
 
+#ifdef SUP_FN_MAJOR_HOTKEY
+
+	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
+	{
+		FNLK_LED_OFF();
+	}
+	else
+	{
+		FNLK_LED_ON();
+	}
+
+#else
+
 	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
 	{
 		FNLK_LED_ON();
@@ -712,6 +725,7 @@ void TurnOnAllLED(void)
 		FNLK_LED_OFF();
 	}
 
+#endif
 	LED_DimmingMode_Disable();
 	PWRLED1_ON();
 #ifdef HP_CONNECTEDSTANDBY

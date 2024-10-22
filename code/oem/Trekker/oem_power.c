@@ -408,6 +408,19 @@ UINT8 PF_MAINON_ON(void)
 		TP_LED_ON();
 	}
 
+#ifdef SUP_FN_MAJOR_HOTKEY
+
+	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
+	{
+		FNLK_LED_OFF();
+	}
+	else
+	{
+		FNLK_LED_ON();
+	}
+
+#else
+
 	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
 	{
 		FNLK_LED_ON();
@@ -417,6 +430,7 @@ UINT8 PF_MAINON_ON(void)
 		FNLK_LED_OFF();
 	}
 
+#endif //SUP_FN_MAJOR_HOTKEY
 #endif
 	MAINON_ON();
 	/* Only for consistancy of function type.

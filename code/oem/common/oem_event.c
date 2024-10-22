@@ -1380,6 +1380,20 @@ void LID_Open(void)
 			NUMLED_OFF();
 		}
 
+#ifdef SUP_FN_MAJOR_HOTKEY
+
+		if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
+		{
+			/* Action mode is disable, FN Lock is turn on */
+			FNLK_LED_ON();
+		}
+		else
+		{
+			FNLK_LED_OFF();
+		}
+
+#else
+
 		if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
 		{
 			/* Action mode is disable, FN Lock is turn on */
@@ -1389,6 +1403,8 @@ void LID_Open(void)
 		{
 			FNLK_LED_ON();
 		}
+
+#endif
 	}
 
 	if (SystemIsS0)

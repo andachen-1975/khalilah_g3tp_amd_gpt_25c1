@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4
 #define ENVY_RPL_14					5
 
-#define Platform_Sel				3
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -75,6 +75,9 @@
 #define AC_OCP_times			64
 #define AC_OCP_Peak_times		16
 #define AC_OCP_R_times			800
+//------ Fnswitch Fn lED-------------------
+#define SUP_FN_MAJOR_HOTKEY
+
 
 /****************************************************************************
  *

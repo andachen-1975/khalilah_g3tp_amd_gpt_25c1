@@ -773,6 +773,7 @@
 #define TP_LED_ON()				/* IO_TP_LED_ON 	*/
 #define TP_LED_OFF()			/* IO_TP_LED_OFF 	*/
 
+// For Envy majoy is hotkey, BIOS set reverse and EC change LED
 #define FNLK_LED_ON()			SET_MASK(GPDRG,BIT(1))			/* FN_LOCK_LED_ON		*/
 #define FNLK_LED_OFF()          CLEAR_MASK(GPDRG,BIT(1))		/* FN_LOCK_LED_OFF		*/
 

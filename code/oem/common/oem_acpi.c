@@ -1671,6 +1671,19 @@ void Hook_AA_MsUuidF34(void)
 		OEM_Write_Leds(Led_Data);
 		/* 3. Turn on keyboard backlight */
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
+#ifdef SUP_FN_MAJOR_HOTKEY
+
+		if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
+		{
+			/* Action mode is disable, FN Lock is turn on */
+			FNLK_LED_ON();
+		}
+		else
+		{
+			FNLK_LED_OFF();
+		}
+
+#else
 
 		/* 4. setup Fn Lock LED */
 		if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
@@ -1683,6 +1696,7 @@ void Hook_AA_MsUuidF34(void)
 			FNLK_LED_ON();
 		}
 
+#endif
 		/* 5. setup touchpad disable led */
 		SetupTouchpadLed();
 		/* 6. add turn on panel backlight */
