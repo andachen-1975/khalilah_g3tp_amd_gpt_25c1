@@ -1519,7 +1519,13 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 	{
 		/* Lid is open */
-		SetupTouchpadLed();	/* setup TP status and LED */
+#if (PLATFORM_ID == AMD_PLATFORM)
+		if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#endif
+		{
+			SetupTouchpadLed();	/* setup TP status and LED */
+		}
+
 		CLEAR_MASK(u8KBTP_MISC2,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);    	//0: already send
 	}
