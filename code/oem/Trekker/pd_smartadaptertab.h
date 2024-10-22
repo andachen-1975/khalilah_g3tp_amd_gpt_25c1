@@ -72,7 +72,7 @@ const UINT8 PD_SmartAdapterTab[][2] =
 	{ ((System_100W << 4) + ADP_PD_Under5W),   	ADP_WMI_Null		},
 	{ ((System_100W << 4) + ADP_PD_Under15W),	ADP_WMI_Null		},
 	{ ((System_100W << 4) + ADP_PD_30W),		ADP_WMI_Small		},
-	{ ((System_100W << 4) + ADP_PD_45W),		ADP_WMI_Small		},
+	{ ((System_100W << 4) + ADP_PD_45W),		ADP_WMI_Light		},
 	{ ((System_100W << 4) + ADP_PD_65W),		ADP_WMI_Light		},
 	{ ((System_100W << 4) + ADP_PD_90W),		ADP_WMI_Regular		},
 	{ ((System_100W << 4) + ADP_PD_100W),		ADP_WMI_Regular		},
