@@ -641,7 +641,7 @@ void InitOemVariable(void)
 	KBLedPowerInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	u8CPU_TjMax = 115;
+	u8CPU_TjMax = APU_TjMax;
 #else
 	u8CPU_TjMax = 0x00;
 #endif
