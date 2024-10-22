@@ -225,7 +225,7 @@
 	#define DEFAULT_CHARGE_DC_PROCHOT   0x1000
 
 	//#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
-	#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
+	#define BOOST_INPUT_CURRENT_RATIO			9400 // 93%
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -253,8 +253,8 @@
 	#define AC_GAIN             	18      /* for define AC GAIN */
 	#define DC_GAIN             	18      /* for define DC GAIN */
 
-	#define VOLT_WUCHG_4S 	 		16800
-	#define VOLT_WUCHG_3S 	 		13050
+	#define VOLT_WUCHG_4S 	 		17600
+	#define VOLT_WUCHG_3S 	 		13200
 	#define VOLT_WUCHG_2S 	 		8700
 	#define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
