@@ -29,7 +29,11 @@
 #define DPLX_SET_FIXED              	0x07
 #define DPLX_SET_POWER_STATE       		0x08
 
-#define DPLX_INITIAL					0x01	// 100W/90W (Balanced)
+#if ((PROJECT_PLATFORM==ENVY_ARL_UMA)||(PROJECT_PLATFORM==ENVY_RPL))
+	#define DPLX_INITIAL					0x01	// 100W/90W (Balanced)
+#else
+	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
+#endif
 #define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 #define DPLX_DC_MODE					0x00
 #define DPLX_BALANCE					0x01

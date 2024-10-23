@@ -234,7 +234,7 @@ const thermal ThermalTable2_Envy[] =
 	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 10
 	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 11
 };
-const thermal ThermalTable2_Envy_Envy_Power_Saving[] =
+const thermal ThermalTable2_Envy_Power_Saving[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{  50,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
@@ -888,17 +888,23 @@ void InitThermalTable1(void)
 
 			while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
 			{
+#if(PROJECT_PLATFORM==ENVY_ARL_DIS)
+
 				if (u8THERMAL_MODE == balance_mode)
 				{
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy[index].CFan_On;
 					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy[index].CFan_Off;
 				}
-				else if (u8THERMAL_MODE == power_saving_mode)
+				else //if (u8THERMAL_MODE == power_saving_mode)
 				{
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy_Power_Saving[index].CFan_On;
 					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy_Power_Saving[index].CFan_Off;
 				}
 
+#else
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy[index].CFan_Off;
+#endif
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
@@ -969,17 +975,23 @@ void InitThermalTable2(void)
 		default:
 			while (index<(sizeof(ThermalTable2_Envy)/sizeof(thermal)))
 			{
+#if(PROJECT_PLATFORM==ENVY_ARL_DIS)
+
 				if (u8THERMAL_MODE == balance_mode)
 				{
 					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy[index].CFan_On;
 					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy[index].CFan_Off;
 				}
-				else if (u8THERMAL_MODE == power_saving_mode)
+				else //if (u8THERMAL_MODE == power_saving_mode)
 				{
-					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy_Envy_Power_Saving[index].CFan_On;
-					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy_Envy_Power_Saving[index].CFan_Off;
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy_Power_Saving[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy_Power_Saving[index].CFan_Off;
 				}
 
+#else
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy[index].CFan_Off;
+#endif
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
