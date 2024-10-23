@@ -44,20 +44,36 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_Envy[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  55,   0,   0,  99,  48,   0,  21,   0  }, // Level 0
-	{  58,  53,   0,  99,  51,  45,  21,  17  }, // Level 1
-	{  60,  55,   0,  99,  54,  48,  25,  21  }, // Level 2
-	{  62,  58,   0,  99,  57,  51,  27,  23  }, // Level 3
-	{  68,  60,   0,  99,  60,  54,  30,  27  }, // Level 4
-	{  72,  66,   0,  99,  63,  57,  35,  30  }, // Level 5
-	{  76,  70,   0,  99,  66,  60,  39,  35  }, // Level 6
-	{  80,  74,   0,  99,  69,  63,  44,  39  }, // Level 7
-	{ 127,  78,   0,  99, 127,  43,  51,  47  }, // Level 8
-	{ 127,  78,   0,  99, 127,  43,  51,  47  }, // Level 9
-	{ 127,  78,   0,  99, 127,  43,  51,  47  }, // Level 10
-	{ 127,  78,   0,  99, 127,  43,  51,  47  }, // Level 11
+	{  48,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
+	{  51,  46,   0,  99,  47,  43,  21,  17  }, // Level 1
+	{  54,  49,   0,  99,  50,  45,  25,  21  }, // Level 2
+	{  57,  52,   0,  99,  53,  48,  27,  23  }, // Level 3
+	{  60,  55,   0,  99,  56,  51,  29,  25  }, // Level 4
+	{  63,  58,   0,  99,  59,  54,  31,  27  }, // Level 5
+	{  66,  61,   0,  99,  62,  57,  36,  32  }, // Level 6
+	{  72,  64,   0,  99,  68,  60,  40,  36  }, // Level 7
+	{ 127,  70,   0,  99, 127,  66,  44,  39  }, // Level 8
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 11
 };
 
+const thermal ThermalTable1_Envy_Power_Saving[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{  48,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
+	{  51,  46,   0,  99,  47,  43,  21,  17  }, // Level 1
+	{  54,  49,   0,  99,  50,  45,  25,  21  }, // Level 2
+	{  57,  52,   0,  99,  53,  48,  27,  23  }, // Level 3
+	{  60,  55,   0,  99,  56,  51,  29,  25  }, // Level 4
+	{  63,  58,   0,  99,  59,  54,  31,  27  }, // Level 5
+	{  66,  61,   0,  99,  62,  57,  35,  30  }, // Level 6
+	{  72,  64,   0,  99,  68,  60,  39,  35  }, // Level 7
+	{ 127,  70,   0,  99, 127,  66,  44,  39  }, // Level 8
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 11
+};
 const thermal ThermalTable1_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
@@ -205,20 +221,35 @@ const thermal ThermalTable1_FullSpeed[] =
 const thermal ThermalTable2_Envy[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  54,   0,   0,  99,  48,   0,  21,   0  }, // Level 0
-	{  57,  51,   0,  99,  51,  45,  21,  17  }, // Level 1
-	{  60,  54,   0,  99,  54,  48,  25,  21  }, // Level 2
-	{  63,  57,   0,  99,  57,  51,  27,  23  }, // Level 3
-	{  66,  60,   0,  99,  60,  54,  30,  27  }, // Level 4
-	{  70,  64,   0,  99,  63,  57,  35,  30  }, // Level 5
-	{  74,  72,   0,  99,  66,  60,  39,  35  }, // Level 6
-	{  78,  76,   0,  99,  69,  63,  44,  39  }, // Level 7
-	{ 127,  76,   0,  99, 127,  43,  51,  47  }, // Level 8
-	{ 127,  76,   0,  99, 127,  43,  51,  47  }, // Level 9
-	{ 127,  76,   0,  99, 127,  43,  51,  47  }, // Level 10
-	{ 127,  76,   0,  99, 127,  43,  51,  47  }, // Level 11
+	{  50,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
+	{  53,  48,   0,  99,  47,  43,  21,  17  }, // Level 1
+	{  56,  51,   0,  99,  50,  45,  25,  21  }, // Level 2
+	{  59,  54,   0,  99,  53,  48,  27,  23  }, // Level 3
+	{  62,  57,   0,  99,  56,  51,  29,  25  }, // Level 4
+	{  65,  60,   0,  99,  59,  54,  31,  27  }, // Level 5
+	{  68,  63,   0,  99,  62,  57,  36,  32  }, // Level 6
+	{  75,  66,   0,  99,  68,  60,  40,  36  }, // Level 7
+	{ 127,  73,   0,  99, 127,  66,  44,  39  }, // Level 8
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 11
 };
-
+const thermal ThermalTable2_Envy_Envy_Power_Saving[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{  50,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
+	{  53,  48,   0,  99,  47,  43,  21,  17  }, // Level 1
+	{  56,  51,   0,  99,  50,  45,  25,  21  }, // Level 2
+	{  59,  54,   0,  99,  53,  48,  27,  23  }, // Level 3
+	{  62,  57,   0,  99,  56,  51,  29,  25  }, // Level 4
+	{  65,  60,   0,  99,  59,  54,  31,  27  }, // Level 5
+	{  68,  63,   0,  99,  62,  57,  36,  32  }, // Level 6
+	{  75,  66,   0,  99,  68,  60,  40,  36  }, // Level 7
+	{ 127,  73,   0,  99, 127,  66,  44,  39  }, // Level 8
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  44,  39  }, // Level 11
+};
 const thermal ThermalTable2_FullSpeed[] =
 {
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
@@ -857,8 +888,17 @@ void InitThermalTable1(void)
 
 			while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
 			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy[index].CFan_Off;
+				if (u8THERMAL_MODE == balance_mode)
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy[index].CFan_Off;
+				}
+				else if (u8THERMAL_MODE == power_saving_mode)
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy_Power_Saving[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy_Power_Saving[index].CFan_Off;
+				}
+
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
@@ -929,8 +969,17 @@ void InitThermalTable2(void)
 		default:
 			while (index<(sizeof(ThermalTable2_Envy)/sizeof(thermal)))
 			{
-				*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy[index].CFan_On;
-				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy[index].CFan_Off;
+				if (u8THERMAL_MODE == balance_mode)
+				{
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy[index].CFan_Off;
+				}
+				else if (u8THERMAL_MODE == power_saving_mode)
+				{
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy_Envy_Power_Saving[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy_Envy_Power_Saving[index].CFan_Off;
+				}
+
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)

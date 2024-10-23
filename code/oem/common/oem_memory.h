@@ -1113,6 +1113,7 @@ typedef struct _BAT_Type_Data
 #define cooler_mode                 0x02	/* HP OGH thermal mode in cooler mode */
 #define quiet_mode                	0x03	/* HP OGH thermal mode in quiet mode */
 #define extreme_mode                0x04	/* HP OGH thermal mode in extreme mode(Unleash Mode) */
+#define power_saving_mode           0x05	/* HP OGH thermal mode in power saving mode */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
