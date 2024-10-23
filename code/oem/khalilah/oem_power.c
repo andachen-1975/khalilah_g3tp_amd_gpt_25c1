@@ -1961,9 +1961,9 @@ UINT8 S0_S5Variable(void)
 	}
 
 	CLEAR_MASK(u8SYSTEM_FLAG1,uma_only_mode);
-#ifdef HP_CONNECTEDSTANDBY
+	//#ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
-#endif
+	//#endif
 	S0_SXCommVar();
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;

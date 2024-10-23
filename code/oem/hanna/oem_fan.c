@@ -31,16 +31,20 @@
 #define NUM_FAN_FAIL_CHECK			15
 #define K_FAN1_MAX_SPEED			48
 #define K_FAN2_MAX_SPEED			51
+#define K_FAN1_MAX_SPEED_G3U		50
+#define K_FAN2_MAX_SPEED_G3U		50
+#define FLASH_BIOS_FAN1_SPEED		42
+#define FLASH_BIOS_FAN2_SPEED		44
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
 const UINT8 GSTemp_CoolerTb_Y63[5]= {3,3,3,3,3};
 const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 
+/* G3T/G3TB 145W (ARL-H + GN21/GN22) */
 //===========================================================================
 //              Fan table 1
 //===========================================================================
-
-const thermal ThermalTable1_ARL_H_GN21[] =
+const thermal ThermalTable1_ARL_H_G3T[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
@@ -57,7 +61,7 @@ const thermal ThermalTable1_ARL_H_GN21[] =
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
 };
 
-const thermal ThermalTable1_FullSpeed[] =
+const thermal ThermalTable1_FullSpeed_G3T[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
@@ -77,7 +81,7 @@ const thermal ThermalTable1_FullSpeed[] =
 //===========================================================================
 //              Fan table 2
 //===========================================================================
-const thermal ThermalTable2_ARL_H_GN21[] =
+const thermal ThermalTable2_ARL_H_G3T[] =
 {
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
@@ -94,7 +98,7 @@ const thermal ThermalTable2_ARL_H_GN21[] =
 	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
 };
 
-const thermal ThermalTable2_FullSpeed[] =
+const thermal ThermalTable2_FullSpeed_G3T[] =
 {
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
@@ -109,6 +113,81 @@ const thermal ThermalTable2_FullSpeed[] =
 	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 9
 	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 10
 	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 11
+};
+
+/* G3U 80W (ARL-H + GN22) */
+//===========================================================================
+//              Fan table 1
+//===========================================================================
+const thermal ThermalTable1_ARL_H_G3U[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  32,  29,  46,  43,  17,  20  }, // Level 0
+	{   0,  99,  34,  31,  48,  45,  20,  23  }, // Level 1
+	{   0,  99,  36,  33,  51,  47,  22,  26  }, // Level 2
+	{  76,  99,  38,  35,  54,  49,  26,  28  }, // Level 3
+	{  79,  74,   0,  37,   0,  52,  31,  28  }, // Level 4
+	{  82,  77,   0,  99,   0,  99,  34,  32  }, // Level 5
+	{  85,  80,   0,  99,   0,  99,  38,  34  }, // Level 6
+	{  88,  83,   0,  99,   0,  99,  42,  40  }, // Level 7
+	{  90,  86,   0,  99,   0,  99,  48,  46  }, // Level 8
+	{  92,  89,   0,  99,   0,  99,  50,  50  }, // Level 9
+	{ 127,  91,   0,  99,   0,  99,  50,  50  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+};
+
+const thermal ThermalTable1_FullSpeed_G3U[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  50,   50 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 7
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 8
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 9
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 10
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 11
+};
+
+//===========================================================================
+//              Fan table 2
+//===========================================================================
+const thermal ThermalTable2_ARL_H_G3U[] =
+{
+	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  32,  29,  46,  43,  17,  20  }, // Level 0
+	{   0,  99,  34,  31,  48,  45,  20,  23  }, // Level 1
+	{   0,  99,  36,  33,  51,  47,  22,  26  }, // Level 2
+	{  68,  99,  38,  35,  54,  49,  26,  28  }, // Level 3
+	{  70,  66,   0,  37,   0,  52,  31,  28  }, // Level 4
+	{  72,  68,   0,  99,   0,  99,  34,  32  }, // Level 5
+	{  73,  70,   0,  99,   0,  99,  38,  34  }, // Level 6
+	{  74,  72,   0,  99,   0,  99,  42,  40  }, // Level 7
+	{  76,  73,   0,  99,   0,  99,  48,  46  }, // Level 8
+	{  77,  75,   0,  99,   0,  99,  50,  50  }, // Level 9
+	{ 127,  76,   0,  99,   0,  99,  50,  50  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+};
+
+const thermal ThermalTable2_FullSpeed_G3U[] =
+{
+	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  50,   50 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  50,   50 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 7
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 8
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 9
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 10
+	{ 127, 127, 127, 127, 127, 127,  50,   50 }, // Level 11
 };
 
 /*
@@ -300,7 +379,7 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	/*
 	 * Determine the fan level according to the CPU & thermistor temperature
 	 */
-	if (fan_level_t < ((sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable1_ARL_H_G3T)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
@@ -417,7 +496,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	 * Determine the fan level according to the GPU & thermistor temperature
 	 */
 
-	if (fan_level_t < ((sizeof(ThermalTable2_ARL_H_GN21)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable2_ARL_H_G3T)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
@@ -617,11 +696,87 @@ void InitThermalTable1(void)
 {
 	UINT8 index;
 	index = 0x00;
+
+	switch (u8Board_Id)
+	{
+	case ARL_H_GN22_80W:
+		u8Fan1_ExcepLv = 0;
+		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 50 * 100 = 5000 */
+		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 50 * 100 = 5000 */
+		/* if DIS sku!!
+		 * N17 did NOT service D-Notify
+		 */
+		u8Thm_Dx_Threshold_H = 0;
+		u8Thm_Dx_Threshold_L = 0;
+		u8Local_Hot_Temp = TLOCAL_HOT_S4_G3U;
+		u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_G3U;
+		/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+		u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_G3U;
+		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_G3U;
+		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_G3U;
+		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_G3U;
+		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
-			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
-	{
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		{
+			u8Fan1_Level = 1;
+			u8Fan2_Level = 1;
+
+			while (index<(sizeof(ThermalTable1_FullSpeed_G3U)/sizeof(thermal)))
+			{
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed_G3U[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed_G3U[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed_G3U[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed_G3U[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed_G3U[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed_G3U[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed_G3U[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed_G3U[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+		else
+#endif
+		{
+			while (index<(sizeof(ThermalTable1_ARL_H_G3U)/sizeof(thermal)))
+			{
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_H_G3U[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_H_G3U[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_G3U[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_G3U[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_G3U[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_G3U[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_H_G3U[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_H_G3U[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+
+		break;
+
+	default:
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 48 * 100 = 4800 */
 		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;	/* set Fan 1 Max RPM = 51 * 100 = 5100 */
@@ -637,80 +792,66 @@ void InitThermalTable1(void)
 		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
 		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
 		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
-		u8Fan1_Level = 1;
-		u8Fan2_Level = 1;
+		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
+#if (HP_GAMING_MODEL)
 
-		while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 		{
-			*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
-			*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
+			u8Fan1_Level = 1;
+			u8Fan2_Level = 1;
 
-			if (u8Thermal_Id == Use_IR_Sensor)
+			while (index<(sizeof(ThermalTable1_FullSpeed_G3T)/sizeof(thermal)))
 			{
-				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_IR_On;
-				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_IR_Off;
-			}
-			else
-#endif
-			{
-				*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_NTC_On;
-				*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_NTC_Off;
-			}
-
-			*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed[index].CFan1_Tar_RPM;
-			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed[index].CFan2_Tar_RPM;
-			index++;
-		}
-	}
-	else
-#endif	/* end of HP_GAMING_MODEL */
-	{
-		switch (u8Board_Id)
-		{
-		default:
-			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 48 * 100 = 4800 */
-			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;	/* set Fan 1 Max RPM = 51 * 100 = 5100 */
-			/* if DIS sku!!
-			 * N17 did NOT service D-Notify
-			 */
-			u8Thm_Dx_Threshold_H = 0;
-			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4;
-			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
-			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
-			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
-			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
-
-			while (index<(sizeof(ThermalTable1_ARL_H_GN21)/sizeof(thermal)))
-			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_H_GN21[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_H_GN21[index].CFan_Off;
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed_G3T[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed_G3T[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
 				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_IR_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_IR_Off;
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed_G3T[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed_G3T[index].CFan_IR_Off;
 				}
 				else
 #endif
 				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_GN21[index].CFan_NTC_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_GN21[index].CFan_NTC_Off;
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed_G3T[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed_G3T[index].CFan_NTC_Off;
 				}
 
-				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan1_Tar_RPM;
-				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_H_GN21[index].CFan2_Tar_RPM;
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed_G3T[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed_G3T[index].CFan2_Tar_RPM;
 				index++;
 			}
-
-			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
-			break;
 		}
+		else
+#endif
+		{
+			while (index<(sizeof(ThermalTable1_ARL_H_G3T)/sizeof(thermal)))
+			{
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_H_G3T[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_H_G3T[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_G3T[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_G3T[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_H_G3T[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_H_G3T[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_H_G3T[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_H_G3T[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+
+		break;
 	}
 }
 
@@ -721,66 +862,126 @@ void InitThermalTable2(void)
 {
 	UINT8 index;
 	index = 0x00;
-	u8Fan2_ExcepLv = 0;
+
+	switch (u8Board_Id)
+	{
+	case ARL_H_GN22_80W:
+		u8Fan2_ExcepLv = 0;
 #if (HP_GAMING_MODEL)
 
-	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
-			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
-	{
-		while (index<(sizeof(ThermalTable2_FullSpeed)/sizeof(thermal)))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 		{
-			*asthermalVarsTable02[index].Fan_On=ThermalTable2_FullSpeed[index].CFan_On;
-			*asthermalVarsTable02[index].Fan_Off=ThermalTable2_FullSpeed[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-			if (u8Thermal_Id == Use_IR_Sensor)
+			while (index<(sizeof(ThermalTable2_FullSpeed_G3U)/sizeof(thermal)))
 			{
-				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed[index].CFan_IR_On;
-				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_IR_Off;
-			}
-			else
-#endif
-			{
-				*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed[index].CFan_NTC_On;
-				*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed[index].CFan_NTC_Off;
-			}
-
-			*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_FullSpeed[index].CFan1_Tar_RPM;
-			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed[index].CFan2_Tar_RPM;
-			index++;
-		}
-	}
-	else
-#endif	/* end of HP_GAMING_MODEL */
-	{
-		switch (u8Board_Id)
-		{
-		default:
-			while (index<(sizeof(ThermalTable2_ARL_H_GN21)/sizeof(thermal)))
-			{
-				*asthermalVarsTable02[index].Fan_On=ThermalTable2_ARL_H_GN21[index].CFan_On;
-				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ARL_H_GN21[index].CFan_Off;
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_FullSpeed_G3U[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_FullSpeed_G3U[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
 				{
-					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_IR_On;
-					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_IR_Off;
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed_G3U[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed_G3U[index].CFan_IR_Off;
 				}
 				else
 #endif
 				{
-					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_GN21[index].CFan_NTC_On;
-					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_GN21[index].CFan_NTC_Off;
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed_G3U[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed_G3U[index].CFan_NTC_Off;
 				}
 
-				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan1_Tar_RPM;
-				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ARL_H_GN21[index].CFan2_Tar_RPM;
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_FullSpeed_G3U[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed_G3U[index].CFan2_Tar_RPM;
 				index++;
 			}
-
-			break;
 		}
+		else
+#endif
+		{
+			while (index<(sizeof(ThermalTable2_ARL_H_G3U)/sizeof(thermal)))
+			{
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_ARL_H_G3U[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ARL_H_G3U[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_G3U[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_G3U[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_G3U[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_G3U[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ARL_H_G3U[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ARL_H_G3U[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+
+		break;
+
+	default:
+		u8Fan2_ExcepLv = 0;
+#if (HP_GAMING_MODEL)
+
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		{
+			while (index<(sizeof(ThermalTable2_FullSpeed_G3T)/sizeof(thermal)))
+			{
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_FullSpeed_G3T[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_FullSpeed_G3T[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed_G3T[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed_G3T[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_FullSpeed_G3T[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_FullSpeed_G3T[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_FullSpeed_G3T[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed_G3T[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+		else
+#endif
+		{
+			while (index<(sizeof(ThermalTable2_ARL_H_G3T)/sizeof(thermal)))
+			{
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_ARL_H_G3T[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_ARL_H_G3T[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_G3T[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_G3T[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_ARL_H_G3T[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_ARL_H_G3T[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_ARL_H_G3T[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_ARL_H_G3T[index].CFan2_Tar_RPM;
+				index++;
+			}
+		}
+
+		break;
 	}
 }
 
@@ -1119,7 +1320,14 @@ void process_fan1(void)		// [CHECKED]
 				&& (u8SET_FAN2_PWM == 0)
 		   )
 		{
-			u16Target_RPM1 = Fan1AlwaysOnSpeed;
+			if (u8Board_Id == ARL_H_GN22_80W)
+			{
+				u16Target_RPM1 = Fan1AlwaysOnSpeed_G3U;
+			}
+			else
+			{
+				u16Target_RPM1 = Fan1AlwaysOnSpeed;
+			}
 		}
 		else
 		{
@@ -1303,7 +1511,14 @@ void process_fan2(void)		// [CHECKED]
 				&& (u8SET_FAN2_PWM == 0)
 		   )
 		{
-			u16Target_RPM2 = Fan2AlwaysOnSpeed;
+			if (u8Board_Id == ARL_H_GN22_80W)
+			{
+				u16Target_RPM2 = Fan2AlwaysOnSpeed_G3U;
+			}
+			else
+			{
+				u16Target_RPM2 = Fan2AlwaysOnSpeed;
+			}
 		}
 		else
 		{

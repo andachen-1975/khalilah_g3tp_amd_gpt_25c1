@@ -260,8 +260,13 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 	}
 
 #endif
+#if (PLATFORM_ID==AMD_PLATFORM)
 
+	/* AMD Platform need turn off keyboard when system in S0 and NS UUID F5 */
+	if (SystemIsS0)
+#else
 	if (SystemIsS0 && (!u8HOST_CS_FLAG))
+#endif
 	{
 		FourZoneLed_OGH_RGB_Patch(&u8Red_Color0, &PatchColorZone[0]);
 

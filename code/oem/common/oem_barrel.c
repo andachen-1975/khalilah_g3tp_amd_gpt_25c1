@@ -917,7 +917,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_150W):
-					if (u16PD_SysWatt >= (65*2))
+					if (u16PD_SysWatt >= (90*2))
 					{
 						return 0;
 					}
