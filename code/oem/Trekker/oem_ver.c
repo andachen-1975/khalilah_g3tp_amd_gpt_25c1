@@ -40,7 +40,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7J";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/23";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -57,7 +57,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JA";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/23";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -74,7 +74,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JB";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/10/23";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
