@@ -3458,7 +3458,8 @@ static void Oem_Pd_CheckPortPwr(void)
 
 #if 1		// NEED TO CHECK 0528 PD MSG
 
-			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)&&IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerSource))
+			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)
+					&&	IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable))
 			{
 				if (u8PD_MESSAGE_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
 				{
