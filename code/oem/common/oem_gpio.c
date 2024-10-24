@@ -200,7 +200,7 @@ void Init_GPIO(void)
 	GPCRM3 = 0x06;
 	GPCRM4 = 0x06;              /* CLK */
 	GPCRM5 = 0x00;              /* CS */
-#if (PLATFORM_ID==AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 	GPCRM6 = 0x00;				/* ALERT */
 	RSTS &= 0x3F;
 	DelayXms(1);
