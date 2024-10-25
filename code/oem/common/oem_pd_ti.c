@@ -18,6 +18,7 @@
  * Local Parameter Process Definition
  */
 #define DEBUG_TIPDFW            FALSE
+//#define DEBUG_PPA_ENABLE
 
 /*
  * Depends on parameter definition
@@ -1138,6 +1139,13 @@ UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 	}
 
 	/**********************************************************************/
+#ifdef DEBUG_PPA_ENABLE
+	/*
+	 * The issue is PPA Enable Fail, TI request add read 0x27 PPA status to debug
+	 * The root cause is disable statud from sink(input) to sink but wait for 'SRDY'
+	 */
+	bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_SYS_CONFIG, PD_I2C_Read_Buffer, 0);
+#endif
 
 	if (Port_Num == PD_Port1)
 	{
