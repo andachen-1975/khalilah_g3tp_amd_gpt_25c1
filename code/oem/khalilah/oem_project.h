@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -38,6 +38,7 @@
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 #endif
+
 
 /****************************************************************************
  *
@@ -713,8 +714,14 @@
  * Debug function
 
  ****************************************************************************/
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define SUPPORT_PNP_UART1
+	//#define UART_DEBUG
+#else
+	//#define SUPPORT_PNP_UART1
+	//#define UART_DEBUG
+#endif
 
-//#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

@@ -301,6 +301,10 @@ void OemHWInitialize(void)
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
 	UartMsgEnterMain();
+#else
+#ifdef SUPPORT_PNP_UART1
+	UartMsgInit();
+#endif
 #endif
 #if (IT8300_SUPPORT)
 	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */

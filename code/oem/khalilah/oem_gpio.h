@@ -10,6 +10,8 @@
  */
 #ifndef OEM_GPIO_H
 #define OEM_GPIO_H
+#include "oem_project.h"
+
 
 /*----------------------------------------------------------------------------
  * GPIO control
@@ -79,8 +81,6 @@
  *---------------------------------------------------------------------------*/
 
 #define GCR2_INIT			0x00
-
-#define GCR15_INIT			(0x00|TXDPSEL)
 
 #ifdef GPIO_VOLT_SEL_SUPPORT
 	/* General Control 19 Register (GCR19)
@@ -417,7 +417,7 @@
 #define PORTE3_CTRL     INPUT           /* SLP_S3#			*/
 #define PORTE4_CTRL     INPUT           /* ACIN				*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON			*/
-#if (PROJECT_PLATFORM == OMEN_G3V)
+#ifdef SUPPORT_PNP_UART1
 	#define PORTE6_CTRL	ALT    			/* UART_TX	*/
 #else
 	#define PORTE6_CTRL OUTPUT      	/* HDMI_POWER_EN	*/

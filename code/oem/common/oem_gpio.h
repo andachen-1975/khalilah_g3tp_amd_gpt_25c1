@@ -10,6 +10,7 @@
  */
 #ifndef OEM_GPIO_H
 #define OEM_GPIO_H
+#include "oem_project.h"
 
 /*----------------------------------------------------------------------------
  * GPIO control
