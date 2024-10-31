@@ -12,6 +12,10 @@
 #ifndef OEM_6064_H
 #define OEM_6064_H
 
+#define T_AD_AE_DELAY_TIME			150
+#define T_AD_AE_S3_DELAY_TIME		10
+
+
 extern void Hook_60PortDebug(void);
 extern void Hook_64PortDebug(void);
 extern void Hook_60Port(UINT8 KBCData);

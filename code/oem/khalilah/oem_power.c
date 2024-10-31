@@ -1754,7 +1754,16 @@ UINT8 S3_S0Variable(void)
 	oem_pd_S3ToS0();
 #endif
 #if KB_OS_INIT_DELAY
-	u8GetKbbufDelay = 150;
+#ifdef AMD_MODERN_STANDBY_S3
+	/*
+	 * After check AMD platform from M.S to S0, OS no send any command to KBC
+	 * just need short time delay or no delay to send key code to OS.
+	 * Any key wake from M.S will high fail rate when delay time set to 1.5 sec
+	 */
+	u8GetKbbufDelay = T_AD_AE_S3_DELAY_TIME;
+#else
+	u8GetKbbufDelay = T_AD_AE_DELAY_TIME;
+#endif
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -2841,7 +2850,15 @@ void EnterDeepSleep(void)
 	IER4=0x00;
 	DisableAllInterrupt();
 	// Disable module
-	DisableAdcChannel();    // Disable ADC
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* AMD system need keep ADC module for board sensor temperature detect */
+	if (!u8HOST_CS_FLAG)
+#endif
+	{
+		DisableAdcChannel();    // Disable ADC
+	}
+
 	//DACPDREG=0x03;          // Disable DAC
 	KSOL = 0xFF;
 	KSOH1 = 0xFF;
