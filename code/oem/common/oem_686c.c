@@ -383,7 +383,7 @@ void PM2_Cmd_5A(void)
 
 void PM2_Cmd_5A_Data(void)
 {
-#ifdef HP_AMD_FAN_POLICY_25C1
+#ifdef HP_25C1_BATTERY_CHANGED
 	UINT8 erase_cmd = SPICmd_Erase1KByte;
 #endif
 
@@ -392,7 +392,7 @@ void PM2_Cmd_5A_Data(void)
 		switch (PM2Data[0])
 		{
 		case 0xA5:
-#ifdef HP_AMD_FAN_POLICY_25C1
+#ifdef HP_25C1_BATTERY_CHANGED
 			if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
 			{
 				erase_cmd = SPICmd_Erase4KByte;
