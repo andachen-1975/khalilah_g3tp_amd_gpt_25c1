@@ -2553,7 +2553,12 @@ UINT8 CheckEnterDeepSleep(void)
 		return (0);
 	}
 
+#if (PLATFORM_ID == INTEL_PLATFORM)
+
 	if ((u16Dealy_Prime_Off != 0x00) || (SystemNotS5))
+#else
+	if (u16Dealy_Prime_Off != 0x00)
+#endif
 	{
 		u8SLEEP_WAIT_FLAG=0x02;
 		return (0);
@@ -3369,7 +3374,9 @@ void Hook_LPCRST(void)
 	u8S3_Resume_WA1 = 30;  						// when ACPI mode after 30sec(1sec*30)
 	u8S3_Resume_WA2 = 180; 						// just check with 30+180sec=210sec.
 	u8S3_Resume_WA3 = 6;
+#if (PLATFORM_ID == INTEL_PLATFORM)
 	u8SYS_WAKE_SOURCE = 0;
+#endif
 	CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);
 
 	if (u8BIOS_SerrLED == 0)
@@ -3438,6 +3445,10 @@ void Hook_LPCRST(void)
 #if (HP_BLT_SUPPORT)
 		// If system status is not resume form S3!!
 		BatteryAlertMessage();
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+		/* AMD Platform need wake source to send wake up event from MS */
+		u8SYS_WAKE_SOURCE = 0;
 #endif
 	}
 
