@@ -1628,11 +1628,11 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)		// NEED TO CHECK 0523
 
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PD_STATUS, PD_I2C_Read_Buffer, 0))
 				{
-					RamDebug(0xFF);
-					RamDebug(asPDDataS[Port_Num].Status2);
-					RamDebug(PD_I2C_Read_Buffer[0]);
+					TIPD_RamDebug(0xFF);
+					TIPD_RamDebug(asPDDataS[Port_Num].Status2);
+					TIPD_RamDebug(PD_I2C_Read_Buffer[0]);
 					bTemp = (PD_I2C_Read_Buffer[0] & 0x0C) >> 2;
-					RamDebug(bTemp);
+					TIPD_RamDebug(bTemp);
 
 					if (bTemp != 0)
 					{
@@ -1640,7 +1640,7 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)		// NEED TO CHECK 0523
 					}
 
 					asPDDataS[Port_Num].Status2 |= (bTemp << 2);
-					RamDebug(asPDDataS[Port_Num].Status2);
+					TIPD_RamDebug(asPDDataS[Port_Num].Status2);
 				}
 			}
 		}
@@ -1686,11 +1686,11 @@ void Hook_SMBPdGetPdStatusOk(UINT8 Port_Num)
 		{
 			if (IS_MASK_CLEAR(asPDDataS[Port_Num].Status1, PdCurContract))
 			{
-				RamDebug(0xFF);
-				RamDebug(asPDDataS[Port_Num].Status2);
-				RamDebug(PD_I2C_Read_Buffer[0]);
+				TIPD_RamDebug(0xFF);
+				TIPD_RamDebug(asPDDataS[Port_Num].Status2);
+				TIPD_RamDebug(PD_I2C_Read_Buffer[0]);
 				bTemp = (PD_I2C_Read_Buffer[0] & 0x0C) >> 2;
-				RamDebug(bTemp);
+				TIPD_RamDebug(bTemp);
 
 				if (bTemp != 0)
 				{
@@ -1698,7 +1698,7 @@ void Hook_SMBPdGetPdStatusOk(UINT8 Port_Num)
 				}
 
 				asPDDataS[Port_Num].Status2 |= (bTemp << 2);
-				RamDebug(asPDDataS[Port_Num].Status2);
+				TIPD_RamDebug(asPDDataS[Port_Num].Status2);
 			}
 		}
 	}
@@ -4220,8 +4220,8 @@ void PD_PatchLoadCode(UINT8 port)
 				{
 					PDRomLess_WACnt++;
 					u8PD_Init_Timer = 2;
-					RamDebug(0xB4);
-					RamDebug(0xB4);
+					TIPD_RamDebug(0xB4);
+					TIPD_RamDebug(0xB4);
 					u8PD_Init_DelayTimer = 0;
 					SET_MASK(u8PD_RomLess_Proc, (PD_PatchFail << Port_Num));
 					CLEAR_MASK(u8PD_RomLess_Proc, (PD_Patching << Port_Num));
@@ -4240,8 +4240,8 @@ void PD_PatchLoadCode(UINT8 port)
 			{
 				PDRomLess_WACnt++;
 				u8PD_Init_Timer = 1;
-				RamDebug(0xB5);
-				RamDebug(0xB5);
+				TIPD_RamDebug(0xB5);
+				TIPD_RamDebug(0xB5);
 				u8PD_Init_DelayTimer = 0;
 			}
 

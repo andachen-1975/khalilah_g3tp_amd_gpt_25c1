@@ -2211,7 +2211,7 @@ void service_smbus1(void)
 		if (IS_MASK_SET(uSmbusX_Status,SMBus1_Fail)) 		/* if protocol fail */
 		{
 			smb_cmd_tb_ptr->errorfunc();
-			RamDebug(0x88);
+			SMBUS_RamDebug(0x88);
 		}
 		else
 		{
@@ -2221,11 +2221,11 @@ void service_smbus1(void)
 				clear_bat1_fail_counter();
 			}
 
-			RamDebug(0x77);
+			SMBUS_RamDebug(0x77);
 			smb_cmd_tb_ptr->hookfunc();				/* OEM OK hook function */
 		}
 
-		RamDebug(*SMBUS_CTRL_TBL[SMbusCh1].index);
+		SMBUS_RamDebug(*SMBUS_CTRL_TBL[SMbusCh1].index);
 		CLEAR_MASK(uSmbusX_Status,SMBus1_OK);
 		CLEAR_MASK(uSmbusX_Status,SMBus1_Fail); /* To clear flag */
 	}
