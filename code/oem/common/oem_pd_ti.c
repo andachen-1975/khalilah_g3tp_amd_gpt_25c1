@@ -209,49 +209,52 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 #endif	/* end of TYPEC_PD_ROMLESS */
 }
 
-#if AMD_MUX_ERROR_SUPPORT
-UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
+#if (PD_MUX_ERROR_HANDLING)
+UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN)
 {
-	if (PortN>=PD_PortAll)
+	if (PortN >= PD_PortAll)
 	{
 		return FALSE;
 	}
 
-	if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done)
-			||(IS_MASK_CLEAR(u8BIOS_Dbg_Flag,BIOS_APU_INIT_Done)))
+	if (IS_MASK_SET(asPDDataS[PortN].FAStat, Mux_Err_Handle_Done)
+#if (PROJECT_PLATFORM == AMD_PLATFORM)
+			|| IS_MASK_CLEAR(u8BIOS_Dbg_Flag, BIOS_APU_INIT_Done)
+#endif
+	   )
 	{
 		return FALSE;
 	}
 
-	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1, PdPortConnect))
 	{
-		SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done);
+		SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_Done);
 		return FALSE;
 	}
 
-	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[PortN].address, TPS65988_REG_DP_SID_STATUS, PD_I2C_Read_Buffer,32))
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[PortN].address, TPS65988_REG_DP_SID_STATUS, PD_I2C_Read_Buffer, 32))
 	{
-		if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry))
+		if (IS_MASK_SET(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltReEntry))
 		{
 			/*
 			 * 0x58 DP SID
 			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
 			 */
-			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
+			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0], BIT1))
 			{
-				if (ti_PD_AlterModeEntry(PortN))
+				if (Ti_PD_AltModeEntry(PortN))
 				{
-					CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
-					SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_Done);
+					CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltReEntry);
+					SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_Done);
 				}
 				else
 				{
-					MUX_Reset_Deffered_Timer = 10;
+					u8MUX_Reset_Deffered_Timer = 10;
 				}
 			}
 			else
 			{
-				MUX_Reset_Deffered_Timer = 10;
+				u8MUX_Reset_Deffered_Timer = 10;
 			}
 		}
 		else
@@ -261,18 +264,28 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 			 * Status Register UINT8 1, bit 1 (DPModeActive bit)
 			 * Not set, need reset Mux
 			 */
-			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0],BIT1))
+			if (IS_MASK_CLEAR(PD_I2C_Read_Buffer[0], BIT1))
 			{
-				MUX_Reset_Deffered_Timer = 3;
-				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_MuxR);
-				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
+				u8MUX_Reset_Deffered_Timer = 3;
+				SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_MuxR);
+				CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltReEntry);
+				TIPD_RamDebug(0xD1);
+				TIPD_RamDebug(PortN);
+				TIPD_RamDebug(0x23);
 			}
 			else
 			{
 				/* DP mode, need Exit then Enter */
-				MUX_Reset_Deffered_Timer = 1;
-				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_MuxR);
-				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit);
+#if (PLATFORM_ID == INTEL_PLATFORM)
+				u8MUX_Reset_Deffered_Timer = 70;
+#else
+				u8MUX_Reset_Deffered_Timer = 1;
+#endif
+				CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_MuxR);
+				SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltExit);
+				TIPD_RamDebug(0xD1);
+				TIPD_RamDebug(PortN);
+				TIPD_RamDebug(0x24);
 			}
 		}
 
@@ -282,24 +295,29 @@ UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN)
 	return FALSE;
 }
 
-UINT8 ti_PD_MuxReset(UINT8 PortN)
+UINT8 Ti_PD_MuxReset(UINT8 PortN)
 {
-	if (PortN>=PD_PortAll)
+	if (PortN >= PD_PortAll)
 	{
 		return FALSE;
 	}
 
-	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1, PdPortConnect))
 	{
 		return FALSE;
 	}
 
 	PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 	PD_I2C_Write_Buffer[1] = 2;
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	PD_I2C_Write_Buffer[2] = 0x01;     /* 0x0001 */
+	PD_I2C_Write_Buffer[3] = 0x00;
+#else
 	PD_I2C_Write_Buffer[2] = 0x00;     /* 0x0200 */
 	PD_I2C_Write_Buffer[3] = 0x02;     /* Set Bit9 for USB3RetryOnAMDRenoirMux */
+#endif
 
-	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,4, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 4, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 	{
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 		PD_I2C_Write_Buffer[1] = 4;
@@ -308,7 +326,7 @@ UINT8 ti_PD_MuxReset(UINT8 PortN)
 		PD_I2C_Write_Buffer[4] = 0x78; /* x */
 		PD_I2C_Write_Buffer[5] = 0x52; /* R */
 
-		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 		{
 			return TRUE;
 		}
@@ -317,14 +335,14 @@ UINT8 ti_PD_MuxReset(UINT8 PortN)
 	return FALSE;
 }
 
-UINT8 ti_PD_AlterModeExit(UINT8 PortN)
+UINT8 Ti_PD_AltModeExit(UINT8 PortN)
 {
-	if (PortN>=PD_PortAll)
+	if (PortN >= PD_PortAll)
 	{
 		return FALSE;
 	}
 
-	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1, PdPortConnect))
 	{
 		return FALSE;
 	}
@@ -335,7 +353,7 @@ UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 	PD_I2C_Write_Buffer[3] = 0x01; /* For DP mode 0xFF01 */
 	PD_I2C_Write_Buffer[4] = 0xFF;
 
-	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,5, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 5, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 	{
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 		PD_I2C_Write_Buffer[1] = 4;
@@ -344,13 +362,17 @@ UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 		PD_I2C_Write_Buffer[4] = 0x45; /* E */
 		PD_I2C_Write_Buffer[5] = 0x78; /* x */
 
-		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 		{
-			if (IS_MASK_SET(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit))
+			if (IS_MASK_SET(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltExit))
 			{
-				CLEAR_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_AlExit);
-				SET_MASK(asPDDataS[PortN].FAStat,AMD_Err_Handle_ReEntry);
-				MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+				CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltExit);
+				SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltReEntry);
+#if (PLATFORM_ID == INTEL_PLATFORM)
+				u8MUX_Reset_Deffered_Timer = 20;
+#else
+				u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+#endif
 			}
 
 			return TRUE;
@@ -360,14 +382,14 @@ UINT8 ti_PD_AlterModeExit(UINT8 PortN)
 	return FALSE;
 }
 
-UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
+UINT8 Ti_PD_AltModeEntry(UINT8 PortN)
 {
-	if (PortN>=PD_PortAll)
+	if (PortN >= PD_PortAll)
 	{
 		return FALSE;
 	}
 
-	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1,PdPortConnect))
+	if (IS_MASK_CLEAR(asPDDataS[PortN].Status1, PdPortConnect))
 	{
 		return FALSE;
 	}
@@ -378,7 +400,7 @@ UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
 	PD_I2C_Write_Buffer[3] = 0x01; /* For DP mode 0xFF01 */
 	PD_I2C_Write_Buffer[4] = 0xFF;
 
-	if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,5, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+	if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 5, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 	{
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_CMD1;
 		PD_I2C_Write_Buffer[1] = 4;
@@ -387,7 +409,7 @@ UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
 		PD_I2C_Write_Buffer[4] = 0x45; /* E */
 		PD_I2C_Write_Buffer[5] = 0x6E; /* n */
 
-		if (I2CCompatibleWrite2Read(SmPD_Ch,asTiPDConfigS[PortN].address,6, PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer))
+		if (I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[PortN].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer))
 		{
 			return TRUE;
 		}
@@ -395,7 +417,113 @@ UINT8 ti_PD_AlterModeEntry(UINT8 PortN)
 
 	return FALSE;
 }
-#endif /* AMD_MUX_ERROR_SUPPORT */
+
+void CHK_AMD_Error_Handle()
+{
+	UINT8 u8_pd_port;
+
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
+	{
+		if (IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_MuxR+Mux_Err_Handle_AltReEntry))
+		{
+			u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+		}
+	}
+}
+
+void Reset_Mux_Error_Handle_Flags()
+{
+	UINT8 u8_pd_port;
+
+	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
+	{
+		CLEAR_MASK(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_Done);
+	}
+
+	u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+	CLEAR_MASK(u8BIOS_Dbg_Flag, BIOS_APU_INIT_Done);
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	CLEAR_MASK(u8BIOS_Dbg_Flag, BIOS_HRS_Done);
+#endif
+}
+
+
+void Check_Mux_Reset()		// [CHECKED]
+{
+	UINT8 u8_pd_port;
+	u8_pd_port = AMD_APU_PORT;
+
+	if (u8MUX_Reset_Deffered_Timer > 0)
+	{
+		if (IS_MASK_SET(u8POWER_FLAG1, power_on))
+		{
+			u8MUX_Reset_Deffered_Timer--;
+
+			if (IS_MASK_SET(u8BIOS_Dbg_Flag, BIOS_APU_INIT_Done)
+					&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].FAStat,(Mux_Err_Handle_MuxR + Mux_Err_Handle_AltExit + Mux_Err_Handle_AltReEntry))
+			   )
+			{
+				u8MUX_Reset_Deffered_Timer = 0;
+			}
+
+#if (PLATFORM_ID == INTEL_PLATFORM)
+
+			if (IS_MASK_SET(u8BIOS_Dbg_Flag, BIOS_HRS_Done)
+					&& IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_AltExit))
+			{
+				u8MUX_Reset_Deffered_Timer = 0;
+			}
+
+#endif
+		}
+
+		if ((u8MUX_Reset_Deffered_Timer == 0) && IS_MASK_SET(u8POWER_FLAG1, power_on))
+		{
+			for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
+			{
+				if (u8_pd_port != AMD_APU_PORT)
+				{
+					continue;
+				}
+
+				if (IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_MuxR))
+				{
+					TIPD_RamDebug(0xD1);
+					TIPD_RamDebug(u8_pd_port);
+					TIPD_RamDebug(0x01);
+
+					if (Ti_PD_MuxReset(u8_pd_port))
+					{
+						CLEAR_MASK(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_MuxR);
+						SET_MASK(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_Done);
+					}
+				}
+				else if (IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_AltExit))
+				{
+					TIPD_RamDebug(0xD1);
+					TIPD_RamDebug(u8_pd_port);
+					TIPD_RamDebug(0x02);
+					Ti_PD_AltModeExit(u8_pd_port);
+				}
+				else if (IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_AltReEntry))
+				{
+					TIPD_RamDebug(0xD1);
+					TIPD_RamDebug(u8_pd_port);
+					TIPD_RamDebug(0x04);
+					Ti_PD_GetDP_SIDStatus(u8_pd_port);
+				}
+				else if (IS_MASK_CLEAR(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_Done))
+				{
+					TIPD_RamDebug(0xD1);
+					TIPD_RamDebug(u8_pd_port);
+					TIPD_RamDebug(0x03);
+					Ti_PD_GetDP_SIDStatus(u8_pd_port);
+				}
+			}
+		}
+	}
+}
+#endif /* PD_MUX_ERROR_HANDLING */
 
 UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 {
@@ -410,7 +538,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 #else
 	PD_I2C_Write_Buffer[1] = 7;		/* byte count = 7 */
 #endif
-#if (AMD_MUX_ERROR_SUPPORT)
+#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
 	PD_I2C_Write_Buffer[1] = 10;	/* byte count = 10 */
 #endif
 	/*
@@ -497,11 +625,11 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 	 * BIT(49): AMEntered
 	 * BIT(48): AMEntryFail
 	 */
-#if AMD_MUX_ERROR_SUPPORT
+#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
 	PD_I2C_Write_Buffer[8] = 0x10;
 #else
 	PD_I2C_Write_Buffer[8] = 0x00;
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#endif /* PD_MUX_ERROR_HANDLING */
 	/*
 	 * BIT(63): Intel_VID_StatusUpdate
 	 * BIT(62): DP_SID_StatusUpdate
@@ -517,7 +645,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 #else
 	PD_I2C_Write_Buffer[9] = 0x00;
 #endif
-#if AMD_MUX_ERROR_SUPPORT
+#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
 	/*
 	 * BIT(71): NotSupportedReceived
 	 * BIT(70): EventSOCAck_Timeout
@@ -541,7 +669,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 	 */
 	PD_I2C_Write_Buffer[11] = 0x01; //Set bit 8 of UINT8 9~10
 #endif
-#if AMD_MUX_ERROR_SUPPORT
+#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
 	return I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[Port_Num].address, 12, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer);
 #else
 #if (HP_ALT_MODE_SUPPORT)
@@ -2193,6 +2321,30 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 	}
 
 #endif //HP_ALT_MODE_SUPPORT
+#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+
+	if (IS_MASK_SET(PD_IntRBuf[9], BIT0))
+	{
+		if (PortN == AMD_APU_PORT)
+		{
+			TIPD_RamDebug(0xD1);
+			TIPD_RamDebug(PortN);
+			TIPD_RamDebug(0xFA);
+			CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_Done+Mux_Err_Handle_AltReEntry+Mux_Err_Handle_MuxR);
+			u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+			Ti_PD_GetDP_SIDStatus(PortN);
+		}
+	}
+
+	if (IS_MASK_SET(PD_IntRBuf[6], BIT4))
+	{
+		TIPD_RamDebug(0xD1);
+		TIPD_RamDebug(PortN);
+		TIPD_RamDebug(0xFB);
+		Ti_PD_GetDP_SIDStatus(PortN);
+	}
+
+#endif
 }
 
 void PD_Port_Init(UINT8 Port_Num)
@@ -4304,7 +4456,7 @@ void TiSetPDAltModeHighResolutionMode()
 			{
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 0))
 				{
-					if ((PD_I2C_Read_Buffer[2] != 0x14) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
+					if (PD_I2C_Read_Buffer[2] != 0x14)
 					{
 #if (PLATFORM_ID==INTEL_PLATFORM)
 						PD_I2C_Read_Buffer[2] = 0x14;		/* enable high resolution mode – 4lane */
@@ -4328,6 +4480,14 @@ void TiSetPDAltModeHighResolutionMode()
 
 #endif
 					}
+					else
+					{
+						CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
+					}
+
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == INTEL_PLATFORM))
+					SET_MASK(u8BIOS_Dbg_Flag, BIOS_HRS_Done);
+#endif
 				}
 			}
 		}
@@ -4341,7 +4501,7 @@ void TiSetPDAltModeHighResolutionMode()
 			{
 				if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 0))
 				{
-					if ((PD_I2C_Read_Buffer[2] != 0x1C) || IS_MASK_SET(u8PDHighResolutionStatus, NeedSetPD_0x51Reg))
+					if (PD_I2C_Read_Buffer[2] != 0x1C)
 					{
 #if (PLATFORM_ID==INTEL_PLATFORM)
 						PD_I2C_Read_Buffer[2] = 0x1C;		/* disable high resolution mode – 2Lane+USB3.2 */
@@ -4365,6 +4525,14 @@ void TiSetPDAltModeHighResolutionMode()
 
 #endif
 					}
+					else
+					{
+						CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
+					}
+
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == INTEL_PLATFORM))
+					SET_MASK(u8BIOS_Dbg_Flag, BIOS_HRS_Done);
+#endif
 				}
 			}
 		}

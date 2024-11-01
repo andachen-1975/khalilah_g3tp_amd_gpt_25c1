@@ -2541,10 +2541,10 @@ typedef struct _PD_Data
 #define PWR_ATTACHED                BIT3    /* 0: source  1: sink */
 
 #if (TYPEC_PD_TYPE & TI_PD)
-	#define AMD_Err_Handle_MuxR  	    BIT4	/* 1: Need Error Handle do MuxR */
-	#define AMD_Err_Handle_AlExit       BIT5	/* 1: Need Error Handle Exit Alt mode */
-	#define AMD_Err_Handle_ReEntry	    BIT6	/* 1: Need Error Handle Re entry Alt mode */
-	#define AMD_Err_Handle_Done         BIT7	/* 1: Error Handle done */
+	#define Mux_Err_Handle_MuxR			BIT4	/* 1: Need Error Handle do MuxR */
+	#define Mux_Err_Handle_AltExit		BIT5	/* 1: Need Error Handle Exit Alt mode */
+	#define Mux_Err_Handle_AltReEntry	BIT6	/* 1: Need Error Handle Re entry Alt mode */
+	#define Mux_Err_Handle_Done         BIT7	/* 1: Error Handle done */
 #endif
 //#define u8PD_Fail_Retry_Time		ECMEM_U8(OEMRAM8+0xC6)
 /* Free 0x08BE ~ 0x08CB  */
@@ -2928,9 +2928,12 @@ typedef struct _EC_Rom_Data
 	//#define   u8OS_SKU 			    ECMEM_U8(OEMRAMA+0xC4)
 #endif /*(CATERR_DETECTION)*/
 //#define u8Q46_DelayTimer      	ECMEM_U8(OEMRAMA+0xC5)
+#define u8MUX_Reset_Deffered_Timer	ECMEM_U8(OEMRAMA+0xC5)
+#define MUX_RESET_DEFERRED_TIME		40		// Timebase: 100ms
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8BIOS_Dbg_Flag				ECMEM_U8(OEMRAMA+0xC6)
 #define BIOS_APU_INIT_Done      	BIT4
+#define BIOS_HRS_Done				BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8ESCD_Timer				ECMEM_U8(OEMRAMA+0xC7)

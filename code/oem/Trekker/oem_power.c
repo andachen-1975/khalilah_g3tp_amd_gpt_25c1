@@ -2065,10 +2065,10 @@ UINT8 S0_S5Variable(void)
 #endif
 	HpOghClearDplxSetting();
 	GpuClearDplxSetting();
-#if AMD_MUX_ERROR_SUPPORT
-	// Do error handle each time of S4/S5.
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#if (PD_MUX_ERROR_HANDLING)
+	// Do MUX error handle each time of S4/S5.
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif

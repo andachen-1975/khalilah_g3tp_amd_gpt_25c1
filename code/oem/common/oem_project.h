@@ -570,12 +570,6 @@
 	#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
 #endif
 
-#if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE & TI_PD))
-	#define AMD_MUX_ERROR_SUPPORT 			TRUE
-#else
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE
-#endif
-
 #if(TYPEC_PD_TYPE & TI_PD)
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
@@ -589,6 +583,7 @@
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			TRUE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
@@ -603,6 +598,7 @@
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
@@ -617,6 +613,7 @@
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #endif
 
