@@ -303,7 +303,6 @@ void ConfigACOut(void)
 	 * (FY23-OPP and PAV-G7Hx(RPL) issue-SIO2153051-[SIT][BIOS][RPL-P][W11]The unit can not automatically reset to normal operation after remove AC if set factory mode via WMI command 0x29.)
 	 */
 	CLEAR_MASK(u8BIOS_OPTION_MODE, bios_factory_mode);
-	u16CellOVP_Curr = 0;
 	u8Mfg_Charge_Flow = 0;
 	/* modify Reset Factory Battery learning command and set default 66% */
 	u8Mfg_RSOC = 60;

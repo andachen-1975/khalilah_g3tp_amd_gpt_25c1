@@ -525,6 +525,8 @@ void DisableCharger(void)		// [CHECKED]
  */
 void ChargerMethod(void)		// NEED TO CHECK
 {
+	UINT32 LTemp = 0;
+
 	switch (u8SBC_Set_Step)
 	{
 	case SCSTEP_CHG_RD_REG :
@@ -576,7 +578,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 			else
 			{
-				u16SBC_Input_Current = (UINT16)((u16SBC_InCurr * AC_CURRENT_SENSE)/AC_SENSE_BASE);
+				LTemp = u16SBC_InCurr;
+				u16SBC_Input_Current = (UINT16)SBC_InputCurrent(LTemp);
 			}
 
 			/*

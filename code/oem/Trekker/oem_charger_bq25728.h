@@ -275,16 +275,19 @@
 	#define VOLT_WUCHG_2S 	 		8400
 	#define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
-	//#define CURR_WUCHG				((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_WUCHG				((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_O2WUCHG			((2048 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_PRECHG  			((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_PRECHG_128     	((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_PRECHG_192     	((192  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_CHG_128        	((128  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_CHG_256        	((256  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_CHG_384     		((384  * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
-	#define CURR_MAXCHG         	((4450 * (DC_CURRENT_SENSE))/DC_SENSE_BASE)
+	#define SBC_ChargeCurrent(x)	(( x * DC_CURRENT_SENSE)/DC_SENSE_BASE)
+	#define SBC_InputCurrent(x) 	(( x * AC_CURRENT_SENSE)/AC_SENSE_BASE)
+
+	//#define CURR_WUCHG				SBC_ChargeCurrent(128)
+	#define CURR_WUCHG				SBC_ChargeCurrent(256)
+	#define CURR_O2WUCHG			SBC_ChargeCurrent(2048)
+	#define CURR_PRECHG  			SBC_ChargeCurrent(256)
+	#define CURR_PRECHG_128     	SBC_ChargeCurrent(128)
+	#define CURR_PRECHG_192     	SBC_ChargeCurrent(192)
+	#define CURR_CHG_128        	SBC_ChargeCurrent(128)
+	#define CURR_CHG_256        	SBC_ChargeCurrent(256)
+	#define CURR_CHG_384     		SBC_ChargeCurrent(384)
+	#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)
 
 
 	#if (BAT_CHARGER_SUPPORT)

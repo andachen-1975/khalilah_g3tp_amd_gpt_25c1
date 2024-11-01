@@ -141,7 +141,6 @@ void ConfigBATOut(void)
 	u16Cell2_Volt = 0;
 	u16Cell3_Volt = 0;
 	u16Cell4_Volt = 0;
-	u16CellOVP_Curr = 0;
 	/* exit debug mode */
 	u8BAT1_MISC &= 0xE1;
 	/* WMICHG */
@@ -436,74 +435,6 @@ void ProcessMfgAutocharge(void)		// [CHECKED]
 		u8Mfg_Charge_Flow |= 0x80;
 	}
 }
-
-#if 0
-/*
- * Check battery cell voltage over protect
- */
-void CheckCellOVP(void)
-{
-	UINT8 temp;
-	UINT16 wBatCV_temp;
-
-	if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
-	{
-		/*
-		 * design voltage over 14000mV for 4S
-		 * Set to 4.45V /cell
-		 */
-		wBatCV_temp = ((u16BAT1_CV/4)+50);
-	}
-	else
-	{
-		wBatCV_temp = ((u16BAT1_CV/3)+50);
-	}
-
-	if ((u16Cell_Max_Volt > wBatCV_temp) && (u16BAT1_CV !=0))
-	{
-		u8CellOVP_Count++;
-
-		if (u8CellOVP_Count > 10)
-		{
-			/* 10 second hysteresis */
-			u8CellOVP_Count=0;
-
-			if (u16BAT1_Chg_Current > 256)
-			{
-				if (u16BAT1_Chg_Current < 128)
-				{
-					u16BAT1_Chg_Current -= 1;
-					temp = 256 - 128;
-					u16BAT1_Chg_Current += temp;
-				}
-				else
-				{
-					u16BAT1_Chg_Current -= 128;
-				}
-			}
-			else
-			{
-				if (u16BAT1_Chg_Current < 128)
-				{
-					u16BAT1_Chg_Current = 1;
-					DisableCharger();
-				}
-				else
-				{
-					u16BAT1_Chg_Current -= 128;
-				}
-			}
-
-			u16CellOVP_Curr=u16BAT1_Chg_Current
-							NormalChargeBattery();
-		}
-	}
-	else
-	{
-		u8CellOVP_Count=0;
-	}
-}
-#endif
 
 /*
  * Process battery discharge
@@ -1388,61 +1319,66 @@ void ResetWMIChargeControl(void)
 /*
  * The function of battery Normal / Fast charger
  */
-void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
+void NormalChargeBattery(void)
 {
 	UINT16 wTemp = 0;
-	u16SBC_Charge_Current = CURR_CHG_128;
+#if (SUPPORT_S0_0p7C_LIMIT)
+	UINT16 wTemp_0p7C = 0;
+#endif
+	wTemp = CURR_CHG_128;
 
 	if (IS_MASK_SET(u8Charger_Status, NVDC_Disable_Charger))
 	{
 		/* set charge currnt to 0 when NVDC mode need disable hybrid power!! */
-		u16SBC_Charge_Current = 0;
+		wTemp = 0;
 	}
 	else if (SystemIsS0 && (IS_MASK_SET(u8SYS_MISC2, cpu_prochot) || IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_recharge)))
 	{
 		/* set charge current to 128mA when OCP occurred. */
-		u16SBC_Charge_Current = CURR_CHG_128;
+		wTemp = CURR_CHG_128;
 	}
 	else
 	{
-		if (u16CellOVP_Curr == 0)
-		{
-			wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+#if (SUPPORT_S0_0p7C_LIMIT)
+		wTemp_0p7C = ((u16BAT1_DCAP * 7) / 10);
 
-			if (wTemp > CURR_MAXCHG)
+		if (SystemIsS0 && (u8BAT1_RSOC <= 50))
+		{
+			if (u16BAT1_CC < wTemp_0p7C)
 			{
-				/* Modify from 3600 mA to 3920 mA */
-				wTemp = CURR_MAXCHG;
+				wTemp = SBC_ChargeCurrent(u16BAT1_CC);
 			}
 			else
 			{
-				u16SBC_Chg_Curr_Last = u16BAT1_CC;
+				wTemp = SBC_ChargeCurrent(wTemp_0p7C);
 			}
 		}
 		else
 		{
-			if (u16CellOVP_Curr > CURR_MAXCHG)
-			{
-				/* Modify from 3600 mA to 3920 mA */
-				wTemp = CURR_MAXCHG;
-			}
-			else
-			{
-				wTemp=((u16CellOVP_Curr * DC_CURRENT_SENSE) / DC_SENSE_BASE);
-			}
+			wTemp = SBC_ChargeCurrent(u16BAT1_CC);
 		}
 
-		u16SBC_Charge_Current = wTemp;
+#else
+		wTemp = SBC_ChargeCurrent(u16BAT1_CC);
+#endif
+
+		if (wTemp > CURR_MAXCHG)
+		{
+			/* Modify from 3600 mA to 3920 mA */
+			wTemp = CURR_MAXCHG;
+		}
 	}
 
-#ifdef BQ24800	// NEED TO CHECK 0617
+#ifdef BQ24800
 
-	if ((u16SBC_Charge_Current < CURR_CHG_256) && (u16SBC_Charge_Current != 0))
+	if ((wTemp < CURR_CHG_256) && (wTemp != 0))
 	{
-		u16SBC_Charge_Current = CURR_CHG_256;
+		wTemp = CURR_CHG_256;
 	}
 
 #endif
+	u16SBC_Chg_Curr_Last = wTemp;
+	u16SBC_Charge_Current = wTemp;
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
@@ -1452,49 +1388,68 @@ void NormalChargeBattery(void)		// NEED TO CHECK S0 0.7C CHARGE
 /*
  * The function of battery Pre-charger
  */
-void PreChargeBattery(void)		// [CHECKED]
+void PreChargeBattery(void)
 {
 	UINT16 wTemp = 0;
-	u16SBC_Charge_Current = CURR_PRECHG_128;
+#if (SUPPORT_S0_0p7C_LIMIT)
+	UINT16 wTemp_0p7C = 0;
+#endif
+	wTemp = CURR_PRECHG_128;
 
 	if (u16BAT1_CC <= 150)
 	{
-		u16SBC_Charge_Current = CURR_PRECHG_128;
+		wTemp = CURR_PRECHG_128;
 	}
 	else if (u16BAT1_CC < 256)
 	{
 		/* 129~255 mA */
-		u16SBC_Charge_Current = CURR_PRECHG_192;
+		wTemp = CURR_PRECHG_192;
 	}
 	else if (u16BAT1_CC < 300)
 	{
-		u16SBC_Charge_Current = CURR_PRECHG;
+		wTemp = CURR_PRECHG;
 	}
 	else
 	{
-		wTemp = ((u16BAT1_CC * DC_CURRENT_SENSE) / DC_SENSE_BASE);
+#if (SUPPORT_S0_0p7C_LIMIT)
+		wTemp_0p7C = ((u16BAT1_DCAP * 7) / 10);
+
+		if (SystemIsS0 && (u8BAT1_RSOC <= 50))
+		{
+			if (u16BAT1_CC < wTemp_0p7C)
+			{
+				wTemp = SBC_ChargeCurrent(u16BAT1_CC);
+			}
+			else
+			{
+				wTemp = SBC_ChargeCurrent(wTemp_0p7C);
+			}
+		}
+		else
+		{
+			wTemp = SBC_ChargeCurrent(u16BAT1_CC);
+		}
+
+#else
+		wTemp = SBC_ChargeCurrent(u16BAT1_CC);
+#endif
 
 		if (wTemp > CURR_MAXCHG)
 		{
 			/* Modify from 3600 mA to 3920 mA */
 			wTemp = CURR_MAXCHG;
 		}
-		else
-		{
-			//wTemp = ((u16BAT1_CC*(DC_CURRENT_SENSE))/DC_SENSE_BASE);
-		}
-
-		u16SBC_Charge_Current = wTemp;
 	}
 
-#ifdef BQ24800	// NEED TO CHECK 0617
+#ifdef BQ24800
 
-	if ((u16SBC_Charge_Current < CURR_CHG_256) && (u16SBC_Charge_Current != 0))
+	if ((wTemp < CURR_CHG_256) && (wTemp != 0))
 	{
-		u16SBC_Charge_Current = CURR_CHG_256;
+		wTemp = CURR_CHG_256;
 	}
 
 #endif
+	u16SBC_Charge_Current = wTemp;
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();

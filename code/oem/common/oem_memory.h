@@ -2862,11 +2862,7 @@ typedef struct _T_DEVICE_INFO
 #define u16Cell_Max_Volt			ECMEM_U16(OEMRAMA+0x08)
 #define	u8Cell_Count				ECMEM_U8(OEMRAMA+0x0A)
 #define	u8BAT1_Cell					ECMEM_U8(OEMRAMA+0x0B)
-#define u16CellOVP_Curr		    	ECMEM_U16(OEMRAMA+0x10)
-//#define u16CellTestV				ECMEM_U16(OEMRAMA+0x12)
-#define	u8CellOVP_Count				ECMEM_U8(OEMRAMA+0x14)
-//#define u8ForFanSelfTest    		ECMEM_U8(OEMRAMA+0x15)
-//#define u8FanSelfTestDelayCunt  	ECMEM_U8(OEMRAMA+0x16)
+/* Free 0x0A0C ~ 0x0A16 */
 #define	u8Fan1_ExcepLv				ECMEM_U8(OEMRAMA+0x17)	/* (app) Fan #1 Expect Level */
 #define	u8Fan2_ExcepLv				ECMEM_U8(OEMRAMA+0x18)	/* (app) Fan #2 Expect Level */
 /* Free 0x0A19 ~ 0x0A1F */

@@ -270,30 +270,11 @@ void CheckPreChgVolt(void)		// [CHECKED]
  */
 void SetFastChargeControl(void)		// [CHECKED]
 {
-	if (u16CellOVP_Curr == 0)
+	if (u16BAT1_CC != 0)
 	{
-		if (u16BAT1_CC != 0)
-		{
-			if ((u16SBC_Chg_Curr_Last != u16BAT1_CC)
-					&& IS_MASK_CLEAR(u8SYS_MISC2, cpu_prochot)
-					&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_recharge))
-			{
-				NormalChargeBattery();
-			}
-			else
-			{
-				u8SBC_ReWrTimer++;
-
-				if (u8SBC_ReWrTimer >= SCStep_ReEnableCounter)
-				{
-					NormalChargeBattery();
-				}
-			}
-		}
-	}
-	else
-	{
-		if (u16SBC_Chg_Curr_Last != u16CellOVP_Curr)
+		if ((u16SBC_Chg_Curr_Last != u16BAT1_CC)
+				&& IS_MASK_CLEAR(u8SYS_MISC2, cpu_prochot)
+				&& IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_recharge))
 		{
 			NormalChargeBattery();
 		}
@@ -314,15 +295,8 @@ void SetFastChargeControl(void)		// [CHECKED]
  */
 void SetFastChargeCurrent(void)		// [CHECKED]
 {
-	if (u16CellOVP_Curr == 0)
+	if (u16BAT1_CC != 0)
 	{
-		if (u16BAT1_CC != 0)
-		{
-		}
-		else
-		{
-			Transfer2TerminateChrg();
-		}
 	}
 	else
 	{
@@ -909,7 +883,6 @@ void ChargerManager(void)		// [CHECK]
 
 	case WaitingCharge:
 		/* Waiting for system charging */
-		//CheckCellOVP();
 		ReadChargeCurrent();
 		SetChargeOVP();
 		CheckEnterPreCharge();
@@ -935,7 +908,6 @@ void ChargerManager(void)		// [CHECK]
 
 	case NormalCharge:
 		/* normal charging, slow and fast charging */
-		//CheckCellOVP();
 		SetFastChargeControl();
 		SetChargeOVP();
 		SetFastChargeCurrent();
