@@ -169,6 +169,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pmic_hal.o\
 	$(OBJ_PATH)/oem_board.o\
 	$(OBJ_PATH)/oem_hp_ogh.o\
+	$(OBJ_PATH)/oem_max6958.o\
 	$(OBJ_PATH)/oem_powerlimit.o\
 	$(OBJ_PATH)/oem_ver.o
 

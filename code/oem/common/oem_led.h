@@ -25,14 +25,6 @@
 	#define EC_P80_Index			49
 	#define EC_P80_ValueBK			50
 #endif
-#if (EC_PORT_80H_DEBUG_MAXIM6958)
-	#define MAX6958_Channel         SMbusCh2
-	#define MAX6958_ADDR            0x70  // MAX6958A address is 0x70; MAX6958B address is 0x72.
-	#define MAX6958_CMD_DECODE      0x01
-	#define MAX6958_CMD_CONFIG      0x04
-	#define MAX6958_CMD_DIGIT_0     0x20
-	#define MAX6958_CMD_DIGIT_1     0x21
-#endif
 
 /*-----------------------------------------------------------------------------
  * Data Structure Prototype
@@ -86,10 +78,6 @@ extern void SetupTouchpadLed(void);
 #if (EC_PORT_80H_DEBUG)
 	#if (EC_PORT_80H_DEBUG_GPIO)
 		extern void EC80PortDebugSendByte(UINT8 byte);
-	#endif
-	#if (EC_PORT_80H_DEBUG_MAXIM6958)
-		extern void MAX6958_init(void);
-		extern void EC80PortDebugSendByte_MAX6958(UINT8 byte);
 	#endif
 	extern void EC80PortDebugShowNumber(void);
 	extern void EC80PortDebugClearBRAM(void);

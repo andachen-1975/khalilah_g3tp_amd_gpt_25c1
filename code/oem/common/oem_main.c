@@ -224,15 +224,8 @@ void Hook_Timer5msEvent(void)
 #endif	/*PM3_SUPPORT*/
 #endif	/*PECI_SUPPORT*/
 #if (EC_PORT_80H_DEBUG)
-#if (EC_PORT_80H_DEBUG_MAXIM6958)
-
-	if (SystemIsS0)
-#endif
-	{
-		/* 80 port debug(smbus) */
-		EC80PortDebugShowNumber();
-	}
-
+	/* 80 port debug(smbus) */
+	EC80PortDebugShowNumber();
 #endif
 
 	if ((SystemIsS0) && IS_MASK_SET(u8SYS_MISC1,dgpu_en))
