@@ -2107,9 +2107,13 @@ void BatShipModeManager(void)
 	 */
 	if (u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Stop)  // 0x361
 	{
-		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
+		//if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
+		//{
+		//	//            display_char(u8BAT1_STA_L);
+		//}
+		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 		{
-			//            display_char(u8BAT1_STA_L);
+			;
 		}
 
 		if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
@@ -2117,7 +2121,8 @@ void BatShipModeManager(void)
 			if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 					&& (!Read_ACIN())
 					&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-					&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
+					//&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
+					&& ((u16BAT1_Rate == 0) || (u16BAT1_Rate & 0x8000))
 					&& (u8PD_SrvDone_Time == 0))
 			{
 #if (HP_BAT_SHIP_MODE_23C1)
@@ -2562,16 +2567,21 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	 */
 	if (u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop)  // 0x34C
 	{
-		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
+		//if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_BATSTS, &u8BAT1_STA_L, 0))
+		//{
+		//	//            display_char(u8BAT1_STA_L);
+		//}
+		if (bRWSMBus(SmBat_Ch, SMbusRW, SmBat_Addr, C_CURRENT, (UINT8 *)&u16BAT1_Rate, 0))
 		{
-			//            display_char(u8BAT1_STA_L);
+			;
 		}
 
 		if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 		{
 			if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin)) && (!Read_ACIN())
 					&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-					&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
+					//&& IS_MASK_SET(u8BAT1_STA_L,sta_discharging)
+					&& ((u16BAT1_Rate == 0) || (u16BAT1_Rate & 0x8000))
 					&& (u8PD_SrvDone_Time == 0))
 			{
 				BatStorageModeMethod();
