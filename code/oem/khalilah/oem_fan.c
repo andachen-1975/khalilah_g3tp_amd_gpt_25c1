@@ -32,6 +32,13 @@
 #define K_FAN1_MAX_SPEED			48
 #define K_FAN2_MAX_SPEED			51
 
+/* SVTP test define
+ * performance mode : 46 DB
+ * balance mode : 40 DB
+ */
+#define K_FAN1_BIOS_FLASH_SPEED		42
+#define K_FAN2_BIOS_FLASH_SPEED		44
+
 #define K_FAN1_OVERRIDE_SPEED		48
 #define K_FAN2_OVERRIDE_SPEED		51
 #define T_FAN_OVERRIDE_ON_TEMP		88
@@ -385,8 +392,8 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 
 	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)) && SystemIsS0)
 	{
-		u8Fan1_CPUTbl_RPM = K_FAN1_MAX_SPEED;
-		u8Fan2_CPUTbl_RPM = K_FAN2_MAX_SPEED;
+		u8Fan1_CPUTbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
+		u8Fan2_CPUTbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
 	}
 }
 
