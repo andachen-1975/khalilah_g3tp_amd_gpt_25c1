@@ -382,12 +382,6 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
 		u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan2_Tar_RPM;
 	}
-
-	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)) && SystemIsS0)
-	{
-		u8Fan1_CPUTbl_RPM = K_FAN1_MAX_SPEED;
-		u8Fan2_CPUTbl_RPM = K_FAN2_MAX_SPEED;
-	}
 }
 
 /*
@@ -1445,49 +1439,50 @@ void FanManager(void)		// [CHECKED]
 	return;
 #else
 
-	//	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)) && SystemIsS0)
-	//	{
-	//		if (u8Fan1_Value != u8Fan_Max_Value)
-	//		{
-	//			/* fan1 one full on */
-	//			Fan1FullOn();
-	//		}
-
-	//		if (u8Fan2_Value != u8Fan_Max_Value)
-	//		{
-	//			/* fan2 one full on */
-	//			Fan2FullOn();
-	//		}
-	//	}
-	//	else
-	//	{
-	if (u8Fan1_FullOn_Time != 0x00)
+	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)) && SystemIsS0)
 	{
-		u8Fan1_FullOn_Time--;
+		if (u8Fan1_Value != u8Fan_Max_Value)
+		{
+			/* fan1 one full on */
+			Fan1FullOn();
+		}
+
+		if (u8Fan2_Value != u8Fan_Max_Value)
+		{
+			/* fan2 one full on */
+			Fan2FullOn();
+		}
 	}
 	else
 	{
-		process_fan1();
-	}
+		if (u8Fan1_FullOn_Time != 0x00)
+		{
+			u8Fan1_FullOn_Time--;
+		}
+		else
+		{
+			process_fan1();
+		}
 
-	if (u8Fan2_FullOn_Time != 0x00)
-	{
-		u8Fan2_FullOn_Time--;
-	}
-	else
-	{
-		process_fan2();
-	}
+		if (u8Fan2_FullOn_Time != 0x00)
+		{
+			u8Fan2_FullOn_Time--;
+		}
+		else
+		{
+			process_fan2();
+		}
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 
-	if (SystemIsS0)
-	{
-		FanNoiseSignal_Handler();
-	}
+		if (SystemIsS0)
+		{
+			FanNoiseSignal_Handler();
+		}
 
 #endif
-	//	}
+	}
+
 #endif
 }
 
