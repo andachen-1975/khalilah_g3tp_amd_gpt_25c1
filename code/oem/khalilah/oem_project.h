@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -385,7 +385,7 @@
 //#define HP_BLT_LCAP_DEBUG					/* When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
-#define HP_PLN_SUPPORT				TRUE
+#define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #define HP_LID_AUTO_WAKE_24C2
 #define HP_AMD_FAN_POLICY_25C1		TRUE

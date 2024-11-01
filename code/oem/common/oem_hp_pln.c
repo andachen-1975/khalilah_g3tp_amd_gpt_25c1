@@ -33,52 +33,52 @@
 #if HP_PLN_SUPPORT
 void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 {
-	switch (u8_pln_mode)
+	if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 	{
-	/*
-	 * In normal case
-	 */
-	case pln_Mode_main_on:
-		u16SSD_PLN_Time = 0;
-		PLN_ON_Hi();
-		break;
-
-	case pln_Mode_main_off:
-		u16SSD_PLN_Time = 0;
-		PLN_ON_Lo();
-		break;
-
-	case pln_Mode_pwrsw_press:
-		break;
-
-	case pln_Mode_pwrsw_hold:
-		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
+		switch (u8_pln_mode)
 		{
+		/*
+		 * In normal case
+		 */
+		case pln_Mode_main_on:
+			u16SSD_PLN_Time = 0;
+			PLN_ON_Hi();
+			break;
+
+		case pln_Mode_main_off:
+			u16SSD_PLN_Time = 0;
+			PLN_ON_Lo();
+			break;
+
+		case pln_Mode_pwrsw_press:
+			break;
+
+		case pln_Mode_pwrsw_hold:
 			u16SSD_PLN_Time ++;
 
 			if (u16SSD_PLN_Time == T_NON_CS_PLN)
 			{
 				PLN_ON_Lo();
 			}
+
+			break;
+
+		case pln_Mode_pwrsw_release:
+			u16SSD_PLN_Time = 0;
+
+			if (SystemIsS0)
+			{
+				PLN_ON_Hi();
+			}
+
+			break;
+
+		case pln_Mode_sys_off:
+			break;
+
+		case pln_Mode_wdrst :
+			break;
 		}
-
-		break;
-
-	case pln_Mode_pwrsw_release:
-		u16SSD_PLN_Time = 0;
-
-		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en) && SystemIsS0)
-		{
-			PLN_ON_Hi();
-		}
-
-		break;
-
-	case pln_Mode_sys_off:
-		break;
-
-	case pln_Mode_wdrst :
-		break;
 	}
 }
 #endif
