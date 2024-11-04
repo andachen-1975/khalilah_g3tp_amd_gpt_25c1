@@ -617,8 +617,20 @@ void InitOemVariable(void)
 	u8DPLX = DPLX_NO_OGH_HPCC;
 	u8DPLX_MIN = DPLX_NO_OGH_HPCC;
 #else
-	u8DPLX = DPLX_INITIAL;
-	u8DPLX_MIN = DPLX_INITIAL;
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		u8DPLX = DPLX_INITIAL_15W;
+		u8DPLX_MIN = DPLX_INITIAL_15W;
+	}
+	else
+#endif
+	{
+		u8DPLX = DPLX_INITIAL;
+		u8DPLX_MIN = DPLX_INITIAL;
+	}
+
 #endif
 	u8DPLX_MAX = DPLX_MAX_PSTATE;
 #endif

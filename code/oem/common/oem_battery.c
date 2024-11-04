@@ -454,9 +454,13 @@ void CheckCellOVP(void)
 		 */
 		wBatCV_temp = ((u16BAT1_CV/4)+50);
 	}
-	else
+	else if (u16BAT1_DVOLT > BAT_3CELL_VOLT)
 	{
 		wBatCV_temp = ((u16BAT1_CV/3)+50);
+	}
+	else
+	{
+		wBatCV_temp = ((u16BAT1_CV/2)+50);
 	}
 
 	if ((u16Cell_Max_Volt > wBatCV_temp) && (u16BAT1_CV !=0))
@@ -758,7 +762,7 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 		/* 12V pre-cell 3.0V */
 		u16PreCharge_Threshold = 12000;
 	}
-	else
+	else if (u16BAT1_DVOLT > BAT_3CELL_VOLT)
 	{
 		u8BAT1_Cell = 3;
 		/* 13.35V pre-cell 4.45V */
@@ -767,6 +771,16 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 		u16BAT1_UVP = 8850;
 		/* 9V pre-cell 3.0V */
 		u16PreCharge_Threshold = 9000;
+	}
+	else
+	{
+		u8BAT1_Cell = 2;
+		/* 13.35V pre-cell 4.45V */
+		u16BAT1_OVP = 9000;
+		/* 11.8V pre-cell 2.95V */
+		u16BAT1_UVP = 5900;
+		/* 9V pre-cell 3.0V */
+		u16PreCharge_Threshold = 6000;
 	}
 }
 
