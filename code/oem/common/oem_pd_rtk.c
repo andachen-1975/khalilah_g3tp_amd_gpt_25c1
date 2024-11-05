@@ -2467,6 +2467,11 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 	pPPM.uECevent_Port[portnum_in_total_pd].field.RDO2 = s->pdo[2];
 	pPPM.uECevent_Port[portnum_in_total_pd].field.RDO3 = s->pdo[3];
 
+	if (IS_MASK_SET(asPDDataS[portnum_in_total_pd].Status1,PdPortConnect)!=s->connect_status)
+	{
+		u8SYS_USB_MODE = 0xff;					//  reset usb mode
+	}	
+	
 	if (s->connect_status == 1)
 	{
 		SET_MASK(asPDDataS[portnum_in_total_pd].Status1, PdPortConnect);
