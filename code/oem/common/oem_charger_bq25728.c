@@ -508,7 +508,7 @@ void DisableCharger(void)		// [CHECKED]
 {
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;
-	u16SBC_Charge_Voltage = 0;
+	u16SBC_Charge_Voltage = VOLT_WUCHG;
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
@@ -567,13 +567,13 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0x6000;
+				u16SBC_Input_Current = 0X3A00;
 			}
 			else
 			{
 				if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
 				{
-					u16SBC_Input_Current = 0X6000;
+					u16SBC_Input_Current = 0X3A00;
 				}
 				else // AC only & AC+DC
 				{
@@ -584,7 +584,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_100W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X6400;
+							u16SBC_Input_Current = 0X6C00;
 						}
 						else	// AC+DC
 						{
@@ -603,7 +603,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_90W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X5A10;
+							u16SBC_Input_Current = 0X6200;
 						}
 						else	// AC+DC
 						{
@@ -622,7 +622,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_65W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X4110;
+							u16SBC_Input_Current = 0X4600;
 						}
 						else	// AC+DC
 						{
@@ -641,24 +641,60 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_45W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X3C10;
+							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+							{
+								// VBUS = 15V
+								u16SBC_Input_Current = 0X3100;
+							}
+							else
+							{
+								// VBUS = 20V
+								u16SBC_Input_Current = 0X4100;
+							}
 						}
 						else	// AC+DC
 						{
 							if (SystemIsS0)
 							{
-								u16SBC_Input_Current = 0X3600;
+								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+								{
+									// VBUS = 15V
+									u16SBC_Input_Current = 0X2800;
+								}
+								else
+								{
+									// VBUS = 20V
+									u16SBC_Input_Current = 0X3600;
+								}
 							}
 							else
 							{
-								u16SBC_Input_Current = 0X3A00;
+								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+								{
+									// VBUS = 15V
+									u16SBC_Input_Current = 0X2C00;
+								}
+								else
+								{
+									// VBUS = 20V
+									u16SBC_Input_Current = 0X3A00;
+								}
 							}
 						}
 
 						break;
 
+					case ADP_PD_30W:
+					case ADP_PD_Under15W:
+						u16SBC_Input_Current = 0X2600;
+						break;
+
+					case ADP_PD_Under5W:
+						u16SBC_Input_Current = 0X1300;
+						break;
+
 					default :
-						u16SBC_Input_Current = 0X6000;
+						u16SBC_Input_Current = 0X3A00;
 						break;
 					}
 				}
