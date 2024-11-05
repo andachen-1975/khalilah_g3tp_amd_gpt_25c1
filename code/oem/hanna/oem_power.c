@@ -1703,11 +1703,17 @@ UINT8 S3_S0Variable(void)
 	oem_pd_S3ToS0();
 #endif
 #if KB_OS_INIT_DELAY
-	u8GetKbbufDelay = 150;
-#endif
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
+#ifdef AMD_MODERN_STANDBY_S3
+	/*
+	 * After check AMD platform from M.S to S0, OS no send any command to KBC
+	 * just need short time delay or no delay to send key code to OS.
+	 * Any key wake from M.S will high fail rate when delay time set to 1.5 sec
 	 */
+	u8GetKbbufDelay = T_AD_AE_S3_DELAY_TIME;
+#else
+	u8GetKbbufDelay = T_AD_AE_DELAY_TIME;
+#endif
+#endif
 	return 1;
 }
 
@@ -1963,10 +1969,10 @@ UINT8 S0_S5Variable(void)
 	HpOghClearDplxSetting();
 	GpuClearDplxSetting();
 	u8NV_Status = 0;
-#if AMD_MUX_ERROR_SUPPORT
-	// Do error handle each time of S4/S5.
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#if (PD_MUX_ERROR_HANDLING)
+	// Do MUX error handle each time of S4/S5.
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif

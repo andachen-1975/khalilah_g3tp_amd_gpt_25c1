@@ -47,8 +47,8 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_ARL_H_G3T[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  33,   0,  50,  47,  19,  16  }, // Level 0
+	{   0,  99,  36,  30,  52,  49,  22,  19  }, // Level 1
 	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
 	{  70,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
 	{  86,  68,   0,  37,   0,  55,  28,  26  }, // Level 4
@@ -84,8 +84,8 @@ const thermal ThermalTable1_FullSpeed_G3T[] =
 const thermal ThermalTable2_ARL_H_G3T[] =
 {
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  33,   0,  50,  47,  19,  16  }, // Level 0
+	{   0,  99,  36,  30,  52,  49,  22,  19  }, // Level 1
 	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
 	{  68,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
 	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4

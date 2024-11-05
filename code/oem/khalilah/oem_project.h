@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -38,6 +38,7 @@
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 #endif
+
 
 /****************************************************************************
  *
@@ -456,6 +457,8 @@
 #define BAT_CHARGER_SUPPORT         TRUE    // True : Battery function enable
 #define BAT_LOW_SHUTDOWN_SUPPORT  	FALSE   // Battery RSOC = 0 and RM < 20 mAh EC shutdown system.
 #define BAT_OTP_PSTATE_SUPPORT		FALSE	/* Battery OTP to change P-State */
+#define SUPPORT_S0_0p7C_LIMIT		FALSE
+
 //-----------------------------------------------------------------------------
 // PECI
 //-----------------------------------------------------------------------------
@@ -562,12 +565,6 @@
 	#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
 #endif
 
-#if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE & TI_PD))
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE	/* */
-#else
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE
-#endif
-
 #if(TYPEC_PD_TYPE & TI_PD)
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
@@ -581,6 +578,7 @@
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			TRUE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
@@ -595,6 +593,7 @@
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
@@ -609,6 +608,7 @@
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #endif
 
@@ -713,8 +713,14 @@
  * Debug function
 
  ****************************************************************************/
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define SUPPORT_PNP_UART1
+	//#define UART_DEBUG
+#else
+	//#define SUPPORT_PNP_UART1
+	//#define UART_DEBUG
+#endif
 
-//#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

@@ -14,6 +14,10 @@
 	void UartMsgInit(void);
 	void Uart_Center(void);
 	UINT8 UartSendData(UINT8 bTxData);
+#else
+	#ifdef SUPPORT_PNP_UART1
+		void UartMsgInit(void);
+	#endif
 #endif
 void my_print2(UINT8 OneShot, char *formt, ...);
 

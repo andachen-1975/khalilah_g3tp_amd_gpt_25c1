@@ -315,12 +315,6 @@ extern void lpm_get_cam_support(void);
 extern void lpm_get_current_cam(void);
 extern UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule);
 
-#if (AMD_MUX_ERROR_SUPPORT)
-	extern void CHK_AMD_Error_Handle(void);
-	extern void Reset_AMD_Error_Handle_Flags(void);
-	extern void CHK_MUX_Reset(void);
-#endif
-
 extern void  TiUcsiInit(UINT8 *pBuffer);
 extern void  TiUcsiRun(void);
 extern void  TiUcsiReset(void);

@@ -879,7 +879,12 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 		}
 	}
 
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if ((u16CPU_Present_Count && SystemIsS0) && IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#else
 	if (u16CPU_Present_Count && SystemIsS0)
+#endif
 	{
 		u16CPU_Present_Count--;
 

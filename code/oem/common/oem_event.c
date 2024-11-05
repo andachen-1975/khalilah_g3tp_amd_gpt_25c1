@@ -1405,6 +1405,15 @@ void LID_Open(void)
 		}
 
 #endif
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
+		{
+			TP_LED_OFF();
+		}
+		else
+		{
+			TP_LED_ON();
+		}
 	}
 
 	if (SystemIsS0)

@@ -301,6 +301,10 @@ void OemHWInitialize(void)
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
 	UartMsgEnterMain();
+#else
+#ifdef SUPPORT_PNP_UART1
+	UartMsgInit();
+#endif
 #endif
 #if (IT8300_SUPPORT)
 	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
@@ -424,10 +428,10 @@ void OemFWInitialize(void)
 	}
 
 #endif /* (EC_ELPM_SUPPORT) */
-#if (AMD_MUX_ERROR_SUPPORT)
-	/* Do error handle each time of S4/S5. */
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#if (PD_MUX_ERROR_HANDLING)
+	/* Do MUX error handle each time of S4/S5. */
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 	realtek_Oem_Pd_Init();
 #endif
@@ -641,7 +645,7 @@ void InitOemVariable(void)
 	KBLedPowerInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
-	u8CPU_TjMax = 115;
+	u8CPU_TjMax = APU_TjMax;
 #else
 	u8CPU_TjMax = 0x00;
 #endif

@@ -726,7 +726,7 @@ BYTE translate_to_pc(BYTE data_word, BYTE break_prefix_flag)
  */
 const CBYTE Core_initsio_table[]=
 {
-#if (PROJECT_PLATFORM == OMEN_G3V)
+#ifdef SUPPORT_PNP_UART1
 	/* Configure and Enable Serial Port #1 01h(UART1) */
 	0x07,0x01,  	/* Select Logical Device 01h(UART1) */
 	0x30,0x01,  	/* Enable Logical Device 01h(UART1) */

@@ -18,6 +18,7 @@
 	#define PD_Port1            0	// Port 1 of PD
 	#define PD_Port2            1	// Port 2 of PD
 	#define PD_PortAll          1	// Number of PD ports for HP ALT mode support ,
+	#define AMD_APU_PORT		0
 	//#define PD_PortAll			2	// Number of PD ports for HP ALT mode support ,
 
 

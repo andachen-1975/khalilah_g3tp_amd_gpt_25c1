@@ -1519,7 +1519,13 @@ void OEM_SX_S0CommVar(void)
 	if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
 	{
 		/* Lid is open */
-		SetupTouchpadLed();	/* setup TP status and LED */
+#if (PLATFORM_ID == AMD_PLATFORM)
+		if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#endif
+		{
+			SetupTouchpadLed();	/* setup TP status and LED */
+		}
+
 		CLEAR_MASK(u8KBTP_MISC2,kb_disable_by_lid);
 		CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);    	//0: already send
 	}
@@ -1735,8 +1741,8 @@ UINT8 S3_S0Variable(void)
 		}
 		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
 		{
-			simple_code(0x47, MAKE_EVENT);            // undefine key make code
-			simple_code(0x47, BREAK_EVENT);           // undefine key break code
+			simple_code(0x65, MAKE_EVENT);		/* undefine key make code */
+			simple_code(0x65, BREAK_EVENT); 	/* undefine key break code */
 		}
 	}
 
@@ -1748,7 +1754,16 @@ UINT8 S3_S0Variable(void)
 	oem_pd_S3ToS0();
 #endif
 #if KB_OS_INIT_DELAY
-	u8GetKbbufDelay = 150;
+#ifdef AMD_MODERN_STANDBY_S3
+	/*
+	 * After check AMD platform from M.S to S0, OS no send any command to KBC
+	 * just need short time delay or no delay to send key code to OS.
+	 * Any key wake from M.S will high fail rate when delay time set to 1.5 sec
+	 */
+	u8GetKbbufDelay = T_AD_AE_S3_DELAY_TIME;
+#else
+	u8GetKbbufDelay = T_AD_AE_DELAY_TIME;
+#endif
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -2021,10 +2036,10 @@ UINT8 S0_S5Variable(void)
 #endif
 	HpOghClearDplxSetting();
 	GpuClearDplxSetting();
-#if AMD_MUX_ERROR_SUPPORT
-	// Do error handle each time of S4/S5.
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#if (PD_MUX_ERROR_HANDLING)
+	// Do MUX error handle each time of S4/S5.
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #ifdef UART_DEBUG
 	UartMsgEnterSxtoS5();
 #endif
@@ -2547,7 +2562,12 @@ UINT8 CheckEnterDeepSleep(void)
 		return (0);
 	}
 
+#if (PLATFORM_ID == INTEL_PLATFORM)
+
 	if ((u16Dealy_Prime_Off != 0x00) || (SystemNotS5))
+#else
+	if (u16Dealy_Prime_Off != 0x00)
+#endif
 	{
 		u8SLEEP_WAIT_FLAG=0x02;
 		return (0);
@@ -2830,7 +2850,15 @@ void EnterDeepSleep(void)
 	IER4=0x00;
 	DisableAllInterrupt();
 	// Disable module
-	DisableAdcChannel();    // Disable ADC
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* AMD system need keep ADC module for board sensor temperature detect */
+	if (!u8HOST_CS_FLAG)
+#endif
+	{
+		DisableAdcChannel();    // Disable ADC
+	}
+
 	//DACPDREG=0x03;          // Disable DAC
 	KSOL = 0xFF;
 	KSOH1 = 0xFF;
@@ -3363,7 +3391,9 @@ void Hook_LPCRST(void)
 	u8S3_Resume_WA1 = 30;  						// when ACPI mode after 30sec(1sec*30)
 	u8S3_Resume_WA2 = 180; 						// just check with 30+180sec=210sec.
 	u8S3_Resume_WA3 = 6;
+#if (PLATFORM_ID == INTEL_PLATFORM)
 	u8SYS_WAKE_SOURCE = 0;
+#endif
 	CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);
 
 	if (u8BIOS_SerrLED == 0)
@@ -3432,6 +3462,10 @@ void Hook_LPCRST(void)
 #if (HP_BLT_SUPPORT)
 		// If system status is not resume form S3!!
 		BatteryAlertMessage();
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+		/* AMD Platform need wake source to send wake up event from MS */
+		u8SYS_WAKE_SOURCE = 0;
 #endif
 	}
 

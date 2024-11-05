@@ -16,7 +16,7 @@
  * Local Parameter Process Definition
  */
 
-#define UART_FROM_KSI5
+//#define UART_FROM_KSI5
 
 #ifndef UART_FROM_KSI5
 	/*Baudrate is 460800 bps, not support in ksi5 */
@@ -453,6 +453,33 @@ void my_print(char *formt, ...)
 	}
 
 	va_end(arg);
+}
+#endif
+#else
+/*
+ *
+ */
+#ifdef SUPPORT_PNP_UART1
+void UartMsgInit(void)
+{
+	/* UART1 ALT Funcntion Enable */
+	/* Enable by test tool or manual
+	  GPCRE6 = ALT;
+	  GPCRC7 = ALT;
+	  */
+	GPCRE6 = ALT;
+	/* Uart 1 Enable, EC Side control */
+	GCR1 |= 0x01;
+	GCR3 &= ~(1 << 4); 	/* UART1 VCC power down gating disable */
+	GCR6 |= 0x03; 		/* UART1 SOUT0/SIN0 enable */
+	GCR8 |= 0x01; 		/* UART1 enable SOUT0/SIN0/RTS0 */
+	GCR15 = 0xC0; 		/* UART1 TXD pin enable */
+	CLEAR_MASK(AUTOCG, BIT6);
+	/* EC Side control */
+	SET_MASK(RSTDMMC, BIT3);
+	/* reset uart1 */
+	RSTC4 = 0x02;
+	NS16550_init(0, 115200);
 }
 #endif
 #endif

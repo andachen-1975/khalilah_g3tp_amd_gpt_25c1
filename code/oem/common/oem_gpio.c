@@ -34,9 +34,6 @@ const sInitGPIOReg asInitGPIOReg[] =
 {
 	{ &GCR,     GCR_INIT        },
 	{ &GCR2,    GCR2_INIT       },
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	{ &GCR15,   GCR15_INIT		},
-#endif
 #ifdef GPIO_VOLT_SEL_SUPPORT
 	{ &GCR19,	GCR19_INIT		},
 	{ &GCR20,	GCR20_INIT		},
@@ -200,7 +197,7 @@ void Init_GPIO(void)
 	GPCRM3 = 0x06;
 	GPCRM4 = 0x06;              /* CLK */
 	GPCRM5 = 0x00;              /* CS */
-#if (PLATFORM_ID==AMD_Platform)
+#if (PLATFORM_ID == AMD_PLATFORM)
 	GPCRM6 = 0x00;				/* ALERT */
 	RSTS &= 0x3F;
 	DelayXms(1);

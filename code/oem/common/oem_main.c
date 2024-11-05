@@ -554,9 +554,9 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 	/* monitor OBF (WA) */
 	MonitorHostOBF();
 #endif
-#if AMD_MUX_ERROR_SUPPORT
-	/* AMD PD WA */
-	CHK_MUX_Reset();
+#if (PD_MUX_ERROR_HANDLING)
+	/* PD MUX WA */
+	Check_Mux_Reset();
 #endif
 
 	/*

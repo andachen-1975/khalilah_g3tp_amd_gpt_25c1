@@ -207,12 +207,15 @@ extern void TiPDSetPortRole(void);
 	extern UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable);
 #endif
 
-#if (AMD_MUX_ERROR_SUPPORT)
-	extern UINT8 ti_PD_GetDP_SIDStatus(UINT8 PortN);
-	extern UINT8 ti_PD_MuxReset(UINT8 PortN);
-	extern UINT8 ti_PD_AlterModeExit(UINT8 PortN);
-	extern UINT8 ti_PD_AlterModeEntry(UINT8 PortN);
-#endif //AMD_MUX_ERROR_SUPPORT
+#if (PD_MUX_ERROR_HANDLING)
+	extern UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN);
+	extern UINT8 Ti_PD_MuxReset(UINT8 PortN);
+	extern UINT8 Ti_PD_AltModeExit(UINT8 PortN);
+	extern UINT8 Ti_PD_AltModeEntry(UINT8 PortN);
+	extern void CHK_AMD_Error_Handle(void);
+	extern void Reset_Mux_Error_Handle_Flags(void);
+	extern void Check_Mux_Reset(void);
+#endif /* PD_MUX_ERROR_HANDLING */
 
 extern const sTiPDConfigS asTiPDConfigS[];
 extern const sPDIntrS asPDIntrS[];
