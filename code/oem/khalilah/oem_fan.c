@@ -1824,7 +1824,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) && (u8CPU_TjMax != 0))
+	if ((CPUTemperature >= (u8CPU_TjMax - 3)) && (u8CPU_TjMax != 0))
 	{
 		u16CPU_Hot_Time++;
 
