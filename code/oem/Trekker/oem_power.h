@@ -80,8 +80,10 @@
 #define SC_SystemS4             0x44    /* System into S4 */
 #define S4_CPU_HOT_TO_S4		0x45	/* CPU hot to S4 */
 #define S4_GPU_HOT_TO_S4		0x46
-#define S4_BOARD_HOT_TO_S4		0x47
+#define S4_BOARD_HOT_TO_S4		0x47	/* TM hot to S4 lid open*/
 #define S4_IEC_62368_HOT_TO_S4	0x48
+#define S4_BOARD_HOT_TO_S4_LID	0x49	/* TM hot to S4 lid close*/
+#define S4_BOARD_HOT_TO_S4_FA	0x4A	/* TM hot+20 to S4 in FA*/
 
 /* 0x50 - 0x5F */
 #define SC_SystemS5             0x55    /* System into S5 */

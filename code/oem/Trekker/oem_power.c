@@ -3878,6 +3878,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 							SET_MASK(u8HPSysFlag, SysOVPTYP2);
 							ECQEvent(Q_THERMISTOR_OVT_LIDO, SCIMODE_NORMAL);
 						}
+						ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 					}
 					else
 					{
@@ -3889,6 +3890,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 							SET_MASK(u8HPSysFlag, SysOVPTYP3);
 							ECQEvent(Q_THERMISTOR_OVT_LIDC, SCIMODE_NORMAL);
 						}
+						ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4_LID);
 					}
 				}
 			}
@@ -3912,6 +3914,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 				u16Thm_Lid_Shutdown_Cnt=0;
 				RamDebug(0xF3);
 				//Thrm_CPU_OT_Shdn_ID = 0x04;
+				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4_FA);
 			}
 		}
 		else
@@ -4042,7 +4045,8 @@ void Thermistor62368Protection_Enter_S4(void)
 			if (u8OCP_Thm_Abnormal_Time >= 5)
 			{
 				u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
-				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);;
+				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);
+				ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);				
 			}
 		}
 		else

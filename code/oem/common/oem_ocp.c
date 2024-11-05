@@ -1194,9 +1194,9 @@ void IntelSetSystemPowerState(UINT8 table_id)
 		u8DPLX_MIN = DPLX_DC_MODE;
 	}
 
-	RamDebug(0xFA);
-	RamDebug(u8PState_Table_Id);
-	RamDebug(u8DPLX_MIN);
+	//RamDebug(0xFA);
+	//RamDebug(u8PState_Table_Id);
+	//RamDebug(u8DPLX_MIN);
 	SetCPUPLxSetting();
 #endif
 }
