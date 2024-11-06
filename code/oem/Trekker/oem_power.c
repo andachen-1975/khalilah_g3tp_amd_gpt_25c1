@@ -1907,7 +1907,9 @@ void OEM_S0_SXCommVar(void)
 	LED_Driver = 0;
 #endif
 #if (HP_BLT_SUPPORT)
-	u8BAT1_ALERT_MSG = 0;
+	/* Keep battery changed notice flag for BIOS read.
+	 * Request BIOS to clear this flag after BIOS read */
+	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
 }
 
@@ -3878,6 +3880,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 							SET_MASK(u8HPSysFlag, SysOVPTYP2);
 							ECQEvent(Q_THERMISTOR_OVT_LIDO, SCIMODE_NORMAL);
 						}
+
 						ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 					}
 					else
@@ -3890,6 +3893,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 							SET_MASK(u8HPSysFlag, SysOVPTYP3);
 							ECQEvent(Q_THERMISTOR_OVT_LIDC, SCIMODE_NORMAL);
 						}
+
 						ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4_LID);
 					}
 				}
@@ -4046,7 +4050,7 @@ void Thermistor62368Protection_Enter_S4(void)
 			{
 				u8CPU_TEMP = u8CPU_TjMax;                // Set CPU temperature to Tj_max to notify system into S4
 				SET_MASK(u8RTM_EVENT,cpu_hot_to_s4);
-				ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);				
+				ShutdownCauseFIFO(S4_IEC_62368_HOT_TO_S4);
 			}
 		}
 		else

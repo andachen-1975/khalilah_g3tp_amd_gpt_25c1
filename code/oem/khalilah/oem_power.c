@@ -1875,7 +1875,9 @@ void OEM_S0_SXCommVar(void)
 	LED_Driver = 0;
 #endif
 #if (HP_BLT_SUPPORT)
-	u8BAT1_ALERT_MSG = 0;
+	/* Keep battery changed notice flag for BIOS read.
+	 * Request BIOS to clear this flag after BIOS read */
+	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 }

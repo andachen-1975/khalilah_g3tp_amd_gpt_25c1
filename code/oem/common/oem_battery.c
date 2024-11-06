@@ -1991,7 +1991,9 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 void BatteryAlertMessage(void)
 {
 	UINT8 bBatCapLow, bBatLowTemp;
-	u8BAT1_ALERT_MSG = 0;
+	/* Keep battery changed notice flag for BIOS read.
+	 * Request BIOS to clear this flag after BIOS read */
+	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 
 	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	{
