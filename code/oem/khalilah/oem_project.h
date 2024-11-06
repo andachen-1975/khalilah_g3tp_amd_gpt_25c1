@@ -39,7 +39,7 @@
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 #endif
 
-
+//#define G3TP_PV
 /****************************************************************************
  *
  *
