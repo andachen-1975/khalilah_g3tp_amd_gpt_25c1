@@ -436,6 +436,7 @@ UINT8 PF_MAINON_ON(void)
 	MAINON_ON();
 	TS_PWR_ON();
 	LAN_RST_OFF();
+	WLAN_RST_OFF();
 	TPM_S0I3_OFF();
 
 	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode)
@@ -575,11 +576,11 @@ UINT8 PF_LANPOWER_OFF(void)
 		/* modify wlan_pw state in AMD modern standby */
 		if (!Read_SUSB()&&Read_SUSC())
 		{
-			WLAN_PW_ON();
+			WLAN_POWER_ON();
 		}
 		else
 		{
-			WLAN_PW_OFF();
+			WLAN_POWER_OFF();
 		}
 	}
 
@@ -678,6 +679,7 @@ UINT8 PF_MainOffGPIO(void)
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	LAN_RST_ON();
+	WLAN_RST_ON();
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
 	MAINON_OFF();
@@ -928,7 +930,7 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(5);			/* delay 5ms for PCH_RSMRST */
 		S5_ON();				/* Turn on 3VS5 power */
 		S55V_ON();				/* Turn on 5VS5(5VPCU) power */
-		LAN_RST_OFF();			/* assert LAN_RESET High */
+		//		LAN_RST_OFF();			/* assert LAN_RESET High */
 		Delay1MS(2);
 		APU_S5_ON();
 		Delay1MS(5);
