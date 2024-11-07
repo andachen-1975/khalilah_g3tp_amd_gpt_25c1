@@ -556,9 +556,6 @@ UINT8 PF_MainOffGPIO(void)
 {
 	EC_MAINON_OFF_GPIO();
 	OVDD_EN_OFF();
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -573,6 +570,10 @@ UINT8 PF_MAINON_OFF(void)
 {
 	MAINON_OFF();
 	LTE_POWER_OFF();
+#if HP_PLN_SUPPORT
+	/* Delay Time to wait SSD power drop (SSD with big cap) */
+	u8PLN_Off_Timer = 50;
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -2008,9 +2009,6 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
 #endif
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
-#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
 #else
@@ -3217,9 +3215,6 @@ void CheckAutoS5S0(void)		// [CHECKED]
 		u8EC_WDT_Reset = 0;
 		SetDelayDoPowerSeqTime(1000);
 		u8System_Pwr_State = SYSTEM_EC_WDTRST;
-#if HP_PLN_SUPPORT
-		NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
-#endif
 #ifdef UART_DEBUG
 		UartMsgPwrStateChg();
 #endif

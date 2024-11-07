@@ -2262,6 +2262,10 @@ typedef struct _BAT_DATA_LAST
 #define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM7+0xC3)
 #define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM7+0xC4)
 
+#define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
+#define u8SSD1_On_Timer				ECMEM_U8(OEMRAM7+0xCE)
+#define u8SSD2_On_Timer				ECMEM_U8(OEMRAM7+0xCF)
+
 /* [FF:F0] - Backward Compatibile to IT5570 */
 #define	u16Fan1_Speed    			ECMEM_U16(OEMRAM7+0xF0)
 #define u16Fan2_Speed           	ECMEM_U16(OEMRAM7+0xF2)
