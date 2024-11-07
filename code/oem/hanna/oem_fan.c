@@ -306,9 +306,17 @@ void FanNoiseSignal_Init(void)
  */
 void FanNoiseSignal_Handler(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
+			&& SystemIsS0
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
+			&& IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#else
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
 			&& SystemIsS0
 			&& IS_MASK_SET(u8SYS_MISC1,acpi_os))
+#endif
 	{
 		//		if (u16Target_RPM1 == 0)
 		//		{
