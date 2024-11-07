@@ -2068,17 +2068,20 @@ void BatteryAlertMessage(void)
  */
 void ClearSystemIBuffer(void)
 {
-	u16SYSI_Average = 0;
+	int i;
 
-	for (u8YSI_Index = 0; u8YSI_Index < 0x10; u8YSI_Index++)
+	for (i = 0; i < 16; i++)
 	{
-		u16SYSI_Avg_Buf[u8YSI_Index] = 0x00;
+		u16SYSI_Avg_Buf[i] = 0x00;
 	}
 
 	u8YSI_Index = 0;
+	u16SYSI_Average = 0;
 	u8Throttle_On_Time = 0;
 	u16Throttle_Off_Time = 0;
+	u8OCP_Peak_Time = 0;
 	//	CLEAR_MASK(u8SYSTEM_STATUS, SysTurboOff);
+	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
 }
 
 /*

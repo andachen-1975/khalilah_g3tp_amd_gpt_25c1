@@ -78,7 +78,7 @@ extern void CPU_Prochot_Check(void);
 	extern void ConfigDCmodeOCPlevel(void);
 #endif
 
-extern void ClearCurrentBuffer(void);
+//extern void ClearCurrentBuffer(void);
 extern void SendOvpOffEvent(void);
 extern void ECCheckOCPSendQevent(void);
 

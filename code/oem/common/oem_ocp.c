@@ -564,10 +564,11 @@ void HandleBatteryModePower(void)
  */
 void EnableSysProtect(void)
 {
-	u8Throttle_On_Time = 0;
-	u16Throttle_Off_Time = 0;
-	u8OCP_Peak_Time = 0;
-	ClearCurrentBuffer();
+	//	u8Throttle_On_Time = 0;
+	//	u16Throttle_Off_Time = 0;
+	//	u8OCP_Peak_Time = 0;
+	//	ClearCurrentBuffer();
+	ClearSystemIBuffer();
 
 	if (IS_MASK_CLEAR(u8Feature_Flag,DisOCP))
 	{
@@ -588,8 +589,9 @@ void DisableSysProtect(void)
 	u16Throttle_Off_Time = 0;
 	u8OCP_Peak_Time = 0;
 
-	if (((IS_MASK_SET(u8POWER_FLAG1,adapter_in))) && ((u8SMART_ADAPTER_STATUS==ADP_WMI_Small)
-			|| (u8SMART_ADAPTER_STATUS==ADP_WMI_Low_Performance)))
+	if (((IS_MASK_SET(u8POWER_FLAG1,adapter_in)))
+			&& ((u8SMART_ADAPTER_STATUS==ADP_WMI_Small)
+				|| (u8SMART_ADAPTER_STATUS==ADP_WMI_Low_Performance)))
 	{
 		if ((u8SMART_ADAPTER_STATUS==ADP_WMI_Low_Performance) || (u8SMART_ADAPTER_STATUS==ADP_WMI_Small))
 		{
@@ -707,18 +709,18 @@ void ConfigDCmodeOCPlevel(void)
 /*
  * clear sys_i buffer to re-average system power
  */
-void ClearCurrentBuffer(void)
-{
-	UINT8 i;
-
-	for (i=0; i<16; i++)
-	{
-		u16SYSI_Avg_Buf[i] = 0;
-	}
-
-	u8YSI_Index = 0;
-	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
-}
+//void ClearCurrentBuffer(void)
+//{
+//	UINT8 i;
+//
+//	for (i=0; i<16; i++)
+//	{
+//		u16SYSI_Avg_Buf[i] = 0;
+//	}
+//
+//	u8YSI_Index = 0;
+//	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
+//}
 
 /*
  * Send OVP disable event (change PL1)
@@ -871,11 +873,11 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		break;
 
 	case DPLX_SET_LOWEST :
-		u8DPLX = 5;
+		u8DPLX = u8DPLX_MAX;
 		break;
 
 	case DPLX_SET_RESET:
-		u8DPLX = 0;
+		u8DPLX = u8DPLX_MIN;
 		break;
 	}
 
@@ -1028,7 +1030,7 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			if (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed))
 			{
 				/* ADP_WMI_Regular Adapter and control by default */
-				ApuSetPowerState(ps_reload);
+				ApuSetPowerState(ps_balance);
 			}
 			else
 			{
@@ -1102,6 +1104,7 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8SYS_DPLX = 0;
 		u8SYS_DPLX_MIN = 0;
 		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
 		break;
 
 	case ps_clear:
@@ -1113,18 +1116,21 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8BATLT_DPLX_MIN = 0;
 		u8BATLT_DPLX_MAX = 0;
 #endif
+		u8DPLX = 0;
 		break;
 
 	case ps_adp_light:
 		u8SYS_DPLX = 3;
 		u8SYS_DPLX_MIN = 3;
 		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
 		break;
 
 	case ps_balance :
 		u8SYS_DPLX = 1;
 		u8SYS_DPLX_MIN = 1;
 		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
 		break;
 	}
 }
@@ -1200,4 +1206,3 @@ void IntelSetSystemPowerState(UINT8 table_id)
 	SetCPUPLxSetting();
 #endif
 }
-
