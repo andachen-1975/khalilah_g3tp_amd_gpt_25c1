@@ -655,7 +655,7 @@ UINT8 PF_MAINON_OFF(void)
 	KB_LED_PWR_OFF();
 #if HP_PLN_SUPPORT
 	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 50;
+	u8PLN_Off_Timer = 10;
 #endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)

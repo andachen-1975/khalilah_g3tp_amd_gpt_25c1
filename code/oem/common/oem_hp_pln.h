@@ -19,14 +19,13 @@
 #define pln_Mode_pwrsw_release	3
 #define pln_Mode_pwrsw_hold		4
 #define pln_Mode_main_off		5
-#define pln_Mode_sys_off		6
-#define pln_Mode_wdrst			7
 
 #define T_NON_CS_PLN			200
 #define T_CS_PLN				800
 
 #if HP_PLN_SUPPORT
 	extern void NVMe_SSD_PLN_Mode(UINT8 u8_pln_mode);
+	extern void NVME_SSD_PLN_PowerOn(void);
 #endif
 
 #endif  /* _OEM_HPPLN_H */
