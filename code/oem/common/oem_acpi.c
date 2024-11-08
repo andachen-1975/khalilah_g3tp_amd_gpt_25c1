@@ -1608,6 +1608,7 @@ void Hook_95_ThermalMode(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_WrECRAM_95H);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #else
 	IntelSetSystemPowerState(PState_WrECRAM_95H);
 #endif
