@@ -57,14 +57,14 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_KR_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  35,  32,  50,  47,  18,  16  }, // Level 0
+	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
 	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  70,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
+	{  70,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
 	{  86,  68,   0,  37,   0,  55,  28,  26  }, // Level 4
-	{  89,  77,   0,  99,   0,  99,  30,  33  }, // Level 5
+	{  89,  77,   0,  99,   0,  99,  29,  32  }, // Level 5
 	{  90,  85,   0,  99,   0,  99,  33,  35  }, // Level 6
-	{  92,  86,   0,  99,   0,  99,  35,  38  }, // Level 7
+	{  92,  86,   0,  99,   0,  99,  36,  39  }, // Level 7
 	{  93,  87,   0,  99,   0,  99,  42,  44  }, // Level 8
 	{  95,  89,   0,  99,   0,  99,  45,  47  }, // Level 9
 	{ 127,  90,   0,  99,   0,  99,  48,  51  }, // Level 10
@@ -93,14 +93,14 @@ const thermal ThermalTable1_FullSpeed[] =
 const thermal ThermalTable2_KR_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  22,  19  }, // Level 1
+	{   0,  99,  35,  32,  50,  47,  18,  16  }, // Level 0
+	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
 	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  68,  99,  40,  36,  57,  53,  26,  22  }, // Level 3
+	{  68,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
 	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
-	{  72,  68,   0,  99,   0,  99,  30,  33  }, // Level 5
+	{  72,  68,   0,  99,   0,  99,  29,  32  }, // Level 5
 	{  73,  70,   0,  99,   0,  99,  33,  35  }, // Level 6
-	{  74,  72,   0,  99,   0,  99,  35,  38  }, // Level 7
+	{  74,  72,   0,  99,   0,  99,  36,  39  }, // Level 7
 	{  76,  73,   0,  99,   0,  99,  42,  44  }, // Level 8
 	{  77,  75,   0,  99,   0,  99,  45,  47  }, // Level 9
 	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
@@ -1832,7 +1832,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-	if ((CPUTemperature >= (u8CPU_TjMax - 3)) && (u8CPU_TjMax != 0))
+	if ((CPUTemperature >= (u8CPU_TjMax - 2)) && (u8CPU_TjMax != 0))
 	{
 		u16CPU_Hot_Time++;
 
@@ -1877,6 +1877,16 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 	}
 	else
 	{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+		if (CPUTemperature >= u8CPU_TjMax)
+		{
+			/* if Cpu temperature >= Tjmax'C */
+			ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL);
+		}
+
+#else
+
 		if (CPUTemperature < TemperatureHP)
 		{
 			/* if Cpu temperature < 75'C */
@@ -1909,6 +1919,8 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 				u8CPU_Temp_Last = CPUTemperature;
 			}
 		}
+
+#endif
 	}
 }
 
