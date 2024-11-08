@@ -2841,6 +2841,7 @@ void Ti_Port_Reconnect(UINT8 Port)		// [CHECKED]
 		{
 			//force reconnect
 		}
+		Delay1MS(10);	/* wait for TI PD setup port setting */
 	}
 }
 
