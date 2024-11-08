@@ -765,7 +765,7 @@ void apml_mailbox_runtime_service(void)
 			switch (cmd)
 			{
 			case WRITE_SPL_VALUE :
-				if ((u8WMI_NV_SPL != 0) && (u8DPLX == 0))
+				if ((u8WMI_NV_SPL != 0) && (u8DPLX <= 1))
 				{
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
@@ -785,7 +785,7 @@ void apml_mailbox_runtime_service(void)
 				break;
 
 			case WRITE_sPPT_VALUE :
-				if ((u8WMI_NV_sPPT != 0) && (u8DPLX == 0))
+				if ((u8WMI_NV_sPPT != 0) && (u8DPLX <= 1))
 				{
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
@@ -805,7 +805,7 @@ void apml_mailbox_runtime_service(void)
 				break;
 
 			case WRITE_fPPT_VALUE :
-				if ((u8WMI_NV_fPPT != 0) && (u8DPLX == 0))
+				if ((u8WMI_NV_fPPT != 0) && (u8DPLX <= 1))
 				{
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
