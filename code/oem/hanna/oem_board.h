@@ -50,7 +50,7 @@ typedef enum
 /*
  * Fan Always on RPM
  */
-#define Fan1AlwaysOnSpeed		1900	/* Fan 1 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed		1800	/* Fan 1 Set always on when HPCC exist */
 #define Fan2AlwaysOnSpeed		1600	/* Fan 2 Set always on when HPCC exist */
 #define Fan1AlwaysOnSpeed_G3U	1700	/* Fan 1 Set always on when HPCC exist */
 #define Fan2AlwaysOnSpeed_G3U	2000	/* Fan 2 Set always on when HPCC exist */
