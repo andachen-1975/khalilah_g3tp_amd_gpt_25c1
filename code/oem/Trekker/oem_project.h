@@ -18,13 +18,13 @@
  */
 
 //-----------------------------------------------------------
-#define ENVY_ARL_DIS				1
-#define ENVY_ARL_UMA				2
-#define ENVY_RPL					3
-#define ENVY_ARL_UMA_14				4
-#define ENVY_RPL_14					5
+#define ENVY_ARL_DIS				1	// G7J
+#define ENVY_ARL_UMA				2	// G7JA
+#define ENVY_RPL					3	// G7JB
+#define ENVY_ARL_UMA_14				4	// G7KA
+#define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				1
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS

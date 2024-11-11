@@ -233,6 +233,7 @@
 #define UnderVoltProtection_3S          8700    /* 8.7V   pre-cell 2.9V  for 3 cells */
 
 #define BAT_4CELL_VOLT			14000
+#define BAT_3CELL_VOLT			10000
 #define T_AC_SHIP_IN			3		/* unit : 100ms */
 #define T_PWR_SW_SHIP_IN		3		/* unit : 100ms */
 #define T_AC_STORAGE_IN			20		/* unit : 100ms */

@@ -1134,7 +1134,7 @@ void ApuSetPowerState(UINT8 pwr_state)
 		break;
 	}
 }
-
+#ifndef SEPARATE_POWER_LIMIT
 void IntelSetSystemPowerState(UINT8 table_id)
 {
 #if (PLATFORM_ID == INTEL_PLATFORM)
@@ -1206,3 +1206,4 @@ void IntelSetSystemPowerState(UINT8 table_id)
 	SetCPUPLxSetting();
 #endif
 }
+#endif // (SEPARATE_POWER_LIMIT)

@@ -718,10 +718,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
-				else							/* 3Cell */
+				else if (u16BAT1_DVOLT >= 10000)		/* 3Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
+				}
+				else
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_2S;
 				}
 			}
 			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
@@ -751,10 +756,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
-				else							/* 3Cell */
+				else if (u16BAT1_DVOLT >= 10000)		/* 3Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
+				}
+				else
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
+					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_2S;
 				}
 			}
 			else
@@ -834,9 +844,13 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P;
 				}
-				else							/* 3Cell */
+				else if (u16BAT1_DVOLT >= 10000)	/* 3Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
+				}
+				else
+				{
+					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P;
 				}
 			}
 			else

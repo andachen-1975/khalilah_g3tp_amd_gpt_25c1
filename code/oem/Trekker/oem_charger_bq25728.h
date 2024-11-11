@@ -179,6 +179,9 @@
 	#define BQ25728_0x34_Setting_AC_DC_4S	0x3EBB
 	#define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
+	#define BQ25728_0x34_Setting_AC_2S		0x3ABF
+	#define BQ25728_0x34_Setting_DC_2S		0x52BB
+	#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
 
 	/*
 	* 0x47 AC Prochot# ISL9238C
