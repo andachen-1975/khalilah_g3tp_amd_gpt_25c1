@@ -290,13 +290,12 @@
 	#define CURR_CHG_128        	SBC_ChargeCurrent(128)
 	#define CURR_CHG_256        	SBC_ChargeCurrent(256)
 	#define CURR_CHG_384     		SBC_ChargeCurrent(384)
-	#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)
-	
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	#define CURR_MAXCHG         	SBC_ChargeCurrent(8810)	// CI04XL
-#else
-	#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
-#endif
+
+	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+		#define CURR_MAXCHG         	SBC_ChargeCurrent(8810)	// CI04XL
+	#else
+		#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
+	#endif
 
 	#if (BAT_CHARGER_SUPPORT)
 		#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/

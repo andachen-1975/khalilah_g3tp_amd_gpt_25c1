@@ -840,15 +840,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				if (u8BAT1_Cell == 4)	/* 4Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P;
 				}
-				else if (u16BAT1_DVOLT >= 10000)	/* 3Cell */
+				else if (u8BAT1_Cell == 3)	/* 3Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
 				}
-				else
+				else //if (u8BAT1_Cell == 2)	/* 2Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P;
 				}

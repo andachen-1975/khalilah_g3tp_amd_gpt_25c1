@@ -71,11 +71,13 @@ void WakeUpChargeBattery(void)		// [CHECKED]
 	{
 		u16SBC_Charge_Voltage = VOLT_WUCHG_4S;
 	}
+
 #ifndef SUP_2S_Battery
 	else
 	{
 		u16SBC_Charge_Voltage = VOLT_WUCHG_3S;
 	}
+
 #else
 	else if (u8BAT1_Cell == 3)
 	{
@@ -87,7 +89,6 @@ void WakeUpChargeBattery(void)		// [CHECKED]
 	}
 
 #endif // (SUP_2S_Battery)
-
 	u16SBC_Charge_Current = CURR_WUCHG;
 #ifdef BQ24800	// NEED TO CHECK 0617
 
