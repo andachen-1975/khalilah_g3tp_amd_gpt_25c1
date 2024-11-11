@@ -713,17 +713,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC_DC;
 
 				// PROCHOT Option 0&1 0x33 & 0x34
-				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				if (u8BAT1_Cell == 4)		/* 4Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
-				else if (u16BAT1_DVOLT >= 10000)		/* 3Cell */
+				else if (u8BAT1_Cell == 3)		/* 3Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
 				}
-				else
+				else //if (u8BAT1_Cell == 2)		/* 2Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_2S;
@@ -751,17 +751,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 				u16SBC_CHG_STA = BQ25728_0x20_Setting_DC;
 
 				// PROCHOT Option 0&1 0x33 & 0x34
-				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				if (u8BAT1_Cell == 4)	/* 4Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_4S;
 				}
-				else if (u16BAT1_DVOLT >= 10000)		/* 3Cell */
+				else if (u8BAT1_Cell == 3)		/* 3Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_3S;
 				}
-				else
+				else //.if (u8BAT1_Cell == 2)	/* 2Cell */
 				{
 					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_DC;
 					u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_DC_2S;

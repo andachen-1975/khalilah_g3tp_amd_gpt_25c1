@@ -66,9 +66,9 @@
 	*/
 	#define CHARGER_NVDC_SUPPORT		FALSE//TRUE
 	#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
-		#define VOLT_WUCHG 				    VOLT_WUCHG_2S
+		#define VOLT_WUCHG 				    VOLT_WUCHG_2S	// CI04XL
 	#else
-		#define VOLT_WUCHG 				    VOLT_WUCHG_4S
+		#define VOLT_WUCHG 				    VOLT_WUCHG_4S	// HH04XL
 	#endif
 
 	/*
