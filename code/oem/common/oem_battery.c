@@ -336,7 +336,7 @@ void WMI_Bat_2009(void)		// [CHECKED]
 			/* Run PCU Command */
 			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (IS_MASK_CLEAR(u8BAT1_MISC, bat1_force_dischg))
+				if (IS_MASK_SET(u8BAT1_MISC, bat1_force_dischg))
 				{
 					/* PCU Force Discharge command */
 					Adp150_OUT();
