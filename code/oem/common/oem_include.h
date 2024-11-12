@@ -97,6 +97,7 @@
 #include "oem_pmic_richtek.h"
 #include "oem_pmic_upi.h"
 #include "oem_anx74xx.h"
+#include "oem_anx7494.h"
 #include "oem_board.h"
 #include "oem_hp_ogh.h"
 #include "oem_powerlimit.h"

@@ -2441,7 +2441,19 @@ typedef struct _BAT_DATA_LAST
 /* Free 0x086B  */
 //#define u8BSHP_Debug 	        	ECMEM_U8(OEMRAM8+0x6B)
 #define u16SHIP_T5min_Time	    	ECMEM_U16(OEMRAM8+0x6C)
-/* Free 0x086E ~ 0x0879  */
+/* Free 0x086E ~ 0x086F  */
+
+#ifdef HDMI_Retimer_FW_UPDATE
+	#define	u8ANX_Step				ECMEM_U8(OEMRAM8+0x70)
+	#define u8ANX_Delay				ECMEM_U8(OEMRAM8+0x71)
+	#define u8ANX_Cnt				ECMEM_U8(OEMRAM8+0x72)
+	#define u8ANX_Cnt2              ECMEM_U8(OEMRAM8+0x73)
+	#define u8ANX_Err_Cnt           ECMEM_U8(OEMRAM8+0x74)
+	#define u8ANX_Err_Cnt2          ECMEM_U8(OEMRAM8+0x75)
+	#define u8ANX_STA               ECMEM_U8(OEMRAM8+0x76)
+	#define u8ANX_DATA_STA          ECMEM_U8(OEMRAM8+0x77)
+#endif
+
 #define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
 /* Free 0x087B ~ 0x087F  */
 

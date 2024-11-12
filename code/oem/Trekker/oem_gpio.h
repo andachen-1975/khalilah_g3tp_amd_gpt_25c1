@@ -297,7 +297,7 @@
  * GPA4(FAN1_PWM)		PWM			0			0			0
  * GPA5(FAN2_PWM)		PWM			0			0			0
  * GPA6(TOP_SWAP_EC)	GPO			0			0			0
- * GPA7(N/A)			GPI			0			0			0
+ * GPA7(HDMI_PWR_ON)	GPO			0			0			0
  */
 
 #define PORTA_INIT      0x00            /* PORT DATA			*/
@@ -310,7 +310,7 @@
 #define PORTA4_CTRL     ALT             /* FAN1_PWM				*/
 #define PORTA5_CTRL     ALT           	/* FAN2_PWM				*/
 #define PORTA6_CTRL     OUTPUT         	/* TOP_SWAP_EC (PC Beep)*/
-#define PORTA7_CTRL     INPUT           /* 				*/
+#define PORTA7_CTRL     OUTPUT          /* HDMI_POWER_ON*/
 
 /*-----------------------------------------------------------------------------
  * GPIO Port B Registers define
@@ -679,8 +679,8 @@
 #define ECPWROK_ON()            SET_MASK(GPDRC,BIT(6)) 		/* EC_PWROK HI	*/
 #define ECPWROK_OFF()           CLEAR_MASK(GPDRC,BIT(6))    /* EC_PWROK LO	*/
 
-#define HDMI_PWR_ON()           	/* HDMI_PWR HI	*/
-#define HDMI_PWR_OFF()              /* HDMI_PWR LO	*/
+#define HDMI_PWR_ON()           SET_MASK(GPDRA,BIT(7)) 		/* HDMI_PWR HI	*/
+#define HDMI_PWR_OFF()          CLEAR_MASK(GPDRA,BIT(7))    /* HDMI_PWR LO	*/
 
 #if (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define DPWROK_EC_ON()		SET_MASK(GPDRH ,BIT(4))		/* DSWROK_EC HI	*/

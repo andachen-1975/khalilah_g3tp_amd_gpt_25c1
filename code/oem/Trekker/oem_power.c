@@ -304,6 +304,10 @@ UINT8 S0_Pch_Gpio_PwrOn(void)
 {
 	Hook_A20ON();
 	Hook_KBRSTOFF();
+#ifdef HDMI_Retimer_FW_UPDATE
+	ANX_Init();
+	ANX_Update_Function();
+#endif
 	return 1;
 }
 
