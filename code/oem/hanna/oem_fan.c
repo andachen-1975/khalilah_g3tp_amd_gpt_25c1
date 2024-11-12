@@ -474,7 +474,6 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_CPUTbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
 		u8Fan2_CPUTbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
 	}
-
 }
 
 /*
@@ -598,7 +597,6 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_VGATbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
 		u8Fan2_VGATbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
 	}
-
 }
 
 /*
