@@ -825,6 +825,65 @@ UINT8 GetPSWStatus(void)
 	return new_state;
 }
 
+BYTE Check_HDMI_IN(void)
+{
+	BYTE i;
+
+	if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
+	{
+		/* Lid Close */
+#if (TYPEC_PD_TYPE & TI_PD)
+		if (System_Pd_type == TI_PD)
+		{
+			for (i = 0 ; i < PD_PortAll ; i++)
+			{
+				if (IS_MASK_SET(asPDDataS[i].DataStat,PdData_HPD)
+						|| IS_MASK_SET(asPDDataS[i].DataStat,PdData_DP)
+#if (HP_ALT_MODE_SUPPORT)
+						|| asHPALTDataS[i].PD_HP_ALT_STATUS.field.HPALTMode
+#endif
+				   )
+				{
+					return 1;
+				}
+			}
+		}
+
+#endif
+#if (TYPEC_PD_TYPE & (CYPRESS_PD|RTK_PD))
+
+		if ((System_Pd_type == CYPRESS_PD) || (System_Pd_type == RTK_PD))
+		{
+			for (i = 0 ; i < PD_PortAll ; i++)
+			{
+				if (IS_MASK_SET(asPDDataS[i].PD_DP_Status,Port_DP_HPD)
+#if (HP_ALT_MODE_SUPPORT)
+						|| IS_MASK_SET(PD_userAltModeInfo[i],PD_typeOfAltMode)
+#endif
+				   )
+				{
+					return 1;
+				}
+			}
+		}
+
+#endif
+
+		if (IS_MASK_SET(u8DEVICE_FLAG1, hdmi_plug_in))
+		{
+			return 1;
+		}
+
+		if (Read_HDMI_In())
+		{
+			return 1;
+		}
+	}
+
+	return 0;
+}
+
+
 /*
  * power button was pressed
  */
@@ -859,7 +918,7 @@ void PSWPressed(void)
 #endif
 #if (LID_OFF_PWRON_HDMI_SUPPORT)
 			/* Lid Close HDMI Plug IN or Display Dongle Plug IN */
-			|| Read_HDMI_In()
+			|| Check_HDMI_IN()
 #endif
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
 			/* Hook's power button has been pressed */
