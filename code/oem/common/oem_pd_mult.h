@@ -102,6 +102,8 @@ typedef struct _T_PD_DATA_
 /* [0x55] - PwrSwitch */
 #define PD_WaitPwrChg				BIT0
 #define PD_SetEnable				BIT1
+#define PD_GetPwrStatusWait			BIT2
+#define PD_PwrStatusConfirm			BIT3
 #define PD_PwrEnable				BIT6
 #define PD_PwrConfirm				BIT7
 
@@ -165,6 +167,8 @@ typedef struct _T_PD_DATA_
 #define rtSet_Alert				BIT0
 #define rtSet_Mod_ID			BIT1	// for Unify PD FW, set mode Id by project device.
 #define rtGet_Mod_ID			BIT2	// for Unify PD FW, Get mode Id by project device.
+#define rtGet_PORT_PWR			BIT3
+
 
 /*
  * TI FlowVar[PD_FLOWSIZE] ; Offset : 0x5F-0x61

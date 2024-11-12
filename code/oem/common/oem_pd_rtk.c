@@ -82,6 +82,7 @@ static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd
 static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
 //static void rt_PD_UnconstrainedPwrCtrl(void);
 
@@ -2742,7 +2743,7 @@ const FUNCT_PTR_B_BS  realtek_pd_oem_driver[]=
 	rt_PD_null,						/* FlowVar[2],BIT1 */
 	rt_PD_null,						/* FlowVar[2],BIT2 */
 #endif
-	rt_PD_null,						/* FlowVar[2],BIT3 */
+	rt_PD_GetPwrState,				/* FlowVar[2],BIT3 	rtGet_PORT_PWR */
 	rt_PD_null,						/* FlowVar[2],BIT4 */
 	rt_PD_null,						/* FlowVar[2],BIT5 */
 	rt_PD_null,						/* FlowVar[2],BIT6 */
@@ -4365,6 +4366,102 @@ static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd
 }
 #endif // (ifdef RTK_Unify_Mod_ID)	
 
+/*
+ * GET_POWER_SWITCH_STATE : 0x08/0x2/0xB8
+ */
+/*
+ * FORCE_SET_POWER_SWITCH :
+ * This command is used to get power switch state from FORCE_SET_POWER_SWITCH state.
+ * command [0] = 0x08
+ * command [1] = 0x02 (write data length)
+ * data [0] = 0xB8 (sub command)
+ * data [1] = 0x00 (port number)
+ */
+static UINT8 i2c_rt_lpm_get_port_power(UINT8 portnum_on_vendor_pd)
+{
+	rt_lpm_get_power_switch_state_s *s = (rt_lpm_get_power_switch_state_s*)(PD_I2C_Write_Buffer);
+	s->cmd = 0x08;
+	s->wr_data_len = 0x02;
+	s->sub_cmd = 0xB8;
+	s->port_num = 0;
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+
+
+static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+	RTKPD_RamDebug(0x14);
+	RTKPD_RamDebug(pPPM.u8finistate_step);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_get_port_power:
+		if (i2c_rt_lpm_get_port_power(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_get_port_power_wait_ping_suscess:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				pPPM.u8finistate_step++;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrStatusConfirm);
+				return lpm_oem_func_fail;
+			}
+		}
+
+		break;
+
+	case rt_pd_get_port_power_done:
+		if (i2c_rt_lpm_ext_get_MESSAGEOUT(portnum_on_vendor_pd))
+		{
+			CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_GetPwrStatusWait);
+			SET_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrStatusConfirm);
+
+			/********************************
+			BIT0~BIT1 	VBSIN_EN
+						2��b00: VBSIN_EN off
+						2��b01: VBSIN_EN Diode
+						2��b11: VBSIN_EN On
+			BIT2~BIT5 	TBD
+			BIT7 		Dead Battery Status
+						1: Power On from Dead Battery
+						0: Not Power On from Dead Battery
+			********************************/
+			//u8learn_mode_DEBUG3 = PD_I2C_Read_Buffer[0];
+
+			if ((PD_I2C_Read_Buffer[0]&0x80)||((PD_I2C_Read_Buffer[0]&0x03)==0x03))
+			{
+				SET_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrEnable);
+				//enable
+			}
+			else //if((PD_I2C_Read_Buffer[0]&0x03)==0x00)
+			{
+				//disable
+				CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrEnable);
+			}
+
+			//rt_check_mod_id(portnum_in_total_pd);
+			return lpm_oem_func_finish;
+		}
+
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
+
+
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
 	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
@@ -4777,6 +4874,15 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 		//asPDDataS[PortN].PwrSwitch = 0x00;
 	}
 
+#ifdef SUP_WA_LEARN_MODE
+
+	if (IS_MASK_SET(asPDDataS[PortN].Status3, Pd_PortEnable))
+	{
+		u8learn_mode_status = 0;
+		u8learn_mode_cnt=0;
+	}
+
+#endif //(SUP_WA_LEARN_MODE)	
 	CLEAR_MASK(asPDDataS[PortN].Status0, PdUSBInit_OK);
 	asPDDataS[PortN].Status3 = 0x00;
 	asPDDataS[PortN].Status1 = 0x00;
@@ -4863,6 +4969,10 @@ UINT8 RtkPDSetPowerDisable(UINT8 Port_Num)
 {
 	if (Port_Num >= PD_PortAll)	{ return FALSE; }
 
+#ifdef SUP_WA_LEARN_MODE
+	u8learn_mode_status = 0;
+	u8learn_mode_cnt=0;
+#endif //(SUP_WA_LEARN_MODE)
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 
 	if (Port_Num == PD_Port1)
@@ -4911,6 +5021,81 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 {
 	if (Port_Num >= PD_PortAll)	{ return FALSE; }
 
+#ifdef SUP_WA_LEARN_MODE
+
+	if (!is_charger_learning())
+	{
+		if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_GetPwrStatusWait))
+		{
+			return FALSE;
+		}
+
+		if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrStatusConfirm))
+		{
+#if 1 // 0 : Force learn to open
+
+			if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable))
+			{
+#ifdef SUP_WA_LEARN_DEBUG
+				u8learn_mode_DEBUG2 = 0xa3;
+#endif // SUP_WA_LEARN_DEBUG
+				//already enable
+#if 1 // always send 0x21
+
+				if (IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_force_cmd))
+				{
+					CLEAR_MASK(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable);
+					SET_MASK(u8learn_mode_status, pd_chger_set_learn_done);
+					SET_MASK(u8learn_mode_status, pd_chger_set_force_cmd);
+				}
+
+#else
+				SET_MASK(asPDDataS[Port_Num].PwrSwitch, PD_SetEnable);
+				return TRUE;
+#endif
+			}
+			else
+#endif
+			{
+				if (IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn))
+				{
+#ifdef SUP_WA_LEARN_DEBUG
+					u8learn_mode_DEBUG2 = 0xa1;
+#endif //SUP_WA_LEARN_DEBUG
+					u8learn_mode_status = 0;
+					SET_MASK(u8learn_mode_status, pd_chger_set_learn);
+					SET_MASK(u8learn_mode_status, pd_chger_start_learn_cnt);
+					u8learn_mode_cnt=0;
+					EnableConfigSmartCharger();
+				}
+
+				return FALSE;
+			}
+		}
+		else
+		{
+#ifdef SUP_WA_LEARN_DEBUG
+			u8learn_mode_DEBUG2 = 0xa2;
+#endif //SUP_WA_LEARN_DEBUG
+			SET_MASK(asPDDataS[Port_Num].FlowVar[2], rtGet_PORT_PWR);
+			SET_MASK(asPDDataS[Port_Num].PwrSwitch, PD_GetPwrStatusWait);
+			return FALSE;
+		}
+	}
+
+	if (IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
+	{
+#ifdef SUP_WA_LEARN_DEBUG
+		u8learn_mode_DEBUG2 = 0xa4;
+#endif //SUP_WA_LEARN_DEBUG
+
+		if (u8learn_mode_cnt < 40)
+		{
+			return FALSE;
+		}
+	}
+
+#endif //SUP_WA_LEARN_MODE
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 
 	if (Port_Num == PD_Port1)
@@ -5191,6 +5376,16 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		else
 		{
 			RTKPD_RamDebug(0x0A);
+#ifdef SUP_WA_LEARN_MODE
+
+			//org enable
+			if (IS_MASK_SET(asPDDataS[u8_pd_port].Status3, PD_Enable))
+			{
+				u8learn_mode_status = 0;
+				u8learn_mode_cnt=0;
+			}
+
+#endif //(SUP_WA_LEARN_MODE)
 			CLEAR_MASK(asPDDataS[u8_pd_port].PwrStat, PD_Enable);
 			CLEAR_MASK(asPDDataS[u8_pd_port].Status3, Pd_PowerSource);
 			CLEAR_MASK(asPDDataS[u8_pd_port].Status3, Pd_PowerEnable);
@@ -5519,6 +5714,25 @@ void RtkT10msTask(void)
 			}
 		}
 	}
+
+#ifdef SUP_WA_LEARN_MODE
+
+	if (IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn)&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
+	{
+		if (is_charger_learning())
+		{
+			u8learn_mode_cnt++;
+
+			if (u8learn_mode_cnt>80)
+			{
+				SET_MASK(u8learn_mode_status, pd_chger_set_learn_done);
+				u8learn_mode_cnt=0;
+				EnableConfigSmartCharger();
+			}
+		}
+	}
+
+#endif	//SUP_WA_LEARN_MODE
 }
 
 void RtkT100msTask(void)

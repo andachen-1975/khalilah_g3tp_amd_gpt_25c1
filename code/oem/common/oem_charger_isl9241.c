@@ -707,7 +707,31 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				u16SBC_Control1 &= ~(BIT12);					// Learn Mode (BIT12)
 			}
+			
+#ifdef SUP_WA_LEARN_MODE
 
+			if ((IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn))&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
+			{
+				if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)&&
+						(IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid)))
+				{
+					u16SBC_Control1 |= (BIT12); 	// SET Learn Mode (BIT12)
+				}
+			}
+		
+#ifdef SUP_WA_LEARN_DEBUG // For Verify SUP_WA_LEARN_MODE
+
+			if (IS_MASK_SET(u16SBC_Control1, BIT12)) //DC mode.
+			{
+				LearnLED_Hi();
+			}
+			else
+			{
+				LearnLED_Lo();
+			}
+
+#endif	// SUP_WA_LEARN_DEBUG
+#endif	// (SUP_WA_LEARN_MODE)
 			// check charge bit
 			//if (IS_MASK_SET(MCHARGE_STATUS, bat_InCharge))
 			//if (IS_MASK_SET(u8BAT1_CHARGE_STATUS,bat_incharge))

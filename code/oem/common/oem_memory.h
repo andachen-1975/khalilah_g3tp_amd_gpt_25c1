@@ -2951,6 +2951,15 @@ typedef struct _EC_Rom_Data
 #define u8ESCD_Timer				ECMEM_U8(OEMRAMA+0xC7)
 /* Free 0x0AC8 ~ 0x0ACF */
 
+#define u8learn_mode_status			ECMEM_U8(OEMRAMA+0xD0)
+#define pd_chger_start_learn_cnt 		BIT1
+#define pd_chger_set_learn_done			BIT2
+#define pd_chger_set_learn				BIT3
+#define pd_chger_set_force_cmd			BIT4
+#define u8learn_mode_cnt			ECMEM_U8(OEMRAMA+0xD1)
+#define u8learn_mode_DEBUG			ECMEM_U8(OEMRAMA+0xD2)
+#define u8learn_mode_DEBUG2			ECMEM_U8(OEMRAMA+0xD3)
+
 
 /* Free 0x0AED ~ 0x0AF7 */
 

@@ -777,8 +777,15 @@
 #define FNLK_LED_ON()			SET_MASK(GPDRG,BIT(1))			/* FN_LOCK_LED_ON		*/
 #define FNLK_LED_OFF()          CLEAR_MASK(GPDRG,BIT(1))		/* FN_LOCK_LED_OFF		*/
 
-#define PWRLED1_ON()            SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
-#define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
+#ifdef SUP_WA_LEARN_DEBUG // For Verify WA Learn mode
+	#define LearnLED_Hi()			SET_MASK(GPDRA,BIT(0))
+	#define LearnLED_Lo()			CLEAR_MASK(GPDRA,BIT(0))
+	#define PWRLED1_ON()            //SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
+	#define PWRLED1_OFF()           //CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
+#else
+	#define PWRLED1_ON()            SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
+	#define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
+#endif
 #define PWRLED1_PWM()           GPCRA0 = ALT; DCR0 = 0x64   	/* PWR_LED DIM ON	*/
 #define PWRLED1_GPIO()          GPCRA0 = OUTPUT; DCR0 = 0x00    /* PWR_LED DIM OFF	*/
 #define PWRLED_INVERSE()        INVERSE_MASK(GPDRA,BIT(0))  	/* PWR_LED TOGGLE	*/

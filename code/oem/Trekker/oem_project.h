@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				4
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -842,14 +842,20 @@
 
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define	ISL9241
+	#define SUP_WA_LEARN_MODE
+	//#define SUP_WA_LEARN_DEBUG
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
 	#define	BQ25728
+
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	#define	BQ25728
+
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define	BQ25728
+
 #else // (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define	BQ25728
+
 #endif
 
 //-----------------------------------------------------------------------------

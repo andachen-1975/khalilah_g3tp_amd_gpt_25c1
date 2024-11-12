@@ -216,6 +216,10 @@ void ConfigACIn(void)
 	TI_SRDY_Retry_Cnt[1] = Default_SDRY_Retry_Cnt;
 #endif
 #endif
+#ifdef SUP_WA_LEARN_MODE
+	u8learn_mode_status = 0;
+	u8learn_mode_cnt=0;
+#endif //(SUP_WA_LEARN_MODE)
 }
 
 /*
@@ -342,6 +346,10 @@ void ConfigACOut(void)
 	TI_SRDY_Retry_Cnt[1] = Default_SDRY_Retry_Cnt;
 #endif
 #endif
+#ifdef SUP_WA_LEARN_MODE
+	u8learn_mode_status = 0;
+	u8learn_mode_cnt=0;
+#endif //(SUP_WA_LEARN_MODE)
 }
 
 /*
@@ -554,6 +562,18 @@ void CheckAdapterID(void)
  */
 void ReDetectAdapterID(void)
 {
+#ifdef SUP_WA_LEARN_MODE
+
+	if (IS_MASK_SET(u8learn_mode_status,pd_chger_set_learn))
+	{
+		if (IS_MASK_CLEAR(u8learn_mode_status,pd_chger_set_learn_done))
+		{
+			return;
+		}
+	}
+
+#endif
+
 	if (IS_MASK_SET(u8POWER_FLAG2, smart_adp_error) && IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		GetSmartAdapterID();
@@ -936,7 +956,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 					{
 						return 1;
 					}
-				
+
 					break;
 
 				default:

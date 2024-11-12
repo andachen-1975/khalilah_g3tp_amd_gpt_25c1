@@ -527,6 +527,13 @@ enum _rt_oem_lpm_get_mod_id_
 	rt_pd_get_mod_id_done,
 };
 
+enum _rt_lpm_get_pwr_state_
+{
+	rt_pd_get_port_power,
+	rt_pd_get_port_power_wait_ping_suscess,
+	rt_pd_get_port_power_done,
+};
+
 typedef struct _decode_typec_vdm_data_
 {
 	union
@@ -1182,6 +1189,15 @@ typedef struct _rt_lpm_force_set_power_switch_
 	UINT8 vbsin_en_ctrl: 1;
 	UINT8 lp_en_ctrl: 1;
 } rt_lpm_force_set_power_switch_s;
+
+typedef struct _rt_lpm_get_power_switch_state_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+} rt_lpm_get_power_switch_state_s;
+
 
 //VDO
 typedef struct _rt_lpm_get_vdo_

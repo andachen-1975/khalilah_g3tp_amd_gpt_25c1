@@ -620,6 +620,18 @@ void DisableSysProtect(void)
  */
 void EnableACAPUProcHot(void)
 {
+#ifdef SUP_WA_LEARN_MODE
+
+	if (IS_MASK_SET(u8learn_mode_status,pd_chger_set_learn))
+	{
+		if (IS_MASK_CLEAR(u8learn_mode_status,pd_chger_set_learn_done))
+		{
+			return;
+		}
+	}
+
+#endif
+
 	if (!u8DC_Prochot_Time)
 	{
 		SET_MASK(u8SYS_MISC2, cpu_prochot);
