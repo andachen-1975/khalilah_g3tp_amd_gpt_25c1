@@ -779,28 +779,6 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
  */
 UINT8 CheckSystemAdpTooSmall(void)
 {
-#if (HP_GAMING_MODEL)
-
-	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
-	{
-		if ((u8Adapter_Id == ADP_Oths1) || (u8Adapter_Id == ADP_Oths))
-		{
-			return 0;
-		}
-		else
-		{
-			if ((SystemIsS3) || (SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
-			{
-				return 0;
-			}
-			else
-			{
-				return 1;
-			}
-		}
-	}
-
-#else
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
 
@@ -936,7 +914,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 					{
 						return 1;
 					}
-				
+
 					break;
 
 				default:
@@ -979,13 +957,27 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 #else
 
+	/* Barreal Only */
 	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small)
 	{
-		return 1;
+		if ((u8Adapter_Id == ADP_Oths1) || (u8Adapter_Id == ADP_Oths))
+		{
+			return 0;
+		}
+		else
+		{
+			if ((SystemIsS3) || (SystemIsS4) || (SystemIsS5) || (SystemIsDS5))
+			{
+				return 0;
+			}
+			else
+			{
+				return 1;
+			}
+		}
 	}
 
 #endif
-#endif /* end of (HP_GAMING_MODEL)*/
 	return 0;
 }
 
