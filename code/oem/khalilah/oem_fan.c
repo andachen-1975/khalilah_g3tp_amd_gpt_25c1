@@ -1877,16 +1877,6 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 	}
 	else
 	{
-#if (PLATFORM_ID == AMD_PLATFORM)
-
-		if (CPUTemperature >= u8CPU_TjMax)
-		{
-			/* if Cpu temperature >= Tjmax'C */
-			ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL);
-		}
-
-#else
-
 		if (CPUTemperature < TemperatureHP)
 		{
 			/* if Cpu temperature < 75'C */
@@ -1920,7 +1910,6 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 			}
 		}
 
-#endif
 	}
 }
 
