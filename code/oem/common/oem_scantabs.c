@@ -1799,7 +1799,8 @@ const UINT8 ss2_C0[] =
 const UINT8 ss2_C1[] =
 {
 	0xE8,	/* Copilot	*/
-	0x84,	/* App		*/
+	0xE8,	/* Copilot	*/
+	//0x84,	/* App		*/
 };
 
 const UINT8 ss2_C2[] =
