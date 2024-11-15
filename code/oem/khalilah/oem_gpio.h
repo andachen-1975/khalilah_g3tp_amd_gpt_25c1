@@ -812,6 +812,11 @@
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/
 
+#if (SUPPORT_CAMERA_WP)
+	#define CAMERA_WP_ON()		//CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		//SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
+#endif
+
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT() 	IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
 	#define IS_PD2_IRQ_ASSERT() 	0

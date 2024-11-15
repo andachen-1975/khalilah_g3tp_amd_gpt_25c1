@@ -810,6 +810,10 @@
 #define PLN_ON_Lo()
 #define PLN_ON_Hi()
 
+#if (SUPPORT_CAMERA_WP)
+	#define CAMERA_WP_ON()			//CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()			//SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
+#endif
 
 #if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()            SET_MASK(GPDRH,BIT3)	// 80CLK

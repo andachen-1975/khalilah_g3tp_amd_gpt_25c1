@@ -390,6 +390,8 @@
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	FALSE
 //#define HP_25C1_BATTERY_CHANGED
+#define SUPPORT_CAMERA_WP			FALSE	// True : Support camera write protect
+
 /*
  * Control ACPI
  */

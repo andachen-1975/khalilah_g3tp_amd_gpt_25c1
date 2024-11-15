@@ -1600,6 +1600,25 @@ void PM2_Cmd_C0(void)
 	//	IO_EC_BKOFF_OFF();
 }
 #endif
+
+#if (SUPPORT_CAMERA_WP)
+void PM2_Cmd_C8(void)
+{
+	/* Camera Write Protect Enable */
+	CAMERA_WP_ON();
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xC8);
+}
+
+void PM2_Cmd_C9(void)
+{
+	/* Camera Write Protect Disable */
+	CAMERA_WP_OFF();
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xC9);
+}
+#endif
+
 /*
  * Handle 68/6C command Dx for BIOS update
  */
@@ -2226,6 +2245,16 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xC0:
 		PM2_Cmd_C0();
+		break;
+#endif
+#if (SUPPORT_CAMERA_WP)
+
+	case 0xC8:
+		PM2_Cmd_C8();
+		break;
+
+	case 0xC9:
+		PM2_Cmd_C9();
 		break;
 #endif
 
