@@ -849,6 +849,10 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
 		{
 			TurnOnAllLED();
+		}
+
+		if ((!u8Cs_Entry_LedOff) && (!u8HOST_CS_FLAG))
+		{
 #if (TYPEC_PD_SUPPORT)
 			oem_pd_S0iXToS0();
 #endif
