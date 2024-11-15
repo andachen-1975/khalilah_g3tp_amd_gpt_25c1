@@ -689,6 +689,20 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 		/* 12V pre-cell 3.0V */
 		u16PreCharge_Threshold = 12000;
 	}
+
+#ifndef SUP_2S_Battery
+	else
+	{
+		u8BAT1_Cell = 3;
+		/* 13.35V pre-cell 4.45V */
+		u16BAT1_OVP = 13350;
+		/* 11.8V pre-cell 2.95V */
+		u16BAT1_UVP = 8850;
+		/* 9V pre-cell 3.0V */
+		u16PreCharge_Threshold = 9000;
+	}
+
+#else
 	else if (u16BAT1_DVOLT > BAT_3CELL_VOLT)
 	{
 		u8BAT1_Cell = 3;
@@ -709,6 +723,8 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 		/* 9V pre-cell 3.0V */
 		u16PreCharge_Threshold = 6000;
 	}
+
+#endif
 }
 
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
