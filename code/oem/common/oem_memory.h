@@ -1287,6 +1287,10 @@ typedef struct _BAT_Type_Data
 #define RTK_PD          			BIT2	// if enable RTK , UCSI must be true.
 #define OOXX_PD         			BIT3
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8PD_DEVICE					ECMEM_U8(ECRAM+0xBF)
+#define PD_Port_1_DP				BIT0	// 1: Port 1 DP/TBT/USB4/HD
+#define PD_Port_2_DP				BIT1	// 1: Port 2 DP/TBT/USB4/HD
+
 /* Free 0x03BE ~ 0x03BF */
 #define u8KB_ID 					ECMEM_U8(ECRAM+0xC0)  /* Keyboard BIOS ID */
 #define KB_Non_Jap_Keyboard			0	/* for US/UK keyboard */

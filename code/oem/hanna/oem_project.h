@@ -666,6 +666,7 @@
 	#define BARREL_PRIORITY_SUPPORT		FALSE
 #endif
 
+#define SUPPORT_PD_DP_DEVICE_NOTIFY
 #define CC_LOGIC_SUPPORT				FALSE		// Ture : support CC logic (TPS25810, TypeC DFT controller)
 
 //-----------------------------------------------------------------------------

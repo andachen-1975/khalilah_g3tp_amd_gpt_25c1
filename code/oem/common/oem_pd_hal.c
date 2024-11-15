@@ -582,6 +582,9 @@ void oem_pd_1Sec_A(void)
 	}
 
 #endif
+#ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
+	PD_DP_DEVICE_NOTIFY();
+#endif
 }
 
 /*
@@ -923,5 +926,40 @@ void oem_pd_S0ToSX(void)
 	TiSetSystemStatusToPD();
 #endif
 }
+
+#ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
+void PD_DP_DEVICE_NOTIFY(void)
+{
+	UINT8 i;
+
+	if ((SystemIsS0) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
+	{
+		for (i = 0 ; i < PD_PortAll ; i++)
+		{
+			if (IS_MASK_SET(asPDDataS[i].Status1,PdPortConnect)
+					&& (IS_MASK_SET(asPDDataS[i].DataStat, PdData_DP)
+						|| IS_MASK_SET(asPDDataS[i].DataStat, PdData_TBT)
+						|| IS_MASK_SET(asPDDataS[i].DataStat, PdData_USB4)
+						|| IS_MASK_SET(asPDDataS[i].DataStat, PdData_HPD))
+			   )
+			{
+				if (IS_MASK_CLEAR(u8PD_DEVICE, (PD_Port_1_DP << i)))
+				{
+					SET_MASK(u8PD_DEVICE, (PD_Port_1_DP << i));
+					ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+				}
+			}
+			else
+			{
+				if (IS_MASK_SET(u8PD_DEVICE, (PD_Port_1_DP << i)))
+				{
+					CLEAR_MASK(u8PD_DEVICE, (PD_Port_1_DP << i));
+					ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+				}
+			}
+		}
+	}
+}
+#endif
 #endif
 

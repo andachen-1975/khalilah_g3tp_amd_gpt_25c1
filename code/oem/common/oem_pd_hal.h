@@ -53,6 +53,9 @@
 	extern void oem_pd_SXToS0(void);
 	extern void oem_pd_S0ToSX(void);
 	extern void oem_pd_power_on_init(void);
+	#ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
+		extern void PD_DP_DEVICE_NOTIFY(void);
+	#endif
 #endif
 
 #endif  /* OEM_PD_HAL_H */

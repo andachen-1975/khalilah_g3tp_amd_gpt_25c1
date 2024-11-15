@@ -1645,6 +1645,12 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)		// [CHECKED]
 		SET_MASK(asPDDataS[Port_Num].DataStat, PdData_TBT);
 	}
 
+	if (IS_MASK_SET(PD_I2C_Read_Buffer[2], BIT7))
+	{
+		/* USB4 */
+		SET_MASK(asPDDataS[Port_Num].DataStat, PdData_USB4);
+	}
+
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		PD_FAStatus[u8_pd_port] = asPDDataS[u8_pd_port].FAStat;

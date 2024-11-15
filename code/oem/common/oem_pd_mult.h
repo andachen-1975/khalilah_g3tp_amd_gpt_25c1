@@ -123,6 +123,7 @@ typedef struct _T_PD_DATA_
 #define PdData_DP					BIT2
 #define PdData_TBT					BIT3
 #define PdData_HPD					BIT4
+#define PdData_USB4					BIT5
 
 /* [0x70] FAStat */
 #define PORT_PARTNER_CONN_STATUS    BIT0    // 0: Port not connected to partner  1: Port connected to partner

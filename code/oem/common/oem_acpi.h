@@ -63,6 +63,7 @@
 #define Q_PRIVACY_EVT               0x49        /* For PRIVACY Screen used only. */
 #define Q_SMART_ON                  0x4C        /* Smart On button qevent */
 #define Q_PD_MESSAGE                0x4D
+#define Q_PD_DP_DEVICE				0x4F
 
 #define Q_GPU_POWER_DOWN            0x50
 #define Q_GPU_POWER_UP              0x51
