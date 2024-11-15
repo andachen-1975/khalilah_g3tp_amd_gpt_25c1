@@ -56,6 +56,29 @@ typedef enum
 #define Fan2AlwaysOnSpeed_G3U	2000	/* Fan 2 Set always on when HPCC exist */
 
 /*
+ * Fan Max RPM
+ */
+#define K_FAN1_MAX_SPEED		48
+#define K_FAN2_MAX_SPEED		51
+#define K_FAN1_MAX_SPEED_G3U	50
+#define K_FAN2_MAX_SPEED_G3U	50
+
+/*
+ * TM6 Fan Override
+ */
+#define K_FAN1_OVERRIDE_SPEED	48
+#define K_FAN2_OVERRIDE_SPEED	51
+#define T_FAN_OVERRIDE_ON_TEMP	82
+#define T_FAN_OVERRIDE_OFF_TEMP	77
+
+/* SVTP test define
+ * performance mode : 46 DB
+ * balance mode : 40 DB
+ */
+#define K_FAN1_BIOS_FLASH_SPEED	42
+#define K_FAN2_BIOS_FLASH_SPEED	44
+
+/*
  * CPU setting
  */
 #define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */

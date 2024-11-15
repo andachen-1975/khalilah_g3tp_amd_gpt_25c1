@@ -260,7 +260,6 @@ extern void DisableS5_ON(void);
 #if (THERMISTER_S4_SUPPORT)
 	extern void ThermistorHibernation(void);
 #endif
-
 #if (EC_USB_CHARGER)
 	extern void OEM_USBPS_CONTROL(UINT8 mode);
 	extern void OEM_MonitorUSBPS(void);

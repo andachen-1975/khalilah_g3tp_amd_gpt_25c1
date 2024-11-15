@@ -134,42 +134,52 @@ UINT16 SetupHwVcLimit(void)
 	UINT16 u16hw_vc_limit=0;
 
 	/* Non Factory mode (MPM lock) */
-	switch (u8Board_Id)
+	if (((u8THERMAL_MODE & 0x0F) == performance_mode) || ((u8THERMAL_MODE & 0x0F) == extreme_mode))
 	{
-	case ARL_H_GN21_145W_4PHASE:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	case ARL_H_GN22_80W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	case ARL_H_GN21_145W_5PHASE:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	case ARL_H_GN22_145W_5PHASE:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	case RPL_HR_GN22_145W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	case RPL_HXR_GN22_145W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
-
-	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
-		break;
+		/* Disable HW protection in performance mode/unleash mode */
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
+	}
+	else
+	{
+		switch (u8Board_Id)
+		{
+		case ARL_H_GN21_145W_4PHASE:
+			/* SI phase is use 3% Thermistor */
+			/* define 105C to assert alarm */
+			u16hw_vc_limit = 0x00B8;
+			break;
+		
+		case ARL_H_GN22_80W:
+			/* define 105C to assert alarm */
+			u16hw_vc_limit = 0x00B8;
+			break;
+		
+		case ARL_H_GN21_145W_5PHASE:
+			/* define 100C to assert alarm */
+			u16hw_vc_limit = 0x0117;
+			break;
+		
+		case ARL_H_GN22_145W_5PHASE:
+			/* define 100C to assert alarm */
+			u16hw_vc_limit = 0x0117;
+			break;
+		
+		case RPL_HR_GN22_145W:
+			/* define 105C to assert alarm */
+			u16hw_vc_limit = 0x00B8;
+			break;
+		
+		case RPL_HXR_GN22_145W:
+			/* define 105C to assert alarm */
+			u16hw_vc_limit = 0x00B8;
+			break;
+		
+		default:
+			/* define 105C to assert alarm */
+			u16hw_vc_limit = 0x00B8;
+			break;
+		}
 	}
 
 	return u16hw_vc_limit;
@@ -186,6 +196,7 @@ UINT16 SetupHwVcLimitFactory(void)
 	switch (u8Board_Id)
 	{
 	case ARL_H_GN21_145W_4PHASE:
+		/* SI phase is use 3% Thermistor */
 		/* define 105C to assert alarm */
 		u16hw_vc_limit = 0x00B8;
 		break;
@@ -196,13 +207,13 @@ UINT16 SetupHwVcLimitFactory(void)
 		break;
 
 	case ARL_H_GN21_145W_5PHASE:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 
 	case ARL_H_GN22_145W_5PHASE:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 
 	case RPL_HR_GN22_145W:

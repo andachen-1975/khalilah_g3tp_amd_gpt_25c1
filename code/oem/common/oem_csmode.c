@@ -866,6 +866,12 @@ void service_CsSpecial500ms()
 
 void service_CsSpecial50ms()
 {
+#if (HP_INTEL_FAN_POLICY_25C1)
+#if (EC_ADC_SUPPORT)
+	ScanAdcFixChannel1();
+	ScanAdcFixChannel2();
+#endif
+#endif
 #if (IR_SENSOR_SUPPORT && IR_SENSOR_SLEEP_SUPPORT)
 
 	if (u8IR_Debounce2)
@@ -889,6 +895,17 @@ void service_CsSpecial50ms()
 
 void service_CsSpecial1000ms()
 {
+#if (HP_INTEL_FAN_POLICY_25C1)
+#if (EC_THERMISTOR_SUPPORT)
+	/* read thermistor1 temp */
+	Thermistor1_ADC();
+	/* read thermistor2 temp */
+	Thermistor2_ADC();
+	/* read thermistor3 temp */
+	Thermistor3_ADC();
+#endif
+#endif
+
 	//Read CPU TEMP
 	if (IS_MASK_CLEAR(u8RTM_EVENT,cpu_hot_to_s4)
 			&& IS_MASK_CLEAR(u8RTM_EVENT,bat_hot_to_s4)

@@ -29,17 +29,6 @@
 
 
 #define NUM_FAN_FAIL_CHECK			15
-#define K_FAN1_MAX_SPEED			48
-#define K_FAN2_MAX_SPEED			51
-#define K_FAN1_MAX_SPEED_G3U		50
-#define K_FAN2_MAX_SPEED_G3U		50
-
-/* SVTP test define
- * performance mode : 46 DB
- * balance mode : 40 DB
- */
-#define K_FAN1_BIOS_FLASH_SPEED		42
-#define K_FAN2_BIOS_FLASH_SPEED		44
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
 const UINT8 GSTemp_CoolerTb_Y63[5]= {3,3,3,3,3};
@@ -52,11 +41,11 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_ARL_H_G3T[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  33,   0,  50,  47,  18,  16  }, // Level 0
-	{   0,  99,  36,  30,  52,  49,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  70,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
-	{  86,  68,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
+	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
+	{   0,  99,  38,  35,  52,  49,  24,  22  }, // Level 2
+	{  70,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
+	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
 	{  89,  77,   0,  99,   0,  99,  29,  32  }, // Level 5
 	{  90,  85,   0,  99,   0,  99,  33,  35  }, // Level 6
 	{  92,  86,   0,  99,   0,  99,  36,  39  }, // Level 7
@@ -89,11 +78,11 @@ const thermal ThermalTable1_FullSpeed_G3T[] =
 const thermal ThermalTable2_ARL_H_G3T[] =
 {
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  33,   0,  50,  47,  18,  16  }, // Level 0
-	{   0,  99,  36,  30,  52,  49,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  68,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
-	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
+	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
+	{   0,  99,  38,  35,  52,  49,  24,  22  }, // Level 2
+	{  68,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
+	{  70,  66,   0,  37,   0,  53,  28,  26  }, // Level 4
 	{  72,  68,   0,  99,   0,  99,  29,  32  }, // Level 5
 	{  73,  70,   0,  99,   0,  99,  33,  35  }, // Level 6
 	{  74,  72,   0,  99,   0,  99,  36,  39  }, // Level 7
@@ -474,6 +463,12 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_CPUTbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
 		u8Fan2_CPUTbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
 	}
+
+	if (IS_MASK_SET(u8SYS_MISC6, fan_override))
+	{
+		u8Fan1_CPUTbl_RPM = u8Fan1_Max_Speed;
+		u8Fan2_CPUTbl_RPM = u8Fan2_Max_Speed;
+	}
 }
 
 /*
@@ -596,6 +591,12 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	{
 		u8Fan1_VGATbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
 		u8Fan2_VGATbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
+	}
+
+	if (IS_MASK_SET(u8SYS_MISC6, fan_override))
+	{
+		u8Fan1_VGATbl_RPM = u8Fan1_Max_Speed;
+		u8Fan2_VGATbl_RPM = u8Fan2_Max_Speed;
 	}
 }
 
@@ -1331,6 +1332,7 @@ void process_fan1(void)		// [CHECKED]
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8SYS_MISC6, fan_override)
 #if 0 //(IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
@@ -1522,6 +1524,7 @@ void process_fan2(void)		// [CHECKED]
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8SYS_MISC6, fan_override)
 #if 0 //(IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)

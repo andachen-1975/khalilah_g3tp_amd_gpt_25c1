@@ -1613,6 +1613,9 @@ void Hook_95_ThermalMode(void)
 #endif
 	InitThermalTable1();
 	InitThermalTable2();
+#if (EC_THERMISTOR_SUPPORT)
+	init_HW_VC();
+#endif
 	EC6266_RamDebug(0x95);
 }
 

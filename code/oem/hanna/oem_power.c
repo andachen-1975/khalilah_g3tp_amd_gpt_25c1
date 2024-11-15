@@ -1572,6 +1572,7 @@ void SX_S0CommVar(void)
 
 	// reset VGADx state buffer!!
 	//ClearGPUDxBuffer();
+	CLEAR_MASK(u8SYS_MISC6,fan_override);
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
@@ -1863,6 +1864,7 @@ void S0_SXCommVar(void)
 	oem_pd_S0ToSX();
 	CLEAR_MASK(u8BIOS_OPTION_MODE,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
+	CLEAR_MASK(u8SYS_MISC6,fan_override);
 #if (IEC62368_SUPPORT)
 	CLEAR_MASK(u8SYS_MISC1, thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
@@ -3740,6 +3742,16 @@ void SystemWatchdogTimer(void)		// [CHECKED]
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
+	/* TM6 Fan Override */
+	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
+	{
+		SET_MASK(u8SYS_MISC6, fan_override);
+	}
+	else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
+	{
+		CLEAR_MASK(u8SYS_MISC6, fan_override);
+	}
+
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
 			&& (Read_HDMI_In() == 0)
@@ -3789,7 +3801,9 @@ void ThermistorHibernation(void)		// [CHECKED]
 		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
+			&& (((u8THERMAL_MODE & 0x0F) != performance_mode) && ((u8THERMAL_MODE & 0x0F) != extreme_mode))
+	   )
 	{
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
@@ -3832,7 +3846,6 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 }
 #endif
-
 
 #if (IEC62368_SUPPORT)
 #if (IEC62368_S4_SUPPORT)
