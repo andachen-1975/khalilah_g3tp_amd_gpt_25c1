@@ -66,11 +66,11 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_SPL_VALUE,		{35		,35		,35		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,25		,25		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_P3T_VALUE,		{175	,175	,175	,175	,150	,150	}},	// P3T
-	{ 0x3B,					{35		,35		,35		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
+	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
+	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_AC_Light_UMA[] =	// no level(step) 0 ~ 2.
