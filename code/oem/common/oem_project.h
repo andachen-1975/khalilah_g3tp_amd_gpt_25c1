@@ -664,6 +664,9 @@
 #define EC_RTC_TIMER_SUPPORT           	TRUE    // True : Support EC external timer2 emulates RTC function.
 #define EC_RTC_TIMER_CAL_SUPPORT        TRUE    // True : To add/sub offset time of EC RTC time in S5,S4,and S3.
 #define EC_THERMISTOR_SUPPORT       	TRUE    //
+#define THERMISTOR1_SUPPORT				TRUE
+#define THERMISTOR2_SUPPORT				TRUE
+#define THERMISTOR3_SUPPORT				TRUE
 #define EC_ADAPTER_RECHECK      		TRUE    //
 #define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
 #define EC_USBD_DYNAMIC_CHARGE			FALSE	// True: Support USB dynamic charge with ILIM_SEL pin (CDP and SDP2 switch on S0)

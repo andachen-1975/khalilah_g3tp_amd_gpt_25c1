@@ -560,6 +560,7 @@ UINT8 ChangeTMFloatFormat(UINT8 temp)
  */
 void Thermistor1_ADC(void)		// [CHECKED]
 {
+#if (THERMISTOR1_SUPPORT)
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
@@ -572,6 +573,9 @@ void Thermistor1_ADC(void)		// [CHECKED]
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor1_Temp() >> 2);
 	u8THERMISTOR1_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
+#endif
+#else
+	u8THERMISTOR1_TEMP = 0;
 #endif
 
 	if (u8THERMISTOR1_DBG_TEMP != 0)
@@ -587,6 +591,7 @@ void Thermistor1_ADC(void)		// [CHECKED]
  */
 void Thermistor2_ADC(void)		// [CHECKED]
 {
+#if (THERMISTOR2_SUPPORT)
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
@@ -600,6 +605,9 @@ void Thermistor2_ADC(void)		// [CHECKED]
 	temp_thermistor_adc = (UINT8)(Read_Thermistor2_Temp() >> 2);
 	u8THERMISTOR2_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
 #endif
+#else
+	u8THERMISTOR2_TEMP = 0;
+#endif
 
 	if (u8Thermistor2_Dbg_Temp != 0)
 	{
@@ -612,6 +620,7 @@ void Thermistor2_ADC(void)		// [CHECKED]
  */
 void Thermistor3_ADC(void)		// [CHECKED]
 {
+#if (THERMISTOR3_SUPPORT)
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float;
@@ -624,6 +633,9 @@ void Thermistor3_ADC(void)		// [CHECKED]
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
 	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
+#endif
+#else
+	u8THERMISTOR3_TEMP = 0;
 #endif
 
 	if (u8Thermistor3_Dbg_Temp != 0)
