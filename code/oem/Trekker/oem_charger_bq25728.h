@@ -90,7 +90,7 @@
 
 	#define BQ25728_0x3E_Setting_4S1P	0x7B00
 	#define BQ25728_0x3E_Setting_3S2P	0x5C00
-	#define BQ25728_0x3E_Setting_2S2P	0x4200
+	#define BQ25728_0x3E_Setting_2S2P	0x3C00
 	#define REG3E_MSV_MASK				0x3F00
 	#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
 		#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P
@@ -167,7 +167,11 @@
 	*/
 	#define BQ25728_0x33_Setting_AC			0x02FD
 	#define BQ25728_0x33_Setting_DC			0x0281
+#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	#define BQ25728_0x33_Setting_AC_DC		0x02FD
+#else	
 	#define BQ25728_0x33_Setting_AC_DC		0x0281
+#endif
 
 	/*
 	* BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)

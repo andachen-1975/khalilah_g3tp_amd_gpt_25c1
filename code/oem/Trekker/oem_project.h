@@ -78,10 +78,7 @@
 //------ Fnswitch Fn lED-------------------
 #define SUP_FN_MAJOR_HOTKEY
 
-//------ 2 Cell Battery -------------------
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	#define SUP_2S_Battery
-#endif
+
 //------ HDMI retimer update --------------
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define HDMI_Retimer_FW_UPDATE
@@ -858,9 +855,13 @@
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define	BQ25728
 
+	//------ 2 Cell Battery -------------------
+	#define SUP_2S_Battery
 #else // (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define	BQ25728
 
+	//------ 2 Cell Battery -------------------
+	#define SUP_2S_Battery
 #endif
 
 //-----------------------------------------------------------------------------
