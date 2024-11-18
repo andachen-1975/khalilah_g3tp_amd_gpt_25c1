@@ -167,11 +167,11 @@
 	*/
 	#define BQ25728_0x33_Setting_AC			0x02FD
 	#define BQ25728_0x33_Setting_DC			0x0281
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	#define BQ25728_0x33_Setting_AC_DC		0x02FD
-#else	
-	#define BQ25728_0x33_Setting_AC_DC		0x0281
-#endif
+	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+		#define BQ25728_0x33_Setting_AC_DC		0x02FD
+	#else
+		#define BQ25728_0x33_Setting_AC_DC		0x0281
+	#endif
 
 	/*
 	* BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)

@@ -1405,7 +1405,20 @@ void NormalChargeBattery(void)
 #endif
 	u16SBC_Chg_Curr_Last = wTemp;
 	u16SBC_Charge_Current = wTemp;
+#ifdef SUP_CV_NOT_ZERO
+
+	if (u16BAT1_CV != 0)
+	{
+		u16SBC_Charge_Voltage = u16BAT1_CV;
+	}
+	else
+	{
+		u16SBC_Charge_Voltage = VOLT_WUCHG;
+	}
+
+#else
 	u16SBC_Charge_Voltage = u16BAT1_CV;
+#endif
 	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }

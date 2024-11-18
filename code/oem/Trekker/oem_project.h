@@ -854,20 +854,26 @@
 	#define	ISL9241
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
+
+	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
 	#define	BQ25728
 
+	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	#define	BQ25728
 
+	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define	BQ25728
 
+	#define SUP_CV_NOT_ZERO
 	//------ 2 Cell Battery -------------------
 	#define SUP_2S_Battery
 #else // (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define	BQ25728
 
+	#define SUP_CV_NOT_ZERO
 	//------ 2 Cell Battery -------------------
 	#define SUP_2S_Battery
 #endif
