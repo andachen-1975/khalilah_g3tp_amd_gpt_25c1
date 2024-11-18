@@ -119,15 +119,15 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-	return 0x0115;
+	return 0x0115;	// 90
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
-	return 0x0115;
+	return 0x0115;	// 90
 #elif (PROJECT_PLATFORM == ENVY_RPL)
-	return 0x0115;
+	return 0x0115;	// 90
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x0115;
+	return 0x00F2;	// 95
 #else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x0115;
+	return 0x00F2;	// 95
 #endif
 }
 
@@ -137,15 +137,15 @@ UINT16 SetupHwVcLimit(void)
 UINT16 SetupHwVcLimitFactory(void)
 {
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-	return 0x00E2;
+	return 0x00E2;	// 97
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
-	return 0x00E2;
+	return 0x00E2;	// 97
 #elif (PROJECT_PLATFORM == ENVY_RPL)
-	return 0x00E2;
+	return 0x00E2;	// 97
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x00E2;
+	return 0x008B;	// 115
 #else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x00E2;
+	return 0x008B;	// 115
 #endif
 }
 

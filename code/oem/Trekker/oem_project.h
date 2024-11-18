@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				1
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -509,7 +509,7 @@
 
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
-#define IR_SENSOR_SUPPORT			TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
+#define IR_SENSOR_SUPPORT			FALSE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IR_SENSOR_SLEEP_SUPPORT		FALSE	// True : Support IR sensor sleep mode
 #define IEC62368_SUPPORT			FALSE//TRUE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT			TRUE
