@@ -858,7 +858,7 @@ BYTE Check_HDMI_IN(void)
 			{
 				if (IS_MASK_SET(asPDDataS[i].PD_DP_Status,Port_DP_HPD)
 #if (HP_ALT_MODE_SUPPORT)
-						|| IS_MASK_SET(PD_userAltModeInfo[i],PD_typeOfAltMode)
+						|| IS_MASK_SET(PD_User_AltMode_Info[i],PD_Type_Of_AltMode)
 #endif
 				   )
 				{
