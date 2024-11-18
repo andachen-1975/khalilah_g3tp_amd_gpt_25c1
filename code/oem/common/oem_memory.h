@@ -2249,11 +2249,14 @@ typedef struct _BAT_DATA_LAST
 #define uBAT_DATA_LAST          	(*((uBAT_DATA_LAST *)(OEMRAM7+0x80)))	/* (app) shutdown code */
 #define	u8HP_BAT1_DATA				uBAT_DATA_LAST.u8Data_Buf
 #define u8HP_BAT1_INDEX				ECMEM_U8(OEMRAM7+0xB0)
+#define u8BAT1_CHD_ID0				ECMEM_U8(OEMRAM7+0xB1)
+#define u8BAT1_CHD_ID1				ECMEM_U8(OEMRAM7+0xB2)
+#define u8BAT1_CHD_ID2				ECMEM_U8(OEMRAM7+0xB3)
 #endif
 
 #if (HOST_OBF_WA)
-	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB2)
-	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB3)
+	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB8)
+	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB9)
 #endif
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
 #define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM7+0xC0)
