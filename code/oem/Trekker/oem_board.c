@@ -220,7 +220,7 @@ void HookSetBatOCPLimit(void)
 		u16BAT1_OCP_LoLimit = DC7170_R;
 	}
 	
-	if (u16BAT1_DCAP > 8810)
+	if (u16BAT1_DCAP >= 8810)
 	{
 		u8BAT1_OCP_PEAK = DC8810_Peak;
 		u16BAT1_OCP_HiLimit = DC8810;

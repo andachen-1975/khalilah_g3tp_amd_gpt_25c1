@@ -2154,13 +2154,24 @@ void Hook_68_PDHiResMode(void)
 void Hook_F9_BIOSMode(void)
 {
 	init_HW_VC();
-#if ((PLATFORM_ID == INTEL_PLATFORM) && (HP_GAMING_MODEL))
+#if (PLATFORM_ID == INTEL_PLATFORM)
+#if (HP_GAMING_MODEL)
 
 	if (IS_MASK_SET(u8BIOS_OPTION_MODE, thermal_factory_mode))
 	{
 		IntelSetSystemPowerState(PState_Factory_Mode);
 	}
 
+#else
+#ifdef SUP_FA_PLX_CHANGE
+
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	{
+		IntelSetSystemPowerState(PState_Factory_Mode);
+	}
+
+#endif
+#endif
 #endif
 }
 

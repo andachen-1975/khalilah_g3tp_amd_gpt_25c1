@@ -92,6 +92,7 @@
 	#define HDMI_Retimer_FW_UPDATE
 #endif
 
+#define SUP_FA_PLX_CHANGE
 /****************************************************************************
  *
  *
