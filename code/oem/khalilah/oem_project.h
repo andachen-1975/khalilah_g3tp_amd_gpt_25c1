@@ -34,12 +34,14 @@
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
+	//#define HP_25C1_BATTERY_CHANGED
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-//#define G3TP_PV
+#define G3TP_PV
 /****************************************************************************
  *
  *
@@ -389,7 +391,7 @@
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #define HP_LID_AUTO_WAKE_24C2
 #define HP_AMD_FAN_POLICY_25C1		TRUE
-#define HP_25C1_BATTERY_CHANGED
+
 
 /*
  * Control ACPI
