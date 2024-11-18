@@ -403,6 +403,12 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_CPUTbl_RPM = K_FAN1_BIOS_FLASH_SPEED;
 		u8Fan2_CPUTbl_RPM = K_FAN2_BIOS_FLASH_SPEED;
 	}
+
+	if (IS_MASK_SET(u8SYS_MISC6, fan_override))
+	{
+		u8Fan1_CPUTbl_RPM = K_FAN1_OVERRIDE_SPEED;
+		u8Fan2_CPUTbl_RPM = K_FAN2_OVERRIDE_SPEED;
+	}
 }
 
 /*
@@ -520,6 +526,12 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
 		u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
 	}
+
+	if (IS_MASK_SET(u8SYS_MISC6, fan_override))
+	{
+		u8Fan1_VGATbl_RPM = K_FAN1_OVERRIDE_SPEED;
+		u8Fan2_VGATbl_RPM = K_FAN2_OVERRIDE_SPEED;
+	}
 }
 
 /*
@@ -539,17 +551,8 @@ void Fan1MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
-
-	if (IS_MASK_SET(u8SYS_MISC6,fan_override))
-	{
-		fan_rpm_temp = K_FAN1_OVERRIDE_SPEED;
-	}
-	else
-	{
-		/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
-		fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
-	}
-
+	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
+	fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
 	u16Target_RPM1 = fan_rpm_temp * 100;
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 
@@ -615,17 +618,8 @@ void Fan2MainControl(void)		// [CHECKED]
 	}
 
 #endif	/* (HP_CONNECTEDSTANDBY) */
-
-	if (IS_MASK_SET(u8SYS_MISC6,fan_override))
-	{
-		fan_rpm_temp = K_FAN1_OVERRIDE_SPEED;
-	}
-	else
-	{
-		/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
-		fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
-	}
-
+	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
+	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
 	u16Target_RPM2 = fan_rpm_temp * 100;
 
 	if (u16Target_RPM2 > u16Fan2_Speed)
@@ -1153,6 +1147,7 @@ void process_fan1(void)		// [CHECKED]
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8SYS_MISC6, fan_override)
 #if (IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(u8SYS_MISC6,fan_override)
 			 //			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
@@ -1337,6 +1332,7 @@ void process_fan2(void)		// [CHECKED]
 #endif // (HPCC_Ctrl_AC)
 			 && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 			 && IS_MASK_CLEAR(u8OGH_STATUS, fan_automode_ogh_en)
+			 && IS_MASK_CLEAR(u8SYS_MISC6, fan_override)
 #if 0 //(IEC62368_SUPPORT)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override)
 			 && IS_MASK_CLEAR(Safety_Function, Fan_Override_62368)
@@ -1909,7 +1905,6 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 				u8CPU_Temp_Last = CPUTemperature;
 			}
 		}
-
 	}
 }
 
