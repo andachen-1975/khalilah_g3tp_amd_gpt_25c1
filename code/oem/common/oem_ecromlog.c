@@ -807,9 +807,13 @@ void GetBatteryChangedData(void)
 				Do_SPI_Write_Enable();
 				Do_SPI_Erase(erase_cmd,ECBAT1DATA_LOG_ADDR);
 				Do_SPI_Write_Disable();
+				break;
 			}
 			else
 			{
+				u8BAT1_CHD_ID0 = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 0];
+				u8BAT1_CHD_ID1 = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 1];
+				u8BAT1_CHD_ID2 = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 2];
 				u8HP_BAT1_INDEX = SPIBuffer[K_ECBAT1DATA_PAGE * page_index + 3];
 
 				for (data_index=0; data_index<K_ECBAT1DATA_SIZE; data_index++)
@@ -933,6 +937,9 @@ void SetBatteryChangedData(void)
 		Do_SPI_Write_Byte(&u8HP_BAT1_DATA[i], (bat1_data_last + i));
 	}
 
+	u8BAT1_CHD_ID0 = 'Q';
+	u8BAT1_CHD_ID1 = 'C';
+	u8BAT1_CHD_ID2 = 'I';
 	Do_SPI_Write_Disable();
 #else
 #endif

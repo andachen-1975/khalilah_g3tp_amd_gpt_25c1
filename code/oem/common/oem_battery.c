@@ -2071,7 +2071,10 @@ void BatteryAlertMessage(void)
 
 #ifdef HP_25C1_BATTERY_CHANGED
 
-		if (CheckBatteryChanged())
+		if (CheckBatteryChanged()
+				&& ((u8BAT1_CHD_ID0 == 'Q')
+					&& (u8BAT1_CHD_ID1 == 'C')
+					&& (u8BAT1_CHD_ID2 == 'I')))
 		{
 			SET_MASK(u8BAT1_ALERT_MSG,bat1_msg_changed);
 		}
