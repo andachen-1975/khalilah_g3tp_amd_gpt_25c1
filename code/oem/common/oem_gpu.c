@@ -873,7 +873,7 @@ void GpuClearDplxSetting(void)
 	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_SPL);
 	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
 	CLEAR_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
-	apml_WACnt1 = 3;	// 100ms * 3 = 300ms
+	u8APML_Update_Time = 3;	// 100ms * 3 = 300ms
 #else
 	u8WMI_NV_PL1 = 0;
 	u8WMI_NV_PL2 = 0;
