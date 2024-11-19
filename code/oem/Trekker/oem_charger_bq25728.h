@@ -311,6 +311,14 @@
 	extern void SetBarrelAdpOCP(void);
 	extern void ChargerMethod(void);
 	extern UINT8 RetryToSetCharger(void);
+#ifdef SUP_WA_LEARN_MODE
+static inline BYTE is_charger_learning(void)
+{
+	return IS_MASK_SET(u16SBC_CHG_OPTION0, BIT5);
+}
+
+
+#endif	// (SUP_WA_LEARN_MODE)
 
 #endif	/* end of BQ25728 */
 #endif 	/* end of OEM_CHARGER_H */

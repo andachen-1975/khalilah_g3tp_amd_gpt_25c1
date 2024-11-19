@@ -812,15 +812,39 @@ void ChargerMethod(void)		// NEED TO CHECK
 				if (IS_MASK_SET(u8BAT1_STATUS,bat_in))
 				{
 					/* setup enter learn mode */
-					SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+					SET_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG5_EN_LEARN);
 				}
 			}
 			else
 			{
 				/* setup exit learn mode */
-				CLEAR_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG12_EN_LEARN);
+				CLEAR_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG5_EN_LEARN);
+			}
+			
+#ifdef SUP_WA_LEARN_MODE
+
+			if ((IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn))&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
+			{
+				if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)&&
+						(IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid)))
+				{
+					u16SBC_CHG_OPTION0 |= (BIT5); 	// SET Learn Mode (BIT5)
+				}
 			}
 
+#ifdef SUP_WA_LEARN_DEBUG // For Verify SUP_WA_LEARN_MODE
+
+			if (IS_MASK_SET(u16SBC_CHG_OPTION0, BIT5)) //DC mode.
+			{
+				LearnLED_Hi();
+			}
+			else
+			{
+				LearnLED_Lo();
+			}
+
+#endif
+#endif	// (SUP_WA_LEARN_MODE)
 			/*
 			 * Battery Charge Inhibit
 			 */
