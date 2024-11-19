@@ -820,7 +820,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				/* setup exit learn mode */
 				CLEAR_MASK(u16SBC_CHG_OPTION0, BIT5);	//REG5_EN_LEARN);
 			}
-			
+
 #ifdef SUP_WA_LEARN_MODE
 
 			if ((IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn))&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
@@ -845,6 +845,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 #endif
 #endif	// (SUP_WA_LEARN_MODE)
+
 			/*
 			 * Battery Charge Inhibit
 			 */
