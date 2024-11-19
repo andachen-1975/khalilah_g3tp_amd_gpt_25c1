@@ -4491,7 +4491,7 @@ typedef struct _ITE_SIGN
 //#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM19+0x96)
 /* Free 0x1997 */
 #define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x98)
-#define apml_WACnt1						ECMEM_U8(OEMRAM19+0x99)
+#define u8APML_Update_Time				ECMEM_U8(OEMRAM19+0x99)
 /* Free 0x199A ~ 0x199B */
 #define apml_pwr_raw_data_Cmd3C_P3T		ECMEM_U32(OEMRAM19+0x9C)
 #define apml_pwr_raw_data_Cmd30_SPL		ECMEM_U32(OEMRAM19+0xA0)

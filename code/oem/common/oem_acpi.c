@@ -1824,7 +1824,7 @@ void Hook_29_PL1_SPL(void)
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_SPL);
-		apml_WACnt1=2;
+		u8APML_Update_Time=2;
 	}
 }
 
@@ -1833,7 +1833,7 @@ void Hook_2A_PL2_sPPT(void)
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_sPPT);
-		apml_WACnt1=2;
+		u8APML_Update_Time=2;
 	}
 }
 
@@ -1842,7 +1842,7 @@ void Hook_2B_PL4_fPPT(void)
 	if (u8DPLX==0)
 	{
 		SET_MASK(u8NV_DB20_Status, NV_DB20_fPPT);
-		apml_WACnt1=2;
+		u8APML_Update_Time=2;
 	}
 }
 #else
@@ -1920,17 +1920,17 @@ void Hook_2B_PL4_fPPT(void)
 #if (HP_GAMING_MODEL)
 void Hook_37_PL1_SPL(void)
 {
-	apml_WACnt1=2;
+	u8APML_Update_Time=2;
 }
 
 void Hook_38_PL2_sPPT(void)
 {
-	apml_WACnt1=2;
+	u8APML_Update_Time=2;
 }
 
 void Hook_39_PL4_fPPT(void)
 {
-	apml_WACnt1=2;
+	u8APML_Update_Time=2;
 }
 #endif 	/* end of HP_GAMING_MODEL (OGH Gamming) */
 #else

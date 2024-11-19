@@ -517,6 +517,10 @@ void DelayTask100ms(void)		// [CHECKED]
 		Hook_Acpi_Error_13_WA();
 #endif
 	}
+
+#ifdef AMD_STT_V20
+	apmlPowerLimitUpdate();
+#endif
 }
 
 /*
