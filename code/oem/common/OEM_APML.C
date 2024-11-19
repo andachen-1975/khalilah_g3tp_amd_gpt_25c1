@@ -178,6 +178,30 @@ void AMD_STT_Manager(void)
 }
 
 /*
+ * APML update system power limit when HP OGH or NV write the SPL/sPPT/fPPT
+ * value to EC.
+ */
+void apmlPowerLimitUpdate(void)
+{
+	if (SystemIsS0)
+	{
+		if (u8APML_Update_Time)
+		{
+			u8APML_Update_Time --;
+
+			if (!u8APML_Update_Time)
+			{
+				SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+			}
+		}
+	}
+	else
+	{
+		u8APML_Update_Time = 0;
+	}
+}
+
+/*
  * EC query APU temperature and update to APU via SB-TSI bus
  */
 void UpdateAPU2APU(void)
