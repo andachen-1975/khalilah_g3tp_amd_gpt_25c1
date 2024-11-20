@@ -3959,7 +3959,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 
 	if ((IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
-			|| ((u8THERMAL_MODE & 0x0F) != performance_mode))
+			&& ((u8THERMAL_MODE & 0x0F) != performance_mode) && ((u8THERMAL_MODE & 0x0F) != extreme_mode))
 	{
 		/*
 		 * CPU hot to S4 disble in Factory mode and OGH performance mode
