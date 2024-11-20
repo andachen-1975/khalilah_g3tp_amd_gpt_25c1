@@ -1118,11 +1118,11 @@ void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
  */
 const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
 {
-	{68,	35,		62,		45},		/* Default Mode in GN20-S7-B SKU */
-	{68,	40,		62,		45},		/* Performance Mode in GN20-S7-B SKU */
-	{67,	35,		61,		45},		/* Default Mode in GN20-P0-R SKU */
-	{67,	40,		61,		45},		/* Performance Mode in GN20-P0-R SKU */
-	{68,	35,		62,		45},		/* Default Mode in GN21-X2/GN21-X4 SKU */
+	{68,	45,		62,		45},		/* Default Mode in GN20-S7-B SKU */
+	{68,	45,		62,		45},		/* Performance Mode in GN20-S7-B SKU */
+	{67,	45,		61,		45},		/* Default Mode in GN20-P0-R SKU */
+	{67,	45,		61,		45},		/* Performance Mode in GN20-P0-R SKU */
+	{68,	45,		62,		45},		/* Default Mode in GN21-X2/GN21-X4 SKU */
 	{68,	45,		62,		45},		/* Performance Mode in GN21-X2/GN21-X4 SKU */
 };
 
