@@ -1764,7 +1764,7 @@ void Hook_CA_MsUuidF56(void)
 		 * func-5 enter deep sleep
 		 */
 		u8Thermal_Id = Use_Thermistor;	/* change to select board sensor */
-		u8THERMAL_MODE &= 0xF0;			/* change to default mode */
+		u8THERMAL_MODE = balance_mode;	/* change to balance mode */
 		InitThermalTable1();
 		InitThermalTable2();
 		/* select fan level */
