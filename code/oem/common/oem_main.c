@@ -186,9 +186,6 @@ void DelayTask1ms(void)
 	 * So need change SB power button counter timing to 1ms period
 	 */
 	CheckSBPowerButton();
-#if HP_PLN_SUPPORT
-	NVME_SSD_PLN_PowerOn();
-#endif
 }
 
 /*

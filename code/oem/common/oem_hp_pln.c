@@ -14,41 +14,25 @@
 #include "oem_include.h"
 
 /*
- *
- * What is power loss protection (PLP)?
- * PLP is the methodology that protects data in storage devices against sudden
- * power loss. During solid-state drive (SSD) operation, data is temporarily
- * stored in the DRAM cache memory in the SSD to reduce the performance gap
- * between the host interface and the NAND flash memory.
- *
- * In the normal power off process when the STANDBY command is transmitted to
- * the SSD device, there’s a step to flush data from the DRAM to the NAND flash
- * memory, updating the latest metadata and user data.
- *
- * In cases of unexpected sudden power loss, such as unplugging the power to
- * the system without prior notification, unexpected power outages, sudden
- * battery loss or unplugging devices from the system, the flushing process
- * cannot be completed and, depending on the type of cached data in the DRAM
- * memory, sudden power loss can cause serious device failure.
- *
- * PLP is a way to create more time for the data flushing process under sudden
- * power off situations by using dedicated capacitor components. These
- * capacitors are charged during power on and offer charged power to the SSD
- * circuit when external power is off so that the data flush can be completed.
- *
  * M.2 NVMe SSD PLN mode control :
- * 1. Disassert PLN high before MAIN_ON(SSD_ON) 10ms
- * 2. Assert PLN low after MAIN_ON(SSD_ON) > 10ms
- * 3. Aassert PLN low when power button press 2 sec and
- * 4. disassert PLN high if hold power button over 2 sec and under 4 sec in
- *    system on.
- * 5. OS shutdown hold power button over 4 sec.
+ * In normal cause
+ * 1. Disassert PLN high before MAIN_ON
+ * 2. Assert PLN low before MAIN_ON
+ * 3. In dos mode, assert PLN low when power button press 1 sec
+ * 4. Aassert PLN low when power button press 2 sec and disassert PLN high
+ * 	  hold power button over 2 sec and ubder 4 sec in system on.
+ * 5. Aassert PLN low when power button press 2 sec and OS shutdown
+ *    hold power button over 4 sec.
+ *
+ * In hang case
+ * 1. System not shutdown when power button hold > 4.5 sec and EC shutdown
+ *    system
+ * 2. System not shutdown when power button hold > 10 sec and EC shutdown
+ *    system and reset.
  */
 #if HP_PLN_SUPPORT
 void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 {
-	//	if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
-	//	{
 	switch (u8_pln_mode)
 	{
 	/*
@@ -57,25 +41,25 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 	case pln_Mode_main_on:
 		u16SSD_PLN_Time = 0;
 		PLN_ON_Hi();
-#if (PLATFORM_ID == INTEL_PLATFORM)
-		Delay1MS(10);
-#endif
 		break;
 
-	//	case pln_Mode_main_off:
-	//		u16SSD_PLN_Time = 0;
-	//		PLN_ON_Lo();
-	//		break;
+	case pln_Mode_main_off:
+		u16SSD_PLN_Time = 0;
+		PLN_ON_Lo();
+		break;
 
 	case pln_Mode_pwrsw_press:
 		break;
 
 	case pln_Mode_pwrsw_hold:
-		u16SSD_PLN_Time ++;
-
-		if (u16SSD_PLN_Time == T_NON_CS_PLN)
+		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en))
 		{
-			PLN_ON_Lo();
+			u16SSD_PLN_Time ++;
+
+			if (u16SSD_PLN_Time == T_NON_CS_PLN)
+			{
+				PLN_ON_Lo();
+			}
 		}
 
 		break;
@@ -83,51 +67,20 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 	case pln_Mode_pwrsw_release:
 		u16SSD_PLN_Time = 0;
 
-		if (SystemIsS0)
+		if (IS_MASK_SET(u8DEVICE_FLAG1,bios_pln_en) && SystemIsS0)
 		{
 			PLN_ON_Hi();
 		}
 
 		break;
-	}
 
-	//	}
-}
+	case pln_Mode_sys_off:
+		break;
 
-void NVME_SSD_PLN_PowerOn(void)
-{
-	if (u8SSD1_On_Timer > 0)
-	{
-		u8SSD1_On_Timer --;
-
-		if (u8SSD1_On_Timer == 0)
-		{
-			SSD1_PWR_ON();
-		}
-	}
-
-	if (u8SSD2_On_Timer > 0)
-	{
-		u8SSD2_On_Timer --;
-
-		if (u8SSD2_On_Timer == 0)
-		{
-			SSD2_PWR_ON();
-		}
-	}
-
-	if (u8PLN_Off_Timer > 0)
-	{
-		u8PLN_Off_Timer --;
-
-		if (u8PLN_Off_Timer == 0)
-		{
-			u16SSD_PLN_Time = 0;
-			PLN_ON_Lo();
-		}
+	case pln_Mode_wdrst :
+		break;
 	}
 }
-
 #endif
 
 /*-----------------------------------------------------------------------------
