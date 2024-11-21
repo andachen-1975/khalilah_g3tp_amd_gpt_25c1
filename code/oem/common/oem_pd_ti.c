@@ -1604,17 +1604,26 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)		// [CHECKED]
 	}
 
 	asPDDataS[Port_Num].DataStat = 0;
+#ifdef AMD_BOOTTIME_TYPEC_DISK
+	CLEAR_MASK(u8EVENT_PENDING,evt_usbdisk);
+#endif
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0], BIT4))
 	{
 		/* USB2 */
 		SET_MASK(asPDDataS[Port_Num].DataStat, PdData_USB2);
+#ifdef AMD_BOOTTIME_TYPEC_DISK
+		SET_MASK(u8EVENT_PENDING,evt_usbdisk);
+#endif
 	}
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[0], BIT5))
 	{
 		/* USB3 */
 		SET_MASK(asPDDataS[Port_Num].DataStat, PdData_USB3);
+#ifdef AMD_BOOTTIME_TYPEC_DISK
+		SET_MASK(u8EVENT_PENDING,evt_usbdisk);
+#endif
 	}
 
 	if (IS_MASK_SET(PD_I2C_Read_Buffer[1], BIT0))
