@@ -2549,12 +2549,10 @@ typedef struct _PD_Data
 
 #define PD_UP_Status				BIT4
 #define PD_UP_Status_Last			BIT5
-
-//#define PD2BC12_STS_BK			ECMEM_U8(OEMRAM8+0xC0)
-//#define PD2BC12_STS				ECMEM_U8(OEMRAM8+0xC1)
-
-//#define u8PD2_Message_ID_New		ECMEM_U8(OEMRAM8+0xC2)
-//#define u8PD_Message_ID_CNT   	ECMEM_U8(OEMRAM8+0xC3)
+#define u8PDAdp_MsgID_Cnt			ECMEM_U8(OEMRAM8+0xC1)
+#define u8PD_Msg_ID					ECMEM_PU8(OEMRAM8+0xC2)
+#define u8PD_Msg_ID_1				u8PD_Msg_ID[0]	/* 0xC2 */
+#define u8PD_Msg_ID_2				u8PD_Msg_ID[1]	/* 0xC3 */
 #define PD_FAStatus             	ECMEM_PU8(OEMRAM8+0xC4)
 #define PD1_FAStatus            	PD_FAStatus[0]	/* 0xC4 */
 #define PD2_FAStatus           		PD_FAStatus[1]	/* 0xC5 */

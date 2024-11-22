@@ -1679,6 +1679,7 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)		// NEED TO CHECK 0523
 		S55V_ON();	/* Set up S55V for TI PD PP1_CABLE and PD PP2_CABLE */
 		SET_MASK(asPDDataS[Port_Num].Status1, PdPortConnect);
 		SET_MASK(asPDDataS[Port_Num].FAStat, PORT_PARTNER_CONN_STATUS);	/* for factory tool use!! */
+		u8PDAdp_MsgID_Cnt = 4;	/* 4 * 0.5Sec = 2Sec */
 
 		if (IS_MASK_SET(PD_I2C_Read_Buffer[0], BIT6))
 		{
@@ -3605,14 +3606,10 @@ static void Oem_Pd_CheckPortPwr(void)
 	//------------------//
 	// Show PD message! //
 	//------------------//
-#if 0
-
-	if (PdAdp_MSGID_cnt)
+	if (u8PDAdp_MsgID_Cnt)
 	{
-		PdAdp_MSGID_cnt--;
+		u8PDAdp_MsgID_Cnt--;
 	}
-
-#endif
 
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
@@ -3633,67 +3630,46 @@ static void Oem_Pd_CheckPortPwr(void)
 				asPDCntS[u8_pd_port].SvidRetry = 0;
 			}
 
-#if 1		// NEED TO CHECK 0528 PD MSG
-
-			if (IS_MASK_CLEAR(u8Barrel_Status3,Adp_PowerSource)
-					&&	IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable))
+			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PowerSource))
 			{
-				if (u8PD_MESSAGE_ID != (asPDDataS[u8_pd_port].SVIDMsgID))
+				if (asPDDataS[0].ContractWatt > asPDDataS[1].ContractWatt)
 				{
-					u8PD_MESSAGE_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
-					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					if (u8PD_Msg_ID[0] != (asPDDataS[0].SVIDMsgID)
+							&& u8PDAdp_MsgID_Cnt == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[0] = (asPDDataS[0].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else if (asPDDataS[0].ContractWatt < asPDDataS[1].ContractWatt)
+				{
+					if (u8PD_Msg_ID[1] != (asPDDataS[1].SVIDMsgID)
+							&& u8PDAdp_MsgID_Cnt == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[1] = (asPDDataS[1].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else if (asPDDataS[u8_pd_port].SVIDMsgID != 0)
+				{
+					if (u8PD_Msg_ID[u8_pd_port] != (asPDDataS[u8_pd_port].SVIDMsgID)
+							&& u8PDAdp_MsgID_Cnt == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[u8_pd_port] = (asPDDataS[u8_pd_port].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else //if(asPDDataS[0].ContractWatt == asPDDataS[1].ContractWatt)
+				{
+					// Don't need to show.
 				}
 			}
-
-#else
-
-			if (asPDDataS[0].ContractWatt > asPDDataS[1].ContractWatt)
-			{
-				if (bPD_Msg_ID[0] != (asPDDataS[0].SVIDMsgID)
-						&& PdAdp_MSGID_cnt == 0)
-				{
-#if (Sup_PD_Adp_Msg)
-					bPD_Message_ID = bPD_Msg_ID[0] = (asPDDataS[0].SVIDMsgID);
-					ECQEvent(Q_PDMessage, SCIMode_Normal);
-#endif
-				}
-			}
-			else if (asPDDataS[0].ContractWatt < asPDDataS[1].ContractWatt)
-			{
-				if (bPD_Msg_ID[1] != (asPDDataS[1].SVIDMsgID)
-						&& PdAdp_MSGID_cnt == 0)
-				{
-#if (Sup_PD_Adp_Msg)
-					bPD_Message_ID = bPD_Msg_ID[1] = (asPDDataS[1].SVIDMsgID);
-					ECQEvent(Q_PDMessage, SCIMode_Normal);
-#endif
-				}
-			}
-			else if (asPDDataS[i].SVIDMsgID!=0)
-			{
-				if (bPD_Msg_ID[i] != (asPDDataS[i].SVIDMsgID)
-						&& PdAdp_MSGID_cnt == 0)
-				{
-					bPD_Message_ID = bPD_Msg_ID[i] = (asPDDataS[i].SVIDMsgID);
-					ECQEvent(Q_PDMessage, SCIMode_Normal);
-				}
-			}
-			else //if(asPDDataS[0].ContractWatt == asPDDataS[1].ContractWatt)
-			{
-				// Don't need to show.
-			}
-
-#endif
 		}
 		else
 		{
-#if 1		// NEED TO CHECK 0528 PD MSG
-			(asPDDataS[u8_pd_port].SVIDMsgID) = 0;
-#else
-			bPD_Msg_ID[i] = 0;
-			(asPDDataS[i].SVIDMsgID) = 0;
-			asPDCntS[i].SvidRetry=0;
-#endif
+			u8PD_Msg_ID[u8_pd_port] = 0;
+			asPDDataS[u8_pd_port].SVIDMsgID = 0;
+			asPDCntS[u8_pd_port].SvidRetry = 0;
 		}
 	}
 
