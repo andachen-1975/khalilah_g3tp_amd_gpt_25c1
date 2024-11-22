@@ -1263,7 +1263,7 @@ void HotKey_Key53(BYTE event)
 	}
 	else
 	{
-		simple_code(0x41, MAKE_EVENT);
+		simple_code(0x41, event);
 	}
 }
 
@@ -1305,7 +1305,7 @@ void HotKey_Key54(BYTE event)
 	}
 	else
 	{
-		simple_code(0x49, MAKE_EVENT);
+		simple_code(0x49, event);
 	}
 }
 

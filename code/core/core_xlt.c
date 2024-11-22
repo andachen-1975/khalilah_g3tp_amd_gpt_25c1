@@ -223,6 +223,7 @@ void set_comb_index_flg(BYTE table_entry, BYTE offset)
 		{
 			CombKey_table_entry[i] = table_entry;
 			CombKey_offset[i] = offset;
+			return;
 		}
 	}
 }
