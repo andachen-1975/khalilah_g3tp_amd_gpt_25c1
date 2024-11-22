@@ -525,20 +525,24 @@ void GpuSetDeviceState(void)
 					u8EC_GPU_DX_STATE = 0xD2;
 					break;
 
-				//case 4 :
-				//	u8EC_GPU_DX_STATE = 0xD3;
-				//	break;
-
-				//case 5 :
-				//case 6 :
-				//	u8EC_GPU_DX_STATE = 0xD5;
-				//	break;
-
 				default:
 					break;
 				}
 			}
+
+			if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
+					&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
+			{
+				/* send event to BIOS throttling VGA STATE */
+				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+			}
 		}
+
+#if ((PROJECT_PLATFORM != OMEN_G3TP) || (PROJECT_PLATFORM != OMEN_G3V))
+		/*
+		 * [Khalilah] NV GPU use TSP function to protect system in DC mode
+		 * BIOS/EC not use D notify to control GPU working mode
+		 */
 		else
 		{
 			/* system in DC mode */
@@ -553,23 +557,8 @@ void GpuSetDeviceState(void)
 				switch (u8DPLX)
 				{
 				case 0 :
-					//				case 1 :
-					//				case 2 :
 					u8EC_GPU_DX_STATE = 0xD1;
 					break;
-
-				//				case 3 :
-				//					u8EC_GPU_DX_STATE = 0xD3;
-				//					break;
-
-				//				case 4 :
-				//					u8EC_GPU_DX_STATE = 0xD4;
-				//					break;
-
-				//				case 5 :
-				//				case 6 :
-				//					u8EC_GPU_DX_STATE = 0xD5;
-				//					break;
 
 				default:
 
@@ -583,14 +572,16 @@ void GpuSetDeviceState(void)
 					break;
 				}
 			}
+
+			if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
+					&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
+			{
+				/* send event to BIOS throttling VGA STATE */
+				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+			}
 		}
 
-		if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
-				&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
-		{
-			/* send event to BIOS throttling VGA STATE */
-			ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
-		}
+#endif
 	}
 }
 
