@@ -226,9 +226,18 @@ void FanNoiseSignal_Init(void)
  */
 void FanNoiseSignal_Handler(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
+
 	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
 			&& SystemIsS0
-			&& IS_MASK_SET(u8SYS_MISC1,acpi_os))
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
+			&& IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#else
+	if ((u8Fan1_ExpSpeed_Time == EXP_SPEED_CHECK_MAX_TIME)
+			&& SystemIsS0
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
+			&& (u8HOST_CS_FLAG == 0))
+#endif
 	{
 		//		if (u16Target_RPM1 == 0)
 		//		{
@@ -1107,13 +1116,35 @@ void process_fan1(void)		// [CHECKED]
 			if (u16Target_RPM1 == 0)
 			{
 				SetFan1Value(0x00);
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+
+				if (u16Fan1_ExpSpeed_Last != 0)
+				{
+					u8Fan1_ExpSpeed_Time = 0;
+					u16Fan1_ExpSpeed_Last = 0;
+				}
+				else if (u8Fan1_ExpSpeed_Time < EXP_SPEED_CHECK_MAX_TIME)
+				{
+					u8Fan1_ExpSpeed_Time++;
+				}
+
+#endif
 			}
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+			else if ((u16Target_RPM1 - RPMACC) > u16Fan1_Speed)
+#else
 			else if (u16Target_RPM1 > u16Fan1_Speed)
+#endif
 			{
 				if (u8Fan1_Value < u8Fan_Max_Value)
 				{
 					SetFan1Value(++u8Fan1_Value);
 				}
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+				u8Fan1_ExpSpeed_Time = 0;
+#endif
 			}
 			else if ((u16Target_RPM1 + RPMACC) < u16Fan1_Speed)
 			{
@@ -1121,7 +1152,22 @@ void process_fan1(void)		// [CHECKED]
 				{
 					SetFan1Value(--u8Fan1_Value);
 				}
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+				u8Fan1_ExpSpeed_Time = 0;
+#endif
 			}
+
+#if (FAN_NOISE_SIGNAL_SUPPORT)
+			else
+			{
+				if (u8Fan1_ExpSpeed_Time < EXP_SPEED_CHECK_MAX_TIME)
+				{
+					u8Fan1_ExpSpeed_Time++;
+				}
+			}
+
+#endif
 		}
 	}
 
