@@ -712,15 +712,8 @@ void CS_User_Absent(void)
 				u16CS_Wait_Thermal_Ready = 600;		/* Delay 3s for wait thermal table ready */
 #if (HP_INTEL_FAN_POLICY_25C1)
 #if (HP_GAMING_MODEL)
-				u8HP_OGH_FLAG = 0;
-				u8MISC_FLAG1 = 0;
-				u8SET_FAN1_PWM = 0xFF;
-				u8SET_FAN2_PWM = 0xFF;
-				u8HP_OGH_TIMER = 0;
-#endif
-#if (IR_SENSOR_SUPPORT)
-				u8Thermal_Id_Last = u8Thermal_Id;
-				u8Thermal_Id = Use_Thermistor;		/* change to select board sensor */
+				HpOghInit();
+#else
 				InitThermalTable1();
 				InitThermalTable2();
 #endif
@@ -773,8 +766,7 @@ void CS_User_Absent(void)
 			 */
 			if (u8HOST_CS_FLAG)
 			{
-				if ((u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
-						&& (u8THERMISTOR1_TEMP < EC_TM6_CSTEMP_CRITICAL_1))
+				if (u8CPU_RTL_TEMP < EC_CSTEMP_CRITICAL_1)
 				{
 					u8CS_INTERNAL_FLAG = TRUE;
 					u8CS_ABSENT_STATUS = 0x02;
@@ -787,13 +779,6 @@ void CS_User_Absent(void)
 				 */
 				u8CS_ABSENT_STATUS = 0x00;
 				u8CS_INTERNAL_FLAG = FALSE;
-#if (HP_INTEL_FAN_POLICY_25C1)
-#if (IR_SENSOR_SUPPORT)
-				u8Thermal_Id = u8Thermal_Id_Last;
-				InitThermalTable1();
-				InitThermalTable2();
-#endif
-#endif
 			}
 
 			break;
@@ -807,13 +792,7 @@ void CS_User_Absent(void)
 			{
 				if (u8CS_INTERNAL_FLAG)
 				{
-#if (HP_INTEL_FAN_POLICY_25C1)
-
-					if ((u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL)
-							|| (u8THERMISTOR1_TEMP > EC_TM6_CSTEMP_CRITICAL))
-#else
 					if (u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL)
-#endif
 					{
 						u8CS_INTERNAL_FLAG = FALSE;
 						u8CS_ABSENT_STATUS = 0x01;
@@ -833,13 +812,6 @@ void CS_User_Absent(void)
 				/* Host back to Normal S0 */
 				u8CS_INTERNAL_FLAG = FALSE;
 				u8CS_ABSENT_STATUS = 0x00;
-#if (HP_INTEL_FAN_POLICY_25C1)
-#if (IR_SENSOR_SUPPORT)
-				u8Thermal_Id = u8Thermal_Id_Last;
-				InitThermalTable1();
-				InitThermalTable2();
-#endif
-#endif
 			}
 
 			break;
