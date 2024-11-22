@@ -836,7 +836,7 @@ void TiPDSetPortRole(void)		// NEED TO CHECK 0528
 			&& (SystemIsDS5 || SystemIsS5)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 	{
-		if (!Read_HDMI_In())
+		if (!Check_HDMI_IN())
 		{
 			for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 			{

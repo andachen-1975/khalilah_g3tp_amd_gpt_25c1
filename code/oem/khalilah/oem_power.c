@@ -3919,7 +3919,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 {
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
-			&& (Read_HDMI_In() == 0)
+			&& (Check_HDMI_IN() == 0)
 	   )
 	{
 		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))

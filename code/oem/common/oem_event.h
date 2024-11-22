@@ -72,4 +72,5 @@ extern void PSWPressed(void);
 extern void PSWReleased(void);
 extern UINT8 GetBat1Status(void);
 extern UINT8 GetACInStatus(void);
+extern UINT8 Check_HDMI_IN(void);
 #endif /*OEM_EVENT_H*/

@@ -1374,7 +1374,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid)
 #if (LID_OFF_PWRON_HDMI_SUPPORT)		// NEED TO CHECK
 						/* It's not meet HDMI IN power on condition */
-						&& (Read_HDMI_In() == 0)
+						&& (Check_HDMI_IN() == 0)
 #endif
 				   )
 				{

@@ -825,9 +825,9 @@ UINT8 GetPSWStatus(void)
 	return new_state;
 }
 
-BYTE Check_HDMI_IN(void)
+UINT8 Check_HDMI_IN(void)
 {
-	BYTE i;
+	UINT8 i;
 
 	if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 	{
@@ -882,7 +882,6 @@ BYTE Check_HDMI_IN(void)
 
 	return 0;
 }
-
 
 /*
  * power button was pressed
