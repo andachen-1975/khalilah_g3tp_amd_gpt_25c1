@@ -43,7 +43,7 @@ const thermal ThermalTable1_ARL_H_G3T[] =
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
 	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  52,  49,  24,  22  }, // Level 2
+	{   0,  99,  38,  35,  52,  49,  24,  21  }, // Level 2
 	{  70,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
 	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
 	{  89,  77,   0,  99,   0,  99,  29,  32  }, // Level 5
@@ -80,7 +80,7 @@ const thermal ThermalTable2_ARL_H_G3T[] =
 	//GPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
 	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  52,  49,  24,  22  }, // Level 2
+	{   0,  99,  38,  35,  52,  49,  24,  21  }, // Level 2
 	{  68,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
 	{  70,  66,   0,  37,   0,  53,  28,  26  }, // Level 4
 	{  72,  68,   0,  99,   0,  99,  29,  32  }, // Level 5
@@ -803,7 +803,7 @@ void InitThermalTable1(void)
 		break;
 
 	default:
-		u8Fan1_ExcepLv = 0;
+		u8Fan1_ExcepLv = 4;
 		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 48 * 100 = 4800 */
 		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;	/* set Fan 1 Max RPM = 51 * 100 = 5100 */
 		/* if DIS sku!!
@@ -951,7 +951,7 @@ void InitThermalTable2(void)
 		break;
 
 	default:
-		u8Fan2_ExcepLv = 0;
+		u8Fan2_ExcepLv = 4;
 #if (HP_GAMING_MODEL)
 
 		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
