@@ -440,7 +440,7 @@ void AdapterOut(void)
 
 		if (SystemIsS0)
 		{
-			u8DC_Prochot_Time = 20;
+			u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
 			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
 			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))

@@ -159,6 +159,8 @@ typedef enum
 #define OST_IR_KL_MSB				0x00	// Modify this value by project
 #define OST_IR_KL_LSB				0x60	// Modify this value by project
 
+#define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */
+
 /*
  * HP battery level setting
  */

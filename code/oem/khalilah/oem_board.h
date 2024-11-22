@@ -94,6 +94,8 @@ typedef enum
 #define HP_Reserve_battery_level    6
 #define HP_Critical_battery_level   3
 
+#define K_AC_DC_PROCHOT_TIME		7		/* unit is 100ms */
+
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
