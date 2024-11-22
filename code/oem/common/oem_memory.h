@@ -1845,8 +1845,9 @@ typedef struct _EVT_DEB_Data
 #define Use_Thermistor				0x37					/* 0x37 = 55 */
 #define u8ThmSensorInitIndex_1		ECMEM_U8(OEMRAM4+0xD5)
 #define u8ThmSensorInitIndex_2		ECMEM_U8(OEMRAM4+0xD6)
+#define u8Thermal_Id_Last           ECMEM_U8(OEMRAM4+0xD7)
 
-/* Free 0x04D7 ~ 0x04D9 */
+/* Free 0x04D8 ~ 0x04D9 */
 
 #define u16SBC_InCurr    	    	ECMEM_U16(OEMRAM4+0xDA)	/* (app) Charger Input Current */
 /* Free 0x04DB */
