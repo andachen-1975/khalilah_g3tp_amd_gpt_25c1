@@ -26,7 +26,9 @@
 #define Charger_Addr       	0x12        /* charger address */
 #define Charger_SMBusCh     SMbusCh1    /* smart charger smbus channel */
 
-
+#if ((PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL))
+	#define SUP_ChargeOption0_S5
+#endif
 /*
 * Define smart charger command (BQ25728)
 */
@@ -118,6 +120,7 @@
 */
 #define BQ25728_0x12_Setting_AC			0x064D
 #define BQ25728_0x12_Setting_DC			0x064E
+#define BQ25728_0x12_Setting_DC_S5		0x864E
 #define BQ25728_0x12_Setting_AC_DC		0x064E
 
 /*
