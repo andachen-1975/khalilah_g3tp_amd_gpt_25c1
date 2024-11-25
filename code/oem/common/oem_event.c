@@ -912,7 +912,7 @@ void PSWPressed(void)
 #endif /*TYPEC_PD_SUPPORT */
 
 	if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid)		/* Lid open */
-#if 0 // (TYPEC_PD_TYPE & RTK_PD)	// 20240313 NEED TO CHECK
+#if (TYPEC_PD_TYPE & RTK_PD)	// 20240313 NEED TO CHECK
 			|| RtkPDGetPowerButtonPressed()
 #endif
 #if (LID_OFF_PWRON_HDMI_SUPPORT)

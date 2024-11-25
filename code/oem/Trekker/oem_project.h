@@ -775,7 +775,7 @@
 	** Battery Care Function (80%): The battery charge stops at 76~80%.
 	** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
-#define LID_OFF_PWRON_HDMI_SUPPORT	TRUE
+#define LID_OFF_PWRON_HDMI_SUPPORT	FALSE
 
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash
