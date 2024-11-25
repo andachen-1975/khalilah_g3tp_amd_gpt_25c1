@@ -39,7 +39,7 @@
 	#define DPLX_AC_SAFETY					0x03
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	//--- 45W ----
-	#define DPLX_INITIAL					0x01	// 100W/90W (Balanced)
+	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00
 	#define DPLX_BALANCE					0x01
@@ -51,7 +51,7 @@
 	#define DPLX_PERFORMANCE_15W			0x00	// 100W/90W (Perforance)
 	#define DPLX_AC_LIGHT_15W				0x00
 #elif (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define DPLX_INITIAL					0x01	// 100W/90W (Balanced)
+	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00
 	#define DPLX_BALANCE					0x01
