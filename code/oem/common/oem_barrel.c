@@ -732,8 +732,8 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 	{
 		switch (u8SUITABLE_ADAPTER_ID)
 		{
-		case (System_65W << 4):		/* X36 65W */
-		case (System_45W << 4): 	/* X36 65W */
+		case (System_65W):		/* X36 65W */
+		case (System_45W): 	/* X36 65W */
 			if (adp_watt >= (25*2))
 			{
 				resault = 0;
@@ -745,7 +745,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 
 			break;
 
-		case (System_90W << 4):		/* X38 90W */
+		case (System_90W):		/* X38 90W */
 			if (adp_watt >= (65*2))
 			{
 				resault = 0;
@@ -757,7 +757,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 
 			break;
 
-		case (System_100W << 4):	/* X38C 150W */
+		case (System_100W):	/* X38C 150W */
 			if (adp_watt >= (65*2))
 			{
 				resault = 0;

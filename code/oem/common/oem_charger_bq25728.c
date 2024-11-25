@@ -685,8 +685,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 						break;
 
 					case ADP_PD_30W:
-					case ADP_PD_Under15W:
 						u16SBC_Input_Current = 0X2600;
+						break;
+						
+					case ADP_PD_Under15W:
+						u16SBC_Input_Current = 0X3800;
 						break;
 
 					case ADP_PD_Under5W:
