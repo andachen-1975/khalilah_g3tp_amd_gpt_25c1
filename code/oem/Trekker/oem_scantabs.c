@@ -1033,7 +1033,7 @@ void Mic_Mute(UINT8 event)
 
 	if (event != REPEAT_EVENT)
 	{
-		u8KBC_HOTKEY = WMI_MIC_MUTE_event;
+		u8WMI_HOTKEY = WMI_MIC_MUTE_event;
 		e0_prefix_code(0x16, event);            // E0 02
 	}
 
