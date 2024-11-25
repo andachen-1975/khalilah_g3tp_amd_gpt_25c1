@@ -685,6 +685,9 @@ void CS_User_Absent(void)
 					TP_LED_OFF();
 					FNLK_LED_OFF();
 					EnterKBLedOffState();
+#ifdef SUP_KB_LED_PWR
+					KB_LED_PWR_OFF();
+#endif
 				}
 			}
 
