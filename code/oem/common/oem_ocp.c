@@ -26,13 +26,13 @@
 /*
  * Save new data into buffer and get a average
  */
-void AverageSystemCurrent(UINT16 u16_sys_i)
+void AverageSystemPower(UINT16 u16_sys_i)
 {
 	UINT8 i;
 	UINT32 u32_sys_i = 0;
-	u16SYSI_Avg_Buf[u8YSI_Index & 0x0F] = u16_sys_i;
+	u16SYSW_Avg_Buf[u8YSW_Index & 0x0F] = u16_sys_i;
 
-	if (u8YSI_Index < 0x10)
+	if (u8YSW_Index < 0x10)
 	{
 		u32_sys_i = u16_sys_i;
 	}
@@ -45,11 +45,48 @@ void AverageSystemCurrent(UINT16 u16_sys_i)
 
 		for (i = 0; i < 0x10; i++)
 		{
-			u32_sys_i = u32_sys_i + u16SYSI_Avg_Buf[i];
+			u32_sys_i = u32_sys_i + u16SYSW_Avg_Buf[i];
 		}
 
 		/* SystemI = (SystemI/16) */
 		u32_sys_i = u32_sys_i >> 4;
+	}
+
+	if (u16SYSW_Debug > 0)
+	{
+		/* for debug purpose */
+		u16SYSW_Average = u16SYSW_Debug;
+	}
+	else
+	{
+		u16SYSW_Average = (UINT16)u32_sys_i;
+	}
+
+	u8YSW_Index = (u8YSW_Index >= 0x1F) ? (0x10) : (u8YSW_Index + 1);
+}
+
+/*
+ * Save new data into buffer and get a average
+ */
+void AverageSystemCurrent(UINT8 sysi)
+{
+	UINT8 i;
+	UINT16 u16_sys_i = 0;
+	u8SYSI_Avg_Buf[u8YSI_Index & 0x0F] = sysi;
+
+	if (u8YSI_Index < 0x10)
+	{
+		u16_sys_i = sysi;
+	}
+	else
+	{
+		for (i = 0; i < 0x10; i++)
+		{
+			u16_sys_i = u16_sys_i + u8SYSI_Avg_Buf[i];
+		}
+
+		/* SystemI = (SystemI/16) */
+		u16_sys_i = u16_sys_i >> 4;
 	}
 
 	if (u16SYSI_Debug > 0)
@@ -59,7 +96,7 @@ void AverageSystemCurrent(UINT16 u16_sys_i)
 	}
 	else
 	{
-		u16SYSI_Average = (UINT16)u32_sys_i;
+		u16SYSI_Average = u16_sys_i;
 	}
 
 	u8YSI_Index = (u8YSI_Index >= 0x1F) ? (0x10) : (u8YSI_Index + 1);
@@ -278,6 +315,7 @@ void SystemPowerManager(void)
 		u32PDAdp_Volt = u16Barrel_Volt;
 #endif
 		u32PDAdp_Curr = (UINT8)(Read_SYS_I()/4);
+		AverageSystemCurrent((UINT8)u32PDAdp_Curr);
 		u32_current_sense = AC_CURRENT_SENSE;
 		u32_current_gain = AC_GAIN;
 		/*
@@ -291,7 +329,7 @@ void SystemPowerManager(void)
 		  * W = (V * I * 58.6)/(Gain * Current Sense)
 		  */
 		u16_sys_watt = (UINT16)((u32PDAdp_Volt * u32PDAdp_Curr * 586)/(10 * u32_current_gain * u32_current_sense));
-		AverageSystemCurrent(u16_sys_watt);
+		AverageSystemPower(u16_sys_watt);
 
 		if (u16_sys_watt > u16AC_Ocp_Peak)
 		{
@@ -305,7 +343,7 @@ void SystemPowerManager(void)
 			{
 				/* check if peak AC is 16*5ms=80ms */
 				u8Throttle_Cause = throttle_ac_ocp_peak_on;
-				u16OCP_Peak_Value = u16SYSI_Average;
+				u16OCP_Peak_Value = u16SYSW_Average;
 #if (PLATFORM_ID == AMD_PLATFORM)
 				SET_MASK(u8GPU_Prochot_Cause,GPU_OCP_Peak);
 				SET_MASK(u8SYS_MISC2,gpu_ocp_protect);
@@ -331,6 +369,7 @@ void SystemPowerManager(void)
 	{
 		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
 		u32PDAdp_Curr = (UINT8)(Read_BAT_I()/4);
+		AverageSystemCurrent((UINT8)u32PDAdp_Curr);
 		u32_current_sense = DC_CURRENT_SENSE;
 		u32_current_gain = DC_GAIN;
 		/*
@@ -340,7 +379,7 @@ void SystemPowerManager(void)
 		 *   = ((u32PDAdp_Volt )/1000)*((((u32PDAdp_Curr*3)/256)/20)/0.01)
 		 */
 		u16_sys_watt = ((u32PDAdp_Volt * u32PDAdp_Curr * 300)/(256 * u32_current_sense * u32_current_gain));
-		AverageSystemCurrent(u16_sys_watt);
+		AverageSystemPower(u16_sys_watt);
 
 		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK))
 		{
@@ -382,7 +421,7 @@ void SystemPowerManager(void)
  */
 void HandleAdapterModePower(void)
 {
-	if (u16SYSI_Average > u16AC_SYSI_HiLimit)
+	if (u16SYSW_Average > u16AC_SYSI_HiLimit)
 	{
 		u8Throttle_On_Time++;
 #ifdef SUP_OCP_LIMIT_TIMES
@@ -409,7 +448,7 @@ void HandleAdapterModePower(void)
 	{
 		u8Throttle_On_Time=0;
 
-		if ((u16SYSI_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8SYSTEM_FLAG1,sys_i_ok))
+		if ((u16SYSW_Average < u16AC_SYSI_LoLimit) && IS_MASK_SET(u8SYSTEM_FLAG1,sys_i_ok))
 		{
 			u16Throttle_Off_Time++;
 
@@ -447,7 +486,7 @@ void HandleBatteryModePower(void)
 	UINT32  u16_sys_watt;
 	UINT32  u32_current_sense;
 	UINT32  u32_current_gain;
-	u16_sys_watt = u16SYSI_Average;
+	u16_sys_watt = u16SYSW_Average;
 	u16_sys_voltage = u16BAT1_Volt;           	/* unit is 1mV */
 	u32_current_sense = DC_CURRENT_SENSE;
 	u32_current_gain = DC_GAIN;
@@ -717,22 +756,6 @@ void ConfigDCmodeOCPlevel(void)
 #endif
 }
 #endif
-
-/*
- * clear sys_i buffer to re-average system power
- */
-//void ClearCurrentBuffer(void)
-//{
-//	UINT8 i;
-//
-//	for (i=0; i<16; i++)
-//	{
-//		u16SYSI_Avg_Buf[i] = 0;
-//	}
-//
-//	u8YSI_Index = 0;
-//	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
-//}
 
 /*
  * Send OVP disable event (change PL1)

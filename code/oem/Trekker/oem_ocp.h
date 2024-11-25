@@ -75,7 +75,8 @@
 
 
 extern void SetBatOCPLimit(void);
-extern void AverageSystemCurrent(UINT16 u16_sys_i);
+extern void AverageSystemPower(UINT16 u16_sys_i);
+extern void AverageSystemCurrent(UINT8 sysi);
 
 #if (TYPEC_PD_CHARGER)
 	extern void SetPDAdpOcpMode(void);

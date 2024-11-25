@@ -2114,11 +2114,14 @@ void ClearSystemIBuffer(void)
 
 	for (i = 0; i < 16; i++)
 	{
-		u16SYSI_Avg_Buf[i] = 0x00;
+		u16SYSW_Avg_Buf[i] = 0x00;
+		u8SYSI_Avg_Buf[i] = 0x00;
 	}
 
 	u8YSI_Index = 0;
+	u8YSW_Index = 0;
 	u16SYSI_Average = 0;
+	u16SYSW_Average = 0;
 	u8Throttle_On_Time = 0;
 	u16Throttle_Off_Time = 0;
 	u8OCP_Peak_Time = 0;

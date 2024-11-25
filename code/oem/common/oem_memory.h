@@ -1606,9 +1606,11 @@ typedef struct _EC_FW_Ver
  * System Current Variable Location
  */
 #define u8Board_Id              	ECMEM_U8(OEMRAM4+0x18)
-#define	u8YSI_Index			    	ECMEM_U8(OEMRAM4+0x19)
-#define	u8SYSI_Avg_Debug        	ECMEM_U8(OEMRAM4+0x1A)
-/* Free 0x041B ~ 0x041F */
+#define	u8YSW_Index			    	ECMEM_U8(OEMRAM4+0x19)
+#define	u16SYSW_Debug        		ECMEM_U8(OEMRAM4+0x1A)
+#define	u8YSI_Index			    	ECMEM_U8(OEMRAM4+0x1B)
+/* Free 0x041B ~ 0x041D */
+#define u16SYSW_Average				ECMEM_U16(OEMRAM4+0x1E)
 #define u16SYSI_Average				ECMEM_U16(OEMRAM4+0x20)	/* (app) SYS_I Average Current  */
 //#define	u8SHUTDOWN_CAUSE        	ECMEM_U8(OEMRAM4+0x22)
 #define	u8ShutDown_Cause1	   		ECMEM_U8(OEMRAM4+0x23)	/* (app) EC Shutdown Code */
@@ -1723,12 +1725,12 @@ typedef struct _EC_FW_Ver
 #endif
 
 /* Free 0x047E ~ 0x047F */
-typedef struct _SYS_AVG_I
+typedef struct _SYS_AVG_W
 {
 	UINT16 u16Data_Buf[16];   		/* [0x80:0x9F] - u16SYSI_Avg_Buf[16] : 16 words */
-} U_SYS_AVG_I;
-#define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM4+0x80)))
-#define	u16SYSI_Avg_Buf				uSYSI_Avg.u16Data_Buf
+} U_SYS_AVG_W;
+#define uSYSW_Avg               	(*((U_SYS_AVG_W *)(OEMRAM4+0x80)))
+#define	u16SYSW_Avg_Buf				uSYSW_Avg.u16Data_Buf
 /* Free 0x04A0 */
 #define u8BAT1_Data_Ready_Time      ECMEM_U8(OEMRAM4+0xA1)
 #define u8BAT_S3WAKE_CAP      		ECMEM_U8(OEMRAM4+0xA2)
@@ -2273,6 +2275,15 @@ typedef struct _BAT_DATA_LAST
 #define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
 #define u8SSD1_On_Timer				ECMEM_U8(OEMRAM7+0xCE)
 #define u8SSD2_On_Timer				ECMEM_U8(OEMRAM7+0xCF)
+
+/*
+ */
+typedef struct _SYS_AVG_I
+{
+	UINT8 u8Data_Buf[16];   		/* [0xD0:0xDF] - u8SYSI_Avg_Buf[16] : 16 bytes */
+} U_SYS_AVG_I;
+#define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM7+0xD0)))
+#define	u8SYSI_Avg_Buf				uSYSI_Avg.u8Data_Buf
 
 /* [FF:F0] - Backward Compatibile to IT5570 */
 #define	u16Fan1_Speed    			ECMEM_U16(OEMRAM7+0xF0)
