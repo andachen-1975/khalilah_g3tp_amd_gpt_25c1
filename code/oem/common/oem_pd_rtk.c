@@ -437,6 +437,31 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_PDO);
 		}
 	}
+	else
+	{
+		if ((s->connect_status) && (s->power_dir == typec_connector_op_consumer))
+			//if (s->statuschangeL.fbit.power_operation_mode_change)
+		{
+			//RamDebug(0xCA);
+			//RamDebug(s->port_opt_mode);
+			if ((s->port_opt_mode == PWR_TYPEC_3A) || (s->port_opt_mode == PWR_TYPEC_HP_3A))
+			{
+				CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status2,BIT2+BIT3);
+				SET_MASK(asPDDataS[portnum_in_total_pd].Status2,PdTypeCCurrent1);
+				SET_MASK(asPDDataS[portnum_in_total_pd].Status2,PdTypeCCurrent0);
+			}
+			else if (s->port_opt_mode == PWR_TYPEC_1_5A)
+			{
+				CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status2,BIT2+BIT3);
+				SET_MASK(asPDDataS[portnum_in_total_pd].Status2,PdTypeCCurrent1);
+			}
+			else //if (s->port_opt_mode == PWR_USB_TYPEC_DEFAULT)
+			{
+				CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status2,BIT2+BIT3);
+				SET_MASK(asPDDataS[portnum_in_total_pd].Status2,PdTypeCCurrent0);
+			}
+		}
+	}
 
 #if (HP_ALT_MODE_SUPPORT)
 
@@ -4886,6 +4911,7 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	CLEAR_MASK(asPDDataS[PortN].Status0, PdUSBInit_OK);
 	asPDDataS[PortN].Status3 = 0x00;
 	asPDDataS[PortN].Status1 = 0x00;
+	asPDDataS[PortN].Status2 = 0x00;
 	asPDDataS[PortN].PwrStat= 0x00;
 	asPDDataS[PortN].PwrSwitch = 0x00;
 	asPDDataS[PortN].SVID = 0x00;
@@ -4895,6 +4921,7 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	asPDDataS[PortN].get_svid_dly = 0;
 	asPDDataS[PortN].SVIDMsgID = 0;
 	asPDDataS[PortN].PD_DP_Status = 0;
+	asPDDataS[PortN].BC12Current = 0;
 #if (HP_ALT_MODE_SUPPORT)
 	UsbcHpAltSetModeExit(PortN);
 #endif
@@ -5142,11 +5169,35 @@ static void rtkCheck_PD_BC12(UINT8 Port)
 {
 	UINT8 ada = 0;
 
-	if (IS_MASK_CLEAR(asPDDataS[Port].Status1, PdCurPowrRole) && IS_MASK_SET(asPDDataS[Port].Status1, PdCurContract))
+	if (IS_MASK_SET(asPDDataS[Port].Status1, PdPortConnect)&&IS_MASK_CLEAR(asPDDataS[Port].Status1, PdCurPowrRole))
 	{
-		if ((asPDDataS[Port].ContractVolt != 0) && (asPDDataS[Port].ContractCurrent != 0))
+		if (IS_MASK_CLEAR(asPDDataS[Port].Status1, PdCurPowrRole))
 		{
-			ada = 1;
+			if (IS_MASK_SET(asPDDataS[Port].Status1, PdCurContract))
+			{
+				if ((asPDDataS[Port].ContractVolt != 0) && (asPDDataS[Port].ContractCurrent != 0))
+				{
+					ada = 1;
+				}
+			}
+			else if (IS_MASK_SET(asPDDataS[Port].Status2,PdTypeCCurrent0))
+			{
+				if (IS_MASK_SET(asPDDataS[Port].Status2,PdTypeCCurrent1))
+				{
+					ada = 1;
+					asPDDataS[Port].BC12Current = 300;
+				}
+				else
+				{
+					ada = 1;
+					asPDDataS[Port].BC12Current = 90;
+				}
+			}
+			else if (IS_MASK_SET(asPDDataS[Port].Status2,PdTypeCCurrent1))
+			{
+				ada = 1;
+				asPDDataS[Port].BC12Current = 150;
+			}
 		}
 	}
 
@@ -5183,7 +5234,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 		else
 		{
 			ECWTemp1 = 100;
-			ECWTemp2 = 90;
+			ECWTemp2 = asPDDataS[Port].BC12Current;
 		}
 
 		u32PDAdp_Volt = ECWTemp1;
@@ -5198,9 +5249,12 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case (ADP_BARL_45W):
-
 				//if ((bPD_Adapter_W >= (25*2)) || (PD1_SVID == HP_SVID))
+#ifdef RTK_VOLT_LIMIT
 				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (25*2)))
+#else
+				if (u32Adp_Watt >= (15*2))
+#endif
 				{
 #if 1
 					(asPDDataS[Port].SVIDMsgID) = 0;		// ID for WMI
@@ -5219,7 +5273,12 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 				}
 				else
 				{
+#ifdef RTK_VOLT_LIMIT
+
 					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#else
+					if (u32Adp_Watt >= (15*2))
+#endif
 					{
 						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
 					}
@@ -5238,7 +5297,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 				break;
 
 			case (ADP_BARL_65W):
-				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
+#ifdef RTK_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#else
+				if (u32Adp_Watt >= (15*2))
+#endif
 				{
 #if 1
 					(asPDDataS[Port].SVIDMsgID) = 0;		// ID for WMI
@@ -5257,7 +5320,12 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 				}
 				else
 				{
+#ifdef RTK_VOLT_LIMIT
+
 					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#else
+					if (u32Adp_Watt >= (15*2))
+#endif
 					{
 						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
 					}
@@ -5281,7 +5349,12 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 		}
 		else if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5 || (u8System_Pwr_State == SYSTEM_S5_S0))
 		{
+#ifdef RTK_VOLT_LIMIT
+
 			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#else
+			if (u32Adp_Watt >= (15*2))
+#endif
 			{
 			}
 			else
@@ -5351,8 +5424,8 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 			else
 			{
 				/* BC12 */
-				ECWTemp0 = 90;
-				ECWTemp1 = (90/10);  /* the unit is 0.5W */
+				ECWTemp0 = asPDDataS[u8_pd_port].BC12Current;
+				ECWTemp1 = (asPDDataS[u8_pd_port].BC12Current/10);  /* the unit is 0.5W */
 				ECWTemp2 = 100;
 			}
 

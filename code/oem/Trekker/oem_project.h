@@ -669,6 +669,7 @@
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
