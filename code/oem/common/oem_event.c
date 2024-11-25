@@ -1419,7 +1419,7 @@ void LID_Open(void)
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
-#endif		
+#endif
 		/*
 		 * Fix caps lock LED would flash once when open lid with caps
 		 * lock LED turn on
