@@ -297,16 +297,27 @@ typedef volatile union KEY
 	} field;
 } uKEY;
 
+/* 20241119 update key buffer size form 16 => 32   */
 typedef volatile struct Sscan
 {
-	FIELD kbf_head : 4; /* Keyboard buffer head (0-15). */
-	FIELD kbf_tail : 4; /* Keyboard buffer tail (0-15). */
-	FIELD kbf_mark : 4; /* Keyboard buffer overflow marker (0-15). */
-	FIELD TMscale : 4; /* Typematic scale. */
-	FIELD scan_line : 4;
+	FIELD kbf_head : 5; /* Keyboard buffer head (0-31). */
+	FIELD reserved : 3;
+
+	/* for complier allocate 1 byte */
+	FIELD kbf_tail : 5; /* Keyboard buffer tail (0-31). */
+	FIELD reserved2 : 3;
+
+	/* for complier allocate 1 byte */
+	FIELD kbf_mark : 5; /* Keyboard buffer overflow marker (0-31). */
 	FIELD saf_make : 1; /* Scan activity flag - make. */
 	FIELD saf_break : 1; /* Scan activity flag - break. */
 	FIELD saf_keys : 1; /* Scan activity flag - keys active. */
+
+	/* for complier allocate 1 byte */
+	FIELD TMscale : 4; /* Typematic scale. */
+	FIELD scan_line : 4;
+
+	/* for complier allocate 1 byte */
 } sSscan;
 
 typedef volatile union _key_state

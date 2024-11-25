@@ -640,20 +640,23 @@ typedef struct tmp_ptr
  * Global variable 02 for kernel code
  * ****************************************************************************
  */
-/* Scanned keyboard buffer storage. offset 0x00 ~ 0x0F */
+/* Scanned keyboard buffer storage. offset 0x00 ~ 0x1F */
+/* 20241119 update key buffer size form 16 => 32   */
 #define bKEY_BUFF SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x00)
-/* array offset 0x10 ~ 0x17 */
-#define Pass_Buff SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x10)
 
-#define Pass_Buff_Idx SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x18)
-#define Pass_On SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x19)
-#define Pass_Off SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1A)
-#define Pass_Make1 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1B)
-#define Pass_Make2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1C)
-#define PS_Debug_ECToHost SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1D)
-#define PS_Debug_DeviceToEC SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1E)
-#define DebugTest SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1F)		/*REMOVE CHK*/
+#if 0
+	/* array offset 0x10 ~ 0x17 */
+	#define Pass_Buff SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x10)
 
+	#define Pass_Buff_Idx SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x18)
+	#define Pass_On SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x19)
+	#define Pass_Off SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1A)
+	#define Pass_Make1 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1B)
+	#define Pass_Make2 SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1C)
+	#define PS_Debug_ECToHost SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1D)
+	#define PS_Debug_DeviceToEC SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1E)
+	#define DebugTest SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x1F)		/*REMOVE CHK*/
+#endif
 #define KB_HW_ExtendKeyIndex SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x20)
 #define KB_HW_ExtendKeyTypematic SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x21)
 //#define					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x22)
@@ -765,6 +768,17 @@ typedef struct _comb_key_offset
 	#define Service_Timer10SecEvent 	SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xB3)
 	#define Service_Timer1MinEvent		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02+0xB4)
 
+	/* array offset 0xC0 ~ 0xC7 */
+	#define Pass_Buff					SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xC0)
+
+	#define Pass_Buff_Idx				SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xC8)
+	#define Pass_On 					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xC9)
+	#define Pass_Off					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCA)
+	#define Pass_Make1					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCB)
+	#define Pass_Make2					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCC)
+	#define PS_Debug_ECToHost			SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCD)
+	#define PS_Debug_DeviceToEC 		SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCE)
+	#define DebugTest					SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0xCF)		/*REMOVE CHK*/
 #else
 	#define Timer1msCounter		    SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA0)
 	#define Service_Timer1MinEvent  SD_ulong_32(SRAM_DATA_CORE_BASE_ADDR_02+0xA4)

@@ -25,11 +25,15 @@ static BYTE chktm;
 #define WKSOLDLY_XX_US WKSOLDLY_29us
 #define SDLYBR_XX_MS SDLYBR_02ms
 
+#if 0
+/* 20241119 update key buffer size form 16 => 32 */
 BYTE event_scancode_buff[KBF_SIZE]; /*  event scancode buffer. */
 struct
 {
-	FIELD kbf_head : 4; /* Keyboard buffer head (0-15). */
-	FIELD kbf_tail : 4; /* Keyboard buffer tail (0-15). */
+	FIELD kbf_head : 5; /* Keyboard buffer head (0-15). */
+	FIELD reserved : 3;
+	FIELD kbf_tail : 5; /* Keyboard buffer tail (0-15). */
+	FIELD reserved2 : 3;
 } event_scan;
 
 /* Event Scancode Scan Function Start */
@@ -67,6 +71,7 @@ BYTE get_event_scancode_buff(void)
 	return (data);
 }
 /* Event Scancode Scan Function End */
+#endif
 
 /* Firmware scan keyboard */
 #ifndef KB_HW_KeyScan
