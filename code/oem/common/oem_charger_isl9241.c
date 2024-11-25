@@ -707,7 +707,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				u16SBC_Control1 &= ~(BIT12);					// Learn Mode (BIT12)
 			}
-			
+
 #ifdef SUP_WA_LEARN_MODE
 
 			if ((IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn))&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
@@ -718,7 +718,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_Control1 |= (BIT12); 	// SET Learn Mode (BIT12)
 				}
 			}
-		
+
 #ifdef SUP_WA_LEARN_DEBUG // For Verify SUP_WA_LEARN_MODE
 
 			if (IS_MASK_SET(u16SBC_Control1, BIT12)) //DC mode.
@@ -886,7 +886,7 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 			temp_Adapter_C = ((temp_Adapter_C * 8) / 10);
 
 			/* check if average System power < 80% average OCP trig point power!! */
-			if ((u16SYSI_Average < temp_Adapter_C) && (u8DPLX == 0))
+			if ((u16SYSW_Average < temp_Adapter_C) && (u8DPLX == 0))
 			{
 				if (++u8NVDC_EnCharger_Time >= 5)
 				{
