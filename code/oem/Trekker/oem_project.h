@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				3
+#define Platform_Sel				5
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -56,7 +56,7 @@
 /****************************************************************************
  *  PROJECT Special function (Setting) define
 *****************************************************************************/
-// G7J, G7JA, G7JB
+// G7J, G7JA, G7JB,  G7K, G7KA
 #define SUP_5VSTB_RST
 #define SUP_KB_LED_PWR
 #define SUP_LID_DISABLE			// ("LID_Disable" substitute "EMU_LID")
