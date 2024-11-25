@@ -37,7 +37,8 @@
 #define STANDARD_SCAN_LINES 16
 
 /* Don't modify this one */
-#define KBF_SIZE 16
+/* 20241119 update key buffer size form 16 => 32   */
+#define KBF_SIZE 32
 
 #define SSKEY2_SPE_CODE 0x9C
 #define SSKEY2_OVL_CODE 0xE0
