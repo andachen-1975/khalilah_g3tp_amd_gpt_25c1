@@ -757,7 +757,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
 			{
-				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
+#ifdef SUP_ChargeOption0_S5
+
+				if (SystemIsS5)
+				{
+					u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC_S5;
+				}
+				else
+#endif
+				{
+					u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
+				}
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
