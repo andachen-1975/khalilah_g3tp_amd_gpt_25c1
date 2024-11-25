@@ -42,7 +42,7 @@
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00
-	#define DPLX_BALANCE					0x01
+	#define DPLX_BALANCE					0x00
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
@@ -54,7 +54,7 @@
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00
-	#define DPLX_BALANCE					0x01
+	#define DPLX_BALANCE					0x00
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
