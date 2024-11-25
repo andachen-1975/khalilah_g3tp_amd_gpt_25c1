@@ -1089,7 +1089,6 @@ void EmojiKey(UINT8 event)
 		simple_code(0x11, MAKE_EVENT);		// ALT key
 		simple_code(0x59, MAKE_EVENT);		// SHIFT key
 		simple_code(0x29, MAKE_EVENT);		// SPACE key
-
 		simple_code(0x29, BREAK_EVENT);		// SPACE key
 		simple_code(0x59, BREAK_EVENT);		// SHIFT key
 		simple_code(0x11, BREAK_EVENT);		// ALT key
