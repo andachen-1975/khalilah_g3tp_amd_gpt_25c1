@@ -1340,6 +1340,9 @@ void LID_Close(void)
 	CAPLED_OFF();
 	TP_LED_OFF();
 	FNLK_LED_OFF();
+#ifdef SUP_KB_LED_PWR
+	KB_LED_PWR_OFF();
+#endif
 
 	if (SystemIsS0)
 	{
@@ -1414,6 +1417,9 @@ void LID_Open(void)
 
 	if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode)&&(SystemIsS0)&&(!u8HOST_CS_FLAG))
 	{
+#ifdef SUP_KB_LED_PWR
+		KB_LED_PWR_ON();
+#endif		
 		/*
 		 * Fix caps lock LED would flash once when open lid with caps
 		 * lock LED turn on

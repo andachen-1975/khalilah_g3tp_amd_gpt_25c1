@@ -732,6 +732,9 @@ void TurnOnAllLED(void)
 
 	if (IS_MASK_SET(u8KBLed_Event, CS_Leave_LED))
 	{
+#ifdef SUP_KB_LED_PWR
+		KB_LED_PWR_ON();
+#endif
 		CLEAR_MASK(u8KBLed_Event, CS_Leave_LED);
 	}
 
