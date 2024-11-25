@@ -1730,7 +1730,11 @@ UINT8 S3_S0Variable(void)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
+#ifdef AMD_MODERN_STANDBY_S3
+	u8KB_S3_On_Time = 10;
+#else
 	u8KB_S3_On_Time = 30;
+#endif
 #ifdef WIN11_24H2_WAKE_EVENT
 	/*
 	 * Keep EC Q-Event when system from M.S and OS will query wake source when
@@ -1783,8 +1787,10 @@ UINT8 S3_S0Variable(void)
 	return 1;
 }
 
-/*
- * ????
+/* The fnction use to block send key code to host to wait host keyboard
+ * Initialize complete from S3 (AMD M.S)
+ *
+ * Find AMD M.S host not to initialize, the waiting can set to 100ms
  */
 void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 {
