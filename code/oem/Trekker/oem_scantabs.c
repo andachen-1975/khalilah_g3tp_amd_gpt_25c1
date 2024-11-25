@@ -1082,23 +1082,19 @@ void EmojiKey(UINT8 event)
 	//WIN+CTRL+ALT+SHIFT+SPACE form 23C2
 	u8KBC_HOTKEY = 15;
 
-	switch (event)
+	if (event == MAKE_EVENT)
 	{
-	case MAKE_EVENT:
-		e0_prefix_code(0x1F, event);  	// WIN key
-		simple_code(0x14, event);		// CTRL key
-		simple_code(0x11, event);		// ALT key
-		simple_code(0x59, event);		// SHIFT key
-		simple_code(0x29, event);		// SPACE key
-		break;
+		e0_prefix_code(0x1F, MAKE_EVENT);  	// WIN key
+		simple_code(0x14, MAKE_EVENT);		// CTRL key
+		simple_code(0x11, MAKE_EVENT);		// ALT key
+		simple_code(0x59, MAKE_EVENT);		// SHIFT key
+		simple_code(0x29, MAKE_EVENT);		// SPACE key
 
-	case BREAK_EVENT:
-		simple_code(0x29, event);		// SPACE key
-		simple_code(0x59, event);		// SHIFT key
-		simple_code(0x11, event);		// ALT key
-		simple_code(0x14, event);		// CTRL key
-		e0_prefix_code(0x1F, event);  	// WIN key
-		break;
+		simple_code(0x29, BREAK_EVENT);		// SPACE key
+		simple_code(0x59, BREAK_EVENT);		// SHIFT key
+		simple_code(0x11, BREAK_EVENT);		// ALT key
+		simple_code(0x14, BREAK_EVENT);		// CTRL key
+		e0_prefix_code(0x1F, BREAK_EVENT);  	// WIN key
 	}
 }
 
