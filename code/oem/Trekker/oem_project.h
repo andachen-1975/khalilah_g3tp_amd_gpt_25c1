@@ -506,7 +506,7 @@
 #else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #endif
-	
+
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #else

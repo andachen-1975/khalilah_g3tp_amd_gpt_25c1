@@ -687,7 +687,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_30W:
 						u16SBC_Input_Current = 0X2600;
 						break;
-						
+
 					case ADP_PD_Under15W:
 						u16SBC_Input_Current = 0X3800;
 						break;
@@ -768,6 +768,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
 				}
+
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
