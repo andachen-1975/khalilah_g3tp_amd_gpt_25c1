@@ -2635,9 +2635,9 @@ void PECI_ReadAccumulatedEnergyStatus(void)		// [CHECKED] NEED TO CHECK DATA
 				LTemp = (~u16BAT1_Rate) + 1;  	// 2's complement
 				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)LTemp) / 10000);
 
-				if ((u16SYSW_Average - u16CPU_Watt + u16Charge_Watt) > 0)
+				if ((u16SYSI_Average - u16CPU_Watt + u16Charge_Watt) > 0)
 				{
-					u16Other_Watt = u16SYSW_Average - u16CPU_Watt + u16Charge_Watt;
+					u16Other_Watt = u16SYSI_Average - u16CPU_Watt + u16Charge_Watt;
 				}
 			}
 			else
@@ -2645,9 +2645,9 @@ void PECI_ReadAccumulatedEnergyStatus(void)		// [CHECKED] NEED TO CHECK DATA
 				//if batteyr is charge mode
 				u16Charge_Watt = (UINT16)(((UINT32)u16BAT1_Volt * (UINT32)u16BAT1_Rate) / 10000);
 
-				if ((u16SYSW_Average - u16CPU_Watt - u16Charge_Watt) > 0)
+				if ((u16SYSI_Average - u16CPU_Watt - u16Charge_Watt) > 0)
 				{
-					u16Other_Watt = u16SYSW_Average - u16CPU_Watt - u16Charge_Watt;
+					u16Other_Watt = u16SYSI_Average - u16CPU_Watt - u16Charge_Watt;
 				}
 			}
 		}
@@ -2655,9 +2655,9 @@ void PECI_ReadAccumulatedEnergyStatus(void)		// [CHECKED] NEED TO CHECK DATA
 		{
 			u16Charge_Watt = 0;
 
-			if ((u16SYSW_Average - u16CPU_Watt) > 0)
+			if ((u16SYSI_Average - u16CPU_Watt) > 0)
 			{
-				u16Other_Watt = u16SYSW_Average - u16CPU_Watt;
+				u16Other_Watt = u16SYSI_Average - u16CPU_Watt;
 			}
 		}
 
