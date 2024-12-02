@@ -71,8 +71,10 @@
 #define ThermistorReleasePoint_RPL_15W      53          // Thermistor release point (degree C)
 #define ThermistorTriggerPoint_RPL_28W      70          // Thermistor trigger point (degree C)
 #define ThermistorReleasePoint_RPL_28W      53          // Thermistor release point (degree C)
-#define DPL1_TChgSamplePeriod_Thm           5           // Unit: 1 second
 
+#ifndef SEPARATE_POWER_LIMIT
+	#define DPL1_TChgSamplePeriod_Thm           5           // Unit: 1 second
+#endif
 //-----------------------------------------------------------------------------
 // OCP Dynamic PL1 fucntion
 //-----------------------------------------------------------------------------
@@ -179,7 +181,7 @@
 
 #define ThermistorTriggerPoint       70                         // Thermistor trigger point (degree C)
 #define ThermistorReleasePoint       53                         // Thermistor release point (degree C)
-#define DPL1_TChgSamplePeriod_Thm	 5							// Unit: 1 second
+//#define DPL1_TChgSamplePeriod_Thm	 5							// Unit: 1 second
 //#define DPL1_TChgSamplePeriod   	16
 //#define DPL1_1StepValud             8       // 8/8 = 1 /w one step is 1 W
 

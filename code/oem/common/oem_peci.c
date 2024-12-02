@@ -2193,6 +2193,12 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	//WORD PL1_MINWatts;
 	//WORD PL1_TDPWatts;
 	BYTE temperature_DPTF;
+#ifdef SEPARATE_POWER_LIMIT
+	// Set Temp limit & PLx Max min limit
+	PECI_Dynamic_Set();
+	// Get temp
+	temperature_DPTF = PECI_Dyanmic_Temp();
+#else
 
 	switch (u8Board_Id)
 	{
@@ -2258,6 +2264,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	}
 
 	temperature_DPTF = u8THERMISTOR1_TEMP;
+#endif // (SEPARATE_POWER_LIMIT)	
 #ifdef HP_CONNECTEDSTANDBY
 
 	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))

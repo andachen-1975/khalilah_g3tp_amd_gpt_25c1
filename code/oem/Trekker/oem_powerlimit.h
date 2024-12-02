@@ -14,9 +14,9 @@
 
 #define DPLX_MAX_PSTATE					0x06
 
-
-
-
+#ifdef SEPARATE_POWER_LIMIT
+	#define DPL1_TChgSamplePeriod_Thm		16           // Unit: 1 second
+#endif
 
 
 
@@ -24,6 +24,6 @@
 
 
 extern void Set_PLx_OCP_Buff(void);
-
-
+extern void PECI_Dynamic_Set(void);
+extern UINT8 PECI_Dyanmic_Temp(void);
 #endif

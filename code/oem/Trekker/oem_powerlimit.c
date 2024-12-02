@@ -692,4 +692,71 @@ void IntelSetSystemPowerState(UINT8 table_id)
 
 #endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
 
+void PECI_Dynamic_Set(void)
+{
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+	u16PL1_HiLimit_Watt = 45;		// 45W
+	u16PL1_LoLimit_Watt = 25;		// 25W
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 55;
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+	u16PL1_HiLimit_Watt = 45;
+	u16PL1_LoLimit_Watt = 25;
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 60;
+#elif (PROJECT_PLATFORM == ENVY_RPL)
+	u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
+	u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
+	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
+	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
+		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
+		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
+		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+	}
+	else
+	{
+		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
+		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
+		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
+		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+	}
+
+#else // (PROJECT_PLATFORM == ENVY_RPL_14)
+	u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
+	u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
+	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
+	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+#endif
+}
+
+UINT8 PECI_Dyanmic_Temp(void)
+{
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+	return u8THERMISTOR1_TEMP;	//TM6
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+	return u8THERMISTOR1_TEMP;	//TM6
+#elif (PROJECT_PLATFORM == ENVY_RPL)
+	return u8THERMISTOR1_TEMP;	//TM6
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		return u8THERMISTOR1_TEMP;	//TM6
+	}
+	else
+	{
+		return u8THERMISTOR1_TEMP;	//TM6
+	}
+
+#else // (PROJECT_PLATFORM == ENVY_RPL_14)
+	return u8THERMISTOR1_TEMP;	//TM6
+#endif
+}
+
+
 #endif // (SEPARATE_POWER_LIMIT)
