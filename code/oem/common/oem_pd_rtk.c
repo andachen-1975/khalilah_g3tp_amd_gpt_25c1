@@ -3371,6 +3371,7 @@ static UINT8 rt_PD_SetPwrSwitch(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tota
 				else
 				{
 					CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrEnable);
+					CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].Status3, PdPortEnableDone|Pd_PortEnable);
 				}
 
 				return lpm_oem_func_finish;
@@ -4545,6 +4546,7 @@ static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total
 			{
 				//disable
 				CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrEnable);
+				CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].Status3, PdPortEnableDone|Pd_PortEnable);
 			}
 
 			//rt_check_mod_id(portnum_in_total_pd);
@@ -4985,6 +4987,12 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	asPDDataS[PortN].Status2 = 0x00;
 	asPDDataS[PortN].PwrStat= 0x00;
 	asPDDataS[PortN].PwrSwitch = 0x00;
+	asPDDataS[PortN].ContractCurrent_Hi= 0x00;
+	asPDDataS[PortN].ContractCurrent_Lo= 0x00;
+	asPDDataS[PortN].ContractVolt_Hi = 0x00;
+	asPDDataS[PortN].ContractVolt_Lo = 0x00;
+	asPDDataS[PortN].ContractWatt_Hi = 0x00;
+	asPDDataS[PortN].ContractWatt_Lo = 0x00;
 	asPDDataS[PortN].SVID = 0x00;
 	asPDDataS[PortN].ContractVolt = 0x00;
 	asPDDataS[PortN].ContractCurrent = 0x00;
@@ -5319,12 +5327,12 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
-			case (ADP_BARL_45W):
+			case (System_45W):
 				//if ((bPD_Adapter_W >= (25*2)) || (PD1_SVID == HP_SVID))
 #ifdef RTK_VOLT_LIMIT
 				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (25*2)))
 #else
-				if (u32Adp_Watt >= (15*2))
+				if (u32Adp_Watt >= (25*2))
 #endif
 				{
 #if 1
@@ -5346,9 +5354,9 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 				{
 #ifdef RTK_VOLT_LIMIT
 
-					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
 #else
-					if (u32Adp_Watt >= (15*2))
+					if (u32Adp_Watt >= (6*2))
 #endif
 					{
 						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
@@ -5367,11 +5375,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 				break;
 
-			case (ADP_BARL_65W):
+			case (System_65W):
 #ifdef RTK_VOLT_LIMIT
-				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
 #else
-				if (u32Adp_Watt >= (15*2))
+				if (u32Adp_Watt >= (6*2))
 #endif
 				{
 #if 1
@@ -5393,9 +5401,57 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 				{
 #ifdef RTK_VOLT_LIMIT
 
-					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
 #else
-					if (u32Adp_Watt >= (15*2))
+					if (u32Adp_Watt >= (62))
+#endif
+					{
+						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
+					}
+					else
+					{
+						if (u32Adp_Watt != 0)
+						{
+							(asPDDataS[Port].SVIDMsgID) = 7;	// ID for WMI
+						}
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3,Pd_PowerEnable);
+				}
+
+				break;
+
+			case (System_90W):
+			case (System_100W):
+#ifdef RTK_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
+#else
+				if (u32Adp_Watt >= (45*2))
+#endif
+				{
+#if 1
+					(asPDDataS[Port].SVIDMsgID) = 0;		// ID for WMI
+#else
+
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat, PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID) = 10;		// ID for WMI
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID) = 0;		// ID for WMI
+					}
+
+#endif
+				}
+				else
+				{
+#ifdef RTK_VOLT_LIMIT
+
+					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
+#else
+					if (u32Adp_Watt >= (6*2))
 #endif
 					{
 						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
@@ -5556,36 +5612,70 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		u8PdAdp_MSGID_Time--;
 	}
 
-#if 1		// 20240313 CHECK 2 PORT MESSAGE
-
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		if (IS_MASK_SET(asPDDataS[u8_pd_port].PwrStat, PD_Ada))
 		{
+#if 0
+
+			if (asPDDataS[u8_pd_port].SVID == 0x0000)
+			{
+				/* try to read again. */
+				if (asPDCntS[u8_pd_port].SvidRetry <= 2)
+				{
+					//PD_GetSVID(u8_pd_port);
+					asPDCntS[u8_pd_port].SvidRetry++;
+					asPDDataS[u8_pd_port].SVIDMsgID = u8PD_MESSAGE_ID;	/* do nothing */
+				}
+			}
+			else
+			{
+				asPDCntS[u8_pd_port].SvidRetry = 0;
+			}
+
+#endif
+
 			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PowerSource))
 			{
-				if ((u8PD_MESSAGE_ID != (asPDDataS[u8_pd_port].SVIDMsgID)) && (u8PdAdp_MSGID_Time == 0))
+				if (asPDDataS[0].ContractWatt > asPDDataS[1].ContractWatt)
 				{
-					u8PD_MESSAGE_ID = (asPDDataS[u8_pd_port].SVIDMsgID);
-					ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					if (u8PD_Msg_ID[0] != (asPDDataS[0].SVIDMsgID)
+							&& u8PdAdp_MSGID_Time == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[0] = (asPDDataS[0].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else if (asPDDataS[0].ContractWatt < asPDDataS[1].ContractWatt)
+				{
+					if (u8PD_Msg_ID[1] != (asPDDataS[1].SVIDMsgID)
+							&& u8PdAdp_MSGID_Time == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[1] = (asPDDataS[1].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else if (asPDDataS[u8_pd_port].SVIDMsgID != 0)
+				{
+					if (u8PD_Msg_ID[u8_pd_port] != (asPDDataS[u8_pd_port].SVIDMsgID)
+							&& u8PdAdp_MSGID_Time == 0)
+					{
+						u8PD_MESSAGE_ID = u8PD_Msg_ID[u8_pd_port] = (asPDDataS[u8_pd_port].SVIDMsgID);
+						ECQEvent(Q_PD_MESSAGE, SCIMODE_NORMAL);
+					}
+				}
+				else //if(asPDDataS[0].ContractWatt == asPDDataS[1].ContractWatt)
+				{
+					// Don't need to show.
 				}
 			}
 		}
 		else
 		{
-			(asPDDataS[u8_pd_port].SVIDMsgID) = 0;
+			u8PD_Msg_ID[u8_pd_port] = 0;
+			asPDDataS[u8_pd_port].SVIDMsgID = 0;
+			//asPDCntS[u8_pd_port].SvidRetry = 0;
 		}
-	}
-
-#endif
-
-	if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1, PdPortConnect)
-#if (PD_PortAll >= 2)
-			&& IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1, PdPortConnect)
-#endif
-	   )
-	{
-		u8PD_MESSAGE_ID = 0;
 	}
 
 #endif

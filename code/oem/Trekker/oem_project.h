@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				3
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -508,7 +508,7 @@
 #else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #endif
-	
+
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #else
