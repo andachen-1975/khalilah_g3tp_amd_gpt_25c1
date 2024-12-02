@@ -534,6 +534,12 @@ enum _rt_lpm_get_pwr_state_
 	rt_pd_get_port_power_done,
 };
 
+enum _rt_oem_lpm_set_auxmux_auto_
+{
+	rt_pd_set_auxmux_auto_init,
+	rt_pd_set_auxmux_auto_wait_ping_suscess,
+};
+
 typedef struct _decode_typec_vdm_data_
 {
 	union
@@ -957,6 +963,15 @@ typedef struct _rt_lpm_get_mod_id_
 	UINT8 sub_cmd;
 	UINT8 port_num;
 } rt_lpm_get_mod_id_s;
+
+typedef struct _rt_lpm_set_auxmux_auto_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 auxmux;
+} rt_lpm_set_auxmux_auto_s;
 
 /*
  * Realtek_Smbus_Slave_Control_Interface_release_V3.2.1_20180413

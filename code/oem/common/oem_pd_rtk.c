@@ -80,6 +80,7 @@ static UINT8 rt_PD_Set_DP_CFG_VDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_to
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
@@ -2770,7 +2771,11 @@ const FUNCT_PTR_B_BS  realtek_pd_oem_driver[]=
 #endif
 	rt_PD_GetPwrState,				/* FlowVar[2],BIT3 	rtGet_PORT_PWR */
 	rt_PD_null,						/* FlowVar[2],BIT4 */
-	rt_PD_null,						/* FlowVar[2],BIT5 */
+#ifdef RTK_Unify_Mod_ID
+	rt_PD_SetAuxmuxAuto,			/* FlowVar[2],BIT5  rtSet_AuxMux_Auto */
+#else
+	rt_PD_null,						/* FlowVar[2],BIT1 */
+#endif
 	rt_PD_null,						/* FlowVar[2],BIT6 */
 	rt_PD_null,						/* FlowVar[2],BIT7 */
 };
@@ -4270,14 +4275,14 @@ static UINT8 rt_lpm_set_alert(UINT8 portnum_on_vendor_pd)
 	 		|	Port 2 : DPMF w/0 Re-driver
 -------------------------------------------------------------------
  INTEL_PLAT	|	INTEL Dual Port Design (RTS5458P)
-	 0x01	|	LNL
-	 0x02	|	ARL/MTL
-	 0x03	|	RPL/ADL
+	 0x00	|	LNL
+	 0x01	|	ARL/MTL
+	 0x02	|	RPL/ADL
 -------------------------------------------------------------------
 RedriverType|	INTEL Dual Port Design (RTS5458P)
-	 0x01	|	No re-driver
-	 0x02	|	TUSB1044RNQR
-	 0x03	|	PS8818
+	 0x00	|	No re-driver
+	 0x01	|	TUSB1044RNQR
+	 0x02	|	PS8818
 
 
 */
@@ -4290,8 +4295,8 @@ static UINT8 rt_lpm_set_mod_id(UINT8 portnum_on_vendor_pd)
 	s->sub_cmd = 0x38;
 	s->port_num = 0;
 	s->mod_id = Prj_Unify_mod_id;	// mod id depends on prj pd conncet device.
-	s->intel_palt = 0x01;
-	s->redriver_type = 0x01;
+	s->intel_palt = Prj_Unify_Palt;
+	s->redriver_type = Prj_Redriver_Type;
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
@@ -4307,6 +4312,34 @@ static UINT8 rt_lpm_get_mod_id(UINT8 portnum_on_vendor_pd)
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+
+/*
+	AUXMUX AUTo	|	(RTS5458P)
+		0x00	|	Auto Flip AUXMUX
+		0x01	|	Bypass Signal 		(PD default set).
+*/
+
+static UINT8 rt_lpm_set_auxmux_suto(UINT8 portnum_on_vendor_pd)
+{
+	rt_lpm_set_auxmux_auto_s *s = (rt_lpm_set_auxmux_auto_s*)(PD_I2C_Write_Buffer);
+	s->cmd = 0x08;
+	s->wr_data_len = 0x03;
+	s->sub_cmd = 0x39;
+	s->port_num = 0;
+
+	if (portnum_on_vendor_pd == PD_Port1)
+	{
+		s->auxmux = Prj_Auxmux_Auto_Port1;		// Port_1
+	}
+	else	//(portnum_on_vendor_pd == PD_Port2)
+	{
+		s->auxmux = Prj_Auxmux_Auto_Port2;		// Port_2
+	}
+
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
 static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
@@ -4381,7 +4414,45 @@ static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd
 		if (i2c_rt_lpm_ext_get_MESSAGEOUT(portnum_on_vendor_pd))
 		{
 			//rt_check_mod_id(portnum_in_total_pd);
+			SET_MASK(asPDDataS[PD_Port1].FlowVar[2], rtSet_AuxMux_Auto);
+#if (PD_PortAll >= 2)
+			SET_MASK(asPDDataS[PD_Port2].FlowVar[2], rtSet_AuxMux_Auto);
+#endif
 			return lpm_oem_func_finish;
+		}
+
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
+
+static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_set_auxmux_auto_init:
+		if (rt_lpm_set_auxmux_suto(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_set_auxmux_auto_wait_ping_suscess:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				RamDebug(0xCD);
+				return lpm_oem_func_finish;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				return lpm_oem_func_fail;
+			}
 		}
 
 		break;

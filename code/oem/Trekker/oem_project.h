@@ -676,6 +676,14 @@
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+	#if ((PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_RPL_14))
+		#define Prj_Unify_Palt				0x02		// RPL / ADL
+	#else //(PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL) || (PROJECT_PLATFORM==ENVY_ARL_14)
+		#define Prj_Unify_Palt				0x01		// ARL / MTL
+	#endif
+	#define Prj_Redriver_Type			0x00
+	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
