@@ -93,6 +93,8 @@
 #endif
 
 #define SUP_FA_PLX_CHANGE
+#define SUP_BIOS_FLASH_NOT_FULL
+
 /****************************************************************************
  *
  *

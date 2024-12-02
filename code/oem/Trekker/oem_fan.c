@@ -1861,7 +1861,7 @@ void FanManager(void)		// [CHECKED]
 
 	return;
 #else
-
+#ifndef SUP_BIOS_FLASH_NOT_FULL
 	if (IS_MASK_SETS(u8BIOS_OPTION_MODE, (thermal_factory_mode + bios_fan_fullon)))
 	{
 		if (u8Fan1_Value != u8Fan_Max_Value)
@@ -1877,6 +1877,7 @@ void FanManager(void)		// [CHECKED]
 		}
 	}
 	else
+#endif
 	{
 		if (u8Fan1_FullOn_Time != 0x00)
 		{
