@@ -428,9 +428,6 @@ void OemFWInitialize(void)
 	/* Do MUX error handle each time of S4/S5. */
 	Reset_Mux_Error_Handle_Flags();
 #endif /* PD_MUX_ERROR_HANDLING */
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-	realtek_Oem_Pd_Init();
-#endif
 #ifdef MIRROR_CODE_SUPPORT
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	/*
@@ -474,9 +471,15 @@ void OemFWInitialize(void)
 		}
 
 #endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+		realtek_Oem_Pd_Reset();
+#endif
 	}
 
 #endif	/* (BAT_CHARGER_SUPPORT) */
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+	realtek_Oem_Pd_Init();
+#endif
 #if (TYPEC_PD_ROMLESS)
 	u8PDMode_status = 0x11;
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);

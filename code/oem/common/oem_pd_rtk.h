@@ -527,6 +527,13 @@ enum _rt_oem_lpm_get_mod_id_
 	rt_pd_get_mod_id_done,
 };
 
+enum _rt_oem_lpm_pd_reset_
+{
+	rt_pd_set_pd_reset_init,
+	rt_pd_set_pd_reset_wait_ping_suscess,
+};
+
+
 enum _rt_lpm_get_pwr_state_
 {
 	rt_pd_get_port_power,
@@ -964,6 +971,15 @@ typedef struct _rt_lpm_get_mod_id_
 	UINT8 port_num;
 } rt_lpm_get_mod_id_s;
 
+typedef struct _rt_pd_set_pd_reset_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 sw_reset;
+} rt_pd_set_pd_reset_s;
+
 typedef struct _rt_lpm_set_auxmux_auto_
 {
 	UINT8 cmd;
@@ -1358,6 +1374,7 @@ extern void RtkT100msTask(void);
 extern void RtkT500Task(void);
 
 extern void realtek_Oem_Pd_Init(void);
+extern void realtek_Oem_Pd_Reset(void);
 extern void RtkPDPowerOnInit(void);
 extern void RtkSetPDAltModeHighResolutionMode(void);
 extern void Test_host_Pd_tunnel(void);

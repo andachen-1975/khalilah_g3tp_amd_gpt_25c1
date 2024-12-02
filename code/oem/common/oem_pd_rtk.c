@@ -80,6 +80,7 @@ static UINT8 rt_PD_Set_DP_CFG_VDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_to
 static UINT8 rt_PD_SetAlert(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_GetModId(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+static UINT8 rt_PD_SetPdReset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
@@ -972,6 +973,12 @@ static void rt_lpm_con_reset(UINT8 portnum_on_vendor_pd)
 		}
 		else
 		{
+			if (PD_I2C_Write_Buffer[4] == 0x01) //s->hard_reset
+			{
+				asPDDataS[portnum_on_vendor_pd].Status3 = 0;
+				asPDDataS[portnum_on_vendor_pd].PwrSwitch = 0;
+			}
+
 			rtPPM_CMD_COMPLETED(0);
 		}
 
@@ -2704,6 +2711,19 @@ static void rt_check_get_vdm(UINT8 portnum_in_total_pd)
 #endif
 }
 
+void realtek_Oem_Pd_Reset(void)
+{
+	if (System_Pd_type == RTK_PD)
+	{
+		SET_MASK(asPDDataS[0].FlowVar[2], rtSet_Pd_Reset);
+		CLEAR_MASK(asPDDataS[0].FlowVar[0], rtSet_INIT);
+#if (PD_PortAll > 1)
+		SET_MASK(asPDDataS[1].FlowVar[2], rtSet_Pd_Reset);
+		CLEAR_MASK(asPDDataS[1].FlowVar[0], rtSet_INIT);
+#endif
+	}
+}
+
 void realtek_Oem_Pd_Init(void)
 {
 	if (System_Pd_type == RTK_PD)
@@ -2770,7 +2790,7 @@ const FUNCT_PTR_B_BS  realtek_pd_oem_driver[]=
 	rt_PD_null,						/* FlowVar[2],BIT2 */
 #endif
 	rt_PD_GetPwrState,				/* FlowVar[2],BIT3 	rtGet_PORT_PWR */
-	rt_PD_null,						/* FlowVar[2],BIT4 */
+	rt_PD_SetPdReset,				/* FlowVar[2],BIT4  rtSet_Pd_Reset */
 #ifdef RTK_Unify_Mod_ID
 	rt_PD_SetAuxmuxAuto,			/* FlowVar[2],BIT5  rtSet_AuxMux_Auto */
 #else
@@ -4462,6 +4482,62 @@ static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tot
 	return lpm_oem_func_notfinish;
 }
 #endif // (ifdef RTK_Unify_Mod_ID)	
+
+/*
+ * PD Reset Cmd : 0x08/0x00
+ */
+#if 1
+static UINT8 rt_lpm_set_pd_reset(UINT8 portnum_on_vendor_pd)
+{
+	rt_pd_set_pd_reset_s *s = (rt_pd_set_pd_reset_s *)(PD_I2C_Write_Buffer);
+	s->cmd = 0x08;
+	s->wr_data_len = 0x03;
+	s->sub_cmd = 0x00;
+	s->port_num = 0;
+	s->sw_reset = 0x01;
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+#endif
+
+static UINT8 rt_PD_SetPdReset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_set_pd_reset_init:
+		if (rt_lpm_set_pd_reset(portnum_on_vendor_pd))
+			//if (i2c_rt_lpm_con_reset(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_set_pd_reset_wait_ping_suscess:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				asPDDataS[portnum_on_vendor_pd].Status3 = 0;
+				asPDDataS[portnum_on_vendor_pd].PwrSwitch = 0;
+				realtek_Oem_Pd_Init();
+				return lpm_oem_func_finish;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].FlowVar[2], rtSet_Pd_Reset);
+				return lpm_oem_func_fail;
+			}
+		}
+
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
 
 /*
  * GET_POWER_SWITCH_STATE : 0x08/0x2/0xB8
