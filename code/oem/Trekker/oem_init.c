@@ -393,16 +393,16 @@ void OemFWInitialize(void)
 		ReloadBramShutdownCode();
 #if (HP_PWRBTN_RESET_RTC)
 
-		if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
-			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE))
+			BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+		}
+		else if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		{
+			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_SET_SIGNATURE))
 			{
 				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_CLR_SIGNATURE;
-				SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
-			}
-			else
-			{
-				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+				SET_MASK(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET);
 			}
 		}
 
@@ -424,10 +424,10 @@ void OemFWInitialize(void)
 	}
 
 #endif /* (EC_ELPM_SUPPORT) */
-#if (AMD_MUX_ERROR_SUPPORT)
-	/* Do error handle each time of S4/S5. */
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
+#if (PD_MUX_ERROR_HANDLING)
+	/* Do MUX error handle each time of S4/S5. */
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
 	realtek_Oem_Pd_Init();
 #endif
@@ -467,7 +467,12 @@ void OemFWInitialize(void)
 		ProcessBatDischarging();
 		ReloadLearnSetting();
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
-		TiPDPowerOnInit();
+
+		if (System_Pd_type == TI_PD)
+		{
+			u8PD_Init_Timer = 20;
+		}
+
 #endif
 	}
 
@@ -724,7 +729,19 @@ void CheckResetSource(void)
 		/*
 		 * EC reset source is power button timeout
 		 */
+#if (HP_PWRBTN_RESET_RTC)
+		if (BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_CLR_SIGNATURE)
+		{
+			ShutdownCauseFIFO(SC_ExtWatchDog_by_PWR_BTN);  /* setup shutdown case */
+		}
+		else
+		{
+			ShutdownCauseFIFO(SC_ECPWRSWTimeOut);	/* setup shutdown case */
+		}
+
+#else
 		ShutdownCauseFIFO(SC_ECPWRSWTimeOut);   	/* setup shutdown case */
+#endif
 #if (HP_TWO_STEPS_RESET_TIMER)
 		u8HP_2nd_Reset_Time_Flag = 0;
 		SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
