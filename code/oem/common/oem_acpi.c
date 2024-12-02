@@ -1721,7 +1721,11 @@ void Hook_AA_MsUuidF34(void)
 		TS_PWR_ON();
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
-		u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
+
+		if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+		{
+			u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
+		}
 	}
 	else
 	{
