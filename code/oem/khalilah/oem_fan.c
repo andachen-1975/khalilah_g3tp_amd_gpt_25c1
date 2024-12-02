@@ -2132,8 +2132,13 @@ void ResetDebugTemperatureVariable(void)
 	u8CPU_Dbg_Temp = 0x00;
 	u8GPU_Dbg_Temp = 0x00;
 	u8THERMISTOR1_DBG_TEMP = 0x00;
-	u8Fan1_Dbg_RPM = 0x00;
-	u8Fan2_Dbg_RPM = 0x00;
+
+	if (IS_MASK_CLEAR(u8Factory_MODS, MODS_ON))
+	{
+		u8Fan1_Dbg_RPM = 0x00;
+		u8Fan2_Dbg_RPM = 0x00;
+	}
+
 	u8FAN1_PWM_DIAG = 0x00;
 	u8FAN2_PWM_DIAG = 0x00;
 	u8SET_FAN1_PERCENT = 0xFF;
