@@ -40,7 +40,11 @@ void HpOghStatus(void)
 		{
 			CLEAR_MASK(u8HP_OGH_FLAG,HP_OGH_is_Touched);
 			SET_MASK(u8HP_OGH_FLAG,HP_OGH_is_Existed);
-			u8HP_OGH_TIMER = T_OGH_TIMEOUT;
+
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+			{
+				u8HP_OGH_TIMER = T_OGH_TIMEOUT;
+			}
 		}
 
 		/* OGH Timer counting */
