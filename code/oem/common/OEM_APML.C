@@ -989,6 +989,21 @@ void apml_mailbox_runtime_service(void)
 
 					break;
 #endif	/* end of (HP_OMEN_OGH) */
+
+				case WRITE_P3T_VALUE :
+					if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+							&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+								|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+					{
+						switch (u8SMART_ADAPTER_ID & 0x0F)
+						{
+						case ADP_PD_100W :
+							msgIn = 0;
+							msgIn = (UINT32)(110 * 1000);	// Unit: mW
+							apml_power_table_ecram(cmd, msgIn);
+							break;
+						}
+					}
 				}
 
 				ret = apml_mailbox_service2(AMD_APML_ADDR, cmd, &msgIn, 0, 40);
