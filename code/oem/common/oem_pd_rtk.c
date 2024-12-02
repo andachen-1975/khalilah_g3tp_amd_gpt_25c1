@@ -5453,9 +5453,9 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 			case (System_65W):
 #ifdef RTK_VOLT_LIMIT
-				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
 #else
-				if (u32Adp_Watt >= (6*2))
+				if (u32Adp_Watt >= (45*2))
 #endif
 				{
 #if 1
@@ -5479,7 +5479,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 					if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (6*2)))
 #else
-					if (u32Adp_Watt >= (62))
+					if (u32Adp_Watt >= (6*2))
 #endif
 					{
 						(asPDDataS[Port].SVIDMsgID) = 1;		// ID for WMI
