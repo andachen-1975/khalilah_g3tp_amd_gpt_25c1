@@ -1124,7 +1124,7 @@ void PM2_Cmd_9F(void)		// NEED TO CHECK 0613
 	BRAM[46] = 0x01;
 #endif
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-	realtek_Oem_Pd_Reset();
+	//realtek_Oem_Pd_Reset();
 #endif
 }
 
