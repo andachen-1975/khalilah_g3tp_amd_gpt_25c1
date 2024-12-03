@@ -570,15 +570,17 @@ UINT8 PF_LANPOWER_OFF(void)
 	}
 	else
 	{
-#if (PLATFORM_ID == AMD_PLATFORM)
+		/* for Non-vPro mode */
+		LAN_POWER_OFF();
 
-		if (u8System_Pwr_State == SYSTEM_S0_S5)
-#endif
+		/* modify wlan_pw state in AMD modern standby */
+		if (!Read_SUSB()&&Read_SUSC())
 		{
-			/* for Non-vPro mode */
-			LAN_POWER_OFF();
-			/* modify wlan_pw state in AMD modern standby */
-			WLAN_PW_OFF();
+			WLAN_POWER_ON();
+		}
+		else
+		{
+			WLAN_POWER_OFF();
 		}
 	}
 
