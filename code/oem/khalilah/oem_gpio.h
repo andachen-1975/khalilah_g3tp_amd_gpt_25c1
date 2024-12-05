@@ -501,8 +501,8 @@
  * GPH7(SSD_PLN#)		GPO			0			1			1
  */
 
-#define PORTH_INIT      0x21        /* PORT DATA		*/
-#define GPOTH_INIT      0x61        /* PORT GPO TYPE	*/
+#define PORTH_INIT      0xA1        /* PORT DATA		*/
+#define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
 
 #define PORTH0_CTRL     OUTPUT     	/* IO_RST#		*/
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL */
@@ -790,8 +790,8 @@
 #define Barrel_disable()        CLEAR_MASK(GPDRF,BIT(0))        /* BARREL_EN LO */
 
 #if HP_PLN_SUPPORT
-	#define PLN_ON_Hi()			SET_MASK(GPDRH,BIT(7))
-	#define PLN_ON_Lo()			CLEAR_MASK(GPDRH,BIT(7))
+	#define PLN_ON_Hi()				SET_MASK(GPDRH,BIT(7))
+	#define PLN_ON_Lo()				CLEAR_MASK(GPDRH,BIT(7))
 #endif
 
 #define Read_WWAN_DET()         0
@@ -872,6 +872,11 @@
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
 	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8PLATFORM_MISC, dual_fan_active)
 #endif
+
+//#if HP_PLN_SUPPORT
+//	#define SSD_PLN_ON()        CLEAR_MASK(GPDRH,BIT(7))     	// SSD_PLN
+//	#define SSD_PLN_OFF()       SET_MASK(GPDRH,BIT(7))                                // SSD_PLN
+//#endif
 
 #if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()

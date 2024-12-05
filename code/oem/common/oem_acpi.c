@@ -2086,12 +2086,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-			u8SSD1_On_Timer = 10;
-#else
 			SSD1_PWR_ON();
-#endif
 		}
 	}
 
@@ -2099,18 +2094,12 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-			u8SSD2_On_Timer = 10;
-#else
 			SSD2_PWR_ON();
-#endif
 		}
 	}
 
 #endif
 }
-
 
 /*
  * ACPI Write ECRAM 0xAE to
