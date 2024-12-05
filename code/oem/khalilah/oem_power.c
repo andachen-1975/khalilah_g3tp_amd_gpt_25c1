@@ -578,7 +578,7 @@ UINT8 PF_LANPOWER_OFF(void)
 			/* for Non-vPro mode */
 			LAN_POWER_OFF();
 			/* keep wlan_pw state in AMD modern standby */
-			WLAN_PW_OFF();
+			WLAN_POWER_OFF();
 		}
 	}
 

@@ -685,9 +685,6 @@
 #define SSD2_PWR_ON()        	SET_MASK(u8IO_GPDRC,BIT(1))		/* SSD2_PWR_ON HI	*/
 #define SSD2_PWR_OFF()          CLEAR_MASK(u8IO_GPDRC,BIT(1))	/* SSD2_PWR_ON LO	*/
 
-#define WLAN_PW_ON()            /* WLAN_PWR_ON HI	*/
-#define WLAN_PW_OFF()           /* WLAN_PWR_ON LO	*/
-
 #define LAN_RST_ON()            CLEAR_MASK(GPDRH,BIT(3))		/* LAN_RST# (aka MS_EC_RST#) */
 #define LAN_RST_OFF()           SET_MASK(GPDRH,BIT(3))			/* LAN_RST# (aka MS_EC_RST#) */
 
@@ -895,6 +892,10 @@
 
 	#define IO_LAN_PWR_ON()
 	#define IO_LAN_PWR_OFF()
+
+	#define IO_WLAN_PWR_ON()      	/* WLAN_PWR_ON HI	*/
+	#define IO_WLAN_PWR_OFF()       /* WLAN_PWR_ON LO	*/
+
 
 	#define IO_MCU_RST_ON() 		CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(5));
 	#define IO_MCU_RST_OFF()		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(5));
