@@ -41,7 +41,7 @@
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-//#define G3TP_PV
+#define G3TP_PV
 /****************************************************************************
  *
  *
