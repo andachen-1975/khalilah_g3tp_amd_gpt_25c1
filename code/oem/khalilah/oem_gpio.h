@@ -546,7 +546,13 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPJ0(EC_RTC_RST)		GPO			0			0			0
- * GPJ1(ILIM_SET)		GPO			0			0			0
+ *
+ * #if (PROJECT_PLATFORM == OMEN_G3V)
+ * GPJ1(SSD2_AUX_RST#)	GPO			0			0			0
+ * #else
+ * GPJ1(NC)				GPI			0			0			0
+ * #endif
+ *
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
@@ -559,7 +565,11 @@
 #define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
-#define PORTJ1_CTRL     OUTPUT    	/* ILIM_SET		*/
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define PORTJ1_CTRL	OUTPUT    	/* NVME_SSD2_AUX_RST#	*/
+#else
+	#define PORTJ1_CTRL INPUT    	/* NC			*/
+#endif
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT      /* 5VS5_OM		*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_DISABLE#	*/
@@ -819,6 +829,11 @@
 	#define WLAN_POWER_OFF()    CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* WLAN_PWR_ON LO	*/
 #endif
 
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define SSD2_RST_ON()   	CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* SSD2_AUX_RST# LO	*/
+	#define SSD2_RST_OFF()    	SET_MASK(u8IO_GPDRC,BIT(2))		/* SSD2_AUX_RST# HI	*/
+#endif
+
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/
 
@@ -951,11 +966,11 @@
 	#define IO_ULL_EN_OFF()         /* ULL_EN LO		*/
 
 	#if (G3TP_SI_GPIO)
-		#define IO_LCD_OD_ON()      	SET_MASK(u8IO_GPDRC,BIT(2))     /* LCD_OD HI		*/
-		#define IO_LCD_OD_OFF()     	CLEAR_MASK(u8IO_GPDRC,BIT(2))   /* LCD_OD LO		*/
+		#define IO_LCD_OD_ON()      SET_MASK(u8IO_GPDRC,BIT(2))     /* LCD_OD HI		*/
+		#define IO_LCD_OD_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(2))   /* LCD_OD LO		*/
 	#else
-		#define IO_LCD_OD_ON() 			/* LCD_OD HI		*/
-		#define IO_LCD_OD_OFF()     	/* LCD_OD LO		*/
+		#define IO_LCD_OD_ON() 		/* LCD_OD HI		*/
+		#define IO_LCD_OD_OFF()     /* LCD_OD LO		*/
 	#endif
 	#define IO_EN_PWM_MUX_ON()      SET_MASK(u8IO_GPDRC,BIT(3))     /* EN_PWM_MUX HI	*/
 	#define IO_EN_PWM_MUX_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(3))   /* EN_PWM_MUX LO	*/

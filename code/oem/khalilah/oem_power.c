@@ -789,6 +789,9 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	SSD2_RST_OFF();
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -802,6 +805,9 @@ UINT8 PF_ECPWROK_ON(void)
 UINT8 PF_ECPWROK_OFF(void)
 {
 	ECPWROK_OFF();
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	SSD2_RST_ON();
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
