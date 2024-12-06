@@ -1995,6 +1995,7 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+	u8LID_WAKE_Debug = 0;
 
 	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 	{
