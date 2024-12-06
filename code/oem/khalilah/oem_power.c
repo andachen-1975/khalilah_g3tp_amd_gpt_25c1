@@ -451,6 +451,7 @@ UINT8 PF_MAINON_ON(void)
 UINT8 PF_SSD_ON(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
+#if (PROJECT_PLATFORM == OMEN_G3TP)
 
 	/*
 	 * The AMD NVME D3 Cold control method
@@ -497,6 +498,7 @@ UINT8 PF_SSD_ON(void)
 		}
 	}
 	else
+#endif
 	{
 #if HP_PLN_SUPPORT
 		NVMe_SSD_PLN_Mode(pln_Mode_main_on);
@@ -1258,6 +1260,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	{ PF_SSD_ON,				10,		0,	},
+#endif
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
