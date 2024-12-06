@@ -319,6 +319,10 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
+	#define BQ24800_0x3C_Setting_PD_65W		0x0A54
+	#define BQ24800_0x3C_Setting_PD_90W		0x4A54
+	#define BQ24800_0x3C_Setting_PD_100W	0x4A54
+
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
 	* b[15:10] IDCHG Threshold - 0A ~ 32.256A and unit 512mA

@@ -1463,7 +1463,8 @@ typedef struct _BAT_Type_Data
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8SYSTEM_FLAG2				ECMEM_U8(ECRAM+0xE3)
-#define GPU_VCore_IC_Type       	BIT1  // 0: MPS288x IC; 1: UPI-uP9512R.
+#define GPU_VCore_IC_Type       	BIT1  	/* 0: MPS288x IC; 1: UPI-uP9512R. */
+#define amd_r9_apu					BIT7	/* 1 : AMD R9 APU */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8GPU_BIOS_PWR_STEP 	    ECMEM_U8(ECRAM+0xE4)
@@ -2369,17 +2370,17 @@ typedef struct _SYS_AVG_I
 #define AC_DC_Event                 BIT6
 #define Safety_62368                BIT7
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8OCP_DPLX_MAX				ECMEM_U8(OEMRAM8+0x1A)
+//#define u8OCP_DPLX_MAX				ECMEM_U8(OEMRAM8+0x1A)
 #define u8OCP_DPLX					ECMEM_U8(OEMRAM8+0x1B)
 #define u8OCP_DPLX_MIN				ECMEM_U8(OEMRAM8+0x1C)
-#define u8OTP_DPLX_MAX			ECMEM_U8(OEMRAM8+0x1D)
-#define u8OTP_DPLX			ECMEM_U8(OEMRAM8+0x1E)
-#define u8OTP_DPLX_MIN			ECMEM_U8(OEMRAM8+0x1F)
-#define u8SYS_DPLX_MAX				ECMEM_U8(OEMRAM8+0x20)
-#define u8SYS_DPLX				ECMEM_U8(OEMRAM8+0x21)
+//#define u8OTP_DPLX_MAX				ECMEM_U8(OEMRAM8+0x1D)
+#define u8OTP_DPLX					ECMEM_U8(OEMRAM8+0x1E)
+#define u8OTP_DPLX_MIN				ECMEM_U8(OEMRAM8+0x1F)
+//#define u8SYS_DPLX_MAX				ECMEM_U8(OEMRAM8+0x20)
+#define u8SYS_DPLX					ECMEM_U8(OEMRAM8+0x21)
 #define u8SYS_DPLX_MIN				ECMEM_U8(OEMRAM8+0x22)
-#define u8BATLT_DPLX_MAX			ECMEM_U8(OEMRAM8+0x23)
-#define u8BATLT_DPLX			ECMEM_U8(OEMRAM8+0x24)
+//#define u8BATLT_DPLX_MAX			ECMEM_U8(OEMRAM8+0x23)
+#define u8BATLT_DPLX				ECMEM_U8(OEMRAM8+0x24)
 #define u8BATLT_DPLX_MIN			ECMEM_U8(OEMRAM8+0x25)
 
 #define u16ELT_Watt					ECMEM_U16(OEMRAM8+0x26)

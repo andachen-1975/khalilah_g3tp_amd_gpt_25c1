@@ -1984,6 +1984,9 @@ UINT8 S0_S5Variable(void)
 	u8LID_WAKE_Debug = 0;
 	/* clear OGH write GPU Dx state debug flag */
 	CLEAR_MASK(u8GPU_Event,hp_ogh_gpu_dx);
+	/* Clear AMD R9 flag to set default R5/R7 APU and BIOS will re-detect APU
+	 * TYPE	in BIOS POST */
+	CLEAR_MASK(u8SYSTEM_FLAG2,amd_r9_apu);
 
 	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 	{

@@ -228,7 +228,11 @@ void SetPDAdpOcpMode(void)
 				/* AC mode OCP Low limit is -6W, unit is 10mW */
 				u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
 				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
+#else
 				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
+#endif
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else
@@ -890,6 +894,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			u8DPLX ++;
 		}
 
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		{
+			u8DPLX = u8DPLX_MAX;
+		}
+
+#endif
 		u8Power_State_Timer = 10;
 		break;
 
@@ -899,6 +911,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			u8DPLX --;
 		}
 
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		{
+			u8DPLX = u8DPLX_MIN;
+		}
+
+#endif
 		u8Power_State_Timer = 10;
 		break;
 
@@ -913,10 +933,17 @@ void ApuOcpLevelMethod(UINT8 now_state)
 
 	if (u8DPLX == u8DPLX_MAX)
 	{
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin)
+				|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
+					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
+#else
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
 				&& IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin))
-				|| (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed)
+				|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
 					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
+#endif
 		{
 			/*
 			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch
@@ -944,7 +971,7 @@ void EnableAPUPowerStateUp(void)
 		return;
 	}
 
-	if (u8OCP_DPLX < u8OCP_DPLX_MAX)
+	if (u8OCP_DPLX < u8DPLX_MAX)
 	{
 		u8OCP_DPLX++;
 	}
@@ -976,7 +1003,7 @@ void EnableAPUPowerStateDown(void)
 			u8OCP_DPLX--;
 		}
 
-		if (u8DPLX < u8OCP_DPLX_MAX)
+		if (u8DPLX < u8DPLX_MAX)
 		{
 			DisableACAPUProcHot();
 		}
@@ -1116,35 +1143,35 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8DPLX_MAX = DPLX_MAX_PSTATE;
 		u8SYS_DPLX = 0;
 		u8SYS_DPLX_MIN = 0;
-		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8OTP_DPLX = 0;
 		u8OTP_DPLX_MIN = 0;
-		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8OCP_DPLX_MIN = 0;
 		u8OCP_DPLX = 0;
-		u8OCP_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8OCP_DPLX_MAX = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
 		u8BATLT_DPLX = 0;
 		u8BATLT_DPLX_MIN = 0;
-		u8BATLT_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8BATLT_DPLX_MAX = DPLX_MAX_PSTATE;
 #endif
 		break;
 
 	case ps_reload:
 		u8SYS_DPLX = 0;
 		u8SYS_DPLX_MIN = 0;
-		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 
 	case ps_clear:
 		u8OTP_DPLX = 0;
 		u8OTP_DPLX_MIN = 0;
-		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8OTP_DPLX_MAX = DPLX_MAX_PSTATE;
 #if (HP_BLTE_BEHAVIOR)
 		u8BATLT_DPLX = 0;
 		u8BATLT_DPLX_MIN = 0;
-		u8BATLT_DPLX_MAX = 0;
+		//		u8BATLT_DPLX_MAX = 0;
 #endif
 		u8DPLX = 0;
 		break;
@@ -1152,14 +1179,14 @@ void ApuSetPowerState(UINT8 pwr_state)
 	case ps_adp_light:
 		u8SYS_DPLX = 4;
 		u8SYS_DPLX_MIN = 4;
-		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 
 	case ps_balance :
 		u8SYS_DPLX = 1;
 		u8SYS_DPLX_MIN = 1;
-		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 	}

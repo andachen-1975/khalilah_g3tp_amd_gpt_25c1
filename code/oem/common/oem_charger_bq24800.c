@@ -499,7 +499,7 @@ void DisableCharger(void)		// [CHECKED]
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;
 	u16SBC_Charge_Voltage = 0;
-	u16SBC_Input_Current = u16SBC_InCurr;
+//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -642,7 +642,22 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (u16PD_SysCurrent)
 				{
-					u16SBC_PHOT_OPTION0 = 0x0A54;		// NEED TO CHECK WITH POWER TEAM 0618
+					if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))			/* 65W~89W	*/
+					{
+						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
+					}
+					else if ((u16PD_SysWatt >= (90*2)) && (u16PD_SysWatt < (100*2)))	/* 90W~99W	*/
+					{
+						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_90W;
+					}
+					else if (u16PD_SysWatt >= (100*2))									/* 100W~	*/
+					{
+						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_100W;
+					}
+					else
+					{
+						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
+					}
 				}
 				else
 				{
