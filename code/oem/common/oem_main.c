@@ -1356,6 +1356,8 @@ void ECAutoMation(void)		// NEED TO CHECK
 	{
 		if (IS_MASK_SET(u8EC_PSW, ec_automation))
 		{
+			SET_MASK(u8LID_WAKE_Debug,lid_wake_auto);
+
 			if ((--u8AUTOMATION_RESUME) == 0)
 			{
 				CLEAR_MASK(u8EC_PSW, ec_automation);
@@ -1368,6 +1370,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 #endif
 				   )
 				{
+					SET_MASK(u8LID_WAKE_Debug,lid_wake_close);
 					return;
 				}
 
@@ -1395,12 +1398,15 @@ void ECAutoMation(void)		// NEED TO CHECK
 					{
 						u8BAT_LOW_LED_Time = 0x0F;
 					}
+
+					SET_MASK(u8LID_WAKE_Debug,lid_wake_bat_lo);
 				}
 				else
 				{
 					if (IS_MASK_SET(u8PowerSeq_Flag, PCH_Power_On))
 					{
 						PulseSBPowerButton(T_MS_WAKE);
+						SET_MASK(u8LID_WAKE_Debug,lid_wake_pwrsw);
 					}
 					else
 					{
@@ -1411,11 +1417,13 @@ void ECAutoMation(void)		// NEED TO CHECK
 							if ((u8BAT1_RSOC > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 							{
 								Oem_TriggerS5S0();
+								SET_MASK(u8LID_WAKE_Debug,lid_wake_pwrseq);
 							}
 						}
 						else
 						{
 							Oem_TriggerS5S0();
+							SET_MASK(u8LID_WAKE_Debug,lid_wake_pwrseq);
 						}
 					}
 

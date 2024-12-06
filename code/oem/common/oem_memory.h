@@ -1310,8 +1310,8 @@ typedef struct _BAT_Type_Data
 
 #if (BAT_CSP_SUPPORT)               /* Cell Swelling Prevention */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-	#define u8BAT1_CSP_STA              ECMEM_U8(ECRAM+0xC5)  /* for BIOS get battery CSP status */
-	#define BCU_BAT_CSP_ACTIVED         BIT7    /* 1: Active   0: not Active */
+	#define u8BAT1_CSP_STA          ECMEM_U8(ECRAM+0xC5)  /* for BIOS get battery CSP status */
+	#define BCU_BAT_CSP_ACTIVED     BIT7    /* 1: Active   0: not Active */
 	/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif
 
@@ -2264,6 +2264,17 @@ typedef struct _BAT_DATA_LAST
 	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB8)
 	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB9)
 #endif
+
+#define u8LID_WAKE_Debug			ECMEM_U8(OEMRAM7+0xBA)
+#define lid_wake_enable				BIT0
+#define lid_wake_driver				BIT1
+#define lid_wake_on					BIT2
+#define lid_wake_auto				BIT3
+#define lid_wake_close				BIT4
+#define lid_wake_bat_lo				BIT5
+#define lid_wake_pwrsw				BIT6
+#define lid_wake_pwrseq				BIT7
+
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
 #define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM7+0xC0)
 #define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM7+0xC1)
