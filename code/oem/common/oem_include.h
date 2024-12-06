@@ -102,6 +102,7 @@
 #include "oem_hp_ogh.h"
 #include "oem_powerlimit.h"
 #include "oem_max6958.h"
+#include "oem_sw_watchdog.h"
 #if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 	#include "ti_tfu.h"
 #endif

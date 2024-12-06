@@ -3812,41 +3812,6 @@ void PulsePCI_SERR(void)
 	PCI_SERR_Ctrl() = INPUT;
 }
 
-void ResetSystem(void)		// [CHECKED]
-{
-	ShutdownCauseFIFO(0x06);
-	Oem_DoTriggerS0S5(SC_WDTReset, TurnOffRVCC);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	u8EC_Auto_Power_On = 1;
-}
-
-/*
- * SystemWatchdogTimer at 100ms timer
- * To monitor the system watchdog timer and restart system.
- */
-void SystemWatchdogTimer(void)		// [CHECKED]
-{
-	/* software watchdog for system power up */
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u8WDT_100MS == 0))
-	{
-		u8WDT_100MS = 0;
-	}
-	else
-	{
-		/* power up again to work around for system hangup */
-		if (((--u8WDT_100MS) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
-		{
-			ResetSystem();
-		}
-	}
-}
-
-
-
 // into hibernation first before Thermistor shutdown
 #if (THERMISTER_S4_SUPPORT)
 /*
