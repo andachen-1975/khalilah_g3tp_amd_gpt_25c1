@@ -942,6 +942,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 	CheckDPTFdriver();
 	/* DPTF trip point send Qevent */
 	DoDptfIntEvent();
+#ifdef SUP_DDT_NOTIFY
+	ECNotifyDTT();
+#endif
 #endif
 #ifdef HP_CONNECTEDSTANDBY
 	/* exit MS hook */

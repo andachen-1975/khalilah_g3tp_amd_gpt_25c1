@@ -2605,7 +2605,10 @@ void DoDptfIntEvent(void)		// [CHECKED]
 	 *         Send interrupt;
 	 *    }
 	 */
-	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
+	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en)
+			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
+			&& (!u8HOST_CS_FLAG)
+	   )
 	{
 #if (IR_SENSOR_SUPPORT)
 
@@ -2625,8 +2628,78 @@ void DoDptfIntEvent(void)		// [CHECKED]
 			SET_MASK(u8HP_WMI0, sensor_act2);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
+
+#if 1 // Polling DPTF alive status
+
+		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
+		{
+			u8DFTP_AliveTimer++;
+
+			if (u8DFTP_AliveTimer >= 60)
+			{
+				u8DFTP_AliveTimer = 0;
+				ECQEvent(Q_DPTF_Alive_event, SCIMODE_NORMAL); // QF3
+			}
+		}
+
+#endif
 	}
 }
+
+void ECNotifyDTT(void)
+{
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) && (u8SMART_ADAPTER_STATUS != ADP_WMI_Regular))
+	{
+		SET_MASK(u8DTTStatus, DTT_AdaterSmallThan65W);
+	}
+	else
+	{
+		CLEAR_MASK(u8DTTStatus, DTT_AdaterSmallThan65W);
+	}
+
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))	// AC plug in
+	{
+		if (IS_MASK_SET(u8THERMAL_MODE, performance_mode))
+		{
+			if (u8BAT1_RSOC < HP_DTT_RSOC_20)
+			{
+				// u8DTTStatus = 13;		// bit0 set
+				SET_MASK(u8DTTStatus, HP_DTT_RSOC_Small_20);
+			}
+			else if (u8BAT1_RSOC > HP_DTT_RSOC_25)
+			{
+				// u8DTTStatus = 12;		// bit0 clear
+				CLEAR_MASK(u8DTTStatus, HP_DTT_RSOC_Small_20);
+			}
+			else
+			{
+			}
+		}
+	}
+	else										// DC mode
+	{
+		if (u8BAT1_RSOC < HP_DTT_RSOC_20)
+		{
+			// u8DTTStatus = 13;
+			SET_MASK(u8DTTStatus, HP_DTT_RSOC_Small_20);
+		}
+		else if (u8BAT1_RSOC > HP_DTT_RSOC_25)
+		{
+			// u8DTTStatus = 12;
+			CLEAR_MASK(u8DTTStatus, HP_DTT_RSOC_Small_20);
+		}
+		else
+		{
+		}
+	}
+
+	if (u8DTTStatus != u8DTTStatusBack)
+	{
+		u8DTTStatusBack = u8DTTStatus;
+		ECQEvent(Q_ChangeDTT, SCIMODE_NORMAL);
+	}
+}
+
 #endif
 /*
  * End

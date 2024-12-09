@@ -47,6 +47,7 @@
 
 #define Q_UPDATE_FCC                0x2A        /* Update FCC */
 #define Q_BATTERY_LOW               0x2E        /* Note OS battery low */
+#define Q_ChangeDTT                 0x2F
 
 #define Q_BT_ON                     0x30        /* Bluetooth on/off qevent */
 #define Q_WLAN_ON                   0x31        /* WLAN on/off qevent */
@@ -123,7 +124,7 @@
 
 #define Q_DPTF_EVENT             	0xF1        // DPTF trip point up event
 #define Q_BTP_EVENT                 0xF2        // BTP notify BIOS
-
+#define Q_DPTF_Alive_event			0xF3		// DPTF(DTT) alive event
 
 extern void Hook_62PortDebug(void);
 extern void Hook_66PortDebug(void);

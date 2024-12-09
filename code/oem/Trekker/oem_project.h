@@ -566,6 +566,8 @@
 // DPTF
 //-----------------------------------------------------------------------------
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
+//#define SUP_DDT_NOTIFY
+
 
 //-----------------------------------------------------------------------------
 // Mailbox (back door)
@@ -858,10 +860,11 @@
 #define EC_ACPI_DEBUG               FALSE
 #define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
-//------------------------------------------------------------
-// Debug Message function
-//------------------------------------------------------------
-
+//-----------------------------------------------------------------------------
+// Smart Thermal protection define
+//-----------------------------------------------------------------------------
+#define HP_DTT_RSOC_25          25              // uint: %
+#define HP_DTT_RSOC_20          20              // uint: %
 
 /*
  * Battery Charger IC
@@ -898,6 +901,12 @@
 	//------ 2 Cell Battery -------------------
 	#define SUP_2S_Battery
 #endif
+
+//------------------------------------------------------------
+// Debug Message function
+//------------------------------------------------------------
+
+
 
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H

@@ -777,6 +777,12 @@
 #define EC_ACPI_DEBUG               FALSE
 #define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
+//-----------------------------------------------------------------------------
+// Smart Thermal protection define
+//-----------------------------------------------------------------------------
+#define HP_DTT_RSOC_25          25              // uint: %
+#define HP_DTT_RSOC_20          20              // uint: %
+
 //------------------------------------------------------------
 // Debug Message function
 //------------------------------------------------------------

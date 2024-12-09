@@ -1242,7 +1242,11 @@ typedef struct _BAT_Type_Data
 //#define EC_VGAResetOk   			BIT6	// 1: reset ok
 //#define EC_M93_STRP     			BIT7	// 0: M93
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x03AC */
+#define u8DTTStatus					ECMEM_U8(ECRAM+0xAC)
+#define HP_DTT_RSOC_Small_20    BIT0
+
+#define DTT_AdaterSmallThan65W  BIT7
+
 #define u8SMART_ADAPTER_STATUS  	ECMEM_U8(ECRAM+0xAD)
 #define u8BIOS_KBLED_TIMEOUT 		ECMEM_U8(ECRAM+0xAE)
 
@@ -4004,7 +4008,10 @@ typedef struct _PD_I2C_DATA_BUF
 #define PD_I2C_Read_Buffer     		uPD_I2C_Data.u8Read_Buf
 #define PD_I2C_Write_Buffer     	uPD_I2C_Data.u8Write_Buf
 
-/* Free 0x1184 ~ 0x1187 */
+//#define u8DTTStatus				ECMEM_U8(OEMRAM11+0x85)
+#define u8DTTStatusBack			ECMEM_U8(OEMRAM11+0x84)
+#define u8DFTP_AliveTimer		ECMEM_U8(OEMRAM11+0x85)
+/* Free 0x1185 ~ 0x1187 */
 
 /* ### 0x1188:0x11AF ###
  * IO Expender Location
