@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				3
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -89,7 +89,7 @@
 
 //------ HDMI retimer update --------------
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-	#define HDMI_Retimer_FW_UPDATE
+	//#define HDMI_Retimer_FW_UPDATE
 #endif
 
 #define SUP_FA_PLX_CHANGE
