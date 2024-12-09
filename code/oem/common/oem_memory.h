@@ -1852,6 +1852,10 @@ typedef struct _EVT_DEB_Data
 #define u8ThmSensorInitIndex_2		ECMEM_U8(OEMRAM4+0xD6)
 #define u8Thermal_Id_Last           ECMEM_U8(OEMRAM4+0xD7)
 
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA)||(PROJECT_PLATFORM == ENVY_RPL)
+	#define u8Thm_Shutdown_Cnt			ECMEM_U8(OEMRAM4+0xD8)
+	#define u8Thm_Shutdown_Temp			ECMEM_U8(OEMRAM4+0xD9)
+#endif
 /* Free 0x04D8 ~ 0x04D9 */
 
 #define u16SBC_InCurr    	    	ECMEM_U16(OEMRAM4+0xDA)	/* (app) Charger Input Current */

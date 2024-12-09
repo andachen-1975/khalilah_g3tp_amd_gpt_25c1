@@ -121,9 +121,9 @@ UINT16 SetupHwVcLimit(void)
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	return 0x0198;	// 75
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
-	return 0x0115;	// 90
+	return 0x0156;	// 82
 #elif (PROJECT_PLATFORM == ENVY_RPL)
-	return 0x0115;	// 90
+	return 0x0156;	// 82
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	return 0x008B;	// 115
 #else //if (PROJECT_PLATFORM == ENVY_RPL_14)

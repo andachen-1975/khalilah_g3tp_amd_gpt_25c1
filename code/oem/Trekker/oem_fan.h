@@ -56,8 +56,8 @@
 	#define Fan_FlashBIOS_RPM1_DIS	30
 	#define Fan_FlashBIOS_RPM2_DIS	26
 #else	//(PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14)
-	#define Fan_FlashBIOS_RPM1_UMA	34
-	#define Fan_FlashBIOS_RPM2_UMA	31
+	#define Fan_FlashBIOS_RPM1_UMA	30
+	#define Fan_FlashBIOS_RPM2_UMA	26
 #endif
 
 /*
