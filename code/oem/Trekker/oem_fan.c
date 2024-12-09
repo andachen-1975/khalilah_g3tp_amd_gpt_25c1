@@ -1996,6 +1996,16 @@ void CheckFanError(void)		// [CHECKED]
 		CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
 	}
 
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		CLEAR_MASK(u8Fan_Status, Fan2_Stall);
+		CLEAR_MASK(u8Fan_Status, Fan2_Not_Reach_Target_Speed);
+	}
+
+#endif //(PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
 	/* Check if fan is supposed to be running but has stalled */
 	if (((u16Target_RPM1 != 0) || (u16Target_RPM2 != 0)) && (u8Fan_Status != 0))
 	{

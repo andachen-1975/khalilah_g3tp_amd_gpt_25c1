@@ -504,7 +504,7 @@
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
 
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
+	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #endif
