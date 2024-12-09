@@ -503,7 +503,7 @@
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
 
-#if (PROJECT_PLATFORM == ENVY_ARL_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
 #else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
@@ -677,15 +677,25 @@
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
-	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+
+	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14))
+		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
+		#define Prj_Redriver_Type			0x01
+		#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+		#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#else //((PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL))
+		#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+		#define Prj_Redriver_Type			0x00
+		#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+		#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#endif
+
 	#if ((PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_RPL_14))
 		#define Prj_Unify_Palt				0x02		// RPL / ADL
-	#else //(PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL) || (PROJECT_PLATFORM==ENVY_ARL_14)
+	#else //(PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
 		#define Prj_Unify_Palt				0x01		// ARL / MTL
 	#endif
-	#define Prj_Redriver_Type			0x00
-	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
-	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
