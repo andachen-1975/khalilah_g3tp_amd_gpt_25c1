@@ -495,13 +495,13 @@ void Error_PollVGA(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 void GpuSetDeviceState(void)
 {
-	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
+			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
+			&& IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode))
 	{
-		/* system in AC mode */
-		if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
-				&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
-				&& IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode))
+		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 		{
+			/* system in AC mode */
 			if (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
 			{
 				/* GPU Dx Control by HP OGH */
@@ -525,59 +525,63 @@ void GpuSetDeviceState(void)
 					u8EC_GPU_DX_STATE = 0xD2;
 					break;
 
+				//case 4 :
+				//	u8EC_GPU_DX_STATE = 0xD3;
+				//	break;
+
+				//case 5 :
+				//case 6 :
+				//	u8EC_GPU_DX_STATE = 0xD5;
+				//	break;
+
 				default:
 					break;
 				}
 			}
-
-			if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
-					&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
-			{
-				/* send event to BIOS throttling VGA STATE */
-				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
-			}
-		}
-
-		if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
-				&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
-		{
-			/* send event to BIOS throttling VGA STATE */
-			ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
-		}
-	}
-
-#ifndef NV_TSP_SUPPORT
-	/*
-	 * [Khalilah] NV GPU use TSP function to protect system in DC mode
-	 * BIOS/EC not use D notify to control GPU working mode
-	 */
-	else
-	{
-		/* system in DC mode */
-		if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
-		{
-			/* NV DBDC is enable */
-			u8EC_GPU_DX_STATE = 0xD1;
 		}
 		else
 		{
-			/* GPU Dx Control by EC */
-			switch (u8DPLX)
+			/* system in DC mode */
+			if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
 			{
-			case 0 :
+				/* NV DBDC is enable */
 				u8EC_GPU_DX_STATE = 0xD1;
-				break;
-
-			default:
-
-				/* Disable DB 2.0 */
-				if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+			}
+			else
+			{
+				/* GPU Dx Control by EC */
+				switch (u8DPLX)
 				{
-					SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
-					ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
-				}
+				case 0 :
+					//				case 1 :
+					//				case 2 :
+					u8EC_GPU_DX_STATE = 0xD1;
+					break;
 
-				break;
+				//				case 3 :
+				//					u8EC_GPU_DX_STATE = 0xD3;
+				//					break;
+
+				//				case 4 :
+				//					u8EC_GPU_DX_STATE = 0xD4;
+				//					break;
+
+				//				case 5 :
+				//				case 6 :
+				//					u8EC_GPU_DX_STATE = 0xD5;
+				//					break;
+
+				default:
+
+					/* Disable DB 2.0 */
+					if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+					{
+						SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
+						ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+					}
+
+					break;
+				}
 			}
 		}
 
@@ -588,8 +592,6 @@ void GpuSetDeviceState(void)
 			ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
 		}
 	}
-
-#endif
 }
 
 #else
@@ -693,35 +695,29 @@ void SetupGPUDxState(void)
 #endif // (SEPARATE_POWER_LIMIT)
 void OGH_GPUDxState(void)
 {
-#ifdef NV_TSP_SUPPORT
-
-	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
-#endif
+	if (SystemIsS0)
 	{
-		if (SystemIsS0)
+		if (IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
-			if (IS_MASK_SET(u8SYS_MISC1, acpi_os))
+			if (u8BIOS_OGH_GPU_DX_STATE != u8OGH_GPU_DX_STATE)
 			{
-				if (u8BIOS_OGH_GPU_DX_STATE != u8OGH_GPU_DX_STATE)
+				if (u8OGH_GPU_DX_STATE >= u8BIOS_GPU_DX_STATE)
 				{
-					if (u8OGH_GPU_DX_STATE >= u8BIOS_GPU_DX_STATE)
-					{
-						/* send event to BIOS throttling VGA STATE */
-						ECQEvent(Q_OGH_VGA_DSTATE, SCIMODE_NORMAL);
-					}
-					else
-					{
-						/* assume OMCC had set done */
-						u8BIOS_OGH_GPU_DX_STATE = u8OGH_GPU_DX_STATE;
-					}
+					/* send event to BIOS throttling VGA STATE */
+					ECQEvent(Q_OGH_VGA_DSTATE, SCIMODE_NORMAL);
+				}
+				else
+				{
+					/* assume OMCC had set done */
+					u8BIOS_OGH_GPU_DX_STATE = u8OGH_GPU_DX_STATE;
 				}
 			}
 		}
-		else
-		{
-			u8OGH_GPU_DX_STATE = 0xD1;
-			u8BIOS_OGH_GPU_DX_STATE = 0xD1;
-		}
+	}
+	else
+	{
+		u8OGH_GPU_DX_STATE = 0xD1;
+		u8BIOS_OGH_GPU_DX_STATE = 0xD1;
 	}
 }
 
