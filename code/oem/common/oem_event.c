@@ -1547,8 +1547,6 @@ void LID_Open(void)
 			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)		// MPM unlock
 			&& IS_MASK_CLEAR(u8SYSTEM_FLAG3,HP_BCU_ignoreResume))	// BCU ignore
 	{
-		SET_MASK(u8LID_WAKE_Debug,lid_wake_enable);
-
 		// When ��HP system power state notification�� driver is not presented in DM or working improperly.
 		// BIOS cannot receive power state notification from driver,
 		// then the system would resume from both of S4 and S5 automatically when lid is opened.
@@ -1556,13 +1554,11 @@ void LID_Open(void)
 				&& IS_MASK_CLEAR(u8SYSTEM_STATUS,LID_auto_Resume_Notify))
 		{
 			// do nothing.
-			SET_MASK(u8LID_WAKE_Debug,lid_wake_driver);
 		}
 		else
 		{
 			CLEAR_MASK(u8SYSTEM_STATUS,LID_auto_Resume_Notify);
 			SET_MASK(u8EC_PSW, ec_automation);
-			SET_MASK(u8LID_WAKE_Debug,lid_wake_on);
 			u8AUTOMATION_RESUME = 1;
 		}
 	}
