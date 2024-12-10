@@ -1421,7 +1421,7 @@ void NormalChargeBattery(void)
 #else
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 #endif
-	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -1492,7 +1492,7 @@ void PreChargeBattery(void)
 #endif
 	u16SBC_Charge_Current = wTemp;
 	u16SBC_Charge_Voltage = u16BAT1_CV;
-	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
