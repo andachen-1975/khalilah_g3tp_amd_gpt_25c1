@@ -2988,7 +2988,33 @@ typedef struct _EC_Rom_Data
 #define u8learn_mode_DEBUG2			ECMEM_U8(OEMRAMA+0xD3)
 
 
-/* Free 0x0AED ~ 0x0AF7 */
+/* Free 0x0AD4 ~ 0x0ADF */
+
+
+#define RTVCore_VER_before_ID1		ECMEM_U8(OEMRAMA+0xE0)
+#define RTVCore_VER_before_ID2		ECMEM_U8(OEMRAMA+0xE1)
+#define RTVCore_Ver_after_Project	ECMEM_U8(OEMRAMA+0xE2)
+#define RTVCore_Ver_after_Table		ECMEM_U8(OEMRAMA+0xE3)
+#define RTVCore_CMD					ECMEM_U8(OEMRAMA+0xE4)
+#define RTVCore_Retry				ECMEM_U8(OEMRAMA+0xE5)
+#define RTVCore_DATA        		ECMEM_PU8(OEMRAMA+0xE6) /* [0xE6:0xE7] - RTVCore_DATA[2] */
+#define RTVCore_STEP				ECMEM_U8(OEMRAMA+0xE8)
+#define RTVCore_Fail_Cnt			ECMEM_U8(OEMRAMA+0xE9)
+#define RTVcore_SMBusAddr			ECMEM_U8(OEMRAMA+0xEA)
+#define RTVcore_ProduceID			ECMEM_U8(OEMRAMA+0xEB)
+#define RTVcore_RevisionID			ECMEM_U8(OEMRAMA+0xEC)
+#define RTVcore_I2CFWVersion		ECMEM_U8(OEMRAMA+0xED)
+#define RTVcore_NVM_Status_RegEC	ECMEM_U8(OEMRAMA+0xEE)
+#define RTVCode_MISC1				ECMEM_U8(OEMRAMA+0xEF)
+#define REVCore_Match 					BIT0
+#define REVCore_Update_Done				BIT1
+#define REVCore_Update_Failed			BIT2
+#define REVCore_Verify_Request			BIT3
+#define REVCore_I2C_Error				BIT4
+#define REVCore_CheckVer				BIT5
+#define REVCore_Update_Force			BIT6
+#define REVCore_Update_Start			BIT7
+/* Free 0x0AF0 ~ 0x0AF7 */
 
 /* ### 0x0AF8 ~ 0x0AFF ###
  * Display Debug Control  Variable

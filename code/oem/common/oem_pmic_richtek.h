@@ -15,7 +15,8 @@
 #define OEM_PMIC_RICHTEK_H
 
 
-#define RTVcore_SMBusCh		SMbusCh1
+
+#define RTVcore_SMBusCh				SMbusCh1
 #define RTVcore3634_03_SMBusAddr	0x40
 #define RTVcore3634_05_SMBusAddr	0x40 //0x42
 
@@ -78,19 +79,22 @@
 #define RTVCore_P82_VERSION_TABLE	0x71
 #define RTVCore_P82_CRC8			0x7E
 
-#define RTVCore_CRC8_CJ_Value		0xF8
+//#define RTVCore_CRC8_CJ_Value		0xF8
 #define RTVCore_CRC8_CE_Value		0x6A
 
 typedef struct RTVcore_updatestruct
 {
-	BYTE	cmd;
-	BYTE	Var;
+	UINT8	cmd;
+	UINT8	Var;
 } RTVCore_update;
 //=======================================
 // For MPS issue
 //=======================================
 extern void RTVCore_Handler(void);
 //========================================
+
+
+
 
 
 #endif /* OEM_PMIC_RICHTEK_H */

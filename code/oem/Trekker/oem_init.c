@@ -494,6 +494,25 @@ void OemFWInitialize(void)
 #ifdef SUP_FN_AUTO
 	SET_MASK(u8SYS_MISC1, fn_switch_auto + action_key_en);
 #endif
+#if (PMIC_FW_UPDATE_RICHTEK)
+
+	// 1.Pressing 10 sec power button
+	// 2.Flash EC ROM
+	// 3.EC cold boot
+	if ((u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+			||(u8SHUTDOWN_CAUSE == SC_ExtWatchDog)
+			||(u8SHUTDOWN_CAUSE == SC_ECColdBoot))
+	{
+#if (SMT_M1EC)	// it's need to check update.
+		//REVCore_Update_Start = 1;
+#else
+		// Just read vcore version
+		//REVCore_CheckVer = 1;
+		SET_MASK(RTVCode_MISC1, REVCore_Update_Start);
+#endif
+	}
+
+#endif	// RTVcore_FW_update
 }
 
 /*

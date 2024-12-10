@@ -942,6 +942,11 @@
 	#define SSD_PLN_OFF()       GPCRH7=INPUT                                /* SSD_PLN	*/
 #endif
 
+#if (PMIC_FW_UPDATE_RICHTEK)
+	#define RTK_VR_FW_ON()		SET_MASK(GPDRF,BIT(5))			/* unLock	*/
+	#define RTK_VR_FW_OFF()		CLEAR_MASK(GPDRF,BIT(5))        /* Lock		*/
+#endif
+
 #if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()		SET_MASK(GPDRJ,BIT(1))			/* 80CLK HI	*/
 	#define P80_CLK_LO()        CLEAR_MASK(GPDRJ,BIT(1))        /* 80CLK LO	*/
