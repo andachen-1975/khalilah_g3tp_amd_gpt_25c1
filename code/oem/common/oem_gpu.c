@@ -525,20 +525,20 @@ void GpuSetDeviceState(void)
 					u8EC_GPU_DX_STATE = 0xD2;
 					break;
 
-				//case 4 :
-				//	u8EC_GPU_DX_STATE = 0xD3;
-				//	break;
-
-				//case 5 :
-				//case 6 :
-				//	u8EC_GPU_DX_STATE = 0xD5;
-				//	break;
-
 				default:
 					break;
 				}
 			}
+
+			if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
+					&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
+			{
+				/* send event to BIOS throttling VGA STATE */
+				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+			}
 		}
+
+#ifndef NV_TSP_SUPPORT
 		else
 		{
 			/* system in DC mode */
@@ -558,19 +558,6 @@ void GpuSetDeviceState(void)
 					u8EC_GPU_DX_STATE = 0xD1;
 					break;
 
-				//				case 3 :
-				//					u8EC_GPU_DX_STATE = 0xD3;
-				//					break;
-
-				//				case 4 :
-				//					u8EC_GPU_DX_STATE = 0xD4;
-				//					break;
-
-				//				case 5 :
-				//				case 6 :
-				//					u8EC_GPU_DX_STATE = 0xD5;
-				//					break;
-
 				default:
 
 					/* Disable DB 2.0 */
@@ -583,14 +570,16 @@ void GpuSetDeviceState(void)
 					break;
 				}
 			}
+
+			if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
+					&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
+			{
+				/* send event to BIOS throttling VGA STATE */
+				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+			}
 		}
 
-		if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
-				&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
-		{
-			/* send event to BIOS throttling VGA STATE */
-			ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
-		}
+#endif
 	}
 }
 
@@ -701,6 +690,8 @@ void OGH_GPUDxState(void)
 		{
 			if (u8BIOS_OGH_GPU_DX_STATE != u8OGH_GPU_DX_STATE)
 			{
+				SET_MASK(u8GPU_Event,hp_ogh_gpu_dx);
+
 				if (u8OGH_GPU_DX_STATE >= u8BIOS_GPU_DX_STATE)
 				{
 					/* send event to BIOS throttling VGA STATE */

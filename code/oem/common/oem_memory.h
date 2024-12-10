@@ -557,6 +557,7 @@ extern UINT8 *Tmp_XPntr1;
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8GPU_Event	    			ECMEM_U8(OEMRAM2+0x90)
 #define need_send_Q46       		BIT2  	/* 1: */
+#define hp_ogh_gpu_dx				BIT4	/* 1: HP OGH write GPU DX to EC */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #if 0
