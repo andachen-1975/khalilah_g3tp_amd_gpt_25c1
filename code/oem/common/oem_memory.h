@@ -786,6 +786,7 @@ typedef struct _ACPI_EC_SMBUS
 #define PD_Pwr_Path_Disable			BIT4	///* 0: PD CCGx power path is enable ; 1: PD CCGx power path is disable. */
 #define thm_iec_62368               BIT5    /* 1: thermal temp over 62368 trig point!! */
 #define fan_override				BIT6	/* 1: thermal 62368 protect level #1 */
+#define mailbox_ram_write_en		BIT7	/* 1: enable write ec gloabl memory */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

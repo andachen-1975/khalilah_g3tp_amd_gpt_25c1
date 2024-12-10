@@ -402,16 +402,21 @@ void HandleMailBox(void)
 
 	case MBox_Cmd81_WrByte:
 #if (MAILBOX_WR_ECRAM)
-		if (bMBox_ECRam_HAddr==0x03)
+		if ((bMBox_ECRam_HAddr == 0x03) || IS_MASK_SET(u8SYS_MISC6,mailbox_ram_write_en))
 		{
-			/* only support EC space 0x300 */
 			Tmp_XPntr=(UINT8 *)(EC_RAMBase+(bMBox_ECRam_HAddr<<8)+bMBox_ECRam_LAddr);
 			*Tmp_XPntr=bMBox_ECRam_Data1;
-#if (MAILBOX_HOOK_SUPPORT)
-			Hook_MBoxWriteECRamCmd(Tmp_XPntr);
-#endif
 		}
 
+#if (MAILBOX_HOOK_SUPPORT)
+
+		if (bMBox_ECRam_HAddr == 0x03)
+		{
+			/* only support EC space 0x300 */
+			Hook_MBoxWriteECRamCmd(Tmp_XPntr);
+		}
+
+#endif
 #endif
 		break;
 
