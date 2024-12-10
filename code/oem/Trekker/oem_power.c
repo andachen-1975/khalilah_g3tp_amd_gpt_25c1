@@ -1995,7 +1995,10 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+	/* clear lid open wake S4 debug flag */
 	u8LID_WAKE_Debug = 0;
+	/* clear OGH write GPU Dx state debug flag */
+	CLEAR_MASK(u8GPU_Event,hp_ogh_gpu_dx);
 
 	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 	{

@@ -959,6 +959,7 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 	}
 
 #if (PLATFORM_ID == AMD_PLATFORM)
+#ifndef NV_TSP_SUPPORT
 
 	/* setup P-state follow battery capacity */
 	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
@@ -998,6 +999,7 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 		}
 	}
 
+#endif
 #endif
 }
 

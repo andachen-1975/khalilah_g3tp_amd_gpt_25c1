@@ -538,11 +538,7 @@ void GpuSetDeviceState(void)
 			}
 		}
 
-#if ((PROJECT_PLATFORM != OMEN_G3TP) || (PROJECT_PLATFORM != OMEN_G3V))
-		/*
-		 * [Khalilah] NV GPU use TSP function to protect system in DC mode
-		 * BIOS/EC not use D notify to control GPU working mode
-		 */
+#ifndef NV_TSP_SUPPORT
 		else
 		{
 			/* system in DC mode */
@@ -692,6 +688,8 @@ void OGH_GPUDxState(void)
 		{
 			if (u8BIOS_OGH_GPU_DX_STATE != u8OGH_GPU_DX_STATE)
 			{
+				SET_MASK(u8GPU_Event,hp_ogh_gpu_dx);
+
 				if (u8OGH_GPU_DX_STATE >= u8BIOS_GPU_DX_STATE)
 				{
 					/* send event to BIOS throttling VGA STATE */

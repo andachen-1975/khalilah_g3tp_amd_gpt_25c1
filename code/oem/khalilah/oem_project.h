@@ -337,7 +337,7 @@
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
-#define G3TP_SI_GPIO				TRUE
+#define G3TP_SI_GPIO				FALSE
 
 
 /*
@@ -432,7 +432,7 @@
 
 #define nVidia_PPAB_Support 		TRUE
 #define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
-
+#define NV_TSP_SUPPORT
 //-----------------------------------------------------------------------------
 // Fan & Thermal
 //-----------------------------------------------------------------------------
