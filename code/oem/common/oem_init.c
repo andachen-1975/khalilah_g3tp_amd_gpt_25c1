@@ -680,6 +680,9 @@ void InitOemVariable(void)
 	/* default set Fan 2 Max RPM = 60 * 100 = 6000 */
 	u8Fan2_Max_Speed = 60;
 	ReloadBramSetting();
+#ifdef WA_BIOS_WATCHDOG
+	u8BIOS_WD_TIMES = 0;
+#endif
 	/* Default use thermistor trip to load to fan table */
 	u8Thermal_Id = Use_Thermistor;
 	InitThermalTable1();

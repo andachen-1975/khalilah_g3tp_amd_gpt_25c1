@@ -189,7 +189,7 @@ extern UINT8 *Tmp_XPntr1;
 //#define u16Power_On_WDT         	ECMEM_U16(OEMRAM2+0x22)
 //#define u16IMVP_PWRGD_Timer     	ECMEM_U16(OEMRAM2+0x24)
 /* Free 0x0221 ~ 0x022F */
-
+#define u16BIOS_WD_TIMER			ECMEM_U16(OEMRAM2+0x28)
 
 /* ### 0x0230:0x023F ###
  * ADC variable location
@@ -774,7 +774,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8WMI_PL1_R					ECMEM_U8(ECRAM+0x3A)	///* */
 #define u8WMI_PL2_R					ECMEM_U8(ECRAM+0x3B) 	///* */
 #define u8WMI_PL4_R					ECMEM_U8(ECRAM+0x3C)	///* */
-/* Free 0x033D */
+#define u8BIOS_WD_TIMES				ECMEM_U8(ECRAM+0x3D)	/* The counter of BIOS watchdog */
 #define u8SYS_USB_MODE				ECMEM_U8(ECRAM+0x3E)	/* USB Charger Mode from SETUP Menu */
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -1059,7 +1059,8 @@ typedef struct _BAT_Type_Data
 /* Free 0x0389 */
 
 /* Free 0x038B */
-#define u8BAT1_PSR           		ECMEM_U8(ECRAM+0x8C)  /* _PSR */
+#define u8BIOS_WATCHDOG				ECMEM_U8(ECRAM+0x8A)	/* BIOS Watchdog in M1 */
+#define u8BAT1_PSR           		ECMEM_U8(ECRAM+0x8C)  	/* _PSR */
 /* 0: Off-line
  * 1: On-line */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

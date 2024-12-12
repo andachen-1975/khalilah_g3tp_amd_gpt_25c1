@@ -27,6 +27,41 @@ void ResetSystem(void)		// [CHECKED]
 }
 
 /*
+ * Avid 24C1 MVR find warning message hang in BIOS POST. The warning message
+ * code in not in production BIOS. BIOS will add watchdog to restart system if
+ * find the warning message in M1 BIOS.
+ */
+#ifdef WA_BIOS_WATCHDOG
+void M1BiosWatchdog(void)
+{
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u16BIOS_WD_TIMER == 0))
+	{
+		u16BIOS_WD_TIMER = 0;
+
+		if (u8BIOS_WATCHDOG > 0)
+		{
+			u16BIOS_WD_TIMER = u8BIOS_WATCHDOG * 100;
+		}
+	}
+	else
+	{
+		if (u8BIOS_WATCHDOG == 0)
+		{
+			/* stop BIOS watchdog couning */
+			u16BIOS_WD_TIMER = 0;
+		}
+		else if (((--u16BIOS_WD_TIMER) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
+		{
+			u8BIOS_WATCHDOG = 0;
+			u16BIOS_WD_TIMER = 0;
+			u8BIOS_WD_TIMES ++;
+			ResetSystem();
+		}
+	}
+}
+#endif
+
+/*
  * SystemWatchdogTimer at 100ms timer
  * To monitor the system watchdog timer and restart system.
  */
@@ -45,5 +80,9 @@ void SystemWatchdogTimer(void)		// [CHECKED]
 			ResetSystem();
 		}
 	}
+
+#ifdef WA_BIOS_WATCHDOG
+	M1BiosWatchdog();
+#endif
 }
 
