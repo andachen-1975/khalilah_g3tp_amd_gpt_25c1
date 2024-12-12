@@ -41,8 +41,8 @@
 
 #define K_FAN1_OVERRIDE_SPEED		48
 #define K_FAN2_OVERRIDE_SPEED		51
-#define T_FAN_OVERRIDE_ON_TEMP		88
-#define T_FAN_OVERRIDE_OFF_TEMP		83
+#define T_FAN_OVERRIDE_ON_TEMP		82
+#define T_FAN_OVERRIDE_OFF_TEMP		78
 
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
@@ -57,11 +57,11 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_KR_GN21[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  18,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  70,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
-	{  86,  68,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
+	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
+	{   0,  99,  38,  35,  52,  49,  24,  21  }, // Level 2
+	{  70,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
+	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
 	{  89,  77,   0,  99,   0,  99,  29,  32  }, // Level 5
 	{  90,  85,   0,  99,   0,  99,  33,  35  }, // Level 6
 	{  92,  86,   0,  99,   0,  99,  36,  39  }, // Level 7
