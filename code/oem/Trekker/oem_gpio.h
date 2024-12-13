@@ -97,11 +97,7 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-			#define GCR19_INIT          (0x00|GPD2VS)
-		#else
-			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS|GPB6VS)
-		#endif
+		#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS|GPB6VS)
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -209,11 +205,7 @@
 	* BIT1     - GPE1 Input Voltage Selection
 	* BIT0     - Reserved
 	*/
-	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-		#define GPEVSR_INIT				0x00
-	#else
-		#define GPEVSR_INIT				(0x00)
-	#endif
+	#define GPEVSR_INIT				(0x00)
 
 	/* GPF Voltage Selection Register (GPFVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
@@ -252,11 +244,7 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-		#define GPHVSR_INIT				0x00
-	#else
-		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
-	#endif
+	#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
 
 	/* GPI Voltage Selection Register (GPIVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
@@ -328,11 +316,7 @@
  */
 
 #define PORTB_INIT      0x10            /* PORT DATA			*/
-#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define GPOTB_INIT		0x04            /* PORT GPO TYPE		*/
-#else
-	#define GPOTB_INIT		0x44            /* PORT GPO TYPE		*/
-#endif
+#define GPOTB_INIT		0x44            /* PORT GPO TYPE		*/
 
 #define PORTB0_CTRL     INPUT           /* 				*/
 #define PORTB1_CTRL     INPUT           /* LID_EC#				*/
@@ -359,12 +343,12 @@
  * GPC7(VDDQ_PG)		GPI			0			0			0
  */
 
-#define PORTC_INIT      0x01            /* PORT DATA 			*/
+#define PORTC_INIT      0x00            /* PORT DATA 			*/
 #define GPOTC_INIT		0x00        	/* PORT GPO TYPE 		*/
 
-#define PORTC0_CTRL     OUTPUT          /* EC_PRIM_EN				*/
-#define PORTC1_CTRL     INPUT           /* MBCLK1  (For GPIO Expender/80 Port Debug Card)	*/
-#define PORTC2_CTRL     INPUT           /* MBDATA1 (For GPIO Expender/80 Port Debug Card)	*/
+#define PORTC0_CTRL     OUTPUT          /* EC_PRIM_EN			*/
+#define PORTC1_CTRL     OUTPUT          /* CAM_WP#  			*/
+#define PORTC2_CTRL     INPUT           /* RSVD (For GPIO Expender/80 Port Debug Card)	*/
 #define PORTC3_CTRL     ALT             /* MY16 				*/
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
 #define PORTC5_CTRL     ALT             /* MY17 				*/
@@ -391,7 +375,6 @@
 
 #define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
 #define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
-
 #define PORTD2_CTRL     INPUT           /* ESPI_RESET# (It is necessary to check GCR_Init set to GPD2 if LPC is supported) */
 #define PORTD3_CTRL     INPUT           /* IMVP_PWRGD			*/
 #define PORTD4_CTRL     OUTPUT          /* EC_ME_UNLOCK			*/
@@ -420,7 +403,7 @@
 #define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
-#define PORTE3_CTRL     OUTPUT          /* 5V_DDR_EN			*/
+#define PORTE3_CTRL     INPUT           /* RSVD					*/
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     OUTPUT          /* 5VSTB_RST_EC			*/
@@ -445,7 +428,7 @@
 #define GPOTF_INIT		0x00            /* PORT GPO TYPE		*/
 
 #define PORTF0_CTRL     OUTPUT          /* EC_HRST				*/
-#define PORTF1_CTRL     OUTPUT          /* EN_5VDDR_USM			*/
+#define PORTF1_CTRL     INPUT           /* 5VSTB_PG				*/
 #define PORTF2_CTRL     ALT             /* MBCLK  (For Battery/Charger/CPU VCore/GPU VCore)	*/
 #define PORTF3_CTRL     ALT             /* MBDATA (For Battery/Charger/CPU VCore/GPU VCore)	*/
 #define PORTF4_CTRL     INPUT           /* DGPU_PROCHOT_EC#		*/
@@ -471,7 +454,7 @@
 #define PORTG_INIT      0x00            /* PORT DATA			*/
 #define GPOTG_INIT		0x00        	/* PORT GPO TYPE		*/
 
-#define PORTG0_CTRL     INPUT          	/* 			*/
+#define PORTG0_CTRL     INPUT          	/* RSVD			*/
 #define PORTG1_CTRL     OUTPUT          /* FN_LOCK_LED_EC		*/
 #define PORTG2_CTRL     OUTPUT          /* GPG2 				*/
 //#define PORTG3_CTRL   INPUT           /* N/A					*/
@@ -501,16 +484,10 @@
 #define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
-#define PORTH3_CTRL     OUTPUT          /* S05V_ON */
-#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define PORTH4_CTRL     OUTPUT          /* DSWROK_EC 			*/
-	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (3.3V/OD)	*/
-	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (3.3V/OD)	*/
-#else
-	#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
-	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
-	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
-#endif
+#define PORTH3_CTRL     INPUT           /* RSVD 				*/
+#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
+#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
+#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
 #define PORTH7_CTRL     INPUT           /* SSD_PLN#				*/
 
 /*-----------------------------------------------------------------------------
@@ -536,7 +513,7 @@
 #define PORTI1_CTRL     ALT             /* (ADC1) EC Board ID 2	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
 #define PORTI3_CTRL     ALT             /* (ADC3) BAT_I			*/
-#define PORTI4_CTRL     ALT             /* (ADC4) TM_ADC4		*/
+#define PORTI4_CTRL     INPUT           /*  RSVD (ADC4) TM_ADC4 */
 #define PORTI5_CTRL     ALT             /* (ADC5) TM_ADC5		*/
 #define PORTI6_CTRL     ALT             /* (ADC6) TM_ADC6		*/
 #define PORTI7_CTRL     ALT             /* (ADC7) SYS_I			*/
@@ -622,8 +599,8 @@
 #define RSMRST_CTRL             GPCRG6                      /* RSMRST# GPIO	*/
 #define IS_RSMRST_HI()          IS_MASK_SET(GPDRG,BIT(6))   /* RSMRST# is HI 	*/
 
-#define S5_ON()                 CLEAR_MASK(GPDRC,BIT(0)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
-#define S5_OFF()                SET_MASK(GPDRC,BIT(0)); CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
+#define S5_ON()                 GPCRC0=OUTPUT; SET_MASK(GPDRC,BIT(0)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
+#define S5_OFF()                GPCRC0=INPUT; CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
 #define S5_ON_CTRL              GPCRC0                      /* EC_PRIM_EN GPIO	*/
 
 #define DSW_ON_EN()
@@ -659,15 +636,9 @@
 	#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
 	#define IS_PCH_PROHOT_ON()  0                           /* H_PROCHOT#_EC */
 #else
-	#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-		#define PCH_PROCHOT_ON()    SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC HI	*/
-		#define PCH_PROCHOT_OFF()   CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
-		#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
-	#else
-		#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC HI	*/
-		#define PCH_PROCHOT_OFF()   SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC LO	*/
-		#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
-	#endif
+	#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC HI	*/
+	#define PCH_PROCHOT_OFF()   SET_MASK(GPDRB,BIT(6))      /* H_PROCHOT#_EC LO	*/
+	#define IS_PCH_PROHOT_ON()  IS_MASK_SET(GPDRB,BIT(6))   /* H_PROCHOT#_EC */
 #endif
 
 #define SUSON_ON()              SET_MASK(GPDRE,BIT(5))		/* SUSON HI		*/
@@ -682,19 +653,11 @@
 #define HDMI_PWR_ON()           SET_MASK(GPDRA,BIT(7)) 		/* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()          CLEAR_MASK(GPDRA,BIT(7))    /* HDMI_PWR LO	*/
 
-#if (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define DPWROK_EC_ON()		SET_MASK(GPDRH ,BIT(4))		/* DSWROK_EC HI	*/
-	#define DPWROK_EC_OFF()		CLEAR_MASK(GPDRH,BIT(4))	/* DSWROK_EC LO	*/
+#define DPWROK_EC_ON()		/* */
+#define DPWROK_EC_OFF()		/* */
 
-	#define SLP_SUSON_ON()		SET_MASK(GPDRB,BIT(5))		/* SLP_SUS_ON HI*/
-	#define SLP_SUSON_OFF()		CLEAR_MASK(GPDRB,BIT(5))	/* SLP_SUS_ON LO*/
-#else
-	#define DPWROK_EC_ON()		/* */
-	#define DPWROK_EC_OFF()		/* */
-
-	#define SLP_SUSON_ON()		/* */
-	#define SLP_SUSON_OFF()		/* */
-#endif
+#define SLP_SUSON_ON()		/* */
+#define SLP_SUSON_OFF()		/* */
 
 #define SSD1_PWR_ON()        	/* SSD1_PWR_ON HI	*/
 #define SSD1_PWR_OFF()        	/* SSD1_PWR_ON LO	*/
@@ -730,8 +693,10 @@
 #define BAT_LOW_LOW()
 #define BAT_LOW_HIGH()
 
-#define P_5VSTB_ON()			CLEAR_MASK(GPDRE,BIT(6))    /* 5VSTB_RST_EC	*/
-#define P_5VSTB_OFF()			SET_MASK(GPDRE,BIT(6))      /* 5VSTB_RST_EC */
+#define P_5VSTB_ON()			GPCRE6=OUTPUT; CLEAR_MASK(GPDRE,BIT(6))    /* 5VSTB_RST_EC	*/
+#define P_5VSTB_OFF()			GPCRE6=INPUT;      			/* 5VSTB_RST_EC */
+
+#define IS_5VSTB_PG_HI()		 IS_MASK_SET(GPDRF,BIT(1))   /* 5VSTB_PG is HI 	*/
 
 //-----------------------------------------------------------------------------
 // DGPU
@@ -883,8 +848,8 @@
 #define MRESET_OFF()            /**/
 
 #if (SUPPORT_CAMERA_WP)
-	#define CAMERA_WP_ON()		//CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
-	#define CAMERA_WP_OFF()		//SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
+	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRC,BIT(1))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		SET_MASK(GPDRC,BIT(1))		/* CAM_WP# HI (Write Protect Disable)	*/
 #endif
 
 #if (TYPEC_PD_SUPPORT)

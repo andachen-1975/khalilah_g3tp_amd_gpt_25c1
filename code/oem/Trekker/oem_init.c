@@ -393,16 +393,16 @@ void OemFWInitialize(void)
 		ReloadBramShutdownCode();
 #if (HP_PWRBTN_RESET_RTC)
 
-		if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
-			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR]== BRAM_SET_SIGNATURE))
+			BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+		}
+		else if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+		{
+			if ((BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_SET_SIGNATURE))
 			{
 				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_CLR_SIGNATURE;
-				SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);
-			}
-			else
-			{
-				BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
+				SET_MASK(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET);
 			}
 		}
 
@@ -424,27 +424,20 @@ void OemFWInitialize(void)
 	}
 
 #endif /* (EC_ELPM_SUPPORT) */
-#if (AMD_MUX_ERROR_SUPPORT)
-	/* Do error handle each time of S4/S5. */
-	Reset_AMD_Error_Handle_Flags();
-#endif /* AMD_MUX_ERROR_SUPPORT */
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-	realtek_Oem_Pd_Init();
-#endif
+#if (PD_MUX_ERROR_HANDLING)
+	/* Do MUX error handle each time of S4/S5. */
+	Reset_Mux_Error_Handle_Flags();
+#endif /* PD_MUX_ERROR_HANDLING */
 #ifdef MIRROR_CODE_SUPPORT
 #if (PLATFORM_ID == INTEL_PLATFORM)
+
 	/*
 	 * The function will to access external SPI Flash (BIOS Flash)
 	 * and check symbol "$_TS".
 	 * When BIOS update not complete, the symbol not clear and EC need
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
-#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-
-	if (Oem_ReadTopSwapSpi(0x00FE0000, 256))
-#else
 	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
-#endif
 	{
 		SET_MASK(u8POWER_FLAG3,bios_topswap_en);
 	}
@@ -467,10 +460,21 @@ void OemFWInitialize(void)
 		ProcessBatDischarging();
 		ReloadLearnSetting();
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD))
-		TiPDPowerOnInit();
+
+		if (System_Pd_type == TI_PD)
+		{
+			u8PD_Init_Timer = 20;
+		}
+
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+		//realtek_Oem_Pd_Reset();
 #endif
 	}
 
+#endif	/* (BAT_CHARGER_SUPPORT) */
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+	realtek_Oem_Pd_Init();
 #endif	/* (BAT_CHARGER_SUPPORT) */
 #if (TYPEC_PD_ROMLESS)
 	u8PDMode_status = 0x11;
@@ -617,20 +621,8 @@ void InitOemVariable(void)
 	u8DPLX = DPLX_NO_OGH_HPCC;
 	u8DPLX_MIN = DPLX_NO_OGH_HPCC;
 #else
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-	if (u8Board_Id == ARL_U_UMA)
-	{
-		u8DPLX = DPLX_INITIAL_15W;
-		u8DPLX_MIN = DPLX_INITIAL_15W;
-	}
-	else
-#endif
-	{
-		u8DPLX = DPLX_INITIAL;
-		u8DPLX_MIN = DPLX_INITIAL;
-	}
-
+	u8DPLX = DPLX_INITIAL;
+	u8DPLX_MIN = DPLX_INITIAL;
 #endif
 	u8DPLX_MAX = DPLX_MAX_PSTATE;
 #endif
@@ -724,7 +716,19 @@ void CheckResetSource(void)
 		/*
 		 * EC reset source is power button timeout
 		 */
+#if (HP_PWRBTN_RESET_RTC)
+		if (BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] == BRAM_CLR_SIGNATURE)
+		{
+			ShutdownCauseFIFO(SC_ExtWatchDog_by_PWR_BTN);  /* setup shutdown case */
+		}
+		else
+		{
+			ShutdownCauseFIFO(SC_ECPWRSWTimeOut);	/* setup shutdown case */
+		}
+
+#else
 		ShutdownCauseFIFO(SC_ECPWRSWTimeOut);   	/* setup shutdown case */
+#endif
 #if (HP_TWO_STEPS_RESET_TIMER)
 		u8HP_2nd_Reset_Time_Flag = 0;
 		SET_MASK(u8HP_2nd_Reset_Time_Flag,SECOND_RESET_TIMER_SET);

@@ -14,29 +14,15 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-#if ((PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
 	{	ARL_H_GN21,			SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	System_100W,	NV_GN21,	RTK_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
 	{	ARL_H_UMA,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	System_100W,	UMA,		RTK_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
 	{	RPL_H_UMA,			SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	System_100W,	UMA,		RTK_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	System_100W,	UMA,		RTK_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	System_100W,	UMA,		RTK_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	System_100W,	UMA,		RTK_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	System_100W,	UMA,		RTK_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_100W,	UMA,		RTK_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	System_100W,	UMA,		RTK_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
-};
-#else // (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
-const sBoardID Board_ID_TBL[]=
-{
-	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
-	{	RPL_H_UMA,			SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	System_100W,	UMA,		RTK_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{	ARL_H_UMA,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	System_100W,	UMA,		RTK_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{	ARL_U_UMA,			SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	System_65W,		UMA,		RTK_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	System_100W,	UMA,		RTK_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	System_100W,	UMA,		RTK_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	PTL_H_UMA,			SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	System_100W,	UMA,		RTK_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	PTL_H_DIS,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	System_100W,	UMA,		RTK_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
 	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	System_100W,	UMA,		RTK_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
 	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	System_100W,	UMA,		RTK_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
 	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_100W,	UMA,		RTK_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
@@ -118,16 +104,10 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return 0x0115;	// 90
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	return 0x0115;	// 90
-#elif (PROJECT_PLATFORM == ENVY_RPL)
-	return 0x0115;	// 90
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x00F2;	// 95
-#else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x00F2;	// 95
 #endif
 }
 
@@ -136,16 +116,10 @@ UINT16 SetupHwVcLimit(void)
  */
 UINT16 SetupHwVcLimitFactory(void)
 {
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return 0x00E2;	// 97
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	return 0x00E2;	// 97
-#elif (PROJECT_PLATFORM == ENVY_RPL)
-	return 0x00E2;	// 97
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x008B;	// 115
-#else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x008B;	// 115
 #endif
 }
 
@@ -182,9 +156,9 @@ void WABoardIdOverWrite(void)
  */
 UINT8 GetGpuIdToDxState(void)
 {
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return TRUE;
-#else // (PROJECT_PLATFORM == ENVY_ARL_UMA || ENVY_RPL || ENVY_ARL_UMA_14 || ENVY_RPL_14)	
+#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)	
 	return FALSE;
 #endif
 }

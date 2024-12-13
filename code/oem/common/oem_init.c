@@ -478,6 +478,9 @@ void OemFWInitialize(void)
 		}
 
 #endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+		//realtek_Oem_Pd_Reset();
+#endif
 	}
 
 #endif	/* (BAT_CHARGER_SUPPORT) */

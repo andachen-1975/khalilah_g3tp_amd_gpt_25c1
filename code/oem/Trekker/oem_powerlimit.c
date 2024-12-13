@@ -16,7 +16,7 @@
 
 #ifdef SEPARATE_POWER_LIMIT
 
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 //==========================================================
 //					Discrete
 //==========================================================
@@ -77,172 +77,7 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-//==========================================================
-//					ARL-H UMA 28W
-//==========================================================
-const UINT8 DPL1_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	60,  45,  28,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	115,  56,  35,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	175, 84,  53,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const UINT8 DPL1_45WCPU_DC_TABLE[] =
-{
-	//step  00   01   02   03   04   05   06   07
-	//============================================
-	35,  31,  28,  25,  22,  20,  20,  20,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_45WCPU_DC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_45WCPU_DC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	66,  56,  47,  37,  28,  19,  19,  19,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	35,  30,  25,  20,  15,  10,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 NV_DPL2_45WCPU_DC_TABLE[] =
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,			//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-//==========================================================
-//					ARL-U UMA 15W
-//==========================================================
-
-const UINT8 DPL1_15WCPU_AC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//===========================================//
-	25,  15,  13,  12,  11,  9,  6,  6,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_15WCPU_AC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//===========================================//
-	57,  19,  17,  15,  13,  12,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_15WCPU_AC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//===========================================//
-	114,  28,  25,  22,  20,  18,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const UINT8 DPL1_15WCPU_DC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//============================================
-	15,  13,  12,  11,  9,  8,  6,  6, 			//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_15WCPU_DC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//===========================================//
-	19,  17,  15,  13,  12,  10,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_15WCPU_DC_TABLE[] =
-{
-	//00   01   02   03   04   05   06   07
-	//===========================================//
-	28,  25,  22,  20,  18,  16,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-#elif (PROJECT_PLATFORM == ENVY_RPL_14)
-
-//==========================================================
-//					UMA
-//==========================================================
-const UINT8 DPL1_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	60,  45,  28,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	115,  56,  35,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_45WCPU_AC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	175, 84,  53,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const UINT8 DPL1_45WCPU_DC_TABLE[] =
-{
-	//step  00   01   02   03   04   05   06   07
-	//============================================
-	35,  30,  25,  20,  15,  10,  10,  10, 		//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL2_45WCPU_DC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 DPL4_45WCPU_DC_TABLE[] =
-{
-	//step 	00   01   02   03   04   05   06   07
-	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
-{
-	//step 00    01   02   03   04   05   06   07
-	//============================================
-	35,  30,  25,  20,  15,  10,  10,  10,			//write to CPU DPL1 u32Adp_Watt (DPL W)
-};
-const UINT8 NV_DPL2_45WCPU_DC_TABLE[] =
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,			//write to CPU DPL2 u32Adp_Watt (DPL W)
-};
-const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
-{
-	//step 	00    01   02   03   04   05   06   07
-	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
-};
-
-#else //(PROJECT_PLATFORM == ENVY_ARL) (PROJECT_PLATFORM == ENVY_RPL)
+#else //(PROJECT_PLATFORM == ENVY_PTL_UAM)
 
 //==========================================================
 //					UMA
@@ -303,7 +138,7 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 	//===========================================//
 	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
-#endif //(PROJECT_PLATFORM == ENVY_ARL_DIS)
+#endif //(PROJECT_PLATFORM == ENVY_PTL_DIS)
 
 void TDP_DefaultSetting(void)
 {
@@ -316,24 +151,16 @@ void TDP_DefaultSetting(void)
 		switch (u8Board_Id)
 		{
 		default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
-#else
+#else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
 			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
 #endif
 			break;
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[0] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[0] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[0] * 8);
-			break;
-#endif
 		}
 	}
 	else
@@ -342,24 +169,16 @@ void TDP_DefaultSetting(void)
 		switch (u8Board_Id)
 		{
 		default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[0] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[0] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[0] * 8);
-#else
+#else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
 			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[0] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[0] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[0] * 8);
 #endif
 			break;
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_DC_TABLE[0] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_DC_TABLE[0] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_DC_TABLE[0] * 8);
-			break;
-#endif
 		}
 	}
 
@@ -384,24 +203,16 @@ void Set_PLx_OCP_Buff(void)
 		switch (u8Board_Id)
 		{
 		default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
-#else
+#else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
 			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
 #endif
 			break;
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX] * 8);
-			break;
-#endif
 		}
 	}
 	else
@@ -410,24 +221,16 @@ void Set_PLx_OCP_Buff(void)
 		switch (u8Board_Id)
 		{
 		default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
-#else
+#else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
 			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
 			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
 			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #endif
 			break;
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_DC_TABLE[u8DPLX] * 8);
-			break;
-#endif
 		}
 	}
 }
@@ -448,68 +251,31 @@ void SetCPUPLxSetting(void)
 			PowerLimit2Max = (DPL2_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
 			PowerLimit4Max = (DPL4_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
 #else
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-			if (u8Board_Id == ARL_U_UMA)
-			{
-				PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			}
-			else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-			{
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			}
-
+			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
 #endif
 		}
 		else
 		{
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-			if (u8Board_Id == ARL_U_UMA)
-			{
-				PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			}
-			else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-			{
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			}
+			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
 		}
 	}
 	else
 	{
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-		if (u8Board_Id == ARL_U_UMA)
+		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
 		{
-			PowerLimit1TDP = (DPL1_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit1TDP = (NV_DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit2Max = (NV_DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit4Max = (NV_DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
 		}
 		else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 		{
-			if (IS_MASK_SET(u8NV_Status, nv_driver_en))
-			{
-				PowerLimit1TDP = (NV_DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (NV_DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (NV_DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			}
-			else
-			{
-				PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			}
+			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
 		}
 	}
 
@@ -634,17 +400,7 @@ void IntelSetSystemPowerState(UINT8 table_id)
 			switch (u8SMART_ADAPTER_STATUS)
 			{
 			case ADP_WMI_Light:
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-				if (u8Board_Id == ARL_U_UMA)
-				{
-					u8DPLX_MIN = DPLX_AC_LIGHT_15W;
-				}
-				else
-#endif
-				{
-					u8DPLX_MIN = DPLX_AC_LIGHT;
-				}
-
+				u8DPLX_MIN = DPLX_AC_LIGHT;
 				break;
 
 			case ADP_WMI_Small :	/* DC Mode */
@@ -660,17 +416,7 @@ void IntelSetSystemPowerState(UINT8 table_id)
 				}
 				else
 				{
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-					if (u8Board_Id == ARL_U_UMA)
-					{
-						u8DPLX_MIN = DPLX_INITIAL_15W;
-					}
-					else
-#endif
-					{
-						u8DPLX_MIN = DPLX_INITIAL;
-					}
+					u8DPLX_MIN = DPLX_INITIAL;
 				}
 
 				break;

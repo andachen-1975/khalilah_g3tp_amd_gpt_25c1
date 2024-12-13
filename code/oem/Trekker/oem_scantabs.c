@@ -1859,11 +1859,7 @@ const UINT8 ss2_B8[] =  // F12
 const UINT8 ss2_B9[] =  // Shift
 {
 	0x89,   // Normal (Shift)
-#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	0xC3,   // Fn (PRT SCR)
-#else
 	0x89,   // Fn (Shift)
-#endif
 };
 
 const UINT8 ss2_BA[] =
@@ -1960,21 +1956,13 @@ const UINT8 ss2_C7[] =
 const UINT8 ss2_C8[] =
 {
 	0x9A,	// Left arrow
-#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	0x94,	// Home (Fn)
-#else
 	0x9A,	// Left arrow
-#endif
 };
 
 const UINT8 ss2_C9[] =
 {
 	0x9B,	// Right arrow
-#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	0x95,	// END (Fn)
-#else
 	0x9B,	// Right arrow
-#endif
 };
 
 const UINT8 ss2_CA[] =

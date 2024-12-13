@@ -46,10 +46,9 @@
 #define Read_AD_TYPE()				u16Fix_Avg_ADC1		/* (ADC1) AD_TYPE			*/
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
 
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)										// ISL9241
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)										// ISL9241
 	#define Read_BAT_I()				u16Fix_Avg_ADC7 	/* (ADC3) BSYS_I				*/
-#else 	//(PROJECT_PLATFORM == ENVY_RPL) ||(PROJECT_PLATFORM == ENVY_ARL_UMA)		// BQ25728
-	//(PROJECT_PLATFORM == ENVY_RPL_14) ||(PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+#else 	//(PROJECT_PLATFORM == ENVY_PTL_UMA)
 	#define Read_BAT_I()				u16Fix_Avg_ADC3 	/* (ADC3) BAT_I				*/
 #endif
 
@@ -62,10 +61,10 @@
  * HW_VC CHx
  */
 #ifdef SUP_HW_VC_CH
-	#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+	#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 		/* Set ADC5 */
 		#define Prj_HW_VC_Chx		5
-	#else // (PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_ARL_DIS_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
+	#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)
 		/* Set ADC5 */
 		#define Prj_HW_VC_Chx		5
 	#endif

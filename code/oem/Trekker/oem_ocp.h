@@ -29,7 +29,7 @@
 #define DPLX_SET_FIXED              	0x07
 #define DPLX_SET_POWER_STATE       		0x08
 
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00
@@ -37,28 +37,7 @@
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	//--- 45W ----
-	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
-	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
-	#define DPLX_DC_MODE					0x00
-	#define DPLX_BALANCE					0x00
-	#define DPLX_NO_OGH_HPCC				0x02
-	#define DPLX_AC_LIGHT					0x03
-	#define DPLX_AC_SAFETY					0x03
-	//--- 15W ----
-	#define DPLX_INITIAL_15W				0x00	// 100W/90W (Balanced)
-	#define DPLX_PERFORMANCE_15W			0x00	// 100W/90W (Perforance)
-	#define DPLX_AC_LIGHT_15W				0x00
-#elif (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
-	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
-	#define DPLX_DC_MODE					0x00
-	#define DPLX_BALANCE					0x00
-	#define DPLX_NO_OGH_HPCC				0x02
-	#define DPLX_AC_LIGHT					0x03
-	#define DPLX_AC_SAFETY					0x03
-#else //(PROJECT_PLATFORM == ENVY_ARL) (PROJECT_PLATFORM == ENVY_RPL)
+#else //(PROJECT_PLATFORM == ENVY_PTL_UAM)
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
 	#define DPLX_DC_MODE					0x00

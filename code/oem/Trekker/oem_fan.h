@@ -52,10 +52,10 @@
 #define TemperatureHP       	75      /* Temperature to high point 75'C */
 #define TemperatureTP       	85      /* Temperature to trip point 85'C */
 
-#if (PROJECT_PLATFORM==ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM==ENVY_PTL_DIS)
 	#define Fan_FlashBIOS_RPM1_DIS	30
 	#define Fan_FlashBIOS_RPM2_DIS	27
-#else	//(PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14)
+#else	//(PROJECT_PLATFORM==ENVY_PTL_UMA)
 	#define Fan_FlashBIOS_RPM1_UMA	34
 	#define Fan_FlashBIOS_RPM2_UMA	31
 #endif

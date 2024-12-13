@@ -521,9 +521,6 @@ void PM2_Cmd_70(void)
 #ifdef SUP_LID_DISABLE
 	LID_DISABLE_ON();
 #endif
-#ifdef SUP_KB_LED_PWR
-	KB_LED_PWR_OFF();
-#endif
 
 	if ((SystemIsS0) && (Read_LID()))
 	{
@@ -538,6 +535,9 @@ void PM2_Cmd_70(void)
 		TP_DISABLE_OFF();
 		/* 0: already send */
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
+#ifdef SUP_KB_LED_PWR
+		KB_LED_PWR_OFF();
+#endif
 	}
 }
 
@@ -1122,6 +1122,9 @@ void PM2_Cmd_9F(void)		// NEED TO CHECK 0613
 	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
 	Oem_SaveECRomLog();
 	BRAM[46] = 0x01;
+#endif
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
+	//realtek_Oem_Pd_Reset();
 #endif
 }
 

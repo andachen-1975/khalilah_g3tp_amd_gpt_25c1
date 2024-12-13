@@ -18,24 +18,15 @@
  */
 
 //-----------------------------------------------------------
-#define ENVY_ARL_DIS				1	// G7J
-#define ENVY_ARL_UMA				2	// G7JA
-#define ENVY_RPL					3	// G7JB
-#define ENVY_ARL_UMA_14				4	// G7KA
-#define ENVY_RPL_14					5	// G7K
+#define ENVY_PTL_DIS				1	// G7JC
+#define ENVY_PTL_UMA				2	// G7JD
 
-#define Platform_Sel				3
+#define Platform_Sel				2
 
 #if (Platform_Sel == 1)
-	#define PROJECT_PLATFORM			ENVY_ARL_DIS
-#elif (Platform_Sel == 2)
-	#define PROJECT_PLATFORM			ENVY_ARL_UMA
-#elif (Platform_Sel == 3)
-	#define PROJECT_PLATFORM			ENVY_RPL
-#elif (Platform_Sel == 4)
-	#define PROJECT_PLATFORM			ENVY_ARL_UMA_14
-#else// (Platform_Sel == 5)
-	#define PROJECT_PLATFORM			ENVY_RPL_14
+	#define PROJECT_PLATFORM			ENVY_PTL_DIS
+#else //(Platform_Sel == 2)
+	#define PROJECT_PLATFORM			ENVY_PTL_UMA
 #endif
 
 //-----------------------------------------------------------
@@ -68,17 +59,10 @@
 #define SUP_PD_PWR_SWITCH_DELAY
 #define T_MultPowerSwap_DEBOUNCE    50     // 1500 ms  (timebase: 10 ms)   // (Support_PD_pwr_switch_Delay)
 //------ OCP limit by prj setting----------
-#if ((PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	#define BAT_OCP_times			60
 	#define BAT_OCP_Peak_times		12
 	#define BAT_OCP_R_times			800
-	#define AC_OCP_times			64
-	#define AC_OCP_Peak_times		16
-	#define AC_OCP_R_times			800
-#else // if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define BAT_OCP_times			60
-	#define BAT_OCP_Peak_times		12
-	#define BAT_OCP_R_times			200
 	#define AC_OCP_times			64
 	#define AC_OCP_Peak_times		16
 	#define AC_OCP_R_times			800
@@ -88,11 +72,13 @@
 
 
 //------ HDMI retimer update --------------
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define HDMI_Retimer_FW_UPDATE
 #endif
 
 #define SUP_FA_PLX_CHANGE
+#define SUP_BIOS_FLASH_NOT_FULL
+
 /****************************************************************************
  *
  *
@@ -300,11 +286,8 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define MMIO_BIOS_MEMORY_ADDR		0xFE400000		// For RPL CPU
-#else
-	#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
-#endif
+
+#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
 
 /****************************************************************************
  *
@@ -443,15 +426,12 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_PLN_SUPPORT				FALSE
-#if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
-#else
-	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
-#endif
+#define HP_PC_BEEPSOUND_SUPPORT		TRUE
+
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
 #define HP_25C1_BATTERY_CHANGED
-#define SUPPORT_CAMERA_WP			FALSE	// True : Support camera write protect
+#define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 /*
  * Control ACPI
@@ -500,16 +480,11 @@
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
+#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 
-#if (PROJECT_PLATFORM == ENVY_ARL_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
-#else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
-	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
-#endif
-
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
-#else
+#else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
 	#define VGA_TEMP_SENSOR_SUPPORT     FALSE    // True : Support VGA thermal sensor Nvidia
 #endif
 
@@ -674,6 +649,10 @@
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+	#define Prj_Unify_Palt				0x00		// LNL / PTL
+	#define Prj_Redriver_Type			0x00
+	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
@@ -857,36 +836,18 @@
  * Battery Charger IC
  */
 
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define	ISL9241
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
 	#define SUP_CV_NOT_ZERO
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
 	#define	BQ25728
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
 	#define SUP_CV_NOT_ZERO
-#elif (PROJECT_PLATFORM == ENVY_RPL)
-	#define	BQ25728
-	#define SUP_WA_LEARN_MODE
-	//#define SUP_WA_LEARN_DEBUG
-
-	#define SUP_CV_NOT_ZERO
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	#define	BQ25728
-
-	#define SUP_CV_NOT_ZERO
-	//------ 2 Cell Battery -------------------
-	#define SUP_2S_Battery
-#else // (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define	BQ25728
-
-	#define SUP_CV_NOT_ZERO
-	//------ 2 Cell Battery -------------------
-	#define SUP_2S_Battery
 #endif
 
 //-----------------------------------------------------------------------------

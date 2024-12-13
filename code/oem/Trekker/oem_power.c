@@ -3867,10 +3867,10 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
-#else // (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
+#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
 #endif
 			{

@@ -23,7 +23,8 @@ typedef enum
 	ARL_H_UMA		= 0x02,
 	RPL_H_UMA		= 0x03,
 	ARL_U_UMA		= 0x04,
-
+	PTL_H_UMA		= 0x05,
+	PTL_H_DIS		= 0x06,
 	//ARL_H_GN21_X4_145W	= 0x01,
 	//ARL_H_GN21_X4_80W	= 0x02,
 
@@ -83,10 +84,10 @@ typedef enum
 #define TLOCAL_LID_CLOSE_SHUTDOWN	85
 #define TIME_LOCAL_SHUTDOWN			10
 
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define Local_Hot_wLID					80		// 80C, LID close mode.
 	#define Local_HOT_C						85		// 85C, LID open to clamshell mode
-#else // ENVY_ARL_UMA || ENVY_RPL || ENVY_ARL_UMA_14 || ENVY_RPL_14
+#else // ENVY_PTL_UMA
 	#define Local_Hot_wLID					85		// 80C, LID close mode.
 	#define Local_HOT_C						88		// 85C, LID open to clamshell mode
 #endif

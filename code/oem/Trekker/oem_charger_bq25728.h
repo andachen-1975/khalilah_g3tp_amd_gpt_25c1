@@ -26,7 +26,7 @@
 #define Charger_Addr       	0x12        /* charger address */
 #define Charger_SMBusCh     SMbusCh1    /* smart charger smbus channel */
 
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL))
+#if (PROJECT_PLATFORM==ENVY_PTL_UMA)
 	#define SUP_ChargeOption0_S5
 #endif
 /*
@@ -67,11 +67,7 @@
 * Function Select/Define/Setting Table
 */
 #define CHARGER_NVDC_SUPPORT		FALSE//TRUE
-#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define VOLT_WUCHG 				    VOLT_WUCHG_2S	// CI04XL
-#else
-	#define VOLT_WUCHG 				    VOLT_WUCHG_4S	// HH04XL
-#endif
+#define VOLT_WUCHG 				    VOLT_WUCHG_4S	// HH04XL
 
 /*
 * Charger register Table
@@ -94,11 +90,8 @@
 #define BQ25728_0x3E_Setting_3S2P	0x5C00
 #define BQ25728_0x3E_Setting_2S2P	0x3C00
 #define REG3E_MSV_MASK				0x3F00
-#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P
-#else
-	#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_4S1P
-#endif
+
+#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_4S1P
 /*
 * BQ25728 REG 0x14 Charge Current
 */
@@ -170,11 +163,7 @@
 */
 #define BQ25728_0x33_Setting_AC			0x02FD
 #define BQ25728_0x33_Setting_DC			0x0281
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	#define BQ25728_0x33_Setting_AC_DC		0x02FD
-#else
-	#define BQ25728_0x33_Setting_AC_DC		0x0281
-#endif
+#define BQ25728_0x33_Setting_AC_DC		0x0281
 
 /*
 * BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)
@@ -298,11 +287,7 @@
 #define CURR_CHG_256        	SBC_ChargeCurrent(256)
 #define CURR_CHG_384     		SBC_ChargeCurrent(384)
 
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
-	#define CURR_MAXCHG         	SBC_ChargeCurrent(8810)	// CI04XL
-#else
-	#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
-#endif
+#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
 
 #if (BAT_CHARGER_SUPPORT)
 	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
