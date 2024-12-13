@@ -1432,6 +1432,7 @@ void ECAutoMation(void)		// NEED TO CHECK
 
 #ifdef AMD_MODERN_STANDBY_S3
 					SET_MASK(u8SYS_WAKE_SOURCE, ec_automation_wake);
+					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 					SetDelayDoPowerSeqTime(100);

@@ -359,6 +359,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		{
 			PowerOffClearTPPendingData();
 			SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
+			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #ifdef AMD_MODERN_STANDBY_S3
 			PulseSBPowerButton(T_MS_WAKE);
 #endif
@@ -380,6 +381,7 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 		{
 			PowerOffClearTPPendingData();
 			SET_MASK(u8SYS_WAKE_SOURCE, tpd_wake);
+			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 		}
 		else
 		{

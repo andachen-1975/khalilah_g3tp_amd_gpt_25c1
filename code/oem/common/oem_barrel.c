@@ -195,6 +195,15 @@ void ConfigACIn(void)
 	else
 #endif
 	{
+#ifdef AMD_MODERN_STANDBY_S3
+
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+		{
+			SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
+			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+		}
+
+#endif
 		ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 	}
 
