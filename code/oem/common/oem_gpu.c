@@ -357,6 +357,14 @@ void VGATemperatureAVGStep(void)
 }
 #endif /*(VGA_TEMP_SENSOR_SUPPORT||AMD_THERMAL_SUPPORT)*/
 
+
+/* 	nVidia GPU TSP (Total System Power) Controller can directly sense and
+ *	control the total system power during DB-DC mode.
+ *
+ * HW : Add an RSR sense resistor and connect it between the battery output
+ * 		and Channel 3 of the OVR-M used by GPU
+ * FW : The platform needs to support DB-DC
+ */
 #if 0 // (BARREL_RTL_DX_SUPPORT)
 void SetBarrelAdpDxState(void)
 {
