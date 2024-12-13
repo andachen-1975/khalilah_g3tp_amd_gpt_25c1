@@ -42,6 +42,7 @@
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
+	#define HP_25C1_BATTERY_CHANGED
 #endif
 
 /****************************************************************************
@@ -430,7 +431,6 @@
 
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
-#define HP_25C1_BATTERY_CHANGED
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 /*
