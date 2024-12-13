@@ -1613,8 +1613,8 @@ typedef struct _EC_FW_Ver
  * System Current Variable Location
  */
 #define u8Board_Id              	ECMEM_U8(OEMRAM4+0x18)
-#define	u8YSW_Index			    	ECMEM_U8(OEMRAM4+0x19)
-#define	u16SYSW_Debug        		ECMEM_U16(OEMRAM4+0x1A)
+#define	u8SYSW_Index			    ECMEM_U8(OEMRAM4+0x19)
+#define	u8SYSW_Debug        		ECMEM_U8(OEMRAM4+0x1A)
 /* Free 0x041C - 0x041D */
 #define u16SYSW_Average				ECMEM_U16(OEMRAM4+0x1E)
 #define u16SYSI_Average				ECMEM_U16(OEMRAM4+0x20)	/* (app) SYS_I Average Current  */

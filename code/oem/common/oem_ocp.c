@@ -24,6 +24,15 @@
 #endif
 
 /*
+ * Clear debug flag after system enter sleep
+ */
+void ExitOcpDebugMode(void)
+{
+	u8SYSW_Debug = 0;
+	u16SYSI_Debug = 0;
+}
+
+/*
  * Save new data into buffer and get a average
  */
 void AverageSystemPower(UINT16 sys_w, UINT8 sys_i)
@@ -31,10 +40,10 @@ void AverageSystemPower(UINT16 sys_w, UINT8 sys_i)
 	UINT8 i;
 	UINT16 u16_sys_i = 0;
 	UINT32 u32_sys_i = 0;
-	u16SYSW_Avg_Buf[u8YSW_Index & 0x0F] = sys_w;
-	u8SYSI_Avg_Buf[u8YSW_Index & 0x0F] = sys_i;
+	u16SYSW_Avg_Buf[u8SYSW_Index & 0x0F] = sys_w;
+	u8SYSI_Avg_Buf[u8SYSW_Index & 0x0F] = sys_i;
 
-	if (u8YSW_Index < 0x10)
+	if (u8SYSW_Index < 0x10)
 	{
 		u32_sys_i = sys_w;
 		u16_sys_i = sys_i;
@@ -57,15 +66,7 @@ void AverageSystemPower(UINT16 sys_w, UINT8 sys_i)
 		u16_sys_i = u16_sys_i >> 4;
 	}
 
-	if (u16SYSW_Debug > 0)
-	{
-		/* for debug purpose */
-		u16SYSW_Average = u16SYSW_Debug;
-	}
-	else
-	{
-		u16SYSW_Average = (UINT16)u32_sys_i;
-	}
+	u16SYSW_Average = (UINT16)u32_sys_i;
 
 	if (u16SYSI_Debug > 0)
 	{
@@ -77,7 +78,7 @@ void AverageSystemPower(UINT16 sys_w, UINT8 sys_i)
 		u16SYSI_Average = u16_sys_i;
 	}
 
-	u8YSW_Index = (u8YSW_Index >= 0x1F) ? (0x10) : (u8YSW_Index + 1);
+	u8SYSW_Index = (u8SYSW_Index >= 0x1F) ? (0x10) : (u8SYSW_Index + 1);
 }
 
 /*
@@ -292,7 +293,16 @@ void SystemPowerManager(void)
 #else
 		u32PDAdp_Volt = u16Barrel_Volt;
 #endif
-		u32PDAdp_Curr = (UINT8)(Read_SYS_I()/4);
+
+		if (u8SYSW_Debug > 0)
+		{
+			u32PDAdp_Curr = u8SYSW_Debug;
+		}
+		else
+		{
+			u32PDAdp_Curr = (UINT8)(Read_SYS_I()/4);
+		}
+
 		u32_current_sense = AC_CURRENT_SENSE;
 		u32_current_gain = AC_GAIN;
 		/*
@@ -345,7 +355,16 @@ void SystemPowerManager(void)
 	else if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 	{
 		u32PDAdp_Volt = u16BAT1_Volt;	/* unit is 1mV */
-		u32PDAdp_Curr = (UINT8)(Read_BAT_I()/4);
+
+		if (u8SYSW_Debug > 0)
+		{
+			u32PDAdp_Curr = u8SYSW_Debug;
+		}
+		else
+		{
+			u32PDAdp_Curr = (UINT8)(Read_BAT_I()/4);
+		}
+
 		u32_current_sense = DC_CURRENT_SENSE;
 		u32_current_gain = DC_GAIN;
 		/*

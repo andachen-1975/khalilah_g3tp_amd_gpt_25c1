@@ -117,7 +117,7 @@ extern void EnableAPUPowerStateDown(void);
 extern void AmdSetSystemPowerState(UINT8 table_id);
 extern void ApuSetPowerState(UINT8 pwr_state);
 extern void IntelSetSystemPowerState(UINT8 table_id);
-
+extern void ExitOcpDebugMode(void);
 
 #endif
 

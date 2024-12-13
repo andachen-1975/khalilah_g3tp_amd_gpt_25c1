@@ -2120,7 +2120,7 @@ void ClearSystemIBuffer(void)
 		u8SYSI_Avg_Buf[i] = 0x00;
 	}
 
-	u8YSW_Index = 0;
+	u8SYSW_Index = 0;
 	u16SYSI_Average = 0;
 	u16SYSW_Average = 0;
 	u8Throttle_On_Time = 0;

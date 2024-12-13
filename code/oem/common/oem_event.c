@@ -1065,15 +1065,16 @@ void PSWPressed(void)
 			{
 #ifdef AMD_MODERN_STANDBY_S3
 
-			if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
-			{
-				SET_MASK(u8SYS_WAKE_SOURCE, pwrbtn_wake);
-				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
-			}
+				if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+				{
+					SET_MASK(u8SYS_WAKE_SOURCE, pwrbtn_wake);
+					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+				}
 
 #endif
 				PF_DNBSWON_ON();
 			}
+
 			break;
 
 		default :

@@ -1826,6 +1826,7 @@ void OEM_S0_SXCommVar(void)
 	// CLEAR_MASK(u8SYS_MISC1,action_key_en);
 	ResetSCIEvent();
 	ResetDebugTemperatureVariable();
+	ExitOcpDebugMode();
 	FanInitOff();
 	CLEAR_MASK(u8POWER_FLAG1,power_on);
 #ifdef AMD_MODERN_STANDBY_S3
