@@ -1283,7 +1283,7 @@ void DischargeBatOTP(void)		// NEED TO CHECK
 	if (IS_MASK_SET(u8BAT1_MISC3,bat1_valid) && IS_MASK_SET(u8POWER_FLAG1,power_on))
 	{
 #if (PLATFORM_ID == AMD_PLATFORM)
-		CheckBatOTPOn(u8OTP_DPLX,u8OTP_DPLX_MAX);
+		CheckBatOTPOn(u8OTP_DPLX,u8DPLX_MAX);
 #else
 		CheckBatOTPOn(u8DPLX,u8DPLX_MAX);
 #endif
@@ -1421,7 +1421,7 @@ void NormalChargeBattery(void)
 #else
 	u16SBC_Charge_Voltage = u16BAT1_CV;
 #endif
-//	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -1492,7 +1492,7 @@ void PreChargeBattery(void)
 #endif
 	u16SBC_Charge_Current = wTemp;
 	u16SBC_Charge_Voltage = u16BAT1_CV;
-//	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
