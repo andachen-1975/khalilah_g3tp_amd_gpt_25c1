@@ -298,6 +298,10 @@ void Hook_Timer10msEventA(void)		// [CHECKED]
 #if (CHARGER_NVDC_SUPPORT)
 	NVDC_Ctrl();
 #endif
+#if (BAT_CSP_SUPPORT)
+	/* read Battery CSP (Cell Swelling Prevention) data for WMI */
+	GetBatCSPExtInfo();
+#endif
 	DelayTask10ms();
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_10ms_A();
@@ -957,8 +961,6 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #if (BAT_CSP_SUPPORT)
 	/* Battery CSP (Cell Swelling Prevention) mode */
 	CheckBatCSPModeState();
-	/* read Battery CSP (Cell Swelling Prevention) */
-	GetBatCSPExtInfo();
 #endif
 #ifdef AMD_STT_V20
 	AMD_STT_Manager();
