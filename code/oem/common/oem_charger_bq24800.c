@@ -499,7 +499,7 @@ void DisableCharger(void)		// [CHECKED]
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;
 	u16SBC_Charge_Voltage = 0;
-//	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 

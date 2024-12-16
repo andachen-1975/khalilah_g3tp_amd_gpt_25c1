@@ -98,7 +98,7 @@ void WakeUpChargeBattery(void)		// [CHECKED]
 	}
 
 #endif
-	u16SBC_Input_Current = u16SBC_InCurr;
+	//	u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
