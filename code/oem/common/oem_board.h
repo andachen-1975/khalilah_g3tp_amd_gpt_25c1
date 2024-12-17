@@ -12,6 +12,7 @@
 #ifndef OEM_BOARD_H
 #define OEM_BOARD_H
 
+#include "oem_project.h"
 //*******************************************************************************
 // Individual project defintion for EC RAM public portion
 //*******************************************************************************
@@ -167,6 +168,17 @@ typedef enum
 #define HP_Low_battery_level        8
 #define HP_Reserve_battery_level    6
 #define HP_Critical_battery_level   3
+
+/*
+ * Over Current Protect time value define
+ */
+#ifdef SUP_OCP_LIMIT_TIMES
+	#define T_SYS_AC_OCP_REL			AC_OCP_R_times		/* 800 * 5ms = 4.0 sec */
+	#define T_SYS_DC_OCP_REL			BAT_OCP_R_times		/* 800 * 5ms = 4.0 sec */
+#else
+	#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+#endif
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);

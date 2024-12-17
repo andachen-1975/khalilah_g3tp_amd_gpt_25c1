@@ -41,18 +41,7 @@
 #ifndef SEPARATE_POWER_LIMIT
 	#define DPLX_MAX_PSTATE					0x05
 #endif
-#if (PLATFORM_ID == AMD_PLATFORM)
-	#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-#else
-	#ifdef SUP_OCP_LIMIT_TIMES
-		#define T_SYS_AC_OCP_REL			AC_OCP_R_times		/* 800 * 5ms = 4.0 sec */
-		#define T_SYS_DC_OCP_REL			BAT_OCP_R_times		/* 800 * 5ms = 4.0 sec */
-	#else
-		#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-		#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-	#endif
-#endif
+
 
 
 extern void SetBatOCPLimit(void);

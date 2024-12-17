@@ -383,6 +383,9 @@ void SystemPowerManager(void)
 		 */
 		u16_sys_watt = ((u32PDAdp_Volt * u32PDAdp_Curr * 300)/(256 * u32_current_sense * u32_current_gain));
 		AverageSystemPower(u16_sys_watt,(UINT8)u32PDAdp_Curr);
+#ifdef NV_TSP_SUPPORT
+		HandleBatteryModePower();
+#else
 
 		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK))
 		{
@@ -416,6 +419,8 @@ void SystemPowerManager(void)
 			u8OCP_Peak_Time = 0;
 			HandleBatteryModePower();
 		}
+
+#endif
 	}
 }
 
