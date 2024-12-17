@@ -858,6 +858,7 @@ void InitThermalTable1(void)
 		u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
 		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 #endif
+
 		while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 		{
 			*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
