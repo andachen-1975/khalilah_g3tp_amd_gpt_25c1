@@ -54,10 +54,11 @@ const UINT8 PD_SmartAdapterTab[][2] =
 	//====================================
 	{ ((ADP_BARL_150W << 4) + No_ADP),			ADP_WMI_Null  		},
 	{ ((ADP_BARL_150W << 4) + ADP_PD_45W),		ADP_WMI_Small		},
-	{ ((ADP_BARL_150W << 4) + ADP_PD_65W),		ADP_WMI_Small		},
 #if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
+	{ ((ADP_BARL_150W << 4) + ADP_PD_65W),		ADP_WMI_Light		},
 	{ ((ADP_BARL_150W << 4) + ADP_PD_90W),		ADP_WMI_Light		},
 #else
+	{ ((ADP_BARL_150W << 4) + ADP_PD_65W),		ADP_WMI_Small		},
 	{ ((ADP_BARL_150W << 4) + ADP_PD_90W),		ADP_WMI_Small		},
 #endif
 	{ ((ADP_BARL_150W << 4) + ADP_PD_100W),		ADP_WMI_Light		},

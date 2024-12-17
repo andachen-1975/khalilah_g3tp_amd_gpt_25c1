@@ -139,6 +139,24 @@ void SmartChargerInputCurrentSetting(void)
 		break;
 
 	case (ADP_BARL_150W):
+#if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
+		if (u16Barrel_Watt <= (150*2))
+		{
+			Barrel_Adapter_W = u16Barrel_Watt;
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO_G3U)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO_G3U)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
+		}
+		else
+		{
+			Barrel_Adapter_W = (180*2);
+			u32AC_Limit_Boost_On = (((Barrel_Adapter_W)*BOOST_INPUT_CURRENT_RATIO_G3U)/Barrel_Adapter_V);
+			u32ACLimit_BoostOff = ((Barrel_Adapter_W*BOOST_INPUT_CURRENT_RATIO_G3U)/Barrel_Adapter_V);
+			u32ACLimit_S5 = (((Barrel_Adapter_W-(5*2))*10000)/Barrel_Adapter_V);
+		}
+
+#else
+
 		if (u16Barrel_Watt <= (150*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -154,6 +172,7 @@ void SmartChargerInputCurrentSetting(void)
 			u32ACLimit_S5 = (((Barrel_Adapter_W-(1*2))*10000)/Barrel_Adapter_V);
 		}
 
+#endif
 		break;
 
 	case (ADP_BARL_180W):

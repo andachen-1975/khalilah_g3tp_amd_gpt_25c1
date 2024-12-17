@@ -491,6 +491,7 @@
 	//#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 	//#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
 	#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+	#define BOOST_INPUT_CURRENT_RATIO_G3U		9000 // 90%
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
 
