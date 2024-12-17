@@ -584,17 +584,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_100W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X6C00;
+							u16SBC_Input_Current = 0x6C00;
 						}
 						else	// AC+DC
 						{
 							if (SystemIsS0)
 							{
-								u16SBC_Input_Current = 0X5900;
+								u16SBC_Input_Current = 0x5900;
 							}
 							else
 							{
-								u16SBC_Input_Current = 0X6300;
+								u16SBC_Input_Current = 0x6300;
 							}
 						}
 
@@ -603,17 +603,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_90W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X6200;
+							u16SBC_Input_Current = 0x6200;		// 5000mA
 						}
 						else	// AC+DC
 						{
 							if (SystemIsS0)
 							{
-								u16SBC_Input_Current = 0X5000;
+								u16SBC_Input_Current = 0x5000;	// 4000mA
 							}
 							else
 							{
-								u16SBC_Input_Current = 0X5900;
+								u16SBC_Input_Current = 0x5900;	// 4450mA
 							}
 						}
 
@@ -622,17 +622,40 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_65W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0X4600;
+							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+							{
+								// 20V
+								u16SBC_Input_Current = 0x4600;		// 3500mA
+							}
+							else // 15V
+							{
+								u16SBC_Input_Current = 0x5600;		// 4250mA
+							}
 						}
 						else	// AC+DC
 						{
-							if (SystemIsS0)
+							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 							{
-								u16SBC_Input_Current = 0X3A00;
+								// 20V
+								if (SystemIsS0)
+								{
+									u16SBC_Input_Current = 0x3A00;	// 2900mA
+								}
+								else
+								{
+									u16SBC_Input_Current = 0x4000;	// 3200mA
+								}
 							}
-							else
+							else	// 15V
 							{
-								u16SBC_Input_Current = 0X4000;
+								if (SystemIsS0)
+								{
+									u16SBC_Input_Current = 0x4D00;	// 3850mA
+								}
+								else
+								{
+									u16SBC_Input_Current = 0x5600;	// 4300mA
+								}
 							}
 						}
 
@@ -641,15 +664,20 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_45W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+							if (u16PD_SysVoltage > 0x012C) // 0x012C = 300*50mV = 15000mV
+							{
+								// VBUS = 20V
+								u16SBC_Input_Current = 0X3100;	// 2450mA
+							}
+							else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
 							{
 								// VBUS = 15V
-								u16SBC_Input_Current = 0X3100;
+								u16SBC_Input_Current = 0X4100;	// 3250mA
 							}
 							else
 							{
-								// VBUS = 20V
-								u16SBC_Input_Current = 0X4100;
+								// VBUS = 12V
+								u16SBC_Input_Current = 0X4B00;	// 3750mA
 							}
 						}
 						else	// AC+DC
@@ -658,26 +686,36 @@ void ChargerMethod(void)		// NEED TO CHECK
 							{
 								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 								{
+									// VBUS = 20V
+									u16SBC_Input_Current = 0X2800;	// 2000mA
+								}
+								else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
+								{
 									// VBUS = 15V
-									u16SBC_Input_Current = 0X2800;
+									u16SBC_Input_Current = 0X3600;	// 2700mA
 								}
 								else
 								{
-									// VBUS = 20V
-									u16SBC_Input_Current = 0X3600;
+									// VBUS = 12V
+									u16SBC_Input_Current = 0X4100;	// 3250mA
 								}
 							}
 							else
 							{
 								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 								{
+									// VBUS = 20V
+									u16SBC_Input_Current = 0X2C00;	// 2600mA
+								}
+								else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
+								{
 									// VBUS = 15V
-									u16SBC_Input_Current = 0X2C00;
+									u16SBC_Input_Current = 0X3A00;	// 2900mA
 								}
 								else
 								{
-									// VBUS = 20V
-									u16SBC_Input_Current = 0X3A00;
+									// VBUS = 12V
+									u16SBC_Input_Current = 0X4B00;	// 3750mA
 								}
 							}
 						}
