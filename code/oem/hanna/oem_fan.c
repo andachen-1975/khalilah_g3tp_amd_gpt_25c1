@@ -748,9 +748,6 @@ void InitThermalTable1(void)
 		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 		{
-			u8Fan1_Level = 1;
-			u8Fan2_Level = 1;
-
 			while (index<(sizeof(ThermalTable1_FullSpeed_G3U)/sizeof(thermal)))
 			{
 				*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed_G3U[index].CFan_On;
@@ -773,6 +770,10 @@ void InitThermalTable1(void)
 				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed_G3U[index].CFan2_Tar_RPM;
 				index++;
 			}
+
+			u8Fan1_Level = 1;
+			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan1_Tar_RPM;
+			u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan2_Tar_RPM;
 		}
 		else
 #endif
@@ -825,9 +826,6 @@ void InitThermalTable1(void)
 		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
 				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
 		{
-			u8Fan1_Level = 1;
-			u8Fan2_Level = 1;
-
 			while (index<(sizeof(ThermalTable1_FullSpeed_G3T)/sizeof(thermal)))
 			{
 				*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed_G3T[index].CFan_On;
@@ -850,6 +848,10 @@ void InitThermalTable1(void)
 				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed_G3T[index].CFan2_Tar_RPM;
 				index++;
 			}
+
+			u8Fan1_Level = 1;
+			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan1_Tar_RPM;
+			u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan2_Tar_RPM;
 		}
 		else
 #endif
@@ -921,6 +923,10 @@ void InitThermalTable2(void)
 				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed_G3U[index].CFan2_Tar_RPM;
 				index++;
 			}
+
+			u8Fan2_Level = 1;
+			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan1_Tar_RPM;
+			u8Fan2_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan2_Tar_RPM;
 		}
 		else
 #endif
@@ -980,6 +986,10 @@ void InitThermalTable2(void)
 				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed_G3T[index].CFan2_Tar_RPM;
 				index++;
 			}
+
+			u8Fan2_Level = 1;
+			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan1_Tar_RPM;
+			u8Fan2_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan2_Tar_RPM;
 		}
 		else
 #endif

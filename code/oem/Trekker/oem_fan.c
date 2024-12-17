@@ -858,9 +858,6 @@ void InitThermalTable1(void)
 		u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
 		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 #endif
-		u8Fan1_Level = 1;
-		u8Fan2_Level = 1;
-
 		while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 		{
 			*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
@@ -883,6 +880,10 @@ void InitThermalTable1(void)
 			*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed[index].CFan2_Tar_RPM;
 			index++;
 		}
+
+		u8Fan1_Level = 1;
+		u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan1_Tar_RPM;
+		u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan2_Tar_RPM;
 	}
 	else
 #endif	/* end of HP_GAMING_MODEL */
@@ -1169,6 +1170,10 @@ void InitThermalTable2(void)
 			*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_FullSpeed[index].CFan2_Tar_RPM;
 			index++;
 		}
+
+		u8Fan2_Level = 1;
+		u8Fan1_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan1_Tar_RPM;
+		u8Fan2_VGATbl_RPM = *asthermalVarsTable02[u8Fan2_Level].Fan2_Tar_RPM;
 	}
 	else
 #endif	/* end of HP_GAMING_MODEL */
