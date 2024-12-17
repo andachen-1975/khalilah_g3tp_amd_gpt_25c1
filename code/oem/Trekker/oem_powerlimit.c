@@ -242,7 +242,7 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
-#else //(PROJECT_PLATFORM == ENVY_ARL) (PROJECT_PLATFORM == ENVY_RPL)
+#else //(PROJECT_PLATFORM == ENVY_ARL_UMA) (PROJECT_PLATFORM == ENVY_RPL)
 
 //==========================================================
 //					UMA
@@ -257,13 +257,13 @@ const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	75,  56,  38,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	75,  56,  38,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	115, 84,  56,  38,  28,  19,  19,  19,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	120, 90,  60,  40,  30,  20,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
@@ -276,13 +276,13 @@ const UINT8 DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	44,  38,  31,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	66,  56,  47,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
@@ -690,7 +690,17 @@ void IntelSetSystemPowerState(UINT8 table_id)
 				else
 #endif
 				{
-					u8DPLX_MIN = DPLX_AC_LIGHT;
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA)	|| (PROJECT_PLATFORM == ENVY_RPL))
+
+					if (u8Adapter_Id == ADP_PD_65W)
+					{
+						u8DPLX_MIN = DPLX_AC_LIGHT_65W;
+					}
+					else
+#endif
+					{
+						u8DPLX_MIN = DPLX_AC_LIGHT;
+					}
 				}
 
 				break;
