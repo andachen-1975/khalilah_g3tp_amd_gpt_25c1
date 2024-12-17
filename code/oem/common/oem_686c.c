@@ -506,6 +506,25 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
 }
 #endif
 
+#if (TYPEC_PD_TYPE & RTK_PD) && (SUPPORT_REIMER_UPDATE)
+void PM2_Cmd_62(void)     // Enable TBT FW update
+{
+	SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
+#if (PD_PortAll >= 2)
+	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
+	SET_MASK(RetimerFWUpdateStatus, UpdateStart);
+}
+void PM2_Cmd_63(void)     // disable TBT FW update
+{
+	SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
+#if (PD_PortAll >= 2)
+	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
+	CLEAR_MASK(RetimerFWUpdateStatus, UpdateStart);
+}
+#endif
+
 /*
  * Handle 68/6C command 7x for factoery test application
  */
@@ -2033,6 +2052,16 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0x61:
 		PM2_Cmd_61();
+		break;
+#endif
+#if (TYPEC_PD_TYPE & RTK_PD) && (SUPPORT_REIMER_UPDATE)
+
+	case 0x62:
+		PM2_Cmd_62();
+		break;
+
+	case 0x63:
+		PM2_Cmd_63();
 		break;
 #endif
 

@@ -370,6 +370,15 @@ typedef struct _rt_lpm_set_bbr_cts_
 	UINT8 data8;
 } rt_lpm_set_bbr_cts_s;
 
+typedef struct _rt_lpm_set_retimer_FW_
+{
+	BYTE cmd;
+	BYTE wr_data_len;
+	BYTE sub_cmd;
+	BYTE port_num;
+	BYTE data8;
+} _rt_lpm_set_retimer_FW_s;
+
 typedef struct _rt_lpm_set_sys_pwr_state_
 {
 	UINT8 cmd;
@@ -502,6 +511,12 @@ enum _rt_oem_lpm_set_bbr_cts_
 	rt_pd_set_bbr_cmd_done,
 };
 
+enum _rt_oem_lpm_set_retimer_fw_update_mode
+{
+	rt_pd_set_retimer_update_cmd,
+	rt_pd_set_retimer_update_cmd_wait,
+	rt_pd_set_retimer_update_cmd_done,
+};
 enum _rt_oem_lpm_set_pr_swap_
 {
 	rt_pd_set_pr_swap_init,
