@@ -982,7 +982,10 @@ typedef struct _ACPI_EC_SMBUS
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_OGH_TIMER             	ECMEM_U8(ECRAM+0x63)
 
-/* Free 0x0364 ~ 0x0366 */
+/* Free 0x0364 */
+
+#define u8SENSOR3_PSV_TRIP0			ECMEM_U8(ECRAM+0x65)
+#define u8SENSOR3_PSV_TRIP1			ECMEM_U8(ECRAM+0x66)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8SYS_MISC3                	ECMEM_U8(ECRAM+0x67)
 #define lid_factory_mode            BIT0    /* 1: LID SW debug mode enable */
@@ -1229,8 +1232,9 @@ typedef struct _BAT_Type_Data
 #define u8SHUTDOWN_CAUSE			ECMEM_U8(ECRAM+0xA9)	///* */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8HP_WMI0 					ECMEM_U8(ECRAM+0xAA)
-#define sensor_act1                	BIT2	/* 1 : Intel DPTF thermal sensor status register, sensor 1 */
-#define sensor_act2                	BIT3	/* 1 : Intel DPTF thermal sensor status register, sensor 2 */
+#define sensor_act3      			BIT1    // 1 : Intel DPTF thermal sensor status register, sensor 3 (GPU)
+#define sensor_act1                	BIT2	/* 1 : Intel DPTF thermal sensor status register, sensor 1 (IR)  */
+#define sensor_act2                	BIT3	/* 1 : Intel DPTF thermal sensor status register, sensor 2 (TM6) */
 #define sys_screen_on               BIT4	/* 0 : backlight OFF  1: backlight ON notify EC CS or not */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
