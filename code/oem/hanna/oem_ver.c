@@ -39,15 +39,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3T_G3U";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/09/26";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/12/16";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 ARL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "75141M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "75301M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "751400";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "753000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == G3TA_RPL_HR)
@@ -56,15 +56,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TA";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/09/13";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/12/16";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 RPL-HR 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "76001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "76101M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "760002";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "761000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else
@@ -73,15 +73,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TC";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/09/13";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/12/16";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 1.0 RPL-HXR 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "77001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "77101M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "770004";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "771000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
