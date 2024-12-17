@@ -3232,7 +3232,14 @@ typedef struct _PD_INT_STS
 //#define F_Rtk_Int_P1	        	BIT1
 #define u8RtkPD_PWRSTATE_DlyCNT 	ECMEM_U8(OEMRAMC+0x0E)
 #define PWRSTATE_DlyMAXCNT			30	// timebase: 10ms
-/* Free 0x0C0F */
+
+#if SUPPORT_REIMER_UPDATE
+	#define RetimerFWUpdateStatus	ECMEM_U8(OEMRAMC+0x0F)
+	#define	UpdateStart		BIT0
+#else
+	/* Free 0x0C0F */
+#endif
+
 #endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
 
 #if (TYPEC_PD_TYPE & IFX_PD)

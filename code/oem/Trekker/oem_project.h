@@ -677,6 +677,7 @@
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
+	#define SUPPORT_REIMER_UPDATE 		TRUE
 
 	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14))
 		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.

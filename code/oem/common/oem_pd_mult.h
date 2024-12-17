@@ -171,6 +171,8 @@ typedef struct _T_PD_DATA_
 #define rtGet_PORT_PWR			BIT3
 #define rtSet_Pd_Reset			BIT4
 #define rtSet_AuxMux_Auto		BIT5
+#define rtSet_Retimer_FW_mode   BIT6
+
 /*
  * TI FlowVar[PD_FLOWSIZE] ; Offset : 0x5F-0x61
  */

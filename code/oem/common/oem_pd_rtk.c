@@ -84,6 +84,7 @@ static UINT8 rt_PD_SetPdReset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_
 static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
 //static void rt_PD_UnconstrainedPwrCtrl(void);
@@ -2794,9 +2795,13 @@ const FUNCT_PTR_B_BS  realtek_pd_oem_driver[]=
 #ifdef RTK_Unify_Mod_ID
 	rt_PD_SetAuxmuxAuto,			/* FlowVar[2],BIT5  rtSet_AuxMux_Auto */
 #else
-	rt_PD_null,						/* FlowVar[2],BIT1 */
+	rt_PD_null,						/* FlowVar[2],BIT5 */
 #endif
+#if SUPPORT_REIMER_UPDATE
+	rt_PD_Set_Retimer_FW_Update_Mode,/* FlowVar[2],BIT6 rtSet_Retimer_FW_mode*/
+#else
 	rt_PD_null,						/* FlowVar[2],BIT6 */
+#endif
 	rt_PD_null,						/* FlowVar[2],BIT7 */
 };
 
@@ -4140,7 +4145,71 @@ static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 
 	return lpm_oem_func_notfinish;
 }
+#if SUPPORT_REIMER_UPDATE
+static UINT8 rt_lpm_set_retimer_FW_mode(UINT8 portnum_on_vendor_pd)
+{
+	_rt_lpm_set_retimer_FW_s *s = (_rt_lpm_set_retimer_FW_s*)(PD_I2C_Write_Buffer);
+	s->cmd = 0x20;
+	s->wr_data_len = 0x03;
+	s->sub_cmd = 0x00;
+	s->port_num = 0;
 
+	//if (SystemIsS5)
+	if (IS_MASK_SET(RetimerFWUpdateStatus,UpdateStart)) // to amend timing by PD vendor's request.
+	{
+		s->data8 = 0x00;    				// 0 : fw updte starts
+	}
+	else //if(SystemIsS0)
+	{
+		s->data8 = 0x01;    				// 1 : fw updte ends
+	}
+
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+
+static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
+{
+	//#define rt_pd_set_pdo_tcpm_is_connected_as_source_success 0x02
+	//#define rt_pd_set_pdo_tcpm_is_connected_as_sink_success 0x01
+	//#define rt_pd_set_pdo_cmd_fail 0x03
+	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
+
+	switch (pPPM.u8finistate_step)
+	{
+	case rt_pd_set_retimer_update_cmd:
+		if (rt_lpm_set_retimer_FW_mode(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_set_retimer_update_cmd_wait:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if ((s->fbit.cmd_sts == rt_i2c_command_finish_success)) 		// success
+			{
+				pPPM.u8finistate_step++;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)   // Error
+			{
+				return lpm_oem_func_fail;
+			}
+		}
+
+		break;
+
+	case rt_pd_set_retimer_update_cmd_done:
+		//asPDDataS[portnum_on_vendor_pd].bdbg1= 0xa4;
+		return lpm_oem_func_finish;
+		break;
+	}
+
+	return lpm_oem_func_notfinish;
+}
+#endif
 static UINT8 rt_lpm_set_sys_pwr_state(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_set_sys_pwr_state_s *s = (rt_lpm_set_sys_pwr_state_s*)(PD_I2C_Write_Buffer);
