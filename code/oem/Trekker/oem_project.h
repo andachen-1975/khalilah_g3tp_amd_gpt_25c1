@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				2
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -678,6 +678,8 @@
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
 	#define SUPPORT_REIMER_UPDATE 		TRUE
+	#define RTK_PD_Port1_TBT			TRUE
+	#define RTK_PD_Port2_TBT			FALSE
 
 	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14))
 		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
