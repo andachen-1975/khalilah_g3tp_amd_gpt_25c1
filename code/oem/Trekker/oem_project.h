@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				1
+#define Platform_Sel				2
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -505,7 +505,7 @@
 
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
-#else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL) || (PROJECT_PLATFORM == ENVY_RPL)
+#else //(PROJECT_PLATFORM == ENVY_ARL_DIS) (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL)
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #endif
 
@@ -692,7 +692,7 @@
 
 	#if ((PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_RPL_14))
 		#define Prj_Unify_Palt				0x02		// RPL / ADL
-	#else //(PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+	#else //(PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
 		#define Prj_Unify_Palt				0x01		// ARL / MTL
 	#endif
 
