@@ -2284,6 +2284,21 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 		}
 	}
 
+#ifdef AMD_MS_WAKE_DEBUG
+
+	if (SystemIsS0)
+	{
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+		{
+			if ((u8MSWake_Code != 0x0C) && IS_MASK_CLEAR(u8SYS_WAKE_SOURCE,kbd_wake))
+			{
+				u8MSWake_Code = 0x0C;
+				WakeUpReasonFIFO(u8MSWake_Code);
+			}
+		}
+	}
+
+#endif
 #endif
 }
 

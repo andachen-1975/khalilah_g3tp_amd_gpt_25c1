@@ -1035,12 +1035,8 @@ void PSWPressed(void)
 			 * System in S3
 			 */
 #ifdef AMD_MODERN_STANDBY_S3
-			if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
-			{
-				SET_MASK(u8SYS_WAKE_SOURCE, pwrbtn_wake);
-				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
-			}
-
+			SET_MASK(u8SYS_WAKE_SOURCE, pwrbtn_wake);
+			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #endif
 			PF_DNBSWON_ON();
 			break;
@@ -1063,12 +1059,12 @@ void PSWPressed(void)
 
 			if (u8BIOS_CMD != 0x5E)
 			{
-#ifdef AMD_MODERN_STANDBY_S3
+#ifdef AMD_MS_WAKE_DEBUG
 
-				if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+				if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)
+						&& IS_MASK_CLEAR(u8SYS_WAKE_SOURCE, pwrbtn_wake))
 				{
-					SET_MASK(u8SYS_WAKE_SOURCE, pwrbtn_wake);
-					WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+					WakeUpReasonFIFO(0x03);
 				}
 
 #endif
@@ -1370,6 +1366,15 @@ void LID_Close(void)
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		SET_MASK(u8KBLed_Event,KB_BL_OFF_BY_Lid);
+#ifdef AMD_MS_WAKE_DEBUG
+
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)
+				&& IS_MASK_CLEAR(u8SYS_WAKE_SOURCE,lid_wake))
+		{
+			WakeUpReasonFIFO(0x15);
+		}
+
+#endif
 	}
 
 #ifdef WIN11_24H2_WAKE_EVENT
@@ -1382,7 +1387,11 @@ void LID_Close(void)
 		 */
 		ACPI_Gen_Int(QEVENT_SCI);
 		SET_MASK(u8SYS_WAKE_SOURCE,lid_wake);
+#ifdef AMD_MS_WAKE_DEBUG
+		WakeUpReasonFIFO(0x11);
+#else
 		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+#endif
 	}
 
 #endif
@@ -1523,6 +1532,15 @@ void LID_Open(void)
 		}
 
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+#ifdef AMD_MS_WAKE_DEBUG
+
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)
+				&& IS_MASK_CLEAR(u8SYS_WAKE_SOURCE,lid_wake))
+		{
+			WakeUpReasonFIFO(0x05);
+		}
+
+#endif
 	}
 
 	EVT_RamDebug(0xB1);

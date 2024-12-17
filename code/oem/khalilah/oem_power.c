@@ -1928,6 +1928,9 @@ void S0_SXCommVar(void)
 	OEM_S0_SXCommVar();
 	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+thermal_factory_mode+bios_fan_fullon));
 	u8SYS_WAKE_SOURCE = 0;
+#ifdef AMD_MS_WAKE_DEBUG
+	u8MSWake_Code = 0;
+#endif
 	u8BAT1_Critical_Time = 0;
 	u8BAT1_Critical_Action = 0;
 	EnableConfigSmartCharger();
@@ -3493,6 +3496,9 @@ void Hook_LPCRST(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 		/* AMD Platform need wake source to send wake up event from MS */
 		u8SYS_WAKE_SOURCE = 0;
+#ifdef AMD_MS_WAKE_DEBUG
+		u8MSWake_Code = 0;
+#endif
 #endif
 	}
 
@@ -4593,7 +4599,7 @@ void WakeUpReasonFIFO(UINT8 WakeID)
 {
 	int i;
 
-	for (i=7; i>0; i--)
+	for (i=15; i>0; i--)
 	{
 		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
 	}

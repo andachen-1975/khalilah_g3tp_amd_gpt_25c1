@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -731,7 +731,8 @@
 	#define UART_SMBUS_DEBUG	        FALSE
 #endif
 
-#define EC_HANG_DEBUG
+#define EC_HANG_DEBUG							/* Define : save IRQ for hang up debug */
+#define AMD_MS_WAKE_DEBUG						/* Define : save wake source */
 
 /****************************************************************************
 

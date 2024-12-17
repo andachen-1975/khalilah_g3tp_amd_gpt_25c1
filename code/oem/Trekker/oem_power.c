@@ -4674,7 +4674,7 @@ void WakeUpReasonFIFO(UINT8 WakeID)
 {
 	int i;
 
-	for (i=7; i>0; i--)
+	for (i=15; i>0; i--)
 	{
 		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
 	}

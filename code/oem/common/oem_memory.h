@@ -3941,12 +3941,12 @@ typedef struct _IR_DATA
 #define u16PECI_RDPL4        	    ECMEM_U16(OEMRAMF+0xE2)
 #define u16PECI_Max_PL4		    	ECMEM_U16(OEMRAMF+0xE4)
 #define u16PECI_DCMode_PL4	    	ECMEM_U16(OEMRAMF+0xE6)
-/* Free 0x0FE8 ~ 0x0FF4 */
-//#define ThermistorCnt	    		ECMEM_U8(OEMRAMF+0xFC)
-#define u8GPU_Enable_WA_Timer    	ECMEM_U8(OEMRAMF+0xF5)
-#define u8Steven_Test0         		ECMEM_U8(OEMRAMF+0xF6)
-#define u8Steven_Test1         		ECMEM_U8(OEMRAMF+0xF7)
-#define u8Steven_Test2         		ECMEM_U8(OEMRAMF+0xF8)
+/* Free 0x0FE8 ~ 0x0FEA */
+#define u8MSWake_Code				ECMEM_U8(OEMRAMF+0xEB)
+#define u8GPU_Enable_WA_Timer    	ECMEM_U8(OEMRAMF+0xEC)
+#define u8Steven_Test0         		ECMEM_U8(OEMRAMF+0xED)
+#define u8Steven_Test1         		ECMEM_U8(OEMRAMF+0xEE)
+#define u8Steven_Test2         		ECMEM_U8(OEMRAMF+0xEF)
 
 /* ### 0x0FF8 ~ 0x0FFF ###
  * M.S Wake up Source Variable
@@ -3955,9 +3955,9 @@ typedef struct _IR_DATA
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _Wakeup_Reason
 {
-	UINT8   u8Wake_Readon_Buf[8];	/* [0xFF:0xF8] - */
+	UINT8   u8Wake_Readon_Buf[16];	/* [0xFF:0xF8] - */
 } U_Wakeup_Reason;
-#define u_WakeUpReason_Array		(*((U_Wakeup_Reason *)(OEMRAMF+0xF8)))
+#define u_WakeUpReason_Array		(*((U_Wakeup_Reason *)(OEMRAMF+0xF0)))
 #define WakeUpReason_Array			u_WakeUpReason_Array.u8Wake_Readon_Buf
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 

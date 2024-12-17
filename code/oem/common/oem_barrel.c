@@ -195,12 +195,12 @@ void ConfigACIn(void)
 	else
 #endif
 	{
-#ifdef AMD_MODERN_STANDBY_S3
+#ifdef AMD_MS_WAKE_DEBUG
 
-		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED)
+				&& IS_MASK_CLEAR(u8SYS_WAKE_SOURCE, acin_wake))
 		{
-			SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
-			WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+			WakeUpReasonFIFO(0x24);
 		}
 
 #endif
@@ -304,7 +304,11 @@ void ConfigACOut(void)
 		 */
 		ACPI_Gen_Int(QEVENT_SCI);
 		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
+#ifdef AMD_MS_WAKE_DEBUG
+		WakeUpReasonFIFO(0x30);
+#else
 		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
+#endif
 	}
 	else
 #endif
