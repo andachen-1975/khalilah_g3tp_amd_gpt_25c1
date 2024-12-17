@@ -491,7 +491,7 @@
 //-----------------------------------------------------------------------------
 // DPTF
 //-----------------------------------------------------------------------------
-#define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
+#define INTEL_DPTF_SUPPORT      	FALSE   // True : Dynamic Platform and Thermal Framework
 
 //-----------------------------------------------------------------------------
 // Mailbox (back door)

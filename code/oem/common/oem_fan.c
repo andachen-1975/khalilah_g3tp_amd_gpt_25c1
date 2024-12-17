@@ -2129,7 +2129,7 @@ void Check_GC6_Status(void)
 	}
 }
 
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 /*
  * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.
@@ -2179,7 +2179,7 @@ void DoDptfIntEvent(void)		// [CHECKED]
 	 */
 	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en)
 			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
-			&& (!xEC_HostCSFlg)
+			&& (!u8HOST_CS_FLAG)
 	   )
 	{
 #if (IR_SENSOR_SUPPORT)
@@ -2203,21 +2203,20 @@ void DoDptfIntEvent(void)		// [CHECKED]
 
 #if 1 // Polling DPTF alive status
 
-		if (IS_MASK_CLEAR(Platform_MISC, dptf_off))
+		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
 		{
-			wDPTFaliveDbc++;
+			u8DFTP_AliveTimer++;
 
-			if (wDPTFaliveDbc >= 60)
+			if (u8DFTP_AliveTimer >= 60)
 			{
-				wDPTFaliveDbc = 0;
-				ECQEvent(Q_DPTF_Alive_event, SCIMode_Normal); // QF3
+				u8DFTP_AliveTimer = 0;
+				ECQEvent(Q_DPTF_Alive_event, SCIMODE_NORMAL); // QF3
 			}
 		}
 
 #endif
 	}
 }
-
 
 void ECNotifyDTT(void)
 {
@@ -2230,7 +2229,7 @@ void ECNotifyDTT(void)
 		CLEAR_MASK(u8DTTStatus, DTT_AdaterSmallThan65W);
 	}
 
-	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))	// AC plug in
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in)) // AC plug in
 	{
 		if (IS_MASK_SET(u8THERMAL_MODE, performance_mode))
 		{

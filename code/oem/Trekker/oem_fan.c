@@ -858,6 +858,7 @@ void InitThermalTable1(void)
 		u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
 		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 #endif
+
 		while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 		{
 			*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
@@ -2620,7 +2621,7 @@ void Check_GC6_Status(void)
 		}
 	}
 }
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 /*
  * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.

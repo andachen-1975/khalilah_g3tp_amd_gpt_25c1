@@ -941,7 +941,7 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		Fan2ThermalManager();
 	}
 
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 	/* check DPTF driver */
 	CheckDPTFdriver();
 	/* DPTF trip point send Qevent */

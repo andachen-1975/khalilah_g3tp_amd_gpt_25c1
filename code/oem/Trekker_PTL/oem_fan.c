@@ -2357,7 +2357,7 @@ void Check_GC6_Status(void)
 		}
 	}
 }
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 /*
  * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.

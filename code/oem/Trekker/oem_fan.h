@@ -174,7 +174,7 @@ extern void IRSensorWorkaround(void);
 	#endif
 #endif
 
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 	extern void CheckDPTFdriver(void);
 	extern void DoDptfIntEvent(void);
 	extern void ECNotifyDTT(void);
