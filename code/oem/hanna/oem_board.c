@@ -152,7 +152,7 @@ UINT16 SetupHwVcLimit(void)
 		
 		case ARL_H_GN22_80W:
 			/* define 105C to assert alarm */
-			u16hw_vc_limit = 0x00B8;
+			u16hw_vc_limit = 0x00FA;
 			break;
 		
 		case ARL_H_GN21_145W_5PHASE:
@@ -202,8 +202,8 @@ UINT16 SetupHwVcLimitFactory(void)
 		break;
 
 	case ARL_H_GN22_80W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 
 	case ARL_H_GN21_145W_5PHASE:

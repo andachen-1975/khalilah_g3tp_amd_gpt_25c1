@@ -52,16 +52,16 @@ typedef enum
  */
 #define Fan1AlwaysOnSpeed		1800	/* Fan 1 Set always on when HPCC exist */
 #define Fan2AlwaysOnSpeed		1600	/* Fan 2 Set always on when HPCC exist */
-#define Fan1AlwaysOnSpeed_G3U	1700	/* Fan 1 Set always on when HPCC exist */
-#define Fan2AlwaysOnSpeed_G3U	2000	/* Fan 2 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed_G3U	2000	/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed_G3U	1700	/* Fan 2 Set always on when HPCC exist */
 
 /*
  * Fan Max RPM
  */
 #define K_FAN1_MAX_SPEED		48
 #define K_FAN2_MAX_SPEED		51
-#define K_FAN1_MAX_SPEED_G3U	50
-#define K_FAN2_MAX_SPEED_G3U	50
+#define K_FAN1_MAX_SPEED_G3U	54
+#define K_FAN2_MAX_SPEED_G3U	54
 
 /*
  * TM6 Fan Override
@@ -97,15 +97,15 @@ typedef enum
  */
 #define TLOCAL_PROCHOT_ON				72
 #define TLOCAL_PROCHOT_OFF				68
-#define TLOCAL_PROCHOT_ON_G3U			72
-#define TLOCAL_PROCHOT_OFF_G3U			68
+#define TLOCAL_PROCHOT_ON_G3U			75
+#define TLOCAL_PROCHOT_OFF_G3U			71
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
 #define TLOCAL_LID_CLOSE_SHUTDOWN		72
 #define TIME_LOCAL_SHUTDOWN				300
-#define TLOCAL_LID_CLOSE_SHUTDOWN_G3U	72
+#define TLOCAL_LID_CLOSE_SHUTDOWN_G3U	75
 #define TIME_LOCAL_SHUTDOWN_G3U			300
 
 /*
