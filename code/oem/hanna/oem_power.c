@@ -2856,7 +2856,8 @@ void EnterDeepSleep(void)
 	}
 
 #else
-	u32_wake_time = 120 * 32;
+	//u32_wake_time = 120 * 32;
+	u32_wake_time = 180 * 32;		/* Change to 180 sec from 120 sec for EE request	*/
 #endif
 	InitExternalTimer3(u32_wake_time);
 #endif
