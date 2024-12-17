@@ -2691,6 +2691,17 @@ void DoDptfIntEvent(void)		// [CHECKED]
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
 
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS) // For GPU Sku.
+
+		/* Sensor 3 for GPU */
+		if ((u8GPU_TEMP > u8SENSOR3_PSV_TRIP1 && u8SENSOR3_PSV_TRIP1 != 0)
+				|| (u8GPU_TEMP < u8SENSOR3_PSV_TRIP0 && u8SENSOR3_PSV_TRIP0 != 0))
+		{
+			SET_MASK(u8HP_WMI0, sensor_act3);
+			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL); // QF1
+		}
+
+#endif
 #if 1 // Polling DPTF alive status
 
 		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
