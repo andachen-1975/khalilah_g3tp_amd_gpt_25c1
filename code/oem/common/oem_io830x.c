@@ -66,18 +66,9 @@ void IOExtender_Init(void)
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_ECA, &data1, 0))		{ return; }
 
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	data1 = INPUT;
-
-	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRC0, &data1, 0))	{ return; }
-
-	data1 = OUTPUT;
-#else
 	data1 = OUTPUT;
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRC0, &data1, 0))	{ return; }
-
-#endif
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_GPCRC1, &data1, 0))	{ return; }
 

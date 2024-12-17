@@ -830,8 +830,8 @@
 #endif
 
 #if (PROJECT_PLATFORM == OMEN_G3V)
-	#define SSD2_RST_ON()   	CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* SSD2_AUX_RST# LO	*/
-	#define SSD2_RST_OFF()    	SET_MASK(u8IO_GPDRC,BIT(2))		/* SSD2_AUX_RST# HI	*/
+	#define SSD2_RST_ON()   	CLEAR_MASK(GPDRJ,BIT(1)) 		/* SSD2_AUX_RST# LO	*/
+	#define SSD2_RST_OFF()    	SET_MASK(GPDRJ,BIT(1)) 			/* SSD2_AUX_RST# HI	*/
 #endif
 
 #define HUB_PWR_ON()			/**/

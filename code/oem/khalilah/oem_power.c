@@ -498,7 +498,7 @@ UINT8 PF_SSD_ON(void)
 		}
 	}
 	else
-#endif
+#endif	/* end of PROJECT_PLATFORM == OMEN_G3TP */
 	{
 #if HP_PLN_SUPPORT
 		NVMe_SSD_PLN_Mode(pln_Mode_main_on);

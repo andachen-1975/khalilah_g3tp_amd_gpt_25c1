@@ -37,7 +37,7 @@
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
-//	#define HP_25C1_BATTERY_CHANGED
+	#define HP_25C1_BATTERY_CHANGED
 #endif
 
 /****************************************************************************
