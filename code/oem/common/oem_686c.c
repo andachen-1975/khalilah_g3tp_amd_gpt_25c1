@@ -509,17 +509,25 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
 #if (TYPEC_PD_TYPE & RTK_PD) && (SUPPORT_REIMER_UPDATE)
 void PM2_Cmd_62(void)     // Enable TBT FW update
 {
+#if (RTK_PD_Port1_TBT==TRUE)
 	SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
 #if (PD_PortAll >= 2)
+#if (RTK_PD_Port2_TBT==TRUE)
 	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
 #endif
 	SET_MASK(RetimerFWUpdateStatus, UpdateStart);
 }
 void PM2_Cmd_63(void)     // disable TBT FW update
 {
+#if (RTK_PD_Port1_TBT==TRUE)
 	SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
 #if (PD_PortAll >= 2)
+#if (RTK_PD_Port2_TBT==TRUE)
 	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
 #endif
 	CLEAR_MASK(RetimerFWUpdateStatus, UpdateStart);
 }

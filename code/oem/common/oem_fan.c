@@ -2203,14 +2203,14 @@ void DoDptfIntEvent(void)		// [CHECKED]
 
 #if 1 // Polling DPTF alive status
 
-		if (IS_MASK_CLEAR(Platform_MISC, dptf_off))
+		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
 		{
-			wDPTFaliveDbc++;
+			u8DFTP_AliveTimer++;
 
-			if (wDPTFaliveDbc >= 60)
+			if (u8DFTP_AliveTimer >= 60)
 			{
-				wDPTFaliveDbc = 0;
-				ECQEvent(Q_DPTF_Alive_event, SCIMode_Normal); // QF3
+				u8DFTP_AliveTimer = 0;
+				ECQEvent(Q_DPTF_Alive_event, SCIMODE_NORMAL); // QF3
 			}
 		}
 
