@@ -319,7 +319,7 @@
  * --------------------------------------------------------------------------
  * GPB0(IO_INT#)		GPI			0			0			0
  * GPB1(LID_EC#)		GPI			0			0			0
- * GPB2(USB_BC_ON)		GPO			0			0			0
+ * GPB2(CAM_WP#_EC)(MV)	GPO			0			0			0
  * GPB3(NBSWON#_EC)		GPI			0			0			0
  * GPB4(N/A)
  * GPB5(ADP_IN)			GPI			0			0			0
@@ -332,7 +332,7 @@
 
 #define PORTB0_CTRL     INPUT           /* IO_INT#				*/
 #define PORTB1_CTRL     INPUT           /* LID_EC#				*/
-#define PORTB2_CTRL     OUTPUT          /* USB_BC_ON			*/
+#define PORTB2_CTRL     OUTPUT          /* CAM_WP#_EC(MV)		*/
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
@@ -845,8 +845,8 @@
 #define MRESET_OFF()            /**/
 
 #if (SUPPORT_CAMERA_WP)
-	#define CAMERA_WP_ON()		//CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
-	#define CAMERA_WP_OFF()		//SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
+	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		SET_MASK(GPDRB,BIT(2))			/* CAM_WP# HI (Write Protect Disable)	*/
 #endif
 
 #if (TYPEC_PD_SUPPORT)
@@ -888,14 +888,14 @@
 #define TYPEC_CHG_HI_ON()
 #define TYPEC_CHG_HI_OFF()
 
-#define TYPEA_CHG_ON() 	        SET_MASK(GPDRB,BIT(2))          /* USB_BC_ON HI	*/
-#define TYPEA_CHG_OFF()	        CLEAR_MASK(GPDRB,BIT(2))        /* USB_BC_ON LO	*/
+#define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
+#define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
 
-#define TYPEA_CHG_HI_ON()       SET_MASK(GPDRJ,BIT(1))          /* ILIM_SET HI	*/
-#define TYPEA_CHG_HI_OFF()      CLEAR_MASK(GPDRJ,BIT(1))        /* ILIM_SET LO	*/
+#define TYPEA_CHG_HI_ON()       /* ILIM_SET HI	*/
+#define TYPEA_CHG_HI_OFF()      /* ILIM_SET LO	*/
 
-#define USBCTRL2_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
-#define USBCTRL2_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
+#define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
+#define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/

@@ -301,6 +301,9 @@ UINT8 S5_Pch_Gpio_PwrOff(void)
  */
 UINT8 S0_Pch_Gpio_PwrOn(void)
 {
+#if (SUPPORT_CAMERA_WP)
+	CAMERA_WP_OFF();
+#endif
 	Hook_A20ON();
 	Hook_KBRSTOFF();
 #if (PMIC_FW_UPDATE)
@@ -626,6 +629,9 @@ UINT8 PF_MAINON_OFF(void)
 {
 	MAINON_OFF();
 	LTE_POWER_OFF();
+#if (SUPPORT_CAMERA_WP)
+	CAMERA_WP_ON();
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -796,19 +802,6 @@ void PF_ME_UNLOCK(void)
 	ME_UNLOCK();           // Disable ME function
 	//ME_UNLOCK_PinType=OUTPUT;
 }
-
-#if (SUPPORT_CAMERA_WP)
-UINT8 PF_CAMERA_WP_ON(void)
-{
-	CAMERA_WP_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
-	return 1;
-}
-#endif
-
 
 /*
  * Enable CPU PECI Pin
@@ -1223,9 +1216,6 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_Check_ACPRESENT,       0,      0,  },
 	{ PF_SUSON_OFF,             0,      0,  },
 	{ PF_HUB_PWR_OFF,           0,      0,  },
-#if (SUPPORT_CAMERA_WP)
-	{ PF_CAMERA_WP_ON,          0,      0,  },
-#endif
 	{ PF_PCH_PROCHOT_OFF,       0,      0,  },
 	{ PF_RVCC_OFF,              0,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
