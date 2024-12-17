@@ -14,8 +14,8 @@
 #include "../core/core_config.h"
 
 /*
- * Project Setting
- */
+* Project Setting
+*/
 
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
@@ -29,18 +29,23 @@
 
 //#define FORCE_BOARD
 
-#define SUPPORT_M1_EC				FALSE
+#define SUPPORT_M1_EC				TRUE
 
 #if (SUPPORT_M1_EC)
-	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
-	#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
+	#if (PROJECT_PLATFORM == OMEN_G3V)
+		#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#else
+		#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
+	#endif
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-//#define G3TP_PV
+
 /****************************************************************************
  *
  *
@@ -387,7 +392,7 @@
 //#define HP_BLT_LCAP_DEBUG					/* When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
-#define HP_PLN_SUPPORT				TRUE
+#define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #define HP_LID_AUTO_WAKE_24C2
 #define HP_AMD_FAN_POLICY_25C1		TRUE
