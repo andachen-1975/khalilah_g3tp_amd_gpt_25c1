@@ -53,15 +53,15 @@
 
 #define PLATFORM_ID					AMD_PLATFORM
 #define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
-//#define HP_CONNECTEDSTANDBY				/* Define : Support intel Connected Standby */
-#define DISABLE_PWRBTNRST_BY_LID	TRUE
-#define PWRSW_8S_HWRST_SUPPORT		5		/* Define : Support Power button hold 8 sec EC HW reset */
+//#define HP_CONNECTEDSTANDBY				/* Define : intel Connected Standby */
+#define DISABLE_PWRBTNRST_BY_LID	FALSE
+#define PWRSW_8S_HWRST_SUPPORT		5		/* Define : Power button hold 8 sec EC HW reset */
 
 
-#define HP_GAMING_MODEL				TRUE
-#define HP_GAMING_PKEY				FALSE	//TRUE
-#define HP_OMEN_OGH					TRUE	/* True : OGH control SPL/sPPT/fPPT by WMI */
-#define HP_SW_FAN_SUPPORT			TRUE
+#define HP_GAMING_MODEL				TRUE	/* True : gaming model feature */
+#define HP_GAMING_PKEY				FALSE	/* True : interface with per key MCU */
+#define HP_OMEN_OGH					TRUE	/* True : OGH setup SPL/sPPT/fPPT by WMI */
+#define HP_SW_FAN_SUPPORT			TRUE	/* True : softeware fan eature */
 
 #define CONFIG_ESPI_INTERFACE
 
@@ -72,12 +72,12 @@
  *
  *
 *****************************************************************************/
-#define SMBUS_CENTER_SUPPORT  				/* Define : for SMBus service center */
-//#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
+#define SMBUS_CENTER_SUPPORT  				/* Define : SMBus service center */
+//#define SMBUS_TOOL_SUPPORT				/* Define : SMBus utility*/
 //#define SMCLK2_PIN_SEL_SUPPORT			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
 
-#define SMBUS4_SUPPORT        				/* Define : Support SMBUS channel D */
-#define SMBUS5_SUPPORT        				/* Define : Support SMBUS channel E */
+#define SMBUS4_SUPPORT        				/* Define : SMBUS channel D */
+#define SMBUS5_SUPPORT        				/* Define : SMBUS channel E */
 
 /****************************************************************************
  *
@@ -157,44 +157,44 @@
  *
 *****************************************************************************/
 
-#define MIRROR_CODE_SUPPORT             	/* Define : Support iTE mirror code : download from BIOS flash*/
+#define MIRROR_CODE_SUPPORT             	/* Define : iTE mirror code - download from BIOS flash*/
 #define BBK_CHECKSUM_SUPPORT
 //#define BBK_PROTECT_SUPPORT
 //#define MIRROR_WRITEONCE_SUPPORT
 
-#define EC_128KB					0
-#define EC_256KB					1
-#define EC_CODE_SIZE				EC_256KB
+#define EC_128KB						0
+#define EC_256KB						1
+#define EC_CODE_SIZE					EC_256KB
 
-#define IS_EFLASH_256()				1		// (EC_CODE_SIZE == EC_256KB)
+#define IS_EFLASH_256()					1		// (EC_CODE_SIZE == EC_256KB)
 //#define IS_EFLASH_128()					// (EC_CODE_SIZE == EC_128KB)
 
 
 #ifdef MIRROR_WRITEONCE_SUPPORT
-	#define BBkMirrorSize           0x00  	/* Mirror Size (0x7F = 128 KB) */
+	#define BBkMirrorSize           	0x00  	/* Mirror Size (0x7F = 128 KB) */
 #else
 
 	#if (EC_CODE_SIZE == EC_128KB)
-		#define BBkMirrorSize    	0x7D	/* Mirror Size (126 KB) */
+		#define BBkMirrorSize    		0x7D	/* Mirror Size (126 KB) */
 	#elif (EC_CODE_SIZE == EC_256KB)
-		//#define BBkMirrorSize 	0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
-		#define BBkMirrorSize		0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
+		//#define BBkMirrorSize 		0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
+		#define BBkMirrorSize			0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
 	#endif
 
 #endif /*MIRROR_WRITEONCE_SUPPORT*/
 
 
 #ifdef CONFIG_ESPI_INTERFACE
-	#define EC_Signature_7th 		0xA4	/* eSPI */
+	#define EC_Signature_7th 			0xA4	/* eSPI */
 #else
-	#define EC_Signature_7th 		0xA5	/* LPC */
+	#define EC_Signature_7th 			0xA5	/* LPC */
 #endif
 #ifdef MIRROR_CODE_SUPPORT
-	#define EC_Signature_Flag       0x95	/* Mirror Enable */
-	#define EC_Signature_Addr       BBkMirrorSize
+	#define EC_Signature_Flag       	0x95	/* Mirror Enable */
+	#define EC_Signature_Addr       	BBkMirrorSize
 #else
-	#define EC_Signature_Flag 		0xB5	/* Mirror Disable */
-	#define EC_Signature_Addr 		0xAA
+	#define EC_Signature_Flag 			0xB5	/* Mirror Disable */
+	#define EC_Signature_Addr 			0xAA
 #endif
 
 
@@ -208,8 +208,8 @@
 
 /* CPU Platform Setting */
 #if (PLATFORM_ID == INTEL_PLATFORM)
-	#define PECI_SUPPORT                   	/* Define : support PECI function */
-	#define PM3_SUPPORT                    	/* Define : For intel PECI stress tool and other OEM command via PMC3 */
+	#define PECI_SUPPORT                   	/* Define : PECI function */
+	#define PM3_SUPPORT                    	/* Define : intel PECI stress tool and other OEM command via PMC3 */
 	#define PM4_SUPPORT
 	//#define AMD_GPU_POWER_CONTROL
 
@@ -226,29 +226,29 @@
 
 	#define SUPPORT_BIOS_ROM_32MB		FALSE
 #else	/* AMD_PLATFORM */
-	#define AMD_MODERN_STANDBY_S3
-	#define AMD_STT_V20
-	#define AMD_STT_MIN_LIMIT
-	#define WIN11_24H2_WAKE_EVENT
-	// #define APML_ACPI_DBG
+	#define AMD_MODERN_STANDBY_S3				/* Define : APU M.S as S3 */
+	#define AMD_STT_V20							/* Define : report temperature to APU */
+	#define AMD_STT_MIN_LIMIT					/* Define : setup STT Min Power Limit to APU*/
+	#define WIN11_24H2_WAKE_EVENT				/* Define : SCI wake MS in Win11 24C1 */
+	// #define APML_ACPI_DBG					/* Define : debug setup APML in non-acpi */
 	#ifdef CONFIG_ESPI_INTERFACE
-		#define ESPI_INTERFACE_SUPPORT	TRUE
-		#define VW_SCI_SMI_SUPPORT		FALSE
-		#define VW_PLTRST_SUPPORT		TRUE
+		#define ESPI_INTERFACE_SUPPORT	TRUE	/* True : eSPI interface */
+		#define VW_SCI_SMI_SUPPORT		FALSE	/* True : eSPI VW of SCI/SMI */
+		#define VW_PLTRST_SUPPORT		TRUE	/* True : eSPI VW of PTLRST */
 	#else
 		#define ESPI_INTERFACE_SUPPORT	FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
-	#define SUP_NV_SPL_fPPT_sPPT
+	#define SUP_NV_SPL_fPPT_sPPT				/* Define : NV Link to update SPL/sPPT */
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
-#define AMD_THERMAL_SUPPORT 	    FALSE   /* TRUE : Support AMD VGA thermal sensor */
-#define NVIDIA_DB20_SUPPORT			TRUE
+#define AMD_THERMAL_SUPPORT 	    	FALSE   /* True : AMD VGA thermal sensor */
+#define NVIDIA_DB20_SUPPORT				TRUE	/* True : NV DBDC 2.0 feature */
 
 /* 0/1:Start address only active [31:12] */
-#define MMIO_BIOS_MEMORY_ADDR		0xFE700000
+#define MMIO_BIOS_MEMORY_ADDR			0xFE700000
 
 /****************************************************************************
  *
@@ -257,25 +257,25 @@
  *
  *
 *****************************************************************************/
-#define PS2_interface				FALSE
-#define TouchPad_only       	    TRUE    /* TRUE : Only touch pad device in this project */
+#define PS2_interface					FALSE
+#define TouchPad_only       	    	TRUE    /* True : Only touch pad device in this project */
 /*
  * Note : If TouchPad_only is set, remeber to call
  * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
  */
 
 #if (TouchPad_only)
-	#define MultiplexedModes    	FALSE   /* 1 : Support multiplexed modes. */
-	#define PS2IFHotPlugHotSwap     0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MultiplexedModes    		FALSE   /* True : multiplexed modes. */
+	#define PS2IFHotPlugHotSwap     	0       /* True : PS2 interface hot-plug, hot-swap */
 #else
-	#define MultiplexedModes    	TRUE    /* 1 : Support multiplexed modes. */
-	#define PS2IFHotPlugHotSwap     0       /* 1 : Support PS2 interface hot-plug, hot-swap */
+	#define MultiplexedModes    		TRUE    /* True : multiplexed modes. */
+	#define PS2IFHotPlugHotSwap     	0       /* True : PS2 interface hot-plug, hot-swap */
 #endif
 
-//#define ITPD_DRIVER_ACK_SUPPORT        	/* Define : EC will respond to mouse driver */
+//#define ITPD_DRIVER_ACK_SUPPORT        		/* Define : EC will respond to mouse driver */
 #if (PS2_interface)
-	#define Hook_Func_DisablePS2			/* hook function to oem check touch pad disable*/
-	#define Hook_Func_CheckPS2Wake			/* hook function to oem check check s3 tp wake*/
+	#define Hook_Func_DisablePS2				/* hook function to oem check touch pad disable*/
+	#define Hook_Func_CheckPS2Wake				/* hook function to oem check check s3 tp wake*/
 #endif
 
 /****************************************************************************
@@ -285,24 +285,24 @@
  *
  *
  ****************************************************************************/
-//#define KB_FnStickKey           	0      	/* TRUE : for Fn stick key function */
-#define KB_HW_KeyScan                       /* To support hardward keyscan */
+//#define KB_FnStickKey           		0      	/* True : for Fn stick key function */
+#define KB_HW_KeyScan                       	/* To support hardward keyscan */
 
 #ifdef KB_HW_KeyScan
-	#define KB_CLICK_TWICE_DEBOUNCE	35		/* ignore same key in 35 ms */
+	#define KB_CLICK_TWICE_DEBOUNCE		35		/* ignore same key in 35 ms */
 #else
-	#define GPO_EXT_MATRIX     		FALSE 	/* TRUE : for sw scan ,using GPO Pin scan keyboard */
+	#define GPO_EXT_MATRIX     			FALSE 	/* TRUE : for sw scan ,using GPO Pin scan keyboard */
 	#if (GPO_EXT_MATRIX)
-		#define GPOKeyPin1H		    SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
-		#define GPOKeyPin1L		    CLEAR_MASK(GPDRF,BIT(0))
-		#define GPOKeyPin1Ctl	    GPCRF0  // GPCRF0
+		#define GPOKeyPin1H		    	SET_MASK(GPDRF,BIT(0))	// For extend GPIO scan keys
+		#define GPOKeyPin1L		    	CLEAR_MASK(GPDRF,BIT(0))
+		#define GPOKeyPin1Ctl	    	GPCRF0  // GPCRF0
 	#endif
 #endif
-#define KSO1617_FORCE_GPIO    		0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
+#define KSO1617_FORCE_GPIO    			0		/* 1: KSO16,KSO17 force output low when enter ec sleep */
 
 
 /*delay get keyboard buf when os init/disable/enable kb (AD/AE) */
-#define KB_OS_INIT_DELAY			TRUE	/* TRUE : Key occur in AD/AE command */
+#define KB_OS_INIT_DELAY				TRUE	/* TRUE : Key occur in AD/AE command */
 #if 0
 	#define KB_SKIP_FIND_PATH_LINE	11
 #endif
@@ -310,8 +310,8 @@
 //OEM_IN_KERNAL
 //#define OEMCheckInKernal
 
-#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* kernal keyboard scan extend io source */
-#define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* TRUE : from ec gpio pin , FALSE : from io extender */
+#define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* True : kernal keyboard scan extend io source */
+#define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* True : from ec gpio pin , FALSE : from io extender */
 
 /****************************************************************************
  *
@@ -321,8 +321,8 @@
  *
  ****************************************************************************/
 
-#define IO8013_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       		TRUE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO8013_SUPPORT       			FALSE 	// TRUE : Enable IO expander 8013 IC function
+#define IO830x_SUPPORT       			TRUE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
@@ -335,16 +335,16 @@
  *
  *
  ****************************************************************************/
-#define SUPPORT_LPC_PMIO_CONTROL    TRUE
-#define SUPPORT_PWRBTN_SCANCODE     FALSE
-#define SUPPORT_PWRBTN_OVR_MODE     FALSE
-#define G3TP_SI_GPIO				FALSE
+#define SUPPORT_LPC_PMIO_CONTROL    	TRUE
+#define SUPPORT_PWRBTN_SCANCODE     	FALSE
+#define SUPPORT_PWRBTN_OVR_MODE     	FALSE
+#define G3TP_SI_GPIO					FALSE	/* True : G3TP SI HW */
 
 
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL			TRUE	/* TRUE: For gaming model of lighting control */
+#define LIGHTING_CONTROL				TRUE	/* True : gaming model of lighting control */
 #if (LIGHTING_CONTROL)
 	//#define SUPPORT_LEDDRV_TLC59116
 	//#define SUPPORT_LEDDRV_NXP9955B
@@ -357,55 +357,55 @@
 	#define HP_4ZONE_OGH_RGB_PATCH			FALSE
 #endif
 
-#define HP_ACTION_KEY                       /* Define for HP action key function */
-#define HP_FN_STICK_KEY           	TRUE    /* Define for HP Fn stick key function */
-#define HP_SYSTEM_ERROR_LED                 /* Define for System error led function */
+#define HP_ACTION_KEY                       	/* Define : HP action key function */
+#define HP_FN_STICK_KEY           		TRUE    /* True :  HP Fn stick key function */
+#define HP_SYSTEM_ERROR_LED                 	/* Define : System error led function */
 
 #ifdef HP_SYSTEM_ERROR_LED
-	#define HP_SYSTEM_ERROR_CAPSLK_LED		/* Define for system error led == caps lock led */
+	#define HP_SYSTEM_ERROR_CAPSLK_LED			/* Define : system error led == caps lock led */
 #endif
-//#define HP_GSENSOR                        /* Define for HP Mobile mode or desktop mode */
+//#define HP_GSENSOR                        	/* Define : HP Mobile mode or desktop mode */
 
-#define HP_WRITE_PROTECT                  	/* Define for HP BIOS BBK and EC space write protection */
-#define HP_THERMAL_POLICY                   /* Define support CPU thermal policy for cool sense. */
-#define HP_BSOD_HOTKEY             			/* Define EC generate NMI 0x80 BSOD by hotkey */
-#define HP_BAT_SHIP_MODE                  	/* Ship mode doesn't support of volks 20121120 doesn't support */
-#define HP_BAT_STORAGE_MODE                 /* Battery Storage mode control. */
-#define HP_BAT_SHIP_MODE_23C1		TRUE	/* Since 23C1 project change from storage mode to ship mode */
-#define HP_LID_BAT_STORAGE_MODE		FALSE
-#define ENTER_BAT_STORAGE_MODE		0
-#define ENTER_BAT_SHIP_MODE			1
-#define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
-#define HP_NEW_ACIN_FLOW			TRUE
-#define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
-#define HP_TWO_STEPS_RESET_TIMER	FALSE
-#define HP_PWRBTN_RESET_RTC			TRUE
-//#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
-//new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
-#define HP_BLT_SUPPORT				TRUE
-#define HP_BLTE_BEHAVIOR			TRUE    // Battery Low Temperature environment behaviors (in 21C2 Common Spec.)
-//#define HP_BLT_LCAP_DEBUG					/* When define, HP battery Low Temp/Low Cap Testing */
-#define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
-#define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
-#define HP_PLN_SUPPORT				FALSE
-#define HP_PC_BEEPSOUND_SUPPORT		FALSE
-#define HP_LID_AUTO_WAKE_24C2
-#define HP_AMD_FAN_POLICY_25C1		TRUE
-#define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
+#define HP_WRITE_PROTECT                  		/* Define : HP BIOS BBK and EC space write protection */
+#define HP_THERMAL_POLICY                   	/* Define : CPU thermal policy for cool sense. */
+#define HP_BSOD_HOTKEY             				/* Define : EC generate NMI 0x80 BSOD by hotkey */
+#define HP_BAT_SHIP_MODE                  		/* Define : Ship mode doesn't support of volks 20121120 doesn't support */
+#define HP_BAT_STORAGE_MODE                 	/* Define : Battery Storage mode control. */
+#define HP_BAT_SHIP_MODE_23C1			TRUE	/* Define : Since 23C1 project change from storage mode to ship mode */
+#define HP_LID_BAT_STORAGE_MODE			FALSE
+#define ENTER_BAT_STORAGE_MODE			0
+#define ENTER_BAT_SHIP_MODE				1
+#define HP_BAT_CRITICAL_MODE			ENTER_BAT_SHIP_MODE
+#define HP_NEW_ACIN_FLOW				TRUE
+#define HP_TWO_RTC_TIMER				FALSE	/* True : Win11 two RTC timer */
+#define HP_TWO_STEPS_RESET_TIMER		FALSE
+#define HP_PWRBTN_RESET_RTC				TRUE	/* True : long hold power buttton to reset RTC */
+//#define HP_LidCloseDisableIKB             	/* Define : When Lid close, EC need disable internal keyboard. */
+//#define HP_ECIdleBlinkLED    					/* Define : blinking CapsLED during EC in idle */
+#define HP_BLT_SUPPORT					TRUE	/* True : battery low temperature */
+#define HP_BLTE_BEHAVIOR				TRUE    /* True : Battery Low Temperature environment behaviors (in 21C2 Common Spec.) */
+//#define HP_BLT_LCAP_DEBUG						/* Define : When define, HP battery Low Temp/Low Cap Testing */
+#define MMIO_ECRAM_SUPPORT				FALSE	/* True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM! */
+#define SUPER_KB_SUPPORT				TRUE    /* True : The power button and LED are located inside the keyboard */
+#define HP_PLN_SUPPORT					FALSE	/* True : SSD PLN protect feature */
+#define HP_PC_BEEPSOUND_SUPPORT			FALSE	/* True : PC beep clock */
+#define HP_LID_AUTO_WAKE_24C2					/* Define : Opened Lid to wake system from S4/S5 */
+#define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */
+#define SUPPORT_CAMERA_WP				TRUE	/* True : camera firmware update write protect */
 
 /*
  * Control ACPI
  */
-#define ACPI_SMBUS_SUPPORT          TRUE    // True : for ACPI Smbus function
-#define ACPI_SMSELECTOR             TRUE    // True : for Q 62/66 PCU only
-#define ACPI_EC_QEVENT          	TRUE    // True : BIOS need to set acpi_os flag for EC, when system in ACPI mode
-#define ACPI_QEVENT_PEND          	TRUE    // True : EC will pending q-event, if 62/66 IBF
+#define ACPI_SMBUS_SUPPORT          	TRUE    // True : for ACPI Smbus function
+#define ACPI_SMSELECTOR             	TRUE    // True : for Q 62/66 PCU only
+#define ACPI_EC_QEVENT          		TRUE    // True : BIOS need to set acpi_os flag for EC, when system in ACPI mode
+#define ACPI_QEVENT_PEND          		TRUE    // True : EC will pending q-event, if 62/66 IBF
 
 /*
  * Power sequence
  */
-#define EC_SLEEP_SUPPORT          	TRUE   // True : support EC sleep mode
-#define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
+#define EC_SLEEP_SUPPORT          		TRUE   	// True : support EC sleep mode
+#define POWER_SEQUENCE_ONLY         	FALSE   // True : only support 1ms function
 
 #ifdef CONFIG_ESPI_INTERFACE
 	#if (VW_PLTRST_SUPPORT)
@@ -416,94 +416,91 @@
 		#define PLTRST_WUI63_Support	FALSE	// True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 	#endif
 #else
-	#define LPCRST_WUI4_Support		TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
-	#define PLTRST_WUI63_Support    FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
+	#define LPCRST_WUI4_Support			TRUE   	// True : LPC  PLT reset to WUI 4 (GPD2 = PLATFORM RESET)
+	#define PLTRST_WUI63_Support    	FALSE   // True : ESPI PLT reset to WUI 4 (GPD4 = PLATFORM RESET) , False :  PLT RESET in ESPI VW
 #endif
 
-#define EXT3_WAKE_SUPPORT           TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
-#define EC_EXTWD_SUPPORT       		FALSE   // True : Real time watch dog 2
-#define EC_DISABLE_SHUTDOWN         FALSE   // True : EC will check ICT_TEST pin to enable/disable software shutdown
-#define Note_BIOS_Batlow            FALSE   // True : issue Q2E per percentage after battery low
+#define EXT3_WAKE_SUPPORT           	TRUE    // True : Using external timer 1 to wake up EC from deep sleep mode
+#define EC_EXTWD_SUPPORT       			FALSE   // True : Real time watch dog 2
+#define EC_DISABLE_SHUTDOWN         	FALSE   // True : EC will check ICT_TEST pin to enable/disable software shutdown
+#define Note_BIOS_Batlow            	FALSE   // True : issue Q2E per percentage after battery low
 
 #if (HP_FN_STICK_KEY)
 	#undef KB_FnStickKey
-	#define KB_FnStickKey			TRUE
+	#define KB_FnStickKey				TRUE
 #endif
 
-#define nVidia_PPAB_Support 		TRUE
-#define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
-#define NV_TSP_SUPPORT						/* nVidia TSP function to control system power in DC */
-#define SUP_OCP_LIMIT_TIMES					/* define protect time by project */
+#define nVidia_PPAB_Support 			TRUE	/* True : nVidia PPAB */
+#define nVidia_DBDC_SUPPORT				FALSE	/* True : nVidia Dynamic Boost by battery capacity */
+#define NV_TSP_SUPPORT							/* Define : nVidia TSP function to control system power in DC */
+#define SUP_OCP_LIMIT_TIMES						/* Define : setup protect time by project */
 //-----------------------------------------------------------------------------
 // Fan & Thermal
 //-----------------------------------------------------------------------------
-#define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
-#define SUPPORT_FAN_90A				FALSE
-#define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#define DISABLE_FAN_ERRORS			FALSE	// false : enable Fan error (BIOS will dispatch in DB)
-#define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
-#define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
-#define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
-#define IR_SENSOR_SUPPORT			TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
-#define IR_SENSOR_SLEEP_SUPPORT		FALSE	// True : Support IR sensor sleep mode
-#define IEC62368_SUPPORT			TRUE	// True : Support thermal 62368 criteria
-#define IEC62368_S4_SUPPORT			TRUE
-#define BARREL_RTL_DX_SUPPORT		FALSE
-#define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
-#define THERMISTER_S4_SUPPORT   	TRUE
+#define HP_FAN_RUN_TIME_CHECK			TRUE	/* True : run time check fan rpm function */
+#define SUPPORT_FAN_90A					FALSE	/* True : 90A incorrect fan speed */
+#define SUPPORT_FAN_ERROR_LOG			TRUE	/* True : log fan error tp debug */
+#define DISABLE_FAN_ERRORS				FALSE	/* True : disable Fan error (BIOS will dispatch in DB) */
+#define VGA_TEMP_SENSOR_SUPPORT     	TRUE    /* True : Support VGA thermal sensor Nvidia */
+#define TEMP_SENSOR_1_SUPPORT      		FALSE   // True : Support thermal sensor 1
+#define TEMP_SENSOR_2_SUPPORT      		FALSE   // True : Support thermal sensor 2
+#define IR_SENSOR_SUPPORT				TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
+#define IR_SENSOR_SLEEP_SUPPORT			FALSE	// True : Support IR sensor sleep mode
+#define IEC62368_SUPPORT				TRUE	// True : Support thermal 62368 criteria
+#define IEC62368_S4_SUPPORT				TRUE	/* True : thermal 62368 enter s4 criteria */
+#define BARREL_RTL_DX_SUPPORT			FALSE
+#define FAN_NOISE_SIGNAL_SUPPORT		TRUE	/* True : Microsoft fan noise reduction feature (HP Fan Noise Signal) Implement */
+#define THERMISTER_S4_SUPPORT   		TRUE	/* True : Board sensor enter S4 */
 
 //-----------------------------------------------------------------------------
 // Battery
 //-----------------------------------------------------------------------------
 
-//#define CHARGER_NVDC_SUPPORT		TRUE	// Move to OEM_ChargerCtrl.H
-#define BAT_CHARGER_SUPPORT         TRUE    // True : Battery function enable
-#define BAT_LOW_SHUTDOWN_SUPPORT  	FALSE   // Battery RSOC = 0 and RM < 20 mAh EC shutdown system.
-#define BAT_OTP_PSTATE_SUPPORT		FALSE	/* Battery OTP to change P-State */
-#define SUPPORT_S0_0p7C_LIMIT		FALSE
+//#define CHARGER_NVDC_SUPPORT			TRUE	// Move to OEM_ChargerCtrl.H
+#define BAT_CHARGER_SUPPORT         	TRUE    // True : Battery function enable
+#define BAT_LOW_SHUTDOWN_SUPPORT  		FALSE   /* True : Battery RSOC = 0 and RM < 20 mAh EC shutdown system. */
+#define BAT_OTP_PSTATE_SUPPORT			FALSE	/* Battery OTP to change P-State */
+#define SUPPORT_S0_0p7C_LIMIT			FALSE
 
 //-----------------------------------------------------------------------------
 // PECI
 //-----------------------------------------------------------------------------
 #ifdef PECI_SUPPORT
-	#define PECI_RD_CPU_TEMP		TRUE	// 1 : Getting CPU temperature via PECI interface
-	#define PECI_RD_DRAM_TEMP		FALSE
-	#define PECI_RD_PKG_TEMP		FALSE
-	#define AC_TURBO_ALGORITHM		TRUE
-	#define DYNAMIC_PL1_SUPPORT		FALSE // For Pre-DB test//TRUE	// True : support Dynamic PL1 function.
-	#define OCP_DPL1_SUPPORT        TRUE    // Ture : support OCP DPL1 function
-	#define PECIPL1_Enable          TRUE    // True : Enables PECI power limit 1.
-	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
-	//#define PECIPL3_Enable        TRUE    // True : Enables PECI power limit 3.
-	#define PECIPL4_Enable          TRUE    // True : Enables PECI power limit 4.
-	#define PECI_PKG_POWER_SUPPORT	FALSE
+	#define PECI_RD_CPU_TEMP			TRUE	// 1 : Getting CPU temperature via PECI interface
+	#define PECI_RD_DRAM_TEMP			FALSE
+	#define PECI_RD_PKG_TEMP			FALSE
+	#define AC_TURBO_ALGORITHM			TRUE
+	#define DYNAMIC_PL1_SUPPORT			FALSE // For Pre-DB test//TRUE	// True : support Dynamic PL1 function.
+	#define OCP_DPL1_SUPPORT        	TRUE    // Ture : support OCP DPL1 function
+	#define PECIPL1_Enable          	TRUE    // True : Enables PECI power limit 1.
+	#define PECIPL2_Enable          	TRUE    // True : Enables PECI power limit 2.
+	//#define PECIPL3_Enable        	TRUE    // True : Enables PECI power limit 3.
+	#define PECIPL4_Enable          	TRUE    // True : Enables PECI power limit 4.
+	#define PECI_PKG_POWER_SUPPORT		FALSE
 #else
-	#define PECI_RD_CPU_TEMP		FALSE	// 1 : Getting CPU temperature via PECI interface
-	#define PECI_RD_DRAM_TEMP		FALSE
-	#define AC_TURBO_ALGORITHM		FALSE
-	#define DYNAMIC_PL1_SUPPORT		FALSE	// True : support Dynamic PL1 function.
-	#define OCP_DPL1_SUPPORT        FALSE	// Ture : support OCP DPL1 function
-	#define PECIPL1_Enable          FALSE   // True : Enables PECI power limit 1.
-	#define PECIPL2_Enable          FALSE   // True : Enables PECI power limit 2.
-	//#define PECIPL3_Enable        FALSE   // True : Enables PECI power limit 3.
-	#define PECIPL4_Enable          FALSE   // True : Enables PECI power limit 4.
+	#define PECI_RD_CPU_TEMP			FALSE	// 1 : Getting CPU temperature via PECI interface
+	#define PECI_RD_DRAM_TEMP			FALSE
+	#define AC_TURBO_ALGORITHM			FALSE
+	#define DYNAMIC_PL1_SUPPORT			FALSE	// True : support Dynamic PL1 function.
+	#define OCP_DPL1_SUPPORT        	FALSE	// Ture : support OCP DPL1 function
+	#define PECIPL1_Enable          	FALSE   // True : Enables PECI power limit 1.
+	#define PECIPL2_Enable          	FALSE   // True : Enables PECI power limit 2.
+	//#define PECIPL3_Enable        	FALSE   // True : Enables PECI power limit 3.
+	#define PECIPL4_Enable          	FALSE   // True : Enables PECI power limit 4.
 #endif
 
 //-----------------------------------------------------------------------------
 // DPTF
 //-----------------------------------------------------------------------------
-#define INTEL_DPTF_SUPPORT      	FALSE   // True : Dynamic Platform and Thermal Framework
+#define INTEL_DPTF_SUPPORT      		FALSE    // True : Dynamic Platform and Thermal Framework
 
 //-----------------------------------------------------------------------------
 // Mailbox (back door)
 //-----------------------------------------------------------------------------
-#define MAILBOX_RW_ECRAM           	TRUE    // True : Host can read/write ec ram via mailbox
-#define MAILBOX_RD_ECRAM            TRUE    // True : Host can read ec ram via mailbox
-#define MAILBOX_WR_ECRAM           	TRUE    // True : Host can write ec ram via mailbox
-#define MAILBOX_HOOK_SUPPORT        TRUE    // True : Hook function For mailbox write EC space
-
-
-
+#define MAILBOX_RW_ECRAM           		TRUE    // True : Host can read/write ec ram via mailbox
+#define MAILBOX_RD_ECRAM            	TRUE    // True : Host can read ec ram via mailbox
+#define MAILBOX_WR_ECRAM           		TRUE    // True : Host can write ec ram via mailbox
+#define MAILBOX_HOOK_SUPPORT        	TRUE    // True : Hook function For mailbox write EC space
 
 /****************************************************************************
  *
@@ -512,18 +509,18 @@
  *
  *
  ****************************************************************************/
-#define TYPEC_PD_SUPPORT			TRUE	// True : support TI PD Controller
+#define TYPEC_PD_SUPPORT				TRUE	// True : support TI PD Controller
 //--------------------------
-#define NONE_PD						0
-#define TI_PD						BIT0
-#define IFX_PD						BIT1
-#define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
-#define MULTI_PD					(BIT7|TI_PD)			//Or TI only 1 port
+#define NONE_PD							0
+#define TI_PD							BIT0
+#define IFX_PD							BIT1
+#define RTK_PD							BIT2	// if enable RTK , UCSI must be true.
+#define MULTI_PD						(BIT7|TI_PD)			//Or TI only 1 port
 
 #if (TYPEC_PD_SUPPORT)
-	#define TYPEC_PD_TYPE			MULTI_PD//RTK_PD	// Select supported PD vendor
+	#define TYPEC_PD_TYPE				MULTI_PD//RTK_PD	// Select supported PD vendor
 #else
-	#define TYPEC_PD_TYPE			NONE_PD
+	#define TYPEC_PD_TYPE				NONE_PD
 #endif
 
 #if (TYPEC_PD_SUPPORT)
@@ -632,19 +629,19 @@
 //-----------------------------------------------------------------------------
 // Barrel Adapter
 //-----------------------------------------------------------------------------
-#define SUPPORT_ADP_45W				FALSE	// Platform support 45W adapter
-#define SUPPORT_ADP_65W				FALSE	// Platform support 65W adapter
-#define SUPPORT_ADP_90W				FALSE	// Platform support 90W adapter
-#define SUPPORT_ADP_120W			FALSE	// Platform support 120W adapter
-#define SUPPORT_ADP_135W			FALSE	// Platform support 135W adapter
-#define SUPPORT_ADP_150W			FALSE	// Platform support 150W adapter
-#define SUPPORT_ADP_180W			FALSE	// Platform support 180W adapter
-#define SUPPORT_ADP_200W			FALSE	// Platform support 200W adapter
-#define SUPPORT_ADP_230W    		TRUE	// Platform support 230W adapter
-#define SUPPORT_ADP_280W    		FALSE	// Platform support 280W adapter
-#define SUPPORT_ADP_330W			FALSE	// Platform support 330W adapter
+#define SUPPORT_ADP_45W					FALSE	// Platform support 45W adapter
+#define SUPPORT_ADP_65W					FALSE	// Platform support 65W adapter
+#define SUPPORT_ADP_90W					FALSE	// Platform support 90W adapter
+#define SUPPORT_ADP_120W				FALSE	// Platform support 120W adapter
+#define SUPPORT_ADP_135W				FALSE	// Platform support 135W adapter
+#define SUPPORT_ADP_150W				FALSE	// Platform support 150W adapter
+#define SUPPORT_ADP_180W				FALSE	// Platform support 180W adapter
+#define SUPPORT_ADP_200W				FALSE	// Platform support 200W adapter
+#define SUPPORT_ADP_230W    			TRUE	// Platform support 230W adapter
+#define SUPPORT_ADP_280W    			FALSE	// Platform support 280W adapter
+#define SUPPORT_ADP_330W				FALSE	// Platform support 330W adapter
 
-#define SATColNum					5		// The Column Number of SmartAdapterTab
+#define SATColNum						5		// The Column Number of SmartAdapterTab
 
 //
 //-----------------------------------------------------------------------------
@@ -680,20 +677,20 @@
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
-#define EC_EXT2_WA               	TRUE    //
-#define HOST_OBF_WA           		TRUE   	// OBF
-#define SUPPORT_SHUTTERCAM			FALSE
-#define BOE_PANEL_NOISE_WA					/* Define : Fix Panel Nosie Workaround */
+#define EC_EXT2_WA               		TRUE    //
+#define HOST_OBF_WA           			TRUE   	// OBF
+#define SUPPORT_SHUTTERCAM				FALSE
+#define BOE_PANEL_NOISE_WA						/* Define : Fix Panel Nosie Workaround */
 /* Khalilah project to fix Panel T10 timing  */
 
 //-----------------------------------------------------------------------------
 // Project work run
 //-----------------------------------------------------------------------------
-#define BAT_CSP_SUPPORT  			TRUE	// Battery CSP (Cell Swelling Prevention) mode
+#define BAT_CSP_SUPPORT  				TRUE	// Battery CSP (Cell Swelling Prevention) mode
 
-#define HP_BAT_SAFETY_SUPPORT		FALSE
-#define HP_BAT_COUNTERFEIT_SUPPORT	TRUE	// enable
-#define HP_BAT_CARE_SUPPORT			TRUE
+#define HP_BAT_SAFETY_SUPPORT			FALSE
+#define HP_BAT_COUNTERFEIT_SUPPORT		TRUE	// enable
+#define HP_BAT_CARE_SUPPORT				TRUE
 
 /*
 	TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
@@ -701,7 +698,7 @@
 	** Battery Care Function (80%): The battery charge stops at 76~80%.
 	** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
-#define LID_OFF_PWRON_HDMI_SUPPORT	TRUE
+#define LID_OFF_PWRON_HDMI_SUPPORT		TRUE
 
 //-----------------------------------------------------------------------------
 // OEM Save Data to EC Flash
@@ -742,50 +739,50 @@
 
  ****************************************************************************/
 #if (PROJECT_PLATFORM == OMEN_G3V)
-	#define PMIC_FW_UPDATE						FALSE
+	#define PMIC_FW_UPDATE				FALSE
 #else
-	#define PMIC_FW_UPDATE						TRUE
+	#define PMIC_FW_UPDATE				TRUE
 #endif
 
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
+	#define PMIC_FW_UPDATE_MPS_CPU		TRUE
 	#define PMIC_MPS_2825
-	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
-	#define PMIC_FW_UPDATE_UPI              FALSE
-	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_MPS_GPU		FALSE
+	#define PMIC_FW_UPDATE_UPI          FALSE
+	#define PMIC_FW_UPDATE_RICHTEK		FALSE
+	#define PMIC_FW_UPDATE_AOS			FALSE
 #else
-	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
-	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
-	#define PMIC_FW_UPDATE_UPI              FALSE
-	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU		FALSE
+	#define PMIC_FW_UPDATE_MPS_GPU		FALSE
+	#define PMIC_FW_UPDATE_UPI          FALSE
+	#define PMIC_FW_UPDATE_RICHTEK		FALSE
+	#define PMIC_FW_UPDATE_AOS			FALSE
 #endif
 
 //-----------------------------------------------------------------------------
 // OEM Debug selection
 // Note : All default should be disable
 //-----------------------------------------------------------------------------
-#define EC_S3_FASTBOOT_SUPPORT      FALSE	// True : EC wakes up system from S3 automatic
-#define EC_S3_FASTBOOT_TIME         3000	// Time base is 1ms
-#define EC_S4S5_FASTBOOT_SUPPORT    FALSE	// True : EC wakes up system from S4 or S5 automatic
-#define EC_S4S5_FASTBOOT_TIME       3000	// Time base is 1ms
-#define EC_CPU_85_SUPPORT           FALSE	// True : the cpu temperature always 85.
-#define EC_FAN_ALWAYS_ON_SUPPORT    FALSE	// True : Fan always on for DB SMT or debug used.
-#define EC_QEVENT_DEBUG             FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
-#define EC_PORT_80H_DEBUG           TRUE	// for db debug
-#define EC_PORT_80H_DEBUG_MAXIM6958	TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
-#define CATERR_DETECTION			FALSE	//
+#define EC_S3_FASTBOOT_SUPPORT      	FALSE	// True : EC wakes up system from S3 automatic
+#define EC_S3_FASTBOOT_TIME         	3000	// Time base is 1ms
+#define EC_S4S5_FASTBOOT_SUPPORT    	FALSE	// True : EC wakes up system from S4 or S5 automatic
+#define EC_S4S5_FASTBOOT_TIME       	3000	// Time base is 1ms
+#define EC_CPU_85_SUPPORT           	FALSE	// True : the cpu temperature always 85.
+#define EC_FAN_ALWAYS_ON_SUPPORT    	FALSE	// True : Fan always on for DB SMT or debug used.
+#define EC_QEVENT_DEBUG             	FALSE	// True : Write Q-Event number to u8QEvent_Debug (0x4F7)
+#define EC_PORT_80H_DEBUG           	TRUE	// for db debug
+#define EC_PORT_80H_DEBUG_MAXIM6958		TRUE	// for used with MAXIM IC - MAX6958/MAX6959.
+#define CATERR_DETECTION				FALSE	//
 
 #if (!EC_PORT_80H_DEBUG_MAXIM6958)
-	#define EC_PORT_80H_DEBUG_GPIO  FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO  	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #else
-	#define EC_PORT_80H_DEBUG_GPIO  FALSE	// ENABLE for DB debug send 80 port data to gpio
+	#define EC_PORT_80H_DEBUG_GPIO  	FALSE	// ENABLE for DB debug send 80 port data to gpio
 #endif
 
-#define EC_ITPD_WAKE_DEBUG          FALSE
-#define EC_ACPI_DEBUG               FALSE
-#define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
+#define EC_ITPD_WAKE_DEBUG          	FALSE
+#define EC_ACPI_DEBUG               	FALSE
+#define DEBUG_DISABLE_ALL_PROTECT		FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
 //------------------------------------------------------------
 // Debug Message function
