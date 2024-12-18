@@ -850,6 +850,23 @@ void TiPDSetPortRole(void)		// NEED TO CHECK 0528
 	}
 }
 
+/*
+ * Setting TYPE-C port current when system loading change
+ */
+void TiPdSetPortCurrent(UINT8 port_num, UINT8 port_current)
+{
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[port_num].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))
+	{
+		/* setup Type-C Current */
+		PD_I2C_Read_Buffer[0] &= 0xFC;
+		PD_I2C_Read_Buffer[0] |= port_current;
+
+		if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[port_num].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 1, 0))
+		{
+		}
+	}
+}
+
 UINT8 PD_ClrDeadBattery(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)

@@ -2414,6 +2414,7 @@ typedef struct _SYS_AVG_I
 #define PState_NV_Status			0x0A
 #define PState_Factory_Mode			0x0B
 
+#define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 
 /* Free 0x0829 ~ 0x082E -  */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

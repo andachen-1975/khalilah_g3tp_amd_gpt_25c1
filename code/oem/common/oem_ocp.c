@@ -961,11 +961,24 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			 * EC control PROCHOT when bat cap < 40%
 			 */
 			EnableACAPUProcHot();
+#ifdef NV_TSP_SUPPORT
+			u8DPLX_LAST = u8DPLX;
+			PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_0A9);
+#endif
 		}
 	}
 	else
 	{
 		DisableACAPUProcHot();
+#ifdef NV_TSP_SUPPORT
+
+		if ((u8DPLX_LAST != u8DPLX) && (u8DPLX != u8DPLX_MAX))
+		{
+			u8DPLX_LAST = u8DPLX;
+			PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_3A);
+		}
+
+#endif
 	}
 
 	UpdateAPU_PackagePowerTb(u8DPLX);
