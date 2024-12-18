@@ -14,6 +14,10 @@
 
 #if ((TYPEC_PD_SUPPORT))
 
+	#define b0PORT_CURRENT_0A9			0x00
+	#define b0PORT_CURRENT_1A5			0x01
+	#define b0PORT_CURRENT_3A			0x02
+
 	#if (TYPEC_PD_CHARGER)
 		extern UINT8 PD_GetPowerPath(UINT8 Port_Num);
 		extern UINT8 PD_SetPowerDisable(UINT8 Port_Num);
@@ -53,6 +57,7 @@
 	extern void oem_pd_SXToS0(void);
 	extern void oem_pd_S0ToSX(void);
 	extern void oem_pd_power_on_init(void);
+	extern void PdSetPortCurrent(UINT8 port_num, UINT8 port_current);
 	#ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
 		extern void PD_DP_DEVICE_NOTIFY(void);
 	#endif

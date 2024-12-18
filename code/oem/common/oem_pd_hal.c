@@ -43,6 +43,34 @@ void UartMsg_GetPDPowerPath(WORD Value)
 
 #endif
 
+/*
+ * Set TYPE-C port current when system loading over limit and back to normal
+ */
+
+void PdSetPortCurrent(UINT8 port_num, UINT8 port_current)
+{
+	switch (System_Pd_type)
+	{
+#if (TYPEC_PD_TYPE & RTK_PD)
+
+	case RTK_PD :
+		break;
+#endif
+#if (TYPEC_PD_TYPE & IFX_PD)
+
+	case IFX_PD :
+		break;
+#endif
+#if (TYPEC_PD_TYPE & TI_PD)
+
+	case TI_PD :
+		TiPdSetPortCurrent(port_num, port_current);
+		break;
+#endif
+	}
+}
+
+
 #if (TYPEC_PD_SUPPORT)
 
 #if (TYPEC_PD_CHARGER)

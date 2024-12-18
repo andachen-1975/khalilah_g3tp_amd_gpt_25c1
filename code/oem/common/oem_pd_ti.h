@@ -202,6 +202,7 @@ extern void PD_Init_Var(UINT8 PortN, UINT8 all);
 extern void TiCheck_PD_BC12(UINT8 Port);
 extern void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig);
 extern void TiPDSetPortRole(void);
+extern void TiPdSetPortCurrent(UINT8 port_num, UINT8 port_current);
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 	extern UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable);
