@@ -600,6 +600,8 @@ typedef struct _SCI_EVT_BUF
 #define lid_auto_state				BIT0	/* 1: */
 #define acdc_auto_state				BIT1	/* 1: */
 
+#define u8BOOT_Debug				ECMEM_U8(OEMRAM2+0xB6)
+#define b0SLP_S3_Issue				BIT0
 
 /* ### 0x02B8 ~ 0x02FF ###
  * Smart Battery Charger Register Variable

@@ -333,21 +333,23 @@ UINT8 PF_Read_SUSB(void)
 	else
 	{
 		CLEAR_MASK(u8PowerSeq_Flag, slps3_on);
+		SET_MASK(u8BOOT_Debug,b0SLP_S3_Issue);
 		u16RTC_Reset_Time++;
 	}
 
-#if 0 // If DCI enabling to disable this
+#if (PLATFORM_ID == AMD_PLATFORM)
 
-	if ((u16RTC_Reset_Time >=1000)&&(u16RTC_Reset_Time <1010))
+	/* If DCI BIOS enabling, need to disable this code */
+	if ((u16RTC_Reset_Time >= 500) && (u16RTC_Reset_Time < 510))
 	{
-		//RSMRST_ON();
+		RSMRST_ON();
 	}
 	else
 	{
-		//RSMRST_OFF();
+		RSMRST_OFF();
 	}
 
-	if (u16RTC_Reset_Time >=2500)
+	if (u16RTC_Reset_Time >= 2500)
 	{
 		// To trigger RTC reset before system power on
 		BRAM[56] = 0x55;
@@ -1976,6 +1978,7 @@ UINT8 S0_S5Variable(void)
 	u8System_Pwr_State = SYSTEM_S5;
 	/* clear lid open wake S4 debug flag */
 	u8LID_WAKE_Debug = 0;
+	u8BOOT_Debug = 0;
 	/* clear OGH write GPU Dx state debug flag */
 	CLEAR_MASK(u8GPU_Event,hp_ogh_gpu_dx);
 	/* Clear AMD R9 flag to set default R5/R7 APU and BIOS will re-detect APU
