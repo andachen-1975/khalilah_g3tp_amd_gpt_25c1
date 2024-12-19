@@ -3348,7 +3348,16 @@ void Hook_LPCRST(void)
 	ResetSCIEvent();
 	VOLMUTE_ON();
 	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+bios_fan_fullon+thermal_factory_mode));
-	CLEAR_MASK(u8SYS_MISC1,acpi_os);
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
+	{
+		CLEAR_MASK(u8SYS_MISC1, acpi_os);
+	}
+
+#else
+	CLEAR_MASK(u8SYS_MISC1, acpi_os);
+#endif
 	u8CrisisKey_Status_Step = 0x00;
 	InitSMBus();
 	ClearPCUVariables(0);
