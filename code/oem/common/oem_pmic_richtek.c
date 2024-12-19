@@ -19,7 +19,7 @@
 //=======================================
 // For RT_VCORE Table
 //=======================================
-#if (PROJECT_PLATFORM==ENVY_ARL_DIS)
+#if (PROJECT_PLATFORM==ENVY_PTL_DIS)
 
 #if 1 // AG071
 
@@ -176,7 +176,7 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 };
 
 #endif // Version
-#else // ENVY_ARL_UMA
+#else // ENVY_PTL_UMA
 
 #if 1 // vAG061
 
@@ -331,7 +331,7 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 	{  0x7D,				0x01    },
 };
 #endif // Version
-#endif // (PROJECT_PLATFORM==ENVY_ARL_DIS)
+#endif // (PROJECT_PLATFORM==ENVY_PTL_DIS)
 
 const UINT8 *RTVCore_All_Table[] =
 {

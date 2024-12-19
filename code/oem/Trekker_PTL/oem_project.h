@@ -74,7 +74,7 @@
 
 //------ HDMI retimer update --------------
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	#define HDMI_Retimer_FW_UPDATE
+	//#define HDMI_Retimer_FW_UPDATE
 #endif
 
 #define SUP_FA_PLX_CHANGE
@@ -431,7 +431,7 @@
 
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
-#define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
+#define SUPPORT_CAMERA_WP			FALSE	// True : Support camera write protect
 
 /*
  * Control ACPI
@@ -539,6 +539,8 @@
 // DPTF
 //-----------------------------------------------------------------------------
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
+//#define SUP_DDT_NOTIFY
+
 
 //-----------------------------------------------------------------------------
 // Mailbox (back door)
@@ -648,6 +650,10 @@
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 	#define RTK_Unify_Mod_ID
+	#define SUPPORT_REIMER_UPDATE 		TRUE
+	#define RTK_PD_Port1_TBT			TRUE
+	#define RTK_PD_Port2_TBT			FALSE
+
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
 	#define Prj_Unify_Palt				0x00		// LNL / PTL
 	#define Prj_Redriver_Type			0x00
@@ -827,10 +833,11 @@
 #define EC_ACPI_DEBUG               FALSE
 #define DEBUG_DISABLE_ALL_PROTECT	FALSE	/* True: For Thermal team evaluate thermal, CPU max performance and disable thermistor HW shutdown */
 
-//------------------------------------------------------------
-// Debug Message function
-//------------------------------------------------------------
-
+//-----------------------------------------------------------------------------
+// Smart Thermal protection define
+//-----------------------------------------------------------------------------
+#define HP_DTT_RSOC_25          25              // uint: %
+#define HP_DTT_RSOC_20          20              // uint: %
 
 /*
  * Battery Charger IC
@@ -849,6 +856,12 @@
 
 	#define SUP_CV_NOT_ZERO
 #endif
+
+//------------------------------------------------------------
+// Debug Message function
+//------------------------------------------------------------
+
+
 
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H

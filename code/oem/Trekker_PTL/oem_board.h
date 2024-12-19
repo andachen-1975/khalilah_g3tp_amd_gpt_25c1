@@ -82,7 +82,7 @@ typedef enum
  * EC Shutdown : Local Temperature over limit and timeout
  */
 #define TLOCAL_LID_CLOSE_SHUTDOWN	85
-#define TIME_LOCAL_SHUTDOWN			10
+#define TIME_LOCAL_SHUTDOWN			100
 
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define Local_Hot_wLID					80		// 80C, LID close mode.
@@ -90,6 +90,8 @@ typedef enum
 #else // ENVY_PTL_UMA
 	#define Local_Hot_wLID					85		// 80C, LID close mode.
 	#define Local_HOT_C						88		// 85C, LID open to clamshell mode
+	#define Local_HOT_Shutdown				80		// 80C, Count 100's to shutdown
+
 #endif
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
@@ -118,7 +120,6 @@ typedef enum
 #define HP_Critical_battery_level   3
 
 #define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */
-
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);

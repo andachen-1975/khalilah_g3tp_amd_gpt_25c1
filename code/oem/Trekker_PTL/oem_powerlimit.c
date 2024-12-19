@@ -86,19 +86,19 @@ const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	60,  45,  30,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	60,  45,  28,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	75,  56,  38,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	75,  56,  35,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	115, 84,  56,  38,  28,  19,  19,  19,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	115, 84,  53,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
@@ -138,7 +138,7 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 	//===========================================//
 	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
-#endif //(PROJECT_PLATFORM == ENVY_PTL_DIS)
+#endif
 
 void TDP_DefaultSetting(void)
 {
@@ -400,7 +400,17 @@ void IntelSetSystemPowerState(UINT8 table_id)
 			switch (u8SMART_ADAPTER_STATUS)
 			{
 			case ADP_WMI_Light:
-				u8DPLX_MIN = DPLX_AC_LIGHT;
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+				if (u8Adapter_Id == ADP_PD_65W)
+				{
+					u8DPLX_MIN = DPLX_AC_LIGHT_65W;
+				}
+				else
+#endif
+				{
+					u8DPLX_MIN = DPLX_AC_LIGHT;
+				}
+
 				break;
 
 			case ADP_WMI_Small :	/* DC Mode */
@@ -437,5 +447,30 @@ void IntelSetSystemPowerState(UINT8 table_id)
 }
 
 #endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
+
+void PECI_Dynamic_Set(void)
+{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	u16PL1_HiLimit_Watt = 45;		// 45W
+	u16PL1_LoLimit_Watt = 25;		// 25W
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 55;
+#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
+	u16PL1_HiLimit_Watt = 45;
+	u16PL1_LoLimit_Watt = 25;
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 60;
+#endif
+}
+
+UINT8 PECI_Dyanmic_Temp(void)
+{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	return u8THERMISTOR1_TEMP;	//TM6
+#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
+	return u8THERMISTOR1_TEMP;	//TM6
+#endif
+}
+
 
 #endif // (SEPARATE_POWER_LIMIT)

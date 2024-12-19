@@ -638,6 +638,9 @@ UINT8 PF_MainOffGPIO(void)
 {
 	EC_MAINON_OFF_GPIO();
 	OVDD_EN_OFF();
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -653,10 +656,6 @@ UINT8 PF_MAINON_OFF(void)
 	MAINON_OFF();
 	LTE_POWER_OFF();
 	KB_LED_PWR_OFF();
-#if HP_PLN_SUPPORT
-	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 50;
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -1997,6 +1996,10 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+	/* clear lid open wake S4 debug flag */
+	u8LID_WAKE_Debug = 0;
+	/* clear OGH write GPU Dx state debug flag */
+	CLEAR_MASK(u8GPU_Event,hp_ogh_gpu_dx);
 
 	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 	{
@@ -2070,6 +2073,9 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
+#endif
+#if HP_PLN_SUPPORT
+	NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
@@ -3280,6 +3286,9 @@ void CheckAutoS5S0(void)		// [CHECKED]
 		u8EC_WDT_Reset = 0;
 		SetDelayDoPowerSeqTime(1000);
 		u8System_Pwr_State = SYSTEM_EC_WDTRST;
+#if HP_PLN_SUPPORT
+		NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
+#endif
 #ifdef UART_DEBUG
 		UartMsgPwrStateChg();
 #endif
@@ -3804,41 +3813,6 @@ void PulsePCI_SERR(void)
 	PCI_SERR_Ctrl() = INPUT;
 }
 
-void ResetSystem(void)		// [CHECKED]
-{
-	ShutdownCauseFIFO(0x06);
-	Oem_DoTriggerS0S5(SC_WDTReset, TurnOffRVCC);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	u8EC_Auto_Power_On = 1;
-}
-
-/*
- * SystemWatchdogTimer at 100ms timer
- * To monitor the system watchdog timer and restart system.
- */
-void SystemWatchdogTimer(void)		// [CHECKED]
-{
-	/* software watchdog for system power up */
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u8WDT_100MS == 0))
-	{
-		u8WDT_100MS = 0;
-	}
-	else
-	{
-		/* power up again to work around for system hangup */
-		if (((--u8WDT_100MS) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
-		{
-			ResetSystem();
-		}
-	}
-}
-
-
-
 // into hibernation first before Thermistor shutdown
 #if (THERMISTER_S4_SUPPORT)
 /*
@@ -3854,7 +3828,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 #if 1
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
-			&& (Check_HDMI_IN() == 0)
+			//		&& (Check_HDMI_IN() == 0)
 	   )
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
@@ -3918,6 +3892,25 @@ void ThermistorHibernation(void)		// [CHECKED]
 				u16Thm_Lid_Shutdown_Cnt=0;
 			}
 		}
+
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+
+		if (u8THERMISTOR1_TEMP >= (u8Thm_Shutdown_Temp))
+		{
+			u8Thm_Shutdown_Cnt++;
+
+			if (u8Thm_Shutdown_Cnt >= u16Thm_Lid_Shutdown_Time)                    //Debounce time =1s *10 = 10 seconds
+			{
+				Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
+				u8Thm_Shutdown_Cnt = 0;
+			}
+		}
+		else
+		{
+			u8Thm_Shutdown_Cnt = 0;
+		}
+
+#endif
 	}
 	else
 	{
