@@ -1734,6 +1734,9 @@ UINT8 S5_S0Variable(void)
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red));	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0;
+#ifdef AMD_FW18_WA
+	u8APU_FW18_WDT = 32;
+#endif
 	return 1;
 }
 
@@ -1941,6 +1944,10 @@ void S0_SXCommVar(void)
 	u8GPU_Prochot_Cause = 0;
 #ifdef AMD_STT_V20
 	apml_clear_param();
+#endif
+#ifdef AMD_FW18_WA
+	/* Disable FW18 Watchdog Timer when system enter S3/S4/S5 */
+	u8APU_FW18_WDT = 0;
 #endif
 }
 
@@ -3298,16 +3305,7 @@ void Hook_LPCRST(void)
 	ResetSCIEvent();
 	VOLMUTE_ON();
 	CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_recovery_mode+bios_fan_fullon+thermal_factory_mode));
-#ifdef AMD_MODERN_STANDBY_S3
-
-	if (IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
-	{
-		CLEAR_MASK(u8SYS_MISC1, acpi_os);
-	}
-
-#else
-	CLEAR_MASK(u8SYS_MISC1, acpi_os);
-#endif
+	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 	u8CrisisKey_Status_Step = 0x00;
 	InitSMBus();
 	ClearPCUVariables(0);

@@ -13,6 +13,6 @@
 #define OEM_SW_WATCHDOG_H
 
 extern void SystemWatchdogTimer(void);
-
+extern void ClearFW18EcWatchdog(void);
 
 #endif

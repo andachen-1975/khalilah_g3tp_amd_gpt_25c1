@@ -47,6 +47,11 @@
  */
 void service_kbc(void)
 {
+#ifdef AMD_FW18_WA
+	/* Disable FW18 Watchdog Timer when IO 60/64 access */
+	ClearFW18EcWatchdog();
+#endif
+
 	if (IS_MASK_CLEAR(KBHISR,IBF))
 	{
 		return;

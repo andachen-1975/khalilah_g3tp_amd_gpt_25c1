@@ -603,6 +603,7 @@ typedef struct _SCI_EVT_BUF
 #define u8BOOT_Debug				ECMEM_U8(OEMRAM2+0xB6)
 #define b0SLP_S3_Issue				BIT0
 
+#define u8APU_FW18_WDT				ECMEM_U8(OEMRAM2+0xB7)
 /* ### 0x02B8 ~ 0x02FF ###
  * Smart Battery Charger Register Variable
  */

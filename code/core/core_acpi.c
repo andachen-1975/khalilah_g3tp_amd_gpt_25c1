@@ -63,6 +63,11 @@ void Hook_66PortDebug(void)
  */
 void service_acpi(void)
 {
+#ifdef AMD_FW18_WA
+	/* Disable FW18 Watchdog Timer when IO 62/66 access */
+	ClearFW18EcWatchdog();
+#endif
+
 	if (IS_MASK_CLEAR(PM1STS, P_IBF))
 	{
 		return;

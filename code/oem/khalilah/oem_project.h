@@ -241,6 +241,7 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT				/* Define : NV Link to update SPL/sPPT */
+	#define AMD_FW18_WA							/* Define : AMD FW18 watchdog function */
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */

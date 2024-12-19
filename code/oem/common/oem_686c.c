@@ -2372,6 +2372,11 @@ void Hook_6CPort(UINT8 pPM2Cmd)
  */
 void service_pm2(void)
 {
+#ifdef AMD_FW18_WA
+	/* Disable FW18 Watchdog Timer when IO 68/6C access */
+	ClearFW18EcWatchdog();
+#endif
+
 	if (IS_MASK_CLEAR(PM2STS,P_IBF))
 	{
 		return;

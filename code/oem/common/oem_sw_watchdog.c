@@ -61,6 +61,40 @@ void M1BiosWatchdog(void)
 }
 #endif
 
+#ifdef AMD_FW18_WA
+/*
+ * AMD PHX/HPT FW18 issue
+ * EC Add watchdog to restart system when timeout (3sec)
+ * clear watchdog timer when host access EC eSPI
+ */
+void FW18EcWatchdog(void)
+{
+	if (u8APU_FW18_WDT)
+	{
+		u8APU_FW18_WDT--;
+
+		if (!u8APU_FW18_WDT)
+		{
+			// To trigger RTC reset before system power on
+			//ASM_WriteDoubleMappingReg(&BRAM[56],0x55);
+			/* To trigger system auto power on */
+			//ASM_WriteDoubleMappingReg(&BRAM[63],0x55);
+			//ExternalWDTNow();
+			ResetSystem();
+		}
+	}
+}
+
+void ClearFW18EcWatchdog(void)
+{
+	if (u8APU_FW18_WDT)
+	{
+		u8APU_FW18_WDT = 0;
+	}
+}
+#endif
+
+
 /*
  * SystemWatchdogTimer at 100ms timer
  * To monitor the system watchdog timer and restart system.
@@ -83,6 +117,9 @@ void SystemWatchdogTimer(void)		// [CHECKED]
 
 #ifdef WA_BIOS_WATCHDOG
 	M1BiosWatchdog();
+#endif
+#ifdef AMD_FW18_WA
+	FW18EcWatchdog();
 #endif
 }
 

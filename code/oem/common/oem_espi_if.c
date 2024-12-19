@@ -52,6 +52,10 @@ void EC_Completed_eSPI_Boot(void)
 						  F_IDX5_SLAVE_BOOT_LOAD_DONE_VALID +
 						  F_IDX5_SLAVE_BOOT_LOAD_STATUS +
 						  F_IDX5_SLAVE_BOOT_LOAD_DONE);
+#ifdef AMD_FW18_WA
+				/* Disable FW18 Watchdog Timer when eSPI channel enable */
+				ClearFW18EcWatchdog();
+#endif
 			}
 		}
 	}
