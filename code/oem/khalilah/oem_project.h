@@ -387,7 +387,7 @@
 //#define HP_BLT_LCAP_DEBUG						/* Define : When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT				FALSE	/* True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM! */
 #define SUPER_KB_SUPPORT				TRUE    /* True : The power button and LED are located inside the keyboard */
-#define HP_PLN_SUPPORT					FALSE	/* True : SSD PLN protect feature */
+#define HP_PLN_SUPPORT					TRUE	/* True : SSD PLN protect feature */
 #define HP_PC_BEEPSOUND_SUPPORT			FALSE	/* True : PC beep clock */
 #define HP_LID_AUTO_WAKE_24C2					/* Define : Opened Lid to wake system from S4/S5 */
 #define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */

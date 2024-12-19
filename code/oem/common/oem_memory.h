@@ -1885,7 +1885,7 @@ typedef struct _EVT_DEB_Data
  */
 #define u8Brightness 			    ECMEM_U8(OEMRAM4+0xDC)	/* brightness */
 #define u8Brightness_Adj 		    ECMEM_U8(OEMRAM4+0xDD)	/* brightness adjust buffer */
-#define u16SSD_PLN_Time             ECMEM_U16(OEMRAM4+0xDE)
+#define u16SSD_PLN_PSW_Timer             ECMEM_U16(OEMRAM4+0xDE)
 //#define	u8UART_Chg_Delay_Time  		ECMEM_U8(OEMRAM4+0xE0)
 
 #if (HP_TWO_STEPS_RESET_TIMER)

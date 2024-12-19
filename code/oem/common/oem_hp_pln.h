@@ -14,11 +14,13 @@
 /*
  * SSD PLN state machine code
  */
-#define pln_Mode_main_on 		1
-#define pln_Mode_pwrsw_press	2
-#define pln_Mode_pwrsw_release	3
-#define pln_Mode_pwrsw_hold		4
-#define pln_Mode_main_off		5
+#define pln_Mode_main_on 			1
+#define pln_Mode_pwrsw_press		2
+#define pln_Mode_pwrsw_release		3
+#define pln_Mode_pwrsw_hold			4
+#define pln_Mode_main_off			5
+#define pln_Mode_ssd1_on 			6
+#define pln_Mode_ssd2_on 			7
 
 #define T_NON_CS_PLN			200
 #define T_CS_PLN				800

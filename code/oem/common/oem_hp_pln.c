@@ -55,25 +55,32 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 	 * In normal case
 	 */
 	case pln_Mode_main_on:
-		u16SSD_PLN_Time = 0;
+		u16SSD_PLN_PSW_Timer = 0;
 		PLN_ON_Hi();
 #if (PLATFORM_ID == INTEL_PLATFORM)
 		Delay1MS(10);
 #endif
 		break;
 
-	//	case pln_Mode_main_off:
-	//		u16SSD_PLN_Time = 0;
-	//		PLN_ON_Lo();
-	//		break;
+	case pln_Mode_ssd1_on:
+		u16SSD_PLN_PSW_Timer = 0;
+		u8SSD1_On_Timer = 10;
+		PLN_ON_Hi();
+		break;
+
+	case pln_Mode_ssd2_on:
+		u16SSD_PLN_PSW_Timer = 0;
+		u8SSD2_On_Timer = 10;
+		PLN_ON_Hi();
+		break;
 
 	case pln_Mode_pwrsw_press:
 		break;
 
 	case pln_Mode_pwrsw_hold:
-		u16SSD_PLN_Time ++;
+		u16SSD_PLN_PSW_Timer ++;
 
-		if (u16SSD_PLN_Time == T_NON_CS_PLN)
+		if (u16SSD_PLN_PSW_Timer == T_NON_CS_PLN)
 		{
 			PLN_ON_Lo();
 		}
@@ -81,7 +88,7 @@ void NVMe_SSD_PLN_Mode(BYTE u8_pln_mode)
 		break;
 
 	case pln_Mode_pwrsw_release:
-		u16SSD_PLN_Time = 0;
+		u16SSD_PLN_PSW_Timer = 0;
 
 		if (SystemIsS0)
 		{
@@ -122,7 +129,7 @@ void NVME_SSD_PLN_PowerOn(void)
 
 		if (u8PLN_Off_Timer == 0)
 		{
-			u16SSD_PLN_Time = 0;
+			u16SSD_PLN_PSW_Timer = 0;
 			PLN_ON_Lo();
 		}
 	}
