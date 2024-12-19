@@ -494,7 +494,7 @@ void BatLowWakeUp(void)		// [CHCECKED]
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
-				ACPI_Gen_Int(QEVENT_SCI);
+				ACPI_Gen_Int(MSWAKE_SCI);
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #else
@@ -2280,7 +2280,7 @@ void BatShipModeManager(void)
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
-				ACPI_Gen_Int(QEVENT_SCI);
+				ACPI_Gen_Int(MSWAKE_SCI);
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 				//PulseSBPowerButton(T_MS_WAKE);
@@ -2705,7 +2705,7 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
-				ACPI_Gen_Int(QEVENT_SCI);
+				ACPI_Gen_Int(MSWAKE_SCI);
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 				/* send a power button to wake up system */

@@ -188,7 +188,7 @@ void ConfigACIn(void)
 		/*
 		 * AMD suggestion Q-event to wakeup system when AC change in M.S
 		 */
-		ACPI_Gen_Int(QEVENT_SCI);
+		ACPI_Gen_Int(MSWAKE_SCI);
 		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
 		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	}
@@ -302,7 +302,7 @@ void ConfigACOut(void)
 		/*
 		 * AMD suggestion Q-event to notify system when AC change in M.S
 		 */
-		ACPI_Gen_Int(QEVENT_SCI);
+		ACPI_Gen_Int(MSWAKE_SCI);
 		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
 #ifdef AMD_MS_WAKE_DEBUG
 		WakeUpReasonFIFO(0x30);
