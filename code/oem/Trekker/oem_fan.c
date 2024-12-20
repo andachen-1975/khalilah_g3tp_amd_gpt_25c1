@@ -1022,6 +1022,8 @@ void InitThermalTable1(void)
 					index++;
 				}
 			}
+
+#if 0 // ENVY_RPL_14 don't have power_saving_mode		
 			else if (u8THERMAL_MODE == power_saving_mode)
 			{
 				while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
@@ -1047,6 +1049,8 @@ void InitThermalTable1(void)
 					index++;
 				}
 			}
+
+#endif // end of ENVY_RPL_14 don't have power_saving_mode			
 			else //if (u8THERMAL_MODE == balance_mode)
 			{
 				while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))

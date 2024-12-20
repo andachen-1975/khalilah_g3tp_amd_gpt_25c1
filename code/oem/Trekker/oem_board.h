@@ -87,11 +87,13 @@ typedef enum
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define Local_Hot_wLID					71		// 80C, LID close mode.
 	#define Local_HOT_C						73		// 85C, LID open to clamshell mode
-#else // ENVY_ARL_UMA || ENVY_RPL || ENVY_ARL_UMA_14 || ENVY_RPL_14
+#elif ((PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
 	#define Local_Hot_wLID					76		// 76C, LID close mode.
 	#define Local_HOT_C						78		// 78C, LID open to clamshell mode
 	#define Local_HOT_Shutdown				80		// 80C, Count 100's to shutdown
-
+#else	// ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define Local_Hot_wLID					85		// 80C, LID close mode.
+	#define Local_HOT_C						88		// 85C, LID open to clamshell mode
 #endif
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
