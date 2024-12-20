@@ -61,8 +61,6 @@
 #define DPL1_RPL_28W_Max            (35*8)  // Maximum of DPL1 (W)
 #define DPL1_RPL_28W_Min            (5*8)   // Minimum of DPL1 (W)
 
-#define DPL_StepSize                (2000/125)          // Power step size (mW, with 125mW step resolution)
-
 #define ThermistorTriggerPoint_ADL_6W		60          // Thermistor trigger point (degree C)
 #define ThermistorReleasePoint_ADL_6W       53          // Thermistor release point (degree C)
 #define ThermistorTriggerPoint_ADL_15W      60          // Thermistor trigger point (degree C)
@@ -73,6 +71,9 @@
 #define ThermistorReleasePoint_RPL_28W      53          // Thermistor release point (degree C)
 
 #ifndef SEPARATE_POWER_LIMIT
+
+	#define DPL_StepSize                (2000/125)          // Power step size (mW, with 125mW step resolution)
+
 	#define DPL1_TChgSamplePeriod_Thm           5           // Unit: 1 second
 #endif
 //-----------------------------------------------------------------------------

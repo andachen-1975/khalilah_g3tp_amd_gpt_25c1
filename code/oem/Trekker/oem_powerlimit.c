@@ -335,32 +335,6 @@ void TDP_DefaultSetting(void)
 	{
 		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 		{
-			// AC mode!!
-			switch (u8Board_Id)
-			{
-			default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
-#else
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
-#endif
-				break;
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-			case ARL_U_UMA:
-				PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[0] * 8);
-				break;
-#endif
-			}
-		}
-		else
-		{
 			// DC mode!!
 			switch (u8Board_Id)
 			{
@@ -385,6 +359,32 @@ void TDP_DefaultSetting(void)
 #endif
 			}
 		}
+		else
+		{
+			// AC mode!!
+			switch (u8Board_Id)
+			{
+			default:
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
+#else
+				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
+#endif
+				break;
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			case ARL_U_UMA:
+				PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[0] * 8);
+				break;
+#endif
+			}
+		}
 	}
 
 	u16PECI_PL1Watts = PowerLimit1TDP;
@@ -404,52 +404,52 @@ void Set_PLx_OCP_Buff(void)
 {
 	if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 	{
-		// AC mode!!
+		// DC mode!!
 		switch (u8Board_Id)
 		{
 		default:
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #else
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #endif
 			break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
 		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_DC_TABLE[u8DPLX] * 8);
 			break;
 #endif
 		}
 	}
 	else
 	{
-		// DC mode!!
+		// AC mode!!
 		switch (u8Board_Id)
 		{
 		default:
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
 #else
-			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
 #endif
 			break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
 		case ARL_U_UMA:
-			PowerLimit1TDP = (DPL1_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_AC_TABLE[u8DPLX] * 8);
 			break;
 #endif
 		}
@@ -753,46 +753,46 @@ void IntelSetSystemPowerState(UINT8 table_id)
 void PECI_Dynamic_Set(void)
 {
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-	u16PL1_HiLimit_Watt = 45;		// 45W
-	u16PL1_LoLimit_Watt = 25;		// 25W
+	u16PL1_HiLimit_Watt = (45*8);		// 45W
+	u16PL1_LoLimit_Watt = (25*8);		// 25W
 	u8Thermistor_Temp_HiLimit = 60;
 	u8Thermistor_Temp_LoLimit = 55;
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
-	u16PL1_HiLimit_Watt = 45;
-	u16PL1_LoLimit_Watt = 25;
+	u16PL1_HiLimit_Watt = (60*8);		// 60W
+	u16PL1_LoLimit_Watt = (40*8);		// 40W
 	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 60;
+	u8Thermistor_Temp_LoLimit = 55;
 #elif (PROJECT_PLATFORM == ENVY_RPL)
-	u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-	u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+	u16PL1_HiLimit_Watt = (60*8);		// 60W
+	u16PL1_LoLimit_Watt = (40*8);		// 40W
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 55;
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
 	if (u8Board_Id == ARL_U_UMA)
 	{
-		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 60;
+		u8Thermistor_Temp_LoLimit = 55;
 	}
 	else
 	{
-		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+		u16PL1_HiLimit_Watt = (60*8);		// 60W
+		u16PL1_LoLimit_Watt = (40*8);		// 40W
+		u8Thermistor_Temp_HiLimit = 60;
+		u8Thermistor_Temp_LoLimit = 55;
 	}
 
 #else // (PROJECT_PLATFORM == ENVY_RPL_14)
-	u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-	u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+	u16PL1_HiLimit_Watt = (60*8);		// 60W
+	u16PL1_LoLimit_Watt = (40*8);		// 40W
+	u8Thermistor_Temp_HiLimit = 60;
+	u8Thermistor_Temp_LoLimit = 55;
 #endif
 }
 
-UINT8 PECI_Dyanmic_Temp(void)
+UINT8 PECI_Dynamic_Temp(void)
 {
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	return u8THERMISTOR1_TEMP;	//TM6

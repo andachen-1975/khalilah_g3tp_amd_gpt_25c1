@@ -12,10 +12,13 @@
 #define OEM_POWERLIMIT_H
 
 
-#define DPLX_MAX_PSTATE					0x06
+#define DPLX_MAX_PSTATE						0x06
 
 #ifdef SEPARATE_POWER_LIMIT
-	#define DPL1_TChgSamplePeriod_Thm		16           // Unit: 1 second
+
+	#define DPL_StepSize                	(500/125)		// Power step size (mW, with 125mW step resolution)
+
+	#define DPL1_TChgSamplePeriod_Thm		16           	// Unit: 1 second
 #endif
 
 
@@ -25,5 +28,5 @@
 
 extern void Set_PLx_OCP_Buff(void);
 extern void PECI_Dynamic_Set(void);
-extern UINT8 PECI_Dyanmic_Temp(void);
+extern UINT8 PECI_Dynamic_Temp(void);
 #endif

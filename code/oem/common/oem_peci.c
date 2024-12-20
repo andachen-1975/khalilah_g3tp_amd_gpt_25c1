@@ -2197,7 +2197,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	// Set Temp limit & PLx Max min limit
 	PECI_Dynamic_Set();
 	// Get temp
-	temperature_DPTF = PECI_Dyanmic_Temp();
+	temperature_DPTF = PECI_Dynamic_Temp();
 #else
 
 	switch (u8Board_Id)
@@ -2267,8 +2267,12 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 #endif // (SEPARATE_POWER_LIMIT)	
 #ifdef HP_CONNECTEDSTANDBY
 
-	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
-			||(IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))) && (!u8HOST_CS_FLAG))
+	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode)
+			|| IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
+			|| IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+			&& (!u8HOST_CS_FLAG)
+			&& (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+	   )
 #else
 	if ((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode) || IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
 			||IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
@@ -2412,7 +2416,10 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	else
 	{
 		//if DPTF active set PL1 and PL2 to MAX(perference mode)
-		PECI_WPL1_Buffer[PECI_ThermistorDPF_Buffer_Index] = PowerLimit1TDP;
+		if (PECI_WPL1_Buffer[PECI_ThermistorDPF_Buffer_Index] != PowerLimit1TDP)
+		{
+			PECI_WPL1_Buffer[PECI_ThermistorDPF_Buffer_Index] = PowerLimit1TDP;
+		}
 	}
 }
 #endif	/*DYNAMIC_PL1_SUPPORT*/

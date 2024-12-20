@@ -543,7 +543,11 @@
 	#define PECI_RD_DRAM_TEMP		FALSE
 	#define PECI_RD_PKG_TEMP		FALSE
 	#define AC_TURBO_ALGORITHM		TRUE
-	#define DYNAMIC_PL1_SUPPORT		FALSE	// True : support Dynamic PL1 function.
+	#if ((PROJECT_PLATFORM==ENVY_ARL_DIS))
+		#define DYNAMIC_PL1_SUPPORT		TRUE	// True : support Dynamic PL1 function.
+	#else // || (PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14)
+		#define DYNAMIC_PL1_SUPPORT		FALSE	// True : support Dynamic PL1 function.
+	#endif
 	#define OCP_DPL1_SUPPORT        TRUE    // Ture : support OCP DPL1 function
 	#define PECIPL1_Enable          TRUE    // True : Enables PECI power limit 1.
 	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
