@@ -3262,8 +3262,14 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		}
 		else if (SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5)
 		{
-			if (u32Adp_Watt && (ECWTemp1 >= 100))
+			//			if (u32Adp_Watt && (ECWTemp1 >= 100))
+#ifdef TI_VOLT_LIMIT
+			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#else
+			if (u32Adp_Watt >= (15*2))
+#endif
 			{
+				/* The power source > 15W */
 			}
 			else
 			{
