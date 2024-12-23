@@ -817,17 +817,21 @@ void ACPI_Cmd_5B_OOBE(void)
 	else
 #endif
 	{
-		u8KBLed_Status = KBBL_FULL;
-		u8KBLed_Status_Last = KBBL_FULL;
-		Set_KBLED_PWM();
+#if (LIGHTING_CONTROL)
 
 		/* For OGH get KB brightness status */
 		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
+			KBLedPowerInit();
 			u8Wmi_Brightness = 100;
 			u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
 			u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
 		}
+
+#endif
+		u8KBLed_Status = KBBL_FULL;
+		u8KBLed_Status_Last = KBBL_FULL;
+		Set_KBLED_PWM();
 	}
 }
 
