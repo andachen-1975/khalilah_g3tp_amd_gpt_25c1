@@ -823,35 +823,54 @@ void Protect_NVDC_Detect(void)
 				|| (u8Adapter_Id == ADP_PD_90W)
 		   )
 		{
-			if (IS_MASK_CLEAR(u8SYS_MISC5, EC_Prot_NVDC))
+			if (PROT_NVDC_Timer != 0)
 			{
-				if ((u8BAT1_RSOC <= PROT_NVDC_EN_RSOC)
-						&& ((u16BAT1_Rate < 100) || (u16BAT1_Rate & 0x8000))
-				   )
-				{
-					SET_MASK(u8SYS_MISC5, EC_Prot_NVDC);
-					IntelSetSystemPowerState(PState_Prot_NVDC_En);
-					PROT_NVDC_RamDebug(0xCA);
-				}
+				PROT_NVDC_Timer--;
 			}
 			else
 			{
-				if (u8BAT1_RSOC >= PROT_NVDC_DIS_RSOC)
+				if (IS_MASK_CLEAR(u8SYS_MISC5, EC_Prot_NVDC))
 				{
-					CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
-					IntelSetSystemPowerState(PState_Prot_NVDC_Dis);
-					PROT_NVDC_RamDebug(0xCB);
+					if ((u8BAT1_RSOC <= PROT_NVDC_EN_RSOC)
+							&& ((u16BAT1_Rate < 100) || (u16BAT1_Rate & 0x8000))
+					   )
+					{
+						SET_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+						IntelSetSystemPowerState(PState_Prot_NVDC_En);
+						PROT_NVDC_RamDebug(0xCA);
+					}
+				}
+				else
+				{
+					if (u8BAT1_RSOC >= PROT_NVDC_DIS_RSOC)
+					{
+						CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+						IntelSetSystemPowerState(PState_Prot_NVDC_Dis);
+						PROT_NVDC_RamDebug(0xCB);
+					}
 				}
 			}
 		}
 		else
 		{
-			CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+			if (IS_MASK_SET(u8SYS_MISC5, EC_Prot_NVDC))
+			{
+				CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+				IntelSetSystemPowerState(PState_Prot_NVDC_Dis);
+			}
+
+			PROT_NVDC_Timer = PROT_NVDC_Timer_Limit;
 		}
 	}
 	else
 	{
-		CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+		if (IS_MASK_SET(u8SYS_MISC5, EC_Prot_NVDC))
+		{
+			CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+			IntelSetSystemPowerState(PState_Prot_NVDC_Dis);
+		}
+
+		PROT_NVDC_Timer = PROT_NVDC_Timer_Limit;
 	}
 }
 #endif //SUP_PROT_NVDC

@@ -506,6 +506,9 @@ void OemFWInitialize(void)
 	}
 
 #endif	// RTVcore_FW_update
+#ifdef SUP_PROT_NVDC
+	PROT_NVDC_Timer = PROT_NVDC_Timer_Limit;
+#endif
 }
 
 /*

@@ -1748,7 +1748,9 @@ typedef struct _SYS_AVG_W
 } U_SYS_AVG_W;
 #define uSYSW_Avg               	(*((U_SYS_AVG_W *)(OEMRAM4+0x80)))
 #define	u16SYSW_Avg_Buf				uSYSW_Avg.u16Data_Buf
-/* Free 0x04A0 */
+#ifdef SUP_PROT_NVDC
+	#define PROT_NVDC_Timer				ECMEM_U8(OEMRAM4+0xA0)
+#endif
 #define u8BAT1_Data_Ready_Time      ECMEM_U8(OEMRAM4+0xA1)
 #define u8BAT_S3WAKE_CAP      		ECMEM_U8(OEMRAM4+0xA2)
 #define u8BAT1_S3WAKE_Time   		ECMEM_U8(OEMRAM4+0xA3)
@@ -2416,6 +2418,12 @@ typedef struct _SYS_AVG_I
 #define PState_PECI_Init			0x09
 #define PState_NV_Status			0x0A
 #define PState_Factory_Mode			0x0B
+
+
+#ifdef SUP_PROT_NVDC
+	#define PState_Prot_NVDC_En		0xA0
+	#define PState_Prot_NVDC_Dis	0xA1
+#endif
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 
