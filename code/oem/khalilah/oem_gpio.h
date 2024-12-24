@@ -805,8 +805,8 @@
 #define Barrel_disable()        CLEAR_MASK(GPDRF,BIT(0))        /* BARREL_EN LO */
 
 #if HP_PLN_SUPPORT
-	#define PLN_ON_Hi()			SET_MASK(GPDRH,BIT(7))
-	#define PLN_ON_Lo()			CLEAR_MASK(GPDRH,BIT(7))
+	#define SSD_PLN_ON()		CLEAR_MASK(GPDRH,BIT(7))
+	#define SSD_PLN_OFF()		SET_MASK(GPDRH,BIT(7))
 #endif
 
 #define Read_WWAN_DET()         0

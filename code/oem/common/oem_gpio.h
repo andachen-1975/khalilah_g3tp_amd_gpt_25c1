@@ -807,9 +807,6 @@
 #define LDO3V_OFF_High()        	//SET_MASK(GPDRH,BIT(6));		// LDO3V_OFF	51366
 #define LDO3V_OFF_Low()         	//CLEAR_MASK(GPDRH,BIT(6));		// LDO3V_OFF	51366
 
-#define PLN_ON_Lo()
-#define PLN_ON_Hi()
-
 #if (SUPPORT_CAMERA_WP)
 	#define CAMERA_WP_ON()			//CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
 	#define CAMERA_WP_OFF()			//SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
