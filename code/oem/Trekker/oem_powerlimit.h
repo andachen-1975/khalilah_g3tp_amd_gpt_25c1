@@ -29,4 +29,10 @@
 extern void Set_PLx_OCP_Buff(void);
 extern void PECI_Dynamic_Set(void);
 extern UINT8 PECI_Dynamic_Temp(void);
+#ifdef SUP_PROT_NVDC
+	extern void Protect_NVDC_Detect(void);
+#endif
+
+
+
 #endif

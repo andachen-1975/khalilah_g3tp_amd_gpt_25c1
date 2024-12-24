@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				4
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -905,12 +905,18 @@
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
+	#define SUP_PROT_NVDC
+	#define PROT_NVDC_EN_RSOC		30	//30
+	#define PROT_NVDC_DIS_RSOC		50	//50
 	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	#define	BQ25728
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
+	#define SUP_PROT_NVDC
+	#define PROT_NVDC_EN_RSOC		30	//30
+	#define PROT_NVDC_DIS_RSOC		50	//50
 	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define	BQ25728

@@ -712,22 +712,31 @@ void IntelSetSystemPowerState(UINT8 table_id)
 
 			case ADP_WMI_Regular:
 			default:
-				if (u8THERMAL_MODE == performance_mode)
+#ifdef SUP_PROT_NVDC
+				if (IS_MASK_SET(u8SYS_MISC5, EC_Prot_NVDC))
 				{
-					u8DPLX_MIN = DPLX_PERFORMANCE;
+					u8DPLX_MIN = DPLX_PROT_NVDC;
 				}
 				else
+#endif
 				{
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-
-					if (u8Board_Id == ARL_U_UMA)
+					if (u8THERMAL_MODE == performance_mode)
 					{
-						u8DPLX_MIN = DPLX_INITIAL_15W;
+						u8DPLX_MIN = DPLX_PERFORMANCE;
 					}
 					else
-#endif
 					{
-						u8DPLX_MIN = DPLX_INITIAL;
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+						if (u8Board_Id == ARL_U_UMA)
+						{
+							u8DPLX_MIN = DPLX_INITIAL_15W;
+						}
+						else
+#endif
+						{
+							u8DPLX_MIN = DPLX_INITIAL;
+						}
 					}
 				}
 
@@ -791,6 +800,61 @@ void PECI_Dynamic_Set(void)
 	u8Thermistor_Temp_LoLimit = 55;
 #endif
 }
+
+#ifdef SUP_PROT_NVDC
+
+#define DEBUG_PROT_NVDC					FALSE
+
+#if (DEBUG_PROT_NVDC)
+	#define PROT_NVDC_RamDebug(x)          RamDebug(x)
+#else
+	#define PROT_NVDC_RamDebug(x)          {}
+#endif
+
+void Protect_NVDC_Detect(void)
+{
+	// AC+DC
+	if ((IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+			&& (IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+			&& (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
+	   )
+	{
+		if ((u8Adapter_Id == ADP_PD_100W)
+				|| (u8Adapter_Id == ADP_PD_90W)
+		   )
+		{
+			if (IS_MASK_CLEAR(u8SYS_MISC5, EC_Prot_NVDC))
+			{
+				if ((u8BAT1_RSOC <= PROT_NVDC_EN_RSOC)
+						&& ((u16BAT1_Rate < 100) || (u16BAT1_Rate & 0x8000))
+				   )
+				{
+					SET_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+					IntelSetSystemPowerState(PState_Prot_NVDC_En);
+					PROT_NVDC_RamDebug(0xCA);
+				}
+			}
+			else
+			{
+				if (u8BAT1_RSOC >= PROT_NVDC_DIS_RSOC)
+				{
+					CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+					IntelSetSystemPowerState(PState_Prot_NVDC_Dis);
+					PROT_NVDC_RamDebug(0xCB);
+				}
+			}
+		}
+		else
+		{
+			CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+		}
+	}
+	else
+	{
+		CLEAR_MASK(u8SYS_MISC5, EC_Prot_NVDC);
+	}
+}
+#endif //SUP_PROT_NVDC
 
 UINT8 PECI_Dynamic_Temp(void)
 {

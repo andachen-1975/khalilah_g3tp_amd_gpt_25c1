@@ -67,6 +67,9 @@
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_LIGHT_65W				0x02
 	#define DPLX_AC_SAFETY					0x03
+	#ifdef SUP_PROT_NVDC
+		#define DPLX_PROT_NVDC				0x01
+	#endif
 #endif
 
 #define DPLX_DC_LOWER_40				0x03

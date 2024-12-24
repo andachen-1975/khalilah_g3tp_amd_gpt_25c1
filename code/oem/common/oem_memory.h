@@ -1147,6 +1147,9 @@ typedef struct _BAT_Type_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8SYS_MISC5              	ECMEM_U8(ECRAM+0xA1)
 #define F_CPU_Type                  BIT1	/*  */
+#ifdef SUP_PROT_NVDC
+	#define EC_Prot_NVDC			BIT5	// 1: limit PL1 to protect NVDC dischg
+#endif
 #define acin_auto_poweron           BIT6    /* 1: Enable 0: Disable (Power on when AC detected for 6U SKU) */
 #define full_keys_mode              BIT7	/* 1 : 17" keyboard */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

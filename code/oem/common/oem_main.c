@@ -918,6 +918,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		/* thermal 62368 protect */
 		Thermistor62368Protection();
 #endif
+#ifdef SUP_PROT_NVDC
+		Protect_NVDC_Detect();
+#endif
 		/* Monitor u8CPU_TEMP or u8CORE2_TEMP, if temp 75C, 85C, then issue SCI. */
 		TemperaturChangeQevent();
 #if (CHARGER_NVDC_SUPPORT)
