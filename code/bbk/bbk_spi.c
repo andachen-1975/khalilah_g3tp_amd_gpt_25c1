@@ -319,12 +319,58 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_common(void)
 
 void OEM_BOOTBLOCK BBK_SwMirror(void)
 {
+#ifdef EC_51366_DW
+	UINT32 l_time_out_ms;
+	S5_OFF();
+	S55V_OFF();
+	BBK_DelayXms(100);
+	RSMRST_ON();
+	BBK_DelayXms(100);
+	S5_ON();
+	S55V_ON();
+	BBK_DelayXms(100);
+	//FLHCTRL3R = 0x08;
+	//FSPI_3BYTE_Mode();
+	PWRLED1_PWM();
+	SET_MASK(ETWCTRL, EWDSCEN);
+	/* External Timer Prescaler Select 1.024 KHz */
+	l_time_out_ms = 5000;	// 5sec
+	/* Prescaler Register */
+	ET1PSR = ETPS_1_024_KHz;
+	/* To enable external timer 1 is necessary. */
+	ET1CNTLHR = 0xFF;
+	ET1CNTLLR = 0xFF;
+	/* Select clock after prescaler of the external timer 1 */
+	SET_MASK(ETWCFG, (EWDSRC+EWDKEYEN));
+	/* External WDT can be stopped by setting EWDSCEN bit */
+	SET_MASK(ETWCTRL, EWDSCMS);
+	/* External WDT is counting */
+	CLEAR_MASK(ETWCTRL, EWDSCEN);
+	/* External WDT Counter High */
+	EWDCNTHR = (BYTE)(l_time_out_ms>>8);
+	/* External WDT Counter Low */
+	EWDCNTLR = (BYTE)(l_time_out_ms);
+	EWDKEYR = 0x5C; 			// reset counter
+	/* m1k module be part of sw mirror application */
+	M1KFLHCTRL3 = 0; // Clear b5@10A8h=0b (M1KPHY) & b3@10A8h=0b (M1KRNW)
+	/* sw mirror buffer, assign DLM(0x804000) */
+	ECReg(EC_Register_Base_Address+0x2046)=0x10;  // 2046h write X, assign to DLM (800000h+X*400h)
+	/* start sw mirror */
+	FLHCTRL3R=0x08; // b3@2006h=1b, enable FSPI interface
+	FLHCTRL3R=0x28; // b5@1063h=1b, start sw mirror code
+
+	/* use infinte loop will never end, avoid other code stop external timer 1 */
+	while (1);
+
+#else
 	FLHCTRL3R = 0x08;
 	FLHCTRL3R = 0x18;				//bit3: enable spi I/F
 	ETWCFG=EWDKEYEN;		/* enable external WDT key */
 	EWDKEYR=0xFF;				/* external WDT reset */
 
 	while (1);				/* Wait for watch dog time-out */
+
+#endif
 }
 
 #if 0
