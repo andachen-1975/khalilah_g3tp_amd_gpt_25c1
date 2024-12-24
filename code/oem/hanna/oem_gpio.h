@@ -817,9 +817,6 @@
 #define Barrel_enable()			SET_MASK(GPDRF,BIT(0))          /* BARREL_EN HI */
 #define Barrel_disable()        CLEAR_MASK(GPDRF,BIT(0))        /* BARREL_EN LO */
 
-#define PLN_ON_Hi()
-#define PLN_ON_Lo()
-
 #define Read_WWAN_DET()         0
 #define Read_HDMI_In()          IS_MASK_CLEAR(GPDRM,BIT(6))     /* HDMI_HPD#_PCH*/
 
