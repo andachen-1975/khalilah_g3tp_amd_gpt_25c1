@@ -225,7 +225,8 @@
 #define DEFAULT_CHARGE_DC_PROCHOT   0x1000
 
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
-#define BOOST_INPUT_CURRENT_RATIO			9400 // 93%
+//#define BOOST_INPUT_CURRENT_RATIO			9400 // 93%
+#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
