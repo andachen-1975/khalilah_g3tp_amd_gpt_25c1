@@ -1618,6 +1618,26 @@ void PM2_Cmd_B9Data(void)
 	}
 }
 
+void PM2_Cmd_C1Data(void)
+{
+	//RamDebug(0x68);
+	//RamDebug(0xC1);
+	//RamDebug(PM2Data[0]);
+	if (PM2Data[0] == 0X5A)
+	{
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1], rtSet_BBR_en);
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1], rtSet_BBR_en);
+		u8PD_BBR_Ctrl = 1;
+	}
+	else
+	{
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1], rtSet_BBR_en);
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1], rtSet_BBR_en);
+		u8PD_BBR_Ctrl = 0;
+	}
+}
+
+
 /*
  * Handle 68/6C command Cx for MCU firmware update
  */
@@ -1639,6 +1659,11 @@ void PM2_Cmd_C0(void)
 	//	IO_EC_BKOFF_OFF();
 }
 #endif
+
+void PM2_Cmd_C1(void)
+{
+	PM2DataCount = 0x01;
+}
 
 #if (SUPPORT_CAMERA_WP)
 void PM2_Cmd_C8(void)
@@ -1990,6 +2015,10 @@ void Hook_68Port(UINT8 pPM2Cmd)
 	case 0xB9:
 		PM2_Cmd_B9Data();
 		break;
+
+	case 0xC1:
+		PM2_Cmd_C1Data();
+		break;
 #if (I2C_TRANSFER_TUNNEL_SUPPORT)
 
 	case 0xF0:
@@ -2296,6 +2325,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 		PM2_Cmd_C0();
 		break;
 #endif
+
+	case 0xC1:
+		PM2_Cmd_C1();
+		break;
 #if (SUPPORT_CAMERA_WP)
 
 	case 0xC8:

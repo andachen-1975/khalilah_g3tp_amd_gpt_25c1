@@ -96,6 +96,9 @@
 #define SUP_FA_PLX_CHANGE
 #define SUP_BIOS_FLASH_NOT_FULL
 
+//------ Auto BBR for EE test --------------
+//#define SUP_RTK_AUTO_BBR
+
 /****************************************************************************
  *
  *

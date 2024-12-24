@@ -613,6 +613,21 @@ void oem_pd_1Sec_A(void)
 #ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
 	PD_DP_DEVICE_NOTIFY();
 #endif
+#ifdef SUP_RTK_AUTO_BBR
+
+	if (u8Auto_BBR_Delay != 0)
+	{
+		u8Auto_BBR_Delay--;
+
+		if (u8Auto_BBR_Delay == 0)
+		{
+			SET_MASK(asPDDataS[PD_Port1].FlowVar[1], rtSet_BBR_en);
+			SET_MASK(asPDDataS[PD_Port2].FlowVar[1], rtSet_BBR_en);
+			u8PD_BBR_Ctrl = 1;
+		}
+	}
+
+#endif
 }
 
 /*
@@ -787,6 +802,9 @@ void oem_pd_S5ToS0(void)
 	}
 
 #endif
+#ifdef SUP_RTK_AUTO_BBR
+	u8Auto_BBR_Delay = 60; // 60s 1min
+#endif //SUP_RTK_AUTO_BBR
 }
 
 /*

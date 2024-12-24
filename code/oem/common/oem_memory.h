@@ -2449,7 +2449,10 @@ typedef struct _SYS_AVG_I
 //#define u32Adp_Watt	        	ECMEM_U32(OEMRAM8+0x4C)
 //#define u16OCP_DPL4_Watts    	    ECMEM_U16(OEMRAM8+0x4C)
 //#define u16ACIcon_Timer     		ECMEM_U16(OEMRAM8+0x4E)
-/* Free 0x084C ~ 0x084F -  */
+
+#define u8Auto_BBR_Delay			ECMEM_U8(OEMRAM8+0x4C)
+#define	u8PD_BBR_Ctrl				ECMEM_U8(OEMRAM4+0x4D)
+/* Free 0x084E ~ 0x084F -  */
 
 /*
  * 0x7F:0x50 : Battery Ship/Storage Mode Variable

@@ -4103,7 +4103,7 @@ static UINT8 rt_lpm_set_bbr_cts(UINT8 portnum_on_vendor_pd)
 	s->wr_data_len = 0x03;
 	s->sub_cmd = 0x27;
 	s->port_num = 0;
-	s->data8 = 0x01;			//enable bbr cts
+	s->data8 = u8PD_BBR_Ctrl;			//enable bbr cts
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
