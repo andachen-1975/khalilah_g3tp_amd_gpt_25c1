@@ -108,6 +108,11 @@
 	#define INIT_I2EC    			0x03   	/* Enable I2EC R/W */
 #endif /*EC_FORMAL_RELEASE*/
 
+/* The ITE 51366 DW version need change software mirro flow. Before DW, EC
+ * software mirror after EC watchdog reset. After DW, EC need do software
+ * morror before EC watchdog reset.
+ */
+#define EC_51366_DW
 
 /****************************************************************************
  *
