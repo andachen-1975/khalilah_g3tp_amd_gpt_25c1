@@ -494,7 +494,11 @@ void BatLowWakeUp(void)		// [CHCECKED]
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+				PulseSBPowerButton(T_MS_WAKE);
+#else
 				ACPI_Gen_Int(MSWAKE_SCI);
+#endif
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 #else
@@ -2280,7 +2284,11 @@ void BatShipModeManager(void)
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+				PulseSBPowerButton(T_MS_WAKE);
+#else
 				ACPI_Gen_Int(MSWAKE_SCI);
+#endif
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 				//PulseSBPowerButton(T_MS_WAKE);
@@ -2705,7 +2713,11 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 				 * AMD suggestion Q-event to notify system when battery low
 				 * event in M.S
 				 */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+				PulseSBPowerButton(T_MS_WAKE);
+#else
 				ACPI_Gen_Int(MSWAKE_SCI);
+#endif
 				SET_MASK(u8SYS_WAKE_SOURCE, bat_wake);
 				WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 				/* send a power button to wake up system */

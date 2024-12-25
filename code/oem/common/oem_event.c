@@ -1565,7 +1565,11 @@ void LID_Open(void)
 			 * AMD suggestion use Q-Event to notify system when lid status
 			 * change in M.S
 			 */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+			PulseSBPowerButton(T_MS_WAKE);
+#else
 			ACPI_Gen_Int(MSWAKE_SCI);
+#endif
 #else
 			/* If support wake from S3 via LID */
 			PulseSBPowerButton(T_MS_WAKE);
