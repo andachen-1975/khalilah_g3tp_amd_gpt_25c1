@@ -1269,7 +1269,7 @@ void HotKey_Key53(BYTE event)
 
 void HotKey_Key54(BYTE event)
 {
-	if ((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK))
+	if (((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK)) && (IS_MASK_CLEAR(u8FACTORY_MODE, FnKeyScanCode)))
 	{
 		if (event==MAKE_EVENT)
 		{

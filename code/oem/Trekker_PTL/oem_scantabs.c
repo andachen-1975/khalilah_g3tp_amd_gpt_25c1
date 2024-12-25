@@ -1407,36 +1407,43 @@ void HotKey_Key53(UINT8 event)
 
 void HotKey_Key54(UINT8 event)
 {
-	if (event==MAKE_EVENT)
+	if (IS_MASK_CLEAR(u8FACTORY_MODE, FnKeyScanCode))
 	{
-		if (check_keyscan_buffer_enough())
+		if (event==MAKE_EVENT)
 		{
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			if (check_keyscan_buffer_enough())
 			{
-				// RALT Break
-				e0_prefix_code(0x11, BREAK_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, BREAK_EVENT);
-			}
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Break
+					e0_prefix_code(0x11, BREAK_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, BREAK_EVENT);
+				}
 
-			// Key45 Make/Break
-			simple_code(0x12, MAKE_EVENT);
-			simple_code(0x61, MAKE_EVENT);
-			simple_code(0x61, BREAK_EVENT);
-			simple_code(0x12, BREAK_EVENT);
+				// Key45 Make/Break
+				simple_code(0x12, MAKE_EVENT);
+				simple_code(0x61, MAKE_EVENT);
+				simple_code(0x61, BREAK_EVENT);
+				simple_code(0x12, BREAK_EVENT);
 
-			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
-			{
-				// RALT Make
-				e0_prefix_code(0x11, MAKE_EVENT);
-			}
-			else
-			{
-				simple_code(0x11, MAKE_EVENT);
+				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+				{
+					// RALT Make
+					e0_prefix_code(0x11, MAKE_EVENT);
+				}
+				else
+				{
+					simple_code(0x11, MAKE_EVENT);
+				}
 			}
 		}
+	}
+	else
+	{
+		simple_code(0x49, event);
 	}
 }
 
@@ -2384,7 +2391,11 @@ void CheckKBS3Wake(void)
 	/*
 	 * SCI pin to wake up system
 	 */
+#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+	PulseSBPowerButton(T_MS_WAKE);
+#else
 	ACPI_Gen_Int(MSWAKE_SCI);
+#endif
 #else
 	PulseSBPowerButton(T_MS_WAKE);
 #endif
