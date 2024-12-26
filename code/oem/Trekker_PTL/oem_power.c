@@ -874,6 +874,7 @@ UINT8 PF_Read_1_5PWRGD(void)
 
 	if (Read_1_5PWRGD())
 	{
+		Delay1MS(70);
 		RSMRST_OFF();
 		PWRSEQ_RamDebug(0x19);
 #if (IO8013_SUPPORT)		// PS CHECK
@@ -1225,12 +1226,12 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_MEStrapPin,            0,      0,  },
 	{ S5_Pch_Gpio_PwrOn,        0,      0,  },
 	{ PF_DNBSWON_ON,            80,     0,  },
+	{ PF_DNBSWON_OFF,           0,      0,  },
 #if (ESPI_INTERFACE_SUPPORT)
 	{ PF_INIT_PMIO,             0,      0,  },  // for eSPI
 #endif
 	{ PF_Read_SUSB,             0,      1,  },
 	{ PF_Read_SUSC,             0,      1,  },
-	{ PF_DNBSWON_OFF,           0,      0,  },
 	{ PF_SUSON_ON,              0,      0,  },
 	{ S0_Usb_Dev_Pwr_On,        5,      0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
