@@ -2639,7 +2639,15 @@ typedef struct _PD_Data
 /* ### 0x08F0 ~ 0x08FF ###
  * Keyboard BackLight Control Variable
  */
-/* Free 0x08F0 ~ 0x08FA  */
+#define u8Led4ZoneWaveTestCmd		ECMEM_U8(OEMRAM8+0xF0)
+#define TestMode_Enable				0x01
+#define TestMode_Disable			0xFF
+#define u8Led4ZoneWaveMode			ECMEM_U8(OEMRAM8+0xF1)
+#define u8Led4ZoneTestRed			ECMEM_U8(OEMRAM8+0xF2)
+#define u8Led4ZoneTestGreen			ECMEM_U8(OEMRAM8+0xF3)
+#define u8Led4ZoneTestBlue			ECMEM_U8(OEMRAM8+0xF4)
+
+/* Free 0x08F5 ~ 0x08FA  */
 /* Keep ECRAM 0x08FB~0x8FF for Keyboard backlight test of F2 diagnostic */
 #define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0xFB)
 #define u8KBLed_Event               ECMEM_U8(OEMRAM8+0xFC)
@@ -4410,7 +4418,7 @@ typedef struct _ColorZone
 /* Free 0x132D ~ 0x132F */
 /* Free 0x1330 ~ 0x135F */
 
-/* ### 0x1360 ~ 0x138F ###
+/* ### 0x1360 ~ 0x1387 ###
  * HP 4 Zone Power On Animation
  */
 typedef struct _RGB_Data
@@ -4438,6 +4446,28 @@ typedef struct _Animation_Data
 #define u8LEDSpecialModeStep		ECMEM_U8(OEMRAM13+0x83)
 #define u8LEDSpecialModeTableSize	ECMEM_U8(OEMRAM13+0x84)
 #define u8LEDSpecialModeRunCnt		ECMEM_U8(OEMRAM13+0x85)
+
+/* Free 0x1386 ~ 0x1387 */
+
+/* ### 0x1388 ~ 0x138F ###
+ * HP diagnostic 4 Zone keyboard backlight wave test mode
+ */
+typedef struct Test_Mode_S
+{
+	UINT8 color[4];
+} Diag_Test_Mode;
+
+#define u8Led4ZoneTestMode			ECMEM_U8(OEMRAM13+0x88)
+#define WaveTest_Enable				BIT0
+#define WaveTest_Init  				BIT1
+#define u8Led4ZoneTestDelay			ECMEM_U8(OEMRAM13+0x89)
+#define u8Led4ZoneTestDir			ECMEM_U8(OEMRAM13+0x8A)
+#define From_Centre_To_Sides		0x00
+#define From_Sides_To_Centre		0x01
+#define From_Right_To_Left			0x02
+#define From_Left_To_Right			0x03
+#define u8Led4ZoneTesIndex			ECMEM_U8(OEMRAM13+0x8B)
+/* Free 0x138C ~ 0x138F */
 
 /* Free 0x1390 ~ 0x13FF */
 

@@ -2127,6 +2127,14 @@ UINT8 S0_S5Variable(void)
 	}
 
 #endif
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		ClearHPDiagKBLedTestMode();
+	}
+
+#endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
@@ -3410,6 +3418,20 @@ void Hook_LPCRST(void)
 	if (IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED))
 	{
 		CLEAR_MASK(u8SYS_MISC1, acpi_os);
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			if (IS_MASK_SET(u8Led4ZoneTestMode, u8Led4ZoneTestMode))
+			{
+				/* Clear HP F2 diag wave test lighting effect */
+				ClearLEDBuffer();
+			}
+
+			ClearHPDiagKBLedTestMode();
+		}
+
+#endif
 	}
 
 #else
