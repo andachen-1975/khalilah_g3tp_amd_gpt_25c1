@@ -37,7 +37,15 @@ extern void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue);
 extern void KBLedDrvManager(void);
 extern void ExitFactoryFourZoneControl(void);
 #if (HP_4ZONE_PWRON_ANIMATION)
+	extern void LedPwrOnAnimationColorSet(void);
 	extern void FourZoneLed_SpecialCtrl(void);
 #endif
+
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+	extern void ClearHPDiagKBLedTestMode(void);
+	extern void HPDiagKBLedTestMode(void);
+	extern void ProcessTestModeLed(void);
+#endif
+
 extern void FourZoneLed_OGH_RGB_Patch(UINT8 *OGH_Org, UINT8 *OGH_Patch);
 #endif

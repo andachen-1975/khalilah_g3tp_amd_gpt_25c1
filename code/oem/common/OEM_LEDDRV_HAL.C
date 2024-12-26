@@ -211,6 +211,10 @@ void ExitFactoryFourZoneControl(void)
  */
 void KBLedDrvManager(void)
 {
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+	HPDiagKBLedTestMode();
+#endif
+
 	switch (LED_Address)
 	{
 #ifdef SUPPORT_LEDDRV_TLC59116
@@ -668,3 +672,161 @@ void FourZoneLed_OGH_RGB_Patch(UINT8 *RGB_Org, UINT8 *RGB_Mod)
 #endif
 }
 #endif
+
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+/* From centre to sides */
+const Diag_Test_Mode LEDWaveTest_0[] =
+{
+	{{   0,   0,   0,   0}},
+	{{	 0, 100,   0,	0}},
+	{{ 100, 100, 100, 100}},
+	{{ 100,   0, 100, 100}},
+};
+
+/* From sides to centre */
+const Diag_Test_Mode LEDWaveTest_1[] =
+{
+	{{   0,   0,   0,   0}},
+	{{ 100,   0, 100, 100}},
+	{{ 100, 100, 100, 100}},
+	{{	 0, 100,   0,	0}},
+};
+
+/* From right to left */
+const Diag_Test_Mode LEDWaveTest_2[] =
+{
+	{{   0,   0,   0,   0}},
+	{{ 100,   0,   0,   0}},
+	{{ 100, 100,   0,   0}},
+	{{ 100, 100, 100, 100}},
+	{{   0, 100, 100, 100}},
+	{{	 0,   0, 100, 100}},
+};
+
+/* From left to right */
+const Diag_Test_Mode LEDWaveTest_3[] =
+{
+	{{   0,   0,   0,   0}},
+	{{   0,   0, 100, 100}},
+	{{   0, 100, 100, 100}},
+	{{ 100, 100, 100, 100}},
+	{{ 100, 100,   0,   0}},
+	{{ 100,   0,   0,   0}},
+};
+
+void ClearHPDiagKBLedTestMode(void)
+{
+	u8Led4ZoneWaveTestCmd = 0;
+	u8Led4ZoneWaveMode = 0;
+	u8Led4ZoneTestMode = 0;
+	u8Led4ZoneTestDelay = 0;
+	u8Led4ZoneTestDir = 0;
+	u8Led4ZoneTesIndex = 0;
+	u8Led4ZoneTestRed = 0;
+	u8Led4ZoneTestGreen = 0;
+	u8Led4ZoneTestBlue = 0;
+}
+
+void HPDiagKBLedTestMode(void)
+{
+	if ((u8SKU_ID == FourZone_RGB) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
+	{
+		if (u8Led4ZoneWaveTestCmd)
+		{
+			if (u8Led4ZoneWaveTestCmd == TestMode_Enable)
+			{
+				u8Led4ZoneTestDir = u8Led4ZoneWaveMode;
+				u8Led4ZoneTestMode = WaveTest_Enable;
+			}
+
+			if (u8Led4ZoneWaveTestCmd == TestMode_Disable)
+			{
+				ClearHPDiagKBLedTestMode();
+				LedWmiModeReset();
+			}
+
+			u8Led4ZoneWaveTestCmd = 0x00;
+		}
+
+		if (IS_MASK_SET(u8Led4ZoneTestMode, WaveTest_Enable))
+		{
+#if 0// 1
+			u8Led4ZoneTestRed = u8Red_Color0;
+			u8Led4ZoneTestGreen = u8Green_Color0;
+			u8Led4ZoneTestBlue = u8Blue_Color0;
+#endif
+			ProcessTestModeLed();
+			LedPwrOnAnimationColorSet();
+		}
+	}
+}
+
+void ProcessTestModeLed(void)
+{
+	const Diag_Test_Mode *LED_Test;
+	UINT8 u8LED_Test_Size;
+
+	if (IS_MASK_CLEAR(u8Led4ZoneTestMode, WaveTest_Init))
+	{
+		SET_MASK(u8Led4ZoneTestMode, WaveTest_Init);
+		u8Led4ZoneTesIndex = 0;
+	}
+
+	switch (u8Led4ZoneTestDir)
+	{
+	case From_Centre_To_Sides:
+	default:
+		LED_Test = LEDWaveTest_0;
+		u8LED_Test_Size = (sizeof(LEDWaveTest_0)/(sizeof(Diag_Test_Mode)));
+		break;
+
+	case From_Sides_To_Centre:
+		LED_Test = LEDWaveTest_1;
+		u8LED_Test_Size = (sizeof(LEDWaveTest_1)/(sizeof(Diag_Test_Mode)));
+		break;
+
+	case From_Right_To_Left:
+		LED_Test = LEDWaveTest_2;
+		u8LED_Test_Size = (sizeof(LEDWaveTest_2)/(sizeof(Diag_Test_Mode)));
+		break;
+
+	case From_Left_To_Right:
+		LED_Test = LEDWaveTest_3;
+		u8LED_Test_Size = (sizeof(LEDWaveTest_3)/(sizeof(Diag_Test_Mode)));
+		break;
+	}
+
+	LEDSpecialBuf[0].Color[0] = ((int)LED_Test[u8Led4ZoneTesIndex].color[0]*u8Led4ZoneTestRed)/100;
+	LEDSpecialBuf[0].Color[1] = ((int)LED_Test[u8Led4ZoneTesIndex].color[0]*u8Led4ZoneTestGreen)/100;
+	LEDSpecialBuf[0].Color[2] = ((int)LED_Test[u8Led4ZoneTesIndex].color[0]*u8Led4ZoneTestBlue)/100;
+	LEDSpecialBuf[1].Color[0] = ((int)LED_Test[u8Led4ZoneTesIndex].color[1]*u8Led4ZoneTestRed)/100;
+	LEDSpecialBuf[1].Color[1] = ((int)LED_Test[u8Led4ZoneTesIndex].color[1]*u8Led4ZoneTestGreen)/100;
+	LEDSpecialBuf[1].Color[2] = ((int)LED_Test[u8Led4ZoneTesIndex].color[1]*u8Led4ZoneTestBlue)/100;
+	LEDSpecialBuf[2].Color[0] = ((int)LED_Test[u8Led4ZoneTesIndex].color[2]*u8Led4ZoneTestRed)/100;
+	LEDSpecialBuf[2].Color[1] = ((int)LED_Test[u8Led4ZoneTesIndex].color[2]*u8Led4ZoneTestGreen)/100;
+	LEDSpecialBuf[2].Color[2] = ((int)LED_Test[u8Led4ZoneTesIndex].color[2]*u8Led4ZoneTestBlue)/100;
+	LEDSpecialBuf[3].Color[0] = ((int)LED_Test[u8Led4ZoneTesIndex].color[3]*u8Led4ZoneTestRed)/100;
+	LEDSpecialBuf[3].Color[1] = ((int)LED_Test[u8Led4ZoneTesIndex].color[3]*u8Led4ZoneTestGreen)/100;
+	LEDSpecialBuf[3].Color[2] = ((int)LED_Test[u8Led4ZoneTesIndex].color[3]*u8Led4ZoneTestBlue)/100;
+
+	if (u8Led4ZoneTestDelay < 10)	/* Time duration: 1 second */
+	{
+		u8Led4ZoneTestDelay++;
+		return;
+	}
+	else
+	{
+		u8Led4ZoneTestDelay = 0 ;
+	}
+
+	if ((u8Led4ZoneTesIndex+1) >= u8LED_Test_Size)
+	{
+		u8Led4ZoneTesIndex = 0;
+	}
+	else
+	{
+		u8Led4ZoneTesIndex++;
+	}
+}
+#endif
+
