@@ -479,7 +479,7 @@
  */
 
 #define PORTH_INIT      0x00            /* PORT DATA			*/
-#define GPOTH_INIT		0x60        	/* PORT GPO TYPE		*/
+#define GPOTH_INIT		0x20        	/* PORT GPO TYPE		*/
 
 #define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
@@ -487,7 +487,7 @@
 #define PORTH3_CTRL     INPUT           /* RSVD 				*/
 #define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
 #define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
-#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
+#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/PP)	*/
 #define PORTH7_CTRL     INPUT           /* SSD_PLN#				*/
 
 /*-----------------------------------------------------------------------------
@@ -599,8 +599,8 @@
 #define RSMRST_CTRL             GPCRG6                      /* RSMRST# GPIO	*/
 #define IS_RSMRST_HI()          IS_MASK_SET(GPDRG,BIT(6))   /* RSMRST# is HI 	*/
 
-#define S5_ON()                 GPCRC0=OUTPUT; SET_MASK(GPDRC,BIT(0)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
-#define S5_OFF()                GPCRC0=INPUT; CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
+#define S5_ON()                 SET_MASK(GPDRC,BIT(0)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
+#define S5_OFF()                CLEAR_MASK(GPDRC,BIT(0));CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* EC_PRIM_EN	*/
 #define S5_ON_CTRL              GPCRC0                      /* EC_PRIM_EN GPIO	*/
 
 #define DSW_ON_EN()
@@ -628,8 +628,8 @@
 #define EN_5VDDR_USM_ON()		SET_MASK(GPDRF,BIT(1))		/* EN_5VDDR_USM HI	*/
 #define EN_5VDDR_USM_OFF()		CLEAR_MASK(GPDRF,BIT(1))	/* EN_5VDDR_USM LO	*/
 
-#define ACPRESENT_ON()          GPCRH6=INPUT                                /* AC_PRESENT_EC HI	*/
-#define ACPRESENT_OFF()         GPCRH6=OUTPUT; CLEAR_MASK(GPDRH,BIT(6))     /* AC_PRESENT_EC LO	*/
+#define ACPRESENT_ON()          SET_MASK(GPDRH,BIT(6))      /* AC_PRESENT_EC HI	*/
+#define ACPRESENT_OFF()         CLEAR_MASK(GPDRH,BIT(6))    /* AC_PRESENT_EC LO	*/
 
 #if (DEBUG_DISABLE_ALL_PROTECT)
 	#define PCH_PROCHOT_ON()    CLEAR_MASK(GPDRB,BIT(6))    /* H_PROCHOT#_EC LO	*/
