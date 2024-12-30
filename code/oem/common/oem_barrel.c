@@ -188,11 +188,7 @@ void ConfigACIn(void)
 		/*
 		 * AMD suggestion Q-event to wakeup system when AC change in M.S
 		 */
-#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
-		PulseSBPowerButton(T_MS_WAKE);
-#else
 		ACPI_Gen_Int(MSWAKE_SCI);
-#endif
 		SET_MASK(u8SYS_WAKE_SOURCE, acin_wake);
 		WakeUpReasonFIFO(u8SYS_WAKE_SOURCE);
 	}

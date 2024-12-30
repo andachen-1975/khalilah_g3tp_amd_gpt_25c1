@@ -3781,17 +3781,15 @@ void PulseSBPowerButton(UINT8 reboot_time)
 }
 
 /*
- * The function of releasing S.B. power button when power button low can't
- * power on system. The EC will reelease power button to CPU. The function
- * stop when power button turn on system.
+ * The function of releasing S.B. power button
  */
 void CheckSBPowerButton(void)
 {
-	if (u8PwrBtn_Rel_Time != 0)
+	if (u8PwrBtn_Rel_Time!=0x00)
 	{
 		u8PwrBtn_Rel_Time--;
 
-		if (u8PwrBtn_Rel_Time == 0)
+		if (u8PwrBtn_Rel_Time==0x00)
 		{
 			PF_DNBSWON_OFF();
 		}
