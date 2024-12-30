@@ -428,7 +428,7 @@ void InitCharger(void)
 	 * set 0x39 Charger Control0
 	 */
 	u16SBC_Control0 = ISL9241_0x39_Setting;
-	write_bat_charger(SBC_C_CTRL0, &u16SBC_Control1);
+	write_bat_charger(SBC_C_CTRL0, &u16SBC_Control0);
 	/*
 	 * set 0x3C Charger Control1
 	 */
@@ -772,7 +772,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					{
 						// (PD Current*10*1.25)/2
 						//u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10)/2; // PD Current * 1.25 (with 10m-ohm)
-						u16SBC_AC_Prochot = (u16PD_SysCurrent*0.98*10)/2; // PD Current * 1.25 (with 10m-ohm)
+						u16SBC_AC_Prochot = (u16PD_SysCurrent*1.08*10)/2; // PD Current * 1.25 (with 10m-ohm)
 					}
 				}
 				else

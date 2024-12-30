@@ -106,9 +106,9 @@
 /*
 * ISL9241 0x3D Control2
 */
-#define ISL9241_0x3D_Setting_AC			0x6200
-#define ISL9241_0x3D_Setting_DC			0x6200
-#define ISL9241_0x3D_Setting_AC_DC		0x6200
+#define ISL9241_0x3D_Setting_AC			0x6000
+#define ISL9241_0x3D_Setting_DC			0x6000
+#define ISL9241_0x3D_Setting_AC_DC		0x6000
 
 /*
 * ISL9241 0x4C Control3
@@ -133,7 +133,7 @@
 /*
 * ISL9241 0x39 Control7
 */
-#define ISL9241_0x39_Setting			0x0000
+#define ISL9241_0x39_Setting			0x0400
 /*
 * ISL9241 0x40 ACOK Reference
 */
