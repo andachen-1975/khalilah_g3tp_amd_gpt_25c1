@@ -612,8 +612,11 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 			/* DC Mode */
-			//USB_PWR_ON();					/* For TYPE-A Non USB Charge */
+#ifdef AMD_MODERN_STANDBY_S3
+			USB_PWR_ON();					/* For TYPE-A Non USB Charge */
+#else
 			USB_PWR_OFF();
+#endif
 #if (EC_USB_CHARGER)
 
 			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
