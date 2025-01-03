@@ -98,7 +98,7 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 :: add for tifu , need mapping to ld file 
-copy .\rom\ti\20240919_MTL_U_66994_HANNA25C1_E013.09.16_0005_0822_74e4442_0c.3d.04.e2_GUI_1p01_2Kbyte.bin TI_2KB.bin
+copy .\rom\ti\20240919_MTL_U_66994_HANNA25C1_E013.09.16_0005_0822_74e4442_00.3d.04.e2_GUI_1p01_2Kbyte.bin TI_2KB.bin
 fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000 
 :: add for tifu
 copy temp.bin %1.bin
