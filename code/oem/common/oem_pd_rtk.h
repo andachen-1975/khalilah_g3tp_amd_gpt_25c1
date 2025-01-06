@@ -405,7 +405,14 @@ enum _rt_oem_lpm_init_step_no_
 	rt_pd_init_notify_trans_done,
 
 	/*
-	 * 3rd Step is PPM_RESET, the main propose is to reset all UCSI standard
+	 * 3rd Step Set battery charging watt
+	 * variable.
+	 */
+	rt_pd_init_bat_chg_watt,
+	rt_pd_init_bat_chg_watt_trans_done,
+
+	/*
+	 * 4th Step is PPM_RESET, the main propose is to reset all UCSI standard
 	 * variable.
 	 */
 	rt_pd_init_read_connector_status,
@@ -743,6 +750,16 @@ typedef struct _rt_lpm_set_notification_enable_
 	UINT8 port_num;
 	UINT8 DATA_32[4];
 } rt_lpm_set_notification_enable_s;
+
+typedef struct rt_lpm_set_bat_chg_watt_
+{
+	UINT8 cmd;
+	UINT8 wr_data_len;
+	UINT8 sub_cmd;
+	UINT8 port_num;
+	UINT8 DATA_24[3];
+} rt_lpm_set_bat_chg_watt_s;
+
 
 typedef struct _rt_lpm_get_capability_
 {

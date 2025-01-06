@@ -174,6 +174,7 @@ UINT8 RtkCheckI2CIntActive(UINT8 portnum_on_vendor_pd)
 /*
  *
  */
+#ifndef SUP_RTK_UCSI_MSG
 static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total_pd)
 {
 	if ((pPPM.uECevent_Port[portnum_in_total_pd].field.b1ConStatus == typec_connector_in)
@@ -231,7 +232,7 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 		pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & NT_BATTERY_CHARGING_STATUS_CHANGE);
 	}
 }
-
+#endif // (SUP_RTK_UCSI_MSG)
 /*
  * ACK_CC_CI (Acknowledge Command Completion and/or Change Indication) : 0x0A
  */
@@ -561,7 +562,9 @@ UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 	switch (pPPM.u8finistate_step)
 	{
 	case rt_ucsi_lpm_read_event:
+#ifndef SUP_RTK_UCSI_MSG
 		RtkCheckBatChargeStatus(portnum_in_total_pd);
+#endif
 
 		if (RtkCheckI2CIntActive(portnum_on_vendor_pd))
 		{
@@ -1075,6 +1078,10 @@ static UINT8 i2c_rt_lpm_set_notification_enable(UINT8 portnum_on_vendor_pd)
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,8,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
+
+
+
+
 
 /*
  * Realtek extends 2 bytes (NOTE1) of this UCSI standard command for customize
@@ -2078,7 +2085,9 @@ static void rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 		break;
 
 	case rt_lpm_get_connector_status_rd_event:
+#ifndef SUP_RTK_UCSI_MSG
 		RtkCheckBatChargeStatus(portnum_on_vendor_pd);
+#endif
 
 		if (RtkCheckI2CIntActive(portnum_on_vendor_pd))
 		{
@@ -2159,15 +2168,19 @@ static void rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 		break;
 
 	case rt_lpm_get_connector_status_ok:
+#ifndef SUP_RTK_UCSI_MSG
 		RtkCheckBatChargeStatusStart(eventmask,con_num);
+#endif
 		eventmask = pPPM.u16Event[con_num];
 		ECWTemp1 = (pPPM.pUCSI->pMsgIn[1] << 8) | (pPPM.pUCSI->pMsgIn[0]);
 		ECWTemp2 = (eventmask | ECWTemp1);
 		pPPM.pUCSI->pMsgIn[0] = ECWTemp2;
 		pPPM.pUCSI->pMsgIn[1] = ECWTemp2 >> 8;
 		pPPM.u16Event[con_num] = 0;
+#ifndef SUP_RTK_UCSI_MSG
 		ECWTemp1 = (pPPM.pUCSI->pMsgIn[8] & 0xFC);
 		pPPM.pUCSI->pMsgIn[8] = (ECWTemp1 | pPPM.uECevent_Port[con_num].field.batterychargingstatus);
+#endif
 		rtPPM_CMD_COMPLETED(0x09);
 		break;
 
@@ -2839,6 +2852,53 @@ static UINT8 i2c_rt_lpm_smbusen(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+static UINT8 i2c_rt_lpm_set_bat_chg_watt(UINT8 portnum_on_vendor_pd)
+{
+	UINT16 u16PD_WattNotChgLimit;
+	UINT16 u16PD_WattSlowChgLimit;
+	rt_lpm_set_bat_chg_watt_s *s = (rt_lpm_set_bat_chg_watt_s*)(PD_I2C_Write_Buffer);
+	s->cmd = 0x08;
+	s->wr_data_len = 0x05;
+	s->sub_cmd = 0x3A;
+	s->port_num = 0;
+
+	switch (u8SUITABLE_ADAPTER_ID)
+	{
+	case System_140W:
+		u16PD_WattNotChgLimit  = (65);
+		u16PD_WattSlowChgLimit = (140);
+		break;
+
+	case System_100W:
+		u16PD_WattNotChgLimit  = (45);
+		u16PD_WattSlowChgLimit = (100);
+		break;
+
+	case System_90W:
+		u16PD_WattNotChgLimit  = (45);
+		u16PD_WattSlowChgLimit = (90);
+		break;
+
+	case System_65W:
+		u16PD_WattNotChgLimit  = (25);
+		u16PD_WattSlowChgLimit = (65);
+		break;
+
+	case System_45W:
+	default:
+		u16PD_WattNotChgLimit  = (25);
+		u16PD_WattSlowChgLimit = (45);
+		break;
+	}
+
+	s->DATA_24[0] = u16PD_WattSlowChgLimit;
+	s->DATA_24[1] = u16PD_WattNotChgLimit;
+	s->DATA_24[2] = 0;
+	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
+								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
+								   ,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
+}
+
 /*
  * RTK PD power on initialize
  * 1. enable TCPM smbus command function
@@ -2891,6 +2951,30 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
 				pPPM.u8finistate_step = rt_pd_init_smbus_en;
+			}
+		}
+
+		break;
+
+	case rt_pd_init_bat_chg_watt:
+		if (i2c_rt_lpm_set_bat_chg_watt(portnum_on_vendor_pd))
+		{
+			pPPM.u8finistate_step++;
+		}
+
+		break;
+
+	case rt_pd_init_bat_chg_watt_trans_done:
+		if (i2c_rt_get_ping_status(portnum_on_vendor_pd))
+		{
+			if (s->fbit.cmd_sts == rt_i2c_command_finish_success)
+			{
+				pPPM.u8finistate_step++;
+			}
+			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
+			{
+				pPPM.u8finistate_step++;
+				//pPPM.u8finistate_step = rt_pd_init_smbus_en;
 			}
 		}
 
