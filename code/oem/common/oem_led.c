@@ -1029,7 +1029,7 @@ void LED_DimmingMode_Enable(void)
 	/* Max duty cycle select = 0xFF , duty decreasing / increasing step = 4 */
 	PWM0LCR1 = 0x3A;
 	/* Max / Min delay(remain) time = 1/2 Sec*3 */
-	PWM0LCR2 = 0x03;
+	PWM0LCR2 = 0x30;
 	/*	PCSSGL = 0xD4; */
 	/* Prescaler = 3 */
 	/*	C0CPRS = 0x02; */
