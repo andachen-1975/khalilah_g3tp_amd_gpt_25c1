@@ -567,13 +567,13 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0X3A00;
+				u16SBC_Input_Current = Bq25728_InputCurr_def;
 			}
 			else
 			{
 				if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
 				{
-					u16SBC_Input_Current = 0X3A00;
+					u16SBC_Input_Current = Bq25728_InputCurr_def;
 				}
 				else // AC only & AC+DC
 				{
@@ -584,17 +584,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_100W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0x6C00;
+							u16SBC_Input_Current = Bq25728_InputCurr_100W_AC;	// 5400mA
 						}
 						else	// AC+DC
 						{
 							if (SystemIsS0)
 							{
-								u16SBC_Input_Current = 0x5900;
+								u16SBC_Input_Current = Bq25728_InputCurr_100W_S0;	// 4450mA
 							}
 							else
 							{
-								u16SBC_Input_Current = 0x6300;
+								u16SBC_Input_Current = Bq25728_InputCurr_100W_S5;
 							}
 						}
 
@@ -603,17 +603,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 					case ADP_PD_90W:
 						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 						{
-							u16SBC_Input_Current = 0x6200;		// 5000mA
+							u16SBC_Input_Current = Bq25728_InputCurr_90W_AC;		// 5000mA
 						}
 						else	// AC+DC
 						{
 							if (SystemIsS0)
 							{
-								u16SBC_Input_Current = 0x5000;	// 4000mA
+								u16SBC_Input_Current = Bq25728_InputCurr_90W_S0;	// 4000mA
 							}
 							else
 							{
-								u16SBC_Input_Current = 0x5900;	// 4450mA
+								u16SBC_Input_Current = Bq25728_InputCurr_90W_S5;	// 4450mA
 							}
 						}
 
@@ -625,11 +625,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 							{
 								// 20V
-								u16SBC_Input_Current = 0x4600;		// 3500mA
+								u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_AC;		// 3500mA
 							}
 							else // 15V
 							{
-								u16SBC_Input_Current = 0x5600;		// 4250mA
+								u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_AC;		// 4250mA
 							}
 						}
 						else	// AC+DC
@@ -639,22 +639,22 @@ void ChargerMethod(void)		// NEED TO CHECK
 								// 20V
 								if (SystemIsS0)
 								{
-									u16SBC_Input_Current = 0x3A00;	// 2900mA
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S0;	// 2900mA
 								}
 								else
 								{
-									u16SBC_Input_Current = 0x4000;	// 3200mA
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S5;	// 3200mA
 								}
 							}
 							else	// 15V
 							{
 								if (SystemIsS0)
 								{
-									u16SBC_Input_Current = 0x4D00;	// 3850mA
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S0;	// 3850mA
 								}
 								else
 								{
-									u16SBC_Input_Current = 0x5600;	// 4300mA
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S5;	// 4300mA
 								}
 							}
 						}
@@ -667,17 +667,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 							if (u16PD_SysVoltage > 0x012C) // 0x012C = 300*50mV = 15000mV
 							{
 								// VBUS = 20V
-								u16SBC_Input_Current = 0X3100;	// 2450mA
+								u16SBC_Input_Current = Bq25728_InputCurr_45W_20V_AC;	// 2450mA
 							}
 							else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
 							{
 								// VBUS = 15V
-								u16SBC_Input_Current = 0X4100;	// 3250mA
+								u16SBC_Input_Current = Bq25728_InputCurr_45W_15V_AC;	// 3250mA
 							}
 							else
 							{
 								// VBUS = 12V
-								u16SBC_Input_Current = 0X4B00;	// 3750mA
+								u16SBC_Input_Current = Bq25728_InputCurr_45W_12V_AC;	// 3750mA
 							}
 						}
 						else	// AC+DC
@@ -687,17 +687,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 								{
 									// VBUS = 20V
-									u16SBC_Input_Current = 0X2800;	// 2000mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_20V_S0;	// 2000mA
 								}
 								else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
 								{
 									// VBUS = 15V
-									u16SBC_Input_Current = 0X3600;	// 2700mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_15V_S0;	// 2700mA
 								}
 								else
 								{
 									// VBUS = 12V
-									u16SBC_Input_Current = 0X4100;	// 3250mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_12V_S0;	// 3250mA
 								}
 							}
 							else
@@ -705,17 +705,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 								if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 								{
 									// VBUS = 20V
-									u16SBC_Input_Current = 0X2C00;	// 2600mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_20V_S5;	// 2600mA
 								}
 								else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
 								{
 									// VBUS = 15V
-									u16SBC_Input_Current = 0X3A00;	// 2900mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_15V_S5;	// 2900mA
 								}
 								else
 								{
 									// VBUS = 12V
-									u16SBC_Input_Current = 0X4B00;	// 3750mA
+									u16SBC_Input_Current = Bq25728_InputCurr_45W_12V_S5;	// 3750mA
 								}
 							}
 						}
@@ -723,19 +723,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 						break;
 
 					case ADP_PD_30W:
-						u16SBC_Input_Current = 0X2600;
+						u16SBC_Input_Current = Bq25728_InputCurr_30W_S5;	// 1900mA
 						break;
 
 					case ADP_PD_Under15W:
-						u16SBC_Input_Current = 0X3800;
+						u16SBC_Input_Current = Bq25728_InputCurr_15W_S5;	// 2800mA
 						break;
 
 					case ADP_PD_Under5W:
-						u16SBC_Input_Current = 0X1300;
+						u16SBC_Input_Current = Bq25728_InputCurr_5W_S5;		// 900mA
 						break;
 
 					default :
-						u16SBC_Input_Current = 0X3A00;
+						u16SBC_Input_Current = Bq25728_InputCurr_def;
 						break;
 					}
 				}

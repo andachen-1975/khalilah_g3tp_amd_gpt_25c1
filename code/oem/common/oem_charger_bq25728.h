@@ -170,6 +170,43 @@
 #define BQ25728_0x34_Setting_AC_DC_4S	0x3EBB
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
+#define BQ25728_0x34_Setting_AC_2S		0x3ABF
+#define BQ25728_0x34_Setting_DC_2S		0x52BB
+#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
+/*
+* BQ25728 REG 0x3F Input current
+*/
+// default
+#define Bq25728_InputCurr_def			0x3A00	// 2900mA
+// 140W & 100W
+#define Bq25728_InputCurr_100W_AC		0x6C00	// 5400mA
+#define Bq25728_InputCurr_100W_S0		0x5900	// 4450mA
+#define Bq25728_InputCurr_100W_S5		0x6300	// 4950mA
+// 90W
+#define Bq25728_InputCurr_90W_AC		0x6200	// 5000mA 	
+#define Bq25728_InputCurr_90W_S0		0x5000	// 4000mA
+#define Bq25728_InputCurr_90W_S5		0x5900	// 4450mA
+// 65W
+#define Bq25728_InputCurr_65W_20V_AC	0x4600	// 3500mA 	
+#define Bq25728_InputCurr_65W_20V_S0	0x3A00	// 2900mA
+#define Bq25728_InputCurr_65W_20V_S5	0x4000	// 3200mA
+#define Bq25728_InputCurr_65W_15V_AC	0x5500	// 4250mA 	
+#define Bq25728_InputCurr_65W_15V_S0	0x4D00	// 3850mA
+#define Bq25728_InputCurr_65W_15V_S5	0x5600	// 4300mA
+// 45W
+#define Bq25728_InputCurr_45W_20V_AC	0x3100	// 2450mA 	
+#define Bq25728_InputCurr_45W_20V_S0	0x2800	// 2000mA
+#define Bq25728_InputCurr_45W_20V_S5	0x2C00	// 2600mA
+#define Bq25728_InputCurr_45W_15V_AC	0x4100	// 3250mA 	
+#define Bq25728_InputCurr_45W_15V_S0	0x3600	// 2700mA
+#define Bq25728_InputCurr_45W_15V_S5	0x3A00	// 2900mA
+#define Bq25728_InputCurr_45W_12V_AC	0x4B00	// 3750mA 	
+#define Bq25728_InputCurr_45W_12V_S0	0x4100	// 3250mA
+#define Bq25728_InputCurr_45W_12V_S5	0x4B00	// 3750mA
+// Only S5
+#define Bq25728_InputCurr_30W_S5		0x2600	// 1900mA
+#define Bq25728_InputCurr_15W_S5		0x3800	// 2800mA
+#define Bq25728_InputCurr_5W_S5			0x1300	// 900mA
 
 /*
 * 0x47 AC Prochot# ISL9238C
