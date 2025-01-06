@@ -2852,6 +2852,7 @@ static UINT8 i2c_rt_lpm_smbusen(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+#ifdef SUP_RTK_UCSI_MSG
 static UINT8 i2c_rt_lpm_set_bat_chg_watt(UINT8 portnum_on_vendor_pd)
 {
 	UINT16 u16PD_WattNotChgLimit;
@@ -2898,7 +2899,7 @@ static UINT8 i2c_rt_lpm_set_bat_chg_watt(UINT8 portnum_on_vendor_pd)
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,7,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
-
+#endif // (SUP_RTK_UCSI_MSG)
 /*
  * RTK PD power on initialize
  * 1. enable TCPM smbus command function
@@ -2955,6 +2956,7 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		}
 
 		break;
+#ifdef SUP_RTK_UCSI_MSG
 
 	case rt_pd_init_bat_chg_watt:
 		if (i2c_rt_lpm_set_bat_chg_watt(portnum_on_vendor_pd))
@@ -2979,6 +2981,7 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		}
 
 		break;
+#endif // (SUP_RTK_UCSI_MSG)
 
 	case rt_pd_init_read_connector_status:
 		if (pPPM.delay)
