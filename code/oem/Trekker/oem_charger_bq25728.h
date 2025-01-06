@@ -218,7 +218,10 @@
 #define Bq25728_InputCurr_45W_12V_S0	0x4100	// 3250mA
 #define Bq25728_InputCurr_45W_12V_S5	0x4B00	// 3750mA
 // Only S5
-#define Bq25728_InputCurr_30W_S5		0x2600	// 1900mA
+#define Bq25728_InputCurr_30W_20V_S5	0x1900	// 1350mA
+#define Bq25728_InputCurr_30W_15V_S5	0x2600	// 1800mA
+#define Bq25728_InputCurr_30W_12V_S5	0x2D00	// 2250mA
+
 #define Bq25728_InputCurr_15W_S5		0x3800	// 2800mA
 #define Bq25728_InputCurr_5W_S5			0x1300	// 900mA
 

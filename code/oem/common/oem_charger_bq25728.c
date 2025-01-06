@@ -723,7 +723,21 @@ void ChargerMethod(void)		// NEED TO CHECK
 						break;
 
 					case ADP_PD_30W:
-						u16SBC_Input_Current = Bq25728_InputCurr_30W_S5;	// 1900mA
+						if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
+						{
+							// VBUS = 20V
+							u16SBC_Input_Current = Bq25728_InputCurr_30W_20V_S5;	// 1350mA
+						}
+						else if (u16PD_SysVoltage > 0x00F0) // 0x00F0 = 300*50mV = 12000mV
+						{
+							// VBUS = 15V
+							u16SBC_Input_Current = Bq25728_InputCurr_30W_15V_S5;	// 1800mA
+						}
+						else
+						{
+							// VBUS = 12V
+							u16SBC_Input_Current = Bq25728_InputCurr_30W_12V_S5;	// 2250mA
+						}
 						break;
 
 					case ADP_PD_Under15W:
