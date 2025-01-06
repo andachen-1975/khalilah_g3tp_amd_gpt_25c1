@@ -877,8 +877,8 @@
 #define MRESET_OFF()            /**/
 
 #if (SUPPORT_CAMERA_WP)
-	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
-	#define CAMERA_WP_OFF()		SET_MASK(GPDRB,BIT(2))		/* CAM_WP# HI (Write Protect Disable)	*/
+	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRC,BIT(1))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		SET_MASK(GPDRC,BIT(1))		/* CAM_WP# HI (Write Protect Disable)	*/
 #endif
 
 #if (TYPEC_PD_SUPPORT)

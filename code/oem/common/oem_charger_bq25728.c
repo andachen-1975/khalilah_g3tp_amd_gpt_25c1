@@ -738,6 +738,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 							// VBUS = 12V
 							u16SBC_Input_Current = Bq25728_InputCurr_30W_12V_S5;	// 2250mA
 						}
+
 						break;
 
 					case ADP_PD_Under15W:
