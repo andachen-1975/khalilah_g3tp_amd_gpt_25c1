@@ -117,7 +117,11 @@
 /*
 * BQ25728 REG 0x12 Charge Option 0
 */
-#define BQ25728_0x12_Setting_AC			0x064D
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define BQ25728_0x12_Setting_AC			0x064D
+#else
+	#define BQ25728_0x12_Setting_AC			0x064F
+#endif
 #define BQ25728_0x12_Setting_DC			0x064E
 #define BQ25728_0x12_Setting_DC_S5		0x864E
 #define BQ25728_0x12_Setting_AC_DC		0x064E
@@ -137,7 +141,7 @@
 	#define BQ25728_0x31_Setting_DC			0x20B7
 	#define BQ25728_0x31_Setting_AC_DC		0x20B7
 #else
-	#define BQ25728_0x31_Setting_AC			0x10B7
+	#define BQ25728_0x31_Setting_AC			0xD0B7
 	#define BQ25728_0x31_Setting_DC			0x20B7
 	#define BQ25728_0x31_Setting_AC_DC		0x20B7
 #endif
@@ -182,7 +186,7 @@
 	#define BQ25728_0x33_Setting_DC			0x0683
 	#define BQ25728_0x33_Setting_AC_DC		0x0683
 #else
-	#define BQ25728_0x33_Setting_AC			0x06FF
+	#define BQ25728_0x33_Setting_AC			0x48FD
 	#define BQ25728_0x33_Setting_DC			0x0683
 	#define BQ25728_0x33_Setting_AC_DC		0x0683
 #endif
@@ -193,7 +197,11 @@
 // default
 #define Bq25728_InputCurr_def			0x3A00	// 2900mA
 // 140W & 100W
-#define Bq25728_InputCurr_100W_AC		0x6C00	// 5400mA
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define Bq25728_InputCurr_100W_AC		0x6C00	// 5400mA
+#else
+	#define Bq25728_InputCurr_100W_AC		0x6400	// 5000mA
+#endif
 #define Bq25728_InputCurr_100W_S0		0x5900	// 4450mA
 #define Bq25728_InputCurr_100W_S5		0x6300	// 4950mA
 // 90W
