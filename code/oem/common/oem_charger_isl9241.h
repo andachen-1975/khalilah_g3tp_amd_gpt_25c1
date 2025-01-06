@@ -158,6 +158,12 @@
 #define ISL9241_0x47_Setting_Default	0x0700
 
 /*
+* ISL9241 0x47 AC Prochot For PD
+*/
+#define ISL9241_AC_ProcHot_Ratio		1.25
+//#define ISL9241_AC_ProcHot_Ratio		1.08
+
+/*
 * ISL9241 0x48 DC Prochot
 */
 #define ISL9241_0x48_Setting		0x1300
