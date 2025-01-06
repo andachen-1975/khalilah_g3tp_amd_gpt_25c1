@@ -408,9 +408,10 @@ enum _rt_oem_lpm_init_step_no_
 	 * 3rd Step Set battery charging watt
 	 * variable.
 	 */
+#ifdef SUP_RTK_UCSI_MSG
 	rt_pd_init_bat_chg_watt,
 	rt_pd_init_bat_chg_watt_trans_done,
-
+#endif // (SUP_RTK_UCSI_MSG)
 	/*
 	 * 4th Step is PPM_RESET, the main propose is to reset all UCSI standard
 	 * variable.
