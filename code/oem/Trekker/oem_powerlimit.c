@@ -146,19 +146,19 @@ const UINT8 DPL1_15WCPU_AC_TABLE[] =
 {
 	//00   01   02   03   04   05   06   07
 	//===========================================//
-	25,  15,  13,  12,  11,  9,  6,  6,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	15,  13,  12,  11,  9,  8,  6,	6    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_15WCPU_AC_TABLE[] =
 {
 	//00   01   02   03   04   05   06   07
 	//===========================================//
-	57,  19,  17,  15,  13,  12,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	43,  39,  34,  31,  27,  24,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_15WCPU_AC_TABLE[] =
 {
 	//00   01   02   03   04   05   06   07
 	//===========================================//
-	114,  28,  25,  22,  20,  18,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	65,  58,  51,  46,  41,  36,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 DPL1_15WCPU_DC_TABLE[] =
@@ -171,13 +171,13 @@ const UINT8 DPL2_15WCPU_DC_TABLE[] =
 {
 	//00   01   02   03   04   05   06   07
 	//===========================================//
-	19,  17,  15,  13,  12,  10,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	43,  39,  34,  31,  27,  24,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_15WCPU_DC_TABLE[] =
 {
 	//00   01   02   03   04   05   06   07
 	//===========================================//
-	28,  25,  22,  20,  18,  16,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	65,  58,  51,  46,  41,  36,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 #elif (PROJECT_PLATFORM == ENVY_RPL_14)

@@ -173,7 +173,11 @@
 /*
 * BQ25728 REG 0x33 Prochot Option 0 (default 0x4A81)
 */
-#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+	#define BQ25728_0x33_Setting_AC			0x066F
+	#define BQ25728_0x33_Setting_DC			0x0683
+	#define BQ25728_0x33_Setting_AC_DC		0x0683
+#elif (PROJECT_PLATFORM==ENVY_RPL_14)
 	#define BQ25728_0x33_Setting_AC			0x06FF
 	#define BQ25728_0x33_Setting_DC			0x0683
 	#define BQ25728_0x33_Setting_AC_DC		0x0683
