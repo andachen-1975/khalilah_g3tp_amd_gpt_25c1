@@ -23,18 +23,22 @@ extern char __bbk_ramcode_begin2;
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void)
 {
+#if (EC_INDIRECT_FOLLOW)
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
+#endif
 }
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
 {
+#if (EC_INDIRECT_FOLLOW)
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
+#endif
 }
 
 
 #ifdef BBK_PROTECT_SUPPORT
 
-
+#if (EC_INDIRECT_FOLLOW)
 __attribute__((optimize("O0")))
 void OEM_BBKFLASH2 spi_indirect_entry(void)
 {
@@ -141,7 +145,6 @@ void OEM_BBKFLASH1 BBK_SPI_Read_ID(void)
 __attribute__((optimize("O0")))
 void OEM_BBKFLASH1 BBK_SPI_Read_256Bytes(void)
 {
-#if 1
 	ECINDAR3 = EC_Indirect_Selection;
 
 	if (EC_Indirect_Selection==SPI_selection_internal)	// internal
@@ -180,7 +183,6 @@ void OEM_BBKFLASH1 BBK_SPI_Read_256Bytes(void)
 	while (SPIIndex!=0x00); 				// Send 256 bytes
 
 	ECINDAR3 = 0x40;
-#endif
 }
 
 __attribute__((optimize("O0")))
@@ -314,7 +316,7 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_common(void)
 	spi_indirect_exit();
 }
 
-
+#endif
 #endif
 
 void OEM_BOOTBLOCK BBK_SwMirror(void)
@@ -406,6 +408,34 @@ void OEM_BOOTBLOCK BBK_Functo_0xFE00(void)
 #ifdef BBK_CHECKSUM_SUPPORT
 
 //#pragma ot(8, SPEED)
+#if (1)
+__attribute__((optimize("O0")))
+WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32 p_end_addr, ulong_32 p_checksum_H, ulong_32 p_checksum_L)
+{
+	WORD l_checksum;
+	WORD l_original_checksum;
+	const unsigned char *edata = (const unsigned char *)(p_start_addr);
+	const unsigned char *chkh = (const unsigned char *)(p_checksum_H);
+	const unsigned char *chkl = (const unsigned char *)(p_checksum_L);
+	ulong_32 total_byte_cnt = p_end_addr-p_start_addr+1;
+	ulong_32 i;
+	l_checksum = 0;
+	l_original_checksum = ((*chkh)<<8)+(*chkl);
+	i = 0;
+
+	do
+	{
+		l_checksum += edata[i];
+		i++;
+	}
+	while (--total_byte_cnt);
+
+	l_original_checksum = l_original_checksum-l_checksum;
+	return (l_original_checksum);
+}
+
+#else
+
 __attribute__((optimize("O0")))
 WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32 p_end_addr, ulong_32 p_checksum_H, ulong_32 p_checksum_L)
 {
@@ -463,6 +493,7 @@ WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32
 	return (l_original_checksum);
 }
 
+#endif
 
 void OEM_BOOTBLOCK BBK_CheckSumFailProcess(void)
 {

@@ -449,7 +449,7 @@ void Mirror_WriteOnce(void)
 		SPIBuffer[0x4D] = 0x00;
 		Do_SPI_Write_Status(SPIStatus_UnlockAll);
 		Do_SPI_Write_Enable();
-		Do_SPI_Write_256Bytes(&SPIBuffer,0x00,0x00,0x00);
+		Do_SPI_Write_256Bytes(SPIBuffer,(UINT32)0x000000);
 		Do_SPI_Write_Disable();
 	}
 
@@ -616,9 +616,19 @@ void Get_BbkLockStatus(void)
 	UINT32 SpiFlash_Addr ;
 	UINT8 addrH = 1;
 
-	if (IS_EFLASH_256())
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_256K)
 	{
-		addrH = 3;
+		addrH = 0x03;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_512K)
+	{
+		addrH = 0x07;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_1MK)
+	{
+		addrH = 0x0f;
 	}
 
 #ifdef PWRSW_8S_HWRST_SUPPORT
@@ -653,9 +663,19 @@ void Check_BbkUnLock(void)
 		erase_cmd = SPICmd_Erase4KByte;
 	}
 
-	if (IS_EFLASH_256())
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_256K)
 	{
-		addrH = 3;
+		addrH = 0x03;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_512K)
+	{
+		addrH = 0x07;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_1MK)
+	{
+		addrH = 0x0f;
 	}
 
 	if (IS_MASK_SET(u8SYS_MODEL,bbk_wait_unlock))
@@ -670,7 +690,7 @@ void Check_BbkUnLock(void)
 			Do_SPI_Read_ID();
 			Do_SPI_Write_Status(SPIStatus_UnlockAll);
 			Do_SPI_Write_Enable();
-			Do_SPI_Erase(erase_cmd,((addrH<<16)+(0xFC<<8)+0x00));
+			Do_SPI_Erase(erase_cmd,((addrH<<16)+(0xF0<<8)+0x00));
 			Do_SPI_Write_Disable();
 			/* Rescan 16 byte signature */
 			SET_MASK(HINSTC1,SCECB);
@@ -746,4 +766,91 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 //    PWM_Channelx_Output_Duty(PWM_Channel_0, 0x98);
 //    RamCodePort = 0x66;
 //}
+
+#if (ERPMC_PROTECT)
+/*
+ * One case is not only protect erpmc eflash area but also ODM eflash area
+ * Create it in oem_flash.c
+ *
+ */
+//----------------------------------------------------------------------------
+// ProtectEflash_TBL
+// P.S. Table index should be sequencial from small to large
+//----------------------------------------------------------------------------
+//+Jay20121204 add_eflash_protect
+const sInitProtectEflashReg ProtectEflash_TBL[] =
+{
+	// DBGR
+	{0xCC, 0x3F},	// 6FFFFh ~ 68000h write protect
+	{0xCD, 0xFC},	// 77FFFh ~ 70000h write protect
+	{0xF8, 0xAA},   // 7FFFFh ~ 7C000h write protect
+	{0xF9, 0xAA},	// 7BFFFh ~ 78000h write protect
+	// EC
+	// +EDWU20141029
+	{0xF1, EC_Signature_Addr},   // Hardware mirror size , 352k
+	// -EDWU20141029
+	// Signature
+	{0xFC, 0xA5},   // Protect signature
+	{0xFD, 0xA5},   // Protect signature
+	{0xFE, 0x5A},   // Protect signature
+	{0xFF, 0x5A},   // Protect signature
+};
+//-Jay20130110 modify_protect_Eflash_Area
+void eRPMC_Protect_Eflash_Area(void)
+{
+	WORD i,j;
+	BYTE value_different;
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
+	//if( (ECHIPID1 == 0x05) && (ECHIPID2 == 0x13) && ( ECHIPID3 == 0x68) && (ECHIPVER > 2) )
+	{
+		//eFlashRead(0x07, 0xFF, 0x00, eflashbuf, 256);
+		Do_SPI_Read_256Bytes(SPIBuffer,0x7FF00);
+		value_different = 0;
+
+		for (i=0,j=0; (i<256) && (j<sizeof(ProtectEflash_TBL)/sizeof(sInitProtectEflashReg)); i++)
+		{
+			if (i == ProtectEflash_TBL[j].index)
+			{
+				if (SPIBuffer[i] != ProtectEflash_TBL[j].value)
+				{
+					SPIBuffer[i] = ProtectEflash_TBL[j].value;
+					value_different = 1;
+				}
+
+				j++;
+			}
+
+			//			block for bbk protect
+			//			else
+			//			{
+			//				if( SPIBuffer[i] != 0xFF )
+			//				{
+			//					value_different = 1;
+			//				}
+			//			}
+		}
+
+		if (value_different)
+		{
+			Do_SPI_Erase(erase_cmd,ECLOG_ADDR);
+			Do_SPI_Write_256Bytes(SPIBuffer,0x7FF00);
+			//			block for bbk protect
+			//eFlashErase(0x07,0xF0,0x00);
+			//memset(eflashbuf,0xFF,256);
+			//for(i=0;i<sizeof(ProtectEflash_TBL)/sizeof(sInitProtectEflashReg);i++)
+			//{
+			//	eflashbuf[ProtectEflash_TBL[i].index] = ProtectEflash_TBL[i].value;
+			//}
+			//eFlashWrite(0x07,0xFF,0x00,eflashbuf,256);
+			SET_MASK(HINSTC1,SCECB);
+		}
+	}
+}
+#endif
 
