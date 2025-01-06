@@ -99,7 +99,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "94091M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "940900";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "940901";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else	//if (PROJECT_PLATFORM == ENVY_RPL_14)
@@ -116,7 +116,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "93091M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "930900";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "930901";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
