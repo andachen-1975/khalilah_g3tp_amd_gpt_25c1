@@ -2005,6 +2005,10 @@ void S0_SXCommVar(void)
 UINT8 S0_S5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_S5;
+	/* clear lid open wake S4 debug flag */
+	u8LID_WAKE_Debug = 0;
+	/* clear OGH write GPU Dx state debug flag */
+	CLEAR_MASK(u8GPU_Event,hp_ogh_gpu_dx);
 
 	if (IS_MASK_SET(u8SYS_MODEL, oobe_status) || IS_MASK_SET(u8SYSTEM_FLAG1, oobe_kbled_status))
 	{
@@ -3820,41 +3824,6 @@ void PulsePCI_SERR(void)
 	PCI_SERR_OFF();
 	PCI_SERR_Ctrl() = INPUT;
 }
-
-void ResetSystem(void)		// [CHECKED]
-{
-	ShutdownCauseFIFO(0x06);
-	Oem_DoTriggerS0S5(SC_WDTReset, TurnOffRVCC);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	Delay1MS(200);
-	u8EC_Auto_Power_On = 1;
-}
-
-/*
- * SystemWatchdogTimer at 100ms timer
- * To monitor the system watchdog timer and restart system.
- */
-void SystemWatchdogTimer(void)		// [CHECKED]
-{
-	/* software watchdog for system power up */
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, power_on) || (u8CRISIS_KEY_STATUS != 0) || (u8WDT_100MS == 0))
-	{
-		u8WDT_100MS = 0;
-	}
-	else
-	{
-		/* power up again to work around for system hangup */
-		if (((--u8WDT_100MS) == 0) && IS_MASK_CLEAR(u8POWER_FLAG3, wake_on_s3))
-		{
-			ResetSystem();
-		}
-	}
-}
-
-
 
 // into hibernation first before Thermistor shutdown
 #if (THERMISTER_S4_SUPPORT)
