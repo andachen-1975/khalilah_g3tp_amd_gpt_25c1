@@ -43,6 +43,7 @@
 	#define DPLX_DC_MODE					0x00
 	#define DPLX_BALANCE					0x00
 	#define DPLX_NO_OGH_HPCC				0x02
+	#define DPLX_AC_LIGHT_65W				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
 #endif
@@ -54,7 +55,7 @@
 #endif
 
 extern void SetBatOCPLimit(void);
-extern void AverageSystemCurrent(UINT16 u16_sys_i);
+extern void AverageSystemPower(UINT16 sys_w, UINT8 sys_i);
 
 #if (TYPEC_PD_CHARGER)
 	extern void SetPDAdpOcpMode(void);

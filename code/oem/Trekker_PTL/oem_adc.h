@@ -63,7 +63,7 @@
 #ifdef SUP_HW_VC_CH
 	#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 		/* Set ADC5 */
-		#define Prj_HW_VC_Chx		5
+		#define Prj_HW_VC_Chx		6
 	#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)
 		/* Set ADC5 */
 		#define Prj_HW_VC_Chx		5

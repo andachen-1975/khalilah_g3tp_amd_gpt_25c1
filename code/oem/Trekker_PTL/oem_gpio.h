@@ -397,8 +397,8 @@
  * GPE7(MBDATA4)		ALT			0			0			0
  */
 
-#define PORTE_INIT      0x00            /* PORT DATA			*/
-#define GPOTE_INIT		0x00            /* PORT GPO TYPE		*/
+#define PORTE_INIT      0x40            /* PORT DATA			*/
+#define GPOTE_INIT		0x40            /* PORT GPO TYPE		*/
 
 #define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
@@ -665,9 +665,6 @@
 #define SSD2_PWR_ON()        	/* SSD2_PWR_ON HI	*/
 #define SSD2_PWR_OFF()          /* SSD2_PWR_ON LO	*/
 
-#define WLAN_PW_ON()            /* WLAN_PWR_ON HI	*/
-#define WLAN_PW_OFF()           /* WLAN_PWR_ON LO	*/
-
 #define LAN_RST_ON()            /**/
 #define LAN_RST_OFF()           /**/
 
@@ -820,6 +817,8 @@
 #define Barrel_enable()			       /* BARREL_EN HI */
 #define Barrel_disable()               /* BARREL_EN LO */
 
+#define PLN_ON_Hi()
+#define PLN_ON_Lo()
 
 #define Read_WWAN_DET()         0
 #define Read_HDMI_In()          IS_MASK_CLEAR(GPDRM,BIT(6))     /* HDMI_HPD#_PCH*/
@@ -908,6 +907,11 @@
 	#define SSD_PLN_OFF()       GPCRH7=INPUT                                /* SSD_PLN	*/
 #endif
 
+#if (PMIC_FW_UPDATE_RICHTEK)
+	#define RTK_VR_FW_ON()		SET_MASK(GPDRF,BIT(5))			/* unLock	*/
+	#define RTK_VR_FW_OFF()		CLEAR_MASK(GPDRF,BIT(5))        /* Lock		*/
+#endif
+
 #if (EC_PORT_80H_DEBUG_GPIO)
 	#define P80_CLK_HI()		SET_MASK(GPDRJ,BIT(1))			/* 80CLK HI	*/
 	#define P80_CLK_LO()        CLEAR_MASK(GPDRJ,BIT(1))        /* 80CLK LO	*/
@@ -925,6 +929,10 @@
 
 	#define IO_LAN_PWR_ON()
 	#define IO_LAN_PWR_OFF()
+
+	#define IO_WLAN_PWR_ON()            /* WLAN_PWR_ON HI	*/
+	#define IO_WLAN_PWR_OFF()           /* WLAN_PWR_ON LO	*/
+
 
 	#define IO_MCU_RST_ON() 		CLEAR_MASK(u8IO_GPIO_Get_Reg1,BIT(5));
 	#define IO_MCU_RST_OFF()		SET_MASK(u8IO_GPIO_Get_Reg1,BIT(5));

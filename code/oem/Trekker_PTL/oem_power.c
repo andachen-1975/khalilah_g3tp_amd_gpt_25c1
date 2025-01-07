@@ -3934,6 +3934,25 @@ void ThermistorHibernation(void)		// [CHECKED]
 				u16Thm_Lid_Shutdown_Cnt=0;
 			}
 		}
+
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+
+		if (u8THERMISTOR1_TEMP >= (u8Thm_Shutdown_Temp))
+		{
+			u8Thm_Shutdown_Cnt++;
+
+			if (u8Thm_Shutdown_Cnt >= u16Thm_Lid_Shutdown_Time)                    //Debounce time =1s *10 = 10 seconds
+			{
+				Oem_DoTriggerS0S5(SC_ThermistorHOT, TurnOffRVCC);		/* EC shutdown system */
+				u8Thm_Shutdown_Cnt = 0;
+			}
+		}
+		else
+		{
+			u8Thm_Shutdown_Cnt = 0;
+		}
+
+#endif
 	}
 	else
 	{

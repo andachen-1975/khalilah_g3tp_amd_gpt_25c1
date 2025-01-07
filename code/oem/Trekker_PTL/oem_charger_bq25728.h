@@ -126,9 +126,9 @@
 /*
 * BQ25728 REG 0x31 Charge Option 2 (default 0x00B7)
 */
-#define BQ25728_0x31_Setting_AC			0xD0B7
-#define BQ25728_0x31_Setting_DC			0xA0B7
-#define BQ25728_0x31_Setting_AC_DC		0xE0B7
+#define BQ25728_0x31_Setting_AC			0x10B7
+#define BQ25728_0x31_Setting_DC			0x20B7
+#define BQ25728_0x31_Setting_AC_DC		0x20B7
 
 /*
 * BQ25728 REG 0x32 Charge Option 3 (default 0x0434)
