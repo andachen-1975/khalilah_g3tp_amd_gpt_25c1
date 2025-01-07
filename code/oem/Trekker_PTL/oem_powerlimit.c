@@ -147,7 +147,7 @@ void TDP_DefaultSetting(void)
 
 	if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 	{
-		// AC mode!!
+		// DC mode!!
 		switch (u8Board_Id)
 		{
 		default:
@@ -165,7 +165,7 @@ void TDP_DefaultSetting(void)
 	}
 	else
 	{
-		// DC mode!!
+		// AC mode!!
 		switch (u8Board_Id)
 		{
 		default:
@@ -199,36 +199,36 @@ void Set_PLx_OCP_Buff(void)
 {
 	if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 	{
-		// AC mode!!
+		// DC mode!!
 		switch (u8Board_Id)
 		{
 		default:
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
 #else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
 #endif
 			break;
 		}
 	}
 	else
 	{
-		// DC mode!!
+		// AC mode!!
 		switch (u8Board_Id)
 		{
 		default:
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #else	//(PROJECT_PLATFORM == ENVY_PTL_UAM)
-			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #endif
 			break;
 		}
