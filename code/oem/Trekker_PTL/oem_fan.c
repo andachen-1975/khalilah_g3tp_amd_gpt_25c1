@@ -2252,13 +2252,10 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		u8CPU_TEMP=u8cpu_temp;
 	}
 
-	/* process every 1s!! */
-	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)) //timebase 1 sec
-	{
+	/* process every 1s!! FA mode mark in function */
 #if (DYNAMIC_PL1_SUPPORT)
-		PeciDynamicPL1Function();
+	PeciDynamicPL1Function();
 #endif
-	}
 }
 /*
  * Hook at 1 sec routine + SystemIsS0
@@ -2403,7 +2400,7 @@ void Check_GC6_Status(void)
 		}
 	}
 }
-#ifdef INTEL_DPTF_SUPPORT
+#if (INTEL_DPTF_SUPPORT)
 /*
  * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.
