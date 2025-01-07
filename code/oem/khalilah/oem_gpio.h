@@ -565,7 +565,11 @@
  */
 
 #define PORTJ_INIT      0x20        /* PORT Data		*/
-#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define GPOTJ_INIT      0x22        /* PORT GPO TYPE	*/
+#else
+	#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
+#endif
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
 #if (PROJECT_PLATFORM == OMEN_G3V)
