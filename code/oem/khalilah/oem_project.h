@@ -52,9 +52,9 @@
 //#define EC_FORMAL_RELEASE
 
 #define PLATFORM_ID					AMD_PLATFORM
-#define HP_X360_MODEL				FALSE 	/* Ture: for G-sensor polling during S3 or disable KB */
+#define HP_X360_MODEL				FALSE 	/* True : for G-sensor polling during S3 or disable KB */
 //#define HP_CONNECTEDSTANDBY				/* Define : intel Connected Standby */
-#define DISABLE_PWRBTNRST_BY_LID	FALSE
+#define DISABLE_PWRBTNRST_BY_LID	TRUE	/* True : Disable chip power button reset when lid close */
 #define PWRSW_8S_HWRST_SUPPORT		5		/* Define : Power button hold 8 sec EC HW reset */
 
 
