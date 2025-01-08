@@ -1761,7 +1761,11 @@ void Hook_CA_MsUuidF56(void)
 	{
 		/* enter lowest power state entry */
 		/* 1. Start Dimming power LED */
-		LED_DimmingMode_Enable();
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+		{
+			LED_DimmingMode_Enable();
+		}
+
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
 		NUMLED_OFF();
@@ -1790,9 +1794,18 @@ void Hook_CA_MsUuidF56(void)
 	else
 	{
 		/* 1. Change to normal power LED */
-		LED_DimmingMode_Disable();
-		PWRLED1_GPIO();
-		PWRLED1_ON();
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+		{
+			LED_DimmingMode_Disable();
+			PWRLED1_GPIO();
+			PWRLED1_ON();
+		}
+		else
+		{
+			PWRLED1_GPIO();
+			PWRLED1_OFF();
+		}
+
 #if (HP_AMD_FAN_POLICY_25C1)
 		/*
 		 * Reload IR Thermal Table after M.S fn-6 (Exit deep sleep)
