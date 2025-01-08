@@ -79,18 +79,18 @@ void Uart_Center(void)
 
 	if (IS_MASK_SET(u8Uart_Status,UartOutFromGPE6))
 	{
-		if (IS_MASK_CLEAR(GCR15,BIT7))
+		if (IS_MASK_CLEAR(GCR15,TXDPSEL))
 		{
 			GPCRE6=ALT;
-			SET_MASK(GCR15,BIT7);//TXDPSEL , GPE6 select TXD as its alt function.
+			SET_MASK(GCR15,TXDPSEL);//TXDPSEL , GPE6 select TXD as its alt function.
 		}
 	}
 	else
 	{
-		if (IS_MASK_SET(GCR15,BIT7))
+		if (IS_MASK_SET(GCR15,TXDPSEL))
 		{
 			GPCRE6=PORTE6_CTRL;
-			CLEAR_MASK(GCR15,BIT7);
+			CLEAR_MASK(GCR15,TXDPSEL);
 		}
 	}
 
@@ -105,7 +105,7 @@ void UartMsgInit(void)
 #ifdef UART_FROM_KSI5
 	//run time switch
 	//GPCRE6=ALT;
-	//SET_MASK(GCR15,BIT7);//TXDPSEL , GPE6 select TXD as its alt function.
+	//SET_MASK(GCR15,TXDPSEL);//TXDPSEL , GPE6 select TXD as its alt function.
 	//SET_MASK(GCR34,UARTTXDKSI5);
 	RSTDMMC|=BIT2;			// UART1 belong to EC control
 	CLEAR_MASK(AUTOCG,BIT5);	//Clr clock gating auto
@@ -146,7 +146,7 @@ void UartMsgInit(void)
 	UART1_LCR = 0x03;			// DLAB = 0, Word length = 8 bit
 	UART1_MCR = BIT2;       	// Enable OUT1
 	GPCRE6 = ALT;
-	SET_MASK(GCR15,BIT7);		// TXDPSEL , GPE6 select TXD as its alt function.
+	SET_MASK(GCR15,TXDPSEL);		// TXDPSEL , GPE6 select TXD as its alt function.
 	u8Uart_Head = 0;
 	u8Uart_Tail = 0;
 #endif
@@ -170,7 +170,7 @@ UINT8 UartSendData(UINT8 bTxData)
 	DBG_UART_SBUFR = bTxData;
 #else
 
-	if (IS_MASK_CLEAR(GCR15,BIT7)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
+	if (IS_MASK_CLEAR(GCR15,TXDPSEL)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
 	{
 		return 1;
 	}
@@ -206,7 +206,7 @@ static void wait_empty(void)
 
 #else
 
-	if (IS_MASK_CLEAR(GCR15,BIT7)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
+	if (IS_MASK_CLEAR(GCR15,TXDPSEL)||(GPCRE6 != ALT))	// TXDPSEL , GPE6 select TXD as its alt function.
 	{
 		return;
 	}
@@ -473,7 +473,7 @@ void UartMsgInit(void)
 	GCR3 &= ~(1 << 4); 	/* UART1 VCC power down gating disable */
 	GCR6 |= 0x03; 		/* UART1 SOUT0/SIN0 enable */
 	GCR8 |= 0x01; 		/* UART1 enable SOUT0/SIN0/RTS0 */
-	GCR15 = 0xC0; 		/* UART1 TXD pin enable */
+	GCR15 |= TXDPSEL; 	/* UART1 TXD pin enable */
 	CLEAR_MASK(AUTOCG, BIT6);
 	/* EC Side control */
 	SET_MASK(RSTDMMC, BIT3);

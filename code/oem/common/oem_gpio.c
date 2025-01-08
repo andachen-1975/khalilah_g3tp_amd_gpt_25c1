@@ -239,7 +239,7 @@ void Init_GPIO(void)
  */
 void Init_IT8300_ID0(void)
 {
-	GCR15 |= (BIT4);
+	GCR15 |= SMB4EN;
 	GPCRE0 = ALT;
 	GPCRE7 = ALT;
 	I2C_WR_BUFFER[0] = OUTPUT;

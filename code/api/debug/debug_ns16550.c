@@ -260,7 +260,7 @@ void Uart_Init(void)
 	//	GCR3 &= ~(1 << 4); // UART1 VCC power down gating disable
 	//	GCR6 |= 0x03; // UART1 SOUT0/SIN0 enable
 	//	GCR8 |= 0x01; // UART1 enable
-	//	GCR15 = 0xC0; // UART pin enable for 8225, undocument register, ask edward
+	//	GCR15 |= (TXDPSEL|RXDPSEL); // UART pin enable for 8225, undocument register, ask edward
 	//#ifdef __DISABLE_UART_AUTO_CLK_GATING__
 	//	CLEAR_MASK(AUTOCG, BIT6);
 	//#endif /* #ifdef __DISABLE_UART_AUTO_CLK_GATING__ #endif */
