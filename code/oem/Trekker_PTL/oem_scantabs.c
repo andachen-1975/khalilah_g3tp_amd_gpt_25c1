@@ -1998,7 +1998,8 @@ const UINT8 ss2_CB[] =
 
 const UINT8 ss2_CC[] =
 {
-	0x00,
+	0xC3,	// Print Scr
+	0xC3,	// Print Scr
 };
 
 const UINT8 ss2_CD[] =
