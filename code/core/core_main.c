@@ -28,6 +28,10 @@ int main(void)
 	InitDisableInterrupt();
 	_init_sp_();
 	DisableCacheDma();
+	/* Enable WDT before initial EC */
+#if (EC_EXTWD_SUPPORT)
+	EnableExternalWDT();
+#endif
 
 	/* Exit from follow mode or EC scatch ROM */
 	if (Hook_ECRetunrMainFuncKeepCondition() == 0x33)

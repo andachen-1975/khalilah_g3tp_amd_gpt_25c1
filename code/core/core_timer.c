@@ -214,7 +214,8 @@ void EnableExternalWDT(void)
 {
 	UINT16 l_time_out_ms = 10000;   /* uint : 1ms form ET1 */
 	/* Select clock after prescaler of the external timer 1 */
-	SET_MASK(ETWCFG, (EWDSRC+EWDKEYEN));
+	CLEAR_MASK(ETWCFG, EWDSRC);
+	SET_MASK(ETWCFG, EWDKEYEN);
 	/* External WDT can be stopped by setting EWDSCEN bit */
 	SET_MASK(ETWCTRL, EWDSCMS);
 	/* External WDT is counting */
