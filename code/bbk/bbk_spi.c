@@ -497,6 +497,7 @@ WORD OEM_BBKFLASH1 BBK_CalculateChkSumbyIndirect(ulong_32 p_start_addr, ulong_32
 
 void OEM_BOOTBLOCK BBK_CheckSumFailProcess(void)
 {
+	BBK_ChangePLLFrequency(PLLFreqSetting01);		/* Change PLL frequency to Setting_01 (18MHz) before SW mirror by ITE's suggestion */
 	BBK_SwMirror();
 	//BBK_Recovery();
 }

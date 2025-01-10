@@ -1005,7 +1005,7 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 __attribute__((optimize("O0")))
 void Code_Mirror(void)
 {
-	ChangePLLFrequency(ProjectPLLSetting);
+	ChangePLLFrequency(PLLFreqSetting01);		/* Change PLL frequency to Setting_01 (18MHz) before SW mirror by ITE's suggestion */
 	/*
 	//Disable SPI PCH power
 	S5_OFF();
