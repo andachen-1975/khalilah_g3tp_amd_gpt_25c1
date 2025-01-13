@@ -365,9 +365,11 @@
 	#define HP_4ZONE_PWRON_ANIMATION		TRUE
 	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
 	#define HP_4ZONE_OGH_RGB_PATCH			TRUE
+	#define HP_4ZONE_DIAG_WAVE_TEST 		TRUE
 #else
 	#define HP_4ZONE_PWRON_ANIMATION		FALSE
 	#define HP_4ZONE_OGH_RGB_PATCH			FALSE
+	#define HP_4ZONE_DIAG_WAVE_TEST 		FALSE
 #endif
 
 #define HP_ACTION_KEY                       /* Define for HP action key function */
