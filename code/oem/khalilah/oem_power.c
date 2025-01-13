@@ -291,14 +291,24 @@ UINT8 S5_Pch_Gpio_PwrOff(void)
  */
 UINT8 S0_Pch_Gpio_PwrOn(void)
 {
-#if (PMIC_FW_UPDATE)
-
 	if (u8System_Pwr_State != SYSTEM_S3_S0)
 	{
+#if (PMIC_FW_UPDATE)
 		pmic_Init_to_s0();
-	}
+#endif
+#ifdef HDMI_Retimer_FW_UPDATE
+#if (PROJECT_PLATFORM == OMEN_G3TP)
+
+		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
+#endif
+		{
+			ANX_Init();
+			ANX_Update_Function();
+		}
 
 #endif
+	}
+
 	return 1;
 }
 
@@ -1262,9 +1272,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
-#if (PROJECT_PLATFORM == OMEN_G3V)
+	//#if (PROJECT_PLATFORM == OMEN_G3V)
 	{ PF_SSD_ON,				10,		0,	},
-#endif
+	//#endif
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },

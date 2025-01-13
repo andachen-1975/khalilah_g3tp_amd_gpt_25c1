@@ -40,6 +40,7 @@
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
+#define HDMI_Retimer_FW_UPDATE
 /****************************************************************************
  *
  *
@@ -345,6 +346,7 @@
 #define SUPPORT_PWRBTN_OVR_MODE     	FALSE
 #define G3TP_SI_GPIO					FALSE	/* True : G3TP SI HW */
 #define LOCK_PWRSW_DISCONNECT_MODE
+#define SUPPORT_G3TR_G3TQ				TRUE
 
 /*
  * HP feature

@@ -21,7 +21,8 @@
 typedef enum
 {
 	NULL_BOARDID	 					= 0,
-	KRK_CPU_TI_PD_GN22					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	KRK_CPU_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	KRK_STX_CPU_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
 	NO_SUPPORT_UPDATE 					= 0xFF,
 } eModelID;
 
