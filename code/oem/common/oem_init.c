@@ -702,6 +702,17 @@ void InitOemVariable(void)
 	//	SET_MASK(u8EVENT_PENDING,lid_auto_mode_en);
 	CLEAR_MASK(u8AutoMode_Status,lid_auto_state);
 #endif
+#ifdef LOCK_PWRSW_DISCONNECT_MODE
+
+	/* HP Commodity team request lock power button function until
+	   battery exit disconnect mode 5sec
+	*/
+	if (u8SHUTDOWN_CAUSE == SC_ECColdBoot)
+	{
+		u16LOCK_PSW_TIMER = 300;
+	}
+
+#endif
 }
 
 /**
