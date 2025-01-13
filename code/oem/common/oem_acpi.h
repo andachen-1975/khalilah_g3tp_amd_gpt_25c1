@@ -79,6 +79,7 @@
 #define Q_FN_P						0x65		/* OGH Performance mode switch */
 #define Q_OSD                       0x69
 #define Q_LG_WMI_HANDLE             0x6E        /* issue LGE WMI Qevent */
+#define Q_HP_KBBL					0x6F		/* HP keyboard backlight hotkey */
 
 #define Q_QUICK_LID_CLOSE_EVENT     0x70        /* LID switch Event */
 #define Q_QUICK_LID_OPEN_EVENT      0x71        /* LID switch Event */

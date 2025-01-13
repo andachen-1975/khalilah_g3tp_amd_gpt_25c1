@@ -410,6 +410,7 @@
 #endif
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
+#define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 /*

@@ -860,6 +860,126 @@ void HotKey_Fn_F4(UINT8 event)
 		return;
 	}
 
+#if (HP_KB_BL_HOTKEY_25C1)
+
+	if (u8Hotkey_Delay_Time == 0)
+	{
+		if (event == MAKE_EVENT)
+		{
+			u8WMI_HOTKEY = WMI_HP_KBBL_ShortPress;
+			/* Long press duration: 1 sec */
+			u8Hotkey_Delay_Time = 10;
+		}
+		else if (event == REPEAT_EVENT)
+		{
+			if ((u8WMI_HOTKEY != WMI_HP_KBBL_LongPress) && (u8KBLed_Status_Last != KBBL_OFF))
+			{
+				u8WMI_HOTKEY = WMI_HP_KBBL_LongPress;
+				ECQEvent(Q_HP_KBBL, SCIMODE_NORMAL);
+			}
+		}
+	}
+
+	if (event == BREAK_EVENT)
+	{
+		if (u8Hotkey_Delay_Time != 0)
+		{
+			ECQEvent(Q_HP_KBBL, SCIMODE_NORMAL);
+#ifdef HP_CONNECTEDSTANDBY
+
+			/* Service F11 key backlit function!! */
+			if ((IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED) && IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout))
+					|| (IS_MASK_CLEAR(u8KBLed_Event, CS_Leave_LED)
+						&& IS_MASK_SET(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+						&& (u8KBLed_Status_Last == KBBL_OFF))
+			   )
+#else
+
+			/* Service F11 key backlit function!! */
+			if (IS_MASK_CLEAR(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+					|| (IS_MASK_SET(u8KBLed_Event, KB_BL_OFF_BY_Timeout)
+						&& (u8KBLed_Status_Last == KBBL_OFF))
+			   )
+#endif /*HP_CONNECTEDSTANDBY*/
+			{
+				/* Clear OOBE flag and status!! */
+				if (IS_MASK_SET(u8SYS_MODEL, oobe_status))
+				{
+					CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
+					CLEAR_MASK(u8SYS_MODEL, oobe_status);
+				}
+
+				/* Change Backlit status!!
+				   25C1: OFF -> 50% -> 100% */
+				switch (u8KBLed_Status_Last)
+				{
+				case KBBL_OFF:
+					u8KBLed_Status_Last = KBBL_HALF;
+					break;
+
+				case KBBL_HALF:
+					u8KBLed_Status_Last = KBBL_FULL;
+					break;
+
+				case KBBL_FULL:
+				default:
+					u8KBLed_Status_Last = KBBL_OFF;
+					break;
+				}
+
+				/* Only for OGH get KB Brightness status */
+				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+				{
+					if (u8KBLed_Status_Last == KBBL_FULL)
+					{
+						u8Wmi_Brightness = 100;
+						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+					}
+					else if (u8KBLed_Status_Last == KBBL_HALF)
+					{
+						u8Wmi_Brightness = 50;
+						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+					}
+					else
+					{
+						u8Wmi_Brightness = 0;
+						u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+						u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+					}
+
+					/* Delay 50ms to notify OGH KB BL status, to avoid two q-event is too close */
+					u8Notify_OGH_Delay_Time = 5;
+					//ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
+				}
+			}
+
+#ifdef HP_CONNECTEDSTANDBY
+			else
+			{
+				/* recovery status after timeout */
+				e0_prefix_code(0x3F, event);		/* E0 5F */
+				CLEAR_MASK(u8KBLed_Event, CS_Leave_LED);
+			}
+
+#else
+			else
+			{
+				/*
+				 * Time out flag is set and backlit was not in off mode!!
+				 * need restore the previous status!!
+				 */
+			}
+
+#endif /*HP_CONNECTEDSTANDBY*/
+		}
+
+		u8Hotkey_Delay_Time = 0;
+	}
+
+#else
+
 	if (event == MAKE_EVENT)
 	{
 #ifdef HP_CONNECTEDSTANDBY
@@ -886,7 +1006,8 @@ void HotKey_Fn_F4(UINT8 event)
 				CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			}
 
-			/* Change Backlit status!! */
+			/* Change Backlit status!!
+			   Before 25C1: OFF -> 100% -> 50% */
 			if (u8KBLed_Status_Last < KBBL_HALF)
 			{
 				u8KBLed_Status_Last++;
@@ -941,6 +1062,8 @@ void HotKey_Fn_F4(UINT8 event)
 
 #endif /*HP_CONNECTEDSTANDBY*/
 	}
+
+#endif
 
 	if (IS_MASK_SET(u8POWER_FLAG2, linux_os))
 	{

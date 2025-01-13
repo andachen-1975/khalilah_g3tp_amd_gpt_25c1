@@ -346,6 +346,19 @@ void DelayTask10ms(void)
 	}
 
 #endif //HP_PC_BEEPSOUND_SUPPORT
+#if (HP_KB_BL_HOTKEY_25C1)
+
+	if (u8Notify_OGH_Delay_Time)
+	{
+		u8Notify_OGH_Delay_Time--;
+
+		if (!u8Notify_OGH_Delay_Time)
+		{
+			ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
+		}
+	}
+
+#endif
 }
 
 /*

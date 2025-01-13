@@ -511,12 +511,7 @@ extern UINT8 *Tmp_XPntr1;
 #define F_TP_Enable       			0x00
 #define F_TP_Disable      			0x01
 //#define F_TP_AutoDisable  		0x02
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//#define u8Device_Status             ECMEM_U8(OEMRAM2+0x72)
-//#define TP_ON_Check                 BIT6
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8Notify_OGH_Delay_Time		ECMEM_U8(OEMRAM2+0x72)
 #define u8Touchpad_Mode_Last    	ECMEM_U8(OEMRAM2+0x73)
 #define u8Sys_Ctrl_Key				ECMEM_U8(OEMRAM2+0x74)
 #define RALT_MAKE					BIT0	/* 1: */
@@ -1180,7 +1175,11 @@ typedef struct _BAT_Type_Data
 
 /* Q-event 64 */
 #define WMI_HP_HUB_ShortPress		0x00 	/* HP_Hub short press */
-#define WMI_HP_HUB_LongPress		0x01 	/* HP_Hub Long press */
+#define WMI_HP_HUB_LongPress		0x01 	/* HP_Hub long press */
+
+/* Q-event 6F */
+#define WMI_HP_KBBL_ShortPress		0x00	/* keyboard backlight short press */
+#define WMI_HP_KBBL_LongPress		0x01	/* keyboard backlight long press */
 
 #define u8SMART_ADAPTER_ID 			ECMEM_U8(ECRAM+0xA3)	/* smart adapter	 */
 
@@ -1533,7 +1532,7 @@ typedef struct _BAT_Type_Data
 #define thermister_pl1		    	BIT6	/* 1: thermister temperature over dynamic PL1 point */
 #define hdmi_plug_in		        BIT7	/* */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-#define u8HotkeyDelayTime			ECMEM_U8(ECRAM+0xF3)
+
 #define u8FAN1_PWM_DIAG 		    ECMEM_U8(ECRAM+0xF4)	/* (ECRAM+0xF4) CPU Fan PWM control buffer Diagnostic mode */
 #define u8FAN2_PWM_DIAG 		    ECMEM_U8(ECRAM+0xF5)	/* (ECRAM+0xF5) GPU Fan PWM control buffer Diagnostic mode */
 
