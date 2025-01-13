@@ -492,7 +492,7 @@ void Mirror_SPITriState(void)
 	 */
 	S5_ON_CTRL = OUTPUT;
 	S5_OFF();
-	SLP_SUSON_OFF();
+	//SLP_SUSON_OFF();
 	/*
 	 * Resume reset on (assert RSMRST low)
 	 */
@@ -509,7 +509,7 @@ void Mirror_SPILink(void)
 	RSMRST_CTRL = OUTPUT;
 	RSMRST_ON();
 	S5_ON();
-	SLP_SUSON_ON();
+	//SLP_SUSON_ON();
 	DelayXms(30);
 	/* Link to external SPI ROM!! */
 	SET_MASK(FLHCTRL3R,BIT(3));
