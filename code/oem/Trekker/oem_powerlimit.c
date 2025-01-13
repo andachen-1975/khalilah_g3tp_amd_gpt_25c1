@@ -454,13 +454,14 @@ void Set_PLx_OCP_Buff(void)
 #endif
 		}
 	}
-
+#ifdef SUP_MODS_PLX
 	if (IS_MASK_SET(u8Factory_MODS, MODS_ON))
 	{
 		PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[1] * 8);
 		PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[1] * 8);
 		PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[1] * 8);
 	}
+#endif //SUP_MODS_PLX
 }
 
 void SetCPUPLxSetting(void)

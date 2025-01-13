@@ -96,6 +96,11 @@
 #define SUP_FA_PLX_CHANGE
 #define SUP_BIOS_FLASH_NOT_FULL
 
+//------ MODS Set PLx --------------
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+	#define SUP_MODS_PLX
+#endif
+
 //------ Auto BBR for EE test --------------
 //#define SUP_RTK_AUTO_BBR
 
