@@ -53,14 +53,19 @@
 #define TemperatureTP       	85      /* Temperature to trip point 85'C */
 
 #if (PROJECT_PLATFORM==ENVY_ARL_DIS)
-	#define Fan_FlashBIOS_RPM1_DIS	30
-	#define Fan_FlashBIOS_RPM2_DIS	26
+	#define Fan_FlashBIOS_RPM1_DIS		30
+	#define Fan_FlashBIOS_RPM2_DIS		26
 #elif ((PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
-	#define Fan_FlashBIOS_RPM1_UMA	30
-	#define Fan_FlashBIOS_RPM2_UMA	26
-#else	// ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
-	#define Fan_FlashBIOS_RPM1_UMA	34
-	#define Fan_FlashBIOS_RPM2_UMA	31
+	#define Fan_FlashBIOS_RPM1_UMA		30
+	#define Fan_FlashBIOS_RPM2_UMA		26
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+	#define Fan_FlashBIOS_RPM1_UMA		41
+	#define Fan_FlashBIOS_RPM2_UMA		33
+	#define Fan_FlashBIOS_RPM1_UMA_U	39
+	#define Fan_FlashBIOS_RPM2_UMA_U	0
+#else // (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define Fan_FlashBIOS_RPM1_UMA		41
+	#define Fan_FlashBIOS_RPM2_UMA		33
 #endif
 
 /*
