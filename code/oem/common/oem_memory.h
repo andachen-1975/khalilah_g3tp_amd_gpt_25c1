@@ -190,6 +190,7 @@ extern UINT8 *Tmp_XPntr1;
 //#define u16IMVP_PWRGD_Timer     	ECMEM_U16(OEMRAM2+0x24)
 /* Free 0x0221 ~ 0x022F */
 #define u16BIOS_WD_TIMER			ECMEM_U16(OEMRAM2+0x28)
+#define u16LOCK_PSW_TIMER			ECMEM_U16(OEMRAM2+0x2A)
 
 /* ### 0x0230:0x023F ###
  * ADC variable location

@@ -345,7 +345,7 @@
 #define SUPPORT_PWRBTN_SCANCODE     	FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     	FALSE
 #define G3TP_SI_GPIO					FALSE	/* True : G3TP SI HW */
-
+#define LOCK_PWRSW_DISCONNECT_MODE
 
 /*
  * HP feature

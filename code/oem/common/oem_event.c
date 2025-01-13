@@ -789,6 +789,16 @@ UINT8 GetPSWStatus(void)
 	UINT8 u8_pd_port = 0;
 #endif
 	UINT8 new_state = 0;
+#ifdef LOCK_PWRSW_DISCONNECT_MODE
+
+	if (u16LOCK_PSW_TIMER)
+	{
+		new_state = 0;
+		u16LOCK_PSW_TIMER --;
+		return new_state;
+	}
+
+#endif
 
 	if (IS_MASK_SET(u8EC_PwrBtn_Init_Status, PWRbuttonPressed))
 	{
