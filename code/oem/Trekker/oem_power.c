@@ -3850,11 +3850,31 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 		{
-			u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;   // 80C, LID close mode.
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_U;   // 80C, LID close mode.
+			}
+			else
+#endif
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;   // 80C, LID close mode.
+			}
 		}
 		else
 		{
-			u8Thm_Lid_Shutdown_Temp = Local_HOT_C;      // 85C, LID open to clamshell mode
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_HOT_C_U;   // 80C, LID close mode.
+			}
+			else
+#endif
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_HOT_C;      // 85C, LID open to clamshell mode
+			}
 		}
 
 		if (u8Thm_Lid_Shutdown_Temp != 0)

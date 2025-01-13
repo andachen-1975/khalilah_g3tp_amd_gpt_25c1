@@ -125,9 +125,18 @@ UINT16 SetupHwVcLimit(void)
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	return 0x0156;	// 82
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x008B;	// 115
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		return 0x01B6;	// 72
+	}
+	else
+	{
+		return 0x0198;	// 75
+	}
+
 #else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x008B;	// 115
+	return 0x0198;	// 75
 #endif
 }
 
@@ -143,9 +152,18 @@ UINT16 SetupHwVcLimitFactory(void)
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	return 0x00E2;	// 97
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	return 0x008B;	// 115
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		return 0x0106;	// 92
+	}
+	else
+	{
+		return 0x00F2;	// 95
+	}
+
 #else //if (PROJECT_PLATFORM == ENVY_RPL_14)
-	return 0x008B;	// 115
+	return 0x00F2;	// 95
 #endif
 }
 
@@ -219,7 +237,7 @@ void HookSetBatOCPLimit(void)
 		u16BAT1_OCP_HiLimit = DC7170;
 		u16BAT1_OCP_LoLimit = DC7170_R;
 	}
-	
+
 	if (u16BAT1_DCAP >= 8810)
 	{
 		u8BAT1_OCP_PEAK = DC8810_Peak;
