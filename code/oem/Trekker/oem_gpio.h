@@ -363,7 +363,7 @@
 #define GPOTC_INIT		0x00        	/* PORT GPO TYPE 		*/
 
 #define PORTC0_CTRL     OUTPUT          /* EC_PRIM_EN				*/
-#define PORTC1_CTRL     INPUT           /* MBCLK1  (For GPIO Expender/80 Port Debug Card)	*/
+#define PORTC1_CTRL     OUTPUT          /* CAM_WP	*/
 #define PORTC2_CTRL     INPUT           /* MBDATA1 (For GPIO Expender/80 Port Debug Card)	*/
 #define PORTC3_CTRL     ALT             /* MY16 				*/
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
