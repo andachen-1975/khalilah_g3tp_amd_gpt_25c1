@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				4
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -552,9 +552,9 @@
 	#define PECI_RD_DRAM_TEMP		FALSE
 	#define PECI_RD_PKG_TEMP		FALSE
 	#define AC_TURBO_ALGORITHM		TRUE
-	#if ((PROJECT_PLATFORM==ENVY_ARL_DIS))
+	#if ((PROJECT_PLATFORM==ENVY_ARL_DIS) || (PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL))
 		#define DYNAMIC_PL1_SUPPORT		TRUE	// True : support Dynamic PL1 function.
-	#else // || (PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL) || (PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14)
+	#else // (PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14)
 		#define DYNAMIC_PL1_SUPPORT		FALSE	// True : support Dynamic PL1 function.
 	#endif
 	#define OCP_DPL1_SUPPORT        TRUE    // Ture : support OCP DPL1 function

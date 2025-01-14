@@ -779,14 +779,14 @@ void PECI_Dynamic_Set(void)
 	u8Thermistor_Temp_LoLimit = 55;
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
 	u16PL1_HiLimit_Watt = (60*8);		// 60W
-	u16PL1_LoLimit_Watt = (40*8);		// 40W
-	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 55;
+	u16PL1_LoLimit_Watt = (45*8);		// 45W
+	u8Thermistor_Temp_HiLimit = 57;
+	u8Thermistor_Temp_LoLimit = 53;
 #elif (PROJECT_PLATFORM == ENVY_RPL)
 	u16PL1_HiLimit_Watt = (60*8);		// 60W
-	u16PL1_LoLimit_Watt = (40*8);		// 40W
-	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 55;
+	u16PL1_LoLimit_Watt = (45*8);		// 45W
+	u8Thermistor_Temp_HiLimit = 57;
+	u8Thermistor_Temp_LoLimit = 53;
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
 	if (u8Board_Id == ARL_U_UMA)
