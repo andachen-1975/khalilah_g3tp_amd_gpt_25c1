@@ -106,9 +106,9 @@
 /*
 * ISL9241 0x3D Control2
 */
-#define ISL9241_0x3D_Setting_AC			0x6000
-#define ISL9241_0x3D_Setting_DC			0x6000
-#define ISL9241_0x3D_Setting_AC_DC		0x6000
+#define ISL9241_0x3D_Setting_AC			0x6200
+#define ISL9241_0x3D_Setting_DC			0x6200
+#define ISL9241_0x3D_Setting_AC_DC		0x6200
 
 /*
 * ISL9241 0x4C Control3
@@ -133,13 +133,22 @@
 /*
 * ISL9241 0x39 Control7
 */
-#define ISL9241_0x39_Setting			0x0400
+#define ISL9241_0x39_Setting			0x0000
 /*
 * ISL9241 0x40 ACOK Reference
 */
 #define ISL9241_0x40_Setting_AC			0x0000
 #define ISL9241_0x40_Setting_DC			0x0000
 #define ISL9241_0x40_Setting_AC_DC		0x0000
+
+#ifdef SUP_WA_ACOK_Ref
+	#define ISL9241_0x40_def				ISL9241_0x40_20V	// 0x0000
+	#define ISL9241_0x40_20V				0x2D40
+	#define ISL9241_0x40_15V				0x21C0
+	#define ISL9241_0x40_12V				0x1B40
+	#define ISL9241_0x40_9V					0x1480
+	#define ISL9241_0x40_5V					0x0B40
+#endif // SUP_WA_ACOK_Ref
 
 /*
 * ISL9241 0x3E MinChargeVoltage
@@ -160,8 +169,8 @@
 /*
 * ISL9241 0x47 AC Prochot For PD
 */
-#define ISL9241_AC_ProcHot_Ratio		1.25
-//#define ISL9241_AC_ProcHot_Ratio		1.08
+//#define ISL9241_AC_ProcHot_Ratio		1.25
+#define ISL9241_AC_ProcHot_Ratio		1.08
 
 /*
 * ISL9241 0x48 DC Prochot
@@ -278,7 +287,7 @@
 #define CURR_MAXCHG 			SBC_ChargeCurrent(6000)
 
 #if (BAT_CHARGER_SUPPORT)
-	#define SMBUS_CHG_TABLE_SIZE 		24		/* Manual setting*/
+	#define SMBUS_CHG_TABLE_SIZE 		26		/* Manual setting*/
 #endif
 
 extern void InitCharger(void);

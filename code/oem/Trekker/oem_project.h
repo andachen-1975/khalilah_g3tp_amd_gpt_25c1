@@ -906,6 +906,10 @@
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
+	#define SUP_WA_ACOK_Ref
+	#define SUP_PROT_NVDC
+	#define PROT_NVDC_EN_RSOC		30	//30
+	#define PROT_NVDC_DIS_RSOC		50	//50
 	#define SUP_CV_NOT_ZERO
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
 	#define	BQ25728

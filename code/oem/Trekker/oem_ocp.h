@@ -37,6 +37,9 @@
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
+	#ifdef SUP_PROT_NVDC
+		#define DPLX_PROT_NVDC				0x02
+	#endif
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	//--- 45W ----
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
@@ -46,6 +49,9 @@
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
+	#ifdef SUP_PROT_NVDC
+		#define DPLX_PROT_NVDC				0x01
+	#endif
 	//--- 15W ----
 	#define DPLX_INITIAL_15W				0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE_15W			0x00	// 100W/90W (Perforance)
@@ -58,6 +64,9 @@
 	#define DPLX_NO_OGH_HPCC				0x02
 	#define DPLX_AC_LIGHT					0x03
 	#define DPLX_AC_SAFETY					0x03
+	#ifdef SUP_PROT_NVDC
+		#define DPLX_PROT_NVDC				0x01
+	#endif
 #else //(PROJECT_PLATFORM == ENVY_ARL_UMA) (PROJECT_PLATFORM == ENVY_RPL)
 	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
 	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
