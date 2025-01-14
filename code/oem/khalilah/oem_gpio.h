@@ -1103,6 +1103,12 @@
 #else
 	#define Read_LID_TABLET()	0
 #endif
+
+
+#ifdef SUPPORT_PNP_UART1
+	#define UartEnterSystemSleep()		GPCRE6 = OUTPUT; CLEAR_MASK(GPDRE,BIT6);
+	#define UartExitSystemSleep()		GPCRE6 = ALT
+#endif
 //*****************************************************************************
 /*-----------------------------------------------------------------------------
  * Parameter & Label Process Definition

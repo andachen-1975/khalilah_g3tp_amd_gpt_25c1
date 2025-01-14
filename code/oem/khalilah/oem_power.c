@@ -1577,6 +1577,11 @@ void OEM_SX_S0CommVar(void)
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
+#if (PROJECT_PLATFORM == OMEN_G3V)
+#ifdef SUPPORT_PNP_UART1
+	UartExitSystemSleep();
+#endif
+#endif
 }
 
 /*
@@ -1912,6 +1917,11 @@ void OEM_S0_SXCommVar(void)
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
+#if (PROJECT_PLATFORM == OMEN_G3V)
+#ifdef SUPPORT_PNP_UART1
+	UartEnterSystemSleep();
+#endif
+#endif
 }
 
 /*
