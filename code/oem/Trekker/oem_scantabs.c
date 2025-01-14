@@ -2490,7 +2490,8 @@ void Hook_Setup_Scanner_Pntr(void)
 
 	case 2: // JP keyboard
 #if ((PROJECT_PLATFORM == ENVY_ARL_DIS)||(PROJECT_PLATFORM == ENVY_ARL_UMA)||(PROJECT_PLATFORM == ENVY_RPL))
-		Scanner_Table_Pntr = &Keyboard_JP_Tables[0];
+		//Scanner_Table_Pntr = &Keyboard_JP_Tables[0];
+		Scanner_Table_Pntr = &Keyboard_Tables[0];
 #else	//(PROJECT_PLATFORM == ENVY_ARL_UMA_14)||(PROJECT_PLATFORM == ENVY_RPL_14)
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
 #endif
