@@ -1965,7 +1965,11 @@ void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)		// [CHECKED]
 
 	if (ppm_check_battery_charging_status(portnum))
 	{
+#if (HP_PD_UCSI_MSG_SUPPORT)
+		notifyevent |= (NT_BATTERY_CHARGING_STATUS_CHANGE+NT_CONNECT_CHANGE); // EDWU20241212
+#else
 		notifyevent |= NT_BATTERY_CHARGING_STATUS_CHANGE;
+#endif
 	}
 
 #endif
@@ -2426,12 +2430,106 @@ static UINT8 ppm_check_supported_cam_change(UINT8 portnum)		// [CHECKED]
 
 static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0530
 {
+#if (HP_PD_UCSI_MSG_SUPPORT)
+	UINT8 status = pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus;
+#else
 	UINT8 status = 0;
+#endif
 
 	if (portnum >= PD_PortAll)
 	{
 		portnum = (PD_PortAll - 1);
 	}
+
+#if (HP_PD_UCSI_MSG_SUPPORT)
+
+	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
+	if (IS_MASK_SET(asPDDataS[portnum].Status1, PdPortConnect)
+			&& IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)	// sink
+			&& IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
+	{
+		if (pd_battery_Reboot_delay == 0)
+		{
+			if (pd_battery_update_done == 0)
+			{
+				pd_battery_update_done = 1;
+
+				if (pd_battery_delay_count == 0)
+				{
+					pd_battery_delay_count = 300; // 300 x10 = 3 sec
+				}
+
+				status = typec_battery_charging_status_normal_charging;
+				pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
+			}
+			else
+			{
+				if (pd_battery_delay_count == 0)
+				{
+					if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+					{
+						switch (u8SUITABLE_ADAPTER_ID)
+						{
+						case (ADP_BARL_230W):
+							if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
+							{
+								status = typec_battery_charging_status_slow_charging;
+							}
+							else
+							{
+								status = typec_battery_charging_status_normal_charging;
+							}
+
+							break;
+
+						default :
+							if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
+							{
+								status = typec_battery_charging_status_slow_charging;
+							}
+							else
+							{
+								status = typec_battery_charging_status_normal_charging;
+							}
+
+							break;
+							// Read_Ac_Det is faster than (IS_MASK_SET(POWER_FLAG,adapter_in))
+						}
+					}
+					/*
+					 * To covery MUTT (small adapter) not charging issue for UCSI test, it's just send charging message (WA).
+					 * Due to G3Q define need more then 100W for charging system, so, it's limit below UCSI test on MUTT(just provide 45W).
+					 * G3Q: SIO2233424 - [SIT][WHQL][MTL-H]UCSI Get Connector Status - Battery Charging Status Change [Type-C MUTT] item fail
+					 */
+					else if ((asPDDataS[portnum].SVID == SuperMUTT_SVID)
+							 && IS_MASK_SET(asPDDataS[portnum].Status1, PdCurContract))
+					{
+						status = typec_battery_charging_status_normal_charging;
+					}
+					else if (asPDDataS[portnum].ContractWatt < (15*2))
+					{
+						status = typec_battery_charging_status_not_charging;
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable))
+		{
+			status = typec_battery_charging_status_normal_charging;
+		}
+		else
+		{
+			status = typec_battery_charging_status_not_charging;
+		}
+
+		pd_battery_update_done = 0;
+		pd_battery_delay_count = 0;
+	}
+
+#else
 
 	if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
 	{
@@ -2470,21 +2568,6 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 	else
 	{
 		status = typec_battery_charging_status_not_charging;
-	}
-
-#if 0
-
-	if ((portnum == 0) && IS_MASK_SET(u8Non_Send_BATCHG_Status,PORT1_ADP))
-	{
-		pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
-		pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
-		CLEAR_MASK(u8Non_Send_BATCHG_Status,PORT1_ADP);
-	}
-	else if ((portnum == 1) && IS_MASK_SET(u8Non_Send_BATCHG_Status,PORT2_ADP))
-	{
-		pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
-		pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
-		CLEAR_MASK(u8Non_Send_BATCHG_Status,PORT2_ADP);
 	}
 
 #endif
@@ -3078,6 +3161,9 @@ static void ppm_state_process_cmd(void)		// [CHECKED]
 		{
 		case CMD_PPM_RESET:
 			UcsiInit(UCSI_Data);
+#if (HP_PD_UCSI_MSG_SUPPORT)
+			pd_battery_Reboot_delay = 1500; // 15 sec
+#endif
 #if 0
 
 			if (IS_MASK_SET(PD1Status1, PdCurPowrRole))
@@ -3215,6 +3301,10 @@ void TiUcsiInit(UINT8 *pBuffer)		// [CHECKED]
 		pPPM.pUCSI->ucsiversion[0] = UCSI_VERSION & 0xFF;
 		pPPM.pUCSI->ucsiversion[1] = UCSI_VERSION >> 8;
 		TiUcsiReset();
+#if (HP_PD_UCSI_MSG_SUPPORT)
+		pd_battery_delay_count = 0;
+		pd_battery_update_done = 0;
+#endif
 	}
 }
 

@@ -3634,6 +3634,8 @@ static void Oem_Pd_CheckPortPwr(void)
 		u8PDAdp_MsgID_Cnt--;
 	}
 
+#if (!HP_PD_UCSI_MSG_SUPPORT)
+
 	for (u8_pd_port = 0; u8_pd_port < PD_PortAll; u8_pd_port++)
 	{
 		if (IS_MASK_SET(asPDDataS[u8_pd_port].PwrStat, PD_Ada))
@@ -3695,6 +3697,8 @@ static void Oem_Pd_CheckPortPwr(void)
 			asPDCntS[u8_pd_port].SvidRetry = 0;
 		}
 	}
+
+#endif
 
 	if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1, PdPortConnect)
 #if (PD_PortAll >= 2)

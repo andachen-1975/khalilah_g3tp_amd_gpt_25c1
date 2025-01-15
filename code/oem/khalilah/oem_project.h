@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -402,7 +402,7 @@
 #define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */
 #define HP_KB_BL_HOTKEY_25C1			FALSE
 #define SUPPORT_CAMERA_WP				TRUE	/* True : camera firmware update write protect */
-
+#define HP_PD_UCSI_MSG_SUPPORT			TRUE	/* True : support 25C1 UCSI message of PD adapter */
 /*
  * Control ACPI
  */

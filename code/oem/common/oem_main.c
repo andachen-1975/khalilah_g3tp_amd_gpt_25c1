@@ -359,6 +359,19 @@ void DelayTask10ms(void)
 	}
 
 #endif
+#if (HP_PD_UCSI_MSG_SUPPORT)
+
+	if (pd_battery_update_done && pd_battery_delay_count)
+	{
+		pd_battery_delay_count--;
+	}
+
+	if (pd_battery_Reboot_delay)
+	{
+		pd_battery_Reboot_delay--;
+	}
+
+#endif
 }
 
 /*
