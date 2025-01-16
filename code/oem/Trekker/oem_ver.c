@@ -40,7 +40,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7J";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/16";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -48,7 +48,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86161M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "861600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "861601";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
