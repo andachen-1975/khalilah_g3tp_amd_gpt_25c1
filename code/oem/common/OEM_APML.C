@@ -207,7 +207,12 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
  */
 void AMD_STT_Manager(void)
 {
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if ((!ApuEspiSocInZx()) && IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#else
 	if (!ApuEspiSocInZx())
+#endif
 	{
 		if (u8APML_Counter != 0)
 		{
@@ -428,27 +433,33 @@ UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data)
 
 UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 {
-	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
+#endif
 	{
-		apml_runtime_pwr_tbl_waitPS = step+1;
-
-		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
+		if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
 		{
-			apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
-		}
-	}
-	else
-	{
-		apml_runtime_pwr_tbl_currPS = step+1;
+			apml_runtime_pwr_tbl_waitPS = step+1;
 
-		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
+			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
+			{
+				apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
+			}
+		}
+		else
 		{
-			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
-		}
+			apml_runtime_pwr_tbl_currPS = step+1;
 
-		apml_runtime_pwr_tbl_cmd_step = 0;
-		SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
-		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
+			{
+				apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
+			}
+
+			apml_runtime_pwr_tbl_cmd_step = 0;
+			SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+		}
 	}
 
 	return TRUE;
