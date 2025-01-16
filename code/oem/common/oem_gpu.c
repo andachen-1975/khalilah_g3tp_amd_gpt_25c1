@@ -505,7 +505,8 @@ void GpuSetDeviceState(void)
 {
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)
 			&& IS_MASK_SET(u8SYS_MISC1,acpi_os)
-			&& IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode))
+			&& IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode)
+			&& IS_MASK_SET(u8SYS_MISC1,dgpu_en))
 	{
 		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 		{
