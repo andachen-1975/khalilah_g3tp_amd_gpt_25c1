@@ -23,9 +23,12 @@ void NXP9955B_Led_Init(void)
 		return;
 	}
 
-	if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NXP9955B_INIT)))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
-		return;
+		if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NXP9955B_INIT)))
+		{
+			return;
+		}
 	}
 
 	LED_Driver = 0;

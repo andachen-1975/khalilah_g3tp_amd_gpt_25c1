@@ -51,9 +51,12 @@ void NCT7362_Led_Init(void)
 		return;
 	}
 
-	if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NCT7362Y_INIT)))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
-		return;
+		if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NCT7362Y_INIT)))
+		{
+			return;
+		}
 	}
 
 	KbledRamDebug(0x10);

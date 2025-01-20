@@ -539,7 +539,7 @@ void Hook_Factory_KB_BL_Control(UINT8 Index)
  */
 void SetKBBLOverrideCtrl(void)
 {
-	if (u8SKU_ID == FourZone_RGB)
+	//if (u8SKU_ID == FourZone_RGB)
 	{
 		switch (u8FACTORY_LIGHT_LED_TEST)
 		{
@@ -568,9 +568,8 @@ void SetKBBLOverrideCtrl(void)
 			break;
 		}
 	}
-
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
-	else if (u8SKU_ID == PerKey)
+	//else if (u8SKU_ID == PerKey)
 	{
 		switch (u8FACTORY_LIGHT_LED_TEST)
 		{
@@ -591,7 +590,6 @@ void SetKBBLOverrideCtrl(void)
 			break;
 		}
 	}
-
 #endif
 }
 #endif

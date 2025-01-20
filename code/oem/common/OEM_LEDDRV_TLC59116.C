@@ -23,9 +23,12 @@ void TLC59116_Led_Init(void)
 		return;
 	}
 
-	if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, TLC59116_INIT)))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
-		return;
+		if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, TLC59116_INIT)))
+		{
+			return;
+		}
 	}
 
 	LED_Driver = 0;
