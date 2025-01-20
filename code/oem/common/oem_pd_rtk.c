@@ -511,8 +511,9 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 		if ((s->statuschangeL.fbit.negotiated_power_level_change)
 				|| (asPDDataS[portnum_in_total_pd].ContractCurrent == 0))
 		{
-			u8RtkPDO_Index = (s->pdo[3] >> 4) & 0x07;
+			u8RtkPDO_Index[portnum_in_total_pd] = (s->pdo[3] >> 4) & 0x07;
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_PDO);
+			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[2], rtGet_PORT_PWR);
 		}
 	}
 	else
@@ -2738,7 +2739,7 @@ void rt_check_connector_status(UINT8 portnum_on_vendor_pd,UINT8 portnum)
 
 static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 {
-	UINT8 pdo_index = u8RtkPDO_Index - 1;
+	UINT8 pdo_index = u8RtkPDO_Index[portnum_in_total_pd] - 1;
 	UINT16  ContractWattbk;
 	rt_lpm_get_sink_pdos_data_s *s = (rt_lpm_get_sink_pdos_data_s*)(PD_I2C_Read_Buffer);
 	decode_typec_pdos_data_s *pd = (decode_typec_pdos_data_s*)(&s->pdo[pdo_index]);
@@ -3123,7 +3124,7 @@ static UINT8 i2c_rt_lpm_ext_get_partner_src_pdo(UINT8 portnum_on_vendor_pd)
 	s->PDO_S.PDO_T.field.pdotype = 1;	// 0:sink pdo 1:source pdo
 	s->PDO_S.PDO_T.field.pdo = 1;		// 0:TCPM pdo 1:TCPM port partner pdo
 	s->PDO_S.PDO_T.field.pdo_offset = 0;
-	s->PDO_S.PDO_T.field.numofpdo = u8RtkPDO_Index;
+	s->PDO_S.PDO_T.field.numofpdo = u8RtkPDO_Index[portnum_on_vendor_pd];
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
