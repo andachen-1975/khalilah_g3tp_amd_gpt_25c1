@@ -218,7 +218,7 @@ UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN)
 	}
 
 	if (IS_MASK_SET(asPDDataS[PortN].FAStat, Mux_Err_Handle_Done)
-#if (PROJECT_PLATFORM == AMD_PLATFORM)
+#if (PLATFORM_ID == AMD_PLATFORM)
 			|| IS_MASK_CLEAR(u8BIOS_Dbg_Flag, BIOS_APU_INIT_Done)
 #endif
 	   )
@@ -538,7 +538,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 #else
 	PD_I2C_Write_Buffer[1] = 7;		/* byte count = 7 */
 #endif
-#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == AMD_PLATFORM))
 	PD_I2C_Write_Buffer[1] = 10;	/* byte count = 10 */
 #endif
 	/*
@@ -625,7 +625,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 	 * BIT(49): AMEntered
 	 * BIT(48): AMEntryFail
 	 */
-#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == AMD_PLATFORM))
 	PD_I2C_Write_Buffer[8] = 0x10;
 #else
 	PD_I2C_Write_Buffer[8] = 0x00;
@@ -645,7 +645,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 #else
 	PD_I2C_Write_Buffer[9] = 0x00;
 #endif
-#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == AMD_PLATFORM))
 	/*
 	 * BIT(71): NotSupportedReceived
 	 * BIT(70): EventSOCAck_Timeout
@@ -669,7 +669,7 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 	 */
 	PD_I2C_Write_Buffer[11] = 0x01; //Set bit 8 of UINT8 9~10
 #endif
-#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == AMD_PLATFORM))
 	return I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[Port_Num].address, 12, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer);
 #else
 #if (HP_ALT_MODE_SUPPORT)
@@ -2354,7 +2354,7 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 	}
 
 #endif //HP_ALT_MODE_SUPPORT
-#if ((PD_MUX_ERROR_HANDLING) && (PROJECT_PLATFORM == AMD_PLATFORM))
+#if ((PD_MUX_ERROR_HANDLING) && (PLATFORM_ID == AMD_PLATFORM))
 
 	if (IS_MASK_SET(PD_IntRBuf[9], BIT0))
 	{
