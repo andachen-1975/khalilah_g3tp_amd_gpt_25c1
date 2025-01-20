@@ -298,9 +298,20 @@ void rt_ucsi_update_status(BYTE portnum, BYTE CCI3, BYTE u8DataLen, BYTE u8NextS
 		RTKPD_RamDebug(u8NextState);
 	}
 
+	// +EDWU20250120
+#if 1
+
+	if (u8NextState != PPM_WAIT_CMD_ACK)
+	{
+		pPPM.con_num = 0;
+	}
+
+#else
 	//+ modify_ucsi_function>>
 	pPPM.con_num = 0;
 	//+ modify_ucsi_function<<
+#endif
+	// -EDWU20250120
 }
 
 static BYTE ucsi_check_notify_event_is_empty(void)
@@ -1207,6 +1218,13 @@ static void ppm_state_wait_cmd_ack(void)
 
 	if (pPPM.pUCSI->stControl.u8Cmd == CMD_ACK_CC_CI)
 	{
+		// +EDWU20250120
+		if (pPPM.con_num > PPM_NUM_CONNECTORS)
+		{
+			pPPM.con_num = 0;
+		}
+
+		// -EDWU20250120
 		pPPM.u32CmdTimeout = 0;
 		pPPM.pUCSI->unCCI.byte[0] = 0;
 		pPPM.pUCSI->unCCI.byte[1] = 0;

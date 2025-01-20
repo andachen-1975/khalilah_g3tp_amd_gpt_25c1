@@ -174,7 +174,12 @@ UINT8 RtkCheckI2CIntActive(UINT8 portnum_on_vendor_pd)
 /*
  *
  */
+
+
+
 #ifndef SUP_RTK_UCSI_MSG
+
+static UINT8 bk_chargestatus[2];
 static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total_pd)
 {
 	if ((pPPM.uECevent_Port[portnum_in_total_pd].field.b1ConStatus == typec_connector_in)
@@ -185,12 +190,14 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 			pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
 			pPPM.pollingbatterychargingstatus_time = 300;
 			pPPM.detect_battcharging = 1;
+			bk_chargestatus[portnum_in_total_pd] = 0xff;
 		}
 	}
 	else
 	{
 		pPPM.detect_battcharging = 0;
 		pPPM.pollingbatterychargingstatus_time = 0;
+		bk_chargestatus[portnum_in_total_pd] = 0x00;
 	}
 }
 
@@ -201,6 +208,9 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 {
 	UINT8 u8_battery_charge_status;
 	u8_battery_charge_status = pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus;
+	UINT16 u16PD_WattNotChgLimit;
+	UINT16 u16PD_WattSlowChgLimit;
+	//UINT16 u16PD_MsgWatt;
 
 	if ((pPPM.uECevent_Port[portnum_in_total_pd].field.b1ConStatus == typec_connector_in)
 			&& (pPPM.uECevent_Port[portnum_in_total_pd].field.b1PowerDir == typec_connector_op_consumer))
@@ -213,12 +223,73 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 			{
 				if (pPPM.uECevent_Port[portnum_in_total_pd].field.b3PowerOpMode == typec_power_operation_pd)
 				{
-					pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
+#if 1
+
+					switch (u8SUITABLE_ADAPTER_ID)
+					{
+					case System_140W:
+						u16PD_WattNotChgLimit  = (65*2);
+						u16PD_WattSlowChgLimit = (140*2);
+						break;
+
+					case System_100W:
+						u16PD_WattNotChgLimit  = (45*2);
+						u16PD_WattSlowChgLimit = (100*2);
+						break;
+
+					case System_90W:
+						u16PD_WattNotChgLimit  = (45*2);
+						u16PD_WattSlowChgLimit = (90*2);
+						break;
+
+					case System_65W:
+						u16PD_WattNotChgLimit  = (25*2);
+						u16PD_WattSlowChgLimit = (65*2);
+						break;
+
+					case System_45W:
+					default:
+						u16PD_WattNotChgLimit  = (25*2);
+						u16PD_WattSlowChgLimit = (45*2);
+						break;
+					}
+
+#endif
+
+					if (u16PD_SysWatt)
+					{
+						if (u16PD_SysWatt > (u16PD_WattNotChgLimit) && u16PD_SysWatt < (u16PD_WattSlowChgLimit))
+						{
+							//debug_test0 = 1;
+							pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_slow_charging;
+						}
+						else if (u16PD_SysWatt <= (u16PD_WattNotChgLimit))
+						{
+							//debug_test0 = 2;
+							pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_not_charging;
+						}
+						else
+						{
+							//debug_test0 = 3;
+							pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
+						}
+					}
+					else
+					{
+						//debug_test0 = 4;
+						pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_not_charging;
+						RamDebug(0xC1);
+					}
 				}
 				else
 				{
 					pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_not_charging;
+					RamDebug(0xC1);
 				}
+			}
+			else
+			{
+				pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
 			}
 		}
 	}
@@ -227,9 +298,12 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 		pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_not_charging;
 	}
 
-	if (u8_battery_charge_status != pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus)
+	if ((u8_battery_charge_status != pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus) || bk_chargestatus[portnum_in_total_pd])
 	{
-		pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & NT_BATTERY_CHARGING_STATUS_CHANGE);
+		bk_chargestatus[portnum_in_total_pd] = 0;
+		//pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & (NT_BATTERY_CHARGING_STATUS_CHANGE|NT_CONNECT_CHANGE));
+		pPPM.u16Event[portnum_in_total_pd] |= (pPPM.u16NotifyMask & (NT_BATTERY_CHARGING_STATUS_CHANGE));
+		//debug_test1[portnum_in_total_pd] = pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus;
 	}
 }
 #endif // (SUP_RTK_UCSI_MSG)
@@ -2665,6 +2739,7 @@ void rt_check_connector_status(UINT8 portnum_on_vendor_pd,UINT8 portnum)
 static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 {
 	UINT8 pdo_index = u8RtkPDO_Index - 1;
+	UINT16  ContractWattbk;
 	rt_lpm_get_sink_pdos_data_s *s = (rt_lpm_get_sink_pdos_data_s*)(PD_I2C_Read_Buffer);
 	decode_typec_pdos_data_s *pd = (decode_typec_pdos_data_s*)(&s->pdo[pdo_index]);
 	RTKPD_RamDebug(0xF3);
@@ -2688,9 +2763,18 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	u32PDAdp_Volt = asPDDataS[portnum_in_total_pd].ContractVolt;
 	u32PDAdp_Curr = asPDDataS[portnum_in_total_pd].ContractCurrent;
 	//asPDDataS[portnum_in_total_pd].ContractWatt= ((((asPDDataS[portnum_in_total_pd].ContractVolt)/10) * ((asPDDataS[portnum_in_total_pd].ContractCurrent/10)))/10);
+	ContractWattbk = asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt= ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
 	asPDDataS[portnum_in_total_pd].ContractWatt_Lo = (UINT8)asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt_Hi = (UINT8)(asPDDataS[portnum_in_total_pd].ContractWatt >> 8);
+
+	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
+	{
+		//asPDDataS[portnum_in_total_pd].Status3 = 0;
+		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+	}
 }
 //New_Old_docking>>
 //	const UINT8  lenovo_attention_vdm[]=
@@ -5839,6 +5923,8 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 	/*
 	 * Show PD message!
 	 */
+#ifndef Disable_HP_PD_MSG
+
 	if (u8PdAdp_MSGID_Time)
 	{
 		u8PdAdp_MSGID_Time--;
@@ -5910,6 +5996,7 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		}
 	}
 
+#endif
 #endif
 }
 
