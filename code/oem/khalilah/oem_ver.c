@@ -43,15 +43,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ_G3TR";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/03";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/20";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KRK_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43171M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43241M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4321T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "432400";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3V)
