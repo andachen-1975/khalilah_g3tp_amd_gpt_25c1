@@ -74,7 +74,11 @@ typedef enum
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             	97
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define TLOCAL_HOT_S4             	97
+#else
+	#define TLOCAL_HOT_S4             	77
+#endif
 #define TIME_LOCAL_HOT_S4			20
 
 /*
