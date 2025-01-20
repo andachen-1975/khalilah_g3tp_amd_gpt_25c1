@@ -1018,6 +1018,9 @@ UINT8 PF_RVCC_ON(void)
 #if ((PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
 		Delay1MS(5);		/* Delay 5ms for rsmrst */
 #endif
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+		Delay1MS(5);		/* Delay 5ms for rsmrst */
+#endif
 		S5_ON();			/* Turn on 3VS5 power */
 		S55V_ON();			/* Turn on 5VS5 power */
 		Delay1MS(15);
@@ -1057,6 +1060,12 @@ void DisableS5_ON(void)
 #if ((PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
 		Delay1MS(15);
 #endif	
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+		Delay1MS(20);		/* Delay 5ms for rsmrst */
+#endif
+#if (PROJECT_PLATFORM == ENVY_RPL_14)
+		Delay1MS(15);		/* Delay 5ms for rsmrst */
+#endif
 		S05V_OFF();
 #if (TYPEC_PD_SUPPORT)
 
