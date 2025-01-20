@@ -791,7 +791,7 @@ void PECI_Dynamic_Set(void)
 
 	if (u8Board_Id == ARL_U_UMA)
 	{
-		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_HiLimit_Watt = (30*8);
 		u16PL1_LoLimit_Watt = (15*8);
 		u8Thermistor_Temp_HiLimit = 56;
 		u8Thermistor_Temp_LoLimit = 53;
