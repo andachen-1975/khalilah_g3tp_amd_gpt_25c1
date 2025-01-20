@@ -74,7 +74,7 @@ typedef enum
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             	97
+#define TLOCAL_HOT_S4             	77
 #define TIME_LOCAL_HOT_S4			20
 
 /*
