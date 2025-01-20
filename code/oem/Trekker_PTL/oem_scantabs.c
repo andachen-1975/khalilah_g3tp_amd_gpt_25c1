@@ -2406,11 +2406,7 @@ void CheckKBS3Wake(void)
 	/*
 	 * SCI pin to wake up system
 	 */
-#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
-	PulseSBPowerButton(T_MS_WAKE);
-#else
-	ACPI_Gen_Int(MSWAKE_SCI);
-#endif
+	ACPI_Gen_Int(QeventSCI);
 #else
 	PulseSBPowerButton(T_MS_WAKE);
 #endif

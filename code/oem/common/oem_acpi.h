@@ -17,7 +17,6 @@
  *---------------------------------------------------------------------------*/
 #define ACPI_CMD_SCI        0x00
 #define QEVENT_SCI          0x01
-#define MSWAKE_SCI			0x02
 
 #define SCIMODE_NORMAL      0x00
 #define SCIMODE_PENDING     0x01

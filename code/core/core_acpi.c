@@ -773,7 +773,7 @@ void SetTotalBurstTime(void)
  */
 void ACPI_Gen_Int(BYTE Qevent)
 {
-	if ((Qevent == QeventSCI) || (Qevent == MSWAKE_SCI))
+	if (Qevent == QeventSCI)
 	{
 		DisableAllInterrupt();
 	}
@@ -782,20 +782,9 @@ void ACPI_Gen_Int(BYTE Qevent)
 	/* Delay 15.26 us */
 	WNCKR = 0x00;
 	WNCKR = 0x00;
-
-	if (Qevent == MSWAKE_SCI)
-	{
-		WNCKR = 0x00;
-		WNCKR = 0x00;
-		WNCKR = 0x00;
-		WNCKR = 0x00;
-		WNCKR = 0x00;
-		WNCKR = 0x00;
-	}
-
 	Hook_SCIOFF();
 
-	if ((Qevent == QeventSCI)  || (Qevent == MSWAKE_SCI))
+	if (Qevent == QeventSCI)
 	{
 		EnableAllInterrupt();
 	}

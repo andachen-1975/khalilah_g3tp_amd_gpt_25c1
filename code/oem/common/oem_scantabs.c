@@ -2385,7 +2385,7 @@ void CheckKBS3Wake(void)
 	/*
 	 * SCI pin to wake up system
 	 */
-	ACPI_Gen_Int(MSWAKE_SCI);
+	ACPI_Gen_Int(QeventSCI);
 #else
 	PulseSBPowerButton(T_MS_WAKE);
 #endif
