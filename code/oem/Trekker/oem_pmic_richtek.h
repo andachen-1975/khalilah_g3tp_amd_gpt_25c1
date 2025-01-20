@@ -80,7 +80,7 @@
 #define RTVCore_P82_CRC8			0x7E
 
 //#define RTVCore_CRC8_CJ_Value		0xF8
-#define RTVCore_CRC8_CE_Value		0x6A
+//#define RTVCore_CRC8_CE_Value		0x6A
 
 typedef struct RTVcore_updatestruct
 {

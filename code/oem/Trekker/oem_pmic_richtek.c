@@ -22,9 +22,9 @@
 #if (PROJECT_PLATFORM==ENVY_ARL_DIS)
 
 #if 1 // AG071
-
+// check RTVcore_RevisionID first 0x01 is CJ?
 #define RTVCore_CRC8_CJ_Value		0xCF
-
+#define RTVCore_CRC8_CE_Value		0xCF
 const RTVCore_update RT3634CE05_CmdTable[] =
 {
 	// cmd    		Date				Cmd name
@@ -101,7 +101,7 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 #else // vAG070
 
 #define RTVCore_CRC8_CJ_Value		0x28
-
+#define RTVCore_CRC8_CE_Value		0x28
 const RTVCore_update RT3634CE05_CmdTable[] =
 {
 	// cmd    		Date				Cmd name
@@ -177,12 +177,12 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 };
 
 #endif // Version
-#else // ENVY_ARL_UMA
+#elif (PROJECT_PLATFORM==ENVY_ARL_UMA) // ENVY_ARL_UMA
 
 #if 1 // vAG061
 
 #define RTVCore_CRC8_CJ_Value		0xA4
-
+#define RTVCore_CRC8_CE_Value		0xA4
 const RTVCore_update RT3634CE05_CmdTable[] =
 {
 	// cmd    		Date				Cmd name
@@ -259,7 +259,7 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 #else // vAG060
 
 #define RTVCore_CRC8_CJ_Value		0x7B
-
+#define RTVCore_CRC8_CE_Value		0x7B
 const RTVCore_update RT3634CE05_CmdTable[] =
 {
 	{  0x00,				0x80    },
@@ -332,18 +332,332 @@ const RTVCore_update RT3634CE05_CmdTable[] =
 	{  0x7D,				0x01    },
 };
 #endif // Version
+#else // ENVY_ARL_UMA_14 (G7KA)
+
+#if 1
+#define RTVCore_CRC8_CJ_Value		0xA4
+
+const RTVCore_update RT3634CE05_CmdTable[] =
+{
+	{  0x00,				0x00    },
+	{  0x01,				0xB0    },
+	{  0x02,				0xE0    },
+	{  0x03,				0x00    },
+	{  0x04,				0x00    },
+	{  0x05,				0x00    },
+	{  0x06,				0x61    },
+	{  0x07,				0x10    },
+	{  0x08,				0x00    },
+	{  0x09,				0x07    },
+	{  0x0A,				0x10    },
+	{  0x10,				0xB6    },
+	{  0x11,				0x22    },
+	{  0x12,				0x64    },
+	{  0x13,				0x28    },
+	{  0x14,				0x00    },
+	{  0x15,				0x22    },
+	{  0x16,				0x3C    },
+	{  0x17,				0xB7    },
+	{  0x18,				0x00    },
+	{  0x19,				0x20    },
+	{  0x1A,				0x54    },
+	{  0x1B,				0x31    },
+	{  0x1C,				0xCC    },
+	{  0x1D,				0x78    },
+	{  0x1E,				0x41    },
+	{  0x1F,				0x00    },
+	{  0x20,				0x16    },
+	{  0x21,				0x05    },
+	{  0x22,				0x58    },
+	{  0x23,				0x52    },
+	{  0x24,				0x05    },
+	{  0x25,				0xE0    },
+	{  0x26,				0x20    },
+	{  0x27,				0x20    },
+	{  0x28,				0x44    },
+	{  0x29,				0xF8    },
+	{  0x2A,				0xC0    },
+	{  0x2B,				0x32    },
+	{  0x2C,				0x06    },
+	{  0x2D,				0x8E    },
+	{  0x2E,				0x80    },
+	{  0x2F,				0x82    },
+	{  0x30,				0xA1    },
+	{  0x31,				0xA1    },
+	{  0x32,				0xA1    },
+	{  0x33,				0xA1    },
+	{  0x34,				0xA1    },
+	{  0x35,				0xA1    },
+	{  0x36,				0x9A    },
+	{  0x37,				0xCD    },
+	{  0x38,				0x1B    },
+	{  0x39,				0x6C    },
+	{  0x3A,				0xD1    },
+	{  0x3B,				0x9B    },
+	{  0x3C,				0x1B    },
+	{  0x3D,				0xD7    },
+	{  0x3E,				0x07    },
+	{  0x3F,				0x00    },
+	{  0x70,				0x06    },// RTVCore_P82_VERSION_PROJECT
+	{  0x71,				0x10    },// RTVCore_P82_VERSION_TABLE
+	{  0x72,				0x01    },
+	{  0x73,				0x35    },
+	{  0x74,				0x00    },
+	{  0x7A,				0x03    },
+	{  0x7B,				0x40    },
+	{  0x7C,				0x00    },
+	{  0x7D,				0x01    },
+};
+
+// ARL-U
+
+#define RTVCore_CRC8_CJ_Value_U		0x98
+
+const RTVCore_update RT3634CE05_CmdTable_U[] =
+{
+	{  0x00,				0x00    },
+	{  0x01,				0x90    },
+	{  0x02,				0xC0    },
+	{  0x03,				0x00    },
+	{  0x04,				0x00    },
+	{  0x05,				0x00    },
+	{  0x06,				0x61    },
+	{  0x07,				0x10    },
+	{  0x08,				0x00    },
+	{  0x09,				0x07    },
+	{  0x0A,				0x10    },
+	{  0x10,				0x58    },
+	{  0x11,				0x22    },
+	{  0x12,				0x28    },
+	{  0x13,				0x28    },
+	{  0x14,				0x00    },
+	{  0x15,				0x22    },
+	{  0x16,				0x32    },
+	{  0x17,				0xB7    },
+	{  0x18,				0x00    },
+	{  0x19,				0x20    },
+	{  0x1A,				0x54    },
+	{  0x1B,				0x31    },
+	{  0x1C,				0xCC    },
+	{  0x1D,				0x78    },
+	{  0x1E,				0x41    },
+	{  0x1F,				0x00    },
+	{  0x20,				0x16    },
+	{  0x21,				0x05    },
+	{  0x22,				0x58    },
+	{  0x23,				0x12    },
+	{  0x24,				0x05    },
+	{  0x25,				0xE0    },
+	{  0x26,				0x20    },
+	{  0x27,				0x20    },
+	{  0x28,				0x44    },
+	{  0x29,				0xF8    },
+	{  0x2A,				0xC0    },
+	{  0x2B,				0x63    },
+	{  0x2C,				0x06    },
+	{  0x2D,				0x8E    },
+	{  0x2E,				0x80    },
+	{  0x2F,				0x82    },
+	{  0x30,				0xA1    },
+	{  0x31,				0xA1    },
+	{  0x32,				0xA1    },
+	{  0x33,				0xA1    },
+	{  0x34,				0xA1    },
+	{  0x35,				0xA1    },
+	{  0x36,				0x78    },
+	{  0x37,				0xAC    },
+	{  0x38,				0x24    },
+	{  0x39,				0x90    },
+	{  0x3A,				0xD1    },
+	{  0x3B,				0x7A    },
+	{  0x3C,				0x26    },
+	{  0x3D,				0xD7    },
+	{  0x3E,				0x07    },
+	{  0x3F,				0x00    },
+	{  0x70,				0x09    },// RTVCore_P82_VERSION_PROJECT
+	{  0x71,				0x10    },// RTVCore_P82_VERSION_TABLE
+	{  0x72,				0x01    },
+	{  0x73,				0x35    },
+	{  0x74,				0x00    },
+	{  0x7A,				0x03    },
+	{  0x7B,				0x40    },
+	{  0x7C,				0x00    },
+	{  0x7D,				0x01    },
+};
+
+#else // ORG
+
+#define RTVCore_CRC8_CJ_Value		0x7B
+
+const RTVCore_update RT3634CE05_CmdTable[] =
+{
+	{  0x00,				0x80    },
+	{  0x01,				0x80    },
+	{  0x02,				0x80    },
+	{  0x03,				0x00    },
+	{  0x04,				0x00    },
+	{  0x05,				0x00    },
+	{  0x06,				0x61    },
+	{  0x07,				0x10    },
+	{  0x08,				0x00    },
+	{  0x09,				0x07    },
+	{  0x0A,				0x10    },
+	{  0x10,				0xB6    },
+	{  0x11,				0x22    },
+	{  0x12,				0x64    },
+	{  0x13,				0x28    },
+	{  0x14,				0x00    },
+	{  0x15,				0x22    },
+	{  0x16,				0x3C    },
+	{  0x17,				0xB7    },
+	{  0x18,				0x00    },
+	{  0x19,				0x20    },
+	{  0x1A,				0x54    },
+	{  0x1B,				0x31    },
+	{  0x1C,				0xCC    },
+	{  0x1D,				0x78    },
+	{  0x1E,				0x41    },
+	{  0x1F,				0x00    },
+	{  0x20,				0x16    },
+	{  0x21,				0x05    },
+	{  0x22,				0x55    },
+	{  0x23,				0x52    },
+	{  0x24,				0x05    },
+	{  0x25,				0xE0    },
+	{  0x26,				0x20    },
+	{  0x27,				0x20    },
+	{  0x28,				0x44    },
+	{  0x29,				0xF8    },
+	{  0x2A,				0xC0    },
+	{  0x2B,				0x32    },
+	{  0x2C,				0x06    },
+	{  0x2D,				0x8E    },
+	{  0x2E,				0x80    },
+	{  0x2F,				0x82    },
+	{  0x30,				0xA1    },
+	{  0x31,				0xA1    },
+	{  0x32,				0xA1    },
+	{  0x33,				0xA1    },
+	{  0x34,				0xA1    },
+	{  0x35,				0xA1    },
+	{  0x36,				0x8A    },
+	{  0x37,				0xCE    },
+	{  0x38,				0x09    },
+	{  0x39,				0x24    },
+	{  0x3A,				0xD1    },
+	{  0x3B,				0x9C    },
+	{  0x3C,				0x1B    },
+	{  0x3D,				0xD7    },
+	{  0x3E,				0x07    },
+	{  0x3F,				0x00    },
+	{  0x70,				0x06    },// RTVCore_P82_VERSION_PROJECT
+	{  0x71,				0x00    },// RTVCore_P82_VERSION_TABLE
+	{  0x72,				0x01    },
+	{  0x73,				0x35    },
+	{  0x74,				0x00    },
+	{  0x7A,				0x03    },
+	{  0x7B,				0x40    },
+	{  0x7C,				0x00    },
+	{  0x7D,				0x01    },
+};
+
+// ARL-U
+
+#define RTVCore_CRC8_CJ_Value_U		0x7B
+
+const RTVCore_update RT3634CE05_CmdTable_U[] =
+{
+	{  0x00,				0x80    },
+	{  0x01,				0x80    },
+	{  0x02,				0x80    },
+	{  0x03,				0x00    },
+	{  0x04,				0x00    },
+	{  0x05,				0x00    },
+	{  0x06,				0x61    },
+	{  0x07,				0x10    },
+	{  0x08,				0x00    },
+	{  0x09,				0x07    },
+	{  0x0A,				0x10    },
+	{  0x10,				0xB6    },
+	{  0x11,				0x22    },
+	{  0x12,				0x64    },
+	{  0x13,				0x28    },
+	{  0x14,				0x00    },
+	{  0x15,				0x22    },
+	{  0x16,				0x3C    },
+	{  0x17,				0xB7    },
+	{  0x18,				0x00    },
+	{  0x19,				0x20    },
+	{  0x1A,				0x54    },
+	{  0x1B,				0x31    },
+	{  0x1C,				0xCC    },
+	{  0x1D,				0x78    },
+	{  0x1E,				0x41    },
+	{  0x1F,				0x00    },
+	{  0x20,				0x16    },
+	{  0x21,				0x05    },
+	{  0x22,				0x55    },
+	{  0x23,				0x52    },
+	{  0x24,				0x05    },
+	{  0x25,				0xE0    },
+	{  0x26,				0x20    },
+	{  0x27,				0x20    },
+	{  0x28,				0x44    },
+	{  0x29,				0xF8    },
+	{  0x2A,				0xC0    },
+	{  0x2B,				0x32    },
+	{  0x2C,				0x06    },
+	{  0x2D,				0x8E    },
+	{  0x2E,				0x80    },
+	{  0x2F,				0x82    },
+	{  0x30,				0xA1    },
+	{  0x31,				0xA1    },
+	{  0x32,				0xA1    },
+	{  0x33,				0xA1    },
+	{  0x34,				0xA1    },
+	{  0x35,				0xA1    },
+	{  0x36,				0x8A    },
+	{  0x37,				0xCE    },
+	{  0x38,				0x09    },
+	{  0x39,				0x24    },
+	{  0x3A,				0xD1    },
+	{  0x3B,				0x9C    },
+	{  0x3C,				0x1B    },
+	{  0x3D,				0xD7    },
+	{  0x3E,				0x07    },
+	{  0x3F,				0x00    },
+	{  0x70,				0x06    },// RTVCore_P82_VERSION_PROJECT
+	{  0x71,				0x00    },// RTVCore_P82_VERSION_TABLE
+	{  0x72,				0x01    },
+	{  0x73,				0x35    },
+	{  0x74,				0x00    },
+	{  0x7A,				0x03    },
+	{  0x7B,				0x40    },
+	{  0x7C,				0x00    },
+	{  0x7D,				0x01    },
+};
+
+#endif
 #endif // (PROJECT_PLATFORM==ENVY_ARL_DIS)
 
 const UINT8 *RTVCore_All_Table[] =
 {
-	(UINT8*) &RT3634CE05_CmdTable,	// 0
-	(UINT8*) &RT3634CE05_CmdTable,	// 1
+	(UINT8*) &RT3634CE05_CmdTable,		// 0
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+	(UINT8*) &RT3634CE05_CmdTable_U,	// 1
+#else
+	(UINT8*) &RT3634CE05_CmdTable,		// 0
+#endif
 };
 
 const UINT8 RTVCore_All_Table_Size[] =
 {
 	sizeof(RT3634CE05_CmdTable)/sizeof(RTVCore_update),	// 0
-	sizeof(RT3634CE05_CmdTable)/sizeof(RTVCore_update),	// 1
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+	sizeof(RT3634CE05_CmdTable_U)/sizeof(RTVCore_update),	// 1
+#else
+	sizeof(RT3634CE05_CmdTable)/sizeof(RTVCore_update),	// 0
+#endif
 };
 
 
@@ -358,25 +672,27 @@ BYTE Get_RTVCore_Table_Index(void)
 
 BYTE Get_RTVCore_Index_DAT(BYTE cmd)
 {
-	//BYTE i = 0;
+	BYTE i = 0;
 	RTVCore_update *Update_Table;
 	BYTE Table_Size, Table_Index;
 	Table_Index = Get_RTVCore_Table_Index();
-#if 1
-	Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
-	Table_Size = RTVCore_All_Table_Size[0];
-#else
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
 
-	if (RTVcore_RevisionID == 0x01)
+	if (u8Board_Id == ARL_U_UMA)
 	{
 		Update_Table = (RTVCore_update*)RTVCore_All_Table[1];
 		Table_Size = RTVCore_All_Table_Size[1];
 	}
 	else
 	{
-		//Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
-		//Table_Size = RTVCore_All_Table_Size[0];
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+		Table_Size = RTVCore_All_Table_Size[0];
 	}
+
+#else
+	Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+	Table_Size = RTVCore_All_Table_Size[0];
+#endif
 
 	for (i = 0; i < Table_Size; i++)
 	{
@@ -386,7 +702,6 @@ BYTE Get_RTVCore_Index_DAT(BYTE cmd)
 		}
 	}
 
-#endif
 	return 0xFF;		// no found
 }
 
@@ -538,9 +853,23 @@ BYTE Compare_RTVCore(void)
 	BYTE bIndex = 0;
 	//BYTE bCNT = 0;
 	Table_Index = Get_RTVCore_Table_Index();
-
 	//Update_Table = RTVCore_All_Table[Table_Index];
 	//Table_Size = RTVCore_All_Table_Size[Table_Index];
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[1];
+		Table_Size = RTVCore_All_Table_Size[1];
+	}
+	else
+	{
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+		Table_Size = RTVCore_All_Table_Size[0];
+	}
+
+#else
+
 	if (RTVcore_RevisionID == 0x01)
 	{
 		Update_Table = (RTVCore_update*)RTVCore_All_Table[1];
@@ -552,6 +881,7 @@ BYTE Compare_RTVCore(void)
 		//Table_Size = RTVCore_All_Table_Size[0];
 	}
 
+#endif
 	//for (bIndex = 0; bIndex < RTVCore_BUF_SIZE; bIndex++)
 	//{
 	//	RTVCore_BUF[bIndex] = 0x00;
@@ -710,6 +1040,18 @@ void RTVCore_Read_Ver1(void)
 
 	RTVCore_STEP = 0x28;
 	RTVCore_CRC = 0;
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		RTVCore_CRC_value = RTVCore_CRC8_CJ_Value_U;
+	}
+	else
+	{
+		RTVCore_CRC_value = RTVCore_CRC8_CJ_Value;
+	}
+
+#else
 
 	if (RTVcore_RevisionID == 0x01)
 	{
@@ -719,6 +1061,8 @@ void RTVCore_Read_Ver1(void)
 	{
 		RTVCore_CRC_value = RTVCore_CRC8_CE_Value;
 	}
+
+#endif
 
 	// Get CRC error
 	if (RTVCore_Read(RTVCore_P82_CRC8,5))
@@ -792,6 +1136,21 @@ BYTE Update_RTVCore(void)
 	// (3) Wtire data
 	//Update_Table = RTVCore_All_Table[Table_Index];
 	//Table_Size = RTVCore_All_Table_Size[Table_Index];
+#if (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
+
+	if (u8Board_Id == ARL_U_UMA)
+	{
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[1];
+		Table_Size = RTVCore_All_Table_Size[1];
+	}
+	else
+	{
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+		Table_Size = RTVCore_All_Table_Size[0];
+	}
+
+#else
+
 	if (RTVcore_RevisionID == 0x01)
 	{
 		Update_Table = (RTVCore_update*)RTVCore_All_Table[1];
@@ -803,6 +1162,7 @@ BYTE Update_RTVCore(void)
 		//Table_Size = RTVCore_All_Table_Size[0];
 	}
 
+#endif
 	RTVCore_STEP = 0x31;
 
 	for (bIndex = 0; bIndex < Table_Size; bIndex++)
