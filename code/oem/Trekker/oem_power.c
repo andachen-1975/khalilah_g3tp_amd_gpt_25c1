@@ -1059,7 +1059,7 @@ void DisableS5_ON(void)
 #endif
 #if ((PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
 		Delay1MS(15);
-#endif	
+#endif
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 		Delay1MS(20);		/* Delay 5ms for rsmrst */
 #endif
