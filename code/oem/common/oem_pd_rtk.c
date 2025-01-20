@@ -3568,7 +3568,8 @@ static UINT8 rt_PD_SetPwrSwitch(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tota
 				else
 				{
 					CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].PwrSwitch, PD_PwrEnable);
-					CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+					//CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+					CLEAR_MASK(asPDDataS[portnum_on_vendor_pd].Status3, PdPortEnableDone);
 				}
 
 				return lpm_oem_func_finish;
@@ -5302,6 +5303,7 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	asPDDataS[PortN].Status3 = 0x00;
 	asPDDataS[PortN].Status1 = 0x00;
 	asPDDataS[PortN].Status2 = 0x00;
+	CLEAR_MASK(u8PD_Source_Port, (source_pd_port1 << PortN));
 	asPDDataS[PortN].PwrStat= 0x00;
 	asPDDataS[PortN].PwrSwitch = 0x00;
 	asPDDataS[PortN].ContractCurrent_Hi= 0x00;
