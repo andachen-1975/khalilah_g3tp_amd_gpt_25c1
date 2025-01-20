@@ -67,6 +67,8 @@ typedef struct ANX7494_key_updatestruct
 #define ANX_STA_Pass			6
 #define ANX_STA_Fail			7
 
+
+
 extern void ANX_Init(void);
 extern void ANX_Update_Function(void);
 
