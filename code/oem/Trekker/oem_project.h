@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				1
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -860,7 +860,9 @@
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#if ((PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_ARL_UMA))
 		#define PMIC_FW_UPDATE_RICHTEK			TRUE
-	#else //if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+		#define PMIC_FW_UPDATE_RICHTEK			TRUE
+	#else //if ((PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_RPL_14))
 		#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#endif
 	#define PMIC_FW_UPDATE_AOS				FALSE
