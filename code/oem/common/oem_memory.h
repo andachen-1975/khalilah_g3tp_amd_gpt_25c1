@@ -3251,9 +3251,9 @@ typedef struct _PD_INT_STS
 #define uPD_Int_Sts             	(*((U_PD_INT_STS *)(OEMRAMC+0x06)))
 #define RT_INT_STATUS_MASK			uPD_Int_Sts.u8Data_Buf
 
-#define u8RtkPDO_Index				ECMEM_U8(OEMRAMC+0x0A)
-#define u8RtkPD_Message_Len			ECMEM_U8(OEMRAMC+0x0B)
-/* Free 0x0C0C */
+#define u8RtkPDO_Index				ECMEM_PU8(OEMRAMC+0x0A)
+#define u8RtkPD_Message_Len			ECMEM_U8(OEMRAMC+0x0C)
+
 #define u8RtkPD_Port_Int			ECMEM_U8(OEMRAMC+0x0D)
 //#define F_Rtk_Int_P0	        	BIT0
 //#define F_Rtk_Int_P1	        	BIT1
