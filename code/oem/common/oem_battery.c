@@ -1868,15 +1868,24 @@ void BatteryLowEvent(void)
 
 /*
  * ACPI Battery Trip Point function
+* Windows Set Trip Point reference battery fully charge capacity and remaining
+ * capacity. The Trip Point method need use remaining capacity in ACPI OS not
+ * real remaining capacity of battery.
  */
 void BTP_Function(void)		// [CHECKED]
 {
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) && IS_MASK_SET(u8BAT1_STATE, bat_charging))
 	{
 		/* battery in charged */
-		if (u16BAT1_RmCap > u16BAT_TRIP_POINT)
+		if (u8BAT1_RMCAP_H == u16BAT_TRIP_POINT_Hi)             //rm>btp
 		{
-			/* RmCap > BTP */
+			if (u8BAT1_RMCAP_L > u16BAT_TRIP_POINT_Lo)
+			{
+				ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
+			}
+		}
+		else if (u8BAT1_RMCAP_H > u16BAT_TRIP_POINT_Hi)
+		{
 			ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
 		}
 		else
@@ -1886,9 +1895,15 @@ void BTP_Function(void)		// [CHECKED]
 	else
 	{
 		/* battery in discharged */
-		if (u16BAT1_RmCap < u16BAT_TRIP_POINT)
+		if (u8BAT1_RMCAP_H == u16BAT_TRIP_POINT_Hi)             //rm>btp
 		{
-			/* RmCap < BTP */
+			if (u8BAT1_RMCAP_L < u16BAT_TRIP_POINT_Lo)
+			{
+				ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
+			}
+		}
+		else if (u8BAT1_RMCAP_H < u16BAT_TRIP_POINT_Hi)
+		{
 			ECQEvent(Q_BTP_EVENT, SCIMODE_ACPI_SMBUS);
 		}
 		else
