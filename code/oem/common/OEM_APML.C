@@ -857,57 +857,63 @@ void apml_mailbox_runtime_service(void)
 			switch (cmd)
 			{
 			case WRITE_SPL_VALUE :
-				if (u8WMI_OGH_SPL != 0)
+				if ((u8WMI_NV_SPL != 0) && (u8DPLX == 0))
 				{
-					msgIn = 0;
-					msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
-					apml_power_table_ecram(cmd, msgIn);
-				}
-				else if ((u8WMI_NV_SPL != 0) && (u8DPLX == 0))
-				{
-#if (HP_OMEN_OGH)
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
 					apml_power_table_ecram(cmd, msgIn);
-#endif
 				}
 
-				break;
+#if (HP_OMEN_OGH)
 
-			case WRITE_sPPT_VALUE :
 				if (u8WMI_OGH_sPPT != 0)
 				{
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
 					apml_power_table_ecram(cmd, msgIn);
 				}
-				else if ((u8WMI_NV_sPPT != 0) && (u8DPLX == 0))
+
+#endif
+				break;
+
+			case WRITE_sPPT_VALUE :
+				if ((u8WMI_NV_sPPT != 0) && (u8DPLX == 0))
 				{
-#if (HP_OMEN_OGH)
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
 					apml_power_table_ecram(cmd, msgIn);
-#endif
 				}
 
-				break;
+#if (HP_OMEN_OGH)
 
-			case WRITE_fPPT_VALUE :
 				if (u8WMI_OGH_fPPT != 0)
 				{
-#if (HP_OMEN_OGH)
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_OGH_fPPT * 1000;	// Unit: mW
 					apml_power_table_ecram(cmd, msgIn);
-#endif
 				}
-				else if ((u8WMI_NV_fPPT != 0) && (u8DPLX == 0))
+
+#endif
+				break;
+
+			case WRITE_fPPT_VALUE :
+				if ((u8WMI_NV_fPPT != 0) && (u8DPLX == 0))
 				{
 					msgIn = 0;
 					msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
 					apml_power_table_ecram(cmd, msgIn);
 				}
 
+#if (HP_OMEN_OGH)
+
+				if (u8WMI_OGH_SPL != 0)
+				{
+					msgIn = 0;
+					msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
+					apml_power_table_ecram(cmd, msgIn);
+				}
+
+#endif
 				break;
 			}
 
@@ -1055,19 +1061,13 @@ void apml_mailbox_runtime_service(void)
 				 */
 				switch (cmd)
 				{
+#if (HP_OMEN_OGH)
+
 				case WRITE_SPL_VALUE :
 					if (u8WMI_OGH_SPL != 0)
 					{
-#if (HP_OMEN_OGH)
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
-						apml_power_table_ecram(cmd, msgIn);
-#endif	/* end of (HP_OMEN_OGH) */
-					}
-					else if (u8WMI_NV_SPL != 0)
-					{
-						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
@@ -1076,16 +1076,8 @@ void apml_mailbox_runtime_service(void)
 				case WRITE_sPPT_VALUE :
 					if (u8WMI_OGH_sPPT != 0)
 					{
-#if (HP_OMEN_OGH)
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
-						apml_power_table_ecram(cmd, msgIn);
-#endif	/* end of (HP_OMEN_OGH) */
-					}
-					else if (u8WMI_NV_sPPT != 0)
-					{
-						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
@@ -1094,20 +1086,13 @@ void apml_mailbox_runtime_service(void)
 				case WRITE_fPPT_VALUE :
 					if (u8WMI_OGH_fPPT != 0)
 					{
-#if (HP_OMEN_OGH)
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_OGH_fPPT * 1000;	// Unit: mW
-						apml_power_table_ecram(cmd, msgIn);
-#endif	/* end of (HP_OMEN_OGH) */
-					}
-					else if (u8WMI_NV_fPPT != 0)
-					{
-						msgIn = 0;
-						msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
 
 					break;
+#endif	/* end of (HP_OMEN_OGH) */
 
 				case WRITE_P3T_VALUE :
 					if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
