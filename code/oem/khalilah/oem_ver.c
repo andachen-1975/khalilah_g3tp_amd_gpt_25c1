@@ -51,7 +51,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43171M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4321T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4324H4";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3V)
@@ -60,15 +60,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3V";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/03";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/21";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "42021M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99051M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4202A1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990500";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
