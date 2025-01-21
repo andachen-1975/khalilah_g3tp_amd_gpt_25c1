@@ -940,7 +940,7 @@ void apml_mailbox_runtime_service(void)
 		else
 		{
 			/* APML in AC mode start */
-			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,bios_factory_mode))
+			if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 			{
 				/* For Factory Mode - CPU Power lock by AMD System Deck
 				 * EC not to access SPL/sPPT/fPPT/APU and P3T to keep
