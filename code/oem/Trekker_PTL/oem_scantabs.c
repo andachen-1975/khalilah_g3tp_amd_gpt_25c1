@@ -2467,7 +2467,7 @@ void Hook_Setup_Scanner_Pntr(void)
 		break;
 
 	case 2: // JP keyboard
-		Scanner_Table_Pntr = &Keyboard_JP_Tables[0];
+		Scanner_Table_Pntr = &Keyboard_Tables[0];
 		break;
 
 	case 3: // EMEA UK keyboard(US2)
