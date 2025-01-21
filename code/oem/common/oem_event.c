@@ -590,8 +590,7 @@ void AdpSourceCheck(void)
 #ifdef SUP_PD_PWR_SWITCH_DELAY
 
 			// set port disable first.
-			if (((IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable) != IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))||
-					(IS_MASK_SET(asPDDataS[u8_pd_port].PwrSwitch, PD_PwrEnable)))
+			if ((IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PortEnable) != IS_MASK_SET(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable))
 					&&(IS_MASK_CLEAR(asPDDataS[u8_pd_port].Status3,Pd_PowerEnable)))
 			{
 				if (PD_SetPowerDisable(u8_pd_port))
