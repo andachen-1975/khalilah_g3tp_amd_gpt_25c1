@@ -375,6 +375,13 @@ void AdapterIn(void)
 		 * report PCH AC Adapter plug in to exit deep sleep
 		 */
 		ACPRESENT_ON();
+
+		if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+				&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PowerSource)
+					|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PowerSource)))
+		{
+			HookPdAdapterInProtection();
+		}
 	}
 
 #ifdef Lid_AutoMode
@@ -440,13 +447,13 @@ void AdapterOut(void)
 
 		if (SystemIsS0)
 		{
-			u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
-			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
-
-			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
-			{
-				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
-			}
+			//			u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
+			//			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+			//			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
+			//			{
+			//				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
+			//			}
+			HookAdapterOutProtection();
 		}
 	}
 
@@ -1721,6 +1728,12 @@ void BarrelACOut(void)
 	CLEAR_MASK(u8EVT_Status1, GetBarrel_ID);
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
 	CLEAR_MASK(u8PD_Source_Port, source_barrel);
+
+	if (Read_S5_ON())
+	{
+		HookBarrelOutProtection();
+	}
+
 #ifdef UART_DEBUG
 	UartMsgBarrelChg(0);
 #endif
@@ -1965,7 +1978,7 @@ const struct _EvtTask EvtTaskTBL[] =
 #endif
 
 	{&u8EVENT_STATUS,	evt_lid			,(UINT8 *) &LID_DEBOUNCE	,T_LID				,T_LID_Release		,GetLID_Status		,LID_Close		,LID_Open		,LID_NC		    },
-	{&u8EVT_Status1	,	Barrel_In		,(UINT8 *) &BAR_DEBOUNCE	,T_Barrel_AC		,T_Barrel_AC		,GetBARREL_Status	,BarrelACIn		,BarrelACOut	,Barrel_ID_Check},
+	{&u8EVT_Status1	,	Barrel_In		,(UINT8 *) &BAR_DEBOUNCE	,T_Barrel_AC		,T_Barrel_AC_OUT	,GetBARREL_Status	,BarrelACIn		,BarrelACOut	,Barrel_ID_Check},
 	{&u8EVT_Status1	,	DummyFlag		,(UINT8 *) &EVT6_DEBOUNCE	,T_EXTEVT_DEBOUNCE	,T_EXTEVT_DEBOUNCE	,NullReadEvent		,NullEvent		,NullEvent		,NullEvent      },
 	{&u8EVENT_STATUS,	adapter_pin_quick,(UINT8 *) &ADPOK_DEBOUNCE	,T_AC_DEBOUNCE_QK	,T_AC_DEBOUNCE_QK	,GetACInStatus		,AdapterIn_QK	,AdapterOut_QK	,NullEvent      },
 	{&u8EVENT_STATUS,	evt_wwan		,(UINT8 *) &RFD_DEBOUNE		,T_WWAN_DEBOUNCE	,T_WWAN_DEBOUNCE	,GetWLAN_Status		,WWAN_IN_Func	,WWAN_OUT_Func	,NullEvent	    },

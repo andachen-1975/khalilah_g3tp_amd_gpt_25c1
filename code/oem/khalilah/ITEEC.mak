@@ -96,6 +96,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_acpi.o\
 	$(OBJ_PATH)/oem_adc.o\
 	$(OBJ_PATH)/oem_asm.o\
+	$(OBJ_PATH)/oem_adapter.o\
 	$(OBJ_PATH)/oem_battery.o\
 	$(OBJ_PATH)/oem_cir.o\
 	$(OBJ_PATH)/oem_debug.o\
