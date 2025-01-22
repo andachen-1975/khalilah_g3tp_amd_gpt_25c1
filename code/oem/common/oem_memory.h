@@ -754,7 +754,8 @@ typedef struct _ACPI_EC_SMBUS
 #define u8SET_FAN2_PERCENT       	ECMEM_U8(ECRAM+0x2D)  	/* Set Fan #2 RPM percentage */
 #define u8GET_FAN1_PERCENT   		ECMEM_U8(ECRAM+0x2E)  	/* Get Fan #1 RPM percentage */
 #define u8GET_FAN2_PERCENT   		ECMEM_U8(ECRAM+0x2F)  	/* Get Fan #2 RPM percentage */
-#define u16BAT_TRIP_POINT      		ECMEM_U16(ECRAM+0x30) 	/* Battery Trip Point */
+#define u16BAT_TRIP_POINT_Lo      	ECMEM_U8(ECRAM+0x30) 	/* Battery Trip Point */
+#define u16BAT_TRIP_POINT_Hi      	ECMEM_U8(ECRAM+0x31) 	/* Battery Trip Point */
 #define u16BAT1_CYCLE     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
 #define u8SET_FAN1_PWM				ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
 #define u8SET_FAN2_PWM				ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
