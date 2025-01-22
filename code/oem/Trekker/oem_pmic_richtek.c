@@ -877,8 +877,8 @@ BYTE Compare_RTVCore(void)
 	}
 	else
 	{
-		//Update_Table = RTVCore_All_Table[0];
-		//Table_Size = RTVCore_All_Table_Size[0];
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+		Table_Size = RTVCore_All_Table_Size[0];
 	}
 
 #endif
@@ -1158,8 +1158,8 @@ BYTE Update_RTVCore(void)
 	}
 	else
 	{
-		//Update_Table = RTVCore_All_Table[0];
-		//Table_Size = RTVCore_All_Table_Size[0];
+		Update_Table = (RTVCore_update*)RTVCore_All_Table[0];
+		Table_Size = RTVCore_All_Table_Size[0];
 	}
 
 #endif
