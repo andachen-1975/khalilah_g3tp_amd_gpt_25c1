@@ -322,6 +322,8 @@ void OemHWInitialize(void)
 		P_5VSTB_OFF();
 		DelayXms(30);
 		P_5VSTB_ON();
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_reconnector);
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_reconnector);
 	}
 
 #endif
