@@ -258,12 +258,12 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 
 					if (u16PD_SysWatt)
 					{
-						if (u16PD_SysWatt > (u16PD_WattNotChgLimit) && u16PD_SysWatt < (u16PD_WattSlowChgLimit))
+						if (u16PD_SysWatt >= (u16PD_WattNotChgLimit) && u16PD_SysWatt < (u16PD_WattSlowChgLimit))
 						{
 							//debug_test0 = 1;
 							pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_slow_charging;
 						}
-						else if (u16PD_SysWatt <= (u16PD_WattNotChgLimit))
+						else if (u16PD_SysWatt < (u16PD_WattNotChgLimit))
 						{
 							//debug_test0 = 2;
 							pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_not_charging;
