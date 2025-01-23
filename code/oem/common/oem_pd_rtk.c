@@ -1016,7 +1016,12 @@ static void rt_lpm_con_reset(UINT8 portnum_on_vendor_pd)
 		}
 		else
 		{
+#ifdef SUP_UCSI_CON_RESET_WA
+			pPPM.delay = 0;
+			pPPM.u8finistate_step++;
+#else			
 			rtPPM_SET_ERROR(ERR_CC_COMMUNICATION_ERROR);
+#endif
 		}
 
 		break;
