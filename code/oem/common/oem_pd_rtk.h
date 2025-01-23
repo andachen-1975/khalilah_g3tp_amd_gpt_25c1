@@ -167,6 +167,16 @@ Command								CMD			SUB_CMD		RetDataLen
 #define SET_UOM_DELAY_TIME	100
 #define SET_PDM_DELAY_TIME	100
 
+//UnConsPWRStatus:
+#define ext_power_default			BIT0		//reset		
+#define ext_power_enable			BIT1
+#define ext_power_snk_enable		BIT2
+#define ext_power_set_snk_done		BIT3
+#define ext_power_src_enable		BIT4
+#define ext_power_set_src_done		BIT5
+
+#define ext_power_set_state_done	BIT7
+
 typedef struct _sel_pd_oem_func_no_
 {
 	UINT8 portnum_on_vendor_pd;		/* vendor pd port num */
