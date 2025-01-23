@@ -87,7 +87,7 @@ static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in
 static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
-//static void rt_PD_UnconstrainedPwrCtrl(void);
+static void rt_PD_UnconstrainedPwrCtrl(void);
 
 #if (TYPEC_PD_CHARGER)
 	static void Oem_Pd_CheckPortPwr(void);
@@ -552,7 +552,7 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 		 * HP Alt Mode
 		 */
 		UsbcHpAltSetModeEnter(portnum_in_total_pd);
-		asPDDataS[portnum_in_total_pd].bdbg0++;
+		//asPDDataS[portnum_in_total_pd].bdbg0++;
 	}
 	else
 	{
@@ -1019,7 +1019,7 @@ static void rt_lpm_con_reset(UINT8 portnum_on_vendor_pd)
 #ifdef SUP_UCSI_CON_RESET_WA
 			pPPM.delay = 0;
 			pPPM.u8finistate_step++;
-#else			
+#else
 			rtPPM_SET_ERROR(ERR_CC_COMMUNICATION_ERROR);
 #endif
 		}
@@ -2773,6 +2773,19 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	asPDDataS[portnum_in_total_pd].ContractWatt= ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
 	asPDDataS[portnum_in_total_pd].ContractWatt_Lo = (UINT8)asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt_Hi = (UINT8)(asPDDataS[portnum_in_total_pd].ContractWatt >> 8);
+#if 0 //(Support_PD_UPCtrl)
+
+	if (pd->typec_pdos.fb.cap_unconstr_Power)
+	{
+		// has external power supply
+		SET_MASK(asPDDataS[portnum_in_total_pd].Status1,PdunconstrPwr);
+	}
+	else
+	{
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status1,PdunconstrPwr);
+	}
+
+#endif	//Support_PD_UPCtrl
 
 	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
 	{
@@ -4039,6 +4052,14 @@ static UINT8 i2c_rt_lpm_set_src_pdo(UINT8 portnum_on_vendor_pd)		// CHRIS CHECK 
 #endif
 	}
 
+#ifdef Support_PD_UPCtrl
+
+	if (IS_MASK_SET(asPDDataS[portnum_on_vendor_pd].UnConsPWRStatus,ext_power_enable))
+	{
+		s->pdo0[3] = (s->pdo0[3]|0x08); 	//Bit27 ( 1 bit) Externally Powered 			: pdo0[3] bit3
+	}
+
+#endif // (Support_PD_UPCtrl)
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
@@ -4131,6 +4152,15 @@ static UINT8 i2c_rt_lpm_set_snk_pdo(UINT8 portnum_on_vendor_pd)	// 20240313 CHEC
 		PD_I2C_Write_Buffer[5+3+i*4] = PD_I2C_Read_Buffer[3+i*4];
 	}
 
+#ifdef Support_PD_UPCtrl
+	s->pdo0[3] &= (~(0x08));
+
+	if (IS_MASK_SET(asPDDataS[portnum_on_vendor_pd].UnConsPWRStatus,ext_power_enable))
+	{
+		s->pdo0[3] = (s->pdo0[3]|0x08); 	//Bit27 ( 1 bit) Externally Powered 			: pdo0[3] bit3
+	}
+
+#endif	// (Support_PD_UPCtrl)
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
 								   ,asRtkPDConfigS[portnum_on_vendor_pd].pd_addr
 								   ,(s->wr_data_len + 2),PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
@@ -6310,9 +6340,9 @@ void RtkT500Task(void)
 	rtkOem_Pd_SetPortLimit(PD_Port2);	/* limit Port Power 3A/0.9A */
 #endif
 #endif
-#if 0 // (Support_PD_UPCtrl)		// Chris check
+#ifdef Support_PD_UPCtrl		// Chris check
 	rt_PD_UnconstrainedPwrCtrl();
-#endif
+#endif // Support_PD_UPCtrl
 }
 
 UINT8 is_rt_pd_process(UINT8 portID)
@@ -6444,6 +6474,200 @@ void RtkSetPDAltModeHighResolutionMode(void)
 
 #endif /* (TYPEC_PD_CHARGER) */
 }
+
+#ifdef Support_PD_UPCtrl
+static void rt_PD_UnconstrainedPwrCtrl(void)
+{
+	UINT8 ex_pwr_p1 = 0;
+	UINT8 ex_pwr_p2 = 0;
+	UINT8 i;
+
+	if (pPPM.power_on_delay)
+	{
+		return;
+	}
+
+	for (i = 0 ; i<PD_PortAll ; i++)
+	{
+		if (IS_MASK_SET(asPDDataS[i].Status0,PdStopService))
+		{
+			return;
+		}
+
+		if (!IS_MASK_SETS(asPDDataS[i].Status0,PdRunInNormal+PdRunInit))
+		{
+			return;
+		}
+
+		if (RtkCheckI2CIntActive(i))
+		{
+			return;
+		}
+	}
+
+	if (IS_MASK_SET(u8Barrel_Status3, Pd_PortEnable))
+	{
+		ex_pwr_p1 = 1;
+		ex_pwr_p2 = 1;
+	}
+
+#if 1	// Hendrick (G3N/G3NA) HP PM Nick's suggestion, due to OMEN scenario have big gap of power source, 
+	// so, the only regular of smart adapter (barrel) need to set up dual port up bit
+#if (PD_PortAll > 1)
+	else
+	{
+		if ((asPDDataS[PD_Port1].ContractWatt> 120))	// 60W, according to gaming, it may need set 100W
+		{
+			//port 1 > 60 W
+			ex_pwr_p2 = 1;
+		}
+		else if ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
+				  &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
+				 &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdunconstrPwr))
+		{
+			//port 1 has unconstrained power
+			ex_pwr_p2 = 1;
+		}
+
+		if ((asPDDataS[PD_Port2].ContractWatt> 120))
+		{
+			ex_pwr_p1 = 1;
+		}
+		else if ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
+				  &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
+				 &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdunconstrPwr))
+		{
+			ex_pwr_p1 = 1;
+		}
+	}
+
+#endif // 1
+#endif // (PD_PortAll > 1)
+
+	if ((ex_pwr_p1 != IS_MASK_SET(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_enable))
+			||IS_MASK_SET(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_default))
+	{
+		CLEAR_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_default);
+
+		if (ex_pwr_p1)
+		{
+			SET_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_enable);
+		}
+		else
+		{
+			CLEAR_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_enable);
+		}
+
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_SrcPDO);
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_SnkPDO);
+	}
+
+#if (PD_PortAll > 1)
+
+	if ((ex_pwr_p2 != IS_MASK_SET(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_enable))
+			||IS_MASK_SET(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_default))
+	{
+		CLEAR_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_default);
+
+		if (ex_pwr_p2)
+		{
+			SET_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_enable);
+		}
+		else
+		{
+			CLEAR_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_enable);
+		}
+
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_SrcPDO);
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_SnkPDO);
+	}
+
+#endif // (PD_PortAll > 1)
+
+	for (i = 0 ; i < PD_PortAll ; i++)
+	{
+		if (IS_MASK_SET(asPDDataS[i].FlowVar[1],rtSet_SrcPDO+rtSet_SnkPDO))
+		{
+			return;
+		}
+	}
+
+	//	if (ex_pwr_p1
+	//			&& (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
+	//				&&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract)
+	//				&&IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdunconstrPwr)
+	//			   ))
+	//	{
+	//		// port 1 is power bank , try pr swap
+	//		SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+	//	}
+	if (ex_pwr_p1)
+	{
+		if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
+				&&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract)
+				&&IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdunconstrPwr)
+		   )
+		{
+			// port 1 is power bank , try pr swap
+			SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+			SET_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable);
+		}
+	}
+	else
+	{
+		if (IS_MASK_SET(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable))
+		{
+			if (IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
+			{
+				SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+			}
+
+			CLEAR_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable);
+		}
+	}
+
+#if (PD_PortAll > 1)
+
+	//if (ex_pwr_p2
+	//		&& (IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
+	//			&&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract)
+	//			&&IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdunconstrPwr)
+	//		   ))
+	//{
+	//	// port 2 is power bank , try pr swap
+	//	SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+	//	SET_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable);
+	//}
+
+	if (ex_pwr_p2)
+	{
+		if (IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
+				&&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract)
+				&&IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdunconstrPwr)
+		   )
+		{
+			// port 2 is power bank , try pr swap
+			SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+			SET_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable);
+		}
+	}
+	else
+	{
+		if (IS_MASK_SET(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable))
+		{
+			if (IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
+			{
+				SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+			}
+
+			CLEAR_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable);
+		}
+	}
+
+#endif // (PD_PortAll > 1)
+}
+#endif // Support_PD_UPCtrl
+
 #else
 const CBYTE RtkPD[]  = "NotRTKPD";
 #endif

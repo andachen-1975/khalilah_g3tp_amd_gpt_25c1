@@ -24,7 +24,7 @@ typedef struct _T_PD_DATA_
 	UINT8   FlowVarIndex;				// Offset : 0x5E
 	UINT8   FlowVar[PD_FLOWSIZE];		// Offset : 0x5F~0x61
 	UINT8   get_svid_dly;				// Offset : 0x62
-	UINT8   bdbg0;						// Offset : 0x63
+	UINT8   UnConsPWRStatus;			// Offset : 0x63
 	UINT8   bdbg1;						// Offset : 0x64
 	UINT8   bdbg2;						// Offset : 0x65
 	UINT16  SVID;						// Offset : 0x66~0x67
@@ -80,6 +80,7 @@ typedef struct _T_PD_DATA_
 #define PdCurContract				BIT4	// 0: No Contract exists  1: Contract Exists
 #define PdPowrConnect				BIT5	// 1: connection present  0: No connection
 #define PdSnkReady					BIT6	// 1 : Ti PS_RDY has been received.
+#define PdunconstrPwr				BIT7	// 
 
 /* [0x52] - Status3 */
 #define Pd_PowerSource				BIT0	// 1: Power From this Port

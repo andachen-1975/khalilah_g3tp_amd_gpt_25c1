@@ -693,6 +693,7 @@
 	#define SUPPORT_REIMER_UPDATE 		TRUE
 	#define RTK_PD_Port1_TBT			TRUE
 	#define RTK_PD_Port2_TBT			FALSE
+	#define Support_PD_UPCtrl
 	//#define SUP_RTK_UCSI_MSG
 	#define Disable_HP_PD_MSG
 	#define SUP_UCSI_CON_RESET_WA		TRUE
