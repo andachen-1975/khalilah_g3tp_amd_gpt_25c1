@@ -695,6 +695,7 @@
 	#define RTK_PD_Port2_TBT			FALSE
 	//#define SUP_RTK_UCSI_MSG
 	#define Disable_HP_PD_MSG
+	#define SUP_UCSI_CON_RESET_WA		TRUE
 
 	#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14))
 		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
