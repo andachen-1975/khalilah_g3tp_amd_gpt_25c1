@@ -597,6 +597,12 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 		/* ship mode hotkey */
 		HotkeyBatShipMode(u8SHP_Control_Hotkey);
 	}
+
+#if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
+#ifdef SUP_DELAY_ADP_AUTO_ON
+	DelayAutoPowerOn();
+#endif // (SUP_DELAY_ADP_AUTO_ON)
+#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function	
 }
 
 /*

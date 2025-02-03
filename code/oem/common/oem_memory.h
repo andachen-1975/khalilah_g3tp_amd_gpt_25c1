@@ -2523,7 +2523,10 @@ typedef struct _SYS_AVG_I
 #endif
 
 #define	u8IR_Fail_Time				ECMEM_U8(OEMRAM8+0x7A)	/* (app) IR Read Fail Time */
-/* Free 0x087B ~ 0x087F  */
+#ifdef SUPPORT_ADAPTER_IN_AUTO_POWER_ON
+	#define	u8DelayAutoPowerCnt			ECMEM_U8(OEMRAM8+0x7B)	/* (app) IR Read Fail Time */
+#endif
+/* Free 0x087C ~ 0x087F  */
 
 /* ### 0x0880 ~ 0x088F ###
  * HP Connected Standby Control Variable

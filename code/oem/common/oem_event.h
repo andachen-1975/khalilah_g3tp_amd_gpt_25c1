@@ -74,4 +74,12 @@ extern void PSWReleased(void);
 extern UINT8 GetBat1Status(void);
 extern UINT8 GetACInStatus(void);
 extern UINT8 Check_HDMI_IN(void);
+
+
+#if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
+	#ifdef SUP_DELAY_ADP_AUTO_ON
+		extern void DelayAutoPowerOn(void);
+	#endif // (SUP_DELAY_ADP_AUTO_ON)
+#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
+
 #endif /*OEM_EVENT_H*/
