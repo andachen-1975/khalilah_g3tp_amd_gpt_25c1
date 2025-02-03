@@ -1523,6 +1523,23 @@ void LID_Open(void)
 		}
 	}
 
+#ifdef AMD_MODERN_STANDBY_S3
+	/*
+ 	 * AMD KR platfrom find touchpad disable after lid open and the system
+	 * resume fail from MS with bugcheck 0x10080804
+	 * - BIOS add WA to clear EC MS flag
+	 * - EC enable touchpad after lid open
+	 */
+	if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
+	{
+		u8LidDly_Ctrl_TP = 0;
+		/* enable TP wake */
+		TP_DISABLE_OFF();
+		/* 0: already send */
+		CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);
+	}
+#endif
+
 	if (SystemIsS0)
 	{
 #if (HP_X360_MODEL)
