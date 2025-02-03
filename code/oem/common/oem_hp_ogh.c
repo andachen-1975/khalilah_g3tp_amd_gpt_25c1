@@ -94,7 +94,8 @@ void HpOghStatus(void)
 				CLEAR_MASK(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN_LAST);
 				u8SET_FAN1_PWM = 0xFF;
 				u8SET_FAN2_PWM = 0xFF;
-				u8THERMAL_MODE &= 0xF0;	/* timeout to deafult mode */
+				//				u8THERMAL_MODE &= 0xF0;	/* timeout to deafult mode */
+				u8THERMAL_MODE = balance_mode;	/* timeout to balance mode */
 				CLEAR_MASK(u8OGH_STATUS, fan_automode_ogh_en);
 				HpOghClearDplxSetting();
 				ECQEvent(Q_OMCC_TIMEOUT, SCIMODE_NORMAL);
