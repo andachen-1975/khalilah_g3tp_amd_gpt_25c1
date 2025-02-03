@@ -443,7 +443,6 @@
 #define nVidia_PPAB_Support 			TRUE	/* True : nVidia PPAB */
 #define nVidia_DBDC_SUPPORT				FALSE	/* True : nVidia Dynamic Boost by battery capacity */
 #define NV_TSP_SUPPORT							/* Define : nVidia TSP function to control system power in DC */
-#define SUP_OCP_LIMIT_TIMES						/* Define : setup protect time by project */
 //-----------------------------------------------------------------------------
 // Fan & Thermal
 //-----------------------------------------------------------------------------

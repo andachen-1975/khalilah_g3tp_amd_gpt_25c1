@@ -106,23 +106,17 @@ typedef enum
 /*
  * Over Current Protect time value define
  */
-#define AC_OCP_Peak_times			16
-#define BAT_OCP_Peak_times			16
-#define AC_OCP_times				64
-
-#ifdef NV_TSP_SUPPORT
-	#define BAT_OCP_times			250
-#else
-	#define BAT_OCP_times			64
-#endif
-
+#define T_SYS_AC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */
+#define T_SYS_AC_OCP				64		/* 64 * 5ms = 320 ms */
 #define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+#define T_SYS_DC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */
 #ifdef NV_TSP_SUPPORT
-	#define T_SYS_DC_OCP_REL		1000	/* 200 * 5ms = 1.0 sec */
+	#define T_SYS_DC_OCP				250		/* 250 * 5ms = 1.25 sec */
+	#define T_SYS_DC_OCP_REL			1000	/* 1000 * 5ms = 5.0 sec */
 #else
-	#define T_SYS_DC_OCP_REL		200		/* 200 * 5ms = 1.0 sec */
+	#define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
+	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 #endif
-
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
