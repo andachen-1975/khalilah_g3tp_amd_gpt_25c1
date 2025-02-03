@@ -3025,11 +3025,21 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 		return;
 	}
 
-	if (((asPDDataS[Port].Status1)&(PdPortConnect+PdCurPowrRole)) == PdPortConnect)
+	if (SystemIsS0 && (asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != PD_PORT_DRP))
 	{
+		/*
+		 * For USB charging feataure disable form sink in Sx to S0
+		 * The PD need change to DRP mode for device
+		 */
+	}
+	else if (((asPDDataS[Port].Status1)&(PdPortConnect+PdCurPowrRole)) == PdPortConnect)
+	{
+		/*
+		 * The Microsoft WHQL test for Power Role Swap to Source
+		 */
 		return;
 	}
-
+	
 #if (SUPPORT_PD_BC12)
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))

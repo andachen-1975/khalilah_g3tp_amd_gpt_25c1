@@ -1040,6 +1040,13 @@ void AmdSetSystemPowerState(UINT8 table_id)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	u8PState_Table_Id = table_id;
 
+	switch (u8PState_Table_Id)
+	{
+	case PState_Cmd_86H :
+		u8THERMAL_MODE = balance_mode;	/* change to balance mode */
+		break;
+	}
+
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
 		switch (u8SMART_ADAPTER_STATUS)
@@ -1090,29 +1097,30 @@ void AmdSetSystemPowerState(UINT8 table_id)
 
 		case ADP_WMI_Regular:
 		default:
-			if (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+
+			//			if (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+			//			{
+			//				/* ADP_WMI_Regular Adapter and control by default */
+			//				ApuSetPowerState(ps_balance);
+			//			}
+			//			else
+			//			{
+			/* ADP_WMI_Regular Adapter and control by OGH */
+			switch (u8THERMAL_MODE & 0x0F)
 			{
-				/* ADP_WMI_Regular Adapter and control by default */
+			case balance_mode :
 				ApuSetPowerState(ps_balance);
-			}
-			else
-			{
-				/* ADP_WMI_Regular Adapter and control by OGH */
-				switch (u8THERMAL_MODE & 0x0F)
-				{
-				case balance_mode :
-					ApuSetPowerState(ps_balance);
-					break;
+				break;
 
-				case performance_mode :
-					ApuSetPowerState(ps_reload);
-					break;
+			case performance_mode :
+				ApuSetPowerState(ps_reload);
+				break;
 
-				default:
-					break;
-				}
+			default:
+				break;
 			}
 
+			//			}
 			break;
 		}
 	}

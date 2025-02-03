@@ -23,6 +23,7 @@
 #include "oem_acpi.h"
 #include "oem_adc.h"
 #include "oem_asm.h"
+#include "oem_adapter.h"
 #include "oem_battery.h"
 #include "oem_cir.h"
 #include "oem_csmode.h"

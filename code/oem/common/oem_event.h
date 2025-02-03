@@ -39,6 +39,7 @@
 #define T_EXTEVT_DEBOUNCE           	10      // 100 ms   (timebase: 10 ms)
 #define T_QUICK_BUT                 	10      // 100 ms   (timebase: 10 ms)
 #define T_Barrel_AC                 	50      // 20 ms   (timebase: 20 ms)
+#define T_Barrel_AC_OUT                	1      	// 20 ms   (timebase: 20 ms)
 //#define T_ExtBtn_VolUp            	11      // 110 ms
 //#define T_ExtBtn_VolDn            	11      // 110 ms
 #define T_WWAN_DEBOUNCE 	        	30      // 300 ms 	(timebase: 10 ms)
