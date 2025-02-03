@@ -28,9 +28,9 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_UefiMode[] =
 	/* AMD R5/R7 CPU in AC adapter */
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{65		,65		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ 0x3B,					{65		,65		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
+	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 #ifdef APML_ACPI_DBG
 	{ WRITE_P3T_VALUE,		{140	,140	,140	,140	,140	,140	}},	// P3T
 #else
@@ -112,10 +112,10 @@ const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{65		,65		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
-	{ 0x3B,					{65		,65		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
+	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
