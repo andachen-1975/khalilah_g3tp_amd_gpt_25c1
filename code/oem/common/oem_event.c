@@ -390,6 +390,9 @@ void AdapterIn(void)
 #endif
 	ConfigACIn();
 #if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
+#ifdef SUP_DELAY_ADP_AUTO_ON
+	u8DelayAutoPowerCnt = SUP_DELAY_ADP_LIMIT;
+#else
 
 	if (SystemIsS5 && (BRAM[63] != 0x55))
 	{
@@ -413,9 +416,45 @@ void AdapterIn(void)
 		}
 	}
 
+#endif // (SUP_DELAY_ADP_AUTO_ON)
 #endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
 }
+#if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
+#ifdef SUP_DELAY_ADP_AUTO_ON
+void DelayAutoPowerOn(void)
+{
+	if (u8DelayAutoPowerCnt != 0)
+	{
+		u8DelayAutoPowerCnt--;
 
+		if (u8DelayAutoPowerCnt == 0)
+		{
+			if (SystemIsS5 && (BRAM[63] != 0x55))
+			{
+				if (Read_S5_ON())
+				{
+					PF_DNBSWON_ON();
+				}
+				else
+				{
+					if (CheckSystemAdpTooSmall() && IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && IS_MASK_CLEAR(u8POWER_FLAG1, power_on))
+					{
+						if ((u8BAT1_RSOC_L > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
+						{
+							Oem_TriggerS5S0();
+						}
+					}
+					else
+					{
+						Oem_TriggerS5S0();
+					}
+				}
+			}
+		}
+	}
+}
+#endif // (SUP_DELAY_ADP_AUTO_ON)
+#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
 /*
  * AC Adapter remove event
  */
