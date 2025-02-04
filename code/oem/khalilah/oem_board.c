@@ -145,7 +145,8 @@ UINT8 GetStmLimitIndex(void)
 	case NV_GN21_X2:
 		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case performance_mode:
+		case extreme_mode :
+		case performance_mode :
 			u8apu_stm_limit_index= 2*2+2;
 			break;
 
@@ -159,7 +160,8 @@ UINT8 GetStmLimitIndex(void)
 	case NV_GN20_P0_R_K2:
 		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case performance_mode:
+		case extreme_mode :
+		case performance_mode :
 			u8apu_stm_limit_index= 2*1+2;
 			break;
 

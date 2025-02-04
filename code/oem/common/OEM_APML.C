@@ -1263,8 +1263,9 @@ void AmdSttMinLimit(void)
 			u8MPL_Event = APU_MPL;
 			break;
 
-		case performance_mode:
-		case balance_mode:
+		case extreme_mode :
+		case performance_mode :
+		case balance_mode :
 
 			/* System in AC mode */
 			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
@@ -1318,12 +1319,13 @@ void AmdSttMinLimit(void)
 		/* DC mode */
 		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case performance_mode:
+		case extreme_mode :
+		case performance_mode :
 			APU_MPL = K_STT_ML_DC_P_MODE;
 			u8MPL_Event = APU_MPL;
 			break;
 
-		case balance_mode:
+		case balance_mode :
 			APU_MPL = K_STT_ML_DC_B_MODE;
 			u8MPL_Event = APU_MPL;
 			break;

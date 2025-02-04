@@ -2501,7 +2501,7 @@ void ECNotifyDTT(void)
 
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))	// AC plug in
 	{
-		if (IS_MASK_SET(u8THERMAL_MODE, performance_mode))
+		if ((u8THERMAL_MODE & 0x0F) == performance_mode)
 		{
 			if (u8BAT1_RSOC < HP_DTT_RSOC_20)
 			{
