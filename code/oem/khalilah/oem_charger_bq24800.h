@@ -360,8 +360,8 @@
 	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 
 	#if (PROJECT_PLATFORM == OMEN_G3V)
-		#define BQ24800_0x3D_Setting_4S1P	0x612B
-		#define BQ24800_0x3D_Setting_3S2P	0x752B
+		#define BQ24800_0x3D_Setting_4S1P	0x312B
+		#define BQ24800_0x3D_Setting_3S2P	0x392B
 	#else
 		#define BQ24800_0x3D_Setting_4S1P	0x622B
 		#define BQ24800_0x3D_Setting_3S2P	0x762B
