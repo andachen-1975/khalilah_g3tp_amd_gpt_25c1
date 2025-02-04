@@ -1112,6 +1112,7 @@ void AmdSetSystemPowerState(UINT8 table_id)
 				ApuSetPowerState(ps_balance);
 				break;
 
+			case extreme_mode :
 			case performance_mode :
 				ApuSetPowerState(ps_reload);
 				break;
