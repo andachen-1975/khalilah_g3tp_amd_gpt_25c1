@@ -35,7 +35,7 @@ typedef enum
 #define DC4550_R				40
 
 #define DC7170_Peak				65
-#define DC7170					53
+#define DC7170					52
 #define DC7170_R				45
 
 /*
