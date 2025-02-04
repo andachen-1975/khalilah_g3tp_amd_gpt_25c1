@@ -95,6 +95,18 @@ void init_get_board_hwid(void)
 	}
 
 #endif
+	u8PMIC_MPS_Id = 1;
+
+	switch (u8Board_Id)
+	{
+	case KRK_STX_CPU_TI_PD_GN22 :
+		u8PMIC_MPS_Id = 2;
+		break;
+	}
+
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	u8PMIC_MPS_Id = 0;
+#endif
 }
 
 /*

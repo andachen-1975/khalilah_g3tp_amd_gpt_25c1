@@ -749,11 +749,7 @@
  * PMIC FW UPDATE
 
  ****************************************************************************/
-//#if (PROJECT_PLATFORM == OMEN_G3V)
-//	#define PMIC_FW_UPDATE				FALSE
-//#else
 #define PMIC_FW_UPDATE				TRUE
-//#endif
 
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS_CPU		TRUE
