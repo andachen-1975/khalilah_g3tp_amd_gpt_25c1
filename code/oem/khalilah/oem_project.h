@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -442,7 +442,8 @@
 
 #define nVidia_PPAB_Support 			TRUE	/* True : nVidia PPAB */
 #define nVidia_DBDC_SUPPORT				FALSE	/* True : nVidia Dynamic Boost by battery capacity */
-#define NV_TSP_SUPPORT							/* Define : nVidia TSP function to control system power in DC */
+
+//#define NV_TSP_SUPPORT						/* Define : nVidia TSP function to control system power in DC */
 //-----------------------------------------------------------------------------
 // Fan & Thermal
 //-----------------------------------------------------------------------------

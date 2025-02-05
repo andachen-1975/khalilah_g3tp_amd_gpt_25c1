@@ -1108,6 +1108,8 @@ void apml_mailbox_runtime_service(void)
 							break;
 						}
 					}
+
+					break;
 				}
 
 				ret = apml_mailbox_service2(AMD_APML_ADDR, cmd, &msgIn, 0, 40);

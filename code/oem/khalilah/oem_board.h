@@ -110,13 +110,17 @@ typedef enum
 #define T_SYS_AC_OCP				64		/* 64 * 5ms = 320 ms */
 #define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 #define T_SYS_DC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */
-#ifdef NV_TSP_SUPPORT
-	#define T_SYS_DC_OCP				250		/* 250 * 5ms = 1.25 sec */
-	#define T_SYS_DC_OCP_REL			1000	/* 1000 * 5ms = 5.0 sec */
-#else
-	#define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
-	#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-#endif
+#define T_SYS_DC_OCP_TSP			250		/* 250 * 5ms = 1.25 sec */
+#define T_SYS_DC_OCP_REL_TSP		1000	/* 1000 * 5ms = 5.0 sec */
+#define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
+#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+
+/*
+ * The project define of u8PMIC_MPS_Id
+ */
+#define K_BOARD_ID_G3V				0
+#define K_BOARD_ID_G3TP				1
+#define K_BOARD_ID_G3TQ				2
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
