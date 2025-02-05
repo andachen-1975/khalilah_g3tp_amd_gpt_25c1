@@ -109,7 +109,7 @@ const thermal ThermalTable2_FullSpeed_G3T[] =
 	{ 127, 127, 127, 127, 127, 127,  48,  51  }, // Level 11
 };
 
-/* G3U 80W (ARL-H + GN22) */
+/* G3U 100W (ARL-H + GN22) */
 //===========================================================================
 //              Fan table 1
 //===========================================================================
@@ -726,7 +726,7 @@ void InitThermalTable1(void)
 
 	switch (u8Board_Id)
 	{
-	case ARL_H_GN22_80W:
+	case ARL_H_GN22_100W:
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 54 * 100 = 5400 */
 		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 54 * 100 = 5400 */
@@ -894,7 +894,7 @@ void InitThermalTable2(void)
 
 	switch (u8Board_Id)
 	{
-	case ARL_H_GN22_80W:
+	case ARL_H_GN22_100W:
 		u8Fan2_ExcepLv = 0;
 #if (HP_GAMING_MODEL)
 
@@ -1358,7 +1358,7 @@ void process_fan1(void)		// [CHECKED]
 				&& (u8SET_FAN2_PWM == 0)
 		   )
 		{
-			if (u8Board_Id == ARL_H_GN22_80W)
+			if (u8Board_Id == ARL_H_GN22_100W)
 			{
 				u16Target_RPM1 = Fan1AlwaysOnSpeed_G3U;
 			}
@@ -1587,7 +1587,7 @@ void process_fan2(void)		// [CHECKED]
 				&& (u8SET_FAN2_PWM == 0)
 		   )
 		{
-			if (u8Board_Id == ARL_H_GN22_80W)
+			if (u8Board_Id == ARL_H_GN22_100W)
 			{
 				u16Target_RPM2 = Fan2AlwaysOnSpeed_G3U;
 			}

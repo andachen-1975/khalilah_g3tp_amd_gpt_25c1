@@ -1313,7 +1313,7 @@ UINT8 Get_MPS_CPU_Table_Index(void)
 		index = 0;		/* 0 - G3T 4 Phase */
 		break;
 
-	case ARL_H_GN22_80W:
+	case ARL_H_GN22_100W:
 		index = 1;		/* 1 - G3U */
 		break;
 

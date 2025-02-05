@@ -1563,8 +1563,9 @@ void LID_Open(void)
 	}
 
 #ifdef AMD_MODERN_STANDBY_S3
+
 	/*
- 	 * AMD KR platfrom find touchpad disable after lid open and the system
+	 * AMD KR platfrom find touchpad disable after lid open and the system
 	 * resume fail from MS with bugcheck 0x10080804
 	 * - BIOS add WA to clear EC MS flag
 	 * - EC enable touchpad after lid open
@@ -1577,6 +1578,7 @@ void LID_Open(void)
 		/* 0: already send */
 		CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);
 	}
+
 #endif
 
 	if (SystemIsS0)

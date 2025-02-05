@@ -19,7 +19,7 @@ const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,                 	lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
 	{	ARL_H_GN21_145W_4PHASE,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{	ARL_H_GN22_80W,			SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_150W,	NV_GN22,	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	ARL_H_GN22_100W,		SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	ADP_BARL_150W,	NV_GN22,	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
 	{	ARL_H_GN21_145W_5PHASE,	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	ADP_BARL_230W,	NV_GN21,	TI_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
 	{	ARL_H_GN22_145W_5PHASE,	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	ADP_BARL_230W,	NV_GN22,	TI_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
 	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ADP_BARL_45W,	UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
@@ -150,7 +150,7 @@ UINT16 SetupHwVcLimit(void)
 			u16hw_vc_limit = 0x00B8;
 			break;
 		
-		case ARL_H_GN22_80W:
+		case ARL_H_GN22_100W:
 			/* define 105C to assert alarm */
 			u16hw_vc_limit = 0x00FA;
 			break;
@@ -201,7 +201,7 @@ UINT16 SetupHwVcLimitFactory(void)
 		u16hw_vc_limit = 0x00B8;
 		break;
 
-	case ARL_H_GN22_80W:
+	case ARL_H_GN22_100W:
 		/* define 125C to assert alarm */
 		u16hw_vc_limit = 0x00A0;
 		break;
