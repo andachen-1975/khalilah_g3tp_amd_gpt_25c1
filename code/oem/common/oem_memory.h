@@ -44,13 +44,13 @@
  * 0x00081B00-0x00081BFF   OEM RAM 1B
  * 0x00081C00-0x00081CFF   OEM RAM 1C
  * 0x00081D00-0x00081DFF   OEM RAM 1D
+ * 0x00081E00-0x00081EFF   OEM RAM 1E
+ * 0x00081F00-0x00081FFF   OEM RAM 1F
  *
  * [OEM Memory Range] 0x00080600 ~ 0x000807FF 512 bytes
  *
  * 0x00080600-0x000806FF   OEM RAM 6
  * 0x00080700-0x0008077F   OEM RAM 7
- * 0x00081E00-0x00081EFF   OEM RAM 1E
- * 0x00081F00-0x00081FFF   OEM RAM 1F
  *
  *---------------------------------------------------------------------------*/
 #ifndef OEM_MEMORY_H
@@ -4759,11 +4759,11 @@ typedef struct _MSG_INFO
 #define MSG_DATA                	uMsg_Info.u8Msg_Data
 #define MSG_RAM_LEN             	256
 
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 1E (0008:1E00 ~ 0008:1EFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 1E (0008:1E00 ~ 0008:1EFF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 #define u16MPS_CPU_Device_ID_Tbl		ECMEM_U16(OEMRAM1E+0x00)
 #define u16MPS_CPU_Config_ID_Tbl		ECMEM_U16(OEMRAM1E+0x02)
 #define u16MPS_CPU_Version_ID_Tbl		ECMEM_U16(OEMRAM1E+0x04)
@@ -4778,33 +4778,38 @@ typedef struct _MSG_INFO
 #define u16MPS_CPU_Config_ID_After		ECMEM_U16(OEMRAM1E+0x12)
 #define u16MPS_CPU_Version_ID_After		ECMEM_U16(OEMRAM1E+0x14)
 #define u16MPS_CPU_Checksum_After		ECMEM_U16(OEMRAM1E+0x16)
-
+/* Free 0x1E18 ~ 0x1E1F */
 
 #define u8MPS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x20)
 #define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
 #define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
 #define MPS_CPU_Force_Update			BIT0
 #define u8MPS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x23)
+/* Free 0x1E24 ~ 0x1E2F */
 
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+/* Free 0x1E32 ~ 0x1E37 */
 
-/*
-use for tfu update
-#define TFU_RAM_BUFFER_SIZE 				64		//(0x200)
-#define gDataPayload 			u8_buf
-#define gTFUBufferMaxSize 		TFU_RAM_BUFFER_SIZE
-*/
-
-
+/* ### 0x1E38 ~ 0x1EFF ###
+ * TI TPS6699x TFU (2K appconfig) update used
+ */
 #define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
 #define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
 /*reserved 1 byte for 2 pd chip */
-#define u8_TFUProcRetry 				ECMEM_U8(OEMRAM1E+0x3B)
+#define u8_TFUProcRetry					ECMEM_U8(OEMRAM1E+0x3B)
 #define MAX_TFUUPDATE_RETRY				3
-#define u8_TFUdebug0 					ECMEM_U8(OEMRAM1E+0x3C)
+#define u8_TFUdebug0					ECMEM_U8(OEMRAM1E+0x3C)
+/* Free 0x1E3D ~ 0x1E3F */
 
 #define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
+
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 1F (0008:1F00 ~ 0008:1FFF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* Free 0x1F00 ~ 0x1FFF */
 
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
