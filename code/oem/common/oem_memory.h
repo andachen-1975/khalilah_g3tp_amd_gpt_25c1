@@ -4784,6 +4784,7 @@ typedef struct _MSG_INFO
 #define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
 #define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
 #define MPS_CPU_Force_Update			BIT0
+#define u8MPS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x23)
 
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)

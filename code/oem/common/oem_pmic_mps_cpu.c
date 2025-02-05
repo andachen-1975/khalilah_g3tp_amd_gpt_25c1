@@ -1329,9 +1329,9 @@ UINT8 Get_MPS_CPU_Table_Index(void)
 
 #endif
 
-	if (Test_RAM7 != 0)
+	if ((u8MPS_CPU_Force_Index & 0xA0) == 0xA0)
 	{
-		index = Test_RAM7;
+		index = (u8MPS_CPU_Force_Index & 0x0F);
 	}
 
 	return index;
