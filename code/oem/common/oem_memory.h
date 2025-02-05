@@ -3642,26 +3642,21 @@ typedef struct _UCSI_Tunnel_Data
 
 #endif /*(UCSI_SUPPORT)*/
 #endif /*((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))*/
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM E (0008:0E00 ~ 0008:0EFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM E (0008:0E00 ~ 0008:0EFF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 #define u8PD_FW_Tunnel_Status   	ECMEM_U8(OEMRAME+0x00)
 #define PFT_BUSY                	BIT0
 #define PFT_ERROR               	BIT1
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8PFT_I2C_Addr		    	ECMEM_U8(OEMRAME+0x01)
 #define PFT_I2C_Is_Read         	BIT0    /* 1: I2C read, 0: I2C write */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ### 0x0E02 ~ 0x0E87 ###
- * PECI PL Data Buffer
+ * For PD FW Update Used - I2C Tunnel Data Buffer
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _PFT_Data
 {
 	UINT8   u8Cmd_Buf[2];			/* [0x03:0x02] - */
@@ -3675,21 +3670,14 @@ typedef struct _PFT_Data
 #define	PFT_I2C_CRC_Check_Byte		uPFT_Data.u8Byte_CRC
 #define PFT_I2C_DATA				uPFT_Data.u8Data_Buf
 #define PFT_I2C_DATA_SIZE			130
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8PD_FW_Tunnel_Misc			ECMEM_U8(OEMRAME+0x88)
 #define PFT_WIP                 	BIT0
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
 #define	u8PFT_I2C_Channel			ECMEM_U8(OEMRAME+0x89)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8I2C_Channel_Use_Status	ECMEM_U8(OEMRAME+0x8A)
 #define I2C_Channel_Use_STATUS_NAP      0x00
 #define I2C_Channel_Use_STATUS_PD       0x01	/* for IFX FW update tunnel */
 #define I2C_Channel_Use_STATUS_Color    0x02	/* for dream color tunnel */
 #define I2C_Channel_Use_STATUS_Tool     0x03    /* for PD dump tool tunnel */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x0E8B */
 #define u32Adp_Watt					ECMEM_U32(OEMRAME+0x8C)
 
@@ -3697,7 +3685,6 @@ typedef struct _PFT_Data
 /* ### 0x0E90 ~ 0x0EBF ###
  * PECI PL Data Buffer
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _PECI_PL_Data
 {
 	UINT16 u16WPL1_Buf[4];      		/* [0x97:0x90] - PECI_WPL1_Buffer[4] */
@@ -3719,8 +3706,6 @@ typedef struct _PECI_PL_Data
 	#define PECI_OMC_Buffer_Index           2
 	#define VGAtemp_Buffer_Index            3
 #endif
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
 #define u16PECI_PL1Watts        	ECMEM_U16(OEMRAME+0xA8)
 #define u16PECI_PL2Watts        	ECMEM_U16(OEMRAME+0xAA)
 #define	u16PECI_PL4Watts        	ECMEM_U16(OEMRAME+0xAC)
@@ -3728,7 +3713,6 @@ typedef struct _PECI_PL_Data
 #define	u32PECI_Accumulated_Energy  ECMEM_U32(OEMRAME+0xB0)
 #define	u32PECI_Accumulated_Energy_Last  ECMEM_U32(OEMRAME+0xB4)
 /* Free 0x0EB8 ~ 0x0EBF */
-
 #else	/* AMD Platform */
 #define	APML_PCB_SENSOR_APU 		ECMEM_U16(OEMRAME+0x90)
 #define	APML_PCB_SENSOR_REMOTE 		ECMEM_U16(OEMRAME+0x92)
@@ -3755,11 +3739,11 @@ typedef struct _Msg_Out_Buf
 #define	TM_Remote_Temp_Float 		ECMEM_U8(OEMRAME+0xA9)
 #define	TM_GPU_Temp_Int 			ECMEM_U8(OEMRAME+0xAA)
 #define	TM_GPU_Temp_Float 			ECMEM_U8(OEMRAME+0xAB)
-
 #define	ThermalIC1_Int 				ECMEM_U8(OEMRAME+0xAC)
 #define	ThermalIC1_Float 			ECMEM_U8(OEMRAME+0xAD)
 #define	ThermalIC2_Int 				ECMEM_U8(OEMRAME+0xAE)
 #define	ThermalIC2_Float 			ECMEM_U8(OEMRAME+0xAF)
+
 #define	ThermalIC3_Int 				ECMEM_U8(OEMRAME+0xB0)
 #define	ThermalIC3_Float 			ECMEM_U8(OEMRAME+0xB1)
 #define	Thermistor1_Int 			ECMEM_U8(OEMRAME+0xB2)
@@ -3775,8 +3759,7 @@ typedef struct _Msg_Out_Buf
 #define u8FactoryLedTestR_Custom	ECMEM_U8(OEMRAME+0xC4)
 #define u8FactoryLedTestG_Custom	ECMEM_U8(OEMRAME+0xC5)
 #define u8FactoryLedTestB_Custom	ECMEM_U8(OEMRAME+0xC6)
-
-/* Free 0x0ECC ~ 0x0ECF */
+/* Free 0x0EC7 ~ 0x0ECF */
 
 /* ### 0x0EE0 ~ 0x0EFF ###
  * OGH 4 zone color data (DO NOT add other ECRAM or move these ECRAM)
@@ -3805,38 +3788,32 @@ typedef struct _Msg_Out_Buf
 #define u8Wmi_Brightness_ON_OFF_back	ECMEM_U8(OEMRAME+0xFD)
 #define OMCC_ON_OFF					BIT7	//0:all off 1:all on ec backup
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//	OEM RAM F (0008:0F00 ~ 0008:0FFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM F (0008:0F00 ~ 0008:0FFF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 #define u8OOB_PECI_Flag		        ECMEM_U8(OEMRAMF+0x00)
 #define peci_from_oob_enable        BIT0
 #define Timeout_Wait_Put_OOB_Msg    BIT1
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
 #define u8OOB_FailedCount		    ECMEM_U8(OEMRAMF+0x01)
 #define u8OOB_Timeout			    ECMEM_U8(OEMRAMF+0x02)
-#define u8OOB_PECICompletionCodeFail		ECMEM_U8(OEMRAMF+0x03)
+#define u8OOB_PECICompletionCodeFail	ECMEM_U8(OEMRAMF+0x03)
 
 /* ### 0x0F04 ~ 0x0F0F ###
  * SPI Data Buffer
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _eSPI_Data
 {
 	UINT8   u8Data_Buf[12];			/* [0x0F:0x04] - SPI Data Buffer */
 } U_eSPI_Data;
 #define uESPI_Data              	(*((U_eSPI_Data *)(OEMRAMF+0x04)))
 #define eSPI_RTC_DATA		    	uESPI_Data.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x0F10 ~ 0x0F47 */
 
 /* ### 0x0F48 ~ 0x0F68 ###
  * MailBox Data Buffer
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _MBOX_SMBus
 {
 	UINT8   u8Data_Buf[32];			/* [0x67:0x48] - Mail-Box Data Buffer */
@@ -3845,7 +3822,6 @@ typedef struct _MBOX_SMBus
 #define uMBox_Smbus             	(*((U_MBOX_SMBus*)(OEMRAMF+0x48)))
 #define MBox_SMBus_BCount       	uMBox_Smbus.u8Data_Len
 #define MBox_SMBus_Data         	uMBox_Smbus.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x0F69 ~ 0x0F6F */
 
 /* ### 0x0F70 ~ 0x0FA7 ###
@@ -3894,6 +3870,7 @@ typedef struct _IR_DATA
 } U_IR_DATA;
 #define uIR_Data                	(*((U_IR_DATA * )(OEMRAMF+0x90)))
 #define	IR_8S_TempBuff				uIR_Data.u8Data_Buf
+
 #define	u8IR_8S_Index	    		ECMEM_U8(OEMRAMF+0x98)
 #define	u8IR_8S_Temp	        	ECMEM_U8(OEMRAMF+0x99)
 #define	u8Ambient_Temp	        	ECMEM_U8(OEMRAMF+0x9A)
@@ -3947,23 +3924,22 @@ typedef struct _IR_DATA
 #define Init_Done					0x5A
 #define Init_Fail					0xFE
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8KBDisable_InitCount   	ECMEM_U8(OEMRAMF+0xA8)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-/* Free 0x0FA9 ~ 0x0FC6 */
+/* Free 0x0FA9 ~ 0x0FC7 */
 
 /* ### 0x0FC8 ~ 0x0FF7 ###
  * Power Limit Control  Variable
  */
 #define u8Thm_PL1_SPL_Change   		ECMEM_U8(OEMRAMF+0xC8)
+/* Free 0x0FC9 */
 #define	u16PL1_HiLimit_Watt 		ECMEM_U16(OEMRAMF+0xCA)
 #define	u16PL1_LoLimit_Watt 		ECMEM_U16(OEMRAMF+0xCC)
 #define u16DPL1_Offset         		ECMEM_U16(OEMRAMF+0xCE)
 #define u16OCP_DPL1_Watts      		ECMEM_U16(OEMRAMF+0xD0)
-//#define u8DPL1_ErrorCount        	ECMEM_U8(OEMRAMF+0xCA)
 #define u8DPL1_Debounce_Count   	ECMEM_U8(OEMRAMF+0xD2)
 /* Free 0x0FD3 */
 #define u16OCP_DPL2_Watts      		ECMEM_U16(OEMRAMF+0xD4)
+/* Free 0x0FD6 ~ 0x0FD7 */
 #define u16CPU_Watt   				ECMEM_I16(OEMRAMF+0xD8)
 #define u16SysI_Watt   				ECMEM_I16(OEMRAMF+0xDA)	/* (app) SYS_I Watt*/
 #define u16Other_Watt   			ECMEM_I16(OEMRAMF+0xDC)
@@ -3979,18 +3955,15 @@ typedef struct _IR_DATA
 #define u8Steven_Test1         		ECMEM_U8(OEMRAMF+0xEE)
 #define u8Steven_Test2         		ECMEM_U8(OEMRAMF+0xEF)
 
-/* ### 0x0FF8 ~ 0x0FFF ###
+/* ### 0x0FF0 ~ 0x0FFF ###
  * M.S Wake up Source Variable
  */
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _Wakeup_Reason
 {
-	UINT8   u8Wake_Readon_Buf[16];	/* [0xFF:0xF8] - */
+	UINT8   u8Wake_Readon_Buf[16];	/* [0xFF:0xF0] - */
 } U_Wakeup_Reason;
 #define u_WakeUpReason_Array		(*((U_Wakeup_Reason *)(OEMRAMF+0xF0)))
 #define WakeUpReason_Array			u_WakeUpReason_Array.u8Wake_Readon_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
