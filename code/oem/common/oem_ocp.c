@@ -962,8 +962,11 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			 */
 			EnableACAPUProcHot();
 #ifdef NV_TSP_SUPPORT
-			u8DPLX_LAST = u8DPLX;
-			PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_0A9);
+			//			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+			//			{
+			//				u8DPLX_LAST = u8DPLX;
+			//				PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_0A9);
+			//			}
 #endif
 		}
 	}
@@ -971,13 +974,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 	{
 		DisableACAPUProcHot();
 #ifdef NV_TSP_SUPPORT
-
-		if ((u8DPLX_LAST != u8DPLX) && (u8DPLX != u8DPLX_MAX))
-		{
-			u8DPLX_LAST = u8DPLX;
-			PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_3A);
-		}
-
+		//		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		//		{
+		//			if ((u8DPLX_LAST != u8DPLX) && (u8DPLX != u8DPLX_MAX))
+		//			{
+		//				u8DPLX_LAST = u8DPLX;
+		//				PdSetPortCurrent(PD_Port1, b0PORT_CURRENT_3A);
+		//			}
+		//		}
 #endif
 	}
 
