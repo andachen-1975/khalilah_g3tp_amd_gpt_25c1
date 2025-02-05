@@ -4616,39 +4616,41 @@ typedef struct _TiPDMisc_Data
 #endif /* (TYPEC_PD_TYPE & TI_PD) */
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 /* Free 0x17F8 ~ 0x17FF */
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 18 (0008:1800 ~ 0008:18FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 18 (0008:1800 ~ 0008:18FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* Free 0x1800 ~ 0x187F */
+
 //#define ITempW01                	ECMEM_U16(OEMRAM18+0x80)
 #define ITempW02                	ECMEM_U16(OEMRAM18+0x82)
 #define ITempDW1                	ECMEM_U32(OEMRAM18+0x84)
 #define ITempDW2                	ECMEM_U32(OEMRAM18+0x88)
-
 /* Free 0x188C ~ 0x18EF */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 typedef struct _ITE_SIGN
 {
 	UINT8   u8Data_Buf[16];
 } U_ITE_SIGN;
 #define uITE_SIGN               	(*((U_ITE_SIGN *)(OEMRAM18+0xF0)))
 #define ITE_SIGN_16B            	uITE_SIGN.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 19 (0008:1900 ~ 0008:19FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 19 (0008:1900 ~ 0008:19FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* Free 0x1900 ~ 0x198F */
+
+/* ### 0x1990 ~ 0x19CF ###
+ * AMD APML/STT Function
+ */
 #define apml_pwr_table_Index			ECMEM_U8(OEMRAM19+0x90)
 #define apml_pwr_table_Misc				ECMEM_U8(OEMRAM19+0x91)
-//#define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM19+0x92)
-//#define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM19+0x93)
-//#define apml_pwr_data_Cmd32_sPPT		ECMEM_U8(OEMRAM19+0x94)
-//#define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM19+0x95)
-//#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM19+0x96)
-/* Free 0x1997 */
+/* Free 0x1992 ~ 0x1997 */
+
 #define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x98)
 #define u8APML_Update_Time				ECMEM_U8(OEMRAM19+0x99)
 /* Free 0x199A ~ 0x199B */
@@ -4658,15 +4660,12 @@ typedef struct _ITE_SIGN
 #define apml_pwr_raw_data_Cmd32_sPPT	ECMEM_U32(OEMRAM19+0xA8)
 #define apml_pwr_raw_data_Cmd3B_APU_Only	ECMEM_U32(OEMRAM19+0xAC)
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Apml_RunTime_Ctrl				ECMEM_U8(OEMRAM19+0xB0)
-#define apml_chg_lock		BIT0
-#define apml_thermal_lock	BIT1
-#define apml_mbox_fail		BIT4
-#define apml_LV_bypss		BIT6
-#define apml_mbox_wait		BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
+#define apml_chg_lock					BIT0
+#define apml_thermal_lock				BIT1
+#define apml_mbox_fail					BIT4
+#define apml_LV_bypss					BIT6
+#define apml_mbox_wait					BIT7
 #define apml_runtime_pwr_tbl_currPS		ECMEM_U8(OEMRAM19+0xB1)
 #define apml_runtime_pwr_tbl_cmd_step	ECMEM_U8(OEMRAM19+0xB2)
 #define apml_runtime_pwr_tbl_waitPS		ECMEM_U8(OEMRAM19+0xB3)
@@ -4677,18 +4676,19 @@ typedef struct _ITE_SIGN
 #define apml_runtime_SensorID			ECMEM_U8(OEMRAM19+0xB9)
 #define apml_runtime_SensorData			ECMEM_U16(OEMRAM19+0xBA)
 /* Free 0x19BC ~ 0x19BF */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 #define apml_sesorbuf_len	4
 typedef struct _SENSOR_BUF				/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 {
 	UINT8   u8Sensor_Id[apml_sesorbuf_len];		/* [0xC3:0xC0] - */
-	UINT16	u8Sensor_Data[apml_sesorbuf_len];	/* [0xCB:0xC4] - */
+	UINT16	u16Sensor_Data[apml_sesorbuf_len];	/* [0xCB:0xC4] - */
 } U_SENSOR_BUF;
 #define uSensor_Buf					(*((U_SENSOR_BUF *)(OEMRAM19+0xC0)))
 #define apml_runtime_SensorWaitID	uSensor_Buf.u8Sensor_Id
-#define apml_runtime_SensorWaitData	uSensor_Buf.u8Sensor_Data
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define apml_runtime_SensorWaitData	uSensor_Buf.u16Sensor_Data
 /* Free 0x19CC ~ 0x19CF */
+
+/* Free 0x19D0 ~ 0x19FF */
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
