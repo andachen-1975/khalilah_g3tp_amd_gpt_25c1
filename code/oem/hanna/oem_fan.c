@@ -727,7 +727,7 @@ void InitThermalTable1(void)
 	switch (u8Board_Id)
 	{
 	case ARL_H_GN22_100W:
-		u8Fan1_ExcepLv = 0;
+		u8Fan1_ExcepLv = 4;
 		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 54 * 100 = 5400 */
 		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_G3U;	/* set Fan 1 Max RPM = 54 * 100 = 5400 */
 		/* if DIS sku!!
@@ -895,7 +895,7 @@ void InitThermalTable2(void)
 	switch (u8Board_Id)
 	{
 	case ARL_H_GN22_100W:
-		u8Fan2_ExcepLv = 0;
+		u8Fan2_ExcepLv = 4;
 #if (HP_GAMING_MODEL)
 
 		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)

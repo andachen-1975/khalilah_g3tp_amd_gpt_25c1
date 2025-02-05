@@ -166,18 +166,18 @@ UINT16 SetupHwVcLimit(void)
 			break;
 		
 		case RPL_HR_GN22_145W:
-			/* define 105C to assert alarm */
-			u16hw_vc_limit = 0x00B8;
+			/* define 100C to assert alarm */
+			u16hw_vc_limit = 0x0117;
 			break;
 		
 		case RPL_HXR_GN22_145W:
-			/* define 105C to assert alarm */
-			u16hw_vc_limit = 0x00B8;
+			/* define 100C to assert alarm */
+			u16hw_vc_limit = 0x0117;
 			break;
 		
 		default:
-			/* define 105C to assert alarm */
-			u16hw_vc_limit = 0x00B8;
+			/* define 100C to assert alarm */
+			u16hw_vc_limit = 0x0117;
 			break;
 		}
 	}
@@ -217,18 +217,18 @@ UINT16 SetupHwVcLimitFactory(void)
 		break;
 
 	case RPL_HR_GN22_145W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 
 	case RPL_HXR_GN22_145W:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 
 	default:
-		/* define 105C to assert alarm */
-		u16hw_vc_limit = 0x00B8;
+		/* define 125C to assert alarm */
+		u16hw_vc_limit = 0x00A0;
 		break;
 	}
 
