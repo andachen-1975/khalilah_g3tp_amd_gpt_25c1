@@ -4490,11 +4490,11 @@ typedef struct Test_Mode_S
 
 /* Free 0x1390 ~ 0x13FF */
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 14 (0008:1400 ~ 0008:14FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 14 (0008:1400 ~ 0008:14FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* ### 0x1400 ~ 0x14FF ###
  * uI2C_Ch_Data_Buf Location OEMRAM14+0x00 - OEMRAM14+0xFF
  */
@@ -4505,26 +4505,26 @@ typedef struct _I2C_CH_DATA_BUF
 	UINT8   u8I2C_OneShot_Wr_Buf[64];	/* [0xBF:0x80] - */
 	UINT8   u8I2C_OneShot_Rd_Buf[64];	/* [0xFF:0xC0] - */
 } U_I2C_CH_DATA_BUF;
-#define uI2C_Ch_Data_Buf        	(*((U_I2C_CH_DATA_BUF *)(OEMRAM14+0x00)))
+#define uI2C_Ch_Data_Buf			(*((U_I2C_CH_DATA_BUF *)(OEMRAM14+0x00)))
 #define I2C_CENTER_WR_BUFFER		uI2C_Ch_Data_Buf.u8I2C_Center_Wr_Buf
 #define I2C_CENTER_RD_BUFFER		uI2C_Ch_Data_Buf.u8I2C_Center_Rd_Buf
-#define I2C_WR_BUFFER           	uI2C_Ch_Data_Buf.u8I2C_OneShot_Wr_Buf
-#define I2C_RD_BUFFER           	uI2C_Ch_Data_Buf.u8I2C_OneShot_Rd_Buf
+#define I2C_WR_BUFFER				uI2C_Ch_Data_Buf.u8I2C_OneShot_Wr_Buf
+#define I2C_RD_BUFFER				uI2C_Ch_Data_Buf.u8I2C_OneShot_Rd_Buf
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 15 (0008:1500 ~ 0008:15FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
-/* ### 1500 ~ 0x15FF
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 15 (0008:1500 ~ 0008:15FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* ### 0x1500 ~ 0x15FF ###
  * Ram_Debug_Buffer Location OEMRAM15+0x00 - OEMRAM15+0xEF
  */
 typedef struct _RAM_DBG_Data
 {
 	UINT8   u8Ram_Buf[255];			/* [0xFF:0x00] - */
 } U_RAM_DBG_Data;
-#define uRam_Debug_Data         	(*((U_RAM_DBG_Data *)(OEMRAM15+0x00)))
-#define DEBUG_RAM            		uRam_Debug_Data.u8Ram_Buf
+#define uRam_Debug_Data				(*((U_RAM_DBG_Data *)(OEMRAM15+0x00)))
+#define DEBUG_RAM					uRam_Debug_Data.u8Ram_Buf
 #define u8Debug_Ram_Index			ECMEM_U8(OEMRAM15+0xFF)
 
 /*****************************************************************************/
@@ -4540,8 +4540,8 @@ typedef struct _SPI_Data
 {
 	UINT8   u8Data_Buf[256];		/* [0xFF:0x00] - */
 } U_SPI_Data;
-#define uSPI_Data               	(*((U_SPI_Data *)(OEMRAM16+0x00)))
-#define SPIBuffer     				uSPI_Data.u8Data_Buf
+#define uSPI_Data					(*((U_SPI_Data *)(OEMRAM16+0x00)))
+#define SPIBuffer					uSPI_Data.u8Data_Buf
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
