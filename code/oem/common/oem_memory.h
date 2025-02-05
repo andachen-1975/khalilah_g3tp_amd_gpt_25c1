@@ -3992,11 +3992,11 @@ typedef struct _Wakeup_Reason
 #define WakeUpReason_Array			u_WakeUpReason_Array.u8Wake_Readon_Buf
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 10 (0008:1000 ~ 0008:10FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 10 (0008:1000 ~ 0008:10FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
 #if (TYPEC_PD_TYPE & TI_PD)
 
@@ -4050,12 +4050,13 @@ typedef struct _PD_FW_VER
 #define asPDCntS					((T_PD_RETRY_*)(OEMRAM10+0x1A))
 /* [0x1D:0x1A] - asPDCntS[0] */
 /* [0x21:0x1E] - asPDCntS[1] */
+/* Free 0x1022 ~ 0x102F */
 
 typedef struct _PD_Cmd_Data
 {
 	UINT8   u8Int_Rd_Buf[16];		/* [0x3F:0x30] - */
 	UINT8   u8UCSI_PDOs_Buf[32];	/* [0x5F:0x40] - */
-	UINT8   u8ALT_GetBuf[32];		/* [0x7F:0650] - */
+	UINT8   u8ALT_GetBuf[32];		/* [0x7F:0x60] - */
 	UINT8   u8SVID[16];				/* [0x8F:0x80] - */
 	UINT8   u8SMID[32];				/* [0xAF:0x90] - */
 	UINT8   u8ALT_Data[32];			/* [0xCF:0xB0] - */
@@ -4068,15 +4069,16 @@ typedef struct _PD_Cmd_Data
 #define SAVE_MID					uPD_Cmd_Data.u8SMID
 #define ALT_DAT_RET					uPD_Cmd_Data.u8ALT_Data
 /* Free 0x10D0 ~ 0x10FF */
+
 #endif /* (TYPEC_PD_TYPE & TI_PD) */
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 11 (0008:1100 ~ 0008:11FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
-/* ### 0x1100:0x1183 ###
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 11 (0008:1100 ~ 0008:11FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* ### 0x1100 ~ 0x1183 ###
  * PD SMBUS Data Buffer Variable Location
  */
 typedef struct _PD_I2C_DATA_BUF
@@ -4096,60 +4098,54 @@ typedef struct _PD_I2C_DATA_BUF
 #define PD_I2C_Read_Buffer     		uPD_I2C_Data.u8Read_Buf
 #define PD_I2C_Write_Buffer     	uPD_I2C_Data.u8Write_Buf
 
-//#define u8DTTStatus				ECMEM_U8(OEMRAM11+0x85)
-#define u8DTTStatusBack			ECMEM_U8(OEMRAM11+0x84)
-#define u8DFTP_AliveTimer		ECMEM_U8(OEMRAM11+0x85)
-/* Free 0x1185 ~ 0x1187 */
+#define u8DTTStatusBack				ECMEM_U8(OEMRAM11+0x84)
+#define u8DFTP_AliveTimer			ECMEM_U8(OEMRAM11+0x85)
+/* Free 0x1186 ~ 0x1187 */
 
-/* ### 0x1188:0x11AF ###
- * IO Expender Location
+/* ### 0x1188:0x118F ###
+ * IO Expender (IT8013) Location
  */
-//#if (IO8013_SUPPORT)
-#define u8IO_GPIO_Get_Reg0      ECMEM_U8(OEMRAM11+0x88)
-//#define IO_IAP_BOOT_STATUS_ON   BIT0
-//#define IO_ISP_BOOT_CTRL_ON	  BIT3
+#define u8IO_GPIO_Get_Reg0			ECMEM_U8(OEMRAM11+0x88)
+//#define IO_IAP_BOOT_STATUS_ON		BIT0
+//#define IO_ISP_BOOT_CTRL_ON		BIT3
+#define u8IO_GPIO_Get_Reg1			ECMEM_U8(OEMRAM11+0x89)
+//#define IO_TP_LED_ON				BIT0
+//#define IO_PWM_OUT_EN				BIT2
+//#define IO_PANEL_RST_ON			BIT3
+//#define IO_KB_GPO1_ON				BIT4
+//#define IO_MCU_RST_ON				BIT5
+#define u8IO_GPIO_Set_Reg0			ECMEM_U8(OEMRAM11+0x8A)
+//#define IO_IAP_BOOT_STATUS_ON   	BIT0
+//#define IO_ISP_BOOT_CTRL_ON     	BIT3
+#define u8IO_GPIO_Set_Reg1			ECMEM_U8(OEMRAM11+0x8B)
+//#define IO_TP_LED_ON				BIT0
+//#define IO_PWM_OUT_EN				BIT2
+//#define IO_PANEL_RST_ON			BIT3
+//#define IO_KB_GPO1_ON				BIT4
+//#define IO_MCU_RST_ON				BIT5
+#define u8GPI_Pin_Status			ECMEM_U8(OEMRAM11+0x8C)
+#define GPI0_WWAN_DET				BIT0
+#define GPI5_DISABLE_KB				BIT5
+#define u8GPO_Pin_Status			ECMEM_U8(OEMRAM11+0x8D)
+#define GPO1_WWAN_PWR_OFF			BIT1
+#define GPO2_ISH_PWR_OFF			BIT2
+#define GPO3_TP_DISABLE				BIT3
+#define GPO4_CAPSLED				BIT4
+#define GPO6_TS_OFF					BIT6
+#define GPO7_TS_RST					BIT7
+#define u8GPO_Pin_Status_Mirror		ECMEM_U8(OEMRAM11+0x8E)
+#define u8IO_DBG					ECMEM_U8(OEMRAM11+0x8F)
 
-#define u8IO_GPIO_Get_Reg1      ECMEM_U8(OEMRAM11+0x89)
-//#define IO_TP_LED_ON			  BIT0
-//#define IO_PWM_OUT_EN 		  BIT2
-//#define IO_PANEL_RST_ON		  BIT3
-//#define IO_KB_GPO1_ON 		  BIT4
-//#define IO_MCU_RST_ON 		  BIT5
-
-#define u8IO_GPIO_Set_Reg0      ECMEM_U8(OEMRAM11+0x8A)
-//#define IO_IAP_BOOT_STATUS_ON   BIT0
-//#define IO_ISP_BOOT_CTRL_ON     BIT3
-
-#define u8IO_GPIO_Set_Reg1      ECMEM_U8(OEMRAM11+0x8B)
-//#define IO_TP_LED_ON            BIT0
-//#define IO_PWM_OUT_EN           BIT2
-//#define IO_PANEL_RST_ON         BIT3
-//#define IO_KB_GPO1_ON           BIT4
-//#define IO_MCU_RST_ON           BIT5
-
-#define u8GPI_Pin_Status        ECMEM_U8(OEMRAM11+0x8C)
-#define GPI0_WWAN_DET           BIT0
-#define GPI5_DISABLE_KB         BIT5
-
-#define u8GPO_Pin_Status        ECMEM_U8(OEMRAM11+0x8D)
-#define GPO1_WWAN_PWR_OFF       BIT1
-#define GPO2_ISH_PWR_OFF        BIT2
-#define GPO3_TP_DISABLE         BIT3
-#define GPO4_CAPSLED            BIT4
-#define GPO6_TS_OFF             BIT6
-#define GPO7_TS_RST             BIT7
-
-#define u8GPO_Pin_Status_Mirror ECMEM_U8(OEMRAM11+0x8E)
-#define u8IO_DBG                ECMEM_U8(OEMRAM11+0x8F)
-//#endif // IO8013_SUPPORT
-
+/* ### 0x1190:0x11AF ###
+ * IO Expender (IT830x) Location
+ */
 typedef struct _IO_Debounce_Buf
 {
-	UINT8	u8Debounce_Cnt[16]; 	/* [0x90:0x9F] - */
+	UINT8	u8Debounce_Cnt[16]; 	/* [0x9F:0x90] - */
 } U_IO_Debounce_Buf;
-
 #define uIO_Debounce_Buf            (*((U_IO_Debounce_Buf * )(OEMRAM11+0x90)))
 #define IO_DebounceCnt				uIO_Debounce_Buf.u8Debounce_Cnt
+
 #define u8IO_Status                 ECMEM_U8(OEMRAM11+0xA0)
 #define IO_InitOK                   BIT0
 #define IO_InitFail                 BIT1
@@ -4191,23 +4187,19 @@ typedef struct _CPU_TEMP_DATA
 #define uCPU_Temp_Data          	(*((U_CPU_TEMP_DATA *)(OEMRAM11+0xB5)))
 #define CPU_8S_Temp_Data_Buf		uCPU_Temp_Data.CPU_8S_TempBuf
 #define u8Core2_Temp_Index      	ECMEM_U8(OEMRAM11+0xC8)  /* The index of cpu core2 offset */
-//#define u8CPU_Temp_PL1_Time	    ECMEM_U8(OEMRAM11+0xC9)
+/* Free 0x11C9 */
 #define u16DPT_Off_Time				ECMEM_U16(OEMRAM11+0xCA)
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _GPU_Data
 {
 	UINT8 u8Data_Buf[4];        	/* [0xCF:0xCC] - data_Buff[4] : GPU data */
 } U_GPU_Data;
 #define uGPU_Data               	(*((U_GPU_Data *)(OEMRAM11+0xCC)))
 #define	GPU_Dx_Data_Buf				uGPU_Data.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define F_PECI_OCP_Index        	0
 #define F_Thermistor_Index 			1
 #define F_ACDC_Index           		2
 #define F_GPU_Temp_Index        	3
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
 
 #define u8GPU_Dx_Delay_Time     	ECMEM_U8(OEMRAM11+0xD0)
 #define u8GPU_PwrDebounce_Trigger	ECMEM_U8(OEMRAM11+0xD1)
@@ -4218,36 +4210,30 @@ typedef struct _GPU_Data
 #define u8GPU_Temp_FailCount    	ECMEM_U8(OEMRAM11+0xD7)
 #define u16GPU_Pwr_QEvent_Time  	ECMEM_U16(OEMRAM11+0xD8)
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _GPU_AVG_Temp_Data
 {
 	UINT8   u8Data_Buf[4];         	/* [0xDD:0xDA] - */
 } U_GPU_AVG_Temp_Data;
 #define uGPU_AVG_Temp_Data      	(*((U_GPU_AVG_Temp_Data *)(OEMRAM11+0xDA)))
 #define GPU_Temp_Buf            	uGPU_AVG_Temp_Data.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 /* Free 0x11DE ~ 0x11DF */
 
-#define u16Throttle_Off_Time    	ECMEM_U16(OEMRAM11+0xE0)
+#define u16Throttle_Off_Time		ECMEM_U16(OEMRAM11+0xE0)
 #define	u8Throttle_On_Time			ECMEM_U8(OEMRAM11+0xE2)
-#define u8DC_Prochot_Time       	ECMEM_U8(OEMRAM11+0xE3)
-#define u16Sys_Hot_Time		    	ECMEM_U16(OEMRAM11+0xE4)
-#define u8thm_Skip_Time         	ECMEM_U8(OEMRAM11+0xE6)
-#define u8Thmister_Hot_Time         ECMEM_U8(OEMRAM11+0xE7)
-#define	u8Thmister_Hot_Cnt	    	ECMEM_U8(OEMRAM11+0xE8)
+#define u8DC_Prochot_Time			ECMEM_U8(OEMRAM11+0xE3)
+#define u16Sys_Hot_Time				ECMEM_U16(OEMRAM11+0xE4)
+#define u8thm_Skip_Time				ECMEM_U8(OEMRAM11+0xE6)
+#define u8Thmister_Hot_Time			ECMEM_U8(OEMRAM11+0xE7)
+#define	u8Thmister_Hot_Cnt			ECMEM_U8(OEMRAM11+0xE8)
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
-#define u8CPU_Prochot_Count	    	ECMEM_U8(OEMRAM11+0xEA)
+#define u8CPU_Prochot_Count			ECMEM_U8(OEMRAM11+0xEA)
 #define u8NV_data					ECMEM_U8(OEMRAM11+0xEB)
 /* Free 0x11EC ~ 0x11EF */
-//#define u8Thermister_PL1_Time	    ECMEM_U8(OEMRAM11+0xEA)
-//#define SysThermalErrCnt			ECMEM_U8(OEMRAM11+0x63)
-//#define u8HotS4_Dbg				ECMEM_U8(OEMRAM11+0xBD)
-//#define u8CPU_Hot_Off_Time       ECMEM_U8(OEMRAM11+0xE4)
 
-#define u8LDO_Off_Delay_Time   		ECMEM_U8(OEMRAM11+0xF0)
+#define u8LDO_Off_Delay_Time		ECMEM_U8(OEMRAM11+0xF0)
 #define	u8MCPP_WA_Time1				ECMEM_U8(OEMRAM11+0xF1)
 #define	u8MCPP_WA_Time2				ECMEM_U8(OEMRAM11+0xF2)
-#define	u8MCPP_TimeOut_Time	    	ECMEM_U8(OEMRAM11+0xF3)
+#define	u8MCPP_TimeOut_Time			ECMEM_U8(OEMRAM11+0xF3)
 #define	u8Check_Resume_Ren1			ECMEM_U8(OEMRAM11+0xF4)
 #define	u8Check_Resume_Ren2			ECMEM_U8(OEMRAM11+0xF5)
 #define	u8Check_Resume_Ren3			ECMEM_U8(OEMRAM11+0xF6)
@@ -4256,9 +4242,9 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8S3_Resume_WA3				ECMEM_U8(OEMRAM11+0xF9)
 /* Free 0x11FA */
 #define u8SHDN_Code_Index			ECMEM_U8(OEMRAM11+0xFB) 	/* Next Shdn cause position index */
-#define	bTemp1        				ECMEM_U8(OEMRAM11+0xFC)
-#define	bTemp2        				ECMEM_U8(OEMRAM11+0xFD)
-#define wTemp1                		ECMEM_U16(OEMRAM11+0xFE)
+#define	bTemp1						ECMEM_U8(OEMRAM11+0xFC)
+#define	bTemp2						ECMEM_U8(OEMRAM11+0xFD)
+#define wTemp1						ECMEM_U16(OEMRAM11+0xFE)
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -4362,7 +4348,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define CenterBufLock				BIT7
 /* Free 0x128C ~ 0x128F */
 
-/* ### 0x1290-0x129F ###
+/* ### 0x1290 ~ 0x129F ###
  * for SMBus utility
  */
 #define u8EC_SMBusFlag1				ECMEM_U8(OEMRAM12+0x90)
@@ -4553,7 +4539,7 @@ typedef struct _SPI_Data
 /* OEM RAM 17 (0008:1700 ~ 0008:17FF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-/* ### 0x1700 ~ 0x0178F ###
+/* ### 0x1700 ~ 0x178F ###
  * Fan Error Log Location
  */
 typedef struct _FAN_ERROR_LOG
@@ -4725,7 +4711,7 @@ typedef struct _UART_Data_Buffer
 /* OEM RAM 1D (0008:1D00 ~ 0008:1DFF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-/* ### 0x1C00 ~ 0x1DFF
+/* ### 0x1C00 ~ 0x1DFF ###
  * uMsg_Info Location OEMRAM1C+0x00 - OEMRAM1D+0xFF
  */
 typedef struct _MSG_INFO
