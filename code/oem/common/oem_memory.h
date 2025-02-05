@@ -4260,21 +4260,20 @@ typedef struct _GPU_AVG_Temp_Data
 #define	bTemp2        				ECMEM_U8(OEMRAM11+0xFD)
 #define wTemp1                		ECMEM_U16(OEMRAM11+0xFE)
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 12 (0008:1200 ~ 0008:12FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 12 (0008:1200 ~ 0008:12FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* SMBUS Control Flag Variable location on 1200 - 127F
  * Support 8 chanel of  SMBUS
  */
-
 #define u8SMBus1_InUsing        	ECMEM_U8(OEMRAM12+0x00)
 #define u8SMBus2_InUsing        	ECMEM_U8(OEMRAM12+0x01)
 #define u8SMBus3_InUsing        	ECMEM_U8(OEMRAM12+0x02)
 #define u8SMBus4_InUsing        	ECMEM_U8(OEMRAM12+0x03)
 #define u8SMBus5_InUsing       		ECMEM_U8(OEMRAM12+0x04)
-/* Free 0x1204 ~ 0x1207 */
+/* Free 0x1205 ~ 0x1207 */
 
 #define u8SMBus1_Index          	ECMEM_U8(OEMRAM12+0x08)
 #define u8SMBus2_Index          	ECMEM_U8(OEMRAM12+0x09)
@@ -4302,7 +4301,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8Service_SMBus3        	ECMEM_U8(OEMRAM12+0x22)
 #define u8Service_SMBus4        	ECMEM_U8(OEMRAM12+0x23)
 #define u8Service_SMBus5	    	ECMEM_U8(OEMRAM12+0x24)
-/* Free 0x1220 ~ 0x1227 */
+/* Free 0x1225 ~ 0x1227 */
 
 #define u8I2C1_Wr_Len           	ECMEM_U8(OEMRAM12+0x28)
 #define u8I2C2_Wr_Len           	ECMEM_U8(OEMRAM12+0x29)
@@ -4318,12 +4317,14 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8I2C5_Rd_Len           	ECMEM_U8(OEMRAM12+0x34)
 /* Free 0x1235 ~ 0x1237 */
 
+/* Free 0x1238 ~ 0x123F */
+
 #define SMBus1_BlockPtr				ECMEM_PPU8(OEMRAM12+0x40)
 #define SMBus2_BlockPtr				ECMEM_PPU8(OEMRAM12+0x44)
 #define SMBus3_BlockPtr				ECMEM_PPU8(OEMRAM12+0x48)
 #define SMBus4_BlockPtr				ECMEM_PPU8(OEMRAM12+0x4C)
 #define SMBus5_BlockPtr				ECMEM_PPU8(OEMRAM12+0x50)
-/* Free 0x1254 ~ 0x126F */
+/* Free 0x1254 ~ 0x125F */
 
 #define SMBus1_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x60)
 #define SMBus2_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x64)
@@ -4377,7 +4378,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define DB_WW   BIT5
 #define DB_RBB  BIT6
 #define DB_WBB  BIT7
-/* Free 0x1294 ~ 0x1297 */
+/* Free 0x1295 ~ 0x1297 */
 
 #define u8EC_SMBusAddr				ECMEM_U8(OEMRAM12+0x98)
 #define u8EC_SMBusCmd				ECMEM_U8(OEMRAM12+0x99)
@@ -4393,15 +4394,16 @@ typedef struct _EC_SMBus
 } U_EC_SMBus;
 #define uEC_SMBus               	(*((U_EC_SMBus *)(OEMRAM12+0xA0)))
 #define DB_SMBusData				uEC_SMBus.u8Data_Buf
-/* Free 0x12C0 ~ 0x12FF */
+/* Free 0x12C0 ~ 0x12EE */
+
 #define uServiceIdx					ECMEM_U8(OEMRAM12+0xEF)
 #define uServiceDbg               	SD_Ptr_uchar_8(OEMRAM12+0xF0)
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 13 (0008:1300 ~ 0008:13FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 13 (0008:1300 ~ 0008:13FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 #define	LED_Driver					ECMEM_U8(OEMRAM13+0x00)
 #define TLC59116_INIT       		BIT0
 #define TLC59116_STOP       		BIT1
@@ -4427,14 +4429,16 @@ typedef struct _EC_SMBus
 
 typedef struct _ColorZone
 {
-	UINT8   u8ColorZoneBuf[12];		/* [0x1C:0x10] - */
+	UINT8   u8ColorZoneBuf[12];		/* [0x1B:0x10] - */
 } U_ColorZone;
 #define uColorZone            		(*((U_ColorZone *)(OEMRAM13+0x10)))
 #define ColorZone					uColorZone.u8ColorZoneBuf
-/* Free 0x131D ~ 0x131F */
+/* Free 0x131C ~ 0x131F */
+
 #define uPatchColorZone            	(*((U_ColorZone *)(OEMRAM13+0x20)))
 #define PatchColorZone				uPatchColorZone.u8ColorZoneBuf
-/* Free 0x132D ~ 0x132F */
+/* Free 0x132C ~ 0x132F */
+
 /* Free 0x1330 ~ 0x135F */
 
 /* ### 0x1360 ~ 0x1387 ###
@@ -4452,9 +4456,11 @@ typedef struct _Animation_Data
 
 #define uLEDSpecialBuf				(*((U_Animation_Data *)(OEMRAM13+0x60)))
 #define LEDSpecialBuf				uLEDSpecialBuf.Zone
+/* Free 0x136C ~ 0x136F */
 
 #define uLEDSpecialTargetBuf		(*((U_Animation_Data *)(OEMRAM13+0x70)))
 #define LEDSpecialTargetBuf			uLEDSpecialTargetBuf.Zone
+/* Free 0x137C ~ 0x137F */
 
 #define u8LEDSpecialMode			ECMEM_U8(OEMRAM13+0x80)
 #define LedPwrOn_Animation			BIT0
@@ -4465,7 +4471,6 @@ typedef struct _Animation_Data
 #define u8LEDSpecialModeStep		ECMEM_U8(OEMRAM13+0x83)
 #define u8LEDSpecialModeTableSize	ECMEM_U8(OEMRAM13+0x84)
 #define u8LEDSpecialModeRunCnt		ECMEM_U8(OEMRAM13+0x85)
-
 /* Free 0x1386 ~ 0x1387 */
 
 /* ### 0x1388 ~ 0x138F ###
