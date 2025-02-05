@@ -4526,67 +4526,60 @@ typedef struct _RAM_DBG_Data
 #define DEBUG_RAM            		uRam_Debug_Data.u8Ram_Buf
 #define u8Debug_Ram_Index			ECMEM_U8(OEMRAM15+0xFF)
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 16 (0008:1600 ~ 0008:16FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 16 (0008:1600 ~ 0008:16FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* ### 0x1600 ~ 0x16FF ###
  * SPIBuffer Location OEMRAM16+0x00 - OEMRAM16+0xFF
  * SPIBuffer[256]  256 bytes SPI read/write buffer
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _SPI_Data
 {
 	UINT8   u8Data_Buf[256];		/* [0xFF:0x00] - */
 } U_SPI_Data;
 #define uSPI_Data               	(*((U_SPI_Data *)(OEMRAM16+0x00)))
 #define SPIBuffer     				uSPI_Data.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 17 (0008:1700 ~ 0008:17FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 17 (0008:1700 ~ 0008:17FF)                                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* ### 0x1700 ~ 0x0178F ###
- * uFan_Error_Log Location
+ * Fan Error Log Location
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _FAN_ERROR_LOG
 {
 	UINT8   u8Fan_Sts_Log[16];		/* [0x0F:0x00] - */
-	UINT16  u16Fan1_Tach_Set[16];	/* [0x1F:0x10] - */
-	UINT16  u16Fan1_Tach_Get[16];	/* [0x2F:0x20] - */
-	UINT16  u16Fan2_Tach_Set[16];	/* [0x3F:0x30] - */
-	UINT16  u16Fan2_Tach_Get[16];	/* [0x4F:0x40] - */
+	UINT16  u16Fan1_Tach_Set[16];	/* [0x2F:0x10] - */
+	UINT16  u16Fan1_Tach_Get[16];	/* [0x4F:0x30] - */
+	UINT16  u16Fan2_Tach_Set[16];	/* [0x6F:0x50] - */
+	UINT16  u16Fan2_Tach_Get[16];	/* [0x8F:0x70] - */
 } U_FAN_ERROR_LOG;
-#define uFan_Error_Log          (*((U_FAN_ERROR_LOG *)(OEMRAM17+0x00)))
-#define FanStatusLog			uFan_Error_Log.u8Fan_Sts_Log
-#define Fan1TachSet				uFan_Error_Log.u16Fan1_Tach_Set
-#define Fan1TachRead			uFan_Error_Log.u16Fan1_Tach_Get
-#define Fan2TachSet				uFan_Error_Log.u16Fan2_Tach_Set
-#define Fan2TachRead			uFan_Error_Log.u16Fan2_Tach_Get
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define uFan_Error_Log				(*((U_FAN_ERROR_LOG *)(OEMRAM17+0x00)))
+#define FanStatusLog				uFan_Error_Log.u8Fan_Sts_Log
+#define Fan1TachSet					uFan_Error_Log.u16Fan1_Tach_Set
+#define Fan1TachRead				uFan_Error_Log.u16Fan1_Tach_Get
+#define Fan2TachSet					uFan_Error_Log.u16Fan2_Tach_Set
+#define Fan2TachRead				uFan_Error_Log.u16Fan2_Tach_Get
 
 #if (IEC62368_S4_SUPPORT)
-	#define	u8StillFan_ErrorCount	ECMEM_U8(OEMRAM17+0x50)
+	#define	u8StillFan_ErrorCount	ECMEM_U8(OEMRAM17+0x90)
 	#define StillFanErrorCNT_MAX	180
 #endif
-
-/* Free 0x1752 ~ 0x179F */
+/* Free 0x1791 ~ 0x179F */
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
 #if (TYPEC_PD_TYPE & TI_PD)
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
-
 #if (HP_PD_UCSI_MSG_SUPPORT)
 	#define pd_battery_delay_count		ECMEM_U16(OEMRAM17+0xA2)
 	#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA4)
-	#define pd_battery_update_done      ECMEM_U8(OEMRAM17+0xA6)
+	#define pd_battery_update_done		ECMEM_U8(OEMRAM17+0xA6)
 #endif
-
 /* Free 0x17A7 ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
@@ -4598,24 +4591,19 @@ typedef struct _TiPDMisc_Data
 	UINT8 u8TI_SetPwrRdy_Dbg[2];        /* [0xB9:0xB8] - TI_SetPwrRdy_Dbg[2]	*/
 } U_TiPDMisc_Data;
 #define uTiPDMisc_Data              (*((U_TiPDMisc_Data *)(OEMRAM17+0xB0)))
-
 #define TI_SRDY_Retry_Cnt           uTiPDMisc_Data.u8TI_SRDY_Retry_Cnt		/* PD_SRDY_Retry */
 #define Default_SDRY_Retry_Cnt		5
-
 #define TI_SRDY_Retry_Delay         uTiPDMisc_Data.u8TI_SRDY_Retry_Delay	/* PD_SRDY_Wait_Cnt */
 #define TI_PS_Rdy_En_Dly            uTiPDMisc_Data.u8TI_PS_Rdy_En_Dly		/* ti_ps_rdy_wait */
 #define TI_PS_Rdy_To_Set_Path_Dly	5		/* Delay 50ms */
 #define TI_SetPwrRdy_WA             uTiPDMisc_Data.u8TI_SetPwrRdy_WA		/* ti_set_pwr_ready_wa */
 #define TI_ReConnect_Retry          1
 #define TI_SetPwrRdy_Dbg            uTiPDMisc_Data.u8TI_SetPwrRdy_Dbg		/* ti_set_pwr_ready_debug_log */
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
-
-
 #endif /* (TYPEC_PD_TYPE & TI_PD) */
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
-/* Free 0x17F8 ~ 0x17FF */
+/* Free 0x17BA ~ 0x17BF */
+
+/* Free 0x17C0 ~ 0x17FF */
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
