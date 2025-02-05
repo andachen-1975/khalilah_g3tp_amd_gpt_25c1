@@ -334,4 +334,4 @@ $(OBJ_PATH)/crt0.o:code\riscv\boot\crt0.s $(subst $(space),/*.h ,$(all_includes)
 		$(CC) $(CDirectives) $(ITE_DEFS) $(CFLAGS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\crt0.o code\riscv\boot\crt0.S
 
 $(OBJ_PATH)/os_cpu_a.o:code\riscv\boot\os_cpu_a.s $(All_Include)
-		$(CC) $(CDirectives) $(ITE_DEFS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\os_cpu_a.o code\riscv\boot\os_cpu_a.S
+		$(CC) $(CDirectives) $(ITE_DEFS) $(CFLAGS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\os_cpu_a.o code\riscv\boot\os_cpu_a.S

@@ -95,6 +95,18 @@ void init_get_board_hwid(void)
 	}
 
 #endif
+	u8PMIC_MPS_Id = 1;
+
+	switch (u8Board_Id)
+	{
+	case KRK_STX_CPU_TI_PD_GN22 :
+		u8PMIC_MPS_Id = 2;
+		break;
+	}
+
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	u8PMIC_MPS_Id = 0;
+#endif
 }
 
 /*
@@ -145,7 +157,8 @@ UINT8 GetStmLimitIndex(void)
 	case NV_GN21_X2:
 		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case performance_mode:
+		case extreme_mode :
+		case performance_mode :
 			u8apu_stm_limit_index= 2*2+2;
 			break;
 
@@ -159,7 +172,8 @@ UINT8 GetStmLimitIndex(void)
 	case NV_GN20_P0_R_K2:
 		switch (u8THERMAL_MODE & 0x0F)
 		{
-		case performance_mode:
+		case extreme_mode :
+		case performance_mode :
 			u8apu_stm_limit_index= 2*1+2;
 			break;
 
