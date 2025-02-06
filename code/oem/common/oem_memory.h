@@ -2895,18 +2895,17 @@ typedef struct _PDT_Data
 #define u8PwrSourceDebounce			ECMEM_U8(OEMRAMB+0xF8)
 /* Free 0x0BF9 ~ 0x0BFF */
 
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM C (0008:0C00 ~ 0008:0CFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
-#define u8Barrel_Volt_H			ECMEM_U8(OEMRAMC+0x49)  /* (app) Barrel Voltage (unit is 50mV) */
-#define u8Barrel_Volt_L			ECMEM_U8(OEMRAMC+0x4A)
-#define u8Barrel_Curr_H		    ECMEM_U8(OEMRAMC+0x4B)  /* (app) Barrel Current (unit is 10mA) */
-#define u8Barrel_Curr_L		    ECMEM_U8(OEMRAMC+0x4C)
-#define u8Barrel_Watt_H			ECMEM_U8(OEMRAMC+0x4D)  /* (app) Barrel Watt (unit is 0.5W) */
-#define u8Barrel_Watt_L			ECMEM_U8(OEMRAMC+0x4E)
-
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM C (0008:0C00 ~ 0008:0CFF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+#define u8Barrel_Volt_H				ECMEM_U8(OEMRAMC+0x49)  /* (app) Barrel Voltage (unit is 50mV) */
+#define u8Barrel_Volt_L				ECMEM_U8(OEMRAMC+0x4A)
+#define u8Barrel_Curr_H				ECMEM_U8(OEMRAMC+0x4B)  /* (app) Barrel Current (unit is 10mA) */
+#define u8Barrel_Curr_L				ECMEM_U8(OEMRAMC+0x4C)
+#define u8Barrel_Watt_H				ECMEM_U8(OEMRAMC+0x4D)  /* (app) Barrel Watt (unit is 0.5W) */
+#define u8Barrel_Watt_L				ECMEM_U8(OEMRAMC+0x4E)
 
 #if (!TYPEC_PD_SUPPORT)
 /*
@@ -2935,7 +2934,6 @@ typedef struct _PD_Version
 //#define u16Barrel_Watt			ECMEM_U16(OEMRAMC+0x60)
 
 #elif ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
-
 #if (TYPEC_PD_TYPE & RTK_PD)
 /* ### 0x0C00 ~ 0x0C0F
  * RTK PD Control Flag
@@ -2946,9 +2944,9 @@ typedef struct _PD_Version
 #define u8RtkPD_FW_Ready			ECMEM_U8(OEMRAMC+0x03)
 #define u8RtkPD_Port_Cfg			ECMEM_U8(OEMRAMC+0x04)
 #define Rtk_Set_Port_Sink			BIT0
-#define rt_set_port2_sink			BIT1	// for port 2
+#define rt_set_port2_sink			BIT1	/* for port 2 */
 #define Rtk_Set_Port_New_Sink		BIT4
-#define rt_set_port2_now_sink		BIT5	// for port 2
+#define rt_set_port2_now_sink		BIT5	/* for port 2 */
 
 #define u8RtkPD_Port_cfg_Dbg_USB_Mode    ECMEM_U8(OEMRAMC+0x05)
 
@@ -2959,9 +2957,8 @@ typedef struct _PD_INT_STS
 #define uPD_Int_Sts             	(*((U_PD_INT_STS *)(OEMRAMC+0x06)))
 #define RT_INT_STATUS_MASK			uPD_Int_Sts.u8Data_Buf
 
-#define u8RtkPDO_Index				ECMEM_PU8(OEMRAMC+0x0A)
+#define u8RtkPDO_Index				ECMEM_PU8(OEMRAMC+0x0A)	/* [0x0B:0x0A] */
 #define u8RtkPD_Message_Len			ECMEM_U8(OEMRAMC+0x0C)
-
 #define u8RtkPD_Port_Int			ECMEM_U8(OEMRAMC+0x0D)
 //#define F_Rtk_Int_P0	        	BIT0
 //#define F_Rtk_Int_P1	        	BIT1
@@ -2974,26 +2971,24 @@ typedef struct _PD_INT_STS
 #else
 	/* Free 0x0C0F */
 #endif
-
 #endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
 
 #if (TYPEC_PD_TYPE & IFX_PD)
 	/* ### 0x0C10 ~ 0x0C1F
 	* CCG PD Control Flag
 	*/
-	#define u8IfxPD_FW1_Ver0			ECMEM_U8(OEMRAMC+0x10)
-	#define u8IfxPD_FW1_Comma			ECMEM_U8(OEMRAMC+0x11)
-	#define u8IfxPD_FW1_Ver1			ECMEM_U8(OEMRAMC+0x12)
-	#define IfxPD_Mem_Reserved1			ECMEM_PU8(OEMRAMC+0x13)	/* IfxPD_Mem_Reserved1[13] */
-	/* Free 0x0C14 - 0x0C1F */
+	#define u8IfxPD_FW1_Ver0		ECMEM_U8(OEMRAMC+0x10)
+	#define u8IfxPD_FW1_Comma		ECMEM_U8(OEMRAMC+0x11)
+	#define u8IfxPD_FW1_Ver1		ECMEM_U8(OEMRAMC+0x12)
+	#define IfxPD_Mem_Reserved1		ECMEM_PU8(OEMRAMC+0x13)	/* [0x1F:0x13] - IfxPD_Mem_Reserved1[13] */
 #endif /* end of (TYPEC_PD_TYPE & IFX_PD) */
 
 #if (HP_ALT_MODE_SUPPORT)
+/* ### 0x0C20 ~ 0x0C3F
+ * CCG/RTK/TI PD Alt Mode Control Flag
+ */
 #if (TYPEC_PD_TYPE & (RTK_PD | IFX_PD))
-	/* ### 0x0C20 ~ 0x0C3F
-	* CCG/RTK/TI PD Alt Mode Control Flag
-	*/
-	#define PD_User_AltMode_Info	ECMEM_PU8(OEMRAMC+0x20)	/* [0x21:0x20] - PD_User_AltMode_Info[2]*/
+	#define PD_User_AltMode_Info	ECMEM_PU8(OEMRAMC+0x20)	/* [0x21:0x20] - PD_User_AltMode_Info[2] */
 	#define PD_Type_Of_AltMode	    BIT0
 	#define PD_hpAlt_Enter	        BIT1
 	#define PD_hpAlt_DiscoverOk	    BIT2
@@ -3003,19 +2998,19 @@ typedef struct _PD_INT_STS
 	#define PD_hpAlt_GetVWWaitOK	BIT6
 	#define PD_hpAlt_PBtnTrig		BIT7
 
-	#define PD_ALTCmdDelay			ECMEM_PU8(OEMRAMC+0x22)	/* [0x23:0x22] - PD_ALTCmdDelay[2]*/
-	#define HP_ALT_PWRState			ECMEM_PU8(OEMRAMC+0x24) /* [0x25:0x24] - HP_ALT_PWRState[2]*/
-	#define HP_ALT_LEDSTEP			ECMEM_PU8(OEMRAMC+0x26) /* [0x27:0x26] - HP_ALT_LEDSTEP[2]*/
+	#define PD_ALTCmdDelay			ECMEM_PU8(OEMRAMC+0x22)	/* [0x23:0x22] - PD_ALTCmdDelay[2] */
+	#define HP_ALT_PWRState			ECMEM_PU8(OEMRAMC+0x24) /* [0x25:0x24] - HP_ALT_PWRState[2] */
+	#define HP_ALT_LEDSTEP			ECMEM_PU8(OEMRAMC+0x26) /* [0x27:0x26] - HP_ALT_LEDSTEP[2] */
 #endif /* end of (TYPEC_PD_TYPE & (RTK_PD | IFX_PD)) */
 
 #if (TYPEC_PD_TYPE & RTK_PD)
-	#define RT_HP_ALT_CmdNo			ECMEM_PU8(OEMRAMC+0x28)	/* [0x29:0x28] - RT_HP_ALT_CmdNo[2]*/
-	#define RT_HP_ALT_DebugLed		ECMEM_PU8(OEMRAMC+0x2A)	/* [0x2B:0x2A] - RT_HP_ALT_DebugLed[2]*/
+	#define RT_HP_ALT_CmdNo			ECMEM_PU8(OEMRAMC+0x28)	/* [0x29:0x28] - RT_HP_ALT_CmdNo[2] */
+	#define RT_HP_ALT_DebugLed		ECMEM_PU8(OEMRAMC+0x2A)	/* [0x2B:0x2A] - RT_HP_ALT_DebugLed[2] */
 #endif /* end of (TYPEC_PD_TYPE & RTK_PD) */
 
 #if (TYPEC_PD_TYPE & TI_PD)
-#define HPALT_VDMCmdTrig		ECMEM_PU8(OEMRAMC+0x2C)	/* [0x2D:0x2C] - HPALT_VDMCmdTrig[2]*/
-#define HPALT_VDMCmdWait		ECMEM_PU8(OEMRAMC+0x2E)	/* [0x2F:0x2E] - HPALT_VDMCmdWait[2]*/
+#define HPALT_VDMCmdTrig			ECMEM_PU8(OEMRAMC+0x2C)	/* [0x2D:0x2C] - HPALT_VDMCmdTrig[2] */
+#define HPALT_VDMCmdWait			ECMEM_PU8(OEMRAMC+0x2E)	/* [0x2F:0x2E] - HPALT_VDMCmdWait[2] */
 
 typedef struct _T_HP_ALT_DATA_
 {
@@ -3039,11 +3034,11 @@ typedef struct _T_HP_ALT_DATA_
 		UINT8 byte;
 		struct
 		{
-			FIELD HAM_FSM:               4; /* bit[0:3] */
-			FIELD HAM_DETECTED:          1; /* bit[4] */
-			FIELD HAM_SETTING_CONFIG:    1; /* bit[5] */
-			FIELD HAM_VWIRE_ENABLED:     1; /* bit[6] */
-			FIELD HAM_VMD_FAILED:        1; /* bit[7] */
+			FIELD HAM_FSM:              4; /* bit[0:3] */
+			FIELD HAM_DETECTED:         1; /* bit[4] */
+			FIELD HAM_SETTING_CONFIG:   1; /* bit[5] */
+			FIELD HAM_VWIRE_ENABLED:    1; /* bit[6] */
+			FIELD HAM_VMD_FAILED:       1; /* bit[7] */
 		} field;
 	} PD_HP_ALT_MODE;			/* BYTE 0x01 */
 
@@ -3054,10 +3049,10 @@ typedef struct _T_HP_ALT_DATA_
 		UINT8 byte;
 		struct
 		{
-			FIELD PWR:           2; /* bit[0:1] */
-			FIELD PWR_LAST:      2; /* bit[2:3] */
-			FIELD PWRLED:        2; /* bit[4:5] */
-			FIELD PWRLED_LAST:   2; /* bit[6:7] */
+			FIELD PWR:                  2; /* bit[0:1] */
+			FIELD PWR_LAST:             2; /* bit[2:3] */
+			FIELD PWRLED:               2; /* bit[4:5] */
+			FIELD PWRLED_LAST:          2; /* bit[6:7] */
 		} field;
 	} PD_HP_HOOK_STATE;			/* BYTE 0x03 */
 
@@ -3066,12 +3061,12 @@ typedef struct _T_HP_ALT_DATA_
 		UINT8 byte;
 		struct
 		{
-			FIELD PWRBTN_DEASSERT:  1; /* bit[0] */
-			FIELD PWRBTN_ASSERT:    1; /* bit[1] */
-			FIELD PWRBTN_TOGGLE:    1; /* bit[2] */
-			FIELD PWRBTN_SAMPLE:    1; /* bit[3] */
-			FIELD PWRBTN_ONESHOT:   1; /* bit[4] */
-			FIELD LED_VDO_CNT:      3; /* bit[5:7] */
+			FIELD PWRBTN_DEASSERT:      1; /* bit[0] */
+			FIELD PWRBTN_ASSERT:        1; /* bit[1] */
+			FIELD PWRBTN_TOGGLE:        1; /* bit[2] */
+			FIELD PWRBTN_SAMPLE:        1; /* bit[3] */
+			FIELD PWRBTN_ONESHOT:       1; /* bit[4] */
+			FIELD LED_VDO_CNT:          3; /* bit[5:7] */
 		} field;
 	} PD_HP_HOOK_STATUS;		/* BYTE 0x04 */
 
@@ -3080,8 +3075,8 @@ typedef struct _T_HP_ALT_DATA_
 		UINT8 byte;
 		struct
 		{
-			FIELD DURATION: 7; /* bit[0:6] */
-			FIELD Enable:   1; /* bit[7] */
+			FIELD DURATION:             7; /* bit[0:6] */
+			FIELD Enable:               1; /* bit[7] */
 		} field;
 	} PD_HP_HOOK_PWRBTN_ASSERT_DURATION;	/* BYTE 0x05 */
 
@@ -3100,15 +3095,14 @@ typedef struct _T_HP_ALT_DATA_
 
 /* [0x36:0x30] - asHPALTDataS[0] */
 /* [0x3D:0x37] - asHPALTDataS[1] */
-#define asHPALTDataS			((T_HP_ALT_DATA_*)(OEMRAMC+0x30))
-#define PD_MemReserved2			ECMEM_PU8(OEMRAMC+0x3E)	/* [0x3F:0x3E] - PD_MemReserved2[2]*/
+#define asHPALTDataS				((T_HP_ALT_DATA_*)(OEMRAMC+0x30))
+#define PD_MemReserved2				ECMEM_PU8(OEMRAMC+0x3E)	/* [0x3F:0x3E] - PD_MemReserved2[2] */
 #endif /* end of (TYPEC_PD_TYPE & TI_PD) */
 #endif	/* end of (HP_ALT_MODE_SUPPORT) */
 
 /* ### 0x0C40 ~ 0x0C3F
  * CCG/RTK/TI PD Common Control Flag
  */
-
 #define u8Barrel_Status3			ECMEM_U8(OEMRAMC+0x40)	/* (app) Barrel Status #3 */
 #define Adp_PowerSource		    	BIT0	/*	1 : Power From this Port */
 #define Adp_PowerEnable		    	BIT1	/*	1 : Power From this Port */
@@ -3121,8 +3115,6 @@ typedef struct _T_HP_ALT_DATA_
 #define u8AdpSource_Status_Last		ECMEM_U8(OEMRAMC+0x48)
 /* 0x0C49 - 0x0C4E define in top of OEMRAMC */
 #define u8PD_Init_Timer				ECMEM_U8(OEMRAMC+0x4F)
-
-
 
 #define asPDDataS					((T_PD_DATA_ *)(OEMRAMC+0x50))
 /* [7F:50] asPDDataS[0] */
@@ -3175,24 +3167,22 @@ typedef struct _T_HP_ALT_DATA_
 	#endif
 #endif	/* end of (HP_ALT_MODE_SUPPORT) */
 
-/* Free 0x0CB1 - 0x0CBF */
 #if (TYPEC_PD_TYPE & IFX_PD)
 /* ### 0x0CD0 ~ 0x0CFF ###
  * CCG PD Device Control Flag
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8PD_Intr_Reg		    	ECMEM_U8(OEMRAMC+0xD0)
 #define DEV_INTR                	BIT0
 #define PORT0_INTR              	BIT1
 #define PORT1_INTR              	BIT2
 #define UCSI_INTR               	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8PD_Int_Process			ECMEM_U8(OEMRAMC+0xD1)
 #define F_PD_Int_Idle				0x00
 #define F_PD_Int_GetResp			0x01
 #define F_PD_Int_DeocdeResp			0x02
 #define F_PD_Int_WaitClr			0x03
+
 #define u8PD_DoProc					ECMEM_U8(OEMRAMC+0xD2)	/* (app) CCG PD do Procedure */
 #define u8PD_ProcMsg_Length			ECMEM_U8(OEMRAMC+0xD3)
 #define u8PD_LastProc				ECMEM_U8(OEMRAMC+0xD4)
@@ -3201,7 +3191,6 @@ typedef struct _T_HP_ALT_DATA_
 /* ### 0x0CD6 ~ 0x0CDF ###
  * PD Resp Code
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _PD_RspCode_Data
 {
 	UINT8   u8Dev_Buf[2];   		/* [0xD7:0xD6] - PD_RspCode_Dev[2] */
@@ -3212,25 +3201,20 @@ typedef struct _PD_RspCode_Data
 #define PD_RspCode_Dev				uPD_RspCode.u8Dev_Buf
 #define PD_RspCode_P0				uPD_RspCode.u8P0_Buf
 #define PD_RspCode_P1				uPD_RspCode.u8P1_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u8PD_DevMode				ECMEM_U8(OEMRAMC+0xE0)	// Device Mode		: reg 0x0000
-#define u8PD_BootModeReason			ECMEM_U8(OEMRAMC+0xE1)	// Boot Mode reason	: reg 0x0001
-#define u8PD_FwVersion0				ECMEM_U8(OEMRAMC+0xE2)	// Fw Version		: reg 0x0010  BYTE 15
-#define u8PD_FwVersion1				ECMEM_U8(OEMRAMC+0xE3)	// Fw Version		: reg 0x0020  BYTE 7
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+#define u8PD_DevMode				ECMEM_U8(OEMRAMC+0xE0)	/* Device Mode		: reg 0x0000 */
+#define u8PD_BootModeReason			ECMEM_U8(OEMRAMC+0xE1)	/* Boot Mode reason	: reg 0x0001 */
+#define u8PD_FwVersion0				ECMEM_U8(OEMRAMC+0xE2)	/* Fw Version		: reg 0x0010  BYTE 15 */
+#define u8PD_FwVersion1				ECMEM_U8(OEMRAMC+0xE3)	/* Fw Version		: reg 0x0020  BYTE 7 */
 #define u8PD_Select_Flag1       	ECMEM_U8(OEMRAMC+0xE4)
 #define PD_UCSI_handle          	BIT5    /* 1: For PD USCI flowchart */
 #define PD_Flash_done           	BIT6    /* 1: For PD FW upgrader */
 #define PD_Flash                	BIT7    /* 1: For PD FW upgrader */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-
 //#define u8PD_SWRst_Count			ECMEM_U8(OEMRAMC+0xE5)
 /* Free 0x0CE6 - 0x0CE7 */
 //#define PdPendingEvt[PD_EVENT_LENGTH][2]	ECMEM_U8(OEMRAMC+0xE8)
 /* Free 0x0CE9 - 0x0CEF */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 #define u8Ifx_Pwr_State         	ECMEM_U8(OEMRAMC+0xF0)
 #define IFX_Is_S0_mode          	BIT0
 #define IFX_Is_S3_mode          	BIT1
@@ -3238,15 +3222,11 @@ typedef struct _PD_RspCode_Data
 #define IFX_Is_S5_mode          	BIT3
 #define IFX_Is_OS_mode          	BIT6
 #define IFX_Is_Unknow_mode      	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8IFX_Pwr_Request       	ECMEM_U8(OEMRAMC+0xF1)
 #define IFX_Is_OS_Req1           	BIT6
 #define IFX_Is_OS_Req2          	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8TypeC_Port_Enable     	ECMEM_U8(OEMRAMC+0xF2)
 #define AlreadyEnable1          	BIT0
 #define AlreadyEnable2          	BIT1
@@ -3256,17 +3236,16 @@ typedef struct _PD_RspCode_Data
 #define AlreadyDisableReq2      	BIT5
 #define SyncAgain_flag1         	BIT6
 #define SyncAgain_flag2         	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8PD_PortEnable_Count		ECMEM_U8(OEMRAMC+0xF3)
 #define u8PD_OSNotify_Count			ECMEM_U8(OEMRAMC+0xF4)
 #define u8PD_StableCount			ECMEM_U8(OEMRAMC+0xF5)
 #define u8PD_WaitResponse			ECMEM_U8(OEMRAMC+0xF6)
 #define u8PD_RST_Count2				ECMEM_U8(OEMRAMC+0xF7)
-#define PD_MemReserved4				ECMEM_PU8(OEMRAMC+0xF8)	/*PD_MemReserved4[8]*/
-
+#define PD_MemReserved4				ECMEM_PU8(OEMRAMC+0xF8)	/* [0xFF:0xF8] PD_MemReserved4[8]*/
 #endif	/* end of (TYPEC_PD_TYPE & IFX_PD) */
 #else	/* else of  ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
+
 #define u8Barrel_Status3			ECMEM_U8(OEMRAMC+0x51)
 #define Adp_PowerSource		    	BIT0	/*	1 : Power From this Port */
 #define Adp_PowerEnable		    	BIT1	/*	1 : Power From this Port */
@@ -3281,42 +3260,35 @@ typedef struct _PD_RspCode_Data
 
 #endif	/* end of (TYPEC_PD_SUPPORT) */
 
-//*****************************************************************************
+/*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM D (0008:0D00 ~ 0008:0DFF)
-//  RAM 0xD00 ~ 0xD9F it public for individual PD controller usage such as TI/CYPRESS
-//  RAM 0xDA0 ~ 0xDCF shall reserve for UCSI PPM handler of EC site
-//  RAM 0xDD0 ~ 0xDFF must reserve and dedicate for BIOS exchange
+/* OEM RAM D (0008:0D00 ~ 0008:0DFF)                                         */
+/* RAM 0xD00 ~ 0xD9F it public for individual PD controller usage such as TI/CYPRESS */
+/* RAM 0xDA0 ~ 0xDCF shall reserve for UCSI PPM handler of EC site           */
+/* RAM 0xDD0 ~ 0xDFF must reserve and dedicate for BIOS exchange             */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
+/*****************************************************************************/
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
 #if (UCSI_SUPPORT)
-
 #define u8UCSI_Tunnel_Proc			ECMEM_U8(OEMRAMD+0x00)
 #define u8UCSI_Tunnel_Step			ECMEM_U8(OEMRAMD+0x01)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8UCSI_Int_Status       	ECMEM_U8(OEMRAMD+0x02)
 #define Device_Interrup         	BIT0
 #define Port0_Interrupt         	BIT1
 #define Port1_Interrupt         	BIT2
 #define UCSI_Read_Interrupt     	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8UCSI_OPM_Read_Done    	ECMEM_U8(OEMRAMD+0x03)
 #define OPM_Read_Done_Flag      	BIT0
 #define HPI_Need_CHK_UCSI       	BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8UCSI_Status_Reg       	ECMEM_U8(OEMRAMD+0x04)
 #define B0_UCSI_START           	BIT0
 #define B1_CMD_IN_PROCESS       	BIT1
 #define B2_EVENT_PENDING        	BIT2
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /* Free 0x0D05 - 0x0D0F */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /* ### 0x0D10 ~ 0x0D2D ###
  * UCSI_TUNNEL_Buffer[30]
  */
@@ -3326,8 +3298,9 @@ typedef struct _UCSI_Tunnel_Data
 } U_UCSI_Tunnel;
 #define uUCSI_Tunnel            	(*((U_UCSI_Tunnel *)(OEMRAMD+0x10)))
 #define UCSI_TUNNEL_Buffer			uUCSI_Tunnel.u8Data_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /* Free 0x0D2E - 0x0D2F */
+
 #define U_pPPM						((T_PPM_HANDLE *)(OEMRAMD+0x30))
 #define pPPM						(*U_pPPM)
 

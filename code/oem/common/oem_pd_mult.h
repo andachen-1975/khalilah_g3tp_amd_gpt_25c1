@@ -54,7 +54,7 @@ typedef struct _T_PD_DATA_
 
 	UINT16  BC12Current;				// Offset : 0x72~0x73
 	UINT8   PD_DP_Status;				// Offset : 0x74
-	//UCSI USE
+	/* UCSI USE */
 	UINT8   RDO[4];						// Offset : 0x75~0x78
 	UINT8   PDO[4];						// Offset : 0x79~0x7C
 	UINT8   Status4;					// Offset : 0x7D

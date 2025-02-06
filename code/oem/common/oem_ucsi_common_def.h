@@ -173,27 +173,27 @@ enum PPM_STATE
 typedef union _typec_port_status_
 {
 	//WORD word;
-	BYTE status_data[7];				/* [15:0F] */
+	BYTE status_data[7];						/* [0x0D47:0x0D41]	*/ /* [0x0D49:0x0D43]/[0x0D50:0x0D4A]	*/
 	struct
 	{
 		FIELD b3PowerOpMode: 3;
 		FIELD b1ConStatus: 1;
 		FIELD b1PowerDir: 1;
 
-		//FIELD b8PartnerFlag_B123: 3;   //[0x0F]
+		//FIELD b8PartnerFlag_B123: 3;
 		//FIELD b8PartnerFlag_Reserve: 5;
-		//FIELD b3PartnerType: 3;		   //[0x10]
+		//FIELD b3PartnerType: 3;
 
-		FIELD b3PartnerType: 3;			/* [0x0F] */
-		FIELD b8PartnerFlag: 8;			/* [0x10] */
+		FIELD b3PartnerType: 3;					/* [0x0D41]	*/ /* [0x0D43]/[0x0D4A]	*/
+		FIELD b8PartnerFlag: 8;					/* [0x0D42]	*/ /* [0x0D44]/[0x0D4B]	*/
 
-		FIELD RDO0: 8;					/* [0x11] */
-		FIELD RDO1: 8;					/* [0x12] */
-		FIELD RDO2: 8;					/* [0x13] */
-		FIELD RDO3: 8;					/* [0x14] */
+		FIELD RDO0: 8;							/* [0x0D43]	*/ /* [0x0D45]/[0x0D4C]	*/
+		FIELD RDO1: 8;							/* [0x0D44]	*/ /* [0x0D46]/[0x0D4D]	*/
+		FIELD RDO2: 8;							/* [0x0D45]	*/ /* [0x0D47]/[0x0D4E]	*/
+		FIELD RDO3: 8;							/* [0x0D46]	*/ /* [0x0D48]/[0x0D4F]	*/
 		FIELD batterychargingstatus: 2;
 		FIELD providecaplimitreason: 4;
-		FIELD reserve: 2;				/* [0x15] */
+		FIELD reserve: 2;						/* [0x0D47]	*/ /* [0x0D49]/[0x0D50]	*/
 	} field;
 } typec_port_status_data;
 #endif
@@ -211,32 +211,32 @@ typedef struct _UCSI_Data
 //#pragma pack(1)
 typedef struct _T_PPM_HANDLE_
 {
-	P_UCSI_DATA pUCSI;							/* [0x0D33:0x0D30] - */
-	BYTE con_num;								/* [0x0D34]/[0x0D35:0x0D34] for data alignment - */
-	WORD u32CmdTimeout;							/* [0x0D37:0x0D36] - */
-	BYTE E0cmd;									/* [0x0D38]/[0x0D39:0x0D38] for data alignment - */
-	WORD u16NotifyMask;							/* [0x0D3B:0x0D3A] - */
-	WORD u16ErrorInfo;							/* [0x0D3D:0x0D3C] - */
-	BYTE u8State;								/* [0x0D3E] - */
-	BYTE u8finistateCmd;						/* [0x0D3F] - */
-	BYTE u8finistate_step;						/* [0x0D40]/[0x0D41:0x0D40] for data alignment - */
-	WORD u16Event[PPM_NUM_CONNECTORS];			/* [0x0D43:0x0D42] - 1port */ /* [0x0D43:0x0D42]/[0x0D45:0x0D44] - 2port */
+	P_UCSI_DATA pUCSI;							/* [0x0D33:0x0D30]	*/
+	BYTE con_num;								/* [0x0D34] 		*/
+	WORD u32CmdTimeout;							/* [0x0D36:0x0D35]	*/
+	BYTE E0cmd;									/* [0x0D37]			*/
+	WORD u16NotifyMask;							/* [0x0D39:0x0D38]	*/
+	WORD u16ErrorInfo;							/* [0x0D3B:0x0D3A]	*/
+	BYTE u8State;								/* [0x0D3C]			*/
+	BYTE u8finistateCmd;						/* [0x0D3D]			*/
+	BYTE u8finistate_step;						/* [0x0D3E]			*/
+	WORD u16Event[PPM_NUM_CONNECTORS];			/* [0x0D40:0x0D3F]	*/ /* [0x0D40:0x0D3F]/[0x0D42:0x0D41]	*/
 
 #if (TYPEC_PD_TYPE & RTK_PD)
-	typec_port_status_data uECevent_Port[PPM_NUM_CONNECTORS];	/* [0x0D45:0x0D3F]/[0x0D4E:0x0D41] - */
-	WORD delay;						/* [0x0D47:0x0D46]/[0x0D53:0x0D4F] - */
-	WORD pollingbatterychargingstatus_time;		/* [0x0D49:0x0D48]/[0x0D57:0x0D54] - */
-	BYTE detect_battcharging;		/* [0x0D4A]/[0x0D59:0x0D58] - */
-	BYTE totalconnum;				/* [0x0D4B]/[0x0D5B:0x0D5A] - */
-	WORD notruntime;				/* [0x0D4D:0x0D4C]/[0x0D5F:0x0D5C] - */
-	BYTE do_oem_ctrl_port;			/* [0x0D4E]/[0x0D61:0x0D60] - */
-	BYTE q_ack_time;				/* [0x0D4F]/[0x0D63:0x0D62] - */
-	WORD power_on_delay;			/* [0x0D51:0x0D50]/[0x0D68:0x0D64] - */
+	typec_port_status_data uECevent_Port[PPM_NUM_CONNECTORS];	/* [0x0D47:0x0D41]	*/ /* [0x0D49:0x0D43]/[0x0D50:0x0D4A]	*/
+	WORD delay;									/* [0x0D49:0x0D48]	*/ /* [0x0D52:0x0D51]					*/
+	WORD pollingbatterychargingstatus_time;		/* [0x0D4B:0x0D4A]	*/ /* [0x0D54:0x0D53]					*/
+	BYTE detect_battcharging;					/* [0x0D4C]			*/ /* [0x0D55]							*/
+	BYTE totalconnum;							/* [0x0D4D]			*/ /* [0x0D56]							*/
+	WORD notruntime;							/* [0x0D4F:0x0D4E]	*/ /* [0x0D58:0x0D57]					*/
+	BYTE do_oem_ctrl_port;						/* [0x0D50]			*/ /* [0x0D59]							*/
+	BYTE q_ack_time;							/* [0x0D51]			*/ /* [0x0D5A]							*/
+	WORD power_on_delay;						/* [0x0D53:0x0D52]	*/ /* [0x0D5C:0x0D5B]					*/
 #endif
 
 #if (TYPEC_PD_TYPE & TI_PD)
-	BYTE u8ProcessCmd;							/* [0x0D44] - 1port */ /* [0x0D46] - 2port */
-	BYTE u8ProcessCmd_step;						/* [0x0D45] - 1port */ /* [0x0D47] - 2port*/
+	BYTE u8ProcessCmd;							/* [0x0D41]			*/ /* [0x0D43]							*/
+	BYTE u8ProcessCmd_step;						/* [0x0D42]			*/ /* [0x0D44]							*/
 	union
 	{
 		WORD word;
@@ -249,7 +249,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD b8PartnerFlag_Reserve: 5;
 			FIELD b3PartnerType: 3;
 		} field;
-	} u16ECevent_Port[PPM_NUM_CONNECTORS];		/* [0x0D47:0x0D46] - 1port */ /* [0x0D49:0x0D48]/[0x0D4B:0x0D4A] - 2port */
+	} u16ECevent_Port[PPM_NUM_CONNECTORS];		/* [0x0D44:0x0D43]	*/ /* [0x0D46:0x0D45]/[0x0D48:0x0D47]	*/
 
 	union
 	{
@@ -260,7 +260,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD cam_mode_change: 1;
 			FIELD b2BatteryChargingStatus: 2;
 		} field;
-	} u8ECevent1_Port[PPM_NUM_CONNECTORS];		/* [0x0D48]/[0x0D49:0x0D48] for align - 1port*/ /* [0x0D4C]/[0x0D4D] - 2port */
+	} u8ECevent1_Port[PPM_NUM_CONNECTORS];		/* [0x0D45]			*/ /* [0x0D49]/[0x0D4A]					*/
 
 	union
 	{
@@ -274,7 +274,7 @@ typedef struct _T_PPM_HANDLE_
 			FIELD b8PartnerFlag_Reserve: 5;
 			FIELD b3PartnerType: 3;
 		} field;
-	} u16ECevent_Port_last[PPM_NUM_CONNECTORS]; /* [0x0D4B:0x0D4A] - 1port */ /* [0x0D4F:0x0D4E]/[0x0D51:0x0D50] - 2port */
+	} u16ECevent_Port_last[PPM_NUM_CONNECTORS]; /* [0x0D47:0x0D46]	*/ /* [0x0D4C:0x0D4B]/[0x0D4E:0x0D4D]	*/
 
 	union
 	{
@@ -285,12 +285,12 @@ typedef struct _T_PPM_HANDLE_
 			FIELD cam_mode_change: 1;
 			FIELD b2BatteryChargingStatus: 2;
 		} field;
-	} u8ECevent1_Port_last[PPM_NUM_CONNECTORS];	/* [0x0D4C] - 1port*/ /* [0x0D52]/[0x0D53] - 2port */
+	} u8ECevent1_Port_last[PPM_NUM_CONNECTORS];	/* [0x0D48]			*/ /* [0x0D4F]/[0x0D50]					*/
 
 	struct
 	{
-		BYTE Notify_PDO[4];  // 4 bytes - PDO	/* [0x0D50:0x0D4D] - 1port */ /* [0x0D57:0x0D54]/[0x0D5F:0x0D5C] - 2port */
-		BYTE Notify_RDO[4];  // 4 bytes - RDO	/* [0x0D54:0x0D51] - 1port */ /* [0x0D5B:0x0D58]/[0x0D63:0x0D60] - 2port */
+		BYTE Notify_PDO[4];  // 4 bytes - PDO	/* [0x0D4C:0x0D49]	*/ /* [0x0D54:0x0D51]/[0x0D5C:0x0D59]	*/
+		BYTE Notify_RDO[4];  // 4 bytes - RDO	/* [0x0D50:0x0D4D]	*/ /* [0x0D58:0x0D55]/[0x0D60:0x0D5D]	*/
 	} u16EC_P_RDO[PPM_NUM_CONNECTORS];
 #endif
 
