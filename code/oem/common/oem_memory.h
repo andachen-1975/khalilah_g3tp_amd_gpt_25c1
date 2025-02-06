@@ -2071,8 +2071,10 @@ typedef struct _BAT_DATA_LAST
 #define apml_pwr_data_Cmd31_fPPT	ECMEM_U8(OEMRAM7+0xC1)
 #define apml_pwr_data_Cmd32_sPPT	ECMEM_U8(OEMRAM7+0xC2)
 #define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM7+0xC3)
-#define apml_pwr_data_Cmd3C_P3T		ECMEM_U8(OEMRAM7+0xC4)
-/* Free 0x07C5 ~ 0x07C7 */
+#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM7+0xC4)
+#define apml_pwr_data_Cmd35_TDC			ECMEM_U8(OEMRAM7+0xC5)
+#define apml_pwr_data_Cmd36_EDC			ECMEM_U8(OEMRAM7+0xC6)
+/* Free 0x07C7 */
 #define u8PMIC_MPS_Id				ECMEM_U8(OEMRAM7+0xC8)
 /* Free 0x07C9 ~ 0x07CC */
 #define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
@@ -4279,11 +4281,11 @@ typedef struct _ITE_SIGN
  */
 #define apml_pwr_table_Index			ECMEM_U8(OEMRAM19+0x90)
 #define apml_pwr_table_Misc				ECMEM_U8(OEMRAM19+0x91)
-/* Free 0x1992 ~ 0x1997 */
+#define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x92)
+#define u8APML_Update_Time				ECMEM_U8(OEMRAM19+0x93)
 
-#define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x98)
-#define u8APML_Update_Time				ECMEM_U8(OEMRAM19+0x99)
-/* Free 0x199A ~ 0x199B */
+#define apml_pwr_raw_data_Cmd35_TDC		ECMEM_U32(OEMRAM19+0x94)
+#define apml_pwr_raw_data_Cmd36_EDC		ECMEM_U32(OEMRAM19+0x98)
 #define apml_pwr_raw_data_Cmd3C_P3T		ECMEM_U32(OEMRAM19+0x9C)
 #define apml_pwr_raw_data_Cmd30_SPL		ECMEM_U32(OEMRAM19+0xA0)
 #define apml_pwr_raw_data_Cmd31_fPPT	ECMEM_U32(OEMRAM19+0xA4)

@@ -146,10 +146,10 @@ enum
 #define WRITE_sPPT_VALUE				0x32	/* Slow PPT Limit */
 #define WRITE_sPPT_TIME_VALUE			0x33	/* Slow PPT Time Comstant - thermal throttling limit ('C) */
 #define WRITE_THERMCTL_VALUE			0x34	/* Thermal Control Limit (mA) */
-#define WRITE_VRM_VDD_I					0x35	/* VRM VDD Current Limit (mA) */
-#define WRITE_VRM_VDD_MAX_I				0x36	/* VRM VDD Maximum Current Limit (mA) */
-#define WRITE_VRM_SOC_I					0x37	/* VRM SOC Current Limit (mA) */
-#define WRITE_VRM_SOC_MAX_I				0x38	/* VRM SOC Maximum Current Limit (mA) */
+#define WRITE_VRM_VDD_TDC				0x35	/* VRM VDD Current Limit (mA) */
+#define WRITE_VRM_VDD_EDC				0x36	/* VRM VDD Maximum Current Limit (mA) */
+#define WRITE_VRM_SOC_TDC				0x37	/* VRM SOC Current Limit (mA) */
+#define WRITE_VRM_SOC_EDC				0x38	/* VRM SOC Maximum Current Limit (mA) */
 #define WRITE_P3T_VALUE					0x3C	/* Peak Package Power Limit */
 #define WRITE_STT_SENSOR_VALUE 			0x3A	/* */
 
