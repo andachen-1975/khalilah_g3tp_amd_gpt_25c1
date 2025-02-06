@@ -174,7 +174,7 @@ Command								CMD			SUB_CMD		RetDataLen
 #define ext_power_set_snk_done		BIT3
 #define ext_power_src_enable		BIT4
 #define ext_power_set_src_done		BIT5
-
+#define ext_power_set2				BIT6
 #define ext_power_set_state_done	BIT7
 
 typedef struct _sel_pd_oem_func_no_

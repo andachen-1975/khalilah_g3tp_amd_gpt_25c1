@@ -5368,6 +5368,9 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	UsbcHpAltSetModeExit(PortN);
 #endif
 	PD_FAStatus[PortN] = 0;
+#ifdef Support_PD_UPCtrl
+	CLEAR_MASK(asPDDataS[PortN].UnConsPWRStatus,ext_power_snk_enable+ext_power_set2);
+#endif	
 }
 
 #if (TYPEC_PD_CHARGER)
@@ -6537,9 +6540,16 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 	UINT8 ex_pwr_p1 = 0;
 	UINT8 ex_pwr_p2 = 0;
 	UINT8 i;
-
+	static UINT8 swap_delay = 0;
+	
 	if (pPPM.power_on_delay)
 	{
+		return;
+	}
+	
+	if (swap_delay)
+	{
+		swap_delay--;
 		return;
 	}
 
@@ -6665,7 +6675,20 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 		   )
 		{
 			// port 1 is power bank , try pr swap
-			SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+			if (IS_MASK_CLEAR(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable))
+			{
+				if (IS_MASK_CLEAR(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_set2))
+				{
+					SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_SrcPDO);
+					SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_SnkPDO);
+					SET_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_set2);
+					return;
+				}
+
+				SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+			}
+
+			swap_delay = 3;
 			SET_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable);
 		}
 	}
@@ -6676,6 +6699,7 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 			if (IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
 			{
 				SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_PRSwap);
+				swap_delay = 3;
 			}
 
 			CLEAR_MASK(asPDDataS[PD_Port1].UnConsPWRStatus,ext_power_snk_enable);
@@ -6703,7 +6727,20 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 		   )
 		{
 			// port 2 is power bank , try pr swap
-			SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+			if (IS_MASK_CLEAR(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable))
+			{
+				if (IS_MASK_CLEAR(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_set2))
+				{
+					SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_SrcPDO);
+					SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_SnkPDO);
+					SET_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_set2);
+					return;
+				}
+
+				SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+			}
+
+			swap_delay = 3;
 			SET_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable);
 		}
 	}
@@ -6714,6 +6751,7 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 			if (IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
 			{
 				SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_PRSwap);
+				swap_delay = 3;
 			}
 
 			CLEAR_MASK(asPDDataS[PD_Port2].UnConsPWRStatus,ext_power_snk_enable);
