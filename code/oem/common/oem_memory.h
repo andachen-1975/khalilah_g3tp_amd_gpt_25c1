@@ -47,16 +47,14 @@
  * 0x00081E00-0x00081EFF   OEM RAM 1E
  * 0x00081F00-0x00081FFF   OEM RAM 1F
  *
- * [OEM Memory Range] 0x00080600 ~ 0x000807FF 512 bytes
+ * [Project Memory Range] 0x00080600 ~ 0x000806FF 256 bytes
  *
  * 0x00080600-0x000806FF   OEM RAM 6
- * 0x00080700-0x0008077F   OEM RAM 7
  *
  *---------------------------------------------------------------------------*/
 #ifndef OEM_MEMORY_H
 #define OEM_MEMORY_H
 
-//#define EC_RAMBase              0x00080000
 #define EC_RAMBase 					SRAM_DATA_CORE_BASE_ADDR
 
 #define ECRAM						EC_RAMBase+0x0300
@@ -64,6 +62,7 @@
 #define OEMRAM3                 	EC_RAMBase+0x0300   // EC_RAMBase+0x0300
 #define OEMRAM4                 	EC_RAMBase+0x0400   // EC_RAMBase+0x0400
 #define OEMRAM5                 	EC_RAMBase+0x0500   // EC_RAMBase+0x0500
+#define OEMRAM7                 	EC_RAMBase+0x0700   // EC_RAMBase+0x0700
 
 #define OEMRAM8                 	EC_RAMBase+0x0800   // EC_RAMBase+0x0800
 #define OEMRAM9                 	EC_RAMBase+0x0900   // EC_RAMBase+0x0900
@@ -2022,38 +2021,40 @@ typedef struct _AMD_GPU_Data
 	//#define 	u8GS_Debug				ECMEM_U8(OEMRAM5+0xFF)
 #endif
 
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 6 (0008:0600 ~ 0008:06FF) : by project use
-//  OEM RAM 7 (0008:0700 ~ 0008:077F) : by projet use
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 6 (0008:0600 ~ 0008:06FF) : by project use                        */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 7 (0008:0780 ~ 0008:07FF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM 7 (0008:0700 ~ 0008:07FF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* Free 0x0700 ~ 0x077F */
+
 #ifdef HP_25C1_BATTERY_CHANGED
 typedef struct _BAT_DATA_LAST
 {
-	UINT8 u8Data_Buf[48];        	/* [0008F:0080] - Battery CT Label */
+	UINT8 u8Data_Buf[48];
+	/* [008F:0080] - Battery CT Label */
 	/* [00AF:0090] - Battery Manufactor */
 } uBAT_DATA_LAST;
-#define uBAT_DATA_LAST          	(*((uBAT_DATA_LAST *)(OEMRAM7+0x80)))	/* (app) shutdown code */
+#define uBAT_DATA_LAST          	(*((uBAT_DATA_LAST *)(OEMRAM7+0x80)))
 #define	u8HP_BAT1_DATA				uBAT_DATA_LAST.u8Data_Buf
 #define u8HP_BAT1_INDEX				ECMEM_U8(OEMRAM7+0xB0)
 #define u8BAT1_CHD_ID0				ECMEM_U8(OEMRAM7+0xB1)
 #define u8BAT1_CHD_ID1				ECMEM_U8(OEMRAM7+0xB2)
 #define u8BAT1_CHD_ID2				ECMEM_U8(OEMRAM7+0xB3)
 #endif
+/* Free 0x07B4 ~ 0x07B7 */
 
 #if (HOST_OBF_WA)
-	#define u8HOST_OBF_CHK_TIMER		ECMEM_U8(OEMRAM7+0xB8)
-	#define u8HOST_OBF_RST_TIMER		ECMEM_U8(OEMRAM7+0xB9)
+	#define u8HOST_OBF_CHK_TIMER	ECMEM_U8(OEMRAM7+0xB8)
+	#define u8HOST_OBF_RST_TIMER	ECMEM_U8(OEMRAM7+0xB9)
 #endif
-
 #define u8LID_WAKE_Debug			ECMEM_U8(OEMRAM7+0xBA)
 #define lid_wake_enable				BIT0
 #define lid_wake_driver				BIT1
@@ -2063,15 +2064,17 @@ typedef struct _BAT_DATA_LAST
 #define lid_wake_bat_lo				BIT5
 #define lid_wake_pwrsw				BIT6
 #define lid_wake_pwrseq				BIT7
+/* Free 0x07BB ~ 0x07BF */
 
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
-#define apml_pwr_data_Cmd30_SPL			ECMEM_U8(OEMRAM7+0xC0)
-#define apml_pwr_data_Cmd31_fPPT		ECMEM_U8(OEMRAM7+0xC1)
-#define apml_pwr_data_Cmd32_sPPT		ECMEM_U8(OEMRAM7+0xC2)
+#define apml_pwr_data_Cmd30_SPL		ECMEM_U8(OEMRAM7+0xC0)
+#define apml_pwr_data_Cmd31_fPPT	ECMEM_U8(OEMRAM7+0xC1)
+#define apml_pwr_data_Cmd32_sPPT	ECMEM_U8(OEMRAM7+0xC2)
 #define apml_pwr_data_Cmd3B_APU_Only	ECMEM_U8(OEMRAM7+0xC3)
-#define apml_pwr_data_Cmd3C_P3T			ECMEM_U8(OEMRAM7+0xC4)
-
+#define apml_pwr_data_Cmd3C_P3T		ECMEM_U8(OEMRAM7+0xC4)
+/* Free 0x07C5 ~ 0x07C7 */
 #define u8PMIC_MPS_Id				ECMEM_U8(OEMRAM7+0xC8)
+/* Free 0x07C9 ~ 0x07CC */
 #define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
 #define u8SSD1_On_Timer				ECMEM_U8(OEMRAM7+0xCE)
 #define u8SSD2_On_Timer				ECMEM_U8(OEMRAM7+0xCF)
@@ -2080,7 +2083,7 @@ typedef struct _BAT_DATA_LAST
  */
 typedef struct _SYS_AVG_I
 {
-	UINT8 u8Data_Buf[16];   		/* [0xD0:0xDF] - u8SYSI_Avg_Buf[16] : 16 bytes */
+	UINT8 u8Data_Buf[16];   		/* [0xDF:0xD0] - u8SYSI_Avg_Buf[16] : 16 bytes */
 } U_SYS_AVG_I;
 #define uSYSI_Avg               	(*((U_SYS_AVG_I *)(OEMRAM7+0xD0)))
 #define	u8SYSI_Avg_Buf				uSYSI_Avg.u8Data_Buf
@@ -2093,7 +2096,7 @@ typedef struct _SYS_AVG_I
 #define u16Barrel_Watt				ECMEM_U16(OEMRAM7+0xF8)
 #define u16fPPT_Watt				ECMEM_U16(OEMRAM7+0xFA)
 #define u16BAT1_FCC_DEBUG			ECMEM_U16(OEMRAM7+0xFC)	/* Add debug ram HP_BLT_LCAP_DEBUG to battery low temp and cap testing */
-/* Free 0x07FC ~ 0x07FF */
+/* Free 0x07FE ~ 0x07FF */
 
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
