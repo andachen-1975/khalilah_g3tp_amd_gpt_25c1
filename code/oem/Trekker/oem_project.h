@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				4
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -916,7 +916,8 @@
 
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	#define	ISL9241
-	#define SUP_WA_LEARN_MODE
+	//#define SUP_WA_LEARN_MODE
+	#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
 
 	#define SUP_WA_ACOK_Ref

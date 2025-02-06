@@ -744,6 +744,32 @@ void ChargerMethod(void)		// NEED TO CHECK
 				u16SBC_Control1 &= ~(BIT12);					// Learn Mode (BIT12)
 			}
 
+#ifdef SUP_WA_LEARN_MODE_2
+
+			if (!Read_ACIN() && (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid)))
+			{
+				u16SBC_Control1 |= (BIT12);					// Learn Mode (BIT12)
+				//u8Lrean_delay_status = 10;
+			}
+
+			if (u8learn_mode2_cnt)
+			{
+				u16SBC_Control1 |= (BIT12);
+			}
+
+#ifdef SUP_WA_LEARN_DEBUG // For Verify SUP_WA_LEARN_MODE
+
+			if (IS_MASK_SET(u16SBC_Control1, BIT12)) //DC mode.
+			{
+				LearnLED_Hi();
+			}
+			else
+			{
+				LearnLED_Lo();
+			}
+
+#endif	// SUP_WA_LEARN_DEBUG
+#endif
 #ifdef SUP_WA_LEARN_MODE
 
 			if ((IS_MASK_SET(u8learn_mode_status, pd_chger_set_learn))&&IS_MASK_CLEAR(u8learn_mode_status, pd_chger_set_learn_done))
@@ -880,6 +906,23 @@ void ChargerMethod(void)		// NEED TO CHECK
 		break;
 	}
 }
+
+#ifdef SUP_WA_LEARN_MODE_2
+void SET_CHARGER_LEARNING(void)	// dead for next owner.
+{
+	u16SBC_Control1 = ISL9241_0x3C_Setting_DC;
+	u16SBC_Control1 |= (BIT12);
+	write_bat_charger(SBC_C_CTRL1, &u16SBC_Control1);
+#ifdef SUP_WA_LEARN_DEBUG // For Verify SUP_WA_LEARN_MODE
+
+	if (IS_MASK_SET(u16SBC_Control1, BIT12)) //DC mode.
+	{
+		LearnLED_Hi();
+	}
+
+#endif	// SUP_WA_LEARN_DEBUG
+}
+#endif	// SUP_WA_LEARN_MODE_2
 
 #if (CHARGER_NVDC_SUPPORT)
 void NVDC_Ctrl(void)		// [CHECKED]

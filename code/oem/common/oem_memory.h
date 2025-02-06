@@ -2748,7 +2748,8 @@ typedef struct _EC_Rom_Data
 #define u8learn_mode_cnt			ECMEM_U8(OEMRAMA+0xD1)
 #define u8learn_mode_DEBUG			ECMEM_U8(OEMRAMA+0xD2)
 #define u8learn_mode_DEBUG2			ECMEM_U8(OEMRAMA+0xD3)
-/* Free 0x0AD4 ~ 0x0ADF */
+#define u8learn_mode2_cnt			ECMEM_U8(OEMRAMA+0xD4)
+/* Free 0x0AD5 ~ 0x0ADF */
 
 #define RTVCore_VER_before_ID1		ECMEM_U8(OEMRAMA+0xE0)
 #define RTVCore_VER_before_ID2		ECMEM_U8(OEMRAMA+0xE1)
