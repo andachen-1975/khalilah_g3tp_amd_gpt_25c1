@@ -82,6 +82,36 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 //==========================================================
 //					UMA
 //==========================================================
+
+// Create by HWPM Ward
+const UINT8 HWPM_DPL1_DC_70W_TABLE[] =
+{
+	51,  51,  51,  45,
+};
+const UINT8 HWPM_DPL1_DC_83W_TABLE[] =
+{
+	60,  55,  51,  51,
+};
+
+const UINT8 HWPM_DPL2_DC_70W_TABLE[] =
+{
+	64,  64,  54,  54,
+};
+const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
+{
+	64,  64,  64,  54,
+};
+
+const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
+{
+	110,  105,  95,  85,
+};
+const UINT8 HWPM_DPL4_DC_83W_TABLE[] =
+{
+	125,  115,  100,  80,
+};
+
+
 const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
@@ -241,41 +271,132 @@ void SetCPUPLxSetting(void)
 
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 	{
+		// AC + DC
 		if (IS_MASK_SET(u8BAT1_STATUS, bat_in)
 				&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid)
 				//&& IS_MASK_SET(BatOCPStep, AcBatOCPStep))
 		   )
 		{
-#ifdef Sup_Low_power_OCP
-			PowerLimit1TDP = (DPL1_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-#else
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-#endif
+			PowerLimit1TDP = (60 * 8);
+			PowerLimit2Max = (64 * 8);
+
+			if (u16BAT1_DCAP <= 4550)
+			{
+				if (u8BAT1_RSOC >= 70) // >= 70%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[0] * 8);
+				}
+				else if (u8BAT1_RSOC >= 40) // >= 40%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[1] * 8);
+				}
+				else if (u8BAT1_RSOC >= 20) // >= 20%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[2] * 8);
+				}
+				else // < 20%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
+				}
+
+				PowerLimit4Max += (u16PD_SysWatt/2) * 8;
+
+				if (PowerLimit4Max >= (170 * 8))
+				{
+					PowerLimit4Max = (170 * 8);
+				}
+			}
+			else
+			{
+				if (u8BAT1_RSOC >= 70) // >= 70%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[0] * 8);
+				}
+				else if (u8BAT1_RSOC >= 40) // >= 40%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[1] * 8);
+				}
+				else if (u8BAT1_RSOC >= 20) // >= 20%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[2] * 8);
+				}
+				else // < 20%
+				{
+					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
+				}
+
+				PowerLimit4Max += (u16PD_SysWatt/2) * 8;
+
+				if (PowerLimit4Max >= (154 * 8))
+				{
+					PowerLimit4Max = (154 * 8);
+				}
+			}
 		}
+		// AC only
 		else
 		{
-			PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+			PowerLimit1TDP = (((u16PD_SysWatt/2) - 30) * 8);
+			PowerLimit2Max = (((u16PD_SysWatt/2) - 20) * 8);
+			PowerLimit4Max = (u16PD_SysWatt/2) * 8;
 		}
 	}
+	// DC only
 	else
 	{
-		if (IS_MASK_SET(u8NV_Status, nv_driver_en))
+		if (u16BAT1_DCAP <= 4550)
 		{
-			PowerLimit1TDP = (NV_DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (NV_DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (NV_DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			if (u8BAT1_RSOC >= 70) // >= 70%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_70W_TABLE[0] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[0] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[0] * 8);
+			}
+			else if (u8BAT1_RSOC >= 40) // >= 40%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_70W_TABLE[1] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[1] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[1] * 8);
+			}
+			else if (u8BAT1_RSOC >= 20) // >= 20%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_70W_TABLE[2] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[2] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[2] * 8);
+			}
+			else // < 20%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_70W_TABLE[3] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[3] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
+			}
 		}
 		else
 		{
-			PowerLimit1TDP = (DPL1_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit2Max = (DPL2_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
-			PowerLimit4Max = (DPL4_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+			if (u8BAT1_RSOC >= 70) // >= 70%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_83W_TABLE[0] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[0] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[0] * 8);
+			}
+			else if (u8BAT1_RSOC >= 40) // >= 40%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_83W_TABLE[1] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[1] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[1] * 8);
+			}
+			else if (u8BAT1_RSOC >= 20) // >= 20%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_83W_TABLE[2] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[2] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[2] * 8);
+			}
+			else // < 20%
+			{
+				PowerLimit1TDP = (HWPM_DPL1_DC_83W_TABLE[3] * 8);
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[3] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
+			}
 		}
 	}
 
@@ -451,7 +572,7 @@ void IntelSetSystemPowerState(UINT8 table_id)
 	//RamDebug(0xFA);
 	//RamDebug(u8PState_Table_Id);
 	//RamDebug(u8DPLX_MIN);
-	SetCPUPLxSetting();
+	//SetCPUPLxSetting();
 #endif
 }
 

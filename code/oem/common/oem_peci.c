@@ -2503,6 +2503,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		CLEAR_MASK(u8GPU_Prochot_Cause, GPU_OCP_Peak);
 	}
 
+#if (!define HWPM_DEFINE_DPLX)
 #ifdef SEPARATE_POWER_LIMIT
 	Set_PLx_OCP_Buff();
 #else
@@ -2572,6 +2573,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 #endif // (#ifndef SEPARATE_POWER_LIMIT)
 	SetPL1PL2PL4_Buffer();
 	u8DPL1_Debounce_Count = 3;//Set DPL1 Debounce time ,time base 500ms
+#endif
 }
 #endif /* OCP_DPL1_SUPPORT */
 

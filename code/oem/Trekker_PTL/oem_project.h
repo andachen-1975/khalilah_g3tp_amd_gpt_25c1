@@ -48,7 +48,7 @@
 /****************************************************************************
  *  PROJECT Special function (Setting) define
 *****************************************************************************/
-// G7J, G7JA, G7JB
+// G7J, G7JA, G7JB, G7JC
 #define SUP_5VSTB_RST
 #define SUP_KB_LED_PWR
 #define SUP_LID_DISABLE			// ("LID_Disable" substitute "EMU_LID")
@@ -82,6 +82,9 @@
 
 //------ Auto BBR for EE test --------------
 //#define SUP_RTK_AUTO_BBR
+
+//------ HWPM define DPLX setting--------------
+#define HWPM_DEFINE_DPLX
 
 
 /****************************************************************************

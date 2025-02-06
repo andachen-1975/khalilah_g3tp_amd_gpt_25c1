@@ -953,6 +953,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 #ifdef SUP_PROT_NVDC
 		Protect_NVDC_Detect();
 #endif
+#ifdef HWPM_DEFINE_DPLX
+		SetCPUPLxSetting();
+#endif
 		/* Monitor u8CPU_TEMP or u8CORE2_TEMP, if temp 75C, 85C, then issue SCI. */
 		TemperaturChangeQevent();
 #if (CHARGER_NVDC_SUPPORT)
