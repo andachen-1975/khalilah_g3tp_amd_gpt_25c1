@@ -663,6 +663,7 @@
 	#define SUPPORT_REIMER_UPDATE 		TRUE
 	#define RTK_PD_Port1_TBT			TRUE
 	#define RTK_PD_Port2_TBT			FALSE
+	#define Support_PD_UPCtrl
 
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
 	#define Prj_Unify_Palt				0x00		// LNL / PTL
