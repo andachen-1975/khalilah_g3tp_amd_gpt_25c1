@@ -5333,7 +5333,16 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 		u8learn_mode_cnt=0;
 	}
 
-#endif //(SUP_WA_LEARN_MODE)	
+#endif //(SUP_WA_LEARN_MODE)
+#ifdef SUP_WA_LEARN_MODE_2
+
+	if (IS_MASK_SET(asPDDataS[PortN].PwrSwitch, PD_PwrEnable) || (!Read_ACIN()))
+	{
+		SET_CHARGER_LEARNING();
+		u8learn_mode_cnt=0;
+	}
+
+#endif	// SUP_WA_LEARN_MODE_2
 	CLEAR_MASK(asPDDataS[PortN].Status0, PdUSBInit_OK);
 	asPDDataS[PortN].Status3 = 0x00;
 	asPDDataS[PortN].Status1 = 0x00;
@@ -5433,6 +5442,9 @@ UINT8 RtkPDSetPowerDisable(UINT8 Port_Num)
 	u8learn_mode_status = 0;
 	u8learn_mode_cnt=0;
 #endif //(SUP_WA_LEARN_MODE)
+#ifdef SUP_WA_LEARN_MODE_2
+	u8learn_mode_cnt=0;
+#endif //(SUP_WA_LEARN_MODE)
 #if (TYPEC_PD_PORT_POWER_CONTROL)
 
 	if (Port_Num == PD_Port1)
@@ -5481,6 +5493,42 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 {
 	if (Port_Num >= PD_PortAll)	{ return FALSE; }
 
+#ifdef SUP_WA_LEARN_MODE_2
+
+	if (!is_charger_learning())
+	{
+		if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_GetPwrStatusWait))
+		{
+			return FALSE;
+		}
+
+		if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrStatusConfirm))
+		{
+			if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable))
+			{
+				//already enable
+				u8learn_mode2_cnt = 0;
+				SET_MASK(asPDDataS[Port_Num].PwrSwitch, PD_SetEnable);
+				return TRUE;
+			}
+		}
+		else
+		{
+			SET_MASK(asPDDataS[Port_Num].FlowVar[2], rtGet_PORT_PWR);
+			SET_MASK(asPDDataS[Port_Num].PwrSwitch, PD_GetPwrStatusWait);
+			return FALSE;
+		}
+
+		if (!is_charger_learning())
+		{
+			u8learn_mode2_cnt = 10;
+			SET_CHARGER_LEARNING();
+		}
+
+		return FALSE;
+	}
+
+#endif // SUP_WA_LEARN_MODE_2
 #ifdef SUP_WA_LEARN_MODE
 
 	if (!is_charger_learning())
@@ -6328,6 +6376,14 @@ void RtkT10msTask(void)
 
 void RtkT100msTask(void)
 {
+#ifdef SUP_WA_LEARN_MODE_2
+
+	if (u8learn_mode2_cnt)
+	{
+		u8learn_mode2_cnt--;
+	}
+
+#endif // SUP_WA_LEARN_MODE_2
 }
 
 void RtkT500Task(void)

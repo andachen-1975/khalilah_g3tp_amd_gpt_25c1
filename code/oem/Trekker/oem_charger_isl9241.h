@@ -69,7 +69,7 @@
 */
 #define CHARGER_NVDC_SUPPORT		FALSE//TRUE
 #define VOLT_WUCHG 				    VOLT_WUCHG_4S
-
+#define CHG_VOLT_Def 				0x44C0	// HH04XL
 /*
 * Charger register Table
 */
@@ -302,6 +302,12 @@ static inline BYTE is_charger_learning(void)
 	return IS_MASK_SET(u16SBC_Control1, BIT12);
 }
 #endif	// (SUP_WA_LEARN_MODE)
-
+#ifdef SUP_WA_LEARN_MODE_2
+static inline BYTE is_charger_learning(void)
+{
+	return IS_MASK_SET(u16SBC_Control1, BIT12);
+}
+extern void SET_CHARGER_LEARNING(void);
+#endif // (SUP_WA_LEARN_MODE_2)
 #endif	/* end of ISL9241 */
 #endif 	/* end of OEM_CHARGER_H */
