@@ -2503,7 +2503,7 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 		CLEAR_MASK(u8GPU_Prochot_Cause, GPU_OCP_Peak);
 	}
 
-#if (!define HWPM_DEFINE_DPLX)
+#ifndef HWPM_DEFINE_DPLX
 #ifdef SEPARATE_POWER_LIMIT
 	Set_PLx_OCP_Buff();
 #else
@@ -2551,6 +2551,8 @@ void OCP_DPL1(UINT8 event)//Add Z.M for NL9 DPL1 test
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
 				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
+				RamDebug(0xFF);
+				RamDebug(0x06);
 				break;
 			}
 		}
