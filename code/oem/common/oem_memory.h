@@ -2648,11 +2648,11 @@ typedef struct _T_DEVICE_INFO
 #define ECWTemp1					ECMEM_U16(OEMRAM9+0xFC)
 #define ECWTemp2					ECMEM_U16(OEMRAM9+0xFE)
 
-//*******************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//	OEM RAM A (0008:0A00 ~ 0008:0AFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*******************************************************************************
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM A (0008:0A00 ~ 0008:0AFF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
 /* ### 0x0A00 ~ 0x0A1F ###
  * Cell voltage variable
  */
@@ -2694,7 +2694,9 @@ typedef struct _BAT_Info_Data_Buffer
 #define BAT1_MNAME                  uBAT_Info_Data.u8BAT_Manu_Name
 #define	SMBInfoBuff					ECMEM_PU8(OEMRAMA+0x20)	/* SMBInfoBuff[96] */
 
-/* ### 0x0A90 ~ 0x0A92 ###
+/* Free 0x0A80 ~ 0x0A8F */
+
+/* ### 0x0A90 ~ 0x0A9F ###
  * OEM EC Feature Parameter
  */
 #define	u8PsByte0					ECMEM_U8(OEMRAMA+0x90)
@@ -2709,54 +2711,44 @@ typedef struct _BAT_Info_Data_Buffer
 /* ### 0x0AA0 ~ 0x0ABF ###
  * EC ROM log data
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 typedef struct _EC_Rom_Data
 {
 	UINT8 u8Log_Buf[32];        	/* [BF:A0] EC_BatRomLog[32]*/
 } U_EC_Rom_Data;
 #define uEC_Rom_Data            	(*((U_EC_Rom_Data *)(OEMRAMA+0xA0)))
 #define EC_BatRomLog				uEC_Rom_Data.u8Log_Buf
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 /* ### 0x0AC0 - 0x0FF7 ###
  * EC Control Variable
  */
 #define u8BBKVersion				ECMEM_U8(OEMRAMA+0xC0)
 #if (EC_ACPI_ERR13_RETRY)
-	#define u8ACPI_DebugTime_Count		ECMEM_U8(OEMRAMA+0xC1)
-	#define u8ACPI_DebugTime_Start		ECMEM_U8(OEMRAMA+0xC2)
+	#define u8ACPI_DebugTime_Count	ECMEM_U8(OEMRAMA+0xC1)
+	#define u8ACPI_DebugTime_Start	ECMEM_U8(OEMRAMA+0xC2)
 	#define u8ACPI_DebugTimeOut_Flag    ECMEM_U8(OEMRAMA+0xC3)
 #endif /* (EC_ACPI_ERR13_RETRY) */
-
 #if (CATERR_DETECTION)
-	#define u8CatErr_Assert 			ECMEM_U8(OEMRAMA+0xC4)
-#else
-	//#define   u8OS_SKU 			    ECMEM_U8(OEMRAMA+0xC4)
-#endif /*(CATERR_DETECTION)*/
-//#define u8Q46_DelayTimer      	ECMEM_U8(OEMRAMA+0xC5)
+	#define u8CatErr_Assert 		ECMEM_U8(OEMRAMA+0xC4)
+#endif /* (CATERR_DETECTION) */
 #define u8MUX_Reset_Deffered_Timer	ECMEM_U8(OEMRAMA+0xC5)
 #define MUX_RESET_DEFERRED_TIME		40		// Timebase: 100ms
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 #define u8BIOS_Dbg_Flag				ECMEM_U8(OEMRAMA+0xC6)
 #define BIOS_APU_INIT_Done      	BIT4
 #define BIOS_HRS_Done				BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 #define u8ESCD_Timer				ECMEM_U8(OEMRAMA+0xC7)
 /* Free 0x0AC8 ~ 0x0ACF */
 
 #define u8learn_mode_status			ECMEM_U8(OEMRAMA+0xD0)
-#define pd_chger_start_learn_cnt 		BIT1
-#define pd_chger_set_learn_done			BIT2
-#define pd_chger_set_learn				BIT3
-#define pd_chger_set_force_cmd			BIT4
+#define pd_chger_start_learn_cnt 	BIT1
+#define pd_chger_set_learn_done		BIT2
+#define pd_chger_set_learn			BIT3
+#define pd_chger_set_force_cmd		BIT4
 #define u8learn_mode_cnt			ECMEM_U8(OEMRAMA+0xD1)
 #define u8learn_mode_DEBUG			ECMEM_U8(OEMRAMA+0xD2)
 #define u8learn_mode_DEBUG2			ECMEM_U8(OEMRAMA+0xD3)
-
-
 /* Free 0x0AD4 ~ 0x0ADF */
-
 
 #define RTVCore_VER_before_ID1		ECMEM_U8(OEMRAMA+0xE0)
 #define RTVCore_VER_before_ID2		ECMEM_U8(OEMRAMA+0xE1)
@@ -2773,39 +2765,39 @@ typedef struct _EC_Rom_Data
 #define RTVcore_I2CFWVersion		ECMEM_U8(OEMRAMA+0xED)
 #define RTVcore_NVM_Status_RegEC	ECMEM_U8(OEMRAMA+0xEE)
 #define RTVCode_MISC1				ECMEM_U8(OEMRAMA+0xEF)
-#define REVCore_Match 					BIT0
-#define REVCore_Update_Done				BIT1
-#define REVCore_Update_Failed			BIT2
-#define REVCore_Verify_Request			BIT3
-#define REVCore_I2C_Error				BIT4
-#define REVCore_CheckVer				BIT5
-#define REVCore_Update_Force			BIT6
-#define REVCore_Update_Start			BIT7
+#define REVCore_Match 				BIT0
+#define REVCore_Update_Done			BIT1
+#define REVCore_Update_Failed		BIT2
+#define REVCore_Verify_Request		BIT3
+#define REVCore_I2C_Error			BIT4
+#define REVCore_CheckVer			BIT5
+#define REVCore_Update_Force		BIT6
+#define REVCore_Update_Start		BIT7
+
 /* Free 0x0AF0 ~ 0x0AF7 */
 
 /* ### 0x0AF8 ~ 0x0AFF ###
- * Display Debug Control  Variable
+ * Display Debug Control Variable
  */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define	u8Display_Debug_Message	    ECMEM_U8(OEMRAMA+0xF8)
 #define IKB_60_64                   BIT0
 #define EC_62_66                    BIT1
 #define PS2_DATA                    BIT2
 #define PD_Debug                    BIT3
 #define SB_68_6C                    BIT4
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-#define u16Message_R_Point      ECMEM_U16(OEMRAMA+0xF9)
-#define u16Message_R_Temp       ECMEM_U16(OEMRAMA+0xFA)
-/* Free 0x0AFC ~ 0x0AFF */
+/* Free 0x0AF9 */
+#define u16Message_R_Point			ECMEM_U16(OEMRAMA+0xFA)
+#define u16Message_R_Temp			ECMEM_U16(OEMRAMA+0xFC)
+/* Free 0x0AFE ~ 0x0AFF */
 
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM B (0008:0B00 ~ 0008:0BFF)
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
-/* ### 0x0B00:0x0B1C ###
- * Battery CSP external information
+/*****************************************************************************/
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/* OEM RAM B (0008:0B00 ~ 0008:0BFF)                                         */
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+/*****************************************************************************/
+/* ### 0x0B00:0x0B1F ###
+ * Battery CSP external information (DO NOT move to other address)
  */
 typedef struct _BAT_CSP_ExtInfo
 {
@@ -2821,27 +2813,22 @@ typedef struct _BAT_CSP_ExtInfo
  */
 #define u8Uart_Head 				ECMEM_U8(OEMRAMB+0x20)
 #define u8Uart_Tail 				ECMEM_U8(OEMRAMB+0x21)
-
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uart_Status 			    ECMEM_U8(OEMRAMB+0x22)
-//#define UartOutEn                   BIT0
+//#define UartOutEn                 BIT0
 #define UartInitDone                BIT1
-
 #define UartOutputChg				BIT3
 #define UartOutFromKSI				BIT4
 #define UartOutFromGPE6				BIT5
 #define UartSmbPrntFlg              BIT6
 #define UartOneShotFlg              BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /* Free 0x0B23 ~ 0x0B27 */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 #define u8Uart_Msg_Status           ECMEM_U8(OEMRAMB+0x28)
 #define Msg_Sts_EC                  BIT0
 #define Msg_Sts_Seq                 BIT1
 #define Msg_Sts_Polling             BIT2
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uart_Msg_IO_Flag          ECMEM_U8(OEMRAMB+0x29)
 #define Msg_IO_6064                 BIT0
 #define Msg_IO_6266                 BIT1
@@ -2849,9 +2836,7 @@ typedef struct _BAT_CSP_ExtInfo
 #define Msg_IO_MBOX                 BIT3
 #define Msg_PS_Chg                  BIT4
 #define Msg_QEvt                    BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uart_Msg_SMBus            ECMEM_U8(OEMRAMB+0x2A)
 #define Msg_Smb0                    BIT0
 #define Msg_Smb1                    BIT1
@@ -2861,9 +2846,7 @@ typedef struct _BAT_CSP_ExtInfo
 #define Msg_Smb5                    BIT5
 #define Msg_SmbSupportAddr          BIT6    /* 1: only UartSupportAddrList show msg */
 #define Msg_SmbAll                  BIT7    /* 1: all channel show msg */
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #define u8Uart_Msg_Device           ECMEM_U8(OEMRAMB+0x2B)
 #define Msg_Charger                 BIT0
 #define Msg_PD                      BIT1
@@ -2873,7 +2856,8 @@ typedef struct _BAT_CSP_ExtInfo
 #define Msg_Fan                     BIT5
 #define Msg_ECInputEvent            BIT6
 #define Msg_Adapter                 BIT7
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+/* Free 0x0B2C ~ 0x0B2F */
 
 /* ### 0x0B30 ~ 0x0B5F
  * For PD dump tool used (DO NOT move to other address)
@@ -2881,11 +2865,14 @@ typedef struct _BAT_CSP_ExtInfo
 #define u8PDT_FW_Tunnel_Status      ECMEM_U8(OEMRAMB+0x30)
 #define PDT_BUSY                	BIT0
 #define PDT_ERROR               	BIT1
+
 #define	u8PDT_I2C_Channel			ECMEM_U8(OEMRAMB+0x31)
 #define	u8PDT_FW_Tunnel_Misc		ECMEM_U8(OEMRAMB+0x32)
 #define PDT_WIP                 	BIT0
+
 #define	u8PDT_I2C_Addr		    	ECMEM_U8(OEMRAMB+0x33)
 #define PDT_I2C_Is_Read         	BIT0    /* 1: I2C read, 0: I2C write */
+
 typedef struct _PDT_Data
 {
 	UINT8   u8Cmd_Buf[2];			/* [0x35:0x34] - */
@@ -2903,9 +2890,9 @@ typedef struct _PDT_Data
 
 /* Free 0x0B60 ~ 0x0BEF */
 
-#define u32PDROM_Addr			ECMEM_U32(OEMRAMB+0xF0)	// Chris 0823 check
-#define u32PDROM_Size			ECMEM_U32(OEMRAMB+0xF4)	// Chris 0823 check
-#define u8PwrSourceDebounce		ECMEM_U8(OEMRAMB+0xF8)
+#define u32PDROM_Addr				ECMEM_U32(OEMRAMB+0xF0)
+#define u32PDROM_Size				ECMEM_U32(OEMRAMB+0xF4)
+#define u8PwrSourceDebounce			ECMEM_U8(OEMRAMB+0xF8)
 /* Free 0x0BF9 ~ 0x0BFF */
 
 //*****************************************************************************
