@@ -3025,7 +3025,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 		return;
 	}
 
-	if (SystemIsS0 && (asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != PD_PORT_DRP))
+	if ((SystemIsS0 && (asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != PD_PORT_DRP))
+			&& IS_MASK_CLEAR(asPDDataS[Port].Status3, Pd_PortEnable))
 	{
 		/*
 		 * For USB charging feataure disable form sink in Sx to S0
@@ -3039,7 +3040,7 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 		 */
 		return;
 	}
-	
+
 #if (SUPPORT_PD_BC12)
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))
