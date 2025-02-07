@@ -3030,7 +3030,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 		return;
 	}
 
-	if (SystemIsS0 && (asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != PD_PORT_DRP))
+	if ((SystemIsS0 && (asPDDataS[Port].BC12_Status.field.SetPortRoleBackup != PD_PORT_DRP))
+			&& IS_MASK_CLEAR(asPDDataS[Port].Status3, Pd_PortEnable))
 	{
 		/*
 		 * For USB charging feataure disable form sink in Sx to S0

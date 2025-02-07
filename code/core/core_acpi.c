@@ -759,6 +759,50 @@ void SetTotalBurstTime(void)
 	BurstModeInstructionDelay = 140;
 }
 
+
+
+/**
+ * ****************************************************************************
+ * eSpiVW_SCI_Delay
+ * ACPI Interrupt SCI dealy active
+ *
+ * ****************************************************************************
+ */
+
+void eSpiVW_SCI_Delay(void)
+{
+	/*
+	 * Follow Intel Chipset datasheet required
+	 * Secondary eSPI must assert SCI at least 100us for SCI event to recognized
+	 */
+#if CONFIG_SCI_ESPI_VW_DEALY
+	UINT8	i;
+	i = 6;
+
+	while (i > 0)
+	{
+		WNCKR = 0x00;	/* Delay 15.26 us */
+
+		if (IS_MASK_SET(PM1STS, P_IBF))
+		{
+			break;
+		}
+
+		i--;
+	}
+
+#else
+	//org
+	WNCKR = 0x00;	/* Delay 15.26 us */
+	WNCKR = 0x00;	/* Delay 15.26 us */
+	//	WNCKR = 0x00;	/* Delay 15.26 us */
+	//	WNCKR = 0x00;	/* Delay 15.26 us */
+	//	WNCKR = 0x00;	/* Delay 15.26 us */
+	//	WNCKR = 0x00;	/* Delay 15.26 us */
+#endif
+}
+
+
 /**
  * ****************************************************************************
  * Generate an SCI interrupt.
@@ -779,9 +823,7 @@ void ACPI_Gen_Int(BYTE Qevent)
 	}
 
 	Hook_SCION();
-	/* Delay 15.26 us */
-	WNCKR = 0x00;
-	WNCKR = 0x00;
+	eSpiVW_SCI_Delay();
 	Hook_SCIOFF();
 
 	if (Qevent == QeventSCI)
