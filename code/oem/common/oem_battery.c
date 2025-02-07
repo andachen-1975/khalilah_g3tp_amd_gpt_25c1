@@ -2503,8 +2503,10 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		break;
 
 	case Bat_Ship_mode_SendCmd :
+#if (EC_ROM_LOG_SUPPORT)
 		/* Save enter ship mode event!! */
 		OEM_BatteryStorgeModeLogUpdate(0, ShipModeEnterFromHotkey);
+#endif
 		/*
 		 * battery ship mode : ship command (0x03)
 		 * send ship command to battery enter ship mode

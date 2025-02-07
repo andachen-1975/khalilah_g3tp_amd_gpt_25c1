@@ -1145,9 +1145,11 @@ void PM2_Cmd_9F(void)		// NEED TO CHECK 0613
 	BRAM[53] = 0x01;
 #endif
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD) && (TYPEC_PD_ROMLESS))
+#if (EC_ROM_LOG_SUPPORT)
 	Oem_ReadECRomLog();
 	SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x01;
 	Oem_SaveECRomLog();
+#endif
 	BRAM[46] = 0x01;
 #endif
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))

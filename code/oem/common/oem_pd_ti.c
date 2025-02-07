@@ -2409,9 +2409,11 @@ void PD_Port_Init(UINT8 Port_Num)
 			{
 				if (IS_MASK_SET(u8POWER_FLAG3, pd_fw_update))
 				{
+#if (EC_ROM_LOG_SUPPORT)
 					Oem_ReadECRomLog();
 					SPIBuffer[ECLOG_PD_IC_UPDATE] = 0x00;
 					Oem_SaveECRomLog();
+#endif
 					CLEAR_MASK(u8POWER_FLAG3, pd_fw_update);
 					BRAM[46] = 0x00;
 					u8EC_Auto_Power_On = 1;
@@ -2437,6 +2439,7 @@ void PD_Port_Init(UINT8 Port_Num)
 
 #endif
 #endif
+#if 0
 
 			if (IS_MASK_SET(u8POWER_FLAG3,pd_fw_update))
 			{
@@ -2449,6 +2452,8 @@ void PD_Port_Init(UINT8 Port_Num)
 				CLEAR_MASK(u8POWER_FLAG3,pd_fw_update);
 				u8EC_Auto_Power_On = 1;
 			}
+
+#endif
 
 			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))
 			{
@@ -3039,7 +3044,7 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 		 */
 		return;
 	}
-	
+
 #if (SUPPORT_PD_BC12)
 
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CTRL, PD_I2C_Read_Buffer, 0))

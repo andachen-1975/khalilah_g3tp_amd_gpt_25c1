@@ -563,6 +563,65 @@ void OEM_ShutDownCauseUpdate(void)
 }
 #endif /*(EC_ROM_LOG_SHUTDOWN_CODE)*/
 
+/*
+ *
+ */
+void CheckSystemResumeSource(void)		// [CHECKED]
+{
+	if (u8Check_Resume_Ren3 != 0)
+	{
+		/*
+		 * Wait Battery Enter Storage Mode
+		 */
+		u8Check_Resume_Ren3--;
+
+		if (IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_wake_shipmode))
+		{
+#ifdef HP_BAT_STORAGE_MODE
+
+			if (u8Check_Resume_Ren3 == 0)
+			{
+				u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
+				u8STORAGE_ReEnter = TRUE;
+			}
+
+			if (Read_ACIN())
+			{
+				/* Check AC Adapter Plug-in */
+				u8Check_Resume_Ren3 = 0;
+				u8STORAGE_ReEnter = FALSE;
+			}
+
+#endif
+		}
+		else
+		{
+			if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_block_charge))
+			{
+#ifdef HP_BAT_SHIP_MODE
+
+				if (u8Check_Resume_Ren3 == 0)
+				{
+					if (Read_ACIN())
+					{
+						u8Check_Resume_Ren3 = 1;
+					}
+					else
+					{
+						u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
+						u8STORAGE_ReEnter = TRUE;
+						ReadBatteryInformation();
+					}
+				}
+
+#endif
+			}
+		}
+	}
+}
+
+#endif /*(EC_ROM_LOG_SUPPORT)*/
+
 #if (SUPPORT_PD_HEADER)
 #if (PROJECT_PLATFORM == G3TA_RPL_HR)
 	/* For PD_IC_1 */
@@ -696,65 +755,6 @@ UINT8 Oem_Search_PD_Header(UINT8 Port_Num)
 	return findit;
 }
 #endif
-
-/*
- *
- */
-void CheckSystemResumeSource(void)		// [CHECKED]
-{
-	if (u8Check_Resume_Ren3 != 0)
-	{
-		/*
-		 * Wait Battery Enter Storage Mode
-		 */
-		u8Check_Resume_Ren3--;
-
-		if (IS_MASK_CLEAR(u8BAT1_CHARGE_STATUS, bat_wake_shipmode))
-		{
-#ifdef HP_BAT_STORAGE_MODE
-
-			if (u8Check_Resume_Ren3 == 0)
-			{
-				u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
-				u8STORAGE_ReEnter = TRUE;
-			}
-
-			if (Read_ACIN())
-			{
-				/* Check AC Adapter Plug-in */
-				u8Check_Resume_Ren3 = 0;
-				u8STORAGE_ReEnter = FALSE;
-			}
-
-#endif
-		}
-		else
-		{
-			if (IS_MASK_SET(u8BAT1_CHARGE_STATUS, bat_block_charge))
-			{
-#ifdef HP_BAT_SHIP_MODE
-
-				if (u8Check_Resume_Ren3 == 0)
-				{
-					if (Read_ACIN())
-					{
-						u8Check_Resume_Ren3 = 1;
-					}
-					else
-					{
-						u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
-						u8STORAGE_ReEnter = TRUE;
-						ReadBatteryInformation();
-					}
-				}
-
-#endif
-			}
-		}
-	}
-}
-
-#endif /*(EC_ROM_LOG_SUPPORT)*/
 
 #ifdef HP_25C1_BATTERY_CHANGED
 void GetBatteryChangedData(void)

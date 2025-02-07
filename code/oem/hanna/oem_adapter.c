@@ -20,7 +20,7 @@
 #if (DEBUG_ADAPTER)
 	#define AdpRamDebug(x)          	RamDebug(x)
 #else
-	#define AdpRamDebug(x)          {}
+	#define AdpRamDebug(x)          	{}
 #endif
 
 /*

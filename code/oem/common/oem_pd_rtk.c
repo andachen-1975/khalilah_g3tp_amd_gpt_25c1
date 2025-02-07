@@ -5370,7 +5370,7 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 	PD_FAStatus[PortN] = 0;
 #ifdef Support_PD_UPCtrl
 	CLEAR_MASK(asPDDataS[PortN].UnConsPWRStatus,ext_power_snk_enable+ext_power_set2);
-#endif	
+#endif
 }
 
 #if (TYPEC_PD_CHARGER)
@@ -6541,12 +6541,12 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 	UINT8 ex_pwr_p2 = 0;
 	UINT8 i;
 	static UINT8 swap_delay = 0;
-	
+
 	if (pPPM.power_on_delay)
 	{
 		return;
 	}
-	
+
 	if (swap_delay)
 	{
 		swap_delay--;
