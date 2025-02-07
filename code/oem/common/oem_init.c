@@ -161,7 +161,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &SCLKTS_A, 	0x02        },      /* 0x02 = 100KHz ; 0x03 = 400KHz */
 	{ &SCLKTS_B, 	0x02        },
 	{ &SCLKTS_C, 	0x02        },
-	{ &SCLKTS_D, 	0x03        },
+	{ &SCLKTS_D, 	0x02        },
 	{ &HOCTL2_A, 	HOCTL2_SMHEN       },
 	{ &HOCTL_A, 	0x03        },		/* INTREN + KILL */
 	{ &HOCTL_A, 	0x01        },		/* INTREN */
