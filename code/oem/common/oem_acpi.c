@@ -2374,10 +2374,11 @@ void Hook_Acpi_Error_13_WA(void)
 			if (u8ACPI_DebugTime_Count < 40)
 			{
 				u8ACPI_DebugTime_Count++;
-				Hook_SCION();
-				WNCKR = 0x00; /* Delay 15.26 us */
-				WNCKR = 0x00; /* Delay 15.26 us */
-				Hook_SCIOFF();
+				//Hook_SCION();
+				//WNCKR = 0x00; /* Delay 15.26 us */
+				//WNCKR = 0x00; /* Delay 15.26 us */
+				//Hook_SCIOFF();
+				ACPI_Gen_Int(ACPI_CMD_SCI);
 			}
 			else
 			{
