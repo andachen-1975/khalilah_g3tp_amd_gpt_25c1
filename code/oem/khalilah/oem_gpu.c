@@ -510,32 +510,49 @@ void GpuSetDeviceState(void)
 	{
 		if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 		{
-			/* system in AC mode */
-			if (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
+			if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
 			{
-				/* GPU Dx Control by HP OGH */
-				u8EC_GPU_DX_STATE = 0xD1;
+				if ((IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+						&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+						&& ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W))
+				{
+					u8EC_GPU_DX_STATE = 0xD5;
+				}
+				else
+				{
+					u8EC_GPU_DX_STATE = 0xD2;
+				}
 			}
 			else
 			{
-				/* GPU Dx Control by EC */
-				switch (u8DPLX)
+				/* system in AC mode */
+				if (IS_MASK_SET(u8HP_OGH_FLAG,HP_OGH_is_Existed))
 				{
-				case 0 :
-				case 1 :
-				case 2 :
-				case 3 :
+					/* GPU Dx Control by HP OGH */
 					u8EC_GPU_DX_STATE = 0xD1;
-					break;
+				}
+				else
+				{
+					/* GPU Dx Control by EC */
+					switch (u8DPLX)
+					{
+					case 0 :
+					case 1 :
+					case 2 :
+					case 3 :
+						u8EC_GPU_DX_STATE = 0xD1;
+						break;
 
-				case 4 :
-				case 5 :
-				case 6 :
-					u8EC_GPU_DX_STATE = 0xD2;
-					break;
+					case 4 :
+					case 5 :
+					case 6 :
+						u8EC_GPU_DX_STATE = 0xD2;
+						break;
 
-				default:
-					break;
+					default:
+						break;
+					}
 				}
 			}
 
