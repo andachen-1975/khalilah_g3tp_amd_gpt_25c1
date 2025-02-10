@@ -2446,7 +2446,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
 	if (IS_MASK_SET(asPDDataS[portnum].Status1, PdPortConnect)
 			&& IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)	// sink
-			&& IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
+			&& IS_MASK_CLEAR(u8EVT_Status1, Barrel_In))
 	{
 		if (pd_battery_Reboot_delay == 0)
 		{
