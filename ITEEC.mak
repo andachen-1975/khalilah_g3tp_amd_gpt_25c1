@@ -96,6 +96,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_acpi.o\
 	$(OBJ_PATH)/oem_adc.o\
 	$(OBJ_PATH)/oem_asm.o\
+	$(OBJ_PATH)/oem_adapter.o\
 	$(OBJ_PATH)/oem_battery.o\
 	$(OBJ_PATH)/oem_cir.o\
 	$(OBJ_PATH)/oem_debug.o\
@@ -325,10 +326,10 @@ iteec.adx:$(OBJS)$(OBJ_API_EC)
 # Compile oem file
 #//****************************************************************************
 $(OBJ_PATH)/%.o:%.c $(subst $(space),/*.h ,$(all_includes))/*.h
-		$(CC) $(CDirectives) $(ITE_DEFS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\$*.o $<
+		$(CC) $(CDirectives) $(ITE_DEFS) $(CFLAGS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\$*.o $<
 
 $(OBJ_PATH)/crt0.o:code\riscv\boot\crt0.s $(subst $(space),/*.h ,$(all_includes))/*.h
-		$(CC) $(CDirectives) $(ITE_DEFS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\crt0.o code\riscv\boot\crt0.S
+		$(CC) $(CDirectives) $(ITE_DEFS) $(CFLAGS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\crt0.o code\riscv\boot\crt0.S
 
 $(OBJ_PATH)/os_cpu_a.o:code\riscv\boot\os_cpu_a.s $(All_Include)
-		$(CC) $(CDirectives) $(ITE_DEFS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\os_cpu_a.o code\riscv\boot\os_cpu_a.S
+		$(CC) $(CDirectives) $(ITE_DEFS) $(CFLAGS) $(subst .\code, -I.\code,$(all_includes)) -o $(OBJ_PATH)\os_cpu_a.o code\riscv\boot\os_cpu_a.S
