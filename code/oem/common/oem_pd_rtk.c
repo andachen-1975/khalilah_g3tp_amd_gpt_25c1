@@ -3663,6 +3663,12 @@ static UINT8 rt_check_vdo(UINT8 portnum_on_vendor_pd)	// 20240313 CHECK AGAIN
 		asPDDataS[portnum_on_vendor_pd].SVID_Lo = PD_I2C_Read_Buffer[5];
 		asPDDataS[portnum_on_vendor_pd].SVID_Hi = PD_I2C_Read_Buffer[6];
 	}
+	else if (u8RtkPD_Message_Len >= 4)
+	{
+		asPDDataS[portnum_on_vendor_pd].SVID = (*(UINT16*)(&PD_I2C_Read_Buffer[0]));
+		asPDDataS[portnum_on_vendor_pd].SVID_Lo = PD_I2C_Read_Buffer[0];
+		asPDDataS[portnum_on_vendor_pd].SVID_Hi = PD_I2C_Read_Buffer[1];
+	}
 
 	if (asPDDataS[portnum_on_vendor_pd].SVID != 0x0000)
 	{
