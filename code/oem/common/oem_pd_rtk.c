@@ -213,7 +213,7 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 				bk_chargestatus[portnum_in_total_pd] = 0xff;
 				pPPM.pollingbatterychargingstatus_time = 300;
 				pPPM.detect_battcharging = 1;
-			}	
+			}
 		}
 	}
 	else
@@ -221,7 +221,7 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 		pPPM.detect_battcharging = 0;
 		pPPM.pollingbatterychargingstatus_time = 0;
 		bk_chargestatus[portnum_in_total_pd] = 0x00;
-		
+
 		// +EDWU20250204
 		if (portnum_in_total_pd == PD_Port1) // Port1 plug out,
 		{
@@ -263,7 +263,7 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 			&& (pPPM.uECevent_Port[portnum_in_total_pd].field.b1PowerDir == typec_connector_op_consumer))
 	{
 		if (pPPM.pollingbatterychargingstatus_time && Check_2Port_PD_AdpIn(portnum_in_total_pd))
-		//if (pPPM.pollingbatterychargingstatus_time)
+			//if (pPPM.pollingbatterychargingstatus_time)
 		{
 			pPPM.pollingbatterychargingstatus_time--;
 
@@ -2877,6 +2877,7 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	{
 		//asPDDataS[portnum_in_total_pd].Status3 = 0;
 		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
 		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
 		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
 	}
@@ -5773,7 +5774,7 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 	if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrConfirm))
 	{
 		RtkChgPwrPath_Hook(Port_Num); // +EDWU20250207
-		
+
 		if (IS_MASK_CLEAR(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable))
 		{
 			SET_MASK(asPDDataS[Port_Num].FlowVar[0], rtSet_PORT_PWR);
