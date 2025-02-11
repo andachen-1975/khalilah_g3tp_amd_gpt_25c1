@@ -641,6 +641,12 @@ UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 		RtkCheckBatChargeStatus(portnum_in_total_pd);
 #endif
 
+		// Reserved by Steven.
+		//	if (IS_MASK_SET(asPDDataS[portnum_on_vendor_pd].FlowVar[0], rtGet_VDM))
+		//	{
+		//		return FALSE;
+		//	}
+
 		if (RtkCheckI2CIntActive(portnum_on_vendor_pd))
 		{
 			RTKPD_RamDebug(0xD0);
@@ -5207,6 +5213,7 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 void rt_Oem_Pd_OpCmdCenter(void)
 {
 	UINT8 i,j;
+	UINT8 cnt,has_cmd;
 	UINT8 cmdindex;
 	UINT8 process_status;
 	UINT8 portnum_in_total_pd = pPPM.do_oem_ctrl_port;
@@ -5240,6 +5247,55 @@ void rt_Oem_Pd_OpCmdCenter(void)
 		{
 			if (pPPM.u8finistateCmd == 0)
 			{
+#if (1) // For quickly service PD event for get vdm - 20250210
+				has_cmd = 0;
+
+				if (IS_MASK_SET(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_VDM))
+				{
+					asPDDataS[portnum_in_total_pd].FlowVarIndex = 4;
+					cmdindex = asPDDataS[portnum_in_total_pd].FlowVarIndex;
+					pPPM.u8finistateCmd = asPDDataS[portnum_in_total_pd].FlowVarIndex + 1;
+					cnt = (PD_FLOWSIZE * 8);
+				}
+				else
+				{
+					for (i = 0 ; i < PD_FLOWSIZE ; i++)
+					{
+						if (asPDDataS[portnum_in_total_pd].FlowVar[i])
+						{
+							has_cmd = 1;
+							break;
+						}
+					}
+
+					cnt = 0;
+				}
+
+				while (has_cmd && (cnt<(PD_FLOWSIZE * 8)))
+				{
+					if (asPDDataS[portnum_in_total_pd].FlowVarIndex >= PD_FLOWSIZE * 8)
+					{
+						asPDDataS[portnum_in_total_pd].FlowVarIndex = 0;
+					}
+
+					cmdindex = asPDDataS[portnum_in_total_pd].FlowVarIndex;
+					j = cmdindex / 8;
+					i = (cmdindex % 8);
+
+					if (IS_MASK_SET(asPDDataS[portnum_in_total_pd].FlowVar[j], BIT(i)))
+					{
+						pPPM.u8finistateCmd = asPDDataS[portnum_in_total_pd].FlowVarIndex + 1;
+						RTKPD_RamDebug(0xD1);
+						RTKPD_RamDebug(pPPM.u8finistateCmd);
+						break;
+					}
+
+					asPDDataS[portnum_in_total_pd].FlowVarIndex++;
+					cnt++;
+				}
+
+#else	// (1)	
+
 				if (asPDDataS[portnum_in_total_pd].FlowVarIndex >= PD_FLOWSIZE * 8)
 				{
 					asPDDataS[portnum_in_total_pd].FlowVarIndex = 0;
@@ -5260,6 +5316,8 @@ void rt_Oem_Pd_OpCmdCenter(void)
 
 					asPDDataS[portnum_in_total_pd].FlowVarIndex++;
 				}
+
+#endif	// (1)				
 			}
 
 			if (pPPM.u8finistateCmd)
