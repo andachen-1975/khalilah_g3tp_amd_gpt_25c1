@@ -1432,6 +1432,8 @@ extern UINT8 RtkPDSetPowerEnable(UINT8 Port_Num);
 extern UINT8 RtkPDGetPowerPath(UINT8 Port_Num);
 extern UINT8 RtkPDGetPowerButtonPressed(void);
 extern UINT8 is_rt_pd_process(UINT8 portID);
+extern void RtkChgPwrPath_Hook(UINT8 Port_Num); // EDWU20250206
+
 #endif
 
 #endif
