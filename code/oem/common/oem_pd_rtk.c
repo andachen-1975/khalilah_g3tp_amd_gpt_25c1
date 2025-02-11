@@ -178,6 +178,25 @@ UINT8 RtkCheckI2CIntActive(UINT8 portnum_on_vendor_pd)
 
 
 #ifndef SUP_RTK_UCSI_MSG
+BYTE Check_2Port_PD_AdpIn(UINT8 portnum_in_total_pd)
+{
+	UINT8 result = FALSE;
+
+	if (IS_MASK_SET(asPDDataS[PD_Port1].PwrStat, PD_Ada)
+			&& IS_MASK_SET(asPDDataS[PD_Port2].PwrStat, PD_Ada))
+	{
+		if (IS_MASK_SET(asPDDataS[portnum_in_total_pd].PwrStat, PD_Enable))
+		{
+			result = TRUE;
+		}
+	}
+	else
+	{
+		result = TRUE;
+	}
+
+	return result;
+}
 
 static UINT8 bk_chargestatus[2];
 static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total_pd)
@@ -187,10 +206,14 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 	{
 		if (pPPM.detect_battcharging == 0)
 		{
-			pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
-			pPPM.pollingbatterychargingstatus_time = 300;
-			pPPM.detect_battcharging = 1;
-			bk_chargestatus[portnum_in_total_pd] = 0xff;
+			// +EDWU20250205
+			if (Check_2Port_PD_AdpIn(portnum_in_total_pd))
+			{
+				pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus = typec_battery_charging_status_normal_charging;
+				bk_chargestatus[portnum_in_total_pd] = 0xff;
+				pPPM.pollingbatterychargingstatus_time = 300;
+				pPPM.detect_battcharging = 1;
+			}	
 		}
 	}
 	else
@@ -198,6 +221,30 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 		pPPM.detect_battcharging = 0;
 		pPPM.pollingbatterychargingstatus_time = 0;
 		bk_chargestatus[portnum_in_total_pd] = 0x00;
+		
+		// +EDWU20250204
+		if (portnum_in_total_pd == PD_Port1) // Port1 plug out,
+		{
+			/* then check Port2 is plug in adpater */
+			if (IS_MASK_SET(asPDDataS[PD_Port2].PwrStat, PD_Ada)
+					&& IS_MASK_CLEAR(asPDDataS[PD_Port2].PwrStat, PD_Enable))
+			{
+				//RamDebug(0x51);
+				//RamDebug(asPDDataS[PD_Port2].PwrStat);
+				bk_chargestatus[PD_Port2] = 0xff;
+			}
+		}
+		else  if (portnum_in_total_pd == PD_Port2)  // Port2 plug out,
+		{
+			/*  then check Port1 is plug in adpater */
+			if (IS_MASK_SET(asPDDataS[PD_Port1].PwrStat, PD_Ada)
+					&& IS_MASK_CLEAR(asPDDataS[PD_Port1].PwrStat, PD_Enable))
+			{
+				//RamDebug(0x52);
+				//RamDebug(asPDDataS[PD_Port1].PwrStat);
+				bk_chargestatus[PD_Port1] = 0xff;
+			}
+		}
 	}
 }
 
@@ -215,7 +262,8 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 	if ((pPPM.uECevent_Port[portnum_in_total_pd].field.b1ConStatus == typec_connector_in)
 			&& (pPPM.uECevent_Port[portnum_in_total_pd].field.b1PowerDir == typec_connector_op_consumer))
 	{
-		if (pPPM.pollingbatterychargingstatus_time)
+		if (pPPM.pollingbatterychargingstatus_time && Check_2Port_PD_AdpIn(portnum_in_total_pd))
+		//if (pPPM.pollingbatterychargingstatus_time)
 		{
 			pPPM.pollingbatterychargingstatus_time--;
 
@@ -306,6 +354,38 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 		//debug_test1[portnum_in_total_pd] = pPPM.uECevent_Port[portnum_in_total_pd].field.batterychargingstatus;
 	}
 }
+
+// +EDWU20250206
+void RtkChgPwrPath_Hook(UINT8 Port_Num)
+{
+	if (pPPM.detect_battcharging)
+	{
+		pPPM.detect_battcharging = 0;
+
+		// +EDWU20250207
+		if (IS_MASK_SET(asPDDataS[PD_Port1].PwrStat, PD_Ada)
+				&& IS_MASK_SET(asPDDataS[PD_Port2].PwrStat, PD_Ada))
+		{
+			if (Port_Num == PD_Port1)
+			{
+				pPPM.uECevent_Port[PD_Port2].field.batterychargingstatus = typec_battery_charging_status_not_charging;
+				pPPM.u16Event[PD_Port2] |= (pPPM.u16NotifyMask & (NT_CONNECT_CHANGE));
+				pPPM.u16Event[PD_Port1] |= (pPPM.u16NotifyMask & (NT_BATTERY_CHARGING_STATUS_CHANGE));
+				RamDebug(0x60);
+			}
+			else
+			{
+				pPPM.uECevent_Port[PD_Port1].field.batterychargingstatus = typec_battery_charging_status_not_charging;
+				pPPM.u16Event[PD_Port1] |= (pPPM.u16NotifyMask & (NT_CONNECT_CHANGE));
+				pPPM.u16Event[PD_Port2] |= (pPPM.u16NotifyMask & (NT_BATTERY_CHARGING_STATUS_CHANGE));
+				RamDebug(0x61);
+			}
+		}
+
+		// -EDWU20250207
+	}
+}
+// -EDWU20250206
 #endif // (SUP_RTK_UCSI_MSG)
 /*
  * ACK_CC_CI (Acknowledge Command Completion and/or Change Indication) : 0x0A
@@ -5692,6 +5772,8 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 
 	if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrConfirm))
 	{
+		RtkChgPwrPath_Hook(Port_Num); // +EDWU20250207
+		
 		if (IS_MASK_CLEAR(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable))
 		{
 			SET_MASK(asPDDataS[Port_Num].FlowVar[0], rtSet_PORT_PWR);
