@@ -39,11 +39,10 @@ void Hook_ECCSModeExitNotify(void)
 	/*
 	 * Send runtime SCI to wake
 	 */
-	//Hook_SCION();
-	//WNCKR = 0x00;               // Delay 15.26 us
-	//WNCKR = 0x00;               // Delay 15.26 us
-	//Hook_SCIOFF();
-	ACPI_Gen_Int(ACPI_CMD_SCI);
+	Hook_SCION();
+	WNCKR = 0x00;               // Delay 15.26 us
+	WNCKR = 0x00;               // Delay 15.26 us
+	Hook_SCIOFF();
 }
 
 
