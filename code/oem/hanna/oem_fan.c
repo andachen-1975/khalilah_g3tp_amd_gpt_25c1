@@ -2198,7 +2198,9 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 
 		/* The 8 second CPU average temperature */
 		u8CPU_8S_Temp=(UINT8)((wTemp1 >> 0x03));
+#ifndef	SUP_CPUT_AVG_CHANGE
 		u8CPU_TEMP=u8CPU_8S_Temp;
+#endif
 
 		if ((u8CPU_8S_Temp_Index % 8) == 0)
 		{
@@ -2214,6 +2216,12 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 				uCPU_Temp_Data.bCPU_16S_Temp=(UINT8)((wTemp1 >> 1));
 			}
 
+#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
+#if (PLATFORM_ID == INTEL_PLATFORM)
+			/* compare 16s/8s average temperature!! */
+			u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
+#endif
+#endif
 			uCPU_Temp_Data.CPU_Temp_32s_Index++;
 
 			if (uCPU_Temp_Data.CPU_Temp_32s_Index >= 4)
@@ -2237,16 +2245,22 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 					wTemp1 = uCPU_Temp_Data.CPU_64S_TempBuf[0] + uCPU_Temp_Data.CPU_64S_TempBuf[1];
 					uCPU_Temp_Data.bCPU_64S_Temp = (UINT8)(wTemp1 >> 1);
 				}
-
-				/* compare 32s/8s average temperature!! */
-				u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
 			}
+
+#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
+#if (PLATFORM_ID == AMD_PLATFORM)
+			/* compare 32s/8s average temperature!! */
+			u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
+#endif
+#endif
 		}
 	}
 	else
 	{
 		u8CPU_8S_Temp=u8cpu_temp;
+#ifndef	SUP_CPUT_AVG_CHANGE
 		u8CPU_TEMP=u8cpu_temp;
+#endif
 	}
 
 	/* process every 1s!! FA mode mark in function */

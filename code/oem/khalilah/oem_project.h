@@ -20,8 +20,8 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
-#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+//#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -461,7 +461,7 @@
 #define BARREL_RTL_DX_SUPPORT			FALSE
 #define FAN_NOISE_SIGNAL_SUPPORT		TRUE	/* True : Microsoft fan noise reduction feature (HP Fan Noise Signal) Implement */
 #define THERMISTER_S4_SUPPORT   		TRUE	/* True : Board sensor enter S4 */
-
+#define SUP_CPUT_AVG_CHANGE						/* For HP & Thermal define > to 16s/8s (Rising/Falling).	*/
 //-----------------------------------------------------------------------------
 // Battery
 //-----------------------------------------------------------------------------
