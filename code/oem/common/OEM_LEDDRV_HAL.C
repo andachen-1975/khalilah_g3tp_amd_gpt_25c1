@@ -696,22 +696,22 @@ const Diag_Test_Mode LEDWaveTest_1[] =
 const Diag_Test_Mode LEDWaveTest_2[] =
 {
 	{{   0,   0,   0,   0}},
-	{{   0,   0, 100, 100}},
-	{{   0, 100, 100, 100}},
-	{{ 100, 100, 100, 100}},
-	{{ 100, 100,   0,   0}},
 	{{ 100,   0,   0,   0}},
+	{{ 100, 100,   0,   0}},
+	{{ 100, 100, 100, 100}},
+	{{   0, 100, 100, 100}},
+	{{	 0,   0, 100, 100}},
 };
 
 /* From left to right */
 const Diag_Test_Mode LEDWaveTest_3[] =
 {
 	{{   0,   0,   0,   0}},
-	{{ 100,   0,   0,   0}},
-	{{ 100, 100,   0,   0}},
-	{{ 100, 100, 100, 100}},
+	{{   0,   0, 100, 100}},
 	{{   0, 100, 100, 100}},
-	{{	 0,   0, 100, 100}},
+	{{ 100, 100, 100, 100}},
+	{{ 100, 100,   0,   0}},
+	{{ 100,   0,   0,   0}},
 };
 
 void ClearHPDiagKBLedTestMode(void)
@@ -759,6 +759,11 @@ void HPDiagKBLedTestMode(void)
 			LedPwrOnAnimationColorSet();
 		}
 	}
+	else
+	{
+		/* Not 4 zone KB or System not in UEFI F2 diag mode */
+		ClearHPDiagKBLedTestMode();
+	}
 }
 
 void ProcessTestModeLed(void)
@@ -770,6 +775,9 @@ void ProcessTestModeLed(void)
 	{
 		SET_MASK(u8Led4ZoneTestMode, WaveTest_Init);
 		u8Led4ZoneTesIndex = 0;
+		u8Led4ZoneTestDelay = 0;
+		u8KBLed_Timer = 0x00;
+		u8KBLed_Event = 0x00;
 	}
 
 	switch (u8Led4ZoneTestDir)
