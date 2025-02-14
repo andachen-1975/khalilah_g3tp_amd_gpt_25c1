@@ -71,6 +71,23 @@ const thermal ThermalTable1_KR_GN21[] =
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
+const thermal ThermalTable1_DR_GN22[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  33,   0,  48,  45,  19,  16  }, // Level 0
+	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
+	{   0,  99,  38,  35,  52,  49,  23,  21  }, // Level 2
+	{  70,  99,  40,  36,  55,  51,  25,  23  }, // Level 3
+	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
+	{  89,  77,   0,  99,   0,  99,  29,  31  }, // Level 5
+	{  90,  85,   0,  99,   0,  99,  32,  34  }, // Level 6
+	{  92,  86,   0,  99,   0,  99,  36,  38  }, // Level 7
+	{  93,  87,   0,  99,   0,  99,  40,  42  }, // Level 8
+	{  95,  89,   0,  99,   0,  99,  44,  46  }, // Level 9
+	{ 127,  90,   0,  99,   0,  99,  47,  49  }, // Level 10
+	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
+};
+
 const thermal ThermalTable1_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
@@ -104,6 +121,23 @@ const thermal ThermalTable2_KR_GN21[] =
 	{  76,  73,   0,  99,   0,  99,  42,  44  }, // Level 8
 	{  77,  75,   0,  99,   0,  99,  45,  47  }, // Level 9
 	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
+	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
+};
+
+const thermal ThermalTable2_DR_GN22[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
+	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
+	{   0,  99,  38,  35,  54,  51,  23,  21  }, // Level 2
+	{  68,  99,  40,  36,  57,  53,  25,  23  }, // Level 3
+	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
+	{  72,  68,   0,  99,   0,  99,  29,  31  }, // Level 5
+	{  73,  70,   0,  99,   0,  99,  32,  34  }, // Level 6
+	{  74,  72,   0,  99,   0,  99,  36,  38  }, // Level 7
+	{  76,  73,   0,  99,   0,  99,  40,  42  }, // Level 8
+	{  77,  75,   0,  99,   0,  99,  44,  46  }, // Level 9
+	{ 127,  76,   0,  99,   0,  99,  47,  49  }, // Level 10
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
@@ -722,24 +756,51 @@ void InitThermalTable1(void)
 
 			while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
 			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
+				switch (u8Board_Id)
+				{
+				case K_BOARD_ID_G3V :
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_DR_GN22[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
-				if (u8Thermal_Id == Use_IR_Sensor)
-				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_IR_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_IR_Off;
-				}
-				else
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22[index].CFan_IR_Off;
+					}
+					else
 #endif
-				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_NTC_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_NTC_Off;
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_DR_GN22[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_DR_GN22[index].CFan2_Tar_RPM;
+					break;
+
+				default:
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_KR_GN21[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_KR_GN21[index].CFan2_Tar_RPM;
+					break;
 				}
 
-				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_KR_GN21[index].CFan1_Tar_RPM;
-				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_KR_GN21[index].CFan2_Tar_RPM;
 				index++;
 			}
 
@@ -797,24 +858,50 @@ void InitThermalTable2(void)
 		default:
 			while (index<(sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)))
 			{
-				*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
-				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_KR_GN21[index].CFan_Off;
+				switch (u8Board_Id)
+				{
+				case K_BOARD_ID_G3V :
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_DR_GN22[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
-				if (u8Thermal_Id == Use_IR_Sensor)
-				{
-					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_IR_On;
-					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_IR_Off;
-				}
-				else
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_IR_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_IR_Off;
+					}
+					else
 #endif
-				{
-					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_NTC_On;
-					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_NTC_Off;
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_NTC_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_DR_GN22[index].CFan1_Tar_RPM;
+					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_DR_GN22[index].CFan2_Tar_RPM;
+					break;
+
+				default :
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_KR_GN21[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_IR_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_NTC_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_KR_GN21[index].CFan1_Tar_RPM;
+					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_KR_GN21[index].CFan2_Tar_RPM;
 				}
 
-				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_KR_GN21[index].CFan1_Tar_RPM;
-				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_KR_GN21[index].CFan2_Tar_RPM;
 				index++;
 			}
 
