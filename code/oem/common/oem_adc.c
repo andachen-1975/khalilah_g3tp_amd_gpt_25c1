@@ -623,12 +623,16 @@ void Thermistor3_ADC(void)		// [CHECKED]
 #if (THERMISTOR3_SUPPORT)
 #ifdef AMD_STT_V20
 	UINT16 temp_thermistor_adc;
+#if	(!IR_SENSOR_SUPPORT)
 	UINT8 temp_thermistor_float;
+#endif
 	temp_thermistor_adc = Read_Thermistor3_Temp();
 	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
+#if	(!IR_SENSOR_SUPPORT)
 	Thermistor3_Int = u8THERMISTOR3_TEMP;
 	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor3_Float = ChangeTMFloatFormat(temp_thermistor_float);
+#endif
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
