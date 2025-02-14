@@ -3398,7 +3398,7 @@ typedef struct _PECI_PL_Data
 #define	APML_PCB_SENSOR_GPU 		ECMEM_U16(OEMRAME+0x94)
 #define	u8APML_Counter 				ECMEM_U8(OEMRAME+0x96)
 #define u8MPL_Event					ECMEM_U8(OEMRAME+0x97)
-#define	STT_Thermistor_exist 		ECMEM_U8(OEMRAME+0x98)
+//#define	STT_Thermistor_exist 		ECMEM_U8(OEMRAME+0x98)
 /* Free 0x0E99 ~ 0x0E9B */
 typedef struct _Msg_Out_Buf
 {
@@ -3406,18 +3406,22 @@ typedef struct _Msg_Out_Buf
 } U_Msg_Out_Buf;
 #define Msg_Out_STT					(*((U_Msg_Out_Buf *)(OEMRAME+0x9C)))
 
-#define	APU_Temp_Int 				ECMEM_U8(OEMRAME+0xA0)
-#define	APU_Temp_Float 				ECMEM_U8(OEMRAME+0xA1)
-#define	Remote_Temp_Int 			ECMEM_U8(OEMRAME+0xA2)
-#define	Remote_Temp_Float 			ECMEM_U8(OEMRAME+0xA3)
-#define	GPU_Temp_Int 				ECMEM_U8(OEMRAME+0xA4)
-#define	GPU_Temp_Float 				ECMEM_U8(OEMRAME+0xA5)
-#define	TM_APU_Temp_Int 			ECMEM_U8(OEMRAME+0xA6)
-#define	TM_APU_Temp_Float 			ECMEM_U8(OEMRAME+0xA7)
-#define	TM_Remote_Temp_Int 			ECMEM_U8(OEMRAME+0xA8)
-#define	TM_Remote_Temp_Float 		ECMEM_U8(OEMRAME+0xA9)
-#define	TM_GPU_Temp_Int 			ECMEM_U8(OEMRAME+0xAA)
-#define	TM_GPU_Temp_Float 			ECMEM_U8(OEMRAME+0xAB)
+#define	u16APU_Temp 				ECMEM_U16(OEMRAME+0xA0)
+#define	u16Remote_Temp 				ECMEM_U16(OEMRAME+0xA2)
+#define	u16GPU_Temp 				ECMEM_U16(OEMRAME+0xA4)
+
+//#define	APU_Temp_Int 				ECMEM_U8(OEMRAME+0xA0)
+//#define	APU_Temp_Float 				ECMEM_U8(OEMRAME+0xA1)
+//#define	Remote_Temp_Int 			ECMEM_U8(OEMRAME+0xA2)
+//#define	Remote_Temp_Float 			ECMEM_U8(OEMRAME+0xA3)
+//#define	GPU_Temp_Int 				ECMEM_U8(OEMRAME+0xA4)
+//#define	GPU_Temp_Float 				ECMEM_U8(OEMRAME+0xA5)
+//#define	TM_APU_Temp_Int 			ECMEM_U8(OEMRAME+0xA6)
+//#define	TM_APU_Temp_Float 			ECMEM_U8(OEMRAME+0xA7)
+//#define	TM_Remote_Temp_Int 			ECMEM_U8(OEMRAME+0xA8)
+//#define	TM_Remote_Temp_Float 		ECMEM_U8(OEMRAME+0xA9)
+//#define	TM_GPU_Temp_Int 			ECMEM_U8(OEMRAME+0xAA)
+//#define	TM_GPU_Temp_Float 			ECMEM_U8(OEMRAME+0xAB)
 #define	ThermalIC1_Int 				ECMEM_U8(OEMRAME+0xAC)
 #define	ThermalIC1_Float 			ECMEM_U8(OEMRAME+0xAD)
 #define	ThermalIC2_Int 				ECMEM_U8(OEMRAME+0xAE)
@@ -3425,12 +3429,20 @@ typedef struct _Msg_Out_Buf
 
 #define	ThermalIC3_Int 				ECMEM_U8(OEMRAME+0xB0)
 #define	ThermalIC3_Float 			ECMEM_U8(OEMRAME+0xB1)
-#define	Thermistor1_Int 			ECMEM_U8(OEMRAME+0xB2)
-#define	Thermistor1_Float 			ECMEM_U8(OEMRAME+0xB3)
-#define	Thermistor2_Int 			ECMEM_U8(OEMRAME+0xB4)
-#define	Thermistor2_Float 			ECMEM_U8(OEMRAME+0xB5)
-#define	Thermistor3_Int 			ECMEM_U8(OEMRAME+0xB6)
-#define	Thermistor3_Float 			ECMEM_U8(OEMRAME+0xB7)
+
+#define	u16Thermistor1_Temp			ECMEM_U16(OEMRAME+0xB2)
+#define	u16Thermistor2_Temp			ECMEM_U16(OEMRAME+0xB4)
+#define	u16Thermistor3_Temp			ECMEM_U16(OEMRAME+0xB6)
+#define	u16Thermistor4_Temp			ECMEM_U16(OEMRAME+0xB8)
+
+//#define	Thermistor1_Int 			ECMEM_U8(OEMRAME+0xB2)
+//#define	Thermistor1_Float 			ECMEM_U8(OEMRAME+0xB3)
+//#define	Thermistor2_Int 			ECMEM_U8(OEMRAME+0xB4)
+//#define	Thermistor2_Float 			ECMEM_U8(OEMRAME+0xB5)
+//#define	Thermistor3_Int 			ECMEM_U8(OEMRAME+0xB6)
+//#define	Thermistor3_Float 			ECMEM_U8(OEMRAME+0xB7)
+//#define	Thermistor4_Int 			ECMEM_U8(OEMRAME+0xB8)
+//#define	Thermistor4_Float 			ECMEM_U8(OEMRAME+0xB9)
 /* Free 0x0EB8 ~ 0x0EBF */
 #endif
 

@@ -1086,7 +1086,7 @@ UINT8 Read_OST_IR_Temp(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_STT_V20
-	UINT8 Temp_Float;
+	UINT8 Temp_Float,Thermistor4_Float;
 #endif
 #endif
 	UINT8 bSameValueCnt = 0;
@@ -1167,10 +1167,11 @@ UINT8 Read_OST_IR_Temp(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 #ifdef AMD_STT_V20
 			// Vanellope use two thermistor and one IR sensor for AMD STT 2.1
-			Thermistor3_Int = u8Object_Temp;
+			//			Thermistor4_Int = u8Object_Temp;
 			Temp_Float = ((I2C_RD_BUFFER[4]*256 + I2C_RD_BUFFER[3]) / 2) % 100;
 			//SysRamDebug(Temp_Float);
-			Thermistor3_Float = ChangeTMFloatFormat(Temp_Float);
+			Thermistor4_Float = ChangeTMFloatFormat(Temp_Float);
+			u16Thermistor4_Temp = (u8Object_Temp << 8) + Thermistor4_Float;
 #endif
 #endif
 

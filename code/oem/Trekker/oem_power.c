@@ -1491,7 +1491,7 @@ void OEM_SX_S0CommVar(void)
 	}
 
 #ifdef AMD_STT_V20
-	STT_Thermistor_exist = TRUE;
+	//STT_Thermistor_exist = TRUE;
 	u8APML_Counter = 5;
 #endif
 #else
