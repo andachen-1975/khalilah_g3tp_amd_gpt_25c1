@@ -860,6 +860,18 @@ void HotKey_Fn_F4(UINT8 event)
 		return;
 	}
 
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+
+	/* Disable KB BL brightness switch hotkey during F2 diag KB BL wave test item */
+	if ((u8SKU_ID == FourZone_RGB)
+			&& IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)
+			&& IS_MASK_SET(u8Led4ZoneTestMode, u8Led4ZoneTestMode)
+	   )
+	{
+		return;
+	}
+
+#endif
 #if (HP_KB_BL_HOTKEY_25C1)
 
 	if (u8Hotkey_Delay_Time == 0)

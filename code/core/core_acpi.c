@@ -775,7 +775,7 @@ void eSpiVW_SCI_Delay(void)
 	 * Follow Intel Chipset datasheet required
 	 * Secondary eSPI must assert SCI at least 100us for SCI event to recognized
 	 */
-#if CONFIG_SCI_ESPI_VW_DEALY
+#ifdef CONFIG_SCI_ESPI_VW_DEALY
 	UINT8	i;
 	i = 6;
 

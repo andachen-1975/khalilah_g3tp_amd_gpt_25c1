@@ -274,12 +274,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
  */
 void AMD_STT_Manager(void)
 {
-#ifdef AMD_MODERN_STANDBY_S3
-
-	if ((!ApuEspiSocInZx()) && IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-#else
 	if (!ApuEspiSocInZx())
-#endif
 	{
 		if (u8APML_Counter != 0)
 		{
@@ -336,21 +331,30 @@ void apmlPowerLimitUpdate(void)
 void UpdateAPU2APU(void)
 {
 	APML_PCB_SENSOR_APU = 0x00;
-	APU_Temp_Int = ThermalIC2_Int;
-	APU_Temp_Float = ThermalIC2_Float;
-	TM_APU_Temp_Int = Thermistor1_Int;
-	TM_APU_Temp_Float = Thermistor1_Float;
+#if (THERMISTOR1_SUPPORT)
+	/* default is board sensor #1 */
+	APML_PCB_SENSOR_APU = u16Thermistor1_Temp;
+#endif
+#if (TEMP_SENSOR_1_SUPPORT)
+	u16APU_Temp = (ThermalIC2_Int << 8) + ThermalIC2_Float;
+	APML_PCB_SENSOR_APU = u16APU_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc	// 0x13BB
-	{
-		APML_PCB_SENSOR_APU |= (TM_APU_Temp_Int << 8);
-		APML_PCB_SENSOR_APU |= TM_APU_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_APU |= (APU_Temp_Int << 8);
-		APML_PCB_SENSOR_APU |= APU_Temp_Float;
-	}
+	//APU_Temp_Int = ThermalIC2_Int;
+	//APU_Temp_Float = ThermalIC2_Float;
+	//TM_APU_Temp_Int = Thermistor1_Int;
+	//TM_APU_Temp_Float = Thermistor1_Float;
+
+	//if (STT_Thermistor_exist) //get from adc	// 0x13BB
+	//{
+	//	APML_PCB_SENSOR_APU |= (TM_APU_Temp_Int << 8);
+	//	APML_PCB_SENSOR_APU |= TM_APU_Temp_Float;
+	//}
+	//else
+	//{
+	//	APML_PCB_SENSOR_APU |= (APU_Temp_Int << 8);
+	//	APML_PCB_SENSOR_APU |= APU_Temp_Float;
+	//}
 
 	if (APML_PCB_SENSOR_APU != 0x00)
 	{
@@ -364,21 +368,33 @@ void UpdateAPU2APU(void)
 void UpdateRemote2APU(void)
 {
 	APML_PCB_SENSOR_REMOTE = 0x00;
-	Remote_Temp_Int = ThermalIC1_Int;
-	Remote_Temp_Float = ThermalIC1_Float;
-	TM_Remote_Temp_Int = Thermistor2_Int;
-	TM_Remote_Temp_Float = Thermistor2_Float;
+#if (THERMISTOR2_SUPPORT)
+	/* default is board sensor #2 */
+	APML_PCB_SENSOR_REMOTE = u16Thermistor2_Temp;
+#endif
+#if (THERMISTOR3_SUPPORT)
+	APML_PCB_SENSOR_REMOTE = u16Thermistor3_Temp;
+#endif
+#if (TEMP_SENSOR_1_SUPPORT)
+	u16Remote_Temp = (ThermalIC1_Int << 8) + ThermalIC1_Float;
+	APML_PCB_SENSOR_REMOTE = u16Remote_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc
-	{
-		APML_PCB_SENSOR_REMOTE |= (TM_Remote_Temp_Int << 8);
-		APML_PCB_SENSOR_REMOTE |= TM_Remote_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_REMOTE |= (Remote_Temp_Int << 8);
-		APML_PCB_SENSOR_REMOTE |= Remote_Temp_Float;
-	}
+	//	Remote_Temp_Int = ThermalIC1_Int;
+	//	Remote_Temp_Float = ThermalIC1_Float;
+	//	TM_Remote_Temp_Int = Thermistor2_Int;
+	//	TM_Remote_Temp_Float = Thermistor2_Float;
+
+	//	if (STT_Thermistor_exist) //get from adc
+	//	{
+	//		APML_PCB_SENSOR_REMOTE |= (TM_Remote_Temp_Int << 8);
+	//		APML_PCB_SENSOR_REMOTE |= TM_Remote_Temp_Float;
+	//	}
+	//	else
+	//	{
+	//		APML_PCB_SENSOR_REMOTE |= (Remote_Temp_Int << 8);
+	//		APML_PCB_SENSOR_REMOTE |= Remote_Temp_Float;
+	//	}
 
 	if (APML_PCB_SENSOR_REMOTE != 0x00)
 	{
@@ -393,21 +409,33 @@ void UpdateRemote2APU(void)
 void UpdateGPU2APU(void)
 {
 	APML_PCB_SENSOR_GPU = 0x00;
-	GPU_Temp_Int = ThermalIC3_Int;
-	GPU_Temp_Float = ThermalIC3_Float;
-	TM_GPU_Temp_Int = Thermistor3_Int;
-	TM_GPU_Temp_Float = Thermistor3_Float;
+#if (THERMISTOR3_SUPPORT)
+	/* default is board sensor #3 */
+	APML_PCB_SENSOR_GPU = u16Thermistor3_Temp;
+#endif
+#if (IR_SENSOR_SUPPORT)
+	APML_PCB_SENSOR_GPU = u16Thermistor4_Temp;
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+	u16GPU_Temp = (ThermalIC3_Int << 8) + ThermalIC3_Float;
+	APML_PCB_SENSOR_GPU = u16GPU_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc
-	{
-		APML_PCB_SENSOR_GPU |= (TM_GPU_Temp_Int << 8);
-		APML_PCB_SENSOR_GPU |= TM_GPU_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_GPU |= (GPU_Temp_Int << 8);
-		APML_PCB_SENSOR_GPU |= GPU_Temp_Float;
-	}
+	//	GPU_Temp_Int = ThermalIC3_Int;
+	//	GPU_Temp_Float = ThermalIC3_Float;
+	//	TM_GPU_Temp_Int = Thermistor3_Int;
+	//	TM_GPU_Temp_Float = Thermistor3_Float;
+
+	//	if (STT_Thermistor_exist) //get from adc
+	//	{
+	//		APML_PCB_SENSOR_GPU |= (TM_GPU_Temp_Int << 8);
+	//		APML_PCB_SENSOR_GPU |= TM_GPU_Temp_Float;
+	//	}
+	//	else
+	//	{
+	//		APML_PCB_SENSOR_GPU |= (GPU_Temp_Int << 8);
+	//		APML_PCB_SENSOR_GPU |= GPU_Temp_Float;
+	//	}
 
 	if (APML_PCB_SENSOR_GPU != 0x00)	// 0x13B4 ~ B5
 	{
@@ -500,33 +528,27 @@ UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data)
 
 UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 {
-#ifdef AMD_MODERN_STANDBY_S3
-
-	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-#endif
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
 	{
-		if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
+		apml_runtime_pwr_tbl_waitPS = step+1;
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
-			apml_runtime_pwr_tbl_waitPS = step+1;
-
-			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
-			{
-				apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
-			}
+			apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
 		}
-		else
+	}
+	else
+	{
+		apml_runtime_pwr_tbl_currPS = step+1;
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
-			apml_runtime_pwr_tbl_currPS = step+1;
-
-			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
-			{
-				apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
-			}
-
-			apml_runtime_pwr_tbl_cmd_step = 0;
-			SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
-			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
 		}
+
+		apml_runtime_pwr_tbl_cmd_step = 0;
+		SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 	}
 
 	return TRUE;
@@ -866,6 +888,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_6CELL_less_40_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
@@ -897,6 +920,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_6CELL_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_TSP[i].Var[step] * 1000;			// Unit: mW
@@ -920,6 +944,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_less_40_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
@@ -951,6 +976,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_TSP[i].Var[step] * 1000;			// Unit: mW

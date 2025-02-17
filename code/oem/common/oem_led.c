@@ -1143,6 +1143,21 @@ void Restore_2C18_KBLED_Status(void)		// [CHECKED]
 	{
 		/* Restore keyboard backlight status */
 		u8KBLed_Status = u8KBLed_Status_Last;
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+
+		/* W/A for the animatuoin keep running issue when exit F2 diag KB BL wave test item */
+		if ((u8SKU_ID == FourZone_RGB)
+				&& (u8KBLed_Status == KBBL_OFF)
+				&& IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)
+				&& IS_MASK_SET(u8Led4ZoneTestMode, u8Led4ZoneTestMode)
+		   )
+		{
+			/* Clear HP F2 diag wave test lighting effect */
+			ClearLEDBuffer();
+			ClearHPDiagKBLedTestMode();
+		}
+
+#endif
 		Set_KBLED_PWM();
 	}
 }
@@ -1240,7 +1255,21 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 				{
 					if (u8BIOS_KBLED_TIMEOUT)
 					{
-						SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
+#if (HP_4ZONE_DIAG_WAVE_TEST)
+
+						/* Disable KB BL timeout during F2 diag KB BL wave test item */
+						if ((u8SKU_ID == FourZone_RGB)
+								&& IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)
+								&& IS_MASK_SET(u8Led4ZoneTestMode, u8Led4ZoneTestMode)
+						   )
+						{
+							;
+						}
+						else
+#endif
+						{
+							SET_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
+						}
 					}
 					else
 					{

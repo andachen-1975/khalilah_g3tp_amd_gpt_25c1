@@ -2603,75 +2603,72 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 {
 	UINT8 i;
 	CPU_8S_Temp_Data_Buf[u8CPU_8S_Temp_Index & 0x07] = u8cpu_temp;
-	u8CPU_8S_Temp_Index = (u8CPU_8S_Temp_Index >= 0x0F)?0x08:(u8CPU_8S_Temp_Index+1);
+	u8CPU_8S_Temp_Index ++;
 
 	if (u8CPU_8S_Temp_Index >= 0x08)
 	{
-		/* > 8 second */
+		/* The 8 second CPU average temperature */
 		wTemp1=0;
+		u8CPU_8S_Temp_Index = 0;
 
 		for (i = 0; i <= 0x07; i++)
 		{
 			wTemp1 += CPU_8S_Temp_Data_Buf[i];
 		}
 
-		/* The 8 second CPU average temperature */
 		u8CPU_8S_Temp=(UINT8)((wTemp1 >> 0x03));
+#ifndef	SUP_CPUT_AVG_CHANGE
 		u8CPU_TEMP=u8CPU_8S_Temp;
+#endif
+		uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index & 0x03] = u8CPU_8S_Temp;
 
-		if ((u8CPU_8S_Temp_Index % 8) == 0)
+		if (uCPU_Temp_Data.CPU_Temp_32s_Index & 0x01)
 		{
-			uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index & 0x03] = u8CPU_8S_Temp;
-
-			if (uCPU_Temp_Data.CPU_Temp_32s_Index & 0x01)
-			{
-				/*
-				 * 16s average of cpu temperature
-				 */
-				wTemp1=0;
-				wTemp1 = uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index] + uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index-1];
-				uCPU_Temp_Data.bCPU_16S_Temp=(UINT8)((wTemp1 >> 1));
-			}
+			/*
+			 * 16s average of cpu temperature
+			 */
+			wTemp1=0;
+			wTemp1 = uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index] + uCPU_Temp_Data.CPU_32S_TempBuf[uCPU_Temp_Data.CPU_Temp_32s_Index-1];
+			uCPU_Temp_Data.bCPU_16S_Temp=(UINT8)((wTemp1 >> 1));
+		}
 
 #ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-			/* compare 16s/8s average temperature!! */
-			u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
+#if (PLATFORM_ID == INTEL_PLATFORM)
+		/* compare 16s/8s average temperature!! */
+		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
 #endif
-			uCPU_Temp_Data.CPU_Temp_32s_Index++;
+#endif
+		uCPU_Temp_Data.CPU_Temp_32s_Index++;
 
-			if (uCPU_Temp_Data.CPU_Temp_32s_Index >= 4)
+		if (uCPU_Temp_Data.CPU_Temp_32s_Index >= 4)
+		{
+			uCPU_Temp_Data.CPU_Temp_32s_Index=0;
+			wTemp1=0;
+
+			for (i = 0; i <= 0x03; i++)
 			{
-				uCPU_Temp_Data.CPU_Temp_32s_Index=0;
+				wTemp1+=uCPU_Temp_Data.CPU_32S_TempBuf[i];
+			}
+
+			uCPU_Temp_Data.bCPU_32S_Temp=(UINT8)((wTemp1 >> 2));
+			uCPU_Temp_Data.CPU_64S_TempBuf[uCPU_Temp_Data.CPU_Temp_64s_Index & 0x01] = uCPU_Temp_Data.bCPU_32S_Temp;
+			uCPU_Temp_Data.CPU_Temp_64s_Index++;
+
+			if (uCPU_Temp_Data.CPU_Temp_64s_Index >=2)
+			{
+				uCPU_Temp_Data.CPU_Temp_64s_Index=0;
 				wTemp1=0;
-
-				for (i = 0; i <= 0x03; i++)
-				{
-					wTemp1+=uCPU_Temp_Data.CPU_32S_TempBuf[i];
-				}
-
-				uCPU_Temp_Data.bCPU_32S_Temp=(UINT8)((wTemp1 >> 2));
-				uCPU_Temp_Data.CPU_64S_TempBuf[uCPU_Temp_Data.CPU_Temp_64s_Index & 0x01] = uCPU_Temp_Data.bCPU_32S_Temp;
-				uCPU_Temp_Data.CPU_Temp_64s_Index++;
-
-				if (uCPU_Temp_Data.CPU_Temp_64s_Index >=2)
-				{
-					uCPU_Temp_Data.CPU_Temp_64s_Index=0;
-					wTemp1=0;
-					wTemp1 = uCPU_Temp_Data.CPU_64S_TempBuf[0] + uCPU_Temp_Data.CPU_64S_TempBuf[1];
-					uCPU_Temp_Data.bCPU_64S_Temp = (UINT8)(wTemp1 >> 1);
-				}
-
-#ifndef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-				/* compare 32s/8s average temperature!! */
-				u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? uCPU_Temp_Data.bCPU_32S_Temp : u8CPU_8S_Temp);
-#endif
+				wTemp1 = uCPU_Temp_Data.CPU_64S_TempBuf[0] + uCPU_Temp_Data.CPU_64S_TempBuf[1];
+				uCPU_Temp_Data.bCPU_64S_Temp = (UINT8)(wTemp1 >> 1);
 			}
 		}
-	}
-	else
-	{
-		u8CPU_8S_Temp=u8cpu_temp;
-		u8CPU_TEMP=u8cpu_temp;
+
+#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
+#if (PLATFORM_ID == AMD_PLATFORM)
+		/* compare 32s/8s average temperature!! */
+		u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_32S_Temp);
+#endif
+#endif
 	}
 
 	/* process every 1s!! FA mode mark in function */

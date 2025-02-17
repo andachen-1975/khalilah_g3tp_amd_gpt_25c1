@@ -35,7 +35,7 @@ typedef enum
 #define DC4550_R				40
 
 #define DC7170_Peak				65
-#define DC7170					53
+#define DC7170					52
 #define DC7170_R				45
 
 /*
@@ -85,9 +85,9 @@ typedef enum
  * OST IR Sensor K/D/O/KL values
  */
 #define OST_IR_K_MSB        		0x00	// Modify this value by project
-#define OST_IR_K_LSB        		0x80	// Modify this value by project
-#define OST_IR_D_MSB        		0x81	// Modify this value by project
-#define OST_IR_D_LSB        		0x2C	// Modify this value by project
+#define OST_IR_K_LSB        		0x60	// Modify this value by project
+#define OST_IR_D_MSB        		0x86	// Modify this value by project
+#define OST_IR_D_LSB        		0xD6	// Modify this value by project
 
 #define OST_IR_O_MSB				0x01	// Modify this value by project
 #define OST_IR_O_LSB				0x00	// Modify this value by project

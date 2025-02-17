@@ -569,6 +569,7 @@ void GpuSetDeviceState(void)
 			switch (u8PMIC_MPS_Id)
 			{
 			case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+			case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 				break;
 
 			default : /* w/o NV TSP function */

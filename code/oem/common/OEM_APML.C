@@ -28,8 +28,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_UefiMode[] =
 	/* AMD R5/R7 CPU in AC adapter */
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 #ifdef APML_ACPI_DBG
 	{ WRITE_P3T_VALUE,		{140	,140	,140	,140	,140	,140	}},	// P3T
@@ -42,8 +42,8 @@ const AMD_Pwr_table AMD_R9_PWR_TBL_AC_UefiMode[] =	// no level(step) 0 ~ 3, only
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 #ifdef APML_ACPI_DBG
 	{ WRITE_P3T_VALUE,		{170	,170	,170	,170	,170	,170	}},	// P3T
@@ -56,8 +56,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode[] =	// no level(step) 0 ~ 3, only st
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 #ifdef APML_ACPI_DBG
 	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90		}},	// P3T
@@ -72,8 +72,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{175	,175	,175	,175	,150	,150	}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,15		}},	// APU only	(PPT APU ONLY)
 };
@@ -82,8 +82,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
@@ -92,8 +92,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_Light_UMA[] =	// no level(step) 0 ~ 2.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{55		,55		,55		,55		,55		,55		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{65		,65		,65		,65		,65		,65		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{55		,55		,55		,55		,55		,55		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{65		,65		,65		,65		,65		,65		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
 	{ 0x3B,					{65		,65		,65		,65		,65		,65		}},	// APU only	(PPT APU ONLY)
 };
@@ -102,8 +102,8 @@ const AMD_Pwr_table AMD_R9_PWR_TBL_AC[] =
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{175	,175	,175	,175	,150	,150	}},	// P3T
 	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
@@ -112,8 +112,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
 	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
 };
@@ -123,8 +123,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
 	// (cmd)				level0	level1	level2	level3	level4	level5
 #ifdef NV_TSP_SUPPORT
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 #else
@@ -141,8 +141,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40[] =	// BAT RSOC < 40 %
 	// (cmd)				level0	level1	level2	level3	level4	level5
 #ifdef NV_TSP_SUPPORT
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 #else
@@ -159,14 +159,14 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL[] =			// BAT RSOC > 40 %
 	// (cmd)				level0	level1	level2	level3	level4	level5
 #ifdef NV_TSP_SUPPORT
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 #else
 	{ WRITE_SPL_VALUE,		{45		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{45		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{45		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{45		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{45		,25		,20		,16		,16		,15		}},	// APU only	(PPT APU ONLY)
 #endif
@@ -177,14 +177,14 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
 	// (cmd)				level0	level1	level2	level3	level4	level5
 #ifdef NV_TSP_SUPPORT
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
 #else
 	{ WRITE_SPL_VALUE,		{35		,25		,20		,16		,16		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{35		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{35		,25		,20		,16		,16		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{35		,25		,20		,16		,16		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{35		,25		,20		,16		,16		,15		}},	// APU only	(PPT APU ONLY)
 #endif
@@ -194,8 +194,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,12		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,12		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
 	{ 0x3B,					{25		,25		,25		,25		,25		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -207,12 +207,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
  */
 void AMD_STT_Manager(void)
 {
-#ifdef AMD_MODERN_STANDBY_S3
-
-	if ((!ApuEspiSocInZx()) && IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-#else
 	if (!ApuEspiSocInZx())
-#endif
 	{
 		if (u8APML_Counter != 0)
 		{
@@ -269,21 +264,30 @@ void apmlPowerLimitUpdate(void)
 void UpdateAPU2APU(void)
 {
 	APML_PCB_SENSOR_APU = 0x00;
-	APU_Temp_Int = ThermalIC2_Int;
-	APU_Temp_Float = ThermalIC2_Float;
-	TM_APU_Temp_Int = Thermistor1_Int;
-	TM_APU_Temp_Float = Thermistor1_Float;
+#if (THERMISTOR1_SUPPORT)
+	/* default is board sensor #1 */
+	APML_PCB_SENSOR_APU = u16Thermistor1_Temp;
+#endif
+#if (TEMP_SENSOR_1_SUPPORT)
+	u16APU_Temp = (ThermalIC2_Int << 8) + ThermalIC2_Float;
+	APML_PCB_SENSOR_APU = u16APU_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc	// 0x13BB
-	{
-		APML_PCB_SENSOR_APU |= (TM_APU_Temp_Int << 8);
-		APML_PCB_SENSOR_APU |= TM_APU_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_APU |= (APU_Temp_Int << 8);
-		APML_PCB_SENSOR_APU |= APU_Temp_Float;
-	}
+	//APU_Temp_Int = ThermalIC2_Int;
+	//APU_Temp_Float = ThermalIC2_Float;
+	//TM_APU_Temp_Int = Thermistor1_Int;
+	//TM_APU_Temp_Float = Thermistor1_Float;
+
+	//if (STT_Thermistor_exist) //get from adc	// 0x13BB
+	//{
+	//	APML_PCB_SENSOR_APU |= (TM_APU_Temp_Int << 8);
+	//	APML_PCB_SENSOR_APU |= TM_APU_Temp_Float;
+	//}
+	//else
+	//{
+	//	APML_PCB_SENSOR_APU |= (APU_Temp_Int << 8);
+	//	APML_PCB_SENSOR_APU |= APU_Temp_Float;
+	//}
 
 	if (APML_PCB_SENSOR_APU != 0x00)
 	{
@@ -297,21 +301,33 @@ void UpdateAPU2APU(void)
 void UpdateRemote2APU(void)
 {
 	APML_PCB_SENSOR_REMOTE = 0x00;
-	Remote_Temp_Int = ThermalIC1_Int;
-	Remote_Temp_Float = ThermalIC1_Float;
-	TM_Remote_Temp_Int = Thermistor2_Int;
-	TM_Remote_Temp_Float = Thermistor2_Float;
+#if (THERMISTOR2_SUPPORT)
+	/* default is board sensor #2 */
+	APML_PCB_SENSOR_REMOTE = u16Thermistor2_Temp;
+#endif
+#if (THERMISTOR3_SUPPORT)
+	APML_PCB_SENSOR_REMOTE = u16Thermistor3_Temp;
+#endif
+#if (TEMP_SENSOR_1_SUPPORT)
+	u16Remote_Temp = (ThermalIC1_Int << 8) + ThermalIC1_Float;
+	APML_PCB_SENSOR_REMOTE = u16Remote_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc
-	{
-		APML_PCB_SENSOR_REMOTE |= (TM_Remote_Temp_Int << 8);
-		APML_PCB_SENSOR_REMOTE |= TM_Remote_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_REMOTE |= (Remote_Temp_Int << 8);
-		APML_PCB_SENSOR_REMOTE |= Remote_Temp_Float;
-	}
+	//	Remote_Temp_Int = ThermalIC1_Int;
+	//	Remote_Temp_Float = ThermalIC1_Float;
+	//	TM_Remote_Temp_Int = Thermistor2_Int;
+	//	TM_Remote_Temp_Float = Thermistor2_Float;
+
+	//	if (STT_Thermistor_exist) //get from adc
+	//	{
+	//		APML_PCB_SENSOR_REMOTE |= (TM_Remote_Temp_Int << 8);
+	//		APML_PCB_SENSOR_REMOTE |= TM_Remote_Temp_Float;
+	//	}
+	//	else
+	//	{
+	//		APML_PCB_SENSOR_REMOTE |= (Remote_Temp_Int << 8);
+	//		APML_PCB_SENSOR_REMOTE |= Remote_Temp_Float;
+	//	}
 
 	if (APML_PCB_SENSOR_REMOTE != 0x00)
 	{
@@ -326,21 +342,33 @@ void UpdateRemote2APU(void)
 void UpdateGPU2APU(void)
 {
 	APML_PCB_SENSOR_GPU = 0x00;
-	GPU_Temp_Int = ThermalIC3_Int;
-	GPU_Temp_Float = ThermalIC3_Float;
-	TM_GPU_Temp_Int = Thermistor3_Int;
-	TM_GPU_Temp_Float = Thermistor3_Float;
+#if (THERMISTOR3_SUPPORT)
+	/* default is board sensor #3 */
+	APML_PCB_SENSOR_GPU = u16Thermistor3_Temp;
+#endif
+#if (IR_SENSOR_SUPPORT)
+	APML_PCB_SENSOR_GPU = u16Thermistor4_Temp;
+#endif
+#if (TEMP_SENSOR_2_SUPPORT)
+	u16GPU_Temp = (ThermalIC3_Int << 8) + ThermalIC3_Float;
+	APML_PCB_SENSOR_GPU = u16GPU_Temp;
+#endif
 
-	if (STT_Thermistor_exist) //get from adc
-	{
-		APML_PCB_SENSOR_GPU |= (TM_GPU_Temp_Int << 8);
-		APML_PCB_SENSOR_GPU |= TM_GPU_Temp_Float;
-	}
-	else
-	{
-		APML_PCB_SENSOR_GPU |= (GPU_Temp_Int << 8);
-		APML_PCB_SENSOR_GPU |= GPU_Temp_Float;
-	}
+	//	GPU_Temp_Int = ThermalIC3_Int;
+	//	GPU_Temp_Float = ThermalIC3_Float;
+	//	TM_GPU_Temp_Int = Thermistor3_Int;
+	//	TM_GPU_Temp_Float = Thermistor3_Float;
+
+	//	if (STT_Thermistor_exist) //get from adc
+	//	{
+	//		APML_PCB_SENSOR_GPU |= (TM_GPU_Temp_Int << 8);
+	//		APML_PCB_SENSOR_GPU |= TM_GPU_Temp_Float;
+	//	}
+	//	else
+	//	{
+	//		APML_PCB_SENSOR_GPU |= (GPU_Temp_Int << 8);
+	//		APML_PCB_SENSOR_GPU |= GPU_Temp_Float;
+	//	}
 
 	if (APML_PCB_SENSOR_GPU != 0x00)	// 0x13B4 ~ B5
 	{
@@ -433,33 +461,27 @@ UINT8 apml_writeSttSensor_runtime(UINT8 slv, UINT8 sensorId, UINT16 u16data)
 
 UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 {
-#ifdef AMD_MODERN_STANDBY_S3
-
-	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
-#endif
+	if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
 	{
-		if (IS_MASK_SET(u8Apml_RunTime_Ctrl,apml_chg_lock+apml_thermal_lock))
+		apml_runtime_pwr_tbl_waitPS = step+1;
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
-			apml_runtime_pwr_tbl_waitPS = step+1;
-
-			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
-			{
-				apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
-			}
+			apml_runtime_pwr_tbl_waitPS|=0x80;	//DC mode + 0x80 tag
 		}
-		else
+	}
+	else
+	{
+		apml_runtime_pwr_tbl_currPS = step+1;
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
 		{
-			apml_runtime_pwr_tbl_currPS = step+1;
-
-			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_in))
-			{
-				apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
-			}
-
-			apml_runtime_pwr_tbl_cmd_step = 0;
-			SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
-			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
 		}
+
+		apml_runtime_pwr_tbl_cmd_step = 0;
+		SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
+		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 	}
 
 	return TRUE;
