@@ -383,6 +383,7 @@ void SystemPowerManager(void)
 		switch (u8PMIC_MPS_Id)
 		{
 		case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+		case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 			HandleBatteryModePower();
 			break;
 
@@ -881,6 +882,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		switch (u8PMIC_MPS_Id)
 		{
 		case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+		case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
 			{
 				u8DPLX = u8DPLX_MAX;
@@ -904,6 +906,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		switch (u8PMIC_MPS_Id)
 		{
 		case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+		case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
 			{
 				u8DPLX = u8DPLX_MIN;
@@ -932,6 +935,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		switch (u8PMIC_MPS_Id)
 		{
 		case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+		case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 			if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin)
 					|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
 						&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
@@ -983,6 +987,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 		switch (u8PMIC_MPS_Id)
 		{
 		case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+		case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 			//		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
 			//		{
 			//			if ((u8DPLX_LAST != u8DPLX) && (u8DPLX != u8DPLX_MAX))

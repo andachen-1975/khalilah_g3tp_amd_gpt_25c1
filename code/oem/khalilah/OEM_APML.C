@@ -888,6 +888,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_6CELL_less_40_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
@@ -919,6 +920,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_6CELL_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_TSP[i].Var[step] * 1000;			// Unit: mW
@@ -942,6 +944,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_less_40_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
@@ -973,6 +976,7 @@ void apml_mailbox_runtime_service(void)
 						switch (u8PMIC_MPS_Id)
 						{
 						case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_TSP[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_TSP[i].Var[step] * 1000;			// Unit: mW
