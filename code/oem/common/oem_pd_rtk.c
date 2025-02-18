@@ -2859,7 +2859,7 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	asPDDataS[portnum_in_total_pd].ContractWatt= ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
 	asPDDataS[portnum_in_total_pd].ContractWatt_Lo = (UINT8)asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt_Hi = (UINT8)(asPDDataS[portnum_in_total_pd].ContractWatt >> 8);
-#if 0 //(Support_PD_UPCtrl)
+#if 1 //(Support_PD_UPCtrl)
 
 	if (pd->typec_pdos.fb.cap_unconstr_Power)
 	{
