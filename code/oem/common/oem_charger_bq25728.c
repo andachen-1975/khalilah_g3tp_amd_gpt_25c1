@@ -624,12 +624,26 @@ void ChargerMethod(void)		// NEED TO CHECK
 						{
 							if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 							{
-								// 20V
-								u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_AC;		// 3500mA
+								if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+								{
+									// 20V
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_AC;		// 3500mA
+								}
+								else
+								{
+									u16SBC_Input_Current = Bq25728_InputCurr_60W_20V_AC;		// 3000mA
+								}
 							}
 							else // 15V
 							{
-								u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_AC;		// 4250mA
+								if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+								{
+									u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_AC;		// 4250mA
+								}
+								else
+								{
+									u16SBC_Input_Current = Bq25728_InputCurr_60W_15V_AC;		// 4000mA
+								}
 							}
 						}
 						else	// AC+DC
@@ -639,22 +653,50 @@ void ChargerMethod(void)		// NEED TO CHECK
 								// 20V
 								if (SystemIsS0)
 								{
-									u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S0;	// 2900mA
+									if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S0;	// 2900mA
+									}
+									else
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_60W_20V_S0;	// 2700mA
+									}
 								}
 								else
 								{
-									u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S5;	// 3200mA
+									if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_65W_20V_S5;	// 3200mA
+									}
+									else
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_60W_20V_S5;	// 2900mA
+									}
 								}
 							}
 							else	// 15V
 							{
 								if (SystemIsS0)
 								{
-									u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S0;	// 3850mA
+									if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S0;	// 3850mA
+									}
+									else
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_60W_15V_S0;	// 3500mA
+									}
 								}
 								else
 								{
-									u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S5;	// 4300mA
+									if (u16PD_SysCurrent > 0x0140) // 0x140 = 320*10mV = 3200mA
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_65W_15V_S5;	// 4300mA
+									}
+									else
+									{
+										u16SBC_Input_Current = Bq25728_InputCurr_60W_15V_S5;	// 3900mA
+									}
 								}
 							}
 						}
