@@ -512,16 +512,20 @@ void GpuSetDeviceState(void)
 		{
 			if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
 			{
-				if ((IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+				if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
 						&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
 							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
-						&& ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W))
 				{
-					u8EC_GPU_DX_STATE = 0xD5;
-				}
-				else
-				{
-					u8EC_GPU_DX_STATE = 0xD2;
+					if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
+					{
+						u8EC_GPU_DX_STATE = 0xD5;
+						u8GPU_D_Cause = 0x05;
+					}
+					else
+					{
+						u8EC_GPU_DX_STATE = 0xD2;
+						u8GPU_D_Cause = 0x04;
+					}
 				}
 			}
 			else
@@ -542,12 +546,14 @@ void GpuSetDeviceState(void)
 					case 2 :
 					case 3 :
 						u8EC_GPU_DX_STATE = 0xD1;
+						u8GPU_D_Cause = 0x03;
 						break;
 
 					case 4 :
 					case 5 :
 					case 6 :
 						u8EC_GPU_DX_STATE = 0xD2;
+						u8GPU_D_Cause = 0x02;
 						break;
 
 					default:
@@ -561,6 +567,7 @@ void GpuSetDeviceState(void)
 			{
 				/* send event to BIOS throttling VGA STATE */
 				ECQEvent(Q_OCP_VGA_DSTATE, SCIMODE_NORMAL);
+				u8GPU_D_Cause |= 0x80;
 			}
 		}
 		else
@@ -577,6 +584,7 @@ void GpuSetDeviceState(void)
 				{
 					/* NV DBDC is enable */
 					u8EC_GPU_DX_STATE = 0xD1;
+					u8GPU_D_Cause = 0x06;
 				}
 				else
 #endif
@@ -588,6 +596,7 @@ void GpuSetDeviceState(void)
 					case 1 :
 					case 2 :
 						u8EC_GPU_DX_STATE = 0xD1;
+						u8GPU_D_Cause = 0x08;
 #if (nVidia_DBDC_SUPPORT)
 
 						/* Disable DB 2.0 */
@@ -603,6 +612,7 @@ void GpuSetDeviceState(void)
 					case 3 :
 					case 4 :
 						u8EC_GPU_DX_STATE = 0xD4;
+						u8GPU_D_Cause = 0x07;
 #if (nVidia_DBDC_SUPPORT)
 
 						/* Disable DB 2.0 */
@@ -610,6 +620,7 @@ void GpuSetDeviceState(void)
 						{
 							SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
 							ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
+							u8EC_GPU_DX_STATE |= 0x40;
 						}
 
 #endif
