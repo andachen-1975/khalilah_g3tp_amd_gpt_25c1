@@ -6729,28 +6729,34 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 #if (PD_PortAll > 1)
 	else
 	{
-		if ((asPDDataS[PD_Port1].ContractWatt> 120))	// 60W, according to gaming, it may need set 100W
+		if (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en))
 		{
-			//port 1 > 60 W
-			ex_pwr_p2 = 1;
 		}
-		else if ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
-				  &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
-				 &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdunconstrPwr))
+		else
 		{
-			//port 1 has unconstrained power
-			ex_pwr_p2 = 1;
-		}
+			if ((asPDDataS[PD_Port1].ContractWatt> 120))	// 60W, according to gaming, it may need set 100W
+			{
+				//port 1 > 60 W
+				ex_pwr_p2 = 1;
+			}
+			else if ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
+					  &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
+					 &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdunconstrPwr))
+			{
+				//port 1 has unconstrained power
+				ex_pwr_p2 = 1;
+			}
 
-		if ((asPDDataS[PD_Port2].ContractWatt> 120))
-		{
-			ex_pwr_p1 = 1;
-		}
-		else if ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
-				  &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
-				 &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdunconstrPwr))
-		{
-			ex_pwr_p1 = 1;
+			if ((asPDDataS[PD_Port2].ContractWatt> 120))
+			{
+				ex_pwr_p1 = 1;
+			}
+			else if ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
+					  &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
+					 &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdunconstrPwr))
+			{
+				ex_pwr_p1 = 1;
+			}
 		}
 	}
 
