@@ -69,11 +69,20 @@
 #define SEPARATE_POWER_LIMIT
 #define SUP_HW_VC_CH
 #define SUP_CPUT_AVG_CHANGE		// For HP & Thermal define > to 16s/8s (Rising/Falling).
+
 //------PD Power Switch--------------------
 #define SUP_PD_PWR_SWITCH_DELAY
 #define T_MultPowerSwap_DEBOUNCE    50     // 1500 ms  (timebase: 10 ms)   // (Support_PD_pwr_switch_Delay)
+
 //------ OCP limit by prj setting----------
-#if ((PROJECT_PLATFORM == ENVY_ARL_DIS) || (PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+	#define BAT_OCP_times			60
+	#define BAT_OCP_Peak_times		12
+	#define BAT_OCP_R_times			200
+	#define AC_OCP_times			64
+	#define AC_OCP_Peak_times		16
+	#define AC_OCP_R_times			200
+#elif ((PROJECT_PLATFORM == ENVY_ARL_UMA) || (PROJECT_PLATFORM == ENVY_RPL))
 	#define BAT_OCP_times			60
 	#define BAT_OCP_Peak_times		12
 	#define BAT_OCP_R_times			800
@@ -87,7 +96,8 @@
 	#define AC_OCP_times			64
 	#define AC_OCP_Peak_times		16
 	#define AC_OCP_R_times			800
-#endif
+#endif // (PROJECT_PLATFORM
+
 //------ Fnswitch Fn lED-------------------
 #define SUP_FN_MAJOR_HOTKEY
 

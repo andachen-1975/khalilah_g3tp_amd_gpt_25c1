@@ -35,7 +35,7 @@
 	#define DPLX_DC_MODE					0x00
 	#define DPLX_BALANCE					0x00
 	#define DPLX_NO_OGH_HPCC				0x02
-	#define DPLX_AC_LIGHT					0x03
+	#define DPLX_AC_LIGHT					0x02
 	#define DPLX_AC_SAFETY					0x03
 	#ifdef SUP_PROT_NVDC
 		#define DPLX_PROT_NVDC				0x02
