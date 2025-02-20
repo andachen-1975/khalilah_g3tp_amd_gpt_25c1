@@ -2082,9 +2082,13 @@ void Hook_43_GPUControl(void)
 	{
 		ClearGPUReadFailCounter();
 		CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
-#if (PLATFORM_ID == AMD_PLATFORM)
-		GpuSetDeviceState();				/* update GPU Dx state */
-#endif
+		/*
+		 * NV thought the GPU caused a Dx immediately then back to D1 to
+		 * protect the unit. Remove send Dx notify when GPU turn on.
+		 */
+		//#if (PLATFORM_ID == AMD_PLATFORM)
+		//		GpuSetDeviceState();				/* update GPU Dx state */
+		//#endif
 	}
 	else
 	{
