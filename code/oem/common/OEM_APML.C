@@ -201,6 +201,29 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only s
 };
 
 /*
+ *
+ */
+UINT8 GetApmlIndex(void)
+{
+	UINT8 index = 0;
+
+	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+	{
+		index = 4;
+	}
+	else
+	{
+#ifdef APML_ACPI_DBG
+		index = 4;
+#else
+		index = 0;
+#endif
+	}
+
+	return index;
+}
+
+/*
  * AMD STT (System Thermal Tracning) Manager
  * AMD STT driver will query APU thermal sensor temperature via APU SB-TSI
  * EC smbus. (Advanced Platform Management Link "APML")
@@ -479,7 +502,7 @@ UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 			apml_runtime_pwr_tbl_currPS|=0x80;	//DC mode + 0x80 tag
 		}
 
-		apml_runtime_pwr_tbl_cmd_step = 0;
+		apml_runtime_pwr_tbl_cmd_step = GetApmlIndex();
 		SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
 		CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 	}
@@ -778,7 +801,7 @@ void apml_mailbox_runtime_service(void)
 		{
 			apml_runtime_pwr_tbl_currPS = apml_runtime_pwr_tbl_waitPS;
 			apml_runtime_pwr_tbl_waitPS = 0;
-			apml_runtime_pwr_tbl_cmd_step = 0;
+			apml_runtime_pwr_tbl_cmd_step = GetApmlIndex();
 			SET_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
 			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 		}
@@ -796,7 +819,7 @@ void apml_mailbox_runtime_service(void)
 
 			if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 			{
-				i=4;	/* for write P3T only */
+				//i=4;	/* for write P3T only */
 				apml_runtime_pwr_tbl_cmd_step = i;
 				cmd = AMD_PWR_TBL_DC_UefiMode[i].cmd;
 				msgIn = 0;
@@ -827,15 +850,6 @@ void apml_mailbox_runtime_service(void)
 					}
 					else
 					{
-#ifdef APML_ACPI_DBG
-
-						if ((u8THERMAL_MODE & 0x0F) == balance_mode)
-						{
-							i=4;
-							apml_runtime_pwr_tbl_cmd_step = i;
-						}
-
-#endif
 						cmd = AMD_PWR_TBL_DC_6CELL[i].cmd;
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL[i].Var[step] * 1000;			// Unit: mW
@@ -856,15 +870,6 @@ void apml_mailbox_runtime_service(void)
 					}
 					else
 					{
-#ifdef APML_ACPI_DBG
-
-						if ((u8THERMAL_MODE & 0x0F) == balance_mode)
-						{
-							i=4;
-							apml_runtime_pwr_tbl_cmd_step = i;
-						}
-
-#endif
 						cmd = AMD_PWR_TBL_DC_4CELL[i].cmd;
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL[i].Var[step] * 1000;			// Unit: mW
@@ -948,7 +953,7 @@ void apml_mailbox_runtime_service(void)
 
 				if (i >=sizeof(AMD_PWR_TBL_DC_QuietMode)/sizeof(AMD_Pwr_table))
 				{
-					apml_runtime_pwr_tbl_cmd_step = 0;
+					apml_runtime_pwr_tbl_cmd_step = GetApmlIndex();
 					CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
 					//apml_runtime_service_dly = 20;
 				}
@@ -979,7 +984,7 @@ void apml_mailbox_runtime_service(void)
 
 				if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 				{
-					i=4;		/* for write P3T only */
+					//i=4;		/* for write P3T only */
 					apml_runtime_pwr_tbl_cmd_step = i;
 
 					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
@@ -1015,16 +1020,6 @@ void apml_mailbox_runtime_service(void)
 				}
 				else if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
 				{
-#ifdef APML_ACPI_DBG
-
-					if ((u8THERMAL_MODE & 0x0F) == balance_mode)
-					{
-						i=4;
-						apml_runtime_pwr_tbl_cmd_step = i;
-					}
-
-#endif
-
 					if (IS_MASK_SET(u8SYSTEM_FLAG1,uma_only_mode))
 					{
 						cmd = AMD_PWR_TBL_AC_Light_UMA[i].cmd;
@@ -1044,16 +1039,6 @@ void apml_mailbox_runtime_service(void)
 				}
 				else
 				{
-#ifdef APML_ACPI_DBG
-
-					if ((u8THERMAL_MODE & 0x0F) == balance_mode)
-					{
-						i=4;
-						apml_runtime_pwr_tbl_cmd_step = i;
-					}
-
-#endif
-
 					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
 					{
 						cmd = AMD_R9_PWR_TBL_AC[i].cmd;
@@ -1143,7 +1128,7 @@ void apml_mailbox_runtime_service(void)
 
 					if (i >=sizeof(AMD_PWR_TBL_AC)/sizeof(AMD_Pwr_table))
 					{
-						apml_runtime_pwr_tbl_cmd_step = 0;
+						apml_runtime_pwr_tbl_cmd_step = GetApmlIndex();
 						CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_chg_lock);
 						//apml_runtime_service_dly = 20;
 					}
