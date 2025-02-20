@@ -2086,14 +2086,9 @@ void Hook_43_GPUControl(void)
 		 * NV thought the GPU caused a Dx immediately then back to D1 to
 		 * protect the unit. Remove send Dx notify when GPU turn on.
 		 */
-#if (PLATFORM_ID == AMD_PLATFORM)
-
-		if (IS_MASK_CLEAR(u8EVENT_PENDING,evt_ac_dc_change))
-		{
-			GpuSetDeviceState();				/* update GPU Dx state */
-		}
-
-#endif
+		//#if (PLATFORM_ID == AMD_PLATFORM)
+		//		GpuSetDeviceState();				/* update GPU Dx state */
+		//#endif
 	}
 	else
 	{
