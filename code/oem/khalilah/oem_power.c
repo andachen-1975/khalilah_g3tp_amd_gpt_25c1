@@ -1272,9 +1272,15 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
-	//#if (PROJECT_PLATFORM == OMEN_G3V)
+#ifdef AMD_SSD_D3HOT
+#if HP_PLN_SUPPORT
+	/*
+	 * The AMD Dragon Range only support D3 Hot the PLN assert high before SSD ON
+	 */
+	{ PF_SSD_PLN_ON,			10,		0,	},
+#endif
+#endif
 	{ PF_SSD_ON,				10,		0,	},
-	//#endif
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
