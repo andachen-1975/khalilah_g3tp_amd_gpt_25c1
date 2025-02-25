@@ -512,19 +512,35 @@ void GpuSetDeviceState(void)
 		{
 			if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
 			{
-				if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-						&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
-							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+				if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 				{
-					if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
+					if ((IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
 					{
-						u8EC_GPU_DX_STATE = 0xD5;
-						u8GPU_D_Cause = 0x05;
+						if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
+						{
+							u8EC_GPU_DX_STATE = 0xD5;
+							u8GPU_D_Cause = 0x05;
+						}
+						else
+						{
+							u8EC_GPU_DX_STATE = 0xD2;
+							u8GPU_D_Cause = 0x04;
+						}
 					}
-					else
+				}
+				else
+				{
+					if (IS_MASK_SET(u8EVT_Status1, Barrel_In))
 					{
-						u8EC_GPU_DX_STATE = 0xD2;
-						u8GPU_D_Cause = 0x04;
+						switch (u8PMIC_MPS_Id)
+						{
+						case K_BOARD_ID_G3TQ :
+						case K_BOARD_ID_G3V :
+							u8EC_GPU_DX_STATE = 0xD2;
+							u8GPU_D_Cause = 0x09;
+							break;
+						}
 					}
 				}
 			}
