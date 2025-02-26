@@ -1361,6 +1361,9 @@ void apml_mailbox_runtime_service(void)
 
 				/*
 				 * SPL/sPPT/fPPT control by OGH in AC Mode if OGH write data to ECRAM
+				 *
+				 * HP BIOS weekly meeting 2026/02/26 (HP Jace) block GN22 DB-AC
+				 * feature if no power / thermal requirement to enable it.
 				 */
 				switch (cmd)
 				{
@@ -1372,18 +1375,18 @@ void apml_mailbox_runtime_service(void)
 						msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
-					else
-#endif	/* end of (HP_OMEN_OGH) */
-					{
-						if ((u8WMI_NV_SPL != 0) && (u8DPLX < 2)
-								&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-						{
-							msgIn = 0;
-							msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
-							apml_power_table_ecram(cmd, msgIn);
-						}
-					}
 
+					//else
+#endif	/* end of (HP_OMEN_OGH) */
+					//{
+					//	if ((u8WMI_NV_SPL != 0) && (u8DPLX < 2)
+					//			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+					//	{
+					//		msgIn = 0;
+					//		msgIn = (UINT32)u8WMI_NV_SPL * 1000;	// Unit: mW
+					//		apml_power_table_ecram(cmd, msgIn);
+					//	}
+					//}
 					break;
 
 				case WRITE_sPPT_VALUE :
@@ -1394,18 +1397,18 @@ void apml_mailbox_runtime_service(void)
 						msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
 						apml_power_table_ecram(cmd, msgIn);
 					}
-					else
-#endif	/* end of (HP_OMEN_OGH) */
-					{
-						if ((u8WMI_NV_sPPT != 0) && (u8DPLX < 2)
-								&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-						{
-							msgIn = 0;
-							msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
-							apml_power_table_ecram(cmd, msgIn);
-						}
-					}
 
+					//else
+#endif	/* end of (HP_OMEN_OGH) */
+					//{
+					//	if ((u8WMI_NV_sPPT != 0) && (u8DPLX < 2)
+					//			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+					//	{
+					//		msgIn = 0;
+					//		msgIn = (UINT32)u8WMI_NV_sPPT * 1000;	// Unit: mW
+					//		apml_power_table_ecram(cmd, msgIn);
+					//	}
+					//}
 					break;
 
 				case WRITE_fPPT_VALUE :
@@ -1419,18 +1422,18 @@ void apml_mailbox_runtime_service(void)
 							apml_power_table_ecram(cmd, msgIn);
 						}
 					}
-					else
-#endif	/* end of (HP_OMEN_OGH) */
-					{
-						if ((u8WMI_NV_fPPT != 0) && (u8DPLX < 2)
-								&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-						{
-							msgIn = 0;
-							msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
-							apml_power_table_ecram(cmd, msgIn);
-						}
-					}
 
+					//else
+#endif	/* end of (HP_OMEN_OGH) */
+					//{
+					//	if ((u8WMI_NV_fPPT != 0) && (u8DPLX < 2)
+					//			&& IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+					//	{
+					//		msgIn = 0;
+					//		msgIn = (UINT32)u8WMI_NV_fPPT * 1000;	// Unit: mW
+					//		apml_power_table_ecram(cmd, msgIn);
+					//	}
+					//}
 					break;
 
 				case WRITE_P3T_VALUE :
