@@ -1451,7 +1451,9 @@ typedef struct _EC_FW_Ver
 /* Free 0x0422 */
 #define	u8ShutDown_Cause1	   		ECMEM_U8(OEMRAM4+0x23)	/* (app) EC Shutdown Code */
 #define u16SYSI_Debug				ECMEM_U16(OEMRAM4+0x24)	/* (app) SYS_I Debug */
-/* Free 0x0426 ~ 0x0437 */
+#define u8BAT_OCP_HiLimitTime		ECMEM_U8(OEMRAM4+0x26)
+#define u16BAT_OCP_LoLimitTime		ECMEM_U16(OEMRAM4+0x27)
+/* Free 0x0429 ~ 0x0437 */
 
 /* ### 0x0438 ~ 0x04AF ###
  * Smart Battery Charger Control Variable Location
