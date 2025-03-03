@@ -756,7 +756,7 @@ void InitThermalTable1(void)
 
 			while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
 			{
-				switch (u8Board_Id)
+				switch (u8PMIC_MPS_Id)
 				{
 				case K_BOARD_ID_G3V :
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22[index].CFan_On;
@@ -858,7 +858,7 @@ void InitThermalTable2(void)
 		default:
 			while (index<(sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)))
 			{
-				switch (u8Board_Id)
+				switch (u8PMIC_MPS_Id)
 				{
 				case K_BOARD_ID_G3V :
 					*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
