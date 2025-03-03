@@ -701,7 +701,7 @@ void IntelSetSystemPowerState(UINT8 table_id)
 				else
 #endif
 				{
-#if ((PROJECT_PLATFORM == ENVY_ARL_UMA)	|| (PROJECT_PLATFORM == ENVY_RPL))
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA)	|| (PROJECT_PLATFORM == ENVY_RPL) || (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
 
 					if (u8Adapter_Id == ADP_PD_65W)
 					{
