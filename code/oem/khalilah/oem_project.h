@@ -403,7 +403,7 @@
 #define HP_PC_BEEPSOUND_SUPPORT			FALSE	/* True : PC beep clock */
 #define HP_LID_AUTO_WAKE_24C2					/* Define : Opened Lid to wake system from S4/S5 */
 #define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */
-#define HP_KB_BL_HOTKEY_25C1			FALSE
+#define HP_KB_BL_HOTKEY_25C1			TRUE
 #define SUPPORT_CAMERA_WP				TRUE	/* True : camera firmware update write protect */
 #define HP_PD_UCSI_MSG_SUPPORT			TRUE	/* True : support 25C1 UCSI message of PD adapter */
 /*
