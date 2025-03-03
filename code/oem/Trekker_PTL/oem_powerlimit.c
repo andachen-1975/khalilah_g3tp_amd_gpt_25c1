@@ -86,20 +86,20 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 // Create by HWPM Ward
 const UINT8 HWPM_DPL1_DC_70W_TABLE[] =
 {
-	51,  51,  51,  45,
+	50,  50,  50,  45,
 };
 const UINT8 HWPM_DPL1_DC_83W_TABLE[] =
 {
-	60,  55,  51,  51,
+	60,  55,  50,  45,
 };
 
 const UINT8 HWPM_DPL2_DC_70W_TABLE[] =
 {
-	64,  64,  54,  54,
+	65,  65,  60,  55,
 };
 const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
 {
-	64,  64,  64,  54,
+	65,  65,  60,  55,
 };
 
 const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
@@ -277,8 +277,8 @@ void SetCPUPLxSetting(void)
 				//&& IS_MASK_SET(BatOCPStep, AcBatOCPStep))
 		   )
 		{
-			PowerLimit1TDP = (60 * 8);
-			PowerLimit2Max = (64 * 8);
+			PowerLimit1TDP = (65 * 8);
+			PowerLimit2Max = (80 * 8);
 
 			if (u16BAT1_DCAP <= 4550)
 			{

@@ -1393,7 +1393,7 @@ void LID_Close_Qk(void)
 	/* 0x03C8 bit0 : KB disable by Lid close. */
 	SET_MASK(u8KBTP_MISC2,kb_disable_by_lid);
 	EVT_RamDebug(0x50);
-	ECQEvent(Q_QUICK_LID_OPEN_EVENT, SCIMODE_NORMAL);
+	//	ECQEvent(Q_QUICK_LID_CLOSE_EVENT, SCIMODE_NORMAL);
 }
 
 /*

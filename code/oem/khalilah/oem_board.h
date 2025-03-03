@@ -36,7 +36,7 @@ typedef enum
 
 #define DC7170_Peak				65
 #define DC7170					52
-#define DC7170_R				45
+#define DC7170_R				44
 
 /*
  * Fan Always on RPM

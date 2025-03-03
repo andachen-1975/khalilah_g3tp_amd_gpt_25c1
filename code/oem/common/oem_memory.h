@@ -1451,7 +1451,9 @@ typedef struct _EC_FW_Ver
 /* Free 0x0422 */
 #define	u8ShutDown_Cause1	   		ECMEM_U8(OEMRAM4+0x23)	/* (app) EC Shutdown Code */
 #define u16SYSI_Debug				ECMEM_U16(OEMRAM4+0x24)	/* (app) SYS_I Debug */
-/* Free 0x0426 ~ 0x0437 */
+#define u8BAT_OCP_HiLimitTime		ECMEM_U8(OEMRAM4+0x26)
+#define u16BAT_OCP_LoLimitTime		ECMEM_U16(OEMRAM4+0x27)
+/* Free 0x0429 ~ 0x0437 */
 
 /* ### 0x0438 ~ 0x04AF ###
  * Smart Battery Charger Control Variable Location
@@ -2064,7 +2066,8 @@ typedef struct _BAT_DATA_LAST
 #define lid_wake_bat_lo				BIT5
 #define lid_wake_pwrsw				BIT6
 #define lid_wake_pwrseq				BIT7
-/* Free 0x07BB ~ 0x07BF */
+#define u8GPU_D_Cause				ECMEM_U8(OEMRAM7+0xBB)
+/* Free 0x07BC ~ 0x07BF */
 
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
 #define apml_pwr_data_Cmd30_SPL		ECMEM_U8(OEMRAM7+0xC0)
