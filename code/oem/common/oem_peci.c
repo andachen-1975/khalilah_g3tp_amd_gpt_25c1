@@ -27,7 +27,7 @@
 	#define ECPECI_RamDebug(x)   	{}
 #endif
 
-void UartMsg_Prochot(UINT8 Value)
+void TxMsg_Prochot(UINT8 Value)
 {
 #ifdef UART_DEBUG
 	UINT8 val = 0;
@@ -39,7 +39,8 @@ void UartMsg_Prochot(UINT8 Value)
 
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
-		my_print2(0,"PROHOT (%d) \n\r ",(unsigned int)val);
+		static const char msgPROCHOT[] = "PROCHOT (%d) \n\r ";
+		my_print2(0, msgPROCHOT, (unsigned int)val);
 	}
 
 #endif
@@ -2264,7 +2265,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	}
 
 	temperature_DPTF = u8THERMISTOR1_TEMP;
-#endif // (SEPARATE_POWER_LIMIT)	
+#endif // (SEPARATE_POWER_LIMIT)
 #ifdef HP_CONNECTEDSTANDBY
 
 	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode)

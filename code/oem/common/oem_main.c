@@ -154,9 +154,6 @@ void Hook_Timer1msEvent(UINT8 EventId)
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_1ms();
 #endif
-#ifdef UART_DEBUG
-	Uart_Center();
-#endif
 }
 
 /*
@@ -405,6 +402,9 @@ void Hook_Timer10msEventB(void)		// [CHECKED]
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_10ms_B();
 #endif
+#ifdef UART_DEBUG
+	Uart_Center();
+#endif
 }
 
 /*
@@ -602,7 +602,7 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 #ifdef SUP_DELAY_ADP_AUTO_ON
 	DelayAutoPowerOn();
 #endif // (SUP_DELAY_ADP_AUTO_ON)
-#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function	
+#endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function
 }
 
 /*
@@ -807,7 +807,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 {
 #ifdef UART_DEBUG
 	/* Uart message out */
-	UartMsg_1000mS();
+	TxMsg_1000mS();
 #endif
 #ifdef BBK_PROTECT_SUPPORT
 	/* BBK protect */

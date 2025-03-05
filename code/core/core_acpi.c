@@ -33,7 +33,7 @@ void Hook_62PortDebug(void)
 	EC6266_RamDebug(0x62);
 	EC6266_RamDebug(PM1Data);
 #ifdef UART_DEBUG
-	UartMsg_IO(0x62,PM1Data);
+	TxMsg_IO(0x62,PM1Data);
 #endif
 }
 
@@ -45,7 +45,7 @@ void Hook_66PortDebug(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(PM1Cmd);
 #ifdef UART_DEBUG
-	UartMsg_IO(0x66,PM1Cmd);
+	TxMsg_IO(0x66,PM1Cmd);
 #endif
 }
 

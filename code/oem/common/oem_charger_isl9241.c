@@ -20,11 +20,12 @@
 /*
  * UART Message : battery charger configuration
  */
-void UartMsgEnableConfigSmartCharger()
+void TxMsgEnableConfigSmartCharger(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger) && IS_MASK_SET(u8BAT1_STATE,bat_charging))
 	{
-		my_print2(0,"ConfigCharger \n\r ");
+		static const char msgSBC_En[] = "--- ConfigCharger ---\n\r ";
+		my_print2(0,msgSBC_En);
 	}
 }
 #endif
@@ -513,7 +514,7 @@ void SetChargerState(UINT8 nextChargerState)
 void EnableConfigSmartCharger(void)
 {
 #ifdef UART_DEBUG
-	UartMsgEnableConfigSmartCharger();
+	TxMsgEnableConfigSmartCharger();
 #endif
 	SetChargerState(SCSTEP_CHG_RD_REG);
 	u8SBC_ReWrTimer = 0x00;

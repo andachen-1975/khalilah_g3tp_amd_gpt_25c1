@@ -197,22 +197,24 @@ const sthermalVars asthermalVarsTable02[]=
 /*
  * UART Message : Fan1 Speed
  */
-void UartMsg_Fan1_RPM(WORD Value)		// [CHECKED]
+void TxMsg_Fan1_RPM(UINT16 Value)		// [CHECKED]
 {
 	if ((IS_MASK_SET(u8Uart_Msg_Device, Msg_Fan)) && (SystemNotS5))
 	{
-		my_print2(0, "Fan1_RPM:  %d \n\r ", Value);
+		static const char msgFAN1_rpm[] = "Fan1 RPM:%d \n\r ";
+		my_print2(0, msgFAN1_rpm, Value);
 	}
 }
 
 /*
  * UART Message : Fan2 Speed
  */
-void UartMsg_Fan2_RPM(WORD Value)		// [CHECKED]
+void TxMsg_Fan2_RPM(UINT16 Value)		// [CHECKED]
 {
 	if ((IS_MASK_SET(u8Uart_Msg_Device, Msg_Fan)) && (SystemNotS5))
 	{
-		my_print2(0, "Fan2_RPM:  %d \n\r ", Value);
+		static const char msgFAN2_rpm[] = "Fan2 RPM:%d \n\r ";
+		my_print2(0, msgFAN2_rpm, Value);
 	}
 }
 #endif
@@ -1094,7 +1096,7 @@ void GetFan1Speed(void)		// [CHECKED]
 	}
 
 #ifdef UART_DEBUG
-	UartMsg_Fan1_RPM(u16Fan1_Speed);
+	TxMsg_Fan1_RPM(u16Fan1_Speed);
 #endif
 	SetFan1Speed(u16Fan1_Speed);
 }
@@ -1134,7 +1136,7 @@ void GetFan2Speed(void)		// [CHECKED]
 	}
 
 #ifdef UART_DEBUG
-	UartMsg_Fan2_RPM(u16Fan2_Speed);
+	TxMsg_Fan2_RPM(u16Fan2_Speed);
 #endif
 	SetFan2Speed(u16Fan2_Speed);
 }

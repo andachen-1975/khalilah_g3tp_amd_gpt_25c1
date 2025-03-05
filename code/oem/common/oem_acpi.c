@@ -42,11 +42,12 @@
 /*
  * UART Message : Q-Event value
  */
-void MsgOut_QEvent(UINT8 sci_number)
+void TxMsg_QEvent(UINT8 sci_number)
 {
 	if (IS_MASK_SET(u8Uart_Msg_IO_Flag,Msg_QEvt))
 	{
-		my_print2(0,"-QEvt 0x%x \n\r ",(unsigned int)sci_number);
+		static const char msgEvent[] = "QEvent 0x%x \n\r ";
+		my_print2(0, msgEvent, (unsigned int)sci_number);
 	}
 }
 #endif
@@ -197,7 +198,7 @@ void ECQEvent(UINT8 sci_number, UINT8 sci_mode)
 
 #endif
 #ifdef UART_DEBUG
-	MsgOut_QEvent(sci_number);
+	TxMsg_QEvent(sci_number);
 #endif
 	ACPI_Gen_Int(QEVENT_SCI);
 }
@@ -2330,8 +2331,7 @@ void Handle_MM_ECRAM(void)
 			Tmp_XPntr = (UINT8 *)(ECRAM + u8MM_Offset);
 			u8MM_RData = *Tmp_XPntr;
 #ifdef UART_DEBUG
-			UartMsg_MMIO_ECRAM_Read_place(ECRAM|u8MM_Offset);
-			UartMsg_MMIO_ECRAM_Read(u8MM_RData);
+			TxMsg_MMIO_ECRAM_Read(u8MM_Offset,u8MM_RData);
 #endif
 			break;
 
@@ -2339,8 +2339,7 @@ void Handle_MM_ECRAM(void)
 			Tmp_XPntr=(UINT8 *)(ECRAM+u8MM_Offset);
 			*Tmp_XPntr = u8MM_WData;
 #ifdef UART_DEBUG
-			UartMsg_MMIO_ECRAM_Write_Place(ECRAM | u8MM_Offset);
-			UartMsg_MMIO_ECRAM_Write(u8MM_WData);
+			TxMsg_MMIO_ECRAM_Write(u8MM_Offset,u8MM_WData);
 #endif
 			break;
 		}
