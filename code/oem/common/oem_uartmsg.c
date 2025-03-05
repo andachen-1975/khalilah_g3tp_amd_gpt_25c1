@@ -25,36 +25,59 @@
 #endif
 
 #ifdef UART_DEBUG
+
+void TxMsg_NewLine(void)
+{
+	static const char msgLine[] = "\n\r";
+	my_print2(0, msgLine);
+}
+
 /*
  * CPU_Temp & u8THERMISTORx_TEMP
  */
-void UartMsg_CPU_Temp(UINT16 Value)
+void TxMsg_CPU_GPU_Temp(UINT8 Value1, UINT8 Value2)
 {
-	my_print2(0,"CPU_T:%d \n\r ",Value);
+	/*
+	 * This change ensures that the format string is stored in a single
+	 * location in memory, which can help reduce memory usage and improve
+	 * performance.
+	 */
+	static const char msgCPU[] = "CPU_T:%d, GPU_T:%d \n\r ";
+	my_print2(0, msgCPU, Value1, Value2);
 }
 
-void UartMsg_Thermistor1_Temp(UINT16 Value)
+void TxMsg_IR_Temp(UINT8 Value)
 {
-	my_print2(0,"Thrm1_T:%d \n\r ",Value);
+	static const char msgIR[] = "IR_T:%d \n\r ";
+	my_print2(0, msgIR, Value);
 }
 
-void UartMsg_Thermistor2_Temp(UINT16 Value)
+void TxMsg_Thermistor_Temp(UINT8 Value1, UINT8 Value2, UINT8 Value3)
 {
-	my_print2(0,"Thrm2_T:%d \n\r ",Value);
+	static const char msgTM[] = "TM6_T:%d, TM5_T:%d, TM4_T:%d \n\r ";
+	my_print2(0, msgTM, Value1, Value2, Value3);
 }
 
 /*
  *
  */
-void UartMsg_TempInformation()
+void TxMsg_TempInformation(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Temperature))
 	{
+		if (SystemIsS0)
+		{
+			/* CPU and GPU temperature */
+			TxMsg_CPU_GPU_Temp(u8CPU_TEMP,u8GPU_TEMP);
+#if (IR_SENSOR_SUPPORT)
+			/* IR temperature */
+			TxMsg_IR_Temp(u8IR_SENSOR_TEMP);
+#endif
+		}
+
 		if (SystemNotS5)
 		{
-			UartMsg_CPU_Temp(u8CPU_TEMP);						//u8CPU_TEMP
-			UartMsg_Thermistor1_Temp(u8THERMISTOR1_TEMP);		//Thermistor_Temp
-			UartMsg_Thermistor2_Temp(u8THERMISTOR2_TEMP);		//u8THERMISTOR1_TEMP
+			TxMsg_Thermistor_Temp(u8THERMISTOR1_TEMP,u8THERMISTOR2_TEMP,u8THERMISTOR3_TEMP);
 		}
 	}
 }
@@ -62,52 +85,52 @@ void UartMsg_TempInformation()
 /*
  * Battery Information
  */
-void UartMsg_Bat_RSOC(UINT8 Value)
+void TxMsg_Bat_RSOC(UINT8 Value)
 {
-	ECWTemp0 = 0;
-	ECWTemp0 = 	Value;
-	my_print2(0,"RSOC:%d \n\r ",ECWTemp0);
+	static const char msgRSOC[] = "BAT1_RSOC:%d \n\r ";
+	my_print2(0, msgRSOC, Value);
 }
 
-void UartMsg_Bat_Current(UINT16 Value)
+void TxMsg_Bat_IV(UINT16 Value1, UINT16 Value2)
 {
-	if ((Value&0x8000)==0x8000)
+	if ((Value1 & 0x8000)==0x8000)
 	{
-		my_print2(0,"B_Curr:-%d mA \n\r ",(((~Value)+1)));
+		Value1 = (UINT16)(Value1 ^ 0xFFFF) + 1;
+		static const char msgBATI_[] = "BAT1_I:-%d mA, BAT1_V:%d mV \n\r ";
+		my_print2(0, msgBATI_, Value1, Value2);
 	}
 	else
 	{
-		my_print2(0,"B_Curr:%d mA \n\r ",Value);
+		static const char msgBATI[] = "BAT1_I:%d mA, BAT1_V:%d mV \n\r ";
+		my_print2(0, msgBATI, Value1, Value2);
 	}
-}
-
-void UartMsg_Bat_Volt(UINT16 Value)
-{
-	my_print2(0,"B_Volt:%d mV \n\r ",Value);
 }
 
 /*
  *
  */
-void UartMsg_BatteryInformation(void)
+void TxMsg_BatteryInformation(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
-		UartMsg_Bat_RSOC(u8BAT1_RSOC);			/* RSOC */
-		UartMsg_Bat_Current(u16BAT1_Rate);	/* Battery Current */
-		UartMsg_Bat_Volt(u16BAT1_Volt);			/* Battery Volt */
+		/* RSOC */
+		TxMsg_Bat_RSOC(u8BAT1_RSOC);
+		/* Battery Current and Voltage */
+		TxMsg_Bat_IV(u16BAT1_Rate, u16BAT1_Volt);
 	}
 }
 
 /*
  *
  */
-void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
+void TxMsg_Charger_Register(UINT8 reg, UINT16 Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Charger))
 	{
-		my_print2(0,"C_0x%x",reg);
-		my_print2(0,": 0x%x \n\r ", Value);
+		static const char msgSBC_r[] = "SBC_0x%x";
+		my_print2(0, msgSBC_r, reg);
+		static const char msgSBC_v[] = ": 0x%x \n\r ";
+		my_print2(0, msgSBC_v, Value);
 	}
 }
 
@@ -115,31 +138,31 @@ void UartMsg_Charger_Register(UINT8 reg, UINT16 Value)
 /*
  * Show smart charger information
  */
-void UartMsg_ChargerInformation()
+void TxMsg_ChargerInformation(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device, Msg_Charger))
 	{
 		if (IS_MASK_SET(u8BAT1_STATE, bat_charging))
 		{
 #ifdef ISL95522
-			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
-			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
-			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
-			UartMsg_Charger_Register(SBC_C_CTRL2,u16SBC_R_Control2);
-			UartMsg_Charger_Register(SBC_C_CTRL1,u16SBC_R_Control1);
-			UartMsg_Charger_Register(SBC_C_AC_PHOT,u16SBC_R_AC_Prochot);
-			UartMsg_Charger_Register(SBC_C_DC_PHOT,u16SBC_R_DC_Prochot);
+			TxMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
+			TxMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
+			TxMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
+			TxMsg_Charger_Register(SBC_C_CTRL2,u16SBC_R_Control2);
+			TxMsg_Charger_Register(SBC_C_CTRL1,u16SBC_R_Control1);
+			TxMsg_Charger_Register(SBC_C_AC_PHOT,u16SBC_R_AC_Prochot);
+			TxMsg_Charger_Register(SBC_C_DC_PHOT,u16SBC_R_DC_Prochot);
 #endif
 #ifdef BQ24800
-			UartMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
-			UartMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
-			UartMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
-			UartMsg_Charger_Register(SBC_C_OPTION0,u16SBC_CHG_OPTION0);
-			UartMsg_Charger_Register(SBC_C_OPTION1,u16SBC_CHG_OPTION1);
-			UartMsg_Charger_Register(SBC_C_OPTION2,u16SBC_CHG_OPTION2);
-			UartMsg_Charger_Register(SBC_C_OPTION3,u16SBC_CHG_OPTION3);
-			UartMsg_Charger_Register(SBC_C_PROCHOT0,u16SBC_PHOT_OPTION0);
-			UartMsg_Charger_Register(SBC_C_PROCHOT1,u16SBC_PHOT_OPTION1);
+			TxMsg_Charger_Register(SBC_C_CHG_I,u16SBC_R_Charge_Current);
+			TxMsg_Charger_Register(SBC_C_CHG_V,u16SBC_R_Charge_Voltage);
+			TxMsg_Charger_Register(SBC_C_INPUT_CURR,u16SBC_R_Input_Current);
+			TxMsg_Charger_Register(SBC_C_OPTION0,u16SBC_CHG_OPTION0);
+			TxMsg_Charger_Register(SBC_C_OPTION1,u16SBC_CHG_OPTION1);
+			TxMsg_Charger_Register(SBC_C_OPTION2,u16SBC_CHG_OPTION2);
+			TxMsg_Charger_Register(SBC_C_OPTION3,u16SBC_CHG_OPTION3);
+			TxMsg_Charger_Register(SBC_C_PROCHOT0,u16SBC_PHOT_OPTION0);
+			TxMsg_Charger_Register(SBC_C_PROCHOT1,u16SBC_PHOT_OPTION1);
 #endif
 		}
 	}
@@ -148,46 +171,46 @@ void UartMsg_ChargerInformation()
 /*
  * Fan Information
  */
-void UartMsg_Fan1_Duty(UINT16 Value)
+void TxMsg_Fan1_Duty(UINT16 Value)
 {
-#ifdef UART_DEBUG
-	//my_print2(0,"MsgOut_Fan1_Duty:  %d \n ",Value);
-#endif
+	static const char msgFan1[] = "Fan1 Duty: %d, ";
+	my_print2(0, msgFan1, Value);
 }
 
-void UartMsg_Fan2_Duty(UINT16 Value)
+void TxMsg_Fan2_Duty(UINT16 Value)
 {
-#ifdef UART_DEBUG
-	//my_print2(0,"MsgOut_Fan2_Duty:  %d \n ",Value);
-#endif
+	static const char msgFan2[] = "Fan2 Duty: %d, ";
+	my_print2(0, msgFan2, Value);
 }
 
 /*
  * Power workload
  */
-void UartMsg_SYS_I_AVERAGE(UINT16 Value)
+void TxMsg_SYS_I(UINT16 Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
-		my_print2(0,"Sys_W:%d \n\r ",Value);
+		static const char msgSYSI[] = "Sys_W:%d \n\r ";
+		my_print2(0, msgSYSI, Value);
 	}
 }
 
 /*
  *
  */
-void MsgOutAdatperChg()
+void TxMsg_Adatper_Change(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Adapter))
 	{
-		my_print2(0,"Adapter is: 0x%x \n\r ",(UINT16)u8SMART_ADAPTER_ID);
+		static const char msgAC[] = "Adapter is: 0x%x \n\r ";
+		my_print2(0, msgAC, (UINT16)u8SMART_ADAPTER_ID);
 	}
 }
 
 /*
  *
  */
-void UartMsg_PS_Chg(UINT8 cause)
+void TxMsg_PS_Change(UINT8 cause)
 {
 	UINT8 show = 0;
 	static UINT8 last_ps = 0xff;
@@ -203,26 +226,28 @@ void UartMsg_PS_Chg(UINT8 cause)
 
 	if (show)
 	{
-		my_print2(0,"ps chg = 0x%x (0x%x )",(unsigned int)u8DPLX,(unsigned int)cause);
+		static const char msgPS[] = "ps chg = 0x%x (0x%x )";
+		my_print2(0, msgPS, (unsigned int)u8DPLX,(unsigned int)cause);
 	}
 }
 
 /*
  *
  */
-void UartMsg_1000mS(void)
+void TxMsg_1000mS(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Polling))
 	{
-		my_print2(0,"1 Sec\n\r ");
+		static const char msgTime[] = "--- 1_sec --- \n\r ";
+		my_print2(0, msgTime);
 	}
 
-	UartMsg_BatteryInformation();
-	UartMsg_TempInformation();
-	UartMsg_ChargerInformation();
+	TxMsg_BatteryInformation();
+	TxMsg_TempInformation();
+	TxMsg_ChargerInformation();
 }
 
-void UartMsg_IO(UINT8 port, UINT8 val)
+void TxMsg_IO(UINT8 port, UINT8 val)
 {
 	UINT8 show = 0;
 
@@ -250,21 +275,23 @@ void UartMsg_IO(UINT8 port, UINT8 val)
 
 	if (show)
 	{
-		my_print2(0,"P%x i : 0x%x \n\r ",(unsigned int)port,(unsigned int)val);
+		static const char msgIO[] = "IO_W %xH:0x%x \n\r ";
+		my_print2(0, msgIO, (unsigned int)port,(unsigned int)val);
 	}
 }
 
-void UartMsg_Pd_int(UINT8 *buf, UINT8 len)
+void TxMsg_Pd_int(UINT8 *buf, UINT8 len)
 {
 	UINT8 i ;
 
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
+		static const char msgPDInt[] = "0x%b, ";
 		my_print2(0,"PD_INT: ");
 
 		for (i = 0 ; i < len ; i++)
 		{
-			my_print2(0,"0x%b, ", buf[i]);
+			my_print2(0, msgPDInt, buf[i]);
 		}
 
 		my_print2(0," \n\r ");
@@ -276,36 +303,21 @@ void UartMsg_Pd_int(UINT8 *buf, UINT8 len)
  * MMIO Message
  */
 #if(MMIO_ECRAM_Support)
-void UartMsg_MMIO_ECRAM_Read(UINT16 Value)
+void TxMsg_MMIO_ECRAM_Read(UINT8 address, UINT8 value)
 {
-#ifdef UART_DEBUG
-	my_print2(0,"Read: %x \n\r ",(Value));
-#endif
+	static const char msgMMR[] = "MMR ECRAM:0x%xH is %x \n\r ";
+	my_print2(0, msgMMR, address, value);
 }
 
-void UartMsg_MMIO_ECRAM_Read_Place(UINT16 Value)
+void TxMsg_MMIO_ECRAM_Write(UINT8 address, UINT8 value)
 {
-#ifdef UART_DEBUG
-	my_print2(0,"R_place:0x %x \t",(Value));
-#endif
+	static const char msgMMW[] = "MMW ECRAM:0x%xH is %x \n\r ";
+	my_print2(0, msgMMW, address, value);
 }
 
-void UartMsg_MMIO_ECRAM_Write(UINT16 Value)
-{
-#ifdef UART_DEBUG
-	my_print2(0,"Write: %x \n\r ",(Value));
-#endif
-}
-
-void UartMsg_MMIO_ECRAM_Write_Place(UINT16 Value)
-{
-#ifdef UART_DEBUG
-	my_print2(0,"W_place:0x %x \t",(Value));
-#endif
-}
 #endif
 
-#else
+#else	/* UART_DEBUG not enable */
 
 const UINT8 uart_tag = 'u';
 

@@ -206,22 +206,24 @@ const UINT8 Ext_Keyboard_BZ_Tables[] =
 /*
  *
  */
-void UartMsg_PState_Event_8E(UINT8 Value)
+void TxMsg_PState_Event_8E(UINT8 Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
-		my_print2(0,"Q_8E, Curr_P:%d \n\r ",Value);
+		static const char msgQ8E[] = "Q8E event, Power State:%d \n\r ";
+		my_print2(0, msgQ8E, Value);
 	}
 }
 
 /*
  *
  */
-void UartMsg_PState_Event_8F(UINT8 Value)
+void TxMsg_PState_Event_8F(UINT8 Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Power))
 	{
-		my_print2(0,"Q_8F, Curr_P:%d \n\r ",Value);
+		static const char msgQ8F[] = "Q8F event, Power State:%d \n\r ";
+		my_print2(0, msgQ8F, Value);
 	}
 }
 #endif
@@ -1417,7 +1419,7 @@ void HotKey_Fn_LEFT(UINT8 event)
 			{
 				ECQEvent(Q_SYS_OVP_OFF, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8F(u8DPLX);
+				TxMsg_PState_Event_8F(u8DPLX);
 #endif
 			}
 
@@ -1444,7 +1446,7 @@ void HotKey_Fn_RIGHT(UINT8 event)
 			{
 				ECQEvent(Q_SYS_OVP_ON, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-				UartMsg_PState_Event_8E(u8DPLX);
+				TxMsg_PState_Event_8E(u8DPLX);
 #endif
 			}
 

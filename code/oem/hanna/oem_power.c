@@ -40,11 +40,12 @@
  * The Finial power sequence step of EC, the next action is CPU reset and load
  * BIOS and execute BIOS code
  */
-void UartMsgLpcRst(void)
+void TxMsg_LpcReset(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"SYS_RST\n\r ");
+		static const char msgLPCRST[] = "CPU SYS_RST\n\r ";
+		my_print2(0, msgLPCRST);
 	}
 }
 
@@ -52,11 +53,12 @@ void UartMsgLpcRst(void)
  * UART Debug : Sx to S5
  * The common power path to enter sleep #5 (shutdown)
  */
-void UartMsgEnterSxtoS5()
+void TxMsg_EnterSxtoS5(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"Sx_S5\n\r ");
+		static const char msgSxS5[] = "-- Sx_S5 -- \n\r ";
+		my_print2(0, msgSxS5);
 	}
 }
 
@@ -64,11 +66,12 @@ void UartMsgEnterSxtoS5()
  * UART Debug : S0 to S3
  * The power path of S0 to S3
  */
-void UartMsgEnterS0toS3()
+void TxMsg_EnterS0toS3(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"S0_S3\n\r ");
+		static const char msgS0S3[] = "-- S0_S3 -- \n\r ";
+		my_print2(0, msgS0S3);
 	}
 }
 
@@ -76,11 +79,12 @@ void UartMsgEnterS0toS3()
  * UART Debug : S5 to S0
  * The power path of S5 to S0
  */
-void UartMsgEnterS5toS0()
+void TxMsg_EnterS5toS0(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"S5_S0\n\r ");
+		static const char msgS5S0[] = "-- S5_S0 -- \n\r ";
+		my_print2(0, msgS5S0);
 	}
 }
 
@@ -88,44 +92,48 @@ void UartMsgEnterS5toS0()
  * UART Debug : S3 to S0
  * The power path of S3 to S0
  */
-void UartMsgEnterS3toS0()
+void TxMsg_EnterS3toS0(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"S3_S0\n\r ");
+		static const char msgS3S0[] = "-- S3_S0 -- \n\r ";
+		my_print2(0, msgS3S0);
 	}
 }
 
 /*
  * UART Debug : The step of power sequence
  */
-void UartMsgPwrSeqStep(UINT8 step)
+void TxMsg_PwrSeqStep(UINT8 step)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_Seq))
 	{
-		my_print2(0,"P%d \n\r ",(unsigned int)step);
+		static const char msgPSQ[] = "* P%d * \n\r ";
+		my_print2(0, msgPSQ, (unsigned int)step);
 	}
 }
 
 /*
  * UART Debug : The power sequence state change
  */
-void UartMsgPwrStateChg()		 // [CHECKED]
+void TxMsg_PwrStateChg(void)		 // [CHECKED]
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status, Msg_Sts_Seq))
 	{
-		my_print2(0, "PwrStateChg 0x%2x \n\r ", u8System_Pwr_State);
+		static const char msgSYS_Step[] = "System State:0x%x \n\r ";
+		my_print2(0, msgSYS_Step, u8System_Pwr_State);
 	}
 }
 
 /*
  * UART Debug : The EC enter sleep mode
  */
-void UartMsgEnterSleep()
+void TxMsg_EcEnterSleep(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Status,Msg_Sts_EC))
 	{
-		my_print2(0,"In_Slp\n\r ");
+		static const char msgEC_Sleep[] = "*EC enter sleep \n\r ";
+		my_print2(0, msgEC_Sleep);
 	}
 }
 
@@ -1636,7 +1644,7 @@ UINT8 S5_S0Variable(void)
 
 	SET_MASK(u8GPU_Event,need_send_Q46);
 #ifdef UART_DEBUG
-	UartMsgEnterS5toS0();
+	TxMsg_EnterS5toS0();
 #endif
 #if (HP_BLT_SUPPORT)
 	BatteryAlertMessage();
@@ -1707,7 +1715,7 @@ UINT8 S3_S0Variable(void)
 #endif
 	u8KB_S3_On_Time = 30;
 #ifdef UART_DEBUG
-	UartMsgEnterS3toS0();
+	TxMsg_EnterS3toS0();
 #endif
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_S3ToS0();
@@ -1993,7 +2001,7 @@ UINT8 S0_S5Variable(void)
 	Reset_Mux_Error_Handle_Flags();
 #endif /* PD_MUX_ERROR_HANDLING */
 #ifdef UART_DEBUG
-	UartMsgEnterSxtoS5();
+	TxMsg_EnterSxtoS5();
 #endif
 #if (EC_PORT_80H_DEBUG_MAXIM6958)
 	MAX6958_init();
@@ -2076,7 +2084,7 @@ UINT8 S0_S3Variable(void)
 	oem_pd_S0ToS3();
 #endif
 #ifdef UART_DEBUG
-	UartMsgEnterS0toS3();
+	TxMsg_EnterS0toS3();
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -2096,7 +2104,7 @@ void Oem_TriggerS3S0(void)
 
 	SetPowerSeqStep(SYSTEM_S3_S0);
 #ifdef UART_DEBUG
-	UartMsgPwrStateChg();
+	TxMsg_PwrStateChg();
 #endif
 }
 
@@ -2112,7 +2120,7 @@ void Oem_TriggerS5S0(void)
 
 	SetPowerSeqStep(SYSTEM_S5_S0);
 #ifdef UART_DEBUG
-	UartMsgPwrStateChg();
+	TxMsg_PwrStateChg();
 #endif
 #if (EC_S5_KEYSCAN_OFF_SUPPORT)
 	Enable_Any_Key_Irq();
@@ -2314,7 +2322,7 @@ void Oem_TriggerS0S3(UINT8 cause)
 	ShutdownCauseFIFO(cause);   // setup shutdown case
 	SetPowerSeqStep(SYSTEM_S0_S3);
 #ifdef UART_DEBUG
-	UartMsgPwrStateChg();
+	TxMsg_PwrStateChg();
 #endif
 }
 
@@ -2347,7 +2355,7 @@ void Oem_TriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	ShutdownCauseFIFO(cause);   // setup shutdown case
 	SetPowerSeqStep(SYSTEM_S0_S5);
 #ifdef UART_DEBUG
-	UartMsgPwrStateChg();
+	TxMsg_PwrStateChg();
 #endif
 
 	if (turnoffS5On==KeepingRVCC)
@@ -2404,7 +2412,7 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 
 	SetPowerSeqStep(SYSTEM_S0_S5);
 #ifdef UART_DEBUG
-	UartMsgPwrStateChg();
+	TxMsg_PwrStateChg();
 #endif
 
 	if (turnoffS5On == KeepingRVCC)
@@ -2748,7 +2756,7 @@ void EnterDeepSleep(void)
 	UINT32 u32_wake_time;
 #endif
 #ifdef UART_DEBUG
-	UartMsgEnterSleep();
+	TxMsg_EcEnterSleep();
 #endif
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
@@ -3178,7 +3186,7 @@ void CheckAutoS5S0(void)		// [CHECKED]
 		SetDelayDoPowerSeqTime(1000);
 		u8System_Pwr_State = SYSTEM_EC_WDTRST;
 #ifdef UART_DEBUG
-		UartMsgPwrStateChg();
+		TxMsg_PwrStateChg();
 #endif
 	}
 	else if (u8EC_Auto_Power_On)
@@ -3358,7 +3366,7 @@ void Hook_LPCRST(void)
 	IntelSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef UART_DEBUG
-	UartMsgLpcRst();
+	TxMsg_LpcReset();
 #endif
 #if (HP_4ZONE_DIAG_WAVE_TEST)
 
@@ -4339,7 +4347,7 @@ void WA_Monitor_SLP_S4(void)
 		u8Power_Seq_Step = 1;
 		u16Delay_PwrSeq = 0x00;
 #ifdef UART_DEBUG
-		UartMsgPwrStateChg();
+		TxMsg_PwrStateChg();
 #endif
 		//Oem_S0S5Sequence();
 		Oem_PwrSequence(asPowerSEQS0S5,(sizeof(asPowerSEQS0S5)/sizeof(sPowerSEQ)));
@@ -4465,7 +4473,7 @@ void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 			(pwr_seq[u8Power_Seq_Step].func)();
 			u16Delay_PwrSeq = pwr_seq[u8Power_Seq_Step].delay;
 #ifdef UART_DEBUG
-			UartMsgPwrSeqStep(u8Power_Seq_Step);
+			TxMsg_PwrSeqStep(u8Power_Seq_Step);
 #endif
 			u8Power_Seq_Step++;
 
@@ -4480,7 +4488,7 @@ void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 			{
 				u16Delay_PwrSeq = pwr_seq[u8Power_Seq_Step].delay;
 #ifdef UART_DEBUG
-				UartMsgPwrSeqStep(u8Power_Seq_Step);
+				TxMsg_PwrSeqStep(u8Power_Seq_Step);
 #endif
 				u8Power_Seq_Step++;
 			}

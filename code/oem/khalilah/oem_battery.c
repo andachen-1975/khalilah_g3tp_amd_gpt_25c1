@@ -32,14 +32,15 @@
 /*
  * UART Message : Battery Charger Process Control Step
  */
-void UartMsg_ChgStepFlow()
+void TxMsg_ChgStepFlow(void)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_Battery))
 	{
 		if (u8SBC_Step_Last != u8Charge_Proc_Step)
 		{
 			u8SBC_Step_Last = u8Charge_Proc_Step;
-			my_print2(0,"ChgStateChg 0x%x \n\r ",(UINT16)u8Charge_Proc_Step);
+			static const char msgSBC_Step[] = "SBC Charger Step:0x%x \n\r ";
+			my_print2(0,msgSBC_Step,(UINT16)u8Charge_Proc_Step);
 		}
 	}
 }
@@ -1217,7 +1218,7 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 			EnableSysProtect();
 #endif
 #ifdef UART_DEBUG
-			UartMsg_PS_Chg(u8Throttle_Cause);
+			TxMsg_PS_Change(u8Throttle_Cause);
 #endif
 		}
 	}
@@ -1272,7 +1273,7 @@ void CheckBatOTPOff(void)
 				DisableSysProtect();
 #endif
 #ifdef UART_DEBUG
-				UartMsg_PS_Chg(u8Throttle_Cause);
+				TxMsg_PS_Change(u8Throttle_Cause);
 #endif
 			}
 		}

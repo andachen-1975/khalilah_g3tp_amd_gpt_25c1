@@ -32,143 +32,132 @@
 /*
  * UART Message : power button
  */
-void UartMsgPwrbtn(UINT8 press)
+void TxMsg_Powerbutton(UINT8 press)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"PWR_BTN_");
-
 		if (press)
 		{
-			my_print2(0,"P");
+			static const char msgPSW_Press[] = "-PWR_BTN is press \n\r ";
+			my_print2(0, msgPSW_Press);
 		}
 		else
 		{
-			my_print2(0,"R");
+			static const char msgPSW_Release[] = "-PWR_BTN is release \n\r ";
+			my_print2(0, msgPSW_Release);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : battery plug-in/plug-out event
  */
-void UartMsgBatInOut(UINT8 in)
+void TxMsg_Battery(UINT8 in)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"BAT_");
-
 		if (in)
 		{
-			my_print2(0,"IN");
+			static const char msgBAT_in[] = "-BAT1 plug-in \n\r ";
+			my_print2(0, msgBAT_in);
 		}
 		else
 		{
-			my_print2(0,"OUT");
+			static const char msgBAT_out[] = "-BAT1 plug-out \n\r ";
+			my_print2(0, msgBAT_out);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : Lid event
  */
-void UartMsgLidStatus(UINT8 onoff)
+void TxMsg_Lid(UINT8 onoff)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"LID_");
-
 		if (onoff)
 		{
-			my_print2(0,"C");
+			static const char msgLid_close[] = "-Lid close \n\r ";
+			my_print2(0, msgLid_close);
 		}
 		else
 		{
-			my_print2(0,"O");
+			static const char msgLid_open[] = "-Lid open \n\r ";
+			my_print2(0, msgLid_open);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : barrel charger event
  */
-void UartMsgBarrelChg(UINT8 ac_in)
+void TxMsg_Barrel(UINT8 ac_in)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"BAR_");
-
 		if (ac_in)
 		{
-			my_print2(0,"IN");
+			static const char msgAC_in[] = "-Barrel Plug-in \n\r ";
+			my_print2(0, msgAC_in);
 		}
 		else
 		{
-			my_print2(0,"OUT");
+			static const char msgAC_out[] = "-Barrel Plug-out \n\r ";
+			my_print2(0, msgAC_out);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : wlan event
  */
-void UartMsgWWAN(UINT8 wwan_in)
+void TxMsg_WWAN(UINT8 wwan_in)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"WWAN_");
-
 		if (wwan_in)
 		{
-			my_print2(0,"I");
+			static const char msgWwan_in[] = "-WWAN Plug-in \n\r ";
+			my_print2(0, msgWwan_in);
 		}
 		else
 		{
-			my_print2(0,"O");
+			static const char msgWwan_out[] = "-WWAN Plug-out \n\r ";
+			my_print2(0, msgWwan_out);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : hdmi / dp plug event
  */
-void UartMsgDp(UINT8 dp_in)
+void TxMsg_Dp(UINT8 dp_in)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_ECInputEvent))
 	{
-		my_print2(0,"HDMI_");
-
 		if (dp_in)
 		{
-			my_print2(0,"I");
+			static const char msgHDMI_in[] = "-HDMI Plug-in \n\r ";
+			my_print2(0, msgHDMI_in);
 		}
 		else
 		{
-			my_print2(0,"O");
+			static const char msgHDMI_out[] = "-HDMI Plug-out \n\r ";
+			my_print2(0, msgHDMI_out);
 		}
-
-		my_print2(0," \n\r ");
 	}
 }
 
 /*
  * UART Message : pd power enable
  */
-void UartMsg_SetPDPowerEnable(WORD Value)
+void TxMsg_SetPDPowerEnable(WORD Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
-		my_print2(0,"PD_SetPowEn: 0x%x \n\r ", Value);
+		static const char msgPD_en[] = "PD Power Enable:0x%x \n\r ";
+		my_print2(0, msgPD_en, Value);
 	}
 }
 
@@ -752,7 +741,7 @@ void AdpSourceCheck(void)
 				{
 					ret = PD_SetPowerEnable(u8_pd_port);
 #ifdef UART_DEBUG
-					UartMsg_SetPDPowerEnable(ret);
+					TxMsg_SetPDPowerEnable(ret);
 #endif
 				}
 				else
@@ -1139,7 +1128,7 @@ void PSWPressed(void)
 	}
 
 #ifdef UART_DEBUG
-	UartMsgPwrbtn(1);
+	TxMsg_Powerbutton(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1177,7 +1166,7 @@ void PSWReleased(void)
 		NVMe_SSD_PLN_Mode(pln_Mode_pwrsw_release);
 #endif
 #ifdef UART_DEBUG
-		UartMsgPwrbtn(0);
+		TxMsg_Powerbutton(0);
 #endif /* (UART_DEBUG) */
 	}
 
@@ -1337,7 +1326,7 @@ void Battery1In(void)
 	ConfigBATIn();
 #endif
 #ifdef UART_DEBUG
-	UartMsgBatInOut(1);
+	TxMsg_Battery(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1352,7 +1341,7 @@ void Battery1Out(void)
 #endif
 	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 #ifdef UART_DEBUG
-	UartMsgBatInOut(0);
+	TxMsg_Battery(0);
 #endif /* UART_DEBUG */
 }
 
@@ -1483,7 +1472,7 @@ void LID_Close(void)
 	}
 
 #ifdef UART_DEBUG
-	UartMsgLidStatus(1);
+	TxMsg_Lid(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1679,7 +1668,7 @@ void LID_Open(void)
 
 #endif
 #ifdef UART_DEBUG
-	UartMsgLidStatus(0);
+	TxMsg_Lid(0);
 #endif /* UART_DEBUG */
 }
 
@@ -1718,7 +1707,7 @@ void BarrelACIn(void)
 	u16Barrel_detect_Time = 0;
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
 #ifdef UART_DEBUG
-	UartMsgBarrelChg(1);
+	TxMsg_Barrel(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1793,7 +1782,7 @@ void BarrelACOut(void)
 	}
 
 #ifdef UART_DEBUG
-	UartMsgBarrelChg(0);
+	TxMsg_Barrel(0);
 #endif
 }
 #else
@@ -1826,7 +1815,7 @@ void BarrelACIn(void)
 	}
 
 #ifdef UART_DEBUG
-	UartMsgBarrelChg(1);
+	TxMsg_Barrel(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1840,7 +1829,7 @@ void BarrelACOut(void)
 	//BarrelRemoveInBypassMode();
 	//u8ByPass_Step = 0x00;
 #ifdef UART_DEBUG
-	UartMsgBarrelChg(0);
+	TxMsg_Barrel(0);
 #endif /* UART_DEBUG */
 }
 
@@ -1878,7 +1867,7 @@ void WWAN_IN_Func(void)
 	}
 
 #ifdef UART_DEBUG
-	UartMsgWWAN(1);
+	TxMsg_WWAN(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1891,7 +1880,7 @@ void WWAN_OUT_Func(void)
 	CLEAR_MASK(u8DEVICE_FLAG2,wwan_plugin);
 	CLEAR_MASK(u8DEVICE_FLAG2,wwan_Re_plugin);
 #ifdef UART_DEBUG
-	UartMsgWWAN(0);
+	TxMsg_WWAN(0);
 #endif /* UART_DEBUG */
 }
 
@@ -1912,7 +1901,7 @@ void DP_IN_Func(void)
 {
 	SET_MASK(u8DEVICE_FLAG1, hdmi_plug_in);
 #ifdef UART_DEBUG
-	UartMsgDp(1);
+	TxMsg_Dp(1);
 #endif /* UART_DEBUG */
 }
 
@@ -1923,7 +1912,7 @@ void DP_OUT_Func(void)
 {
 	CLEAR_MASK(u8DEVICE_FLAG1, hdmi_plug_in);
 #ifdef UART_DEBUG
-	UartMsgDp(0);
+	TxMsg_Dp(0);
 #endif /* UART_DEBUG */
 }
 

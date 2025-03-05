@@ -16,7 +16,7 @@
  * Local Parameter Process Definition
  */
 
-//#define UART_FROM_KSI5
+#define UART_FROM_KSI5
 
 #ifndef UART_FROM_KSI5
 	/*Baudrate is 460800 bps, not support in ksi5 */
@@ -26,6 +26,8 @@
 #endif
 
 //#define FORCE_ONESHOT_UART_TXD
+#define FORCE_ONEBYTE_UART_TXD
+
 
 
 
@@ -40,6 +42,7 @@ u8Uart_Status = 0x2A  => set tx from txd  => 0x22
 
 void Uart_Center(void)
 {
+	//..... delay....20 ms timer base.
 	if (u8Uart_Head!=u8Uart_Tail)
 	{
 		if (UartSendData(PrintBuf[u8Uart_Head]))
@@ -227,6 +230,9 @@ UINT8 putBuf(UINT8 a)
 #ifdef FORCE_ONESHOT_UART_TXD
 	SET_MASK(u8Uart_Status,UartOneShotFlg);
 #endif
+#ifdef FORCE_ONEBYTE_UART_TXD
+	CLEAR_MASK(u8Uart_Status,UartOneShotFlg);
+#endif
 
 	if (IS_MASK_SET(u8Uart_Status,UartOneShotFlg))
 	{
@@ -291,7 +297,7 @@ void putInt(unsigned int num,unsigned char base)
 }
 
 
-void my_print2(UINT8 OneShot, char *formt,...)
+void my_print2(UINT8 OneShot, const char *formt,...)
 {
 	UINT8 i;
 	va_list ap;
@@ -300,6 +306,10 @@ void my_print2(UINT8 OneShot, char *formt,...)
 	{
 		return;
 	}
+
+#ifdef FORCE_ONEBYTE_UART_TXD
+	OneShot = 0;
+#endif
 
 	if (OneShot)
 	{

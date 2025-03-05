@@ -212,7 +212,7 @@ void Init_SMBus(void)
 /*
  *
  */
-void UartMsgEnterMain(void)
+void TxMsg_EnterMain(void)
 {
 	my_print2(1,"EC_Init \n\r ");
 }
@@ -300,7 +300,7 @@ void OemHWInitialize(void)
 #ifdef UART_DEBUG
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
-	UartMsgEnterMain();
+	TxMsg_EnterMain();
 #else
 #ifdef SUPPORT_PNP_UART1
 	UartMsgInit();

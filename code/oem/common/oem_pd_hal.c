@@ -32,11 +32,12 @@
  * UART Message : pd power path
  */
 #if (DEBUG_PD_HAL)
-void UartMsg_GetPDPowerPath(WORD Value)
+void TxMsg_GetPDPowerPath(WORD Value)
 {
 	if (IS_MASK_SET(u8Uart_Msg_Device,Msg_PD))
 	{
-		my_print2(0,"PD_GetPowPath: 0x%x \n\r ", Value);
+		static const char msgPD_pwr[] = "PD Get Power Path:0x%x \n\r ";
+		my_print2(0, msgPD_pwr, Value);
 	}
 }
 
@@ -104,7 +105,7 @@ UINT8 PD_GetPowerPath(UINT8 Port_Num)
 	}
 
 #if (DEBUG_PD_HAL)
-	UartMsg_GetPDPowerPath(ret);
+	TxMsg_GetPDPowerPath(ret);
 #endif
 	return power_path;
 }
