@@ -818,7 +818,7 @@ void ChargerManager(void)		// [CHECK]
 
 #endif /* HP_BAT_SAFETY_SUPPORT */
 #if UART_SMBUS_SUPPORT
-	TxMsg_ChgStepFlow();
+	UartMsg_ChgStepFlow();
 #endif /* UART_SMBUS_SUPPORT */
 
 	/*

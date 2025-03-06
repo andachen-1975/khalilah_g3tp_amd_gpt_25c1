@@ -345,7 +345,7 @@ void SystemPowerManager(void)
 #endif
 				EnableSysProtect();
 #ifdef UART_DEBUG
-				TxMsg_PS_Change(u8Throttle_Cause);
+				UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 			}
 		}
@@ -406,7 +406,7 @@ void SystemPowerManager(void)
 #endif
 					EnableSysProtect();
 #ifdef UART_DEBUG
-					TxMsg_PS_Change(u8Throttle_Cause);
+					UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 				}
 			}
@@ -440,7 +440,7 @@ void HandleAdapterModePower(void)
 #endif
 			EnableSysProtect();
 #ifdef UART_DEBUG
-			TxMsg_PS_Change(u8Throttle_Cause);
+			UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 		}
 	}
@@ -465,7 +465,7 @@ void HandleAdapterModePower(void)
 #endif
 				DisableSysProtect();
 #ifdef UART_DEBUG
-				TxMsg_PS_Change(u8Throttle_Cause);
+				UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 			}
 		}
@@ -519,7 +519,7 @@ void HandleBatteryModePower(void)
 #endif
 			EnableSysProtect();
 #ifdef UART_DEBUG
-			TxMsg_PS_Change(u8Throttle_Cause);
+			UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 		}
 	}
@@ -547,7 +547,7 @@ void HandleBatteryModePower(void)
 #endif
 					DisableSysProtect();
 #ifdef UART_DEBUG
-					TxMsg_PS_Change(u8Throttle_Cause);
+					UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 				}
 			}
@@ -752,7 +752,7 @@ void ConfigDCmodeOCPlevel(void)
 	OCP_DPL1(DPLX_STEP_UP);
 	u8Throttle_Cause = 0x00;
 #ifdef UART_DEBUG
-	TxMsg_PS_Change(u8Throttle_Cause);
+	UartMsg_PS_Chg(u8Throttle_Cause);
 #endif
 }
 #endif

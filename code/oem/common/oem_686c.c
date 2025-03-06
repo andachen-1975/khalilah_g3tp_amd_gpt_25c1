@@ -1903,7 +1903,7 @@ void Hook_68PortDebug(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(PM2Data[PM2DataCount]);
 #ifdef UART_DEBUG
-	TxMsg_IO(0x68,PM2Data[PM2DataCount]);
+	UartMsg_IO(0x68,PM2Data[PM2DataCount]);
 #endif
 }
 
@@ -1915,7 +1915,7 @@ void Hook_6CPortDebug(void)
 	EC686C_RamDebug(0x6C);
 	EC686C_RamDebug(PM2Cmd);
 #ifdef UART_DEBUG
-	TxMsg_IO(0x6C,PM2Cmd);
+	UartMsg_IO(0x6C,PM2Cmd);
 #endif
 }
 

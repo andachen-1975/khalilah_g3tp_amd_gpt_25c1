@@ -734,7 +734,7 @@
 	//#define UART_DEBUG
 #else
 	//#define SUPPORT_PNP_UART1
-	#define UART_DEBUG
+	//#define UART_DEBUG
 #endif
 
 

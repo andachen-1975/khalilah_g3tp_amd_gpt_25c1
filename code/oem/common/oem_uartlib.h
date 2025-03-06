@@ -19,6 +19,6 @@
 		void UartMsgInit(void);
 	#endif
 #endif
-void my_print2(UINT8 OneShot, const char *formt, ...);
+void my_print2(UINT8 OneShot, char *formt, ...);
 
 #endif

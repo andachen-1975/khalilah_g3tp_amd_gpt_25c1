@@ -9,23 +9,28 @@
 #ifndef OEM_UARTMSG_H
 #define OEM_UARTMSG_H
 
-extern void TxMsg_1000mS(void);
+extern void UartMsg_1000mS(void);
 
 /////////MMIO Message/////////
 #if (MMIO_ECRAM_Support)
-	void TxMsg_MMIO_ECRAM_Read(UINT8 address, UINT8 value);
-	void TxMsg_MMIO_ECRAM_Write(UINT8 address, UINT8 value);
+	void UartMsg_MMIO_ECRAM_Read(WORD Value);
+	void UartMsg_MMIO_ECRAM_Read_Place(WORD Value);
+	void UartMsg_MMIO_ECRAM_Write(WORD Value);
+	void UartMsg_MMIO_ECRAM_Write_Place(WORD Value);
 #endif
 
 
-void TxMsg_Fan1_Duty(UINT16 Value);
-void TxMsg_Fan2_Duty(UINT16 Value);
-void TxMsg_SYS_I(UINT16 Value);
-void TxMsg_Adatper_Change(void);
-void TxMsg_Smbus_Data_Buf(UINT8 *buf, WORD len);
-void TxMsg_PS_Change(UINT8 cause);
-void TxMsg_IO(UINT8 port, UINT8 val);
-void TxMsg_Pd_int(UINT8 *buf, UINT8 len);
-void TxMsg_NewLine(void);
+void UartMsg_Fan1_Duty(WORD Value);
+void UartMsg_Fan2_Duty(WORD Value);
+void UartMsg_SYS_I_AVERAGE(WORD Value);
+void MsgOut_CPU_Temp(WORD Value);
+void MsgOut_Thermistor1_Temp(WORD Value);
+void MsgOut_Thermistor2_Temp(WORD Value);
+void MsgOutAdatperChg();
+void MsgOut_Smbus_data(UINT8 *buf, WORD len);
+void UartMsg_PS_Chg(UINT8 cause);
+void UartMsg_IO(UINT8 port, UINT8 val);
+void MsgOut_Pwrbtn(UINT8 press);
+void UartMsg_Pd_int(UINT8 *buf, UINT8 len);
 
 #endif

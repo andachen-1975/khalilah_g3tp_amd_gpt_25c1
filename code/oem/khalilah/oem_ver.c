@@ -43,15 +43,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ_G3TR";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/06";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/02/03";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KRK_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43301M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43251M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4330T0";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "432500";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3V)
@@ -60,15 +60,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3V";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/06";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/01/03";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99091M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "42021M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9909Q0";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4202A1";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

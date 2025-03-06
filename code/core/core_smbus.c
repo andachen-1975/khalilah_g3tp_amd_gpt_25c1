@@ -513,7 +513,7 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
 
 	if (ack)
 	{
-		TxMsg_Smbus_Data_Buf(Var,u8SMbus_Byte_Count);
+		MsgOut_Smbus_data(Var,u8SMbus_Byte_Count);
 	}
 
 	UartMsg_Smbus_Result(ack);
@@ -1159,7 +1159,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 	{
 #if UART_SMBUS_DEBUG
 		UartMsg_Smbus_data(bSMBusCh, addr, SMbusUserW, 0x00);
-		TxMsg_Smbus_Data_Buf(bVarWr,bWrLength);
+		MsgOut_Smbus_data(bVarWr,bWrLength);
 #endif /*UART_SMBUS_DEBUG*/
 		*asResetSMBusS[bSMBusCh].SMBusCTL2 |= 0x03;     // Enable SMBus and compatible I2C
 		*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xEF;     // Disable SMBus Data Time out Enable
@@ -1361,7 +1361,7 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 	*asResetSMBusS[bSMBusCh].SMBusCTL2 |= 0x10;                         // Enable SMBus Data Time out Enable
 	*asSMBus[bSMBusCh].SMBusSTA = 0xFE;     // clear bits
 #if UART_SMBUS_DEBUG
-	TxMsg_Smbus_Data_Buf(bVarRd,bRdLength);
+	MsgOut_Smbus_data(bVarRd,bRdLength);
 	UartMsg_Smbus_Result(result);
 #endif /*UART_SMBUS_DEBUG*/
 	return result;

@@ -35,7 +35,7 @@ void Hook_60PortDebug(void)
 	KB6064_RamDebug(0x60);
 	KB6064_RamDebug(KBHIData);
 #ifdef UART_DEBUG
-	TxMsg_IO(0x60,KBHIData);
+	UartMsg_IO(0x60,KBHIData);
 #endif
 }
 
@@ -47,7 +47,7 @@ void Hook_64PortDebug(void)
 	KB6064_RamDebug(0x64);
 	KB6064_RamDebug(KBHICmd);
 #ifdef UART_DEBUG
-	TxMsg_IO(0x64,KBHICmd);
+	UartMsg_IO(0x64,KBHICmd);
 #endif
 #if (EC_ITPD_WAKE_DEBUG)
 

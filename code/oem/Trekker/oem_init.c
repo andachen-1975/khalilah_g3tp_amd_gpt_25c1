@@ -212,7 +212,7 @@ void Init_SMBus(void)
 /*
  *
  */
-void TxMsg_EnterMain(void)
+void UartMsgEnterMain(void)
 {
 	my_print2(1,"EC_Init \n\r ");
 }
@@ -300,7 +300,7 @@ void OemHWInitialize(void)
 #ifdef UART_DEBUG
 	UartMsgInit();
 	SET_MASK(u8Uart_Status,UartInitDone);
-	TxMsg_EnterMain();
+	UartMsgEnterMain();
 #endif
 #if (IT8300_SUPPORT)
 	Init_IT8300_ID0();  		/* Slave Address 0010000(7Bit) */
