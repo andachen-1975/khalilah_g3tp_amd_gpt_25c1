@@ -274,28 +274,40 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode_G3V[] =	// no level(step) 0 ~ 3, onl
 };
 
 /* acpi power state table */
+const AMD_Pwr_table AMD_PWR_TBL_AC_Light_PD_65W_G3V[] =	// no level(step) 0 ~ 2.
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_P3T_VALUE,		{70		,70		,70		,70		,70		,70		}},	// P3T
+	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,25		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,25		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
+	{ WRITE_VRM_VDD_EDC,	{50		,50		,50		,50		,50		,50		}},	// EDC		(EDC)
+	{ 0x3B,					{35		,35		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
+};
+
 const AMD_Pwr_table AMD_PWR_TBL_AC_Light_G3V[] =	// no level(step) 0 ~ 2.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
-	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{25		,25		,25		,25		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_SPL_VALUE,		{35		,35		,35		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_VRM_VDD_TDC,	{108	,108	,108	,108	,108	,108	}},	// TDC		(TDC)
 	{ WRITE_VRM_VDD_EDC,	{160	,160	,160	,160	,160	,160	}},	// EDC		(EDC)
-	{ 0x3B,					{25		,25		,25		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
+	{ 0x3B,					{35		,35		,35		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_AC_G3V[] =
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
-	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,15		}},	// fPPT		(PPT FAST)
 	{ WRITE_VRM_VDD_TDC,	{108	,108	,108	,108	,108	,108	}},	// TDC		(TDC)
 	{ WRITE_VRM_VDD_EDC,	{160	,160	,160	,160	,160	,160	}},	// EDC		(EDC)
-	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
+	{ 0x3B,					{71		,71		,45		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_G3V[] =			// BAT RSOC > 40 %
@@ -1319,9 +1331,32 @@ void apml_mailbox_runtime_service(void)
 						break;
 
 					case K_BOARD_ID_G3V :
-						cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
+						if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
+						{
+							if ((IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+									|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+							{
+								if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
+								{
+									cmd = AMD_PWR_TBL_AC_Light_PD_65W_G3V[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_Light_PD_65W_G3V[i].Var[step] * 1000;		// Unit: mW
+								}
+								else
+								{
+									cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
+								}
+							}
+						}
+						else
+						{
+							cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
+							msgIn = 0;
+							msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
+						}
+
 						break;
 					}
 
