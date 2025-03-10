@@ -5929,9 +5929,9 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 
 			case (System_65W):
 #ifdef RTK_VOLT_LIMIT
-				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (25*2)))
 #else
-				if (u32Adp_Watt >= (45*2))
+				if (u32Adp_Watt >= (25*2))
 #endif
 				{
 #if 1

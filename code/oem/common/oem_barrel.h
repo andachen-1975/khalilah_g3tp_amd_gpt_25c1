@@ -80,7 +80,11 @@
 /* Use for PD adapter */
 #define ADP_PD_Under5W          0x01
 #define ADP_PD_Under15W         0x02
-#define ADP_PD_30W              0x03
+#ifdef SUP_25C1_PD_MSG_25W
+	#define ADP_PD_25W              0x03
+#else
+	#define ADP_PD_30W              0x03
+#endif
 #define ADP_PD_45W              0x04
 #define ADP_PD_65W              0x05
 #define ADP_PD_90W              0x06
@@ -200,10 +204,18 @@ typedef struct BARREL_ID_DATA
 
 #define PD_5W_L					1
 #define PD_5W_H					6
-#define PD_15W_L				6
-#define PD_15W_H				16
-#define PD_30W_L				17
-#define PD_30W_H				43
+
+#ifdef SUP_25C1_PD_MSG_25W
+	#define PD_15W_L				6
+	#define PD_15W_H				23
+	#define PD_25W_L				24
+	#define PD_25W_H				43
+#else
+	#define PD_15W_L				6
+	#define PD_15W_H				16
+	#define PD_30W_L				17
+	#define PD_30W_H				43
+#endif
 #define PD_45W_L				44
 #define PD_45W_H				58
 #define PD_65W_L				59
