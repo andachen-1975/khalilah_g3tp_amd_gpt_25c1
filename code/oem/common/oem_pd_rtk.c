@@ -218,9 +218,15 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 	}
 	else
 	{
-		pPPM.detect_battcharging = 0;
-		pPPM.pollingbatterychargingstatus_time = 0;
-		bk_chargestatus[portnum_in_total_pd] = 0x00;
+		// +EDWU20250303
+		if (bk_chargestatus[portnum_in_total_pd] == 0xff)
+		{
+			pPPM.detect_battcharging = 0;
+			pPPM.pollingbatterychargingstatus_time = 0;
+			bk_chargestatus[portnum_in_total_pd] = 0x00;
+		}
+
+		// -EDWU20250303
 
 		// +EDWU20250204
 		if (portnum_in_total_pd == PD_Port1) // Port1 plug out,
