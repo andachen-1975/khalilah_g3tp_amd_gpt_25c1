@@ -565,6 +565,39 @@ void ChargerMethod(void)		// NEED TO CHECK
 			//	/* if system is in S4/S5 then total power add 5W~~ */
 			//	u16SBC_InCurr = u32ACLimit_S5;
 			//}
+#ifdef BQ25728_Current_Calc
+
+			if (u16SBC_InCurr == 0)
+			{
+				u16SBC_Input_Current = BQ25728_Input_Current_Calc(2900);	//0X3A00;
+			}
+			else
+			{
+				if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+				{
+					u16SBC_Input_Current = BQ25728_Input_Current_Calc(2900);	//0X3A00;
+				}
+				else // AC only & AC+DC
+				{
+					if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+					{
+						u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent);	// = u16PD_SysWatt
+					}
+					else	// AC+DC
+					{
+						if (SystemIsS0)
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)*BQ25728_WATT_RATIO)/u16PD_SysVoltage);	// = u16PD_SysWatt * 0.89
+						}
+						else
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)-(1*2))*10000/u16PD_SysVoltage);	// = u16PD_SysWatt-1
+						}
+					}
+				}
+			}
+
+#else	//BQ25728_Current_Calc
 
 			if (u16SBC_InCurr == 0)
 			{
@@ -802,6 +835,8 @@ void ChargerMethod(void)		// NEED TO CHECK
 					}
 				}
 			}
+			
+#endif // BQ25728_Current_Calc
 
 			/*
 			 * Setting charge option #0-#4 STA
@@ -1138,6 +1173,44 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 	}
 }
 #endif
+
+const BQ25728_InCurr_s  BQ25728_InCurr_Calc_Table[] =
+{
+	{BIT(14),	3200	},
+	{BIT(13),	1600	},
+	{BIT(12),	800		},
+	{BIT(11),	400		},
+	{BIT(10),	200		},
+	{BIT(9),	100		},
+	{BIT(8),	50		},
+};
+/*
+ *	Bq25728 Input Current Calculation
+ */
+UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr)
+{
+	UINT8 Table_Size;
+	UINT8 i;
+	UINT16 InputCurrReg=0;
+	Table_Size = (sizeof(BQ25728_InCurr_Calc_Table) / sizeof(BQ25728_InCurr_s));
+
+	for (i=0; i<Table_Size; i++)
+	{
+		if (SysInputCurr >= BQ25728_InCurr_Calc_Table[i].CurrBase)
+		{
+			SET_MASK(InputCurrReg, BQ25728_InCurr_Calc_Table[i].BitNum);
+			SysInputCurr = SysInputCurr - BQ25728_InCurr_Calc_Table[i].CurrBase;
+
+			if (SysInputCurr == 0)
+			{
+				return InputCurrReg;
+			}
+		}
+	}
+
+	return InputCurrReg;
+}
+
 
 /*
  *

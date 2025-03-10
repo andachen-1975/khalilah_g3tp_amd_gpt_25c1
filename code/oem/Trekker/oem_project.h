@@ -119,10 +119,17 @@
 //#define SUP_RTK_AUTO_BBR
 
 
-//------
+//------ 25C1 PD MSG 25W -------------------
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
 	#define SUP_25C1_PD_MSG_25W
 #endif
+
+//------ BQ25728 Calc current  --------------
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define BQ25728_Current_Calc
+#endif // (PROJECT_PLATFORM
+
+
 /****************************************************************************
  *
  *
