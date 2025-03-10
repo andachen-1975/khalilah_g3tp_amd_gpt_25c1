@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				1
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -118,6 +118,11 @@
 //------ Auto BBR for EE test --------------
 //#define SUP_RTK_AUTO_BBR
 
+
+//------
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14)
+	#define SUP_25C1_PD_MSG_25W
+#endif
 /****************************************************************************
  *
  *

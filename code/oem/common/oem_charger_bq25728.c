@@ -764,8 +764,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 						}
 
 						break;
+#ifdef SUP_25C1_PD_MSG_25W
 
+					case ADP_PD_25W:
+#else
 					case ADP_PD_30W:
+#endif
 						if (u16PD_SysVoltage > 0x012C) // 0x12C = 300*50mV = 15000mV
 						{
 							// VBUS = 20V
