@@ -1966,7 +1966,12 @@ void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)		// [CHECKED]
 	if (ppm_check_battery_charging_status(portnum))
 	{
 #if (HP_PD_UCSI_MSG_SUPPORT)
-		notifyevent |= (NT_BATTERY_CHARGING_STATUS_CHANGE+NT_CONNECT_CHANGE); // EDWU20241212
+		/*
+		 * NT_CONNECT_CHANGE - PD adapter plug to UCSI message update
+		 * NT_POWER_DIRECTION_CHANGE - Type-C monitor with power role swap to
+		 * 		UCSI message update
+		 */
+		notifyevent |= (NT_BATTERY_CHARGING_STATUS_CHANGE + NT_CONNECT_CHANGE + NT_POWER_DIRECTION_CHANGE); // EDWU20241212
 #else
 		notifyevent |= NT_BATTERY_CHARGING_STATUS_CHANGE;
 #endif
