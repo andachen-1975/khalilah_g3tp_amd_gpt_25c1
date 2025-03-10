@@ -793,22 +793,22 @@ void PECI_Dynamic_Set(void)
 	{
 		u16PL1_HiLimit_Watt = (30*8);
 		u16PL1_LoLimit_Watt = (15*8);
-		u8Thermistor_Temp_HiLimit = 56;
-		u8Thermistor_Temp_LoLimit = 53;
+		u8Thermistor_Temp_HiLimit = 63;
+		u8Thermistor_Temp_LoLimit = 60;
 	}
 	else
 	{
 		u16PL1_HiLimit_Watt = (60*8);		// 60W
 		u16PL1_LoLimit_Watt = (40*8);		// 40W
-		u8Thermistor_Temp_HiLimit = 60;
-		u8Thermistor_Temp_LoLimit = 57;
+		u8Thermistor_Temp_HiLimit = 70;
+		u8Thermistor_Temp_LoLimit = 67;
 	}
 
 #else // (PROJECT_PLATFORM == ENVY_RPL_14)
 	u16PL1_HiLimit_Watt = (60*8);		// 60W
 	u16PL1_LoLimit_Watt = (40*8);		// 40W
-	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 57;
+	u8Thermistor_Temp_HiLimit = 70;
+	u8Thermistor_Temp_LoLimit = 67;
 #endif
 }
 
