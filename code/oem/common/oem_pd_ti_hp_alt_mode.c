@@ -136,7 +136,7 @@ const UINT8 HPALT_GetVWire_Busy[4] =
 	0x03,
 };
 
-const UINT8 HPALT_SetVWire_PWRLED_Deassert[] =
+const UINT8 HPALT_SetVWire_PWRLED_Breath_Blink_Off[] =
 {
 	0x12,   /** Set_vwire **/
 	0x81,
@@ -150,7 +150,26 @@ const UINT8 HPALT_SetVWire_PWRLED_Deassert[] =
 	//-----------------
 	0x01,   /** De-assert **/
 	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	0x20,   /** BIT5: Power LED breathe/blink on/off  **/
+	0x00,
+	//-----------------
+};
+
+const UINT8 HPALT_SetVWire_PWRLED_Off[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x01,   /** De-assert **/
+	0x10,   /** Virual wire index = 0x10 **/
+	0x30,   /** BIT4: Power LED on/off, BIT5: Power LED breathe/blink on/off  **/
 	0x00,
 	//-----------------
 };
@@ -169,14 +188,14 @@ const UINT8 HPALT_SetVWire_PWRLED_On[] =
 	//-----------------
 	0x02,   /** Assert **/
 	0x10,   /** Virual wire index = 0x10 **/
-	0x10,   /** PWR_LED **/
+	0x10,   /** BIT4: Power LED on/off  **/
 	0x00,
 	//-----------------
 };
 
 #if (HP_S3_PWRLED_DIM)
 #if (S3_PWRLED_BREATH_SUPPORT)
-const UINT8 HPALT_SetVWire_PWRLED_Breath[] =
+const UINT8 HPALT_SetVWire_PWRLED_Breath_On[] =
 {
 	0x12,   /** Set_vwire **/
 	0x81,
@@ -190,12 +209,31 @@ const UINT8 HPALT_SetVWire_PWRLED_Breath[] =
 	//-----------------
 	0x02,   /** Assert **/
 	0x10,   /** Virual wire index = 0x10 **/
-	0x70,   /** PWR_LED/PWR_LED_BREATH **/
+	0x60,   /** BIT5: Power LED breathe/blink on/off, BIT6: Power breathe/blink select 1=Breathe 0=Blink **/
 	0x00,
 	//-----------------
 };
 #else
-const UINT8 HPALT_SetVWire_PWRLED_Blink[] =
+const UINT8 HPALT_SetVWire_PWRLED_Select_Blink[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x01,   /** De-assert **/
+	0x10,   /** Virual wire index = 0x10 **/
+	0x40,   /** BIT6: Power breathe/blink select 1=Breathe 0=Blink **/
+	0x00,
+	//-----------------
+};
+
+const UINT8 HPALT_SetVWire_PWRLED_Blink_On[] =
 {
 	0x12,   /** Set_vwire **/
 	0x81,
@@ -209,12 +247,69 @@ const UINT8 HPALT_SetVWire_PWRLED_Blink[] =
 	//-----------------
 	0x02,   /** Assert **/
 	0x10,   /** Virual wire index = 0x10 **/
-	0x30,   /** PWR_LED/PWR_LED_BLINK **/
+	0x20,   /** BIT5: Power LED breathe/blink on/off **/
 	0x00,
 	//-----------------
 };
 #endif
 #endif
+
+const UINT8 HPALT_SetVWire_System_S0[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x01,   /** De-assert **/
+	0x05,   /** Virual wire index = 0x10 **/
+	0x07,   /** BIT0: SLP_S3, BIT1: SLP_S4, BIT2: SLP_S5 **/
+	0x01,	/** BIT8: ModernStandby **/
+	//-----------------
+};
+
+const UINT8 HPALT_SetVWire_System_S5[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x02,   /** Assert **/
+	0x05,   /** Virual wire index = 0x05 **/
+	0x07,   /** BIT0: SLP_S3, BIT1: SLP_S4, BIT2: SLP_S5 **/
+	0x00,
+	//-----------------
+};
+
+const UINT8 HPALT_SetVWire_System_MS[] =
+{
+	0x12,   /** Set_vwire **/
+	0x81,
+	0xF0,
+	0x03,
+	//-----------------
+	(HPALT_BC_ADDR & 0xFF),
+	((HPALT_BC_ADDR & 0xFF00) >> 8),
+	(0x10 + ((HPALT_BC_ADDR & 0x0F0000) >> 16)),  /** VDO_Cnt = 1 **/
+	0x00,
+	//-----------------
+	0x02,   /** Assert **/
+	0x05,   /** Virual wire index = 0x10 **/
+	0x00,
+	0x01,	/** BIT8: ModernStandby **/
+	//-----------------
+};
 
 const UINT8 HPALT_GetVWire_MSG_HEADER[PD_PortAll][8] =
 {
@@ -550,6 +645,7 @@ void TiPDHPAltModeHandler(UINT8 portID)
 	}
 
 	if ((!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered)
+			|| asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.PWRBTN_ASSERT
 			|| IS_MASK_SET(asPDDataS[portID].Status0, PdStopService)
 			|| ((portID == PD_Port1) && (u8PD1_IRQ_Debounce != 0))
 #if (PD_PortAll >= 2)
@@ -634,14 +730,23 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Off[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Off)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_System_S5[0], \
+												sizeof(HPALT_SetVWire_System_S5)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
 					}
 
-					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
 					{
 						bSuccess = TRUE;
 					}
@@ -658,8 +763,8 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+												(UINT8 *)&HPALT_SetVWire_System_MS[0], \
+												sizeof(HPALT_SetVWire_System_MS)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
@@ -667,11 +772,29 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Breath[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Breath)))
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Off[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Off)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Breath_On[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Breath_On)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 3)
+					{
+						bSuccess = TRUE;
+					}
+					else
+					{
+						bSuccess = FALSE;
 					}
 
 #else
@@ -679,8 +802,8 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+												(UINT8 *)&HPALT_SetVWire_System_MS[0], \
+												sizeof(HPALT_SetVWire_System_MS)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
@@ -688,16 +811,32 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Blink[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Blink)))
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Off[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Off)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Select_Blink[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Select_Blink)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 3)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Blink_On[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Blink_On)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
 					}
 
-#endif
-
-					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 4)
 					{
 						bSuccess = TRUE;
 					}
@@ -707,14 +846,15 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					}
 
 #endif
+#endif
 					break;
 
 				case HOOK_at_S0:
 					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 0)
 					{
 						if (PD_HPALT_SetVDMsBuf(portID, \
-												(UINT8 *)&HPALT_SetVWire_PWRLED_Deassert[0], \
-												sizeof(HPALT_SetVWire_PWRLED_Deassert)))
+												(UINT8 *)&HPALT_SetVWire_PWRLED_Breath_Blink_Off[0], \
+												sizeof(HPALT_SetVWire_PWRLED_Breath_Blink_Off)))
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
@@ -728,8 +868,17 @@ void TiPDHPAltModeHandler(UINT8 portID)
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
 					}
+					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
+					{
+						if (PD_HPALT_SetVDMsBuf(portID, \
+												(UINT8 *)&HPALT_SetVWire_System_S0[0], \
+												sizeof(HPALT_SetVWire_System_S0)))
+						{
+							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
+						}
+					}
 
-					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 2)
+					if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 3)
 					{
 						bSuccess = TRUE;
 					}

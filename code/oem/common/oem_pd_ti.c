@@ -73,6 +73,7 @@ const sRPDOPFuncStruct asRPDOPFuncStruct[] =
 	/* 9 */		{tiGet_CusVer,      PD_GetCusVerion	    },
 	/* 10*/		{tiClr_DeadBat,     PD_ClrDeadBattery	},
 	/* 11*/ 	{tiGet_ActivePDO,   PD_GetActivePDO     },
+	/* 12*/ 	{tiGet_VIDStatus,   PD_GetVID_STATUS    },
 #if 0 /* To reserve read PD data command and function pointer */
 	/* 11*/		{BIT3,              Hook_dummy	        },
 	/* 12*/		{BIT4,              Hook_dummy	        },
@@ -2322,7 +2323,8 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 			HPALT_VDMCmdTrig[PortN] = 0;
 		}
 	}
-	else if (IS_MASK_SET(PD_IntRBuf[3], BIT7))
+	//else if (IS_MASK_SET(PD_IntRBuf[3], BIT7))	//for TPS65988_REG_CMD2
+	else if (IS_MASK_SET(PD_IntRBuf[3], BIT6))	//for TPS65988_REG_CMD1
 	{
 		if (HPALT_VDMCmdTrig[PortN])
 		{
@@ -2502,6 +2504,10 @@ void PD_Port_Init(UINT8 Port_Num)
 					SET_MASK(asPDDataS[Port_Num].FlowVar[0],tiGet_Version);
 					SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_OTP_Config);
 					SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_CusVer);
+#if (HP_ALT_MODE_SUPPORT)
+					PD_ClearHPALTVariables(Port_Num);
+					asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.byte = 0;
+#endif
 
 					if (IS_MASK_SET(PD_I2C_Read_Buffer[0], BIT0))
 					{
@@ -2510,6 +2516,9 @@ void PD_Port_Init(UINT8 Port_Num)
 						SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_ActivePDO);
 #else
 						SET_MASK(asPDDataS[Port_Num].FlowVar[0],tiGet_PDO+tiGet_RDO+tiGet_SVID+tiGet_Status+tiGet_PdStatus+tiGet_DataStatus+tiGet_PwrStatus);
+#endif
+#if (HP_ALT_MODE_SUPPORT)
+						SET_MASK(asPDDataS[Port_Num].FlowVar[1],tiGet_VIDStatus);
 #endif
 #if (SUPPORT_SINK_READY)
 						SET_MASK(asPDDataS[Port_Num].Status1, PdSnkReady);
@@ -2529,10 +2538,6 @@ void PD_Port_Init(UINT8 Port_Num)
 #if (SUPPORT_EPR_CHANGE)
 					SET_MASK(PD_MISC2, PD_Set_Sup_EPR);	// Init SPR - EPR.
 					SET_MASK(PD_MISC2, PD_Set_Sup_EPR2);
-#endif
-#if (HP_ALT_MODE_SUPPORT)
-					PD_ClearHPALTVariables(Port_Num);
-					asHPALTDataS[Port_Num].PD_HP_ALT_STATUS.byte = 0;
 #endif
 					return;
 				}

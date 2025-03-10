@@ -190,6 +190,7 @@ typedef struct _T_PD_DATA_
 #define tiGet_CusVer		BIT1
 #define tiClr_DeadBat 		BIT2
 #define tiGet_ActivePDO     BIT3
+#define tiGet_VIDStatus     BIT4
 
 #endif /* ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD)) */
 
