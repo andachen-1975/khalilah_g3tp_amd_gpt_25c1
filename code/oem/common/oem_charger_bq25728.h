@@ -331,12 +331,21 @@
 	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
 #endif
 
+#define BQ25728_WATT_RATIO				8900
+
+typedef struct BQ25728_InCurr_
+{
+	UINT16	BitNum;
+	UINT16	CurrBase;
+} BQ25728_InCurr_s;
+
 extern void InitCharger(void);
 extern void EnableConfigSmartCharger(void);
 extern void DisableCharger(void);
 extern void SetBarrelAdpOCP(void);
 extern void ChargerMethod(void);
 extern UINT8 RetryToSetCharger(void);
+extern UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr);
 #ifdef SUP_WA_LEARN_MODE
 static inline BYTE is_charger_learning(void)
 {
