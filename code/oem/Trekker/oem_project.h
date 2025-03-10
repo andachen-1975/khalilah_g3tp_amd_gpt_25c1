@@ -105,6 +105,14 @@
 //------ HDMI retimer update --------------
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
 	//#define HDMI_Retimer_FW_UPDATE
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
+
+#elif (PROJECT_PLATFORM == ENVY_RPL)
+
+#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+	#define HDMI_Retimer_FW_UPDATE
+#else // (PROJECT_PLATFORM == ENVY_RPL_14)
+	#define HDMI_Retimer_FW_UPDATE
 #endif
 
 #define SUP_FA_PLX_CHANGE
