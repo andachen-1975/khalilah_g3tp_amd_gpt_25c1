@@ -23,14 +23,14 @@ extern char __bbk_ramcode_begin2;
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void)
 {
-#if (EC_INDIRECT_FOLLOW)
+#ifdef EC_INDIRECT_FOLLOW
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
 #endif
 }
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
 {
-#if (EC_INDIRECT_FOLLOW)
+#ifdef EC_INDIRECT_FOLLOW
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
 #endif
 }
@@ -38,7 +38,7 @@ void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
 
 #ifdef BBK_PROTECT_SUPPORT
 
-#if (EC_INDIRECT_FOLLOW)
+#ifdef EC_INDIRECT_FOLLOW
 __attribute__((optimize("O0")))
 void OEM_BBKFLASH2 spi_indirect_entry(void)
 {

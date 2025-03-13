@@ -141,13 +141,13 @@
 	* B[15:0] - battery CT Label
 	* B[47:16] - battery manufacture
 	*/
-	#if (EC_CODE_SIZE == EC_128KB)
-		#define ECBAT1DATA_LOG_ADDR		0x01FC00	/* 0x01FC00 = 127K */
-		#define ECBAT1DATA_LOG_SIZE		1024
-	#else
-		#define ECBAT1DATA_LOG_ADDR		0x041000	/* 0x041C00 = 260K-264K */
-		#define ECBAT1DATA_LOG_SIZE		4096
-	#endif
+	//#if (EC_CODE_SIZE == EC_128KB)
+	//	#define ECBAT1DATA_LOG_ADDR		0x01FC00	/* 0x01FC00 = 127K */
+	//	#define ECBAT1DATA_LOG_SIZE		1024
+	//#else
+	#define ECBAT1DATA_LOG_ADDR		0x041000	/* 0x041C00 = 260K-264K */
+	#define ECBAT1DATA_LOG_SIZE		4096
+	//#endif
 	#define ECBAT1DATA_LOG_BLOCK_SIZE	256
 	#define K_ECBAT1DATA_PAGE			64
 	#define K_ECBAT1DATA_SIZE			48

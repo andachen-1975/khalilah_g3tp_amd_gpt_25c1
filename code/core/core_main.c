@@ -486,6 +486,9 @@ void ISR_Timer10msEvent(void)
  */
 void Timer1msEvent(void)
 {
+#ifdef Support_eRPMC
+	Check_n_Clear_Counter();
+#endif
 #if PS2_interface
 	ReSendPS2PendingData();
 #endif

@@ -31,9 +31,19 @@ extern char __Flash_begin3;
  * ****************************************************************************
  */
 
+BYTE M1K_path_dir(void)
+{
+	if (EC_Indirect_Selection == 0x4F)
+	{
+		return DIR_EFLH;
+	}
+	else
+	{
+		return DIR_SPI0;
+	}
+}
 
 
-#if 1
 /**
  * ****************************************************************************
  * The function of EC flash
@@ -66,6 +76,7 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 		if (IS_MASK_CLEAR(PM1STS, P_C_D)) { continue; }
 
 		RamcodeCmd = PM1DI;
+#ifdef EC_INDIRECT_FOLLOW
 
 		if (RamcodeSend == 1)
 		{
@@ -106,11 +117,23 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 			ECINDAR2 = 0x00;
 		}
 
+#endif
 #if 0	// no support jump main
 		else if (RamcodeCmd == 0xFC)
 		{
 			WinFlashMark = 0x33;
 			break;
+		}
+
+#endif
+#ifndef EC_INDIRECT_FOLLOW
+
+		if (RamcodeCmd==0xFB)
+		{
+			if (RamCodePort==0x66)
+			{
+				PM1DO = ((M1K_DLMBase&0xFC00)>>8);    // Read M1K buffer offset
+			}
 		}
 
 #endif
@@ -144,7 +167,7 @@ void CORE_FLASH_CODE2 FlashECCode(void)
 	main();                         /* return to main */
 #endif
 }
-#endif
+
 /**
  * ****************************************************************************
  * The function for flash utility
@@ -180,6 +203,7 @@ void ITE_Flash_Utility(void)
  *
  * ****************************************************************************
  */
+#ifdef EC_INDIRECT_FOLLOW
 void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
 						WORD length, BYTE *bufferindex)
 {
@@ -231,7 +255,7 @@ void ECIndirectFastRead(BYTE add2, BYTE add1, BYTE add0, BYTE selection,
 		FLHCTRL3R = FLHCTRL3R_Store;
 	}
 }
-
+#endif
 /**
  * ****************************************************************************
  *
@@ -274,17 +298,21 @@ void Init_EC_Indirect_Selection(BYTE selection)
  */
 void CacheDma(BYTE sramnum, DWORD addr, BYTE option)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	// enable Written scratch
 	SCRA0H |= 0x80;
 	// set address
 	SCRA0L = 0x00;
 	SCRA0M = (unsigned char)((addr & 0x0000FC00) >> 8);
-	SCRA0H = (unsigned char)((addr & 0x00FF0000) >> 16);
+	SCRA0H = 0x00;
+#endif
 }
 
 void  DisableCacheDma(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SCRA0H = 0x0F;
+#endif
 }
 
 /**
@@ -321,6 +349,8 @@ void Direct_Map_Core_Flash3(void)
 #endif
 }
 
+
+#ifdef EC_INDIRECT_FOLLOW
 
 
 //*****************************************************************************
@@ -451,7 +481,7 @@ void CORE_FLASH_CODE SPI_Exit4BMode(void)
 	ECINDAR3 = EC_Indirect_Selection & 0xF0; // Exit follow mode
 	SET_MASK(FLHCTRL3R, BIT0); // Disable spi interface
 }
-
+#endif
 
 //************************************************************************************
 // void CORE_FLASH_CODE eflash_rescan_signature(void)
@@ -459,6 +489,8 @@ void eflash_rescan_signature(void)
 {
 	SET_MASK(HINSTC1, BIT6); // Rescan 16 byte signature
 }
+
+#ifdef EC_INDIRECT_FOLLOW
 
 //-----------------------------------------------------------------------------
 // The function of other SPI write 256 bytes
@@ -534,7 +566,6 @@ SPI_Write_256Bytes_common(unsigned char *data_buf, unsigned long ulSPIAddress)
 __attribute__((optimize("O0"))) void CORE_FLASH_CODE
 SPI_Write_256Bytes_aai(unsigned char *data_buf, unsigned long ulSPIAddress)
 {
-#if 0
 	enter_follow_mode();
 	spi_cmd(SPICmd_ReadStatus);
 	spi_wait(SPIStatus_BUSY,0x00);
@@ -567,7 +598,6 @@ SPI_Write_256Bytes_aai(unsigned char *data_buf, unsigned long ulSPIAddress)
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();
-#endif
 }
 
 
@@ -708,7 +738,7 @@ void CORE_FLASH_CODE3 SPI_Read_256Bytes(unsigned char *data_buf,  unsigned long 
 	spi_wait3(SPIStatus_BUSY,0);
 	exit_follow_mode3();
 }
-
+#endif
 
 /*
 void CORE_FLASH_CODE spi_write_enable_disable2(unsigned char
@@ -821,6 +851,7 @@ void __attribute__((section(".core_flash_reset_immu"))) flash_update_loop(void)
  */
 void Do_SPI_Write_Status(BYTE statusvalue)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SPIWriteStatus = statusvalue;
 	/* eflash >256 k , write unlock status need 2 bytes*/
 	//if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
@@ -832,6 +863,7 @@ void Do_SPI_Write_Status(BYTE statusvalue)
 	spi_write_status(SPIWriteStatus);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 
@@ -842,12 +874,17 @@ void Do_SPI_Write_Status(BYTE statusvalue)
  */
 void Do_SPI_Read_ID(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	DisableAllInterrupt();          // Disable all interrupt
 	//CacheDma(0,(UINT32)&SPI_Read_ID,0);
 	Direct_Map_Core_Flash3();
 	spi_read_id();
 	DisableCacheDma();
 	EnableAllInterrupt();           // Enable all interrupt
+#else
+	SPIID = WinbondID;
+	//	SPIEraseSize = 4;
+#endif
 }
 
 
@@ -862,6 +899,7 @@ void Do_SPI_Read_ID(void)
  */
 void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SPIAEraseCmd = EraseCmd;
 	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
 
@@ -882,6 +920,11 @@ void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
 	spi_erase(SPIAEraseCmd,ulSPIAddress);
 	DisableCacheDma();
 	EnableAllInterrupt();           // Enable all interrupt
+#else
+	//	DisableAllInterrupt();          // Disable all interrupt
+	M1K_ERASE(M1K_path_dir(),ulSPIAddress,0);	// always 4k
+	//	EnableAllInterrupt();           // Enable all interrupt
+#endif
 }
 
 
@@ -890,11 +933,13 @@ void Do_SPI_Erase(BYTE EraseCmd, UINT32 ulSPIAddress)
  */
 void Do_SPI_Write_Enable(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	DisableAllInterrupt();              // Disable all interrupt
 	Direct_Map_Core_Flash();
 	spi_write_enable_disable(1);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 /*
@@ -902,16 +947,19 @@ void Do_SPI_Write_Enable(void)
  */
 void Do_SPI_Write_Disable(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	DisableAllInterrupt();              // Disable all interrupt
 	Direct_Map_Core_Flash();
 	spi_write_enable_disable(0);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 
 void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SPIDataPointer = DataPointer;
 	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
 	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
@@ -921,6 +969,11 @@ void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	SPI_Write_Byte(SPIDataPointer,ulSPIAddress);
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#else
+	//	DisableAllInterrupt();              // Disable all interrupt
+	M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,1);
+	//	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 /*
@@ -933,6 +986,7 @@ void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 
 void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SPIDataPointer = DataPointer;
 	SPIAddrCycle[2] = (ulSPIAddress & 0xFF);
 	SPIAddrCycle[1] = ((ulSPIAddress >> 8) & 0xFF);
@@ -953,6 +1007,11 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#else
+	//	DisableAllInterrupt();              // Disable all interrupt
+	M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,256);
+	//	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 #if 1
@@ -966,6 +1025,7 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
  */
 void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	SPIDataPointer = DataPointer;
 	SPIAddrCycle[3] = (ulSPIAddress & 0xFF);
 	SPIAddrCycle[2] = ((ulSPIAddress >> 8) & 0xFF);
@@ -985,6 +1045,11 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 
 	DisableCacheDma();
 	EnableAllInterrupt();               // Enable all interrupt
+#else
+	//	DisableAllInterrupt();              // Disable all interrupt
+	M1K_READ(M1K_path_dir(), ulSPIAddress, (DWORD)DataPointer, 256);
+	//	EnableAllInterrupt();               // Enable all interrupt
+#endif
 }
 
 
@@ -1005,7 +1070,7 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 __attribute__((optimize("O0")))
 void Code_Mirror(void)
 {
-	ChangePLLFrequency(PLLFreqSetting01);		/* Change PLL frequency to Setting_01 (18MHz) before SW mirror by ITE's suggestion */
+	ChangePLLFrequency(PLLFreqSetting01);
 	/*
 	//Disable SPI PCH power
 	S5_OFF();
@@ -1032,4 +1097,5 @@ void Code_Mirror(void)
 	Mirror_SwMirror();
 }
 #endif /*MIRROR_CODE_SUPPORT*/
+
 

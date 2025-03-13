@@ -28,6 +28,8 @@
 /* Chip Version */   // (R)
 #define ECHIPVER ECReg(EC_Register_Base_Address + 0x2002)
 
+#define CHIPVER_IT513xx_DW 0x03
+
 /* Identify Input Register */ // (R)
 #define IDR ECReg(EC_Register_Base_Address + 0x2004)
 
@@ -345,5 +347,6 @@ enum _GCTRL_I2ECCTRLL_enum
 /* Port1 I2EC Low-Byte Port1_I2EC[7:0] */ // (R/W)
 #define P1I2ECL  ECReg(EC_Register_Base_Address + 0x205A)
 
+#define SPCTRL8  ECReg(EC_Register_Base_Address + 0x2046)
 
 #endif // } EC_Chip_IT513xx

@@ -204,9 +204,34 @@
 	extern UINT8 PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData, UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern UINT8 PECI_RdIAMSR(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 Retry, UINT8 ProcessorID, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern void OCP_DPL1(UINT8 event);
-	extern void PECI_ReadAccumulatedEnergyStatus(void);
+	extern UINT8 PECI_ReadAccumulatedEnergyStatus(void);
 
 #endif
+
+
+typedef struct _PECI_CMD_TABLE_SET
+{
+	UINT8           Conditionflag;
+	UINT8           *ConditionVar;
+	FUNCT_PTR_V_V   Preparefunc;
+	FUNCT_PTR_V_V   hookfunc;
+	FUNCT_PTR_V_V   errorfunc;
+} PECI_CMD_TABLE;
+
+
+enum peci_protocol_type
+{
+	peci_protocol_none = 0,
+	peci_protocol_get_temp,
+	peci_protocol_write_pkg,
+	peci_protocol_read_pkg,
+
+};
+
+
+
+
+
 // ----------------------------------------------------------------------------
 // PECI3.0 power control parameter
 // ----------------------------------------------------------------------------
@@ -334,6 +359,10 @@
 	extern void ComparePL1PL2PL4SetLowest(void);
 	extern void SetCPUPLxSetting(void);
 	extern void GPUTemp_DPL1_Setting(void);
+
+	extern void service_peci(void);
+	extern void peci_center(void);
+	extern void peci_center_init(void);
 
 #endif
 #endif

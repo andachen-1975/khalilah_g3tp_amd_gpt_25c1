@@ -32,7 +32,81 @@
 
 #ifdef PECI_OVER_ESPI_SUPPORT
 
-#define OOB_MESSAGE_TAG			(0x02<<4)
+UINT8 OOB_CheckHostFree(void)
+{
+	BYTE result;
+
+	if (IS_MASK_CLEAR(ESUCTRL0,Upstream_Busy))	// not busy
+	{
+		result = TRUE;
+	}
+	else
+	{
+		result = FALSE;
+	}
+
+	return result;
+}
+
+/*
+ * eSPI OOB channel function :
+ */
+void OOB_Wait_PUT_OOB(void)		// [CHECKED]
+{
+	if (IS_MASK_SET(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg))
+	{
+		if ((ESOCTRL0 & PUT_OOB_Status) || (IS_MASK_CLEAR(VWIDX3, F_IDX3_PLTRST)))
+		{
+			/* Write clear for next OOB receive */
+			ESOCTRL0 = PUT_OOB_Status;
+			CLEAR_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
+		}
+		else
+		{
+			SET_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
+		}
+	}
+}
+
+
+
+BYTE OOB_Check_Upstream_Busy(void)
+{
+	/* Check upstream busy */
+	Pre_Upstream_Failed = 0;
+	Pre_Upstream_Timeout = 255;
+
+	while (1)
+	{
+		if (!(ESUCTRL0 & Upstream_Busy))
+		{
+			break;
+		}
+
+		if (Pre_Upstream_Timeout > 0)
+		{
+			Pre_Upstream_Timeout--;
+		}
+		else
+		{
+			Pre_Upstream_Failed = 1;
+			break;
+		}
+
+		/* Delay 15.26 us */
+		WNCKR = 0x00;
+	}
+
+	if (Pre_Upstream_Failed > 0)
+	{
+		xOOB_FailedCounter4++;
+		//OOB_RamDebug(0xF2);
+		return FALSE;
+	}
+
+	return TRUE;
+}
+
 
 /*
  * eSPI OOB channel function : upstream data to host
@@ -115,7 +189,7 @@ UINT8 OOB_Check_OOB_Status(void)
 	{
 		u8OOB_FailedCount++;
 		/* Write clear for next OOB receive */
-		ESOCTRL0 = PUT_OOB_Status;
+		//ESOCTRL0 = PUT_OOB_Status; //EDWU recommand.
 		SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
 		return FALSE;
 	}
@@ -123,25 +197,8 @@ UINT8 OOB_Check_OOB_Status(void)
 	return TRUE;
 }
 
-/*
- * eSPI OOB channel function :
- */
-void OOB_Wait_PUT_OOB(void)		// [CHECKED]
-{
-	if (IS_MASK_SET(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg))
-	{
-		if ((ESOCTRL0 & PUT_OOB_Status) || (IS_MASK_CLEAR(VWIDX3, F_IDX3_PLTRST)))
-		{
-			/* Write clear for next OOB receive */
-			ESOCTRL0 = PUT_OOB_Status;
-			CLEAR_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
-		}
-		else
-		{
-			SET_MASK(u8OOB_PECI_Flag, Timeout_Wait_Put_OOB_Msg);
-		}
-	}
-}
+#ifndef PECI_OVER_ESPI_INTERRUPT_MODE
+
 
 /*
  * 2.8.3 PCH/SoC RTC Time/Date to EC/BMC over eSPI OOB Channel
@@ -177,7 +234,7 @@ void OOB_Wait_PUT_OOB(void)		// [CHECKED]
 /*
  * Get RTC time from eSPI OOB channel
  */
-void Get_OOB_RTC_Time(void)
+UINT8 OOB_Get_RTC_Time(void)
 {
 	UINT8    xOOB_PacketMaxLength = 12;
 
@@ -185,7 +242,7 @@ void Get_OOB_RTC_Time(void)
 			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
-		return;
+		return peci_cmd_fail;
 	}
 
 	Tmp_XPntr = (UINT8 *)eSPI_RTC_DATA;
@@ -204,13 +261,13 @@ void Get_OOB_RTC_Time(void)
 	/* Check upstream done */
 	if (!OOB_Check_Upstream_Done())
 	{
-		return;
+		return peci_cmd_fail;
 	}
 
 	/* Check oob status */
 	if (!OOB_Check_OOB_Status())
 	{
-		return;
+		return peci_cmd_fail;
 	}
 
 	/* Store Put_OOB Length to xOOB_PacketLength */
@@ -246,6 +303,7 @@ void Get_OOB_RTC_Time(void)
 	//PUT_OOB_DATA[9] =  PCH RTC Time: Day of Month
 	//PUT_OOB_DATA[10] = PCH RTC Time: Month
 	//PUT_OOB_DATA[11] = PCH RTC Time: Year
+	return peci_cmd_sccuess;
 }
 
 /*
@@ -276,7 +334,7 @@ void Get_OOB_RTC_Time(void)
 /*
  * Get PCH Temperature from eSPI OOB
  */
-void Get_OOB_PCH_Temperature(void)
+UINT8 OOB_Get_PCH_Temperature(void)
 {
 	UINT8 xOOB_PacketMaxLength = 16;
 
@@ -284,7 +342,7 @@ void Get_OOB_PCH_Temperature(void)
 			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
-		return;
+		return peci_cmd_fail;
 	}
 
 	ESOCTRL0 = PUT_OOB_Status;
@@ -303,13 +361,13 @@ void Get_OOB_PCH_Temperature(void)
 	/* Check upstream done */
 	if (!OOB_Check_Upstream_Done())
 	{
-		return;
+		return peci_cmd_fail;
 	}
 
 	/* Check upstream done */
 	if (!OOB_Check_OOB_Status())
 	{
-		return;
+		return peci_cmd_fail;
 	}
 
 	/* Store Put_OOB Length to xOOB_PacketLength */
@@ -330,6 +388,7 @@ void Get_OOB_PCH_Temperature(void)
 	//xOOB_PCH_Temperature = PUT_OOB_DATA[4];
 	/* Write clear for next OOB receive */
 	ESOCTRL0 = PUT_OOB_Status;
+	return peci_cmd_sccuess;
 }
 
 /*
@@ -366,6 +425,7 @@ void Get_OOB_PCH_Temperature(void)
  *	BYTEN+5:Last Data
  */
 
+
 /*
  * Get CPU Temperature from eSPI OOB channel
  */
@@ -375,7 +435,7 @@ UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen,
 			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
-		return 0;
+		return peci_cmd_fail;
 	}
 
 	ESOCTRL0 = PUT_OOB_Status;
@@ -397,13 +457,13 @@ UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen,
 	/* Check upstream done */
 	if (!OOB_Check_Upstream_Done())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	/* Check upstream done */
 	if (!OOB_Check_OOB_Status())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	/* Store Put_OOB Length to xOOB_PacketLength */
@@ -426,45 +486,10 @@ UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen,
 	if (IS_MASK_SET(PECI_CompleteCode,BIT7))
 	{
 		u8OOB_PECICompletionCodeFail++;
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
-	return TRUE;
-#if 0
-
-	while (ITempB01 > 0)
-	{
-		/* Read OOB return data */
-		*Tmp_XPntr = PUT_OOB_DATA[ITempB02];
-		ITempB02++;
-		Tmp_XPntr++;
-		ITempB01--;
-	}
-
-	xOOB_PECI_Temper[0] = PECI_ReadBuffer[5];
-	xOOB_PECI_Temper[1] = PECI_ReadBuffer[6];
-	ITempW01 = (UINT16)(xOOB_PECI_Temper[1] << 8) + xOOB_PECI_Temper[0];
-	ITempW01 = (~ITempW01) + 1;     /* 2's complement */
-	ITempB05 = ITempW01 >> 6;       /* 1/64 degrees centigrade */
-
-	if (xOOB_PECI_Tj_max == 0)
-	{
-		xOOB_PECI_CPU_T = 100 - ITempB05;
-	}
-	else
-	{
-		if ((ITempB05 & 0x80) == 0x00)
-		{
-			xOOB_PECI_CPU_T = xOOB_PECI_Tj_max - ITempB05;
-		}
-		else
-		{
-			ITempB05 = (~ITempB05);
-			xOOB_PECI_CPU_T = xOOB_PECI_Tj_max + ITempB05;
-		}
-	}
-
-#endif
+	return peci_cmd_sccuess;
 }
 
 /*
@@ -478,7 +503,7 @@ UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
 			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
-		return 0;
+		return peci_cmd_fail;
 	}
 
 	ESOCTRL0 = PUT_OOB_Status;
@@ -521,13 +546,13 @@ UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
 	/* Check upstream done */
 	if (!OOB_Check_Upstream_Done())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	/* Check upstream done */
 	if (!OOB_Check_OOB_Status())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	/* Store Put_OOB Length to xOOB_PacketLength */
@@ -558,10 +583,10 @@ UINT8 OOB_PECI_RdPkgConfig(UINT8 addr, UINT8 *ReadData,
 	if (IS_MASK_SET(PECI_CompleteCode,BIT7))
 	{
 		u8OOB_PECICompletionCodeFail++;
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
-	return TRUE;
+	return peci_cmd_sccuess;
 }
 
 /*
@@ -575,7 +600,7 @@ UINT8 OOB_PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
 			|| (IS_MASK_CLEAR(VWIDX3,F_IDX3_PLTRST)))
 	{
 		/* Wait chipset active and previous PUT_OOB complete  */
-		return 0;
+		return peci_cmd_fail;
 	}
 
 	ESOCTRL0 = PUT_OOB_Status;
@@ -628,13 +653,13 @@ UINT8 OOB_PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
 	/* Check upstream done */
 	if (!OOB_Check_Upstream_Done())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	/* Check upstream done */
 	if (!OOB_Check_OOB_Status())
 	{
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
 	PECI_CompleteCode = PUT_OOB_DATA[4];
@@ -644,13 +669,121 @@ UINT8 OOB_PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
 	if (IS_MASK_SET(PECI_CompleteCode,BIT7))
 	{
 		u8OOB_PECICompletionCodeFail ++;
-		return FALSE;
+		return peci_cmd_fail;
 	}
 
-	return TRUE;
+	return peci_cmd_sccuess;
+}
+#endif
+#endif
+
+
+#if 0
+void Process_eSPI_OOB_Data(void)
+{
+	BYTE i;
+#ifdef Support_eRPMC
+	BYTE ptr, len, flg;
+#endif
+	/* store Put_OOB Length to eSPI_OOB_PACKET[6] */
+	eSPI_PUT_OOB_Length = ESOCTRL4;
+
+	for (i = 0; i < eSPI_PUT_OOB_Length; i++)
+	{
+		eSPI_OOB_Data[i] = PUT_OOB_DATA[i];
+	}
+
+	eRPMC_ExtendedStatus = 0x00;
+	eRPMC_Out_Message_Cnt = 0; // reset out message counter
+#ifdef Support_eRPMC
+
+	// check SMBus Hearer & MCTP Header
+	if ((eSPI_OOB_Data[0] == eRPMC_Dest_EC) &&
+			(eSPI_OOB_Data[1] == eRPMC_MCTP_SMB_CMD) &&
+			(eSPI_OOB_Data[3] == eRPMC_Src_PCH))
+	{
+		ptr = 9; // eRPMC In Message packet start
+		len = eSPI_OOB_Data[2] - 6; // eRPMC In Message Byte Count
+		flg = eSPI_OOB_Data[7];
+
+		// Start of Message flag
+		if (flg & MCTP_SOM)
+		{
+			eRPMC_Device = eSPI_OOB_Data[ptr];
+			eRPMC_In_Message_Cnt = 0; // reset in message counter
+			ptr += 1; // skip RPMC Device #
+			len -= 1;
+		}
+
+		for (i = 0; i < len; i++)
+		{
+			eRPMC_In_Message[eRPMC_In_Message_Cnt] = eSPI_OOB_Data[ptr + i];
+			eRPMC_In_Message_Cnt++;
+		}
+
+		// End of Message flag
+		if (flg & MCTP_EOM)
+		{
+			// OOB Command
+			Process_eRPMC_OOB_Command();
+			eRPMC_In_Message_Cnt = 0; // reset in message counter
+			// OOB Response
+			Process_eRPMC_OOB_Response();
+		}
+	}
+
+#endif
+#if PECI_OVER_ESPI_SUPPORT
+
+	if ((eSPI_OOB_Data[0] == 0x0E) &&
+			(eSPI_OOB_Data[1] == 0x01) &&
+			(eSPI_OOB_Data[3] == 0x21))
+	{
+		F_Service_OOB = 1;
+		memcpy((BYTE*)eSPI_OOB_Data_1, (BYTE*)eSPI_OOB_Data, eSPI_PUT_OOB_Length);
+		eSPI_PUT_OOB_Length_1 = eSPI_PUT_OOB_Length;
+		eSPI_PUT_OOB_Cycle_IN = 1;
+	}
+
+#endif
+	ESOCTRL0 = PUT_OOB_STATUS; // write clear for next OOB receive
+#ifdef Support_eRPMC
+
+	if (eRPMC_Out_Message_Cnt != 0)
+	{
+		// Initiate a upstream transation
+		if (OOB_Check_Upstream_Busy() == FALSE)
+		{
+			eRPMC_RamDebug(0x70);
+		}
+
+		ESUCTRL0 |= Upstream_EN; // set upstream enable
+		ESUCTRL0 |= Upstream_GO; // set upstream go
+
+		if (OOB_Check_Upstream_Done() == FALSE)
+		{
+			eRPMC_RamDebug(0x71);
+		}
+
+		if (eRPMC_ExtendedStatus != eRPMC_Successful_Completion)
+		{
+			eRPMC_Error_Record(); // save error log
+		}
+	}
+
+#endif
+}
+//=============================================================================
+void check_erpmc_oob_commands(void)
+{
+	if (ESOCTRL0 & PUT_OOB_STATUS)
+	{
+		Process_eSPI_OOB_Data();
+	}
 }
 #endif
 
 #endif
 #endif
+
 

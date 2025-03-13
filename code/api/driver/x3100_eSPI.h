@@ -31,6 +31,7 @@
 
 #define ESPCTRL0 \
 	ECReg(EC_Register_Base_Address + 0x3190) // eSPI PC Control 0 (ESPCTRL0) 90h
+#define PUT_PC_STATUS               BIT7
 #define ESPCTRL1 \
 	ECReg(EC_Register_Base_Address + 0x3191) // eSPI PC Control 1 (ESPCTRL1) 91h
 #define ESPCTRL2 \
@@ -116,6 +117,8 @@
 #define ESOCTRL0 \
 	ECReg(EC_Register_Base_Address + 0x31C0) // eSPI OOB Control 0 (ESOCTRL0) C0h
 #define PUT_OOB_Status BIT7
+#define PUT_OOB_STATUS	BIT7
+#define eRPMCSTS	   BIT4
 
 #define ESOCTRL1 \
 	ECReg(EC_Register_Base_Address + 0x31C1) // eSPI OOB Control 1 (ESOCTRL1) C1h

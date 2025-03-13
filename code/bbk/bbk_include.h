@@ -14,4 +14,5 @@
 #include "BBK_SERVICE.H"
 #include "BBK_GPIO.H"
 #include "BBK_SPI.H"
+#include "BBK_API_M1K.H"
 #endif
