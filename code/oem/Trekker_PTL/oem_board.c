@@ -100,8 +100,8 @@ void init_get_board_hwid(void)
 			break;
 		}
 	}
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	get_ADC_value(2, &ECWTemp0);
 	GPCRI2 = ALT;
 	u16Fix_Avg_ADC2 = ECWTemp0;
@@ -116,6 +116,7 @@ void init_get_board_hwid(void)
 			break;
 		}
 	}
+
 #endif
 #endif // (!FORCE_BOARD)
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))

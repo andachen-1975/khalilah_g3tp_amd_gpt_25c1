@@ -1204,6 +1204,8 @@ BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bV
 						{
 							*asResetSMBusS[bSMBusCh].SMBusCTL2 &= 0xFD;     // Disable I2C_EN
 							*asSMBus[bSMBusCh].SMBusSTA = HOSTA_BDS; // clear bits
+							//*asResetSMBusS[bSMBusCh].SMBusCTL2 = 0x11;
+							//*asSMBus[bSMBusCh].SMBusSTA = 0xFC; // clear bits
 						}
 						else
 						{

@@ -250,7 +250,7 @@
 		#define VW_PLTRST_SUPPORT		TRUE
 		#define PECI_OVER_ESPI_SUPPORT
 
-		//#define Support_eRPMC
+		#define Support_eRPMC
 		#ifdef Support_eRPMC
 			#define PECI_OVER_ESPI_INTERRUPT_MODE
 			//#define EC_INDIRECT_FOLLOW
@@ -814,7 +814,7 @@
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS		 		FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
-	#define PMIC_FW_UPDATE_RICHTEK			FALSE
+	#define PMIC_FW_UPDATE_RICHTEK			TRUE
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS		 		FALSE
@@ -823,6 +823,10 @@
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #endif
 
+#ifdef PMIC_FW_UPDATE_RICHTEK
+	#define CONFIG_RICHTEK_DEFAULT				FALSE
+	#define CONFIG_RICHTEK_RT3700				TRUE
+#endif
 //-----------------------------------------------------------------------------
 // OEM Debug selection
 // Note : All default should be disable
