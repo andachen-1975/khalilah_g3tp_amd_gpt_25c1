@@ -1465,7 +1465,8 @@ typedef struct _EC_FW_Ver
 #define u16SYSI_Debug				ECMEM_U16(OEMRAM4+0x24)	/* (app) SYS_I Debug */
 #define u8BAT_OCP_HiLimitTime		ECMEM_U8(OEMRAM4+0x26)
 #define u16BAT_OCP_LoLimitTime		ECMEM_U16(OEMRAM4+0x27)
-/* Free 0x0429 ~ 0x0437 */
+#define u8Phase_Id              	ECMEM_U8(OEMRAM4+0x29)
+/* Free 0x0430 ~ 0x0437 */
 
 /* ### 0x0438 ~ 0x04AF ###
  * Smart Battery Charger Control Variable Location
@@ -4454,6 +4455,40 @@ typedef struct _MSG_INFO
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
 /* Free 0x1F00 ~ 0x1FFF */
+#define u8RT_VR_Update_Step			ECMEM_U8(OEMRAM1F+0x00)
+#define u8RT_VR_Fail_Status			ECMEM_U8(OEMRAM1F+0x01)
+#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x02)
+// Bit 0 - 0: NVM checksum check pass
+//		   1: NVM checksum check fail
+// Bit 1 - 0: NVM programming pass
+//		   1: NVM programming fail
+// Bit 2 - 0: NVM is NOT overflowed
+//		   1: NVM is overflowed
+// Bit 3 - 0 : NVM programming finished
+//		   1 : NVM programming in progress
+// Bit 4 - 0 : NVM reload finished
+//         1 : NVM reload in progress
+// Bit 5 - 0 : NVM is NOT allowed to be programmed
+//         1 : NVM programming is allowed
+// Bit 6 - 0 : NVM programming NOT finish
+//		   1 : NVM programming finished
+// Bit 7 - 0 : NVM reload NOT finish
+//		   1 : NVM reload finished
+#define u16RT_MFR_ID				ECMEM_U16(OEMRAM1F+0x03)
+#define u16RT_MFR_MODEL				ECMEM_U16(OEMRAM1F+0x05)
+#define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x07)
+#define u16RT_MFR_CONFIG_ID			ECMEM_U16(OEMRAM1F+0x09)
+#define u8RT_FW_VERSION				ECMEM_U8(OEMRAM1F+0x0B)
+#define u16RT_NVM_CHECKSUM			ECMEM_U16(OEMRAM1F+0x0C)
+#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x0E)
+#define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
+#define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)
+typedef struct _RT_Check_Update_bit
+{
+	UINT8   u8RT_Buf[4];    		/* [0xDF:0xDC] - PD_RspCode_P1[4] */
+} U_RT_Check_Update_bit;
+#define uRT_Check_Update		(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
+#define u16RT_Check_Update		uRT_Check_Update.u8RT_Buf
 
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
