@@ -1335,7 +1335,12 @@ typedef struct _BAT_Type_Data
 #define wlan_wake		            BIT4	/* 1 : system wake up source is Wlan event! */
 #define acin_wake  		            BIT5	/* 1 : system wake up source is AC event! */
 #define bat_wake		            BIT6	/* 1 : system wake up source is Battery event! */
-#define ec_automation_wake			BIT7	/* 1 : system wake up */
+#ifdef AMD_MODERN_STANDBY_S3
+	#define ec_automation_wake			BIT7	/* 1 : system wake up */
+#endif
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	#define rtc_wake					BIT7	/* 1 : rtc wake up */
+#endif
 
 #define u8CRISIS_KEY_STATUS 		ECMEM_U8(ECRAM+0xE8) 	/* Crisis support in matrix */
 #define u8REPORT_VALUE 				ECMEM_U8(ECRAM+0xE9) 	/* automation protocol */
@@ -2595,8 +2600,15 @@ typedef struct _T_DEVICE_INFO
  */
 #define u8PS_Week               	ECMEM_U8(OEMRAM9+0xA8)
 #define u8PS_Day                	ECMEM_U8(OEMRAM9+0xA9)
-/* Free 0x09AA ~ 0x09AF  */
-
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	#define	u8BIOS_Rtc_Write		ECMEM_U8(OEMRAM9+0xAA)
+	#define	u8BIOS_Rtc_Ctrl			ECMEM_U8(OEMRAM9+0xAB)
+	#define RTC_Start				BIT0
+	#define RTC_Auto_Power_On		BIT7
+	#define	u8BIOS_Rtc_Counter		ECMEM_U32(OEMRAM9+0xAC)	 /*OEMRAM9+0xAC ~ xAF*/
+#else
+	/* Free 0x09AA ~ 0x09AF  */
+#endif
 /* ### 0x09B0 ~ 0x09BF ###
  * 0xBF:0xB0 : Smart Amp Control Variable
  */
