@@ -15,6 +15,7 @@
 #define SSTID 					0xBF
 #define SSTID_Old 				0x01
 #define ITE8587                 0xFF
+#define	WinbondID				0xEF
 
 /*
  * ****************************************************************************

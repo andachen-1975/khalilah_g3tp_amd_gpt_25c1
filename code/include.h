@@ -89,4 +89,15 @@
 #include "riscv/include/rom.h"
 #include "riscv/include/mem_layout.h"
 
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	#include "com_espi.h"
+#endif
+
+#ifdef Support_eRPMC
+	#include "com_counter.h"
+	#include "com_eRPMC.h"
+	#include "com_hmac.h"
+	#include "com_sha.h"
+#endif
+
 #endif /* INCLUDE_H_ */

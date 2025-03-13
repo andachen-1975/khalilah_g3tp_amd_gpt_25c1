@@ -123,6 +123,9 @@ void Core_Initialization(void)
 #ifdef __UART_DEBUG__
 	InitDebugPrint();
 #endif
+#ifdef Support_eRPMC
+	eRPMC_init();
+#endif
 }
 
 /*

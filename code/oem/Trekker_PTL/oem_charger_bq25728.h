@@ -338,6 +338,12 @@
 	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
 #endif
 
+typedef struct BQ25728_InCurr_
+{
+	UINT16	BitNum;
+	UINT16	CurrBase;
+} BQ25728_InCurr_s;
+
 extern void InitCharger(void);
 extern void EnableConfigSmartCharger(void);
 extern void DisableCharger(void);

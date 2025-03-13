@@ -213,27 +213,7 @@
 //#define BBK_PROTECT_SUPPORT
 //#define MIRROR_WRITEONCE_SUPPORT
 
-#define EC_128KB					0
-#define EC_256KB					1
-#define EC_CODE_SIZE				EC_256KB
-
-#define IS_EFLASH_256()				1		// (EC_CODE_SIZE == EC_256KB)
-//#define IS_EFLASH_128()					// (EC_CODE_SIZE == EC_128KB)
-
-
-#ifdef MIRROR_WRITEONCE_SUPPORT
-	#define BBkMirrorSize           0x00  	/* Mirror Size (0x7F = 128 KB) */
-#else
-
-	#if (EC_CODE_SIZE == EC_128KB)
-		#define BBkMirrorSize    	0x7D	/* Mirror Size (126 KB) */
-	#elif (EC_CODE_SIZE == EC_256KB)
-		//#define BBkMirrorSize 	0xFC	/* Mirror Size (252 KB) */ /*** For 256KB eFlash ***/
-		#define BBkMirrorSize		0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
-	#endif
-
-#endif /*MIRROR_WRITEONCE_SUPPORT*/
-
+#define BBkMirrorSize				0xF8	/* Mirror Size (252 KB) */ /*** For 512KB eFlash only use 256KB ***/
 
 #ifdef CONFIG_ESPI_INTERFACE
 	#define EC_Signature_7th 		0xA4	/* eSPI */
@@ -269,6 +249,20 @@
 		#define VW_SCI_SMI_SUPPORT		TRUE
 		#define VW_PLTRST_SUPPORT		TRUE
 		#define PECI_OVER_ESPI_SUPPORT
+
+		//#define Support_eRPMC
+		#ifdef Support_eRPMC
+			#define PECI_OVER_ESPI_INTERRUPT_MODE
+			//#define EC_INDIRECT_FOLLOW
+			//#define ERPMC_PROTECT
+		#else
+			/*  org setting oob polling mode & ec indirect spi control */
+			//#define PECI_OVER_ESPI_INTERRUPT_MODE				//NO defined is legacy mode (org method)
+			#define EC_INDIRECT_FOLLOW					//FALSE : M1K  , TRUE : EC indirect read/write
+			//#define ERPMC_PROTECT
+		#endif
+
+
 	#else
 		#define ESPI_INTERFACE_SUPPORT  FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -293,6 +287,9 @@
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
+#ifndef EC_INDIRECT_FOLLOW
+	#define M1K_DLMBase			0x6000
+#endif
 
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* TRUE : Support AMD VGA thermal sensor */
@@ -535,7 +532,11 @@
 	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
 	//#define PECIPL3_Enable        TRUE    // True : Enables PECI power limit 3.
 	#define PECIPL4_Enable          TRUE    // True : Enables PECI power limit 4.
-	#define PECI_PKG_POWER_SUPPORT	FALSE
+	#ifdef Support_eRPMC
+		#define PECI_PKG_POWER_SUPPORT	TRUE
+	#else
+		#define PECI_PKG_POWER_SUPPORT	FALSE
+	#endif
 #else
 	#define PECI_RD_CPU_TEMP		FALSE	// 1 : Getting CPU temperature via PECI interface
 	#define PECI_RD_DRAM_TEMP		FALSE

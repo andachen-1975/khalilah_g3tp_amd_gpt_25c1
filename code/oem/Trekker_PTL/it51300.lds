@@ -62,10 +62,14 @@ MEMORY
   /* DLM_BASE   (ARW)       : ORIGIN = 0x000801800, LENGTH = 2k   */
 	
   /*-------------------------------------------------------------*/
-  /* 0x000800000 ~ 0x000801FFF, 8192 bytes for CORE and OEM      */ 
-  /* 0x000802000 ~ 0x0008027FF, M1k Buffer                       */ 
+  /* 0x000800000 ~ 0x000801FFF, OEM                              */ 
+  /* 0x000802000 ~ 0x0008024FF, OEM                              */ 
+  /* 0x000802500 ~ 0x0008027FF, PECI/OOB/ERPMC reserved          */ 
   /* 0x000802800 ~            , 2048 bytes for linker            */ 
-  /* 0x000803000 ~            ,Stack area : start point          */                  	
+  /* 0x000803000 ~            ,                                  */   
+  /* 0x000805C00              ,Stack area : start point          */
+  /* 0x000806000 ~ 0x0008063ff, M1K_Buffer                       */
+  /* 0x000806400 ~ 0x0008067ff, SHA_BUFFER                       */                 	
   /*-------------------------------------------------------------*/	
 	DLM_BASE   (ARW)          : ORIGIN = 0x000802800, LENGTH = 2k
 }
@@ -291,7 +295,7 @@ SECTIONS
 	/* -----------------------------------------------*/
 	/* Symbol Address                                */
 	/* -----------------------------------------------*/
-	PROVIDE (_stack_ec = 0x000804000);
+	PROVIDE (_stack_ec = 0x000805C00);
 	PROVIDE (_SDA_BASE_ = 0x000800000);     
 	PROVIDE (_FP_BASE_  = 0x000800000);
 
@@ -299,7 +303,7 @@ SECTIONS
 	/* For init. clear sram                           */
 	/* -----------------------------------------------*/
 	PROVIDE (__DLM_BASE_ADDR = 0x000800000);	
-	PROVIDE (__DLM_SIZE = 0x00003000);
+	PROVIDE (__DLM_SIZE = 0x00008000);
 
 }
 

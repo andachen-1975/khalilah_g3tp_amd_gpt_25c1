@@ -767,7 +767,7 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 //    RamCodePort = 0x66;
 //}
 
-#if (ERPMC_PROTECT)
+#ifdef ERPMC_PROTECT
 /*
  * One case is not only protect erpmc eflash area but also ODM eflash area
  * Create it in oem_flash.c
@@ -838,7 +838,7 @@ void eRPMC_Protect_Eflash_Area(void)
 
 		if (value_different)
 		{
-			Do_SPI_Erase(erase_cmd,ECLOG_ADDR);
+			Do_SPI_Erase(erase_cmd,0x7F000);
 			Do_SPI_Write_256Bytes(SPIBuffer,0x7FF00);
 			//			block for bbk protect
 			//eFlashErase(0x07,0xF0,0x00);

@@ -80,7 +80,7 @@ extern BYTE *SPIDataPointer;
 //#define F_Service_OEM_1         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0C)
 #define F_Service_SMBUS         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0C)	//service_smbus
 #define F_Service_PCI5          SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0D)	//service_pm4 	6A/6E port
-#define F_Service_OEM_3         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0E)	//service_OEM_3
+#define F_Service_OOB		    SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0E)	//service_OEM_3
 #define F_Service_OEM_4         SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR+0x0F)	//service_OEM_4
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
