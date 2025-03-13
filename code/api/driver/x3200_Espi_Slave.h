@@ -102,7 +102,9 @@
 
 	#define VWIDX41 ECReg(EC_Register_Base_Address + 0x3241) // eSPI VW Index 41
 	#define F_IDX41_SUS_WARN BIT0
+	#define F_IDX41_PRIMPWRDNACK BIT1
 	#define F_IDX41_VALID BIT4
+	#define F_IDX41_PRIMPWRDNACK_VALID	BIT5
 
 	#define VWIDX42 ECReg(EC_Register_Base_Address + 0x3242) // eSPI VW Index 42
 	#define VWIDX43 ECReg(EC_Register_Base_Address + 0x3243) // eSPI VW Index 43

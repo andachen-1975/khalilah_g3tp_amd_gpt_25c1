@@ -86,6 +86,9 @@
 //------ HWPM define DPLX setting--------------
 #define HWPM_DEFINE_DPLX
 
+//------ Power saving releate --------------
+#define SUPPORT_RTC_WAKEUP_BY_EC
+#define SUPPORT_PSEUDO_G3			TRUE
 
 /****************************************************************************
  *

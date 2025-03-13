@@ -519,3 +519,53 @@ void ClearBRAM(void)
 		BRAM[i]=0;
 	}
 }
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+void BiosRtcWakeInit(void)
+{
+	u8BIOS_Rtc_Counter = 0;
+	u8BIOS_Rtc_Ctrl = 0;
+	u8BIOS_Rtc_Write = 0;
+}
+
+
+void BiosRtcRuntimeCheck(void)
+{
+	if (SystemIsS5
+			&& IS_MASK_SET(u8EC_PSW,ec_rtc_wake)
+			&& (u8BIOS_Rtc_Write==0xA5))
+	{
+		SET_MASK(u8BIOS_Rtc_Ctrl,RTC_Start);
+		CLEAR_MASK(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On);
+		u8BIOS_Rtc_Write = 0;
+		RTCRamDebug(0x92);
+		RTCRamDebug(u8BIOS_Rtc_Counter>>24);	//BIOS_Rtc_Counter
+		RTCRamDebug(u8BIOS_Rtc_Counter>>16);
+		RTCRamDebug(u8BIOS_Rtc_Counter>>8);
+		RTCRamDebug(u8BIOS_Rtc_Counter);
+		RTCRamDebug(u8PsTime_Hour);
+		RTCRamDebug(u8PsTime_Minute);
+		RTCRamDebug(u8PsTime_Second);
+	}
+
+	if (SystemIsS5)
+	{
+		if (IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Start))
+		{
+			if (IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On))
+			{
+				RTCRamDebug(0x93);
+				RTCRamDebug(u8PsTime_Hour);
+				RTCRamDebug(u8PsTime_Minute);
+				RTCRamDebug(u8PsTime_Second);
+				//Oem_TriggerS5S0();
+				SET_MASK(u8EC_PSW, ec_automation);
+				u8AUTOMATION_RESUME = 1;
+				// The battery information should be ok, it can check power on condition immediately.
+				ECAutoMation();
+				SET_MASK(u8SYS_WAKE_SOURCE,rtc_wake);
+			}
+		}
+	}
+}
+#endif
+

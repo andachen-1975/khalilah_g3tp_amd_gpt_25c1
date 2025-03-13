@@ -805,6 +805,9 @@ void DelayTask500ms(void)		// [CHECKED]
  */
 void Hook_Timer1SecEventA(void)		// [CHECKED]
 {
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	BiosRtcRuntimeCheck();
+#endif
 #ifdef UART_DEBUG
 	/* Uart message out */
 	TxMsg_1000mS();
