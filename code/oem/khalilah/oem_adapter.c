@@ -28,7 +28,11 @@
  */
 void AdapterOutProtectMethod(void)
 {
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME_G3V;
+#else
 	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
+#endif
 	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
 	if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
@@ -42,7 +46,11 @@ void AdapterOutProtectMethod(void)
  */
 void HeavyLoadAdapterOutProtectMethod(void)
 {
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME_G3V;
+#else
 	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
+#endif
 	PCH_PROCHOT_ON();
 	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
