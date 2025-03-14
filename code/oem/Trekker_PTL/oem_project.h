@@ -253,7 +253,7 @@
 		#define VW_PLTRST_SUPPORT		TRUE
 		#define PECI_OVER_ESPI_SUPPORT
 
-		#define Support_eRPMC
+		//#define Support_eRPMC
 		#ifdef Support_eRPMC
 			#define PECI_OVER_ESPI_INTERRUPT_MODE
 			//#define EC_INDIRECT_FOLLOW
