@@ -48,9 +48,9 @@ const UINT8 PD_SmartAdapterTab[][2] =
 	{ ((System_65W << 4) + ADP_PD_Under5W),		ADP_WMI_Null		},
 	{ ((System_65W << 4) + ADP_PD_Under15W),	ADP_WMI_Null		},
 #ifdef SUP_25C1_PD_MSG_25W
-	{ ((System_65W << 4) + ADP_PD_25W),   		ADP_WMI_Light		},
+	{ ((System_65W << 4) + ADP_PD_25W),   		ADP_WMI_Small		},
 #else
-	{ ((System_65W << 4) + ADP_PD_30W),   		ADP_WMI_Light		},
+	{ ((System_65W << 4) + ADP_PD_30W),   		ADP_WMI_Small		},
 #endif
 	{ ((System_65W << 4) + ADP_PD_45W),   		ADP_WMI_Light		},
 	{ ((System_65W << 4) + ADP_PD_65W),	   		ADP_WMI_Regular		},
@@ -66,9 +66,9 @@ const UINT8 PD_SmartAdapterTab[][2] =
 	{ ((System_90W << 4) + ADP_PD_Under5W),   	ADP_WMI_Null		},
 	{ ((System_90W << 4) + ADP_PD_Under15W),	ADP_WMI_Null		},
 #ifdef SUP_25C1_PD_MSG_25W
-	{ ((System_90W << 4) + ADP_PD_25W),   		ADP_WMI_Light		},
+	{ ((System_90W << 4) + ADP_PD_25W),   		ADP_WMI_Small		},
 #else
-	{ ((System_90W << 4) + ADP_PD_30W),   		ADP_WMI_Light		},
+	{ ((System_90W << 4) + ADP_PD_30W),   		ADP_WMI_Small		},
 #endif
 	{ ((System_90W << 4) + ADP_PD_45W),			ADP_WMI_Small		},
 	{ ((System_90W << 4) + ADP_PD_65W),			ADP_WMI_Light		},
@@ -84,11 +84,11 @@ const UINT8 PD_SmartAdapterTab[][2] =
 	{ ((System_100W << 4) + ADP_PD_Under5W),   	ADP_WMI_Null		},
 	{ ((System_100W << 4) + ADP_PD_Under15W),	ADP_WMI_Null		},
 #ifdef SUP_25C1_PD_MSG_25W
-	{ ((System_100W << 4) + ADP_PD_25W),   		ADP_WMI_Light		},
+	{ ((System_100W << 4) + ADP_PD_25W),   		ADP_WMI_Small		},
 #else
-	{ ((System_100W << 4) + ADP_PD_30W),   		ADP_WMI_Light		},
+	{ ((System_100W << 4) + ADP_PD_30W),   		ADP_WMI_Small		},
 #endif
-	{ ((System_100W << 4) + ADP_PD_45W),		ADP_WMI_Small		},
+	{ ((System_100W << 4) + ADP_PD_45W),		ADP_WMI_Light		},
 	{ ((System_100W << 4) + ADP_PD_65W),		ADP_WMI_Light		},
 	{ ((System_100W << 4) + ADP_PD_90W),		ADP_WMI_Regular		},
 	{ ((System_100W << 4) + ADP_PD_100W),		ADP_WMI_Regular		},
