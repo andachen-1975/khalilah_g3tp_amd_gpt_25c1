@@ -71,6 +71,7 @@ const thermal ThermalTable1_KR_GN21[] =
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
+#if (PROJECT_PLATFORM == OMEN_G3V)
 const thermal ThermalTable1_DR_GN22[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
@@ -87,6 +88,7 @@ const thermal ThermalTable1_DR_GN22[] =
 	{ 127,  90,   0,  99,   0,  99,  48,  51  }, // Level 10
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
+#endif
 
 const thermal ThermalTable1_FullSpeed[] =
 {
@@ -124,6 +126,7 @@ const thermal ThermalTable2_KR_GN21[] =
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
 
+#if (PROJECT_PLATFORM == OMEN_G3V)
 const thermal ThermalTable2_DR_GN22[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
@@ -140,6 +143,7 @@ const thermal ThermalTable2_DR_GN22[] =
 	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
 	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
 };
+#endif
 
 const thermal ThermalTable2_FullSpeed[] =
 {
@@ -760,6 +764,8 @@ void InitThermalTable1(void)
 			{
 				switch (u8PMIC_MPS_Id)
 				{
+#if (PROJECT_PLATFORM == OMEN_G3V)
+
 				case K_BOARD_ID_G3V :
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22[index].CFan_On;
 					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_DR_GN22[index].CFan_Off;
@@ -780,6 +786,7 @@ void InitThermalTable1(void)
 					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_DR_GN22[index].CFan1_Tar_RPM;
 					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_DR_GN22[index].CFan2_Tar_RPM;
 					break;
+#endif
 
 				default:
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
@@ -862,6 +869,8 @@ void InitThermalTable2(void)
 			{
 				switch (u8PMIC_MPS_Id)
 				{
+#if (PROJECT_PLATFORM == OMEN_G3V)
+
 				case K_BOARD_ID_G3V :
 					*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
 					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_DR_GN22[index].CFan_Off;
@@ -882,6 +891,7 @@ void InitThermalTable2(void)
 					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_DR_GN22[index].CFan1_Tar_RPM;
 					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_DR_GN22[index].CFan2_Tar_RPM;
 					break;
+#endif
 
 				default :
 					*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
