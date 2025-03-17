@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				5
+#define Platform_Sel				4
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -137,11 +137,17 @@
 	#define BQ25728_Current_Calc
 #endif // (PROJECT_PLATFORM
 
-
 //------ SUP LIMIT ADP MAX  --------------
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define SUP_LIMIT_ADP_MAX
 #endif // (PROJECT_PLATFORM
+
+//------ for non-ACPI reload PLx setting  --------------
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+	#define SUP_Reload_PLx_LPCRST
+#endif // (PROJECT_PLATFORM
+
+
 
 /****************************************************************************
  *

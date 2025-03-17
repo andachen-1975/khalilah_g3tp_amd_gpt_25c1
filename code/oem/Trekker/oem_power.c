@@ -3391,6 +3391,9 @@ void Hook_LPCRST(void)
 
 #else
 	CLEAR_MASK(u8SYS_MISC1, acpi_os);
+#ifdef SUP_Reload_PLx_LPCRST	// for non-ACPI reload PLx setting
+	IntelSetSystemPowerState(PState_LPCRST);
+#endif
 #endif
 	u8CrisisKey_Status_Step = 0x00;
 	InitSMBus();

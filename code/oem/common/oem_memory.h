@@ -2189,6 +2189,7 @@ typedef struct _SYS_AVG_I
 #define PState_PECI_Init			0x09
 #define PState_NV_Status			0x0A
 #define PState_Factory_Mode			0x0B
+#define PState_LPCRST				0x0C
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1

@@ -139,6 +139,47 @@ const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 };
 
 //==========================================================
+//					ARL-H UMA 28W NON-ACPI
+//==========================================================
+const UINT8 DPL1_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	40,  30,  20,  15,  10,  9,  8,  8,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	92,  75,  50,  38,  25,  25, 8,  8,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	140, 113,  75,  56,  38,  38, 8, 8,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+
+const UINT8 DPL1_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step  00   01   02   03   04   05   06   07
+	//============================================
+	35,  30,  25,  20,  15,  10,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	44,  38,  31,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	66,  56,  47,  37,  28,  19,  10,  10,   		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+
+//==========================================================
 //					ARL-U UMA 15W
 //==========================================================
 
@@ -180,6 +221,49 @@ const UINT8 DPL4_15WCPU_DC_TABLE[] =
 	65,  58,  51,  46,  41,  36,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
+//==========================================================
+//					ARL-U UMA 15W NON ACPI
+//==========================================================
+
+const UINT8 DPL1_15WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//===========================================//
+	15,  13,  12,  11,  9,  8,  6,	6    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_15WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//===========================================//
+	57,  53,  48,  42,  38,  34,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_15WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//===========================================//
+	90,  80,  71,  63,  56,  50,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+
+const UINT8 DPL1_15WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//============================================
+	15,  13,  12,  11,  9,  8,  6,	6 			//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_15WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//===========================================//
+	43,  39,  34,  31,  27,  24,  6,  6,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_15WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//00   01   02   03   04   05   06   07
+	//===========================================//
+	65,  58,  51,  46,  41,  36,  6,  6,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+
+
 #elif (PROJECT_PLATFORM == ENVY_RPL_14)
 
 //==========================================================
@@ -189,7 +273,7 @@ const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	60,  45,  28,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	60,  45,  30,  20,  15,  10,  10,  10,    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_45WCPU_AC_TABLE[] =
 {
@@ -214,13 +298,13 @@ const UINT8 DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+	44,  38,  31,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+	66,  56,  47,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
 const UINT8 NV_DPL1_45WCPU_DC_TABLE[] =
@@ -233,15 +317,54 @@ const UINT8 NV_DPL2_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	44,  38,  31,  25,  19,  13,  13,  13,			//write to CPU DPL2 u32Adp_Watt (DPL W)
+	44,  38,  31,  25,  19,  13,  10,  10,			//write to CPU DPL2 u32Adp_Watt (DPL W)
 };
 const UINT8 NV_DPL4_45WCPU_DC_TABLE[] =
 {
 	//step 	00    01   02   03   04   05   06   07
 	//===========================================//
-	66,  56,  47,  38,  28,  19,  19,  19,			//write to CPU DPL4 u32Adp_Watt (DPL W)
+	66,  56,  47,  38,  28,  19,  10,  10,			//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+//==========================================================
+//					UMA NON-ACPI
+//==========================================================
+const UINT8 DPL1_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	40,  30,  20,  15,  10,  9,  9,  9, 		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	92,  75,  50,  38,  25,  25, 9,  9,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_45WCPU_AC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	140, 113,  75,  56,  38, 38,  9,  9,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
+const UINT8 DPL1_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step  00   01   02   03   04   05   06   07
+	//============================================
+	35,  30,  25,  20,  15,  10,  10,  10, 		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	44,  38,  31,  25,  19,  13,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_45WCPU_DC_NON_ACPI_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	66,  56,  47,  38,  28,  19,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
 #else //(PROJECT_PLATFORM == ENVY_ARL_UMA) (PROJECT_PLATFORM == ENVY_RPL)
 
 //==========================================================
@@ -314,20 +437,41 @@ void TDP_DefaultSetting(void)
 	// if in Non-ACPI Mode!!
 	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+		{
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
-		if (u8Board_Id == ARL_U_UMA)
-		{
-			PowerLimit1TDP = (15 * 8);
-			PowerLimit2Max = (19 * 8);
-			PowerLimit4Max = (28 * 8);
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_DC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_DC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_DC_NON_ACPI_TABLE[0] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_DC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_DC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_DC_NON_ACPI_TABLE[0] * 8);
+			}
 		}
 		else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 		{
-			PowerLimit1TDP = (45 * 8);
-			PowerLimit2Max = (77 * 8);
-			PowerLimit4Max = (84 * 8);
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_AC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_AC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_AC_NON_ACPI_TABLE[0] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_AC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_NON_ACPI_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_NON_ACPI_TABLE[0] * 8);
+			}
 		}
 	}
 	else
@@ -402,56 +546,102 @@ void TDP_DefaultSetting(void)
 
 void Set_PLx_OCP_Buff(void)
 {
-	if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+#if ((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
+
+	// if in Non-ACPI Mode!!
+	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
-		// DC mode!!
-		switch (u8Board_Id)
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 		{
-		default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
-#else
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
-#endif
-			break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
-		case ARL_U_UMA:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_DC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_DC_TABLE[u8DPLX] * 8);
-			break;
-#endif
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_DC_NON_ACPI_TABLE[u8DPLX] * 8);
+			}
+		}
+		else
+		{
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_NON_ACPI_TABLE[u8DPLX] * 8);
+			}
 		}
 	}
 	else
+#endif //((PROJECT_PLATFORM == ENVY_ARL_UMA_14) || (PROJECT_PLATFORM == ENVY_RPL_14))
 	{
-		// AC mode!!
-		switch (u8Board_Id)
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
 		{
-		default:
+			// DC mode!!
+			switch (u8Board_Id)
+			{
+			default:
 #if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #else
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_DC_TABLE[u8DPLX] * 8);
 #endif
-			break;
+				break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
-		case ARL_U_UMA:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_AC_TABLE[u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_AC_TABLE[u8DPLX] * 8);
-			break;
+			case ARL_U_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_DC_TABLE[u8DPLX] * 8);
+				break;
 #endif
+			}
+		}
+		else
+		{
+			// AC mode!!
+			switch (u8Board_Id)
+			{
+			default:
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+#else
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+#endif
+				break;
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			case ARL_U_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_15WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_15WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_15WCPU_AC_TABLE[u8DPLX] * 8);
+				break;
+#endif
+			}
 		}
 	}
 
@@ -475,20 +665,41 @@ void SetCPUPLxSetting(void)
 	// if in Non-ACPI Mode!!
 	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+		{
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
-		if (u8Board_Id == ARL_U_UMA)
-		{
-			PowerLimit1TDP = (15 * 8);
-			PowerLimit2Max = (19 * 8);
-			PowerLimit4Max = (28 * 8);
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_DC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+			}
 		}
 		else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 		{
-			PowerLimit1TDP = (45 * 8);
-			PowerLimit2Max = (77 * 8);
-			PowerLimit4Max = (84 * 8);
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+			if (u8Board_Id == ARL_U_UMA)
+			{
+				PowerLimit1TDP = (DPL1_15WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_15WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_15WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+			}
+			else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+			{
+				PowerLimit1TDP = (DPL1_45WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_45WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_45WCPU_AC_NON_ACPI_TABLE[u8DPLX_MIN] * 8);
+			}
 		}
 	}
 	else
