@@ -581,7 +581,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 					{
-						u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent);	// = u16PD_SysWatt
+						u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent*BQ25728_WATT_RATIO_AC/100);	// = u16PD_SysWatt
 					}
 					else	// AC+DC
 					{

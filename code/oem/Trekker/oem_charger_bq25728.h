@@ -375,7 +375,12 @@
 #endif
 
 
-#define BQ25728_WATT_RATIO				8900
+#define BQ25728_WATT_RATIO				8900		// 0.89
+#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	#define BQ25728_WATT_RATIO_AC			1080	// 1.08
+#else
+	#define BQ25728_WATT_RATIO_AC			1000	// 1
+#endif
 
 typedef struct BQ25728_InCurr_
 {
