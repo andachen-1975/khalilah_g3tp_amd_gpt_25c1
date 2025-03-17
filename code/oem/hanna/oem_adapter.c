@@ -24,6 +24,25 @@
 #endif
 
 /*
+ * Reduce power consumption when power adapter plug out
+ */
+void SystemPowerInACPlugOut(void)		// [CHECKED]
+{
+	if (u8DC_Prochot_Time != 0)
+	{
+		/* AC Adapter Plug-out*/
+		u8DC_Prochot_Time--;
+
+		if (u8DC_Prochot_Time == 0)
+		{
+			CLEAR_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+			CLEAR_MASK(u8GPU_Prochot_Cause, GPU_AC_TO_DC);
+		}
+	}
+}
+
+
+/*
  * The normal loading of adapter out protection
  */
 void AdapterOutProtectMethod(void)
