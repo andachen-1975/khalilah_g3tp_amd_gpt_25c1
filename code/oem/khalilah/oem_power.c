@@ -479,47 +479,8 @@ UINT8 PF_SSD_PLN_ON(void)
 UINT8 PF_SSD_ON(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
-#if (PROJECT_PLATFORM == OMEN_G3TP)
-
-	/*
-	 * The AMD NVME D3 Cold control method
-	 * SSD power turn on by BIOS and NVME training in ASL
-	 */
-	if (u8System_Pwr_State == SYSTEM_S3_S0)
-	{
-		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_D3Cold_en))
-		{
-			/* WA : normally SSD1_Pwr_on not to high   */
-			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
-			{
-				SSD1_PWR_ON();
-			}
-		}
-		else
-		{
-			SSD1_PWR_ON();
-		}
-
-		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_D3Cold_en))
-		{
-			/* WA : normally SSD2_Pwr_on not to high  */
-			if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
-			{
-				SSD2_PWR_ON();
-			}
-		}
-		else
-		{
-			SSD2_PWR_ON();
-		}
-	}
-	else
-#endif	/* end of PROJECT_PLATFORM == OMEN_G3TP */
-	{
-		SSD1_PWR_ON();
-		SSD2_PWR_ON();
-	}
-
+	SSD1_PWR_ON();
+	SSD2_PWR_ON();
 #endif
 	return 1;
 }
@@ -1285,12 +1246,21 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	/*
 	 * The AMD Dragon Range only support D3 Hot the PLN assert high before SSD ON
 	 */
-	{ PF_SSD_PLN_ON,			10,		0,	},
+	{ PF_SSD_PLN_ON,			2,		0,	},
 #endif
+	/*
+	 * The AMD NVME D3 Cold control method
+	 * SSD power turn on by BIOS and NVME training in ASL
+	 */
+	{ PF_SSD_ON,				5,		0,	},
 #endif
-	{ PF_SSD_ON,				10,		0,	},
 	{ PF_MAINON_ON, 			1,		0,	},
+
+#ifdef AMD_SSD_D3HOT
+	{ S0_Dev_Pwr_On,            5,     0,  },
+#else
 	{ S0_Dev_Pwr_On,            10,     0,  },
+#endif
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
 	{ PF_KBC_RST_OFF,			0,		0,	},
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
