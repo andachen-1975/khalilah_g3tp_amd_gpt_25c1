@@ -517,7 +517,9 @@ void PM2_Cmd_62(void)     // Enable TBT FW update
 	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
 #endif
 #endif
-	SET_MASK(RetimerFWUpdateStatus, UpdateStart);
+	SET_MASK(RetimerFWUpdateStatus, TBT_UpdateStart);
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdFail);
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdDone);
 }
 void PM2_Cmd_63(void)     // disable TBT FW update
 {
@@ -529,7 +531,48 @@ void PM2_Cmd_63(void)     // disable TBT FW update
 	SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
 #endif
 #endif
-	CLEAR_MASK(RetimerFWUpdateStatus, UpdateStart);
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_UpdateStart);
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdFail);
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdDone);
+}
+
+void PM2_Cmd_64(void)     // check cmd TBT FW update
+{
+	UINT8 PD_state = 0;
+
+	if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_UpdateStart))
+	{
+		PD_state = 0x00;
+	}
+	else
+	{
+		PD_state = 0x10;
+	}
+
+	if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_updateCmdDone))
+	{
+		PD_state = (PD_state|0x0C);	// completed
+	}
+	else
+	{
+		if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_updateCmdFail))
+		{
+			PD_state = (PD_state|0x0F);	//Fail
+		}
+		else
+		{
+			PD_state = (PD_state|0x0B);	//Busy
+		}
+	}
+	
+	if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_updateBBR_Sta))
+	{
+		PM2DO = SET_MASK(PD_state, 0x20);	// send BBR start cmd success. mean enter BBR mode
+	}
+	else
+	{
+		PM2DO = CLEAR_MASK(PD_state, 0x20);	// send BBR ends cmd success. mean exit BBR mode
+	}
 }
 #endif
 
@@ -2102,6 +2145,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 	case 0x63:
 		PM2_Cmd_63();
 		break;
+		
+	case 0x64:
+		PM2_Cmd_64();
+		break;	
 #endif
 
 	case 0x70:

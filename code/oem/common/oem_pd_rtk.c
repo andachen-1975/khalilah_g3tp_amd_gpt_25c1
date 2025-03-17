@@ -4462,7 +4462,7 @@ static UINT8 rt_lpm_set_retimer_FW_mode(UINT8 portnum_on_vendor_pd)
 	s->port_num = 0;
 
 	//if (SystemIsS5)
-	if (IS_MASK_SET(RetimerFWUpdateStatus,UpdateStart)) // to amend timing by PD vendor's request.
+	if (IS_MASK_SET(RetimerFWUpdateStatus,TBT_UpdateStart)) // to amend timing by PD vendor's request.
 	{
 		s->data8 = 0x00;    				// 0 : fw updte starts
 	}
@@ -4502,6 +4502,7 @@ static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 p
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)   // Error
 			{
+				SET_MASK(RetimerFWUpdateStatus, TBT_updateCmdFail);
 				return lpm_oem_func_fail;
 			}
 		}
@@ -4510,6 +4511,17 @@ static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 p
 
 	case rt_pd_set_retimer_update_cmd_done:
 		//asPDDataS[portnum_on_vendor_pd].bdbg1= 0xa4;
+		SET_MASK(RetimerFWUpdateStatus, TBT_updateCmdDone);
+
+		if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_UpdateStart)) // to amend timing by PD vendor's request.
+		{
+			SET_MASK(RetimerFWUpdateStatus, TBT_updateBBR_Sta);
+		}
+		else
+		{
+			CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateBBR_Sta);
+		}
+
 		return lpm_oem_func_finish;
 		break;
 	}

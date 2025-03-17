@@ -2973,7 +2973,10 @@ typedef struct _PD_INT_STS
 
 #if SUPPORT_REIMER_UPDATE
 	#define RetimerFWUpdateStatus	ECMEM_U8(OEMRAMC+0x0F)
-	#define	UpdateStart		BIT0
+	#define	TBT_UpdateStart		BIT0
+	#define TBT_updateCmdFail	BIT1
+	#define TBT_updateCmdDone	BIT2
+	#define TBT_updateBBR_Sta	BIT3		// send BBR start cmd success.
 #else
 	/* Free 0x0C0F */
 #endif
