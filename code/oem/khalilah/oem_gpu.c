@@ -525,7 +525,7 @@ void GpuSetDeviceState(void)
 						else
 						{
 							u8EC_GPU_DX_STATE = 0xD2;
-							u8GPU_D_Cause = 0x04;
+							u8GPU_D_Cause = 0x06;
 						}
 					}
 				}
@@ -538,7 +538,7 @@ void GpuSetDeviceState(void)
 						case K_BOARD_ID_G3TQ :
 						case K_BOARD_ID_G3V :
 							u8EC_GPU_DX_STATE = 0xD2;
-							u8GPU_D_Cause = 0x09;
+							u8GPU_D_Cause = 0x01;
 							break;
 						}
 					}
@@ -562,15 +562,17 @@ void GpuSetDeviceState(void)
 					case 2 :
 					case 3 :
 						u8EC_GPU_DX_STATE = 0xD1;
-						u8GPU_D_Cause = 0x03;
+						u8GPU_D_Cause = 0x04;
 						break;
 
 					case 4 :
-					case 5 :
-					case 6 :
 						u8EC_GPU_DX_STATE = 0xD2;
-						u8GPU_D_Cause = 0x02;
+						u8GPU_D_Cause = 0x03;
 						break;
+
+					case 5 :
+						u8EC_GPU_DX_STATE = 0xD5;
+						u8GPU_D_Cause = 0x02;
 
 					default:
 						break;
@@ -594,71 +596,37 @@ void GpuSetDeviceState(void)
 			case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
 				break;
 
+			case K_BOARD_ID_G3TQ :
+			case K_BOARD_ID_G3V :
 			default : /* w/o NV TSP function */
-#if (nVidia_DBDC_SUPPORT)
-				if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
+
+				/* GPU Dx Control by EC */
+				switch (u8DPLX)
 				{
-					/* NV DBDC is enable */
-					u8EC_GPU_DX_STATE = 0xD1;
-					u8GPU_D_Cause = 0x06;
-				}
-				else
-#endif
-				{
-					/* GPU Dx Control by EC */
-					switch (u8DPLX)
-					{
-					case 0 :
-					case 1 :
-					case 2 :
-						u8EC_GPU_DX_STATE = 0xD1;
-						u8GPU_D_Cause = 0x08;
-#if (nVidia_DBDC_SUPPORT)
+				case 0 :
+				case 1 :
+					u8EC_GPU_DX_STATE = 0xD2;
+					u8GPU_D_Cause = 0x0A;
+					break;
 
-						/* Disable DB 2.0 */
-						if (IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable))
-						{
-							CLEAR_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
-							ECQEvent(Q_DBDC_Enable, SCIMODE_NORMAL);
-						}
+				case 2 :
+					u8EC_GPU_DX_STATE = 0xD3;
+					u8GPU_D_Cause = 0x09;
+					break;
 
-#endif
-						break;
+				case 3 :
+				case 4 :
+					u8EC_GPU_DX_STATE = 0xD4;
+					u8GPU_D_Cause = 0x08;
+					break;
 
-					case 3 :
-					case 4 :
-						u8EC_GPU_DX_STATE = 0xD4;
-						u8GPU_D_Cause = 0x07;
-#if (nVidia_DBDC_SUPPORT)
+				case 5 :
+					u8EC_GPU_DX_STATE = 0xD5;
+					u8GPU_D_Cause = 0x07;
+					break;
 
-						/* Disable DB 2.0 */
-						if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
-						{
-							SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
-							ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
-							u8EC_GPU_DX_STATE |= 0x40;
-						}
-
-#endif
-						break;
-
-					case 5 :
-						u8EC_GPU_DX_STATE = 0xD5;
-#if (nVidia_DBDC_SUPPORT)
-
-						/* Disable DB 2.0 */
-						if (IS_MASK_CLEAR(u8NV_DB20_Status,NV_DBDC_Disable))
-						{
-							SET_MASK(u8NV_DB20_Status,NV_DBDC_Disable);
-							ECQEvent(Q_DBDC_Disable, SCIMODE_NORMAL);
-						}
-
-#endif
-						break;
-
-					default:
-						break;
-					}
+				default:
+					break;
 				}
 
 				if ((u8BIOS_GPU_DX_STATE != u8EC_GPU_DX_STATE)
@@ -802,7 +770,6 @@ void OGH_GPUDxState(void)
 		u8BIOS_OGH_GPU_DX_STATE = 0xD1;
 	}
 }
-
 #if 0
 /*
  * Set GPU PROCGOT control buffer duty
@@ -821,7 +788,6 @@ void gpu_set_dx_buffer(void)
 		}
 	}
 }
-
 /*
  * Get GPU Dx state
  */
@@ -853,8 +819,6 @@ void gpu_get_dx_state(void)
 }
 #endif // (0)
 #endif // (PLATFORM_ID == AMD_PLATFORM)
-
-
 #ifdef AMD_GPU_Power_Control
 /*
 TimeBase: 100ms
@@ -864,7 +828,6 @@ lower number means higher performance
 High performance <- 0 1 2 3 4 5 6 -> Lower performance
 
 */
-
 void GPU_Power_Control()		// NEED TO CHECK???
 {
 	BYTE  GPU_Power_Level_Current, GPU_Power_Level_Total;
@@ -915,7 +878,6 @@ void GPU_Power_Control()		// NEED TO CHECK???
 	}
 }
 #endif /*AMD_GPU_POWER_CONTROL*/
-
 /*
  * Hook at Hook_Timer100msEventB
  */
@@ -941,7 +903,6 @@ void GPU_Prochot_Check(void)
 
 #endif
 }
-
 /* Nvidia Dynamic Boost in battery method -
  * When Nvidia DB disable or power source change , the function will clear
  * SPL/sPPT/fPPT of Nvidia DB setting.
