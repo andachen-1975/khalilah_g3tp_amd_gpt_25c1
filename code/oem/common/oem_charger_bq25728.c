@@ -567,17 +567,55 @@ void ChargerMethod(void)		// NEED TO CHECK
 			//}
 #ifdef BQ25728_Current_Calc
 
-			if (u16SBC_InCurr == 0)
+			if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
 			{
 				u16SBC_Input_Current = BQ25728_Input_Current_Calc(2900);	//0X3A00;
 			}
-			else
+			else // AC only & AC+DC
 			{
-				if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+#ifdef SUP_LIMIT_ADP_MAX
+
+				if (u8SUITABLE_ADAPTER_ID == System_65W)
 				{
-					u16SBC_Input_Current = BQ25728_Input_Current_Calc(2900);	//0X3A00;
+					if (u16PD_SysWatt > (65*2))
+					{
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(((65*2)*BQ25728_WATT_RATIO_AC)/u16PD_SysVoltage*10);	// = u16PD_SysWatt
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = BQ25728_Input_Current_Calc(((65*2)*BQ25728_WATT_RATIO)/u16PD_SysVoltage);	// = u16PD_SysWatt
+							}
+							else
+							{
+								u16SBC_Input_Current = BQ25728_Input_Current_Calc((64*2)*10000/u16PD_SysVoltage);	// = u16PD_SysWatt-1
+							}
+						}
+					}
+					else
+					{
+						if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent*BQ25728_WATT_RATIO_AC/100);	// = u16PD_SysWatt
+						}
+						else	// AC+DC
+						{
+							if (SystemIsS0)
+							{
+								u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)*BQ25728_WATT_RATIO)/u16PD_SysVoltage);	// = u16PD_SysWatt * 0.89
+							}
+							else
+							{
+								u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)-(1*2))*10000/u16PD_SysVoltage);	// = u16PD_SysWatt-1
+							}
+						}
+					}
 				}
-				else // AC only & AC+DC
+				else
+#endif //SUP_LIMIT_ADP_MAX
 				{
 					if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 					{
@@ -595,6 +633,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 						}
 					}
 				}
+			}
+
+			if (u16SBC_Input_Current == 0)
+			{
+				u16SBC_Input_Current = BQ25728_Input_Current_Calc(2900);	//0X3A00;
 			}
 
 #else	//BQ25728_Current_Calc
@@ -835,7 +878,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					}
 				}
 			}
-			
+
 #endif // BQ25728_Current_Calc
 
 			/*
@@ -1111,7 +1154,6 @@ void ChargerMethod(void)		// NEED TO CHECK
 void NVDC_Ctrl(void)		// [CHECKED]
 {
 }
-
 void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 {
 	UINT32  temp_Adapter_C;
@@ -1173,7 +1215,6 @@ void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 	}
 }
 #endif
-
 const BQ25728_InCurr_s  BQ25728_InCurr_Calc_Table[] =
 {
 	{BIT(14),	3200	},
@@ -1210,15 +1251,12 @@ UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr)
 
 	return InputCurrReg;
 }
-
-
 /*
  *
  */
 void SetChargerByPassMode(void)
 {
 }
-
 /*
  *
  */
