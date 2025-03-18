@@ -4022,7 +4022,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			{
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
-				u8Thmister_Hot_Time = 0;
+				u8Thmister_Hot_Cnt = 0;
 				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 			}
 		}
