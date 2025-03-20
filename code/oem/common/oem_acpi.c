@@ -1714,6 +1714,9 @@ void Hook_AA_MsUuidF34(void)
 			FNLK_LED_ON();
 		}
 
+#if (TYPEC_PD_SUPPORT)
+		oem_pd_S3ToS0();
+#endif
 #endif
 		/* 5. setup touchpad disable led */
 		SetupTouchpadLed();
