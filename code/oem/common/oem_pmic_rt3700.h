@@ -68,7 +68,7 @@ typedef enum
 #define RT_MFR_REVISION 			0x0000
 #define RT_MFR_CONFIG_ID 			0x00
 #define RT_FW_VERSION				0x00
-#define RT_NVM_CHECKSUM				0x008B
+#define RT_NVM_CHECKSUM				0x00FF
 #define RT_NVM_Unlock				0x2454
 #define RT_NVM_Lock					0x1234
 #define RT_NVM_Store				0x15
