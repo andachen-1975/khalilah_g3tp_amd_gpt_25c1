@@ -1189,7 +1189,7 @@ typedef struct _decode_typec_pdos_data_
 			FIELD cap_unconstr_Power: 1;		//			B27 	Unconstrained Power
 			FIELD cap_usb_sus_support: 1; 		//			B28 	USB Suspend Supported
 			FIELD cap_dual_role_power: 1; 		//			B29 	Dual-Role Power
-			FIELD cap_fix_supply: 1;			//			B31~30	Fixed supply
+			FIELD cap_fix_supply: 2;			//			B31~30	Fixed supply
 		} fb;
 	} typec_pdos;
 } decode_typec_pdos_data_s;

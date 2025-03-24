@@ -2865,7 +2865,18 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	asPDDataS[portnum_in_total_pd].ContractWatt= ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
 	asPDDataS[portnum_in_total_pd].ContractWatt_Lo = (UINT8)asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt_Hi = (UINT8)(asPDDataS[portnum_in_total_pd].ContractWatt >> 8);
+
+	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
+	{
+		//asPDDataS[portnum_in_total_pd].Status3 = 0;
+		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+	}
+
 #if 1 //(Support_PD_UPCtrl)
+	pd = (decode_typec_pdos_data_s*)(&s->pdo[0]);	// unconstrain power status at pdo 0
 
 	if (pd->typec_pdos.fb.cap_unconstr_Power)
 	{
@@ -2878,15 +2889,6 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	}
 
 #endif	//Support_PD_UPCtrl
-
-	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
-	{
-		//asPDDataS[portnum_in_total_pd].Status3 = 0;
-		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
-	}
 }
 //New_Old_docking>>
 //	const UINT8  lenovo_attention_vdm[]=
@@ -5532,7 +5534,7 @@ static void rt_PD_Init_Var(UINT8 PortN,UINT8 all)
 #endif
 	PD_FAStatus[PortN] = 0;
 #ifdef Support_PD_UPCtrl
-	CLEAR_MASK(asPDDataS[PortN].UnConsPWRStatus,ext_power_snk_enable+ext_power_set2);
+	CLEAR_MASK(asPDDataS[PortN].UnConsPWRStatus,ext_power_snk_enable+ext_power_set2+ext_power_enable);
 #endif
 }
 
@@ -6752,26 +6754,28 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 		}
 		else
 		{
-			if ((asPDDataS[PD_Port1].ContractWatt> 120))	// 60W, according to gaming, it may need set 100W
-			{
-				//port 1 > 60 W
-				ex_pwr_p2 = 1;
-			}
-			else if ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
-					  &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
-					 &&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdunconstrPwr))
+			//if ((asPDDataS[PD_Port1].ContractWatt> 120))	// 60W, according to gaming, it may need set 100W
+			//{
+			//	//port 1 > 60 W
+			//	ex_pwr_p2 = 1;
+			//}
+			//else
+			if ((IS_MASK_CLEAR(asPDDataS[PD_Port1].Status1,PdCurPowrRole)
+					&&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdCurContract))
+					&&IS_MASK_SET(asPDDataS[PD_Port1].Status1,PdunconstrPwr)&&(asPDDataS[PD_Port1].ContractWatt> 120))
 			{
 				//port 1 has unconstrained power
 				ex_pwr_p2 = 1;
 			}
 
-			if ((asPDDataS[PD_Port2].ContractWatt> 120))
-			{
-				ex_pwr_p1 = 1;
-			}
-			else if ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
-					  &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
-					 &&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdunconstrPwr))
+			//if ((asPDDataS[PD_Port2].ContractWatt> 120))
+			//{
+			//	ex_pwr_p1 = 1;
+			//}
+			//else
+			if ((IS_MASK_CLEAR(asPDDataS[PD_Port2].Status1,PdCurPowrRole)
+					&&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdCurContract))
+					&&IS_MASK_SET(asPDDataS[PD_Port2].Status1,PdunconstrPwr)&&(asPDDataS[PD_Port2].ContractWatt> 120))
 			{
 				ex_pwr_p1 = 1;
 			}
