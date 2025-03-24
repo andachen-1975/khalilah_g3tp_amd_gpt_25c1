@@ -1417,7 +1417,7 @@ void apml_mailbox_runtime_service(void)
 				{
 				case WRITE_SPL_VALUE :
 #if (HP_OMEN_OGH)
-					if (u8WMI_OGH_SPL != 0)
+					if ((u8WMI_OGH_SPL != 0) && (u8SMART_ADAPTER_STATUS == ADP_WMI_Regular))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_OGH_SPL * 1000;	// Unit: mW
@@ -1439,7 +1439,7 @@ void apml_mailbox_runtime_service(void)
 
 				case WRITE_sPPT_VALUE :
 #if (HP_OMEN_OGH)
-					if (u8WMI_OGH_sPPT != 0)
+					if ((u8WMI_OGH_sPPT != 0) && (u8SMART_ADAPTER_STATUS == ADP_WMI_Regular))
 					{
 						msgIn = 0;
 						msgIn = (UINT32)u8WMI_OGH_sPPT * 1000;	// Unit: mW
@@ -1461,7 +1461,7 @@ void apml_mailbox_runtime_service(void)
 
 				case WRITE_fPPT_VALUE :
 #if (HP_OMEN_OGH)
-					if ((u8WMI_OGH_fPPT != 0) || (u8WMI_OGH_sPPT != 0))
+					if ((u8WMI_OGH_fPPT != 0) && (u8SMART_ADAPTER_STATUS == ADP_WMI_Regular))
 					{
 						if ((u8WMI_OGH_fPPT != 0))
 						{
