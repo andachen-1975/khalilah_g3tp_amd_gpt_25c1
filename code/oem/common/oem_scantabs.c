@@ -1189,27 +1189,34 @@ void HotKey_Fn_F11(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F12(UINT8 event)
 {
-	if (event == MAKE_EVENT)
+	/*
+	 * From HP customer issue, the win key no function in windows and HP F2
+	 * Diag. The HP new require , disable winkey lock hotkey in HP F2 Diag.
+	 */
+	if (!(IS_MASK_CLEAR(u8SYS_MISC1, acpi_os) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)))
 	{
-		if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
+		if (event == MAKE_EVENT)
 		{
-			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
-			u8WMI_HOTKEY = WMI_WinKey_En_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+			if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
+			{
+				CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
+				u8WMI_HOTKEY = WMI_WinKey_En_event;
+				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 #if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-			mcukeyboard_fsm_handler();
+				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+				mcukeyboard_fsm_handler();
 #endif
-		}
-		else
-		{
-			SET_MASK(u8POWER_FLAG3, win_key_lock);
-			u8WMI_HOTKEY = WMI_WinKey_Dis_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+			}
+			else
+			{
+				SET_MASK(u8POWER_FLAG3, win_key_lock);
+				u8WMI_HOTKEY = WMI_WinKey_Dis_event;
+				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 #if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-			mcukeyboard_fsm_handler();
+				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+				mcukeyboard_fsm_handler();
 #endif
+			}
 		}
 	}
 }

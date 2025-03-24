@@ -56,8 +56,13 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	}
 
 	/* For Fn+F12 win key disable */
-	if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
+	if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock)
+			&& !(IS_MASK_CLEAR(u8SYS_MISC1, acpi_os) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)))
 	{
+		/*
+		 * From HP customer issue, the win key no function in windows and HP F2
+		 * Diag. The HP new require , disable winkey lock in HP F2 Diag.
+		 */
 		if (table_entry == LWin_Key)
 		{
 			return 0xFF;
