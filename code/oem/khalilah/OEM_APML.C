@@ -1304,11 +1304,11 @@ void apml_mailbox_runtime_service(void)
 					switch (u8PMIC_MPS_Id)
 					{
 					case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
-						cmd = AMD_PWR_TBL_AC_Light[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
-						break;
 
+					//						cmd = AMD_PWR_TBL_AC_Light[i].cmd;
+					//						msgIn = 0;
+					//						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
+					//						break;
 					case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 						if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 						{
