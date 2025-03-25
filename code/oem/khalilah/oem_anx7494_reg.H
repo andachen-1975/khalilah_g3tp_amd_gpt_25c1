@@ -24,7 +24,7 @@ const ANX7494_update ANX7974_G7J[] =
 #if (PROJECT_PLATFORM == OMEN_G3V)
 	{0xAE,	0x63,	0x14},		// 0x66
 #elif (PROJECT_PLATFORM == OMEN_G3TP)
-	{0xAE,	0x62,	0x14},		// 0x66
+	{0xAE,	0x67,	0x14},		// 0x66
 #endif
 };
 #endif
