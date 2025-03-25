@@ -600,7 +600,6 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 			u8RtkPDO_Index[portnum_in_total_pd] = (s->pdo[3] >> 4) & 0x07;
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[0], rtGet_PDO);
 			SET_MASK(asPDDataS[portnum_in_total_pd].FlowVar[2], rtGet_PORT_PWR);
-
 			// +EDWU20250318
 			pPPM.detect_battcharging = 0;
 			// -EDWU20250318
