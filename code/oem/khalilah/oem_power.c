@@ -4287,11 +4287,11 @@ void OEM_MonitorUSBPS(void)
 				/* AC Mode */
 				if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 				{
-					OEM_USBPS_CONTROL(USBMode_DCPWAKE);
+					OEM_USBPS_CONTROL(USBMode_CDP);
 				}
 				else
 				{
-					OEM_USBPS_CONTROL(USBMode_DCPWAKE);
+					OEM_USBPS_CONTROL(USBMode_CDP);
 				}
 			}
 			else
@@ -4299,17 +4299,17 @@ void OEM_MonitorUSBPS(void)
 				/* DC Mode */
 				if ((u8BAT1_RSOC <= USBMode_OFF_RSOC))
 				{
-					OEM_USBPS_CONTROL(USBMode_OFF);
+					OEM_USBPS_CONTROL(USBMode_CDP);
 				}
 				else
 				{
 					if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 					{
-						OEM_USBPS_CONTROL(USBMode_DCPAUTO);
+						OEM_USBPS_CONTROL(USBMode_CDP);
 					}
 					else
 					{
-						OEM_USBPS_CONTROL(USBMode_OFF);
+						OEM_USBPS_CONTROL(USBMode_CDP);
 					}
 				}
 			}
