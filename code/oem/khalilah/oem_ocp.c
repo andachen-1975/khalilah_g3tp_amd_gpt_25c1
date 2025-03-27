@@ -230,9 +230,23 @@ void SetPDAdpOcpMode(void)
 #if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
 				/* AC mode peak OCP is Sys adapter x1.1, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 110) / 100)*50);
-#elif ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
-				/* AC mode peak OCP is Sys adapter x1.11, unit is 10mW */
+#elif (PROJECT_PLATFORM == OMEN_G3TP)
+				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
+#elif (PROJECT_PLATFORM == OMEN_G3V)
+				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
+
+				if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+						&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
+							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
+				{
+					if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_100W)
+					{
+						u16AC_Ocp_Peak=(((u32_ac_watt * 105) / 100)*50);
+					}
+				}
+
 #else
 				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
