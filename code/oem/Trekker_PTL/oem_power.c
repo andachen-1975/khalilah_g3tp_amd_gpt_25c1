@@ -1093,13 +1093,20 @@ void DisableS5_ON(void)
  */
 UINT8 PF_RVCC_OFF(void)
 {
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+	if (IS_MASK_SET(u8EC_PSW, ec_lan_wake)
+			||IS_MASK_SET(u8EC_PSW, ec_bt_wake) // 20120604
+			||IS_MASK_SET(u8EC_PSW,ec_intel_debug))
+#else
 	if (IS_MASK_SET(u8EC_PSW, ec_lan_wake)
 #if (HP_TWO_RTC_TIMER)
 			|| (IS_MASK_SET(u8EC_PSW, ec_rtc_wake_in_ac) && IS_MASK_SET(u8POWER_FLAG1, adapter_in))
-#endif
 			|| IS_MASK_SET(u8EC_PSW, ec_rtc_wake)
 			|| IS_MASK_SET(u8EC_PSW, ec_bt_wake)
 			|| IS_MASK_SET(u8EC_PSW, ec_intel_debug))
+#endif
+#endif
 	{
 		;
 	}
@@ -1109,7 +1116,15 @@ UINT8 PF_RVCC_OFF(void)
 		 * DC mode or RTC wake up disalbe
 		 */
 		/* Non-vPro sku */
-		if (IS_MASK_SET(u8PowerSeq_Flag, Turn_Off_PCH_Power))
+		if (IS_MASK_SET(u8PowerSeq_Flag, Turn_Off_PCH_Power)
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+				|| (IS_MASK_SET(u8EC_PSW, ec_rtc_wake) && (u8BIOS_Rtc_Write==0xA5))
+#endif
+#if (SUPPORT_PSEUDO_G3)
+				|| (IS_MASK_CLEAR(u8EC_PSW, ec_rtc_wake)
+					&& IS_MASK_SETS(VWIDX41,F_IDX41_PRIMPWRDNACK+F_IDX41_PRIMPWRDNACK_VALID))
+#endif
+		   )
 		{
 			PWRSEQ_RamDebug(0x60);
 			DisableS5_ON();
@@ -1250,6 +1265,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_TS_RST_HI,             0, 		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
+#if CONFIG_RICHTEK_RT3700
+	{ RT3700_Update_Function,   0,      0,  },
+#endif
 	{ PF_VRON_ON,               0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{ PD_InfoPowerState_S0,     0,      0,  },
@@ -1624,6 +1642,9 @@ void OEM_SX_S0CommVar(void)
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
+#endif
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	BiosRtcWakeInit();
 #endif
 }
 
@@ -2644,6 +2665,15 @@ UINT8 CheckEnterDeepSleep(void)
 		return (0);
 	}
 
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+	if (IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On))
+	{
+		result = 0x01;
+	}
+
+#endif
+
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) != Read_ACIN())	/* Check ACIN delay is completed. */
 	{
 		result = 0x01;
@@ -2879,8 +2909,14 @@ void EnterDeepSleep(void)
 	KSOH1 = 0xFF;
 	KSOH2 = 0xFF;
 	TurnOffAllLED();
-#if (HP_TWO_RTC_TIMER)
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
 
+	if ((SystemIsS5 || SystemIsDS5)
+			&& (! IS_MASK_SET(u8EC_PSW, ec_lan_wake)
+				&&(! IS_MASK_SET(u8EC_PSW, ec_bt_wake))
+				&&(! IS_MASK_SET(u8EC_PSW, ec_intel_debug)))
+	   )
+#elif (HP_T WO_RTC_TIMER)
 	if ((SystemIsS5 || SystemIsDS5)
 			&& (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake)
 				&& IS_MASK_CLEAR(u8EC_PSW, ec_rtc_wake)
@@ -2949,6 +2985,12 @@ void EnterDeepSleep(void)
 
 #endif
 	}
+
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	else if (IS_MASK_SET(u8EC_PSW, ec_lan_wake)
+			 || IS_MASK_SET(u8EC_PSW, ec_bt_wake)
+			 || IS_MASK_SET(u8EC_PSW, ec_intel_debug))
+#else
 	else if (IS_MASK_SET(u8EC_PSW,ec_lan_wake)
 			 || IS_MASK_SET(u8EC_PSW,ec_rtc_wake)
 #if (HP_TWO_RTC_TIMER)
@@ -2957,6 +2999,7 @@ void EnterDeepSleep(void)
 #endif
 			 || IS_MASK_SET(u8EC_PSW,ec_bt_wake)
 			 || IS_MASK_SET(u8EC_PSW,ec_intel_debug))
+#endif
 	{
 		//S4/S5 wake
 		//SUSC
@@ -3798,7 +3841,6 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
 		if (--u16Dealy_Prime_Off == 0x00)
 		{
 			if (IS_MASK_SET(u8EC_PSW, ec_lan_wake)
-					|| IS_MASK_SET(u8EC_PSW, ec_rtc_wake)
 #if (HP_TWO_RTC_TIMER)
 					|| (IS_MASK_SET(u8EC_PSW, ec_rtc_wake_in_ac)
 						&& IS_MASK_SET(u8POWER_FLAG1, adapter_in))

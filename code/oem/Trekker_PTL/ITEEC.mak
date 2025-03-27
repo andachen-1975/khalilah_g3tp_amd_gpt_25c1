@@ -165,11 +165,17 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pmic_aos.o\
 	$(OBJ_PATH)/oem_pmic_richtek.o\
 	$(OBJ_PATH)/oem_pmic_upi.o\
+	$(OBJ_PATH)/oem_pmic_rt3700.o\
 	$(OBJ_PATH)/oem_anx74xx.o\
 	$(OBJ_PATH)/oem_anx7494.o\
 	$(OBJ_PATH)/oem_pmic_hal.o\
 	$(OBJ_PATH)/oem_board.o\
 	$(OBJ_PATH)/oem_hp_ogh.o\
+	$(OBJ_PATH)/com_espi.o\
+	$(OBJ_PATH)/com_counter.o\
+	$(OBJ_PATH)/com_erpmc.o\
+	$(OBJ_PATH)/com_hmac.o\
+	$(OBJ_PATH)/com_sha.o\
 	$(OBJ_PATH)/oem_max6958.o\
 	$(OBJ_PATH)/oem_sw_watchdog.o\
 	$(OBJ_PATH)/oem_powerlimit.o\
@@ -261,6 +267,7 @@ BBKFiles=\
 	$(OBJ_PATH)/bbk_gpio.o\
 	$(OBJ_PATH)/bbk_service.o\
 	$(OBJ_PATH)/bbk_spi.o\
+	$(OBJ_PATH)/bbk_api_m1k.o\
 	$(OBJ_PATH)/bbk_table1.o\
 	$(OBJ_PATH)/bbk_table2.o
 

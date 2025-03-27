@@ -13,7 +13,7 @@
 #include "..\include.h"
 #include "oem_include.h"
 #if (PMIC_FW_UPDATE_RICHTEK)
-
+#if (CONFIG_RICHTEK_DEFAULT)
 #define NO_SUPPORT_VCore_FW_UPDATE	0xFE
 
 //=======================================
@@ -1112,6 +1112,9 @@ void RTVCore_Handler(void)
 }
 
 
+
 #endif
+#endif
+
 
 

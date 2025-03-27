@@ -436,6 +436,7 @@ enum _SMFI_FLHCTRL5R_FS_enum
 //=============================================================================
 // Manual Flash 1K Command Control 1
 #define M1KFLHCTRL1 ECReg(EC_Register_Base_Address + 0x10A6)
+#define W1S_RSM_ERS BIT7 // Write-1-Start Resuem Erase
 #define W1S_M1K_HP_PE BIT2 // Write-1-Start M1K-HP-PROG/M1K-HP-ERASE
 #define W1S_M1K_PE BIT1 // Write-1-Start M1K-PROG/M1K-ERASE
 #define W1S_READ BIT0 // Write-1-Start M1K-READ
@@ -528,6 +529,7 @@ typedef volatile union _SMFI_M1KFLHCTRL4_5_
 #define M1K_HP_PROG_CMD 0x40 // Single-byte-program
 #define M1K_HP_ERASE_CMD 0x80 // Enqueue a 4K-byte erase command
 #define M1K_HP_PE_CMD 0xC0 // M1K-HP-PROG then M1K-HP-ERASE
+#define M1K_RWI_EN				0x0A	// RWI Enabled
 //----------------------------------------------------------------------------
 #define Set_M1k_HP_PROG_Cmd()   M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_PROG_CMD))
 #define Set_M1k_HP_ERASE_Cmd()  M1KFLHCTRL8 = ((M1KFLHCTRL8 & ~(M1K_HP_PROG_CMD + M1K_HP_ERASE_CMD))|(M1K_HP_ERASE_CMD))
@@ -628,8 +630,9 @@ enum _SMFI_M1KFLHCTRL8_RWICFG_enum
 #define LOOKUP01_OFS1 ECReg(EC_Register_Base_Address + 0x10E1) // Lookup 0-to-1 Intersection Address Byte Offset 1 [9:8]
 #define M1KCMPSTS BIT7 // dma_rd_flh_diff_dat
 #define M1KFFSTS BIT6 // dma_rd_flh_not_ffh
-//#define LOOKUP01_FOUND BIT5 // dma_rd_flh_succ_01_found
-//#define LOOKUP01_VIO BIT4 // dma_rd_flh_succ_01_vio
+
+#define LOOKUP01_FOUND BIT5 // dma_rd_flh_succ_01_found	//Jay - IT513XX_20240823_pw123 <<++>>
+#define LOOKUP01_VIO BIT4 // dma_rd_flh_succ_01_vio		//Jay - IT513XX_20240823_pw123 <<++>>
 //----------------------------------------------------------------------------
 #define LOOKUP01_OFS1_M1KCMPSTS   BIT(7)  /*(R/WC) M1K-READ check Equivalence Status */
 #define LOOKUP01_OFS1_M1KFFSTS    BIT(6)  /*(R/WC) M1K-READ Check FFh */
@@ -653,10 +656,10 @@ enum _SMFI_M1KFLHCTRL8_RWICFG_enum
 #define M1K_HP_PROG_DATA ECReg(EC_Register_Base_Address + 0x10E4) // M1K-HP-PROG Data
 
 /* Resume Timer Upper Bound */
-#define RSM_TMR_UB ECReg(EC_Register_Base_Address + 0x10BA)
+#define M1KRSM_TIMER_UB ECReg(EC_Register_Base_Address + 0x10BA)
 
 /* Suspend Timer Upper Bound */
-#define SUS_TMR_UB ECReg(EC_Register_Base_Address + 0x10BB)
+#define M1KSUS_TIMER_UB ECReg(EC_Register_Base_Address + 0x10BB)
 
 /* 16-Byte Signature Address Byte 2  */
 #define X16BSIGADR2 ECReg(EC_Register_Base_Address + 0x10B1)

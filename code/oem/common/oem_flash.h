@@ -15,6 +15,13 @@
 #define FlashBIOS               0x00
 #define UpdateESCD              0x01
 
+typedef struct InitProtectEflashReg
+{
+	UINT8    index;
+	UINT8    value;
+} sInitProtectEflashReg;
+
+
 extern void RamProgram(UINT8 useport, UINT8 ESCD);
 extern void RamCode(UINT8 with_timeout);
 extern void RamCodeWithTimeOut(void);
@@ -39,4 +46,5 @@ extern void Check_BbkUnLock(void);
 
 extern UINT8 Oem_ReadTopSwapSpi(UINT32 addr, UINT16 size);
 extern void Hook_Before_FlashECCode(void);
+extern void eRPMC_Protect_Eflash_Area(void);
 #endif

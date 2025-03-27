@@ -43,17 +43,9 @@ void OEM_BOOTBLOCK bbk_main(void)
 	BBK_InitGPIO();
 	BBK_InitTimers();
 #ifdef BBK_CHECKSUM_SUPPORT
-	//  BBK_CacheDma(0,BBK_CalculateWordCheckSum);
-	//  //Last 1 K is Protect Area
-	//  //From Normal Main(0x2000) to End(0x1F7FD),Compare with 0x1F7FE,0x1F7FF
-	//BBK_CacheDma(0,BBK_CalculateChkSumbyIndirect);
 	BBK_Direct_Map_Core_Flash1();
 
-	//#if (EC_CODE_SIZE == EC_128KB)
-	//	if (BBK_CalculateChkSumbyIndirect(0x2000,0x1F7FD,0x1F7FE,0x1F7FF)!=0x0000)
-	//#else
 	if (BBK_CalculateChkSumbyIndirect(0x2000,0x3EFFD,0x3EFFE,0x3EFFF)!=0x0000)
-		//#endif
 	{
 		BBK_DisableCacheDma();
 		BBK_CheckSumFailProcess();
@@ -353,6 +345,9 @@ const OEM_BOOTBLOCK_RODATA UINT8 ProtectEflash_TBL[]=
 };
 
 
+
+#ifdef EC_INDIRECT_FOLLOW
+
 //----------------------------------------------------------------------------
 // The function of protect eflash
 //----------------------------------------------------------------------------
@@ -361,10 +356,28 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 	BYTE i,NeedWrite = 0;
 	BYTE idx = 0;
 	BYTE erase_cmd = SPICmd_Erase1KByte;
+	BYTE target_addr = 0x03;
 
 	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
 	{
 		erase_cmd = SPICmd_Erase4KByte;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		target_addr = 0x3;
+	}
+	else if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_512K)
+	{
+		target_addr = 0x7;
+	}
+	else if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_1MK)
+	{
+		target_addr = 0xf;
+	}
+	else
+	{
+		return;
 	}
 
 	SPIID = 0x33;
@@ -373,7 +386,7 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 	//#if (EC_CODE_SIZE == EC_128KB)
 	//	SPIAddrCycle[0] = 0x01;
 	//#else
-	SPIAddrCycle[0] = 0x03;
+	SPIAddrCycle[0] = target_addr;
 	//#endif
 	SPIAddrCycle[1] = 0xFF;
 	SPIAddrCycle[2] = 0x00;
@@ -408,7 +421,7 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 		//#if (EC_CODE_SIZE == EC_128KB)
 		//		SPIAddrCycle[0] = 0x01;
 		//#else
-		SPIAddrCycle[0] = 0x03;
+		SPIAddrCycle[0] = target_addr;
 
 		//#endif
 		if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
@@ -431,7 +444,7 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 		//#if (EC_CODE_SIZE == EC_128KB)
 		//		SPIAddrCycle[0] = 0x01;
 		//#else
-		SPIAddrCycle[0] = 0x03;
+		SPIAddrCycle[0] = target_addr;
 		//#endif
 		SPIAddrCycle[1] = 0xFF;
 		SPIAddrCycle[2] = 0x00;
@@ -452,10 +465,66 @@ void OEM_BOOTBLOCK Protect_Eflash_Area(void)
 	}
 }
 
+#else
+//----------------------------------------------------------------------------
+// The function of protect eflash
+//----------------------------------------------------------------------------
+void OEM_BOOTBLOCK Protect_Eflash_Area(void)
+{
+	BYTE i,NeedWrite = 0;
+	BYTE idx = 0;
+	BYTE erase_cmd = SPICmd_Erase1KByte;
+	DWORD target_addr = 0x3ff00;
 
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)>CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		erase_cmd = SPICmd_Erase4KByte;
+	}
+
+	if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_256K)
+	{
+		target_addr = 0x3ff00;
+	}
+	else if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_512K)
+	{
+		target_addr = 0x7ff00;
+	}
+	else if ((FLHCTRL5R&FLHCTRL5R_FS_Mask)==CnstFLHCTRL5R_EFlash_Size_1MK)
+	{
+		target_addr = 0xfff00;
+	}
+	else
+	{
+		return;
+	}
+
+	BBK_M1K_READ(DIR_EFLH, target_addr, (DWORD)SPIBuffer, 256);
+
+	for (i=0 ; i<(sizeof(ProtectEflash_TBL)/2); i++)
+	{
+		idx = ProtectEflash_TBL[i*2];
+
+		if (SPIBuffer[idx] != ProtectEflash_TBL[i*2+1])
+		{
+			NeedWrite = 1;
+			SPIBuffer[idx] = ProtectEflash_TBL[i*2+1];
+		}
+	}
+
+	if (NeedWrite)
+	{
+		BBK_M1K_ERASE(DIR_EFLH, (DWORD)target_addr,0);
+		BBK_M1K_PROG(DIR_EFLH, (DWORD)SPIBuffer, (target_addr), 256);
+		SET_MASK(HINSTC1,SCECB);    // Rescan 16 byte signature
+		SET_MASK(FLHCTRL3R,BIT7);
+	}
+}
+
+#endif
 
 
 #endif
+
 
 
 

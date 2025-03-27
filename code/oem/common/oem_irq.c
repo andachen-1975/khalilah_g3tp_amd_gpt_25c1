@@ -1733,7 +1733,11 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	ISR7 = Int_ET2Intr;					/* Write to clear external timer 2 interrupt */
 
 	/* Exit if time is being set via ECRAM commands */
-	if (IS_MASK_SET(u8PsTime_Status, PS_DisableTimeOfDay))
+	if (IS_MASK_SET(u8PsTime_Status, PS_DisableTimeOfDay)
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+			&& IS_MASK_CLEAR(u8BIOS_Rtc_Ctrl,RTC_Start)
+#endif
+	   )
 	{
 		SET_MASK(IER7, Int_ET2Intr);	/* Enable external timer 2 interrupt */
 		return;
@@ -1743,17 +1747,67 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	{
 		u8PsTime_Second++;				/* 1 sec time */
 		GetPeakShiftState();
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+		if (u8BIOS_Rtc_Counter && IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Start))
+		{
+			u8BIOS_Rtc_Counter--;
+
+			if (!u8BIOS_Rtc_Counter)
+			{
+				SET_MASK(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On);
+				DeepSleepWakeUpIRQ = 1;
+			}
+		}
+
+#endif
 	}
 	else
 	{
 		if (u8RTC_TimeBase_Changed == 0x00)
 		{
 			u8PsTime_Second += 30;		/* 30 sec time */
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+			if (u8BIOS_Rtc_Counter && IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Start))
+			{
+				if (u8BIOS_Rtc_Counter>=30)
+				{
+					u8BIOS_Rtc_Counter-=30;
+				}
+				else
+				{
+					u8BIOS_Rtc_Counter--;
+					u8BIOS_Rtc_Counter = 0;
+				}
+
+				if (!u8BIOS_Rtc_Counter)
+				{
+					SET_MASK(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On);
+					DeepSleepWakeUpIRQ = 1;
+				}
+			}
+
+#endif
 		}
 		else
 		{
 			u8RTC_TimeBase_Changed = 0x00;
 			u8PsTime_Second++;			/* 1 sec time */
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+			if (u8BIOS_Rtc_Counter && IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Start))
+			{
+				u8BIOS_Rtc_Counter--;
+
+				if (!u8BIOS_Rtc_Counter)
+				{
+					SET_MASK(u8BIOS_Rtc_Ctrl,RTC_Auto_Power_On);
+					DeepSleepWakeUpIRQ = 1;
+				}
+			}
+
+#endif
 		}
 	}
 
@@ -1792,6 +1846,14 @@ void ISR_CODE_OEM Hook_IRQ_INT58_ET2(void)
 	}
 
 #endif /* (HP_CONNECTEDSTANDBY) */
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+
+	if (u8BIOS_Rtc_Counter&&(u8BIOS_Rtc_Counter<30) && IS_MASK_SET(u8BIOS_Rtc_Ctrl,RTC_Start))
+	{
+		i = 1;
+	}
+
+#endif
 
 	if (i)
 	{
@@ -3325,6 +3387,62 @@ void ISR_CODE_OEM Hook_IRQ_INT152_PECI(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT153_eSPI(void)
 {
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+
+	//Jay - IT513XX_20240823_pw123 <<++
+	if (ESPCTRL0 & PUT_PC_STATUS)								// put pc status
+	{
+		ESPCTRL0 = PUT_PC_STATUS;
+	}
+
+	// #define flash_access_channel_enable_deassert    BIT7
+	// #define oob_message_channel_enable_deassert	   BIT6
+	// #define vw_channel_enable_deassert			   BIT5
+	// #define peripheral_channel_enable_deassert	   BIT4
+	// #define flash_access_channel_enable_assert	   BIT3
+	// #define oob_emssage_channel_enable_assert	   BIT2
+	// #define vw_channel_enable_assert 			   BIT1
+	// #define peripheral_channel_enable_assert 	   BIT0
+	if (ESGCTRL0 & 0xFF)
+	{
+		ESGCTRL0 = 0xFF;
+	}
+
+	if (ESUCTRL0 & (Upstream_Channe_Disable|Upstream_Done))
+	{
+		ESUCTRL0 = (Upstream_Channe_Disable|Upstream_Done);
+	}
+
+	// if (ESOCTRL0 & PUT_OOB_STATUS)				// put oob status
+	// {
+	//	F_Service_OOB = 1;
+	//	if ((PUT_OOB_DATA[0] == eRPMC_Dest_EC)
+	//		&&(PUT_OOB_DATA[1] == eRPMC_MCTP_SMB_CMD)
+	//		&&(PUT_OOB_DATA[3] == eRPMC_Src_PCH))
+	//	{
+	//		eSPI_PUT_OOB_Length = 0;
+	//		do{
+	//			eSPI_OOB_Data[eSPI_PUT_OOB_Length] = PUT_OOB_DATA[eSPI_PUT_OOB_Length];
+	//			eSPI_PUT_OOB_Length++;
+	//		}while((eSPI_PUT_OOB_Length<=ESOCTRL4) && (eSPI_PUT_OOB_Length<=sizeof(eSPI_OOB_Data)));
+	//	}
+	//	else if((PUT_OOB_DATA[0] == PECI_Dest_EC)
+	//		&&(PUT_OOB_DATA[1] == PECI_MCTP_SMB_CMD)
+	//		&&(PUT_OOB_DATA[3] == PECI_Src_PCH))
+	//	{
+	//		eSPI_PUT_OOB_Length_1 = 0;
+	//		do
+	//		{
+	//			PECIReadBuffer[eSPI_PUT_OOB_Length_1] = PUT_OOB_DATA[5+eSPI_PUT_OOB_Length_1];
+	//			eSPI_PUT_OOB_Length_1++;
+	//		} while (((eSPI_PUT_OOB_Length_1+5)<=ESOCTRL4) && ((eSPI_PUT_OOB_Length_1+5)<=sizeof(PECIReadBuffer)) );
+	//	}
+	//	ESOCTRL0 = PUT_OOB_STATUS;
+	// }
+	check_erpmc_oob_commands();
+#endif
+	SET_MASK(IER19, Int_eSPI);
+	//Jay - IT513XX_20240823_pw123 ++>>
 }
 
 /**

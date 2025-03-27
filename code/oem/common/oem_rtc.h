@@ -43,4 +43,9 @@ extern void ClearBRAM(void);
 	extern void LPMRTC_TimerSet(UINT8 Command);
 #endif //EC_LPM_RTC_TIMER_SUPPORT
 
+#ifdef SUPPORT_RTC_WAKEUP_BY_EC
+	void BiosRtcWakeInit(void);
+	void BiosRtcRuntimeCheck(void);
+	#define RTCRamDebug(x)   RamDebug(x)
+#endif
 #endif

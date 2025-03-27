@@ -2633,6 +2633,7 @@ void ISR_CODE IRQ_INT152_PECI(void)
  */
 void ISR_CODE IRQ_INT153_eSPI(void)
 {
+	CLEAR_MASK(IER19, Int_eSPI);
 	ISR19 = Int_eSPI;
 	Hook_IRQ_INT153_eSPI();
 }

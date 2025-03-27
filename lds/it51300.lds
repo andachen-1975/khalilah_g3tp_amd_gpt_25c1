@@ -45,8 +45,12 @@ MEMORY
 	/* -------------------------------------------------------------*/
 	/* for 256k e-flash                                             */
 	/* -------------------------------------------------------------*/     
-	   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	   /* reserve 4K size for special used */
-     ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
+	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	   reserve 4K size for special used */
+  /* ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       check sum + 4k rom log */
+
+			ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3A400	   		/* reserve 4K size for special used */
+     	ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003D000, LENGTH = 0x1FFC
+     	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
 
   /* -------------------------------------------------------------*/
   /* 0x000800000 ~ 0x0008001FF, 512 bytes for CORE feature        */
@@ -62,10 +66,14 @@ MEMORY
   /* DLM_BASE   (ARW)       : ORIGIN = 0x000801800, LENGTH = 2k   */
 	
   /*-------------------------------------------------------------*/
-  /* 0x000800000 ~ 0x000801FFF, 8192 bytes for CORE and OEM      */ 
-  /* 0x000802000 ~ 0x0008027FF, M1k Buffer                       */ 
+  /* 0x000800000 ~ 0x000801FFF, OEM                              */ 
+  /* 0x000802000 ~ 0x0008024FF, OEM                              */ 
+  /* 0x000802500 ~ 0x0008027FF, PECI/OOB/ERPMC reserved          */ 
   /* 0x000802800 ~            , 2048 bytes for linker            */ 
-  /* 0x000803000 ~            ,Stack area : start point          */                  	
+  /* 0x000803000 ~            ,                                  */   
+  /* 0x000805C00              ,Stack area : start point          */
+  /* 0x000806000 ~ 0x0008063ff, M1K_Buffer                       */
+  /* 0x000806400 ~ 0x0008067ff, SHA_BUFFER                       */                 	
   /*-------------------------------------------------------------*/	
 	DLM_BASE   (ARW)          : ORIGIN = 0x000802800, LENGTH = 2k
 }
@@ -219,6 +227,16 @@ SECTIONS
 		KEEP(*(._code_checksum))
 	} > ILM_BASE_CHKSUM
 	
+	._oem_richtek_data ORIGIN(ILM_BASE_RICHTEK_TEXT) :
+	{
+   		FILL(0xFFFFFFFF);
+   		. = ORIGIN(ILM_BASE_RICHTEK_TEXT) + LENGTH(ILM_BASE_RICHTEK_TEXT) - 4;
+   		BYTE(0xDD)
+    		BYTE(0xEE)
+    		BYTE(0xAA)
+   		BYTE(0xDD)
+	} > ILM_BASE_RICHTEK_TEXT
+
 	/* -----------------------------------------------*/
 	/* -----------------------------------------------*/
 	.rodata :
@@ -291,7 +309,7 @@ SECTIONS
 	/* -----------------------------------------------*/
 	/* Symbol Address                                */
 	/* -----------------------------------------------*/
-	PROVIDE (_stack_ec = 0x000804000);
+	PROVIDE (_stack_ec = 0x000805C00);
 	PROVIDE (_SDA_BASE_ = 0x000800000);     
 	PROVIDE (_FP_BASE_  = 0x000800000);
 
@@ -299,7 +317,7 @@ SECTIONS
 	/* For init. clear sram                           */
 	/* -----------------------------------------------*/
 	PROVIDE (__DLM_BASE_ADDR = 0x000800000);	
-	PROVIDE (__DLM_SIZE = 0x00003000);
+	PROVIDE (__DLM_SIZE = 0x00008000);
 
 }
 
