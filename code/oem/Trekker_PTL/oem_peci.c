@@ -2469,57 +2469,13 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 
 	switch (u8Board_Id)
 	{
-	case RPL_CPU_RTK_PD_DIS:
-	case RPL_CPU_CC_LOGIC_DIS:
-		// RPL-U 15W DIS
+	case PTL_H_UMA:
+	case PTL_H_DIS:
+		// PTL 15W
 		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
 		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
 		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
 		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
-		break;
-
-	case RPL_CPU_RTK_PD_UMA:
-	case RPL_CPU_CC_LOGIC_UMA:
-
-		/* RPL-U/RPL-P/RPL-H UMA */
-		switch (u8CPU_ID)
-		{
-		case RPL_H : /* RPL-H45W UMA*/
-		case RPL_P : /* RPL-H428 UMA*/
-			// RPL-P 28W UMA
-			u16PL1_HiLimit_Watt = DPL1_RPL_28W_Max;
-			u16PL1_LoLimit_Watt = DPL1_RPL_28W_Min;
-			u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_28W;
-			u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_28W;
-			break;
-
-		default:
-			// RPL-U 15W UMA
-			u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-			u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-			u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-			u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
-			break;
-		};
-
-		break;
-
-	case ADLN_CPU_6W_RTK_PD_UMA:
-	case ADLN_CPU_6W_CC_LOGIC_UMA:
-		// ADL-N 6W
-		u16PL1_HiLimit_Watt = DPL1_ADL_6W_Max;
-		u16PL1_LoLimit_Watt = DPL1_ADL_6W_Min;
-		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_ADL_6W;
-		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_ADL_6W;
-		break;
-
-	case ADLN_CPU_15W_RTK_PD_UMA:
-	case ADLN_CPU_15W_CC_LOGIC_UMA:
-		// ADL-N 15W
-		u16PL1_HiLimit_Watt = DPL1_ADL_15W_Max;
-		u16PL1_LoLimit_Watt = DPL1_ADL_15W_Min;
-		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_ADL_15W;
-		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_ADL_15W;
 		break;
 
 	default:

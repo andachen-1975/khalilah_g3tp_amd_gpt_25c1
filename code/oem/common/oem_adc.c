@@ -528,7 +528,7 @@ void init_HW_VC_factory_mode(void)
 {
 	/* define 102C to assert alarm */
 	/* 3V x Data/1023 = 1.11V, Data = 379 =0x17Bh */
-	ConfigHwVc(0x00C8);
+	ConfigHwVc(0x0092);
 }
 
 /*
