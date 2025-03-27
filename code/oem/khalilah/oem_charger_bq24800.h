@@ -323,7 +323,11 @@
 
 	#define BQ24800_0x3C_Setting_PD_65W		0x0A54
 	#define BQ24800_0x3C_Setting_PD_90W		0x4A54
-	#define BQ24800_0x3C_Setting_PD_100W	0x4A54
+	#if (PROJECT_PLATFORM == OMEN_G3V)
+		#define BQ24800_0x3C_Setting_PD_100W	0x0A54
+	#else
+		#define BQ24800_0x3C_Setting_PD_100W	0x4A54
+	#endif
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
