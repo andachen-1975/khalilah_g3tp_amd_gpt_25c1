@@ -783,6 +783,9 @@ void ProcessSystemErrorLED(void)		// [CHECKED]
 		{
 			if (u8SYS_ERR_LED_Time != 0x00)
 			{
+				RamDebug(0xDD);
+				RamDebug(u8SYS_ERR_LED);
+
 				switch (u8SYS_ERR_LED_Step)
 				{
 				case high_nible_on:
