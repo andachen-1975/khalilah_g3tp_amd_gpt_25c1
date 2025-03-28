@@ -2471,12 +2471,8 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 			{
 				if (pd_battery_delay_count == 0)
 				{
-					RamDebug(0xA0);
-
 					if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 					{
-						RamDebug(0xA1);
-
 						switch (u8SUITABLE_ADAPTER_ID)
 						{
 						case (ADP_BARL_230W):
@@ -2514,14 +2510,19 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 							 && IS_MASK_SET(asPDDataS[portnum].Status1, PdCurContract))
 					{
 						status = typec_battery_charging_status_normal_charging;
-						RamDebug(0xA2);
 					}
 					else if (asPDDataS[portnum].ContractWatt < (65*2))
 					{
 						status = typec_battery_charging_status_not_charging;
-						RamDebug(0xAA);
 					}
 				}
+			}
+		}
+		else
+		{
+			if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
+			{
+				status = typec_battery_charging_status_normal_charging;
 			}
 		}
 	}
@@ -2585,17 +2586,13 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 	if (status != pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus)
 	{
-		RamDebug(0xAB);
-
 		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* add for UCSI */
 		{
-			RamDebug(0xAC);
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			return 1;
 		}
 		else
 		{
-			RamDebug(0xAD);
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
 		}
