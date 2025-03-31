@@ -566,6 +566,7 @@ SPI_Write_256Bytes_common(unsigned char *data_buf, unsigned long ulSPIAddress)
 __attribute__((optimize("O0"))) void CORE_FLASH_CODE
 SPI_Write_256Bytes_aai(unsigned char *data_buf, unsigned long ulSPIAddress)
 {
+#if 0
 	enter_follow_mode();
 	spi_cmd(SPICmd_ReadStatus);
 	spi_wait(SPIStatus_BUSY,0x00);
@@ -598,6 +599,7 @@ SPI_Write_256Bytes_aai(unsigned char *data_buf, unsigned long ulSPIAddress)
 	spi_cmd(SPICmd_ReadStatus); // Read Status Register
 	spi_wait(SPIStatus_BUSY,0x00);
 	exit_follow_mode();
+#endif
 }
 
 
