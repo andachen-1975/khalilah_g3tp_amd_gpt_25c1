@@ -292,6 +292,47 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Get_Min_Sys_Volt      BIT6
 #endif
 
+#ifdef ISL9238
+	#define u8SMBus1_Flag6          ECMEM_U8(OEMRAM2+0x44)
+	#define F_Set_Input_Curr        BIT0
+	#define F_Set_Chg_Volt          BIT1
+	#define F_Set_Chg_Curr	        BIT2
+	//#define F_Set_Prochot_Dbc       BIT3
+	//#define F_Set_Prochot_Dur       BIT4
+	#define F_Set_Opt0              BIT4
+	#define F_Set_Opt2              BIT5
+	#define F_Set_Opt1              BIT6
+
+	#define u8SMBus1_Flag7          ECMEM_U8(OEMRAM2+0x45)
+	#define F_Set_AC_Prochot        BIT0
+	#define F_Set_DC_Prochot        BIT1
+	#define F_Set_Opt3              BIT2
+	#define F_Set_Opt4              BIT3
+	#define F_Set_Opt7              BIT4
+	#define F_Set_ACok              BIT5
+	#define F_Set_Min_Sys_Volt      BIT6
+
+	#define u8SMBus1_Flag8          ECMEM_U8(OEMRAM2+0x46)
+	#define F_Get_Input_Curr		BIT0
+	#define F_Get_Chg_Volt         	BIT1
+	#define F_Get_Chg_Curr			BIT2
+	//#define F_Get_Prochot_Dbc       BIT3
+	//#define F_Get_Prochot_Dur       BIT4
+	#define F_Get_Opt0              BIT4
+	#define F_Get_Opt2              BIT5
+	#define F_Get_Opt1              BIT6
+
+
+	#define u8SMBus1_Flag9			ECMEM_U8(OEMRAM2+0x47)
+	#define F_Get_AC_Prochot        BIT0
+	#define F_Get_DC_Prochot        BIT1
+	#define F_Get_Opt3              BIT2
+	#define F_Get_Opt4              BIT3
+	#define F_Get_Opt7              BIT4
+	#define F_Get_ACok              BIT5
+	#define F_Get_Min_Sys_Volt      BIT6
+#endif
+
 #ifdef BQ25728
 	#define u8SMBus1_Flag6          	ECMEM_U8(OEMRAM2+0x44)
 	#define F_Set_Input_Curr        	BIT0
@@ -594,6 +635,22 @@ typedef struct _SCI_EVT_BUF
 	/* Free 0x02DA ~ 0x02DF */
 #endif
 
+#ifdef ISL9238
+	/* Free 0x02C0 ~ 0x02C3 */
+	#define u16SBC_Control0         ECMEM_U16(OEMRAM2+0xC4)		/* 0x39 */
+	#define u16SBC_Info_Reg  		ECMEM_U16(OEMRAM2+0xC6)		/* 0x3A */
+	#define u16SBC_Control1         ECMEM_U16(OEMRAM2+0xC8)		/* 0x3C */
+	#define u16SBC_Control2         ECMEM_U16(OEMRAM2+0xCA)     /* 0x3D */
+	#define u16SBC_Min_Chg_Volt  	ECMEM_U16(OEMRAM2+0xCC)		/* 0x3E */
+	#define u16SBC_AC_Prochot       ECMEM_U16(OEMRAM2+0xCE)     /* 0x47 */
+	#define u16SBC_DC_Prochot       ECMEM_U16(OEMRAM2+0xD0)		/* 0x48 */
+	#define u16SBC_Control3         ECMEM_U16(OEMRAM2+0xD2)		/* 0x4C */
+	#define u16SBC_Control4         ECMEM_U16(OEMRAM2+0xD4)     /* 0x4E */
+	#define u16SBC_Control7  		ECMEM_U16(OEMRAM2+0xD6)		/* 0x38 */
+	#define u16SBC_ACOK       		ECMEM_U16(OEMRAM2+0xD8)     /* 0x40 */
+	/* Free 0x02DA ~ 0x02DF */
+#endif
+
 #ifdef BQ25728
 	#define u16SBC_CHG_OPTION0      ECMEM_U16(OEMRAM2+0xC0)		/* 0x12 */
 	#define u16SBC_CHG_OPTION1      ECMEM_U16(OEMRAM2+0xC2)		/* 0x30 */
@@ -639,6 +696,21 @@ typedef struct _SCI_EVT_BUF
 #define u16SBC_R_Charge_Voltage     ECMEM_U16(OEMRAM2+0xE4)		/* 0x15 */
 
 #ifdef ISL9241
+	#define u16SBC_R_Control0		ECMEM_U16(OEMRAM2+0xE6)
+	#define u16SBC_R_Control1		ECMEM_U16(OEMRAM2+0xE8)
+	#define u16SBC_R_Control2		ECMEM_U16(OEMRAM2+0xEA)
+	#define u16SBC_R_Min_Chg_Volt	ECMEM_U16(OEMRAM2+0xEC)
+	#define u16SBC_R_AC_Prochot		ECMEM_U16(OEMRAM2+0xEE)
+	#define u16SBC_R_DC_Prochot		ECMEM_U16(OEMRAM2+0xF0)
+	#define u16SBC_R_Control3		ECMEM_U16(OEMRAM2+0xF2)		/* 0x4C */
+	#define u16SBC_R_Control4		ECMEM_U16(OEMRAM2+0xF4)     /* 0x4E */
+	/* Free 0x02F6 ~ 0x02F7 */
+	#define u16SBC_R_Control7		ECMEM_U16(OEMRAM2+0xF8)		/* 0x38 */
+	#define u16SBC_R_ACOK			ECMEM_U16(OEMRAM2+0xFA)     /* 0x40 */
+	/* Free 0x02FC ~ 0x02FF */
+#endif
+
+#ifdef ISL9238
 	#define u16SBC_R_Control0		ECMEM_U16(OEMRAM2+0xE6)
 	#define u16SBC_R_Control1		ECMEM_U16(OEMRAM2+0xE8)
 	#define u16SBC_R_Control2		ECMEM_U16(OEMRAM2+0xEA)
