@@ -65,6 +65,8 @@ void pmic_fw_update_check(void)
 	{
 #if CONFIG_RICHTEK_RT3700
 #endif
+#if CONFIG_RICHTEK_RT3645
+#endif
 #if CONFIG_RICHTEK_DEFAULT
 #endif
 	}
@@ -155,6 +157,8 @@ void pmic_Init_to_s0(void)
 	if (u8_PMIC_Device_Type == pmic_ricktek)
 	{
 #if CONFIG_RICHTEK_RT3700
+#endif
+#if CONFIG_RICHTEK_RT3645
 #endif
 #if CONFIG_RICHTEK_DEFAULT
 #endif

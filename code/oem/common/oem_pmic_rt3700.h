@@ -14,6 +14,9 @@
 #ifndef OEM_PMIC_RT3700_H
 #define OEM_PMIC_RT3700_H
 
+#if (PMIC_FW_UPDATE_RICHTEK)
+#if (CONFIG_RICHTEK_RT3700)
+
 #define RT_BYTE						0x01
 #define RT_WORD						0x02
 //	STEP
@@ -109,5 +112,6 @@ extern UINT8 RT_Check_NVM_Status(void);
 extern UINT8 RT_Check_MFR_Status(void);
 extern UINT8 RT_Check_Checksum_and_Ver(void);
 //========================================
-
+#endif
+#endif
 #endif /* OEM_PMIC_MPS_CPU_H */
