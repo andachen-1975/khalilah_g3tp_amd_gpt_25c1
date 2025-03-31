@@ -1276,6 +1276,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #if CONFIG_RICHTEK_RT3700
 	{ RT3700_Update_Function,   0,      0,  },
 #endif
+#if CONFIG_RICHTEK_RT3645
+	{ RT3645_Update_Function,   0,      0,  },
+#endif
 	{ PF_VRON_ON,               0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{ PD_InfoPowerState_S0,     0,      0,  },
