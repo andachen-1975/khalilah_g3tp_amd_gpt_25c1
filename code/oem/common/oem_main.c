@@ -392,6 +392,13 @@ void Hook_Timer10msEventB(void)		// [CHECKED]
 		AmdSystemPowerStateManager();	/* DPLx state update in AMD platform */
 	}
 
+	if (SystemIsS0 || SystemIsS5S0)
+	{
+#ifdef HP_FPS_SUPPORT
+		Monitor_FPR_OS_State();
+#endif
+	}
+
 	/* control TP/TS enable/disable */
 	ECControlTP();
 #if (SUPPORT_SHUTTERCAM)

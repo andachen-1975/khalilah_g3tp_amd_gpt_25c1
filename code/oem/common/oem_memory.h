@@ -1702,7 +1702,18 @@ typedef struct _SYS_AVG_W
  * Thermal Control Variable
  */
 #define u16Fake_VCMP1DAT       		ECMEM_U16(OEMRAM4+0xB8)
-/* Free 0x04BA ~ 0x04BE */
+#ifdef HP_FPS_SUPPORT
+	#define u16FPS_PwrLED_Timeout		ECMEM_U16(OEMRAM4+0xBA)
+	#define u8FPS_Status				ECMEM_U8(OEMRAM4+0xBC)
+	#define FPS_LED_Status     			BIT0		/* 1: PWRLED 100%         0: PWRLES 30%	*/
+	#define FPS_LED_TimeOut    			BIT1		/* 30s timeout							*/
+	#define FPS_LED_Changed    			BIT2		/* 										*/
+	#define u8FPS_PwrBtn_Debounce		ECMEM_U8(OEMRAM4+0xBD)
+	#define FPS_PwrBtn_Debounce1s		10
+	#define u8FPS_OSstate_Debounce		ECMEM_U8(OEMRAM4+0xBE)
+#else
+	/* Free 0x04BA ~ 0x04BE */
+#endif
 #define	u8Thermal_Flag    	        ECMEM_U8(OEMRAM4+0xBF)	/* (app) Thermal Flag */
 #define IRSensorInitOK              BIT0
 #define ReadCPUError                BIT1

@@ -485,7 +485,10 @@
 
 #define nVidia_PPAB_Support 		TRUE
 #define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
-
+/*
+ * HP Finger Print Scan
+ */
+#define HP_FPS_SUPPORT				TRUE    // FALSE   // HJ001 check later True : Support HP Finger Print Scan (FPS) function.
 
 //-----------------------------------------------------------------------------
 // Fan & Thermal
