@@ -564,7 +564,7 @@ void PM2_Cmd_64(void)     // check cmd TBT FW update
 			PD_state = (PD_state|0x0B);	//Busy
 		}
 	}
-	
+
 	if (IS_MASK_SET(RetimerFWUpdateStatus, TBT_updateBBR_Sta))
 	{
 		PM2DO = SET_MASK(PD_state, 0x20);	// send BBR start cmd success. mean enter BBR mode
@@ -2145,10 +2145,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 	case 0x63:
 		PM2_Cmd_63();
 		break;
-		
+
 	case 0x64:
 		PM2_Cmd_64();
-		break;	
+		break;
 #endif
 
 	case 0x70:

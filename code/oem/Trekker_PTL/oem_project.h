@@ -866,13 +866,14 @@
  */
 
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	#define	ISL9241
+	#define	ISL9238
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 
 	#define SUP_CV_NOT_ZERO
 #else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
-	#define	BQ25728
+	//#define	BQ25728
+	#define	ISL9238
 	#define SUP_WA_LEARN_MODE
 	//#define SUP_WA_LEARN_DEBUG
 

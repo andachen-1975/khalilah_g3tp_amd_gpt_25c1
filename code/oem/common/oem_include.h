@@ -62,6 +62,7 @@
 #include "oem_charger_isl95522.h"
 #include "oem_charger_bq25728.h"
 #include "oem_charger_isl9241.h"
+#include "oem_charger_isl9238.h"
 #include "oem_csmode.h"
 #include "oem_peakshift.h"
 #include "oem_checksum.h"

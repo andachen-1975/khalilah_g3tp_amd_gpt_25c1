@@ -129,6 +129,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_peakshift.o\
 	$(OBJ_PATH)/oem_charger.o\
 	$(OBJ_PATH)/oem_charger_isl9241.o\
+	$(OBJ_PATH)/oem_charger_isl9238.o\
 	$(OBJ_PATH)/oem_charger_isl95522.o\
 	$(OBJ_PATH)/oem_charger_bq24800.o\
 	$(OBJ_PATH)/oem_charger_bq25728.o\
