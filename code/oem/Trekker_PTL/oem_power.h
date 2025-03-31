@@ -206,6 +206,9 @@ extern void Oem_TriggerS3S0(void);
 extern void Oem_TriggerS5S0(void);
 extern void MonitorHWPG(void);
 extern void Monitor_IMVP_PWRGD(void);
+#ifdef HP_FPS_SUPPORT
+	extern void Monitor_FPR_OS_State(void);
+#endif
 extern void CheckACINPowerOn(void);
 extern void Hook_LPCRST(void);
 extern void SystemStateManager(void);

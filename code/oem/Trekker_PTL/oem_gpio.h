@@ -324,7 +324,7 @@
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
-#define PORTB5_CTRL     OUTPUT          /* SLP_SUS_ON(RPL)		*/
+#define PORTB5_CTRL     OUTPUT          /* FPR_OS_STATE		*/
 #define PORTB6_CTRL     OUTPUT          /* H_PROCHOT#_EC		*/
 //#define PORTB7_CTRL   INPUT           /* N/A (No use on ITE5570/ITE5571/ITE5120/51366)	*/
 
@@ -694,6 +694,9 @@
 #define P_5VSTB_OFF()			GPCRE6=INPUT;      			/* 5VSTB_RST_EC */
 
 #define IS_5VSTB_PG_HI()		 IS_MASK_SET(GPDRF,BIT(1))   /* 5VSTB_PG is HI 	*/
+
+#define FPR_OS_STATE_ON()       SET_MASK(GPDRB,BIT(5))  // FPR_OS_STATE (aka FPR_OS_STATE and PD# of audio)
+#define FPR_OS_STATE_OFF()      CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
 
 //-----------------------------------------------------------------------------
 // DGPU

@@ -659,6 +659,10 @@ UINT8 PF_MainOffGPIO(void)
 UINT8 PF_MAINON_OFF(void)
 {
 	MAINON_OFF();
+#ifdef HP_FPS_SUPPORT
+	DelayXms(20);
+	FPR_OS_STATE_OFF();
+#endif
 	LTE_POWER_OFF();
 	KB_LED_PWR_OFF();
 #if HP_PLN_SUPPORT
@@ -1013,6 +1017,10 @@ UINT8 PF_EN_5V_DDR_OFF(void)
 
 UINT8 PF_RVCC_ON(void)
 {
+#ifdef HP_FPS_SUPPORT
+	u8FPS_OSstate_Debounce = 50;	/* Time base: 10ms */
+#endif
+
 	if (!Read_S5_ON())
 	{
 #if (ESPI_INTERFACE_SUPPORT)
@@ -3333,7 +3341,21 @@ void MonitorHWPG(void)
 void Monitor_IMVP_PWRGD(void)
 {
 }
+#ifdef HP_FPS_SUPPORT
+void Monitor_FPR_OS_State(void)
+{
+	if (u8FPS_OSstate_Debounce)
+	{
+		u8FPS_OSstate_Debounce--;
 
+		if (!u8FPS_OSstate_Debounce)
+		{
+			//MAINON_ON();	// Aka FPR_OS_STATE
+			FPR_OS_STATE_ON();
+		}
+	}
+}
+#endif
 /*
  * EC auto power on function
  */
