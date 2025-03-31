@@ -46,11 +46,7 @@
 #define Read_AD_TYPE()				u16Fix_Avg_ADC1		/* (ADC1) AD_TYPE			*/
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
 
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)										// ISL9241
-	#define Read_BAT_I()				u16Fix_Avg_ADC7 	/* (ADC3) BSYS_I				*/
-#else 	//(PROJECT_PLATFORM == ENVY_PTL_UMA)
-	#define Read_BAT_I()				u16Fix_Avg_ADC3 	/* (ADC3) BAT_I				*/
-#endif
+#define Read_BAT_I()				u16Fix_Avg_ADC7 	/* (ADC3) BSYS_I				*/
 
 #define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC4		/* (ADC4) TM_ADC4			*/
 #define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5		/* (ADC5) TM_ADC5			*/
