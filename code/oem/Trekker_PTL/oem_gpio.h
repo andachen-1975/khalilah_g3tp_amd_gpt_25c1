@@ -512,7 +512,7 @@
 #define PORTI0_CTRL     OUTPUT          /* (ADC0) KB_LED_EN		*/
 #define PORTI1_CTRL     ALT             /* (ADC1) EC Board ID 2	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
-#define PORTI3_CTRL     ALT             /* (ADC3) BAT_I			*/
+#define PORTI3_CTRL     INPUT           /*  RSVD (ADC3) BAT_I			*/
 #define PORTI4_CTRL     INPUT           /*  RSVD (ADC4) TM_ADC4 */
 #define PORTI5_CTRL     ALT             /* (ADC5) TM_ADC5		*/
 #define PORTI6_CTRL     ALT             /* (ADC6) TM_ADC6		*/
