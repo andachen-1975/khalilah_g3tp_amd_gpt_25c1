@@ -832,7 +832,7 @@
 #ifdef PMIC_FW_UPDATE_RICHTEK
 	#define CONFIG_RICHTEK_DEFAULT				FALSE
 	#define CONFIG_RICHTEK_RT3700				FALSE
-	#define CONFIG_RICHTEK_RT3645				TRUE
+	#define CONFIG_RICHTEK_RT3645				FALSE
 #endif
 //-----------------------------------------------------------------------------
 // OEM Debug selection
