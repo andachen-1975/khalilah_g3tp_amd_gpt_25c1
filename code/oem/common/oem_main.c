@@ -193,6 +193,9 @@ void DelayTask1ms(void)
  */
 void Hook_Timer5msEvent(void)
 {
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_center();
+#endif
 	/* system S3 touchpad wakeup control */
 	Monitor_S3_WakeSource();
 
@@ -1213,6 +1216,9 @@ void service_OEM_2(void)
  */
 void service_OEM_3(void)
 {
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	service_peci();
+#endif
 }
 
 /*
