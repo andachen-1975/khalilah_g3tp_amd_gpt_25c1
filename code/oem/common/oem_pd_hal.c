@@ -822,6 +822,11 @@ void oem_pd_S3ToS0(void)
 		{
 			Hook_SyncPWRLED_Status(u8_pd_port, HOOK_at_S0);
 		}
+
+		if (pPPM.pUCSI->unCCI.byte[3] || pPPM.pUCSI->unCCI.byte[0])
+		{
+			ucsi_opm_set_alert();
+		}
 	}
 
 #endif

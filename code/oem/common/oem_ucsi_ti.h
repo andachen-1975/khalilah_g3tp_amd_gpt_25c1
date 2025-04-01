@@ -282,7 +282,7 @@ enum _ti_get_alt_mode_no_
 #define PPM_CMD_WAIT(portn)                 ucsi_update_status(portn, IDR_BUSY, 0, PPM_PROCESS_CMD)
 
 // OPM function
-//void ucsi_opm_set_alert(void);
+extern void ucsi_opm_set_alert(void);
 
 // LPM function
 UINT8 ucsi_lpm_get_event(unsigned long int *pEvent);

@@ -1729,7 +1729,12 @@ void Hook_AA_MsUuidF34(void)
 		GpuDynamicBoostEvent();
 #endif
 #if (PLATFORM_ID==AMD_PLATFORM)
-		ECQEvent(Q_UCSI_CMD_COMPLETE, SCIMODE_NORMAL);
+
+		if (pPPM.pUCSI->unCCI.byte[3] || pPPM.pUCSI->unCCI.byte[0])
+		{
+			ucsi_opm_set_alert();
+		}
+
 #endif
 #else
 #ifdef HP_CONNECTEDSTANDBY
