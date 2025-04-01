@@ -833,11 +833,6 @@ void ChargerMethod(void)		// NEED TO CHECK
 				u16SBC_Control1 &= ~(BIT12);					// Learn Mode (BIT12)
 			}
 
-			if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
-			{
-				u16SBC_Control1 |= (BIT12);					// Learn Mode (BIT12)
-			}
-
 #ifdef SUP_WA_LEARN_MODE_2
 
 			if (!Read_ACIN() && (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid)))
