@@ -37,9 +37,6 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
 		{
 			CLEAR_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 			CLEAR_MASK(u8GPU_Prochot_Cause, GPU_AC_TO_DC);
-#if (PROJECT_PLATFORM == OMEN_G3V)
-			u8OCP_DPLX = u8DPLX_MAX;
-#endif
 		}
 	}
 }
@@ -136,6 +133,7 @@ void HookBarrelOutProtection(void)
 	if (SystemIsS0)
 	{
 #if (PROJECT_PLATFORM == OMEN_G3V)
+		u8OCP_DPLX = (u8DPLX_MAX - 1);
 		HeavyLoadAdapterOutProtectMethod();
 #else
 

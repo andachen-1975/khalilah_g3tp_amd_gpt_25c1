@@ -116,8 +116,11 @@ typedef enum
 #define T_SYS_DC_OCP_TSP			250		/* 250 * 5ms = 1.25 sec */
 #define T_SYS_DC_OCP_REL_TSP		1000	/* 1000 * 5ms = 5.0 sec */
 #define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
-#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
-
+#if (PROJECT_PLATFORM == OMEN_G3V)
+	#define T_SYS_DC_OCP_REL		400		/* 200 * 5ms = 1.0 sec */
+#else
+	#define T_SYS_DC_OCP_REL		200		/* 200 * 5ms = 1.0 sec */
+#endif
 /*
  * The project define of u8PMIC_MPS_Id
  */

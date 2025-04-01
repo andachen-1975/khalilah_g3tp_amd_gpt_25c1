@@ -363,9 +363,13 @@
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
 	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 
-	#define BQ24800_0x3D_Setting_4S1P	0x2D2B
-	#define BQ24800_0x3D_Setting_3S2P	0x352B
-
+	#if (PROJECT_PLATFORM == OMEN_G3V)
+		#define BQ24800_0x3D_Setting_4S1P	0x2E2B
+		#define BQ24800_0x3D_Setting_3S2P	0x3A2B
+	#else
+		#define BQ24800_0x3D_Setting_4S1P	0x2D2B
+		#define BQ24800_0x3D_Setting_3S2P	0x352B
+	#endif
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
 	* b[6:0] PROCHOT Profile Enable -

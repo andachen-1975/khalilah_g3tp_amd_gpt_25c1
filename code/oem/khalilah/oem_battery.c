@@ -963,7 +963,7 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 
 	switch (u8PMIC_MPS_Id)
 	{
-	case 1 : /* G3TP with NV TSP function*/
+	case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
 		break;
 
 	default : /* w/o NV TSP function */
@@ -986,6 +986,8 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 				break;
 
 			default:
+
+				//#if (PROJECT_PLATFORM != OMEN_G3V)
 				if (u8BAT1_RSOC > 85)
 				{
 					u8SYS_DPLX = 0;
@@ -1002,6 +1004,7 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 					}
 				}
 
+				//#endif
 				break;
 			}
 		}
