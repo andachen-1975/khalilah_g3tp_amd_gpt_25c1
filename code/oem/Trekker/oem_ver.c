@@ -91,15 +91,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7KA";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/24";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/31";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta 1.0 ARL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "94181M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "94191M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "941800";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "941900";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else	//if (PROJECT_PLATFORM == ENVY_RPL_14)
@@ -108,15 +108,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7K";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/24";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/31";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta 1.0 RPL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "93181M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "93191M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "931800";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "931900";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
