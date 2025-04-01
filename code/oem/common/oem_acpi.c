@@ -1728,6 +1728,14 @@ void Hook_AA_MsUuidF34(void)
 #if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
 #endif
+#if (PLATFORM_ID==AMD_PLATFORM)
+
+		if (pPPM.pUCSI->unCCI.byte[3] || pPPM.pUCSI->unCCI.byte[0])
+		{
+			ucsi_opm_set_alert();
+		}
+
+#endif
 #else
 #ifdef HP_CONNECTEDSTANDBY
 

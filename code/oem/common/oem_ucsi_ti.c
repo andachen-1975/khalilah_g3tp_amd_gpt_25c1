@@ -75,7 +75,7 @@ static void WigglePin(UINT8 Event_type, UINT8 Event_No)		// [CHECKED]
  * Note:
  *   n/a
  */
-static void ucsi_opm_set_alert(void)		// [CHECKED]
+void ucsi_opm_set_alert(void)		// [CHECKED]
 {
 	WigglePin(SCIMODE_FORCE, Q_UCSI_CMD_COMPLETE);
 }
@@ -2585,9 +2585,13 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 	if (status != pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus)
 	{
-		RamDebug(0xAB);
+#if (PLATFORM_ID == AMD_PLATFORM)
 
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole) 	/* add for UCSI */
+				|| IS_MASK_SET(u8POWER_FLAG1, adapter_in))				/* Barrel adapter */
+#else
 		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* add for UCSI */
+#endif
 		{
 			RamDebug(0xAC);
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
