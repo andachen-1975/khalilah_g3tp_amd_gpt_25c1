@@ -878,7 +878,8 @@
 #else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
 	//#define	BQ25728
 	#define	ISL9238
-	#define SUP_WA_LEARN_MODE
+	//#define SUP_WA_LEARN_MODE
+	#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
 
 	//#define SUP_PROT_NVDC
