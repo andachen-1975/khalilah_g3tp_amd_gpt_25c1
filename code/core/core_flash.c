@@ -973,7 +973,8 @@ void Do_SPI_Write_Byte(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	EnableAllInterrupt();               // Enable all interrupt
 #else
 	//	DisableAllInterrupt();              // Disable all interrupt
-	M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,1);
+	//M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,1);
+	M1K_PROG_HDL(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,1);
 	//	EnableAllInterrupt();               // Enable all interrupt
 #endif
 }
@@ -1011,7 +1012,8 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	EnableAllInterrupt();               // Enable all interrupt
 #else
 	//	DisableAllInterrupt();              // Disable all interrupt
-	M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,256);
+	//M1K_PROG(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,256);
+	M1K_PROG_HDL(M1K_path_dir(),(DWORD)DataPointer,ulSPIAddress,256);
 	//	EnableAllInterrupt();               // Enable all interrupt
 #endif
 }
