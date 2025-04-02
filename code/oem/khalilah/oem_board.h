@@ -78,6 +78,12 @@ typedef enum
 #define TIME_LOCAL_HOT_S4			20
 
 /*
+ *
+ */
+#define T_FAN_OVERRIDE_ON_TEMP		82
+#define T_FAN_OVERRIDE_OFF_TEMP		78
+
+/*
  * OST IR Sensor K/D/O/KL values
  */
 #define OST_IR_K_MSB        		0x00	// Modify this value by project
