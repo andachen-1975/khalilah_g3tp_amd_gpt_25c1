@@ -99,9 +99,9 @@ typedef enum
 /*
  * HP battery level setting
  */
-#define HP_Low_battery_level        8
-#define HP_Reserve_battery_level    6
-#define HP_Critical_battery_level   3
+#define HP_Low_battery_level        10
+#define HP_Reserve_battery_level    8
+#define HP_Critical_battery_level   5
 
 #define K_AC_DC_PROCHOT_TIME		10		/* unit is 100ms */
 #define K_AC_DC_PROCHOT_TIME_G3V	20		/* unit is 100ms */
