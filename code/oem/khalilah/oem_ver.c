@@ -66,7 +66,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99141M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99142M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "991400";
 	#endif
