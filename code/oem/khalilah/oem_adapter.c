@@ -113,6 +113,7 @@ void HookPdAdapterInProtection(void)
 	if (SystemIsS0)
 	{
 #if (PROJECT_PLATFORM == OMEN_G3V)
+		u8OCP_DPLX = (u8DPLX_MAX - 1);
 		HeavyLoadAdapterOutProtectMethod();
 #else
 
