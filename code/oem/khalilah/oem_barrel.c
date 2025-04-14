@@ -600,6 +600,14 @@ void ReDetectAdapterID(void)
 					u8ACIn_Delay = 0;
 					EnableConfigSmartCharger();
 					CLEAR_MASK(u8POWER_FLAG2, smart_adp_error);
+#if	(PLATFORM_ID == AMD_PLATFORM)
+
+					if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+					{
+						ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+					}
+
+#endif
 				}
 			}
 			else
