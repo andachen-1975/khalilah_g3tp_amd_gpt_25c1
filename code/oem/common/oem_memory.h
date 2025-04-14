@@ -4004,7 +4004,8 @@ typedef struct _GPU_AVG_Temp_Data
 } U_GPU_AVG_Temp_Data;
 #define uGPU_AVG_Temp_Data      	(*((U_GPU_AVG_Temp_Data *)(OEMRAM11+0xDA)))
 #define GPU_Temp_Buf            	uGPU_AVG_Temp_Data.u8Data_Buf
-/* Free 0x11DE ~ 0x11DF */
+#define GPU_DNotify_Timer			ECMEM_U8(OEMRAM11+0xDE)
+/* Free 0x11DF */
 
 #define u16Throttle_Off_Time		ECMEM_U16(OEMRAM11+0xE0)
 #define	u8Throttle_On_Time			ECMEM_U8(OEMRAM11+0xE2)
