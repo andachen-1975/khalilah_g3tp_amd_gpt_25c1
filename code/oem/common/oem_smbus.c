@@ -1641,9 +1641,19 @@ void SMBusCenterSelection(UINT8 channel)
 void SMBusCenter(void)
 {
 	u8SMBus_Select++;
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/* APU SMU power off when APU enter Z8 state, EC check Z8 state before read
+	   APU temperature and APML protocol. */
+	if ((u8SMBus_Select == SMbusCh2) && ApuEspiSocInZx())
+	{
+		u8SMBus_Select++;
+	}
+
+#endif
 #ifndef SMBUS4_SUPPORT
 
-	if (u8SMBus_Select==SMbusCh4)
+	if (u8SMBus_Select == SMbusCh4)
 	{
 		u8SMBus_Select++;
 	}
@@ -1651,7 +1661,7 @@ void SMBusCenter(void)
 #endif
 #ifndef SMBUS5_SUPPORT
 
-	if (u8SMBus_Select==SMbusCh5)
+	if (u8SMBus_Select == SMbusCh5)
 	{
 		u8SMBus_Select++;
 	}
