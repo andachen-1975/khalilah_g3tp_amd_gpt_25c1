@@ -60,15 +60,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3V";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/10";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/14";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99151M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99161M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9915T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "991600";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
