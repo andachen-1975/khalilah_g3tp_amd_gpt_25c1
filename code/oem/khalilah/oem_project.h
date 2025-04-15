@@ -459,7 +459,7 @@
 #define TEMP_SENSOR_2_SUPPORT      		FALSE   // True : Support thermal sensor 2
 #define IR_SENSOR_SUPPORT				TRUE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST
 #define IR_SENSOR_SLEEP_SUPPORT			FALSE	// True : Support IR sensor sleep mode
-#define IEC62368_SUPPORT				TRUE	// True : Support thermal 62368 criteria
+#define IEC62368_SUPPORT				FALSE	// True : Support thermal 62368 criteria
 #define IEC62368_S4_SUPPORT				TRUE	/* True : thermal 62368 enter s4 criteria */
 #define BARREL_RTL_DX_SUPPORT			FALSE
 #define FAN_NOISE_SIGNAL_SUPPORT		TRUE	/* True : Microsoft fan noise reduction feature (HP Fan Noise Signal) Implement */
@@ -673,7 +673,7 @@
 #define EC_RTC_TIMER_CAL_SUPPORT        TRUE    // True : To add/sub offset time of EC RTC time in S5,S4,and S3.
 #define EC_THERMISTOR_SUPPORT       	TRUE    //
 #define THERMISTOR1_SUPPORT				TRUE	// True : Read TM4 thermistor
-#define THERMISTOR2_SUPPORT				TRUE	// True : Read TM5 thermistor
+#define THERMISTOR2_SUPPORT				FALSE	// True : Read TM5 thermistor
 #define THERMISTOR3_SUPPORT				TRUE	// True : Read TMs6 thermistor
 #define EC_ADAPTER_RECHECK      		TRUE    //
 #define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
