@@ -103,6 +103,8 @@
 #define OEMRAM26			    	EC_RAMBase+0x2600	// EC_RAMBase+0x2600
 #define OEMRAM27			    	EC_RAMBase+0x2700	// EC_RAMBase+0x2700
 
+#define OEMRAM60					EC_RAMBase+0x6000	// EC_RAMBase+0x6000
+#define OEMRAM64					EC_RAMBase+0x6400	// EC_RAMBase+0x6400
 /* ### Define CPU Type ###
  * Supported CPU type for Fan/OCP/cTDP control, etc.
  */
@@ -506,7 +508,13 @@ extern UINT8 *Tmp_XPntr1;
 //#define u8SMBus8_Flag4			ECMEM_U8(OEMRAM2+0x63)
 
 #define uIVectIdx					ECMEM_U8(OEMRAM2+0x4F)
-#define uIVectDbg					SD_Ptr_uchar_8(OEMRAM2+0x50)
+
+typedef struct _IVT_DBG
+{
+	UINT8 u8Data_Buf[16];			/* 0x0250~0x025F - Interrupt Vector Debug  */
+} U_IVT_DBG;
+#define uIVT_DBG					(*((U_IVT_DBG *)(OEMRAM2+0x50)))
+#define uIVectDbg					uIVT_DBG.u8Data_Buf
 
 /* ### 0x0264 ~ 0x0277 ###
  * Keyboard Controller variable location
@@ -903,6 +911,7 @@ typedef struct _ACPI_EC_SMBUS
 
 #define u8EVENT_PENDING             ECMEM_U8(ECRAM+0x4E)	/* event pending(Legacy mode) */
 #define evt_lid_change            	BIT0    /* 1: lid switch is changed */
+#define evt_ac_dc_change			BIT1
 #ifdef AcDc_AutoMode
 	#define acdc_auto_mode_en		BIT6
 #endif
@@ -4155,14 +4164,20 @@ typedef struct _GPU_AVG_Temp_Data
 
 typedef struct _EC_SMBus
 {
-	UINT8 u8Data_Buf[32];			/* [0xBF:0xA0] - SMBUS Center Data Buffer for ITE Tool */
+	UINT8 u8Data_Buf[32];			/* 0x12A0~0x12BF - SMBUS Center Data Buffer for ITE Tool */
 } U_EC_SMBus;
 #define uEC_SMBus               	(*((U_EC_SMBus *)(OEMRAM12+0xA0)))
 #define DB_SMBusData				uEC_SMBus.u8Data_Buf
 /* Free 0x12C0 ~ 0x12EE */
 
 #define uServiceIdx					ECMEM_U8(OEMRAM12+0xEF)
-#define uServiceDbg               	SD_Ptr_uchar_8(OEMRAM12+0xF0)
+
+typedef struct _SRV_DBG
+{
+	UINT8 u8Data_Buf[16];			/* 0x12F0~0x12FF - Interrupt Service Debug  */
+} U_SRV_DBG;
+#define uSRV_DBG					(*((U_SRV_DBG *)(OEMRAM12+0xF0)))
+#define uServiceDbg               	uSRV_DBG.u8Data_Buf
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -4287,11 +4302,12 @@ typedef struct _I2C_CH_DATA_BUF
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
 /* ### 0x1500 ~ 0x15FF ###
- * Ram_Debug_Buffer Location OEMRAM15+0x00 - OEMRAM15+0xEF
+ * Ram_Debug_Buffer Location : 0x1500~0x15FE
+ * Index of Ram_Debug_Buffer : 0x15FF
  */
 typedef struct _RAM_DBG_Data
 {
-	UINT8   u8Ram_Buf[255];			/* [0xFF:0x00] - */
+	UINT8   u8Ram_Buf[255];			/* 0x1500~0x15FE - Ram debug buffer */
 } U_RAM_DBG_Data;
 #define uRam_Debug_Data				(*((U_RAM_DBG_Data *)(OEMRAM15+0x00)))
 #define DEBUG_RAM					uRam_Debug_Data.u8Ram_Buf
@@ -4303,12 +4319,12 @@ typedef struct _RAM_DBG_Data
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
 /* ### 0x1600 ~ 0x16FF ###
- * SPIBuffer Location OEMRAM16+0x00 - OEMRAM16+0xFF
+ * SPIBuffer Location : 0x1600~0x16FF
  * SPIBuffer[256]  256 bytes SPI read/write buffer
  */
 typedef struct _SPI_Data
 {
-	UINT8   u8Data_Buf[256];		/* [0xFF:0x00] - */
+	UINT8   u8Data_Buf[256];		/* 0x1600~0x16FF - SPI buffer */
 } U_SPI_Data;
 #define uSPI_Data					(*((U_SPI_Data *)(OEMRAM16+0x00)))
 #define SPIBuffer					uSPI_Data.u8Data_Buf
@@ -4347,19 +4363,19 @@ typedef struct _FAN_ERROR_LOG
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
 #if (HP_PD_UCSI_MSG_SUPPORT)
-	#define pd_battery_delay_count		ECMEM_U16(OEMRAM17+0xA2)
-	#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA4)
-	#define pd_battery_update_done		ECMEM_U8(OEMRAM17+0xA6)
+	#define pd_battery_delay_count	ECMEM_U16(OEMRAM17+0xA2)
+	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
+	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
 #endif
 /* Free 0x17A7 ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {
-	UINT8 u8TI_SRDY_Retry_Cnt[2];       /* [0xB1:0xB0] - TI_SRDY_Retry_Cnt[2]	*/
-	UINT8 u8TI_SRDY_Retry_Delay[2];     /* [0xB3:0xB2] - TI_SRDY_Retry_Delay[2]	*/
-	UINT8 u8TI_PS_Rdy_En_Dly[2];        /* [0xB5:0xB4] - TI_PS_Rdy_En_Dly[2]	*/
-	UINT8 u8TI_SetPwrRdy_WA[2];         /* [0xB7:0xB6] - TI_SetPwrRdy_WA[2]		*/
-	UINT8 u8TI_SetPwrRdy_Dbg[2];        /* [0xB9:0xB8] - TI_SetPwrRdy_Dbg[2]	*/
+	UINT8 u8TI_SRDY_Retry_Cnt[2];   /* [0xB1:0xB0] - TI_SRDY_Retry_Cnt[2]	*/
+	UINT8 u8TI_SRDY_Retry_Delay[2]; /* [0xB3:0xB2] - TI_SRDY_Retry_Delay[2]	*/
+	UINT8 u8TI_PS_Rdy_En_Dly[2];    /* [0xB5:0xB4] - TI_PS_Rdy_En_Dly[2]	*/
+	UINT8 u8TI_SetPwrRdy_WA[2];     /* [0xB7:0xB6] - TI_SetPwrRdy_WA[2]		*/
+	UINT8 u8TI_SetPwrRdy_Dbg[2];    /* [0xB9:0xB8] - TI_SetPwrRdy_Dbg[2]	*/
 } U_TiPDMisc_Data;
 #define uTiPDMisc_Data              (*((U_TiPDMisc_Data *)(OEMRAM17+0xB0)))
 #define TI_SRDY_Retry_Cnt           uTiPDMisc_Data.u8TI_SRDY_Retry_Cnt		/* PD_SRDY_Retry */
@@ -4406,38 +4422,38 @@ typedef struct _ITE_SIGN
 /* ### 0x1990 ~ 0x19CF ###
  * AMD APML/STT Function
  */
-#define apml_pwr_table_Index			ECMEM_U8(OEMRAM19+0x90)
-#define apml_pwr_table_Misc				ECMEM_U8(OEMRAM19+0x91)
-#define apml_Dbg_0x98					ECMEM_U8(OEMRAM19+0x92)
-#define u8APML_Update_Time				ECMEM_U8(OEMRAM19+0x93)
+#define apml_pwr_table_Index		ECMEM_U8(OEMRAM19+0x90)
+#define apml_pwr_table_Misc			ECMEM_U8(OEMRAM19+0x91)
+#define apml_Dbg_0x98				ECMEM_U8(OEMRAM19+0x92)
+#define u8APML_Update_Time			ECMEM_U8(OEMRAM19+0x93)
 
-#define apml_pwr_raw_data_Cmd35_TDC		ECMEM_U32(OEMRAM19+0x94)
-#define apml_pwr_raw_data_Cmd36_EDC		ECMEM_U32(OEMRAM19+0x98)
-#define apml_pwr_raw_data_Cmd3C_P3T		ECMEM_U32(OEMRAM19+0x9C)
-#define apml_pwr_raw_data_Cmd30_SPL		ECMEM_U32(OEMRAM19+0xA0)
+#define apml_pwr_raw_data_Cmd35_TDC	ECMEM_U32(OEMRAM19+0x94)
+#define apml_pwr_raw_data_Cmd36_EDC	ECMEM_U32(OEMRAM19+0x98)
+#define apml_pwr_raw_data_Cmd3C_P3T	ECMEM_U32(OEMRAM19+0x9C)
+#define apml_pwr_raw_data_Cmd30_SPL	ECMEM_U32(OEMRAM19+0xA0)
 #define apml_pwr_raw_data_Cmd31_fPPT	ECMEM_U32(OEMRAM19+0xA4)
 #define apml_pwr_raw_data_Cmd32_sPPT	ECMEM_U32(OEMRAM19+0xA8)
 #define apml_pwr_raw_data_Cmd3B_APU_Only	ECMEM_U32(OEMRAM19+0xAC)
 
-#define u8Apml_RunTime_Ctrl				ECMEM_U8(OEMRAM19+0xB0)
-#define apml_chg_lock					BIT0
-#define apml_thermal_lock				BIT1
-#define apml_mbox_fail					BIT4
-#define apml_LV_bypss					BIT6
-#define apml_mbox_wait					BIT7
+#define u8Apml_RunTime_Ctrl			ECMEM_U8(OEMRAM19+0xB0)
+#define apml_chg_lock				BIT0
+#define apml_thermal_lock			BIT1
+#define apml_mbox_fail				BIT4
+#define apml_LV_bypss				BIT6
+#define apml_mbox_wait				BIT7
 #define apml_runtime_pwr_tbl_currPS		ECMEM_U8(OEMRAM19+0xB1)
 #define apml_runtime_pwr_tbl_cmd_step	ECMEM_U8(OEMRAM19+0xB2)
 #define apml_runtime_pwr_tbl_waitPS		ECMEM_U8(OEMRAM19+0xB3)
-#define apml_runtime_mbox_timeout		ECMEM_U16(OEMRAM19+0xB4)
-#define apml_runtime_service_dly		ECMEM_U8(OEMRAM19+0xB6)
-#define apml_runtime_pwr_tbl_No			ECMEM_U8(OEMRAM19+0xB7)
-#define apml_step_BK					ECMEM_U8(OEMRAM19+0xB8)
-#define apml_runtime_SensorID			ECMEM_U8(OEMRAM19+0xB9)
-#define apml_runtime_SensorData			ECMEM_U16(OEMRAM19+0xBA)
+#define apml_runtime_mbox_timeout	ECMEM_U16(OEMRAM19+0xB4)
+#define apml_runtime_service_dly	ECMEM_U8(OEMRAM19+0xB6)
+#define apml_runtime_pwr_tbl_No		ECMEM_U8(OEMRAM19+0xB7)
+#define apml_step_BK				ECMEM_U8(OEMRAM19+0xB8)
+#define apml_runtime_SensorID		ECMEM_U8(OEMRAM19+0xB9)
+#define apml_runtime_SensorData		ECMEM_U16(OEMRAM19+0xBA)
 /* Free 0x19BC ~ 0x19BF */
 
 #define apml_sesorbuf_len	4
-typedef struct _SENSOR_BUF				/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
+typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 {
 	UINT8   u8Sensor_Id[apml_sesorbuf_len];		/* [0xC3:0xC0] - */
 	UINT16	u16Sensor_Data[apml_sesorbuf_len];	/* [0xCB:0xC4] - */
@@ -4508,56 +4524,55 @@ typedef struct _MSG_INFO
 /* OEM RAM 1E (0008:1E00 ~ 0008:1EFF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-#define u16MPS_CPU_Device_ID_Tbl		ECMEM_U16(OEMRAM1E+0x00)
-#define u16MPS_CPU_Config_ID_Tbl		ECMEM_U16(OEMRAM1E+0x02)
-#define u16MPS_CPU_Version_ID_Tbl		ECMEM_U16(OEMRAM1E+0x04)
-#define u16MPS_CPU_Checksum_Tbl			ECMEM_U16(OEMRAM1E+0x06)
+#define u16MPS_CPU_Device_ID_Tbl	ECMEM_U16(OEMRAM1E+0x00)
+#define u16MPS_CPU_Config_ID_Tbl	ECMEM_U16(OEMRAM1E+0x02)
+#define u16MPS_CPU_Version_ID_Tbl	ECMEM_U16(OEMRAM1E+0x04)
+#define u16MPS_CPU_Checksum_Tbl		ECMEM_U16(OEMRAM1E+0x06)
 
-#define u16MPS_CPU_Device_ID			ECMEM_U16(OEMRAM1E+0x08)
-#define u16MPS_CPU_Config_ID			ECMEM_U16(OEMRAM1E+0x0A)
-#define u16MPS_CPU_Version_ID			ECMEM_U16(OEMRAM1E+0x0C)
-#define u16MPS_CPU_Checksum				ECMEM_U16(OEMRAM1E+0x0E)
+#define u16MPS_CPU_Device_ID		ECMEM_U16(OEMRAM1E+0x08)
+#define u16MPS_CPU_Config_ID		ECMEM_U16(OEMRAM1E+0x0A)
+#define u16MPS_CPU_Version_ID		ECMEM_U16(OEMRAM1E+0x0C)
+#define u16MPS_CPU_Checksum			ECMEM_U16(OEMRAM1E+0x0E)
 
-#define u16MPS_CPU_Device_ID_After		ECMEM_U16(OEMRAM1E+0x10)
-#define u16MPS_CPU_Config_ID_After		ECMEM_U16(OEMRAM1E+0x12)
-#define u16MPS_CPU_Version_ID_After		ECMEM_U16(OEMRAM1E+0x14)
-#define u16MPS_CPU_Checksum_After		ECMEM_U16(OEMRAM1E+0x16)
+#define u16MPS_CPU_Device_ID_After	ECMEM_U16(OEMRAM1E+0x10)
+#define u16MPS_CPU_Config_ID_After	ECMEM_U16(OEMRAM1E+0x12)
+#define u16MPS_CPU_Version_ID_After	ECMEM_U16(OEMRAM1E+0x14)
+#define u16MPS_CPU_Checksum_After	ECMEM_U16(OEMRAM1E+0x16)
 /* Free 0x1E18 ~ 0x1E1F */
 
-#define u8MPS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x20)
-#define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
-#define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
-#define MPS_CPU_Force_Update			BIT0
-#define u8MPS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x23)
+#define u8MPS_CPU_Fail_Status		ECMEM_U8(OEMRAM1E+0x20)
+#define u8MPS_CPU_Update_Step		ECMEM_U8(OEMRAM1E+0x21)
+#define u8MPS_CPU_MSIC				ECMEM_U8(OEMRAM1E+0x22)
+#define MPS_CPU_Force_Update		BIT0
+#define u8MPS_CPU_Force_Index		ECMEM_U8(OEMRAM1E+0x23)
 /* Free 0x1E24 ~ 0x1E2F */
 
-#define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
-#define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+#define u8_PMIC_Device_Type			ECMEM_U8(OEMRAM1E+0x30)
+#define u8_PMIC_Device_Status		ECMEM_U8(OEMRAM1E+0x31)
 /* Free 0x1E32 ~ 0x1E37 */
 
 /* ### 0x1E38 ~ 0x1EFF ###
  * TI TPS6699x TFU (2K appconfig) update used
  */
-#define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
-#define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
+#define u8_TFUCtrl					ECMEM_U8(OEMRAM1E+0x38)
+#define u8_TFUStateMachine			SD_Ptr_uchar_8(OEMRAM1E+0x39)
 /*reserved 1 byte for 2 pd chip */
-#define u8_TFUProcRetry					ECMEM_U8(OEMRAM1E+0x3B)
-#define MAX_TFUUPDATE_RETRY				3
-#define u8_TFUdebug0					ECMEM_U8(OEMRAM1E+0x3C)
+#define u8_TFUProcRetry				ECMEM_U8(OEMRAM1E+0x3B)
+#define MAX_TFUUPDATE_RETRY			3
+#define u8_TFUdebug0				ECMEM_U8(OEMRAM1E+0x3C)
 /* Free 0x1E3D ~ 0x1E3F */
 
-#define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
+#define u8_buf						SD_Ptr_uchar_8(OEMRAM1E+0x40)
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /* OEM RAM 1F (0008:1F00 ~ 0008:1FFF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-/* Free 0x1F00 ~ 0x1FFF */
 #define u8RT_VR_Update_Step			ECMEM_U8(OEMRAM1F+0x00)
 #define u8RT_VR_Fail_Status			ECMEM_U8(OEMRAM1F+0x01)
 #if (CONFIG_RICHTEK_RT3700)
-#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x02)
+#define u8RT_NVM_STATUS					ECMEM_U8(OEMRAM1F+0x02)
 // Bit 0 - 0: NVM checksum check pass
 //		   1: NVM checksum check fail
 // Bit 1 - 0: NVM programming pass
@@ -4587,8 +4602,8 @@ typedef struct _RT_Check_Update_bit
 {
 	UINT8   u8RT_Buf[4];    		/* [0xDF:0xDC] - PD_RspCode_P1[4] */
 } U_RT_Check_Update_bit;
-#define uRT_Check_Update		(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
-#define u16RT_Check_Update		uRT_Check_Update.u8RT_Buf
+#define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
+#define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
 #endif
 
 #if (CONFIG_RICHTEK_RT3645)
@@ -4623,25 +4638,22 @@ typedef struct _RT_Check_Update_bit
 {
 	UINT8   u8RT_Buf[4];    		/* [0xDF:0xDC] - PD_RspCode_P1[4] */
 } U_RT_Check_Update_bit;
-#define uRT_Check_Update		(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
-#define u16RT_Check_Update		uRT_Check_Update.u8RT_Buf
+#define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
+#define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
 #endif
-
+/* Free 0x1F18 ~ 0x1FFF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 25
+//  OEM RAM 25 (0008:2500 ~ 0008:25FF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
-#define PECI_EXTRA_BASE_ADDRESS			OEMRAM25
+/* Free 0x2500 ~ 0x2506 */
+#define u8_OOB_center_peci_protocol	ECMEM_U8(OEMRAM25+0x07)
 
-
-
-#define u8_OOB_center_peci_protocol		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x07)
-
-#define u8_OOB_ServiceFlag0				ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x08)
+#define u8_OOB_ServiceFlag0			ECMEM_U8(OEMRAM25+0x08)
 #define peci_getcpu_temp			BIT0
 #define peci_getcpu_TjMax			BIT1
 #define peci_getdram_temp			BIT2
@@ -4650,16 +4662,16 @@ typedef struct _RT_Check_Update_bit
 #define peci_getPL4					BIT5
 #define peci_getEnergyState			BIT6
 #define peci_getdefault_PL1			BIT7
-#define u8_OOB_ServiceFlag1				ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x09)
+#define u8_OOB_ServiceFlag1			ECMEM_U8(OEMRAM25+0x09)
 #define peci_get_PL1				BIT0
 #define peci_get_PL2				BIT1
 #define peci_set_PL1				BIT2
 #define peci_set_PL2				BIT3
 #define peci_getPkg_temp			BIT4
-#define u8_OOB_ServiceFlag2				ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x0A)
-#define u8_OOB_ServiceFlag3				ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x0B)
+#define u8_OOB_ServiceFlag2			ECMEM_U8(OEMRAM25+0x0A)
+#define u8_OOB_ServiceFlag3			ECMEM_U8(OEMRAM25+0x0B)
 
-
+/* Free 0x250C ~ 0x250F */
 typedef struct _PECI_CENTER_CONTROL
 {
 	UINT8           index;
@@ -4669,21 +4681,16 @@ typedef struct _PECI_CENTER_CONTROL
 	UINT8           protocol;
 } PECI_CENTER_CONTROL;
 
-#define peci_ctrl_status           	(*((PECI_CENTER_CONTROL *)(PECI_EXTRA_BASE_ADDRESS+0x10)))
+#define peci_ctrl_status           	(*((PECI_CENTER_CONTROL *)(OEMRAM25+0x10)))
 
-
-
-
-#define u8_OOB_center_fail					ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x18)
-#define u8_OOB_center_fail_index			ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x19)
-#define u8_OOB_service_fail					ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1A)
-#define u8_OOB_service_fail_index			ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1B)
-#define u8_OOB_service_ok					ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1C)
-#define u8_OOB_service_ok_index				ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1D)
-#define u8_OOB_Debug00						ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1E)
-#define u8_OOB_Debug01						ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0x1F)
-
-
+#define u8_OOB_center_fail			ECMEM_U8(OEMRAM25+0x18)
+#define u8_OOB_center_fail_index	ECMEM_U8(OEMRAM25+0x19)
+#define u8_OOB_service_fail			ECMEM_U8(OEMRAM25+0x1A)
+#define u8_OOB_service_fail_index	ECMEM_U8(OEMRAM25+0x1B)
+#define u8_OOB_service_ok			ECMEM_U8(OEMRAM25+0x1C)
+#define u8_OOB_service_ok_index		ECMEM_U8(OEMRAM25+0x1D)
+#define u8_OOB_Debug00				ECMEM_U8(OEMRAM25+0x1E)
+#define u8_OOB_Debug01				ECMEM_U8(OEMRAM25+0x1F)
 
 enum peci_response_
 {
@@ -4692,75 +4699,95 @@ enum peci_response_
 
 };
 
-#define eSPI_OOB_Data 				SD_Ptr_uchar_8(PECI_EXTRA_BASE_ADDRESS+0x20)	//eSPI_OOB_Data[80] 		;			
-#define eSPI_OOB_Data_1 			SD_Ptr_uchar_8(PECI_EXTRA_BASE_ADDRESS+0x70)	//eSPI_OOB_Data_1[16] 		;		
-#define eSPI_OOB_Data_2 			SD_Ptr_uchar_8(PECI_EXTRA_BASE_ADDRESS+0x80)	//eSPI_OOB_Data_2[64] 		;		
-#define eSPI_PUT_OOB_Length 		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE0)	//eSPI_PUT_OOB_Length 				;
-#define eSPI_PUT_OOB_Cycle_IN 		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE1)	//eSPI_PUT_OOB_Cycle_IN 			;
-#define eSPI_PUT_OOB_Length_1 		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE2)	//eSPI_PUT_OOB_Length_1 			;
-#define eSPI_PUT_OOB_Length_2 		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE3)	//eSPI_PUT_OOB_Length_2 			;
+typedef struct _ESPI_OOB
+{
+	UINT8 u8Data_Buf[80];			/* 0x2520~0x256F - eSPI OOB Data */
+	UINT8 u8Data_Buf1[16];			/* 0x2570~0x257F - eSPI OOB Data1 */
+	UINT8 u8Data_Buf2[64];			/* 0x2580~0x25BF - eSPI OOB Data2 */
+} U_ESPI_OOB;
+#define uESPI_OOB					(*((U_ESPI_OOB *)(OEMRAM25+0x20)))
 
+#define eSPI_OOB_Data 				uESPI_OOB.u8Data_Buf
+#define eSPI_OOB_Data_1 			uESPI_OOB.u8Data_Buf1
+#define eSPI_OOB_Data_2 			uESPI_OOB.u8Data_Buf2
+/* Free 0x25C0 ~ 0x25CF */
+#define eSPI_PUT_OOB_Length 		ECMEM_U8(OEMRAM25+0xE0)	//eSPI_PUT_OOB_Length
+#define eSPI_PUT_OOB_Cycle_IN 		ECMEM_U8(OEMRAM25+0xE1)	//eSPI_PUT_OOB_Cycle_IN
+#define eSPI_PUT_OOB_Length_1 		ECMEM_U8(OEMRAM25+0xE2)	//eSPI_PUT_OOB_Length_1
+#define eSPI_PUT_OOB_Length_2 		ECMEM_U8(OEMRAM25+0xE3)	//eSPI_PUT_OOB_Length_2
 
-#define Pre_Upstream_Failed			ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE8)
-#define Pre_Upstream_Timeout		ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xE9)
-#define xOOB_FailedCounter4			ECMEM_U8(PECI_EXTRA_BASE_ADDRESS+0xEA)
-
-
-
+#define Pre_Upstream_Failed			ECMEM_U8(OEMRAM25+0xE8)
+#define Pre_Upstream_Timeout		ECMEM_U8(OEMRAM25+0xE9)
+#define xOOB_FailedCounter4			ECMEM_U8(OEMRAM25+0xEA)
+/* Free 0x25EB ~ 0x25FF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 26
+//  OEM RAM 26 (0008:2600 ~ 0008:26FF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
 
 #ifdef Support_eRPMC
 
-#define ERPMC_BASE_ADDRESS				OEMRAM26
-#define eRPMC_Device 					ECMEM_U8(ERPMC_BASE_ADDRESS+0x00)
-#define eRPMC_OpCode 					ECMEM_U8(ERPMC_BASE_ADDRESS+0x01)
-#define eRPMC_CmdType 					ECMEM_U8(ERPMC_BASE_ADDRESS+0x02)
-#define eRPMC_CounterAddr 				ECMEM_U8(ERPMC_BASE_ADDRESS+0x03)
-#define eRPMC_ExtendedStatus 			ECMEM_U8(ERPMC_BASE_ADDRESS+0x04)
-#define eRPMC_In_Message_Cnt 			ECMEM_U8(ERPMC_BASE_ADDRESS+0x05)
-#define eRPMC_Out_Message_Cnt 			ECMEM_U8(ERPMC_BASE_ADDRESS+0x06)
-#define eRPMC_DBG_Message 				ECMEM_U8(ERPMC_BASE_ADDRESS+0x07)
+#define eRPMC_Device 				ECMEM_U8(OEMRAM26+0x00)
+#define eRPMC_OpCode 				ECMEM_U8(OEMRAM26+0x01)
+#define eRPMC_CmdType 				ECMEM_U8(OEMRAM26+0x02)
+#define eRPMC_CounterAddr 			ECMEM_U8(OEMRAM26+0x03)
+#define eRPMC_ExtendedStatus 		ECMEM_U8(OEMRAM26+0x04)
+#define eRPMC_In_Message_Cnt 		ECMEM_U8(OEMRAM26+0x05)
+#define eRPMC_Out_Message_Cnt 		ECMEM_U8(OEMRAM26+0x06)
+#define eRPMC_DBG_Message 			ECMEM_U8(OEMRAM26+0x07)
 
-#define eRPMC_DBG_Counter 				SD_Ptr_uchar_8(ERPMC_BASE_ADDRESS+0x08)
-//#define eRPMC_DBG_Counter[8] 			;//_at_(OEMRAM2E+0x08)
-#define eRPMC_In_Message 				SD_Ptr_uchar_8(ERPMC_BASE_ADDRESS+0x10)
-//#define eRPMC_In_Message[64]			;//_at_(OEMRAM2E+0x10)
-#define eRPMC_Out_Message 				SD_Ptr_uchar_8(ERPMC_BASE_ADDRESS+0x50)
-//#define eRPMC_Out_Message[64]			;//_at_(OEMRAM2E+0x50)
-
-
+typedef struct _eRPMC
+{
+	UINT8 u8DBG_Counter[8];			/* eRPMC_DBG_Counter 0x2608~0x260F */
+	UINT8 u8In_Message[64];			/* eRPMC_In_Message 0x2610~0x264F */
+	UINT8 u8Out_Message[64];		/* eRPMC_Out_Message 0x2650~0x268F */
+} U_ERPMC;
+#define uERPMC						(*((U_ERPMC *)(OEMRAM26+0x08)))
+#define eRPMC_DBG_Counter			uERPMC.u8DBG_Counter
+#define eRPMC_In_Message 			uERPMC.u8In_Message
+#define eRPMC_Out_Message 			uERPMC.u8Out_Message
+/* Free 0x2690 ~ 0x26FF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//  OEM RAM 27
+//  OEM RAM 27 (0008:2700 ~ 0008:27FF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
 
-#define ERPMC_DATA_BASE_ADDRESS				OEMRAM27
 typedef struct _ERPMC_Data
 {
-	ERPMC_INFO  data_buf[4];
+	ERPMC_INFO  Info_Buf[4];		/* 0x2700~0x27FF : eRPMC data */
 } U_ERPMC_Data;
-#define uERPMC_Data               	(*((U_ERPMC_Data *)(ERPMC_DATA_BASE_ADDRESS)))
-#define eRPMC_Data     				uERPMC_Data.data_buf
-//extern ERPMC_INFO eRPMC_Data[4] 			;//_at_(OEMRAM2F+0x00);			// (byte)
-
-//*****************************************************************************
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//
-/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
-//*****************************************************************************
-
-#define SHA_BUFFER					SD_Ptr_uchar_8(EC_RAMBase|0x6400)
-//extern XBYTE SHA_BUFFER[256]				;//_at_(OEMRAM64+0x00);
+#define uERPMC_Data               	(*((U_ERPMC_Data *)(OEMRAM27+0x00)))
+#define eRPMC_Data     				uERPMC_Data.Info_Buf
 #endif
 
-#ifndef EC_INDIRECT_FOLLOW
-	#define M1K_Buffer					SD_Ptr_uchar_8(EC_RAMBase|M1K_DLMBase)
-	//OEMRAM60_DATA XBYTE M1K_Buffer[1024]				_at_(OEMRAM60+0x00);
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 60 (0008:6000 ~ 0008:63FF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+typedef struct _M1K
+{
+	UINT8 u8Data_Buf[1024];			/* M1K data buffer 0x6000~0x63FF */
+} U_M1K;
+#define uM1K						(*((U_M1K *)(OEMRAM60+0x00)))
+#define M1K_Buffer					uM1K.u8Data_Buf
+#define M1K_DLMBase					0x6000
+
+
+#ifdef Support_eRPMC
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 64 (0008:6400 ~ 0008:64FF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+typedef struct _SHA
+{
+	UINT8 u8Data_Buf[256];			/* SHA data buffer 0x6400~0x64FF */
+} U_SHA;
+#define uSHA						(*((uSHA *)(OEMRAM64+0x00)))
+#define SHA_BUFFER					uSHA.u8Data_Buf
 #endif
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

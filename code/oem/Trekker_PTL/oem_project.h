@@ -290,9 +290,9 @@
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
-#ifndef EC_INDIRECT_FOLLOW
-	#define M1K_DLMBase			0x6000
-#endif
+//#ifndef EC_INDIRECT_FOLLOW
+//	#define M1K_DLMBase			0x6000
+//#endif
 
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* TRUE : Support AMD VGA thermal sensor */
