@@ -1772,6 +1772,12 @@ void Hook_CA_MsUuidF56(void)
 	if (u8HOST_CS_FLAG)
 	{
 		/* enter lowest power state entry */
+		/* 1. Start Dimming power LED */
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+		{
+			LED_DimmingMode_Enable();
+		}
+
 		/* 2. Turn off KBC CAP_LK LED/MUM_LK LED */
 		CAPLED_OFF();
 		NUMLED_OFF();
@@ -1779,6 +1785,12 @@ void Hook_CA_MsUuidF56(void)
 		SET_MASK(u8KBLed_Event,CS_Leave_LED);
 		/* 4. Turn off Touchpad disable LED */
 		TP_LED_OFF();
+#ifdef AMD_MODERN_STANDBY_S3
+#if (TYPEC_PD_TYPE)
+		/* Khalilah Projects need follow common spec blink in MS function #5 */
+		oem_pd_S0ToS3();
+#endif
+#endif
 #if (HP_AMD_FAN_POLICY_25C1)
 		/*
 		 * Load EC default thermal table with board sensor to control fan in M.S
@@ -2086,14 +2098,9 @@ void Hook_43_GPUControl(void)
 		 * NV thought the GPU caused a Dx immediately then back to D1 to
 		 * protect the unit. Remove send Dx notify when GPU turn on.
 		 */
-#if (PLATFORM_ID == AMD_PLATFORM)
-
-		if (IS_MASK_CLEAR(u8EVENT_PENDING,evt_ac_dc_change))
-		{
-			GpuSetDeviceState();				/* update GPU Dx state */
-		}
-
-#endif
+		//#if (PLATFORM_ID == AMD_PLATFORM)
+		//		GpuSetDeviceState();				/* update GPU Dx state */
+		//#endif
 	}
 	else
 	{
