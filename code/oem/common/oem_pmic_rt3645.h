@@ -73,7 +73,7 @@ typedef enum
 #define RT_REVISION_ID				0x01
 
 #define RT_FW_VERSION				0x00
-#define RT_CRC1						0xE3
+#define RT_CRC1						0x4F
 #define RT_CRC2						0x64
 
 #define RT_NVM_Unlock_1				0x24
