@@ -771,9 +771,18 @@ void TiPDHPAltModeHandler(UINT8 portID)
 					}
 					else if (asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT == 1)
 					{
+#if 0
+
+						/*
+						 * The HP docking Torvalds LED keep off after send LED off command
+						 * and breathle command.
+						 * Check most bNB EC not send LED off command before breathle command
+						 * Remove LED off command before breathle command.
+						 */
 						if (PD_HPALT_SetVDMsBuf(portID, \
 												(UINT8 *)&HPALT_SetVWire_PWRLED_Off[0], \
 												sizeof(HPALT_SetVWire_PWRLED_Off)))
+#endif
 						{
 							asHPALTDataS[portID].PD_HP_HOOK_STATUS.field.LED_VDO_CNT++;
 						}
