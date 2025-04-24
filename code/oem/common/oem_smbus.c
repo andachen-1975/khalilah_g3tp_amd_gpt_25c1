@@ -381,6 +381,13 @@ void Hook_SerialNumber(void)
 	u8BAT1_SN_H = (UINT8)(u16BAT1_SN >> 8);
 }
 
+void Hook_CTLabel(void)
+{
+#if (HP_BAT_COUNTERFEIT_SUPPORT)
+	CheckBatteryCounterfeit();
+#endif
+}
+
 void Hook_ManuName(void)
 {
 	UINT8 index;
@@ -389,6 +396,10 @@ void Hook_ManuName(void)
 	{
 		BAT1_TYPE[index]=BAT1_MNAME[index];
 	}
+
+#if (HP_BAT_COUNTERFEIT_SUPPORT)
+	CheckBatteryCounterfeit();
+#endif
 }
 
 void Hook_CellVolt(void)
@@ -749,7 +760,7 @@ const SMBUS_COMMAND_SET SMBUS_BAT_TB[] =
 	{ Cmd_ReadWord,     SmBat_Addr,     C_SPEC	,	(UINT8 *) &BAT1_SPEC,  		F_BAT1_Spec,  	   	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DCHEM	,	(UINT8 *) &BAT1_CHEM,  		F_BAT1_Chem,     	&u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_DNAME	,	(UINT8 *) &BAT1_DNAME,  	F_BAT1_Dev_Name,    &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
-	{ Cmd_ReadBlock,    SmBat_Addr,     C_CT_LABEL,	(UINT8 *) &BAT1_CT_LABEL, 	F_BAT1_CT_Label,    &u8SMBus1_Flag2,   Hook_Null,          Error_BAT1,  0x00    },
+	{ Cmd_ReadBlock,    SmBat_Addr,     C_CT_LABEL,	(UINT8 *) &BAT1_CT_LABEL, 	F_BAT1_CT_Label,    &u8SMBus1_Flag2,   Hook_CTLabel,       Error_BAT1,  0x00    },
 	{ Cmd_ReadBlock,    SmBat_Addr,     C_MNAME	,	(UINT8 *) &BAT1_MNAME,  	F_BAT1_Mfg_Name,    &u8SMBus1_Flag2,   Hook_ManuName,      Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_SNO	,	(UINT8 *) &u16BAT1_SN,  	F_BAT1_SN,          &u8SMBus1_Flag2,   Hook_SerialNumber,  Error_BAT1,  0x00    },
 	{ Cmd_ReadWord,     SmBat_Addr,     C_CURRENT,	(UINT8 *) &u16BAT1_Rate,	F_BAT1_Curr,        &u8SMBus1_Flag3,   Hook_Current,       Error_BAT1,  0x00    },

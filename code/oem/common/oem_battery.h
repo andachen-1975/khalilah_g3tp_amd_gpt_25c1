@@ -340,6 +340,11 @@
 	extern void BatStorageModeMethod(void);
 #endif
 
+#if (HP_BAT_COUNTERFEIT_SUPPORT)
+	extern void CheckBatteryCounterfeit(void);
+#endif
+
+
 /*
  *
  */
