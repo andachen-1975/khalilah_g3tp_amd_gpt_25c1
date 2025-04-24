@@ -1257,6 +1257,13 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8SYS_DPLX_MIN = 4;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
+
+		if (IS_MASK_SET(u8EVENT_PENDING,evt_ac_dc_change))
+		{
+			CLEAR_MASK(u8EVENT_PENDING,evt_ac_dc_change);
+			u8OCP_DPLX = u8DPLX_MIN;
+		}
+
 		break;
 
 	case ps_balance :
