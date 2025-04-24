@@ -1331,13 +1331,15 @@ void SMBusCenterSelection(UINT8 channel)
 			if (table_type == smb_tb)
 			{
 				smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
-				CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+				/* Keep OEM service flag when smbus access fail */
+				//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
 				smb_cmd_tb_ptr->errorfunc();
 			}
 			else if (table_type == i2c_tb)
 			{
 				i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
-				CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+				/* Keep OEM service flag when smbus access fail */
+				//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
 				i2c_cmd_tb_ptr->errorfunc();
 			}
 			else
@@ -1711,13 +1713,15 @@ void WaitSMBusCHxFree(BYTE channel)
 				if (table_type == smb_tb)
 				{
 					smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
-					CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+					/* Keep OEM service flag when smbus access fail */
+					//CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
 					smb_cmd_tb_ptr->errorfunc();
 				}
 				else if (table_type == i2c_tb)
 				{
 					i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
-					CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+					/* Keep OEM service flag when smbus access fail */
+					//CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
 					i2c_cmd_tb_ptr->errorfunc();
 				}
 
@@ -3156,16 +3160,15 @@ void service_smbusX(UINT8 channel)
 		*asSMBus[channel].SMBusSTA=0xFE;                   /* Clear Host Status register. */
 		*SMBUS_CTRL_TBL[channel].inusing = 0;              /* Clear smbus in used flag. */
 
-		if (table_type == smb_tb)
-		{
-			CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
-		}
-		else
-		{
-			CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
-		}
-
-		/* clear OEM smbus service flag. */
+		/* Keep OEM service flag when smbus access fail */
+		//if (table_type == smb_tb)
+		//{
+		//	CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
+		//}
+		//else
+		//{
+		//	CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
+		//}
 
 		if (IS_MASK_SET(*SMBUS_CENTER_RESULT_TB[channel].status,(SMBUS_CENTER_RESULT_TB[channel].fail_bit))) 		/* if protocol fail */
 		{
@@ -3188,10 +3191,13 @@ void service_smbusX(UINT8 channel)
 
 			if (table_type == smb_tb)
 			{
+				/* clear OEM smbus service flag. */
+				CLEAR_MASK(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag);
 				smb_cmd_tb_ptr->hookfunc();
 			}
 			else
 			{
+				CLEAR_MASK(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag);
 				i2c_cmd_tb_ptr->hookfunc();    /* OEM OK hook function */
 			}
 		}
