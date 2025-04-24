@@ -320,6 +320,16 @@ void Bat1DataManager(void)		// [CHECKED]
 			/* design voltage over 14000mV for 4S */
 			u8SMBus1_Flag4 |= F_BAT1_Cell4_Volt;
 		}
+
+		if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_hp_ct_label))
+		{
+			u8SMBus1_Flag2 |= (F_BAT1_CT_Label);
+		}
+
+		if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_manufactor_name))
+		{
+			u8SMBus1_Flag2 |= (F_BAT1_Mfg_Name);
+		}
 	}
 }
 
