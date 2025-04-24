@@ -841,6 +841,12 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 		}
 	}
 
+	if (IS_MASK_SET(u8EVENT_PENDING,evt_bat_read_fail))
+	{
+		CLEAR_MASK(u8EVENT_PENDING,evt_bat_read_fail);
+		SetBatFailCounter();
+	}
+
 	tbl_len = (sizeof(BAT1_ID_RDWD_TBL) / sizeof(POLL_BAT_STEP));
 
 	switch (u8BAT1_Id_Read_Step)

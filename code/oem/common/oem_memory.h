@@ -913,6 +913,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8EVENT_PENDING             ECMEM_U8(ECRAM+0x4E)	/* event pending(Legacy mode) */
 #define evt_lid_change            	BIT0    /* 1: lid switch is changed */
 #define evt_ac_dc_change			BIT1
+#define evt_bat_read_fail			BIT2
 #ifdef AcDc_AutoMode
 	#define acdc_auto_mode_en		BIT6
 #endif
