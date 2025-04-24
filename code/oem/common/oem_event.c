@@ -1706,6 +1706,8 @@ void BarrelACIn(void)
 	u8Redetect_Adp_Id = 1;
 	u16Barrel_detect_Time = 0;
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
+	/* Khalilah project detect barrel in/out */
+	CLEAR_MASK(u8EVENT_PENDING,evt_ac_dc_change);
 #ifdef UART_DEBUG
 	TxMsg_Barrel(1);
 #endif /* UART_DEBUG */
