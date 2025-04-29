@@ -4786,7 +4786,7 @@ typedef struct _SHA
 {
 	UINT8 u8Data_Buf[256];			/* SHA data buffer 0x6400~0x64FF */
 } U_SHA;
-#define uSHA						(*((uSHA *)(OEMRAM64+0x00)))
+#define uSHA						(*((U_SHA *)(OEMRAM64+0x00)))
 #define SHA_BUFFER					uSHA.u8Data_Buf
 #endif
 

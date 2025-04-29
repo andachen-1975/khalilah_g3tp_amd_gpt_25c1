@@ -305,6 +305,8 @@
 	#define EC_Signature_Addr 		0xAA
 #endif
 
+#define EC_INDIRECT_FOLLOW					/* not defined : M1K  , defined : EC indirect read/write */
+
 
 /****************************************************************************
  *

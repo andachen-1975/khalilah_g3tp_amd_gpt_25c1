@@ -204,7 +204,7 @@
 	extern UINT8 PECI_WrPkgConfig(UINT8 addr, UINT8 *WriteData, UINT8 Domain, UINT8 Retry, UINT8 Index, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern UINT8 PECI_RdIAMSR(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 Retry, UINT8 ProcessorID, UINT8 LSB, UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen);
 	extern void OCP_DPL1(UINT8 event);
-	extern UINT8 PECI_ReadAccumulatedEnergyStatus(void);
+	extern void PECI_ReadAccumulatedEnergyStatus(void);
 
 #endif
 

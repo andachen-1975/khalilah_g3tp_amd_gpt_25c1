@@ -229,6 +229,7 @@ COREFiles=\
 	$(OBJ_PATH)/core_acpi.o\
 	$(OBJ_PATH)/core_asm.o\
 	$(OBJ_PATH)/core_flash.o\
+	$(OBJ_PATH)/core_flash_m1k.o\
 	$(OBJ_PATH)/core_gpio.o\
 	$(OBJ_PATH)/core_hostif.o\
 	$(OBJ_PATH)/core_init.o\

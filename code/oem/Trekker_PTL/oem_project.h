@@ -231,6 +231,8 @@
 	#define EC_Signature_Addr 		0xAA
 #endif
 
+//#define EC_INDIRECT_FOLLOW				/* not defined : M1K  , defined : EC indirect read/write */
+
 
 /****************************************************************************
  *
@@ -256,12 +258,10 @@
 		#define Support_eRPMC
 		#ifdef Support_eRPMC
 			#define PECI_OVER_ESPI_INTERRUPT_MODE
-			//#define EC_INDIRECT_FOLLOW
 			//#define ERPMC_PROTECT
 		#else
 			/*  org setting oob polling mode & ec indirect spi control */
 			//#define PECI_OVER_ESPI_INTERRUPT_MODE				//NO defined is legacy mode (org method)
-			#define EC_INDIRECT_FOLLOW					//FALSE : M1K  , TRUE : EC indirect read/write
 			//#define ERPMC_PROTECT
 		#endif
 
