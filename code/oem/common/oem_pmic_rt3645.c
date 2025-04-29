@@ -395,7 +395,7 @@ UINT8 RT3645_Update_Function(void)
 	{
 		//if (u8Phase_Id >= SI_Phase)
 		{
-			return TRUE;
+			//return TRUE;
 		}
 
 		if (!check_rt_romdata_exist())
