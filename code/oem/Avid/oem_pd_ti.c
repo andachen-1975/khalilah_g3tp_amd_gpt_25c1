@@ -3239,23 +3239,14 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 
 			case System_230W:
-#if (PROJECT_PLATFORM == OMEN_G3V)
-				if (u32Adp_Watt >= (90*2))
-#else
 				if (u32Adp_Watt >= (65*2))
-#endif
 				{
 					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
 					//CLEAR_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
 				}
 				else
 				{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-
-					if (u32Adp_Watt < (90*2))
-#else
 					if (u32Adp_Watt < (65*2))
-#endif
 					{
 						if (u32Adp_Watt != 0)
 						{

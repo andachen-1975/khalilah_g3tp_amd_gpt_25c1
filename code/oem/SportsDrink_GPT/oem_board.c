@@ -103,10 +103,6 @@ void init_get_board_hwid(void)
 		u8PMIC_MPS_Id = K_BOARD_ID_G3TQ;
 		break;
 	}
-
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	u8PMIC_MPS_Id = K_BOARD_ID_G3V;
-#endif
 }
 
 /*
@@ -115,9 +111,7 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 	UINT16 hw_shutdown_temp = 0x1AC;	/* Thermal Table 80'C */
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	hw_shutdown_temp = 0x181;			/* Thermal Table 85'C */
-#endif
+	//	hw_shutdown_temp = 0x181;		/* Thermal Table 85'C */
 	return hw_shutdown_temp;
 }
 

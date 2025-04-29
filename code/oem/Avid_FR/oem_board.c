@@ -95,18 +95,7 @@ void init_get_board_hwid(void)
 	}
 
 #endif
-	u8PMIC_MPS_Id = K_BOARD_ID_G3TP;
-
-	switch (u8Board_Id)
-	{
-	case KRK_STX_CPU_TI_PD_GN22 :
-		u8PMIC_MPS_Id = K_BOARD_ID_G3TQ;
-		break;
-	}
-
-#if (PROJECT_PLATFORM == OMEN_G3V)
 	u8PMIC_MPS_Id = K_BOARD_ID_G3V;
-#endif
 }
 
 /*
@@ -115,9 +104,7 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 	UINT16 hw_shutdown_temp = 0x1AC;	/* Thermal Table 80'C */
-#if (PROJECT_PLATFORM == OMEN_G3V)
 	hw_shutdown_temp = 0x181;			/* Thermal Table 85'C */
-#endif
 	return hw_shutdown_temp;
 }
 

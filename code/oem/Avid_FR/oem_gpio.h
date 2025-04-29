@@ -96,7 +96,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+		#if (PROJECT_PLATFORM == OMEN_G3V)
 			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
 			#define GCR19_INIT          (0x00|GPD2VS)
 		#else
@@ -443,11 +443,7 @@
 #define GPOTF_INIT      0x10        /* PORT GPO TYPE	*/
 
 #define PORTF0_CTRL     OUTPUT      /* ADP_EN		*/
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define PORTF1_CTRL	OUTPUT      /* HDMI_POWER_EN	*/
-#else
-	#define PORTF1_CTRL OUTPUT      /* EN_5VDDR_USM	*/
-#endif
+#define PORTF1_CTRL		OUTPUT      /* HDMI_POWER_EN	*/
 #define PORTF2_CTRL     ALT         /* MBCLK		*/
 #define PORTF3_CTRL     ALT         /* MBDATA		*/
 #if (DEBUG_DISABLE_ALL_PROTECT)
@@ -550,12 +546,7 @@
  * --------------------------------------------------------------------------
  * GPJ0(EC_RTC_RST)		GPO			0			0			0
  *
- * #if (PROJECT_PLATFORM == OMEN_G3V)
  * GPJ1(SSD2_AUX_RST#)	GPO			0			0			0
- * #else
- * GPJ1(NC)				GPI			0			0			0
- * #endif
- *
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
@@ -565,18 +556,10 @@
  */
 
 #define PORTJ_INIT      0x20        /* PORT Data		*/
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define GPOTJ_INIT      0x22        /* PORT GPO TYPE	*/
-#else
-	#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
-#endif
+#define GPOTJ_INIT      0x22        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define PORTJ1_CTRL	OUTPUT    	/* NVME_SSD2_AUX_RST#	*/
-#else
-	#define PORTJ1_CTRL INPUT    	/* NC			*/
-#endif
+#define PORTJ1_CTRL		OUTPUT    	/* NVME_SSD2_AUX_RST#	*/
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT      /* 5VS5_OM		*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_DISABLE#	*/
@@ -657,13 +640,8 @@
 #define TPM_S0I3_ON()  			CLEAR_MASK(GPDRD,BIT(4))	/* TPM_S0I3 LO	*/
 #define TPM_S0I3_OFF()         	SET_MASK(GPDRD,BIT(4))		/* TPM_S0I3 HI	*/
 
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define EN_5VDDR_USM_ON()	SET_MASK(u8IO_GPDRC,BIT(2))		/* EN_5VDDR_USM HI	*/
-	#define EN_5VDDR_USM_OFF()	CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* EN_5VDDR_USM LO	*/
-#else
-	#define EN_5VDDR_USM_ON()	SET_MASK(GPDRF,BIT(1))		/* EN_5VDDR_USM HI	*/
-	#define EN_5VDDR_USM_OFF()	CLEAR_MASK(GPDRF,BIT(1))	/* EN_5VDDR_USM LO	*/
-#endif
+#define EN_5VDDR_USM_ON()		SET_MASK(u8IO_GPDRC,BIT(2))		/* EN_5VDDR_USM HI	*/
+#define EN_5VDDR_USM_OFF()		CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* EN_5VDDR_USM LO	*/
 
 #define ACPRESENT_ON()          SET_MASK(GPDRH,BIT(6))		/* AC_PRESENT_EC HI	*/
 #define ACPRESENT_OFF()         CLEAR_MASK(GPDRH,BIT(6))    /* AC_PRESENT_EC LO	*/
@@ -682,13 +660,8 @@
 #define ECPWROK_OFF()           CLEAR_MASK(GPDRC,BIT(6))    /* EC_PWROK LO	*/
 
 
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define HDMI_PWR_ON()       SET_MASK(GPDRF,BIT(1))		/* HDMI_PWR HI	*/
-	#define HDMI_PWR_OFF()      CLEAR_MASK(GPDRF,BIT(1))    /* HDMI_PWR LO	*/
-#else
-	#define HDMI_PWR_ON()       SET_MASK(GPDRE,BIT(6))		/* HDMI_PWR HI	*/
-	#define HDMI_PWR_OFF()   	CLEAR_MASK(GPDRE,BIT(6))    /* HDMI_PWR LO	*/
-#endif
+#define HDMI_PWR_ON()       	SET_MASK(GPDRF,BIT(1))		/* HDMI_PWR HI	*/
+#define HDMI_PWR_OFF()      	CLEAR_MASK(GPDRF,BIT(1))    /* HDMI_PWR LO	*/
 
 #define DPWROK_EC_ON()			/**/
 #define DPWROK_EC_OFF()			/**/
@@ -836,10 +809,8 @@
 	#define WLAN_POWER_OFF()    CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* WLAN_PWR_ON LO	*/
 #endif
 
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define SSD2_RST_ON()   	CLEAR_MASK(GPDRJ,BIT(1)) 		/* SSD2_AUX_RST# LO	*/
-	#define SSD2_RST_OFF()    	SET_MASK(GPDRJ,BIT(1)) 			/* SSD2_AUX_RST# HI	*/
-#endif
+#define SSD2_RST_ON()   		CLEAR_MASK(GPDRJ,BIT(1)) 		/* SSD2_AUX_RST# LO	*/
+#define SSD2_RST_OFF()    		SET_MASK(GPDRJ,BIT(1)) 			/* SSD2_AUX_RST# HI	*/
 
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/

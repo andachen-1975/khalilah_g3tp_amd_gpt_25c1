@@ -74,11 +74,7 @@ typedef enum
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define TLOCAL_HOT_S4        	82
-#else
-	#define TLOCAL_HOT_S4           77
-#endif
+#define TLOCAL_HOT_S4           	77
 #define TIME_LOCAL_HOT_S4			20
 
 /*
@@ -120,11 +116,7 @@ typedef enum
 #define T_SYS_DC_OCP_TSP			250		/* 250 * 5ms = 1.25 sec */
 #define T_SYS_DC_OCP_REL_TSP		1000	/* 1000 * 5ms = 5.0 sec */
 #define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define T_SYS_DC_OCP_REL		400		/* 200 * 5ms = 1.0 sec */
-#else
-	#define T_SYS_DC_OCP_REL		200		/* 200 * 5ms = 1.0 sec */
-#endif
+#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 /*
  * The project define of u8PMIC_MPS_Id
  */

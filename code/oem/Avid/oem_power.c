@@ -771,9 +771,6 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	SSD2_RST_OFF();
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -787,9 +784,6 @@ UINT8 PF_ECPWROK_ON(void)
 UINT8 PF_ECPWROK_OFF(void)
 {
 	ECPWROK_OFF();
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	SSD2_RST_ON();
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -1572,10 +1566,8 @@ void OEM_SX_S0CommVar(void)
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
-#if (PROJECT_PLATFORM == OMEN_G3V)
 #ifdef SUPPORT_PNP_UART1
 	UartExitSystemSleep();
-#endif
 #endif
 }
 
@@ -1828,6 +1820,7 @@ void OEM_S0_SXCommVar(void)
 	ExitOcpDebugMode();
 	FanInitOff();
 	CLEAR_MASK(u8POWER_FLAG1,power_on);
+	CLEAR_MASK(u8EVENT_PENDING,evt_ac_dc_change);
 #ifdef AMD_MODERN_STANDBY_S3
 
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
@@ -1912,10 +1905,8 @@ void OEM_S0_SXCommVar(void)
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
-#if (PROJECT_PLATFORM == OMEN_G3V)
 #ifdef SUPPORT_PNP_UART1
 	UartEnterSystemSleep();
-#endif
 #endif
 }
 

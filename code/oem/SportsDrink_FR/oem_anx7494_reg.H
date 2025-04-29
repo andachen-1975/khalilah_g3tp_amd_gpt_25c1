@@ -21,12 +21,8 @@
 const ANX7494_update ANX7974_G7J[] =
 {
 	//Reg,	Value,	ef_addr		  default
-#if (PROJECT_PLATFORM == OMEN_G3V)
 	// G3V Table - 0327
 	{0xAE,	0x68,	0x15},
-#elif (PROJECT_PLATFORM == OMEN_G3TP)
-	{0xAE,	0x67,	0x14},		// 0x66
-#endif
 };
 #endif
 

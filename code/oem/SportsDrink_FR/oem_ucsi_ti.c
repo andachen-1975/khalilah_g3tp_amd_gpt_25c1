@@ -2511,20 +2511,10 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 					{
 						status = typec_battery_charging_status_normal_charging;
 					}
-
-#if (PROJECT_PLATFORM == OMEN_G3V)
 					else if (asPDDataS[portnum].ContractWatt < (90*2))
 					{
 						status = typec_battery_charging_status_not_charging;
 					}
-
-#else
-					else if (asPDDataS[portnum].ContractWatt < (65*2))
-					{
-						status = typec_battery_charging_status_not_charging;
-					}
-
-#endif
 				}
 			}
 		}

@@ -47,11 +47,7 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
  */
 void AdapterOutProtectMethod(void)
 {
-#if (PROJECT_PLATFORM == OMEN_G3V)
 	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME_G3V;
-#else
-	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
-#endif
 	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
 	if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
@@ -65,11 +61,7 @@ void AdapterOutProtectMethod(void)
  */
 void HeavyLoadAdapterOutProtectMethod(void)
 {
-#if (PROJECT_PLATFORM == OMEN_G3V)
 	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME_G3V;
-#else
-	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
-#endif
 	PCH_PROCHOT_ON();
 	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
@@ -88,20 +80,10 @@ void HookAdapterOutProtection(void)
 {
 	if (SystemIsS0)
 	{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-		HeavyLoadAdapterOutProtectMethod();
-#else
-
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
+		if (IS_MASK_CLEAR(u8EVENT_PENDING,evt_ac_dc_change))
 		{
 			HeavyLoadAdapterOutProtectMethod();
 		}
-		else
-		{
-			AdapterOutProtectMethod();
-		}
-
-#endif
 	}
 }
 
@@ -112,17 +94,8 @@ void HookPdAdapterInProtection(void)
 {
 	if (SystemIsS0)
 	{
-#if (PROJECT_PLATFORM == OMEN_G3V)
 		u8OCP_DPLX = (u8DPLX_MAX - 1);
 		HeavyLoadAdapterOutProtectMethod();
-#else
-
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
-		{
-			HeavyLoadAdapterOutProtectMethod();
-		}
-
-#endif
 	}
 }
 
@@ -131,19 +104,21 @@ void HookPdAdapterInProtection(void)
  */
 void HookBarrelOutProtection(void)
 {
+	UINT16 chargecurrent = 0;
+
 	if (SystemIsS0)
 	{
-#if (PROJECT_PLATFORM == OMEN_G3V)
 		u8OCP_DPLX = (u8DPLX_MAX - 1);
 		SET_MASK(u8EVENT_PENDING,evt_ac_dc_change);
 		HeavyLoadAdapterOutProtectMethod();
-#else
-
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
-		{
-			HeavyLoadAdapterOutProtectMethod();
-		}
-
-#endif
+		/* [SIO2377024]
+		 * When barrel plug out, battery charger input current and charging current
+		 * setting keep as barrel power. if battery cap < 50% and charging current
+		 * up to 1C (8A), the PD adapter will over current protect.
+		 *
+		 * Set charging current = 0, after barrel plug-out to reduce power of charger
+		 * EC will redetect system power and configure charger for PD adapter.
+		 */
+		bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, SBC_C_CHG_I, (UINT8 *) &chargecurrent, 0);
 	}
 }

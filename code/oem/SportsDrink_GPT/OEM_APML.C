@@ -221,7 +221,6 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
 	{ 0x3B,					{45		,40		,35		,30		,30		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-#if (PROJECT_PLATFORM == OMEN_G3V)
 /*
  * AMD Dragon Range without P3T and use VDD_TDC and VDD_EDC to limit system
  * power.
@@ -346,7 +345,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40_G3V[] =	// BAT RSOC < 40 %
 	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
 	{ 0x3B,					{30		,30		,25		,20		,20		,10		}},	// APU only	(PPT APU ONLY)
 };
-#endif
+
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
 {
@@ -371,12 +370,9 @@ UINT8 GetApmlIndex(void)
 	{
 		switch (u8PMIC_MPS_Id)
 		{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-
 		case K_BOARD_ID_G3V :
 			index = 5;
 			break;
-#endif
 
 		default:
 			index = 6;
@@ -391,12 +387,9 @@ UINT8 GetApmlIndex(void)
 
 		switch (u8PMIC_MPS_Id)
 		{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-
 		case K_BOARD_ID_G3V :
 			index = 1;
 			break;
-#endif
 
 		default:
 			index = 0;
@@ -1010,14 +1003,11 @@ void apml_mailbox_runtime_service(void)
 
 				switch (u8PMIC_MPS_Id)
 				{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-
 				case K_BOARD_ID_G3V : /* G3V */
 					cmd = AMD_PWR_TBL_DC_UefiMode_G3V[i].cmd;
 					msgIn = 0;
 					msgIn = (UINT32)AMD_PWR_TBL_DC_UefiMode_G3V[i].Var[step] * 1000;	// Unit: mW
 					break;
-#endif
 
 				default : /* G3TP / G3TR / G3TQ */
 					cmd = AMD_PWR_TBL_DC_UefiMode[i].cmd;
@@ -1056,14 +1046,12 @@ void apml_mailbox_runtime_service(void)
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40[i].Var[step] * 1000;	// Unit: mW
 							break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 						case K_BOARD_ID_G3V : /* G3V */
 							cmd = AMD_PWR_TBL_DC_6CELL_less_40_G3V[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40_G3V[i].Var[step] * 1000;	// Unit: mW
 							break;
-#endif
 						}
 
 						apml_runtime_pwr_tbl_No = 60;
@@ -1085,14 +1073,12 @@ void apml_mailbox_runtime_service(void)
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL[i].Var[step] * 1000;			// Unit: mW
 							break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 						case K_BOARD_ID_G3V : /* G3V */
 							cmd = AMD_PWR_TBL_DC_6CELL_G3V[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_G3V[i].Var[step] * 1000;			// Unit: mW
 							break;
-#endif
 						}
 
 						apml_pwr_table_Index = 0x04;
@@ -1116,14 +1102,12 @@ void apml_mailbox_runtime_service(void)
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40[i].Var[step] * 1000;	// Unit: mW
 							break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 						case K_BOARD_ID_G3V : /* w/o NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_less_40_G3V[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40_G3V[i].Var[step] * 1000;	// Unit: mW
 							break;
-#endif
 						}
 
 						apml_runtime_pwr_tbl_No = 60;
@@ -1145,14 +1129,12 @@ void apml_mailbox_runtime_service(void)
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL[i].Var[step] * 1000;			// Unit: mW
 							break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 						case K_BOARD_ID_G3V : /* G3V */
 							cmd = AMD_PWR_TBL_DC_4CELL_G3V[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_G3V[i].Var[step] * 1000;			// Unit: mW
 							break;
-#endif
 						}
 
 						apml_pwr_table_Index = 0x06;
@@ -1278,14 +1260,12 @@ void apml_mailbox_runtime_service(void)
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 						break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 					case K_BOARD_ID_G3V :
 						cmd = AMD_PWR_TBL_AC_UefiMode_G3V[i].cmd;
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode_G3V[i].Var[step] * 1000;	// Unit: mW
 						break;
-#endif
 					}
 
 					apml_pwr_table_Index = 0x10;
@@ -1304,11 +1284,11 @@ void apml_mailbox_runtime_service(void)
 					switch (u8PMIC_MPS_Id)
 					{
 					case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
+						cmd = AMD_PWR_TBL_AC_Light[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
+						break;
 
-					//						cmd = AMD_PWR_TBL_AC_Light[i].cmd;
-					//						msgIn = 0;
-					//						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
-					//						break;
 					case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
 						if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 						{
@@ -1337,36 +1317,12 @@ void apml_mailbox_runtime_service(void)
 						}
 
 						break;
-#if (PROJECT_PLATFORM == OMEN_G3V)
 
 					case K_BOARD_ID_G3V :
-						//						if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
-						//						{
-						//							if ((IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
-						//									|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
-						//							{
-						//								if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
-						//								{
-						//									cmd = AMD_PWR_TBL_AC_Light_PD_65W_G3V[i].cmd;
-						//									msgIn = 0;
-						//									msgIn = (UINT32)AMD_PWR_TBL_AC_Light_PD_65W_G3V[i].Var[step] * 1000;		// Unit: mW
-						//								}
-						//								else
-						//								{
-						//									cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
-						//									msgIn = 0;
-						//									msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
-						//								}
-						//							}
-						//						}
-						//						else
-						//						{
 						cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
-						//						}
 						break;
-#endif
 					}
 
 					apml_pwr_table_Index = 0x40;
@@ -1376,14 +1332,11 @@ void apml_mailbox_runtime_service(void)
 				{
 					switch (u8PMIC_MPS_Id)
 					{
-#if (PROJECT_PLATFORM == OMEN_G3V)
-
 					case K_BOARD_ID_G3V :
 						cmd = AMD_PWR_TBL_AC_G3V[i].cmd;
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC_G3V[i].Var[step] * 1000;				// Unit: mW
 						break;
-#endif
 
 					case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
 					default :

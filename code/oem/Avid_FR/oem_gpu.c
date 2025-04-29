@@ -518,19 +518,8 @@ void GpuSetDeviceState(void)
 					if ((IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
 							|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable)))
 					{
-#if (PROJECT_PLATFORM != OMEN_G3V)
-
-						if ((u8SMART_ADAPTER_ID & 0x0F) == ADP_PD_65W)
-						{
-							u8EC_GPU_DX_STATE = 0xD5;
-							u8GPU_D_Cause = 0x05;
-						}
-						else
-#endif
-						{
-							u8EC_GPU_DX_STATE = 0xD2;
-							u8GPU_D_Cause = 0x06;
-						}
+						u8EC_GPU_DX_STATE = 0xD2;
+						u8GPU_D_Cause = 0x06;
 					}
 				}
 				else

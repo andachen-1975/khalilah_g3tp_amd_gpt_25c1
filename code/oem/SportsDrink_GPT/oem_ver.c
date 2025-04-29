@@ -54,23 +54,6 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "433500";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OMEN_G3V)
-	/* ------------------------------------------------------------------------
-	* Quanta internal information
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3V";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/15";
-	/* ------------------------------------------------------------------------
-	* Customer informations
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
-	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99162M";
-	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9916T1";
-	#endif
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
 
 void LoadECVerToRam(void)

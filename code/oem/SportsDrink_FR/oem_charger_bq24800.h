@@ -323,11 +323,7 @@
 
 	#define BQ24800_0x3C_Setting_PD_65W		0x0A54
 	#define BQ24800_0x3C_Setting_PD_90W		0x4A54
-	#if (PROJECT_PLATFORM == OMEN_G3V)
-		#define BQ24800_0x3C_Setting_PD_100W	0x0A54
-	#else
-		#define BQ24800_0x3C_Setting_PD_100W	0x4A54
-	#endif
+	#define BQ24800_0x3C_Setting_PD_100W	0x0A54
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
@@ -363,13 +359,9 @@
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
 	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 
-	#if (PROJECT_PLATFORM == OMEN_G3V)
-		#define BQ24800_0x3D_Setting_4S1P	0x2D2B
-		#define BQ24800_0x3D_Setting_3S2P	0x392B
-	#else
-		#define BQ24800_0x3D_Setting_4S1P	0x2D2B
-		#define BQ24800_0x3D_Setting_3S2P	0x352B
-	#endif
+	#define BQ24800_0x3D_Setting_4S1P	0x2D2B
+	#define BQ24800_0x3D_Setting_3S2P	0x392B
+
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
 	* b[6:0] PROCHOT Profile Enable -

@@ -20,7 +20,6 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 
-//#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
 #define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
@@ -249,9 +248,7 @@
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT				/* Define : NV Link to update SPL/sPPT */
 	#define AMD_FW18_WA							/* Define : AMD FW18 watchdog function */
-	#if (PROJECT_PLATFORM == OMEN_G3V)
-		#define AMD_SSD_D3HOT						/* Define : AMD SSD D3 HOT support */
-	#endif
+	#define AMD_SSD_D3HOT						/* Define : AMD SSD D3 HOT support */
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
@@ -401,7 +398,7 @@
 //#define HP_BLT_LCAP_DEBUG						/* Define : When define, HP battery Low Temp/Low Cap Testing */
 #define MMIO_ECRAM_SUPPORT				FALSE	/* True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM! */
 #define SUPER_KB_SUPPORT				TRUE    /* True : The power button and LED are located inside the keyboard */
-#define HP_PLN_SUPPORT				TRUE	/* True : SSD PLN protect feature */
+#define HP_PLN_SUPPORT					FALSE	/* True : SSD PLN protect feature */
 #define HP_PC_BEEPSOUND_SUPPORT			FALSE	/* True : PC beep clock */
 #define HP_LID_AUTO_WAKE_24C2					/* Define : Opened Lid to wake system from S4/S5 */
 #define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */
@@ -731,14 +728,8 @@
  * Debug function
 
  ****************************************************************************/
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define SUPPORT_PNP_UART1
-	//#define UART_DEBUG
-#else
-	//#define SUPPORT_PNP_UART1
-	//#define UART_DEBUG
-#endif
-
+#define SUPPORT_PNP_UART1
+//#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE

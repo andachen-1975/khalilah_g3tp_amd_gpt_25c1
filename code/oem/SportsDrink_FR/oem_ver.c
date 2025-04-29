@@ -37,38 +37,21 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OMEN_G3TP)
-	/* ------------------------------------------------------------------------
-	* Quanta internal information
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TP_G3TQ_G3TR";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/07";
-	/* ------------------------------------------------------------------------
-	* Customer informations
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KRK_25C1";
-	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "43351M";
-	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "433500";
-	#endif
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OMEN_G3V)
+#if (PROJECT_PLATFORM == OMEN_G3V)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3V";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/15";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/04/28";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99162M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99181M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9916T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "991800";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

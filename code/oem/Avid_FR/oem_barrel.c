@@ -937,7 +937,6 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_230W):
-#if (PROJECT_PLATFORM == OMEN_G3V)
 					if (u16PD_SysWatt >= (90*2))
 					{
 						return 0;
@@ -947,18 +946,6 @@ UINT8 CheckSystemAdpTooSmall(void)
 						return 1;
 					}
 
-#else
-
-					if (u16PD_SysWatt >= (65*2))
-					{
-						return 0;
-					}
-					else
-					{
-						return 1;
-					}
-
-#endif
 					break;
 
 				default:
