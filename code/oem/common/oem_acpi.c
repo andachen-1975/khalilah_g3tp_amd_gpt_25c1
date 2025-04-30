@@ -329,6 +329,7 @@ const sECRamSS  asECRamSS[] =
 	{&u8WMI_OGH_PL4,           		Hook_39_PL4_fPPT                },
 #endif
 #endif
+	{&u8OGH_GPU_DX_STATE,			Hook_90_OGH_GPU_Dx				},
 #if (HP_SW_FAN_SUPPORT)
 	{&u8SET_FAN1_PWM,				Hook_34_CPUFanRPM				},
 	{&u8SET_FAN2_PWM,				Hook_35_GPUFanRPM				},
@@ -2006,7 +2007,13 @@ void Hook_39_PL4_fPPT(void)
 #endif //(HP_GAMING_MODEL)
 #endif
 
-
+void Hook_90_OGH_GPU_Dx(void)
+{
+	/* The HP OGH not check adapter type to setup GPU Dx state, change to
+	 * oem_gpu.c to control GPU Dx with adapter type.
+	 */
+	//	u8BIOS_OGH_GPU_DX_STATE = u8OGH_GPU_DX_STATE;
+}
 
 /*
  * ACPI Write ECRAM 0x50 to ????
