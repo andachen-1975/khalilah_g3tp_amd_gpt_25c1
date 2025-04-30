@@ -18,11 +18,12 @@
  * Default : 1
  * ****************************************************************************
  */
-#ifdef __UART_DEBUG__
-	#define DEF_MAIN_SERVICE_WITH_PRIORITY 	0
-#else
-	#define DEF_MAIN_SERVICE_WITH_PRIORITY 	1
-#endif
+/* ITE Sugest Set to "0" for preemptive service. */
+//#ifdef __UART_DEBUG__
+#define DEF_MAIN_SERVICE_WITH_PRIORITY 	0
+//#else
+//	#define DEF_MAIN_SERVICE_WITH_PRIORITY 	1
+//#endif
 #define DEF_EC_FIRMWARE_DOZE_SUPPORT 		1
 //#define DEF_EC_FIRMWARE_DOZE_SUPPORT 		0
 
