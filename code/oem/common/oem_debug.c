@@ -56,36 +56,3 @@ void Write_Message_Buffer(BYTE D_Index,BYTE D_Data)
 		u16Message_R_Point = u16Message_R_Temp;
 	}
 }
-
-/**
- * @brief Updates the Shutdown Cause FIFO and stores the shutdown cause in RTC RAM.
- *
- * This function shifts the elements in the Shutdown Cause FIFO array to make room
- * for a new shutdown cause ID. The new shutdown cause ID is then added to the
- * beginning of the FIFO array. Additionally, the shutdown cause is stored in
- * RTC RAM for persistence.
- *
- * @param ShutDnID The shutdown cause ID to be added to the FIFO and stored in RTC RAM.
- *
- * @note The function assumes that the FIFO array has a fixed size of 8 elements.
- *       It also updates the global variables `u8SHUTDOWN_CAUSE` and
- *       `u8ShutDown_Cause1` with the new shutdown cause ID.
- */
-void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
-{
-	UINT8 i;
-
-	/* Shutdown FIFO shift */
-	for (i = 7; i > 0; i--)
-	{
-		ShutDnArray[i] = ShutDnArray[i-1];
-		/* update shutdown code to RTC RAM */
-		BRAM0[SHUTDOWM_BASE+i] = BRAM0[SHUTDOWM_BASE+i-1];
-	}
-
-	ShutDnArray[0] = ShutDnID;
-	u8SHUTDOWN_CAUSE = ShutDnID;
-	u8ShutDown_Cause1 = ShutDnID;
-	/* update shutdown code to RTC RAM */
-	BRAM0[SHUTDOWM_BASE] = ShutDnID;
-}
