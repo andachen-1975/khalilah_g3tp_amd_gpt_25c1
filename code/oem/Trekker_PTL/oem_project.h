@@ -51,6 +51,7 @@
 // G7J, G7JA, G7JB, G7JC
 #define SUP_5VSTB_RST
 #define SUP_KB_LED_PWR
+#define SUP_KB_LED_OFF_ONLY_INTO_MS
 #define SUP_LID_DISABLE			// ("LID_Disable" substitute "EMU_LID")
 #define SUP_FN_AUTO
 #define SEPARATE_POWER_LIMIT

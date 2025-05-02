@@ -665,20 +665,76 @@ void CS_User_Absent(void)
 		switch (u8CS_ABSENT_STATUS)
 		{
 		case 0x00:
-
 			/*
 			 * EC Standard operation
 			 */
-			if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8SYS_MISC1,acpi_os))
+#ifdef SUP_KB_LED_OFF_ONLY_INTO_MS
+			if (u8HOST_CS_FLAG)
+#endif
 			{
-				if (u16PanelOff_LEDOff_Time!=0)
+				if (IS_MASK_CLEAR(u8HP_WMI0,sys_screen_on) && IS_MASK_SET(u8SYS_MISC1,acpi_os))
 				{
-					u16PanelOff_LEDOff_Time--;
-					break;
+					if (u16PanelOff_LEDOff_Time!=0)
+					{
+						u16PanelOff_LEDOff_Time--;
+						break;
+					}
+
+					if (u16PanelOff_LEDOff_Time==0)
+					{
+						SET_MASK(u8KBLed_Event, CS_Leave_LED);
+						CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
+						NUMLED_OFF();
+						CAPLED_OFF();
+						TP_LED_OFF();
+						FNLK_LED_OFF();
+						EnterKBLedOffState();
+#ifdef SUP_KB_LED_PWR
+						KB_LED_PWR_OFF();
+#endif
+					}
 				}
 
-				if (u16PanelOff_LEDOff_Time==0)
+				if (u8HOST_CS_FLAG)
 				{
+					if ((u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL_1))
+					{
+						return;
+					}
+
+#if 0	// NEED TO CHECK
+					// Clear CPU/IR average buffer index, to avoid fan active after resume.
+					bTemp8SIndex = 0;
+					CPU_8S_Temp = 0;
+					CPU_16S_Temp = 0;
+					CPU_64S_Temp = 0;
+					u8CPU_TEMP = 0;
+#if (IR_SENSOR_SUPPORT)
+					u8IR_8S_Index = 0;
+					u8IR_8S_Temp = 0;
+					u8IR_SENSOR_TEMP = 0;
+#endif
+#endif
+					u8CS_ABSENT_STATUS = 0x01;
+					u16CS_Wait_Thermal_Ready = 600;		/* Delay 3s for wait thermal table ready */
+#if (HP_INTEL_FAN_POLICY_25C1)
+#if (HP_GAMING_MODEL)
+					u8HP_OGH_FLAG = 0;
+					u8MISC_FLAG1 = 0;
+					u8SET_FAN1_PWM = 0xFF;
+					u8SET_FAN2_PWM = 0xFF;
+					u8HP_OGH_TIMER = 0;
+#endif
+#if (IR_SENSOR_SUPPORT)
+					u8Thermal_Id_Last = u8Thermal_Id;
+					u8Thermal_Id = Use_Thermistor;		/* change to select board sensor */
+					InitThermalTable1();
+					InitThermalTable2();
+#endif
+#else
+					Fan1FullOff();
+					Fan2FullOff();
+#endif
 					SET_MASK(u8KBLed_Event, CS_Leave_LED);
 					CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
 					NUMLED_OFF();
@@ -686,79 +742,27 @@ void CS_User_Absent(void)
 					TP_LED_OFF();
 					FNLK_LED_OFF();
 					EnterKBLedOffState();
-#ifdef SUP_KB_LED_PWR
-					KB_LED_PWR_OFF();
-#endif
-				}
-			}
-
-			if (u8HOST_CS_FLAG)
-			{
-				if ((u8CPU_RTL_TEMP > EC_CSTEMP_CRITICAL_1))
-				{
-					return;
-				}
-
-#if 0	// NEED TO CHECK
-				// Clear CPU/IR average buffer index, to avoid fan active after resume.
-				bTemp8SIndex = 0;
-				CPU_8S_Temp = 0;
-				CPU_16S_Temp = 0;
-				CPU_64S_Temp = 0;
-				u8CPU_TEMP = 0;
-#if (IR_SENSOR_SUPPORT)
-				u8IR_8S_Index = 0;
-				u8IR_8S_Temp = 0;
-				u8IR_SENSOR_TEMP = 0;
-#endif
-#endif
-				u8CS_ABSENT_STATUS = 0x01;
-				u16CS_Wait_Thermal_Ready = 600;		/* Delay 3s for wait thermal table ready */
-#if (HP_INTEL_FAN_POLICY_25C1)
-#if (HP_GAMING_MODEL)
-				u8HP_OGH_FLAG = 0;
-				u8MISC_FLAG1 = 0;
-				u8SET_FAN1_PWM = 0xFF;
-				u8SET_FAN2_PWM = 0xFF;
-				u8HP_OGH_TIMER = 0;
-#endif
-#if (IR_SENSOR_SUPPORT)
-				u8Thermal_Id_Last = u8Thermal_Id;
-				u8Thermal_Id = Use_Thermistor;		/* change to select board sensor */
-				InitThermalTable1();
-				InitThermalTable2();
-#endif
-#else
-				Fan1FullOff();
-				Fan2FullOff();
-#endif
-				SET_MASK(u8KBLed_Event, CS_Leave_LED);
-				CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
-				NUMLED_OFF();
-				CAPLED_OFF();
-				TP_LED_OFF();
-				FNLK_LED_OFF();
-				EnterKBLedOffState();
 #if (SUPER_KB_SUPPORT)
 
-				if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
-				{
-					LED_DimmingMode_Enable();
-				}
-				else
-				{
-					LED_DimmingMode_Disable();
-					PWRLED1_OFF();
-				}
+					if (IS_MASK_CLEAR(u8EVENT_STATUS,evt_lid))
+					{
+						LED_DimmingMode_Enable();
+					}
+					else
+					{
+						LED_DimmingMode_Disable();
+						PWRLED1_OFF();
+					}
 
 #else
-				/* Power LED at the outside of keyboard */
-				/* Always dimming due to LED outside of keyboard */
-				LED_DimmingMode_Enable();
+					/* Power LED at the outside of keyboard */
+					/* Always dimming due to LED outside of keyboard */
+					LED_DimmingMode_Enable();
 #endif
 #if (TYPEC_PD_SUPPORT)
-				oem_pd_S0ToS0iX();
+					oem_pd_S0ToS0iX();
 #endif
+				}
 			}
 
 			break;
