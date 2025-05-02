@@ -279,66 +279,69 @@ void SetCPUPLxSetting(void)
 		{
 			PowerLimit1TDP = (65 * 8);
 			PowerLimit2Max = (80 * 8);
+			PowerLimit4Max = (238 * 8);
+			/*
+						if (u16BAT1_DCAP <= 4550)
+						{
+							if (u8BAT1_RSOC >= 70) // >= 70%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[0] * 8);
+							}
+							else if (u8BAT1_RSOC >= 40) // >= 40%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[1] * 8);
+							}
+							else if (u8BAT1_RSOC >= 20) // >= 20%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[2] * 8);
+							}
+							else // < 20%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
+							}
 
-			if (u16BAT1_DCAP <= 4550)
-			{
-				if (u8BAT1_RSOC >= 70) // >= 70%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[0] * 8);
-				}
-				else if (u8BAT1_RSOC >= 40) // >= 40%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[1] * 8);
-				}
-				else if (u8BAT1_RSOC >= 20) // >= 20%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[2] * 8);
-				}
-				else // < 20%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
-				}
+							PowerLimit4Max += (u16PD_SysWatt/2) * 8;
 
-				PowerLimit4Max += (u16PD_SysWatt/2) * 8;
+							if (PowerLimit4Max >= (170 * 8))
+							{
+								PowerLimit4Max = (170 * 8);
+							}
+						}
+						else
+						{
+							if (u8BAT1_RSOC >= 70) // >= 70%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[0] * 8);
+							}
+							else if (u8BAT1_RSOC >= 40) // >= 40%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[1] * 8);
+							}
+							else if (u8BAT1_RSOC >= 20) // >= 20%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[2] * 8);
+							}
+							else // < 20%
+							{
+								PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
+							}
 
-				if (PowerLimit4Max >= (170 * 8))
-				{
-					PowerLimit4Max = (170 * 8);
-				}
-			}
-			else
-			{
-				if (u8BAT1_RSOC >= 70) // >= 70%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[0] * 8);
-				}
-				else if (u8BAT1_RSOC >= 40) // >= 40%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[1] * 8);
-				}
-				else if (u8BAT1_RSOC >= 20) // >= 20%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[2] * 8);
-				}
-				else // < 20%
-				{
-					PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
-				}
+							PowerLimit4Max += (u16PD_SysWatt/2) * 8;
 
-				PowerLimit4Max += (u16PD_SysWatt/2) * 8;
-
-				if (PowerLimit4Max >= (154 * 8))
-				{
-					PowerLimit4Max = (154 * 8);
-				}
-			}
+							if (PowerLimit4Max >= (154 * 8))
+							{
+								PowerLimit4Max = (154 * 8);
+							}
+						}
+			*/
 		}
 		// AC only
 		else
 		{
 			PowerLimit1TDP = (((u16PD_SysWatt/2) - 30) * 8);
 			PowerLimit2Max = (((u16PD_SysWatt/2) - 20) * 8);
-			PowerLimit4Max = (u16PD_SysWatt/2) * 8;
+			//PowerLimit4Max = (u16PD_SysWatt/2) * 8;
+			PowerLimit4Max = (238 * 8);
 		}
 	}
 	// DC only
