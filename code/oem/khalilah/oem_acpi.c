@@ -2040,7 +2040,7 @@ void ACPI_Cmd_DD_BIOS_ESCD_Update(void)
 }
 
 /**
- * @brief Disables the touch screen functionality.
+ * @brief Disables the touchpad functionality.
  *
  * This function sends specific debug commands to the EC (Embedded Controller),
  * powers off the touch screen, and clears the touch screen enable flag in the
@@ -2050,7 +2050,7 @@ void ACPI_Cmd_DD_BIOS_ESCD_Update(void)
  *       EC and touch screen power control. Ensure proper hardware initialization
  *       before calling this function.
  */
-void ACPI_Cmd_DE_Touch_Screen_Disable(void)
+void ACPI_Cmd_DE_Touchpad_Disable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
@@ -2059,7 +2059,7 @@ void ACPI_Cmd_DE_Touch_Screen_Disable(void)
 }
 
 /**
- * @brief Enables the touch screen by sending specific commands to the EC (Embedded Controller),
+ * @brief Enables the touchpad by sending specific commands to the EC (Embedded Controller),
  *        powering on the touchpad, and setting the appropriate platform flag.
  *
  * This function performs the following steps:
@@ -2070,7 +2070,7 @@ void ACPI_Cmd_DE_Touch_Screen_Disable(void)
  * @note Ensure that the EC and platform-specific variables are properly initialized
  *       before calling this function.
  */
-void ACPI_Cmd_DF_Touch_Screen_Enable(void)
+void ACPI_Cmd_DF_Touchpad_Enable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
@@ -2099,11 +2099,11 @@ void hook_oem_Dx_command(UINT8 acpi_cmd)
 		break;
 
 	case 0x0E :
-		ACPI_Cmd_DE_Touch_Screen_Disable();
+		ACPI_Cmd_DE_Touchpad_Disable();
 		break;
 
 	case 0x0F :
-		ACPI_Cmd_DF_Touch_Screen_Enable();
+		ACPI_Cmd_DF_Touchpad_Enable();
 		break;
 	}
 }
