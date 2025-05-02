@@ -409,6 +409,9 @@ UINT8 S0_Dev_Pwr_On(void)
 	OEM_USBPS_CONTROL(USBMode_CDP);
 #endif	/*(EC_USB_CHARGER) */
 	LTE_POWER_ON();
+#ifdef NV_DDS_SUPPORT
+	SetPanelDDSMode();
+#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)

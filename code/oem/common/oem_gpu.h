@@ -81,5 +81,9 @@ extern void GpuDynamicBoostEvent(void);
 extern void GpuDynamicBoostHandle(void);
 extern void GpuClearDplxSetting(void);
 
-
+#ifdef NV_DDS_SUPPORT
+	extern void SetPanelDDSMode(void);
+	extern void Hook_F0_DDS_STA(void);
+	extern void Hook_B8_DDS_PWM(void);
+#endif
 #endif

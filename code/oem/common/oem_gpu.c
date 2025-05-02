@@ -878,5 +878,90 @@ void GpuClearDplxSetting(void)
 	u8WMI_NV_PL4 = 0;
 #endif
 }
+
+#ifdef NV_DDS_SUPPORT
+/*
+ * Setup Panel DDS (Display Device Service) mode - enable pnael brightness control pin
+ */
+void SetPanelDDSMode(void)
+{
+	switch (BoardID)
+	{
+	case GPU_ID1_NV_GN22_X6_KRK:
+	case GPU_ID2_NV_GN22_X4_KRK:
+	case GPU_ID3_NV_GN22_X2_KRK:
+	case GPU_ID6_NV_GN22_X6_STX:
+	case GPU_ID7_NV_GN22_X4_STX:
+	case GPU_ID8_NV_GN22_X2_STX:
+		if (IS_MASK_SET(MPLT_MISC,MVboard_ID))
+		{
+			if (IS_MASK_SET(u8DEVICE_FLAG, bios_dds_mode))
+			{
+				PANEL_DDS_On();
+			}
+			else
+			{
+				PANEL_DDS_Off();
+			}
+		}
+
+		break;
+
+	default:
+		PANEL_DDS_None();
+		break;
+	}
+}
+
+void Hook_F0_DDS_STA(void)
+{
+	if ((BoardID != GPU_ID1_NV_GN21X6) && (BoardID != GPU_ID2_NV_GN21X4)
+			&& (BoardID != GPU_ID3_NV_GN21X2))
+	{
+		return;
+	}
+
+	if (IS_MASK_SET(MPLT_MISC,MVboard_ID))
+		//if (GPU_TYPE == AMD_R22M_E65_75_MV)
+	{
+		PANEL_DDS_Off();	//EC_PWM
+
+		if (IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+		{
+			SET_MASK(u8DEVICE_FLAG, bios_panel_reset);
+			IO_PANEL_RST_OFF();
+		}
+		else
+		{
+			if (IS_MASK_SET(u8DEVICE_FLAG, bios_panel_reset))
+			{
+				IO_PANEL_RST_OFF();
+			}
+			else
+			{
+				IO_PANEL_RST_ON();
+			}
+		}
+
+		if (IS_MASK_SET(u8DEVICE_FLAG, bios_mux_control))
+		{
+			IO_MUX_CTRL_BIOS_ON();
+		}
+		else
+		{
+			IO_MUX_CTRL_BIOS_OFF();
+		}
+	}
+}
+
+void Hook_B8_DDS_PWM(void)
+{
+	if (IS_MASK_SET(MPLT_MISC, Cybug_GPU_E7))
+	{
+		DDS_EC_PWM = (u8BIOS_DDS_PWM * 2) ;
+	}
+}
+#endif
+
 /*-----------------------------------------------------------------------------
  * End */

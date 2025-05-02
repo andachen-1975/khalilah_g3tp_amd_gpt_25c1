@@ -1440,14 +1440,17 @@ typedef struct _BAT_Type_Data
 /* Free 0x03EF */
 
 #define u8DEVICE_FLAG 			    ECMEM_U8(ECRAM+0xF0)
+#define bios_panel_reset			BIT0	/* 1: Panel reset on in NV DDS mode */
 //#define auto_brightness		    BIT0	/* 1: auto switch brightness */
 //#define brightness_down_count     BIT1 	/* 1: decrease brightness count */
 #define wwan_status	            	BIT2	/* 1: Record WWAN power */
 #define bios_wwan_en 	            BIT3 	/* 1: Sync with BIOS command */
+#define bios_dds_mode				BIT4	/* 1: NV DDS mode enable */
 //#define resume_from_s3	        BIT4	/* 1: Resume from S3 for fan self test */
 //#define wlan_status	  		    BIT5	/* 1: Record WLAN power */
 //#define bios_wlan_en		        BIT6	/* 1: Sync with BIOS command */
 //#define thmhot_to_s4		        BIT7	/* 1: Notify thermal process hot to BIOS to do S4 */
+#define bios_mux_control			BIT7
 
 #define u8BAT1_LOW_TIMER 			ECMEM_U8(ECRAM+0xF1) 	/* battery low delay */
 #define u8DEVICE_FLAG1 				ECMEM_U8(ECRAM+0xF2)

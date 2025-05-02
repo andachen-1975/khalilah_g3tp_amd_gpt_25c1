@@ -340,6 +340,10 @@ const sECRamSS  asECRamSS[] =
 #if (HP_BAT_CARE_SUPPORT)
 	{&u8OGH_STATUS,					Hook_51_HP_BHM					},
 #endif
+#ifdef NV_DDS_SUPPORT
+	{&u8OGH_STATUS,					Hook_F0_DDS_STA					},
+	{&u8BIOS_DDS_PWM,				Hook_B8_DDS_PWM					},
+#endif
 };
 
 /*
@@ -1650,6 +1654,9 @@ void Hook_A7_MultiSku(void)
 {
 	InitThermalTable1();
 	InitThermalTable2();
+#ifdef NV_DDS_SUPPORT
+	SetPanelDDSMode();
+#endif
 	EC6266_RamDebug(0xA7);
 #if (EC_THERMISTOR_SUPPORT)
 	init_HW_VC();
@@ -2023,6 +2030,10 @@ void Hook_50_PlatformControl(void)
 	if (IS_MASK_SET(u8PLATFORM_MISC,button_driver_en))
 	{
 	}
+
+#ifdef NV_DDS_SUPPORT
+	SetPanelDDSMode();
+#endif
 }
 
 #if (HP_BAT_CARE_SUPPORT)
