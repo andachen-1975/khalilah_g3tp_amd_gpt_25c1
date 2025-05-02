@@ -156,12 +156,11 @@ extern void ECSelectorComd(void);
 extern void WritePCUCmd(void);
 extern void ReadPCUCmd(void);
 extern void ReadPCUCmd01_GSSS(void);
-extern void RetWSelectorACK(void);
+extern void AcknowledgeSmartSelectorWrite(void);
 extern void WritePCUCmd23_SMI(void);
 
 extern void ResetSCIEvent(void);
 extern void ResetSMIEvent(void);
-extern void ShutdownCauseFIFO(unsigned char ShutDnID);
 extern void Hook_Setup_81_reg(void);
 extern void Hook_Setup_AE_reg(void);
 extern void Hook_Setup_C8_reg(void);
