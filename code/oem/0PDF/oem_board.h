@@ -21,8 +21,9 @@
 typedef enum
 {
 	NULL_BOARDID	 					= 0,
-	KRK_CPU_TI_PD_GN22					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	KRK_AMD_RTK_PD_OPP					= 0x90,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
+	APU_KRK_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_KRK_STX_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_KRK_RTK_PD_OPP					= 0x90,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
 	NO_SUPPORT_UPDATE 					= 0xFF,
 } eModelID;
 
@@ -152,10 +153,14 @@ typedef enum
 /*
  * HP battery level setting
  */
-#define HP_Low_battery_level        	12
-#define HP_Reserve_battery_level    	10
-#define HP_Critical_battery_level   	7
+#define HP_Low_battery_level        12
+#define HP_Reserve_battery_level    10
+#define HP_Critical_battery_level   7
 
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);

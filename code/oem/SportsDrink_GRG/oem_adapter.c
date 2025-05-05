@@ -80,7 +80,7 @@ void HookAdapterOutProtection(void)
 {
 	if (SystemIsS0)
 	{
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
+		if (u8Board_Id == APU_KRK_STX_TI_PD_GN22)
 		{
 			if (IS_MASK_CLEAR(u8EVENT_PENDING,evt_ac_dc_change))
 			{
@@ -101,7 +101,7 @@ void HookPdAdapterInProtection(void)
 {
 	if (SystemIsS0)
 	{
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
+		if (u8Board_Id == APU_KRK_STX_TI_PD_GN22)
 		{
 			HeavyLoadAdapterOutProtectMethod();
 		}
@@ -117,7 +117,7 @@ void HookBarrelOutProtection(void)
 
 	if (SystemIsS0)
 	{
-		if (u8Board_Id == KRK_STX_CPU_TI_PD_GN22)
+		if (u8Board_Id == APU_KRK_STX_TI_PD_GN22)
 		{
 			u8OCP_DPLX = (u8DPLX_MAX - 1);
 			SET_MASK(u8EVENT_PENDING,evt_ac_dc_change);

@@ -743,7 +743,7 @@ void InitThermalTable1(void)
 			break;
 		}
 
-		if (u8Board_Id == KRK_AMD_RTK_PD_OPP)
+		if (u8Board_Id == APU_KRK_RTK_PD_OPP)
 		{
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 		}

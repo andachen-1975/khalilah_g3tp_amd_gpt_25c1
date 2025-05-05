@@ -138,6 +138,11 @@ typedef enum
 #define T_SYS_DC_OCP				BAT_OCP_times
 #define T_SYS_DC_OCP_REL			BAT_OCP_R_times
 
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern void WABoardIdOverWrite(void);
