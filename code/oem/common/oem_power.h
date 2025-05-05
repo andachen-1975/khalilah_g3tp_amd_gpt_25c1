@@ -82,6 +82,8 @@
 #define S4_GPU_HOT_TO_S4		0x46
 #define S4_BOARD_HOT_TO_S4		0x47
 #define S4_IEC_62368_HOT_TO_S4	0x48
+#define S4_CPU_HOT_FAN_STALL    0x49
+
 
 /* 0x50 - 0x5F */
 #define SC_SystemS5             0x55    /* System into S5 */

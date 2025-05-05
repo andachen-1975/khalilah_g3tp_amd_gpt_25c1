@@ -17,11 +17,15 @@
  * Project Setting
  */
 
-#define OPP_RPL						1
-#define OPP_ADLN					2
-#define OPP_JSL						3
-#define OEM_BALABALA				4
-#define OMEN_HPT					5
+#define OPP_RPL						0x01
+#define OPP_ADLN					0x02
+#define OPP_JSL						0x03
+#define OEM_BALABALA				0x04
+#define OMEN_HPT					0x05
+#define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
+#define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
+#define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
+
 
 #define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */
 

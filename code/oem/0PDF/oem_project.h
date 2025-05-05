@@ -17,10 +17,11 @@
  * Project Setting
  */
 
-#define OMEN_G3TP					0x80	/* AMD Krackan G3TP and G3TQ */
-#define OMEN_G3TR					0x81	/* AMD Strix Point G3TR */
+#define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
+#define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
+#define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
 
-#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0PDF	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1

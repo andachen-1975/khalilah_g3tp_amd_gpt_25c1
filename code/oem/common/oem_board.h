@@ -179,6 +179,11 @@ typedef enum
 #define T_SYS_DC_OCP				64		/* 64 * 5ms = 320 ms */
 #define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern UINT8 GetGpuIdToDxState(void);

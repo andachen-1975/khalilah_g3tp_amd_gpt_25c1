@@ -140,10 +140,8 @@
 #define Read_CPU_Error_Tjmax_100W   90
 #define Read_CPU_Error_Tjmax_105W   90
 
-#if (PROJECT_PLATFORM == OMEN_G3TR)
-	#define FAN1_ALWAYS_ON_SPEED		16
-	#define FAN2_ALWAYS_ON_SPEED		14
-#endif
+#define FAN1_ALWAYS_ON_SPEED		16
+#define FAN2_ALWAYS_ON_SPEED		14
 
 /*
  * Function prototype

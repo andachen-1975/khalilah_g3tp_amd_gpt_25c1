@@ -124,6 +124,11 @@ typedef enum
 #define K_BOARD_ID_G3TP				1
 #define K_BOARD_ID_G3TQ				2
 
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern UINT8 GetGpuIdToDxState(void);

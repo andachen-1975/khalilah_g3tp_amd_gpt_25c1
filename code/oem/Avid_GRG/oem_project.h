@@ -19,6 +19,7 @@
 
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
+#define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
 
 #define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
 

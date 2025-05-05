@@ -94,7 +94,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3TR))
+		#if (PROJECT_PLATFORM == OPP_0PDF)
 			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
 			#define GCR19_INIT          (0x00|GPD2VS|GPD0VS)
 		#else
@@ -302,7 +302,7 @@
 #define PORTA3_CTRL     ALT           	/* KB_LED_EN	*/
 #define PORTA4_CTRL     ALT          	/* FAN1_PWM		*/
 #define PORTA5_CTRL     ALT       		/* FAN2_PWM		*/
-#define PORTA6_CTRL     OUTPUT      	/* BAT_DISABLE_ODL*/		// modify	
+#define PORTA6_CTRL     OUTPUT      	/* BAT_DISABLE_ODL*/		// modify
 #define PORTA7_CTRL     OUTPUT          /* CAPSLED#		*/
 
 /*-----------------------------------------------------------------------------
@@ -362,7 +362,7 @@
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 		*/
 #define PORTC5_CTRL     ALT             /* MY17 			*/
 #define PORTC6_CTRL		OUTPUT       	/* EC_PWROK# 		*/			// modify
-#define PORTC7_CTRL     INPUT        	/* HWPG 			*/			// modify	
+#define PORTC7_CTRL     INPUT        	/* HWPG 			*/			// modify
 
 /*-----------------------------------------------------------------------------
  * GPIO Port D Registers define
@@ -386,10 +386,10 @@
 #define PORTD1_CTRL     OUTPUT        	/* DNBSWON#			*/
 #define PORTD2_CTRL     INPUT           /* EC_ERST#/LPC_RST#*/
 #define PORTD3_CTRL     OUTPUT          /* SIO_EXT_SCI#		*/
-#define PORTD4_CTRL     OUTPUT          /* MBATLED0#TPC		*/		// modify	
+#define PORTD4_CTRL     OUTPUT          /* MBATLED0#TPC		*/		// modify
 #define PORTD5_CTRL     OUTPUT          /* MAINON			*/
 #define PORTD6_CTRL     ALT             /* FAN1SIG			*/
-#define PORTD7_CTRL     OUTPUT	        /* THRM_ALERT_HW#1	*/		// modify	
+#define PORTD7_CTRL     OUTPUT	        /* THRM_ALERT_HW#1	*/		// modify
 
 /*-----------------------------------------------------------------------------
  * GPIO Port E Registers define
@@ -409,7 +409,7 @@
 #define PORTE_INIT      0x00        	/* PORT DATA		*/
 #define GPOTE_INIT      0x00            /* PORT GPO TYPE	*/
 
-#define PORTE0_CTRL     OUTPUT       	/* APU_S5_ON 		*/		// modify	
+#define PORTE0_CTRL     OUTPUT       	/* APU_S5_ON 		*/		// modify
 #define PORTE1_CTRL     INPUT      		/* PDEC_I2C_IRQ#	*/		// modify
 #define PORTE2_CTRL     OUTPUT          /* VRON				*/
 #define PORTE3_CTRL     INPUT           /* SLP_S3#			*/
@@ -440,10 +440,10 @@
 #define PORTF1_CTRL     ALT      	/* TPDATA			*/
 #define PORTF2_CTRL     ALT         /* MBCLK			*/
 #define PORTF3_CTRL     ALT         /* MBDATA			*/
-#define PORTF4_CTRL     INPUT 		/* MUTELED_CNTL_EC	*/		// modify	
-#define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC		*/		// modify		
-#define PORTF6_CTRL     INPUT    	/* ADP_EN			*/		// modify	
-#define PORTF7_CTRL     INPUT 		/* FAN_SEL_EC		*/		// modify		
+#define PORTF4_CTRL     INPUT 		/* MUTELED_CNTL_EC	*/		// modify
+#define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC		*/		// modify
+#define PORTF6_CTRL     INPUT    	/* ADP_EN			*/		// modify
+#define PORTF7_CTRL     INPUT 		/* FAN_SEL_EC		*/		// modify
 
 /*-----------------------------------------------------------------------------
  * GPIO Port G Registers define
@@ -464,7 +464,7 @@
 #define GPOTG_INIT		0x00        	/* PORT GPO TYPE	*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#			*/
-#define PORTG1_CTRL     OUTPUT          /* AC_LED_ON#_TPC	*/		// modify	
+#define PORTG1_CTRL     OUTPUT          /* AC_LED_ON#_TPC	*/		// modify
 #define PORTG2_CTRL     OUTPUT          /* S5_ON			*/
 //#define PORTG3_CTRL   INPUT           /* N/A				*/
 //#define PORTG4_CTRL   INPUT           /* N/A				*/
@@ -493,11 +493,11 @@
 #define PORTH0_CTRL     OUTPUT     	/* EC_TYPEC_CHG_HI	*/
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL 	*/
 #define PORTH2_CTRL     ALT         /* PDEC_I2C_SDA 	*/
-#define PORTH3_CTRL     INPUT      	/* WLAN_RST#		*/		// modify		
+#define PORTH3_CTRL     INPUT      	/* WLAN_RST#		*/		// modify
 #define PORTH4_CTRL     INPUT      	/* TP_INTH#_L_EC	*/
-#define PORTH5_CTRL     OUTPUT    	/* PCI_SERR#		*/		// modify		
-#define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/		// modify	
-#define PORTH7_CTRL     OUTPUT   	/* PLN#				*/		// modify		
+#define PORTH5_CTRL     OUTPUT    	/* PCI_SERR#		*/		// modify
+#define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/		// modify
+#define PORTH7_CTRL     OUTPUT   	/* PLN#				*/		// modify
 
 /*-----------------------------------------------------------------------------
  * GPIO Port I Registers define
@@ -517,7 +517,7 @@
 #define PORTI_INIT      0x00        /* PORT Data		*/
 #define GPOTI_INIT      0x00        /* PORT GPO TYPE	*/
 
-#define PORTI0_CTRL     INPUT   	/* KB_BL_DET#		*/		// modify	
+#define PORTI0_CTRL     INPUT   	/* KB_BL_DET#		*/		// modify
 #define PORTI1_CTRL     ALT         /* AD_TYPE			*/
 #define PORTI2_CTRL     ALT         /* ADAPTER_SEL_EC	*/
 #define PORTI3_CTRL     ALT         /* BAT_I			*/
