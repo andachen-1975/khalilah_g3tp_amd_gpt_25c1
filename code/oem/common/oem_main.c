@@ -842,7 +842,9 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
+#if (PLATFORM_ID == AMD_PLATFORM)
 		SET_MASK(u8SMBus2_Flag1, F_Poll_CPU);
+#endif
 	}
 
 #if (HP_BLT_SUPPORT)

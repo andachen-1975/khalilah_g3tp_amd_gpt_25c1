@@ -2397,13 +2397,15 @@ void Hook_AA_MsUuidF34(void)
 #if (nVidia_DBDC_SUPPORT)
 		GpuDynamicBoostEvent();
 #endif
-#if (PLATFORM_ID==AMD_PLATFORM)
+#if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
+#ifdef AMD_MODERN_STANDBY_S3
 
 		if (pPPM.pUCSI->unCCI.byte[3] || pPPM.pUCSI->unCCI.byte[0])
 		{
 			ucsi_opm_set_alert();
 		}
 
+#endif
 #endif
 #else
 #ifdef HP_CONNECTEDSTANDBY
@@ -2500,12 +2502,14 @@ void Hook_CA_MsUuidF56(void)
 		}
 
 #if (HP_AMD_FAN_POLICY_25C1)
+#if (IR_SENSOR_SUPPORT)
 		/*
 		 * Reload IR Thermal Table after M.S fn-6 (Exit deep sleep)
 		 * The Thermal Table initialize at IR sensor initialize done not
 		 * at this moment.
 		 */
 		Init_OST_IR_Sensor();
+#endif
 #endif
 	}
 

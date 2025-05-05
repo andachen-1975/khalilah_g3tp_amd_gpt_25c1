@@ -382,6 +382,7 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Set_Prochot_Dur       	BIT4
 	#define F_Set_Opt2              	BIT5
 	#define F_Set_Opt1              	BIT6
+	#define F_Set_AC_LIM2        		BIT7
 
 	#define u8SMBus1_Flag7          	ECMEM_U8(OEMRAM2+0x45)
 	#define F_Set_AC_Prochot        	BIT0
@@ -2120,7 +2121,11 @@ typedef struct _AMD_GPU_Data
 #endif
 
 #define u8Thermistor3_Dbg_Temp		ECMEM_U8(OEMRAM5+0xF0)
-/* Free 0x05F1 ~ 0x05F7 */
+#define Thermal62368Status			ECMEM_U8(OEMRAM5+0xF1)
+#define Trigger62368SetWatt     	BIT0
+
+
+/* Free 0x05F2 ~ 0x05F7 */
 
 /* ### 0x05F8 ~ 0x05FF ###
  * OEM G-Sensor function
@@ -4360,7 +4365,10 @@ typedef struct _FAN_ERROR_LOG
 	#define	u8StillFan_ErrorCount	ECMEM_U8(OEMRAM17+0x90)
 	#define StillFanErrorCNT_MAX	180
 #endif
-/* Free 0x1791 ~ 0x179F */
+/* Free 0x1791 */
+#define u16Fan_Stall_Temp_Count     ECMEM_U16(OEMRAM17+0x92)
+
+/* Free 0x1794 ~ 0x179F */
 
 #if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE == MULTI_PD))
 #if (TYPEC_PD_TYPE & TI_PD)
@@ -4371,7 +4379,8 @@ typedef struct _FAN_ERROR_LOG
 	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
 	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
 #endif
-/* Free 0x17A7 ~ 0x17AF */
+
+/* Free 0x17A7  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

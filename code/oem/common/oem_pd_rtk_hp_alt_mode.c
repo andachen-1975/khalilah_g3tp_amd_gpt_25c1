@@ -408,6 +408,20 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 
 	ECBTemp1 = (HP_ALT_PWRState[port]);
 	ECBTemp2 = (u8System_Pwr_State + u8HOST_CS_FLAG);
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (u8HOST_CS_FLAG)
+	{
+		if ((ECBTemp1 == (SYSTEM_S3 + u8HOST_CS_FLAG))
+				||(ECBTemp1 == (SYSTEM_S0 + u8HOST_CS_FLAG))
+		   )
+		{
+			// Do updated to prevent blinking.
+			ECBTemp2 = ECBTemp1;
+		}
+	}
+
+#endif
 
 	// SYNC STATUS
 	if ((ECBTemp1 != ECBTemp2) || RT_HP_ALT_DebugLed[port])
@@ -443,7 +457,16 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 			}
 			else if (SystemIsS3)
 			{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+				if (HP_ALT_PWRState[port] != (SYSTEM_S3 + u8HOST_CS_FLAG))
+				{
+					HP_ALT_LEDSTEP[port] = 3;
+				}
+
+#else
 				HP_ALT_LEDSTEP[port] = 2;
+#endif
 			}
 			else
 			{
@@ -477,7 +500,20 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 				}
 				else
 				{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+					if (SystemIsS3)
+					{
+						HP_ALT_PWRState[port] = (SYSTEM_S3 + u8HOST_CS_FLAG);
+					}
+					else
+					{
+						HP_ALT_PWRState[port] = (SYSTEM_S0 + u8HOST_CS_FLAG);
+					}
+
+#else
 					HP_ALT_PWRState[port] = (SYSTEM_S0 + u8HOST_CS_FLAG);
+#endif
 				}
 
 				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON | HP_ALT_VW_PWR_LED_PATTERN_ON | HP_ALT_VW_PWR_LED_PATTERN_SELECT), 0x00);

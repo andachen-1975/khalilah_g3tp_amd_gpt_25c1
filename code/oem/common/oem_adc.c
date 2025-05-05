@@ -528,7 +528,12 @@ void init_HW_VC_factory_mode(void)
 {
 	/* define 102C to assert alarm */
 	/* 3V x Data/1023 = 1.11V, Data = 379 =0x17Bh */
+	/* setup to 115'C */
+#if (PLATFORM_ID == AMD_PLATFORM)
+	ConfigHwVc(0x00C8);
+#else
 	ConfigHwVc(0x0092);
+#endif
 }
 
 /*

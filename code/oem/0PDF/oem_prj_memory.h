@@ -1,0 +1,34 @@
+/*
+ * TITLE: OEM_MEMORY.H - OEM_MEMORY.C Function prototype include definition
+ *
+ * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
+ *
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt,
+ * transmit, broadcast, present, recite, release, license or otherwise exploit
+ * any part of this publication in any form, by any means, without the prior
+ * written permission of Quanta Computer Inc.
+ */
+
+/*
+ * [Project Memory Range]
+ *
+ * 0x00080600-0x000806FF   OEM RAM 6
+ *
+ *---------------------------------------------------------------------------*/
+#ifndef OEM_PRJ_MEMORY_H
+#define OEM_PRJ_MEMORY_H
+
+#define OEMRAM6                 EC_RAMBase+0x0600   // EC_RAMBase+0x0600
+
+//*******************************************************************************
+//-------------------------------------------------------------------------------
+//  STEVEN SET MEMORY FOR BUILD PASS
+//-------------------------------------------------------------------------------
+//*******************************************************************************
+
+
+//-----------------------------------------------------------------------------
+#endif  //OEM_PRJ_MEMORY_H
+/*-----------------------------------------------------------------------------
+ * End of OEM_PRJ_MEMORY_H */
+

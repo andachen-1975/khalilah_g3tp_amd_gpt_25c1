@@ -64,17 +64,17 @@
 	/*
 	* ISL95522 0x37 T1 Duration
 	*/
-	#define ISL95522_0x37_Setting		0x0006
+	#define ISL95522_0x37_Setting		0x0001
 
 	/*
 	* ISL95522 0x38 T2 Duration
 	*/
-	#define ISL95522_0x38_Setting		0x0001
+	#define ISL95522_0x38_Setting		0x0006
 
 	/*
 	* ISL95522 0x39 Prochot Debounce Time
 	*/
-	#define ISL95522_0x39_Setting		0x0001
+	#define ISL95522_0x39_Setting		0x0000
 
 	/*
 	* ISL95522 0x3A Prochot Duration
@@ -94,18 +94,25 @@
 	/*
 	* ISL95522 0x3D Control1
 	*/
-	#define ISL95522_0x3D_Setting_ACS0		0x5C4C
-	#define ISL95522_0x3D_Setting_ACS5		0x5C4C
+	#define ISL95522_0x3D_Setting_ACS0		0x4C4C
+	#define ISL95522_0x3D_Setting_ACS5		0x4C4C
 	#define ISL95522_0x3D_Setting_DCS0		0x4C4C
-	#define ISL95522_0x3D_Setting_DCS5		0x4C0C
+	#define ISL95522_0x3D_Setting_DCS5		0x4C08
 	#define ISL95522_0x3D_Setting_AC_DCS0	0x584C
 	#define ISL95522_0x3D_Setting_AC_DCS5	0x584C
 
 	/*
 	* ISL95522 0x3E MinChargeVoltage
 	*/
-	#define ISL95522_0x3E_Setting		0x2300
+	#define ISL95522_0x3E_Setting			0x2300
 
+	/*
+	* ISL95522 0x3F MinChargeVoltage
+	*/
+	#define ISL95522_TYPEC_Only0x3F_Setting 	0x1F80
+	#define ISL95522_Barrel45w_Only0x3F_Setting 0x0800
+	#define ISL95522_Barrel65w_Only0x3F_Setting 0x0C00
+	#define ISL95522_Barrel90w_Only0x3F_Setting 0x1000
 	/*
 	* ISL95522 0x47 AC Prochot
 	*/
@@ -113,7 +120,13 @@
 	#define ISL95522_0x47_Setting_65W		0x1880
 	#define ISL95522_0x47_Setting_90W		0x1C80
 	#define ISL95522_0x47_Setting_Default	0x1800
+	#define ISL95522_0x47_TypeCSetting_45W	0x0E80
+	#define ISL95522_0x47_TypeCSetting_65W	0x0F80
+	#define ISL95522_0x47_TypeCSetting_90W	0x1580
 
+	#define ISL95522_0x47_TypeCSetting_Dock_45W	0x0900
+	#define ISL95522_0x47_TypeCSetting_Dock_65W	0x0D00
+	#define ISL95522_0x47_TypeCSetting_Dock_90W	0x1180
 	/*
 	* ISL95522 0x48 DC Prochot
 	*/
@@ -180,7 +193,8 @@
 	#define DEFAULT_CHARGE_DC_PROCHOT   0x1000
 
 	//#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
-	#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
+	//#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
+	#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -225,7 +239,7 @@
 	#define CURR_MAXCHG 			SBC_ChargeCurrent(6000)
 
 	#if (BAT_CHARGER_SUPPORT)
-		#define SMBUS_CHG_TABLE_SIZE 		18		/* Manual setting*/
+		#define SMBUS_CHG_TABLE_SIZE 		19		/* Manual setting*/
 	#endif
 
 	extern void InitCharger(void);

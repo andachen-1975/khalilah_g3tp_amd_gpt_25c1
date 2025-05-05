@@ -84,7 +84,9 @@ static UINT8 rt_PD_SetPdReset(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_
 static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_BBR(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static UINT8 rt_PD_Set_SYS_PWR_STATE(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
-static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+#if SUPPORT_REIMER_UPDATE
+	static UINT8 rt_PD_Set_Retimer_FW_Update_Mode(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
+#endif //SUPPORT_REIMER_UPDATE
 static UINT8 rt_PD_GetPwrState(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd);
 static void rt_PD_Init_Var(UINT8 PortN,UINT8 all);
 static void rt_PD_UnconstrainedPwrCtrl(void);
@@ -5796,7 +5798,9 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 
 	if (IS_MASK_SET(asPDDataS[Port_Num].PwrSwitch, PD_PwrConfirm))
 	{
+#ifndef SUP_RTK_UCSI_MSG
 		RtkChgPwrPath_Hook(Port_Num); // +EDWU20250207
+#endif
 
 		if (IS_MASK_CLEAR(asPDDataS[Port_Num].PwrSwitch, PD_PwrEnable))
 		{
