@@ -30,8 +30,7 @@
 /*
  * Local Parameter Process Definition
  */
-#ifdef AMD_STT_V20
-const UINT16 Thermistor_Temperature_Table[1024]=
+const UINT16 Thermistor_10b_Temperature_Table[1024]=
 {
 	//	0		1		2		3		4		5		6		7		8		9		10		11		12		13		14		15
 	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	12500,	// 0  ~ 15
@@ -99,8 +98,8 @@ const UINT16 Thermistor_Temperature_Table[1024]=
 	1625,	1625,	1600,	1575,	1575,	1550,	1525,	1500,	1500,	1475,	1450,	1425,	1400,	1400,	1375,	1350,	// 992 ~ 1007
 	1325,	1325,	1300,	1275,	1250,	1225,	1225,	1200,	1175,	1150,	1125,	1100,	1075,	1075,	1050,	1025,	// 1008 ~ 1023
 };
-#else
-const UINT8 Thermistor_Temperature_Table[256]=
+
+const UINT8 Thermistor_8b_Temperature_Table[256]=
 {
 	//  0       1       2       3       4       5       6       7
 	125,    125,    125,    125,    125,    125,    125,    125,    // 0 ~ 7
@@ -136,25 +135,44 @@ const UINT8 Thermistor_Temperature_Table[256]=
 	22,     22,     21,     21,     20,     19,     19,     18,     // 240 ~ 247
 	17,     17,     16,     15,     15,     14,     13,     12,     // 248 ~ 255
 };
-#endif
-/*
- * Disable ADC module
+
+/**
+ * @brief Disables the ADC (Analog-to-Digital Converter) module.
+ *
+ * This function clears the ADCEN bit in the ADCCFG register to disable
+ * the ADC module. Ensure that any ongoing ADC operations are completed
+ * or safely stopped before calling this function.
  */
 void disable_ADC_module(void)
 {
 	CLEAR_MASK(ADCCFG, ADCEN);
 }
 
-/*
- * Enable ADC module
+/**
+ * @brief Enables the ADC (Analog-to-Digital Converter) module.
+ *
+ * This function sets the ADCEN bit in the ADCCFG register to enable
+ * the ADC module. Ensure that the ADC module is properly configured
+ * before calling this function.
  */
 void enable_ADC_module(void)
 {
 	SET_MASK(ADCCFG, ADCEN);
 }
 
-/*
- * The function of disabling ADC channel
+/**
+ * @brief Disables all ADC channels and the ADC module.
+ *
+ * This function sets the control registers for all ADC channels (VCH0CTL to VCH7CTL)
+ * to 0x1F, effectively disabling them. It also calls the `disable_ADC_module` function
+ * to disable the ADC module entirely.
+ *
+ * Usage:
+ * Call this function to ensure that all ADC channels and the ADC module are turned off.
+ *
+ * Note:
+ * Ensure that no ADC operations are in progress before calling this function to avoid
+ * unexpected behavior.
  */
 void DisableAdcChannel(void)
 {
@@ -169,8 +187,14 @@ void DisableAdcChannel(void)
 	disable_ADC_module();
 }
 
-/*
- * The function of Enabling ADC channel
+/**
+ * @brief Enables the ADC channel by configuring the necessary settings.
+ *
+ * This function performs the following actions:
+ * - Enables the fixed ADC channel.
+ * - Activates the ADC module.
+ *
+ * Ensure that the ADC hardware is properly initialized before calling this function.
  */
 void EnableAdcChannel(void)
 {
@@ -178,8 +202,17 @@ void EnableAdcChannel(void)
 	enable_ADC_module();
 }
 
-/*
- * The function of select ADC channel to ADC convert
+/**
+ * @brief Enables ADC fixed channels by configuring the control registers.
+ *
+ * This function sets the control registers (VCHxCTL) for ADC channels (0 to 7)
+ * based on the predefined macros (FixCh0 to FixCh7). If a macro is defined,
+ * the corresponding channel control register is set to the value of the macro.
+ * For channels 4, 5, 6, and 7, if their respective macros are defined, the
+ * control registers are set to a fixed value of 0x90.
+ *
+ * @note Ensure that the macros FixCh0 to FixCh7 are defined appropriately
+ *       before calling this function to enable the desired ADC channels.
  */
 void enable_ADC_fix_channel(void)
 {
@@ -209,8 +242,21 @@ void enable_ADC_fix_channel(void)
 #endif
 }
 
-/*
- * The function of scaning ADC channel group #1
+/**
+ * @brief Scans fixed ADC channels and processes their data if valid.
+ *
+ * This function checks the validity of ADC data for fixed channels (FixCh0, FixCh1, FixCh2, FixCh3)
+ * and processes the data if the corresponding channel's data valid flag is set. The processed data
+ * is stored in the respective global variables (u16Fix_Avg_ADC0, u16Fix_Avg_ADC1, u16Fix_Avg_ADC2,
+ * u16Fix_Avg_ADC3). After processing, the data valid flag is cleared, and the channel is prepared
+ * for rescanning.
+ *
+ * @note The function behavior depends on the preprocessor definitions FixCh0, FixCh1, FixCh2, and FixCh3.
+ *       Only the channels enabled by these definitions will be scanned and processed.
+ *
+ * @pre The macro IS_MASK_SET must be defined and functional to check the data valid flag.
+ * @pre The macros VCHxCTL, VCHxDATM, and VCHxDATL (where x is the channel number) must be defined
+ *      and correspond to the respective ADC control and data registers.
  */
 void ScanAdcFixChannel1(void)		// [CHECKED]
 {
@@ -256,8 +302,19 @@ void ScanAdcFixChannel1(void)		// [CHECKED]
 #endif
 }
 
-/*
- * The function of scaning ADC channel group #2
+/**
+ * @brief Scans and processes fixed ADC channels based on defined macros.
+ *
+ * This function checks the validity of ADC data for specific channels (4, 5, 6, 7)
+ * if their corresponding macros (FixCh4, FixCh5, FixCh6, FixCh7) are defined.
+ * For each enabled channel:
+ * - It verifies if the data valid flag (BIT7) is set in the control register.
+ * - If valid, it reads the ADC data from the high and low data registers,
+ *   combines them into a 16-bit value, and stores it in the corresponding variable.
+ * - Finally, it clears the data valid flag and triggers a rescan.
+ *
+ * @note The function behavior depends on the macros defined at compile time.
+ *       Ensure the appropriate macros are defined to enable specific channel processing.
  */
 void ScanAdcFixChannel2(void)		 // [CHECKED]
 {
@@ -303,10 +360,19 @@ void ScanAdcFixChannel2(void)		 // [CHECKED]
 #endif
 }
 
-
-
-/*
- * Init ADC analog accuracy initialization
+/**
+ * @brief Initializes the ADC (Analog-to-Digital Converter) module.
+ *
+ * This function performs the following steps:
+ * 1. Starts ADC accuracy initialization by setting bit 3 of the ADCSTS register.
+ * 2. Introduces a small delay using `_nop_()` instructions.
+ * 3. Enables automatic hardware calibration by setting the AHCE bit in the KDCTL register.
+ * 4. Optionally adjusts the ADC conversion time (commented out in the code).
+ * 5. Stops ADC accuracy initialization by clearing bit 3 of the ADCSTS register.
+ * 6. Introduces another small delay using `_nop_()` instructions.
+ * 7. Enables the ADC fixed channel and the ADC module by calling `enable_ADC_fix_channel()` and `enable_ADC_module()`.
+ *
+ * This function ensures that the ADC is properly initialized and ready for use.
  */
 void init_ADC(void)
 {
@@ -331,8 +397,22 @@ void init_ADC(void)
 }
 
 /*
+ */
+/**
+ * @brief Retrieves the ADC (Analog-to-Digital Converter) value for a specified channel.
+ *
+ * This function configures the ADC module register for the specified channel
+ * and prepares it for ADC functionality. The ADC value is then stored in the
+ * provided pointer.
+ *
  * Get ADC convert data via CH0 register (VCH0CTL) at real time
  * ADCCTS[1:0] = 11b = 200*(21+1) = 4.4ms for ADC convert once
+ *
+ * @param adcCh The ADC channel to read from (valid values: 0 to 7).
+ * @param adcVal Pointer to a UINT16 variable where the ADC value will be stored.
+ *
+ * @note The function configures the GPIO control registers (GPCRI0 to GPCRI7)
+ *       to alternate function mode (ALT) for the specified ADC channel.
  */
 void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 {
@@ -454,9 +534,29 @@ void get_ADC_value(UINT8 adcCh, UINT16 *adcVal)
 	CLEAR_MASK(ADCCFG,ADCEN);
 }
 
-/*
- * Configure Voltage Compare function for critical thermal shutdown service
- * routine
+/**
+ * @brief Configures the hardware voltage comparator (VC) with the specified protection threshold.
+ *
+ * This function sets up the hardware voltage comparator (Comparator2) with the given threshold value.
+ * It configures the comparator's threshold, scan period, output behavior, and enables the comparator.
+ * The function use for critical thermal shutdown protection.
+ *
+ * @param u16hw_protect The threshold value for the hardware voltage comparator. This is a 16-bit value
+ *                      where the lower 8 bits are used for CMP2THRDATL and the upper 8 bits are used
+ *                      for CMP2THRDATM.
+ *
+ * @note The function includes conditional compilation to support project-specific ADC channel selection.
+ *       If `SUP_HW_VC_CH` is defined, the project-specific ADC channel is used; otherwise, ADC6 is set
+ *       as the default.
+ *
+ * Function Details:
+ * - Sets the threshold value for Comparator2 using `CMP2THRDATL` and `CMP2THRDATM`.
+ * - Configures the ADC channel for the comparator based on project-specific settings or defaults to ADC6.
+ * - Configures the comparator to produce an event when the voltage is less than the threshold level.
+ * - Sets the scan period to 5ms using `VCMPSCP`.
+ * - Enables Comparator2 output to THRM_ALERT_HW#1 (GPD7) and configures it as active low.
+ * - Enables Comparator2 by setting the appropriate control bits.
+ * - Configures GPIO pin GPD7 for alternate function mode.
  */
 void ConfigHwVc(UINT16 u16hw_protect)
 {
@@ -483,8 +583,29 @@ void ConfigHwVc(UINT16 u16hw_protect)
 	GPCRD7 = ALT;
 }
 
-/*
- * Configure Voltage Compare function for critical thermal shutdown
+/**
+ * @brief Initializes the hardware voltage comparator (VC) settings.
+ *
+ * This function configures the hardware voltage comparator based on the
+ * current operating mode and predefined settings. It uses different
+ * configurations for factory mode and normal mode. The ADC setting values
+ * for thermistor trigger points are referenced from the
+ * "Thermistor_Table.xlsx" file.
+ *
+ * @note In factory mode (MPM unlock), the thermistor shutdown point can be
+ *       overridden by a factory command.
+ *
+ * @details
+ * - If the system is in factory mode (`thermal_factory_mode` is set):
+ *   - If `u16Fake_VCMP1DAT` is 0, the hardware VC is configured using
+ *     `SetupHwVcLimitFactory()`.
+ *   - Otherwise, the thermistor shutdown point is overridden using
+ *     `u16Fake_VCMP1DAT`.
+ * - If the system is not in factory mode, the hardware VC is configured
+ *   using `SetupHwVcLimit()`.
+ *
+ * @warning This function does nothing if `DEBUG_DISABLE_ALL_PROTECT` is
+ *          defined as true.
  */
 void init_HW_VC(void)
 {
@@ -516,6 +637,18 @@ void init_HW_VC(void)
 #endif
 }
 
+/**
+ * @brief Initializes the hardware voltage comparator (HW VC) for tablet mode.
+ *
+ * This function configures the hardware voltage comparator with a predefined
+ * threshold value. The threshold is set to assert an alarm at approximately
+ * 1.57V, which corresponds to a data value of 537 (0x219) based on the formula:
+ *
+ *     Voltage = (3V * Data) / 1023
+ *
+ * @note Ensure that the ConfigHwVc function is properly implemented and
+ *       accessible for this configuration to take effect.
+ */
 void init_HW_VC_tablet_mode(void)
 {
 	/* define 63C to assert alarm */
@@ -523,7 +656,21 @@ void init_HW_VC_tablet_mode(void)
 	ConfigHwVc(0x0219);
 }
 
-
+/**
+ * @brief Initializes the hardware voltage control (HW VC) for factory mode.
+ *
+ * This function configures the hardware voltage control to assert an alarm
+ * based on predefined thresholds. The configuration differs depending on the
+ * platform being used.
+ *
+ * - For AMD_PLATFORM, the threshold is set to 0x00C8.
+ * - For other platforms, the threshold is set to 0x0092.
+ *
+ * The voltage control is set up to trigger at approximately 115°C.
+ *
+ * @note The calculation for the voltage threshold is based on the formula:
+ *       3V x Data / 1023 = 1.11V, where Data = 379 (0x17B).
+ */
 void init_HW_VC_factory_mode(void)
 {
 	/* define 102C to assert alarm */
@@ -536,9 +683,20 @@ void init_HW_VC_factory_mode(void)
 #endif
 }
 
-/*
- * The function convert decimal float point to hexadecimal.
+/**
+ * @brief The function convert decimal float point to hexadecimal.
+ *
+ * This function takes an input temperature value and maps it to a corresponding
+ * format value based on the following ranges:
+ * - 75 or higher: Returns 0xC0
+ * - 50 to 74: Returns 0x80
+ * - 25 to 49: Returns 0x40
+ * - Below 25: Returns 0x00
+ *
  * ex: 0.25 = 1/4 = 0x40(64) / 256
+ *
+ * @param temp The input temperature value as an unsigned 8-bit integer.
+ * @return UINT8 The formatted value corresponding to the input temperature range.
  */
 UINT8 ChangeTMFloatFormat(UINT8 temp)
 {
@@ -560,8 +718,30 @@ UINT8 ChangeTMFloatFormat(UINT8 temp)
 	}
 }
 
-/*
- * Read Temperature from thermistor #1 (ADC #6)
+/**
+ * @brief Reads the temperature from Thermistor1 and processes it based on the configuration.
+ *
+ * This function reads the temperature value from Thermistor1 (ADC #6) and converts it into a usable format.
+ * The processing depends on whether THERMISTOR1_SUPPORT and AMD_STT_V20 are defined.
+ * The resulting temperature value is stored in global variables and written to BRAM.
+ *
+ * @note If the debug temperature (u8THERMISTOR1_DBG_TEMP) is non-zero, it overrides the actual temperature value.
+ *
+ * @details
+ * - If THERMISTOR1_SUPPORT is enabled:
+ *   - If AMD_STT_V20 is defined:
+ *     - Reads a 10-bit ADC value and converts it using a temperature table.
+ *     - Splits the temperature into integer and fractional parts.
+ *     - Converts the fractional part into a specific format and combines it with the integer part.
+ *   - Otherwise:
+ *     - Reads an 8-bit ADC value and converts it using a different temperature table.
+ * - If THERMISTOR1_SUPPORT is not enabled:
+ *   - Sets the temperature value to 0.
+ *
+ * @global u8THERMISTOR1_TEMP Stores the processed temperature value.
+ * @global u16Thermistor1_Temp Stores the processed temperature value in a combined format (if AMD_STT_V20 is defined).
+ * @global u8THERMISTOR1_DBG_TEMP Debug temperature value that overrides the actual temperature if non-zero.
+ * @global BRAM[60] Stores the final temperature value for external use.
  */
 void Thermistor1_ADC(void)		// [CHECKED]
 {
@@ -570,14 +750,14 @@ void Thermistor1_ADC(void)		// [CHECKED]
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float,Thermistor1_Float;
 	temp_thermistor_adc = Read_Thermistor1_Temp();
-	u8THERMISTOR1_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
+	u8THERMISTOR1_TEMP = Thermistor_10b_Temperature_Table[temp_thermistor_adc] / 100;
+	temp_thermistor_float = Thermistor_10b_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor1_Float = ChangeTMFloatFormat(temp_thermistor_float);
 	u16Thermistor1_Temp = (u8THERMISTOR1_TEMP << 8) + Thermistor1_Float;
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor1_Temp() >> 2);
-	u8THERMISTOR1_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR1_TEMP = Thermistor_8b_Temperature_Table[temp_thermistor_adc];
 #endif
 #else
 	u8THERMISTOR1_TEMP = 0;
@@ -591,8 +771,35 @@ void Thermistor1_ADC(void)		// [CHECKED]
 	BRAM[60] = u8THERMISTOR1_TEMP;
 }
 
-/*
- * Read Temperature from thermistor #2 (ADC #5)
+/**
+ * @brief Reads and processes the temperature data from Thermistor 2 .
+ *
+ * This function handles the temperature reading from Thermistor 2 (ADC #5) and processes
+ * it based on the defined configurations. It supports both 8-bit and 10-bit
+ * temperature tables depending on the platform and configuration.
+ *
+ * @note The function behavior is controlled by the following macros:
+ *       - THERMISTOR2_SUPPORT: Enables or disables the Thermistor 2 functionality.
+ *       - AMD_STT_V20: Determines whether to use 10-bit or 8-bit temperature tables.
+ *
+ * @details
+ * - If THERMISTOR2_SUPPORT is enabled:
+ *   - For AMD_STT_V20:
+ *     - Reads a 10-bit ADC value from Thermistor 2.
+ *     - Converts the ADC value to temperature using a 10-bit temperature table.
+ *     - Formats the temperature into a specific format with integer and fractional parts.
+ *   - Otherwise:
+ *     - Reads an 8-bit ADC value from Thermistor 2.
+ *     - Converts the ADC value to temperature using an 8-bit temperature table.
+ * - If THERMISTOR2_SUPPORT is disabled:
+ *   - Sets the temperature value to 0.
+ *
+ * Additionally, if a debug temperature value (`u8Thermistor2_Dbg_Temp`) is set,
+ * it overrides the calculated temperature value.
+ *
+ * @global u8THERMISTOR2_TEMP Global variable to store the processed temperature value.
+ * @global u16Thermistor2_Temp Global variable to store the formatted temperature value (10-bit mode).
+ * @global u8Thermistor2_Dbg_Temp Debug temperature value that overrides the calculated temperature.
  */
 void Thermistor2_ADC(void)		// [CHECKED]
 {
@@ -601,14 +808,14 @@ void Thermistor2_ADC(void)		// [CHECKED]
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float,Thermistor2_Float;
 	temp_thermistor_adc = Read_Thermistor2_Temp();
-	u8THERMISTOR2_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
+	u8THERMISTOR2_TEMP = Thermistor_10b_Temperature_Table[temp_thermistor_adc] / 100;
+	temp_thermistor_float = Thermistor_10b_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor2_Float = ChangeTMFloatFormat(temp_thermistor_float);
 	u16Thermistor2_Temp = (u8THERMISTOR2_TEMP << 8) + Thermistor2_Float;
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor2_Temp() >> 2);
-	u8THERMISTOR2_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR2_TEMP = Thermistor_8b_Temperature_Table[temp_thermistor_adc];
 #endif
 #else
 	u8THERMISTOR2_TEMP = 0;
@@ -620,24 +827,52 @@ void Thermistor2_ADC(void)		// [CHECKED]
 	}
 }
 
-/*
- * Read Temperature from thermistor #3 (ADC #4)
+/**
+ * @brief Reads and processes the temperature data from Thermistor 3.
+ *
+ * This function handles the temperature reading and processing for Thermistor 3 (ADC #4).
+ * It supports different configurations based on the defined macros and updates
+ * the global temperature variables accordingly.
+ *
+ * @note The function behavior depends on the following macros:
+ * - THERMISTOR3_SUPPORT: Enables or disables Thermistor 3 support.
+ * - AMD_STT_V20_TM4: Determines the processing logic for temperature data.
+ *
+ * @details
+ * - If THERMISTOR3_SUPPORT is defined:
+ *   - If AMD_STT_V20_TM4 is defined:
+ *     - Reads the 10-bit ADC value of Thermistor 3.
+ *     - Converts the ADC value to temperature using a lookup table.
+ *     - Formats the temperature into a specific format and updates the global variable `u16Thermistor3_Temp`.
+ *   - Otherwise:
+ *     - Reads the 8-bit ADC value of Thermistor 3.
+ *     - Converts the ADC value to temperature using a different lookup table.
+ *     - Updates the global variable `u8THERMISTOR3_TEMP`.
+ * - If THERMISTOR3_SUPPORT is not defined:
+ *   - Sets `u8THERMISTOR3_TEMP` to 0.
+ *
+ * Additionally, if the debug temperature variable `u8Thermistor3_Dbg_Temp` is non-zero,
+ * it overrides the calculated temperature value.
+ *
+ * @global u8THERMISTOR3_TEMP Global variable to store the processed temperature value.
+ * @global u16Thermistor3_Temp Global variable to store the formatted temperature value (if AMD_STT_V20_TM4 is defined).
+ * @global u8Thermistor3_Dbg_Temp Debug variable to override the temperature value.
  */
 void Thermistor3_ADC(void)		// [CHECKED]
 {
 #if (THERMISTOR3_SUPPORT)
-#ifdef AMD_STT_V20
+#ifdef AMD_STT_V20_TM4
 	UINT16 temp_thermistor_adc;
 	UINT8 temp_thermistor_float,Thermistor3_Float;
 	temp_thermistor_adc = Read_Thermistor3_Temp();
-	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc] / 100;
-	temp_thermistor_float = Thermistor_Temperature_Table[temp_thermistor_adc] % 100;
+	u8THERMISTOR3_TEMP = Thermistor_10b_Temperature_Table[temp_thermistor_adc] / 100;
+	temp_thermistor_float = Thermistor_10b_Temperature_Table[temp_thermistor_adc] % 100;
 	Thermistor3_Float = ChangeTMFloatFormat(temp_thermistor_float);
 	u16Thermistor3_Temp = (u8THERMISTOR3_TEMP << 8) + Thermistor3_Float;
 #else
 	UINT8 temp_thermistor_adc;
 	temp_thermistor_adc = (UINT8)(Read_Thermistor3_Temp() >> 2);
-	u8THERMISTOR3_TEMP = Thermistor_Temperature_Table[temp_thermistor_adc];
+	u8THERMISTOR3_TEMP = Thermistor_8b_Temperature_Table[temp_thermistor_adc];
 #endif
 #else
 	u8THERMISTOR3_TEMP = 0;

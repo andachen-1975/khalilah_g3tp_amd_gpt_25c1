@@ -507,7 +507,7 @@ void UpdateRemote2APU(void)
 	/* default is board sensor #2 */
 	APML_PCB_SENSOR_REMOTE = u16Thermistor2_Temp;
 #endif
-#if (THERMISTOR3_SUPPORT)
+#if THERMISTOR3_SUPPORT && defined(AMD_STT_V20_TM4)
 	APML_PCB_SENSOR_REMOTE = u16Thermistor3_Temp;
 #endif
 #if (TEMP_SENSOR_1_SUPPORT)
@@ -544,7 +544,7 @@ void UpdateRemote2APU(void)
 void UpdateGPU2APU(void)
 {
 	APML_PCB_SENSOR_GPU = 0x00;
-#if (THERMISTOR3_SUPPORT)
+#if THERMISTOR3_SUPPORT && defined(AMD_STT_V20_TM4)
 	/* default is board sensor #3 */
 	APML_PCB_SENSOR_GPU = u16Thermistor3_Temp;
 #endif

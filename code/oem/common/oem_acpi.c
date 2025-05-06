@@ -2350,47 +2350,54 @@ void Hook_AA_MsUuidF34(void)
 	{
 		/* MSFT MS UUID function #4 - Display On */
 #if (PLATFORM_ID==AMD_PLATFORM)
-		/* 1. Change to normal power LED */
-		LED_DimmingMode_Disable();
-		PWRLED1_GPIO();
-		PWRLED1_ON();
-		/* 2. Restore CAPLED status		*/
-		OEM_Write_Leds(Led_Data);
-		/* 3. Turn on keyboard backlight */
+		/*
+		 * 1. Clear M.S LEd flag and Turn on keyboard backlight
+		 */
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
+
+		if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
+		{
+			/* 2. Change to normal power LED */
+			LED_DimmingMode_Disable();
+			PWRLED1_GPIO();
+			PWRLED1_ON();
+			/* 3. Restore CAPLED status		*/
+			OEM_Write_Leds(Led_Data);
+			/* 4. setup Fn Lock LED */
 #ifdef SUP_FN_MAJOR_HOTKEY
 
-		if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
-		{
-			/* Action mode is disable, FN Lock is turn on */
-			FNLK_LED_ON();
-		}
-		else
-		{
-			FNLK_LED_OFF();
-		}
+			if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
+			{
+				/* Action mode is disable, FN Lock is turn on */
+				FNLK_LED_ON();
+			}
+			else
+			{
+				FNLK_LED_OFF();
+			}
 
 #else
 
-		/* 4. setup Fn Lock LED */
-		if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
-		{
-			/* Action mode is disable, FN Lock is turn on */
-			FNLK_LED_OFF();
-		}
-		else
-		{
-			FNLK_LED_ON();
+			if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
+			{
+				/* Action mode is disable, FN Lock is turn on */
+				FNLK_LED_OFF();
+			}
+			else
+			{
+				FNLK_LED_ON();
+			}
+
+#endif
+			/* 5. setup touchpad disable led */
+			SetupTouchpadLed();
+			/* 6. add turn on panel backlight */
+			//wait		IO_EC_BKOFF_ON();
 		}
 
 #if (TYPEC_PD_SUPPORT)
 		oem_pd_S3ToS0();
 #endif
-#endif
-		/* 5. setup touchpad disable led */
-		SetupTouchpadLed();
-		/* 6. add turn on panel backlight */
-		//wait		IO_EC_BKOFF_ON();
 		InitThermalTable1();
 		InitThermalTable2();
 		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
@@ -2400,6 +2407,10 @@ void Hook_AA_MsUuidF34(void)
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
 #ifdef AMD_MODERN_STANDBY_S3
 
+		/*
+		 * Fix UCSI message not update when PD power source change and system in M.S
+		 * add notify UCSI message
+		 */
 		if (pPPM.pUCSI->unCCI.byte[3] || pPPM.pUCSI->unCCI.byte[0])
 		{
 			ucsi_opm_set_alert();
