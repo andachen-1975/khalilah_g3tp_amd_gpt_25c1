@@ -328,7 +328,7 @@ void OEM_BOOTBLOCK BBK_SwMirror(void)
 	S55V_ON();
 	BBK_DelayXms(100);
 	//FLHCTRL3R = 0x08;
-	//FSPI_3BYTE_Mode();
+	FSPI_3BYTE_Mode();
 	PWRLED1_PWM();
 	SET_MASK(ETWCTRL, EWDSCEN);
 	/* External Timer Prescaler Select 1.024 KHz */
