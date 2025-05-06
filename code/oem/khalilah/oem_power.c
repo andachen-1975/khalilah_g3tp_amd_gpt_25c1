@@ -1828,7 +1828,6 @@ void OEM_S0_SXCommVar(void)
 	ExitOcpDebugMode();
 	FanInitOff();
 	CLEAR_MASK(u8POWER_FLAG1,power_on);
-	CLEAR_MASK(u8EVENT_PENDING,evt_ac_dc_change);
 #ifdef AMD_MODERN_STANDBY_S3
 
 	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)  // workaround to avoid MS resume BIOS no send cmd_87
