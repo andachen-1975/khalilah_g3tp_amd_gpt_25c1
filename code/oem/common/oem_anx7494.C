@@ -1,12 +1,22 @@
 /*
- * TITLE: OEMANX7494.C - HDMI ic control routine
+ * TITLE: OEMANX7494.C - HDMI IC Control Routine
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ * DESCRIPTION:
+ * This file contains the implementation of the HDMI IC control routines for the ANX7494 chip.
+ * It includes functions for initialization, firmware updates, and verification of the HDMI IC.
+ * The code handles SMBus communication, power management, and efuse programming for the ANX7494 chip.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * COPYRIGHT:
+ * Copyright (c) 2023-, Quanta Computer Inc. All Rights Reserved.
+ *
+ * RESTRICTIONS:
+ * You may not reproduce, distribute, publish, display, perform, modify, adapt, transmit, broadcast,
+ * present, recite, release, license, or otherwise exploit any part of this publication in any form,
+ * by any means, without the prior written permission of Quanta Computer Inc.
+ *
+ * NOTES:
+ * - Ensure proper SMBus communication setup before using these routines.
+ * - This code is intended for use with the ANX7494 HDMI IC and may not be compatible with other devices.
  */
 
 /* Include all header file */
@@ -46,6 +56,28 @@ const ANX7494_update_key ANX7974_EFUSE_RD_G7J[] =
 };
 
 
+/**
+ * @brief Verifies the data read from a specific register of the ANX7494 device.
+ *
+ * This function attempts to read a value from the specified register of the ANX7494
+ * device up to 5 times. If the read operation is successful and the value matches
+ * the expected data, the function returns success. If the read operation fails
+ * multiple times or the value does not match, the function returns failure.
+ *
+ * @param vReg The register address to read from.
+ * @param vDat The expected data value to verify against.
+ * @return UINT8 Returns 1 if the data matches the expected value, otherwise 0.
+ *
+ * @note The function updates the global status variable `u8ANX_STA` to indicate
+ *       the result of the operation:
+ *       - `ANX_STA_init` if the data matches the expected value.
+ *       - `ANX_WR_DATA_Fail` if the data does not match.
+ *       - `ANX_SMBUS_Fail` if the SMBus read operation fails multiple times.
+ *
+ * @note The function also increments the global error counter `u8ANX_Err_Cnt` for
+ *       each failed SMBus read operation. If the error counter reaches 3, the
+ *       function considers the SMBus operation as failed.
+ */
 UINT8 ANX_Verfiy_Data(BYTE vReg, BYTE vDat)
 {
 	UINT8 u8Temp=0;
@@ -81,6 +113,18 @@ UINT8 ANX_Verfiy_Data(BYTE vReg, BYTE vDat)
 }
 
 
+/**
+ * @brief Initializes the ANX module by setting its state, data state, delay,
+ *        and step to their default values.
+ *
+ * This function sets the following:
+ * - `u8ANX_STA` to `ANX_STA_init` to initialize the ANX state.
+ * - `u8ANX_DATA_STA` to 0 to reset the data state.
+ * - `u8ANX_Delay` to 0 to clear any delay.
+ * - `u8ANX_Step` to `ANX_PWR_ON_STEP` to set the initial power-on step.
+ *
+ * It is typically called during the initialization phase of the ANX module.
+ */
 void ANX_Init(void)
 {
 	u8ANX_STA = ANX_STA_init;
@@ -89,6 +133,36 @@ void ANX_Init(void)
 	u8ANX_Step = ANX_PWR_ON_STEP;
 }
 
+/**
+ * @brief Handles the update process for the ANX7494 device, including power management,
+ *        data verification, update, and error handling.
+ *
+ * This function implements a state machine to manage the update process for the ANX7494
+ * device. The process includes powering on the device, reading and verifying data,
+ * updating data, verifying the update, and powering off the device. It also handles
+ * error conditions and retries where applicable.
+ *
+ * @details
+ * The function operates in the following steps:
+ * - ANX_PWR_ON_STEP: Powers on the device and transitions to the read step.
+ * - ANX_READ_STEP: Reads and verifies data to check the current state of the device.
+ * - ANX_UPDATE_INIT: Prepares for the update process.
+ * - ANX_UPDATE_STEP: Updates the device data and verifies the update.
+ * - ANX_VERIFY_INIT: Prepares for the verification process.
+ * - ANX_VERIFY_STEP: Verifies the updated data to ensure correctness.
+ * - ANX_PWR_OFF_STEP: Powers off the device after completing the update process.
+ * - ANX_PASS_STEP: Indicates a successful update process.
+ * - ANX_FAIL_STEP: Indicates a failure in the update process.
+ *
+ * The function uses SMBus communication to interact with the ANX7494 device and
+ * performs various checks to ensure data integrity and proper operation.
+ *
+ * @note The function includes debug logging using `MPS_RamDebug` to provide
+ *       information about the current state and any errors encountered.
+ *
+ * @warning Ensure that the SMBus communication channel and device addresses are
+ *          correctly configured before calling this function.
+ */
 void ANX_Update_Function(void)
 {
 	UINT8 BTemp=0;

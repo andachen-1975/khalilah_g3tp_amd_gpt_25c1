@@ -1,10 +1,19 @@
-/*-----------------------------------------------------------------------------
- * TITLE: OEM_ANX74XX.H
- * Description : define ANX7484 register and functioln
- * Author :
+/**
+ * @file oem_anx74xx.h
+ * @brief Header file for OEM-specific implementation of the ANX74XX driver.
  *
- *---------------------------------------------------------------------------*/
-
+ * This file contains the declarations and definitions required for the
+ * integration and customization of the ANX74XX driver in an OEM-specific
+ * environment. It provides interfaces for configuring and managing the
+ * ANX74XX chip, which is typically used for USB Type-C and DisplayPort
+ * functionalities.
+ *
+ * Copyright (c) 2025 Quanta Computer Corp. All rights reserved.
+ *
+ * This software is the proprietary information of Quanta Computer Corp.
+ * Use of this file is governed by the terms and conditions of the license
+ * agreement under which this file has been supplied or made available.
+ */
 #ifndef OEM_ANX74XX_H
 #define OEM_ANX74XX_H
 

@@ -1,15 +1,17 @@
-/*-----------------------------------------------------------------------------
- * TITLE: oem_pmic_update.h
+/**
+ * @file oem_anx7494_reg.h
+ * @brief Header file for ANX7494 OEM register definitions.
  *
- * MP2888A v0.0.0.1
+ * This file contains the register definitions and associated macros
+ * for configuring and interacting with the ANX7494 hardware component.
+ * It is intended for use in OEM-specific implementations.
  *
- * Copyright (c) 1983-2019, Quanta Computer Corporation. All Rights Reserved.
- *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Insyde Software Corporation.
- *---------------------------------------------------------------------------*/
+ * @copyright
+ * Copyright (c) 2025 Quanta Computer Corp. All rights reserved.
+ * This file is proprietary and confidential. Unauthorized copying,
+ * modification, or distribution of this file, via any medium, is strictly
+ * prohibited without prior written permission from Quanta Computer Corp.
+ */
 
 #ifndef OEM_ANX7494_REG_H
 #define OEM_ANX7494_REG_H

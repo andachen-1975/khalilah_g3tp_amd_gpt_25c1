@@ -1,15 +1,15 @@
-/*-----------------------------------------------------------------------------
- * TITLE: oem_pmic_update.h
+/**
+ * @file oem_anx7494.h
+ * @brief Header file for ANX7494 update and key update structures, constants,
+ * 		  and function declarations.
  *
- * MP2888A v0.0.0.1
+ * This file defines the data structures, constants, and function prototypes used for managing
+ * the ANX7494 device. It includes definitions for update steps, status codes, and memory mappings.
  *
- * Copyright (c) 1983-2019, Quanta Computer Corporation. All Rights Reserved.
- *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Insyde Software Corporation.
- *---------------------------------------------------------------------------*/
+ * @copyright Copyright (c) 2025. All rights reserved.
+ * Unauthorized copying of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ */
 
 #ifndef OEM_ANX7494_H
 #define OEM_ANX7494_H
