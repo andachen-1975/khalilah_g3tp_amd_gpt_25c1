@@ -23,13 +23,13 @@ MEMORY
 	ILM_BASE_ISR_IVT (RX)   : ORIGIN = 0x00000000, LENGTH = 1k
 	ILM_BBK_RAM_CODE1 (RX)  : ORIGIN = 0x00000400, LENGTH = 1K
 	ILM_BBK_RAM_CODE2 (RX)  : ORIGIN = 0x00000800, LENGTH = 1K
-	ILM_BASE_BBK (RX)       : ORIGIN = 0x00000C00, LENGTH = 5K	
-	
+	ILM_BASE_BBK (RX)       : ORIGIN = 0x00000C00, LENGTH = 5K
+
 	ILM_BASE_ISR (RX)       : ORIGIN = 0x00002000, LENGTH = 512
 	ILM_BASE_OEM_VER (RX) 	: ORIGIN = 0x00002200, LENGTH = 512
-	ILM_BASE_TEXT_ISR (RX)  : ORIGIN = 0x00002400, LENGTH = 1k   
+	ILM_BASE_TEXT_ISR (RX)  : ORIGIN = 0x00002400, LENGTH = 1k
 	ILM_BASE_MAIN (RX)      : ORIGIN = 0x00002800, LENGTH = 1K
-	
+
 	/* -------------------------------------------------------------*/
 	/* for 128K e-flash                                             */
 	/* -------------------------------------------------------------*/
@@ -40,13 +40,17 @@ MEMORY
 	/* for 192K e-flash                                             */
 	/* -------------------------------------------------------------*/
 	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00001000, LENGTH = 188K	*/
-	/*   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 181244 */	 /* reserve 4K size for special used */
+	/*  ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 181244  */	 /* reserve 4K size for special used */
 
 	/* -------------------------------------------------------------*/
 	/* for 256k e-flash                                             */
-	/* -------------------------------------------------------------*/     
-	   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	   /* reserve 4K size for special used */
-     ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
+	/* -------------------------------------------------------------*/
+	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	*/   /* reserve 4K size for special used */
+    /* 	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100   */   /* check sum + 4k rom log */
+
+	ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3B400	   		/* reserve 4K size for special used */
+     	ILM_BASE_TFU_TEXT (RX) : ORIGIN = 0x0003E000, LENGTH = 0x0FFC
+     	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
 
   /* -------------------------------------------------------------*/
   /* 0x000800000 ~ 0x0008001FF, 512 bytes for CORE feature        */
@@ -56,17 +60,17 @@ MEMORY
   /* 0x000801800 ~ 0x000801FFF, 2048 bytes for linker and stack   */
   /* 0x000802000 ~            , reserve / M1k Buffer              */
   /* 0x000803000              ,Stack area : start point           */
-  /*                          ,(0x000803000 for original ,        */ 
+  /*                          ,(0x000803000 for original ,        */
   /*                                         change by project)   */
-  /* -------------------------------------------------------------*/ 
+  /* -------------------------------------------------------------*/
   /* DLM_BASE   (ARW)       : ORIGIN = 0x000801800, LENGTH = 2k   */
-	
+
   /*-------------------------------------------------------------*/
-  /* 0x000800000 ~ 0x000801FFF, 8192 bytes for CORE and OEM      */ 
-  /* 0x000802000 ~ 0x0008027FF, M1k Buffer                       */ 
-  /* 0x000802800 ~            , 2048 bytes for linker            */ 
-  /* 0x000803000 ~            ,Stack area : start point          */                  	
-  /*-------------------------------------------------------------*/	
+  /* 0x000800000 ~ 0x000801FFF, 8192 bytes for CORE and OEM      */
+  /* 0x000802000 ~ 0x0008027FF, M1k Buffer                       */
+  /* 0x000802800 ~            , 2048 bytes for linker            */
+  /* 0x000803000 ~            ,Stack area : start point          */
+  /*-------------------------------------------------------------*/
 	DLM_BASE   (ARW)          : ORIGIN = 0x000802800, LENGTH = 2k
 }
 
@@ -120,9 +124,9 @@ SECTIONS
 		KEEP(*(._oem_bootblock_rodata))
 		PROVIDE (__bbk_end = .);
 
-	} > ILM_BASE_BBK	
-		
-	
+	} > ILM_BASE_BBK
+
+
 	/* -----------------------------------------------*/
 	/* 002000h ~ 0021FFh (512)                        */
 	/* -----------------------------------------------*/
@@ -131,7 +135,7 @@ SECTIONS
 		PROVIDE (__isr_begin = .);
 		*(.ite51300_isr)
 		*(._Interrupt_HW0)
-		*(._Interrupt_HW1)		
+		*(._Interrupt_HW1)
 		PROVIDE (__isr_end = .);
 	} > ILM_BASE_ISR
 
@@ -140,8 +144,8 @@ SECTIONS
 	/* -----------------------------------------------*/
 	._oem_version ORIGIN(ILM_BASE_OEM_VER) :
 	{
-		PROVIDE (__OemVersion_func_begin = .);		
-		*(._OEM_VERSION_RODATA)	
+		PROVIDE (__OemVersion_func_begin = .);
+		*(._OEM_VERSION_RODATA)
 		PROVIDE (__OemVersion_func_end = .);
 	} > ILM_BASE_OEM_VER
 
@@ -155,8 +159,8 @@ SECTIONS
 		*(._General_Exception)
 		PROVIDE (__text_isr_end = .);
 	} > ILM_BASE_TEXT_ISR
-	
-	
+
+
 	/* -----------------------------------------------*/
 	/* 002800h ~ 002BFFh (1K)                         */
 	/* -----------------------------------------------*/
@@ -177,18 +181,18 @@ SECTIONS
 		*(.core_flash)
 		*(.core_flash_reset_immu)
 		PROVIDE (__Flash_end = .);
-		
-		. = ALIGN(0x400);        
+
+		. = ALIGN(0x400);
 		PROVIDE (__Flash_begin2 = .);
 		*(.core_flash2)
-		PROVIDE (__Flash_end2 = .);   
-      
-		. = ALIGN(0x400);        
+		PROVIDE (__Flash_end2 = .);
+
+		. = ALIGN(0x400);
 		PROVIDE (__Flash_begin3 = .);
 		*(.core_flash3)
 		PROVIDE (__Flash_end3 = .);
 
-		. = ALIGN(0x100);        
+		. = ALIGN(0x100);
 
 		*( ._ISR_RODATA )
 		*( ._ISR_CODE )
@@ -218,12 +222,23 @@ SECTIONS
 	{
 		KEEP(*(._code_checksum))
 	} > ILM_BASE_CHKSUM
-	
+
+	._oem_ti_tfu ORIGIN(ILM_BASE_TFU_TEXT) :
+	{
+		KEEP(*(._code_tfu))
+   		FILL(0xFFFFFFFF);
+   		. = ORIGIN(ILM_BASE_TFU_TEXT) + LENGTH(ILM_BASE_TFU_TEXT) - 4;
+   		BYTE(0xDD)
+    		BYTE(0xEE)
+    		BYTE(0xAA)
+   		BYTE(0xDD)
+	} > ILM_BASE_TFU_TEXT
+
 	/* -----------------------------------------------*/
 	/* -----------------------------------------------*/
 	.rodata :
-	{    
-	    . = ALIGN(8);	
+	{
+	    . = ALIGN(8);
 		_rodata_s = .;
 	    *(.srodata .srodata.* )
 		. = ALIGN(8);
@@ -234,7 +249,7 @@ SECTIONS
 		PROVIDE (__rodata_end = .);
 	} > ILM_BASE_TEXT
 
-	   
+
 	/* -----------------------------------------------*/
 	/* -----------------------------------------------*/
 	.data ORIGIN(DLM_BASE) :
@@ -242,7 +257,7 @@ SECTIONS
 		*os_cpu_a.o (.data .data.* .sdata .sdata.* )
 		. = ALIGN(4);
 		_data_s = .;
-		*( .sdata .sdata.* )	
+		*( .sdata .sdata.* )
 		. = ALIGN(4);
 		*( .data .data.* .gnu.linkonce.d.* )
 		. = ALIGN(4);
@@ -253,7 +268,7 @@ SECTIONS
 	. = ALIGN(4);
 
 	.bss (NOLOAD):
-	{	
+	{
 		. = ALIGN(4);
 		_bss_s = .;
 		*( .sbss .sbss.* .gnu.linkonce.sb.*)
@@ -285,20 +300,20 @@ SECTIONS
 	/* ----------------------------------------------- */
 	/DISCARD/ (NOLOAD):
 	{
-		
+
 	}
 
 	/* -----------------------------------------------*/
 	/* Symbol Address                                */
 	/* -----------------------------------------------*/
 	PROVIDE (_stack_ec = 0x000804000);
-	PROVIDE (_SDA_BASE_ = 0x000800000);     
+	PROVIDE (_SDA_BASE_ = 0x000800000);
 	PROVIDE (_FP_BASE_  = 0x000800000);
 
 	/* -----------------------------------------------*/
 	/* For init. clear sram                           */
 	/* -----------------------------------------------*/
-	PROVIDE (__DLM_BASE_ADDR = 0x000800000);	
+	PROVIDE (__DLM_BASE_ADDR = 0x000800000);
 	PROVIDE (__DLM_SIZE = 0x00003000);
 
 }

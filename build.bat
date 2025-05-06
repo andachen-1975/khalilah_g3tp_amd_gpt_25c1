@@ -98,8 +98,16 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
+:: add for tifu , need mapping to ld file
+copy .\rom\ti\AMD.bin TI_2KB.bin
+fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000
+:: add for tifu
+
 copy temp.bin %1.bin
+
 REM if %EC_ROM_SIZE% == 256			fu /WCS chksum_temp.bin 2000 3F7FD 3F7FE
+
+if %EC_ROM_SIZE% == 512			fu /WCS %1.bin 2000 3EFFD 3EFFE
 if %EC_ROM_SIZE% == 256			fu /WCS %1.bin 2000 3EFFD 3EFFE
 if %EC_ROM_SIZE% == 128			fu /WCS %1.bin 2000 1F7FD 1F7FE
 
