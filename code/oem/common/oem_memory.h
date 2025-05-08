@@ -4410,7 +4410,92 @@ typedef struct _TiPDMisc_Data
 /* OEM RAM 18 (0008:1800 ~ 0008:18FF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-/* Free 0x1800 ~ 0x187F */
+#define u8IdTune4zStatus			ECMEM_U8(OEMRAM18+0x00)
+#define ID_TUNE_4Z_DIS				0x00
+#define ID_TUNE_4Z_EN				0x01
+#define ID_TUNE_4Z_TUNE_R			0x10
+#define ID_TUNE_4Z_TUNE_G			0x20
+#define ID_TUNE_4Z_TUNE_B			0x30
+#define ID_TUNE_4Z_TUNE_BRIGHTNESS	0x40
+
+#define u8IdTune4zR					ECMEM_U8(OEMRAM18+0x01)
+#define u8IdTune4zG					ECMEM_U8(OEMRAM18+0x02)
+#define u8IdTune4zB					ECMEM_U8(OEMRAM18+0x03)
+#define u8IdTune4zBrightness		ECMEM_U8(OEMRAM18+0x04)
+
+#define u8IdTune4z1R				ECMEM_U8(OEMRAM18+0x08)
+#define u8IdTune4z1G				ECMEM_U8(OEMRAM18+0x09)
+#define u8IdTune4z1B				ECMEM_U8(OEMRAM18+0x0A)
+
+#define u8IdTune4z11R				ECMEM_U8(OEMRAM18+0x0C)
+#define u8IdTune4z11G				ECMEM_U8(OEMRAM18+0x0D)
+#define u8IdTune4z11B				ECMEM_U8(OEMRAM18+0x0E)
+
+#define u8IdTune4z2R				ECMEM_U8(OEMRAM18+0x10)
+#define u8IdTune4z2G				ECMEM_U8(OEMRAM18+0x11)
+#define u8IdTune4z2B				ECMEM_U8(OEMRAM18+0x12)
+
+#define u8IdTune4z12R				ECMEM_U8(OEMRAM18+0x14)
+#define u8IdTune4z12G				ECMEM_U8(OEMRAM18+0x15)
+#define u8IdTune4z12B				ECMEM_U8(OEMRAM18+0x16)
+
+#define u8IdTune4z3R				ECMEM_U8(OEMRAM18+0x18)
+#define u8IdTune4z3G				ECMEM_U8(OEMRAM18+0x19)
+#define u8IdTune4z3B				ECMEM_U8(OEMRAM18+0x1A)
+
+#define u8IdTune4z13R				ECMEM_U8(OEMRAM18+0x1C)
+#define u8IdTune4z13G				ECMEM_U8(OEMRAM18+0x1D)
+#define u8IdTune4z13B				ECMEM_U8(OEMRAM18+0x1E)
+
+#define u8IdTune4z4R				ECMEM_U8(OEMRAM18+0x20)
+#define u8IdTune4z4G				ECMEM_U8(OEMRAM18+0x21)
+#define u8IdTune4z4B				ECMEM_U8(OEMRAM18+0x22)
+
+#define u8IdTune4z14R				ECMEM_U8(OEMRAM18+0x24)
+#define u8IdTune4z14G				ECMEM_U8(OEMRAM18+0x25)
+#define u8IdTune4z14B				ECMEM_U8(OEMRAM18+0x26)
+
+#define u8IdTune4z5R				ECMEM_U8(OEMRAM18+0x28)
+#define u8IdTune4z5G				ECMEM_U8(OEMRAM18+0x29)
+#define u8IdTune4z5B				ECMEM_U8(OEMRAM18+0x2A)
+
+#define u8IdTune4z15R				ECMEM_U8(OEMRAM18+0x2C)
+#define u8IdTune4z15G				ECMEM_U8(OEMRAM18+0x2D)
+#define u8IdTune4z15B				ECMEM_U8(OEMRAM18+0x2E)
+
+#define u8IdTune4z6R				ECMEM_U8(OEMRAM18+0x30)
+#define u8IdTune4z6G				ECMEM_U8(OEMRAM18+0x31)
+#define u8IdTune4z6B				ECMEM_U8(OEMRAM18+0x32)
+
+#define u8IdTune4z16R				ECMEM_U8(OEMRAM18+0x34)
+#define u8IdTune4z16G				ECMEM_U8(OEMRAM18+0x35)
+#define u8IdTune4z16B				ECMEM_U8(OEMRAM18+0x36)
+
+#define u8IdTune4z7R				ECMEM_U8(OEMRAM18+0x38)
+#define u8IdTune4z7G				ECMEM_U8(OEMRAM18+0x39)
+#define u8IdTune4z7B				ECMEM_U8(OEMRAM18+0x3A)
+
+#define u8IdTune4z17R				ECMEM_U8(OEMRAM18+0x3C)
+#define u8IdTune4z17G				ECMEM_U8(OEMRAM18+0x3D)
+#define u8IdTune4z17B				ECMEM_U8(OEMRAM18+0x3E)
+
+#define u8IdTune4z8R				ECMEM_U8(OEMRAM18+0x40)
+#define u8IdTune4z8G				ECMEM_U8(OEMRAM18+0x41)
+#define u8IdTune4z8B				ECMEM_U8(OEMRAM18+0x42)
+
+#define u8IdTune4z18R				ECMEM_U8(OEMRAM18+0x44)
+#define u8IdTune4z18G				ECMEM_U8(OEMRAM18+0x45)
+#define u8IdTune4z18B				ECMEM_U8(OEMRAM18+0x46)
+
+#define u8IdTune4z9R				ECMEM_U8(OEMRAM18+0x48)
+#define u8IdTune4z9G				ECMEM_U8(OEMRAM18+0x49)
+#define u8IdTune4z9B				ECMEM_U8(OEMRAM18+0x4A)
+
+#define u8IdTune4z10R				ECMEM_U8(OEMRAM18+0x4C)
+#define u8IdTune4z10G				ECMEM_U8(OEMRAM18+0x4D)
+#define u8IdTune4z10B				ECMEM_U8(OEMRAM18+0x4E)
+
+/* Free 0x1850 ~ 0x187F */
 
 //#define ITempW01                	ECMEM_U16(OEMRAM18+0x80)
 #define ITempW02                	ECMEM_U16(OEMRAM18+0x82)

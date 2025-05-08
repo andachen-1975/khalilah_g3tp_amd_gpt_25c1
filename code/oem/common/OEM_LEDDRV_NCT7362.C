@@ -249,6 +249,9 @@ void NCT7362_Led_On_Off(void)
 void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 {
 	UINT8 i;
+#ifdef HP_4ZONE_COLOR_TUNING
+	UINT16 R, G, B;
+#endif
 
 	if (IS_MASK_CLEAR(LED_Address, NCT7362Y_Addr))
 	{
@@ -300,20 +303,47 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 			}
 		}
 
-		KbledRamDebug(0x18);
-		KbledRamDebug(percent);
-		ColorZone[0] = (UINT16)((PatchColorZone[0]*percent)/100);
-		ColorZone[1] = (UINT16)((PatchColorZone[1]*percent)/100);
-		ColorZone[2] = (UINT16)((PatchColorZone[2]*percent)/100);
-		ColorZone[3] = (UINT16)((PatchColorZone[3]*percent)/100);
-		ColorZone[4] = (UINT16)((PatchColorZone[4]*percent)/100);
-		ColorZone[5] = (UINT16)((PatchColorZone[5]*percent)/100);
-		ColorZone[6] = (UINT16)((PatchColorZone[6]*percent)/100);
-		ColorZone[7] = (UINT16)((PatchColorZone[7]*percent)/100);
-		ColorZone[8] = (UINT16)((PatchColorZone[8]*percent)/100);
-		ColorZone[9] = (UINT16)((PatchColorZone[9]*percent)/100);
-		ColorZone[10]= (UINT16)((PatchColorZone[10]*percent)/100);
-		ColorZone[11]= (UINT16)((PatchColorZone[11]*percent)/100);
+#ifdef HP_4ZONE_COLOR_TUNING
+
+		if (IS_MASK_SET(u8IdTune4zStatus, ID_TUNE_4Z_EN))
+		{
+			R = u8IdTune4zR;
+			G = u8IdTune4zG;
+			B = u8IdTune4zB;
+			R = R * percent / 100;
+			G = G * percent / 100;
+			B = B * percent / 100;
+			ColorZone[0] = R;
+			ColorZone[1] = G;
+			ColorZone[2] = B;
+			ColorZone[3] = R;
+			ColorZone[4] = G;
+			ColorZone[5] = B;
+			ColorZone[6] = R;
+			ColorZone[7] = G;
+			ColorZone[8] = B;
+			ColorZone[9] = R;
+			ColorZone[10]= G;
+			ColorZone[11]= B;
+		}
+		else
+#endif
+		{
+			KbledRamDebug(0x18);
+			KbledRamDebug(percent);
+			ColorZone[0] = (UINT16)((PatchColorZone[0]*percent)/100);
+			ColorZone[1] = (UINT16)((PatchColorZone[1]*percent)/100);
+			ColorZone[2] = (UINT16)((PatchColorZone[2]*percent)/100);
+			ColorZone[3] = (UINT16)((PatchColorZone[3]*percent)/100);
+			ColorZone[4] = (UINT16)((PatchColorZone[4]*percent)/100);
+			ColorZone[5] = (UINT16)((PatchColorZone[5]*percent)/100);
+			ColorZone[6] = (UINT16)((PatchColorZone[6]*percent)/100);
+			ColorZone[7] = (UINT16)((PatchColorZone[7]*percent)/100);
+			ColorZone[8] = (UINT16)((PatchColorZone[8]*percent)/100);
+			ColorZone[9] = (UINT16)((PatchColorZone[9]*percent)/100);
+			ColorZone[10]= (UINT16)((PatchColorZone[10]*percent)/100);
+			ColorZone[11]= (UINT16)((PatchColorZone[11]*percent)/100);
+		}
 
 		//=======================
 		//	 ZONE 1 ~ ZONE 4
@@ -330,6 +360,15 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 				CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
 			}
 		}
+
+#ifdef HP_4ZONE_COLOR_TUNING
+
+		if (IS_MASK_SET(u8IdTune4zStatus, ID_TUNE_4Z_EN))
+		{
+			CLEAR_MASK(u8IdTune4zStatus, ID_TUNE_4Z_EN);
+		}
+
+#endif
 	}
 
 	KbledRamDebug(0x19);

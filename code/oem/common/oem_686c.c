@@ -803,6 +803,87 @@ void PM2_Cmd_78(void)
 }
 #endif
 
+#ifdef HP_4ZONE_COLOR_TUNING
+
+void PM2_Cmd_7F(void)
+{
+	PM2DataCount = 0x02;
+}
+
+
+void PM2_Cmd_7FData(void)
+{
+	switch (PM2DataCount)
+	{
+	case 0x01 :
+		if ((PM2Data[1] & 0x0F) == 1)
+		{
+			u8IdTune4zStatus = 0;	// Clear
+			SET_MASK(u8IdTune4zStatus, ID_TUNE_4Z_EN);
+
+			switch (PM2Data[1] & 0xF0)
+			{
+			case ID_TUNE_4Z_TUNE_R:
+				SET_MASK(u8IdTune4zStatus, ID_TUNE_4Z_TUNE_R);
+				break;
+
+			case ID_TUNE_4Z_TUNE_G:
+				SET_MASK(u8IdTune4zStatus, ID_TUNE_4Z_TUNE_G);
+				break;
+
+			case ID_TUNE_4Z_TUNE_B:
+				SET_MASK(u8IdTune4zStatus, ID_TUNE_4Z_TUNE_B);
+				break;
+
+			case ID_TUNE_4Z_TUNE_BRIGHTNESS:
+				SET_MASK(u8IdTune4zStatus, ID_TUNE_4Z_TUNE_BRIGHTNESS);
+				break;
+
+			default:
+				break;
+			}
+		}
+		else
+		{
+			u8IdTune4zStatus = ID_TUNE_4Z_DIS;
+			u8IdTune4zR = 0;
+			u8IdTune4zG = 0;
+			u8IdTune4zB = 0;
+		}
+
+		break;
+
+	case 0x00 :
+		if (IS_MASK_SET(u8IdTune4zStatus, ID_TUNE_4Z_EN))
+		{
+			switch (u8IdTune4zStatus & 0xF0)
+			{
+			case ID_TUNE_4Z_TUNE_R:
+				u8IdTune4zR = PM2Data[0];
+				break;
+
+			case ID_TUNE_4Z_TUNE_G:
+				u8IdTune4zG = PM2Data[0];
+				break;
+
+			case ID_TUNE_4Z_TUNE_B:
+				u8IdTune4zB = PM2Data[0];
+				break;
+
+			case ID_TUNE_4Z_TUNE_BRIGHTNESS:
+				u8IdTune4zBrightness = PM2Data[0];
+				break;
+
+			default:
+				break;
+			}
+		}
+
+		break;
+	}
+}
+#endif
+
 /*
  * Handle 68/6C command 8x for ACPI read/write EC RAM
  */
@@ -2004,10 +2085,12 @@ void Hook_68Port(UINT8 pPM2Cmd)
 
 	case 0x73:
 		PM2_Cmd_73Data();
+#ifdef HP_4ZONE_COLOR_TUNING
 
 	case 0x7F:
-		//Hook_686C_Cmd_7FData();
+		PM2_Cmd_7FData();
 		break;
+#endif
 
 	case 0x80:
 		PM2_Cmd_80Data();
@@ -2188,18 +2271,20 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 		PM2_Cmd_78();
 		break;
 #endif
-
-	/*
-	case 0x75:
-	PM2_Cmd_75();
-	break;
-	case 0x76:
-	PM2_Cmd_76();
-	break;
-	*/
-	case 0x7F:
-		//Hook_686C_Cmd_7F();
+		/*
+		case 0x75:
+		PM2_Cmd_75();
 		break;
+		case 0x76:
+		PM2_Cmd_76();
+		break;
+		*/
+#ifdef HP_4ZONE_COLOR_TUNING
+
+	case 0x7F:
+		PM2_Cmd_7F();
+		break;
+#endif
 
 	case 0x80:
 		PM2_Cmd_80();

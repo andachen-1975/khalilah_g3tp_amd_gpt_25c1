@@ -463,6 +463,14 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
  */
 void Hook_Timer50msEventB(void)		// [CHECKED]
 {
+#ifdef HP_4ZONE_COLOR_TUNING
+
+	if (IS_MASK_SET(u8IdTune4zStatus, ID_TUNE_4Z_EN))
+	{
+		LedWmiMode4Pattern(u8IdTune4zBrightness);
+	}
+
+#endif
 }
 
 /*

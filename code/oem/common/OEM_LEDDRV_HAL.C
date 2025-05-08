@@ -72,6 +72,80 @@ void KBLedPowerInit(void)
 #ifdef SUPPORT_LEDDRV_NCT7362
 	NCT7362_Initial_Data();
 #endif
+#ifdef HP_4ZONE_COLOR_TUNING
+	// 1. Red
+	u8IdTune4z1R = 255;
+	u8IdTune4z1G = 1;
+	u8IdTune4z1B = 0;
+	// 2. Omen Red
+	u8IdTune4z2R = 255;
+	u8IdTune4z2G = 14;
+	u8IdTune4z2B = 3;
+	// 3. Orange
+	u8IdTune4z3R = 255;
+	u8IdTune4z3G = 41;
+	u8IdTune4z3B = 0;
+	// 4. Mustard
+	u8IdTune4z4R = 255;
+	u8IdTune4z4G = 121;
+	u8IdTune4z4B = 0;
+	// 5. Yellow
+	u8IdTune4z5R = 255;
+	u8IdTune4z5G = 145;
+	u8IdTune4z5B = 0;
+	// 6. Bright Yellow
+	u8IdTune4z6R = 255;
+	u8IdTune4z6G = 207;
+	u8IdTune4z6B = 0;
+	// 7. Lime
+	u8IdTune4z7R = 95;
+	u8IdTune4z7G = 255;
+	u8IdTune4z7B = 0;
+	// 8. Green
+	u8IdTune4z8R = 10;
+	u8IdTune4z8G = 255;
+	u8IdTune4z8B = 6;
+	// 9. Teal
+	u8IdTune4z9R = 45;
+	u8IdTune4z9G = 255;
+	u8IdTune4z9B = 73;
+	// 10. Cyan
+	u8IdTune4z10R = 20;
+	u8IdTune4z10G = 250;
+	u8IdTune4z10B = 130;
+	// 11. Baby Blue
+	u8IdTune4z11R = 15;
+	u8IdTune4z11G = 197;
+	u8IdTune4z11B = 255;
+	// 12. Blue
+	u8IdTune4z12R = 2;
+	u8IdTune4z12G = 69;
+	u8IdTune4z12B = 255;
+	// 13. Dark
+	u8IdTune4z13R = 0;
+	u8IdTune4z13G = 0;
+	u8IdTune4z13B = 255;
+	// 14. Purple
+	u8IdTune4z14R = 81;
+	u8IdTune4z14G = 0;
+	u8IdTune4z14B = 255;
+	// 15. Magenta
+	u8IdTune4z15R = 207;
+	u8IdTune4z15G = 35;
+	u8IdTune4z15B = 255;
+	// 16. Pink
+	u8IdTune4z16R = 255;
+	u8IdTune4z16G = 0;
+	u8IdTune4z16B = 180;
+	// 17. Barbie
+	u8IdTune4z17R = 255;
+	u8IdTune4z17G = 0;
+	u8IdTune4z17B = 60;
+	// 18. White
+	u8IdTune4z18R = 240;
+	u8IdTune4z18G = 255;
+	u8IdTune4z18B = 255;
+#endif
 }
 
 void ClearLEDBuffer(void)

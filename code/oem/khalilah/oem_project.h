@@ -371,6 +371,7 @@
 	#define HP_4ZONE_DIAG_WAVE_TEST			FALSE
 #endif
 
+#define HP_4ZONE_COLOR_TUNING
 #define HP_ACTION_KEY                       	/* Define : HP action key function */
 #define HP_FN_STICK_KEY           		TRUE    /* True :  HP Fn stick key function */
 #define HP_SYSTEM_ERROR_LED                 	/* Define : System error led function */
