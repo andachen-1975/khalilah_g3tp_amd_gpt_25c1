@@ -13,14 +13,6 @@
 
 #include <include.h>
 
-
-#ifndef EC_INDIRECT_FOLLOW
-//Jay - IT513XX_20240903_pw123 update <<
-//Jay - IT513XX_20240823_pw123 <<++
-#define IT51385_CW1_workaround
-// otp_pio_addr[10:0]
-// otp_pio_wdata[7:0]
-
 //=============================================================================
 unsigned char Read_FSPI_Data(unsigned char A2,unsigned char A1,unsigned char A0)
 {
@@ -42,6 +34,13 @@ void FSPI_4BYTE_Mode(void)
 	SET_MASK(FLHCTRL6R,FLHCTRL6R_FSPI26AMEN);      // b4@1081h = 1b [4Byte(32bit) Mode]
 	BSRAM80=Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
 }
+
+#ifndef EC_INDIRECT_FOLLOW
+//Jay - IT513XX_20240903_pw123 update <<
+//Jay - IT513XX_20240823_pw123 <<++
+#define IT51385_CW1_workaround
+// otp_pio_addr[10:0]
+// otp_pio_wdata[7:0]
 
 //=============================================================================
 void set_M1K_DLM_BA(DWORD addr)
