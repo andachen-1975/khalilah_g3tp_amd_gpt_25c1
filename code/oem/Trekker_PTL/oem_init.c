@@ -319,9 +319,9 @@ void OemHWInitialize(void)
 	if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
 	{
 		// Reset 5V STB power.
-		P_5VSTB_OFF();
-		DelayXms(30);
 		P_5VSTB_ON();
+		DelayXms(30);		
+		P_5VSTB_OFF();
 	}
 
 #endif
