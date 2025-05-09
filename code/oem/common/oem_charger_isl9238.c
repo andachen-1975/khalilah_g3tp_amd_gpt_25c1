@@ -669,7 +669,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				if (SystemIsS5)
 				{
 					//u16SBC_ACOK = ISL9241_0x40_Setting_AC;
-					u16SBC_Control1 = ISL9238_0x3C_Setting_AC_DC;
+					u16SBC_Control1 = ISL9238_0x3C_Setting_AC_DC_S5;
 					u16SBC_Control2 = ISL9238_0x3D_Setting_AC_DC;
 					u16SBC_Control3 = ISL9238_0x4C_Setting_AC_DC;
 					u16SBC_Control4 = ISL9238_0x4E_Setting_AC_DC;
