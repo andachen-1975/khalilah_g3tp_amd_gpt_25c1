@@ -442,7 +442,7 @@
 #define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		TRUE
 
-//#define HP_LID_AUTO_WAKE_24C2
+#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
 #define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			FALSE	// True : Support camera write protect
@@ -676,7 +676,7 @@
 	#define RTK_PD_Port2_TBT			FALSE
 	#define Support_PD_UPCtrl
 	#define SUPPORT_NOT_SW_PORT_POWER
-	
+
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
 	#define Prj_Unify_Palt				0x00		// LNL / PTL
 	#define Prj_Redriver_Type			0x00
