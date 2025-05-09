@@ -23,12 +23,16 @@ extern char __bbk_ramcode_begin2;
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash1(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS);
+#endif
 }
 
 void OEM_BOOTBLOCK BBK_Direct_Map_Core_Flash2(void)
 {
+#ifdef EC_INDIRECT_FOLLOW
 	BBK_CacheDma(0, GET_BBK_RAMCODE_START_ADDRESS2);
+#endif
 }
 
 
