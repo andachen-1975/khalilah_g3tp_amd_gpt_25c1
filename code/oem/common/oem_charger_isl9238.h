@@ -102,8 +102,8 @@
 #define ISL9238_0x3C_Setting_AC			0x0203
 #define ISL9238_0x3C_Setting_DC			0x121B
 #define ISL9238_0x3C_Setting_DC_S5		0x1213
-#define ISL9238_0x3C_Setting_AC_DC		0x0203
-
+#define ISL9238_0x3C_Setting_AC_DC		0x020B
+#define ISL9238_0x3C_Setting_AC_DC_S5	0x0203
 /*
 * ISL9238 0x3D Control2
 */
@@ -249,7 +249,8 @@
 
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 //#define BOOST_INPUT_CURRENT_RATIO			9400 // 93%
-#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+//#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+#define BOOST_INPUT_CURRENT_RATIO			9500 // 95%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
