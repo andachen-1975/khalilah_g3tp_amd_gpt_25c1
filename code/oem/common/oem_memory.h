@@ -3984,7 +3984,7 @@ typedef struct _CPU_TEMP_DATA
 #define uCPU_Temp_Data          	(*((U_CPU_TEMP_DATA *)(OEMRAM11+0xB5)))
 #define CPU_8S_Temp_Data_Buf		uCPU_Temp_Data.CPU_8S_TempBuf
 #define u8Core2_Temp_Index      	ECMEM_U8(OEMRAM11+0xC8)  /* The index of cpu core2 offset */
-/* Free 0x11C9 */
+#define u8CPU_TEMP_Backup           ECMEM_U8(OEMRAM11+0xc9)
 #define u16DPT_Off_Time				ECMEM_U16(OEMRAM11+0xCA)
 
 typedef struct _GPU_Data
@@ -4549,6 +4549,9 @@ typedef struct _ITE_SIGN
 #define apml_step_BK				ECMEM_U8(OEMRAM19+0xB8)
 #define apml_runtime_SensorID		ECMEM_U8(OEMRAM19+0xB9)
 #define apml_runtime_SensorData		ECMEM_U16(OEMRAM19+0xBA)
+#define apml_runtime_step			ECMEM_U8(OEMRAM19+0xBC)
+#define apml_runtime_fail_cnt		ECMEM_U8(OEMRAM19+0xBD)
+
 /* Free 0x19BC ~ 0x19BF */
 
 #define apml_sesorbuf_len	4

@@ -2351,7 +2351,7 @@ void Hook_AA_MsUuidF34(void)
 		/* MSFT MS UUID function #4 - Display On */
 #if (PLATFORM_ID==AMD_PLATFORM)
 		/*
-		 * 1. Clear M.S LEd flag and Turn on keyboard backlight
+		 * 1. Clear M.S LED flag and Turn on keyboard backlight
 		 */
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 
@@ -3535,7 +3535,7 @@ void Hook_9F_AlertMsg(void)
 	u8FanSpeed_Error_Time = 0;
 }
 
-#if (EC_ACPI_ERR13_RETRY)
+
 /**
  * @brief Handles the ACPI Error 13 workaround.
  *
@@ -3565,7 +3565,7 @@ void Hook_9F_AlertMsg(void)
  * @note The commented-out code sections suggest additional functionality (e.g.,
  *       `Hook_SCION`, `WNCKR` delays, `Hook_SCIOFF`) that is currently disabled.
  */
-
+#if (EC_ACPI_ERR13_RETRY)
 void Hook_Acpi_Error_13_WA(void)
 {
 	if (IS_MASK_SET(u8SYS_MISC1, acpi_os) && SystemIsS0)

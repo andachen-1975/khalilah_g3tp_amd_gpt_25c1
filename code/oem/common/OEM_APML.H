@@ -9,8 +9,6 @@
 #ifndef OEM_APML_H
 #define OEM_APML_H
 
-#include "oem_project.h"
-
 /*
  * APML (Advanced Platform Management Link) / SBI (Side Band Interface)
  */
@@ -31,12 +29,7 @@ enum
 #define AMD_AMPL_Channel				SMbusCh2
 #define AMD_APML_ADDR 					(0x78) /* I2C address of APML slave 0x3C(7 bit) */
 #define NVDC_ON_CAP						40
-
-#if (PROJECT_PLATFORM == OMEN_G3V)
-	#define K_APML_STEP0_CAP			40
-#else
-	#define K_APML_STEP0_CAP			85
-#endif
+#define K_APML_STEP0_CAP				85
 /*
  * SB-RMI Status Code
  */

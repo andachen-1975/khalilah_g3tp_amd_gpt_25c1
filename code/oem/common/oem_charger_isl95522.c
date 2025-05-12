@@ -332,18 +332,17 @@ void SetBarrelAdpOCP(void)
 		u32ACLimit_S5 = 0;
 	}
 
-	if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_MISC,bat1_force_dischg))
-	{
-		/* set AC ICON to enable */
-		SetACOnLine();
-	}
-	else
-	{
-		SetACOffLine();
-		u8Adapter_Id=No_ADP;
-		CLEAR_MASK(u8POWER_FLAG2,smart_adp_error);
-	}
-
+	//if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin) && IS_MASK_CLEAR(u8BAT1_MISC,bat1_force_dischg))
+	//{
+	/* set AC ICON to enable */
+	//	SetACOnLine();
+	//}
+	//else
+	//{
+	//	SetACOffLine();
+	//	u8Adapter_Id=No_ADP;
+	//	CLEAR_MASK(u8POWER_FLAG2,smart_adp_error);
+	//}
 #if 0
 
 	if (u8SMART_ADAPTER_STATUS >= ADP_WMI_Light)
@@ -518,7 +517,7 @@ void DisableCharger(void)		// [CHECKED]
 	u16SBC_Chg_Curr_Last = 0;
 	u16SBC_Charge_Current = 0;
 	u16SBC_Charge_Voltage = 0;
-	u16SBC_Input_Current = u16SBC_InCurr;
+	//u16SBC_Input_Current = u16SBC_InCurr;
 	EnableConfigSmartCharger();
 }
 
@@ -732,27 +731,17 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (u16PD_SysWatt >= (90*2))			// pd adapter over 90w
 				{
-					if (u16PD_SysCurrent > 450) // for 4.5A aboved
-					{
-						u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_90W;
-					}
-					else
-					{
-						u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_Dock_90W;
-					}
+					u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_90W;
 				}
-				else if (u16PD_SysWatt >= (65*2))		// pd adapter over 65w
+				else if (u16PD_SysWatt >= (70*2))
 				{
-					if (u16PD_SysCurrent > 325) // for 3.25A aboved
-					{
-						u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_65W;
-					}
-					else
-					{
-						u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_Dock_65W;
-					}
+					u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_Dock_65W;
 				}
-				else									// pd adapter small than 65w
+				else if (u16PD_SysWatt >= (65*2))	// pd adapter over 65w
+				{
+					u16SBC_AC_Prochot = ISL95522_0x47_TypeCSetting_65W;
+				}
+				else if (u16PD_SysWatt >= (45*2))									// pd adapter small than 65w
 				{
 					if (u16PD_SysCurrent > 225) //for 2.25A aboved
 					{

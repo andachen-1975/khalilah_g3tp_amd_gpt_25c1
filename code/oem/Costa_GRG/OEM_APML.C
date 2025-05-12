@@ -102,6 +102,16 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
 	{ 0x3B,					{20		,17		,14		,10		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
+const AMD_Pwr_table AMD_PWR_TBL_AC_TypeC_Dock[] =	// no level(step) 0 ~ 2.
+{
+	// (cmd)				level0	level1	level2	level3	level4	level5
+	{ WRITE_SPL_VALUE,		{20		,17		,14		,12		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_sPPT_VALUE,		{20		,17		,14		,12		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{20		,17		,14		,12		,10		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_P3T_VALUE,		{90	,90	,90	,90	,90	,90	    }},	// P3T
+	{ 0x3B,					{20		,17		,14		,10		,10		,10		}},	// APU only	(PPT APU ONLY)
+};
+
 const AMD_Pwr_table AMD_R9_PWR_TBL_AC[] =
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
@@ -198,7 +208,7 @@ UINT8 GetApmlIndex(void)
  */
 void AMD_STT_Manager(void)
 {
-	if (!ApuEspiSocInZx())
+	if (1)
 	{
 		if (u8APML_Counter != 0)
 		{
@@ -478,17 +488,39 @@ UINT8 UpdateAPU_PackagePowerTb(UINT8 step)
 	return TRUE;
 }
 
-void SBRMI_WRITE(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
+BYTE SBRMI_WRITE(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
 {
-	// I2C protocol
-	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; [Data] ACK; P
-	bRWSMBus(AMD_AMPL_Channel, SMbusWB, slvAddr, reg, pData, 0);
+	BYTE fail_result;
+
+	if (ApuEspiSocInZx())
+	{
+		fail_result = TRUE;
+	}
+	else
+	{
+		// I2C protocol
+		// S [(slvAddr << 1) | 0] ACK; [reg] ACK; [Data] ACK; P
+		fail_result = (!bRWSMBus(AMD_AMPL_Channel, SMbusWB, slvAddr, reg, pData, 0));
+	}
+
+	return fail_result;
 }
-void SBRMI_READ(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
+BYTE SBRMI_READ(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
 {
-	// I2C protocol
-	// S [(slvAddr << 1) | 0] ACK; [reg] ACK; Sr [(slvAddr << 1) | 1] ACK; [Data] ACK; P
-	bRWSMBus(AMD_AMPL_Channel, SMbusRB, slvAddr, reg, pData, 0);
+	BYTE fail_result;
+
+	if (ApuEspiSocInZx())
+	{
+		fail_result = TRUE;
+	}
+	else
+	{
+		// I2C protocol
+		// S [(slvAddr << 1) | 0] ACK; [reg] ACK; Sr [(slvAddr << 1) | 1] ACK; [Data] ACK; P
+		fail_result = (!bRWSMBus(AMD_AMPL_Channel, SMbusRB, slvAddr, reg, pData, 0));
+	}
+
+	return fail_result;
 }
 
 #if 0
@@ -617,6 +649,7 @@ enum apml_mailbox_service_ret_
 	apml_mbox_ret_fail = 0x00,
 	apml_mbox_ret_wait = 0x01,
 	apml_mbox_ret_ok   = 0x02,
+	apml_mbox_Zx_state = 0x03,
 } ;
 
 UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsgOut, UINT8 us_timeout)
@@ -645,97 +678,184 @@ UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsg
 	UINT8 ret = 0xFF;
 	UINT8 tmp = 0;
 	UINT8 isAlerted = FALSE;
+	UINT8 SMB_result = FALSE;
+	UINT8 rutime_ret = apml_mbox_ret_fail;
 
-	if (IS_MASK_CLEAR(u8Apml_RunTime_Ctrl,apml_mbox_wait))
+	if (ApuEspiSocInZx())
 	{
-		/* Step 1, writing 0x80 to SBRMI::InBndMsg_inst7 (SBRMI_x3F) to indicate that command is to be serviced */
-		tmp = 0x80;
-		SBRMI_WRITE(slv, InBndMsg_3F_Status, &tmp);
-		/*         and to make sure SBRMIx40[Software Interrupt] is cleared */
+		return (apml_mbox_Zx_state);
+	}
+
+	switch (apml_runtime_step)
+	{
+	case 0:
+		if (IS_MASK_CLEAR(u8Apml_RunTime_Ctrl,apml_mbox_wait))
+		{
+			/* Step 1, writing 0x80 to SBRMI::InBndMsg_inst7 (SBRMI_x3F) to indicate that command is to be serviced */
+			tmp = 0x80;
+			SMB_result |= SBRMI_WRITE(slv, InBndMsg_3F_Status, &tmp);
+			/*         and to make sure SBRMIx40[Software Interrupt] is cleared */
+			tmp = 0;
+			SMB_result |= SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
+			/* Step 2, writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38) */
+			SMB_result |= SBRMI_WRITE(slv, InBndMsg_38_Cmd, &cmd);
+
+			if (SMB_result)
+			{
+				rutime_ret =  apml_mbox_ret_fail;
+				break;
+			}
+
+			/* Step 3, msgIn to {SBRMI_x3C(MSB):SBRMI_x39(LSB)} */
+			if (pMsgIn)
+			{
+				tmp = *pMsgIn & 0xFF;
+				SMB_result |= SBRMI_WRITE(slv, InBndMsg_39_Data0, &tmp);
+				tmp = (*pMsgIn >> 8) & 0xFF;
+				SMB_result |= SBRMI_WRITE(slv, InBndMsg_3A_Data1, &tmp);
+				tmp = (*pMsgIn >> 16) & 0xFF;
+				SMB_result |= SBRMI_WRITE(slv, InBndMsg_3B_Data2, &tmp);
+				tmp = (*pMsgIn >> 24) & 0xFF;
+				SMB_result |= SBRMI_WRITE(slv, InBndMsg_3C_Data4, &tmp);
+
+				if (SMB_result)
+				{
+					rutime_ret = apml_mbox_ret_fail;
+					break;
+				}
+			}
+
+			/* Step 4, writes 0x01 to SBRMIx40[Software Interrupt] to notify firmware to start service */
+			tmp = 1;
+			SMB_result |= SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
+
+			if (SMB_result)
+			{
+				rutime_ret =  apml_mbox_ret_fail;
+			}
+			else
+			{
+				SET_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+				apml_runtime_mbox_timeout = 0;
+				apml_runtime_step++;
+				rutime_ret = apml_mbox_ret_wait;
+			}
+		}
+
+		break;
+
+	case 1:
+		/* Step 5, SoC do the service */
+		/* Step 6, The original command will be copied to SBRMI::OutBndMsg_inst0 (SBRMI_x30) */
+		/* Step 7, wait SBRMIx02[SwAlertSts] to 1 which indicate the completion of a mailbox operation */
+		isAlerted = FALSE;
+		SMB_result = FALSE;
 		tmp = 0;
-		SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
-		/* Step 2, writes the command to SBRMI::InBndMsg_inst0 (SBRMI_x38) */
-		SBRMI_WRITE(slv, InBndMsg_38_Cmd, &cmd);
+		SMB_result |= SBRMI_READ(slv, SBRMI_02_STATUS, &tmp);
 
-		/* Step 3, msgIn to {SBRMI_x3C(MSB):SBRMI_x39(LSB)} */
-		if (pMsgIn)
+		if (SMB_result)
 		{
-			tmp = *pMsgIn & 0xFF;
-			SBRMI_WRITE(slv, InBndMsg_39_Data0, &tmp);
-			tmp = (*pMsgIn >> 8) & 0xFF;
-			SBRMI_WRITE(slv, InBndMsg_3A_Data1, &tmp);
-			tmp = (*pMsgIn >> 16) & 0xFF;
-			SBRMI_WRITE(slv, InBndMsg_3B_Data2, &tmp);
-			tmp = (*pMsgIn >> 24) & 0xFF;
-			SBRMI_WRITE(slv, InBndMsg_3C_Data4, &tmp);
+			rutime_ret = apml_mbox_ret_wait;
+			break;
 		}
 
-		/* Step 4, writes 0x01 to SBRMIx40[Software Interrupt] to notify firmware to start service */
-		tmp = 1;
-		SBRMI_WRITE(slv, SBRMI_40_SWInterrupt, &tmp);
-		SET_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
-		apml_runtime_mbox_timeout = 0;
-		return apml_mbox_ret_wait;
-	}
-
-	/* Step 5, SoC do the service */
-	/* Step 6, The original command will be copied to SBRMI::OutBndMsg_inst0 (SBRMI_x30) */
-	/* Step 7, wait SBRMIx02[SwAlertSts] to 1 which indicate the completion of a mailbox operation */
-	isAlerted = FALSE;
-	tmp = 0;
-	SBRMI_READ(slv, SBRMI_02_STATUS, &tmp);
-
-	if (tmp & SBRMI_02_SWAlertStatus)
-	{
-		isAlerted = TRUE;
-		//break;
-	}
-	else
-	{
-		apml_runtime_mbox_timeout++;
-	}
-
-	if (!isAlerted)
-	{
-		if (apml_runtime_mbox_timeout>=us_timeout)
+		if (tmp & SBRMI_02_SWAlertStatus)
 		{
-			/* clear SBRMIx40[Software Interrupt] and exit */
-			//tmp = 0;
-			//SBRMI_WRITE(slv, 0x40, &tmp);
+			isAlerted = TRUE;
+			rutime_ret = apml_mbox_ret_wait;
+			//break;
+		}
+		else
+		{
+			apml_runtime_mbox_timeout++;
+		}
+
+		if (!isAlerted)
+		{
+			if (apml_runtime_mbox_timeout>=us_timeout)
+			{
+				/* clear SBRMIx40[Software Interrupt] and exit */
+				//tmp = 0;
+				//SBRMI_WRITE(slv, 0x40, &tmp);
+				CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+				rutime_ret =  apml_mbox_ret_fail;
+			}
+			else
+			{
+				rutime_ret = apml_mbox_ret_wait;
+			}
+		}
+		else
+		{
+			apml_runtime_step++;
+		}
+
+		/* Step 8, read msgOut from {SBRMI_x34(MSB):SBRMI_x31(LSB)} */
+		if (pMsgOut)
+		{
+			*pMsgOut = 0;
+			SMB_result |= SBRMI_READ(slv, OutBndMsg_31_Data0, &tmp);
+			*pMsgOut |= (UINT32)tmp;
+			SMB_result |= SBRMI_READ(slv, OutBndMsg_32_Data1, &tmp);
+			*pMsgOut |= (UINT32)tmp << 8;
+			SMB_result |= SBRMI_READ(slv, OutBndMsg_33_Data2, &tmp);
+			*pMsgOut |= (UINT32)tmp << 16;
+			SMB_result |= SBRMI_READ(slv, OutBndMsg_34_Data3, &tmp);
+			*pMsgOut |= (UINT32)tmp << 24;
+
+			if (SMB_result)
+			{
+				rutime_ret = apml_mbox_ret_wait;
+			}
+		}
+
+		break;
+
+	case 2:
+		/* Step 9, clear SBRMIx40[Software Interrupt] */
+		//tmp = 0;
+		//SBRMI_WRITE(slv, 0x40, &tmp);
+		/* Step 10, BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT
+		 * to initiator (BMC). It is recommended to clear the ALERT upon completion of
+		 * the current mailbox command.
+		*/
+		tmp = SBRMI_02_SWAlertStatus;
+		SMB_result |= SBRMI_WRITE(slv, SBRMI_02_STATUS, &tmp);
+
+		if (SMB_result)
+		{
+			rutime_ret = apml_mbox_ret_wait;
+		}
+		else
+		{
+			apml_runtime_step++;
+			rutime_ret = apml_mbox_ret_wait;
+		}
+
+		break;
+
+	case 3:
+		/* Step 11, read the return code from OutBndMsg_inst7 (SBRMI_x37) */
+		SMB_result |= SBRMI_READ(slv, OutBndMsg_37_Code, &ret);
+
+		if (SMB_result)
+		{
+			rutime_ret = apml_mbox_ret_wait;
+		}
+		else
+		{
 			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
-			return apml_mbox_ret_fail;
+			rutime_ret =  apml_mbox_ret_ok;
 		}
 
-		return apml_mbox_ret_wait;
-	}
+		break;
 
-	/* Step 8, read msgOut from {SBRMI_x34(MSB):SBRMI_x31(LSB)} */
-	if (pMsgOut)
-	{
-		*pMsgOut = 0;
-		SBRMI_READ(slv, OutBndMsg_31_Data0, &tmp);
-		*pMsgOut |= (UINT32)tmp;
-		SBRMI_READ(slv, OutBndMsg_32_Data1, &tmp);
-		*pMsgOut |= (UINT32)tmp << 8;
-		SBRMI_READ(slv, OutBndMsg_33_Data2, &tmp);
-		*pMsgOut |= (UINT32)tmp << 16;
-		SBRMI_READ(slv, OutBndMsg_34_Data3, &tmp);
-		*pMsgOut |= (UINT32)tmp << 24;
-	}
+	default:
+		rutime_ret =  apml_mbox_ret_ok;
+		break;
+	} //end of switch
 
-	/* Step 9, clear SBRMIx40[Software Interrupt] */
-	//tmp = 0;
-	//SBRMI_WRITE(slv, 0x40, &tmp);
-	/* Step 10, BMC must write 1'b1 to SBRMI::Status[SwAlertSts] to clear the ALERT
-	 * to initiator (BMC). It is recommended to clear the ALERT upon completion of
-	 * the current mailbox command.
-	*/
-	tmp = SBRMI_02_SWAlertStatus;
-	SBRMI_WRITE(slv, SBRMI_02_STATUS, &tmp);
-	/* Step 11, read the return code from OutBndMsg_inst7 (SBRMI_x37) */
-	SBRMI_READ(slv, OutBndMsg_37_Code, &ret);
-	CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
-	return apml_mbox_ret_ok;
+	return (rutime_ret);
 }
 
 // Hook at 5ms loop routine
@@ -752,7 +872,7 @@ void apml_mailbox_runtime_service(void)
 		return;
 	}
 
-	if ((u8APML_Counter) || ApuEspiSocInZx())	// 0x13B6
+	if ((u8APML_Counter))	// 0x13B6
 	{
 		return;
 	}
@@ -926,6 +1046,7 @@ void apml_mailbox_runtime_service(void)
 			if (ret == apml_mbox_ret_ok)	// 0x02 is okay
 			{
 				i = i+1;
+				apml_runtime_step = 0;
 
 				if (i >=sizeof(AMD_PWR_TBL_DC_QuietMode)/sizeof(AMD_Pwr_table))
 				{
@@ -936,6 +1057,7 @@ void apml_mailbox_runtime_service(void)
 				else
 				{
 					apml_runtime_pwr_tbl_cmd_step += 1;
+					apml_runtime_service_dly = 20;
 				}
 
 				CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
@@ -943,7 +1065,13 @@ void apml_mailbox_runtime_service(void)
 			else if (ret == apml_mbox_ret_fail)
 			{
 				/* retry time is 1 sec */
-				apml_runtime_service_dly = 200;
+				apml_runtime_service_dly = 10;
+				apml_runtime_step = 0; //retry
+			}
+			else if (ret == apml_mbox_Zx_state)
+			{
+				/* retry time is 10 ms */
+				//apml_runtime_service_dly = 1;
 			}
 		}		// DC mode end
 		else
@@ -966,14 +1094,16 @@ void apml_mailbox_runtime_service(void)
 					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
 					{
 						cmd = AMD_R9_PWR_TBL_AC_UefiMode[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_R9_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					}
 					else
 					{
 						cmd = AMD_PWR_TBL_AC_UefiMode[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					}
 
-					msgIn = 0;
-					msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					apml_pwr_table_Index = 0x10;
 					apml_power_table_ecram(cmd, msgIn);
 				}
@@ -993,7 +1123,8 @@ void apml_mailbox_runtime_service(void)
 					apml_pwr_table_Index = 0x20;
 					apml_power_table_ecram(cmd, msgIn);
 				}
-				else if (u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
+				else if ((u8SMART_ADAPTER_STATUS == ADP_WMI_Light)
+						 &&IS_MASK_SET(u8PD_Source_Port,source_barrel))
 				{
 					if (IS_MASK_SET(u8SYSTEM_FLAG1,uma_only_mode))
 					{
@@ -1009,8 +1140,18 @@ void apml_mailbox_runtime_service(void)
 						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
 						apml_pwr_table_Index = 0x40;
-						apml_power_table_ecram(cmd, msgIn);
 					}
+				}
+				else if (IS_MASK_SET(u8PD_Source_Port,source_pd_port1)
+						 &&((u16PD_SysWatt >= (70*2) && u16PD_SysWatt < (90*2))||
+							((u16PD_SysWatt <= (45*2) && u16PD_SysCurrent <= 225)))
+						)
+				{
+					cmd = AMD_PWR_TBL_AC_TypeC_Dock[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC_TypeC_Dock[i].Var[step] * 1000;		// Unit: mW
+					apml_pwr_table_Index = 0x45;
+					apml_power_table_ecram(cmd, msgIn);
 				}
 				else
 				{
@@ -1024,7 +1165,16 @@ void apml_mailbox_runtime_service(void)
 					}
 
 					msgIn = 0;
-					msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
+
+					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
+					{
+						msgIn = (UINT32)AMD_R9_PWR_TBL_AC[i].Var[step] * 1000;
+					}
+					else
+					{
+						msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
+					}
+
 					apml_pwr_table_Index = 0x50;
 					apml_power_table_ecram(cmd, msgIn);
 				}
@@ -1101,14 +1251,22 @@ void apml_mailbox_runtime_service(void)
 					else
 					{
 						apml_runtime_pwr_tbl_cmd_step += 1;
+						apml_runtime_service_dly = 20;
 					}
 
 					CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
+					apml_runtime_step = 0;
 				}
 				else if (ret == apml_mbox_ret_fail)
 				{
 					SET_MASK(u8Apml_RunTime_Ctrl, apml_mbox_fail);	// 0x17B0 BIT4
-					apml_runtime_service_dly = 200;
+					apml_runtime_service_dly = 10;
+					apml_runtime_step = 0; //retry
+				}
+				else if (ret == apml_mbox_Zx_state)
+				{
+					/* retry time is 10 ms */
+					//apml_runtime_service_dly = 1;
 				}
 			}
 		}	/* AC mode end */
@@ -1129,6 +1287,7 @@ void apml_mailbox_runtime_service(void)
 				SET_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
 				CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 				i = apml_sesorbuf_len;
+				apml_runtime_service_dly = 20;
 			}
 		}
 	}
@@ -1145,6 +1304,8 @@ void apml_mailbox_runtime_service(void)
 			apml_runtime_SensorID = 0;
 			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
 			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+			apml_runtime_step = 0;
+			apml_runtime_fail_cnt = 0;
 
 			//apml_runtime_service_dly = 20;
 
@@ -1156,8 +1317,20 @@ void apml_mailbox_runtime_service(void)
 		else if (ret==apml_mbox_ret_fail)
 		{
 			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_mbox_wait);
-			CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
-			apml_runtime_service_dly = 20;
+			apml_runtime_service_dly = 10;
+			apml_runtime_step = 0; //retry
+			apml_runtime_fail_cnt++;
+
+			if (apml_runtime_fail_cnt>3)
+			{
+				apml_runtime_fail_cnt = 0;
+				CLEAR_MASK(u8Apml_RunTime_Ctrl,apml_thermal_lock);
+			}
+		}
+		else if (ret == apml_mbox_Zx_state)
+		{
+			/* retry time is 10 ms */
+			//apml_runtime_service_dly = 1;
 		}
 
 		return;

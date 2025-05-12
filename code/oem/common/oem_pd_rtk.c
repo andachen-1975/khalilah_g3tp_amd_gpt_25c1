@@ -6091,11 +6091,14 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 		{
 			return;
 		}
+
 #ifdef SUPPORT_NOT_SW_PORT_POWER
+
 		if ((Read_ACIN() && (Read_BAT1_In())) && (IS_MASK_SETS(asPDDataS[u8_pd_port].PwrStat, (PD_Ada+PD_Enable))))		// AC only
 		{
 			return;
 		}
+
 #endif
 	}
 

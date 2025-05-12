@@ -33,6 +33,12 @@
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
 
+#define HP_BRAND_NAME				HP_OPP
+#define HP_SPECTRE					0
+#define HP_ENVY						1
+#define HP_PAVILION					2
+#define HP_OPP						3
+#define HP_OMEN						4
 //#define FORCE_BOARD
 
 #define SUPPORT_M1_EC				FALSE

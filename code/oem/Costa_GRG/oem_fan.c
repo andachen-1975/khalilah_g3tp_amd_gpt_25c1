@@ -739,13 +739,18 @@ void InitThermalTable1(void)
 				index++;
 			}
 
-			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
-			break;
-		}
+			switch (u8Board_Id)
+			{
+			case APU_MDC_RTK_PD_UMA:
+				CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
+				break;
 
-		if (u8Board_Id == APU_KRK_RTK_PD_OPP)
-		{
-			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
+			default:
+				SET_MASK(u8PLATFORM_MISC, dual_fan_active);
+				break;
+			}
+
+			break;
 		}
 	}
 }
@@ -917,6 +922,9 @@ void FanInitOn(void)
 	// CLEAR_MASK(u8RTM_EVENT,fan_not_always_on);
 	u8GPU_OTP_S4_Time = 0x00;
 	u16GPU_OTP_S5_Time = 0x00;
+#ifdef WA_CPU_TEMP_ABNORMAL
+	u8CPU_TEMP_Backup = 0x00;
+#endif
 	//FanTestCnt=0;
 }
 
@@ -967,6 +975,9 @@ void FanInitOff(void)
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	FanNoiseSignal_Init();
+#endif
+#ifdef WA_CPU_TEMP_ABNORMAL
+	u8CPU_TEMP_Backup = 0x00;
 #endif
 }
 
@@ -2077,7 +2088,21 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_32S_Temp);
 #endif
 #endif
+#ifdef WA_CPU_TEMP_ABNORMAL
+		u8CPU_TEMP_Backup = u8CPU_TEMP;
+#endif
 	}
+
+#ifdef WA_CPU_TEMP_ABNORMAL
+	else
+	{
+		if ((u8CPU_TEMP > u8CPU_TjMax) && (u8CPU_TjMax!=0))
+		{
+			u8CPU_TEMP = u8CPU_TEMP_Backup;
+		}
+	}
+
+#endif
 
 	/* process every 1s!! */
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode)) //timebase 1 sec

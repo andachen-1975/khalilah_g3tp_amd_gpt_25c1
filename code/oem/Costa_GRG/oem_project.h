@@ -464,7 +464,7 @@
 #define FanStallToS4                TRUE
 #define ACOut_NoProchot
 #define SUP_CPUT_AVG_CHANGE						/* For HP & Thermal define > to 16s/8s (Rising/Falling).	*/
-
+#define WA_CPU_TEMP_ABNORMAL
 //-----------------------------------------------------------------------------
 // Battery
 //-----------------------------------------------------------------------------

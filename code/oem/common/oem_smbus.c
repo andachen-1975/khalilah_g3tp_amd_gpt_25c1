@@ -576,6 +576,14 @@ void Hook_I2C_Ch4_DummySet(void)
 
 void Hook_PollCPU(void)
 {
+#ifdef WA_CPU_TEMP_ABNORMAL
+
+	if ((u8CPU_RTL_TEMP> u8CPU_TjMax) && (u8CPU_TjMax!=0))
+	{
+		u8CPU_RTL_TEMP = u8CPU_TEMP_Backup;
+	}
+
+#endif
 	CpuReadPassTask();
 }
 
