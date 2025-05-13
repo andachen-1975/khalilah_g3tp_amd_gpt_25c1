@@ -525,7 +525,7 @@ void EnableConfigSmartCharger(void)
  */
 void DisableCharger(void)		// [CHECKED]
 {
-	#if CHARGER_NVDC_SUPPORT
+#if CHARGER_NVDC_SUPPORT
 	/* the input current and charged voltage of charger
 	 * can't set to 0 */
 	u16SBC_Chg_Curr_Last = 0;

@@ -404,7 +404,6 @@ void GetSmartAdapterID(void)
 #endif
 	UINT8 Temp_AD_TYPE_ADC;
 	u8Adapter_Id = ADP_Oths1;		/* set default is unknown */
-#if BARREL_PRIORITY_SUPPORT
 #if (TYPEC_PD_CHARGER)
 
 	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource))
@@ -453,56 +452,6 @@ void GetSmartAdapterID(void)
 	//		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
 	//		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
 #endif
-#else
-#if (TYPEC_PD_CHARGER)
-
-	if (IS_MASK_SET(u8Barrel_Status3,Adp_PortEnable))
-	{
-#endif
-		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
-		u8SMART_ADAPTER_STATUS = ADP_WMI_Regular;	/* default normal adapter */
-		GetBarrelSmartId(Temp_AD_TYPE_ADC, FALSE);
-#if (TYPEC_PD_CHARGER)
-	}
-	else
-	{
-		for (i = 0 ; i < PD_PortAll ; i++)
-		{
-			if (IS_MASK_SET(asPDDataS[i].Status3, Pd_PowerSource))
-			{
-				pd_adp_in = 1;
-				u32PDAdp_Volt = u16PD_SysVoltage;
-				u32PDAdp_Curr = u16PD_SysCurrent;
-				u16PD_SysWatt = ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
-				//if (asPDDataS[u8_pd_port].SVID != HP_SVID)
-				//{
-				//	/* Non HP adapter plug in!! */
-				//	OFFSET = 8;
-				//}
-				//else
-				//{
-				/* HP adapter plug in!! */
-				OFFSET = 0;
-				//}
-			}
-
-			if (pd_adp_in)
-			{
-				GetPDSmartId(u16PD_SysWatt, OFFSET);
-			}
-		}
-
-		if (!pd_adp_in)
-		{
-			u16PD_SysWatt = 0;
-		}
-	}
-
-	//#else
-	//		Temp_AD_TYPE_ADC = (UINT8)(Read_AD_TYPE()/4);
-	//		GetBarrelSmartId(Temp_AD_TYPE_ADC,FALSE);
-#endif
-#endif //#if BARREL_PRIORITY_SUPPORT
 	u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 }
 

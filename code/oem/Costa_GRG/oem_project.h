@@ -529,7 +529,7 @@
 #define TI_PD						BIT0
 #define IFX_PD						BIT1
 #define RTK_PD						BIT2	// if enable RTK , UCSI must be true.
-#define MULTI_PD					(BIT7|RTK_PD)			//Or RTK only 1 port
+#define MULTI_PD					(BIT7|TI_PD)			//Or RTK only 1 port
 
 #if (TYPEC_PD_SUPPORT)
 	#define TYPEC_PD_TYPE			MULTI_PD//RTK_PD	// Select supported PD vendor
