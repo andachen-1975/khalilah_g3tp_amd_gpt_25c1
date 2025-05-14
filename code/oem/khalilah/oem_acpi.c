@@ -3048,33 +3048,23 @@ void Hook_43_GPUControl(void)
 }
 
 /**
- * @brief Hook function for device control specific to AMD platform.
+ * @brief Controls the power state of NVMe SSD devices for AMD platforms.
  *
- * This function handles the power control of NVMe SSDs in D3 Cold state
- * for AMD platforms. It checks specific flags to determine whether the
- * SSDs should be powered on and executes the appropriate power-on
- * mechanism based on the platform configuration.
+ * This function checks specific device flags to determine if the D3 Cold power state
+ * control is enabled for SSD1 and SSD2. If enabled and the corresponding power-on flag
+ * is set, it powers on the respective SSD device by invoking the appropriate macro.
  *
- * @note This function is only compiled and executed when the platform
- *       is identified as an AMD platform (PLATFORM_ID == AMD_PLATFORM).
+ * @note This function is only compiled and executed on AMD platforms (PLATFORM_ID == AMD_PLATFORM).
  *
- * Functionality:
- * - Checks if the D3 Cold state is enabled for SSD1 and SSD2.
- * - If enabled, verifies if the power-on flag is set for the respective SSD.
- * - Depending on the configuration, either calls the NVMe SSD Power Loss
- *   Notification (PLN) mode function or directly powers on the SSD.
+ * Device flags checked:
+ * - SSD1_D3Cold_en: Enables D3 Cold control for SSD1.
+ * - SSD1_Pwr_on: Indicates SSD1 should be powered on.
+ * - SSD2_D3Cold_en: Enables D3 Cold control for SSD2.
+ * - SSD2_Pwr_on: Indicates SSD2 should be powered on.
  *
- * Preprocessor Macros:
- * - PLATFORM_ID: Identifies the platform type.
- * - AMD_PLATFORM: Indicates the AMD platform.
- * - HP_PLN_SUPPORT: Determines if PLN mode is supported.
- * - SSD1_D3Cold_en, SSD2_D3Cold_en: Flags for enabling D3 Cold state for SSD1 and SSD2.
- * - SSD1_Pwr_on, SSD2_Pwr_on: Flags for powering on SSD1 and SSD2.
- *
- * Dependencies:
- * - IS_MASK_SET: Macro to check if specific bits are set in a flag.
- * - NVMe_SSD_PLN_Mode: Function to handle PLN mode for NVMe SSDs.
- * - SSD1_PWR_ON, SSD2_PWR_ON: Functions to power on SSD1 and SSD2.
+ * Macros used:
+ * - SSD1_PWR_ON(): Powers on SSD1.
+ * - SSD2_PWR_ON(): Powers on SSD2.
  */
 void Hook_4D_DevControl(void)
 {
@@ -3088,11 +3078,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_ssd1_on);
-#else
 			SSD1_PWR_ON();
-#endif
 		}
 	}
 
@@ -3100,11 +3086,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_ssd2_on);
-#else
 			SSD2_PWR_ON();
-#endif
 		}
 	}
 

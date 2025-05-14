@@ -388,9 +388,6 @@ UINT8 PF_Read_SUSC(void)
 
 UINT8 PF_MainOnGPIO(void)
 {
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-#endif
 	return 1;
 }
 
@@ -661,9 +658,6 @@ UINT8 PF_MainOffGPIO(void)
 {
 	EC_MAINON_OFF_GPIO();
 	OVDD_EN_OFF();
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_off);
-#endif
 	return 1;
 }
 
@@ -685,14 +679,6 @@ UINT8 PF_MAINON_OFF_S3(void)
 #ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_OFF();
 #endif //def SUP_KB_LED_PWR
-#if HP_PLN_SUPPORT
-	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 10;
-#endif
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
 
@@ -706,6 +692,10 @@ UINT8 PF_MAINON_OFF_S3(void)
 		CLEAR_MASK(u8DEVICE_FLAG2,SSD2_Pwr_on);
 	}
 
+#if HP_PLN_SUPPORT
+	/* de-assert PLN if hold power button > 2 sec */
+	SSD_PLN_OFF();
+#endif
 	//	PCI_SERR_Ctrl()=INPUT;
 	return 1;
 }
@@ -731,6 +721,10 @@ UINT8 PF_MAINON_OFF(void)
 	 */
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
+#if HP_PLN_SUPPORT
+	/* de-assert PLN if hold power button > 2 sec */
+	SSD_PLN_OFF();
+#endif
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
 	return 1;
@@ -2035,9 +2029,6 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
 #endif
-#if HP_PLN_SUPPORT
-	//NVMe_SSD_PLN_Mode(pln_Mode_sys_off);
-#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
 #else
@@ -3303,9 +3294,6 @@ void CheckAutoS5S0(void)		// [CHECKED]
 		u8EC_WDT_Reset = 0;
 		SetDelayDoPowerSeqTime(1000);
 		u8System_Pwr_State = SYSTEM_EC_WDTRST;
-#if HP_PLN_SUPPORT
-		//NVMe_SSD_PLN_Mode(pln_Mode_wdrst);
-#endif
 #ifdef UART_DEBUG
 		TxMsg_PwrStateChg();
 #endif

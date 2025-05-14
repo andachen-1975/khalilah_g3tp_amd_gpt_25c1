@@ -497,7 +497,11 @@
 #define PORTH4_CTRL     OUTPUT      /* SSD_PW			*/		// modify
 #define PORTH5_CTRL     OUTPUT    	/* PCI_SERR#		*/		// modify
 #define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/		// modify
-#define PORTH7_CTRL     OUTPUT   	/* PLN#				*/		// modify
+#if HP_PLN_SUPPORT
+	#define PORTH7_CTRL     OUTPUT   	/* PLN#				*/		// modify
+#else
+	#define PORTH7_CTRL     INPUT   	/* PLN#				*/		// modify
+#endif
 
 /*-----------------------------------------------------------------------------
  * GPIO Port I Registers define

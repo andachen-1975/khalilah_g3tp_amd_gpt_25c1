@@ -497,8 +497,8 @@
  * GPH7(SSD_PLN#)		GPO			0			1			1
  */
 
-#define PORTH_INIT      0x21        /* PORT DATA		*/
-#define GPOTH_INIT      0x61        /* PORT GPO TYPE	*/
+#define PORTH_INIT      0xA1        /* PORT DATA		*/
+#define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
 
 #define PORTH0_CTRL     OUTPUT     	/* IO_RST#		*/
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL */
@@ -508,9 +508,9 @@
 #define PORTH5_CTRL     OUTPUT      /* PCI_SERR#	*/
 #define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/
 #if HP_PLN_SUPPORT
-	#define PORTH7_CTRL     OUTPUT      /* SSD_PLN#		*/
+	#define PORTH7_CTRL	OUTPUT      /* SSD_PLN#		*/
 #else
-	#define PORTH7_CTRL     INPUT      /* SSD_PLN#		*/
+	#define PORTH7_CTRL INPUT      	/* SSD_PLN#		*/
 #endif
 /*-----------------------------------------------------------------------------
  * GPIO Port I Registers define

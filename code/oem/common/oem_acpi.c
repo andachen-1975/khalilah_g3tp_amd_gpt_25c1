@@ -3055,33 +3055,24 @@ void Hook_43_GPUControl(void)
 }
 
 /**
- * @brief Hook function for device control specific to AMD platform.
+ * @brief Controls the power state of NVMe SSD devices for AMD platforms.
  *
- * This function handles the power control of NVMe SSDs in D3 Cold state
- * for AMD platforms. It checks specific flags to determine whether the
- * SSDs should be powered on and executes the appropriate power-on
- * mechanism based on the platform configuration.
+ * This function manages the power-on sequence for SSD1 and SSD2 devices
+ * using the D3 Cold control method specific to AMD platforms. It checks
+ * if the D3 Cold enable flag and the power-on flag are set for each SSD,
+ * and if so, powers on the respective SSD device.
  *
- * @note This function is only compiled and executed when the platform
- *       is identified as an AMD platform (PLATFORM_ID == AMD_PLATFORM).
+ * The function is only compiled and executed on AMD platforms
+ * (PLATFORM_ID == AMD_PLATFORM).
  *
- * Functionality:
- * - Checks if the D3 Cold state is enabled for SSD1 and SSD2.
- * - If enabled, verifies if the power-on flag is set for the respective SSD.
- * - Depending on the configuration, either calls the NVMe SSD Power Loss
- *   Notification (PLN) mode function or directly powers on the SSD.
+ * Flags checked:
+ *   - SSD1_D3Cold_en, SSD1_Pwr_on: For SSD1
+ *   - SSD2_D3Cold_en, SSD2_Pwr_on: For SSD2
  *
- * Preprocessor Macros:
- * - PLATFORM_ID: Identifies the platform type.
- * - AMD_PLATFORM: Indicates the AMD platform.
- * - HP_PLN_SUPPORT: Determines if PLN mode is supported.
- * - SSD1_D3Cold_en, SSD2_D3Cold_en: Flags for enabling D3 Cold state for SSD1 and SSD2.
- * - SSD1_Pwr_on, SSD2_Pwr_on: Flags for powering on SSD1 and SSD2.
+ * Power-on actions:
+ *   - Calls SSD1_PWR_ON() or SSD2_PWR_ON() as appropriate.
  *
- * Dependencies:
- * - IS_MASK_SET: Macro to check if specific bits are set in a flag.
- * - NVMe_SSD_PLN_Mode: Function to handle PLN mode for NVMe SSDs.
- * - SSD1_PWR_ON, SSD2_PWR_ON: Functions to power on SSD1 and SSD2.
+ * Note: This function is intended to be called by BIOS ASL and the operating system.
  */
 void Hook_4D_DevControl(void)
 {
@@ -3095,11 +3086,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD1_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_ssd1_on);
-#else
 			SSD1_PWR_ON();
-#endif
 		}
 	}
 
@@ -3107,11 +3094,7 @@ void Hook_4D_DevControl(void)
 	{
 		if (IS_MASK_SET(u8DEVICE_FLAG2,SSD2_Pwr_on))
 		{
-#if HP_PLN_SUPPORT
-			NVMe_SSD_PLN_Mode(pln_Mode_ssd2_on);
-#else
 			SSD2_PWR_ON();
-#endif
 		}
 	}
 

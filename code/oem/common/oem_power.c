@@ -211,9 +211,6 @@ UINT8 PF_RSMRST_OFF(void)
 
 UINT8 PF_MainOnGPIO(void)
 {
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-#endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)
 	 * to (UINT8 *)(funcPtr)(void)
@@ -582,8 +579,8 @@ UINT8 PF_MAINON_OFF(void)
 	MAINON_OFF();
 	LTE_POWER_OFF();
 #if HP_PLN_SUPPORT
-	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 10;
+	/* de-assert PLN if hold power button > 2 sec */
+	SSD_PLN_OFF();
 #endif
 	/* Only for consistancy of function type.
 	 * Change function type from (void *)(funcPtr)(void)

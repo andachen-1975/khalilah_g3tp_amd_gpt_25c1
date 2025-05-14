@@ -468,14 +468,6 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-UINT8 PF_SSD_PLN_ON(void)
-{
-#if HP_PLN_SUPPORT
-	NVMe_SSD_PLN_Mode(pln_Mode_main_on);
-#endif
-	return 1;
-}
-
 UINT8 PF_SSD_ON(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
@@ -681,8 +673,8 @@ UINT8 PF_MAINON_OFF_S3(void)
 	}
 
 #if HP_PLN_SUPPORT
-	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 10;
+	/* de-assert PLN if hold power button > 2 sec */
+	SSD_PLN_OFF();
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
 	return 1;
@@ -708,8 +700,8 @@ UINT8 PF_MAINON_OFF(void)
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
 #if HP_PLN_SUPPORT
-	/* Delay Time to wait SSD power drop (SSD with big cap) */
-	u8PLN_Off_Timer = 10;
+	/* de-assert PLN if hold power button > 2 sec */
+	SSD_PLN_OFF();
 #endif
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
@@ -1182,7 +1174,6 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
-	{ PF_SSD_PLN_ON,			10,		0,	},
 	{ PF_SSD_ON,				10,		0,	},
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
 	{ S0_Dev_Pwr_On,            10,     0,  },
@@ -1238,12 +1229,6 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
 #ifdef AMD_SSD_D3HOT
-#if HP_PLN_SUPPORT
-	/*
-	 * The AMD Dragon Range only support D3 Hot the PLN assert high before SSD ON
-	 */
-	{ PF_SSD_PLN_ON,			2,		0,	},
-#endif
 	/*
 	 * The AMD NVME D3 Cold control method
 	 * SSD power turn on by BIOS and NVME training in ASL

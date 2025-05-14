@@ -2199,9 +2199,9 @@ typedef struct _BAT_DATA_LAST
 /* Free 0x07C7 */
 #define u8PMIC_MPS_Id				ECMEM_U8(OEMRAM7+0xC8)
 /* Free 0x07C9 ~ 0x07CC */
-#define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
-#define u8SSD1_On_Timer				ECMEM_U8(OEMRAM7+0xCE)
-#define u8SSD2_On_Timer				ECMEM_U8(OEMRAM7+0xCF)
+//#define u8PLN_Off_Timer				ECMEM_U8(OEMRAM7+0xCD)
+//#define u8SSD1_On_Timer				ECMEM_U8(OEMRAM7+0xCE)
+//#define u8SSD2_On_Timer				ECMEM_U8(OEMRAM7+0xCF)
 
 /*
  */
