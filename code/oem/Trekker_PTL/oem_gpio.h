@@ -406,7 +406,7 @@
 #define PORTE3_CTRL     INPUT           /* RSVD					*/
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
-#define PORTE6_CTRL     OUTPUT          /* 5VSTB_RST_EC			*/
+#define PORTE6_CTRL     INPUT          /* 5VSTB_RST_EC			*/
 #define PORTE7_CTRL     ALT             /* MBDATA4 (For LED Driver IC)	*/
 
 /*-----------------------------------------------------------------------------
