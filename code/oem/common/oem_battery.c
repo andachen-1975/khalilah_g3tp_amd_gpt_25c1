@@ -101,6 +101,10 @@ void ConfigBATOut(void)
 #if (HP_BLTE_BEHAVIOR)
 	CLEAR_MASK(u8BAT1_MISC5,BAT_LowTempEnv);
 #endif
+	/* reset battery SMBus flag */
+	u8SMBus1_Flag2 = 0;
+	u8SMBus1_Flag3 = 0;
+	u8SMBus1_Flag4 = 0;
 	/* reset battery status */
 	u16BAT1_Status = 0;
 	u8BAT1_STA_L = 0;
