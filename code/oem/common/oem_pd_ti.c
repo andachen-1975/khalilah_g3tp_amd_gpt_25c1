@@ -3449,10 +3449,10 @@ static void Oem_Pd_CheckPortPwr(void)
 			/* plug in Port-0 */
 			if ((SetPortNum == 0)
 					&& IS_MASK_SETS(asPDDataS[0].PwrStat, PD_Ada+PD_Enable)
-					&& IS_MASK_CLEAR(UnConsPWRStatus, SETP0)
+					&& IS_MASK_CLEAR(u8TIUnConsPWRStatus, SETP0)
 			   )
 			{
-				CLEAR_MASK(UnConsPWRStatus, SETP1);
+				CLEAR_MASK(u8TIUnConsPWRStatus, SETP1);
 
 				/* Step-l Set Plug port of UP bit is 0. */
 				/* TI PD Reg 0x29 READ */
@@ -3494,7 +3494,7 @@ static void Oem_Pd_CheckPortPwr(void)
 								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum + 1)].address, TPS65988_REG_CMD1, PD_I2C_Read_Buffer, 4, 0))
 								{
 									TIPD_RamDebug(0x44);
-									SET_MASK(UnConsPWRStatus, SETP0);
+									SET_MASK(u8TIUnConsPWRStatus, SETP0);
 								}
 							}
 						}
@@ -3505,10 +3505,10 @@ static void Oem_Pd_CheckPortPwr(void)
 			/* plug in Port-1 */
 			if ((SetPortNum == 1)
 					&& IS_MASK_SETS(asPDDataS[1].PwrStat, PD_Ada+PD_Enable)
-					&& IS_MASK_CLEAR(UnConsPWRStatus, SETP1)
+					&& IS_MASK_CLEAR(u8TIUnConsPWRStatus, SETP1)
 			   )
 			{
-				CLEAR_MASK(UnConsPWRStatus, SETP0);
+				CLEAR_MASK(u8TIUnConsPWRStatus, SETP0);
 
 				/* Step-l Set Plug port of UP bit is 0. */
 				/* TI PD Reg 0x29 READ */
@@ -3550,7 +3550,7 @@ static void Oem_Pd_CheckPortPwr(void)
 								if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[(SetPortNum-1)].address, TPS65988_REG_CMD1, PD_I2C_Read_Buffer, 4, 0))
 								{
 									TIPD_RamDebug(0x46);
-									SET_MASK(UnConsPWRStatus, SETP1);
+									SET_MASK(u8TIUnConsPWRStatus, SETP1);
 								}
 							}
 						}
@@ -3564,7 +3564,7 @@ static void Oem_Pd_CheckPortPwr(void)
 					&& IS_MASK_CLEAR(asPDDataS[1].PwrStat, PD_Ada+PD_Enable)
 			   )
 			{
-				if (IS_MASK_SET(UnConsPWRStatus, SETP0) || IS_MASK_SET(UnConsPWRStatus, SETP1))
+				if (IS_MASK_SET(u8TIUnConsPWRStatus, SETP0) || IS_MASK_SET(u8TIUnConsPWRStatus, SETP1))
 				{
 					TIPD_RamDebug(0x4B);
 
@@ -3587,7 +3587,7 @@ static void Oem_Pd_CheckPortPwr(void)
 							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[0].address, TPS65988_REG_CMD1, PD_I2C_Read_Buffer, 4, 0))
 							{
 								TIPD_RamDebug(0x4D);
-								CLEAR_MASK(UnConsPWRStatus, SETP0);
+								CLEAR_MASK(u8TIUnConsPWRStatus, SETP0);
 							}
 						}
 					}
@@ -3606,10 +3606,10 @@ static void Oem_Pd_CheckPortPwr(void)
 							PD_I2C_Read_Buffer[2] = 'r';
 							PD_I2C_Read_Buffer[3] = 'C';
 
-							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[1].address, TPS65988_REG_CMD1, PD_I2C_Read_Buffer[0], 4, 0))
+							if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[1].address, TPS65988_REG_CMD1, PD_I2C_Read_Buffer, 4, 0))
 							{
 								TIPD_RamDebug(0x4F);
-								CLEAR_MASK(UnConsPWRStatus, SETP1);
+								CLEAR_MASK(u8TIUnConsPWRStatus, SETP1);
 							}
 						}
 					}
@@ -4816,7 +4816,9 @@ void TiT5msTask(void)
 	Oem_Pd_InterruptService();
 	Oem_Pd_OpCmdCenter();
 #if (Spport_Set_PD_UPbit_2)
+#if (PD_PortAll == 1)
 	ti_Check_PD_UnconstrainedPower();
+#endif
 #endif
 }
 

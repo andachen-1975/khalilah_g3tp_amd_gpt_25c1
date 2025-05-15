@@ -2339,7 +2339,10 @@ typedef struct _SYS_AVG_I
 #define u32PDAdp_Curr	    		ECMEM_U32(OEMRAM8+0x48)
 #define u8Auto_BBR_Delay			ECMEM_U8(OEMRAM8+0x4C)
 #define	u8PD_BBR_Ctrl				ECMEM_U8(OEMRAM4+0x4D)
-/* Free 0x084E ~ 0x084F -  */
+#define	u8TIUnConsPWRStatus			ECMEM_U8(OEMRAM4+0x4E)
+#define SETP0	BIT0				// val =1
+#define SETP1	BIT1				// val =2
+/* Free 0x084F -  */
 
 /*
  * 0x7F:0x50 : Battery Ship/Storage Mode Variable
