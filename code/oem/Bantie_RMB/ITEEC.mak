@@ -172,8 +172,6 @@ OEMFiles=\
     $(OBJ_PATH)/oem_max6958.o\
 	$(OBJ_PATH)/oem_sw_watchdog.o\
 	$(OBJ_PATH)/oem_powerlimit.o\
-	$(OBJ_PATH)/ti_tps6699x.o\
-	$(OBJ_PATH)/tfu.o\
 	$(OBJ_PATH)/oem_ver.o
 
 #

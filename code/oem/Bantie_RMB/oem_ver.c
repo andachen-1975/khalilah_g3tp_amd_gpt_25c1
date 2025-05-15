@@ -37,21 +37,21 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OPP_0PDF)
+#if (PROJECT_PLATFORM == OPP_OB3_RMB)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PDF ";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/12";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0B3";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/15";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KRK_25C1";
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Bantie_RMB_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "96161M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "00001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "961600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "000000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3TR)
