@@ -489,8 +489,11 @@
 /*
  * HP Finger Print Scan
  */
-#define HP_FPS_SUPPORT				TRUE    // FALSE   // HJ001 check later True : Support HP Finger Print Scan (FPS) function.
-
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define HP_FPS_SUPPORT				FALSE   // HJ001 check later True : Support HP Finger Print Scan (FPS) function.
+#else
+	#define HP_FPS_SUPPORT				TRUE    // FALSE   // HJ001 check later True : Support HP Finger Print Scan (FPS) function.
+#endif
 //-----------------------------------------------------------------------------
 // Fan & Thermal
 //-----------------------------------------------------------------------------
