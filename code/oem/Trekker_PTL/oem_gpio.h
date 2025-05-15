@@ -324,7 +324,11 @@
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
-#define PORTB5_CTRL     OUTPUT          /* FPR_OS_STATE		*/
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTB5_CTRL     INPUT           /* RSVD		*/
+#else
+	#define PORTB5_CTRL     OUTPUT          /* FPR_OS_STATE		*/
+#endif
 #define PORTB6_CTRL     OUTPUT          /* H_PROCHOT#_EC		*/
 //#define PORTB7_CTRL   INPUT           /* N/A (No use on ITE5570/ITE5571/ITE5120/51366)	*/
 
@@ -353,8 +357,11 @@
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
 #define PORTC5_CTRL     ALT             /* MY17 				*/
 #define PORTC6_CTRL		OUTPUT          /* EC_PWROK 			*/
-#define PORTC7_CTRL     INPUT           /* VDDQ_PG (HWPG)				*/
-
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTC7_CTRL     INPUT           /* DDR_PWR_GOOD 				*/
+#else
+	#define PORTC7_CTRL     INPUT           /* VDDQ_PG (HWPG)				*/
+#endif
 /*-----------------------------------------------------------------------------
  * GPIO Port D Registers define
  *----------------------------------------------------------------------------*/
@@ -400,15 +407,22 @@
 #define PORTE_INIT      0x40            /* PORT DATA			*/
 #define GPOTE_INIT		0x40            /* PORT GPO TYPE		*/
 
-#define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTE0_CTRL     INPUT           /* RSVD	*/
+#else
+	#define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
+#endif
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
 #define PORTE3_CTRL     INPUT           /* RSVD					*/
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     INPUT          /* 5VSTB_RST_EC			*/
-#define PORTE7_CTRL     ALT             /* MBDATA4 (For LED Driver IC)	*/
-
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTE7_CTRL     INPUT           /* RSVD	*/
+#else
+	#define PORTE7_CTRL     ALT             /* MBDATA4 (For LED Driver IC)	*/
+#endif
 /*-----------------------------------------------------------------------------
  * GPIO Port F Registers define
  *----------------------------------------------------------------------------*/
@@ -431,7 +445,11 @@
 #define PORTF1_CTRL     INPUT           /* 5VSTB_PG				*/
 #define PORTF2_CTRL     ALT             /* MBCLK  (For Battery/Charger/CPU VCore/GPU VCore)	*/
 #define PORTF3_CTRL     ALT             /* MBDATA (For Battery/Charger/CPU VCore/GPU VCore)	*/
-#define PORTF4_CTRL     INPUT           /* DGPU_PROCHOT_EC#		*/
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTF4_CTRL     INPUT           /* DGPU_PROCHOT_EC#		*/
+#else
+	#define PORTF4_CTRL     INPUT           /* RSVD //DGPU_PROCHOT_EC#		*/
+#endif
 #define PORTF5_CTRL     OUTPUT          /* GPU_FW_EC			*/
 #define PORTF6_CTRL     ALT             /* GPUT_CLK  (For GPU/IR Sensor/eDP MUX/HDMI Re-driver)	*/
 #define PORTF7_CTRL     ALT             /* GPUT_DATA (For GPU/IR Sensor/eDP MUX/HDMI Re-driver)	*/
@@ -485,7 +503,11 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     INPUT           /* RSVD 				*/
-#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTH4_CTRL     INPUT           /* RSVD		*/
+#else
+	#define PORTH4_CTRL     INPUT          	/* PM_PWRDN#_R		*/
+#endif
 #define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
 #define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/PP)	*/
 #define PORTH7_CTRL     INPUT           /* SSD_PLN#				*/
@@ -513,7 +535,11 @@
 #define PORTI1_CTRL     ALT             /* (ADC1) EC Board ID 2	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
 #define PORTI3_CTRL     INPUT           /*  RSVD (ADC3) BAT_I			*/
-#define PORTI4_CTRL     INPUT           /*  RSVD (ADC4) TM_ADC4 */
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PORTI4_CTRL     ALT             /* (ADC4) TM_ADC4 */
+#else
+	#define PORTI4_CTRL     INPUT           /*  RSVD (ADC4) TM_ADC4 */
+#endif
 #define PORTI5_CTRL     ALT             /* (ADC5) TM_ADC5		*/
 #define PORTI6_CTRL     ALT             /* (ADC6) TM_ADC6		*/
 #define PORTI7_CTRL     ALT             /* (ADC7) SYS_I			*/
@@ -695,8 +721,21 @@
 
 #define IS_5VSTB_PG_HI()		 IS_MASK_SET(GPDRF,BIT(1))   /* 5VSTB_PG is HI 	*/
 
-#define FPR_OS_STATE_ON()       SET_MASK(GPDRB,BIT(5))  // FPR_OS_STATE (aka FPR_OS_STATE and PD# of audio)
-#define FPR_OS_STATE_OFF()      CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define FPR_OS_STATE_ON()       //SET_MASK(GPDRB,BIT(5))  // FPR_OS_STATE (aka FPR_OS_STATE and PD# of audio)
+	#define FPR_OS_STATE_OFF()      //CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
+#else
+	#define FPR_OS_STATE_ON()       SET_MASK(GPDRB,BIT(5))  // FPR_OS_STATE (aka FPR_OS_STATE and PD# of audio)
+	#define FPR_OS_STATE_OFF()      CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
+#endif
+
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#define PM_PWRDN_ON()       	//CLEAR_MASK(GPDRH,BIT(4))
+	#define PM_PWRDN_OFF()      	//SET_MASK(GPDRH,BIT(4))
+#else
+	#define PM_PWRDN_ON()       	GPCRH4=OUTPUT; CLEAR_MASK(GPDRH,BIT(4))
+	#define PM_PWRDN_OFF()      	GPCRH4=INPUT;
+#endif
 
 //-----------------------------------------------------------------------------
 // DGPU

@@ -87,6 +87,7 @@ typedef enum
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define Local_Hot_wLID					95		// 80C, LID close mode.
 	#define Local_HOT_C						95		// 85C, LID open to clamshell mode
+	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
 #else // ENVY_PTL_UMA
 	#define Local_Hot_wLID					78		// 80C, LID close mode.
 	#define Local_HOT_C						78		// 85C, LID open to clamshell mode

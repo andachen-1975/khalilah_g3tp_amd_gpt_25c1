@@ -20,6 +20,34 @@
 //==========================================================
 //					Discrete
 //==========================================================
+// Create by HWPM Ward
+const UINT8 HWPM_DPL1_DC_70W_TABLE[] =
+{
+	40,  30,  30,  30,
+};
+const UINT8 HWPM_DPL1_DC_83W_TABLE[] =
+{
+	45,  36,  30,  30,
+};
+
+const UINT8 HWPM_DPL2_DC_70W_TABLE[] =
+{
+	50,  38,  38,  38,
+};
+const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
+{
+	56,  45,  38,  38,
+};
+
+const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
+{
+	75,  57,  57,  57,
+};
+const UINT8 HWPM_DPL4_DC_83W_TABLE[] =
+{
+	84,  67,  57,  57,
+};
+
 const UINT8 DPL1_45WCPU_AC_TABLE[] =
 {
 	//step 	00   01   02   03   04   05   06   07
@@ -277,9 +305,15 @@ void SetCPUPLxSetting(void)
 				//&& IS_MASK_SET(BatOCPStep, AcBatOCPStep))
 		   )
 		{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+			PowerLimit1TDP = (45 * 8);
+			PowerLimit2Max = (56 * 8);
+			PowerLimit4Max = (84 * 8);
+#else
 			PowerLimit1TDP = (65 * 8);
 			PowerLimit2Max = (80 * 8);
 			PowerLimit4Max = (238 * 8);
+#endif
 			/*
 						if (u16BAT1_DCAP <= 4550)
 						{
@@ -341,7 +375,11 @@ void SetCPUPLxSetting(void)
 			PowerLimit1TDP = (((u16PD_SysWatt/2) - 30) * 8);
 			PowerLimit2Max = (((u16PD_SysWatt/2) - 20) * 8);
 			//PowerLimit4Max = (u16PD_SysWatt/2) * 8;
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+			PowerLimit4Max = (84 * 8);
+#else
 			PowerLimit4Max = (238 * 8);
+#endif
 		}
 	}
 	// DC only
