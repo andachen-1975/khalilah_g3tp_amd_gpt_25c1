@@ -716,8 +716,8 @@
 #define BAT_LOW_LOW()
 #define BAT_LOW_HIGH()
 
-#define P_5VSTB_ON()			GPCRE6=OUTPUT; CLEAR_MASK(GPDRE,BIT(6))    /* 5VSTB_RST_EC	*/
-#define P_5VSTB_OFF()			GPCRE6=INPUT;      			/* 5VSTB_RST_EC */
+#define P_5VSTB_ON()			GPCRE6=INPUT;      			/* 5VSTB_RST_EC */
+#define P_5VSTB_OFF()			GPCRE6=OUTPUT; CLEAR_MASK(GPDRE,BIT(6))    /* 5VSTB_RST_EC	*/
 
 #define IS_5VSTB_PG_HI()		 IS_MASK_SET(GPDRF,BIT(1))   /* 5VSTB_PG is HI 	*/
 
