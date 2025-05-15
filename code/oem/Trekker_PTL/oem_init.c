@@ -320,7 +320,7 @@ void OemHWInitialize(void)
 	{
 		// Reset 5V STB power.
 		P_5VSTB_ON();
-		DelayXms(30);		
+		DelayXms(30);
 		P_5VSTB_OFF();
 	}
 
