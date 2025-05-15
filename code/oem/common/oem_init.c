@@ -317,17 +317,7 @@ void OemHWInitialize(void)
 	Init_PC_Beep_Freq();
 #endif
 #ifdef SUP_5VSTB_RST
-
-	// follow up X3D design.
-	// As confirm with HP HW Ward, it's do with long press WDT reset condition.
-	if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
-	{
-		// Reset 5V STB power.
-		P_5VSTB_OFF();
-		DelayXms(30);
-		P_5VSTB_ON();
-	}
-
+	OEM_5VSTB_CTRL();
 #endif
 }
 
