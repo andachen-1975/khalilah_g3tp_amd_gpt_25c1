@@ -94,7 +94,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if (PROJECT_PLATFORM == OPP_0PDF)
+		#if ((PROJECT_PLATFORM == OPP_OB3_MDC) || (PROJECT_PLATFORM == OPP_OB3_HPT) || (PROJECT_PLATFORM == OPP_OB3_GRG))
 			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
 			#define GCR19_INIT          (0x00|GPD2VS|GPD0VS)
 		#else
@@ -289,12 +289,12 @@
  * GPA3(EC_KB_LED_PWM)	PWM			0			0			0
  * GPA4(FAN1_PWM)		PWM			0			0			0
  * GPA5(FAN2_PWM)		PWM			0			0			0
- * GPA6(BAT_DISABLE_ODL)GPO			0			0			0
- * GPA7(CAPSLED#)		GPO			0			0			0
+ * GPA6(APU_S5_ON)		GPO			0			0			0
+ * GPA7(CAPSLED#)		GPO			0			1			1
  */
 
 #define PORTA_INIT      0x80         	/* PORT DATA	*/
-#define GPOTA_INIT      0x00         	/* PORT GPO TYPE*/
+#define GPOTA_INIT      0x80         	/* PORT GPO TYPE*/
 
 #define PORTA0_CTRL     OUTPUT       	/* PWR_LED		*/
 #define PORTA1_CTRL     OUTPUT       	/* MBATLED0		*/
@@ -302,7 +302,7 @@
 #define PORTA3_CTRL     ALT           	/* KB_LED_EN	*/
 #define PORTA4_CTRL     ALT          	/* FAN1_PWM		*/
 #define PORTA5_CTRL     ALT       		/* FAN2_PWM		*/
-#define PORTA6_CTRL     OUTPUT      	/* BAT_DISABLE_ODL*/		// modify
+#define PORTA6_CTRL     OUTPUT      	/* APU_S5_ON	*/		// modify
 #define PORTA7_CTRL     OUTPUT          /* CAPSLED#		*/
 
 /*-----------------------------------------------------------------------------
@@ -310,30 +310,30 @@
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPB0(ACIN#)			GPI			0			0			0
+ * GPB0(KB_BL_DET#)		GPI			0			0			0
  * GPB1(LID_EC#)		GPI			0			0			0
- * GPB2(EC_TYPEC_CHG)	GPO			0			0			0
+ * GPB2(EC_TS_RST#)		GPO			0			0			0
  * GPB3(NBSWON#_EC)		GPI			0			0			0
  * GPB4(N/A)
- * GPB5(ADP_IN)			GPO			0			0			0
- * GPB6(H_PROCHOT#_EC)	GPO			0			1			1
+ * GPB5(LAN_PWR_ON)		GPO			0			0			0
+ * GPB6(H_PROCHOT#_EC)	GPO			0			0			0
  * GPB7(N/A)
  */
 
 #define PORTB_INIT      0x90            /* PORT DATA	*/
 #define GPOTB_INIT		0x00            /* PORT GPO TYPE*/
 
-#define PORTB0_CTRL     INPUT       	/* ACIN#		*/
+#define PORTB0_CTRL     INPUT       	/* KB_BL_DET#	*/		// modify
 #define PORTB1_CTRL     INPUT       	/* LID_EC#		*/
-#define PORTB2_CTRL     OUTPUT      	/* EC_TYPEC_CHG	*/
+#define PORTB2_CTRL     OUTPUT      	/* EC_TS_RST#	*/		// modify
 #define PORTB3_CTRL     INPUT       	/* NBSWON1#		*/
 //#define PortB4_Ctrl   ALT         	/**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                  	/**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
-#define PORTB5_CTRL     INPUT       	/* ADP_IN		*/			// modify
+#define PORTB5_CTRL     OUTPUT       	/* LAN_PWR_ON	*/			// modify
 #if (DEBUG_DISABLE_ALL_PROTECT)
-	#define PORTB6_CTRL     INPUT      		/* H_PROCHOT#_EC*/			// modify
+	#define PORTB6_CTRL     INPUT      	/* H_PROCHOT#_EC*/
 #else
-	#define PORTB6_CTRL     OUTPUT      	/* H_PROCHOT#_EC*/			// modify
+	#define PORTB6_CTRL     OUTPUT      /* H_PROCHOT#_EC*/
 #endif
 //#define PortB7_Ctrl   INPUT       	/* N/A (No use on IT5570/IT5120/IT51366) */
 
@@ -373,7 +373,7 @@
  * GPD1(DNBSWON#)		GPO			0			1			1
  * GPD2(ESPI_RESET#)	GPI			0			0			0
  * GPD3(SIO_EXT_SCI#)	GPO			0			1			1
- * GPD4(MBATLED0#TPC)	GPO			0			0			0
+ * GPD4(TP)				GPI			0			0			0
  * GPD5(MAINON)			GPO			0			0			0
  * GPD6(FAN1_TACH)		ALT			0			0			0
  * GPD7(THRM_ALERT_HW#1)GPO			0			1			0
@@ -386,63 +386,63 @@
 #define PORTD1_CTRL     OUTPUT        	/* DNBSWON#			*/
 #define PORTD2_CTRL     INPUT           /* EC_ERST#/LPC_RST#*/
 #define PORTD3_CTRL     OUTPUT          /* SIO_EXT_SCI#		*/
-#define PORTD4_CTRL     OUTPUT          /* MBATLED0#TPC		*/		// modify
+#define PORTD4_CTRL     INPUT          	/* TP				*/		// modify
 #define PORTD5_CTRL     OUTPUT          /* MAINON			*/
 #define PORTD6_CTRL     ALT             /* FAN1SIG			*/
-#define PORTD7_CTRL     OUTPUT	        /* THRM_ALERT_HW#1	*/		// modify
+#define PORTD7_CTRL     OUTPUT	        /* THRM_ALERT_HW#1	*/
 
 /*-----------------------------------------------------------------------------
  * GPIO Port E Registers define
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPE0(APU_S5_ON)		GPO			0			0			0
+ * GPE0(HDMI_HPD#)		GPI			0			0			0
  * GPE1(PDEC_I2C_IRQ#)	GPI			0			0			0
  * GPE2(VRON)			GPO			0			0			0
- * GPE3(SLP_S3#)		GPI			0			0			0
+ * GPE3(5VSTB_PG)		GPI			0			0			0
  * GPE4(ACIN)			GPI			0			0			0
  * GPE5(SUSON)			GPO			0			0			0
- * GPE6(SSD_PW)			GPO			0			0			0
- * GPE7(WLAN_PW)		GPO			0			0			0
+ * GPE6(BAT_DISABLE)	GPO			0			0			0
+ * GPE7(EC_TS_ON)		GPO			0			0			0
  */
 
 #define PORTE_INIT      0x00        	/* PORT DATA		*/
 #define GPOTE_INIT      0x00            /* PORT GPO TYPE	*/
 
-#define PORTE0_CTRL     OUTPUT       	/* APU_S5_ON 		*/		// modify
-#define PORTE1_CTRL     INPUT      		/* PDEC_I2C_IRQ#	*/		// modify
+#define PORTE0_CTRL     INPUT       	/* HDMI_HPD# 		*/		// modify
+#define PORTE1_CTRL     INPUT      		/* PDEC_I2C_IRQ#	*/
 #define PORTE2_CTRL     OUTPUT          /* VRON				*/
-#define PORTE3_CTRL     INPUT           /* SLP_S3#			*/
+#define PORTE3_CTRL     INPUT           /* 5VSTB_PG			*/		// modify
 #define PORTE4_CTRL     INPUT           /* ACIN				*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON			*/
-#define PORTE6_CTRL     OUTPUT        	/* SSD_PW			*/		// modify
-#define PORTE7_CTRL     OUTPUT       	/* WLAN_PW			*/		// modify
+#define PORTE6_CTRL     OUTPUT        	/* BAT_DISABLE_ODL	*/		// modify
+#define PORTE7_CTRL     OUTPUT       	/* EC_TS_ON			*/		// modify
 
 /*-----------------------------------------------------------------------------
  * GPIO Port F Registers define
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPF0(TPCLK)			ALT			0			1			0
- * GPF1(TPDATA)			ALT			0			0			0
+ * GPF0(SLP_S3#)		GPI			0			0			0
+ * GPF1(TP)				GPI			0			0			0
  * GPF2(MBCLK)			ALT			0			0			0
  * GPF3(MBDATA)			ALT			0			0			0
- * GPF4(MUTELED_CNTL_EC)GPO			0			1			1
+ * GPF4(CAM_WP#)		GPO			0			0			0
  * GPF5(GPU_FW_EC)		GPO			0			0			0
- * GPF6(ADP_EN)			GPO			0			0			0
+ * GPF6(WLAN_PW)		GPO			0			0			0
  * GPF7(FAN_SEL_EC)		GPI			0			0			0
  */
 
-#define PORTF_INIT      0x51        /* PORT Data		*/
-#define GPOTF_INIT      0x10        /* PORT GPO TYPE	*/
+#define PORTF_INIT      0x00        /* PORT Data		*/
+#define GPOTF_INIT      0x00        /* PORT GPO TYPE	*/
 
-#define PORTF0_CTRL     ALT     	/* TPCLK			*/
-#define PORTF1_CTRL     ALT      	/* TPDATA			*/
+#define PORTF0_CTRL     INPUT     	/* SLP_S3#			*/		// modify
+#define PORTF1_CTRL     INPUT      	/* TP				*/		// modify
 #define PORTF2_CTRL     ALT         /* MBCLK			*/
 #define PORTF3_CTRL     ALT         /* MBDATA			*/
-#define PORTF4_CTRL     INPUT 		/* MUTELED_CNTL_EC	*/		// modify
-#define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC		*/		// modify
-#define PORTF6_CTRL     INPUT    	/* ADP_EN			*/		// modify
+#define PORTF4_CTRL     OUTPUT 		/* CAM_WP#			*/		// modify
+#define PORTF5_CTRL     OUTPUT      /* GPU_FW_EC		*/
+#define PORTF6_CTRL     OUTPUT    	/* WLAN_PW			*/		// modify
 #define PORTF7_CTRL     INPUT 		/* FAN_SEL_EC		*/		// modify
 
 /*-----------------------------------------------------------------------------
@@ -451,7 +451,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPG0(VOLMUTE#)		GPO			0			0			0
- * GPG1(AC_LED_ON#_TPC)	GPO			0			0			0
+ * GPG1(FN_LOCK_LED)	GPO			0			1			1
  * GPG2(S5_ON)			GPO			0			0			0
  * GPG3(FSCE#)
  * GPG4(FMOSI)
@@ -460,11 +460,11 @@
  * GPG7(FSCK)
  */
 
-#define PORTG_INIT      0x00            /* PORT DATA		*/
-#define GPOTG_INIT		0x00        	/* PORT GPO TYPE	*/
+#define PORTG_INIT      0x02            /* PORT DATA		*/
+#define GPOTG_INIT		0x02        	/* PORT GPO TYPE	*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#			*/
-#define PORTG1_CTRL     OUTPUT          /* AC_LED_ON#_TPC	*/		// modify
+#define PORTG1_CTRL     OUTPUT          /* FN_LOCK_LED		*/		// modify
 #define PORTG2_CTRL     OUTPUT          /* S5_ON			*/
 //#define PORTG3_CTRL   INPUT           /* N/A				*/
 //#define PORTG4_CTRL   INPUT           /* N/A				*/
@@ -477,24 +477,24 @@
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPH0(EC_TYPEC_CHG_HI)GPO			0			1			1
+ * GPH0(NUM_LOCK_LED)	GPO			0			1			1
  * GPH1(MBCLK3)			ALT			0			0			0
  * GPH2(MBDAT3)			ALT			0			0			0
- * GPH3(WLAN_RST#)		GPI			0			0			0
- * GPH4(TP_INTH#_L_EC)	GPI			0			0			0
+ * GPH3(WLAN_RST#)		GPO			0			0			0
+ * GPH4(SSD_PW)			GPO			0			0			0
  * GPH5(PCI_SERR#)		GPO			0			1			1
  * GPH6(AC_PRESENT_EC)	GPO			0			0			0
  * GPH7(PLN#)			GPO			0			1			1
  */
 
 #define PORTH_INIT      0xA1        /* PORT DATA		*/
-#define GPOTH_INIT      0x00        /* PORT GPO TYPE	*/
+#define GPOTH_INIT      0xA1        /* PORT GPO TYPE	*/
 
-#define PORTH0_CTRL     OUTPUT     	/* EC_TYPEC_CHG_HI	*/
+#define PORTH0_CTRL     OUTPUT     	/* NUM_LOCK_LED		*/		// modify
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL 	*/
 #define PORTH2_CTRL     ALT         /* PDEC_I2C_SDA 	*/
-#define PORTH3_CTRL     INPUT      	/* WLAN_RST#		*/		// modify
-#define PORTH4_CTRL     INPUT      	/* TP_INTH#_L_EC	*/
+#define PORTH3_CTRL     OUTPUT      	/* WLAN_RST#		*/
+#define PORTH4_CTRL     OUTPUT      /* SSD_PW			*/		// modify
 #define PORTH5_CTRL     OUTPUT    	/* PCI_SERR#		*/		// modify
 #define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/		// modify
 #define PORTH7_CTRL     OUTPUT   	/* PLN#				*/		// modify
@@ -504,8 +504,8 @@
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPI0(KB_BL_DET#)		GPI			0			0			0
- * GPI1(AD_TYPE)		ALT			0			0			0
+ * GPI0(TM_ADC0)		ALT			0			0			0
+ * GPI1(BAT_STB_EN)		GPO			0			1			0
  * GPI2(ADAPTER_SEL_EC)	ALT			0			0			0
  * GPI3(BAT_I)			ALT			0			0			0
  * GPI4(TM_ADC4)		ALT			0			0			0
@@ -514,11 +514,11 @@
  * GPI7(SYS_I)			ALT			0			0			0
  */
 
-#define PORTI_INIT      0x00        /* PORT Data		*/
+#define PORTI_INIT      0x02        /* PORT Data		*/
 #define GPOTI_INIT      0x00        /* PORT GPO TYPE	*/
 
-#define PORTI0_CTRL     INPUT   	/* KB_BL_DET#		*/		// modify
-#define PORTI1_CTRL     ALT         /* AD_TYPE			*/
+#define PORTI0_CTRL     ALT   		/* KB_BL_DET#		*/		// modify
+#define PORTI1_CTRL     OUTPUT      /* BAT_STB_EN		*/		// modify
 #define PORTI2_CTRL     ALT         /* ADAPTER_SEL_EC	*/
 #define PORTI3_CTRL     ALT         /* BAT_I			*/
 #define PORTI4_CTRL     ALT         /* THERMISTOR_Ambient   (ADC4)	*/
@@ -531,8 +531,8 @@
  *----------------------------------------------------------------------------*/
 /* Name Function        	GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPJ0(TS_ON)				GPO			0			0			0
- * GPJ1(MUTE_LED_CNTL_EC)	GPO			0			0			0
+ * GPJ0(EC_RTC_RST)			GPO			0			0			0
+ * GPJ1(5VSTB_RST)			GPO			0			0			0
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)			GPO			0			0			0
  * GPJ4(TP_EN)				GPO			0			1			1
@@ -542,12 +542,12 @@
  */
 
 #define PORTJ_INIT      0x30        /* PORT Data		*/
-#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
+#define GPOTJ_INIT      0x30        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* 	EC_RTC_RST		*/		// modify
-#define PORTJ1_CTRL     OUTPUT    	/*  TS_ON         //MUTE_LED_CNTL_EC	*/
+#define PORTJ1_CTRL     OUTPUT    	/*  5VSTB_RST		*/		// modify
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
-#define PORTJ3_CTRL		OUTPUT     	/* 5VS5_ON			*/		// modify
+#define PORTJ3_CTRL		OUTPUT     	/* 5VS5_ON			*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_EN			*/		// modify
 #define PORTJ5_CTRL     OUTPUT      /* EMU_LID			*/
 #define PORTJ6_CTRL     ALT      	/* FAN2SIG			*/		// modify
@@ -560,7 +560,7 @@
  * GPM6(ESPI_ALERT#)	ALT			0			0			0
  */
 
-#define PORTM6_CTRL    	ALT           /* HDMI_HPD#_PCH		*/
+#define PORTM6_CTRL    	ALT           /* */
 
 /*-----------------------------------------------------------------------------
  * GPIO define for Reserved
@@ -592,8 +592,8 @@
 #define GATEA20_ON()			/**/
 #define GATEA20_OFF()			/**/
 
-#define IS_UMA_SKU()			IS_MASK_SET(GPDRF,BIT(7))	/* FAN_SEL_EC is LO	*/
-#define IS_DIS_SKU()			IS_MASK_CLEAR(GPDRF,BIT(7))	/* FAN_SEL_EC is HI	*/
+#define IS_UMA_SKU()			/* FAN_SEL_EC is LO	*/
+#define IS_DIS_SKU()			/* FAN_SEL_EC is HI	*/
 
 //------------------------------------------------------------------------------
 // Power sequnce
@@ -613,8 +613,8 @@
 #define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2)); 	CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);	/* S5_ON	*/
 #define S5_ON_CTRL              GPCRG2                      /* S5_ON GPIO	*/
 
-#define APU_S5_ON()             SET_MASK(GPDRE,BIT(0))		/* APU_S5_ON HI		*/
-#define APU_S5_OFF()            CLEAR_MASK(GPDRE,BIT(0))	/* APU_S5_ON LO		*/
+#define APU_S5_ON()             SET_MASK(GPDRA,BIT(6))		/* APU_S5_ON HI		*/
+#define APU_S5_OFF()            CLEAR_MASK(GPDRA,BIT(6))	/* APU_S5_ON LO		*/
 
 #define MAINON_ON()             SET_MASK(GPDRD,BIT(5)) 		/* MAINON HI	*/
 #define MAINON_OFF()            CLEAR_MASK(GPDRD,BIT(5))    /* MAINON LO	*/
@@ -623,11 +623,11 @@
 #define S55V_OFF()              CLEAR_MASK(GPDRJ,BIT(3))    /* 5VS5_ON LO	*/
 #define Read_S55V()             IS_MASK_SET(GPDRJ,BIT(3))	/* 5VS5_ON GPIO	*/
 
-#define TPM_S0I3_ON()  			//CLEAR_MASK(GPDRD,BIT(4))	/* TPM_S0I3 LO	*/
-#define TPM_S0I3_OFF()         	//SET_MASK(GPDRD,BIT(4))		/* TPM_S0I3 HI	*/
+#define TPM_S0I3_ON()  			/* TPM_S0I3 LO	*/
+#define TPM_S0I3_OFF()         	/* TPM_S0I3 HI	*/
 
-#define EN_5VDDR_USM_ON()		SET_MASK(GPDRF,BIT(1))		/* EN_5VDDR_USM HI	*/
-#define EN_5VDDR_USM_OFF()		CLEAR_MASK(GPDRF,BIT(1))	/* EN_5VDDR_USM LO	*/
+#define EN_5VDDR_USM_ON()		/* EN_5VDDR_USM HI	*/
+#define EN_5VDDR_USM_OFF()		/* EN_5VDDR_USM LO	*/
 
 #define ACPRESENT_ON()          SET_MASK(GPDRH,BIT(6))		/* AC_PRESENT_EC HI	*/
 #define ACPRESENT_OFF()         CLEAR_MASK(GPDRH,BIT(6))    /* AC_PRESENT_EC LO	*/
@@ -645,8 +645,8 @@
 #define ECPWROK_ON()            SET_MASK(GPDRC,BIT(6)) 		/* EC_PWROK HI	*/
 #define ECPWROK_OFF()           CLEAR_MASK(GPDRC,BIT(6))    /* EC_PWROK LO	*/
 
-#define HDMI_PWR_ON()           SET_MASK(GPDRE,BIT(6))		/* HDMI_PWR HI	*/
-#define HDMI_PWR_OFF()          CLEAR_MASK(GPDRE,BIT(6))    /* HDMI_PWR LO	*/
+#define HDMI_PWR_ON()           /* HDMI_PWR HI	*/
+#define HDMI_PWR_OFF()          /* HDMI_PWR LO	*/
 
 #define DPWROK_EC_ON()			/**/
 #define DPWROK_EC_OFF()			/**/
@@ -654,26 +654,36 @@
 #define SLP_SUSON_ON()			/**/
 #define SLP_SUSON_OFF()			/**/
 
-#define SSD1_PWR_ON()        	SET_MASK(GPDRE,BIT(6))//SET_MASK(u8IO_GPDRC,BIT(0))		/* SSD1_PWR_ON HI	*/
-#define SSD1_PWR_OFF()        	CLEAR_MASK(GPDRE,BIT(6))//CLEAR_MASK(u8IO_GPDRC,BIT(0)) 	/* SSD1_PWR_ON LO	*/
+#define SSD1_PWR_ON()        	SET_MASK(GPDRH,BIT(4))		/* SSD1_PWR_ON HI	*/
+#define SSD1_PWR_OFF()        	CLEAR_MASK(GPDRH,BIT(4))	/* SSD1_PWR_ON LO	*/
 
-#define SSD2_PWR_ON()        	//SET_MASK(u8IO_GPDRC,BIT(1))		/* SSD2_PWR_ON HI	*/
-#define SSD2_PWR_OFF()          //CLEAR_MASK(u8IO_GPDRC,BIT(1))	/* SSD2_PWR_ON LO	*/
-
-#define WLAN_PW_ON()            SET_MASK(GPDRE,BIT(7))			/* WLAN_PWR_ON HI	*/
-#define WLAN_PW_OFF()           CLEAR_MASK(GPDRE,BIT(7))		/* WLAN_PWR_ON LO	*/
+#define SSD2_PWR_ON()        	/* SSD2_PWR_ON HI	*/
+#define SSD2_PWR_OFF()          /* SSD2_PWR_ON LO	*/
 
 #define LAN_RST_ON()            CLEAR_MASK(GPDRH,BIT(3))		/* LAN_RST# (aka MS_EC_RST#) */
 #define LAN_RST_OFF()           SET_MASK(GPDRH,BIT(3))			/* LAN_RST# (aka MS_EC_RST#) */
 
-#define GC6_MS_EN_ON()        	SET_MASK(GPDRH,BIT(4))
-#define GC6_MS_EN_OFF()         CLEAR_MASK(GPDRH,BIT(4))
+#define GC6_MS_EN_ON()
+#define GC6_MS_EN_OFF()
+
+#ifdef SUP_5VSTB_RST
+	#define P_5VSTB_ON()		CLEAR_MASK(GPDRJ,BIT(1))    	/* 5VSTB_RST_EC	*/
+	#define P_5VSTB_OFF()		SET_MASK(GPDRJ,BIT(1)) 			/* 5VSTB_RST_EC */
+
+	#define IS_5VSTB_PG_HI()		IS_MASK_SET(GPDRE,BIT(3))   /* 5VSTB_PG is HI 	*/
+#endif
+
+#if (SUPPORT_CAMERA_WP)
+	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRF,BIT(4))	/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		SET_MASK(GPDRF,BIT(4))		/* CAM_WP# HI (Write Protect Disable)	*/
+#endif
+
 
 //-----------------------------------------------------------------------------
 // DGPU
 //-----------------------------------------------------------------------------
-#define GPU_PROCHOT_ON()		//CLEAR_MASK(GPDRF,BIT(4)) 	/* GPU_PROCHOT_ON HI	*/
-#define GPU_PROCHOT_OFF()		//SET_MASK(GPDRF,BIT(4))    	/* GPU_PROCHOT_ON LO	*/
+#define GPU_PROCHOT_ON()		/* GPU_PROCHOT_ON HI	*/
+#define GPU_PROCHOT_OFF()		/* GPU_PROCHOT_ON LO	*/
 
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
 #define GPU_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
@@ -681,8 +691,8 @@
 //-----------------------------------------------------------------------------
 // Define LED control
 //-----------------------------------------------------------------------------
-#define NUMLED_ON()
-#define NUMLED_OFF()
+#define NUMLED_ON()				SET_MASK(GPDRH,BIT(0))
+#define NUMLED_OFF()			CLEAR_MASK(GPDRH,BIT(0))
 
 #if 0
 #define LED_BUG(X)			while(X){\
@@ -706,8 +716,8 @@
 #define TP_LED_ON()				//IO_TP_LED_ON()					/* IO_TP_LED_ON 	*/
 #define TP_LED_OFF()			//IO_TP_LED_OFF()					/* IO_TP_LED_OFF 	*/
 
-#define FNLK_LED_ON()
-#define FNLK_LED_OFF()
+#define FNLK_LED_ON()			SET_MASK(GPDRG,BIT(1))
+#define FNLK_LED_OFF()			CLEAR_MASK(GPDRG,BIT(1))
 
 #define PWRLED1_ON()            SET_MASK(GPDRA,BIT(0))    		/* PWR_LED HI		*/
 #define PWRLED1_OFF()           CLEAR_MASK(GPDRA,BIT(0))    	/* PWR_LED LO		*/
@@ -725,10 +735,10 @@
 #define SystemErrorLED_ON()   	CAPLED_ON()
 #define SystemErrorLED_OFF()  	CAPLED_OFF()
 
-#define Read_KB_BL_DET()        IS_MASK_CLEAR(GPDRI,BIT(0))		/* KB_BL_DET# xxoo */
+#define Read_KB_BL_DET()        IS_MASK_CLEAR(GPDRB,BIT(0))		/* KB_BL_DET# xxoo */
 
-#define	MUTE_LED_CNTL_EC_ON()   //SET_MASK(GPDRJ,BIT(1))/* MUTE_LED_CNTL_EC HI move to APU */
-#define	MUTE_LED_CNTL_EC_OFF()  //CLEAR_MASK(GPDRJ,BIT(1))/* MUTE_LED_CNTL_EC LO move to APU */
+#define	MUTE_LED_CNTL_EC_ON()   /* MUTE_LED_CNTL_EC HI move to APU */
+#define	MUTE_LED_CNTL_EC_OFF()  /* MUTE_LED_CNTL_EC LO move to APU */
 //-----------------------------------------------------------------------------
 // Define IO control
 //-----------------------------------------------------------------------------
@@ -738,8 +748,8 @@
 #define USB_PWR_ON()	     	SET_MASK(GPDRJ,BIT(7))			/* USBPW_ON HI 	*/
 #define USB_PWR_OFF()		    CLEAR_MASK(GPDRJ,BIT(7))		/* USBPW_ON LO	*/
 
-#define LAN_POWER_ON()			//IO_LAN_PWR_ON()
-#define LAN_POWER_OFF()			//IO_LAN_PWR_OFF()
+#define LAN_POWER_ON()			SET_MASK(GPDRB,BIT(5))
+#define LAN_POWER_OFF()			CLEAR_MASK(GPDRB,BIT(5))
 
 #define LID_CONTROL_Close()     CLEAR_MASK(GPDRJ,BIT(5))     	/* EMU_LID LO	*/
 #define LID_CONTROL_Open()      SET_MASK(GPDRJ,BIT(5))          /* EMU_LID HI	*/
@@ -748,15 +758,18 @@
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
 #define PCI_SERR_Ctrl()         GPCRH5                          /* PCI_SERR#	*/
 
-#define TS_PWR_ON()             SET_MASK(GPDRJ,BIT(1))			/* TS_PWR_ON HI		*/
-#define TS_PWR_OFF()            CLEAR_MASK(GPDRJ,BIT(1))		/* TS_PWR_OFF LO	*/
+#define TS_PWR_ON()             SET_MASK(GPDRE,BIT(7))			/* TS_PWR_ON HI		*/
+#define TS_PWR_OFF()            CLEAR_MASK(GPDRE,BIT(7))		/* TS_PWR_OFF LO	*/
+
+#define TS_RST_ON()             CLEAR_MASK(GPDRB,BIT(2))		/* EC_TS_RST_ON LOW	*/
+#define TS_RST_OFF()            SET_MASK(GPDRB,BIT(2))			/* EC_TS_RST_OFF HI	*/
 
 #define TP_DISABLE_ON()			CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
 #define TP_DISABLE_OFF()		SET_MASK(GPDRJ,BIT(4))        	/* TP DISABLE HI	*/
 #define TP_EN_CTRL				GPCRI0
 
-#define ADP_EN_High()     		//SET_MASK(GPDRH,BIT(6));			/* ADP_EN		*/
-#define ADP_EN_Low()         	//CLEAR_MASK(GPDRH,BIT(6));		/* ADP_EN		*/
+#define ADP_EN_High()     		/* ADP_EN		*/
+#define ADP_EN_Low()         	/* ADP_EN		*/
 
 #define ShipMode_On()           SET_MASK(GPDRC,BIT(0))			/* BATSHHIP HI	*/
 #define ShipMode_Off()          CLEAR_MASK(GPDRC,BIT(0))        /* BATSHHIP LO	*/
@@ -764,12 +777,12 @@
 #define Adp150_OUT()
 #define Adp150_IN()
 
-#define Barrel_enable()			GPCRF6 = INPUT;//SET_MASK(GPDRF,BIT(6))          /* BARREL_EN HI */
-#define Barrel_disable()        GPCRF6 = OUTPUT;CLEAR_MASK(GPDRF,BIT(6));CLEAR_MASK(u8Barrel_Status3,Adp_PortEnable)        /* BARREL_EN LO */
+#define Barrel_enable()			/* BARREL_EN HI */
+#define Barrel_disable()        /* BARREL_EN LO */
 
 
 #define Read_WWAN_DET()         0
-#define Read_HDMI_In()          0//IS_MASK_SET(GPDRA,BIT(6))
+#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRE,BIT(0))
 
 #define TYPE_C_AOU_ON()			/**/
 #define TYPE_C_AOU_OFF()		/**/
@@ -783,8 +796,8 @@
 #define OVDD_EN_ON()			/**/
 #define OVDD_EN_OFF()			/**/
 
-#define WLAN_POWER_ON()			SET_MASK(GPDRE,BIT(7))			/* WLAN_PWR_ON HI	*/
-#define WLAN_POWER_OFF()		CLEAR_MASK(GPDRE,BIT(7))		/* WLAN_PWR_ON LO	*/
+#define WLAN_POWER_ON()			SET_MASK(GPDRF,BIT(6))			/* WLAN_PWR_ON HI	*/
+#define WLAN_POWER_OFF()		CLEAR_MASK(GPDRF,BIT(6))		/* WLAN_PWR_ON LO	*/
 
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/
@@ -822,24 +835,24 @@
 	|  1   |   1    |  3.0A (DCP)
 	+------+--------+-------------
 **/
-#define TYPEC_CHG_ON()			SET_MASK(GPDRB,BIT(2))
-#define TYPEC_CHG_OFF()			CLEAR_MASK(GPDRB,BIT(2))
+#define TYPEC_CHG_ON()
+#define TYPEC_CHG_OFF()
 
-#define TYPEC_CHG_HI_ON()		SET_MASK(GPDRH,BIT(0))
-#define TYPEC_CHG_HI_OFF()		CLEAR_MASK(GPDRH,BIT(0))
+#define TYPEC_CHG_HI_ON()
+#define TYPEC_CHG_HI_OFF()
 
-#define TYPEA_CHG_ON() 	        //SET_MASK(GPDRB,BIT(2))          /* USB_BC_ON HI	*/
-#define TYPEA_CHG_OFF()	        //CLEAR_MASK(GPDRB,BIT(2))        /* USB_BC_ON LO	*/
+#define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
+#define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
 
-#define TYPEA_CHG_HI_ON()       //SET_MASK(GPDRJ,BIT(1))          /* ILIM_SET HI	*/
-#define TYPEA_CHG_HI_OFF()      //CLEAR_MASK(GPDRJ,BIT(1))        /* ILIM_SET LO	*/
+#define TYPEA_CHG_HI_ON()       /* ILIM_SET HI	*/
+#define TYPEA_CHG_HI_OFF()      /* ILIM_SET LO	*/
 
-#define USBCTRL2_ON()           //SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
-#define USBCTRL2_OFF()          //CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
+#define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
+#define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
-	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8PLATFORM_MISC, dual_fan_active)
+	#define IS_SUPPORT_FAN2()	IS_MASK_CLEAR(GPDRF,BIT(7))
 #endif
 
 #if HP_PLN_SUPPORT
@@ -951,7 +964,7 @@
 // H.W. input
 //-----------------------------------------------------------------------------
 #define Read_ACIN()             IS_MASK_SET(GPDRE,BIT(4))   /* ACIN (From Charger)	*/
-#define Read_Barrel_In()       	IS_MASK_SET(GPDRB,BIT(5))   /* ADP_IN		*/
+#define Read_Barrel_In()       	0							/* ADP_IN		*/
 #define Read_BAT1_In()          IS_MASK_SET(GPDRC,BIT(4))   /* TEMP_MBAT	*/
 
 #define Read_LID()              IS_MASK_CLEAR(GPDRB,BIT(1)) /* LID_EC#		*/
@@ -966,7 +979,7 @@
 		#define Read_SUSC()     IS_MASK_SET(VWIDX2, F_IDX2_SLP_S4)
 	#endif
 #else
-	#define Read_SUSB()         IS_MASK_SET(GPDRE,BIT3)     /* SLP_S3#_R (aka SUSB#)	*/
+	#define Read_SUSB()         IS_MASK_SET(GPDRF,BIT0)     /* SLP_S3#_R (aka SUSB#)	*/
 	#define Read_SUSC()         IS_MASK_SET(GPDRD,BIT0)     /* SLP_S5# (aka SUSC#)		*/
 #endif
 
@@ -1006,7 +1019,7 @@
 //------------------------
 // For MS mode
 //------------------------
-#define Read_SLP_S0()           IS_MASK_SET(GPDRE,BIT(3))   /* SLP_S0#	*/
+#define Read_SLP_S0()           0		/* SLP_S0#	*/
 
 #define Read_SSD_DET()  		1
 

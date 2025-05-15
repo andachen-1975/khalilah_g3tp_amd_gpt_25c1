@@ -37,38 +37,55 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OPP_0PDF)
+#if (PROJECT_PLATFORM == OPP_OB3_GRG)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PDF ";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/03/12";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0B3";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_KRK_25C1";
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_GRG_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "96161M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "961600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OMEN_G3TR)
+#elif (PROJECT_PLATFORM == OPP_OB3_HPT)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3TR";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2024/12/30";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0B3";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_STX_25C1";
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_HPT_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "42001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "4200T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990000";
+	#endif
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+#elif (PROJECT_PLATFORM == OPP_OB3_MDC)
+	/* ------------------------------------------------------------------------
+	* Quanta internal information
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "MDC";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
+	/* ------------------------------------------------------------------------
+	* Customer informations
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_MDC_26C1";
+	#if (SUPPORT_M1_EC)
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
+	#else
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9900T1";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

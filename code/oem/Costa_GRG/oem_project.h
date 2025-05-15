@@ -20,8 +20,13 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 #define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
+#define OPP_OB3_MDC					0x84
+#define OPP_OB3_HPT					0x85
+#define OPP_OB3_GRG					0x86
+#define OPP_OB3_RMB					0x87
 
-#define PROJECT_PLATFORM			OPP_0PDF	/* EE is Nash Wang */
+
+#define PROJECT_PLATFORM			OPP_OB3_MDC	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -63,6 +68,8 @@
 #define HP_SW_FAN_SUPPORT			TRUE
 
 #define CONFIG_ESPI_INTERFACE
+
+#define SUP_5VSTB_RST
 
 /****************************************************************************
  *
@@ -200,7 +207,7 @@
 	#define EC_Signature_Addr 		0xAA
 #endif
 
-#define EC_INDIRECT_FOLLOW						/* not defined : M1K  , defined : EC indirect read/write */
+//#define EC_INDIRECT_FOLLOW						/* not defined : M1K  , defined : EC indirect read/write */
 
 
 /****************************************************************************
@@ -400,7 +407,7 @@
 //#define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	FALSE
 #define HP_KB_BL_HOTKEY_25C1		TRUE
-#define SUPPORT_CAMERA_WP			FALSE	// True : Support camera write protect
+#define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 /*
  * Control ACPI
@@ -441,8 +448,7 @@
 
 #define nVidia_PPAB_Support 		TRUE
 #define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
-//#define NV_TSP_SUPPORT              /* nVidia TSP function to control system power in DC */
-//#define SUP_OCP_LIMIT_TIMES					/* define protect time by project */
+
 
 //-----------------------------------------------------------------------------
 // Fan & Thermal
@@ -579,12 +585,6 @@
 	#define S3_PWRLED_BREATH_SUPPORT		FALSE	// True : HOOK S3 power led as Breathing, False: Blinking
 #endif
 
-#if ((PLATFORM_ID == AMD_PLATFORM) && (TYPEC_PD_TYPE & TI_PD))
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE	/* */
-#else
-	#define AMD_MUX_ERROR_SUPPORT 			FALSE
-#endif
-
 #if(TYPEC_PD_TYPE & TI_PD)
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			TRUE		// True : support PD Sleep mode
@@ -598,6 +598,7 @@
 	#define Spport_Set_PD_UPbit_2       TRUE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			TRUE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
@@ -649,6 +650,7 @@
 	#define Spport_Set_PD_UPbit_2       FALSE    	// True : PD UP Bit.
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
+	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #endif
 
@@ -760,7 +762,7 @@
 
  ****************************************************************************/
 
-#define UART_DEBUG
+//#define UART_DEBUG
 
 #ifdef UART_DEBUG
 	#define UART_SMBUS_DEBUG	        FALSE
@@ -777,9 +779,9 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE						TRUE
+#define PMIC_FW_UPDATE						FALSE
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
 	#define PMIC_MPS_2825
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
@@ -826,7 +828,9 @@
 /*
  * Battery Charger IC
  */
-#define ISL95522
+#define BQ24800
+#define SUP_2S_Battery
+
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H
 /*-----------------------------------------------------------------------------

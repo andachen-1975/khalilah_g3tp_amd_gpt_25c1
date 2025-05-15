@@ -24,10 +24,12 @@ typedef enum
 	APU_KRK_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
 	APU_KRK_STX_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
 	APU_GRG_STX_TI_PD_GN22				= 0x82,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_MDC_RTK_PD_UMA					= 0x88,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_HPT_RTK_PD_UMA					= 0x89,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_KRK_RTK_PD_UMA					= 0x8A,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_GRG_RTK_PD_UMA					= 0x8B,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_GRG_TI_PD_UMA_45W				= 0x88,		// TI PD 66994,    	CPU 54W,    (1 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_GRG_TI_PD_UMA_65W				= 0x89,		// TI PD 66994,    	CPU 54W,    (1 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_GRG_TI_PD_UMA_100W				= 0x8A,		// TI PD 66994,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_RMB_RTK_PD_UMA_45W				= 0x8B,		// RTS54566H,    	CPU 54W,    (1 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_RMB_RTK_PD_UMA_65W				= 0x8C,		// RTS54566H,    	CPU 54W,    (1 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_RMB_RTK_PD_UMA_100W				= 0x8D,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
 	APU_KRK_RTK_PD_OPP					= 0x90,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
 	APU_KRK2_RTK_PD_OPP					= 0x91,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
 
