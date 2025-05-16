@@ -468,6 +468,31 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
+UINT8 PF_SSD_ON_S3(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/*
+	 * The AMD NVME D3 Cold control method
+	 * SSD power turn on by BIOS and NVME training in ASL
+	 */
+	if (u8System_Pwr_State == SYSTEM_S3_S0)
+	{
+		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD1_D3Cold_en))
+		{
+			SSD1_PWR_ON();
+		}
+
+		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD2_D3Cold_en))
+		{
+			SSD2_PWR_ON();
+		}
+	}
+
+#endif
+	return 1;
+}
+
 UINT8 PF_SSD_ON(void)
 {
 #if (PLATFORM_ID == AMD_PLATFORM)
@@ -1234,16 +1259,14 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_MainOnGPIO,            1,      0,  },
 #ifdef AMD_SSD_D3HOT
 	/*
-	 * The AMD NVME D3 Cold control method
-	 * SSD power turn on by BIOS and NVME training in ASL
+	 * The AMD NVME Hot control method
+	 * SSD power turn on by EC
 	 */
 	{ PF_SSD_ON,				5,		0,	},
-#endif
 	{ PF_MAINON_ON, 			1,		0,	},
-
-#ifdef AMD_SSD_D3HOT
 	{ S0_Dev_Pwr_On,            5,     0,  },
 #else
+	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 #endif
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
