@@ -1325,6 +1325,7 @@ void service_smbus(void)
 //----------------------------------------------------------------------------
 void SMBusCenterSelection(UINT8 channel)
 {
+	UINT8 cnt;
 	UINT8 tempSMBusindex;
 	UINT8 smbus_cmd;
 	UINT8 smbus_address;
@@ -1388,6 +1389,8 @@ void SMBusCenterSelection(UINT8 channel)
 		//tempSMBusindex = *SMBUS_CTRL_TBL[channel].index;
 		*SMBUS_CTRL_TBL[channel].timeout = 0x00; /* Clear time-out flag. */
 		smbus_flag = 0x00;              /* Pre-clear need service flag. */
+		cnt = 0;
+#ifndef FORCE_SEARCH_NEXT
 		ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
 
 		if (table_type == smb_tb)
@@ -1409,8 +1412,54 @@ void SMBusCenterSelection(UINT8 channel)
 			}
 		}
 
+#else
+
+
+		do
+		{
+			ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
+
+			if (table_type == smb_tb)
+			{
+				smb_cmd_tb_ptr = (SMBUS_COMMAND_SET*)ptr;
+
+				if (IS_MASK_SET(*smb_cmd_tb_ptr->ConditionVar, smb_cmd_tb_ptr->Conditionflag))
+				{
+					smbus_flag=0x01;	/* Need service. */
+				}
+			}
+			else if (table_type == i2c_tb)
+			{
+				i2c_cmd_tb_ptr = (I2C_COMMAND_SET*)ptr;
+
+				if (IS_MASK_SET(*i2c_cmd_tb_ptr->ConditionVar, i2c_cmd_tb_ptr->Conditionflag))
+				{
+					smbus_flag=0x01;	/* Need service. */
+				}
+			}
+
+			if (smbus_flag==0x00)			/* Don't need service. */
+			{
+				cnt++;
+				tempSMBusindex++;			/* next step. */
+
+				if (tempSMBusindex >= *SMBUS_CTRL_TBL[channel].tablesize)
+				{
+					tempSMBusindex=0x00;
+				}
+			}
+			else
+			{
+				*SMBUS_CTRL_TBL[channel].index = tempSMBusindex;
+			}
+		}
+		while ((cnt<*SMBUS_CTRL_TBL[channel].tablesize)&&(!smbus_flag));
+
+#endif
+
 		if (smbus_flag==0x00)           /* Don't need service. */
 		{
+#ifndef FORCE_SEARCH_NEXT
 			tempSMBusindex++;           /* next step. */
 
 			if (tempSMBusindex >= *SMBUS_CTRL_TBL[channel].tablesize)
@@ -1418,6 +1467,9 @@ void SMBusCenterSelection(UINT8 channel)
 				tempSMBusindex=0x00;
 			}
 
+#else
+			tempSMBusindex=0x00;
+#endif
 			*SMBUS_CTRL_TBL[channel].index = tempSMBusindex;
 		}
 		else

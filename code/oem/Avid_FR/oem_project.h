@@ -78,7 +78,7 @@
 
 #define SMBUS4_SUPPORT        				/* Define : SMBUS channel D */
 #define SMBUS5_SUPPORT        				/* Define : SMBUS channel E */
-
+#define FORCE_SEARCH_NEXT					/* Define : Force search next SMBus device */
 /****************************************************************************
  *
  *
