@@ -115,16 +115,18 @@
  * -- u8SUITABLE_ADAPTER_ID for X3x series --
  * -- by Individual project requirements    --
  */
-#define System_45W				0x01	/* System suitable power for X3x series */
-#define System_65W				0x02	/* System suitable power for X3x series */
-#define System_90W				0x03	/* System suitable power for X3x series */
-#define System_100W				0x04	/* System suitable power for X3x series */
-#define System_135W				0x05	/* System suitable power for X3x series */
-#define System_140W				0x05	/* System suitable power for X3x series */
-#define System_150W				0x06
-#define System_230W				0x09	/* System suitable power for X3x series */
-#define X3x_System200W			0x08	/* System suitable power for X3x series */
-#define X3x_System280W			0x0B	/* System suitable power for X3x series */
+#define System_45W				0x01	/* System suitable power 45W for barrel and PD */
+#define System_65W				0x02	/* System suitable power 65W for barrel and PD */
+#define System_90W				0x03	/* System suitable power 90W for barrel and PD */
+#define System_100W				0x04	/* System suitable power 100W for PD */
+#define System_120W				0x04	/* System suitable power 120W for barrel */
+#define System_135W				0x05	/* System suitable power 135W for barrel */
+#define System_140W				0x05	/* System suitable power 140W for PD */
+#define System_150W				0x06	/* System suitable power 150W for barrel */
+#define System_180W				0x07	/* System suitable power 180W for barrel */
+#define System_200W				0x08	/* System suitable power 200W for barrel */
+#define System_230W				0x09	/* System suitable power 230W for barrel */
+#define System_280W			0x0B	/* System suitable power 280W for barrel */
 
 #define X3x_DefaultSystemPower		System_45W
 
@@ -241,8 +243,10 @@ typedef struct PD_ID_DATA
  * Barrel Voltage = 19.5V
  * The Voltage is 50mV in PD design
  * BARREL_VOLT = (19.5 * 1000) /50 = 390
+ * BARREL_VOLT_20 = (20.0 * 1000) /50 = 400
  */
 #define BARREL_VOLT				390
+#define BARREL_VOLT_20			400		// 0x0190
 
 /*
  * Barrel Over Current = 1.03 * Watt / Volt

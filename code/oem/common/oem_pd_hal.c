@@ -701,6 +701,25 @@ UINT8 Is_Pd_Int_Active(void)
 	return ret;
 }
 
+UINT8 Is_Pd_Port_Enable(void)
+{
+	UINT8 ret = 0;
+
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable))
+	{
+		ret = 1;
+	}
+
+#if (PD_PortAll > 1)
+
+	if (IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PortEnable))
+	{
+		ret = 1;
+	}
+
+#endif
+	return ret;
+}
 /*
  *
  */

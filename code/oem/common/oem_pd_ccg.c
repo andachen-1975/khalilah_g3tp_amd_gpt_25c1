@@ -3513,7 +3513,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
-			case (X3x_System200W):
+			case (System_200W):
 				if (u32Adp_Watt >= (100*2))
 				{
 					(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
@@ -3549,7 +3549,7 @@ static void PD_Check_Smart_Ada(BYTE Port)
 
 				break;
 
-			case (X3x_System280W):
+			case (System_280W):
 				if (u32Adp_Watt >= (100*2))
 				{
 					(asPDDataS[Port].SVIDMsgID)=0x1;  			// ID for WMI
