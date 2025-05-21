@@ -221,13 +221,13 @@ typedef struct BARREL_ID_DATA
 #define PD_45W_L				44
 #define PD_45W_H				58
 #define PD_65W_L				59
-#define PD_65W_H				83
-#define PD_90W_L				84
-#define PD_90W_H				91
-#define PD_100W_L				94
-#define PD_100W_H				101
-#define PD_140W_L				134
-#define PD_140W_H				200
+#define PD_65W_H				80
+#define PD_90W_L				81		/* 0.9 * 90 = 81 */
+#define PD_90W_H				94		/* 1.05 * 90 = 94 */
+#define PD_100W_L				95		/* 0.95 * 100 = 95 */
+#define PD_100W_H				125		/* 1.1 * 100 = 125 */
+#define PD_140W_L				126		/* 0.9 * 140 = 126 */
+#define PD_140W_H				154		/* 1.1 * 140 = 154 */
 
 
 typedef struct PD_ID_DATA
