@@ -127,19 +127,67 @@ void TDP_DefaultSetting(void)
 		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
+
+/**
+ * @brief Adjusts the system P-state (u8SYS_DPLX) based on battery mode and thermal conditions.
+ *
+ * This function sets the system's dynamic power level (P-state) according to the current battery status,
+ * battery validity, and thermal mode. It checks if the system is running on battery and if the battery is valid.
+ * Depending on the thermal mode and the battery's remaining state of charge (RSOC), it assigns an appropriate
+ * value to u8SYS_DPLX to optimize power consumption and system performance.
+ *
+ * - In "quiet mode", if RSOC > 10%, sets u8SYS_DPLX to 4; otherwise, sets it to 5.
+ * - In other modes, if RSOC > 85%, sets u8SYS_DPLX to 0.
+ *   - If RSOC < 10%, sets u8SYS_DPLX to 4.
+ *   - Otherwise, sets u8SYS_DPLX to 0.
+ *
+ * No return value.
+ */
+#if (PLATFORM_ID == AMD_PLATFORM)
+void HookDplxInBatteryMode(void)
+{
+#ifndef NV_TSP_SUPPORT
+
+	/* setup P-state follow battery capacity */
+	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
+	{
+		switch (u8THERMAL_MODE & 0x0F)
+		{
+		case quiet_mode :
+			if (u8BAT1_RSOC > 10)
+			{
+				u8SYS_DPLX = 4;
+			}
+			else
+			{
+				u8SYS_DPLX = 5;
+			}
+
+			break;
+
+		default:
+			if (u8BAT1_RSOC > 85)
+			{
+				u8SYS_DPLX = 0;
+			}
+			else
+			{
+				if (u8BAT1_RSOC < 10)
+				{
+					u8SYS_DPLX = 4;
+				}
+				else
+				{
+					u8SYS_DPLX = 0;
+				}
+			}
+
+			break;
+		}
+	}
+
+#endif	/* end of NV_TSP_SUPPORT */
+}
+#endif	/* end of AMD_PLATFORM */
+

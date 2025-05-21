@@ -171,6 +171,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_hp_ogh.o\
     $(OBJ_PATH)/oem_max6958.o\
 	$(OBJ_PATH)/oem_sw_watchdog.o\
+	$(OBJ_PATH)/oem_5vstb.o\
 	$(OBJ_PATH)/oem_powerlimit.o\
 	$(OBJ_PATH)/oem_ver.o
 
@@ -297,7 +298,7 @@ ITE_DEFS=-D__DISABLE_UART_AUTO_CLK_GATING__\
 #//****************************************************************************
 #
 #//****************************************************************************
-    
+
 CFLAGS += -fpack-struct=1
 
 

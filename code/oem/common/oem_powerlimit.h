@@ -11,33 +11,10 @@
 #ifndef OEM_POWERLIMIT_H
 #define OEM_POWERLIMIT_H
 
+#include "oem_project.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#if (PLATFORM_ID == AMD_PLATFORM)
+	extern void HookDplxInBatteryMode(void);
+#endif
 
 #endif

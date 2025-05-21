@@ -1039,7 +1039,17 @@ typedef struct _ACPI_EC_SMBUS
 #define u8BAT_WARN_CAP         		ECMEM_U8(ECRAM+0x6D)  	/* battery low threshold(S0~S3) (%) (also pulse batt led) */
 #define u8BAT_LOW_CAP          		ECMEM_U8(ECRAM+0x6E)  	/* battery low threshold(S4) (%) */
 #define u8BAT1_FAIL_ID       		ECMEM_U8(ECRAM+0x6F)  	/* battery fail cause ID */
-
+/*
+ * Fail ID
+ * F1: Wake Charge TMO
+ * F2: Pre-Cahrge TMO
+ * F3: Pre-Charge OV
+ * F4: Fast Charge OV
+ * F5: Fast Charge UV
+ * F6: Fast Charge TMO
+ * F8: battery SMBUS polling data error over 100 times
+ * FE: SM-Bus Fail
+ */
 #define u16BAT1_DCAP            	ECMEM_U16(ECRAM+0x70) 	/* battery design capacity */
 #define u16BAT1_FCC          		ECMEM_U16(ECRAM+0x72) 	/* battery last full charge capacity */
 #define u16BAT1_DVOLT           	ECMEM_U16(ECRAM+0x74) 	/* battery design voltage(word) */

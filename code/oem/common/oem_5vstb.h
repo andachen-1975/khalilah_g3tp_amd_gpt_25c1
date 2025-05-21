@@ -15,4 +15,4 @@
 
 extern void OEM_5VSTB_CTRL(void);
 
-#endif
+#endif  /* end of COM_5VSTB_H */

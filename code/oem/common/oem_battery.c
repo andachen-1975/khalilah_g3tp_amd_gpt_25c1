@@ -51,8 +51,20 @@ void TxMsg_ChgStepFlow(void)
  */
 #if (BAT_CHARGER_SUPPORT)
 
-/*
- * Configuration system after battery #1 plug-in
+/**
+ * @brief Configures the system for battery insertion events.
+ *
+ * This function performs the following actions:
+ * - Sets the battery-in status flag.
+ * - Clears the battery valid flag, which will be set after retrieving battery information.
+ * - Clears the factory stop charge flag.
+ * - Clears the battery-in-charge status flag.
+ * - Exits debug mode by masking specific bits in the miscellaneous status register.
+ * - Sets the WMI charger mode value.
+ * - Initiates reading of battery information from the SMBus (typically every 100ms).
+ *
+ * This function should be called when a battery is inserted to ensure all related
+ * status flags and configurations are properly initialized.
  */
 void ConfigBATIn(void)
 {
@@ -75,8 +87,27 @@ void ConfigBATIn(void)
 	}
 }
 
-/*
- * Configuration system when battery #1 plug-out
+/**
+ * @brief Configures the system to indicate that the battery is not present or has been removed.
+ *
+ * This function performs a comprehensive reset of all battery-related status flags, variables,
+ * and hardware states. It disables charging, clears battery status and error flags, resets
+ * battery measurement values (such as voltage, current, temperature, capacity), and ensures
+ * that all battery SMBus communication flags are cleared. It also exits debug mode and resets
+ * any battery learning or factory commands to their default states.
+ *
+ * Typical use case is when the battery is physically removed or needs to be logically
+ * disconnected from the system for safety or maintenance purposes.
+ *
+ * Steps performed:
+ * - Disables battery charging and charger hardware.
+ * - Clears all battery status, error, and presence flags.
+ * - Resets battery measurement and state variables to zero or default values.
+ * - Clears SMBus communication flags related to the battery.
+ * - Exits battery debug mode and resets battery learning commands.
+ * - Resets battery cell voltages and cell count.
+ * - Sets WMI charge mode to default.
+ * - Calls ResetSMBInfoBuff() to clear SMBus information buffer.
  */
 void ConfigBATOut(void)
 {
@@ -156,8 +187,14 @@ void ConfigBATOut(void)
 }
 
 #if (BAT_CSP_SUPPORT)
-/*
- * battery cell sweeling protection enable function
+/**
+ * @brief Enables the Battery CSP (Cell Swelling Protection) mode.
+ *
+ * This function sends a command to the battery via SMBus to enable CSP mode.
+ * It prepares a 2-byte command (0x51, 0x42) and writes it to the battery.
+ * If the SMBus write operation fails, it sets the SET_CSP_ENABLE_FAIL flag
+ * in the u8BAT1_CSP_Debug variable.
+ *
  * Enable CSP function with command code:  0x4D with 1 word data: 0x4251
  */
 void SetBatCSPModeEnable(void)
@@ -172,8 +209,12 @@ void SetBatCSPModeEnable(void)
 	}
 }
 
-/*
- * battery cell sweeling protection disable function
+/**
+ * @brief Disables the Battery CSP (Cell Swelling Protection) mode by sending a specific command over SMBus.
+ *
+ * This function prepares a 2-byte command and writes it to the battery using the SMBus protocol.
+ * If the SMBus write operation fails, it sets the SET_CSP_DISABLE_FAIL flag in the u8BAT1_CSP_Debug variable.
+ *
  * Disable CSP function with command code: 0x4D with 1 word data: 0x9115
  */
 void SetBatCSPModeDisable(void)
@@ -188,14 +229,30 @@ void SetBatCSPModeDisable(void)
 	}
 }
 
-/*
+/**
+ * @brief Checks and updates the Battery CSP (Cell Swelling Protection) mode state.
+ *
+ * This function verifies the battery status and validity, then attempts to read the CSP mode status
+ * from the battery via SMBus. If the read fails, it sets a debug flag and exits. Otherwise, it updates
+ * the CSP active state and synchronizes the CSP enable state between the battery and system.
+ * If the battery is not present or valid, it resets all CSP-related status and debug variables.
+ *
+ * - Checks if the battery is present and valid.
+ * - Reads the CSP mode status from the battery.
+ * - Updates CSP active state flag.
+ * - Synchronizes CSP enable state by enabling or disabling CSP mode as needed.
+ * - Resets CSP status and debug variables if the battery is not present or valid.
+ *
  * Reading CSP enable BIT by followed Read Word sequence
  * Read command : 0x4C
  * b[0] = CSP function enable
  * b[1] = CSP function meet the cycle count threshold
  * b[6] = CSP function active (Voltage Step down)
+ *
+ * BIOS checking
+ * WMI Command Type 0x56 of Command 1 (Read BIOS Config)
  */
-void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK WMI Command Type 0x56 of Command 1 (Read BIOS Config)
+void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK
 {
 	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 	{
@@ -236,8 +293,23 @@ void CheckBatCSPModeState(void)		// [CHECKED] NEED TO CHECK WMI Command Type 0x5
 	}
 }
 
-/*
- * Get Battery CSP external information enable
+/**
+ * @brief Retrieves extended information from the battery CSP (Cell Swelling Protection).
+ *
+ * This function performs a two-step SMBus communication sequence to obtain extended
+ * information from the battery's CSP. It first writes a specific command to the battery,
+ * then reads a block of data if the battery is present and valid. The function manages
+ * status and debug flags to indicate the success or failure of the operation.
+ *
+ * Operation steps:
+ * 1. Checks if the extended info retrieval is enabled via the flag.
+ * 2. Verifies that the battery is present and valid.
+ * 3. Sends a word command (0x00) with data (0x0066) to the battery.
+ * 4. If the write succeeds, reads 28 bytes of block data from command 0x23.
+ * 5. Updates status and debug flags based on the outcome of each operation.
+ *
+ * Flags and status variables are used to track the progress and result of the operation.
+ *
  */
 void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK ECRAM ADDRESS FOR BIOS READ
 {
@@ -287,8 +359,15 @@ void GetBatCSPExtInfo(void)		// [CHECKED] NEED TO CHECK ECRAM ADDRESS FOR BIOS R
 	}
 }
 
-/*
- * Clear battery CSP external enable information
+/**
+ * @brief Clears the BAT1_CSP_ExtInfo buffer and resets related flags.
+ *
+ * This function sets all elements of the BAT1_CSP_ExtInfo array to zero,
+ * effectively clearing any extended information stored for the battery CSP.
+ * It also clears the GET_CSP_EXT_INFO_EN and GET_CSP_EXT_INFO_DONE flags
+ * in the u8BAT1_CSP_Flag variable using the CLEAR_MASK macro.
+ *
+ * @note Assumes BAT1_CSP_ExtInfo is an array of at least 28 elements.
  */
 void ClrBatCSPExtInfo(void)
 {
@@ -304,9 +383,17 @@ void ClrBatCSPExtInfo(void)
 }
 #endif
 
-/*
- * Battery #1 information manager
- * read battery information
+/**
+ * @brief Manages the polling and flag setting for BAT1 battery data.
+ *
+ * This function checks if the BAT1 battery is valid, not in ship mode, and the SMBus is not stopped.
+ * If all conditions are met, it sets various flags to request battery data polling, such as temperature,
+ * status, charge/discharge current, voltage, full capacity, RSOC, remaining capacity, cell voltages,
+ * cycle count, and maximum error.
+ *
+ * Additional flags are set based on battery design voltage and the presence of certain battery information
+ * (CT label and manufacturer name).
+ *
  */
 void Bat1DataManager(void)		// [CHECKED]
 {
@@ -337,9 +424,20 @@ void Bat1DataManager(void)		// [CHECKED]
 	}
 }
 
-/*
- * The routine handle battery disharge command of PCU mode. The PCU mode is the
- * oem command of smart selector.
+/**
+ * @brief Handles the PCU (Power Control Unit) mode operations for Battery 1.
+ *
+ * This function checks if the system should enter PCU mode for Battery 1 by evaluating
+ * specific status and control flags. If entry conditions are met and the PCU mode is not
+ * already running, it further checks the battery status and validity. Depending on whether
+ * a force discharge is requested, it either initiates a forced discharge or a forced charge
+ * sequence by controlling hardware pins and calling the appropriate routines. If the battery
+ * is not present or valid, it clears the PCU mode and related flags.
+ *
+ * Flags and operations:
+ * - Checks and sets/clears `pcu_mode_enter`, `pcu_mode_run`, and `bat1_force_dischg` in `u8BAT1_MISC`.
+ * - Checks battery presence (`bat_in` in `u8BAT1_STATUS`) and validity (`bat1_valid` in `u8BAT1_MISC3`).
+ * - Calls hardware control functions: `Adp150_OUT()`, `Adp150_IN()`, `SetBatDisChgPin()`, and `ProcessBatDischarging()`.
  */
 void WMI_Bat_2009(void)		// [CHECKED]
 {
@@ -378,8 +476,15 @@ void WMI_Bat_2009(void)		// [CHECKED]
 	}
 }
 
-/*
- * Check battery ship mode complete
+/**
+ * @brief Checks and decrements the battery ship wait counter.
+ *
+ * This function checks if the battery ship wait counter (`u8BSHP_WaitFinish`) is non-zero.
+ * Waitting battery exit ship mode and ready to read battery correct information.
+ * If so, it decrements the counter. When the counter reaches zero and the system is in S5 state,
+ * additional actions (currently disabled by preprocessor directive) may be performed, such as
+ * clearing the battery-in status and reading battery alarm status via SMBus.
+ *
  */
 void CheckBatShipComplete(void)		// [CHECKED]
 {
@@ -398,8 +503,24 @@ void CheckBatShipComplete(void)		// [CHECKED]
 	}
 }
 
-/*
- * Process Manufactory automation charge function
+/**
+ * @brief Processes the manufacturing autocharge logic for the battery.
+ *
+ * This function manages the automatic charging and discharging of the battery in manufacturing mode.
+ * It checks the battery status and adapter connection, and then determines whether to charge,
+ * discharge, or stop charging the battery based on the current Relative State of Charge (RSOC)
+ * compared to the manufacturing target RSOC (u8Mfg_RSOC).
+ *
+ * Logic:
+ * - If the battery is present and the adapter is connected:
+ *   - If the current RSOC is less than the target RSOC, charging is initiated.
+ *   - If the current RSOC is greater than the target RSOC, forced discharging is initiated.
+ *   - If the current RSOC equals the target RSOC, charging is stopped.
+ *   - In each case, the manufacturing charge flow status (u8Mfg_Charge_Flow) is updated accordingly.
+ * - If the battery or adapter is not present, an error state is set in the manufacturing charge flow.
+ *
+ * The function also interacts with various hardware control functions and updates several status flags
+ * to reflect the current charging/discharging state.
  */
 void ProcessMfgAutocharge(void)		// [CHECKED]
 {
@@ -451,8 +572,22 @@ void ProcessMfgAutocharge(void)		// [CHECKED]
 	}
 }
 
-/*
- * Process battery discharge
+/**
+ * @brief Processes the battery discharging state and handles related actions.
+ *
+ * This function manages the battery discharging process. If the battery is not currently
+ * discharging but is present, it turns off charging and sets the discharging flag.
+ * Otherwise, it performs a series of battery management tasks, including:
+ * - Setting the battery low level for small memory
+ * - Executing the battery discharge method
+ * - Handling critical low battery conditions
+ * - Managing discharge OTP (One-Time Programmable) operations
+ * - (If enabled) Handling GPU dynamic boost for nVidia DBDC support
+ * - Waking up the system on S3 state if battery is low and wake-on-S3 is not set
+ * - (If enabled) Handling battery low shutdown procedures
+ *
+ * Conditional compilation is used to include or exclude features such as GPU dynamic boost
+ * and battery low shutdown support.
  */
 void ProcessBatDischarging(void)		// [CHECKED]
 {
@@ -490,9 +625,26 @@ void ProcessBatDischarging(void)		// [CHECKED]
 	}
 }
 
-/*
- * battery low and wakeup from sleep (S3) and battery critical low to
- * hibernation (S4).
+/**
+ * @brief Handles battery low wake-up events during S3 (suspend to RAM) state.
+ *
+ * This function monitors the battery's remaining state of charge (RSOC) and, if it falls
+ * below a defined threshold while the system is in S3, initiates a wake-up event.
+ * Depending on the platform configuration, it either generates an ACPI SCI event or
+ * pulses the power button to wake the system. It also sets various status and state flags
+ * to indicate a critical battery condition to the OS and BIOS, and manages debounce timers.
+ *
+ * Conditions checked:
+ * - Battery RSOC is less than or equal to the S3 wake-up capacity threshold.
+ * - System is currently in S3 state.
+ * - Battery 1 is valid.
+ *
+ * Actions performed on battery low:
+ * - Decrements the S3 wake timer and, if expired, triggers a wake event.
+ * - Sets flags for battery low wake, battery critical state, and S3 critical low status.
+ * - Resets the debounce timer.
+ *
+ * If conditions are not met, the S3 wake timer is reset and the low wake flag is cleared.
  */
 void BatLowWakeUp(void)		// [CHCECKED]
 {
@@ -536,9 +688,19 @@ void BatLowWakeUp(void)		// [CHCECKED]
 	}
 }
 
-/*
- * Check battery gausage workable, when battery gausage workable
- * The valid bit will set after battery inforamtion read complete
+/**
+ * @brief Checks the status of the SMBus battery and manages charging state.
+ *
+ * This function monitors the battery status via SMBus and updates the charging
+ * state accordingly. If the battery gauge is valid and has been charging for at least
+ * 5 seconds, it checks if the battery is fully charged and transfers to the terminate
+ * charge state if so. Otherwise, it sets the charger flow to waiting, resets the full
+ * time counter, sets charging flags, triggers a power management event, and wakes up
+ * the battery charging process.
+ *
+ * If the battery gauge is not valid, and 30 seconds have elapsed, it sets a timer to
+ * re-enable charging current. There is also a disabled code block for retrying SMBus
+ * communication and reading battery information if needed.
  */
 void CheckSMBusStatus(void)		// [CHECKED]
 {
@@ -590,8 +752,12 @@ void CheckSMBusStatus(void)		// [CHECKED]
 	}
 }
 
-/*
- * Battery charger state : enter battery fast/normal charging
+/**
+ * @brief Transfers the charging process to fast charge mode.
+ *
+ * This function sets the charger flow state to normal charge, resets the battery full,
+ * over-voltage protection (OVP), and under-voltage protection (UVP) timers, and then
+ * initiates the normal battery charging process.
  */
 void Transfer2FastCharge(void)		// [CHECKED]
 {
@@ -602,8 +768,16 @@ void Transfer2FastCharge(void)		// [CHECKED]
 	NormalChargeBattery();
 }
 
-/*
- * Battery charger state : enter battery terminate/fully charging
+/**
+ * @brief Transitions the charging process to the "Terminate Charge" state.
+ *
+ * This function performs the following actions:
+ * - Clears the charging flag for the battery (no charging flag for OS).
+ * - Switches the charger flow state to "TerminateChrg".
+ * - Disables the charger hardware.
+ * - Notifies the power management system of the state change in normal SCI mode.
+ *
+ * This function is typically called when the battery charging process needs to be safely terminated.
  */
 void Transfer2TerminateChrg(void)		// [CHECKED]
 {
@@ -616,8 +790,18 @@ void Transfer2TerminateChrg(void)		// [CHECKED]
 }
 
 #if (HP_BAT_CARE_SUPPORT)
-/*
- * battery swelling issue to not charge to fully
+/**
+ * @brief Checks the battery's Relative State of Charge (RSOC) and updates charging status flags.
+ *
+ * This function monitors the battery's RSOC against configured high and low limits.
+ * - If the RSOC exceeds the high limit and the battery is not already marked as fully charged,
+ *   it sets the fully charged flag and initiates the transition to terminate charging,
+ *   unless the high limit is set to 100 (special case).
+ * - If the RSOC drops below the low limit while the fully charged flag is set,
+ *   it clears the fully charged flag.
+ * - If the fully charged flag is set but the charging process is not in the terminate state,
+ *   it triggers the transition to terminate charging.
+ *
  */
 void CheckBatteryRSOC(void)		// [CHECKED]
 {
@@ -649,8 +833,13 @@ void CheckBatteryRSOC(void)		// [CHECKED]
 }
 #endif
 
-/*
- * Battery charger state : enter battery re-charging
+/**
+ * @brief Handles the battery recharge process.
+ *
+ * This function checks if the battery recharge flag (`bat_recharge`) is set in `u8BAT1_CHARGE_STATUS`.
+ * If the flag is set, it increments the `u8RECHARGE_TIMER`. When the timer exceeds the predefined
+ * recharge time (`T_BAT_RECHG_TIME`), it resets the timer, clears the recharge flag, and logs the
+ * event by calling `BAT_RamDebug` twice with the value `0xCC`.
  */
 void ReChargeBattery(void)		// [CHECKED]
 {
@@ -668,8 +857,12 @@ void ReChargeBattery(void)		// [CHECKED]
 	}
 }
 
-/*
- * Turn off battery #1 charging
+/**
+ * @brief Turns off charging for Battery 1 (BAT1).
+ *
+ * This function clears all charging and discharging flags associated with BAT1,
+ * updates the charge status, and disables the charger hardware.
+ * It ensures BAT1 is neither charging nor discharging after execution.
  */
 void TurnOffChgBAT1(void)		// [CHECKED]
 {
@@ -681,8 +874,20 @@ void TurnOffChgBAT1(void)		// [CHECKED]
 	DisableCharger();
 }
 
-/*
- * Read battery information complete
+/**
+ * @brief Handles battery identification completion and configures battery parameters.
+ *
+ * This function is called when battery identification is completed. It sets the battery as valid,
+ * clears any ship mode errors, sets the OTP (Over-Temperature Protection) default value, and
+ * configures the OCP (Over-Current Protection) limit. Based on the detected battery design voltage,
+ * it determines the number of cells and sets the corresponding over-voltage protection (OVP),
+ * under-voltage protection (UVP), and pre-charge threshold values.
+ *
+ * - For batteries with voltage greater than BAT_4CELL_VOLT, it assumes a 4-cell configuration.
+ * - For other voltages, it configures for 3-cell or 2-cell batteries depending on the presence of
+ *   the SUP_2S_Battery macro.
+ *
+ * @note The configuration for 2-cell batteries is only available if SUP_2S_Battery is defined.
  */
 void BatIdentifyDoneMethod(void)		// [CHECKED]
 {
@@ -743,8 +948,19 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 }
 
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
-/*
- * Check battery information meet HP label
+/**
+ * @brief Checks for counterfeit battery by verifying specific patterns in manufacturer name and CT label.
+ *
+ * This function inspects the global arrays `BAT1_MNAME` and `BAT1_CT_LABEL` to determine if the battery
+ * matches known patterns that indicate authenticity or possible counterfeiting. It sets or clears specific
+ * bits in the `u8BAT1_MISC3` variable using the `SET_MASK` and `CLEAR_MASK` macros:
+ *
+ * - If the manufacturer name (`BAT1_MNAME`) matches the pattern "-A" followed by five null bytes
+ *   at positions 9 to 15, the `bat1_manufactor_name` bit is set; otherwise, it is cleared.
+ * - If the CT label (`BAT1_CT_LABEL`) has '6' at position 0, 0x00 at position 14, and 0x01 at position 15,
+ *   the `bat1_hp_ct_label` bit is set; otherwise, it is cleared.
+ *
+ * This function is used to help identify counterfeit or non-genuine batteries.
  */
 void CheckBatteryCounterfeit(void)		// [CHECKED]
 {
@@ -776,10 +992,23 @@ void CheckBatteryCounterfeit(void)		// [CHECKED]
 }
 #endif
 
-/*
+/**
+ * @brief Reads and initializes battery information.
+ *
  * Read battery information and store at EC space for ACPI OS
  * This routine will setup a 100ms polling job in SMBus access.
  * And follow the table define to read battery data.
+ *
+ * This function performs the following actions:
+ * - Initiates a 100ms SMBus polling interval when the battery is inserted and the gauge is operational.
+ * - Starts the battery identification polling process.
+ * - Resets the battery 1 identification retry counter.
+ * - Sets the battery 1 identification data table index to 0.
+ * - Clears the battery 1 status register.
+ * - Sets the battery 1 identification read step to retrieve a valid ID.
+ * - Sets the battery 1 status flag in the SMBus flag register.
+ *
+ * This function is typically called during battery initialization or insertion events.
  */
 void ReadBatteryInformation(void)		// [CHECKED]
 {
@@ -819,8 +1048,29 @@ const POLL_BAT_STEP BAT1_ID_RDWD_TBL[] =
 	{F_BAT1_SN,					&u8SMBus1_Flag2}
 };
 
-/*
- * Read battery identify id after battery plug-in
+/**
+ * @brief Polls and processes the identification data for Battery 1.
+ *
+ * This function manages the state machine for reading and validating the identification
+ * data from Battery 1. It checks various flags and timers to determine if the battery
+ * data is ready to be processed, handles error conditions, and steps through the process
+ * of reading and validating battery identification data. The function also supports
+ * additional features such as battery counterfeit detection, low temperature behavior,
+ * and automation for power-on checks if enabled by compile-time flags.
+ *
+ * The function performs the following steps:
+ * 1. Checks if the battery identification task should proceed based on flags and timers.
+ * 2. Handles battery read failure events and updates failure counters.
+ * 3. Steps through a state machine to:
+ *    - Validate battery status.
+ *    - Set up read conditions.
+ *    - Wait for read completion.
+ *    - Validate the read data.
+ *    - Finalize the identification process.
+ * 4. If enabled, triggers automation for power-on checks when conditions are met.
+ *
+ * @note This function depends on several global variables and compile-time feature flags.
+ *       It is intended to be called periodically to poll the battery identification status.
  */
 void PollBat1IdentifyData(void)		// [CHECKED]
 {
@@ -843,6 +1093,12 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 			u8BAT1_Data_Ready_Time--;
 			return;
 		}
+	}
+
+	if (IS_MASK_SET(u8EVENT_PENDING,evt_bat_read_fail))
+	{
+		CLEAR_MASK(u8EVENT_PENDING,evt_bat_read_fail);
+		SetBatFailCounter();
 	}
 
 	tbl_len = (sizeof(BAT1_ID_RDWD_TBL) / sizeof(POLL_BAT_STEP));
@@ -939,8 +1195,26 @@ void PollBat1IdentifyData(void)		// [CHECKED]
 #endif /* EC_ELPM_SUPPORT */
 }
 
-/*
- * battery discharging function
+/**
+ * @brief Handles the battery discharge process and updates battery status flags.
+ *
+ * This function checks the current battery and power status, and manages the
+ * battery low and critical flags based on the remaining state of charge (RSOC)
+ * and other conditions. It also triggers a power management event when the battery
+ * level drops below a warning threshold, and sets a critical flag if the battery
+ * is at or below the S3 wake capacity. The function resets warning and timer values
+ * if the battery or power status is invalid. For AMD platforms, it calls a platform-
+ * specific hook when operating in battery mode.
+ *
+ * Conditions checked:
+ * - Battery and power-on flags must be set.
+ * - If battery RSOC is less than or equal to the low capacity threshold, the low
+ *   timer exceeds 10, and the adapter is not connected, the battery low flag is set.
+ * - If the warning capacity changes, a power management event is triggered.
+ * - If RSOC is at or below the S3 wake threshold, the battery critical flag is set.
+ * - If battery or power-on flags are not set, the low timer and warning capacity
+ *   are reset to default values.
+ * - On AMD platforms, an additional hook is called in battery mode.
  */
 void BatteryDischargeMethod(void)		// [CHECKED]
 {
@@ -974,52 +1248,23 @@ void BatteryDischargeMethod(void)		// [CHECKED]
 	}
 
 #if (PLATFORM_ID == AMD_PLATFORM)
-#ifndef NV_TSP_SUPPORT
-
-	/* setup P-state follow battery capacity */
-	if (IS_MASK_SET(u8BAT1_STATUS,bat_in) && IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
-	{
-		switch (u8THERMAL_MODE & 0x0F)
-		{
-		case quiet_mode :
-			if (u8BAT1_RSOC > 10)
-			{
-				u8SYS_DPLX = 4;
-			}
-			else
-			{
-				u8SYS_DPLX = 5;
-			}
-
-			break;
-
-		default:
-			if (u8BAT1_RSOC > 85)
-			{
-				u8SYS_DPLX = 0;
-			}
-			else
-			{
-				if (u8BAT1_RSOC < 10)
-				{
-					u8SYS_DPLX = 4;
-				}
-				else
-				{
-					u8SYS_DPLX = 0;
-				}
-			}
-
-			break;
-		}
-	}
-
-#endif
+	HookDplxInBatteryMode();
 #endif
 }
 
-/*
- * battery critical low function
+/**
+ * @brief Handles actions when the battery reaches critical low levels.
+ *
+ * This function checks if the battery's remaining state of charge (RSOC) is less than or equal to
+ * the S3 wake capacity threshold and the adapter is not connected. If so, it sets specific flags
+ * in u8BAT1_Critical_Action when the RSOC matches the threshold or is one or two units below it.
+ * Additionally, if any of these critical low flags are set and the RSOC is below the threshold,
+ * it increments the critical low timer up to a defined maximum.
+ *
+ * Conditions:
+ * - Only operates when the adapter is not connected.
+ * - Sets flags for RSOC at threshold, threshold-1, and threshold-2.
+ * - Increments the critical low timer if any critical low flag is set and RSOC is below threshold.
  */
 void BatteryCriticalLowMethod(void)		// [CHECKED]
 {
@@ -1053,8 +1298,16 @@ void BatteryCriticalLowMethod(void)		// [CHECKED]
 	}
 }
 
-/*
- * Setup battery charging pin. Report AC status to O.S
+/**
+ * @brief Sets the discharge pin state and reports AC line status accordingly.
+ *
+ * This function sets the discharge pin based on the provided state.
+ * If the state is non-zero, it reports AC Off-line by calling SetACOffLine().
+ * If the state is zero, it checks if the system adapter is not too small and if the adapter pin flag is set.
+ *   - If both conditions are true, it reports AC On-line by calling SetACOnLine().
+ *   - Otherwise, it reports AC Off-line by calling SetACOffLine().
+ *
+ * @param state The desired state of the discharge pin (non-zero for active, zero for inactive).
  */
 void SetDischargePin(UINT8 state)		// [CHECKED]
 {
@@ -1078,8 +1331,20 @@ void SetDischargePin(UINT8 state)		// [CHECKED]
 	}
 }
 
-/*
- * setup battery discharging pin.
+/**
+ * @brief Controls the battery discharge pin based on adapter and battery status.
+ *
+ * This function manages the battery discharge logic depending on various power and battery conditions.
+ * - If the system detects that the adapter is too small and the adapter pin is set:
+ *   - If the system is powered on, it forces battery discharge, disables Type-C PD power if supported,
+ *     switches adapter output, and reloads battery learning settings.
+ *   - If not powered on, it disables the discharge pin.
+ * - Otherwise, it checks a series of conditions related to power state, battery validity, and adapter status
+ *   to determine whether to enable or disable the discharge pin and reloads battery learning settings as needed.
+ * - Additionally, if the battery's remaining state of charge (RSOC) is below 1% and remaining capacity is low
+ *   while the adapter pin is set, it resets the force discharge mode and clears related battery state flags.
+ *
+ * The function relies on several macros and external variables to determine the system's power and battery state.
  */
 void SetBatDisChgPin(void)		// [CHECKED]
 {
@@ -1156,20 +1421,14 @@ void SetBatDisChgPin(void)		// [CHECKED]
 	}
 }
 
-/*
- * Fail ID
- * F1: Wake Charge TMO
- * F2: Pre-Cahrge TMO
- * F3: Pre-Charge OV
- * F4: Fast Charge OV
- * F5: Fast Charge UV
- * F6: Fast Charge TMO
- * F8: battery SMBUS polling data error over 100 times
- * FE: SM-Bus Fail
- */
-
-/*
- * Battery fail : save fail cause and stop charging
+/**
+ * @brief Sets the battery failure state and records the failure ID.
+ *
+ * This function updates the battery status to indicate a failure, sets the charger flow state
+ * to terminate charging, and stores the provided failure ID. It also updates the battery ID task flag
+ * if it is not already set to 0xDD.
+ *
+ * @param FailID The identifier for the specific battery failure.
  */
 void SetBatteryFail(UINT8 FailID)		// NEED TO CHECK
 {
@@ -1183,8 +1442,18 @@ void SetBatteryFail(UINT8 FailID)		// NEED TO CHECK
 	}
 }
 
-/*
- * Battery OVP protect : check battery temperature over protect
+/**
+ * @brief Checks the battery Over-Temperature Protection (OTP) status and handles OTP events.
+ *
+ * This function monitors the battery temperature and triggers OTP protection if the temperature
+ * exceeds the defined threshold for a specified duration. When OTP is triggered, it sets the
+ * appropriate status flags and performs additional actions based on compile-time feature support:
+ * - If BAT_OTP_PSTATE_SUPPORT is enabled, it may disable NV DBDC and/or adjust P-State.
+ * - Otherwise, it increases the OTP threshold and initiates system protection mechanisms.
+ * The function also supports optional UART debug messaging.
+ *
+ * @param Now_Step Current step or level in the OTP handling process.
+ * @param Max_Step Maximum step or level allowed for OTP handling.
  */
 void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 {
@@ -1234,8 +1503,21 @@ void CheckBatOTPOn(UINT8 Now_Step,UINT8 Max_Step)
 	}
 }
 
-/*
- * Battery OVP protect : check battery temperature back to mormal
+/**
+ * @brief Checks and handles the battery Over-Temperature Protection (OTP) off condition.
+ *
+ * This function monitors the battery's OTP status and temperature. If the OTP condition is set
+ * and the battery temperature falls below a defined threshold (T_SMB_54), it increments a timer.
+ * When the timer exceeds a preset limit (T_BAT_OTP_LIMIT), it performs actions to release the OTP state,
+ * such as clearing OTP flags, adjusting power states, and disabling protection mechanisms.
+ * Additional actions may be taken depending on compile-time feature flags (e.g., BAT_OTP_PSTATE_SUPPORT,
+ * nVidia_DBDC_SUPPORT, UART_DEBUG).
+ *
+ * - If BAT_OTP_PSTATE_SUPPORT is enabled, the function may adjust P-State and NV DBDC status.
+ * - If not, it clears the OTP flag, updates throttle cause, and disables protection features.
+ * - If UART_DEBUG is enabled, it sends a debug message about the power state change.
+ *
+ * The OTP off timer is reset if the temperature rises above the threshold.
  */
 void CheckBatOTPOff(void)
 {
@@ -1290,8 +1572,18 @@ void CheckBatOTPOff(void)
 	}
 }
 
-/*
- * Battery OTP protect : battery over temperature protection in discharged
+/**
+ * @brief Handles the discharge process for the battery Over-Temperature Protection (OTP).
+ *
+ * This function checks if the battery is valid and the power is on. If so, it performs OTP checks
+ * (platform-dependent), and manages the S5 timer for battery over-temperature events. If the battery
+ * temperature exceeds a defined threshold (T_SMB_594) for a specified duration (T_BAT_OTP_S5_LIMIT),
+ * it triggers a system transition to S4/S5 state due to battery overheating. If the temperature is
+ * below the threshold, it resets the S5 timer and clears the hot event flag.
+ *
+ * If the battery is not valid or the power is off, it clears the OTP flag and resets the OTP temperature.
+ *
+ * @note Platform-specific OTP checks are performed based on PLATFORM_ID.
  */
 void DischargeBatOTP(void)		// NEED TO CHECK
 {
@@ -1327,7 +1619,14 @@ void DischargeBatOTP(void)		// NEED TO CHECK
 	}
 }
 
-/*
+/**
+ * @brief Sets the battery low level thresholds.
+ *
+ * This function configures the battery capacity thresholds for different battery states:
+ * - u8BAT_LOW_CAP: Set to HP_Low_battery_level (typically 8%), triggers blinking battery LED.
+ * - u8BAT_BOOT_CAP: Set to HP_Reserve_battery_level (typically 6%), indicates reserve capacity where device cannot power on.
+ * - u8BAT_S3WAKE_CAP: Set to HP_Critical_battery_level (typically 3%), used for S3 battery low wake events.
+ *
  * Bat Low Level of Small Memory
  *
  * 4GB or less memory system:
@@ -1337,6 +1636,8 @@ void DischargeBatOTP(void)		// NEED TO CHECK
  * More than 4GB memory system:
  * Low Battery Level= AC & DC: 12%
  * Critical Battery Level = AC & DC: 7%
+
+ * These thresholds are used to manage battery status indications and system behavior based on battery level.
  */
 void SetBatLowLevel(void)		// [CHECKED]
 {
@@ -1348,8 +1649,12 @@ void SetBatLowLevel(void)		// [CHECKED]
 	u8BAT_S3WAKE_CAP = HP_Critical_battery_level;
 }
 
-/*
- * Clear WMI Charger control value
+/**
+ * @brief Resets the WMI charge control mode if it is not set to 0x80.
+ *
+ * This function checks the value of the global variable `u8WMI_CHARGE_MODE`.
+ * If it is not equal to 0x80, the function sets it to 0x40, effectively resetting
+ * the WMI charge control mode to its default or safe state.
  */
 void ResetWMIChargeControl(void)
 {
@@ -1359,8 +1664,18 @@ void ResetWMIChargeControl(void)
 	}
 }
 
-/*
- * The function of battery Normal / Fast charger
+/**
+ * @brief Controls the normal battery charging process based on system and battery status.
+ *
+ * This function determines the appropriate charging current and voltage for the battery,
+ * taking into account various system states and protection mechanisms. It handles special
+ * cases such as disabling charging in NVDC mode, limiting current during overcurrent protection (OCP),
+ * and applying specific limits when the system is in S0 state and the battery's relative state of charge (RSOC) is low.
+ * The function also ensures that the charging current does not exceed the maximum allowed value,
+ * and applies minimum current constraints for certain charger ICs (e.g., BQ24800).
+ * Finally, it sets the charging voltage based on the battery's charge voltage or a default value if not available.
+ *
+ * Conditional compilation is used to support different hardware configurations and features.
  */
 void NormalChargeBattery(void)
 {
@@ -1440,9 +1755,19 @@ void NormalChargeBattery(void)
 	EnableConfigSmartCharger();
 }
 
-
-/*
- * The function of battery Pre-charger
+/**
+ * @brief Determines and sets the appropriate pre-charge current and voltage for the battery.
+ *
+ * This function calculates the pre-charge current (`u16SBC_Charge_Current`) and voltage (`u16SBC_Charge_Voltage`)
+ * based on the current battery charge current (`u16BAT1_CC`), battery design capacity (`u16BAT1_DCAP`),
+ * and other system states such as `SystemIsS0` and battery relative state of charge (`u8BAT1_RSOC`).
+ * It applies different charging current limits depending on the battery's current and system configuration.
+ * If the `SUPPORT_S0_0p7C_LIMIT` macro is enabled, additional limits are applied when the system is in S0 state
+ * and the battery RSOC is less than or equal to 50%. The function also ensures that the charge current does not
+ * exceed the maximum allowed (`CURR_MAXCHG`). For systems using the BQ24800 charger, a minimum charge current
+ * threshold is enforced.
+ *
+ * After determining the appropriate values, the function enables the smart charger configuration.
  */
 void PreChargeBattery(void)
 {
@@ -1511,8 +1836,11 @@ void PreChargeBattery(void)
 	EnableConfigSmartCharger();
 }
 
-/*
- * Clear battery fail counter
+/**
+ * @brief Clears the BAT1 failure counter.
+ *
+ * This function resets the BAT1 failure counter variable (u16BAT1_Fail_Count) to zero.
+ * It is typically used to clear any recorded BAT1 failure events.
  */
 void clear_bat1_fail_counter(void)
 {
@@ -1546,8 +1874,14 @@ const sGetSelState code asGetSelState[]=
 	{BIT1,  &SELECTOR_STATE1,   bbat_in,            &BBAT_STATUS    }
 };
 
-/*
- * read battery selector status
+/**
+ * @brief Updates the selector state variables based on specific conditions.
+ *
+ * This function iterates through the asGetSelState array and sets or clears
+ * specific bits in selector state variables according to the conditions defined
+ * in each entry. It also toggles bits in SELECTOR_STATE1 and SELECTOR_STATE2
+ * based on battery charge status and adapter input flags.
+ *
  */
 void GetSelectorState(void)
 {
@@ -1599,8 +1933,15 @@ const sMBatState  asMBatState[]=
 	{BIT5,  bat_low,         		&u8BAT1_STATUS     	},
 };
 
-/*
- * Read Battery #1 status
+/**
+ * @brief Retrieves the ACPI status flags for Battery 1.
+ *
+ * This function iterates through the asMBatState array, checking each battery state condition.
+ * If the condition specified by ConditionVar and Conditionflag is met, the corresponding flag
+ * is set in the returned index variable. The result is a bitmask representing the ACPI status
+ * flags for Battery 1.
+ *
+ * @return UINT8 Bitmask of ACPI status flags for Battery 1.
  */
 UINT8 GetBat1AcpiStatus(void)
 {
@@ -1623,8 +1964,18 @@ UINT8 GetBat1AcpiStatus(void)
 }
 
 #if (BAT_LOW_SHUTDOWN_SUPPORT)
-/*
- * if battery RSOC = 0, and RM < 20 mAh, de-bounce 5 times then shutdown system
+/**
+ * @brief Checks battery status and initiates system shutdown if battery is critically low.
+ *
+ * This function is intended to be called when the system is in S0 (working) state.
+ * It monitors the battery's remaining state of charge (RSOC) and capacity.
+ * If the system is running on DC power (adapter not present), the battery RSOC is 0,
+ * the remaining battery capacity is less than 20 (interpreted as <50mAh), and the battery is valid,
+ * it increments a dead time counter. If this condition persists for more than 5 cycles,
+ * it triggers a shutdown request to transition the system from S0 to S5 state to prevent
+ * unexpected power loss. The dead time counter is reset if the shutdown condition is not met.
+ *
+ * @note This function should only be called in S0 state.
  */
 void BatLowShutdown(void)		// [CHECKED]
 {
@@ -1663,8 +2014,13 @@ void BatLowShutdown(void)		// [CHECKED]
 #endif /* (BAT_LOW_SHUTDOWN_SUPPORT) */
 
 #if (EC_HP_WMI07_SUPPORT)
-/*
- * Clear SMBus Information Buffer
+/**
+ * @brief Resets the SMBInfoBuff buffer by setting all its elements to zero.
+ *
+ * This function iterates through the SMBInfoBuff array and assigns a value of 0
+ * to each of its 96 elements, effectively clearing or resetting the buffer.
+ *
+ * @note Assumes that SMBInfoBuff is an array of at least 96 elements.
  */
 void ResetSMBInfoBuff(void)
 {
@@ -1676,8 +2032,12 @@ void ResetSMBInfoBuff(void)
 	}
 }
 
-/*
- * Clear ACPI SMBus Buffer
+/**
+ * @brief Resets the battery data buffer.
+ *
+ * This function sets all 32 bytes of the SMB_DATA buffer within the
+ * uACPI_EC_SMBus structure to zero, effectively clearing any previously
+ * stored battery data.
  */
 void ResetBatDataBuff(void)
 {
@@ -1689,8 +2049,16 @@ void ResetBatDataBuff(void)
 	}
 }
 
-/*
- * read ACPI SMBus Buffer
+/**
+ * @brief Copies a segment of battery data from SMBInfoBuff to uACPI_EC_SMBus.SMB_DATA.
+ *
+ * This function copies a specified number of bytes (`size`) starting from a given
+ * index (`start`) in the SMBInfoBuff array to the SMB_DATA array within the
+ * uACPI_EC_SMBus structure. It is typically used to process and transfer battery
+ * data for further handling.
+ *
+ * @param start The starting index in SMBInfoBuff from which to begin copying.
+ * @param size The number of bytes to copy from SMBInfoBuff to SMB_DATA.
  */
 void ProcBatData(UINT8 start,UINT8 size)
 {
@@ -1702,9 +2070,47 @@ void ProcBatData(UINT8 start,UINT8 size)
 	}
 }
 
-/*
+/**
+ * @brief Processes battery information commands and updates SMBus data accordingly.
+ *
+ * This function handles various battery information commands specified by the `cmd` parameter.
+ * Depending on the command, it writes the corresponding battery data to the SMBus data buffer,
+ * or calls helper functions to process and copy battery data blocks. If the command is not supported,
+ * it writes 0xFFFF to the SMBus data buffer.
+ *
+ * After processing, it clears the command flag to indicate data is ready for BIOS retrieval.
+ *
  * Input:	cmd = WMI 0x07 get command
  * Output:	battery information
+ *
+ * @param cmd The battery information command to process. Supported commands include:
+ *   - C_TEMP:      Battery temperature (2 bytes)
+ *   - C_VOLT:      Battery voltage (2 bytes)
+ *   - C_CURRENT:   Battery current (2 bytes)
+ *   - C_AVG_I:     Average battery current (2 bytes)
+ *   - C_MAX_ERR:   Maximum error (2 bytes)
+ *   - C_RMCAP:     Remaining capacity (2 bytes)
+ *   - C_FCCAP:     Full charge capacity (2 bytes)
+ *   - C_CHG_I:     Charging current (2 bytes)
+ *   - C_CHG_VOLT:  Charging voltage (2 bytes)
+ *   - C_BATSTS:    Battery status (2 bytes)
+ *   - C_CYCLE:     Cycle count (2 bytes)
+ *   - C_DCAP:      Design capacity (2 bytes)
+ *   - C_DVOLT:     Design voltage (2 bytes)
+ *   - C_SPEC:      Battery specification (2 bytes)
+ *   - C_DATE:      Manufacture date (2 bytes)
+ *   - C_SNO:       Serial number (2 bytes)
+ *   - C_MNAME:     Manufacturer name (18 bytes)
+ *   - C_DNAME:     Device name (9 bytes)
+ *   - C_DCHEM:     Device chemistry (4 bytes)
+ *   - C_CELL4V:    Cell 4 voltage (2 bytes)
+ *   - C_CELL3V:    Cell 3 voltage (2 bytes)
+ *   - C_CELL2V:    Cell 2 voltage (2 bytes)
+ *   - C_CELL1V:    Cell 1 voltage (2 bytes)
+ *   - C_CT_LABEL:  Custom label (16 bytes)
+ *   - default:     Unsupported command (returns 0xFFFF)
+ *
+ * @note This function assumes that the SMBus data buffer and battery data variables are properly initialized.
  */
 void ProcBatInfo(UINT8 cmd)
 {
@@ -1816,8 +2222,12 @@ void ProcBatInfo(UINT8 cmd)
 	u8BAT1_INFO_CMD = 0;
 }
 
-/*
- * ACPI Battery information
+/**
+ * @brief Handles the retrieval and processing of Battery 1 information.
+ *
+ * This function resets the battery data buffer and then reads and processes
+ * Battery 1 data using the specified command (u8BAT1_INFO_CMD).
+ * It is typically used as a hook to update or refresh Battery 1 information.
  */
 void Hook_AB_Bat1Information(void)
 {
@@ -1828,8 +2238,16 @@ void Hook_AB_Bat1Information(void)
 }
 #endif /* (EC_HP_WMI07_SUPPORT) */
 
-/*
- * Change battery charge current in OCP
+/**
+ * @brief Sets the battery charge current based on battery status.
+ *
+ * This function checks if the battery is present and valid. If the battery is not fully charged,
+ * it sets the charge current to 128mA immediately by calling NormalChargeBattery().
+ *
+ * Conditions checked:
+ * - Battery is present (u8BAT1_STATUS & bat_in)
+ * - Battery is valid (u8BAT1_MISC3 & bat1_valid)
+ * - Battery is not fully charged (u8BAT1_STA_L & sta_fully_charge is clear)
  */
 void OCPSetChargeCurrent(void)
 {
@@ -1843,8 +2261,14 @@ void OCPSetChargeCurrent(void)
 	}
 }
 
-/*
- * Clear battery fail counter
+/**
+ * @brief Increments the battery failure counter and triggers a battery failure event if the limit is reached.
+ *
+ * This function checks if the battery status does not indicate a ship mode error,
+ * the battery data ready timer is zero, and the ship mode wait finish flag is zero.
+ * If all these conditions are met, it increments the battery failure counter.
+ * If the counter reaches or exceeds the defined failure limit (T_BAT_FAIL_LIMIT),
+ * it calls SetBatteryFail() with the Bat_SMBUSError parameter to indicate a battery SMBus error.
  */
 void SetBatFailCounter(void)
 {
@@ -1859,8 +2283,13 @@ void SetBatFailCounter(void)
 }
 
 #if (Note_BIOS_Batlow)
-/*
- * Notify O.S when battery low capacity
+/**
+ * @brief Handles the battery low event.
+ *
+ * This function checks if the adapter is not connected (using the u8POWER_FLAG1 flag and adapter_in mask).
+ * If the adapter is not present, it ensures that the low battery threshold (u8BAT1_ROSC_Low) is set.
+ * If the current battery state of charge (u8BAT1_RSOC) falls below the threshold, it triggers a battery low event
+ * by calling ECQEvent with Q_BATTERY_LOW and SCIMODE_NORMAL, and updates the threshold to the current state of charge.
  */
 void BatteryLowEvent(void)
 {
@@ -1881,11 +2310,27 @@ void BatteryLowEvent(void)
 #endif /*(Note_BIOS_Batlow)*/
 #endif /*(BAT_CHARGER_SUPPORT)*/
 
-/*
+/**
+ * @brief Handles the Battery Trip Point (BTP) function.
+ *
  * ACPI Battery Trip Point function
-* Windows Set Trip Point reference battery fully charge capacity and remaining
+ * Windows Set Trip Point reference battery fully charge capacity and remaining
  * capacity. The Trip Point method need use remaining capacity in ACPI OS not
  * real remaining capacity of battery.
+ *
+ * This function monitors the battery charging state and the remaining battery capacity
+ * to determine if a Battery Trip Point (BTP) event should be triggered.
+ * - If the adapter is connected and the battery is charging:
+ *   - Triggers a BTP event if the high byte of the remaining capacity equals the high byte
+ *     of the trip point and the low byte exceeds the trip point low byte.
+ *   - Also triggers if the high byte of the remaining capacity exceeds the trip point high byte.
+ * - If the adapter is not connected or the battery is not charging:
+ *   - Triggers a BTP event if the high byte of the remaining capacity equals the high byte
+ *     of the trip point and the low byte is less than the trip point low byte.
+ *   - Also triggers if the high byte of the remaining capacity is less than the trip point high byte.
+ *
+ * When the conditions are met, the function calls ECQEvent() with Q_BTP_EVENT and
+ * SCIMODE_ACPI_SMBUS to signal the event.
  */
 void BTP_Function(void)		// [CHECKED]
 {
@@ -1940,8 +2385,22 @@ const sbatFirstData  BAT1_InCsInfo[ ] =
 
 };
 
-/*
- * Read battery information in M.S mode
+/**
+ * @brief Reads battery information in a sequence of steps and handles battery failure.
+ *
+ * This function checks if the battery is present and, if so, attempts to read a series of
+ * battery information commands using SMBus. If a read operation fails repeatedly and exceeds
+ * a predefined failure limit, it triggers a shutdown sequence to protect the system.
+ *
+ * Operation steps:
+ * 1. Checks if the battery-in status bit is clear; if so, exits early.
+ * 2. Iterates through a list of battery information commands (BAT1_InCsInfo).
+ * 3. Attempts to read each command using the SMBus protocol.
+ * 4. If a read fails, increments a failure counter. If the counter exceeds the failure limit,
+ *    initiates a shutdown by resetting relevant flags and calling the shutdown trigger function.
+ * 5. Advances to the next command step or resets the step counter if all commands are processed.
+ *
+ * @note This function should be called periodically to ensure battery status is monitored.
  */
 void ReadBatInCs(void)
 {
@@ -1974,8 +2433,18 @@ void ReadBatInCs(void)
 #endif /*HP_CONNECTEDSTANDBY*/
 
 #if (HP_BLT_SUPPORT)
-/*
- * HP Battery Low Temperature behavior
+/**
+ * @brief Waits until the SMBus (battery bus) is free before proceeding.
+ *
+ * This function introduces a delay loop (approximately 300 microseconds)
+ * and repeatedly checks the status of the SMBus using CheckSMBusFree().
+ * The function will continue to delay and poll until the bus is no longer busy.
+ *
+ * The delay is implemented using nested loops and dummy writes to WNCKR
+ * to achieve the required timing.
+ *
+ * @note The actual delay timing depends on the system clock and the implementation
+ *       of the WNCKR register write.
  */
 void CheckBatBusFree(void)
 {
@@ -1999,8 +2468,20 @@ void CheckBatBusFree(void)
 	while (CheckSMBusFree(SmBat_Ch)==SMBus_Busy);
 }
 
-/*
- * Battery Low Temperature Behavior
+/**
+ * @brief Handles battery low temperature behavior.
+ *
+ * This function checks the status of the battery and performs I2C communication
+ * to determine if the battery is in a low temperature state. If the battery is not present,
+ * not valid, or in ship mode, it clears the low temperature flag and returns.
+ * Otherwise, it communicates with the battery via I2C to read specific registers.
+ * If the battery reports a low temperature condition, the corresponding flag is set
+ * and the current battery temperature is stored. If not, the flag is cleared.
+ *
+ * The function ensures the I2C bus is free before performing read operations.
+ * Error conditions during I2C communication are indicated by setting specific bits
+ * in the buffer.
+ *
  */
 void BatLowTempBehavior(void)		// NEED TO CHECK
 {
@@ -2056,8 +2537,23 @@ void BatLowTempBehavior(void)		// NEED TO CHECK
 	}
 }
 
-/*
- * Battery Alert Message
+/**
+ * @brief Handles battery alert messaging based on battery status and conditions.
+ *
+ * This function checks the current battery status, including capacity and temperature,
+ * and sets or clears specific alert message flags accordingly. It also manages a flag
+ * to notify the BIOS of battery changes, which the BIOS is expected to clear after reading.
+ *
+ * The function performs the following:
+ * - Updates the battery alert message flag for BIOS read.
+ * - Checks if the battery is present and valid.
+ * - Determines if the battery capacity is low and/or if the battery temperature is low.
+ * - Sets or clears alert message flags (`bat_msg_601`, `bat_msg_607`) based on battery capacity,
+ *   temperature, and adapter status.
+ * - Optionally sets a battery changed flag if the battery has changed and matches specific IDs
+ *   (when `HP_25C1_BATTERY_CHANGED` is defined).
+ * - Calls debug functions to log the alert message status.
+ *
  */
 void BatteryAlertMessage(void)
 {
@@ -2137,8 +2633,16 @@ void BatteryAlertMessage(void)
 }
 #endif
 
-/*
- * Clear all buffer for system I
+/**
+ * @brief Clears and resets system current and power measurement buffers and related variables.
+ *
+ * This function initializes the averaging buffers for system current (u8SYSI_Avg_Buf) and
+ * system power (u16SYSW_Avg_Buf) by setting all their elements to zero. It also resets
+ * associated indices, average values, throttle timing variables, and OCP (Over Current Protection)
+ * peak time to zero. Additionally, it clears the 'sys_i_ok' flag in the system flag register.
+ *
+ * Typical usage is to call this function when a fresh measurement cycle is required or after
+ * a system reset to ensure all related variables and buffers are in a known state.
  */
 void ClearSystemIBuffer(void)
 {
@@ -2160,8 +2664,20 @@ void ClearSystemIBuffer(void)
 	CLEAR_MASK(u8SYSTEM_FLAG1,sys_i_ok);
 }
 
-/*
- * Clear fail status of ship/storage mode
+/**
+ * @brief Clears the status and steps related to Ship and Storage mode failures.
+ *
+ * This function resets all relevant variables associated with the Ship and Storage mode process,
+ * including LED mode, step counters, and timers. It is typically called to clear any failure
+ * statuses and prepare the system for a fresh Ship/Storage mode operation.
+ *
+ * Variables reset:
+ * - u8SHIP_LED_Mode: Ship LED display mode.
+ * - u8BAT1_SHIP_MODE_STEP: Step counter for Ship mode sequence.
+ * - u8BAT1_STORAGE_MODE_STEP: Step counter for Storage mode sequence.
+ * - u16SHIP_T5min_Time: 5-minute timer for Ship mode.
+ * - u8SHIP_T12HR_Time: 12-hour timer for Ship mode.
+ * - u16SHIP_LED_Behavior: LED behavior status.
  */
 void ClearShipStorageModeFailStatus(void)		// [CHECKED]
 {
@@ -2174,12 +2690,37 @@ void ClearShipStorageModeFailStatus(void)		// [CHECKED]
 }
 
 #ifdef HP_BAT_SHIP_MODE
-/*
- * Battery Ship Mode Manager, process battery enter ship mode condition
- * 1. MFG get command then enter ship mode.
- * 2. When battery RSOC lower than critical level, then need enter
- * 	  ship mode.
- * 3.
+/**
+ * @brief Manages the battery ship mode entry process based on various system and battery conditions.
+ *
+ * This function checks multiple conditions to determine whether the system should enter battery ship mode.
+ * Ship mode is typically used to reduce battery drain when the device is powered off or in a low-power state.
+ *
+ * The function handles the following scenarios:
+ *
+ * 1. **Manufacturing Command Trigger (Condition-1):**
+ *    - If a manufacturing command is received (indicated by `u8BAT1_SHIP_MODE_STEP` not being `Bat_Ship_mode_Stop`),
+ *      and the battery is valid, the system is not connected to AC power, and the system is in S4, S5, or DS5 state,
+ *      and the battery current is zero or negative, and PD service is done,
+ *      then the function initiates the ship mode process.
+ *    - For specific platforms (e.g., `HP_BAT_SHIP_MODE_23C1`), additional checks on battery RSOC and storage mode are performed.
+ *    - If conditions are not met, the function may set an LED indicator and update status flags.
+ *
+ * 2. **Critical Battery Level Trigger (Condition-2):**
+ *    - If the battery RSOC drops below a critical threshold (`u8BAT_S3WAKE_CAP-1`), the system is not on AC power,
+ *      the battery is valid, and the system is in S4, S5, or DS5, the function starts a timer.
+ *    - After a short delay (to allow EC to enter deep sleep), ship mode is triggered and a flag is set to indicate
+ *      that LED blinking is not required.
+ *
+ * 3. **Critical Battery Level in S3/S0 State (Condition-3):**
+ *    - If the battery RSOC is below the critical threshold and the system is not on AC power,
+ *      the function monitors the system state:
+ *      - In S0: Tracks time spent in S0 with low battery and sets flags if the condition persists.
+ *      - In S3: Tracks time spent in S3 with low battery, sets flags, and may trigger a wake event (e.g., via ACPI SCI).
+ *      - In S4/S5/DS5: Resets timers.
+ *
+ * @note This function relies on several global variables and macros for system state, battery status, and platform-specific behavior.
+ * @note Some platform-specific features (e.g., `WIN11_24H2_WAKE_EVENT`) may trigger additional actions such as ACPI events.
  */
 void BatShipModeManager(void)
 {
@@ -2327,8 +2868,23 @@ void BatShipModeManager(void)
 #endif	/* (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE) */
 }
 
-/*
- * Battery Ship mode service - process enter ship mode
+/**
+ * @brief Handles the transition of the battery system into "Ship Mode".
+ *
+ * This function manages the process of entering ship mode, which is a low-power state
+ * intended for battery storage and shipping. It performs the following actions:
+ * - Turns off all LEDs and disables interrupts.
+ * - Disables external watchdog timer and S5_ON if supported.
+ * - Handles hardware reset for power switch if supported.
+ * - Logs the reason for entering ship mode (re-entry, factory command, or battery low).
+ * - Manages LED indication for ship/storage mode.
+ * - Monitors AC adapter and power button status with debounce logic.
+ * - If both AC adapter is plugged in and power button is pressed, logs the event and triggers an external watchdog reset.
+ * - Loops indefinitely, checking for exit conditions and updating ship mode steps as needed.
+ *
+ * @note This function does not return; it enters an infinite loop until a reset condition is met.
+ * @see TurnOffAllLED, DisableAllInterrupt, DisableExternalWDT, DisableS5_ON, SetBatShipModeStep,
+ *      ProcessShipStorageModeLED, OEM_BatteryStorgeModeLogUpdate, Read_ACIN, Read_NBSW, DelayXms
  */
 void BatShipModeMethod(void)
 {
@@ -2436,8 +2992,29 @@ void BatShipModeMethod(void)
 	}
 }
 
-/*
- * Battery enter ship mode state machine
+/**
+ * @brief Handles the process of entering battery ship mode through a multi-step state machine.
+ *
+ * This function manages the sequence of operations required to safely transition the battery
+ * into ship mode. The process is divided into several steps, each represented by a command
+ * (`cmd`) and tracked by the `bat_ship_mode_step` variable. The function performs actions
+ * such as stopping battery charging, sending the ship mode command, waiting for the battery
+ * to enter ship mode, and verifying the result.
+ *
+ * @param cmd The current step/command in the ship mode process. Possible values:
+ *            - Bat_Ship_mode_Start: Initiate ship mode sequence.
+ *            - Bat_Ship_mode_StopCharge: Stop charging or polling before entering ship mode.
+ *            - Bat_Ship_mode_SendCmd: Send the ship mode command to the battery.
+ *            - Bat_Ship_mode_Delay: Wait for the battery to process the ship mode command.
+ *            - Bat_Ship_mode_Check_NACK: Check for SMBus NACK to confirm ship mode entry.
+ *            - Bat_Ship_mode_Success: Ship mode entered successfully.
+ *            - Bat_Ship_mode_Fail: Ship mode entry failed.
+ *            - Bat_Ship_mode_Stop: End of the process.
+ * @param bat_ship_mode_step Pointer to the variable tracking the current step in the process.
+ *                           This will be updated by the function to indicate the next step.
+ *
+ * @warning This function is hardware-dependent and assumes the presence of specific global
+ *          variables, macros, and SMBus communication routines.
  */
 void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 {
@@ -2621,8 +3198,15 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 	}
 }
 
-/*
- * battery enter ship mode by hotkey
+/**
+ * @brief Handles the hotkey-triggered battery ship mode operation.
+ *
+ * This function checks if the hotkey for entering battery ship mode is pressed.
+ * If the hotkey is not pressed, the function returns immediately.
+ * If the hotkey is pressed, it proceeds to set the battery ship mode step
+ * using the provided command.
+ *
+ * @param cmd The command value to set the battery ship mode step.
  */
 void HotkeyBatShipMode(UINT8 cmd)		// NEED TO CHECK
 {
@@ -2639,9 +3223,32 @@ void HotkeyBatShipMode(UINT8 cmd)		// NEED TO CHECK
 
 // Hook at 1 sec
 #ifdef HP_BAT_STORAGE_MODE
-/*
- * Battery Storage Mode Manager - enter storage mode condition
- * 1. command enter storage mode
+/**
+ * @brief Manages the battery storage mode transitions based on various system and battery conditions.
+ *
+ * This function checks several conditions to determine whether the system should enter battery storage mode.
+ * The conditions include:
+ *
+ * 1. **MFG Command Triggered Storage Mode:**
+ *    If the battery storage mode step is not stopped, and certain SMBus and battery status flags are set,
+ *    the system may enter storage mode via `BatStorageModeMethod()`.
+ *
+ * 2. **Critical RSOC Level Triggered Storage Mode:**
+ *    (Enabled if `HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE`)
+ *    If the battery's RSOC (Relative State of Charge) falls below a critical threshold while on DC power
+ *    and in a low-power state (S4/S5/DS5), the system will initiate storage mode after a short delay.
+ *    Also manages wake and enter times for S3/S0 states and may trigger a _HOT event or system wake-up if needed.
+ *
+ * 3. **Lid Close Triggered Auto Storage Mode:**
+ *    (Enabled if `HP_LID_BAT_STORAGE_MODE` is defined)
+ *    If the system is in S4/S5/DS5, the lid is closed, and other wake sources are disabled, the system will
+ *    enter storage mode after a specified period, provided the battery RSOC is above the critical threshold.
+ *
+ * The function uses various state and flag variables to track progress and ensure that storage mode is only
+ * entered under the correct circumstances. It also manages timers and flags for debounce and event signaling.
+ *
+ * @note This function relies on several global variables and macros for system and battery state, as well as
+ *       external functions such as `bRWSMBus()`, `Read_ACIN()`, `Read_LID()`, and event signaling routines.
  */
 void BatStorageModeManager(void)		// NEED TO CHECK
 {
@@ -2678,8 +3285,8 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	 * Condition-2: When battery RSOC lower than critical level, then need enter
 	 * storage mode.
 	 */
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin)
-			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
+	if (IS_MASK_CLEAR(u8PER_FLAG1, adapter_pin)
+			&& IS_MASK_SET(u8BAT1_MISC3,ba_valid)
 			&& (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 			&& (u8BAT1_RSOC <= (u8BAT_S3WAKE_CAP-1)))
@@ -2800,9 +3407,28 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 #endif	/* (HP_LID_BAT_STORAGE_MODE) */
 }
 
-/*
- * Battery Storage Service - process battery enter storage mode
+/**
+ * @brief Handles the battery storage mode process, including LED indication, logging,
+ *        and entering storage/ship mode based on battery state and external events.
  *
+ * This function manages the transitions and behaviors required to safely enter and maintain
+ * battery storage mode (or ship mode) for the system. It checks battery RSOC (Relative State of Charge),
+ * handles different entry points (factory, SCU, lid, or low battery), updates LED indicators,
+ * logs events, and disables interrupts and watchdogs as needed.
+ *
+ * The function enters an infinite loop to monitor for events that should interrupt storage mode,
+ * such as AC adapter insertion, power button press, or Type-C PD (Power Delivery) events.
+ * If such an event is detected, the external watchdog is triggered to reset the system.
+ *
+ * Key behaviors:
+ * - Checks battery RSOC to determine if storage mode can be entered.
+ * - Updates LED indicators and logs the entry/exit reasons.
+ * - Disables all interrupts and external watchdogs for safe mode entry.
+ * - Waits for a defined period or specific conditions before sending the storage mode command to the battery.
+ * - Continuously monitors for AC, power button, or PD events to potentially exit storage mode.
+ *
+ * @note This function does not return; it contains an infinite loop for monitoring exit conditions.
+ * @note Conditional compilation is used for different hardware configurations and features.
  */
 void BatStorageModeMethod(void)
 {
