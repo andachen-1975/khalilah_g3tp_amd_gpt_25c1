@@ -3285,8 +3285,8 @@ void BatStorageModeManager(void)		// NEED TO CHECK
 	 * Condition-2: When battery RSOC lower than critical level, then need enter
 	 * storage mode.
 	 */
-	if (IS_MASK_CLEAR(u8PER_FLAG1, adapter_pin)
-			&& IS_MASK_SET(u8BAT1_MISC3,ba_valid)
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin)
+			&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid)
 			&& (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
 			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 			&& (u8BAT1_RSOC <= (u8BAT_S3WAKE_CAP-1)))
