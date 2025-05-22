@@ -533,7 +533,7 @@ void Mirror_SwMirror(void)
 	S5_ON();
 	S55V_ON();
 	DelayXms(100);
-	//FLHCTRL3R = 0x08;
+	FLHCTRL3R = 0x08;
 	FSPI_3BYTE_Mode();
 	PWRLED1_PWM();
 	SET_MASK(ETWCTRL, EWDSCEN);

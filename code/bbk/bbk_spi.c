@@ -319,6 +319,28 @@ void OEM_BBKFLASH2 BBK_SPI_Write_256Bytes_common(void)
 #endif
 #endif
 
+//=============================================================================
+unsigned char OEM_BOOTBLOCK BBK_Read_FSPI_Data(unsigned char A2,unsigned char A1,unsigned char A0)
+{
+	ECINDAR3 = 0x00;
+	ECINDAR2 = A2;
+	ECINDAR1 = A1;
+	ECINDAR0 = A0;
+	return ECINDDR;
+}
+
+void OEM_BOOTBLOCK BBK_FSPI_3BYTE_Mode(void)
+{
+	CLEAR_MASK(FLHCTRL6R,FLHCTRL6R_FSPI26AMEN);    // b4@1081h = 0b [3Byte(24bit) Mode] 0b:Legacy 24-bit
+	BSRAM80=BBK_Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
+}
+
+void OEM_BOOTBLOCK BBK_FSPI_4BYTE_Mode(void)
+{
+	SET_MASK(FLHCTRL6R,FLHCTRL6R_FSPI26AMEN);      // b4@1081h = 1b [4Byte(32bit) Mode]
+	BSRAM80=BBK_Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
+}
+
 void OEM_BOOTBLOCK BBK_SwMirror(void)
 {
 #ifdef EC_51366_DW
@@ -331,8 +353,8 @@ void OEM_BOOTBLOCK BBK_SwMirror(void)
 	S5_ON();
 	S55V_ON();
 	BBK_DelayXms(100);
-	//FLHCTRL3R = 0x08;
-	FSPI_3BYTE_Mode();
+	FLHCTRL3R = 0x08;
+	BBK_FSPI_3BYTE_Mode();
 	PWRLED1_PWM();
 	SET_MASK(ETWCTRL, EWDSCEN);
 	/* External Timer Prescaler Select 1.024 KHz */
