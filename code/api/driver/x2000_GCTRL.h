@@ -348,5 +348,6 @@ enum _GCTRL_I2ECCTRLL_enum
 #define P1I2ECL  ECReg(EC_Register_Base_Address + 0x205A)
 
 #define SPCTRL8  ECReg(EC_Register_Base_Address + 0x2046)
+#define SCR0BAR  ECReg(EC_Register_Base_Address + 0x2047)
 
 #endif // } EC_Chip_IT513xx

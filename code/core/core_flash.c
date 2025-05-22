@@ -22,13 +22,18 @@ extern char __Flash_begin3;
 
 void Direct_Map_Core_Flash(void)
 {
+#ifndef Support_eRPMC
 #if DEF_DIRECT_MAPPING_CORE_FLASH_SECTION
 	CacheDma(0, GET_RAMCODE_START_ADDRESS, 1);
+#endif
 #endif
 }
 
 void Direct_Map_Core_Flash2(void)
 {
+#ifdef Support_eRPMC
+	SCR0BAR = 0x03;	//select scratch0 DLM to 0xC00
+#endif
 #if DEF_DIRECT_MAPPING_CORE_FLASH_SECTION
 	CacheDma(0, GET_RAMCODE_START_ADDRESS2, 1);
 #endif
@@ -36,8 +41,10 @@ void Direct_Map_Core_Flash2(void)
 
 void Direct_Map_Core_Flash3(void)
 {
+#ifndef Support_eRPMC
 #if DEF_DIRECT_MAPPING_CORE_FLASH_SECTION
 	CacheDma(0, GET_RAMCODE_START_ADDRESS3, 1);
+#endif
 #endif
 }
 
@@ -120,6 +127,9 @@ void ITE_Flash_Utility(void)
 {
 	DisableAllInterrupt();  /* Disable all interrupt */
 	ec_select_internal_spi();
+#ifndef EC_INDIRECT_FOLLOW
+	FSPI_3BYTE_Mode();
+#endif
 #if (EC_EXTWD_SUPPORT)
 	DisableExternalWDT();
 #endif
