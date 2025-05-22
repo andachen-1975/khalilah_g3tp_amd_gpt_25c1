@@ -83,7 +83,11 @@
 #ifdef SUP_25C1_PD_MSG_25W
 	#define ADP_PD_25W              0x03
 #else
-	#define ADP_PD_30W              0x03
+	#ifdef SUP_20W_PD_ADP
+		#define ADP_PD_20W              0x03
+	#else
+		#define ADP_PD_30W              0x03
+	#endif
 #endif
 #define ADP_PD_45W              0x04
 #define ADP_PD_65W              0x05
@@ -211,17 +215,24 @@ typedef struct BARREL_ID_DATA
 	#define PD_25W_L				24
 	#define PD_25W_H				43
 #else
-	#define PD_15W_L				6
-	#define PD_15W_H				16
-	#define PD_30W_L				17
-	#define PD_30W_H				43
+	#ifdef SUP_20W_PD_ADP
+		#define PD_15W_L				6
+		#define PD_15W_H				20
+		#define PD_20W_L				21
+		#define PD_20W_H				43
+	#else
+		#define PD_15W_L				6
+		#define PD_15W_H				16
+		#define PD_30W_L				17
+		#define PD_30W_H				43
+	#endif
 #endif
 #define PD_45W_L				44
 #define PD_45W_H				58
 #define PD_65W_L				59
 #define PD_65W_H				83
 #define PD_90W_L				84
-#define PD_90W_H				91
+#define PD_90W_H				93
 #define PD_100W_L				94
 #define PD_100W_H				101
 #define PD_140W_L				134

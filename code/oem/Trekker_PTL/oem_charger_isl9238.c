@@ -924,21 +924,34 @@ void ChargerMethod(void)		// NEED TO CHECK
 						// (PD Current*10*1.25)/2
 						//u16SBC_AC_Prochot = (u16PD_SysCurrent*1.25*10)/2; // PD Current * 1.25 (with 10m-ohm)
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-						RamDebug(u16PD_SysWatt);
-
-						if (u16PD_SysWatt >= (100*2))
+						if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (65*2)))
 						{
-							RamDebug(0xAA);
-							u16SBC_AC_Prochot = (u16PD_SysCurrent*ISL9238_AC_ProcHot_Ratio_100W*10)/2; // PD Current * 1.25 (with 10m-ohm)
+							u16SBC_AC_Prochot = 0x1F80;
+						}
+						else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+						{
+							u16SBC_AC_Prochot = 0x0880;
 						}
 						else
 						{
-							RamDebug(0xBB);
-							u16SBC_AC_Prochot = (u16PD_SysCurrent*ISL9238_AC_ProcHot_Ratio*10)/2; // PD Current * 1.25 (with 10m-ohm)
+							u16SBC_AC_Prochot = (u16PD_SysCurrent*ISL9238_AC_ProcHot_Ratio_100W*10)/2; // PD Current * 1.25 (with 10m-ohm)
 						}
 
 #else
-						u16SBC_AC_Prochot = (u16PD_SysCurrent*ISL9238_AC_ProcHot_Ratio*10)/2; // PD Current * 1.25 (with 10m-ohm)
+
+						if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (65*2)))
+						{
+							u16SBC_AC_Prochot = 0x1F80;
+						}
+						else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+						{
+							u16SBC_AC_Prochot = 0x0880;
+						}
+						else
+						{
+							u16SBC_AC_Prochot = (u16PD_SysCurrent*ISL9238_AC_ProcHot_Ratio*10)/2; // PD Current * 1.25 (with 10m-ohm)
+						}
+
 #endif
 					}
 				}
