@@ -35,6 +35,33 @@ void TxMsgEnableConfigSmartCharger(void)
  * The function of setting input current
  */
 
+/**
+ * @brief Sets the smart charger input current limits based on detected adapter type and wattage.
+ *
+ * This function determines the appropriate input current limits for the charger depending on the
+ * type and wattage of the connected barrel adapter. It uses the adapter identification and
+ * measured wattage to set current limits for different system states (e.g., boost on, boost off, S5).
+ *
+ * The calculation uses predefined ratios and voltage readings to ensure that the charging current
+ * does not exceed safe or supported levels for the detected adapter. Special handling is included
+ * for certain platforms and adapter wattages.
+ *
+ * Global variables used:
+ * - u8SUITABLE_ADAPTER_ID: Adapter type identifier.
+ * - u16Barrel_Watt: Measured adapter wattage.
+ * - u16Barrel_Volt: Measured adapter voltage.
+ * - u32AC_Limit_Boost_On: Output, current limit when boost is on.
+ * - u32ACLimit_BoostOff: Output, current limit when boost is off.
+ * - u32ACLimit_S5: Output, current limit in S5 state.
+ * - BOOST_INPUT_CURRENT_RATIO, BOOST_INPUT_CURRENT_RATIO_G3U: Calculation ratios.
+ *
+ * Adapter types handled:
+ * - 45W, 65W, 90W, 120W, 135W, 150W, 180W, 200W, 230W, 280W, 330W (and default)
+ *
+ * Special platform handling for 150W adapters.
+ *
+ * @note The function assumes all related macros and global variables are properly defined elsewhere.
+ */
 void SmartChargerInputCurrentSetting(void)
 {
 	UINT32  Barrel_Adapter_W;
@@ -286,8 +313,26 @@ void SmartChargerInputCurrentSetting(void)
 	}
 }
 
-/*
- * Set Barrel Adapter Over Current Protection
+/**
+ * @brief Sets the Over Current Protection (OCP) parameters for the barrel adapter.
+ *
+ * This function configures the OCP high limit, low limit, and OCP peak values based on the currently
+ * detected barrel adapter voltage, current, and wattage. It uses a lookup table `SmartAdapterTab` to
+ * match the adapter ID and retrieve corresponding parameters. The OCP values are calculated using
+ * the adapter's voltage, current, gain, and sense values. If the barrel adapter parameters are not
+ * valid, all OCP-related values are set to zero.
+ *
+ * Additionally, this function manages the AC icon status based on power flags and adapter status,
+ * and clears relevant status flags if the adapter is offline.
+ *
+ * Calculation formulae:
+ *   - V = u32PDAdp_Volt * 50 / 1000
+ *   - I = (u32PDAdp_Curr * 3 / 256) * (1000 / u32_current_sense) * (1 / u32_current_gain)
+ *   - W = V * I * 100 (unit: 10mW)
+ *   - OCP limits: ((u32PDAdp_Volt * temp_Adapter_C * 586) / (10 * u32_current_gain * u32_current_sense))
+ *
+ * @note This function depends on the global variables and structures such as SmartAdapterTab,
+ *       and several hardware-specific macros and functions.
  */
 void SetBarrelAdpOCP(void)
 {
@@ -424,19 +469,37 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 
 };
 
-
-/*
- * Write wData to battery charger
+/**
+ * @brief Writes data to the battery charger via SMBus.
+ *
+ * This function sends a write command to the battery charger using the SMBus protocol.
+ *
+ * @param bCmd   The command byte to send to the charger.
+ * @param wData  Pointer to the data to be written (as a UINT16 pointer).
+ *
+ * @return UINT8 Result of the SMBus write operation.
  */
 UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
 {
 	return bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, bCmd, (UINT8 *) wData, 0);
 }
 
-
-/*
- * Initialize battery charger in power-on-reset state
+/**
+ * @brief Initializes the charger configuration registers for the BQ24800 device.
+ *
+ * This function sets up various charger options, PROCHOT (processor hot) options,
+ * minimum system voltage, and discharge current by writing predefined settings
+ * to the corresponding charger registers.
+ *
  * The smbus center not workable, use direct smbus access in each step.
+ *
+ * The configuration steps include:
+ * - Setting charge option registers (OPTION0, OPTION1, OPTION2, OPTION3)
+ * - Setting PROCHOT option registers (PROCHOT0, PROCHOT1)
+ * - Setting the minimum system voltage register
+ * - Setting the discharge current register
+ *
+ * The function uses the write_bat_charger() helper to write each configuration value.
  */
 void InitCharger(void)
 {
@@ -470,10 +533,15 @@ void InitCharger(void)
 	write_bat_charger(SBC_C_DC_I, &u16SBC_DISCHG_I);
 }
 
-
-
-/*
- * The function of checking config smart charger time-out
+/**
+ * @brief Attempts to set the charger and manages retry logic.
+ *
+ * Increments the retry counter for setting the charger. If the retry count
+ * exceeds or equals the failure threshold (`SCStep_FailCounter`), sets the
+ * charger step to failure (`SCSTEP_FAIL`) and returns a timeout indicator.
+ *
+ * @return UINT8 Returns 0x01 if the retry count has reached the failure threshold (timeout),
+ *               otherwise returns 0x00.
  */
 UINT8 RetryToSetCharger(void)
 {
@@ -489,8 +557,13 @@ UINT8 RetryToSetCharger(void)
 	return (timeout);
 }
 
-/*
- * Setup charger state and clear access fail count
+/**
+ * @brief Sets the charger state to the specified value and resets the retry counter.
+ *
+ * This function updates the charger state by assigning the provided value to
+ * the internal state variable. It also resets the time-out (retry) counter to zero.
+ *
+ * @param nextChargerState The next state to set for the charger (UINT8).
  */
 void SetChargerState(UINT8 nextChargerState)
 {
@@ -499,8 +572,13 @@ void SetChargerState(UINT8 nextChargerState)
 	u8SBC_Retry_Count = 0x00;
 }
 
-/*
- * The function of start config smart charger
+/**
+ * @brief Enables the configuration process for the smart charger.
+ *
+ * This function initiates the configuration sequence for the smart charger.
+ * If UART debugging is enabled, it sends a debug message indicating the start
+ * of the configuration. It then sets the charger state to read the charger
+ * register and resets the smart battery charger re-write timer.
  */
 void EnableConfigSmartCharger(void)
 {
@@ -511,8 +589,16 @@ void EnableConfigSmartCharger(void)
 	u8SBC_ReWrTimer = 0x00;
 }
 
-/*
- * The function of disable charger
+/**
+ * @brief Disables the charger by resetting current and voltage settings.
+ *
+ * This function resets the charger current and voltage variables to zero,
+ * depending on whether NVDC charger support is enabled. It then calls
+ * EnableConfigSmartCharger() to apply the configuration changes.
+ *
+ * @note For NVDC support, only the current values are reset, as the voltage
+ *       cannot be set to zero. For other configurations, both current and
+ *       voltage are reset.
  */
 void DisableCharger(void)		// [CHECKED]
 {
@@ -532,6 +618,36 @@ void DisableCharger(void)		// [CHECKED]
 
 /*
  * The function of setting charger CC CV IC
+ */
+/**
+ * @brief Handles the smart charger state machine for BQ24800 charger IC.
+ *
+ * This function manages the charger operation by progressing through a series of states,
+ * each responsible for reading, writing, or verifying charger settings and options.
+ * The function uses a state machine approach, with each state performing specific tasks
+ * such as reading charger registers, configuring input current, charge voltage/current,
+ * charge options, PROCHOT options, and minimum system voltage, as well as handling
+ * hybrid power boost and battery learn mode.
+ *
+ * State Descriptions:
+ * - SCSTEP_CHG_RD_REG: Reads charger registers if not in ship mode and sets flags for SMBus operations.
+ * - SCSTEP_CHG_WR_REG: Writes charger configuration based on battery, adapter, and system status.
+ *   - Sets input current and charge options.
+ *   - Handles hybrid power boost enable/disable.
+ *   - Manages battery learn mode and charge inhibit.
+ *   - Configures IDCHG buffer and PROCHOT options based on adapter and battery type.
+ *   - Sets minimum system voltage based on battery configuration.
+ *   - Sets SMBus flags to trigger write operations.
+ * - SCSTEP_CHG_WR_REG_COMPLETE: Waits for write operations to complete, then advances state.
+ * - SCSTEP_CHG_RB_REG: Sets SMBus flags to read back and verify charger registers.
+ * - SCSTEP_CHG_RB_REG_COMPLETE: Waits for read-back operations to complete, then returns to idle.
+ * - SCSTEP_IDLE: Idle state, no operation.
+ * - SCSTEP_FAIL: Failure state, no operation.
+ *
+ * The function relies on various global variables and macros for status checks, flag management,
+ * and hardware-specific register settings.
+ *
+ * @note This function should be called periodically to advance the charger state machine.
  */
 void ChargerMethod(void)		// NEED TO CHECK
 {
@@ -835,6 +951,22 @@ void NVDC_Ctrl(void)		// [CHECKED]
 {
 }
 
+/**
+ * @brief Checks and manages the NVDC (Narrow Voltage Direct Charging) disable/enable state for the charger.
+ *
+ * This function monitors system and battery conditions to determine whether the charger should be disabled
+ * (enter NVDC mode) or re-enabled. It evaluates the adapter presence, battery relative state of charge (RSOC),
+ * battery discharge rate, and system power consumption to make decisions. The function ensures that the charger
+ * is disabled when battery is providing power (RSOC <= 20%, battery discharging with current <= -300mA)
+ * for a sustained period, and re-enables the charger when the average system power drops below a threshold.
+ *
+ * Internal counters are used to debounce enable/disable actions (minimum 5 cycles required).
+ * Charger configuration and state flags are updated accordingly.
+ *
+ * Dependencies:
+ * - Uses several global variables and macros for hardware and status management.
+ * - May call external functions such as bRWSMBus(), EnableConfigSmartCharger(), and SetChargerFlowState().
+ */
 void Check_NVDC_Disable_Charger(void)		// [CHECKED]
 {
 	UINT32  temp_Adapter_C;
