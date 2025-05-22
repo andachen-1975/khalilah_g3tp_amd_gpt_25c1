@@ -421,15 +421,23 @@ void RamProgram(UINT8 useport, UINT8 ESCD)
 	switch (ESCD)
 	{
 	case UpdateESCD :
+#ifndef Support_eRPMC
 		Direct_Map_Core_Flash2();
 		RamCode(1);
 		DisableCacheDma();
+#else
+		RamCode(1);
+#endif
 		break;
 
 	default:
+#ifndef Support_eRPMC
 		Direct_Map_Core_Flash2();
 		RamCode(0);
 		DisableCacheDma();
+#else
+		RamCode(0);
+#endif
 		break;
 	}
 }
