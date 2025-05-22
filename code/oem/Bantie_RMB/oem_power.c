@@ -595,7 +595,9 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 			/* DC Mode */
-			//USB_PWR_ON();					/* For TYPE-A Non USB Charge */
+#ifdef AMD_MODERN_STANDBY_S3
+			USB_PWR_ON();					/* For TYPE-A Non USB Charge */
+#else
 			USB_PWR_OFF();
 #if (EC_USB_CHARGER)
 
@@ -1735,8 +1737,8 @@ UINT8 S3_S0Variable(void)
 		}
 		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
 		{
-			simple_code(0x47, MAKE_EVENT);            // undefine key make code
-			simple_code(0x47, BREAK_EVENT);           // undefine key break code
+			simple_code(0x65, MAKE_EVENT);            // undefine key make code
+			simple_code(0x65, BREAK_EVENT);           // undefine key break code
 		}
 	}
 
@@ -1870,7 +1872,9 @@ void OEM_S0_SXCommVar(void)
 	LED_Driver = 0;
 #endif
 #if (HP_BLT_SUPPORT)
-	u8BAT1_ALERT_MSG = 0;
+	/* Keep battery changed notice flag for BIOS read.
+	 * Request BIOS to clear this flag after BIOS read */
+	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 }
