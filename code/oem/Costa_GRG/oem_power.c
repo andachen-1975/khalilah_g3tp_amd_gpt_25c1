@@ -1737,8 +1737,8 @@ UINT8 S3_S0Variable(void)
 		}
 		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
 		{
-			simple_code(0x47, MAKE_EVENT);            // undefine key make code
-			simple_code(0x47, BREAK_EVENT);           // undefine key break code
+			simple_code(0x65, MAKE_EVENT);            // undefine key make code
+			simple_code(0x65, BREAK_EVENT);           // undefine key break code
 		}
 	}
 
