@@ -4404,7 +4404,7 @@ void UnexpectedShutdown_wD(void)		// [CHECKED]
 
 
 /*
-#if (Support_HP_ALT_MODE && !(Support_PD_Charger))
+#if (HP_ALT_MODE_SUPPORT && !(Support_PD_Charger))
 void Enable_WakeFromG1(void)
 {
 	SET_MASK(WUESR12, BIT4);    // Write clear for WU116
