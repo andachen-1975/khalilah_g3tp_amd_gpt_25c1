@@ -292,9 +292,26 @@ void KeyboardEnable(void)
 
 
 /*
+ */
+/**
+ * @brief Retrieves the current AC adapter status.
+ *
+ * This function checks the status of the AC adapter or USB Type-C PD charger,
+ * depending on the configuration macros. It may also re-detect the adapter ID
+ * if enabled. The returned value indicates whether an AC or PD power source is
+ * currently detected.
+ *
  * Get AC Adapter Status
- * - Barrel Power Adapter - Adp_PowerSource@u8Barrel_Status3 = 1
- * - PD Power Adapter - PDData.Status3.Pd_PowerSource = 1
+ * - Status of Barrel Power Adapter - Adp_PowerSource@u8Barrel_Status3 = 1
+ * - Status of PD Power Adapter - PDData.Status3.Pd_PowerSource = 1
+ *
+ * @return UINT8 Returns 1 if an AC or PD power source is detected, 0 otherwise.
+ *
+ * @note The behavior of this function is influenced by the following macros:
+ *       - TYPEC_PD_CHARGER: Enables Type-C PD charger detection logic.
+ *       - EC_ADAPTER_RECHECK: Enables adapter ID re-detection.
+ *       - SUP_PD_PWR_SWITCH_DELAY: Adds debounce logic for power source switching.
+ *       - HP_NEW_ACIN_FLOW: Uses a new AC-in detection flow if enabled.
  */
 UINT8 GetAC_Status(void)
 {
@@ -353,8 +370,22 @@ UINT8 GetAC_Status(void)
 	return new_state;
 }
 
-/*
- * AC Adapter insert event
+/**
+ * @brief Handles the event when an AC adapter is plugged in.
+ *
+ * This function manages the system's response to the AC adapter being connected.
+ * It performs the following actions:
+ * - Reports AC adapter plug-in to exit deep sleep if the PCH power is on.
+ * - Enables AC present signal.
+ * - If the barrel port is disabled and PD port is enabled, triggers PD adapter protection.
+ * - Handles lid auto mode timers and pending events if enabled.
+ * - Checks battery RSOC for swelling issues if battery care support is enabled.
+ * - Configures AC-in related settings.
+ * - Supports auto power-on when the adapter is plugged in, with optional delay.
+ *   - In S5 state, checks conditions to trigger system power-on or S5 to S0 transition.
+ *
+ * Conditional compilation is used to include or exclude features such as lid auto mode,
+ * battery charger support, adapter-in auto power-on, and delayed auto power-on.
  */
 void AdapterIn(void)
 {
@@ -366,8 +397,7 @@ void AdapterIn(void)
 		ACPRESENT_ON();
 
 		if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-				&& (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PowerSource)
-					|| IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PowerSource)))
+				&& Is_Pd_Port_Enable())
 		{
 			HookPdAdapterInProtection();
 		}
@@ -415,8 +445,23 @@ void AdapterIn(void)
 #endif // (SUP_DELAY_ADP_AUTO_ON)
 #endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
 }
+
 #if (SUPPORT_ADAPTER_IN_AUTO_POWER_ON)	// 20240207 added for M1 EC(M1EC) function.
 #ifdef SUP_DELAY_ADP_AUTO_ON
+/**
+ * @brief Handles the delayed automatic power-on sequence.
+ *
+ * This function decrements the delay counter `u8DelayAutoPowerCnt` if it is non-zero.
+ * When the counter reaches zero, and if the system is in S5 state and a specific BRAM
+ * value is not set, it checks the power-on conditions:
+ *   - If the S5_ON signal is active, it triggers the PF_DNBSWON_ON() function.
+ *   - Otherwise, it checks if the adapter is too small and certain power flags are set/cleared.
+ *     - If the battery's relative state of charge is above the boot capacity and the battery is valid,
+ *       it triggers a transition from S5 to S0 state via Oem_TriggerS5S0().
+ *     - If not, it still triggers the S5 to S0 transition.
+ *
+ * This function is typically called periodically to manage delayed power-on behavior.
+ */
 void DelayAutoPowerOn(void)
 {
 	if (u8DelayAutoPowerCnt != 0)
@@ -451,10 +496,18 @@ void DelayAutoPowerOn(void)
 }
 #endif // (SUP_DELAY_ADP_AUTO_ON)
 #endif	// SUPPORT_ADAPTER_IN_AUTO_POWER_ON		// 20240207 added for M1 EC(M1EC) function.
-/*
- * AC Adapter remove event
- */
 
+/**
+ * @brief Handles the event when the AC adapter is unplugged.
+ *
+ * This function performs several actions when the AC adapter is removed:
+ * - If power switch debounce is enabled (SUP_PD_PWR_SWITCH_DELAY), it resets the debounce timer.
+ * - If lid auto mode is enabled (Lid_AutoMode), it clears the lid auto mode enable flag and resets the auto mode timers.
+ * - Checks if the system is in the S5 state (via Read_S5_ON()). If so:
+ *   - Turns off the AC present indicator (ACPRESENT_OFF).
+ *   - If the system is in the S0 state, calls HookAdapterOutProtection() to handle adapter removal protection logic.
+ * - Calls ConfigACOut() to configure the system for AC adapter removal.
+ */
 void AdapterOut(void)
 {
 #ifdef SUP_PD_PWR_SWITCH_DELAY
@@ -475,12 +528,6 @@ void AdapterOut(void)
 
 		if (SystemIsS0)
 		{
-			//			u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
-			//			SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
-			//			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
-			//			{
-			//				SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
-			//			}
 			HookAdapterOutProtection();
 		}
 	}
@@ -491,11 +538,27 @@ void AdapterOut(void)
 	ConfigACOut();
 }
 
-
-/*
- * AC Adapter power source type detection every 10ms
- */
 #if (TYPEC_PD_CHARGER)
+/**
+ * @brief Checks and manages the current power source (Barrel or PD Adapter) and handles power source switching logic.
+ *
+ * This function determines the active power source among available options (Barrel AC Adapter or PD Ports),
+ * applies debounce logic if enabled, and manages enabling/disabling of power sources based on priority and system status.
+ * It ensures safe switching between power sources, handles error conditions, and updates relevant status flags.
+ *
+ * Power source detection is performed by checking the status of the Barrel adapter and all PD ports.
+ * If the Barrel adapter has priority or sufficient wattage, it is enabled and PD ports are disabled.
+ * Otherwise, PD ports are enabled and the Barrel adapter is disabled.
+ * The function also handles special cases such as battery force discharge, PD firmware update, and debounce timing.
+ *
+ * Status and error flags are updated accordingly, and the function interacts with hardware control routines
+ * such as PD_SetPowerEnable, PD_SetPowerDisable, Barrel_enable, and Barrel_disable.
+ *
+ * Conditional compilation is used to support different PD controller types and features.
+ *
+ * @note This function relies on several global variables and macros for status tracking and hardware control.
+ * @note The function is empty if TYPEC_PD_CHARGER is not defined.
+ */
 void AdpSourceCheck(void)
 {
 	UINT8 u8_pd_port = 0;
@@ -789,16 +852,28 @@ void AdpSourceCheck(void)
 
 #endif	//#if (TYPEC_PD_CHARGER)
 
-/*
- * Get AC Power Adapter Status from ACIN GPIO
+/**
+ * @brief Retrieves the current AC input status.
+ *
+ * This function calls the Read_ACIN() function to obtain the status of the AC input.
+ * Get AC power source from ACOK of smart battery charger.
+ *
+ * @return UINT8 The status of the AC input as returned by Read_ACIN().
  */
 UINT8 GetACInStatus(void)
 {
 	return	Read_ACIN();
 }
 
-/*
- * Adapter in Quickly function
+/**
+ * @brief Handles the Adapter-In event for the QK platform.
+ *
+ * This function clears the NVDC_Disable_Charger mask from the u8Charger_Status variable,
+ * effectively enabling the charger. It also resets the NVDC discharge timer
+ * (u8NVDC_DisCharge_Time) to zero.
+ *
+ * Typically called when an adapter is plugged in, to ensure charging is enabled
+ * and discharge timing is reset.
  */
 void AdapterIn_QK(void)
 {
@@ -806,8 +881,15 @@ void AdapterIn_QK(void)
 	u8NVDC_DisCharge_Time = 0;
 }
 
-/*
- * Adapter out Quickly event
+/**
+ * @brief Clears the NVDC_Disable_Charger mask from the u8Charger_Status variable and resets the discharge timer.
+ *
+ * This function performs two main actions:
+ * 1. Calls the CLEAR_MASK macro to remove the NVDC_Disable_Charger flag from the u8Charger_Status variable,
+ *    effectively enabling the charger if it was previously disabled.
+ * 2. Resets the u8NVDC_DisCharge_Time variable to 0, which likely restarts or clears the discharge timer.
+ *
+ * This function is typically used to re-enable charging and reset any discharge timing logic.
  */
 void AdapterOut_QK(void)
 {
@@ -815,8 +897,20 @@ void AdapterOut_QK(void)
 	u8NVDC_DisCharge_Time = 0;
 }
 
-/*
- * Get Status of Power Button
+/**
+ * @brief Retrieves the current Power Switch (PSW) status.
+ *
+ * This function determines the status of the power switch by checking various hardware and software conditions.
+ * It handles debounce logic, lock timer, and checks for power button press events. Additionally, it supports
+ * conditional handling for Type-C Power Delivery (PD) alternate modes, depending on compile-time configuration.
+ *
+ * @note The function uses several compile-time flags:
+ *       - LOCK_PWRSW_DISCONNECT_MODE: Enables lock timer logic for the power switch.
+ *       - TYPEC_PD_SUPPORT, TYPEC_PD_TYPE, IFX_PD, RTK_PD, HP_ALT_MODE_SUPPORT: Enable Type-C PD alternate mode checks.
+ *
+ * @return UINT8
+ *         - 1 if the power switch is considered active/on.
+ *         - 0 if the power switch is considered inactive/off.
  */
 UINT8 GetPSWStatus(void)
 {
@@ -870,6 +964,16 @@ UINT8 GetPSWStatus(void)
 	return new_state;
 }
 
+/**
+ * @brief Checks if HDMI input is detected or active.
+ *
+ * This function determines whether an HDMI input is present or active based on several
+ * conditions, including the system's power delivery (PD) type, PD port status, alternate
+ * mode status, and device flags. It supports multiple PD controller types (TI_PD, CYPRESS_PD, RTK_PD)
+ * and checks for HDMI plug-in status and alternate mode (such as DisplayPort over USB-C).
+ *
+ * @return UINT8 Returns 1 if HDMI input is detected or active, otherwise returns 0.
+ */
 UINT8 Check_HDMI_IN(void)
 {
 	UINT8 i;
@@ -928,8 +1032,28 @@ UINT8 Check_HDMI_IN(void)
 	return 0;
 }
 
-/*
- * power button was pressed
+/**
+ * @brief Handles the event when the Power Switch (PSW) button is pressed.
+ *
+ * This function manages the system's response to a power button press event,
+ * including keyboard emulation, system wake-up, and power state transitions.
+ * It considers various system states (S0, S3, S5, DS5), battery and adapter
+ * conditions, and platform-specific features such as Type-C PD, HDMI, and
+ * battery safety mechanisms.
+ *
+ * Main operations:
+ * - Emulates keyboard power button press if in factory mode.
+ * - Handles CATERR detection if enabled.
+ * - Checks lid status, HDMI input, and Type-C PD power button status to determine
+ *   if the power button event should be processed.
+ * - Depending on the current system power state, initiates appropriate power-on
+ *   or wake-up sequences, including battery and adapter safety checks.
+ * - Manages quick web mode and platform-specific wake-up sources.
+ * - Handles special cases for battery ship mode and modern standby.
+ * - Sends debug messages if UART debug is enabled.
+ *
+ * Platform-specific features and macros are conditionally compiled based on
+ * configuration flags.
  */
 void PSWPressed(void)
 {
@@ -1132,8 +1256,23 @@ void PSWPressed(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * power button was released
+/**
+ * @brief Handles the release event of the Power Switch (PSW).
+ *
+ * This function is called when the power switch is released. It performs the following actions:
+ * - Resets the PSW timer counter if the BIOS command is not 0x5E.
+ * - If the system power state is not S5 to S0 transition, it triggers the power switch off function.
+ * - If HP_TWO_STEPS_RESET_TIMER is enabled:
+ *   - Clears the first reset timer flag.
+ *   - Resets the watchdog timer to its default value if it has changed, and logs the event for debugging.
+ * - If HP_PLN_SUPPORT is enabled:
+ *   - Sets the NVMe SSD to the appropriate power loss notification (PLN) mode for PSW release.
+ * - If UART_DEBUG is enabled:
+ *   - Sends a debug message indicating power button release.
+ * - If HP_PWRBTN_RESET_RTC is enabled:
+ *   - Checks and clears the two-step reset timer signature in BRAM.
+ *
+ * This function is typically used in embedded systems for power management and event handling.
  */
 void PSWReleased(void)
 {
@@ -1180,8 +1319,25 @@ void PSWReleased(void)
 #endif
 }
 
-/*
- * power button is overrid (Hold)
+/**
+ * @brief Handles the power switch (PSW) override logic and related power button events.
+ *
+ * This function manages the system's response when the power switch (PSW) is overridden,
+ * particularly handling cases where the lid is open, the power button has been pressed,
+ * and specific timer-based events occur. It supports various configurations such as
+ * Type-C Power Delivery (PD), HP alternate mode, and two-step reset timers.
+ *
+ * Main responsibilities:
+ * - Determines if the PSW override logic should execute based on event and BIOS command status.
+ * - Checks for power button assertions via hardware or PD alternate mode.
+ * - Handles timer countdown for power button hold duration and triggers system shutdown
+ *   or reset sequences when the timer expires.
+ * - Manages power button assertion/deassertion for PD ports when applicable.
+ * - Supports two-step reset mode, including timer-based state transitions and watchdog resets.
+ * - Integrates with platform-specific features like NVMe SSD PLN mode and hardware reset support.
+ *
+ * Conditional compilation is used extensively to support different hardware configurations
+ * and feature sets.
  */
 void PSWOverrided(void)
 {
@@ -1291,8 +1447,15 @@ void PSWOverrided(void)
 #endif
 }
 
-/*
- * Get status of battery #1
+/**
+ * @brief Retrieves the status of Battery 1.
+ *
+ * This function checks if the battery handshake process has finished.
+ * If the handshake is not finished (u8BSHP_WaitFinish != 0), it returns 0.
+ * If the handshake is finished, it reads the BAT1 input status using Read_BAT1_In().
+ * If Read_BAT1_In() returns true (non-zero), it returns 0; otherwise, it returns 1.
+ *
+ * @return UINT8 Returns 1 if BAT1 is present and handshake is finished, otherwise returns 0.
  */
 UINT8 GetBat1Status(void)
 {
@@ -1317,8 +1480,13 @@ UINT8 GetBat1Status(void)
 	return new_state;
 }
 
-/*
- * battery 1 in function
+
+/**
+ * @brief Handles the event when Battery 1 is inserted.
+ *
+ * This function performs necessary configuration and actions when Battery 1 is detected as inserted.
+ * If battery charger support is enabled (BAT_CHARGER_SUPPORT), it calls ConfigBATIn() to configure the battery input.
+ * If UART debugging is enabled (UART_DEBUG), it sends a debug message using TxMsg_Battery(1).
  */
 void Battery1In(void)
 {
@@ -1330,8 +1498,15 @@ void Battery1In(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * battery 1 out function
+/**
+ * @brief Handles the event when Battery 1 is removed or powered off.
+ *
+ * This function performs the following actions:
+ * - Optionally calls ConfigBATOut() if battery charger support is enabled.
+ * - Triggers a power management event in normal SCI mode.
+ * - Optionally sends a debug message about the battery status if UART debugging is enabled.
+ *
+ * Note: The macro WWAN_PWON_OFF() is commented out and not executed.
  */
 void Battery1Out(void)
 {
@@ -1345,8 +1520,17 @@ void Battery1Out(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * Get status of Lid
+/**
+ * @brief Retrieves the current status of the LID (cover) switch.
+ *
+ * This function checks if the system is in LID factory mode by evaluating the
+ * 'lid_factory_mode' bit in the 'u8SYS_MISC3' variable. If factory mode is set,
+ * it always reports the LID as open (returns 0x00). Otherwise, it reads and returns
+ * the actual LID status using the Read_LID() function.
+ *
+ * @return UINT8 The current LID status:
+ *         - 0x00: LID is open (or forced open in factory mode)
+ *         - Other values: Actual LID status as returned by Read_LID()
  */
 UINT8 GetLID_Status(void)
 {
@@ -1365,8 +1549,20 @@ UINT8 GetLID_Status(void)
 	return new_state;
 }
 
-/*
- * LID on, LID Close
+/**
+ * @brief Handles the quick lid close event.
+ *
+ * This function performs the necessary operations when the lid is closed quickly:
+ * - Resets the lid delay control timer for TS (Touch Screen).
+ * - Turns off the touch screen power.
+ * - Disables the touch screen enable flag.
+ * - Resets the lid delay control timer for TP (Touch Pad).
+ * - Disables the touch pad.
+ * - Marks that the disable scan code has already been sent.
+ * - Sets the flag indicating the keyboard is disabled due to lid close.
+ * - Logs the event for debugging purposes.
+ *
+ * Note: The call to generate a quick lid close event (ECQEvent) is commented out.
  */
 void LID_Close_Qk(void)
 {
@@ -1385,8 +1581,19 @@ void LID_Close_Qk(void)
 	//	ECQEvent(Q_QUICK_LID_CLOSE_EVENT, SCIMODE_NORMAL);
 }
 
-/*
- * Lid Close Event
+/**
+ * @brief Handles the actions required to close the LID (laptop lid).
+ *
+ * This function performs all necessary operations when the LID is closed, including:
+ * - Calling hardware-specific close routines.
+ * - Turning off various LEDs (Num Lock, Caps Lock, Touchpad, Function Lock, and optionally Keyboard Power LED).
+ * - If the system is in S0 (working) state:
+ *   - Sets event pending flags if ACPI OS is present.
+ *   - Queues a LID switch event for the EC (Embedded Controller).
+ *   - Sets the keyboard backlight off event due to LID closure.
+ *   - If AMD MS Wake Debug is enabled, checks for specific wake conditions and logs the wake-up reason.
+ *
+ * Conditional compilation is used to include or exclude features based on defined macros.
  */
 void LID_Close(void)
 {
@@ -1476,8 +1683,30 @@ void LID_Close(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * LID off, LID Open event
+/**
+ * @brief Handles the system actions required when the laptop lid is opened.
+ *
+ * This function performs a series of hardware and software actions when the lid is opened,
+ * including enabling/disabling LEDs (power, caps lock, num lock, FN lock, touchpad),
+ * synchronizing LED states with keyboard commands, enabling touchpad and touchscreen,
+ * managing wake events, and handling special cases for different power states (S0, S3, S4, S5).
+ *
+ * Key operations:
+ * - Opens LID control if not disabled.
+ * - Resets resume check flag.
+ * - If system is in S0 and not in factory LED test mode, updates LED states based on current data.
+ * - Handles FN lock LED state depending on action key mode and model.
+ * - Manages touchpad LED and enables touchpad wake if required.
+ * - For AMD Modern Standby, ensures touchpad is enabled after lid open.
+ * - If system is in S0, enables touchscreen and sets related flags/events.
+ * - If system is in S3 and not in quickweb mode, triggers wake events and enables LED dimming.
+ * - If system is not in S3, disables LED dimming and sets power LED GPIO.
+ * - Clears keyboard backlight off-by-lid event.
+ * - For HP models with auto wake, manages auto-resume from S4/S5 based on system flags and driver status.
+ * - Optionally sends debug messages over UART if enabled.
+ *
+ * @note This function is highly platform and configuration dependent, with many conditional
+ *       compilation options for different hardware models and features.
  */
 void LID_Open(void)
 {
@@ -1672,15 +1901,24 @@ void LID_Open(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * LID no change
+/**
+ * @brief Handles the LID_NC (Lid No Changed) event.
+ *
+ * This function is intended to be called when the lid is detected as no changed.
+ * Currently, the function is empty and serves as a placeholder for future implementation.
  */
 void LID_NC(void)
 {
 }
 
-/*
- * Get status of barrel
+/**
+ * @brief Retrieves the current status of the BARREL input.
+ *
+ * This function determines the BARREL input status based on compile-time configuration macros.
+ * Depending on the values of HP_NEW_ACIN_FLOW and TYPEC_PD_CHARGER, it calls either Read_Barrel_In()
+ * or Read_ACIN() to obtain the status.
+ *
+ * @return UINT8 The current status of the BARREL input.
  */
 UINT8 GetBARREL_Status(void)
 {
@@ -1693,12 +1931,20 @@ UINT8 GetBARREL_Status(void)
 #endif
 #else
 	new_state = Read_Barrel_In();
-#endif	/* (HP_NEW_ACIN_FLOW) */
+#endif	/* end of (HP_NEW_ACIN_FLOW) */
 	return new_state;
 }
 
-/*
- * The barrel adapter plug-in event
+/**
+ * @brief Handles the detection of a new AC input via the barrel connector.
+ *
+ * This function is called when a new AC input is detected. It sets the
+ * redetection flag for the adapter ID, resets the barrel detection timer,
+ * and clears the 'adapter ID unknown' flag in the power status register.
+ * If UART debugging is enabled, it also sends a debug message indicating
+ * the barrel event.
+ *
+ * @note This function is only compiled if HP_NEW_ACIN_FLOW is enabled.
  */
 #if (HP_NEW_ACIN_FLOW)
 void BarrelACIn(void)
@@ -1708,11 +1954,25 @@ void BarrelACIn(void)
 	CLEAR_MASK(u8POWER_FLAG1, adpid_unknown);
 #ifdef UART_DEBUG
 	TxMsg_Barrel(1);
-#endif /* UART_DEBUG */
+#endif /* end of (UART_DEBUG) */
 }
 
-/*
- * Detect Barrel Adapter Type from Barrel Adapter ID and set power budget.
+/**
+ * @brief Checks the Barrel adapter ID and updates related status and events.
+ *
+ * This function periodically checks the Barrel adapter's identification by reading
+ * the ADC value and processing the detection logic. If the adapter ID needs to be
+ * redetected (`u8Redetect_Adp_Id` is set), it increments a detection timer. If the
+ * timer exceeds 300 cycles, the adapter is marked as unknown, relevant status flags
+ * are set, and an event is triggered. Otherwise, every 50 cycles, the function attempts
+ * to detect the Barrel Smart ID. If a valid voltage is detected, it updates status flags,
+ * disables further redetection, and, if the detected wattage is sufficient, calls
+ * the `Adp150_IN()` function.
+ *
+ * Macros and flags are used to handle different adapter types and power sources,
+ * including conditional handling for Type-C PD chargers.
+ *
+ * Barrel Adapter Unit Definitions
  *  - Barrel Adapter u32Adp_Watt unit is 0.5W (W*2)
  *  - Barrel Adapter Voltage unit is 50mV (V*1000 /50)
  *  - Barrel Adapter Current unit is 10mA (W*1000 /19.0(V) /10)
@@ -1762,8 +2022,21 @@ void Barrel_ID_Check(void)
 	}
 }
 
-/*
- * Barrel Adapter Out Event
+/**
+ * @brief Handles the event when the barrel adapter is disconnected.
+ *
+ * This function resets the barrel adapter type and clears various status flags
+ * related to the barrel adapter, power source, and detection. It also resets
+ * detection timers and flags, and invokes protection mechanisms if the S5 state
+ * is detected. Optionally, it sends a debug message if UART debugging is enabled.
+ *
+ * Actions performed:
+ * - Resets barrel adapter type to default.
+ * - Clears status flags for power source, power enable, and port enable.
+ * - Resets redetection and detection time variables.
+ * - Clears event and power flags related to barrel adapter identification.
+ * - Invokes barrel out protection if S5 state is active.
+ * - Sends debug message if UART_DEBUG is defined.
  */
 void BarrelACOut(void)
 {
@@ -1786,6 +2059,23 @@ void BarrelACOut(void)
 #endif
 }
 #else
+/**
+ * @brief Handles the detection and processing of the Barrel AC input.
+ *
+ * This function reads the ADC value for the barrel adapter, determines the smart ID,
+ * and sets the adapter type if the detected type exceeds a certain threshold.
+ * It also manages status flags related to the barrel adapter's voltage and power source,
+ * and triggers additional processing if the detected wattage is above a specified value.
+ * Optionally, it can transmit debug information over UART if enabled.
+ *
+ * Steps performed:
+ * 1. Reads and scales the ADC value for the barrel adapter.
+ * 2. Determines the smart ID of the barrel adapter.
+ * 3. Sets the adapter type if the detected type is greater than ADP_330W_H.
+ * 4. If the barrel voltage is zero, clears the barrel-in event status to trigger redetection.
+ * 5. Otherwise, sets power source and enable status flags, and calls Adp150_IN() if wattage is high.
+ * 6. Optionally sends debug information via UART.
+ */
 void BarrelACIn(void)
 {
 	UINT8 Temp_AD_TYPE_ADC;
@@ -1819,8 +2109,16 @@ void BarrelACIn(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * Barrel Adapter plug-out event : clear barrel adapter flag
+/**
+ * @brief Handles the AC output event for the barrel adapter.
+ *
+ * This function resets the barrel adapter type, clears relevant status flags
+ * (power source, power enable, and port enable), and optionally sends a debug
+ * message over UART if debugging is enabled.
+ *
+ * Note:
+ * - The function may interact with hardware registers or status variables.
+ * - Some bypass mode handling code is present but commented out.
  */
 void BarrelACOut(void)
 {
@@ -1833,15 +2131,28 @@ void BarrelACOut(void)
 #endif /* UART_DEBUG */
 }
 
+/**
+ * @brief Checks the Barrel ID.
+ *
+ * This function is intended to perform validation or verification
+ * of the Barrel ID. The specific implementation details should
+ * be provided according to the system requirements.
+ *
+ * @note Currently, this function is not implemented.
+ */
 void Barrel_ID_Check(void)
 {
 }
 
 #endif /* (HP_NEW_ACIN_FLOW) */
 
-
-/*
- * Get plug status of Wireless LAN
+/**
+ * @brief Retrieves the current WLAN status.
+ *
+ * This function calls Read_WWAN_DET() to obtain the current status of the WLAN
+ * and returns the result as an unsigned 8-bit integer.
+ *
+ * @return UINT8 The current WLAN status.
  */
 UINT8 GetWLAN_Status(void)
 {
@@ -1850,8 +2161,14 @@ UINT8 GetWLAN_Status(void)
 	return	new_state;
 }
 
-/*
- * The WLAN plug-in function
+/**
+ * @brief Handles the WWAN (Wireless Wide Area Network) plug-in event.
+ *
+ * This function checks the current state of the WWAN plug-out flag in the device flags.
+ * - If the WWAN is not currently plugged out, it sets the WWAN plug-in flag and clears the plug-out flag.
+ * - If the WWAN is currently plugged out, it sets the WWAN re-plug-in flag and clears the plug-out flag.
+ *
+ * If UART debugging is enabled, it sends a debug message indicating a WWAN event.
  */
 void WWAN_IN_Func(void)
 {
@@ -1871,8 +2188,17 @@ void WWAN_IN_Func(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * The WLAN plug-out function
+/**
+ * @brief Handles the WWAN (Wireless Wide Area Network) plug-out event.
+ *
+ * This function sets and clears the relevant device flags to indicate
+ * that the WWAN module has been unplugged. It also optionally sends
+ * a debug message over UART if UART_DEBUG is enabled.
+ *
+ * Actions performed:
+ * - Sets the 'wwan_plugout' flag in u8DEVICE_FLAG2.
+ * - Clears the 'wwan_plugin' and 'wwan_Re_plugin' flags in u8DEVICE_FLAG2.
+ * - Sends a WWAN debug message if UART debugging is enabled.
  */
 void WWAN_OUT_Func(void)
 {
@@ -1881,11 +2207,16 @@ void WWAN_OUT_Func(void)
 	CLEAR_MASK(u8DEVICE_FLAG2,wwan_Re_plugin);
 #ifdef UART_DEBUG
 	TxMsg_WWAN(0);
-#endif /* UART_DEBUG */
+#endif /* end of (UART_DEBUG) */
 }
 
-/*
- * Get connect status of HDMI/DP Monitor
+/**
+ * @brief Retrieves the current HDMI status.
+ *
+ * This function calls Read_HDMI_In() to obtain the current state of the HDMI input
+ * and returns the result as an unsigned 8-bit integer.
+ *
+ * @return UINT8 The current HDMI status.
  */
 UINT8 GetHDMI_Status(void)
 {
@@ -1894,8 +2225,15 @@ UINT8 GetHDMI_Status(void)
 	return new_state;
 }
 
-/*
- * HDMI/DP plug-in event
+/**
+ * @brief Handles the DisplayPort (DP) input event.
+ *
+ * This function sets the HDMI plug-in flag in the device status and,
+ * if UART debugging is enabled, sends a debug message indicating a DP event.
+ *
+ * Actions performed:
+ * - Sets the `hdmi_plug_in` bit in the `u8DEVICE_FLAG1` variable.
+ * - If `UART_DEBUG` is defined, calls `TxMsg_Dp(1)` to transmit a debug message.
  */
 void DP_IN_Func(void)
 {
@@ -1905,8 +2243,16 @@ void DP_IN_Func(void)
 #endif /* UART_DEBUG */
 }
 
-/*
- * HDMI/DP plug-out event
+/**
+ * @brief Handles DisplayPort (DP) output events.
+ *
+ * This function clears the HDMI plug-in flag from the device status,
+ * indicating that the HDMI connection status has changed or been reset.
+ * If UART debugging is enabled, it also sends a debug message related to DP output.
+ *
+ * Actions performed:
+ * - Clears the 'hdmi_plug_in' flag in 'u8DEVICE_FLAG1'.
+ * - If UART_DEBUG is defined, transmits a DP debug message with parameter 0.
  */
 void DP_OUT_Func(void)
 {
@@ -1918,9 +2264,21 @@ void DP_OUT_Func(void)
 
 #ifdef AcDc_AutoMode
 
-/*
- * Run Lid auto test mode routine
- * In ACPI and S0 with 10 min, send Q8A with lid status to notify system
+/**
+ * @brief Manages the ACDC auto mode state machine.
+ *
+ * This function handles the automatic switching between ON and OFF states
+ * for ACDC auto mode based on a set of conditions and timers.
+ *
+ * The function performs the following logic:
+ * - Checks if the ACDC auto mode is enabled and if the system is in the correct OS state (S0).
+ * - If in auto mode state (`acdc_auto_state` set), it increments the off timer.
+ *   When the off timer reaches the threshold (`T_ACDC_AUTO_OFF`), it resets timers and exits auto mode.
+ * - If not in auto mode state, it increments the on timer.
+ *   When the on timer reaches the threshold (`T_ACDC_AUTO_ON`), it resets timers, enters auto mode, and increments a run counter.
+ *
+ * Run AC/DC auto test mode routine
+ * In ACPI and S0 with 10 min, send Q20 with AC status to notify system
  * enter sleep mode.
  * In ACPI and MS mode, send power button to notify system turn on from M.S
  * The EC will enter sleep mode in Lid auto test mode
@@ -1968,6 +2326,31 @@ void AcDcAutoModeManager(void)
 #endif	/* end of AcDc_AutoMode */
 
 #ifdef Lid_AutoMode
+/**
+ * @brief Manages the automatic mode for the lid based on system and event status.
+ *
+ * This function checks the status of lid auto mode enable flag and manages the
+ * lid auto mode state transitions. It uses timers to debounce or delay the
+ * state changes for turning the lid auto mode on or off.
+ *
+ * Operation:
+ * - If lid auto mode is not enabled (`lid_auto_mode_en` not set in `u8EVENT_PENDING`), the function returns immediately.
+ * - If the keyboard LED event (`CS_Leave_LED` in `u8KBLed_Event`) is set and lid auto state is active (`lid_auto_state` in `u8AutoMode_Status`):
+ *   - Increments the off timer (`u16AutoMode_OffTimer`) until it reaches the threshold (`T_LID_AUTO_OFF`).
+ *   - Once the threshold is reached, resets both on and off timers, and clears the lid auto state.
+ * - Else, if the system is in S0 state (`SystemIsS0`), ACPI OS is present (`acpi_os` in `u8SYS_MISC1`), and lid auto state is inactive:
+ *   - Increments the on timer (`u16AutoMode_OnTimer`) until it reaches the threshold (`T_LID_AUTO_ON`).
+ *   - Once the threshold is reached, resets both timers, sets the lid auto state, and increments the auto mode run counter (`u8AutoMode_Run`).
+ *
+ * Run Lid auto test mode routine
+ * In ACPI and S0 with 10 min, send Q8A with Lid status to notify system
+ * enter sleep mode.
+ * In ACPI and MS mode, send power button to notify system turn on from M.S
+ * The EC will enter sleep mode in Lid auto test mode
+ *
+ * Note:
+ * - The function relies on several global variables and macros for state management and bit manipulation.
+ */
 void LidAutoModeManager(void)
 {
 	if (IS_MASK_CLEAR(u8EVENT_PENDING,lid_auto_mode_en))
@@ -2033,11 +2416,22 @@ const struct _EvtTask EvtTaskTBL[] =
 	//[*REG]			,[Flag] 		,[Cunter]					,[Press Time]		,[Release_Time] 	,[read_status]		,[press]		,[release]		,[nochange]
 };
 
-/*
- * EventManager function
+/**
+ * @brief Handles the event state changes for a specified device, including debouncing logic.
  *
- * Note :
- *  If want to call the function of status not change, please set nochange_func = 1
+ * This function manages the state transitions (press, release, no change) of a peripheral device,
+ * applying debounce timing to filter out spurious changes. It reads the current status of the device,
+ * compares it with the previous state, and updates the state accordingly. Special handling is included
+ * for certain devices (e.g., power button with SUPER_KB_SUPPORT), and debug hooks are present for event tracing.
+ *
+ * @param device_id The index of the device in the event task table to process.
+ *
+ * Operation details:
+ * - Reads the current device status and compares it to the previous state.
+ * - If a change is detected, initializes or decrements the debounce counter.
+ * - On debounce completion, updates the device state and invokes the appropriate event handler (press/release).
+ * - If no change is detected, resets the debounce counter and calls the no-change handler.
+ * - Contains conditional compilation for special device handling and debugging.
  */
 void EventManager(UINT8 device_id)
 {
