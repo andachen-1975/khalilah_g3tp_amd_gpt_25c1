@@ -306,13 +306,77 @@ void SetCPUPLxSetting(void)
 		   )
 		{
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-			PowerLimit1TDP = (45 * 8);
-			PowerLimit2Max = (56 * 8);
-			PowerLimit4Max = (84 * 8);
+
+			if (u8BAT1_RSOC < 20)
+			{
+				PowerLimit1TDP = (((u16PD_SysWatt/2) - 5) * 8);
+				PowerLimit2Max = PowerLimit1TDP;
+				PowerLimit4Max = PowerLimit1TDP;
+			}
+			else if (u8BAT1_RSOC > 30)
+			{
+				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
+				{
+					PowerLimit1TDP = (50 * 8);
+					PowerLimit2Max = (63 * 8);
+					PowerLimit4Max = (94 * 8);
+				}
+				else if ((u32Adp_Watt >= (46*2)) && (u32Adp_Watt <= (65*2)))
+				{
+					PowerLimit1TDP = (55 * 8);
+					PowerLimit2Max = (68 * 8);
+					PowerLimit4Max = (102 * 8);
+				}
+				else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+				{
+					PowerLimit1TDP = (60 * 8);
+					PowerLimit2Max = (75 * 8);
+					PowerLimit4Max = (112 * 8);
+				}
+				else if (u32Adp_Watt >= (100*2))
+				{
+					PowerLimit1TDP = (45 * 8);
+					PowerLimit2Max = (56 * 8);
+					PowerLimit4Max = (84 * 8);
+				}
+			}
+
 #else
-			PowerLimit1TDP = (65 * 8);
-			PowerLimit2Max = (80 * 8);
-			PowerLimit4Max = (238 * 8);
+
+			if (u8BAT1_RSOC < 20)
+			{
+				PowerLimit1TDP = (((u16PD_SysWatt/2) - 5) * 8);
+				PowerLimit2Max = PowerLimit1TDP;
+				PowerLimit4Max = PowerLimit1TDP;
+			}
+			else if (u8BAT1_RSOC > 30)
+			{
+				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
+				{
+					PowerLimit1TDP = (50 * 8);
+					PowerLimit2Max = (63 * 8);
+					PowerLimit4Max = (94 * 8);
+				}
+				else if ((u32Adp_Watt >= (46*2)) && (u32Adp_Watt <= (65*2)))
+				{
+					PowerLimit1TDP = (55 * 8);
+					PowerLimit2Max = (68 * 8);
+					PowerLimit4Max = (102 * 8);
+				}
+				else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+				{
+					PowerLimit1TDP = (60 * 8);
+					PowerLimit2Max = (75 * 8);
+					PowerLimit4Max = (112 * 8);
+				}
+				else if (u32Adp_Watt >= (100*2))
+				{
+					PowerLimit1TDP = (65 * 8);
+					PowerLimit2Max = (80 * 8);
+					PowerLimit4Max = (238 * 8);
+				}
+			}
+
 #endif
 			/*
 						if (u16BAT1_DCAP <= 4550)

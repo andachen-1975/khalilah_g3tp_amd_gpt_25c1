@@ -289,8 +289,13 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 						break;
 
 					case System_100W:
+#ifdef SUP_20W_PD_ADP
+						u16PD_WattNotChgLimit  = (20*2);
+						u16PD_WattSlowChgLimit = (100*2);
+#else
 						u16PD_WattNotChgLimit  = (45*2);
 						u16PD_WattSlowChgLimit = (100*2);
+#endif
 						break;
 
 					case System_90W:
@@ -6006,7 +6011,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 #ifdef RTK_VOLT_LIMIT
 				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
 #else
+#ifdef SUP_20W_PD_ADP
+				if (u32Adp_Watt >= (20*2))
+#else
 				if (u32Adp_Watt >= (45*2))
+#endif
 #endif
 				{
 #if 1

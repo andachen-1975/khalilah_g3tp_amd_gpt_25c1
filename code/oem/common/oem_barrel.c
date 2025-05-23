@@ -52,7 +52,11 @@ const pPD_ID_DATA WATT_PD_ID_TBL[] =
 #ifdef SUP_25C1_PD_MSG_25W
 	/*03*/	{	PD_25W_L,		PD_25W_H,		ADP_PD_25W,			},
 #else
+#ifdef SUP_20W_PD_ADP
+	/*03*/	{	PD_20W_L,		PD_20W_H,		ADP_PD_20W,			},
+#else
 	/*03*/	{	PD_30W_L,		PD_30W_H,		ADP_PD_30W,			},
+#endif
 #endif
 	/*04*/	{	PD_45W_L,		PD_45W_H,		ADP_PD_45W,			},
 	/*05*/	{	PD_65W_L,		PD_65W_H,		ADP_PD_65W,			},
@@ -1082,7 +1086,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				case (System_90W):
 				case (System_100W):
+#ifdef SUP_20W_PD_ADP
+					if (u16PD_SysWatt >= (20*2))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
