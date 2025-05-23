@@ -920,5 +920,72 @@ void GpuClearDplxSetting(void)
 	u8WMI_NV_PL4 = 0;
 #endif
 }
+
+/**
+ * @brief Checks and updates the GC6 status handshake between BIOS and EC.
+ *
+ * This function manages the GC6 power state transition handshake by monitoring
+ * and updating the status flags in u8SYS_MISC3 and u8SMBus3_Flag1. It handles
+ * BIOS requests to enter or leave GC6 state and sets or clears the GC6
+ * acknowledgment (nv_gc6_ack) accordingly, depending on the readiness of the EC
+ * and the polling status of the GPU.
+ *
+ * - If BIOS requests to enter GC6 and EC is ready, sets the GC6 ack flag.
+ * - If BIOS requests to leave GC6 and EC is ready, clears the GC6 ack flag.
+ * - If GPU polling is active, the transition is deferred.
+ *
+ * Flags involved:
+ *   - nv_gc6_request: BIOS request for GC6 state.
+ *   - nv_gc6_ack: EC acknowledgment of GC6 state.
+ *   - F_Poll_GPU: Indicates GPU polling activity.
+ */
+void Check_GC6_Status(void)
+{
+	if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_request))
+	{
+		/* BIOS request into GC6 status!! */
+		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
+		{
+			/* EC ready into GC6 status!! */
+			;
+		}
+		else
+		{
+			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
+			{
+				/* EC not ready into GC6 */
+				;
+			}
+			else
+			{
+				/* EC ready into GC6 */
+				SET_MASK(u8SYS_MISC3,nv_gc6_ack);
+			}
+		}
+	}
+	else
+	{
+		/* BIOS request leave GC6 status!! */
+		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
+		{
+			/* EC in GC6 status!! */
+			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
+			{
+				/* EC not ready leave GC6 */
+			}
+			else
+			{
+				/* EC ready leave GC6 */
+				CLEAR_MASK(u8SYS_MISC3,nv_gc6_ack);
+			}
+		}
+		else
+		{
+			/* EC ready leave GC6 status!! */
+			;
+		}
+	}
+}
+
 /*-----------------------------------------------------------------------------
  * End */

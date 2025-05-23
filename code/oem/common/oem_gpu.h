@@ -86,4 +86,7 @@ extern void GpuClearDplxSetting(void);
 	extern void Hook_F0_DDS_STA(void);
 	extern void Hook_B8_DDS_PWM(void);
 #endif
+
+extern void Check_GC6_Status(void);
+
 #endif

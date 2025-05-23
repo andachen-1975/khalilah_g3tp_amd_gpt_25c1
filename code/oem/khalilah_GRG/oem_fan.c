@@ -217,8 +217,14 @@ void TxMsg_Fan2_RPM(UINT16 Value)		// [CHECKED]
 }
 #endif
 
-/*
- * Ajust the PWM output of Fan1 value according to the argument fan_pwm
+/**
+ * @brief Sets the PWM value for Fan 1.
+ *
+ * This function assigns the specified PWM value to both the internal variable
+ * `u8Fan1_Value` and the hardware-related variable `PWM_Fan1Value`, effectively
+ * updating the speed control for Fan 1.
+ *
+ * @param fan_pwm The PWM value to set for Fan 1 (range: 0-255).
  */
 void SetFan1Value(UINT8 fan_pwm)		// [CHECKED]
 {
@@ -226,8 +232,13 @@ void SetFan1Value(UINT8 fan_pwm)		// [CHECKED]
 	PWM_Fan1Value = fan_pwm;
 }
 
-/*
- * Ajust the PWM output of Fan2 value according to the argument fan_pwm
+/**
+ * @brief Sets the PWM value for Fan 2.
+ *
+ * This function assigns the specified PWM value to both the internal variable
+ * `u8Fan2_Value` and the hardware control variable `PWM_Fan2Value` for Fan 2.
+ *
+ * @param fan_pwm The PWM value to set for Fan 2 (range: 0-255).
  */
 void SetFan2Value(UINT8 fan_pwm)		// [CHECKED]
 {
@@ -235,8 +246,14 @@ void SetFan2Value(UINT8 fan_pwm)		// [CHECKED]
 	PWM_Fan2Value = fan_pwm;
 }
 
-/*
- * Setup Fan speed to backward support application and bios
+/**
+ * @brief Sets the speed of Fan 1.
+ *
+ * This function updates the global variables related to Fan 1's RPM (Revolutions Per Minute)
+ * by assigning the provided speed value. It also splits the 16-bit speed value into
+ * low and high 8-bit parts for further processing or hardware interfacing.
+ *
+ * @param fan1_speed The desired speed for Fan 1, represented as a 16-bit unsigned integer.
  */
 void SetFan1Speed(UINT16 fan1_speed)		// [CHECKED]
 {
@@ -245,8 +262,13 @@ void SetFan1Speed(UINT16 fan1_speed)		// [CHECKED]
 	u8Fan1RPM_H = (UINT8)(fan1_speed >> 8);
 }
 
-/*
- * Setup Fan2 speed to backward support application and bios
+/**
+ * @brief Sets the speed of Fan 2.
+ *
+ * This function updates the global variables related to Fan 2's speed and its
+ * corresponding low and high byte values.
+ *
+ * @param fan2_speed The desired speed of Fan 2, represented as a 16-bit unsigned integer (UINT16).
  */
 void SetFan2Speed(UINT16 fan2_speed)		// [CHECKED]
 {
@@ -256,21 +278,31 @@ void SetFan2Speed(UINT16 fan2_speed)		// [CHECKED]
 }
 
 #if (FAN_NOISE_SIGNAL_SUPPORT)
-/*
+/**
+ * @brief Initializes variables related to fan noise signal processing.
  *
+ * This function resets or initializes the relevant variables used for
+ * fan noise signal calculations, such as expected speed time and last
+ * expected speed. Some variables are commented out and not currently
+ * initialized.
  */
 void FanNoiseSignal_Init(void)
 {
-	//u8FanLevel_Last = 0xFF;
-	//u8Fan1_ImpactScore = 0xFF;
-	//u8Fan1_ImpactScore_Last = 0xFF;
 	u8Fan1_ExpSpeed_Time = 0;
-	//u16Fan1_ExpSpeed = 0;
 	u16Fan1_ExpSpeed_Last = 0;
 }
 
-/*
+/**
+ * @brief Handles the fan noise signal event.
  *
+ * This function checks if the fan speed has been stable for a specified duration
+ * and if certain system conditions are met (such as system power state and ACPI/host flags).
+ * When these conditions are satisfied, it records the current target fan RPM,
+ * sends a Q-event to notify the BIOS that the fan speed is stable, and resets the timer.
+ *
+ * Platform-specific conditions are applied based on the PLATFORM_ID macro.
+ *
+ * Note: The impact score calculation is currently commented out.
  */
 void FanNoiseSignal_Handler(void)
 {
@@ -287,39 +319,34 @@ void FanNoiseSignal_Handler(void)
 			&& (u8HOST_CS_FLAG == 0))
 #endif
 	{
-		//		if (u16Target_RPM1 == 0)
-		//		{
-		//			u8Fan1_ImpactScore = 0xFF;
-		//		}
-		//		else if (u16Target_RPM1 <= 2700)
-		//		{
-		//			u8Fan1_ImpactScore = 0x00;
-		//		}
-		//		else if (u16Target_RPM1 <= 3300)
-		//		{
-		//			u8Fan1_ImpactScore = 0x01;
-		//		}
-		//		else if (u16Target_RPM1 <= 3900)
-		//		{
-		//			u8Fan1_ImpactScore = 0x02;
-		//		}
-		//		else
-		//		{
-		//			u8Fan1_ImpactScore = 0x03;
-		//		}
 		/* EC send Q-event to notify BIOS when fan speed stable
 		 * BIOS will base on fan speed to
 		 */
 		u16Fan1_ExpSpeed_Last = u16Target_RPM1;
-		//		u8Fan1_ImpactScore_Last = u8Fan1_ImpactScore;
 		ECQEvent(Q_FAN_NOISE_SIGNAL, SCIMODE_NORMAL);
 		u8Fan1_ExpSpeed_Time = 0xFF;
 	}
 }
 #endif
 
-/*
- * The function to decide Fan1 rpm according to the Fan_level of thermal table
+/**
+ * @brief Manages the thermal control logic for Fan 1 based on CPU and sensor temperatures.
+ *
+ * This function determines the appropriate fan level and target RPM for Fan 1 (and Fan 2)
+ * by evaluating the current CPU temperature, optional debug or diagnostic temperatures,
+ * and the temperature from either an IR sensor or a thermistor. It uses a thermal table
+ * to decide when to increase or decrease the fan level, and sets the fan RPM accordingly.
+ *
+ * The function performs the following steps:
+ * 1. Retrieves the current CPU temperature, with overrides for debug or diagnostic values if present.
+ * 2. Selects the sensor temperature source (IR sensor or thermistor) based on configuration.
+ * 3. Determines whether to increase or decrease the fan level by comparing temperatures
+ *    against thresholds defined in the thermal table.
+ * 4. Handles exception levels for special fan control cases.
+ * 5. Sets the target RPM for Fan 1 (and Fan 2) based on the determined fan level and system state.
+ *
+ * @note The function relies on several global variables and configuration macros, such as
+ *       IR_SENSOR_SUPPORT, as well as external thermal tables and sensor readings.
  */
 void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 {
@@ -446,8 +473,23 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	}
 }
 
-/*
- * The function to decide Fan2 rpm according to the Fan_level of thermal table
+/**
+ * @brief Manages the thermal control logic for Fan 2 based on GPU and sensor temperatures.
+ *
+ * This function determines the appropriate fan level and target RPM for Fan 2 by evaluating
+ * the current GPU temperature, debug temperature, diagnostic values, and sensor readings
+ * (either from an IR sensor or a thermistor, depending on configuration). It uses a thermal
+ * table to decide when to increase or decrease the fan level, and sets the target RPMs for
+ * both Fan 1 and Fan 2 accordingly.
+ *
+ * The logic includes:
+ * - Selecting the temperature source for Fan 2 (GPU, debug, or diagnostic).
+ * - Selecting the sensor temperature (IR sensor or thermistor).
+ * - Determining if the fan level should be increased or decreased based on threshold values.
+ * - Handling exception levels for rapid fan escalation.
+ * - Setting the target RPMs for both fans based on the current fan level and system state.
+ *
+ * @note The function supports optional IR sensor input, controlled by the `IR_SENSOR_SUPPORT` macro.
  */
 void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 {
@@ -569,8 +611,25 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	}
 }
 
-/*
- * For 1st fan contorl
+/**
+ * @brief Controls the main operation of Fan 1 based on CPU and VGA RPM requirements.
+ *
+ * This function determines the target RPM for Fan 1 by selecting the higher value between
+ * the CPU and VGA RPM tables. It then adjusts the fan speed accordingly by increasing or
+ * decreasing the fan value to reach the target RPM. Special handling is included for
+ * systems in Connected Standby (CS) mode, where the fan is turned off. Additional logic
+ * is present if FAN_NOISE_SIGNAL_SUPPORT is enabled, allowing for tolerance in RPM
+ * adjustments and tracking of expected speed time.
+ *
+ * @note
+ * - If the system is in Connected Standby mode (when HP_CONNECTEDSTANDBY is defined),
+ *   the fan is turned off and the function returns immediately.
+ * - The fan speed is increased or decreased based on the difference between the current
+ *   speed and the target RPM, within an acceptable range (RPMACC) if FAN_NOISE_SIGNAL_SUPPORT
+ *   is enabled.
+ * - The function ensures the fan value stays within defined minimum and maximum limits.
+ * - When FAN_NOISE_SIGNAL_SUPPORT is enabled, the expected speed time counter is managed
+ *   to track how long the fan speed remains within the acceptable range.
  */
 
 void Fan1MainControl(void)		// [CHECKED]
@@ -636,10 +695,20 @@ void Fan1MainControl(void)		// [CHECKED]
 #endif
 }
 
-/*
- * For 2nd fan contorl
+/**
+ * @brief Controls the speed of Fan 2 based on CPU and VGA RPM tables.
+ *
+ * This function determines the target RPM for Fan 2 by selecting the higher value
+ * between the CPU and VGA RPM lookup tables, then multiplies it by 100 to get the
+ * target RPM. It adjusts the fan speed by incrementing or decrementing the fan
+ * value within allowed limits, depending on whether the current speed is below or
+ * above the target. If the system is in Connected Standby mode (when
+ * HP_CONNECTEDSTANDBY is defined and either u8HOST_CS_FLAG or u8CS_INTERNAL_FLAG is set),
+ * the fan is turned off.
+ *
+ * @note The function ensures the fan value stays within the minimum and maximum
+ * allowed values, and handles fan initialization when the fan speed is zero.
  */
-
 void Fan2MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
@@ -680,8 +749,27 @@ void Fan2MainControl(void)		// [CHECKED]
 	}
 }
 
-/*
- * Init. thermal table 1
+/**
+ * @brief Initializes the thermal table and fan control parameters.
+ *
+ * This function sets up the thermal management parameters and fan speed tables
+ * based on the system configuration, such as whether the HP Gaming Model is enabled
+ * or not. It configures maximum fan speeds, temperature thresholds, and populates
+ * the fan control tables with appropriate values for each thermal level.
+ *
+ * - If the HP_GAMING_MODEL is enabled and either FAN_FORCE_FULL_SPEED_EN or FAN_FORCE_MAX_SPEED_EN
+ *   is set, the function loads the full speed thermal table (ThermalTable1_FullSpeed) and sets
+ *   related fan/thermal variables for maximum cooling performance.
+ * - Otherwise, it loads the default thermal table (ThermalTable1_ARL_H_GN21) and sets fan/thermal
+ *   variables accordingly.
+ * - For each entry in the selected thermal table, the function updates the corresponding
+ *   asthermalVarsTable01 structure with on/off thresholds and target RPMs.
+ * - If IR_SENSOR_SUPPORT is enabled and the thermal ID indicates use of an IR sensor, the function
+ *   uses IR-specific thresholds; otherwise, it uses NTC (thermistor) thresholds.
+ * - Sets platform-level flags such as dual fan activation where appropriate.
+ *
+ * Global variables affected include fan speed limits, temperature thresholds, and
+ * the asthermalVarsTable01 control structures.
  */
 
 void InitThermalTable1(void)
@@ -910,8 +998,12 @@ void InitThermalTable2(void)
 	}
 }
 
-/*
- * Fan full on control
+/**
+ * @brief Turns Fan 1 to full power and sets the full-on timer.
+ *
+ * This function sets Fan 1 to its maximum value by calling SetFan1Value
+ * with u8Fan_Max_Value, and initializes the full-on time counter
+ * (u8Fan1_FullOn_Time) to FullOnCounter.
  */
 void Fan1FullOn(void)		// [CHECKED]
 {
@@ -919,14 +1011,25 @@ void Fan1FullOn(void)		// [CHECKED]
 	u8Fan1_FullOn_Time = FullOnCounter;
 }
 
+/**
+ * @brief Turns Fan 2 to full power and resets the full-on timer.
+ *
+ * This function sets Fan 2 to its maximum value by calling SetFan2Value with
+ * u8Fan_Max_Value. It also resets the full-on timer by assigning FullOnCounter
+ * to u8Fan2_FullOn_Time.
+ */
 void Fan2FullOn(void)		// [CHECKED]
 {
 	SetFan2Value(u8Fan_Max_Value);
 	u8Fan2_FullOn_Time = FullOnCounter;
 }
 
-/*
- * Fan full off control
+/**
+ * @brief Turns Fan 1 completely off.
+ *
+ * This function sets the target RPM and current speed of Fan 1 to zero,
+ * updates the fan speed accordingly, and sets the fan control value to 0.
+ * It ensures that Fan 1 is fully stopped.
  */
 void Fan1FullOff(void)		// [CHECKED]
 {
@@ -936,6 +1039,13 @@ void Fan1FullOff(void)		// [CHECKED]
 	SetFan1Value(0x00);
 }
 
+/**
+ * @brief Turns Fan 2 completely off.
+ *
+ * This function sets the target RPM and speed of Fan 2 to zero,
+ * then updates the hardware registers to ensure the fan is fully stopped.
+ * It calls SetFan2Speed() to set the speed and SetFan2Value() to set the control value.
+ */
 void Fan2FullOff(void)		// [CHECKED]
 {
 	u16Target_RPM2 = 0x0000;
@@ -944,8 +1054,21 @@ void Fan2FullOff(void)		// [CHECKED]
 	SetFan2Value(0x00);
 }
 
-/*
- * Fan Init on control
+/**
+ * @brief Initializes the fan control system and related temperature variables.
+ *
+ * This function sets up the initial values for the PWM fan, temperature counters,
+ * and temperature readings for CPU and GPU (if supported). It also handles the
+ * fan output based on the AMD_MODERN_STANDBY_S3 flag and the host control status.
+ * Additionally, it initializes variables for dual-core thermal sensors if enabled,
+ * and resets various counters and flags related to fan and temperature monitoring.
+ *
+ * Key operations:
+ * - Sets initial and maximum PWM values for the fan.
+ * - Controls fan output depending on system standby state and host control flag.
+ * - Initializes CPU and GPU temperature variables and indices.
+ * - Handles dual-core temperature sensor initialization if enabled.
+ * - Resets counters and flags related to temperature and fan monitoring.
  */
 void FanInitOn(void)
 {
@@ -1006,8 +1129,22 @@ void FanInitOn(void)
 	//FanTestCnt=0;
 }
 
-/*
- * Fan Init off control
+/**
+ * @brief Initializes all fan-related variables and hardware to the "off" state.
+ *
+ * This function resets all target RPMs, error counters, temperature readings, and fan control variables to zero.
+ * It also clears relevant status and error flags, ensuring the fan system is in a known, safe "off" state.
+ * If supported, it initializes the fan noise signal subsystem.
+ *
+ * Actions performed:
+ * - Sets all target fan RPMs and intermediate RPM variables to zero.
+ * - Resets quick start status, error counters, and fan speed error counters.
+ * - Sets fan hardware outputs to zero (fans off).
+ * - Resets all fan level and temperature tracking variables.
+ * - Clears thermal and system event flags.
+ * - Initializes fan noise signal subsystem if supported.
+ *
+ * This function is typically called during system initialization or when the fan system needs to be safely shut down.
  */
 void FanInitOff(void)
 {
@@ -1056,8 +1193,18 @@ void FanInitOff(void)
 #endif
 }
 
-/*
- * The function of get fan RPM
+/**
+ * @brief Retrieves and calculates the current speed (RPM) of Fan 1.
+ *
+ * This function reads the tachometer high and low byte registers for Fan 1,
+ * calculates the fan speed in RPM, and applies necessary corrections:
+ * - If the fan is set to ALT PWM type and the PWM value is 0, the speed is forced to 0.
+ * - If the tachometer registers are non-zero, the speed is calculated using the formula:
+ *   RPM = 4312500 / TACH1P / ((tach_H * 256) + tach_L)
+ * - The calculated speed is capped at RPM1Max.
+ * - If the PWM value is 0, the speed is set to 0 regardless of tachometer values.
+ * The function may also send the RPM value via UART for debugging and updates the system
+ * with the new fan speed.
  */
 void GetFan1Speed(void)		// [CHECKED]
 {
@@ -1099,6 +1246,24 @@ void GetFan1Speed(void)		// [CHECKED]
 	SetFan1Speed(u16Fan1_Speed);
 }
 
+/**
+ * @brief Retrieves and calculates the current speed (RPM) of Fan 2.
+ *
+ * This function reads the tachometer high and low byte registers for Fan 2,
+ * calculates the fan speed in RPM, and handles special cases such as when the
+ * PWM duty cycle is zero or when the tachometer registers are zero. The result
+ * is clamped to a maximum RPM value if necessary. The calculated speed is then
+ * optionally sent via UART for debugging and set using SetFan2Speed().
+ *
+ * Special handling is included to avoid reporting incorrect RPM values when
+ * the fan PWM is set to zero.
+ *
+ * @note The calculation uses the formula: RPM = 4312500 / TACH1P / ((tach_H * 256) + tach_L)
+ *       where TACH1P is a constant representing the number of pulses per revolution.
+ *
+ * @see SetFan2Speed
+ * @see TxMsg_Fan2_RPM
+ */
 void GetFan2Speed(void)		// [CHECKED]
 {
 	UINT8 tach_H;
@@ -1139,6 +1304,32 @@ void GetFan2Speed(void)		// [CHECKED]
 	SetFan2Speed(u16Fan2_Speed);
 }
 
+/**
+ * @brief Controls the operation of Fan 1 based on various control modes and input parameters.
+ *
+ * This function manages the speed and state of Fan 1 according to several possible control modes:
+ * - Percentage-based control (u8SET_FAN1_PERCENT)
+ * - RPM debug mode (u8Fan1_Dbg_RPM)
+ * - HPCC (High Performance Cooling Control) mode (u8SET_FAN1_PWM)
+ * - Normal/automatic control mode
+ *
+ * The function determines the appropriate control owner, calculates the target RPM, and adjusts the fan value accordingly.
+ * It also includes support for fan noise signal handling if enabled via FAN_NOISE_SIGNAL_SUPPORT.
+ *
+ * Control Modes:
+ * 1. Percentage-based control: Sets fan speed based on a percentage value, ensuring it does not exceed 100%.
+ * 2. RPM debug mode: Directly sets fan speed based on a debug RPM value for testing or calibration.
+ * 3. HPCC mode: Controls the fan using PWM values under specific system conditions.
+ * 4. Normal/automatic mode: Uses temperature tables or diagnostic flags to determine fan operation, including full off.
+ *
+ * Additional Features:
+ * - Handles special cases such as fan initialization, full off, and speed ramping.
+ * - Maintains and updates fan control status and speed percentage.
+ * - Optionally manages fan noise signal timing and expected speed tracking.
+ *
+ * @note The function uses several global variables and hardware-specific macros for fan control and system state.
+ * @note Some features are conditionally compiled based on preprocessor directives.
+ */
 void process_fan1(void)		// [CHECKED]
 {
 	/* for fan1 control method! */
@@ -1385,6 +1576,29 @@ void process_fan1(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Controls the operation of Fan 2 based on various control modes and input parameters.
+ *
+ * This function manages Fan 2 speed and state according to several control methods:
+ * - Manual percentage control via u8SET_FAN2_PERCENT.
+ * - RPM debug mode via u8Fan2_Dbg_RPM.
+ * - HPCC (High Performance Cooling Control) mode if HP_SW_FAN_SUPPORT is enabled.
+ * - Normal/automatic control mode otherwise.
+ *
+ * The function adjusts the fan's target RPM and sets the fan value accordingly,
+ * ensuring the fan operates within defined limits and responds to system states.
+ * It also updates the fan control owner flags and calculates the current fan speed percentage.
+ *
+ * Control flow:
+ * 1. If u8SET_FAN2_PERCENT is set (not 0xFF), use it to determine target speed.
+ * 2. Else, if in RPM debug mode, use u8Fan2_Dbg_RPM for target speed.
+ * 3. Else, if HPCC mode is active (and HP_SW_FAN_SUPPORT is enabled), use u8SET_FAN2_PWM.
+ * 4. Else, use normal/automatic control based on temperature tables or diagnostic values.
+ *
+ * After control logic, updates u8GET_FAN2_PERCENT to reflect the current fan speed as a percentage.
+ *
+ * Note: Relies on several global variables and macros for configuration and state.
+ */
 void process_fan2(void)		// [CHECKED]
 {
 	/* for fan2 control method! */
@@ -1557,11 +1771,20 @@ void process_fan2(void)		// [CHECKED]
 }
 
 
-/*
- * The function of Fan Manager
- * 1. Get fan speed
- * 2. Check if the fan speed sync with the thermal table
- * 3. Adjust fan speed to meet thermal requirement
+/**
+ * @brief Manages the state and operation of system fans.
+ *
+ * The FanManager function checks and controls the operation of two fans (Fan1 and Fan2)
+ * based on various conditions and configuration macros.
+ *
+ * - Retrieves current fan speeds.
+ * - If `EC_FAN_ALWAYS_ON_SUPPORT` is enabled, both fans are forced to full on if not already at maximum value.
+ * - Otherwise, if the BIOS option indicates "thermal factory mode" or "full fan on" mode, both fans are forced to full on if not already at maximum value.
+ * - If not in full-on mode:
+ *   - Decrements full-on timers for each fan if set; when timers expire, normal fan processing is resumed.
+ *   - Optionally handles fan noise signals if `FAN_NOISE_SIGNAL_SUPPORT` is enabled.
+ *
+ * This function ensures robust control of the fan system for thermal management and supports special modes for testing or forced cooling.
  */
 void FanManager(void)		// [CHECKED]
 {
@@ -1639,6 +1862,28 @@ void FanManager(void)		// [CHECKED]
  * 2. When wrong behavior happened, record the Fan status, target RPM, real RPM.
  */
 #if (HP_FAN_RUN_TIME_CHECK)
+/**
+ * @brief Checks the status of the system fans and updates error flags accordingly.
+ *
+ * This function monitors the operational status of up to two fans, checking for stall conditions
+ * and whether the fans have reached their target speeds. It updates status and error flags,
+ * maintains error logs, and manages error counters for diagnostic purposes.
+ *
+ * The function supports different fan configurations and error logging mechanisms, controlled
+ * by compile-time macros such as SUPPORT_FAN_90A, SUPPORT_FAN_ERROR_LOG, and DISABLE_FAN_ERRORS.
+ *
+ * Behavior:
+ * - For each fan, if the target RPM is zero, clears stall and not-reach-target-speed flags.
+ * - If the fan speed is zero while a target is set, sets the stall flag.
+ * - If the fan speed is below 80% of the target (when SUPPORT_FAN_90A is enabled), sets the not-reach-target-speed flag.
+ * - Maintains error counters and logs when errors are detected.
+ * - If errors persist for more than a defined threshold (NUM_FAN_FAIL_CHECK), sets diagnostic flags.
+ * - Supports a quick start mechanism if a stall persists for multiple checks.
+ * - Resets error counters and logs when fans return to normal operation.
+ *
+ * Note: This function relies on several global variables and macros for status tracking, error logging,
+ * and hardware abstraction.
+ */
 void CheckFanError(void)		// [CHECKED]
 {
 #if (SUPPORT_FAN_90A)
@@ -1843,8 +2088,13 @@ void CheckFanError(void)		// [CHECKED]
 }
 
 #if (SUPPORT_FAN_ERROR_LOG)
-/*
- * Clear reset fan error log
+/**
+ * @brief Resets the fan error log and related status data.
+ *
+ * This function clears all stored fan error logs, resets tachometer readings
+ * and set values for both Fan 1 and Fan 2 (if supported), and resets the error
+ * counters and log lock flag. It is typically called to clear error history
+ * before starting new fan monitoring or after handling errors.
  */
 void ResetFanErrorLog(void)		// [CHECKED]
 {
@@ -1873,8 +2123,22 @@ void ResetFanErrorLog(void)		// [CHECKED]
 }
 #endif
 
-/*
+/**
+ * @brief Performs a quick start sequence for the fan(s) if enabled.
  *
+ * This function checks if the quick start feature for the fan(s) is enabled via the
+ * u8Fan_QuickStart_Status flag. If enabled, it performs a two-step process:
+ *   1. On the first call (when lower 7 bits of u8Fan_QuickStart_Status are 0), if any fan is stalled,
+ *      it sets the corresponding fan value to 0.
+ *   2. On subsequent call(s), if any fan is still stalled, it sets the fan value to the initial value
+ *      (u8Fan_Init_Value), and resets the quick start status.
+ *
+ * The function supports systems with one or two fans, depending on the IS_SUPPORT_FAN2() macro.
+ *
+ * Preconditions:
+ * - The macros IS_MASK_SET, IS_SUPPORT_FAN2, SetFan1Value, SetFan2Value, and the variables
+ *   u8Fan_QuickStart_Status, u8Fan_Status, u8Fan_Init_Value, Fan_QuickStart_Enable,
+ *   Fan1_Stall, and Fan2_Stall must be defined elsewhere.
  */
 void FanQuickStart(void)		// [CHECKED]
 {
@@ -1918,8 +2182,15 @@ void FanQuickStart(void)		// [CHECKED]
 }
 #endif
 
-/*
- * Monitor local temperature of thermal sensor
+/**
+ * @brief Monitors the local system temperature and triggers a system hot event if necessary.
+ *
+ * This function checks if the system temperature (`u8SYSTEM_TEMP`) exceeds a predefined threshold (`SysTooHot`).
+ * If the temperature remains above the threshold for a duration longer than `SysTooHotTimer` (incremented by `u16Sys_Hot_Time`),
+ * it triggers a system hot event by calling `Oem_RequestTriggerS0S5` with the appropriate parameters and resets the timer.
+ * If the temperature drops below the threshold, the timer is reset.
+ *
+ * @note This function is currently not used.
  */
 void MonitorLocalTemprature(void)		// [CHECKED] NOT USED
 {
@@ -1940,8 +2211,25 @@ void MonitorLocalTemprature(void)		// [CHECKED] NOT USED
 	}
 }
 
-/*
- * Monitor CPU temperature of thermal sensor (per 1 second)
+/**
+ * @brief Monitors the CPU temperature and handles over-temperature conditions.
+ *
+ * This function reads the current CPU temperature from hardware registers or debug values,
+ * determines the highest temperature in dual-core systems, and monitors for over-temperature
+ * conditions. If the CPU temperature exceeds the defined threshold (`u8CPU_TjMax - 1`), it
+ * increments a timer. Depending on how long the CPU remains too hot, it may:
+ *   - Notify the system to enter S4 (hibernate) state if the hot timer threshold is reached,
+ *     and sets the appropriate event flag and shutdown cause.
+ *   - Trigger a system shutdown (S0 to S5 transition) if the timer exceeds a critical value,
+ *     and resets the timer.
+ * If the temperature is not critical, the timer and event flag are reset.
+ *
+ * Global variables affected:
+ *   - u8CPU_TEMP: May be updated to indicate Tj_max.
+ *   - u16CPU_Hot_Time: Hot timer counter is incremented or reset.
+ *   - u8RTM_EVENT: Event flags may be set or cleared.
+ *
+ * Called by: System monitoring routines.
  */
 void MonitorCPUTemprature(void)		// [CHECKED]
 {
@@ -1985,8 +2273,29 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 	}
 }
 
-/*
- * Thermal temperature change Q-event
+/**
+ * @brief Handles CPU temperature change events and triggers corresponding actions.
+ *
+ * This function monitors the CPU temperature and determines if a significant change
+ * has occurred since the last recorded value. It uses different thresholds for
+ * temperature changes based on the current temperature range:
+ *   - If the temperature is below TemperatureHP, an event is triggered if the temperature
+ *     changes by 4 degrees or more.
+ *   - If the temperature is between TemperatureHP and TemperatureTP, an event is triggered
+ *     if the temperature changes by 2 degrees or more.
+ *   - If the temperature is above TemperatureTP but below u8CPU_TjMax, an event is triggered
+ *     if the temperature changes by 1 degree or more.
+ *   - If the temperature reaches or exceeds u8CPU_TjMax, an event is always triggered.
+ *
+ * The function also supports dual-core thermal sensors, using the higher of the two
+ * core temperatures if the DaulCoreThermalSensor flag is set.
+ *
+ * On the first call (when u8CPU_Temp_Last is 0), it initializes the last temperature value.
+ *
+ * @note
+ * - Triggers the ECQEvent(Q_TEMPERATURE_CHANGE, SCIMODE_NORMAL) when a significant temperature
+ *   change is detected.
+ * - Updates u8CPU_Temp_Last to the current temperature after an event is triggered.
  */
 void TemperaturChangeQevent(void)		// [CHECKED]
 {
@@ -2039,8 +2348,18 @@ void TemperaturChangeQevent(void)		// [CHECKED]
 	}
 }
 
-/*
- * Read thermal IC
+/**
+ * @brief Reads the status of thermal IC sensors and sets polling flags accordingly.
+ *
+ * This function checks if the thermal service is not stopped by evaluating the ThermStopService flag.
+ * If the service is active, it checks the initialization status of supported temperature sensors.
+ * For each initialized sensor, it sets the corresponding polling flags in u8SMBus3_Flag1 to trigger
+ * temperature data polling from the respective sensors.
+ *
+ * Conditional compilation is used to support multiple sensor types:
+ * - TEMP_SENSOR_1_SUPPORT: Handles polling for NCT7719 sensor channels if ThmSensor1InitOK is set.
+ * - TEMP_SENSOR_2_SUPPORT: Handles polling for G788 sensor channels if ThmSensor2InitOK is set.
+ *
  */
 void ReadThermalIC(void)		// [CHECKED]
 {
@@ -2065,8 +2384,23 @@ void ReadThermalIC(void)		// [CHECKED]
 	}
 }
 
-/*
- * Calculature CPU average Temperature for thermal control
+/**
+ * @brief Calculates and updates the CPU temperature averages over multiple time intervals.
+ *
+ * This function processes the latest CPU temperature reading and maintains running averages
+ * over 8s, 16s, 32s, and 64s intervals using circular buffers. The function updates global
+ * or static variables with the computed averages, which can be used for thermal management.
+ *
+ * The averaging logic is as follows:
+ * - Every call stores the latest temperature in an 8-entry buffer.
+ * - Every 8 calls (8 seconds), computes the 8s average, resets the index, and stores the result.
+ * - Every 16 seconds (on odd 32s buffer index), computes the 16s average from the last two 8s averages.
+ * - Every 32 seconds, computes the 32s average from the last four 8s averages.
+ * - Every 64 seconds, computes the 64s average from the last two 32s averages.
+ *
+ * Conditional compilation is used to support platform-specific logic and optional features.
+ *
+ * @param u8cpu_temp The latest CPU temperature reading (in degrees Celsius or raw units).
  */
 void CPUTemperatureAverage(UINT8 u8cpu_temp)
 {
@@ -2149,8 +2483,14 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 	}
 }
 
-/*
- * Hook at 1 sec routine + SystemIsS0
+/**
+ * @brief Checks the CPU Tjmax ID and sets the corresponding CPU Tjmax value.
+ *
+ * This function reads the CPU Tjmax ID from the system miscellaneous register (u8SYS_MISC5),
+ * extracts the relevant bits, and sets the global variable u8CPU_TjMax to the appropriate
+ * Tjmax value based on the CPU's power rating (85W, 90W, 100W, or 105W).
+ * If the ID does not match any known value, it defaults to 100W.
+ *
  */
 void CheckCPUTjmaxID(void)		// [CHECKED]
 {
@@ -2183,9 +2523,19 @@ void CheckCPUTjmaxID(void)		// [CHECKED]
 }
 
 #if (PECI_RD_CPU_TEMP)
-/*
- * 1. Debug use
- * 2. Give dummy value to temperature of CPU & thermistor
+/**
+ * @brief Sets the CPU and CORE2 temperature values for debug mode.
+ *
+ * This function assigns debug or diagnostic temperature values to the CPU and CORE2 temperature
+ * variables based on the current debug and diagnostic settings. If a debug temperature is set
+ * (u8CPU_Dbg_Temp != 0), it is used for both CPU and CORE2 (if dual core thermal sensor is enabled).
+ * Otherwise, if a diagnostic PWM value is set (u8FAN1_PWM_DIAG != 0), it is used similarly.
+ *
+ * If EC_CPU_85_SUPPORT is enabled, the CPU and CORE2 temperature values are forcibly set to
+ * FAIL_CPU_TEMP, indicating a failure or test condition.
+ *
+ * @note The function checks for the DaulCoreThermalSensor flag in u8Thermal_Flag to determine
+ *       if CORE2 temperature should also be set.
  */
 void SetDebugModeCPUTemperature(void)	// [CHECKED]
 {
@@ -2220,8 +2570,13 @@ void SetDebugModeCPUTemperature(void)	// [CHECKED]
 }
 #endif
 
-/*
- * Clear debug flag of temperature
+/**
+ * @brief Resets all debug temperature and fan-related variables to their default values.
+ *
+ * This function sets all debug variables related to CPU, GPU, thermistor temperatures,
+ * fan RPMs, fan PWM diagnostics, and battery temperature to zero or their respective
+ * default values. It is typically used to clear or reinitialize debug state before
+ * starting a new debug session or after a reset event.
  */
 void ResetDebugTemperatureVariable(void)
 {
@@ -2243,59 +2598,19 @@ void ResetDebugTemperatureVariable(void)
 	u8SET_FAN2_PWM = 0xFF;
 }
 
-/*
- * Get status of NeVida GC6
- */
-void Check_GC6_Status(void)
-{
-	if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_request))
-	{
-		/* BIOS request into GC6 status!! */
-		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
-		{
-			/* EC ready into GC6 status!! */
-			;
-		}
-		else
-		{
-			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
-			{
-				/* EC not ready into GC6 */
-				;
-			}
-			else
-			{
-				/* EC ready into GC6 */
-				SET_MASK(u8SYS_MISC3,nv_gc6_ack);
-			}
-		}
-	}
-	else
-	{
-		/* BIOS request leave GC6 status!! */
-		if (IS_MASK_SET(u8SYS_MISC3,nv_gc6_ack))
-		{
-			/* EC in GC6 status!! */
-			if (IS_MASK_SET(u8SMBus3_Flag1, F_Poll_GPU))
-			{
-				/* EC not ready leave GC6 */
-			}
-			else
-			{
-				/* EC ready leave GC6 */
-				CLEAR_MASK(u8SYS_MISC3,nv_gc6_ack);
-			}
-		}
-		else
-		{
-			/* EC ready leave GC6 status!! */
-			;
-		}
-	}
-}
 
 #if (INTEL_DPTF_SUPPORT)
-/*
+/**
+ * @brief Checks the status of the DPTF (Dynamic Platform and Thermal Framework) driver and updates related flags.
+ *
+ * This function monitors the system's DPTF driver status by checking relevant system states and flag bits.
+ * If the system is in S0 state and the ACPI OS flag is set, it further checks the DPTF readiness flag.
+ * - If the DPTF is not ready, it increments a timer, and if the timer exceeds 5 minutes (300 cycles), it sets the
+ *   `dptf_off_mode` flag to indicate that the DPTF driver is considered dead.
+ * - If the DPTF is ready, it clears the `dptf_ready` and `dptf_off_mode` flags, sets the `dptf_driver_en` flag,
+ *   and resets the timer.
+ * If the system is not in S0 state or the ACPI OS flag is not set, it clears the DPTF status flags and resets the timer.
+ *
  * Check DPTF driver is workable, BIOS will set dptf_ready every 5 mins,
  * EC will inform BIOS into static PL1 mode if DPTF driver is dead.
  * Hook into 1 sec loop.
@@ -2331,8 +2646,22 @@ void CheckDPTFdriver(void)		// [CHECKED] CHECK X3D NEW NOFITY METHOD
 	}
 }
 
-/*
- * DPTF Interrupt Service Routine
+/**
+ * @brief Handles DPTF (Dynamic Platform and Thermal Framework) interrupt events.
+ *
+ * This function checks various platform and system flags to determine if DPTF-related
+ * events should be triggered. It monitors sensor temperatures and generates appropriate
+ * events if temperature thresholds are crossed. Additionally, it periodically triggers
+ * a DPTF alive event to indicate the DPTF subsystem is active.
+ *
+ * Operation details:
+ * - Only executes if DPTF driver and ACPI OS are enabled, and the host control flag is not set.
+ * - If IR sensor support is enabled, checks if the IR sensor temperature exceeds upper or lower
+ *   thresholds (if thresholds are set), and triggers a sensor event if so.
+ * - Checks the charger thermistor temperature against its thresholds and triggers a sensor event if needed.
+ * - Periodically (every 60 cycles) triggers a DPTF alive event if DPTF off mode is not set.
+ *
+ * Note: Uses macros and global variables for flag and temperature management.
  */
 void DoDptfIntEvent(void)		// [CHECKED]
 {

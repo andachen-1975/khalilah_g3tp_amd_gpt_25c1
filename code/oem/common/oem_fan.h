@@ -149,7 +149,6 @@ extern void CPUTemperatureAverage(UINT8 u8cpu_temp);
 extern void CheckCPUTjmaxID(void);
 extern void SetDebugModeCPUTemperature(void);
 extern void ResetDebugTemperatureVariable(void);
-extern void Check_GC6_Status(void);
 extern void ReadThermalIC(void);
 extern void IRSensorWorkaround(void);
 
