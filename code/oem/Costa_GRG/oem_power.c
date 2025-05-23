@@ -760,8 +760,8 @@ UINT8 PF_Read_HWPG(void)
 
 		if (u16HWPG_Timer>T_HWPG)
 		{
-			//Oem_DoTriggerS0S5(SC_HWPGSx_S0Off, TurnOffRVCC);
-			//u16HWPG_Timer = 0x00;
+			Oem_DoTriggerS0S5(SC_HWPGSx_S0Off, TurnOffRVCC);
+			u16HWPG_Timer = 0x00;
 		}
 
 		return (0);
@@ -4404,7 +4404,7 @@ void UnexpectedShutdown_wD(void)		// [CHECKED]
 
 
 /*
-#if (Support_HP_ALT_MODE && !(Support_PD_Charger))
+#if (HP_ALT_MODE_SUPPORT && !(Support_PD_Charger))
 void Enable_WakeFromG1(void)
 {
 	SET_MASK(WUESR12, BIT4);    // Write clear for WU116
