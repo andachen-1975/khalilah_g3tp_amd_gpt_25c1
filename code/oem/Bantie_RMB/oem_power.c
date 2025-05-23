@@ -599,6 +599,7 @@ UINT8 PF_USB_OFF(void)
 			USB_PWR_ON();					/* For TYPE-A Non USB Charge */
 #else
 			USB_PWR_OFF();
+#endif
 #if (EC_USB_CHARGER)
 
 			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
@@ -4227,6 +4228,41 @@ void OEM_MonitorUSBPS(void)
 		{
 			/* If OS enter S3 */
 			S55V_ON();
+#ifdef AMD_MODERN_STANDBY_S3
+
+			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+			{
+				/* AC Mode */
+				if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
+				{
+					OEM_USBPS_CONTROL(USBMode_CDP);
+				}
+				else
+				{
+					OEM_USBPS_CONTROL(USBMode_CDP);
+				}
+			}
+			else
+			{
+				/* DC Mode */
+				if ((u8BAT1_RSOC <= USBMode_OFF_RSOC))
+				{
+					OEM_USBPS_CONTROL(USBMode_CDP);
+				}
+				else
+				{
+					if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
+					{
+						OEM_USBPS_CONTROL(USBMode_CDP);
+					}
+					else
+					{
+						OEM_USBPS_CONTROL(USBMode_CDP);
+					}
+				}
+			}
+
+#else
 
 			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 			{
@@ -4259,6 +4295,8 @@ void OEM_MonitorUSBPS(void)
 					}
 				}
 			}
+
+#endif
 		}
 		else
 		{
