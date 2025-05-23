@@ -347,7 +347,7 @@
  * GPC7(VDDQ_PG)		GPI			0			0			0
  */
 
-#define PORTC_INIT      0x00            /* PORT DATA 			*/
+#define PORTC_INIT      0x02            /* PORT DATA 			*/
 #define GPOTC_INIT		0x00        	/* PORT GPO TYPE 		*/
 
 #define PORTC0_CTRL     OUTPUT          /* EC_PRIM_EN			*/
