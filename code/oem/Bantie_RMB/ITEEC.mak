@@ -221,6 +221,7 @@ COREFiles=\
 	$(OBJ_PATH)/core_acpi.o\
 	$(OBJ_PATH)/core_asm.o\
 	$(OBJ_PATH)/core_flash.o\
+	$(OBJ_PATH)/core_flash_m1k.o\
 	$(OBJ_PATH)/core_gpio.o\
 	$(OBJ_PATH)/core_hostif.o\
 	$(OBJ_PATH)/core_init.o\
@@ -261,6 +262,7 @@ BBKFiles=\
 	$(OBJ_PATH)/bbk_gpio.o\
 	$(OBJ_PATH)/bbk_service.o\
 	$(OBJ_PATH)/bbk_spi.o\
+	$(OBJ_PATH)/bbk_api_m1k.o\
 	$(OBJ_PATH)/bbk_table1.o\
 	$(OBJ_PATH)/bbk_table2.o
 
@@ -295,13 +297,7 @@ ITE_DEFS=-D__DISABLE_UART_AUTO_CLK_GATING__\
 #
 #//****************************************************************************
 
-#//****************************************************************************
-#
-#//****************************************************************************
-
 CFLAGS += -fpack-struct=1
-
-
 
 #//****************************************************************************
 # Target :
