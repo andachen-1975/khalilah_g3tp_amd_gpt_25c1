@@ -2218,8 +2218,13 @@ void BatShipModeManager(void)
 				if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start_SCU)
 						|| (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start))
 				{
+#if (HP_BAT_SHIP_MODE_25C2)
+
+					if (1)
+#else
 					if (((u8BAT1_RSOC >= 40) && (u8BAT1_RSOC <= 86))
-							|| (IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow)))
+							|| (IS_MASK_SET(u8STORAGE_MISC, ModeByBatLow)))
+#endif
 					{
 						if (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Start_SCU)
 						{
@@ -2525,8 +2530,10 @@ void SetBatShipModeStep(UINT8 cmd, UINT8 * bat_ship_mode_step)
 		break;
 
 	case Bat_Ship_mode_SendCmd :
+#if (EC_ROM_LOG_SUPPORT)
 		/* Save enter ship mode event!! */
 		OEM_BatteryStorgeModeLogUpdate(0, ShipModeEnterFromHotkey);
+#endif
 		/*
 		 * battery ship mode : ship command (0x03)
 		 * send ship command to battery enter ship mode
@@ -2817,7 +2824,12 @@ void BatStorageModeMethod(void)
 
 	if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Start_SCU)
 	{
-		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86))
+#if (HP_BAT_SHIP_MODE_25C2)
+
+		if (1)
+#else
+		if ((u8BAT1_RSOC >= 40) && (u8BAT1_RSOC <= 86))
+#endif
 		{
 			u8SHIP_LED_Mode =0;
 			u8SHIP_Index = 1;
@@ -2856,11 +2868,16 @@ void BatStorageModeMethod(void)
 	}
 	else if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Start)
 	{
-#if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
+#if (HP_BAT_SHIP_MODE_25C2)
 
-		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86))
+		if (1)
+#else
+#if (HP_BAT_CRITICAL_MODE == ENTER_BAT_SHIP_MODE)
+		if ((u8BAT1_RSOC >= 40) && (u8BAT1_RSOC <= 86))
 #elif (HP_BAT_CRITICAL_MODE == ENTER_BAT_STORAGE_MODE)
-		if ((u8BAT1_RSOC>=40)&&(u8BAT1_RSOC<=86)||(IS_MASK_SET(u8STORAGE_MISC,ModeByBatLow)))
+		if (((u8BAT1_RSOC >= 40) && (u8BAT1_RSOC <= 86))
+				|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatLow))
+#endif
 #endif
 		{
 			u8SHIP_LED_Mode =0;
