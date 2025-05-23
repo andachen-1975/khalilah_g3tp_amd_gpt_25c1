@@ -760,8 +760,8 @@ UINT8 PF_Read_HWPG(void)
 
 		if (u16HWPG_Timer>T_HWPG)
 		{
-			//Oem_DoTriggerS0S5(SC_HWPGSx_S0Off, TurnOffRVCC);
-			//u16HWPG_Timer = 0x00;
+			Oem_DoTriggerS0S5(SC_HWPGSx_S0Off, TurnOffRVCC);
+			u16HWPG_Timer = 0x00;
 		}
 
 		return (0);
