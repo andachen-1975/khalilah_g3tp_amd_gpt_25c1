@@ -306,15 +306,15 @@ SECTIONS
 	/* -----------------------------------------------*/
 	/* Symbol Address                                */
 	/* -----------------------------------------------*/
-	PROVIDE (_stack_ec = 0x000804000);
-	PROVIDE (_SDA_BASE_ = 0x000800000);
+	PROVIDE (_stack_ec = 0x000805C00);
+	PROVIDE (_SDA_BASE_ = 0x000800000);     
 	PROVIDE (_FP_BASE_  = 0x000800000);
 
 	/* -----------------------------------------------*/
 	/* For init. clear sram                           */
 	/* -----------------------------------------------*/
-	PROVIDE (__DLM_BASE_ADDR = 0x000800000);
-	PROVIDE (__DLM_SIZE = 0x00003000);
+	PROVIDE (__DLM_BASE_ADDR = 0x000800000);	
+	PROVIDE (__DLM_SIZE = 0x00008000);
 
 }
 

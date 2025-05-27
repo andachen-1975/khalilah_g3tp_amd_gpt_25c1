@@ -37,7 +37,7 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OPP_OB3_GRG)
+#if (PROJECT_PLATFORM == OPP_0B3_GRG)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
@@ -54,7 +54,7 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OPP_OB3_HPT)
+#elif (PROJECT_PLATFORM == OPP_0B3_HPT)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
@@ -71,7 +71,7 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OPP_OB3_MDC)
+#elif (PROJECT_PLATFORM == OPP_0B3_MDC)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/

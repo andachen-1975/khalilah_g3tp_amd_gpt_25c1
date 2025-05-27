@@ -9,6 +9,7 @@
 #ifndef OEM_APML_H
 #define OEM_APML_H
 
+#include "oem_project.h"
 /*
  * APML (Advanced Platform Management Link) / SBI (Side Band Interface)
  */

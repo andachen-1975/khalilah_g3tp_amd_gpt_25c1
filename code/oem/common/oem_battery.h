@@ -11,7 +11,7 @@
 #ifndef BATTERY_H
 #define BATTERY_H
 
-
+#include "oem_project.h"
 /*
  * Battery and charger control step
  */

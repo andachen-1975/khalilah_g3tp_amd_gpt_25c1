@@ -10,6 +10,8 @@
  */
 #ifndef OEM_GPIO_H
 #define OEM_GPIO_H
+#include "oem_project.h"
+
 
 /*----------------------------------------------------------------------------
  * GPIO control
@@ -94,7 +96,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if (PROJECT_PLATFORM == OPP_OB3_RMB)
+		#if (PROJECT_PLATFORM == OPP_0B3_RMB)
 			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
 			#define GCR19_INIT          (0x00|GPD2VS|GPD0VS)
 		#else
@@ -692,6 +694,8 @@
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
 #define GPU_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 
+#define RTK_VR_FW_ON()			SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
+#define RTK_VR_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 //-----------------------------------------------------------------------------
 // Define LED control
 //-----------------------------------------------------------------------------

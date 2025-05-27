@@ -14,6 +14,8 @@
 #ifndef OEM_PMIC_RT3645_H
 #define OEM_PMIC_RT3645_H
 
+#include "oem_project.h"
+
 #if (PMIC_FW_UPDATE_RICHTEK)
 #if (CONFIG_RICHTEK_RT3645)
 

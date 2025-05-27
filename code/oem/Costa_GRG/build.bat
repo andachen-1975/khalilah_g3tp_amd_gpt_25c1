@@ -98,6 +98,11 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
+:: add for richtek update.bin , need mapping to ld file
+copy .\rom\richtek\RTQ.bin RTQ.bin
+fu /OW temp.bin RTQ.bin temp.bin 0x3D000
+
+
 :: add for tifu , need mapping to ld file
 copy .\rom\ti\20240910_UART_AMD_66993_Omen_0013.09.01.0001.0c.1d.01.E3_GUI_1p01_2kByte.bin TI_2KB.bin
 fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000

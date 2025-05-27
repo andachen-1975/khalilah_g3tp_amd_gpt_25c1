@@ -19,6 +19,14 @@
 
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
+#define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
+#define OPP_0B3_MDC					0x84	/* AMD Mendocino 0B3*/
+#define OPP_0B3_HPT					0x85	/* AMD Hawk Point 0B3 */
+#define OPP_0B3_GRG					0x86	/* AMD Gorgon Point 0B3 */
+#define OPP_0B3_RMB					0x87	/* AMD Rambrandt 0B3 */
+#define OMEN_G3SB					0x88	/* AMD Dragon Range G3SB */
+#define OMEN_G3TS					0x89	/* AMD Gorgon Point G3TS */
+#define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
 
 //#define PROJECT_PLATFORM			OMEN_G3TP	/* EE is Nash Wang */
 #define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */

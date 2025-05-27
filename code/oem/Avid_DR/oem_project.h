@@ -20,6 +20,13 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 #define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
+#define OPP_0B3_MDC					0x84	/* AMD Mendocino 0B3*/
+#define OPP_0B3_HPT					0x85	/* AMD Hawk Point 0B3 */
+#define OPP_0B3_GRG					0x86	/* AMD Gorgon Point 0B3 */
+#define OPP_0B3_RMB					0x87	/* AMD Rambrandt 0B3 */
+#define OMEN_G3SB					0x88	/* AMD Dragon Range G3SB */
+#define OMEN_G3TS					0x89	/* AMD Gorgon Point G3TS */
+#define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
 
 #define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
 
@@ -750,14 +757,13 @@
  * PMIC FW UPDATE
 
  ****************************************************************************/
-#define PMIC_FW_UPDATE				TRUE
+#define PMIC_FW_UPDATE				FALSE
 
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		TRUE
-	#define PMIC_MPS_2825
+	#define PMIC_FW_UPDATE_MPS_CPU		FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU		FALSE
 	#define PMIC_FW_UPDATE_UPI          FALSE
-	#define PMIC_FW_UPDATE_RICHTEK		FALSE
+	#define PMIC_FW_UPDATE_RICHTEK		TRUE
 	#define PMIC_FW_UPDATE_AOS			FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU		FALSE
@@ -765,6 +771,18 @@
 	#define PMIC_FW_UPDATE_UPI          FALSE
 	#define PMIC_FW_UPDATE_RICHTEK		FALSE
 	#define PMIC_FW_UPDATE_AOS			FALSE
+#endif
+
+#if (PMIC_FW_UPDATE_MPS_CPU)
+	/* default is MSP_2900 */
+	#define PMIC_MPS_2825				/* define for MPS_2825 */
+#endif
+
+#if (PMIC_FW_UPDATE_RICHTEK)
+	#define CONFIG_RICHTEK_DEFAULT		FALSE
+	#define CONFIG_RICHTEK_RT3700		FALSE
+	#define CONFIG_RICHTEK_RT3645		FALSE
+	#define CONFIG_RICHTEK_RT3674		TRUE
 #endif
 
 //-----------------------------------------------------------------------------

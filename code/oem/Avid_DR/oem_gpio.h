@@ -698,6 +698,8 @@
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
 #define GPU_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 
+#define RTK_VR_FW_ON()			SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
+#define RTK_VR_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 //-----------------------------------------------------------------------------
 // Define LED control
 //-----------------------------------------------------------------------------

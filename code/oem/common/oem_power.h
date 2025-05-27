@@ -100,7 +100,9 @@
 #define SC_ThermistorHOT        0x85    /* System shutdown by Thermistor too hot */
 
 /* 0x90 - 0x9F */
+#define SC_RT_VCore_WA          0x9E    /* System shutdown by Richtek_3700 WA */
 #define SC_CYP_PD_WA            0x9F    /* System shutdown by CYPD WA */
+
 
 /* 0xA0 - 0xAF */
 #define SC_ACPICmd85            0xA5    /* System shutdown by 66 port command 0x85 */

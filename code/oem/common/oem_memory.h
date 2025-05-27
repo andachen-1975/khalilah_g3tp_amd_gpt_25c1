@@ -4686,8 +4686,11 @@ typedef struct _MSG_INFO
 /*****************************************************************************/
 #define u8RT_VR_Update_Step			ECMEM_U8(OEMRAM1F+0x00)
 #define u8RT_VR_Fail_Status			ECMEM_U8(OEMRAM1F+0x01)
+#define u8RT_FW_VERSION_LSB			ECMEM_U8(OEMRAM1F+0x02)
+#define u8RT_FW_VERSION_MSB			ECMEM_U8(OEMRAM1F+0x03)
+
 #if (CONFIG_RICHTEK_RT3700)
-#define u8RT_NVM_STATUS					ECMEM_U8(OEMRAM1F+0x02)
+#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
 // Bit 0 - 0: NVM checksum check pass
 //		   1: NVM checksum check fail
 // Bit 1 - 0: NVM programming pass
@@ -4704,13 +4707,12 @@ typedef struct _MSG_INFO
 //		   1 : NVM programming finished
 // Bit 7 - 0 : NVM reload NOT finish
 //		   1 : NVM reload finished
-#define u16RT_MFR_ID				ECMEM_U16(OEMRAM1F+0x03)
-#define u16RT_MFR_MODEL				ECMEM_U16(OEMRAM1F+0x05)
-#define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x07)
-#define u16RT_MFR_CONFIG_ID			ECMEM_U16(OEMRAM1F+0x09)
-#define u8RT_FW_VERSION				ECMEM_U8(OEMRAM1F+0x0B)
-#define u16RT_NVM_CHECKSUM			ECMEM_U16(OEMRAM1F+0x0C)
-#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x0E)
+#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#define u16RT_MFR_ID				ECMEM_U16(OEMRAM1F+0x06)
+#define u16RT_MFR_MODEL				ECMEM_U16(OEMRAM1F+0x08)
+#define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x0A)
+#define u16RT_MFR_CONFIG_ID			ECMEM_U16(OEMRAM1F+0x0C)
+#define u16RT_NVM_CHECKSUM			ECMEM_U16(OEMRAM1F+0x0E)
 #define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
 #define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)
 typedef struct _RT_Check_Update_bit
@@ -4722,7 +4724,7 @@ typedef struct _RT_Check_Update_bit
 #endif
 
 #if (CONFIG_RICHTEK_RT3645)
-#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x02)
+#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
 // Bit 0 - 0: NVM checksum check pass
 //		   1: NVM checksum check fail
 // Bit 1 - 0: NVM programming pass
@@ -4739,14 +4741,13 @@ typedef struct _RT_Check_Update_bit
 //		   1 : NVM programming finished
 // Bit 7 - 0 : NVM reload NOT finish
 //		   1 : NVM reload finished
-#define u8RT_PRODUCT_ID				ECMEM_U8(OEMRAM1F+0x03)
-#define u8RT_CONFIG_ID				ECMEM_U8(OEMRAM1F+0x04)
-#define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x05)
-#define u8RT_FW_VERSION				ECMEM_U8(OEMRAM1F+0x06)
-#define u8RT_CRC1					ECMEM_U8(OEMRAM1F+0x07)
-#define u8RT_CRC2					ECMEM_U8(OEMRAM1F+0x08)
+#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#define u8RT_PRODUCT_ID				ECMEM_U8(OEMRAM1F+0x06)
+#define u8RT_CONFIG_ID				ECMEM_U8(OEMRAM1F+0x07)
+#define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x08)
+#define u8RT_CRC1					ECMEM_U8(OEMRAM1F+0x09)
+#define u8RT_CRC2					ECMEM_U8(OEMRAM1F+0x0A)
 
-#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x09)
 #define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
 #define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)
 typedef struct _RT_Check_Update_bit
@@ -4756,6 +4757,42 @@ typedef struct _RT_Check_Update_bit
 #define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
 #define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
 #endif
+
+#if (CONFIG_RICHTEK_RT3674)
+#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
+// Bit 0 - 0: NVM checksum check pass
+//		   1: NVM checksum check fail
+// Bit 1 - 0: NVM programming pass
+//		   1: NVM programming fail
+// Bit 2 - 0: NVM is NOT overflowed
+//		   1: NVM is overflowed
+// Bit 3 - 0 : NVM programming finished
+//		   1 : NVM programming in progress
+// Bit 4 - 0 : NVM reload finished
+//         1 : NVM reload in progress
+// Bit 5 - 0 : NVM is NOT allowed to be programmed
+//         1 : NVM programming is allowed
+// Bit 6 - 0 : NVM programming NOT finish
+//		   1 : NVM programming finished
+// Bit 7 - 0 : NVM reload NOT finish
+//		   1 : NVM reload finished
+#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#define u8RT_PRODUCT_ID				ECMEM_U8(OEMRAM1F+0x06)
+#define u8RT_CONFIG_ID				ECMEM_U8(OEMRAM1F+0x07)
+#define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x08)
+#define u8RT_CRC1					ECMEM_U8(OEMRAM1F+0x09)
+#define u8RT_CRC2					ECMEM_U8(OEMRAM1F+0x0A)
+
+#define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
+#define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)
+typedef struct _RT_Check_Update_bit
+{
+	UINT8   u8RT_Buf[4];    		/* [0xDF:0xDC] - PD_RspCode_P1[4] */
+} U_RT_Check_Update_bit;
+#define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
+#define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
+#endif
+
 /* Free 0x1F18 ~ 0x1FFF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
