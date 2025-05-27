@@ -173,8 +173,18 @@ const sInitGPIOReg asInitGPIOReg[] =
 	{ &GPCRM6,	PORTM6_CTRL 	},
 };
 
-/*
- * The function of GPIO register init.
+/**
+ * @brief Initializes the General Purpose Input/Output (GPIO) registers and configures
+ *        platform-specific hardware interfaces such as eSPI, SMCLK2, and SMBus.
+ *
+ * This function iterates through the asInitGPIOReg array to set initial values for
+ * GPIO registers. It also configures eSPI interface registers if ESPI_INTERFACE_SUPPORT
+ * is enabled, with additional platform-specific settings for AMD platforms. Optional
+ * support for SMCLK2 and additional SMBus channels is included, controlled by
+ * compile-time macros.
+ *
+ * Conditional compilation is used to enable or disable features based on platform
+ * and hardware support macros.
  */
 void Init_GPIO(void)
 {
@@ -234,8 +244,21 @@ void Init_GPIO(void)
 }
 
 #if (IT8300_SUPPORT)
-/*
+/**
+ * @brief Initializes the IT8300 device with ID0 via SMBus.
  *
+ * This function configures the necessary GPIO and SMBus settings to initialize
+ * the IT8300 device. It sets up the required alternate functions for the GPIO pins,
+ * enables the SMBus channel, and writes configuration values to specific device registers
+ * using the SMBus write buffer.
+ *
+ * Steps performed:
+ * 1. Enables SMBus channel 4 by setting the SMB4EN bit in GCR15.
+ * 2. Configures GPCRE0 and GPCRE7 pins to alternate function mode.
+ * 3. Sets the output mode for specific device registers (0x19 and 0x1B) via SMBus.
+ * 4. Writes a specific value (0x0A) to register 0x02 of the device.
+ *
+ * Note: Uses the global I2C_WR_BUFFER for SMBus write operations.
  */
 void Init_IT8300_ID0(void)
 {
@@ -250,16 +273,18 @@ void Init_IT8300_ID0(void)
 	bRWSMBus(SMbusCh5, SMbusWB, 0x40, 0x02, &I2C_WR_BUFFER[0], 0);
 }
 
-/*
- *
- */
 void Init_IT8300_ID1(void)
 {
 }
 #endif
 
-/*
- * Hook function of SCI low
+/**
+ * @brief Handles the System Control Interrupt On (SCION) event.
+ *
+ * This function manages the SCION signal based on the VW_SCI_SMI_SUPPORT macro.
+ * If VW_SCI_SMI_SUPPORT is enabled, it sets the SCI valid flag and clears the SCI flag
+ * in the VWIDX6 register, typically for eSPI SCI# signaling.
+ * Otherwise, it drives the EC_SCI line low.
  */
 void Hook_SCION(void)		// [CHECKED]
 {
@@ -271,8 +296,15 @@ void Hook_SCION(void)		// [CHECKED]
 #endif
 }
 
-/*
- * Hook function of SCI high
+/**
+ * @brief Handles the SCI (System Control Interrupt) off event.
+ *
+ * This function sets appropriate flags or signals to indicate that the SCI event has occurred.
+ * If VW_SCI_SMI_SUPPORT is enabled, it sets the SCI valid and SCI flags in the VWIDX6 register,
+ * specifically for eSPI SCI# signaling. Otherwise, it triggers the EC_SCI_HI() function to handle
+ * the SCI event in a different manner.
+ *
+ * @note The implementation depends on the VW_SCI_SMI_SUPPORT compile-time flag.
  */
 void Hook_SCIOFF(void)		// [CHECKED]
 {
@@ -284,8 +316,14 @@ void Hook_SCIOFF(void)		// [CHECKED]
 #endif
 }
 
-/*
- * Hook function of SMI low
+/**
+ * @brief Handles the SMI (System Management Interrupt) signal based on configuration.
+ *
+ * This function sets or clears the SMI signal depending on whether VW_SCI_SMI_SUPPORT
+ * is enabled. If enabled, it sets the SMI valid flag and clears the SMI flag for eSPI SMI#.
+ * Otherwise, it drives the EC_SMI line low.
+ *
+ * @note The behavior is controlled by the VW_SCI_SMI_SUPPORT macro.
  */
 void Hook_SMION(void)
 {
@@ -297,8 +335,13 @@ void Hook_SMION(void)
 #endif
 }
 
-/*
- * Hook function of SMI high
+/**
+ * @brief Handles the SMI (System Management Interrupt) signal based on VW_SCI_SMI_SUPPORT configuration.
+ *
+ * If VW_SCI_SMI_SUPPORT is enabled, sets the SMI valid and SMI flags in the VWIDX6 register,
+ * typically for eSPI SMI# signaling. Otherwise, triggers the EC_SMI_HI() function to handle SMI.
+ *
+ * This function abstracts the platform-specific handling of SMI events.
  */
 void Hook_SMIOFF(void)
 {
@@ -310,8 +353,12 @@ void Hook_SMIOFF(void)
 #endif
 }
 
-/*
- * Hook function of A20 high
+/**
+ * @brief Enables the A20 gate line.
+ *
+ * This function enables the A20 gate, which allows access to memory above 1MB.
+ * If ESPI_INTERFACE_SUPPORT is enabled, the function does nothing.
+ * Otherwise, it calls GATEA20_ON() to enable the A20 line.
  */
 void Hook_A20ON(void)
 {
@@ -321,8 +368,13 @@ void Hook_A20ON(void)
 #endif
 }
 
-/*
- * Hook function of A20 low
+/**
+ * @brief Disables the A20 address line (A20 gate) if the eSPI interface is not supported.
+ *
+ * This function checks if the ESPI_INTERFACE_SUPPORT macro is defined. If it is not,
+ * it calls the GATEA20_OFF() macro or function to disable the A20 line, which is
+ * typically used to limit addressable memory to 1MB for legacy compatibility.
+ * If ESPI_INTERFACE_SUPPORT is enabled, the function does nothing.
  */
 void Hook_A20OFF(void)
 {
@@ -332,20 +384,30 @@ void Hook_A20OFF(void)
 #endif
 }
 
-/*
- * Hook function of keyboard reset low
+/**
+ * @brief Handles the keyboard reset (KBRST) signal based on interface support.
+ *
+ * This function asserts the keyboard reset signal by calling KBRST_LO() if the
+ * ESPI interface is not supported. If ESPI_INTERFACE_SUPPORT is enabled, the function
+ * does nothing.
+ *
+ * @note The behavior of this function depends on the ESPI_INTERFACE_SUPPORT macro.
  */
 void Hook_KBRSTON(void)
 {
 #if (ESPI_INTERFACE_SUPPORT)
-	//TODO:
 #else
 	KBRST_LO();
 #endif  /* (ESPI_INTERFACE_SUPPORT) */
 }
 
-/*
- * Hook function of keyboard reset high
+/**
+ * @brief Handles the keyboard reset off (KBRSTOFF) hook.
+ *
+ * This function manages the behavior when the keyboard reset is turned off.
+ * If eSPI interface support is enabled, it sets the appropriate bits in VWIDX6
+ * to indicate valid and active eSPI signals (SCI#, SMI#, RCIN#).
+ * Otherwise, it calls KBRST_HI() to set the keyboard reset line high.
  */
 void Hook_KBRSTOFF(void)
 {
@@ -362,8 +424,15 @@ void Hook_KBRSTOFF(void)
 #endif /* (ESPI_INTERFACE_SUPPORT) */
 }
 
-/*
+/**
+ * @brief Handles the main ON/OFF GPIO logic for the EC (Embedded Controller).
  *
+ * This function performs the following actions:
+ * - If the PS2 interface is enabled:
+ *   - Calls PS2DeviceInactive() to address touchpad issues.
+ *   - If EC_S3_ITPD_WAKE_SUPPORT is not enabled:
+ *     - Sets GPCRF0 and GPCRF1 as input for PS2 interface.
+ * - Clears variables related to SMBus2 communication.
  */
 void EC_MAINON_OFF_GPIO(void)
 {
@@ -374,20 +443,19 @@ void EC_MAINON_OFF_GPIO(void)
 	GPCRF1 = INPUT;
 #endif
 #endif
-#if 0	// CHECK
-#ifdef SMCLK2_PIN_SEL_SUPPORT
-	GPCRC7 = INPUT;
-	GPCRF7 = INPUT;
-#else
-	GPCRF6 = INPUT; 		// SMBus interface 2
-	GPCRF7 = INPUT;
-#endif
-#endif
 	ClearSMBus2Variables();
 }
 
-/*
+/**
+ * @brief Configures the GPIOs related to hardware power good (HWPG) signal.
  *
+ * This function handles the initialization and configuration of GPIOs for the hardware
+ * power good signal, specifically for systems using a PS2 interface. If the PS2 interface
+ * is enabled, it deactivates the PS2 device (commonly for touchpad issues). If EC_S3_ITPD_WAKE_SUPPORT
+ * is not enabled, it sets the GPCRF0 and GPCRF1 pins to their alternate functions for the PS2 interface.
+ *
+ * Conditional compilation is used to ensure that the relevant code is only included when
+ * the corresponding macros are defined.
  */
 void EC_HWPG_ON_GPIO(void)
 {
@@ -396,21 +464,28 @@ void EC_HWPG_ON_GPIO(void)
 #if (!EC_S3_ITPD_WAKE_SUPPORT)
 	GPCRF0 = ALT;           // PS2 interface
 	GPCRF1 = ALT;
-#endif
-#endif
-#if 0	// CHECK
-#ifdef SMCLK2_PIN_SEL_SUPPORT
-	GPCRC7 = ALT;
-	GPCRF7 = ALT;
-#else
-	GPCRF6 = ALT;           // SMBus interface 2
-	GPCRF7 = ALT;
-#endif
-#endif
+#endif	/* end of (!EC_S3_ITPD_WAKE_SUPPORT) */
+#endif	/* end of (PS2_interface) */
 }
 
-/*
- * check hold power button over 15 sec
+/**
+ * @brief Checks and handles the hold-power-button reset sequence.
+ *
+ * This function manages the power button reset timing logic depending on
+ * compile-time feature flags. If PWRSW_8S_HWRST_SUPPORT is enabled, it supports
+ * two-step reset timing (if HP_TWO_STEPS_RESET_TIMER is defined), allowing for
+ * different actions based on how long the power button is held:
+ *   - Holding the power button for >10s (normal shutdown) or >15s (slide to shutdown)
+ *     triggers a special reset sequence similar to Win+V, which resets the KBC,
+ *     clears CMOS and EFI variables, but preserves security data such as passwords,
+ *     UEFI authenticated variables, OA 3.0 keys, and DMI data.
+ *   - The function sets the appropriate Watchdog Timer (WDT) counter values
+ *     depending on the state flags and power button status.
+ *   - If HP_TWO_STEPS_RESET_TIMER is not enabled, sets the WDT counter to a default value.
+ *   - Always enables PWSW1EN2 by setting BIT2 in GCR9.
+ *
+ * This function should be called periodically to ensure correct power button
+ * reset handling according to the platform's requirements.
  */
 void CheckHoldPowerButtonReset(void)
 {
@@ -452,8 +527,21 @@ void CheckHoldPowerButtonReset(void)
 #endif /* (PWRSW_8S_HWRST_SUPPORT) */
 }
 
-/*
- * Configuration SMBUS# pin define
+/**
+ * @brief Configures the EC SMBus 0 interface pins based on the specified command.
+ *
+ * This function sets the mode of the SMBus interface 0 pins (SMCLK0 and SMDAT0)
+ * according to the provided command. The supported commands allow configuring
+ * the pins as alternate function (SMBus), or as output (driven low).
+ *
+ * @param Cmd The command specifying the desired pin configuration.
+ *            Possible values:
+ *              - Set_SMBUS2ALT:         Set pins to alternate function (SMBus).
+ *              - Set_SMBUS2OUTPUT_LOW:  Set pins as output and drive low.
+ *
+ * @note The function uses the following macros for pin configuration:
+ *       ALT, INPUT, OUTPUT, PULL_UP, PULL_DW.
+ *       The actual values of these macros should be defined elsewhere.
  */
 void Set_EC_SMBUS0(BYTE Cmd)
 {
