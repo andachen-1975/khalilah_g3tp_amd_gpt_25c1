@@ -371,9 +371,9 @@ UINT8 RT_Check_NVM_Status(void)
 UINT8 RT_Check_FW_Version(void)
 {
 	// 0xEF - FW_VERSION
-	if (RT_Read_Reg(RT_FW_VERSION_LSB_REG, &u8RT_FW_VERSION_LSB, 1))
+	if (RT_Read_Reg(RT_FW_VERSION_LSB_REG, &u8RT_FW_VERSION, 1))
 	{
-		if (u8RT_FW_VERSION_LSB != RT_FW_VERSION_LSB)
+		if (u8RT_FW_VERSION != RT_FW_VERSION_LSB)
 		{
 			return FALSE;
 		}

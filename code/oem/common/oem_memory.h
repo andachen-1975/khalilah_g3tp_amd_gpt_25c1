@@ -4686,7 +4686,7 @@ typedef struct _MSG_INFO
 /*****************************************************************************/
 #define u8RT_VR_Update_Step			ECMEM_U8(OEMRAM1F+0x00)
 #define u8RT_VR_Fail_Status			ECMEM_U8(OEMRAM1F+0x01)
-#define u8RT_FW_VERSION_LSB			ECMEM_U8(OEMRAM1F+0x02)
+#define u8RT_FW_VERSION				ECMEM_U8(OEMRAM1F+0x02)
 #define u8RT_FW_VERSION_MSB			ECMEM_U8(OEMRAM1F+0x03)
 
 #if (CONFIG_RICHTEK_RT3700)
