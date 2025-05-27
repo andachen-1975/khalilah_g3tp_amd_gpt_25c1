@@ -31,8 +31,15 @@
 	#define EC_BATLCOK_ADDR         0x474050
 #endif
 
-/*
+/**
+ * @brief Sets the LPC clock to free run mode.
  *
+ * This function configures the LPC (Low Pin Count) clock to operate in free run mode.
+ * If the CONFIG_ESPI_INTERFACE macro is not defined, it sets the GPCRH0 pin as output
+ * and clears bit 0 of the GPDRH register to enable free running of the LPC clock.
+ *
+ * @note This function is hardware-specific and should only be used when the eSPI interface
+ *       is not enabled.
  */
 void SetLPCClockFreeRun(void)
 {
@@ -42,225 +49,27 @@ void SetLPCClockFreeRun(void)
 #endif
 }
 
-
-#if 0
-/*
- * The function of flashing
- */
-void CORE_FLASH_CODE2 RamCode(void)
-{
-	KBHICR &= 0xFC;
-	RamcodeCmd = 0x00;
-	//SET_MASK(SMECCS,HOSTWA);    	/* Host write allow */
-	SET_MASK(SMECCS,SMECCS_HOSTWA);    	/* Host write allow */
-
-	switch (RamCodePort)
-	{
-	case 0x64 :
-		KBHIKDOR = 0xFA;
-		break;
-
-	case 0x66 :
-		PM1DO = 0xFA;
-		break;
-
-	case 0x6C :
-		PM2DO = 0xFA;
-		break;
-	}
-
-	while (1)
-	{
-#ifdef PWRSW_8S_HWRST_SUPPORT
-		/* reset PWSW1EN2 */
-		SET_MASK(GCR9, BIT2);
-#endif /* (PWRSW_8S_HWRST_SUPPORT) */
-
-		switch (RamCodePort)
-		{
-		case 0x64 :
-			if (IS_MASK_CLEAR(KBHISR,IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(KBHISR,C_D))
-			{
-				RamcodeCmd = KBHIDIR;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = KBHIDIR;
-			}
-
-			break;
-
-		case 0x66:
-			if (IS_MASK_CLEAR(PM1STS,P_IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(PM1STS,P_C_D))
-			{
-				RamcodeCmd = PM1DI;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = PM1DI;
-			}
-
-			break;
-
-		case 0x6C :
-			if (IS_MASK_CLEAR(PM2STS,P_IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(PM2STS,P_C_D))
-			{
-				RamcodeCmd = PM2DI;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = PM2DI;
-			}
-
-			break;
-		}
-
-		if (RamcodeCmd == 0x55)
-		{
-			WinFlashMark = 0x33;
-			break;
-		}
-	}
-
-	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);  /* Host write not allow */
-	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
-	_nop_();
-	GPCRH0 = ALT;
-	main();
-}
-
-/*
- * The function of flashing with time out
- */
-void CORE_FLASH_CODE2 RamCodeWithTimeOut(void)
-{
-	u8ESCD_Timer = 0x00;
-	RamcodeCmd = 0x00;
-	SET_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write allow */
-	//SET_MASK(SMECCS,HOSTWA);    /* Host write allow */
-	Enable_ETimer_T(80);		/* To enable 80ms time-out timer */
-
-	switch (RamCodePort)
-	{
-	case 0x64 :
-		KBHIKDOR = 0xFA;
-		break;
-
-	case 0x66 :
-		PM1DO = 0xFA;
-		break;
-
-	case 0x6C :
-		PM2DO = 0xFA;
-		break;
-	}
-
-	while (1)
-	{
-		if (Check_ETimer_T_Overflow()==ExTimerOverflow)
-		{
-			if (++u8ESCD_Timer>25)       /* Time out (2sec) */
-			{
-				WinFlashMark = 0xDD;    /* Wake up */
-				break;
-			}
-			else
-			{
-				Enable_ETimer_T(80);
-			}
-		}
-
-		switch (RamCodePort)
-		{
-		case 0x64 :
-			if (IS_MASK_CLEAR(KBHISR,IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(KBHISR,C_D))
-			{
-				RamcodeCmd = KBHIDIR;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = KBHIDIR;
-			}
-
-			break;
-
-		case 0x66 :
-			if (IS_MASK_CLEAR(PM1STS,P_IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(PM1STS,P_C_D))
-			{
-				RamcodeCmd = PM1DI;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = PM1DI;
-			}
-
-			break;
-
-		case 0x6C :
-			if (IS_MASK_CLEAR(PM2STS,P_IBF))
-			{
-				continue;
-			}
-
-			if (IS_MASK_CLEAR(PM2STS,P_C_D))
-			{
-				RamcodeCmd = PM2DI;
-				continue;
-			}
-			else
-			{
-				RamcodeCmd = PM2DI;
-			}
-
-			break;
-		}
-
-		if (RamcodeCmd == 0x55)
-		{
-			WinFlashMark = 0x33;
-			break;
-		}
-	}
-
-	CLEAR_MASK(SMECCS,SMECCS_HOSTWA);    /* Host write not allow */
-	//CLEAR_MASK(SMECCS,HOSTWA);  /* Host write not allow */
-	Stop_ETimer_T();			/* To stop timer */
-	GPCRH0 = ALT;
-	main();
-}
-#else
-/*
- * The function of flashing
+/**
+ * @brief Executes RAM code operations with optional timeout handling.
+ *
+ * This function manages the process of receiving and handling RAM code commands
+ * from different ports (0x64, 0x66, 0x6C), with the option to enable a timeout mechanism.
+ * When the timeout is enabled, a timer is started and the function will exit if the
+ * operation exceeds the specified duration (approximately 2 seconds).
+ *
+ * The function enables host write access, waits for a command from the specified port,
+ * and processes the command. If the received command is 0x55, it sets a flash mark and exits.
+ * If a timeout occurs, a different flash mark is set and the function exits.
+ * Host write access is disabled before the function returns.
+ *
+ * @param with_timeout Set to non-zero to enable timeout handling, or zero to disable.
+ *
+ * @note
+ * - The function interacts directly with hardware registers and is platform-specific.
+ * - Host write access is managed via SMECCS register.
+ * - The function may reset certain hardware features if timeout is disabled and
+ *   PWRSW_8S_HWRST_SUPPORT is defined.
+ * - After completion, the function calls main() to restart the main program flow.
  */
 void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 {
@@ -391,10 +200,23 @@ void CORE_FLASH_CODE2 RamCode(UINT8 with_timeout)
 	main();
 }
 
-#endif
-
-/*
- * The function of Scratch rom
+/**
+ * @brief Programs the RAM based on the specified port and ESCD command.
+ *
+ * This function handles the programming of RAM by selecting the appropriate
+ * actions depending on the ESCD command and the port used. It manages external
+ * watchdog timers, debug signaling, memory mapping, and interrupt disabling as
+ * required for the operation. The function supports conditional compilation for
+ * features such as external watchdog timer support, port 80h debug, and mirror
+ * code support.
+ *
+ * @param useport The port number indicating the source of the command (e.g., 0x64, 0x66, 0x6C).
+ * @param ESCD The command to execute, typically indicating whether to update ESCD or perform a default operation.
+ *
+ * @note
+ * - Disables all interrupts during the operation.
+ * - Handles memory mapping and cache/DMA disabling as required.
+ * - Some features depend on compile-time flags (e.g., Support_eRPMC, MIRROR_CODE_SUPPORT).
  */
 void RamProgram(UINT8 useport, UINT8 ESCD)
 {
@@ -447,6 +269,16 @@ void RamProgram(UINT8 useport, UINT8 ESCD)
 /*
  * The function of Mirror code , Write E-Flash Mirror size = 0
  */
+/**
+ * @brief Writes to the mirror region of the SPI flash memory only if a specific condition is met.
+ *
+ * This function reads the SPI flash ID and then reads 256 bytes from the flash memory into the SPIBuffer.
+ * If the value at index 0x4D of the SPIBuffer is not 0x00, it sets this value to 0x00, unlocks all SPI status,
+ * enables writing, writes the modified buffer back to address 0x000000 of the flash, and then disables writing.
+ * Finally, it disables all interrupts.
+ *
+ * Note: This function is intended to perform a write-once operation to a specific region of flash memory.
+ */
 void Mirror_WriteOnce(void)
 {
 	Do_SPI_Read_ID();
@@ -465,6 +297,20 @@ void Mirror_WriteOnce(void)
 }
 #endif /* (MIRROR_WRITEONCE_SUPPORT) */
 
+/**
+ * @brief Selects the internal SPI flash for EC (Embedded Controller) operations.
+ *
+ * This function configures the necessary hardware registers to switch the EC's
+ * flash interface to the internal SPI. It performs the following actions:
+ * - Initializes the EC indirect selection to use the internal SPI.
+ * - Disables FSPI by clearing the corresponding bit in FLHCTRL3R.
+ * - Sets the SPI pin to tri-state mode.
+ * - Clears the software mirror code write bit.
+ * - Optionally, can scan the e-flash control byte and 16-byte signature (commented out).
+ * - Sets the mirror code mismatch clear bit.
+ *
+ * Register manipulations are performed using SET_MASK and CLEAR_MASK macros.
+ */
 void ec_select_internal_spi(void)
 {
 	Init_EC_Indirect_Selection(SPI_selection_internal);
@@ -475,7 +321,18 @@ void ec_select_internal_spi(void)
 	SET_MASK(FLHCTRL3R,BIT(7));     /* Write Clear Mirror Code Dismatch. */
 }
 
-
+/**
+ * @brief Selects the external SPI flash for EC (Embedded Controller) operations.
+ *
+ * This function configures the flash controller register to select the external SPI flash.
+ * It sets and clears specific bits in the FLHCTRL3R register to switch the SPI selection,
+ * and then calls the initialization function to finalize the selection.
+ *
+ * Steps performed:
+ * 1. Sets BIT(3) in FLHCTRL3R to enable external SPI selection.
+ * 2. Clears BIT(0) in FLHCTRL3R to ensure correct SPI configuration.
+ * 3. Calls Init_EC_Indirect_Selection with SPI_selection_external to complete the setup.
+ */
 void ec_select_external_spi(void)
 {
 	SET_MASK(FLHCTRL3R,BIT(3));
@@ -483,9 +340,20 @@ void ec_select_external_spi(void)
 	Init_EC_Indirect_Selection(SPI_selection_external);
 }
 
-
-/*
- * EC SPI interface tri-state : disconnect with system BIOS flash
+/**
+ * @brief Configures the SPI interface and related hardware signals for tri-state operation.
+ *
+ * This function performs the following actions:
+ * - Initializes the EC indirect SPI selection to internal.
+ * - Disables FSPI by clearing the corresponding control bit.
+ * - Sets the SPI pins to tri-state mode.
+ * - Clears the software mirror code write flag.
+ * - Initiates a scan of the e-flash control byte and 16-byte signature.
+ * - Clears the mirror code mismatch flag.
+ * - Disables SPI PCH power by turning off the PCH power control signal.
+ * - Asserts the RSMRST (Resume Reset) signal by setting the control to output and enabling it.
+ *
+ * This is typically used during power state transitions or when isolating the SPI bus.
  */
 void Mirror_SPITriState(void)
 {
@@ -508,8 +376,18 @@ void Mirror_SPITriState(void)
 	RSMRST_ON();
 }
 
-/*
- * EC SPI interface : connect with system BIOS flash
+/**
+ * @brief Configures the system to mirror the SPI link to an external SPI ROM.
+ *
+ * This function performs the following actions:
+ * - Sets the S5_ON_CTRL and RSMRST_CTRL pins as outputs.
+ * - Activates the RSMRST and S5_ON signals.
+ * - Waits for 30 milliseconds to ensure signal stabilization.
+ * - Configures the FLHCTRL3R register to enable external SPI ROM access.
+ * - Initializes the EC indirect selection to use the external SPI.
+ * - Sets the SPIID to 0x33.
+ *
+ * This setup is typically used to redirect flash memory operations to an external SPI ROM device.
  */
 void Mirror_SPILink(void)
 {
@@ -526,8 +404,29 @@ void Mirror_SPILink(void)
 	SPIID = 0x33;
 }
 
-/*
- * EC SPI interface : software mirror
+/**
+ * @brief Performs the software mirror operation for the system.
+ *
+ * This function initiates a software mirror process, which involves configuring various hardware
+ * registers and peripherals, managing power rails, and setting up the external watchdog timer (WDT).
+ * The implementation is conditional based on the EC_51366_DW macro:
+ *
+ * - When EC_51366_DW is defined:
+ *   - Powers off S5 and S55V, resets RSMRST, and powers them back on with delays.
+ *   - Configures flash control and FSPI interface.
+ *   - Sets up power LED and external watchdog timer with a 5-second timeout.
+ *   - Clears and configures M1K module for software mirror.
+ *   - Assigns the software mirror buffer.
+ *   - Starts the software mirror process.
+ *   - Enters an infinite loop to prevent further code execution and ensure the external timer is not stopped.
+ *
+ * - When EC_51366_DW is not defined:
+ *   - Configures flash control and enables SPI interface.
+ *   - Enables external WDT key and resets the WDT.
+ *   - Sets up power LED.
+ *   - Enters an infinite loop to wait for watchdog timeout.
+ *
+ * @note This function does not return; it enters an infinite loop after initiating the mirror process.
  */
 void Mirror_SwMirror(void)
 {
@@ -589,8 +488,17 @@ void Mirror_SwMirror(void)
 
 
 #if (HP_BAT_SAFETY_SUPPORT)
-/*
- * Get battery safety lock
+/**
+ * @brief Retrieves the battery safety lock status and updates related status flags.
+ *
+ * This function communicates with the SPI flash to read the battery safety lock status
+ * from a predefined address. It updates the `u8BAT1_Safty_Status` variable by clearing
+ * or setting the `SafyChgLock` flag based on the value read from the SPI buffer.
+ * If the lock is set and specific conditions in `BRAM[61]` and `u8SHUTDOWN_CAUSE` are met,
+ * it also sets the `SaftChgLockatFirst` flag and resets `BRAM[61]`.
+ *
+ * The function ensures proper SPI bus handling by calling `Mirror_SPILink()` before
+ * and `Mirror_SPITriState()` after the SPI operations.
  */
 void Oem_GetBatterySaftyLock(void)
 {
@@ -616,8 +524,21 @@ void Oem_GetBatterySaftyLock(void)
 #endif
 
 #ifdef BBK_PROTECT_SUPPORT
-/*
- * Get battery lock status
+/**
+ * @brief Determines the BBK lock status by reading specific bytes from SPI flash memory.
+ *
+ * This function checks the flash size configuration and sets the address high byte accordingly.
+ * It then reads 256 bytes from the computed SPI flash address and checks the last four bytes
+ * for a specific pattern (0x5A, 0x5A, 0xA5, 0xA5). If the pattern matches, the BBK lock enable
+ * flag is set in the system model variable.
+ *
+ * Flash size is determined by reading and masking the FLHCTRL5R register, and the address high
+ * byte (addrH) is set based on the detected flash size (256K, 512K, or 1M).
+ *
+ * If PWRSW_8S_HWRST_SUPPORT is defined, the function also resets the PWSW1EN2 bit in GCR9.
+ *
+ * @note This function assumes that the SPI flash and related hardware registers are properly
+ *       initialized and accessible.
  */
 void Get_BbkLockStatus(void)
 {
@@ -658,8 +579,23 @@ void Get_BbkLockStatus(void)
 	}
 }
 
-/*
+/**
+ * @brief Checks and performs the BBK unlock procedure for flash memory.
  *
+ * This function determines the appropriate erase command and address high byte
+ * based on the current flash size configuration. If the system model indicates
+ * that a BBK unlock is pending and the BBK lock is enabled, it performs the following steps:
+ *   - Optionally resets PWSW1EN2 if hardware reset support is enabled.
+ *   - Reads the SPI flash ID.
+ *   - Unlocks all SPI flash blocks by writing the unlock status.
+ *   - Enables SPI write operations.
+ *   - Erases a specific flash memory sector using the determined erase command and address.
+ *   - Disables SPI write operations.
+ *   - Rescans the 16-byte signature.
+ * After the unlock operation, it clears the BBK lock and wait-unlock flags in the system model.
+ *
+ * @note This function relies on several hardware-specific macros and functions,
+ *       such as SPI commands, register masks, and system model flags.
  */
 void Check_BbkUnLock(void)
 {
@@ -712,8 +648,20 @@ void Check_BbkUnLock(void)
 #endif /* BBK_PROTECT_SUPPORT */
 
 #ifdef MIRROR_CODE_SUPPORT
-/* size : 256 byte  base */
-/* search $_TS  (0x24, 0x5f, 0x54, 0x53) */
+/**
+ * @brief Reads SPI flash memory to search for the "$_TS" signature.
+ *
+ * This function initializes the SPI interface, reads blocks of 256 bytes from the SPI flash
+ * starting at the specified address, and searches each block for the byte sequence "$_TS".
+ * The search continues for up to 'size' blocks or until the sequence is found.
+ *
+ * size : 256 byte  base
+ * search $_TS  (0x24, 0x5f, 0x54, 0x53)
+ *
+ * @param addr The starting address in SPI flash memory to begin reading.
+ * @param size The maximum number of 256-byte blocks to read and search.
+ * @return UINT8 Returns 1 if the "$_TS" signature is found, 0 otherwise.
+ */
 UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 {
 	UINT8 findit = 0;
@@ -758,16 +706,16 @@ UINT8 Oem_ReadTopSwapSpi(UINT32 addr,UINT16 size)
 }
 #endif
 
-/*
- * @subroutine - Hook_Before_FlashECCode
- * @function - Hook function 0xDC
- * @upstream - By call
- * @input    - None
- * @return   - None
- * @note     - None
+/**
+ * @brief Hook function to be called before flashing EC code.
+ *
+ * This function is intended to perform necessary hardware preparations
+ * before the Embedded Controller (EC) code is flashed. Typical actions
+ * may include setting the fan PWM value, updating the output duty cycle
+ * for a specific PWM channel, and configuring the RAM code port.
+ *
+ * Note: The actual implementation is currently commented out.
  */
-
-
 //void Hook_Before_FlashECCode(void)
 //{
 //    PWM_Fan1Value = 0x98;
@@ -803,7 +751,24 @@ const sInitProtectEflashReg ProtectEflash_TBL[] =
 	{0xFE, 0x5A},   // Protect signature
 	{0xFF, 0x5A},   // Protect signature
 };
-//-Jay20130110 modify_protect_Eflash_Area
+
+/**
+ * @brief Protects a specific area of the embedded Flash (eFlash) by verifying and updating its contents.
+ *
+ * This function reads a 256-byte block from the eFlash at address 0x7FF00 into the SPIBuffer.
+ * It then compares the contents of SPIBuffer at specific indices (as defined in ProtectEflash_TBL)
+ * with the expected values. If any value differs, it updates the SPIBuffer with the correct value.
+ * If any changes were made, the function erases the corresponding eFlash sector (using either
+ * 1K or 4K erase command depending on the flash size) and writes the updated buffer back to eFlash.
+ * Finally, it sets the SCECB bit in the HINSTC1 register to indicate the completion of the operation.
+ *
+ * The function is designed to ensure that protected areas of the eFlash contain the correct
+ * configuration or protection values, preventing unauthorized modification.
+ *
+ * @note The function assumes that ProtectEflash_TBL and SPIBuffer are properly defined and initialized.
+ * @note The erase command used depends on the flash size as determined by FLHCTRL5R.
+ * @note Some code sections are commented out, possibly for alternative protection mechanisms.
+ */
 void eRPMC_Protect_Eflash_Area(void)
 {
 	WORD i,j;
