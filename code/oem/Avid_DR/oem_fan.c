@@ -52,109 +52,94 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 //              Fan table 1
 //===========================================================================
 
-const thermal ThermalTable1_KR_GN21[] =
-{
-	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  33,   0,  48,  45,  18,  16  }, // Level 0
-	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  52,  49,  24,  21  }, // Level 2
-	{  70,  99,  40,  36,  55,  51,  26,  24  }, // Level 3
-	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
-	{  89,  77,   0,  99,   0,  99,  29,  32  }, // Level 5
-	{  90,  85,   0,  99,   0,  99,  33,  35  }, // Level 6
-	{  92,  86,   0,  99,   0,  99,  36,  39  }, // Level 7
-	{  93,  87,   0,  99,   0,  99,  42,  44  }, // Level 8
-	{  95,  89,   0,  99,   0,  99,  45,  47  }, // Level 9
-	{ 127,  90,   0,  99,   0,  99,  48,  51  }, // Level 10
-	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
-};
-
 const thermal ThermalTable1_DR_GN22[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  33,   0,  48,  45,  19,  16  }, // Level 0
-	{   0,  99,  36,  30,  50,  47,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  52,  49,  23,  21  }, // Level 2
-	{  70,  99,  40,  36,  55,  51,  25,  23  }, // Level 3
-	{  86,  68,   0,  37,   0,  53,  28,  26  }, // Level 4
-	{  89,  77,   0,  99,   0,  99,  29,  31  }, // Level 5
-	{  90,  85,   0,  99,   0,  99,  32,  35  }, // Level 6
-	{  92,  86,   0,  99,   0,  99,  36,  38  }, // Level 7
-	{  93,  87,   0,  99,   0,  99,  41,  43  }, // Level 8
-	{  95,  89,   0,  99,   0,  99,  44,  46  }, // Level 9
-	{ 127,  90,   0,  99,   0,  99,  48,  51  }, // Level 10
-	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
+	{   0,  99,  32,   0,  47,  45,  16,  14  }, // Level 0
+	{   0,  99,  33,  30,  50,  47,  19,  17  }, // Level 1
+	{   0,  99,  34,  31,  52,  49,  21,  19  }, // Level 2
+	{   0,  99,  36,  33,  54,  51,  22,  20  }, // Level 3
+	{  70,  99,  38,  34,  57,  53,  23,  22  }, // Level 4
+	{  86,  68,   0,  35,   0,  55,  26,  24  }, // Level 5
+	{  89,  77,   0,  99,   0,  99,  28,  26  }, // Level 6
+	{  90,  85,   0,  99,   0,  99,  29,  27  }, // Level 7
+	{  92,  86,   0,  99,   0,  99,  31,  29  }, // Level 8
+	{  93,  87,   0,  99,   0,  99,  33,  31  }, // Level 9
+	{  95,  89,   0,  99,   0,  99,  35,  34  }, // Level 10
+	{ 127,  90,   0,  99,   0,  99,  39,  37  }, // Level 11
+};
+
+
+const thermal ThermalTable1_DR_GN22_PM[] =
+{
+	/* Performance mode */
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  34,   0,  47,  45,  16,  14  }, // Level 0
+	{   0,  99,  36,  33,  50,  47,  20,  17  }, // Level 1
+	{   0,  99,  38,  34,  52,  49,  21,  19  }, // Level 2
+	{   0,  99,  40,  36,  54,  51,  23,  21  }, // Level 3
+	{  52,  99,  42,  38,  57,  53,  25,  22  }, // Level 4
+	{  52,  50,   0,  41,   0,  55,  27,  25  }, // Level 5
+	{  55,  51,   0,  99,   0,  99,  28,  26  }, // Level 6
+	{  56,  52,   0,  99,   0,  99,  30,  27  }, // Level 7
+	{  56,  52,   0,  99,   0,  99,  32,  30  }, // Level 8
+	{  58,  54,   0,  99,   0,  99,  34,  32  }, // Level 9
+	{  59,  55,   0,  99,   0,  99,  36,  34  }, // Level 10
+	{ 127,  56,   0,  99,   0,  99,  39,  37  }, // Level 11
 };
 
 const thermal ThermalTable1_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  48,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 11
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  45,   43 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 11
 };
 //===========================================================================
 //              Fan table 2
 //===========================================================================
-const thermal ThermalTable2_KR_GN21[] =
-{
-	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  18,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  54,  51,  24,  21  }, // Level 2
-	{  68,  99,  40,  36,  57,  53,  26,  24  }, // Level 3
-	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
-	{  72,  68,   0,  99,   0,  99,  29,  32  }, // Level 5
-	{  73,  70,   0,  99,   0,  99,  33,  35  }, // Level 6
-	{  74,  72,   0,  99,   0,  99,  36,  39  }, // Level 7
-	{  76,  73,   0,  99,   0,  99,  42,  44  }, // Level 8
-	{  77,  75,   0,  99,   0,  99,  45,  47  }, // Level 9
-	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
-	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
-};
-
 const thermal ThermalTable2_DR_GN22[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  35,  32,  50,  47,  19,  16  }, // Level 0
-	{   0,  99,  36,  33,  52,  49,  21,  19  }, // Level 1
-	{   0,  99,  38,  35,  54,  51,  23,  21  }, // Level 2
-	{  68,  99,  40,  36,  57,  53,  25,  23  }, // Level 3
-	{  70,  66,   0,  37,   0,  55,  28,  26  }, // Level 4
-	{  72,  68,   0,  99,   0,  99,  29,  31  }, // Level 5
-	{  73,  70,   0,  99,   0,  99,  32,  35  }, // Level 6
-	{  74,  72,   0,  99,   0,  99,  36,  38  }, // Level 7
-	{  76,  73,   0,  99,   0,  99,  41,  43  }, // Level 8
-	{  77,  75,   0,  99,   0,  99,  44,  46  }, // Level 9
-	{ 127,  76,   0,  99,   0,  99,  48,  51  }, // Level 10
-	{   0,   0,   0,  99,   0,  99,   0,   0  }, // Level 11
+	{   0,  99,  32,   0,  47,  45,  16,  14  }, // Level 0
+	{   0,  99,  33,  30,  50,  47,  19,  17  }, // Level 1
+	{   0,  99,  34,  31,  52,  49,  21,  19  }, // Level 2
+	{   0,  99,  36,  33,  54,  51,  22,  20  }, // Level 3
+	{  68,  99,  38,  34,  57,  53,  23,  22  }, // Level 4
+	{  70,  66,   0,  35,   0,  55,  26,  24  }, // Level 5
+	{  72,  68,   0,  99,   0,  99,  28,  26  }, // Level 6
+	{  73,  70,   0,  99,   0,  99,  29,  27  }, // Level 7
+	{  74,  72,   0,  99,   0,  99,  31,  29  }, // Level 8
+	{  76,  73,   0,  99,   0,  99,  33,  31  }, // Level 9
+	{  77,  75,   0,  99,   0,  99,  35,  34  }, // Level 10
+	{ 127,  76,   0,  99,   0,  99,  39,  37  }, // Level 11
 };
 
 const thermal ThermalTable2_FullSpeed[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 0
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 1
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 2
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 3
-	{ 127,   0, 127,   0, 127,   0,  48,   51 }, // Level 4
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 5
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 6
-	{ 127, 127, 127, 127, 127, 127,  48,   51 }, // Level 7
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 8
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 9
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 10
-	{   0,   0,   0,   0,   0,   0,  48,   51 }, // Level 11
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 0
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 1
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 2
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 3
+	{ 127,   0, 127,   0, 127,   0,  45,   43 }, // Level 4
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 5
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 6
+	{ 127, 127, 127, 127, 127, 127,  45,   43 }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  45,   43 }, // Level 11
 };
 /*
  * Smart Fan control table setting
@@ -383,7 +368,7 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	/*
 	 * Determine the fan level according to the CPU & thermistor temperature
 	 */
-	if (fan_level_t < ((sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable1_DR_GN22)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
@@ -527,7 +512,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	 * Determine the fan level according to the GPU & thermistor temperature
 	 */
 
-	if (fan_level_t < ((sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable2_DR_GN22)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both GPU Temperature & thermistor temperature acheive
@@ -843,11 +828,31 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 
-			while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
+			while (index<(sizeof(ThermalTable1_DR_GN22)/sizeof(thermal)))
 			{
-				switch (u8PMIC_MPS_Id)
+				if (((u8THERMAL_MODE & 0x0F) == performance_mode) || ((u8THERMAL_MODE & 0x0F) == extreme_mode))
 				{
-				case K_BOARD_ID_G3V :
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22_PM[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_DR_GN22_PM[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22_PM[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22_PM[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22_PM[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22_PM[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_DR_GN22_PM[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_DR_GN22_PM[index].CFan2_Tar_RPM;
+				}
+				else
+				{
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22[index].CFan_On;
 					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_DR_GN22[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
@@ -866,28 +871,6 @@ void InitThermalTable1(void)
 
 					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_DR_GN22[index].CFan1_Tar_RPM;
 					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_DR_GN22[index].CFan2_Tar_RPM;
-					break;
-
-				default:
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_KR_GN21[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_KR_GN21[index].CFan2_Tar_RPM;
-					break;
 				}
 
 				index++;
@@ -899,8 +882,22 @@ void InitThermalTable1(void)
 	}
 }
 
-/*
- * Init. thermal table 2
+/**
+ * @brief Initializes the thermal table for fan control based on system configuration.
+ *
+ * This function sets up the fan control parameters in the `asthermalVarsTable02` array
+ * according to the current hardware model and board ID. It supports different thermal
+ * tables for HP gaming models and other models, and handles both IR sensor and NTC sensor
+ * configurations.
+ *
+ * - For HP gaming models with forced full or max fan speed, it loads parameters from
+ *   `ThermalTable2_FullSpeed`.
+ * - For other cases, it loads parameters from `ThermalTable2_DR_GN22`.
+ * - The function updates fan on/off thresholds, sensor-specific thresholds, and target RPMs.
+ * - It also sets global variables for fan levels and target RPMs.
+ *
+ * @note The function uses conditional compilation for HP gaming models and IR sensor support.
+ * @note The function assumes that the arrays and variables used are properly defined elsewhere.
  */
 void InitThermalTable2(void)
 {
@@ -945,52 +942,27 @@ void InitThermalTable2(void)
 		switch (u8Board_Id)
 		{
 		default:
-			while (index<(sizeof(ThermalTable2_KR_GN21)/sizeof(thermal)))
+			while (index<(sizeof(ThermalTable2_DR_GN22)/sizeof(thermal)))
 			{
-				switch (u8PMIC_MPS_Id)
+				*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
+				*asthermalVarsTable02[index].Fan_Off=ThermalTable2_DR_GN22[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+				if (u8Thermal_Id == Use_IR_Sensor)
 				{
-				case K_BOARD_ID_G3V :
-					*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
-					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_DR_GN22[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_IR_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_IR_Off;
-					}
-					else
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_IR_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_IR_Off;
+				}
+				else
 #endif
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_NTC_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_DR_GN22[index].CFan1_Tar_RPM;
-					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_DR_GN22[index].CFan2_Tar_RPM;
-					break;
-
-				default :
-					*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
-					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_KR_GN21[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_IR_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_KR_GN21[index].CFan_NTC_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_KR_GN21[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_KR_GN21[index].CFan1_Tar_RPM;
-					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_KR_GN21[index].CFan2_Tar_RPM;
+				{
+					*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_NTC_On;
+					*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_NTC_Off;
 				}
 
+				*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_DR_GN22[index].CFan1_Tar_RPM;
+				*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_DR_GN22[index].CFan2_Tar_RPM;
+				break;
 				index++;
 			}
 
@@ -1194,8 +1166,18 @@ void FanInitOff(void)
 #endif
 }
 
-/*
- * The function of get fan RPM
+/**
+ * @brief Retrieves and calculates the current speed (RPM) of Fan 1.
+ *
+ * This function reads the tachometer high and low byte registers for Fan 1,
+ * calculates the fan speed in RPM, and applies necessary corrections:
+ * - If the fan is set to ALT PWM type and the PWM value is 0, the speed is forced to 0.
+ * - If the tachometer registers are non-zero, the speed is calculated using the formula:
+ *   RPM = 4312500 / TACH1P / ((tach_H * 256) + tach_L)
+ * - The calculated speed is capped at RPM1Max.
+ * - If the PWM value is 0, the speed is set to 0 regardless of tachometer values.
+ * The function may also send the RPM value via UART for debugging and updates the system
+ * with the new fan speed.
  */
 void GetFan1Speed(void)		// [CHECKED]
 {
