@@ -253,8 +253,10 @@ void Hook_Timer5msEvent(void)
 
 	if ((SystemIsS0) && (!u8HOST_CS_FLAG))
 	{
+#ifndef SUP_DISABLE_CPU_PROCHOT
 		/* CPU prochot control */
 		CPU_Prochot_Check();
+#endif
 		/* GPU prochot control */
 		GPU_Prochot_Check();
 #if 0 //(PLATFORM_ID == INTEL_PLATFORM)
