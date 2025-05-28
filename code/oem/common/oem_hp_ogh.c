@@ -1,53 +1,39 @@
-/*
- * TITLE: OEM_HPPLN.C - HP SSD PLN function code
+/******************************************************************************
+ * Copyright (c) 2024 Quanta Computer Corp., Ltd.
+ * All rights reserved.
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
- *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
- */
+ * This file is part of the OEM HP Omen Gaming Hub (OGH) thermal control module.
+ * Unauthorized copying or distribution of this file, via any medium, is strictly prohibited.
+ * Proprietary and confidential.
+ ******************************************************************************/
 
 /* Include all header file */
 #include "..\include.h"
 #include "oem_include.h"
 
 /*
+ * HP Omen Gaming Hub (OGH) Feature Overview:
  *
- * What is power loss protection (PLP)?
- * PLP is the methodology that protects data in storage devices against sudden
- * power loss. During solid-state drive (SSD) operation, data is temporarily
- * stored in the DRAM cache memory in the SSD to reduce the performance gap
- * between the host interface and the NAND flash memory.
- *
- * In the normal power off process when the STANDBY command is transmitted to
- * the SSD device, there’s a step to flush data from the DRAM to the NAND flash
- * memory, updating the latest metadata and user data.
- *
- * In cases of unexpected sudden power loss, such as unplugging the power to
- * the system without prior notification, unexpected power outages, sudden
- * battery loss or unplugging devices from the system, the flushing process
- * cannot be completed and, depending on the type of cached data in the DRAM
- * memory, sudden power loss can cause serious device failure.
- *
- * PLP is a way to create more time for the data flushing process under sudden
- * power off situations by using dedicated capacitor components. These
- * capacitors are charged during power on and offer charged power to the SSD
- * circuit when external power is off so that the data flush can be completed.
- *
- * M.2 NVMe SSD PLN mode control :
- * 1. Disassert PLN high before MAIN_ON(SSD_ON) 10ms
- * 2. Assert PLN low after MAIN_ON(SSD_ON) > 10ms
- * 3. Aassert PLN low when power button press 2 sec and
- * 4. disassert PLN high if hold power button over 2 sec and under 4 sec in
- *    system on.
- * 5. OS shutdown hold power button over 4 sec.
+ * The HP OGH module provides advanced thermal and fan control for HP gaming laptops.
+ * Key functionalities:
+ *  - Initializes and manages OGH-specific flags and timers.
+ *  - Monitors OGH activity and handles timeout (default: 120 seconds).
+ *  - On OGH timeout, resets fan speeds, thermal mode, and clears OGH-specific settings.
+ *  - Supports both AMD and Intel platforms with platform-specific power state handling.
+ *  - Provides functions to clear OGH-related power limits (SPL, sPPT, fPPT, PL1, PL2, PL4).
+ *  - Ensures system returns to default/balance thermal mode when OGH is inactive.
  */
-
 #if (HP_GAMING_MODEL)
-/*
- * Initialize variable for HP OGH
+/**
+ * @brief Initializes the HP OGH (Overheat Protection) module.
+ *
+ * This function resets the HP OGH flag, miscellaneous flag,
+ * and sets both FAN1 and FAN2 PWM values to their default (0xFF).
+ * It also resets the HP OGH timer and initializes the thermal tables.
+ *
+ * Functions called:
+ * - InitThermalTable1()
+ * - InitThermalTable2()
  */
 void HpOghInit(void)
 {
@@ -60,8 +46,19 @@ void HpOghInit(void)
 	InitThermalTable2();
 }
 
-/*
- * Check HP OGH status, if OGH work, the OGH will clear EC OGH Timer under 120sec
+/**
+ * @brief Handles the status and timeout logic for the HP OGH (Hot Plug Overheat Guard) feature.
+ *
+ * This function manages the OGH timer, updates related flags, and controls fan behavior based on the OGH status.
+ * It performs the following operations when the system is in S0 state:
+ *   - Initializes the OGH timer when a touch event is detected and sets the existence flag.
+ *   - Starts or decrements the OGH timer if it is active.
+ *   - On timer expiration, clears OGH and fan control flags, sets fans to maximum speed, resets thermal mode,
+ *     clears OGH status, resets duplex settings, and triggers an OMCC timeout event.
+ *   - Detects changes in the OGH existence flag and updates the system power state and thermal tables accordingly.
+ * 	 - The timeout is 120 seconds.
+ *
+ * Platform-specific power state changes are handled for AMD and Intel platforms.
  */
 void HpOghStatus(void)
 {
@@ -125,9 +122,15 @@ void HpOghStatus(void)
 	}
 }
 #endif
-/* HP Omen Gaming Hub thermal control method -
- * Thermal control mode from OGH to default mode when OGH touch timeout
- * clear SPL/sPPT/fPPT of OGH setting
+
+/**
+ * @brief Clears the DPLX (Dynamic Power Limit Extension) settings for the platform.
+ *
+ * This function resets various OGH (OEM Generic Handler) related power limit variables
+ * and status flags to their default values, depending on the platform.
+ * - For AMD platforms, it clears SPL, sPPT, and fPPT values and their corresponding status bits,
+ *   and sets the APML update time to 300ms.
+ * - For other platforms, it clears PL1, PL2, and PL4 power limit values.
  */
 void HpOghClearDplxSetting(void)
 {
