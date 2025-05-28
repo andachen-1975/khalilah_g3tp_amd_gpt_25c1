@@ -785,7 +785,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 			{
 				if (u16PD_SysCurrent)
 				{
-					if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))			/* 65W~89W	*/
+					if ((u16PD_SysWatt >= (45*2)) && (u16PD_SysWatt < (65*2)))			/* 65W~89W	*/
+					{
+						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_45W;
+					}
+					else if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))			/* 65W~89W	*/
 					{
 						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
 					}
@@ -868,14 +872,28 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				if (u8BAT1_Cell == 4)		/* 4Cell */
 				{
 					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_4S1P;
 				}
-				else							/* 3Cell */
+
+#ifndef SUP_2S_Battery
+				else /* 3Cell */
 				{
 					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_3S2P;
 				}
+
+#else
+				else if (u8BAT1_Cell == 3)	/* 3Cell */
+				{
+					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_3S2P;
+				}
+				else /* 2 Cell */
+				{
+					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_2S1P;
+				}
+
+#endif
 			}
 			else
 			{
@@ -889,14 +907,28 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (u16BAT1_DVOLT >= 15400)		/* 4Cell */
+				if (u8BAT1_Cell == 4)		/* 4Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting_4S1P;
 				}
-				else							/* 3Cell */
+
+#ifndef SUP_2S_Battery
+				else /* 3Cell */
 				{
 					u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting_3S2P;
 				}
+
+#else
+				else if (u8BAT1_Cell == 3)	/* 3Cell */
+				{
+					u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting_3S2P;
+				}
+				else
+				{
+					u16SBC_MIN_SYS_VOLT = BQ24800_0x3E_Setting_2S1P;
+				}
+
+#endif
 			}
 			else
 			{

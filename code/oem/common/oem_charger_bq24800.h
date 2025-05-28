@@ -14,6 +14,8 @@
 #ifndef OEM_CHARGER_BQ24800_H
 #define OEM_CHARGER_BQ24800_H
 
+#include "oem_project.h"
+
 #ifdef BQ24800
 	/********************************************
 	*
@@ -319,6 +321,7 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
+	#define BQ24800_0x3C_Setting_PD_45W		0x1254
 	#define BQ24800_0x3C_Setting_PD_65W		0x0A54
 	#define BQ24800_0x3C_Setting_PD_90W		0x4A54
 	#define BQ24800_0x3C_Setting_PD_100W	0x4A54
@@ -358,6 +361,7 @@
 	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 	#define BQ24800_0x3D_Setting_4S1P	0x622B
 	#define BQ24800_0x3D_Setting_3S2P	0x762B
+	#define BQ24800_0x3D_Setting_2S1P	0x692B
 
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
@@ -378,6 +382,7 @@
 	#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_3S2P
 	#define BQ24800_0x3E_Setting_4S1P	0x2F00
 	#define BQ24800_0x3E_Setting_3S2P	0x2300
+	#define BQ24800_0x3E_Setting_2S1P	0x1700
 	#define REG3E_MSV_MASK				0x3F00
 	/*
 	* BQ24800 REG 0x14 Charge Current
