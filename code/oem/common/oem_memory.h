@@ -958,7 +958,8 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_RTL_TEMP             	ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
 #define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
 #define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
-/* Free 0x035A ~ 0x035B */
+#define u8THERMISTOR4_TEMP      	ECMEM_U8(ECRAM+0x5A)  	/* GPI6 (TM6) Thermistor Temp */
+/* Free 0x035A */
 #define u8CORE2_TEMP            	ECMEM_U8(ECRAM+0x5C)  	/* CPU Core #2 Temperature */
 #define u8SYSTEM_STATUS   	        ECMEM_U8(ECRAM+0x5D)
 #ifdef HP_LID_AUTO_WAKE_24C2
@@ -2134,9 +2135,10 @@ typedef struct _AMD_GPU_Data
 #define u8Thermistor3_Dbg_Temp		ECMEM_U8(OEMRAM5+0xF0)
 #define Thermal62368Status			ECMEM_U8(OEMRAM5+0xF1)
 #define Trigger62368SetWatt     	BIT0
+#define u8Thermistor4_Dbg_Temp		ECMEM_U8(OEMRAM5+0xF2)
 
 
-/* Free 0x05F2 ~ 0x05F7 */
+/* Free 0x05F3 ~ 0x05F7 */
 
 /* ### 0x05F8 ~ 0x05FF ###
  * OEM G-Sensor function

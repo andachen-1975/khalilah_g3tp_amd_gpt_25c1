@@ -884,5 +884,45 @@ void Thermistor3_ADC(void)		// [CHECKED]
 	}
 }
 
+
+/**
+ * @brief Reads and processes the temperature value from Thermistor 4 ADC.
+ *
+ * This function reads the ADC value from Thermistor 4 and converts it to a temperature value.
+ * Depending on compile-time configuration macros, it uses either a 10-bit or 8-bit conversion table.
+ * For the AMD_STT_V20_TM1 configuration, the function also converts the fractional part of the temperature
+ * using a specific float format. Otherwise, it uses an 8-bit conversion table.
+ * If thermistor support is not enabled, the temperature is set to 0.
+ * Additionally, if a debug temperature (u8Thermistor4_Dbg_Temp) is set, it overrides the measured value.
+ *
+ * @note
+ * - Requires the macros THERMISTOR4_SUPPORT and AMD_STT_V20_TM1 for full functionality.
+ * - Uses global variables for temperature storage and lookup tables for temperature conversion.
+ * - Calls external functions Read_Thermistor4_Temp() and ChangeTMFloatFormat().
+ */
+#ifdef THERMISTOR4_SUPPORT
+void Thermistor4_ADC(void)
+{
+#ifdef AMD_STT_V20_TM1
+	UINT16 temp_thermistor_adc;
+	UINT8 temp_thermistor_float,Thermistor4_Float;
+	temp_thermistor_adc = Read_Thermistor4_Temp();
+	u8THERMISTOR4_TEMP = Thermistor_10b_Temperature_Table[temp_thermistor_adc] / 100;
+	temp_thermistor_float = Thermistor_10b_Temperature_Table[temp_thermistor_adc] % 100;
+	Thermistor4_Float = ChangeTMFloatFormat(temp_thermistor_float);
+	u16Thermistor4_Temp = (u8THERMISTOR4_TEMP << 8) + Thermistor4_Float;
+#else
+	UINT8 temp_thermistor_adc;
+	temp_thermistor_adc = (UINT8)(Read_Thermistor4_Temp() >> 2);
+	u8THERMISTOR4_TEMP = Thermistor_8b_Temperature_Table[temp_thermistor_adc];
+#endif
+
+	if (u8Thermistor4_Dbg_Temp != 0)
+	{
+		u8THERMISTOR4_TEMP = u8Thermistor4_Dbg_Temp;
+	}
+}
+#endif
+
 /*-----------------------------------------------------------------------------
  * End of OEM_ADC.C */

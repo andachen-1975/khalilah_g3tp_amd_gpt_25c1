@@ -12,6 +12,8 @@
 #ifndef OEM_ADC_H
 #define OEM_ADC_H
 
+#include "oem_project.h"
+
 /*
  * The function of scaning ADC input
  */
@@ -80,8 +82,9 @@ extern void init_HW_VC_tablet_mode(void);
 extern void Thermistor1_ADC(void);
 extern void Thermistor2_ADC(void);
 extern void Thermistor3_ADC(void);
-
-
+#ifdef THERMISTOR4_SUPPORT
+	extern void Thermistor4_ADC(void);
+#endif
 #endif  //OEM_ADC_H
 /*-----------------------------------------------------------------------------
  * End of OEM_ADC.H */
