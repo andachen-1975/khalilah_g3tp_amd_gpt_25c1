@@ -10,6 +10,8 @@
  */
 #ifndef OEM_GPIO_H
 #define OEM_GPIO_H
+#include "oem_project.h"
+
 
 /*----------------------------------------------------------------------------
  * GPIO control
@@ -692,6 +694,8 @@
 #define GPU_FW_ON()				SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
 #define GPU_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 
+#define RTK_VR_FW_ON()			SET_MASK(GPDRF,BIT(5)) 		/* GPU_FW_ON HI	*/
+#define RTK_VR_FW_OFF()			CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 //-----------------------------------------------------------------------------
 // Define LED control
 //-----------------------------------------------------------------------------
@@ -808,7 +812,7 @@
 
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT() 	IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
-	#define IS_PD2_IRQ_ASSERT() 	0
+	#define IS_PD2_IRQ_ASSERT() 	IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
 
 	#define PD_RESET_ON_X(x)
 	#define PD_RESET_ON()

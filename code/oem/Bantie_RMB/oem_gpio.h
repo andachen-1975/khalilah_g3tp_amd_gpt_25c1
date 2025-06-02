@@ -485,12 +485,12 @@
  * GPH3(WLAN_RST#)		GPO			0			0			0
  * GPH4(SSD_PW)			GPO			0			0			0
  * GPH5(PCI_SERR#)		GPO			0			1			1
- * GPH6(AC_PRESENT_EC)	GPO			0			0			0
+ * GPH6(AC_PRESENT_EC)	GPO			0			0			1
  * GPH7(PLN#)			GPO			0			1			1
  */
 
 #define PORTH_INIT      0xA1        /* PORT DATA		*/
-#define GPOTH_INIT      0xA1        /* PORT GPO TYPE	*/
+#define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
 
 #define PORTH0_CTRL     OUTPUT     	/* NUM_LOCK_LED		*/		// modify
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL 	*/
@@ -812,7 +812,7 @@
 
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT() 	IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
-	#define IS_PD2_IRQ_ASSERT() 	0
+	#define IS_PD2_IRQ_ASSERT() 	IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
 
 	#define PD_RESET_ON_X(x)
 	#define PD_RESET_ON()
