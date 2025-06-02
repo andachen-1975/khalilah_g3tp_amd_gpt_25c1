@@ -197,4 +197,10 @@ void HookSetBatOCPLimit(void)
 	u16BAT1_OCP_HiLimit = DC3648;
 	u16BAT1_OCP_LoLimit = DC3648_R;
 
+	if (u8BAT1_Cell == 2)
+	{
+		u8BAT1_OCP_PEAK = DC8810_Peak;
+		u16BAT1_OCP_HiLimit = DC8810;
+		u16BAT1_OCP_LoLimit = DC8810_R;
+	}
 }

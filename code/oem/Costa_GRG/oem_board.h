@@ -40,9 +40,12 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC3648_Peak         	169
-#define DC3648              	117
-#define DC3648_R            	111
+#define DC3648_Peak         	67
+#define DC3648              	58
+#define DC3648_R            	52
+#define DC8810_Peak         	134
+#define DC8810              	126
+#define DC8810_R            	120
 #define DC3648_DIS_Peak     	169
 #define DC3648_DIS          	137
 #define DC3648_DIS_R        	131
@@ -151,12 +154,12 @@ typedef enum
  * Over Current Protect time value define
  */
 
-#define T_SYS_AC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */
-#define T_SYS_AC_OCP				64		/* 64 * 5ms = 320 ms */
-#define T_SYS_AC_OCP_REL			800		/* 800 * 5ms = 4.0 sec */
-#define T_SYS_DC_OCP_PEAK			60		/* 60 * 5ms = 300 ms */
-#define T_SYS_DC_OCP				60		/* 60 * 5ms = 300 ms */
-#define T_SYS_DC_OCP_REL			1000	/* 1000 * 5ms = 5.0 sec */
+#define T_SYS_AC_OCP_PEAK			8		/* 8 * 5ms = 40 ms */
+#define T_SYS_AC_OCP				32		/* 32 * 5ms = 160 ms */
+#define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
+#define T_SYS_DC_OCP_PEAK			8		/* 8 * 5ms = 40 ms */
+#define T_SYS_DC_OCP				32		/* 32 * 5ms = 160 ms */
+#define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 
 
 /*

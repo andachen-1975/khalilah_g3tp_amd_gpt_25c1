@@ -29,28 +29,14 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_UefiMode[] =	// no level(step) 0 ~ 3, only st
 	{ WRITE_SPL_VALUE,		{20		,20		,20		,20		,20		,20		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_sPPT_VALUE,		{20		,20		,20		,20		,20		,20		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_fPPT_VALUE,		{20		,20		,20		,20		,20		,20		}},	// fPPT		(PPT FAST)
-#ifdef APML_ACPI_DBG
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-#else
-	{ WRITE_P3T_VALUE,		{95		,15		,20		,20		,20		,95		}},	// P3T
-#endif
 	{ 0x3B,					{20		,20		,20		,20		,20		,20		}},	// APU only	(PPT APU ONLY)
+#ifdef APML_ACPI_DBG
+	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90		}},	// P3T
+#else
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
+#endif
 };
 
-const AMD_Pwr_table AMD_R9_PWR_TBL_AC_UefiMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
-	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
-#ifdef APML_ACPI_DBG
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-#else
-	{ WRITE_P3T_VALUE,		{95		,15		,20		,20		,20		,95		}},	// P3T
-#endif
-	{ 0x3B,					{20		,20		,20		,20		,20		,20		}},	// APU only	(PPT APU ONLY)
-};
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
 {
@@ -58,12 +44,12 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode[] =	// no level(step) 0 ~ 3, only st
 	{ WRITE_SPL_VALUE,		{20		,20		,20		,20		,20		,20		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_sPPT_VALUE,		{20		,20		,20		,20		,20		,20		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_fPPT_VALUE,		{20		,20		,20		,20		,20		,20		}},	// fPPT		(PPT FAST)
-#ifdef APML_ACPI_DBG
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-#else
-	{ WRITE_P3T_VALUE,		{95		,15		,20		,20		,20		,95		}},	// P3T
-#endif
 	{ 0x3B,					{20		,20		,20		,20		,20		,20		}},	// APU only	(PPT APU ONLY)
+#ifdef APML_ACPI_DBG
+	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		}},	// P3T
+#else
+	{ WRITE_P3T_VALUE,		{78		,78		,78		,78		,78		,78		}},	// P3T
+#endif
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_62368_Trigger[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
@@ -112,8 +98,9 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_TypeC_Dock[] =	// no level(step) 0 ~ 2.
 	{ 0x3B,					{20		,17		,14		,10		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-const AMD_Pwr_table AMD_R9_PWR_TBL_AC[] =
+const AMD_Pwr_table AMD_PWR_TBL_AC_HYB[] =
 {
+	/* AC mode with hybrid charging enable */
 	// (cmd)				level0	level1	level2	level3	level4	level5
 	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
@@ -124,12 +111,13 @@ const AMD_Pwr_table AMD_R9_PWR_TBL_AC[] =
 
 const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 {
+	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_SPL_VALUE,		{20		,17		,14		,12		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{32		,27		,23		,20		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{40		,34		,29		,25		,10		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_SPL_VALUE,		{15		,13		,14		,12		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_sPPT_VALUE,		{25		,25		,23		,20		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{30		,27		,29		,25		,10		,10		}},	// fPPT		(PPT FAST)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-	{ 0x3B,					{20		,17		,14		,12		,10		,10		}},	// APU only	(PPT APU ONLY)
+	{ 0x3B,					{15		,17		,14		,12		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL[] =			// BAT RSOC > 40 %
@@ -1091,11 +1079,11 @@ void apml_mailbox_runtime_service(void)
 					//i=4;		/* for write P3T only */
 					apml_runtime_pwr_tbl_cmd_step = i;
 
-					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
+					if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
 					{
-						cmd = AMD_R9_PWR_TBL_AC_UefiMode[i].cmd;
+						cmd = AMD_PWR_TBL_AC_HYB_UefiMode[i].cmd;
 						msgIn = 0;
-						msgIn = (UINT32)AMD_R9_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
+						msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					}
 					else
 					{
@@ -1155,23 +1143,16 @@ void apml_mailbox_runtime_service(void)
 				}
 				else
 				{
-					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
+					if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
 					{
-						cmd = AMD_R9_PWR_TBL_AC[i].cmd;
+						cmd = AMD_PWR_TBL_AC_HYB[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_AC_HYB[i].Var[step] * 1000;
 					}
 					else
 					{
 						cmd = AMD_PWR_TBL_AC[i].cmd;
-					}
-
-					msgIn = 0;
-
-					if (IS_MASK_SET(u8SYSTEM_FLAG2,amd_r9_apu))
-					{
-						msgIn = (UINT32)AMD_R9_PWR_TBL_AC[i].Var[step] * 1000;
-					}
-					else
-					{
+						msgIn = 0;
 						msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
 					}
 
