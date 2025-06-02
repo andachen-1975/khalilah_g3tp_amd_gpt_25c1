@@ -1078,20 +1078,9 @@ void apml_mailbox_runtime_service(void)
 				{
 					//i=4;		/* for write P3T only */
 					apml_runtime_pwr_tbl_cmd_step = i;
-
-					if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
-					{
-						cmd = AMD_PWR_TBL_AC_HYB_UefiMode[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_UefiMode[i].Var[step] * 1000;	// Unit: mW
-					}
-					else
-					{
-						cmd = AMD_PWR_TBL_AC_UefiMode[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
-					}
-
+					cmd = AMD_PWR_TBL_AC_UefiMode[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					apml_pwr_table_Index = 0x10;
 					apml_power_table_ecram(cmd, msgIn);
 				}
