@@ -711,6 +711,7 @@
 #if (THERMISTOR3_SUPPORT)
 	//	#define AMD_STT_V20_TM4					/* Define : Enable TM4 to STT temperature */
 #endif
+#define THERMISTOR4_SUPPORT						/* Define : Get TM0 temperature */
 #define EC_ADAPTER_RECHECK      		TRUE    //
 #define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
 #define EC_USBD_DYNAMIC_CHARGE			FALSE	// True: Support USB dynamic charge with ILIM_SEL pin (CDP and SDP2 switch on S0)
