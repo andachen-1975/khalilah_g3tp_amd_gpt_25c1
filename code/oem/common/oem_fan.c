@@ -363,6 +363,18 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_CPUTbl_RPM = 0x00;
 			u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
 		}
+
+#if (HP_INTEL_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_CPUTbl_RPM = 0x00;
+			u8Fan2_CPUTbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
@@ -468,6 +480,18 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 			u8Fan1_VGATbl_RPM = 0x00;
 			u8Fan2_VGATbl_RPM = 0x00;
 		}
+
+#if (HP_INTEL_FAN_POLICY_25C1)
+		else if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) && u8HOST_CS_FLAG)
+		{
+			/*
+			 * The Fan stop when battery only and fan always on enable in M.S
+			 */
+			u8Fan1_VGATbl_RPM = 0x00;
+			u8Fan2_VGATbl_RPM = 0x00;
+		}
+
+#endif
 		else
 		{
 			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
