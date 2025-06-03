@@ -4276,7 +4276,8 @@ typedef struct _Animation_Data
 #define u8LEDSpecialModeStep		ECMEM_U8(OEMRAM13+0x83)
 #define u8LEDSpecialModeTableSize	ECMEM_U8(OEMRAM13+0x84)
 #define u8LEDSpecialModeRunCnt		ECMEM_U8(OEMRAM13+0x85)
-/* Free 0x1386 ~ 0x1387 */
+#define u8LEDSpecialModeForce		ECMEM_U8(OEMRAM13+0x86)
+/* Free 0x1387 */
 
 /* ### 0x1388 ~ 0x138F ###
  * HP diagnostic 4 Zone keyboard backlight wave test mode

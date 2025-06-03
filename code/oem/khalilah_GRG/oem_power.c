@@ -1714,7 +1714,11 @@ UINT8 S5_S0Variable(void)
 	if (u8SKU_ID == FourZone_RGB)
 	{
 		/* Disable power on animation if keyboard backlight status is OFF */
-		if (u8KBLed_Status_Last == KBBL_OFF)
+		if ((u8KBLed_Status_Last == KBBL_OFF)
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+				&& (u8LEDSpecialModeForce == FALSE)
+#endif
+		   )
 		{
 			u8LEDSpecialModeRunCnt = 0;
 			u8LEDSpecialMode = 0;
@@ -1724,6 +1728,9 @@ UINT8 S5_S0Variable(void)
 			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 			u8LEDSpecialMode = 0;
 			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+			u8LEDSpecialModeForce = FALSE;
+#endif
 		}
 	}
 
@@ -2024,6 +2031,9 @@ UINT8 S0_S5Variable(void)
 				u8Wmi_Brightness = 0;
 				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
 				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+				u8LEDSpecialModeForce = TRUE;
+#endif
 			}
 		}
 	}
@@ -3511,6 +3521,9 @@ void Hook_LPCRST(void)
 					u8Wmi_Brightness = 0;
 					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
 					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+					u8LEDSpecialModeForce = TRUE;
+#endif
 				}
 			}
 		}
@@ -3580,10 +3593,20 @@ void Hook_LPCRST(void)
 	if (u8SKU_ID == FourZone_RGB)
 	{
 		/* Disable power on animation if keyboard backlight status is OFF */
-		if (u8KBLed_Status_Last == KBBL_OFF)
+		if ((u8KBLed_Status_Last == KBBL_OFF)
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+				&& (u8LEDSpecialModeForce == FALSE)
+#endif
+		   )
 		{
-			u8LEDSpecialModeRunCnt = 0;
-			u8LEDSpecialMode = 0;
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+
+			if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
+#endif
+			{
+				u8LEDSpecialModeRunCnt = 0;
+				u8LEDSpecialMode = 0;
+			}
 		}
 		else
 		{
@@ -3592,6 +3615,9 @@ void Hook_LPCRST(void)
 				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 				u8LEDSpecialMode = 0;
 				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+				u8LEDSpecialModeForce = FALSE;
+#endif
 			}
 			else
 			{

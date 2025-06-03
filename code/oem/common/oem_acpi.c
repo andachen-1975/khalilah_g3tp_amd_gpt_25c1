@@ -1168,6 +1168,19 @@ void ACPI_Cmd_5B_OOBE(void)
 		u8KBLed_Status = KBBL_FULL;
 		u8KBLed_Status_Last = KBBL_FULL;
 		Set_KBLED_PWM();
+#if (HP_4ZONE_PWRON_ANIMATION) && (HP_25C2_RGB_KB_OOBE_ANIMATION)
+
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
+			{
+				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+				u8LEDSpecialMode = 0;
+				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+			}
+		}
+
+#endif
 	}
 }
 
