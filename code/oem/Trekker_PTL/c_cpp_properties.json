@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "name": "Trekker_PTL",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "forcedInclude": [
+        "${workspaceFolder}/code/chip/chip_type.h",
+        "${workspaceFolder}/code/oem/Trekker_PTL/oem_project.h",
+        "${workspaceFolder}/code/oem/Trekker_PTL/oem_gpio.h"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/**"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "defines": [],
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ],
+  "version": 4
+}
