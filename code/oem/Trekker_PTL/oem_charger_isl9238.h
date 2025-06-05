@@ -127,7 +127,7 @@
 */
 #define ISL9238_0x4E_Setting_AC			0x0000
 #define ISL9238_0x4E_Setting_DC			0x0000
-#define ISL9238_0x4E_Setting_AC_DC		0x0020
+#define ISL9238_0x4E_Setting_AC_DC		0x0000
 
 /*
 * ISL9238 0x38 Control7
