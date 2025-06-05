@@ -892,23 +892,20 @@
 
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define	ISL9238
-	#define SUP_WA_LEARN_MODE
+	//#define SUP_WA_LEARN_MODE
+	#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
-
-	#define SUP_CV_NOT_ZERO
 #else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
 	//#define	BQ25728
 	#define	ISL9238
 	//#define SUP_WA_LEARN_MODE
 	#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
-
-	//#define SUP_PROT_NVDC
-	#define PROT_NVDC_EN_RSOC		30	//30
-	#define PROT_NVDC_DIS_RSOC		50	//50
-	#define SUP_CV_NOT_ZERO
-	#define SUP_CV_NOT_ZERO
 #endif
+//#define SUP_PROT_NVDC
+#define PROT_NVDC_EN_RSOC		30	//30
+#define PROT_NVDC_DIS_RSOC		50	//50
+#define SUP_CV_NOT_ZERO
 
 //------------------------------------------------------------
 // Debug Message function
