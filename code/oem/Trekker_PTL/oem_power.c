@@ -3955,7 +3955,14 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 		{
-			u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;   // 80C, LID close mode.
+			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;   // 80C, LID close mode.
+			}
+			else
+			{
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_DC;   // 80C, LID close mode.
+			}
 		}
 		else
 		{
@@ -3964,12 +3971,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
-#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)
-			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
-#endif
 			{
 				u16Thm_Lid_Shutdown_Cnt++;
 
