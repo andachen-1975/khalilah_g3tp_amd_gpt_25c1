@@ -502,8 +502,8 @@ void CheckBiosDebugHotKey(UINT8 matrix, UINT8 event)
 	}
 }
 #define DisableMEkey_LWin		0x82	// Left Window key
-#define DisableMEkey_LArrow		0xE6	// Left arrow
-#define DisableMEkey_RArrow		0xE7	// Right arrow
+#define DisableMEkey_LArrow		0xC8	// Left arrow
+#define DisableMEkey_RArrow		0xC9	// Right arrow
 
 void DisableMEHotkey_LWin(UINT8 event)
 {
