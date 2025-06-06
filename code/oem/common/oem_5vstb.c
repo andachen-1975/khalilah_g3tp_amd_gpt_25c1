@@ -31,6 +31,10 @@ void OEM_5VSTB_CTRL(void)
 		P_5VSTB_OFF();
 		DelayXms(30);
 		P_5VSTB_ON();
+#ifdef RTK_PD_RECONNECT_WA
+		SET_MASK(asPDDataS[PD_Port1].FlowVar[1],rtSet_reconnector);
+		SET_MASK(asPDDataS[PD_Port2].FlowVar[1],rtSet_reconnector);
+#endif
 	}
 }
 #endif //SUP_5VSTB_RST
