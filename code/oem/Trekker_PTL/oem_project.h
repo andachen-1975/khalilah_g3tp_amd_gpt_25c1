@@ -437,6 +437,7 @@
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
 #define HP_TWO_STEPS_RESET_TIMER	FALSE
 #define HP_PWRBTN_RESET_RTC			TRUE
+#define SUP_26C1_SHUTDOWN_MODE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define HP_BLT_SUPPORT				TRUE
@@ -633,7 +634,7 @@
 
 	#if (TYPEC_PD_TYPE & RTK_PD)
 		#define RTK_PD_GETVDO_WA			TRUE
-		#define RTK_PD_RECONNECT_WA			
+		#define RTK_PD_RECONNECT_WA
 	#else
 		#define RTK_PD_GETVDO_WA			FALSE
 	#endif
