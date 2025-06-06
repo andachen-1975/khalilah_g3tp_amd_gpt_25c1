@@ -633,6 +633,7 @@
 
 	#if (TYPEC_PD_TYPE & RTK_PD)
 		#define RTK_PD_GETVDO_WA			TRUE
+		#define RTK_PD_RECONNECT_WA			
 	#else
 		#define RTK_PD_GETVDO_WA			FALSE
 	#endif
