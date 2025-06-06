@@ -539,7 +539,7 @@
 	#define CURR_CHG_128			SBC_ChargeCurrent(128)
 	#define CURR_CHG_256			SBC_ChargeCurrent(256)
 	#define CURR_CHG_384			SBC_ChargeCurrent(384)
-	#define CURR_MAXCHG 			SBC_ChargeCurrent(8192)
+	#define CURR_MAXCHG 			8128
 
 	#if (BAT_CHARGER_SUPPORT)
 		#define SMBUS_CHG_TABLE_SIZE 		20		/* Manual setting*/
