@@ -109,6 +109,9 @@
 #include "oem_max6958.h"
 #include "oem_sw_watchdog.h"
 #include "oem_5vstb.h"
+#include "oem_thermal_sensor.h"
+#include "oem_thermal_sensor_nct.h"
+#include "oem_thermal_sensor_gmt.h"
 #if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 	#include "ti_tfu.h"
 #endif
