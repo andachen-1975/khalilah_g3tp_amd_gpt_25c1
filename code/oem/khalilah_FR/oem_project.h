@@ -28,7 +28,7 @@
 #define OMEN_G3TS					0x89	/* AMD Gorgon Point G3TS */
 #define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
 
-#define PROJECT_PLATFORM			OMEN_G3V	/* AMD Dragon Range G3TR */
+#define PROJECT_PLATFORM			OMEN_G3VA	/* AMD Dragon Range G3TR */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
