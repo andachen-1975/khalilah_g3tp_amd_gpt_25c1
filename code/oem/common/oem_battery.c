@@ -896,7 +896,6 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	CLEAR_MASK(u8BAT1_STATUS, bat_shipmode_error);
 	/* set OTP default to 55'C (2732+550) New battery OTP */
 	u16BAT1_OTP = T_SMB_55;
-	SetBatOCPLimit();
 
 	if (u16BAT1_DVOLT > BAT_4CELL_VOLT)
 	{
@@ -945,6 +944,7 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	}
 
 #endif
+	SetBatOCPLimit();
 }
 
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
