@@ -227,16 +227,8 @@ void SetPDAdpOcpMode(void)
 				u16AC_SYSI_HiLimit=((u32_ac_watt)*50);
 				/* AC mode OCP Low limit is -6W, unit is 10mW */
 				u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
-#if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
-				/* AC mode peak OCP is Sys adapter x1.1, unit is 10mW */
-				u16AC_Ocp_Peak=(((u32_ac_watt * 110) / 100)*50);
-#elif (PROJECT_PLATFORM == OMEN_G3TP)
 				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
-#else
-				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
-				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
-#endif
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else

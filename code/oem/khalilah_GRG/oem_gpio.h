@@ -96,7 +96,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if (PROJECT_PLATFORM == OMEN_G3TP)
+		#if (PROJECT_PLATFORM == OMEN_G3TS)
 			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
 			#define GCR19_INIT          (0x00|GPD2VS)
 		#else

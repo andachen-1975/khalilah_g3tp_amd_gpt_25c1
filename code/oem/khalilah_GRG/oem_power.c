@@ -305,15 +305,8 @@ UINT8 S0_Pch_Gpio_PwrOn(void)
 		pmic_Init_to_s0();
 #endif
 #ifdef HDMI_Retimer_FW_UPDATE
-#if (PROJECT_PLATFORM == OMEN_G3TP)
-
-		if (u8Board_Id == APU_KRK_STX_TI_PD_GN22)
-#endif
-		{
-			ANX_Init();
-			ANX_Update_Function();
-		}
-
+		ANX_Init();
+		ANX_Update_Function();
 #endif
 	}
 
