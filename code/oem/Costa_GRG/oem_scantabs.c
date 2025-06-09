@@ -27,89 +27,103 @@
 	#define KSCAN_RamDebug(x)   	{}
 #endif
 
+
+
 // For HP Small keyboard
 const UINT8 Keyboard_Tables[] =
 {
-	// 0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
+	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
 	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0x88,0x4A,0x49,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0xF9,0x4A,0x49,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
 };
-
+#if ((PROJECT_PLATFORM == ENVY_ARL_DIS)||(PROJECT_PLATFORM == ENVY_ARL_UMA)||(PROJECT_PLATFORM == ENVY_RPL))
+const UINT8 Keyboard_JP_Tables[] =
+{
+	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
+	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0xF9,0x4A,0x49,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0xC7,0xCB,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xCA,
+};
+#endif
 const UINT8 Keyboard_US2_Tables[] =
 {
-	//  Scanner Table 1
-	// 0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
+	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
 	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0x61,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0xBF,0x00,0x3A,0x88,0x4A,0xC0,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0xBF,0x00,0x3A,0xF9,0x4A,0xC0,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
+};
+
+const UINT8 Keyboard_BZ_Tables[] =
+{
+	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
+	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0xC3,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0xF9,0x51,0x49,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0xBE,0x00,0xBD,0x00,0x45,0x46,0x64,0x8A,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
 };
 
 const UINT8 Keyboard_US4_Tables[] =
 {
 	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
 	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0xBF,0x00,0x3A,0x88,0x4A,0xC0,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0xBF,0x00,0x3A,0xF9,0x4A,0xC0,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
 
 };
 
 const UINT8 Keyboard_US5_Tables[] =
 {
 	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
 	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0xC2,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0x88,0x4A,0x49,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0xC2,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0xF9,0x4A,0x49,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0x8A,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
 
 };
-
 
 const UINT8 Keyboard_US6_Tables[] =
 {
-	// 0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0xC5,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
+	//MY0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x00,0x31,0x00,0x55,0xB8,0x00,0xC5,0xF7,0xCC,
+	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0x00,
 	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xB6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0x88,0x4A,0x49,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0xC4,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
+	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xF5,
+	0xC1,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0x00,
+	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0xF9,0x4A,0x49,0x67,0x00,0xF3,0xEB,
+	0x00,0x16,0x26,0x64,0x25,0x1E,0x3E,0x00,0x3D,0x00,0x45,0x46,0x64,0xC4,0xC7,0xC9,
+	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0xC6,0xC8,
 
 };
 
-const UINT8 Keyboard_BZ_Tables[] =
-{
-	// 0   1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
-	0x00,0x58,0xAD,0x00,0x32,0xB4,0x51,0x8E,0x31,0x00,0x55,0xB8,0x00,0x8B,0xF2,0xE2,
-	0x00,0xEC,0xB0,0x82,0x34,0xB3,0x00,0x00,0x33,0x00,0x52,0xB7,0x00,0x00,0x66,0xE0,
-	0x8C,0x0D,0xAF,0x00,0x2C,0xB2,0x5B,0x00,0x35,0x00,0x54,0xC6,0x00,0x00,0x77,0xE8,
-	0x00,0x0E,0xAE,0x00,0x2E,0xB1,0x61,0x8E,0x36,0x00,0x4E,0xB5,0x84,0x00,0x5D,0xE9,
-	0x4A,0x1C,0x23,0x6A,0x2B,0x1B,0x42,0x00,0x3B,0x00,0x4C,0x4B,0x6A,0x00,0x5A,0xEA,
-	0x00,0x1A,0x21,0x67,0x2A,0x22,0x41,0x00,0x3A,0x88,0x51,0x49,0x67,0x00,0x29,0xEB,
-	0x00,0x16,0x26,0x64,0x25,0x1E,0xBE,0x00,0xBD,0x00,0x45,0x46,0x64,0x8A,0x99,0xE7,
-	0x00,0x15,0x24,0x13,0x2D,0x1D,0x43,0x00,0x3C,0xB9,0x4D,0x44,0x13,0x00,0x98,0xE6,
-};
 
 /**
 	 MY16  MY17
@@ -142,28 +156,28 @@ MX7|  V   |Space |
 
 const UINT8 Ext_Keyboard_Tables[] =
 {
-	//16   17   18		// 19X8 Scan Table
-	0xED,0x6C,0x00,
-	0x7C,0x75,0x00,
-	0x7B,0x7D,0x00,
-	0x74,0x79,0x00,
-	0x71,0x7A,0x00,
-	0x73,0x72,0x00,
-	0x6B,0x69,0x00,
-	0x70,0x81,0x00,
+	//16   17   18          // 19X8 Scan Table
+	0xED,0x6C,/*q*/0x15,
+	0x7C,0x75,/*w*/0x1D,
+	0x7B,0x7D,/*e*/0x24,
+	0x74,0x79,/*r*/0x2D,
+	0x71,0x7A,/*a*/0x1C,
+	0x73,0x72,/*s*/0x1B,
+	0x6B,0x69,/*d*/0x23,
+	0x70,0x81,/*f*/0x2B,
 };
 
 const UINT8 Ext_Keyboard_BZ_Tables[] =
 {
-	//16   17   18		// 19X8 Scan Table
-	0xED,0x6C,0x00,
-	0x7C,0x75,0x00,
-	0x7B,0x7D,0x00,
-	0x74,0xF7,0x00,
-	0x71,0x7A,0x00,
-	0x73,0x72,0x00,
-	0x6B,0x69,0x00,
-	0x70,0x81,0x00,
+	//16   17   18          // 19X8 Scan Table
+	0xED,0x6C,/*q*/0x15,
+	0x7C,0x75,/*w*/0x1D,
+	0x7B,0x7D,/*e*/0x24,
+	0x74,0xF6,/*r*/0x2D,
+	0x71,0x7A,/*a*/0x1C,
+	0x73,0x72,/*s*/0x1B,
+	0x6B,0x69,/*d*/0x23,
+	0x70,0x81,/*f*/0x2B,
 };
 
 //-----------------------------------------------------------------
@@ -706,13 +720,12 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F1 (Help)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F1(UINT8 event)
-{
-#if 0
 
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F1 (Monitor/Display Toggle)
+//----------------------------------------------------------------------------
+void Monitor_Toggle(UINT8 event)
+{
 	if (IS_MASK_SET(u8POWER_FLAG2, win7_os) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 	{
 		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))	/* HP action key */
@@ -828,101 +841,14 @@ void HotKey_Fn_F1(UINT8 event)
 	}
 
 	u8KBC_HOTKEY = 4;
-#endif
-
-	if ((IS_MASK_SET(u8POWER_FLAG2, quickweb_mode))	// QuickWeb
-			||(IS_MASK_SET(u8POWER_FLAG2, suse_os))    // uBuntuOS  +20120504
-			||(IS_MASK_CLEAR(u8SYS_MISC1,acpi_os)) 	//@@531200-3 For BIOS password issue
-	   )
-	{
-		if (event!=REPEAT_EVENT)
-		{
-			simple_code(0x05, event);           // F1
-		}
-	}
-	else if (IS_MASK_SET(u8POWER_FLAG2, linux_os))	// +20111124 ++>
-	{
-		if (event != REPEAT_EVENT)
-		{
-			e0_prefix_code(0x31, event);		// E0 31
-		}
-	}
-	else
-	{
-		if (event!=REPEAT_EVENT)
-		{
-			if (event==MAKE_EVENT)
-			{
-				u8KBC_HOTKEY = 1;
-#if 1
-				// WIN+CTRL+ALT+SHIFT+SPACE = Emoji	 //@523000-2 begin
-				e0_prefix_code(0x1F, event);	// Left winkey
-				simple_code(0x14, event);		// Left ctrl
-				simple_code(0x11, event);		// Left alt
-				simple_code(0x12, event);		// Left shift
-				simple_code(0x29, event);		// Space
-#else
-				e0_prefix_code(0x1F, event);
-				simple_code(0x49, event);
-#endif
-			}
-			else
-			{
-#if 1
-				// WIN+CTRL+ALT+SHIFT+SPACE = Emoji
-				simple_code(0x29, event);		// Space
-				simple_code(0x12, event);		// Left shift
-				simple_code(0x11, event);		// Left alt
-				simple_code(0x14, event);		// Left ctrl
-				e0_prefix_code(0x1F, event);	// Left winkey
-#else
-				simple_code(0x49, event);
-				e0_prefix_code(0x1F, event);
-#endif									//@523000-2 end
-			}
-		}
-	}
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F2 (Brightness Down)
+// The function of hotkey Fn + F5 (Keyboard backlit)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F2(UINT8 event)
-{
-	if (event != BREAK_EVENT)
-	{
-		u8KBC_HOTKEY = 2;
-		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
-	}
-
-	e0_prefix_code(0x5D, event);		/* E0 2B */
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F3 (Brightness Up)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F3(UINT8 event)
-{
-	if (event != BREAK_EVENT)
-	{
-		u8KBC_HOTKEY = 3;
-		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
-	}
-
-	e0_prefix_code(0x5D, event);		/* E0 2B */
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F4 (Keyboard Backlight)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F4(UINT8 event)
+void keyboard_Backlit(UINT8 event)
 {
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
-	{
-		return;
-	}
-
-	if (u8SKU_ID != OneZone_White)
 	{
 		return;
 	}
@@ -1045,7 +971,7 @@ void HotKey_Fn_F4(UINT8 event)
 		u8Hotkey_Delay_Time = 0;
 	}
 
-#else
+#else //(HP_KB_BL_HOTKEY_25C1)
 
 	if (event == MAKE_EVENT)
 	{
@@ -1073,8 +999,7 @@ void HotKey_Fn_F4(UINT8 event)
 				CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			}
 
-			/* Change Backlit status!!
-			   Before 25C1: OFF -> 100% -> 50% */
+			/* Change Backlit status!! */
 			if (u8KBLed_Status_Last < KBBL_HALF)
 			{
 				u8KBLed_Status_Last++;
@@ -1085,7 +1010,7 @@ void HotKey_Fn_F4(UINT8 event)
 			}
 
 			/* Only for OGH get KB Brightness status */
-			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+			if (u8SKU_ID == FourZone_RGB)
 			{
 				if (u8KBLed_Status_Last == KBBL_FULL)
 				{
@@ -1130,7 +1055,7 @@ void HotKey_Fn_F4(UINT8 event)
 #endif /*HP_CONNECTEDSTANDBY*/
 	}
 
-#endif
+#endif // (HP_KB_BL_HOTKEY_25C1)
 
 	if (IS_MASK_SET(u8POWER_FLAG2, linux_os))
 	{
@@ -1143,50 +1068,98 @@ void HotKey_Fn_F4(UINT8 event)
 			simple_code(0x03, event);			/* F5 */
 		}
 	}
-
-	u8KBC_HOTKEY = 4;
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F5 (Mute)
+// The function of hotkey Fn + F3 (Brightness Down)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F5(UINT8 event)
+void Brightness_Down(UINT8 event)
+{
+	if (event != BREAK_EVENT)
+	{
+		u8KBC_HOTKEY = 3;
+		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
+	}
+
+	e0_prefix_code(0x5D, event);		/* E0 2B */
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F4 (Brightness Up)
+//----------------------------------------------------------------------------
+void Brightness_Up(UINT8 event)
+{
+	if (event != BREAK_EVENT)
+	{
+		u8KBC_HOTKEY = 4;
+		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
+	}
+
+	e0_prefix_code(0x5D, event);		/* E0 2B */
+}
+
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F6 (Speaker mute)
+//----------------------------------------------------------------------------
+void Speaker_Mute(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
 	{
-		u8KBC_HOTKEY = 5;
+		u8KBC_HOTKEY = 6;
 		e0_prefix_code(0x23, event);		/* Mute Scan code */
 	}
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F6 (Volume Down)
+// The function of hotkey Fn + F7 (Speaker volume down)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F6(UINT8 event)
-{
-	u8KBC_HOTKEY = 6;
-	e0_prefix_code(0x21, event);			/* VolDn Scan code */
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F7 (Volumn Up)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F7(UINT8 event)
+void Volume_Down(UINT8 event)
 {
 	u8KBC_HOTKEY = 7;
-	e0_prefix_code(0x32, event);			/* VolUp Scan code */
+	e0_prefix_code(0x21,event);                 // VolDn Scan code
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F8 (MIC mute)
+// The function of hotkey Fn + F8 (Speaker volume up)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F8(UINT8 event)
+void Volume_Up(UINT8 event)
 {
-#if 0
 	u8KBC_HOTKEY = 8;
-	e0_prefix_code(0x15,event);				/* Previous Track */
-#endif
+	e0_prefix_code(0x32,event);                 // VolUp Scan code                 // VolDn Scan code
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F (Previous track)
+//----------------------------------------------------------------------------
+void Previous_Key(UINT8 event)
+{
+	u8KBC_HOTKEY = 9;
+	e0_prefix_code(0x15,event);                 // Previous Track
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F10 (Play/Pause)
+//----------------------------------------------------------------------------
+void Play_Pause(UINT8 event)
+{
+	if (event!=REPEAT_EVENT)
+	{
+		u8KBC_HOTKEY = 10;
+		e0_prefix_code(0x34,event);             // Play/Pause
+	}
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F10 (Next track)
+//----------------------------------------------------------------------------
+void Next_Key(UINT8 event)
+{
+	u8KBC_HOTKEY = 11;
+	e0_prefix_code(0x4D,event);                 // Next Track
+}
 
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F10 (Mic Mute)
+//----------------------------------------------------------------------------
+void Mic_Mute(UINT8 event)
+{
 	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 	{
 		return;
@@ -1198,146 +1171,90 @@ void HotKey_Fn_F8(UINT8 event)
 	if (event != REPEAT_EVENT)
 	{
 		u8WMI_HOTKEY = WMI_MIC_MUTE_event;
-		e0_prefix_code(0x16, event);			// E0 02
+		e0_prefix_code(0x16, event);            // E0 02
 	}
 
 	if (event == BREAK_EVENT)
 	{
-		simple_code(0x07, event);				// F12, 0x58
-		ECQEvent(Q_BEZEL, SCIMODE_NORMAL);		// Q60
+		simple_code(0x07, event);               // F12, 0x58
+		ECQEvent(Q_BEZEL, SCIMODE_NORMAL);      // Q60
 	}
-
-	u8KBC_HOTKEY = 8;
 }
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F9 (Previous Key)
+// The function of hotkey Fn + F10 (Screen shot)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F9(UINT8 event)
+void PrtScCut(UINT8 event)
 {
-#if 0
-
-	if (event != REPEAT_EVENT)
+	//WIN+SHIFT+S
+	if (event == MAKE_EVENT)
 	{
-		u8KBC_HOTKEY = 9;
-		e0_prefix_code(0x34, event);		/* Play/Pause */
+		u8KBC_HOTKEY = 14;
+		//e0_prefix_code(0x1F, event);//'WIN'
+		//e0_prefix_code(0x12, event);//'SHIFT'
+		//simple_code(0x1B, event);	//'S'
+		// WIN Make
+		Buffer_Key(0xE0);
+		Buffer_Key(0x1F);
+		// SHIFT Make
+		Buffer_Key(0x59);
+		// S Make/Break
+		Buffer_Key(0x1B);
+		Buffer_Key(0xF0);
+		Buffer_Key(0x1B);
+		// SHIFT Break
+		Buffer_Key(0xF0);
+		Buffer_Key(0x59);
+		// WIN Break
+		Buffer_Key(0xE0);
+		Buffer_Key(0xF0);
+		Buffer_Key(0x1F);
 	}
-
-#endif
-#if 1
-	u8KBC_HOTKEY = 9;
-	e0_prefix_code(0x15,event);				/* Previous Track */
-#endif
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F10 (Play/Pause)
+// The function of hotkey Fn + F2 (Emoji)
 //----------------------------------------------------------------------------
-void HotKey_Fn_F10(UINT8 event)
+void EmojiKey(UINT8 event)
 {
-#if 0
-	u8KBC_HOTKEY = 10;
-	e0_prefix_code(0x4D,event);				/* Next Track */
-#endif
-#if 1
-
-	if (event != REPEAT_EVENT)
-	{
-		u8KBC_HOTKEY = 10;
-		e0_prefix_code(0x34, event);		/* Play/Pause */
-	}
-
-#endif
-}
-
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F11 (Next Key)
-//----------------------------------------------------------------------------
-void HotKey_Fn_F11(UINT8 event)
-{
-#if 0
+	//WIN+CTRL+ALT+SHIFT+SPACE form 23C2
+	u8KBC_HOTKEY = 15;
 
 	if (event == MAKE_EVENT)
 	{
-		// 1 touchpad off, 0: touchpad on (default)
-		if (IS_MASK_SET(u8POWER_FLAG3, touchpad_disable))
-		{
-			CLEAR_MASK(u8POWER_FLAG3, touchpad_disable);	// set touchpad on
-			TP_LED_OFF();
-			u8WMI_HOTKEY = WMI_TP_En_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-			TP_DISABLE_OFF();
-		}
-		else
-		{
-			SET_MASK(u8POWER_FLAG3, touchpad_disable);	// set touchpad off
-			u8WMI_HOTKEY = WMI_TP_Dis_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-			TP_DISABLE_ON();
-#ifdef HP_CONNECTEDSTANDBY
-
-			if (IS_MASK_SET(u8HP_WMI0, sys_screen_on) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
-#endif
-			{
-				TP_LED_ON();
-			}
-		}
+		e0_prefix_code(0x1F, MAKE_EVENT);  	// WIN key
+		simple_code(0x14, MAKE_EVENT);		// CTRL key
+		simple_code(0x11, MAKE_EVENT);		// ALT key
+		simple_code(0x59, MAKE_EVENT);		// SHIFT key
+		simple_code(0x29, MAKE_EVENT);		// SPACE key
+		simple_code(0x29, BREAK_EVENT);		// SPACE key
+		simple_code(0x59, BREAK_EVENT);		// SHIFT key
+		simple_code(0x11, BREAK_EVENT);		// ALT key
+		simple_code(0x14, BREAK_EVENT);		// CTRL key
+		e0_prefix_code(0x1F, BREAK_EVENT);  	// WIN key
 	}
-
-#endif
-#if 1
-	u8KBC_HOTKEY = 11;
-	e0_prefix_code(0x4D,event);				/* Next Track */
-#endif
 }
 
 //----------------------------------------------------------------------------
-// The function of hotkey Fn + F12 (HP hub)
+// The function of hotkey HP Hub hotkey
 //----------------------------------------------------------------------------
-void HotKey_Fn_F12(UINT8 event)
+void HP_Hub_Hotkey(UINT8 event)//HP Hub Hotkey
 {
-#if 0
-
-	if (event == MAKE_EVENT)
-	{
-		if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
-		{
-			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
-			u8WMI_HOTKEY = WMI_WinKey_En_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-			mcukeyboard_fsm_handler();
-#endif
-		}
-		else
-		{
-			SET_MASK(u8POWER_FLAG3, win_key_lock);
-			u8WMI_HOTKEY = WMI_WinKey_Dis_event;
-			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-			MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-			mcukeyboard_fsm_handler();
-#endif
-		}
-	}
-
-#endif
-
 	if (u8Hotkey_Delay_Time == 0)
 	{
 		if (event == MAKE_EVENT)
 		{
-			u8WMI_HOTKEY = WMI_HP_HUB_ShortPress;
-			//ECQEvent(Q_Bezel, SCIMode_Normal);
-			//HotkeyDelayTime = 15;
-			u8Hotkey_Delay_Time = 10;		// For 24C1 common spec, change long press duration to 1 sec. from 1.5 sec.
+			u8KBC_HOTKEY = 16;
+			u8WMI_HOTKEY = WMI_HP_HUB_ShortPress;   //@520800-1
+			//ECQEvent(Q_BEZEL, SCIMODE_NORMAL);	 //@520800-1
+			u8Hotkey_Delay_Time = 10; //@520800-1
 		}
 		else if (event == REPEAT_EVENT)
 		{
 			if (u8WMI_HOTKEY != WMI_HP_HUB_LongPress)
 			{
-				u8WMI_HOTKEY = WMI_HP_HUB_LongPress;
-				ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);
+				u8KBC_HOTKEY = 17;
+				u8WMI_HOTKEY = WMI_HP_HUB_LongPress;	  //@520800-1
+				ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);  //@520800-1
 			}
 		}
 	}
@@ -1346,13 +1263,113 @@ void HotKey_Fn_F12(UINT8 event)
 	{
 		if (u8Hotkey_Delay_Time != 0)
 		{
-			ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);
+			ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);  //@520800-1
 		}
 
 		u8Hotkey_Delay_Time = 0;
 	}
+}
 
-	u8KBC_HOTKEY = 12;
+
+
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F1 (Display switch request)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F1(UINT8 event)
+{
+	Monitor_Toggle(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F2 (Emoji key)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F2(UINT8 event)
+{
+	/* Emoji key */
+	EmojiKey(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F3 (Brightness Down)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F3(UINT8 event)
+{
+	Brightness_Down(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F4 (Brightness Up)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F4(UINT8 event)
+{
+	Brightness_Up(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F5 (Keyboard Backlight)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F5(UINT8 event)
+{
+	keyboard_Backlit(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F6 (Volume Mute)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F6(UINT8 event)
+{
+	Speaker_Mute(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F7 (Volume Down)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F7(UINT8 event)
+{
+	Volume_Down(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F8 (Volumn Up)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F8(UINT8 event)
+{
+	Volume_Up(event);
+}
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F9 (Mic Mute)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F9(UINT8 event)
+{
+	/* Mic Mute */
+	Mic_Mute(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F10 (Play/Pause)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F10(UINT8 event)
+{
+	Play_Pause(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F11 (HP Hub key)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F11(UINT8 event)
+{
+	/* HP Hub key */
+	HP_Hub_Hotkey(event);
+}
+
+//----------------------------------------------------------------------------
+// The function of hotkey Fn + F12 (Screen shot)
+//----------------------------------------------------------------------------
+void HotKey_Fn_F12(UINT8 event)
+{
+	/* Screen shot */
+	PrtScCut(event);
 }
 
 //----------------------------------------------------------------------------
@@ -1447,21 +1464,8 @@ void HotKey_Dummy(UINT8 event)
 {
 }
 
-void HotKey_Fn_P(UINT8 event)
+void HotKey_Fn_B(UINT8 event)
 {
-	if (event == MAKE_EVENT)
-	{
-		ECQEvent(Q_FN_P, SCIMODE_NORMAL);
-		u8Fn_P_Timer = 0;
-	}
-	else if (event == REPEAT_EVENT)
-	{
-		if ((u8Fn_P_Timer%3) == 1)
-		{
-			ECQEvent(Q_FN_P, SCIMODE_NORMAL);
-			u8Fn_P_Timer = 0;
-		}
-	}
 }
 
 void HotKey_Fn_Space(UINT8 event)
@@ -1489,65 +1493,58 @@ void HotKey_Fn_Key45(UINT8 event)
 	if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
 	{
 		if (check_keyscan_buffer_enough())
+			// RALT Break
 		{
-			/* Right ALT Break */
-			Buffer_Key(0xE0);
+			Buffer_Key(0xE0);    // Right Alt break
 			Buffer_Key(0xF0);
 			Buffer_Key(0x11);
-			/* Key45 Make/Break (Europe 2) */
+			// Key45 Make/Break				// Europe 2
 			Buffer_Key(0x61);
 			Buffer_Key(0xF0);
 			Buffer_Key(0x61);
-			/* Right ALT Make - Workaround */
+			// RALT Make - workaround		// Right Alt make
 			Buffer_Key(0xE0);
 			Buffer_Key(0x11);
 		}
 	}
 }
 
-void HotKey_Key53(BYTE event)
+void HotKey_Key53(UINT8 event)
 {
-	if ((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK))
+	if (event==MAKE_EVENT)
 	{
-		if (event==MAKE_EVENT)
+		if (check_keyscan_buffer_enough())
 		{
-			if (check_keyscan_buffer_enough())
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
 			{
-				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
-				{
-					// RALT Break
-					e0_prefix_code(0x11, BREAK_EVENT);
-				}
-				else
-				{
-					simple_code(0x11, BREAK_EVENT);
-				}
+				// RALT Break
+				e0_prefix_code(0x11, BREAK_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, BREAK_EVENT);
+			}
 
-				// Key45 Make/Break
-				simple_code(0x61, MAKE_EVENT);
-				simple_code(0x61, BREAK_EVENT);
+			// Key45 Make/Break
+			simple_code(0x61, MAKE_EVENT);
+			simple_code(0x61, BREAK_EVENT);
 
-				if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
-				{
-					// RALT Make
-					e0_prefix_code(0x11, MAKE_EVENT);
-				}
-				else
-				{
-					simple_code(0x11, MAKE_EVENT);
-				}
+			if (IS_MASK_SET(u8Sys_Ctrl_Key,RALT_MAKE))
+			{
+				// RALT Make
+				e0_prefix_code(0x11, MAKE_EVENT);
+			}
+			else
+			{
+				simple_code(0x11, MAKE_EVENT);
 			}
 		}
 	}
-	else
-	{
-		simple_code(0x41, event);
-	}
 }
 
-void HotKey_Key54(BYTE event)
+void HotKey_Key54(UINT8 event)
 {
-	if (((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK)) && (IS_MASK_CLEAR(u8FACTORY_MODE, FnKeyScanCode)))
+	if (IS_MASK_CLEAR(u8FACTORY_MODE, FnKeyScanCode))
 	{
 		if (event==MAKE_EVENT)
 		{
@@ -1587,41 +1584,33 @@ void HotKey_Key54(BYTE event)
 	}
 }
 
-
-void HotKey_Fn_L(BYTE event)
+void HotKey_LATL(UINT8 event)
 {
-	switch (u8KB_ID)
+	if (event == MAKE_EVENT)
 	{
-	case KB_US2_EMEA_UK : 		/* EMEA UK keyboard(US2) */
-	case KB_US5_Europe : 		/* EMEA UK keyboard with Copilot (US5) */
-		simple_code(0x61,event);
-		break;
-
-	case KB_US3_BRZL :			/* BZRL keyboard (US3) */
-	case KB_US7_Brazil :		/* BZRL keyboard with Copilot (US7) */
-		simple_code(0x4A,event);
-		break;
-
-	default:					/* L Key */
-		simple_code(0x4B,event);
-		break;
+		Buffer_Key(0xF1);
 	}
 }
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + Shift
-//----------------------------------------------------------------------------
-void HotKey_Fn_Shift(BYTE event)
+
+void HotKey_RATL(UINT8 event)
+{
+	if (event == MAKE_EVENT)
+	{
+		Buffer_Key(0xF2);
+	}
+}
+
+void HotKey_Fn_L(UINT8 event)
 {
 }
 
-void HotKey_Fn_B(UINT8 event)
-{
-}
 //----------------------------------------------------------------------------
 // The function of hotkey Copilot
 //----------------------------------------------------------------------------
-void HotKey_Copilot(BYTE event)
+void HotKey_Copilot(UINT8 event)
 {
+	u8KBC_HOTKEY = 17;
+
 	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 	{
 		/* F2 Diag Mode and factory mode */
@@ -1654,51 +1643,9 @@ void HotKey_Copilot(BYTE event)
 }
 
 //----------------------------------------------------------------------------
-// The function of Left-ALT Key for KOR keyboard
-//----------------------------------------------------------------------------
-void HotKey_LATL(BYTE event)
-{
-	if (event == MAKE_EVENT)
-	{
-		Buffer_Key(0xF1);
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of Right-ALT Key for KOR keyboard
-//----------------------------------------------------------------------------
-void HotKey_RATL(BYTE event)
-{
-	if (event == MAKE_EVENT)
-	{
-		Buffer_Key(0xF2);
-	}
-}
-
-//----------------------------------------------------------------------------
-// The function of Keypad + for BZ keyboard
-//----------------------------------------------------------------------------
-void HotKey_Keypad_Plus(BYTE event)
-{
-	switch (u8KB_ID)
-	{
-	/* Brazilian Keypad . */
-	case KB_US3_BRZL:		/* BZRL keyboard (US3) */
-	case KB_US7_Brazil:		/* BZRL keyboard with Copilot (US7) */
-		simple_code(0x6D, event);
-		break;
-
-	/* Keypad + */
-	default:
-		simple_code(0x79,event);
-		break;
-	}
-}
-
-//----------------------------------------------------------------------------
 // The function of OMEN Key
 //----------------------------------------------------------------------------
-void HotKey_Fn_OMEN(BYTE event)
+void HotKey_Fn_OMEN(UINT8 event)
 {
 	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
 	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
@@ -1716,9 +1663,33 @@ void HotKey_Fn_OMEN(BYTE event)
 }
 
 //----------------------------------------------------------------------------
+// The function of Shift Key (Fn lock)
+//----------------------------------------------------------------------------
+void HotKey_Fn_LSHIFT(UINT8 event)
+{
+	if (u8BIOS_CMD == 0x5E
+			|| IS_MASK_CLEAR(u8SYS_MISC1, fn_switch_auto))
+	{
+		return;
+	}
+
+	if (event==MAKE_EVENT)
+	{
+		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
+		{
+			CLEAR_MASK(u8SYS_MISC1, action_key_en);
+		}
+		else
+		{
+			SET_MASK(u8SYS_MISC1, action_key_en);
+		}
+	}
+}
+
+//----------------------------------------------------------------------------
 // The function of Calculator
 //----------------------------------------------------------------------------
-void Calculator(BYTE event)
+void Calculator(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
 	{
@@ -1745,21 +1716,20 @@ const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 	HotKey_Fn_DOWN,     // Fn + down arrow  [DE]
 	HotKey_Fn_LEFT,     // Fn + left arrow  [DF]
 	HotKey_Fn_RIGHT,    // Fn + right arrow [E0]
-	HotKey_Fn_B,    	// Fn + B	 		[E1]
+	HotKey_Fn_B,		// Fn + B 			[E1]
 	HotKey_Fn_Space,    // Fn + spcae       [E2]
 	HotKey_Fn_PrtSc,    // Fn + PrtSc       [E3]
 	HotKey_Fn_Insert,	// Fn + Insert		[E4]
 	HotKey_Fn_OMEN,	    // OGH Key          [E5] (Inform OMEN command)
 	Calculator, 		// Calculator		[E6] (Calculator)
 	HotKey_Fn_Key45,	// Key45			[E7]
-	HotKey_Fn_Shift,      // Fn + Shift   	[E8]
-	HotKey_Copilot,       // Copilot       	[E9]
-	HotKey_Fn_L,       	  // Fn + L        	[EA]
-	HotKey_Key53,	  	  // ALT Key53		[EB]
-	HotKey_Key54,	  	  // ALT Key54		[EC]
-	HotKey_LATL,	  	  // Fn + LALT 		[ED]
-	HotKey_RATL,	  	  // Fn + RALT		[EE]
-
+	HotKey_Fn_LSHIFT,     // Fn + Shift     [E8h]
+	HotKey_Copilot,       // Copilot        [E9h]
+	HotKey_Fn_L,       	  // Fn + L         [EAh]
+	HotKey_Key53,	  	  // ALT Key53		[EBh]
+	HotKey_Key54,	  	  // ALT Key54		[ECh]
+	HotKey_LATL,	  	  // Fn + LALT 		[EDh]
+	HotKey_RATL,	  	  // Fn + RALT		[EEh]
 };
 
 
@@ -2031,50 +2001,42 @@ const UINT8 ss2_B8[] =  // F12
 	0x07,   // Fn
 };
 
-const UINT8 ss2_B9[] =  // Shift/Pause/Break
+const UINT8 ss2_B9[] =  // Shift
 {
-	0x89,   // Normal
-	0x89,   // Ctrl
-	0x91,   // Fn
-	0x92,   // Ctrl+Fn
+	0x89,   // Normal (Shift)
+#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	0xC3,   // Fn (PRT SCR)
+#else
+	0x89,   // Fn (Shift)
+#endif
 };
 
 const UINT8 ss2_BA[] =
 {
-	0xE4,
-	0xE4,
-	0xE4,
-	0xE4,
+	0x00,
 };
 
 const UINT8 ss2_BB[] =
 {
-	0xE5,
-	0xE5,
-	0xE5,
-	0xE5,
+	0x00,
 };
 
-/* , and Alt + , */
 const UINT8 ss2_BC[] =
 {
-	0xE6,
-	0xE6,
-	0xE6,
-	0xE6,
+	0x00,
 };
 
-/* . and Alt + . */
+// for aviod call wrong index.
 const UINT8 ss2_BD[] =
 {
 	0x3D,
-	0xE7,   /* Key 45 */
+	0xE7,   // Key 45
 };
 
 const UINT8 ss2_BE[] =
 {
 	0x3E,
-	0xC6,   /* LShift + key 45 */
+	0xC6,   // LShift + key 45
 };
 
 /* , and Alt + , */
@@ -2084,7 +2046,6 @@ const UINT8 ss2_BF[] =
 	0xEB,   /* ALT + key 53 */
 };
 
-/* . and Alt + . */
 const UINT8 ss2_C0[] =
 {
 	0x49,
@@ -2095,14 +2056,18 @@ const UINT8 ss2_C0[] =
 const UINT8 ss2_C1[] =
 {
 	0xE9,	/* Copilot	*/
+	0xE9,	/* Copilot	*/
+	//0x84,	/* App		*/
 };
 
+/* US5 L & Fn L (Europe 2 "<>")*/
 const UINT8 ss2_C2[] =
 {
 	0x4B,	// "L"
 	0x61,	// "<>"
 };
 
+/* US7 L & Fn L ()*/
 const UINT8 ss2_C3[] =
 {
 	0x4B,	// "L"
@@ -2123,42 +2088,61 @@ const UINT8 ss2_C5[] =
 	0xEE,	// (Fn)
 };
 
+/* Up arrow & PageUp(Fn)*/
 const UINT8 ss2_C6[] =
 {
-	0x09,   // Normal
-	0xE9,   // copilot key
-	0xE9,   // copilot key
-	0x09,   // Fn
+	0x98,	// Up arrow
+	0x96,	// PageUp (Fn)
 };
 
+/* Down arrow & PageDn(Fn)*/
 const UINT8 ss2_C7[] =
 {
-	0x00,
+	0x99,	// Down arrow
+	0x97,	// PageDn (Fn)
 };
 
 const UINT8 ss2_C8[] =
 {
-	0x00,
+	0x9A,	// Left arrow
+#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	0x94,	// Home (Fn)
+#else
+	0x9A,	// Left arrow
+#endif
 };
 
 const UINT8 ss2_C9[] =
 {
-	0x00,
+	0x9B,	// Right arrow
+#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	0x95,	// END (Fn)
+#else
+	0x9B,	// Right arrow
+#endif
 };
 
 const UINT8 ss2_CA[] =
 {
-	0x00,
+	0x9A,	// Left arrow
+	0x94,	// Home (Fn)
 };
 
 const UINT8 ss2_CB[] =
 {
-	0x00,
+	0x9B,	// Right arrow
+	0x95,	// END (Fn)
 };
 
 const UINT8 ss2_CC[] =
 {
-	0x00,
+#if((PROJECT_PLATFORM==ENVY_ARL_UMA_14)||(PROJECT_PLATFORM==ENVY_RPL_14))
+	0xC0,	// Del
+	0xC2,	// Insert
+#else
+	0xC3,	// Print Scr
+	0xC3,	// Print Scr
+#endif
 };
 
 const UINT8 ss2_CD[] =
@@ -2331,27 +2315,26 @@ const A2_TABLE sskey2_A2_table[] =
 	{0x60, ss2_B7 },    /* index = 1Bh */   // 0xB7
 	{0x60, ss2_B8 },    /* index = 1Ch */   // 0xB8
 	// F1~F12 hotkeys <--
-	{0x28, ss2_B9 },    /* index = 1Dh */   // 0xB9 Pause/Break
+	{0x20, ss2_B9 },    /* index = 1Dh */   // 0xB9 Pause/Break
 	{0x00, ss2_BA },    /* index = 1Eh */   // 0xBA
 	{0x00, ss2_BB },    /* index = 1Fh */   // 0xBB
 	{0x00, ss2_BC },    /* index = 20h */   // 0xBC
 	{0x80, ss2_BD },    /* index = 21h */   // 0xBD
-	{0x80, ss2_BE },    /* index = 22h */   // 0xBE (LShift + key 45)
-	{0x04, ss2_BF },    /* index = 23h */   // 0xBF
-
-	{0x04, ss2_C0 },    /* index = 24h */   // 0xC0
-	{0x00, ss2_C1 },    /* index = 25h */   // 0xC1
+	{0x80, ss2_BE },    /* index = 22h */   // 0xBE
+	{0x04, ss2_BF },    /* index = 23h */   // 0xBF (ALT + 53)
+	{0x04, ss2_C0 },    /* index = 24h */   // 0xC0 (ALT + 54)
+	{0x20, ss2_C1 },    /* index = 25h */   // 0xC1 (Copilot)
 	{0x20, ss2_C2 },    /* index = 26h */   // 0xC2
 	{0x20, ss2_C3 },    /* index = 27h */   // 0xC3
 	{0x20, ss2_C4 },    /* index = 28h */   // 0xC4
 	{0x20, ss2_C5 },    /* index = 29h */   // 0xC5
-	{0x60, ss2_C6 },    /* index = 2Ah */   // 0xC6
-	{0x00, ss2_C7 },    /* index = 2Bh */   // 0xC7
-	{0x00, ss2_C8 },    /* index = 2Ch */   // 0xC8
-	{0x00, ss2_C9 },    /* index = 2Dh */   // 0xC9
-	{0x00, ss2_CA },    /* index = 2Eh */   // 0xCA
-	{0x00, ss2_CB },    /* index = 2Fh */   // 0xCB
-	{0x00, ss2_CC },    /* index = 30h */   // 0xCC
+	{0x20, ss2_C6 },    /* index = 2Ah */   // 0xC6
+	{0x20, ss2_C7 },    /* index = 2Bh */   // 0xC7
+	{0x20, ss2_C8 },    /* index = 2Ch */   // 0xC8
+	{0x20, ss2_C9 },    /* index = 2Dh */   // 0xC9
+	{0x20, ss2_CA },    /* index = 2Eh */   // 0xCA
+	{0x20, ss2_CB },    /* index = 2Fh */   // 0xCB
+	{0x20, ss2_CC },    /* index = 30h */   // 0xCC
 	{0x00, ss2_CD },    /* index = 31h */   // 0xCD
 	{0x00, ss2_CE },    /* index = 32h */   // 0xCE
 	{0x00, ss2_CF },    /* index = 33h */   // 0xCF
@@ -2379,7 +2362,7 @@ const A2_TABLE sskey2_A2_table[] =
  * ------------------------------------------------------------------------- */
 const UINT8 sskey2_overlay_table[] =
 {
-	//  Normal      Fn              // Keyboard matrix index
+	//  Normal      	Fn              // Keyboard matrix index
 	0xC3, 0xC2, //  Print Scr       Insert          // 0xE0
 	0x77, 0x7E, //  Num Lk          Scr LK          // 0xE1
 	0xC0, 0xC0, //  Del             Del             // 0xE2
@@ -2397,19 +2380,19 @@ const UINT8 sskey2_overlay_table[] =
 	0xC4, 0xC4, //  Euro Sign       Euro Sign       // 0xEE
 	0xC5, 0xC5, //  Dollar Sign     Dollar Sign     // 0xEF
 	0x89, 0x91, //  R-Shift         Pause           // 0xF0
-	//0x32, 0xE1, //  B               Fn_B            // 0xF1
-	0x32, 0x32, //	B            	B		    	// 0xF1
-	//0xC3, 0xC3, //  Print Scr     Print Scr       // 0xF2
-	0xC3, 0xC3, //  Print Scr       Fn+Print Scr    // 0xF2
+	0x32, 0xE1, //  B               Fn_B            // 0xF1
+	0xC3, 0xC3, //  Print Scr     Print Scr       // 0xF2
+	//0xC3, 0xE3, //  Print Scr       Fn+Print Scr    // 0xF2
 	0x29, 0xE2, //  space           Fn_space        // 0xF3
-	0xE4, 0xE4, //  OMCC KEY           OMCC        	// 0xF4 OMCC
-	0xE5, 0xE5, //	OGH Key		    OGH Key         // 0xF5
-	0xE6, 0xE6, //	calc key 		calc key 		// 0xF6
-	0x79, 0x6D, //  Keypad_+        BZ_Keypad_.     // 0xF7
+	0xE5, 0xE5, //	OGH Key		    OGH Key         // 0xF4
+	0xE6, 0xE6, //	calc key 		calc key 		// 0xF5
+	0x79, 0x6D, //  Keypad_+        BZ_Keypad_.     // 0xF6
+	0xC0, 0xC2, //  Del        		Insert     		// 0xF7
 	0x4B, 0xEA, //  L        		HotKey_Fn_L     // 0xF8
+	0x88, 0xE8, //  LShift        	HotKey_Fn_LShift// 0xF9
 };
 
-// Reserved 0xF1 ~ 0xFF
+// Reserved 0xFA ~ 0xFF
 
 /* ----------------------------------------------------------------------------
  * Insyde Software Key Number 2
@@ -2509,7 +2492,7 @@ const UINT8 sskey3_80_table[] =
 	0x7C, DO_E0_PREFIX_CODE,            // Print Screen     [C3h]
 	0x41, DO_E0_PREFIX_CODE,            // Euro Sign        [C4h]
 	0x49, DO_E0_PREFIX_CODE,            // Dollar Sign      [C5h]
-	0x03, DO_SPECIAL_CODE,              // BZ - Shift+key45	[C6h]
+	0x03, DO_SPECIAL_CODE,              // BZ- Shift+key45	[C6h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C7h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C8h]
 	0x00, DO_SIMPLE_CODE,               // Reserved         [C9h]
@@ -2588,21 +2571,6 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 		}
 	}
 
-#ifdef AMD_MS_WAKE_DEBUG
-
-	if (SystemIsS0)
-	{
-		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
-		{
-			if ((u8MSWake_Code != 0x0C) && IS_MASK_CLEAR(u8SYS_WAKE_SOURCE,kbd_wake))
-			{
-				u8MSWake_Code = 0x0C;
-				WakeUpReasonFIFO(u8MSWake_Code);
-			}
-		}
-	}
-
-#endif
 #endif
 }
 
@@ -2637,30 +2605,44 @@ void Hook_Setup_Scanner_Pntr(void)
 {
 	switch (u8KB_ID)
 	{
-	case KB_Non_Jap_Keyboard :	/* 0 */
-	case KB_Jap_Keyboard :		/* 2 */
-	case KB_UK2_BRZL :			/* 4 */
+	case 0: //Non-JP Keyboard_Table
 		Scanner_Table_Pntr = &Keyboard_Tables[0];
 		break;
 
-	case KB_US2_EMEA_UK :		/* 3 */
+	case 2: // JP keyboard
+#if ((PROJECT_PLATFORM == ENVY_ARL_DIS)||(PROJECT_PLATFORM == ENVY_ARL_UMA)||(PROJECT_PLATFORM == ENVY_RPL))
+		//Scanner_Table_Pntr = &Keyboard_JP_Tables[0];
+		Scanner_Table_Pntr = &Keyboard_Tables[0];
+#else	//(PROJECT_PLATFORM == ENVY_ARL_UMA_14)||(PROJECT_PLATFORM == ENVY_RPL_14)
+		Scanner_Table_Pntr = &Keyboard_Tables[0];
+#endif
+		break;
+
+	case 3: // EMEA UK keyboard(US2)
 		Scanner_Table_Pntr = &Keyboard_US2_Tables[0];
 		break;
 
-	case KB_US4_LA :			/* 6 */
+	case 4: // BZ keyboard(UK2)
+		Scanner_Table_Pntr = &Keyboard_Tables[0];
+		break;
+
+	case 5:	// BZ keyboard (US3)
+		Scanner_Table_Pntr = &Keyboard_BZ_Tables[0];
+		break;
+
+	case 6:	// US4 "<" ">"
 		Scanner_Table_Pntr = &Keyboard_US4_Tables[0];
 		break;
 
-	case KB_US5_Europe :		/* 7 */
+	case 7: // US5 "L"
 		Scanner_Table_Pntr = &Keyboard_US5_Tables[0];
 		break;
 
-	case KB_US6_Korea :			/* 8 */
+	case 8: // US6 "Korea keyboard"
 		Scanner_Table_Pntr = &Keyboard_US6_Tables[0];
 		break;
 
-	case KB_US3_BRZL :			/* 5 */
-	case KB_US7_Brazil :		/* 9 */
+	case 9:	// US7 "BZ keyboard"
 		Scanner_Table_Pntr = &Keyboard_BZ_Tables[0];
 		break;
 
@@ -2772,63 +2754,63 @@ BYTE Hook_calc_index_comb_BIT6(void)
 //-----------------------------------------------------------------------------
 BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 {
+	//BYTE BR_Flag = 0;
+
+	//if(IS_MASK_SET(Control_Byte_status, US_KB_Support_BR)) // For BR specail key 7 & 8
 	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
 	{
 		if (p_event == MAKE_EVENT)
 		{
-			uControl_Flag |= BIT(p_table_entry-0xBD+1);		/* RALT_7_Make OR RALT_8_Make */
+			uControl_Flag |= BIT(p_table_entry-0xBD+1); // RALT_7_Make OR RALT_8_Make
 		}
 		else if ((p_event == BREAK_EVENT))
 		{
-			uControl_Flag &= ~(BIT(p_table_entry-0xBD+1));	/* RALT_7_Make OR RALT_8_Make */
+			uControl_Flag &= ~(BIT(p_table_entry-0xBD+1)); // RALT_7_Make OR RALT_8_Make
 		}
 
 		if (p_event == MAKE_EVENT)
 		{
-			if (IS_MASK_SET(uControl_Flag, CTRLB_RALT)
-					&& IS_MASK_SET(uControl_Flag, (RALT_7_Make+RALT_8_Make)))
+			if (IS_MASK_SET(uControl_Flag,CTRLB_RALT)
+					&& IS_MASK_SET(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 			{
-				SET_MASK(uControl_Flag, RALT_BZ_En);
-				return 0xFF;
+				SET_MASK(uControl_Flag,RALT_BZ_En);
+				return 1;
 			}
 		}
 		else if (p_event == REPEAT_EVENT)
 		{
-			if (IS_MASK_SET(uControl_Flag, RALT_BZ_En))
+			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
-				return 0xFF;
+				return 1;
 			}
 		}
 		else if (p_event == BREAK_EVENT)
 		{
-			if (IS_MASK_SET(uControl_Flag, RALT_BZ_En))
+			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
-				if (IS_MASK_CLEAR(uControl_Flag, (RALT_7_Make+RALT_8_Make)))
+				if (IS_MASK_CLEAR(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 				{
-					CLEAR_MASK(uControl_Flag, RALT_BZ_En);
+					CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 				}
 
-				return 0xFF;
+				return 1;
 			}
 		}
 	}
 	else
 	{
-		if (IS_MASK_SET(uControl_Flag, RALT_BZ_En)
-				&& IS_MASK_SET(uControl_Flag, (RALT_7_Make+RALT_8_Make)))
+		if (IS_MASK_SET(uControl_Flag,RALT_BZ_En)
+				&& IS_MASK_SET(uControl_Flag,RALT_7_Make+RALT_8_Make))
 		{
-			CLEAR_MASK(uControl_Flag, RALT_BZ_En);
-			CLEAR_MASK(uControl_Flag, RALT_7_Make);
-			CLEAR_MASK(uControl_Flag, RALT_8_Make);
-			return 0xFF;
+			CLEAR_MASK(uControl_Flag,RALT_BZ_En);
+			CLEAR_MASK(uControl_Flag,RALT_7_Make);
+			CLEAR_MASK(uControl_Flag,RALT_8_Make);
+			return 1;
 		}
 	}
 
 	return 0;
 }
-
-
-
 
 /**
  * ****************************************************************************
