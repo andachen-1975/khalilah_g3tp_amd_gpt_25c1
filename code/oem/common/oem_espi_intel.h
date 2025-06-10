@@ -1,3 +1,20 @@
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM eSPI Intel EC access header file.
+ *
+ * This header provides definitions and function prototypes for accessing
+ * the Embedded Controller (EC) via the Enhanced Serial Peripheral Interface (eSPI)
+ * on Intel platforms. It is intended for use in OEM firmware or software
+ * that requires low-level communication with the EC through eSPI.
+ *
+ * The APIs and macros defined herein abstract the hardware-specific details
+ * of eSPI transactions, enabling reliable and efficient EC access for
+ * board management, system monitoring, and control tasks.
+ *
+ * @note This file is proprietary and confidential. Unauthorized copying,
+ *       distribution, or disclosure is strictly prohibited.
+ */
 #ifndef OEM_ESPI_INTEL_H
 #define OEM_ESPI_INTEL_H
 

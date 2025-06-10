@@ -34,8 +34,16 @@
  * eSPI peripheral channel is enabled by default after PLTRST# non-assertion.
  */
 
-/*
- * Completed eSPI OOB channel
+/**
+ * @brief Signals the completion of the eSPI boot process and configures the SUS_WARN pin.
+ *
+ * This function checks if the eSPI boot status indicators are set correctly.
+ * If not, and if the eSPI channel is enabled and ready, it sets the appropriate
+ * status flags to indicate that the boot process is complete. Optionally, if
+ * the AMD_FW18_WA macro is defined, it disables the FW18 Watchdog Timer.
+ *
+ * Additionally, the function configures the SUS_WARN pin by checking its status
+ * and validity, and sets the corresponding acknowledgment and valid flags.
  */
 void EC_Completed_eSPI_Boot(void)
 {
@@ -72,8 +80,21 @@ void EC_Completed_eSPI_Boot(void)
 	}
 }
 
-/*
- * Configure PCH WARN and return ACK if WARN
+/**
+ * @brief Acknowledges eSPI reset events and signals completion of eSPI boot.
+ *
+ * This function checks for host and OOB (Out-Of-Band) reset warnings by examining
+ * specific status flags. If a host reset warning is detected, it sets the corresponding
+ * acknowledgment and valid bits. Similarly, if an OOB reset warning is detected, it sets
+ * the appropriate acknowledgment and valid bits for OOB reset. After handling the reset
+ * acknowledgments, it calls a function to indicate that the eSPI boot process is complete.
+ *
+ * Registers/Flags used:
+ * - VWIDX7, F_IDX7_HOST_RST_WARN: Host reset warning flag.
+ * - VWIDX6, F_IDX6_HOST_RST_ACK_VALID, F_IDX6_HOST_RST_ACK: Host reset acknowledgment.
+ * - VWIDX3, F_IDX3_OOB_RST_WARN: OOB reset warning flag.
+ * - VWIDX4, F_IDX4_OOB_RST_ACK_VALID, F_IDX4_OOB_RST_ACK: OOB reset acknowledgment.
+ *
  */
 void EC_ACK_eSPI_Reset(void)
 {
@@ -90,8 +111,15 @@ void EC_ACK_eSPI_Reset(void)
 	EC_Completed_eSPI_Boot();
 }
 
-/*
+/**
+ * @brief Initializes the PMIO (Power Management I/O) related registers.
  *
+ * This function sets the VWIDX4 register with a combination of flags:
+ * F_IDX4_PME_VALID, F_IDX4_WAKE_VALID, F_IDX4_PME, and F_IDX4_WAKE.
+ * These flags are typically used to configure power management events
+ * such as Power Management Event (PME) and Wake signals.
+ *
+ * @return Always returns 0.
  */
 BYTE PF_INIT_PMIO(void)
 {
@@ -104,8 +132,14 @@ BYTE PF_INIT_PMIO(void)
 }
 
 #if (0)
-/*
+/**
+ * @brief Acknowledge eSPI Suspend Warning.
  *
+ * This function checks if the suspend warning bit (BIT3) is set in the REG_32A6 register.
+ * If set, it sets the VWIDX40 register with a combination of F_IDX40_VALID and F_IDX40_SUSACK flags,
+ * and then clears the lower 4 bits of REG_32A6 by writing 0x0F.
+ *
+ * This is typically used to acknowledge and handle eSPI suspend warning events.
  */
 void EC_ACK_eSPI_SUS_WARN(void)
 {
@@ -116,8 +150,19 @@ void EC_ACK_eSPI_SUS_WARN(void)
 	}
 }
 
-/*
+/**
+ * @brief Checks the eSPI Boot Load status and handles related status flags.
  *
+ * This function verifies the status of the eSPI boot load process by checking
+ * specific hardware registers and flags. It performs the following actions:
+ * - Checks if the eSPI channel is enabled and ready. If so, updates status registers
+ *   and sets the VM_BOOT_DONE flag in the eSPI status variable.
+ * - Checks for a suspend warning and its validity. If both are set, acknowledges
+ *   the suspend warning by updating the appropriate register.
+ * - Returns 1 if both the boot load and suspend warning conditions are met,
+ *   otherwise returns 0.
+ *
+ * @return BYTE Returns 1 if both boot load and suspend warning conditions are met, 0 otherwise.
  */
 BYTE EC_Chk_eSPI_BootLoad(void)
 {
@@ -154,9 +199,15 @@ BYTE EC_Chk_eSPI_BootLoad(void)
 }
 #endif
 
-/*
- * Check eSPI Platform Reset
- * ESPI status remain time ~ 10 ms
+/**
+ * @brief Checks the eSPI Platform Reset (PLTRST) signal and updates status flags.
+ *
+ * This function monitors the PLTRST signal by evaluating the VWIDX3 register and the F_IDX3_PLTRST mask.
+ * - If PLTRST is low and the VM_PLTRST_LOW status is not set, it sets the VM_PLTRST_LOW flag in u8ESPI_Status.
+ * - If PLTRST is high and the VM_PLTRST_LOW status is set, it clears the VM_PLTRST_LOW flag in u8ESPI_Status
+ *   and sets the LPCReset event flag in u8EVT_Status1.
+ *
+ * This function is typically used to synchronize internal status and event flags with the hardware PLTRST signal.
  */
 void EC_Chk_eSPI_Pltrst(void)
 {
@@ -178,8 +229,16 @@ void EC_Chk_eSPI_Pltrst(void)
 }
 #endif
 
-/*
- * The task for read CPU/APU temperature pass to clear fail counter and flag
+/**
+ * @brief Performs the CPU read pass task.
+ *
+ * This function resets the CPU temperature failure count and clears the
+ * ReadCPUError flag in the thermal flag variable. It is typically used to
+ * initialize or reset the CPU thermal monitoring state.
+ *
+ * Globals Modified:
+ * - u8CPU_Temp_FailCount: Reset to 0.
+ * - u8Thermal_Flag: ReadCPUError bit is cleared.
  */
 void CpuReadPassTask(void)		// [CHECKED]
 {
@@ -187,9 +246,24 @@ void CpuReadPassTask(void)		// [CHECKED]
 	CLEAR_MASK(u8Thermal_Flag, ReadCPUError);
 }
 
-/*
- * The task for read CPU/APU termperature fail to counting. when fail times over
- * limit, EC need pretect system follow thermal design.
+/**
+ * @brief Handles CPU temperature read failure logic.
+ *
+ * This function monitors the CPU temperature read process. If the CPU temperature
+ * read fails consecutively for a number of times defined by T_CPUT_READ_FAIL_COUNTER,
+ * it sets the ReadCPUError flag in u8Thermal_Flag to indicate a persistent read error.
+ *
+ * The function increments the u8CPU_Temp_FailCount counter on each failure and checks
+ * if it exceeds the threshold. If so, it sets the error flag. There is commented-out
+ * code for handling different CPU Tjmax values and dual-core thermal sensors, which
+ * is currently not active.
+ *
+ * Preconditions:
+ * - u8Thermal_Flag, u8CPU_Temp_FailCount, and T_CPUT_READ_FAIL_COUNTER must be defined.
+ * - IS_MASK_CLEAR and SET_MASK macros must be available.
+ *
+ * Side Effects:
+ * - May modify u8CPU_Temp_FailCount and u8Thermal_Flag.
  */
 void CpuReadFailTask(void)		// [CHECKED]
 {

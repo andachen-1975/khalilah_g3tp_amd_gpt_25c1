@@ -1,3 +1,19 @@
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM eSPI HAL header file for EC eSPI access.
+ *
+ * This header provides the hardware abstraction layer (HAL) interface definitions
+ * for accessing the Embedded Controller (EC) via the Enhanced Serial Peripheral Interface (eSPI).
+ * It contains function prototypes, macros, and data structures required for OEM-specific
+ * eSPI operations, enabling communication between the host and EC in Quanta platforms.
+ *
+ * The APIs defined in this file are intended for use by firmware and system software
+ * to facilitate reliable and efficient eSPI transactions, event handling, and protocol management.
+ *
+ * @note This file is proprietary and confidential. Unauthorized copying or distribution
+ *       of this file, via any medium, is strictly prohibited.
+ */
 #ifndef OEM_ESPI_IF_H
 #define OEM_ESPI_IF_H
 

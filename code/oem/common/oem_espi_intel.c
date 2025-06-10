@@ -1,12 +1,20 @@
-/*
- * TITLE: OEM_ESPI_IF.C - eSPI function routine
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM eSPI Intel EC Access API
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ * This file provides the interface and implementation details for accessing
+ * the Embedded Controller (EC) via the Enhanced Serial Peripheral Interface (eSPI)
+ * on Intel platforms. The APIs defined herein enable communication between the host
+ * and the EC, facilitating OEM-specific operations such as register read/write,
+ * event notification, and firmware management.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * The code is intended for use in Quanta OEM projects and is tailored to Intel eSPI
+ * controller specifications. It abstracts low-level hardware access, ensuring safe
+ * and efficient communication with the EC over the eSPI bus.
+ *
+ * @note This file and its contents are proprietary to Quanta Computer Inc. and may
+ * not be used, copied, modified, or distributed without prior written permission.
  */
 
 /* Include all header file */

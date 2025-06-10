@@ -1,12 +1,15 @@
-/*
- * TITLE: OEM_ESPI_IF.C - eSPI function routine
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM eSPI AMD EC Access Interface
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ * This file provides the interface and implementation details for accessing the Embedded Controller (EC)
+ * via the Enhanced Serial Peripheral Interface (eSPI) on AMD platforms. The code is tailored for OEM
+ * requirements and enables communication between the host and the EC for various system management tasks.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * The functions and definitions in this file facilitate low-level eSPI transactions, command handling,
+ * and data exchange with the EC, ensuring reliable and efficient access in compliance with AMD eSPI
+ * specifications. This code is intended for use in Quanta OEM firmware and system software.
  */
 
 /* Include all header file */
@@ -17,12 +20,16 @@
 
 
 #if (ESPI_INTERFACE_SUPPORT)
-/*
- * The function detect the APU enter/exit Z state from eSPI VW 33H (51)
- * include MS/Z8/Z9/Z10 status.
- * When APU enter Z8 state, the SBI bus power will turn off. EC need stop
- * Thermal polling and APML access.
- * EC must stop I2C access if I2C communication not complete.
+/**
+ * @brief Checks if the AMD SoC (System on Chip) is in a specific sleep state (Z8/Z9/etc).
+ *
+ * This function evaluates the current APU (Accelerated Processing Unit) Z-state and determines
+ * if the SoC has entered a sleep state such as Z8 or Z9. It updates the system flags accordingly
+ * and may trigger additional tasks when entering or exiting these states.
+ * 
+ * The function detect the APU enter/exit Z state from eSPI VW 33H (51) 
+ *
+ * @return UINT8 Returns TRUE if the SoC is in a Zx sleep state, FALSE otherwise.
  */
 UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 {
