@@ -1,17 +1,19 @@
-//*****************************************************************************
-//
-//  com_5vstb.c
-//
-//  Copyright (c) 2012-
-//
-//  Created on: 2012/11/21
-//
-//      Author:
-//
-//		Due to the 5VSTB power IC latch issue, it can't recover on its own.
-//		Therefore, the EC will reset the power IC via the 5VSTB_RST pin if the power button is pressed for more than 12 seconds."
-//
-//*****************************************************************************
+/**
+ * @copyright Copyright (c) Quanta Computer Inc.
+ *
+ * @brief
+ * This function implements the OEM 5V standby (STB) control for low power design.
+ * It is responsible for managing the 5V standby power rail, ensuring efficient power
+ * consumption in standby mode. The function is designed to minimize power usage
+ * by enabling or disabling the 5V STB supply based on system requirements.
+ *
+ * @details
+ * - Controls the 5V standby power rail according to OEM specifications.
+ * - Integrates with system power management to reduce overall power consumption.
+ * - Ensures reliable transition between active and standby states.
+ * - Intended for use in embedded systems requiring low power standby operation.
+ * - All rights reserved by Quanta Computer Inc.
+ */
 
 //*****************************************************************************
 // Include all header file
@@ -20,7 +22,15 @@
 
 #ifdef SUP_5VSTB_RST
 
-//*****************************************************************************
+/**
+ * @brief Controls the 5V standby (STB) power based on shutdown cause.
+ *
+ * This function follows the X3D design. As confirmed with HP HW Ward,
+ * it handles the long press Watchdog Timer (WDT) reset condition.
+ * If the shutdown cause indicates a power switch timeout (SC_ECPWRSWTimeOut),
+ * the function resets the 5V STB power by turning it off, waiting for 30 ms,
+ * and then turning it back on.
+ */
 void OEM_5VSTB_CTRL(void)
 {
 	// follow up X3D design.
