@@ -1,13 +1,17 @@
-/*
- * TITLE: OEM_ECROMLOG.H - OEM_ECROMLOG.C Function prototype include definition
+/**
+ * @copyright Copyright by Quanta Computer Inc.
  *
- * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
+ * @file
+ * @brief Header file for accessing the OEM EC (Embedded Controller) ROM log.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * This header provides definitions and declarations required to interface with
+ * the EC's internal flash memory for logging and diagnostic purposes. It enables
+ * OEM-specific access to the EC ROM log, facilitating retrieval and management
+ * of log data stored within the embedded controller's internal flash.
+ *
+ * Usage of this file is restricted to authorized Quanta OEM firmware and tools.
  */
+
 #ifndef OEM_ECROMLOG_H
 #define OEM_ECROMLOG_H
 

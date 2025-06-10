@@ -1,12 +1,17 @@
-/*
- * TITLE: OEM_HSPI.C - Host SPI Shared Process
+/**
+ * @copyright Copyright (c) Quanta Computer Inc.
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ * @file
+ * @brief OEM EC ROM log access for C code files.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * This module provides functions and definitions to access the internal flash memory
+ * of the Embedded Controller (EC) for logging purposes. It is designed for OEM use,
+ * enabling secure and efficient read/write operations to the EC's internal ROM/flash.
+ * The implementation ensures data integrity and supports log retrieval for debugging
+ * and maintenance tasks.
+ *
+ * @note This code is intended for use with Quanta OEM EC firmware and may require
+ * adaptation for other hardware platforms.
  */
 
 /* Include all header file */
@@ -34,6 +39,21 @@
  * setting SPI flash read mode
  */
 #if 0
+/**
+ * @brief Sets the SPI flash read mode by configuring the FLHCTRL1R register.
+ *
+ * This function clears the current SPI flash read mode bits (SPIFR0, SPIFR1, SPIFR2)
+ * in the FLHCTRL1R register and sets them according to the specified read mode.
+ *
+ * @param Mode The desired SPI flash read mode. Possible values:
+ *             - SPIReadMode_0: Standard read mode.
+ *             - SPIReadMode_1: Fast read mode.
+ *             - SPIReadMode_2: Fast Read Dual Output (DOFR).
+ *             - SPIReadMode_3: Fast Read Dual Input/Output (DIOFR).
+ *             - SPIReadMode_4: Fast Read Quad Input/Output (QIOFR).
+ *
+ * If an invalid mode is provided, the function does nothing.
+ */
 void set_spiflash_read_mode(UINT8 Mode)
 {
 	CLEAR_MASK(FLHCTRL1R, SPIFR0+SPIFR1+SPIFR2);
@@ -64,9 +84,18 @@ void set_spiflash_read_mode(UINT8 Mode)
 	}
 }
 
-//-----------------------------------------------------------------------------
-// Changing SFDP
-//-----------------------------------------------------------------------------
+/**
+ * @brief Changes the Serial Flash Discoverable Parameters (SFDP) mode based on the selected option.
+ *
+ * This function configures the HSPICTRL4 register to set the appropriate SFDP mode.
+ * It first clears the BIT1 and BIT7 bits in HSPICTRL4, then sets the register to the initial SFDP value.
+ * Depending on the 'select' parameter, it enables Quad or Dual I/O modes by setting the corresponding bits.
+ *
+ * @param select The SFDP mode to select. Possible values:
+ *        - SFDP_NO_QD: No Quad or Dual I/O mode enabled.
+ *        - SFDP_QuadEnable: Enables Quad I/O mode (sets BIT1).
+ *        - SFDP_DualIOEnable: Enables Dual I/O mode (sets BIT7).
+ */
 void ChangeSFDP(BYTE select)
 {
 	CLEAR_MASK(HSPICTRL4, BIT1+BIT7);
@@ -103,9 +132,24 @@ const QuadSetting code QETalbe[]=
 	//{MXIC,        1,  0x40,   0x00,   0x05,   0x40}
 
 };
-//-----------------------------------------------------------------------------
-// Quad Enable
-//-----------------------------------------------------------------------------
+
+/**
+ * @brief Enables Quad mode for the SPI flash device.
+ *
+ * This function reads the SPI flash device ID and searches for the corresponding
+ * quad enable settings in the QETalbe array. If a matching VendorID is found,
+ * it sets the appropriate status registers and command values, then enables
+ * the Quad Enable (QE) bit for the device.
+ *
+ * The function performs the following steps:
+ * 1. Reads the SPI device ID using Do_SPI_Read_ID().
+ * 2. Iterates through the QETalbe array to find a matching VendorID.
+ * 3. If a match is found, sets the status and command variables accordingly.
+ * 4. Calls Do_SET_Quad_Enable_Bit() to enable the Quad mode.
+ *
+ * Note: The function assumes that QETalbe, SPIID, Status_Number, Status1,
+ * Status2, QE_CMD, QE_BIT, and Do_SET_Quad_Enable_Bit() are defined elsewhere.
+ */
 void Quad_Enable(void)
 {
 	BYTE index;
@@ -131,6 +175,14 @@ void Quad_Enable(void)
 //-----------------------------------------------------------------------------
 #if (EC_ROM_LOG_SUPPORT)
 
+/**
+ * @brief Reads the EC ROM log into the SPI buffer.
+ *
+ * This function clears the SPI buffer, selects the internal SPI,
+ * reads the SPI device ID, and then reads 256 bytes from the EC log address
+ * into the SPI buffer. The functionality is enabled only if MIRROR_CODE_SUPPORT
+ * is defined.
+ */
 void Oem_ReadECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
@@ -142,6 +194,20 @@ void Oem_ReadECRomLog(void)
 #endif /*MIRROR_CODE_SUPPORT*/
 }
 
+/**
+ * @brief Erases the EC ROM log area.
+ *
+ * This function erases a specific section of the EC ROM log, using either a 1KB or 4KB erase command
+ * depending on the flash size configuration. It performs the following steps:
+ *   1. Determines the appropriate erase command based on the flash size.
+ *   2. Selects the internal SPI interface.
+ *   3. Unlocks all SPI write protections.
+ *   4. Enables SPI write operations.
+ *   5. Issues the erase command to the specified EC log address.
+ *   6. Disables SPI write operations.
+ *
+ * The function is only compiled if MIRROR_CODE_SUPPORT is defined.
+ */
 void Oem_EraseECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
@@ -162,6 +228,24 @@ void Oem_EraseECRomLog(void)
 }
 
 
+/**
+ * @brief Saves the EC ROM log to flash memory.
+ *
+ * This function handles the process of saving the EC ROM log by erasing the appropriate
+ * flash memory sector and writing the log data. The erase command used depends on the
+ * detected flash size. The function performs the following steps:
+ *   1. Determines the erase command based on the flash size.
+ *   2. Selects the internal SPI interface.
+ *   3. Reads the SPI flash ID.
+ *   4. Unlocks all SPI flash status registers.
+ *   5. Enables SPI write operations.
+ *   6. Erases the target flash memory sector.
+ *   7. Enables SPI write operations again.
+ *   8. Writes 256 bytes from the SPI buffer to the target address.
+ *   9. Disables SPI write operations.
+ *
+ * @note This function is only compiled if MIRROR_CODE_SUPPORT is defined.
+ */
 void Oem_SaveECRomLog(void)
 {
 #ifdef MIRROR_CODE_SUPPORT
@@ -184,8 +268,23 @@ void Oem_SaveECRomLog(void)
 #endif /*MIRROR_CODE_SUPPORT*/
 }
 
-/*
- * Battery storage mode write debug log in fladh service routine
+/**
+ * @brief Updates the battery storage mode log in SPI buffer and saves it to ROM.
+ *
+ * This function manages the logging of battery storage mode events. It reads the current log,
+ * optionally erases it, updates the log with the new event (based on the EnterCause), and saves
+ * the updated log back to ROM. The function handles different storage mode events such as entering
+ * or exiting storage mode due to power button, AC input, command, or RSOC (Relative State of Charge).
+ *
+ * @param EraseAll If non-zero, the entire log buffer will be erased before updating.
+ * @param EnterCause The cause/event for entering or exiting storage mode. Possible values:
+ *        - StorgeStopFromPwrBtn: Exit event triggered by power button.
+ *        - StorgeStopFromACIn: Exit event triggered by AC input.
+ *        - StorgeStartFromCmd: Enter event triggered by command.
+ *        - StorgeExitFromRSOC: Enter event triggered by RSOC.
+ *
+ * @note The function maintains a queue index for log entries and wraps around if the index exceeds
+ *       the buffer size. It also saves the current RSOC value for certain events.
  */
 void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)		// [CHECKED]
 {
@@ -270,10 +369,19 @@ void OEM_BatteryStorgeModeLogUpdate(UINT8 EraseAll, UINT8 EnterCause)		// [CHECK
 	Oem_SaveECRomLog();
 }
 
-/*
- * Wake up source from battery ship/storage mode detection.
+/**
+ * @brief Checks if the system has woken from Battery Storage Mode or Ship Mode and handles the transition.
+ *
+ * This function inspects the SPI buffer for a specific signature indicating a wake event from
+ * Battery Storage Mode. Depending on the stored event and its source, it performs the following:
+ * - If waking from Ship Mode, blocks battery charging, sets relevant status flags, and initiates a delay before re-entering Ship Mode if necessary.
+ * - If waking from Storage Mode, clears the wake signature and updates status flags.
+ * - Updates the SPI buffer and internal flags accordingly.
+ * - Copies the EC ROM log from the internal SPI buffer to the EC_BatRomLog array for further processing.
+ *
+ * The function ensures proper handling of battery and power management states after a wake event,
+ * following supplier recommendations for timing and data readiness.
  */
-
 void CheckWakeFromBatStorageMode(void)
 {
 	BYTE i;
@@ -345,8 +453,14 @@ void CheckWakeFromBatStorageMode(void)
 	}
 }
 
-/*
- * Clear battery storage mode log buffer
+/**
+ * @brief Clears the battery storage mode log.
+ *
+ * This function reads the current EC ROM log, clears the storage mode data
+ * by setting all bytes in both SPIBuffer and EC_BatRomLog arrays to 0,
+ * and then saves the cleared log back to EC ROM.
+ *
+ * It is typically used to reset or clear the battery storage mode log data.
  */
 void OEM_BatteryStorgeModeLogClr(void)
 {
@@ -362,8 +476,15 @@ void OEM_BatteryStorgeModeLogClr(void)
 	Oem_SaveECRomLog();
 }
 
-/*
- * PD IC FW update and BIOS Top Swap detection
+/**
+ * @brief Updates power flags based on SPI buffer values for PD firmware update, Top Swap, and SKU ID.
+ *
+ * This function checks specific indices in the SPIBuffer to determine if:
+ * - The PD IC firmware needs to be updated, and sets or clears the corresponding flag.
+ * - The Top Swap flag is set, and updates the relevant power flag accordingly.
+ * - (If HP_LID_BAT_STORAGE_MODE is enabled) The SKU ID flag is checked and the SKU 6U flag is set or cleared.
+ *
+ * Flags are manipulated using SET_MASK and CLEAR_MASK macros.
  */
 void OEM_Update_PD_Check(void)
 {
@@ -406,10 +527,27 @@ void OEM_Update_PD_Check(void)
 }
 
 #if (EC_ROM_LOG_SHUTDOWN_CODE)
-/*
- * Get system shutdown code from eflash
+/**
+ * @brief Reads back the shutdown cause from the EC ROM log.
+ *
+ * This function scans the EC shutdown code log stored in SPI flash memory to retrieve
+ * the most recent shutdown cause. It performs the following steps:
+ * - Initializes the shutdown array to null values.
+ * - Selects the internal SPI and reads the SPI ID.
+ * - Iterates backward through the log blocks, reading each 256-byte block from SPI flash.
+ * - For each block, performs a quick search in 64-byte pages to find the most recent
+ *   non-empty shutdown record using a back-scan approach.
+ * - Updates the shutdown code index and copies the found shutdown record into the
+ *   shutdown array.
+ * - Handles the case where the first byte of a record is written but the data is incomplete.
+ *
+ * The function stops scanning once a valid shutdown record is found or all blocks have been checked.
+ *
+ * @note
+ * - Assumes that the shutdown log is organized in blocks of ECSHDNCODE_LOG_BLOCK_SIZE bytes.
+ * - Uses global variables such as ShutDnArray, SPIBuffer, and u8SHDN_Code_Index.
+ * - Relies on external functions: ec_select_internal_spi(), Do_SPI_Read_ID(), Do_SPI_Read_256Bytes().
  */
-
 void OEM_ShutDownCauseReadBack(void)
 {
 	BYTE i,j,k;
@@ -521,8 +659,23 @@ void OEM_ShutDownCauseReadBack(void)
 	while ((!u8SHDN_Code_Index) && (j));
 }
 
-/*
- * Write Shutdown from shutdow Array to eflash
+/**
+ * @brief Updates the shutdown cause log in eFlash memory.
+ *
+ * This function manages the logging of shutdown causes by writing entries from the
+ * ShutDnArray to the eFlash memory. It selects the appropriate erase command based on
+ * the flash size, unlocks the SPI flash, and writes the shutdown code. If the log is full,
+ * it erases the log area before writing new entries. The function also manages the index
+ * for the next log entry.
+ */
+
+/**
+ * @brief Checks the system resume source and manages battery storage/ship mode transitions.
+ *
+ * This function monitors the resume source and decrements a counter to wait for the battery
+ * to enter storage mode. Depending on the battery status and AC adapter presence, it updates
+ * the state machine for battery storage or ship mode, and may trigger reading battery information.
+ * The function uses several compile-time flags to enable or disable specific behaviors.
  */
 void OEM_ShutDownCauseUpdate(void)
 {
@@ -563,7 +716,17 @@ void OEM_ShutDownCauseUpdate(void)
 }
 #endif /*(EC_ROM_LOG_SHUTDOWN_CODE)*/
 
-/*
+/**
+ * @brief Checks the source of system resume and manages battery storage/ship mode transitions.
+ *
+ * This function monitors the resume source by checking the `u8Check_Resume_Ren3` counter.
+ * It handles battery storage and ship mode transitions based on battery charge status,
+ * AC adapter presence, and specific compile-time flags (`HP_BAT_STORAGE_MODE`, `HP_BAT_SHIP_MODE`).
+ *
+ * - If the system is resuming and the battery is not in ship mode, it may initiate storage mode.
+ * - If AC is plugged in during this process, storage mode is aborted.
+ * - If the battery is in ship mode and charging is blocked, it may initiate ship mode or
+ *   re-check AC presence to determine the next step.
  *
  */
 void CheckSystemResumeSource(void)		// [CHECKED]
@@ -702,6 +865,19 @@ const UINT32 aPD1_Addr[] =
 	PD1_R0_RMT_Addr,		/* R0 RMT		*/
 };
 
+/**
+ * @brief Searches for a valid Power Delivery (PD) header in SPI flash memory for the specified port.
+ *
+ * This function scans through a list of possible PD header addresses for the given port number,
+ * reads data from SPI flash, and compares it against a known PD signature. If a valid header is found,
+ * it sets the global PD ROM address and size variables accordingly.
+ *
+ * @param Port_Num The port number to search for the PD header (0 or 1).
+ * @return UINT8 Returns 1 if a valid PD header is found, 0 otherwise.
+ *
+ * @note This function interacts with SPI flash memory and relies on several global variables and
+ *       external buffers. It also introduces a delay and performs SPI operations.
+ */
 UINT8 Oem_Search_PD_Header(UINT8 Port_Num)
 {
 	UINT8 i, j;
@@ -757,6 +933,31 @@ UINT8 Oem_Search_PD_Header(UINT8 Port_Num)
 #endif
 
 #ifdef HP_25C1_BATTERY_CHANGED
+/**
+ * @brief Retrieves and processes the latest battery change data from SPI flash memory.
+ *
+ * This function reads battery change data blocks from a designated SPI flash memory region.
+ * It scans through each 256-byte block, searching for valid battery data entries.
+ * The function identifies the last written battery data, checks for data validity,
+ * and handles cases where the data is missing or corrupted.
+ * If invalid data is detected, the corresponding flash memory region is erased.
+ * The function updates global variables with the latest battery data and logs debug information.
+ *
+ * @note
+ * - The function operates in a loop, processing up to 64 battery data entries.
+ * - It uses a scan approach to locate the last valid battery data in each block.
+ * - Flash erase size is determined based on the flash controller's configuration.
+ * - Debug information is output via ECROM_LOG_RamDebug at various stages.
+ *
+ * @global
+ * - u8HP_BAT1_INDEX: Updated with the index of the latest battery data.
+ * - u8BAT1_CHD_ID0, u8BAT1_CHD_ID1, u8BAT1_CHD_ID2: Updated with battery data identifiers.
+ * - u8HP_BAT1_DATA[]: Updated with the latest battery data array.
+ *
+ * @warning
+ * - This function assumes that the SPIBuffer and related hardware access functions are properly initialized.
+ * - Erasing flash memory is a destructive operation; ensure correct address and erase command.
+ */
 void GetBatteryChangedData(void)
 {
 	UINT32 bat1_data_last = 0;
@@ -847,6 +1048,15 @@ void GetBatteryChangedData(void)
 #endif /*MIRROR_CODE_SUPPORT*/
 }
 
+/**
+ * @brief Checks if the battery data has changed.
+ *
+ * This function compares the current battery data with the previously stored data
+ * to determine if the battery has changed. The check is only performed if the system
+ * is not in thermal factory mode and the battery is present and valid.
+ *
+ * @return UINT8 Returns 1 if the battery data has changed, 0 otherwise.
+ */
 UINT8 CheckBatteryChanged(void)
 {
 	int i=0;
@@ -870,6 +1080,21 @@ UINT8 CheckBatteryChanged(void)
 	return 0;
 }
 
+/**
+ * @brief Handles the process of logging battery change data to external SPI flash memory.
+ *
+ * This function checks if the battery has changed using CheckBatteryChanged().
+ * If a change is detected, it prepares the SPI flash for writing, erases a sector if necessary,
+ * and writes the new battery data along with index and identification bytes.
+ * The function supports different erase commands based on the flash size and maintains
+ * an index to track the current write position. Debug codes are logged at various stages.
+ *
+ * @note This function is only compiled if MIRROR_CODE_SUPPORT is defined.
+ *       It uses several external/global variables and functions for SPI operations,
+ *       battery data handling, and debug logging.
+ *
+ * @return None.
+ */
 void SetBatteryChangedData(void)
 {
 	int i;
