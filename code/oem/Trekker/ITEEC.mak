@@ -173,6 +173,9 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_max6958.o\
 	$(OBJ_PATH)/oem_sw_watchdog.o\
 	$(OBJ_PATH)/oem_powerlimit.o\
+	$(OBJ_PATH)/oem_thermal_sensor.o\
+	$(OBJ_PATH)/oem_thermal_sensor_nct.o\
+	$(OBJ_PATH)/oem_thermal_sensor_gmt.o\
 	$(OBJ_PATH)/oem_ver.o
 
 #
