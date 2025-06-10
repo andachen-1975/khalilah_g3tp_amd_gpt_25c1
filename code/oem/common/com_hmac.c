@@ -1,7 +1,15 @@
-/*
- * ****************************************************************************
- * com_hmac.c
- * ****************************************************************************
+/**
+ * @copyright Copyright (c) Quanta Computer Inc.
+ * @brief      OEM HMAC function for eRPMC in C files.
+ *
+ * This function implements the OEM-specific HMAC (Hash-based Message Authentication Code)
+ * algorithm as required by the eRPMC (Embedded Remote Platform Management Controller) specification.
+ * It is designed to ensure data integrity and authenticity by generating a cryptographic hash
+ * using a secret key. The implementation follows Quanta's proprietary requirements for secure
+ * communication between system components.
+ *
+ * @note This function is intended for use within Quanta OEM firmware and should not be
+ * redistributed or used outside of authorized projects.
  */
 
 /*

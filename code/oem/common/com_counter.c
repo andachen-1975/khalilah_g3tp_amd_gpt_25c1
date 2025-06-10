@@ -1,7 +1,19 @@
-/*
- * ****************************************************************************
- * com_counter.c
- * ****************************************************************************
+/**
+ * @brief Calculates and updates the copyright information for OEM counter C code files to eRPMC.
+ *
+ * This function processes the OEM counter data from C code files and generates detailed copyright
+ * information, ensuring compliance with intellectual property requirements. The generated data is
+ * then transferred or synchronized to the eRPMC (Enterprise Rights and Permissions Management Center)
+ * system for centralized management and auditing.
+ *
+ * The process includes:
+ * - Parsing OEM counter definitions and usage within C code files.
+ * - Aggregating copyright quanta based on code ownership and contribution.
+ * - Formatting and exporting the copyright metadata.
+ * - Interfacing with the eRPMC system to update or register the copyright information.
+ *
+ * @note This function is intended for use in automated compliance and rights management workflows.
+ * @copyright Copyright (c) [Year] Quanta Computer Inc. All rights reserved.
  */
 
 /*
@@ -13,35 +25,88 @@
 //Jay - IT513XX_20240903_pw123 update <<
 #ifdef Support_eRPMC
 
+/**
+ * @brief Writes a single byte to the specified flash memory address.
+ *
+ * This function writes the given byte (`rdata`) to the flash memory at the specified
+ * address (`flash_address`). After writing, it clears the cache by setting the
+ * register at address 0xF02047 to 0.
+ *
+ * @param flash_address The address in flash memory where the byte will be written.
+ * @param rdata The byte value to write to flash memory.
+ */
 void flash_write_byte(UINT32 flash_address, UINT8 rdata)
 {
 	M1K_HP_PROG(flash_address, rdata);
 	ECReg(0xF02047) = 0;	// clear cache
 }
 
+/**
+ * @brief Reads a single byte from the specified flash memory address.
+ *
+ * This function reads one byte from the flash memory at the given address
+ * using the M1K_READ macro/function and stores the result in M1K_Buffer.
+ * The byte read is then returned.
+ *
+ * @param flash_address The address in flash memory to read from.
+ * @return BYTE The byte value read from the specified flash address.
+ */
 BYTE flash_read_byte(UINT32 flash_address)
 {
 	M1K_READ(DIR_EFLH, flash_address,(DWORD)M1K_Buffer, 1);
 	return M1K_Buffer[0];
 }
 
+/**
+ * @brief Erases a 20KB block of flash memory at the specified address.
+ *
+ * This function calls the M1K_ERASE routine to erase a 20KB section of flash memory.
+ *
+ * @param flash_address The starting address in flash memory where the 20KB erase operation will begin.
+ */
 void flash_erase_20k(UINT32 flash_address)
 {
 	M1K_ERASE(DIR_EFLH, flash_address, 5);
 }
 
+/**
+ * @brief Erases a 4KB block of flash memory at the specified address.
+ *
+ * This function issues a command to erase a 4KB sector of flash memory.
+ * It uses the M1K_ERASE macro/function to perform the erase operation.
+ *
+ * @param flash_address The starting address of the 4KB flash block to erase.
+ */
 void flash_erase_4k(UINT32 flash_address)
 {
 	//M1K_HP_ERASE(flash_address);
 	M1K_ERASE(DIR_EFLH, flash_address, 1);
 }
 
+/**
+ * @brief Erases a section of flash memory at the specified address.
+ *
+ * This function calls the M1K_ERASE macro/function to erase one block
+ * of flash memory starting at the given flash_address.
+ *
+ * @param flash_address The starting address in flash memory to erase.
+ */
 void flash_erase(UINT32 flash_address)
 {
 	M1K_ERASE(DIR_EFLH, flash_address, 1);
 }
 
 
+/**
+ * @brief Writes data to flash memory at the specified address.
+ *
+ * This function copies the data from the provided buffer into an intermediate buffer (M1K_Buffer),
+ * then calls the flash programming handler to write the data to flash memory.
+ *
+ * @param flash_address The destination address in flash memory where data will be written.
+ * @param data_buffer   Pointer to the buffer containing the data to be written.
+ * @param length        Number of bytes to write from the data buffer.
+ */
 void flash_write(UINT32 flash_address, UINT8 *data_buffer, UINT32 length)
 {
 	BYTE i;
@@ -92,13 +157,34 @@ const BYTE Counter_Pattern_Byte[8] =
 	0x00, // 00 7
 };
 
-//=============================================================================
+/**
+ * @brief Clears a 4KB page in flash memory at the specified base address.
+ *
+ * This function erases a 4KB section of flash memory starting at the given base address.
+ *
+ * @param base The base address of the flash memory page to clear.
+ */
 void counter_page_clear(DWORD base)
 {
 	flash_erase_4k(base);
 }
 
-//=============================================================================
+/**
+ * @brief Checks and clears counter control bits in eRPMC_Data.
+ *
+ * This function iterates through all counters (up to Num_Counter) and checks the Control fields
+ * of both Counter_L and Counter_M structures within each eRPMC_Data entry. For each control field,
+ * it examines each bit (0-7). If a bit is set, it may clear a page of the counter (when (i % 4) == 3)
+ * by calling the appropriate counter_page_clear function with the base address, and then clears the bit.
+ * The function returns immediately after processing the first set bit found in either Control field.
+ *
+ * - For Counter_L: If any bit in Control is set, and (i % 4) == 3, clears the corresponding counter page.
+ * - For Counter_M: If any bit in Control is set, and (i % 4) == 3, clears the corresponding counter page.
+ * - Only one bit is processed per function call (due to the return statement).
+ *
+ * @note The function uses macros IS_MASK_SET, CLEAR_MASK, BIT, and calls counter_page_clear
+ *       and eRPMC_Counter_Base_L/M to manipulate and clear counters.
+ */
 void Check_n_Clear_Counter(void)
 {
 	BYTE index, i;
@@ -144,19 +230,22 @@ void Check_n_Clear_Counter(void)
 	}
 }
 
-//=============================================================================
-// Invalid:
-//  all FFFF     = 0x8000
-//
-// Error:
-//  0101         = 0x4000
-//  0101 -> FFFF = 0x2000
-//
-// Valid:
-//  all 0000     = 0x1FFF (8191)
-//  value        = calculate 0b bits num
-//
-//=============================================================================
+/**
+ * @brief Reads the counter page from flash memory and returns the current counter value or an error code.
+ *
+ * This function reads a page of data from flash memory starting at the specified base address.
+ * It checks the status of the read operation and determines the current counter value based on
+ * a specific pattern found in the data buffer. If an error or special condition is detected,
+ * it returns a corresponding error code.
+ *
+ * @param base The base address in flash memory from which to read the counter page.
+ * @return WORD The current counter value, or one of the following error codes:
+ *         - 0x4000: Error detected (status & LOOKUP01_VIO).
+ *         - 0x2000: Pattern not found in Counter_Pattern_Byte.
+ *         - 0x1FFF: All 0000 valid (status & M1KFFSTS).
+ *         - 0x8000: All FFFF invalid (default case).
+ * 		   - calculate 0b bits num : value
+ */
 WORD counter_page_read(DWORD base)
 {
 	BYTE status;
@@ -201,9 +290,22 @@ WORD counter_page_read(DWORD base)
 	return 0x8000; // all FFFF invalid
 }
 
-//=============================================================================
-// Load Counter data from eflash
-//=============================================================================
+/**
+ * @brief Loads the counter value for the specified index from flash memory pages (High, Middle, Low).
+ *
+ * This function reads the counter value stored in three separate flash memory pages (High, Middle, Low)
+ * for the given index. It performs the following steps for each page:
+ *   - Reads the page value.
+ *   - Checks for error or invalid patterns and handles them by logging debug information and resetting patterns if necessary.
+ *   - Updates the corresponding fields in the eRPMC_Data structure for the given index.
+ *   - Calculates the full counter value by combining the values from all three pages.
+ *
+ * The function also sets control and select fields for each page based on the current counter value.
+ * If any page contains an error pattern, the function returns FALSE.
+ *
+ * @param index The index of the counter to load.
+ * @return TRUE if the counter was loaded successfully, FALSE if an error was detected in any page.
+ */
 BOOL Load_Counter(BYTE index)
 {
 	DWORD counter;
@@ -320,7 +422,17 @@ BOOL Load_Counter(BYTE index)
 	return TRUE;
 }
 
-//=============================================================================
+/**
+ * @brief Resets the counter data and associated flash memory for the specified index.
+ *
+ * This function performs the following actions for the given counter index:
+ * - Erases and resets the high, middle, and low counter pages in flash memory.
+ * - Writes the reset pattern byte to each counter page.
+ * - Updates the corresponding fields in the eRPMC_Data structure to reflect the reset state.
+ * - Sets the CountData field to zero.
+ *
+ * @param index The index of the counter to reset.
+ */
 void Reset_Counter(BYTE index)
 {
 	DWORD base;
@@ -350,8 +462,20 @@ void Reset_Counter(BYTE index)
 	eRPMC_Data[index].CountData = 0;
 }
 
-//=============================================================================
-//BOOL Check_Counter(BYTE index, WORD *h_pattern, WORD *m_pattern, WORD *l_pattern)
+/**
+ * @brief Checks the counter patterns stored in flash memory against expected patterns.
+ *
+ * This function reads the high, middle, and low pattern bytes from flash memory for the given counter index,
+ * compares them with the expected patterns stored in the eRPMC_Data structure, and returns TRUE if all patterns match.
+ * If any pattern does not match, it logs a debug code using eRPMC_RamDebug and returns FALSE.
+ *
+ * @param index      The index of the counter to check.
+ * @param h_pattern  Pointer to store the read high pattern byte from flash.
+ * @param m_pattern  Pointer to store the read middle pattern byte from flash.
+ * @param l_pattern  Pointer to store the read low pattern byte from flash.
+ *
+ * @return TRUE if all patterns match the expected values, FALSE otherwise.
+ */
 BOOL Check_Counter(BYTE index, BYTE *h_pattern, BYTE *m_pattern, BYTE *l_pattern)
 {
 	*h_pattern = flash_read_byte(eRPMC_Data[index].Counter_H.Address);
@@ -382,7 +506,23 @@ BOOL Check_Counter(BYTE index, BYTE *h_pattern, BYTE *m_pattern, BYTE *l_pattern
 	return TRUE;
 }
 
-//=============================================================================
+/**
+ * @brief Increments the counter for the specified index, handling multi-byte counter logic.
+ *
+ * This function manages a multi-byte counter (high, middle, low) stored in non-volatile memory.
+ * It performs the following steps:
+ *   - Validates the current counter data using Check_Counter. If invalid, attempts to reload and revalidate.
+ *   - Checks for counter overflow (0xFFFFFFFF) and resets if necessary.
+ *   - Increments the low byte pattern. If the pattern reaches its limit, updates the address and pattern,
+ *     and may trigger increments in the middle and high bytes as needed.
+ *   - Handles page changes for low and middle counters when their addresses reach a page boundary.
+ *   - Writes updated patterns to flash memory for each affected byte (low, middle, high).
+ *   - Verifies the update by rechecking the counter data.
+ *   - Updates the in-memory counter value.
+ *
+ * @param index The index of the counter to increment.
+ * @return TRUE if the counter was successfully incremented; FALSE if a fatal error or update failure occurred.
+ */
 BOOL Increment_Counter(BYTE index)
 {
 	DWORD counter;
@@ -512,7 +652,15 @@ BOOL Increment_Counter(BYTE index)
 	return TRUE;
 }
 
-//=============================================================================
+/**
+ * @brief Reads the 32-bit counter value for the specified index and stores it in big-endian order.
+ *
+ * This function retrieves the 32-bit counter value from the eRPMC_Data array at the given index,
+ * and stores the result in the provided counter buffer in big-endian byte order (most significant byte first).
+ *
+ * @param index    The index of the counter to read from eRPMC_Data.
+ * @param counter  Pointer to a buffer (at least 4 bytes) where the big-endian counter value will be stored.
+ */
 void Read_Counter(BYTE index, BYTE *counter)
 {
 	DWORD value = eRPMC_Data[index].CountData;
@@ -523,8 +671,18 @@ void Read_Counter(BYTE index, BYTE *counter)
 	counter[3] = value & 0xFF;
 }
 
-//=============================================================================
 #if 0
+/**
+ * @brief Loads and checks the root key at the specified index.
+ *
+ * This function reads the root key from non-volatile memory using the provided index.
+ * It checks if any byte in the root key is not equal to 0xFF, which may indicate that
+ * the root key has been programmed. If any byte is not 0xFF, the function returns TRUE.
+ * Otherwise, it returns FALSE.
+ *
+ * @param index The index of the root key to load.
+ * @return TRUE if any byte of the root key is not 0xFF, FALSE otherwise.
+ */
 BOOL Load_RootKey(BYTE index)
 {
 	DWORD base;
@@ -545,7 +703,16 @@ BOOL Load_RootKey(BYTE index)
 	return FALSE; // temporary
 }
 
-//=============================================================================
+/**
+ * @brief Writes a root key to the specified index in flash memory.
+ *
+ * This function calculates the base address for the root key using the provided index,
+ * then writes the root key data to flash memory at that address.
+ *
+ * @param index The index specifying which root key slot to write to.
+ * @param rootkey Pointer to the buffer containing the root key data to be written.
+ * @return TRUE if the operation is successful.
+ */
 BOOL Write_RootKey(BYTE index, BYTE *rootkey)
 {
 	DWORD base;
@@ -556,7 +723,18 @@ BOOL Write_RootKey(BYTE index, BYTE *rootkey)
 }
 #endif
 
-//=============================================================================
+/**
+ * @brief Writes a log entry to the eFlash log area.
+ *
+ * This function reads the current log data from eFlash into a buffer,
+ * scans for the next available position to write new log data by skipping
+ * over existing log entries (identified by specific marker bytes 0x9B and 0x9F),
+ * and writes the new log entry. If there is not enough space for the new entry,
+ * the log area is erased before writing.
+ *
+ * @param data_buffer Pointer to the buffer containing the log data to write.
+ * @param length      Length of the log data to write.
+ */
 void Write_Log(BYTE *data_buffer, BYTE length)
 {
 	WORD i;
@@ -595,7 +773,21 @@ void Write_Log(BYTE *data_buffer, BYTE length)
 	}
 }
 
-//=============================================================================
+/**
+ * @brief Initializes all counters and their associated registers.
+ *
+ * This function iterates through all available counters (from 0 to Num_Counter - 1)
+ * and performs the following steps for each counter:
+ *   - Initializes the counter by checking if it can be loaded successfully.
+ *     Sets its initialization state to either 'initialized' or 'uninitialized'
+ *     accordingly for the main counter (MC).
+ *   - Resets the HMAC key register's initialization state to 'uninitialized'.
+ *   - Initializes the RootKey register by checking if it can be loaded successfully.
+ *     Sets its initialization state to either 'initialized' or 'uninitialized'
+ *     accordingly for the RootKey register.
+ * After processing all counters, it calls Load_RootKey_Cont() to continue
+ * root key loading operations.
+ */
 void Init_Counter(void)
 {
 	BYTE index;

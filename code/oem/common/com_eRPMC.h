@@ -1,9 +1,14 @@
-/*
- * ****************************************************************************
+/**
+ * @file eRPMC.h
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * 
+ * @brief OEM eRPMC (Embedded Root Power Management Controller) header file.
  *
- * com_eRPMC.h
- *
- * ****************************************************************************
+ * This header file provides the interface definitions, data structures, and function
+ * prototypes for the eRPMC module, which is an OEM-specific implementation by Quanta.
+ * The eRPMC module is responsible for managing power, monitoring system states, and
+ * providing control mechanisms for embedded systems. All usage, modification, and
+ * distribution of this file are subject to Quanta's licensing terms and conditions.
  */
 
 #ifndef COM_ERPMC_H

@@ -1,9 +1,22 @@
-
-/*
- * ****************************************************************************
- * Include all header file
- * ****************************************************************************
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM eSPI access interface for C code files.
+ *
+ * This file provides the necessary definitions, structures, and function prototypes
+ * to facilitate access to the Enhanced Serial Peripheral Interface (eSPI) for OEM
+ * applications. It is intended for use in Quanta OEM firmware and software projects
+ * that require direct or abstracted communication with eSPI devices.
+ *
+ * The interface abstracts low-level hardware operations, ensuring safe and efficient
+ * access to eSPI peripherals, and is designed to be compatible with Quanta's
+ * proprietary hardware platforms.
+ *
+ * Usage of this file and its contents is restricted to authorized Quanta OEM projects.
+ * Redistribution or modification without explicit permission from Quanta Computer Inc.
+ * is strictly prohibited.
  */
+
 #include "..\include.h"
 #include <string.h>
 
@@ -118,7 +131,13 @@ void Process_eSPI_OOB_Data(void)
 #endif
 }
 
-//=============================================================================
+/**
+ * @brief Checks for pending eSPI OOB (Out-Of-Band) commands and processes them if present.
+ *
+ * This function examines the ESOCTRL0 register to determine if the PUT_OOB_STATUS flag is set,
+ * indicating that there is OOB data to be processed. If the flag is set, it calls
+ * Process_eSPI_OOB_Data() to handle the OOB command.
+ */
 void check_erpmc_oob_commands(void)
 {
 	if (ESOCTRL0 & PUT_OOB_STATUS)

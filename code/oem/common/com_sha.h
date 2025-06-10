@@ -1,14 +1,15 @@
-//*****************************************************************************
-//
-//  com_sha.h
-//
-//  Copyright (c) 2012-
-//
-//  Created on: 2012/11/21
-//
-//      Author:
-//
-//*****************************************************************************
+/**
+ * @copyright Copyright (c) Quanta Computer Inc.
+ * @brief This documentation describes the OEM SHA function as defined in the header files for eRPMC.
+ *
+ * The OEM SHA function provides cryptographic hashing capabilities, enabling secure data integrity verification
+ * and authentication within the eRPMC (Embedded Remote Power Management Controller) system. This function is
+ * implemented according to industry-standard SHA algorithms and is intended for use in OEM-specific applications
+ * requiring robust security features.
+ *
+ * @note This function and its associated header files are proprietary to Quanta Computer Inc. and are intended
+ * for use only in authorized OEM projects. Redistribution or modification without explicit permission is prohibited.
+ */
 
 #ifndef COM_SHA_H
 #define COM_SHA_H

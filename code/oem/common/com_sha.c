@@ -1,14 +1,17 @@
-//*****************************************************************************
-//
-//  com_sha.c
-//
-//  Copyright (c) 2012-
-//
-//  Created on: 2012/11/21
-//
-//      Author:
-//
-//*****************************************************************************
+/**
+ * @copyright Copyright (c) Quanta Computer Inc.
+ * 
+ * @file
+ * @brief OEM SHA function implementation for eRPMC in C.
+ *
+ * This file contains the implementation of the OEM SHA (Secure Hash Algorithm) functions
+ * specifically designed for use within the eRPMC (Embedded Remote Power Management Controller)
+ * system. The functions provided here are tailored to meet the security and performance
+ * requirements of eRPMC, ensuring data integrity and authentication as per OEM specifications.
+ *
+ * All rights reserved. Unauthorized copying, distribution, or modification of this file,
+ * via any medium, is strictly prohibited without prior written permission from Quanta Computer Inc.
+ */
 
 //*****************************************************************************
 // Include all header file

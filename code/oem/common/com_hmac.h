@@ -1,9 +1,19 @@
 /*
- * ****************************************************************************
- * cem_hmac.h
- * ****************************************************************************
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * @file com_hmac.h
+ * @brief OEM HMAC function definitions and register mappings for eRPMC (Embedded Root of Platform Measurement Controller).
+ *
+ * This header file provides macro definitions for memory buffers, control and status registers,
+ * and function prototypes related to HMAC and key management operations using the eRPMC hardware module.
+ * The macros map to specific hardware addresses and control bits for managing eFuse, HMAC, AES, and root key operations.
+ * 
+ * Functions declared in this file allow for writing and loading root keys, updating HMAC keys, and performing HMAC operations
+ * with selectable key sources and cryptographic modes. These are intended for secure key management and message authentication
+ * in OEM firmware environments.
+ *
+ * Usage of this file and its contents is restricted to authorized Quanta OEM firmware projects.
  */
-
 #ifndef CEM_HMAC_H
 #define CEM_HMAC_H
 

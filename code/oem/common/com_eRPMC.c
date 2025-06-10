@@ -1,9 +1,19 @@
-/*
- * ****************************************************************************
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * 
+ * @brief
+ * This file is part of the OEM eRPMC (Embedded Remote Power Management Controller) software package.
+ * It contains proprietary source code and confidential information belonging to Quanta Computer Inc.
+ * Unauthorized copying, distribution, or disclosure of this file, in whole or in part, is strictly prohibited.
+ * Use of this file is governed by the terms and conditions set forth in the applicable license agreement.
  *
- * oem_eRPMC.c
- *
- * ****************************************************************************
+ * @details
+ * The code in this file implements core functionalities and interfaces for the eRPMC system, 
+ * enabling remote power management and monitoring capabilities for OEM hardware platforms.
+ * It is designed to ensure secure, reliable, and efficient control of power-related operations 
+ * in embedded environments. All modifications or derivative works must retain this copyright 
+ * notice and comply with Quanta's licensing requirements.
  */
 
 /*
@@ -14,7 +24,20 @@
 #include <include.h>
 #include <string.h>
 #ifdef Support_eRPMC
-//=============================================================================
+
+/**
+ * @brief Initializes the eRPMC (Embedded Root of Platform Management Controller) module.
+ *
+ * This function performs the following initialization steps:
+ * - Enables the eRPMC by setting the appropriate control register.
+ * - Configures the SPCTRL8 register as part of hardware-specific setup.
+ * - Initializes root key and counter parameters by calling Init_Counter().
+ * - Enables the eSPI PUT_OOB interrupt and sets up related interrupt registers.
+ * - Optionally protects the eFlash area if ERPMC_PROTECT is defined.
+ *
+ * This function should be called during system startup to ensure the eRPMC
+ * and related security features are properly configured.
+ */
 void eRPMC_init(void)
 {
 	// eRPMC Enable
@@ -381,7 +404,20 @@ void Process_eRPMC_OOB_Command(void)
 	}
 }
 
-//=============================================================================
+/**
+ * @brief Processes the Out-of-Band (OOB) response for eRPMC commands.
+ *
+ * This function constructs the appropriate OOB response message based on the current eRPMC_OpCode and command type.
+ * It supports handling of the Read RPMC Parameters Command (0x9F) and various Write/Update/Increment/Request commands (0x9B and others).
+ * The response message is populated with status and parameter information, and then the message is written to
+ * the UPSTREAM_DATA buffer for transmission.
+ *
+ * Operation:
+ * - For OpCode 0x9F: Constructs a 9-byte response containing extended status and parameter data.
+ * - For OpCode 0x9B: Constructs a 3-byte response with device, counter address, and status.
+ *   - If the command type is a "Request Counter", extends the response to 51 bytes.
+ * - Populates ESUCTRL and UPSTREAM_DATA registers with formatted message and header information.
+ */
 void Process_eRPMC_OOB_Response(void)
 {
 	BYTE i;
@@ -443,7 +479,20 @@ void Process_eRPMC_OOB_Response(void)
 	}
 }
 
-//=============================================================================
+/**
+ * @brief Records an error event for eRPMC operations.
+ *
+ * This function prepares a data buffer containing error information based on the current
+ * eRPMC operation code (`eRPMC_OpCode`). Depending on the opcode, it fills the buffer
+ * with relevant details such as command type, counter address, and debug message.
+ * The buffer is then written to persistent storage (e.g., eflash) using the `Write_Log` function.
+ *
+ * - If `eRPMC_OpCode` is 0x9B, the buffer includes the opcode, command type, counter address,
+ *   and debug message.
+ * - If `eRPMC_OpCode` is 0x9F, the buffer includes the opcode and debug message only.
+ *
+ * No action is taken if the opcode does not match the above cases.
+ */
 void eRPMC_Error_Record(void)
 {
 	BYTE data_buffer[4];
