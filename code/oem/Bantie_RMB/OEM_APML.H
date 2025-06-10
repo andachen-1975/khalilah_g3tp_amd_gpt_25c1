@@ -1,14 +1,15 @@
-/*-----------------------------------------------------------------------------
- * TITLE: OEM_APML_H
+/*
+ * Copyright (c) 2024 Quanta Computer Inc. All rights reserved.
  *
- * Author :
- *
- * Note : These functions are reference only.
- *        Please follow your project software specification to do some modification.
- *---------------------------------------------------------------------------*/
+ * This file is part of the OEM APML module and is proprietary and confidential.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ * Use of this source code is governed by a license that can be found in the LICENSE file.
+ */
+
 #ifndef OEM_APML_H
 #define OEM_APML_H
 
+#include "oem_project.h"
 /*
  * APML (Advanced Platform Management Link) / SBI (Side Band Interface)
  */
