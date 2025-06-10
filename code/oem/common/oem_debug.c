@@ -13,8 +13,15 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-/*
- * Ram Debug function : debug message in DEBUG_RAM[i]
+/**
+ * @brief Stores a debug code into a circular RAM buffer and resets the buffer when full.
+ *
+ * This function saves the provided debug code (`dbgcode`) into the `DEBUG_RAM` buffer at the current index.
+ * The index is managed by `u8Debug_Ram_Index`, which is incremented after each write.
+ * When the index reaches `DebugRamRange - 1`, the buffer is cleared (all elements set to 0),
+ * and the index is reset to 0, effectively making the buffer circular.
+ *
+ * @param dbgcode The debug code to store in the RAM buffer.
  */
 void RamDebug(unsigned char dbgcode)
 {
@@ -36,8 +43,17 @@ void RamDebug(unsigned char dbgcode)
 	DEBUG_RAM[index] = dbgcode;
 }
 
-/*
- * Debug Message function
+/**
+ * @brief Writes a message index and data to the message buffer.
+ *
+ * This function stores the provided message index and data into the message buffer arrays
+ * (MSG_INDEX and MSG_DATA) at the current write pointer position (u16Message_R_Point).
+ * It then advances the write pointer, wrapping around to zero if the end of the buffer
+ * (MSG_RAM_LEN) is reached. The function ensures that the write pointer does not overwrite
+ * unread data by checking if the next position is not equal to the current read pointer.
+ *
+ * @param D_Index The message index to write into the buffer.
+ * @param D_Data  The message data to write into the buffer.
  */
 void Write_Message_Buffer(BYTE D_Index,BYTE D_Data)
 {
