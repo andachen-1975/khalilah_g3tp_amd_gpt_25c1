@@ -30,9 +30,13 @@
 
 #ifdef HP_CONNECTEDSTANDBY
 
-/*
- * The hook function of EC send runtime sci to BIOS to wake up from CS.
- * For CS feature use.
+/**
+ * @brief Notifies the system of Microsoft M.S exit by generating an ACPI SCI interrupt.
+ *
+ * This function is intended to be called when exiting Microsoft M.S. It sends a runtime
+ * System Control Interrupt (SCI) via the ACPI_Gen_Int function with the ACPI_CMD_SCI
+ * command. Previously, additional hooks and delays were present but are currently
+ * commented out.
  */
 void Hook_ECCSModeExitNotify(void)
 {
@@ -46,11 +50,14 @@ void Hook_ECCSModeExitNotify(void)
 	ACPI_Gen_Int(ACPI_CMD_SCI);
 }
 
-
-
-/*
- * The hook function of EC prepare to enter idle mode.
- * For OEM feature use.
+/**
+ * @brief Checks the wake source for the Embedded Controller (EC) and sets service flags accordingly.
+ *
+ * This function examines specific hardware status registers and flags to determine if a wake event has occurred.
+ * It checks the EC wake source and the input buffer full status of PM2 and PM1. If any of these conditions are met,
+ * it sets the corresponding service flags and returns TRUE.
+ *
+ * @return UINT8 Returns TRUE if a wake source is detected or input buffer is full; otherwise, returns FALSE.
  */
 UINT8 Hook_ECCheckWakeSource(void)
 {
@@ -77,16 +84,22 @@ UINT8 Hook_ECCheckWakeSource(void)
 	return WakeFlg;
 }
 
-/*
- * The hook function of checking EC can enter any power down mode or not.
- * For OEM feature use.
+/**
+ * @brief Determines if the EC (Embedded Controller) is allowed to enter a power down mode.
  *
- * return :
- *      "EC_PD_Idle"        EC can enter idle mode
- *      "EC_PD_DeepDoze"    EC can enter deep doze mode
- *      "EC_PD_DeepSleep"   EC can enter deep sleep mode
- *      "EC_PD_Normal"      EC no power down mode
+ * This function evaluates various system and hardware conditions to decide whether the EC
+ * can transition into a deeper power saving mode (such as Deep Doze) or should remain in
+ * normal mode. The decision is based on factors such as fan status, battery status, adapter
+ * presence, IR sensor state, and Type-C PD (Power Delivery) processing.
  *
+ * If the conditions for entering a power down mode are met, the function sets up a periodic
+ * wake-up timer to allow the EC to periodically wake from the power down state.
+ *
+ * @return UINT8 Returns the selected EC power down mode:
+ *         - EC_PD_Normal: Remain in normal mode.
+ *         - EC_PD_DeepDoze: Enter deep doze mode (if conditions are met).
+ * 		   - EC_PD_DeepSleep : EC can enter deep sleep mode
+ * 		   - EC_PD_Idle : EC can enter idle mode
  */
 UINT8 Hook_ECAllowPowerDownMode(void)
 {
@@ -149,14 +162,16 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 	return (ECLastPDMode);
 }
 
-/*  After "xSec_delay" , OEM feature allow firmware enter power down mode
- *  xSec_delay : The time of EC work in normal mode and wait enter deep doze
- *  u8OEMDelay_PowerDownMode : The time same as xSec_delay and the timebase is
- *  500ms follow "ECPowerDownModeManager"
+/**
+ * @brief Sets a delay (in seconds) before entering power down mode.
  *
- *  - xSec_delay : time based is 1 sec.
- *  - u8OEMDelay_PowerDownMode : the time based is 500ms
- *
+ * This function updates the global variable `u8OEMDelay_PowerDownMode` with a new delay value,
+ * calculated as twice the input parameter `xSec_delay` (i.e., each unit represents 0.5 seconds).
+ * The update occurs only if the new delay is greater than the current value or if the new delay is zero.
+ * 
+ * u8OEMDelay_PowerDownMode : The time same as xSec_delay and the timebase is 500ms follow "ECPowerDownModeManager"  
+ * 
+ * @param xSec_delay The desired delay before power down, in seconds.
  */
 void Hook_OEMDelayPowerDownMode(UINT8 xSec_delay)
 {
@@ -168,22 +183,19 @@ void Hook_OEMDelayPowerDownMode(UINT8 xSec_delay)
 	}
 }
 
-
-/*
- * The hook function of setting externel timer 3 for period wake up EC from power down mode.
- * For OEM feature use.
+/**
+ * @brief Sets the period for the wake-up timer in power-down mode.
  *
- * period : The time is EC work in deep doze mode and setup in ET3 before enter deep doze
- * keepwakeuptime : The time is EC work in mormal mode and timeout to enter deep doze
+ * This function configures the wake-up timer period for power-down mode.
+ * If the specified period exceeds 120, it will be capped at 120.
+ * After setting the period, it calls a hook to delay power-down mode
+ * based on the specified keep wake-up time.
  *
- *  parameter :
- *  	period : 0          --> disable externel timer. No period wake up EC from power down mode.
- *               1 ~ 120    --> wake up EC per 1 ~ 120 seconds.
- *               Other      --> wake up EC per 120 seconds.
- *               Time based is 1 second.
- *
- *      keepwakeuptime : 0 ~ 65536
- *               Time based is 1 second.
+ * @param period The desired wake-up period (maximum value is 120).
+ * 				 0          --> disable externel timer. No period wake up EC from power down mode.
+ * 				 Other      --> wake up EC per 120 seconds.
+ * @param keepwakeuptime The duration to keep the system awake before entering power-down mode.
+ * 				 0 ~ 65536
  */
 void SetPeriodWakeUpTimerForPDMode(UINT8 period, UINT8 keepwakeuptime)
 {
@@ -199,10 +211,12 @@ void SetPeriodWakeUpTimerForPDMode(UINT8 period, UINT8 keepwakeuptime)
 	Hook_OEMDelayPowerDownMode(keepwakeuptime);
 }
 
-/*
- * EC power down mode manager :
- * 		Management EC power down mode
- *  	Doze/Deep Doze/Sleep mode
+/**
+ * @brief Manages the EC (Embedded Controller) power down modes.
+ *
+ * This function determines the appropriate power down mode for the EC
+ * (such as normal, idle, deep doze, or deep sleep) by calling ECAllowPowerDownMode(),
+ * and then sets the EC to the selected mode using ECPowerDownModeSelection().
  */
 void ECPowerDownModeManager(void)
 {
@@ -213,11 +227,21 @@ void ECPowerDownModeManager(void)
 	ECPowerDownModeSelection(NewPDMode);
 }
 
-/*
- * Finel check kernel code can enter which power down mode.
+/**
+ * @brief Checks if the system can safely enter power down mode.
  *
- * -EC_KernelEventClear : Kernel code no timer event pending
- * -EC_KernelEventPending : Timer event pending of kernel code
+ * This function evaluates several hardware status registers and input buffer flags
+ * to determine if there are any pending events or conditions that would prevent
+ * the system from entering power down mode. If any of the following conditions are true:
+ *   - Keyboard input buffer is full (KBHISR, IBF)
+ *   - Power management input buffer is full (PM1STS, P_IBF)
+ *   - Power status 1 register indicates TDS (PSSTS1, TDS)
+ *   - The NBSW (non-blocking switch) is active (Read_NBSW())
+ * then the function returns EC_KernelEventPending, indicating that power down mode
+ * should not be entered. If PM1STS, P_IBF is set, it also sets F_Service_PCI2 to 1.
+ * Otherwise, it returns EC_KernelEventClear, indicating it is safe to enter power down mode.
+ *
+ * @return UINT8 Returns EC_KernelEventPending if any event is pending, otherwise EC_KernelEventClear.
  */
 UINT8 KernelEnterPowerDownMode(void)
 {
@@ -238,10 +262,23 @@ UINT8 KernelEnterPowerDownMode(void)
 	}
 }
 
-
-
-/*
- * The EC enter deep doze mode.
+/**
+ * @brief Enters the Embedded Controller (EC) Deep Doze power-saving mode.
+ *
+ * This function manages the transition of the EC into Deep Doze mode, a low-power state.
+ * It first attempts to enter a kernel power-down mode. If a kernel event is pending,
+ * it enables all interrupts and exits. Otherwise, it prepares for Deep Doze mode,
+ * handles optional IR sensor and external timer features, and sets the current power-down mode.
+ * 
+ * The function checks for pending input buffer flags and handles PCI2 service requests if needed.
+ * If the eSPI interface is supported, it checks the eSPI chip select pin status.
+ * Otherwise, it repeatedly enters Deep Doze mode until a wake source is detected or host chip select flag is cleared.
+ * 
+ * Upon exiting Deep Doze mode, it restores the PLL control, calls exit routines, and re-enables external timer 2.
+ * The EC power-down mode is then set back to normal.
+ *
+ * @note This function relies on several compile-time feature macros and hardware-specific registers.
+ * @see KernelEnterPowerDownMode, ECPrepareEnterDeepDozeMode, PowerM_DeepDoze, ECExitDeepDozeMode, ReEnableExtTimer2
  */
 void ECEnterDeepDozeMode(void)
 {
@@ -303,14 +340,14 @@ void ECEnterDeepDozeMode(void)
 	}
 }
 
-
-
-/*
- * The EC power down mode selection
+/**
+ * @brief Selects and enters the EC power down mode based on the specified mode.
  *
- * - "EC_PD_Idle"        EC enter idle mode
- * - "EC_PD_DeepDoze"    EC enter deep doze mode
- * - "EC_PD_DeepSleep"   EC enter deep sleep mode
+ * This function checks if the requested power down mode is Deep Doze. If so, it enters
+ * Deep Doze mode, sets the RTC synchronization exit counter, checks for wake sources,
+ * notifies the system of CS mode exit if a wake source is detected, and resets timer counters.
+ *
+ * @param PDMode The power down mode to select. If set to EC_PD_DeepDoze, the EC enters Deep Doze mode.
  */
 void ECPowerDownModeSelection(UINT8 PDMode)
 {
@@ -329,9 +366,13 @@ void ECPowerDownModeSelection(UINT8 PDMode)
 	}
 }
 
-/*
- * After "x10ms_delay" x 1 sec, kernel allow firmware enter power down mode
- *  Note : time based is 1 sec.
+/**
+ * @brief Sets the kernel delay for entering power down mode.
+ *
+ * This function updates the global variable `u8KernelDelay_PowerDownMode` with the specified delay value
+ * (in seconds), if the provided delay is greater than the current value or if the delay is zero.
+ *
+ * @param x1sec_delay The delay value (in seconds) to set for power down mode.
  */
 void KernelDelayPowerDownMode(UINT8 x1sec_delay)
 {
@@ -341,10 +382,18 @@ void KernelDelayPowerDownMode(UINT8 x1sec_delay)
 	}
 }
 
-/* To check kernel code can enter which power down mode.
+/**
+ * @brief Checks if there are any pending kernel timer events.
  *
- * -EC_KernelEventClear : Kernel code no timer event pending
- * -EC_KernelEventPending : Timer event pending of kernel code
+ * This function evaluates multiple sources to determine if any system events are pending
+ * that require kernel attention. It checks for service events, power button status, keyboard
+ * buffer activity, PS/2 interface data, internal keyboard scanning, PS/2 device plug/pending,
+ * and KBC 8042/ACPI interface status. If no events are pending, it manages power-down mode
+ * delay counters and returns the appropriate event status.
+ *
+ * @return
+ *   - EC_KernelEventPending: If any event is pending or delay counters are not zero.
+ *   - EC_KernelEventClear: If no event is pending and all delay counters have expired.
  */
 UINT8 KernelTimerEventPending(void)
 {
@@ -441,14 +490,17 @@ UINT8 KernelTimerEventPending(void)
 	}
 }
 
-/*
- * To check EC can enter any power down mode or not.
- *      "EC_PD_Idle"        EC can enter idle mode
- *      "EC_PD_DeepDoze"    EC can enter deep doze mode
- *      "EC_PD_DeepSleep"   EC can enter deep sleep mode
- *      "EC_PD_Normal"      EC no power down mode
+/**
+ * @brief Determines if the Embedded Controller (EC) is allowed to enter power down mode.
+ *
+ * This function checks if there are any pending kernel timer events. If no events are pending,
+ * it calls a hook function to determine if power down mode is allowed based on additional conditions.
+ * Otherwise, it defaults to normal mode, indicating that power down is not permitted.
+ *
+ * @return UINT8 Returns the power down mode status:
+ *         - EC_PD_Normal: Normal mode (power down not allowed)
+ *         - Value returned by Hook_ECAllowPowerDownMode(): Indicates if power down is allowed
  */
-
 UINT8 ECAllowPowerDownMode(void)
 {
 	UINT8 PDMode;
@@ -470,8 +522,27 @@ UINT8 ECAllowPowerDownMode(void)
 	return (PDMode);
 }
 
-/*
- * The EC prepare to enter deep doze mode.
+/**
+ * @brief Prepares the Embedded Controller (EC) to enter Deep Doze mode.
+ *
+ * This function disables all interrupts and various hardware modules to reduce power consumption,
+ * clears wake sources, and enables specific wake events to allow the system to wake up from Deep Doze mode.
+ * It also clears all wakeup status registers to ensure a clean state before entering the low-power mode.
+ *
+ * The function conditionally disables or enables features based on compile-time configuration macros,
+ * such as external watchdog timer, Type-C PD support, and IO extenders.
+ *
+ * Steps performed:
+ * - Disables all interrupts and interrupt enable registers.
+ * - Clears EC chip select wake source.
+ * - Disables external watchdog timer (if supported).
+ * - Disables ADC channels.
+ * - Configures clock gating control registers for low power.
+ * - Enables various wake events (power button, AC in, lid, keyboard, etc.).
+ * - Handles model-specific and feature-specific wake events and disables.
+ * - Enables host access wake event.
+ * - Enables IO extender wake event if IO is initialized and supported.
+ * - Clears all wakeup event status registers.
  */
 void ECPrepareEnterDeepDozeMode(void)
 {
@@ -536,8 +607,27 @@ void ECPrepareEnterDeepDozeMode(void)
 	WUESR14 = 0xFF;
 }
 
-/*
- * The EC exit deep doze mode.
+/**
+ * @brief Exits the EC (Embedded Controller) Deep Doze Mode and restores normal operation.
+ *
+ * This function disables all wake-up sources and interrupt enables that were set for Deep Doze Mode,
+ * clears wake-up status registers, and re-enables necessary interrupts and wake events for normal operation.
+ * It also performs hardware-specific re-initializations and enables features such as ADC, keyboard IRQ,
+ * and external watchdog timer if supported.
+ *
+ * The function handles conditional features based on compile-time macros, such as RTC timer support,
+ * external timer interrupts, IO extenders, Type-C PD, and various wake events.
+ *
+ * Steps performed:
+ * - Disables wake-up sources and interrupts by clearing relevant registers.
+ * - Clears wake-up status registers to acknowledge any pending wake events.
+ * - Disables host access and various wake events (power button, ACIN, ADPIN, lid, ITPD, IKB, SLP_S3, SLP_S4, HWPG, etc.).
+ * - Handles model-specific and feature-specific wake event disables/enables.
+ * - Re-enables ADC channel and keyboard IRQ if supported.
+ * - Initializes timers and external watchdog timer if supported.
+ * - Resets clock gating control registers.
+ *
+ * @note Some features and register operations are conditionally compiled based on hardware support macros.
  */
 void ECExitDeepDozeMode(void)
 {
@@ -633,8 +723,17 @@ void ECExitDeepDozeMode(void)
 	CGCTRL3R = 0x00;
 }
 
-/*
- * To enable external timer 1 for period wake up EC from power down mode.
+/**
+ * @brief Enables the external timer 3 for EC power down wake-up functionality.
+ *
+ * This function checks if the EC power down period wake-up time is set (non-zero).
+ * If set, it calculates the timer setting by multiplying the wake-up time by 32,
+ * and initializes external timer 3 with this value. Finally, it resets the
+ * external timer interrupt request flag.
+ *
+ * @note The function assumes that `u8ECPowerDown_PeriodWakeUpTime` is a global variable
+ *       representing the wake-up period, and that `InitExternalTimer3` and `ExternalTimerIRQ`
+ *       are available in the current context.
  */
 void ECPowerDownEnableExternalTimer3(void)
 {
@@ -649,14 +748,37 @@ void ECPowerDownEnableExternalTimer3(void)
 	ExternalTimerIRQ = 0;
 }
 
-/*
- * The CS User Absent mode is the connect standby mode state between EC standard mode
- * and Pervasive idle (< 5mW).
+/**
+ * @brief Handles the "User Absent" scenario in Connected Standby (CS) mode.
+ *
+ * This function manages the embedded controller (EC) behavior when the system detects that the user is absent
+ * while in the S0 (working) state. It transitions through several internal states to control keyboard LEDs,
+ * power LEDs, fans, and thermal management based on various flags and temperature readings.
+ *
+ * The function operates as a state machine using the `u8CS_ABSENT_STATUS` variable:
+ *   - 0x00: Standard EC operation. If the user is absent and the screen is off, it initiates a timer to turn off
+ *           keyboard and other LEDs, and powers down certain components. If the host signals user absence,
+ *           it prepares for thermal management and fan control, and transitions to the next state.
+ *   - 0x01: Waits for thermal readiness (with a delay timer). If thermal conditions are safe, transitions to
+ *           the "User Absent" state; otherwise, returns to normal operation if the host is present.
+ *   - 0x02: EC enters a low-power idle state ("Pervasive Idle") and monitors thermal conditions. If temperatures
+ *           rise above critical thresholds, it returns to the previous state to handle thermal events.
+ *           If the host resumes, returns to normal operation.
+ *
+ * The function also manages platform-specific features such as keyboard LED power, fan policies, IR sensor support,
+ * and Type-C PD support, depending on compile-time configuration macros.
+ *
+ * If the system is not in S0, it resets all CS-related flags and states.
+ *
+ * The CS User Absent mode is the connect standby mode state between EC standard mode and Pervasive idle (< 5mW).
  * When system in CS User Absent mode
  * - User is absent
  * - OS in CS mode
  * - CPU in C10
  * - Peripheral in D3
+ * 
+ * @note This function relies on several global variables and macros for state management, hardware control,
+ *       and platform-specific features.
  */
 void CS_User_Absent(void)
 {
@@ -867,8 +989,20 @@ void CS_User_Absent(void)
 	}
 }
 
-/*
+/**
+ * @brief Checks and handles the exit conditions for CS (Connected Standby) mode.
  *
+ * This function evaluates various system states to determine if the system should exit CS mode
+ * and perform related actions such as turning on all LEDs, powering down certain components,
+ * or handling Type-C PD transitions. It first checks if the system is in a factory LED test mode,
+ * in which case it returns immediately. Otherwise, if the system is in S0 (working) state,
+ * it checks for non-CS mode conditions, clamshell mode, docking, and display status.
+ * Depending on the platform and feature support, it may call platform-specific functions.
+ *
+ * @note
+ * - The function relies on several macros and global variables to determine system state.
+ * - Platform-specific and feature-specific code is conditionally compiled.
+ * - The function is intended to be called when evaluating CS mode exit scenarios.
  */
 void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 {
@@ -902,14 +1036,32 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 	}
 }
 
-
-
+/**
+ * @brief Executes periodic 500ms special service tasks for CS mode.
+ *
+ * This function is intended to be called every 500 milliseconds.
+ * It manages power-down mode operations by invoking ECPowerDownModeManager().
+ * Additional functionality, such as scanning codes via Hook_WOT_ScanCode(),
+ * can be enabled if needed.
+ */
 void service_CsSpecial500ms()
 {
 	ECPowerDownModeManager();
 	//Hook_WOT_ScanCode();
 }
 
+/**
+ * @brief Service routine executed every 50ms for CS (Customer Specific) mode operations.
+ *
+ * This function performs periodic tasks required for CS mode, including:
+ * - Scanning ADC channels if the relevant policies and support are enabled.
+ * - Handling IR sensor debounce logic if IR sensor and sleep support are enabled.
+ * - Checking for user absence.
+ * - Reading battery information.
+ * - Handling Type-C PD (Power Delivery) interrupt requests if supported.
+ *
+ * Conditional compilation is used to include or exclude features based on build-time configuration macros.
+ */
 void service_CsSpecial50ms()
 {
 #if (HP_INTEL_FAN_POLICY_25C1)
@@ -939,6 +1091,18 @@ void service_CsSpecial50ms()
 #endif
 }
 
+/**
+ * @brief Service routine executed every 1000ms for special control and monitoring tasks.
+ *
+ * This function performs periodic hardware monitoring and control tasks, including:
+ * - Reading thermistor temperatures if the relevant hardware policies and support are enabled.
+ * - Reading the CPU temperature using the PECI interface, provided certain system events are not active.
+ *   - If the CPU TjMax value is not yet read, it initiates a read for TjMax and may trigger power control steps.
+ *   - Otherwise, it reads the current CPU temperature.
+ * - Invokes the battery trip point (BTP) function to monitor battery-related thresholds.
+ *
+ * Conditional compilation is used to include or exclude functionality based on system configuration macros.
+ */
 void service_CsSpecial1000ms()
 {
 #if (HP_INTEL_FAN_POLICY_25C1)
@@ -993,6 +1157,27 @@ void service_CsSpecial1000ms()
 
 
 
+/**
+ * @brief Service routine called every 1ms for system management tasks.
+ *
+ * This function is intended to be called at a 1ms interval. It increments the 1ms timer counter,
+ * manages power and system state, and triggers periodic service routines at 50ms, 500ms, and 1000ms intervals.
+ * 
+ * Main responsibilities:
+ * - Increments and resets the 1ms timer counter (CsTimer1msCounter) every 10ms.
+ * - Optionally monitors the LID_EC pin to disable hardware power button watchdog timer when the lid is closed.
+ * - Calls SystemStateManager() for system power control.
+ * - Optionally resets the external watchdog timer if supported.
+ * - Handles system state transitions; if not in S0 state, clears relevant flags and returns early.
+ * - Optionally calls IOExtender_Service() if IO extender support is enabled.
+ * - Calls EventManager() for polling system events.
+ * - Every 5ms, increments a secondary timer (CsTimer5msCounter) and:
+ *   - Every 50ms, calls service_CsSpecial50ms().
+ *   - Every 500ms, calls service_CsSpecial500ms().
+ *   - Every 1000ms, calls service_CsSpecial1000ms() and resets the 5ms counter.
+ *
+ * Conditional compilation is used to include or exclude features based on build configuration macros.
+ */
 void service_CsSpecial1ms(void)
 {
 	CsTimer1msCounter++;
