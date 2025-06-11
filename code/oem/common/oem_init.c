@@ -127,8 +127,17 @@ const sREG_INIT_DEF reg_init_table[] =
 	{ &TSWCTLR,0x01				},		/* Select to TACH1B*/
 };
 
-/*
- * Configuration EC module registers
+/**
+ * @brief Initializes embedded controller (EC) registers with predefined values.
+ *
+ * This function iterates through the reg_init_table, writing the specified
+ * initialization data to each register address. It is typically used during
+ * system startup to ensure all EC registers are set to their required initial states.
+ *
+ * The function also sets bit 5 of the SPCTRL2 register to enable debugger hot plug support.
+ *
+ * Note:
+ * - The ADC_Initialization and SPECTRL3 debug hot plug code are present but commented out.
  */
 void InitECRegs(void)
 {
@@ -184,16 +193,29 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 
 };
 
-/*
- * oem startUp routine
+/**
+ * @brief Initializes and starts up the OEM (Original Equipment Manufacturer) specific components.
+ *
+ * This function is intended to be called during the system startup sequence to perform
+ * any necessary OEM-specific initialization tasks.
+ *
+ * @note Currently, this function is empty and should be implemented as needed.
  */
 void Oem_StartUp(void)
 {
 }
 
-
-/*
- * Initialize SMBUS
+/**
+ * @brief Initializes the SMBus registers with predefined values.
+ *
+ * This function iterates through the Init_SMBus_table array, which contains
+ * register addresses and their corresponding initialization data. For each entry,
+ * it writes the initialization data to the specified register address.
+ *
+ * The function assumes that Init_SMBus_table is an array of sREG_INIT_DEF structures,
+ * each containing a pointer to a register address and the data to be written.
+ *
+ * @note The size of the Init_SMBus_table array is determined at compile time.
  */
 void Init_SMBus(void)
 {
@@ -209,8 +231,13 @@ void Init_SMBus(void)
 }
 
 #ifdef UART_DEBUG
-/*
+/**
+ * @brief Enters the main transmission message routine.
  *
+ * This function is called to indicate the initialization of the EC (Electronic Control)
+ * by printing a message using the my_print2 function.
+ *
+ * @note The function currently prints "EC_Init" to the output channel 1.
  */
 void TxMsg_EnterMain(void)
 {
@@ -218,9 +245,33 @@ void TxMsg_EnterMain(void)
 }
 #endif
 
-/*
- * Initialize the registers, data variables, and oem function
- * after kernel init. function.
+/**
+ * @brief Initializes the OEM hardware and related subsystems.
+ *
+ * This function performs the complete initialization sequence for the OEM hardware,
+ * including configuring PLL frequency, initializing EC registers, disabling LED dimming,
+ * handling mirror code and ROM log support, checking battery safety, initializing GPIO,
+ * board hardware ID, SMBus, ADC, charger, and other platform-specific features.
+ * It also sets up communication interfaces, memory, and various hardware controls
+ * based on compile-time feature macros.
+ *
+ * The initialization steps include:
+ * - PLL frequency setup
+ * - EC register initialization
+ * - LED and power LED configuration
+ * - Mirror code and ROM log handling (if supported)
+ * - Battery safety and lock status checks
+ * - GPIO and board hardware ID initialization
+ * - PECI, SMBus, ADC, and charger initialization (if supported)
+ * - eSPI interface configuration (if supported)
+ * - EC RAM and variable initialization
+ * - Keyboard LED and Type-C PD support (if enabled)
+ * - UART debug and PNP UART1 initialization (if enabled)
+ * - IT8300 device initialization (if supported)
+ * - PMIC firmware update check (if enabled)
+ * - PC beep sound and 5V standby reset control (if supported)
+ *
+ * Conditional compilation is used to include or exclude features based on project requirements.
  */
 void OemHWInitialize(void)
 {
@@ -321,9 +372,39 @@ void OemHWInitialize(void)
 #endif
 }
 
-/*
- * Initialize the registers and data variables after kernel init.
+/**
+ * @brief Initializes the OEM firmware and hardware settings.
  *
+ * This function performs the initial setup required for the OEM firmware,
+ * including hardware pin configuration, BRAM (battery-backed RAM) checks and
+ * initialization, RTC timer setup, UCSI initialization, ship/storage mode
+ * status, power button and shutdown cause handling, ELPM (Enhanced Low Power Mode)
+ * configuration, PD MUX error handling, Type-C PD initialization, BIOS TopSwap
+ * flag checks, battery charger and discharging handling, PMIC firmware update
+ * checks, and protection timer initialization.
+ *
+ * The function uses multiple compile-time configuration macros to enable or
+ * disable specific features and hardware support. It also manages persistent
+ * state in BRAM and interacts with various hardware registers and flags.
+ *
+ * Key operations include:
+ * - Extending scan pins for keyboard matrix if required.
+ * - Disabling key IRQs and initializing RTC timers if supported.
+ * - Initializing UCSI (USB Type-C Connector System Software Interface) if enabled.
+ * - Setting ship/storage mode status based on platform configuration.
+ * - Checking and initializing BRAM signature and restoring shutdown codes.
+ * - Handling special shutdown causes (e.g., power button, watchdog).
+ * - Configuring ELPM and handling wake-up events.
+ * - Resetting PD MUX error flags if enabled.
+ * - Initializing Realtek or TI Type-C PD controllers if supported.
+ * - Checking BIOS TopSwap flag for BIOS update status.
+ * - Reading battery RSOC and handling forced battery discharge if needed.
+ * - Initializing PD power-on sequence.
+ * - Handling PMIC firmware update triggers on specific shutdown causes.
+ * - Initializing protection timers for NVDC if supported.
+ *
+ * @note This function is highly platform and configuration dependent, with
+ *       many sections conditionally compiled based on feature macros.
  */
 void OemFWInitialize(void)
 {
@@ -501,21 +582,31 @@ void OemFWInitialize(void)
 #endif
 }
 
-/*
- * Initialize EC exit follow mode (EC flash update)
+/**
+ * @brief Initializes the EC (Embedded Controller) exit from follow mode.
+ *
+ * This function loads the EC version information into RAM by calling LoadECVerToRam().
+ * It is typically used during the initialization sequence when exiting the follow mode.
  */
 void InitECExitFollowMode(void)
 {
 	LoadECVerToRam();
 }
 
-/*
+/**
+ * @brief Checks the value of WinFlashMark and returns a condition flag.
+ *
+ * This function evaluates the global variable WinFlashMark. If WinFlashMark is equal to 0x33 or 0xDD,
+ * the function returns 0x01, indicating the condition is met. Otherwise, it returns 0x00.
+ *
  * EC leaves follow mode or EC scatch ROM and jump to main function
  *  Note:
  *      1. Before jump to main function if want to keep EC setting [return(0x33);] is necessary.
  *      2. If you don't understand the use of Hook_ECRetunrMainFuncKeepCondition function,
  *          don't change anything.
  *      3. Always at bank0 (0x9000)
+ * 
+ * @return BYTE Returns 0x01 if WinFlashMark is 0x33 or 0xDD, otherwise returns 0x00.
  */
 BYTE Hook_ECRetunrMainFuncKeepCondition(void)
 {
@@ -559,9 +650,17 @@ BYTE Hook_ECRetunrMainFuncKeepCondition(void)
 //    }
 //}
 
-/*
- * 1: Clear pcu_mode_enter and bat1_force_dischg flag
- * 0: Doesn't clear flag
+/**
+ * @brief Clears and resets the PCU (Platform Controller Unit) related SMBus variables.
+ *
+ * This function initializes all relevant fields of the uACPI_EC_SMBus structure to zero,
+ * including protocol, status, address, command, data array, block count, alarm address,
+ * and alarm data registers. If the input parameter 'state' is non-zero, it also clears
+ * specific bits (pcu_mode_run and bat1_force_dischg) in the u8BAT1_MISC variable.
+ *
+ * @param state If non-zero, additional PCU mode and battery discharge flags are cleared.
+ *   		1: Clear pcu_mode_enter and bat1_force_dischg flag
+ * 			0: Doesn't clear flag
  */
 void ClearPCUVariables(BYTE state)
 {
@@ -588,9 +687,18 @@ void ClearPCUVariables(BYTE state)
 	}
 }
 
-/*
- * Function Name : SetDefaultVariables
- * Purpose : setup default variable when EC reset
+/**
+ * @brief Sets the default values for various system variables related to LED controls and event status.
+ *
+ * This function initializes the flash times for the PWR, BAT, and BSHP LEDs to their default values.
+ * It also checks the LID status using Read_LID(). If the LID is not detected (returns false),
+ * it sets the evt_lid bit in the u8EVENT_STATUS variable.
+ *
+ * Variables affected:
+ * - u16PWR_LED_Flash_Time: Flash time for the power LED.
+ * - u16BAT_LED_Flash_Time: Flash time for the battery LED.
+ * - u16BSHP_LED_Time: Flash time for the ship mode LED.
+ * - u8EVENT_STATUS: Event status register, evt_lid bit may be set.
  */
 void SetDefaultVariables(void)
 {
@@ -608,8 +716,32 @@ void SetDefaultVariables(void)
 	u16BSHP_LED_Time = 0x0001;
 }
 
-/*
- * Reset OEM variables.
+/**
+ * @brief Initializes OEM-specific variables and hardware states.
+ *
+ * This function sets up various OEM (Original Equipment Manufacturer) variables to their default values,
+ * configures hardware-related parameters, and prepares the system for operation. It includes initialization
+ * for power states, battery thresholds, fan settings, platform-specific configurations, and optional features
+ * based on compile-time macros.
+ *
+ * The initialization steps include:
+ * - Setting system power state and sleep type.
+ * - Assigning default values for manufacturing RSOC and other OEM variables.
+ * - Configuring delay timers for power sequencing and hardware reset.
+ * - Loading EC (Embedded Controller) version to RAM.
+ * - Setting DPLX (Dynamic Power Level eXtension) values based on platform and model.
+ * - Clearing and setting status flags for features like USB charging and OTP (One-Time Programmable) memory.
+ * - Initializing battery-related thresholds (low capacity, reserve, S3 wake, OTP timers).
+ * - Setting up LDO (Low Dropout Regulator) delay and optional RTC timer.
+ * - Initializing keyboard backlight and lighting control if supported.
+ * - Setting CPU TjMax (maximum junction temperature) based on platform.
+ * - Initializing fan speed, PWM, and maximum RPM values.
+ * - Reloading settings from battery-backed RAM.
+ * - Setting up thermal tables and selecting thermal sensor type.
+ * - Initializing timers and status for auto mode features (AC/DC, lid).
+ * - Optionally locking the power button after cold boot for safety.
+ *
+ * Conditional compilation is used to include or exclude features based on platform and product requirements.
  */
 void InitOemVariable(void)
 {
@@ -706,23 +838,32 @@ void InitOemVariable(void)
 }
 
 /**
- * ****************************************************************************
- * Hook_ECExitFollowMode
+ * @brief Hook function called when exiting the Follow Mode in the EC (Embedded Controller).
  *
- * @return
+ * This function is intended to be used as a callback or hook that executes custom logic
+ * when the system transitions out of the Follow Mode. Currently, it is implemented as an
+ * empty function and can be extended as needed.
  *
- * @parameter
- *
- * ****************************************************************************
+ * @note This function should be implemented if specific actions are required upon exiting
+ *       the Follow Mode.
  */
 void Hook_ECExitFollowMode(void)
 {
 }
 
-
-/*
- * The function use detecting EC chip reset source for debug and store
- * EC shutdown code
+/**
+ * @brief Checks the source of the last system reset and logs the shutdown cause accordingly.
+ *
+ * This function determines the reason for the most recent system reset by examining
+ * specific hardware status registers and memory locations. It handles various reset
+ * sources such as power button timeout, internal/external watchdog resets, and cold/warm resets.
+ * Depending on the configuration macros, it may also perform additional actions such as
+ * disabling interrupts, reading shutdown cause from ROM, or handling battery change events.
+ *
+ * The function updates the shutdown cause FIFO with the appropriate code and manages
+ * flags and signatures related to two-step reset timers if enabled.
+ *
+ * Conditional compilation is used to include or exclude features based on project configuration.
  */
 void CheckResetSource(void)
 {
@@ -795,8 +936,18 @@ void CheckResetSource(void)
 }
 
 #if (HP_PC_BEEPSOUND_SUPPORT)
-/*
- * Initial PC Beep Frequency (PWM6)
+/**
+ * @brief Initializes the PC beep frequency by configuring relevant hardware registers.
+ *
+ * This function sets up the frequency base, main clock prescaler, frequency select register,
+ * and channel selection for the PC beep functionality. The configuration results in a beep
+ * frequency of approximately 718 Hz.
+ *
+ * Register configuration details:
+ * - C4CPRS: Sets the base frequency to 46 kHz (FBase = 9200 kHz / 200).
+ * - C4MCPRS: Sets the main clock prescaler to 64, resulting in F[C4] = 46 kHz / (64 + 1) ≈ 718 Hz.
+ * - PCFSR: Sets PCFS1 to 9200 kHz.
+ * - PCSSGH: Selects channel 6 to use F[C4].
  */
 void Init_PC_Beep_Freq(void)
 {
@@ -807,8 +958,14 @@ void Init_PC_Beep_Freq(void)
 }
 #endif
 
-/*
- * Load shutdown code from RTC to SRAM
+/**
+ * @brief Reloads the shutdown code from BRAM into the RTC shutdown code buffer.
+ *
+ * This function copies 8 bytes of shutdown code from the BRAM memory region,
+ * starting at the address specified by SHUTDOWM_BASE, into the RTC_Shutdown_Code array.
+ * It is typically used to restore the shutdown code required for RTC operations.
+ *
+ * @note Assumes that BRAM0, SHUTDOWM_BASE, and RTC_Shutdown_Code are properly defined and accessible.
  */
 void ReloadBramShutdownCode(void)
 {
@@ -820,6 +977,17 @@ void ReloadBramShutdownCode(void)
 	}
 }
 
+/**
+ * @brief Reloads the USB charger enable setting from BRAM and updates the system model accordingly.
+ *
+ * This function reads the USB charger enable flag from the battery-backed RAM (BRAM) at the index
+ * specified by BRAM_USBCHG_EN_IDX. Based on the value read:
+ *   - If the value is 1, the USB charging feature is enabled in the system model.
+ *   - If the value is 0, the USB charging feature is disabled in the system model.
+ *   - For any other value, USB charging is enabled by default and the BRAM value is set to 0x01.
+ *
+ * This function is only compiled if EC_USB_CHARGER is defined.
+ */
 void ReloadBramSetting(void)
 {
 #if (EC_USB_CHARGER)
@@ -845,6 +1013,14 @@ void ReloadBramSetting(void)
 #endif
 }
 
+/**
+ * @brief Stores the USB charger enable setting into BRAM.
+ *
+ * This function checks if the USB charger is enabled by evaluating the
+ * usb_charge_en bit in the u8SYS_MODEL variable. If enabled, it sets the
+ * corresponding index in BRAM0 to 0x01; otherwise, it sets it to 0x00.
+ * The function is only compiled if EC_USB_CHARGER is defined.
+ */
 void StoreBramSetting(void)
 {
 #if (EC_USB_CHARGER)
