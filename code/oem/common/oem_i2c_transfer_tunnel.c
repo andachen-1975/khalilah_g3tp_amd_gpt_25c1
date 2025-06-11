@@ -68,8 +68,30 @@
  */
 
 #define I2C_RAM_DEBUG	FALSE
-/*
- * i2c Tunnel Manager - handle PD FW update
+
+/**
+ * @brief Handles I2C tunnel operations for PD and Tool channels.
+ *
+ * This function manages I2C communication tunnels based on the current system state and
+ * the status of I2C channels. It supports different PD controller types (RTK_PD, IFX_PD, TI_PD)
+ * and handles both read and write operations for PD and Tool channels.
+ *
+ * The function performs the following:
+ * - Checks if the system is in S0 state and if the I2C channel is active.
+ * - For PD channel (when status is PD):
+ *   - If a valid I2C address and WIP flag are set, processes read or write operations
+ *     according to the PD controller type.
+ *   - Handles data movement, CRC checks, and error/status flags.
+ *   - Clears the busy flag and resets the I2C address after operation.
+ * - For Tool channel (when status is Tool):
+ *   - Similar handling as PD channel, but with different buffer sizes and status flags.
+ *   - Processes read/write operations and manages data buffers accordingly.
+ * - Uses the I2CCompatibleWrite2Read function for actual I2C transactions.
+ * - Handles error conditions by setting appropriate error flags.
+ *
+ * Note:
+ * - The function uses several global variables and macros for status and data management.
+ * - Some code sections are conditionally compiled based on the I2C_RAM_DEBUG macro.
  */
 void handle_i2c_tunnel(void)
 {
@@ -355,8 +377,15 @@ void handle_i2c_tunnel(void)
 	}
 }
 
-/*
- * Initialize variable of i2c_tunnel (Interface) for PD FW update
+/**
+ * @brief Initializes the I2C tunnel state and related variables.
+ *
+ * This function resets the I2C tunnel command, address, byte count, CRC check byte,
+ * and clears the data buffer. It also sets or clears the PFT_WIP (Write In Progress)
+ * flag in the u8PD_FW_Tunnel_Misc variable based on the input parameter.
+ *
+ * @param bWIP If non-zero, sets the PFT_WIP flag to indicate write in progress;
+ *             otherwise, clears the flag.
  */
 static void i2c_tunnel_init(UINT8 bWIP)
 {
@@ -383,8 +412,27 @@ static void i2c_tunnel_init(UINT8 bWIP)
 }
 
 #if (TYPEC_PD_SUPPORT)
-/*
- * Start and stop command PD FW update
+/**
+ * @brief Starts or stops the PD (Power Delivery) firmware update process.
+ *
+ * This function manages the transition into and out of the PD firmware update process,
+ * depending on the value of the input parameter `bFSM`.
+ *
+ * When `bFSM` is non-zero (TRUE), the function:
+ *   - Stops the PD service for the current PD type (TI_PD, RTK_PD, or IFX_PD).
+ *   - Sets appropriate flags or masks to indicate the PD service is stopped or in FW update mode.
+ *   - Initializes the I2C tunnel for PD communication.
+ *
+ * When `bFSM` is zero (FALSE), the function:
+ *   - Checks if a PD firmware update is in progress.
+ *   - Restores the PD service for the current PD type.
+ *   - Clears or sets flags/masks as appropriate to indicate the end of the FW update process.
+ *   - Re-initializes the I2C tunnel for normal operation.
+ *   - Clears all PD FW tunnel variables.
+ *
+ * @param bFSM
+ *        TRUE  - Start the PD firmware update process (stop PD service and prepare for update).
+ *        FALSE - Stop or complete the PD firmware update process (restore PD service and cleanup).
  */
 void pd_fw_update_start_stop(UINT8 bFSM)
 {
@@ -470,8 +518,23 @@ void pd_fw_update_start_stop(UINT8 bFSM)
 	}
 }
 
-/*
+/**
+ * @brief Handles the reset and update sequence for the PD firmware update process.
  *
+ * This function manages the step-by-step reset process required during a PD (Power Delivery)
+ * firmware update, particularly for systems in S4, S5, or DS5 states and when a Thunderbolt (TBT)
+ * update is pending. The function uses a state machine (u8PD_Reset_Step) to perform the following:
+ *   - Stops PD services if using a TI PD chipset.
+ *   - Forces the battery into discharge/learning mode if battery charger support is enabled.
+ *   - Initiates hardware reset sequences with appropriate delays.
+ *   - Triggers an EC watchdog timer reset at the final step.
+ *
+ * The function uses a countdown timer (u8PD_TBT_Update_RST_Time) to manage delays between steps.
+ * It is intended to be called periodically (e.g., from a system tick or main loop).
+ *
+ * @note This function is conditionally compiled based on TYPEC_PD_TYPE and BAT_CHARGER_SUPPORT macros.
+ * @note The function assumes the existence of several global variables and macros for system state,
+ *       PD port management, and battery control.
  */
 void PDFWupdateReset(void)		// 20240315 NEED TO CHECK
 {
@@ -534,6 +597,16 @@ void PDFWupdateReset(void)		// 20240315 NEED TO CHECK
 	}
 }
 
+/**
+ * @brief Initializes the I2C tunnel for the PD dump tool.
+ *
+ * This function resets the I2C tunnel state by clearing the address, command,
+ * byte count, CRC check byte, and data buffer. It also sets or clears the
+ * Work-In-Progress (WIP) flag in the tunnel miscellaneous status based on the
+ * input parameter.
+ *
+ * @param bWIP If non-zero, sets the WIP flag; otherwise, clears the WIP flag.
+ */
 static void pd_dump_tool_i2c_tunnel_init(UINT8 bWIP)
 {
 	UINT16 wMoveCNT;
@@ -558,6 +631,15 @@ static void pd_dump_tool_i2c_tunnel_init(UINT8 bWIP)
 	}
 }
 
+/**
+ * @brief Starts or stops the PD dump tool I2C tunnel based on the FSM state.
+ *
+ * This function initializes or deinitializes the PD dump tool I2C tunnel depending on the value of the input parameter.
+ * If the input parameter `bFSM` is non-zero (TRUE), the function sets the I2C channel status to tool mode and initializes the tunnel.
+ * If `bFSM` is zero (FALSE), it sets the I2C channel status to NAP mode, resets the firmware tunnel status, and deinitializes the tunnel.
+ *
+ * @param bFSM Boolean flag indicating whether to start (TRUE) or stop (FALSE) the PD dump tool I2C tunnel.
+ */
 void pd_dump_tool_start_stop(BYTE bFSM)
 {
 	if (bFSM)
