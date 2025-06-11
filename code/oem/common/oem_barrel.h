@@ -112,6 +112,7 @@
 #define ADP_BARL_230W           0x09
 #define ADP_BARL_280W           0x0A
 #define ADP_BARL_330W           0x0B
+#define ADP_BARL_360W			0x0C	/* Reserve	*/
 #define ADP_BARL_Oths           0x0E
 #define ADP_BARL_Oths1          0x0F
 
@@ -122,15 +123,17 @@
 #define System_45W				0x01	/* System suitable power 45W for barrel and PD */
 #define System_65W				0x02	/* System suitable power 65W for barrel and PD */
 #define System_90W				0x03	/* System suitable power 90W for barrel and PD */
-#define System_100W				0x04	/* System suitable power 100W for PD */
 #define System_120W				0x04	/* System suitable power 120W for barrel */
 #define System_135W				0x05	/* System suitable power 135W for barrel */
-#define System_140W				0x05	/* System suitable power 140W for PD */
 #define System_150W				0x06	/* System suitable power 150W for barrel */
 #define System_180W				0x07	/* System suitable power 180W for barrel */
 #define System_200W				0x08	/* System suitable power 200W for barrel */
 #define System_230W				0x09	/* System suitable power 230W for barrel */
-#define System_280W			0x0B	/* System suitable power 280W for barrel */
+#define System_280W				0x0A	/* System suitable power 280W for barrel */
+#define System_330W				0x0B	/* System suitable power 330W for barrel */
+#define System_360W				0x0C	/* System suitable power 360W for barrel */ /* Reserve	*/
+#define System_100W				0x0D	/* System suitable power 100W for PD */
+#define System_140W				0x0E	/* System suitable power 140W for PD */
 
 #define X3x_DefaultSystemPower		System_45W
 

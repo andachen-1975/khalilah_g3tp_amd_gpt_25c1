@@ -70,7 +70,7 @@ void SmartChargerInputCurrentSetting(void)
 
 	switch (u8SUITABLE_ADAPTER_ID)
 	{
-	case (ADP_BARL_45W):
+	case (System_45W):
 		if (u16Barrel_Watt <= (45*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -88,7 +88,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_65W):
+	case (System_65W):
 		if (u16Barrel_Watt <= (65*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -106,7 +106,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_90W):
+	case (System_90W):
 		if (u16Barrel_Watt <= (90*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -124,7 +124,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_120W):
+	case (System_120W):
 		if (u16Barrel_Watt <= (120*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -142,7 +142,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_135W):
+	case (System_135W):
 		if (u16Barrel_Watt <= (135*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -160,7 +160,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_150W):
+	case (System_150W):
 		if (u16Barrel_Watt <= (150*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -178,7 +178,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_180W):
+	case (System_180W):
 		if (u16Barrel_Watt <= (180*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -196,7 +196,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_200W):
+	case (System_200W):
 		if (u16Barrel_Watt <= (200*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -214,7 +214,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_230W):
+	case (System_230W):
 		if (u16Barrel_Watt <= (230*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -232,7 +232,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_280W):
+	case (System_280W):
 		if (u16Barrel_Watt <= (280*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;
@@ -250,7 +250,7 @@ void SmartChargerInputCurrentSetting(void)
 
 		break;
 
-	case (ADP_BARL_330W):
+	case (System_330W):
 		if (u16Barrel_Watt <= (330*2))
 		{
 			Barrel_Adapter_W = u16Barrel_Watt;

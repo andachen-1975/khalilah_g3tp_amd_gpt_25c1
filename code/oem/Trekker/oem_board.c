@@ -180,9 +180,9 @@ void WABoardIdOverWrite(void)
 	 */
 	if (((u8Board_Id == RPL_CPU_RTK_PD_UMA) || (u8Board_Id == RPL_CPU_CC_LOGIC_UMA)) && (u8CPU_ID == 0x01))
 	{
-		if (u8SUITABLE_ADAPTER_ID != ADP_BARL_45W)
+		if (u8SUITABLE_ADAPTER_ID != System_45W)
 		{
-			u8SUITABLE_ADAPTER_ID = ADP_BARL_45W;
+			u8SUITABLE_ADAPTER_ID = System_45W;
 
 			if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 			{

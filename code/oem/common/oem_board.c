@@ -20,39 +20,39 @@ const sBoardID Board_ID_TBL[]=
 		u8Adapter_Id,       		u8GPU_ID,						PD_ID */
 	{
 		RPL_CPU_RTK_PD_DIS,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,
-		ADP_BARL_65W,				NV_GN20,					RTK_PD
+		System_65W,				NV_GN20,					RTK_PD
 	},  /* Level 1, Range: 3V ~ 2.8096V */
 	{
 		RPL_CPU_CC_LOGIC_DIS, 	SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,
-		ADP_BARL_65W,				NV_GN21, 					NONE_PD
+		System_65W,				NV_GN21, 					NONE_PD
 	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
 	{
 		RPL_CPU_RTK_PD_UMA,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,
-		ADP_BARL_65W,				UMA,						RTK_PD
+		System_65W,				UMA,						RTK_PD
 	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
 	{
 		RPL_CPU_CC_LOGIC_UMA,		SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,
-		ADP_BARL_65W,				UMA,						NONE_PD
+		System_65W,				UMA,						NONE_PD
 	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
 	{
 		ADLN_CPU_6W_CC_LOGIC_UMA,	SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,
-		ADP_BARL_45W,				UMA,						NONE_PD
+		System_45W,				UMA,						NONE_PD
 	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
 	{
 		ADLN_CPU_6W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
+		System_45W,				UMA,						RTK_PD
 	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
 	{
 		ADLN_CPU_15W_CC_LOGIC_UMA,SELECT_BOARD_ID_LEVEL7_L, 	SELECT_BOARD_ID_LEVEL7_H,
-		ADP_BARL_45W,				UMA,						NONE_PD
+		System_45W,				UMA,						NONE_PD
 	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
 	{
 		ADLN_CPU_15W_RTK_PD_UMA,	SELECT_BOARD_ID_LEVEL8_L, 	SELECT_BOARD_ID_LEVEL8_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
+		System_45W,				UMA,						RTK_PD
 	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
 	{
 		ADLN_CPU_15W_RTK_PD_UMA,  SELECT_BOARD_ID_LEVEL9_L, 	SELECT_BOARD_ID_LEVEL9_H,
-		ADP_BARL_45W,				UMA,						RTK_PD
+		System_45W,				UMA,						RTK_PD
 	},  /* Level 9, Range: 0.4922V ~ 0V */
 };
 
@@ -68,7 +68,7 @@ void init_get_board_hwid(void)
 #endif
 #ifdef FORCE_BOARD
 	u8Board_Id = RPL_CPU_RTK_PD_UMA;
-	u8SUITABLE_ADAPTER_ID = ADP_BARL_65W;
+	u8SUITABLE_ADAPTER_ID = System_65W;
 	u8GPU_TYPE = UMA;
 	System_Pd_type = RTK_PD;
 #if (TYPEC_PD_SUPPORT)

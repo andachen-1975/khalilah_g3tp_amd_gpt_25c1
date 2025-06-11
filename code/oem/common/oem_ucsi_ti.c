@@ -2479,7 +2479,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 						switch (u8SUITABLE_ADAPTER_ID)
 						{
-						case (ADP_BARL_230W):
+						case (System_230W):
 							if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
 							{
 								status = typec_battery_charging_status_slow_charging;
