@@ -1,12 +1,16 @@
-/*
- * TITLE: OEM_ASM.H - OEM_ASM.C Function prototype include definition
+/**
+ * @copyright Copyright (c) Quanta Computer Inc. OEM 8013
+ * @file
+ * @brief Header file for accessing IO expander functionalities.
  *
- * Copyright (c) 2023 , Quanta Computer Inc. All Rights Reserved.
+ * This header provides the necessary definitions, macros, and function
+ * declarations required to interface with the IO expander hardware
+ * used in Quanta OEM 8013 platforms. It abstracts low-level register
+ * access and offers a set of APIs for configuring and controlling
+ * the IO expander's input/output pins.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * Usage of this file is restricted to authorized personnel and
+ * is subject to the terms and conditions specified by Quanta Computer Inc.
  */
 
 #ifndef OEM_IO8013_H

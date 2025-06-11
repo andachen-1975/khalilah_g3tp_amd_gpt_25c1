@@ -1,12 +1,18 @@
-/*
- * TITLE: OEM_ESPI_IF.C - eSPI function routine
+/**
+ * @file oem830x_io_exp.h
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief Header file for OEM 830x IO Expander access functions.
  *
- * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
+ * This file provides the interface and necessary definitions for accessing and controlling
+ * IO expanders on the OEM 830x platform. It includes function prototypes, macros, and data
+ * structures required for communication with the IO expander hardware.
  *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Quanta Computer Inc.
+ * The implementation enables initialization, configuration, and data transfer operations
+ * between the main controller and the IO expander devices, supporting various use cases
+ * such as GPIO extension and peripheral management.
+ *
+ * Usage of this file and its contents is subject to the terms and conditions defined by
+ * Quanta Computer Inc. Redistribution or modification without explicit permission is prohibited.
  */
 
 /* Include all header file */
@@ -19,6 +25,26 @@
 
 #define USE_IT8300			FALSE	/* True: Use IT8300/False: Use IT8308 */
 
+/**
+ * @brief Initializes the IO Extender by configuring its registers via SMBus.
+ *
+ * This function sets up the IO Extender by writing configuration values to various
+ * control and data registers. It configures the direction and pull settings for
+ * multiple IO ports (A, B, C, D, E) depending on the hardware configuration.
+ * The function uses the bRWSMBus function to communicate with the IO Extender over SMBus.
+ * 
+ * The initialization includes:
+ * - Setting input mode and pull-down for port A (and B if USE_IT8300 is defined).
+ * - Enabling extended access and configuration.
+ * - Setting output mode for port C, D, and E as required.
+ * - Initializing port data registers and backing up their values.
+ * - Reading initial key states and updating status flags.
+ * 
+ * If any SMBus write operation fails, the function returns early.
+ * 
+ * @note Some register configurations and operations are conditional on the USE_IT8300 macro.
+ * @note The function updates several global variables for backup and status.
+ */
 void IOExtender_Init(void)
 {
 	UINT8 data1 = 0;
@@ -144,6 +170,30 @@ void IOExtender_Init(void)
 	return ;
 }
 
+/**
+ * @brief Services the IO Extender by handling initialization, debounce, and IO read/write operations.
+ *
+ * This function manages the IO Extender state machine, including initialization, debounce logic,
+ * and communication with the IO Extender device over SMBus. It handles power sequencing, initialization
+ * delays, failure counting, and read/write operations to various IO registers. The function also manages
+ * backup and update of IO port data, and supports conditional compilation for additional features.
+ *
+ * Operation flow:
+ * - Checks if the power sequence is complete; if not, resets IO status and initializes delay counters.
+ * - Waits for the initialization delay to expire before proceeding.
+ * - Handles IO stop and initialization failure states.
+ * - Attempts to initialize the IO Extender, with retries and failure counting.
+ * - Performs software debounce for IO switches.
+ * - If an IO alert is detected, reads key and port data from the IO Extender.
+ * - If no alert, updates IO port data if changes are detected, writing to the IO Extender as needed.
+ *
+ * Conditional compilation:
+ * - Additional IO port handling is included if USE_IT8300 is defined.
+ *
+ * Note:
+ * - Relies on several global variables and macros for state management and hardware interaction.
+ * - Uses SMBus communication functions for IO Extender access.
+ */
 void IOExtender_Service(void)
 {
 	UINT8 data1;
@@ -270,6 +320,19 @@ void IOExtender_Service(void)
 //KB_DEBUOUNCE_TEST
 //timer base 1ms
 #define IOdebounce	9	//ms
+/**
+ * @brief Performs software debounce on IO extender key inputs.
+ *
+ * This function checks each of the 8 IO key inputs for changes by comparing the
+ * temporary key read value (`u8IO_KeyRdTemp`) with the current key read value (`u8IO_KeyRd`).
+ * If a difference is detected for a key, a debounce counter (`IO_DebounceCnt[i]`) is incremented.
+ * When the counter reaches the debounce threshold (`IOdebounce`), the key state is updated,
+ * the debounce counter is reset, and a service flag (`F_Service_KEY`) is set to indicate
+ * that a key event has occurred. If no change is detected, the debounce counter is reset.
+ *
+ * This mechanism helps to filter out spurious transitions (bounces) on the key inputs,
+ * ensuring that only stable key presses or releases are registered.
+ */
 void IOExtender_SwDebounce(void)
 {
 	BYTE i;

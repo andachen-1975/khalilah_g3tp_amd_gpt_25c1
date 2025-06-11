@@ -1,3 +1,16 @@
+/**
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * @file oem830x_ioexp.h
+ * @brief Header file for accessing I/O expanders on Quanta OEM 830x platforms.
+ *
+ * This header provides function declarations, macros, and data structures
+ * necessary for interfacing with I/O expander devices used in Quanta OEM 830x systems.
+ * It abstracts low-level hardware access, enabling software components to
+ * configure and control I/O expanders efficiently and safely.
+ *
+ * Usage of this file is subject to the terms and conditions defined by Quanta.
+ */
 #ifndef OEM_IO830x_H
 #define OEM_IO830x_H
 
