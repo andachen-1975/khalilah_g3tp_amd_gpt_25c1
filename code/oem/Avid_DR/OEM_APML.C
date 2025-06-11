@@ -424,8 +424,8 @@ UINT8 GetApmlIndex(void)
  * - If ACPI OS is not set, it sets the APU power state.
  * - If ACPI OS is set, it updates APU-related parameters and, if enabled, applies the STT minimum limit.
  *
- * AMD STT driver will query APU thermal sensor temperature via APU SB-TSI EC smbus. 
- * 
+ * AMD STT driver will query APU thermal sensor temperature via APU SB-TSI EC smbus.
+ *
  * Conditional compilation is used for the STT minimum limit update.
  *
  * @note This function relies on several global variables and macros:
@@ -470,7 +470,7 @@ void AMD_STT_Manager(void)
  * - If the system is in S0 (active) state, it decrements the APML update timer (`u8APML_Update_Time`) if it is non-zero.
  *   - When the timer reaches zero, it sets the `apml_chg_lock` mask in the `u8Apml_RunTime_Ctrl` variable to indicate that a change is locked.
  * - If the system is not in S0 state, the APML update timer is reset to zero.
- * 
+ *
  * APML update system power limit when HP OGH or NV write the SPL/sPPT/fPPT value to EC.
  *
  * Global variables used:
@@ -506,7 +506,7 @@ void apmlPowerLimitUpdate(void)
  * feature flags (THERMISTOR1_SUPPORT and TEMP_SENSOR_1_SUPPORT). It assigns the sensor
  * value to APML_PCB_SENSOR_APU. If a valid sensor value is present (non-zero), it writes
  * the value to the APML interface using apml_writeSttSensor_runtime.
- * 
+ *
  * EC query APU temperature and update to APU via SB-TSI bus
  *
  * - If THERMISTOR1_SUPPORT is enabled, uses u16Thermistor1_Temp.
@@ -542,7 +542,7 @@ void UpdateAPU2APU(void)
  *   3. Temperature Sensor 1 (if TEMP_SENSOR_1_SUPPORT is enabled)
  *
  * EC query local/remote sensor temperature and update to APU via SB-TSI bus
- * 
+ *
  * The selected sensor value is assigned to APML_PCB_SENSOR_REMOTE. If a valid (non-zero)
  * sensor value is present, it is written to the APU using the apml_writeSttSensor_runtime function.
  */
@@ -577,7 +577,7 @@ void UpdateRemote2APU(void)
  * 3. Thermal IC 3 (if TEMP_SENSOR_2_SUPPORT is defined)
  *
  * EC query GPUU temperature and update to APU via SB-TSI bus
- * 
+ *
  * The selected temperature value is assigned to APML_PCB_SENSOR_GPU. If a valid
  * (non-zero) value is present, it is written to the APML interface using
  * apml_writeSttSensor_runtime.
@@ -750,7 +750,7 @@ void SBRMI_WRITE(UINT8 slvAddr, UINT8 reg, UINT8 * pData)
  * @brief Reads a byte of data from a specified register of an I2C slave device using the SBRMI protocol.
  *
  * This function performs an I2C read operation following the sequence:
- * Start -> (slave address + write) -> ACK -> register address -> ACK -> 
+ * Start -> (slave address + write) -> ACK -> register address -> ACK ->
  * Repeated Start -> (slave address + read) -> ACK -> data -> ACK -> Stop.
  *
  * @param slvAddr The 7-bit I2C slave address of the target device.
@@ -917,7 +917,7 @@ UINT8 apml_mailbox_service2(UINT8 slv, UINT8 cmd, UINT32 * pMsgIn, UINT32 * pMsg
 }
 
 /**
- * @brief Handles the APML (AMD Platform Management Link) mailbox runtime service in every 5ms 
+ * @brief Handles the APML (AMD Platform Management Link) mailbox runtime service in every 5ms
  *
  * This function manages power and thermal control commands sent to the AMD APML mailbox,
  * coordinating between DC and AC power modes, and handling sensor data updates. It checks

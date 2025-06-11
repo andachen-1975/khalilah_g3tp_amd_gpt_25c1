@@ -239,6 +239,7 @@ void SetPDAdpOcpMode(void)
 						u16AC_Ocp_Peak=(((u32_ac_watt * 105) / 100)*50);
 					}
 				}
+
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else

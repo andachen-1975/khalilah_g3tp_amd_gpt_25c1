@@ -65,7 +65,7 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
  * - If ACOut_NoProchot is defined, sets system duplex mode to 3.
  * - Otherwise, sets the CPU PROCHOT cause for AC/DC events.
  *   If the discrete GPU is enabled, also sets the GPU PROCHOT cause for AC to DC events.
- * 
+ *
  * The function use for light loading system when AC adapter remove
  *
  * Global Variables Modified:
@@ -98,7 +98,7 @@ void AdapterOutProtectMethod(void)
  * and records the AC/DC event as the cause for CPU PROCHOT. If the discrete GPU
  * is enabled, it also triggers the GPU PROCHOT signal and records the GPU AC to DC
  * event as the cause for GPU PROCHOT.
- * 
+ *
  * The function use in harvy loading system whne adapter plug out protection
  *
  * Global Variables Modified:

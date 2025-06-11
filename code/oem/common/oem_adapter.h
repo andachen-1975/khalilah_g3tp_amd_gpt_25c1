@@ -1,6 +1,6 @@
 /******************************************************************************
  * Copyright (c) 2024 Quanta Computer Inc. All rights reserved.
- * 
+ *
  * TITLE: OEM_ADAPTER.H
  * Description : define ADAPTER register and function
  * Author :
