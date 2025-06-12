@@ -96,7 +96,7 @@ void init_get_board_hwid(void)
 				&& u16Fix_Avg_ADC2 <= Board_ID_TBL[index].u16High_limit)
 		{
 			u8Board_Id = Board_ID_TBL[index].u8Level;
-			u8SUITABLE_ADAPTER_ID = Board_ID_TBL[index].u8Adapter_id;
+			u8SUITABLE_ADAPTER_ID = Board_ID_TBL[index].u8SysPower_id;
 			//u8Adapter_Id=u8SUITABLE_ADAPTER_ID;
 			u8GPU_TYPE = Board_ID_TBL[index].u8Gpu_id;
 			//u8GPU_ID = Board_ID_TBL[index].u8Gpu_id;
