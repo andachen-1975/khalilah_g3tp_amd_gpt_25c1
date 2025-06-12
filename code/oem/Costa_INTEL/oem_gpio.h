@@ -1122,12 +1122,12 @@
 // For Deep S4, S5 (DSY)
 //------------------------
 #if (PROJECT_PLATFORM == OB3_PTL)
-	#define Read_SLP_SUS()          0
+	#define Read_SLP_SUS()      0
 #else
 	#ifdef DB_BOARD
-		#define Read_SLP_SUS()			0
+		#define Read_SLP_SUS()  0
 	#else
-		#define Read_SLP_SUS()          IS_MASK_CLEAR(GPDRF,BIT(5)) /* SLP_SUS#_EC	*/
+		#define Read_SLP_SUS()  IS_MASK_CLEAR(GPDRF,BIT(5)) /* SLP_SUS#_EC	*/
 	#endif
 #endif
 
