@@ -29,7 +29,7 @@
 #define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_MDC	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -255,7 +255,9 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
-	//#define AMD_FW18_WA
+#if (PROJECT_PLATFORM != OPP_0B3_MDC)
+	#define AMD_FW18_WA
+#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
