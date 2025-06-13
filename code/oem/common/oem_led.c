@@ -45,6 +45,20 @@
  *
  * Updates Led_Data variable and calls send_leds if appropriate.
  */
+/**
+ * @brief Writes the LED states based on the provided data byte.
+ *
+ * This function sets the state of various LEDs according to the bits in the input data_byte.
+ * If the factory LED test mode is active (checked via IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode)),
+ * the function returns immediately and does not modify any LED states.
+ *
+ * - Updates the global Led_Data variable with the input data_byte.
+ * - Controls the NUM LED: Turns it ON if BIT1 is set in data_byte, otherwise turns it OFF.
+ * - If the battery ship mode step is Bat_Ship_mode_Stop:
+ *   - Controls the CAP LED: Turns it ON if BIT2 is set in data_byte, otherwise turns it OFF.
+ *
+ * @param data_byte The byte whose bits determine the state of the LEDs.
+ */
 void OEM_Write_Leds(UINT8 data_byte)
 {
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1,factory_led_mode))
@@ -105,15 +119,28 @@ const UINT16 PowerLEDPattern[]=
 	0xFFFF, 0x3333, 0x0000, 0x0000, 0x0000, 0x0000,     /*  Power LED2 */
 };
 
-/*
- * @subroutine - ProcessPowerLed
- * @function - ProcessPowerLed
- * @upstream - Hook_Timer50msEventA
- * @input    - None
- * @return   - None
- * @note     - None
+/**
+ * @brief Controls the behavior of the power LED based on system power state.
+ *
+ * This function determines the current system power state (S0, S3, S4, S5, DS5, or EC watchdog reset)
+ * and sets the power LED pattern accordingly. It also handles special cases such as when the lid is closed
+ * (if SUPER_KB_SUPPORT is enabled). The LED pattern is selected from the PowerLEDPattern array and is
+ * controlled by a flashing timer (u16PWR_LED_Flash_Time). The function updates the LED state by turning
+ * it on or off based on the selected pattern and timer.
+ *
+ * Global Variables Used:
+ * - u8PWR_LED_Index: Index for selecting the LED pattern.
+ * - u8SKIP_LED_GPIO: Flag to skip LED GPIO control.
+ * - u16PWR_LED_Flash_Time: Timer used for LED flashing.
+ * - u8System_Pwr_State: Current system power state.
+ * - PowerLEDPattern[]: Array containing LED patterns for different states.
+ * - SystemIsS3, SystemIsS4, SystemIsS5, SystemIsDS5: Flags indicating system power states.
+ * - SYSTEM_EC_WDTRST: Constant for EC watchdog reset state.
+ * - u8EVENT_STATUS, evt_lid: Used to check if the lid is closed (when SUPER_KB_SUPPORT is enabled).
+ *
+ * Side Effects:
+ * - May turn the power LED on or off depending on the current system state and pattern.
  */
-
 void ProcessPowerLed(void)		// [CHECKED]
 {
 	/* Power LED control method */
@@ -174,8 +201,25 @@ void ProcessPowerLed(void)		// [CHECKED]
 	}
 }
 
-/*
- * The function use to control battery led
+/**
+ * @brief Controls the battery LED behavior based on system and battery status.
+ *
+ * This function manages the battery LED indication logic, including charging, fully charged,
+ * low battery, battery-only mode, and error states. It checks various system and battery flags
+ * to determine the appropriate LED pattern and updates the LED state accordingly.
+ *
+ * The function handles special cases such as HP battery care support, battery alert messages,
+ * and Type-C PD support. It also manages LED flashing patterns and ensures correct LED behavior
+ * during different power states (e.g., S4, S5, DS5).
+ *
+ * Key behaviors:
+ * - Returns immediately if ship LED mode is active.
+ * - Determines LED pattern based on AC adapter presence, battery charge status, and error conditions.
+ * - Handles flashing timing and pattern selection for the battery and AC LEDs.
+ * - Resets low battery LED timer when not in low battery indication mode.
+ * - Supports additional features via conditional compilation (e.g., HP_BAT_CARE_SUPPORT, HP_BLT_SUPPORT, TYPEC_PD_SUPPORT).
+ *
+ * Note: Relies on several global variables and macros for system state, battery status, and LED control.
  */
 void ProcessBatteryLed(void)		// [CHECKED]
 {
@@ -326,8 +370,23 @@ void ProcessBatteryLed(void)		// [CHECKED]
 	}
 }
 
-/*
- * System LED control manager
+/**
+ * @brief Manages the system LED behavior based on various system states.
+ *
+ * This function controls the system LEDs, including error, ship/storage mode,
+ * battery low, power, and battery LEDs. It checks for specific modes and flags
+ * to determine which LED processing functions to call. The function also
+ * increments a task timer to periodically update the power and battery LEDs.
+ *
+ * Behavior:
+ * - If HP_SYSTEM_ERROR_LED is defined, processes the system error LED.
+ * - If ship/storage mode is active, processes the corresponding LED.
+ * - Otherwise, handles the battery low wake LED.
+ * - If the factory LED test mode is set, exits early.
+ * - If HP_CONNECTEDSTANDBY is defined and certain conditions are met, exits early.
+ * - Every 5 calls, updates the power and battery LEDs.
+ *
+ * @note This function should be called periodically to ensure correct LED status.
  */
 void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHEN BATTERY IS FULLY AND PLUG IN SYSTEM
 {
@@ -369,8 +428,15 @@ void SystemLedManager(void)		// [CHECKED] NEED TO CHECK BAT LED WILL TURN ON WHE
 	}
 }
 
-/*
- * LED control in factory mode
+/**
+ * @brief Controls the factory LED behavior based on the provided index and current factory LED mode.
+ *
+ * This function checks if the given Index corresponds to factory test commands (0xC7 or 0xC8).
+ * If the factory LED mode is enabled (checked via IS_MASK_SET), it stores the current LED status
+ * (if not already stored), saves the LED status, and sets the LED override control.
+ * If the factory LED mode is not enabled, it restores the previous LED status and clears the stored value.
+ *
+ * @param Index The command index to determine the LED control operation.
  */
 void Hook_Factory_LED_Control(UINT8 Index)
 {
@@ -395,8 +461,19 @@ void Hook_Factory_LED_Control(UINT8 Index)
 	}
 }
 
-/*
- * Save caps led and keyboard back light led before factory test
+/**
+ * @brief Saves the current status of the CAP and keyboard backlight LEDs to u8FACTORY_LED_Store.
+ *
+ * This function checks the status of the CAP LED and the keyboard backlight LED.
+ * If the CAP LED is on, it sets the corresponding bit (0x08) in u8FACTORY_LED_Store.
+ * If the keyboard backlight LED is on (as indicated by the kbled_status mask in u8SYSTEM_FLAG1),
+ * it sets the corresponding bit (0x10) in u8FACTORY_LED_Store.
+ *
+ * Dependencies:
+ * - GetCAPLedOn(): Function that returns the status of the CAP LED.
+ * - u8FACTORY_LED_Store: Variable where the LED status is stored.
+ * - u8SYSTEM_FLAG1: Variable containing system flags.
+ * - kbled_status: Mask for the keyboard backlight LED status.
  */
 void Hook_Save_LED_status(void)
 {
@@ -413,9 +490,11 @@ void Hook_Save_LED_status(void)
 	}
 }
 
-/*
- * Sync. caps lock led from keyboard command
- * restore caps lock led after factory test
+/**
+ * @brief Restores the status of the CAPS LED based on the current value of Led_Data_CAPS.
+ *
+ * If Led_Data_CAPS is set, the CAPS LED is turned on by calling CAPLED_ON().
+ * Otherwise, the CAPS LED is turned off by calling CAPLED_OFF().
  */
 void Hook_Restore_LED_status()
 {
@@ -429,8 +508,27 @@ void Hook_Restore_LED_status()
 	}
 }
 
-/*
- * control led from factory command
+/**
+ * @brief Sets the override control for various LEDs based on factory test flags.
+ *
+ * This function checks the status of specific bits in the factory test variables
+ * (u8FACTORY_LED_TEST1 and u8FACTORY_LED_TEST2) to determine which LEDs should be
+ * turned on or off. The LEDs controlled include:
+ *   - Power LED
+ *   - AC LED
+ *   - Charger LED
+ *   - CAP LED
+ *   - Keyboard LED
+ *   - Touchpad Disable LED
+ *   - Fn-Shift LED
+ *   - Number Lock LED
+ *
+ * The function uses macros (IS_MASK_SET) to check if each LED's corresponding
+ * factory test bit is set, and then calls the appropriate macros to turn each
+ * LED on or off. Special handling is included for the AC and Charger LEDs to
+ * ensure only one is active at a time, and to turn both off if neither is selected.
+ *
+ * No parameters or return value.
  */
 void SetLedOverrideCtrl(void)
 {
@@ -516,8 +614,17 @@ void SetLedOverrideCtrl(void)
 	}
 }
 #if (LIGHTING_CONTROL)
-/*
- * Keyboard backlight control in factory mode
+/**
+ * @brief Controls the keyboard backlight (KB BL) in factory mode based on the provided index.
+ *
+ * This function is typically used during factory testing to enable or disable
+ * keyboard backlight override control. If the provided index is 0xC9, it checks
+ * the status of the factory light LED test flag (u8FACTORY_LIGHT_LED_TEST).
+ * If the highest bit (0x80) is set, it enables the keyboard backlight override
+ * by calling SetKBBLOverrideCtrl(). Otherwise, it exits the factory four-zone
+ * control mode by calling ExitFactoryFourZoneControl().
+ *
+ * @param Index The index value used to determine the control action. Only 0xC9 is handled.
  */
 void Hook_Factory_KB_BL_Control(UINT8 Index)
 {
