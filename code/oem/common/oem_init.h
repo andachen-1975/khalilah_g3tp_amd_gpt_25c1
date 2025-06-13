@@ -51,7 +51,7 @@ typedef struct BoardIDlstruct
 	UINT8       u8Level;
 	UINT16      u16Low_limit;
 	UINT16      u16High_limit;
-	UINT8       u8SysPower_id;
+	UINT8       u8Adapter_id;
 	UINT8       u8Gpu_id;
 	UINT8		u8Pd_id;
 } sBoardID;
