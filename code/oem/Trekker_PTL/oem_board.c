@@ -136,9 +136,9 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	return 0x0092;	// 90
+	return 0x00F2;	// 95
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
-	return 0x013D;	// 90
+	return 0x013D;	// 85
 #endif
 }
 
