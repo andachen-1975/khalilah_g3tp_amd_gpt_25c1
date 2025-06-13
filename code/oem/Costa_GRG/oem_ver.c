@@ -59,8 +59,8 @@
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0B3";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEL_0PEM";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/13";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
@@ -68,7 +68,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "990000";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "940000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OPP_0B3_MDC)
