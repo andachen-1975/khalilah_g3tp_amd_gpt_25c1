@@ -14,6 +14,21 @@
 #if (LIGHTING_CONTROL)
 #ifdef SUPPORT_LEDDRV_TLC59116
 
+/**
+ * @brief Initializes the TLC59116 LED driver and sets the initial LED state.
+ *
+ * This function performs the following steps:
+ * - Checks if the LED driver address is valid and if the CS_Leave_LED event is not set.
+ * - Skips initialization if the system is in thermal factory mode or if the SKU is OneZone_White or the driver is already initialized.
+ * - Resets the LED_Driver status.
+ * - Attempts to write to the TLC59116 MODE1 register via SMBus. Sets or clears initialization flags based on the result.
+ * - If HP_4ZONE_PWRON_ANIMATION is enabled and the power-on animation mode is active, runs the animation pattern and turns all channels on.
+ * - Otherwise, sets the LED pattern based on the current color mode and keyboard LED status (full, half, or off).
+ * - Finally, ensures all LED channels are turned on.
+ *
+ * @note This function relies on several global variables and macros for hardware status and configuration.
+ * @note The function is hardware-specific and assumes the presence of the TLC59116 LED driver.
+ */
 void TLC59116_Led_Init(void)
 {
 	UINT8 u8Temp = 0xA1;
@@ -85,6 +100,24 @@ void TLC59116_Led_Init(void)
 	TLC59116_Led_On_Off(0xFF, 0xFF, 0xFF, 0xFF);    /* set all channels on */
 }
 
+/**
+ * @brief Reloads the LED task state for the TLC59116 driver based on current commands and status.
+ *
+ * This function checks the LED address mask and processes incoming WMI commands to update
+ * the LED color mode and driver state. It also handles changes in the OMCC lighting mode
+ * (STATIC/OFF), updating brightness, clearing OOBE (Out-Of-Box Experience) statuses, and
+ * managing keyboard backlight timers and status flags accordingly.
+ *
+ * Behavior:
+ * - Returns immediately if the LED address mask is not set.
+ * - If a BIOS OK command is received, updates the color mode and clears relevant flags.
+ * - Detects changes in the ON/OFF state for brightness:
+ *   - Clears OOBE and keyboard backlight timeout statuses.
+ *   - Resets the keyboard backlight timer.
+ *   - If turning ON and the last status was OFF, sets brightness to 100 and updates status.
+ *   - If turning OFF, sets brightness to 0 and updates status.
+ *   - Synchronizes the backup ON/OFF state variable.
+ */
 void TLC59116_OGH_Led_Task_Reload(void)
 {
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
@@ -128,6 +161,20 @@ void TLC59116_OGH_Led_Task_Reload(void)
 	//OMCC Lighting MODE STATIC/OFF change<<<<<
 }
 
+/**
+ * @brief Handles the LED task for 4-zone keyboard lighting using the TLC59116 driver.
+ *
+ * This function manages the state and color mode updates for the 4-zone keyboard LEDs.
+ * It performs several checks before updating the LED pattern:
+ * - Verifies the LED address is valid.
+ * - Skips operation if the factory LED test mode is active.
+ * - Ensures the system is in S0 state, the LED driver is initialized, the lid event is not set,
+ *   the host communication flag is clear, and the screen is on.
+ * - If all conditions are met and the color mode is Mode0, updates the RGB values for the LEDs
+ *   and sets the stop flag to prevent redundant updates.
+ *
+ * @note This function is intended to be called periodically as part of the LED control task.
+ */
 void TLC59116_OGH_Led_Task_4ZoneKBLighting(void)
 {
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
@@ -169,6 +216,19 @@ void TLC59116_OGH_Led_Task_4ZoneKBLighting(void)
 	}
 }
 
+/**
+ * @brief Controls the ON/OFF state of four LEDs connected to the TLC59116 LED driver.
+ *
+ * This function writes the provided values to the LED output registers (LEDOUT0 to LEDOUT3)
+ * of the TLC59116 device via SMBus. Each parameter corresponds to the output state of one LED.
+ * If the power-on animation or delay synchronization mode is active (as indicated by
+ * u8LEDSpecialMode flags), the function returns immediately without changing LED states.
+ *
+ * @param led0 Value to set for LED output 0 (register LEDOUT0).
+ * @param led1 Value to set for LED output 1 (register LEDOUT1).
+ * @param led2 Value to set for LED output 2 (register LEDOUT2).
+ * @param led3 Value to set for LED output 3 (register LEDOUT3).
+ */
 void TLC59116_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3)
 {
 #if (HP_4ZONE_PWRON_ANIMATION)
@@ -189,6 +249,20 @@ void TLC59116_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3)
  */
 
 
+/**
+ * @brief Sets the LED pattern for WMI Mode 4 using the TLC59116 LED driver.
+ *
+ * This function configures the PWM duty cycles for up to 16 LED channels based on the provided
+ * brightness percentage. It updates the LED color pattern using the PatchColorZone array and
+ * writes the configuration to the TLC59116 device via I2C. If the percent parameter is 0, all
+ * PWM channels are turned off. If percent is 0xFF, only the RGB values are updated without
+ * changing the brightness. If percent is greater than 100, it is capped at 100.
+ *
+ * The function includes platform-specific behavior for AMD platforms and checks for special
+ * LED modes and system power state before proceeding.
+ *
+ * @param percent The brightness percentage (0-100) to set for the LEDs. Special value 0xFF updates only RGB values.
+ */
 void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 {
 	UINT8 u8Temp_duty;
@@ -279,6 +353,21 @@ void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 	}
 }
 
+/**
+ * @brief Clears (sets to zero) the PWM duty cycle buffer for all LEDs controlled by the TLC59116 device.
+ *
+ * This function prepares a write buffer to set all 16 PWM channels (PWM0 to PWM15) of the TLC59116 LED driver to 0,
+ * effectively turning off all LEDs. It first checks if the LED address is valid and, if enabled, whether any special
+ * LED power-on animation or delay synchronization modes are active. If any of these conditions are met, the function
+ * returns early without modifying the buffer.
+ *
+ * The function then fills the I2C write buffer with the appropriate command and data to clear all PWM channels and
+ * initiates an I2C write transaction to the TLC59116 device.
+ *
+ * @note The function depends on macros and variables such as IS_MASK_CLEAR, IS_MASK_SET, LED_Address, TLC59116_Addr,
+ *       u8LEDSpecialMode, LedPwrOn_Animation, LedPwrOn_DelaySync, I2C_WR_BUFFER, SmLed_Ch, TLC_SMB_ADDR, and
+ *       I2CCompatibleWrite2Read, which must be defined elsewhere in the codebase.
+ */
 void TLC59116_ClearAllLedBuffer(void)
 {
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
@@ -314,6 +403,18 @@ void TLC59116_ClearAllLedBuffer(void)
 	I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &I2C_WR_BUFFER[0], 0, 0);
 }
 
+/**
+ * @brief Resets the LED WMI mode for the TLC59116 LED driver.
+ *
+ * This function checks if the specified LED address is valid and, if so,
+ * sets the LED color mode based on the current WMI color mode. For Mode0,
+ * it adjusts the LED pattern according to the keyboard LED status:
+ * - If the keyboard backlight is fully on, sets the pattern to 100%.
+ * - If the keyboard backlight is half on, sets the pattern to 50%.
+ * - Otherwise, sets the pattern to 0%.
+ *
+ * No action is taken for other color modes.
+ */
 void TLC59116_LedWmiModeReset(void)
 {
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
@@ -346,11 +447,33 @@ void TLC59116_LedWmiModeReset(void)
 	}
 }
 
+/**
+ * @brief Prepares the TLC59116 LED driver for S3 (suspend to RAM) state.
+ *
+ * This function clears all LED buffers by calling TLC59116_ClearAllLedBuffer(),
+ * ensuring that the LEDs are properly turned off or reset before entering the S3 power state.
+ *
+ * @note This function should be called as part of the system's power management sequence.
+ */
 void TLC59116_LedenterS3(void)
 {
 	TLC59116_ClearAllLedBuffer();
 }
 
+/**
+ * @brief Sets the color values for the LED power-on animation and writes them to the TLC59116 LED driver via I2C.
+ *
+ * This function prepares a buffer with color data for four LEDs, each with three color channels (presumably RGB),
+ * and sends the data to the TLC59116 device using an I2C-compatible write operation. It also sets the group PWM
+ * register to maximum brightness (0xFF) after writing the color data.
+ *
+ * The function first checks if the LED address is valid using the IS_MASK_CLEAR macro. If not, it returns immediately.
+ * Otherwise, it fills the I2C write buffer with color values from the LEDSpecialBuf array and sends the buffer to the
+ * TLC59116 device. Finally, it sets the group PWM register to 0xFF.
+ *
+ * @note The function assumes that the LEDSpecialBuf array and I2C_WR_BUFFER are properly defined and initialized elsewhere.
+ * @note The function uses external functions/macros: IS_MASK_CLEAR, I2CCompatibleWrite2Read, and bRWSMBus.
+ */
 void TLC59116_LedPwrOnAnimationColorSet(void)
 {
 	UINT8 bTemp;
@@ -385,6 +508,21 @@ void TLC59116_LedPwrOnAnimationColorSet(void)
 	}
 }
 
+/**
+ * @brief Controls the lighting of a 4-zone LED setup using the TLC59116 driver.
+ *
+ * This function sets the RGB values for each of the 4 zones (total 16 channels) by
+ * writing the specified Red, Green, and Blue intensity values to the TLC59116 PWM registers.
+ * The function first checks if the LED address is valid and if any special LED modes
+ * (such as power-on animation or delay sync) are active, in which case it returns early.
+ * Otherwise, it prepares the I2C write buffer with the RGB values for all 16 channels
+ * and sends the data to the TLC59116 device via I2C. It also sets the group PWM register
+ * to maximum brightness.
+ *
+ * @param Red   The intensity value for the Red channel (0-255).
+ * @param Green The intensity value for the Green channel (0-255).
+ * @param Blue  The intensity value for the Blue channel (0-255).
+ */
 void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
 	UINT8 bTemp;
@@ -428,6 +566,29 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	}
 }
 
+/**
+ * @brief Controls the RGB values for a 4-zone LED configuration using the TLC59116 driver.
+ *
+ * This function sets the PWM duty cycles for up to four LED zones by retrieving
+ * the RGB values for each zone and writing them to the I2C write buffer. It then
+ * sends the buffer to the TLC59116 device via I2C. The function also sets the group
+ * PWM register to maximum brightness.
+ *
+ * The function performs the following steps:
+ * 1. Checks if the TLC59116 device address is valid; returns if not.
+ * 2. If power-on animation or delay sync mode is active, returns early.
+ * 3. Clears the LED buffer.
+ * 4. Retrieves and sets RGB values for each of the four zones.
+ * 5. Fills unused PWM channels with zeros.
+ * 6. Writes the buffer to the TLC59116 via I2C.
+ * 7. Sets the group PWM register to 0xFF (maximum).
+ *
+ * @note Relies on global variables and macros such as LED_Address, TLC59116_Addr,
+ *       u8LEDSpecialMode, LedPwrOn_Animation, LedPwrOn_DelaySync, u8FourZoneKBBLMode1,
+ *       u8FourZoneKBBLMode2, I2C_WR_BUFFER, SmLed_Ch, TLC_SMB_ADDR, TLC59116_GRPPWM,
+ *       and functions TLC59116_ClearAllLedBuffer(), TLC59116_Get_4Zone_KBBL_RGB(),
+ *       I2CCompatibleWrite2Read(), bRWSMBus().
+ */
 void TLC59116_New_Factory_4Zone_Control(void)
 {
 	UINT8 Red, Green, Blue, bTemp;
@@ -479,6 +640,23 @@ void TLC59116_New_Factory_4Zone_Control(void)
 	}
 }
 
+/**
+ * @brief Sets the RGB values for 4-zone keyboard backlight based on the specified color mode.
+ *
+ * This function assigns the appropriate red, green, and blue intensity values
+ * to the provided pointers according to the selected backlight color mode.
+ * If the LED address is not set (as determined by IS_MASK_CLEAR), the function returns without modifying the values.
+ *
+ * @param ColorMode   The desired backlight color mode. Supported values:
+ *                    - Backlight_Red
+ *                    - Backlight_Green
+ *                    - Backlight_Blue
+ *                    - Backlight_White
+ *                    - Backlight_Off
+ * @param RedValue    Pointer to store the resulting red intensity (0x00 - 0xFF).
+ * @param GreenValue  Pointer to store the resulting green intensity (0x00 - 0xFF).
+ * @param BlueValue   Pointer to store the resulting blue intensity (0x00 - 0xFF).
+ */
 void TLC59116_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenValue, UINT8 *BlueValue)
 {
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
@@ -521,6 +699,17 @@ void TLC59116_Get_4Zone_KBBL_RGB(UINT8 ColorMode, UINT8 *RedValue, UINT8 *GreenV
 	}
 }
 
+/**
+ * @brief Initializes the TLC59116 LED driver with default data/settings.
+ *
+ * This function is intended to set up the initial configuration or data
+ * required for the TLC59116 LED driver to operate correctly. It should
+ * be called during system initialization before using any other TLC59116
+ * driver functions.
+ *
+ * @note The implementation is currently empty and should be completed
+ *       with the necessary initialization code.
+ */
 void TLC59116_Initial_Data(void)
 {
 }
