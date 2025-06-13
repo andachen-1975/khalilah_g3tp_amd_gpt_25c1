@@ -971,6 +971,14 @@ void PSWPressed(void)
 	   )
 	{
 		u16PSW_Timer = T_PSWOFF;	/* initialize counter */
+#ifdef SUP_26C1_SHUTDOWN_MODE
+
+		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
+		{
+			GCR11 = 0x08; 			// set WDT 1 reset counter 12s
+		}
+
+#endif
 
 		switch (u8System_Pwr_State)
 		{
