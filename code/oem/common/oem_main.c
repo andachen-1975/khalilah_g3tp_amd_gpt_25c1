@@ -83,7 +83,7 @@ void Hook_Timer1msEvent(UINT8 EventId)
 	SystemStateManager();
 #if (MAILBOX_RW_ECRAM)
 	/* mailbox control */
-	HandleMailBox();
+	HandleMailBox_1ms();
 #endif
 #if ((TYPEC_PD_SUPPORT) || (I2C_TRANSFER_TUNNEL_SUPPORT))
 	/* test PD flash tunnel function */

@@ -223,7 +223,7 @@
 #define MBOX_WBlock     		0x0A
 #define MBOX_RBlock     		0x0B
 
-extern void HandleMailBox(void);
+extern void HandleMailBox_1ms(void);
 extern void ClearMBoxBuffer(void);
 
 #endif
