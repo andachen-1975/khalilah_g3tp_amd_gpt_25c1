@@ -1100,6 +1100,7 @@ void PSWPressed(void)
 		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
 			GCR11 = 0x08; 			// set WDT 1 reset counter 12s
+			SET_MASK(GCR9, BIT2);	// enable PWSW1EN2
 		}
 
 #endif

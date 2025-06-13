@@ -388,6 +388,7 @@ void OemFWInitialize(void)
 			BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
 #ifdef SUP_26C1_SHUTDOWN_MODE
 			GCR11 = 0x02;			// set WDT 1 reset counter 6s
+			SET_MASK(GCR9, BIT2);	// enable PWSW1EN2
 #endif
 		}
 		else if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
