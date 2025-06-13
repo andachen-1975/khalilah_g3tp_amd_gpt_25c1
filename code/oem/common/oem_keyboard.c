@@ -1,11 +1,38 @@
+/**
+ * @file
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief OEM keyboard C code files for accessing I/O expander.
+ *
+ * This file provides the implementation for interfacing with the OEM keyboard
+ * via an I/O expander. It includes functions and definitions required to
+ * initialize, configure, and communicate with the I/O expander hardware,
+ * enabling keyboard matrix scanning and key event processing.
+ *
+ * The code is designed specifically for Quanta OEM keyboards and may include
+ * proprietary protocols or hardware-specific operations. Ensure that usage
+ * complies with Quanta's licensing and distribution policies.
+ */
 
 /* Include all header file */
 #include "..\include.h"
 #include "oem_include.h"
 
-
-/*
- * Return : 0xFF --> Send_Key function will be break; (no any scan code to host)
+/**
+ * @brief Determines whether to skip sending a key event to the host based on various system and keyboard states.
+ *
+ * This function checks multiple conditions such as system power state, sensor status, BIOS command, lid status,
+ * and special key combinations to decide if a key event (make or break) should be suppressed (returns 0xFF)
+ * or allowed (returns 0).
+ *
+ * Special handling is included for:
+ *   - Disabling keyboard input based on sensor or system state.
+ *   - Managing Fn+Right Shift and Windows key lock scenarios.
+ *   - Handling Narrator and Action Key modes for accessibility.
+ *   - Updating Windows key status (if HP_ACTION_KEY is defined).
+ *
+ * @param table_entry The key code or table entry representing the key event.
+ * @param event The type of key event (MAKE_EVENT or BREAK_EVENT).
+ * @return BYTE Returns 0xFF to skip sending the key event, or 0 to allow it.
  */
 BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 {
@@ -115,11 +142,15 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	return 0;
 }
 
-
-//
-//----------------------------------------------------------------------------
-// Return : 0xFF --> Send_Key function will be break; (no any scan code to host)
-//----------------------------------------------------------------------------
+/**
+ * @brief Determines whether to skip processing a keyboard scan event based on system state.
+ *
+ * This function checks specific system conditions (such as keyboard disablement by sensor or lid/tablet mode)
+ * and returns a flag indicating whether the keyboard scan event should be skipped.
+ *
+ * @param event The keyboard event code to evaluate.
+ * @return BYTE Returns 0xFF if the scan should be skipped, 0x00 otherwise.
+ */
 BYTE OEM_Hook_Skip_Scan(BYTE event)
 {
 	//OEM_IN_KERNAL
@@ -140,6 +171,16 @@ BYTE OEM_Hook_Skip_Scan(BYTE event)
 	return 0xff;
 }
 
+/**
+ * @brief Checks if the keyscan buffer has enough space for new entries.
+ *
+ * This function calculates the number of pending (used) entries in the keyscan buffer
+ * by comparing the buffer's head and tail indices. It then determines if there is
+ * enough free space (more than 11 entries) available in the buffer.
+ *
+ * @return UINT8 Returns 0x01 if there is enough space (more than 11 entries free),
+ *               otherwise returns 0x00.
+ */
 UINT8 check_keyscan_buffer_enough(void)
 {
 	UINT8 pending_size = 0;
@@ -171,6 +212,25 @@ UINT8 check_keyscan_buffer_enough(void)
 //KB_DEBUOUNCE_TEST
 //timer base 1ms
 #define IOdebounce	9	//ms
+/**
+ * @brief Performs software debounce filtering for IO keys.
+ *
+ * This function checks the status of each key (up to 8 keys) and applies a debounce
+ * algorithm to filter out spurious transitions due to mechanical switch bounce.
+ * It compares the current key reading (`u8IO_KeyRdTemp`) with the stable value (`u8IO_KeyRd`).
+ * If a difference is detected, a counter (`IO_DebounceCnt[i]`) is incremented.
+ * When the counter exceeds the debounce threshold (`IOdebounce`), the key state is updated,
+ * the counter is reset, and a service flag (`F_Service_KEY`) is set to indicate a valid key event.
+ * If the key state matches the stable value, the counter is reset.
+ *
+ * Global variables used:
+ * - u8IO_KeyRdTemp: Temporary key input states.
+ * - u8IO_KeyRd: Debounced (stable) key input states.
+ * - IO_DebounceCnt[]: Array of debounce counters for each key.
+ * - IOdebounce: Debounce threshold value.
+ * - F_Service_KEY: Flag set when a valid key event is detected.
+ *
+ */
 void IOKey_SwDebounce(void)
 {
 	UINT8 i;
@@ -201,6 +261,16 @@ void IOKey_SwDebounce(void)
 }
 
 
+/**
+ * @brief Handles the service routine for IO key events.
+ *
+ * This function checks the power sequence flag to determine if the system is powered on.
+ * If the system is not powered on, it sets the IO key read variables to default values and returns.
+ * Otherwise, it performs software debounce on the IO key, resets the temporary key read variable,
+ * and checks the state of IOKey0. If IOKey0 is active, it clears the corresponding bit in the temporary variable.
+ *
+ * Note: Some code related to shutter camera support is commented out.
+ */
 void IOKey_Service(void)
 {
 	if (IS_MASK_CLEAR(u8PowerSeq_Flag, PCH_Power_On))
