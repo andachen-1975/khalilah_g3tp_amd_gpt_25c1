@@ -1037,6 +1037,9 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(10);
 		MRESET_OFF();
 		SLP_SUSON_ON();
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+		PF_MEStrapPin();
+#endif
 	}
 
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
@@ -1252,7 +1255,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_1_5PWRGD,         50,     1,  },
 	{ PF_TopSwapStrapPin,       0,      0,  },
 	{ PF_Check_ACPRESENT,       130,    0,  },
+#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
 	{ PF_MEStrapPin,            0,      0,  },
+#endif
 	{ S5_Pch_Gpio_PwrOn,        0,      0,  },
 	{ PF_DNBSWON_ON,            80,     0,  },
 	{ PF_DNBSWON_OFF,           0,      0,  },
