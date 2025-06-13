@@ -8,7 +8,7 @@
 #ifndef OEM_LEDDRV_HAL_H
 #define OEM_LEDDRV_HAL_H
 
-extern void KB_BL_4ZoneAddrScan(void);
+extern void KB_BL_4ZoneAddrScanT50ms(void);
 
 typedef struct Led_4Zonestruct
 {
@@ -34,11 +34,11 @@ extern void LedWmiModeReset(void);
 extern void LedWmiMode4Pattern(UINT8 percent);
 extern void NewFactoryFourZoneControl(void);
 extern void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue);
-extern void KBLedDrvManager(void);
+extern void KBLedDrvManagerT100ms(void);
 extern void ExitFactoryFourZoneControl(void);
 #if (HP_4ZONE_PWRON_ANIMATION)
 	extern void LedPwrOnAnimationColorSet(void);
-	extern void FourZoneLed_SpecialCtrl(void);
+	extern void FourZoneLed_SpecialCtrlT10ms(void);
 #endif
 
 #if (HP_4ZONE_DIAG_WAVE_TEST)

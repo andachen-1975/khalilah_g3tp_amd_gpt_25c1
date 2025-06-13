@@ -259,9 +259,9 @@ void Hook_Timer5msEvent(void)
 #endif
 		/* GPU prochot control */
 		GPU_Prochot_Check();
-#if 0 //(PLATFORM_ID == INTEL_PLATFORM)
-		gpu_get_dx_state();						// D notify workaround
-#endif
+// #if 0 //(PLATFORM_ID == INTEL_PLATFORM)
+//		gpu_get_dx_state();						// D notify workaround
+// #endif
 	}
 
 #ifdef AMD_STT_V20
@@ -379,7 +379,7 @@ void DelayTask10ms(void)
 void Hook_Timer10msEventB(void)		// [CHECKED]
 {
 #if (HP_4ZONE_PWRON_ANIMATION)
-	FourZoneLed_SpecialCtrl();
+	FourZoneLed_SpecialCtrlT10ms();
 #endif
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel2();
@@ -451,7 +451,7 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
 	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
 	if (SystemIsS0 && (LED_Init != Init_Done))
 	{
-		KB_BL_4ZoneAddrScan();
+		KB_BL_4ZoneAddrScanT50ms();
 	}
 
 #endif
@@ -513,18 +513,17 @@ void Hook_Timer100msEventA(void)	// [CHECKED]
  */
 void Hook_Timer100msEventB(void)		// [CHECKED]
 {
-#ifdef AMD_GPU_POWER_CONTROL
-	GPU_Power_Control();
-#endif
-#if (LIGHTING_CONTROL)
-
 	if (SystemIsS0)
 	{
-		KBLedDrvManager();
+#ifdef AMD_GPU_POWER_CONTROL
+		GPU_Power_Control();
+#endif
+#if (LIGHTING_CONTROL)
+		KBLedDrvManagerT100ms();
+#endif
 	}
 
-#endif
-	/* charger IC control */
+/* charger IC control */
 	ChargerMethod();
 	DelayTask100ms();
 #if (TYPEC_PD_SUPPORT)
