@@ -1358,8 +1358,18 @@ UINT8 TiPDGetPowerPath(UINT8 Port_Num)		// [CHECKED]
 	{
 		if (Port_Num == PD_Port1)
 		{
+#if (PD_ONE_CHIP_ONE_PORT)
 			/* check PP3switch status Bits(14:12) */
 			Temp_Status = (PD_I2C_Read_Buffer[1] & 0x70) >> 4;
+#else
+#ifdef TI_PD_PORT_ADDR_SWAP
+			/* check PP4switch status Bits(17:15) */
+			Temp_Status = ((PD_I2C_Read_Buffer[2] & 0x03) << 1) + ((PD_I2C_Read_Buffer[1] & 0x80) >> 7);
+#else
+			/* check PP3switch status Bits(14:12) */
+			Temp_Status = (PD_I2C_Read_Buffer[1] & 0x70) >> 4;
+#endif
+#endif
 		}
 		else if (Port_Num == PD_Port2)
 		{
@@ -1367,8 +1377,13 @@ UINT8 TiPDGetPowerPath(UINT8 Port_Num)		// [CHECKED]
 			/* check PP3switch status Bits(14:12) */
 			Temp_Status = (PD_I2C_Read_Buffer[1] & 0x70) >> 4;
 #else
+#ifdef TI_PD_PORT_ADDR_SWAP
+			/* check PP3switch status Bits(14:12) */
+			Temp_Status = (PD_I2C_Read_Buffer[1] & 0x70) >> 4;
+#else
 			/* check PP4switch status Bits(17:15) */
 			Temp_Status = ((PD_I2C_Read_Buffer[2] & 0x03) << 1) + ((PD_I2C_Read_Buffer[1] & 0x80) >> 7);
+#endif
 #endif
 		}
 
@@ -1569,18 +1584,28 @@ UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 	{
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 		PD_I2C_Write_Buffer[1] = 1;
+#if (PD_ONE_CHIP_ONE_PORT)
 		PD_I2C_Write_Buffer[2] = 0x02;		/* enable PP3 */
+#else
+#ifdef TI_PD_PORT_ADDR_SWAP
+		PD_I2C_Write_Buffer[2] = 0x03;		/* enable PP4 */
+#else
+		PD_I2C_Write_Buffer[2] = 0x02;		/* enable PP3 */
+#endif
+#endif
 	}
 	else if (Port_Num == PD_Port2)
 	{
-#if (PD_ONE_CHIP_ONE_PORT)
 		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
 		PD_I2C_Write_Buffer[1] = 1;
+#if (PD_ONE_CHIP_ONE_PORT)
 		PD_I2C_Write_Buffer[2] = 0x02;		/* enable PP3 */
 #else
-		PD_I2C_Write_Buffer[0] = TPS65988_REG_DATA1;
-		PD_I2C_Write_Buffer[1] = 1;
+#ifdef TI_PD_PORT_ADDR_SWAP
+		PD_I2C_Write_Buffer[2] = 0x02;		/* enable PP3 */
+#else
 		PD_I2C_Write_Buffer[2] = 0x03;		/* enable PP4 */
+#endif
 #endif
 	}
 

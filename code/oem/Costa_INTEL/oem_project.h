@@ -614,6 +614,9 @@
 	#define SUPPORT_TI_6699x			TRUE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
 	#define PD_MUX_ERROR_HANDLING 		FALSE
+	#if (PROJECT_PLATFORM == OB3_TWL)
+		#define TI_PD_PORT_ADDR_SWAP				/* Due to HW layout, the two PD ports need to be swapped */
+	#endif
 #elif (TYPEC_PD_TYPE & RTK_PD)
 	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
