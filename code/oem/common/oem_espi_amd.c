@@ -26,8 +26,8 @@
  * This function evaluates the current APU (Accelerated Processing Unit) Z-state and determines
  * if the SoC has entered a sleep state such as Z8 or Z9. It updates the system flags accordingly
  * and may trigger additional tasks when entering or exiting these states.
- * 
- * The function detect the APU enter/exit Z state from eSPI VW 33H (51) 
+ *
+ * The function detect the APU enter/exit Z state from eSPI VW 33H (51)
  *
  * @return UINT8 Returns TRUE if the SoC is in a Zx sleep state, FALSE otherwise.
  */

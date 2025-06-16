@@ -1,7 +1,7 @@
 /**
  * @file eRPMC.h
  * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
- * 
+ *
  * @brief OEM eRPMC (Embedded Root Power Management Controller) header file.
  *
  * This header file provides the interface definitions, data structures, and function

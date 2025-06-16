@@ -168,9 +168,9 @@ UINT8 Hook_ECAllowPowerDownMode(void)
  * This function updates the global variable `u8OEMDelay_PowerDownMode` with a new delay value,
  * calculated as twice the input parameter `xSec_delay` (i.e., each unit represents 0.5 seconds).
  * The update occurs only if the new delay is greater than the current value or if the new delay is zero.
- * 
- * u8OEMDelay_PowerDownMode : The time same as xSec_delay and the timebase is 500ms follow "ECPowerDownModeManager"  
- * 
+ *
+ * u8OEMDelay_PowerDownMode : The time same as xSec_delay and the timebase is 500ms follow "ECPowerDownModeManager"
+ *
  * @param xSec_delay The desired delay before power down, in seconds.
  */
 void Hook_OEMDelayPowerDownMode(UINT8 xSec_delay)
@@ -269,11 +269,11 @@ UINT8 KernelEnterPowerDownMode(void)
  * It first attempts to enter a kernel power-down mode. If a kernel event is pending,
  * it enables all interrupts and exits. Otherwise, it prepares for Deep Doze mode,
  * handles optional IR sensor and external timer features, and sets the current power-down mode.
- * 
+ *
  * The function checks for pending input buffer flags and handles PCI2 service requests if needed.
  * If the eSPI interface is supported, it checks the eSPI chip select pin status.
  * Otherwise, it repeatedly enters Deep Doze mode until a wake source is detected or host chip select flag is cleared.
- * 
+ *
  * Upon exiting Deep Doze mode, it restores the PLL control, calls exit routines, and re-enables external timer 2.
  * The EC power-down mode is then set back to normal.
  *
@@ -776,7 +776,7 @@ void ECPowerDownEnableExternalTimer3(void)
  * - OS in CS mode
  * - CPU in C10
  * - Peripheral in D3
- * 
+ *
  * @note This function relies on several global variables and macros for state management, hardware control,
  *       and platform-specific features.
  */
@@ -1162,7 +1162,7 @@ void service_CsSpecial1000ms()
  *
  * This function is intended to be called at a 1ms interval. It increments the 1ms timer counter,
  * manages power and system state, and triggers periodic service routines at 50ms, 500ms, and 1000ms intervals.
- * 
+ *
  * Main responsibilities:
  * - Increments and resets the 1ms timer counter (CsTimer1msCounter) every 10ms.
  * - Optionally monitors the LID_EC pin to disable hardware power button watchdog timer when the lid is closed.

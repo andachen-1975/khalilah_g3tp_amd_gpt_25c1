@@ -601,16 +601,16 @@ void DisablePowerButtonWakeEvent(void)
  * WU114,    BIT2,      WUEMR12,WUESR12,Reserved   , Int_WKO114, IER14, ISR14  		WUI66_GPE4  INT119
  */
 
- /**
- * @brief Enables the ACIN wake event and configures the wake-up edge detection.
- *
- * This function sets up the wake-up event for the ACIN (AC Input) signal by:
- * - Setting the corresponding bit in the wake-up event status register (WUESR12).
- * - Configuring the wake-up edge detection (falling edge) in the wake-up event mask register (WUEMR12)
- *   based on the current ACIN input state (Read_ACIN()).
- * - Assigning the interrupt service routine (ISR14) to handle the wake-up event (Int_WKO114).
- * - Enabling the interrupt in the interrupt enable register (IER14).
- */
+/**
+* @brief Enables the ACIN wake event and configures the wake-up edge detection.
+*
+* This function sets up the wake-up event for the ACIN (AC Input) signal by:
+* - Setting the corresponding bit in the wake-up event status register (WUESR12).
+* - Configuring the wake-up edge detection (falling edge) in the wake-up event mask register (WUEMR12)
+*   based on the current ACIN input state (Read_ACIN()).
+* - Assigning the interrupt service routine (ISR14) to handle the wake-up event (Int_WKO114).
+* - Enabling the interrupt in the interrupt enable register (IER14).
+*/
 void EnableACINWakeEvent(void)
 {
 	WUESR12 = BIT2;
@@ -648,7 +648,7 @@ void DisableACINWakeEvent(void)
 }
 
 /*
- * The functions to enable or disable wakeup from barrel adapter plug in / out 
+ * The functions to enable or disable wakeup from barrel adapter plug in / out
  * WU104,   BIT0,      	WUEMR11,	WUESR11,	Reserved,	Int_WKO104, 	IER13, 	ISR13,  WUI56_GPB5  (INT109)
  */
 
@@ -1085,12 +1085,12 @@ void ClearAllWUIStatus(void)
 
 /**
  * @brief Interrupt Service Routine for INT1_WKO20 wake-up event.
- * 
+ *
  * WU20,     BIT0,      WUEMR2, WUESR2, Reserved    ,Int_WKO20  , IER0, ISR0   		WUI0_GPD0   INT1
- * 
+ *
  * This ISR handles the INT1_WKO20 wake-up interrupt. It clears the corresponding interrupt enable and status bits.
  * If HP_CONNECTEDSTANDBY is defined, it clears the internal connected standby flag and sets the abnormal wake source event.
- * 
+ *
  * Conditional code for eSPI interface and non-virtual wire is present but currently disabled.
  *
  * @note This function is intended to be used as an interrupt handler.
@@ -1316,8 +1316,8 @@ void ISR_CODE_OEM Hook_IRQ_INT8_ADC(void)
 /**
  * @brief Interrupt Service Routine (ISR) hook for SMBus #1 interrupt (INT9).
  *
- * This function is intended to handle the SMBus #1 interrupt (INT9). 
- * It is defined as a hook and can be implemented to provide custom 
+ * This function is intended to handle the SMBus #1 interrupt (INT9).
+ * It is defined as a hook and can be implemented to provide custom
  * interrupt handling logic for SMBus #1 events.
  *
  * @note Currently, this function is empty and should be implemented as needed.
@@ -1373,7 +1373,7 @@ void ISR_CODE_OEM Hook_IRQ_INT12_WKO26(void)
  * - Clears the wakeup status for WU20 ~ WU27.
  * - Disables the INT13 interrupt.
  * - Clears the INT13 interrupt flag.
- * 
+ *
  * If HP_CONNECTEDSTANDBY is defined, and the LID is open, it clears the internal
  * connected standby flag and sets the wake source event for "any key".
  */
@@ -1399,7 +1399,7 @@ void ISR_CODE_OEM Hook_IRQ_INT13_WKINTC(void)
  * @brief Interrupt Service Routine for INT14 Power Switch (WKO25) event.
  *
  * /WU25,     BIT5,      WUEMR2, WUESR2, Reserved    ,Int_WKO25  , IER1, ISR1   	PWRSW_GPB3  INT14
- * 
+ *
  * This ISR handles the INT14 interrupt, which is triggered by the power switch (WU25).
  * It performs the following actions:
  * - Disables the INT14 power-switch interrupt by clearing the corresponding mask in IER1.
@@ -1458,7 +1458,7 @@ void ISR_CODE_OEM Hook_IRQ_INT16_SMBusC(void)
  * @brief Interrupt Service Routine for WKO24 wake-up event (INT17).
  *
  * WU24,     BIT4,      WUEMR2, WUESR2, Reserved    ,Int_WKO24  , IER2, ISR2   	WUI4_GPD2   INT17
- * 
+ *
  * This ISR handles the wake-up interrupt from WKO24 (Wake-Up Input 4).
  * When the LPCRST_WUI4_Support macro is enabled, it performs the following actions:
  *   - Disables the WU4 interrupt by clearing the corresponding bit in IER2.
@@ -1530,7 +1530,7 @@ void ISR_CODE_OEM Hook_IRQ_INT20_PS2Interrupt0(void)
  * @brief Interrupt Service Routine (ISR) for INT21 (WKO22) interrupt.
  *
  * WU22,     BIT2,      WUEMR2, WUESR2, Reserved    ,Int_WKO22  , IER2, ISR2   	WUI2_GPC4   INT21
- * 
+ *
  * This ISR handles the INT21 interrupt, which is associated with the WKO22 wakeup event.
  * It performs the following actions:
  *   - Clears the interrupt enable bit for INT21 in the IER2 register to enable further INT21 interrupts.
@@ -1698,7 +1698,7 @@ void ISR_CODE_OEM Hook_IRQ_INT31_WKO21(void)
  *
  * This function is intended to handle the interrupt triggered by GPINT0.
  * The implementation should contain the necessary logic to process the interrupt event.
- * 
+ *
  * @note This function is marked with ISR_CODE_OEM, which may specify special attributes
  *       for interrupt routines depending on the platform or project configuration.
  */
@@ -1738,7 +1738,7 @@ void ISR_CODE_OEM Hook_IRQ_INT34_GPINT2(void)
  *
  * This function is intended to handle the interrupt triggered by GPINT3 (INT35).
  * The implementation should contain the necessary logic to process the interrupt event.
- * 
+ *
  * @note This function is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT35_GPINT3(void)
@@ -1901,7 +1901,7 @@ void ISR_CODE_OEM Hook_IRQ_INT46_WKO56(void)
  *
  * This function serves as the interrupt handler for the IRQ_INT47_WKO57 interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT47_WKO57(void)
@@ -1927,7 +1927,7 @@ void ISR_CODE_OEM Hook_IRQ_INT48_WKO60(void)
  *
  * This function serves as the interrupt handler for the GPH1 (INT49/WKO61) interrupt.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * @note The function is currently empty and should be implemented as needed to handle
  *       the specific interrupt event.
  */
@@ -2007,7 +2007,7 @@ void ISR_CODE_OEM Hook_IRQ_INT54_WKO66(void)
  *
  * This function is intended to handle the interrupt triggered by GPF7 (INT55/WKO67).
  * The implementation should contain the necessary logic to process the interrupt event.
- * 
+ *
  * @note This function is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT55_WKO67(void)
@@ -2361,7 +2361,7 @@ void ISR_CODE_OEM Hook_IRQ_INT64_PMC2EXOBE(void)
  * @brief Interrupt Service Routine (ISR) for IRQ_INT65_PMC2EXIBF.
  *
  * This function is intended to handle the interrupt request (IRQ) number 65,
- * associated with the host send command/data (I/O 6Ch/68h) to EC event. 
+ * associated with the host send command/data (I/O 6Ch/68h) to EC event.
  * The function is currently empty and should be implemented to provide the required interrupt handling logic for this specific IRQ.
  *
  * @note The ISR_CODE_OEM macro is used for platform-specific ISR attributes or qualifiers.
@@ -2413,7 +2413,7 @@ void ISR_CODE_OEM Hook_IRQ_INT68_PMC4OBE(void)
  * @brief Interrupt Service Routine (ISR) for IRQ INT69 - PMC4IBF.
  *
  * This function is intended to handle the interrupt request (IRQ) associated with
- * INT69, which is related to the host send command/data to (I/O 78h/74h) EC 
+ * INT69, which is related to the host send command/data to (I/O 78h/74h) EC
  * (Peripheral Module Controller 4 Input Buffer Full).
  * The function is currently empty and should be implemented with the appropriate
  * interrupt handling logic as required by the application.
@@ -2431,7 +2431,7 @@ void ISR_CODE_OEM Hook_IRQ_INT69_PMC4IBF(void)
  * This function serves as a placeholder or "null" interrupt service routine (ISR)
  * for the IRQ INT70 interrupt vector. It is intended to be overridden by a
  * user-defined handler if specific processing is required for this interrupt.
- * 
+ *
  * @note This function currently does not perform any operations.
  */
 void ISR_CODE_OEM Hook_IRQ_INT70_Null(void)
@@ -2471,7 +2471,7 @@ void ISR_CODE_OEM Hook_IRQ_INT72_WKO70(void)
  * If HP_CONNECTEDSTANDBY is defined, it also manages host connected standby flags and sets the wake source event.
  *
  * WU71, 	BIT1,	   WUEMR7, WUESR7, Reserved    ,Int_WKO71	,IER9, ISR9 	WUI25_GPE1	INT73
- * 
+ *
  * Actions performed:
  * - Clears the interrupt enable bit for Int_WKO71 in IER9.
  * - Clears the interrupt status for Int_WKO71 in ISR9.
@@ -2516,7 +2516,7 @@ void ISR_CODE_OEM Hook_IRQ_INT74_WKO72(void)
  * connected standby flag and sets the abnormal wake source event.
  *
  * WU73,     BIT3,      WUEMR7, WUESR7, Reserved    ,Int_WKO73   ,IER9, ISR9   WUI27_GPE3  INT75
- * 
+ *
  * Actions performed:
  * - Disables further INT75_WKO73 interrupts by clearing its enable bit in IER9.
  * - Acknowledges the interrupt by writing to ISR9.
@@ -2554,7 +2554,7 @@ void ISR_CODE_OEM Hook_IRQ_INT76_WKO74(void)
  *
  * This function serves as the interrupt handler for the GPI5(INT77/WKO75) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT77_WKO75(void)
@@ -2674,7 +2674,7 @@ void ISR_CODE_OEM Hook_IRQ_INT84_KB_Valid(void)
  * @brief Interrupt Service Routine for IRQ INT85 (Wakeup 88).
  *
  * WU88,    BIT0,      	WUEMR9, 	WUESR9, 	Reserved,	Int_WKO88,		IER10,	ISR10,  WUI40_GPH4 	(INT85)
- * 
+ *
  * This ISR handles the interrupt triggered by the GPH4(INT85/WKO88) event.
  * It performs the following actions:
  * - Disables further interrupts for INT85 by clearing the corresponding mask in IER10.
@@ -2695,7 +2695,7 @@ void ISR_CODE_OEM Hook_IRQ_INT85_WKO88(void)
  *
  * This function is intended to handle the interrupt request (IRQ) associated with GPH5 (INT86/WKO89).
  * The implementation should contain the necessary logic to process the interrupt event.
- * 
+ *
  * @note This function is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT86_WKO89(void)
@@ -2707,7 +2707,7 @@ void ISR_CODE_OEM Hook_IRQ_INT86_WKO89(void)
  *
  * This function serves as the interrupt handler for the GPH6 (INT87/WKO90) interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT87_WKO90(void)
@@ -2719,7 +2719,7 @@ void ISR_CODE_OEM Hook_IRQ_INT87_WKO90(void)
  *
  * This function serves as the interrupt handler for the GPA3 (INT88/WKO80) interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT88_WKO80(void)
@@ -2731,7 +2731,7 @@ void ISR_CODE_OEM Hook_IRQ_INT88_WKO80(void)
  *
  * This function serves as the interrupt handler for the GPA4 (INT89/WKO81) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT89_WKO81(void)
@@ -2768,9 +2768,9 @@ void ISR_CODE_OEM Hook_IRQ_INT91_WKO83(void)
  * @brief Interrupt Service Routine for IRQ INT92 (WKO84).
  *
  * This ISR handles the interrupt triggered by the GPB2 (INT92/WKO84) wake-up event.
- * 
+ *
  * WU84,    BIT4,      	WUEMR8, 	WUESR8, 	Reserved,	Int_WKO84,		IER11,	ISR11,  WUI36_GPB2  (INT92)
- * 
+ *
  * It performs the following actions:
  * - Clears the interrupt enable mask for WKO84 in IER11.
  * - Acknowledges the interrupt by setting the corresponding bit in ISR11.
@@ -2808,7 +2808,7 @@ void ISR_CODE_OEM Hook_IRQ_INT93_WKO85(void)
  * @brief Interrupt Service Routine for INT94_WKO86 interrupt.
  *
  * WU86,    BIT6,      	WUEMR8, 	WUESR8, 	Reserved,	Int_WKO86,		IER11,	ISR11,  WUI38_GPC7  (INT94)
- * 
+ *
  * This ISR handles the GPC7 (INT94/WKO86) wake-up interrupt. It clears the interrupt enable
  * and status flags for the WKO86 interrupt. If HP_CONNECTEDSTANDBY is defined,
  * it resets the internal connected standby flag and sets the abnormal event wake source.
@@ -2833,7 +2833,7 @@ void ISR_CODE_OEM Hook_IRQ_INT94_WKO86(void)
  *
  * This function serves as the interrupt handler for the GPD7 (INT95/WKO87).
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT95_WKO87(void)
@@ -2858,7 +2858,7 @@ void ISR_CODE_OEM Hook_IRQ_INT96_WKO91(void)
  *
  * This function serves as the interrupt handler for the GPA1 (INT97/WKO92) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT97_WKO92(void)
@@ -2909,7 +2909,7 @@ void ISR_CODE_OEM Hook_IRQ_INT100_WKO95(void)
  *
  * This function serves as the interrupt handler for the GPF0 (INT101/WKO96) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT101_WKO96(void)
@@ -2981,7 +2981,7 @@ void ISR_CODE_OEM Hook_IRQ_INT105_WKO100(void)
  *   and sets the wake source event for IO extension interrupt.
  *
  * WU101,   BIT5,      	WUEMR10,	WUESR10,	Reserved,	Int_WKO101,		IER13,	ISR13,  WUI53_GPB0  (INT106)
- * 
+ *
  * This function is typically used to manage wake-up events and related power management logic.
  */
 void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
@@ -3007,7 +3007,7 @@ void ISR_CODE_OEM Hook_IRQ_INT106_WKO101(void)
  *   and sets the lid change event as a wake source.
  *
  * WU102,   BIT6,      	WUEMR10,	WUESR10,	Reserved,	Int_WKO102,		IER13,	ISR13,  WUI54_GPB1  (INT107)
- * 
+ *
  * @note The code within the HP_CONNECTEDSTANDBY block is always executed if the macro is defined,
  *       as the conditional is commented out.
  */
@@ -3045,8 +3045,8 @@ void ISR_CODE_OEM Hook_IRQ_INT108_WKO103(void)
  * it also clears the internal connected standby flag and sets the adapter change event
  * as a wake source.
  *
- * WU104,   BIT0,      	WUEMR11,	WUESR11,	Reserved,	Int_WKO104, 	IER13, 	ISR13,  WUI56_GPB5  (INT109) 
- * 
+ * WU104,   BIT0,      	WUEMR11,	WUESR11,	Reserved,	Int_WKO104, 	IER13, 	ISR13,  WUI56_GPB5  (INT109)
+ *
  * @note The behavior inside the HP_CONNECTEDSTANDBY block is always executed as the
  *       condition is commented out.
  */
@@ -3081,7 +3081,7 @@ void ISR_CODE_OEM Hook_IRQ_INT110_WKO105(void)
  *
  * This function serves as the interrupt handler for the INT111/WKO106 interrupt source.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT111_WKO106(void)
@@ -3150,7 +3150,7 @@ void ISR_CODE_OEM Hook_IRQ_INT115_WKO110(void)
  * event as the EC wake source.
  *
  * WU111,   BIT7,      	WUEMR11,	WUESR11,	Reserved,	Int_WKO111, 	IER14, 	ISR14,  WUI63_GPD4  (INT116)
- * 
+ *
  * @note The behavior of this ISR depends on the compile-time configuration macros:
  *       - PLTRST_WUI63_Support
  *       - HP_CONNECTEDSTANDBY
@@ -3210,7 +3210,7 @@ void ISR_CODE_OEM Hook_IRQ_INT118_WKO113(void)
  *   - Sets the AC change event in the EC connected standby wake source.
  *
  * WU114,    BIT2,      WUEMR12,WUESR12,Reserved   , Int_WKO114, IER14, ISR14  		WUI66_GPE4  INT119
- * 
+ *
  * This function is typically used to manage wake events and power state transitions
  * in systems supporting connected standby.
  */
@@ -3284,7 +3284,7 @@ void ISR_CODE_OEM Hook_IRQ_INT123_WKO118(void)
  *
  * This function serves as the interrupt handler for the GPI0 (INT124/WKO119) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT124_WKO119(void)
@@ -3323,7 +3323,7 @@ void ISR_CODE_OEM Hook_IRQ_INT126_WKO121(void)
  *
  * This function serves as the interrupt handler for the GPI3 (INT127/WKO122) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT127_WKO122(void)
@@ -3545,7 +3545,7 @@ void ISR_CODE_OEM Hook_IRQ_INT143_Null(void)
  *
  * This function serves as the interrupt handler for the INT144 WKO123 interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT144_WKO123(void)
@@ -3557,7 +3557,7 @@ void ISR_CODE_OEM Hook_IRQ_INT144_WKO123(void)
  *
  * This function serves as the interrupt handler for the INT145_WKO124 interrupt.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT145_WKO124(void)
@@ -3621,7 +3621,7 @@ void ISR_CODE_OEM Hook_IRQ_INT149_PMC5OBE(void)
  * @brief Interrupt Service Routine (ISR) hook for IRQ INT150 (PMC5IBF).
  *
  * This function is intended to handle the interrupt request for INT150,
- * which is associated with the host send command/data (I/O 7Ch/7Ah) to EC  
+ * which is associated with the host send command/data (I/O 7Ch/7Ah) to EC
  * (Power Management Controller 5 Input Buffer Full) event.
  * The function is currently empty and should be implemented with the required
  * interrupt handling logic as needed.
@@ -3851,7 +3851,7 @@ void ISR_CODE_OEM Hook_IRQ_INT175_ET4(void)
  *
  * This function serves as the interrupt handler for the GPM4 (INT176/WKO148) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt is triggered.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT176_WKO148(void)
@@ -3877,7 +3877,7 @@ void ISR_CODE_OEM Hook_IRQ_INT177_WKO149(void)
  *
  * This function serves as the interrupt handler for the GPM6 (INT178/WKO150) interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT178_WKO150(void)
@@ -3889,7 +3889,7 @@ void ISR_CODE_OEM Hook_IRQ_INT178_WKO150(void)
  *
  * This function is called when the IRQ INT179 (Wakeup Output 151) interrupt occurs.
  * It is intended to handle the interrupt event for WKO151.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT179_WKO151(void)
@@ -3980,7 +3980,7 @@ void ISR_CODE_OEM Hook_IRQ_INT185_USB_WDT(void)
  *
  * This function serves as the interrupt handler for the INT186_WKO152 interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT186_WKO152(void)
@@ -3992,7 +3992,7 @@ void ISR_CODE_OEM Hook_IRQ_INT186_WKO152(void)
  *
  * This function serves as the interrupt handler for the INT187_WKO153 interrupt.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT187_WKO153(void)
@@ -4004,7 +4004,7 @@ void ISR_CODE_OEM Hook_IRQ_INT187_WKO153(void)
  *
  * This function serves as the interrupt handler for the INT188 WKO154 interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * Note: The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT188_WKO154(void)
@@ -4016,7 +4016,7 @@ void ISR_CODE_OEM Hook_IRQ_INT188_WKO154(void)
  *
  * This function serves as the interrupt handler for the INT189 WKO155 interrupt source.
  * It is intended to be called automatically when the corresponding interrupt occurs.
- * 
+ *
  * @note The function body is currently empty and should be implemented as needed.
  */
 void ISR_CODE_OEM Hook_IRQ_INT189_WKO155(void)

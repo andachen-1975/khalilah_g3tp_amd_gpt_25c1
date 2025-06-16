@@ -28,7 +28,7 @@
  * This function configures the direction, interrupt source, interrupt compare,
  * and interrupt enable registers for the IO Extender device. It also sets the
  * initial output status of the GPIO pins based on the system power state.
- * 
+ *
  * GPIO Pin Mapping:
  *  - GP7: TS_RST#_EC        (OUTPUT, default=0)
  *  - GP6: TS_OFF#_EC        (OUTPUT, default=0)

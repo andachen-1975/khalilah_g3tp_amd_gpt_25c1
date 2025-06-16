@@ -1,7 +1,7 @@
 /**
  * @file
  * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
- * 
+ *
  * @brief
  * This file is part of the OEM eRPMC (Embedded Remote Power Management Controller) software package.
  * It contains proprietary source code and confidential information belonging to Quanta Computer Inc.
@@ -9,10 +9,10 @@
  * Use of this file is governed by the terms and conditions set forth in the applicable license agreement.
  *
  * @details
- * The code in this file implements core functionalities and interfaces for the eRPMC system, 
+ * The code in this file implements core functionalities and interfaces for the eRPMC system,
  * enabling remote power management and monitoring capabilities for OEM hardware platforms.
- * It is designed to ensure secure, reliable, and efficient control of power-related operations 
- * in embedded environments. All modifications or derivative works must retain this copyright 
+ * It is designed to ensure secure, reliable, and efficient control of power-related operations
+ * in embedded environments. All modifications or derivative works must retain this copyright
  * notice and comply with Quanta's licensing requirements.
  */
 

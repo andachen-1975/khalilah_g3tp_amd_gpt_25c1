@@ -605,7 +605,7 @@ void InitECExitFollowMode(void)
  *      2. If you don't understand the use of Hook_ECRetunrMainFuncKeepCondition function,
  *          don't change anything.
  *      3. Always at bank0 (0x9000)
- * 
+ *
  * @return BYTE Returns 0x01 if WinFlashMark is 0x33 or 0xDD, otherwise returns 0x00.
  */
 BYTE Hook_ECRetunrMainFuncKeepCondition(void)

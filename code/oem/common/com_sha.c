@@ -1,6 +1,6 @@
 /**
  * @copyright Copyright (c) Quanta Computer Inc.
- * 
+ *
  * @file
  * @brief OEM SHA function implementation for eRPMC in C.
  *

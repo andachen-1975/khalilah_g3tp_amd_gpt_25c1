@@ -1,7 +1,7 @@
 /**
  * @file
  * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
- * 
+ *
  * @brief
  * This header file defines the OEM eRPMC (Embedded Remote Power Management Controller) types
  * and related structures for use in Quanta's hardware platforms. The types declared herein

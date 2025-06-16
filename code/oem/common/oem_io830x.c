@@ -32,16 +32,16 @@
  * control and data registers. It configures the direction and pull settings for
  * multiple IO ports (A, B, C, D, E) depending on the hardware configuration.
  * The function uses the bRWSMBus function to communicate with the IO Extender over SMBus.
- * 
+ *
  * The initialization includes:
  * - Setting input mode and pull-down for port A (and B if USE_IT8300 is defined).
  * - Enabling extended access and configuration.
  * - Setting output mode for port C, D, and E as required.
  * - Initializing port data registers and backing up their values.
  * - Reading initial key states and updating status flags.
- * 
+ *
  * If any SMBus write operation fails, the function returns early.
- * 
+ *
  * @note Some register configurations and operations are conditional on the USE_IT8300 macro.
  * @note The function updates several global variables for backup and status.
  */

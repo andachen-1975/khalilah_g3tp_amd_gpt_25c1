@@ -7,7 +7,7 @@
  * This header file provides macro definitions for memory buffers, control and status registers,
  * and function prototypes related to HMAC and key management operations using the eRPMC hardware module.
  * The macros map to specific hardware addresses and control bits for managing eFuse, HMAC, AES, and root key operations.
- * 
+ *
  * Functions declared in this file allow for writing and loading root keys, updating HMAC keys, and performing HMAC operations
  * with selectable key sources and cryptographic modes. These are intended for secure key management and message authentication
  * in OEM firmware environments.

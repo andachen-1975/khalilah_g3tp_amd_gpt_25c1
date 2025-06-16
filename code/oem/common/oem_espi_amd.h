@@ -1,7 +1,7 @@
 /**
  * @file
  * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
- * 
+ *
  * @brief OEM eSPI AMD EC access header file.
  *
  * This header provides definitions and function prototypes for accessing the Embedded Controller (EC)

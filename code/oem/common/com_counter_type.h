@@ -1,7 +1,7 @@
 /**
  * @file
  * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
- * 
+ *
  * @brief
  * This header file defines the OEM counter types for eRPMC (Enhanced Remote Power Management Controller).
  * It provides enumerations, macros, and data structures necessary for tracking and managing various
