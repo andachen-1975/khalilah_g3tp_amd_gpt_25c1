@@ -1,11 +1,18 @@
-/*******************************************************************************
-* Copyright (C) 2016 ITE Tech. Inc. All rights reserved.
-* FileName: UCSI.C
-* Author  :
-* Version :
-* Date    :
-* Brief   :
-*******************************************************************************/
+/**
+ * @file oem_ucsi_rtk.c
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ * @brief Implementation of UCSI (USB Type-C Connector System Software Interface) functions
+ *        specific to Realtek (RTK) Power Delivery (PD) controllers.
+ *
+ * This file provides OEM-specific extensions and adaptations for the UCSI protocol,
+ * enabling communication and control of RTK PD hardware within the system.
+ * Functions in this file facilitate initialization, event handling, and command
+ * processing for USB Type-C ports managed by RTK PD controllers, ensuring compliance
+ * with UCSI specifications and seamless integration with the system firmware.
+ *
+ * @note This file is intended for use with Quanta OEM platforms utilizing RTK PD solutions.
+ */
+
 /* Include all header file */
 #include "..\include.h"
 #include "oem_include.h"
@@ -29,11 +36,7 @@ const BYTE  empty_ucsi_table[]=
 	0x00
 };
 
-
-
 #if ((UCSI_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-
-
 
 static BYTE ppm_get_portnum_on_vendor_pd(BYTE portnum_in_total_pd);
 
@@ -62,30 +65,28 @@ const sel_lpm_func  select_lpm_func[] =
 /*------------------------------------------------------------------------------
     OPM side
 ------------------------------------------------------------------------------*/
-
-/****************************************************************************
-#* WigglePin:                                                         *
-#*                                                                          *
-#***************************************************************************/
+/**
+ * @brief Toggles or manipulates a hardware pin based on the specified event type and event number.
+ *
+ * This function is likely used to signal or handle specific hardware events by interacting with
+ * the platform's debug and event systems.
+ *
+ * @param Event_type The type of event that triggers the pin wiggle.
+ * @param Event_No   The specific event number associated with the action.
+ */
 static void WigglePin(BYTE Event_type, BYTE Event_No)
 {
 	RTKPD_RamDebug(0x1F);
 	ECQEvent(Event_No,Event_type);
 }
 
-
-//******************************************************************************
-// Function name:
-//   ucsi_opm_set_alert()
-// Description:
-//   EC calls method to inform BIOS about completion of command
-// Arguments:
-//   n/a
-// Return Values:
-//   n/a
-// Note:
-//   n/a
-//******************************************************************************
+/**
+ * @brief Sets the UCSI OPM alert by checking the notification mask and triggering the appropriate pin.
+ *
+ * This function checks if the NT_CMD_COMPLETED bit is set in the notification mask (pPPM.u16NotifyMask).
+ * If set, it calls WigglePin() to signal a UCSI command completion event and resets the pPPM.q_ack_time to 0.
+ * This may be used to notify the system of command completion and manage timing for acknowledgments.
+ */
 static void ucsi_opm_set_alert(void)
 {
 	if (pPPM.u16NotifyMask & NT_CMD_COMPLETED)
@@ -222,12 +223,17 @@ static void ucsi_opm_set_alert(void)
 //}
 //#endif // } _SUPPORT_ALT_MODE_DETAILS_
 
-//******************************************************************************
-// PPM parameter
-//******************************************************************************
-//
-
-
+/*
+ * PPM parameter
+ */
+/**
+ * @brief Sets the state of the PPM (Platform Policy Manager) and resets related fields.
+ *
+ * This function updates the PPM state to the specified value and resets the command timeout,
+ * final state command, final state step, and delay fields to their initial values.
+ *
+ * @param s The new state to set for the PPM.
+ */
 void rtPPM_SET_STATE(BYTE s)
 {
 	pPPM.u32CmdTimeout = 0;
@@ -237,12 +243,28 @@ void rtPPM_SET_STATE(BYTE s)
 	pPPM.delay = 0;
 }
 
+/**
+ * @brief Sets the PPM (Platform Policy Manager) error information and updates the UCSI status.
+ *
+ * This function assigns the specified error code to the PPM's error information field,
+ * then calls rt_ucsi_update_status to notify the system of an error and command completion.
+ *
+ * @param e The error code to set in the PPM error information.
+ */
 void rtPPM_SET_ERROR(WORD e)
 {
 	pPPM.u16ErrorInfo = e;
 	rt_ucsi_update_status(0, (IDR_ERROR | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK);
 }
 
+/**
+ * @brief Sets the current command and updates the PPM state to process the command.
+ *
+ * This function assigns the specified command to the PPM's finish state command variable
+ * and sets the PPM state to indicate that a command is being processed.
+ *
+ * @param cmd The command to be set for processing.
+ */
 static void rtPPM_SET_CMD_TIMEOUT(BYTE cmd)
 {
 	// ucsi>>
@@ -252,11 +274,26 @@ static void rtPPM_SET_CMD_TIMEOUT(BYTE cmd)
 	// ucsi<<
 }
 
+/*
+ * PPM function
+ */
 
-//******************************************************************************
-// PPM function
-//******************************************************************************
-void RtkUcsiReset(void)
+/**
+ * @brief Resets the PPM (Platform Policy Manager) handle and restores certain state variables.
+ *
+ * This function saves the current Type-C port status and selected state variables,
+ * clears the PPM handle structure, and then restores the saved state if the previous
+ * state was processing an OEM command or reading an LPM event. It also restores the
+ * Type-C port status and UCSI data pointer.
+ *
+ * Steps:
+ * 1. Save current Type-C port status and relevant state variables.
+ * 2. Clear the PPM handle structure.
+ * 3. If the previous state was PPM_PROCESS_OEM_CMD or PPM_READ_LPM_EVENT,
+ *    restore the saved state variables.
+ * 4. Restore the Type-C port status and UCSI data pointer.
+ */
+ void RtkUcsiReset(void)
 {
 	typec_port_status_data uECevent_Port_tmp[PPM_NUM_CONNECTORS];	// we will save typec port status even running UcsiInit
 	P_UCSI_DATA p = pPPM.pUCSI;
@@ -282,6 +319,19 @@ void RtkUcsiReset(void)
 	pPPM.pUCSI = p;
 }
 
+/**
+ * @brief Updates the UCSI (USB Type-C Connector System Software Interface) status for a given port.
+ *
+ * This function sets the PPM (Platform Policy Manager) state, updates the CCI (Command Completion Indicator)
+ * fields, sets the data length (capped at UCSI_MAX_DATA_LENGTH), and triggers an alert.
+ * If an error is indicated in the CCI3 parameter, debug information is logged.
+ * Additionally, the connection number is reset based on the next state.
+ *
+ * @param portnum      The port number to update the status for.
+ * @param CCI3         The value to set for the third byte of the CCI.
+ * @param u8DataLen    The length of the data to be set (capped at UCSI_MAX_DATA_LENGTH).
+ * @param u8NextState  The next state to set for the PPM.
+ */
 void rt_ucsi_update_status(BYTE portnum, BYTE CCI3, BYTE u8DataLen, BYTE u8NextState)
 {
 	rtPPM_SET_STATE(u8NextState);
@@ -314,6 +364,14 @@ void rt_ucsi_update_status(BYTE portnum, BYTE CCI3, BYTE u8DataLen, BYTE u8NextS
 	// -EDWU20250120
 }
 
+/**
+ * @brief Checks if all UCSI notify event flags are empty for all connectors.
+ *
+ * Iterates through all connectors and checks the event flags in the pPPM.u16Event array.
+ * Returns TRUE if all event flags are zero (empty), otherwise returns FALSE if any event flag is set.
+ *
+ * @return TRUE if all notify event flags are empty, FALSE otherwise.
+ */
 static BYTE ucsi_check_notify_event_is_empty(void)
 {
 	BYTE i;
@@ -329,6 +387,18 @@ static BYTE ucsi_check_notify_event_is_empty(void)
 	return TRUE;
 }
 
+/**
+ * @brief Sends a port notification event for each connector with a pending event.
+ *
+ * This function iterates over all available connectors and checks if there is a pending event
+ * for each connector (indicated by pPPM.u16Event[i]). If the notification mask (pPPM.u16NotifyMask)
+ * includes NT_CMD_COMPLETED, it sets the CCI (Command Completion Indicator) field for the corresponding
+ * connector and triggers the event notification using WigglePin with the appropriate parameters.
+ * Additionally, it resets the acknowledgment timer (q_ack_time) for each notified connector.
+ *
+ * The function is intended to be used in the context of UCSI (USB Type-C Connector System Software Interface)
+ * event handling, ensuring that the host is notified of completed commands for each connector.
+ */
 static void ucsi_send_port_notify_event(void)
 {
 	BYTE i;
@@ -363,6 +433,17 @@ static void ucsi_send_port_notify_event(void)
 	//+ modify_ucsi_function<<
 }
 
+/**
+ * @brief Processes asynchronous UCSI (USB Type-C Connector System Software Interface) events.
+ *
+ * This function checks if there are any pending UCSI notification events.
+ * If events are present, it triggers the sending of a port notification event.
+ * The function contains commented-out sections indicating possible modifications
+ * for handling command timeouts, notification masks, and state transitions based
+ * on OEM PD service checks.
+ *
+ * Note: Some logic is currently commented out and may be subject to future changes.
+ */
 static void ucsi_process_async_event(void)
 {
 	if (!ucsi_check_notify_event_is_empty())		// not empty
@@ -397,6 +478,16 @@ static void ucsi_process_async_event(void)
 }
 
 // modify_ucsi>>
+/**
+ * @brief Processes UCSI read events and OEM commands.
+ *
+ * This function resets the connection number and sets the PPM state to
+ * PPM_READ_LPM_EVENT. There is commented-out code indicating a possible
+ * conditional state change based on OEM PD service checks, but currently,
+ * the function always sets the state to PPM_READ_LPM_EVENT.
+ *
+ * Note: The function is marked as static and is intended for internal use only.
+ */
 static void ucsi_process_read_event_and_oem_cmd(void)
 {
 	pPPM.con_num = 0;
@@ -414,9 +505,22 @@ static void ucsi_process_read_event_and_oem_cmd(void)
 }
 // modify_ucsi<<
 
-//******************************************************************************
-// UCSI command function
-//******************************************************************************
+/*
+ * UCSI command function
+ */
+/**
+ * @brief Resets the UCSI Platform Policy Manager (PPM) state.
+ *
+ * This function initializes the UCSI data structure and sets the PPM state to reset.
+ * It also outputs debug information to RAM for diagnostic purposes.
+ *
+ * Steps performed:
+ * - Initializes UCSI data via UcsiInit().
+ * - Sets the PPM state to PPM_RESET_STATE.
+ * - Logs debug information using RTKPD_RamDebug().
+ *
+ * Note: Some legacy or alternative code is commented out for reference.
+ */
 static void ucsi_ppm_reset(void)
 {
 	UcsiInit(UCSI_Data);
@@ -429,6 +533,15 @@ static void ucsi_ppm_reset(void)
 	// modify_ucsi<<
 }
 
+/**
+ * @brief Cancels the current UCSI command.
+ *
+ * This function resets the command number and updates the UCSI status to indicate
+ * that the cancel operation and command have been completed. It also sets the PPM
+ * to wait for command acknowledgment.
+ *
+ * @note The actual command cancellation logic is marked as TODO and may need to be implemented.
+ */
 static void ucsi_cancel(void)
 {
 	//TODO: cancel command
@@ -436,6 +549,13 @@ static void ucsi_cancel(void)
 	rt_ucsi_update_status(0, (IDR_CANCEL_COMPLETED | IDR_CMD_COMPLETED), 0, PPM_WAIT_CMD_ACK);
 }
 
+/**
+ * @brief Resets the UCSI connector if the connector number is valid.
+ *
+ * This function checks if the current connector number (pPPM.con_num) is less than the total
+ * number of connectors (PPM_NUM_CONNECTORS). If valid, it sets a command timeout for the
+ * connector reset command. Otherwise, it sets an error indicating a non-existent connector number.
+ */
 static void ucsi_connector_reset(void)
 {
 	if (pPPM.con_num < PPM_NUM_CONNECTORS)
@@ -448,6 +568,16 @@ static void ucsi_connector_reset(void)
 	}
 }
 
+/**
+ * @brief Acknowledges connector change and command completion interrupts.
+ *
+ * This static function is intended to handle the acknowledgment of connector change (bit 16)
+ * and command completed (bit 17) interrupts in the UCSI (USB Type-C Connector System Software Interface)
+ * context. The function may clear wait and error statuses based on the command specification bits.
+ * It also updates the UCSI status accordingly.
+ *
+ * Note: The implementation is currently commented out.
+ */
 static void ucsi_ack_cc_ci(void)
 {
 	// 		bit16: connector change ack. bit17: cmd completed ack.
@@ -466,6 +596,23 @@ static void ucsi_ack_cc_ci(void)
 	//		rt_ucsi_update_status(0,IDR_ACK_CMD,0,PPM_WAIT_ASYNC_EV_ACK);
 }
 
+/**
+ * @brief Sets the UCSI notification mask and handles notification event state.
+ *
+ * This function initializes the notification mask (`u16NotifyMask`) for the UCSI (USB Type-C Connector System Software Interface)
+ * by extracting the mask value from the UCSI control command specification. It applies several conditional masks based on
+ * compile-time feature support macros to disable notifications for unsupported features:
+ *   - Alternate Mode Details
+ *   - PDO (Power Data Object) Details
+ *   - External Supply Notification
+ *   - PD (Power Delivery) Reset Notification
+ *
+ * If any notifications remain enabled in the mask, the function sets the PPM (Platform Policy Manager) state to notify event.
+ * Otherwise, it reinitializes the UCSI data.
+ *
+ * @note Endianness of the notification mask extraction should be verified.
+ * @note The function assumes `pPPM` and related structures are properly initialized.
+ */
 static void ucsi_set_notification(void)
 {
 	pPPM.con_num = 0;
@@ -570,6 +717,26 @@ static void ucsi_get_capability(void)
 	//+ modify_ucsi_function<<
 }
 
+/**
+ * @brief Retrieves the connector capability for the current UCSI (USB Type-C Connector System Software Interface) context.
+ *
+ * This function determines the connector number from the UCSI control structure and checks if it is within the valid range.
+ * Depending on the build configuration, it either initiates a real command to the Realtek PD controller or simulates the
+ * connector capability response. If the connector number is invalid, an error is set.
+ *
+ * @note The behavior is controlled by the 'really_read_rtpd' preprocessor directive.
+ *       - If defined, the function interacts with the Realtek PD controller.
+ *       - If not defined, it simulates the connector capability response.
+ *
+ * Error handling:
+ *   - If the connector number is out of range, sets an error code ERR_NON_EXIST_CON_NUM.
+ *
+ * Simulated capabilities (when not reading from hardware) include:
+ *   - Alternate Mode support
+ *   - USB 3.0 and USB 2.0 support
+ *   - Dual Role Power (DRP), UFP only, DFP only
+ *   - Provider and Consumer roles
+ */
 static void ucsi_get_connector_capability(void)
 {
 	pPPM.con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -602,6 +769,19 @@ static void ucsi_get_connector_capability(void)
 	//+ modify_ucsi_function<<
 }
 
+/**
+ * @brief Sets the UOM (Unit of Measurement) for the UCSI (USB Type-C Connector System Software Interface).
+ *
+ * This function attempts to set the UOM for the current connector number in the PPM (Platform Policy Manager).
+ * The behavior depends on compile-time flags:
+ * - If `really_read_rtpd` is defined, or if `_rtSUPPORT_SET_UOM_` is enabled, the function checks if the
+ *   connector number (`pPPM.con_num`) is valid (less than `PPM_NUM_CONNECTORS`). If valid, it sets a command
+ *   timeout for the `CMD_SET_UOM` command. Otherwise, it sets an error for a non-existent connector number.
+ * - If neither flag is set, the function indicates that the command is not supported.
+ *
+ * Error handling and command execution are performed via the `rtPPM_SET_CMD_TIMEOUT`, `rtPPM_SET_ERROR`,
+ * and `rtPPM_CMD_NOT_SUPPORT` macros or functions.
+ */
 static void ucsi_set_uom(void)
 {
 #ifdef really_read_rtpd
@@ -633,6 +813,17 @@ static void ucsi_set_uom(void)
 #endif
 }
 
+/**
+ * @brief Sets the UOR (UCSI Operating Role) for the current connector.
+ *
+ * This function checks if the current connector number (pPPM.con_num) is valid.
+ * If it is less than the maximum number of connectors (PPM_NUM_CONNECTORS),
+ * it issues the SET_UOR command and sets a command timeout.
+ * Otherwise, it sets an error indicating a non-existent connector number.
+ *
+ * @note Assumes that pPPM, rtPPM_SET_CMD_TIMEOUT, CMD_SET_UOR,
+ *       rtPPM_SET_ERROR, and ERR_NON_EXIST_CON_NUM are defined elsewhere.
+ */
 static void ucsi_set_uor(void)
 {
 	if (pPPM.con_num < PPM_NUM_CONNECTORS)
@@ -646,6 +837,18 @@ static void ucsi_set_uor(void)
 	}
 }
 
+/**
+ * @brief Sets the Power Delivery Message (PDM) for the UCSI interface.
+ *
+ * This function attempts to set the PDM for the current connector number.
+ * - If the connector number (`pPPM.con_num`) is less than the total number of connectors (`PPM_NUM_CONNECTORS`),
+ *   it sets a command timeout for the `CMD_SET_PDM` command.
+ * - Otherwise, it sets an error indicating a non-existent connector number (`ERR_NON_EXIST_CON_NUM`).
+ * - If the feature `_rtSUPPORT_SET_PDM_` is not enabled, it calls `rtPPM_CMD_NOT_SUPPORT()` to indicate
+ *   that the command is not supported.
+ *
+ * The behavior is further controlled by the `really_read_rtpd` and `_rtSUPPORT_SET_PDM_` preprocessor macros.
+ */
 static void ucsi_set_pdm(void)
 {
 #ifdef really_read_rtpd
@@ -677,6 +880,18 @@ static void ucsi_set_pdm(void)
 #endif
 }
 
+/**
+ * @brief Sets the PDR (Power Delivery Revision) for the specified connector.
+ *
+ * This function extracts the connector number from the UCSI command specification,
+ * validates it against the maximum number of connectors, and sets the appropriate
+ * command timeout if valid. If the connector number is invalid, it sets an error.
+ *
+ * - Extracts connector number from pUCSI->stControl.pCmdSpec[0] (masked with 0x7F, then decremented by 1).
+ * - Checks if the connector number is within the allowed range (less than PPM_NUM_CONNECTORS).
+ * - If valid, initiates the SET_PDR command with a timeout.
+ * - If invalid, sets an error indicating a non-existent connector number.
+ */
 static void ucsi_set_pdr(void)
 {
 	pPPM.con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -692,6 +907,20 @@ static void ucsi_set_pdr(void)
 	}
 }
 
+/**
+ * @brief Handles the UCSI "Get Alternate Modes" command for a connector.
+ *
+ * This function processes the UCSI command to retrieve alternate modes for a specified connector.
+ * It extracts the connector number from the command specification, validates it, and either sets
+ * a command timeout for retrieving alternate modes or sets an error if the connector number is invalid.
+ * If alternate mode details are not supported or the function is not enabled, it indicates that the
+ * command is not supported.
+ *
+ * Conditional compilation is used to support different build configurations:
+ * - If `really_read_rtpd` is defined, the function executes the command logic.
+ * - If `_rtSUPPORT_ALT_MODE_DETAILS_` is defined, the function supports alternate mode details.
+ * - Otherwise, the function indicates the command is not supported.
+ */
 static void ucsi_get_alt_mode(void)
 {
 #ifdef really_read_rtpd
@@ -729,6 +958,18 @@ static void ucsi_get_alt_mode(void)
 #endif
 }
 
+/**
+ * @brief Handles the UCSI "Get CAM Supported" command for a specified connector.
+ *
+ * This function processes the UCSI command to retrieve the supported Cable Attach Modes (CAM)
+ * for a given connector. The connector number is extracted from the command specification,
+ * and the function checks if it is within the valid range. If valid, it sets a command timeout
+ * for the operation; otherwise, it sets an error indicating a non-existent connector number.
+ * If the feature is not supported, it marks the command as not supported.
+ *
+ * Conditional compilation is used to enable or disable the actual command handling based on
+ * the presence of `really_read_rtpd` or `_rtSUPPORT_ALT_MODE_DETAILS_` macros.
+ */
 static void ucsi_get_cam_supported(void)
 {
 #ifdef really_read_rtpd
@@ -764,6 +1005,28 @@ static void ucsi_get_cam_supported(void)
 #endif
 }
 
+/**
+ * @brief Handles the UCSI "Get Current CAM" command for the specified connector.
+ *
+ * This function processes the UCSI command to retrieve the current Cable Attach Mode (CAM)
+ * for a given connector. The connector number is extracted from the command specification.
+ * Depending on compile-time options and the validity of the connector number, the function
+ * either sets up the command for execution, reports an error, or indicates that the command
+ * is not supported.
+ *
+ * Conditional behavior:
+ * - If `really_read_rtpd` is defined, the function reads the connector number, checks its validity,
+ *   and sets a command timeout or error accordingly.
+ * - If `_rtSUPPORT_ALT_MODE_DETAILS_` is defined, similar logic is applied, with commented-out
+ *   code for handling alternate mode details.
+ * - If neither is defined, the function marks the command as not supported.
+ *
+ * Error handling:
+ * - If the connector number is invalid (greater than or equal to `PPM_NUM_CONNECTORS`), an error is set.
+ *
+ * Note: The actual retrieval of the current CAM and alternate mode details is dependent on
+ * compile-time configuration and may not be executed if certain macros are not defined.
+ */
 static void ucsi_get_current_cam(void)
 {
 #ifdef really_read_rtpd
@@ -816,6 +1079,20 @@ static void ucsi_get_current_cam(void)
 #endif
 }
 
+/**
+ * @brief Handles the UCSI "Set New CAM" command for a connector.
+ *
+ * This function processes the "Set New CAM" command received via UCSI (USB Type-C Connector System Software Interface).
+ * It extracts the connector number from the command specification and checks if it is within the valid range.
+ * If the connector number is valid, it sets a command timeout for the operation. Otherwise, it sets an error indicating
+ * a non-existent connector number. The behavior may vary depending on compile-time flags:
+ *   - If `really_read_rtpd` is defined, the connector number is read and validated.
+ *   - If `_rtSUPPORT_ALT_MODE_OVERRIDE_` is defined, alternative mode override logic can be enabled.
+ *   - If neither is defined, the command is marked as not supported.
+ *
+ * @note The function relies on several macros and global structures, such as `pPPM`, `rtPPM_SET_CMD_TIMEOUT`,
+ *       `rtPPM_SET_ERROR`, and `rtPPM_CMD_NOT_SUPPORT`.
+ */
 static void ucsi_set_new_cam(void)
 {
 #ifdef really_read_rtpd
@@ -864,6 +1141,17 @@ static void ucsi_set_new_cam(void)
 #endif
 }
 
+/**
+ * @brief Handles the retrieval of Power Data Objects (PDOs) for a UCSI connector.
+ *
+ * This function checks if the current connector number (`pPPM.con_num`) is valid.
+ * If valid, it sets a command timeout for the `CMD_GET_PDOS` command to initiate PDO retrieval.
+ * If the connector number is invalid, it sets an error code (`ERR_NON_EXIST_CON_NUM`).
+ * If PDO detail support is not enabled and the function is not configured to read real-time PDOs,
+ * it indicates that the command is not supported.
+ *
+ * The behavior is controlled by the `really_read_rtpd` and `_rtSUPPORT_PDO_DETAIL_` preprocessor macros.
+ */
 static void ucsi_get_pdo(void)
 {
 #ifdef really_read_rtpd
@@ -895,6 +1183,18 @@ static void ucsi_get_pdo(void)
 #endif
 }
 
+/**
+ * @brief Retrieves the cable property for the current connector.
+ *
+ * This function checks if the current connector number (pPPM.con_num) is valid.
+ * If valid, it sets a command timeout for the CMD_GET_CABLE_PROPERTY command.
+ * If the connector number is invalid, it sets an error (ERR_NON_EXIST_CON_NUM).
+ *
+ * The behavior depends on the compilation flags:
+ * - If 'really_read_rtpd' is defined, the function executes the command timeout or error logic.
+ * - If '_rtSUPPORT_CABLE_DETAILS_' is defined (and 'really_read_rtpd' is not), the same logic is executed.
+ * - If neither flag is defined, the function indicates that the command is not supported.
+ */
 static void ucsi_get_cable_property(void)
 {
 #ifdef really_read_rtpd
@@ -930,6 +1230,14 @@ static void ucsi_get_cable_property(void)
 #endif
 }
 
+/**
+ * @brief Retrieves the status of a specified connector.
+ *
+ * This function checks if the current connector number (`pPPM.con_num`) is less than the total
+ * number of connectors (`PPM_NUM_CONNECTORS`). If so, it sets a command timeout for the
+ * `CMD_GET_CONNECTOR_STATUS` command. Otherwise, it sets an error indicating a non-existent
+ * connector number (`ERR_NON_EXIST_CON_NUM`).
+ */
 static void ucsi_get_connector_status(void)
 {
 	if (pPPM.con_num < PPM_NUM_CONNECTORS)
@@ -942,6 +1250,13 @@ static void ucsi_get_connector_status(void)
 	}
 }
 
+/**
+ * @brief Retrieves the current UCSI error status.
+ *
+ * This function resets the connection number in the pPPM structure to zero
+ * and sets a command timeout for the CMD_GET_ERROR_STATUS command.
+ * It is typically used to query and handle error conditions in the UCSI interface.
+ */
 static void ucsi_get_error_status(void)
 {
 	pPPM.con_num = 0;
@@ -973,6 +1288,17 @@ static const FUNCT_PTR_V_V  pfnUCSIFunc[CMD_MAX_IDX] =
 	ucsi_get_error_status						// rt_lpm_get_error_status,			// CMD_GET_ERROR_STATUS			// 0x13 //R
 };
 
+/**
+ * @brief Parses and executes a UCSI command.
+ *
+ * This function processes the given UCSI command byte, validates it,
+ * and dispatches it to the appropriate handler function if the command
+ * is within the supported range. It also resets relevant control and
+ * status fields, clears message input buffers, and logs debug information.
+ * If the command is not recognized or supported, it triggers an error handler.
+ *
+ * @param u8Cmd The UCSI command byte to parse and execute.
+ */
 static void ucsi_command_parser(BYTE u8Cmd)
 {
 	// modify_ucsi>>
@@ -1004,6 +1330,14 @@ static void ucsi_command_parser(BYTE u8Cmd)
 //******************************************************************************
 // PPM state function
 //******************************************************************************
+/**
+ * @brief Handles the PPM idle state (state 0).
+ *
+ * This function checks the current UCSI command in the PPM control structure.
+ * If the command is either CMD_PPM_RESET or CMD_SET_NOTIFICATION_ENABLE,
+ * it invokes the UCSI command parser with the current command.
+ * Otherwise, it transitions the PPM state machine to the PPM_READ_LPM_EVENT state.
+ */
 static void ppm_state_idle_0(void)
 {
 	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET) || (pPPM.pUCSI->stControl.u8Cmd == CMD_SET_NOTIFICATION_ENABLE))
@@ -1016,6 +1350,24 @@ static void ppm_state_idle_0(void)
 	}
 }
 
+/**
+ * @brief Handles the PPM (Platform Policy Manager) idle state logic.
+ *
+ * This function manages the idle state of the PPM, processing UCSI commands and handling
+ * asynchronous events. It checks for specific commands (CMD_CANCEL, CMD_PPM_RESET) and
+ * processes them immediately. If no command is pending and the CCI (Command Completion Indicator)
+ * is clear, it either processes a new command or manages asynchronous event timing to avoid
+ * sending events too quickly. If the CCI is not clear, it increments a runtime counter and
+ * triggers alerts or reinitializes UCSI if timeouts occur. At the end of the function, it
+ * processes read events and OEM-specific commands.
+ *
+ * Key behaviors:
+ * - Immediate handling of cancel and reset commands.
+ * - Debouncing of asynchronous event notifications.
+ * - Timeout handling for command completion or connector state changes.
+ * - Reinitialization on hangup timeout.
+ * - Processing of read events and OEM commands.
+ */
 static void ppm_state_idle_1(void)
 {
 	if ((pPPM.pUCSI->stControl.u8Cmd == CMD_CANCEL) || (pPPM.pUCSI->stControl.u8Cmd == CMD_PPM_RESET))
@@ -1070,7 +1422,21 @@ static void ppm_state_idle_1(void)
 	// modify_ucsi<<
 }
 
-
+/**
+ * @brief Resets the PPM (Platform Policy Manager) state and handles connection counters.
+ *
+ * This function resets the PPM state by updating the connection number and total connection number.
+ * If the current connection number is less than the number of available low power mode functions,
+ * it sets a command timeout for the PPM reset command and increments the total connection number.
+ * Otherwise, it resets the connection counters, marks the reset as completed in the UCSI CCI register,
+ * and sets the PPM state to idle.
+ *
+ * Side effects:
+ * - Modifies pPPM.con_num and pPPM.totalconnum.
+ * - May increment pPPM.totalconnum.
+ * - Updates pPPM.pUCSI->unCCI.byte[3] to indicate reset completion.
+ * - Changes the PPM state via rtPPM_SET_STATE().
+ */
 static void ppm_reset_state(void)
 {
 	pPPM.con_num = pPPM.totalconnum;
@@ -1091,12 +1457,39 @@ static void ppm_reset_state(void)
 	}
 }
 
+/**
+ * @brief Handles the PPM (Platform Policy Manager) busy state.
+ *
+ * This function is intended to implement the logic required when the PPM
+ * enters a busy state during UCSI (USB Type-C Connector System Software Interface)
+ * operations. The implementation is currently pending (TODO).
+ *
+ * @note This function does not return a value.
+ */
 static void ppm_state_busy(void)
 {
 	//TODO
 	//return 0;
 }
 
+/**
+ * @brief Processes the current PPM (Platform Policy Manager) command state.
+ *
+ * This function handles the processing of PPM commands, including command timeout detection,
+ * error handling, and command execution. It checks for new commands, handles special commands
+ * such as CMD_CANCEL and CMD_PPM_RESET, and invokes the appropriate driver function for the
+ * current command and connection number. If the command processing takes too long, it sets
+ * an error state.
+ *
+ * Key operations:
+ * - Increments the command timeout counter.
+ * - Checks for command timeout and sets error if exceeded.
+ * - Handles new command interrupts for cancel and reset commands.
+ * - Calls the appropriate driver function based on the current command and connection number.
+ * - Updates debug information and command tracking variables.
+ *
+ * @note Assumes global structures and constants such as pPPM, select_lpm_func, and error codes are defined elsewhere.
+ */
 static void ppm_state_process_cmd(void)
 {
 	static BYTE ppm_cmd_dbg = 0xff;
@@ -1152,6 +1545,27 @@ static void ppm_state_process_cmd(void)
 	}
 }
 
+/**
+ * @brief Sets the notification event state for the PPM (Platform Policy Manager).
+ *
+ * This function manages the notification event state by updating the connection number
+ * and handling notification enable commands. It increments the total connection number
+ * if the current connection number is less than the number of available low power mode
+ * functions. If all connections have been processed, it checks the notification mask:
+ * - If notifications are enabled, it completes the command.
+ * - Otherwise, it reinitializes the UCSI (USB Type-C Connector System Software Interface) data.
+ *
+ * Globals used:
+ * - pPPM: Structure holding PPM state, including connection numbers and notification mask.
+ * - select_lpm_func: Array of low power mode functions.
+ * - sel_lpm_func: Type or array used for size calculation.
+ * - UCSI_Data: Data structure for UCSI initialization.
+ *
+ * Functions called:
+ * - rtPPM_SET_CMD_TIMEOUT(): Sets a timeout for the notification enable command.
+ * - rtPPM_CMD_COMPLETED(): Marks the command as completed.
+ * - UcsiInit(): Initializes UCSI data.
+ */
 static void ppm_state_set_notify_event(void)
 {
 	pPPM.con_num = pPPM.totalconnum;
@@ -1176,6 +1590,25 @@ static void ppm_state_set_notify_event(void)
 	}
 }
 
+/**
+ * @brief Handles the reading of LPM (Local Policy Manager) events for each port.
+ *
+ * This function iterates through a list of LPM event functions (`select_lpm_func`)
+ * and processes events for each port, incrementing the command timeout counter.
+ * For each port, it retrieves the port number and checks the event status using
+ * the corresponding function pointer. If the event reading is finished, it resets
+ * the command timeout, advances to the next port, and resets the finish state step.
+ *
+ * When all ports have been processed, it resets the port index and transitions
+ * the PPM state to process OEM commands.
+ *
+ * Globals:
+ * - pPPM: Structure holding the current PPM state, command timeout, and port index.
+ * - select_lpm_func: Array of structures containing port numbers and function pointers for event handling.
+ * - lpm_readevent_finish: Status value indicating event reading completion.
+ * - rtPPM_SET_STATE: Macro/function to set the PPM state.
+ * - PPM_PROCESS_OEM_CMD: State indicating OEM command processing.
+ */
 static void ppm_state_read_lpm_event(void)
 {
 	BYTE port_num_index;
@@ -1212,6 +1645,17 @@ static void ppm_state_read_lpm_event(void)
 	}
 }
 
+/**
+ * @brief Handles the PPM (Platform Policy Manager) state for waiting for command acknowledgment.
+ *
+ * This function increments the command timeout counter and checks the current command in the UCSI (USB Type-C Connector System Software Interface) control structure.
+ * - If the command is `CMD_ACK_CC_CI`, it resets relevant fields, clears the command, and sets up for the next command timeout.
+ * - If the command is `CMD_PPM_RESET` or `CMD_SET_NOTIFICATION_ENABLE`, it resets the timeout and invokes the command parser.
+ * - Periodically (based on `PPM_TIMEOUT_RESEND_EVENT`), if there is a pending alert (indicated by `unCCI.byte[3]`), it triggers an alert event.
+ * - If the command timeout exceeds `PPM_TIMEOUT_WAIT_CMD_ACK`, it reinitializes the UCSI data.
+ *
+ * This function is part of the UCSI command handling state machine and ensures proper command acknowledgment and timeout handling.
+ */
 static void ppm_state_wait_cmd_ack(void)
 {
 	pPPM.u32CmdTimeout++;
@@ -1314,6 +1758,15 @@ static void ppm_state_wait_cmd_ack(void)
 //	}
 // modify_ucsi_and_oem_process<<
 
+/**
+ * @brief Processes OEM-specific UCSI commands by invoking the OEM PD operation command center.
+ *
+ * This function serves as a wrapper to handle OEM (Original Equipment Manufacturer)
+ * specific UCSI (USB Type-C Connector System Software Interface) commands by calling
+ * the central function responsible for OEM PD (Power Delivery) operations.
+ *
+ * @note This function is intended for internal use within the OEM UCSI RTK implementation.
+ */
 static void ppm_state_process_oem_cmd(void)
 {
 	rt_Oem_Pd_OpCmdCenter();
@@ -1322,19 +1775,18 @@ static void ppm_state_process_oem_cmd(void)
 //******************************************************************************
 // External function
 //******************************************************************************
-
-//******************************************************************************
-// Function name:
-//   UcsiInit()
-// Description:
-//   UCSI initial function
-// Arguments:
-//   pBuffer: 48 Bytes UCSI shared memory address
-// Return Values:
-//   Size of UCSI data structure (48 Bytes)
-// Note:
-//   n/a
-//******************************************************************************
+/**
+ * @brief Initializes the UCSI (USB Type-C Connector System Software Interface) data structure.
+ *
+ * This function zeroes out the memory for the UCSI data structure pointed to by the provided buffer,
+ * sets the UCSI version, and performs a UCSI reset. It assigns the initialized structure to the global
+ * PPM (Platform Policy Manager) pointer.
+ *
+ * @param pBuffer Pointer to a buffer that will be used as the UCSI data structure.
+ *                The buffer must be large enough to hold a T_UCSI_DATA structure. (48 Bytes)
+ *
+ * @note If pBuffer is NULL, the function does nothing.
+ */
 void RtkUcsiInit(UINT8 *pBuffer)
 {
 	if (pBuffer)
@@ -1347,19 +1799,29 @@ void RtkUcsiInit(UINT8 *pBuffer)
 	}
 }
 
-//******************************************************************************
-// Function name:
-//   UcsiRun()
-// Description:
-//   PPM state machine
-// Arguments:
-//   n/a
-// Return Values:
-//   0: no alert to OPM, other: set alert to OPM
-// Note:
-//   n/a
-//******************************************************************************
-void RtkUcsiRun(void)
+/**
+ * @brief Executes periodic 1ms tasks for the RTK UCSI (USB Type-C Connector System Software Interface) state machine.
+ *
+ * This function is intended to be called every 1ms. It manages the state transitions and operations
+ * of the UCSI protocol for one or more PD (Power Delivery) ports. The function performs the following:
+ *   - Checks if the PD service should be stopped for each port and returns early if so.
+ *   - Handles a power-on delay countdown, if active.
+ *   - Executes the appropriate state handler based on the current PPM (Platform Policy Manager) state.
+ *
+ * State handlers include:
+ *   - Idle states (PPM_IDLE_0, PPM_IDLE_1)
+ *   - Reset state (PPM_RESET_STATE)
+ *   - Busy state (PPM_BUSY)
+ *   - Command processing (PPM_PROCESS_CMD)
+ *   - Notification event setting (PPM_SET_NOTIFY_EVENT)
+ *   - LPM event reading (PPM_READ_LPM_EVENT)
+ *   - Command acknowledgment waiting (PPM_WAIT_CMD_ACK)
+ *   - OEM command processing (PPM_PROCESS_OEM_CMD)
+ *
+ * @note This function assumes that global structures such as `asPDDataS` and `pPPM` are properly initialized.
+ * @note The function supports multiple PD ports if `PD_PortAll > 1`.
+ */
+void RtkUcsiRunT1ms(void)
 {
 	if (IS_MASK_SET(asPDDataS[0].Status0,PdStopService))
 	{
@@ -1380,14 +1842,6 @@ void RtkUcsiRun(void)
 		pPPM.power_on_delay--;
 		return;
 	}
-
-	//pPPM.pd_1ms_cnt ++;
-
-	//if (pPPM.pd_1ms_cnt>=10)
-	//{
-	//	pPPM.pd_1ms_cnt = 0;
-	//	rt_Oem_Pd_OpCmddelay();
-	//}
 
 	if (pPPM.u8State < PPM_STATE_MAX)
 	{
@@ -1430,6 +1884,15 @@ void RtkUcsiRun(void)
 	}
 }
 
+/**
+ * @brief Retrieves the vendor-specific port number for a given total PD port index.
+ *
+ * This function accesses the select_lpm_func array using the provided
+ * portnum_in_total_pd index and returns the corresponding portnum_on_vendor_pd value.
+ *
+ * @param portnum_in_total_pd The index of the port in the total PD port list.
+ * @return BYTE The vendor-specific port number associated with the given index.
+ */
 static BYTE ppm_get_portnum_on_vendor_pd(BYTE portnum_in_total_pd)
 {
 	return select_lpm_func[portnum_in_total_pd].portnum_on_vendor_pd;

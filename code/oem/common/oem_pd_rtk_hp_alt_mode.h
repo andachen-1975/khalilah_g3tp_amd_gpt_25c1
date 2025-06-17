@@ -13,7 +13,7 @@
 #define OEM_PD_RTK_HP_ALT_MODE_H
 
 #if ((TYPEC_PD_TYPE & RTK_PD) && HP_ALT_MODE_SUPPORT)
-	extern void RtkPDHPAltModeHandler(UINT8 port);
+	extern void RtkPDHPAltModeHandlerT100ms(UINT8 port);
 	extern void UsbcHpAltSetModeEnter(UINT8 port);
 	extern void UsbcHpAltSetModeExit(UINT8 port);
 	extern void PD_Proc_VDMMsgReceive(UINT8 port, UINT8 vdm_msg_len, UINT8 *vdm_msg);

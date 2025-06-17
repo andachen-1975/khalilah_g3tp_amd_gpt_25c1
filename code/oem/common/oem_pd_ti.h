@@ -192,7 +192,7 @@ extern void Hook_CheckActivePDO(void);
 extern void Oem_Pd_SetPortLimit(UINT8 port);
 extern UINT8 is_ti_pd_process(UINT8 portID);
 
-extern void Oem_Pd_OpCmdCenter(void);
+extern void Oem_Pd_OpCmdCenterT5ms(void);
 extern void Oem_Pd_InterruptService(void);
 extern void Oem_Pd_Init(void);
 extern void Oem_Pd_WdtMonitor(void);
@@ -225,7 +225,7 @@ extern UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd);
 extern BYTE Wait_4CC_CMD_ret(BYTE Port);
 extern BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum);
 extern void PD_PatchLoadCode(UINT8 port); // TYPEC_PD_ROMLESS
-extern void TiSetPDAltModeHighResolutionMode(void);
+extern void TiSetPDAltModeHighResolutionModeT500ms(void);
 extern void TiSetSystemStatusToPD(void);
 
 extern void Ti_Port_Reconnect(BYTE Port);

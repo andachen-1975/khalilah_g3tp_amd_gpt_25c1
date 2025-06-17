@@ -3166,7 +3166,6 @@ void Hook_68_PDHiResMode(void)
 
 	case TI_PD:
 		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
-		//TiSetPDAltModeHighResolutionMode();
 		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)

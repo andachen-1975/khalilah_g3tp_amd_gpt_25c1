@@ -434,30 +434,6 @@ typedef struct IFX_BYTE_CMD
 
 #define HP_ALT_CCG_BUFFERLEN			(4+4+20)		// HEADER + SUBHEADER + VDO_MAX*4
 
-
-
-
-
-
-
-//extern BYTE PD_VDMCtrl_Px(BYTE port_num, BYTE PackageType, BYTE Lenght);
-//extern void UsbcHpAltSetModeEnter(UINT8 port);
-//extern void UsbcHpAltSetModeExit(UINT8 port);
-//extern void HpAltHandleModeEntry(UINT8 port);
-//extern void HpAltHandleModeExit(UINT8 port);
-//extern void HpAltSendDiscoverModeVdm(UINT8 port);
-//extern void HPAltSetConfig(UINT8 port);
-//extern BYTE PD_HPAlt_GetVWire(UINT8 port);
-//extern BYTE PD_HPAlt_SetVWire(UINT8 port , UINT8 OPCode , UINT8 INDEX , UINT8 DATA0, UINT8 DATA1);
-//extern void PD_HPAlt_SyncLedStatus(BYTE port);
-//extern void PD_HPAlt_SetPwrBtnEnable(UINT8 port);
-//extern void PD_HPAlt_ChkVWMsg(BYTE port);
-//extern void IfxPDHPALTModeHandler(BYTE port);
-//extern void PD_Proc_VDMMsgReceive(BYTE port, BYTE MsgLen);
-//extern void UsbcHpAltSetModeEnter(UINT8 port);
-//extern void IfxSetPDAltModeHighResolutionMode(void);
-//extern BYTE PD_Get_DeviceInfo(WORD WCMD, BYTE RLen, XBYTE *bVarRd);
-
 extern void PD_InfoPowerState_S0(void);
 extern void PD_InfoPowerState_S3(void);
 extern void PD_InfoPowerState_S5(void);
@@ -470,7 +446,7 @@ extern BYTE IfxPDGetPowerPath(BYTE Port_Num);
 extern BYTE IfxPDSetPowerDisable(BYTE Port_Num);
 extern BYTE IfxPDSetPowerEnable(BYTE Port_Num);
 //extern BYTE PD_PowerPathCtrl(BYTE port_num, BYTE onoff);
-extern void IfxPDHPALTModeHandler(BYTE port);
+extern void IfxPDHPALTModeHandlerT100ms(BYTE port);
 
 
 extern void IfxT1msTask(void);

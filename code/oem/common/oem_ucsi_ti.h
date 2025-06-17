@@ -316,7 +316,7 @@ extern void lpm_get_current_cam(void);
 extern UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule);
 
 extern void  TiUcsiInit(UINT8 *pBuffer);
-extern void  TiUcsiRun(void);
+extern void  TiUcsiRunT10ms(void);
 extern void  TiUcsiReset(void);
 extern void  ucsi_update_status(UINT8 portnum, UINT8 CCI3, UINT8 u8DataLen, UINT8 u8NextState);
 

@@ -25,13 +25,13 @@
 	#endif
 
 	#if (HP_ALT_MODE_SUPPORT)
-		extern void PD_HPAltModeHandler(UINT8 port);
+		extern void PDHPAltModeHandlerT100ms(UINT8 port);
 	#endif
 
 	#if (UCSI_SUPPORT)
 		extern void UcsiReset(void);
 		extern UINT8 UcsiInit(UINT8 *pBuffer);
-		extern void UcsiRun(void);
+		extern void UcsiRunT10ms(void);
 	#endif
 
 	extern void oem_pd_1ms(void);

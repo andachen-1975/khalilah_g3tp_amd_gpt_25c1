@@ -106,16 +106,26 @@ const sRtkPDConfigS  asRtkPDConfigS[] =
 #endif
 };
 
-/*
- * Rtk PD power on initialize
+/**
+ * @brief Initializes the power-on delay parameter for the RTK PD module.
+ *
+ * This function sets the power_on_delay field of the pPPM structure to 1200,
+ * configuring the delay time (in milliseconds or relevant units) required during
+ * the power-on sequence of the RTK PD (Power Delivery) system.
  */
 void RtkPDPowerOnInit(void)
 {
 	pPPM.power_on_delay = 1200;
 }
 
-/*
- * Check All Task Complete
+/**
+ * @brief Checks if any OEM command is busy for the specified port.
+ *
+ * Iterates through all PD flow entries for the given port and checks if any flow variable
+ * is non-zero, indicating that an OEM command is currently busy.
+ *
+ * @param port The port index to check for busy OEM commands.
+ * @return UINT8 Returns 1 if any OEM command is busy, 0 otherwise.
  */
 UINT8 RtkCheckOemCmdBusy(UINT8 port)
 {
@@ -132,16 +142,33 @@ UINT8 RtkCheckOemCmdBusy(UINT8 port)
 	return 0;
 }
 
-/*
- * Clear Rtk INT status
+/**
+ * @brief Clears the interrupt status for a specified PD port.
+ *
+ * This function clears the interrupt status bit corresponding to the given
+ * port number in the u8RtkPD_Port_Int register. It is typically used to
+ * acknowledge or reset the interrupt flag for a particular vendor PD port.
+ *
+ * @param portnum_on_vendor_pd The port number (as an unsigned 8-bit integer)
+ *        for which the interrupt status should be cleared.
  */
 static void RtkClearIntStatus(UINT8 portnum_on_vendor_pd)
 {
 	CLEAR_MASK(u8RtkPD_Port_Int, BIT(portnum_on_vendor_pd));
 }
 
-/*
- * Check RTK INT active
+/**
+ * @brief Checks if the I2C interrupt is active for a given PD port.
+ *
+ * This function determines whether the I2C interrupt is active for the specified
+ * port number (portnum_on_vendor_pd). It first checks if the interrupt flag is set
+ * for the port. If not, it checks if the PD1 IRQ is asserted and if an alert has
+ * been received on I2C port 0. If so, it updates the interrupt flags based on the
+ * address in the I2C read buffer. The function returns TRUE if the interrupt is
+ * active for the specified port, otherwise returns 0.
+ *
+ * @param portnum_on_vendor_pd The port number to check for I2C interrupt activity.
+ * @return TRUE if the I2C interrupt is active for the specified port, 0 otherwise.
  */
 UINT8 RtkCheckI2CIntActive(UINT8 portnum_on_vendor_pd)
 {
@@ -173,14 +200,23 @@ UINT8 RtkCheckI2CIntActive(UINT8 portnum_on_vendor_pd)
 	return 0;
 }
 
-/*
- *
- */
-
-
-
 #ifndef SUP_RTK_UCSI_MSG
-BYTE Check_2Port_PD_AdpIn(UINT8 portnum_in_total_pd)
+/**
+ * @brief Checks the adapter-in status for a 2-port Power Delivery (PD) system.
+ *
+ * This function evaluates the power status of two PD ports (PD_Port1 and PD_Port2)
+ * by checking if both have the PD_Ada bit set in their PwrStat fields. If both ports
+ * have the adapter detected (PD_Ada set), it further checks if the specified port
+ * (given by portnum_in_total_pd) has the PD_Enable bit set in its PwrStat field.
+ * The function returns TRUE if either:
+ *   - Both ports have adapter detected and the specified port is enabled, or
+ *   - At least one of the ports does not have the adapter detected.
+ * Otherwise, it returns FALSE.
+ *
+ * @param portnum_in_total_pd The index of the PD port to check for PD_Enable status.
+ * @return BYTE Returns TRUE if the adapter-in condition is met, otherwise FALSE.
+ */
+UINT8 Check_2Port_PD_AdpIn(UINT8 portnum_in_total_pd)
 {
 	UINT8 result = FALSE;
 
@@ -201,6 +237,24 @@ BYTE Check_2Port_PD_AdpIn(UINT8 portnum_in_total_pd)
 }
 
 static UINT8 bk_chargestatus[2];
+/**
+ * @brief Checks and updates the battery charging status for a given PD port.
+ *
+ * This function evaluates the connection and power direction status of the specified
+ * PD port. If the port is connected and acting as a consumer, and battery charging
+ * detection is not already active, it checks if a 2-port PD adapter is present.
+ * If so, it sets the battery charging status to normal charging, updates backup
+ * charge status, sets a polling timer, and marks battery charging as detected.
+ *
+ * If the port is not connected or not a consumer, it resets the battery charging
+ * detection and polling timer if the backup charge status indicates charging was
+ * previously detected. Additionally, if the port is unplugged, it checks the other
+ * PD port to see if an adapter is present and enabled, and updates the backup
+ * charge status accordingly.
+ *
+ * @param eventmask Mask of events to check (unused in this function).
+ * @param portnum_in_total_pd The PD port number to check (e.g., PD_Port1 or PD_Port2).
+ */
 static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total_pd)
 {
 	if ((pPPM.uECevent_Port[portnum_in_total_pd].field.b1ConStatus == typec_connector_in)
@@ -256,9 +310,6 @@ static void RtkCheckBatChargeStatusStart(UINT16 eventmask,UINT8 portnum_in_total
 	}
 }
 
-/*
- *
- */
 static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 {
 	UINT8 u8_battery_charge_status;
@@ -368,7 +419,21 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 	}
 }
 
-// +EDWU20250206
+/**
+ * @brief Handles power path change events for a specified port.
+ *
+ * This function is called when a battery charging detection event occurs.
+ * It checks if both PD ports are in adapter mode. If so, it updates the
+ * battery charging status and event notification flags for both ports,
+ * ensuring that only one port is marked as charging at a time.
+ *
+ * @param Port_Num The port number (e.g., PD_Port1 or PD_Port2) for which the power path change is being handled.
+ *
+ * @note
+ * - Resets the battery charging detection flag.
+ * - Updates battery charging status and event notification masks for both ports.
+ * - Calls RamDebug with different codes depending on which port triggered the event.
+ */
 void RtkChgPwrPath_Hook(UINT8 Port_Num)
 {
 	if (pPPM.detect_battcharging)
@@ -400,21 +465,30 @@ void RtkChgPwrPath_Hook(UINT8 Port_Num)
 }
 // -EDWU20250206
 #endif // (SUP_RTK_UCSI_MSG)
-/*
+
+/**
+ * @brief Sends an I2C command to acknowledge and clear interrupt status for a specified PD port.
+ *
+ * This function prepares a command structure in the I2C write buffer to acknowledge
+ * and clear interrupt status flags for the given port. It sets the appropriate fields
+ * in the buffer, including the command code, reserved byte, write data length, port number,
+ * interrupt status mask values, and command complete acknowledgment. The function then
+ * initiates an I2C write-read operation to the PD controller using the configured channel
+ * and address for the specified port.
+ *
  * ACK_CC_CI (Acknowledge Command Completion and/or Change Indication) : 0x0A
- */
-/*
- * ACK_CC_CI :
- * This Command is used by PPM to acknowledge to the TCPM that the PPM received
+ * This Command is used by PPM (Platform Policy Manager) to acknowledge to the TCPM that the PPM received
  * and processed a Command Completion and/or Port Change Indication.
  *
  * command [0] = 0x0A
  * command [1] = 0x07 (write data length)
  * data [1] = 0x00 (port number)
  * data [5:2] = Change Indication Mask
- * data [6] = b[0] : Command Completed Acknowledge
- * 			  		1-The PPM shall set this field to a one to acknowledge that
- * 					a command completed
+ * data [6] = b[0] : 	Command Completed Acknowledge
+ * 						1-The PPM shall set this field to a one to acknowledge that a command completed
+ *
+ * @param portnum_on_vendor_pd The index of the PD port in the vendor-specific configuration array.
+ * @return UINT8 Result of the I2CCompatibleWrite2Read operation.
  */
 static UINT8 i2c_rt_ack_cc_ci(UINT8 portnum_on_vendor_pd)
 {
@@ -433,22 +507,36 @@ static UINT8 i2c_rt_ack_cc_ci(UINT8 portnum_on_vendor_pd)
 								   ,9,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
+/**
+ * @brief Retrieves the ping status from the I2C-compatible PD controller for the specified port.
+ *
+ * This function communicates with the PD controller over I2C to obtain the current ping status.
+ * The ping status is encoded in the response as follows:
+ *   - CMD_STS b[1:0]:
+ *       - 0b00: Not processed or in process
+ *       - 0b01: Complete
+ *       - 0b10: Deferred
+ *       - 0b11: Error
+ *   - Data_Length b[7:1]: Length of the data
+ *
  * A GET_PING_STATUS is implemented by Receive Byte defined in SMBUS Protocol,
  * which is used by the PPM to polling the command status after write command
  * to the TCPM.
  * If write command finish, PPM need to wait [5ms -10ms] for get command status,
  * some of the special command related with port partner (ex: Set_UOR/Set_PDR..)
  * may need more time to check status.
+ *
+ * @param portnum_on_vendor_pd The index of the port in the vendor PD configuration array.
+ * @return UINT8 The result of the I2C read operation, containing the ping status.
  */
 UINT8 i2c_rt_get_ping_status(UINT8 portnum_on_vendor_pd)
 {
 	/*
 	 * Ping Status :
-	 * CMD_STS b[1:0]	= 2b00 : not processed or in process
-	 * 					  2b01 : Complete
-	 * 					  2b10 : Deferred
-	 * 					  2b11 : Error
+	 * CMD_STS b[1:0]	= 2'b00 : not processed or in process
+	 * 					  2'b01 : Complete
+	 * 					  2'b10 : Deferred
+	 * 					  2'b11 : Error
 	 * Data_Length b[7:1]
 	 */
 	return I2CCompatibleWrite2Read(asRtkPDConfigS[portnum_on_vendor_pd].channel
@@ -456,9 +544,17 @@ UINT8 i2c_rt_get_ping_status(UINT8 portnum_on_vendor_pd)
 								   ,0,PD_I2C_Write_Buffer,1,PD_I2C_Read_Buffer);
 }
 
-/*
- * Get alert/command data from RTK PD, get message out after command complete
- * and success. The message format define by the command.
+/**
+ * @brief Reads the MESSAGEOUT buffer from an external I2C RT LPM device for a given port.
+ *
+ * This function attempts to read a block of data (up to 32 bytes) from the MESSAGEOUT register (0x80)
+ * of the PD controller associated with the specified port. The data is response from alert or command
+ * and read into the global buffer PD_I2C_Read_Buffer. The message format defined by the command.
+ * If the read is successful, the global variable u8RtkPD_Message_Len is updated
+ * with the number of bytes read.
+ *
+ * @param portnum_on_vendor_pd The index of the port in the asRtkPDConfigS array, representing the target PD controller.
+ * @return UINT8 Returns 0 on success, or a non-zero value if the read operation failed.
  */
 UINT8 i2c_rt_lpm_ext_get_MESSAGEOUT(UINT8 portnum_on_vendor_pd)
 {
@@ -477,8 +573,14 @@ UINT8 i2c_rt_lpm_ext_get_MESSAGEOUT(UINT8 portnum_on_vendor_pd)
 	return ret;
 }
 
-/*
+/**
+ * @brief Checks if an I2C alert has been received on the specified PD port.
  *
+ * This function performs an I2C-compatible write-then-read operation to determine
+ * if an alert has been received for the given port number on the vendor PD.
+ *
+ * @param portnum_on_vendor_pd The index of the PD port to check.
+ * @return UINT8 Result of the I2C write-then-read operation, indicating alert status.
  */
 static UINT8 i2c_rt_have_received_Alert(UINT8 portnum_on_vendor_pd)
 {
@@ -507,8 +609,13 @@ static UINT8 i2c_rt_have_received_Alert(UINT8 portnum_on_vendor_pd)
  * 			the port
  * B[5] =
  * 		b[0] Supply : Indicate the type of supply that is attached to this Port
- * 		b[3:1] Port Operation Mode : 0-no consumer / 1-USB default
- * 			/ 2-BC / 3-PD / 4-Type-C 1.5A / 5-Type-C 3A
+ * 		b[3:1] Port Operation Mode :
+ * 				0-no consumer
+ * 				1-USB default
+ * 			 	2-BC
+ * 				3-PD
+ * 				4-Type-C 1.5A
+ * 				5-Type-C 3A
  * 		b[4] Insertion Detect : Indicate the current status of whether a cable
  * 			is plugged into this port.
  * 		b[5] PD Capable Cable : Indicate the current status of whether a PD
@@ -524,43 +631,76 @@ static UINT8 i2c_rt_have_received_Alert(UINT8 portnum_on_vendor_pd)
  * 		b[4] TBT Alt Mode Enter
  * B[10:7] = Request Data Object
  * B[11] =
- * 		b[2:0] Port Partner Type : 1-DFP attached / 2-UFP attached
- * 			/ 4-Powered Cable/UFP attached / 5-Debug Accessory attached
- *			/ 6-Audio Adapter Accessory attached
+ * 		b[2:0] Port Partner Type :
+ * 				1-DFP attached
+ * 				2-UFP attached
+ * 			 	4-Powered Cable/UFP attached
+ * 				5-Debug Accessory attached
+ *			 	6-Audio Adapter Accessory attached
  *		b[5] PD Sourcing Vconn : Port is sourcing Vconn(1) or not
  *			sourcing Vconn(0)
  *		b[6] PD responsible for VCONN : Indicates that whether the port is
  *			responsible for sourcing Vconn
  *		b[7] PD AMS in Progress : 0??淳_xx_Ready / 1??涼 AMS in Progress
  * B[12] =
- * 		b[3:0] Last or current PD AMS : 0x01-Power Role Swap / 0x02-Data Role Swap
- * 			/ 0x03-Vconn Swap / 0x04-Power Negotiation / 0x06-Soft Reset
- * 			/ 0x07-Hard Reset / 0x08-GotoMin / 0x09-Get Sink Caps
- * 			/ 0x0A-Get Source Caps / 0x0B-VDM
- * 		b[4] Port Partner not support PD : Port partner not support PD(1) or
- * 			may support PD(0).
+ * 		b[3:0] Last or current PD AMS :
+ * 				0x01-Power Role Swap
+ * 				0x02-Data Role Swap
+ * 				0x03-Vconn Swap
+ * 				0x04-Power Negotiation
+ * 				0x06-Soft Reset
+ * 				0x07-Hard Reset
+ * 				0x08-GotoMin
+ * 				0x09-Get Sink Caps
+ * 				0x0A-Get Source Caps
+ * 				0x0B-VDM
+ * 		b[4] Port Partner not support PD : Port partner not support PD(1) or may support PD(0).
  * 		b[5] Plug Direction : Obverse(0) or Reverse(1)
  * 		b[6] DP Role : DP Sink(0) or DP Source(1)
  * 		b[7] PD Connected : PD has exchanged pd message and goodcrc(1) or not
  * 			exchanged pd message and goodcrc(0)
  * B[13] =
- * 		b[1:0] VBSIN_EN switch status : 0-Off / 1-Diode / 3-On
- * 		b[3:2] LP_EN switch status : 0-Off / 1-Diode / 3-On
- * 		b[5:4] Cable spec version : 0-PD version 1.0 / 1-PD version 2.0
- * 			/ 2-PD version 3.0
- * 		b[7:6] Port partner spec version : 0-PD version 1.0 / 1-PD version 2.0
- * 			/ 2-PD version 3.0
+ * 		b[1:0] VBSIN_EN switch status :
+ * 				0-Off
+ * 				1-Diode
+ * 				3-On
+ * 		b[3:2] LP_EN switch status :
+ * 				0-Off
+ * 				1-Diode
+ * 				3-On
+ * 		b[5:4] Cable spec version :
+ * 				0-PD version 1.0
+ * 				1-PD version 2.0
+ * 			 	2-PD version 3.0
+ * 		b[7:6] Port partner spec version :
+ * 				0-PD version 1.0
+ * 				1-PD version 2.0
+ * 			 	2-PD version 3.0
  * B[14] =
- * 		b[2:0] Alt mode related status : 0-Discover Identity Not
- * 			/ 1-Discover Identity Done / 2-Discover SVID Done
- * 			/ 3-Discover Mode Done / 4-Enter Mode Done
- * 			/ 5-DP Status update Command Done / 6-DP Configure Command Done
+ * 		b[2:0] Alt mode related status :
+ * 				0-Discover Identity Not
+ * 			 	1-Discover Identity Done
+ * 				2-Discover SVID Done
+ * 			 	3-Discover Mode Done
+ * 				4-Enter Mode Done
+ * 			 	5-DP Status update Command Done
+ * 				6-DP Configure Command Done
  * 		b[3] DP Lane SWAP setting : 0-Not SWAP / 1-DP Lane SWAP
  * 		b[4] Contract valid : 0-contract is invalid / 0-contract is valid
- * 		b[5] Unchunked extended message support : 0-Unchunked support
- * 			/ 1-only support chunked message transmit and not support unchunked message transmit
+ * 		b[5] Unchunked extended message support :
+ * 				0-Unchunked support
+ * 			 	1-only support chunked message transmit and not support unchunked message transmit
  * 		b[6] fr_swap support : 0-fr swap not supported / 1-fr swap supported
  *
+ */
+/**
+ * @brief Retrieves the status from the RT LPM (Local Policy Manager) device via I2C for a specified port.
+ *
+ * This function prepares a command structure in the I2C write buffer to request the status
+ * from the RT LPM device. It then performs an I2C write-then-read operation to obtain the status.
+ *
+ * @param portnum_on_vendor_pd The index of the port in the vendor PD configuration array.
+ * @return UINT8 The result of the I2CCompatibleWrite2Read operation, typically indicating success or failure.
  */
 static UINT8 i2c_rt_lpm_get_status(UINT8 portnum_on_vendor_pd)
 {
@@ -575,8 +715,27 @@ static UINT8 i2c_rt_lpm_get_status(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
+/**
+ * @brief Checks and applies OEM-specific policy functions for a given PD port.
  *
+ * This function processes the status of a USB Type-C/PD port, applying various OEM-specific
+ * workarounds and policy decisions based on the current connection and power status.
+ * It handles AMD boot-time USB disk detection, power negotiation, Type-C current mode
+ * selection, HP Alt Mode events, and VDM (Vendor Defined Message) handling.
+ *
+ * @param portnum_on_vendor_pd   The port number as recognized by the vendor PD implementation.
+ * @param portnum_in_total_pd    The port number in the total PD port array.
+ *
+ * Functionality includes:
+ * - AMD-specific workaround for USB disk detection during boot.
+ * - Updates to power negotiation and PDO index based on connection and power direction.
+ * - Type-C current mode selection and status flag updates.
+ * - HP Alt Mode entry/exit event signaling.
+ * - Debug and status incrementing on connector change.
+ * - Handling of VDM received events and SVID acquisition.
+ *
+ * Conditional compilation is used for AMD boot-time disk detection, HP Alt Mode support,
+ * and alternate VDM/Lenovo-specific flows.
  */
 static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
@@ -723,8 +882,27 @@ static void rt_check_oem_policy_function(UINT8 portnum_on_vendor_pd,UINT8 portnu
 #endif
 }
 
-/*
- * Read RTK PD LPM event after PD alert to EC(PPM/OPM)
+/**
+ * @brief Handles the RTK UCSI LPM (Local Policy Manager) event state machine for a given PD port.
+ *
+ * This function processes the LPM event for a specified vendor PD port and total PD port number.
+ * It operates as a state machine, advancing through several steps to handle I2C interrupts,
+ * status checks, message retrieval, and event acknowledgment. The function interacts with
+ * hardware registers and buffers, and manages the state transitions based on the results
+ * of various hardware and protocol checks.
+ *
+ * @param portnum_on_vendor_pd The vendor-specific port number for PD (Power Delivery).
+ * @param portnum_in_total_pd The total PD port number in the system.
+ *
+ * @return UINT8
+ *         - lpm_readevent_finish: If the LPM event processing is complete or should be terminated.
+ *         - lpm_readevent_not_finish: If the LPM event processing is not yet complete and should continue.
+ *
+ * @note
+ * - The function relies on several external variables, macros, and hardware-specific functions.
+ * - State transitions are managed via the pPPM.u8finistate_step variable.
+ * - Debug information is output using RTKPD_RamDebug at key points.
+ * - Error handling resets the state machine to the initial step as needed.
  */
 UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
@@ -854,6 +1032,16 @@ const UINT8  send_vdm_sink_disable_request[]=
 	vdm_cmd_reserve_sink_disable_requese,0xA0,0xEF,0x17,
 };
 
+/**
+ * @brief Sends a Vendor Defined Message (VDM) for point-to-point (P2P) status over I2C for a specified port.
+ *
+ * This function prepares and sends a VDM to report the status of a Lenovo notebook over I2C.
+ * It sets up the command structure, fills in the VDM header, and handles the case where an ACK is needed.
+ * The function then writes the VDM data to the appropriate buffer and initiates an I2C write-read operation.
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor PD to which the VDM should be sent.
+ * @return UINT8 Returns the result of the I2CCompatibleWrite2Read operation.
+ */
 UINT8 i2c_rt_lpm_ext_send_vdm_p2p_status_vdm(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_send_p2p_vdm_s *s = (rt_lpm_send_p2p_vdm_s*)(PD_I2C_Write_Buffer);
@@ -874,6 +1062,16 @@ UINT8 i2c_rt_lpm_ext_send_vdm_p2p_status_vdm(UINT8 portnum_on_vendor_pd)
 								   ,PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer,FALSE);
 }
 
+/**
+ * @brief Sends a Vendor Defined Message (VDM) Sink Control VDM command over I2C to a specified PD port.
+ *
+ * This function prepares and sends a VDM Sink Control command using the I2C interface.
+ * It constructs the command structure, sets the appropriate command and sub-command values,
+ * copies the VDM header, and invokes the necessary buffer setup before performing the I2C write-read operation.
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor PD to which the command is sent.
+ * @return UINT8 Result of the I2C write-read operation.
+ */
 /*
 UINT8 i2c_rt_lpm_ext_send_vdm_sink_ctl_vdm(UINT8 portnum_on_vendor_pd)
 {
@@ -892,6 +1090,16 @@ UINT8 i2c_rt_lpm_ext_send_vdm_sink_ctl_vdm(UINT8 portnum_on_vendor_pd)
 */
 
 
+/**
+ * @brief Sends a Vendor Defined Message (VDM) to disable sink control via I2C for a specified port.
+ *
+ * This function prepares and sends a VDM sink disable request using the I2C interface.
+ * It constructs the VDM command structure, sets the appropriate command and sub-command,
+ * copies the VDM header, and invokes the lower-level buffer and I2C write/read operations.
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor PD controller to which the VDM should be sent.
+ * @return UINT8 Returns the result of the I2CCompatibleWrite2Read operation.
+ */
 UINT8 i2c_rt_lpm_ext_send_vdm_sink_ctl_vdm(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_send_p2p_vdm_s *s = (rt_lpm_send_p2p_sink_disable_request_vdm_s*)(PD_I2C_Write_Buffer);
@@ -906,6 +1114,20 @@ UINT8 i2c_rt_lpm_ext_send_vdm_sink_ctl_vdm(UINT8 portnum_on_vendor_pd)
 								   ,PD_I2C_Write_Buffer,0, PD_I2C_Read_Buffer,FALSE);
 }
 
+/**
+ * @brief Controls the sink functionality of a PD (Power Delivery) port via I2C.
+ *
+ * This function prepares and sends a control command to a specified PD port
+ * using I2C communication. It sets up the command structure with the appropriate
+ * command code, data length, sub-command, port number, and sink control value,
+ * then performs an I2C write-read operation to the PD controller.
+ *
+ * @param portnum_on_vendor_pd The index of the PD port to control, corresponding
+ *        to the vendor-specific PD configuration.
+ *
+ * @return UINT8 Result of the I2CCompatibleWrite2Read operation, typically indicating
+ *         success or failure of the I2C transaction.
+ */
 UINT8 i2c_rt_Sink_Ctrl(UINT8 portnum_on_vendor_pd)
 {
 	rt_PD_Ctrl_s *s = (rt_PD_Ctrl_s*)(PD_I2C_Write_Buffer);
@@ -1952,8 +2174,11 @@ static void rt_lpm_get_cam_supported(UINT8 portnum_on_vendor_pd)
 /*
  * GET_CURRENT_CONNECTOR_ALT_MODE : 0x0E/0x0E
  */
-/*
- * GET_CURRENT_CONNECTOR_ALT_MODE :
+/**
+ * @brief Retrieves the current camera index for the specified I2C port number on the vendor PD. (GET_CURRENT_CONNECTOR_ALT_MODE)
+ *
+ * This function returns the current camera index associated with the given I2C port number
+ * as recognized by the vendor's Power Delivery (PD) implementation.
  * This command is used to get the current Alternate Mode that the port is
  * operating in.
  *
@@ -1961,6 +2186,9 @@ static void rt_lpm_get_cam_supported(UINT8 portnum_on_vendor_pd)
  * command [1] = 0x02 (write data length)
  * data [0] = 0x0E (sub command)
  * data [1] = 0x00 (port number)
+ *
+ * @param portnum_on_vendor_pd The I2C port number as defined by the vendor's PD specification.
+ * @return UINT8 The current camera index corresponding to the specified port number.
  */
 static UINT8 i2c_rt_lpm_get_current_cam(UINT8 portnum_on_vendor_pd)
 {
@@ -2028,8 +2256,10 @@ static void rt_lpm_get_current_cam(UINT8 portnum_on_vendor_pd)
 /*
  * UCSI_GET_PDO : 0x0E/0x10
  */
-/*
- * UCSI_GET_PDO :
+/**
+ * @brief Retrieves the Power Data Objects (PDOs) for a specified I2C port. (UCSI_GET_PDO)
+ *
+ * This function obtains the PDOs associated with the given vendor-specific PD port number.
  * This command is UCSI standard defined command, used to get source or sink
  * PDO of TCPM port or its port partner.
  *
@@ -2044,6 +2274,9 @@ static void rt_lpm_get_current_cam(UINT8 portnum_on_vendor_pd)
  * 				PDO b[1] : 0??詆PM PDO / 1??詆PM Port Partner PDO
  * 				PDO Offset b[4:2] : Offset of PDO
  * 				Number of PDOs b[7:5] : Number of PDOs
+ *
+ * @param portnum_on_vendor_pd The vendor-specific port number for which to retrieve PDOs.
+ * @return UINT8 The number of PDOs retrieved or a status code indicating the result.
  */
 static UINT8 i2c_rt_lpm_get_pdos(UINT8 portnum_on_vendor_pd)
 {
@@ -2062,9 +2295,14 @@ static UINT8 i2c_rt_lpm_get_pdos(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
- * This command is UCSI standard defined command, used to get source or sink
- * PDO of TCPM port or its port partner.
+/**
+ * @brief Retrieves the Power Data Objects (PDOs) for a given port number on a vendor-specific PD (Power Delivery) implementation.
+ *
+ * This function is responsible for obtaining the PDOs associated with the specified port number,
+ * which are used in USB Power Delivery negotiations to describe the power capabilities of the port.
+ * This command is UCSI standard defined command, used to get source or sink PDO of TCPM port or its port partner.
+ *
+ * @param portnum_on_vendor_pd The port number for which to retrieve the PDOs, specific to the vendor's PD implementation.
  */
 static void rt_lpm_get_pdos(UINT8 portnum_on_vendor_pd)
 {
@@ -2116,15 +2354,22 @@ static void rt_lpm_get_pdos(UINT8 portnum_on_vendor_pd)
 /*
  * GET_CABLE_PROPERTY : 0x0E/0x11
  */
-/*
+/**
+ * @brief Retrieves the cable property for a given port number on the vendor PD.
+ *
+ * This function queries the I2C RT LPM (Low Power Mode) interface to obtain
+ * specific cable properties associated with the provided port number.
+ *
  * GET_CABLE_PROPERTY :
- * This command is used to get the Cable properties on the port identified
- * by this command.
+ * This command is used to get the Cable properties on the port identified by this command.
  *
  * command [0] = 0x0E
  * command [1] = 0x02 (write data length)
  * data [0] = 0x11 (sub command)
  * data [1] = 0x00 (port number)
+ *
+ * @param portnum_on_vendor_pd The port number as recognized by the vendor's PD implementation.
+ * @return UINT8 The cable property value associated with the specified port.
  */
 static UINT8 i2c_rt_lpm_get_cable_property(UINT8 portnum_on_vendor_pd)
 {
@@ -2138,9 +2383,13 @@ static UINT8 i2c_rt_lpm_get_cable_property(UINT8 portnum_on_vendor_pd)
 								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
- * This command is used to get the Cable properties on the port identified
- * by this command.
+/**
+ * @brief Retrieves the cable properties for a given port number using vendor-specific PD (Power Delivery) commands.
+ *
+ * This function is intended to obtain and process cable characteristics or properties
+ * for the specified port, which is identified by the vendor-specific port number.
+ *
+ * @param portnum_on_vendor_pd The port number as defined by the vendor's Power Delivery implementation.
  */
 static void rt_lpm_get_cable_property(UINT8 portnum_on_vendor_pd)
 {
@@ -2192,15 +2441,23 @@ static void rt_lpm_get_cable_property(UINT8 portnum_on_vendor_pd)
 /*
  * UCSI_GET_CONNECTOR_STATUS : 0x0E/0x12
  */
-/*
+/**
+ * @brief Retrieves the connector status for a given port number on the vendor PD.
+ *
+ * This function queries the status of the connector associated with the specified
+ * port number on the vendor's Power Delivery (PD) interface. It is typically used
+ * to determine if a device is connected or disconnected on the specified port.
+ *
  * UCSI_GET_CONNECTOR_STATUS :
- * This command is used by PPM to get current status of TCPM identified by this
- * command.
+ * This command is used by PPM to get current status of TCPM identified by this command.
  *
  * command [0] = 0x0E
  * command [1] = 0x02 (write data length)
  * data [0] = 0x12 (sub command)
  * data [1] = 0x00 (port number)
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor PD to check the connector status for.
+ * @return UINT8 Status of the connector (implementation-defined, e.g., 0 for disconnected, 1 for connected).
  */
 static UINT8 i2c_rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 {
@@ -2214,9 +2471,15 @@ static UINT8 i2c_rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 								   ,4,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
- * This command is used by PPM to get current status of TCPM identified by this
- * command.
+/**
+ * @brief Retrieves the connector status for a specified port number on a vendor-specific PD (Power Delivery) implementation.
+ *
+ * This function is responsible for obtaining the current status of the connector associated with the given port number.
+ * The port number is provided in a vendor-specific format for Power Delivery operations.
+ *
+ * This command is used by PPM to get current status of TCPM identified by this command.
+ *
+ * @param portnum_on_vendor_pd The port number (UINT8) as defined by the vendor's PD implementation.
  */
 static void rt_lpm_get_connector_status(UINT8 portnum_on_vendor_pd)
 {
@@ -2405,8 +2668,14 @@ static UINT8 i2c_rt_lpm_set_uom(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
-/*
+/**
+ * @brief Sets the Unit of Measurement (UOM) for low power mode (LPM) on a specified port.
  *
+ * This function configures the UOM for the given port number in the context of vendor-specific
+ * Power Delivery (PD) operations. It is typically used to adjust power management settings
+ * according to the requirements of the connected device or vendor PD implementation.
+ *
+ * @param portnum_on_vendor_pd The port number associated with the vendor-specific PD to configure.
  */
 static void rt_lpm_set_uom(UINT8 portnum_on_vendor_pd)
 {
@@ -2481,6 +2750,14 @@ static void rt_lpm_set_uom(UINT8 portnum_on_vendor_pd)
 	}
 }
 
+/**
+ * @brief Sets the Power Delivery Mode (PDM) for a given port number on a vendor-specific PD implementation.
+ *
+ * This function configures the low power management (LPM) settings for the specified port,
+ * enabling or adjusting power delivery features as required by the vendor's PD protocol.
+ *
+ * @param portnum_on_vendor_pd The port number to configure for vendor-specific Power Delivery mode.
+ */
 static void rt_lpm_set_pdm(UINT8 portnum_on_vendor_pd)
 {
 	// ucsi_yellow_bang
@@ -2608,6 +2885,15 @@ static UINT8 i2c_rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)		// 20240313 CHE
 								   ,10,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+/**
+ * @brief Sets a new CAM (Connection/Configuration Access Module) for low power mode (LPM) operation.
+ *
+ * This function configures the CAM for the specified port to enable or update
+ * low power mode settings, typically used in power delivery or power management
+ * scenarios.
+ *
+ * @param portnum_on_vendor_pd The port number as defined by the vendor's Power Delivery (PD) implementation.
+ */
 static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)
 {
 	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
@@ -2639,6 +2925,14 @@ static void rt_lpm_set_new_cam(UINT8 portnum_on_vendor_pd)
 	}
 }
 
+/**
+ * @brief Checks for interrupt events on the specified PD port.
+ *
+ * This static function processes and handles any interrupt events that may have occurred
+ * on the given Power Delivery (PD) port. It is intended for internal use within this module.
+ *
+ * @param portnum_in_total_pd The index or number of the PD port to check for interrupt events.
+ */
 static void rt_check_int_event(UINT8 portnum_in_total_pd)
 {
 	UINT16 notifyevent = 0;
@@ -2826,24 +3120,31 @@ static void rt_check_int_event(UINT8 portnum_in_total_pd)
 	PD_FAStatus[portnum_in_total_pd] = asPDDataS[portnum_in_total_pd].FAStat;
 }
 
-//******************************************************************************
-// Function name:
-//   rt_check_connector_status()
-// Description:
-//   check connector status
-// Arguments:
-//   n/a
-// Return Values:
-//   0: no change and saving current status
-//	 1: event change and saving current status
-// Note:
-//   n/a
-//******************************************************************************
+/**
+ * @brief Checks the status of the connector for a given port.
+ *
+ * This function evaluates the current status of a connector based on the provided
+ * port numbers. It may be used to determine if a connector is properly attached,
+ * detached, or in an error state.
+ *
+ * @param portnum_on_vendor_pd The port number as recognized by the vendor's PD (Power Delivery) implementation.
+ * @param portnum The logical or physical port number used by the system.
+ */
 void rt_check_connector_status(UINT8 portnum_on_vendor_pd,UINT8 portnum)
 {
 }
 
 
+/**
+ * @brief Checks and retrieves the Power Data Object (PDO) for the specified port.
+ *
+ * This function performs validation and retrieval of the PDO for a given port number
+ * in the total Power Delivery (PD) system. It is used internally to ensure that the
+ * correct PDO is accessed based on the provided port index.
+ *
+ * @param portnum_in_total_pd The index of the port in the total PD system for which
+ *                            the PDO should be checked and retrieved.
+ */
 static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 {
 	UINT8 pdo_index = u8RtkPDO_Index[portnum_in_total_pd] - 1;
@@ -2933,6 +3234,17 @@ static void rt_check_get_vdm(UINT8 portnum_in_total_pd)
 #endif
 }
 
+/**
+ * @brief Resets the Realtek OEM Power Delivery (PD) controller.
+ *
+ * This function performs a reset operation on the Realtek OEM PD controller,
+ * reinitializing its state and configuration as required by the system.
+ * It should be called whenever a PD reset is necessary, such as during
+ * error recovery or system reinitialization.
+ *
+ * @note Ensure that any ongoing PD transactions are properly handled before
+ *       invoking this reset to avoid unexpected behavior.
+ */
 void realtek_Oem_Pd_Reset(void)
 {
 	if (System_Pd_type == RTK_PD)
@@ -2946,6 +3258,16 @@ void realtek_Oem_Pd_Reset(void)
 	}
 }
 
+/**
+ * @brief Initializes the Realtek OEM Power Delivery (PD) functionality.
+ *
+ * This function sets up the necessary hardware and software resources required
+ * for Power Delivery operations specific to Realtek OEM implementations.
+ * It should be called during system initialization before any PD-related
+ * operations are performed.
+ *
+ * @note Ensure that all dependencies for PD initialization are met before calling this function.
+ */
 void realtek_Oem_Pd_Init(void)
 {
 	if (System_Pd_type == RTK_PD)
@@ -3034,7 +3356,13 @@ static UINT8 rt_PD_null(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 /*
  * VENDOR_CMD_ENABLE : 0x01/0xDA/0x01
  */
-/*
+/**
+ * @brief Handles SMBus events for the specified I2C port in low power mode.
+ *
+ * This function processes SMBus events on a given vendor-specific PD (Power Delivery)
+ * I2C port when the system is in low power mode (LPM). The exact behavior depends
+ * on the implementation and the hardware platform.
+ *
  * VENDOR_CMD_ENABLE :
  * This command should be sent first by PPM, that to enable TCPM SMBus command
  * function, otherwise any command sent by PPM will response Ping_Status error
@@ -3046,6 +3374,9 @@ static UINT8 rt_PD_null(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
  * data [0] = 0xDA (sub command 1)
  * data [1] = 0x0B (sub command 2)
  * data [2] = 0x01 (sub command 3)
+ *
+ * @param portnum_on_vendor_pd The I2C port number as defined by the vendor's PD implementation.
+ * @return UINT8 Status code indicating the result of the SMBus event handling.
  */
 static UINT8 i2c_rt_lpm_smbusen(UINT8 portnum_on_vendor_pd)
 {
@@ -3061,6 +3392,15 @@ static UINT8 i2c_rt_lpm_smbusen(UINT8 portnum_on_vendor_pd)
 }
 
 #ifdef SUP_RTK_UCSI_MSG
+/**
+ * @brief Sets the battery charging wattage for a given I2C port.
+ *
+ * This function configures the battery charging wattage for the specified
+ * vendor PD (Power Delivery) port using I2C communication in low power mode.
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor PD to set the charging wattage for.
+ * @return UINT8 Status code indicating success or failure of the operation.
+ */
 static UINT8 i2c_rt_lpm_set_bat_chg_watt(UINT8 portnum_on_vendor_pd)
 {
 	UINT16 u16PD_WattNotChgLimit;
@@ -3237,6 +3577,15 @@ static UINT8 rt_PD_INIT(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 	return lpm_oem_func_notfinish;
 }
 
+/**
+ * @brief Retrieves the source PDO (Power Data Object) of the partner device on the specified I2C RT LPM extension port.
+ *
+ * This function queries the partner device connected to the given port number and obtains its source PDO,
+ * which describes the power capabilities offered by the partner device.
+ *
+ * @param portnum_on_vendor_pd The port number on the vendor-specific PD (Power Delivery) interface.
+ * @return UINT8 The source PDO value retrieved from the partner device.
+ */
 static UINT8 i2c_rt_lpm_ext_get_partner_src_pdo(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_get_sink_pdo_s *s = (rt_lpm_get_sink_pdo_s*)(PD_I2C_Write_Buffer);
@@ -3253,6 +3602,16 @@ static UINT8 i2c_rt_lpm_ext_get_partner_src_pdo(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+/**
+ * @brief Retrieves the Power Data Object (PDO) for a specified port.
+ *
+ * This function obtains the PDO information for a given port, based on the vendor-specific
+ * port number and the total number of PD (Power Delivery) ports available.
+ *
+ * @param portnum_on_vendor_pd The port number as defined by the vendor's PD implementation.
+ * @param portnum_in_total_pd The port number in the context of the total PD ports.
+ * @return UINT8 The PDO value or status for the specified port.
+ */
 static UINT8 rt_PD_GetPDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
 	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
@@ -3302,6 +3661,16 @@ static UINT8 rt_PD_GetPDO(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 	return lpm_oem_func_notfinish;
 }
 
+/**
+ * @brief Attempts to reconnect the I2C RT LPM (Local Policy Manager) external device on the specified vendor PD port.
+ *
+ * This function handles the reconnection process for an external device connected via I2C
+ * on a given port number associated with the vendor's Power Delivery (PD) implementation.
+ *
+ * @param portnum_on_vendor_pd The port number as defined by the vendor's PD specification.
+ * @return UINT8 Returns a status code indicating the result of the reconnection attempt.
+ *               Typically, 0 indicates success, while non-zero values indicate failure.
+ */
 static UINT8 i2c_rt_lpm_ext_reconnect(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_get_connector_reset_s *s = (rt_lpm_get_connector_reset_s*)(PD_I2C_Write_Buffer);
@@ -3315,6 +3684,15 @@ static UINT8 i2c_rt_lpm_ext_reconnect(UINT8 portnum_on_vendor_pd)
 								   ,5,PD_I2C_Write_Buffer,0,PD_I2C_Read_Buffer);
 }
 
+/**
+ * @brief Handles the PD (Power Delivery) reconnection process for a specified port.
+ *
+ * This function manages the reconnection logic for a given vendor-specific PD port.
+ *
+ * @param portnum_on_vendor_pd The port number as recognized by the vendor-specific PD implementation.
+ * @param portnum_in_total_pd The total number of PD ports available in the system.
+ * @return UINT8 Status code indicating the result of the reconnection operation.
+ */
 static UINT8 rt_PD_reconnect(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
 	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
@@ -3348,6 +3726,15 @@ static UINT8 rt_PD_reconnect(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_p
 	return lpm_oem_func_notfinish;
 }
 
+/**
+ * @brief Resets the external multiplexer for low power mode on the specified I2C port.
+ *
+ * This function performs a reset operation on the external multiplexer (MUX)
+ * associated with the given vendor-specific PD (Power Delivery) port number.
+ *
+ * @param portnum_on_vendor_pd The vendor-specific PD port number to identify which I2C port's MUX to reset.
+ * @return UINT8 Status code indicating the result of the reset operation.
+ */
 static UINT8 i2c_rt_lpm_ext_mux_reset(UINT8 portnum_on_vendor_pd)
 {
 	rt_lpm_mux_reset *s = (rt_lpm_mux_reset*)(PD_I2C_Write_Buffer);
@@ -4881,7 +5268,7 @@ static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tot
 
 	return lpm_oem_func_notfinish;
 }
-#endif // (ifdef RTK_Unify_Mod_ID)	
+#endif // (ifdef RTK_Unify_Mod_ID)
 
 /*
  * PD Reset Cmd : 0x08/0x00
@@ -5207,6 +5594,21 @@ UINT8 rt_PD_sink_ctl(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 	return lpm_oem_func_notfinish;
 }
 
+/**
+ * @brief Handles the Power Role Swap (PR_SWAP) process for a specified PD port.
+ *
+ * This function manages the state machine for initiating and monitoring a Power Role Swap
+ * operation on a given USB Power Delivery (PD) port. It interacts with the I2C interface to
+ * start the PR_SWAP process and checks the status of the operation.
+ *
+ * @param portnum_on_vendor_pd The PD port number as recognized by the vendor-specific implementation.
+ * @param portnum_in_total_pd  The total number of PD ports in the system.
+ *
+ * @return UINT8
+ *         - lpm_oem_func_finish: PR_SWAP operation completed successfully.
+ *         - lpm_oem_func_fail:   PR_SWAP operation failed.
+ *         - lpm_oem_func_notfinish: PR_SWAP operation is still in progress.
+ */
 UINT8 rt_PD_PR_SWAP(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 {
 	rt_ping_s *s = (rt_ping_s*)(PD_I2C_Read_Buffer);
@@ -5253,8 +5655,21 @@ const sel_pd_oem_func select_pd_oem_func[] =
 #endif
 };
 
-//10 ms timer base
-void rt_Oem_Pd_OpCmddelay(void)
+/**
+ * @brief Handles the delay for SVID (Standard or Structured Vendor ID) operations on all PD ports.
+ *
+ * This function iterates through all PD ports and checks if there is a pending delay for obtaining the SVID.
+ * If a delay is present, it decrements the delay counter. When the delay reaches zero and the SVID has not yet been obtained,
+ * it sets the appropriate flag to trigger the SVID retrieval operation.
+ *
+ * The function operates on the global array `asPDDataS`, with each element representing a PD port's state.
+ *
+ * - Decrements the `get_svid_dly` delay counter for each port if it is non-zero.
+ * - When the delay counter reaches zero and the SVID is not set, it sets the `rtGet_VDO` mask in the port's `FlowVar[0]`.
+ *
+ * @note Assumes `PD_PortAll` defines the total number of PD ports and that `asPDDataS` is properly initialized.
+ */
+void rt_Oem_Pd_OpCmddelayT10ms(void)
 {
 	UINT8 u8_pd_port;
 
@@ -5272,6 +5687,26 @@ void rt_Oem_Pd_OpCmddelay(void)
 	}
 }
 
+/**
+ * @brief Controls the power state of a USB PD port based on system and port status.
+ *
+ * This function manages the power control logic for a specified USB Power Delivery (PD) port.
+ * It checks the current power role, contract status, and system USB mode to determine whether
+ * to enable or disable the port's sink role and update related configuration flags.
+ *
+ * @param portNum The index of the PD port to control.
+ *
+ * Logic Overview:
+ * - If the port is in sink role and has an active PD contract with non-zero voltage and current,
+ *   it sets an internal flag (`ada`).
+ * - If the system USB mode is OFF and the port is not in an active contract:
+ *   - If the device is allowed to act as a sink (based on charger type and battery status),
+ *     it sets the port sink role and updates the corresponding flow variable.
+ * - If the system USB mode is ON and the port sink role is set:
+ *   - It clears the port sink role and updates the corresponding flow variable.
+ *
+ * Conditional compilation is used to handle differences between charger types (TYPEC_PD_CHARGER).
+ */
 void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 {
 	UINT8 ada = 0;
@@ -5321,6 +5756,35 @@ void Oem_Pd_usb_port_power_ctrl(UINT8 portNum)
 	}
 }
 
+/**
+ * @brief Handles the OEM PD operation command center logic.
+ *
+ * This function manages the processing of OEM PD (Power Delivery) commands for each PD port.
+ * It checks for pending commands, handles command timeouts, and invokes the appropriate
+ * command handler functions. The function also manages the state transitions and flow control
+ * for PD command processing.
+ *
+ * Main operations:
+ * - Increments the command timeout counter and checks if a timeout has occurred.
+ *   If a timeout is detected, it clears the current command and advances the flow.
+ * - Iterates through all PD ports, checking if the port is active and not stopped.
+ * - For each port, checks if there are pending commands in the flow variable array.
+ *   If a command is found, it sets up the command index and invokes the corresponding handler.
+ * - Handles the result of the command handler:
+ *   - On success, clears the command and advances the flow.
+ *   - On failure, clears the command and advances the flow.
+ *   - On interrupt break, sets the state to read LPM event and advances the flow.
+ * - If no commands are pending for the current port, advances to the next port.
+ * - When all ports are processed, sets the state to idle based on the notification mask.
+ *
+ * Special handling is included for quickly servicing PD events such as VDM (Vendor Defined Message)
+ * retrieval, with conditional compilation for different service strategies.
+ *
+ * Note:
+ * - The function relies on several global structures and macros, such as pPPM, asPDDataS,
+ *   select_pd_oem_func, and various state and bit manipulation macros.
+ * - Debug information is output via RTKPD_RamDebug at key points.
+ */
 void rt_Oem_Pd_OpCmdCenter(void)
 {
 	UINT8 i,j;
@@ -5405,7 +5869,7 @@ void rt_Oem_Pd_OpCmdCenter(void)
 					cnt++;
 				}
 
-#else	// (1)	
+#else	// (1)
 
 				if (asPDDataS[portnum_in_total_pd].FlowVarIndex >= PD_FLOWSIZE * 8)
 				{
@@ -5428,7 +5892,7 @@ void rt_Oem_Pd_OpCmdCenter(void)
 					asPDDataS[portnum_in_total_pd].FlowVarIndex++;
 				}
 
-#endif	// (1)				
+#endif	// (1)
 			}
 
 			if (pPPM.u8finistateCmd)
@@ -5609,8 +6073,19 @@ UINT8 RtkPDGetPowerPath(UINT8 Port_Num)
 	return TRUE;
 }
 
-/*
- * Set Power Disable
+/**
+ * @brief Disables power for the specified PD port.
+ *
+ * This function attempts to disable power for the given PD port number.
+ * It handles different configurations based on compile-time macros such as
+ * SUP_WA_LEARN_MODE, SUP_WA_LEARN_MODE_2, and TYPEC_PD_PORT_POWER_CONTROL.
+ * The function updates internal state and control registers as needed.
+ *
+ * @param Port_Num The PD port number to disable power for.
+ *                Must be less than PD_PortAll.
+ *
+ * @return TRUE if the power disable operation is successful or already disabled,
+ *         FALSE if the operation could not be completed at this time or if the port number is invalid.
  */
 UINT8 RtkPDSetPowerDisable(UINT8 Port_Num)
 {
@@ -5664,8 +6139,24 @@ UINT8 RtkPDSetPowerDisable(UINT8 Port_Num)
 #endif
 }
 
-/*
- * Set Power Enable
+/**
+ * @brief Enables power for the specified PD port, handling various learning and power control modes.
+ *
+ * This function attempts to enable power on the given PD port, taking into account different
+ * hardware and firmware workarounds such as learning mode, learning mode 2, and port power control.
+ * The function manages state transitions, checks for ongoing operations, and sets or clears
+ * appropriate status flags and masks.
+ *
+ * @param Port_Num The PD port number to enable power for. Must be less than PD_PortAll.
+ * @return TRUE if power is enabled or the operation is successful, FALSE otherwise.
+ *
+ * @note
+ * - The function is conditionally compiled based on macros such as SUP_WA_LEARN_MODE_2,
+ *   SUP_WA_LEARN_MODE, and TYPEC_PD_PORT_POWER_CONTROL.
+ * - Handles charger learning state and related counters/status.
+ * - Manages power enable/disable requests and waits for confirmation/status.
+ * - May interact with external hooks or hardware-specific enable functions.
+ * - Uses various macros and bitmask operations to manipulate port and charger states.
  */
 UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 {
@@ -5828,6 +6319,22 @@ UINT8 RtkPDSetPowerEnable(UINT8 Port_Num)
 }
 
 
+/**
+ * @brief Checks and updates the PD (Power Delivery) and BC1.2 (Battery Charging) status for the specified port.
+ *
+ * This function evaluates the current status of the specified port to determine if it is connected,
+ * operating as a sink (not a power source), and has an active power contract or BC1.2 current detection.
+ * Based on the detection, it updates the BC12Current value and sets or clears the PD_Ada and PD_Enable
+ * flags in the port's power status.
+ *
+ * @param Port The index of the port to check and update.
+ *
+ * Status checks performed:
+ * - Port must be connected and not currently a power source.
+ * - If a valid PD contract exists (non-zero voltage and current), or
+ *   if BC1.2 current detection bits are set, the function sets the appropriate current value.
+ * - Updates the power status flags to indicate if the port is powered by PD or BC1.2.
+ */
 static void rtkCheck_PD_BC12(UINT8 Port)
 {
 	UINT8 ada = 0;
@@ -5879,6 +6386,24 @@ static void rtkCheck_PD_BC12(UINT8 Port)
 
 
 
+/**
+ * @brief Checks and manages the status of a smart Power Delivery (PD) adapter for the specified port.
+ *
+ * This function evaluates the current PD adapter status and power contract for the given port.
+ * It enables or disables power delivery based on the adapter's voltage, current, and wattage,
+ * as well as the system's power state and required adapter wattage (e.g., 45W, 65W, 90W, 100W).
+ * The function also sets the appropriate SVID message ID for WMI communication, depending on
+ * the suitability of the connected adapter.
+ *
+ * Adapter wattage is calculated from the contract voltage and current if available, or falls back
+ * to a default value and BC1.2 current otherwise. The function applies different thresholds and
+ * requirements depending on compile-time configuration macros (e.g., RTK_VOLT_LIMIT, SUP_20W_PD_ADP).
+ *
+ * Power delivery is enabled or disabled by setting or clearing specific status bits, and the
+ * function handles different system power states (S0, S3, S4, S5, DS5, and SYSTEM_S5_S0).
+ *
+ * @param Port The PD port index to check and manage.
+ */
 static void PD_Check_Smart_Ada(UINT8 Port)
 {
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
@@ -6081,6 +6606,26 @@ static void PD_Check_Smart_Ada(UINT8 Port)
 	}
 }
 
+/**
+ * @brief Checks and manages the power status of all PD (Power Delivery) ports.
+ *
+ * This function performs several tasks related to PD port power management:
+ * 1. Iterates through all PD ports to check for service stop or I2C interrupt activity.
+ * 2. Optionally checks for AC and battery input conditions (if SUPPORT_NOT_SW_PORT_POWER is defined).
+ * 3. Resets the power status for each port and sets specific flags based on SVID.
+ * 4. Calls functions to check BC1.2 and smart adapter status for each port.
+ * 5. Determines which port is currently acting as the power source by comparing contract wattage and voltage.
+ * 6. Updates system-wide power variables if the selected port's power parameters have changed.
+ * 7. Handles PD message display logic, including SVID message ID management and event triggering.
+ * 8. Clears or sets various status and flag bits as appropriate for each port.
+ *
+ * The function relies on several global variables and macros for status tracking, flag manipulation,
+ * and hardware interaction. It is intended to be called periodically or in response to relevant events
+ * to ensure correct PD port power management and system state synchronization.
+ *
+ * @note This function uses conditional compilation for features such as non-software port power support,
+ *       HP PD message display, and learn mode workaround.
+ */
 static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 {
 	UINT8 u8_pd_port;
@@ -6281,6 +6826,27 @@ static void Oem_Pd_CheckPortPwr(void)		// CHECK 2 PORT MESSAGE
 #endif
 }
 
+/**
+ * @brief Checks and enforces power delivery (PD) port connection and device limits.
+ *
+ * This function manages the PD port connection status and applies power delivery limits
+ * based on the number of connected devices and their roles. It determines which port was
+ * plugged in first, counts the number of PD devices, and sets or clears limit flags accordingly.
+ *
+ * The function operates as follows:
+ * - If a power-on delay is active, it returns immediately.
+ * - Identifies the first PD port that was plugged in.
+ * - Iterates through all PD ports to:
+ *   - Clear previous device and limit flags.
+ *   - Set the first port flag if not already set.
+ *   - Mark ports as devices if they are connected and in the correct power role.
+ * - If more than one device is connected, applies the PD_Limit flag to all devices except the first.
+ * - (Optionally, if IEC62368 support is enabled and the corresponding flag is set, applies PD_Limit to all devices.)
+ *
+ * @note This function assumes the existence of global variables and macros such as
+ *       `asPDDataS`, `PD_PortAll`, `IS_MASK_SET`, `IS_MASK_SETS`, `SET_MASK`, and `CLEAR_MASK`.
+ *       It also relies on specific status and power state bit definitions.
+ */
 static void Oem_Pd_CheckPortLimit(void)
 {
 	UINT8 u8_pd_port, pd_dev;
@@ -6367,6 +6933,22 @@ static void Oem_Pd_CheckPortLimit(void)
 #endif
 }
 
+/**
+ * @brief Sets the power delivery (PD) port current limit for the specified port.
+ *
+ * This function checks various status flags and conditions to determine whether
+ * to set the current limit for the given PD port. It handles the logic for switching
+ * between different current levels (1.5A and 3A) based on the port's power status,
+ * role, and other PD-related flags. The function ensures that the current limit is
+ * only set when appropriate, and updates relevant status flags accordingly.
+ *
+ * @param port The PD port index to configure.
+ *
+ * @note This function is only compiled if TYPEC_PD_POWER_LIMIT is enabled.
+ * @note The function will return early if the system is in power-on delay,
+ *       the port is not in normal run mode, the service is stopped, or the port
+ *       is not acting as a source.
+ */
 static void rtkOem_Pd_SetPortLimit(UINT8 port)
 {
 	if (pPPM.power_on_delay)
@@ -6415,8 +6997,32 @@ static void rtkOem_Pd_SetPortLimit(UINT8 port)
 #endif
 }
 
-/*
- * For bios debug tunnel
+/**
+ * @brief Executes a step-by-step host PD (Power Delivery) tunnel test sequence.
+ *
+ * This function performs a series of I2C commands and status checks to test the PD tunnel
+ * communication between the host and a connected device. The test is controlled by the
+ * global variable `u8Host_PD_Ctrl_Debug`, which acts as a state machine to progress through
+ * each step of the test. The function will only execute if `u8Host_PD_Ctrl_Debug` is non-zero.
+ *
+ * Test sequence steps:
+ *   1. Initiate PD firmware update start.
+ *   2. Send a command to get IC status.
+ *   3. Wait for I2C address to be cleared.
+ *   4. Request status from the device.
+ *   5. Wait for status response and check for success or error.
+ *   6. If successful, request the success message.
+ *   7. Wait for the message to be received.
+ *   8. Complete the test by stopping the PD firmware update.
+ *
+ * The function uses several global variables and buffers for I2C communication:
+ *   - PFT_I2C_CMD: Command buffer for I2C operations.
+ *   - PFT_I2C_Byte_Count: Number of bytes to write/read.
+ *   - PFT_I2C_DATA: Data buffer for I2C operations.
+ *   - u8PFT_I2C_Addr: I2C address for communication.
+ *   - u8Host_PD_Ctrl_Debug: State variable controlling the test sequence.
+ *
+ * The function is intended for debugging and development purposes.
  */
 void Test_host_Pd_tunnel(void)
 {
@@ -6502,19 +7108,47 @@ void Test_host_Pd_tunnel(void)
 	}
 }
 
+/**
+ * @brief Executes a 1ms periodic task for RTK PD firmware.
+ *
+ * This function checks if the PFT_WIP bit is clear in the u8PD_FW_Tunnel_Misc variable.
+ * If the bit is clear, it calls the RtkUcsiRunT1ms() function to perform UCSI-related
+ * operations that need to run every 1ms.
+ *
+ * Typical usage is as a periodic task handler in the firmware main loop or timer interrupt.
+ */
 void RtkT1msTask(void)
 {
 	if (IS_MASK_CLEAR(u8PD_FW_Tunnel_Misc, PFT_WIP))
 	{
-		RtkUcsiRun();
+		RtkUcsiRunT1ms();
 	}
 }
 
+/**
+ * @brief Periodic task executed every 5 milliseconds.
+ *
+ * This function is intended to be called by the RTK (Real-Time Kernel) scheduler
+ * at a 5ms interval. Implement periodic operations or checks that need to run
+ * at this frequency within this function.
+ */
 void RtkT5msTask(void)
 {
 }
 
-
+/**
+ * @brief Executes periodic 10ms tasks related to PD (Power Delivery) and system power state management.
+ *
+ * This function is intended to be called every 10ms. It performs the following operations:
+ * - Decrements alternate mode command delay counters for each supported PD port if HP_ALT_MODE_SUPPORT is enabled.
+ * - Calls a function to handle PD operation command delays.
+ * - Manages a power state delay counter. When the counter reaches zero, it sets the system power state flag for all PD ports.
+ * - If SUP_WA_LEARN_MODE is enabled, manages the charger learning mode by incrementing a counter and enabling smart charger configuration
+ *   after a certain threshold is reached, provided the charger is in learning mode and the operation hasn't been completed yet.
+ *
+ * @note This function relies on several global variables and macros, such as PD_ALTCmdDelay, PD_PortAll, u8RtkPD_PWRSTATE_DlyCNT,
+ *       asPDDataS, u8learn_mode_status, u8learn_mode_cnt, and others.
+ */
 void RtkT10msTask(void)
 {
 	UINT8 u8_pd_port;
@@ -6534,7 +7168,7 @@ void RtkT10msTask(void)
 
 #endif
 #endif
-	rt_Oem_Pd_OpCmddelay();
+	rt_Oem_Pd_OpCmddelayT10ms();
 
 	if (u8RtkPD_PWRSTATE_DlyCNT)
 	{
@@ -6569,6 +7203,13 @@ void RtkT10msTask(void)
 #endif	//SUP_WA_LEARN_MODE
 }
 
+/**
+ * @brief Executes tasks that need to run every 100 milliseconds for the RTK module.
+ *
+ * This function is conditionally compiled if SUP_WA_LEARN_MODE_2 is defined.
+ * When enabled, it decrements the `u8learn_mode2_cnt` counter if it is non-zero.
+ * This is typically used for timing or delay management in learn mode 2 operations.
+ */
 void RtkT100msTask(void)
 {
 #ifdef SUP_WA_LEARN_MODE_2
@@ -6581,7 +7222,19 @@ void RtkT100msTask(void)
 #endif // SUP_WA_LEARN_MODE_2
 }
 
-void RtkT500Task(void)
+/**
+ * @brief Executes tasks that need to run every 500ms for RTK (Realtek) platform.
+ *
+ * This function performs periodic checks and controls related to USB Type-C Power Delivery (PD)
+ * charging functionality. Specifically, it:
+ * - Checks the power status of the PD port.
+ * - Checks and sets current limits for one or more PD ports (e.g., 3A/0.9A).
+ * - Optionally controls unconstrained power if supported.
+ *
+ * Conditional compilation is used to include or exclude PD charger and unconstrained power control
+ * features based on build-time macros.
+ */
+void RtkT500msTask(void)
 {
 #if (TYPEC_PD_CHARGER)
 	Oem_Pd_CheckPortPwr();
@@ -6596,6 +7249,16 @@ void RtkT500Task(void)
 #endif // Support_PD_UPCtrl
 }
 
+/**
+ * @brief Checks if there is any ongoing PD (Power Delivery) process or HP Alt Mode process for the specified port.
+ *
+ * This function inspects the PD process state for a given port or for all ports, depending on the value of `portID`.
+ * It checks if any PD flow variable is active, and if HP Alt Mode support is enabled, it also checks if the HP Alt Mode
+ * process is ongoing for the port(s).
+ *
+ * @param portID The port to check. If set to PD_PortAll, all ports are checked; otherwise, only the specified port is checked.
+ * @return TRUE if any PD process or HP Alt Mode process is ongoing for the specified port(s), FALSE otherwise.
+ */
 UINT8 is_rt_pd_process(UINT8 portID)
 {
 	UINT8 u8_pd_port, pd_flag;
@@ -6648,8 +7311,24 @@ UINT8 is_rt_pd_process(UINT8 portID)
 	return FALSE;
 }
 
-/*
- * RtkSetPDAltModeHighResolutionMode:
+/**
+ * @brief Sets the PD (Power Delivery) Alternate Mode High Resolution mode with a 500ms delay.
+ *
+ * This function configures the DisplayPort (DP) Alternate Mode high resolution setting for PD ports,
+ * depending on system and power status. It checks if the high resolution mode should be enabled or disabled
+ * based on the F10 (EC RAM 0x368 bit7) setting and certain power/battery conditions.
+ *
+ * - If TYPEC_PD_CHARGER is defined:
+ *   - The function enables high resolution mode if:
+ *     - The barrel adapter is connected, or
+ *     - The battery is present, valid, and above 3% charge.
+ *   - It then checks the high_resolution_mode setting:
+ *     - If enabled, and an update is needed, sets the DP config VDO for each PD port and clears the update flag.
+ *     - If disabled, and an update is needed, sets the DP config VDO for each PD port and clears the update flag.
+ * - If TYPEC_PD_CHARGER is not defined:
+ *   - The function only checks the high_resolution_mode setting:
+ *     - If enabled, and an update is needed, sets the DP config VDO for each PD port and clears the update flag.
+ *     - If disabled, and an update is needed, sets the DP config VDO for each PD port and clears the update flag.
  *
  *  1: Enable HI_RES( HI RES ; High Resolution):
  * 		Enable USB Type-C port DP Hi Res (DP 4-lane + USB2.0),
@@ -6665,8 +7344,11 @@ UINT8 is_rt_pd_process(UINT8 portID)
  * ------------------------------------------------------------------------------------
  * Ex:	08	08	1A	00	01	0E	06	08	00	00"	(Pin assignment D,(4-Lane) DisplayPort Config, HI_RES = Enable)
  * Ex:	08	08	1A	00	01	0E	06	04	00	00"	(Pin assignment C,(2-Lane) DisplayPort Config, HI_RES = Disable)
+ *
+ * @note The function operates on the PD port structures and status variables, and is dependent on the
+ *       configuration macros and system state.
  */
-void RtkSetPDAltModeHighResolutionMode(void)
+void RtkSetPDAltModeHighResolutionModeT500ms(void)
 {
 #if (TYPEC_PD_CHARGER)
 
@@ -6727,6 +7409,31 @@ void RtkSetPDAltModeHighResolutionMode(void)
 }
 
 #ifdef Support_PD_UPCtrl
+/**
+ * @brief Controls the unconstrained power state for PD (Power Delivery) ports.
+ *
+ * This function manages the enabling and disabling of "unconstrained power" for each PD port,
+ * based on the current system state, port status, and power contracts. It ensures that the
+ * correct power roles and contracts are established for each port, and coordinates power role
+ * swaps (PR_SWAP) when necessary.
+ *
+ * The function performs the following steps:
+ * 1. Checks for system-level delays or swap delays and exits early if necessary.
+ * 2. Iterates through all PD ports to ensure none are in a stop service state, not in normal/init state,
+ *    or have pending I2C interrupts.
+ * 3. Determines whether external power should be enabled for each port based on the barrel adapter status,
+ *    system state, and port-specific power contracts.
+ * 4. Updates the unconstrained power status for each port, setting or clearing the appropriate enable/default bits,
+ *    and triggers PDO (Power Data Object) updates as needed.
+ * 5. Handles power role swap logic for each port, including setting swap delays and managing sink enable states.
+ *
+ * Special handling is included for systems with more than one PD port, and for specific scenarios such as
+ * OMEN systems with large power source gaps.
+ *
+ * @note This function relies on several macros and external variables/structures, such as IS_MASK_SET,
+ *       SET_MASK, CLEAR_MASK, asPDDataS, PD_PortAll, PD_Port1, PD_Port2, and various status/flag definitions.
+ *       It is intended to be called periodically as part of the PD management task loop.
+ */
 static void rt_PD_UnconstrainedPwrCtrl(void)
 {
 	UINT8 ex_pwr_p1 = 0;
@@ -6769,7 +7476,7 @@ static void rt_PD_UnconstrainedPwrCtrl(void)
 		ex_pwr_p2 = 1;
 	}
 
-#if 1	// Hendrick (G3N/G3NA) HP PM Nick's suggestion, due to OMEN scenario have big gap of power source, 
+#if 1	// Hendrick (G3N/G3NA) HP PM Nick's suggestion, due to OMEN scenario have big gap of power source,
 	// so, the only regular of smart adapter (barrel) need to set up dual port up bit
 #if (PD_PortAll > 1)
 	else

@@ -74,7 +74,7 @@ enum _UCSI_TUNNEL_Proc_
 /* ----------------------- */
 #if (UCSI_SUPPORT)
 	extern XBYTE IfxUcsiInit(XBYTE *pBuffer);
-	extern XBYTE IfxUcsiRun(void);
+	extern XBYTE IfxUcsiRunT10ms(void);
 	extern void IfxUcsiReset(void);
 	//extern BYTE IFX_UCSI_Reg_Read(WORD Cmd_Region, BYTE *R_data_buffer, BYTE R_Length);
 	//extern BYTE IFX_UCSI_Reg_Write(WORD Cmd_Region, BYTE *W_data_buffer, BYTE W_Length);

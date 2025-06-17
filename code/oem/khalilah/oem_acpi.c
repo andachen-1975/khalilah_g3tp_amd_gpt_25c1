@@ -3148,6 +3148,9 @@ void Hook_Setup_AE_reg(void)
  */
 void Hook_68_PDHiResMode(void)
 {
+	/*
+	 * F10 HI_RES, wait PD FW-v2.14 or later then this fuction workable.
+	 */
 #if (TYPEC_PD_SUPPORT)
 
 	switch (System_Pd_type)
@@ -3156,17 +3159,12 @@ void Hook_68_PDHiResMode(void)
 
 	case TI_PD:
 		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
-		//TiSetPDAltModeHighResolutionMode();
 		break;
 #endif
 #if (TYPEC_PD_TYPE & IFX_PD)
 
 	case IFX_PD:
-		/*
-		 * F10 HI_RES, wait PD FW-v2.14 or later then this fuction workable.
-		 */
 		SET_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
-		//	IfxSetPDAltModeHighResolutionMode();
 		break;
 #endif
 #if (TYPEC_PD_TYPE & RTK_PD)

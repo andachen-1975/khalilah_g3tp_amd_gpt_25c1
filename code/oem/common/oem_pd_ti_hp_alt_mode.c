@@ -340,14 +340,15 @@ const UINT8 HPALT_GetVWire_MSG_HEADER[PD_PortAll][8] =
 
 };
 
-//===============================================================================
-//===============================================================================
-//----------------------------------------------------------------------------
-// For SMBus service handler for Async communication with Hook dock [Begin] --
-//----------------------------------------------------------------------------
-//--------------------------------------------------------------------------
-// For SMBus service handler for Async communication with Hook dock [END] --
-//--------------------------------------------------------------------------
+/**
+ * @brief Handles the power button event for the specified port.
+ *
+ * This function is called when the power button is pressed or released.
+ * It performs the necessary actions to handle the power button event
+ * for the given port.
+ *
+ * @param portID The identifier of the port where the power button event occurred.
+ */
 void TI_HOOK_Power_Button_Handler(UINT8 portID)
 {
 	/**
@@ -423,6 +424,17 @@ void TI_HOOK_Power_Button_Handler(UINT8 portID)
 	}
 }
 
+/**
+ * @brief Checks the received message (rdMSG) for validity or specific conditions.
+ *
+ * This function analyzes the provided message buffer and its size to determine
+ * if the message meets certain criteria or is valid according to the protocol.
+ *
+ * @param MSG   Pointer to the message buffer to be checked.
+ * @param bSize Size of the message buffer in bytes.
+ * @return UINT8 Returns a status code indicating the result of the check.
+ *               The meaning of the return value depends on the implementation.
+ */
 UINT8 PD_HPALT_Check_rdMSG(UINT8 *MSG, UINT8 bSize)
 {
 	UINT8 bIsMSGValid = 1;
@@ -440,6 +452,15 @@ UINT8 PD_HPALT_Check_rdMSG(UINT8 *MSG, UINT8 bSize)
 	return bIsMSGValid;
 }
 
+/**
+ * @brief Parses VWire data for the specified port in HP ALT mode.
+ *
+ * This function processes or interprets VWire (Virtual Wire) data for a given port,
+ * identified by the portID parameter, as part of the High Power Alternate (HP ALT) mode
+ * operations in the OEM Power Delivery (PD) stack.
+ *
+ * @param portID The identifier of the port for which VWire data should be parsed.
+ */
 void PD_HPALT_VWireDataParser(UINT8 portID)
 {
 	if (!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done)
@@ -490,6 +511,15 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 	}
 }
 
+/**
+ * @brief Clears the High Power Alternate Mode (HP ALT) related variables for the specified port.
+ *
+ * This function resets or clears all variables associated with the HP ALT mode
+ * for the given port identified by portID. It is typically called during mode
+ * transitions or when reinitializing the port's alternate mode state.
+ *
+ * @param portID The identifier of the port whose HP ALT variables are to be cleared.
+ */
 void PD_ClearHPALTVariables(UINT8 portID)
 {
 	/* release Hook power button, if it's press state. */
@@ -507,6 +537,15 @@ void PD_ClearHPALTVariables(UINT8 portID)
 	asHPALTDataS[portID].WaitState = 0;
 }
 
+/**
+ * @brief Synchronizes the power LED status for a specified port.
+ *
+ * This function updates or synchronizes the status of the power LED
+ * based on the provided power state for the given port ID.
+ *
+ * @param portID    The identifier of the port whose power LED status is to be synchronized.
+ * @param pwr_state The desired power state to set for the LED (e.g., ON, OFF).
+ */
 void Hook_SyncPWRLED_Status(UINT8 portID, UINT8 pwr_state)
 {
 	if (asHPALTDataS[portID].PD_HP_ALT_MODE.field.HAM_VWIRE_ENABLED)
@@ -519,11 +558,19 @@ void Hook_SyncPWRLED_Status(UINT8 portID, UINT8 pwr_state)
 	}
 }
 
+/**
+ * @brief Sets the HOOKPWR (hook power) configuration for a specified port.
+ *
+ * This function configures the power state of the HOOKPWR for the given port.
+ *
+ * @param portID    The identifier of the port to configure.
+ * @param pwr_state The desired power state to set for the port.
+ */
 void PD_SetHOOKPWRConfig(UINT8 portID, UINT8 pwr_state)
 {
 	/*
 	 * [NOTE]
-	 * Because that is called by PD_HPAltModeHandler(),
+	 * Because that is called by PDHPAltModeHandlerT100ms(),
 	 * using common variable to deal with by itself
 	 * such as _PD_HP_HOOK_STATE_TEMP, _PD_HP_ALT_MODE_TEMP and PD_HP_ALT_MODE_WaitState_TEMP
 	 */
@@ -537,6 +584,17 @@ void PD_SetHOOKPWRConfig(UINT8 portID, UINT8 pwr_state)
 	asHPALTDataS[portID].WaitState = 2;		/* Wait for 2-second */
 }
 
+/**
+ * @brief Sets the Vendor Defined Messages (VDMs) buffer for the specified port.
+ *
+ * This function configures the VDMs buffer with the provided message data for a given port.
+ *
+ * @param portID The identifier of the port to set the VDMs buffer for.
+ * @param MSG Pointer to the buffer containing the VDM message data.
+ * @param bSize The size (in bytes) of the VDM message data.
+ *
+ * @return Status code indicating success or failure of the operation.
+ */
 UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 {
 #if (PD_PortAll >= 2)
@@ -628,7 +686,27 @@ UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize)
 	return bSuccess;
 }
 
-void TiPDHPAltModeHandler(UINT8 portID)
+/**
+ * @brief Handles the HP Alternate Mode state machine for the specified PD port every 100ms.
+ *
+ * This function manages the state transitions and actions required for the HP Alternate Mode
+ * (HPALT) on a given USB Power Delivery (PD) port. It checks for ongoing PD processing,
+ * waits for VDM command responses, and processes the HPALT state machine, including
+ * configuration and VWire (virtual wire) power LED control based on system power state.
+ *
+ * The function performs the following:
+ * - Skips processing if PD is busy, waiting for VDM command, or port is not ready.
+ * - Handles state transitions for HPALT_IDLE, HPALT_DETECTED, HPALT_SET_CONFIG, and HPALT_setVWIRE_PWRLED.
+ * - Sends appropriate VDM commands to configure HPALT and control power LED behavior
+ *   according to the system power state (S0, S3, S4, S5).
+ * - Manages LED command sequences and ensures correct state tracking.
+ *
+ * @param portID The identifier of the PD port to process.
+ *
+ * @note This function should be called periodically (every 100ms) as part of the PD task loop.
+ * @note Relies on several global variables and structures for state tracking and configuration.
+ */
+void TiPDHPAltModeHandlerT100ms(UINT8 portID)
 {
 	UINT8 bSuccess = TRUE;
 
@@ -915,6 +993,15 @@ void TiPDHPAltModeHandler(UINT8 portID)
 	}
 }
 
+/**
+ * @brief Handles the power button event for HP Alternate Mode on the specified port.
+ *
+ * This function processes the power button press or release event for the HP Alternate Mode
+ * on the given port. It is responsible for managing the power delivery state or triggering
+ * related actions based on the button event.
+ *
+ * @param portID The identifier of the port where the power button event occurred.
+ */
 void PD_HPAltPwrBtnHandler(UINT8 portID)
 {
 	UINT8 DURATION_Temp;
@@ -943,8 +1030,13 @@ void PD_HPAltPwrBtnHandler(UINT8 portID)
 	}
 }
 
-/*
- * Get Power Button Pressed in PD
+/**
+ * @brief Checks if the power button is pressed on the TI PD (Power Delivery) hardware.
+ *
+ * This function queries the hardware to determine whether the power button
+ * has been pressed. It returns a value indicating the button's state.
+ *
+ * @return UINT8 Returns a non-zero value if the power button is pressed, 0 otherwise.
  */
 UINT8 TiPDGetPowerButtonPressed(void)
 {
@@ -968,6 +1060,16 @@ UINT8 TiPDGetPowerButtonPressed(void)
 	return power_button_pressed;
 }
 
+/**
+ * @brief Handles the event when the power button is released.
+ *
+ * This function is called to process actions required upon the release
+ * of the power button in the Texas Instruments Power Delivery (PD) context.
+ * It may update internal state, notify other components, or trigger
+ * hardware-specific behavior related to power management.
+ *
+ * @note The specific implementation details depend on the system requirements.
+ */
 void TiPDSetPowerButtonRelease(void)
 {
 	UINT8 u8_pd_port;

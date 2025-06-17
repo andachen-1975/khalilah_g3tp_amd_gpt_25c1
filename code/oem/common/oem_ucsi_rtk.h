@@ -101,7 +101,7 @@ typedef struct _sel_lpm_func_no_
 extern const sel_lpm_func select_lpm_func[];
 
 extern void RtkUcsiInit(UINT8 *pBuffer);
-extern void RtkUcsiRun(void);
+extern void RtkUcsiRunT1ms(void);
 extern void RtkUcsiReset(void);
 extern void rt_ucsi_update_status(BYTE portnum, BYTE CCI3, BYTE u8DataLen, BYTE u8NextState);
 extern void rtPPM_SET_STATE(BYTE s);

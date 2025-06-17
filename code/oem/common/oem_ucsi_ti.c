@@ -49,8 +49,15 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum);
 static UINT8 Check_Dev_Contract(UINT8 Status);
 
 
-/*
- * WigglePin:
+/**
+ * @brief Handles a specific event by triggering debug and event queue actions.
+ *
+ * This function is called to process an event identified by its type and number.
+ * It first logs a debug value (0x1F) using TIUCSI_RamDebug, then enqueues the event
+ * using ECQEvent.
+ *
+ * @param Event_type The type of the event to handle.
+ * @param Event_No   The event number to process.
  */
 static void WigglePin(UINT8 Event_type, UINT8 Event_No)		// [CHECKED]
 {
@@ -63,17 +70,15 @@ static void WigglePin(UINT8 Event_type, UINT8 Event_No)		// [CHECKED]
  *   ---- OPM Layer Function Routine -----
  */
 
-/*
- * Function name:
- *   ucsi_opm_set_alert()
- * Description:
- *   EC calls method to inform BIOS about completion of command
- * Arguments:
- *   n/a
- * Return Values:
- *   n/a
- * Note:
- *   n/a
+/**
+ * @brief Sets an alert for the UCSI OPM (Operating Mode).
+ *
+ * This function triggers an alert by calling the WigglePin function with
+ * specific parameters to indicate that a UCSI command has completed.
+ * It is typically used to notify the system or hardware of a completed
+ * UCSI operation.
+ *
+ * @note The function is marked as [CHECKED].
  */
 void ucsi_opm_set_alert(void)		// [CHECKED]
 {
@@ -87,18 +92,15 @@ void ucsi_opm_set_alert(void)		// [CHECKED]
 
 
 #if (_tiSUPPORT_SET_UOM_)
-/*
- * Function name:
- *   ucsi_lpm_set_uom()
- * Description:
- *   Set USB operation mode
- * Arguments:
- *   u8ConNum: connector number
- *   u8OpMode: enum _USB_OPERATION_MODE_ROLE_
- * Return Values:
- *   0: success, 1: wait, other: fail
- * Note:
- *   n/a
+/**
+ * @brief Sets USB operation mode of the UCSI Local Policy Manager (LPM) for a specified connector.
+ *
+ * This function configures the UCSI (USB Type-C Connector System Software Interface)
+ * local policy manager USB operation mode for the given connector number and operation mode.
+ *
+ * @param u8ConNum The connector number to configure.
+ * @param u8OpMode The operation mode to set for Local Policy Manager.
+ * @return UINT8 Returns 0 on success.
  */
 UINT8 ucsi_lpm_set_uom(UINT8 u8ConNum,UINT8 u8OpMode)		// [CHECKED]
 {
@@ -108,18 +110,16 @@ UINT8 ucsi_lpm_set_uom(UINT8 u8ConNum,UINT8 u8OpMode)		// [CHECKED]
 
 #if (_tiSUPPORT_SET_PDM_)
 #if 0
-/*
- * Function name:
- *   ucsi_lpm_set_pdm()
- * Description:
- *   Set power direction mode
- * Arguments:
- *   u8ConNum: connector number
- *   u8OpMode: enum _POWER_DIRECTION_MODE_ROLE_
- * Return Values:
- *   0: success, 1: wait, other: fail
- * Note:
- *   n/a
+/**
+ * @brief Sets the Power Direction Mode (PDM) for a specified connector.
+ *
+ * This function configures the Power Direction Mode (PDM) for the given connector number
+ * and operation mode. The actual implementation should handle the hardware-specific
+ * details for setting the PDM.
+ *
+ * @param u8ConNum The connector number to configure.
+ * @param u8OpMode The operation mode to set for the connector.
+ * @return Returns 0 on success, or an error code on failure.
  */
 UINT8 ucsi_lpm_set_pdm(UINT8 u8ConNum,UINT8 u8OpMode)
 {
@@ -131,18 +131,12 @@ UINT8 ucsi_lpm_set_pdm(UINT8 u8ConNum,UINT8 u8OpMode)
 #if (0)
 #if (_tiSUPPORT_ALT_MODE_DETAILS_)
 
-/*
- * Function name:
- *   ucsi_lpm_get_alt_num()
- * Description:
- *   Get number of alternate mode
- * Arguments:
- *   u8ConNum: connector number
- *   u8Recipient: enum _RECIPIENT_NUM_
- * Return Values:
- *   Number of alternate mode
- * Note:
- *   n/a
+/**
+ * @brief Retrieves the number of alternate modes for a given connector and recipient.
+ *
+ * @param u8ConNum    The connector number to query.
+ * @param u8Recipient The recipient identifier (e.g., device, cable, etc.).
+ * @return UINT8      The number of alternate modes supported. Returns 0 if not implemented.
  */
 UINT8 ucsi_lpm_get_alt_num(UINT8 u8ConNum,UINT8 u8Recipient)
 {
@@ -150,21 +144,20 @@ UINT8 ucsi_lpm_get_alt_num(UINT8 u8ConNum,UINT8 u8Recipient)
 	return 0;
 }
 
-/*
- * Function name:
- *   ucsi_lpm_get_alt_id()
- * Description:
- *   Get SVID & MID of alternate mode
- * Arguments:
- *   u8ConNum: connector number
- *   u8Recipient: enum _RECIPIENT_NUM_
- *   u8Index: alternate mode index
- *   pSVID: SVID data pointer
- *   pMID: MID data pointer
- * Return Values:
- *   0: success, other: fail
- * Note:
- *   n/a
+/**
+ * @brief Retrieves the alternate mode ID for a specified connector.
+ *
+ * This function is intended to obtain the alternate mode identifier (Alt ID)
+ * for a given connector, recipient, and index. The function also outputs the
+ * Standard or Vendor ID (SVID) and the Mode ID (MID) associated with the alternate mode.
+ *
+ * @param u8ConNum   The connector number to query.
+ * @param u8Recipient The recipient type (e.g., cable, device, etc.).
+ * @param u8Index     The index of the alternate mode to retrieve.
+ * @param pSVID       Pointer to a UINT16 variable to receive the SVID.
+ * @param pMID        Pointer to a UINT32 variable to receive the MID.
+ *
+ * @return UINT8      Status code indicating success or failure of the operation.
  */
 UINT8 ucsi_lpm_get_alt_id(UINT8 u8ConNum,UINT8 u8Recipient,UINT8 u8Index,UINT16 *pSVID,UINT32 *pMID)
 {
@@ -172,18 +165,15 @@ UINT8 ucsi_lpm_get_alt_id(UINT8 u8ConNum,UINT8 u8Recipient,UINT8 u8Index,UINT16 
 	return 0;
 }
 
-/*
- * Function name:
- *   ucsi_lpm_get_cam_supported()
- * Description:
- *   Check connector alternate mode supported
- * Arguments:
- *   u8ConNum: connector number
- *   u8Index: alternate mode index
- * Return Values:
- *   TRUE or FALSE
- * Note:
- *   n/a
+/**
+ * @brief Retrieves whether a specific CAM (Current Alternative Mode) is supported for a given connector.
+ *
+ * This function checks if the CAM specified by the index is supported on the connector
+ * identified by u8ConNum. Currently, the implementation is a placeholder and always returns FALSE.
+ *
+ * @param u8ConNum The connector number to query.
+ * @param u8Index The index of the CAM to check for support.
+ * @return UINT8 Returns TRUE if the CAM is supported, FALSE otherwise.
  */
 UINT8 ucsi_lpm_get_cam_supported(UINT8 u8ConNum,UINT8 u8Index)
 {
@@ -191,17 +181,14 @@ UINT8 ucsi_lpm_get_cam_supported(UINT8 u8ConNum,UINT8 u8Index)
 	return FALSE;
 }
 
-/*
- * Function name:
- *   ucsi_get_current_cam()
- * Description:
- *   Get current connector alternate mode
- * Arguments:
- *   u8ConNum: connector number
- * Return Values:
- *   Alternate mode index
- * Note:
- *   n/a
+/**
+ * @brief Retrieves the Current Alternative Mode (CAM) for the specified connector.
+ *
+ * This function is intended to return the current CAM status for a given connector number.
+ * Currently, it is a stub and always returns 0.
+ *
+ * @param u8ConNum The connector number for which to get the current CAM.
+ * @return UINT8 The current CAM value for the specified connector.
  */
 UINT8 ucsi_lpm_get_current_cam(UINT8 u8ConNum)
 {
@@ -210,6 +197,20 @@ UINT8 ucsi_lpm_get_current_cam(UINT8 u8ConNum)
 }
 #endif /* _SUPPORT_ALT_MODE_DETAILS_ */
 #endif
+/**
+ * @brief Resets the PD (Power Delivery) connector for the specified port, with an option for a hard reset.
+ *
+ * This function performs a reset operation on the PD connector for the given port. It first checks if the port number is valid,
+ * then verifies the current PD status to ensure the port is in normal operation and not stopped. If the port is not currently
+ * processing another command and the 4CC command queue is empty, it prepares and sends the appropriate I2C commands to the
+ * PD controller to initiate the reset. The function supports both soft and hard reset modes, determined by the `hard_rst` parameter.
+ * After a successful reset, it reinitializes PD variables for the port.
+ *
+ * @param port     The PD port number to reset. If the port number is out of range, it defaults to the last valid port.
+ * @param hard_rst Set to non-zero to perform a hard reset; zero for a soft reset.
+ *
+ * @return TRUE if the reset operation was successful, FALSE otherwise.
+ */
 static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)	// NEED TO CHECK 0530
 {
 	if (port >= PD_PortAll)
@@ -283,6 +284,17 @@ static UINT8 pd_lpm_connector_reset(UINT8 port, UINT8 hard_rst)	// NEED TO CHECK
 	return FALSE;
 }
 
+/**
+ * @brief Sends a UCSI (USB Type-C Connector System Software Interface) command to the TI PD controller to switch between DFP (Downstream Facing Port) and UFP (Upstream Facing Port) Local Policy Manager.
+ *
+ * This function checks the status of the specified PD port and, if the port is running in normal mode and not stopped,
+ * sends a 4CC command ("SWDF" for DFP or "SWUF" for UFP) to the TI TPS65988 PD controller via I2C.
+ *
+ * @param port   The PD port index to operate on. If the value is greater than or equal to PD_PortAll, it is clamped to (PD_PortAll - 1).
+ * @param ToDfp  If non-zero, sends the "SWDF" command to switch to DFP mode; otherwise, sends the "SWUF" command for UFP mode.
+ *
+ * @return TRUE if the command was successfully sent and acknowledged; FALSE otherwise.
+ */
 static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)		// [CHECKED]
 {
 	if (port >= PD_PortAll)
@@ -331,6 +343,20 @@ static UINT8 pd_lpm_uor(UINT8 port, UINT8 ToDfp)		// [CHECKED]
 }
 
 /* ToCousumer = 0 (Provider) ,else (Consumer)*/
+/**
+ * @brief Sends a Local Policy Manager (LPM) command to the specified PD port.
+ *
+ * This function attempts to send either the "SWSk" (switch to consumer) or "SWSr" (switch to provider)
+ * command to the Texas Instruments TPS65988 device over I2C, depending on the value of @p ToCousumer.
+ * The function first checks if the port is valid and if the PD port is in normal run mode and not stopped.
+ * It then prepares the command buffer and sends it via I2C. The function returns TRUE if the command
+ * was successfully sent, otherwise FALSE.
+ *
+ * @param port        The PD port index to which the command should be sent.
+ * @param ToCousumer  If non-zero, sends the "SWSk" command (switch to consumer); otherwise, sends "SWSr" (switch to provider).
+ *
+ * @return TRUE if the command was successfully sent; FALSE otherwise.
+ */
 static UINT8 pd_lpm_pdr(UINT8 port, UINT8 ToCousumer)		// [CHECKED]
 {
 	if (port >= PD_PortAll)
@@ -380,6 +406,21 @@ static UINT8 pd_lpm_pdr(UINT8 port, UINT8 ToCousumer)		// [CHECKED]
 	return FALSE;
 }
 
+
+/**
+ * @brief Checks the Power Delivery (PD) response result for a given port.
+ *
+ * This function evaluates the PD response status for the specified port and returns a result code:
+ *   - 1: Both PD_PRSwapComplete and PD_Cmd1Complete flags are set in the response status.
+ *   - 3: Only PD_Cmd1Complete is set and the retry timer is still running (decrements the timer).
+ *   - 2: Only PD_Cmd1Complete is set and the retry timer has expired.
+ *   - 0: Otherwise (waiting for completion).
+ *
+ * Debug information is sent via TIUCSI_RamDebug with different codes depending on the result.
+ *
+ * @param port The PD port index to check. If the value is out of range, it is clamped to the maximum valid port.
+ * @return UINT8 Result code indicating the PD command status (see above).
+ */
 /*
 UINT8 chk_pdr_result(UINT8 port)
 {
@@ -415,6 +456,23 @@ UINT8 chk_pdr_result(UINT8 port)
 }
 */
 
+/**
+ * @brief Checks the task return code for a specified port.
+ *
+ * This function verifies the completion status of a PD command for the given port.
+ * It reads the TaskResult from the device via I2C and determines the result:
+ *   - Returns 0xFF if the command is not complete.
+ *   - Returns 0x01 if the TaskResult indicates success (BIT0~BIT3 == 0) and I2C read was successful.
+ *   - Returns 0x03 if the command failed but there are remaining retry attempts (decrements retry timer).
+ *   - Returns 0x02 if the command failed and no retry attempts remain.
+ *
+ * @param port The port index to check.
+ * @return UINT8 Status code:
+ *         - 0xFF: Command not complete.
+ *         - 0x01: Success.
+ *         - 0x03: Retry (retry timer decremented).
+ *         - 0x02: Failure (no retries left).
+ */
 static UINT8 Check_TaskReturnCode(UINT8 port)		// [CHECKED]
 {
 	UINT8 ret = FALSE;
@@ -456,6 +514,17 @@ static UINT8 Check_TaskReturnCode(UINT8 port)		// [CHECKED]
 	return ret;
 }
 
+/**
+ * @brief Checks if the alternate mode connector is present for the specified PD port.
+ *
+ * This function verifies the status of the specified Power Delivery (PD) port and attempts to read
+ * the DisplayPort SID configuration register via I2C if the port is in normal operation and not stopped.
+ * If the read operation is successful, it returns TRUE, indicating the alternate mode connector is present.
+ *
+ * @param port The PD port index to check. If the value is greater than or equal to PD_PortAll,
+ *             it will be clamped to (PD_PortAll - 1).
+ * @return TRUE if the alternate mode connector is detected and the I2C read is successful, FALSE otherwise.
+ */
 static UINT8 pd_lpm_alt_connector_MID(UINT8 port)		// [CHECKED]
 {
 	if (port >= PD_PortAll)
@@ -479,6 +548,26 @@ static UINT8 pd_lpm_alt_connector_MID(UINT8 port)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Discover Alternate Mode SVID for a given PD port.
+ *
+ * This function attempts to discover the SVID (Standard or Vendor ID) for Alternate Mode
+ * on a specified USB Power Delivery (PD) port using the Texas Instruments TPS65988 controller.
+ * It performs several checks and I2C transactions to configure and send the appropriate
+ * Vendor Defined Message (VDM) command based on the PD controller's status and version.
+ *
+ * The function:
+ * - Validates the port number.
+ * - Checks if the current data role is correct.
+ * - Ensures the command register is ready.
+ * - Reads the PD controller status to determine the correct VDM header settings.
+ * - Writes the SVID discovery command to the controller.
+ * - Issues the VDM command and waits for completion.
+ *
+ * @param port The PD port index to operate on.
+ * @param svid The Standard or Vendor ID to discover.
+ * @return TRUE if the SVID discovery command was successfully issued and acknowledged, FALSE otherwise.
+ */
 static UINT8 pd_lpm_alt_discover_svid(UINT8 port, UINT16 svid)		// [CHECKED]
 {
 	UINT8 TI_PD_ver;
@@ -557,6 +646,26 @@ static UINT8 pd_lpm_alt_discover_svid(UINT8 port, UINT16 svid)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Performs alternate mode discovery for a given port and SVID using TI PD controller.
+ *
+ * This function checks the current data role, ensures the command queue is empty,
+ * reads the PD controller status to determine the correct VDM header settings,
+ * and then issues the appropriate I2C commands to initiate alternate mode discovery.
+ *
+ * The function handles specific requirements for the structured VDM header based on
+ * bits 27/28 of register 0x41 (PD3_STATUS) as per TI PD controller documentation.
+ *
+ * @param port The PD port index to perform discovery on.
+ * @param svid The Standard or Vendor ID (SVID) for alternate mode discovery.
+ * @return TRUE if the alternate mode discovery command was successfully issued and acknowledged, FALSE otherwise.
+ *
+ * @note
+ * - If the port index is out of range, it will be clamped to the maximum valid port.
+ * - The function checks the current data role and command queue status before proceeding.
+ * - The VDM header is configured based on the value of bits 27/28 in the PD3_STATUS register.
+ * - The function communicates with the TI PD controller via I2C.
+ */
 static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)		// [CHECKED] NEED TO CHECK 0530
 {
 	UINT8 TI_PD_ver;
@@ -635,6 +744,16 @@ static UINT8 pd_lpm_alt_discover_mode(UINT8 port, UINT16 svid)		// [CHECKED] NEE
 	return FALSE;
 }
 
+/**
+ * @brief Handles alternate mode VDM (Vendor Defined Message) processing for a given PD port in Local Policy Manager.
+ *
+ * This function checks if the specified PD port is in normal running state and not stopped.
+ * If so, it attempts to read the RX VDM register from the TI TPS65988 device over SMBus.
+ * If the read is successful, it copies the received VDM data into the alternate mode buffer.
+ *
+ * @param port The PD port index to process. If the value is out of range, it is clamped to the maximum valid port.
+ * @return Always returns FALSE.
+ */
 static UINT8 pd_lpm_alt_vdm(UINT8 port)		// [CHECKED]
 {
 	if (port >= PD_PortAll)
@@ -653,6 +772,17 @@ static UINT8 pd_lpm_alt_vdm(UINT8 port)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Resets the Local Policy Manager (LPM) state and updates PD port rules.
+ *
+ * This function handles the reset process for the LPM by checking the current
+ * process command step. If the step is `ti_ucsi_ppm_reset`, it performs the following actions:
+ * - Resets the process command.
+ * - Marks the reset as completed in the UCSI CCI register.
+ * - Iterates through all PD ports and sets their Power Role rule to `PD_RULE_Accept`.
+ *
+ * No action is taken for other process command steps.
+ */
 void lpm_reset(void)		// [CHECKED]
 {
 	UINT8 u8_pd_port = 0;
@@ -675,6 +805,24 @@ void lpm_reset(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Handles the Local Policy Manager (LPM) connector reset process.
+ *
+ * This function manages the state machine for resetting a connector, including
+ * handling hard reset requests and error conditions related to battery status.
+ * It checks battery status before proceeding, and steps through the reset
+ * process using the pPPM.u8ProcessCmd_step state variable.
+ *
+ * Steps:
+ * 1. Checks if the battery is present and not destroyed. If not, sets an error and returns.
+ * 2. Handles the connector reset process in multiple steps:
+ *    - ti_ucsi_connector_reset: Initiates the connector reset. If successful, advances to the next step.
+ *    - ti_ucsi_connector_reset_1: Prepares for the next step and sets a delay counter.
+ *    - ti_ucsi_connector_reset_2: Waits for the delay counter to expire, then completes the command.
+ *    - default: No action.
+ *
+ * @note Relies on global variables and macros for state management and error handling.
+ */
 void lpm_con_reset(void)		// [CHECKED]
 {
 	UINT8 con_num;
@@ -720,6 +868,23 @@ void lpm_con_reset(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Handles the process of enabling notification for Local Policy Manager (LPM).
+ *
+ * This function manages the state machine for setting notification enablement
+ * in the UCSI (USB Type-C Connector System Software Interface) context.
+ * It advances the process step and checks for Type-C events on available connectors.
+ * Upon successful completion, it signals the command completion.
+ *
+ * Steps:
+ * - If the current process step is `ti_ucsi_set_notification_enable`, increment the step.
+ * - If the current process step is `ti_ucsi_set_notification_enable_1`:
+ *   - Check Type-C event on connector 0.
+ *   - If there are two connectors, also check connector 1.
+ *   - Signal command completion for connector 0.
+ *
+ * No action is taken for other process steps.
+ */
 void lpm_set_notification_enable(void)		// [CHECKED]
 {
 	switch (pPPM.u8ProcessCmd_step)
@@ -748,6 +913,20 @@ void lpm_set_notification_enable(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Retrieves and sets the connector capability information for a specified connector.
+ *
+ * This function reads the connector number from the UCSI control structure, validates it,
+ * and then sets the appropriate connector capability flags in the message input buffer.
+ * The capabilities set include support for Alternate Mode, USB 3.0, USB 2.0, and DFP-only mode.
+ * If TYPEC_PD_CHARGER is defined, both Provider and Consumer capabilities are set; otherwise,
+ * only Provider capability is set. The function completes by signaling the command completion.
+ *
+ * @note The connector number is extracted from the command specification and adjusted to be zero-based.
+ *       If the connector number exceeds the maximum allowed, it is clamped to the highest valid value.
+ *
+ * @see PPM_CMD_COMPLETED
+ */
 void lpm_get_connector_capability(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -779,6 +958,24 @@ void lpm_get_connector_capability(void)		// [CHECKED]
 	PPM_CMD_COMPLETED(0, 2);		/* if success */
 }
 
+/**
+ * @brief Handles the UCSI (USB Type-C Connector System Software Interface) Set UOR (USB Operation Role) command.
+ *
+ * This function processes the Set UOR command for a specified USB Type-C port, allowing the role to be set to DFP (Downstream Facing Port) or UFP (Upstream Facing Port).
+ * It interprets the command parameters, manages command steps, checks device contracts, and handles command completion or error conditions.
+ *
+ * The function supports retry logic for communication errors and validates command parameters. It updates the process command step and triggers appropriate actions based on the current role and requested operation.
+ *
+ * Command parameters are extracted from the UCSI command specification, and the function ensures the port number is within valid range.
+ *
+ * Error handling includes:
+ *   - Communication errors (with retry timer)
+ *   - Invalid command specification parameters
+ *
+ * Command completion and error macros are used to signal the result of the operation.
+ *
+ * @note This function assumes global structures and macros such as pPPM, asPDDataS, PD_PortAll, and various command step constants are defined elsewhere.
+ */
 void lpm_set_uor(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -897,6 +1094,23 @@ void lpm_set_uor(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Changes the Power Delivery (PD) Power Role rule for a specified port.
+ *
+ * This function reads the current PD control byte from the specified port's controller,
+ * modifies the power role rule according to the PD_Rule parameter, and writes it back
+ * if a change is needed. The function supports switching between Provider, Consumer,
+ * and Accept roles.
+ *
+ * @param Port      The PD port index to configure. If Port >= PD_PortAll, the last valid port is used.
+ * @param PD_Rule   The desired power role rule. Possible values:
+ *                  - BIT0: Provider (sets ProcessSwapToSource, clears ProcessSwapToSink)
+ *                  - BIT1: Consumer (sets ProcessSwapToSink, clears ProcessSwapToSource)
+ *                  - BIT2: Accept (sets both ProcessSwapToSink and ProcessSwapToSource)
+ *
+ * @return TRUE if the rule was successfully changed or was already set as requested,
+ *         FALSE if the operation failed (e.g., I2C communication error).
+ */
 UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule)		// [CHECKED]
 {
 	UINT8 PD_CtrlByte0 = 0;
@@ -956,6 +1170,16 @@ UINT8 Change_PD_PR_Rule(UINT8 Port, UINT8 PD_Rule)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Checks if a device is connected and has a Power Delivery (PD) contract.
+ *
+ * This function evaluates the provided status to determine whether a device is plugged into the port
+ * and if it has established a PD contract. It returns 1 if either the device is not connected or
+ * there is no PD contract, otherwise returns 0.
+ *
+ * @param Status The status byte containing port and contract information.
+ * @return UINT8 Returns 1 if no device is connected or no PD contract exists, 0 otherwise.
+ */
 UINT8 Check_Dev_Contract(UINT8 Status)		// [CHECKED]
 {
 	/*
@@ -969,6 +1193,18 @@ UINT8 Check_Dev_Contract(UINT8 Status)		// [CHECKED]
 	return 0;
 }
 
+/**
+ * @brief Checks the power status of the Power Delivery (PD) port.
+ *
+ * This function checks the power status of the specified PD port number.
+ * The underlying function used to check the status depends on whether
+ * SUPPORT_TI_6699x is defined:
+ *   - If SUPPORT_TI_6699x is defined, it calls PD_GetStatus().
+ *   - Otherwise, it calls PD_GetPowerStatus().
+ *
+ * @param Port_Num The PD port number to check.
+ * @return UINT8 Returns 1 if the power status is active, 0 otherwise.
+ */
 static UINT8 Check_PD_PwrsSatus(UINT8 Port_Num)		// NEED TO CHECK 0530
 {
 #if (SUPPORT_TI_6699x)
@@ -989,6 +1225,37 @@ static UINT8 Check_PD_PwrsSatus(UINT8 Port_Num)		// NEED TO CHECK 0530
 	return 0;
 }
 
+/**
+ * @brief Handles the Power Data Role (PDR) setting for a USB Type-C port.
+ *
+ * This function processes the UCSI (USB Type-C Connector System Software Interface) command to set the Power Data Role
+ * of a specified connector. It interprets the command parameters to determine whether the connector should operate as a
+ * Provider (Source), Consumer (Sink), or accept power swap requests. The function manages the state machine for the
+ * command execution, including retries, error handling, and completion signaling.
+ *
+ * The function supports the following operations based on the command parameter:
+ *   - Set as Provider (Source)
+ *   - Set as Consumer (Sink)
+ *   - Accept power swap requests
+ *
+ * It uses various timers and status checks to ensure proper sequencing and error recovery. Debug information is output
+ * via TIUCSI_RamDebug at key steps for diagnostic purposes.
+ *
+ * Error conditions such as communication errors, incompatible connection partners, and invalid parameters are handled
+ * and reported accordingly.
+ *
+ * @note This function is intended to be called as part of the UCSI command processing flow.
+ *
+ * @see Change_PD_PR_Rule
+ * @see pd_lpm_pdr
+ * @see Check_TaskReturnCode
+ * @see Check_PD_PwrsSatus
+ * @see IS_MASK_SET
+ * @see IS_MASK_CLEAR
+ * @see PPM_SET_ERROR
+ * @see PPM_CMD_ERROR
+ * @see PPM_CMD_COMPLETED
+ */
 void lpm_set_pdr(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -1356,6 +1623,24 @@ void lpm_set_pdr(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Saves alternate mode data into the ALT_DAT_RET array.
+ *
+ * This function stores alternate mode information, including SVID and MID values,
+ * into the ALT_DAT_RET array for a specified number of modes. The SVID is selected
+ * based on the current alternate SVID number, and the MID values are taken from
+ * the SAVE_MID array in reverse order, grouped by four bytes per mode.
+ *
+ * @param Mode_Number The number of alternate modes to save.
+ *
+ * Global Variables Used:
+ * - SAVE_SVID[]: Array containing SVID values.
+ * - u8PD_Get_Alt_SVID_Num: Index for selecting the current SVID.
+ * - SAVE_MID[]: Array containing MID values.
+ * - u8MID_Array_Idx: Index for the current position in the MID array.
+ * - ALT_DAT_RET[]: Array where the alternate mode data is stored.
+ * - u8PD_ALT_Array_Idx: Index for the current position in the ALT_DAT_RET array.
+ */
 static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)	// [CHECKED]
 {
 	UINT8 i,j;
@@ -1375,6 +1660,37 @@ static void SAVE_ALT_DATA_Arry(UINT8 Mode_Number)	// [CHECKED]
 	}
 }
 
+/**
+ * @brief Handles the process of retrieving alternate modes for a given USB Type-C port.
+ *
+ * This function implements a state machine to process the UCSI (USB Type-C Connector System Software Interface)
+ * command for getting alternate modes. It parses the command parameters, manages the discovery of SVIDs (Standard or Vendor ID),
+ * alternate modes, and mode IDs, and fills the response buffer accordingly. The function interacts with hardware or lower-level
+ * protocol functions to send VDMs (Vendor Defined Messages) and read responses.
+ *
+ * The process includes:
+ *   - Parsing recipient, connector number, and alternate mode offset from the command.
+ *   - Validating connector number.
+ *   - Handling different recipients (connector or SOP).
+ *   - Discovering SVIDs and alternate modes through a sequence of VDMs.
+ *   - Reading and storing SVIDs and Mode IDs.
+ *   - Populating the response buffer with alternate mode information.
+ *   - Handling errors and completion status.
+ *
+ * The function uses a state machine with the following steps:
+ *   - ti_get_alt_mode_recipient: Initialize and determine recipient.
+ *   - ti_get_alt_mode_connector_1: Handle alternate mode for connector recipient.
+ *   - ti_get_alt_mode_1: Start SVID discovery for SOP recipient.
+ *   - ti_get_alt_mode_2: Read discovered SVIDs.
+ *   - ti_get_alt_mode_3: Discover modes for each SVID.
+ *   - ti_get_alt_mode_4: Read discovered Mode IDs.
+ *   - ti_get_alt_mode_finish: Prepare and send the response.
+ *   - ti_get_alt_mode_END: Command completed.
+ *   - ti_get_alt_mode_Fail: Handle failure.
+ *
+ * @note This function relies on several global variables and hardware/protocol-specific helper functions.
+ * @note The function is guarded by debug macros and may include debug output when enabled.
+ */
 void lpm_get_alternate_modes(void)		// [CHECKED]
 {
 	UINT8 recipient = pPPM.pUCSI->stControl.pCmdSpec[0] & 0x07;
@@ -1591,6 +1907,20 @@ void lpm_get_alternate_modes(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Retrieves and sets the Current Alternative Mode (CAM) support status for a given connector.
+ *
+ * This function determines the support for DisplayPort (DP) alternate mode for the specified connector
+ * and updates the message input buffer accordingly. Currently, only DP mode is supported for all connectors.
+ * The function also completes the PPM command with a status and message length.
+ *
+ * @note The connector number is extracted from the command specification and is zero-based.
+ *
+ * @remarks
+ * - pPPM.pUCSI->pMsgIn[0]: Set to BIT0 to indicate DP mode support.
+ * - pPPM.pUCSI->pMsgIn[1]: Reserved, set to 0x00.
+ * - PPM_CMD_COMPLETED(0, 2): Marks the command as completed with a message length of 2 bytes.
+ */
 void lpm_get_cam_support(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -1613,6 +1943,22 @@ void lpm_get_cam_support(void)		// [CHECKED]
 	PPM_CMD_COMPLETED(0, 2);
 }
 
+/**
+ * @brief Retrieves the Current Alternative Mode (CAM) status for a specified connector.
+ *
+ * This function determines the connector number from the UCSI command specification,
+ * checks if the connector is currently in DisplayPort (DP) mode and has an active connection
+ * with a current contract. It then sets the appropriate status in the UCSI message input buffer.
+ * The function ensures the connector number does not exceed the maximum allowed value.
+ * Finally, it signals that the PPM command has been completed.
+ *
+ * Preconditions:
+ * - pPPM.pUCSI and asPDDataS must be properly initialized.
+ *
+ * Side Effects:
+ * - Modifies pPPM.pUCSI->pMsgIn[0] to indicate CAM status.
+ * - Calls PPM_CMD_COMPLETED to signal command completion.
+ */
 void lpm_get_current_cam(void)		// [CHECKED]
 {
 	UINT8 con_num = (pPPM.pUCSI->stControl.pCmdSpec[0] & 0x7F) - 1;
@@ -1636,6 +1982,38 @@ void lpm_get_current_cam(void)		// [CHECKED]
 }
 
 
+/**
+ * @brief Retrieves Power Data Objects (PDOs) from the UCSI-compliant TI PD controller.
+ *
+ * This function handles the process of reading either source or sink PDOs from a TI TPS65988 PD controller
+ * via I2C/SMBus, depending on the command parameters provided in the UCSI message. It supports both partner
+ * and local PDO retrieval, and manages the command processing steps through a state machine.
+ *
+ * The function interprets the command parameters to determine:
+ *   - The connector number (`con_num`)
+ *   - Whether to access the partner or local device (`partner`)
+ *   - The offset of the PDO to retrieve (`offset`)
+ *   - Whether to retrieve source or sink PDOs (`source_or_sink`)
+ *
+ * The function uses a step-based state machine (`pPPM.u8ProcessCmd_step`) to manage multi-stage operations,
+ * such as issuing a 4CC command to the PD controller and waiting for the result.
+ *
+ * Debug information is output via `TIUCSI_RamDebug` when enabled.
+ *
+ * On successful retrieval, the requested PDO is copied into the output structure and the command is completed.
+ * If the requested PDO is not available or an error occurs, the command is completed with zero data.
+ *
+ * @note The function assumes the existence of several global buffers and hardware abstraction functions,
+ *       such as `UCSI_PDOs_Buffer`, `PD_I2C_Write_Buffer`, `PD_I2C_Read_Buffer`, `bRSMBusBlock`,
+ *       `I2CCompatibleWrite2Read`, and `Chk_4CC_CMD_Empty_noWait`.
+ *
+ * @warning The function contains hardware-specific logic and magic numbers (e.g., buffer sizes, register addresses)
+ *          that are specific to the TI TPS65988 family of PD controllers.
+ *
+ * @see P_GET_PDOS_STATUS
+ * @see UCSI_PDOs_Buffer
+ * @see pPPM
+ */
 void lpm_get_pdos(void)		// NEED TO CHECK 0530
 {
 	P_GET_PDOS_STATUS st = (P_GET_PDOS_STATUS)(pPPM.pUCSI->pMsgIn);
@@ -1790,11 +2168,39 @@ void lpm_get_pdos(void)		// NEED TO CHECK 0530
 	}
 }
 
+/**
+ * @brief Retrieves the properties of the connected cable.
+ *
+ * This function is responsible for obtaining and processing the cable property
+ * information. It signals the completion of the cable property retrieval command
+ * by invoking the PPM_CMD_COMPLETED macro with appropriate parameters.
+ *
+ * Note: The actual retrieval logic may be implemented elsewhere or handled by
+ * the macro/function call within this function.
+ */
 void lpm_get_cable_property(void)		// [CHECKED]
 {
 	PPM_CMD_COMPLETED(0, 5);
 }
 
+/**
+ * @brief Retrieves and updates the status of a USB Type-C connector.
+ *
+ * This function processes the connector status request by:
+ * - Determining the connector number from the command specification.
+ * - Handling connector events and updating event masks.
+ * - Updating the connector status structure with the latest event and status information.
+ * - Managing the command processing steps to ensure correct status reporting and event handling.
+ *
+ * The function operates in multiple steps:
+ *   - Step 0: Checks for pending events, updates event masks, and determines the next step.
+ *   - Step 1: Forces a status update if no events are pending.
+ *   - Step 2 (default): Fills the status structure with event and status data, including power delivery and charging status.
+ *
+ * Conditional compilation is used to handle charger-specific data population.
+ *
+ * @note The function assumes the existence of global structures and macros such as pPPM, PD_GetStatus, ppm_check_event, TIUCSI_RamDebug, and PPM_CMD_COMPLETED.
+ */
 void lpm_get_connector_status(void)	// [CHECKED]
 {
 	UINT8 i;
@@ -1888,6 +2294,15 @@ void lpm_get_connector_status(void)	// [CHECKED]
 	}
 }
 
+/**
+ * @brief Retrieves the current error status and populates the UCSI message input buffer.
+ *
+ * This function clears the pMsgIn buffer, then fills the first two bytes with the
+ * current error information from pPPM.u16ErrorInfo (little-endian format).
+ * Finally, it signals that the command has been completed with the appropriate data length.
+ *
+ * @note The function assumes that pPPM and its members are properly initialized.
+ */
 void lpm_get_error_status(void)		// [CHECKED]
 {
 	std_memset((UINT8 *)&pPPM.pUCSI->pMsgIn, 0x00, sizeof(pPPM.pUCSI->pMsgIn));
@@ -1896,22 +2311,54 @@ void lpm_get_error_status(void)		// [CHECKED]
 	PPM_CMD_COMPLETED(0, UCSI_GET_ERROR_STATUS_DATA_LENGTH);
 }
 
+/**
+ * @brief Sets the UOM (USB Operation Mode) for Local Policy Manager (LPM).
+ *
+ * This function is intended to configure or set the Unit of Measurement
+ * parameter related to the Local Policy Manager (LPM) operation. The implementation
+ * is currently empty and should be completed as per system requirements.
+ */
 void lpm_set_uom(void)
 {
 	;
 }
 
+/**
+ * @brief Sets the Power Direction Mode (PDM) to Local Policy Manager (LPM).
+ *
+ * This function is intended to configure the PDM for low power operation.
+ * Currently, the implementation is empty and should be completed as needed.
+ */
 void lpm_set_pdm(void)
 {
 	;
 }
 
+/**
+ * @brief Sets a new CAM (Current Alternative Mode) state for Local Policy Manager (LPM).
+ *
+ * This function is intended to update or configure the CAM state related to LPM.
+ * The implementation is currently empty and should be completed as needed.
+ */
 void lpm_set_new_cam(void)
 {
 	;
 }
 
 //void ppm_check_event(UINT8 portnum)
+/**
+ * @brief Checks various event conditions for the specified port and updates notification events.
+ *
+ * This function evaluates multiple status and condition checks for the given port number,
+ * such as external supply, power operation, connector partner status, power direction,
+ * connector status, supported provider, negotiated power level, supported CAM change,
+ * and battery charging status (if enabled). For each condition that is met, the corresponding
+ * notification event bit is set. If any notification event is detected and SyncEvent is true,
+ * the function updates the event mask for the port.
+ *
+ * @param portnum    The port number to check events for.
+ * @param SyncEvent  Indicates whether to synchronize and update the event mask if events are detected.
+ */
 void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)		// [CHECKED]
 {
 	UINT16 notifyevent = 0;
@@ -1985,6 +2432,18 @@ void ppm_check_event(UINT8 portnum, UINT8 SyncEvent)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Reads and processes events for all PD (Power Delivery) ports.
+ *
+ * Iterates through all available PD ports and checks their status. For each port,
+ * if the port is running in normal mode and the stop service flag is not set,
+ * and the port is not currently processing, the function triggers an event check
+ * for the corresponding Type-C port.
+ *
+ * @note The function makes use of macros to check and clear specific status flags.
+ *
+ * NEED TO CHECK 0530: Review required for correctness or potential updates.
+ */
 void LPM_read_event(void)		// NEED TO CHECK 0530
 {
 	UINT8 u8_pd_port;
@@ -2002,18 +2461,18 @@ void LPM_read_event(void)		// NEED TO CHECK 0530
 	}
 }
 
-/*
- * Function name:
- *   ppm_check_external_supply()
- * Description:
- *   check external supply change
- * Arguments:
- *   n/a
- * Return Values:
- *   0: no change and saving current status
- *   1: event change and saving current status
- * Note:
- *   n/a
+/**
+ * @brief Checks and updates the external power supply status for a given port.
+ *
+ * This function verifies if the specified port (by portnum) currently has an active
+ * power contract (as indicated by asPDDataS[portnum].ContractWatt). If so, it checks
+ * if the external supply status has changed from not present to present, and updates
+ * the status accordingly. If there is a change, it returns 1; otherwise, it returns 0.
+ * If the port number is out of range, it is clamped to the maximum valid port index.
+ *
+ * @param portnum The index of the port to check.
+ * @return UINT8 Returns 1 if the external supply status changed from not present to present,
+ *               otherwise returns 0.
  */
 UINT8 ppm_check_external_supply(UINT8 portnum)		// [CHECKED]
 {
@@ -2041,6 +2500,17 @@ UINT8 ppm_check_external_supply(UINT8 portnum)		// [CHECKED]
 	return chg;
 }
 
+/**
+ * @brief Checks if the specified port is in BC1.2 (Battery Charging Specification Revision 1.2) mode.
+ *
+ * This function examines the Status2 field of the asPDDataS structure for the given port number.
+ * It checks if the upper nibble (bits 4-7) of Status2 is within the range (0x20, 0x60),
+ * which indicates BC1.2 mode.
+ *
+ * @param portnum The port number to check. If portnum is greater than or equal to PD_PortAll,
+ *                it will be set to the last valid port (PD_PortAll - 1).
+ * @return UINT8 Returns 1 if the port is in BC1.2 mode, 0 otherwise.
+ */
 static UINT8 PD_IS_BC12(UINT8 portnum)		// [CHECKED]
 {
 	if (portnum >= PD_PortAll)
@@ -2068,6 +2538,20 @@ static UINT8 PD_IS_BC12(UINT8 portnum)		// [CHECKED]
  *   1: event change and saving current status
  * Note:
  *   n/a
+ */
+/**
+ * @brief Checks and updates the power operation mode for a specified port.
+ *
+ * This function determines the current power operation mode of the specified port
+ * based on its connection status and power delivery (PD) state. It evaluates the
+ * port's status to identify if it is operating as a Sink or Source, and further
+ * distinguishes between various power operation modes such as PD, BC1.2, USB default
+ * current, 1.5A current, or 3A current. If the detected operation mode differs from
+ * the previously stored mode, it updates the mode and returns 1 to indicate a change.
+ * Otherwise, it returns 0.
+ *
+ * @param portnum The port number to check.
+ * @return 1 if the power operation mode has changed and was updated, 0 otherwise.
  */
 static UINT8 ppm_check_power_operation(UINT8 portnum)		// [CHECKED]
 {
@@ -2471,12 +2955,8 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 			{
 				if (pd_battery_delay_count == 0)
 				{
-					RamDebug(0xA0);
-
 					if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 					{
-						RamDebug(0xA1);
-
 						switch (u8SUITABLE_ADAPTER_ID)
 						{
 						case (System_230W):
@@ -2514,14 +2994,19 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 							 && IS_MASK_SET(asPDDataS[portnum].Status1, PdCurContract))
 					{
 						status = typec_battery_charging_status_normal_charging;
-						RamDebug(0xA2);
 					}
-					else if (asPDDataS[portnum].ContractWatt < (65*2))
+					else if (asPDDataS[portnum].ContractWatt < K_TYPEC_ADAPTER_MIN)
 					{
 						status = typec_battery_charging_status_not_charging;
-						RamDebug(0xAA);
 					}
 				}
+			}
+		}
+		else
+		{
+			if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
+			{
+				status = typec_battery_charging_status_normal_charging;
 			}
 		}
 	}
@@ -2593,13 +3078,11 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* add for UCSI */
 #endif
 		{
-			RamDebug(0xAC);
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			return 1;
 		}
 		else
 		{
-			RamDebug(0xAD);
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = status;
 		}
@@ -3327,19 +3810,22 @@ void TiUcsiInit(UINT8 *pBuffer)		// [CHECKED]
 	}
 }
 
-/*
- * Function name:
- *   UcsiRun()
- * Description:
- *   PPM state machine
- * Arguments:
- *   n/a
- * Return Values:
- *   0: no alert to OPM, other: set alert to OPM
- * Note:
- *   n/a
+/**
+ * @brief Executes the 10ms periodic state machine for the TI UCSI PPM.
+ *
+ * This function is called every 10ms to process the current state of the PPM (Platform Policy Manager).
+ * It checks the current state of the PPM and calls the corresponding state handler function.
+ * The state machine includes the following states:
+ *   - PPM_IDLE_0: Calls ppm_state_idle_0()
+ *   - PPM_IDLE_1: Calls ppm_state_idle_1()
+ *   - PPM_BUSY: Calls ppm_state_busy()
+ *   - PPM_PROCESS_CMD: Calls ppm_state_process_cmd()
+ *   - PPM_WAIT_CMD_ACK: Calls ppm_state_wait_cmd_ack()
+ *   - PPM_WAIT_ASYNC_EV_ACK: Calls ppm_state_wait_async_ev_ack()
+ *
+ * The function only processes states if the current state is less than PPM_STATE_MAX.
  */
-void TiUcsiRun(void)
+void TiUcsiRunT10ms(void)
 {
 	//static UINT8 u8state = 0xFE;
 	if (pPPM.u8State < PPM_STATE_MAX)

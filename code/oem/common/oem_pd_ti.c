@@ -95,24 +95,67 @@ const sRPDOPFuncStruct asRPDOPFuncStruct[] =
 
 /* Get infomation use! */
 
+/**
+ * @brief Checks if a PD1 (Power Delivery 1) interrupt has occurred.
+ *
+ * This function determines whether an interrupt related to PD1 has been triggered.
+ *
+ * @return UINT8 Returns a non-zero value if a PD1 interrupt is detected, otherwise returns 0.
+ */
 UINT8 is_pd1_Int(void)		// [CHECKED]
 {
 	return IS_PD1_IRQ_ASSERT();
 }
 
+/**
+ * @brief Checks if PD2 interrupt has occurred.
+ *
+ * This function determines whether the PD2 (Power Delivery 2) interrupt
+ * event has been triggered. It returns a value indicating the interrupt status.
+ *
+ * @return UINT8 Returns non-zero if the PD2 interrupt has occurred, zero otherwise.
+ */
 UINT8 is_pd2_Int(void)		// [CHECKED]
 {
 	return IS_PD2_IRQ_ASSERT();
 }
 
+/**
+ * @brief Hook function called when SMBUS access success event occurs.
+ *
+ * This function is intended to be used as a callback or hook that is triggered
+ * upon a successful condition of SMBUS access . The specific actions performed by this
+ * function depend on the implementation details.
+ *
+ * @note [CHECKED] indicates that this function has been reviewed.
+ */
 void Hook_Ok(void)		// [CHECKED]
 {
 }
 
+/**
+ * @brief   Handles failure conditions by executing necessary failure routines.
+ *
+ * This function is called when a failure is detected in the system.
+ * It should contain the logic to safely handle or report the failure,
+ * such as logging the error, resetting hardware, or entering a safe state.
+ *
+ * @note    The specific actions performed by this hook depend on the
+ *          application requirements and system design.
+ */
 void Hook_Fail(void)		// [CHECKED]
 {
 }
 
+/**
+ * @brief Initializes the power-on sequence for the Texas Instruments Power Delivery (PD) controller.
+ *
+ * This function performs the necessary initialization steps required to power on
+ * the TI PD controller. It should be called during system startup or when the PD
+ * controller needs to be re-initialized after a reset or power cycle.
+ *
+ * @note Review and verification of the initialization steps may be required (see comment "NEED TO CHECK 0613").
+ */
 void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 {
 #if (TYPEC_PD_ROMLESS)
@@ -211,6 +254,14 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 }
 
 #if (PD_MUX_ERROR_HANDLING)
+/**
+ * @brief Retrieves the DisplayPort (DP) SID (Standard ID) status for the specified port.
+ *
+ * This function queries the status of the DisplayPort SID for a given port number.
+ *
+ * @param PortN The port number for which to retrieve the DP SID status.
+ * @return UINT8 The status of the DP SID for the specified port.
+ */
 UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN)
 {
 	if (PortN >= PD_PortAll)
@@ -296,6 +347,17 @@ UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN)
 	return FALSE;
 }
 
+/**
+ * @brief Resets the USB Power Delivery (PD) multiplexer for the specified port.
+ *
+ * This function performs a reset operation on the PD multiplexer hardware
+ * associated with the given port number. It is typically used to reinitialize
+ * the PD mux in case of errors or during reconfiguration.
+ *
+ * @param PortN The port number for which the PD mux reset should be performed.
+ * @return UINT8 Status code indicating the result of the reset operation.
+ *         Typically, 0 for success, non-zero for failure.
+ */
 UINT8 Ti_PD_MuxReset(UINT8 PortN)
 {
 	if (PortN >= PD_PortAll)
@@ -336,6 +398,17 @@ UINT8 Ti_PD_MuxReset(UINT8 PortN)
 	return FALSE;
 }
 
+/**
+ * @brief Handles the exit procedure for Alternate Mode on the specified port.
+ *
+ * This function is responsible for performing the necessary operations to exit
+ * Alternate Mode for the given port number. It may include hardware de-initialization,
+ * state cleanup, or protocol-specific actions required to safely leave Alternate Mode.
+ *
+ * @param PortN The port number for which Alternate Mode exit is to be performed.
+ * @return UINT8 Status code indicating the result of the operation.
+ *         Typically, 0 indicates success, while non-zero values indicate errors.
+ */
 UINT8 Ti_PD_AltModeExit(UINT8 PortN)
 {
 	if (PortN >= PD_PortAll)
@@ -383,6 +456,18 @@ UINT8 Ti_PD_AltModeExit(UINT8 PortN)
 	return FALSE;
 }
 
+/**
+ * @brief Handles the entry process for Alternate Mode on the specified port.
+ *
+ * This function is responsible for initiating and managing the entry into
+ * Alternate Mode for the given port number. It typically interacts with
+ * hardware or protocol layers to configure the port for Alternate Mode
+ * operation as per the USB Power Delivery (PD) specification.
+ *
+ * @param PortN The port number for which Alternate Mode entry is to be performed.
+ * @return UINT8 Status code indicating the result of the operation.
+ *         Typically, 0 indicates success, while non-zero values indicate errors.
+ */
 UINT8 Ti_PD_AltModeEntry(UINT8 PortN)
 {
 	if (PortN >= PD_PortAll)
@@ -419,6 +504,14 @@ UINT8 Ti_PD_AltModeEntry(UINT8 PortN)
 	return FALSE;
 }
 
+/**
+ * @brief Handles AMD error checking and processing.
+ *
+ * This function is responsible for detecting and managing errors related to AMD components.
+ * It performs necessary checks and executes appropriate error handling routines.
+ *
+ * @note Ensure that this function is called whenever AMD error status needs to be verified.
+ */
 void CHK_AMD_Error_Handle()
 {
 	UINT8 u8_pd_port;
@@ -432,6 +525,16 @@ void CHK_AMD_Error_Handle()
 	}
 }
 
+/**
+ * @brief Resets the error handling flags related to the multiplexer (Mux).
+ *
+ * This function clears or resets any internal flags used for tracking
+ * Mux-related errors, ensuring the system is in a known good state
+ * before further Mux operations are performed.
+ *
+ * Typical use cases include error recovery routines or system reinitialization
+ * where previous Mux error states must be cleared.
+ */
 void Reset_Mux_Error_Handle_Flags()
 {
 	UINT8 u8_pd_port;
@@ -449,6 +552,17 @@ void Reset_Mux_Error_Handle_Flags()
 }
 
 
+/**
+ * @brief Checks and handles the reset condition for the MUX (Multiplexer).
+ *
+ * This function monitors the state of the MUX and performs necessary actions
+ * if a reset condition is detected. The exact behavior depends on the hardware
+ * and system requirements. It is typically called periodically or in response
+ * to specific events to ensure the MUX remains in a valid state.
+ *
+ * @note Ensure that any hardware-specific dependencies are properly initialized
+ * before calling this function.
+ */
 void Check_Mux_Reset()		// [CHECKED]
 {
 	UINT8 u8_pd_port;
@@ -526,6 +640,15 @@ void Check_Mux_Reset()		// [CHECKED]
 }
 #endif /* PD_MUX_ERROR_HANDLING */
 
+/**
+ * @brief Sets the event mask for the specified USB Power Delivery (USB PD) port.
+ *
+ * This function configures the event mask for the given USB PD port, enabling or disabling
+ * specific events as required by the application.
+ *
+ * @param Port_Num The number of the USB PD port to configure.
+ * @return UINT8 Status code indicating the result of the operation.
+ */
 UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -681,6 +804,14 @@ UINT8 USBPD_SetEvtMask(UINT8 Port_Num)		// [CHECKED]
 #endif
 }
 
+/**
+ * @brief Retrieves the Standard or Structured Vendor ID (SVID) for the specified port.
+ *
+ * This function returns the SVID associated with the given port number.
+ *
+ * @param Port_Num The port number for which to retrieve the SVID.
+ * @return UINT8 The SVID corresponding to the specified port.
+ */
 UINT8 PD_GetSVID(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -699,6 +830,14 @@ UINT8 PD_GetSVID(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the currently active Power Data Object (PDO) for the specified port.
+ *
+ * This function returns the index or identifier of the active PDO for the given port number.
+ *
+ * @param Port_Num The number of the port for which to get the active PDO.
+ * @return UINT8 The active PDO index or identifier for the specified port.
+ */
 UINT8 PD_GetActivePDO(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -729,6 +868,14 @@ UINT8 PD_GetActivePDO(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the currently active Request Data Object (RDO) for the specified port.
+ *
+ * This function returns the active RDO index or value for the given port number.
+ *
+ * @param Port_Num The port number for which to get the active RDO.
+ * @return UINT8 The active RDO associated with the specified port.
+ */
 UINT8 PD_GetActiveRDO(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -756,6 +903,14 @@ UINT8 PD_GetActiveRDO(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the Power Delivery (PD) version for the specified port.
+ *
+ * This function returns the PD version associated with the given port number.
+ *
+ * @param Port_Num The number of the port for which to get the PD version.
+ * @return UINT8 The PD version of the specified port.
+ */
 UINT8 PD_GetVersion(UINT8 Port_Num)		// [CHECKED]
 {
 	UINT8 k;
@@ -787,6 +942,14 @@ UINT8 PD_GetVersion(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the OTP (One-Time Programmable) configuration for the specified port.
+ *
+ * This function accesses and returns the OTP configuration value associated with the given port number.
+ *
+ * @param Port_Num The port number for which the OTP configuration is requested.
+ * @return UINT8 The OTP configuration value for the specified port.
+ */
 UINT8 PD_GetOTPConfig(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -829,6 +992,15 @@ UINT8 PD_GetOTPConfig(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Sets the port role for the Texas Instruments Power Delivery (PD) controller.
+ *
+ * This function configures the port role (such as source, sink, or dual-role) for the
+ * TI PD controller. The specific implementation details and parameters may depend on
+ * the hardware and application requirements.
+ *
+ * @note The implementation of this function needs to be checked or updated (see comment "NEED TO CHECK 0528").
+ */
 void TiPDSetPortRole(void)		// NEED TO CHECK 0528
 {
 	UINT8 u8_pd_port;
@@ -851,8 +1023,15 @@ void TiPDSetPortRole(void)		// NEED TO CHECK 0528
 	}
 }
 
-/*
+/**
+ * @brief Sets the current limit for the specified port.
+ *
+ * This function configures the current (in units defined by implementation)
+ * for a given port number on the TI Power Delivery (PD) controller.
  * Setting TYPE-C port current when system loading change
+ *
+ * @param port_num      The port number to configure.
+ * @param port_current  The current limit to set for the specified port.
  */
 void TiPdSetPortCurrent(UINT8 port_num, UINT8 port_current)
 {
@@ -868,6 +1047,15 @@ void TiPdSetPortCurrent(UINT8 port_num, UINT8 port_current)
 	}
 }
 
+/**
+ * @brief Clears the dead battery condition for the specified port.
+ *
+ * This function is used to clear or reset the dead battery status on the given port.
+ * It is typically called when the system detects that the port is no longer in a dead battery state.
+ *
+ * @param Port_Num The port number for which to clear the dead battery condition.
+ * @return UINT8 Status code indicating success or failure of the operation.
+ */
 UINT8 PD_ClrDeadBattery(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -896,6 +1084,14 @@ UINT8 PD_ClrDeadBattery(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the custom version for the specified port.
+ *
+ * This function returns the custom version information associated with the given port number.
+ *
+ * @param Port_Num The port number for which to retrieve the custom version.
+ * @return UINT8 The custom version value for the specified port.
+ */
 UINT8 PD_GetCusVerion(UINT8 Port_Num)		// [CHECKED]
 {
 	UINT8 i;
@@ -924,6 +1120,15 @@ UINT8 PD_GetCusVerion(UINT8 Port_Num)		// [CHECKED]
 /*
  * Status register (0x1A) change. get plug in / out
  */
+/**
+ * @brief Retrieves the status of the specified Power Delivery (PD) port.
+ *
+ * This function returns the current status of the PD port identified by the given port number.
+ *
+ *
+ * @param Port_Num The number of the PD port to query.
+ * @return UINT8 The status of the specified PD port.
+ */
 UINT8 PD_GetStatus(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -948,6 +1153,15 @@ UINT8 PD_GetStatus(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the Power Data Object (PDO) for the specified port.
+ *
+ * This function returns the PDO value associated with the given port number.
+ * It may require additional checks for EPR PDO as indicated by the comment.
+ *
+ * @param Port_Num The port number for which to retrieve the PDO.
+ * @return UINT8 The PDO value for the specified port.
+ */
 UINT8 PD_GetPDO(UINT8 Port_Num)		// NEED TO CHECK 0523 CHECK EPR PDO
 {
 	if (Port_Num >= PD_PortAll)
@@ -979,6 +1193,18 @@ UINT8 PD_GetPDO(UINT8 Port_Num)		// NEED TO CHECK 0523 CHECK EPR PDO
 /*
  * PD Status register (0x40) change
  */
+/**
+ * @brief Retrieves the Power Delivery (PD) status for the specified port.
+ *
+ * This function checks and returns the current PD status of the given port number.
+ * The returned value indicates the status as defined by the PD specification or
+ * implementation details.
+ *
+ * @param Port_Num The port number for which to retrieve the PD status.
+ * @return UINT8 The PD status of the specified port.
+ *
+ * @note NEED TO CHECK 0523: Review the implementation or usage as indicated by the comment.
+ */
 UINT8 PD_GetPdStatus(UINT8 Port_Num)		// NEED TO CHECK 0523
 {
 	if (Port_Num >= PD_PortAll)
@@ -1008,6 +1234,14 @@ UINT8 PD_GetPdStatus(UINT8 Port_Num)		// NEED TO CHECK 0523
 /*
  * Data Status register (0x5F) change
  */
+/**
+ * @brief Retrieves the data status for the specified port.
+ *
+ * This function checks and returns the data status associated with the given port number.
+ *
+ * @param Port_Num The port number for which the data status is to be retrieved.
+ * @return UINT8 The data status of the specified port.
+ */
 UINT8 PD_GetDataStatus(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -1034,6 +1268,14 @@ UINT8 PD_GetDataStatus(UINT8 Port_Num)		// [CHECKED]
 
 /*
  * Power Status register (0x3F) change.
+ */
+/**
+ * @brief Retrieves the power status of the specified port.
+ *
+ * This function checks and returns the current power status for the given port number.
+ *
+ * @param Port_Num The port number for which to retrieve the power status.
+ * @return UINT8 The power status of the specified port.
  */
 UINT8 PD_GetPowerStatus(UINT8 Port_Num)		// [CHECKED]
 {
@@ -1064,6 +1306,16 @@ UINT8 PD_GetPowerStatus(UINT8 Port_Num)		// [CHECKED]
 #endif
 }
 
+/**
+ * @brief Retrieves the power path status for the specified port.
+ *
+ * This function returns the current power path configuration or status
+ * for the given port number. The returned value indicates the active
+ * power path or related status as defined by the system.
+ *
+ * @param Port_Num The port number for which to get the power path status.
+ * @return UINT8 The power path status or configuration for the specified port.
+ */
 UINT8 TiPDGetPowerPath(UINT8 Port_Num)		// [CHECKED]
 {
 	UINT8 Temp_Status = 0x00;
@@ -1144,6 +1396,18 @@ UINT8 TiPDGetPowerPath(UINT8 Port_Num)		// [CHECKED]
 #endif
 }
 
+/**
+ * @brief Disables power on the specified port for the TI Power Delivery (PD) controller.
+ *
+ * This function is intended to disable the power output for a given port number
+ * on the TI PD controller. The implementation details may vary depending on the
+ * hardware and firmware requirements.
+ *
+ * @param Port_Num The port number for which power should be disabled.
+ * @return UINT8 Status code indicating success or failure of the operation.
+ *
+ * @note NEED TO CHECK 0523: Review the implementation for correctness as of May 2023.
+ */
 UINT8 TiPDSetPowerDisable(UINT8 Port_Num)		// NEED TO CHECK 0523
 {
 	if (Port_Num >= PD_PortAll)
@@ -1178,6 +1442,14 @@ UINT8 TiPDSetPowerDisable(UINT8 Port_Num)		// NEED TO CHECK 0523
 #endif
 }
 
+/**
+ * @brief Enables power on the specified port for the TI PD controller.
+ *
+ * This function sets the power enable state for the given port number.
+ *
+ * @param Port_Num The port number for which to enable power.
+ * @return UINT8 Status code indicating success or failure of the operation.
+ */
 UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 {
 #if (SUPPORT_SRDY_RETRY)
@@ -1371,6 +1643,14 @@ UINT8 TiPDSetPowerEnable(UINT8 Port_Num)
 #endif
 }
 
+/**
+ * @brief Retrieves the current boot mode for the specified port.
+ *
+ * This function returns the boot mode status for the given port number.
+ *
+ * @param Port_Num The port number for which to get the boot mode.
+ * @return UINT8 The boot mode value for the specified port.
+ */
 UINT8 PD_GetBootMode(UINT8 Port_Num)		// [CHECKED]
 {
 #if (TYPEC_PD_ROMLESS)
@@ -1449,6 +1729,15 @@ UINT8 PD_GetBootMode(UINT8 Port_Num)		// [CHECKED]
 }
 
 #if (TYPEC_PD_PORT_POWER_CONTROL)
+/**
+ * @brief Controls the power to the GPIO for a specified port.
+ *
+ * This function enables or disables the power to the GPIO associated with the given port number.
+ *
+ * @param Port_Num The port number for which the GPIO power control is to be applied.
+ * @param enable Set to 1 to enable power, or 0 to disable power.
+ * @return UINT8 Returns 0 on success, or an error code on failure.
+ */
 UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -1484,6 +1773,14 @@ UINT8 PD_GpioPowerCtrl(UINT8 Port_Num, UINT8 enable)		// [CHECKED]
 #endif
 
 #if (HP_ALT_MODE_SUPPORT)
+/**
+ * @brief Retrieves the Vendor ID (VID) status for the specified port.
+ *
+ * This function returns the VID status associated with the given port number.
+ *
+ * @param Port_Num The port number for which to get the VID status.
+ * @return UINT8 The VID status of the specified port.
+ */
 UINT8 PD_GetVID_STATUS(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -1516,6 +1813,16 @@ UINT8 PD_GetVID_STATUS(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the Vendor ID (VID) from an Attention (ATT) Vendor Defined Message (VDM) for the specified port.
+ *
+ * This function processes the Attention VDM received on the given port and extracts the Vendor ID (VID)
+ * associated with the message. It is typically used in USB Power Delivery (PD) communication to identify
+ * the vendor of the device sending the Attention message.
+ *
+ * @param Port_Num The port number from which to retrieve the VID from the Attention VDM.
+ * @return UINT8 The extracted Vendor ID (VID) from the Attention VDM.
+ */
 UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -1540,6 +1847,15 @@ UINT8 PD_GetVID_ATT_VDM(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Retrieves the Vendor ID (VID) for other Vendor Defined Messages (VDM) on the specified port.
+ *
+ * This function is used to obtain the VID associated with non-standard or other VDMs
+ * for a given port number in the Power Delivery (PD) protocol context.
+ *
+ * @param Port_Num The port number for which the VID is to be retrieved.
+ * @return UINT8 The Vendor ID corresponding to the specified port's other VDMs.
+ */
 UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -1565,8 +1881,22 @@ UINT8 PD_GetVID_OTHER_VDM(UINT8 Port_Num)		// [CHECKED]
 }
 #endif
 
-/*1 ms */
-void Oem_Pd_OpCmdCenter(void)		// [CHECKED]
+/**
+ * @brief Periodic operation command handler for PD (Power Delivery) center.
+ *
+ * This function is called every 5 milliseconds to handle periodic tasks
+ * related to the PD operation command center. It manages time-sensitive
+ * operations, state updates, and communication required for PD functionality.
+ *
+ * Typical responsibilities may include:
+ * - Monitoring PD status and events
+ * - Executing scheduled PD commands
+ * - Updating internal state machines
+ * - Handling timeouts and retries
+ *
+ * Ensure this function is invoked at a consistent 5ms interval for correct operation.
+ */
+void Oem_Pd_OpCmdCenterT5ms(void)
 {
 	UINT8 u8_pd_port, j, k;
 
@@ -1600,12 +1930,14 @@ void Oem_Pd_OpCmdCenter(void)		// [CHECKED]
 	}
 }
 
-/*
- * Need retry
- * 1. PDO
- * 2. SVID
+/**
+ * @brief Handles the event when SMBus PD data status is OK for a given port.
+ *
+ * This function is called to process or handle the scenario where the SMBus Power Delivery
+ * (PD) data status is reported as OK for the specified port number.
+ *
+ * @param Port_Num The port number (UINT8) for which the data status is OK.
  */
-
 void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)		// [CHECKED]
 {
 	UINT8 u8_pd_port;
@@ -1684,6 +2016,16 @@ void Hook_SMBPdGetDataStatusOk(UINT8 Port_Num)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Retrieves and processes the SMBus PD (Power Delivery) status for the specified port.
+ *
+ * This function checks and updates the status of the SMBus Power Delivery for the given port number.
+ * It may perform hardware or protocol-specific operations to determine if the status is OK.
+ *
+ * @param Port_Num The port number (UINT8) for which the PD status is to be checked.
+ *
+ * @note The implementation may require verification or further checks (see comment "NEED TO CHECK 0523").
+ */
 void Hook_SMBPdGetStatusOk(UINT8 Port_Num)		// NEED TO CHECK 0523
 {
 #if (SUPPORT_TI_6699x)
@@ -1838,6 +2180,13 @@ void Hook_SMBPdGetStatusOk(UINT8 Port_Num)		// NEED TO CHECK 0523
 	}
 }
 
+/**
+ * @brief Handles the event when the PD (Power Delivery) status is OK for the specified port.
+ *
+ * This function is called to process or respond to the PD status OK event for a given port number.
+ *
+ * @param Port_Num The port number (UINT8) for which the PD status is OK.
+ */
 void Hook_SMBPdGetPdStatusOk(UINT8 Port_Num)
 {
 	UINT8 bTemp;
@@ -1894,6 +2243,16 @@ void Hook_SMBPdGetPdStatusOk(UINT8 Port_Num)
 	//	}
 }
 
+/**
+ * @brief Retrieves the power status OK signal for the specified SMBus PD port.
+ *
+ * This function checks and returns the power status (OK or not) for the given
+ * port number on the SMBus Power Delivery (PD) interface.
+ *
+ * @param Port_Num The port number for which to retrieve the power status.
+ *
+ * @note Ensure that Port_Num is within the valid range for the hardware.
+ */
 void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)		// [CHECKED]
 {
 	UINT8 u8_pd_port;
@@ -1943,6 +2302,17 @@ void Hook_SMBPdGetPwrStatusOk(UINT8 Port_Num)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Handles the event when the active Power Data Object (PDO) is successfully retrieved for a specific port.
+ *
+ * This function is called when the system has successfully obtained the active PDO for the specified port number.
+ * It may perform actions such as updating internal state, notifying other modules, or triggering further processing
+ * based on the active PDO information.
+ *
+ * @param Port_Num The port number for which the active PDO retrieval was successful.
+ *
+ * @note This function may require further verification or modification as indicated by the comment "NEED TO CHECK 0528".
+ */
 void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)		// NEED TO CHECK 0528
 {
 	UINT8 *u8PDO_RetryCnt;
@@ -1997,6 +2367,15 @@ void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)		// NEED TO CHECK 0528
 #endif
 }
 
+/**
+ * @brief Checks the currently active Power Data Object (PDO).
+ *
+ * This function is responsible for verifying the status of the active PDO.
+ * It may be used to ensure that the correct PDO is selected and active,
+ * and to perform any necessary actions or checks related to power delivery.
+ *
+ * @note The implementation details should be reviewed and updated as needed.
+ */
 void Hook_CheckActivePDO(void)		// NEED TO CHECK 0528
 {
 #if 0
@@ -2048,6 +2427,17 @@ void Hook_CheckActivePDO(void)		// NEED TO CHECK 0528
 #endif
 }
 
+/**
+ * @brief Initializes Power Delivery (PD) variables for the specified port.
+ *
+ * This function sets up or resets the PD-related variables for a given port.
+ * The initialization behavior may depend on the value of the 'all' parameter.
+ *
+ * @param PortN The port number to initialize.
+ * @param all If non-zero, initializes variables for all ports; otherwise, only for the specified port.
+ *
+ * @note Function implementation needs to be checked as of 05/07.
+ */
 void PD_Init_Var(UINT8 PortN, UINT8 all)		// NEED TO CHECK 0507
 {
 	if (all)
@@ -2123,6 +2513,14 @@ void PD_Init_Var(UINT8 PortN,UINT8 all)
 }
 #endif
 
+/**
+ * @brief Checks if the 4CC (Four-Character Code) command queue is empty for the specified port.
+ *
+ * This function determines whether there are any pending 4CC commands for the given port number.
+ *
+ * @param Port_Num The port number to check for pending 4CC commands.
+ * @return UINT8 Returns a non-zero value if the 4CC command queue is empty, zero otherwise.
+ */
 UINT8 PD_Chk4ccCmdEmpty(UINT8 Port_Num)		// NEED TO CHECK 0528
 {
 	UINT16 count = 0;
@@ -2172,8 +2570,18 @@ UINT8 PD_Chk4ccCmdEmpty(UINT8 Port_Num)		// NEED TO CHECK 0528
 	I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[Port_Num].address, 6, PD_I2C_Write_Buffer, 0, PD_I2C_Read_Buffer);
 	return 0;
 }
-
-//Data Status register (0x5F) change
+/*
+ * Data Status register (0x5F) change
+ */
+ /**
+ * @brief Retrieves the 4CC (Four-Character Code) command return value for the specified port.
+ *
+ * This function is used to obtain the result of a 4CC command operation for a given port number.
+ * The exact nature of the 4CC command and its return value may depend on the implementation details.
+ *
+ * @param Port_Num The port number for which to retrieve the 4CC command return value.
+ * @return UINT8 The return value of the 4CC command for the specified port.
+ */
 UINT8 PD_Get4ccCmdRet(UINT8 Port_Num)		// NEED TO CHECK 0528
 {
 	if (Port_Num >= PD_PortAll)
@@ -2213,6 +2621,15 @@ UINT8 PD_Get4ccCmdRet(UINT8 Port_Num)		// NEED TO CHECK 0528
 	return TRUE;
 }
 
+/**
+ * @brief Handles the SMBus PD (Power Delivery) interrupt event for the specified port.
+ *
+ * This function is called when an interrupt event related to SMBus Power Delivery
+ * occurs on the given port. It processes the interrupt and performs any necessary
+ * actions to handle the event.
+ *
+ * @param PortN The port number (UINT8) for which the interrupt event occurred.
+ */
 void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 {
 	if (IS_MASK_SET(PD_IntRBuf[0], BIT3) || IS_MASK_SET(PD_IntRBuf[3], BIT2)) // Plug in / out , Status register (0x1A) change.
@@ -2382,6 +2799,13 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 #endif
 }
 
+/**
+ * @brief Initializes the Power Delivery (PD) port.
+ *
+ * This function performs the necessary initialization for the specified PD port.
+ *
+ * @param Port_Num The number of the PD port to initialize.
+ */
 void PD_Port_Init(UINT8 Port_Num)
 {
 	// if in main() start,  PD still in boot mode. can't get 'APP'
@@ -2614,6 +3038,16 @@ void PD_Port_Init(UINT8 Port_Num)
 	}
 }
 
+/**
+ * @brief Initializes the OEM Power Delivery (PD) interface.
+ *
+ * This function sets up and configures the necessary hardware and software
+ * components required for Power Delivery operations in the OEM context.
+ * It should be called during system initialization before any PD-related
+ * functionality is used.
+ *
+ * @note This function is platform-specific and may interact with TI PD controllers.
+ */
 void Oem_Pd_Init(void)
 {
 	UINT8 u8_pd_port, Port_Num;
@@ -2691,6 +3125,17 @@ void Oem_Pd_Init(void)
 }
 
 #if (SUP_PD_Mode_Check)
+/**
+ * @brief Checks the current Power Delivery (PD) mode and performs necessary actions.
+ *
+ * This function evaluates the current PD mode status and executes any required
+ * operations or state transitions based on the mode. It is typically called
+ * periodically or in response to PD-related events to ensure the system remains
+ * in the correct operating mode.
+ *
+ * @note The specific actions performed depend on the implementation and the
+ *       supported PD modes.
+ */
 void PD_Mode_Check(void)
 {
 	BYTE ret=0;
@@ -2725,6 +3170,15 @@ void PD_Mode_Check(void)
 }
 #endif
 
+/**
+ * @brief Handles the interrupt service routine for the OEM Power Delivery (PD) module.
+ *
+ * This function is called when a PD-related interrupt occurs. It processes
+ * the interrupt and performs necessary actions to handle PD events.
+ *
+ * @note Ensure this function is executed with minimal latency to maintain
+ *       proper PD communication and event handling.
+ */
 void Oem_Pd_InterruptService(void)		// [CHECKED]
 {
 	UINT8 u8_pd_port, j;
@@ -2799,6 +3253,15 @@ void Oem_Pd_InterruptService(void)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Monitors the Watchdog Timer (WDT) status for the OEM Power Delivery (PD) module.
+ *
+ * This function is responsible for checking and handling the Watchdog Timer (WDT)
+ * within the OEM PD context. It may perform actions such as resetting the WDT,
+ * logging WDT events, or taking corrective measures if a WDT timeout is detected.
+ *
+ * @note Review required: Function implementation needs to be checked as of 0528.
+ */
 void Oem_Pd_WdtMonitor(void)		// NEED TO CHECK 0528
 {
 	UINT8 reinit = 0;
@@ -2876,6 +3339,13 @@ void Oem_Pd_WdtMonitor(void)		// NEED TO CHECK 0528
 	}
 }
 
+/**
+ * @brief Reconnects the specified TI port.
+ *
+ * This function handles the reconnection process for the given port.
+ *
+ * @param Port The port number (of type UINT8) to be reconnected.
+ */
 void Ti_Port_Reconnect(UINT8 Port)		// [CHECKED]
 {
 	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_PORT_CONFIG, PD_I2C_Read_Buffer, 0))
@@ -2889,6 +3359,17 @@ void Ti_Port_Reconnect(UINT8 Port)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Checks the BC1.2 (Battery Charging Specification Revision 1.2) status for the specified port.
+ *
+ * This function performs necessary checks or operations related to BC1.2 compliance
+ * on the given port. The implementation details may include detection of charging
+ * capabilities, current limits, or other BC1.2 related features.
+ *
+ * @param Port The port number (UINT8) to check for BC1.2 status.
+ *
+ * @note Review and verification may be required (see comment "NEED TO CHECK 0528").
+ */
 void TiCheck_PD_BC12(UINT8 Port)		// NEED TO CHECK 0528
 {
 	UINT8 ada = 0;
@@ -3021,6 +3502,15 @@ void TiCheck_PD_BC12(UINT8 Port)		// NEED TO CHECK 0528
 #endif //Support_PD_BC12
 }
 
+/**
+ * @brief Sets the Power Delivery (PD) BC1.2 configuration for a specified port.
+ *
+ * This function configures the PD BC1.2 (Battery Charging Specification Revision 1.2)
+ * settings for the given port using the provided configuration value.
+ *
+ * @param Port The port number to configure.
+ * @param wrPdConfig The PD BC1.2 configuration value to write.
+ */
 void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 {
 	UINT8 bSuccess = 0;
@@ -3135,6 +3625,16 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 	}
 }
 
+/**
+ * @brief Checks the status or configuration of a Smart Adapter on the specified port.
+ *
+ * This function performs necessary checks or validations related to a Smart Adapter
+ * connected to the given port. The specific checks performed should be detailed in the
+ * implementation. This function may be used to ensure compatibility, safety, or
+ * correct operation of the Smart Adapter.
+ *
+ * @param Port The port number (of type UINT8) to check for a Smart Adapter.
+ */
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
@@ -3313,6 +3813,15 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 	}
 }
 
+/**
+ * @brief Checks the power status of the PD (Power Delivery) port.
+ *
+ * This static function is responsible for verifying the current power state
+ * of the PD port and taking appropriate actions based on the status.
+ * It is intended for internal use within this source file.
+ *
+ * @note This function does not take any parameters and does not return a value.
+ */
 static void Oem_Pd_CheckPortPwr(void)
 {
 	UINT8 u8_pd_port;
@@ -3731,6 +4240,16 @@ static void Oem_Pd_CheckPortPwr(void)
 	}
 }
 
+/**
+ * @brief Checks if the current PD (Power Delivery) port usage exceeds predefined limits.
+ *
+ * This static function is responsible for verifying whether the number of active
+ * PD ports or their usage parameters remain within the allowed boundaries.
+ * It is typically used to enforce hardware or software constraints on the
+ * number of simultaneously active PD ports, preventing overuse or conflicts.
+ *
+ * Note: As a static function, it is intended for internal use within this source file.
+ */
 static void Oem_Pd_CheckPortLimit(void)
 {
 	UINT8 pd_pindex, u8_pd_port;
@@ -3800,6 +4319,13 @@ static void Oem_Pd_CheckPortLimit(void)
 	}
 }
 
+/**
+ * @brief Sets the power delivery (PD) port limit for the specified port.
+ *
+ * This function configures or restricts the PD capabilities for the given port.
+ *
+ * @param port The PD port number to set the limit for.
+ */
 void Oem_Pd_SetPortLimit(UINT8 port)
 {
 #if (TYPEC_PD_POWER_LIMIT)
@@ -3917,6 +4443,12 @@ void Oem_Pd_SetPortLimit(UINT8 port)
 #endif
 }
 
+/**
+ * @brief Determines if the specified port is currently processing a TI PD (Texas Instruments Power Delivery) event.
+ *
+ * @param portID The identifier of the port to check.
+ * @return UINT8 Returns a non-zero value if the port is processing a TI PD event, otherwise returns 0.
+ */
 UINT8 is_ti_pd_process(UINT8 portID)
 {
 	UINT8 u8_pd_port, k;
@@ -3948,6 +4480,16 @@ UINT8 is_ti_pd_process(UINT8 portID)
 	return FALSE;
 }
 
+/**
+ * @brief Returns the 4CC (Four-Character Code) return code for a given port and command number.
+ *
+ * This function retrieves the return code associated with a specific 4CC command
+ * for the specified port.
+ *
+ * @param port The port number to query.
+ * @param CmdNum The command number (4CC) to retrieve the return code for.
+ * @return BYTE The return code corresponding to the specified port and command.
+ */
 BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum)
 {
 	//	BYTE PD_Cmd;
@@ -3970,6 +4512,15 @@ BYTE PD_4CC_ReturnCode(BYTE port, BYTE CmdNum)
 	return 0xFF;
 }
 
+/**
+ * @brief Waits for a 4CC (Four Character Code) command response on the specified port.
+ *
+ * This function waits for a response to a 4CC command sent to the device connected
+ * to the given port. It returns a status code indicating the result of the wait operation.
+ *
+ * @param Port The port number to wait for the 4CC command response.
+ * @return UINT8 Status code indicating the result of the wait operation.
+ */
 UINT8 Wait_4CC_CMD_ret(UINT8 Port)	// [CHECKED]
 {
 	UINT16 u16Count = 0;
@@ -4028,6 +4579,17 @@ UINT8 Wait_4CC_CMD_ret(UINT8 Port)	// [CHECKED]
 	return 0;
 }
 
+/**
+ * @brief Checks if the specified 4CC (Four Character Code) command buffer is empty for a given port.
+ *
+ * This function determines whether the command buffer associated with the specified
+ * port and command is empty. It is typically used to verify if a new command can be issued
+ * or if the buffer is ready for processing.
+ *
+ * @param Port The port number to check.
+ * @param cmd The 4CC command identifier to check for emptiness.
+ * @return UINT8 Returns a non-zero value if the command buffer is empty, zero otherwise.
+ */
 UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd)		// NEED TO CHECK 0528
 {
 	UINT8 bSUCCESS = 0;
@@ -4058,6 +4620,17 @@ UINT8 Chk_4CC_CMD_Empty(UINT8 Port, UINT8 cmd)		// NEED TO CHECK 0528
 	return 0;
 }
 
+/**
+ * @brief Checks if the specified 4CC command queue is empty for a given port without waiting.
+ *
+ * This function checks whether the command queue associated with the specified
+ * port and command (cmd) is empty. It performs the check immediately and does not wait
+ * for the queue to become empty.
+ *
+ * @param Port The port number to check.
+ * @param cmd The 4CC command identifier to check for emptiness.
+ * @return UINT8 Returns a non-zero value if the command queue is empty, zero otherwise.
+ */
 UINT8 Chk_4CC_CMD_Empty_noWait(UINT8 Port, UINT8 cmd)
 {
 	PD_I2C_Write_Buffer[0] = cmd;
@@ -4080,6 +4653,15 @@ UINT8 Chk_4CC_CMD_Empty_noWait(UINT8 Port, UINT8 cmd)
 #define PD1_PatchAddr	0x28
 #define PD2_PatchAddr	0x38
 
+/**
+ * @brief Retrieves the flash status of the Power Delivery (PD) controller for the specified port.
+ *
+ * This function checks and returns the current flash status of the PD controller
+ * associated with the given port number.
+ *
+ * @param Port_Num The port number for which to get the PD flash status.
+ * @return UINT8 The flash status of the PD controller for the specified port.
+ */
 UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)		// [CHECKED]
 {
 	if (Port_Num >= PD_PortAll)
@@ -4108,6 +4690,18 @@ UINT8 PD_GetPDFlashStatus(UINT8 Port_Num)		// [CHECKED]
 	return FALSE;
 }
 
+/**
+ * @brief Handles the return of a patch command for the specified port.
+ *
+ * This function processes the completion or return of a patch command
+ * for the given port number. The specific behavior and actions taken
+ * within this function may depend on the implementation details and
+ * requirements of the patch command protocol.
+ *
+ * @param Port_Num The port number (UINT8) for which the patch command return is being handled.
+ *
+ * @note Review required as indicated by the comment "NEED TO CHECK 0524".
+ */
 void PD_PatchCmdReturn(UINT8 Port_Num)	// NEED TO CHECK 0524
 {
 	/* get cmd status */
@@ -4124,6 +4718,16 @@ void PD_PatchCmdReturn(UINT8 Port_Num)	// NEED TO CHECK 0524
 #define PatchModeIntEnCmd       0xC1
 #define PatchModeIntDisCmd      0xC2
 
+/**
+ * @brief Patches or updates the interrupt settings for a specified port.
+ *
+ * This function modifies the interrupt configuration for the given port number
+ * based on the provided mode. It is typically used to adjust hardware or
+ * protocol-specific interrupt behaviors at runtime.
+ *
+ * @param Port_Num The port number whose interrupt settings are to be patched.
+ * @param mode The mode or configuration value to apply to the interrupt settings.
+ */
 void PD_PatchIntSetting(UINT8 Port_Num, UINT8 mode)
 {
 	UINT8 u8_pd_port;
@@ -4179,6 +4783,17 @@ void PD_PatchIntSetting(UINT8 Port_Num, UINT8 mode)
 #define PatchModeReady	BIT0
 #define PatchModeCmdOk	BIT1
 
+/**
+ * @brief Handles the Patch Interrupt Service for the specified port.
+ *
+ * This function processes the interrupt service routine related to the PD (Power Delivery)
+ * patch for the given port number. It is typically called in response to an interrupt event
+ * and performs necessary actions to handle the event.
+ *
+ * @param Port_Num The port number for which the interrupt service is to be handled.
+ * @return Status code indicating the result of the interrupt service handling.
+ *         Typically, 0 indicates success, while other values indicate errors.
+ */
 UINT8 PD_PatchIntService(UINT8 Port_Num)
 {
 	UINT8 ret = 0x00;
@@ -4207,6 +4822,14 @@ UINT8 PD_PatchIntService(UINT8 Port_Num)
 	return ret;
 }
 
+/**
+ * @brief Retrieves the current Power Delivery (PD) mode for the specified port.
+ *
+ * This function returns the PD mode associated with the given port number.
+ *
+ * @param Port_Num The port number for which to retrieve the PD mode.
+ * @return UINT8 The current PD mode of the specified port.
+ */
 UINT8 PD_PatchGetMode(UINT8 Port_Num)
 {
 	UINT8 mode = ti_pd_get_mode_status_unknow;
@@ -4218,6 +4841,14 @@ UINT8 PD_PatchGetMode(UINT8 Port_Num)
 #define Fix_PDROM_Address		0x007A8080
 #define Fix_PDROM_Size			0x00003100
 
+/**
+ * @brief Writes patch data to the specified port.
+ *
+ * This function handles the process of writing patch data for a given port number.
+ *
+ * @param Port_Num The port number to which the patch data will be written.
+ * @return UINT8 Status code indicating the result of the write operation.
+ */
 UINT8 PD_PatchWriteData(UINT8 Port_Num)
 {
 	UINT8 ret = 0;
@@ -4260,9 +4891,15 @@ UINT8 PD_PatchWriteData(UINT8 Port_Num)
 	Mirror_SPITriState();
 	return ret;
 }
-// -----------------------------------------------
-// Call from CORE_MAIN.C
-//------------------------------------------------
+
+/**
+ * @brief Loads the PD (Power Delivery) patch code for the specified port.
+ *
+ * This function is responsible for loading or applying the necessary patch code
+ * for Power Delivery operations on the given port.
+ *
+ * @param port The port number (of type UINT8) for which the PD patch code should be loaded.
+ */
 void PD_PatchLoadCode(UINT8 port)
 {
 	UINT8 j = 0;
@@ -4473,18 +5110,23 @@ void PD_PatchLoadCode(UINT8 port)
 }
 #endif // TYPEC_PD_ROMLESS
 
-// *********************************************************************************************************************
-// TiSetPDAltModeHighResolutionMode:    // for TI PD chip
-//
-// 1: Enable HI_RES(High Resolution):
-//    Enable USB Type-C port DP Hi Res (DP 4-lane + USB2.0), CC log DisplayPort configure to Pin Assignment C (0x406)
-//
-// 0: Disable HI_RES(High Resolution): (F10 default of HI_RES is disable)
-//    Disable USB Type-C port DP Hi Res(DP 2-lane + USB3.0), CC log DisplayPort configure to Pin Assignment D (0x806)
-//
-// [TI-TPS65994: Reg:0x51(DP_SID_CONFIG) byte2 (bit19)]
-// *********************************************************************************************************************
-void TiSetPDAltModeHighResolutionMode()
+/**
+ * @brief Sets the PD (Power Delivery) Alternate Mode to High Resolution mode with a 500ms timing.
+ *
+ * This function configures the system to operate in High Resolution mode for PD Alternate Mode,
+ * applying a delay or timing of 500 milliseconds as required by the protocol or hardware specification.
+ *
+ * 1: Enable HI_RES(High Resolution):
+ *    Enable USB Type-C port DP Hi Res (DP 4-lane + USB2.0), CC log DisplayPort configure to Pin Assignment C (0x406)
+ *
+ * 0: Disable HI_RES(High Resolution): (F10 default of HI_RES is disable)
+ *    Disable USB Type-C port DP Hi Res(DP 2-lane + USB3.0), CC log DisplayPort configure to Pin Assignment D (0x806)
+ *
+ * [TI-TPS65994: Reg:0x51(DP_SID_CONFIG) byte2 (bit19)]
+ *
+ * @note The exact behavior and side effects depend on the implementation details and hardware context.
+ */
+void TiSetPDAltModeHighResolutionModeT500ms(void)
 {
 	UINT8 Port_Num = 0;
 
@@ -4580,6 +5222,16 @@ void TiSetPDAltModeHighResolutionMode()
 	}
 }
 
+/**
+ * @brief Sets the system status to Power Delivery (PD) mode for TI platform.
+ *
+ * This function updates the system status to indicate that the device is operating
+ * in Power Delivery (PD) mode. It is specific to the Texas Instruments (TI) platform
+ * implementation.
+ *
+ * @note The exact behavior and side effects depend on the underlying hardware and
+ *       system requirements.
+ */
 void TiSetSystemStatusToPD(void)
 {
 	UINT8 i;
@@ -4627,6 +5279,16 @@ void TiSetSystemStatusToPD(void)
 }
 
 #if (SUPPORT_EPR_CHANGE)
+/**
+ * @brief Sets the EPR (Extended Power Range) validity status for the specified port.
+ *
+ * This function updates the EPR valid flag for the given port based on the control value provided.
+ *
+ * @param Port_x The port number to set the EPR validity for.
+ * @param bCtrl  Control value indicating whether to enable or disable EPR validity.
+ *               (Typically, non-zero to enable, zero to disable.)
+ * @return UINT8 Returns a status code indicating success or failure of the operation.
+ */
 UINT8 Ti_Set_EPR_Valid(UINT8 Port_x, UINT8 bCtrl)
 {
 	UINT8 ret=0;
@@ -4681,6 +5343,14 @@ UINT8 Ti_Set_EPR_Valid(UINT8 Port_x, UINT8 bCtrl)
 	return ret;
 }
 
+/**
+ * @brief Monitors and handles changes to the EPR (Extended Power Range) state for the specified port.
+ *
+ * This function is called when there is a change in the EPR status on the given port.
+ * It performs necessary monitoring and handling procedures to ensure proper EPR operation.
+ *
+ * @param Port_x The identifier of the port (UINT8) for which the EPR change is being monitored.
+ */
 void Ti_Monitor_CHANGE_EPR(UINT8 Port_x)
 {
 	if (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status0, PdRunInNormal+PdRunInit)
@@ -4711,6 +5381,14 @@ void Ti_Monitor_CHANGE_EPR(UINT8 Port_x)
 
 #if (Spport_Set_PD_UPbit_2)
 #if (PD_PortAll == 1)
+/**
+ * @brief Sets the Power Delivery (PD) unconstrained power configuration for a specified port.
+ *
+ * This function configures the PD unconstrained power setting for the given port.
+ *
+ * @param Port The PD port number to configure.
+ * @param wrPDUPConfig The configuration value to set for unconstrained power.
+ */
 void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
 {
 	BYTE bSuccess = 0;
@@ -4785,6 +5463,17 @@ void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
 	}
 }
 
+/**
+ * @brief Checks if the Power Delivery (PD) is operating in unconstrained power mode.
+ *
+ * This function evaluates the current PD state to determine whether the system
+ * is in an unconstrained power condition, which may affect power management or
+ * safety features. The specific actions and checks performed within this function
+ * depend on the implementation details and system requirements.
+ *
+ * @note Ensure that this function is called at appropriate times in the PD state
+ *       machine to maintain correct power management behavior.
+ */
 void ti_Check_PD_UnconstrainedPower(void)
 {
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
@@ -4806,15 +5495,32 @@ void ti_Check_PD_UnconstrainedPower(void)
 #endif
 #endif
 
+/**
+ * @brief Periodic 1ms task handler for TI platform.
+ *
+ * This function is intended to be called every 1 millisecond.
+ * It performs periodic operations required by the TI platform.
+ *
+ * @note Ensure this function is invoked at a 1ms interval for correct operation.
+ */
 void TiT1msTask(void)
 {
-	//Oem_Pd_InterruptService();
 }
 
+/**
+ * @brief Periodic 5ms task handler for TI PD operations.
+ *
+ * This function is called every 5ms to perform periodic tasks related to
+ * Power Delivery (PD) operations. It executes the following actions:
+ * - Handles PD interrupt service routines.
+ * - Processes PD operation commands for the 5ms interval.
+ * - Optionally checks for unconstrained power on the PD port if the
+ *   Spport_Set_PD_UPbit_2 macro is enabled and PD_PortAll is set to 1.
+ */
 void TiT5msTask(void)
 {
 	Oem_Pd_InterruptService();
-	Oem_Pd_OpCmdCenter();
+	Oem_Pd_OpCmdCenterT5ms();
 #if (Spport_Set_PD_UPbit_2)
 #if (PD_PortAll == 1)
 	ti_Check_PD_UnconstrainedPower();
@@ -4822,6 +5528,21 @@ void TiT5msTask(void)
 #endif
 }
 
+/**
+ * @brief Periodic 10ms task handler for TI PD (Power Delivery) operations.
+ *
+ * This function is called every 10ms to handle various TI-specific PD tasks, such as:
+ * - Managing the delay for enabling PS_RDY (Power Supply Ready) signal for each PD port.
+ * - Monitoring and handling EPR (Extended Power Range) changes if supported.
+ *
+ * Conditional compilation is used to include/exclude features based on configuration macros:
+ * - SUPPORT_SINK_READY: Enables sink readiness and PS_RDY delay management.
+ * - SUPPORT_EPR_CHANGE: Enables monitoring of EPR changes.
+ * - PD_PortAll: Determines the number of PD ports to manage.
+ *
+ * The function decrements the PS_RDY enable delay counters for each port if they are non-zero,
+ * and calls monitoring functions for EPR changes as required.
+ */
 void TiT10msTask(void)
 {
 #if (SUPPORT_SINK_READY)
@@ -4863,11 +5584,28 @@ void TiT10msTask(void)
 #endif
 }
 
+/**
+ * @brief Periodic 100ms task for TI platform.
+ *
+ * This function is called every 100ms and is responsible for initializing
+ * the OEM Power Delivery (PD) module by invoking the Oem_Pd_Init() function.
+ * It may be used to ensure that the PD module is regularly re-initialized
+ * or checked as part of the system's periodic tasks.
+ */
 void TiT100msTask(void)
 {
 	Oem_Pd_Init();
 }
 
+/**
+ * @brief Periodic 500ms task for Type-C PD (Power Delivery) management.
+ *
+ * This function is called every 500ms to perform various Power Delivery related checks and actions:
+ * - If TYPEC_PD_CHARGER is enabled, monitors the PD watchdog timer.
+ * - Checks the power status of the PD ports.
+ * - Checks the power limit status of the PD ports.
+ * - Sets the power limit for PD_Port1 and PD_Port2 (e.g., 3A/0.9A).
+ */
 void TiT500msTask(void)
 {
 #if (TYPEC_PD_CHARGER)

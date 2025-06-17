@@ -14,7 +14,7 @@
 
 #if ((TYPEC_PD_TYPE & TI_PD) && HP_ALT_MODE_SUPPORT)
 	extern void PD_HPALT_VWireDataParser(UINT8 portID);
-	extern void TiPDHPAltModeHandler(UINT8 portID);
+	extern void TiPDHPAltModeHandlerT100ms(UINT8 portID);
 	extern void PD_HPAltPwrBtnHandler(UINT8 portID);
 
 	extern UINT8 PD_HPALT_SetVDMsBuf(UINT8 portID, UINT8 *MSG, UINT8 bSize);

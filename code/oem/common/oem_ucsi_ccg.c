@@ -16,6 +16,16 @@
 #if ((TYPEC_PD_TYPE & IFX_PD) && (UCSI_SUPPORT))
 
 #if 0
+/**
+ * @brief Generates a test pulse on the CCG (Configuration Channel Gate) line.
+ *
+ * This function configures the GPCRE6 pin as an output and ensures BIT6 of GPDRE is cleared.
+ * It then generates a specified number of test pulses (proc_step) on the pin by toggling BIT6
+ * of GPDRE. Each pulse consists of setting and clearing BIT6, with delays in between to control
+ * the pulse width and spacing. The delays are implemented by writing to the WNCKR register.
+ *
+ * @param proc_step The number of test pulses to generate.
+ */
 void CCG_TEST_PULSE(BYTE proc_step)
 {
 	BYTE cnt;
@@ -39,6 +49,17 @@ void CCG_TEST_PULSE(BYTE proc_step)
 	}
 }
 #endif
+
+/**
+ * @brief Updates the UCSI status register by performing an I2C write-then-read operation.
+ *
+ * This function prepares the I2C write buffer with the address of the UCSI status register,
+ * then initiates a write-then-read transaction to the Cypress IFX UCSI device. The status
+ * register value is read into the provided buffer.
+ *
+ * @return TRUE if the I2C transaction was successful and the status register was updated,
+ *         FALSE otherwise.
+ */
 static BYTE IFX_UPDATE_UCSI_STATUS(void)
 {
 	PD_I2C_Write_Buffer[0] = PD_CmdAddr_LSB(CY_PD_REG_UCSI_STATUS);
@@ -52,6 +73,19 @@ static BYTE IFX_UPDATE_UCSI_STATUS(void)
 	return FALSE;
 }
 
+/**
+ * @brief Reads data from a UCSI register via I2C.
+ *
+ * This function prepares a command buffer with the specified register address,
+ * then performs an I2C-compatible write-then-read operation to retrieve data
+ * from the UCSI register.
+ *
+ * @param Cmd_Region      The register address to read from.
+ * @param R_data_buffer   Pointer to the buffer where the read data will be stored.
+ * @param R_Length        Number of bytes to read.
+ *
+ * @return TRUE if the read operation was successful, FALSE otherwise.
+ */
 static BYTE IFX_UCSI_Reg_Read(WORD Cmd_Region,BYTE *R_data_buffer,BYTE R_Length)
 {
 	UCSI_TUNNEL_Buffer[0] = PD_CmdAddr_LSB(Cmd_Region);
@@ -65,6 +99,18 @@ static BYTE IFX_UCSI_Reg_Read(WORD Cmd_Region,BYTE *R_data_buffer,BYTE R_Length)
 	return FALSE;
 }
 
+/**
+ * @brief Writes data to a UCSI register via I2C.
+ *
+ * This function prepares a buffer with the command region address and the data to be written,
+ * then sends it over I2C to the specified UCSI device. The function returns TRUE if the write
+ * operation is successful, otherwise returns FALSE.
+ *
+ * @param Cmd_Region The command region address to write to.
+ * @param W_data_buffer Pointer to the data buffer containing the bytes to write.
+ * @param W_Length Number of bytes to write from the data buffer.
+ * @return TRUE if the write operation is successful, FALSE otherwise.
+ */
 static BYTE IFX_UCSI_Reg_Write(WORD Cmd_Region,BYTE *W_data_buffer,BYTE W_Length)
 {
 	BYTE i;
@@ -85,7 +131,12 @@ static BYTE IFX_UCSI_Reg_Write(WORD Cmd_Region,BYTE *W_data_buffer,BYTE W_Length
 	return FALSE;
 }
 
-
+/**
+ * @brief Resets the PPM handle structure while preserving the UCSI data pointer.
+ *
+ * This function saves the current UCSI data pointer, clears the entire PPM handle structure,
+ * and then restores the UCSI data pointer to ensure it is not lost during the reset.
+ */
 void IfxUcsiReset(void)
 {
 	P_UCSI_DATA p = pPPM.pUCSI;
@@ -93,6 +144,18 @@ void IfxUcsiReset(void)
 	pPPM.pUCSI = p;
 }
 
+/**
+ * @brief Initializes the UCSI (USB Type-C Connector System Software Interface) data structure.
+ *
+ * This function initializes the UCSI data structure by zeroing out the provided buffer,
+ * assigning it to the global UCSI pointer, and performing a UCSI reset. It also sets
+ * the UCSI tunnel process and step variables to their initial states.
+ *
+ * @param pBuffer Pointer to a buffer that will be used for the UCSI data structure.
+ *                The buffer must be large enough to hold a T_UCSI_DATA structure.
+ *
+ * @return The size of the T_UCSI_DATA structure.
+ */
 BYTE IfxUcsiInit(XBYTE *pBuffer)
 {
 	if (pBuffer)
@@ -116,6 +179,17 @@ void IFX_Tunnel_Proc_Change(BYTE proc_step)
 	u8UCSI_Tunnel_Proc = proc_step;
 }
 
+/**
+ * @brief Releases the IFX interrupt by setting the corresponding interrupt pin high.
+ *
+ * This function writes to the IFX interrupt register to release the IFX_INT# pin (set it high),
+ * effectively clearing the interrupt. It prepares a buffer with the register address and the
+ * interrupt value to be cleared, then performs an I2C write operation. If the operation is
+ * successful, it clears relevant interrupt status flags and logs a debug value.
+ *
+ * @param INTR The interrupt bitmask to release (write one to clear for BIT3).
+ * @return Returns TRUE if the interrupt was successfully released, FALSE otherwise.
+ */
 BYTE IFX_Tunnel_Release_Interrupt(BYTE INTR)
 {
 	XBYTE result = FALSE;
@@ -135,7 +209,16 @@ BYTE IFX_Tunnel_Release_Interrupt(BYTE INTR)
 	return result;
 }
 
-
+/**
+ * @brief Sets an alert for the IFX tunnel based on the notification mask.
+ *
+ * This function checks if the BIT0 flag is set in the pPPM.u16NotifyMask.
+ * If set, it performs the following actions:
+ *   - Logs a debug value (0xC5) using UCSI_TUNNEL_DEBUG.
+ *   - Sets the OPM_Read_Done_Flag in u8UCSI_OPM_Read_Done.
+ *   - Triggers an ECQ event with code 0x81 and SCIMODE_FORCE mode.
+ * If the BIT0 flag is not set, it logs a different debug value (0xC6).
+ */
 void IFX_tunnel_set_alert(void)
 {
 	if (pPPM.u16NotifyMask & BIT0)
@@ -153,6 +236,17 @@ void IFX_tunnel_set_alert(void)
 }
 
 #if 0
+/**
+ * @brief Reads the interrupt status from the IFX device via I2C.
+ *
+ * This function prepares a command buffer and performs an I2C write-then-read
+ * operation to retrieve the interrupt status from the IFX device. The status
+ * byte is stored in the global variable `u8UCSI_Int_Status` if the operation
+ * is successful.
+ *
+ * @return TRUE if the interrupt status was successfully read and stored,
+ *         FALSE otherwise.
+ */
 BYTE IFX_Read_Interrupt_status(void)
 {
 	XBYTE result = FALSE;
@@ -173,11 +267,26 @@ BYTE IFX_Read_Interrupt_status(void)
 #endif
 
 /**
- ** The main process of handling UCSI
- **
- **/
-
-BYTE IfxUcsiRun(void)
+ * @brief Executes the UCSI tunnel state machine every 10ms.
+ *
+ * This function manages the UCSI (USB Type-C Connector System Software Interface) tunnel state machine,
+ * handling initialization, service, and command processing for the UCSI interface. It is intended to be
+ * called periodically (every 10ms) to process UCSI events and commands, manage firmware update scenarios,
+ * and handle communication with the Cypress IFX UCSI device over I2C.
+ *
+ * The function performs the following main tasks:
+ * - Stops the UCSI interface if a firmware update is in progress.
+ * - Checks if the PD (Power Delivery) event processor is idle before proceeding.
+ * - Handles the UCSI tunnel state machine, including:
+ *   - Initialization and readiness checks.
+ *   - Service state for processing UCSI commands and notifications.
+ *   - LPM (Low Power Mode) and OPM (Operational Mode) service transitions.
+ *   - Reading and writing UCSI registers and buffers via I2C.
+ *   - Handling command timeouts and reset conditions.
+ *
+ * @return BYTE Always returns 0.
+ */
+BYTE IfxUcsiRunT10ms(void)
 {
 	if (IS_MASK_SET(PD_select_flag1,PD_Flash))
 	{
