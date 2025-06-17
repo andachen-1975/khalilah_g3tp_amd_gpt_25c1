@@ -34,6 +34,7 @@
 UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 {
 	UINT8 soc_in_zx = FALSE;
+#ifdef APU_Z8_SUPPORT
 	u8APU_Z_State = VW_SMTSVWD;
 
 	if (IS_MASK_SET(u8APU_Z_State, F_VWIDX33_Z8_VAILID))
@@ -65,7 +66,7 @@ UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 			CLEAR_MASK(u8SYSTEM_FLAG3, F_AmdInZ8);
 		}
 	}
-
+#endif
 	return soc_in_zx;
 }
 #endif
