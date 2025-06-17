@@ -980,7 +980,7 @@
 
 #if (ESPI_INTERFACE_SUPPORT)
 	#if (PLATFORM_ID == AMD_PLATFORM)
-		#define Read_SUSB()     IS_MASK_SET(GPDRE,BIT3)   	// SLP_S3#_R (aka SUSB#)
+		#define Read_SUSB()     IS_MASK_SET(GPDRF,BIT0)   	// SLP_S3#_R (aka SUSB#)
 		#define Read_SUSC()     IS_MASK_SET(GPDRD,BIT0)     // SLP_S5# (aka SUSC#)
 	#else
 		#define Read_SUSB()     IS_MASK_SET(VWIDX2, F_IDX2_SLP_S3)
