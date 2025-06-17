@@ -35,8 +35,19 @@ typedef enum
 	EndCharge = 3,
 } ePeakShiftDataIndex;
 
-/*
- * Initialize PeakShift data
+/**
+ * @brief Initializes the peak shift data to default values.
+ *
+ * This function resets the peak shift schedule for each day of the week by setting
+ * all start and end times to 0xFFFF, effectively disabling all peak shift periods.
+ * It also clears all status bits, marks that any data sent to the EC has been erased
+ * by setting the PS_PowerLoss flag, and sets the battery capacity limit to its default
+ * state (0xFF), allowing low battery state by default.
+ *
+ * Global Variables Modified:
+ * - u16PeakShift_Data[]: Peak shift time settings for each day and period.
+ * - u8PsTime_Status: Status bits for peak shift timing.
+ * - u8PsTime_BatCapLimit: Battery capacity limit for peak shift operation.
  */
 void InitPeakShiftData(void)
 {
@@ -64,10 +75,25 @@ void InitPeakShiftData(void)
 	u8PsTime_BatCapLimit = 0xFF;
 }
 
-/*
- * Read Write PeakShift data
- * 0..128 : Read PeakShift
- * 129..256 : Write PeakShift
+/**
+ * @brief Handles reading and writing of Peak Shift data based on the value of u8PEAKSHIFT_DATA_INDEX.
+ *
+ * This function manages the Peak Shift feature by interpreting the value of u8PEAKSHIFT_DATA_INDEX
+ * to determine whether to write new configuration data or read back existing settings.
+ *
+ * - For indices 0~27: Writes one week of Peak Shift schedule data.
+ * - Index 28: Updates hour and minute for Peak Shift time.
+ * - Index 29: Updates day of week and second for Peak Shift time, and synchronizes RTC.
+ * - Index 30: Updates the global enable flag for Peak Shift; disables and clears data if not enabled.
+ * - Index 31: Updates the battery capacity limit for Peak Shift.
+ * - Indices 128~(128+27): Reads back one week of Peak Shift schedule data.
+ * - Index (128+28): Reads back hour and minute for Peak Shift time.
+ * - Index (128+29): Reads back day of week and second for Peak Shift time.
+ * - Index (128+30): Reads back the global enable flag.
+ * - Index (128+31): Reads back the battery capacity limit.
+ * - Index 0xFF: Disables time-of-day updates for Peak Shift.
+ *
+ * The function also manages status flags and calls synchronization routines as needed.
  */
 void Hook_DA_PeakShiftData(void)
 {
@@ -170,6 +196,24 @@ void Hook_DA_PeakShiftData(void)
 /****************************************************************************
  * UpdateTimeOfDay:
  ****************************************************************************/
+
+/**
+ * @brief Updates the software real-time clock by a given interval in seconds.
+ *
+ * This function increments the internal timekeeping variables by the specified interval.
+ * It handles the rollover of seconds to minutes, minutes to hours, hours to days, and days to weeks.
+ * If the time is currently being set via ECRAM commands (as indicated by the PS_DisableTimeOfDay flag),
+ * the function exits without updating the clock.
+ *
+ * @param Interval The number of seconds to add to the current time.
+ *
+ * @note
+ * - The function maintains the following variables: seconds, minutes, hours, minute of day, and day of week.
+ * - When seconds reach or exceed 60, they are rolled over and minutes are incremented.
+ * - When minutes reach 60, they are rolled over and hours are incremented.
+ * - When hours reach 24, they are rolled over, minute of day is reset, and day of week is incremented.
+ * - When day of week reaches 7, it is rolled over to 0.
+ */
 /*
 void UpdateTimeOfDay(unsigned Interval)
 {
@@ -200,6 +244,18 @@ void UpdateTimeOfDay(unsigned Interval)
 }//UpdateTimeOfDay
 */
 
+/**
+ * @brief Checks if the battery is considered "low" for peak shift operations.
+ *
+ * This function determines whether the battery is in a low state based on two conditions:
+ * 1. If the battery validity mask (`bat1_valid`) is clear in `u8BAT1_MISC3`, or if the battery capacity limit (`u8PsTime_BatCapLimit`) is set to 0xFF (invalid).
+ *    - In these cases, the function returns TRUE, indicating the battery is low or the state is indeterminate.
+ * 2. Otherwise, it compares the current battery state of charge (`u8BAT1_RSOC`) to the capacity limit (`u8PsTime_BatCapLimit`).
+ *    - Returns TRUE if the state of charge is less than or equal to the limit, indicating the battery is low.
+ *    - Returns FALSE otherwise.
+ *
+ * @return TRUE if the battery is low or invalid, FALSE otherwise.
+ */
 UINT8 CheckPeakShiftBatLow(void)
 {
 	if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_valid) || (u8PsTime_BatCapLimit == 0xFF))
@@ -211,8 +267,26 @@ UINT8 CheckPeakShiftBatLow(void)
 }
 
 
-/*
- * GetPeakShiftState:
+/**
+ * @brief Updates the Peak Shift state based on current time, day, and battery status.
+ *
+ * This function manages the Peak Shift feature, which controls AC adapter and battery charging
+ * behavior based on configured time intervals and battery thresholds. It checks if the Peak Shift
+ * feature is enabled, determines if the current time falls within the configured Peak Shift or
+ * Battery Charge intervals for the current day, and sets or clears status bits to enable or
+ * inhibit the AC adapter and battery charging accordingly.
+ *
+ * Behavior:
+ * - If Peak Shift is globally disabled, both adapter and charging inhibit bits are cleared.
+ * - If enabled:
+ *   - Ensures the day of week is within valid range.
+ *   - Checks if the current time is within the Peak Shift interval for the day.
+ *   - Disables the adapter if within Peak Shift interval and battery is not low.
+ *   - Inhibits battery charging if within Peak Shift interval, or if outside the Battery Charge interval.
+ *
+ * Dependencies:
+ * - Uses global variables and macros for status bits, time, and configuration data.
+ * - Relies on CheckPeakShiftBatLow() to determine if battery is below threshold.
  */
 void GetPeakShiftState(void)
 {
@@ -270,6 +344,22 @@ void GetPeakShiftState(void)
 	}
 }
 
+/**
+ * @brief Synchronizes the peak shift time with the system RTC.
+ *
+ * This function checks if a peak shift time synchronization event is pending,
+ * the ACPI OS is present, and the system is in S0 state. If all conditions are met,
+ * it clears the synchronization event flag, sets the RTC update event, and triggers
+ * an EC queue event to update the RTC in normal SCI mode.
+ *
+ * Preconditions:
+ * - `u8PsTime_Status`, `u8SYS_MISC1`, and `SystemIsS0` must be properly initialized.
+ * - Macros/functions: IS_MASK_SET, CLEAR_MASK, SET_MASK, ECQEvent must be defined.
+ *
+ * Side Effects:
+ * - Modifies `u8PsTime_Status` and `u8RTC_Misc`.
+ * - Triggers an EC queue event to update the RTC.
+ */
 void SynchronizePeakShiftTime(void)
 {
 	if (IS_MASK_SET(u8PsTime_Status,PS_sync_time_event)
