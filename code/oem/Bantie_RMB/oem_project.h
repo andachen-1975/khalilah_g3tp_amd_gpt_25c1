@@ -254,9 +254,8 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
-	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
-		#define AMD_FW18_WA
-	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
+	// #define AMD_FW18_WA
+	// #define APU_Z8_SUPPORT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */

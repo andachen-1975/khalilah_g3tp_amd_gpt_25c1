@@ -258,6 +258,9 @@
 	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
 		#define AMD_FW18_WA
 	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
+	#if (PROJECT_PLATFORM == OPP_0B3_GRG)
+		#define APU_Z8_SUPPORT
+	#endif /*PROJECT_PLATFORM == OPP_0B3_GRG*/
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
