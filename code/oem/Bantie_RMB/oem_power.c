@@ -522,7 +522,9 @@ UINT8 PF_MAINON_ON(void)
 	}
 
 	MAINON_ON();
+#if (PLATFORM_ID == INTEL_PLATFORM)
 	TS_PWR_ON();
+#endif
 	LAN_RST_OFF();
 	TPM_S0I3_OFF();
 	TS_RST_OFF();
@@ -840,6 +842,18 @@ UINT8 PF_MAINON_OFF(void)
 	return 1;
 }
 
+UINT8 PF_TS_RST_LO(void)
+{
+	TS_RST_ON();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	return 1;
+}
+
+UINT8 PF_TS_RST_HI(void)
+{
+	TS_RST_OFF();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	return 1;
+}
+
 /**
  * @brief Turns on the VRON (Voltage Regulator ON) signal.
  *
@@ -1054,6 +1068,9 @@ UINT8 PF_G3_RTC_RST_DONE(void)
 UINT8 PF_SUSON_ON(void)
 {
 	SUSON_ON();
+#if (PLATFORM_ID == AMD_PLATFORM)
+	TS_PWR_ON();
+#endif
 	return 1;
 }
 
@@ -1399,7 +1416,8 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_SUSB,             0,      1,  },	/* check PCH SLP_S3# high */
 	{ PF_Read_SUSC,             0,      1,  },	/* check PCH SLP_S5# high */
 	{ PF_DNBSWON_OFF,           0,      0,  },	/* de-assert power button to PCH */
-	{ PF_SUSON_ON,              30,     0,  },	/* Turn on DDR power */
+	{ PF_SUSON_ON,              10,     0,  },	/* Turn on DDR power */
+	{ PF_TS_RST_HI,             20, 	0,	},
 	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
@@ -1437,7 +1455,8 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
 	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
 	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
-	{ PF_SUSON_OFF,				0,		0,  },	/* Turn off DDR power */
+	{ PF_SUSON_OFF,				5,		0,  },	/* Turn off DDR power */
+	{ PF_TS_RST_LO,             0, 		0,	},
 	{ PF_PCH_PROCHOT_OFF,		0,      0,  },	/* */
 	{ PF_RVCC_OFF,				0,		0,  },	/* Check Turn Off RVCC power */
 	{ PF_VOLMUTE_ON,			0,		0,  },
@@ -4755,7 +4774,7 @@ void ThermistorHibernation(void)		// [CHECKED]
  *
  * This function monitors the system power state, fan status, and thermistor temperature.
  * If the system is in S0 state and the fan error count exceeds the maximum allowed while
- * the thermistor temperature is above the threshold (63¢XC), it increments an abnormal
+ * the thermistor temperature is above the threshold (63ï¿½XC), it increments an abnormal
  * time counter. If the abnormal time counter reaches 5, it sets the CPU temperature to
  * Tj_max, triggers a CPU hot event, and records the shutdown cause to notify the system
  * to enter S4 state for protection.
