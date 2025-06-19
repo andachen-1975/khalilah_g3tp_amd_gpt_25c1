@@ -13,5 +13,6 @@
 #define OEM_SWPE_H
 
 extern void MCPP_WDT(void);
+extern void UnexpectedShutdown_wD(void);
 
 #endif

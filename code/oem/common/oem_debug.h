@@ -41,6 +41,6 @@ typedef enum
 extern void RamDebug(unsigned char dbgcode);
 extern void Write_Message_Buffer(BYTE D_Index, BYTE D_Data);
 extern void ShutdownCauseFIFO(unsigned char ShutDnID);
+extern void WakeUpReasonFIFO(UINT8 WakeID);
 
-
-#endif
+#endif /* OEM_Debug_H */

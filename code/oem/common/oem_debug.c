@@ -105,3 +105,25 @@ void ShutdownCauseFIFO(unsigned char ShutDnID)		// [CHECKED]
 	/* update shutdown code to RTC RAM */
 	BRAM0[SHUTDOWM_BASE] = ShutDnID;
 }
+
+/**
+ * @brief Inserts a new wake-up reason into the WakeUpReason_Array FIFO buffer.
+ *
+ * This function shifts all elements in the WakeUpReason_Array one position up,
+ * discarding the oldest entry, and inserts the new WakeID at the beginning of the array.
+ *
+ * @param WakeID The wake-up reason identifier to be added to the FIFO buffer.
+ *
+ * @note The function assumes that WakeUpReason_Array has at least 16 elements (indices 0 to 15).
+ */
+void WakeUpReasonFIFO(UINT8 WakeID)
+{
+	int i;
+
+	for (i=15; i>0; i--)
+	{
+		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
+	}
+
+	WakeUpReason_Array[0] = WakeID;
+}

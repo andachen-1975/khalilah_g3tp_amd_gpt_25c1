@@ -144,8 +144,13 @@ void TxMsg_EcEnterSleep(void)
  * Common sub routine for power sequence function
  */
 
-/*
- * setup power sequence state and cleae power sequence variables
+/**
+ * @brief Sets the current power sequence step and initializes related state variables.
+ *
+ * This function updates the system power state and power sequence step to the specified value.
+ * It also resets the power sequence delay counter and logs debug information.
+ *
+ * @param u8pwr_step The power sequence step to set.
  */
 void SetPowerSeqStep(UINT8 u8pwr_step)		// [CHECKED]
 {
@@ -156,92 +161,123 @@ void SetPowerSeqStep(UINT8 u8pwr_step)		// [CHECKED]
 	u16Delay_PwrSeq = 0x00;
 }
 
-/*
- * Send power button press to PCH to turn on PCH power on state machine.
+/**
+ * @brief Turns on the DNBSWON power switch and resets the power button release timer.
+ *
+ * This function activates the DNBSWON_ON hardware signal and clears the
+ * u8PwrBtn_Rel_Time counter to ensure the DNBSWON OFF counter is reset.
+ * The function always returns 1 for consistency with the expected function type.
+ *
+ * @return UINT8 Always returns 1.
  */
 UINT8 PF_DNBSWON_ON(void)
 {
 	DNBSWON_ON();
 	u8PwrBtn_Rel_Time = 0x00;     // Clear DNBSWON OFF counter first
 	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
+	 * Change function type from (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */
 	return 1;
 }
 
-/*
+/**
+ * @brief Turns off the DNBSWON power switch.
+ *
+ * This function calls the DNBSWON_OFF() macro or function to turn off the DNBSWON power switch.
+ * It always returns 1 to maintain consistency with the expected function type signature,
+ * which has been changed from (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void).
+ *
  * Send power button release to PCH to stop PCH power button over write
- * counter (4 second shutdown)
+ * counter (10-15 second power button overwrite)
+ *
+ * @return Always returns 1 (UINT8).
  */
 UINT8 PF_DNBSWON_OFF(void)
 {
 	DNBSWON_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Assert PCH RSMRST to Low
+/**
+ * @brief Asserts the RSMRST (Reset Signal) line and returns a status.
+ *
+ * This function calls the RSMRST_ON() macro or function to assert the RSMRST line.
+ * It always returns 1 to maintain consistency with the expected function type signature.
+ *
+ * @return UINT8 Always returns 1 to indicate successful execution.
  */
 UINT8 PF_RSMRST_ON(void)
 {
 	RSMRST_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * De-assert PCH RSMRST to High
+/**
+ * @brief Turns off the RSMRST signal.
+ *
+ * This function calls the RSMRST_OFF() macro or function to deactivate
+ * the RSMRST (Resume Reset) signal, which is typically used in power
+ * management sequences. It always returns 1 to indicate success.
+ *
+ * @return UINT8 Always returns 1.
  */
 UINT8 PF_RSMRST_OFF(void)
 {
 	RSMRST_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
+/**
+ * @brief Configures the GPIOs before turning on the main device power.
+ *
+ * This function is responsible for setting up the necessary GPIO configurations
+ * required prior to enabling the main_on (device) power. It should be called
+ * before powering on the main device components to ensure proper initialization.
+ *
+ * @return Returns 1 to indicate successful configuration.
+ */
 UINT8 PF_MainOnGPIO(void)
 {
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
+	/* configure GPIO before main_on (device) power turn on */
 	return 1;
 }
-/*
- * Enable MUTE (shutdown) audio amplifier to fix bo when amplifier power on
+
+/**
+ * @brief Turns on the volume mute function.
+ *
+ * This function calls the VOLMUTE_ON() macro or function to enable
+ * the volume mute feature. It always returns 1 to indicate success.
+ *
+ * @return UINT8 Always returns 1.
  */
 UINT8 PF_VOLMUTE_ON(void)
 {
 	VOLMUTE_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Disable MUTE (shutdown) audio amplifier after audio chipset ready to play
+/**
+ * @brief Turns off the volume mute functionality.
+ *
+ * This function calls the underlying VOLMUTE_OFF() macro or function to disable
+ * the volume mute state in the system.
  */
 void PF_VOLMUTE_OFF(void)
 {
 	VOLMUTE_OFF();
 }
 
-/*
+/**
+ * @brief Checks if the AC adapter is present and updates the ACPRESENT status accordingly.
+ *
+ * This function checks the adapter_pin bit in the u8POWER_FLAG1 variable to determine
+ * if the AC adapter is present. If the adapter is present, it calls ACPRESENT_ON(),
+ * otherwise it calls ACPRESENT_OFF(). The function always returns 1.
+ *
  * Report system power source to chipset, chipset will to control deep sleep
  * mode, normal sleep or performance mode by power source type
+ *
+ * @return UINT8 Always returns 1.
  */
 UINT8 PF_Check_ACPRESENT(void)
 {
@@ -254,34 +290,45 @@ UINT8 PF_Check_ACPRESENT(void)
 		ACPRESENT_OFF();
 	}
 
-	return 1;                  /* Only for consistancy of function type.
-	                            * Change function type from (void *)(funcPtr)(void)
-	                            * to (UINT8 *)(funcPtr)(void)
-	                            */
+	return 1;
 }
 
-/*
- * Assert CPU PROCHOT to reduction power consumprtion in system off
+/**
+ * @brief Turns on the PCH PROCHOT signal.
+ *
+ * This function calls the underlying PCH_PROCHOT_ON() function to enable
+ * the PROCHOT (Processor Hot) signal for the Platform Controller Hub (PCH).
+ * This signal is typically used to indicate thermal or power throttling
+ * conditions to the processor.
  */
 void PF_PCH_PROCHOT_ON(void)
 {
 	PCH_PROCHOT_ON();
 }
 
-/*
- * disable CPU PROCHOT (throttle) function
+/**
+ * @brief Turns off the PCH PROCHOT signal.
+ *
+ * This function calls the PCH_PROCHOT_OFF() macro or function to disable the
+ * Platform Controller Hub (PCH) PROCHOT (Processor Hot) signal, which is typically
+ * used for thermal management or power throttling. It returns 1 to indicate success.
+ *
+ * @return UINT8 Returns 1 after turning off the PCH PROCHOT signal.
  */
 UINT8 PF_PCH_PROCHOT_OFF(void)
 {
 	PCH_PROCHOT_OFF();
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Setting GPIO before PCH resume from Sleep
+/**
+ * @brief Powers on the PCH GPIO in S5 state.
+ *
+ * This function performs the necessary steps to power on the PCH GPIO
+ * when the system is in the S5 (soft off) state. It calls hooks to turn off
+ * SMIOFF and SCIOFF, and ensures that the PCH PROCHOT signal is deasserted.
+ *
+ * @return UINT8 Returns 1 upon successful execution.
  */
 UINT8 S5_Pch_Gpio_PwrOn(void)
 {
@@ -291,8 +338,14 @@ UINT8 S5_Pch_Gpio_PwrOn(void)
 	return 1;
 }
 
-/*
- * Setting GPIO before PCH resume from Sleep
+/**
+ * @brief Powers off the PCH GPIO in S5 state.
+ *
+ * This function performs the necessary hooks to power off the PCH GPIO
+ * when the system enters the S5 (soft off) state. It calls the Hook_SMION()
+ * and Hook_SCION() functions to handle specific hardware operations.
+ *
+ * @return Returns 1 on successful execution.
  */
 UINT8 S5_Pch_Gpio_PwrOff(void)
 {
@@ -302,8 +355,14 @@ UINT8 S5_Pch_Gpio_PwrOff(void)
 }
 
 
-/*
- * Setting GPIO before PCH resume from Sleep
+/**
+ * @brief Powers on the PCH GPIO in S0 state.
+ *
+ * This function performs the necessary actions to power on the PCH GPIO
+ * when entering the S0 (working) power state. It calls hardware-specific
+ * hooks to enable A20 and turn off keyboard reset.
+ *
+ * @return Returns 1 on successful execution.
  */
 UINT8 S0_Pch_Gpio_PwrOn(void)
 {
@@ -316,8 +375,13 @@ UINT8 S0_Pch_Gpio_PwrOn(void)
 	return 1;
 }
 
-/*
- * Setting GPIO before PCH resume from Sleep
+/**
+ * @brief Powers off specific PCH GPIOs by invoking related hardware hooks.
+ *
+ * This function calls the Hook_A20OFF and Hook_KBRSTON functions to perform
+ * necessary actions for powering off certain GPIOs on the PCH (Platform Controller Hub).
+ *
+ * @return UINT8 Returns 1 upon successful execution.
  */
 UINT8 S0_Pch_Gpio_PwrOff(void)
 {
@@ -330,11 +394,22 @@ UINT8 S0_Pch_Gpio_PwrOff(void)
 	return 1;
 }
 
-/*
- * Read PCH SLP_S3# status to enter/exit S3 or Deep S3.
+/**
+ * @brief Reads the SUSB (Suspend Signal) status and updates power sequence flags accordingly.
+ *
+ * This function checks the status of the SUSB signal by calling Read_SUSB().
+ * If SUSB is asserted (returns true), it sets the slps3_on flag in u8PowerSeq_Flag,
+ * resets the RTC reset timer (u16RTC_Reset_Time), and returns 1.
+ * If SUSB is not asserted, it clears the slps3_on flag and increments the RTC reset timer.
+ *
+ * Handle additional logic for RTC reset and system auto power-on based on the value of
+ * u16RTC_Reset_Time.
+ *
  * u16RTC_Reset_Time (workaround) -
  *		SLP_S3# not become high over 2.5 sec after PCH power button press.
  *		It will reset RTC at next booting after hold power button shutdown by EC
+ *
+ * @return UINT8 Returns 1 if SUSB is asserted, otherwise returns 0.
  */
 UINT8 PF_Read_SUSB(void)
 {
@@ -374,8 +449,14 @@ UINT8 PF_Read_SUSB(void)
 	return (0);
 }
 
-/*
- * Read PCH SLP_S4# status to enter/exit S4/S5 or Deep S4/S5.
+/**
+ * @brief Reads the SUSC (Suspend Control) signal and updates the power sequence flag accordingly.
+ *
+ * This function checks the status of the SUSC signal by calling Read_SUSC().
+ * If the signal is active, it sets the 'slps5_on' bit in the u8PowerSeq_Flag variable and returns 1.
+ * Otherwise, it clears the 'slps5_on' bit and returns 0.
+ *
+ * @return UINT8 Returns 1 if SUSC is active, 0 otherwise.
  */
 UINT8 PF_Read_SUSC(void)
 {
@@ -392,8 +473,13 @@ UINT8 PF_Read_SUSC(void)
 	return (0);
 }
 
-/*
- * Turn on periphernal device power. this power only work in S0
+/**
+ * @brief Turns on the MAINON power and returns status.
+ *
+ * This function calls the MAINON_ON() macro or function to enable the MAINON power rail.
+ * It then returns 1 to indicate successful operation.
+ *
+ * @return UINT8 Returns 1 to indicate that MAINON was turned on successfully.
  */
 UINT8 PF_MAINON_ON(void)
 {
@@ -467,8 +553,16 @@ UINT8 PF_KB_LED_PWR_OFF(void)
 }
 
 
-/*
- * Trun on device power
+/**
+ * @brief Powers on S0 devices by enabling necessary power rails and peripherals.
+ *
+ * This function performs the following actions:
+ * - Enables OVDD power.
+ * - If USB charger support is enabled (EC_USB_CHARGER), sets the USB power supply mode to CDP (Charging Downstream Port).
+ * - Powers on the LTE module.
+ * - If NV_DDS_SUPPORT is defined, sets the panel DDS (Direct Digital Synthesis) mode.
+ *
+ * @return UINT8 Returns 1 to indicate successful power-on sequence.
  */
 UINT8 S0_Dev_Pwr_On(void)
 {
@@ -477,15 +571,15 @@ UINT8 S0_Dev_Pwr_On(void)
 	OEM_USBPS_CONTROL(USBMode_CDP);
 #endif	/*(EC_USB_CHARGER) */
 	LTE_POWER_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Turn on Ethernet module power include local and wireless LAN module
+/**
+ * @brief Powers on both LAN and WLAN modules.
+ *
+ * This function enables power to the LAN and WLAN hardware by calling
+ * the respective power-on routines. It is typically used during system
+ * initialization or when network connectivity is required.
  */
 void PF_LANPOWER_ON(void)
 {
@@ -493,8 +587,14 @@ void PF_LANPOWER_ON(void)
 	WLAN_POWER_ON();
 }
 
-/*
- * Turn on USB port power and setting BC 1.2 mode
+/**
+ * @brief Turns on USB power and configures related control signals.
+ *
+ * This function enables USB power by calling the appropriate hardware control macros.
+ * Depending on compile-time configuration, it may also configure Type-A and Type-C
+ * charging paths:
+ * - If EC_USBD_DYNAMIC_CHARGE is enabled, sets the Type-A current limit selection.
+ * - If CC_LOGIC_SUPPORT is enabled, enables Type-C charging and sets the corresponding control signal.
  */
 void PF_USB_ON(void)
 {
@@ -513,8 +613,13 @@ void PF_USB_ON(void)
 #endif
 }
 
-/*
- * Turn on USB device power
+/**
+ * @brief Powers on the USB device in S0 state.
+ *
+ * This function enables power to the USB device by calling the necessary
+ * hardware-specific power-on routines for the hub, LAN, and USB subsystems.
+ *
+ * @return UINT8 Returns 1 to indicate successful power-on.
  */
 UINT8 S0_Usb_Dev_Pwr_On(void)
 {
@@ -524,8 +629,12 @@ UINT8 S0_Usb_Dev_Pwr_On(void)
 	return 1;
 }
 
-/*
- * Turn off Ethernet module power
+/**
+ * @brief Turns off LAN and WLAN power unless Wake-on-LAN is enabled.
+ *
+ * This function checks if the LAN wake signal is set in the u8EC_PSW register.
+ * If Wake-on-LAN is enabled (ec_lan_wake bit is set), it does not turn off LAN power
+ * to allow for remote wake functionality. Otherwise, it powers off both LAN and WLAN.
  */
 void PF_LANPOWER_OFF(void)
 {
@@ -541,8 +650,15 @@ void PF_LANPOWER_OFF(void)
 	}
 }
 
-/*
- * Turn off USB port power and only call in sleeping mode
+/**
+ * @brief Controls the power state of the USB subsystem based on system power state and charging configuration.
+ *
+ * This function manages USB power and charging logic depending on whether the system is in S3 (suspend to RAM)
+ * or S4/S5 (hibernate/shutdown) states. It checks the adapter and USB charging status, and accordingly enables
+ * or disables USB power, charger modes, and related control signals. The behavior is further controlled by
+ * compile-time configuration macros such as EC_USB_CHARGER, EC_USBD_DYNAMIC_CHARGE, and CC_LOGIC_SUPPORT.
+ *
+ * @return Always returns 1 for consistency with expected function pointer types.
  */
 UINT8 PF_USB_OFF(void)
 {
@@ -615,17 +731,17 @@ UINT8 PF_USB_OFF(void)
 #endif
 #endif
 	}
-
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-
-/*
- * Turn off USB device power
+/**
+ * @brief Powers off USB devices during S3 (suspend to RAM) state.
+ *
+ * This function turns off LAN power, USB power, and the USB hub power
+ * by calling the respective power-off functions. It is typically used
+ * to reduce power consumption when the system enters the S3 sleep state.
+ *
+ * @return Returns 1 upon successful execution.
  */
 UINT8 S3_Usb_Dev_Pwr_Off(void)
 {
@@ -635,23 +751,31 @@ UINT8 S3_Usb_Dev_Pwr_Off(void)
 	return 1;
 }
 
-
-/*
- * Trun off device power
+/**
+ * @brief Turns off the main power GPIO and disables OVDD.
+ *
+ * This function calls the necessary routines to turn off the main power GPIO
+ * and disables the OVDD power rail. It returns 1 upon completion.
+ *
+ * @return UINT8 Returns 1 to indicate the operation was performed.
  */
 UINT8 PF_MainOffGPIO(void)
 {
 	EC_MAINON_OFF_GPIO();
 	OVDD_EN_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Turn off periphernal device power.
+/**
+ * @brief Turns off the main power and related subsystems.
+ *
+ * This function performs the following actions:
+ * - Turns off the main power by calling MAINON_OFF().
+ * - Powers off the LTE module by calling LTE_POWER_OFF().
+ * - If HP_PLN_SUPPORT is enabled, de-asserts the PLN signal by calling SSD_PLN_OFF()
+ *   (typically used when the power button is held for more than 2 seconds).
+ *
+ * @return Always returns 1 to indicate the operation was performed.
  */
 UINT8 PF_MAINON_OFF(void)
 {
@@ -666,42 +790,47 @@ UINT8 PF_MAINON_OFF(void)
 	/* de-assert PLN if hold power button > 2 sec */
 	SSD_PLN_OFF();
 #endif
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Turn on CPU Core power. this power only work in S0
+/**
+ * @brief Turns on the VRON (Voltage Regulator ON) signal.
+ *
+ * This function calls the VRON_ON() macro or function to enable the voltage regulator,
+ * and returns 1 to indicate success.
+ *
+ * @return UINT8 Returns 1 after enabling the VRON signal.
  */
 UINT8 PF_VRON_ON(void)
 {
 	VRON_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Turn off CPU Core power.
+/**
+ * @brief Turns off the VRON (Voltage Regulator ON) signal.
+ *
+ * This function calls the VRON_OFF() macro or function to disable the voltage regulator,
+ * and returns 1 to indicate the operation was performed.
+ *
+ * @return UINT8 Always returns 1 after turning off VRON.
  */
 UINT8 PF_VRON_OFF(void)
 {
 	VRON_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * detect HW power good ready to booting. EC will shutdown power off if HW
- * power good not ready over 500ms to protect CPU.
+/**
+ * @brief Reads the hardware power good (HWPG) signal and handles related actions.
+ *
+ * This function checks the HWPG signal by calling Read_HWPG(). If HWPG is asserted (returns true),
+ * it resets the HWPG timer, initializes the SIO core, sets the HWPG ON GPIO, and returns 1.
+ * If HWPG is not asserted, it increments the HWPG timer. If the timer exceeds the threshold (T_HWPG),
+ * it triggers a transition to S0S5 state by calling Oem_DoTriggerS0S5() and resets the timer.
+ * In this case, the function returns 0.
+ *
+ * @return UINT8 Returns 1 if HWPG is asserted, otherwise returns 0.
  */
 UINT8 PF_Read_HWPG(void)
 {
@@ -726,36 +855,50 @@ UINT8 PF_Read_HWPG(void)
 	}
 }
 
-/*
- * Send EC (System) Power OK to PCH to ready to BIOS booting.
- * 	IMVP_PG -> PCH_PWROK -> EC_PWROK -> SYS_PWROK -> PLTRST(PCH)
- *		-> CPURST(CPU) -> BIOS booting (System)
+/**
+ * @brief Turns on the ECPWROK signal.
+ *
+ * This function calls the ECPWROK_ON() macro or function to enable the ECPWROK signal,
+ * which is typically used to indicate that power is OK for the Embedded Controller (EC).
+ *
+ * IMVP_PG -> PCH_PWROK -> EC_PWROK -> SYS_PWROK -> PLTRST(PCH) -> CPURST(CPU) -> BIOS booting (System)
+ *
+ * @return Always returns 1 (UINT8).
  */
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Assert EC Power OK (Low) to enter sleep mode
+/**
+ * @brief Turns off the ECPWROK signal.
+ *
+ * This function calls the ECPWROK_OFF() macro or function to disable the ECPWROK signal,
+ * which is typically used to control power or reset states in embedded systems.
+ *
+ * @return Always returns 1 (UINT8).
  */
 UINT8 PF_ECPWROK_OFF(void)
 {
 	ECPWROK_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Detect Crisis key (Win + V) and boot to BIOS/EC flash recovery
+/**
+ * @brief Handles the Windows + V-key hotkey event and performs system reset operations.
+ *
+ * This function checks specific conditions to determine whether to trigger a system reset sequence.
+ * - If BRAM[56] equals 0x55, it performs a reset by toggling S5 and RTC reset signals.
+ * - Otherwise, it checks for crisis key status or specific reset timer flags (depending on compile-time options).
+ *   If the condition is met, it:
+ *   - Disables S5,
+ *   - Pulses the RTC reset,
+ *   - Clears and sets various status flags,
+ *   - Optionally logs the event and disables the top swap feature,
+ *   - Handles additional flags and debug output for HP-specific reset timer features.
+ *
+ * @return Always returns 1.
  */
 UINT8 Hook_Win_Vkey(void)
 {
@@ -811,30 +954,40 @@ UINT8 Hook_Win_Vkey(void)
 	return 1;
 }
 
-/*
- * Intel ME in production mode to update ME FW
+/**
+ * @brief Enables the ME (Management Engine) function by setting the ME_UNLOCK_PinType to INPUT.
+ *
+ * This function configures the ME unlock pin as an input, effectively enabling the ME function.
+ *
+ * @return Returns 1 to indicate the operation was successful.
  */
 UINT8 PF_ME_LOCK(void)
 {
 	ME_LOCK();
 	//ME_UNLOCK_PinType=INPUT;   // Enable ME function
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
+/**
+ * @brief Disables the top swap feature.
+ *
+ * This function calls the TOP_SWAP_OFF() macro or function to disable the top swap feature,
+ * and returns 1 to indicate successful operation.
+ *
+ * @return UINT8 Returns 1 after disabling top swap.
+ */
 UINT8 PF_TOP_SWAP_OFF(void)
 {
 	TOP_SWAP_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
+/**
+ * @brief Disables the intel ME (Management Engine) function and sets the ME unlock pin type to OUTPUT.
+ *
+ * This function calls ME_UNLOCK() to disable the ME function and then sets the
+ * ME_UNLOCK_PinType variable to OUTPUT, configuring the pin type accordingly.
+ */
 void PF_ME_UNLOCK(void)
 {
 	ME_UNLOCK();           // Disable ME function
@@ -853,8 +1006,14 @@ UINT8 PF_CAMERA_WP_ON(void)
 }
 #endif
 
-/*
- * Enable CPU PECI Pin
+/**
+ * @brief Enables the PECI (Platform Environment Control Interface) if supported.
+ *
+ * This function conditionally enables the PECI interface by calling PECI_Enable()
+ * if PECI_SUPPORT is defined at compile time. Regardless of whether PECI is enabled,
+ * the function always returns 1.
+ *
+ * @return Always returns 1.
  */
 UINT8 PF_PECI_Enable(void)
 {
@@ -864,8 +1023,13 @@ UINT8 PF_PECI_Enable(void)
 	return 1;
 }
 
-/*
- * Disable CPU PECI Pin
+/**
+ * @brief Disables the PECI (Platform Environment Control Interface) if supported.
+ *
+ * This function conditionally disables the PECI interface by calling the
+ * PECI_Disable() function if PECI support is enabled at compile time.
+ *
+ * @return Always returns 1.
  */
 UINT8 PF_PECI_Disable(void)
 {
@@ -875,8 +1039,18 @@ UINT8 PF_PECI_Disable(void)
 	return 1;
 }
 
-/*
- * Wait PCH power ready to ds-assert RSMRST
+/**
+ * @brief Reads the 1.5V Power Good (PWRGD) signal and performs related power sequence actions.
+ *
+ * This function checks the status of the 1.5V PWRGD signal by calling Read_1_5PWRGD().
+ * If the signal is asserted (returns true), it performs the following actions:
+ *   - Calls RSMRST_OFF() to turn off the RSMRST signal.
+ *   - Calls PWRSEQ_RamDebug() with debug code 0x19.
+ *   - If IO8013_SUPPORT is enabled, calls IO_MCU_RST_OFF() to reset the IO MCU.
+ *   - Returns 1 to indicate the PWRGD signal is asserted.
+ * If the signal is not asserted, returns 0.
+ *
+ * @return UINT8 Returns 1 if 1.5V PWRGD is asserted, 0 otherwise.
  */
 UINT8 PF_Read_1_5PWRGD(void)
 {
@@ -896,7 +1070,13 @@ UINT8 PF_Read_1_5PWRGD(void)
 	return (0);
 }
 
-/*
+/**
+ * @brief Controls the state of the Top Swap pin based on power flags.
+ *
+ * This function checks if either the `topswap_pin` or `bios_topswap_en` bits are set in `u8POWER_FLAG3`.
+ * If either flag is set, it enables the Top Swap by calling `TOP_SWAP_ON()`.
+ * Otherwise, it disables the Top Swap by calling `TOP_SWAP_OFF()`.
+ *
  * Configuration "Top-Block Swap" function, PCH swap top block in SPI flash
  * (the boot block) with another location. The allows safe update the Boot
  * Block even if a power failure occurs.
@@ -904,6 +1084,8 @@ UINT8 PF_Read_1_5PWRGD(void)
  * Top Swap strip pin is combine pin 2 function
  *  - Top Swap strip for boot block before PLTRST
  *  - Audio Codec ACZ_SPKR in S0, EC need set to input
+ *
+ * @return Always returns 1.
  */
 UINT8 PF_TopSwapStrapPin(void)
 {
@@ -916,16 +1098,21 @@ UINT8 PF_TopSwapStrapPin(void)
 		TOP_SWAP_OFF();
 	}
 
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Intel ME strip to control ME operation mode.
- * - high : ME in development mode and can update ME firmware
- * - Low : ME in production mode and ME firmware is lock can't update it
+/**
+ * @brief Handles the ME trap pin logic and locks/unlocks the ME function accordingly.
+ *
+ * This function checks the state of the BRAM[62] register and the ME hotkey disable flags
+ * to determine whether to lock or unlock the ME (Management Engine) function.
+ * - If BRAM[62] equals 0x55, it resets BRAM[62] to 0x00 and unlocks the ME function.
+ * - Otherwise, it checks if all ME hotkey disable flags (DME_Hotkey1, DME_Hotkey2, DME_Hotkey3)
+ *   are set in u8Disable_ME_Hotkey:
+ *     - If all are set, it unlocks the ME function and can update ME firmware in development mode.
+ *     - If not all are set, it locks the ME function and can't update ME firmware in production mode.
+ *
+ * @return Always returns 1.
  */
 UINT8 PF_MEStrapPin(void)
 {
@@ -951,29 +1138,33 @@ UINT8 PF_MEStrapPin(void)
 		}
 	}
 
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Turn on Suspend Power (DDR Power). This power need keep when system
- * enter suspend.
+/**
+ * @brief Turns on the SUSON signal.
+ *
+ * This function calls the SUSON_ON() macro or function to activate the SUSON signal,
+ * which is typically used to control power states or enable a subsystem.
+ *
+ * Turn on Suspend Power (DDR Power). This power need keep when system enter suspend.
+ *
+ * @return Always returns 1 to indicate the operation was performed.
  */
 UINT8 PF_SUSON_ON(void)
 {
 	SUSON_ON();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Read CPU Core power good ready to booting
+/**
+ * @brief Reads the IMVP (Intel Mobile Voltage Positioning) power good status.
+ *
+ * This function checks the status of the IMVP power good signal by calling
+ * the Read_IMVP_PWRGD() function and CPU core power ready to booting.
+ * If the power good signal is asserted, it returns 1; otherwise, it returns 0.
+ *
+ * @return UINT8 Returns 1 if IMVP power good is detected, 0 otherwise.
  */
 UINT8 PF_Read_IMVP(void)
 {
@@ -1011,6 +1202,18 @@ UINT8 PF_EN_5V_DDR_OFF(void)
 	EN_5V_DDR_OFF();
 	return 1;
 }
+
+/**
+ * @brief Powers on the RVCC (Resume Voltage Common Collector) rail and related subsystems.
+ *
+ * This function performs the necessary sequence to power on the system from the S5 (soft off) state.
+ * It checks if the system is currently in S5, and if so, executes a series of hardware control operations
+ * including toggling power rails, asserting and deasserting resets, enabling power to USB ports, and
+ * handling AC adapter presence. Additional steps are performed if certain hardware features are enabled
+ * (e.g., eSPI interface, gaming keyboard).
+ *
+ * @return UINT8 Returns 1 upon completion.
+ */
 
 UINT8 PF_RVCC_ON(void)
 {
@@ -1050,6 +1253,30 @@ UINT8 PF_RVCC_ON(void)
 	return 1;
 }
 
+/**
+ * @brief Disables the S5_ON power rail and related signals for system power-down.
+ *
+ * This function is responsible for turning off the S5_ON power rail and performing
+ * a sequence of power-down operations, typically used during system shutdown or
+ * transition to the S5 (soft-off) state. It handles various hardware signals and
+ * power rails, ensuring proper timing and order for safe power-off. The function
+ * also includes conditional handling for features such as Type-C PD, USB charging,
+ * IO expanders, external MCU keyboard, and eSPI interface support.
+ *
+ * Sequence of operations:
+ *  - Checks if the EC software mirror event is clear.
+ *  - Asserts RSMRST and waits for stabilization.
+ *  - Turns off SLP_SUS and asserts MRESET.
+ *  - Disables DPWROK_EC, sets BAT_LOW, and turns off S5.
+ *  - Optionally turns off S55V (5VS5 power rail) if USB charger is not supported.
+ *  - Disables DSW_ON for CPU and resets IO status if IO expander is present.
+ *  - Handles external MCU keyboard reset and disables keyboard backlight if supported.
+ *  - Turns off ACPRESENT and enables PF_DNBSWON.
+ *  - For eSPI interface, manipulates RSTS register and sets ESPIIPG mask.
+ *
+ * @note The function uses several compile-time configuration macros to include or
+ *       exclude feature-specific code blocks.
+ */
 void DisableS5_ON(void)
 {
 	/* Non-vPro */
@@ -1095,9 +1322,24 @@ void DisableS5_ON(void)
 	}
 }
 
-/*
- * Turn off Resume VCC power of PCH and need keep resumce VCC power for
- * system wakeup
+/**
+ * @brief Handles the power-off sequence for the RVCC (standby power rail).
+ *
+ * This function checks various wake-up sources and determines whether to proceed
+ * with turning off the PCH (Platform Controller Hub) power. If no wake-up sources
+ * are active, it either disables S5_ON (if the Turn_Off_PCH_Power flag is set)
+ * or sets a delay for turning off S5_ON. The function always clears the
+ * Turn_Off_PCH_Power flag before returning.
+ *
+ * @return Always returns 1 (UINT8).
+ *
+ * Wake-up sources checked:
+ *   - LAN wake
+ *   - RTC wake (with optional AC adapter check)
+ *   - Bluetooth wake
+ *   - Intel debug wake
+ *
+ * Special handling is included for non-vPro SKUs and for systems with two RTC timers.
  */
 UINT8 PF_RVCC_OFF(void)
 {
@@ -1144,45 +1386,48 @@ UINT8 PF_RVCC_OFF(void)
 	}
 
 	CLEAR_MASK(u8PowerSeq_Flag, Turn_Off_PCH_Power);
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-
-
-/*
- * Turn off Suspend Power (DDR Power).
+/**
+ * @brief Turns off the SUSON signal and returns success status.
+ *
+ * This function calls the SUSON_OFF() macro or function to deactivate
+ * the SUSON signal, which is typically used to control power states
+ * in hardware. After performing the operation, it returns 1 to indicate
+ * successful execution.
+ *
+ * @return UINT8 Returns 1 to indicate the SUSON signal was turned off successfully.
  */
 UINT8 PF_SUSON_OFF(void)
 {
 	SUSON_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
 
-/*
- * Turn off Sensor Hub power
+/**
+ * @brief Powers off the HUB by calling the HUB_PWR_OFF function.
+ *
+ * This function invokes the HUB_PWR_OFF macro or function to turn off the HUB power.
+ * It always returns 1 to indicate the operation was performed.
+ *
+ * @return UINT8 Always returns 1 after powering off the HUB.
  */
 UINT8 PF_HUB_PWR_OFF(void)
 {
 	HUB_PWR_OFF();
-	/* Only for consistancy of function type.
-	 * Change function type from (void *)(funcPtr)(void)
-	 * to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
-/*
- * Turn on TYPE-C PD IC port power
+/**
+ * @brief Enables USB Type-C power for S3 state if the system PD type is IFX_PD.
+ *
+ * This function checks if the system's Power Delivery (PD) type is IFX_PD.
+ * If it is, it sets the PD port enable count to 2 and clears the AlreadyEnable1
+ * mask from the Type-C port enable variable. If the PD type is not IFX_PD,
+ * the function returns immediately without making any changes.
  */
 void PF_USB_TypeC_S3_ON(void)
 {
@@ -1195,8 +1440,22 @@ void PF_USB_TypeC_S3_ON(void)
 	CLEAR_MASK(u8TypeC_Port_Enable,AlreadyEnable1);
 }
 
-/*
- * Turn off TYPE-C PD IC port power
+/**
+ * @brief Turns off USB Type-C power in S3 state under specific conditions.
+ *
+ * This function manages the power state of the USB Type-C port when the system enters the S3 (suspend to RAM) power state.
+ * It performs the following checks and actions:
+ * - If the power delivery type (`System_Pd_type`) is not `IFX_PD`, the function returns immediately.
+ * - If the system is in AC mode (`adapter_in` flag set in `u8POWER_FLAG1`), no action is taken.
+ * - If the system is in DC mode:
+ *   - If USB charging is disabled (`usb_charge_en` flag clear in `u8SYS_MODEL`), all Type-C ports are disabled.
+ *   - If USB charging is enabled and the battery is present and valid (`bat_in` in `u8BAT1_STATUS` and `bat1_valid` in `u8BAT1_MISC3`),
+ *     and the remaining state of charge (`u8BAT1_RSOC_L`) is less than the defined threshold (`USBMode_OFF_RSOC`),
+ *     then all Type-C ports are disabled.
+ *
+ * Variables affected:
+ * - `u8PD_DoProc`: Set to `OEM_Disable_PORTAll` to indicate all ports should be disabled.
+ * - `u8TypeC_Port_Enable`: The `AlreadyEnable1` mask is cleared to reflect the port disable state.
  */
 void PF_USB_TypeC_S3_OFF(void)
 {
@@ -1229,13 +1488,11 @@ void PF_USB_TypeC_S3_OFF(void)
 }
 #endif
 
-
-
-
-
-
-/*
- * Report system power source is AC adapter to Chipset
+/**
+ * @brief Turns on the AC present signal.
+ *
+ * This function calls the ACPRESENT_ON() macro or function to enable or indicate
+ * that AC power is present.
  */
 void PF_ACPRESENT_ON(void)
 {
@@ -1396,11 +1653,15 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ S0_S3Variable,            0,      0,  },  /* always in the end of tabel */
 };
 
-
-
-
-/*
- * Turn off VCC_PRIM (SLP_SUS) power in enter deep sleep
+/**
+ * @brief Performs the power-off sequence for S5 sleep state.
+ *
+ * This function executes a series of hardware control operations to turn off
+ * the SLP_SUS (Sleep Suspend), DPWROK_EC (Deep Power OK for EC), and S5 power rails,
+ * followed by disabling DSW_ON for the CPU. A short delay is introduced to ensure
+ * proper sequencing between operations.
+ *
+ * @return UINT8 Returns 1 upon completion of the power-off sequence.
  */
 UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 {
@@ -1411,14 +1672,19 @@ UINT8 PF_DS5_SLP_SUS_ON_OFF(void)
 	S5_OFF();
 	S05V_OFF();
 	DSW_ON_DIS();		// Turn off DSW_ON for CPU
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Enter deep sleeping when SLP_SUS become low
+/**
+ * @brief Checks if the SLP_SUS (Sleep Suspend) signal is deasserted.
+ *
+ * This function reads the state of the SLP_SUS signal using Read_SLP_SUS().
+ * If the signal is deasserted (returns FALSE), it indicates that the system
+ * can proceed to the next power function. Otherwise, it continues waiting.
+ *
+ * @return UINT8
+ *         - 1 (TRUE): SLP_SUS is deasserted, proceed to next power function.
+ *         - 0 (FALSE): SLP_SUS is still asserted, continue waiting.
  */
 UINT8 PF_S5_WAIT_SLP_SUS(void)
 {
@@ -1430,20 +1696,29 @@ UINT8 PF_S5_WAIT_SLP_SUS(void)
 	return (0);     /* FALSE: Continues Waiting */
 }
 
-/*
- * Turn on VCC_PRIM (SLP_SUS) power in exit deep sleep
+/**
+ * @brief Handles the SLP_SUS_ON signal in the S5 power state.
+ *
+ * This function triggers the SLP_SUSON_ON() routine to turn on VCC_PRIM power,
+ * which is responsible for managing the SLP_SUS_ON signal when the system is in the S5 (soft off) state.
+ * After executing the routine, the function returns 1 to indicate successful execution.
+ *
+ * @return UINT8 Returns 1 upon successful execution.
  */
 UINT8 PF_S5_SLP_SUS_ON_ON(void)
 {
 	SLP_SUSON_ON();
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * The variable of  DS5
+/**
+ * @brief Sets the system power state to S5 and checks for adapter pin status.
+ *
+ * This function sets the global power state variable to SYSTEM_S5. If the adapter pin
+ * is set in the u8POWER_FLAG1 flag, it logs the shutdown cause as SC_SystemDS5Star
+ * by calling ShutdownCauseFIFO().
+ *
+ * @return Always returns 1.
  */
 UINT8 DS5_S5Variable(void)
 {
@@ -1454,21 +1729,20 @@ UINT8 DS5_S5Variable(void)
 		ShutdownCauseFIFO(SC_SystemDS5Star);    // setup shutdown case
 	}
 
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * The variable of  DS5
+/**
+ * @brief Sets the system power state to SYSTEM_DS5 and returns 1.
+ *
+ * This function updates the global variable `u8System_Pwr_State` to indicate
+ * that the system is now in the DS5 power state. It always returns 1.
+ *
+ * @return Always returns 1.
  */
 UINT8 S5_DS5Variable(void)
 {
 	u8System_Pwr_State=SYSTEM_DS5;
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
@@ -1495,8 +1769,33 @@ const sPowerSEQ  asPowerSEQDS5S5[]=
 	{ DS5_S5Variable,       0,      0,  },  // always in the end of tabel
 };
 
-/*
- *  The OEM variable of Sx -> S0
+/**
+ * @brief Initializes system variables and hardware states when transitioning to S0 (working) power state.
+ *
+ * This function is responsible for configuring various system flags, hardware devices, and platform-specific
+ * features when the system enters the S0 (fully on) state from a lower power state (such as S3/S4/S5).
+ * It handles LED states, power flags, wakeup sources, thermal tables, SMBus, mailbox buffers, and device enablement.
+ * Platform-specific and feature-specific initialization is performed via conditional compilation.
+ *
+ * Main actions performed:
+ * - Resets system state step and sets power-on flag.
+ * - Configures power LED and disables LED dimming mode.
+ * - Initializes thermal tables and platform-specific power state.
+ * - Initializes SMBus and clears mailbox buffer if supported.
+ * - Configures wakeup features and clears related event flags.
+ * - Sets panel brightness adjustment.
+ * - Initializes fan and enables default devices (e.g., WWAN, touchpad).
+ * - Resets CPU thermal and touchpad variables.
+ * - Enables write protection and other HP-specific features if defined.
+ * - Sets up GSENSOR and related flags for Cool Sense support.
+ * - Clears suspend/enter flags and debug information if enabled.
+ * - Handles deep sleep, host OBF workaround, and clears ship storage mode fail status.
+ * - Resets sleep type and configures touchpad/keyboard state if lid is open.
+ * - Initializes S3 resume workaround timers and error LED state.
+ * - Resets keyboard backlight and touchpad LED timers.
+ * - Performs IO MCU reset if supported.
+ *
+ * @note Many actions are controlled by compile-time macros for platform and feature support.
  */
 void OEM_SX_S0CommVar(void)
 {
@@ -1663,8 +1962,22 @@ void OEM_SX_S0CommVar(void)
 #endif
 }
 
-/*
- *  The variable of Sx -> S0
+/**
+ * @brief Handles the transition of system variables and hardware states when entering the S0 (working) power state.
+ *
+ * This function performs the following actions:
+ * - Sets the system power state to S0.
+ * - Handles wake event logic for Windows 11 24H2, resetting SCI/SMI events as needed.
+ * - Enables WUI4 and WUI63 wake-up interrupts if supported.
+ * - Calls OEM-specific S0 transition handler.
+ * - Clears and sets various system and battery status flags to ensure proper power and charging behavior.
+ * - Enables smart charger configuration.
+ * - Notifies PD controller of Sx to S0 transition.
+ * - Detects keyboard backlight support and updates system status accordingly.
+ * - Optionally clears GPU Dx state buffer.
+ * - Clears IEC 62368 safety-related flags if supported.
+ *
+ * This function is typically called during the system's transition from a sleep (Sx) state to the working (S0) state.
  */
 void SX_S0CommVar(void)
 {
@@ -1725,8 +2038,20 @@ void SX_S0CommVar(void)
 #endif
 }
 
-/*
- * The variable of S5,S4 -> S0
+/**
+ * @brief Handles the transition from S5 (soft off) to S0 (working) power state.
+ *
+ * This function performs various initializations and state updates required when the system
+ * transitions from the S5 (soft off) state to the S0 (working) state. It includes hardware
+ * and software setup such as thermistor value handling, communication variable setup,
+ * debug GPIO configuration, key IRQ enabling, power delivery (PD) port handling,
+ * keyboard backlight event management, UART message status updates, and platform-specific
+ * workarounds. It also manages keyboard backlight animation modes and resets related counters.
+ *
+ * Conditional compilation is used to include or exclude features based on platform and
+ * configuration macros.
+ *
+ * @return UINT8 Returns 1 upon successful completion of the transition setup.
  */
 UINT8 S5_S0Variable(void)
 {
@@ -1843,8 +2168,23 @@ UINT8 S5_S0Variable(void)
 	return 1;
 }
 
-/*
- * The variable of S3 -> S0
+/**
+ * @brief Handles the transition from S3 (suspend to RAM) to S0 (working) power state.
+ *
+ * This function performs necessary operations when the system wakes from S3 to S0.
+ * It clears specific power and amplifier state flags, configures debug GPIOs if enabled,
+ * sets the keyboard S3-on timer, and handles platform-specific wake events and delays.
+ *
+ * Key operations:
+ * - Clears AMP_StartupMono and enter_sus flags.
+ * - Configures debug GPIOs for port 80h if enabled.
+ * - Sets keyboard S3-on timer to 30.
+ * - Sends a key event if the wake source is keyboard (for WIN11_24H2_WAKE_EVENT).
+ * - Sends debug messages if UART_DEBUG is enabled.
+ * - Handles Type-C PD transition if supported.
+ * - Sets keyboard buffer delay based on platform and configuration.
+ *
+ * @return UINT8 Always returns 1 to indicate successful transition handling.
  */
 UINT8 S3_S0Variable(void)
 {
@@ -1889,8 +2229,17 @@ UINT8 S3_S0Variable(void)
 	return 1;
 }
 
-/*
- * ????
+/**
+ * @brief Enables the keyboard by decrementing the S3-on timer if the system is in S0 state.
+ *
+ * This function checks if the system is currently in the S0 power state. If so, and if the
+ * keyboard S3-on timer (`u8KB_S3_On_Time`) is not zero, it decrements the timer by one.
+ * This may be used to control how long the keyboard remains enabled after a specific event.
+ *
+ * @note The function references `SystemIsS0` to determine the power state and modifies
+ *       the global variable `u8KB_S3_On_Time`.
+ *
+ * @todo Check the interaction with `service_scan()` as indicated by the comment.
  */
 void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 {
@@ -1903,8 +2252,27 @@ void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 	}
 }
 
-/*
- *  The OEM variable of S0 -> Sx
+/**
+ * @brief Resets and initializes various system variables and hardware states when transitioning
+ *        from S0 (working) to Sx (sleep/hibernate/off) power states.
+ *
+ * This function performs a comprehensive reset of system flags, variables, and hardware controls
+ * to ensure a clean state when the system is leaving the S0 power state. It handles clearing
+ * status flags, resetting event variables, turning off fans and LEDs, and preparing the system
+ * for low-power or shutdown modes. Platform-specific and feature-specific resets are also included
+ * via conditional compilation.
+ *
+ * Key actions performed:
+ * - Resets system step and miscellaneous status variables.
+ * - Clears power, ACPI, and crisis key flags.
+ * - Resets SCI events, debug variables, and exits debug modes.
+ * - Turns off fans and LEDs.
+ * - Clears battery, factory, and GSENSOR status flags.
+ * - Handles platform-specific and feature-specific resets (e.g., AMD, HP, RTC, lighting control).
+ * - Prepares battery for ship/storage mode if required.
+ * - Ensures all relevant hardware and software states are set to default for Sx entry.
+ *
+ * This function should be called as part of the power sequence when transitioning out of S0.
  */
 void OEM_S0_SXCommVar(void)
 {
@@ -1989,8 +2357,28 @@ void OEM_S0_SXCommVar(void)
 #endif
 }
 
-/*
- *  The variable of S0 -> Sx
+/**
+ * @brief Resets and clears various system variables and hardware states when transitioning from S0 to SX (sleep) power states.
+ *
+ * This function performs a comprehensive reset of communication variables, hardware control flags, and system states
+ * to ensure a clean transition from the S0 (working) state to SX (sleep/standby) states. It handles platform-specific
+ * features such as PECI, PS2/TouchPad, Type-C PD, and AMD-specific workarounds, as well as general housekeeping tasks
+ * like clearing system flags, resetting hotkeys, and disabling watchdog timers.
+ *
+ * Conditional actions are performed based on compile-time feature macros, including:
+ * - Clearing PECI variables and stopping PECI power control steps.
+ * - Clearing pending TouchPad data for PS2 interface.
+ * - Resetting keyboard and system flags.
+ * - Initializing SMBus and mouse driver state.
+ * - Clearing BIOS option modes and wake sources.
+ * - Resetting battery critical timers and actions.
+ * - Enabling smart charger configuration.
+ * - Handling Type-C PD firmware update state.
+ * - Clearing IEC 62368 and CPU/GPU PROCHOT causes.
+ * - Clearing AMD STT and FW18 watchdog parameters if applicable.
+ *
+ * This function should be called during system power state transitions to ensure all relevant variables and hardware
+ * controls are properly reset.
  */
 void S0_SXCommVar(void)
 {
@@ -2051,8 +2439,28 @@ void S0_SXCommVar(void)
 #endif
 }
 
-/*
- *  The variable of S0 -> S5, S5
+
+/**
+ * @brief Handles the transition of system variables and hardware states from S0 (working) to S5 (soft off) power state.
+ *
+ * This function performs a comprehensive reset and cleanup of various system flags, hardware states, and variables
+ * when the system transitions from the S0 state to the S5 state. It ensures that all relevant subsystems, such as
+ * keyboard backlight, power flags, thermal sensors, Type-C PD, and platform-specific power states, are properly
+ * reset or disabled. The function also handles special cases for OOBE (Out-Of-Box Experience) status, battery safety,
+ * diagnostic modes, and platform-specific features (AMD/Intel).
+ *
+ * Key operations include:
+ * - Clearing OOBE and keyboard LED status flags.
+ * - Resetting keyboard backlight and brightness settings.
+ * - Clearing power, system, and event flags.
+ * - Disabling touchpad and any key IRQs if supported.
+ * - Handling battery safety and storage mode conditions.
+ * - Resetting Type-C PD, ESPI, and debug interfaces as needed.
+ * - Invoking platform-specific power state transitions.
+ * - Clearing diagnostic and test modes.
+ * - Ensuring consistency of function return type.
+ *
+ * @return UINT8 Always returns 1 to indicate successful execution.
  */
 UINT8 S0_S5Variable(void)
 {
@@ -2208,8 +2616,16 @@ UINT8 S0_S5Variable(void)
 	return 1;
 }
 
-/*
- * The variable of S0 -> S3
+/**
+ * @brief Handles the transition of the system power state from S0 (working) to S3 (suspend to RAM).
+ *
+ * This function performs the necessary operations to switch the system into the S3 power state.
+ * It updates system power state variables, sets relevant flags, configures debug and control
+ * signals, and clears or sets various status bits as required for the transition. Additionally,
+ * it handles optional features such as port 80h debug GPIO, S3 fast boot, touchpad wake support,
+ * Type-C PD state changes, and UART debug messaging, depending on compile-time configuration.
+ *
+ * @return UINT8 Returns 1 to indicate successful execution of the transition sequence.
  */
 UINT8 S0_S3Variable(void)
 {
@@ -2236,14 +2652,15 @@ UINT8 S0_S3Variable(void)
 #ifdef UART_DEBUG
 	TxMsg_EnterS0toS3();
 #endif
-	/* Only for consistancy of function type Change function type from
-	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
-	 */
 	return 1;
 }
 
-/*
- * Start S3 -> S0
+/**
+ * @brief Triggers the transition from S3 (suspend to RAM) to S0 (working) power state.
+ *
+ * This function checks if the system is already in the S0 state. If not, it initiates
+ * the power sequence step to transition from S3 to S0. If UART debugging is enabled,
+ * it also sends a power state change message.
  */
 void Oem_TriggerS3S0(void)
 {
@@ -2258,8 +2675,19 @@ void Oem_TriggerS3S0(void)
 #endif
 }
 
-/*
- * Start S5,S4 -> S0
+/**
+ * @brief Triggers the transition from S5 (soft off) to S0 (working) power state.
+ *
+ * This function initiates the power sequence to transition the system from the S5 state to the S0 state.
+ * It performs several actions based on compile-time feature flags:
+ * - Sets the power sequence step to SYSTEM_S5_S0.
+ * - Optionally sends a debug message if UART_DEBUG is enabled.
+ * - Optionally enables any key IRQ if EC_S5_KEYSCAN_OFF_SUPPORT is enabled.
+ * - Optionally triggers a delayed power-on in DC mode if EC_DC_CRISIS_HOTKEY_SUPPORT is enabled.
+ * - Optionally checks and updates battery storage/ship mode logs if EC_ROM_LOG_SUPPORT is enabled.
+ * - Resets SHIP LED mode and battery storage/ship mode steps.
+ *
+ * If the system is already in S0, the function returns immediately and does nothing.
  */
 void Oem_TriggerS5S0(void)
 {
@@ -2308,8 +2736,13 @@ void Oem_TriggerS5S0(void)
 /*
  * Check SUSB and SUSC
 */
-/*
- * The function of checking slp s3 (SUSB)
+/**
+ * @brief Checks the SLP_S3 (Sleep S3) signal and updates the power sequence flag accordingly.
+ *
+ * This function clears the 'slps3_on' bit in the u8PowerSeq_Flag variable, then reads the SUSB signal.
+ * If the SUSB signal is active (Read_SUSB() returns true), it sets the 'slps3_on' bit in u8PowerSeq_Flag.
+ *
+ * Typical usage is to monitor the S3 sleep state and update internal flags for power management logic.
  */
 void CheckSLP_S3(void)
 {
@@ -2321,8 +2754,13 @@ void CheckSLP_S3(void)
 	}
 }
 
-/*
- * The function of checking slp s5 (SUSC)
+/**
+ * @brief Checks the SLP_S5 (Sleep S5) signal and updates the power sequence flag accordingly.
+ *
+ * This function clears the 'slps5_on' bit in the u8PowerSeq_Flag variable, then reads the SUSC (Suspend Control) signal.
+ * If the SUSC signal is active, it sets the 'slps5_on' bit in the u8PowerSeq_Flag variable.
+ *
+ * Typical usage is to monitor the system's transition into or out of the S5 (soft off) power state.
  */
 void CheckSLP_S5(void)
 {
@@ -2334,8 +2772,24 @@ void CheckSLP_S5(void)
 	}
 }
 
-/*
- * The function do sleep state change after get stable SLP_S3# and SLP_S5# state
+/**
+ * @brief Handles the system power state transitions based on current power sequence flags.
+ *
+ * This function checks the current power sequence flags and system state, and triggers
+ * appropriate power state transitions such as S0 (working), S3 (sleep), S4/S5 (shutdown).
+ * It ensures that all SLP (sleep) signals are checked before acting on a state change.
+ * The function manages transitions between S0, S3, and S5 states, including special handling
+ * for forced shutdowns and battery/adapter conditions.
+ *
+ * Power state transitions handled:
+ * - S0 to S5/S4: Initiates shutdown, with special handling for forced shutdown and battery/adapter status.
+ * - S3 to S5/S4: Initiates shutdown from sleep.
+ * - S3 to S0: Wakes system from sleep to working state.
+ * - S5 to S0: Powers on system from shutdown.
+ * - S0 to S3: Puts system into sleep mode.
+ *
+ * @note The function uses several macros and external variables to determine the current
+ *       system state and to trigger the appropriate transitions.
  */
 void DoPowerStatus(void)
 {
@@ -2415,8 +2869,18 @@ void DoPowerStatus(void)
 }
 
 /*
- * Monitor PCH Sleeping Status (SLP_S3#, SLP_S4#, and SLP_S5#) to control
- * system state.
+ * Monitor PCH Sleeping Status (SLP_S3#, SLP_S4#, and SLP_S5#) to control system state.
+ */
+/**
+ * @brief Checks and updates the system power state in a stepwise manner.
+ *
+ * This function uses a state machine controlled by the variable `u8System_Sta_Step`
+ * to sequentially check different power states and perform corresponding actions:
+ *   - Step 0: Checks the SLP_S3# (or SUS_B#) signal.
+ *   - Step 1: Checks the SLP_S5# (or SUS_C#) signal.
+ *   - Step 2: Executes power status handling.
+ * After completing all steps, the state is reset to 0.
+ * If an invalid state is encountered, the state is also reset to 0.
  */
 void CheckPowerState(void)
 {
@@ -2444,8 +2908,21 @@ void CheckPowerState(void)
 }
 
 
-/*
- * System enter suspend to RAM (S3)
+/**
+ * @brief Triggers the transition from S0 (working) to S3 (suspend to RAM) power state.
+ *
+ * This function initiates the system power sequence to enter the S3 state, unless certain
+ * conditions are met that prevent shutdown (such as test mode or already being in S3).
+ * It also handles disabling specific wake-up interrupts and logs the shutdown cause.
+ *
+ * @param cause The reason for triggering the S0 to S3 transition.
+ *
+ * @note
+ * - If EC_DISABLE_SHUTDOWN is defined and ICT test mode is active, the function returns immediately.
+ * - If the system is already in S3, the function returns immediately.
+ * - Optionally disables WUI4 and WUI63 wake-up interrupts if supported.
+ * - Records the shutdown cause and sets the power sequence step.
+ * - Optionally sends a debug message if UART_DEBUG is enabled.
  */
 void Oem_TriggerS0S3(UINT8 cause)
 {
@@ -2476,9 +2953,25 @@ void Oem_TriggerS0S3(UINT8 cause)
 #endif
 }
 
-/*
- * System enter suspend to Disk (S4) or shutdown (S5) that decide by O.S
- * and clear wakeup flag.
+/**
+ * @brief Triggers a transition from S0 (working) to S5 (soft off) power state.
+ *
+ * This function initiates the power sequence to transition the system from S0 to S5 state,
+ * handling various shutdown causes and power-off behaviors. It also manages wake-up sources
+ * and debug messaging as required by the system configuration.
+ *
+ * @param cause         The reason for triggering the S0 to S5 transition, used for logging or diagnostics.
+ * @param turnoffS5On   Determines whether to keep RVCC on or turn off PCH power during S5.
+ *                      - If equal to KeepingRVCC, PCH power is not turned off.
+ *                      - Otherwise, PCH power is turned off and wake sources are cleared.
+ *
+ * @note
+ * - If EC_DISABLE_SHUTDOWN is defined and ICT test mode is active, the function returns immediately.
+ * - If the system is already in S5 or DS5 state, the function returns without action.
+ * - Disables specific wake-up interrupts if supported.
+ * - Updates shutdown cause FIFO and sets the power sequence step.
+ * - Sends a debug message if UART_DEBUG is enabled.
+ * - Clears or sets flags related to PCH power and wake sources based on the turnoffS5On parameter.
  */
 void Oem_TriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 {
@@ -2525,8 +3018,24 @@ void Oem_TriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	}
 }
 
-/*
- * System enter suspend to Disk (S4) or shutdown (S5) that decide by O.S
+/**
+ * @brief Triggers the transition from S0 (working) to S5 (soft off) power state.
+ *
+ * This function initiates the power sequence to transition the system from S0 to S5 state,
+ * handling various conditions and flags related to shutdown. It also manages shutdown cause
+ * logging and updates relevant power sequence flags.
+ *
+ * @param cause         The reason for triggering the S0 to S5 transition.
+ * @param turnoffS5On   Indicates whether to turn off S5 power (set to KeepingRVCC to keep RVCC on).
+ *
+ * @note
+ * - If EC_DISABLE_SHUTDOWN is defined and ICT test mode is active, the function returns immediately.
+ * - If the system is already in S5 or DS5 state, the function returns immediately.
+ * - Disables WUI4 and WUI63 if their support macros are defined.
+ * - If the EC_Request_S0S5 flag is already set, it is cleared; otherwise, the shutdown cause is logged.
+ * - Sets the power sequence step to SYSTEM_S0_S5.
+ * - Updates the Turn_Off_PCH_Power flag based on the turnoffS5On parameter.
+ * - Stores the current settings to BRAM.
  */
 void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 {
@@ -2577,8 +3086,19 @@ void Oem_DoTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)		// [CHECKED]
 	StoreBramSetting();
 }
 
-/*
- * System enter suspend to Disk (S4) or shutdown (S5) that decide by O.S
+/**
+ * @brief Requests a transition from S0 (working) to S5 (soft off) power state.
+ *
+ * This function initiates the process to transition the system from the S0 state to the S5 state.
+ * It first checks several conditions to ensure the request is valid:
+ *   - If EC shutdown is disabled and the ICT test is active, the function returns immediately.
+ *   - If the system is already in S5 or DS5 state, the function returns.
+ *   - If a previous S0 to S5 request is already pending, the function returns.
+ * If all checks pass, it sets the request flag, resets related watchdog and retry counters,
+ * records the shutdown cause, and triggers the S0 to S5 transition process.
+ *
+ * @param cause        The reason for the shutdown, used for logging or diagnostic purposes.
+ * @param turnoffS5On  Indicates whether to turn off S5-on power during the transition.
  */
 void Oem_RequestTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 {
@@ -2616,9 +3136,37 @@ void Oem_RequestTriggerS0S5(UINT8 cause, UINT8 turnoffS5On)
 	}
 }
 
-/*
- * System enter suspend to Disk (S4) or shutdown (S5) that decide by O.S
- * with timeout retry.
+/**
+ * @brief Checks and manages the transition from S0 (working) to S5 (soft off) power states for the host.
+ *
+ * This function monitors the power sequence flag to determine if a transition from S0 to S5 is requested.
+ * Depending on the current system mode (ACPI or DOS), it uses different timeout values to wait for a response
+ * from the PCH (Platform Controller Hub). If the response is not received within the specified timeout and after
+ * a certain number of retries, it triggers the S0 to S5 transition by calling Oem_DoTriggerS0S5 with the appropriate
+ * parameters. In DOS mode, if the retry limit is not reached, it pulses the SB power button to attempt to wake the system.
+ * If no S0 to S5 request is pending, it resets the watchdog timer and retry counter.
+ *
+ * Global Variables Used:
+ * - u8PowerSeq_Flag: Power sequence status flags.
+ * - u8SYS_MISC1: System miscellaneous status flags.
+ * - u16EC_S0_To_S5_WDT: Watchdog timer for S0 to S5 transition.
+ * - u8EC_S0_To_S5_Retry: Retry counter for S0 to S5 transition.
+ *
+ * Constants Used:
+ * - EC_Request_S0S5: Bitmask for S0 to S5 request.
+ * - acpi_os: Bitmask for ACPI mode.
+ * - WaitPCHRespTimeOutACPI: Timeout value for ACPI mode.
+ * - WaitPCHRespTimeOutDos: Timeout value for DOS mode.
+ * - WaitPCHRespReTry: Maximum number of retries.
+ * - SC_WaitHostTOACPI, SC_WaitHostTODOS: Status codes for transition triggers.
+ * - TurnOffRVCC: Parameter for power control.
+ * - T_MS_WAKE: Duration for power button pulse.
+ *
+ * Functions Called:
+ * - Oem_DoTriggerS0S5(): Triggers the S0 to S5 transition.
+ * - PulseSBPowerButton(): Pulses the SB power button.
+ *
+ * @note This function should be called periodically to ensure timely handling of the S0 to S5 transition.
  */
 void OEM_CheckHostS0S5(void)
 {
@@ -2662,18 +3210,23 @@ void OEM_CheckHostS0S5(void)
 	}
 }
 
-
-
-
-
-
-
 #if (EC_SLEEP_SUPPORT)
-/*
- * check Enter Deep Sleep mode
- *      Timer base : 500 ms
- * Return : 1 -> Enter Deep Sleep
- *        : 0 -> Nomral
+/**
+ * @brief Checks whether the system can enter deep sleep mode.
+ *
+ * This function evaluates a series of hardware and system status flags to determine
+ * if it is safe for the Embedded Controller (EC) to enter deep sleep mode. It checks
+ * for various power, battery, adapter, and system state conditions, as well as
+ * ongoing processes (such as PD, I2C transfers, BIOS recovery, etc.) that may prevent
+ * deep sleep entry. If all conditions are met, it manages a delay counter to ensure
+ * a minimum delay before entering deep sleep.
+ *
+ * @note The function includes support for various features via conditional compilation,
+ * such as Type-C PD, I2C transfer tunnel, and HP battery storage mode.
+ *
+ * @return
+ *   1 - System can enter deep sleep mode.
+ *   0 - System cannot enter deep sleep mode (one or more conditions not met).
  */
 UINT8 CheckEnterDeepSleep(void)
 {
@@ -2876,9 +3429,12 @@ UINT8 CheckEnterDeepSleep(void)
 }
 #endif
 
-
-/*
- * System state : DS5 -> S5
+/**
+ * @brief Triggers the transition from DS5 (Deep Sleep 5) to S5 (Soft Off) power state.
+ *
+ * This function checks if the system is not currently in the DS5 state.
+ * If the system is not in DS5, the function returns immediately and does nothing.
+ * If the system is in DS5, it initiates the power sequence step to transition to the S5 state.
  */
 void Oem_TriggerDS5S5(void)
 {
@@ -2890,8 +3446,15 @@ void Oem_TriggerDS5S5(void)
 	SetPowerSeqStep(SYSTEM_DS5_S5);
 }
 
-/*
- * system state : S5 -> DS5
+/**
+ * @brief Triggers the transition from S5 (soft off) to DS5 (deep sleep S5) power state.
+ *
+ * This function checks if the system is currently in the S5 state. If not, it returns immediately.
+ * If the system is in S5, it sets up the shutdown cause as "SystemDS5" and updates the power
+ * sequence step to indicate the transition to SYSTEM_S5_DS5.
+ *
+ * @note This function assumes that the macros and functions SystemNotS5, ShutdownCauseFIFO,
+ *       and SetPowerSeqStep are defined elsewhere in the codebase.
  */
 void Oem_TriggerS5DS5(void)
 {
@@ -2906,8 +3469,23 @@ void Oem_TriggerS5DS5(void)
 
 
 #if (EC_SLEEP_SUPPORT)
-/*
- * EC Enter Deep Sleep mode
+/**
+ * @brief Enters the system into deep sleep mode, configuring wake sources and disabling unnecessary modules.
+ *
+ * This function prepares the system to enter a low-power deep sleep state by:
+ * - Disabling interrupts and unnecessary hardware modules (ADC, LEDs, etc.).
+ * - Configuring GPIOs and power control registers for deep sleep.
+ * - Setting up various wake-up sources (power button, AC-in, lid, battery, host access, etc.) depending on the current system state (S3, S4, S5, DS5).
+ * - Handling special wake-up conditions for features such as RTC timers, external timers, Type-C PD, and IO extenders.
+ * - Managing timer-based wake-up events, including periodic wake-ups for storage mode or AC mode.
+ * - Entering sleep mode and waiting for wake-up interrupts.
+ * - Restoring system state and re-enabling modules and interrupts after wake-up.
+ * - Handling post-wake actions such as battery data reload, keyboard IRQ enable, and wake source identification.
+ *
+ * Conditional compilation is used extensively to support various hardware features and configurations.
+ *
+ * @note This function assumes that all necessary hardware abstraction and macro definitions are available.
+ * @note Some wake-up and power management features depend on compile-time configuration macros.
  */
 void EnterDeepSleep(void)
 {
@@ -3326,9 +3904,19 @@ void EnterDeepSleep(void)
 }
 #endif
 
-/*
- * The function is detecting HWPG status to report PCH system power good
- * (SYS_PWROK) ready to boot
+/**
+ * @brief Monitors the hardware power good (HWPG) signal while the system is in S0 state.
+ *
+ * This function checks if the system is currently in the S0 power state. If so, it reads the HWPG signal:
+ * - If HWPG is not asserted (Read_HWPG() returns false), it increments a timer (u16HWPG_Timer).
+ *   - If the timer exceeds 10, it triggers a request to transition from S0 to S5 state by calling
+ *     Oem_RequestTriggerS0S5() with appropriate parameters, and resets the timer.
+ * - If HWPG is asserted, the timer is reset to zero.
+ *
+ * The function is detecting HWPG status to report PCH system power good (SYS_PWROK) ready to boot
+ *
+ * This mechanism helps to ensure that if the HWPG signal is lost for a sustained period, the system
+ * will safely power down to prevent hardware issues.
  */
 void MonitorHWPG(void)
 {
@@ -3351,9 +3939,16 @@ void MonitorHWPG(void)
 	}
 }
 
-/*
- * The function is detecting IMVP_PWRGD to report PCH power good (PCH_PWR_OK)
- * to next power step
+/**
+ * @brief Monitors the IMVP (Intel Mobile Voltage Positioning) Power Good (PWRGD) signal.
+ *
+ * This function is intended to check and handle the status of the IMVP PWRGD signal,
+ * which indicates whether the power supplied to the processor meets the required specifications.
+ * The implementation should ensure proper system response based on the PWRGD status.
+ *
+ * The function is detecting IMVP_PWRGD to report PCH power good (PCH_PWR_OK) to next power step
+ *
+ * @note The function is currently not implemented.
  */
 void Monitor_IMVP_PWRGD(void)
 {
@@ -3373,8 +3968,18 @@ void Monitor_FPR_OS_State(void)
 	}
 }
 #endif
-/*
- * EC auto power on function
+
+/**
+ * @brief Checks and handles automatic transitions from S5 (soft off) to S0 (working) power states.
+ *
+ * This function manages the power state transitions based on various system flags:
+ * - If a watchdog timer reset is requested (`u8EC_WDT_Reset`), it resets the flag, sets a delay for the power sequence,
+ *   updates the system power state, and optionally sends a debug message.
+ * - If an automatic power-on is requested (`u8EC_Auto_Power_On`), it resets the flag, sets a delay, and triggers the S5 to S0 transition.
+ * - Otherwise, if either the adapter is plugged in or the battery is present, and a specific BRAM flag is set,
+ *   it clears the flag, resets related system flags, and triggers the S5 to S0 transition.
+ *
+ * This function is typically called during system initialization or in response to power-related events.
  */
 void CheckAutoS5S0(void)		// [CHECKED]
 {
@@ -3408,8 +4013,20 @@ void CheckAutoS5S0(void)		// [CHECKED]
 	}
 }
 
-/*
- * Power on when AC detected in 6U SKU for AC auto power-on function
+/**
+ * @brief Checks if the system should power on when AC-IN is detected.
+ *
+ * This function evaluates several conditions to determine if the system should initiate
+ * a power-on sequence when AC power is connected. The conditions checked include:
+ * - The system is in S4, S5, or DS5 state.
+ * - The lid event is not set (lid is closed).
+ * - The battery's relative state of charge (RSOC) is above the S3 wake capacity and the battery is valid.
+ * - The system adapter is not too small for power-on.
+ * - The system SKU supports AC-in auto power-on.
+ *
+ * If all conditions are met, the function triggers either a simulated power button press
+ * or a direct S5-to-S0 transition, depending on the current power sequence flag.
+ * Debug information is logged for each action.
  */
 void CheckACINPowerOn(void)
 {
@@ -3436,8 +4053,35 @@ void CheckACINPowerOn(void)
 	}
 }
 
-/*
- * If system is S0 and LCPRST is asserted
+/**
+ * @brief Handles Low Power Controller Reset (LPCRST) event.
+ *
+ * This function is responsible for resetting and reinitializing various system variables,
+ * hardware states, and flags when a Low Power Controller Reset occurs. It ensures that
+ * the system returns to a known default state, clearing pending events, restoring default
+ * configurations, and preparing the system for normal operation after a reset.
+ *
+ * Main operations performed:
+ * - Clears pending touchpad data and resets SCI events.
+ * - Resets BIOS, system, and power flags to default values.
+ * - Initializes SMBus and clears PCU variables.
+ * - Resets debug and temperature variables.
+ * - Handles PECI support and HP write protection if enabled.
+ * - Resets manufacturing charge mode and resume timers.
+ * - Clears keyboard/touchpad-related flags and resets error LED if necessary.
+ * - Handles OOBE (Out-Of-Box Experience) status and keyboard backlight state.
+ * - Disables EC panel backlight control if required.
+ * - Clears platform, sensor, and AMP state flags.
+ * - Initializes UCSI if supported.
+ * - Handles GPU and BIOS menu hotkey events.
+ * - Initializes thermal tables or HP OGH as per platform.
+ * - Sets system power state for AMD or Intel platforms.
+ * - Handles UART debug messaging if enabled.
+ * - Manages HP 4-zone keyboard diagnostic and power-on animation modes.
+ * - Sets default keyboard backlight color modes for 4-zone keyboards.
+ *
+ * This function is typically called during system reset or power cycle to ensure
+ * all relevant subsystems are properly reinitialized.
  */
 void Hook_LPCRST(void)
 {
@@ -3609,9 +4253,22 @@ void Hook_LPCRST(void)
 	u8FourZoneKBBLTestMode = 0;
 }
 
-/*
- * Handle System Power Control
- * Called by service_1mS -> Timer1msEvent -> Hook_Timer1msEvent
+/**
+ * @brief Manages the system power state transitions and related actions.
+ *
+ * This function is responsible for handling the system's power state machine.
+ * It performs the following tasks:
+ * - Calls the LPC reset service routine.
+ * - Checks if the system is in S0 state and performs host S0/S5 checks.
+ * - Handles delay logic for power sequencing if required.
+ * - Decrements debug power sequence counter if set.
+ * - Based on the current system power state (`u8System_Pwr_State`), executes
+ *   appropriate monitoring, state checking, and power sequencing routines.
+ * - Handles special cases such as watchdog timer reset and code mirroring.
+ * - Defaults to SYSTEM_S5 state if an unknown state is encountered.
+ *
+ * The function uses several helper routines and macros to perform hardware-specific
+ * monitoring and power sequence operations.
  */
 void SystemStateManager(void)
 {
@@ -3718,9 +4375,22 @@ void SystemStateManager(void)
 }
 
 #if 0
-/*
- * The function use detecting EC chip reset source for debug and store
- * EC shutdown code
+/**
+ * @brief Checks the source of the last EC (Embedded Controller) reset and logs the shutdown cause.
+ *
+ * This function determines the reason for the most recent reset event by examining hardware status registers.
+ * It logs the shutdown cause accordingly and handles special cases such as power button timeouts and watchdog resets.
+ * Optionally, it manages two-step reset timer flags and clears related BRAM signatures if enabled.
+ *
+ * Conditional behaviors:
+ * - If EC_ROM_LOG_SHUTDOWN_CODE is enabled, disables all interrupts and reads back the shutdown cause.
+ * - If the reset was caused by a power button timeout, logs this cause and manages two-step reset timer flags if enabled.
+ * - Otherwise, checks the reset status:
+ *   - Case 0/1: Power-up or warm reset, logs cold boot.
+ *   - Case 2: Internal watchdog reset, logs internal watchdog.
+ *   - Case 3: External watchdog reset, logs external watchdog, and if two-step reset timer is enabled and signature is set,
+ *     logs as reset by power button and updates timer flags.
+ * - If two-step reset timer is enabled, clears the related BRAM signature at the end.
  */
 void CheckResetSource(void)
 {
@@ -3778,8 +4448,13 @@ void CheckResetSource(void)
 }
 #endif
 
-/*
- * To assert S.B. power button 300ms
+/**
+ * @brief Pulses the system power button for a specified duration to initiate a reboot or power cycle.
+ *
+ * This function activates the power button signal by calling DNBSWON_ON() and sets the release timer
+ * to the specified duration. The timer base is 10ms, so the total pulse duration is (reboot_time * 10ms).
+ *
+ * @param reboot_time Duration (in units of 10ms) for which the power button should be held.
  */
 void PulseSBPowerButton(UINT8 reboot_time)
 {
@@ -3787,8 +4462,15 @@ void PulseSBPowerButton(UINT8 reboot_time)
 	u8PwrBtn_Rel_Time = reboot_time;   // decrease timer base is 10ms total time 300ms
 }
 
-/*
- * The function of releasing S.B. power button
+/**
+ * @brief Checks and handles the power button release timing.
+ *
+ * This function decrements the power button release timer (`u8PwrBtn_Rel_Time`)
+ * if it is not zero. When the timer reaches zero, it calls `PF_DNBSWON_OFF()`
+ * to perform the necessary power-off operation.
+ *
+ * Typical usage involves calling this function periodically (e.g., in a timer interrupt
+ * or main loop) to manage the power button debounce or release logic.
  */
 void CheckSBPowerButton(void)
 {
@@ -3803,8 +4485,13 @@ void CheckSBPowerButton(void)
 	}
 }
 
-/*
- * Turn off PCH power when system in S5 and EC enter deep sleep
+/**
+ * @brief Controls GPIO settings when entering deep sleep mode.
+ *
+ * This function checks if the system is not in DS5 (deep sleep 5) state.
+ * If so, it performs the following actions:
+ *   - Calls PWRSEQ_RamDebug with a debug code (0x62) for logging or debugging purposes.
+ *   - Disables the S5_ON signal by calling DisableS5_ON(), preparing the system for deep sleep.
  */
 void DeepSleepGPIOCtrl(void)
 {
@@ -3816,9 +4503,21 @@ void DeepSleepGPIOCtrl(void)
 }
 
 #if (EC_S3_FASTBOOT_SUPPORT)
-/*
- * The Debug function of waking up from S3.
-*/
+/**
+ * @brief Performs a fast S3 (Suspend to RAM) test sequence.
+ *
+ * This function checks if the system is currently in the S3 power state.
+ * If so, and if the debug power sequence variable `u16Do_PwrSeq_Dbg` is zero,
+ * it triggers a simulated press of the Standby (SB) power button for the
+ * duration specified by `T_MS_WAKE`.
+ *
+ * Preconditions:
+ * - `SystemIsS3` must indicate the system is in S3 state.
+ * - `u16Do_PwrSeq_Dbg` must be 0x00.
+ *
+ * Actions:
+ * - Calls `PulseSBPowerButton()` to simulate a power button press.
+ */
 void S3FastTestFunc(void)		// [CHECKED]
 {
 	if (SystemIsS3)
@@ -3832,8 +4531,15 @@ void S3FastTestFunc(void)		// [CHECKED]
 #endif
 
 #if (EC_S4S5_FASTBOOT_SUPPORT)
-/*
- * The Debug function of waking up from S4 or S5.
+/**
+ * @brief Performs a fast test for S4/S5 power states and triggers appropriate actions.
+ *
+ * This function checks if the system is currently in S4, S5, or DS5 power states.
+ * If so, and if the power sequence debug variable (`u16Do_PwrSeq_Dbg`) is zero,
+ * it further checks if the PCH power-on flag is set in `u8PowerSeq_Flag`.
+ * - If the flag is set, it pulses the SB power button for a predefined wake time (`T_MS_WAKE`)
+ *   and sets `u16Do_PwrSeq_Dbg` to 2000.
+ * - If the flag is not set, it triggers the S5 to S0 power sequence via `Oem_TriggerS5S0()`.
  */
 void S4S5FastTestFunc(void)		// [CHECKED]
 {
@@ -3855,10 +4561,17 @@ void S4S5FastTestFunc(void)		// [CHECKED]
 }
 #endif
 
-/*
- * The debug function of EC Q-event
- */
 #if (EC_QEVENT_DEBUG)
+/**
+ * @brief Handles and processes the QEvent debug flag.
+ *
+ * This function checks if the debug flag `u8QEvent_Debug` is set (non-zero).
+ * If set, it calls the `ECQEvent` function with the debug flag and the normal
+ * SCI mode as parameters, then resets the debug flag to zero.
+ *
+ * This is typically used for debugging purposes to trigger and log specific
+ * QEvent actions during development or troubleshooting.
+ */
 void QEventDebugFunc(void)		// [CHECKED]
 {
 	if (u8QEvent_Debug != 0x00)
@@ -3869,17 +4582,30 @@ void QEventDebugFunc(void)		// [CHECKED]
 }
 #endif
 
-/*
+/**
+ * @brief Sets the delay time for the power sequence operation.
  *
+ * This function assigns the specified time value to the system state delay variable,
+ * which is used to control the timing of the power sequence.
+ *
+ * @param time The delay time to set for the power sequence (in units defined by WORD).
  */
 void SetDelayDoPowerSeqTime(WORD time)
 {
 	u16Delay_Sys_State = time;
 }
 
-/*
+/**
+ * @brief Checks and handles the S3 wake delay event for battery 1.
+ *
+ * This function decrements the S3 wake delay timer (`u8BAT1_S3Wake_Delay_Time`) if it is non-zero.
+ * When the timer reaches zero, it triggers the S3 wake delay event by calling `ECQEvent` to notify
+ * the BIOS to update the battery state of charge (SOC), and clears the `bat_critical_in_s3` status flag.
+ *
  * (workaroound)
  * Notify event after S3 resume, to recovery resume issue.
+ *
+ * Typical usage: Called periodically to manage battery-related wake events during S3 (suspend to RAM) state.
  */
 void Check_S3WakeDlyEvt(void)		// [CHECKED]
 {
@@ -3895,9 +4621,25 @@ void Check_S3WakeDlyEvt(void)		// [CHECKED]
 	}
 }
 
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
+/**
+ * @brief Checks and handles the turn-off sequence for S5_ON power state.
+ *
+ * This function should be called with a 1ms time base. It decrements the
+ * u16Dealy_Prime_Off delay counter. When the counter reaches zero, it checks
+ * various wake sources (LAN, RTC, Intel debug, Bluetooth, etc.) to determine
+ * if the system should remain powered for wakeup events. If no wake sources
+ * are active and the system is not in DS5 state, it disables S5_ON power.
+ *
+ * @note The function uses several macros and global variables:
+ *   - u8EC_PSW: Power switch/wake status flags.
+ *   - u8POWER_FLAG1: Power status flags.
+ *   - adapter_in: Indicates if the adapter is connected.
+ *   - SystemNotDS5: Indicates if the system is not in DS5 state.
+ *   - PWRSEQ_RamDebug: Debug function for power sequence.
+ *   - DisableS5_ON: Function to disable S5_ON power.
+ *
+ * @attention The HP_TWO_RTC_TIMER macro enables additional RTC wake logic.
+ */
 void CheckTurnOffS5_ON(void)    // Time base is 1ms
 {
 	if (u16Dealy_Prime_Off != 0x00)
@@ -3926,7 +4668,13 @@ void CheckTurnOffS5_ON(void)    // Time base is 1ms
 	}
 }
 
-/*
+/**
+ * @brief Generates a pulse on the PCI SERR (System Error) line.
+ *
+ * This function configures the PCI SERR line as an output, sets it high to trigger
+ * a system error signal, waits for 10 milliseconds, then sets the line low and
+ * returns the pin to input mode. This is typically used to signal a PCI system error event.
+ *
  * Generate PCI SERR (System Error) to system and O.S will enter BSOD
  * System Error (SERR#) - report address parity errors, data parity error
  * during a special cycle and other non-parity major issue.
@@ -3940,9 +4688,29 @@ void PulsePCI_SERR(void)
 	PCI_SERR_Ctrl() = INPUT;
 }
 
-// into hibernation first before Thermistor shutdown
 #if (THERMISTER_S4_SUPPORT)
-/*
+/**
+ * @brief Handles thermistor-based power management and system protection.
+ *
+ * This function monitors the thermistor temperature and manages system behavior
+ * accordingly to prevent overheating. It performs the following actions:
+ *
+ * - Checks if the system is not in thermal factory mode, the lid event is active,
+ *   and HDMI input is not detected.
+ *   - If temperature exceeds the "Prochot On" threshold, sets the CPU Prochot cause.
+ *   - If temperature falls below the "Prochot Off" threshold, clears the CPU Prochot cause.
+ *   - If temperature exceeds the shutdown threshold for a specified debounce time,
+ *     triggers a system shutdown and resets the shutdown counter.
+ *   - Otherwise, resets the shutdown counter.
+ * - If the above conditions are not met, clears the CPU Prochot cause and resets the shutdown counter.
+ *
+ * Additionally, it manages a local hot event:
+ * - If not in thermal factory mode and temperature exceeds the local hot threshold for a specified time,
+ *   triggers a transition to S4 (hibernate) state, sets CPU temperature to Tj_max, and records the shutdown cause.
+ * - If in thermal factory mode and temperature exceeds the local hot threshold plus 20 for a specified time,
+ *   (currently disabled by #if 0) would trigger the same S4 transition.
+ * - Resets the hot counter if temperature falls below the respective thresholds.
+ *
  * Thermistor (NTC) thermal protect method CPU PROCHOT, enter hibernation and
  * shutdown
  *
@@ -4162,6 +4930,20 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 #if (IEC62368_SUPPORT)
 #if (IEC62368_S4_SUPPORT)
+/**
+ * @brief Handles the transition to S4 state due to thermistor protection (IEC 62368).
+ *
+ * This function monitors the system power state, fan status, and thermistor temperature.
+ * If the system is in S0 state and the fan error count exceeds the maximum allowed while
+ * the thermistor temperature is above the threshold (63¢XC), it increments an abnormal
+ * time counter. If the abnormal time counter reaches 5, it sets the CPU temperature to
+ * Tj_max, triggers a CPU hot event, and records the shutdown cause to notify the system
+ * to enter S4 state for protection.
+ *
+ * - Increments fan error count if a fan error is detected, otherwise resets it.
+ * - Increments abnormal time counter if both temperature and fan error count thresholds are met.
+ * - Triggers system protection actions if abnormal time persists.
+ */
 void Thermistor62368Protection_Enter_S4(void)
 {
 	if (u8System_Pwr_State == SYSTEM_S0)
@@ -4197,7 +4979,21 @@ void Thermistor62368Protection_Enter_S4(void)
 }
 #endif
 
-/*
+/**
+ * @brief Provides thermal protection logic according to IEC 62368 standard.
+ *
+ * This function monitors thermistor temperature, system power consumption, and battery state of charge
+ * to determine if IEC 62368 safety mechanisms should be engaged or disengaged. It increments counters
+ * when over-threshold or under-threshold conditions persist, and sets or clears protection flags accordingly.
+ *
+ * Protection is only applied if the project is not flagged as IEC 62368 valid and the system is not in
+ * thermal factory mode.
+ *
+ * Main logic:
+ * - If temperature, power, and battery thresholds are exceeded for 5 consecutive cycles, protection is enabled.
+ * - If all values return below thresholds for 5 consecutive cycles, protection is disabled.
+ * - Optionally, additional logic for S4 support or specific CPU/GPU SKUs may be invoked.
+ *
  * When meet protect condition, turn on CPU PROCHOT function
  *
  * The protect condition : setting by project power
@@ -4206,6 +5002,8 @@ void Thermistor62368Protection_Enter_S4(void)
  *
  * The unprotect condition : setting by project power
  * 	2. CPU Temp (NTC) < 60 and u16Other_Watt (w/o CPU) < 20W (uint 10mW)
+ *
+ * @note The function relies on several global variables and macros for state and flag management.
  */
 void Thermistor62368Protection(void)		// BY PROJECT
 {
@@ -4297,6 +5095,25 @@ void Thermistor62368Protection(void)		// BY PROJECT
 #if (EC_USB_CHARGER)
 /*
  * USB charging mode control routine.
+ */
+/**
+ * @brief Controls the USB power supply and charging mode based on the specified mode.
+ *
+ * This function manages the USB power and charging control logic for different USB modes,
+ * including CDP (Charging Downstream Port), OFF, DCPAUTO, DCPWAKE, and optionally SDP2 (if dynamic charge is enabled).
+ * It also handles additional logic for Type-C Power Delivery (PD) if supported,
+ * and sets the appropriate port roles and power controls for TI_PD and RTK_PD controllers.
+ *
+ * @param mode The USB mode to set. Supported values:
+ *             - USBMode_CDP: Enable charging downstream port.
+ *             - USBMode_OFF: Disable USB power and charging.
+ *             - USBMode_DCPAUTO: Automatic DCP mode (Type-A does not support BC1.2 charge).
+ *             - USBMode_DCPWAKE: Wake up and enable DCP mode.
+ *             - USBMode_SDP2: (If EC_USBD_DYNAMIC_CHARGE is enabled) Enable SDP2 mode with low ILIM_SEL.
+ *
+ * @note This function contains conditional compilation blocks for features such as dynamic charging,
+ *       Type-C logic, and Power Delivery support. The actual behavior depends on the enabled features
+ *       and system configuration.
  */
 void OEM_USBPS_CONTROL(UINT8 mode)
 {
@@ -4430,6 +5247,29 @@ void OEM_USBPS_CONTROL(UINT8 mode)
 #endif
 }
 
+/**
+ * @brief Monitors and controls USB power supply (USBPS) based on system power state and charging conditions.
+ *
+ * This function manages the USB power supply modes depending on the current system state (S0, S3, S4, S5, DS5),
+ * AC/DC power source, battery state of charge, and USB charging enable flags. It ensures appropriate USB power
+ * control for different power scenarios, including transitions between sleep, hibernate, and working states.
+ *
+ * Behavior:
+ * - In S3 (suspend to RAM), enables 5V supply and selects USB power mode based on AC/DC and charging enable.
+ * - In S4/S5/DS5 (hibernate/off/deep sleep), manages 5V supply and USB power mode, with additional power cycling if needed.
+ * - In S0 (working), sets USB power mode to CDP (Charging Downstream Port).
+ *
+ * Key conditions:
+ * - Checks if system is in S3, S4, S5, or DS5 before handling USB power.
+ * - Differentiates between AC and DC power sources using adapter_in flag.
+ * - Considers battery state of charge (u8BAT1_RSOC) for USB power-off threshold.
+ * - Handles USB charging enable flag (usb_charge_en) to determine charging capability.
+ * - Performs power cycling of USB and 5V supply if required.
+ *
+ * Dependencies:
+ * - Relies on hardware-specific functions/macros: S55V_ON, USB_PWR_OFF, USB_PWR_ON, DelayXms, Read_S55V,
+ *   IS_MASK_SET, OEM_USBPS_CONTROL, and various system state flags.
+ */
 void OEM_MonitorUSBPS(void)
 {
 	if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)
@@ -4534,6 +5374,22 @@ void OEM_MonitorUSBPS(void)
 #endif
 
 #if (CC_LOGIC_SUPPORT)
+/**
+ * @brief Checks the polarity of the CC (Configuration Channel) and updates the PD1_FAStatus accordingly.
+ *
+ * This function reads the ID2 and EXT_SEL signals to determine the connection status and polarity
+ * of the USB Type-C port. It sets the PD1_FAStatus variable with appropriate flags:
+ * - If ID2 is active:
+ *   - If EXT_SEL is also active, sets PORT_PARTNER_CONN_STATUS, CC_POLARITY, and DFP_ATTACHED flags.
+ *   - If EXT_SEL is not active, sets PORT_PARTNER_CONN_STATUS and DFP_ATTACHED flags.
+ * - If ID2 is not active, clears PD1_FAStatus.
+ *
+ * Dependencies:
+ * - Read_ID2(): Returns non-zero if ID2 signal is active.
+ * - Read_EXT_SEL(): Returns non-zero if EXT_SEL signal is active.
+ * - PD1_FAStatus: Status variable to be updated.
+ * - PORT_PARTNER_CONN_STATUS, CC_POLARITY, DFP_ATTACHED: Status flag macros.
+ */
 void Check_F_CC_POLARITY(void)
 {
 	if (Read_ID2())
@@ -4553,34 +5409,6 @@ void Check_F_CC_POLARITY(void)
 	}
 }
 #endif
-
-
-
-
-
-void UnexpectedShutdown_wD(void)		// [CHECKED]
-{
-	if (SystemIsS5)
-	{
-		if (IS_MASK_SET(u8MCPP_WA, autopoweron_in_s5))
-		{
-			u8Reboot_WDT_Time++;
-
-			if (u8Reboot_WDT_Time >= u8Reboot_WDT_Timeout_Time)
-			{
-				u8Reboot_WDT_Time = 0;
-				Oem_TriggerS5S0();
-			}
-		}
-	}
-	else
-	{
-		u8Reboot_WDT_Time = 0;
-	}
-}
-
-
-
 
 /*
 #if (HP_ALT_MODE_SUPPORT && !(Support_PD_Charger))
@@ -4604,6 +5432,20 @@ void Disable_WakeFromG1(void)
 
 /*
  * (WA) Detection SLP_S4#
+ */
+/**
+ * @brief Monitors the SLP_S4 (Sleep S4) signal and initiates a shutdown sequence if the signal goes low.
+ *
+ * This function repeatedly checks the SLP_S4 signal (via Read_SUSC()) up to 10 times, with a delay between each check.
+ * If the RSMRST signal is high, it acknowledges an eSPI reset if the eSPI interface is supported.
+ * The function uses a timer to wait for either the SLP_S4 signal to go low or a timeout to occur.
+ * If SLP_S4 goes low, it clears delay values, records the shutdown cause, updates power state variables,
+ * and initiates the S0 to S5 power sequence.
+ *
+ * @note
+ * - The function is intended for use in power management scenarios, particularly for handling S4 sleep state transitions.
+ * - Debug messages may be sent if UART_DEBUG is defined.
+ * - The function relies on several hardware-specific macros and functions.
  */
 void WA_Monitor_SLP_S4(void)
 {
@@ -4662,6 +5504,27 @@ void WA_Monitor_SLP_S4(void)
 #if (SUPPORT_SHUTTERCAM)
 /*
  * Camera Shutter Manager,
+ */
+/**
+ * @brief Controls the camera shutter and status based on system state and flags.
+ *
+ * This function manages the camera control logic, including shutter gating timing,
+ * camera on/off status, and event notifications. It checks the system power state,
+ * host control flags, and internal timing variables to determine when to enable or
+ * disable the camera, update status flags, and trigger related events.
+ *
+ * Behavior:
+ * - If the system is in S0 (active) state:
+ *   - If the host control flag is set, disables the camera input control and sets the shutter gating timer.
+ *   - If the shutter gating timer is active, decrements the timer and, upon expiration, enables the camera input,
+ *     updates control flags, and handles resend and off conditions.
+ *   - If the timer is not active, checks for changes in the camera shutter status and updates flags and events accordingly.
+ * - If the system is not in S0 state:
+ *   - Disables the camera input control and sets the shutter gating timer to a default value.
+ *
+ * Side Effects:
+ * - Modifies hardware control registers and several global status/control variables.
+ * - May trigger camera status change events and keyboard scan code events.
  */
 void Oem_CamCtrl(void)
 {
@@ -4726,6 +5589,18 @@ void Oem_CamCtrl(void)
 #endif  //  SUPPORT_SHUTTERCAM
 
 
+/**
+ * @brief Handles the disabling of the power button based on the BIOS command.
+ *
+ * This function processes the current BIOS command (`u8BIOS_CMD`) and performs actions
+ * related to power button control and fan operation:
+ * - If the BIOS command is 0x5E, it enables full fan operation and thermal factory mode
+ *   to prevent thermal shutdown during BIOS flashing, turns off the DNBSWON signal,
+ *   and initializes the power switch-off timer (`u16PSW_Timer`) to `T_PSWOFF`.
+ * - If the BIOS command is 0x00, it clears the fan full-on and thermal factory mode options.
+ *
+ * No action is taken for other command values.
+ */
 void Hook_E5_DisablePowerButton(void)
 {
 	switch (u8BIOS_CMD)
@@ -4757,6 +5632,23 @@ void Hook_E5_DisablePowerButton(void)
  * DS5 -> S5
  * S5  -> DS5
  *----------------------------------------------------------------------------*/
+/**
+ * @brief Executes a power sequence based on the provided sequence table.
+ *
+ * This function processes a sequence of power control steps defined in the `pwr_seq` array.
+ * Each step may either execute a function directly or check a status condition before proceeding.
+ * Delays between steps are handled using the `u16Delay_PwrSeq` variable, which acts as a countdown timer.
+ * The function is intended to be called periodically (e.g., in a timer interrupt or main loop).
+ *
+ * @param pwr_seq Pointer to an array of sPowerSEQ structures, each defining a step in the power sequence.
+ * @param pwr_seq_len The number of steps in the power sequence array.
+ *
+ * @note
+ * - The function uses global/static variables `u16Delay_PwrSeq` and `u8Power_Seq_Step` to track delay and sequence progress.
+ * - If UART_DEBUG is defined, the function transmits the current step via `TxMsg_PwrSeqStep`.
+ * - The function returns early if a delay is still pending.
+ * - Each step can either execute a function or check a status pin before proceeding.
+ */
 void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 {
 	if (u16Delay_PwrSeq != 0x00)
@@ -4799,21 +5691,6 @@ void Oem_PwrSequence(const sPowerSEQ* pwr_seq, UINT8 pwr_seq_len)
 			break;
 		}
 	}
-}
-
-/*
- * Save the wakeup reason array to debug
- */
-void WakeUpReasonFIFO(UINT8 WakeID)
-{
-	int i;
-
-	for (i=15; i>0; i--)
-	{
-		WakeUpReason_Array[i] = WakeUpReason_Array[i-1];	// OEMRAM17+0xC0
-	}
-
-	WakeUpReason_Array[0] = WakeID;
 }
 
 /*-----------------------------------------------------------------------------

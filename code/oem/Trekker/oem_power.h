@@ -234,7 +234,6 @@ extern void PulsePCI_SERR(void);
 extern void EnableKeyboard(void);
 extern void Thermistor62368Protection(void);
 extern void ThermalICShutdown(void);
-extern void UnexpectedShutdown_wD(void);
 extern UINT8 PF_MEStrapPin(void);
 extern void WA_Monitor_SLP_S4(void);
 extern void INIT_TM1650(void);
@@ -293,7 +292,6 @@ extern void Hook_ModernStandbyService1ms(void);
 extern void SET_ExitMS(UINT8 ExitCode, UINT8 ExitTsec);
 extern void Hook_E5_DisablePowerButton(void);
 extern void Set_EC_SMBUS0(BYTE Cmd);
-extern void WakeUpReasonFIFO(UINT8 WakeID);
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 #endif  //OEM_POWER_H

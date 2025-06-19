@@ -75,3 +75,34 @@ void MCPP_WDT(void)		// [CHECKED]
 		CLEAR_MASK(u8MCPP_WA, mcpp_lan_boot);
 	}
 }
+
+/**
+ * @brief Handles unexpected shutdowns while in S5 state with watchdog timer logic.
+ *
+ * This function checks if the system is currently in the S5 (soft off) state.
+ * If so, and if the 'autopoweron_in_s5' mask is set in 'u8MCPP_WA', it increments
+ * the watchdog timer counter 'u8Reboot_WDT_Time'. If this counter reaches or exceeds
+ * the configured timeout value 'u8Reboot_WDT_Timeout_Time', it resets the counter
+ * and triggers a transition from S5 to S0 state via 'Oem_TriggerS5S0()'.
+ * If the system is not in S5, the watchdog timer counter is reset to zero.
+ */
+void UnexpectedShutdown_wD(void)		// [CHECKED]
+{
+	if (SystemIsS5)
+	{
+		if (IS_MASK_SET(u8MCPP_WA, autopoweron_in_s5))
+		{
+			u8Reboot_WDT_Time++;
+
+			if (u8Reboot_WDT_Time >= u8Reboot_WDT_Timeout_Time)
+			{
+				u8Reboot_WDT_Time = 0;
+				Oem_TriggerS5S0();
+			}
+		}
+	}
+	else
+	{
+		u8Reboot_WDT_Time = 0;
+	}
+}
