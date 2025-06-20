@@ -27,12 +27,25 @@
 	#define ECPS2_RamDebug(x)   	{}
 #endif
 
-// ----------------------------------------------------------------------------
-// To define "Hook_ECACKMouseDriver" is necessary
-// If define "Hook_ECACKMouseDriver" EC firmware need Respond mouse driver
-//  via Hook_ECRespondtoMouseDriver function
-// ----------------------------------------------------------------------------
 #ifdef ITPD_DRIVER_ACK_SUPPORT
+/**
+ * @brief Handles PS/2 mouse driver commands and responses.
+ *
+ * This function processes commands sent from the host to the embedded controller (EC)
+ * for a PS/2 mouse device. It interprets various PS/2 protocol commands (such as setting
+ * resolution, sampling rate, enabling/disabling data reporting, etc.), updates internal
+ * state variables accordingly, and prepares appropriate response bytes to be sent back
+ * to the host.
+ *
+ * The function also manages command acknowledgment counters and handles special cases
+ * such as device reset, status requests, and device ID queries. It supports both single
+ * and multi-byte command responses as required by the PS/2 protocol.
+ *
+ * Conditional compilation is used to optionally include handling for non-touchpad-only
+ * configurations, including device plug-out detection and PS/2 inhibit timing.
+ *
+ * Note: The function is currently disabled by a preprocessor directive (#if 0).
+ */
 void Hook_ECRespondtoMouseDriver(void)
 {
 #if 0
@@ -221,55 +234,68 @@ void Hook_ECRespondtoMouseDriver(void)
 
 
 #if (PS2_interface)
-// ----------------------------------------------------------------------------
-// Hook kernel service_ps2 function
-// ----------------------------------------------------------------------------
+/**
+ * @brief Hook function to handle PS/2 service events.
+ *
+ * This function is intended to be called when a PS/2 event occurs on a specific channel.
+ * It can be used to process or handle incoming PS/2 data.
+ *
+ * @param ps2_channel The PS/2 channel identifier.
+ * @param ps2_data    The data received from the PS/2 device.
+ */
 void Hook_service_ps2(BYTE ps2_channel, BYTE ps2_data)
 {
 }
 
-// ----------------------------------------------------------------------------
-// Disable port 0 ( send 0xF5 command to device)
-// ----------------------------------------------------------------------------
+/**
+ * @brief Disables PS/2 Port 0 by invoking the DisablePS2Port_0 function.
+ *
+ * This function serves as a hook to disable the PS/2 port 0, typically used for
+ * keyboard or mouse connections. It calls the underlying DisablePS2Port_0 function
+ * to perform the actual hardware operation.
+ */
 void Hook_DisablePS2Port_0(void)
 {
 	DisablePS2Port_0();
 }
 
-
-
-// ----------------------------------------------------------------------------
-// Enable port 0 ( send 0xF4 command to device)
-// ----------------------------------------------------------------------------
+/**
+ * @brief Enables the PS/2 port 0 by calling the underlying hardware-specific function.
+ *
+ * This function acts as a hook to enable PS/2 port 0, typically used for
+ * initializing or re-enabling the PS/2 interface on the hardware.
+ * It delegates the actual enabling process to the EnablePS2Port_0() function.
+ */
 void Hook_EnablePS2Port_0(void)
 {
 	EnablePS2Port_0();
 }
 #endif
 
-
-// ----------------------------------------------------------------------------
-//
-// ----------------------------------------------------------------------------
+/**
+ * @brief Hook function for low-level touchpad-only operations.
+ *
+ * This function is intended to be used as a hook for handling
+ * low-level operations specific to touchpad-only scenarios.
+ * Currently, it is implemented as an empty stub and can be
+ * customized as needed.
+ */
 void Hook_TPOnlyLowLevelFunc(void)
 {
 }
 
 #ifdef Hook_Func_DisablePS2     // For internal TB disable
-//*****************************************************************************
-// Hook function for disabling/enabling internal TB.
-//
-//  parameter :
-//      none
-//
-//  return :
-//      InternalTB_Disable : Internal TB is disabled.
-//      InternalTB_Enable  : Internal TB is Enabled.
-//
-//  Note : Always return "InternalTB_Enable" if you don't understand the
-//          the use of this function.
-//
-//*****************************************************************************
+/**
+ * @brief Determines whether the internal touchpad (TB) should be enabled or disabled.
+ *
+ * This function checks the project configuration and system event status to decide
+ * if the internal touchpad should be enabled or disabled.
+ *
+ * @return BYTE Returns InternalTB_Enable or InternalTB_Disable based on the following:
+ *         - For TouchPad-only projects: Returns InternalTB_Disable if the lid event is set (evt_lid),
+ *           otherwise returns InternalTB_Enable.
+ *         - For other projects: Always returns InternalTB_Enable.
+ */
 BYTE Hook_DisableInternalTB(void)
 {
 	BYTE result;
@@ -288,6 +314,33 @@ BYTE Hook_DisableInternalTB(void)
 }
 #endif
 
+/**
+ * @brief Controls the state of the Touchpad (TP) and Touchscreen (TS) based on lid and system events.
+ *
+ * This function manages delayed enable/disable actions for the touchpad and touchscreen.
+ * It decrements delay counters (`u8LidDly_Ctrl_TP` for the touchpad and `u8LidDly_Ctrl_TS` for the touchscreen)
+ * and, when the counters reach zero, performs the appropriate hardware control actions depending on the
+ * system state and event status.
+ *
+ * Touchpad (TP) control:
+ * - If the system is in S0 state and the lid event is set, enables TP wake and marks the TP data as sent.
+ * - If the lid event is not set and the KBC disable event is clear, enables TP wake and clears the TP data sent flag.
+ *
+ * Touchscreen (TS) control:
+ * - If the system is in S0 state and the lid event is set, powers off the touchscreen and disables it.
+ * - If the lid event is not set, powers on the touchscreen and enables it.
+ *
+ * The function assumes the existence of macros/functions for hardware control and bit manipulation:
+ * - TP_DISABLE_ON(), TP_DISABLE_OFF(), TS_PWR_ON(), TS_PWR_OFF()
+ * - IS_MASK_SET(), IS_MASK_CLEAR(), SET_MASK(), CLEAR_MASK()
+ *
+ * Global variables used:
+ * - u8LidDly_Ctrl_TP: Delay counter for touchpad control.
+ * - u8LidDly_Ctrl_TS: Delay counter for touchscreen control.
+ * - u8EVENT_STATUS, u8KBTP_MISC1, u8PLATFORM_MISC: Status and control registers/variables.
+ * - SystemIsS0: Indicates if the system is in S0 (working) state.
+ * - evt_lid, evt_kbc_disable, tpd_send_ok, touch_screen_en: Bit masks for event/status flags.
+ */
 void ECControlTP(void)		// [CHECKED]
 {
 	if (u8LidDly_Ctrl_TP)
@@ -335,11 +388,20 @@ void ECControlTP(void)		// [CHECKED]
 	}
 }
 
-
-
-
 #if (PS2_interface)
 
+/**
+ * @brief Checks and handles PS/2 device state during S3 (suspend) or related power states.
+ *
+ * This function determines if the system is in the S3 (suspend to RAM) state and performs
+ * appropriate actions for the PS/2 device on the specified channel. If the internal touchpad
+ * is disabled, it clears pending touchpad data and sets the wake source. Otherwise, it sets
+ * the PS/2 channel to receive mode. The function also handles AMD Modern Standby S3 scenarios.
+ *
+ * @param channel The PS/2 channel to check and handle.
+ * @return TRUE if the system is in S3 or the host control flag is set (AMD Modern Standby S3),
+ *         otherwise FALSE.
+ */
 BYTE oem_check_ps2_in_Sx(BYTE channel)
 {
 #if 0
@@ -402,12 +464,32 @@ BYTE oem_check_ps2_in_Sx(BYTE channel)
 	return FALSE;
 }
 
-// ----------------------------------------------------------------------------
-//
-// ----------------------------------------------------------------------------
 
-/*
- * Read Touchpad Vendor ID
+/**
+ * @brief Detects and sets the touchpad vendor type by sending specific command sequences
+ *        to the PS/2 port and reading the responses.
+ *
+ * This function checks the current touchpad vendor identifier (`u8TPD_Vendor`).
+ * If it is unset (0), it sends a series of PS/2 commands to the touchpad to
+ * determine the vendor. The detection process is as follows:
+ *
+ * 1. Sends a sequence of 0xE8 and 0x00 commands, followed by 0xE9, and reads three response bytes.
+ *    - If the second response byte (`ITempB02`) is 0x47, the vendor is Synaptics.
+ *    - If the second response byte is 0xCC, the vendor is Cypress.
+ * 2. If the vendor is not Synaptics or Cypress, sends three 0xE6 commands and 0xE9, then reads responses.
+ *    - If the second response byte is 0x03, the vendor is ELAN.
+ * 3. If the vendor is still unidentified, sends three 0xE7 commands and 0xE9, then reads responses.
+ *    - The first response byte (`ITempB01`) is used as the vendor code (0x73 for ALPS).
+ *
+ * The function updates `u8TPD_Vendor` with the detected vendor code.
+ *
+ * @note This function assumes that the PS/2 communication functions (`Send2PortNWait`,
+ *       `bExtAUXTimeOutCheck`, etc.) and related variables are properly defined elsewhere.
+ * @note Vendor codes:
+ *       - 0x47: Synaptics
+ *       - 0xCC: Cypress
+ *       - 0x03: ELAN
+ *       - 0x73: ALPS
  */
 void ChkTouchpadVendor()
 {
