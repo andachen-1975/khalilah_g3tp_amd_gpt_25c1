@@ -63,7 +63,6 @@ const UINT8 Keyboard_Tables[] =
 	0x00,0x00,0x00,0x00,0x8B,0xEC,0xAD,0xAE,0xAF,0xB0,0xB1,0xB2,0xB3,0xB4,0xB5,0xB6,
 	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xF2,0x00,0x55,0x6A,0x00,0x00,0xE2,0xF4,0xF5,
 	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0x3D,0x3E,0x46,0x45,0x4E,0x5A,0xE3,0xE8,
-	//	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0x4D,0x54,0x5B,0x91,0xEB, */
 	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0xF1,0x54,0x5B,0x91,0xEB,	/* Fn + P */
 	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
 	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0x49,0x4A,0x6B,0x73,
@@ -78,11 +77,8 @@ const UINT8 Keyboard_US2_Tables[] =
 	0x00,0x00,0x00,0x00,0x8B,0xEC,0xAD,0xAE,0xAF,0xB0,0xB1,0xB2,0xB3,0xB4,0xB5,0xB6,
 	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xF2,0x00,0x55,0x6A,0x00,0x00,0xE2,0xF4,0xF5,
 	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0x3D,0x3E,0x46,0x45,0x4E,0x5A,0xE3,0xE8,
-	//	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0x4D,0x54,0x5B,0x91,0xEB,
 	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0xF1,0x54,0x5B,0x91,0xEB,	/* Fn + P */
-	//	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
 	0x00,0xC1,0x00,0x00,0x00,0x58,0xBC,0x33,0x3B,0x42,0xF7,0x4C,0x52,0x5D,0x6C,0x75,	/* ALT+53 and Fn+L key*/
-	//	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0x49,0x4A,0x6B,0x73,
 	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0xBD,0x4A,0x6B,0x73,
 	0x00,0x00,0x00,0x00,0x8A,0x8E,0x67,0x69,0x72,0x70,0x71,0x64,0x13,0x51,0x84,0x61,
 	0x16,0x00,0x00,0x89,0x00,0x1E,0x26,0x25,0xE6,0x98,0x99,0xE7,0x2E,0x34,0x1A,0x21,
@@ -95,7 +91,6 @@ const UINT8 Keyboard_US6_Tables[] =
 	0x00,0x00,0x00,0x00,0xBF,0xEC,0xAD,0xAE,0xAF,0xB0,0xB1,0xB2,0xB3,0xB4,0xB5,0xB6,
 	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xF2,0x00,0x55,0x6A,0x00,0x00,0xE2,0xF4,0xF5,
 	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0x3D,0x3E,0x46,0x45,0x4E,0x5A,0xE3,0xE8,
-	//	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0x4D,0x54,0x5B,0x91,0xEB,
 	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0xF1,0x54,0x5B,0x91,0xEB,	/* Fn + P */
 	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
 	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0x49,0x4A,0x6B,0x73,
@@ -110,9 +105,7 @@ const UINT8 Keyboard_BZ_Tables[] =
 	0x00,0x00,0x00,0x00,0x8B,0xEC,0xAD,0xAE,0xAF,0xB0,0xB1,0xB2,0xB3,0xB4,0xB5,0xB6,
 	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xF2,0x00,0x55,0x6A,0x00,0x00,0xE2,0xF4,0xF5,
 	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0xBA,0xBB,0x46,0x45,0x4E,0x5A,0xE3,0xE8,
-	//	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0x4D,0x54,0x5B,0x91,0xEB,
 	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0xF1,0x54,0x5B,0x91,0xEB,	/* Fn + P */
-	//	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
 	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0xF7,0x4C,0x52,0x5D,0x6C,0x75,	/* Fn+L key*/
 	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0x49,0x51,0x6B,0x73,
 	0x00,0x00,0x00,0x00,0x8A,0x8E,0x67,0x69,0x72,0x70,0x71,0x64,0x13,0x51,0x84,0x4A,
@@ -156,7 +149,6 @@ const UINT8 Ext_Keyboard_Tables[] =
 	0xE9,0xED,/*e*/0x24,
 	0xEA,0x7C,/*r*/0x2D,
 	0x7D,0x7B,/*a*/0x1C,
-	//	0x00,0x79,/*s*/0x1B,
 	0x00,0xF6,/*s*/0x1B,
 	0x7A,0x81,/*d*/0x23,
 	0x2A,0x29,/*f*/0x2B,
@@ -210,6 +202,15 @@ void TxMsg_PState_Event_8F(UINT8 Value)
 }
 #endif
 
+/**
+ * @brief Handles the Crisis Hotkey Combination B event.
+ *
+ * This function updates the status of the crisis key based on the event type.
+ * If the event is BREAK_EVENT, it clears the corresponding bit in u8CRISIS_KEY_STATUS.
+ * If the event is MAKE_EVENT, it sets the corresponding bit in u8CRISIS_KEY_STATUS.
+ *
+ * @param event The event type, expected to be either BREAK_EVENT or MAKE_EVENT.
+ */
 void CrisisHotkey_Comb_B(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -222,8 +223,16 @@ void CrisisHotkey_Comb_B(UINT8 event)
 	}
 }
 
-/*
- * The Left Window Key
+/**
+ * @brief Handles the Crisis Hotkey event for the Left Windows (LWin) key.
+ *
+ * This function updates the global crisis key status variable (`u8CRISIS_KEY_STATUS`)
+ * based on the event type for the LWin key. If the event is a key release (`BREAK_EVENT`),
+ * it clears the corresponding bit (bit 2, mask 0x04). If the event is a key press (`MAKE_EVENT`),
+ * it sets the corresponding bit.
+ *
+ * @param event The event type for the LWin key. Expected values are `BREAK_EVENT` for key release
+ *              and `MAKE_EVENT` for key press.
  */
 void CrisisHotkey_LWin(UINT8 event)
 {
@@ -237,8 +246,20 @@ void CrisisHotkey_LWin(UINT8 event)
 	}
 }
 
-/*
- * The Left Ctrl Key
+/**
+ * @brief Handles the Left Control (LCtrl) key events for the Crisis Hotkey feature.
+ *
+ * This function updates the status of the Crisis Hotkey when the Left Control key
+ * is pressed (MAKE_EVENT) or released (BREAK_EVENT). It manipulates the status
+ * step and key status variables using bitwise operations to track the key state.
+ *
+ * @param event The key event type. Expected values:
+ *              - MAKE_EVENT: Indicates the key is pressed.
+ *              - BREAK_EVENT: Indicates the key is released.
+ *
+ * Global Variables Modified:
+ * - u8CrisisKey_Status_Step: Bitfield tracking the step/status of crisis keys.
+ * - u8CRISIS_KEY_STATUS: Bitfield indicating the current status of crisis keys.
  */
 void CrisisHotkey_LCtrl(UINT8 event)
 {
@@ -258,8 +279,20 @@ void CrisisHotkey_LCtrl(UINT8 event)
 	}
 }
 
-/*
- * The Left Alt Key
+/**
+ * @brief Handles the Left Alt (LAlt) crisis hotkey events.
+ *
+ * This function updates the status of the crisis key when the Left Alt key event occurs.
+ * It modifies the `u8CrisisKey_Status_Step` and `u8CRISIS_KEY_STATUS` variables based on
+ * whether the event is a key press (MAKE_EVENT) or key release (BREAK_EVENT).
+ *
+ * @param event The key event type. Should be either MAKE_EVENT (key press) or BREAK_EVENT (key release).
+ *
+ * - On BREAK_EVENT:
+ *   - Clears the 0x20 bit in `u8CrisisKey_Status_Step`.
+ *   - If neither the 0x20 nor 0x80 bits are set in `u8CrisisKey_Status_Step`, clears the 0x20 bit in `u8CRISIS_KEY_STATUS`.
+ * - On MAKE_EVENT:
+ *   - Sets the 0x20 bit in both `u8CrisisKey_Status_Step` and `u8CRISIS_KEY_STATUS`.
  */
 void CrisisHotkey_LAlt(UINT8 event)
 {
@@ -279,8 +312,20 @@ void CrisisHotkey_LAlt(UINT8 event)
 	}
 }
 
-/*
- * The Right Ctrl Key
+/**
+ * @brief Handles the Right Control (RCtrl) crisis hotkey events.
+ *
+ * This function updates the crisis key status variables based on the event type
+ * (MAKE_EVENT or BREAK_EVENT) for the Right Control key. It sets or clears specific
+ * bits in the status variables to reflect the current state of the key.
+ *
+ * @param event The event type for the RCtrl key. Expected values:
+ *              - MAKE_EVENT: Key is pressed.
+ *              - BREAK_EVENT: Key is released.
+ *
+ * Global Variables Modified:
+ * - u8CrisisKey_Status_Step: Bitmask updated to track key state.
+ * - u8CRISIS_KEY_STATUS: Bitmask updated to indicate crisis key status.
  */
 void CrisisHotkey_RCtrl(UINT8 event)
 {
@@ -300,8 +345,15 @@ void CrisisHotkey_RCtrl(UINT8 event)
 	}
 }
 
-/*
- * The Right Alt Key
+/**
+ * @brief Handles the crisis hotkey event for the Right Alt (RAlt) key.
+ *
+ * This function updates the status of crisis key handling based on the event type
+ * (MAKE_EVENT for key press, BREAK_EVENT for key release). It manipulates the
+ * u8CrisisKey_Status_Step and u8CRISIS_KEY_STATUS variables to reflect the current
+ * state of the RAlt key in the crisis key detection logic.
+ *
+ * @param event The event type, typically MAKE_EVENT (key press) or BREAK_EVENT (key release).
  */
 void CrisisHotkey_RAlt(UINT8 event)
 {
@@ -321,7 +373,16 @@ void CrisisHotkey_RAlt(UINT8 event)
 	}
 }
 
-// F11 + power button --> System Recovery
+/**
+ * @brief Handles the F11 crisis hotkey event + power button to toggle BIOS recovery mode.
+ *
+ * This function is triggered when the F11 hotkey event occurs. Depending on the event type,
+ * it sets or clears the BIOS recovery mode flag in the u8BIOS_OPTION_MODE variable.
+ *
+ * @param event The type of key event. Expected values:
+ *              - MAKE_EVENT: Key is pressed, enables BIOS recovery mode.
+ *              - BREAK_EVENT: Key is released, disables BIOS recovery mode.
+ */
 void CrisisHotkey_F11(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -333,6 +394,16 @@ void CrisisHotkey_F11(UINT8 event)
 		SET_MASK(u8BIOS_OPTION_MODE, bios_recovery_mode);
 	}
 }
+
+/**
+ * @brief Handles the debug hotkey D event.
+ *
+ * This function updates the crisis key status based on the received event.
+ * If the event is BREAK_EVENT, it clears the corresponding bit in u8CRISIS_KEY_STATUS.
+ * If the event is MAKE_EVENT, it sets the corresponding bit in u8CRISIS_KEY_STATUS.
+ *
+ * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void DebugHotkey_D(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -345,6 +416,16 @@ void DebugHotkey_D(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the ESC hotkey debug event.
+ *
+ * This function processes the ESC hotkey event by setting or clearing
+ * the `bios_power_esc_mode` bit in the `u8BIOS_OPTION_MODE` variable,
+ * depending on whether the event is a key press (MAKE_EVENT) or key release (BREAK_EVENT).
+ *
+ * @param event The event type, expected to be either MAKE_EVENT (key press)
+ *              or BREAK_EVENT (key release).
+ */
 void DebugHotkey_Esc(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -357,6 +438,15 @@ void DebugHotkey_Esc(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the debug hotkey event for the 'V' key.
+ *
+ * This function updates the crisis key status based on the received event.
+ * If the event is BREAK_EVENT, it clears the highest bit (0x80) of u8CRISIS_KEY_STATUS.
+ * If the event is MAKE_EVENT, it sets the highest bit (0x80) of u8CRISIS_KEY_STATUS.
+ *
+ * @param event The event type, typically MAKE_EVENT or BREAK_EVENT, indicating key press or release.
+ */
 void DebugHotkey_V(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -368,6 +458,20 @@ void DebugHotkey_V(UINT8 event)
 		u8CRISIS_KEY_STATUS |= (0x80);
 	}
 }
+
+/**
+ * @brief Sets or clears the battery Ship/Storage mode  window hotkey flag based on the event.
+ *
+ * This function updates the `u8SHIP_HotKey` variable by setting or clearing
+ * its least significant bit (bit 0) depending on the input event.
+ *
+ * @param event The event type that triggers the hotkey update.
+ *              - If `event` is `BREAK_EVENT`, the hotkey flag is cleared.
+ *              - If `event` is `MAKE_EVENT`, the hotkey flag is set.
+ *
+ * @note Assumes `u8SHIP_HotKey` is a global variable and `BREAK_EVENT` and `MAKE_EVENT`
+ *       are defined event constants.
+ */
 void Ship_Storage_Set_Win(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -379,6 +483,17 @@ void Ship_Storage_Set_Win(UINT8 event)
 		u8SHIP_HotKey |= (0x01);
 	}
 }
+
+/**
+ * @brief Sets or clears the Back Space (Bit 1) flag in the u8SHIP_HotKey variable based on the event type.
+ *
+ * This function modifies the second bit (bit 1, mask 0x02) of the global variable u8SHIP_HotKey.
+ * - If the event is BREAK_EVENT, the bit is cleared.
+ * - If the event is MAKE_EVENT, the bit is set.
+ *
+ * @param event The event type that determines whether to set or clear the BS flag.
+ *              Expected values: BREAK_EVENT or MAKE_EVENT.
+ */
 void Ship_Storage_Set_BS(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -390,6 +505,17 @@ void Ship_Storage_Set_BS(UINT8 event)
 		u8SHIP_HotKey |= (0x02);
 	}
 }
+
+/**
+ * @brief Handles the BIOS menu Left Control (LCtrl) hotkey state based on the given event.
+ *
+ * This function updates the `u8BIOS_Menu_HotKey` variable to reflect the state of the LCtrl hotkey.
+ * If the event is `BREAK_EVENT`, the LCtrl bit (bit 0) is cleared.
+ * If the event is `MAKE_EVENT`, the LCtrl bit (bit 0) is set.
+ *
+ * @param event The event indicating the key action. Expected values are `MAKE_EVENT` (key press)
+ *              or `BREAK_EVENT` (key release).
+ */
 void BIOS_Setting_LCtrl(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -402,6 +528,17 @@ void BIOS_Setting_LCtrl(UINT8 event)
 		u8BIOS_Menu_HotKey |= (0x01);
 	}
 }
+
+/**
+ * @brief Handles the F10 key event for BIOS settings.
+ *
+ * This function updates the BIOS menu hotkey status based on the received event.
+ * When the BREAK_EVENT is received, it clears the F10 bit in the hotkey status.
+ * When the MAKE_EVENT is received, it sets the F10 bit. If both F2 and F10 bits
+ * are set (hotkey status equals 0x03), it enables the BIOS advanced mode option.
+ *
+ * @param event The key event type (MAKE_EVENT or BREAK_EVENT).
+ */
 void BIOS_Setting_F10(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -419,6 +556,7 @@ void BIOS_Setting_F10(UINT8 event)
 		}
 	}
 }
+
 const sBootHotKeyStruct asBootHotKeyStruct[]=
 {
 	{ Crisiskey_Comb_B	, CrisisHotkey_Comb_B	},
@@ -443,6 +581,18 @@ const sBootHotKeyStruct asBIOSdebugHotKeyStruct[]=
 	{ BIOS_Menu_LCtrl	, BIOS_Setting_LCtrl	},
 	{ BIOS_Menu_F10		, BIOS_Setting_F10		},
 };
+
+/**
+ * @brief Checks if a boot hotkey event matches any registered hotkey and executes its associated function.
+ *
+ * This function iterates through the array of boot hotkey structures (`asBootHotKeyStruct`),
+ * comparing the provided `matrix` value with each entry's `matrix` field. If a match is found,
+ * the corresponding function pointer (`pfunction`) is called with the given `event` parameter.
+ * If no match is found, the global variable `u8CRISIS_KEY_STATUS` is reset to 0.
+ *
+ * @param matrix The matrix value representing the key event to check.
+ * @param event The event code to pass to the hotkey function if a match is found.
+ */
 void CheckBootHotKey(UINT8 matrix, UINT8 event)
 {
 	UINT8 index;
@@ -458,6 +608,19 @@ void CheckBootHotKey(UINT8 matrix, UINT8 event)
 
 	u8CRISIS_KEY_STATUS = 0x00;
 }
+
+/**
+ * @brief Checks if the given matrix value matches any entry in the asS5HotKeyStruct array,
+ *        and if so, calls the associated function pointer with the provided event.
+ *
+ * @param matrix The matrix value to check against the hotkey structure array.
+ * @param event The event value to pass to the matched hotkey function.
+ *
+ * This function iterates through the asS5HotKeyStruct array, comparing the input matrix
+ * value with each entry's matrix field. If a match is found, the corresponding function
+ * pointer (pfunction) is called with the event parameter. The function returns immediately
+ * after the first match and function call.
+ */
 void CheckS0HotKey(UINT8 matrix, UINT8 event)
 {
 	UINT8 index;
@@ -471,6 +634,17 @@ void CheckS0HotKey(UINT8 matrix, UINT8 event)
 		}
 	}
 }
+
+/**
+ * @brief Checks if a BIOS debug hotkey has been pressed and triggers the corresponding function.
+ *
+ * This function iterates through the BIOS debug hotkey structure array to determine
+ * if the provided matrix value matches any registered hotkey. If a match is found,
+ * it calls the associated function pointer with the given event parameter.
+ *
+ * @param matrix The matrix value representing the key press to check.
+ * @param event The event code to pass to the hotkey function if a match is found.
+ */
 void CheckBiosDebugHotKey(UINT8 matrix, UINT8 event)
 {
 	UINT8 index;
@@ -488,6 +662,16 @@ void CheckBiosDebugHotKey(UINT8 matrix, UINT8 event)
 #define DisableMEkey_LArrow		0xE6	// Left arrow
 #define DisableMEkey_RArrow		0xE7	// Right arrow
 
+/**
+ * @brief Enables or disables the ME Hotkey for the Left Windows key based on the event type.
+ *
+ * This function sets or clears the DME_Hotkey1 bit in the u8Disable_ME_Hotkey variable
+ * depending on whether the event is a key press (MAKE_EVENT) or key release (BREAK_EVENT).
+ *
+ * @param event The event type indicating key action. Expected values:
+ *              - MAKE_EVENT: Key is pressed, disables the ME Hotkey.
+ *              - BREAK_EVENT: Key is released, enables the ME Hotkey.
+ */
 void DisableMEHotkey_LWin(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -500,6 +684,14 @@ void DisableMEHotkey_LWin(UINT8 event)
 	}
 }
 
+/**
+ * @brief Enables or disables the ME Hotkey for the Left Arrow key based on the event type.
+ *
+ * This function sets or clears the DME_Hotkey2 bit in the u8Disable_ME_Hotkey variable
+ * depending on whether the event is a MAKE_EVENT (key press) or BREAK_EVENT (key release).
+ *
+ * @param event The event type indicating key press (MAKE_EVENT) or key release (BREAK_EVENT).
+ */
 void DisableMEHotkey_LArrow(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -512,6 +704,14 @@ void DisableMEHotkey_LArrow(UINT8 event)
 	}
 }
 
+/**
+ * @brief Enables or disables the ME Hotkey for the right arrow key based on the event type.
+ *
+ * This function sets or clears the DME_Hotkey3 bit in the u8Disable_ME_Hotkey variable
+ * depending on whether the event is a MAKE_EVENT (key press) or BREAK_EVENT (key release).
+ *
+ * @param event The event type indicating key press (MAKE_EVENT) or key release (BREAK_EVENT).
+ */
 void DisableMEHotkey_RArrow(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -531,6 +731,18 @@ const sBootHotKeyStruct asDisableMEHotKey[]=
 	{ DisableMEkey_RArrow	, DisableMEHotkey_RArrow	},
 };
 
+/**
+ * @brief Checks if the specified matrix matches any entry in the asDisableMEHotKey table,
+ *        and if so, calls the associated function with the given event.
+ *
+ * This function iterates through the asDisableMEHotKey array, comparing the provided
+ * matrix value with each entry's matrix field. If a match is found, it invokes the
+ * corresponding function pointer (pfunction) with the event parameter and returns.
+ * If no match is found, it resets the u8Disable_ME_Hotkey variable to 0x00.
+ *
+ * @param matrix The matrix identifier to check against the asDisableMEHotKey table.
+ * @param event  The event value to pass to the matched function pointer.
+ */
 void CheckDisableME(UINT8 matrix, UINT8 event)
 {
 	UINT8 index;
@@ -547,6 +759,13 @@ void CheckDisableME(UINT8 matrix, UINT8 event)
 	u8Disable_ME_Hotkey = 0x00;
 }
 
+/**
+ * @brief Delays the power-on sequence in DC mode based on battery state of charge.
+ *
+ * This function checks if the system is operating in DC mode (i.e., the adapter is not plugged in).
+ * If so, and if the first battery's relative state of charge (RSOC) is greater than 50%,
+ * it sets a delay for the power-on sequence by calling SetDelayDoPowerSeqTime with a value of 50.
+ */
 void DCModeDelayPowerOn(void)
 {
 	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))  // DC mode
@@ -568,6 +787,15 @@ void DCModeDelayPowerOn(void)
 #define BSODHotkey_LWin     0x82        // Left Window
 #define BSODHotkey_Esc      0xEC        // ESC
 
+/**
+ * @brief Handles the BSOD hotkey event for the right control key.
+ *
+ * This function sets or clears the BSOD_Hotkey1 bit in the u8BSOD_Hotkey variable
+ * depending on the type of event received. If the event is BREAK_EVENT, the bit is cleared.
+ * If the event is MAKE_EVENT, the bit is set.
+ *
+ * @param event The event type, typically MAKE_EVENT (key press) or BREAK_EVENT (key release).
+ */
 void FuncBSODHotkey_RCtrl(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -580,6 +808,16 @@ void FuncBSODHotkey_RCtrl(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the BSOD hotkey state for the right Shift key event.
+ *
+ * This function updates the BSOD hotkey status based on the event type
+ * received for the right Shift key. If the event is BREAK_EVENT, it clears
+ * the BSOD_Hotkey2 mask from u8BSOD_Hotkey. If the event is MAKE_EVENT,
+ * it sets the BSOD_Hotkey2 mask in u8BSOD_Hotkey.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT for key press, BREAK_EVENT for key release).
+ */
 void FuncBSODHotkey_RShift(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -592,6 +830,19 @@ void FuncBSODHotkey_RShift(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the BSOD hotkey state for the Left Windows (LWin) key event.
+ *
+ * This function updates the BSOD hotkey status variable (`u8BSOD_Hotkey`) by setting or clearing
+ * the `BSOD_Hotkey3` mask depending on the type of key event received.
+ *
+ * @param event The key event type. Expected values:
+ *              - MAKE_EVENT: Indicates the key is pressed.
+ *              - BREAK_EVENT: Indicates the key is released.
+ *
+ * When the event is BREAK_EVENT, the function clears the BSOD_Hotkey3 mask.
+ * When the event is MAKE_EVENT, the function sets the BSOD_Hotkey3 mask.
+ */
 void FuncBSODHotkey_LWin(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -604,6 +855,16 @@ void FuncBSODHotkey_LWin(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the BSOD hotkey (Escape key) events.
+ *
+ * This function sets or clears the BSOD_Hotkey4 bit in the u8BSOD_Hotkey variable
+ * depending on the type of keyboard event received.
+ *
+ * @param event The keyboard event type. Expected values:
+ *              - MAKE_EVENT: Key press event, sets the BSOD_Hotkey4 bit.
+ *              - BREAK_EVENT: Key release event, clears the BSOD_Hotkey4 bit.
+ */
 void FuncBSODHotkey_Esc(UINT8 event)
 {
 	if (event == BREAK_EVENT)
@@ -624,6 +885,17 @@ const sBootHotKeyStruct asBSODHotKey[]=
 	{ BSODHotkey_Esc	, FuncBSODHotkey_Esc	},
 };
 
+/**
+ * @brief Checks if a BSOD (Blue Screen of Death) hotkey combination has been pressed and triggers the corresponding action.
+ *
+ * This function iterates through the list of BSOD hotkey definitions (`asBSODHotKey`) and, if the provided `matrix`
+ * matches an entry, calls the associated function pointer with the given `event`. After processing, it checks if all
+ * BSOD hotkeys have been pressed (by comparing `u8BSOD_Hotkey` to the sum of all hotkey constants). If so, it triggers
+ * a PCI SERR (System Error) pulse and resets the hotkey state.
+ *
+ * @param matrix The matrix value representing the key or key combination pressed.
+ * @param event  The event code associated with the key press.
+ */
 void CheckBSODHotKey(UINT8 matrix,UINT8 event)
 {
 	UINT8 index;
@@ -648,6 +920,18 @@ void CheckBSODHotKey(UINT8 matrix,UINT8 event)
 #define FnKeyID		0x8E
 #define FnKey1ID	0x90
 
+/**
+ * @brief Checks if a function key (FnKey or FnKey1) has been pressed and triggers the corresponding action.
+ *
+ * This function evaluates the provided matrix identifier to determine if it matches
+ * the predefined function key IDs (FnKeyID or FnKey1ID). If a match is found and the event
+ * is not a repeat event (REPEAT_EVENT), it calls the simple_code function with a specific
+ * code (0x20 for FnKey, 0x28 for FnKey1) and the event value, which likely corresponds to
+ * function keys F16 and F17, respectively.
+ *
+ * @param matrix The identifier of the key matrix to check.
+ * @param event The event type associated with the key press (e.g., press, release, repeat).
+ */
 void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 {
 	if (matrix == FnKeyID)
@@ -667,9 +951,24 @@ void CheckFnKeyPressed(UINT8 matrix, UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles key event hooks and dispatches actions based on system state and key event.
+ *
+ * This function processes key events by checking the current system power state and
+ * dispatching the event to appropriate handlers. It supports different behaviors for
+ * S0 (working), S5 (soft off), and DS5 (deep sleep) states, and includes platform-specific
+ * and feature-specific hotkey checks.
+ *
+ * @param table_entry The key table entry representing the key that was pressed.
+ * @param event       The event type associated with the key press.
+ *
+ * Behavior:
+ * - In S5 or DS5 states, checks for boot hotkeys and, on Intel platforms, disables ME if needed.
+ * - In S0 state:
+ *   - If ACPI OS is present, checks for BSOD hotkey (if enabled).
+ *   - Otherwise, checks for S0 hotkeys and BIOS debug hotkeys.
+ *   - Additionally, checks for Fn key or UEFI diagnostics hotkey if corresponding flags are set.
+ */
 void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 {
 	//if(SystemNotS0)
@@ -702,9 +1001,32 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F1 (Display switch request)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the hotkey event for Fn + F1 (typically display toggle or Win+P).
+ *
+ * This function processes the Fn+F1 key event based on the current system state and configuration flags.
+ * It supports both HP action key mode and non-action key mode, and sends the appropriate scan codes
+ * for display switching (e.g., Win+P) or triggers a Qevent if the system is not in the expected OS state.
+ *
+ * Behavior depends on:
+ * - OS flags (win7_os, acpi_os)
+ * - Action key enable flag (action_key_en)
+ * - Scanner state (ALT, FN)
+ * - Event type (MAKE_EVENT, REPEAT_EVENT, etc.)
+ *
+ * In action key mode:
+ *   - Sends Win+P scan code sequence, with special handling if ALT is pressed.
+ *   - Introduces a delay for the Win key break scan code if required.
+ *
+ * In non-action key mode:
+ *   - Handles scan code sending differently based on FN and ALT states.
+ *   - Manages FN key break state for correct scan code sequencing.
+ *
+ * If not in the expected OS state:
+ *   - Triggers a display toggle Qevent instead of sending scan codes.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT, REPEAT_EVENT).
+ */
 void HotKey_Fn_F1(UINT8 event)
 {
 	if (IS_MASK_SET(u8POWER_FLAG2, win7_os) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
@@ -824,9 +1146,16 @@ void HotKey_Fn_F1(UINT8 event)
 	u8KBC_HOTKEY = 4;
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F2 (Brightness Down)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn + F2 hotkey event.
+ *
+ * This function is triggered when the Fn + F2 hotkey is pressed or released.
+ * If the event is not a BREAK_EVENT, it sets the hotkey indicator and triggers
+ * a brightness down event (Q10) in normal scan code mode. It also sends the appropriate
+ * E0 prefix code (0xE0 0x2B) for the key event.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void HotKey_Fn_F2(UINT8 event)
 {
 	if (event != BREAK_EVENT)
@@ -838,9 +1167,16 @@ void HotKey_Fn_F2(UINT8 event)
 	e0_prefix_code(0x5D, event);		/* E0 2B */
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F3 (Brightness Up)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn + F3 hotkey event.
+ *
+ * This function is triggered when the Fn + F3 key combination is pressed or released.
+ * If the event is not a BREAK_EVENT (i.e., key press), it sets the hotkey indicator
+ * and triggers a brightness up event (Q11) in normal mode. Regardless of the event type,
+ * it sends the appropriate E0 prefix code (0xE0 0x2B) for the key event.
+ *
+ * @param event The key event type (e.g., press or release).
+ */
 void HotKey_Fn_F3(UINT8 event)
 {
 	if (event != BREAK_EVENT)
@@ -852,9 +1188,36 @@ void HotKey_Fn_F3(UINT8 event)
 	e0_prefix_code(0x5D, event);		/* E0 2B */
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F4 (Keyboard Backlight)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn+F4 hotkey event for keyboard backlight control.
+ *
+ * This function manages the keyboard backlight (KB BL) brightness cycling and related
+ * status updates when the Fn+F4 hotkey is pressed. The behavior depends on various
+ * compile-time options and runtime flags, supporting different hardware configurations
+ * (e.g., 4-zone RGB, 1-zone RGB) and special test/diagnostic modes.
+ *
+ * Key features:
+ * - Disables hotkey if factory LED test mode is active.
+ * - Handles diagnostic wave test and disables brightness switching during test.
+ * - For HP_KB_BL_HOTKEY_25C1:
+ *   - Supports short and long press detection with delay timing.
+ *   - Cycles backlight brightness: OFF -> 50% -> 100% (and back to OFF).
+ *   - Updates OOBE (Out-Of-Box Experience) flags and notifies OGH if needed.
+ *   - Handles special cases for connected standby and timeout recovery.
+ * - For other configurations:
+ *   - Cycles backlight brightness: OFF -> 100% -> 50% (and back to OFF).
+ *   - Updates OOBE flags and notifies OGH if needed.
+ *   - Handles connected standby and timeout recovery.
+ * - For Linux OS, sends appropriate scan codes for the event.
+ *
+ * @param event The hotkey event type (MAKE_EVENT, REPEAT_EVENT, BREAK_EVENT).
+ *
+ * @note
+ * - Uses various global variables and macros for status and flag management.
+ * - Behavior is controlled by compile-time flags such as HP_4ZONE_DIAG_WAVE_TEST,
+ *   HP_KB_BL_HOTKEY_25C1, and HP_CONNECTEDSTANDBY.
+ * - Intended for use in embedded controller firmware for HP keyboards.
+ */
 void HotKey_Fn_F4(UINT8 event)
 {
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
@@ -1092,9 +1455,15 @@ void HotKey_Fn_F4(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F5 (Mute)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the hotkey event for Fn + F5. (Mute)
+ *
+ * This function is triggered when the Fn + F5 hotkey is pressed.
+ * If the event is not a repeat event, it sets the hotkey indicator
+ * and sends the scan code for the "Mute" function.
+ *
+ * @param event The type of key event (e.g., press, release, repeat).
+ */
 void HotKey_Fn_F5(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
@@ -1104,35 +1473,60 @@ void HotKey_Fn_F5(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F6 (Volume Down)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the hotkey event for Fn + F6 (Volume Down).
+ *
+ * This function is triggered when the Fn + F6 hotkey is pressed.
+ * It sets the hotkey identifier to 6 and sends the corresponding
+ * scan code for the Volume Down key event.
+ *
+ * @param event The event type or code associated with the key action.
+ */
 void HotKey_Fn_F6(UINT8 event)
 {
 	u8KBC_HOTKEY = 6;
 	e0_prefix_code(0x21, event);			/* VolDn Scan code */
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F7 (Volumn Up)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn + F7 hotkey event. (Volume Up)
+ *
+ * This function is triggered when the Fn + F7 hotkey is pressed.
+ * It sets the hotkey identifier to 7 and sends the scan code for the "Volume Up" key
+ * using the e0_prefix_code function.
+ *
+ * @param event The event type or code associated with the hotkey action.
+ */
 void HotKey_Fn_F7(UINT8 event)
 {
 	u8KBC_HOTKEY = 7;
 	e0_prefix_code(0x32, event);			/* VolUp Scan code */
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F8 (Previous Key)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the hotkey event for Fn + F8 key combination. (Previous Track)
+ *
+ * This function is triggered when the Fn + F8 hotkey is pressed.
+ * It sets the hotkey identifier and sends the appropriate key event
+ * for the "Previous Track" multimedia function.
+ *
+ * @param event The event code associated with the hotkey action.
+ */
 void HotKey_Fn_F8(UINT8 event)
 {
 	u8KBC_HOTKEY = 8;
 	e0_prefix_code(0x15,event);				/* Previous Track */
 }
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F9 (Play/Pause)
-//----------------------------------------------------------------------------
+
+/**
+ * @brief Handles the Fn + F9 hotkey event. (Play/Pause)
+ *
+ * This function is triggered when the Fn + F9 key combination is pressed.
+ * If the event is not a repeat event, it sets the hotkey identifier to 9
+ * and sends the Play/Pause media key code using the e0_prefix_code function.
+ *
+ * @param event The key event type (e.g., press, release, repeat).
+ */
 void HotKey_Fn_F9(UINT8 event)
 {
 	if (event != REPEAT_EVENT)
@@ -1142,18 +1536,37 @@ void HotKey_Fn_F9(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F10 (Next Key)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn + F10 hotkey event. (Next Track)
+ *
+ * This function is triggered when the Fn + F10 key combination is pressed.
+ * It sets the hotkey identifier to 10 and sends the "Next Track" command
+ * using the e0_prefix_code function.
+ *
+ * @param event The event code associated with the hotkey press.
+ */
 void HotKey_Fn_F10(UINT8 event)
 {
 	u8KBC_HOTKEY = 10;
 	e0_prefix_code(0x4D,event);				/* Next Track */
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F11 (Touchpad ON/OFF)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the F11 hotkey event to toggle the touchpad state. (Touchpad ON/OFF)
+ *
+ * This function is triggered when the F11 hotkey is pressed. It toggles the touchpad
+ * between enabled and disabled states. When the touchpad is enabled, the corresponding
+ * LED is turned off and related events are triggered. When the touchpad is disabled,
+ * the LED is turned on (if certain conditions are met), and appropriate events are sent.
+ *
+ * @param event The event type (e.g., MAKE_EVENT) indicating the hotkey action.
+ *
+ * Behavior:
+ * - If the touchpad is currently disabled, it will be enabled, the LED will turn off,
+ *   and related events will be triggered.
+ * - If the touchpad is currently enabled, it will be disabled, the LED will turn on
+ *   (if the screen is on and ACPI OS is present), and related events will be triggered.
+ */
 void HotKey_Fn_F11(UINT8 event)
 {
 	if (event == MAKE_EVENT)
@@ -1184,9 +1597,18 @@ void HotKey_Fn_F11(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + F12 (Wireless)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn + F12 hotkey event for toggling the Windows key lock.
+ *
+ * This function processes the Fn + F12 hotkey event, specifically for HP systems.
+ * According to HP requirements, the Windows key lock hotkey should be disabled
+ * in the HP F2 Diagnostics environment. The function checks the current system
+ * state and, if allowed, toggles the Windows key lock status when the hotkey event occurs.
+ * It updates relevant flags, triggers WMI hotkey events, and notifies the EC queue.
+ * Additional handling for gaming keyboards is present but currently disabled.
+ *
+ * @param event The hotkey event type (e.g., MAKE_EVENT for key press).
+ */
 void HotKey_Fn_F12(UINT8 event)
 {
 	/*
@@ -1221,9 +1643,18 @@ void HotKey_Fn_F12(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + ESC
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the Fn+ESC hotkey event.
+ *
+ * According to the 24C1 HP common specification, pressing Fn+ESC should drop the scancode
+ * and use a Q-Event to notify the WMI Event ID 0x1D (8615) for the system information hotkey.
+ *
+ * When the event is a MAKE_EVENT and the SKU is not PerKey:
+ * - Sets the WMI hotkey event to WMI_FNESC_event (ID 0x46 in EC RAM 0x3A2).
+ * - Triggers a Q-Event (Q_FN_ESC) in normal scan code mode (SCIMODE_NORMAL).
+ *
+ * @param event The event type (e.g., MAKE_EVENT).
+ */
 void HotKey_Fn_ESC(UINT8 event)
 {
 	/* 24C1 HP common spec change
@@ -1241,23 +1672,40 @@ void HotKey_Fn_ESC(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + up arrow
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the "Function Up" hotkey event.
+ *
+ * This function is called when the "Fn UP" hotkey is triggered.
+ *
+ * @param event The event code associated with the hotkey action.
+ */
 void HotKey_Fn_UP(UINT8 event)
 {
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + down arrow
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the "Fn DOWN" hotkey event.
+ *
+ * This function is called when the "Fn DOWN" hotkey is triggered.
+ * The specific behavior for the event should be implemented here.
+ *
+ * @param event The event code associated with the hotkey press.
+ */
 void HotKey_Fn_DOWN(UINT8 event)
 {
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + left arrow
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the "Fn + LEFT" hotkey event.
+ *
+ * This function processes the event triggered by pressing the "Fn + LEFT" hotkey.
+ * If the DisTurboBoost feature flag is set, and the event is a MAKE_EVENT,
+ * it checks if u8DPLX is non-zero. If so, it triggers an OVP (Over Voltage Protection)
+ * off event in normal SCIMODE and, if UART_DEBUG is enabled, sends a debug message.
+ * Otherwise, it sends the appropriate E0-prefixed scan code for the LEFT key event.
+ *
+ * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void HotKey_Fn_LEFT(UINT8 event)
 {
 	if (IS_MASK_SET(u8Feature_Flag,DisTurboBoost))
@@ -1282,9 +1730,19 @@ void HotKey_Fn_LEFT(UINT8 event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Fn + right arrow
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the "Fn + RIGHT" hotkey event.
+ *
+ * This function processes the event triggered by pressing the "Fn + RIGHT" hotkey.
+ * If the DisTurboBoost feature flag is set, and the event is a MAKE_EVENT,
+ * it checks if the current duplex value (u8DPLX) is less than its maximum (u8DPLX_MAX).
+ * If so, it triggers a system over-voltage protection event (Q_SYS_OVP_ON) in normal mode,
+ * and optionally sends a debug message if UART_DEBUG is enabled.
+ * If the DisTurboBoost feature flag is not set, it sends the appropriate E0-prefixed scan code
+ * for the RIGHT key event.
+ *
+ * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void HotKey_Fn_RIGHT(UINT8 event)
 {
 	if (IS_MASK_SET(u8Feature_Flag,DisTurboBoost))
@@ -1309,10 +1767,35 @@ void HotKey_Fn_RIGHT(UINT8 event)
 	}
 }
 
+/**
+ * @brief Dummy handler for hotkey events.
+ *
+ * This function is intended as a placeholder for hotkey event handling.
+ * It currently does nothing and can be replaced or extended as needed.
+ *
+ * @param event The event code associated with the hotkey action.
+ */
 void HotKey_Dummy(UINT8 event)
 {
 }
 
+/**
+ * @brief Handles the "Fn_P" hotkey events.
+ *
+ * This function processes events related to the "Fn_P" hotkey. It triggers an ECQ event
+ * when the key is pressed or held, and manages a timer for repeat events.
+ *
+ * @param event The type of event received. Expected values:
+ *              - MAKE_EVENT: Key press event.
+ *              - REPEAT_EVENT: Key repeat event (key held down).
+ *
+ * Behavior:
+ * - On MAKE_EVENT: Triggers ECQEvent with Q_FN_P and SCIMODE_NORMAL, and resets the timer.
+ * - On REPEAT_EVENT: If the timer modulo 3 equals 1, triggers ECQEvent and resets the timer.
+ *
+ * Globals:
+ * - u8Fn_P_Timer: Used to track timing for repeat events.
+ */
 void HotKey_Fn_P(UINT8 event)
 {
 	if (event == MAKE_EVENT)
@@ -1330,10 +1813,28 @@ void HotKey_Fn_P(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the event triggered by pressing the Fn + Space hotkey combination.
+ *
+ * This function is intended to process the specified event when the user presses
+ * the Fn key together with the Space key. The specific behavior for each event
+ * should be implemented within this function.
+ *
+ * @param event The event code associated with the hotkey press.
+ */
 void HotKey_Fn_Space(UINT8 event)
 {
 }
 
+/**
+ * @brief Handles the hotkey function for Print Screen (PrtSc) or Insert key based on panel size.
+ *
+ * This function checks if the system is configured with a 14" panel by evaluating the ace_14 bit
+ * in the u8SYS_MISC4 variable. If the panel is 14", it sends the PrtSc scan code (0x7C) using
+ * e0_prefix_code. Otherwise, it sends the Insert scan code (0x70).
+ *
+ * @param event The event code associated with the hotkey action.
+ */
 void HotKey_Fn_PrtSc(UINT8 event)
 {
 	if (IS_MASK_SET(u8SYS_MISC4,ace_14))  // if panel size is 14"
@@ -1346,10 +1847,31 @@ void HotKey_Fn_PrtSc(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the HotKey Fn+Insert event.
+ *
+ * This function is intended to process the event triggered when the Fn and Insert keys
+ * are pressed together. The specific behavior for this event should be implemented here.
+ *
+ * @param event The event code or identifier associated with the Fn+Insert key press.
+ */
 void HotKey_Fn_Insert(UINT8 event)
 {
 }
 
+/**
+ * @brief Handles the hotkey event for Key45 (Europe 2 key) with special handling for Right ALT.
+ *
+ * This function processes the event for Key45, typically the "Europe 2" key on keyboards,
+ * in combination with the Right ALT key (often used for AltGr functionality).
+ * When the event is either a key press (MAKE_EVENT) or a key repeat (REPEAT_EVENT),
+ * and the key scan buffer has enough space, the function:
+ *   - Sends a Right ALT break sequence.
+ *   - Sends the make and break codes for Key45.
+ *   - Sends a Right ALT make sequence as a workaround.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT, REPEAT_EVENT).
+ */
 void HotKey_Fn_Key45(UINT8 event)
 {
 	if ((event == MAKE_EVENT) || (event == REPEAT_EVENT))
@@ -1371,6 +1893,17 @@ void HotKey_Fn_Key45(UINT8 event)
 	}
 }
 
+/**
+ * @brief Handles the key event for HotKey 53 based on keyboard layout and event type.
+ *
+ * This function processes the key event for HotKey 53, with special handling for
+ * specific keyboard layouts (KB_US4_LA and KB_US2_EMEA_UK). When the event is a MAKE_EVENT,
+ * and the keyscan buffer has enough space, it generates a sequence of key codes,
+ * including handling the RALT modifier if it is set in the system control key state.
+ * For other keyboard layouts, it simply sends a key code corresponding to the event.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void HotKey_Key53(BYTE event)
 {
 	if ((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK))
@@ -1411,6 +1944,16 @@ void HotKey_Key53(BYTE event)
 	}
 }
 
+/**
+ * @brief Handles the hotkey event for key 54 based on keyboard ID and factory mode.
+ *
+ * This function processes the key event for key 54, with special handling for certain keyboard IDs
+ * (KB_US4_LA and KB_US2_EMEA_UK) when the factory mode's FnKeyScanCode is not set. If the event is a MAKE_EVENT
+ * and the key scan buffer has enough space, it simulates a sequence of key make/break events, including
+ * handling for the right Alt (RALT) key if it is pressed. For other cases, it sends a simple key event.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void HotKey_Key54(BYTE event)
 {
 	if (((u8KB_ID == KB_US4_LA) || (u8KB_ID == KB_US2_EMEA_UK)) && (IS_MASK_CLEAR(u8FACTORY_MODE, FnKeyScanCode)))
@@ -1453,7 +1996,17 @@ void HotKey_Key54(BYTE event)
 	}
 }
 
-
+/**
+ * @brief Handles the "Fn + L" hotkey event for different keyboard layouts.
+ *
+ * This function processes the "Fn + L" hotkey event based on the current keyboard ID (`u8KB_ID`).
+ * It sends a specific key code using the `simple_code` function, depending on the keyboard layout:
+ *   - For EMEA UK keyboards (US2) and EMEA UK keyboards with Copilot (US5), it sends code 0x61.
+ *   - For Brazil keyboards (US3) and Brazil keyboards with Copilot (US7), it sends code 0x4A.
+ *   - For all other layouts, it sends code 0x4B.
+ *
+ * @param event The event code associated with the hotkey action.
+ */
 void HotKey_Fn_L(BYTE event)
 {
 	switch (u8KB_ID)
@@ -1474,9 +2027,21 @@ void HotKey_Fn_L(BYTE event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of hotkey Copilot
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the hotkey event for Copilot functionality.
+ *
+ * This function processes the specified hotkey event and triggers different key sequences
+ * based on the current system mode and state. It supports factory mode, BIOS diagnostic mode,
+ * and a special ACPI OS mode when the system is in S0 (working) state.
+ *
+ * @param event The type of key event (e.g., MAKE_EVENT, REPEAT_EVENT, BREAK_EVENT).
+ *
+ * Behavior:
+ * - If the system is in factory mode or BIOS F2 diagnostic mode, sends the F23 key code.
+ * - If the system is in ACPI OS mode and in S0 state, sends a combination of Win, Shift, and F23 key codes,
+ *   with the order depending on the event type.
+ * - If AcDc_AutoMode is enabled, clears the auto mode event pending flag and resets related timers.
+ */
 void HotKey_Copilot(BYTE event)
 {
 	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
@@ -1510,9 +2075,14 @@ void HotKey_Copilot(BYTE event)
 #endif
 }
 
-//----------------------------------------------------------------------------
-// The function of Left-ALT Key for KOR keyboard
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the LATL hotkey event. (Left-ALT Key for KOR keyboard)
+ *
+ * This function processes the specified hotkey event. If the event is a MAKE_EVENT,
+ * it buffers the key code 0xF1.
+ *
+ * @param event The event type to handle (e.g., MAKE_EVENT).
+ */
 void HotKey_LATL(BYTE event)
 {
 	if (event == MAKE_EVENT)
@@ -1521,9 +2091,14 @@ void HotKey_LATL(BYTE event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of Right-ALT Key for KOR keyboard
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the HotKey event for RATL. (Right-ALT Key for KOR keyboard)
+ *
+ * This function processes a hotkey event identified by the parameter `event`.
+ * If the event is a MAKE_EVENT (key press), it buffers the key code 0xF2.
+ *
+ * @param event The event type (e.g., MAKE_EVENT for key press).
+ */
 void HotKey_RATL(BYTE event)
 {
 	if (event == MAKE_EVENT)
@@ -1532,9 +2107,15 @@ void HotKey_RATL(BYTE event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of Keypad + for BZ keyboard
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the "Plus" key event on the keypad for different keyboard layouts. (Keypad + for BZ keyboard)
+ *
+ * This function processes the "Plus" key event based on the current keyboard ID (`u8KB_ID`).
+ * For Brazilian keypads (KB_US3_BRZL and KB_US7_Brazil), it sends a specific scan code (0x6D).
+ * For all other keypads, it sends the standard keypad plus scan code (0x79).
+ *
+ * @param event The event code associated with the key press or release.
+ */
 void HotKey_Keypad_Plus(BYTE event)
 {
 	switch (u8KB_ID)
@@ -1552,9 +2133,15 @@ void HotKey_Keypad_Plus(BYTE event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of OMEN Key
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the OMEN hotkey (Fn+OMEN) event.
+ *
+ * This function processes the OMEN hotkey event based on certain system flags.
+ * If the system is in factory mode or the ACPI/OS flag is not set, it sends a simple OMEN key code (F18).
+ * Otherwise, if the event is a "make" event, it sets the WMI hotkey event and queues an OMCC event in normal mode.
+ *
+ * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT) associated with the OMEN hotkey.
+ */
 void HotKey_Fn_OMEN(BYTE event)
 {
 	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
@@ -1572,9 +2159,14 @@ void HotKey_Fn_OMEN(BYTE event)
 	}
 }
 
-//----------------------------------------------------------------------------
-// The function of Calculator
-//----------------------------------------------------------------------------
+/**
+ * @brief Processes a calculator event and triggers the e0_prefix_code function if the event is not a repeat.
+ *
+ * This function checks if the provided event is not a REPEAT_EVENT. If so, it calls
+ * the e0_prefix_code function with a fixed code (0x2B) and the given event.
+ *
+ * @param event The event code to process. If this is REPEAT_EVENT, no action is taken.
+ */
 void Calculator(BYTE event)
 {
 	if (event != REPEAT_EVENT)
@@ -2396,9 +2988,18 @@ const UINT8 sskey3_80_table[] =
 };
 
 // Reserved 0xE0 ~ 0xFF
-//-----------------------------------------------------------------------------
-// Keyboard wake up system from S3
-//-----------------------------------------------------------------------------
+/**
+ * @brief Checks for a keyboard S3 wake event and triggers the appropriate wake-up sequence.
+ *
+ * This function sets the keyboard wake bit in the system wake source variable,
+ * logs the wake-up reason, and then initiates the system wake-up process.
+ * Depending on the build configuration, it either generates an ACPI SCI interrupt
+ * or pulses the system power button to wake the system.
+ *
+ * @note
+ * - If WIN11_24H2_WAKE_EVENT is defined, the function generates an ACPI SCI interrupt.
+ * - Otherwise, it pulses the system power button for a predefined duration.
+ */
 void CheckKBS3Wake(void)
 {
 	SET_MASK(u8SYS_WAKE_SOURCE,kbd_wake);
@@ -2413,10 +3014,21 @@ void CheckKBS3Wake(void)
 #endif
 }
 
-
-//-----------------------------------------------------------------------------
-// Keyboard hook function
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles keyboard hook events for system wake functionality.
+ *
+ * This function processes keyboard scan values and determines if the system should wake from S3 (suspend to RAM)
+ * or handle special wake/debug events, depending on the current power state and configuration.
+ *
+ * @param KSIValus The keyboard scan input value (KSI).
+ * @param KSOValus The keyboard scan output value (KSO).
+ *
+ * @note
+ * - If EC_S3_KBD_WAKE_SUPPORT is enabled and the system is in S3, checks if the lid is open and any key wake is enabled,
+ *   then calls CheckKBS3Wake().
+ * - If AMD_MS_WAKE_DEBUG is enabled and the system is in S0, checks for a specific LED event and updates the wake code,
+ *   pushing it to the wake reason FIFO if appropriate.
+ */
 void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 {
 #if (EC_S3_KBD_WAKE_SUPPORT)
@@ -2448,9 +3060,16 @@ void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 }
 
 #ifndef KB_HW_KeyScan   // Firmware scan keyboard
-//-----------------------------------------------------------------------------
-// Keyboard hook function
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles keyboard hook events, specifically for S3 (suspend to RAM) wake support.
+ *
+ * This function checks if the system is in S3 state and, if so, determines whether
+ * a keyboard event should trigger a wake-up. It verifies that the lid is open and
+ * that the "any key wake" feature is enabled before calling the wake check function.
+ *
+ * @param KSIValus The value representing the current KSI (keyboard scan in) state.
+ * @param KSOValus The value representing the current KSO (keyboard scan out) state.
+ */
 void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 {
 #if (EC_S3_KBD_WAKE_SUPPORT)
@@ -2467,13 +3086,20 @@ void Et_Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus)
 }
 #endif
 
-/* ---------------------------------------------------------------------------
- * FUNCTION: Hook_Setup_Scanner_Pntr - to define the possible scanner tables
+/**
+ * @brief Sets up the scanner table pointer based on the current keyboard ID.
  *
- *     0   Rc_RAM_Table
- *     1   ROM Table 1
- *     ...
- * ------------------------------------------------------------------------ */
+ * This function assigns the appropriate scanner table pointer (`Scanner_Table_Pntr`)
+ * according to the value of `u8KB_ID`, which represents the keyboard type.
+ * It selects the correct keyboard scan table from various predefined tables,
+ * such as `Keyboard_Tables`, `Keyboard_US2_Tables`, `Keyboard_US6_Tables`, or `Keyboard_BZ_Tables`.
+ * If the keyboard ID does not match any specific case, it defaults to `Keyboard_Tables`.
+ * Additionally, it sets the extended key table pointer (`Extendkey_Table_Pntr`)
+ * to the start of the `Ext_Keyboard_Tables` array.
+ *
+ * @note This function should be called whenever the keyboard type changes to ensure
+ *       the correct scan table is used for key processing.
+ */
 void Hook_Setup_Scanner_Pntr(void)
 {
 	switch (u8KB_ID)
@@ -2509,9 +3135,13 @@ void Hook_Setup_Scanner_Pntr(void)
 
 
 #if (GPO_EXT_MATRIX)
-//-----------------------------------------------------------------------------
-// The function of setting GPIO scan pin to high
-//-----------------------------------------------------------------------------
+/**
+ * @brief Sets the GPIO scan pin to high state.
+ *
+ * This function sets the GPIO scan pin (GPOKeyPin1) to a high logic level.
+ * The code for conditional execution based on GPO_EXT_MATRIX is currently commented out.
+ * Intended for use in GPIO matrix scanning routines.
+ */
 void Hook_SetGPIOScanPinH(void)
 {
 	//if(GPO_EXT_MATRIX)
@@ -2520,9 +3150,16 @@ void Hook_SetGPIOScanPinH(void)
 	//}
 }
 
-//-----------------------------------------------------------------------------
-// The function of setting GPIO scan pin to low
-//-----------------------------------------------------------------------------
+/**
+ * @brief Sets the GPIO scan pin to low state.
+ *
+ * This function is intended to set a specific GPIO pin (used for scanning purposes)
+ * to a low logic level. The actual pin and logic may depend on the hardware configuration.
+ * The commented-out code suggests that this function may be conditionally compiled or
+ * executed based on the state of GPO_EXT_MATRIX.
+ *
+ * Note: The macro or function `GPOKeyPin1L` is assumed to perform the actual pin operation.
+ */
 void Hook_SetGPIOScanPinL(void)
 {
 	//if(GPO_EXT_MATRIX)
@@ -2531,9 +3168,15 @@ void Hook_SetGPIOScanPinL(void)
 	//}
 }
 
-//-----------------------------------------------------------------------------
-// The function of setting GPIO scan pin output
-//-----------------------------------------------------------------------------
+/**
+ * @brief Sets the control value for the GPIO scan pin.
+ *
+ * This function configures the GPIO scan pin control register (GPOKeyPin1Ctl)
+ * to set the pin as an output. The code for conditional configuration based on
+ * GPO_EXT_MATRIX is currently commented out, so the pin is always set to output.
+ *
+ * @note The function currently sets GPOKeyPin1Ctl to 0x40 unconditionally.
+ */
 void Hook_SetGPIOScanPinCtrl(void)
 {
 	//if(GPO_EXT_MATRIX)
@@ -2544,9 +3187,21 @@ void Hook_SetGPIOScanPinCtrl(void)
 
 #endif
 
-//-----------------------------------------------------------------------------
-//
-//-----------------------------------------------------------------------------
+/**
+ * @brief Processes the break (release) scan code event for the Windows key.
+ *
+ * This function checks if the system is in the S0 (working) state and if there is a pending
+ * delay for the Windows key break event. If the delay counter (`Action_Key_Delay_BreakWin`)
+ * is non-zero, it decrements the counter. When the counter reaches zero, it triggers the
+ * break event for the Windows key by calling `e0_prefix_code` with the appropriate parameters.
+ *
+ * Preconditions:
+ * - `SystemIsS0` must indicate the system is in the S0 state.
+ * - `Action_Key_Delay_BreakWin` is a delay counter for the Windows key break event.
+ *
+ * Side Effects:
+ * - May call `e0_prefix_code` to signal a Windows key break event.
+ */
 void ProcessWinKeyBreakScanCode(void)		// [CHECKED]
 {
 	if (SystemIsS0)
@@ -2561,9 +3216,14 @@ void ProcessWinKeyBreakScanCode(void)		// [CHECKED]
 	}
 }
 
-//-----------------------------------------------------------------------------
-// for hotkey de-bounce time
-//-----------------------------------------------------------------------------
+/**
+ * @brief Decrements the hotkey debounce timer if it is not zero.
+ *
+ * This function checks the value of the global variable `u8Hotkey_Delay_Time`.
+ * If the value is not zero, it decrements the timer by one. This is typically
+ * used to implement a debounce mechanism for hotkey inputs, ensuring that
+ * hotkey events are not triggered too frequently.
+ */
 void Hook_HotkeyDebounceTime(void)		// [CHECKED]
 {
 	if (u8Hotkey_Delay_Time != 0)
@@ -2572,9 +3232,17 @@ void Hook_HotkeyDebounceTime(void)		// [CHECKED]
 	}
 }
 
-//-----------------------------------------------------------------------------
-// Return : 0xFF --> sskey2_A2_table contains bit6
-//-----------------------------------------------------------------------------
+/**
+ * @brief Calculates the index for a combination key event with BIT6 consideration.
+ *
+ * This function checks if the HP action key feature is enabled (when HP_ACTION_KEY is defined).
+ * If the HP hotkey is present and the action key is enabled, it further checks if none of the
+ * modifier keys (Ctrl, Alt, Shift, Win) are pressed. If so, it returns 0xFF to indicate a special
+ * combination. Otherwise, it returns 0x00.
+ *
+ * @return BYTE Returns 0xFF if the HP action key is enabled and no modifier keys are pressed,
+ *              otherwise returns 0x00.
+ */
 BYTE Hook_calc_index_comb_BIT6(void)
 {
 #ifdef HP_ACTION_KEY			//OEM_IN_KERNAL
@@ -2595,9 +3263,26 @@ BYTE Hook_calc_index_comb_BIT6(void)
 	return (0x00);
 }
 
-//-----------------------------------------------------------------------------
-// Return : 0xFF --> sskey2_A2_table contains bit7
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles special key combinations for Brazilian keyboard layouts.
+ *
+ * This function processes key events for specific table entries and events,
+ * particularly for the Brazilian keyboard layouts (KB_US3_BRZL and KB_US7_Brazil).
+ * It manages the state of control flags related to the Right Alt (RALT) key and
+ * the '7' and '8' keys, enabling or disabling special behavior when these keys
+ * are pressed in combination.
+ *
+ * - On MAKE_EVENT, sets the corresponding bit in the control flag for the key.
+ * - On BREAK_EVENT, clears the corresponding bit.
+ * - If RALT and both '7' and '8' are pressed, sets the RALT_BZ_En flag and returns 0xFF.
+ * - On REPEAT_EVENT, if RALT_BZ_En is set, returns 0xFF.
+ * - On BREAK_EVENT, if RALT_BZ_En is set and both '7' and '8' are released, clears RALT_BZ_En.
+ * - For non-Brazilian layouts, clears related flags if RALT_BZ_En and both '7' and '8' are set.
+ *
+ * @param p_table_entry The table entry representing the key.
+ * @param p_event The event type (MAKE_EVENT, BREAK_EVENT, REPEAT_EVENT).
+ * @return BYTE Returns 0xFF if the special combination is handled, otherwise 0.
+ */
 BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 {
 	if ((u8KB_ID == KB_US3_BRZL) || (u8KB_ID == KB_US7_Brazil))
@@ -2655,9 +3340,6 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 	return 0;
 }
 
-
-
-
 /**
  * ****************************************************************************
 
@@ -2675,8 +3357,16 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 *		FN
  * ****************************************************************************
  */
-
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles the effect of a control key event.
+ *
+ * This function processes the state of control keys and applies the necessary
+ * actions or sets specific flags based on the key state. The implementation
+ * may include handling for keys such as Left Alt (LAlt), but currently, this
+ * logic is disabled via preprocessor directives.
+ *
+ * @param state The current state of the control keys, typically represented as a bitmask.
+ */
 void Hook_Control_Effect_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
@@ -2690,9 +3380,23 @@ void Hook_Control_Effect_KeyMake(BYTE state)
 	//OEM_IN_KERNAL
 }
 
-//-----------------------------------------------------------------------------
-// control effect key break
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles the break (release) event for the Control Effect Key, particularly the Fn key.
+ *
+ * This function processes the key break event for the Fn key and manages related state variables.
+ * It checks for specific key break codes and handles the release of associated keys, sending
+ * appropriate scan codes for break events. Additionally, it manages model-specific behavior for
+ * Fn+F2 key break events.
+ *
+ * @param state The current state of the key matrix, with relevant modifier bits (e.g., FN, LAlt).
+ *
+ * Key behaviors:
+ * - If the FN key is active, checks FN_Key_Break and FN_Key_Break_HS to determine which scan codes
+ *   to send and how to reset state.
+ * - If the system model indicates a Fn+F2 make event occurred, sends the Fn+F2 break scan code and
+ *   clears the relevant flag.
+ * - Contains commented-out logic for handling LAlt key break state.
+ */
 void Hook_Control_Effect_KeyBreak(BYTE state)
 {
 	//OEM_IN_KERNAL
@@ -2741,6 +3445,15 @@ void Hook_Control_Effect_KeyBreak(BYTE state)
 	//OEM_IN_KERNAL
 }
 
+/**
+ * @brief Handles the "Control Effect E0" key make event.
+ *
+ * This function processes the key make event for a specific control effect (E0).
+ * The implementation may set special key flags or perform other actions based on the
+ * input state. Currently, the code for handling the right Alt (RAlt) key is disabled.
+ *
+ * @param state The current state of the key(s), typically a bitmask indicating which keys are active.
+ */
 void Hook_Control_Effect_E0_KeyMake(BYTE state)
 {
 	//OEM_IN_KERNAL
@@ -2754,9 +3467,16 @@ void Hook_Control_Effect_E0_KeyMake(BYTE state)
 	//OEM_IN_KERNAL
 }
 
-//-----------------------------------------------------------------------------
-// control effect key break
-//-----------------------------------------------------------------------------
+/**
+ * @brief Handles the key break event for the E0 control effect.
+ *
+ * This function is intended to process the key break (release) event for a specific
+ * control key (E0) in the keyboard scan code handling logic. The function currently
+ * contains conditional code (disabled with #if 0) that would clear the US4_RALT_Make
+ * mask from the US4_Special_key variable if the right Alt (RAlt) key state is detected.
+ *
+ * @param state The current state of the keyboard, typically a bitmask indicating which keys are active.
+ */
 void Hook_Control_Effect_E0_KeyBreak(BYTE state)
 {
 	//OEM_IN_KERNAL
@@ -2774,6 +3494,17 @@ void Hook_Control_Effect_E0_KeyBreak(BYTE state)
 code_byte : HotKey_Fn_Fx[] pntr
 **/
 
+/**
+ * @brief Handles customer-specific key event actions, particularly for HP action key mode.
+ *
+ * This function processes key events based on the provided scan code and event type.
+ * If the HP action key mode is enabled (checked via the action_key_en mask in u8SYS_MISC1),
+ * and the scan code corresponds to F1~F12 (code_byte < 12), it sets the
+ * ActionMode_AnyHotkeyMake flag to indicate a key "make" (press) event.
+ *
+ * @param code_byte The scan code of the key event (expected: 0-11 for F1~F12).
+ * @param event The type of key event (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
 void Hook_costomer_function(BYTE code_byte, BYTE event)
 {
 	//OEM_IN_KERNAL
@@ -2791,14 +3522,26 @@ void Hook_costomer_function(BYTE code_byte, BYTE event)
 			}
 		}
 	}
-
 	//OEM_IN_KERNAL
 }
 
-
-
 #ifdef HP_FnLockToggling
 
+/**
+ * @brief Updates the Fn Lock status and manages the hotkey inhibit state.
+ *
+ * This function determines whether the Fn Lock and associated hotkey functionality
+ * should be inhibited based on various system and event status flags. It checks
+ * for conditions such as tablet mode, lid status, system power states, BIOS commands,
+ * and key combinations (Fn, Shift, Alt, Ctrl, Windows). Depending on these conditions,
+ * it sets or clears the inhibit state and updates the scan_action_key_mode accordingly.
+ *
+ * The function also ensures that in certain power states (e.g., S5 or when PCH power is off),
+ * the inhibit is cleared to avoid leakage. The inhibit state is then used to enable or disable
+ * hotkey functionality by setting or clearing the hotkey_disable flag.
+ *
+ * @return BYTE Returns the current inhibit state (1 if inhibited, 0 otherwise).
+ */
 void Oem_Update_FnLock_status()
 {
 	BYTE inhibit = 0;
@@ -2952,7 +3695,19 @@ void Oem_Update_FnLock_status()
 
 #endif
 
-//OEM_IN_KERNAL
+/**
+ * @brief Handles keyboard event updates for key press and release.
+ *
+ * This function updates the keyboard LED event and timer status based on the
+ * received event type. When a key is pressed (MAKE_EVENT), it sets the
+ * KB_Press mask in u8KBLed_Event, resets the u8KBLed_Timer, and clears the
+ * KB_BL_OFF_BY_Timeout mask. When a key is released (BREAK_EVENT), it clears
+ * the KB_Press mask.
+ *
+ * If HP_FnLockToggling is defined, it also updates the Fn Lock status.
+ *
+ * @param event The keyboard event type (MAKE_EVENT for press, BREAK_EVENT for release).
+ */
 void Hook_SendKey_update(BYTE event)
 {
 	if (event == MAKE_EVENT)
