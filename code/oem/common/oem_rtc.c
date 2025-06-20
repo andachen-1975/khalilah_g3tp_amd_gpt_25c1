@@ -25,9 +25,22 @@
 	#define ECRTC_RamDebug(x)   	{}
 #endif
 
-//----------------------------------------------------------------------------
-// INIT external timer 2 for RTC function ( Time base 125ms)
-//----------------------------------------------------------------------------
+/**
+ * @brief Initializes External Timer 2 for RTC operations.
+ *
+ * This function configures and starts External Timer 2, which is typically used for
+ * Real-Time Clock (RTC) timing purposes. It sets up the prescaler, reloads the timer
+ * registers, and enables the corresponding interrupt. If RTC timer calibration support
+ * is enabled (EC_RTC_TIMER_CAL_SUPPORT), it also clears calibration-related flags and
+ * resets the calibration delay offset.
+ *
+ * Registers and flags affected:
+ * - ET2PSR: Sets the prescaler for 32.768 kHz clock.
+ * - ET2CNTLH2R, ET2CNTLHR, ET2CNTLLR: Timer reload registers.
+ * - ISR7: Clears the external timer 2 interrupt.
+ * - IER7: Enables the external timer 2 interrupt.
+ * - u8RTC_Misc, u8RTC_Cal_Delay_Offset: Calibration-related variables (if supported).
+ */
 void InitExternalTimer2(void)
 {
 #if (EC_RTC_TIMER_CAL_SUPPORT)
@@ -44,9 +57,22 @@ void InitExternalTimer2(void)
 	SET_MASK(IER7, Int_ET2Intr);           // Enable external timer 2 interrupt
 }
 
-//----------------------------------------------------------------------------
-// EC RTC Time (50ms time base)
-//----------------------------------------------------------------------------
+/**
+ * @brief Handles the RTC (Real-Time Clock) time counter, updating minutes, hours, and day of week.
+ *
+ * This function is responsible for incrementing and rolling over the minute, hour, and day-of-week counters
+ * for the RTC. When the minute counter reaches 60, it is reset and the hour counter is incremented. When the
+ * hour counter reaches 24, it is reset and the day-of-week counter is incremented (rolling over after 7 days).
+ *
+ * If RTC timer calibration support is enabled (EC_RTC_TIMER_CAL_SUPPORT), the function also performs
+ * calibration offset adjustments when the system is in S5 or DS5 state and the RTC has been calibrated.
+ * The calibration logic adjusts the RTC offset based on the timer setting and various system flags.
+ *
+ * Additionally, if the RTC is currently being calibrated (EC_RTC_Calibrating), the current minute and hour
+ * are stored for calibration purposes.
+ *
+ * Note: Some code for month, year, and century rollover is present but commented out.
+ */
 void RtcTimeCounter(void)		// [CHECKED]
 {
 #if (EC_RTC_TIMER_CAL_SUPPORT)
@@ -167,9 +193,16 @@ void RtcTimeCounter(void)		// [CHECKED]
 	}
 }
 
-//----------------------------------------------------------------------------
-// Setting Default RTC Time
-//----------------------------------------------------------------------------
+/**
+ * @brief Initializes the RTC (Real-Time Clock) time variables.
+ *
+ * This function sets the hour, minute, and second variables used for RTC timekeeping to zero.
+ * The initialization of century, year, month, and day is currently commented out.
+ * Additional functions for checking month/day validity and calculating the day of the week
+ * are also present but commented out.
+ *
+ * Note: Ensure to uncomment and set the date-related variables if full RTC initialization is required.
+ */
 void InitRTCTime(void)
 {
 	//u8RTC_Cent = 20;
@@ -252,9 +285,23 @@ void InitRTCTime(void)
 //  u8Week_day = W;
 //}
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Synchronizes the EC (Embedded Controller) RTC time with the host and handles RTC calibration.
+ *
+ * This function disables the external timer 2 interrupt, initializes the external timer,
+ * and manages the calibration process for the EC RTC timer. If the RTC timer requires calibration,
+ * it checks the calibration status and either resets the calibration time or performs the calibration
+ * sequence, updating relevant status flags as needed.
+ *
+ * The function ensures that the RTC timer is properly calibrated by:
+ * - Resetting calibration time if calibration is not in progress.
+ * - If calibration is in progress and the calibration hours are within the allowed maximum,
+ *   it checks for a quick event update, retrieves the reference time, starts calibration,
+ *   and updates the calibration status flags.
+ * - Resets calibration time if conditions are not met.
+ *
+ * Note: Some code related to updating RTC time from mailbox values is commented out.
+ */
 void Hook_HostSyncRTCTime(void)
 {
 	CLEAR_MASK(IER7, Int_ET2Intr);         // Disable external timer 2 interrupt
@@ -296,9 +343,25 @@ void Hook_HostSyncRTCTime(void)
 	}
 }
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Calibrates the external timer based on the difference between the current time and a reference calibration time.
+ *
+ * This function calculates the time difference between the present RTC time and a stored calibration time.
+ * Depending on whether the current time is ahead or behind the calibration time, it determines if the EC timer is too fast or too slow.
+ * It then computes a new setting for the external timer (ET2) to compensate for the drift.
+ * The function updates the timer register values and synchronizes the RTC time settings.
+ *
+ * Global variables used:
+ * - u8PsTime_Hour, u8PsTime_Minute, u8PsTime_Second: Current RTC time.
+ * - u8RTC_Hours_Calibration, u8RTC_Min_Calibration, u8RTC_Sec_Calibration: Stored calibration time.
+ * - u8ET2_Reg_H, u8ET2_Reg_L: Current external timer register values (high/low bytes).
+ * - u32Reference_Time: Reference time duration for calibration.
+ * - u32Calibration_Time: Calculated time difference for calibration.
+ * - u32ExtTimer_Setting: New external timer setting to be written.
+ *
+ * Calls:
+ * - Sync30SecRTCTimeSetting(): Synchronizes the RTC time after updating the timer setting.
+ */
 void ECStartCalibrationtime(void)
 {
 	UINT8 ECtoofast;
@@ -373,9 +436,22 @@ void ECStartCalibrationtime(void)
 	Sync30SecRTCTimeSetting();
 }
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Calculates the reference time in seconds based on the current time and calibration start time.
+ *
+ * This function computes the elapsed time in seconds since a calibration start time.
+ * It handles the case where the current hour is less than the calibration start hour by wrapping around 24 hours.
+ * The result is stored in the global variable `u32Reference_Time`.
+ *
+ * Variables used:
+ * - u8PsTime_Hour: Current hour value.
+ * - u8PsTime_Minute: Current minute value.
+ * - u8PsTime_Second: Current second value.
+ * - u8RTC_Start_Hours_Calibration: Calibration start hour.
+ * - u8RTC_Start_Min_Calibration: Calibration start minute.
+ * - u8RTC_Start_Sec_Calibration: Calibration start second.
+ * - u32Reference_Time: Output variable to store the calculated reference time in seconds.
+ */
 void GetdwReference_Time(void)
 {
 	UINT8 temphours;
@@ -392,9 +468,20 @@ void GetdwReference_Time(void)
 	u32Reference_Time = (UINT32)(((UINT32)temphours*3600)+((UINT32)u8PsTime_Minute*60)+((UINT32)u8PsTime_Second) -((UINT32)u8RTC_Start_Min_Calibration*60)-((UINT32)u8RTC_Start_Sec_Calibration));
 }
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Resets the RTC calibration time and related variables.
+ *
+ * This function synchronizes the RTC calibration start time with the current time values
+ * (seconds, minutes, hours) and resets the calibration counters. It also sets the calibration
+ * flag and clears the quick event update flag in the RTC miscellaneous status.
+ *
+ * Variables affected:
+ * - u8RTC_Sec_Calibration, u8RTC_Start_Sec_Calibration: Calibration seconds.
+ * - u8RTC_Min_Calibration, u8RTC_Start_Min_Calibration: Calibration minutes.
+ * - u8RTC_Hours_Calibration, u8RTC_Start_Hours_Calibration: Calibration hours.
+ * - u8Hours_Calibration, u8Mins_Calibration: Calibration counters (reset to 0).
+ * - u8RTC_Misc: Status flags (calibrating set, quick event update cleared).
+ */
 void ResetCalibrationtime(void)
 {
 	u8RTC_Sec_Calibration = u8PsTime_Second;
@@ -409,9 +496,25 @@ void ResetCalibrationtime(void)
 	CLEAR_MASK(u8RTC_Misc,EC_RTC_QEventUpdate);
 }
 
-//----------------------------------------------------------------------------
-//
-//----------------------------------------------------------------------------
+/**
+ * @brief Synchronizes the 30-second RTC time setting.
+ *
+ * This function calculates a 30-second based time value using the high and low
+ * register values (`u8ET2_Reg_H` and `u8ET2_Reg_L`). The result is split into three
+ * bytes and stored in `u8RTC_30Sec_H2R`, `u8RTC_30Sec_HR`, and `u8RTC_30Sec_LR`.
+ *
+ * The calculation is performed as follows:
+ *   1. Combine the high and low register values into a 16-bit value.
+ *   2. Multiply the result by 30.
+ *   3. Split the 24-bit result into three 8-bit registers.
+ *
+ * Global Variables Used:
+ *   - u8ET2_Reg_H: High byte of the ET2 register.
+ *   - u8ET2_Reg_L: Low byte of the ET2 register.
+ *   - u8RTC_30Sec_H2R: Output high byte (bits 16-23) of the 30-second value.
+ *   - u8RTC_30Sec_HR: Output middle byte (bits 8-15) of the 30-second value.
+ *   - u8RTC_30Sec_LR: Output low byte (bits 0-7) of the 30-second value.
+ */
 void Sync30SecRTCTimeSetting(void)
 {
 	UINT32 ltemp;
@@ -457,6 +560,20 @@ const unsigned char code LPMRTC_SetCountDown[] =
 	//0x0E,0x83, // Select clock frequency 1/60 Hz and start timer
 };
 
+/**
+ * @brief Sets the RTC timer parameters based on the specified command.
+ *
+ * This function configures the RTC timer by sending the appropriate parameter set
+ * over I2C to the RTC device. The parameters and their sizes are determined by the
+ * command provided. The function supports initialization and countdown commands.
+ *
+ * @param Command The command specifying the RTC operation (e.g., LPMRTC_INIT, LPMRTC_CNTDOWN).
+ *
+ * @note
+ * - The function uses I2C communication to write parameters to the RTC.
+ * - The function assumes that the I2C_WR_BUFFER and I2C_RD_BUFFER are properly defined and accessible.
+ * - The function does not return a value; error handling is currently commented out.
+ */
 void LPMRTC_TimerSet(UINT8 Command)
 {
 	UINT8 i,k;
@@ -507,8 +624,11 @@ void LPMRTC_TimerSet(UINT8 Command)
 
 #endif /* EC_LPM_RTC_TIMER_SUPPORT */
 
-/*
- * Clear BRAM
+/**
+ * @brief Clears the contents of the BRAM array.
+ *
+ * This function sets all 64 elements of the BRAM array to zero.
+ * It is typically used to reset or initialize the BRAM to a known state.
  */
 void ClearBRAM(void)
 {
@@ -519,7 +639,16 @@ void ClearBRAM(void)
 		BRAM[i]=0;
 	}
 }
+
 #ifdef SUPPORT_RTC_WAKEUP_BY_EC
+/**
+ * @brief Initializes the BIOS RTC wake-related variables.
+ *
+ * This function resets the RTC counter, control, and write variables
+ * used by the BIOS for RTC wake functionality to their default values (0).
+ * It should be called during system initialization to ensure the RTC
+ * wake mechanism starts from a known state.
+ */
 void BiosRtcWakeInit(void)
 {
 	u8BIOS_Rtc_Counter = 0;
@@ -527,7 +656,30 @@ void BiosRtcWakeInit(void)
 	u8BIOS_Rtc_Write = 0;
 }
 
-
+/**
+ * @brief Performs runtime checks and actions related to the BIOS RTC (Real-Time Clock) functionality.
+ *
+ * This function checks the system's power state and various RTC-related flags to determine if RTC operations
+ * such as starting the RTC, clearing auto power-on, and handling RTC wake events should be performed.
+ *
+ * - If the system is in S5 state, the EC RTC wake flag is set, and the BIOS RTC write value is 0xA5,
+ *   it starts the RTC, clears the auto power-on flag, resets the write value, and logs debug information
+ *   including the RTC counter and power state time.
+ * - If the system is in S5 state and the RTC start and auto power-on flags are set, it logs debug information,
+ *   triggers automation resume, calls the automation handler, and sets the RTC wake source.
+ *
+ * @note This function relies on several global variables and macros:
+ *   - SystemIsS5: Indicates if the system is in S5 (soft-off) state.
+ *   - IS_MASK_SET, SET_MASK, CLEAR_MASK: Macros for bitwise flag manipulation.
+ *   - u8EC_PSW, ec_rtc_wake, ec_automation: Power state and automation flags.
+ *   - u8BIOS_Rtc_Write, u8BIOS_Rtc_Ctrl, RTC_Start, RTC_Auto_Power_On: RTC control variables and flags.
+ *   - u8BIOS_Rtc_Counter: RTC counter value.
+ *   - u8PsTime_Hour, u8PsTime_Minute, u8PsTime_Second: Power state time values.
+ *   - RTCRamDebug: Function for logging/debugging RTC-related values.
+ *   - ECAutoMation: Function to handle automation resume.
+ *   - u8SYS_WAKE_SOURCE, rtc_wake: Wake source flags.
+ *   - u8AUTOMATION_RESUME: Automation resume flag.
+ */
 void BiosRtcRuntimeCheck(void)
 {
 	if (SystemIsS5
