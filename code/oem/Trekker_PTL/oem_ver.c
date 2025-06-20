@@ -40,15 +40,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JD";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/13";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/20";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "59031M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "59041M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "590301";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "590400";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
@@ -57,15 +57,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JC";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/13";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/20";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55171M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55181M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "551701";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "551800";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
