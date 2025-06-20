@@ -431,7 +431,7 @@ void OemFWInitialize(void)
 	 * When BIOS update not complete, the symbol not clear and EC need
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
-	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
+	if (Oem_ReadTopSwapSpi(0x01F80000, 256))
 	{
 		SET_MASK(u8POWER_FLAG3,bios_topswap_en);
 	}
