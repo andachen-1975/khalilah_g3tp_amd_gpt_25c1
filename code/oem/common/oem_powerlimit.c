@@ -54,6 +54,25 @@ const UINT8 DPL4_45WCPU_DC_TABLE[] =
 	74,  63,  53,  45,  39,  33,  10,    		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
+/**
+ * @brief Initializes the default TDP (Thermal Design Power) and power limit settings.
+ *
+ * This function sets the initial values for power limits (PL1, PL2, PL4) based on the system's
+ * ACPI mode status and power source (AC or DC). It uses different tables or fixed values depending
+ * on whether the system is in ACPI mode or not, and whether it is running on AC or DC power.
+ *
+ * The computed power limits are stored in global variables and are also copied into PECI buffer arrays.
+ *
+ * Power limit selection logic:
+ * - In ACPI mode:
+ *   - If on AC power, use values from DPL*_45WCPU_AC_TABLE.
+ *   - If on DC power, use values from DPL*_45WCPU_DC_TABLE.
+ * - In non-ACPI mode:
+ *   - If on AC power, use fixed values (PL1=45W, PL2=77W, PL4=168W, multiplied by 8).
+ *   - If on DC power, use fixed values (PL1=39W, PL2=49W, PL4=74W, multiplied by 8).
+ *
+ * The results are assigned to both global variables and PECI buffer arrays for further usage.
+ */
 void TDP_DefaultSetting(void)
 {
 	// Initial power limit 1/2/4
