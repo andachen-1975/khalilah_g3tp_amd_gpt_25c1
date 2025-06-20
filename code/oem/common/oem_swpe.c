@@ -28,6 +28,26 @@
 	#define SWPE_RamDebug(x)   		{}
 #endif
 
+/**
+ * @brief Monitors the MCPP watchdog timer and manages system hang or BSOD scenarios.
+ *
+ * This function should be called periodically to:
+ * - Increment internal watchdog timers when MCPP is enabled and the system is in S0 state.
+ * - Send a Q34 event to BIOS every 2 minutes if the watchdog is active.
+ * - Detect if the BIOS fails to clear the mcpp_bios_write flag within a specified timeout period,
+ *   indicating a possible system hang or BSOD, and trigger a system power cycle if necessary.
+ * - Reset timers and flags if MCPP is not enabled or the system is not in S0 state.
+ *
+ * Behavior:
+ * - If `SystemIsS0` is true and the MCPP watchdog is enabled (mcpp_en flag set), timers are incremented.
+ * - If 2 minutes have passed (`u8MCPP_WA_Time2` >= 2), a Q34 event is sent to BIOS.
+ * - If the BIOS clears the mcpp_bios_write flag, the main timeout timer is reset.
+ * - If the BIOS does not clear the mcpp_bios_write flag and the timeout is reached,
+ *   a system S0->S5 transition is triggered and auto power-on is set.
+ * - Timers and related flags are reset if MCPP is not enabled or the system is not in S0.
+ *
+ * Note: All timer units and timeout thresholds are based on external configuration and periodic call rate.
+ */
 void MCPP_WDT(void)		// [CHECKED]
 {
 	if (SystemIsS0)
