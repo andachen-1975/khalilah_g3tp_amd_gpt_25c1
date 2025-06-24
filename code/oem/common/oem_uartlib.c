@@ -40,6 +40,20 @@ u8Uart_Status = 0x2A  => set tx from txd  => 0x22
 ****************************************************/
 
 
+/**
+ * @brief Handles UART data transmission and output channel switching.
+ *
+ * This function manages the UART transmission buffer by sending data if available.
+ * It checks if the UART head and tail pointers are different, indicating data is ready to be sent.
+ * If data is sent successfully, the head pointer is incremented and wrapped around if necessary.
+ *
+ * When compiled with UART_FROM_KSI5 defined, the function also manages UART output channel selection.
+ * It checks and updates status flags to switch the UART output between different hardware channels,
+ * such as KSI5 and GPE6, by setting or clearing specific control register bits.
+ *
+ * The function ensures that the UART output is correctly routed based on the current status flags,
+ * and that the transmission buffer is processed efficiently.
+ */
 void Uart_Center(void)
 {
 	//..... delay....20 ms timer base.
@@ -97,11 +111,27 @@ void Uart_Center(void)
 		}
 	}
 
-#endif
+#endif	/* END OF (UART_FROM_KSI5) */
 }
 
-/*
+/**
+ * @brief Initializes the UART message interface.
  *
+ * This function configures the UART hardware and related registers for message communication.
+ * The initialization process depends on whether UART_FROM_KSI5 is defined:
+ * - If UART_FROM_KSI5 is defined, it sets up the UART using KSI5-specific registers and settings.
+ * - Otherwise, it configures the standard UART1 interface, with optional high-speed mode if UART_HIGH_SPEED_MODE is defined.
+ *
+ * The function performs the following actions:
+ * - Configures clock gating and pin multiplexing for UART operation.
+ * - Sets baud rate and buffer length.
+ * - Initializes UART control registers for transmission and reception.
+ * - Resets UART message buffer head and tail pointers.
+ * - Sets the UART message status to polling mode.
+ *
+ * @note This function uses several hardware-specific macros and register definitions.
+ *       Ensure that the appropriate macros (e.g., SET_MASK, CLEAR_MASK) and register
+ *       definitions are available in the project.
  */
 void UartMsgInit(void)
 {
@@ -152,14 +182,21 @@ void UartMsgInit(void)
 	SET_MASK(GCR15,TXDPSEL);		// TXDPSEL , GPE6 select TXD as its alt function.
 	u8Uart_Head = 0;
 	u8Uart_Tail = 0;
-#endif
+#endif	/* END OF (UART_FROM_KSI5) */
 	SET_MASK(u8Uart_Msg_Status,Msg_Sts_Polling);
 }
 
-//==============================================================================
-// Name:        UartSendData
-// Descript:    Send data from THR register
-//==============================================================================
+/**
+ * @brief Sends a single byte of data over the UART interface.
+ *
+ * This function transmits the specified byte via UART. The implementation
+ * depends on the UART source configuration (UART_FROM_KSI5 macro).
+ * It checks if the UART transmit buffer is ready before sending the data.
+ *
+ * @param bTxData The byte of data to be transmitted.
+ * @return UINT8 Returns 1 if the data was sent successfully or if the UART is ready.
+ *               Returns 0 if the UART transmit buffer is not ready (in the non-KSI5 case).
+ */
 UINT8 UartSendData(UINT8 bTxData)
 {
 #ifdef UART_FROM_KSI5
@@ -189,6 +226,19 @@ UINT8 UartSendData(UINT8 bTxData)
 	return 1;
 }
 
+/**
+ * @brief Waits until the UART transmit buffer is empty.
+ *
+ * This function checks if the UART transmit buffer is ready for new data to be sent.
+ * Depending on the configuration (UART_FROM_KSI5 defined or not), it selects the appropriate
+ * hardware registers and conditions to determine if the UART is ready. If the UART is not
+ * configured or not selected as the alternate function, the function returns immediately.
+ * Otherwise, it waits for a short period (approximately 15.26 microseconds per iteration)
+ * until the transmit buffer is empty or a timeout (66 iterations) occurs.
+ *
+ * @note The function uses hardware-specific registers and macros, and may include a short delay
+ *       loop to allow the hardware to update its status.
+ */
 static void wait_empty(void)
 {
 	WORD cnt = 0;
@@ -224,6 +274,20 @@ static void wait_empty(void)
 #endif
 }
 
+/**
+ * @brief Sends a byte to the UART transmit buffer or directly via UART, depending on configuration.
+ *
+ * This function handles UART transmission by either sending the byte immediately (one-shot mode)
+ * or buffering it for transmission. The behavior is controlled by the UartOneShotFlg flag,
+ * which can be set or cleared by compile-time macros FORCE_ONESHOT_UART_TXD and FORCE_ONEBYTE_UART_TXD.
+ *
+ * - In one-shot mode, the function waits for the UART to be empty and sends the byte directly.
+ * - In buffered mode, the byte is added to a circular buffer. If the buffer is full,
+ *   it waits for the UART to be empty, sends the oldest byte, and updates the buffer pointers.
+ *
+ * @param a The byte to be sent or buffered for UART transmission.
+ * @return Always returns 0.
+ */
 UINT8 putBuf(UINT8 a)
 {
 	//WORD cnt = 0;
@@ -268,7 +332,17 @@ UINT8 putBuf(UINT8 a)
 
 	return 0;
 }
-//Base : 10,16
+
+/**
+ * @brief Converts an unsigned integer to a string representation in the specified base and outputs it.
+ *
+ * This function takes an unsigned integer value and converts it to its string representation
+ * in the given base (e.g., 10 for decimal, 16 for hexadecimal). The resulting characters are
+ * sent to the output buffer in the correct order using the putBuf function.
+ *
+ * @param num  The unsigned integer to be converted and output.
+ * @param base The base for conversion (e.g., 10 for decimal, 16 for hexadecimal).
+ */
 void putInt(unsigned int num,unsigned char base)
 {
 	UINT8 len;
@@ -297,6 +371,32 @@ void putInt(unsigned int num,unsigned char base)
 }
 
 
+/**
+ * @brief Prints formatted output to UART with optional "one-shot" buffer handling.
+ *
+ * This function provides a printf-like interface for sending formatted strings
+ * over UART. It supports format specifiers for integers (decimal and hexadecimal),
+ * characters, and strings. If the "OneShot" parameter is set, it will first flush
+ * any pending data in the UART print buffer before printing the new message.
+ *
+ * Supported format specifiers:
+ *   - %d, %D : unsigned integer (decimal)
+ *   - %x, %X : unsigned integer (hexadecimal)
+ *   - %b, %B : unsigned integer (hexadecimal, same as %x)
+ *   - %c, %C : character
+ *   - %s, %S : string
+ *
+ * @param OneShot If non-zero, flushes the UART print buffer before printing.
+ * @param formt   Format string (similar to printf).
+ * @param ...     Additional arguments corresponding to the format string.
+ *
+ * @note
+ * - If UART is not initialized (UartInitDone not set), the function returns immediately.
+ * - If FORCE_ONEBYTE_UART_TXD is defined, OneShot is forced to 0.
+ * - The function uses a circular buffer for UART output.
+ * - Internal buffer and status variables (u8Uart_Status, u8Uart_Head, u8Uart_Tail, PrintBuf, Print_Buf_Len)
+ *   must be defined elsewhere.
+ */
 void my_print2(UINT8 OneShot, const char *formt,...)
 {
 	UINT8 i;
@@ -393,83 +493,29 @@ void my_print2(UINT8 OneShot, const char *formt,...)
 	}
 }
 
-
-#if 0
-void my_print(char *formt, ...)
-{
-	UINT8 temp;
-	va_list arg;
-	va_start(arg, formt);
-
-	//const char *start=formt;
-	while (*formt!= '\0')
-	{
-		if (*formt =='%')
-		{
-			formt++;
-
-			switch (*formt)
-			{
-			case 'd':
-			case 'D':
-				//putInt(va_arg(arg, int),10);
-				//temp = va_arg(arg, int);
-				UartTstd = va_arg(arg,unsigned int);
-				putInt(UartTstd,10);
-				break;
-
-			case 'c':
-			case 'C':
-				putBuf(va_arg(arg, char));
-				break;
-
-			case 's':
-			case 'S':
-			{
-				/*puts(va_arg(arg, char*));*/
-				char *ch = va_arg(arg, char*);
-
-				while (*ch)
-				{
-					putBuf(*ch);
-					ch++;
-				}
-			}
-			break;
-
-			case 'x':
-			case 'X':
-				//putInt(va_arg(arg, int),16);
-				//temp = va_arg(arg, int);
-				UartTstd = va_arg(arg,unsigned int);
-				putInt(UartTstd,16);
-				break;
-
-			//case 'f':{
-			//    float a=(float)va_arg(arg,double);
-			//    printf("%f",a);
-			//}
-			//break;
-			default :
-				break;
-			}
-		}
-		else
-		{
-			putBuf(*formt) ;
-		}
-
-		formt++;
-	}
-
-	va_end(arg);
-}
-#endif
 #else
-/*
- *
- */
 #ifdef SUPPORT_PNP_UART1
+/**
+ * @brief Initializes UART1 for message communication.
+ *
+ * This function configures the necessary registers to enable UART1 functionality,
+ * including setting alternate functions for the relevant pins, enabling UART1,
+ * disabling power-down gating, enabling UART1 SOUT0/SIN0, and configuring the TXD pin.
+ * It also disables automatic clock gating for UART1, asserts EC side control,
+ * resets UART1, and initializes the UART1 controller with a baud rate of 115200.
+ *
+ * Registers and actions involved:
+ * - Sets GPCRE6 to ALT function for UART1.
+ * - Enables UART1 via GCR1.
+ * - Disables UART1 VCC power-down gating via GCR3.
+ * - Enables UART1 SOUT0/SIN0 via GCR6.
+ * - Enables UART1 SOUT0/SIN0/RTS0 via GCR8.
+ * - Enables UART1 TXD pin via GCR15.
+ * - Disables automatic clock gating for UART1 via AUTOCG.
+ * - Asserts EC side control via RSTDMMC.
+ * - Resets UART1 via RSTC4.
+ * - Initializes UART1 with 115200 baud rate using NS16550_init.
+ */
 void UartMsgInit(void)
 {
 	/* UART1 ALT Funcntion Enable */
@@ -491,6 +537,6 @@ void UartMsgInit(void)
 	RSTC4 = 0x02;
 	NS16550_init(0, 115200);
 }
-#endif
-#endif
+#endif	/* END OF (SUPPORT_PNP_UART1) */
+#endif	/* END OF (UART_DEBUG) */
 
