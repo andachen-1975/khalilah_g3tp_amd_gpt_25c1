@@ -479,7 +479,7 @@
  *----------------------------------------------------------------------------*/
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
- * GPH0(NUM_LOCK_LED)	GPO			0			1			1
+ * GPH0(NUM_LOCK_LED)	GPO			0			0			0
  * GPH1(MBCLK3)			ALT			0			0			0
  * GPH2(MBDAT3)			ALT			0			0			0
  * GPH3(WLAN_RST#)		GPO			0			0			0
@@ -489,8 +489,8 @@
  * GPH7(PLN#)			GPO			0			1			1
  */
 
-#define PORTH_INIT      0xA1        /* PORT DATA		*/
-#define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
+#define PORTH_INIT      0xA0        /* PORT DATA		*/
+#define GPOTH_INIT      0xE0        /* PORT GPO TYPE	*/
 
 #define PORTH0_CTRL     OUTPUT     	/* NUM_LOCK_LED		*/		// modify
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL 	*/
