@@ -64,7 +64,7 @@
 
 //const UINT8  KB_S3WakeUP_Tables[];
 //const UINT8  EtKey_S3WakeUP_Tables[];
-const FUNCT_PTR_V_B  HotKey_Fn_Fx[31];
+extern const FUNCT_PTR_V_B  HotKey_Fn_Fx[];
 
 extern void Hook_Setup_Scanner_Pntr(void);
 extern void Hook_keyboard(UINT8 KSIValus, UINT8 KSOValus);
@@ -76,15 +76,13 @@ extern void ProcessWinKeyBreakScanCode(void);
 extern void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event);
 extern void DCModeDelayPowerOn(void);
 extern void Hook_HotkeyDebounceTime(void);
-BYTE Hook_calc_index_comb_BIT6(void);
-BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event);
+extern BYTE Hook_calc_index_comb_BIT6(void);
+extern BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event);
 extern void Hook_Control_Effect_E0_KeyMake(BYTE state);
 extern void Hook_Control_Effect_E0_KeyBreak(BYTE state);
 extern void Hook_costomer_function(BYTE code_byte, BYTE event);
 extern void Hook_Control_Effect_KeyMake(BYTE state);
 extern void Hook_Control_Effect_KeyBreak(BYTE state);
 extern void Hook_SendKey_update(BYTE event);
-extern void Hook_HotkeyDebounceTime(void);
-
 
 #endif
