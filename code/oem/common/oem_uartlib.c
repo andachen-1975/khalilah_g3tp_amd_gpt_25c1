@@ -527,7 +527,8 @@ void UartMsgInit(void)
 	/* Uart 1 Enable, EC Side control */
 	GCR1 |= 0x01;
 	GCR3 &= ~(1 << 4); 	/* UART1 VCC power down gating disable */
-	GCR6 |= 0x03; 		/* UART1 SOUT0/SIN0 enable */
+	GCR6 &= 0xFC;
+	GCR6 |= 0x02; 		/* UART1 SOUT0 enable */
 	GCR8 |= 0x01; 		/* UART1 enable SOUT0/SIN0/RTS0 */
 	GCR15 |= TXDPSEL; 	/* UART1 TXD pin enable */
 	CLEAR_MASK(AUTOCG, BIT6);
