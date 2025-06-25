@@ -453,7 +453,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPG0(VOLMUTE#)		GPO			0			0			0
- * GPG1(FN_LOCK_LED)	GPO			0			1			1
+ * GPG1(FN_LOCK_LED)	GPO			0			0			0
  * GPG2(S5_ON)			GPO			0			0			0
  * GPG3(FSCE#)
  * GPG4(FMOSI)
@@ -462,8 +462,8 @@
  * GPG7(FSCK)
  */
 
-#define PORTG_INIT      0x02            /* PORT DATA		*/
-#define GPOTG_INIT		0x02        	/* PORT GPO TYPE	*/
+#define PORTG_INIT      0x00            /* PORT DATA		*/
+#define GPOTG_INIT		0x00        	/* PORT GPO TYPE	*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#			*/
 #define PORTG1_CTRL     OUTPUT          /* FN_LOCK_LED		*/		// modify
