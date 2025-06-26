@@ -756,7 +756,6 @@ void PD_Proc_VDMMsgReceive(UINT8 port,UINT8 vdm_msg_len,UINT8 *vdm_msg)
 	UINT8 VDMCmdType;
 	UINT8 offset;
 	offset = 1;	// byte 0 = Origion
-
 	//4) Byte 0-3: VDM header
 	//5) Byte 0 B0:B4 = command
 	//					0 = Reserved, Shall Not be used
