@@ -2470,14 +2470,22 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	switch (u8Board_Id)
 	{
 	case PTL_H_UMA:
-	case PTL_H_DIS:
 		// PTL 15W
-		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
-		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
-		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
-		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+		u16PL1_HiLimit_Watt = DPL1_PTL_UMA_Max;
+		u16PL1_LoLimit_Watt = DPL1_PTL_UMA_Min;
+		u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_PTL_UMA;
+		u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_PTL_UMA;
 		break;
 
+	/*
+		case PTL_H_DIS:
+			// PTL 15W
+			u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
+			u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;
+			u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_RPL_15W;
+			u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_RPL_15W;
+			break;
+	*/
 	default:
 		u16PL1_HiLimit_Watt = DPL1_RPL_15W_Max;
 		u16PL1_LoLimit_Watt = DPL1_RPL_15W_Min;

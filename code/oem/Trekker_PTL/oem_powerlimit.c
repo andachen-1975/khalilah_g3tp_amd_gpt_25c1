@@ -505,6 +505,16 @@ void SetCPUPLxSetting(void)
 		}
 	}
 
+	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode)
+			|| IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
+			|| IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+			&& (!u8HOST_CS_FLAG)
+			&& (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+	   )
+	{
+		PowerLimit1TDP = (45 * 8);
+	}
+
 	u16PECI_PL1Watts = PowerLimit1TDP;
 	u16PECI_PL2Watts = PowerLimit2Max;
 	u16PECI_PL4Watts = PowerLimit4Max;
@@ -691,10 +701,10 @@ void PECI_Dynamic_Set(void)
 	u8Thermistor_Temp_HiLimit = 60;
 	u8Thermistor_Temp_LoLimit = 55;
 #else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
-	u16PL1_HiLimit_Watt = 45;
-	u16PL1_LoLimit_Watt = 25;
-	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 60;
+	u16PL1_HiLimit_Watt = DPL1_PTL_UMA_Max;
+	u16PL1_LoLimit_Watt = DPL1_PTL_UMA_Min;
+	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_PTL_UMA;
+	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_PTL_UMA;
 #endif
 }
 #ifdef SUP_PROT_NVDC
@@ -771,7 +781,7 @@ void Protect_NVDC_Detect(void)
 }
 #endif //SUP_PROT_NVDC
 
-UINT8 PECI_Dyanmic_Temp(void)
+UINT8 PECI_Dynamic_Temp(void)
 {
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return u8THERMISTOR1_TEMP;	//TM6
