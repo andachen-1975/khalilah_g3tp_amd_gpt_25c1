@@ -16,7 +16,15 @@
 //=============================================================================
 unsigned char Read_FSPI_Data(unsigned char A2,unsigned char A1,unsigned char A0)
 {
-	ECINDAR3 = 0x00;
+	if (IS_MASK_CLEAR(FLHCTRL3R,BIT(3)))
+	{
+		ECINDAR3 = 0x40;
+	}
+	else
+	{
+		ECINDAR3 = 0x00;
+	}
+ 
 	ECINDAR2 = A2;
 	ECINDAR1 = A1;
 	ECINDAR0 = A0;
