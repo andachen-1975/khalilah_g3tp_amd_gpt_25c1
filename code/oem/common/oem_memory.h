@@ -4053,7 +4053,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define	u8S3_Resume_WA1				ECMEM_U8(OEMRAM11+0xF7)
 #define	u8S3_Resume_WA2				ECMEM_U8(OEMRAM11+0xF8)
 #define u8S3_Resume_WA3				ECMEM_U8(OEMRAM11+0xF9)
-/* Free 0x11FA */
+#define u8AC_Out_Learn_Timer		ECMEM_U8(OEMRAM11+0xFA)
 #define u8SHDN_Code_Index			ECMEM_U8(OEMRAM11+0xFB) 	/* Next Shdn cause position index */
 #define	bTemp1						ECMEM_U8(OEMRAM11+0xFC)
 #define	bTemp2						ECMEM_U8(OEMRAM11+0xFD)
