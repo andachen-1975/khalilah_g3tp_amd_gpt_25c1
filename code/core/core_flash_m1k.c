@@ -188,7 +188,24 @@ void Do_SPI_Write_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
  */
 void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 {
+	if (M1K_path_dir()==DIR_SPI0)
+	{
+		FSPI_3BYTE_Mode();
+		if (((ulSPIAddress >> 24) & 0x0F)!=0x00)
+		{
+			FSPI_4BYTE_Mode();
+		}
+	}
+
 	M1K_READ(M1K_path_dir(), ulSPIAddress, (DWORD)DataPointer, 256);
+
+	if (M1K_path_dir()==DIR_SPI0)
+	{
+		if (((ulSPIAddress >> 24) & 0x0F)!=0x00)
+		{
+			FSPI_3BYTE_Mode();
+		}
+	}
 }
 
 
