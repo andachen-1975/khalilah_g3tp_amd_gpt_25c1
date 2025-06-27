@@ -693,7 +693,7 @@
 #define SUPPORT_ADP_330W			FALSE	// Platform support 330W adapter
 
 #define SATColNum					5		// The Column Number of SmartAdapterTab
-
+#define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
 //
 //-----------------------------------------------------------------------------
 // Other
