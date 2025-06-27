@@ -24,7 +24,7 @@ unsigned char Read_FSPI_Data(unsigned char A2,unsigned char A1,unsigned char A0)
 	{
 		ECINDAR3 = 0x00;
 	}
- 
+
 	ECINDAR2 = A2;
 	ECINDAR1 = A1;
 	ECINDAR0 = A0;
@@ -33,14 +33,16 @@ unsigned char Read_FSPI_Data(unsigned char A2,unsigned char A1,unsigned char A0)
 
 void FSPI_3BYTE_Mode(void)
 {
+	UINT8 dummy_data = 0;
 	CLEAR_MASK(FLHCTRL6R,FLHCTRL6R_FSPI26AMEN);    // b4@1081h = 0b [3Byte(24bit) Mode] 0b:Legacy 24-bit
-	BSRAM80=Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
+	dummy_data=Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
 }
 
 void FSPI_4BYTE_Mode(void)
 {
+	UINT8 dummy_data = 0;
 	SET_MASK(FLHCTRL6R,FLHCTRL6R_FSPI26AMEN);      // b4@1081h = 1b [4Byte(32bit) Mode]
-	BSRAM80=Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
+	dummy_data=Read_FSPI_Data(0x00, 0x00, 0x00);	   // dummy read fspi data
 }
 
 #ifndef EC_INDIRECT_FOLLOW
