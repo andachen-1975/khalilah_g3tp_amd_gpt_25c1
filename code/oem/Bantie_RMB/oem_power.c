@@ -479,7 +479,6 @@ UINT8 PF_MAINON_ON(void)
 	if (IS_MASK_CLEAR(u8KBLed_Event,CS_Leave_LED))
 	{
 		/* Normal S0 */
-#if (IO830x_SUPPORT)		// PS CHECK
 		if (Led_Data_CAPS)
 		{
 			CAPLED_ON();
@@ -507,7 +506,6 @@ UINT8 PF_MAINON_ON(void)
 			FNLK_LED_OFF();
 		}
 
-#endif
 		//		u8KBLed_Status = u8KBLed_Status_Last;
 		//		Set_KBLED_PWM();		// NEED TO CHECK 0430
 	}
