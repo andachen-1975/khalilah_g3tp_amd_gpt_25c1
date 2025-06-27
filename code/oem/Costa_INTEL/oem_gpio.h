@@ -119,11 +119,7 @@
 	* BIT1     - GPF3 Input Voltage Selection
 	* BIT0     - GPF4 Input Voltage Selection
 	*/
-	#ifdef DB_BOARD
-		#define GCR20_INIT              (0x00|GPE0VS)
-	#else
-		#define GCR20_INIT              0x00
-	#endif
+	#define GCR20_INIT              (0x00|GPE0VS)
 
 	/* General Control 21 Register (GCR21)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
@@ -175,12 +171,8 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#ifdef DB_BOARD
-		#if (PROJECT_PLATFORM == OB3_PTL)
-			#define GPBVSR_INIT				(0x00|GPB2VS)
-		#else
-			#define GPBVSR_INIT				0x00
-		#endif
+	#if (PROJECT_PLATFORM == OB3_PTL)
+		#define GPBVSR_INIT				(0x00|GPB2VS)
 	#else
 		#define GPBVSR_INIT				0x00
 	#endif
@@ -341,19 +333,11 @@
  */
 
 #define PORTB_INIT      0x10            /* PORT DATA			*/
-#ifdef DB_BOARD
-	#define GPOTB_INIT		0x04            /* PORT GPO TYPE		*/
-#else
-	#define GPOTB_INIT		0x00            /* PORT GPO TYPE		*/
-#endif
+#define GPOTB_INIT		0x04            /* PORT GPO TYPE		*/
 
 #define PORTB0_CTRL     INPUT           /* KB_BL_ET#			*/
 #define PORTB1_CTRL     INPUT           /* LID_EC#				*/
-#ifdef DB_BOARD
-	#define PORTB2_CTRL     INPUT           /* TS_RST#_EC (3.3V/OD)	*/
-#else
-	#define PORTB2_CTRL     OUTPUT          /* TS_RST#_EC			*/
-#endif
+#define PORTB2_CTRL     INPUT           /* TS_RST#_EC (3.3V/OD)	*/
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
@@ -435,28 +419,16 @@
  */
 
 #define PORTE_INIT      0x00            /* PORT DATA			*/
-#ifdef DB_BOARD
-	#define GPOTE_INIT		0x80            /* PORT GPO TYPE		*/
-#else
-	#define GPOTE_INIT		0x00            /* PORT GPO TYPE		*/
-#endif
+#define GPOTE_INIT		0x80            /* PORT GPO TYPE		*/
 
-#ifdef DB_BOARD
-	#define PORTE0_CTRL     INPUT           /* HDMI_HPD_EC# (1.8V INPUT)	*/
-#else
-	#define PORTE0_CTRL     INPUT           /* N.C.					*/
-#endif
+#define PORTE0_CTRL     INPUT           /* HDMI_HPD_EC# (1.8V INPUT)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
 #define PORTE3_CTRL     INPUT           /* 5VSTB_PG				*/
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     INPUT          	/* BAT_DISABLE_ODL		*/
-#ifdef DB_BOARD
-	#define PORTE7_CTRL     INPUT          	/* EC_TS_ON (3.3V/OD)	*/
-#else
-	#define PORTE7_CTRL     INPUT          	/* N.C.					*/
-#endif
+#define PORTE7_CTRL     INPUT          	/* EC_TS_ON (3.3V/OD)	*/
 /*-----------------------------------------------------------------------------
  * GPIO Port F Registers define
  *----------------------------------------------------------------------------*/
@@ -484,15 +456,9 @@
 #define PORTF2_CTRL     ALT             /* MBCLK  (For Battery/Charger/CPU VCore)	*/
 #define PORTF3_CTRL     ALT             /* MBDATA (For Battery/Charger/CPU VCore)	*/
 #define PORTF4_CTRL     OUTPUT          /* CAM_WP#_EC			*/
-#ifdef DB_BOARD
-	#define PORTF5_CTRL     OUTPUT         	/* RTK_VR_FW			*/
-	#define PORTF6_CTRL     OUTPUT          /* SLP_SUS_ON			*/
-	#define PORTF7_CTRL     INPUT           /* PCH_TP_INT#			*/
-#else
-	#define PORTF5_CTRL     INPUT          	/* SLP_SUS#_EC			*/
-	#define PORTF6_CTRL     INPUT           /* EC_PECI				*/
-	#define PORTF7_CTRL     OUTPUT          /* SLP_SUS_ON			*/
-#endif
+#define PORTF5_CTRL     OUTPUT         	/* RTK_VR_FW			*/
+#define PORTF6_CTRL     OUTPUT          /* SLP_SUS_ON			*/
+#define PORTF7_CTRL     INPUT           /* PCH_TP_INT#			*/
 
 /*-----------------------------------------------------------------------------
  * GPIO Port G Registers define
@@ -572,11 +538,7 @@
 #define PORTI_INIT      0x02            /* PORT DATA			*/
 #define GPOTI_INIT		0x00        	/* PORT GPO TYPE		*/
 
-#ifdef DB_BOARD
-	#define PORTI0_CTRL     ALT             /* (ADC0) TM_ADC0		*/
-#else
-	#define PORTI0_CTRL     INPUT           /* (ADC0) N.C.			*/
-#endif
+#define PORTI0_CTRL     ALT             /* (ADC0) TM_ADC0		*/
 #define PORTI1_CTRL     OUTPUT          /* (ADC1) BATT_STB_EN	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
 #define PORTI3_CTRL     ALT             /* (ADC3) BAT_I			*/
@@ -601,21 +563,13 @@
  */
 
 #define PORTJ_INIT      0x00            /* PORT DATA			*/
-#ifdef DB_BOARD
-	#define GPOTJ_INIT		0x10            /* PORT GPO TYPE		*/
-#else
-	#define GPOTJ_INIT		0x00            /* PORT GPO TYPE		*/
-#endif
+#define GPOTJ_INIT		0x10            /* PORT GPO TYPE		*/
 
 #define PORTJ0_CTRL     OUTPUT          /* EC_RTC_RST			*/
 #define PORTJ1_CTRL     OUTPUT			/* 5VSTB_RST_EC			*/
 //#define PORTJ2_CTRL   INPUT           /* V3318 (No use on 51366)	*/
 #define PORTJ3_CTRL     OUTPUT          /* 5VS5_ON				*/
-#ifdef DB_BOARD
-	#define PORTJ4_CTRL     INPUT           /* TP_DISABLE# (3.3V/OD)*/
-#else
-	#define PORTJ4_CTRL     OUTPUT          /* TP_DISABLE# (3.3V/OD)*/
-#endif
+#define PORTJ4_CTRL     INPUT           /* TP_DISABLE# (3.3V/OD)*/
 #define PORTJ5_CTRL     INPUT           /* EMU_LID				*/
 #define PORTJ6_CTRL    	ALT             /* FAN2_TACH			*/
 #define PORTJ7_CTRL     OUTPUT          /* USBPW_ON				*/
@@ -732,13 +686,8 @@
 	#define DPWROK_EC_ON()		SET_MASK(GPDRH,BIT(4))		/* DSWROK_EC HI	*/
 	#define DPWROK_EC_OFF()		CLEAR_MASK(GPDRH,BIT(4))	/* DSWROK_EC LO	*/
 
-	#ifdef DB_BOARD
-		#define SLP_SUSON_ON()		SET_MASK(GPDRF,BIT(6))		/* SLP_SUS_ON HI*/
-		#define SLP_SUSON_OFF() 	CLEAR_MASK(GPDRF,BIT(6))	/* SLP_SUS_ON LO*/
-	#else
-		#define SLP_SUSON_ON()		SET_MASK(GPDRF,BIT(7))		/* SLP_SUS_ON HI*/
-		#define SLP_SUSON_OFF()		CLEAR_MASK(GPDRF,BIT(7))	/* SLP_SUS_ON LO*/
-	#endif
+	#define SLP_SUSON_ON()		SET_MASK(GPDRF,BIT(6))		/* SLP_SUS_ON HI*/
+	#define SLP_SUSON_OFF() 	CLEAR_MASK(GPDRF,BIT(6))	/* SLP_SUS_ON LO*/
 #endif
 
 #define SSD1_PWR_ON()        	/* SSD1_PWR_ON HI	*/
@@ -877,11 +826,7 @@
 #define Barrel_disable()        /* BARREL_EN LO */
 
 #define Read_WWAN_DET()         0
-#ifdef DB_BOARD
-	#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRE,BIT(0))		/* HDMI_HPD#_PCH*/
-#else
-	#define Read_HDMI_In()          0								/* HDMI_HPD#_PCH*/
-#endif
+#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRE,BIT(0))		/* HDMI_HPD#_PCH*/
 
 #define TYPE_C_AOU_ON()			/**/
 #define TYPE_C_AOU_OFF()		/**/
@@ -1124,11 +1069,7 @@
 #if (PROJECT_PLATFORM == OB3_PTL)
 	#define Read_SLP_SUS()      0
 #else
-	#ifdef DB_BOARD
-		#define Read_SLP_SUS()  0
-	#else
-		#define Read_SLP_SUS()  IS_MASK_CLEAR(GPDRF,BIT(5)) /* SLP_SUS#_EC	*/
-	#endif
+	#define Read_SLP_SUS()  0
 #endif
 
 #define Read_EC_PCIE_WAKE()	    0

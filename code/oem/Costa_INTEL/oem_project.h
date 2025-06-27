@@ -25,8 +25,6 @@
 #define PROJECT_PLATFORM			OB3_RPL
 //#define PROJECT_PLATFORM			OB3_TWL
 
-//#define DB_BOARD
-
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
 #define ANOTHER_PLATFORM    		2
