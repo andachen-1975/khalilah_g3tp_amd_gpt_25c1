@@ -422,6 +422,7 @@
 #define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
+#define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
 /*
  * Control ACPI
  */
