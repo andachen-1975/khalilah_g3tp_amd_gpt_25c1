@@ -165,9 +165,9 @@ typedef enum
 /*
  * HP battery level setting
  */
-#define HP_Low_battery_level        12
-#define HP_Reserve_battery_level    10
-#define HP_Critical_battery_level   7
+#define HP_Low_battery_level        13
+#define HP_Reserve_battery_level    9
+#define HP_Critical_battery_level   5
 
 /*
  * setup minimun type-c adapter for charging
