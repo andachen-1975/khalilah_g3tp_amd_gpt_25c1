@@ -504,17 +504,18 @@ void SetCPUPLxSetting(void)
 			}
 		}
 	}
-/*
-	if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode)
-			|| IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
-			|| IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
-			&& (!u8HOST_CS_FLAG)
-			&& (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
-	   )
-	{
-		PowerLimit1TDP = (45 * 8);
-	}
-*/
+
+	/*
+		if (((IS_MASK_SET(u8PLATFORM_MISC,dptf_off_mode)
+				|| IS_MASK_CLEAR(u8PLATFORM_MISC,dptf_driver_en))
+				|| IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
+				&& (!u8HOST_CS_FLAG)
+				&& (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
+		   )
+		{
+			PowerLimit1TDP = (45 * 8);
+		}
+	*/
 	u16PECI_PL1Watts = PowerLimit1TDP;
 	u16PECI_PL2Watts = PowerLimit2Max;
 	u16PECI_PL4Watts = PowerLimit4Max;

@@ -56,14 +56,17 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
 	}
 
 #ifdef SUPPORT_AC_IN_LEARN
-	if(u8AC_Out_Learn_Timer > 0)
+
+	if (u8AC_Out_Learn_Timer > 0)
 	{
 		u8AC_Out_Learn_Timer --;
-		if(u8AC_Out_Learn_Timer == 0)
+
+		if (u8AC_Out_Learn_Timer == 0)
 		{
 			CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
 		}
 	}
+
 #endif
 }
 

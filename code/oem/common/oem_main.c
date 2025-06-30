@@ -259,9 +259,9 @@ void Hook_Timer5msEvent(void)
 #endif
 		/* GPU prochot control */
 		GPU_Prochot_Check();
-// #if 0 //(PLATFORM_ID == INTEL_PLATFORM)
-//		gpu_get_dx_state();						// D notify workaround
-// #endif
+		// #if 0 //(PLATFORM_ID == INTEL_PLATFORM)
+		//		gpu_get_dx_state();						// D notify workaround
+		// #endif
 	}
 
 #ifdef AMD_STT_V20
@@ -523,7 +523,7 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 #endif
 	}
 
-/* charger IC control */
+	/* charger IC control */
 	ChargerMethod();
 	DelayTask100ms();
 #if (TYPEC_PD_SUPPORT)

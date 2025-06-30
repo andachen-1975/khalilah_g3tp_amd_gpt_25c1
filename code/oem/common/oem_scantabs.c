@@ -3522,6 +3522,7 @@ void Hook_costomer_function(BYTE code_byte, BYTE event)
 			}
 		}
 	}
+
 	//OEM_IN_KERNAL
 }
 

@@ -293,7 +293,7 @@ static void rtPPM_SET_CMD_TIMEOUT(BYTE cmd)
  *    restore the saved state variables.
  * 4. Restore the Type-C port status and UCSI data pointer.
  */
- void RtkUcsiReset(void)
+void RtkUcsiReset(void)
 {
 	typec_port_status_data uECevent_Port_tmp[PPM_NUM_CONNECTORS];	// we will save typec port status even running UcsiInit
 	P_UCSI_DATA p = pPPM.pUCSI;

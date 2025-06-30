@@ -45,7 +45,7 @@
  * ADC input
  */
 #define Read_Thermistor4_Temp()		u16Fix_Avg_ADC0		/* (ADC0) TM_ADC0			*/
-//#define Read_KBBL_ID()				0					/* (ADC0) KB_BL_DET#		*/
+//#define Read_KBBL_ID()			0					/* (ADC0) KB_BL_DET#		*/
 #define Read_AD_TYPE()				0					/* (ADC1) N.C.				*/
 #define Read_AD_SELECT()			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
 #define Read_BAT_I()				u16Fix_Avg_ADC3		/* (ADC3) BAT_I				*/

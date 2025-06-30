@@ -406,6 +406,7 @@ void UcsiRunT10ms(void)
 	switch (System_Pd_type)
 	{
 #if (TYPEC_PD_TYPE & RTK_PD)
+
 	case RTK_PD :
 		break;
 #endif

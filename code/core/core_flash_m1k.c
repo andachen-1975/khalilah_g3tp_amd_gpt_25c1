@@ -191,6 +191,7 @@ void Do_SPI_Read_256Bytes(UINT8 *DataPointer, UINT32 ulSPIAddress)
 	if (M1K_path_dir()==DIR_SPI0)
 	{
 		FSPI_3BYTE_Mode();
+
 		if (((ulSPIAddress >> 24) & 0x0F)!=0x00)
 		{
 			FSPI_4BYTE_Mode();

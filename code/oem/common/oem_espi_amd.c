@@ -66,6 +66,7 @@ UINT8 ApuEspiSocInZx(void)		// [CHECKED]
 			CLEAR_MASK(u8SYSTEM_FLAG3, F_AmdInZ8);
 		}
 	}
+
 #endif
 	return soc_in_zx;
 }

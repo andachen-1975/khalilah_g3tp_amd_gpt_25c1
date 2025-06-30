@@ -590,9 +590,9 @@ void LedPwrOnDelaySyncDefaultInit(void)
  * @brief Handles the power-on delay synchronization logic for the LED driver.
  *
  * This function manages the countdown for a special LED mode delay counter.
- * When the counter reaches a predefined threshold (LED_DELAY_SYNC_T1), 
+ * When the counter reaches a predefined threshold (LED_DELAY_SYNC_T1),
  * it clears and then sets the power-on delay sync status, and resets the LED buffer.
- * When the delay counter reaches zero, it restores normal LED behavior by clearing the 
+ * When the delay counter reaches zero, it restores normal LED behavior by clearing the
  * power-on delay sync status and resetting the LED mode (invoking LedWmiModeReset).
  * Intended to be called periodically (e.g., in a main loop or timer interrupt).
  *

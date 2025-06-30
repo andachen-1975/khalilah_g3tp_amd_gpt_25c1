@@ -3152,7 +3152,6 @@ void Hook_68_PDHiResMode(void)
 	 * F10 HI_RES, wait PD FW-v2.14 or later then this fuction workable.
 	 */
 #if (TYPEC_PD_SUPPORT)
-
 	switch (System_Pd_type)
 	{
 #if (TYPEC_PD_TYPE & TI_PD)

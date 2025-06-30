@@ -837,8 +837,8 @@ void NCT7362_Initial_Data(void)
  *
  * The function communicates with the NCT7362 device over I2C using the I2CCompatibleWrite2Read function.
  *
- * @note This function assumes that the I2C_WR_BUFFER, SmLed_Ch, NCT7362_SMB_ADDR, 
- *       NCT7362_REG_GPIO_SEL2, NCT7362_REG_GPIO_SEL3, NCT7362_REG_EN_PWM1, and Test_RAM5 
+ * @note This function assumes that the I2C_WR_BUFFER, SmLed_Ch, NCT7362_SMB_ADDR,
+ *       NCT7362_REG_GPIO_SEL2, NCT7362_REG_GPIO_SEL3, NCT7362_REG_EN_PWM1, and Test_RAM5
  *       variables/macros are defined elsewhere in the codebase.
  */
 void NCT7362_Test(void)

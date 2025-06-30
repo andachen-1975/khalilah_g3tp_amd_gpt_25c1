@@ -167,7 +167,7 @@ void NXP9955B_OGH_Led_Task_Reload(void)
  * - Skips operation if the factory LED test mode is enabled.
  * - Ensures the system is in S0 state, the LED driver is initialized, the lid is open,
  *   the host communication flag is clear, and the screen is on.
- * 
+ *
  * When all conditions are met and the color mode is set to Mode0, it updates the RGB values
  * for the LEDs and sets a stop flag to prevent repeated updates until the mode changes.
  *

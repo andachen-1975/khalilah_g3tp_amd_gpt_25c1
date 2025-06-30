@@ -2598,15 +2598,15 @@ UINT8 PD_Chk4ccCmdEmpty(UINT8 Port_Num)		// NEED TO CHECK 0528
 /*
  * Data Status register (0x5F) change
  */
- /**
- * @brief Retrieves the 4CC (Four-Character Code) command return value for the specified port.
- *
- * This function is used to obtain the result of a 4CC command operation for a given port number.
- * The exact nature of the 4CC command and its return value may depend on the implementation details.
- *
- * @param Port_Num The port number for which to retrieve the 4CC command return value.
- * @return UINT8 The return value of the 4CC command for the specified port.
- */
+/**
+* @brief Retrieves the 4CC (Four-Character Code) command return value for the specified port.
+*
+* This function is used to obtain the result of a 4CC command operation for a given port number.
+* The exact nature of the 4CC command and its return value may depend on the implementation details.
+*
+* @param Port_Num The port number for which to retrieve the 4CC command return value.
+* @return UINT8 The return value of the 4CC command for the specified port.
+*/
 UINT8 PD_Get4ccCmdRet(UINT8 Port_Num)		// NEED TO CHECK 0528
 {
 	if (Port_Num >= PD_PortAll)

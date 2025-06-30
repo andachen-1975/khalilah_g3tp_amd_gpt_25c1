@@ -704,6 +704,7 @@ UINT8 PF_USB_OFF(void)
 #endif
 #endif
 	}
+
 	return 1;
 }
 
