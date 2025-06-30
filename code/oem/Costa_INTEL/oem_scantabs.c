@@ -1632,6 +1632,7 @@ void HotKey_Copilot(UINT8 event)
 		switch (event)
 		{
 		case MAKE_EVENT:
+		case REPEAT_EVENT:
 			e0_prefix_code(0x1F, event);  	/* win key */
 			simple_code(0x12, event);		/* shift key */
 			simple_code(0x57, event);		/* F23 */
