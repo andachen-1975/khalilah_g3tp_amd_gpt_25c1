@@ -188,7 +188,10 @@
 	#define REG38_EN_EXTILIM			BIT7
 	#define REG38_EN_BATT_BOOST			BIT6
 	#define REG38_VBOOST				BIT5
-	#define BQ24800_0x38_Setting		0x0000
+	#define BQ24800_0x38_Setting		BQ24800_0x38_Setting_AC
+	#define BQ24800_0x38_Setting_AC		0x2000
+	#define BQ24800_0x38_Setting_DC		0x0000
+	#define BQ24800_0x38_Setting_AC_DC	0x0000
 
 	/*
 	* BQ24800 REG 0x37 Charge Option #3
@@ -252,7 +255,8 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	#define BQ24800_0x37_Setting		0x1A40
+	//#define BQ24800_0x37_Setting		0x1A40
+	#define BQ24800_0x37_Setting		0x1A50
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0
@@ -307,7 +311,8 @@
 	#define REG3C_INOM_DEG				BIT1
 	#define REG3C_INOM_VTH				BIT0
 	//#define BQ24800_0x3C_Setting_Init	0x7254
-	#define BQ24800_0x3C_Setting_Init	0x1254
+	//#define BQ24800_0x3C_Setting_Init	0x1254
+	#define BQ24800_0x3C_Setting_Init	0x0A55
 	#define BQ24800_0x3C_Setting_45W	0x5254
 	#define BQ24800_0x3C_Setting_65W	0x5254
 	#define BQ24800_0x3C_Setting_90W	0x4A54
@@ -320,10 +325,10 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
-	#define BQ24800_0x3C_Setting_PD_45W		0x1254
-	#define BQ24800_0x3C_Setting_PD_65W		0x1254
-	#define BQ24800_0x3C_Setting_PD_90W		0x1254
-	#define BQ24800_0x3C_Setting_PD_100W	0x1254
+	#define BQ24800_0x3C_Setting_PD_45W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_65W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_90W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_100W	0x0A55
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
@@ -358,7 +363,7 @@
 	#define REG3D_PROCHOT_PROFILE_B1	BIT1
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
 	//#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
-	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_3S2P
+	#define BQ24800_0x3D_Setting_Init	0x693B
 	#define BQ24800_0x3D_Setting_4S1P	0x622B
 	#define BQ24800_0x3D_Setting_3S2P	0x492B
 	#define BQ24800_0x3D_Setting_2S1P	0x692B

@@ -700,6 +700,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 				u16SBC_InCurr = u32ACLimit_S5;
 			}
 
+			if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+			{
+				//u16SBC_InCurr = (UINT16)SBC_InputCurrent(0x1F80);
+				u16SBC_InCurr = u32ACLimit_S5;
+			}
+
 			if (u16SBC_InCurr == 0)
 			{
 				u16SBC_Input_Current = 0x0A00;
@@ -763,6 +769,26 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 
 			/*
+			 * Setting prochot option #2
+			 */
+			if (Read_ACIN() && (!Read_BAT1_In()))			// AC and BATT in
+			{
+				u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting_AC_DC;
+			}
+			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
+			{
+				u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting_AC;
+			}
+			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
+			{
+				u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting_DC;
+			}
+			else
+			{
+				u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting_DC;
+			}
+
+			/*
 			 * Hybrid Power Boost Check
 			 */
 			if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
@@ -789,7 +815,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 					{
 						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_45W;
 					}
-					else if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))	/* 65W~89W	*/
+					else if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))		/* 65W~89W	*/
 					{
 						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
 					}
