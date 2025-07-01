@@ -188,7 +188,10 @@
 	#define REG38_EN_EXTILIM			BIT7
 	#define REG38_EN_BATT_BOOST			BIT6
 	#define REG38_VBOOST				BIT5
-	#define BQ24800_0x38_Setting		0x0000
+	#define BQ24800_0x38_Setting		BQ24800_0x38_Setting_AC
+	#define BQ24800_0x38_Setting_AC		0x2000
+	#define BQ24800_0x38_Setting_DC		0x0000
+	#define BQ24800_0x38_Setting_AC_DC	0x0000
 
 	/*
 	* BQ24800 REG 0x37 Charge Option #3
@@ -252,7 +255,8 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	#define BQ24800_0x37_Setting		0x1A40
+	//#define BQ24800_0x37_Setting		0x1A40
+	#define BQ24800_0x37_Setting		0x1A50
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0
@@ -306,7 +310,9 @@
 	#define REG3C_PROCHOT_CLEAR			BIT2
 	#define REG3C_INOM_DEG				BIT1
 	#define REG3C_INOM_VTH				BIT0
-	#define BQ24800_0x3C_Setting_Init	0x7254
+	//#define BQ24800_0x3C_Setting_Init	0x7254
+	//#define BQ24800_0x3C_Setting_Init	0x1254
+	#define BQ24800_0x3C_Setting_Init	0x0A55
 	#define BQ24800_0x3C_Setting_45W	0x5254
 	#define BQ24800_0x3C_Setting_65W	0x5254
 	#define BQ24800_0x3C_Setting_90W	0x4A54
@@ -319,10 +325,10 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
-	#define BQ24800_0x3C_Setting_PD_45W		0x1254
-	#define BQ24800_0x3C_Setting_PD_65W		0x1254
-	#define BQ24800_0x3C_Setting_PD_90W		0x1254
-	#define BQ24800_0x3C_Setting_PD_100W	0x1254
+	#define BQ24800_0x3C_Setting_PD_45W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_65W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_90W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_100W	0x0A55
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
@@ -356,7 +362,8 @@
 	#define REG3D_PROCHOT_PROFILE_B2	BIT2
 	#define REG3D_PROCHOT_PROFILE_B1	BIT1
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
-	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
+	//#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
+	#define BQ24800_0x3D_Setting_Init	0x693B
 	#define BQ24800_0x3D_Setting_4S1P	0x622B
 	#define BQ24800_0x3D_Setting_3S2P	0x492B
 	#define BQ24800_0x3D_Setting_2S1P	0x692B
@@ -377,7 +384,8 @@
 	/*
 	* BQ24800 REG 0x3E Minimum System Voltage
 	*/
-	#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_3S2P
+	//#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_3S2P
+	#define BQ24800_0x3E_Setting_Init	BQ24800_0x3E_Setting_2S1P
 	#define BQ24800_0x3E_Setting_4S1P	0x2F00
 	#define BQ24800_0x3E_Setting_3S2P	0x2300
 	#define BQ24800_0x3E_Setting_2S1P	0x1700
@@ -403,98 +411,10 @@
 	#define BQ24800_0x39_Setting		0x7E00	/* 6144mA */
 	#define REG39_DC_MASK				0x7E00
 
-	/*
-	* BQ24800 REG 0x39 Discharge Current
-	*/
-	#define ISL95522_0x3D_Setting_ACS0		0x5C4C
-	#define ISL95522_0x3D_Setting_ACS5		0x5C4C
-	#define ISL95522_0x3D_Setting_DCS0		0x4C4C
-	#define ISL95522_0x3D_Setting_DCS5		0x4C0C
-	#define ISL95522_0x3D_Setting_AC_DCS0	0x584C
-	#define ISL95522_0x3D_Setting_AC_DCS5	0x584C
-
-	/*
-	* ISL95522 0x3E MinChargeVoltage
-	*/
-	#define ISL95522_0x3E_Setting		0x2300
-
-	/*
-	* ISL95522 0x47 AC Prochot
-	*/
-	#define ISL95522_0x47_Setting_45W		0x0E00
-	#define ISL95522_0x47_Setting_65W		0x1880
-	#define ISL95522_0x47_Setting_90W		0x1C80
-	#define ISL95522_0x47_Setting_Default	0x1800
-
-	/*
-	* ISL95522 0x48 DC Prochot
-	*/
-	#define ISL95522_0x48_Setting		0x1F00
-
-	/*
-	* 0x47 AC Prochot# ISL9238C
-	*/
-	#define  SC_AC45_Prochot_L   	    0x80
-	#define  SC_AC45_Prochot_H   	    0x06
-	#define  SC_AC65_Prochot_L   	    0x80
-	#define  SC_AC65_Prochot_H   	    0x09
-	#define  SC_AC90_Prochot_L   	    0x80
-	#define  SC_AC90_Prochot_H   	    0x0C
-	#define  SC_AC120_Prochot_L   	    0x80
-	#define  SC_AC120_Prochot_H   	    0x0F
-	#define  SC_AC135_Prochot_L   	    0x80
-	#define  SC_AC135_Prochot_H   	    0x13
-	#define  SC_AC150_Prochot_L   	    0x80
-	#define  SC_AC150_Prochot_H   	    0x13
-	//-----------------------------------
-	#define  SC_AC180_Prochot_L   	    0x80
-	#define  SC_AC180_Prochot_H   	    0x13
-	#define  SC_AC200_Prochot_L   	    0x80
-	#define  SC_AC200_Prochot_H   	    0x13
-	#define  SC_AC230_Prochot_L   	    0x80
-	#define  SC_AC230_Prochot_H   	    0x13
-	#define  SC_AC330_Prochot_L   	    0x80
-	#define  SC_AC330_Prochot_H   	    0x13
-
-	/* OPP */
-	//#define DEFAULT_CHARGE_AC_PROCHOT   (6912 * ( AC_CURRENT_SENSE/AC_SENSE_BASE))
-	/* G7HG */
-	#define DEFAULT_CHARGE_AC_PROCHOT   0xD80
-
-	/*
-	* 0x3B AC AC Limit2 ISL9238C
-	*/
-	#define  SC_AC45_Limit2_L   	    0x68
-	#define  SC_AC45_Limit2_H   	    0x05
-	#define  SC_AC65_Limit2_L   	    0xD0
-	#define  SC_AC65_Limit2_H   	    0x07
-	#define  SC_AC90_Limit2_L   	    0x28
-	#define  SC_AC90_Limit2_H   	    0x0A
-	#define  SC_AC120_Limit2_L   	    0x80
-	#define  SC_AC120_Limit2_H   	    0x0C
-	#define  SC_AC135_Limit2_L   	    0xA0
-	#define  SC_AC135_Limit2_H   	    0x0F
-	#define  SC_AC150_Limit2_L   	    0xA0
-	#define  SC_AC150_Limit2_H   	    0x0F
-	//------------------------------------
-	#define  SC_AC180_Limit2_L   	    0x80
-	#define  SC_AC180_Limit2_H   	    0x0C
-	#define  SC_AC200_Limit2_L   	    0xA0
-	#define  SC_AC200_Limit2_H   	    0x0F
-	#define  SC_AC230_Limit2_L   	    0xA0
-	#define  SC_AC230_Limit2_H   	    0x0F
-	#define  SC_AC330_Limit2_L   	    0xA0
-	#define  SC_AC330_Limit2_H   	    0x0F
-
-	/* OPP */
-	//#define DEFAULT_CHARGE_DC_PROCHOT   (8192 * ( DC_CURRENT_SENSE/DC_SENSE_BASE))
-	/* G7HG */
-	#define DEFAULT_CHARGE_DC_PROCHOT   0x1000
-
 	//#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 	//#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
 	#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
-	#define BOOST_INPUT_CURRENT_RATIO_G3U		9000 // 90%
+	#define BOOST_INPUT_CURRENT_RATIO_S5		9500 // 95%
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -504,42 +424,42 @@
 	#define T_FASTCHG_OVP_LIMIT         15
 	#define T_FASTCHG_UVP_LIMIT         15
 
-	#define AC_CURRENT_SENSE        10       /* The project AC current sense is 10mOhm */
-	#define DC_CURRENT_SENSE  	    10       /* The project DC current sense is 10mOhm */
-	#define CHG_CURRENT_SENSE       10      /* The Project CHG current sense is 10mOhm */
+	#define AC_CURRENT_SENSE        	10       /* The project AC current sense is 10mOhm */
+	#define DC_CURRENT_SENSE  	    	10       /* The project DC current sense is 10mOhm */
+	#define CHG_CURRENT_SENSE       	10       /* The Project CHG current sense is 10mOhm */
 
 	/*
 	* The datasheet RS1 define sense is 20mOhm
 	* Use in Input Current, AC Protect, AC Current Limit 2
 	*/
-	#define AC_SENSE_BASE           10
+	#define AC_SENSE_BASE           	10
 	/*
 	* The datasheet RS2 define sense is 10mOhm
 	* Use in Charging Current, DC Protect
 	*/
-	#define DC_SENSE_BASE           10
-	#define AC_GAIN             	20      /* for define AC GAIN */
-	#define DC_GAIN             	16      /* for define DC GAIN */
+	#define DC_SENSE_BASE           	10
+	#define AC_GAIN             		20      /* for define AC GAIN */
+	#define DC_GAIN             		16      /* for define DC GAIN */
 
-	#define VOLT_WUCHG_4S 	 		17600
-	//define VOLT_WUCHG_3S 	 		13050
-	#define VOLT_WUCHG_3S 	 		13296
-	#define VOLT_WUCHG_2S 	 		8700
-	#define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
+	#define VOLT_WUCHG_4S 	 			17600
+	//define VOLT_WUCHG_3S 	 			13050
+	#define VOLT_WUCHG_3S 	 			13296
+	#define VOLT_WUCHG_2S 	 			8700
+	#define VOLT_WUCHG_Intersil			9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
-	#define SBC_ChargeCurrent(x)	(( x * DC_CURRENT_SENSE)/DC_SENSE_BASE)
-	#define SBC_InputCurrent(x)		(( x * AC_CURRENT_SENSE)/AC_SENSE_BASE)
+	#define SBC_ChargeCurrent(x)		(( x * DC_CURRENT_SENSE)/DC_SENSE_BASE)
+	#define SBC_InputCurrent(x)			(( x * AC_CURRENT_SENSE)/AC_SENSE_BASE)
 
 	//#define CURR_WUCHG				SBC_ChargeCurrent(128)
-	#define CURR_WUCHG				SBC_ChargeCurrent(256)
-	#define CURR_O2WUCHG			SBC_ChargeCurrent(2048)
-	#define CURR_PRECHG 			SBC_ChargeCurrent(256)
-	#define CURR_PRECHG_128 		SBC_ChargeCurrent(128)
-	#define CURR_PRECHG_192 		SBC_ChargeCurrent(192)
-	#define CURR_CHG_128			SBC_ChargeCurrent(128)
-	#define CURR_CHG_256			SBC_ChargeCurrent(256)
-	#define CURR_CHG_384			SBC_ChargeCurrent(384)
-	#define CURR_MAXCHG 			8128
+	#define CURR_WUCHG					SBC_ChargeCurrent(256)
+	#define CURR_O2WUCHG				SBC_ChargeCurrent(2048)
+	#define CURR_PRECHG 				SBC_ChargeCurrent(256)
+	#define CURR_PRECHG_128 			SBC_ChargeCurrent(128)
+	#define CURR_PRECHG_192 			SBC_ChargeCurrent(192)
+	#define CURR_CHG_128				SBC_ChargeCurrent(128)
+	#define CURR_CHG_256				SBC_ChargeCurrent(256)
+	#define CURR_CHG_384				SBC_ChargeCurrent(384)
+	#define CURR_MAXCHG 				SBC_ChargeCurrent(8128)
 
 	#if (BAT_CHARGER_SUPPORT)
 		#define SMBUS_CHG_TABLE_SIZE 		20		/* Manual setting*/
