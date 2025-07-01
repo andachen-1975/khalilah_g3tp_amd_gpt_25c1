@@ -489,8 +489,6 @@ UINT8 PF_Read_SUSC(void)
  */
 UINT8 PF_MAINON_ON(void)
 {
-#if (IO830x_SUPPORT)		// PS CHECK
-
 	if (Led_Data_CAPS)
 	{
 		CAPLED_ON();
@@ -509,16 +507,7 @@ UINT8 PF_MAINON_ON(void)
 		TP_LED_ON();
 	}
 
-	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
-	{
-		FNLK_LED_ON();
-	}
-	else
-	{
-		FNLK_LED_OFF();
-	}
-
-#endif
+	FnLock_LED_Control();
 	MAINON_ON();
 	return 1;
 }

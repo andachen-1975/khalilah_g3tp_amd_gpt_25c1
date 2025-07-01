@@ -50,7 +50,7 @@
 #endif
 
 #define SEPARATE_POWER_LIMIT
-
+#define SUP_FN_MAJOR_HOTKEY
 /****************************************************************************
  *
  *

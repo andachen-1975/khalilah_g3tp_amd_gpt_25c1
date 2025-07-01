@@ -54,6 +54,7 @@ extern void Check_2C18_KBLED_Status(void);
 extern void SetLedOverrideCtrl(void);
 extern void SetKBBLOverrideCtrl(void);
 extern void ProcessShipStorageModeLED(void);
+extern void FnLock_LED_Control(void);
 extern void TurnOnAllLED(void);
 extern void TurnOffAllLED(void);
 extern void BatteryLowWakeLed(void);

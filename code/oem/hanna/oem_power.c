@@ -509,15 +509,7 @@ UINT8 PF_MAINON_ON(void)
 		TP_LED_ON();
 	}
 
-	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
-	{
-		FNLK_LED_ON();
-	}
-	else
-	{
-		FNLK_LED_OFF();
-	}
-
+	FnLock_LED_Control();
 #endif
 	MAINON_ON();
 	return 1;

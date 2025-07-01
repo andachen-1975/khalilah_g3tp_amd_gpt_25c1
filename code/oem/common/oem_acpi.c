@@ -1469,6 +1469,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
+	FnLock_LED_Control();
 }
 
 /**
@@ -2379,31 +2380,7 @@ void Hook_AA_MsUuidF34(void)
 			/* 3. Restore CAPLED status		*/
 			OEM_Write_Leds(Led_Data);
 			/* 4. setup Fn Lock LED */
-#ifdef SUP_FN_MAJOR_HOTKEY
-
-			if (IS_MASK_CLEAR(u8SYS_MISC1,action_key_en))
-			{
-				/* Action mode is disable, FN Lock is turn on */
-				FNLK_LED_ON();
-			}
-			else
-			{
-				FNLK_LED_OFF();
-			}
-
-#else
-
-			if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
-			{
-				/* Action mode is disable, FN Lock is turn on */
-				FNLK_LED_OFF();
-			}
-			else
-			{
-				FNLK_LED_ON();
-			}
-
-#endif
+			FnLock_LED_Control();
 			/* 5. setup touchpad disable led */
 			SetupTouchpadLed();
 			/* 6. add turn on panel backlight */

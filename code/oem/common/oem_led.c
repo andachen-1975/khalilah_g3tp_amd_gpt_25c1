@@ -775,6 +775,35 @@ void ProcessShipStorageModeLED(void)		// [CHECKED]
 	}
 }
 
+void FnLock_LED_Control(void)
+{
+#ifdef SUP_FN_MAJOR_HOTKEY
+
+	if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
+	{
+		/* Action mode is disable, FN Lock is turn on */
+		FNLK_LED_ON();
+	}
+	else
+	{
+		FNLK_LED_OFF();
+	}
+
+#else
+
+	if (IS_MASK_CLEAR(u8SYS_MISC1, action_key_en))
+	{
+		/* Action mode is disable, FN Lock is turn off */
+		FNLK_LED_OFF();
+	}
+	else
+	{
+		FNLK_LED_ON();
+	}
+
+#endif
+}
+
 /*
  * The function of turning on all LED
  */
@@ -808,29 +837,7 @@ void TurnOnAllLED(void)
 		TP_LED_ON();
 	}
 
-#ifdef SUP_FN_MAJOR_HOTKEY
-
-	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
-	{
-		FNLK_LED_OFF();
-	}
-	else
-	{
-		FNLK_LED_ON();
-	}
-
-#else
-
-	if (IS_MASK_SET(u8SYS_MISC1, action_key_en)) // Action mode disable, FN Lock is turn on
-	{
-		FNLK_LED_ON();
-	}
-	else
-	{
-		FNLK_LED_OFF();
-	}
-
-#endif
+	FnLock_LED_Control();
 	LED_DimmingMode_Disable();
 	PWRLED1_ON();
 #ifdef HP_CONNECTEDSTANDBY

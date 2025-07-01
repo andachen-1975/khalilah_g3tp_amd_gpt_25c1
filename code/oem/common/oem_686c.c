@@ -946,6 +946,7 @@ void PM2_Cmd_86(void)
 #ifdef AMD_STT_V20
 	u8APML_Counter = 3;
 #endif
+	FnLock_LED_Control();
 }
 
 /*

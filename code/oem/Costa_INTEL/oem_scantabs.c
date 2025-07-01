@@ -1678,13 +1678,13 @@ void HotKey_Fn_OMEN(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_LSHIFT(UINT8 event)
 {
-	if (u8BIOS_CMD == 0x5E
+	if ((u8BIOS_CMD == 0x5E)
 			|| IS_MASK_CLEAR(u8SYS_MISC1, fn_switch_auto))
 	{
 		return;
 	}
 
-	if (event==MAKE_EVENT)
+	if (event == MAKE_EVENT)
 	{
 		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 		{
@@ -1694,6 +1694,8 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 		{
 			SET_MASK(u8SYS_MISC1, action_key_en);
 		}
+
+		FnLock_LED_Control();
 	}
 }
 
