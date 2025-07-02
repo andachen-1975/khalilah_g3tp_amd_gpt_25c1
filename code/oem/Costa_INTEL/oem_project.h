@@ -22,8 +22,8 @@
 #define OB3_TWL						0x14
 
 //#define PROJECT_PLATFORM			OB3_PTL
-//#define PROJECT_PLATFORM			OB3_RPL
-#define PROJECT_PLATFORM			OB3_TWL
+#define PROJECT_PLATFORM			OB3_RPL
+//#define PROJECT_PLATFORM			OB3_TWL
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -393,7 +393,7 @@
 #define ENTER_BAT_SHIP_MODE			1
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
 #define HP_LID_BAT_STORAGE_MODE		FALSE
-#define HP_BAT_SHIP_MODE_25C2		FALSE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
+#define HP_BAT_SHIP_MODE_25C2		TRUE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
 #define HP_NEW_ACIN_FLOW			TRUE
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
 #define HP_TWO_STEPS_RESET_TIMER	FALSE
