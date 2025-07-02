@@ -29,8 +29,8 @@
 
 
 #define NUM_FAN_FAIL_CHECK 			15
-#define K_FAN1_MAX_SPEED			48
-#define K_FAN2_MAX_SPEED			51
+#define K_FAN1_MAX_SPEED			54
+#define K_FAN2_MAX_SPEED			54
 
 #define K_FAN1_BIOS_FLASH_SPEED		42
 #define K_FAN2_BIOS_FLASH_SPEED		44
@@ -49,21 +49,38 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 //              Fan table 1
 //===========================================================================
 
-const thermal ThermalTable1_KR_GN21[] =
+const thermal ThermalTable1_0B3_1Fan[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  42,   0,  42,   0,  25,   0  }, // Level 0
+	{   0,  99,  42,   0,  43,   0,  30,   0  }, // Level 0
 	{   0,  99,  46,  38,  46,  38,  30,   0  }, // Level 1
-	{   0,  99,  48,  40,  48,  40,  33,   0  }, // Level 2
-	{   0,  99,  50,  44,  50,  44,  35,   0  }, // Level 3
-	{  65,  58,  52,  47,  52,  47,  38,   0  }, // Level 4
-	{  75,  63,  67,  49,  61,  49,  42,   0  }, // Level 5
-	{ 127,  72, 127,  56, 127,  56,  47,   0  }, // Level 6
-	{ 127,  72, 127,  56, 127,  56,  47,   0  }, // Level 7
-	{ 127,  72, 127,  56, 127,  56,  47,   0  }, // Level 8
-	{ 127,  72, 127,  56, 127,  56,  47,   0  }, // Level 9
-	{ 127,  72, 127,  56, 127,  56,  47,   0  }, // Level 10
-	{   0,   0,   0,   0,   0,   0,   0,   0  }, // Level 11
+	{   0,  99,  48,  40,  48,  44,  32,   0  }, // Level 2
+	{   0,  99,  50,  44,  50,  46,  34,   0  }, // Level 3
+	{  65,  61,  52,  47,  52,  48,  38,   0  }, // Level 4
+	{  70,  63,  67,  49,  54,  50,  42,   0  }, // Level 5
+	{  72,  68, 127,  56,  59,  52,  46,   0  }, // Level 6
+	{  90,  70, 127,  56,  70,  56,  50,   0  }, // Level 7
+	{ 127,  85, 127,  56, 127,  63,  54,   0  }, // Level 8
+	{ 127,  85, 127,  56, 127,  63,  47,   0  }, // Level 9
+	{ 127,  85, 127,  56, 127,  63,  47,   0  }, // Level 10
+	{ 127,  85, 127,  56, 127,  63,  47,   0  }, // Level 11
+};
+
+const thermal ThermalTable1_0B3_2Fan[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  42,   0,  43,   0,  30,   30 }, // Level 0
+	{   0,  99,  46,  38,  46,  38,  30,   30 }, // Level 1
+	{   0,  99,  48,  40,  48,  44,  32,   34 }, // Level 2
+	{   0,  99,  50,  44,  50,  46,  34,   36 }, // Level 3
+	{  65,  61,  52,  47,  52,  48,  38,   40 }, // Level 4
+	{  70,  63,  67,  49,  54,  50,  42,   44 }, // Level 5
+	{  72,  68, 127,  56,  59,  52,  46,   48 }, // Level 6
+	{  90,  70, 127,  56,  70,  56,  50,   52 }, // Level 7
+	{ 127,  85, 127,  56, 127,  63,  54,   54 }, // Level 8
+	{ 127,  85, 127,  56, 127,  63,  54,   54 }, // Level 9
+	{ 127,  85, 127,  56, 127,  63,  54,   54 }, // Level 10
+	{ 127,  85, 127,  56, 127,  63,  54,   54 }, // Level 11
 };
 
 const thermal ThermalTable1_FullSpeed[] =
@@ -345,7 +362,7 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 	/*
 	 * Determine the fan level according to the CPU & thermistor temperature
 	 */
-	if (fan_level_t < ((sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)) - 1))
+	if (fan_level_t < ((sizeof(ThermalTable1_0B3_1Fan)/sizeof(thermal)) - 1))
 	{
 		/*
 		 * check if both CPU Temperature & thermistor1 temperature reach
@@ -790,59 +807,79 @@ void InitThermalTable1(void)
 	{
 		switch (u8Board_Id)
 		{
-		default:
-			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
-			/* if UMA sku please set 0!! */
-			u8Thm_Dx_Threshold_H = 0;
-			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4;
-			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
-			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
-			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
-			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+		case APU_GRG_TI_PD_UMA_100W:
+			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
+			break;
 
-			while (index<(sizeof(ThermalTable1_KR_GN21)/sizeof(thermal)))
+		default:
+			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
+			break;
+		}
+
+		u8Fan1_ExcepLv = 0;
+		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;			/*	set Fan 1 Max RPM = 44 * 100 = 4400 */
+		/* if UMA sku please set 0!! */
+		u8Thm_Dx_Threshold_H = 0;
+		u8Thm_Dx_Threshold_L = 0;
+		u8Local_Hot_Temp = TLOCAL_HOT_S4;
+		u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4;
+		/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+		u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
+		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
+		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+
+		while (index<(sizeof(ThermalTable1_0B3_1Fan)/sizeof(thermal)))
+		{
+			if (IS_SUPPORT_FAN2())
 			{
-				*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
-				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_0B3_2Fan[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_0B3_2Fan[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 				if (u8Thermal_Id == Use_IR_Sensor)
 				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_IR_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_IR_Off;
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_0B3_2Fan[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_0B3_2Fan[index].CFan_IR_Off;
 				}
 				else
 #endif
 				{
-					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_KR_GN21[index].CFan_NTC_On;
-					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_KR_GN21[index].CFan_NTC_Off;
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_0B3_2Fan[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_0B3_2Fan[index].CFan_NTC_Off;
 				}
 
-				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_KR_GN21[index].CFan1_Tar_RPM;
-				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_KR_GN21[index].CFan2_Tar_RPM;
-				index++;
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_0B3_2Fan[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_0B3_2Fan[index].CFan2_Tar_RPM;
 			}
-
-			switch (u8Board_Id)
+			else
 			{
-			case APU_RMB_RTK_PD_UMA_100W:
-				SET_MASK(u8PLATFORM_MISC, dual_fan_active);
-				break;
+				*asthermalVarsTable01[index].Fan_On=ThermalTable1_0B3_1Fan[index].CFan_On;
+				*asthermalVarsTable01[index].Fan_Off=ThermalTable1_0B3_1Fan[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
 
-			default:
-				CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
-				break;
+				if (u8Thermal_Id == Use_IR_Sensor)
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_0B3_1Fan[index].CFan_IR_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_0B3_1Fan[index].CFan_IR_Off;
+				}
+				else
+#endif
+				{
+					*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_0B3_1Fan[index].CFan_NTC_On;
+					*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_0B3_1Fan[index].CFan_NTC_Off;
+				}
+
+				*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_0B3_1Fan[index].CFan1_Tar_RPM;
+				*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_0B3_1Fan[index].CFan2_Tar_RPM;
 			}
 
-			break;
+			index++;
 		}
 	}
 }
+
 
 /*
  * Init. thermal table 2
