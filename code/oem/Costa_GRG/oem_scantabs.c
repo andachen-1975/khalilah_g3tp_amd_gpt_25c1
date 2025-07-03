@@ -1163,7 +1163,14 @@ void HotKey_Fn_F1(UINT8 event)
 void HotKey_Fn_F2(UINT8 event)
 {
 	/* Emoji key */
-	EmojiKey(event);
+	if (IS_MASK_SET(u8BAT1_MISC3, scu_mode))
+	{
+		return;
+	}
+	else
+	{
+		EmojiKey(event);
+	}
 }
 
 //----------------------------------------------------------------------------
@@ -1245,7 +1252,14 @@ void HotKey_Fn_F11(UINT8 event)
 void HotKey_Fn_F12(UINT8 event)
 {
 	/* Screen shot */
-	PrtScCut(event);
+	if (IS_MASK_SET(u8BAT1_MISC3, scu_mode))
+	{
+		return;
+	}
+	else
+	{
+		PrtScCut(event);
+	}
 }
 
 //----------------------------------------------------------------------------
