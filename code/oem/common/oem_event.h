@@ -33,7 +33,7 @@
 
 #if ((HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC))
 	#ifdef SUP_26C1_SHUTDOWN_MODE
-		#define T_PSWOFF             		1000    // (timebase: 10 Ms) EC 10 sec override turn off system power
+		#define T_PSWOFF             		1050    // (timebase: 10 Ms) EC 10 sec override turn off system power
 	#else
 		#define T_PSWOFF             		450    	// (timebase: 10 Ms) EC 4.5 sec override turn off system power
 	#endif
