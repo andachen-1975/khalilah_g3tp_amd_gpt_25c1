@@ -1196,8 +1196,8 @@ void ApuSetPowerState(UINT8 pwr_state)
 		break;
 
 	case ps_balance :
-		u8SYS_DPLX = 1;
-		u8SYS_DPLX_MIN = 1;
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
