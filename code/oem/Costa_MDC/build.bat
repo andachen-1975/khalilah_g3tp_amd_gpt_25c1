@@ -104,7 +104,7 @@ fu /OW temp.bin RTQ.bin temp.bin 0x3D000
 
 
 :: add for tifu , need mapping to ld file
-copy .\rom\ti\20240910_UART_AMD_66993_Omen_0013.09.01.0001.0c.1d.01.E3_GUI_1p01_2kByte.bin TI_2KB.bin
+copy .\rom\ti\20250704_AMD FT6_66994_Omin3 25C2_MFDPx2_0013_10_08_0000_00.0d.01.e3_HP GUI_1p41_tfu bundle_2k.bin TI_2KB.bin
 fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000
 :: add for tifu
 

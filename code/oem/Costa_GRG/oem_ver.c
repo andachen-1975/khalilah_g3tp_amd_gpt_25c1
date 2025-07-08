@@ -71,23 +71,6 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "0901TA";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OPP_0B3_MDC)
-	/* ------------------------------------------------------------------------
-	* Quanta internal information
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEK";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
-	/* ------------------------------------------------------------------------
-	* Customer informations
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_MDC_26C1";
-	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "10001M";
-	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "100000";
-	#endif
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
 
 void LoadECVerToRam(void)

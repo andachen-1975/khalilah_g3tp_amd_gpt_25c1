@@ -37,41 +37,7 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OPP_0B3_GRG)
-	/* ------------------------------------------------------------------------
-	* Quanta internal information
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEN";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/09";
-	/* ------------------------------------------------------------------------
-	* Customer informations
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_GRG_26C1";
-	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08001M";
-	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "080000";
-	#endif
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OPP_0B3_HPT)
-	/* ------------------------------------------------------------------------
-	* Quanta internal information
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEL_0PEM";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/13";
-	/* ------------------------------------------------------------------------
-	* Customer informations
-	*------------------------------------------------------------------------*/
-	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_HPT_26C1";
-	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "09001M";
-	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "0901TA";
-	#endif
-	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#elif (PROJECT_PLATFORM == OPP_0B3_MDC)
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
