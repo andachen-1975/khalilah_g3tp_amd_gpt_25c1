@@ -1113,6 +1113,10 @@ void service_CsSpecial1000ms()
 	Thermistor2_ADC();
 	/* read thermistor3 temp */
 	Thermistor3_ADC();
+#ifdef THERMISTOR4_SUPPORT
+	/* read thermistor4 temp */
+	Thermistor4_ADC();
+#endif
 #endif
 #endif
 
