@@ -28,6 +28,7 @@
 #define OMEN_G3TS					0x89	/* AMD Gorgon Point G3TS */
 #define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
 
+
 #define PROJECT_PLATFORM			OPP_0B3_RMB	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
@@ -254,8 +255,12 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
-	// #define AMD_FW18_WA
-	// #define APU_Z8_SUPPORT
+	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
+		#define AMD_FW18_WA
+	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
+	#if (PROJECT_PLATFORM == OPP_0B3_GRG)
+		#define APU_Z8_SUPPORT
+	#endif /*PROJECT_PLATFORM == OPP_0B3_GRG*/
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
@@ -367,11 +372,11 @@
 	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
 	#define HP_4ZONE_OGH_RGB_PATCH			TRUE
 	#define HP_4ZONE_DIAG_WAVE_TEST 		TRUE
-	#define HP_25C2_RGB_KB_OOBE_ANIMATION	FALSE
+	#define HP_25C2_RGB_KB_OOBE_ANIMATION 	FALSE
 #else
 	#define HP_4ZONE_PWRON_ANIMATION		FALSE
 	#define HP_4ZONE_OGH_RGB_PATCH			FALSE
-	#define HP_4ZONE_DIAG_WAVE_TEST			FALSE
+	#define HP_4ZONE_DIAG_WAVE_TEST 		FALSE
 	#define HP_25C2_RGB_KB_OOBE_ANIMATION 	FALSE
 #endif
 
@@ -419,7 +424,6 @@
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 #define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
-
 /*
  * Control ACPI
  */
@@ -697,6 +701,8 @@
 
 #define SATColNum					5		// The Column Number of SmartAdapterTab
 #define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
+#define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
+
 //
 //-----------------------------------------------------------------------------
 // Other
@@ -717,7 +723,7 @@
 #define THERMISTOR2_SUPPORT				TRUE	/* True : Get TM5 temperature */
 #define THERMISTOR3_SUPPORT				TRUE	/* True : Get TM4 temperature */
 #if (THERMISTOR3_SUPPORT)
-		#define AMD_STT_V20_TM4					/* Define : Enable TM4 to STT temperature */
+	#define AMD_STT_V20_TM4					/* Define : Enable TM4 to STT temperature */
 #endif
 #define THERMISTOR4_SUPPORT						/* Define : Get TM0 temperature */
 #define EC_ADAPTER_RECHECK      		TRUE    //
@@ -809,15 +815,16 @@
 
 #if (PMIC_FW_UPDATE_MPS_CPU)
 	/* default is MSP_2900 */
-	//	#define PMIC_MPS_2825					/* define for MPS_2825 */
+	#define PMIC_MPS_2825				/* define for MPS_2825 */
 #endif
 
 #if (PMIC_FW_UPDATE_RICHTEK)
-	#define CONFIG_RICHTEK_DEFAULT			FALSE
-	#define CONFIG_RICHTEK_RT3700			FALSE
-	#define CONFIG_RICHTEK_RT3645			FALSE
-	#define CONFIG_RICHTEK_RT3674			TRUE
+	#define CONFIG_RICHTEK_DEFAULT		FALSE
+	#define CONFIG_RICHTEK_RT3700		FALSE
+	#define CONFIG_RICHTEK_RT3645		FALSE
+	#define CONFIG_RICHTEK_RT3674		TRUE
 #endif
+
 //-----------------------------------------------------------------------------
 // OEM Debug selection
 // Note : All default should be disable

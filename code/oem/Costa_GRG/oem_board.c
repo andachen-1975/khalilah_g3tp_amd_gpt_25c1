@@ -204,3 +204,23 @@ void HookSetBatOCPLimit(void)
 		u16BAT1_OCP_LoLimit = DC8810_R;
 	}
 }
+
+#ifdef PLATFORM_OCP_SUPPORT
+void HookPlatformOCPLimit(void)
+{
+	switch (u8BAT1_Cell)
+	{
+	case 2 : /* 68 WHR battery*/
+		if (u8SUITABLE_ADAPTER_ID == System_45W)
+		{
+			u8SUITABLE_ADAPTER_ID = System_65W;
+			SetPDAdpOcpMode();
+		}
+		break;
+
+	case 3 : /* 41 WHR battery*/
+	default :
+		break;
+	}
+}
+#endif
