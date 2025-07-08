@@ -15,7 +15,9 @@
 
 
 #ifdef SEPARATE_POWER_LIMIT
-/*	RPL-H UMA 45W	*/
+/*
+ * RPL-H UMA 45W
+ */
 const UINT8 DPL1_RPL_45WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
@@ -50,7 +52,7 @@ const UINT8 DPL2_RPL_45WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	82,  75,  60,  45,  30,  20,  10,
+	73,  64,  55,  46,  35,  20,  10,
 };
 const UINT8 DPL4_RPL_45WCPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -82,7 +84,9 @@ const UINT8 DPL4_RPL_45WCPU_DC_TABLE[] =
 	75,  65,  55,  45,  35,  20,  10,
 };
 
-/*	RPL-U UMA 15W	*/
+/*
+ * RPL-U UMA 15W
+ */
 const UINT8 DPL1_RPL_15WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
@@ -149,13 +153,15 @@ const UINT8 DPL4_RPL_15WCPU_DC_TABLE[] =
 	70,  60,  50,  40,  30,  20,  10,
 };
 
-/*	TWL-N UMA 15W	*/
+/*
+ * TWL-N UMA 15W
+ */
 const UINT8 DPL1_TWL_15WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,   9,
+	25,  22,  19,  16,  13,  10,   9,
 };
 const UINT8 DPL2_TWL_15WCPU_Hybrid_ON_AC_TABLE[] =
 {
@@ -169,7 +175,7 @@ const UINT8 DPL4_TWL_15WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	70,  60,  51,  43,  37,  31,  20,
+	83,  71,  60,  51,  43,  37,  20,
 };
 
 const UINT8 DPL1_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
@@ -177,14 +183,14 @@ const UINT8 DPL1_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,   9,
+	25,  22,  19,  16,  13,  10,   9,
 };
 const UINT8 DPL2_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	32,  27,  23,  20,  17,  14,  10,
+	35,  30,  25,  21,  18,  16,  10,
 };
 const UINT8 DPL4_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -199,44 +205,46 @@ const UINT8 DPL1_TWL_15WCPU_DC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	21,  19,  17,  15,  12,  10,   8,
+	15,  14,  13,  12,  11,  10,   9,
 };
 const UINT8 DPL2_TWL_15WCPU_DC_TABLE[] =
 {
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	30,  30,  30,  30,  24,  19,  10,
+	35,  30,  25,  21,  18,  16,  10,
 };
 const UINT8 DPL4_TWL_15WCPU_DC_TABLE[] =
 {
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	55,  55,  55,  55,  41,  31,  20,
+	50,  43,  36,  31,  26,  22,  20,
 };
 
-/*	TWL-N UMA 9W	*/
+/*
+ * TWL-N UMA 9W
+ */
 const UINT8 DPL1_TWL_9WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	9,   8,   7,   6,   5,   4,   3,
+	15,  14,  13,  12,  11,  10,   9,
 };
 const UINT8 DPL2_TWL_9WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	25,  21,  18,  15,  13,  11,   9,
+	25,  22,  19,  16,  14,  12,  10,
 };
 const UINT8 DPL4_TWL_9WCPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	70,  60,  51,  43,  37,  31,  25,
+	78,  66,  56,  48,  41,  35,  25,
 };
 
 const UINT8 DPL1_TWL_9WCPU_Hybrid_OFF_AC_TABLE[] =
@@ -244,14 +252,14 @@ const UINT8 DPL1_TWL_9WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	9,   8,   7,   6,   5,   4,   3,
+	15,  14,  13,  12,  11,  10,   9,
 };
 const UINT8 DPL2_TWL_9WCPU_Hybrid_OFF_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	25,  21,  18,  15,  13,  11,   9,
+	25,  21,  18,  16,  14,  12,  10,
 };
 const UINT8 DPL4_TWL_9WCPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -266,21 +274,90 @@ const UINT8 DPL1_TWL_9WCPU_DC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	21,  19,  17,  15,  12,  10,   8,
+	9,   8,   7,   6,   5,   4,   3,
 };
 const UINT8 DPL2_TWL_9WCPU_DC_TABLE[] =
 {
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	30,  30,  30,  30,  24,  19,  10,
+	25,  21,  18,  15,  13,  11,   8,
 };
 const UINT8 DPL4_TWL_9WCPU_DC_TABLE[] =
 {
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	55,  55,  55,  55,  41,  31,  20,
+	50,  43,  36,  31,  26,  22,  20,
+};
+
+/*
+ * PTL UMA 15W
+ */
+const UINT8 DPL1_PTL_15WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	25,  23,  20,  17,  14,  12,  10,
+};
+const UINT8 DPL2_PTL_15WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	55,  45,  35,  25,  20,  15,  10,
+};
+const UINT8 DPL4_PTL_15WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	140,120, 100,  70,  40,  20,  10,
+};
+
+const UINT8 DPL1_PTL_15WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	25,  23,  20,  17,  14,  12,  10,
+};
+const UINT8 DPL2_PTL_15WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	48,  40,  35,  25,  20,  15,  10,
+};
+const UINT8 DPL4_PTL_15WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	72,  60,  50,  40,  30,  20,  10,
+};
+
+const UINT8 DPL1_PTL_15WCPU_DC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	25,  23,  20,  17,  14,  12,  10,
+};
+const UINT8 DPL2_PTL_15WCPU_DC_TABLE[] =
+{
+	/*
+	00	 01   02   03	04	 05   06
+	*/
+	45,  40,  35,  25,  20,  15,  10,
+};
+const UINT8 DPL4_PTL_15WCPU_DC_TABLE[] =
+{
+	/*
+	00	 01   02   03	04	 05   06
+	*/
+	75,  65,  55,  45,  30,  20,  10,
 };
 
 #if 0
@@ -340,6 +417,13 @@ void TDP_DefaultSetting(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -358,8 +442,8 @@ void TDP_DefaultSetting(void)
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (9 * 8);
-				PowerLimit4Max = (9 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
@@ -375,6 +459,13 @@ void TDP_DefaultSetting(void)
 			/* AC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -392,16 +483,16 @@ void TDP_DefaultSetting(void)
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (9 * 8);
-				PowerLimit4Max = (9 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 			}
 		}
@@ -413,6 +504,13 @@ void TDP_DefaultSetting(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_PTL_15WCPU_DC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_PTL_15WCPU_DC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_PTL_15WCPU_DC_TABLE[0] * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -448,6 +546,13 @@ void TDP_DefaultSetting(void)
 			/* AC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_PTL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_PTL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_PTL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -503,6 +608,13 @@ void Set_PLx_OCP_Buff(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -521,8 +633,8 @@ void Set_PLx_OCP_Buff(void)
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
@@ -538,6 +650,13 @@ void Set_PLx_OCP_Buff(void)
 			/* AC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -555,16 +674,16 @@ void Set_PLx_OCP_Buff(void)
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
 			}
 		}
@@ -576,6 +695,13 @@ void Set_PLx_OCP_Buff(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_PTL_15WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_PTL_15WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_PTL_15WCPU_DC_TABLE[u8DPLX] * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -613,6 +739,13 @@ void Set_PLx_OCP_Buff(void)
 			{
 				switch (u8Board_Id)
 				{
+				case PTL_H_15W_TI_UMA:
+				case PTL_H_15W_RTK_UMA:
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					break;
+
 				case RPL_U_15W_TI_UMA:
 				case RPL_U_15W_RTK_UMA:
 				default:
@@ -647,6 +780,13 @@ void Set_PLx_OCP_Buff(void)
 			{
 				switch (u8Board_Id)
 				{
+				case PTL_H_15W_TI_UMA:
+				case PTL_H_15W_RTK_UMA:
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_PTL_15WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_PTL_15WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_PTL_15WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					break;
+
 				case RPL_U_15W_TI_UMA:
 				case RPL_U_15W_RTK_UMA:
 				default:
@@ -693,6 +833,13 @@ void SetCPUPLxSetting(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -711,8 +858,8 @@ void SetCPUPLxSetting(void)
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (9 * 8);
-				PowerLimit4Max = (9 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
@@ -728,6 +875,13 @@ void SetCPUPLxSetting(void)
 			/* AC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -745,16 +899,16 @@ void SetCPUPLxSetting(void)
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (9 * 8);
-				PowerLimit4Max = (9 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 			}
 		}
@@ -766,6 +920,13 @@ void SetCPUPLxSetting(void)
 			/* DC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_PTL_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_PTL_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_PTL_15WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
@@ -801,6 +962,13 @@ void SetCPUPLxSetting(void)
 			/* AC Mode */
 			switch (u8Board_Id)
 			{
+			case PTL_H_15W_TI_UMA:
+			case PTL_H_15W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_PTL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				break;
+
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:

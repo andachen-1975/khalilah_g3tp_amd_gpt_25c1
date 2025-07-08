@@ -51,11 +51,11 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC3648_Peak         	67
+#define DC3648_Peak         	84
 #define DC3648              	58
 #define DC3648_R            	52
 
-#define DC8810_Peak         	134
+#define DC8810_Peak         	156
 #define DC8810              	126
 #define DC8810_R            	120
 
