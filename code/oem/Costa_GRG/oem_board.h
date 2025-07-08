@@ -40,72 +40,12 @@ typedef enum
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
  */
-#define DC3648_Peak         	67
+#define DC3648_Peak         	84
 #define DC3648              	58
 #define DC3648_R            	52
-#define DC8810_Peak         	134
+#define DC8810_Peak         	156
 #define DC8810              	126
 #define DC8810_R            	120
-#define DC3648_DIS_Peak     	169
-#define DC3648_DIS          	137
-#define DC3648_DIS_R        	131
-#define DC5100_NM1_Peak     	116
-#define DC5100_NM1          	110
-#define DC5100_NM1_R        	106
-#define DC2550_NM1_Peak     	62
-#define DC2550_NM1          	60
-#define DC2550_NM1_R        	(DC2550_NM1-BatOCP_ReleaseConstant)
-#define DC2800_Peak         	62
-#define DC2800              	64
-#define DC2800_R            	(DC2800-BatOCP_ReleaseConstant)
-#define DC2900_Peak         	74
-#define DC2900              	67
-#define DC2900_R            	(DC2900-BatOCP_ReleaseConstant)
-#define DC3635_Peak         	38
-#define DC3635              	31
-#define DC3635_R            	(DC3635-6)
-#define DC3620_Peak         	38
-#define DC3620              	31
-#define DC3620_R            	(DC3620-6)
-#define DC3615_Peak         	38
-#define DC3615              	31
-#define DC3615_R            	(DC3615-6)
-#define DC4400_Peak         	85      //
-#define DC4400              	77      //
-#define DC4400_R            	(DC4400-BatOCP_ReleaseConstant)
-#define DC5100_Peak         	119
-#define DC5100              	109
-#define DC5100_R            	(DC5100-BatOCP_ReleaseConstant)
-#define DC5600_Peak         	131
-#define DC5600              	119
-#define DC5600_R            	(DC5600-BatOCP_ReleaseConstant)
-#define DC8400_Peak        		103
-#define DC8400              	131
-#define DC8400_R            	119
-#define Y0MDC5680_Peak      	85
-#define Y0MDC5680           	79
-#define Y0MDC5680_R         	(Y0MDC5680-BatOCP_ReleaseConstant)
-#define DC6860_Peak         	55
-#define DC6860              	47
-#define DC6860_R            	(DC6860-BatOCP_ReleaseConstant)
-#define DC7280_Peak         	68
-#define DC7280              	56
-#define DC7280_R            	(DC7280-BatOCP_ReleaseConstant)
-#define DC3750_Peak         	46
-#define DC3750              	32
-#define DC3750_R            	(DC3750-BatOCP_ReleaseConstant)
-#define DC3454_Peak         	56
-#define DC3454              	41
-#define DC3454_R            	(DC3454-BatOCP_ReleaseConstant)
-#define DC3990_Peak         	74
-#define DC3990              	48
-#define DC3990_R            	(DC3990-BatOCP_ReleaseConstant)
-#define DC5040_Peak         	164
-#define DC5040              	103
-#define DC5040_R            	(DC5040-BatOCP_ReleaseConstant)
-#define DC4960_Peak         	68
-#define DC4960              	61
-#define DC4960_R            	(DC4960-BatOCP_ReleaseConstant)
 
 /*
  * Fan Always on RPM

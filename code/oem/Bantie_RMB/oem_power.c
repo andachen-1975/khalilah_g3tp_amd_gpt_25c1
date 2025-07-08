@@ -467,6 +467,43 @@ UINT8 PF_MainOnGPIO(void)
 }
 
 /**
+ * @brief Powers on SSD devices during S3 to S0 transition for AMD platforms.
+ *
+ * This function is intended to be called when the system transitions from S3 (suspend to RAM)
+ * to S0 (working state). For AMD platforms, it checks if each SSD device (SSD1 and SSD2)
+ * is not in D3 Cold state (deepest power saving state) by examining the corresponding flags.
+ * If a device is not in D3 Cold, it powers on the SSD by calling the appropriate function.
+ *
+ * The function is only compiled for AMD platforms as determined by the PLATFORM_ID macro.
+ *
+ * @note SSD power control and NVMe training are managed by BIOS and ACPI Source Language (ASL).
+ */
+UINT8 PF_SSD_ON_S3(void)
+{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	/*
+	 * The AMD NVME D3 Cold control method
+	 * SSD power turn on by BIOS and NVME training in ASL
+	 */
+	if (u8System_Pwr_State == SYSTEM_S3_S0)
+	{
+		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD1_D3Cold_en))
+		{
+			SSD1_PWR_ON();
+		}
+
+		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD2_D3Cold_en))
+		{
+			SSD2_PWR_ON();
+		}
+	}
+
+#endif
+	return 1;
+}
+
+/**
  * @brief Turns on the MAINON power and returns status.
  *
  * This function calls the MAINON_ON() macro or function to enable the MAINON power rail.
@@ -528,30 +565,6 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-UINT8 PF_SSD_ON_S3(void)
-{
-#if (PLATFORM_ID == AMD_PLATFORM)
-
-	/*
-	 * The AMD NVME D3 Cold control method
-	 * SSD power turn on by BIOS and NVME training in ASL
-	 */
-	if (u8System_Pwr_State == SYSTEM_S3_S0)
-	{
-		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD1_D3Cold_en))
-		{
-			SSD1_PWR_ON();
-		}
-
-		if (IS_MASK_CLEAR(u8DEVICE_FLAG2,SSD2_D3Cold_en))
-		{
-			SSD2_PWR_ON();
-		}
-	}
-
-#endif
-	return 1;
-}
 
 UINT8 PF_SSD_ON(void)
 {
@@ -1412,14 +1425,20 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
-	{ PF_SSD_ON,				10,		0,	},
 	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
+	{ PF_SSD_ON,				10,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	1,      0,  },
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_Read_HWPG,            	20,     1,  },	/* All power ready */
+	{ ReadThmSensorID,          90,     0,  },
+	{ PF_VRON_ON,             	150,   	0,  },	/* Turn on Core power */
+#else
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
+#endif
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
 	{ PF_ECPWROK_ON,           	15,     0,  },	/* EC power ready to PCIe reset */
@@ -1436,7 +1455,11 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_ECPWROK_OFF,   	   	40,      0,  },	/* assert EC Power OK */
+#else
 	{ PF_ECPWROK_OFF,   	   	5,      0,  },	/* assert EC Power OK */
+#endif
 	{ PF_MainOffGPIO,           0,      0,  },
 	//	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power , move to PF_MAINON_OFF  */
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
@@ -1469,12 +1492,13 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	 * The AMD NVME D3 Hot control method
 	 * SSD power turn on by EC
 	 */
-	{ PF_SSD_ON,				5,		0,	},
 	{ PF_MAINON_ON, 			1,		0,	},
+	{ PF_SSD_ON,				5,		0,	},
 	{ S0_Dev_Pwr_On,            5,     0,  },
 #else
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
+	{ PF_SSD_ON_S3,				0,		0,	},
 #endif
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
 	{ PF_KBC_RST_OFF,			0,		0,	},
@@ -1482,7 +1506,11 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 #ifdef AMD_MODERN_STANDBY_S3
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_VRON_ON,				80, 	0,	},
+#else
 	{ PF_VRON_ON,				55, 	0,	},
+#endif
 #else
 	{ PF_VRON_ON,				60, 	0,	},
 #endif
@@ -1505,14 +1533,18 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 {
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_ECPWROK_OFF, 	    	20,		0,  },
+#else
 	{ PF_ECPWROK_OFF, 	    	5,		0,  },
+#endif
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
 	{ PF_LANPOWER_OFF,			0,		0,	},
 	{ PF_USB_OFF,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
 	{ PF_MainOffGPIO,           0,      0,  },
 	//	{ PF_VRON_OFF,				0,		0, 	},	/* move to PF_MAINON_OFF_S3 */
-	{ PF_MAINON_OFF_S3,    		5,     0,  	},
+	{ PF_MAINON_OFF_S3,    		5,      0,  },
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
 	{ PF_KBC_RST_ON, 	    	0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel

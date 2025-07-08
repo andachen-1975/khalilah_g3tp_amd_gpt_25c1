@@ -49,9 +49,9 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_GRG_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9500T5";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "080000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OPP_0B3_HPT)
@@ -66,9 +66,9 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_HPT_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "09001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "940000";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "090200";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OPP_0B3_MDC)
@@ -76,16 +76,16 @@
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "MDC";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEK";
 	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_MDC_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "99001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "10001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9900T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "100000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

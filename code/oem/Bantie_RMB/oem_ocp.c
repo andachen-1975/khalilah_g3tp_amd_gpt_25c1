@@ -118,71 +118,67 @@ void SetPDAdpOcpMode(void)
 				switch (u8SMART_ADAPTER_ID & 0xF0)
 				{
 				case (System_45W << 4):
-					if (u16PD_SysWatt >= (65*2))
+					if (u16PD_SysWatt <= (45*2))
 					{
-						u32_ac_watt = (65*2);
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = u16PD_SysWatt;
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = (45*2);
 					}
 
+					u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					//u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					u32ACLimit_S5 = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO_S5)/u32PDAdp_Volt);
 					break;
 
 				case (System_65W << 4):
-					if (u16PD_SysWatt >= (90*2))
+					if (u16PD_SysWatt <= (65*2))
 					{
-						u32_ac_watt = (90*2);
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = u16PD_SysWatt;
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = (65*2);
 					}
 
+					u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					//u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					u32ACLimit_S5 = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO_S5)/u32PDAdp_Volt);
 					break;
 
 				case (System_90W << 4):
-					if (u16PD_SysWatt >= (90*2))
+					if (u16PD_SysWatt <= (90*2))
 					{
-						u32_ac_watt = (90*2);
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = u16PD_SysWatt;
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = (90*2);
 					}
 
+					u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					//u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					u32ACLimit_S5 = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO_S5)/u32PDAdp_Volt);
 					break;
 
 				case (System_100W << 4):
-					if (u16PD_SysWatt >= (100*2))
+					if (u16PD_SysWatt <= (100*2))
 					{
-						u32_ac_watt = (100*2);
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = u16PD_SysWatt;
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32_ac_watt = (100*2);
 					}
 
+					u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+					//u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					u32ACLimit_S5 = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO_S5)/u32PDAdp_Volt);
 					break;
 
 				case (System_150W << 4):
@@ -191,13 +187,13 @@ void SetPDAdpOcpMode(void)
 						u32_ac_watt = (100*2);
 						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
 						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
@@ -212,9 +208,9 @@ void SetPDAdpOcpMode(void)
 					}
 					else
 					{
-						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
-						u32ACLimit_S5 = ((((u32_ac_watt)-(1*2))*10000)/u32PDAdp_Volt);
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
 					}
 
 					break;
@@ -224,8 +220,16 @@ void SetPDAdpOcpMode(void)
 				u16AC_SYSI_HiLimit=((u32_ac_watt)*50);
 				/* AC mode OCP Low limit is -6W, unit is 10mW */
 				u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
-				/* AC mode peak OCP is Sys adapter x1.10, unit is 10mW */
+#if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
+				/* AC mode peak OCP is Sys adapter x1.1, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 110) / 100)*50);
+#elif ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
+				/* AC mode peak OCP is Sys adapter x1.11, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
+#else
+				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
+#endif
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else
@@ -876,6 +880,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			u8DPLX ++;
 		}
 
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		{
+			u8DPLX = u8DPLX_MAX;
+		}
+
+#endif
 		u8Power_State_Timer = 10;
 		break;
 
@@ -885,6 +897,14 @@ void ApuOcpLevelMethod(UINT8 now_state)
 			u8DPLX --;
 		}
 
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+		{
+			u8DPLX = u8DPLX_MIN;
+		}
+
+#endif
 		u8Power_State_Timer = 10;
 		break;
 
@@ -899,10 +919,17 @@ void ApuOcpLevelMethod(UINT8 now_state)
 
 	if (u8DPLX == u8DPLX_MAX)
 	{
+#ifdef NV_TSP_SUPPORT
+
+		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin)
+				|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
+					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
+#else
 		if ((IS_MASK_SET(u8NV_DB20_Status,NV_DBDC_Disable)
 				&& IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin))
 				|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
 					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
+#endif
 		{
 			/*
 			 * In AC mode, SPL/sPPT/fPPT control by OGH when OGH exist and touch
@@ -1169,8 +1196,8 @@ void ApuSetPowerState(UINT8 pwr_state)
 		break;
 
 	case ps_balance :
-		u8SYS_DPLX = 0;
-		u8SYS_DPLX_MIN = 0;
+		u8SYS_DPLX = 1;
+		u8SYS_DPLX_MIN = 1;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;

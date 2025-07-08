@@ -394,11 +394,12 @@
 #define ENTER_BAT_SHIP_MODE			1
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
 #define HP_LID_BAT_STORAGE_MODE		FALSE
-#define HP_BAT_SHIP_MODE_25C2		FALSE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
+#define HP_BAT_SHIP_MODE_25C2		TRUE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
 #define HP_NEW_ACIN_FLOW			TRUE
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
 #define HP_TWO_STEPS_RESET_TIMER	FALSE
 #define HP_PWRBTN_RESET_RTC			TRUE
+#define SUP_26C1_SHUTDOWN_MODE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define HP_BLT_SUPPORT				TRUE
