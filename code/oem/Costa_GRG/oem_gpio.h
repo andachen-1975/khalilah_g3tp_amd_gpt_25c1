@@ -860,7 +860,7 @@
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
-	#define IS_SUPPORT_FAN2()	IS_MASK_CLEAR(GPDRF,BIT(7))
+	#define IS_SUPPORT_FAN2()	IS_MASK_SET(u8PLATFORM_MISC, dual_fan_active)
 #endif
 
 #if HP_PLN_SUPPORT

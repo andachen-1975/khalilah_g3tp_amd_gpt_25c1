@@ -44,13 +44,13 @@
 /*
  * ADC input
  */
-#define Read_Thermistor4_Temp()		u16Fix_Avg_ADC0		/* (ADC0) KB4Z_ID			*/
+#define Read_Thermistor4_Temp()		u16Fix_Avg_ADC4		/* (ADC0) KB4Z_ID			*/
 #define Read_AD_TYPE()				u16Fix_Avg_ADC1		/* (ADC1) AD_TYPE			*/
 #define Read_AD_SELECT()  			u16Fix_Avg_ADC2		/* (ADC2) ADAPTER_SEL_EC	*/
 #define Read_BAT_I()				u16Fix_Avg_ADC3 	/* (ADC3) BAT_I				*/
-#define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC4		/* (ADC4) TM_ADC4			*/
-#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC5		/* (ADC5) TM_ADC5			*/
-#define Read_Thermistor1_Temp() 	u16Fix_Avg_ADC6		/* (ADC6) TM_ADC6			*/
+#define Read_Thermistor2_Temp() 	u16Fix_Avg_ADC5		/* (ADC4) TM4			*/
+#define Read_Thermistor3_Temp() 	u16Fix_Avg_ADC0		/* (ADC5) TM5			*/
+#define Read_Thermistor1_Temp() 	u16Fix_Avg_ADC6		/* (ADC6) TM6			*/
 #define Read_SYS_I()            	u16Fix_Avg_ADC7		/* (ADC7) SYS_I				*/
 
 /*
