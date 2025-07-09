@@ -701,6 +701,7 @@
 
 #define SATColNum					5		// The Column Number of SmartAdapterTab
 #define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
+#define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
 
 //
 //-----------------------------------------------------------------------------

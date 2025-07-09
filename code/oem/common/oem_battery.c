@@ -944,6 +944,9 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	}
 
 #endif
+#ifdef PLATFORM_OCP_SUPPORT
+	HookPlatformOCPLimit();
+#endif
 	SetBatOCPLimit();
 }
 

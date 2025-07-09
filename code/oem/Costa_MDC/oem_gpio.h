@@ -375,7 +375,7 @@
  * GPD1(DNBSWON#)		GPO			0			1			1
  * GPD2(ESPI_RESET#)	GPI			0			0			0
  * GPD3(SIO_EXT_SCI#)	GPO			0			1			1
- * GPD4(TP)				GPI			0			0			0
+ * GPD4(LAN_RST#)		GPO			0			0			0
  * GPD5(MAINON)			GPO			0			0			0
  * GPD6(FAN1_TACH)		ALT			0			0			0
  * GPD7(THRM_ALERT_HW#1)GPO			0			1			0
@@ -388,7 +388,7 @@
 #define PORTD1_CTRL     OUTPUT        	/* DNBSWON#			*/
 #define PORTD2_CTRL     INPUT           /* EC_ERST#/LPC_RST#*/
 #define PORTD3_CTRL     OUTPUT          /* SIO_EXT_SCI#		*/
-#define PORTD4_CTRL     INPUT          	/* TP				*/		// modify
+#define PORTD4_CTRL     OUTPUT          /* LAN_RST#		*/		// modify
 #define PORTD5_CTRL     OUTPUT          /* MAINON			*/
 #define PORTD6_CTRL     ALT             /* FAN1SIG			*/
 #define PORTD7_CTRL     OUTPUT	        /* THRM_ALERT_HW#1	*/
@@ -495,7 +495,7 @@
 #define PORTH0_CTRL     OUTPUT     	/* NUM_LOCK_LED		*/		// modify
 #define PORTH1_CTRL     ALT         /* PDEC_I2C_SCL 	*/
 #define PORTH2_CTRL     ALT         /* PDEC_I2C_SDA 	*/
-#define PORTH3_CTRL     OUTPUT      	/* WLAN_RST#		*/
+#define PORTH3_CTRL     OUTPUT      /* WLAN_RST#		*/
 #define PORTH4_CTRL     OUTPUT      /* SSD_PW			*/		// modify
 #define PORTH5_CTRL     OUTPUT    	/* PCI_SERR#		*/		// modify
 #define PORTH6_CTRL     OUTPUT      /* AC_PRESENT_EC	*/		// modify
@@ -666,8 +666,8 @@
 #define SSD2_PWR_ON()        	/* SSD2_PWR_ON HI	*/
 #define SSD2_PWR_OFF()          /* SSD2_PWR_ON LO	*/
 
-#define LAN_RST_ON()            CLEAR_MASK(GPDRH,BIT(3))		/* LAN_RST# (aka MS_EC_RST#) */
-#define LAN_RST_OFF()           SET_MASK(GPDRH,BIT(3))			/* LAN_RST# (aka MS_EC_RST#) */
+#define LAN_RST_ON()            CLEAR_MASK(GPDRD,BIT(4))		/* LAN_RST# (aka MS_EC_RST#) */
+#define LAN_RST_OFF()           SET_MASK(GPDRD,BIT(4))			/* LAN_RST# (aka MS_EC_RST#) */
 
 #define GC6_MS_EN_ON()
 #define GC6_MS_EN_OFF()
