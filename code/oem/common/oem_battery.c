@@ -184,6 +184,9 @@ void ConfigBATOut(void)
 	/* clear battery cell */
 	u8BAT1_Cell = 0;
 	ResetSMBInfoBuff();
+#ifdef PLATFORM_OCP_SUPPORT
+	HookPlatformOCPLimit();
+#endif
 }
 
 #if (BAT_CSP_SUPPORT)

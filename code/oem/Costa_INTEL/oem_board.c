@@ -245,3 +245,69 @@ void HookSetBatOCPLimit(void)
 		u16BAT1_OCP_LoLimit = DC8810_R;
 	}
 }
+
+#ifdef PLATFORM_OCP_SUPPORT
+void HookPlatformOCPLimit(void)
+{
+	UINT8 u8Changed = FALSE;
+
+	switch (u8Board_Id)
+	{
+	case RPL_U_15W_TI_UMA:
+	case RPL_U_15W_RTK_UMA:
+	case TWL_N_9W_TI_UMA:
+	case TWL_N_9W_RTK_UMA:
+	case TWL_N_15W_TI_UMA:
+	case TWL_N_15W_RTK_UMA:
+		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+		{
+			if (u8BAT1_Cell == 3)
+			{
+				/* 3 cell 41W battery = 45W PD adapter setting */
+				if (u8SUITABLE_ADAPTER_ID != System_45W)
+				{
+					u8SUITABLE_ADAPTER_ID = System_45W;
+					u8Changed = TRUE;
+				}
+			}
+			else if (u8BAT1_Cell == 2)
+			{
+				/* 2 cell 68W battery = 65W PD adapter setting */
+				if (u8SUITABLE_ADAPTER_ID != System_65W)
+				{
+					u8SUITABLE_ADAPTER_ID = System_65W;
+					u8Changed = TRUE;
+				}
+			}
+			else
+			{
+				;
+			}
+		}
+		else
+		{
+			/* No battery = 45W PD adapter setting */
+			if (u8SUITABLE_ADAPTER_ID != System_45W)
+			{
+				u8SUITABLE_ADAPTER_ID = System_45W;
+				u8Changed = TRUE;
+			}
+		}
+
+		if (u8Changed == TRUE)
+		{
+			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+			{
+				u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
+				SetPDAdpOcpMode();
+			}
+		}
+
+		break;
+
+	default:
+		break;
+	}
+}
+#endif
+

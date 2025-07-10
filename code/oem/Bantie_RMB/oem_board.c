@@ -216,6 +216,7 @@ void HookPlatformOCPLimit(void)
 			u8SUITABLE_ADAPTER_ID = System_65W;
 			SetPDAdpOcpMode();
 		}
+
 		break;
 
 	case 3 : /* 41 WHR battery*/
