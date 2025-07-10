@@ -1106,8 +1106,6 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(2);
 		APU_S5_ON();
 		Delay1MS(5);
-		BAT_STB_EN_ON();
-		Delay1MS(10);
 		SLP_SUSON_ON();
 		Delay1MS(10);
 
@@ -1173,8 +1171,6 @@ void DisableS5_ON(void)
 		Delay1MS(20);				/* delay 20ms for RSMRST# stable */
 		SLP_SUSON_OFF();			/* non AMD platform */
 		DPWROK_EC_OFF();			/* non AMD platform */
-		BAT_STB_EN_OFF();
-		Delay1MS(5);				/* delay 5ms for BATT_STB_EN */
 		S5_OFF();					/* Turn Off PCH S5 power */
 		APU_S5_OFF();				/* Turn Off AMD APU power */
 #if (TYPEC_PD_SUPPORT)
