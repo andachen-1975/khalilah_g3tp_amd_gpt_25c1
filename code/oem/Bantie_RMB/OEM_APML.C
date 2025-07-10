@@ -1128,7 +1128,7 @@ void apml_mailbox_runtime_service(void)
 					case System_45W:
 						if (u16PD_SysWatt >= (65*2))
 						{
-							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 							{
 								cmd = AMD_PWR_TBL_AC_HYB_65W[i].cmd;
 								msgIn = 0;
@@ -1143,7 +1143,7 @@ void apml_mailbox_runtime_service(void)
 						}
 						else
 						{
-							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 							{
 								cmd = AMD_PWR_TBL_AC_HYB_45W[i].cmd;
 								msgIn = 0;
@@ -1160,7 +1160,7 @@ void apml_mailbox_runtime_service(void)
 						break;
 
 					default:
-						if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+						if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 						{
 							cmd = AMD_PWR_TBL_AC_HYB_45W[i].cmd;
 							msgIn = 0;
