@@ -43,7 +43,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEK";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/07/09";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
