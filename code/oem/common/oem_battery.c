@@ -1732,9 +1732,10 @@ void NormalChargeBattery(void)
 
 #ifdef BQ24800
 
-	if ((wTemp < CURR_CHG_256) && (wTemp != 0))
+	/* Since BQ24800 0x14 = 0x40 (64mA/10mOhm) is treat as 0 that 0x14 minimum value is 0x80 */
+	if ((wTemp < CURR_MINCHG) && (wTemp != 0))
 	{
-		wTemp = CURR_CHG_256;
+		wTemp = CURR_MINCHG;
 	}
 
 #endif
@@ -1782,15 +1783,17 @@ void PreChargeBattery(void)
 
 	if (u16BAT1_CC <= 150)
 	{
+		/* 0~150 mA -> Set 128 mA */
 		wTemp = CURR_PRECHG_128;
 	}
 	else if (u16BAT1_CC < 256)
 	{
-		/* 129~255 mA */
+		/* 151~255 mA -> Set 192 mA */
 		wTemp = CURR_PRECHG_192;
 	}
 	else if (u16BAT1_CC < 300)
 	{
+		/* 256~299 mA -> Set 256 mA */
 		wTemp = CURR_PRECHG;
 	}
 	else
@@ -1827,9 +1830,10 @@ void PreChargeBattery(void)
 
 #ifdef BQ24800
 
-	if ((wTemp < CURR_CHG_256) && (wTemp != 0))
+	/* Since BQ24800 0x14 = 0x40 (64mA/10mOhm) is treat as 0 that 0x14 minimum value is 0x80 */
+	if ((wTemp < CURR_MINCHG) && (wTemp != 0))
 	{
-		wTemp = CURR_CHG_256;
+		wTemp = CURR_MINCHG;
 	}
 
 #endif
