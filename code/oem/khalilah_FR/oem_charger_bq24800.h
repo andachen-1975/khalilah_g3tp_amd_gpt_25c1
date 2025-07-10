@@ -396,6 +396,7 @@
 	/*
 	* BQ24800 REG 0x3F Input Current
 	*/
+	#define BQ24800_0x3F_Setting_Init	0x0A00
 	#define REG3F_IC_MASK				0x1FC0
 
 	/*
@@ -540,6 +541,8 @@
 	#define CURR_CHG_256			SBC_ChargeCurrent(256)
 	#define CURR_CHG_384			SBC_ChargeCurrent(384)
 	#define CURR_MAXCHG 			SBC_ChargeCurrent(8192)
+
+	#define CURR_MINCHG 			0x0080	/* No need to codsider R-Sense */
 
 	#if (BAT_CHARGER_SUPPORT)
 		#define SMBUS_CHG_TABLE_SIZE 		20		/* Manual setting*/

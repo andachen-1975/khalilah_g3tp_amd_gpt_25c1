@@ -112,11 +112,12 @@ void WakeUpChargeBattery(void)		// [CHECKED]
 
 #endif // (SUP_2S_Battery)
 	u16SBC_Charge_Current = CURR_WUCHG;
-#ifdef BQ24800	// NEED TO CHECK 0617
+#ifdef BQ24800
 
-	if ((u16SBC_Charge_Current < CURR_CHG_256) && (u16SBC_Charge_Current != 0))
+	/* Since BQ24800 0x14 = 0x40 (64mA/10mOhm) is treat as 0 that 0x14 minimum value is 0x80 */
+	if ((u16SBC_Charge_Current < CURR_MINCHG) && (u16SBC_Charge_Current != 0))
 	{
-		u16SBC_Charge_Current = CURR_CHG_256;
+		u16SBC_Charge_Current = CURR_MINCHG;
 	}
 
 #endif

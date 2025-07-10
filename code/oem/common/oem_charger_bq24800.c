@@ -702,7 +702,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (u16SBC_InCurr == 0)
 			{
-				u16SBC_Input_Current = 0x0A00;
+				u16SBC_Input_Current = BQ24800_0x3F_Setting_Init;
 			}
 			else
 			{
