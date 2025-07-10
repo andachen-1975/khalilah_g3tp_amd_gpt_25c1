@@ -532,7 +532,6 @@
 
 	//#define CURR_WUCHG				SBC_ChargeCurrent(128)
 	#define CURR_WUCHG				SBC_ChargeCurrent(256)
-	#define CURR_O2WUCHG			SBC_ChargeCurrent(2048)
 	#define CURR_PRECHG 			SBC_ChargeCurrent(256)
 	#define CURR_PRECHG_128 		SBC_ChargeCurrent(128)
 	#define CURR_PRECHG_192 		SBC_ChargeCurrent(192)
