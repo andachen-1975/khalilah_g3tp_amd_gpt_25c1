@@ -1003,6 +1003,7 @@ void apml_mailbox_runtime_service(void)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_45W:
+					case System_65W:
 						if (u8BAT1_RSOC < K_APML_STEP0_CAP)
 						{
 							cmd = AMD_PWR_TBL_DC_2CELL_LS_40[i].cmd;
@@ -1206,6 +1207,7 @@ void apml_mailbox_runtime_service(void)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_45W:
+					case System_65W:
 						if (u16PD_SysWatt >= (65*2))
 						{
 							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
@@ -1225,15 +1227,9 @@ void apml_mailbox_runtime_service(void)
 						{
 							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 							{
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
 								cmd = AMD_PWR_TBL_AC_HYB_45W_MDC[i].cmd;
 								msgIn = 0;
 								msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_45W_MDC[i].Var[step] * 1000;
-#else
-								cmd = AMD_PWR_TBL_AC_HYB_45W[i].cmd;
-								msgIn = 0;
-								msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_45W[i].Var[step] * 1000;
-#endif
 							}
 							else
 							{
