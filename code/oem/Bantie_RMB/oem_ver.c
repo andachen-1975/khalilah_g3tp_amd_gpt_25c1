@@ -43,15 +43,15 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEP";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/05/15";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/07/11";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Bantie_RMB_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "00001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "11001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "930000";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "110000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OMEN_G3TR)
