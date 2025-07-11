@@ -175,16 +175,6 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_HYB_45W[] =
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_AC_HYB_45W_MDC[] =
-{
-	/* AC mode with hybrid charging enable */
-	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90		,90		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
-};
 
 const AMD_Pwr_table AMD_PWR_TBL_AC_45W[] =
 {
@@ -1003,6 +993,7 @@ void apml_mailbox_runtime_service(void)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_45W:
+					case System_65W:
 						if (u8BAT1_RSOC < K_APML_STEP0_CAP)
 						{
 							cmd = AMD_PWR_TBL_DC_2CELL_LS_40[i].cmd;
@@ -1206,6 +1197,7 @@ void apml_mailbox_runtime_service(void)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_45W:
+					case System_65W:
 						if (u16PD_SysWatt >= (65*2))
 						{
 							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
@@ -1225,15 +1217,9 @@ void apml_mailbox_runtime_service(void)
 						{
 							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 							{
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-								cmd = AMD_PWR_TBL_AC_HYB_45W_MDC[i].cmd;
-								msgIn = 0;
-								msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_45W_MDC[i].Var[step] * 1000;
-#else
 								cmd = AMD_PWR_TBL_AC_HYB_45W[i].cmd;
 								msgIn = 0;
 								msgIn = (UINT32)AMD_PWR_TBL_AC_HYB_45W[i].Var[step] * 1000;
-#endif
 							}
 							else
 							{
