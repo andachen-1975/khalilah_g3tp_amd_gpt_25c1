@@ -139,6 +139,18 @@ void ConfigACIn(void)
 	//u8DC_Prochot_Time = 0;
 	//PCH_PROCHOT_OFF();
 	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
+	if (u8BAT1_FAIL_ID == Bat_SMBUSError)
+	{
+		/* (workaround) 
+		 * re-trigger read battery method for battery enter ship mode with external monitor (with power)
+		 * when battery fail by SMBUS read fail. 
+		 */
+		u8BAT1_FAIL_ID = 0;
+		clear_bat1_fail_counter();
+		CLEAR_MASK(u8BAT1_STATUS, bat_destroy);
+		ReadBatteryInformation();
+	}
+
 	CheckAdapterID();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD power management of AC in */
