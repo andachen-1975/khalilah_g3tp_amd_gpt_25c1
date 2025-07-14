@@ -56,7 +56,7 @@ typedef enum
 /*
  * CPU setting
  */
-#define APU_TjMax				105		/* the tjmax of APU */
+#define APU_TjMax				100		/* the tjmax of APU */
 #define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */
 #define CPUTooHotTimer_HOT  	10      /* debounce 10sec (time base is 1sec) */
 #define CpuTooHotOffset     	10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
@@ -73,19 +73,24 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
-#define TLOCAL_PROCHOT_ON				73
-#define TLOCAL_PROCHOT_OFF				69
+#define TLOCAL_PROCHOT_ON_15W_16Inch		73
+#define TLOCAL_PROCHOT_OFF_15W_16Inch		69
+#define TLOCAL_PROCHOT_ON_15W_17Inch		70
+#define TLOCAL_PROCHOT_OFF_15W_17Inch		67
+#define TLOCAL_PROCHOT_ON_45W				78
+#define TLOCAL_PROCHOT_OFF_45W				69
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout in Lid Close
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN       82
-#define TIME_LOCAL_SHUTDOWN				300
+#define TLOCAL_LID_CLOSE_SHUTDOWN       			99
+#define TIME_LOCAL_SHUTDOWN							300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
 #define TLOCAL_HOT_S4             		80
+#define TLOCAL_HOT_S4_15W_17Inch        75
 #define TIME_LOCAL_HOT_S4				10
 
 #define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */

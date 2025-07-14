@@ -105,9 +105,9 @@ UINT16 SetupHwVcLimit(void)
 {
 	UINT16 hw_shutdown_temp = 0x19B;	/* Thermal Table 1 percent of 82'c */
 
-	if ((u8THERMAL_MODE & 0x0F) == performance_mode)
+	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x0A0;		/* Thermal Table 125'C = disable */
+		hw_shutdown_temp = 0x1BD;		/* Thermal Table 1 percent of 78'c */
 	}
 
 	return hw_shutdown_temp;
