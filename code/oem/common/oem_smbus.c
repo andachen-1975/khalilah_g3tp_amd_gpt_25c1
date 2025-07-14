@@ -1414,7 +1414,6 @@ void SMBusCenterSelection(UINT8 channel)
 
 #else
 
-
 		do
 		{
 			ptr = get_smb_service_cmd(channel,tempSMBusindex,&table_type);
@@ -1714,40 +1713,26 @@ void SMBusCenterSelection(UINT8 channel)
 //----------------------------------------------------------------------------
 void SMBusCenter(void)
 {
-	u8SMBus_Select++;
+	SMBusCenterSelection(SMbusCh1);
 #if (PLATFORM_ID == AMD_PLATFORM)
 
 	/* APU SMU power off when APU enter Z8 state, EC check Z8 state before read
 	   APU temperature and APML protocol. */
-	if ((u8SMBus_Select == SMbusCh2) && ApuEspiSocInZx())
+	if (!ApuEspiSocInZx())
 	{
-		u8SMBus_Select++;
+		SMBusCenterSelection(SMbusCh2);
 	}
 
+#else
+	SMBusCenterSelection(SMbusCh2);
 #endif
-#ifndef SMBUS4_SUPPORT
-
-	if (u8SMBus_Select == SMbusCh4)
-	{
-		u8SMBus_Select++;
-	}
-
+	SMBusCenterSelection(SMbusCh3);
+#ifdef SMBUS4_SUPPORT
+	SMBusCenterSelection(SMbusCh4);
 #endif
-#ifndef SMBUS5_SUPPORT
-
-	if (u8SMBus_Select == SMbusCh5)
-	{
-		u8SMBus_Select++;
-	}
-
+#ifdef SMBUS5_SUPPORT
+	SMBusCenterSelection(SMbusCh5);
 #endif
-
-	if (u8SMBus_Select >= TotalSMBusChannel)
-	{
-		u8SMBus_Select=0x00;
-	}
-
-	SMBusCenterSelection(u8SMBus_Select);
 }
 
 //----------------------------------------------------------------------------
