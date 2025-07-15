@@ -403,7 +403,7 @@
 	/*
 	* BQ24800 REG 0x3F Input Current
 	*/
-	#define BQ24800_0x3F_Setting_Init	0x0A00
+	#define BQ24800_0x3F_Setting_Init	0x0800
 	#define REG3F_IC_MASK				0x1FC0
 
 	/*
@@ -443,15 +443,13 @@
 	#define DC_GAIN             		16      /* for define DC GAIN */
 
 	#define VOLT_WUCHG_4S 	 			17600
-	//define VOLT_WUCHG_3S 	 			13050
-	#define VOLT_WUCHG_3S 	 			13296
-	#define VOLT_WUCHG_2S 	 			8700
+	#define VOLT_WUCHG_3S 	 			13024	/* 0x32E0 */
+	#define VOLT_WUCHG_2S 	 			8848	/* 0x2290 */
 	#define VOLT_WUCHG_Intersil			9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
 	#define SBC_ChargeCurrent(x)		(( x * DC_CURRENT_SENSE)/DC_SENSE_BASE)
 	#define SBC_InputCurrent(x)			(( x * AC_CURRENT_SENSE)/AC_SENSE_BASE)
 
-	//#define CURR_WUCHG				SBC_ChargeCurrent(128)
 	#define CURR_WUCHG					SBC_ChargeCurrent(256)
 	#define CURR_PRECHG 				SBC_ChargeCurrent(256)
 	#define CURR_PRECHG_128 			SBC_ChargeCurrent(128)

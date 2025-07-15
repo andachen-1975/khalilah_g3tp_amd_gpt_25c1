@@ -1212,11 +1212,11 @@ typedef struct _BAT_Type_Data
 #endif
 
 #define u8SYS_MISC4 	           	ECMEM_U8(ECRAM+0xA7)
-#define sysmodel_sp8 	            BIT2 	/* 1 : SP8 model */
+#define sku_metal					BIT2 	/* 1 : Metal SKU */
 #define ace_14  		            BIT3	/* 1 : 14" LCD */
 #define ace_15 	                	BIT4 	/* 1 : 15" LCD */
-#define ace_17			            BIT5	/* 1 : 17" LCD */
-#define sku_6u  		            BIT7	/* 1 : 6U SKU 0: non-6U SKU */
+#define ace_17			            BIT5	/* 1 : 17" LCD / 0 : 16" LCD */
+#define sku_6u  		            BIT7	/* 1 : 6U SKU / 0 : non-6U SKU */
 
 #define u8MCPP_WA 					ECMEM_U8(ECRAM+0xA8)
 #define mcpp_en  		            BIT0 	/* 1: For SWPE enable this bit. */

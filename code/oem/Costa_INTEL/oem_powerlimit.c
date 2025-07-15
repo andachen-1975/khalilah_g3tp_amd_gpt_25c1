@@ -190,7 +190,7 @@ const UINT8 DPL2_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	35,  30,  25,  21,  18,  16,  10,
+	33,  28,  24,  20,  17,  15,  10,
 };
 const UINT8 DPL4_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -212,7 +212,7 @@ const UINT8 DPL2_TWL_15WCPU_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	35,  30,  25,  21,  18,  16,  10,
+	33,  28,  24,  20,  17,  15,  10,
 };
 const UINT8 DPL4_TWL_15WCPU_DC_TABLE[] =
 {
@@ -335,7 +335,7 @@ const UINT8 DPL4_PTL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	72,  60,  50,  40,  30,  20,  10,
+	75,  65,  55,  45,  30,  20,  10,
 };
 
 const UINT8 DPL1_PTL_15WCPU_DC_TABLE[] =
@@ -435,22 +435,22 @@ void TDP_DefaultSetting(void)
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PowerLimit1TDP = (35 * 8);
-				PowerLimit2Max = (35 * 8);
-				PowerLimit4Max = (35 * 8);
+				PowerLimit2Max = (45 * 8);
+				PowerLimit4Max = (45 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 			}
 		}
@@ -476,16 +476,16 @@ void TDP_DefaultSetting(void)
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
-				PowerLimit1TDP = (45 * 8);
-				PowerLimit2Max = (45 * 8);
-				PowerLimit4Max = (45 * 8);
+				PowerLimit1TDP = (50 * 8);
+				PowerLimit2Max = (50 * 8);
+				PowerLimit4Max = (50 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
@@ -626,22 +626,22 @@ void Set_PLx_OCP_Buff(void)
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (35 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (35 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (35 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (9 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
 			}
 		}
@@ -667,16 +667,16 @@ void Set_PLx_OCP_Buff(void)
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
@@ -851,22 +851,22 @@ void SetCPUPLxSetting(void)
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PowerLimit1TDP = (35 * 8);
-				PowerLimit2Max = (35 * 8);
-				PowerLimit4Max = (35 * 8);
+				PowerLimit2Max = (45 * 8);
+				PowerLimit4Max = (45 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
-				PowerLimit1TDP = (9 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
 			case TWL_N_15W_RTK_UMA:
-				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 			}
 		}
@@ -892,16 +892,16 @@ void SetCPUPLxSetting(void)
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
-				PowerLimit1TDP = (45 * 8);
-				PowerLimit2Max = (45 * 8);
-				PowerLimit4Max = (45 * 8);
+				PowerLimit1TDP = (50 * 8);
+				PowerLimit2Max = (50 * 8);
+				PowerLimit4Max = (50 * 8);
 				break;
 
 			case TWL_N_9W_TI_UMA:
 			case TWL_N_9W_RTK_UMA:
 				PowerLimit1TDP = (15 * 8);
-				PowerLimit2Max = (15 * 8);
-				PowerLimit4Max = (15 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
 				break;
 
 			case TWL_N_15W_TI_UMA:
