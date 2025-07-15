@@ -137,8 +137,78 @@ UINT16 SetupHwVcLimit(void)
 	/* Non Factory mode (MPM lock) */
 	switch (u8Board_Id)
 	{
+#if (PROJECT_PLATFORM == OB3_PTL)
+
+	case PTL_H_15W_TI_UMA:
+	case PTL_H_15W_RTK_UMA:
+		/* define 77C to assert alarm (3% thermistor) */
+		u16hw_vc_limit = 0x0184;
+		break;
+#endif
+#if (PROJECT_PLATFORM == OB3_RPL)
+
+	case RPL_U_15W_TI_UMA:
+	case RPL_U_15W_RTK_UMA:
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			/* 17" LCD */
+			/* define 70C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x01CB;
+		}
+		else
+		{
+			/* 16" LCD */
+			/* define 77C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x0184;
+		}
+
+		break;
+
+	case RPL_H_45W_TI_UMA:
+	case RPL_H_45W_RTK_UMA:
+		/* define 77C to assert alarm (3% thermistor) */
+		u16hw_vc_limit = 0x0184;
+		break;
+#endif
+#if (PROJECT_PLATFORM == OB3_TWL)
+
+	case TWL_N_9W_TI_UMA:
+	case TWL_N_9W_RTK_UMA:
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			/* 17" LCD */
+			/* define 75C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x0198;
+		}
+		else
+		{
+			/* 16" LCD */
+			/* define 77C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x0184;
+		}
+
+		break;
+
+	case TWL_N_15W_TI_UMA:
+	case TWL_N_15W_RTK_UMA:
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			/* 17" LCD */
+			/* define 80C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x0168;
+		}
+		else
+		{
+			/* 16" LCD */
+			/* define 77C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x0184;
+		}
+
+		break;
+#endif
+
 	default:
-		/* define 105C to assert alarm */
+		/* define 105C to assert alarm (3% thermistor) */
 		u16hw_vc_limit = 0x00B8;
 		break;
 	}
@@ -157,7 +227,7 @@ UINT16 SetupHwVcLimitFactory(void)
 	switch (u8Board_Id)
 	{
 	default:
-		/* define 105C to assert alarm */
+		/* define 105C to assert alarm (3% thermistor) */
 		u16hw_vc_limit = 0x00B8;
 		break;
 	}
