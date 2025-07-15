@@ -1595,12 +1595,12 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 		{
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
-			FNLK_LED_OFF();
+			FNLK_LED_ON();
 		}
 		else
 		{
 			SET_MASK(u8SYS_MISC1, action_key_en);
-			FNLK_LED_ON();
+			FNLK_LED_OFF();
 		}
 
 #endif
