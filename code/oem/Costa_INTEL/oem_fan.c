@@ -3240,7 +3240,7 @@ void CheckDPTFdriver(void)		// [CHECKED] CHECK X3D NEW NOFITY METHOD
 			/* We have 5 mins to clean up dptf_off_mode indicate DPTF driver dead */
 			if ((u16DPT_Off_Time > 300) && IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
 			{
-				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL);      /* Q87 */
+				//	ECQEvent(Q_DPTF_CHECK, SCIMODE_NORMAL); 	 /* Q87 */
 				SET_MASK(u8PLATFORM_MISC, dptf_off_mode);
 			}
 		}
@@ -3285,7 +3285,10 @@ void DoDptfIntEvent(void)		// [CHECKED]
 	 *         Send interrupt;
 	 *    }
 	 */
-	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
+	if (IS_MASK_SET(u8PLATFORM_MISC, dptf_driver_en)
+			&& IS_MASK_SET(u8SYS_MISC1, acpi_os)
+			&& (!u8HOST_CS_FLAG)
+	   )
 	{
 #if (IR_SENSOR_SUPPORT)
 
@@ -3305,6 +3308,21 @@ void DoDptfIntEvent(void)		// [CHECKED]
 			SET_MASK(u8HP_WMI0, sensor_act2);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
 		}
+
+#if 1 // Polling DPTF alive status
+
+		if (IS_MASK_CLEAR(u8PLATFORM_MISC, dptf_off_mode))
+		{
+			u8DFTP_AliveTimer++;
+
+			if (u8DFTP_AliveTimer >= 60)
+			{
+				u8DFTP_AliveTimer = 0;
+				ECQEvent(Q_DPTF_Alive_event, SCIMODE_NORMAL); // QF3
+			}
+		}
+
+#endif
 	}
 }
 #endif
