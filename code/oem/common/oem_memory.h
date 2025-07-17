@@ -2325,6 +2325,9 @@ typedef struct _SYS_AVG_I
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
 #endif
+#ifdef PLATFORM_OCP_SUPPORT
+	#define PState_BatChange			0xB0
+#endif
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 /* Free 0x082B ~ 0x082F */
