@@ -1216,6 +1216,9 @@ typedef struct _BAT_Type_Data
 #define ace_14  		            BIT3	/* 1 : 14" LCD */
 #define ace_15 	                	BIT4 	/* 1 : 15" LCD */
 #define ace_17			            BIT5	/* 1 : 17" LCD */
+#ifdef SUP_TREKKER_CHECK_X_7
+	#define trekker_ID					BIT5	/* 1 : Trekker X 0: Trekker 7 */
+#endif
 #define sku_6u  		            BIT7	/* 1 : 6U SKU 0: non-6U SKU */
 
 #define u8MCPP_WA 					ECMEM_U8(ECRAM+0xA8)

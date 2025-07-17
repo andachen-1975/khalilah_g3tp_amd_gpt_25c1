@@ -91,6 +91,8 @@
 #define SUPPORT_RTC_WAKEUP_BY_EC
 #define SUPPORT_PSEUDO_G3			TRUE
 
+//------ Trekker check sku X and sku 7 -------
+//#define SUP_TREKKER_CHECK_X_7
 /****************************************************************************
  *
  *
