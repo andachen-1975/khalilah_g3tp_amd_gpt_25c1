@@ -54,6 +54,10 @@
 #define Q_WWAN_ON                   0x32        /* WWAN on/off qevent ;3G */
 #define Q_UPDATE_RTC                0x33        /* Syncup system time */
 #define Q_NOTIFY_BIOS               0x34        /* Notify BIOS to update OS is hangup or not */
+#ifdef SUP_26C1_SOC_SHUTDOWN
+	#define Q_PWR_BTN_PRESS             0x35        /* Notify BIOS power button is press */
+	#define Q_PWR_BTN_RELEASE           0x36        /* Notify BIOS power button is release */
+#endif
 #define Q_MUTE_ON                   0x37        /* Mute on/off qevent */
 #define Q_VOL_UP                    0x38        /* Volume up qevent */
 #define Q_VOL_DOWN                  0x39        /* Volume down qevent */
