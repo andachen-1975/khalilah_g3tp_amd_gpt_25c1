@@ -93,7 +93,7 @@ typedef enum
 #define TLOCAL_HOT_S4_15W_17Inch        75
 #define TIME_LOCAL_HOT_S4				10
 
-#define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */
+#define K_AC_DC_PROCHOT_TIME		10		/* unit is 100ms */
 
 /*
  * Over Current Protect time value define
