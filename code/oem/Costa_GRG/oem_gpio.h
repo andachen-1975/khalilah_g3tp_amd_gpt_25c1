@@ -790,7 +790,7 @@
 
 
 #define Read_WWAN_DET()         0
-#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRE,BIT(0))
+#define Read_HDMI_In()          IS_MASK_SET(GPDRE,BIT(0))
 
 #define TYPE_C_AOU_ON()			/**/
 #define TYPE_C_AOU_OFF()		/**/
