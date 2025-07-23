@@ -669,6 +669,9 @@
 #define LAN_RST_ON()            CLEAR_MASK(GPDRD,BIT(4))		/* LAN_RST# (aka MS_EC_RST#) */
 #define LAN_RST_OFF()           SET_MASK(GPDRD,BIT(4))			/* LAN_RST# (aka MS_EC_RST#) */
 
+#define WLAN_RST_ON()           CLEAR_MASK(GPDRH,BIT(3))		/* WLAN_RST# (aka MS_EC_RST#) */
+#define WLAN_RST_OFF()          SET_MASK(GPDRH,BIT(3))			/* WLAN_RST# (aka MS_EC_RST#) */
+
 #define GC6_MS_EN_ON()
 #define GC6_MS_EN_OFF()
 
