@@ -65,7 +65,7 @@
  *---------------------------------------------------------------------------*/
 
 #if (ESPI_INTERFACE_SUPPORT)
-	#define GCR_INIT            0x04    /* ERST# (aka ESPI_RESET#) */
+	#define GCR_INIT            0x06    /* ERST# (aka ESPI_RESET#) */
 	#define SUPPORT_VCC_1V8		TRUE	/* For 5570 CX setting. */
 #else
 	#define GCR_INIT            0x04    /* ERST# (aka PLTRST#_EC or PLTRST# @ GPD2) */
