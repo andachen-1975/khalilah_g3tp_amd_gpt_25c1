@@ -217,10 +217,12 @@ void HookPlatformOCPLimit(void)
 			SetPDAdpOcpMode();
 		}
 
+		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 		break;
 
 	case 3 : /* 41 WHR battery*/
 	default :
+		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 		break;
 	}
 }
