@@ -189,7 +189,7 @@
 	#define REG38_EN_BATT_BOOST			BIT6
 	#define REG38_VBOOST				BIT5
 	#define BQ24800_0x38_Setting		BQ24800_0x38_Setting_AC
-	#define BQ24800_0x38_Setting_AC		0x2000
+	#define BQ24800_0x38_Setting_AC		0x0000
 	#define BQ24800_0x38_Setting_DC		0x0000
 	#define BQ24800_0x38_Setting_AC_DC	0x0000
 
