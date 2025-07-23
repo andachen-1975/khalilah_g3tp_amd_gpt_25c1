@@ -370,6 +370,9 @@ void HookPlatformOCPLimit(void)
 			{
 				u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 				SetPDAdpOcpMode();
+#if (PLATFORM_ID == INTEL_PLATFORM)
+				IntelSetSystemPowerState(PState_BatChange);
+#endif
 			}
 		}
 

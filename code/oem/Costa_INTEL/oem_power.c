@@ -1148,9 +1148,15 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(5);		/* Delay 5ms for rsmrst */
 		S5_ON();			/* Turn on 3VS5 power */
 		S55V_ON();			/* Turn on 5VS5 power */
+#if (PROJECT_PLATFORM == OB3_RPL)
+		Delay1MS(23);
+		DPWROK_EC_ON();
+		Delay1MS(2);
+#else
 		Delay1MS(15);
 		DPWROK_EC_ON();
 		Delay1MS(10);
+#endif
 		MRESET_OFF();
 		SLP_SUSON_ON();
 	}
