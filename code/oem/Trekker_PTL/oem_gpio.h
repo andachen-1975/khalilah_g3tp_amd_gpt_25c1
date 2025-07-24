@@ -414,7 +414,7 @@
 #endif
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
-#define PORTE3_CTRL     INPUT           /* RSVD					*/
+#define PORTE3_CTRL     INPUT           /* TrekkerX_ID					*/
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     INPUT          /* 5VSTB_RST_EC			*/
@@ -1107,8 +1107,9 @@
 #endif
 
 #define READ_TP_INT()           0		/* TP_INT to wakeup move to APU 	*/
-
-
+#ifdef SUP_TREKKER_CHECK_X_7
+	#define Read_Trekker_X()        	IS_MASK_SET(GPDRE,BIT(3)) /* Read_Trekker_X		*/
+#endif
 //------------------------
 // For Deep S4, S5 (DSY)
 //------------------------
