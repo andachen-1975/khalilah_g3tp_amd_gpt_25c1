@@ -313,7 +313,7 @@ void SetCPUPLxSetting(void)
 				PowerLimit2Max = PowerLimit1TDP;
 				PowerLimit4Max = PowerLimit1TDP;
 			}
-			else if (u8BAT1_RSOC > 30)
+			else
 			{
 				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
 				{
@@ -349,7 +349,7 @@ void SetCPUPLxSetting(void)
 				PowerLimit2Max = PowerLimit1TDP;
 				PowerLimit4Max = PowerLimit1TDP;
 			}
-			else if (u8BAT1_RSOC > 30)
+			else
 			{
 				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
 				{
