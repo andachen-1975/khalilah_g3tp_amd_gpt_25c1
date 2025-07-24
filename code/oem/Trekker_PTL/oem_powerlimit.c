@@ -132,11 +132,11 @@ const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
 
 const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
 {
-	110,  105,  95,  85,
+	140,  135,  125,  110,
 };
 const UINT8 HWPM_DPL4_DC_83W_TABLE[] =
 {
-	125,  115,  100,  80,
+	155,  145,  130,  115,
 };
 
 
