@@ -93,6 +93,8 @@
 
 //------ Trekker check sku X and sku 7 -------
 //#define SUP_TREKKER_CHECK_X_7
+
+#define SUP_CPU_BOARD_ID
 /****************************************************************************
  *
  *
