@@ -315,25 +315,25 @@ void SetCPUPLxSetting(void)
 			}
 			else
 			{
-				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
+				if ((u16PD_SysWatt >= (20*2)) && (u16PD_SysWatt <= (45*2)))
 				{
 					PowerLimit1TDP = (50 * 8);
 					PowerLimit2Max = (63 * 8);
 					PowerLimit4Max = (94 * 8);
 				}
-				else if ((u32Adp_Watt >= (46*2)) && (u32Adp_Watt <= (65*2)))
+				else if ((u16PD_SysWatt >= (46*2)) && (u16PD_SysWatt <= (65*2)))
 				{
 					PowerLimit1TDP = (55 * 8);
 					PowerLimit2Max = (68 * 8);
 					PowerLimit4Max = (102 * 8);
 				}
-				else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+				else if ((u16PD_SysWatt >= (66*2)) && (u16PD_SysWatt <= (99*2)))
 				{
 					PowerLimit1TDP = (60 * 8);
 					PowerLimit2Max = (75 * 8);
 					PowerLimit4Max = (112 * 8);
 				}
-				else if (u32Adp_Watt >= (100*2))
+				else if (u16PD_SysWatt >= (100*2))
 				{
 					PowerLimit1TDP = (45 * 8);
 					PowerLimit2Max = (56 * 8);
@@ -351,25 +351,25 @@ void SetCPUPLxSetting(void)
 			}
 			else
 			{
-				if ((u32Adp_Watt >= (20*2)) && (u32Adp_Watt <= (45*2)))
+				if ((u16PD_SysWatt >= (20*2)) && (u16PD_SysWatt <= (45*2)))
 				{
 					PowerLimit1TDP = (50 * 8);
 					PowerLimit2Max = (63 * 8);
 					PowerLimit4Max = (94 * 8);
 				}
-				else if ((u32Adp_Watt >= (46*2)) && (u32Adp_Watt <= (65*2)))
+				else if ((u16PD_SysWatt >= (46*2)) && (u16PD_SysWatt <= (65*2)))
 				{
 					PowerLimit1TDP = (55 * 8);
 					PowerLimit2Max = (68 * 8);
 					PowerLimit4Max = (102 * 8);
 				}
-				else if ((u32Adp_Watt >= (66*2)) && (u32Adp_Watt <= (99*2)))
+				else if ((u16PD_SysWatt >= (66*2)) && (u16PD_SysWatt <= (99*2)))
 				{
 					PowerLimit1TDP = (60 * 8);
 					PowerLimit2Max = (75 * 8);
 					PowerLimit4Max = (112 * 8);
 				}
-				else if (u32Adp_Watt >= (100*2))
+				else if (u16PD_SysWatt >= (100*2))
 				{
 					PowerLimit1TDP = (65 * 8);
 					PowerLimit2Max = (80 * 8);
