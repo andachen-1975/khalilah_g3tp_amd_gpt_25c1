@@ -553,6 +553,7 @@ UINT8 PF_MAINON_ON(void)
 	TS_PWR_ON();
 #endif
 	LAN_RST_OFF();
+	WLAN_RST_OFF();
 	TPM_S0I3_OFF();
 	TS_RST_OFF();
 
@@ -777,6 +778,7 @@ UINT8 PF_MainOffGPIO(void)
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	LAN_RST_ON();
+	WLAN_RST_ON();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
@@ -1103,6 +1105,7 @@ UINT8 PF_RVCC_ON(void)
 		S5_ON();				/* Turn on 3VS5 power */
 		S55V_ON();				/* Turn on 5VS5(5VPCU) power */
 		LAN_RST_OFF();			/* assert LAN_RESET High */
+		WLAN_RST_OFF();			/* assert WLAN_RESET High */
 		Delay1MS(2);
 		APU_S5_ON();
 		Delay1MS(5);
@@ -1430,15 +1433,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	1,      0,  },
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_Read_HWPG,            	20,     1,  },	/* All power ready */
-	{ ReadThmSensorID,          90,     0,  },
-	{ PF_VRON_ON,             	150,   	0,  },	/* Turn on Core power */
-#else
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
-#endif
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
 	{ PF_ECPWROK_ON,           	15,     0,  },	/* EC power ready to PCIe reset */
@@ -1455,11 +1452,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_ECPWROK_OFF,   	   	40,      0,  },	/* assert EC Power OK */
-#else
 	{ PF_ECPWROK_OFF,   	   	5,      0,  },	/* assert EC Power OK */
-#endif
 	{ PF_MainOffGPIO,           0,      0,  },
 	//	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power , move to PF_MAINON_OFF  */
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
@@ -1506,11 +1499,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 #ifdef AMD_MODERN_STANDBY_S3
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_VRON_ON,				80, 	0,	},
-#else
 	{ PF_VRON_ON,				55, 	0,	},
-#endif
 #else
 	{ PF_VRON_ON,				60, 	0,	},
 #endif
@@ -1533,11 +1522,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 {
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_ECPWROK_OFF, 	    	20,		0,  },
-#else
 	{ PF_ECPWROK_OFF, 	    	5,		0,  },
-#endif
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
 	{ PF_LANPOWER_OFF,			0,		0,	},
 	{ PF_USB_OFF,				0,		0,	},

@@ -242,7 +242,7 @@
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20
-	#define AMD_STT_MIN_LIMIT
+	// #define AMD_STT_MIN_LIMIT
 	#define WIN11_24H2_WAKE_EVENT
 	// #define APML_ACPI_DBG
 	#ifdef CONFIG_ESPI_INTERFACE
@@ -483,7 +483,7 @@
 #define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
 #define FanStallToS4                TRUE
-#define ACOut_NoProchot
+// #define ACOut_NoProchot
 #define SUP_CPUT_AVG_CHANGE						/* For HP & Thermal define > to 16s/8s (Rising/Falling).	*/
 #define WA_CPU_TEMP_ABNORMAL
 //-----------------------------------------------------------------------------
@@ -702,6 +702,7 @@
 #define SATColNum					5		// The Column Number of SmartAdapterTab
 #define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
 #define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
+#define SUP_FN_MAJOR_HOTKEY
 
 //
 //-----------------------------------------------------------------------------

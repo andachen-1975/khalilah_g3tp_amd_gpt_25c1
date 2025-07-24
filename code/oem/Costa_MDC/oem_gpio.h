@@ -65,7 +65,7 @@
  *---------------------------------------------------------------------------*/
 
 #if (ESPI_INTERFACE_SUPPORT)
-	#define GCR_INIT            0x04    /* ERST# (aka ESPI_RESET#) */
+	#define GCR_INIT            0x06    /* ERST# (aka ESPI_RESET#) */
 	#define SUPPORT_VCC_1V8		TRUE	/* For 5570 CX setting. */
 #else
 	#define GCR_INIT            0x04    /* ERST# (aka PLTRST#_EC or PLTRST# @ GPD2) */
@@ -96,13 +96,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if ((PROJECT_PLATFORM == OPP_0B3_MDC) || (PROJECT_PLATFORM == OPP_0B3_HPT) || (PROJECT_PLATFORM == OPP_0B3_GRG))
-			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
-			#define GCR19_INIT          (0x00|GPD2VS|GPD0VS)
-		#else
-			// In eSPI mode the LPCRST pin is support 1.8v only
-			#define GCR19_INIT          (0x00|GPD1VS|GPD2VS)
-		#endif
+		#define GCR19_INIT          (0x00|GPD2VS)
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -251,8 +245,8 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	//#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
-	#define GPHVSR_INIT				0x00
+	#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
+	// #define GPHVSR_INIT				0x00
 	/* GPI Voltage Selection Register (GPIVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
 	* BIT7     - GPI7 Input Voltage Selection
@@ -669,6 +663,9 @@
 #define LAN_RST_ON()            CLEAR_MASK(GPDRD,BIT(4))		/* LAN_RST# (aka MS_EC_RST#) */
 #define LAN_RST_OFF()           SET_MASK(GPDRD,BIT(4))			/* LAN_RST# (aka MS_EC_RST#) */
 
+#define WLAN_RST_ON()           CLEAR_MASK(GPDRH,BIT(3))		/* WLAN_RST# (aka MS_EC_RST#) */
+#define WLAN_RST_OFF()          SET_MASK(GPDRH,BIT(3))			/* WLAN_RST# (aka MS_EC_RST#) */
+
 #define GC6_MS_EN_ON()
 #define GC6_MS_EN_OFF()
 
@@ -790,7 +787,7 @@
 
 
 #define Read_WWAN_DET()         0
-#define Read_HDMI_In()          IS_MASK_CLEAR(GPDRE,BIT(0))
+#define Read_HDMI_In()          IS_MASK_SET(GPDRE,BIT(0))
 
 #define TYPE_C_AOU_ON()			/**/
 #define TYPE_C_AOU_OFF()		/**/

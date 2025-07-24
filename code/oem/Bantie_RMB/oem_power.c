@@ -553,6 +553,7 @@ UINT8 PF_MAINON_ON(void)
 	TS_PWR_ON();
 #endif
 	LAN_RST_OFF();
+	WLAN_RST_OFF();
 	TPM_S0I3_OFF();
 	TS_RST_OFF();
 
@@ -777,6 +778,7 @@ UINT8 PF_MainOffGPIO(void)
 UINT8 PF_MAINON_OFF_S3(void)
 {
 	LAN_RST_ON();
+	WLAN_RST_ON();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
@@ -1103,6 +1105,7 @@ UINT8 PF_RVCC_ON(void)
 		S5_ON();				/* Turn on 3VS5 power */
 		S55V_ON();				/* Turn on 5VS5(5VPCU) power */
 		LAN_RST_OFF();			/* assert LAN_RESET High */
+		WLAN_RST_OFF();			/* assert WLAN_RESET High */
 		Delay1MS(2);
 		APU_S5_ON();
 		Delay1MS(5);
@@ -1455,14 +1458,10 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 {
 	{ 0x0000,  					0,      0,  },	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF,  		    0,      0,  },	/* de-assert Power button */
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_ECPWROK_OFF,   	   	40,      0,  },	/* assert EC Power OK */
-#else
-	{ PF_ECPWROK_OFF,   	   	5,      0,  },	/* assert EC Power OK */
-#endif
 	{ PF_MainOffGPIO,           0,      0,  },
 	//	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power , move to PF_MAINON_OFF  */
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
+	{ PF_ECPWROK_OFF,   	   	0,      0,  },	/* assert EC Power OK */
 	{ PF_LANPOWER_OFF,			5,		0,	},	/* Turn off LAN power */
 	{ PF_USB_OFF,				5,		0,	},	/* Turn off USB power */
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
@@ -1533,11 +1532,6 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 {
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_ECPWROK_OFF, 	    	20,		0,  },
-#else
-	{ PF_ECPWROK_OFF, 	    	5,		0,  },
-#endif
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
 	{ PF_LANPOWER_OFF,			0,		0,	},
 	{ PF_USB_OFF,				0,		0,	},
@@ -1545,6 +1539,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_MainOffGPIO,           0,      0,  },
 	//	{ PF_VRON_OFF,				0,		0, 	},	/* move to PF_MAINON_OFF_S3 */
 	{ PF_MAINON_OFF_S3,    		5,      0,  },
+	{ PF_ECPWROK_OFF, 	    	0,		0,  },
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
 	{ PF_KBC_RST_ON, 	    	0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel
