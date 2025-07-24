@@ -440,7 +440,6 @@
 #define HP_TWO_STEPS_RESET_TIMER	FALSE
 #define HP_PWRBTN_RESET_RTC			TRUE
 #define SUP_26C1_SHUTDOWN_MODE
-#define SUP_26C1_SOC_SHUTDOWN
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define HP_BLT_SUPPORT				TRUE
