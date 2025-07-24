@@ -1123,6 +1123,9 @@ void PSWPressed(void)
 
 #endif
 				PF_DNBSWON_ON();
+#ifdef SUP_26C1_SHUTDOWN_MODE
+				ECQEvent(Q_PWR_BTN_PRESS, SCIMODE_NORMAL);
+#endif
 			}
 
 			break;
@@ -1156,6 +1159,9 @@ void PSWReleased(void)
 			 * release when system SLP_S3#/SLP_S4#/SLP_S5# ready
 			 */
 			PF_DNBSWON_OFF();
+#ifdef SUP_26C1_SHUTDOWN_MODE
+			ECQEvent(Q_PWR_BTN_RELEASE, SCIMODE_NORMAL);
+#endif
 		}
 
 #if (HP_TWO_STEPS_RESET_TIMER)
