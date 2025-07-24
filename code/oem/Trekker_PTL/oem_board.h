@@ -19,14 +19,13 @@
 typedef enum
 {
 	NULL_BOARDID,
-	ARL_H_GN21			= 0x01,
-	ARL_H_UMA			= 0x02,
-	RPL_H_UMA			= 0x03,
-	ARL_U_UMA			= 0x04,
-	PTL_H_UMA			= 0x05,
-	PTL_H_DIS			= 0x06,
-	PTL_H_UMA_H484_H444	= 0x07,
-	PTL_H_UMA_H404		= 0x08,
+	PTL_H_UMA_H444_4Xe	= 0x01,
+	PTL_H_UMA_H204_2Xe	= 0x02,
+	PTL_H_UMA_H444_10Xe	= 0x03,
+	PTL_H_UMA_H12Xe		= 0x04,
+	PTL_H_DIS			= 0x05,
+	PTL_H_UMA_H484_4Xe	= 0x06,
+	PTL_H_UMA_H404_4Xe	= 0x07,
 	//ARL_H_GN21_X4_145W	= 0x01,
 	//ARL_H_GN21_X4_80W	= 0x02,
 

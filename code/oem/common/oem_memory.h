@@ -959,7 +959,12 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
 #define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
 #define u8THERMISTOR4_TEMP      	ECMEM_U8(ECRAM+0x5A)  	/* GPI6 (TM6) Thermistor Temp */
-/* Free 0x035A */
+
+#ifdef SUP_CPU_BOARD_ID
+	#define u8CPU_Board_ID                	ECMEM_U8(ECRAM+0x5B)	/* CPU Board ID */
+#else
+	/* Free 0x035B */
+#endif
 #define u8CORE2_TEMP            	ECMEM_U8(ECRAM+0x5C)  	/* CPU Core #2 Temperature */
 #define u8SYSTEM_STATUS   	        ECMEM_U8(ECRAM+0x5D)
 #ifdef HP_LID_AUTO_WAKE_24C2

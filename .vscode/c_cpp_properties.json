@@ -1,14 +1,14 @@
 {
   "configurations": [
     {
-      "name": "Costa_GRG",
+      "name": "Trekker_PTL",
       "includePath": [
         "${workspaceFolder}/**"
       ],
       "forcedInclude": [
         "${workspaceFolder}/code/chip/chip_type.h",
-        "${workspaceFolder}/code/oem/Costa_GRG/oem_project.h",
-        "${workspaceFolder}/code/oem/Costa_GRG/oem_gpio.h"
+        "${workspaceFolder}/code/oem/Trekker_PTL/oem_project.h",
+        "${workspaceFolder}/code/oem/Trekker_PTL/oem_gpio.h"
       ],
       "browse": {
         "path": [
