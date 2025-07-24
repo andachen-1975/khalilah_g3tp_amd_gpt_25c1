@@ -96,13 +96,7 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if (PROJECT_PLATFORM == OPP_0B3_RMB)
-			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
-			#define GCR19_INIT          (0x00|GPD2VS|GPD0VS)
-		#else
-			// In eSPI mode the LPCRST pin is support 1.8v only
-			#define GCR19_INIT          (0x00|GPD1VS|GPD2VS)
-		#endif
+		#define GCR19_INIT          (0x00|GPD2VS)
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -251,8 +245,8 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	//#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
-	#define GPHVSR_INIT				0x00
+	#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
+	// #define GPHVSR_INIT				0x00
 	/* GPI Voltage Selection Register (GPIVSR)
 	* GPIO Volt Select , 0 : 3.3V , 1 : 1.8V
 	* BIT7     - GPI7 Input Voltage Selection
