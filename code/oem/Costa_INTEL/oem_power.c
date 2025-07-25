@@ -512,6 +512,20 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
+UINT8 PF_TS_Dev_ON(void)
+{
+	TS_RST_OFF();
+	TS_PWR_ON();
+	return 1;
+}
+
+UINT8 PF_TS_Dev_OFF(void)
+{
+	TS_RST_ON();
+	TS_PWR_OFF();
+	return 1;
+}
+
 /**
  * @brief Powers on S0 devices by enabling necessary power rails and peripherals.
  *
@@ -1418,7 +1432,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,             1,      0,  },
-	{ S0_Dev_Pwr_On,            10,     0,  },
+	//{ S0_Dev_Pwr_On,            10,     0,  },
+	{ S0_Dev_Pwr_On,            7,      0,  },
+	{ PF_TS_Dev_ON,             3,      0,  },
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
 	{ PF_VRON_ON,               0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
@@ -1459,6 +1475,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 #endif
 	{ PF_ECPWROK_OFF,           40,     0,  },
 	{ PF_MainOffGPIO,           1,      0,  },
+	{ PF_TS_Dev_OFF,            0,      0,  },
 	{ PF_MAINON_OFF,            0,      0,  },
 	{ PF_VRON_OFF,              5,      0,  },
 	{ S3_Usb_Dev_Pwr_Off,       10,     0,  },
