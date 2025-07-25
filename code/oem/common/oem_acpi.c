@@ -843,6 +843,8 @@ void ACPI_Cmd_5B_OOBE(void)
 				u8LEDSpecialMode = 0;
 				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 			}
+
+			u8LEDSpecialModeForce = TRUE;
 		}
 
 #endif

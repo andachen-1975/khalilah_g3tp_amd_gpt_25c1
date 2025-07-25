@@ -901,6 +901,10 @@ void keyboard_Backlit(UINT8 event)
 					CLEAR_MASK(u8SYS_MODEL, oobe_status);
 				}
 
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+				u8LEDSpecialModeForce = FALSE;
+#endif
+
 				/* Change Backlit status!!
 				   25C1: OFF -> 50% -> 100% */
 				switch (u8KBLed_Status_Last)
@@ -997,6 +1001,10 @@ void keyboard_Backlit(UINT8 event)
 				CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 				CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			}
+
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+			u8LEDSpecialModeForce = FALSE;
+#endif
 
 			/* Change Backlit status!! */
 			if (u8KBLed_Status_Last < KBBL_HALF)

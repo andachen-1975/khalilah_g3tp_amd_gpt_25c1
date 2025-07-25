@@ -1791,9 +1791,6 @@ UINT8 S5_S0Variable(void)
 			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 			u8LEDSpecialMode = 0;
 			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
-#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
-			u8LEDSpecialModeForce = FALSE;
-#endif
 		}
 	}
 
@@ -2051,9 +2048,6 @@ UINT8 S0_S5Variable(void)
 				u8Wmi_Brightness = 0;
 				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
 				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
-				u8LEDSpecialModeForce = TRUE;
-#endif
 			}
 		}
 	}
@@ -3450,9 +3444,6 @@ void Hook_LPCRST(void)
 					u8Wmi_Brightness = 0;
 					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
 					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
-					u8LEDSpecialModeForce = TRUE;
-#endif
 				}
 			}
 		}
@@ -3518,9 +3509,6 @@ void Hook_LPCRST(void)
 				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 				u8LEDSpecialMode = 0;
 				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
-#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
-				u8LEDSpecialModeForce = FALSE;
-#endif
 			}
 			else
 			{
