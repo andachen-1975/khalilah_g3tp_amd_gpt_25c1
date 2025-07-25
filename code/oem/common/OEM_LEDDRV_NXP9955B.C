@@ -130,13 +130,17 @@ void NXP9955B_OGH_Led_Task_Reload(void)
 	}
 
 	//OMCC Lighting MODE STATIC/OFF change>>>>>
-	if (u8Wmi_Brightness_ON_OFF_back != u8Wmi_Brightness_ON_OFF)
+	//if (u8Wmi_Brightness_ON_OFF_back != u8Wmi_Brightness_ON_OFF)
+	if (IS_MASK_SET(u8Wmi_Brightness_ON_OFF_back, OMCC_ON_OFF) != IS_MASK_SET(u8Wmi_Brightness_ON_OFF, OMCC_ON_OFF))
 	{
 		/* Clear OOBE status when OGH cmd is coming */
 		CLEAR_MASK(u8SYS_MODEL, oobe_status);
 		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 		CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 		u8KBLed_Timer = 0;
+#if (HP_25C2_RGB_KB_OOBE_ANIMATION)
+		u8LEDSpecialModeForce = FALSE;
+#endif
 
 		if (IS_MASK_SET(u8Wmi_Brightness_ON_OFF, OMCC_ON_OFF))
 		{
