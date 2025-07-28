@@ -769,6 +769,10 @@ const CBYTE Core_initsio_table[]=
 	0xF3,(EC_P80_Value+0x80),   /* P80 begin index of logical device    P80 value begin of BRAM */
 	0xF4,EC_P80_Value,          /* P80 end index of logical device      P80 value end of BRAM */
 	0xF5,EC_P80_Index,          /* P80 current index                    P80 value index of BRAM */
+#else
+	0xF3,0x00,   	/* P80 begin index of logical device    P80 value begin of BRAM and default is 0x00*/
+	0xF4,0x00,      /* P80 end index of logical device      P80 value end of BRAM and default is 0x3F */
+	0xF5,0x00,      /* P80 current index                    P80 value index of BRAM */
 #endif
 	0x30,0x01,  	/* Enable BRAM */
 
