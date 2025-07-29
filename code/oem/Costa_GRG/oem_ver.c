@@ -49,7 +49,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_GRG_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08031M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "080200";
 	#endif
