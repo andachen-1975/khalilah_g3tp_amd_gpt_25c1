@@ -900,9 +900,9 @@ typedef struct _ACPI_EC_SMBUS
 #define u8THERMISTOR2_TEMP      	ECMEM_U8(ECRAM+0x49)	/* GPI5 thermistor temp, TM5 */
 #define u8THERMISTOR3_TEMP      	ECMEM_U8(ECRAM+0x4A)	/* GPI4 thermistor temp, TM4 */
 #ifdef THERMISTOR4_SUPPORT
-#define u8THERMISTOR4_TEMP      	ECMEM_U8(ECRAM+0x4B)  	/* GPI6 (TM6) Thermistor Temp */
+	#define u8THERMISTOR4_TEMP      	ECMEM_U8(ECRAM+0x4B)  	/* GPI6 (TM6) Thermistor Temp */
 #else
-#define u8G781_SENSOR_TEMP         	ECMEM_U8(ECRAM+0x4B) 	/* G781 thermal IC temp */
+	#define u8G781_SENSOR_TEMP         	ECMEM_U8(ECRAM+0x4B) 	/* G781 thermal IC temp */
 #endif
 #define u8BAT1_STORAGE_MODE_STEP    ECMEM_U8(ECRAM+0x4C) 	/* battery storage mode control used, tool write this byte. */
 #define u8DEVICE_FLAG2              ECMEM_U8(ECRAM+0x4D)
@@ -2332,6 +2332,9 @@ typedef struct _SYS_AVG_I
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
+#endif
+#ifdef PLATFORM_OCP_SUPPORT
+	#define PState_BatChange		0xB0
 #endif
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)

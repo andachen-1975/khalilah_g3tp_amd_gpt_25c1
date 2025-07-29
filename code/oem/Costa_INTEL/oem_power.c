@@ -3887,7 +3887,7 @@ void CheckACINPowerOn(void)
 			&& ((u8BAT1_RSOC > u8BAT_S3WAKE_CAP)
 				&& IS_MASK_SET(u8BAT1_MISC3,bat1_valid))
 			&& (!CheckSystemAdpTooSmall_PWR_ON())
-			//		&& IS_MASK_SET(u8SYS_MISC5,acin_auto_poweron)
+			&& IS_MASK_SET(u8SYS_MISC5,acin_auto_poweron)
 			&& IS_MASK_SET(u8SYS_MISC4,sku_6u))
 	{
 		if (IS_MASK_SET(u8PowerSeq_Flag,PCH_Power_On))
