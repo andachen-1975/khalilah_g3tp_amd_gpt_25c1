@@ -6919,7 +6919,7 @@ static void Oem_Pd_CheckPortLimit(void)
 #endif
 #if 0		//(IEC62368_SUPPORT)
 
-	if (IS_MASK_SET(u8SYS_MISC1, thm_iec_62368))
+	if (IS_MASK_SET(u8SYS_MISC6, thm_iec_62368))
 	{
 		for (u8_pd_port=0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
 		{

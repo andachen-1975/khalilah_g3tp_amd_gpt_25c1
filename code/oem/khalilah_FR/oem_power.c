@@ -2319,7 +2319,7 @@ void S0_SXCommVar(void)
 	CLEAR_MASK(u8BIOS_OPTION_MODE,bios_advance_mode);
 	u8BIOS_Menu_HotKey=0;
 #if (IEC62368_SUPPORT)
-	CLEAR_MASK(u8SYS_MISC1, thm_iec_62368);
+	CLEAR_MASK(u8SYS_MISC6, thm_iec_62368);
 	CLEAR_MASK(u8SYS_MISC6,fan_override);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
