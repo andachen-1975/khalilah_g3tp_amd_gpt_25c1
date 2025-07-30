@@ -535,7 +535,6 @@ UINT8 PF_MAINON_ON(void)
 	}
 
 	MAINON_ON();
-	TS_PWR_ON();
 	LAN_RST_OFF();
 	WLAN_RST_OFF();
 	TPM_S0I3_OFF();

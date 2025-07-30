@@ -28,38 +28,29 @@
 #endif
 
 /**
- * @brief Controls the Privacy Panel based on system and privacy status.
+ * @brief Enables the touchscreen by resetting and enabling the touchscreen hardware.
  *
- * This function checks if the privacy SKU is enabled. If so, and the system is in S0 state
- * with the ACPI OS present, it reloads the privacy panel status and turns the privacy panel
- * ON or OFF accordingly. If the system is not in S0 state or ACPI OS is not present, it ensures
- * the privacy panel is turned OFF to avoid leakage current.
+ * This function performs the following actions:
+ * - Turns off the touchscreen reset signal (TS_RST_OFF).
+ * - Turns on the touchscreen enable signal (TS_EN_ON).
  *
- * Preconditions:
- * - The macros IS_MASK_SET, PRIVACY_ON, PRIVACY_OFF, and the variables u8SYS_MISC1, u8SYS_MISC3,
- *   privacy_sku, privacy_status, acpi_os, and SystemIsS0 must be defined elsewhere.
+ * Call this function to initialize or re-enable the touchscreen interface.
  */
-void PrivacyPanelControl(void)		// [CHECKED]
+void TouchScreenEnable(void)
 {
-	if (IS_MASK_SET(u8SYS_MISC3, privacy_sku))
-	{
-		if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
-		{
-			/* Re-Load Privacy panel status!! */
-			if (IS_MASK_SET(u8SYS_MISC3, privacy_status))
-			{
-				PRIVACY_ON();
-			}
-			else
-			{
-				PRIVACY_OFF();
-			}
-		}
-		else
-		{
-			// Turn off Privacy pin to avoid leakage current!!
-			PRIVACY_OFF();
-		}
-	}
+	TS_RST_OFF();
+	TS_EN_ON();
 }
 
+/**
+ * @brief Disables the touchscreen functionality.
+ *
+ * This function turns off the touchscreen by deactivating the enable signal
+ * and activating the reset signal. It is typically used to power down or
+ * reset the touchscreen hardware.
+ */
+void TouchScreenDisable(void)
+{
+	TS_EN_OFF();
+	TS_RST_ON();
+}
