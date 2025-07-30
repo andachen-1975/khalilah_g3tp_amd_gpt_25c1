@@ -337,7 +337,7 @@
 
 #define PORTB0_CTRL     INPUT           /* KB_BL_ET#			*/
 #define PORTB1_CTRL     INPUT           /* LID_EC#				*/
-#define PORTB2_CTRL     INPUT           /* TS_RST#_EC (3.3V/OD)	*/
+#define PORTB2_CTRL     OUTPUT          /* TS_RST#_EC (3.3V/OD)	*/
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
@@ -428,7 +428,7 @@
 #define PORTE4_CTRL     INPUT           /* ACIN					*/
 #define PORTE5_CTRL     OUTPUT          /* SUSON				*/
 #define PORTE6_CTRL     INPUT          	/* BAT_DISABLE_ODL		*/
-#define PORTE7_CTRL     INPUT          	/* EC_TS_ON (3.3V/OD)	*/
+#define PORTE7_CTRL     OUTPUT         	/* EC_TS_ON (3.3V/OD)	*/
 /*-----------------------------------------------------------------------------
  * GPIO Port F Registers define
  *----------------------------------------------------------------------------*/
@@ -809,8 +809,11 @@
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
 #define PCI_SERR_Ctrl()         GPCRH5                          /* PCI_SERR#	*/
 
-#define TS_PWR_ON()             /* TS_PWR_ON HI		*/
-#define TS_PWR_OFF()            /* TS_PWR_OFF LO	*/
+#define TS_PWR_ON()             GPCRE7=INPUT								/* TS_PWR_ON HI		*/
+#define TS_PWR_OFF()            GPCRE7=OUTPUT; CLEAR_MASK(GPDRE,BIT(7))		/* TS_PWR_OFF LO	*/
+
+#define TS_RST_ON()             GPCRB2=OUTPUT; CLEAR_MASK(GPDRB,BIT(2))		/* EC_TS_RST_ON LO	*/
+#define TS_RST_OFF()            GPCRB2=INPUT;								/* EC_TS_RST_OFF HI	*/
 
 #define TP_DISABLE_ON()			GPCRJ4=OUTPUT; CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
 #define TP_DISABLE_OFF()		GPCRJ4=INPUT; SET_MASK(GPDRJ,BIT(4))        /* TP DISABLE HI	*/
