@@ -809,8 +809,8 @@
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
 #define PCI_SERR_Ctrl()         GPCRH5                          /* PCI_SERR#	*/
 
-#define TS_EN_ON()             GPCRE7=INPUT								/* TS_EN_ON HI		*/
-#define TS_EN_OFF()            GPCRE7=OUTPUT; CLEAR_MASK(GPDRE,BIT(7))		/* TS_EN_OFF LO	*/
+#define TS_PWR_ON()             GPCRE7=INPUT								/* TS_PWR_ON HI		*/
+#define TS_PWR_OFF()            GPCRE7=OUTPUT; CLEAR_MASK(GPDRE,BIT(7))		/* TS_PWR_OFF LO	*/
 
 #define TS_RST_ON()             GPCRB2=OUTPUT; CLEAR_MASK(GPDRB,BIT(2))		/* EC_TS_RST_ON LO	*/
 #define TS_RST_OFF()            GPCRB2=INPUT;								/* EC_TS_RST_OFF HI	*/

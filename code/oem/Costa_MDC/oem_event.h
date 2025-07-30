@@ -58,8 +58,7 @@
 #define T_ACDC_AUTO_OFF					300		/* 600 sec*/
 #define T_LID_AUTO_ON					100		/* 100 sec */
 #define T_LID_AUTO_OFF					3600	/* 3600 sec*/
-#define T_TS_LID_OPEN					0		/* 0 sec */
-#define T_TS_LID_CLOSE					0		/* 0 sec */
+
 struct _EvtTask
 {
 	UINT8   		*EvtREG;

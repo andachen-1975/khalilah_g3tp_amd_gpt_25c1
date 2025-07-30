@@ -549,9 +549,13 @@ UINT8 PF_MAINON_ON(void)
 	}
 
 	MAINON_ON();
+#if (PLATFORM_ID == INTEL_PLATFORM)
+	TS_PWR_ON();
+#endif
 	LAN_RST_OFF();
 	WLAN_RST_OFF();
 	TPM_S0I3_OFF();
+	TS_RST_OFF();
 
 	if (IS_MASK_CLEAR(u8SYSTEM_FLAG1,uma_only_mode)
 			|| (u8System_Pwr_State == SYSTEM_S3_S0))
@@ -562,17 +566,6 @@ UINT8 PF_MAINON_ON(void)
 	return 1;
 }
 
-UINT8 PF_TS_Dev_ON(void)
-{
-	TouchScreenEnable();
-	return 1;
-}
-
-UINT8 PF_TS_Dev_OFF(void)
-{
-	TouchScreenDisable();
-	return 1;
-}
 
 UINT8 PF_SSD_ON(void)
 {
@@ -854,6 +847,18 @@ UINT8 PF_MAINON_OFF(void)
 	return 1;
 }
 
+UINT8 PF_TS_RST_LO(void)
+{
+	TS_RST_ON();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	return 1;
+}
+
+UINT8 PF_TS_RST_HI(void)
+{
+	TS_RST_OFF();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	return 1;
+}
+
 /**
  * @brief Turns on the VRON (Voltage Regulator ON) signal.
  *
@@ -1068,6 +1073,9 @@ UINT8 PF_G3_RTC_RST_DONE(void)
 UINT8 PF_SUSON_ON(void)
 {
 	SUSON_ON();
+#if (PLATFORM_ID == AMD_PLATFORM)
+	TS_PWR_ON();
+#endif
 	return 1;
 }
 
@@ -1414,20 +1422,26 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_SUSB,             0,      1,  },	/* check PCH SLP_S3# high */
 	{ PF_Read_SUSC,             0,      1,  },	/* check PCH SLP_S5# high */
 	{ PF_DNBSWON_OFF,           0,      0,  },	/* de-assert power button to PCH */
-	{ PF_SUSON_ON,              30,     0,  },	/* Turn on DDR power */
+	{ PF_SUSON_ON,              10,     0,  },	/* Turn on DDR power */
+	{ PF_TS_RST_HI,             20, 	0,	},
 	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
-	{ PF_MAINON_ON,            	7,     	0,  },	/* Turn on Main power */
-	{ PF_TS_Dev_ON,            	3,      0,  },	/* Enable touch screen module */
+	{ PF_MAINON_ON,            	10,     0,  },	/* Turn on Main power */
 	{ PF_SSD_ON,				10,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	1,      0,  },
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_Read_HWPG,            	20,     1,  },	/* All power ready */
+	{ ReadThmSensorID,          90,     0,  },
+	{ PF_VRON_ON,             	150,   	0,  },	/* Turn on Core power */
+#else
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
+#endif
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
 	{ PF_ECPWROK_ON,           	15,     0,  },	/* EC power ready to PCIe reset */
@@ -1448,13 +1462,13 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	//	{ PF_VRON_OFF,      	    0,      0,  },	/* Turn off Core power , move to PF_MAINON_OFF  */
 	{ PF_MAINON_OFF, 			5,		0,	},	/* Turn off main power */
 	{ PF_ECPWROK_OFF,   	   	0,      0,  },	/* assert EC Power OK */
-	{ PF_TS_Dev_OFF,            0,      0,  },	/* Turn off touch screen module */
 	{ PF_LANPOWER_OFF,			5,		0,	},	/* Turn off LAN power */
 	{ PF_USB_OFF,				5,		0,	},	/* Turn off USB power */
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
 	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
 	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
 	{ PF_SUSON_OFF,				5,		0,  },	/* Turn off DDR power */
+	{ PF_TS_RST_LO,             0, 		0,	},
 	{ PF_PCH_PROCHOT_OFF,		0,      0,  },	/* */
 	{ PF_RVCC_OFF,				0,		0,  },	/* Check Turn Off RVCC power */
 	{ PF_VOLMUTE_ON,			0,		0,  },
@@ -1479,12 +1493,10 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	 */
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ PF_SSD_ON,				5,		0,	},
-	{ S0_Dev_Pwr_On,            2,     	0,  },
-	{ PF_TS_Dev_ON,            	3,      0,  },	/* Enable touch screen module */
+	{ S0_Dev_Pwr_On,            5,     0,  },
 #else
 	{ PF_MAINON_ON, 			1,		0,	},
-	{ S0_Dev_Pwr_On,            7,     0,  },
-	{ PF_TS_Dev_ON,            	3,      0,  },	/* Enable touch screen module */
+	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_SSD_ON_S3,				0,		0,	},
 #endif
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
@@ -1493,7 +1505,11 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 #ifdef AMD_MODERN_STANDBY_S3
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+	{ PF_VRON_ON,				80, 	0,	},
+#else
 	{ PF_VRON_ON,				55, 	0,	},
+#endif
 #else
 	{ PF_VRON_ON,				60, 	0,	},
 #endif
@@ -1524,7 +1540,6 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	//	{ PF_VRON_OFF,				0,		0, 	},	/* move to PF_MAINON_OFF_S3 */
 	{ PF_MAINON_OFF_S3,    		5,      0,  },
 	{ PF_ECPWROK_OFF, 	    	0,		0,  },
-	{ PF_TS_Dev_OFF,            0,      0,  },	/* Turn off touch screen module */
 	{ PF_PCH_PROCHOT_OFF, 		0,      0,  },
 	{ PF_KBC_RST_ON, 	    	0,		0,  },
 	{ S0_S3Variable, 	   		0,		0,  },  // always in the end of tabel

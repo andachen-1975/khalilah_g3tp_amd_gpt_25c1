@@ -498,6 +498,8 @@ void Hook_Timer100msEventA(void)	// [CHECKED]
 #if (EC_LED_SUPPORT)
 	SystemLedManager();
 #endif
+	/* privacy panel control */
+	PrivacyPanelControl();
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif

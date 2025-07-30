@@ -12,7 +12,7 @@
 #ifndef OEM_LCD_H
 #define OEM_LCD_H
 
-extern void TouchScreenEnable(void);
-extern void TouchScreenDisable(void);
+extern void PrivacyPanelControl(void);
+
 #endif
 

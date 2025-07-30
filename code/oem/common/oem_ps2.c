@@ -331,7 +331,7 @@ BYTE Hook_DisableInternalTB(void)
  * - If the lid event is not set, powers on the touchscreen and enables it.
  *
  * The function assumes the existence of macros/functions for hardware control and bit manipulation:
- * - TP_DISABLE_ON(), TP_DISABLE_OFF(), 
+ * - TP_DISABLE_ON(), TP_DISABLE_OFF(), TS_PWR_ON(), TS_PWR_OFF()
  * - IS_MASK_SET(), IS_MASK_CLEAR(), SET_MASK(), CLEAR_MASK()
  *
  * Global variables used:
@@ -375,12 +375,12 @@ void ECControlTP(void)		// [CHECKED]
 			{
 				if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
 				{
-					TouchScreenDisable();
+					TS_PWR_OFF();
 					CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 				}
 				else
 				{
-					TouchScreenEnable();
+					TS_PWR_ON();
 					SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 				}
 			}

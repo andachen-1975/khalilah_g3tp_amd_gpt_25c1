@@ -525,6 +525,7 @@ UINT8 PF_MAINON_ON(void)
 	}
 
 	MAINON_ON();
+	TS_PWR_ON();
 	LAN_RST_OFF();
 	WLAN_RST_OFF();
 	TPM_S0I3_OFF();
@@ -4808,7 +4809,7 @@ void ThermistorHibernation(void)		// [CHECKED]
  *
  * This function monitors the system power state, fan status, and thermistor temperature.
  * If the system is in S0 state and the fan error count exceeds the maximum allowed while
- * the thermistor temperature is above the threshold (63ï¿½XC), it increments an abnormal
+ * the thermistor temperature is above the threshold (63¢XC), it increments an abnormal
  * time counter. If the abnormal time counter reaches 5, it sets the CPU temperature to
  * Tj_max, triggers a CPU hot event, and records the shutdown cause to notify the system
  * to enter S4 state for protection.

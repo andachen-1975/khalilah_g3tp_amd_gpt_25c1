@@ -766,11 +766,9 @@
 #define ShipMode_Off()
 //#endif
 
-#define TS_EN_ON()
-#define TS_EN_OFF()
+#define TS_PWR_ON()
+#define TS_PWR_OFF()
 
-#define TS_RST_ON()             CLEAR_MASK(GPDRB,BIT(2))		/* EC_TS_RST_ON LOW	*/
-#define TS_RST_OFF()            SET_MASK(GPDRB,BIT(2))			/* EC_TS_RST_OFF HI	*/
 
 #define HUB_PWR_ON()	// HUB_PWR (X33 to turn on sensor hub and sensor powewr)
 #define HUB_PWR_OFF()	// HUB_PWR (X33 to turn off sensor hub and sensor powewr)

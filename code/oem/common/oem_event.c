@@ -1580,15 +1580,10 @@ UINT8 GetLID_Status(void)
  */
 void LID_Close_Qk(void)
 {
-	u8LidDly_Ctrl_TS = T_TS_LID_CLOSE;
-
+	u8LidDly_Ctrl_TS = 0;
 	/* turn off TS power. */
-	if (u8LidDly_Ctrl_TS == 0)
-	{
-		TouchScreenDisable();
-		CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
-	}
-
+	TS_PWR_OFF();
+	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 	u8LidDly_Ctrl_TP = 0;
 	/* disable TP */
 	TP_DISABLE_ON();
@@ -1810,13 +1805,9 @@ void LID_Open(void)
 			CLEAR_MASK(u8KBTP_MISC1,tpd_send_ok);
 		}
 
-		u8LidDly_Ctrl_TS = T_TS_LID_OPEN;
-
-		if (u8LidDly_Ctrl_TS == 0)
-		{
-			TouchScreenEnable();
-			SET_MASK(u8PLATFORM_MISC, touch_screen_en);
-		}
+		u8LidDly_Ctrl_TS = 0;
+		TS_PWR_ON();
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 
 		if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 		{
