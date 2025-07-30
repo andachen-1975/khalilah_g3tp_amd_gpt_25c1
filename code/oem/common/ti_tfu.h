@@ -235,6 +235,7 @@ typedef struct
 {
 	uint8_t switchBank;
 	uint8_t copyActiveToBackup;
+	uint8_t donotresetfirmware;
 } tTFUcInput;
 
 // TPS6699X Firmware update protocol TFUq output parameters
