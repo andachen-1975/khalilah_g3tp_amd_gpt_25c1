@@ -1160,13 +1160,13 @@ UINT8 PF_Read_IMVP(void)
 
 UINT8 PF_TS_RST_LO(void)
 {
-	TS_RST_LO();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	TS_RST_ON();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
 	return 1;
 }
 
 UINT8 PF_TS_RST_HI(void)
 {
-	TS_RST_HI();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
+	TS_RST_OFF();            //(1) Set TS RST# pin to LOW. EC RAM BIT7 flag set 0.
 	return 1;
 }
 
@@ -4908,7 +4908,7 @@ void ThermistorHibernation(void)		// [CHECKED]
  *
  * This function monitors the system power state, fan status, and thermistor temperature.
  * If the system is in S0 state and the fan error count exceeds the maximum allowed while
- * the thermistor temperature is above the threshold (63¢XC), it increments an abnormal
+ * the thermistor temperature is above the threshold (63ï¿½XC), it increments an abnormal
  * time counter. If the abnormal time counter reaches 5, it sets the CPU temperature to
  * Tj_max, triggers a CPU hot event, and records the shutdown cause to notify the system
  * to enter S4 state for protection.
