@@ -37,23 +37,41 @@
 /* ----------------------------------------------------------------------------
 	EC Firmware Informations
    -------------------------------------------------------------------------- */
-#if (PROJECT_PLATFORM == OMEN_G3VA)
+#if (PROJECT_PLATFORM == OMEN_G3WQ)
 	/* ------------------------------------------------------------------------
 	* Quanta internal information
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
-	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3VA";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3WQ";
 	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/09";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_FR_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "98001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "20001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "9800T0";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "2000T0";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+#elif (PROJECT_PLATFORM == OMEN_G3WR)
+	/* ------------------------------------------------------------------------
+	* Quanta internal information
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G3WR";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/06/09";
+	/* ------------------------------------------------------------------------
+	* Customer informations
+	*------------------------------------------------------------------------*/
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Khalilah_DR_26C1";
+	#if (SUPPORT_M1_EC)
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "19001M";
+	#else
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "1900T0";
+	#endif
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+
 #endif
 
 void LoadECVerToRam(void)
