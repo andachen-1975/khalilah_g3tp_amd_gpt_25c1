@@ -679,13 +679,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* Enable hybrid power boost */
-				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
-				u16SBC_InCurr = u32AC_Limit_Boost_On;
-
-				if (SystemIsS0)
+				if (SystemIsS0 && IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
 				{
 					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 				}
+				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid)
 					 || (u8BAT1_RSOC <= Hybrid_boot_off_RSOC)
@@ -695,13 +694,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 					)
 			{
 				/* Disable hybrid power boost */
-				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
-				u16SBC_InCurr = u32ACLimit_BoostOff;
-
-				if (SystemIsS0)
+				if (SystemIsS0 && IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
 				{
 					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 				}
+				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}
 
 			if (SystemIsS5 || SystemIsDS5 || SystemIsS3)
