@@ -16,7 +16,12 @@
  * OEM_Event.C Debounce time setting
  */
 #define T_AC_DEBOUNCE               	1       // 50 ms    (timebase: 10 ms)
-#define T_AC_DEBOUNCE_QK            	5       // 50 ms    (timebase: 10 ms)
+#ifndef SUPPORT_ACOK_INT
+	#define T_AC_DEBOUNCE_QK            5       // 50 ms    (timebase: 10 ms)
+#else
+	#define T_AC_DEBOUNCE_QK            2       // 20 ms    (timebase: 10 ms)
+	#define T_AC_DEBOUNCE_QK_OUT		1       // 10 ms    (timebase: 10 ms)
+#endif
 #define T_PSW_DEBOUNCE              	10      // 100 ms   (timebase: 10 ms)
 #define T_BAT_DEBOUNCE              	15      // 150 ms   (timebase: 10 ms)
 #define T_LPCRST                    	1       // 10 ms    (timebase: 10 ms)

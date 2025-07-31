@@ -3625,7 +3625,11 @@ void EnterDeepSleep(void)
 #endif
 	ClearAllWUIStatus();
 	DisablePowerButtonWakeEvent();
+#ifndef SUPPORT_ACOK_INT
 	DisableACINWakeEvent();
+#else
+	EnableACINWakeEvent();
+#endif
 	DisableADPINWakeEvent();
 	DisableLidWakeEvent();
 	DisableBatteryWakeEvent();

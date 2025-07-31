@@ -613,6 +613,10 @@ void DisablePowerButtonWakeEvent(void)
 */
 void EnableACINWakeEvent(void)
 {
+#ifdef SUPPORT_ACOK_INT
+	CLEAR_MASK(IER14, Int_WKO114);
+	ISR14 = Int_WKO114;
+#endif
 	WUESR12 = BIT2;
 
 	if (Read_ACIN())
@@ -3218,6 +3222,19 @@ void ISR_CODE_OEM Hook_IRQ_INT119_WKO114(void)
 {
 	CLEAR_MASK(IER14, Int_WKO114);
 	ISR14 = Int_WKO114;
+#ifdef SUPPORT_ACOK_INT
+
+	if (SystemIsS0)
+	{
+		if (!Read_ACIN() && IS_MASK_SET(u8EVENT_STATUS, adapter_pin_quick))
+		{
+			HookAdapterOutProtection();
+			CPU_Prochot_Check();
+			GPU_Prochot_Check();
+		}
+	}
+
+#endif
 #ifdef HP_CONNECTEDSTANDBY
 	//if(xEC_HostCSFlg)
 	{

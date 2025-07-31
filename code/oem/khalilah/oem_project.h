@@ -670,6 +670,7 @@
 
 #define SATColNum						5		// The Column Number of SmartAdapterTab
 
+//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other

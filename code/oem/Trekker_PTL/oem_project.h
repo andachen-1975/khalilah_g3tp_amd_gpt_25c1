@@ -752,6 +752,7 @@
 
 #define SUP_20W_PD_ADP			TRUE	// Platform support 330W adapter
 
+//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other
