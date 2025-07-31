@@ -12,7 +12,5 @@
 #ifndef OEM_LCD_H
 #define OEM_LCD_H
 
-extern void PrivacyPanelControl(void);
-
 #endif
 

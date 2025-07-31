@@ -599,7 +599,7 @@ void PM2_Cmd_70(void)
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		TS_PWR_ON();
+		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* Enable TP wake */
 		TP_DISABLE_OFF();
@@ -627,7 +627,7 @@ void PM2_Cmd_71(void)
 		LID_CONTROL_Close();
 		/*Set the LID status is close. */
 		SET_MASK(u8EVENT_STATUS, evt_lid);
-		TS_PWR_OFF();
+		TS_EN_OFF();
 		CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
@@ -644,7 +644,7 @@ void PM2_Cmd_71(void)
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
-		TS_PWR_ON();
+		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
@@ -1839,24 +1839,24 @@ void PM2_Cmd_DD(void)
 }
 
 /*
- * Command DEH : turn on power of touch screen
+ * Command DEH : disable touch screen device
  */
 void PM2_Cmd_DE(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDE);
-	TS_PWR_OFF();
+	TS_EN_OFF();
 	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
 /*
- * Command DFH : turn off power of touch screen
+ * Command DFH : enable touch screen device
  */
 void PM2_Cmd_DF(void)
 {
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0xDF);
-	TS_PWR_ON();
+	TS_EN_ON();
 	SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 

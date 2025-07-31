@@ -595,7 +595,6 @@ static tTFUErrorCode tfuStreamDataBlock(uint8_t pdIndex, uint8_t blockNum)
 	return retCode;
 }
 
-#if 0
 /**
  * @brief  Sends TFUc (Complete) 4CC Command
  * @note   This function can automatically resets (With in few ms) the PD Controller to
@@ -608,7 +607,7 @@ static tTFUErrorCode tfuStreamDataBlock(uint8_t pdIndex, uint8_t blockNum)
  * @param  copyBank: 1 - Copies Valid Active Bank Data to  Backup Bank else do nothing
  * @retval TASK_RESULT_SUCCESS(0) if 4cc command is successful else > 0 value
 */
-static t4CCTaskResult tfuSendTFUc(uint8_t pdIndex, bool switchBank, bool copyBank)
+static t4CCTaskResult tfuSendTFUc(uint8_t pdIndex, bool switchBank, bool copyBank, bool donotreset)
 {
 	tCmdInOut inOut;
 	tTFUcInput tfucCmdArgs;
@@ -618,6 +617,7 @@ static t4CCTaskResult tfuSendTFUc(uint8_t pdIndex, bool switchBank, bool copyBan
 	memset(&data[0],0,PD_DATA1_LENGTH-1);
 	tfucCmdArgs.switchBank = (switchBank) ? TFUC_MAGIC_KEY : 0;
 	tfucCmdArgs.copyActiveToBackup = (copyBank) ? TFUC_MAGIC_KEY : 0;
+	tfucCmdArgs.donotresetfirmware = (donotreset) ? TFUC_MAGIC_KEY : 0;
 	inOut.cmd = cmd;
 	inOut.noCmdCheck = false;
 	inOut.cmdArgsLen = sizeof(tTFUcInput);
@@ -633,7 +633,6 @@ static t4CCTaskResult tfuSendTFUc(uint8_t pdIndex, bool switchBank, bool copyBan
 
 	return retStatus;
 }
-#endif
 
 /**
  * @brief  Implements the Topgun Firmware Update Programming Sequence through a State Machine
@@ -667,7 +666,11 @@ void tfuStateMachine(void)
 {
 	uint32_t deviceMode = 0;
 	uint8_t localPDIndex = 0;
+#ifdef TI_PD_PORT_ADDR_SWAP
+	gTFUHandle[localPDIndex].portI2CAddress = TI_PD2_SMB_ADDR;
+#else
 	gTFUHandle[localPDIndex].portI2CAddress = TI_PD1_SMB_ADDR;
+#endif
 	gTFUHandle[localPDIndex].ecOnI2c = I2C1_HOST;
 	gTFUHandle[localPDIndex].TFUStateMachine = TFU_START;
 	gTFUHandle[localPDIndex].RunTFUStateMachine = true;
@@ -693,6 +696,7 @@ void tfuStateMachine(void)
 			{
 				gTFUHandle[localPDIndex].blockIncrementer = 0;
 				gTFUHandle[localPDIndex].AppConfigOnly = false;
+				platformWaitInMilliseconds(3000);
 
 				if (TASK_RESULT_SUCCESS == tfuSendTFUs(localPDIndex))
 				{
@@ -956,6 +960,28 @@ void tfuStateMachine(void)
 
 			case TFU_APPCONFIG_COMPLETE:
 			{
+#if 1
+
+				if (TASK_RESULT_SUCCESS == tfuSendTFUc(localPDIndex, false, true, false))
+				{
+					//gTFUHandle[localPDIndex].TFUStateMachine = TFU_START;
+					platformWaitInMilliseconds(600);
+					getMode(gTFUHandle[localPDIndex].portI2CAddress, (uint8_t*) &deviceMode);
+					//platformUartPrint("LOG_INFO:TFU Image Download Successful\n");
+				}
+				else
+				{
+					gTFUHandle[localPDIndex].TFUStateMachine = TFU_START;
+
+					if (u8_TFUProcRetry <= MAX_TFUUPDATE_RETRY)
+					{
+						u8_TFUProcRetry+=1;
+						gTFUHandle[localPDIndex].RunTFUStateMachine = true;
+					}
+				}
+
+				break;
+#else
 				// jump out
 				//gTFUHandle[localPDIndex].TFUStateMachine = TFU_START;
 				sendSystemReset(gTFUHandle[localPDIndex].portI2CAddress, gTFUHandle[localPDIndex].ecOnI2c, true, false);
@@ -978,6 +1004,7 @@ void tfuStateMachine(void)
 				}
 
 				break;
+#endif
 			}
 
 			default:
@@ -1011,12 +1038,18 @@ UINT8 TI_PD_TFU_AppConfig(void)
 UINT8 TI_PD_Push_AppConfig_Check(void)
 {
 	UINT8 i, u8NeedPush2KB = FALSE;
+	UINT8 u8Port;
 	UINT8 u8BINVersion[8] = {0};
+#ifdef TI_PD_PORT_ADDR_SWAP
+	u8Port = PD_Port2;
+#else
+	u8Port = PD_Port1;
+#endif
 	memcpy((uint8_t*)&u8BINVersion[0],
 		   (uint8_t*)&appConfig[FW_CUSTOMERUSE_OFFSET],
 		   FW_CUSTOMERUSE_LENGTH);
 
-	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[0].address, TPS65988_REG_CUSTUSE, PD_I2C_Read_Buffer, 0))
+	if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[u8Port].address, TPS65988_REG_CUSTUSE, PD_I2C_Read_Buffer, 0))
 	{
 		for (i = 0; i < 8; i++)
 		{

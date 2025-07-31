@@ -1204,30 +1204,6 @@ void Hook_Oem_5X_Command(UINT8 acpi_cmd)
 }
 
 
-/**
- * @brief Enters the LID debug mode and configures the system accordingly.
- *
- * This function sets the system into LID debug mode by configuring various
- * hardware and software components. It ensures that the LID control is set
- * to input mode and handles specific configurations based on the system's
- * power state and LID status.
- *
- * @details
- * - Sets the `lid_factory_mode` flag in `u8SYS_MISC3`.
- * - Configures the LID control pin as input by calling `LID_CONTROL_Open()`.
- * - If `SUP_LID_DISABLE` is defined, enables the LID disable functionality
- *   by calling `LID_DISABLE_ON()`.
- * - If the system is in S0 state and the LID is closed:
- *   - Updates the LID status to open by clearing `evt_lid` and `evt_lid_quick`
- *     flags in `u8EVENT_STATUS`.
- *   - Triggers a LID switch event using `ECQEvent()`.
- *   - Powers on the touch screen by calling `TS_PWR_ON()` and sets the
- *     `touch_screen_en` flag in `u8PLATFORM_MISC`.
- *   - Enables touchpad wake functionality by calling `TP_DISABLE_OFF()`.
- *   - Clears the `tpd_send_ok` flag in `u8KBTP_MISC1`.
- *   - If `SUP_KB_LED_PWR` is defined, turns on the keyboard LED power by
- *     calling `KB_LED_PWR_ON()`.
- */
 void ACPI_Cmd_70_Enter_Lid_Debug(void)
 {
 	SET_MASK(u8SYS_MISC3, lid_factory_mode);
@@ -1244,7 +1220,7 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
 		ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		TS_PWR_ON();
+		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
@@ -1296,7 +1272,7 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		LID_CONTROL_Close();
 		/* Set the LID status is close. */
 		SET_MASK(u8EVENT_STATUS, evt_lid);
-		TS_PWR_OFF();
+		TS_EN_OFF();
 		CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* disable TP */
 		TP_DISABLE_ON();
@@ -1313,7 +1289,7 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid);
 		/* Set the LID status is open. */
 		CLEAR_MASK(u8EVENT_STATUS, evt_lid_quick);
-		TS_PWR_ON();
+		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 		/* enable TP wake */
 		TP_DISABLE_OFF();
@@ -2070,7 +2046,7 @@ void ACPI_Cmd_DE_Touch_Screen_Disable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDE);
-	TS_PWR_OFF();
+	TS_EN_OFF();
 	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
@@ -2080,7 +2056,7 @@ void ACPI_Cmd_DE_Touch_Screen_Disable(void)
  *
  * This function performs the following steps:
  * 1. Sends the 0x66 and 0xDF debug commands to the EC for initialization.
- * 2. Powers on the touchpad hardware by calling TS_PWR_ON().
+ * 2. Powers on the touchpad hardware by calling TS_EN_ON().
  * 3. Sets the `touch_screen_en` flag in the `u8PLATFORM_MISC` variable to enable the touchpad.
  *
  * @note Ensure that the EC and platform-specific variables are properly initialized
@@ -2090,7 +2066,7 @@ void ACPI_Cmd_DF_Touch_Screen_Enable(void)
 {
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0xDF);
-	TS_PWR_ON();
+	TS_EN_ON();
 	SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 }
 
@@ -2406,7 +2382,7 @@ void Hook_AA_MsUuidF34(void)
 		}
 
 		u16PanelOff_LEDOff_Time = 200;
-		TS_PWR_ON();
+		TS_EN_ON();
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
 

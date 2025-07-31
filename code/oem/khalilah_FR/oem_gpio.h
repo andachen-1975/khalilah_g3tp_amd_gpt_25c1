@@ -96,13 +96,8 @@
 	*/
 
 	#if (ESPI_INTERFACE_SUPPORT)
-		#if (PROJECT_PLATFORM == OMEN_G3VA)
-			// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
-			#define GCR19_INIT          (0x00|GPD2VS)
-		#else
-			// In eSPI mode the LPCRST pin is support 1.8v only
-			#define GCR19_INIT          (0x00|GPD1VS|GPD2VS)
-		#endif
+		// In eSPI mode the LPCRST pin is support 1.8v only and DNBSWONON HW with PU 3.3V
+		#define GCR19_INIT          (0x00|GPD2VS)
 	#else
 		// In LPC mode the LPCRST pin is support 3.3v only
 		#define GCR19_INIT          0x00
@@ -765,8 +760,11 @@
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
 #define PCI_SERR_Ctrl()         GPCRH5                          /* PCI_SERR#	*/
 
-#define TS_PWR_ON()             /* TS_PWR_ON HI		*/
-#define TS_PWR_OFF()            /* TS_PWR_OFF LO	*/
+#define TS_EN_ON()             /* TS_EN_ON HI		*/
+#define TS_EN_OFF()            /* TS_EN_OFF LO	*/
+
+#define TS_RST_ON()             /* EC_TS_RST_ON LOW	*/
+#define TS_RST_OFF()            /* EC_TS_RST_OFF HI	*/
 
 #define TP_DISABLE_ON()			CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
 #define TP_DISABLE_OFF()		SET_MASK(GPDRJ,BIT(4))        	/* TP DISABLE HI	*/

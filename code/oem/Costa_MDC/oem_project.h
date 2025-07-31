@@ -24,9 +24,9 @@
 #define OPP_0B3_HPT					0x85	/* AMD Hawk Point 0B3 */
 #define OPP_0B3_GRG					0x86	/* AMD Gorgon Point 0B3 */
 #define OPP_0B3_RMB					0x87	/* AMD Rambrandt 0B3 */
-#define OMEN_G3SB					0x88	/* AMD Dragon Range G3SB */
-#define OMEN_G3TS					0x89	/* AMD Gorgon Point G3TS */
-#define OMEN_G3VA					0x8A	/* AMD Fir Range G3VA */
+#define OMEN_G3WR					0x88	/* AMD Dragon Range G3WR */
+#define OMEN_G3WP					0x89	/* AMD Gorgon Point G3WP */
+#define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
 
 #define PROJECT_PLATFORM			OPP_0B3_MDC	/* EE is Nash Wang */
@@ -41,7 +41,7 @@
 
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
-	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
