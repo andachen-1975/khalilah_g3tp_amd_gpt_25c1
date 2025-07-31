@@ -308,7 +308,7 @@
  * --------------------------------------------------------------------------
  * GPB0(KB_BL_DET#)		GPI			0			0			0
  * GPB1(LID_EC#)		GPI			0			0			0
- * GPB2(EC_TS_RST#)		GPO			0			0			0
+ * GPB2(EC_TS_RST#)		GPO			0			0			1
  * GPB3(NBSWON#_EC)		GPI			0			0			0
  * GPB4(N/A)
  * GPB5(LAN_PWR_ON)		GPO			0			0			0
@@ -317,7 +317,7 @@
  */
 
 #define PORTB_INIT      0x90            /* PORT DATA	*/
-#define GPOTB_INIT		0x00            /* PORT GPO TYPE*/
+#define GPOTB_INIT		0x04            /* PORT GPO TYPE*/
 
 #define PORTB0_CTRL     INPUT       	/* KB_BL_DET#	*/		// modify
 #define PORTB1_CTRL     INPUT       	/* LID_EC#		*/
