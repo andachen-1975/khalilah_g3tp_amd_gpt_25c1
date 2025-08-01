@@ -672,7 +672,11 @@ void ECExitDeepDozeMode(void)
 	DisableExternalTimer3();
 #endif
 	DisablePowerButtonWakeEvent();
+#ifndef SUPPORT_ACOK_INT
 	DisableACINWakeEvent();
+#else
+	EnableACINWakeEvent();
+#endif
 	DisableADPINWakeEvent();
 	DisableLidWakeEvent();
 	DisableITPDWakeEvent();
