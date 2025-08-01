@@ -16,11 +16,20 @@
 #if (PMIC_FW_UPDATE_RICHTEK)
 #if (CONFIG_RICHTEK_RT3645)
 #define RICHTEK_BIN_ADDRESS		0x003D000
+#define RICHTEK_BIN_SIZE		0x200
+
+
+
 typedef struct richtek_header_struct
 {
 	char	customer[13];				/*	   Quanta	*/
+#if 0
 	char	signture[10];				/*	   G7JC_UMA_x	*/
 	char	device_ic[10];				/*	   RTQ3700FD	*/
+#else
+	char	signture[20];/*	   G7JC_UMA_RTQ3700FD*/
+#endif
+
 	char	date[8];					/*	  20250227	*/
 	unsigned short	payload_length;		/*	  Full payload bytescount	*/
 	unsigned char	checksum0[9];		/*	 GUI	*/
@@ -36,21 +45,93 @@ UINT16 u16RT_page_cnt ;
 UINT16 u16RT_cmd_cnt ;
 UINT8 u8RT_Addr ;
 
+/*strings are the same as rom data (update) richtek_header*/
 const char rts_customer_str[] = "Quanta     ";
+
+
+typedef struct board_pmic_fw_info_struct
+{
+	UINT8   BOARD_ID;
+	UINT8	signture[20];
+} board_pmic_fw_info;
+
+/*
+need update build.bat merge pimc bin
+*/
+const struct board_pmic_fw_info_struct board_pmic_info[]=
+{
+	{0,"G7JC_UMA_H484_H444  "},
+	{1,"G7JC_UMA_H404      	"},
+	{2,"G7JC_UMA_H12Xe      "},
+	{3,"G7JD_DIS_H12Xe      "},
+};
+
+#define BOARD_PMIC_ROM_TABLE_COUNT  sizeof(board_pmic_info)/sizeof(struct board_pmic_fw_info_struct)
+
+
+
+
+UINT8 get_board_select_index(void)
+{
+	switch (u8Board_Id)
+	{
+	case PTL_H_UMA_H444_4Xe :
+	case PTL_H_UMA_H484_4Xe :
+		return 0;
+		break;
+
+	case PTL_H_UMA_H204_2Xe :
+	case PTL_H_UMA_H404_4Xe :
+		return 1;
+		break;
+
+	case PTL_H_UMA_H444_10Xe :
+	case PTL_H_UMA_H12Xe :
+		return 2;
+		break;
+
+	case PTL_H_DIS :
+		return 3;
+		break;
+
+	default:
+		return 0;
+		break;
+	}
+}
+
 UINT8 check_rt_romdata_exist(void)
 {
 	UINT8 exist = 0;
+	UINT8 i;
 	ulong_32 p_start_addr = RICHTEK_BIN_ADDRESS;
-	const richtek_header *header = (const richtek_header *)(p_start_addr);
+	UINT8 list_count = BOARD_PMIC_ROM_TABLE_COUNT;
+	UINT8 prj_index = get_board_select_index();	//get from board id
 
-	if (!memcmp((const char *)&header->customer, &rts_customer_str[0], sizeof(rts_customer_str)-1))
+	for (i = 0; i < list_count; i++)
 	{
-		u16RT_page_cnt = header->page_count;
-		u16RT_cmd_cnt = header->cmd_count;
-		u16RT_cmd_cnt_check = (u16RT_cmd_cnt >> 8) | (u16RT_cmd_cnt << 8);
-		//u16RT_cmd_cnt_check = (u16RT_cmd_cnt_check - 3);
-		u8RT_Addr = header->address<<1;
-		exist = 1;
+		const richtek_header *header = (const richtek_header *)(p_start_addr+(RICHTEK_BIN_SIZE*i));
+
+		//if (!memcmp((const char *)&header->customer, &rts_customer_str[0], sizeof(rts_customer_str)-1))
+		if (!memcmp(header->customer, &rts_customer_str[0], sizeof(rts_customer_str)-1))
+		{
+			if (!memcmp(header->signture, &board_pmic_info[prj_index].signture[0], sizeof(board_pmic_info[prj_index].signture)-1))
+			{
+				u16RT_page_cnt = header->page_count;
+				u16RT_cmd_cnt = header->cmd_count;
+				u16RT_cmd_cnt_check = (u16RT_cmd_cnt >> 8) | (u16RT_cmd_cnt << 8);
+				//u16RT_cmd_cnt_check = (u16RT_cmd_cnt_check - 3);
+				u8RT_Addr = header->address<<1;
+				exist = 1;
+				u32_PMIC_Flash_Addr = (p_start_addr+(RICHTEK_BIN_SIZE*i));
+				//RamDebug(0x55);
+				//RamDebug(u32_PMIC_Flash_Addr>>24);
+				//RamDebug(u32_PMIC_Flash_Addr>>16);
+				//RamDebug(u32_PMIC_Flash_Addr>>8);
+				//RamDebug(u32_PMIC_Flash_Addr);
+				break;
+			}
+		}
 	}
 
 	return exist;
@@ -58,7 +139,8 @@ UINT8 check_rt_romdata_exist(void)
 
 UINT8 RT_Write_PageData(void)
 {
-	ulong_32 p_start_addr = RICHTEK_BIN_ADDRESS+ sizeof(richtek_header);
+	//	ulong_32 p_start_addr = RICHTEK_BIN_ADDRESS+ sizeof(richtek_header);
+	ulong_32 p_start_addr = u32_PMIC_Flash_Addr+ sizeof(richtek_header);
 	const unsigned char *edata = (const unsigned char *)(p_start_addr);
 	UINT8 retry = 3;
 	UINT16 update_cmd_cnt = 0;
@@ -340,6 +422,39 @@ UINT8 RT_Check_FW_Version(void)
 
 	return TRUE;
 }
+void RT_GET_CRC(void)
+{
+	switch (u8Board_Id)
+	{
+	case PTL_H_UMA_H444_4Xe :
+	case PTL_H_UMA_H484_4Xe :
+		u8RT_CRC1_Tbl = 0x10;
+		u8RT_CRC2_Tbl = 0xDF;
+		break;
+
+	case PTL_H_UMA_H204_2Xe :
+	case PTL_H_UMA_H404_4Xe :
+		u8RT_CRC1_Tbl = 0xBF;
+		u8RT_CRC2_Tbl = 0xDF;
+		break;
+
+	case PTL_H_UMA_H444_10Xe :
+	case PTL_H_UMA_H12Xe :
+		u8RT_CRC1_Tbl = 0x0F;
+		u8RT_CRC2_Tbl = 0xDF;
+		break;
+
+	case PTL_H_DIS :
+		u8RT_CRC1_Tbl = 0xFF;
+		u8RT_CRC2_Tbl = 0xDF;
+		break;
+
+	default:
+		u8RT_VR_Fail_Status = 0xCE;
+		break;
+	}
+}
+
 UINT8 RT_Check_CRC1_CRC2(void)
 {
 	// 0x0A - CRC1
@@ -350,7 +465,7 @@ UINT8 RT_Check_CRC1_CRC2(void)
 		// 0x0F - CRC2
 		if (RT_Read_Reg(RT_NVM_CRC2_REG, &u8RT_CRC2, RT_BYTE))
 		{
-			if ((u8RT_CRC1 != RT_CRC1) || (u8RT_CRC2 != RT_CRC2))
+			if ((u8RT_CRC1 != u8RT_CRC1_Tbl) || (u8RT_CRC2 != u8RT_CRC2_Tbl))
 			{
 				return FALSE;
 			}
@@ -406,6 +521,7 @@ UINT8 RT3645_Update_Function(void)
 		u8RT_VR_Update_Step = RT_Get_NVM_Status;
 		SET_MASK(u8RTM_EVENT, stop_smbus);	/* Avoid SMbus cmd overlap */
 		RTK_VR_FW_ON();						/* Need RTK_VR_FW turn to high to perform update FW */
+		RT_GET_CRC();
 
 		while (u8RT_VR_Update_Step != RT_Update_Done)
 		{
@@ -648,4 +764,8 @@ UINT8 RT3645_Update_Function(void)
 
 #endif
 #endif
+
+
+
+
 

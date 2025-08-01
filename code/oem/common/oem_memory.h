@@ -4679,7 +4679,9 @@ typedef struct _MSG_INFO
 #define u8_PMIC_Device_Type			ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status		ECMEM_U8(OEMRAM1E+0x31)
 /* Free 0x1E32 ~ 0x1E37 */
-
+#if (CONFIG_RICHTEK_RT3645)
+	#define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1E+0x34)
+#endif
 /* ### 0x1E38 ~ 0x1EFF ###
  * TI TPS6699x TFU (2K appconfig) update used
  */
@@ -4761,6 +4763,8 @@ typedef struct _RT_Check_Update_bit
 #define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x08)
 #define u8RT_CRC1					ECMEM_U8(OEMRAM1F+0x09)
 #define u8RT_CRC2					ECMEM_U8(OEMRAM1F+0x0A)
+#define u8RT_CRC1_Tbl				ECMEM_U8(OEMRAM1F+0x0B)
+#define u8RT_CRC2_Tbl				ECMEM_U8(OEMRAM1F+0x0C)
 
 #define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
 #define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)

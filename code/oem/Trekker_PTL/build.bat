@@ -100,8 +100,14 @@ FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
 
 :: add for richtek update.bin , need mapping to ld file
-copy .\rom\richtek\RTQ.bin RTQ.bin
+copy .\rom\richtek\G7JD_DIS_H12Xe.bin RTQ.bin
+copy .\rom\richtek\G7JC_UMA_H12Xe.bin RTQ1.bin
+copy .\rom\richtek\G7JC_UMA_H484_H444.bin RTQ2.bin
+copy .\rom\richtek\G7JC_UMA_H404.bin RTQ3.bin
 fu /OW temp.bin RTQ.bin temp.bin 0x3D000
+fu /OW temp.bin RTQ1.bin temp.bin 0x3D200
+fu /OW temp.bin RTQ2.bin temp.bin 0x3D400
+fu /OW temp.bin RTQ3.bin temp.bin 0x3D600
 :: add for tifu
 
 copy temp.bin %1.bin
