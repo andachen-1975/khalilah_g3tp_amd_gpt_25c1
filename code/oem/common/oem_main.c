@@ -509,6 +509,7 @@ void Hook_Timer100msEventA(void)	// [CHECKED]
 /*
  * Hook 100ms events B
  */
+extern UINT8 check_rt_romdata_exist(void);
 void Hook_Timer100msEventB(void)		// [CHECKED]
 {
 	if (SystemIsS0)
