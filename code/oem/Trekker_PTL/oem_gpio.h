@@ -502,11 +502,7 @@
 #define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
-	#define PORTH3_CTRL     OUTPUT         /* 5V_ON 				*/
-#else
-	#define PORTH3_CTRL     INPUT          /* 5V_ON 				*/
-#endif
+#define PORTH3_CTRL     OUTPUT          /* 5V_ON 				*/
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define PORTH4_CTRL     INPUT           /* RSVD		*/
 #else

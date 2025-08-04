@@ -818,9 +818,6 @@ void CS_User_Absent(void)
 #ifdef SUP_KB_LED_PWR
 						KB_LED_PWR_OFF();
 #endif
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
-						PM_PWRDN_ON();
-#endif
 					}
 				}
 
@@ -1026,9 +1023,6 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
 		{
 			TurnOnAllLED();
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
-			PM_PWRDN_OFF();
-#endif
 		}
 
 		if ((!u8Cs_Entry_LedOff) && (!u8HOST_CS_FLAG))
