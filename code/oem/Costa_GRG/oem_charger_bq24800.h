@@ -365,8 +365,8 @@
 	//#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 	#define BQ24800_0x3D_Setting_Init	0x693B
 	#define BQ24800_0x3D_Setting_4S1P	0x622B
-	#define BQ24800_0x3D_Setting_3S2P	0x492B
-	#define BQ24800_0x3D_Setting_2S1P	0x692B
+	#define BQ24800_0x3D_Setting_3S2P	0x492F
+	#define BQ24800_0x3D_Setting_2S1P	0x692F
 
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
