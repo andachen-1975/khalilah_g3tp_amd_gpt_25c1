@@ -255,9 +255,7 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
-	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
-		#define AMD_FW18_WA
-	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
+	#define AMD_FW18_WA
 	#if (PROJECT_PLATFORM == OPP_0B3_GRG)
 		#define APU_Z8_SUPPORT
 	#endif /*PROJECT_PLATFORM == OPP_0B3_GRG*/
@@ -703,7 +701,7 @@
 #define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
 #define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
 #define SUP_FN_MAJOR_HOTKEY
-//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
+#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other

@@ -29,7 +29,7 @@
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -703,7 +703,7 @@
 #define SUPPORT_AC_IN_LEARN					/* Define : KBC setting table requirment */
 #define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
 #define SUP_FN_MAJOR_HOTKEY
-//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
+#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other

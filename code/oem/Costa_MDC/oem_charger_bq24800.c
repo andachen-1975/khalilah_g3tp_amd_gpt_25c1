@@ -503,6 +503,9 @@ UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
  */
 void InitCharger(void)
 {
+#if (SUPPORT_M1_EC)
+	UINT8 i = 0;
+#endif
 	/*
 	 * Configuration Charge Option
 	 */
@@ -531,6 +534,24 @@ void InitCharger(void)
 	 */
 	u16SBC_DISCHG_I = BQ24800_0x39_Setting;
 	write_bat_charger(SBC_C_DC_I, &u16SBC_DISCHG_I);
+
+#if (SUPPORT_M1_EC)
+
+	u16SBC_Input_Current = BQ24800_0x3F_Setting_Init;
+	write_bat_charger(SBC_C_SYS_MIN_V, &u16SBC_Input_Current);
+
+	u16SBC_Charge_Current = 256;
+	write_bat_charger(SBC_C_CHG_I, &u16SBC_Charge_Current);
+
+	u16SBC_Charge_Voltage = 13200;
+	write_bat_charger(SBC_C_CHG_V, &u16SBC_Charge_Voltage);
+
+	for(i = 0; i < 16; i++)
+	{
+		DelayXms(250);
+	}
+
+#endif
 }
 
 /**
@@ -679,9 +700,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* Enable hybrid power boost */
+				if (SystemIsS0 && IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+				}
 				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
-				ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 			}
 			else if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid)
 					 || (u8BAT1_RSOC <= Hybrid_boot_off_RSOC)
@@ -691,9 +715,12 @@ void ChargerMethod(void)		// NEED TO CHECK
 					)
 			{
 				/* Disable hybrid power boost */
+				if (SystemIsS0 && IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+				}
 				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
 				u16SBC_InCurr = u32ACLimit_BoostOff;
-				ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 			}
 
 			if (SystemIsS5 || SystemIsDS5 || SystemIsS3)
