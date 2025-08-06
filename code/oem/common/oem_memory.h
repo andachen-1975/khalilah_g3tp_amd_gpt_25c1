@@ -4403,13 +4403,22 @@ typedef struct _FAN_ERROR_LOG
 #if (TYPEC_PD_TYPE & TI_PD)
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
+typedef struct pd_battery_update_done
+{
+
+	UINT8 U8_update_done[2];	// A8 - A9
+
+} U_pd_battery_update_done;
+
 #if (HP_PD_UCSI_MSG_SUPPORT)
-	#define pd_battery_delay_count	ECMEM_U16(OEMRAM17+0xA2)
-	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
-	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
+
+	#define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))	// A2 - A5
+	#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)	// A6 - A7
+	#define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))		// A8 - A9
+
 #endif
 
-/* Free 0x17A7  ~ 0x17AF */
+/* Free 0x17AA  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

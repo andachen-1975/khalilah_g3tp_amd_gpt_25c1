@@ -2498,6 +2498,14 @@ void PD_Init_Var(UINT8 PortN, UINT8 all)		// NEED TO CHECK 0507
 	asPDDataS[PortN].BC12Current = 0x00;
 	asPDDataS[PortN].FAStat = 0x00;
 	u8PD_WDT_Timer = 10;
+#if (HP_PD_UCSI_MSG_SUPPORT)
+	pd_battery_update_done.U8_update_done[0] = 0;
+	PdBattery.Ucsi.raw[0].DelayCount = 0;
+#if (PD_PortAll >= 2)
+	pd_battery_update_done.U8_update_done[1] = 0;
+	PdBattery.Ucsi.raw[1].DelayCount = 0;
+#endif
+#endif
 #if (Support_HP_ADP_PDO_SELECT)
 	CLEAR_MASK(hp_pd_adp_selcet[PortN],get_pdo_list+get_active_pdo+get_svid_flg+allow_send_SRDY+check_complete_flg);
 #endif
@@ -3696,9 +3704,36 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
+			case System_100W:
+				if (u32Adp_Watt >= (65*2))
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+				}
+
+				break;
+
 			case System_65W:
 			case System_45W:
-				if (u32Adp_Watt >= (25*2))
+				if (u32Adp_Watt >= (45*2))
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
 					{
