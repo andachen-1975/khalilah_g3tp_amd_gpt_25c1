@@ -1017,6 +1017,9 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		Fan2ThermalManager();
 	}
 
+#ifdef Monitor_ACIN_Auto_PowerOn
+	MonitorACINPowerOn();
+#endif
 #if (INTEL_DPTF_SUPPORT)
 	/* check DPTF driver */
 	CheckDPTFdriver();

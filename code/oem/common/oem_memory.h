@@ -1860,7 +1860,7 @@ typedef struct _EVT_DEB_Data
 
 typedef struct _ANX_74xx_CTL
 {
-	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register 0x04E8*/	
+	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register 0x04E8*/
 	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register 0x04E9*/
 	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register 0x04EA*/
 	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register 0x04EB - 0x04EE*/
@@ -2519,7 +2519,14 @@ typedef struct _PD_Data
 	#define Mux_Err_Handle_AltReEntry	BIT6	/* 1: Need Error Handle Re entry Alt mode */
 	#define Mux_Err_Handle_Done         BIT7	/* 1: Error Handle done */
 #endif
-/* Free 0x08C6 ~ 0x08CB  */
+
+#ifdef Monitor_ACIN_Auto_PowerOn
+	#define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
+	#define	AC_IN_Trigger				BIT0	/*1:AC detected*/
+	/* Free 0x08C7 ~ 0x08CB  */
+#else
+	/* Free 0x08C6 ~ 0x08CB  */
+#endif
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!

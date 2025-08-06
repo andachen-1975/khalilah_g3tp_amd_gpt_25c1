@@ -420,6 +420,8 @@
 #define HP_PD_UCSI_MSG_SUPPORT		TRUE	/* True : support 25C1 UCSI message of PD adapter */
 //#define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
 
+#define	Monitor_ACIN_Auto_PowerOn	// Support Power ON when AC detected
+
 /*
  * Control ACPI
  */

@@ -3909,6 +3909,26 @@ void CheckACINPowerOn(void)
 	}
 }
 
+
+/**
+ * @brief	Check if the system should power on when AC-IN is detected and contract is established.
+ *
+ * When AC is plugged in and power (wattage) is received, execute CheckACINPowerOn() once.
+ * - Step 1: When AC is plugged in, set the AC_IN_Auto_On flag.
+ * - Step 2: After contract is established, call CheckACINPowerOn() once and clear the AC_IN_Trigger flag.
+ * - Step 3: If AC is unplugged, clear both the AC_IN_Trigger flag.
+ */
+#ifdef Monitor_ACIN_Auto_PowerOn
+void MonitorACINPowerOn(void)
+{
+	if ((IS_MASK_SET(u8Auto_Power_On_Status,AC_IN_Trigger)
+			&& (u8SMART_ADAPTER_STATUS == ADP_WMI_Regular || u8SMART_ADAPTER_STATUS == ADP_WMI_Light)))
+	{
+		CLEAR_MASK(u8Auto_Power_On_Status,AC_IN_Trigger);
+		CheckACINPowerOn();
+	}
+}
+#endif
 /**
  * @brief Handles Low Power Controller Reset (LPCRST) event.
  *

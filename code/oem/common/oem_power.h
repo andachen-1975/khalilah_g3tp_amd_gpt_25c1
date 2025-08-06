@@ -276,7 +276,9 @@ extern void DisableS5_ON(void);
 	extern void Oem_CamCtrl(void);
 #endif
 
-
+#ifdef Monitor_ACIN_Auto_PowerOn
+	extern void	MonitorACINPowerOn(void);
+#endif
 /*-----------------------------------------------------------------------------
  * ModernStandby Calling Prototype
  *---------------------------------------------------------------------------*/
