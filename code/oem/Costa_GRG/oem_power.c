@@ -2416,7 +2416,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8POWER_FLAG2,quickweb_mode);
 	CLEAR_MASK(u8POWER_FLAG3,quick_web_en);
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
-	u8Thmister_Hot_Time = 0;
+	u8Thmister_Hot_Cnt = 0;
 	u8SYS_WAKE_SOURCE = 0;
 
 	if (u8SLEEP_TYPE == 0x05)
@@ -4724,7 +4724,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			{
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
-				u8Thmister_Hot_Time = 0;
+				u8Thmister_Hot_Cnt = 0;
 				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
 			}
 		}

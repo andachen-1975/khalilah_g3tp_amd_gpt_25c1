@@ -2412,7 +2412,7 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8POWER_FLAG2,quickweb_mode);
 	CLEAR_MASK(u8POWER_FLAG3,quick_web_en);
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
-	u8Thmister_Hot_Time = 0;
+	u8Thmister_Hot_Cnt = 0;
 	u8SYS_WAKE_SOURCE = 0;
 
 	if (u8SLEEP_TYPE == 0x05)
