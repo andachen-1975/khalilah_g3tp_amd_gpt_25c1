@@ -2206,7 +2206,8 @@ typedef struct _BAT_DATA_LAST
 #define lid_wake_pwrsw				BIT6
 #define lid_wake_pwrseq				BIT7
 #define u8GPU_D_Cause				ECMEM_U8(OEMRAM7+0xBB)
-/* Free 0x07BC ~ 0x07BF */
+#define u8PD_DP_Notify_Delay		ECMEM_U8(OEMRAM7+0xBC)
+/* Free 0x07BD ~ 0x07BF */
 
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
 #define apml_pwr_data_Cmd30_SPL		ECMEM_U8(OEMRAM7+0xC0)
