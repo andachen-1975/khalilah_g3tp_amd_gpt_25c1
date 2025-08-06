@@ -1143,7 +1143,10 @@ void ACPI_Cmd_5B_OOBE(void)
 	 * set OOBE flag when force on keyboard back light in OOBE!!
 	 */
 	SET_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
-	SET_MASK(u8SYS_MODEL, oobe_status);;
+	SET_MASK(u8SYS_MODEL, oobe_status);
+#ifdef SUP_FN_AUTO
+	SET_MASK(u8SYS_MISC1, action_key_en);
+#endif
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
 
 	if (u8SKU_ID == PerKey)

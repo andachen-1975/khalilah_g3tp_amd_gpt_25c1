@@ -584,6 +584,9 @@ void OemFWInitialize(void)
 #ifdef SUP_PROT_NVDC
 	PROT_NVDC_Timer = PROT_NVDC_Timer_Limit;
 #endif
+#ifdef SUP_FN_AUTO
+	SET_MASK(u8SYS_MISC1, action_key_en + fn_switch_auto);
+#endif
 }
 
 /**
