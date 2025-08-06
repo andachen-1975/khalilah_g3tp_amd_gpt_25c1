@@ -101,6 +101,7 @@ void OST_IR_Sensor_Service(void)		// [CHECKED]
 			else
 			{
 				SET_MASK(u8IR_Error_Status, IR_FW_VER_ERROR);
+				u8IR_Service_Status = READ_FW_VER_STEP1;
 			}
 		}
 
@@ -625,9 +626,8 @@ UINT8 Read_OST_IR_FW_Ver_Step2(void)
 {
 	UINT8 result = FALSE;
 	I2C_WR_BUFFER[0] = 0x86;
-	I2C_WR_BUFFER[1] = 0x21;
 
-	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 2, &I2C_WR_BUFFER[0], 2, &IR_Version[0]))
+	if (I2CCompatibleWrite2Read(IRSensorSMBusChannel, OSTIRSensorAddr, 1, &I2C_WR_BUFFER[0], 2, &IR_Version[0]))
 	{
 		result = TRUE;
 	}

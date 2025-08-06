@@ -470,7 +470,7 @@
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
 #define DISABLE_FAN_ERRORS			FALSE	// false : enable Fan error (BIOS will dispatch in DB)
-#define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
+#define VGA_TEMP_SENSOR_SUPPORT     FALSE    // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
 #define IR_SENSOR_SUPPORT			FALSE	// True : Support IR sensor, if support then check what IR sensor vendor is? TI or OST

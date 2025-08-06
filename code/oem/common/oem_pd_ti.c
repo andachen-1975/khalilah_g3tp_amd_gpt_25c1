@@ -3964,7 +3964,7 @@ static void Oem_Pd_CheckPortPwr(void)
 			&& IS_MASK_SET(asPDDataS[1].Status0, PdRunInNormal)	/* wait initial finish */
 	   )
 	{
-		if (PortPowerWatt >= 0x81) // 64.9W (15V4.33A)
+		if (PortPowerWatt >= 0x81 && ((SystemIsS5 && IS_MASK_SET(u8SYS_MODEL, usb_charge_en)) || SystemIsS0))  // 64.9W (15V4.33A)
 		{
 			if (PortNum == 0)
 			{
@@ -4092,10 +4092,11 @@ static void Oem_Pd_CheckPortPwr(void)
 				}
 			}
 		}
-		else if (!PortPowerWatt)
+		else if (!PortPowerWatt || (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
 		{
-			if (IS_MASK_CLEAR(asPDDataS[0].PwrStat, PD_Ada+PD_Enable)
-					&& IS_MASK_CLEAR(asPDDataS[1].PwrStat, PD_Ada+PD_Enable)
+			if ((IS_MASK_CLEAR(asPDDataS[0].PwrStat, PD_Ada+PD_Enable)
+					&& IS_MASK_CLEAR(asPDDataS[1].PwrStat, PD_Ada+PD_Enable))
+					|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en))
 			   )
 			{
 				if (IS_MASK_SET(u8TIUnConsPWRStatus, SETP0) || IS_MASK_SET(u8TIUnConsPWRStatus, SETP1))
