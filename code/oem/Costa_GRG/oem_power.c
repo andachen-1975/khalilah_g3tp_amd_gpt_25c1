@@ -933,6 +933,16 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (u8System_Pwr_State == SYSTEM_S5_S0)
+	{
+		PM2_Cmd_B0();
+	}
+
+#endif
+#endif
 	return 1;
 }
 
@@ -2244,6 +2254,11 @@ void OEM_S0_SXCommVar(void)
 	/* Keep battery changed notice flag for BIOS read.
 	 * Request BIOS to clear this flag after BIOS read */
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
+#endif
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+	PM2_Cmd_B1();
+#endif
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 }

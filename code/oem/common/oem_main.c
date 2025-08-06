@@ -562,6 +562,19 @@ void DelayTask100ms(void)		// [CHECKED]
 #ifdef AMD_STT_V20
 	apmlPowerLimitUpdate();
 #endif
+#ifdef SUPPORT_PD_DP_DEVICE_NOTIFY
+
+	if (u8PD_DP_Notify_Delay)
+	{
+		u8PD_DP_Notify_Delay--;
+
+		if (!u8PD_DP_Notify_Delay)
+		{
+			ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+		}
+	}
+
+#endif
 }
 
 /*

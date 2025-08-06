@@ -938,6 +938,7 @@ void PM2_Cmd_86(void)
 {
 	ResetSCIEvent();
 	SET_MASK(u8SYS_MISC1,acpi_os);
+	u8BIOS_CMD = 0x00;
 #if (HP_GAMING_MODEL)
 	HpOghInit();
 #endif

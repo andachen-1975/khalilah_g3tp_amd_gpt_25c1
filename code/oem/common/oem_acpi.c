@@ -1418,6 +1418,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	EC6266_RamDebug(0x86);
 	ResetSCIEvent();
 	SET_MASK(u8SYS_MISC1,acpi_os);
+	u8BIOS_CMD = 0x00;
 	/*
 	 * u8HP_Sys_Flag@Dim_Recover=0;
 	 * MaxPstate=CPU_Speed_Info >> 4;

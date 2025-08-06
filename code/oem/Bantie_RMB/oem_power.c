@@ -933,6 +933,16 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (u8System_Pwr_State == SYSTEM_S5_S0)
+	{
+		PM2_Cmd_B0();
+	}
+
+#endif
+#endif
 	return 1;
 }
 
@@ -1427,15 +1437,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	1,      0,  },
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_Read_HWPG,            	20,     1,  },	/* All power ready */
-	{ ReadThmSensorID,          90,     0,  },
-	{ PF_VRON_ON,             	150,   	0,  },	/* Turn on Core power */
-#else
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },
-#endif
 	{ InitThmSensor1,           0,      1,  },
 	{ InitThmSensor2,           0,      1,  },
 	{ PF_ECPWROK_ON,           	15,     0,  },	/* EC power ready to PCIe reset */
@@ -1501,11 +1505,7 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_Read_HWPG, 			10,		1,	},
 	//	{ PF_Enable_HSPI, 			10, 	0,	},
 #ifdef AMD_MODERN_STANDBY_S3
-#if (PROJECT_PLATFORM == OPP_0B3_MDC)
-	{ PF_VRON_ON,				80, 	0,	},
-#else
 	{ PF_VRON_ON,				55, 	0,	},
-#endif
 #else
 	{ PF_VRON_ON,				60, 	0,	},
 #endif
@@ -2254,6 +2254,11 @@ void OEM_S0_SXCommVar(void)
 	/* Keep battery changed notice flag for BIOS read.
 	 * Request BIOS to clear this flag after BIOS read */
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
+#endif
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+	PM2_Cmd_B1();
+#endif
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 }

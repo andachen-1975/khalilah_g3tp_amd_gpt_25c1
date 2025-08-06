@@ -676,7 +676,7 @@ void InitOemVariable(void)
 	u8BAT1_OTP_S5_Time = 0;
 	u8BAT1_OTP_On_Time = 0;
 	u8BAT1_OTP_Off_Time = 0;
-	u8MCPP_TimeOut_Time = 5;
+	u8MCPP_TimeOut_Time = 7;
 #ifdef BBK_PROTECT_SUPPORT
 	Get_BbkLockStatus();
 #endif

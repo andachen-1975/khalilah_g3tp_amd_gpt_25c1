@@ -1314,7 +1314,8 @@ void PD_DP_DEVICE_NOTIFY(void)
 				if (IS_MASK_CLEAR(u8PD_DEVICE, (PD_Port_1_DP << i)))
 				{
 					SET_MASK(u8PD_DEVICE, (PD_Port_1_DP << i));
-					ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+					//ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+					u8PD_DP_Notify_Delay = 30;	/* 3 sec */
 				}
 			}
 			else
@@ -1323,6 +1324,7 @@ void PD_DP_DEVICE_NOTIFY(void)
 				{
 					CLEAR_MASK(u8PD_DEVICE, (PD_Port_1_DP << i));
 					ECQEvent(Q_PD_DP_DEVICE, SCIMODE_NORMAL);
+					u8PD_DP_Notify_Delay = 0;
 				}
 			}
 		}

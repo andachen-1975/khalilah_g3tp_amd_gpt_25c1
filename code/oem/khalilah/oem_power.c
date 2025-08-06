@@ -832,8 +832,10 @@ UINT8 PF_MAINON_OFF_S3(void)
  */
 UINT8 PF_MAINON_OFF(void)
 {
+#if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
+#endif
 	MAINON_OFF();
 	LTE_POWER_OFF();
 #if (PLATFORM_ID == AMD_PLATFORM)
@@ -930,6 +932,16 @@ UINT8 PF_ECPWROK_ON(void)
 	ECPWROK_ON();
 #if (PROJECT_PLATFORM == OMEN_G3V)
 	SSD2_RST_OFF();
+#endif
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (u8System_Pwr_State == SYSTEM_S5_S0)
+	{
+		PM2_Cmd_B0();
+	}
+
+#endif
 #endif
 	return 1;
 }
@@ -2259,6 +2271,11 @@ void OEM_S0_SXCommVar(void)
 	/* Keep battery changed notice flag for BIOS read.
 	 * Request BIOS to clear this flag after BIOS read */
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
+#endif
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+	PM2_Cmd_B1();
+#endif
 #endif
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 #if (PROJECT_PLATFORM == OMEN_G3V)

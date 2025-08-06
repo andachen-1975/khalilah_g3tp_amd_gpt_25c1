@@ -26,5 +26,7 @@
 extern void service_pm2(void);
 extern void Hook_68Port(UINT8 pPM2Cmd);
 extern void Hook_6CPort(UINT8 pPM2Cmd);
+extern void PM2_Cmd_B1(void);
+extern void PM2_Cmd_B0(void);
 
 #endif
