@@ -517,6 +517,9 @@ typedef struct _IVT_DBG
 #define uIVT_DBG					(*((U_IVT_DBG *)(OEMRAM2+0x50)))
 #define uIVectDbg					uIVT_DBG.u8Data_Buf
 
+/* Free 0x0260 ~ 0x0263 */
+
+
 /* ### 0x0264 ~ 0x0277 ###
  * Keyboard Controller variable location
  */
@@ -962,7 +965,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_RTL_TEMP             	ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
 #define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
 #define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
-
+/* Free 0x035A */
 #ifdef SUP_CPU_BOARD_ID
 	#define u8CPU_Board_ID                	ECMEM_U8(ECRAM+0x5B)	/* CPU Board ID */
 #else
@@ -1857,10 +1860,10 @@ typedef struct _EVT_DEB_Data
 
 typedef struct _ANX_74xx_CTL
 {
-	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register */
-	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register */
-	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register */
-	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register */
+	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register 0x04E8*/	
+	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register 0x04E9*/
+	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register 0x04EA*/
+	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register 0x04EB - 0x04EE*/
 } U_ANX_74xx_CTL;
 #define uANX_74xx_CTL          		(*((U_ANX_74xx_CTL *)(OEMRAM4+0xE8)))
 #define u8Anx74xx_Fail_Times		uANX_74xx_CTL.Anx74xx_Fail
@@ -1868,6 +1871,7 @@ typedef struct _ANX_74xx_CTL
 #define u8Amx7484_Index				uANX_74xx_CTL.Anx74xx_Index
 #define ANX74XX_DATA				uANX_74xx_CTL.Anx74xx_Data
 
+/* Free 0x04EF */
 /* ### 0x04F0 ~ 0x04FF ###
  * Keybaord Back-Light Control Variable
  */
@@ -2515,7 +2519,7 @@ typedef struct _PD_Data
 	#define Mux_Err_Handle_AltReEntry	BIT6	/* 1: Need Error Handle Re entry Alt mode */
 	#define Mux_Err_Handle_Done         BIT7	/* 1: Error Handle done */
 #endif
-/* Free 0x08B6 ~ 0x08CB  */
+/* Free 0x08C6 ~ 0x08CB  */
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!
@@ -2524,6 +2528,8 @@ typedef struct _PD_Data
 /* Free 0x08CD */
 #define	u8Fan2_CPUTbl_RPM 			ECMEM_U8(OEMRAM8+0xCE)
 #define	u8Fan2_VGATbl_RPM 			ECMEM_U8(OEMRAM8+0xCF)
+
+/* Free 0x08D0 - 0x08DF */
 
 #define	u8VGATbl_Fan1RPM_Step1 		ECMEM_U8(OEMRAM8+0xE0)	/* (app) Thermal Table */
 #define	u8VGATbl_Fan1RPM_Step2 		ECMEM_U8(OEMRAM8+0xE1)	/* (app) Thermal Table */
@@ -3467,6 +3473,8 @@ typedef struct _UCSI_Tunnel_Data
 #define U_pPPM						((T_PPM_HANDLE *)(OEMRAMD+0x30))
 #define pPPM						(*U_pPPM)
 
+/* Free 0x0D61 - 0x0DCF */
+
 /* ### 0x0DD0 ~ 0x0DFF ###  (It shall be fixed at this address for BIOS/PPM access)
  * Totally 48 bytes (UCSI Data Buffer) for UCSI OPM <--> PPM data exchange
  */
@@ -3638,6 +3646,8 @@ typedef struct _Msg_Out_Buf
 #define OMCC_ON_OFF					BIT7	//0:all off 1:all on bios write
 #define u8Wmi_Brightness_ON_OFF_back	ECMEM_U8(OEMRAME+0xFD)
 #define OMCC_ON_OFF					BIT7	//0:all off 1:all on ec backup
+
+/* Free 0x0EFF */
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -4460,79 +4470,79 @@ typedef struct _TiPDMisc_Data
 #define u8IdTune4zG					ECMEM_U8(OEMRAM18+0x02)
 #define u8IdTune4zB					ECMEM_U8(OEMRAM18+0x03)
 #define u8IdTune4zBrightness		ECMEM_U8(OEMRAM18+0x04)
-
+/* Free 0x1805 - 0x1807 */
 #define u8IdTune4z1R				ECMEM_U8(OEMRAM18+0x08)
 #define u8IdTune4z1G				ECMEM_U8(OEMRAM18+0x09)
 #define u8IdTune4z1B				ECMEM_U8(OEMRAM18+0x0A)
-
+/* Free 0x180B */
 #define u8IdTune4z11R				ECMEM_U8(OEMRAM18+0x0C)
 #define u8IdTune4z11G				ECMEM_U8(OEMRAM18+0x0D)
 #define u8IdTune4z11B				ECMEM_U8(OEMRAM18+0x0E)
-
+/* Free 0x180F */
 #define u8IdTune4z2R				ECMEM_U8(OEMRAM18+0x10)
 #define u8IdTune4z2G				ECMEM_U8(OEMRAM18+0x11)
 #define u8IdTune4z2B				ECMEM_U8(OEMRAM18+0x12)
-
+/* Free 0x1813 */
 #define u8IdTune4z12R				ECMEM_U8(OEMRAM18+0x14)
 #define u8IdTune4z12G				ECMEM_U8(OEMRAM18+0x15)
 #define u8IdTune4z12B				ECMEM_U8(OEMRAM18+0x16)
-
+/* Free 0x1817 */
 #define u8IdTune4z3R				ECMEM_U8(OEMRAM18+0x18)
 #define u8IdTune4z3G				ECMEM_U8(OEMRAM18+0x19)
 #define u8IdTune4z3B				ECMEM_U8(OEMRAM18+0x1A)
-
+/* Free 0x181B */
 #define u8IdTune4z13R				ECMEM_U8(OEMRAM18+0x1C)
 #define u8IdTune4z13G				ECMEM_U8(OEMRAM18+0x1D)
 #define u8IdTune4z13B				ECMEM_U8(OEMRAM18+0x1E)
-
+/* Free 0x181F */
 #define u8IdTune4z4R				ECMEM_U8(OEMRAM18+0x20)
 #define u8IdTune4z4G				ECMEM_U8(OEMRAM18+0x21)
 #define u8IdTune4z4B				ECMEM_U8(OEMRAM18+0x22)
-
+/* Free 0x1823 */
 #define u8IdTune4z14R				ECMEM_U8(OEMRAM18+0x24)
 #define u8IdTune4z14G				ECMEM_U8(OEMRAM18+0x25)
 #define u8IdTune4z14B				ECMEM_U8(OEMRAM18+0x26)
-
+/* Free 0x1827 */
 #define u8IdTune4z5R				ECMEM_U8(OEMRAM18+0x28)
 #define u8IdTune4z5G				ECMEM_U8(OEMRAM18+0x29)
 #define u8IdTune4z5B				ECMEM_U8(OEMRAM18+0x2A)
-
+/* Free 0x182B */
 #define u8IdTune4z15R				ECMEM_U8(OEMRAM18+0x2C)
 #define u8IdTune4z15G				ECMEM_U8(OEMRAM18+0x2D)
 #define u8IdTune4z15B				ECMEM_U8(OEMRAM18+0x2E)
-
+/* Free 0x182F */
 #define u8IdTune4z6R				ECMEM_U8(OEMRAM18+0x30)
 #define u8IdTune4z6G				ECMEM_U8(OEMRAM18+0x31)
 #define u8IdTune4z6B				ECMEM_U8(OEMRAM18+0x32)
-
+/* Free 0x1833 */
 #define u8IdTune4z16R				ECMEM_U8(OEMRAM18+0x34)
 #define u8IdTune4z16G				ECMEM_U8(OEMRAM18+0x35)
 #define u8IdTune4z16B				ECMEM_U8(OEMRAM18+0x36)
-
+/* Free 0x1837 */
 #define u8IdTune4z7R				ECMEM_U8(OEMRAM18+0x38)
 #define u8IdTune4z7G				ECMEM_U8(OEMRAM18+0x39)
 #define u8IdTune4z7B				ECMEM_U8(OEMRAM18+0x3A)
-
+/* Free 0x183B */
 #define u8IdTune4z17R				ECMEM_U8(OEMRAM18+0x3C)
 #define u8IdTune4z17G				ECMEM_U8(OEMRAM18+0x3D)
 #define u8IdTune4z17B				ECMEM_U8(OEMRAM18+0x3E)
-
+/* Free 0x183F */
 #define u8IdTune4z8R				ECMEM_U8(OEMRAM18+0x40)
 #define u8IdTune4z8G				ECMEM_U8(OEMRAM18+0x41)
 #define u8IdTune4z8B				ECMEM_U8(OEMRAM18+0x42)
-
+/* Free 0x1843 */
 #define u8IdTune4z18R				ECMEM_U8(OEMRAM18+0x44)
 #define u8IdTune4z18G				ECMEM_U8(OEMRAM18+0x45)
 #define u8IdTune4z18B				ECMEM_U8(OEMRAM18+0x46)
-
+/* Free 0x1847 */
 #define u8IdTune4z9R				ECMEM_U8(OEMRAM18+0x48)
 #define u8IdTune4z9G				ECMEM_U8(OEMRAM18+0x49)
 #define u8IdTune4z9B				ECMEM_U8(OEMRAM18+0x4A)
-
+/* Free 0x184B */
 #define u8IdTune4z10R				ECMEM_U8(OEMRAM18+0x4C)
 #define u8IdTune4z10G				ECMEM_U8(OEMRAM18+0x4D)
 #define u8IdTune4z10B				ECMEM_U8(OEMRAM18+0x4E)
-
+/* Free 0x184F */
 /* Free 0x1850 ~ 0x187F */
 
 //#define ITempW01                	ECMEM_U16(OEMRAM18+0x80)
@@ -4862,6 +4872,8 @@ typedef struct _PECI_CENTER_CONTROL
 } PECI_CENTER_CONTROL;
 
 #define peci_ctrl_status           	(*((PECI_CENTER_CONTROL *)(OEMRAM25+0x10)))
+
+/* Free 0x2515 ~ 0x2517 */
 
 #define u8_OOB_center_fail			ECMEM_U8(OEMRAM25+0x18)
 #define u8_OOB_center_fail_index	ECMEM_U8(OEMRAM25+0x19)
