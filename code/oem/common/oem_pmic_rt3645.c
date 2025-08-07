@@ -409,7 +409,7 @@ UINT8 RT_Check_FW_Version(void)
 	// 0xEF - FW_VERSION
 	if (RT_Read_Reg(RT_FW_VERSION_REG, &u8RT_FW_VERSION, RT_BYTE))
 	{
-		if (u8RT_FW_VERSION != RT_FW_VERSION)
+		if (u8RT_FW_VERSION != u8RT_FW_VERSION_Tbl)
 		{
 			return FALSE;
 		}
@@ -422,7 +422,7 @@ UINT8 RT_Check_FW_Version(void)
 
 	return TRUE;
 }
-void RT_GET_CRC(void)
+void RT_GET_CRC_FW_VER(void)
 {
 	switch (u8Board_Id)
 	{
@@ -430,23 +430,27 @@ void RT_GET_CRC(void)
 	case PTL_H_UMA_H484_4Xe :
 		u8RT_CRC1_Tbl = 0x10;
 		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x08;
 		break;
 
 	case PTL_H_UMA_H204_2Xe :
 	case PTL_H_UMA_H404_4Xe :
 		u8RT_CRC1_Tbl = 0xBF;
 		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x09;
 		break;
 
 	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H12Xe :
 		u8RT_CRC1_Tbl = 0x0F;
 		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x03;
 		break;
 
 	case PTL_H_DIS :
 		u8RT_CRC1_Tbl = 0xFF;
 		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x07;
 		break;
 
 	default:
@@ -521,7 +525,7 @@ UINT8 RT3645_Update_Function(void)
 		u8RT_VR_Update_Step = RT_Get_NVM_Status;
 		SET_MASK(u8RTM_EVENT, stop_smbus);	/* Avoid SMbus cmd overlap */
 		RTK_VR_FW_ON();						/* Need RTK_VR_FW turn to high to perform update FW */
-		RT_GET_CRC();
+		RT_GET_CRC_FW_VER();
 
 		while (u8RT_VR_Update_Step != RT_Update_Done)
 		{
