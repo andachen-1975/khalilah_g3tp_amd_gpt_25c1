@@ -159,9 +159,9 @@
 /*
 * BQ25728 REG 0x33 Prochot Option 0 (default 0x4A81)
 */
-#define BQ25728_0x33_Setting_AC			0x02FD
-#define BQ25728_0x33_Setting_DC			0x0281
-#define BQ25728_0x33_Setting_AC_DC		0x0281
+#define BQ25728_0x33_Setting_AC			0x066F
+#define BQ25728_0x33_Setting_DC			0x0683
+#define BQ25728_0x33_Setting_AC_DC		0x0683
 
 /*
 * BQ25728 REG 0x3F Input current

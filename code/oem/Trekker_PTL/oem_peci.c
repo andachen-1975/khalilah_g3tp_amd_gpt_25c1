@@ -1780,6 +1780,7 @@ void SetPL1PL2PL4_Buffer(void)
 #endif
 }
 
+#if ((PLATFORM_ID == INTEL_PLATFORM) && HP_GAMING_MODEL)
 void GPUTemp_DPL1_Setting(void)
 {
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
@@ -1788,7 +1789,7 @@ void GPUTemp_DPL1_Setting(void)
 		{
 			if (IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed))
 			{
-				//PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+				PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
 			}
 			else
 			{
@@ -1808,7 +1809,7 @@ void GPUTemp_DPL1_Setting(void)
 		}
 		else
 		{
-			//PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+			PECI_WPL1_Buffer[VGAtemp_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
 		}
 	}
 	else
@@ -1835,7 +1836,7 @@ void GPUTemp_DPL1_Setting(void)
 		}
 	}
 }
-
+#endif
 void ComparePL1PL2PL4SetLowest(void)//Compare PL1,PL2,PL4 which watts is lowest
 {
 	UINT8 Index = 0;
