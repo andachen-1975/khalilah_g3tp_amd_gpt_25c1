@@ -2510,6 +2510,9 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 			||IS_MASK_CLEAR(u8SYS_MISC1,acpi_os))
 #endif /*HP_CONNECTEDSTANDBY*/
 	{
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+		PECI_WPL1_Buffer[PECI_ThermistorDPF_Buffer_Index] = u16PL1_HiLimit_Watt;
+#else
 		u8Thm_PL1_SPL_Change++;
 
 		if (u8Thm_PL1_SPL_Change >= DPL1_TChgSamplePeriod_Thm)      // charger
@@ -2548,6 +2551,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 			SetPL1PL2PL4_Buffer();
 		}
 
+#endif
 #if 0 //(IR_SENSOR_SUPPORT)		// NEED TO CHECK
 
 		if (!u8KBTP_MISC2,kb_disable_by_sensor) //clamshell mode
