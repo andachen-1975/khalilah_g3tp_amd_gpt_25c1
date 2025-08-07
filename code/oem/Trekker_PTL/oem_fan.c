@@ -837,6 +837,7 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 void Fan1MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
+#if (HP_INTEL_FAN_POLICY_25C1 == FALSE)
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
@@ -845,7 +846,7 @@ void Fan1MainControl(void)		// [CHECKED]
 		SetFan1Value(0x00);
 		return;
 	}
-
+#endif
 #endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
 	fan_rpm_temp = (u8Fan1_CPUTbl_RPM > u8Fan1_VGATbl_RPM) ? u8Fan1_CPUTbl_RPM : u8Fan1_VGATbl_RPM;
@@ -915,6 +916,7 @@ void Fan1MainControl(void)		// [CHECKED]
 void Fan2MainControl(void)		// [CHECKED]
 {
 	UINT8 fan_rpm_temp;
+#if (HP_INTEL_FAN_POLICY_25C1 == FALSE)
 #ifdef HP_CONNECTEDSTANDBY		// NEED TO CHECK HP NEW COMMON SPEC.
 
 	if (u8HOST_CS_FLAG || u8CS_INTERNAL_FLAG)
@@ -923,7 +925,7 @@ void Fan2MainControl(void)		// [CHECKED]
 		SetFan2Value(0x00);
 		return;
 	}
-
+#endif
 #endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
 	fan_rpm_temp = (u8Fan2_CPUTbl_RPM > u8Fan2_VGATbl_RPM) ? u8Fan2_CPUTbl_RPM : u8Fan2_VGATbl_RPM;
