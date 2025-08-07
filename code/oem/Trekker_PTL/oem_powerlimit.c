@@ -947,6 +947,12 @@ void IntelSetSystemPowerState(UINT8 table_id)
 
 void PECI_Dynamic_Set(void)
 {
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	u16PL1_HiLimit_Watt = 25;
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	u16PL1_HiLimit_Watt = 45;
+#else
+
 	switch (u8Board_Id)
 	{
 	case PTL_H_UMA_H12Xe    :
@@ -971,6 +977,8 @@ void PECI_Dynamic_Set(void)
 		u8Thermistor_Temp_LoLimit = 70;
 		break;
 	}
+
+#endif
 }
 #ifdef SUP_PROT_NVDC
 

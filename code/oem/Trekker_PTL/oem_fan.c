@@ -967,6 +967,7 @@ void Fan1MainControl(void)		// [CHECKED]
 		SetFan1Value(0x00);
 		return;
 	}
+
 #endif
 #endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan1_CPUTbl_RPM & u8Fan1_VGATbl_RPM */
@@ -1046,6 +1047,7 @@ void Fan2MainControl(void)		// [CHECKED]
 		SetFan2Value(0x00);
 		return;
 	}
+
 #endif
 #endif	/* (HP_CONNECTEDSTANDBY) */
 	/* Select larger one between u8Fan2_CPUTbl_RPM & u8Fan2_CPUTbl_RPM */
@@ -2942,7 +2944,12 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+
+	if ((CPUTemperature >= (u8CPU_TjMax)) && (u8CPU_TjMax != 0))
+#else
 	if ((CPUTemperature >= (u8CPU_TjMax - 1)) && (u8CPU_TjMax != 0))
+#endif
 		//if ((CPUTemperature >= (u8CPU_TjMax - 2)) && (u8CPU_TjMax != 0))
 	{
 		u16CPU_Hot_Time++;
@@ -2956,7 +2963,11 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{
 			/*Set CPU temperature to Tj_max to notify system into S4*/
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+			u8CPU_TEMP = (u8CPU_TjMax+1);
+#else
 			u8CPU_TEMP = u8CPU_TjMax;
+#endif
 			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
 			ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
 		}
