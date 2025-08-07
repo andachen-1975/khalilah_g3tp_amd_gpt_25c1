@@ -562,6 +562,9 @@ void OemFWInitialize(void)
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_power_on_init();
 #endif
+#ifdef SUP_FN_AUTO
+	SET_MASK(u8SYS_MISC1, action_key_en + fn_switch_auto);
+#endif
 #if (PMIC_FW_UPDATE_RICHTEK)
 
 	// 1.Pressing 10 sec power button
@@ -583,9 +586,6 @@ void OemFWInitialize(void)
 #endif	// RTVcore_FW_update
 #ifdef SUP_PROT_NVDC
 	PROT_NVDC_Timer = PROT_NVDC_Timer_Limit;
-#endif
-#ifdef SUP_FN_AUTO
-	SET_MASK(u8SYS_MISC1, action_key_en + fn_switch_auto);
 #endif
 }
 

@@ -1145,7 +1145,13 @@ void ACPI_Cmd_5B_OOBE(void)
 	SET_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 	SET_MASK(u8SYS_MODEL, oobe_status);
 #ifdef SUP_FN_AUTO
-	SET_MASK(u8SYS_MISC1, action_key_en);
+
+	/* The Fn Key LED will be set to OFF when OOBE flag had been set. */
+	if (IS_MASK_SET(u8SYS_MISC1, fn_switch_auto))
+	{
+		SET_MASK(u8SYS_MISC1, action_key_en);
+	}
+
 #endif
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
 
