@@ -3869,6 +3869,7 @@ void CheckAutoS5S0(void)		// [CHECKED]
 	}
 }
 
+#if (HP_6U_ACIN_PWRON)
 /**
  * @brief Checks if the system should power on when AC-IN is detected.
  *
@@ -3909,7 +3910,6 @@ void CheckACINPowerOn(void)
 	}
 }
 
-
 /**
  * @brief	Check if the system should power on when AC-IN is detected and contract is established.
  *
@@ -3918,7 +3918,6 @@ void CheckACINPowerOn(void)
  * - Step 2: After contract is established, call CheckACINPowerOn() once and clear the AC_IN_Trigger flag.
  * - Step 3: If AC is unplugged, clear both the AC_IN_Trigger flag.
  */
-#ifdef Monitor_ACIN_Auto_PowerOn
 void MonitorACINPowerOn(void)
 {
 	if ((IS_MASK_SET(u8Auto_Power_On_Status,AC_IN_Trigger)
@@ -3929,6 +3928,7 @@ void MonitorACINPowerOn(void)
 	}
 }
 #endif
+
 /**
  * @brief Handles Low Power Controller Reset (LPCRST) event.
  *

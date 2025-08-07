@@ -204,7 +204,6 @@ extern void Oem_TriggerS3S0(void);
 extern void Oem_TriggerS5S0(void);
 extern void MonitorHWPG(void);
 extern void Monitor_IMVP_PWRGD(void);
-extern void CheckACINPowerOn(void);
 extern void Hook_LPCRST(void);
 extern void SystemStateManager(void);
 extern void Oem_TriggerS0S3(UINT8 causecode);
@@ -272,6 +271,11 @@ extern void DisableS5_ON(void);
 
 #if (SUPPORT_SHUTTERCAM)
 	extern void Oem_CamCtrl(void);
+#endif
+
+#if (HP_6U_ACIN_PWRON)
+	extern void CheckACINPowerOn(void);
+	extern void	MonitorACINPowerOn(void);
 #endif
 
 /*-----------------------------------------------------------------------------

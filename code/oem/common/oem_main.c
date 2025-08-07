@@ -1017,7 +1017,7 @@ void Hook_Timer1SecEventB(void)		// [CHECKED]
 		Fan2ThermalManager();
 	}
 
-#ifdef Monitor_ACIN_Auto_PowerOn
+#if (HP_6U_ACIN_PWRON)
 	MonitorACINPowerOn();
 #endif
 #if (INTEL_DPTF_SUPPORT)

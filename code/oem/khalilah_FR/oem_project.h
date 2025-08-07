@@ -411,6 +411,7 @@
 #define SUPER_KB_SUPPORT				TRUE    /* True : The power button and LED are located inside the keyboard */
 #define HP_PLN_SUPPORT					FALSE	/* True : SSD PLN protect feature */
 #define HP_PC_BEEPSOUND_SUPPORT			FALSE	/* True : PC beep clock */
+#define HP_6U_ACIN_PWRON				FALSE
 #define HP_LID_AUTO_WAKE_24C2					/* Define : Opened Lid to wake system from S4/S5 */
 #define HP_AMD_FAN_POLICY_25C1			TRUE	/* Ture : Fan policy (board sensor hot to turn on fan) in MS */
 #define HP_KB_BL_HOTKEY_25C1			FALSE

@@ -414,6 +414,7 @@
 #define HP_US3_KB_SUPPORT			TRUE    // True : Support HP Brazil (US3) KB
 #define HP_PLN_SUPPORT				FALSE
 #define HP_PC_BEEPSOUND_SUPPORT		FALSE
+#define HP_6U_ACIN_PWRON			FALSE	/* Support HP 6U SKU - AC in power on feature */
 #define HP_LID_AUTO_WAKE_24C2
 #define HP_AMD_FAN_POLICY_25C1		TRUE
 

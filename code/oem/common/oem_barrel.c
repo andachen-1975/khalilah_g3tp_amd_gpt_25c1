@@ -252,10 +252,8 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8CPU_Prochot_Cause, Safety_62368);
 	CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
 #endif
-#ifdef Monitor_ACIN_Auto_PowerOn
-	SET_MASK(u8Auto_Power_On_Status,AC_IN_Trigger);
-#else
-	CheckACINPowerOn();
+#if (HP_6U_ACIN_PWRON)
+	SET_MASK(u8Auto_Power_On_Status, AC_IN_Trigger);
 #endif
 #if (SUPPORT_SRDY_RETRY)
 	TI_SRDY_Retry_Cnt[0] = Default_SDRY_Retry_Cnt;
@@ -410,8 +408,8 @@ void ConfigACOut(void)
 	u8learn_mode_status = 0;
 	u8learn_mode_cnt=0;
 #endif //(SUP_WA_LEARN_MODE)
-#ifdef Monitor_ACIN_Auto_PowerOn
-	CLEAR_MASK(u8Auto_Power_On_Status,AC_IN_Trigger);
+#if (HP_6U_ACIN_PWRON)
+	CLEAR_MASK(u8Auto_Power_On_Status, AC_IN_Trigger);
 #endif
 }
 

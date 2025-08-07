@@ -413,14 +413,13 @@
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
 #endif
+#define HP_6U_ACIN_PWRON			TRUE	/* Support HP 6U SKU - AC in power on feature */
 #define HP_LID_AUTO_WAKE_24C2
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
 #define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 #define HP_PD_UCSI_MSG_SUPPORT		TRUE	/* True : support 25C1 UCSI message of PD adapter */
-//#define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
 
-#define	Monitor_ACIN_Auto_PowerOn	// Support Power ON when AC detected
 #define SUP_FN_AUTO	// Default set FnSwitch auto
 /*
  * Control ACPI
