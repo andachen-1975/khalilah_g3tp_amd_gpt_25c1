@@ -947,17 +947,30 @@ void IntelSetSystemPowerState(UINT8 table_id)
 
 void PECI_Dynamic_Set(void)
 {
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	u16PL1_HiLimit_Watt = 45;		// 45W
-	u16PL1_LoLimit_Watt = 25;		// 25W
-	u8Thermistor_Temp_HiLimit = 60;
-	u8Thermistor_Temp_LoLimit = 55;
-#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
-	u16PL1_HiLimit_Watt = DPL1_PTL_UMA_Max;
-	u16PL1_LoLimit_Watt = DPL1_PTL_UMA_Min;
-	u8Thermistor_Temp_HiLimit = ThermistorTriggerPoint_PTL_UMA;
-	u8Thermistor_Temp_LoLimit = ThermistorReleasePoint_PTL_UMA;
-#endif
+	switch (u8Board_Id)
+	{
+	case PTL_H_UMA_H12Xe    :
+	case PTL_H_UMA_H484_4Xe :
+		u16PL1_HiLimit_Watt = 60;
+		u16PL1_LoLimit_Watt = 40;
+		u8Thermistor_Temp_HiLimit = 75;
+		u8Thermistor_Temp_LoLimit = 70;
+		break;
+
+	case PTL_H_UMA_H444_10Xe:
+		u16PL1_HiLimit_Watt = 55;
+		u16PL1_LoLimit_Watt = 37;
+		u8Thermistor_Temp_HiLimit = 75;
+		u8Thermistor_Temp_LoLimit = 70;
+		break;
+
+	case PTL_H_UMA_H404_4Xe :
+		u16PL1_HiLimit_Watt = 25;
+		u16PL1_LoLimit_Watt = 15;
+		u8Thermistor_Temp_HiLimit = 75;
+		u8Thermistor_Temp_LoLimit = 70;
+		break;
+	}
 }
 #ifdef SUP_PROT_NVDC
 

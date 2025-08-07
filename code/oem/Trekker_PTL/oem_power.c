@@ -4699,6 +4699,8 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 		{
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+
 			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 			{
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;   // 80C, LID close mode.
@@ -4707,10 +4709,44 @@ void ThermistorHibernation(void)		// [CHECKED]
 			{
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_DC;   // 80C, LID close mode.
 			}
+
+#else		// Agusta_PTL_UMA
+
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+			case PTL_H_UMA_H444_10Xe:
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_other;   // 80C, LID close mode.
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_H404;   // 80C, LID close mode.
+				break;
+			}
+
+#endif
 		}
 		else
 		{
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 			u8Thm_Lid_Shutdown_Temp = Local_HOT_C;      // 85C, LID open to clamshell mode
+#else		// Agusta_PTL_UMA
+
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+			case PTL_H_UMA_H444_10Xe:
+				u8Thm_Lid_Shutdown_Temp = Local_HOT_C_other;      // 85C, LID open to clamshell mode
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				u8Thm_Lid_Shutdown_Temp = Local_HOT_C_H404;   // 80C, LID close mode.
+				break;
+			}
+
+#endif
 		}
 
 		if (u8Thm_Lid_Shutdown_Temp != 0)
@@ -4761,7 +4797,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			}
 		}
 
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 
 		if (u8THERMISTOR1_TEMP >= (u8Thm_Shutdown_Temp))
 		{
