@@ -42,8 +42,35 @@ const sPhaseID PHASE_ID_TBL[]=
 	{	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ID_Reserved	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
 	{	SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ID_Reserved	},  /* Level 9, Range: 0.4922V ~ 0V */
 };
-#endif
+#else
+const sBoardID Board_ID_TBL[]=
+{
+	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	PTL_H_UMA_H444_4Xe,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	System_100W,	UMA,		RTK_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	PTL_H_UMA_H204_2Xe,	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	System_100W,	UMA,		RTK_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	PTL_H_UMA_H444_10Xe,SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	System_100W,	UMA,		RTK_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	PTL_H_UMA_H12Xe,	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	System_100W,	UMA,		RTK_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	PTL_H_DIS,			SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	System_100W,	NV_GN22_X2,	RTK_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	PTL_H_UMA_H484_4Xe, SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	System_100W,	UMA,		RTK_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	PTL_H_UMA_H404_4Xe,	SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	System_100W,	UMA,		RTK_PD	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_100W,	UMA,		RTK_PD	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	NULL_BOARDID,		SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	System_100W,	UMA,		RTK_PD	},  /* Level 9, Range: 0.4922V ~ 0V */
+};
 
+const sPhaseID PHASE_ID_TBL[]=
+{
+	/*   lo_limit,            		Hi_limit,                   Phase_ID */
+	{	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	DB_Phase	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	SI_Phase	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	PV_Phase	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	MV_Phase	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ID_Reserved	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ID_Reserved	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
+	{	SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ID_Reserved	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
+	{	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ID_Reserved	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
+	{	SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	ID_Reserved	},  /* Level 9, Range: 0.4922V ~ 0V */
+};
+#endif
 /*
  * The function of reading board ID in early boot
  */
@@ -104,7 +131,7 @@ void init_get_board_hwid(void)
 		}
 	}
 
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA) || (PROJECT_PLATFORM == Agusta_PTL_UMA))
 	get_ADC_value(2, &ECWTemp0);
 	GPCRI2 = ALT;
 	u16Fix_Avg_ADC2 = ECWTemp0;
@@ -142,6 +169,8 @@ UINT16 SetupHwVcLimit(void)
 	return 0x00F2;	// 95
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	return 0x013D;	// 85
+#else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
+	return 0x013D;	// 85
 #endif
 }
 
@@ -153,6 +182,8 @@ UINT16 SetupHwVcLimitFactory(void)
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return 0x00E2;	// 97
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	return 0x00E2;	// 97
+#else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
 	return 0x00E2;	// 97
 #endif
 }
@@ -192,7 +223,7 @@ UINT8 GetGpuIdToDxState(void)
 {
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	return TRUE;
-#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)	
+#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)	|| (PROJECT_PLATFORM == Agusta_PTL_UMA)
 	return FALSE;
 #endif
 }

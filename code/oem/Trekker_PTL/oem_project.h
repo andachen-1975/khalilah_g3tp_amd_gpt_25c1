@@ -18,15 +18,18 @@
  */
 
 //-----------------------------------------------------------
-#define ENVY_PTL_DIS				1	// G7JC
-#define ENVY_PTL_UMA				2	// G7JD
+#define ENVY_PTL_DIS				1	// G7JD
+#define ENVY_PTL_UMA				2	// G7JC
+#define Agusta_PTL_UMA				3	// G7KB
 
 #define Platform_Sel				2
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
-#else //(Platform_Sel == 2)
+#elif (Platform_Sel == 2)
 	#define PROJECT_PLATFORM			ENVY_PTL_UMA
+#else
+	#define PROJECT_PLATFORM			Agusta_PTL_UMA
 #endif
 
 //-----------------------------------------------------------
@@ -61,14 +64,12 @@
 #define SUP_PD_PWR_SWITCH_DELAY
 #define T_MultPowerSwap_DEBOUNCE    50     // 1500 ms  (timebase: 10 ms)   // (Support_PD_pwr_switch_Delay)
 //------ OCP limit by prj setting----------
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
-	#define BAT_OCP_times			60
-	#define BAT_OCP_Peak_times		12
-	#define BAT_OCP_R_times			800
-	#define AC_OCP_times			64
-	#define AC_OCP_Peak_times		16
-	#define AC_OCP_R_times			800
-#endif
+#define BAT_OCP_times			60
+#define BAT_OCP_Peak_times		12
+#define BAT_OCP_R_times			800
+#define AC_OCP_times			64
+#define AC_OCP_Peak_times		16
+#define AC_OCP_R_times			800
 //------ Fnswitch Fn lED-------------------
 #define SUP_FN_MAJOR_HOTKEY
 
@@ -85,8 +86,9 @@
 //#define SUP_RTK_AUTO_BBR
 
 //------ HWPM define DPLX setting--------------
-#define HWPM_DEFINE_DPLX
-
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+	#define HWPM_DEFINE_DPLX
+#endif
 //------ Power saving releate --------------
 #define SUPPORT_RTC_WAKEUP_BY_EC
 #define SUPPORT_PSEUDO_G3			TRUE
@@ -750,7 +752,9 @@
 // PD Adapter
 //-----------------------------------------------------------------------------
 
-#define SUP_20W_PD_ADP			TRUE	// Platform support 330W adapter
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+	#define SUP_20W_PD_ADP			TRUE	// Platform support 330W adapter
+#endif
 
 //#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
@@ -902,11 +906,19 @@
 	//#define SUP_WA_LEARN_MODE
 	#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
-#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	//#define	BQ25728
 	#define	ISL9238
 	//#define SUP_WA_LEARN_MODE
 	#define SUP_WA_LEARN_MODE_2
+	//#define SUP_WA_LEARN_DEBUG
+#else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define	BQ25728
+	#define SUP_CV_NOT_ZERO
+	//------ 2 Cell Battery -------------------
+	#define SUP_2S_Battery
+	//#define SUP_WA_LEARN_MODE
+	//#define SUP_WA_LEARN_MODE_2
 	//#define SUP_WA_LEARN_DEBUG
 #endif
 //#define SUP_PROT_NVDC

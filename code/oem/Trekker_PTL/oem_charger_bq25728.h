@@ -26,9 +26,7 @@
 #define Charger_Addr       	0x12        /* charger address */
 #define Charger_SMBusCh     SMbusCh1    /* smart charger smbus channel */
 
-#if (PROJECT_PLATFORM==ENVY_PTL_UMA)
-	#define SUP_ChargeOption0_S5
-#endif
+#define SUP_ChargeOption0_S5
 /*
 * Define smart charger command (BQ25728)
 */

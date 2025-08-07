@@ -324,7 +324,7 @@
 #define PORTB3_CTRL     INPUT           /* NBSWON1#_EC			*/
 //#define PortB4_Ctrl   ALT             /**  XLP_OUT (EC only can contorl this pin as LOW for eLPM purpose, it's don't need to initial)
 //                                      /**  NOTE: It cann't be initialized to avoid XLP_OUT drop **/
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == Agusta_PTL_UMA)
 	#define PORTB5_CTRL     INPUT           /* RSVD		*/
 #else
 	#define PORTB5_CTRL     OUTPUT          /* FPR_OS_STATE		*/
@@ -353,9 +353,17 @@
 #define PORTC0_CTRL     OUTPUT          /* EC_PRIM_EN			*/
 #define PORTC1_CTRL     OUTPUT          /* CAM_WP#  			*/
 #define PORTC2_CTRL     INPUT           /* RSVD (For GPIO Expender/80 Port Debug Card)	*/
-#define PORTC3_CTRL     ALT             /* MY16 				*/
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define PORTC3_CTRL     INPUT             /* RSVD 				*/
+#else
+	#define PORTC3_CTRL     ALT             /* MY16 				*/
+#endif
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
-#define PORTC5_CTRL     ALT             /* MY17 				*/
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define PORTC5_CTRL     INPUT             /* RSVD 				*/
+#else
+	#define PORTC5_CTRL     ALT             /* MY17 				*/
+#endif
 #define PORTC6_CTRL		OUTPUT          /* EC_PWROK 			*/
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define PORTC7_CTRL     INPUT           /* DDR_PWR_GOOD 				*/
@@ -499,11 +507,15 @@
 #define PORTH_INIT      0x00            /* PORT DATA			*/
 #define GPOTH_INIT		0x20        	/* PORT GPO TYPE		*/
 
-#define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define PORTH0_CTRL     INPUT             /* RSVD 				*/
+#else
+	#define PORTH0_CTRL     OUTPUT          /* NUM_LOCK_LED_EC		*/
+#endif
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     OUTPUT          /* 5V_ON 				*/
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)||(PROJECT_PLATFORM == Agusta_PTL_UMA)
 	#define PORTH4_CTRL     INPUT           /* RSVD		*/
 #else
 	#define PORTH4_CTRL     INPUT          	/* PM_PWRDN#_R		*/
@@ -534,7 +546,11 @@
 #define PORTI0_CTRL     OUTPUT          /* (ADC0) KB_LED_EN		*/
 #define PORTI1_CTRL     ALT             /* (ADC1) EC Board ID 2	*/
 #define PORTI2_CTRL     ALT             /* (ADC2) ADAPTER_SEL_EC (aka EC Board ID)	*/
-#define PORTI3_CTRL     INPUT           /*  RSVD (ADC3) BAT_I			*/
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define PORTI3_CTRL     ALT         /* (ADC3) BAT_I			*/
+#else
+	#define PORTI3_CTRL     INPUT       /*  RSVD (ADC3) BAT_I			*/
+#endif
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define PORTI4_CTRL     ALT             /* (ADC4) TM_ADC4 */
 #else
@@ -721,7 +737,7 @@
 
 #define IS_5VSTB_PG_HI()		 IS_MASK_SET(GPDRF,BIT(1))   /* 5VSTB_PG is HI 	*/
 
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == Agusta_PTL_UMA)
 	#define FPR_OS_STATE_ON()       //SET_MASK(GPDRB,BIT(5))  // FPR_OS_STATE (aka FPR_OS_STATE and PD# of audio)
 	#define FPR_OS_STATE_OFF()      //CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
 #else
@@ -729,7 +745,7 @@
 	#define FPR_OS_STATE_OFF()      CLEAR_MASK(GPDRB,BIT(5))// FPR_OS_STATE
 #endif
 
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == Agusta_PTL_UMA)
 	#define PM_PWRDN_ON()       	//CLEAR_MASK(GPDRH,BIT(4))
 	#define PM_PWRDN_OFF()      	//SET_MASK(GPDRH,BIT(4))
 #else
@@ -755,9 +771,13 @@
 //-----------------------------------------------------------------------------
 // Define LED control
 //-----------------------------------------------------------------------------
-#define NUMLED_ON()				SET_MASK(GPDRH,BIT(0))
-#define NUMLED_OFF()			CLEAR_MASK(GPDRH,BIT(0))
-
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define NUMLED_ON()				//SET_MASK(GPDRH,BIT(0))
+	#define NUMLED_OFF()			//CLEAR_MASK(GPDRH,BIT(0))
+#else
+	#define NUMLED_ON()				SET_MASK(GPDRH,BIT(0))
+	#define NUMLED_OFF()			CLEAR_MASK(GPDRH,BIT(0))
+#endif
 #if 0
 #define LED_BUG(X)			while(X){\
 	SET_MASK(GPDRA,BIT(7));	\

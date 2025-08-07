@@ -55,7 +55,10 @@
 #if (PROJECT_PLATFORM==ENVY_PTL_DIS)
 	#define Fan_FlashBIOS_RPM1_DIS	30
 	#define Fan_FlashBIOS_RPM2_DIS	27
-#else	//(PROJECT_PLATFORM==ENVY_PTL_UMA)
+#elif (PROJECT_PLATFORM==ENVY_PTL_UMA)
+	#define Fan_FlashBIOS_RPM1_UMA	34
+	#define Fan_FlashBIOS_RPM2_UMA	31
+#else	//(PROJECT_PLATFORM==Agusta_PTL_UMA)
 	#define Fan_FlashBIOS_RPM1_UMA	34
 	#define Fan_FlashBIOS_RPM2_UMA	31
 #endif
