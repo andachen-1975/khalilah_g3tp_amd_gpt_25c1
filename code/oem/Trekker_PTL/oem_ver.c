@@ -51,7 +51,7 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "590900";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
-#else //(PROJECT_PLATFORM == ENVY_PTL_UMA)
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	/* ----------------------------------------------------------------------------
 	* Quanta internal information
 	* ---------------------------------------------------------------------------- */
@@ -68,8 +68,24 @@
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "552400";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
+#else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
+	/* ----------------------------------------------------------------------------
+	* Quanta internal information
+	* ---------------------------------------------------------------------------- */
+	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
+	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7KB";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/08/04";
+	/* ----------------------------------------------------------------------------
+	* Customer informations
+	* ---------------------------------------------------------------------------- */
+	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta PTL-H 26C1";
+	#if (SUPPORT_M1_EC)
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "90001M";
+	#else
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "900000";
+	#endif
+	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
-
 void LoadECVerToRam(void)
 {
 	UINT8 i;

@@ -688,7 +688,9 @@ void IntelSetSystemPowerState(UINT8 table_id)
 	//RamDebug(0xFA);
 	//RamDebug(u8PState_Table_Id);
 	//RamDebug(u8DPLX_MIN);
-	//SetCPUPLxSetting();
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	SetCPUPLxSetting();
+#endif
 #endif
 }
 

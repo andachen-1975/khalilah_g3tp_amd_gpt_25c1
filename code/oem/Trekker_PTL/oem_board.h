@@ -18,6 +18,16 @@
 // extern UINT8   Platform_MISC1      ; // (SHQRAM + 0x027); refer to eBoardID
 typedef enum
 {
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	NULL_BOARDID,
+	PTL_H_UMA_H444_4Xe	= 0x01,		// No use
+	PTL_H_UMA_H204_2Xe	= 0x02,		// No use
+	PTL_H_UMA_H444_10Xe	= 0x03,
+	PTL_H_UMA_H12Xe		= 0x04,
+	PTL_H_DIS			= 0x05,
+	PTL_H_UMA_H484_4Xe	= 0x06,
+	PTL_H_UMA_H404_4Xe	= 0x07,
+#else
 	NULL_BOARDID,
 	PTL_H_UMA_H444_4Xe	= 0x01,
 	PTL_H_UMA_H204_2Xe	= 0x02,
@@ -35,6 +45,7 @@ typedef enum
 	//
 	//GPU_ID5_NV_GN20_S7_B_HPT    = 0x85,
 	//NO_SUPPORT_UPDATE 			= 0xFF,
+#endif
 } eModelID;
 
 /*
@@ -90,7 +101,7 @@ typedef enum
 	#define Local_HOT_C						95		// 85C, LID open to clamshell mode
 	#define Local_Hot_wLID_DC				76		// 76C, LID close mode on DC mode.
 	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
-#else // ENVY_PTL_UMA
+#else // ENVY_PTL_UMA or Agusta_PTL_UMA
 	#define Local_Hot_wLID					78		// 80C, LID close mode.
 	#define Local_Hot_wLID_DC				78		// 76C, LID close mode on DC mode.
 	#define Local_HOT_C						78		// 85C, LID open to clamshell mode
