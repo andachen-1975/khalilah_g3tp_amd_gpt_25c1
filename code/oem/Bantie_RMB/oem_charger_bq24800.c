@@ -683,6 +683,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 				}
+
 				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
@@ -698,6 +699,7 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 				}
+
 				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
 				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}

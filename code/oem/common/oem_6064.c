@@ -300,6 +300,7 @@ void Hook_60Port(UINT8 KBCData)
 	switch (KBCData)
 	{
 #ifndef SUP_KBC_TIMING_V03
+
 	case 0x97:
 		KBC_Cmd_97Data();
 		break;
@@ -338,8 +339,8 @@ void Hook_64Port(BYTE KBCCmd)
 	case 0x94:
 		KBC_Cmd_94();
 		break;
-
 #ifndef SUP_KBC_TIMING_V03
+
 	case 0x97:
 		KBC_Cmd_97();
 		break;

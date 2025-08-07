@@ -632,27 +632,27 @@ void SetCPUPLxSetting(void)
 			{
 				if ((u16PD_SysWatt >= (20*2)) && (u16PD_SysWatt <= (45*2)))
 				{
-					PowerLimit1TDP = (50 * 8);
-					PowerLimit2Max = (63 * 8);
-					PowerLimit4Max = (94 * 8);
+					PowerLimit1TDP = (35 * 8);
+					PowerLimit2Max = (45 * 8);
+					PowerLimit4Max = (90 * 8);
 				}
 				else if ((u16PD_SysWatt >= (46*2)) && (u16PD_SysWatt <= (65*2)))
 				{
-					PowerLimit1TDP = (55 * 8);
-					PowerLimit2Max = (68 * 8);
-					PowerLimit4Max = (102 * 8);
+					PowerLimit1TDP = (40 * 8);
+					PowerLimit2Max = (50 * 8);
+					PowerLimit4Max = (100 * 8);
 				}
 				else if ((u16PD_SysWatt >= (66*2)) && (u16PD_SysWatt <= (99*2)))
 				{
-					PowerLimit1TDP = (60 * 8);
-					PowerLimit2Max = (75 * 8);
-					PowerLimit4Max = (112 * 8);
+					PowerLimit1TDP = (45 * 8);
+					PowerLimit2Max = (55 * 8);
+					PowerLimit4Max = (120 * 8);
 				}
 				else if (u16PD_SysWatt >= (100*2))
 				{
-					PowerLimit1TDP = (45 * 8);
-					PowerLimit2Max = (56 * 8);
-					PowerLimit4Max = (84 * 8);
+					PowerLimit1TDP = (50 * 8);
+					PowerLimit2Max = (65 * 8);
+					PowerLimit4Max = (140 * 8);
 				}
 			}
 
