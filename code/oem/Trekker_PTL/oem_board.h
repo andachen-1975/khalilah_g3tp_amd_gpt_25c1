@@ -101,12 +101,18 @@ typedef enum
 	#define Local_HOT_C						95		// 85C, LID open to clamshell mode
 	#define Local_Hot_wLID_DC				76		// 76C, LID close mode on DC mode.
 	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
-#else // ENVY_PTL_UMA or Agusta_PTL_UMA
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	#define Local_Hot_wLID					78		// 80C, LID close mode.
 	#define Local_Hot_wLID_DC				78		// 76C, LID close mode on DC mode.
 	#define Local_HOT_C						78		// 85C, LID open to clamshell mode
 	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
-
+#else // Agusta_PTL_UMA
+	//========== H484/H12Xe/H444 =================
+	#define Local_Hot_wLID_other			82		// 82C, LID close mode.
+	#define Local_HOT_C_other				83		// 83C, LID open to clamshell mode
+	//================ H404 ======================
+	#define Local_Hot_wLID_H404				79		// 82C, LID close mode.
+	#define Local_HOT_C_H404				80		// 83C, LID open to clamshell mode
 #endif
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
