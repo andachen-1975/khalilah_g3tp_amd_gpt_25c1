@@ -519,7 +519,6 @@ typedef struct _IVT_DBG
 
 /* Free 0x0260 ~ 0x0263 */
 
-
 /* ### 0x0264 ~ 0x0277 ###
  * Keyboard Controller variable location
  */
@@ -1860,10 +1859,10 @@ typedef struct _EVT_DEB_Data
 
 typedef struct _ANX_74xx_CTL
 {
-	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register 0x04E8*/
-	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register 0x04E9*/
-	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register 0x04EA*/
-	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register 0x04EB - 0x04EE*/
+	UINT8   Anx74xx_Fail;           /* 0x00 - ACPI EC SMBUS Protocol register */	/*[0x04E8]*/
+	UINT8   Anx74xx_Cmd;            /* 0x01 - ACPI EC SMBUS Status register */		/*[0x04E9]*/
+	UINT8   Anx74xx_Index;          /* 0x02 - ACPI EC SMBUS Address register */		/*[0x04EA]*/
+	UINT8   Anx74xx_Data[4];        /* 0x03 - ACPI EC SMBUS Command register */		/*[0x04EE:0x04EB]*/
 } U_ANX_74xx_CTL;
 #define uANX_74xx_CTL          		(*((U_ANX_74xx_CTL *)(OEMRAM4+0xE8)))
 #define u8Anx74xx_Fail_Times		uANX_74xx_CTL.Anx74xx_Fail
@@ -1872,6 +1871,7 @@ typedef struct _ANX_74xx_CTL
 #define ANX74XX_DATA				uANX_74xx_CTL.Anx74xx_Data
 
 /* Free 0x04EF */
+
 /* ### 0x04F0 ~ 0x04FF ###
  * Keybaord Back-Light Control Variable
  */
@@ -2520,13 +2520,9 @@ typedef struct _PD_Data
 	#define Mux_Err_Handle_Done         BIT7	/* 1: Error Handle done */
 #endif
 
-#ifdef Monitor_ACIN_Auto_PowerOn
-	#define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
-	#define	AC_IN_Trigger				BIT0	/*1:AC detected*/
-	/* Free 0x08C7 ~ 0x08CB  */
-#else
-	/* Free 0x08C6 ~ 0x08CB  */
-#endif
+#define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
+#define	AC_IN_Trigger				BIT0	/*1:AC detected*/
+/* Free 0x08C7 ~ 0x08CB  */
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!
@@ -4420,20 +4416,29 @@ typedef struct _FAN_ERROR_LOG
 #if (TYPEC_PD_TYPE & TI_PD)
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
+
+typedef struct TI_PdBattery
+{
+	union
+	{
+		UINT16 Raw;
+		struct
+		{
+			UINT16 DelayCount: 15;		/* BIT0 ~ BIT14 */
+			UINT16 ReDetectFlag: 1; 	/* BIT15 */
+		} raw[2];						/* [0x17A3:0x17A2]/[0x17A5:0x17A4]	*/
+	} Ucsi;
+
+} U_TI_PdBattery;
+#define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))
+
+#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)
+
 typedef struct pd_battery_update_done
 {
-
-	UINT8 U8_update_done[2];	// A8 - A9
-
+	UINT8 U8_update_done[2];			/* [0x17A8]/[0x17A9]	*/
 } U_pd_battery_update_done;
-
-#if (HP_PD_UCSI_MSG_SUPPORT)
-
-	#define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))	// A2 - A5
-	#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)	// A6 - A7
-	#define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))		// A8 - A9
-
-#endif
+#define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))
 
 /* Free 0x17AA  ~ 0x17AF */
 

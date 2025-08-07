@@ -297,20 +297,6 @@ typedef struct _T_PPM_HANDLE_
 	//} T_PPM_HANDLE, *P_PPM_HANDLE;
 } T_PPM_HANDLE;
 
-typedef struct TI_PdBattery
-{
-	union
-	{
-		UINT16 Raw;
-		struct
-		{
-			UINT16 DelayCount: 15;		//	A2:bit0 - A3:bit6	A4:bit0 - A5:bit6
-			UINT16 ReDetectFlag: 1;		//	A3:bit7	、 A5:bit7
-		} raw[2];
-	} Ucsi;
-
-} U_TI_PdBattery;
-
 #define NORMAL_CHARGE_REDET_NEED 1
 #define NORMAL_CHARGE_REDET_DONE 0
 
