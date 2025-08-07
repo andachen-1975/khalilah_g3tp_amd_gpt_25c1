@@ -4431,7 +4431,8 @@ typedef struct TI_PdBattery
 
 } U_TI_PdBattery;
 #define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))
-
+#define NORMAL_CHARGE_REDET_NEED 1
+#define NORMAL_CHARGE_REDET_DONE 0
 #define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)
 
 typedef struct pd_battery_update_done

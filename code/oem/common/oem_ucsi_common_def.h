@@ -297,15 +297,7 @@ typedef struct _T_PPM_HANDLE_
 	//} T_PPM_HANDLE, *P_PPM_HANDLE;
 } T_PPM_HANDLE;
 
-#define NORMAL_CHARGE_REDET_NEED 1
-#define NORMAL_CHARGE_REDET_DONE 0
 
-#define Sys45W_Slow_Massage	 		45
-
-#define Sys65W_Slow_Massage	 		65
-#define Sys65W_Not_Charge_Massage	45
-#define Sys100W_Slow_Massage 		100
-#define Sys100W_Not_Charge_Massage 	65
 
 
 enum _POWER_OPERATION_MODE_

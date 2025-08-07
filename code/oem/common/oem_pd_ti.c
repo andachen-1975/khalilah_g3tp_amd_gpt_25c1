@@ -3670,6 +3670,8 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
  */
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
+	UINT16	System_Port_Enable_Watt = 0;
+
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat, PD_Enable);
@@ -3847,7 +3849,23 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 #ifdef TI_VOLT_LIMIT
 			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
 #else
-			if (u32Adp_Watt >= (15*2))
+			switch (u8SUITABLE_ADAPTER_ID)
+			{
+			case System_45W:
+			case System_65W:
+				System_Port_Enable_Watt = (45*2);
+				break;
+
+			case System_100W:
+				System_Port_Enable_Watt = (65*2);
+				break;
+
+			default:
+				System_Port_Enable_Watt = (15*2);
+				break;
+			}
+
+			if (u32Adp_Watt >= (System_Port_Enable_Watt))
 #endif
 			{
 				/* The power source > 15W */

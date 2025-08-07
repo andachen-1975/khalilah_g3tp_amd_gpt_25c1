@@ -2921,6 +2921,8 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 {
 #if (HP_PD_UCSI_MSG_SUPPORT)
 	UINT8 status = pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus;
+	UINT16	u16PD_SlowChargeWatt = 0;
+	UINT16	u16PD_NotChargeWatt = 0;
 #else
 	UINT8 status = 0;
 #endif
@@ -2931,6 +2933,29 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 	}
 
 #if (HP_PD_UCSI_MSG_SUPPORT)
+
+	switch (u8SUITABLE_ADAPTER_ID)
+	{
+	case System_100W:
+		u16PD_SlowChargeWatt = (100*2);
+		u16PD_NotChargeWatt  = (65*2);
+		break;
+
+	case System_65W:
+		u16PD_SlowChargeWatt = (65*2);
+		u16PD_NotChargeWatt  = (45*2);
+		break;
+
+	case System_45W:
+		u16PD_SlowChargeWatt = (45*2);
+		u16PD_NotChargeWatt  = (45*2);
+		break;
+
+	default :
+		u16PD_SlowChargeWatt = (45*2);
+		u16PD_NotChargeWatt  = (45*2);
+		break;
+	}
 
 	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
 	if (IS_MASK_SET(asPDDataS[portnum].Status1, PdPortConnect)
@@ -2958,100 +2983,22 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 				{
 					if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 					{
-						switch (u8SUITABLE_ADAPTER_ID)
+						if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
 						{
-						case (System_100W):
-							if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
+							if (asPDDataS[portnum].ContractWatt < (u16PD_SlowChargeWatt))
 							{
-								if (asPDDataS[portnum].ContractWatt < (Sys100W_Not_Charge_Massage*2))	// NEED TO CHECK ReadPD_W
-								{
-									status = typec_battery_charging_status_not_charging;
-								}
-								else if (asPDDataS[portnum].ContractWatt < (Sys100W_Slow_Massage*2))
-								{
-									status = typec_battery_charging_status_slow_charging;
-								}
-								else
-								{
-									status = typec_battery_charging_status_normal_charging;
+								status = typec_battery_charging_status_slow_charging;
+							}
+							else
+							{
+								status = typec_battery_charging_status_normal_charging;
 
-									if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
-									{
-										pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
-										PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
-									}
+								if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
+								{
+									pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
+									PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
 								}
 							}
-
-							break;
-
-						case (System_65W):
-							if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
-							{
-								if (asPDDataS[portnum].ContractWatt < (Sys65W_Not_Charge_Massage*2))	// NEED TO CHECK ReadPD_W
-								{
-									status = typec_battery_charging_status_not_charging;
-								}
-								else if (asPDDataS[portnum].ContractWatt < (Sys65W_Slow_Massage*2))
-								{
-									status = typec_battery_charging_status_slow_charging;
-								}
-								else
-								{
-									status = typec_battery_charging_status_normal_charging;
-
-									if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
-									{
-										pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
-										PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
-									}
-								}
-							}
-
-							break;
-
-						case (System_45W):
-							if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
-							{
-								if (asPDDataS[portnum].ContractWatt < (Sys45W_Slow_Massage*2))	// NEED TO CHECK ReadPD_W
-								{
-									status = typec_battery_charging_status_not_charging;
-								}
-								else
-								{
-									status = typec_battery_charging_status_normal_charging;
-
-									if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
-									{
-										pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
-										PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
-									}
-								}
-							}
-
-							break;
-
-						default :
-							if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
-							{
-								if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
-								{
-									status = typec_battery_charging_status_slow_charging;
-								}
-								else
-								{
-									status = typec_battery_charging_status_normal_charging;
-
-									if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
-									{
-										pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
-										PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
-									}
-								}
-							}
-
-							break;
-							// Read_Ac_Det is faster than (IS_MASK_SET(POWER_FLAG,adapter_in))
 						}
 					}
 					/*
@@ -3064,7 +3011,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 					{
 						status = typec_battery_charging_status_normal_charging;
 					}
-					else if (asPDDataS[portnum].ContractWatt < K_TYPEC_ADAPTER_MIN)
+					else if (asPDDataS[portnum].ContractWatt < u16PD_NotChargeWatt)
 					{
 						status = typec_battery_charging_status_not_charging;
 					}
