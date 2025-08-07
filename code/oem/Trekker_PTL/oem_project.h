@@ -458,6 +458,7 @@
 #define HP_INTEL_FAN_POLICY_25C1	TRUE
 #define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
+#define SUP_KBC_TIMING_V03					// "KBC timing suggestion and requirement V03" 26C1v02 spec define
 
 /*
  * Control ACPI
