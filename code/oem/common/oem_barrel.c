@@ -170,6 +170,21 @@ void ConfigACIn(void)
 	//PCH_PROCHOT_OFF();
 	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 	CheckAdapterID();
+#if (TYPEC_PD_CHARGER)
+	
+	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+			&& Is_Pd_Port_Enable())
+	{
+		SetPDAdpOcpMode();
+	}
+	else
+	{
+		SetBarrelAdpOCP();
+	}
+
+#else
+	SetBarrelAdpOCP();
+#endif	/* End of PD Charger Support */
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD power management of AC in */
 	ApuSetPowerState(ps_clear);
@@ -189,21 +204,6 @@ void ConfigACIn(void)
 
 #endif	/* Enf of PECI_SUPPORT */
 #endif
-#if (TYPEC_PD_CHARGER)
-
-	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			&& Is_Pd_Port_Enable())
-	{
-		SetPDAdpOcpMode();
-	}
-	else
-	{
-		SetBarrelAdpOCP();
-	}
-
-#else
-	SetBarrelAdpOCP();
-#endif	/* End of PD Charger Support */
 	/* For SMBUS_2ST_SUPPORT */
 	ClearSystemIBuffer();
 #if (BAT_CHARGER_SUPPORT)
@@ -310,6 +310,9 @@ void ConfigACOut(void)
 	/* reset charging control flow */
 	SetChargerFlowState(NoBatteryToCharging);
 	CheckAdapterID();
+#if (TYPEC_PD_CHARGER)
+	SetPDAdpOcpMode();
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD power management of AC out */
 	ApuSetPowerState(ps_clear);
@@ -328,9 +331,6 @@ void ConfigACOut(void)
 	}
 
 #endif
-#endif
-#if (TYPEC_PD_CHARGER)
-	SetPDAdpOcpMode();
 #endif
 	ClearSystemIBuffer();
 #if (nVidia_DBDC_SUPPORT)
@@ -583,6 +583,16 @@ void SetACOnLine(void)
 		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 	}
 
+#else
+
+	/* WA : Fix P-State not update every second */
+	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))
+	{
+		SET_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
+		/* Intel power management of AC in*/
+		IntelSetSystemPowerState(PState_ACIn);
+	}
+
 #endif
 	SET_MASK(u8POWER_FLAG1, adapter_in);		/* set default AC IN */
 	u8BAT1_PSR = AC_On_Line;				/* set default AC on line */
@@ -609,6 +619,16 @@ void SetACOffLine(void)
 		CLEAR_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
 		AmdSetSystemPowerState(PState_ACOut);
 		ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+	}
+
+#else
+
+	/* WA : Fix P-State not update every second */
+	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+	{
+		CLEAR_MASK(u8POWER_FLAG1, adapter_in);	/* set default AC IN */
+		/* Intel power management of AC out */
+		IntelSetSystemPowerState(PState_ACOut);
 	}
 
 #endif
@@ -987,7 +1007,8 @@ UINT8 CheckSystemAdpTooSmall(void)
 #if (TYPEC_PD_CHARGER)
 	BYTE u8_pd_port;
 
-	if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable))		/* Barrel adapter plug in */
+	//if (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable))		/* Barrel adapter plug in */
+	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource))		/* Barrel adapter plug in */
 	{
 		if (SystemIsS0)
 		{
