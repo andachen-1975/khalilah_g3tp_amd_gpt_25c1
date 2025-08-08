@@ -426,6 +426,7 @@
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 #define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
+#define SUP_FN_AUTO				// Default set FnSwitch auto
 /*
  * Control ACPI
  */

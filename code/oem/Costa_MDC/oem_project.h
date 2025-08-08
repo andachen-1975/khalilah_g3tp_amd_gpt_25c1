@@ -256,7 +256,9 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
-	#define AMD_FW18_WA
+	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
+		#define AMD_FW18_WA
+	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
 	#if (PROJECT_PLATFORM == OPP_0B3_GRG)
 		#define APU_Z8_SUPPORT
 	#endif /*PROJECT_PLATFORM == OPP_0B3_GRG*/
@@ -423,7 +425,8 @@
 #define HP_KB_BL_HOTKEY_25C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
-#define HP_PD_UCSI_MSG_SUPPORT		FALSE	/* True : support 25C1 UCSI message of PD adapter */
+#define HP_PD_UCSI_MSG_SUPPORT		TRUE	/* True : support 25C1 UCSI message of PD adapter */
+#define SUP_FN_AUTO				// Default set FnSwitch auto
 /*
  * Control ACPI
  */
