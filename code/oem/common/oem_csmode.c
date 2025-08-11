@@ -143,13 +143,56 @@ UINT8 Hook_ECAllowPowerDownMode(void)
 
 #if (TYPEC_PD_SUPPORT)
 
+	if (Is_Pd_Int_Active())
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
 	if (Is_Pd_Processing(PD_PortAll))
 	{
 		/* set normal mode */
 		ECLastPDMode = EC_PD_Normal;
 	}
 
+	if (u8PD_SrvDone_Time != 0)
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
 #endif
+
+	/* Check ACIN delay is completed. */
+	if ((IS_MASK_SET(u8POWER_FLAG1, adapter_in)) != (Read_ACIN()))
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
+	/* Check Adp_in delay is completed. */
+	if (IS_MASK_SET(u8Barrel_Status3, Adp_PowerSource) != (Read_Barrel_In()))
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
+#if (HP_NEW_ACIN_FLOW)
+
+	if (IS_MASK_SET(u8EVT_Status1, Barrel_In) && IS_MASK_SET(u8POWER_FLAG1, adpid_unknown))
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
+
+#endif
+
+	/* Check battery delay is completed. */
+	if (IS_MASK_SET(u8BAT1_STATUS, bat_in) != (!Read_BAT1_In()))
+	{
+		/* set normal mode */
+		ECLastPDMode = EC_PD_Normal;
+	}
 
 	if (ECLastPDMode != EC_PD_Normal)
 	{
