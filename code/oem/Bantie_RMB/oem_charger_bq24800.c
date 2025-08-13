@@ -679,9 +679,9 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* Enable hybrid power boost */
-				if (SystemIsS0 && IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+				if (SystemIsS0 && IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 				{
-					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+					u8APML_Update_Time = 5;
 				}
 
 				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
@@ -695,9 +695,9 @@ void ChargerMethod(void)		// NEED TO CHECK
 					)
 			{
 				/* Disable hybrid power boost */
-				if (SystemIsS0 && IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+				if (SystemIsS0 && IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 				{
-					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+					u8APML_Update_Time = 5;
 				}
 
 				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
