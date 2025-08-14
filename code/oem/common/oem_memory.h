@@ -1252,9 +1252,14 @@ typedef struct _BAT_Type_Data
 //#define EC_M93_STRP     			BIT7	// 0: M93
 
 #define u8DTTStatus					ECMEM_U8(ECRAM+0xAC)
-#define HP_DTT_RSOC_Small_20		BIT0
-#define DTT_AdaterSmallThan65W		BIT7
-
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+	#define HP_DTT_AC_PERF				BIT0
+	#define HP_DTT_DC_PERF				BIT1
+	#define HP_DTT_BALANCE				BIT2
+#else
+	#define HP_DTT_RSOC_Small_20		BIT0
+	#define DTT_AdaterSmallThan65W		BIT7
+#endif
 #define u8SMART_ADAPTER_STATUS  	ECMEM_U8(ECRAM+0xAD)
 #define u8BIOS_KBLED_TIMEOUT 		ECMEM_U8(ECRAM+0xAE)
 #define u8GPU_TYPE              	ECMEM_U8(ECRAM+0xAF)	/* VGA type */
