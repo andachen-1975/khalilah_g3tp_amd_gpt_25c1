@@ -57,20 +57,20 @@ const UINT8 HWPM_DPL4_DC_83W_TABLE[] =
 // Create by HWPM Ward
 const UINT8 HWPM_DPL1_DC_70W_TABLE[] =
 {
-	50,  50,  50,  45,
+	45,  45,  45,  40,
 };
 const UINT8 HWPM_DPL1_DC_83W_TABLE[] =
 {
-	60,  55,  50,  45,
+	50,  50,  50,  45,
 };
 
 const UINT8 HWPM_DPL2_DC_70W_TABLE[] =
 {
-	65,  65,  60,  55,
+	65,  65,  65,  65,
 };
 const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
 {
-	65,  65,  60,  55,
+	65,  65,  65,  65,
 };
 
 const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
