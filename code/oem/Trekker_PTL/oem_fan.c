@@ -3435,6 +3435,39 @@ void DoDptfIntEvent(void)		// [CHECKED]
  */
 void ECNotifyDTT(void)
 {
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+
+	if ((u16PD_SysWatt >= (100*2)) && (u8BAT1_RSOC >= 20))
+	{
+		SET_MASK(u8DTTStatus, HP_DTT_AC_PERF);
+	}
+	else
+	{
+		CLEAR_MASK(u8DTTStatus, HP_DTT_AC_PERF);
+
+		// > 45 or DC only > 20%
+		if ((u16PD_SysWatt >= (45*2))
+				|| (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC >= 20)))
+		{
+			CLEAR_MASK(u8DTTStatus, HP_DTT_BALANCE);
+			SET_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+		}
+		else if ((u16PD_SysWatt < (45*2))
+				 || (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC < 20)))
+		{
+			CLEAR_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+			SET_MASK(u8DTTStatus, HP_DTT_BALANCE);
+		}
+		else
+		{
+			CLEAR_MASK(u8DTTStatus, HP_DTT_AC_PERF);
+			CLEAR_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+			CLEAR_MASK(u8DTTStatus, HP_DTT_BALANCE);
+		}
+	}
+
+#else		//Agusta_PTL_UMA
+
 	if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) && (u8SMART_ADAPTER_STATUS != ADP_WMI_Regular))
 	{
 		SET_MASK(u8DTTStatus, DTT_AdaterSmallThan65W);
@@ -3480,13 +3513,14 @@ void ECNotifyDTT(void)
 		}
 	}
 
+#endif
+
 	if (u8DTTStatus != u8DTTStatusBack)
 	{
 		u8DTTStatusBack = u8DTTStatus;
 		ECQEvent(Q_ChangeDTT, SCIMODE_NORMAL);
 	}
 }
-
 #endif
 /*
  * End
