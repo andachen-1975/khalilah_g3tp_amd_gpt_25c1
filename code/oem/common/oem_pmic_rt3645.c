@@ -60,10 +60,16 @@ need update build.bat merge pimc bin
 */
 const struct board_pmic_fw_info_struct board_pmic_info[]=
 {
+#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
 	{0,"G7JC_UMA_H484_H444  "},
 	{1,"G7JC_UMA_H404      	"},
 	{2,"G7JC_UMA_H12Xe      "},
 	{3,"G7JD_DIS_H12Xe      "},
+#else
+	{0,"G7KB_UMA_H484_H444  "},
+	{1,"G7KB_UMA_H12xe      "},
+	{2,"G7KB_UMA_H404       "},
+#endif
 };
 
 #define BOARD_PMIC_ROM_TABLE_COUNT  sizeof(board_pmic_info)/sizeof(struct board_pmic_fw_info_struct)
@@ -73,6 +79,8 @@ const struct board_pmic_fw_info_struct board_pmic_info[]=
 
 UINT8 get_board_select_index(void)
 {
+#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
+
 	switch (u8Board_Id)
 	{
 	case PTL_H_UMA_H444_4Xe :
@@ -98,6 +106,30 @@ UINT8 get_board_select_index(void)
 		return 0;
 		break;
 	}
+
+#else
+
+	switch (u8Board_Id)
+	{
+	case PTL_H_UMA_H444_10Xe :
+	case PTL_H_UMA_H484_4Xe :
+		return 0;
+		break;
+
+	case PTL_H_UMA_H12Xe :
+		return 1;
+		break;
+
+	case PTL_H_UMA_H404_4Xe :
+		return 2;
+		break;
+
+	default:
+		return 1;
+		break;
+	}
+
+#endif
 }
 
 UINT8 check_rt_romdata_exist(void)
@@ -424,6 +456,8 @@ UINT8 RT_Check_FW_Version(void)
 }
 void RT_GET_CRC_FW_VER(void)
 {
+#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
+
 	switch (u8Board_Id)
 	{
 	case PTL_H_UMA_H444_4Xe :
@@ -457,6 +491,36 @@ void RT_GET_CRC_FW_VER(void)
 		u8RT_VR_Fail_Status = 0xCE;
 		break;
 	}
+
+#else
+
+	switch (u8Board_Id)
+	{
+	case PTL_H_UMA_H444_10Xe :
+	case PTL_H_UMA_H484_4Xe :
+		u8RT_CRC1_Tbl = 0xE8;
+		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x0B;
+		break;
+
+	case PTL_H_UMA_H12Xe :
+		u8RT_CRC1_Tbl = 0x43;
+		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x0A;
+		break;
+
+	case PTL_H_UMA_H404_4Xe :
+		u8RT_CRC1_Tbl = 0xF1;
+		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_FW_VERSION_Tbl = 0x0C;
+		break;
+
+	default:
+		u8RT_VR_Fail_Status = 0xCE;
+		break;
+	}
+
+#endif
 }
 
 UINT8 RT_Check_CRC1_CRC2(void)
