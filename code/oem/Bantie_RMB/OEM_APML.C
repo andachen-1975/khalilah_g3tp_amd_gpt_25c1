@@ -162,6 +162,17 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_3CELL_LS_40[] =	// BAT RSOC < 40 %
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
+const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL_100W[] =
+{
+	/* AC mode with hybrid charging enable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{65		,56		,47		,38		,29		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{54		,46		,38		,30		,22		,14		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{45		,38		,31		,24		,17		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{45		,38		,31		,24		,17		,10		,10		}},	// APU only	(PPT APU ONLY)
+};
+
 const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL[] =			// BAT RSOC > 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
@@ -934,22 +945,37 @@ void apml_mailbox_runtime_service(void)
 				}
 				else
 				{
-					if (u8BAT1_RSOC < K_APML_STEP0_CAP)
+					switch (u8SUITABLE_ADAPTER_ID)
 					{
-						cmd = AMD_PWR_TBL_DC_2CELL_LS_40[i].cmd;
+					case System_45W:
+					case System_65W:
+						if (u8BAT1_RSOC < K_APML_STEP0_CAP)
+						{
+							cmd = AMD_PWR_TBL_DC_2CELL_LS_40[i].cmd;
+							msgIn = 0;
+							msgIn = (UINT32)AMD_PWR_TBL_DC_2CELL_LS_40[i].Var[step] * 1000;	// Unit: mW
+							apml_runtime_pwr_tbl_No = 60;
+							apml_pwr_table_Index = 0x06;
+							apml_power_table_ecram(cmd, msgIn);
+						}
+						else
+						{
+							cmd = AMD_PWR_TBL_DC_2CELL[i].cmd;
+							msgIn = 0;
+							msgIn = (UINT32)AMD_PWR_TBL_DC_2CELL[i].Var[step] * 1000;			// Unit: mW
+							apml_pwr_table_Index = 0x07;
+							apml_power_table_ecram(cmd, msgIn);
+						}
+
+						break;
+
+					case System_100W :
+						cmd = AMD_PWR_TBL_DC_2CELL_100W[i].cmd;
 						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC_2CELL_LS_40[i].Var[step] * 1000;	// Unit: mW
-						apml_runtime_pwr_tbl_No = 60;
-						apml_pwr_table_Index = 0x06;
-						apml_power_table_ecram(cmd, msgIn);
-					}
-					else
-					{
-						cmd = AMD_PWR_TBL_DC_2CELL[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC_2CELL[i].Var[step] * 1000;			// Unit: mW
+						msgIn = (UINT32)AMD_PWR_TBL_DC_2CELL_100W[i].Var[step] * 1000;			// Unit: mW
 						apml_pwr_table_Index = 0x07;
 						apml_power_table_ecram(cmd, msgIn);
+						break;
 					}
 				}
 			}
@@ -1126,6 +1152,7 @@ void apml_mailbox_runtime_service(void)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_45W:
+					case System_65W:
 						if (u16PD_SysWatt >= (65*2))
 						{
 							if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
@@ -1374,7 +1401,6 @@ void apml_power_table_ecram(UINT8 cmd, UINT32 msgIn)
 		break;
 	}
 }
-
 #ifdef AMD_STT_MIN_LIMIT
 /*
  * Dynamic STT Min Limit power setting function
@@ -1391,7 +1417,6 @@ const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
 	{68,	45,		62,		45},		/* Default Mode in GN21-X2/GN21-X4 SKU */
 	{68,	45,		62,		45},		/* Performance Mode in GN21-X2/GN21-X4 SKU */
 };
-
 /**
  * @brief Adjusts the minimum power limit (MPL) for the AMD APU based on system power source,
  *        thermal mode, GPU status, and temperature.
@@ -1505,6 +1530,4 @@ void AmdSttMinLimit(void)
 }
 #endif 	/* end of (AMD_STT_MIN_LIMIT) */
 #endif	/* end of (AMD_STT_V20) */
-
-
 #endif /* end of (PLATFORM_ID == AMD_PLATFORM) */
