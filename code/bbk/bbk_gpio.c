@@ -53,6 +53,17 @@ const OEM_BOOTBLOCK_RODATA sInitGPIOReg bbk_asInitGPIOReg[] =
 	{ &GPDRI,   PORTI_INIT      },  // Port I Data port Init
 	{ &GPDRJ,   PORTJ_INIT      },  // Port J Data port Init
 
+	{ &GPOTA, 	GPOTA_INIT		},
+	{ &GPOTB,  	GPOTB_INIT		},
+	{ &GPOTC,  	GPOTC_INIT		},
+	{ &GPOTD,  	GPOTD_INIT		},
+	{ &GPOTE,  	GPOTE_INIT		},
+	{ &GPOTF,  	GPOTF_INIT		},
+	{ &GPOTG,  	GPOTG_INIT		},
+	{ &GPOTH,  	GPOTH_INIT		},
+	{ &GPOTI,  	GPOTI_INIT		},
+	{ &GPOTJ,  	GPOTJ_INIT		},
+
 	{ &GPCRA0,  PORTA0_CTRL     },
 	{ &GPCRA1,  PORTA1_CTRL     },
 	{ &GPCRA2,  PORTA2_CTRL     },
