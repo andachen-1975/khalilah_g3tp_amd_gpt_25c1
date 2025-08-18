@@ -366,15 +366,15 @@ void EnableSLP_S3WakeEvent(void)
 {
 #if ((!ESPI_INTERFACE_SUPPORT) || (PLATFORM_ID == AMD_PLATFORM))
 	/* APU SLP_S3# on GPF0 */
-	WUESR9 = BIT6;
+	WUESR10 = BIT0;
 
 	if (Read_SUSB())
 	{
-		SET_MASK(WUEMR9, BIT6);    /* wake-up Falling-edge WU96 for SUSB */
+		SET_MASK(WUEMR10, BIT0);    /* wake-up Falling-edge WU96 for SUSB */
 	}
 	else
 	{
-		CLEAR_MASK(WUEMR9, BIT6);  /* wake-up Rising-edge WU96 for SUSB */
+		CLEAR_MASK(WUEMR10, BIT0);  /* wake-up Rising-edge WU96 for SUSB */
 	}
 
 	ISR12 = Int_WKO96;
@@ -399,7 +399,7 @@ void DisableSLP_S3WakeEvent(void)
 	/* APU SLP_S3# on GPF0 */
 	CLEAR_MASK(IER12, Int_WKO96);
 	ISR12 = Int_WKO96;
-	WUESR9 = BIT6;
+	WUESR10 = BIT0;
 #endif
 }
 
