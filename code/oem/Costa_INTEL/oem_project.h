@@ -469,7 +469,11 @@
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
+#if (PROJECT_PLATFORM == OB3_PTL)
+	#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
+#else
+	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
+#endif
 #define VGA_TEMP_SENSOR_SUPPORT     FALSE   // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2

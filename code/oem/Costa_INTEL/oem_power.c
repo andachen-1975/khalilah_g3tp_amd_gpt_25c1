@@ -4619,6 +4619,8 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
+#if 0
+
 	/* TM6 Fan Override */
 	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
 	{
@@ -4628,6 +4630,8 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		CLEAR_MASK(u8SYS_MISC6, fan_override);
 	}
+
+#endif
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
