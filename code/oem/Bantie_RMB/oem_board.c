@@ -105,9 +105,9 @@ UINT16 SetupHwVcLimit(void)
 {
 	UINT16 hw_shutdown_temp = 0x19B;	/* Thermal Table 1 percent of 82'c */
 
-	if ((u8THERMAL_MODE & 0x0F) == performance_mode)
+	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x0A0;		/* Thermal Table 125'C = disable */
+		hw_shutdown_temp = 0x1BD;		/* Thermal Table 1 percent of 78'c */
 	}
 
 	return hw_shutdown_temp;
@@ -217,10 +217,12 @@ void HookPlatformOCPLimit(void)
 			u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 			SetPDAdpOcpMode();
 		}
+
 		if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
 			u8APML_Update_Time = 5;
 		}
+
 		break;
 
 	case 3 : /* 41 WHR battery*/
@@ -229,6 +231,7 @@ void HookPlatformOCPLimit(void)
 		{
 			u8APML_Update_Time = 5;
 		}
+
 		break;
 	}
 }
