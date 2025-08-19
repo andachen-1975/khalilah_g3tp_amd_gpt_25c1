@@ -223,7 +223,7 @@ typedef enum
 /*
  * Over Current Protect time value define
  */
-#define T_SYS_AC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */
+#define T_SYS_AC_OCP_PEAK			6		/* 6 * 5ms = 30 ms */
 #define T_SYS_AC_OCP				64		/* 64 * 5ms = 320 ms */
 #define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 #define T_SYS_DC_OCP_PEAK			16		/* 16 * 5ms = 80 ms */

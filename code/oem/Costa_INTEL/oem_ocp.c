@@ -227,8 +227,8 @@ void SetPDAdpOcpMode(void)
 				/* AC mode peak OCP is Sys adapter x1.11, unit is 10mW */
 				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
 #else
-				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
-				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
+				/* AC mode peak OCP is Sys adapter x1.05, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 105) / 100)*50);
 #endif
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
@@ -325,7 +325,7 @@ void SystemPowerManager(void)
 
 			if (u8OCP_Peak_Time >= T_SYS_AC_OCP_PEAK)
 			{
-				/* check if peak AC is 16*5ms=80ms */
+				/* check if peak AC is 6*5ms=30ms */
 				u8Throttle_Cause = throttle_ac_ocp_peak_on;
 				u16OCP_Peak_Value = u16SYSW_Average;
 #if (PLATFORM_ID == AMD_PLATFORM)
