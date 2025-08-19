@@ -109,8 +109,8 @@ const thermal ThermalTable1_RPL_15W_17Inch[] =
 const thermal ThermalTable1_RPL_45W[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,   0,   0,  42,   0,  00,  29  }, // Level 0
-	{   0,  99,   0,   0,  44,  41,  00,  29  }, // Level 1
+	{   0,  99,   0,   0,  42,   0,  29,  0  }, // Level 0
+	{   0,  99,   0,   0,  44,  41,  29,  0  }, // Level 1
 	{   0,  99,   0,   0,  46,  42,  29,  31  }, // Level 2
 	{  	0,  99,   0,   0,  48,  44,  31,  33  }, // Level 3
 	{  65,  55,   0,   0,  50,  46,  33,  36  }, // Level 4
