@@ -456,7 +456,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPG0(VOLMUTE#)		GPO			0			0			0
- * GPG1(USB_CTRL2)		GPO			0			0			0
+ * GPG1(FAN_ID)		    GPO			0			0			0
  * GPG2(S5_ON)			GPO			0			0			0
  * GPG3(FSCE#)
  * GPG4(FMOSI)
@@ -469,7 +469,7 @@
 #define GPOTG_INIT		0x00        	/* PORT GPO TYPE		*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#				*/
-#define PORTG1_CTRL     OUTPUT          /* USB_CTRL2			*/
+#define PORTG1_CTRL     OUTPUT          /* FAN_ID			*/
 #define PORTG2_CTRL     OUTPUT          /* S5_ON				*/
 //#define PORTG3_CTRL   INPUT           /* N/A					*/
 //#define PORTG4_CTRL   INPUT           /* N/A					*/
@@ -517,7 +517,7 @@
  * GPI2(ADAPTER_SEL_EC)	ALT			0			0			0
  * GPI3(BAT_I)			ALT			0			0			0
  * GPI4(TM_ADC4)		ALT			0			0			0
- * GPI5(TM_ADC5)		ALT			0			0			0
+ * GPI5(EC_BKOFF)		ALT			0			0			0
  * GPI6(TM_ADC6)		ALT			0			0			0
  * GPI7(SYS_I)			ALT			0			0			0
  */
@@ -530,7 +530,7 @@
 #define PORTI2_CTRL     ALT         /* ADAPTER_SEL_EC	*/
 #define PORTI3_CTRL     ALT         /* BAT_I		*/
 #define PORTI4_CTRL     ALT         /* THERMISTOR_Ambient   (ADC4)	*/
-#define PORTI5_CTRL     ALT         /* THERMISTOR           (ADC5)	*/
+#define PORTI5_CTRL     ALT         /* EC_BKOFF 	*/
 #define PORTI6_CTRL     ALT         /* THERMISTOR_SHDN      (ADC6)	*/
 #define PORTI7_CTRL     ALT         /* SYS_I		*/
 
@@ -541,7 +541,7 @@
  * --------------------------------------------------------------------------
  * GPJ0(EC_RTC_RST)		GPO			0			0			0
  *
- * GPJ1(NC)				GPI			0			0			0
+ * GPJ1(TP_INTH#_EC)	GPI			0			0			0
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
@@ -554,7 +554,7 @@
 #define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
-#define PORTJ1_CTRL 	INPUT    	/* NC			*/
+#define PORTJ1_CTRL 	INPUT    	/* TP_INTH#_EC			*/
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT      /* 5VS5_OM		*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_DISABLE#	*/
@@ -877,6 +877,13 @@
 
 	#define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
 	#define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
+
+	#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
+	#define FAN_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
+
+	#define TP_INTH_EC_ON()       CLEAR_MASK(GPDRJ,BIT(1))          /* TP_INTH#	*/
+	#define TP_INTH_EC_OFF()      SET_MASK(GPDRJ,BIT(1))        	/* TP_INTH#	*/
+
 #endif
 
 #if (HP_FAN_RUN_TIME_CHECK)
@@ -952,6 +959,9 @@
 	#else
 		#define IO_WLAN_RST_ON()        CLEAR_MASK(u8IO_GPDRE,BIT(0))   /* WLAN_RST_ON LO	*/
 		#define IO_WLAN_RST_OFF()       SET_MASK(u8IO_GPDRE,BIT(0))   	/* WLAN_RST_OFF HI	*/
+
+		#define IO_EC_BKOFF_ON()        SET_MASK(u8IO_GPDRI,BIT(5))     /* EC_BKOFF HI		*/
+		#define IO_EC_BKOFF_OFF()       CLEAR_MASK(u8IO_GPDRI,BIT(5))   /* EC_BKOFF LO		*/
 	#endif
 
 	#define IO_MUX_CNTL_BIOS_ON()   SET_MASK(u8IO_GPDRE,BIT(2))     /* MUX_CNTL_EC HI	*/
