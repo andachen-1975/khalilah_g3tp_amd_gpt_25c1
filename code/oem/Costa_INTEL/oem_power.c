@@ -1171,6 +1171,10 @@ UINT8 PF_RVCC_ON(void)
 		Delay1MS(2);
 		MRESET_OFF();
 		SLP_SUSON_ON();
+#if (PROJECT_PLATFORM == OB3_PTL)
+		// On the PTL platform, ME unlock requires pulling high during the transition of RSMRST from low to high in order to notify the CPU.
+		PF_MEStrapPin();
+#endif
 	}
 
 #if (HP_GAMING_EXT_MCU_KEYBOARD)
@@ -1422,7 +1426,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_1_5PWRGD,         50,     1,  },
 	{ PF_TopSwapStrapPin,       0,      0,  },
 	{ PF_Check_ACPRESENT,       130,    0,  },
+#if (PROJECT_PLATFORM != OB3_PTL)
 	{ PF_MEStrapPin,            0,      0,  },
+#endif
 	{ S5_Pch_Gpio_PwrOn,        0,      0,  },
 	{ PF_DNBSWON_ON,            80,     0,  },
 #if (ESPI_INTERFACE_SUPPORT)
@@ -4613,6 +4619,8 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
+#if 0
+
 	/* TM6 Fan Override */
 	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
 	{
@@ -4622,6 +4630,8 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		CLEAR_MASK(u8SYS_MISC6, fan_override);
 	}
+
+#endif
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
