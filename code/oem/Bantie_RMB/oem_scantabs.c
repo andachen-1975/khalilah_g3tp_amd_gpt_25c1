@@ -852,6 +852,12 @@ void keyboard_Backlit(UINT8 event)
 		return;
 	}
 
+	/* Early return if non support keyboard backlit SKU */
+	if (IS_MASK_CLEAR(u8SYSTEM_STATUS, KBLED_Support))
+	{
+		return;
+	}
+
 #if (HP_KB_BL_HOTKEY_25C1)
 
 	if (u8Hotkey_Delay_Time == 0)
