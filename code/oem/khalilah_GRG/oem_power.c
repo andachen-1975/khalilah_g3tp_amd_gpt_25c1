@@ -1062,7 +1062,32 @@ UINT8 PF_SUSON_ON(void)
 	SUSON_ON();
 	return 1;
 }
+/**
+ * @brief Turns on the Fan ID signal and returns status.
+ *
+ * This function sets the Fan ID GPIO signal to ON and returns 1 to indicate success.
+ *
+ * @return UINT8 Returns 1 after turning on the Fan ID signal.
+ */
 
+UINT8 PF_Fan_ID_ON(void)
+{
+	Fan_ID_ON();
+	return 1;
+}
+/**
+ * @brief Turns off the Fan ID signal and returns status.
+ *
+ * This function sets the Fan ID GPIO signal to OFF and returns 1 to indicate success.
+ *
+ * @return UINT8 Returns 1 after turning off the Fan ID signal.
+ */
+
+UINT8 PF_Fan_ID_OFF(void)
+{
+	FAN_ID_OFF();
+	return 1;
+}
 /**
  * @brief Powers on the RVCC (Resume Voltage Common Collector) rail and related subsystems.
  *
@@ -1413,7 +1438,8 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_SUSB,             0,      1,  },	/* check PCH SLP_S3# high */
 	{ PF_Read_SUSC,             0,      1,  },	/* check PCH SLP_S5# high */
 	{ PF_DNBSWON_OFF,           0,      0,  },	/* de-assert power button to PCH */
-	{ PF_SUSON_ON,              30,     0,  },	/* Turn on DDR power */
+	{ PF_SUSON_ON,              30,     0,  }, /* Turn on DDR power */
+	{ PF_Fan_ID_ON,              0,     0,  },  /* Turn on Fan_ID */
 	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
@@ -1451,6 +1477,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
 	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
 	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
+	{ PF_Fan_ID_OFF,             0,     0,  },  /* Turn on Fan_ID */
 	{ PF_SUSON_OFF,				0,		0,  },	/* Turn off DDR power */
 #if (SUPPORT_CAMERA_WP)
 	{ PF_CAMERA_WP_ON,			0,		0,	},

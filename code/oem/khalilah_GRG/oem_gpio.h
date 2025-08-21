@@ -517,7 +517,7 @@
  * GPI2(ADAPTER_SEL_EC)	ALT			0			0			0
  * GPI3(BAT_I)			ALT			0			0			0
  * GPI4(TM_ADC4)		ALT			0			0			0
- * GPI5(EC_BKOFF)		ALT			0			0			0
+ * GPI5(EC_BKOFF)		GPO			0			0			0
  * GPI6(TM_ADC6)		ALT			0			0			0
  * GPI7(SYS_I)			ALT			0			0			0
  */
@@ -530,7 +530,7 @@
 #define PORTI2_CTRL     ALT         /* ADAPTER_SEL_EC	*/
 #define PORTI3_CTRL     ALT         /* BAT_I		*/
 #define PORTI4_CTRL     ALT         /* THERMISTOR_Ambient   (ADC4)	*/
-#define PORTI5_CTRL     ALT         /* EC_BKOFF 	*/
+#define PORTI5_CTRL     OUTPUT         /* EC_BKOFF 	*/
 #define PORTI6_CTRL     ALT         /* THERMISTOR_SHDN      (ADC6)	*/
 #define PORTI7_CTRL     ALT         /* SYS_I		*/
 
@@ -673,13 +673,11 @@
 #define LAN_RST_ON()            CLEAR_MASK(GPDRH,BIT(3))		/* LAN_RST# (aka MS_EC_RST#) */
 #define LAN_RST_OFF()           SET_MASK(GPDRH,BIT(3))			/* LAN_RST# (aka MS_EC_RST#) */
 
-#if (G3TP_SI_GPIO)
-	#define WLAN_RST_ON()       /* WLAN_RST# (aka MS_EC_RST#) */
-	#define WLAN_RST_OFF()      /* WLAN_RST# (aka MS_EC_RST#) */
-#else
-	#define WLAN_RST_ON()       IO_WLAN_RST_ON();				/* WLAN_RST# (aka MS_EC_RST#) */
-	#define WLAN_RST_OFF()      IO_WLAN_RST_OFF(); 				/* WLAN_RST# (aka MS_EC_RST#) */
-#endif
+
+
+#define WLAN_RST_ON()       IO_WLAN_RST_ON();				/* WLAN_RST# (aka MS_EC_RST#) */
+#define WLAN_RST_OFF()      IO_WLAN_RST_OFF(); 				/* WLAN_RST# (aka MS_EC_RST#) */
+
 
 #define GC6_MS_EN_ON()        	SET_MASK(GPDRH,BIT(4))
 #define GC6_MS_EN_OFF()         CLEAR_MASK(GPDRH,BIT(4))
@@ -799,25 +797,19 @@
 #define OVDD_EN_ON()			/**/
 #define OVDD_EN_OFF()			/**/
 
-#if (G3TP_SI_GPIO)
-	#define WLAN_POWER_ON()		/**/
-	#define WLAN_POWER_OFF()	/**/
-#else
-	#define WLAN_POWER_ON()   	SET_MASK(u8IO_GPDRC,BIT(2))		/* WLAN_PWR_ON HI	*/
-	#define WLAN_POWER_OFF()    CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* WLAN_PWR_ON LO	*/
-#endif
+
+#define WLAN_POWER_ON()   	SET_MASK(u8IO_GPDRC,BIT(2))		/* WLAN_PWR_ON HI	*/
+#define WLAN_POWER_OFF()    CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* WLAN_PWR_ON LO	*/
+
 
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/
 
 #if (SUPPORT_CAMERA_WP)
-	#if (G3TP_SI_GPIO)
-		#define CAMERA_WP_ON()		/* CAM_WP# LO (Write Protect Enable)	*/
-		#define CAMERA_WP_OFF()		/* CAM_WP# HI (Write Protect Disable)	*/
-	#else
-		#define CAMERA_WP_ON()		CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
-		#define CAMERA_WP_OFF()		SET_MASK(GPDRB,BIT(2))			/* CAM_WP# HI (Write Protect Disable)	*/
-	#endif
+
+	#define CAMERA_WP_ON()		CLEAR_MASK(GPDRB,BIT(2))		/* CAM_WP# LO (Write Protect Enable)	*/
+	#define CAMERA_WP_OFF()		SET_MASK(GPDRB,BIT(2))			/* CAM_WP# HI (Write Protect Disable)	*/
+
 #endif
 
 #if (TYPEC_PD_SUPPORT)
@@ -859,32 +851,20 @@
 #define TYPEC_CHG_HI_ON()
 #define TYPEC_CHG_HI_OFF()
 
-#if (G3TP_SI_GPIO)
-	#define TYPEA_CHG_ON() 	        SET_MASK(GPDRB,BIT(2))          /* USB_BC_ON HI	*/
-	#define TYPEA_CHG_OFF()	        CLEAR_MASK(GPDRB,BIT(2))        /* USB_BC_ON LO	*/
+#define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
+#define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
 
-	#define TYPEA_CHG_HI_ON()       SET_MASK(GPDRJ,BIT(1))          /* ILIM_SET HI	*/
-	#define TYPEA_CHG_HI_OFF()      CLEAR_MASK(GPDRJ,BIT(1))        /* ILIM_SET LO	*/
+#define TYPEA_CHG_HI_ON()       /* ILIM_SET HI	*/
+#define TYPEA_CHG_HI_OFF()      /* ILIM_SET LO	*/
 
-	#define USBCTRL2_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
-	#define USBCTRL2_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
-#else
-	#define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
-	#define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
+#define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
+#define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
 
-	#define TYPEA_CHG_HI_ON()       /* ILIM_SET HI	*/
-	#define TYPEA_CHG_HI_OFF()      /* ILIM_SET LO	*/
+#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
+#define FAN_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
 
-	#define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
-	#define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
+#define Read_TP_INTH()       IS_MASK_CLEAR(GPDRJ,BIT(1))
 
-	#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
-	#define FAN_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
-
-	#define TP_INTH_EC_ON()       CLEAR_MASK(GPDRJ,BIT(1))          /* TP_INTH#	*/
-	#define TP_INTH_EC_OFF()      SET_MASK(GPDRJ,BIT(1))        	/* TP_INTH#	*/
-
-#endif
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
@@ -940,29 +920,20 @@
 	#define IO_ULL_EN_ON()          /* ULL_EN HI		*/
 	#define IO_ULL_EN_OFF()         /* ULL_EN LO		*/
 
-	#if (G3TP_SI_GPIO)
-		#define IO_LCD_OD_ON()      SET_MASK(u8IO_GPDRC,BIT(2))     /* LCD_OD HI		*/
-		#define IO_LCD_OD_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(2))   /* LCD_OD LO		*/
-	#else
-		#define IO_LCD_OD_ON() 		/* LCD_OD HI		*/
-		#define IO_LCD_OD_OFF()     /* LCD_OD LO		*/
-	#endif
+	#define IO_LCD_OD_ON() 		/* LCD_OD HI		*/
+	#define IO_LCD_OD_OFF()     /* LCD_OD LO		*/
+
 	#define IO_EN_PWM_MUX_ON()      SET_MASK(u8IO_GPDRC,BIT(3))     /* EN_PWM_MUX HI	*/
 	#define IO_EN_PWM_MUX_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(3))   /* EN_PWM_MUX LO	*/
 
 	/* Group E */
-	#if (G3TP_SI_GPIO)
-		#define IO_EC_BKOFF_ON()        SET_MASK(u8IO_GPDRE,BIT(0))     /* EC_BKOFF HI		*/
-		#define IO_EC_BKOFF_OFF()       CLEAR_MASK(u8IO_GPDRE,BIT(0))   /* EC_BKOFF LO		*/
-		#define IO_WLAN_RST_ON()        /* WLAN_RST_ON LO	*/
-		#define IO_WLAN_RST_OFF()       /* WLAN_RST_OFF HI	*/
-	#else
-		#define IO_WLAN_RST_ON()        CLEAR_MASK(u8IO_GPDRE,BIT(0))   /* WLAN_RST_ON LO	*/
-		#define IO_WLAN_RST_OFF()       SET_MASK(u8IO_GPDRE,BIT(0))   	/* WLAN_RST_OFF HI	*/
 
-		#define IO_EC_BKOFF_ON()        SET_MASK(u8IO_GPDRI,BIT(5))     /* EC_BKOFF HI		*/
-		#define IO_EC_BKOFF_OFF()       CLEAR_MASK(u8IO_GPDRI,BIT(5))   /* EC_BKOFF LO		*/
-	#endif
+	#define IO_WLAN_RST_ON()        CLEAR_MASK(u8IO_GPDRE,BIT(0))   /* WLAN_RST_ON LO	*/
+	#define IO_WLAN_RST_OFF()       SET_MASK(u8IO_GPDRE,BIT(0))   	/* WLAN_RST_OFF HI	*/
+
+	#define IO_EC_BKOFF_ON()        SET_MASK(u8IO_GPDRI,BIT(5))     /* EC_BKOFF HI		*/
+	#define IO_EC_BKOFF_OFF()       CLEAR_MASK(u8IO_GPDRI,BIT(5))   /* EC_BKOFF LO		*/
+
 
 	#define IO_MUX_CNTL_BIOS_ON()   SET_MASK(u8IO_GPDRE,BIT(2))     /* MUX_CNTL_EC HI	*/
 	#define IO_MUX_CNTL_BIOS_OFF()  CLEAR_MASK(u8IO_GPDRE,BIT(2))   /* MUX_CNTL_EC LO	*/
