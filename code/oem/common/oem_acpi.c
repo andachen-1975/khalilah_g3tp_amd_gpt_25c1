@@ -2360,7 +2360,7 @@ void Hook_AA_MsUuidF34(void)
 		 */
 		CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
 
-		if (IS_MASK_SET(u8EVENT_STATUS, evt_lid))
+		if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
 		{
 			/* 2. Change to normal power LED */
 			LED_DimmingMode_Disable();
