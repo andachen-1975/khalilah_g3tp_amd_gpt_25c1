@@ -14,37 +14,49 @@
 #ifndef OEM_PMIC_AOS_H
 #define OEM_PMIC_AOS_H
 
-#define AOSVcore_SMBusCh	SMbusCh1
-#define AOSVcore_SMBusAddr	0x62		//8 bits
+#define AOSVcore_SMBusCh				SMbusCh1
+#define AOSVcore_SMBusAddr				0x62		//8 bits
 
-enum _AOSVcore_Update_Result_
-{
-	AOSVcore_No_Table_To_Update = 0x01,	// 0x01
-	AOSVcore_No_Found_Table_Info,		// 0x02
-	AOSVcore_SMBus_Error,				// 0x03
-	AOSVcore_Device_ID_Error,			// 0x04
-	AOSVcore_IC_Lock_Out_Error,			// 0x05
-	AOSVcore_Cannot_Support_Update,		// 0x06
-	AOSVcore_Write_Failed,				// 0x07
-	AOSVcore_Move_To_MTP_Failed,		// 0x08
-	AOSVcore_Verify_Failed,				// 0x09
+#define AOS_Get_Vendor_ID				0x00
+#define AOS_Get_Product_ID				0x01
+#define AOS_Check_MEM_CRC				0x02
+#define AOS_Get_Config_ID				0x03
+#define AOS_Get_Revision_ID				0x04
+#define AOS_Write_Data					0x05
+#define AOS_Store_Command				0x06
+#define AOS_Restore_Command				0x07
+#define AOS_Check_MEM_CRC_1				0x08
+#define AOS_Data_Verify					0x09
+/* Reserve */
+#define AOS_Update_Done					0x0F
 
-	AOSVcore_Update_FW_Success,			// 0x0A
-	AOSVcore_FW_Rev_Correct,			// 0x0B
-};
+#define Err_AOS_No_Table_To_Update  	0xE1
+#define Err_AOS_No_Found_Table_Index	0xE2
+#define Err_AOS_VendorID_Not_Match		0xE3
+#define Err_AOS_ProductID_Not_Match		0xE4
+#define Err_AOS_CRC_Cnt_Over			0xE5
+#define Err_AOS_Rewrite_Cnt_Over		0xE6
 
-
+#define Err_AOS_SMBUS_Fail_0			0xB0
+#define Err_AOS_SMBUS_Fail_1			0xB1
+#define Err_AOS_SMBUS_Fail_2			0xB2
+#define Err_AOS_SMBUS_Fail_3			0xB3
+#define Err_AOS_SMBUS_Fail_4			0xB4
+#define Err_AOS_SMBUS_Fail_5			0xB5
+#define Err_AOS_SMBUS_Fail_6			0xB6
+#define Err_AOS_SMBUS_Fail_7			0xB7
+#define Err_AOS_SMBUS_Fail_8			0xB8
+#define Err_AOS_SMBUS_Fail_9			0xB9
+#define Err_AOS_SMBUS_Fail_10			0xBA
+#define Err_AOS_SMBUS_Fail_11			0xBB
+#define Err_AOS_SMBUS_Fail_12			0xBC
 
 typedef struct AOSVcore_updatestruct
 {
-	BYTE	reg;
-	BYTE	val;
+	UINT8	reg;
+	UINT8	val;
 } AOSVcore_update;
-
 
 extern void AOSVcore_Handler(void);
 extern void AOS_Sx_to_S0_init(void);
-
-
-
 #endif /* OEM_PMIC_AOS_H */

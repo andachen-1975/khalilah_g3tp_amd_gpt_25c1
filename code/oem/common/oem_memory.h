@@ -4691,47 +4691,69 @@ typedef struct _MSG_INFO
 /* OEM RAM 1E (0008:1E00 ~ 0008:1EFF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-#define u16MPS_CPU_Device_ID_Tbl	ECMEM_U16(OEMRAM1E+0x00)
-#define u16MPS_CPU_Config_ID_Tbl	ECMEM_U16(OEMRAM1E+0x02)
-#define u16MPS_CPU_Version_ID_Tbl	ECMEM_U16(OEMRAM1E+0x04)
-#define u16MPS_CPU_Checksum_Tbl		ECMEM_U16(OEMRAM1E+0x06)
+#if (PMIC_FW_UPDATE_MPS_CPU)
+	#define u16MPS_CPU_Device_ID_Tbl		ECMEM_U16(OEMRAM1E+0x00)
+	#define u16MPS_CPU_Config_ID_Tbl		ECMEM_U16(OEMRAM1E+0x02)
+	#define u16MPS_CPU_Version_ID_Tbl		ECMEM_U16(OEMRAM1E+0x04)
+	#define u16MPS_CPU_Checksum_Tbl			ECMEM_U16(OEMRAM1E+0x06)
 
-#define u16MPS_CPU_Device_ID		ECMEM_U16(OEMRAM1E+0x08)
-#define u16MPS_CPU_Config_ID		ECMEM_U16(OEMRAM1E+0x0A)
-#define u16MPS_CPU_Version_ID		ECMEM_U16(OEMRAM1E+0x0C)
-#define u16MPS_CPU_Checksum			ECMEM_U16(OEMRAM1E+0x0E)
+	#define u16MPS_CPU_Device_ID			ECMEM_U16(OEMRAM1E+0x08)
+	#define u16MPS_CPU_Config_ID			ECMEM_U16(OEMRAM1E+0x0A)
+	#define u16MPS_CPU_Version_ID			ECMEM_U16(OEMRAM1E+0x0C)
+	#define u16MPS_CPU_Checksum				ECMEM_U16(OEMRAM1E+0x0E)
 
-#define u16MPS_CPU_Device_ID_After	ECMEM_U16(OEMRAM1E+0x10)
-#define u16MPS_CPU_Config_ID_After	ECMEM_U16(OEMRAM1E+0x12)
-#define u16MPS_CPU_Version_ID_After	ECMEM_U16(OEMRAM1E+0x14)
-#define u16MPS_CPU_Checksum_After	ECMEM_U16(OEMRAM1E+0x16)
-/* Free 0x1E18 ~ 0x1E1F */
+	#define u16MPS_CPU_Device_ID_After		ECMEM_U16(OEMRAM1E+0x10)
+	#define u16MPS_CPU_Config_ID_After		ECMEM_U16(OEMRAM1E+0x12)
+	#define u16MPS_CPU_Version_ID_After		ECMEM_U16(OEMRAM1E+0x14)
+	#define u16MPS_CPU_Checksum_After		ECMEM_U16(OEMRAM1E+0x16)
+	/* Free 0x1E18 ~ 0x1E1F */
 
-#define u8MPS_CPU_Fail_Status		ECMEM_U8(OEMRAM1E+0x20)
-#define u8MPS_CPU_Update_Step		ECMEM_U8(OEMRAM1E+0x21)
-#define u8MPS_CPU_MSIC				ECMEM_U8(OEMRAM1E+0x22)
-#define MPS_CPU_Force_Update		BIT0
-#define u8MPS_CPU_Force_Index		ECMEM_U8(OEMRAM1E+0x23)
-/* Free 0x1E24 ~ 0x1E2F */
+	#define u8MPS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x20)
+	#define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
+	#define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
+	#define MPS_CPU_Force_Update			BIT0
+	#define u8MPS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x23)
+	/* Free 0x1E24 ~ 0x1E2F */
+#elif (PMIC_FW_UPDATE_AOS)
+	#define u8AOSVcore_Vendor_ID_CHIP		ECMEM_U8(OEMRAM1E+0x00)
+	#define u8AOSVcore_Product_ID_CHIP		ECMEM_U8(OEMRAM1E+0x01)
+	#define u8AOSVcore_Config_ID_CHIP		ECMEM_U8(OEMRAM1E+0x02)
+	#define u8AOSVcore_Revision_ID_CHIP		ECMEM_U8(OEMRAM1E+0x03)
+	#define u8AOSVcore_Config_ID_TBL		ECMEM_U8(OEMRAM1E+0x04)
+	#define u8AOSVcore_Revision_ID_TBL		ECMEM_U8(OEMRAM1E+0x05)
+	#define u8AOSVcore_Config_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x06)
+	#define u8AOSVcore_Revision_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x07)
+	/* Free 0x1E08 ~ 0x1E0F */
 
-#define u8_PMIC_Device_Type			ECMEM_U8(OEMRAM1E+0x30)
-#define u8_PMIC_Device_Status		ECMEM_U8(OEMRAM1E+0x31)
-/* Free 0x1E32 ~ 0x1E37 */
+	#define u8AOSVcore_CRC_Cnt				ECMEM_U8(OEMRAM1E+0x0E)
+	#define u8AOSVcore_Rewrit_Cnt			ECMEM_U8(OEMRAM1E+0x0F)
+
+	#define u8AOS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x10)
+	#define u8AOS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x11)
+	#define u8AOS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x12)
+	#define AOS_CPU_Force_Update			BIT0
+	#define u8AOS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
+	/* Free 0x1E14 ~ 0x1E2F */
+#endif
+#define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
+#define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+/* Free 0x1E32 ~ 0x1E33 */
 #if (CONFIG_RICHTEK_RT3645)
 	#define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1E+0x34)
 #endif
+
 /* ### 0x1E38 ~ 0x1EFF ###
  * TI TPS6699x TFU (2K appconfig) update used
  */
-#define u8_TFUCtrl					ECMEM_U8(OEMRAM1E+0x38)
-#define u8_TFUStateMachine			SD_Ptr_uchar_8(OEMRAM1E+0x39)
+#define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
+#define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
 /*reserved 1 byte for 2 pd chip */
-#define u8_TFUProcRetry				ECMEM_U8(OEMRAM1E+0x3B)
-#define MAX_TFUUPDATE_RETRY			3
-#define u8_TFUdebug0				ECMEM_U8(OEMRAM1E+0x3C)
+#define u8_TFUProcRetry					ECMEM_U8(OEMRAM1E+0x3B)
+#define MAX_TFUUPDATE_RETRY				3
+#define u8_TFUdebug0					ECMEM_U8(OEMRAM1E+0x3C)
 /* Free 0x1E3D ~ 0x1E3F */
 
-#define u8_buf						SD_Ptr_uchar_8(OEMRAM1E+0x40)
+#define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */

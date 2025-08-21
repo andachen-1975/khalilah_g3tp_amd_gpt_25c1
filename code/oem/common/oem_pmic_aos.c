@@ -13,184 +13,487 @@
 #include "..\include.h"
 #include "oem_include.h"
 #if (PMIC_FW_UPDATE_AOS)
-
-#define GPU_FW_EC_ON()
-#define GPU_FW_EC_OFF()
-
-
-BYTE AOSVcore_Device_ID_TBL;			// (OEMRAM11+0xA0);
-BYTE AOSVcore_Project_ID_TBL;			// (OEMRAM11+0xA1);
-BYTE AOSVcore_FW_Ver_ID_TBL;			// (OEMRAM11+0xA2);
-BYTE AOSVcore_Device_ID_CHIP;			// (OEMRAM11+0xA3);
-BYTE AOSVcore_Project_ID_CHIP;			// (OEMRAM11+0xA4);
-BYTE AOSVcore_FW_Ver_ID_CHIP;			// (OEMRAM11+0xA5);
-BYTE AOSVcore_Device_ID_ReadBack;		// (OEMRAM11+0xA6);
-BYTE AOSVcore_Project_ID_ReadBack;		// (OEMRAM11+0xA7);
-BYTE AOSVcore_FW_Ver_ID_ReadBack;		// (OEMRAM11+0xA8);
-
-BYTE AOSVcore_Update_Status;			// (OEMRAM11+0xB0);
-#define AOSVcore_Update_Success		BIT0
-#define AOSVcore_Update_Already		BIT1
-#define AOSVcore_Update_Fail		BIT2
-
-#define AOSVcore_Update_Done		BIT6
-#define AOSVcore_Update_Force		BIT7
-
-BYTE AOSVcore_Update_Result;			// (OEMRAM11+0xB1);
-BYTE AOSVcore_Table_Index;				// (OEMRAM11+0xB2);
-BYTE aoz_debug0;						// (OEMRAM11+0xB3);
-
-
-
 const AOSVcore_update AOZ71137_Default_Table[] =
 {
+	/* AOZ71149QI_A2_211_01_0_0_07162025_Quanta HP OP3 H404 20W 2+1+1+1_EVT2.csv - 2026/08/06 */
 	//		reg    	Data
-	{		0x20,		0x30},
-	{		0x21,		0x31},
-	{		0x22,		0x32},
-	{		0x23,		0xD0},
-	{		0x24,		0xD2},
-	{		0x25,		0xB0},
-	{		0x26,		0x30},
-	{		0x27,		0x03},
-	{		0x28,		0x7F},
-	{		0x29,		0x78},
-	{		0x2A,		0x00},
-	{		0x2B,		0x00},
-	{		0x2C,		0x00},
-	{		0x30,		0x31},
-	{		0x31,		0x00},
-	{		0x32,		0x23},
-	{		0x33,		0xFF},
-	{		0x34,		0xF9},
-	{		0x35,		0xF4},
-	{		0x36,		0x6B},
-	{		0x37,		0x8C},
-	{		0x38,		0x00},
-	{		0x39,		0xA6},
-	{		0x3A,		0x66},
-	{		0x3B,		0x4A},
-	{		0x3C,		0x97},
-	{		0x3D,		0xD2},
-	{		0x3E,		0x04},
-	{		0x3F,		0x32},
-	{		0x40,		0x9C},
-	{		0x41,		0x52},
-	{		0x42,		0x14},
-	{		0x43,		0x17},
-	{		0x44,		0xEC},
-	{		0x45,		0x00},
-	{		0x46,		0x36},
-	{		0x47,		0x86},
-	{		0x48,		0x08},
-	{		0x49,		0xFF},
-	{		0x4A,		0x1A},
-	{		0x4B,		0xA1},
-	{		0x4C,		0x20},
-	{		0x4D,		0x01},
-	{		0x4E,		0xB8},
-	{		0x4F,		0xE0},
-	{		0x50,		0x1F},
-	{		0x51,		0x00},
-	{		0x52,		0x55},
-	{		0x53,		0xFF},
-	{		0x54,		0xF9},
-	{		0x55,		0xF6},
-	{		0x56,		0x60},
-	{		0x57,		0xC4},
-	{		0x58,		0x00},
-	{		0x59,		0xC4},
-	{		0x5A,		0xA2},
-	{		0x5B,		0x5A},
-	{		0x5C,		0xB6},
-	{		0x5D,		0x6C},
-	{		0x5E,		0xAC},
-	{		0x5F,		0x31},
-	{		0x60,		0x2A},
-	{		0x61,		0x93},
-	{		0x62,		0x00},
-	{		0x63,		0x48},
-	{		0x64,		0xF3},
-	{		0x65,		0xDA},
-	{		0x66,		0xA4},
-	{		0x67,		0xEE},
-	{		0x68,		0xAA},
-	{		0x69,		0xC0},
-	{		0x6A,		0x08},
-	{		0x6B,		0x01},
-	{		0x6C,		0x00},
-	{		0x6D,		0x01},
-	{		0x6E,		0xB8},
-	{		0x6F,		0xE0},
-	{		0x70,		0x13},
-	{		0x71,		0x00},
-	{		0x72,		0x6E},
-	{		0x73,		0xFF},
-	{		0x74,		0xF9},
-	{		0x75,		0xF4},
-	{		0x76,		0x20},
-	{		0x77,		0x55},
-	{		0x78,		0x00},
-	{		0x79,		0x97},
-	{		0x7A,		0x78},
-	{		0x7B,		0x48},
-	{		0x7C,		0x9E},
-	{		0x7D,		0x6E},
-	{		0x7E,		0x5C},
-	{		0x7F,		0x60},
-	{		0x80,		0x2C},
-	{		0x81,		0x93},
-	{		0x82,		0x00},
-	{		0x83,		0x42},
-	{		0x84,		0xF3},
-	{		0x85,		0xB7},
-	{		0x86,		0xF4},
-	{		0x87,		0xB6},
-	{		0x88,		0x0A},
-	{		0x89,		0xE0},
-	{		0x8A,		0x09},
-	{		0x8B,		0x61},
-	{		0x8C,		0x00},
-	{		0x8D,		0x20},
-	{		0x8E,		0xB8},
-	{		0x8F,		0xE0},
-	{		0x90,		0xE5},
-	{		0x91,		0x0A},
-	{		0x92,		0x00},
-	{		0x93,		0xF0},
-	{		0x94,		0x00},
-	{		0x95,		0x65},
-	{		0x96,		0x06},
-	{		0x97,		0x30},
-
-	//{		0x25,		0xB0},
-	{		0xE1,		0x01},
+	{		0x10,		0xC3	},
+	{		0x11,		0x2C	},
+	{		0x12,		0xA1	},
+	{		0x13,		0x00	},
+	{		0x14,		0x30	},
+	{		0x15,		0x31	},
+	{		0x16,		0x32	},
+	{		0x17,		0x33	},
+	{		0x18,		0xE8	},
+	{		0x19,		0x31	},
+	{		0x1A,		0xC0	},
+	{		0x1B,		0x0D	},
+	{		0x1C,		0x7F	},
+	{		0x1D,		0x64	},
+	{		0x1E,		0x64	},
+	{		0x1F,		0x0A	},
+	{		0x20,		0x00	},
+	{		0x21,		0x21	},
+	{		0x22,		0x50	},
+	{		0x23,		0xFF	},
+	{		0x24,		0xF9	},
+	{		0x25,		0x43	},
+	{		0x26,		0x4D	},
+	{		0x27,		0xBE	},
+	{		0x28,		0x0D	},
+	{		0x29,		0xD6	},
+	{		0x2A,		0x90	},
+	{		0x2B,		0x94	},
+	{		0x2C,		0xCF	},
+	{		0x2D,		0xF2	},
+	{		0x2E,		0xAD	},
+	{		0x2F,		0x71	},
+	{		0x30,		0x24	},
+	{		0x31,		0xC3	},
+	{		0x32,		0x41	},
+	{		0x33,		0x28	},
+	{		0x34,		0x93	},
+	{		0x35,		0xF7	},
+	{		0x36,		0xF5	},
+	{		0x37,		0x0F	},
+	{		0x38,		0x48	},
+	{		0x39,		0xE9	},
+	{		0x3A,		0x80	},
+	{		0x3B,		0xAA	},
+	{		0x3C,		0x90	},
+	{		0x3D,		0x21	},
+	{		0x3E,		0xBA	},
+	{		0x3F,		0xF0	},
+	{		0x40,		0xC3	},
+	{		0x41,		0xAC	},
+	{		0x42,		0x29	},
+	{		0x43,		0xC5	},
+	{		0x44,		0x80	},
+	{		0x45,		0x9A	},
+	{		0x46,		0x33	},
+	{		0x47,		0x85	},
+	{		0x48,		0x03	},
+	{		0x49,		0x03	},
+	{		0x4A,		0x85	},
+	{		0x4B,		0x30	},
+	{		0x4C,		0x34	},
+	{		0x4D,		0x0A	},
+	{		0x4E,		0xAA	},
+	{		0x4F,		0x00	},
+	{		0x50,		0x00	},
+	{		0x51,		0x40	},
+	{		0x52,		0x0E	},
+	{		0x53,		0x00	},
+	{		0x54,		0x00	},
+	{		0x55,		0x00	},
+	{		0x56,		0xFF	},
+	{		0x57,		0xFF	},
+	{		0x58,		0x00	},
+	{		0x59,		0x00	},
+	{		0x5A,		0x00	},
+	{		0x5B,		0x00	},
+	{		0x5C,		0x08	},
+	{		0x5D,		0x00	},
+	{		0x5E,		0x00	},
+	{		0x5F,		0x20	},
+	{		0x60,		0x00	},
+	{		0x61,		0x00	},
+	{		0x62,		0x38	},
+	{		0x63,		0xFF	},
+	{		0x64,		0xB9	},
+	{		0x65,		0x52	},
+	{		0x66,		0x50	},
+	{		0x67,		0x64	},
+	{		0x68,		0x00	},
+	{		0x69,		0xD5	},
+	{		0x6A,		0x3B	},
+	{		0x6B,		0x24	},
+	{		0x6C,		0x34	},
+	{		0x6D,		0xEA	},
+	{		0x6E,		0x0F	},
+	{		0x6F,		0x83	},
+	{		0x70,		0x2B	},
+	{		0x71,		0xD3	},
+	{		0x72,		0xC3	},
+	{		0x73,		0x58	},
+	{		0x74,		0xFF	},
+	{		0x75,		0x6F	},
+	{		0x76,		0xF7	},
+	{		0x77,		0x84	},
+	{		0x78,		0xAC	},
+	{		0x79,		0xF0	},
+	{		0x7A,		0x00	},
+	{		0x7B,		0xCA	},
+	{		0x7C,		0xC1	},
+	{		0x7D,		0x00	},
+	{		0x7E,		0xBA	},
+	{		0x7F,		0xF0	},
+	{		0x80,		0x14	},
+	{		0x81,		0x10	},
+	{		0x82,		0x03	},
+	{		0x83,		0xC4	},
+	{		0x84,		0x00	},
+	{		0x85,		0x0A	},
+	{		0x86,		0x00	},
+	{		0x87,		0x00	},
+	{		0x88,		0x03	},
+	{		0x89,		0x00	},
+	{		0x8A,		0x80	},
+	{		0x8B,		0x3F	},
+	{		0x8C,		0xF0	},
+	{		0x8D,		0x06	},
+	{		0x8E,		0x40	},
+	{		0x8F,		0x00	},
+	{		0x90,		0x00	},
+	{		0x91,		0x37	},
+	{		0x92,		0x38	},
+	{		0x93,		0xFF	},
+	{		0x94,		0xF9	},
+	{		0x95,		0x73	},
+	{		0x96,		0x57	},
+	{		0x97,		0x59	},
+	{		0x98,		0x00	},
+	{		0x99,		0x80	},
+	{		0x9A,		0xE7	},
+	{		0x9B,		0x64	},
+	{		0x9C,		0xD2	},
+	{		0x9D,		0xE8	},
+	{		0x9E,		0x2F	},
+	{		0x9F,		0x35	},
+	{		0xA0,		0x1E	},
+	{		0xA1,		0xD4	},
+	{		0xA2,		0xC1	},
+	{		0xA3,		0x54	},
+	{		0xA4,		0xFC	},
+	{		0xA5,		0xB7	},
+	{		0xA6,		0xF2	},
+	{		0xA7,		0x85	},
+	{		0xA8,		0x69	},
+	{		0xA9,		0xE0	},
+	{		0xAA,		0x00	},
+	{		0xAB,		0xAA	},
+	{		0xAC,		0xC1	},
+	{		0xAD,		0x20	},
+	{		0xAE,		0xBA	},
+	{		0xAF,		0xF0	},
+	{		0xB0,		0xE6	},
+	{		0xB1,		0x10	},
+	{		0xB2,		0x27	},
+	{		0xB3,		0xC4	},
+	{		0xB4,		0x00	},
+	{		0xB5,		0x02	},
+	{		0xB6,		0x00	},
+	{		0xB7,		0x00	},
+	{		0xB8,		0x04	},
+	{		0xB9,		0x0C	},
+	{		0xBA,		0x80	},
+	{		0xBB,		0x5F	},
+	{		0xBC,		0x00	},
+	{		0xBD,		0x00	},
+	{		0xBE,		0x40	},
+	{		0xBF,		0x00	},
+	{		0xC0,		0x00	},
+	{		0xC1,		0x3A	},
+	{		0xC2,		0x1E	},
+	{		0xC3,		0xFF	},
+	{		0xC4,		0xF9	},
+	{		0xC5,		0x70	},
+	{		0xC6,		0x31	},
+	{		0xC7,		0x56	},
+	{		0xC8,		0x00	},
+	{		0xC9,		0x00	},
+	{		0xCA,		0xE2	},
+	{		0xCB,		0x05	},
+	{		0xCC,		0x2D	},
+	{		0xCD,		0x8B	},
+	{		0xCE,		0x3E	},
+	{		0xCF,		0x31	},
+	{		0xD0,		0x24	},
+	{		0xD1,		0xD3	},
+	{		0xD2,		0xCE	},
+	{		0xD3,		0x13	},
+	{		0xD4,		0x48	},
+	{		0xD5,		0xB7	},
+	{		0xD6,		0xB5	},
+	{		0xD7,		0x96	},
+	{		0xD8,		0xE9	},
+	{		0xD9,		0xE0	},
+	{		0xDA,		0x10	},
+	{		0xDB,		0xCA	},
+	{		0xDC,		0xD1	},
+	{		0xDD,		0x20	},
+	{		0xDE,		0xBA	},
+	{		0xDF,		0xF0	},
+	{		0xE0,		0x60	},
+	{		0xE1,		0x28	},
+	{		0xE2,		0x0B	},
+	{		0xE3,		0xC4	},
+	{		0xE4,		0x00	},
+	{		0xE5,		0xF2	},
+	{		0xE6,		0x5A	},
+	{		0xE7,		0xA0	},
+	{		0xE8,		0x03	},
+	{		0xE9,		0x0F	},
+	{		0xEA,		0x80	},
+	{		0xEB,		0x20	},
+	{		0xEC,		0xF0	},
+	{		0xED,		0x00	},
+	{		0xEE,		0x40	},
+	{		0xEF,		0x40	},
 };
 
-
-const BYTE  *AOSVcore_All_Table[] =
+const AOSVcore_update AOZ71137_Default_Table_1[] =
 {
-	AOZ71137_Default_Table,				// 0
-	AOZ71137_Default_Table,			// 1
+	//		reg    	Data
+	{		0x10,		0x00		},
+	{		0x11,		0x00		},
+	{		0x12,		0x00		},
+	{		0x13,		0x00		},
+	{		0x14,		0x30		},
+	{		0x15,		0x31		},
+	{		0x16,		0x32		},
+	{		0x17,		0x33		},
+	{		0x18,		0xE8		},
+	{		0x19,		0x31		},
+	{		0x1A,		0xC0		},
+	{		0x1B,		0x0D		},
+	{		0x1C,		0x7F		},
+	{		0x1D,		0x64		},
+	{		0x1E,		0x64		},
+	{		0x1F,		0x0A		},
+	{		0x20,		0x00		},
+	{		0x21,		0x21		},
+	{		0x22,		0x50		},
+	{		0x23,		0xFF		},
+	{		0x24,		0xF9		},
+	{		0x25,		0x43		},
+	{		0x26,		0x4B		},
+	{		0x27,		0xB9		},
+	{		0x28,		0x0D		},
+	{		0x29,		0xD6		},
+	{		0x2A,		0x80		},
+	{		0x2B,		0x9C		},
+	{		0x2C,		0xCF		},
+	{		0x2D,		0xF2		},
+	{		0x2E,		0xAD		},
+	{		0x2F,		0x23		},
+	{		0x30,		0x24		},
+	{		0x31,		0xC3		},
+	{		0x32,		0x41		},
+	{		0x33,		0x47		},
+	{		0x34,		0x93		},
+	{		0x35,		0xF7		},
+	{		0x36,		0xF5		},
+	{		0x37,		0x0F		},
+	{		0x38,		0x48		},
+	{		0x39,		0xE3		},
+	{		0x3A,		0x80		},
+	{		0x3B,		0xAA		},
+	{		0x3C,		0x90		},
+	{		0x3D,		0x21		},
+	{		0x3E,		0xAB		},
+	{		0x3F,		0xF0		},
+	{		0x40,		0xC3		},
+	{		0x41,		0xAC		},
+	{		0x42,		0x29		},
+	{		0x43,		0xC5		},
+	{		0x44,		0x80		},
+	{		0x45,		0x3A		},
+	{		0x46,		0x33		},
+	{		0x47,		0x85		},
+	{		0x48,		0x03		},
+	{		0x49,		0x03		},
+	{		0x4A,		0x85		},
+	{		0x4B,		0x30		},
+	{		0x4C,		0x34		},
+	{		0x4D,		0x0A		},
+	{		0x4E,		0x45		},
+	{		0x4F,		0x00		},
+	{		0x50,		0x00		},
+	{		0x51,		0x40		},
+	{		0x52,		0x0E		},
+	{		0x53,		0x00		},
+	{		0x54,		0x00		},
+	{		0x55,		0x00		},
+	{		0x56,		0xFF		},
+	{		0x57,		0xFF		},
+	{		0x58,		0x00		},
+	{		0x59,		0x00		},
+	{		0x5A,		0x00		},
+	{		0x5B,		0x00		},
+	{		0x5C,		0x08		},
+	{		0x5D,		0x00		},
+	{		0x5E,		0x00		},
+	{		0x5F,		0x20		},
+	{		0x60,		0x00		},
+	{		0x61,		0x00		},
+	{		0x62,		0x38		},
+	{		0x63,		0xFF		},
+	{		0x64,		0xB9		},
+	{		0x65,		0x52		},
+	{		0x66,		0x00		},
+	{		0x67,		0x55		},
+	{		0x68,		0x00		},
+	{		0x69,		0xD5		},
+	{		0x6A,		0x3B		},
+	{		0x6B,		0x24		},
+	{		0x6C,		0x34		},
+	{		0x6D,		0xCF		},
+	{		0x6E,		0x0F		},
+	{		0x6F,		0x88		},
+	{		0x70,		0x33		},
+	{		0x71,		0xD3		},
+	{		0x72,		0xCF		},
+	{		0x73,		0x36		},
+	{		0x74,		0xFF		},
+	{		0x75,		0x6F		},
+	{		0x76,		0xF7		},
+	{		0x77,		0x85		},
+	{		0x78,		0xAC		},
+	{		0x79,		0xF0		},
+	{		0x7A,		0x00		},
+	{		0x7B,		0xCA		},
+	{		0x7C,		0xC0		},
+	{		0x7D,		0x20		},
+	{		0x7E,		0xBB		},
+	{		0x7F,		0xF0		},
+	{		0x80,		0x94		},
+	{		0x81,		0x10		},
+	{		0x82,		0x03		},
+	{		0x83,		0xC4		},
+	{		0x84,		0x00		},
+	{		0x85,		0x0A		},
+	{		0x86,		0x00		},
+	{		0x87,		0x00		},
+	{		0x88,		0x03		},
+	{		0x89,		0x00		},
+	{		0x8A,		0x80		},
+	{		0x8B,		0x3F		},
+	{		0x8C,		0xF0		},
+	{		0x8D,		0x00		},
+	{		0x8E,		0x40		},
+	{		0x8F,		0x00		},
+	{		0x90,		0x00		},
+	{		0x91,		0x37		},
+	{		0x92,		0x38		},
+	{		0x93,		0xFF		},
+	{		0x94,		0xF9		},
+	{		0x95,		0x73		},
+	{		0x96,		0x57		},
+	{		0x97,		0x59		},
+	{		0x98,		0x00		},
+	{		0x99,		0x80		},
+	{		0x9A,		0xDF		},
+	{		0x9B,		0xA4		},
+	{		0x9C,		0xD2		},
+	{		0x9D,		0xF0		},
+	{		0x9E,		0xEF		},
+	{		0x9F,		0x35		},
+	{		0xA0,		0x1D		},
+	{		0xA1,		0x53		},
+	{		0xA2,		0xC1		},
+	{		0xA3,		0x28		},
+	{		0xA4,		0xFC		},
+	{		0xA5,		0xB7		},
+	{		0xA6,		0xF2		},
+	{		0xA7,		0x85		},
+	{		0xA8,		0x69		},
+	{		0xA9,		0xE0		},
+	{		0xAA,		0x00		},
+	{		0xAB,		0xAA		},
+	{		0xAC,		0xC1		},
+	{		0xAD,		0x20		},
+	{		0xAE,		0xBA		},
+	{		0xAF,		0xF4		},
+	{		0xB0,		0xE6		},
+	{		0xB1,		0x10		},
+	{		0xB2,		0x27		},
+	{		0xB3,		0xC4		},
+	{		0xB4,		0x00		},
+	{		0xB5,		0x02		},
+	{		0xB6,		0x00		},
+	{		0xB7,		0x00		},
+	{		0xB8,		0x03		},
+	{		0xB9,		0x0C		},
+	{		0xBA,		0x80		},
+	{		0xBB,		0x5F		},
+	{		0xBC,		0x00		},
+	{		0xBD,		0x00		},
+	{		0xBE,		0x40		},
+	{		0xBF,		0x00		},
+	{		0xC0,		0x00		},
+	{		0xC1,		0x3A		},
+	{		0xC2,		0x1E		},
+	{		0xC3,		0xFF		},
+	{		0xC4,		0xF9		},
+	{		0xC5,		0x70		},
+	{		0xC6,		0x35		},
+	{		0xC7,		0x5F		},
+	{		0xC8,		0x00		},
+	{		0xC9,		0x00		},
+	{		0xCA,		0xE2		},
+	{		0xCB,		0x05		},
+	{		0xCC,		0x2D		},
+	{		0xCD,		0x8B		},
+	{		0xCE,		0x3E		},
+	{		0xCF,		0x31		},
+	{		0xD0,		0x24		},
+	{		0xD1,		0xD3		},
+	{		0xD2,		0xCE		},
+	{		0xD3,		0x13		},
+	{		0xD4,		0x48		},
+	{		0xD5,		0xB7		},
+	{		0xD6,		0xB5		},
+	{		0xD7,		0x96		},
+	{		0xD8,		0xE9		},
+	{		0xD9,		0xE0		},
+	{		0xDA,		0x10		},
+	{		0xDB,		0xCA		},
+	{		0xDC,		0xD1		},
+	{		0xDD,		0x20		},
+	{		0xDE,		0xBA		},
+	{		0xDF,		0xF4		},
+	{		0xE0,		0x60		},
+	{		0xE1,		0x28		},
+	{		0xE2,		0x0B		},
+	{		0xE3,		0xC4		},
+	{		0xE4,		0x00		},
+	{		0xE5,		0xF2		},
+	{		0xE6,		0x5A		},
+	{		0xE7,		0xA0		},
+	{		0xE8,		0x03		},
+	{		0xE9,		0x0F		},
+	{		0xEA,		0x80		},
+	{		0xEB,		0x20		},
+	{		0xEC,		0xF0		},
+	{		0xED,		0x00		},
+	{		0xEE,		0x40		},
+	{		0xEF,		0x40		},
 };
-const BYTE  *AOSVcore_All_Table_Size[] =
+
+
+const UINT8 *AOSVcore_All_Table[] =
+{
+	(UINT8 *) AOZ71137_Default_Table,			// 0
+	(UINT8 *) AOZ71137_Default_Table_1,			// 1
+};
+const UINT16 AOSVcore_All_Table_Size[] =
 {
 	sizeof(AOZ71137_Default_Table)/sizeof(AOSVcore_update),				// 0
-	sizeof(AOZ71137_Default_Table)/sizeof(AOSVcore_update),			// 1
+	sizeof(AOZ71137_Default_Table_1)/sizeof(AOSVcore_update),			// 1
 };
 
 void AOSVcore_Power_On(void)
 {
-	//S5_ON();
-	GPU_FW_EC_ON();
-	//DelayXms(200);
-	DelayXms(5);
+	SET_MASK(u8RTM_EVENT, stop_smbus);	/* Avoid SMbus cmd overlap */
+	GPU_FW_ON();
 }
 
 void AOSVcore_Power_Off(void)
 {
-	//S5_OFF();
-	GPU_FW_EC_OFF();
+	GPU_FW_OFF();
+	CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 }
 
 
@@ -198,51 +501,57 @@ void AOSVcore_Power_Off(void)
 return 1 : get table index success
 return 0 : get table index fail , not support
 */
-BYTE Get_AOSVcore_Table_Index(void)
+UINT8 Get_AOSVcore_Table_Index(void)
 {
-	AOSVcore_Table_Index = 0;
+	UINT8 index;
 
-	if (aoz_debug0)
+	switch (u8Board_Id)
 	{
-		AOSVcore_Table_Index = aoz_debug0;
+	case PTL_H_15W_TI_UMA:
+	case PTL_H_15W_RTK_UMA:
+	case PTL_H_45W_TI_UMA:
+	case PTL_H_45W_RTK_UMA:
+		index = 0;
+		break;
+
+	default:
+		index = 0xFF;	/* No support */
+		break;
 	}
 
-	return 1;
-	//	return 0;
+	if ((u8AOS_CPU_Force_Index & 0xA0) == 0xA0)
+	{
+		index = (u8AOS_CPU_Force_Index & 0x0F);
+	}
+
+	return index;
 }
 
-BYTE Get_AOSVcore_Table_Info(XBYTE *buf)
+UINT8 Get_AOSVcore_Table_Info(UINT8 *buf)
 {
-	BYTE i = 0;
-	BYTE count = 0;
-	BYTE Table_Size;
+	UINT8 i = 0;
+	UINT8 count = 0;
+	UINT8 u8Table_Size, u8Table_Index;
+	u8Table_Index = Get_AOSVcore_Table_Index();
 	AOSVcore_update *Update_Table;
-	Update_Table = AOSVcore_All_Table[AOSVcore_Table_Index];
-	Table_Size = AOSVcore_All_Table_Size[AOSVcore_Table_Index];
+	Update_Table = (AOSVcore_update *)AOSVcore_All_Table[u8Table_Index];
+	u8Table_Size = AOSVcore_All_Table_Size[u8Table_Index];
 
-	// Device_ID_TBL  = buf[0];		/*0xE1*/
-	// Project_ID_TBL = buf[1];		/*0x71*/
-	// FW_Rev_ID_TBL  = buf[2];		/*0x51*/
-	for (i = 0 ; i < Table_Size ; i++)
+	for (i = 0 ; i < u8Table_Size ; i++)
 	{
-		if (Update_Table[i].reg == 0xE1)
+		if (Update_Table[i].reg == 0x11)
 		{
 			buf[0] = Update_Table[i].val;
 			count++;
 		}
-		else if (Update_Table[i].reg == 0x71)
+		else if (Update_Table[i].reg == 0x12)
 		{
 			buf[1] = Update_Table[i].val;
 			count++;
 		}
-		else if (Update_Table[i].reg == 0x51)
-		{
-			buf[2] = Update_Table[i].val;
-			count++;
-		}
 	}
 
-	if (count == 3)
+	if (count == 2)
 	{
 		return 1;
 	}
@@ -251,25 +560,21 @@ BYTE Get_AOSVcore_Table_Info(XBYTE *buf)
 }
 
 
-BYTE AOSVcore_Write(void)
+UINT8 AOSVcore_Write(void)
 {
-	BYTE i = 0;
-	BYTE reg = 0;
-	BYTE buf = 0;
-	BYTE Table_Size;
+	UINT8 i = 0;
+	UINT8 reg = 0;
+	UINT8 buf = 0;
+	UINT8 u8Table_Size, u8Table_Index;
+	u8Table_Index = Get_AOSVcore_Table_Index();
 	AOSVcore_update *Update_Table;
-	Update_Table = AOSVcore_All_Table[AOSVcore_Table_Index];
-	Table_Size = AOSVcore_All_Table_Size[AOSVcore_Table_Index];
+	Update_Table = (AOSVcore_update *)AOSVcore_All_Table[u8Table_Index];
+	u8Table_Size = AOSVcore_All_Table_Size[u8Table_Index];
 
-	for (i = 0 ; i < Table_Size ; i++)
+	for (i = 0 ; i < u8Table_Size ; i++)
 	{
 		reg = Update_Table[i].reg;
 		buf = Update_Table[i].val;
-
-		if (Update_Table[i].reg == 0xE1)
-		{
-			continue;
-		}
 
 		if (!bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, reg, &buf, 0))
 		{
@@ -280,21 +585,22 @@ BYTE AOSVcore_Write(void)
 	return 1;
 }
 
-BYTE AOSVcore_Read_Verify(void)
+UINT8 AOSVcore_Read_Verify(void)
 {
-	BYTE i = 0;
-	BYTE reg = 0;
-	BYTE buf[2];
-	BYTE Table_Size;
+	UINT8 i = 0;
+	UINT8 reg = 0;
+	UINT8 buf[2];
+	UINT8 u8Table_Size, u8Table_Index;
+	u8Table_Index = Get_AOSVcore_Table_Index();
 	AOSVcore_update *Update_Table;
-	Update_Table = AOSVcore_All_Table[AOSVcore_Table_Index];
-	Table_Size = AOSVcore_All_Table_Size[AOSVcore_Table_Index];
+	Update_Table = (AOSVcore_update *)AOSVcore_All_Table[u8Table_Index];
+	u8Table_Size = AOSVcore_All_Table_Size[u8Table_Index];
 
-	for (i = 0 ; i < Table_Size ; i++)
+	for (i = 0 ; i < u8Table_Size ; i++)
 	{
 		reg = Update_Table[i].reg;
 		buf[0] = Update_Table[i].val;
-		buf[1] = 0xff;
+		buf[1] = 0xFF;
 
 		if (!bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, reg, &buf[1], 0))
 		{
@@ -302,294 +608,470 @@ BYTE AOSVcore_Read_Verify(void)
 		}
 		else
 		{
-			if (reg == 0xE1)
+			if (reg == 0x11)
 			{
-				AOSVcore_Device_ID_ReadBack = buf[1];
+				u8AOSVcore_Config_ID_ReadBack = buf[1];
 			}
-			else if (reg == 0x71)
+			else if (reg == 0x12)
 			{
-				AOSVcore_Project_ID_ReadBack = buf[1];
-			}
-			else if (reg == 0x51)
-			{
-				AOSVcore_FW_Ver_ID_ReadBack = buf[1];
+				u8AOSVcore_Revision_ID_ReadBack = buf[1];
 			}
 		}
 
 		if (buf[0] != buf[1])
 		{
-			return 0;
+			return 0xEE;
 		}
 	}
 
 	return 1;
 }
 
-
-
-BYTE AOSVcore_Update_Process(void)
+UINT8 AOSVcore_Switch_Page(UINT8 PageNo)
 {
-	BYTE Device_ID_TBL = 0;
-	BYTE Project_ID_TBL = 0;
-	BYTE FW_Rev_ID_TBL = 0;
-	BYTE Device_ID_CHIP = 0xFF;
-	BYTE Project_ID_CHIP = 0xFF;
-	BYTE FW_Rev_ID_CHIP = 0xFF;
-	BYTE buf[3] ;
-	BYTE retry = 0x00;
-	BYTE ret = 0x00;
+	I2C_WR_BUFFER[0] = PageNo;
 
-	do
+	if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0x00, I2C_WR_BUFFER, 0))
 	{
-		//#if (ECRealTimeExternalWDT)
-		//		ResetExternalWDT();
-		//#endif
-		if (!Get_AOSVcore_Table_Index())
-		{
-			ret = AOSVcore_No_Table_To_Update;
-			break;
-		}
-
-		if (!Get_AOSVcore_Table_Info(&buf[0]))
-		{
-			ret = AOSVcore_No_Found_Table_Info;
-			break;
-		}
-
-		Device_ID_TBL = buf[0];		/*0xE1*/
-		Project_ID_TBL = buf[1];	/*0x71*/
-		FW_Rev_ID_TBL = buf[2];		/*0x51*/
-		AOSVcore_Device_ID_TBL = Device_ID_TBL;
-		AOSVcore_Project_ID_TBL = Project_ID_TBL;
-		AOSVcore_FW_Ver_ID_TBL = FW_Rev_ID_TBL;
-		/*****************************************************************************************
-		Power up to VCC=5V with EN=0V and EN_SMB tied to VCC or driven by GPIO to high
-		*****************************************************************************************/
-		AOSVcore_Power_On();
-		/*****************************************************************************************
-		Wait for 1ms
-		*****************************************************************************************/
-		Delay1MS(2);
-		/*****************************************************************************************
-		Read Device_ID: Read slave addr 0x31, register 0xE1
-		Device ID not match	=> abort
-		SMBus fail			=> abort
-		*****************************************************************************************/
-		bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0xE1, &Device_ID_CHIP, 0);
-		AOSVcore_Device_ID_CHIP = (Device_ID_CHIP & 0x07);
-
-		if (Device_ID_CHIP == 0xFF)
-		{
-			ret = AOSVcore_SMBus_Error;
-			break;
-		}
-
-		if (Device_ID_CHIP != Device_ID_TBL)
-		{
-			ret = AOSVcore_Device_ID_Error;
-			break;
-		}
-
-		/*****************************************************************************************
-		1) Read Project_ID: Read: slave addr 0x31, register 0x71
-		2) Read FW_Rev_ID: Read slave addr 0x31, register 0x51
-		*****************************************************************************************/
-		bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0x71, &Project_ID_CHIP, 0);
-		bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0x51, &FW_Rev_ID_CHIP, 0);
-		AOSVcore_Project_ID_CHIP = Project_ID_CHIP;
-		AOSVcore_FW_Ver_ID_CHIP = FW_Rev_ID_CHIP;
-
-		/*****************************************************************************************
-		Both Project_ID and FW_Rev_ID correct?  yes => abort	no => continue
-		*****************************************************************************************/
-		if ((Project_ID_CHIP == Project_ID_TBL)
-				&& (FW_Rev_ID_CHIP == FW_Rev_ID_TBL)
-				&& IS_MASK_CLEAR(AOSVcore_Update_Status, AOSVcore_Update_Force)
-		   )
-		{
-			ret = AOSVcore_FW_Rev_Correct;
-			break;
-		}
-
-		CLEAR_MASK(AOSVcore_Update_Status, AOSVcore_Update_Force);
-
-		/*****************************************************************************************
-		Write Correct Project_ID
-		Write to: slave addr 0x31, register 0x71
-		*****************************************************************************************/
-		if (Project_ID_CHIP != Project_ID_TBL)
-		{
-			Project_ID_CHIP = Project_ID_TBL;
-			bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0x71, &Project_ID_CHIP, 0);
-		}
-
-		/*****************************************************************************************
-		Write Correct FW_Rev_ID
-		Write to: slave addr 0x31, register 0x51
-		*****************************************************************************************/
-		FW_Rev_ID_CHIP = FW_Rev_ID_TBL;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0x51, &FW_Rev_ID_CHIP, 0);
-
-		/*****************************************************************************************
-		Write intended configuration parameters to all other configuration registers
-		(slave addr 0x31, registers 0x20-2C, 0x30-50, 0x52-70, 0x72-97)
-		*****************************************************************************************/
-		if (!AOSVcore_Write())
-		{
-			ret = AOSVcore_Write_Failed;
-			break;
-		}
-
-		/*****************************************************************************************
-		IC ready for update? (Check 0xF0<6>=1)
-		*****************************************************************************************/
-		retry = 0;
-
-		do
-		{
-			buf[0] = 0;
-			Delay1MS(2);
-			bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0xF0, &buf[0], 0);
-			retry++;
-		}
-		while ((!(buf[0]&BIT6)) && (retry<10));
-
-		if (!(buf[0]&BIT6))
-		{
-			ret = AOSVcore_IC_Lock_Out_Error;
-			break;
-		}
-
-		/*****************************************************************************************
-		Execute sequence to calculate capacity needed
-		*****************************************************************************************/
-		buf[0] = 0x47;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF2, &buf[0], 0);
-		buf[0] = 0x74;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF2, &buf[0], 0);
-		buf[0] = 0x3E;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF0, &buf[0], 0);
-		/*****************************************************************************************
-		Wait Tcal for calculation to complete
-		*****************************************************************************************/
-		Delay1MS(5);
-		/*****************************************************************************************
-		1) Read: slave addr 0x31, register 0xF1, data7 (available capacity)
-		2) Read: slave addr 0x31, register 0xF2, data8 (capacity needed for update)
-		*****************************************************************************************/
-		bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0xF1, &buf[0], 0);
-		bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0xF2, &buf[1], 0);
-
-		/*****************************************************************************************
-		Is data7 > data8? No =>	Requested update cannot be achieved on this part
-		*****************************************************************************************/
-		if (!(buf[0]>buf[1]))
-		{
-			ret = AOSVcore_Cannot_Support_Update;
-			break;
-		}
-
-		/*****************************************************************************************
-		Execute write sequence
-		*****************************************************************************************/
-		buf[0] = 0x47;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF2, &buf[0], 0);
-		buf[0] = 0x74;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF2, &buf[0], 0);
-		buf[0] = 0x3D;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF0, &buf[0], 0);
-		/*****************************************************************************************
-		Wait Twrite for write to complete
-		*****************************************************************************************/
-		Delay1MS(150);
-		/*****************************************************************************************
-		Check write success (Check 0xF0<7>=1)
-		*****************************************************************************************/
-		retry = 0;
-
-		do
-		{
-			buf[0] = 0;
-			Delay1MS(2);
-			bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0xF0, &buf[0], 0);
-			retry ++;
-		}
-		while ((!(buf[0]&BIT7)) && (retry<10));
-
-		if (!(buf[0]&BIT7))
-		{
-			ret = AOSVcore_Move_To_MTP_Failed;
-			break;
-		}
-
-		/*****************************************************************************************
-		Execute Read-back of all programmed data to volatile memory:
-		Write : slave addr 0x31, register 0xF0, data 0x3B
-		*****************************************************************************************/
-		buf[0] = 0x3B;
-		bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF0, &buf[0], 0);
-		/*****************************************************************************************
-		Wait for 1ms
-		*****************************************************************************************/
-		Delay1MS(5);
-
-		/*****************************************************************************************
-		EC reads out data from all registers (slave addr 0x31, registers 0x20-2C,0x30-97)
-		EC compare all register read-back data with intended config data
-		*****************************************************************************************/
-		if (!AOSVcore_Read_Verify())
-		{
-			ret = AOSVcore_Verify_Failed;
-			break;
-		}
-
-		ret = AOSVcore_Update_FW_Success;
+		return 1;
 	}
-	while (0);
+	else
+	{
+		return 0;
+	}
+}
+
+UINT8 AOSVcore_Clear_Fault(void)
+{
+	I2C_WR_BUFFER[0] = 0;
+
+	if (bRWSMBus(AOSVcore_SMBusCh, SMbusSBC, AOSVcore_SMBusAddr, 0x04, I2C_WR_BUFFER, 0))
+	{
+		return 1;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+void AOSVcore_Update_Process(void)
+{
+	UINT16 u16MEM_CRC_Sts = 0;
+	UINT8 u8Result, buf[2];
+	UINT8 u8Force_Update = FALSE;
+
+	//do
+	//{
+	//#if (ECRealTimeExternalWDT)
+	//		ResetExternalWDT();
+	//#endif
+	if (Get_AOSVcore_Table_Index() == 0xFF)
+	{
+		u8AOS_CPU_Fail_Status = Err_AOS_No_Table_To_Update;
+		return;
+	}
+
+	if (!Get_AOSVcore_Table_Info(&buf[0]))
+	{
+		u8AOS_CPU_Fail_Status = Err_AOS_No_Found_Table_Index;
+		return;
+	}
+
+	u8AOSVcore_Config_ID_TBL = buf[0];			/* 0x11 */
+	u8AOSVcore_Revision_ID_TBL = buf[1];		/* 0x12 */
+	u8AOS_CPU_Update_Step = AOS_Get_Vendor_ID;
+	u8AOSVcore_CRC_Cnt = 0;
+	u8AOSVcore_Rewrit_Cnt = 0;
+
+	if (IS_MASK_SET(u8AOS_CPU_MSIC, AOS_CPU_Force_Update))
+	{
+		CLEAR_MASK(u8AOS_CPU_MSIC, AOS_CPU_Force_Update);
+		u8Force_Update = TRUE;
+	}
+
+	while (u8AOS_CPU_Update_Step != AOS_Update_Done)
+	{
+		switch (u8AOS_CPU_Update_Step)
+		{
+		case AOS_Get_Vendor_ID:
+			/*****************************************************************************************
+			Power up to VCC=5V with EN=0V and EN_SMB tied to VCC or driven by GPIO to high
+			*****************************************************************************************/
+			AOSVcore_Power_On();
+			/*****************************************************************************************
+			Wait for 1ms
+			*****************************************************************************************/
+			Delay1MS(3);
+			/*****************************************************************************************
+			Read Vendor_ID: Read slave addr 0x31, register 0x99
+			Vendor ID not match => abort
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			/* Switch to page 0 */
+			if (AOSVcore_Switch_Page(0))
+			{
+				if (bRSMBusBlock(AOSVcore_SMBusCh, SMbusRBK, AOSVcore_SMBusAddr, 0x99, I2C_RD_BUFFER, 0))
+				{
+					u8Result = TRUE;
+					u8AOSVcore_Vendor_ID_CHIP = I2C_RD_BUFFER[0];
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_0;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				/* Check Vendor ID is match 0x2D? */
+				if (u8AOSVcore_Vendor_ID_CHIP != 0x2D)
+				{
+					u8AOS_CPU_Fail_Status = Err_AOS_VendorID_Not_Match;
+					u8AOS_CPU_Update_Step = AOS_Update_Done;
+				}
+				else
+				{
+					u8AOS_CPU_Update_Step = AOS_Get_Product_ID;
+				}
+			}
+
+			break;
+
+		case AOS_Get_Product_ID:
+			/*****************************************************************************************
+			Read Product_ID: Read slave addr 0x31, register 0x9A
+			Vendor ID not match => abort
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			if (bRSMBusBlock(AOSVcore_SMBusCh, SMbusRBK, AOSVcore_SMBusAddr, 0x9A, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+				u8AOSVcore_Product_ID_CHIP = I2C_RD_BUFFER[0];
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_1;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				/* Check Product ID is 0xC3? */
+				if (u8AOSVcore_Product_ID_CHIP != 0xC3)
+				{
+					u8AOS_CPU_Fail_Status = Err_AOS_ProductID_Not_Match;
+					u8AOS_CPU_Update_Step = AOS_Update_Done;
+				}
+				else
+				{
+					u8AOS_CPU_Update_Step = AOS_Check_MEM_CRC;
+				}
+			}
+
+			break;
+
+		case AOS_Check_MEM_CRC:
+			/*****************************************************************************************
+			Check MEM CRC: Read slave addr 0x31, register 0x05 BIT3
+			Vendor ID not match => abort
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusRW, AOSVcore_SMBusAddr, 0x05, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+				u16MEM_CRC_Sts = ((I2C_RD_BUFFER[1] << 8) + I2C_RD_BUFFER[0]);
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_2;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (IS_MASK_SET(u16MEM_CRC_Sts, BIT3))
+				{
+					/* clear fault */
+					if (!AOSVcore_Clear_Fault())
+					{
+						u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_3;
+						u8AOS_CPU_Update_Step = AOS_Update_Done;
+						break;
+					}
+					else
+					{
+						/* Need 15ms delay time after clear fault command */
+						Delay1MS(15);
+					}
+				}
+
+				u8AOS_CPU_Update_Step = AOS_Get_Config_ID;
+			}
+
+			break;
+
+		case AOS_Get_Config_ID:
+			/*****************************************************************************************
+			Read Config_ID: Read slave addr 0x31, page 1, register 0x11
+			Config ID not match => write proess
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			/* Switch to page 1 */
+			if (AOSVcore_Switch_Page(1))
+			{
+				if (bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0x11, I2C_RD_BUFFER, 0))
+				{
+					u8Result = TRUE;
+					u8AOSVcore_Config_ID_CHIP = I2C_RD_BUFFER[0];
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_4;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (u8AOSVcore_Config_ID_TBL != u8AOSVcore_Config_ID_CHIP)
+				{
+					u8AOS_CPU_Update_Step = AOS_Write_Data;
+				}
+				else
+				{
+					u8AOS_CPU_Update_Step = AOS_Get_Revision_ID;
+				}
+			}
+
+			break;
+
+		case AOS_Get_Revision_ID:
+			/*****************************************************************************************
+			Read Revision_ID: Read slave addr 0x31, page 1, register 0x12
+			Revision ID not match => write proess
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_SMBusAddr, 0x12, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+				u8AOSVcore_Revision_ID_CHIP = I2C_RD_BUFFER[0];
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_5;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (u8AOSVcore_Revision_ID_TBL != u8AOSVcore_Revision_ID_CHIP)
+				{
+					u8AOS_CPU_Update_Step = AOS_Write_Data;
+				}
+				else
+				{
+					if (u8Force_Update == TRUE)
+					{
+						u8AOS_CPU_Update_Step = AOS_Write_Data;
+					}
+					else
+					{
+						u8AOS_CPU_Update_Step = AOS_Update_Done;
+					}
+				}
+			}
+
+			break;
+
+		case AOS_Write_Data:
+			/*****************************************************************************************
+			Write intended configuration parameters to all other configuration registers
+			(slave addr 0x31, registers 0x10~0xEF)
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			if (AOSVcore_Switch_Page(1))
+			{
+				if (AOSVcore_Write())
+				{
+					u8Result = TRUE;
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_6;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				u8AOS_CPU_Update_Step = AOS_Store_Command;
+			}
+
+			break;
+
+		case AOS_Store_Command:
+			u8Result = FALSE;
+
+			if (AOSVcore_Switch_Page(0))
+			{
+				I2C_WR_BUFFER[0] = 0xD2;	/* PASSWORD = 0xD2 */
+
+				if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0x15, I2C_WR_BUFFER, 0))
+				{
+					u8Result = TRUE;
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_7;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				Delay1MS(280);
+				u8AOS_CPU_Update_Step = AOS_Restore_Command;
+			}
+
+			break;
+
+		case AOS_Restore_Command:
+			u8Result = FALSE;
+			I2C_WR_BUFFER[0] = 0xD2;	/* PASSWORD = 0xD2 */
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0x16, I2C_WR_BUFFER, 0))
+			{
+				u8Result = TRUE;
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_8;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				Delay1MS(3);
+				u8AOS_CPU_Update_Step = AOS_Check_MEM_CRC_1;
+			}
+
+			break;
+
+		case AOS_Check_MEM_CRC_1:
+			u8Result = FALSE;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusRW, AOSVcore_SMBusAddr, 0x05, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+				u16MEM_CRC_Sts = ((I2C_RD_BUFFER[1] << 8) + I2C_RD_BUFFER[0]);
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_9;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (IS_MASK_SET(u16MEM_CRC_Sts, BIT3))
+				{
+					/* clear fault */
+					if (!AOSVcore_Clear_Fault())
+					{
+						u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_10;
+						u8AOS_CPU_Update_Step = AOS_Update_Done;
+					}
+					else
+					{
+						/* Need 15ms delay time after clear fault command */
+						Delay1MS(15);
+
+						if (u8AOSVcore_CRC_Cnt > 1)
+						{
+							u8AOSVcore_CRC_Cnt = 0;
+							u8AOS_CPU_Fail_Status = Err_AOS_CRC_Cnt_Over;
+							u8AOS_CPU_Update_Step = AOS_Update_Done;
+						}
+						else
+						{
+							u8AOSVcore_CRC_Cnt++;
+							u8AOS_CPU_Update_Step = AOS_Write_Data;
+						}
+					}
+				}
+				else
+				{
+					u8AOS_CPU_Update_Step = AOS_Data_Verify;
+				}
+			}
+
+			break;
+
+		case AOS_Data_Verify:
+			u8Result = FALSE;
+
+			if (AOSVcore_Switch_Page(1))
+			{
+				u8Result = AOSVcore_Read_Verify();
+			}
+
+			if (u8Result == FALSE)
+			{
+				/* SMBUS Error */
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_11;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else if (u8Result == 0xEE)
+			{
+				/* Data is not match */
+				if (u8AOSVcore_Rewrit_Cnt > 0)
+				{
+					u8AOSVcore_Rewrit_Cnt = 0;
+					u8AOS_CPU_Fail_Status = Err_AOS_Rewrite_Cnt_Over;
+					u8AOS_CPU_Update_Step = AOS_Update_Done;
+				}
+				else
+				{
+					u8AOSVcore_Rewrit_Cnt++;
+					u8AOS_CPU_Update_Step = AOS_Write_Data;
+				}
+			}
+			else
+			{
+				/* Data is match */
+				u8AOSVcore_CRC_Cnt = 0;
+				u8AOSVcore_Rewrit_Cnt = 0;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+
+			break;
+
+		case AOS_Update_Done:
+			u8Force_Update = FALSE;
+			break;
+		}
+	}
 
 	AOSVcore_Power_Off();
-	return ret;
 }
-
-void AOSVcore_Handler(void)
-{
-	//if (SystemNotS5)
-	//{
-	//	return;
-	//}
-	if (IS_MASK_SET(AOSVcore_Update_Status, AOSVcore_Update_Force))
-	{
-		//AOSVcore_Update_Status = 0;
-		AOSVcore_Update_Status &= 0x80;
-	}
-
-	if (IS_MASK_CLEAR(AOSVcore_Update_Status, AOSVcore_Update_Done))
-	{
-		AOSVcore_Update_Result = AOSVcore_Update_Process();
-		SET_MASK(AOSVcore_Update_Status, AOSVcore_Update_Done);
-
-		if (AOSVcore_Update_Result == AOSVcore_Update_FW_Success)
-		{
-			SET_MASK(AOSVcore_Update_Status, AOSVcore_Update_Success);
-		}
-		else if (AOSVcore_Update_Result == AOSVcore_FW_Rev_Correct)
-		{
-			SET_MASK(AOSVcore_Update_Status, AOSVcore_Update_Already);
-		}
-		else
-		{
-			SET_MASK(AOSVcore_Update_Status, AOSVcore_Update_Fail);
-		}
-	}
-}
-
 
 void AOS_Sx_to_S0_init(void)
 {
-	AOSVcore_Handler();
+	AOSVcore_Update_Process();
 }
-
-
 #endif
 
 

@@ -782,17 +782,17 @@
  ****************************************************************************/
 
 #if (PROJECT_PLATFORM == OB3_PTL)
-	#define PMIC_FW_UPDATE					FALSE
+	#define PMIC_FW_UPDATE					TRUE
 #else
 	#define PMIC_FW_UPDATE					FALSE
 #endif
 
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOS				TRUE
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU			FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU			FALSE
