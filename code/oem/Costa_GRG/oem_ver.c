@@ -49,9 +49,9 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_GRG_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08031M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "08071M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "080600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "080700";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OPP_0B3_HPT)
@@ -68,7 +68,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "09001M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "090900";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "091000";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
