@@ -4717,8 +4717,6 @@ void ThermistorHibernation(void)		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		}
 
-#if 0
-
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
@@ -4740,8 +4738,6 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			u16Thm_Lid_Shutdown_Cnt = 0;
 		}
-
-#endif
 	}
 	else
 	{
