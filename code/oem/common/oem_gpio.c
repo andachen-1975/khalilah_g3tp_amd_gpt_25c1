@@ -163,6 +163,25 @@ const sInitGPIOReg asInitGPIOReg[] =
 	{ &GPCRJ6,  PORTJ6_CTRL     },
 	{ &GPCRJ7,  PORTJ7_CTRL     },
 
+	{ &GPCRK0,  PORTK0_CTRL     },
+	{ &GPCRK1,  PORTK1_CTRL     },
+	{ &GPCRK2,  PORTK2_CTRL     },
+	{ &GPCRK3,  PORTK3_CTRL     },
+	{ &GPCRK4,  PORTK4_CTRL     },
+	{ &GPCRK5,  PORTK5_CTRL     },
+	{ &GPCRK6,  PORTK6_CTRL     },
+	{ &GPCRK7,  PORTK7_CTRL     },
+
+	{ &GPCRL0,  PORTL0_CTRL     },
+	{ &GPCRL1,  PORTL1_CTRL     },
+	{ &GPCRL2,  PORTL2_CTRL     },
+	{ &GPCRL3,  PORTL3_CTRL     },
+	{ &GPCRL4,  PORTL4_CTRL     },
+	{ &GPCRL5,  PORTL5_CTRL     },
+	{ &GPCRL6,  PORTL6_CTRL     },
+	{ &GPCRL7,  PORTL7_CTRL     },
+
+
 	//{ &GPDRM,   PORTM_INIT	  },
 	//{ &GPCRM0,  PORTM0_CTRL	  },
 	//{ &GPCRM1,  PORTM1_CTRL	  },

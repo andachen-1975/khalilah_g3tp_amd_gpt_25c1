@@ -342,9 +342,9 @@
  * GPC0(BATSHIP)		GPO			0			0			0
  * GPC1(MBCLK1)			ALT			0			0			0
  * GPC2(MBDAT1)			ALT			0			0			0
- * GPC3(MY16)			ALT			0			0			0
+ * GPC3(ACTIVE_DET_IO)  GPI         0           0           0
  * GPC4(TEMP_MBAT)		GPI			0			0			0
- * GPC5(MY17)			ALT			0			0			0
+ * GPC5(I2C_GPIO_MCU#)  GPI         0           0           0
  * GPC6(EC_PWROK)		GPO			0			0			0
  * GPC7(HWPG)			GPI			0			0			0
  */
@@ -372,7 +372,7 @@
  * GPD3(SIO_EXT_SCI#)	GPO			0			1			1
  * GPD4(TPM_S0I3#)		GPO			0			0			0
  * GPD5(MAINON)			GPO			0			0			0
- * GPD6(FAN1_TACH)		ALT			0			0			0
+ * GPD6(FAN1SIG)		ALT         0           0           0
  * GPD7(THRM_ALERT_HW#)	GPO			0			1			0
  */
 
@@ -399,7 +399,7 @@
  * GPE3(SLP_S3#)		GPI			0			0			0
  * GPE4(ACIN)			GPI			0			0			0
  * GPE5(SUSON)			GPO			0			0			0
- * GPE6(HDMI_POWER_EN)	GPO			0			0			0
+ * GPE6(TXD)			GPO		    0           0           0
  * GPE7(MBDAT4)			ALT			0			0			0
  */
 
@@ -490,7 +490,7 @@
  * GPH5(PCI_SERR#)		GPO			0			1			1
  * GPH6(AC_PRESENT_EC)	GPO			0			0			0
  * GPH7(SSD_PLN#)		GPO			0			1			1
- */
+*/
 
 #define PORTH_INIT      0xA1        /* PORT DATA		*/
 #define GPOTH_INIT      0xE1        /* PORT GPO TYPE	*/
@@ -546,7 +546,7 @@
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
  * GPJ5(EMU_LID)		GPO			0			1			1
- * GPJ6(FAN2_TACH)		ALT			0			0			0
+ * GPJ6(FAN2SIG)		ALT			0			0			0
  * GPJ7(USBPW_ON)		GPO			0			0			0
  */
 
@@ -554,13 +554,66 @@
 #define GPOTJ_INIT      0x22        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
-#define PORTJ1_CTRL		OUTPUT    	/* NVME_SSD2_AUX_RST#	*/
+#define PORTJ1_CTRL		OUTPUT    	/* TP_INTH#_EC  */
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT      /* 5VS5_OM		*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_DISABLE#	*/
 #define PORTJ5_CTRL     OUTPUT      /* EMU_LID		*/
 #define PORTJ6_CTRL     ALT       	/* FAN2SIG		*/
 #define PORTJ7_CTRL     OUTPUT      /* USBPW_ON		*/
+
+/*-----------------------------------------------------------------------------
+ * GPIO Port K Registers define
+ *----------------------------------------------------------------------------*/
+/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+ * --------------------------------------------------------------------------
+ * GPK0(EC_MY0)			GPI         0           0           0
+ * GPK1(EC_MY1)         GPI         0           0           0
+ * GPK2(EC_MY2)         GPI         0           0           0
+ * GPK3(EC_MY3)         GPI         0           0           0
+ * GPK4(EC_MY4)         GPI         0           0           0
+ * GPK5(EC_MY5)         GPI         0           0           0
+ * GPK6(EC_MY6)         GPI         0           0           0
+ * GPK7(EC_MY7)         GPI         0           0           0
+ */
+#define PORTH_INIT      0x00      /* PORT DATA		*/
+#define GPOTH_INIT      0x00      /* PORT GPO TYPE	*/
+
+#define PORTK0_CTRL     INPUT		/* EC_RTC_RST	*/
+#define PORTK1_CTRL     INPUT   	/* EC_RTC_RST	*/
+#define PORTK2_CTRL     INPUT    	/* EC_RTC_RST	*/
+#define PORTK3_CTRL     INPUT  		/* EC_RTC_RST	*/
+#define PORTK4_CTRL     INPUT  		/* EC_RTC_RST	*/
+#define PORTK5_CTRL     INPUT 		 /* EC_RTC_RST	*/	
+#define PORTK6_CTRL     INPUT 		 /* EC_RTC_RST	*/
+#define PORTK7_CTRL     INPUT 		 /* EC_RTC_RST	*/
+
+/*-----------------------------------------------------------------------------
+ * GPIO Port L Registers define
+ *----------------------------------------------------------------------------*/
+/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+ * --------------------------------------------------------------------------
+ * GPL0(EC_BKOFF)       GPO         0           0           0
+ * GPL1(EC_MY9)         GPI         0           0           0
+ * GPL2(EC_MY10)        GPI         0           0           0
+ * GPL3(EC_MY11)        GPI         0           0           0
+ * GPL4(EC_MY12)        GPI         0           0           0
+ * GPL5(EC_MY13)        GPI         0           0           0
+ * GPL6(EC_MY14)        GPI         0           0           0
+ * GPL7(KB_MCU_RST#)    GPO         0           1           1
+ */
+#define PORTH_INIT      0x80      /* PORT DATA		*/
+#define GPOTH_INIT      0x80      /* PORT GPO TYPE	*/
+
+#define PORTL0_CTRL 	INPUT       /* EC_RTC_RST	*/
+#define PORTL1_CTRL     INPUT   	/* EC_RTC_RST	*/
+#define PORTL2_CTRL     INPUT    	/* EC_RTC_RST	*/
+#define PORTL3_CTRL     INPUT  		/* EC_RTC_RST	*/
+#define PORTL4_CTRL     INPUT  		/* EC_RTC_RST	*/
+#define PORTL5_CTRL     INPUT 		 /* EC_RTC_RST	*/	
+#define PORTL6_CTRL     INPUT 		 /* EC_RTC_RST	*/
+#define PORTL7_CTRL     INPUT 		 /* EC_RTC_RST	*/
+
 /*-----------------------------------------------------------------------------
  * GPIO Port M Registers define
  *----------------------------------------------------------------------------*/
@@ -807,8 +860,9 @@
 	#define WLAN_POWER_OFF()    CLEAR_MASK(u8IO_GPDRC,BIT(2))	/* WLAN_PWR_ON LO	*/
 #endif
 
-#define SSD2_RST_ON()   		CLEAR_MASK(GPDRJ,BIT(1)) 		/* SSD2_AUX_RST# LO	*/
-#define SSD2_RST_OFF()    		SET_MASK(GPDRJ,BIT(1)) 			/* SSD2_AUX_RST# HI	*/
+//#define SSD2_RST_ON()   		CLEAR_MASK(GPDRJ,BIT(1)) 		/* SSD2_AUX_RST# LO	*/
+//#define SSD2_RST_OFF()    		SET_MASK(GPDRJ,BIT(1)) 			/* SSD2_AUX_RST# HI	*/
+
 
 #define HUB_PWR_ON()			/**/
 #define HUB_PWR_OFF()			/**/
@@ -943,8 +997,10 @@
 		#define IO_LCD_OD_ON() 		/* LCD_OD HI		*/
 		#define IO_LCD_OD_OFF()     /* LCD_OD LO		*/
 	#endif
-	#define IO_EN_PWM_MUX_ON()      SET_MASK(u8IO_GPDRC,BIT(3))     /* EN_PWM_MUX HI	*/
-	#define IO_EN_PWM_MUX_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(3))   /* EN_PWM_MUX LO	*/
+	//#define IO_EN_PWM_MUX_ON()      SET_MASK(u8IO_GPDRC,BIT(3))     /* EN_PWM_MUX HI	*/
+	//#define IO_EN_PWM_MUX_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(3))   /* EN_PWM_MUX LO	*/
+	
+
 
 	/* Group E */
 	#if (G3TP_SI_GPIO)
@@ -1045,7 +1101,19 @@
 	#define Read_Caterr()       IS_MASK_CLEAR(GPDRH,BIT(3)) /* H_CATERR#_EC */
 #endif
 
-#define READ_TP_INT()           0		/* TP_INT to wakeup move to APU 	*/
+#define READ_TP_INT()  			 IS_MASK_CLEAR(GPDRJ,BIT(1))/* TP_INT to wakeup move to APU 	*/
+#define ACTIVE_DET_IO()          IS_MASK_CLEAR(GPDRC,BIT(3))
+#define I2C_GPIO_MCU()    		 IS_MASK_CLEAR(GPDRC,BIT(3))
+//-----------------------------------------------------------------------------
+// SN34F288FG(LQFP64)
+//-----------------------------------------------------------------------------
+#define IO_EC_BKOFF_ON()        SET_MASK(u8IO_GPDRL,BIT(0))     /* EC_BKOFF HI		*/
+#define IO_EC_BKOFF_OFF()       CLEAR_MASK(u8IO_GPDRL,BIT(0))   /* EC_BKOFF LO		*/
+
+#define KB_MCU_RST_OFF()	 SET_MASK(u8IO_GPDRL,BIT(7))     /* KB_MCU_RST OFF*/
+#define KB_MCU_RS_ON()		CLEAR_MASK(u8IO_GPDRL,BIT(7))   /* KB_MCU_RST ON*/
+
+
 
 
 //------------------------

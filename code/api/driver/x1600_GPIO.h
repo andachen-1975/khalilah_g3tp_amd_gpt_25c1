@@ -936,6 +936,70 @@
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRJ7 ECReg(EC_Register_Base_Address + 0x165F)
 
+		/* Port Control K0 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK0 ECReg(EC_Register_Base_Address + 0x1690)
+
+	/* Port Control K1 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK1 ECReg(EC_Register_Base_Address + 0x1691)
+
+	/* Port Control K2 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK2 ECReg(EC_Register_Base_Address + 0x1692)
+
+	/* Port Control K3 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK3 ECReg(EC_Register_Base_Address + 0x1693)
+
+	/* Port Control K4 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK4 ECReg(EC_Register_Base_Address + 0x1694)
+
+	/* Port Control K5 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK5 ECReg(EC_Register_Base_Address + 0x1695)
+
+	/* Port Control K6 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK6 ECReg(EC_Register_Base_Address + 0x1696)
+
+	/* Port Control K7 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRK7 ECReg(EC_Register_Base_Address + 0x1697)
+
+		/* Port Control L0 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL0 ECReg(EC_Register_Base_Address + 0x1698)
+
+	/* Port Control L1 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL1 ECReg(EC_Register_Base_Address + 0x1699)
+
+	/* Port Control L2 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL2 ECReg(EC_Register_Base_Address + 0x169A)
+
+	/* Port Control L3 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL3 ECReg(EC_Register_Base_Address + 0x169B)
+
+	/* Port Control L4 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL4 ECReg(EC_Register_Base_Address + 0x169C)
+
+	/* Port Control L5 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL5 ECReg(EC_Register_Base_Address + 0x169D)
+
+	/* Port Control L6 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL6 ECReg(EC_Register_Base_Address + 0x169E)
+
+	/* Port Control L7 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRL7 ECReg(EC_Register_Base_Address + 0x169F)
+
 	/* Port Control M0 Registers */
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRM0 ECReg(EC_Register_Base_Address + 0x16A0)
