@@ -562,58 +562,58 @@
 #define PORTJ6_CTRL     ALT       	/* FAN2SIG		*/
 #define PORTJ7_CTRL     OUTPUT      /* USBPW_ON		*/
 
-/*-----------------------------------------------------------------------------
- * GPIO Port K Registers define
- *----------------------------------------------------------------------------*/
-/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
- * --------------------------------------------------------------------------
- * GPK0(EC_MY0)			GPI         0           0           0
- * GPK1(EC_MY1)         GPI         0           0           0
- * GPK2(EC_MY2)         GPI         0           0           0
- * GPK3(EC_MY3)         GPI         0           0           0
- * GPK4(EC_MY4)         GPI         0           0           0
- * GPK5(EC_MY5)         GPI         0           0           0
- * GPK6(EC_MY6)         GPI         0           0           0
- * GPK7(EC_MY7)         GPI         0           0           0
- */
-#define PORTH_INIT      0x00      /* PORT DATA		*/
-#define GPOTH_INIT      0x00      /* PORT GPO TYPE	*/
+#ifdef DISABLE_KB_SCAN
+	/*-----------------------------------------------------------------------------
+	* GPIO Port K Registers define
+	*----------------------------------------------------------------------------*/
+	/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+	* --------------------------------------------------------------------------
+	* GPK0(EC_MY0)			GPI         0           0           0
+	* GPK1(EC_MY1)         GPI         0           0           0
+	* GPK2(EC_MY2)         GPI         0           0           0
+	* GPK3(EC_MY3)         GPI         0           0           0
+	* GPK4(EC_MY4)         GPI         0           0           0
+	* GPK5(EC_MY5)         GPI         0           0           0
+	* GPK6(EC_MY6)         GPI         0           0           0
+	* GPK7(EC_MY7)         GPI         0           0           0
+	*/
+	#define PORTK_INIT      0x00      /* PORT DATA		*/
 
-#define PORTK0_CTRL     INPUT		/* EC_RTC_RST	*/
-#define PORTK1_CTRL     INPUT   	/* EC_RTC_RST	*/
-#define PORTK2_CTRL     INPUT    	/* EC_RTC_RST	*/
-#define PORTK3_CTRL     INPUT  		/* EC_RTC_RST	*/
-#define PORTK4_CTRL     INPUT  		/* EC_RTC_RST	*/
-#define PORTK5_CTRL     INPUT 		 /* EC_RTC_RST	*/	
-#define PORTK6_CTRL     INPUT 		 /* EC_RTC_RST	*/
-#define PORTK7_CTRL     INPUT 		 /* EC_RTC_RST	*/
+	#define PORTK0_CTRL     INPUT		/* EC_MY0	*/
+	#define PORTK1_CTRL     INPUT   	/* EC_MY1	*/
+	#define PORTK2_CTRL     INPUT    	/* EC_MY2	*/
+	#define PORTK3_CTRL     INPUT  		/* EC_MY3	*/
+	#define PORTK4_CTRL     INPUT  		/* EC_MY4	*/
+	#define PORTK5_CTRL     INPUT 		 /* EC_MY5	*/
+	#define PORTK6_CTRL     INPUT 		 /* EC_MY6  */
+	#define PORTK7_CTRL     INPUT 		 /* EC_MY7	*/
 
-/*-----------------------------------------------------------------------------
- * GPIO Port L Registers define
- *----------------------------------------------------------------------------*/
-/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
- * --------------------------------------------------------------------------
- * GPL0(EC_BKOFF)       GPO         0           0           0
- * GPL1(EC_MY9)         GPI         0           0           0
- * GPL2(EC_MY10)        GPI         0           0           0
- * GPL3(EC_MY11)        GPI         0           0           0
- * GPL4(EC_MY12)        GPI         0           0           0
- * GPL5(EC_MY13)        GPI         0           0           0
- * GPL6(EC_MY14)        GPI         0           0           0
- * GPL7(KB_MCU_RST#)    GPO         0           1           1
- */
-#define PORTH_INIT      0x80      /* PORT DATA		*/
-#define GPOTH_INIT      0x80      /* PORT GPO TYPE	*/
+	/*-----------------------------------------------------------------------------
+	* GPIO Port L Registers define
+	*----------------------------------------------------------------------------*/
+	/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+	* --------------------------------------------------------------------------
+	* GPL0(EC_BKOFF)       GPO         0           0           0
+	* GPL1(EC_MY9)         GPI         0           0           0
+	* GPL2(EC_MY10)        GPI         0           0           0
+	* GPL3(EC_MY11)        GPI         0           0           0
+	* GPL4(EC_MY12)        GPI         0           0           0
+	* GPL5(EC_MY13)        GPI         0           0           0
+	* GPL6(EC_MY14)        GPI         0           0           0
+	* GPL7(KB_MCU_RST#)    GPO         0           1           1
+	*/
+	#define PORTL_INIT      0x80      /* PORT DATA		*/
 
-#define PORTL0_CTRL 	INPUT       /* EC_RTC_RST	*/
-#define PORTL1_CTRL     INPUT   	/* EC_RTC_RST	*/
-#define PORTL2_CTRL     INPUT    	/* EC_RTC_RST	*/
-#define PORTL3_CTRL     INPUT  		/* EC_RTC_RST	*/
-#define PORTL4_CTRL     INPUT  		/* EC_RTC_RST	*/
-#define PORTL5_CTRL     INPUT 		 /* EC_RTC_RST	*/	
-#define PORTL6_CTRL     INPUT 		 /* EC_RTC_RST	*/
-#define PORTL7_CTRL     INPUT 		 /* EC_RTC_RST	*/
+	#define PORTL0_CTRL 	INPUT       /* EC_BKOFF	*/
+	#define PORTL1_CTRL     INPUT   	/* EC_MY9	*/
+	#define PORTL2_CTRL     INPUT    	/* EC_MY10	*/
+	#define PORTL3_CTRL     INPUT  		/* EC_MY11	*/
+	#define PORTL4_CTRL     INPUT  		/* EC_MY12	*/
+	#define PORTL5_CTRL     INPUT 		 /* EC_MY13	*/
+	#define PORTL6_CTRL     INPUT 		 /* EC_MY14	*/
+	#define PORTL7_CTRL     INPUT 		 /* KB_MCU_RST#	*/
 
+#endif
 /*-----------------------------------------------------------------------------
  * GPIO Port M Registers define
  *----------------------------------------------------------------------------*/
@@ -999,8 +999,6 @@
 	#endif
 	//#define IO_EN_PWM_MUX_ON()      SET_MASK(u8IO_GPDRC,BIT(3))     /* EN_PWM_MUX HI	*/
 	//#define IO_EN_PWM_MUX_OFF()     CLEAR_MASK(u8IO_GPDRC,BIT(3))   /* EN_PWM_MUX LO	*/
-	
-
 
 	/* Group E */
 	#if (G3TP_SI_GPIO)

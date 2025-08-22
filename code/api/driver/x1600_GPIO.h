@@ -612,6 +612,12 @@
 	/* Port J Data Register */
 	#define GPDRJ ECReg(EC_Register_Base_Address + 0x160A)
 
+	/* Port K Data Register */
+	#define GPDRK ECReg(EC_Register_Base_Address + 0x160B)
+
+	/* Port L Data Register */
+	#define GPDRL ECReg(EC_Register_Base_Address + 0x160C)
+
 	/* Port M Data Register */
 	#define GPDRM ECReg(EC_Register_Base_Address + 0x160D)
 
@@ -936,7 +942,7 @@
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRJ7 ECReg(EC_Register_Base_Address + 0x165F)
 
-		/* Port Control K0 Registers */
+	/* Port Control K0 Registers */
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRK0 ECReg(EC_Register_Base_Address + 0x1690)
 
@@ -968,7 +974,7 @@
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRK7 ECReg(EC_Register_Base_Address + 0x1697)
 
-		/* Port Control L0 Registers */
+	/* Port Control L0 Registers */
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRL0 ECReg(EC_Register_Base_Address + 0x1698)
 
@@ -1102,6 +1108,9 @@
 	/* Output Type J Register */
 	/* 0:Push-Pull Output  1:Open-drain Output  */
 	#define GPOTJ ECReg(EC_Register_Base_Address + 0x167A)
+
+
+
 
 
 #endif // } EC_Chip_IT513xx

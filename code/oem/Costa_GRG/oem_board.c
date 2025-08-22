@@ -217,10 +217,12 @@ void HookPlatformOCPLimit(void)
 			u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
 			SetPDAdpOcpMode();
 		}
+
 		if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
 			u8APML_Update_Time = 5;
 		}
+
 		break;
 
 	case 3 : /* 41 WHR battery*/
@@ -229,6 +231,7 @@ void HookPlatformOCPLimit(void)
 		{
 			u8APML_Update_Time = 5;
 		}
+
 		break;
 	}
 }

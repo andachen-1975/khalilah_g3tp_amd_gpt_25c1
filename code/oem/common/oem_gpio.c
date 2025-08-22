@@ -61,6 +61,10 @@ const sInitGPIOReg asInitGPIOReg[] =
 	{ &GPDRH,   PORTH_INIT      },  /* Port H Data port Init */
 	{ &GPDRI,   PORTI_INIT      },  /* Port I Data port Init */
 	{ &GPDRJ,   PORTJ_INIT      },  /* Port J Data port Init */
+#ifdef DISABLE_KB_SCAN
+	{ &GPDRK,   PORTK_INIT      },
+	{ &GPDRL,   PORTL_INIT      },
+#endif
 
 	{ &GPOTA, 	GPOTA_INIT		},
 	{ &GPOTB,  	GPOTB_INIT		},
@@ -163,6 +167,7 @@ const sInitGPIOReg asInitGPIOReg[] =
 	{ &GPCRJ6,  PORTJ6_CTRL     },
 	{ &GPCRJ7,  PORTJ7_CTRL     },
 
+#ifdef DISABLE_KB_SCAN
 	{ &GPCRK0,  PORTK0_CTRL     },
 	{ &GPCRK1,  PORTK1_CTRL     },
 	{ &GPCRK2,  PORTK2_CTRL     },
@@ -180,7 +185,7 @@ const sInitGPIOReg asInitGPIOReg[] =
 	{ &GPCRL5,  PORTL5_CTRL     },
 	{ &GPCRL6,  PORTL6_CTRL     },
 	{ &GPCRL7,  PORTL7_CTRL     },
-
+#endif
 
 	//{ &GPDRM,   PORTM_INIT	  },
 	//{ &GPCRM0,  PORTM0_CTRL	  },

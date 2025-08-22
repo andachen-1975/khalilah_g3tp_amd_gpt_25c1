@@ -302,6 +302,7 @@
  *
  ****************************************************************************/
 //#define KB_FnStickKey           		0      	/* True : for Fn stick key function */
+#define DISABLE_KB_SCAN
 #define KB_HW_KeyScan                       	/* To support hardward keyscan */
 
 #ifdef KB_HW_KeyScan
