@@ -1437,6 +1437,11 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_KBC_RST_OFF,        	1,      0,  },
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
+#if CONFIG_RICHTEK_RT3674
+	{ RT3674_Update_Function,   0,      0,  },
+#elif CONFIG_RICHTEK_RT3676
+	{ RT3676_Update_Function,   0,      0,  },
+#endif
 	{ PF_VRON_ON,             	10,    	0,  },	/* Turn on Core power */
 	{ PF_Read_HWPG,            	90,     1,  },	/* All power ready */
 	{ ReadThmSensorID,          0,      0,  },

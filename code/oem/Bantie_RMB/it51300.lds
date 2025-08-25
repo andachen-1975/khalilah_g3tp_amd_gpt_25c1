@@ -45,8 +45,8 @@ MEMORY
 	/* -------------------------------------------------------------*/
 	/* for 256k e-flash                                             */
 	/* -------------------------------------------------------------*/     
-		ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3A400	   		/* reserve 4K size for special used */
-     	ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003D000, LENGTH = 0x1FFC
+		ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x37400	   		/* reserve 4K size for special used */
+   		ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003A000, LENGTH = 0x4FFC
      	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
 
   /* -------------------------------------------------------------*/
