@@ -128,4 +128,9 @@ extern void HookSetBatOCPLimit(void);
 #ifdef PLATFORM_OCP_SUPPORT
 	extern void	HookPlatformOCPLimit(void);
 #endif
+#if (CONFIG_RICHTEK_RT3674)
+	extern UINT8 get_board_select_index(void);
+	extern const struct board_pmic_fw_info_struct board_pmic_info[1];
+#endif
+
 #endif

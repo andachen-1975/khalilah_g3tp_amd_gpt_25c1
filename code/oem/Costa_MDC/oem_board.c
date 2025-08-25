@@ -14,6 +14,13 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+#if (CONFIG_RICHTEK_RT3674)
+const struct board_pmic_fw_info_struct board_pmic_info[1]=
+{
+	{0,"0PEK_FT6"},
+};
+#endif
+
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,             		lo_limit,            		Hi_limit, 					Barrel Id,     	GPU Id,		PD Id 		*/
@@ -234,5 +241,12 @@ void HookPlatformOCPLimit(void)
 
 		break;
 	}
+}
+#endif
+
+#if (CONFIG_RICHTEK_RT3674)
+UINT8 get_board_select_index(void)
+{
+	return 0;
 }
 #endif

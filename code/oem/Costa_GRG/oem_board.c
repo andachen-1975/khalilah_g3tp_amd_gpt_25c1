@@ -14,6 +14,14 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+#if (CONFIG_RICHTEK_RT3676)
+const struct board_pmic_fw_info_struct board_pmic_info[2]=
+{
+	{0,"OPEL_HPT"},
+	{1,"OPEN_GPT"},
+};
+#endif
+
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,             		lo_limit,            		Hi_limit, 					Barrel Id,     	GPU Id,		PD Id 		*/
@@ -234,5 +242,16 @@ void HookPlatformOCPLimit(void)
 
 		break;
 	}
+}
+#endif
+
+#if (CONFIG_RICHTEK_RT3676)
+UINT8 get_board_select_index(void)
+{
+#if (PROJECT_PLATFORM == OPP_0B3_GRG)
+	return 1;
+#elif (PROJECT_PLATFORM == OPP_0B3_HPT)
+	return 0;
+#endif
 }
 #endif

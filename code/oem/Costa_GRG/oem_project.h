@@ -802,12 +802,12 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE						FALSE
+#define PMIC_FW_UPDATE						TRUE
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
-	#define PMIC_FW_UPDATE_RICHTEK			FALSE
+	#define PMIC_FW_UPDATE_RICHTEK			TRUE
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
@@ -826,7 +826,8 @@
 	#define CONFIG_RICHTEK_DEFAULT		FALSE
 	#define CONFIG_RICHTEK_RT3700		FALSE
 	#define CONFIG_RICHTEK_RT3645		FALSE
-	#define CONFIG_RICHTEK_RT3674		TRUE
+	#define CONFIG_RICHTEK_RT3674		FALSE
+	#define CONFIG_RICHTEK_RT3676		TRUE
 #endif
 
 //-----------------------------------------------------------------------------

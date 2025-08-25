@@ -48,8 +48,8 @@ MEMORY
 	/* ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	*/   /* reserve 4K size for special used */
     /* 	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100   */   /* check sum + 4k rom log */
 
-	ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3A400	   		/* reserve 4K size for special used */
-   	ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003D000, LENGTH = 0x1000
+	ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x37400	   		/* reserve 4K size for special used */
+   	ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003A000, LENGTH = 0x4000
     ILM_BASE_TFU_TEXT (RX) : ORIGIN = 0x0003E000, LENGTH = 0x0FFC
     ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
 
