@@ -923,7 +923,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 		{
 		case (System_65W):		/* X36 65W */
 		case (System_45W):		/* X36 65W */
-			if (adp_watt >= (25*2))
+			if (adp_watt >= (45*2))
 			{
 				resault = 0;
 			}
@@ -1176,7 +1176,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				case (System_90W):
 				case (System_100W):
-					if (u16PD_SysWatt >= (65*2))
+					if (u16PD_SysWatt >= (45*2))
 					{
 						return 0;
 					}

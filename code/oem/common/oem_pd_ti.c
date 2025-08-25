@@ -3857,7 +3857,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 
 			case System_100W:
-				System_Port_Enable_Watt = (65*2);
+				System_Port_Enable_Watt = (45*2);
 				break;
 
 			default:

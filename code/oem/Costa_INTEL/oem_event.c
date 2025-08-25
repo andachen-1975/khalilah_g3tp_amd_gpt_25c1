@@ -1176,7 +1176,6 @@ void PSWPressed(void)
 				else
 				{
 					if (CheckSystemAdpTooSmall_PWR_ON()
-							&& IS_MASK_SET(u8POWER_FLAG1, adapter_pin)
 							&& IS_MASK_CLEAR(u8POWER_FLAG1,power_on))
 					{
 						if ((u8BAT1_RSOC > u8BAT_BOOT_CAP) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
