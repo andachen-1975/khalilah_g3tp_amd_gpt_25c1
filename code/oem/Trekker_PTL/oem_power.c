@@ -1494,7 +1494,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_1_5PWRGD,         50,     1,  },
 	{ PF_TopSwapStrapPin,       0,      0,  },
 	{ PF_Check_ACPRESENT,       130,    0,  },
-#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA) || (PROJECT_PLATFORM != Agusta_PTL_UMA))
+#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) && (PROJECT_PLATFORM != ENVY_PTL_UMA) && (PROJECT_PLATFORM != Agusta_PTL_UMA))
 	{ PF_MEStrapPin,            0,      0,  },
 #endif
 	{ S5_Pch_Gpio_PwrOn,        0,      0,  },
