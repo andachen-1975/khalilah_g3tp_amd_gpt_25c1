@@ -357,7 +357,7 @@ const UINT8 DPL4_PTL_15WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	140,120, 100,  70,  40,  20,  10,
+	130,110,  90,  70,	40,  20,  10,
 };
 
 const UINT8 DPL1_PTL_15WCPU_Hybrid_OFF_AC_TABLE[] =
