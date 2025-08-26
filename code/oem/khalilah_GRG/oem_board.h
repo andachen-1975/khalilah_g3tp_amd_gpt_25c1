@@ -21,8 +21,10 @@
 typedef enum
 {
 	NULL_BOARDID	 					= 0,
-	APU_KRK_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_KRK_STX_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
+	APU_KRK_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 230W adapter,   G3TP.
+	APU_KRK_STX_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 230W adapter,   G3TR/G3TQ.
+	APU_GRG_TI_PD_GN22					= 0x82,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 230W adapter,   G3WP.
+	APU_GRG_TI_PD_GN22_200W				= 0x83,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3WP.
 	APU_KRK_RTK_PD_OPP					= 0x90,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
 	NO_SUPPORT_UPDATE 					= 0xFF,
 } eModelID;
