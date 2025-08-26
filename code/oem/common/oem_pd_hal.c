@@ -919,6 +919,35 @@ UINT8 Is_Pd_Port_Enable(void)
 }
 
 /**
+ * @brief Checks if any PD (Power Delivery) port is power source.
+ *
+ * This function checks the status of PD ports (PD_Port1 and, if available, PD_Port2)
+ * to determine if at least one port is power source. It returns 1 if any port is power source,
+ * otherwise returns 0.
+ *
+ * @return UINT8 Returns 1 if any PD port is power source, 0 otherwise.
+ */
+UINT8 Is_Pd_Port_PowerSource(void)
+{
+	UINT8 ret = 0;
+
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PowerSource))
+	{
+		ret = 1;
+	}
+
+#if (PD_PortAll > 1)
+
+	if (IS_MASK_SET(asPDDataS[PD_Port2].Status3, Pd_PowerSource))
+	{
+		ret = 1;
+	}
+
+#endif
+	return ret;
+}
+
+/**
  * @brief Checks if Power Delivery (PD) processing is ongoing for the specified port.
  *
  * This function determines whether PD processing is currently active on the given port,

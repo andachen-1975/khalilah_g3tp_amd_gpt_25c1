@@ -49,6 +49,7 @@
 	extern UINT8 Is_Pd_Processing(UINT8 portID);
 	extern UINT8 Is_Pd_Int_Active(void);
 	extern UINT8 Is_Pd_Port_Enable(void);
+	extern UINT8 Is_Pd_Port_PowerSource(void);
 	extern void oem_pd_S5ToS0(void);
 	extern void oem_pd_S3ToS0(void);
 	extern void oem_pd_S0ToS5(void);
