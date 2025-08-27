@@ -1189,8 +1189,13 @@ void ApuSetPowerState(UINT8 pwr_state)
 		break;
 
 	case ps_adp_light:
+#if ((PROJECT_PLATFORM == OPP_0B3_GRG) || (PROJECT_PLATFORM == OPP_0B3_HPT) || (PROJECT_PLATFORM == OPP_0B3_MDC) || (PROJECT_PLATFORM == OPP_0B3_RMB))
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
+#else
 		u8SYS_DPLX = 4;
 		u8SYS_DPLX_MIN = 4;
+#endif
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
