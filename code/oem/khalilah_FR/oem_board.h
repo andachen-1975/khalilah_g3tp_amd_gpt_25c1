@@ -20,11 +20,21 @@
 // extern UINT8   Platform_MISC1      ; // (SHQRAM + 0x027); refer to eBoardID
 typedef enum
 {
-	NULL_BOARDID	 					= 0,
-	APU_KRK_TI_PD_GN21					= 0x80,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_KRK_STX_TI_PD_GN22				= 0x81,		// TI PD 66993,    	CPU 54W,    (2 Fan),	GN21,        w/ 200W adapter,   G3TP.
-	APU_KRK_RTK_PD_OPP					= 0x90,		// RTS54566H,    	CPU 54W,    (2 Fan),	GN21,        w/ 45W adapter,   	0PDF.
-	NO_SUPPORT_UPDATE 					= 0xFF,
+	NULL_BOARDID                        = 0,
+	APU_KRK_TI_PD_GN21                  = 0x80,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN21,        w/ 230W adapter,   G3TP.
+	APU_KRK_STX_TI_PD_GN22              = 0x81,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN22,        w/ 230W adapter,   G3TP.
+	APU_GRG_TI_PD_GN22                  = 0x82,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN22,        w/ 230W adapter,   G3WP.
+	APU_GRG_TI_PD_GN22_200W             = 0x83,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN22,        w/ 200W adapter,   G3WP.
+	APU_DR_TI_PD_GN22                   = 0x84,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN22,        w/ 280W adapter,   G3WR.
+	APU_FR_TI_PD_GN22                   = 0x85,     // TI PD 66993,     CPU 54W,    (2 Fan),    GN22,        w/ 280W adapter,   G3WQ.
+	APU_GRG_TI_PD_UMA_45W               = 0x88,     // TI PD 66994,     CPU 15W,    (1 Fan),    UMA,         w/ 45W adapter,    0PEL.
+	APU_GRG_TI_PD_UMA_65W               = 0x89,     // TI PD 66994,     CPU 15W,    (1 Fan),    UMA,         w/ 65W adapter,    0PE.
+	APU_GRG_TI_PD_UMA_100W              = 0x8A,     // TI PD 66994,     CPU 45W,    (2 Fan),    UMA,         w/ 100W adapter,   0PEM.
+	APU_RMB_RTK_PD_UMA_45W              = 0x8B,     // RTS54566H,       CPU 15W,    (1 Fan),    UMA,         w/ 45W adapter,    0PE.
+	APU_RMB_RTK_PD_UMA_65W              = 0x8C,     // RTS54566H,       CPU 15W,    (1 Fan),    UMA,         w/ 65W adapter,    0PE.
+	APU_RMB_RTK_PD_UMA_100W             = 0x8D,     // RTS54566H,       CPU 45W,    (2 Fan),    UMA,         w/ 100W adapter,   0PE.
+	APU_KRK_RTK_PD_OPP                  = 0x90,     // RTS54566H,       CPU 54W,    (2 Fan),    UMA,         w/ 45W adapter,    0PDF.
+	APU_KRK2_RTK_PD_OPP                 = 0x91,     // RTS54566H,       CPU 54W,    (2 Fan),    UMA,         w/ 45W adapter,    0PDF.
 } eModelID;
 
 /*

@@ -357,7 +357,7 @@
 #define PORTC2_CTRL     ALT             /* MBDATA1 (For GPIO Expender/80 Port Debug Card)	*/
 #define PORTC3_CTRL     ALT             /* MY16 				*/
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
-#define PORTC5_CTRL     ALT             /* MY17 				*/
+#define PORTC5_CTRL     INPUT             /* I2C_GPIO_MCU# 				*/
 #define PORTC6_CTRL		OUTPUT          /* EC_PWROK 			*/
 #define PORTC7_CTRL     INPUT           /* HWPG 				*/
 
@@ -425,7 +425,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPF0(ADP_EN)			GPO			0			1			0
- * GPF1(EN_5VDDR_USM)	GPO			0			0			0
+ * GPF1(HDMI_POWER_EN)	GPO			0			0			0
  * GPF2(MBCLK)			ALT			0			0			0
  * GPF3(MBDATA)			ALT			0			0			0
  * GPF4(GPU_PROCHOT#)	GPO			0			1			1
@@ -456,7 +456,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPG0(VOLMUTE#)		GPO			0			0			0
- * GPG1(USB_CTRL2)		GPO			0			0			0
+ * GPG1(Fan_ID)			GPO			0			0			0
  * GPG2(S5_ON)			GPO			0			0			0
  * GPG3(FSCE#)
  * GPG4(FMOSI)
@@ -469,7 +469,7 @@
 #define GPOTG_INIT		0x00        	/* PORT GPO TYPE		*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#				*/
-#define PORTG1_CTRL     OUTPUT          /* USB_CTRL2			*/
+#define PORTG1_CTRL     OUTPUT          /* Fan_ID			*/
 #define PORTG2_CTRL     OUTPUT          /* S5_ON				*/
 //#define PORTG3_CTRL   INPUT           /* N/A					*/
 //#define PORTG4_CTRL   INPUT           /* N/A					*/
@@ -541,7 +541,7 @@
  * --------------------------------------------------------------------------
  * GPJ0(EC_RTC_RST)		GPO			0			0			0
  *
- * GPJ1(SSD2_AUX_RST#)	GPO			0			0			0
+ * GPJ1(TP_INTH#_EC)	GPO			0			0			0
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
@@ -604,7 +604,7 @@
 	*/
 	#define PORTL_INIT      0x80      /* PORT DATA		*/
 
-	#define PORTL0_CTRL 	INPUT       /* EC_BKOFF	*/
+	#define PORTL0_CTRL 	OUTPUT       /* EC_BKOFF	*/
 	#define PORTL1_CTRL     INPUT   	/* EC_MY9	*/
 	#define PORTL2_CTRL     INPUT    	/* EC_MY10	*/
 	#define PORTL3_CTRL     INPUT  		/* EC_MY11	*/
@@ -926,6 +926,10 @@
 	#define USBCTRL2_ON()           SET_MASK(GPDRG,BIT(1))          /* USB_CTRL2 HI	*/
 	#define USBCTRL2_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* USB_CTRL2 LO	*/
 #else
+
+	#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID HI	*/
+	#define Fan_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* Fan_ID LO	*/
+
 	#define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
 	#define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
 
