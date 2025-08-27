@@ -1008,6 +1008,12 @@ UINT8 Hook_Win_Vkey(void)
 			Oem_SaveECRomLog();
 #endif
 			CLEAR_MASK(u8POWER_FLAG3, topswap_pin);
+
+#ifdef SUP_FN_AUTO
+			// Default set FnSwitch auto after WIN+V
+			SET_MASK(u8SYS_MISC1, fn_switch_auto + action_key_en);
+#endif
+
 #if (HP_TWO_STEPS_RESET_TIMER)||(HP_PWRBTN_RESET_RTC)
 
 			if (IS_MASK_SET(u8HP_2nd_Reset_Time_Flag, SECOND_RESET_TIMER_SET))
