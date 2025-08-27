@@ -762,7 +762,7 @@
  * PMIC FW UPDATE
 
  ****************************************************************************/
-#define PMIC_FW_UPDATE				TRUE
+#define PMIC_FW_UPDATE					FALSE
 
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS_CPU		TRUE
