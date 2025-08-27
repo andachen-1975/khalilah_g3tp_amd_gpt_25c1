@@ -1248,7 +1248,7 @@ UINT8 PF_RVCC_OFF(void)
 #if (HP_TWO_RTC_TIMER)
 			|| (IS_MASK_SET(u8EC_PSW, ec_rtc_wake_in_ac) && IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 #endif
-			||IS_MASK_SET(u8EC_PSW,ec_rtc_wake)
+			||(IS_MASK_SET(u8EC_PSW,ec_rtc_wake) && IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 			||IS_MASK_SET(u8EC_PSW,ec_bt_wake))
 	{
 		;
