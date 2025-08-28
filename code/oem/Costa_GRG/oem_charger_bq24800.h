@@ -403,7 +403,7 @@
 	/*
 	* BQ24800 REG 0x3F Input Current
 	*/
-	#define BQ24800_0x3F_Setting_Init	0x0A00
+	#define BQ24800_0x3F_Setting_Init	0x0800
 	#define REG3F_IC_MASK				0x1FC0
 
 	/*
