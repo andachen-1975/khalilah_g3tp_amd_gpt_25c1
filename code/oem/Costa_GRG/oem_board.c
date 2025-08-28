@@ -228,7 +228,7 @@ void HookPlatformOCPLimit(void)
 
 		if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
-			u8APML_Update_Time = 5;
+			u8APML_Update_Time = 2;
 		}
 
 		break;
@@ -237,7 +237,7 @@ void HookPlatformOCPLimit(void)
 	default :
 		if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 		{
-			u8APML_Update_Time = 5;
+			u8APML_Update_Time = 2;
 		}
 
 		break;
