@@ -22,7 +22,7 @@
 #define ENVY_PTL_UMA				2	// G7JC
 #define Agusta_PTL_UMA				3	// G7KB
 
-#define Platform_Sel				3
+#define Platform_Sel				2
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
@@ -39,7 +39,7 @@
 
 //#define FORCE_BOARD		// For Pre-DB test
 
-#define SUPPORT_M1_EC				FALSE
+#define SUPPORT_M1_EC				TRUE
 
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
@@ -94,8 +94,9 @@
 #define SUPPORT_PSEUDO_G3			TRUE
 
 //------ Trekker check sku X and sku 7 -------
-//#define SUP_TREKKER_CHECK_X_7
-
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#define SUP_TREKKER_CHECK_X_7
+#endif
 #define SUP_CPU_BOARD_ID
 /****************************************************************************
  *

@@ -503,6 +503,23 @@ void OemFWInitialize(void)
 	}
 
 #endif	// RTVcore_FW_update
+#ifdef SUP_TREKKER_CHECK_X_7
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+
+	if (Read_Trekker_X())
+	{
+		if (u8Board_Id == PTL_H_DIS)
+		{
+			SET_MASK(u8SYS_MISC4, Trekker_G7JZ);
+		}
+		else
+		{
+			SET_MASK(u8SYS_MISC4, Trekker_G7JY);
+		}
+	}
+
+#endif
+#endif
 }
 
 /*
