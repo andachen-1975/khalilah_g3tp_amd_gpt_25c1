@@ -699,6 +699,7 @@
 	#define RTK_PD_Port2_TBT			FALSE
 	#define Support_PD_UPCtrl
 	#define SUPPORT_NOT_SW_PORT_POWER
+	#define SUP_BBR_DEBUG_FLAG
 
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
 	#define Prj_Unify_Palt				0x00		// LNL / PTL

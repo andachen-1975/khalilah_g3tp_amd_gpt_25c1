@@ -2586,6 +2586,9 @@ UINT8 S0_S5Variable(void)
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
 #endif
+#ifdef SUP_BBR_DEBUG_FLAG
+	CLEAR_MASK(RetimerFWUpdateStatus, TBT_StartCmdSet);
+#endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
 	 */

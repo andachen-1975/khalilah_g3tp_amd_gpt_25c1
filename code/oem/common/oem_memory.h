@@ -3149,6 +3149,9 @@ typedef struct _PD_INT_STS
 	#define TBT_updateCmdFail	BIT1
 	#define TBT_updateCmdDone	BIT2
 	#define TBT_updateBBR_Sta	BIT3		// send BBR start cmd success.
+	#ifdef SUP_BBR_DEBUG_FLAG
+		#define TBT_StartCmdSet		BIT4
+	#endif
 #else
 	/* Free 0x0C0F */
 #endif
