@@ -2512,6 +2512,7 @@ void PeciDynamicPL1Function(void)           // Time base is 1s
 	{
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 		PECI_WPL1_Buffer[PECI_ThermistorDPF_Buffer_Index] = u16PL1_HiLimit_Watt;
+		SetPL1PL2PL4_Buffer();
 #else
 		u8Thm_PL1_SPL_Change++;
 

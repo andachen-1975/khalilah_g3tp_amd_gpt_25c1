@@ -166,7 +166,7 @@ void init_get_board_hwid(void)
 UINT16 SetupHwVcLimit(void)
 {
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	return 0x00F2;	// 95
+	return 0x00B8;	// 105
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	return 0x013D;	// 85
 #else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
@@ -196,7 +196,7 @@ UINT16 SetupHwVcLimit(void)
 UINT16 SetupHwVcLimitFactory(void)
 {
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	return 0x00E2;	// 97
+	return 0x00B8;	// 105
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	return 0x00E2;	// 97
 #else //(PROJECT_PLATFORM == Agusta_PTL_UMA)

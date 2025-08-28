@@ -42,38 +42,53 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 //              Fan table 1
 //===========================================================================
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+const thermal ThermalTable1_Envy_Perf[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0, 109,   0,  99,  44,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  46,  42,  22,  19  }, // Level 1
+	{   0, 109,   0,  99,  48,  44,  25,  22  }, // Level 2
+	{   0, 109,   0,  99,  50,  46,  28,  25  }, // Level 3
+	{  67,  61,   0,  99,  52,  48,  30,  27  }, // Level 4
+	{  71,  65,   0,  99,  54,  50,  34,  29  }, // Level 5
+	{  75,  69,   0,  99,  56,  52,  37,  33  }, // Level 6
+	{  79,  73,   0,  99,  58,  54,  41,  36  }, // Level 7
+	{  83,  77,   0,  99,  60,  56,  46,  42  }, // Level 8
+	{  95,  81,   0,  99,  65,  58,  50,  45  }, // Level 9
+	{ 127,  90,   0,  99, 127,  63,  53,  50  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  53,  50  }, // Level 11
+};
 const thermal ThermalTable1_Envy[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  50,   0,   0,  99,  47,   0,  21,   0  }, // Level 0
-	{  52,  48,   0,  99,  49,  45,  21,  17  }, // Level 1
-	{  55,  50,   0,  99,  51,  47,  25,  21  }, // Level 2
-	{  58,  53,   0,  99,  53,  49,  28,  23  }, // Level 3
-	{  61,  56,   0,  99,  56,  51,  30,  25  }, // Level 4
-	{  65,  59,   0,  99,  59,  54,  33,  29  }, // Level 5
-	{  70,  63,   0,  99,  61,  57,  36,  32  }, // Level 6
-	{  80,  68,   0,  99,  66,  59,  41,  34  }, // Level 7
-	{ 127,  78,   0,  99, 127,  63,  46,  41  }, // Level 8
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 9
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 10
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 11
+	{   0, 109,   0,  99,  45,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  47,  43,  19,  18  }, // Level 1
+	{   0, 109,   0,  99,  49,  45,  22,  19  }, // Level 2
+	{   0, 109,   0,  99,  51,  47,  25,  22  }, // Level 3
+	{  70,  64,   0,  99,  53,  49,  28,  25  }, // Level 4
+	{  73,  68,   0,  99,  55,  51,  30,  27  }, // Level 5
+	{  76,  71,   0,  99,  57,  53,  34,  29  }, // Level 6
+	{  79,  74,   0,  99,  60,  55,  37,  33  }, // Level 7
+	{  95,  77,   0,  99,  65,  58,  41,  36  }, // Level 8
+	{ 127,  90,   0,  99, 127,  63,  46,  42  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 11
 };
-
 const thermal ThermalTable1_Envy_Power_Saving[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  50,   0,   0,  99,  47,   0,  21,   0  }, // Level 0
-	{  52,  48,   0,  99,  49,  45,  21,  17  }, // Level 1
-	{  55,  50,   0,  99,  51,  47,  25,  21  }, // Level 2
-	{  58,  53,   0,  99,  53,  49,  28,  23  }, // Level 3
-	{  60,  55,   0,  99,  55,  51,  30,  25  }, // Level 4
-	{  63,  58,   0,  99,  58,  53,  33,  29  }, // Level 5
-	{  66,  61,   0,  99,  60,  56,  36,  32  }, // Level 6
-	{  72,  64,   0,  99,  64,  58,  41,  34  }, // Level 7
-	{ 127,  70,   0,  99, 127,  62,  46,  41  }, // Level 8
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 9
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 10
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 11
+	{   0, 109,   0,  99,  45,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  47,  43,  19,  18  }, // Level 1
+	{   0, 109,   0,  99,  49,  45,  22,  19  }, // Level 2
+	{   0, 109,   0,  99,  51,  47,  25,  22  }, // Level 3
+	{  70,  64,   0,  99,  53,  49,  28,  25  }, // Level 4
+	{  73,  68,   0,  99,  55,  51,  30,  27  }, // Level 5
+	{  76,  71,   0,  99,  57,  53,  34,  29  }, // Level 6
+	{  79,  74,   0,  99,  60,  55,  37,  33  }, // Level 7
+	{  95,  77,   0,  99,  65,  58,  41,  36  }, // Level 8
+	{ 127,  90,   0,  99, 127,  63,  46,  42  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 11
 };
 const thermal ThermalTable1_FullSpeed[] =
 {
@@ -333,37 +348,53 @@ const thermal ThermalTable1_FullSpeed[] =
 //              Fan table 2
 //===========================================================================
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+const thermal ThermalTable2_Envy_Perf[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0, 109,   0,  99,  44,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  46,  42,  22,  19  }, // Level 1
+	{   0, 109,   0,  99,  48,  44,  25,  22  }, // Level 2
+	{   0, 109,   0,  99,  50,  46,  28,  25  }, // Level 3
+	{  57,  52,   0,  99,  52,  48,  30,  27  }, // Level 4
+	{  60,  55,   0,  99,  54,  50,  34,  29  }, // Level 5
+	{  63,  58,   0,  99,  56,  52,  37,  33  }, // Level 6
+	{  66,  61,   0,  99,  58,  54,  41,  36  }, // Level 7
+	{  69,  64,   0,  99,  61,  56,  46,  42  }, // Level 8
+	{  82,  67,   0,  99,  65,  59,  50,  45  }, // Level 9
+	{ 127,  80,   0,  99, 127,  63,  53,  50  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  53,  50  }, // Level 11
+};
 const thermal ThermalTable2_Envy[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  50,   0,   0,  99,  47,   0,  21,   0  }, // Level 0
-	{  53,  48,   0,  99,  49,  45,  21,  17  }, // Level 1
-	{  56,  51,   0,  99,  51,  47,  25,  21  }, // Level 2
-	{  59,  54,   0,  99,  53,  49,  28,  23  }, // Level 3
-	{  62,  57,   0,  99,  56,  51,  30,  25  }, // Level 4
-	{  65,  60,   0,  99,  59,  54,  33,  29  }, // Level 5
-	{  68,  63,   0,  99,  61,  57,  36,  32  }, // Level 6
-	{  80,  66,   0,  99,  65,  59,  41,  34  }, // Level 7
-	{ 127,  78,   0,  99, 127,  63,  46,  41  }, // Level 8
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 9
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 10
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 11
+	{   0, 109,   0,  99,  45,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  47,  43,  19,  18  }, // Level 1
+	{   0, 109,   0,  99,  49,  45,  22,  19  }, // Level 2
+	{   0, 109,   0,  99,  51,  47,  25,  22  }, // Level 3
+	{  57,  52,   0,  99,  53,  49,  28,  25  }, // Level 4
+	{  60,  55,   0,  99,  55,  51,  30,  27  }, // Level 5
+	{  63,  58,   0,  99,  57,  53,  34,  29  }, // Level 6
+	{  66,  61,   0,  99,  60,  55,  37,  33  }, // Level 7
+	{  82,  64,   0,  99,  65,  58,  41,  36  }, // Level 8
+	{ 127,  80,   0,  99, 127,  63,  46,  42  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 11
 };
 const thermal ThermalTable2_Envy_Power_Saving[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{  50,   0,   0,  99,  45,   0,  21,   0  }, // Level 0
-	{  53,  48,   0,  99,  47,  43,  21,  17  }, // Level 1
-	{  56,  51,   0,  99,  50,  45,  25,  21  }, // Level 2
-	{  59,  54,   0,  99,  53,  48,  28,  23  }, // Level 3
-	{  62,  57,   0,  99,  55,  51,  30,  25  }, // Level 4
-	{  65,  60,   0,  99,  58,  53,  33,  29  }, // Level 5
-	{  68,  63,   0,  99,  60,  56,  36,  32  }, // Level 6
-	{  75,  66,   0,  99,  64,  58,  41,  34  }, // Level 7
-	{ 127,  73,   0,  99, 127,  62,  46,  41  }, // Level 8
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 9
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 10
-	{ 127, 127,   0,  99, 127, 127,  46,  41  }, // Level 11
+	{   0, 109,   0,  99,  45,   0,  19,   0  }, // Level 0
+	{   0, 109,   0,  99,  47,  43,  19,  18  }, // Level 1
+	{   0, 109,   0,  99,  49,  45,  22,  19  }, // Level 2
+	{   0, 109,   0,  99,  51,  47,  25,  22  }, // Level 3
+	{  57,  52,   0,  99,  53,  49,  28,  25  }, // Level 4
+	{  60,  55,   0,  99,  55,  51,  30,  27  }, // Level 5
+	{  63,  58,   0,  99,  57,  53,  34,  29  }, // Level 6
+	{  66,  61,   0,  99,  60,  55,  37,  33  }, // Level 7
+	{  82,  64,   0,  99,  65,  58,  41,  36  }, // Level 8
+	{ 127,  80,   0,  99, 127,  63,  46,  42  }, // Level 9
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 10
+	{ 127, 127,   0,  99, 127, 127,  46,  42  }, // Level 11
 };
 const thermal ThermalTable2_FullSpeed[] =
 {
@@ -1176,7 +1207,7 @@ void InitThermalTable1(void)
 			u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 #endif
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS)||((PROJECT_PLATFORM == ENVY_PTL_UMA)))
 
 			if (u8THERMAL_MODE == performance_mode)
 			{
@@ -1204,61 +1235,6 @@ void InitThermalTable1(void)
 				}
 			}
 			else if (u8THERMAL_MODE == power_saving_mode)
-			{
-				while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
-				{
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy_Power_Saving[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy_Power_Saving[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_Envy_Power_Saving[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_Envy_Power_Saving[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_Envy_Power_Saving[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_Envy_Power_Saving[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_Envy_Power_Saving[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_Envy_Power_Saving[index].CFan2_Tar_RPM;
-					index++;
-				}
-			}
-			else //if (u8THERMAL_MODE == balance_mode)
-			{
-				while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
-				{
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_Envy[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_Envy[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_Envy[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_Envy[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_Envy[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_Envy[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_Envy[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_Envy[index].CFan2_Tar_RPM;
-					index++;
-				}
-			}
-
-			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
-			break;
-#elif (PROJECT_PLATFORM == ENVY_PTL_DIS)
-
-			if (u8THERMAL_MODE == power_saving_mode)
 			{
 				while (index<(sizeof(ThermalTable1_Envy)/sizeof(thermal)))
 				{
@@ -1577,7 +1553,33 @@ void InitThermalTable2(void)
 		{
 		default:
 #if(PROJECT_PLATFORM==ENVY_PTL_DIS)
-			if (u8THERMAL_MODE == power_saving_mode)
+			if (u8THERMAL_MODE == performance_mode)
+			{
+				while (index<(sizeof(ThermalTable2_Envy)/sizeof(thermal)))
+				{
+					*asthermalVarsTable02[index].Fan_On=ThermalTable2_Envy_Perf[index].CFan_On;
+					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_Envy_Perf[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_Envy_Perf[index].CFan_IR_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_Envy_Perf[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_Envy_Perf[index].CFan_NTC_On;
+						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_Envy_Perf[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_Envy_Perf[index].CFan1_Tar_RPM;
+					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_Envy_Perf[index].CFan2_Tar_RPM;
+					index++;
+				}
+
+			}
+			else if (u8THERMAL_MODE == power_saving_mode)
 			{
 				while (index<(sizeof(ThermalTable2_Envy)/sizeof(thermal)))
 				{
@@ -2944,13 +2946,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		CPUTemperature = u8CPU_Dbg_Temp;
 	}
 
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
-
 	if ((CPUTemperature >= (u8CPU_TjMax)) && (u8CPU_TjMax != 0))
-#else
-	if ((CPUTemperature >= (u8CPU_TjMax - 1)) && (u8CPU_TjMax != 0))
-#endif
-		//if ((CPUTemperature >= (u8CPU_TjMax - 2)) && (u8CPU_TjMax != 0))
 	{
 		u16CPU_Hot_Time++;
 
@@ -2963,11 +2959,7 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{
 			/*Set CPU temperature to Tj_max to notify system into S4*/
-#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
 			u8CPU_TEMP = (u8CPU_TjMax+1);
-#else
-			u8CPU_TEMP = u8CPU_TjMax;
-#endif
 			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
 			ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
 		}

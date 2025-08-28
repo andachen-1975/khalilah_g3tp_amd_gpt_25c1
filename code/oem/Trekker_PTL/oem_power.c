@@ -4782,7 +4782,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 						|| ((u16Thm_Lid_Shutdown_Cnt >= 3) && IS_MASK_SET(u8EVENT_STATUS, evt_lid)))
 				{
 					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
-					u8CPU_TEMP = u8CPU_TjMax;                  // Set CPU temperature to Tj_max to notify system into S4
+					u8CPU_TEMP = (u8CPU_TjMax+1);                 // Set CPU temperature to Tj_max to notify system into S4
 					u16Thm_Lid_Shutdown_Cnt=0;
 
 					if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
@@ -4848,7 +4848,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			if (u16Thm_Lid_Shutdown_Cnt >= 10)                    //Debounce time =1s *10 = 10 seconds
 			{
 				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
-				u8CPU_TEMP = u8CPU_TjMax;                 // Set CPU temperature to Tj_max to notify system into S4 in BIOSThrmFAMode mode.
+				u8CPU_TEMP = (u8CPU_TjMax+1);                 // Set CPU temperature to Tj_max to notify system into S4 in BIOSThrmFAMode mode.
 				u16Thm_Lid_Shutdown_Cnt=0;
 				RamDebug(0xF3);
 				//Thrm_CPU_OT_Shdn_ID = 0x04;
