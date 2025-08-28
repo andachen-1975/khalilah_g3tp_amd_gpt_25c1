@@ -89,7 +89,7 @@
 #define BQ25728_0x3E_Setting_2S2P	0x3C00
 #define REG3E_MSV_MASK				0x3F00
 
-#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_4S1P
+#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P
 /*
 * BQ25728 REG 0x14 Charge Current
 */
