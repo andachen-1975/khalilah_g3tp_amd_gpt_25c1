@@ -1,5 +1,5 @@
 /*
- * TITLE: OEM_PMIC_UPDATE.C - cpu power ic control routine
+ * TITLE: OEM_PMIC_UPDATE.C - charger ic control routine
  *
  * Copyright (c) 2023- , Quanta Computer Inc. All Rights Reserved.
  *
@@ -139,7 +139,7 @@ UINT8 RT_Write_PageData(void)
 UINT8 RT_Set_Page(UINT8 PageNo)
 {
 	UINT8 u8Retry = 0;
-	I2C_WR_BUFFER[0] = RT3674_NVM_PAGE_REG;	/* Command Code */
+	I2C_WR_BUFFER[0] = RT_NVM_PAGE_REG;	/* Command Code */
 	I2C_WR_BUFFER[1] = PageNo;
 
 	do
@@ -256,7 +256,7 @@ UINT8 RT_Read_Reg(UINT8 Cmd, UINT8 *Data, UINT8 ByteCount)
  * @brief Retrieves and verifies the product ID from the RT3674 PMIC.
  *
  * This function reads the product ID register of the RT3674 PMIC and compares
- * it against the expected product ID (RT3674_PRODUCT_ID). If the read operation is
+ * it against the expected product ID (RT_PRODUCT_ID). If the read operation is
  * successful and the product ID matches, the function returns TRUE. Otherwise,
  * it returns FALSE.
  *
@@ -264,9 +264,9 @@ UINT8 RT_Read_Reg(UINT8 Cmd, UINT8 *Data, UINT8 ByteCount)
  */
 UINT8 RT_GET_PROC_ID(void)
 {
-	if (RT_Read_Reg(RT3674_PRODUCT_ID_REG, &u8RT_PRODUCT_ID, 1) == TRUE)
+	if (RT_Read_Reg(RT_PRODUCT_ID_REG, &u8RT_PRODUCT_ID, 1) == TRUE)
 	{
-		if (u8RT_PRODUCT_ID == RT3674_PRODUCT_ID)
+		if (u8RT_PRODUCT_ID == RT_PRODUCT_ID)
 		{
 			return TRUE;
 		}
@@ -284,7 +284,7 @@ UINT8 RT_GET_PROC_ID(void)
  *
  * @return TRUE if all commands are successfully verified and match the expected data; FALSE otherwise.
  */
-UINT8 RT_GET_NVM_Status(void)
+UINT8 RT_Check_NVM_Status(void)
 {
 	ulong_32 p_start_addr = RICHTEK_BIN_ADDRESS+ sizeof(richtek_header);
 	const unsigned char *edata = (const unsigned char *)(p_start_addr);
@@ -302,7 +302,7 @@ UINT8 RT_GET_NVM_Status(void)
 			   (unsigned char*)&edata[i+2],
 			   len);
 
-		if (I2C_WR_BUFFER[0] == RT3674_NVM_PAGE_REG)
+		if (I2C_WR_BUFFER[0] == RT_NVM_PAGE_REG)
 		{
 			/* set page command */
 			if (I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 2, I2C_WR_BUFFER, 0, 0))
@@ -368,34 +368,35 @@ UINT8 RT_GET_NVM_Status(void)
  * @return TRUE if the firmware version matches the expected values and all I2C reads succeed,
  *         FALSE otherwise.
  */
-UINT8 RT_GET_FW_Version(void)
+UINT8 RT_Check_FW_Version(void)
 {
-	//	RT_Set_Page(RT3674_PAGE02);
 	// 0xEF - FW_VERSION
-	//	if (RT_Read_Reg(RT3674_FW_VERSION_LSB_REG, &u8RT_FW_VERSION, 1))
-	//	{
-	//		if (u8RT_FW_VERSION != RT3674_FW_VERSION_LSB)
-	//		{
-	//			return FALSE;
-	//		}
-	//	}
-	//	else
-	//	{
-	//		u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_I2C_Fail_3;
-	//		return FALSE;
-	//	}
-	//	if (RT_Read_Reg(RT3674_FW_VERSION_MSB_REG, &u8RT_FW_VERSION_MSB, 1))
-	//	{
-	//		if (u8RT_FW_VERSION_MSB != RT3674_FW_VERSION_MSB)
-	//		{
-	//			return FALSE;
-	//		}
-	//	}
-	//	else
-	//	{
-	//		u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_I2C_Fail_3;
-	//		return FALSE;
-	//	}
+	if (RT_Read_Reg(RT_FW_VERSION_LSB_REG, &u8RT_FW_VERSION, 1))
+	{
+		if (u8RT_FW_VERSION != RT_FW_VERSION_LSB)
+		{
+			return FALSE;
+		}
+	}
+	else
+	{
+		u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_I2C_Fail_3;
+		return FALSE;
+	}
+
+	if (RT_Read_Reg(RT_FW_VERSION_MSB_REG, &u8RT_FW_VERSION_MSB, 1))
+	{
+		if (u8RT_FW_VERSION_MSB != RT_FW_VERSION_MSB)
+		{
+			return FALSE;
+		}
+	}
+	else
+	{
+		u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_I2C_Fail_3;
+		return FALSE;
+	}
+
 	return TRUE;
 }
 
@@ -408,11 +409,11 @@ UINT8 RT_GET_FW_Version(void)
  *
  * @return TRUE if the CRC1 value matches the expected value, FALSE otherwise.
  */
-UINT8 RT_GET_CRC1_CRC2(void)
+UINT8 RT_Check_CRC1_CRC2(void)
 {
-	if (RT_Read_Reg(RT3674_NVM_CRC1_REG, &u8RT_CRC1, 1))
+	if (RT_Read_Reg(RT_NVM_CRC1_REG, &u8RT_CRC1, 1))
 	{
-		if (u8RT_CRC1 == RT3674_CRC1_VALUE) // Compare to expected CRC value
+		if (u8RT_CRC1 == RT_CRC1_VALUE) // Compare to expected CRC value
 		{
 			return TRUE;
 		}
@@ -430,13 +431,13 @@ UINT8 RT_GET_CRC1_CRC2(void)
  *
  * @return TRUE if all unlock steps succeed and the NVM is unlocked; FALSE otherwise.
  */
-UINT8 RT_SET_Unlock_NVM(void)
+UINT8 RT_Unlock_NVM(void)
 {
-	if (RT_Write_Reg(RT3674_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT3674_NVM_Unlock_1 & 0xFF), 0))
+	if (RT_Write_Reg(RT_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT_NVM_Unlock_1 & 0xFF), 0))
 	{
-		if (RT_Write_Reg(RT3674_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT3674_NVM_Unlock_2 & 0xFF), 0))
+		if (RT_Write_Reg(RT_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT_NVM_Unlock_2 & 0xFF), 0))
 		{
-			if (RT_Write_Reg(RT3674_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT3674_NVM_Unlock_3 & 0xFF), 0))
+			if (RT_Write_Reg(RT_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT_NVM_Unlock_3 & 0xFF), 0))
 			{
 				return TRUE;
 			}
@@ -474,12 +475,6 @@ UINT8 RT_SET_Unlock_NVM(void)
  */
 UINT8 RT3674_Update_Function(void)
 {
-	//	if (!(IS_MASK_SET(RTVCode_MISC1, REVCore_Update_Start|REVCore_Update_Force| REVCore_CheckVer))
-	//			|| (u8BAT1_RSOC_L > HP_Low_battery_level)
-	//			|| SystemNotS5)
-	//	{
-	//		return 0;
-	//	}
 	//if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
 		if (!check_rt_romdata_exist())
@@ -487,30 +482,27 @@ UINT8 RT3674_Update_Function(void)
 			return TRUE;
 		}
 
-		u8RT_VR_Update_Step = RT_Check_PR_Id;
+		u8RT_VR_Update_Step = RT_Get_PR_Id;
 		SET_MASK(u8RTM_EVENT, stop_smbus);	/* Avoid SMbus cmd overlap */
 		RTK_VR_FW_ON();						/* Need RTK_VR_FW turn to high to perform update FW */
-		u16ReUpdate_count = 0;
 
 		while (u8RT_VR_Update_Step != RT_Update_Done)
 		{
 			switch (u8RT_VR_Update_Step)
 			{
-			case RT_Check_PR_Id :
+			case RT_Get_PR_Id :
 
 				/* STEP 4 :  read production id */
 				if (RT_GET_PROC_ID())
 				{
-					u8RT_VR_Update_Step = RT_Check_CRC1_CRC2;
+					u8RT_VR_Update_Step = RT_Get_CRC1_CRC2;
 				}
 				else
 				{
-					DelayXms(1);
-
 					if (RT_GET_PROC_ID())
 					{
 						/* STEP 5 : retry to read production id */
-						u8RT_VR_Update_Step = RT_Check_CRC1_CRC2;
+						u8RT_VR_Update_Step = RT_Get_CRC1_CRC2;
 					}
 					else
 					{
@@ -521,20 +513,20 @@ UINT8 RT3674_Update_Function(void)
 
 				break;
 
-			case RT_Check_CRC1_CRC2:
+			case RT_Get_CRC1_CRC2:
 
 				/* STEP 6 : check CRC */
-				if (RT_GET_CRC1_CRC2())
+				if (RT_Check_CRC1_CRC2())
 				{
-					u8RT_VR_Update_Step = RT_Unlock_NVM;
+					u8RT_VR_Update_Step = RT_Get_FW_Version;
 				}
 				else
 				{
 					DelayXms(1);
 
-					if (RT_GET_CRC1_CRC2())
+					if (RT_Check_CRC1_CRC2())
 					{
-						u8RT_VR_Update_Step = RT_Unlock_NVM;
+						u8RT_VR_Update_Step = RT_Get_FW_Version;
 					}
 					else
 					{
@@ -545,10 +537,42 @@ UINT8 RT3674_Update_Function(void)
 
 				break;
 
-			case RT_Unlock_NVM:
+			case RT_Get_FW_Version:
+				/* Add read FW version */
+				RT_Set_Page(RT_PAGE02);
+
+				if (RT_Check_FW_Version())
+				{
+					u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+				}
+				else
+				{
+					u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+					//u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP5;
+				}
+
+				break;
+
+			case RT_Get_NVM_Status:
+				// SETP 3
+				u8RT_VR_Fail_Status = 0;
+
+				if (RT_Check_NVM_Status())
+				{
+					u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+				}
+				else
+				{
+					u8RT_VR_Update_Step = RT_Update_Done;
+					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP3;
+				}
+
+				break;
+
+			case RT_Set_Unlock_NVM:
 
 				/* STEP 7 : NVM Unlock mode */
-				if (RT_SET_Unlock_NVM())
+				if (RT_Unlock_NVM())
 				{
 					u8RT_VR_Update_Step = RT_Write_Data;
 				}
@@ -576,18 +600,17 @@ UINT8 RT3674_Update_Function(void)
 				break;
 
 			case RT_Store_NVM:
-				/* STEP 17 : Store register data to NVM */
-				I2C_WR_BUFFER[0] = RT3674_NVM_Store_REG;
-				I2C_WR_BUFFER[1] = RT3674_NVM_Store;
+				/* STEP 17 : NVM Store register data */
+				I2C_WR_BUFFER[0] = RT_NVM_Store_REG;
+				I2C_WR_BUFFER[1] = RT_NVM_Store;
 
 				if (I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 2, I2C_WR_BUFFER, 0, 0))
 				{
-					/* STEP 18 : delay 400ms */
+					// STEP 10
 					DelayXms(200);
 					DelayXms(250);
-					/* STEP 18.1 : write data to check restore from NVM */
-					I2C_WR_BUFFER[0] = RT3674_NVM_Check_ReStore_REG;
-					I2C_WR_BUFFER[1] = RT3674_NVM_Check_ReStore;
+					I2C_WR_BUFFER[0] = RT_NVM_Check_ReStore_REG;
+					I2C_WR_BUFFER[1] = RT_NVM_Check_ReStore;
 
 					if (I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 2, I2C_WR_BUFFER, 0, 0))
 					{
@@ -602,44 +625,37 @@ UINT8 RT3674_Update_Function(void)
 				break;
 
 			case RT_ReStore_NVM:
-				/* STEP 19 : Restore from NVM to register */
-				I2C_WR_BUFFER[0] = RT3674_NVM_Store_REG;
-				I2C_WR_BUFFER[1] = RT3674_NVM_ReStore;
+				/* STEP 19 : NVM Restore mode */
+				I2C_WR_BUFFER[0] = RT_NVM_Store_REG;
+				I2C_WR_BUFFER[1] = RT_NVM_ReStore;
 
 				if (I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 2, I2C_WR_BUFFER, 0, 0))
 				{
 					DelayXms(1);
-					/* STEP 21 : check CRC fault */
-					I2C_WR_BUFFER[0] = RT3674_NVM_STATUS_REG;
+					/* STEP 21 : check status */
+					I2C_WR_BUFFER[0] = RT_NVM_STATUS_REG;
 
 					if (I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 1, I2C_WR_BUFFER, 1, I2C_RD_BUFFER))
 					{
 						u8RT_NVM_STATUS = I2C_RD_BUFFER[0];
 
-						if (I2C_RD_BUFFER[0] == RT3674_NVM_ReStore_Value)
+						if (I2C_RD_BUFFER[0] == RT_NVM_ReStore_Value)
 						{
 							/* STEP 23 : Read validation */
-							if (RT_GET_NVM_Status())
+							if (RT_Check_NVM_Status())
 							{
-								u8RT_VR_Update_Step = RT_Feature;
+								u8RT_VR_Update_Step = RT_Get_FW_Version_af;
 							}
 							else
 							{
 								if (IS_MASK_CLEAR(u8RT_NVM_STATUS, BIT0+BIT1+BIT2))
 								{
-									u8RT_VR_Update_Step = RT_Unlock_NVM;
+									u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
 								}
 								else
 								{
-									if (++u16ReUpdate_count > 3)
-									{
-										u8RT_VR_Fail_Status = Err_STEP14;
-										u8RT_VR_Update_Step = RT_Update_Done;
-									}
-									else
-									{
-										u8RT_VR_Update_Step = RT_Write_Data;
-									}
+									u8RT_VR_Update_Step = RT_Update_Done;
+									u8RT_VR_Fail_Status = Err_STEP14;
 								}
 							}
 						}
@@ -652,19 +668,64 @@ UINT8 RT3674_Update_Function(void)
 
 				break;
 
-			case RT_Feature:
-				/* STEP 24 : Change function page 6 */
-				I2C_WR_BUFFER[0] = RT3674_NVM_Feature_REG;
-				I2C_WR_BUFFER[1] = RT3674_NVM_Feature_Value;
-				I2CCompatibleWrite2Read(RTVcore_SMBusCh, RTVcore3674_Addr, 2, I2C_WR_BUFFER, 0, 0);
-				DelayXms(5);
-				u8RT_VR_Update_Step = RT_Unlock_NVM;
+			case RT_Get_FW_Version_af:
+				/* Add read FW version */
+				RT_Set_Page(RT_PAGE02);
+
+				if (RT_Check_FW_Version())
+				{
+					u8RT_VR_Update_Step = RT_Get_CRC_CRC2_af;
+					u8RT_NVM_ErrorCNT = 0;
+				}
+				else
+				{
+					u8RT_NVM_ErrorCNT++;
+
+					if (u8RT_NVM_ErrorCNT < 4)
+					{
+						u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+					}
+					else
+					{
+						u8RT_NVM_ErrorCNT = 0;
+						u8EC_Auto_Power_On = 1;
+						Oem_TriggerS0S5(SC_RT_VCore_WA, TurnOffRVCC);
+					}
+
+					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP15;
+				}
+
 				break;
+
+			case RT_Get_CRC_CRC2_af:
+
+				/* add to read CRC */
+				if (RT_Check_CRC1_CRC2())
+				{
+					u8RT_VR_Update_Step = RT_Lock_NVM;
+				}
+				else
+				{
+					u8RT_NVM_ErrorCNT++;
+
+					if (u8RT_NVM_ErrorCNT < 4)
+					{
+						u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+					}
+					else
+					{
+						u8RT_NVM_ErrorCNT = 0;
+						u8EC_Auto_Power_On = 1;
+						Oem_TriggerS0S5(SC_RT_VCore_WA, TurnOffRVCC);
+					}
+
+					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP16;
+				}
 
 			case RT_Lock_NVM:
 
 				/* STEP 25 : NVM Unlock */
-				if (RT_Write_Reg(RT3674_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT3674_NVM_Lock & 0xFF), 0))
+				if (RT_Write_Reg(RT_NVM_Lock_Unlock_REG, RT_BYTE, (UINT8)(RT_NVM_Lock & 0xFF), 0))
 				{
 					u8RT_VR_Update_Step = RT_Update_Done;
 				}
@@ -677,11 +738,6 @@ UINT8 RT3674_Update_Function(void)
 				break;
 
 			case RT_Update_Done:
-				if (u8RT_VR_Fail_Status == 0)
-				{
-					CLEAR_MASK(RTVCode_MISC1,REVCore_Update_Start);
-				}
-
 				break;
 			}
 		}

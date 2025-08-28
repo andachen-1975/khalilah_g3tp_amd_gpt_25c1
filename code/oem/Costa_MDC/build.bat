@@ -99,8 +99,8 @@ del /q iteec.adx
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
 :: add for richtek update.bin , need mapping to ld file
-copy .\rom\richtek\RT3674AJ_AG_011_93B9A2FC.bin RTQ1.bin
-fu /OW temp.bin RTQ1.bin temp.bin 0x3D000
+copy .\rom\richtek\RTQ.bin RTQ.bin
+fu /OW temp.bin RTQ.bin temp.bin 0x3D000
 
 
 :: add for tifu , need mapping to ld file

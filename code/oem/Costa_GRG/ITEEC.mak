@@ -169,7 +169,6 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pmic_rt3700.o\
 	$(OBJ_PATH)/oem_pmic_rt3645.o\
 	$(OBJ_PATH)/oem_pmic_rt3674.o\
-	$(OBJ_PATH)/oem_pmic_rt3676.o\
 	$(OBJ_PATH)/oem_anx74xx.o\
 	$(OBJ_PATH)/oem_anx7494.o\
 	$(OBJ_PATH)/oem_pmic_hal.o\

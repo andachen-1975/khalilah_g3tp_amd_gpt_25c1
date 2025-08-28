@@ -100,7 +100,6 @@
 #include "oem_pmic_rt3700.h"
 #include "oem_pmic_rt3645.h"
 #include "oem_pmic_rt3674.h"
-#include "oem_pmic_rt3676.h"
 #include "oem_pmic_upi.h"
 #include "oem_anx74xx.h"
 #include "oem_anx7494.h"
