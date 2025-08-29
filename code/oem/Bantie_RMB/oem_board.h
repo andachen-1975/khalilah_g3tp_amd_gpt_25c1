@@ -76,8 +76,8 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
-#define TLOCAL_PROCHOT_ON_15W_16Inch		73
-#define TLOCAL_PROCHOT_OFF_15W_16Inch		69
+#define TLOCAL_PROCHOT_ON_15W_16Inch		76
+#define TLOCAL_PROCHOT_OFF_15W_16Inch		71
 #define TLOCAL_PROCHOT_ON_15W_17Inch		70
 #define TLOCAL_PROCHOT_OFF_15W_17Inch		67
 #define TLOCAL_PROCHOT_ON_45W				78
