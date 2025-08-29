@@ -2138,7 +2138,11 @@ const UINT8 ss2_B8[] =  // F12
 const UINT8 ss2_B9[] =  // Shift
 {
 	0x89,   // Normal (Shift)
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	0xC3,   // Fn (PRT SCR)
+#else
 	0x89,   // Fn (Shift)
+#endif
 };
 
 const UINT8 ss2_BA[] =
@@ -2235,13 +2239,21 @@ const UINT8 ss2_C7[] =
 const UINT8 ss2_C8[] =
 {
 	0x9A,	// Left arrow
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	0x94,	// Home (Fn)
+#else
 	0x9A,	// Left arrow
+#endif
 };
 
 const UINT8 ss2_C9[] =
 {
 	0x9B,	// Right arrow
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	0x95,	// END (Fn)
+#else
 	0x9B,	// Right arrow
+#endif
 };
 
 const UINT8 ss2_CA[] =
@@ -2258,8 +2270,13 @@ const UINT8 ss2_CB[] =
 
 const UINT8 ss2_CC[] =
 {
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	0xC0,	// Del
+	0xC2,	// Insert
+#else
 	0xC3,	// Print Scr
 	0xC3,	// Print Scr
+#endif
 };
 
 const UINT8 ss2_CD[] =

@@ -65,8 +65,11 @@
 * Function Select/Define/Setting Table
 */
 #define CHARGER_NVDC_SUPPORT		FALSE//TRUE
-#define VOLT_WUCHG 				    VOLT_WUCHG_4S	// HH04XL
-
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	#define VOLT_WUCHG 				    VOLT_WUCHG_2S	// CI04XL
+#else
+	#define VOLT_WUCHG 				    VOLT_WUCHG_4S	// HH04XL
+#endif
 /*
 * Charger register Table
 */
@@ -329,7 +332,11 @@
 #define CURR_CHG_256        	SBC_ChargeCurrent(256)
 #define CURR_CHG_384     		SBC_ChargeCurrent(384)
 
-#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
+#if(PROJECT_PLATFORM==Agusta_PTL_UMA)
+	#define CURR_MAXCHG         	SBC_ChargeCurrent(8810)	// CI04XL
+#else
+	#define CURR_MAXCHG         	SBC_ChargeCurrent(4450)	// HH04XL
+#endif
 
 #if (BAT_CHARGER_SUPPORT)
 	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
