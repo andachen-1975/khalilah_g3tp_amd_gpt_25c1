@@ -3134,6 +3134,7 @@ void CheckCPUTjmaxID(void)		// [CHECKED]
 		u8CPU_TjMax = CPU_Tjmax_100W;
 		break;
 	}
+
 #endif
 }
 

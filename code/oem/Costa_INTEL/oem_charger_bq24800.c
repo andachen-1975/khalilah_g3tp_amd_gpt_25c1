@@ -503,6 +503,9 @@ UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
  */
 void InitCharger(void)
 {
+#if (SUPPORT_M1_EC)
+	UINT8 i = 0;
+#endif
 	/*
 	 * Configuration Charge Option
 	 */
@@ -531,6 +534,27 @@ void InitCharger(void)
 	 */
 	u16SBC_DISCHG_I = BQ24800_0x39_Setting;
 	write_bat_charger(SBC_C_DC_I, &u16SBC_DISCHG_I);
+	/*
+	 * Configuration Input Current
+	 */
+	u16SBC_Input_Current = BQ24800_0x3F_Setting_Init;
+	write_bat_charger(SBC_C_INPUT_CURR, &u16SBC_Input_Current);
+#if (SUPPORT_M1_EC)
+
+	if (!Read_BAT1_In())		/* Set charge voltage and current if connect battery */
+	{
+		u16SBC_Charge_Current = CURR_WUCHG;
+		write_bat_charger(SBC_C_CHG_I, &u16SBC_Charge_Current);
+		u16SBC_Charge_Voltage = VOLT_WUCHG;
+		write_bat_charger(SBC_C_CHG_V, &u16SBC_Charge_Voltage);
+	}
+
+	for (i = 0; i < 16; i++)
+	{
+		DelayXms(250);
+	}
+
+#endif
 }
 
 /**

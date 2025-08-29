@@ -48,7 +48,7 @@
 	* Function Select/Define/Setting Table
 	*/
 	#define CHARGER_NVDC_SUPPORT		FALSE//TRUE
-	#define VOLT_WUCHG 				    VOLT_WUCHG_3S
+	#define VOLT_WUCHG 				    VOLT_WUCHG_2S
 
 	/*
 	* Charger register Table
