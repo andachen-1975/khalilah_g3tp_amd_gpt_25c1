@@ -3107,6 +3107,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
  */
 void CheckCPUTjmaxID(void)		// [CHECKED]
 {
+#if 0	/* Fixed Intel TWL CPU Tjmax incorrect issue (105->100) */
 	UINT8 CPUTjmaxID;
 	CPUTjmaxID = u8SYS_MISC5 >> 1;
 	CPUTjmaxID &= 0x03;
@@ -3133,6 +3134,7 @@ void CheckCPUTjmaxID(void)		// [CHECKED]
 		u8CPU_TjMax = CPU_Tjmax_100W;
 		break;
 	}
+#endif
 }
 
 #if (PECI_RD_CPU_TEMP)
