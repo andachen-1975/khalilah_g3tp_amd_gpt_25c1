@@ -439,8 +439,55 @@ UINT8 PD_HPALT_Check_rdMSG(UINT8 *MSG, UINT8 bSize)
 {
 	UINT8 bIsMSGValid = 1;
 	UINT8 bIndex;
+	// Byte 0 B0:B4 = command
+	//					0 = Reserved, Shall Not be used
+	//					1 = Discover Identity
+	//					2 = Discover SVIDs
+	//					3 = Discover Modes
+	//					4 = Enter Mode
+	//					5 = Exit Mode
+	//					6 = Attention
+	//					7-15 = Reserved, shall not be used
+	//					16 = Set_config
+	//					17 = Get_config
+	//					18 = Set_vwire
+	//					19 = Get_vwire
+	//					20 = Set_data
+	//					21 = Get_data
+	// Byte 0 B6:B7 = 	Command Type
+	//					00b = Initiator
+	//					01b = Responder ACK
+	//					10b = Responder NAK
+	//					11b = Responder BUSY
+	bIndex = 0;
 
-	for (bIndex = 0; bIndex < bSize; bIndex++)
+	if (PD_I2C_Read_Buffer[bIndex + 1] != *(MSG + bIndex))
+	{
+		return 0;
+	}
+
+	// Byte 1 B10 : 8
+	//	For the Attention Command in the HP Alt Mode:
+	//	000b = Reserved
+	//	001b = Vwire_Attn
+	//	010b = Config_Attn
+	//	011b = Data_Attn
+	//	100b  V 111b = Reserved
+	// Byte 1 B12..11
+	//	Reserved  Shall be set to 0 and shall be ignored
+	// Byte 1 B14..13
+	//	Structured VDM Version  Version Number of the Structured VDM (not this specification Version):
+	//	Version 1.0 = 0
+	// Byte 1 B15  VDM Type  1 = Structured VDM
+	// BIT11 to BIT14 ignore
+	bIndex = 1;
+
+	if ((PD_I2C_Read_Buffer[bIndex + 1] & 0x87) != *(MSG + bIndex))
+	{
+		return 0;
+	}
+
+	for (bIndex = 2; bIndex < bSize; bIndex++)
 	{
 		if (PD_I2C_Read_Buffer[bIndex + 1] != *(MSG + bIndex))
 		{

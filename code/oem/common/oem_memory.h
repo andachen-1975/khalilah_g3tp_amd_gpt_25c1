@@ -3863,7 +3863,7 @@ typedef struct _Wakeup_Reason
 #define HPALT_SEND_MSG_to_HOOK      0x0D
 #define HPALT_DISCONNECTED          0x0E
 #define HPALT_NOTREADY              0x0F
-#define HPALT_WaitStateTime			10	// Timebase : 100ms
+#define HPALT_WaitStateTime			15	// Timebase : 100ms
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //--- PDx_HP_HOOK_STATE definitions [BEGIN]
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/

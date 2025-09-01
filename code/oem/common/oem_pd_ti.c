@@ -2802,6 +2802,7 @@ void Hook_SMBPdGetIntEvtOk(UINT8 PortN)
 		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeExited = 1;
 		// HP ALT Mode device is deattached
 		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.UserVIDAltModeEntered = 0;
+		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 0;
 		asHPALTDataS[PortN].PD_HP_ALT_STATUS.field.HPALTMode = 0;
 	}
 
