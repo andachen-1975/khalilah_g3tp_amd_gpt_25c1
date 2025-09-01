@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "name": "hanna_26C1",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "forcedInclude": [
+        "${workspaceFolder}/code/chip/chip_type.h",
+        "${workspaceFolder}/code/oem/hanna_26C1/oem_project.h",
+        "${workspaceFolder}/code/oem/hanna_26C1/oem_gpio.h"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/**"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "defines": [],
+      "intelliSenseMode": "windows-msvc-x64"
+    }
+  ],
+  "version": 4
+}
