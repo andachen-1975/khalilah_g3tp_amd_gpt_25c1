@@ -71,7 +71,7 @@ typedef enum
 #define K_FAN1_MAX_SPEED				48
 #define K_FAN2_MAX_SPEED				51
 
-#define K_FAN1_MAX_SPEED_PTL_15W		47
+#define K_FAN1_MAX_SPEED_PTL_15W		43
 #define K_FAN2_MAX_SPEED_PTL_15W		0
 
 #define K_FAN1_MAX_SPEED_RPL_15W_16Inch	44

@@ -21,8 +21,8 @@
 #define OB3_RPL						0x13
 #define OB3_TWL						0x14
 
-//#define PROJECT_PLATFORM			OB3_PTL
-#define PROJECT_PLATFORM			OB3_RPL
+#define PROJECT_PLATFORM			OB3_PTL
+//#define PROJECT_PLATFORM			OB3_RPL
 //#define PROJECT_PLATFORM			OB3_TWL
 
 #define AMD_PLATFORM        		0
