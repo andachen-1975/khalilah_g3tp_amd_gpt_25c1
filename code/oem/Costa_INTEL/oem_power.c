@@ -4619,25 +4619,20 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-#if 0
-
-	/* TM6 Fan Override */
-	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
-	{
-		SET_MASK(u8SYS_MISC6, fan_override);
-	}
-	else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
-	{
-		CLEAR_MASK(u8SYS_MISC6, fan_override);
-	}
-
-#endif
-
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
 			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
 			&& (Check_HDMI_IN() == 0)
 	   )
 	{
+		if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
+		{
+			SET_MASK(u8SYS_MISC6, fan_override);
+		}
+		else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
+		{
+			CLEAR_MASK(u8SYS_MISC6, fan_override);
+		}
+
 		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
@@ -4678,12 +4673,15 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 	else
 	{
+		CLEAR_MASK(u8SYS_MISC6, fan_override);
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
+#if 0
 			&& (((u8THERMAL_MODE & 0x0F) != performance_mode) && ((u8THERMAL_MODE & 0x0F) != extreme_mode))
+#endif
 	   )
 	{
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)

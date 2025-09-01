@@ -74,7 +74,7 @@ typedef enum
 #define K_FAN1_MAX_SPEED_PTL_15W		47
 #define K_FAN2_MAX_SPEED_PTL_15W		0
 
-#define K_FAN1_MAX_SPEED_RPL_15W_16Inch	47
+#define K_FAN1_MAX_SPEED_RPL_15W_16Inch	44
 #define K_FAN2_MAX_SPEED_RPL_15W_16Inch	0
 #define K_FAN1_MAX_SPEED_RPL_15W_17Inch	43
 #define K_FAN2_MAX_SPEED_RPL_15W_17Inch	0
@@ -82,39 +82,40 @@ typedef enum
 #define K_FAN1_MAX_SPEED_RPL_45W		48
 #define K_FAN2_MAX_SPEED_RPL_45W		52
 
-#define K_FAN1_MAX_SPEED_TWL_9W_16Inch	47
+#define K_FAN1_MAX_SPEED_TWL_9W_16Inch	44
 #define K_FAN2_MAX_SPEED_TWL_9W_16Inch	0
+#define K_FAN1_MAX_SPEED_TWL_15W_16Inch	44
+#define K_FAN2_MAX_SPEED_TWL_15W_16Inch	0
+
 #define K_FAN1_MAX_SPEED_TWL_9W_17Inch	43
 #define K_FAN2_MAX_SPEED_TWL_9W_17Inch	0
-#define K_FAN1_MAX_SPEED_TWL_15W_16Inch	47
-#define K_FAN2_MAX_SPEED_TWL_15W_16Inch	0
 #define K_FAN1_MAX_SPEED_TWL_15W_17Inch	43
 #define K_FAN2_MAX_SPEED_TWL_15W_17Inch	0
 
 /*
  * TM6 Fan Override
  */
-#define K_FAN1_OVERRIDE_SPEED	48
-#define K_FAN2_OVERRIDE_SPEED	51
-#define T_FAN_OVERRIDE_ON_TEMP	82
-#define T_FAN_OVERRIDE_OFF_TEMP	77
+#define K_FAN1_OVERRIDE_SPEED			48
+#define K_FAN2_OVERRIDE_SPEED			51
+#define T_FAN_OVERRIDE_ON_TEMP			71
+#define T_FAN_OVERRIDE_OFF_TEMP			66
 
 /* SVTP test define
  * performance mode : 46 DB
  * balance mode : 40 DB
  */
-#define K_FAN1_BIOS_FLASH_SPEED	42
-#define K_FAN2_BIOS_FLASH_SPEED	44
+#define K_FAN1_BIOS_FLASH_SPEED			42
+#define K_FAN2_BIOS_FLASH_SPEED			44
 
 /*
  * CPU setting
  */
-#define CpuTooHotTimer_LID  	300     /* debounce 300sec (time base is 1sec) */
-#define CPUTooHotTimer_HOT  	10      /* debounce 10sec (time base is 1sec) */
-#define CpuTooHotOffset     	10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
-#define SysTooHot           	104     /* Local temperature too hot ( because doesn't enable) */
-#define SysTooHotTimer     		40      /* debounce 40sec (time base is 1sec) */
-#define SkipCPUTempCnt      	5
+#define CpuTooHotTimer_LID  			300     /* debounce 300sec (time base is 1sec) */
+#define CPUTooHotTimer_HOT  			10      /* debounce 10sec (time base is 1sec) */
+#define CpuTooHotOffset     			10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
+#define SysTooHot           			104     /* Local temperature too hot ( because doesn't enable) */
+#define SysTooHotTimer     				40      /* debounce 40sec (time base is 1sec) */
+#define SkipCPUTempCnt      			5
 
 /*
  * Local Temperature setting
@@ -129,20 +130,21 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_PTL_15W			0
 #define TLOCAL_PROCHOT_OFF_PTL_15W			0
 
-#define TLOCAL_PROCHOT_ON_RPL_15W_16Inch	0
-#define TLOCAL_PROCHOT_OFF_RPL_15W_16Inch	0
+#define TLOCAL_PROCHOT_ON_RPL_15W_16Inch	74
+#define TLOCAL_PROCHOT_OFF_RPL_15W_16Inch	69
 #define TLOCAL_PROCHOT_ON_RPL_15W_17Inch	0
 #define TLOCAL_PROCHOT_OFF_RPL_15W_17Inch	0
 
 #define TLOCAL_PROCHOT_ON_RPL_45W			0
 #define TLOCAL_PROCHOT_OFF_RPL_45W			0
 
-#define TLOCAL_PROCHOT_ON_TWL_9W_16Inch		0
-#define TLOCAL_PROCHOT_OFF_TWL_9W_16Inch	0
+#define TLOCAL_PROCHOT_ON_TWL_9W_16Inch		74
+#define TLOCAL_PROCHOT_OFF_TWL_9W_16Inch	69
+#define TLOCAL_PROCHOT_ON_TWL_15W_16Inch	74
+#define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	69
+
 #define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		0
 #define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	0
-#define TLOCAL_PROCHOT_ON_TWL_15W_16Inch	0
-#define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	0
 #define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	0
 #define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	0
 
@@ -155,20 +157,21 @@ typedef enum
 #define TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W			0
 #define TIME_LOCAL_SHUTDOWN_PTL_15W					300
 
-#define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_16Inch	0
-#define TIME_LOCAL_SHUTDOWN_RPL_15W_16Inch			300
+#define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_16Inch	77
+#define TIME_LOCAL_SHUTDOWN_RPL_15W_16Inch			10
 #define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_17Inch	0
 #define TIME_LOCAL_SHUTDOWN_RPL_15W_17Inch			300
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_45W			0
 #define TIME_LOCAL_SHUTDOWN_RPL_45W					300
 
-#define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_16Inch		0
-#define TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch			300
+#define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_16Inch		77
+#define TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch			10
+#define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_16Inch	77
+#define TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch			10
+
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_17Inch		0
 #define TIME_LOCAL_SHUTDOWN_TWL_9W_17Inch			300
-#define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_16Inch	0
-#define TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch			300
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_17Inch	0
 #define TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch			300
 
@@ -181,20 +184,21 @@ typedef enum
 #define TLOCAL_HOT_S4_PTL_15W				97
 #define TIME_LOCAL_HOT_S4_PTL_15W			10
 
-#define TLOCAL_HOT_S4_RPL_15W_16Inch		97
-#define TIME_LOCAL_HOT_S4_RPL_15W_16Inch	10
+#define TLOCAL_HOT_S4_RPL_15W_16Inch		82
+#define TIME_LOCAL_HOT_S4_RPL_15W_16Inch	20
 #define TLOCAL_HOT_S4_RPL_15W_17Inch		97
 #define TIME_LOCAL_HOT_S4_RPL_15W_17Inch	10
 
 #define TLOCAL_HOT_S4_RPL_45W				97
 #define TIME_LOCAL_HOT_S4_RPL_45W			10
 
-#define TLOCAL_HOT_S4_TWL_9W_16Inch			97
-#define TIME_LOCAL_HOT_S4_TWL_9W_16Inch		10
+#define TLOCAL_HOT_S4_TWL_9W_16Inch			82
+#define TIME_LOCAL_HOT_S4_TWL_9W_16Inch		20
+#define TLOCAL_HOT_S4_TWL_15W_16Inch		82
+#define TIME_LOCAL_HOT_S4_TWL_15W_16Inch	20
+
 #define TLOCAL_HOT_S4_TWL_9W_17Inch			97
 #define TIME_LOCAL_HOT_S4_TWL_9W_17Inch		10
-#define TLOCAL_HOT_S4_TWL_15W_16Inch		97
-#define TIME_LOCAL_HOT_S4_TWL_15W_16Inch	10
 #define TLOCAL_HOT_S4_TWL_15W_17Inch		97
 #define TIME_LOCAL_HOT_S4_TWL_15W_17Inch	10
 

@@ -158,8 +158,8 @@ UINT16 SetupHwVcLimit(void)
 		else
 		{
 			/* 16" LCD */
-			/* define 77C to assert alarm (3% thermistor) */
-			u16hw_vc_limit = 0x0184;
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
 		}
 
 		break;
@@ -183,8 +183,8 @@ UINT16 SetupHwVcLimit(void)
 		else
 		{
 			/* 16" LCD */
-			/* define 77C to assert alarm (3% thermistor) */
-			u16hw_vc_limit = 0x0184;
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
 		}
 
 		break;
@@ -200,8 +200,8 @@ UINT16 SetupHwVcLimit(void)
 		else
 		{
 			/* 16" LCD */
-			/* define 77C to assert alarm (3% thermistor) */
-			u16hw_vc_limit = 0x0184;
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
 		}
 
 		break;
