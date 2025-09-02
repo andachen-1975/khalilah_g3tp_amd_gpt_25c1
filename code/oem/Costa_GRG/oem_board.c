@@ -15,10 +15,11 @@
 #include "oem_include.h"
 
 #if (CONFIG_RICHTEK_RT3676)
-const struct board_pmic_fw_info_struct board_pmic_info[2]=
+const struct board_pmic_fw_info_struct board_pmic_info[3]=
 {
 	{0,"OPEL_HPT"},
 	{1,"OPEN_GPT"},
+	{2,"0PEM_HPT"},
 };
 #endif
 
@@ -249,8 +250,17 @@ void HookPlatformOCPLimit(void)
 UINT8 get_board_select_index(void)
 {
 #if (PROJECT_PLATFORM == OPP_0B3_GRG)
+	u16RT_CRC_Value = 0x0033;
 	return 1;
 #elif (PROJECT_PLATFORM == OPP_0B3_HPT)
+
+	if (u8Board_Id == APU_GRG_TI_PD_UMA_100W)
+	{
+		u16RT_CRC_Value = 0x0370;
+		return 2;
+	}
+
+	u16RT_CRC_Value = 0x0394;
 	return 0;
 #endif
 }

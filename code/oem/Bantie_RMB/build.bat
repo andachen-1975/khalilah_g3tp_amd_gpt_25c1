@@ -98,10 +98,10 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
-copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG042_NB_FP8_3_1_1_OPEL_HPT.bin RTQ1.bin
+copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG032_NB_FP7r2_3_1_1_OPEP_RMB.bin RTQ1.bin
 
 :: add for richtek update.bin , need mapping to ld file
-fu /OW temp.bin RTQ1.bin temp.bin 0x3A000
+fu /OW temp.bin RTQ1.bin temp.bin 0x39800
 
 :: add for tifu
 copy temp.bin %1.bin

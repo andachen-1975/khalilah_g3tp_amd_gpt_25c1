@@ -487,7 +487,8 @@ UINT8 RT3674_Update_Function(void)
 					}
 					else
 					{
-						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP5;
+						/* Check the I2C communication or the slave address setting */
+						u8RT_VR_Fail_Status = Err_STEP5|Err_I2C_Fail_3	;
 						u8RT_VR_Update_Step = RT_Update_Done;
 					}
 				}
@@ -512,6 +513,7 @@ UINT8 RT3674_Update_Function(void)
 					}
 					else
 					{
+						/* loading data fail */
 						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP6;
 						u8RT_VR_Update_Step = RT_Update_Done;
 					}
@@ -528,8 +530,18 @@ UINT8 RT3674_Update_Function(void)
 				}
 				else
 				{
-					u8RT_VR_Update_Step = RT_Update_Done;
-					u8RT_VR_Fail_Status = Err_STEP7|Err_I2C_Fail_5;
+					DelayXms(1);
+
+					if (RT_SET_Unlock_NVM())
+					{
+						u8RT_VR_Update_Step = RT_Write_Data;
+					}
+					else
+					{
+						/* check I2C communication */
+						u8RT_VR_Update_Step = RT_Update_Done;
+						u8RT_VR_Fail_Status = Err_STEP7|Err_I2C_Fail_4;
+					}
 				}
 
 				break;
@@ -552,8 +564,9 @@ UINT8 RT3674_Update_Function(void)
 					}
 					else
 					{
-						u8RT_VR_Update_Step = RT_Update_Done;
-						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP8;
+						/* check I2C communication */
+						u8RT_VR_Update_Step = RT_Lock_NVM;
+						u8RT_VR_Fail_Status = Err_STEP8|Err_I2C_Fail_5;
 					}
 				}
 
@@ -580,7 +593,7 @@ UINT8 RT3674_Update_Function(void)
 				}
 				else
 				{
-					u8RT_VR_Fail_Status = Err_STEP9|Err_I2C_Fail_6;
+					u8RT_VR_Fail_Status = Err_STEP17|Err_I2C_Fail_6;
 				}
 
 				break;
@@ -613,8 +626,9 @@ UINT8 RT3674_Update_Function(void)
 								{
 									if (++u16ReUpdate_count > 3)
 									{
-										u8RT_VR_Fail_Status = Err_STEP14;
-										u8RT_VR_Update_Step = RT_Update_Done;
+										/* the data storing from register to NVM is not sucessful */
+										u8RT_VR_Fail_Status = Err_STEP23;
+										u8RT_VR_Update_Step = RT_Lock_NVM;
 									}
 									else
 									{
@@ -627,7 +641,8 @@ UINT8 RT3674_Update_Function(void)
 				}
 				else
 				{
-					u8RT_VR_Fail_Status = Err_STEP12|Err_I2C_Fail_7;
+					u8RT_VR_Update_Step = RT_Lock_NVM;
+					u8RT_VR_Fail_Status = Err_STEP18|Err_I2C_Fail_7;
 				}
 
 				break;
@@ -653,7 +668,7 @@ UINT8 RT3674_Update_Function(void)
 				else
 				{
 					u8RT_VR_Update_Step = RT_Update_Done;
-					u8RT_VR_Fail_Status = Err_STEP17|Err_I2C_Fail_8;
+					u8RT_VR_Fail_Status = Err_STEP25|Err_I2C_Fail_8;
 				}
 
 				break;

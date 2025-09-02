@@ -95,19 +95,18 @@ typedef struct board_pmic_fw_info_struct
 #define Err_STEP3						0x01
 #define Err_STEP4						0x02
 #define Err_STEP5						0x03
-
 #define Err_STEP6						0x04
 #define Err_STEP7						0x05
 #define Err_STEP8						0x06
-#define Err_STEP9						0x07
-#define Err_STEP10						0x08
-#define Err_STEP11						0x09
-#define Err_STEP12						0x0A
-#define Err_STEP13						0x0B
-#define Err_STEP14						0x0C
-#define Err_STEP15						0x0D
-#define Err_STEP16						0x0E
-#define Err_STEP17						0x0F
+#define Err_STEP17						0x07
+#define Err_STEP18						0x08
+#define Err_STEP19						0x09
+#define Err_STEP20						0x0A
+#define Err_STEP21						0x0B
+#define Err_STEP22						0x0C
+#define Err_STEP23						0x0D
+#define Err_STEP24						0x0E
+#define Err_STEP25						0x0F
 
 #define Err_I2C_Fail_1					0x10
 #define Err_I2C_Fail_2					0x20

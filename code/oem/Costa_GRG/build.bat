@@ -100,10 +100,12 @@ FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
 copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG042_NB_FP8_3_1_1_OPEL_HPT.bin RTQ1.bin
 copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG012_NB_FP8_3_2_1_OPEN_GPT.bin RTQ2.bin
+copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG022_NB_FP8_5_1_1_OPEM_HPT.bin RTQ3.bin
 
 :: add for richtek update.bin , need mapping to ld file
-fu /OW temp.bin RTQ1.bin temp.bin 0x3A000
-fu /OW temp.bin RTQ2.bin temp.bin 0x3C000
+fu /OW temp.bin RTQ1.bin temp.bin 0x39800
+fu /OW temp.bin RTQ2.bin temp.bin 0x3B000
+fu /OW temp.bin RTQ3.bin temp.bin 0x3C800
 
 :: add for tifu , need mapping to ld file
 copy .\rom\ti\20250717_AMD_FP8_66994_Omin3_25C2_MFDPx2_0013_10_08_0000_00.0d.02.e3_HP_GUI_1p41_tfu_bundle_2k.bin TI_2KB.bin

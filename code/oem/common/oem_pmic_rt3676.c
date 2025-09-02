@@ -15,8 +15,8 @@
 
 #if (PMIC_FW_UPDATE_RICHTEK)
 #if (CONFIG_RICHTEK_RT3676)
-#define RICHTEK_BIN_ADDRESS		0x003A000
-#define RICHTEK_BIN_SIZE		0x2000
+#define RICHTEK_BIN_ADDRESS		0x0039800
+#define RICHTEK_BIN_SIZE		0x1800
 typedef struct richtek_header_struct
 {
 	char	customer[13];				/*	 Quanta	*/
@@ -42,9 +42,9 @@ const char rts_customer_str[] = "Quanta";
 
 
 /**
- * @brief Checks if the RT3674 ROM data exists at the specified memory address.
+ * @brief Checks if the RT3676 ROM data exists at the specified memory address.
  *
- * This function verifies the presence of ROM data for the RT3674 PMIC by comparing
+ * This function verifies the presence of ROM data for the RT3676 PMIC by comparing
  * the customer string in the ROM header with a predefined string. If the ROM data
  * exists, it initializes several global variables with values from the ROM header.
  *
@@ -82,11 +82,11 @@ UINT8 check_rt_romdata_exist(void)
 }
 
 /**
- * @brief Writes a page of data to the RT3674 PMIC via I2C.
+ * @brief Writes a rom data to the RT3676 PMIC via I2C.
  *
  * This function reads a sequence of commands and data from a predefined memory
  * location (pointed to by RICHTEK_BIN_ADDRESS and offset by the size of the header),
- * and writes them to the RT3674 PMIC using the I2CCompatibleWrite2Read function.
+ * and writes them to the RT3676 PMIC using the I2CCompatibleWrite2Read function.
  * Each command consists of a command byte, a length byte, and the associated data.
  * The function attempts to write each command up to 3 times in case of failure.
  *
@@ -145,9 +145,9 @@ UINT8 RT_Write_PageData(void)
 }
 
 /**
- * @brief Sets the current page for the RT3674 PMIC by writing to the NVM page register.
+ * @brief Sets the current page for the RT3676 PMIC by writing to the NVM page register.
  *
- * This function attempts to set the page number of the RT3674 PMIC by sending a command
+ * This function attempts to set the page number of the RT3676 PMIC by sending a command
  * over I2C. It retries up to 3 times if the operation fails.
  *
  * @param PageNo The page number to set.
@@ -176,9 +176,9 @@ UINT8 RT_Set_Page(UINT8 PageNo)
 }
 
 /**
- * @brief Writes data to a register of the RT3674 device via I2C.
+ * @brief Writes byte/word to a register of the RT3676 device via I2C.
  *
- * This function sends a command and associated data bytes to the RT3674 device using the I2C interface.
+ * This function sends a command and associated data byte or word to the RT3676 device using the I2C interface.
  * It supports writing either one or two data bytes, depending on the value of ByteCount.
  * The function retries the write operation up to 3 times if it fails.
  *
@@ -222,6 +222,19 @@ UINT8 RT_Write_Reg(UINT8 Cmd, UINT8 ByteCount, UINT8 LowByte, UINT8 HighByte)
 	return FALSE;
 }
 
+/**
+ * @brief Block read from a register using SMBus protocol.
+ *
+ * This function attempts to read a block of data from a specified register address
+ * via the SMBus interface. It retries up to 3 times in case of failure, with a 1 ms delay
+ * between each attempt.
+ *
+ * @param Cmd       The command or register address to read from.
+ * @param Data      Pointer to the buffer where the read data will be stored.
+ * @param ByteCount Number of bytes to read (not used in this implementation).
+ *
+ * @return TRUE if the read operation is successful, FALSE otherwise.
+ */
 UINT8 RT_Read_RegBlock(UINT8 Cmd, UINT8 *Data, UINT8 ByteCount)
 {
 	UINT8 u8Retry = 0;
@@ -245,9 +258,9 @@ UINT8 RT_Read_RegBlock(UINT8 Cmd, UINT8 *Data, UINT8 ByteCount)
 }
 
 /**
- * @brief Reads data from a register of the RT3674 PMIC via I2C.
+ * @brief Reads data from a register of the RT3676 PMIC via I2C protocol.
  *
- * This function sends a command to the RT3674 PMIC and reads one or two bytes of data
+ * This function sends a command to the RT3676 PMIC and reads one or two bytes of data
  * from the specified register using the I2C interface. It attempts the read operation
  * up to three times in case of failure.
  *
@@ -297,7 +310,7 @@ UINT8 RT_Read_Reg(UINT8 Cmd, UINT8 *Data, UINT8 ByteCount)
  */
 UINT8 RT_GET_PROC_ID(void)
 {
-	/* STEP 5 : Check MFR_CONFIG_ID, MFR_PROJECT_CODE */
+	/* STEP 4 : Check MFR_CONFIG_ID */
 	if (RT_Read_RegBlock(RT3676_MFR_CONFIG_ID_REG, (UINT8 *) &u8RT_MFR_CONFIG_ID, 1) == TRUE)
 	{
 		if (u8RT_MFR_CONFIG_ID != RT3676_MFR_CONFIG_ID)
@@ -306,9 +319,10 @@ UINT8 RT_GET_PROC_ID(void)
 		}
 	}
 
-	if (RT_Read_RegBlock(RT3676_MFR_PROJ_CODE_REG, (UINT8 *) &u8RT_MFR_PROJ_CODE, 1) == TRUE)
+	/* STEP 4 : Check MFR_PROJECT_CODE */
+	if (RT_Read_RegBlock(RT3676_MFR_PROJ_CODE_REG, (UINT8 *) &u16RT_MFR_PROJ_CODE, 1) == TRUE)
 	{
-		if (u8RT_MFR_PROJ_CODE != RT3676_MFR_PROJ_CODE)
+		if (u16RT_MFR_PROJ_CODE != RT3676_MFR_PROJ_CODE)
 		{
 			return FALSE;
 		}
@@ -329,7 +343,7 @@ UINT8 RT_GET_PROC_ID(void)
  */
 UINT8 RT_GET_MFR_ID(void)
 {
-	/* STEP 4 : Check MFR_ID, MFR_MODLE, MFR_REVISION */
+	/* STEP 4 : Check MFR_ID (0x99) */
 	if (RT_Read_RegBlock(RT3676_MFR_ID_REG, (UINT8 *) &u16RT_MFR_ID, 2) == TRUE)
 	{
 		if (u16RT_MFR_ID != RT3676_MFR_ID)
@@ -338,6 +352,7 @@ UINT8 RT_GET_MFR_ID(void)
 		}
 	}
 
+	/* STEP 4 : Check MFR_MODEL (0x9A) */
 	if (RT_Read_RegBlock(RT3676_MFR_MODEL_REG, (UINT8 *) &u16RT_MFR_MODEL, 2) == TRUE)
 	{
 		if (u16RT_MFR_MODEL != RT3676_MFR_MODEL)
@@ -346,6 +361,7 @@ UINT8 RT_GET_MFR_ID(void)
 		}
 	}
 
+	/* STEP 4 : Check MFR_REVISION (0x9B)*/
 	if (RT_Read_RegBlock(RT3676_MFR_REVISION_REG, (UINT8 *) &u16RT_MFR_REVISION, 2) == TRUE)
 	{
 		if (u16RT_MFR_REVISION != RT3676_MFR_REVISION)
@@ -393,9 +409,9 @@ UINT8 RT3676_GET_NVM_Status(void)
 }
 
 /**
- * @brief Checks the firmware version of the RT3674 PMIC.
+ * @brief Checks the firmware version of the RT3676 PMIC.
  *
- * This function reads the firmware version registers (LSB and MSB) from the RT3674 PMIC
+ * This function reads the firmware version registers (LSB and MSB) from the RT3676 PMIC
  * and compares them with the expected values. If the read operation fails or the values
  * do not match the expected firmware version, the function returns FALSE and updates
  * the failure status. Otherwise, it returns TRUE.
@@ -405,7 +421,7 @@ UINT8 RT3676_GET_NVM_Status(void)
  */
 UINT8 RT_GET_FW_Version(void)
 {
-	/* 0xEF - FW_VERSION */
+	/* STEP 5/14 : Check FW_VERSION (0xEF)*/
 	if (RT_Read_Reg(RT3676_FW_VERSION_REG, (UINT8 *) &u16RT_FW_VERSION, 2))
 	{
 		if (u16RT_FW_VERSION != RT3676_FW_VERSION)
@@ -420,10 +436,10 @@ UINT8 RT_GET_FW_Version(void)
 		return FALSE;
 	}
 
-	/* 0xF0 - Checksum */
+	/* STEP 5/14 : Check Checksum (0xF0) */
 	if (RT_Read_Reg(RT3676_NVM_CRC_REG, (UINT8 *) &u32RT_CRC, 4))
 	{
-		if ((UINT16)u32RT_CRC != RT3676_CRC_VALUE) // Compare to expected CRC value
+		if ((UINT16)u32RT_CRC != u16RT_CRC_Value) // Compare to expected CRC value
 		{
 			u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_I2C_Fail_3;
 			return FALSE;
@@ -450,9 +466,10 @@ UINT8 RT_GET_FW_Version(void)
  */
 UINT8 RT_GET_MFR_PROJ_CODE(void)
 {
-	if (RT_Read_Reg(RT3676_MFR_PROJ_CODE_REG, &u8RT_MFR_PROJ_CODE, 1))
+	/* STEP 14 : Check MFR_PROJECT_CODE (0x9F) */
+	if (RT_Read_RegBlock(RT3676_MFR_PROJ_CODE_REG, (UINT8 *) &u16RT_MFR_PROJ_CODE, 1)== TRUE)
 	{
-		if (u8RT_MFR_PROJ_CODE == RT3676_MFR_PROJ_CODE) // Compare to expected MFR_PROJ_CODE value
+		if (u16RT_MFR_PROJ_CODE == RT3676_MFR_PROJ_CODE) // Compare to expected MFR_PROJ_CODE value
 		{
 			return TRUE;
 		}
@@ -476,16 +493,59 @@ UINT8 RT_SET_Unlock_NVM(void)
 	{
 		return TRUE;
 	}
-	else
-	{
-		return FALSE;
-	}
+
+	return FALSE;
 }
 
 /**
- * @brief Updates the RT3674 PMIC firmware and configuration.
+ * @brief Checks the status of the NVM operation for the RT3676 PMIC.
  *
- * This function performs a multi-step update process for the RT3674 PMIC, including:
+ * This function reads the NVM status register of the RT3676 PMIC via I2C.
+ * It checks if the 'nvm_not_finished' bit is set in the register value,
+ * indicating that the NVM operation is still in progress.
+ *
+ * @return TRUE if the NVM operation is not finished, FALSE otherwise.
+ */
+UINT8 RT_GET_NVM_Status_af(void)
+{
+	if (RT_Read_Reg(RT3676_NVM_STATUS_REG, I2C_RD_BUFFER, 1))
+	{
+		if (IS_MASK_SET(I2C_RD_BUFFER[0],nvm_not_finished))
+		{
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+/**
+ * @brief Checks if the NVM restore operation is complete.
+ *
+ * This function reads the NVM status register of the RT3676 PMIC via I2C.
+ * If the register value matches the expected restore value, it returns TRUE,
+ * indicating that the NVM restore operation is done. Otherwise, it returns FALSE.
+ *
+ * @return TRUE if NVM restore is complete, FALSE otherwise.
+ */
+UINT8 RT_GET_NVM_Status_done(void)
+{
+	if (RT_Read_Reg(RT3676_NVM_STATUS_REG, I2C_RD_BUFFER, 1))
+	{
+		if (I2C_RD_BUFFER[0] == RT3676_NVM_ReStore_Value)
+		{
+			return TRUE;
+		}
+	}
+
+	return FALSE;
+}
+
+
+/**
+ * @brief Updates the RT3676 PMIC firmware and configuration.
+ *
+ * This function performs a multi-step update process for the RT3676 PMIC, including:
  * - Checking for the existence of ROM data.
  * - Performing a sequence of steps to unlock, write, store, and lock NVM (Non-Volatile Memory).
  * - Verifying firmware version and CRC values before and after update.
@@ -526,15 +586,25 @@ UINT8 RT3676_Update_Function(void)
 				}
 				else
 				{
-					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP3;
-					u8RT_VR_Update_Step = RT_Update_Done;
+					DelayXms(1);
+
+					if (RT3676_GET_NVM_Status())
+					{
+						u8RT_VR_Update_Step = RT_Check_MFR_Id;
+					}
+					else
+					{
+						/* reload data from NVM to register is not done */
+						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP3;
+						u8RT_VR_Update_Step = RT_Update_Done;
+					}
 				}
 
 				break;
 
 			case RT_Check_MFR_Id :
 
-				/* STEP 4 :  read production id */
+				/* STEP 4 :  Check MFR_ID, MFR_MODEL, MFR_REVISION */
 				if (RT_GET_MFR_ID())
 				{
 					u8RT_VR_Update_Step = RT_Check_PR_Id;
@@ -548,7 +618,8 @@ UINT8 RT3676_Update_Function(void)
 					}
 					else
 					{
-						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP5;
+						/* The product is not correct */
+						u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP4;
 						u8RT_VR_Update_Step = RT_Update_Done;
 					}
 				}
@@ -557,7 +628,7 @@ UINT8 RT3676_Update_Function(void)
 
 			case RT_Check_PR_Id :
 
-				/* STEP 4 :  read production id */
+				/* STEP 5 :  check MFR_CONFIG_ID and MFR_PROJECT_CODE */
 				if (RT_GET_PROC_ID())
 				{
 					u8RT_VR_Update_Step = RT_Check_FW_Version;
@@ -589,7 +660,6 @@ UINT8 RT3676_Update_Function(void)
 				else
 				{
 					u8RT_VR_Update_Step = RT_Unlock_NVM;
-					//u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP5;
 				}
 
 				break;
@@ -636,36 +706,28 @@ UINT8 RT3676_Update_Function(void)
 					DelayXms(250);
 
 					/* STEP 11 : */
-					if (RT_Read_Reg(RT3676_NVM_STATUS_REG, I2C_RD_BUFFER, 1))
+					if (RT_GET_NVM_Status_af())
 					{
-						if (IS_MASK_SET(I2C_RD_BUFFER[0],nvm_not_finished))
+						u8RT_VR_Update_Step = RT_ReStore_NVM;
+					}
+					else
+					{
+						DelayXms(100);
+
+						if (RT_GET_NVM_Status_af())
 						{
 							u8RT_VR_Update_Step = RT_ReStore_NVM;
 						}
 						else
 						{
-							DelayXms(100);
-
-							if (RT_Read_Reg(RT3676_NVM_STATUS_REG, I2C_RD_BUFFER, 1))
-							{
-								if (IS_MASK_SET(I2C_RD_BUFFER[0],nvm_not_finished))
-								{
-									u8RT_VR_Update_Step = RT_ReStore_NVM;
-								}
-								else
-								{
-									u8RT_VR_Fail_Status = Err_STEP9|Err_I2C_Fail_6;
-								}
-							}
+							u8RT_VR_Update_Step = RT_Lock_NVM;
+							u8RT_VR_Fail_Status = Err_STEP11|Err_I2C_Fail_4;
 						}
-					}
-					else
-					{
-						u8RT_VR_Fail_Status = Err_STEP9|Err_I2C_Fail_6;
 					}
 				}
 				else
 				{
+					u8RT_VR_Update_Step = RT_Lock_NVM;
 					u8RT_VR_Fail_Status = Err_STEP9|Err_I2C_Fail_6;
 				}
 
@@ -682,17 +744,29 @@ UINT8 RT3676_Update_Function(void)
 					DelayXms(1);
 
 					/* STEP 14 : Check NVM Status */
-					if (RT_Read_Reg(RT3676_NVM_STATUS_REG, I2C_RD_BUFFER, 1))
+					if (RT_GET_NVM_Status_done())
 					{
-						if (I2C_RD_BUFFER[0] == RT3676_NVM_ReStore_Value)
+						u8RT_VR_Update_Step = RT_Check_FW_Version_af;
+					}
+					else
+					{
+						DelayXms(1);
+
+						if (RT_GET_NVM_Status_done())
 						{
 							u8RT_VR_Update_Step = RT_Check_FW_Version_af;
+						}
+						else
+						{
+							u8RT_VR_Fail_Status = Err_STEP14|Err_I2C_Fail_4;
+							u8RT_VR_Update_Step = RT_Lock_NVM;
 						}
 					}
 				}
 				else
 				{
 					u8RT_VR_Fail_Status = Err_STEP12|Err_I2C_Fail_7;
+					u8RT_VR_Update_Step = RT_Lock_NVM;
 				}
 
 				break;
@@ -749,7 +823,7 @@ UINT8 RT3676_Update_Function(void)
 						Oem_TriggerS0S5(SC_RT_VCore_WA, TurnOffRVCC);
 					}
 
-					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP16;
+					u8RT_VR_Fail_Status = u8RT_VR_Fail_Status|Err_STEP15;
 				}
 
 			case RT_Lock_NVM:
@@ -763,7 +837,7 @@ UINT8 RT3676_Update_Function(void)
 				else
 				{
 					u8RT_VR_Update_Step = RT_Update_Done;
-					u8RT_VR_Fail_Status = Err_STEP17|Err_I2C_Fail_8;
+					u8RT_VR_Fail_Status = Err_STEP16|Err_I2C_Fail_8;
 				}
 
 				break;
@@ -777,5 +851,5 @@ UINT8 RT3676_Update_Function(void)
 	CLEAR_MASK(u8RTM_EVENT, stop_smbus);
 	return TRUE;
 }
-#endif	/* end of (CONFIG_RICHTEK_RT3674) */
+#endif	/* end of (CONFIG_RICHTEK_RT3676) */
 #endif	/* end of (PMIC_FW_UPDATE_RICHTEK) */

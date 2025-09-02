@@ -4850,7 +4850,6 @@ typedef struct _RT_Check_Update_bit
 #define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x0A)
 #define u16RT_REVISION_ID			ECMEM_U16(OEMRAM1F+0x0C)
 #define u8RT_MFR_CONFIG_ID			ECMEM_U8(OEMRAM1F+0x0E)
-#define u8RT_MFR_PROJ_CODE			ECMEM_U8(OEMRAM1F+0x0F)
 #define u32RT_CRC					ECMEM_U32(OEMRAM1F+0x10)
 #define u16RT_FW_VERSION			ECMEM_U16(OEMRAM1F+0x14)
 
@@ -4859,7 +4858,9 @@ typedef struct _RT_Check_Update_bit
 #define u16RT_CmdCount				ECMEM_U16(OEMRAM1F+0x1A)
 #define u8RT_PageCount				ECMEM_U8(OEMRAM1F+0x1C)
 #define u8RT_PmicAddress			ECMEM_U8(OEMRAM1F+0x1D)
+#define u16RT_CRC_Value				ECMEM_U16(OEMRAM1F+0x1E)
 #define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1F+0x20)
+#define u16RT_MFR_PROJ_CODE			ECMEM_U16(OEMRAM1F+0x24)
 #endif
 
 /* Free 0x1F24 ~ 0x1FFF */

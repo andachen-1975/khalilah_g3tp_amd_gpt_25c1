@@ -71,7 +71,7 @@ typedef struct board_pmic_fw_info_struct
 #define RT3676_MFR_MODEL				0x4541
 #define RT3676_MFR_REVISION				0x3230
 #define RT3676_MFR_CONFIG_ID			0x00
-#define RT3676_MFR_PROJ_CODE			0x00
+#define RT3676_MFR_PROJ_CODE			0x0000
 
 
 #define RT3676_NVM_Unlock_MSB			0x24

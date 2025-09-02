@@ -133,7 +133,6 @@ extern void HookSetBatOCPLimit(void);
 #endif
 #if (CONFIG_RICHTEK_RT3676)
 	#define RT3676_FW_VERSION				0x0000
-	#define RT3676_CRC_VALUE				0x0394
 
 	extern UINT8 get_board_select_index(void);
 	extern const struct board_pmic_fw_info_struct board_pmic_info[1];
