@@ -1083,7 +1083,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 				switch (u8SUITABLE_ADAPTER_ID)
 				{
 				case (System_45W):
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
@@ -1098,7 +1102,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 #ifdef SUP_25C1_PD_MSG_25W
 					if (u16PD_SysWatt >= (25*2))
 #else
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 #endif
 					{
 						return 0;
@@ -1115,7 +1123,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 #ifdef SUP_20W_PD_ADP
 					if (u16PD_SysWatt >= (20*2))
 #else
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (65*2)))
+#else
 					if (u16PD_SysWatt >= (65*2))
+#endif
 #endif
 					{
 						return 0;
@@ -1163,7 +1175,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 				{
 				case (System_45W):
 				case (System_65W):
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt != 0))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
@@ -1176,7 +1192,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				case (System_90W):
 				case (System_100W):
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt != 0))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
