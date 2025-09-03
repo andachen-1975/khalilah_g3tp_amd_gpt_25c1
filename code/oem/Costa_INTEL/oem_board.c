@@ -194,7 +194,7 @@ UINT16 SetupHwVcLimit(void)
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
 			/* 17" LCD */
-			/* define 80C to assert alarm (3% thermistor) */
+			/* define 81C to assert alarm (3% thermistor) */
 			u16hw_vc_limit = 0x015F;
 		}
 		else
