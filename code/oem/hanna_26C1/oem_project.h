@@ -317,6 +317,17 @@
  *
  *
  ****************************************************************************/
+#define DEF_NO_INTERNAL_KEY_SCAN_FUNC	/* Disable SW/HW scan function*/
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	#define KSI_GPIO_MODE	0x3F		/* 0: KBS mode, 1: GPIO mode. MX6/MX7 keep KBS mode for debug use */
+	#define KSOL_GPIO_MODE	0xFF
+	#define KSOH_GPIO_MODE	0xFF
+#else
+	#define KSI_GPIO_MODE	0x00
+	#define KSOL_GPIO_MODE	0x00
+	#define KSOH_GPIO_MODE	0x00
+#endif
+
 //#define KB_FnStickKey           	0      	/* TRUE : for Fn stick key function */
 #define KB_HW_KeyScan                       /* To support hardward keyscan */
 

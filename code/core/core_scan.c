@@ -1699,6 +1699,9 @@ void CheckEtKeystm(uKEY key)
 void service_scan(void)
 {
 	BYTE scan_activity;
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	return;
+#endif
 	/*
 	 * For HP specification requirement, any key wakeup from M.S
 	 * need include FnKey
@@ -2346,6 +2349,9 @@ void CheckKSO1617Support(void)
  */
 void Scan_Init(void)
 {
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	return;
+#endif
 	/* Scan data enable, interrupt from scan data valid enable, 3 round */
 	SDC1R = SDEN + INTSDVEN + SLS_XX_ROUND;
 
@@ -2393,6 +2399,9 @@ void Scan_Init(void)
  */
 void Enable_Any_Key_Irq(void)
 {
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	return;
+#endif
 	ISR10 = Int_KBSDVIntr;
 	SET_MASK(IER10, Int_KBSDVIntr);
 }
@@ -2602,6 +2611,9 @@ void service_scan(void)
 	BYTE kso_index, ksi_index;
 	BYTE ksitemp;
 	BYTE *SDRPointer;
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	return;
+#endif
 	/*
 	 * For HP specification requirement, any key wakeup from M.S
 	 * need include FnKey

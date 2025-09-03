@@ -1577,7 +1577,6 @@ void InitThermalTable2(void)
 					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_Envy_Perf[index].CFan2_Tar_RPM;
 					index++;
 				}
-
 			}
 			else if (u8THERMAL_MODE == power_saving_mode)
 			{

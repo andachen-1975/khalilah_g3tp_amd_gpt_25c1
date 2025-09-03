@@ -621,6 +621,9 @@
 	/* Port M Data Register */
 	#define GPDRM ECReg(EC_Register_Base_Address + 0x160D)
 
+	/* Port N Data Register */
+	#define GPDRN ECReg(EC_Register_Base_Address + 0x160E)
+
 	/* GPIO control register */
 	/* Port Control A0 Registers */
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
@@ -1034,6 +1037,38 @@
 	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
 	#define GPCRM6 ECReg(EC_Register_Base_Address + 0x16A6)
 
+	/* Port Control N0 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN0 ECReg(EC_Register_Base_Address + 0x16A8)
+
+	/* Port Control N1 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN1 ECReg(EC_Register_Base_Address + 0x16A9)
+
+	/* Port Control N2 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN2 ECReg(EC_Register_Base_Address + 0x16AA)
+
+	/* Port Control N3 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN3 ECReg(EC_Register_Base_Address + 0x16AB)
+
+	/* Port Control N4 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN4 ECReg(EC_Register_Base_Address + 0x16AC)
+
+	/* Port Control N5 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN5 ECReg(EC_Register_Base_Address + 0x16AD)
+
+	/* Port Control N6 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN6 ECReg(EC_Register_Base_Address + 0x16AE)
+
+	/* Port Control N7 Registers */
+	/* ALT:0x00  INPUT:0x80 OUTPUT:0x40 PULL_UP:0x04 PULL_DW:0x02 */
+	#define GPCRN7 ECReg(EC_Register_Base_Address + 0x16AF)
+
 	/* Port Data Mirror Register */
 	/* Port A Data Mirror Register */
 	#define GPDMRA ECReg(EC_Register_Base_Address + 0x1661)
@@ -1065,9 +1100,18 @@
 	/* Port J Data Mirror Register */
 	#define GPDMRJ ECReg(EC_Register_Base_Address + 0x166A)
 
+	/* Port K Data Mirror Register */
+	#define GPDMRK ECReg(EC_Register_Base_Address + 0x166B)
+
+	/* Port L Data Mirror Register */
+	#define GPDMRL ECReg(EC_Register_Base_Address + 0x166C)
+
 	/* Port M Data Mirror Register */
 	#define GPDMRM ECReg(EC_Register_Base_Address + 0x166D)
 	#define ESPI_CS_PIN     BIT(5)
+
+	/* Port N Data Mirror Register */
+	#define GPDMRN ECReg(EC_Register_Base_Address + 0x166E)
 
 	/* Output Type A Register */
 	/* 0:Push-Pull Output  1:Open-drain Output  */

@@ -220,6 +220,9 @@ void DisableBatteryWakeEvent(void)
  */
 void EnableIKBWakeEvent(void)
 {
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	return;
+#endif
 	KSOL = 0x00;
 	KSOH1 = 0x00;
 

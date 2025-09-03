@@ -597,6 +597,83 @@
 
 #define PORTM6_CTRL    	INPUT           /* HDMI_HPD#_PCH		*/
 
+#ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
+	/*-----------------------------------------------------------------------------
+	* GPIO Port K Registers define
+	*----------------------------------------------------------------------------*/
+	/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+	* --------------------------------------------------------------------------
+	* GPK0()				GPO			0			0			0
+	* GPK1()				GPO			0			0			0
+	* GPK2()				GPO			0			0			0
+	* GPK3()				GPO			0			0			0
+	* GPK4()				GPO			0			0			0
+	* GPK5()				GPO			0			0			0
+	* GPK6()				GPO			0			0			0
+	* GPK7()				GPO			0			0			0
+	*/
+	#define PORTK_INIT      0x00            /* PORT DATA			*/
+
+	#define PORTK0_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK1_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK2_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK3_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK4_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK5_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK6_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTK7_CTRL     INPUT+PULL_DW	/* N.C.					*/
+
+	/*-----------------------------------------------------------------------------
+	* GPIO Port L Registers define
+	*----------------------------------------------------------------------------*/
+	/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+	* --------------------------------------------------------------------------
+	* GPL0()				GPO			0			0			0
+	* GPL1()				GPO			0			0			0
+	* GPL2()				GPO			0			0			0
+	* GPL3()				GPO			0			0			0
+	* GPL4()				GPO			0			0			0
+	* GPL5()				GPO			0			0			0
+	* GPL6()				GPO			0			0			0
+	* GPL7()				GPO			0			0			0
+	*/
+	#define PORTL_INIT      0x00            /* PORT DATA			*/
+
+	#define PORTL0_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL1_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL2_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL3_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL4_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL5_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL6_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL7_CTRL     INPUT+PULL_DW	/* N.C.					*/
+
+	/*-----------------------------------------------------------------------------
+	* GPIO Port N Registers define
+	*----------------------------------------------------------------------------*/
+	/* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
+	* --------------------------------------------------------------------------
+	* GPN0()				GPI			0			0			0
+	* GPN1()				GPI			0			0			0
+	* GPN2()			 	GPI			0			0			0
+	* GPN3()				GPI			0			0			0
+	* GPN4()				GPI			0			0			0
+	* GPN5()				GPI			0			0			0
+	* GPN6()				GPI			0			0			0
+	* GPN7()				GPI			0			0			0
+	*/
+	#define PORTN_INIT      0x00            /* PORT DATA			*/
+
+	#define PORTN0_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTN1_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTN2_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTN3_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTN4_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTN5_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	//#define PORTN6_CTRL     INPUT+PULL_DW	/* MX6 Keep KBS mode for debug use	*/
+	//#define PORTN7_CTRL     INPUT+PULL_DW	/* MX7 Keep KBS mode for debug use	*/
+#endif
+
 /*-----------------------------------------------------------------------------
  * GPIO define for Reserved
  *---------------------------------------------------------------------------*/

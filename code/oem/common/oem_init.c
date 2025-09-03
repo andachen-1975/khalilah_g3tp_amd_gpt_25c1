@@ -69,11 +69,10 @@ const sREG_INIT_DEF reg_init_table[] =
 	//{ &PSINT2,(TDIE+SIE)        },      /* Transation Done,Start Clock Interrupt */
 	//{ &PSINT3,(TDIE+SIE)        },      /* Transation Done,Start Clock Interrupt */
 
-#ifndef DISABLE_KB_SCAN
 	/* Key Scan */
 	{ &KSOCTRL,(KSOOD + KSOPU)  },      /* KBOUT open drain and  pull-up */
 	{ &KSICTRL,KSIPU            },      /* KBIN pull-up */
-#endif
+
 	/* ADC */
 	//{ &ADCSTS,AINITB            },      /* Enable Analog accuracy initialization */
 	//{ &ADCSTS,0               },  	/* Stop adc accuracy initialization */
