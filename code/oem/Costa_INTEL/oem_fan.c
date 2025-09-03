@@ -195,14 +195,14 @@ const thermal ThermalTable1_TWL_15W_17Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0,  99,   0,   0,  46,   0,  23,  00  }, // Level 0
-	{   0,  99,   0,   0,  48,  43,  25,  00  }, // Level 1
-	{   0,  99,   0,   0,  51,  45,  27,  00  }, // Level 2
-	{  	0,  99,   0,   0,  54,  48,  30,  00  }, // Level 3
-	{  60,  54,   0,   0,  57,  51,  33,  00  }, // Level 4
-	{  65,  57,   0,   0,  60,  54,  36,  00  }, // Level 5
-	{  73,  62,   0,   0,  64,  57,  40,  00  }, // Level 6
-	{ 127,  70,   0,   0, 127,  61,  43,  00  }, // Level 7
-	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
+	{   0,  99,   0,   0,  48,  43,  23,  00  }, // Level 1
+	{   0,  99,   0,   0,  51,  45,  25,  00  }, // Level 2
+	{  	0,  99,   0,   0,  53,  48,  27,  00  }, // Level 3
+	{   0,  99,   0,   0,  56,  50,  30,  00  }, // Level 4
+	{  66,  58,   0,   0,  59,  53,  33,  00  }, // Level 5
+	{  71,  63,   0,   0,  63,  56,  36,  00  }, // Level 6
+	{  76,  68,   0,   0,  68,  60,  40,  00  }, // Level 7
+	{ 127,  73,   0,   0, 127,  65,  43,  00  }, // Level 8
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 9
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 10
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 11
@@ -917,6 +917,8 @@ void InitThermalTable1(void)
 		/* if DIS sku!!
 		* N17 did NOT service D-Notify
 		*/
+		u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_PTL_15W_17Inch;
+		u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_17Inch;
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
 		u8Local_Hot_Temp = TLOCAL_HOT_S4_PTL_15W;
@@ -1002,6 +1004,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_RPL_15W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_RPL_15W_17Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_RPL_15W_17Inch;
@@ -1080,6 +1084,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_RPL_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_RPL_15W_16Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_RPL_15W_16Inch;
@@ -1160,6 +1166,8 @@ void InitThermalTable1(void)
 		/* if DIS sku!!
 		* N17 did NOT service D-Notify
 		*/
+		u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_RPL_45W_16Inch;
+		u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_RPL_45W_16Inch;
 		u8Thm_Dx_Threshold_H = 0;
 		u8Thm_Dx_Threshold_L = 0;
 		u8Local_Hot_Temp = TLOCAL_HOT_S4_RPL_45W;
@@ -1245,6 +1253,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_TWL_9W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_TWL_9W_17Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_TWL_9W_17Inch;
@@ -1323,6 +1333,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_TWL_9W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_TWL_9W_16Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_TWL_9W_16Inch;
@@ -1406,6 +1418,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_TWL_15W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_TWL_15W_17Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_TWL_15W_17Inch;
@@ -1484,6 +1498,8 @@ void InitThermalTable1(void)
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_TWL_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_TWL_15W_16Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
 			u8Local_Hot_Temp = TLOCAL_HOT_S4_TWL_15W_16Inch;

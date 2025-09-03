@@ -2064,7 +2064,9 @@ typedef struct _PECI_Stress
 #define u16Dynamic_Watts 			ECMEM_I16(OEMRAM5+0xAA)
 #define u8PECI_Error_Time	    	ECMEM_U8(OEMRAM5+0xAC)
 #define u8PECI_Power_Step			ECMEM_U8(OEMRAM5+0xAD)	/* (app) PECI power control step */
-/* Free 0x05AE ~ 0x05AF */
+
+#define u8T_FAN_OVERRIDE_ON_TEMP	ECMEM_U8(OEMRAM5+0xAE)
+#define u8T_FAN_OVERRIDE_OFF_TEMP	ECMEM_U8(OEMRAM5+0xAF)
 
 /* ### 0x05B0 ~ 0x05BF ###
  * shutdown cause array

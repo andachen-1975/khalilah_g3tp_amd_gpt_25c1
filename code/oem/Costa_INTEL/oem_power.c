@@ -4624,13 +4624,16 @@ void ThermistorHibernation(void)		// [CHECKED]
 			&& (Check_HDMI_IN() == 0)
 	   )
 	{
-		if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
+		if ((u8T_FAN_OVERRIDE_ON_TEMP != 0) && (u8T_FAN_OVERRIDE_OFF_TEMP != 0))
 		{
-			SET_MASK(u8SYS_MISC6, fan_override);
-		}
-		else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
-		{
-			CLEAR_MASK(u8SYS_MISC6, fan_override);
+			if (u8THERMISTOR1_TEMP >= u8T_FAN_OVERRIDE_ON_TEMP)
+			{
+				SET_MASK(u8SYS_MISC6, fan_override);
+			}
+			else if (u8THERMISTOR1_TEMP <= u8T_FAN_OVERRIDE_OFF_TEMP)
+			{
+				CLEAR_MASK(u8SYS_MISC6, fan_override);
+			}
 		}
 
 		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
