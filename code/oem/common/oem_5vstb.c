@@ -35,7 +35,11 @@ void OEM_5VSTB_CTRL(void)
 {
 	// follow up X3D design.
 	// As confirm with HP HW Ward, it's do with long press WDT reset condition.
-	if (u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+	if ((u8SHUTDOWN_CAUSE == SC_ECPWRSWTimeOut)
+#ifdef SUP_BBR_DEBUG_WA
+			|| (u8SHUTDOWN_CAUSE == SC_ExtWatchDog)
+#endif
+	   )
 	{
 		// Reset 5V STB power.
 		P_5VSTB_OFF();

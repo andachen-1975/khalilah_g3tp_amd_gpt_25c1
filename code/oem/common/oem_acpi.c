@@ -1459,6 +1459,27 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 	FnLock_LED_Control();
+#ifdef SUP_BBR_DEBUG_WA
+
+	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+	{
+		if (IS_MASK_SET(TBT_UpdateStart,TBT_UpdateStart))
+		{
+#if (RTK_PD_Port1_TBT==TRUE)
+			SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
+#if (PD_PortAll >= 2)
+#if (RTK_PD_Port2_TBT==TRUE)
+			SET_MASK(asPDDataS[PD_Port2].FlowVar[2],rtSet_Retimer_FW_mode);
+#endif
+#endif
+			CLEAR_MASK(RetimerFWUpdateStatus, TBT_UpdateStart);
+			CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdFail);
+			CLEAR_MASK(RetimerFWUpdateStatus, TBT_updateCmdDone);
+		}
+	}
+
+#endif
 }
 
 /**

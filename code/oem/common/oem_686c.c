@@ -509,16 +509,6 @@ void PM2_Cmd_61Data(void)		// [CHECKED]
 #if (TYPEC_PD_TYPE & RTK_PD) && (SUPPORT_REIMER_UPDATE)
 void PM2_Cmd_62(void)     // Enable TBT FW update
 {
-#ifdef SUP_BBR_DEBUG_FLAG
-#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-
-	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
-	{
-		return;
-	}
-
-#endif
-#endif
 #if (RTK_PD_Port1_TBT==TRUE)
 	SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
 #endif
