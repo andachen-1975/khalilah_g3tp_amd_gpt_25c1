@@ -670,14 +670,14 @@
 #define SUPPORT_ADP_135W				FALSE	// Platform support 135W adapter
 #define SUPPORT_ADP_150W				FALSE	// Platform support 150W adapter
 #define SUPPORT_ADP_180W				FALSE	// Platform support 180W adapter
-#define SUPPORT_ADP_200W				FALSE	// Platform support 200W adapter
+#define SUPPORT_ADP_200W				TRUE	// Platform support 200W adapter
 #define SUPPORT_ADP_230W    			TRUE	// Platform support 230W adapter
 #define SUPPORT_ADP_280W    			FALSE	// Platform support 280W adapter
 #define SUPPORT_ADP_330W				FALSE	// Platform support 330W adapter
 
 #define SATColNum						5		// The Column Number of SmartAdapterTab
 
-//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
+#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other
@@ -772,7 +772,7 @@
  * PMIC FW UPDATE
 
  ****************************************************************************/
-#define PMIC_FW_UPDATE					FALSE
+#define PMIC_FW_UPDATE					TRUE
 
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS_CPU		TRUE

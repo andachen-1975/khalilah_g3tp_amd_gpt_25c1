@@ -846,27 +846,6 @@ void InitThermalTable1(void)
 			{
 				switch (u8PMIC_MPS_Id)
 				{
-				case K_BOARD_ID_G3V :
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_DR_GN22[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_DR_GN22[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_DR_GN22[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_DR_GN22[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_DR_GN22[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_DR_GN22[index].CFan2_Tar_RPM;
-					break;
-
 				default:
 					*asthermalVarsTable01[index].Fan_On=ThermalTable1_KR_GN21[index].CFan_On;
 					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_KR_GN21[index].CFan_Off;
@@ -948,27 +927,6 @@ void InitThermalTable2(void)
 			{
 				switch (u8PMIC_MPS_Id)
 				{
-				case K_BOARD_ID_G3V :
-					*asthermalVarsTable02[index].Fan_On=ThermalTable2_DR_GN22[index].CFan_On;
-					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_DR_GN22[index].CFan_Off;
-#if (IR_SENSOR_SUPPORT)
-
-					if (u8Thermal_Id == Use_IR_Sensor)
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_IR_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_IR_Off;
-					}
-					else
-#endif
-					{
-						*asthermalVarsTable02[index].Fan_Snsr_On=ThermalTable2_DR_GN22[index].CFan_NTC_On;
-						*asthermalVarsTable02[index].Fan_Snsr_Off=ThermalTable2_DR_GN22[index].CFan_NTC_Off;
-					}
-
-					*asthermalVarsTable02[index].Fan1_Tar_RPM=ThermalTable2_DR_GN22[index].CFan1_Tar_RPM;
-					*asthermalVarsTable02[index].Fan2_Tar_RPM=ThermalTable2_DR_GN22[index].CFan2_Tar_RPM;
-					break;
-
 				default :
 					*asthermalVarsTable02[index].Fan_On=ThermalTable2_KR_GN21[index].CFan_On;
 					*asthermalVarsTable02[index].Fan_Off=ThermalTable2_KR_GN21[index].CFan_Off;

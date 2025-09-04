@@ -95,14 +95,13 @@ void init_get_board_hwid(void)
 	}
 
 #endif
-	u8PMIC_MPS_Id = K_BOARD_ID_G3TP;
-
-	switch (u8Board_Id)
-	{
-	case APU_KRK_STX_TI_PD_GN22 :
-		u8PMIC_MPS_Id = K_BOARD_ID_G3TQ;
-		break;
-	}
+	u8PMIC_MPS_Id = K_BOARD_ID_G3WP;
+	//	switch (u8Board_Id)
+	//	{
+	//	case APU_KRK_STX_TI_PD_GN22 :
+	//		u8PMIC_MPS_Id = K_BOARD_ID_G3TQ;
+	//		break;
+	//	}
 }
 
 /*

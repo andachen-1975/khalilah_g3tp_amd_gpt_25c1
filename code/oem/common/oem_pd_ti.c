@@ -3800,6 +3800,45 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 				break;
 
+			case System_200W:
+				if (u32Adp_Watt >= (65*2))
+				{
+					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
+					//CLEAR_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+				else
+				{
+					if (u32Adp_Watt < (65*2))
+					{
+						if (u32Adp_Watt != 0)
+						{
+							(asPDDataS[Port].SVIDMsgID) = 0x7;	/* ID for WMI */
+#if 0	// Check LED behavior
+
+							if (((u32PDAdp_Volt*5)/100) < 20)
+							{
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+							else
+							{
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+
+#endif
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID) = 0x1;		/* ID for WMI */
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat, PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3, Pd_PowerEnable);
+					//SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+
+				break;
+
 			case System_230W:
 				if (u32Adp_Watt >= K_TYPEC_ADAPTER_MIN)
 				{
@@ -3839,6 +3878,46 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 				break;
 
+			case System_280W:
+				if (u32Adp_Watt >= (90*2))
+				{
+					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
+					//CLEAR_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+				else
+				{
+					if (u32Adp_Watt < (90*2))
+					{
+						if (u32Adp_Watt != 0)
+						{
+							(asPDDataS[Port].SVIDMsgID) = 0x7;	/* ID for WMI */
+#if 0	// Check LED behavior
+
+							if (((u32PDAdp_Volt*5)/100) < 20)
+							{
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+							else
+							{
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+
+#endif
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID) = 0x1;		/* ID for WMI */
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat, PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3, Pd_PowerEnable);
+					//SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+
+				break;
+
+			
 			default:
 				break;
 			}

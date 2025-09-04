@@ -123,9 +123,8 @@ typedef enum
 /*
  * The project define of u8PMIC_MPS_Id
  */
-#define K_BOARD_ID_G3V				0
+#define K_BOARD_ID_G3WP				0
 #define K_BOARD_ID_G3TP				1
-#define K_BOARD_ID_G3TQ				2
 
 /*
  * setup minimun type-c adapter for charging
