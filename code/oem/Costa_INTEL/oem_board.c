@@ -141,8 +141,16 @@ UINT16 SetupHwVcLimit(void)
 
 	case PTL_H_15W_TI_UMA:
 	case PTL_H_15W_RTK_UMA:
-		/* define 85C to assert alarm (3% thermistor) */
-		u16hw_vc_limit = 0x013C;
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
+		}
+		else
+		{
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
+		}
 		break;
 #endif
 #if (PROJECT_PLATFORM == OB3_RPL)
