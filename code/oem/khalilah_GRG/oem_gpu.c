@@ -706,8 +706,7 @@ void GpuSetDeviceState(void)
 					{
 						switch (u8PMIC_MPS_Id)
 						{
-						case K_BOARD_ID_G3TQ :
-						case K_BOARD_ID_G3V :
+						case K_BOARD_ID_G3WP :
 							u8EC_GPU_DX_STATE = 0xD2;
 							u8GPU_D_Cause = 0x01;
 							break;
@@ -767,8 +766,6 @@ void GpuSetDeviceState(void)
 			case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
 				break;
 
-			case K_BOARD_ID_G3TQ :
-			case K_BOARD_ID_G3V :
 			default : /* w/o NV TSP function */
 
 				/* GPU Dx Control by EC */

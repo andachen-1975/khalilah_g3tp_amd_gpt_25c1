@@ -171,7 +171,7 @@ void ConfigACIn(void)
 	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 	CheckAdapterID();
 #if (TYPEC_PD_CHARGER)
-	
+
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
 			&& Is_Pd_Port_Enable())
 	{
@@ -1050,8 +1050,32 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				break;
 
+			case (System_200W):
+				if (u16Barrel_Watt >= (120*2))
+				{
+					return 0;
+				}
+				else
+				{
+					return 1;
+				}
+
+				break;
+
 			case (System_230W):
 				if (u16Barrel_Watt >= (135*2))
+				{
+					return 0;
+				}
+				else
+				{
+					return 1;
+				}
+
+				break;
+
+			case (System_280W):
+				if (u16Barrel_Watt >= (150*2))
 				{
 					return 0;
 				}
@@ -1139,8 +1163,32 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 					break;
 
+				case (System_200W):
+					if (u16PD_SysWatt >= (65*2))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
 				case (System_230W):
 					if (u16PD_SysWatt >= (K_TYPEC_ADAPTER_MIN))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
+				case (System_280W):
+					if (u16PD_SysWatt >= (90*2))
 					{
 						return 0;
 					}
@@ -1188,7 +1236,9 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_150W):
+				case (System_200W):
 				case (System_230W):
+				case (System_280W):
 					if (u16PD_SysWatt >= (15*2))
 					{
 						return 0;

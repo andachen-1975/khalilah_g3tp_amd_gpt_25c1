@@ -225,132 +225,6 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40[] =	// BAT RSOC < 40 %
 	{ 0x3B,					{45		,40		,35		,30		,30		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-/*
- * AMD Dragon Range without P3T and use VDD_TDC and VDD_EDC to limit system
- * power.
- */
-const AMD_Pwr_table AMD_PWR_TBL_AC_UefiMode_G3V[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
-	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
-#ifdef APML_ACPI_DBG
-	{ WRITE_P3T_VALUE,		{170	,170	,170	,170	,170	,170	}},	// P3T
-	{ WRITE_VRM_VDD_TDC,	{65		,65		,65		,65		,65		,65		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{135	,135	,135	,135	,135	,135	}},	// EDC		(EDC)
-#else
-	{ WRITE_P3T_VALUE,		{175	,175	,175	,175	,150	,150	}},	// P3T
-	{ WRITE_VRM_VDD_TDC,	{108	,108	,108	,108	,108	,108	}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{160	,160	,160	,160	,160	,160	}},	// EDC		(EDC)
-#endif
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode_G3V[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,25		}},	// fPPT		(PPT FAST)
-	{ 0x3B,					{71		,71		,45		,35		,25		,25		}},	// APU only	(PPT APU ONLY)
-#ifdef APML_ACPI_DBG
-	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90		}},	// P3T
-	{ WRITE_VRM_VDD_TDC,	{45		,45		,45		,45		,45		,45		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{95		,95		,95		,95		,95		,95		}},	// EDC		(EDC)
-#else
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-#endif
-};
-
-/* acpi power state table */
-//const AMD_Pwr_table AMD_PWR_TBL_AC_Light_PD_65W_G3V[] =	// no level(step) 0 ~ 2.
-//{
-//	// (cmd)				level0	level1	level2	level3	level4	level5
-//	{ WRITE_P3T_VALUE,		{70		,70		,70		,70		,70		,70		}},	// P3T
-//	{ WRITE_SPL_VALUE,		{25		,25		,25		,25		,15		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-//	{ WRITE_sPPT_VALUE,		{35		,35		,35		,35		,15		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-//	{ WRITE_fPPT_VALUE,		{35		,35		,35		,35		,15		,10		}},	// fPPT		(PPT FAST)
-//	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-//	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-//	{ 0x3B,					{35		,35		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
-//};
-
-const AMD_Pwr_table AMD_PWR_TBL_AC_Light_G3V[] =	// no level(step) 0 ~ 2.
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
-	{ WRITE_SPL_VALUE,		{30		,30		,30		,30		,30		,30		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{30		,30		,30		,30		,30		,30		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{30		,30		,30		,30		,30		,30		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{108	,108	,108	,108	,108	,108	}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{160	,160	,160	,160	,160	,160	}},	// EDC		(EDC)
-	{ 0x3B,					{30		,30		,30		,30		,30		,30		}},	// APU only	(PPT APU ONLY)
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_AC_G3V[] =
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	}},	// P3T
-	{ WRITE_SPL_VALUE,		{60		,55		,45		,35		,25		,15		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{60		,55		,45		,35		,25		,15		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{71		,71		,45		,35		,25		,15		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{108	,108	,108	,108	,108	,108	}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{160	,160	,160	,160	,160	,160	}},	// EDC		(EDC)
-	{ 0x3B,					{71		,71		,45		,35		,25		,15		}},	// APU only	(PPT APU ONLY)
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_G3V[] =			// BAT RSOC > 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-	{ WRITE_SPL_VALUE,		{35		,30		,25		,20		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{35		,30		,25		,20		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{35		,30		,25		,20		,20		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{45		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{35		,30		,25		,20		,20		,10		}},	// APU only	(PPT APU ONLY)
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40_G3V[] =	// BAT RSOC < 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		}},	// P3T
-	{ WRITE_SPL_VALUE,		{30		,30		,25		,20		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{30		,30		,25		,20		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{30		,30		,25		,20		,20		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{30		,30		,25		,20		,20		,10		}},	// APU only	(PPT APU ONLY)
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_G3V[] =			// BAT RSOC > 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{80		,80		,80		,80		,80		,80		}},	// P3T
-	{ WRITE_SPL_VALUE,		{35		,30		,25		,20		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{35		,30		,25		,20		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{35		,30		,25		,20		,20		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{45		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{35		,30		,25		,20		,20		,10		}},	// APU only	(PPT APU ONLY)
-};
-
-const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40_G3V[] =	// BAT RSOC < 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5
-	{ WRITE_P3T_VALUE,		{80		,80		,80		,80		,80		,80		}},	// P3T
-	{ WRITE_SPL_VALUE,		{30		,30		,25		,20		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{30		,30		,25		,20		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{30		,30		,25		,20		,20		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{30		,30		,25		,20		,20		,10		}},	// APU only	(PPT APU ONLY)
-};
-
-
 const AMD_Pwr_table AMD_PWR_TBL_DC_QuietMode[] =	// no level(step) 0 ~ 3, only step 4 ~ 5.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5
@@ -382,10 +256,6 @@ UINT8 GetApmlIndex(void)
 	{
 		switch (u8PMIC_MPS_Id)
 		{
-		case K_BOARD_ID_G3V :
-			index = 5;
-			break;
-
 		default:
 			index = 6;
 			break;
@@ -399,10 +269,6 @@ UINT8 GetApmlIndex(void)
 
 		switch (u8PMIC_MPS_Id)
 		{
-		case K_BOARD_ID_G3V :
-			index = 1;
-			break;
-
 		default:
 			index = 0;
 			break;
@@ -993,12 +859,6 @@ void apml_mailbox_runtime_service(void)
 
 				switch (u8PMIC_MPS_Id)
 				{
-				case K_BOARD_ID_G3V : /* G3V */
-					cmd = AMD_PWR_TBL_DC_UefiMode_G3V[i].cmd;
-					msgIn = 0;
-					msgIn = (UINT32)AMD_PWR_TBL_DC_UefiMode_G3V[i].Var[step] * 1000;	// Unit: mW
-					break;
-
 				default : /* G3TP / G3TR / G3TQ */
 					cmd = AMD_PWR_TBL_DC_UefiMode[i].cmd;
 					msgIn = 0;
@@ -1031,16 +891,10 @@ void apml_mailbox_runtime_service(void)
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
 							break;
 
-						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR */
+						case K_BOARD_ID_G3WP : /* G3TQ_G3TR */
 							cmd = AMD_PWR_TBL_DC_6CELL_less_40[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40[i].Var[step] * 1000;	// Unit: mW
-							break;
-
-						case K_BOARD_ID_G3V : /* G3V */
-							cmd = AMD_PWR_TBL_DC_6CELL_less_40_G3V[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_less_40_G3V[i].Var[step] * 1000;	// Unit: mW
 							break;
 						}
 
@@ -1058,16 +912,10 @@ void apml_mailbox_runtime_service(void)
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_TSP[i].Var[step] * 1000;			// Unit: mW
 							break;
 
-						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR */
+						case K_BOARD_ID_G3WP : /* G3TQ_G3TR */
 							cmd = AMD_PWR_TBL_DC_6CELL[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL[i].Var[step] * 1000;			// Unit: mW
-							break;
-
-						case K_BOARD_ID_G3V : /* G3V */
-							cmd = AMD_PWR_TBL_DC_6CELL_G3V[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_G3V[i].Var[step] * 1000;			// Unit: mW
 							break;
 						}
 
@@ -1087,16 +935,10 @@ void apml_mailbox_runtime_service(void)
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40_TSP[i].Var[step] * 1000;	// Unit: mW
 							break;
 
-						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
+						case K_BOARD_ID_G3WP : /* G3TQ_G3TR with NV TSP function */
 							cmd = AMD_PWR_TBL_DC_4CELL_less_40[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40[i].Var[step] * 1000;	// Unit: mW
-							break;
-
-						case K_BOARD_ID_G3V : /* w/o NV TSP function */
-							cmd = AMD_PWR_TBL_DC_4CELL_less_40_G3V[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_less_40_G3V[i].Var[step] * 1000;	// Unit: mW
 							break;
 						}
 
@@ -1114,16 +956,10 @@ void apml_mailbox_runtime_service(void)
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_TSP[i].Var[step] * 1000;			// Unit: mW
 							break;
 
-						case K_BOARD_ID_G3TQ : /* G3TQ_G3TR */
+						case K_BOARD_ID_G3WP : /* G3TQ_G3TR */
 							cmd = AMD_PWR_TBL_DC_4CELL[i].cmd;
 							msgIn = 0;
 							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL[i].Var[step] * 1000;			// Unit: mW
-							break;
-
-						case K_BOARD_ID_G3V : /* G3V */
-							cmd = AMD_PWR_TBL_DC_4CELL_G3V[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_G3V[i].Var[step] * 1000;			// Unit: mW
 							break;
 						}
 
@@ -1241,23 +1077,9 @@ void apml_mailbox_runtime_service(void)
 				{
 					//i=4;		/* for write P3T only */
 					apml_runtime_pwr_tbl_cmd_step = i;
-
-					switch (u8PMIC_MPS_Id)
-					{
-					case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
-					case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
-						cmd = AMD_PWR_TBL_AC_UefiMode[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
-						break;
-
-					case K_BOARD_ID_G3V :
-						cmd = AMD_PWR_TBL_AC_UefiMode_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode_G3V[i].Var[step] * 1000;	// Unit: mW
-						break;
-					}
-
+					cmd = AMD_PWR_TBL_AC_UefiMode[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC_UefiMode[i].Var[step] * 1000;	// Unit: mW
 					apml_pwr_table_Index = 0x10;
 					apml_power_table_ecram(cmd, msgIn);
 				}
@@ -1279,7 +1101,7 @@ void apml_mailbox_runtime_service(void)
 						msgIn = (UINT32)AMD_PWR_TBL_AC_Light[i].Var[step] * 1000;		// Unit: mW
 						break;
 
-					case K_BOARD_ID_G3TQ : /* G3TQ_G3TR with NV TSP function */
+					case K_BOARD_ID_G3WP : /* G3WP without NV TSP function */
 						if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 						{
 							if ((IS_MASK_SET(asPDDataS[PD_Port1].Status3, Pd_PortEnable)
@@ -1307,12 +1129,6 @@ void apml_mailbox_runtime_service(void)
 						}
 
 						break;
-
-					case K_BOARD_ID_G3V :
-						cmd = AMD_PWR_TBL_AC_Light_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_Light_G3V[i].Var[step] * 1000;		// Unit: mW
-						break;
 					}
 
 					apml_pwr_table_Index = 0x40;
@@ -1320,22 +1136,9 @@ void apml_mailbox_runtime_service(void)
 				}
 				else
 				{
-					switch (u8PMIC_MPS_Id)
-					{
-					case K_BOARD_ID_G3V :
-						cmd = AMD_PWR_TBL_AC_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_G3V[i].Var[step] * 1000;				// Unit: mW
-						break;
-
-					case K_BOARD_ID_G3TP : /* G3TP with NV TSP function*/
-					default :
-						cmd = AMD_PWR_TBL_AC[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
-						break;
-					}
-
+					cmd = AMD_PWR_TBL_AC[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_AC[i].Var[step] * 1000;				// Unit: mW
 					apml_pwr_table_Index = 0x50;
 					apml_power_table_ecram(cmd, msgIn);
 				}

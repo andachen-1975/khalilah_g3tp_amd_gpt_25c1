@@ -108,12 +108,12 @@ const UINT8 PD_SmartAdapterTab[][2] =
 #endif
 #if (SUPPORT_ADP_280W)
 	//====================================
-	// 230W  platform
+	// 280W  platform
 	//====================================
 	{ ((System_280W << 4) + No_ADP),			ADP_WMI_Null  		},
 	{ ((System_280W << 4) + ADP_PD_45W),		ADP_WMI_Small		},
 	{ ((System_280W << 4) + ADP_PD_65W),		ADP_WMI_Small		},
-	{ ((System_280W << 4) + ADP_PD_90W),		ADP_WMI_Small		},
+	{ ((System_280W << 4) + ADP_PD_90W),		ADP_WMI_Light		},
 	{ ((System_280W << 4) + ADP_PD_100W),		ADP_WMI_Light		},
 	{ ((System_280W << 4) + ADP_PD_140W),		ADP_WMI_Light		},
 	{ ((System_280W << 4) + No_ADP1),			ADP_WMI_Unknow		},
