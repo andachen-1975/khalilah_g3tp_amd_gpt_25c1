@@ -4866,7 +4866,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 		/*
 		 * The TM4 > 58'C  prochot
 		 */
-		if ((u8THERMISTOR3_TEMP > 58))
+		if ((u8THERMISTOR2_TEMP > 58))
 		{
 			u8OCP_Thm_On_Time++;
 
@@ -4876,7 +4876,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 				apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
 			}
 		}
-		else if ((u8THERMISTOR3_TEMP < 50))			// TM4 < 50
+		else if ((u8THERMISTOR2_TEMP < 50))			// TM4 < 50
 		{
 			//u8OCP_Thm_On_Time = 0;
 			//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
@@ -4891,7 +4891,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 
 		if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
 		{
-			if ((u8THERMISTOR3_TEMP > 62))					// TM4 > 62
+			if ((u8THERMISTOR2_TEMP > 62))					// TM4 > 62
 			{
 				u8OCP_Thm_Off_Time++;
 
@@ -4907,7 +4907,7 @@ void Thermistor62368Protection(void)		// BY PROJECT
 #endif
 				}
 			}
-			else if ((u8THERMISTOR3_TEMP < 56))				// TM4 < 56
+			else if ((u8THERMISTOR2_TEMP < 56))				// TM4 < 56
 			{
 				u8OCP_Thm_On_Time = 0;
 				CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
