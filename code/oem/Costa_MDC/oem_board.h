@@ -73,12 +73,29 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
-#define TLOCAL_PROCHOT_ON_15W_16Inch		73
-#define TLOCAL_PROCHOT_OFF_15W_16Inch		69
+#define TLOCAL_PROCHOT_ON_15W_16Inch		76
+#define TLOCAL_PROCHOT_OFF_15W_16Inch		71
 #define TLOCAL_PROCHOT_ON_15W_17Inch		70
 #define TLOCAL_PROCHOT_OFF_15W_17Inch		67
 #define TLOCAL_PROCHOT_ON_45W				78
 #define TLOCAL_PROCHOT_OFF_45W				69
+
+/*
+ * TM5 (62368) : CPU power limit 10W / Pro_hot
+ */
+#define TM5_POWER_LIMIT_ON_15W_16Inch		58
+#define TM5_POWER_LIMIT_OFF_15W_16Inch		50
+#define TM5_POWER_LIMIT_ON_15W_17Inch		61
+#define TM5_POWER_LIMIT_OFF_15W_17Inch		59
+// #define TM5_POWER_LIMIT_ON_45W				78
+// #define TM5_POWER_LIMIT_OFF_45W				69
+
+#define TM5_PROCHOT_ON_15W_16Inch		62
+#define TM5_PROCHOT_OFF_15W_16Inch		56
+#define TM5_PROCHOT_ON_15W_17Inch		65
+#define TM5_PROCHOT_OFF_15W_17Inch		63
+// #define TM5_PROCHOT_ON_45W				78
+// #define TM5_PROCHOT_OFF_45W				69
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout in Lid Close

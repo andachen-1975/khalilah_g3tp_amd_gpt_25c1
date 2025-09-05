@@ -28,8 +28,7 @@
 #define OMEN_G3WP					0x89	/* AMD Gorgon Point G3WP */
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
-
-#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1

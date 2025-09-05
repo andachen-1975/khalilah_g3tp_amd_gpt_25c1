@@ -4863,64 +4863,129 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			//&& ((u8THERMAL_MODE & 0x0F) == balance_mode))
 	   )
 	{
-		/*
-		 * The TM4 > 58'C  prochot
-		 */
-		if ((u8THERMISTOR2_TEMP > 58))
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
-			u8OCP_Thm_On_Time++;
-
-			if (u8OCP_Thm_On_Time >= 8)
+			/*
+			 * The TM4 > 58'C  prochot
+			 */
+			if ((u8THERMISTOR2_TEMP >= TM5_POWER_LIMIT_ON_15W_17Inch))
 			{
-				SET_MASK(Thermal62368Status, Trigger62368SetWatt);
-				apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
-			}
-		}
-		else if ((u8THERMISTOR2_TEMP < 50))			// TM4 < 50
-		{
-			//u8OCP_Thm_On_Time = 0;
-			//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-			////CLEAR_MASK(u8SYS_MISC6,fan_override);
-			//CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
-			if (IS_MASK_SET(Thermal62368Status, Trigger62368SetWatt))
-			{
-				CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
-				apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
-			}
-		}
+				u8OCP_Thm_On_Time++;
 
-		if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
-		{
-			if ((u8THERMISTOR2_TEMP > 62))					// TM4 > 62
-			{
-				u8OCP_Thm_Off_Time++;
-
-				if (u8OCP_Thm_Off_Time >= 3)
+				if (u8OCP_Thm_On_Time >= 8)
 				{
-					SET_MASK(u8SYS_MISC6,thm_iec_62368);
-					//SET_MASK(u8SYS_MISC6,fan_override);
-					SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
-					//SET_MASK(Thermal62368Status, Trigger62368SetWatt);
-					//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
-#if (IEC62368_S4_SUPPORT)
-					Thermistor62368Protection_Enter_S4();
-#endif
+					SET_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
 				}
 			}
-			else if ((u8THERMISTOR2_TEMP < 56))				// TM4 < 56
+			else if ((u8THERMISTOR2_TEMP <= TM5_POWER_LIMIT_OFF_15W_17Inch))			// TM4 < 50
 			{
-				u8OCP_Thm_On_Time = 0;
-				CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-				//CLEAR_MASK(u8SYS_MISC6,fan_override);
-				CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
-				//CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
-				//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
+				//u8OCP_Thm_On_Time = 0;
+				//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+				////CLEAR_MASK(u8SYS_MISC6,fan_override);
+				//CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+				if (IS_MASK_SET(Thermal62368Status, Trigger62368SetWatt))
+				{
+					CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
+				}
+			}
+
+			if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
+			{
+				if ((u8THERMISTOR2_TEMP >= TM5_PROCHOT_ON_15W_17Inch))					// TM4 > 62
+				{
+					u8OCP_Thm_Off_Time++;
+
+					if (u8OCP_Thm_Off_Time >= 3)
+					{
+						SET_MASK(u8SYS_MISC6,thm_iec_62368);
+						//SET_MASK(u8SYS_MISC6,fan_override);
+						SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
+						//SET_MASK(Thermal62368Status, Trigger62368SetWatt);
+						//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
+#if (IEC62368_S4_SUPPORT)
+						Thermistor62368Protection_Enter_S4();
+#endif
+					}
+				}
+				else if ((u8THERMISTOR2_TEMP <= TM5_PROCHOT_OFF_15W_17Inch))				// TM4 < 56
+				{
+					u8OCP_Thm_On_Time = 0;
+					CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+					//CLEAR_MASK(u8SYS_MISC6,fan_override);
+					CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+					//CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
+					u8OCP_Thm_Off_Time = 0;
+				}
+			}
+			else
+			{
 				u8OCP_Thm_Off_Time = 0;
 			}
 		}
 		else
 		{
-			u8OCP_Thm_Off_Time = 0;
+			/*
+			 * The TM4 > 58'C  prochot
+			 */
+			if ((u8THERMISTOR2_TEMP >= TM5_POWER_LIMIT_ON_15W_16Inch))
+			{
+				u8OCP_Thm_On_Time++;
+
+				if (u8OCP_Thm_On_Time >= 8)
+				{
+					SET_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
+				}
+			}
+			else if ((u8THERMISTOR2_TEMP <= TM5_POWER_LIMIT_OFF_15W_16Inch))			// TM4 < 50
+			{
+				//u8OCP_Thm_On_Time = 0;
+				//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+				////CLEAR_MASK(u8SYS_MISC6,fan_override);
+				//CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+				if (IS_MASK_SET(Thermal62368Status, Trigger62368SetWatt))
+				{
+					CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
+				}
+			}
+
+			if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
+			{
+				if ((u8THERMISTOR2_TEMP >= TM5_PROCHOT_ON_15W_16Inch))					// TM4 > 62
+				{
+					u8OCP_Thm_Off_Time++;
+
+					if (u8OCP_Thm_Off_Time >= 3)
+					{
+						SET_MASK(u8SYS_MISC6,thm_iec_62368);
+						//SET_MASK(u8SYS_MISC6,fan_override);
+						SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
+						//SET_MASK(Thermal62368Status, Trigger62368SetWatt);
+						//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
+#if (IEC62368_S4_SUPPORT)
+						Thermistor62368Protection_Enter_S4();
+#endif
+					}
+				}
+				else if ((u8THERMISTOR2_TEMP <= TM5_PROCHOT_OFF_15W_16Inch))				// TM4 < 56
+				{
+					u8OCP_Thm_On_Time = 0;
+					CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+					//CLEAR_MASK(u8SYS_MISC6,fan_override);
+					CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+					//CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
+					u8OCP_Thm_Off_Time = 0;
+				}
+			}
+			else
+			{
+				u8OCP_Thm_Off_Time = 0;
+			}
 		}
 	}
 	else
