@@ -60,7 +60,7 @@ need update build.bat merge pimc bin
 */
 const struct board_pmic_fw_info_struct board_pmic_info[]=
 {
-#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	{0,"G7JC_UMA_H484_H444  "},
 	{1,"G7JC_UMA_H404      	"},
 	{2,"G7JC_UMA_H12Xe      "},
@@ -79,7 +79,7 @@ const struct board_pmic_fw_info_struct board_pmic_info[]=
 
 UINT8 get_board_select_index(void)
 {
-#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 
 	switch (u8Board_Id)
 	{
@@ -456,7 +456,7 @@ UINT8 RT_Check_FW_Version(void)
 }
 void RT_GET_CRC_FW_VER(void)
 {
-#if ((PROJECT_PLATFORM != ENVY_PTL_DIS) || (PROJECT_PLATFORM != ENVY_PTL_UMA))
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 
 	switch (u8Board_Id)
 	{
