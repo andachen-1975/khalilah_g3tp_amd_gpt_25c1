@@ -1296,16 +1296,6 @@ void PSWReleased(void)
 {
 	if (u8BIOS_CMD != 0x5E)
 	{
-#ifdef SUP_26C1_SHUTDOWN_MODE
-
-		// For 26C1 Microsoft Long Power Button function
-		// BIOS needs to be notified when the power button is pressed for more than 4 seconds and then released
-		if (u16PSW_Timer <= (T_PSWOFF - 400))
-		{
-			ECQEvent(Q_PWR_BTN_RELEASE, SCIMODE_NORMAL);
-		}
-
-#endif
 		u16PSW_Timer = 0;       	/* reset counter */
 
 		if (u8System_Pwr_State != SYSTEM_S5_S0)
@@ -1314,6 +1304,10 @@ void PSWReleased(void)
 			 * release when system SLP_S3#/SLP_S4#/SLP_S5# ready
 			 */
 			PF_DNBSWON_OFF();
+#ifdef SUP_26C1_SHUTDOWN_MODE
+			// For 26C1 Microsoft Long Power Button function
+			ECQEvent(Q_PWR_BTN_RELEASE, SCIMODE_NORMAL);
+#endif
 		}
 
 #if (HP_TWO_STEPS_RESET_TIMER)
