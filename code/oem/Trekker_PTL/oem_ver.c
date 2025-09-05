@@ -40,15 +40,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JD";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/08/29";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "59121M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "59131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "591200";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "591300";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
@@ -57,15 +57,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JC";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/08/29";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55271M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55281M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "552700";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "552800";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
@@ -74,15 +74,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7KB";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/01";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta PTL-H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "250201M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "250301M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "250201";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "250300";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
