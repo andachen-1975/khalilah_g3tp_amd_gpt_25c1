@@ -400,6 +400,8 @@ void ClrBatCSPExtInfo(void)
  */
 void Bat1DataManager(void)		// [CHECKED]
 {
+	UINT8 i;
+
 	if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid)
 			&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)
 			&& IS_MASK_CLEAR(u8BAT1_MISC3, bat1_shipmode))
@@ -417,11 +419,21 @@ void Bat1DataManager(void)		// [CHECKED]
 
 		if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_hp_ct_label))
 		{
+			for (i = 0; i < sizeof(BAT1_CT_LABEL); i++)
+			{
+				BAT1_CT_LABEL[i] = 0;
+			}
+
 			u8SMBus1_Flag2 |= (F_BAT1_CT_Label);
 		}
 
 		if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_manufactor_name))
 		{
+			for (i = 0; i < 32; i++)
+			{
+				BAT1_MNAME[i] = 0;
+			}
+
 			u8SMBus1_Flag2 |= (F_BAT1_Mfg_Name);
 		}
 	}
