@@ -61,7 +61,7 @@
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 	#define Fan_FlashBIOS_RPM1_UMA		39
 	#define Fan_FlashBIOS_RPM2_UMA		37
-	#define Fan_FlashBIOS_RPM1_UMA_U	39
+	#define Fan_FlashBIOS_RPM1_UMA_U	40
 	#define Fan_FlashBIOS_RPM2_UMA_U	0
 #else // (PROJECT_PLATFORM == ENVY_RPL_14))
 	#define Fan_FlashBIOS_RPM1_UMA		39

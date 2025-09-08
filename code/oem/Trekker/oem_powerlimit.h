@@ -26,10 +26,10 @@
 		#define DPL1_TChgSamplePeriod_Thm		5           	// Unit: 1 second
 	#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 		#define DPL_StepSize                	(500/125)		// Power step size (mW, with 125mW step resolution)
-		#define DPL1_TChgSamplePeriod_Thm		16           	// Unit: 1 second
+		#define DPL1_TChgSamplePeriod_Thm		5           	// Unit: 1 second
 	#else // (PROJECT_PLATFORM == ENVY_RPL_14)
 		#define DPL_StepSize                	(500/125)		// Power step size (mW, with 125mW step resolution)
-		#define DPL1_TChgSamplePeriod_Thm		16           	// Unit: 1 second
+		#define DPL1_TChgSamplePeriod_Thm		5           	// Unit: 1 second
 	#endif
 #endif
 
