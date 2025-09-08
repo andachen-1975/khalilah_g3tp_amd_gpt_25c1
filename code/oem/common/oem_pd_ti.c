@@ -3671,7 +3671,9 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
  */
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
+#ifndef HYBRID_CHARGER_VOLT_LIMIT
 	UINT16	System_Port_Enable_Watt = 0;
+#endif
 
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
 	{
@@ -3708,7 +3710,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case System_100W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (65*2)))
+#else
 				if (u32Adp_Watt >= (65*2))
+#endif
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
 					{
@@ -3736,7 +3742,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 			case System_65W:
 			case System_45W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
+#else
 				if (u32Adp_Watt >= (45*2))
+#endif
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
 					{
@@ -3918,7 +3928,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 				break;
 
-			
+
 			default:
 				break;
 			}
@@ -3926,8 +3936,8 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		else if (SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5)
 		{
 			//			if (u32Adp_Watt && (ECWTemp1 >= 100))
-#ifdef TI_VOLT_LIMIT
-			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt != 0))
 #else
 			switch (u8SUITABLE_ADAPTER_ID)
 			{

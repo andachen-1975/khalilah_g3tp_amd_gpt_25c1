@@ -28,6 +28,7 @@
 #define OMEN_G3WP					0x89	/* AMD Gorgon Point G3WP */
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
+
 #define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
@@ -496,7 +497,7 @@
 #define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
 #define FanStallToS4                TRUE
-//#define ACOut_NoProchot
+#define ACOut_NoProchot
 #define SUP_CPUT_AVG_CHANGE						/* For HP & Thermal define > to 16s/8s (Rising/Falling).	*/
 #define WA_CPU_TEMP_ABNORMAL
 //-----------------------------------------------------------------------------
@@ -717,6 +718,7 @@
 #define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
 #define SUP_FN_MAJOR_HOTKEY
 #define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
+#define HYBRID_CHARGER_VOLT_LIMIT
 //
 //-----------------------------------------------------------------------------
 // Other
