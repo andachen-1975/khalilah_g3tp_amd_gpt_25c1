@@ -151,6 +151,7 @@ UINT16 SetupHwVcLimit(void)
 			/* define 85C to assert alarm (3% thermistor) */
 			u16hw_vc_limit = 0x013C;
 		}
+
 		break;
 #endif
 #if (PROJECT_PLATFORM == OB3_RPL)

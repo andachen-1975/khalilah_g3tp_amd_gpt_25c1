@@ -534,10 +534,8 @@ void InitCharger(void)
 	 */
 	u16SBC_DISCHG_I = BQ24800_0x39_Setting;
 	write_bat_charger(SBC_C_DC_I, &u16SBC_DISCHG_I);
-
 	u16SBC_Input_Current = BQ24800_0x3F_Setting_Init;
 	write_bat_charger(SBC_C_INPUT_CURR, &u16SBC_Input_Current);
-
 #if (SUPPORT_M1_EC)
 	u16SBC_Charge_Current = 256;
 	write_bat_charger(SBC_C_CHG_I, &u16SBC_Charge_Current);

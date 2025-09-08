@@ -668,6 +668,11 @@ void DoWmiDisCharge(void)		// [CHECKED]
 	CLEAR_MASK(u8BAT1_CHARGE_STATUS, bat_incharge);
 	CLEAR_MASK(u8BAT1_STATE, bat_charging);
 	SET_MASK(u8BAT1_STATE, bat_discharging);
+	/* For RCTO WMI issue:
+	 * It takes more than 10 seconds for the battery icon to switch to DC mode after discharge command.
+	 */
+	SetACOffLine();
+	ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
 }
 
 /**
@@ -792,6 +797,12 @@ void WmiChargeMode(void)		// [CHECKED]
 	case WMI_ChargeReset:
 		u8WMI_CHARGE_MODE = 0x00;
 		SetChargerFlowState(NoBatteryToCharging);
+#ifdef HP_BAT_SHIP_MODE
+		u8BAT1_SHIP_MODE_STEP = 0x00;
+#endif
+#ifdef HP_BAT_STORAGE_MODE
+		u8BAT1_STORAGE_MODE_STEP = 0x00;
+#endif
 		TurnOffChgBAT1();
 		break;
 
@@ -821,6 +832,20 @@ void WmiChargeMode(void)		// [CHECKED]
 
 	case WMI_ChargeIdle:
 		DoWmiChargeIdle();
+
+	case WMI_ShipModeCmd:
+#ifdef HP_BAT_SHIP_MODE
+		u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
+#endif
+		break;
+	
+	case WMI_StorageModeCmd:
+#ifdef HP_BAT_STORAGE_MODE
+		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
+#endif
+		break;
+
+	default:
 		break;
 	}
 

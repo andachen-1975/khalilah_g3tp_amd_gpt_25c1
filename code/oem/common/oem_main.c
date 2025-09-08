@@ -1106,29 +1106,22 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 {
 #if (BAT_CHARGER_SUPPORT)
 
-	if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop) || (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Fail))
-	{
+	if ((((u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Stop) && (u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Fail))
 #ifdef HP_BAT_STORAGE_MODE
-
-		if ((u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
-		{
-			;
-		}
-		else
-		{
-			CheckBatShipComplete();
-			SetBatDisChgPin();
-			Bat1DataManager();
-			/* charging control */
-			ChargerManager();
-		}
-
-#else
+			|| (u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop)
+#endif
+		)
+			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
+	{
+		;
+	}
+	else
+	{
+		CheckBatShipComplete();
 		SetBatDisChgPin();
 		Bat1DataManager();
 		/* charging control */
 		ChargerManager();
-#endif
 	}
 
 	/* battery trip point function */

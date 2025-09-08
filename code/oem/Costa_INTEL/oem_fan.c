@@ -1008,8 +1008,6 @@ void InitThermalTable1(void)
 					index++;
 				}
 			}
-
-			
 		}
 		else
 		{
@@ -1090,6 +1088,7 @@ void InitThermalTable1(void)
 				}
 			}
 		}
+
 		break;
 #endif
 #if (PROJECT_PLATFORM == OB3_RPL)

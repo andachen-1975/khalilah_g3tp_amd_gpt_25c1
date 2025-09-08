@@ -68,6 +68,8 @@
  * 03h = Trickle Charging
  * 04h = Reset battery to normal operation
  * 05h = Set battery to Idle/Shutdown state
+ * 06h = Set battery to Shipping Mode
+ * 07h = Set battery to storage mode
  */
 #define WMI_Normal              0x00
 #define WMI_Charge              0x01
@@ -75,6 +77,8 @@
 #define WMI_TrickleCharge       0x03
 #define WMI_ChargeReset         0x04
 #define WMI_ChargeIdle          0x05
+#define WMI_ShipModeCmd   		0x06
+#define WMI_StorageModeCmd		0x07
 
 /*
  * bit [5:4]  status
