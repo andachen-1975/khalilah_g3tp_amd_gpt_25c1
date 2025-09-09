@@ -32,8 +32,8 @@
 #define G3WB_PTL_H					0x13
 
 //#define PROJECT_PLATFORM			G3W_RPL_HXR
-//#define PROJECT_PLATFORM			G3WA_ARL_HXR
-#define PROJECT_PLATFORM			G3WB_PTL_H
+#define PROJECT_PLATFORM			G3WA_ARL_HXR
+//#define PROJECT_PLATFORM			G3WB_PTL_H
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -53,7 +53,11 @@
 	//#define HP_25C1_BATTERY_CHANGED			/* Disable this function on M1 EC */
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
-	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#if (PROJECT_PLATFORM == G3WA_ARL_HXR)	/* For S/T */
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
+	#else
+		#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
+	#endif
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
