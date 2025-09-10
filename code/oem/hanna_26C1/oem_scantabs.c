@@ -1798,7 +1798,7 @@ void HotKey_Fn_LEFT(UINT8 event)
 	}
 	else
 	{
-		e0_prefix_code(0x6B, event);                // E0 6B
+		e0_prefix_code(0x6C, event);				/* E0 6C (Home) */
 	}
 }
 
@@ -1835,7 +1835,7 @@ void HotKey_Fn_RIGHT(UINT8 event)
 	}
 	else
 	{
-		e0_prefix_code(0x74, event);                // E0 74
+		e0_prefix_code(0x69, event);				/* E0 69 (End) */
 	}
 }
 
