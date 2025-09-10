@@ -84,6 +84,23 @@ typedef enum
 #define TLOCAL_PROCHOT_OFF_45W				69
 
 /*
+ * TM5 (62368) : CPU power limit 10W / Pro_hot
+ */
+#define TM5_POWER_LIMIT_ON_15W_16Inch		58
+#define TM5_POWER_LIMIT_OFF_15W_16Inch		50
+#define TM5_POWER_LIMIT_ON_15W_17Inch		61
+#define TM5_POWER_LIMIT_OFF_15W_17Inch		59
+// #define TM5_POWER_LIMIT_ON_45W				78
+// #define TM5_POWER_LIMIT_OFF_45W				69
+
+#define TM5_PROCHOT_ON_15W_16Inch		62
+#define TM5_PROCHOT_OFF_15W_16Inch		56
+#define TM5_PROCHOT_ON_15W_17Inch		65
+#define TM5_PROCHOT_OFF_15W_17Inch		63
+// #define TM5_PROCHOT_ON_45W				78
+// #define TM5_PROCHOT_OFF_45W				69
+
+/*
  * EC Shutdown : Local Temperature over limit and timeout in Lid Close
  */
 #define TLOCAL_LID_CLOSE_SHUTDOWN       			99
@@ -93,7 +110,7 @@ typedef enum
  * EC Hiberantion : Local Temperature over limit and timeout
  */
 #define TLOCAL_HOT_S4             		80
-#define TLOCAL_HOT_S4_15W_17Inch        75
+#define TLOCAL_HOT_S4_15W_17Inch        73
 #define TIME_LOCAL_HOT_S4				10
 
 #define K_AC_DC_PROCHOT_TIME		10		/* unit is 100ms */
@@ -102,7 +119,7 @@ typedef enum
  * Over Current Protect time value define
  */
 
-#define T_SYS_AC_OCP_PEAK			8		/* 8 * 5ms = 40 ms */
+#define T_SYS_AC_OCP_PEAK			6		/* 6 * 5ms = 30 ms */
 #define T_SYS_AC_OCP				32		/* 32 * 5ms = 160 ms */
 #define T_SYS_AC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 #define T_SYS_DC_OCP_PEAK			8		/* 8 * 5ms = 40 ms */

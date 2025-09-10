@@ -1555,6 +1555,16 @@ void PM2_Cmd_A5(void)
 }
 
 /*
+ * Command A8H : TS_RST on/off
+ */
+void PM2_Cmd_A8(void)
+{
+	TS_RST_ON();
+	DelayXms(5);
+	TS_RST_OFF();
+}
+
+/*
  * Command AEH : LTE module power on
  */
 void PM2_Cmd_AE(void)
@@ -2416,6 +2426,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xA5:
 		PM2_Cmd_A5();
+		break;
+
+	case 0xA8:
+		PM2_Cmd_A8();
 		break;
 
 	case 0xAE:
