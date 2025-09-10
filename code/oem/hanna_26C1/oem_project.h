@@ -22,11 +22,6 @@
 #define G3TC_RPL_HXR				0x03
 #define G3TE_RPL_HXR_GN22_BD1		0x04
 
-//#define PROJECT_PLATFORM			G3T_G3TB_G3U_ARL
-//#define PROJECT_PLATFORM			G3TA_RPL_HR
-//#define PROJECT_PLATFORM			G3TC_RPL_HXR
-//#define PROJECT_PLATFORM			G3TE_RPL_HXR_GN22_BD1
-
 #define G3W_RPL_HXR					0x11
 #define G3WA_ARL_HXR				0x12
 #define G3WB_PTL_H					0x13
@@ -67,7 +62,10 @@
 //	#define SUPPORT_RIOT_SKU
 //#endif
 #define SEPARATE_POWER_LIMIT
+//#define SUP_FN_MAJOR_HOTKEY
+//#define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
 #define KBBL_ZONE_INVERSE
+
 /****************************************************************************
  *
  *
@@ -242,8 +240,6 @@
 			//#define PECI_OVER_ESPI_INTERRUPT_MODE				//NO defined is legacy mode (org method)
 			//#define ERPMC_PROTECT
 		#endif
-
-
 	#else
 		#define ESPI_INTERFACE_SUPPORT  FALSE
 		#define VW_SCI_SMI_SUPPORT		FALSE
@@ -272,9 +268,6 @@
 	#endif
 	#define SUP_NV_SPL_fPPT_sPPT
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
-//#ifndef EC_INDIRECT_FOLLOW
-//	#define M1K_DLMBase			0x6000
-//#endif
 
 /* GPU Platform Setting */
 #define AMD_THERMAL_SUPPORT 	    FALSE   /* TRUE : Support AMD VGA thermal sensor */
@@ -390,7 +383,6 @@
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
 #define LOCK_PWRSW_DISCONNECT_MODE
 
-
 /*
  * HP feature
  */
@@ -435,6 +427,7 @@
 #define HP_TWO_RTC_TIMER			FALSE	// For Win11 two RTC timer
 #define HP_TWO_STEPS_RESET_TIMER	FALSE
 #define HP_PWRBTN_RESET_RTC			TRUE
+#define SUP_26C1_SHUTDOWN_MODE
 //#define HP_LidCloseDisableIKB             // When Lid close, EC need disable internal keyboard.
 //new spec #define HP_ECIdleBlinkLED    	// blinking CapsLED during EC in idle
 #define HP_BLT_SUPPORT				TRUE
@@ -735,7 +728,7 @@
 
 #define SATColNum					5		// The Column Number of SmartAdapterTab
 
-//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
+#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other
@@ -752,9 +745,13 @@
 #define EC_RTC_TIMER_SUPPORT           	TRUE    // True : Support EC external timer2 emulates RTC function.
 #define EC_RTC_TIMER_CAL_SUPPORT        TRUE    // True : To add/sub offset time of EC RTC time in S5,S4,and S3.
 #define EC_THERMISTOR_SUPPORT       	TRUE    //
-#define THERMISTOR1_SUPPORT				TRUE	// True : Read TM4 thermistor
+#define THERMISTOR1_SUPPORT				TRUE	// True : Read TM6 thermistor
 #define THERMISTOR2_SUPPORT				FALSE	// True : Read TM5 thermistor
-#define THERMISTOR3_SUPPORT				TRUE	// True : Read TMs6 thermistor
+#define THERMISTOR3_SUPPORT				TRUE	// True : Read TM4 thermistor
+#if (THERMISTOR3_SUPPORT)
+	//	#define AMD_STT_V20_TM4						/* Define : Enable TM4 to STT temperature */
+#endif
+//#define THERMISTOR4_SUPPORT						/* Define : Get TM0 temperature */
 #define EC_ADAPTER_RECHECK      		TRUE    //
 #define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
 #define EC_USBD_DYNAMIC_CHARGE			FALSE	// True: Support USB dynamic charge with ILIM_SEL pin (CDP and SDP2 switch on S0)
@@ -872,7 +869,12 @@
 /*
  * Battery Charger IC
  */
+//#define ISL95522
+//#define ISL9238
 #define BQ24800
+//#define BQ25728
+//#define ISL9241
+
 //-----------------------------------------------------------------------------
 #endif  //OEM_Project_H
 /*-----------------------------------------------------------------------------
