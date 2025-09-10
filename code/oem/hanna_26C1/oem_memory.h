@@ -1222,6 +1222,10 @@ typedef struct _BAT_Type_Data
 #endif
 
 #define u8SYS_MISC4 	           	ECMEM_U8(ECRAM+0xA7)
+#ifdef SUP_TREKKER_CHECK_X_7
+	#define Trekker_G7JY				BIT0 	/* 1 : Trekker X UMA G7JY */
+	#define Trekker_G7JZ  		        BIT1	/* 1 : Trekker X DIS G7JZ */
+#endif
 #define sku_metal					BIT2 	/* 1 : Metal SKU */
 #define ace_14  		            BIT3	/* 1 : 14" LCD */
 #define ace_15 	                	BIT4 	/* 1 : 15" LCD */
@@ -1253,9 +1257,14 @@ typedef struct _BAT_Type_Data
 //#define EC_M93_STRP     			BIT7	// 0: M93
 
 #define u8DTTStatus					ECMEM_U8(ECRAM+0xAC)
-#define HP_DTT_RSOC_Small_20		BIT0
-#define DTT_AdaterSmallThan65W		BIT7
-
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+	#define HP_DTT_AC_PERF				BIT0
+	#define HP_DTT_DC_PERF				BIT1
+	#define HP_DTT_BALANCE				BIT2
+#else
+	#define HP_DTT_RSOC_Small_20		BIT0
+	#define DTT_AdaterSmallThan65W		BIT7
+#endif
 #define u8SMART_ADAPTER_STATUS  	ECMEM_U8(ECRAM+0xAD)
 #define u8BIOS_KBLED_TIMEOUT 		ECMEM_U8(ECRAM+0xAE)
 #define u8GPU_TYPE              	ECMEM_U8(ECRAM+0xAF)	/* VGA type */
@@ -3145,6 +3154,9 @@ typedef struct _PD_INT_STS
 	#define TBT_updateCmdFail	BIT1
 	#define TBT_updateCmdDone	BIT2
 	#define TBT_updateBBR_Sta	BIT3		// send BBR start cmd success.
+	#ifdef SUP_BBR_DEBUG_FLAG
+		#define TBT_StartCmdSet		BIT4
+	#endif
 #else
 	/* Free 0x0C0F */
 #endif
@@ -3856,7 +3868,7 @@ typedef struct _Wakeup_Reason
 #define HPALT_SEND_MSG_to_HOOK      0x0D
 #define HPALT_DISCONNECTED          0x0E
 #define HPALT_NOTREADY              0x0F
-#define HPALT_WaitStateTime			10	// Timebase : 100ms
+#define HPALT_WaitStateTime			15	// Timebase : 100ms
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //--- PDx_HP_HOOK_STATE definitions [BEGIN]
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -4672,47 +4684,69 @@ typedef struct _MSG_INFO
 /* OEM RAM 1E (0008:1E00 ~ 0008:1EFF)                                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-#define u16MPS_CPU_Device_ID_Tbl	ECMEM_U16(OEMRAM1E+0x00)
-#define u16MPS_CPU_Config_ID_Tbl	ECMEM_U16(OEMRAM1E+0x02)
-#define u16MPS_CPU_Version_ID_Tbl	ECMEM_U16(OEMRAM1E+0x04)
-#define u16MPS_CPU_Checksum_Tbl		ECMEM_U16(OEMRAM1E+0x06)
+#if (PMIC_FW_UPDATE_MPS_CPU)
+	#define u16MPS_CPU_Device_ID_Tbl		ECMEM_U16(OEMRAM1E+0x00)
+	#define u16MPS_CPU_Config_ID_Tbl		ECMEM_U16(OEMRAM1E+0x02)
+	#define u16MPS_CPU_Version_ID_Tbl		ECMEM_U16(OEMRAM1E+0x04)
+	#define u16MPS_CPU_Checksum_Tbl			ECMEM_U16(OEMRAM1E+0x06)
 
-#define u16MPS_CPU_Device_ID		ECMEM_U16(OEMRAM1E+0x08)
-#define u16MPS_CPU_Config_ID		ECMEM_U16(OEMRAM1E+0x0A)
-#define u16MPS_CPU_Version_ID		ECMEM_U16(OEMRAM1E+0x0C)
-#define u16MPS_CPU_Checksum			ECMEM_U16(OEMRAM1E+0x0E)
+	#define u16MPS_CPU_Device_ID			ECMEM_U16(OEMRAM1E+0x08)
+	#define u16MPS_CPU_Config_ID			ECMEM_U16(OEMRAM1E+0x0A)
+	#define u16MPS_CPU_Version_ID			ECMEM_U16(OEMRAM1E+0x0C)
+	#define u16MPS_CPU_Checksum				ECMEM_U16(OEMRAM1E+0x0E)
 
-#define u16MPS_CPU_Device_ID_After	ECMEM_U16(OEMRAM1E+0x10)
-#define u16MPS_CPU_Config_ID_After	ECMEM_U16(OEMRAM1E+0x12)
-#define u16MPS_CPU_Version_ID_After	ECMEM_U16(OEMRAM1E+0x14)
-#define u16MPS_CPU_Checksum_After	ECMEM_U16(OEMRAM1E+0x16)
-/* Free 0x1E18 ~ 0x1E1F */
+	#define u16MPS_CPU_Device_ID_After		ECMEM_U16(OEMRAM1E+0x10)
+	#define u16MPS_CPU_Config_ID_After		ECMEM_U16(OEMRAM1E+0x12)
+	#define u16MPS_CPU_Version_ID_After		ECMEM_U16(OEMRAM1E+0x14)
+	#define u16MPS_CPU_Checksum_After		ECMEM_U16(OEMRAM1E+0x16)
+	/* Free 0x1E18 ~ 0x1E1F */
 
-#define u8MPS_CPU_Fail_Status		ECMEM_U8(OEMRAM1E+0x20)
-#define u8MPS_CPU_Update_Step		ECMEM_U8(OEMRAM1E+0x21)
-#define u8MPS_CPU_MSIC				ECMEM_U8(OEMRAM1E+0x22)
-#define MPS_CPU_Force_Update		BIT0
-#define u8MPS_CPU_Force_Index		ECMEM_U8(OEMRAM1E+0x23)
-/* Free 0x1E24 ~ 0x1E2F */
+	#define u8MPS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x20)
+	#define u8MPS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x21)
+	#define u8MPS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x22)
+	#define MPS_CPU_Force_Update			BIT0
+	#define u8MPS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x23)
+	/* Free 0x1E24 ~ 0x1E2F */
+#elif (PMIC_FW_UPDATE_AOS)
+	#define u8AOSVcore_Vendor_ID_CHIP		ECMEM_U8(OEMRAM1E+0x00)
+	#define u8AOSVcore_Product_ID_CHIP		ECMEM_U8(OEMRAM1E+0x01)
+	#define u8AOSVcore_Config_ID_CHIP		ECMEM_U8(OEMRAM1E+0x02)
+	#define u8AOSVcore_Revision_ID_CHIP		ECMEM_U8(OEMRAM1E+0x03)
+	#define u8AOSVcore_Config_ID_TBL		ECMEM_U8(OEMRAM1E+0x04)
+	#define u8AOSVcore_Revision_ID_TBL		ECMEM_U8(OEMRAM1E+0x05)
+	#define u8AOSVcore_Config_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x06)
+	#define u8AOSVcore_Revision_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x07)
+	/* Free 0x1E08 ~ 0x1E0F */
 
-#define u8_PMIC_Device_Type			ECMEM_U8(OEMRAM1E+0x30)
-#define u8_PMIC_Device_Status		ECMEM_U8(OEMRAM1E+0x31)
-/* Free 0x1E32 ~ 0x1E37 */
+	#define u8AOSVcore_CRC_Cnt				ECMEM_U8(OEMRAM1E+0x0E)
+	#define u8AOSVcore_Rewrit_Cnt			ECMEM_U8(OEMRAM1E+0x0F)
+
+	#define u8AOS_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x10)
+	#define u8AOS_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x11)
+	#define u8AOS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x12)
+	#define AOS_CPU_Force_Update			BIT0
+	#define u8AOS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
+	/* Free 0x1E14 ~ 0x1E2F */
+#endif
+#define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
+#define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)
+/* Free 0x1E32 ~ 0x1E33 */
 #if (CONFIG_RICHTEK_RT3645)
 	#define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1E+0x34)
 #endif
+
 /* ### 0x1E38 ~ 0x1EFF ###
  * TI TPS6699x TFU (2K appconfig) update used
  */
-#define u8_TFUCtrl					ECMEM_U8(OEMRAM1E+0x38)
-#define u8_TFUStateMachine			SD_Ptr_uchar_8(OEMRAM1E+0x39)
+#define u8_TFUCtrl						ECMEM_U8(OEMRAM1E+0x38)
+#define u8_TFUStateMachine				SD_Ptr_uchar_8(OEMRAM1E+0x39)
 /*reserved 1 byte for 2 pd chip */
-#define u8_TFUProcRetry				ECMEM_U8(OEMRAM1E+0x3B)
-#define MAX_TFUUPDATE_RETRY			3
-#define u8_TFUdebug0				ECMEM_U8(OEMRAM1E+0x3C)
+#define u8_TFUProcRetry					ECMEM_U8(OEMRAM1E+0x3B)
+#define MAX_TFUUPDATE_RETRY				3
+#define u8_TFUdebug0					ECMEM_U8(OEMRAM1E+0x3C)
 /* Free 0x1E3D ~ 0x1E3F */
 
-#define u8_buf						SD_Ptr_uchar_8(OEMRAM1E+0x40)
+#define u8_buf							SD_Ptr_uchar_8(OEMRAM1E+0x40)
 
 /*****************************************************************************/
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
@@ -4723,9 +4757,15 @@ typedef struct _MSG_INFO
 #define u8RT_VR_Fail_Status			ECMEM_U8(OEMRAM1F+0x01)
 #define u8RT_FW_VERSION				ECMEM_U8(OEMRAM1F+0x02)
 #define u8RT_FW_VERSION_MSB			ECMEM_U8(OEMRAM1F+0x03)
-
-#if (CONFIG_RICHTEK_RT3700)
 #define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
+#define nvm_checksum				BIT0
+#define nvm_program_pass			BIT1
+#define nvm_overflow				BIT2
+#define nvm_finished				BIT3
+#define nvm_reload					BIT4
+#define nvm_not_program				BIT5
+#define nvm_not_finished			BIT6
+#define nvm_not_reload				BIT7
 // Bit 0 - 0: NVM checksum check pass
 //		   1: NVM checksum check fail
 // Bit 1 - 0: NVM programming pass
@@ -4743,6 +4783,7 @@ typedef struct _MSG_INFO
 // Bit 7 - 0 : NVM reload NOT finish
 //		   1 : NVM reload finished
 #define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#if (CONFIG_RICHTEK_RT3700)
 #define u16RT_MFR_ID				ECMEM_U16(OEMRAM1F+0x06)
 #define u16RT_MFR_MODEL				ECMEM_U16(OEMRAM1F+0x08)
 #define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x0A)
@@ -4756,27 +4797,8 @@ typedef struct _RT_Check_Update_bit
 } U_RT_Check_Update_bit;
 #define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
 #define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
-#endif
 
-#if (CONFIG_RICHTEK_RT3645)
-#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
-// Bit 0 - 0: NVM checksum check pass
-//		   1: NVM checksum check fail
-// Bit 1 - 0: NVM programming pass
-//		   1: NVM programming fail
-// Bit 2 - 0: NVM is NOT overflowed
-//		   1: NVM is overflowed
-// Bit 3 - 0 : NVM programming finished
-//		   1 : NVM programming in progress
-// Bit 4 - 0 : NVM reload finished
-//         1 : NVM reload in progress
-// Bit 5 - 0 : NVM is NOT allowed to be programmed
-//         1 : NVM programming is allowed
-// Bit 6 - 0 : NVM programming NOT finish
-//		   1 : NVM programming finished
-// Bit 7 - 0 : NVM reload NOT finish
-//		   1 : NVM reload finished
-#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#elif (CONFIG_RICHTEK_RT3645)
 #define u8RT_PRODUCT_ID				ECMEM_U8(OEMRAM1F+0x06)
 #define u8RT_CONFIG_ID				ECMEM_U8(OEMRAM1F+0x07)
 #define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x08)
@@ -4794,44 +4816,39 @@ typedef struct _RT_Check_Update_bit
 } U_RT_Check_Update_bit;
 #define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
 #define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
-#endif
 
-#if (CONFIG_RICHTEK_RT3674)
-#define u8RT_NVM_STATUS				ECMEM_U8(OEMRAM1F+0x04)
-// Bit 0 - 0: NVM checksum check pass
-//		   1: NVM checksum check fail
-// Bit 1 - 0: NVM programming pass
-//		   1: NVM programming fail
-// Bit 2 - 0: NVM is NOT overflowed
-//		   1: NVM is overflowed
-// Bit 3 - 0 : NVM programming finished
-//		   1 : NVM programming in progress
-// Bit 4 - 0 : NVM reload finished
-//         1 : NVM reload in progress
-// Bit 5 - 0 : NVM is NOT allowed to be programmed
-//         1 : NVM programming is allowed
-// Bit 6 - 0 : NVM programming NOT finish
-//		   1 : NVM programming finished
-// Bit 7 - 0 : NVM reload NOT finish
-//		   1 : NVM reload finished
-#define u8RT_NVM_ErrorCNT			ECMEM_U8(OEMRAM1F+0x05)
+#elif (CONFIG_RICHTEK_RT3674)
 #define u8RT_PRODUCT_ID				ECMEM_U8(OEMRAM1F+0x06)
 #define u8RT_CONFIG_ID				ECMEM_U8(OEMRAM1F+0x07)
 #define u8RT_REVISION_ID			ECMEM_U8(OEMRAM1F+0x08)
 #define u8RT_CRC1					ECMEM_U8(OEMRAM1F+0x09)
 #define u8RT_CRC2					ECMEM_U8(OEMRAM1F+0x0A)
-
 #define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x10)
 #define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x12)
-typedef struct _RT_Check_Update_bit
-{
-	UINT8   u8RT_Buf[4];    		/* [0xDF:0xDC] - PD_RspCode_P1[4] */
-} U_RT_Check_Update_bit;
-#define uRT_Check_Update			(*((U_RT_Check_Update_bit *)(OEMRAM1F+0x14)))
-#define u16RT_Check_Update			uRT_Check_Update.u8RT_Buf
+#define u16ReUpdate_count			ECMEM_U8(OEMRAM1F+0x14)
+#define u8RT_PageCount				ECMEM_U8(OEMRAM1F+0x15)
+#define u8RT_PmicAddress			ECMEM_U8(OEMRAM1F+0x16)
+#define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1F+0x20)
+
+#elif (CONFIG_RICHTEK_RT3676)
+#define u16RT_MFR_ID				ECMEM_U16(OEMRAM1F+0x06)
+#define u16RT_MFR_MODEL				ECMEM_U16(OEMRAM1F+0x08)
+#define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x0A)
+#define u16RT_REVISION_ID			ECMEM_U16(OEMRAM1F+0x0C)
+#define u8RT_MFR_CONFIG_ID			ECMEM_U8(OEMRAM1F+0x0E)
+#define u8RT_MFR_PROJ_CODE			ECMEM_U8(OEMRAM1F+0x0F)
+#define u32RT_CRC					ECMEM_U32(OEMRAM1F+0x10)
+#define u16RT_FW_VERSION			ECMEM_U16(OEMRAM1F+0x14)
+
+#define u16RT_cmd_cnt_check			ECMEM_U16(OEMRAM1F+0x16)
+#define u16update_cmd_cnt			ECMEM_U16(OEMRAM1F+0x18)
+#define u16RT_CmdCount				ECMEM_U16(OEMRAM1F+0x1A)
+#define u8RT_PageCount				ECMEM_U8(OEMRAM1F+0x1C)
+#define u8RT_PmicAddress			ECMEM_U8(OEMRAM1F+0x1D)
+#define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1F+0x20)
 #endif
 
-/* Free 0x1F18 ~ 0x1FFF */
+/* Free 0x1F24 ~ 0x1FFF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
 

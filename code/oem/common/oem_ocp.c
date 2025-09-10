@@ -221,7 +221,6 @@ void SetPDAdpOcpMode(void)
 					}
 
 					break;
-				
 
 				case (System_230W << 4):
 					if (u16PD_SysWatt >= (100*2))
@@ -239,7 +238,6 @@ void SetPDAdpOcpMode(void)
 					}
 
 					break;
-			
 
 				case (System_280W << 4):
 					if (u16PD_SysWatt >= (100*2))
@@ -259,54 +257,53 @@ void SetPDAdpOcpMode(void)
 					break;
 				}
 
-		/* PD AC mode OCP high limit : SysAdapter x 1, unit is 10mW */
-		u16AC_SYSI_HiLimit=((u32_ac_watt)*50);
-		/* AC mode OCP Low limit is -6W, unit is 10mW */
-		u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
+				/* PD AC mode OCP high limit : SysAdapter x 1, unit is 10mW */
+				u16AC_SYSI_HiLimit=((u32_ac_watt)*50);
+				/* AC mode OCP Low limit is -6W, unit is 10mW */
+				u16AC_SYSI_LoLimit=((u32_ac_watt - (6*2))*50);
 #if ((PROJECT_PLATFORM == G3T_G3TB_G3U_ARL) || (PROJECT_PLATFORM == G3TA_RPL_HR) || (PROJECT_PLATFORM == G3TC_RPL_HXR))
-		/* AC mode peak OCP is Sys adapter x1.1, unit is 10mW */
-		u16AC_Ocp_Peak=(((u32_ac_watt * 110) / 100)*50);
+				/* AC mode peak OCP is Sys adapter x1.1, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 110) / 100)*50);
 #elif ((PROJECT_PLATFORM == OMEN_G3TP) || (PROJECT_PLATFORM == OMEN_G3V))
-		/* AC mode peak OCP is Sys adapter x1.11, unit is 10mW */
-		u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
+				/* AC mode peak OCP is Sys adapter x1.11, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 111) / 100)*50);
 #else
-		/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
-		u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
+				/* AC mode peak OCP is Sys adapter x1.15, unit is 10mW */
+				u16AC_Ocp_Peak=(((u32_ac_watt * 115) / 100)*50);
 #endif
-		u16SBC_InCurr = u32AC_Limit_Boost_On;
+				u16SBC_InCurr = u32AC_Limit_Boost_On;
+			}
+			else
+			{
+				u16AC_SYSI_HiLimit = 0;
+				u16AC_SYSI_LoLimit = 0;
+				u16AC_Ocp_Peak = 0;
+				u32AC_Limit_Boost_On = 0;
+				u32ACLimit_BoostOff = 0;
+				u32ACLimit_S5 = 0;
+			}
+
+			break;
+		}
+
+		bTemp1++;
+
+		if ((PD_SmartAdapterTab[bTemp1][0]) == 0xFF)
+		{
+			u8SMART_ADAPTER_STATUS = ADP_WMI_Unknow;
+			u16AC_SYSI_HiLimit = ((5*2)*50);
+			u16AC_SYSI_LoLimit = (((5-2)*2)*50);
+			u16AC_Ocp_Peak = (((5+5)*2)*50);
+			/* smart boost on charger input current is real ((PD current x10) x 0.9) */
+			u32AC_Limit_Boost_On = ((((5)*2)* 9000)/u32PDAdp_Volt);
+			u32ACLimit_BoostOff = ((((5)*2)*10000)/u32PDAdp_Volt);
+			u32ACLimit_S5 = ((((5)*2)*10000)/u32PDAdp_Volt);
+			/* smart charger input current is PD current x 0.9 */
+			u16SBC_InCurr = u32AC_Limit_Boost_On;
+			break;
+		}
 	}
-	else
-	{
-		u16AC_SYSI_HiLimit = 0;
-		u16AC_SYSI_LoLimit = 0;
-		u16AC_Ocp_Peak = 0;
-		u32AC_Limit_Boost_On = 0;
-		u32ACLimit_BoostOff = 0;
-		u32ACLimit_S5 = 0;
-	}
-
-	break;
-}
-
-bTemp1++;
-
-if ((PD_SmartAdapterTab[bTemp1][0]) == 0xFF)
-{
-	u8SMART_ADAPTER_STATUS = ADP_WMI_Unknow;
-	u16AC_SYSI_HiLimit = ((5*2)*50);
-	u16AC_SYSI_LoLimit = (((5-2)*2)*50);
-	u16AC_Ocp_Peak = (((5+5)*2)*50);
-	/* smart boost on charger input current is real ((PD current x10) x 0.9) */
-	u32AC_Limit_Boost_On = ((((5)*2)* 9000)/u32PDAdp_Volt);
-	u32ACLimit_BoostOff = ((((5)*2)*10000)/u32PDAdp_Volt);
-	u32ACLimit_S5 = ((((5)*2)*10000)/u32PDAdp_Volt);
-	/* smart charger input current is PD current x 0.9 */
-	u16SBC_InCurr = u32AC_Limit_Boost_On;
-	break;
-}
-}
-
-while (((PD_SmartAdapterTab[bTemp1][0]) != 0xFF) && (bTemp1 <= 100));
+	while (((PD_SmartAdapterTab[bTemp1][0]) != 0xFF) && (bTemp1 <= 100));
 }
 #endif	/* (TYPEC_PD_CHARGER) */
 
