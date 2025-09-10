@@ -32,10 +32,10 @@
 MX0|      |      |      |      | RAlt | Esc  | F1   | F2   | F3   |  F4  |  F5  |  F6  |  F7  |  F8  |  F9  | F10  |
    |      |      |      |      | [62] |[110] |[112] |[113] |[114] |[115] |[116] |[117] |[118] |[119] |[120] |[121] |
 ---+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
-MX1|      |      | LWIN |      |      |      |Backsp|      |      | =+   | JP_1 |      |      |DELET |Voodoo|Calcul|
-   |      |      | [127]|      |      |      | [15] |[126] |      | [13] | [14] |      |      | [76] |[128] |[125] |
+MX1|      |      | LWIN |      |      |      |Backsp|Insert|      | =+   | JP_1 |      |  Co  |DELET |PrtSc |PLAY  |
+   |      |      | [127]|      |      |      | [15] |[126] |      | [13] | [14] |      | pilot| [76] |[128] |[125] |
 ---+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
-MX2|      |LCtrl |      |      |      |  `~  |      | 6^   | 7&   |  8*  |  9(  |  0)  | -_   |ENTER |INSERT|      |
+MX2|      |LCtrl |      |      |      |  `~  |      | 6^   | 7&   |  8*  |  9(  |  0)  | -_   |ENTER |Calcul|      |
    |      | [58] |      |      |      | [1]  |      | [7]  | [8]  | [9]  | [10] | [11] | [12] | [43] | [75] | [80] |
 ---+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+------+
 MX3|      |      |      |      |      | TAB  |  T   |  Y   |  U   |  I   |  O   |  P   | [{   |  ]}  |Print |      |
@@ -61,13 +61,13 @@ const UINT8 Keyboard_Tables[] =
 {
 	//    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
 	0x00,0x00,0x00,0x00,0x8B,0xEC,0xAD,0xAE,0xAF,0xB0,0xB1,0xB2,0xB3,0xB4,0xB5,0xB6,
-	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xF2,0x00,0x55,0x6A,0x00,0x00,0xE2,0xF4,0xF5,
-	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0x3D,0x3E,0x46,0x45,0x4E,0x5A,0xE3,0xE8,
-	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0xF1,0x54,0x5B,0x91,0xEB,	/* Fn + P */
-	0x00,0xC1,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
+	0x00,0x00,0x82,0x00,0x00,0x00,0x66,0xE3,0x00,0x55,0x6A,0x00,0xC1,0xE2,0xF9,0xF8,
+	0x00,0x8C,0x00,0x00,0x00,0x0E,0x00,0x36,0x3D,0x3E,0x46,0x45,0x4E,0x5A,0xF5,0xE8,
+	0x00,0x00,0x00,0x00,0x00,0x0D,0x2C,0x35,0x3C,0x43,0x44,0x4D,0x54,0x5B,0x91,0xEB,
+	0x00,0x8D,0x00,0x00,0x00,0x58,0x41,0x33,0x3B,0x42,0x4B,0x4C,0x52,0x5D,0x6C,0x75,
 	0x00,0x00,0x00,0x88,0x00,0x61,0x22,0x74,0x32,0x31,0x3A,0x00,0x49,0x4A,0x6B,0x73,
 	0x00,0x00,0x00,0x00,0x8A,0x8E,0x67,0x69,0x72,0x70,0x71,0x64,0x13,0x51,0x84,0x90,
-	0x16,0x00,0x00,0x89,0x00,0x1E,0x26,0x25,0xE6,0x98,0x99,0xE7,0x2E,0x34,0x1A,0x21,
+	0x16,0x00,0x00,0x89,0x00,0x1E,0x26,0x25,0xE6,0xE4,0xE5,0xE7,0x2E,0x34,0x1A,0x21,
 };
 
 const UINT8 Keyboard_US2_Tables[] =
@@ -780,10 +780,10 @@ void DCModeDelayPowerOn(void)
 //-----------------------------------------------------------------
 // The function of checking to generate BSOD by hotkey
 //-----------------------------------------------------------------
-//#define BSODHotkey_RCtrl    0x8D        // RIGHT CTRL
-//#define BSODHotkey_RShift   0x89        // RIGHT SHIFT
-#define BSODHotkey_RCtrl    0x8C        // Left CTRL
-#define BSODHotkey_RShift   0x88        // Left SHIFT
+#define BSODHotkey_RCtrl    0x8D        // RIGHT CTRL
+#define BSODHotkey_RShift   0x89        // RIGHT SHIFT
+//#define BSODHotkey_RCtrl    0x8C        // Left CTRL
+//#define BSODHotkey_RShift   0x88        // Left SHIFT
 #define BSODHotkey_LWin     0x82        // Left Window
 #define BSODHotkey_Esc      0xEC        // ESC
 
@@ -1002,9 +1002,159 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
 }
 
 /**
- * @brief Handles the hotkey event for Fn + F1 (typically display toggle or Win+P).
+ * @brief Handles the Fn + F1 hotkey events.
  *
- * This function processes the Fn+F1 key event based on the current system state and configuration flags.
+ * This function processes events related to the Fn + F1 hotkey. It triggers an ECQ event
+ * when the key is pressed or held, and manages a timer for repeat events.
+ *
+ * @param event The type of event received. Expected values:
+ *              - MAKE_EVENT: Key press event.
+ *              - REPEAT_EVENT: Key repeat event (key held down).
+ *
+ * Behavior:
+ * - On MAKE_EVENT: Triggers ECQEvent with Q_FN_P and SCIMODE_NORMAL, and resets the timer.
+ * - On REPEAT_EVENT: If the timer modulo 3 equals 1, triggers ECQEvent and resets the timer.
+ *
+ * Globals:
+ * - u8Fn_P_Timer: Used to track timing for repeat events.
+ */
+void HotKey_Fn_F1(UINT8 event)
+{
+	if (event == MAKE_EVENT)
+	{
+		ECQEvent(Q_FN_P, SCIMODE_NORMAL);
+		u8Fn_P_Timer = 0;
+	}
+	else if (event == REPEAT_EVENT)
+	{
+		if ((u8Fn_P_Timer % 3) == 1)
+		{
+			ECQEvent(Q_FN_P, SCIMODE_NORMAL);
+			u8Fn_P_Timer = 0;
+		}
+	}
+}
+
+/**
+ * @brief Handles the Fn + F2 hotkey event.
+ *
+ * This function processes the Fn + F2 hotkey event based on certain system flags.
+ * If the system is in factory mode or the ACPI/OS flag is not set, it sends a simple OMEN key code (F18).
+ * Otherwise, if the event is a "make" event, it sets the WMI hotkey event and queues an OMCC event in normal mode.
+ *
+ * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT) associated with the OMEN hotkey.
+ */
+void HotKey_Fn_F2(UINT8 event)
+{
+	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
+	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+	{
+		simple_code(0x30, event);	/* OMEN Key (F18) */
+	}
+	else
+	{
+		if (event == MAKE_EVENT)
+		{
+			u8WMI_HOTKEY = WMI_VoodooKey_event;
+			ECQEvent(Q_OMCC, SCIMODE_NORMAL);
+		}
+	}
+}
+
+/**
+ * @brief Handles the Fn + F3 hotkey event.
+ *
+ * This function is triggered when the Fn + F3 hotkey is pressed or released.
+ * If the event is not a BREAK_EVENT, it sets the hotkey indicator and triggers
+ * a brightness down event (Q10) in normal scan code mode. It also sends the appropriate
+ * E0 prefix code (0xE0 0x2B) for the key event.
+ *
+ * @param event The key event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ */
+void HotKey_Fn_F3(UINT8 event)
+{
+	if (event != BREAK_EVENT)
+	{
+		u8KBC_HOTKEY = 2;
+		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
+	}
+
+	e0_prefix_code(0x5D, event);		/* E0 2B */
+}
+
+/**
+ * @brief Handles the Fn + F4 hotkey event.
+ *
+ * This function is triggered when the Fn + F4 key combination is pressed or released.
+ * If the event is not a BREAK_EVENT (i.e., key press), it sets the hotkey indicator
+ * and triggers a brightness up event (Q11) in normal mode. Regardless of the event type,
+ * it sends the appropriate E0 prefix code (0xE0 0x2B) for the key event.
+ *
+ * @param event The key event type (e.g., press or release).
+ */
+void HotKey_Fn_F4(UINT8 event)
+{
+	if (event != BREAK_EVENT)
+	{
+		u8KBC_HOTKEY = 3;
+		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
+	}
+
+	e0_prefix_code(0x5D, event);		/* E0 2B */
+}
+
+/**
+ * @brief Handles the hotkey event for Fn + F5. (Mute)
+ *
+ * This function is triggered when the Fn + F5 hotkey is pressed.
+ * If the event is not a repeat event, it sets the hotkey indicator
+ * and sends the scan code for the "Mute" function.
+ *
+ * @param event The type of key event (e.g., press, release, repeat).
+ */
+void HotKey_Fn_F5(UINT8 event)
+{
+	if (event != REPEAT_EVENT)
+	{
+		u8KBC_HOTKEY = 5;
+		e0_prefix_code(0x23, event);		/* Mute Scan code */
+	}
+}
+
+/**
+ * @brief Handles the hotkey event for Fn + F6 (Volume Down).
+ *
+ * This function is triggered when the Fn + F6 hotkey is pressed.
+ * It sets the hotkey identifier to 6 and sends the corresponding
+ * scan code for the Volume Down key event.
+ *
+ * @param event The event type or code associated with the key action.
+ */
+void HotKey_Fn_F6(UINT8 event)
+{
+	u8KBC_HOTKEY = 6;
+	e0_prefix_code(0x21, event);			/* VolDn Scan code */
+}
+
+/**
+ * @brief Handles the Fn + F7 hotkey event. (Volume Up)
+ *
+ * This function is triggered when the Fn + F7 hotkey is pressed.
+ * It sets the hotkey identifier to 7 and sends the scan code for the "Volume Up" key
+ * using the e0_prefix_code function.
+ *
+ * @param event The event type or code associated with the hotkey action.
+ */
+void HotKey_Fn_F7(UINT8 event)
+{
+	u8KBC_HOTKEY = 7;
+	e0_prefix_code(0x32, event);			/* VolUp Scan code */
+}
+
+/**
+ * @brief Handles the hotkey event for Fn + F8 (typically display toggle or Win+P).
+ *
+ * This function processes the Fn+F8 key event based on the current system state and configuration flags.
  * It supports both HP action key mode and non-action key mode, and sends the appropriate scan codes
  * for display switching (e.g., Win+P) or triggers a Qevent if the system is not in the expected OS state.
  *
@@ -1027,7 +1177,7 @@ void OEM_Hook_Send_Key(UINT8 table_entry, UINT8 event)
  *
  * @param event The key event type (e.g., MAKE_EVENT, REPEAT_EVENT).
  */
-void HotKey_Fn_F1(UINT8 event)
+void HotKey_Fn_F8(UINT8 event)
 {
 	if (IS_MASK_SET(u8POWER_FLAG2, win7_os) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
 	{
@@ -1147,52 +1297,20 @@ void HotKey_Fn_F1(UINT8 event)
 }
 
 /**
- * @brief Handles the Fn + F2 hotkey event.
+ * @brief Handles the Fn + F9 hotkey event. (Play/Pause)
  *
- * This function is triggered when the Fn + F2 hotkey is pressed or released.
- * If the event is not a BREAK_EVENT, it sets the hotkey indicator and triggers
- * a brightness down event (Q10) in normal scan code mode. It also sends the appropriate
- * E0 prefix code (0xE0 0x2B) for the key event.
+ * This function is triggered when the Fn + F9 key combination is pressed.
+ * If the event is not a repeat event, it sets the hotkey identifier to 9
+ * and sends the Play/Pause media key code using the e0_prefix_code function.
  *
- * @param event The key event type (e.g., MAKE_EVENT or BREAK_EVENT).
+ * @param event The key event type (e.g., press, release, repeat).
  */
-void HotKey_Fn_F2(UINT8 event)
-{
-	if (event != BREAK_EVENT)
-	{
-		u8KBC_HOTKEY = 2;
-		ECQEvent(Q_BRIGHTNESS_DOWN, SCIMODE_NORMAL);
-	}
-
-	e0_prefix_code(0x5D, event);		/* E0 2B */
-}
 
 /**
- * @brief Handles the Fn + F3 hotkey event.
- *
- * This function is triggered when the Fn + F3 key combination is pressed or released.
- * If the event is not a BREAK_EVENT (i.e., key press), it sets the hotkey indicator
- * and triggers a brightness up event (Q11) in normal mode. Regardless of the event type,
- * it sends the appropriate E0 prefix code (0xE0 0x2B) for the key event.
- *
- * @param event The key event type (e.g., press or release).
- */
-void HotKey_Fn_F3(UINT8 event)
-{
-	if (event != BREAK_EVENT)
-	{
-		u8KBC_HOTKEY = 3;
-		ECQEvent(Q_BRIGHTNESS_UP, SCIMODE_NORMAL);
-	}
-
-	e0_prefix_code(0x5D, event);		/* E0 2B */
-}
-
-/**
- * @brief Handles the Fn+F4 hotkey event for keyboard backlight control.
+ * @brief Handles the Fn+F9 hotkey event for keyboard backlight control.
  *
  * This function manages the keyboard backlight (KB BL) brightness cycling and related
- * status updates when the Fn+F4 hotkey is pressed. The behavior depends on various
+ * status updates when the Fn+F9 hotkey is pressed. The behavior depends on various
  * compile-time options and runtime flags, supporting different hardware configurations
  * (e.g., 4-zone RGB, 1-zone RGB) and special test/diagnostic modes.
  *
@@ -1218,8 +1336,10 @@ void HotKey_Fn_F3(UINT8 event)
  *   HP_KB_BL_HOTKEY_25C1, and HP_CONNECTEDSTANDBY.
  * - Intended for use in embedded controller firmware for HP keyboards.
  */
-void HotKey_Fn_F4(UINT8 event)
+void HotKey_Fn_F9(UINT8 event)
 {
+#if 1
+
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
 		return;
@@ -1390,6 +1510,27 @@ void HotKey_Fn_F4(UINT8 event)
 #if (HP_25C2_RGB_KB_OOBE_ANIMATION)
 			u8LEDSpecialModeForce = FALSE;
 #endif
+#if 1
+
+			/* Change Backlit status!!
+			   25C1: OFF -> 50% -> 100% */
+			switch (u8KBLed_Status_Last)
+			{
+			case KBBL_OFF:
+				u8KBLed_Status_Last = KBBL_HALF;
+				break;
+
+			case KBBL_HALF:
+				u8KBLed_Status_Last = KBBL_FULL;
+				break;
+
+			case KBBL_FULL:
+			default:
+				u8KBLed_Status_Last = KBBL_OFF;
+				break;
+			}
+
+#else
 
 			/* Change Backlit status!!
 			   Before 25C1: OFF -> 100% -> 50% */
@@ -1401,6 +1542,8 @@ void HotKey_Fn_F4(UINT8 event)
 			{
 				u8KBLed_Status_Last = KBBL_OFF;
 			}
+
+#endif
 
 			/* Only for OGH get KB Brightness status */
 			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
@@ -1461,102 +1604,62 @@ void HotKey_Fn_F4(UINT8 event)
 			simple_code(0x03, event);			/* F5 */
 		}
 	}
-}
 
-/**
- * @brief Handles the hotkey event for Fn + F5. (Mute)
- *
- * This function is triggered when the Fn + F5 hotkey is pressed.
- * If the event is not a repeat event, it sets the hotkey indicator
- * and sends the scan code for the "Mute" function.
- *
- * @param event The type of key event (e.g., press, release, repeat).
- */
-void HotKey_Fn_F5(UINT8 event)
-{
-	if (event != REPEAT_EVENT)
-	{
-		u8KBC_HOTKEY = 5;
-		e0_prefix_code(0x23, event);		/* Mute Scan code */
-	}
-}
+#else
 
-/**
- * @brief Handles the hotkey event for Fn + F6 (Volume Down).
- *
- * This function is triggered when the Fn + F6 hotkey is pressed.
- * It sets the hotkey identifier to 6 and sends the corresponding
- * scan code for the Volume Down key event.
- *
- * @param event The event type or code associated with the key action.
- */
-void HotKey_Fn_F6(UINT8 event)
-{
-	u8KBC_HOTKEY = 6;
-	e0_prefix_code(0x21, event);			/* VolDn Scan code */
-}
-
-/**
- * @brief Handles the Fn + F7 hotkey event. (Volume Up)
- *
- * This function is triggered when the Fn + F7 hotkey is pressed.
- * It sets the hotkey identifier to 7 and sends the scan code for the "Volume Up" key
- * using the e0_prefix_code function.
- *
- * @param event The event type or code associated with the hotkey action.
- */
-void HotKey_Fn_F7(UINT8 event)
-{
-	u8KBC_HOTKEY = 7;
-	e0_prefix_code(0x32, event);			/* VolUp Scan code */
-}
-
-/**
- * @brief Handles the hotkey event for Fn + F8 key combination. (Previous Track)
- *
- * This function is triggered when the Fn + F8 hotkey is pressed.
- * It sets the hotkey identifier and sends the appropriate key event
- * for the "Previous Track" multimedia function.
- *
- * @param event The event code associated with the hotkey action.
- */
-void HotKey_Fn_F8(UINT8 event)
-{
-	u8KBC_HOTKEY = 8;
-	e0_prefix_code(0x15,event);				/* Previous Track */
-}
-
-/**
- * @brief Handles the Fn + F9 hotkey event. (Play/Pause)
- *
- * This function is triggered when the Fn + F9 key combination is pressed.
- * If the event is not a repeat event, it sets the hotkey identifier to 9
- * and sends the Play/Pause media key code using the e0_prefix_code function.
- *
- * @param event The key event type (e.g., press, release, repeat).
- */
-void HotKey_Fn_F9(UINT8 event)
-{
 	if (event != REPEAT_EVENT)
 	{
 		u8KBC_HOTKEY = 9;
 		e0_prefix_code(0x34, event);		/* Play/Pause */
 	}
+
+#endif
 }
 
 /**
- * @brief Handles the Fn + F10 hotkey event. (Next Track)
+ * @brief Handles the Fn + F10 hotkey event for toggling the Windows key lock.
  *
- * This function is triggered when the Fn + F10 key combination is pressed.
- * It sets the hotkey identifier to 10 and sends the "Next Track" command
- * using the e0_prefix_code function.
+ * This function processes the Fn + F10 hotkey event, specifically for HP systems.
+ * According to HP requirements, the Windows key lock hotkey should be disabled
+ * in the HP F2 Diagnostics environment. The function checks the current system
+ * state and, if allowed, toggles the Windows key lock status when the hotkey event occurs.
+ * It updates relevant flags, triggers WMI hotkey events, and notifies the EC queue.
+ * Additional handling for gaming keyboards is present but currently disabled.
  *
- * @param event The event code associated with the hotkey press.
+ * @param event The hotkey event type (e.g., MAKE_EVENT for key press).
  */
 void HotKey_Fn_F10(UINT8 event)
 {
-	u8KBC_HOTKEY = 10;
-	e0_prefix_code(0x4D,event);				/* Next Track */
+	/*
+	 * From HP customer issue, the win key no function in windows and HP F2
+	 * Diag. The HP new require , disable winkey lock hotkey in HP F2 Diag.
+	 */
+	if (!(IS_MASK_CLEAR(u8SYS_MISC1, acpi_os) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)))
+	{
+		if (event == MAKE_EVENT)
+		{
+			if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
+			{
+				CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
+				u8WMI_HOTKEY = WMI_WinKey_En_event;
+				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
+				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+				mcukeyboard_fsm_handler();
+#endif
+			}
+			else
+			{
+				SET_MASK(u8POWER_FLAG3, win_key_lock);
+				u8WMI_HOTKEY = WMI_WinKey_Dis_event;
+				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
+#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
+				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
+				mcukeyboard_fsm_handler();
+#endif
+			}
+		}
+	}
 }
 
 /**
@@ -1599,49 +1702,16 @@ void HotKey_Fn_F11(UINT8 event)
 	}
 }
 
-/**
- * @brief Handles the Fn + F12 hotkey event for toggling the Windows key lock.
- *
- * This function processes the Fn + F12 hotkey event, specifically for HP systems.
- * According to HP requirements, the Windows key lock hotkey should be disabled
- * in the HP F2 Diagnostics environment. The function checks the current system
- * state and, if allowed, toggles the Windows key lock status when the hotkey event occurs.
- * It updates relevant flags, triggers WMI hotkey events, and notifies the EC queue.
- * Additional handling for gaming keyboards is present but currently disabled.
- *
- * @param event The hotkey event type (e.g., MAKE_EVENT for key press).
- */
 void HotKey_Fn_F12(UINT8 event)
 {
-	/*
-	 * From HP customer issue, the win key no function in windows and HP F2
-	 * Diag. The HP new require , disable winkey lock hotkey in HP F2 Diag.
-	 */
-	if (!(IS_MASK_CLEAR(u8SYS_MISC1, acpi_os) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag)))
+	u8KBC_HOTKEY = 18;
+
+	if (event == MAKE_EVENT)
 	{
-		if (event == MAKE_EVENT)
-		{
-			if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
-			{
-				CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
-				u8WMI_HOTKEY = WMI_WinKey_En_event;
-				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-				mcukeyboard_fsm_handler();
-#endif
-			}
-			else
-			{
-				SET_MASK(u8POWER_FLAG3, win_key_lock);
-				u8WMI_HOTKEY = WMI_WinKey_Dis_event;
-				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-				mcukeyboard_fsm_handler();
-#endif
-			}
-		}
+		e0_prefix_code(0x1F, MAKE_EVENT);	// WIN key
+		simple_code(0x43, MAKE_EVENT);		// I key
+		simple_code(0x43, BREAK_EVENT); 	// I key
+		e0_prefix_code(0x1F, BREAK_EVENT);	// WIN key
 	}
 }
 
@@ -2177,6 +2247,42 @@ void Calculator(BYTE event)
 	}
 }
 
+void Play_Pause(UINT8 event)
+{
+	if (event != REPEAT_EVENT)
+	{
+		e0_prefix_code(0x34, event);
+	}
+}
+
+void PrtScCut(UINT8 event)
+{
+	//WIN+SHIFT+S
+	if (event == MAKE_EVENT)
+	{
+		u8KBC_HOTKEY = 14;
+		//e0_prefix_code(0x1F, event);//'WIN'
+		//e0_prefix_code(0x12, event);//'SHIFT'
+		//simple_code(0x1B, event);	//'S'
+		// WIN Make
+		Buffer_Key(0xE0);
+		Buffer_Key(0x1F);
+		// SHIFT Make
+		Buffer_Key(0x59);
+		// S Make/Break
+		Buffer_Key(0x1B);
+		Buffer_Key(0xF0);
+		Buffer_Key(0x1B);
+		// SHIFT Break
+		Buffer_Key(0xF0);
+		Buffer_Key(0x59);
+		// WIN Break
+		Buffer_Key(0xE0);
+		Buffer_Key(0xF0);
+		Buffer_Key(0x1F);
+	}
+}
+
 const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 {
 	HotKey_Fn_F1,       // Fn + F1          [D0]
@@ -2210,6 +2316,8 @@ const FUNCT_PTR_V_B HotKey_Fn_Fx[] =
 	HotKey_LATL,	  	// Fn + LALT 		[EC]
 	HotKey_RATL,	  	// Fn + RALT		[ED]
 	HotKey_Keypad_Plus,	// Fn + Keypad_+	[EE]
+	Play_Pause, 		// Play/Pause Key	[EF]
+	PrtScCut, 			// PrtScCut			[F0]
 };
 
 
@@ -2842,6 +2950,8 @@ const UINT8 sskey2_overlay_table[] =
 	0xE6, 0xE6, //	calc key 		calc key 		// 0xF5
 	0x79, 0xEE, //  Keypad_+        Fn+Keypad_+     // 0xF6
 	0x4B, 0xE9, //  L        		HotKey_Fn_L     // 0xF7
+	0xEF, 0xEF, //  Play/Pause 		Play/Pause      // 0xF8
+	0xF0, 0xF0, //  PrtScCut 		PrtScCut        // 0xF9
 };
 
 // Reserved 0xF1 ~ 0xFF
@@ -2987,6 +3097,8 @@ const UINT8 sskey3_80_table[] =
 	28, DO_COSTOMER_FUNCTION,           // Function key + LALT		[ECh]
 	29, DO_COSTOMER_FUNCTION,           // Function key + RALT		[EDh]
 	30, DO_COSTOMER_FUNCTION,           // Function key + Keypad_+	[EEh]
+	31, DO_COSTOMER_FUNCTION,           // Play/Pause               [EFh]
+	32, DO_COSTOMER_FUNCTION,           // PrtScCut                 [F0h]
 };
 
 // Reserved 0xE0 ~ 0xFF
