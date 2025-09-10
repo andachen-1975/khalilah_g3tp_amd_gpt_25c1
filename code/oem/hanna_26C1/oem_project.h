@@ -67,6 +67,7 @@
 //	#define SUPPORT_RIOT_SKU
 //#endif
 #define SEPARATE_POWER_LIMIT
+#define KBBL_ZONE_INVERSE
 /****************************************************************************
  *
  *
