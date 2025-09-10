@@ -97,7 +97,6 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 		#if (PROJECT_PLATFORM == G3WB_PTL_H)
 			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS)
 		#else
@@ -210,7 +209,6 @@
 	* BIT1     - GPE1 Input Voltage Selection
 	* BIT0     - Reserved
 	*/
-	//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#if (PROJECT_PLATFORM == G3WB_PTL_H)
 		#define GPEVSR_INIT				(0x00|GPE3VS)
 	#else
@@ -254,7 +252,6 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 	#if (PROJECT_PLATFORM == G3WB_PTL_H)
 		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
 	#else
@@ -368,9 +365,17 @@
 #define PORTC0_CTRL     OUTPUT          /* BATSHIP 				*/
 #define PORTC1_CTRL     ALT             /* MBCLK1  (For GPIO Expender/80 Port Debug Card)	*/
 #define PORTC2_CTRL     ALT             /* MBDATA1 (For GPIO Expender/80 Port Debug Card)	*/
-#define PORTC3_CTRL     ALT             /* MY16 				*/
+#if (PROJECT_PLATFORM == G3WB_PTL_H)
+	#define PORTC3_CTRL     ALT         /* MY16 				*/
+#else
+	#define PORTC3_CTRL     INPUT       /* ACTIVE_DET_IO		*/
+#endif
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
-#define PORTC5_CTRL     ALT             /* MY17 				*/
+#if (PROJECT_PLATFORM == G3WB_PTL_H)
+	#define PORTC5_CTRL     ALT         /* MY17 				*/
+#else
+	#define PORTC5_CTRL     INPUT       /* I2C_GPIO_MCU#		*/
+#endif
 #define PORTC6_CTRL		OUTPUT          /* EC_PWROK 			*/
 #define PORTC7_CTRL     INPUT           /* HWPG 				*/
 
@@ -391,7 +396,6 @@
 #define PORTD_INIT      0x80            /* PORT DATA 			*/
 #define GPOTD_INIT		0x02            /* PORT GPO TYPE 		*/
 
-//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 #if (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
 	#define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
@@ -427,7 +431,6 @@
 #define PORTE0_CTRL     ALT             /* MBCLK4  (For LED Driver IC)	*/
 #define PORTE1_CTRL     INPUT           /* I2C_INT#_EC_PD		*/
 #define PORTE2_CTRL     OUTPUT          /* VRON_EC				*/
-//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 #if (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define PORTE3_CTRL     INPUT           /* SLP_S0# (1.8V INPUT)	*/
 #else
@@ -514,7 +517,6 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     INPUT           /* H_CATERR#_EC			*/
-//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 #if (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define PORTH4_CTRL     INPUT           /* N.C. (TP6006)		*/
 	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)	*/
@@ -760,7 +762,6 @@
 #define HDMI_PWR_ON()           SET_MASK(GPDRE,BIT(6))		/* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()          CLEAR_MASK(GPDRE,BIT(6))    /* HDMI_PWR LO	*/
 
-//#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 #if (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define DPWROK_EC_ON()		/**/
 	#define DPWROK_EC_OFF()		/**/
