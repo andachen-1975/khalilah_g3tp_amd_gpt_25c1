@@ -539,7 +539,7 @@ void InitCharger(void)
 	write_bat_charger(SBC_C_SYS_MIN_V, &u16SBC_Input_Current);
 	u16SBC_Charge_Current = 256;
 	write_bat_charger(SBC_C_CHG_I, &u16SBC_Charge_Current);
-	u16SBC_Charge_Voltage = 13200;
+	u16SBC_Charge_Voltage = 8860;
 	write_bat_charger(SBC_C_CHG_V, &u16SBC_Charge_Voltage);
 
 	for (i = 0; i < 16; i++)
