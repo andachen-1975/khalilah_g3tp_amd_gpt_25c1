@@ -620,7 +620,7 @@
 	#define PORTL4_CTRL     INPUT+PULL_DW	/* N.C.					*/
 	#define PORTL5_CTRL     INPUT+PULL_DW	/* N.C.					*/
 	#define PORTL6_CTRL     INPUT+PULL_DW	/* N.C.					*/
-	#define PORTL7_CTRL     INPUT+PULL_DW	/* N.C.					*/
+	#define PORTL7_CTRL     INPUT			/* N.C.					*/
 
 	/*-----------------------------------------------------------------------------
 	* GPIO Port N Registers define
