@@ -49,9 +49,9 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Costa_MDC_26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "10001M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "10091M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "100900";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "100901";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
