@@ -826,7 +826,7 @@ void InitThermalTable1(void)
 	{
 		switch (u8Board_Id)
 		{
-		case APU_GRG_TI_PD_UMA_100W:
+		case APU_RMB_RTK_PD_UMA_100W:
 			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 			break;
 
