@@ -1499,18 +1499,10 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_LANPOWER_ON, 			5,     	0,  },
 	{ PF_USB_ON, 				5,     	0,  },
 	{ PF_MainOnGPIO,            1,      0,  },
-#ifdef AMD_SSD_D3HOT
-	/*
-	 * The AMD NVME Hot control method
-	 * SSD power turn on by EC
-	 */
-	{ PF_SSD_ON,				5,		0,	},
-	{ PF_MAINON_ON, 			1,		0,	},
-	{ S0_Dev_Pwr_On,            5,     0,  },
-#else
+
 	{ PF_MAINON_ON, 			1,		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
-#endif
+	{ PF_SSD_ON_S3,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_ON,   0,      0,  },
 	{ PF_KBC_RST_OFF,			0,		0,	},
 	{ S0_Pch_Gpio_PwrOn,		0,		0,	},
