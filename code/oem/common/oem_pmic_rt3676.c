@@ -573,7 +573,7 @@ UINT8 RT3676_Update_Function(void)
 		SET_MASK(u8RTM_EVENT, stop_smbus);	/* Avoid SMbus cmd overlap */
 		RTK_VR_FW_ON();						/* Need RTK_VR_FW turn to high to perform update FW */
 
-		while (u8RT_VR_Update_Step != RT_Update_Done)
+		while (u8RT_VR_Update_Step != RT_Update_Finish)
 		{
 			switch (u8RT_VR_Update_Step)
 			{
@@ -843,6 +843,8 @@ UINT8 RT3676_Update_Function(void)
 				break;
 
 			case RT_Update_Done:
+				HookRT_FW_Offset();
+				u8RT_VR_Update_Step = RT_Update_Finish;
 				break;
 			}
 		}
