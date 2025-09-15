@@ -1717,8 +1717,12 @@ void NormalChargeBattery(void)
 	{
 #if (SUPPORT_S0_0p7C_LIMIT)
 		wTemp_0p7C = ((u16BAT1_DCAP * 7) / 10);
+#ifdef SUPPORT_2S_0p7C_LIMIT
 
+		if ((u8BAT1_RSOC <= 50) && (u8BAT1_Cell == 2))
+#else
 		if (SystemIsS0 && (u8BAT1_RSOC <= 50))
+#endif
 		{
 			if (u16BAT1_CC < wTemp_0p7C)
 			{
@@ -1815,8 +1819,12 @@ void PreChargeBattery(void)
 	{
 #if (SUPPORT_S0_0p7C_LIMIT)
 		wTemp_0p7C = ((u16BAT1_DCAP * 7) / 10);
+#ifdef SUPPORT_2S_0p7C_LIMIT
 
+		if ((u8BAT1_RSOC <= 50) && (u8BAT1_Cell == 2))
+#else
 		if (SystemIsS0 && (u8BAT1_RSOC <= 50))
+#endif
 		{
 			if (u16BAT1_CC < wTemp_0p7C)
 			{

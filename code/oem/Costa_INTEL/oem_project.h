@@ -506,8 +506,9 @@
 #define BAT_CHARGER_SUPPORT         TRUE    // True : Battery function enable
 #define BAT_LOW_SHUTDOWN_SUPPORT  	FALSE   // Battery RSOC = 0 and RM < 20 mAh EC shutdown system.
 #define BAT_OTP_PSTATE_SUPPORT		FALSE	/* Battery OTP to change P-State */
-#define SUPPORT_S0_0p7C_LIMIT		FALSE
+#define SUPPORT_S0_0p7C_LIMIT		TRUE
 #define SUP_2S_Battery
+#define SUPPORT_2S_0p7C_LIMIT
 
 //-----------------------------------------------------------------------------
 // PECI
