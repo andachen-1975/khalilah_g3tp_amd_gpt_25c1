@@ -19,7 +19,7 @@ const struct board_pmic_fw_info_struct board_pmic_info[3]=
 {
 	{0,"OPEL_HPT"},
 	{1,"OPEN_GPT"},
-	{2,"0PEM_HPT"},
+	{2,"OPEM_HPT"},
 };
 #endif
 
@@ -250,17 +250,17 @@ void HookPlatformOCPLimit(void)
 UINT8 get_board_select_index(void)
 {
 #if (PROJECT_PLATFORM == OPP_0B3_GRG)
-	u16RT_CRC_Value = 0x0033;
+	u16RT_CRC_Value = 0x0253;
 	return 1;
 #elif (PROJECT_PLATFORM == OPP_0B3_HPT)
 
 	if (u8Board_Id == APU_GRG_TI_PD_UMA_100W)
 	{
-		u16RT_CRC_Value = 0x0370;
+		u16RT_CRC_Value = 0x0190;
 		return 2;
 	}
 
-	u16RT_CRC_Value = 0x0394;
+	u16RT_CRC_Value = 0x01B4;
 	return 0;
 #endif
 }

@@ -29,7 +29,7 @@
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -814,7 +814,7 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE						FALSE
+#define PMIC_FW_UPDATE						TRUE
 #if (PMIC_FW_UPDATE)
 	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE

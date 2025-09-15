@@ -98,9 +98,9 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
-copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG042_NB_FP8_3_1_1_OPEL_HPT.bin RTQ1.bin
-copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG012_NB_FP8_3_2_1_OPEN_GPT.bin RTQ2.bin
-copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG022_NB_FP8_5_1_1_OPEM_HPT.bin RTQ3.bin
+copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG042_NB_FP8_3_1_1_OPEL_HPT_0909.bin RTQ1.bin
+copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG012_NB_FP8_3_2_1_OPEN_GPT_0909.bin RTQ2.bin
+copy .\rom\richtek\RTQ3676AE_ES2_Quanta_AG022_NB_FP8_5_1_1_OPEM_HPT_0909.bin RTQ3.bin
 
 :: add for richtek update.bin , need mapping to ld file
 fu /OW temp.bin RTQ1.bin temp.bin 0x39800

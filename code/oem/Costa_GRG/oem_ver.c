@@ -43,7 +43,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEN";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/10";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/12";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
@@ -60,7 +60,7 @@
 	*------------------------------------------------------------------------*/
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PEL_0PEM";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/05";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/09/12";
 	/* ------------------------------------------------------------------------
 	* Customer informations
 	*------------------------------------------------------------------------*/
