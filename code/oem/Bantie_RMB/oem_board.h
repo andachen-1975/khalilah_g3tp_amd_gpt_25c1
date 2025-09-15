@@ -153,5 +153,6 @@ extern void HookSetBatOCPLimit(void);
 
 	extern UINT8 get_board_select_index(void);
 	extern const struct board_pmic_fw_info_struct board_pmic_info[1];
+	extern void HookRT_FW_Offset(void);
 #endif
 #endif

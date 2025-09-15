@@ -264,4 +264,36 @@ UINT8 get_board_select_index(void)
 	return 0;
 #endif
 }
+
+void HookRT_FW_Offset(void)
+{
+#if (PROJECT_PLATFORM == OPP_0B3_GRG)
+	/* APU GPT */
+	RT_Set_Page(RT3676_PAGE0);
+	RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x05, 0x00);
+	RT_Set_Page(RT3676_PAGE1);
+	RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x05, 0x00);
+	RT_Set_Page(RT3676_PAGE2);
+	RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x02, 0x00);
+#elif (PROJECT_PLATFORM == OPP_0B3_HPT)
+
+	if (u8Board_Id == APU_GRG_TI_PD_UMA_45W)
+	{
+		/* APU HPT 15W*/
+		RT_Set_Page(RT3676_PAGE0);
+		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x05, 0x00);
+		RT_Set_Page(RT3676_PAGE1);
+		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x02, 0x00);
+		RT_Set_Page(RT3676_PAGE2);
+		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x02, 0x00);
+	}
+	else
+	{
+		/* APU HPT 45W*/
+		RT_Set_Page(RT3676_PAGE0);
+		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x04, 0x00);
+	}
+
+#endif
+}
 #endif

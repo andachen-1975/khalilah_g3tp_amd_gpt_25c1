@@ -250,4 +250,13 @@ UINT8 get_board_select_index(void)
 	u16RT_CRC_Value = 0x01C6;
 	return 0;
 }
+
+void HookRT_FW_Offset(void)
+{
+	/* APU RMB */
+	RT_Set_Page(RT3676_PAGE0);
+	RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x07, 0x00);
+	RT_Set_Page(RT3676_PAGE2);
+	RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x05, 0x00);
+}
 #endif
