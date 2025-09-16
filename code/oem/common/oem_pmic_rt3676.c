@@ -843,7 +843,6 @@ UINT8 RT3676_Update_Function(void)
 				break;
 
 			case RT_Update_Done:
-				HookRT_FW_Offset();
 				break;
 			}
 		}

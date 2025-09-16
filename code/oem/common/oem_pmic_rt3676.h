@@ -47,9 +47,7 @@ typedef struct board_pmic_fw_info_struct
 #define RTVcore_SMBusCh					SMbusCh1
 #define RTVcore3676_Addr				0x40
 
-#define RT3676_PAGE0					0x00
-#define RT3676_PAGE1					0x01
-#define RT3676_PAGE2					0x02
+#define RT3676_PAGE0					0x0
 #define RT3676_PAGE50					0x50
 
 
@@ -67,7 +65,6 @@ typedef struct board_pmic_fw_info_struct
 #define RT3676_NVM_Lock_Unlock_REG		0xFC
 #define RT3676_NVM_Store_REG			0xED
 #define RT3676_NVM_Check_ReStore_REG	0x3C
-#define RT3676_NVM_Offset_REG			0xCF
 
 // RT3676 value list
 #define RT3676_MFR_ID					0x5452
@@ -122,7 +119,6 @@ extern UINT8 RT_GET_MFR_Status(void);
 extern UINT8 RT_GET_FW_Version(void);
 extern UINT8 RT_GET_CRC1_CRC2(void);
 extern UINT8 RT_SET_Unlock_NVM(void);
-extern UINT8 RT_Write_Reg(UINT8 Cmd, UINT8 ByteCount, UINT8 LowByte, UINT8 HighByte);
 
 //========================================
 #endif
