@@ -1411,6 +1411,14 @@ void PF_USB_TypeC_S3_OFF(void)
 }
 #endif
 
+#if (SUPPORT_CAMERA_WP)
+UINT8 PF_CAMERA_WP_ON(void)
+{
+	CAMERA_WP_ON();
+	return 1;
+}
+#endif
+
 /*
  *  Do S5,S4 -> S0 power sequnce
  */
@@ -1476,6 +1484,9 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
 	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
 	{ PF_SUSON_OFF,				5,		0,  },	/* Turn off DDR power */
+#if (SUPPORT_CAMERA_WP)
+	{ PF_CAMERA_WP_ON,			0,		0,	},
+#endif
 	{ PF_PCH_PROCHOT_OFF,		0,      0,  },	/* */
 	{ PF_RVCC_OFF,				0,		0,  },	/* Check Turn Off RVCC power */
 	{ PF_VOLMUTE_ON,			0,		0,  },
