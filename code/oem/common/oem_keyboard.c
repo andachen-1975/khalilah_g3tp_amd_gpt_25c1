@@ -114,8 +114,9 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		{
 			if (event == MAKE_EVENT)
 			{
-				//if (table_entry != 0xB0)					/* F4 */
-				if (table_entry != 0xAD)					/* F1 (Display switch, need to modify by project) */
+				if (table_entry != 0xB4)					/* F8 (Display switch, need to modify by project) */
+					//if (table_entry != 0xB0)					/* F4 */
+					//if (table_entry != 0xAD)					/* F1 (Display switch, need to modify by project) */
 				{
 					Action_Key_Delay_BreakWin = 0x00;
 					e0_prefix_code(0x1F, BREAK_EVENT);		/* win key */
