@@ -46,7 +46,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 PTL-H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86111M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86121M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "861200";
 	#endif
@@ -63,7 +63,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 RPL-U/H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85111M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85121M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "851200";
 	#endif
@@ -80,7 +80,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 TWL-N 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84111M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84121M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "841200";
 	#endif
