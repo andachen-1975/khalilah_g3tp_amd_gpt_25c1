@@ -2948,12 +2948,12 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 	case System_45W:
 		u16PD_SlowChargeWatt = (45*2);
-		u16PD_NotChargeWatt  = (45*2);
+		u16PD_NotChargeWatt  = (30*2);
 		break;
 
 	default :
 		u16PD_SlowChargeWatt = (45*2);
-		u16PD_NotChargeWatt  = (45*2);
+		u16PD_NotChargeWatt  = (30*2);
 		break;
 	}
 

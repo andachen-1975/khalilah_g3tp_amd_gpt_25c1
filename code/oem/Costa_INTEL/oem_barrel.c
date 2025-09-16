@@ -922,8 +922,18 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 		switch (u8SUITABLE_ADAPTER_ID)
 		{
 		case (System_65W):		/* X36 65W */
-		case (System_45W):		/* X36 65W */
 			if (adp_watt >= (45*2))
+			{
+				resault = 0;
+			}
+			else
+			{
+				resault = 1;
+			}
+
+			break;
+		case (System_45W):		/* X36 65W */
+			if (adp_watt >= (30*2))
 			{
 				resault = 0;
 			}
@@ -1084,9 +1094,9 @@ UINT8 CheckSystemAdpTooSmall(void)
 				{
 				case (System_45W):
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
-					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (30*2)))
 #else
-					if (u16PD_SysWatt >= (45*2))
+					if (u16PD_SysWatt >= (30*2))
 #endif
 					{
 						return 0;
@@ -1174,6 +1184,21 @@ UINT8 CheckSystemAdpTooSmall(void)
 				switch (u8SUITABLE_ADAPTER_ID)
 				{
 				case (System_45W):
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt != 0))
+#else
+					if (u16PD_SysWatt >= (30*2))
+#endif
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
 				case (System_65W):
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
 					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt != 0))

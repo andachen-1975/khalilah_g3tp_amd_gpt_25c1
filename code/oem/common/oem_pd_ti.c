@@ -3741,11 +3741,41 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 
 			case System_65W:
-			case System_45W:
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
 				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
 #else
 				if (u32Adp_Watt >= (45*2))
+#endif
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+				}
+
+				break;
+
+			case System_45W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (30*2)))
+#else
+				if (u32Adp_Watt >= (30*2))
 #endif
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
@@ -3942,6 +3972,8 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case System_45W:
+				System_Port_Enable_Watt = (30*2);
+				break;			
 			case System_65W:
 				System_Port_Enable_Watt = (45*2);
 				break;

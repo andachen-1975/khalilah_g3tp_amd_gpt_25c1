@@ -53,7 +53,7 @@
 #define SUP_FN_MAJOR_HOTKEY
 #define PLATFORM_OCP_SUPPORT				/* Define : redefine platform power after battery in */
 #define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
-#define HYBRID_CHARGER_VOLT_LIMIT
+//#define HYBRID_CHARGER_VOLT_LIMIT
 /****************************************************************************
  *
  *
