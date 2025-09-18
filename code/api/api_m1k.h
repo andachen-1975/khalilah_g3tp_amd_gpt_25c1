@@ -13,7 +13,7 @@
 #define IT51385_CW1_workaround
 //#undef IT51385_CW1_workaround
 
-#define M1K_HpErase_RWI_En 1 // 1 / 0
+#define M1K_HpErase_RWI_En 0
 
 #if M1K_HpErase_RWI_En
 	#define  M1K_HpErase_RWI_init  M1K_RWI_EN

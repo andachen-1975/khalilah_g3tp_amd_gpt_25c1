@@ -287,8 +287,11 @@ void M1K_PROG(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 	M1KFLHCTRL1 = W1S_M1K_PE;
 	// poll M1K_*CYC after writing 1 to W1S_M1K*_PE
 	M1k_Check_PE_CycleDone();
-	M1KFLHCTRL7 = (BYTE)((bcnt+1) >> 8); // [9:8]
-	M1KFLHCTRL6 = (BYTE)(bcnt+1); // [7:0]
+	//M1KFLHCTRL7 = (BYTE)((bcnt+1) >> 8); // [9:8]
+	//M1KFLHCTRL6 = (BYTE)(bcnt+1); // [7:0]
+	bcnt = ((bcnt + 1) & M1K_PROG_BCNT); // up to 1024-byte
+	M1KFLHCTRL7 = (BYTE)(bcnt >> 8); // [9:8]
+	M1KFLHCTRL6 = (BYTE)(bcnt); // [7:0]
 	hal_reStore_MIE(); // EnableAllInterrupt, restore SET_INT_MASK(intr_value);
 }
 
