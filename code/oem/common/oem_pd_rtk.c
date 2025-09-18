@@ -5259,6 +5259,11 @@ static UINT8 rt_PD_SetAuxmuxAuto(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_tot
 			}
 			else if (s->fbit.cmd_sts == rt_i2c_command_finish_error)
 			{
+				CLEAR_MASK(asPDDataS[PD_Port1].FlowVar[2], rtSet_AuxMux_Auto);
+#if (PD_PortAll >= 2)
+				CLEAR_MASK(asPDDataS[PD_Port2].FlowVar[2], rtSet_AuxMux_Auto);
+#endif
+				SET_MASK(u8PD_ErrStatus, AuxMux_Auto_Error);
 				return lpm_oem_func_fail;
 			}
 		}
