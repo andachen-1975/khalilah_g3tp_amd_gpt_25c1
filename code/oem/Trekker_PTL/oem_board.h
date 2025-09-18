@@ -103,7 +103,7 @@ typedef enum
 	#define Local_HOT_Shutdown				95		// 80C, Count 100's to shutdown
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
 	#define Local_Hot_wLID					78		// 80C, LID close mode.
-	#define Local_Hot_wLID_DC				78		// 76C, LID close mode on DC mode.
+	#define Local_Hot_wLID_DC				76		// 76C, LID close mode on DC mode.
 	#define Local_HOT_C						78		// 85C, LID open to clamshell mode
 	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
 #else // Agusta_PTL_UMA
