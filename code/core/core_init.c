@@ -107,6 +107,9 @@ void Core_Initialization(void)
 	Init_Mouse();
 #endif
 	Init_Timers();
+#ifdef Support_eRPMC
+	M1K_Initialization();
+#endif
 	CheckResetSource();
 	Core_Init_Regs();
 	Core_Init_SMBus();
