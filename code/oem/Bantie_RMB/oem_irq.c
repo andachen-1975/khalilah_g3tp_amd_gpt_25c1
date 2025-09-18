@@ -852,6 +852,26 @@ void Monitor_S3_WakeSource(void)
 #endif
 }
 
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+/*
+ * The functions to enable or disable wakeup from KB MCU int
+ * WU109,   BIT5,      	WUEMR11,	WUESR11,	Reserved,	Int_WKO109, 	IER14, 	ISR14,  WUI61_GPC5  (INT114)
+ */
+void EnableKBMCUWakeEvent(void)
+{
+	WUESR11 = BIT5;
+	SET_MASK(WUEMR11, BIT5);    	/* 1 :  wake-up Falling-edge */
+	ISR14 = Int_WKO109;
+	SET_MASK(IER14, Int_WKO109);
+}
+void DisableKBMCUWakeEvent(void)
+{
+	CLEAR_MASK(IER14, Int_WKO109);
+	ISR14 = Int_WKO109;
+	WUEMR11 = BIT5;
+}
+#endif
+
 /*
  * The functions to enable or disable wakeup from LPC reset on GPD2
  * WU24,     BIT4,      WUEMR2, WUESR2, Reserved    ,Int_WKO24  , IER2, ISR2   		WUI4_GPD2   INT17
@@ -3131,6 +3151,18 @@ void ISR_CODE_OEM Hook_IRQ_INT113_WKO108(void)
  */
 void ISR_CODE_OEM Hook_IRQ_INT114_WKO109(void)
 {
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	CLEAR_MASK(IER14, Int_WKO109);
+	ISR14 = Int_WKO109;
+	WUEMR11 = BIT5;
+#ifdef HP_CONNECTEDSTANDBY
+	//if(xEC_HostCSFlg)
+	{
+		u8CS_INTERNAL_FLAG = FALSE;
+		SET_MASK(u16EC_CS_WAKE_SOURCE, evt_KBMCU_int);
+	}
+#endif
+#endif
 }
 
 /**

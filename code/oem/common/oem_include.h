@@ -113,6 +113,7 @@
 #include "oem_thermal_sensor.h"
 #include "oem_thermal_sensor_nct.h"
 #include "oem_thermal_sensor_gmt.h"
+#include "oem_mcu_keyboard.h"
 #if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 	#include "ti_tfu.h"
 #endif

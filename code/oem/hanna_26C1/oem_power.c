@@ -1159,11 +1159,6 @@ UINT8 PF_RVCC_ON(void)
 		SLP_SUSON_ON();
 	}
 
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-	PerKeyCheckBootHotkey();
-	MCUKB_RESET_OFF();
-	Enable_MCU_KBBL();
-#endif
 	return 1;
 }
 
@@ -1218,10 +1213,6 @@ void DisableS5_ON(void)
 		DSW_ON_DIS();			/* Turn off DSW_ON for CPU */
 #if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 		u8IO_Status = 0;
-#endif
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-		MCUKB_RESET_ON();
-		Disable_MCU_KBBL();
 #endif
 		ACPRESENT_OFF();
 		PF_DNBSWON_ON();
@@ -2037,6 +2028,9 @@ UINT8 S5_S0Variable(void)
 #ifdef AMD_FW18_WA
 	u8APU_FW18_WDT = 32;
 #endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+#endif
 	return 1;
 }
 
@@ -2352,26 +2346,16 @@ UINT8 S0_S5Variable(void)
 		CLEAR_MASK(u8SYS_MODEL, oobe_status);
 		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 		/* Change backlit stauts to default off mode!! */
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
+		u8KBLed_Status = KBBL_OFF;
+		u8KBLed_Status_Last = KBBL_OFF;
+		Set_KBLED_PWM();
 
-		if (u8SKU_ID == PerKey)
+		/* For OGH get KB brightness status */
+		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			MCUKB_backlihgtOff();
-		}
-		else
-#endif
-		{
-			u8KBLed_Status = KBBL_OFF;
-			u8KBLed_Status_Last = KBBL_OFF;
-			Set_KBLED_PWM();
-
-			/* For OGH get KB brightness status */
-			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
-			{
-				u8Wmi_Brightness = 0;
-				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-			}
+			u8Wmi_Brightness = 0;
+			u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+			u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
 		}
 	}
 
@@ -2491,6 +2475,9 @@ UINT8 S0_S5Variable(void)
 		ClearHPDiagKBLedTestMode();
 	}
 
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -3415,6 +3402,9 @@ void EnterDeepSleep(void)
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
 	Enable_HostAccess_Wake();
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	EnableKBMCUWakeEvent();
+#endif
 
 	if (SystemIsS3)
 	{
@@ -3624,6 +3614,9 @@ void EnterDeepSleep(void)
 	DisableLidWakeEvent();
 	DisableBatteryWakeEvent();
 	Disable_HostAccess_Wake();
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	DisableKBMCUWakeEvent();
+#endif
 
 	if (SystemIsS3)
 	{
@@ -4004,26 +3997,16 @@ void Hook_LPCRST(void)
 			CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
+			u8KBLed_Status = KBBL_OFF;
+			u8KBLed_Status_Last = KBBL_OFF;
+			Set_KBLED_PWM();
 
-			if (u8SKU_ID == PerKey)
+			/* For OGH get KB brightness status */
+			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 			{
-				MCUKB_backlihgtOff();
-			}
-			else
-#endif
-			{
-				u8KBLed_Status = KBBL_OFF;
-				u8KBLed_Status_Last = KBBL_OFF;
-				Set_KBLED_PWM();
-
-				/* For OGH get KB brightness status */
-				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
-				{
-					u8Wmi_Brightness = 0;
-					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-				}
+				u8Wmi_Brightness = 0;
+				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
 			}
 		}
 		else
@@ -4063,6 +4046,9 @@ void Hook_LPCRST(void)
 	AmdSetSystemPowerState(PState_Reboot);
 #else
 	IntelSetSystemPowerState(PState_Reboot);
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
 #endif
 #ifdef UART_DEBUG
 	TxMsg_LpcReset();

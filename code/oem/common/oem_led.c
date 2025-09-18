@@ -675,29 +675,6 @@ void SetKBBLOverrideCtrl(void)
 			break;
 		}
 	}
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-	//else if (u8SKU_ID == PerKey)
-	{
-		switch (u8FACTORY_LIGHT_LED_TEST)
-		{
-		case factory_kb_led_red:
-			//MCUKB_backlihgtTestR();
-			break;
-
-		case factory_kb_led_green:
-			//MCUKB_backlihgtTestG();
-			break;
-
-		case factory_kb_led_blue:
-			//MCUKB_backlihgtTestB();
-			break;
-
-		default:
-			//MCUKB_backlihgtTestOFF();
-			break;
-		}
-	}
-#endif
 }
 #endif
 
@@ -1430,9 +1407,6 @@ void GetKBBL_SKU_ID(void)
 
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
-#endif
-#if (HP_GAMING_EXT_MCU_KEYBOARD)		// NEED TO CHECK 0430
-	Hook_Disable_Hwkey_Scan();
 #endif
 }
 

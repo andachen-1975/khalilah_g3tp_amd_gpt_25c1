@@ -310,6 +310,10 @@ void Hook_Timer10msEventA(void)		// [CHECKED]
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_10ms_A();
 #endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	MCUKeyboard_main();
+	//MCUKBRepeat_event();
+#endif
 #if (PMIC_FW_UPDATE)
 	pmic_handler();
 #endif
@@ -610,8 +614,22 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 		Hook_HotkeyDebounceTime();
 		/* HDMI redriver firmware programming manager */
 		Anx74xxManager();
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		//Monitor_MCU_FW_Status();	//check mcu FW whether hang up
+#endif
 	}
 
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+
+	if (u8MCU_FW_RST_counter !=0)
+	{
+		u8MCU_FW_RST_counter--;
+		u8MCU_FW_RST_counter = 0;
+		u8MCU_FW_counter = 0;
+		u8MCU_FW_counter1 = 0;
+	}
+
+#endif
 	SystemDleayTimerEvt();
 #if (HOST_OBF_WA)
 	/* monitor OBF (WA) */

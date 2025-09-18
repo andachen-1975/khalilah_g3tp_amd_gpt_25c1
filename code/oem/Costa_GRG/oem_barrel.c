@@ -1128,7 +1128,6 @@ UINT8 CheckSystemAdpTooSmall(void)
 #else
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
 					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (45*2)))
-
 #else
 					if (u16PD_SysWatt >= (45*2))
 #endif
@@ -1150,7 +1149,6 @@ UINT8 CheckSystemAdpTooSmall(void)
 #else
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
 					if ((u16PD_SysVoltage >= 300) && (u16PD_SysWatt >= (65*2)))
-
 #else
 					if (u16PD_SysWatt >= (65*2))
 #endif

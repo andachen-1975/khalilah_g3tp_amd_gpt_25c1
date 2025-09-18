@@ -131,6 +131,10 @@ typedef enum
  */
 #define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
 
+/*
+ * Display Switch Hotkey
+ */
+#define Display_Switch_Key			0xB4	/* F8 (Display switch, need to modify by project) */
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);

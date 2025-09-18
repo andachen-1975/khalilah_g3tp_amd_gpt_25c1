@@ -154,6 +154,11 @@ typedef enum
 #define T_SYS_DC_OCP				32		/* 32 * 10ms = 320 ms */
 #define T_SYS_DC_OCP_REL			100		/* 100 * 10ms = 1.0 sec */
 
+/*
+ * Display Switch Hotkey
+ */
+#define Display_Switch_Key			0xB4	/* F8 (Display switch, need to modify by project) */
+
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
 extern void WABoardIdOverWrite(void);

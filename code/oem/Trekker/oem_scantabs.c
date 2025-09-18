@@ -846,7 +846,7 @@ void Monitor_Toggle(UINT8 event)
 //----------------------------------------------------------------------------
 // The function of hotkey Fn + F5 (Keyboard backlit)
 //----------------------------------------------------------------------------
-void keyboard_Backlit(UINT8 event)
+void Keyboard_Backlit(UINT8 event)
 {
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
@@ -1326,7 +1326,7 @@ void HotKey_Fn_F4(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F5(UINT8 event)
 {
-	keyboard_Backlit(event);
+	Keyboard_Backlit(event);
 }
 
 //----------------------------------------------------------------------------

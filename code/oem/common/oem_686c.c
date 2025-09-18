@@ -320,6 +320,9 @@ void PM2_Cmd_3FData(void)
 			SET_MASK(u8FACTORY_MODE, FnKeyScanCode);
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
 			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 			PM2DO = 0xFA;
 			break;
 
@@ -331,6 +334,9 @@ void PM2_Cmd_3FData(void)
 			SET_MASK(u8SYS_MISC1, action_key_en);
 #endif
 			CLEAR_MASK(u8POWER_FLAG3, win_key_lock);   /* Clear WINLock flag to avoid unable to send Winkey scancode */
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 			PM2DO = 0xFA;
 			break;
 

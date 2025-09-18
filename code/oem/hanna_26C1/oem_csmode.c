@@ -619,6 +619,9 @@ void ECPrepareEnterDeepDozeMode(void)
 #if (TYPEC_PD_SUPPORT)
 	EnablePD1AlertWakeEvent();
 #endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	EnableKBMCUWakeEvent();
+#endif
 #if (LPCRST_WUI4_Support)
 	Disable_WUI4();
 #endif
@@ -740,6 +743,9 @@ void ECExitDeepDozeMode(void)
 #endif
 #if (TYPEC_PD_SUPPORT)
 	DisablePD1AlertWakeEvent();
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	DisableKBMCUWakeEvent();
 #endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();

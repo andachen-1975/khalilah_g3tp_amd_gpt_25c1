@@ -185,6 +185,7 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_thermal_sensor.o\
 	$(OBJ_PATH)/oem_thermal_sensor_nct.o\
 	$(OBJ_PATH)/oem_thermal_sensor_gmt.o\
+	$(OBJ_PATH)/oem_mcu_keyboard.o\
 	$(OBJ_PATH)/ti_tps6699x.o\
 	$(OBJ_PATH)/tfu.o\
 	$(OBJ_PATH)/oem_ver.o

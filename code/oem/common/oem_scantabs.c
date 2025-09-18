@@ -1626,20 +1626,12 @@ void HotKey_Fn_F12(UINT8 event)
 				CLEAR_MASK(u8POWER_FLAG3, win_key_lock);
 				u8WMI_HOTKEY = WMI_WinKey_En_event;
 				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-				mcukeyboard_fsm_handler();
-#endif
 			}
 			else
 			{
 				SET_MASK(u8POWER_FLAG3, win_key_lock);
 				u8WMI_HOTKEY = WMI_WinKey_Dis_event;
 				ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-#if 0 //(HP_GAMING_EXT_MCU_KEYBOARD)
-				MCUKB_FSM = MCUKB_FSM_wr_Winlock_mode;
-				mcukeyboard_fsm_handler();
-#endif
 			}
 		}
 	}
@@ -2144,7 +2136,7 @@ void HotKey_Keypad_Plus(BYTE event)
  *
  * @param event The event type (e.g., MAKE_EVENT or BREAK_EVENT) associated with the OMEN hotkey.
  */
-void HotKey_Fn_OMEN(BYTE event)
+void HotKey_Fn_OMEN(UINT8 event)
 {
 	// NEED TO CHECK USE ACPI FLAG OR UEFI F2 FLAG?
 	if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode) || IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
@@ -3133,6 +3125,9 @@ void Hook_Setup_Scanner_Pntr(void)
 	}
 
 	Extendkey_Table_Pntr = &Ext_Keyboard_Tables[0];
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateKBType);
+#endif
 }
 
 

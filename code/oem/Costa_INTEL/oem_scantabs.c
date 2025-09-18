@@ -812,7 +812,7 @@ void Monitor_Toggle(UINT8 event)
 //----------------------------------------------------------------------------
 // The function of hotkey Fn + F5 (Keyboard backlit)
 //----------------------------------------------------------------------------
-void keyboard_Backlit(UINT8 event)
+void Keyboard_Backlit(UINT8 event)
 {
 	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
 	{
@@ -1364,7 +1364,7 @@ void HotKey_Fn_F9(UINT8 event)
 //----------------------------------------------------------------------------
 void HotKey_Fn_F10(UINT8 event)
 {
-	keyboard_Backlit(event);
+	Keyboard_Backlit(event);
 }
 
 //----------------------------------------------------------------------------
@@ -2663,6 +2663,10 @@ void Hook_Setup_Scanner_Pntr(void)
 	{
 		Extendkey_Table_Pntr = &Ext_Keyboard_Tables[0];
 	}
+
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateKBType);
+#endif
 }
 
 

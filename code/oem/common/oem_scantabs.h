@@ -84,5 +84,12 @@ extern void Hook_costomer_function(BYTE code_byte, BYTE event);
 extern void Hook_Control_Effect_KeyMake(BYTE state);
 extern void Hook_Control_Effect_KeyBreak(BYTE state);
 extern void Hook_SendKey_update(BYTE event);
+extern void HotKey_Fn_P(UINT8 event);
+extern void HotKey_Fn_OMEN(UINT8 event);
+extern void Keyboard_Backlit(UINT8 event);
+extern void WinKeyLock(UINT8 event);
+extern void Touchpad_OnOff(UINT8 event);
+extern void SettingsKey(UINT8 event);
+extern void HotKey_Fn_LSHIFT(UINT8 event);
 
 #endif

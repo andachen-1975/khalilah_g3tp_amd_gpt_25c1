@@ -1135,11 +1135,6 @@ UINT8 PF_RVCC_ON(void)
 #endif
 	}
 
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-	PerKeyCheckBootHotkey();
-	MCUKB_RESET_OFF();
-	Enable_MCU_KBBL();
-#endif
 	return 1;
 }
 
@@ -1196,10 +1191,6 @@ void DisableS5_ON(void)
 
 #if ((IO8013_SUPPORT) || (IO830x_SUPPORT))
 		u8IO_Status = 0;
-#endif
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-		MCUKB_RESET_ON();
-		Disable_MCU_KBBL();
 #endif
 		Delay1MS(2);				/* delay 2ms for S5 power off */
 		ACPRESENT_OFF();			/* PCH_AC_PRESENT assert Low for power consumption */
@@ -2047,6 +2038,9 @@ UINT8 S5_S0Variable(void)
 #ifdef AMD_FW18_WA
 	u8APU_FW18_WDT = 32;
 #endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+#endif
 	return 1;
 }
 
@@ -2396,26 +2390,16 @@ UINT8 S0_S5Variable(void)
 		CLEAR_MASK(u8SYS_MODEL, oobe_status);
 		CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 		/* Change backlit stauts to default off mode!! */
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
+		u8KBLed_Status = KBBL_OFF;
+		u8KBLed_Status_Last = KBBL_OFF;
+		Set_KBLED_PWM();
 
-		if (u8SKU_ID == PerKey)
+		/* For OGH get KB brightness status */
+		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			MCUKB_backlihgtOff();
-		}
-		else
-#endif
-		{
-			u8KBLed_Status = KBBL_OFF;
-			u8KBLed_Status_Last = KBBL_OFF;
-			Set_KBLED_PWM();
-
-			/* For OGH get KB brightness status */
-			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
-			{
-				u8Wmi_Brightness = 0;
-				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-			}
+			u8Wmi_Brightness = 0;
+			u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+			u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
 		}
 	}
 
@@ -2506,7 +2490,7 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (HP_LID_BAT_STORAGE_MODE)
 
-	// For sync BIOS SKU_ID with save value in EC eflash
+	// For sync BIOS u8SKU_ID with save value in EC eflash
 	if (IS_MASK_SET(u8SYS_MISC4,sku_6u) && (u8SKU_ID_From_SPI != 0x5A))
 	{
 #if (EC_ROM_LOG_SUPPORT)
@@ -2526,6 +2510,9 @@ UINT8 S0_S5Variable(void)
 #endif
 	}
 
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -3528,6 +3515,9 @@ void EnterDeepSleep(void)
 	EnableLidWakeEvent();
 	EnableBatteryWakeEvent();          // 20111101 ++>> need change Battery in pin to GPIO
 	Enable_HostAccess_Wake();
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	EnableKBMCUWakeEvent();
+#endif
 
 	if (SystemIsS3)
 	{
@@ -3721,6 +3711,9 @@ void EnterDeepSleep(void)
 	DisableLidWakeEvent();
 	DisableBatteryWakeEvent();
 	Disable_HostAccess_Wake();
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	DisableKBMCUWakeEvent();
+#endif
 
 	if (SystemIsS3)
 	{
@@ -4113,26 +4106,16 @@ void Hook_LPCRST(void)
 			CLEAR_MASK(u8SYS_MODEL, oobe_status);
 			CLEAR_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 			/* Change backlit stauts to default off mode!! */
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
+			u8KBLed_Status = KBBL_OFF;
+			u8KBLed_Status_Last = KBBL_OFF;
+			Set_KBLED_PWM();
 
-			if (u8SKU_ID == PerKey)
+			/* For OGH get KB brightness status */
+			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 			{
-				MCUKB_backlihgtOff();
-			}
-			else
-#endif
-			{
-				u8KBLed_Status = KBBL_OFF;
-				u8KBLed_Status_Last = KBBL_OFF;
-				Set_KBLED_PWM();
-
-				/* For OGH get KB brightness status */
-				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
-				{
-					u8Wmi_Brightness = 0;
-					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-					u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
-				}
+				u8Wmi_Brightness = 0;
+				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
 			}
 		}
 		else
@@ -4187,6 +4170,9 @@ void Hook_LPCRST(void)
 	AmdSetSystemPowerState(PState_Reboot);
 #else
 	IntelSetSystemPowerState(PState_Reboot);
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
 #endif
 #ifdef UART_DEBUG
 	TxMsg_LpcReset();
@@ -4868,62 +4854,62 @@ void Thermistor62368Protection(void)		// BY PROJECT
 			/*
 				* The TM4 > 58'C  prochot
 				*/
-				if ((u8THERMISTOR2_TEMP >= TM5_POWER_LIMIT_ON_45W))
-				{
-					u8OCP_Thm_On_Time++;
+			if ((u8THERMISTOR2_TEMP >= TM5_POWER_LIMIT_ON_45W))
+			{
+				u8OCP_Thm_On_Time++;
 
-					if (u8OCP_Thm_On_Time >= 8)
-					{
-						SET_MASK(Thermal62368Status, Trigger62368SetWatt);
-						apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
-					}
+				if (u8OCP_Thm_On_Time >= 8)
+				{
+					SET_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
 				}
-				else if ((u8THERMISTOR2_TEMP <= TM5_POWER_LIMIT_OFF_45W))			// TM4 < 50
+			}
+			else if ((u8THERMISTOR2_TEMP <= TM5_POWER_LIMIT_OFF_45W))			// TM4 < 50
+			{
+				//u8OCP_Thm_On_Time = 0;
+				//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+				////CLEAR_MASK(u8SYS_MISC6,fan_override);
+				//CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+				if (IS_MASK_SET(Thermal62368Status, Trigger62368SetWatt))
 				{
-					//u8OCP_Thm_On_Time = 0;
-					//CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-					////CLEAR_MASK(u8SYS_MISC6,fan_override);
-					//CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
-					if (IS_MASK_SET(Thermal62368Status, Trigger62368SetWatt))
-					{
-						CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
-						apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
-					}
+					CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					apml_runtime_pwr_tbl_waitPS|=apml_runtime_pwr_tbl_currPS; 		//trigger APML change
 				}
+			}
 
-				if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
+			if (IS_MASK_SET(Thermal62368Status,Trigger62368SetWatt))
+			{
+				if ((u8THERMISTOR2_TEMP >= TM5_PROCHOT_ON_45W))					// TM4 > 62
 				{
-					if ((u8THERMISTOR2_TEMP >= TM5_PROCHOT_ON_45W))					// TM4 > 62
-					{
-						u8OCP_Thm_Off_Time++;
+					u8OCP_Thm_Off_Time++;
 
-						if (u8OCP_Thm_Off_Time >= 3)
-						{
-							SET_MASK(u8SYS_MISC6,thm_iec_62368);
-							//SET_MASK(u8SYS_MISC6,fan_override);
-							SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
-							//SET_MASK(Thermal62368Status, Trigger62368SetWatt);
-							//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
-#if (IEC62368_S4_SUPPORT)
-							Thermistor62368Protection_Enter_S4();
-#endif
-						}
-					}
-					else if ((u8THERMISTOR2_TEMP <= TM5_PROCHOT_OFF_45W))				// TM4 < 56
+					if (u8OCP_Thm_Off_Time >= 3)
 					{
-						u8OCP_Thm_On_Time = 0;
-						CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
-						//CLEAR_MASK(u8SYS_MISC6,fan_override);
-						CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
-						//CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+						SET_MASK(u8SYS_MISC6,thm_iec_62368);
+						//SET_MASK(u8SYS_MISC6,fan_override);
+						SET_MASK(u8CPU_Prochot_Cause,Safety_62368);
+						//SET_MASK(Thermal62368Status, Trigger62368SetWatt);
 						//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
-						u8OCP_Thm_Off_Time = 0;
+#if (IEC62368_S4_SUPPORT)
+						Thermistor62368Protection_Enter_S4();
+#endif
 					}
 				}
-				else
+				else if ((u8THERMISTOR2_TEMP <= TM5_PROCHOT_OFF_45W))				// TM4 < 56
 				{
+					u8OCP_Thm_On_Time = 0;
+					CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
+					//CLEAR_MASK(u8SYS_MISC6,fan_override);
+					CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
+					//CLEAR_MASK(Thermal62368Status, Trigger62368SetWatt);
+					//apml_runtime_pwr_tbl_waitPS|=0x01; 		//trigger APML change
 					u8OCP_Thm_Off_Time = 0;
 				}
+			}
+			else
+			{
+				u8OCP_Thm_Off_Time = 0;
+			}
 		}
 		else
 		{

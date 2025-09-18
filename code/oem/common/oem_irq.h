@@ -258,5 +258,10 @@ extern void Enable_WUI63(void);
 extern void Disable_WUI63(void);
 //#endif
 
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	extern void EnableKBMCUWakeEvent(void);
+	extern void DisableKBMCUWakeEvent(void);
+#endif
+
 #endif
 

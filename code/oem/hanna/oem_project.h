@@ -338,6 +338,7 @@
 
 #define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* kernal keyboard scan extend io source */
 #define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* TRUE : from ec gpio pin , FALSE : from io extender */
+//#define HP_GAMING_EXT_MCU_KEYBOARD
 
 /****************************************************************************
  *

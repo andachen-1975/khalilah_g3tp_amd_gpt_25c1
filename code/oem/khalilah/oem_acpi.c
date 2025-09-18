@@ -1135,7 +1135,7 @@ void ACPI_Cmd_55_EnableScratchRom(void)
  *   settings.
  *
  * @note This function is conditionally compiled based on the macros
- *       `HP_GAMING_EXT_MCU_KEYBOARD` and `LIGHTING_CONTROL`.
+ *       `LIGHTING_CONTROL`.
  */
 void ACPI_Cmd_5B_OOBE(void)
 {
@@ -1144,46 +1144,36 @@ void ACPI_Cmd_5B_OOBE(void)
 	 */
 	SET_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 	SET_MASK(u8SYS_MODEL, oobe_status);;
-#if (HP_GAMING_EXT_MCU_KEYBOARD)
-
-	if (u8SKU_ID == PerKey)
-	{
-		MCUKB_backlihgtOn();
-	}
-	else
-#endif
-	{
 #if (LIGHTING_CONTROL)
 
-		/* For OGH get KB brightness status */
-		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
-		{
-			KBLedPowerInit();
-			u8Wmi_Brightness = 100;
-			u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-			u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
-		}
+	/* For OGH get KB brightness status */
+	if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
+	{
+		KBLedPowerInit();
+		u8Wmi_Brightness = 100;
+		u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+		u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
+	}
 
 #endif
-		u8KBLed_Status = KBBL_FULL;
-		u8KBLed_Status_Last = KBBL_FULL;
-		Set_KBLED_PWM();
+	u8KBLed_Status = KBBL_FULL;
+	u8KBLed_Status_Last = KBBL_FULL;
+	Set_KBLED_PWM();
 #if (HP_4ZONE_PWRON_ANIMATION) && (HP_25C2_RGB_KB_OOBE_ANIMATION)
 
-		if (u8SKU_ID == FourZone_RGB)
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
 		{
-			if (IS_MASK_CLEAR(u8LEDSpecialMode, LedPwrOn_Animation))
-			{
-				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
-				u8LEDSpecialMode = 0;
-				SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
-			}
-
-			u8LEDSpecialModeForce = TRUE;
+			u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
+			u8LEDSpecialMode = 0;
+			SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
 		}
 
-#endif
+		u8LEDSpecialModeForce = TRUE;
 	}
+
+#endif
 }
 
 /*
@@ -1444,6 +1434,9 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 	GpuDynamicBoostEvent();
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 	FnLock_LED_Control();
 }
@@ -1463,6 +1456,9 @@ void ACPI_Cmd_87_Exit_Acpi(void)
 	EC6266_RamDebug(0x66);
 	EC6266_RamDebug(0x87);
 	CLEAR_MASK(u8SYS_MISC1,acpi_os);
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 }
 
 
@@ -3176,6 +3172,9 @@ void Hook_F9_BIOSMode(void)
 
 #endif
 #endif
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
 #endif
 }
 

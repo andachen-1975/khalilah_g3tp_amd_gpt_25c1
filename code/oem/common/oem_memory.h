@@ -1364,7 +1364,7 @@ typedef struct _BAT_Type_Data
 #define evt_Lid_Chg		        	BIT4	/* 1 : */
 #define evt_espi_cmd 		        BIT5	/* 1 : */
 #define evt_pwr_button		        BIT6	/* 1 : */
-#define evt_win_butt0n		        BIT7	/* 1 : */
+#define evt_KBMCU_int		        BIT7	/* 1 : */
 #define evt_touchpad	            BIT8	/* 1 : */
 #define evt_vol_up  		        BIT9 	/* 1 : Tablet VolUp Btn */
 #define evt_vol_Down                BIT10	/* 1 : Tablet VolDn Btn */
@@ -2189,7 +2189,55 @@ typedef struct _AMD_GPU_Data
 /* OEM RAM 7 (0008:0700 ~ 0008:07FF)                                         */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-/* Free 0x0700 ~ 0x077F */
+//#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+typedef enum
+{
+	MCUKB_FSM_Idle = 0x00,				/* 0x00 */
+	MCUKB_FSM_rd_Status,				/* 0x01 */
+	MCUKB_FSM_wr_SystemStatus,			/* 0x02 */
+	MCUKB_FSM_rd_SystemStatus,			/* 0x03 */
+	MCUKB_FSM_wr_KeyboardType,			/* 0x04 */
+	MCUKB_FSM_rd_KeyboardType,			/* 0x05 */
+	MCUKB_FSM_wr_Control,				/* 0x06 */
+	MCUKB_FSM_rd_Control,				/* 0x07 */
+} eMCUKB_FSM;
+
+#define u8MCUKB_FSM					ECMEM_U8(OEMRAM7+0x00)
+#define u8MCUKB_RunMode				ECMEM_U8(OEMRAM7+0x01)
+#define u8MCUKB_Status				ECMEM_U8(OEMRAM7+0x02)
+#define u8BKMCUKB_Status			ECMEM_U8(OEMRAM7+0x03)
+#define u8MCUSys_Status				ECMEM_U8(OEMRAM7+0x04)
+#define u8RdMCUSys_Status			ECMEM_U8(OEMRAM7+0x05)
+#define u8MCUKB_Type				ECMEM_U8(OEMRAM7+0x06)
+#define u8RdMCUKB_Type				ECMEM_U8(OEMRAM7+0x07)
+#define u8MCUControl_Status			ECMEM_U8(OEMRAM7+0x08)
+#define u8RdMCUControl_Status		ECMEM_U8(OEMRAM7+0x09)
+
+#define u8MCUKB_MISC1				ECMEM_U8(OEMRAM7+0x0A)
+#define MCUKB_UpdateSysSts			BIT0
+#define MCUKB_UpdateControl			BIT1
+#define MCUKB_UpdateKBType			BIT2
+#define u8MCUKB_RepeatCnt			ECMEM_U8(OEMRAM7+0x0B)
+
+typedef struct _USB_KBC
+{
+	UINT8 uKBMFW_Ver[4];    		/* [0x710:0x713] - MCU FW version  */
+	UINT8 uKBWR_DATA[2];    		/* [0x714:0x715] - MCU Write Buffer */
+	UINT8 uKBRD_DATA[2];			/* [0x716:0x717] - MCU Read Buffer */
+} U_USB_KBC;
+#define uUSB_KBC          			(*((U_USB_KBC *)(OEMRAM7+0x10)))
+#define KBMFW_Ver          			uUSB_KBC.uKBMFW_Ver
+#define KBWR_DATA          			uUSB_KBC.uKBWR_DATA
+#define KBRD_DATA          			uUSB_KBC.uKBRD_DATA
+
+#define u8MCU_FW_RST_counter		ECMEM_U8(OEMRAM7 + 0x18)
+#define u8MCU_FW_counter			ECMEM_U8(OEMRAM7 + 0x19)
+#define u8MCU_FW_counter1			ECMEM_U8(OEMRAM7 + 0x1A)
+#define u8MCU_FW_counter2			ECMEM_U8(OEMRAM7 + 0x1B)
+#define u8MCU_Any_keyexist			ECMEM_U8(OEMRAM7 + 0x1C)
+//#endif	/* end of (HP_GAMING_EXT_MCU_KEYBOARD) */
+
+/* Free 0x0720 ~ 0x077F */
 
 #ifdef HP_25C1_BATTERY_CHANGED
 typedef struct _BAT_DATA_LAST

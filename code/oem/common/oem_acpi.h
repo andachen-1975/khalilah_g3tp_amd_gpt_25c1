@@ -196,6 +196,7 @@ extern void Hook_EC_OGHFullFanMode(void);
 extern void Hook_F2_DeviceControl(void);
 extern void Hook_F9_BIOSMode(void);
 extern void Hook_56_NV_Status(void);
+extern void Hook_AE_KBLEDTimeout(void);
 
 #if (EC_ACPI_ERR13_RETRY)
 	extern void Hook_Acpi_Error_13_WA(void);
