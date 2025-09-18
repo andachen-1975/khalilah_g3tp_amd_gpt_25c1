@@ -715,12 +715,19 @@
 	#define SUPPORT_NOT_SW_PORT_POWER
 	#define SUP_BBR_DEBUG_FLAG
 	#define SUP_BBR_DEBUG_WA						// Received a BBR enable command for an unknown reason.
-
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
+	#define Prj_Unify_Palt				0x00		// LNL / PTL
+	#define Prj_Redriver_Type			0x01
+	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+#else
 	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
 	#define Prj_Unify_Palt				0x00		// LNL / PTL
 	#define Prj_Redriver_Type			0x00
 	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+#endif
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
