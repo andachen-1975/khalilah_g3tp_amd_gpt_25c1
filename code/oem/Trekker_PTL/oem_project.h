@@ -820,7 +820,6 @@
 #define EC_LPM_RTC_TIMER_SUPPORT        FALSE   // True: enable RTC timer (PCF8563) for wake up LPM.
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
-#define SUP_DISABLE_ME_85CMD_WA
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
