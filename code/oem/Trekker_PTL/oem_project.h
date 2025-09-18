@@ -88,6 +88,8 @@
 //------ HWPM define DPLX setting--------------
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	#define HWPM_DEFINE_DPLX
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	#define HWPM_DEFINE_DPL2
 #endif
 //------ Power saving releate --------------
 #define SUPPORT_RTC_WAKEUP_BY_EC

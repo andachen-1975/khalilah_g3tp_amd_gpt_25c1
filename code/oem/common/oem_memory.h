@@ -1902,7 +1902,12 @@ typedef struct _ANX_74xx_CTL
 #define u16Thm_Lid_Shutdown_Time	ECMEM_U16(OEMRAM4+0xF4)
 #define u16Thm_Lid_Shutdown_Cnt		ECMEM_U16(OEMRAM4+0xF6)
 #define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF8)
+
+#ifdef HWPM_DEFINE_DPL2
+	#define u8Dynamic_PL2_Cnt		ECMEM_U8(OEMRAM4+0xF9)
+#else
 /* Free 0x04F9 */
+#endif
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
 #define u8EVT_Status1         		ECMEM_U8(OEMRAM4+0xFC)
