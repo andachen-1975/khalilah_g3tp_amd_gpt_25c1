@@ -1387,9 +1387,7 @@ void hook_oem_7x_command(UINT8 acpi_cmd)
  */
 void ACPI_Cmd_85_Disable_Intel_ME(void)
 {
-#ifndef SUP_DISABLE_ME_85CMD_WA
 	BRAM[62] = 0x55;            /* Disable ME function */
-#endif
 }
 
 /**
