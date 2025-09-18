@@ -726,7 +726,7 @@
 	#define Prj_Unify_Palt				0x00		// LNL / PTL
 	#define Prj_Redriver_Type			0x00
 	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
-	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#define Prj_Auxmux_Auto_Port2		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 #endif
 	//#define RTK_VOLT_LIMIT
 #else
