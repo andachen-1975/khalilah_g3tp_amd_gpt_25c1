@@ -22,7 +22,7 @@ const ANX7494_update ANX7974_G7J[] =
 {
 	//Reg,	Value,	ef_addr		  default
 	// G3V Table - 0327
-	{0xAE,	0x68,	0x15},
+	{0xFF,	0x24,	0x15},
 };
 #endif
 
