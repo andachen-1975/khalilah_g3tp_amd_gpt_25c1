@@ -2538,7 +2538,9 @@ typedef struct _PD_Data
 
 #define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
 #define	AC_IN_Trigger				BIT0	/*1:AC detected*/
-/* Free 0x08C7 ~ 0x08CB  */
+#define u8PD_ErrStatus             	ECMEM_U8(OEMRAM8+0xC7)
+#define	AuxMux_Auto_Error			BIT0	/*1:AuxMux_Auto Error*/
+/* Free 0x08C8 ~ 0x08CB  */
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!
