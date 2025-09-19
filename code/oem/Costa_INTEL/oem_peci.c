@@ -2966,15 +2966,34 @@ void peci_center(void)
 
 		if (IS_MASK_SET(*PECI_TABLE[tempindex].ConditionVar,PECI_TABLE[tempindex].Conditionflag))
 		{
+			// avoid erpmc interrupt trigger and packet buffer abnormal over write
+			DisableAllInterrupt();
+
+			if (IS_MASK_SET(ESUCTRL0,Upstream_Busy))
+			{
+				EnableAllInterrupt();
+				return ;
+			}
+
 			PECI_TABLE[tempindex].Preparefunc();
 
-			if (PECI_Center_CheckHostFree()&&(!(ESOCTRL0&PUT_OOB_STATUS)))
+			if (PECI_Center_CheckHostFree())
 			{
+				if (IS_MASK_SET(ESOCTRL0,PUT_OOB_STATUS))
+				{
+					EnableAllInterrupt();
+					return ;
+				}
+
 				peci_ctrl_status.protocol = u8_OOB_center_peci_protocol;
 				ESUCTRL0 |= Upstream_EN;		/* set upstream enable */
 				ESUCTRL0 |= Upstream_GO;		/* set upstream go */
+				EnableAllInterrupt();
 				peci_ctrl_status.inusing = 0x01;
+				return ;
 			}
+			EnableAllInterrupt();
+			return ;
 		}
 		else
 		{

@@ -2981,14 +2981,14 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 					&& IS_MASK_SET(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 			{
 				SET_MASK(uControl_Flag,RALT_BZ_En);
-				return 1;
+				return 0xFF;
 			}
 		}
 		else if (p_event == REPEAT_EVENT)
 		{
 			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
-				return 1;
+				return 0xFF;
 			}
 		}
 		else if (p_event == BREAK_EVENT)
@@ -3000,7 +3000,7 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 					CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 				}
 
-				return 1;
+				return 0xFF;
 			}
 		}
 	}
@@ -3012,7 +3012,7 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 			CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 			CLEAR_MASK(uControl_Flag,RALT_7_Make);
 			CLEAR_MASK(uControl_Flag,RALT_8_Make);
-			return 1;
+			return 0xFF;
 		}
 	}
 

@@ -1902,7 +1902,12 @@ typedef struct _ANX_74xx_CTL
 #define u16Thm_Lid_Shutdown_Time	ECMEM_U16(OEMRAM4+0xF4)
 #define u16Thm_Lid_Shutdown_Cnt		ECMEM_U16(OEMRAM4+0xF6)
 #define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF8)
+
+#ifdef HWPM_DEFINE_DPL2
+	#define u8Dynamic_PL2_Cnt		ECMEM_U8(OEMRAM4+0xF9)
+#else
 /* Free 0x04F9 */
+#endif
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
 #define u8EVT_Status1         		ECMEM_U8(OEMRAM4+0xFC)
@@ -2581,7 +2586,9 @@ typedef struct _PD_Data
 
 #define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
 #define	AC_IN_Trigger				BIT0	/*1:AC detected*/
-/* Free 0x08C7 ~ 0x08CB  */
+#define u8PD_ErrStatus             	ECMEM_U8(OEMRAM8+0xC7)
+#define	AuxMux_Auto_Error			BIT0	/*1:AuxMux_Auto Error*/
+/* Free 0x08C8 ~ 0x08CB  */
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!

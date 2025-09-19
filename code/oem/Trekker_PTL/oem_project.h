@@ -89,6 +89,9 @@
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	#define HWPM_DEFINE_DPLX
 #endif
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	#define HWPM_DEFINE_DPL2
+#endif
 //------ Power saving releate --------------
 #define SUPPORT_RTC_WAKEUP_BY_EC
 #define SUPPORT_PSEUDO_G3			TRUE
@@ -99,11 +102,11 @@
 #endif
 #define SUP_CPU_BOARD_ID
 /****************************************************************************
- *
- *
- *  PROJECT CONFIG
- *
- *
+*
+*
+*  PROJECT CONFIG
+*
+*
 *****************************************************************************/
 
 //#define EC_FORMAL_RELEASE
@@ -123,11 +126,11 @@
 #define CONFIG_ESPI_INTERFACE
 
 /****************************************************************************
- *
- *
- *  EC SMBUS
- *
- *
+*
+*
+*  EC SMBUS
+*
+*
 *****************************************************************************/
 #define SMBUS_CENTER_SUPPORT  				/* Define : for SMBus service center */
 //#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
@@ -137,23 +140,23 @@
 #define SMBUS5_SUPPORT        				/* Define : Support SMBUS channel E */
 #define FORCE_SEARCH_NEXT					/* Define : Force search next SMBus device */
 /****************************************************************************
- *
- *
- *  EC basic function support ,amost no change
- *
- *
+*
+*
+*  EC basic function support ,amost no change
+*
+*
 *****************************************************************************/
 #define GPIO_VOLT_SEL_SUPPORT				/* Select GPIO voltage 1.8V or 3.3V */
 
 /*
- * Base address select 0x00:2E/2F 0x01:4E/4F 0x02:User define
- */
+* Base address select 0x00:2E/2F 0x01:4E/4F 0x02:User define
+*/
 /*
- * HOST PNPCFG Base Address Select
- * 0b00 : 2E/2F
- * 0b01 : 4E/4F
- * 0b10 : User define SWCBALR | SWCBAHR
- */
+* HOST PNPCFG Base Address Select
+* 0b00 : 2E/2F
+* 0b01 : 4E/4F
+* 0b10 : User define SWCBALR | SWCBAHR
+*/
 
 #define INIT_BADR           		0x02    /* Base address select */
 #define INIT_SWCBAHR        		0x00    /* I/O Port High Byte */
@@ -166,17 +169,17 @@
 #endif /*EC_FORMAL_RELEASE*/
 
 /* The ITE 51366 DW version need change software mirro flow. Before DW, EC
- * software mirror after EC watchdog reset. After DW, EC need do software
- * morror before EC watchdog reset.
- */
+* software mirror after EC watchdog reset. After DW, EC need do software
+* morror before EC watchdog reset.
+*/
 #define EC_51366_DW
 
 /****************************************************************************
- *
- *
- *  EC Firmware OEM Version
- *
- *
+*
+*
+*  EC Firmware OEM Version
+*
+*
 *****************************************************************************/
 
 #define _BUILD_ECVER0   			'0'
@@ -195,11 +198,11 @@
 #define _EC_CODING_VER  			0x00    /* = CODING Version	*/
 
 /****************************************************************************
- *
- *
- * ec pll setting
- *
- *
+*
+*
+* ec pll setting
+*
+*
 *****************************************************************************/
 
 #define PLLFreqSetting01        	0x01    // 18 MHZ PLL frequency
@@ -212,11 +215,11 @@
 
 
 /****************************************************************************
- *
- *
- * EC eflash /mirror /signatural setting
- *
- *
+*
+*
+* EC eflash /mirror /signatural setting
+*
+*
 *****************************************************************************/
 
 #define MIRROR_CODE_SUPPORT             	/* Define : Support iTE mirror code : download from BIOS flash*/
@@ -243,11 +246,11 @@
 
 
 /****************************************************************************
- *
- *
- * INTEL / AMD PLATFORM SETTING
- *
- *
+*
+*
+* INTEL / AMD PLATFORM SETTING
+*
+*
 *****************************************************************************/
 
 /* CPU Platform Setting */
@@ -311,18 +314,18 @@
 #define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
 
 /****************************************************************************
- *
- *
- * PS2 interface
- *
- *
+*
+*
+* PS2 interface
+*
+*
 *****************************************************************************/
 #define PS2_interface				FALSE
 #define TouchPad_only       	    TRUE    /* TRUE : Only touch pad device in this project */
 /*
- * Note : If TouchPad_only is set, remeber to call
- * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
- */
+* Note : If TouchPad_only is set, remeber to call
+* PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
+*/
 
 #if (TouchPad_only)
 	#define MultiplexedModes    	FALSE   /* 1 : Support multiplexed modes. */
@@ -339,12 +342,12 @@
 #endif
 
 /****************************************************************************
- *
- *
- * Keyboard scan
- *
- *
- ****************************************************************************/
+*
+*
+* Keyboard scan
+*
+*
+****************************************************************************/
 //#define DEF_NO_INTERNAL_KEY_SCAN_FUNC /* Disable SW/HW scan function*/
 #ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
 	#define KSI_GPIO_MODE	0x3F		/* 0: KBS mode, 1: GPIO mode. MX6/MX7 keep KBS mode for debug use */
@@ -386,12 +389,12 @@
 //#define HP_GAMING_EXT_MCU_KEYBOARD
 
 /****************************************************************************
- *
- *
- * extend io support
- *
- *
- ****************************************************************************/
+*
+*
+* extend io support
+*
+*
+****************************************************************************/
 
 #define IO8013_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8013 IC function
 #define IO830x_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
@@ -401,20 +404,20 @@
 
 
 /****************************************************************************
- *
- *
- * OEM support function selection
- *
- *
- ****************************************************************************/
+*
+*
+* OEM support function selection
+*
+*
+****************************************************************************/
 #define SUPPORT_LPC_PMIO_CONTROL    TRUE
 #define SUPPORT_PWRBTN_SCANCODE     FALSE
 #define SUPPORT_PWRBTN_OVR_MODE     FALSE
 
 
 /*
- * HP feature
- */
+* HP feature
+*/
 #define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
 #if (LIGHTING_CONTROL)
 	//#define SUPPORT_LEDDRV_TLC59116
@@ -474,16 +477,16 @@
 #define SUP_KBC_TIMING_V03					// "KBC timing suggestion and requirement V03" 26C1v02 spec define
 
 /*
- * Control ACPI
- */
+* Control ACPI
+*/
 #define ACPI_SMBUS_SUPPORT          TRUE    // True : for ACPI Smbus function
 #define ACPI_SMSELECTOR             TRUE    // True : for Q 62/66 PCU only
 #define ACPI_EC_QEVENT          	TRUE    // True : BIOS need to set acpi_os flag for EC, when system in ACPI mode
 #define ACPI_QEVENT_PEND          	TRUE    // True : EC will pending q-event, if 62/66 IBF
 
 /*
- * Power sequence
- */
+* Power sequence
+*/
 #define EC_SLEEP_SUPPORT          	TRUE   // True : support EC sleep mode
 #define POWER_SEQUENCE_ONLY         FALSE   // True : only support 1ms function
 
@@ -513,8 +516,8 @@
 #define nVidia_PPAB_Support 		TRUE
 #define nVidia_DBDC_SUPPORT			FALSE	/* nVidia Dynamic Boost by battery capacity */
 /*
- * HP Finger Print Scan
- */
+* HP Finger Print Scan
+*/
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define HP_FPS_SUPPORT				FALSE   // HJ001 check later True : Support HP Finger Print Scan (FPS) function.
 #else
@@ -609,12 +612,12 @@
 
 
 /****************************************************************************
- *
- *
- * USB C /PD Support
- *
- *
- ****************************************************************************/
+*
+*
+* USB C /PD Support
+*
+*
+****************************************************************************/
 #define TYPEC_PD_SUPPORT			TRUE	// True : support TI PD Controller
 //--------------------------
 #define NONE_PD						0
@@ -713,12 +716,19 @@
 	#define SUPPORT_NOT_SW_PORT_POWER
 	#define SUP_BBR_DEBUG_FLAG
 	#define SUP_BBR_DEBUG_WA						// Received a BBR enable command for an unknown reason.
-
-	#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
-	#define Prj_Unify_Palt				0x00		// LNL / PTL
-	#define Prj_Redriver_Type			0x00
-	#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
-	#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
+		#define Prj_Unify_Palt				0x00		// LNL / PTL
+		#define Prj_Redriver_Type			0x01
+		#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+		#define Prj_Auxmux_Auto_Port2		0x00		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#else
+		#define Prj_Unify_mod_id			0x05		// mod id depends on prj pd conncet device.
+		#define Prj_Unify_Palt				0x00		// LNL / PTL
+		#define Prj_Redriver_Type			0x00
+		#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+		#define Prj_Auxmux_Auto_Port2		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
+	#endif
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
@@ -811,7 +821,6 @@
 #define EC_LPM_RTC_TIMER_SUPPORT        FALSE   // True: enable RTC timer (PCF8563) for wake up LPM.
 #define EC_PWM_PROCHOT_SUPPORT        	FALSE	// True: set prochot pin to PWM  False: set prochot pin to GPIO
 #define DEVIE_INFO_GATHERING_SUPPORT	TRUE
-#define SUP_DISABLE_ME_85CMD_WA
 //-----------------------------------------------------------------------------
 // WORK AROUND
 //-----------------------------------------------------------------------------
@@ -828,10 +837,10 @@
 #define HP_BAT_CARE_SUPPORT			TRUE
 
 /*
-	TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
-	** Battery Care Function (100%): The battery charge stops at 91~100%.
-	** Battery Care Function (80%): The battery charge stops at 76~80%.
-	** Battery Care Function (50%): The battery charge stops at 46~50%.
+TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
+** Battery Care Function (100%): The battery charge stops at 91~100%.
+** Battery Care Function (80%): The battery charge stops at 76~80%.
+** Battery Care Function (50%): The battery charge stops at 46~50%.
 */
 #define LID_OFF_PWRON_HDMI_SUPPORT	FALSE
 
@@ -848,9 +857,9 @@
 
 /****************************************************************************
 
- * Debug function
+* Debug function
 
- ****************************************************************************/
+****************************************************************************/
 
 //#define UART_DEBUG
 
@@ -864,9 +873,9 @@
 
 /****************************************************************************
 
- * PMIC FW UPDATE
+* PMIC FW UPDATE
 
- ****************************************************************************/
+****************************************************************************/
 
 #define PMIC_FW_UPDATE					TRUE
 #if (PMIC_FW_UPDATE)
@@ -918,8 +927,8 @@
 #define HP_DTT_RSOC_20          20              // uint: %
 
 /*
- * Battery Charger IC
- */
+* Battery Charger IC
+*/
 
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	#define	ISL9238
