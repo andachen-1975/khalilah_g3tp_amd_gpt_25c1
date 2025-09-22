@@ -62,8 +62,8 @@
 //	#define SUPPORT_RIOT_SKU
 //#endif
 #define SEPARATE_POWER_LIMIT
-//#define SUP_FN_MAJOR_HOTKEY
-//#define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
+#define SUP_FN_MAJOR_HOTKEY
+#define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
 #define KBBL_ZONE_INVERSE
 
 /****************************************************************************
@@ -355,7 +355,9 @@
 
 #define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* kernal keyboard scan extend io source */
 #define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* TRUE : from ec gpio pin , FALSE : from io extender */
-#define HP_GAMING_EXT_MCU_KEYBOARD
+#if ((PROJECT_PLATFORM == G3W_RPL_HXR) || (PROJECT_PLATFORM == G3WA_ARL_HXR))
+	#define HP_GAMING_EXT_MCU_KEYBOARD
+#endif
 
 /****************************************************************************
  *

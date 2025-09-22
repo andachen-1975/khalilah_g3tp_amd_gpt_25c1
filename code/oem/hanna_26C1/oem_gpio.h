@@ -1157,8 +1157,14 @@
 #define Read_SLP_SUS()          0
 
 #define Read_EC_PCIE_WAKE()	    0
-#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#		*/
-#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
+
+//------------------------
+// For KB MCU
+//------------------------
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#		*/
+	#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
+#endif
 //-----------------------------------------------------------------------------
 // ADC input
 //-----------------------------------------------------------------------------
