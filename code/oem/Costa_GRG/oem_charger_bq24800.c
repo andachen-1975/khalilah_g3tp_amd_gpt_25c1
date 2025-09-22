@@ -818,15 +818,27 @@ void ChargerMethod(void)		// NEED TO CHECK
 			/*
 			 * Hybrid Power Boost Check
 			 */
-			if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in) && IS_MASK_SET(u8BAT1_STATUS, bat_in))
 			{
-				/* Enable hybrid power boost */
-				SET_MASK(u16SBC_CHG_OPTION3, REG37_EN_HYBRID_BOOST);
+				if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					/* Enable hybrid power boost */
+					SET_MASK(u16SBC_CHG_OPTION3, REG37_EN_HYBRID_BOOST);
+					CLEAR_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_H);
+					SET_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_L);
+				}
+				else if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff) || SystemIsS5)
+				{
+					/* Disable hybrid power boost */
+					CLEAR_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_H);
+					SET_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_L);
+				}
 			}
 			else
 			{
-				/* Disable hybrid power boost */
 				CLEAR_MASK(u16SBC_CHG_OPTION3, REG37_EN_HYBRID_BOOST);
+				SET_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_H);
+				CLEAR_MASK(u16SBC_CHG_OPTION3, REG37_FDPM_DEG_L);
 			}
 
 			/*

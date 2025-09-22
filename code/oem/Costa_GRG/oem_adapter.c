@@ -48,9 +48,12 @@ void SystemPowerInACPlugOut(void) 		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 			CLEAR_MASK(u8GPU_Prochot_Cause, GPU_AC_TO_DC);
 #ifdef ACOut_NoProchot
-			u8OCP_DPLX = 3;
-			u8SYS_DPLX = 0;
-			u8SYS_DPLX_MIN = 0;
+			if (!IS_SUPPORT_FAN2())
+			{
+				u8OCP_DPLX = 3;
+				u8SYS_DPLX = 0;
+				u8SYS_DPLX_MIN = 0;
+			}
 #endif
 		}
 	}
@@ -90,9 +93,10 @@ void SystemPowerInACPlugOut(void) 		// [CHECKED]
  */
 void AdapterOutProtectMethod(void)
 {
+	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
+#ifdef ACOut_NoProchot
 	if (IS_SUPPORT_FAN2())
 	{
-		u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
 		u8SYS_DPLX = 3;
 		u8SYS_DPLX_MIN = 3;
 	}
@@ -100,6 +104,15 @@ void AdapterOutProtectMethod(void)
 	{
 		u8OCP_DPLX = DPLX_MAX_PSTATE - 1;
 	}
+#else
+	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+
+	if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
+	{
+		SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
+	}
+
+#endif
 }
 
 /**

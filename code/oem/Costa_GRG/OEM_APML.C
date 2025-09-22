@@ -91,7 +91,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_Light[] =	// no level(step) 0 ~ 2.
 const AMD_Pwr_table AMD_PWR_TBL_AC_TypeC_Dock[] =	// no level(step) 0 ~ 2.
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90	,90	    }},	// P3T
+	{ WRITE_P3T_VALUE,		{90		,90		,90		,90		,90		,90		,90	    }},	// P3T
 	{ WRITE_fPPT_VALUE,		{20		,17		,14		,12		,10		,10		,10		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{20		,17		,14		,12		,10		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{20		,17		,14		,12		,10		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -135,7 +135,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_LIGHT_100W[] =
 {
 	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{72		,72		,72		,72		,72		,72		,72		}},	// P3T
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{65		,56		,47		,38		,29		,20		,10		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{54		,46		,38		,30		,22		,14		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{45		,38		,31		,24		,17		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -147,8 +147,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_HYB_65W[] =
 	/* AC mode with hybrid charging enable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{120	,120	,120	,120	,120	,120	,120	}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -157,9 +157,9 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_65W[] =
 {
 	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{72		,72		,72		,72		,72		,72		,72		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -169,8 +169,8 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_HYB_45W[] =
 	/* AC mode with hybrid charging enable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{100	,100	,100	,100	,100	,100	,100	}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -180,9 +180,9 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_45W[] =
 {
 	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{70		,70		,70		,70		,70		,70		,70		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -190,9 +190,9 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_45W[] =
 const AMD_Pwr_table AMD_PWR_TBL_DC_3CELL[] =			// BAT RSOC > 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{70		,70		,70		,70		,70		,70		,70		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -200,9 +200,9 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_3CELL[] =			// BAT RSOC > 40 %
 const AMD_Pwr_table AMD_PWR_TBL_DC_3CELL_LS_40[] =	// BAT RSOC < 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{70		,70		,70		,70		,70		,70		,70		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{30		,27		,24		,21		,19		,17		,17		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{25		,22		,20		,18		,16		,14		,14		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{15		,14		,13		,12		,11		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -211,7 +211,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL_100W[] =
 {
 	/* AC mode with hybrid charging enable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{65		,56		,47		,38		,29		,20		,10		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{54		,46		,38		,30		,22		,14		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{45		,38		,31		,24		,17		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -221,7 +221,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL_100W[] =
 const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL[] =			// BAT RSOC > 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -231,7 +231,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL[] =			// BAT RSOC > 40 %
 const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL_LS_40[] =	// BAT RSOC < 40 %
 {
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{40		,36		,32		,28		,25		,22		,22		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{33		,29		,26		,23		,21		,18		,18		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{15		,14		,13		,12		,11		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)

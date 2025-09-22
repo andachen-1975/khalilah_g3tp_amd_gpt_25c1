@@ -312,7 +312,7 @@
 	#define REG3C_INOM_VTH				BIT0
 	//#define BQ24800_0x3C_Setting_Init	0x7254
 	//#define BQ24800_0x3C_Setting_Init	0x1254
-	#define BQ24800_0x3C_Setting_Init	0x0A55
+	#define BQ24800_0x3C_Setting_Init	0x0C55
 	#define BQ24800_0x3C_Setting_45W	0x5254
 	#define BQ24800_0x3C_Setting_65W	0x5254
 	#define BQ24800_0x3C_Setting_90W	0x4A54
@@ -325,10 +325,10 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
-	#define BQ24800_0x3C_Setting_PD_45W		0x0A55
-	#define BQ24800_0x3C_Setting_PD_65W		0x0A55
-	#define BQ24800_0x3C_Setting_PD_90W		0x0A55
-	#define BQ24800_0x3C_Setting_PD_100W	0x0A55
+	#define BQ24800_0x3C_Setting_PD_45W		0x0C55
+	#define BQ24800_0x3C_Setting_PD_65W		0x0C55
+	#define BQ24800_0x3C_Setting_PD_90W		0x0C55
+	#define BQ24800_0x3C_Setting_PD_100W	0x0C55
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
