@@ -413,6 +413,7 @@
 #define HP_TWO_RTC_TIMER				FALSE	/* True : Win11 two RTC timer */
 #define HP_TWO_STEPS_RESET_TIMER		FALSE
 #define HP_PWRBTN_RESET_RTC				TRUE	/* True : long hold power buttton to reset RTC */
+#define SUP_26C1_SHUTDOWN_MODE
 //#define HP_LidCloseDisableIKB             	/* Define : When Lid close, EC need disable internal keyboard. */
 //#define HP_ECIdleBlinkLED    					/* Define : blinking CapsLED during EC in idle */
 #define HP_BLT_SUPPORT					TRUE	/* True : battery low temperature */

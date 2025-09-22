@@ -21,7 +21,7 @@
 const ANX7494_update ANX7974_G7J[] =
 {
 	//Reg,	Value,	ef_addr		  default
-	{0xAE,	0x62,	0x14},		// 0x66
+	{0xFF,	0x24,	0x15},		// 0x66
 };
 #endif
 
