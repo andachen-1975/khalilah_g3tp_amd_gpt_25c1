@@ -580,7 +580,12 @@ void OemFWInitialize(void)
 	oem_pd_power_on_init();
 #endif
 #ifdef SUP_FN_AUTO
+#if (HP_GAMING_MODEL)
+	SET_MASK(u8SYS_MISC1, fn_switch_auto);
+	CLEAR_MASK(u8SYS_MISC1, action_key_en);
+#else
 	SET_MASK(u8SYS_MISC1, action_key_en + fn_switch_auto);
+#endif
 #endif
 #if (PMIC_FW_UPDATE_RICHTEK)
 
