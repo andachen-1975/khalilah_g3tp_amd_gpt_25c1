@@ -250,9 +250,11 @@ typedef enum
 #define HP_Low_battery_level        10
 #define HP_Reserve_battery_level    7
 #define HP_Critical_battery_level   5
-
+#if(PROJECT_PLATFORM == OB3_TWL)
+#define K_AC_DC_PROCHOT_TIME		0		/* unit is 100ms */
+#else
 #define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */
-
+#endif
 /*
  * Over Current Protect time value define
  */
