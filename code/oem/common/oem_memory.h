@@ -1906,7 +1906,7 @@ typedef struct _ANX_74xx_CTL
 #ifdef HWPM_DEFINE_DPL2
 	#define u8Dynamic_PL2_Cnt		ECMEM_U8(OEMRAM4+0xF9)
 #else
-/* Free 0x04F9 */
+	/* Free 0x04F9 */
 #endif
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)

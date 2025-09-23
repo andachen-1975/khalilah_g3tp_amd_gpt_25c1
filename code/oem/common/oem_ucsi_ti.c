@@ -2104,7 +2104,7 @@ void lpm_get_pdos(void)		// NEED TO CHECK 0530
 				if ((source_or_sink == 1))
 				{
 					UCSI_PDOs_Buffer[0] = PD_I2C_Read_Buffer[1];
-					std_memcpy(&UCSI_PDOs_Buffer[1], &PD_I2C_Read_Buffer[4], 28);	
+					std_memcpy(&UCSI_PDOs_Buffer[1], &PD_I2C_Read_Buffer[4], 28);
 				}
 				else
 				{

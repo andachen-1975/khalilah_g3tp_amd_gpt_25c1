@@ -78,7 +78,7 @@ void AdapterOutProtectMethod(void)
 {
 	u8DC_Prochot_Time = K_AC_DC_PROCHOT_TIME;
 #ifdef ACOut_NoProchot
-	u8DPLX = 5;	
+	u8DPLX = 5;
 	u8SYS_DPLX = 3;
 	u8SYS_DPLX_MIN = 3;
 #else
