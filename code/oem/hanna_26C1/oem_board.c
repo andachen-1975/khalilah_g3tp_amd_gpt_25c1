@@ -261,3 +261,26 @@ void HookSetBatOCPLimit(void)
 		}
 	}
 }
+
+#if (CONFIG_RICHTEK_RT3645)
+/*
+need update build.bat merge pimc bin
+*/
+const struct board_pmic_fw_info_struct board_pmic_info[1]=
+{
+	{0, "G3WB                "},
+};
+
+UINT8 get_board_select_index(void)
+{
+	return 0;
+}
+
+void RT_GET_CRC_FW_VER(void)
+{
+	u8RT_CRC1_Tbl = 0x9D;
+	u8RT_CRC2_Tbl = 0x80;
+	u8RT_FW_VERSION_Tbl = 0x08;
+}
+#endif
+

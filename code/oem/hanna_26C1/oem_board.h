@@ -166,4 +166,9 @@ extern UINT8 GetGpuIdToDxState(void);
 extern UINT8 GetIec62368ValidProject(void);
 extern void HookSetBatOCPLimit(void);
 
+#if (CONFIG_RICHTEK_RT3645)
+	extern UINT8 get_board_select_index(void);
+	extern const struct board_pmic_fw_info_struct board_pmic_info[1];
+	extern void RT_GET_CRC_FW_VER(void);
+#endif
 #endif

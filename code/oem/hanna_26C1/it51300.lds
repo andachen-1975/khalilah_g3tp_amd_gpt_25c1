@@ -45,10 +45,12 @@ MEMORY
 	/* -------------------------------------------------------------*/
 	/* for 256k e-flash                                             */
 	/* -------------------------------------------------------------*/     
-	/*   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	*/   /* reserve 4K size for special used */      
-	ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3B400	   /* reserve 4K size for special used */   
-     	ILM_BASE_TFU_TEXT (RX) : ORIGIN = 0x0003E000, LENGTH = 0x0FFC     
-     	ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100       /* check sum + 4k rom log */
+	/*   ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 246780	*/   /* reserve 4K size for special used */
+	
+	ILM_BASE_TEXT (RX) 	: ORIGIN = 0x00002C00, LENGTH = 0x3A400          /* reserve 4K size for special used */
+	ILM_BASE_RICHTEK_TEXT (RX) : ORIGIN = 0x0003D000, LENGTH = 0x1000
+    ILM_BASE_TFU_TEXT (RX) : ORIGIN = 0x0003E000, LENGTH = 0x0FFC     
+    ILM_BASE_CHKSUM (RX) : ORIGIN = 0x0003EFFC, LENGTH = 4100            /* check sum + 4k rom log */
 
   /* -------------------------------------------------------------*/
   /* 0x000800000 ~ 0x0008001FF, 512 bytes for CORE feature        */
@@ -224,15 +226,25 @@ SECTIONS
 	{
 		KEEP(*(._code_checksum))
 	} > ILM_BASE_CHKSUM
-	
+
+	._oem_richtek_data ORIGIN(ILM_BASE_RICHTEK_TEXT) :
+	{
+   		FILL(0xFFFFFFFF);
+   		. = ORIGIN(ILM_BASE_RICHTEK_TEXT) + LENGTH(ILM_BASE_RICHTEK_TEXT) - 4;
+   		BYTE(0xDD)
+    	BYTE(0xEE)
+    	BYTE(0xAA)
+   		BYTE(0xDD)
+	} > ILM_BASE_RICHTEK_TEXT
+
 	._oem_ti_tfu ORIGIN(ILM_BASE_TFU_TEXT) :
 	{ 
 		KEEP(*(._code_tfu))      
    		FILL(0xFFFFFFFF);
    		. = ORIGIN(ILM_BASE_TFU_TEXT) + LENGTH(ILM_BASE_TFU_TEXT) - 4;
    		BYTE(0xDD)
-    		BYTE(0xEE)
-    		BYTE(0xAA)
+    	BYTE(0xEE)
+    	BYTE(0xAA)
    		BYTE(0xDD)
 	} > ILM_BASE_TFU_TEXT    
 	

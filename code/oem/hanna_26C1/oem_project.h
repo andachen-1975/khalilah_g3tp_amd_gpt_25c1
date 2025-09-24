@@ -816,13 +816,17 @@
 
  ****************************************************************************/
 
-#define PMIC_FW_UPDATE					FALSE
+#if (PROJECT_PLATFORM == G3WB_PTL_H)
+	#define PMIC_FW_UPDATE					TRUE
+#else
+	#define PMIC_FW_UPDATE					FALSE
+#endif
 
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
-	#define PMIC_FW_UPDATE_RICHTEK			FALSE
+	#define PMIC_FW_UPDATE_RICHTEK			TRUE
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU			FALSE
@@ -832,6 +836,12 @@
 	#define PMIC_FW_UPDATE_AOS				FALSE
 #endif
 
+#if PMIC_FW_UPDATE_RICHTEK
+	#define CONFIG_RICHTEK_DEFAULT			FALSE
+	#define CONFIG_RICHTEK_RT3700			FALSE
+	#define CONFIG_RICHTEK_RT3645			TRUE
+	#define RT3645BE
+#endif
 //-----------------------------------------------------------------------------
 // OEM Debug selection
 // Note : All default should be disable

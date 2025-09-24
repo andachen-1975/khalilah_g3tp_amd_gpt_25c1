@@ -76,7 +76,11 @@ typedef struct board_pmic_fw_info_struct
 #define RT_NVM_Lock_Unlock_REG		0xF1
 #define RT_NVM_Store_REG			0xED
 // RT3645 value list
-#define RT_PRODUCT_ID				0xC5
+#ifdef RT3645BE
+	#define RT_PRODUCT_ID			0x45
+#else
+	#define RT_PRODUCT_ID			0xC5
+#endif
 #define RT_CONFIG_ID				0x00
 #define RT_REVISION_ID				0x01
 
