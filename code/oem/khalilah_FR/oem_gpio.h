@@ -1090,8 +1090,8 @@
 #endif
 
 #define READ_TP_INT()  			 IS_MASK_CLEAR(GPDRJ,BIT(1))/* TP_INT to wakeup move to APU 	*/
-#define ACTIVE_DET_IO()          IS_MASK_CLEAR(GPDRC,BIT(3))
-#define I2C_GPIO_MCU()    		 IS_MASK_CLEAR(GPDRC,BIT(3))
+//#define GET_ACTIVE_DET_IO()    	IS_MASK_SET(GPDRC,BIT(3))
+//#define I2C_GPIO_MCU()    		IS_MASK_CLEAR(GPDRC,BIT(5))
 //-----------------------------------------------------------------------------
 // SN34F288FG(LQFP64)
 //-----------------------------------------------------------------------------
@@ -1111,7 +1111,7 @@
 
 #define Read_EC_PCIE_WAKE()	    0
 #define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#	*/
-#define Read_MCUFW_status()		IS_MASK_SET(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
+#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
 
 //-----------------------------------------------------------------------------
 // ADC input
