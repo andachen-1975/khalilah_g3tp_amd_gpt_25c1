@@ -4963,7 +4963,8 @@ typedef struct _PECI_CENTER_CONTROL
 
 #define peci_ctrl_status           	(*((PECI_CENTER_CONTROL *)(OEMRAM25+0x10)))
 
-/* Free 0x2515 ~ 0x2517 */
+#define u8_OOB_center_wait			ECMEM_U8(OEMRAM25+0x15)
+#define u16_OOB_Debug00				ECMEM_U16(OEMRAM25+0x16)
 
 #define u8_OOB_center_fail			ECMEM_U8(OEMRAM25+0x18)
 #define u8_OOB_center_fail_index	ECMEM_U8(OEMRAM25+0x19)
