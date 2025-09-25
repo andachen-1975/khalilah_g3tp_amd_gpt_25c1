@@ -1906,7 +1906,7 @@ typedef struct _ANX_74xx_CTL
 #ifdef HWPM_DEFINE_DPL2
 	#define u8Dynamic_PL2_Cnt		ECMEM_U8(OEMRAM4+0xF9)
 #else
-/* Free 0x04F9 */
+	/* Free 0x04F9 */
 #endif
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
@@ -4962,7 +4962,8 @@ typedef struct _PECI_CENTER_CONTROL
 
 #define peci_ctrl_status           	(*((PECI_CENTER_CONTROL *)(OEMRAM25+0x10)))
 
-/* Free 0x2515 ~ 0x2517 */
+#define u8_OOB_center_wait			ECMEM_U8(OEMRAM25+0x15)
+#define u16_OOB_Debug00				ECMEM_U16(OEMRAM25+0x16)
 
 #define u8_OOB_center_fail			ECMEM_U8(OEMRAM25+0x18)
 #define u8_OOB_center_fail_index	ECMEM_U8(OEMRAM25+0x19)

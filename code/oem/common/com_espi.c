@@ -86,6 +86,8 @@ void Process_eSPI_OOB_Data(void)
 			// OOB Response
 			Process_eRPMC_OOB_Response();
 		}
+
+		u8_OOB_center_wait = 10;// oob center (peci center) wait 50 ms
 	}
 
 #endif

@@ -2968,6 +2968,12 @@ void peci_center(void)
 		return;
 	}
 
+	if (u8_OOB_center_wait)
+	{
+		u8_OOB_center_wait--;
+		return;
+	}
+	
 	if (peci_ctrl_status.inusing!=0x00)
 	{
 		(peci_ctrl_status.timeout)++;
@@ -3019,12 +3025,13 @@ void peci_center(void)
 				}
 
 				peci_ctrl_status.protocol = u8_OOB_center_peci_protocol;
+				peci_ctrl_status.inusing = 0x01;
 				ESUCTRL0 |= Upstream_EN;		/* set upstream enable */
 				ESUCTRL0 |= Upstream_GO;		/* set upstream go */
 				EnableAllInterrupt();
-				peci_ctrl_status.inusing = 0x01;
 				return ;
 			}
+
 			EnableAllInterrupt();
 			return ;
 		}
