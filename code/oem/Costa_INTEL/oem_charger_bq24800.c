@@ -515,7 +515,16 @@ void InitCharger(void)
 	write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
 	u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting;
 	write_bat_charger(SBC_C_OPTION2, &u16SBC_CHG_OPTION2);
-	u16SBC_CHG_OPTION3 = BQ24800_0x37_Setting;
+	switch (u8Board_Id)
+	{
+		case RPL_H_45W_TI_UMA:
+		case RPL_H_45W_RTK_UMA:
+			u16SBC_CHG_OPTION3 = 0x1A50;
+			break;
+		default:
+			u16SBC_CHG_OPTION3 = BQ24800_0x37_Setting;
+			break;
+	}
 	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION3);
 	/*
 	 * Configuration PROCHOT Option
