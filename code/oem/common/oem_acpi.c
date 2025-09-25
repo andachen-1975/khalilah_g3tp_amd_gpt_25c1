@@ -1458,7 +1458,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 
 	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		if (IS_MASK_SET(TBT_UpdateStart,TBT_UpdateStart))
+		if (IS_MASK_SET(RetimerFWUpdateStatus,TBT_UpdateStart))
 		{
 #if (RTK_PD_Port1_TBT==TRUE)
 			SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
