@@ -255,8 +255,8 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	//#define BQ24800_0x37_Setting		0x1A40
-	#define BQ24800_0x37_Setting		0x1A50
+	#define BQ24800_0x37_Setting		0x1A40
+	//#define BQ24800_0x37_Setting		0x1A50
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0

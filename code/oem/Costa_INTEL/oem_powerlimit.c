@@ -241,7 +241,7 @@ const UINT8 DPL4_TWL_15WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	50,  43,  36,  31,  26,  22,  20,
+	45,  38,  33,  28,  23,  20,  20,
 };
 
 const UINT8 DPL1_TWL_15WCPU_DC_TABLE[] =
@@ -310,7 +310,7 @@ const UINT8 DPL4_TWL_9WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	50,  43,  36,  31,  26,  22,  25,
+	45,  38,  33,  28,  23,  20,  20,
 };
 
 const UINT8 DPL1_TWL_9WCPU_DC_TABLE[] =
