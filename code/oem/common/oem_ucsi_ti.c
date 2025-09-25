@@ -2951,6 +2951,17 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 		u16PD_NotChargeWatt  = (30*2);
 		break;
 
+	case System_280W:
+        u16PD_SlowChargeWatt = K_SHIP_ADP_POWER_280;
+        u16PD_NotChargeWatt  = K_SLOW_ADP_POWER_280;
+        break;
+
+    case System_230W:
+        u16PD_SlowChargeWatt = K_SHIP_ADP_POWER_230;
+        u16PD_NotChargeWatt  = K_SLOW_ADP_POWER_230;
+        break;
+
+
 	default :
 		u16PD_SlowChargeWatt = (45*2);
 		u16PD_NotChargeWatt  = (30*2);
