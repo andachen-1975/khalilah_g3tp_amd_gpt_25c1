@@ -30,7 +30,7 @@ const UINT8 DPL2_RPL_45WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	82,  75,  60,  45,  30,  20,  10,
+	75,  75,  60,  45,  30,  20,  10,
 };
 const UINT8 DPL4_RPL_45WCPU_Hybrid_ON_AC_TABLE[] =
 {
@@ -59,7 +59,7 @@ const UINT8 DPL4_RPL_45WCPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	110, 100,  80,  60,  40,  20,  10,
+	100, 100,  80,  60,  40,  20,  10,
 };
 
 const UINT8 DPL1_RPL_45WCPU_DC_TABLE[] =
