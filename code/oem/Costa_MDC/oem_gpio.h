@@ -549,7 +549,7 @@
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT     	/* 5VS5_ON			*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_EN			*/		// modify
-#define PORTJ5_CTRL     OUTPUT      /* EMU_LID			*/
+#define PORTJ5_CTRL     INPUT     	/* EMU_LID			*/
 #define PORTJ6_CTRL     ALT      	/* FAN2SIG			*/		// modify
 #define PORTJ7_CTRL     OUTPUT      /* USBPW_ON			*/
 /*-----------------------------------------------------------------------------
@@ -835,6 +835,11 @@
 
 #define LID_CONTROL_Close()     CLEAR_MASK(GPDRJ,BIT(5))     	/* EMU_LID LO	*/
 #define LID_CONTROL_Open()      SET_MASK(GPDRJ,BIT(5))          /* EMU_LID HI	*/
+
+#ifdef MonitorEMU_TS_ON_OFF
+	#define EMU_LID_HI()			IS_MASK_SET(GPDRJ,BIT(5))		/*EMU IS HI*/
+	#define EMU_LID_LO()			IS_MASK_CLEAR(GPDRJ,BIT(5))		/*EMU IS LO*/
+#endif
 
 #define PCI_SERR_ON()           CLEAR_MASK(GPDRH,BIT(5))     	/* PCI_SERR#	*/
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
