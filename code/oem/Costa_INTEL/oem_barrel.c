@@ -171,7 +171,7 @@ void ConfigACIn(void)
 	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
 	CheckAdapterID();
 #if (TYPEC_PD_CHARGER)
-	
+
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
 			&& Is_Pd_Port_PowerSource())
 	{
@@ -932,6 +932,7 @@ UINT8 CheckSystemAdpTooSmall_PWR_ON(void)
 			}
 
 			break;
+
 		case (System_45W):		/* X36 65W */
 			if (adp_watt >= (30*2))
 			{

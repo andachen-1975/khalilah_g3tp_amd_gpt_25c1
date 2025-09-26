@@ -255,8 +255,8 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	//#define BQ24800_0x37_Setting		0x1A40
-	#define BQ24800_0x37_Setting		0x1A50
+	#define BQ24800_0x37_Setting		0x1A40
+	//#define BQ24800_0x37_Setting		0x1A50
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0
@@ -325,8 +325,8 @@
 	#define BQ24800_0x3C_Setting_280W	0x6254
 	#define BQ24800_0x3C_Setting_330W	0x5A54
 
-	#define BQ24800_0x3C_Setting_PD_45W		0x0A55
-	#define BQ24800_0x3C_Setting_PD_65W		0x0A55
+	#define BQ24800_0x3C_Setting_PD_45W		0x0C55
+	#define BQ24800_0x3C_Setting_PD_65W		0x0C55
 	#define BQ24800_0x3C_Setting_PD_90W		0x0A55
 	#define BQ24800_0x3C_Setting_PD_100W	0x0A55
 

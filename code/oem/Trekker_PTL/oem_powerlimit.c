@@ -690,7 +690,9 @@ void SetCPUPLxSetting(void)
 					PowerLimit2Max = (80 * 8);
 					PowerLimit4Max = (238 * 8);
 				}
+
 #ifdef HWPM_DEFINE_DPL2
+
 				if (u8CPU_TEMP >= 97)
 				{
 					if (u8Dynamic_PL2_Cnt < 5)
@@ -707,6 +709,7 @@ void SetCPUPLxSetting(void)
 				{
 					u8Dynamic_PL2_Cnt = 0;
 				}
+
 #endif
 			}
 

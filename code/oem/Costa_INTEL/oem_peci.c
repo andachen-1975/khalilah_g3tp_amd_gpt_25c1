@@ -2992,6 +2992,7 @@ void peci_center(void)
 				peci_ctrl_status.inusing = 0x01;
 				return ;
 			}
+
 			EnableAllInterrupt();
 			return ;
 		}
