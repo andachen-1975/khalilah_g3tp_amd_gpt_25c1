@@ -515,21 +515,36 @@ void InitCharger(void)
 	write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
 	u16SBC_CHG_OPTION2 = BQ24800_0x38_Setting;
 	write_bat_charger(SBC_C_OPTION2, &u16SBC_CHG_OPTION2);
+
 	switch (u8Board_Id)
 	{
-		case RPL_H_45W_TI_UMA:
-		case RPL_H_45W_RTK_UMA:
-			u16SBC_CHG_OPTION3 = 0x1A50;
-			break;
-		default:
-			u16SBC_CHG_OPTION3 = BQ24800_0x37_Setting;
-			break;
+	case RPL_H_45W_TI_UMA:
+	case RPL_H_45W_RTK_UMA:
+		u16SBC_CHG_OPTION3 = 0x1A50;
+		break;
+
+	default:
+		u16SBC_CHG_OPTION3 = BQ24800_0x37_Setting;
+		break;
 	}
+
 	write_bat_charger(SBC_C_OPTION3, &u16SBC_CHG_OPTION3);
+
 	/*
 	 * Configuration PROCHOT Option
 	 */
-	u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_Init;
+	switch (u8Board_Id)
+	{
+	case RPL_H_45W_TI_UMA:
+	case RPL_H_45W_RTK_UMA:
+		u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_100W;
+		break;
+
+	default:
+		u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
+		break;
+	}
+
 	write_bat_charger(SBC_C_PROCHOT0, &u16SBC_PHOT_OPTION0);
 	u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_Init;
 	write_bat_charger(SBC_C_PROCHOT1, &u16SBC_PHOT_OPTION1);
@@ -842,32 +857,16 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
 			{
-				if (u16PD_SysCurrent)
+				switch (u8Board_Id)
 				{
-					if ((u16PD_SysWatt >= (45*2)) && (u16PD_SysWatt < (65*2)))			/* 45W~64W	*/
-					{
-						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_45W;
-					}
-					else if ((u16PD_SysWatt >= (65*2)) && (u16PD_SysWatt < (90*2)))		/* 65W~89W	*/
-					{
-						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
-					}
-					else if ((u16PD_SysWatt >= (90*2)) && (u16PD_SysWatt < (100*2)))	/* 90W~99W	*/
-					{
-						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_90W;
-					}
-					else if (u16PD_SysWatt >= (100*2))									/* 100W~	*/
-					{
-						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_100W;
-					}
-					else
-					{
-						u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_45W;
-					}
-				}
-				else
-				{
-					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_Init;
+				case RPL_H_45W_TI_UMA:
+				case RPL_H_45W_RTK_UMA:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_100W;
+					break;
+
+				default:
+					u16SBC_PHOT_OPTION0 = BQ24800_0x3C_Setting_PD_65W;
+					break;
 				}
 			}
 			else // Barrel adapter
