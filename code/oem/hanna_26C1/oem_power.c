@@ -1415,10 +1415,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_MAINON_ON,             1,      0,  },
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
-#if CONFIG_RICHTEK_RT3700
-	{ RT3700_Update_Function,	0,		0,	},
-#endif
-#if CONFIG_RICHTEK_RT3645
+#if (CONFIG_RICHTEK_RT3638)
+	{ RT3638_Update_Function,	0,		0,	},
+#elif (CONFIG_RICHTEK_RT3645)
 	{ RT3645_Update_Function,	0,		0,	},
 #endif
 	{ PF_VRON_ON,               0,      0,  },

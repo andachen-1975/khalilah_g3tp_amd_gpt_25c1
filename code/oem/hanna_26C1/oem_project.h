@@ -27,8 +27,8 @@
 #define G3WB_PTL_H					0x13
 
 //#define PROJECT_PLATFORM			G3W_RPL_HXR
-//#define PROJECT_PLATFORM			G3WA_ARL_HXR
-#define PROJECT_PLATFORM			G3WB_PTL_H
+#define PROJECT_PLATFORM			G3WA_ARL_HXR
+//#define PROJECT_PLATFORM			G3WB_PTL_H
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -816,7 +816,7 @@
 
  ****************************************************************************/
 
-#if (PROJECT_PLATFORM == G3WB_PTL_H)
+#if (PROJECT_PLATFORM == G3WA_ARL_HXR) || (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define PMIC_FW_UPDATE					TRUE
 #else
 	#define PMIC_FW_UPDATE					FALSE
@@ -839,8 +839,15 @@
 #if PMIC_FW_UPDATE_RICHTEK
 	#define CONFIG_RICHTEK_DEFAULT			FALSE
 	#define CONFIG_RICHTEK_RT3700			FALSE
-	#define CONFIG_RICHTEK_RT3645			TRUE
-	#define RT3645BE
+	#if (PROJECT_PLATFORM == G3WA_ARL_HXR)
+		#define CONFIG_RICHTEK_RT3638			TRUE
+		#define CONFIG_RICHTEK_RT3645			FALSE
+		//#define RT3645BE
+	#else
+		#define CONFIG_RICHTEK_RT3638			FALSE
+		#define CONFIG_RICHTEK_RT3645			TRUE
+		#define RT3645BE
+	#endif
 #endif
 //-----------------------------------------------------------------------------
 // OEM Debug selection

@@ -98,6 +98,7 @@
 #include "oem_pmic_mps_GPU.h"
 #include "oem_pmic_richtek.h"
 #include "oem_pmic_rt3700.h"
+#include "oem_pmic_rt3638.h"
 #include "oem_pmic_rt3645.h"
 #include "oem_pmic_rt3674.h"
 #include "oem_pmic_rt3676.h"

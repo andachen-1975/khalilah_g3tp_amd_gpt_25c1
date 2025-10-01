@@ -504,7 +504,15 @@ UINT8 RT3645_Update_Function(void)
 				// STEP 6
 				if (RT_Check_CRC1_CRC2())
 				{
-					u8RT_VR_Update_Step = RT_Update_Done;
+					if (IS_MASK_SET(u8RT_RT3645_MISC, RT3645_Force_Update))
+					{
+						CLEAR_MASK(u8RT_RT3645_MISC, RT3645_Force_Update);
+						u8RT_VR_Update_Step = RT_Set_Unlock_NVM;
+					}
+					else
+					{
+						u8RT_VR_Update_Step = RT_Update_Done;
+					}
 				}
 				else
 				{
