@@ -381,7 +381,7 @@
 	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
 	#define HP_4ZONE_OGH_RGB_PATCH			TRUE
 	#define HP_4ZONE_DIAG_WAVE_TEST			TRUE
-	#define HP_25C2_RGB_KB_OOBE_ANIMATION 	FALSE
+	#define HP_25C2_RGB_KB_OOBE_ANIMATION 	TRUE
 #else
 	#define HP_4ZONE_PWRON_ANIMATION		FALSE
 	#define HP_4ZONE_OGH_RGB_PATCH			FALSE
@@ -408,7 +408,7 @@
 #define ENTER_BAT_SHIP_MODE				1
 #define HP_BAT_CRITICAL_MODE			ENTER_BAT_SHIP_MODE
 #define HP_LID_BAT_STORAGE_MODE			FALSE
-#define HP_BAT_SHIP_MODE_25C2			FALSE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
+#define HP_BAT_SHIP_MODE_25C2			TRUE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
 #define HP_NEW_ACIN_FLOW				TRUE
 #define HP_TWO_RTC_TIMER				FALSE	/* True : Win11 two RTC timer */
 #define HP_TWO_STEPS_RESET_TIMER		FALSE
