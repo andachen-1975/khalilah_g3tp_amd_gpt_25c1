@@ -287,7 +287,7 @@ UINT8 PF_Check_ACPRESENT(void)
 
 UINT8 PF_Fan_ID_ON(void)
 {
-	Fan_ID_ON();
+	FAN_FORWARD();
 	return 1;
 }
 /**
@@ -300,7 +300,7 @@ UINT8 PF_Fan_ID_ON(void)
 
 UINT8 PF_Fan_ID_OFF(void)
 {
-	Fan_ID_OFF();
+	FAN_REVERSE();
 	return 1;
 }
 

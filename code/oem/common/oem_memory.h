@@ -1086,7 +1086,7 @@ typedef struct _BAT_Type_Data
 #define u8BAT1_VOLT_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
 /* Free 0x0389 */
 #define u8BIOS_WATCHDOG				ECMEM_U8(ECRAM+0x8A)	/* BIOS Watchdog in M1 */
-/* Free 0x038B */
+#define	u8FanReverseCounter	    	ECMEM_U8(ECRAM+0x8B)	/* Fan Reverse counter*/
 #define u8BAT1_PSR           		ECMEM_U8(ECRAM+0x8C)  	/* _PSR */
 /* 0: Off-line
  * 1: On-line */
@@ -1467,6 +1467,8 @@ typedef struct _BAT_Type_Data
 #define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
 #define FAN_FORCE_MAX_SPEED_EN      BIT4 	/* 50dB PWM */
 #define FAN_FORCE_MAX_SPEED_EN_LAST BIT5 	/* 50dB PWM */
+#define FAN_CLEAN					BIT6	// Fan Cleaner (1 = enable)
+#define FAN_CLEAN_SUPPORT			BIT7	// Fan Cleaner supported (1 = supported)
 
 #define u8BAT1_OCP_PEAK 			ECMEM_U8(ECRAM+0xED)
 #define u8WDT_100MS 				ECMEM_U8(ECRAM+0xEE)

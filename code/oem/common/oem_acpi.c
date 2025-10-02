@@ -3288,6 +3288,14 @@ void Hook_EC_OGHFullFanMode(void)
 
 	}
 #endif
+#ifdef SUPPORT_FAN_CLEAN
+
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN) && IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT))
+	{
+		u8FanReverseCounter = 30;
+	}
+
+#endif
 }
 
 /**

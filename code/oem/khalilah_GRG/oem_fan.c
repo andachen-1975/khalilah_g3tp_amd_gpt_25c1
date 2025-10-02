@@ -1331,6 +1331,54 @@ void process_fan1(void)		// [CHECKED]
 		}
 	}
 
+#ifdef SUPPORT_FAN_CLEAN
+	else if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN))
+	{
+		u8FAN_CTRL_OWNER = 0x05;
+
+		// Set Fan Target
+		if (u8FanReverseCounter == 0)
+		{
+			u16Target_RPM1 = 0;
+		}
+		else if (IS_FAN_REVERSE())
+		{
+			u16Target_RPM1 = REVERSE_TARGET_RPM;
+		}
+		else  // Counter needs to count down, but fan remains in a state needing reversal
+		{
+			u16Target_RPM1 = 0;
+		}
+
+		// Fan control
+		if ((u16Fan1_Speed == 0) && (u16Target_RPM1 > 0))
+		{
+			SetFan1Value(u8Fan_Init_Value);
+		}
+		else if ((u16Fan1_Speed <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		{
+			Fan1FullOff();
+		}
+		else
+		{
+			if ((u16Target_RPM1 + RPMACC) < u16Fan1_Speed)
+			{
+				if (u8Fan1_Value > u8Fan_Min_Value)
+				{
+					SetFan1Value(--u8Fan1_Value);
+				}
+			}
+			else if ((u16Target_RPM1 - RPMACC) > u16Fan1_Speed)
+			{
+				if (u8Fan1_Value < u8Fan_Max_Value)
+				{
+					SetFan1Value(++u8Fan1_Value);
+				}
+			}
+		}
+	}
+
+#endif /* end of  SUPPORT_FAN_CLEAN */
 #if (HP_SW_FAN_SUPPORT)
 	else if ((u8SET_FAN1_PWM != 0xFF) 	// In HPCC control mode
 			 && IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed)
@@ -1576,6 +1624,54 @@ void process_fan2(void)		// [CHECKED]
 		}
 	}
 
+#ifdef SUPPORT_FAN_CLEAN
+	else if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN))
+	{
+		u8FAN_CTRL_OWNER |= 0x50;
+
+		// Set Fan Target
+		if (u8FanReverseCounter == 0)
+		{
+			u16Target_RPM2 = 0;
+		}
+		else if (IS_FAN_REVERSE())
+		{
+			u16Target_RPM2 = REVERSE_TARGET_RPM;
+		}
+		else  // Counter needs to count down, but fan remains in a state needing reversal
+		{
+			u16Target_RPM2 = 0;
+		}
+
+		// Fan control
+		if ((u16Fan2_Speed == 0) && (u16Target_RPM2 > 0))
+		{
+			SetFan2Value(u8Fan_Init_Value);
+		}
+		else if ((u16Fan2_Speed <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		{
+			Fan2FullOff();
+		}
+		else
+		{
+			if ((u16Target_RPM2 + RPMACC) < u16Fan2_Speed)
+			{
+				if (u8Fan2_Value > u8Fan_Min_Value)
+				{
+					SetFan2Value(--u8Fan2_Value);
+				}
+			}
+			else if ((u16Target_RPM2 - RPMACC) > u16Fan2_Speed)
+			{
+				if (u8Fan2_Value < u8Fan_Max_Value)
+				{
+					SetFan2Value(++u8Fan2_Value);
+				}
+			}
+		}
+	}
+
+#endif /* end of SUPPORT_FAN_CLEAN */
 #if (HP_SW_FAN_SUPPORT)
 	else if ((u8SET_FAN2_PWM != 0xFF)	// In HPCC control mode
 			 && IS_MASK_SET(u8HP_OGH_FLAG, HP_OGH_is_Existed)
@@ -2505,6 +2601,44 @@ void ResetDebugTemperatureVariable(void)
 	u8SET_FAN2_PWM = 0xFF;
 }
 
+#ifdef SUPPORT_FAN_CLEAN
+void FanReverseCount(void)
+{
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN))
+	{
+		// Ensure fan speed is 0, then change rotation direction
+		if ((u16Fan1_Speed == 0)
+				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active) || (u16Fan2_Speed == 0))
+		   )
+		{
+			if (u8FanReverseCounter == 0)
+			{
+				FAN_FORWARD();
+				CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			}
+			else if (!IS_FAN_REVERSE())
+			{
+				FAN_REVERSE();
+			}
+		}
+
+		if (u8FanReverseCounter
+				&& ((u16Fan1_Speed < (REVERSE_TARGET_RPM + 100)) && (u16Fan1_Speed > (REVERSE_TARGET_RPM - 100)))
+				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active)
+					|| ((u16Fan2_Speed < (REVERSE_TARGET_RPM + 100)) && (u16Fan2_Speed > (REVERSE_TARGET_RPM - 100))))
+				&& IS_FAN_REVERSE()
+		   )
+		{
+			u8FanReverseCounter--;
+		}
+	}
+
+	if (IS_MASK_SET(u8FAN_FLAG, fan_msg_90b))
+	{
+		u8FanReverseCounter = 0;
+	}
+}
+#endif
 
 #if (INTEL_DPTF_SUPPORT)
 /**

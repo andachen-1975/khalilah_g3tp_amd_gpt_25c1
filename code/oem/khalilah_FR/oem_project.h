@@ -70,6 +70,7 @@
 #define HP_GAMING_PKEY				FALSE	/* True : interface with per key MCU */
 #define HP_OMEN_OGH					TRUE	/* True : OGH setup SPL/sPPT/fPPT by WMI */
 #define HP_SW_FAN_SUPPORT			TRUE	/* True : softeware fan eature */
+#define SUPPORT_FAN_CLEAN					/* Define : Support HP Fan Cleaning function */
 
 #define CONFIG_ESPI_INTERFACE
 

@@ -937,8 +937,9 @@
 #define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
 #define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
 
-#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
-#define FAN_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
+#define FAN_FORWARD()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
+#define FAN_REVERSE()          	CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
+#define IS_FAN_REVERSE()		IS_MASK_CLEAR(GPDRG, BIT(1))
 
 #define Read_TP_INTH()       IS_MASK_CLEAR(GPDRJ,BIT(1))
 

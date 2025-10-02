@@ -124,6 +124,9 @@
 #define Read_CPU_Error_Tjmax_100W   90
 #define Read_CPU_Error_Tjmax_105W   90
 
+#ifdef SUPPORT_FAN_CLEAN
+	#define REVERSE_TARGET_RPM		3500
+#endif
 
 /*
  * Function prototype
@@ -170,6 +173,10 @@ extern void IRSensorWorkaround(void);
 #if (FAN_NOISE_SIGNAL_SUPPORT)
 	extern void FanNoiseSignal_Init(void);
 	extern void FanNoiseSignal_Handler(void);
+#endif
+
+#ifdef SUPPORT_FAN_CLEAN
+	extern void FanReverseCount(void);
 #endif
 
 /*

@@ -925,9 +925,9 @@
 #define TYPEC_CHG_HI_ON()
 #define TYPEC_CHG_HI_OFF()
 
-
-#define Fan_ID_ON()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID HI	*/
-#define Fan_ID_OFF()          CLEAR_MASK(GPDRG,BIT(1))        /* Fan_ID LO	*/
+#define FAN_FORWARD()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
+#define FAN_REVERSE()          	CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
+#define IS_FAN_REVERSE()		IS_MASK_CLEAR(GPDRG, BIT(1))
 
 #define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
 #define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
