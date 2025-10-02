@@ -97,41 +97,18 @@ void KBLedPowerInit(void)
 	u8Wmi_ColorMode = Mode0;
 	u8ColorMode = u8Wmi_ColorMode;
 	/* OGH FourZone Default Value */
-#ifdef SUPPORT_RIOT_SKU
-
-	if (IS_MASK_SET(u8SYS_MISC4, Riot_sku))
-	{
-		/* For Riot SKU */
-		u8Red_Color0 = 0x0F;
-		u8Green_Color0 = 0xD3;
-		u8Blue_Color0 = 0xFA;
-		u8Red_Color1 = 0x0F;
-		u8Green_Color1 = 0xD3;
-		u8Blue_Color1 =  0xFA;
-		u8Red_Color2 = 0x0F;
-		u8Green_Color2 = 0xD3;
-		u8Blue_Color2 = 0xFA;
-		u8Red_Color3 = 0x0F;
-		u8Green_Color3 = 0xD3;
-		u8Blue_Color3 = 0xFA;
-	}
-	else
-#endif
-	{
-		u8Red_Color0 = 0x0F;
-		u8Green_Color0 = 0x84;
-		u8Blue_Color0 = 0xFA;
-		u8Red_Color1 = 0x71;
-		u8Green_Color1 = 0x0F;
-		u8Blue_Color1 =  0xFA;
-		u8Red_Color2 = 0xF9;
-		u8Green_Color2 = 0x35;
-		u8Blue_Color2 = 0x0F;
-		u8Red_Color3 = 0xFA;
-		u8Green_Color3 = 0xAC;
-		u8Blue_Color3 = 0x0F;
-	}
-
+	u8Red_Color0 = 0x0F;
+	u8Green_Color0 = 0x84;
+	u8Blue_Color0 = 0xFA;
+	u8Red_Color1 = 0x71;
+	u8Green_Color1 = 0x0F;
+	u8Blue_Color1 =  0xFA;
+	u8Red_Color2 = 0xF9;
+	u8Green_Color2 = 0x35;
+	u8Blue_Color2 = 0x0F;
+	u8Red_Color3 = 0xFA;
+	u8Green_Color3 = 0xAC;
+	u8Blue_Color3 = 0x0F;
 	u8Wmi_Brightness = 0;
 	u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
 	u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;

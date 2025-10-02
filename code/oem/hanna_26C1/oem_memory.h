@@ -1231,7 +1231,6 @@ typedef struct _BAT_Type_Data
 #define ace_14  		            BIT3	/* 1 : 14" LCD */
 #define ace_15 	                	BIT4 	/* 1 : 15" LCD */
 #define ace_17			            BIT5	/* 1 : 17" LCD / 0 : 16" LCD */
-#define Riot_sku					BIT6
 #define sku_6u  		            BIT7	/* 1 : 6U SKU / 0 : non-6U SKU */
 
 #define u8MCPP_WA 					ECMEM_U8(ECRAM+0xA8)
@@ -2275,7 +2274,6 @@ typedef struct _BAT_DATA_LAST
 #define lid_wake_pwrseq				BIT7
 #define u8GPU_D_Cause				ECMEM_U8(OEMRAM7+0xBB)
 #define u8PD_DP_Notify_Delay		ECMEM_U8(OEMRAM7+0xBC)
-#define u8LoadRIOT_RGB_Ready		ECMEM_U8(OEMRAM7+0xBD)
 /* Free 0x07BE ~ 0x07BF */
 
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */

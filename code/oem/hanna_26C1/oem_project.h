@@ -58,9 +58,6 @@
 
 //#define HDMI_Retimer_FW_UPDATE
 
-//#if ((PROJECT_PLATFORM == G3TC_RPL_HXR) || (PROJECT_PLATFORM == G3TE_RPL_HXR_GN22_BD1))
-//	#define SUPPORT_RIOT_SKU
-//#endif
 #define SEPARATE_POWER_LIMIT
 #define SUP_FN_MAJOR_HOTKEY
 #define SUP_FN_AUTO							/* Default Set FnSwitch to auto */

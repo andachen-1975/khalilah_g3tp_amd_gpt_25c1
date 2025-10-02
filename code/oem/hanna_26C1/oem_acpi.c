@@ -2306,15 +2306,6 @@ void Hook_A1_CpuType(void)
  */
 void Hook_A7_MultiSku(void)
 {
-#ifdef SUPPORT_RIOT_SKU
-
-	if (IS_MASK_SET(u8SYS_MISC4, Riot_sku) && (u8LoadRIOT_RGB_Ready == FALSE))
-	{
-		u8LoadRIOT_RGB_Ready = TRUE;
-		KBLedPowerInit();
-	}
-
-#else
 	EC6266_RamDebug(0xA7);
 	InitThermalTable1();
 	InitThermalTable2();
@@ -2323,7 +2314,6 @@ void Hook_A7_MultiSku(void)
 #endif
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
-#endif
 #endif
 }
 
