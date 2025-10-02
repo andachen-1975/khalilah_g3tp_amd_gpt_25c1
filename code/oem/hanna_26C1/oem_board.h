@@ -60,39 +60,37 @@ typedef enum
 /*
  * Fan Always on RPM
  */
-#define Fan1AlwaysOnSpeed				18		/* Fan 1 Set always on when HPCC exist */
-#define Fan2AlwaysOnSpeed				16		/* Fan 2 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed			18		/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed			16		/* Fan 2 Set always on when HPCC exist */
 
 /*
  * Fan Max RPM
  */
-#define K_FAN1_MAX_SPEED				52
-#define K_FAN2_MAX_SPEED				52
+#define K_FAN1_MAX_SPEED			55
+#define K_FAN2_MAX_SPEED			58
 
 /*
  * TM6 Fan Override
  */
-//#define K_FAN1_OVERRIDE_SPEED			52
-//#define K_FAN2_OVERRIDE_SPEED			52
-#define T_FAN_OVERRIDE_ON_TEMP			82
-#define T_FAN_OVERRIDE_OFF_TEMP			77
+#define T_FAN_OVERRIDE_ON_TEMP		82
+#define T_FAN_OVERRIDE_OFF_TEMP		77
 
 /* SVTP test define
  * performance mode : 46 DB
  * balance mode : 40 DB
  */
-#define K_FAN1_BIOS_FLASH_SPEED			42		/* 46 DB */
-#define K_FAN2_BIOS_FLASH_SPEED			44
+#define K_FAN1_BIOS_FLASH_SPEED		40		/* 46 DB */
+#define K_FAN2_BIOS_FLASH_SPEED		43
 
 /*
  * CPU setting
  */
-#define CpuTooHotTimer_LID  			300     /* debounce 300sec (time base is 1sec) */
-#define CPUTooHotTimer_HOT  			75      /* debounce 75sec (time base is 1sec) */
-#define CpuTooHotOffset     			10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
-#define SysTooHot           			104     /* Local temperature too hot ( because doesn't enable) */
-#define SysTooHotTimer     				40      /* debounce 40sec (time base is 1sec) */
-#define SkipCPUTempCnt      			5
+#define CpuTooHotTimer_LID  		300     /* debounce 300sec (time base is 1sec) */
+#define CPUTooHotTimer_HOT  		75      /* debounce 75sec (time base is 1sec) */
+#define CpuTooHotOffset     		10      /* Tjmax + CpuTooHotOffset = shutdown point (10'c) */
+#define SysTooHot           		104     /* Local temperature too hot ( because doesn't enable) */
+#define SysTooHotTimer     			40      /* debounce 40sec (time base is 1sec) */
+#define SkipCPUTempCnt      		5
 
 /*
  * Local Temperature setting
@@ -101,26 +99,20 @@ typedef enum
 /*
  * CPU PROCHOT : Local Temperature Trigger Value
  */
-#define TLOCAL_PROCHOT_ON				72
-#define TLOCAL_PROCHOT_OFF				68
-#define TLOCAL_PROCHOT_ON_G3TA			69
-#define TLOCAL_PROCHOT_OFF_G3TA			66
+#define TLOCAL_PROCHOT_ON			72
+#define TLOCAL_PROCHOT_OFF			68
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN		72
-#define TIME_LOCAL_SHUTDOWN				300
-#define TLOCAL_LID_CLOSE_SHUTDOWN_G3TA	69
-#define TIME_LOCAL_SHUTDOWN_G3TA		60
+#define TLOCAL_LID_CLOSE_SHUTDOWN	72
+#define TIME_LOCAL_SHUTDOWN			300
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             		97
-#define TIME_LOCAL_HOT_S4				20
-#define TLOCAL_HOT_S4_G3U           	97
-#define TIME_LOCAL_HOT_S4_G3U			20
+#define TLOCAL_HOT_S4             	97
+#define TIME_LOCAL_HOT_S4			20
 
 /*
  * OST IR Sensor K/D/O/KL values
