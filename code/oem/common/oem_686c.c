@@ -1837,6 +1837,20 @@ void PM2_Cmd_C9(void)
  * Handle 68/6C command Dx for BIOS update
  */
 /*
+ * Command D0H : Clear shutdown array for factory Request
+ */
+void PM2_Cmd_D0(void)
+{
+	EC686C_RamDebug(0x68);
+	EC686C_RamDebug(0xD0);
+
+	for (int i = 0; i < 8; i++)
+	{
+		ShutDnArray[i] = 0x00;
+	}
+}
+
+/*
  * Command D8H : BIOS update and turn on Fan for thermal issue
  */
 void PM2_Cmd_D8(void)
@@ -2501,6 +2515,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 		PM2_Cmd_C9();
 		break;
 #endif
+
+	case 0xD0:
+		PM2_Cmd_D0();
+		break;
 
 	case 0xD8:
 		PM2_Cmd_D8();
