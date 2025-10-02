@@ -20,37 +20,26 @@
 #include "oem_project.h"
 
 #ifdef HDMI_Retimer_FW_UPDATE
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-const ANX7494_update ANX7974_G3T[] =
-{
-	//Reg,	Value,	ef_addr		  default
-	{0xAE,	0x61,	0x14},		// 0x66
-};
-const ANX7494_update ANX7974_G3U[] =
+#if (PROJECT_PLATFORM == G3W_RPL_HXR)
+const ANX7494_update ANX7974_G3W[] =
 {
 	//Reg,	Value,	ef_addr		  default
 	//{0xAE,	0x61,	0x14},		// 0x66
-	{0xAE,	0x64,	0x15},		// 0x66
+	{0xFF,	0x24,	0x15},		// 0x2E
 };
-#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
-const ANX7494_update ANX7974_G3T[] =
+#elif (PROJECT_PLATFORM == G3WA_ARL_HXR)
+const ANX7494_update ANX7974_G3W[] =
 {
 	//Reg,	Value,	ef_addr		  default
 	//{0xAE,	0x61,	0x14},		// 0x66
 	{0xAE,	0x62,	0x15},		// 0x66
 };
-#elif (PROJECT_PLATFORM == G3TC_RPL_HXR)
-const ANX7494_update ANX7974_G3T[] =
-{
-	//Reg,	Value,	ef_addr		  default
-	{0xAE,	0x61,	0x14},		// 0x66
-};
-#else // (PROJECT_PLATFORM == G3TE_RPL_HXR_GN22_BD1)
-const ANX7494_update ANX7974_G3T[] =
+#else // (PROJECT_PLATFORM == G3WB_PTL_H)
+const ANX7494_update ANX7974_G3W[] =
 {
 	//Reg,	Value,	ef_addr		  default
 	//{0xAE,	0x61,	0x14},		// 0x66
-	{0xAE,	0x63,	0x15},		// 0x66
+	{0xFF,	0x24,	0x15},		// 0x2E
 };
 #endif // PROJECT_PLATFORM
 #endif

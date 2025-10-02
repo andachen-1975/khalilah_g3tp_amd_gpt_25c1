@@ -179,8 +179,7 @@ void ANX_Update_Function(void)
 #endif
 
 	if ((u8Board_Id == NULL_BOARDID)
-			|| (u8Board_Id == ARL_H_GN21_145W_4PHASE)
-			|| (u8Board_Id == ARL_H_GN21_145W_5PHASE)
+			|| (u8Board_Id == ARL_HXR_GN22_26C1)
 	   )
 	{
 		ANX7494_RamDebug(0xE0);
@@ -201,53 +200,25 @@ void ANX_Update_Function(void)
 			break;
 
 		case ANX_READ_STEP: // Read data to check
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-			if (u8Board_Id == ARL_H_GN22_100W)
+			DataSize = sizeof(ANX7974_G3W)/sizeof(ANX7494_update);
+			u8ANX_Cnt = 0;
+			u8ANX_Err_Cnt = 0;
+
+			while (u8ANX_Cnt < DataSize) // Confirm the update is complete
 			{
-				DataSize = sizeof(ANX7974_G3U)/sizeof(ANX7494_update);
-				u8ANX_Cnt = 0;
-				u8ANX_Err_Cnt = 0;
-
-				while (u8ANX_Cnt < DataSize) // Confirm the update is complete
+				if (ANX_Verfiy_Data(ANX7974_G3W[u8ANX_Cnt].Reg, ANX7974_G3W[u8ANX_Cnt].Value))
 				{
-					if (ANX_Verfiy_Data(ANX7974_G3U[u8ANX_Cnt].Reg, ANX7974_G3U[u8ANX_Cnt].Value))
-					{
-						SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
-					}
-					else
-					{
-						if (u8ANX_STA == ANX_SMBUS_Fail)
-						{
-							break;
-						}
-					}
-
-					u8ANX_Cnt++;
+					SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
 				}
-			}
-			else
-#endif
-			{
-				DataSize = sizeof(ANX7974_G3T)/sizeof(ANX7494_update);
-				u8ANX_Cnt = 0;
-				u8ANX_Err_Cnt = 0;
-
-				while (u8ANX_Cnt < DataSize) // Confirm the update is complete
+				else
 				{
-					if (ANX_Verfiy_Data(ANX7974_G3T[u8ANX_Cnt].Reg, ANX7974_G3T[u8ANX_Cnt].Value))
+					if (u8ANX_STA == ANX_SMBUS_Fail)
 					{
-						SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
+						break;
 					}
-					else
-					{
-						if (u8ANX_STA == ANX_SMBUS_Fail)
-						{
-							break;
-						}
-					}
-
-					u8ANX_Cnt++;
 				}
+
+				u8ANX_Cnt++;
 			}
 
 			// check date
@@ -258,38 +229,17 @@ void ANX_Update_Function(void)
 			}
 			else
 			{
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-				if (u8Board_Id == ARL_H_GN22_100W)
+				if (u8ANX_DATA_STA == ANX_DATA_DONE)
 				{
-					if (u8ANX_DATA_STA == ANX_DATA_DONE_G3U)
-					{
-						ANX7494_RamDebug(0xC2);
-						u8ANX_STA = ANX_STA_Ready;
-						u8ANX_Step = ANX_PWR_OFF_STEP;
-					}
-					else
-					{
-						ANX7494_RamDebug(0xC3);
-						ANX7494_RamDebug(u8ANX_DATA_STA);
-						u8ANX_Step = ANX_UPDATE_INIT;
-					}
+					ANX7494_RamDebug(0xC2);
+					u8ANX_STA = ANX_STA_Ready;
+					u8ANX_Step = ANX_PWR_OFF_STEP;
 				}
 				else
-#endif
 				{
-					if (u8ANX_DATA_STA == ANX_DATA_DONE)
-					{
-						ANX7494_RamDebug(0xC2);
-						u8ANX_STA = ANX_STA_Ready;
-						u8ANX_Step = ANX_PWR_OFF_STEP;
-					}
-					else
-					{
-						ANX7494_RamDebug(0xC3);
-						ANX7494_RamDebug(u8ANX_DATA_STA);
-						u8ANX_Step = ANX_UPDATE_INIT;
-					}
+					ANX7494_RamDebug(0xC3);
+					ANX7494_RamDebug(u8ANX_DATA_STA);
+					u8ANX_Step = ANX_UPDATE_INIT;
 				}
 			}
 
@@ -299,18 +249,7 @@ void ANX_Update_Function(void)
 			ANX7494_RamDebug(0xC4);
 			u8ANX_Step=ANX_UPDATE_STEP;
 			u8ANX_STA=ANX_STA_init;
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-			if (u8Board_Id == ARL_H_GN22_100W)
-			{
-				DataSize = sizeof(ANX7974_G3U)/sizeof(ANX7494_update);
-			}
-			else
-#endif
-			{
-				DataSize = sizeof(ANX7974_G3T)/sizeof(ANX7494_update);
-			}
-
+			DataSize = sizeof(ANX7974_G3W)/sizeof(ANX7494_update);
 			u8ANX_Cnt = 0;
 			break;
 
@@ -326,30 +265,13 @@ void ANX_Update_Function(void)
 					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_KEY[u8ANX_Cnt2].Reg, &BTemp, SMBus_NoPEC);
 				}
 
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-				if (u8Board_Id == ARL_H_GN22_100W)
-				{
-					// Write Update data
-					BTemp = ANX7974_G3U[u8ANX_Cnt].Reg;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[0].Reg, &BTemp, SMBus_NoPEC);
-					BTemp = ANX7974_G3U[u8ANX_Cnt].Value;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[1].Reg, &BTemp, SMBus_NoPEC);
-					BTemp = ANX7974_G3U[u8ANX_Cnt].ef_Addr;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
-				}
-				else
-#endif
-				{
-					// Write Update data
-					BTemp = ANX7974_G3T[u8ANX_Cnt].Reg;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[0].Reg, &BTemp, SMBus_NoPEC);
-					BTemp = ANX7974_G3T[u8ANX_Cnt].Value;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[1].Reg, &BTemp, SMBus_NoPEC);
-					BTemp = ANX7974_G3T[u8ANX_Cnt].ef_Addr;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
-				}
-
+				// Write Update data
+				BTemp = ANX7974_G3W[u8ANX_Cnt].Reg;
+				bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[0].Reg, &BTemp, SMBus_NoPEC);
+				BTemp = ANX7974_G3W[u8ANX_Cnt].Value;
+				bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[1].Reg, &BTemp, SMBus_NoPEC);
+				BTemp = ANX7974_G3W[u8ANX_Cnt].ef_Addr;
+				bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
 				// verify Key
 				DataSize_2 = sizeof(ANX7974_KEY)/sizeof(ANX7494_update_key);
 				u8ANX_Err_Cnt = 0;
@@ -362,30 +284,12 @@ void ANX_Update_Function(void)
 				}
 
 				// verify data
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-				if (u8Board_Id == ARL_H_GN22_100W)
+				if (ANX_Verfiy_Data(ANX7974_DATA[0].Reg, ANX7974_G3W[u8ANX_Cnt].Reg))
 				{
-					if (ANX_Verfiy_Data(ANX7974_DATA[0].Reg, ANX7974_G3U[u8ANX_Cnt].Reg))
+					if (ANX_Verfiy_Data(ANX7974_DATA[1].Reg, ANX7974_G3W[u8ANX_Cnt].Value))
 					{
-						if (ANX_Verfiy_Data(ANX7974_DATA[1].Reg, ANX7974_G3U[u8ANX_Cnt].Value))
+						if (ANX_Verfiy_Data(ANX7974_DATA[2].Reg, ANX7974_G3W[u8ANX_Cnt].ef_Addr))
 						{
-							if (ANX_Verfiy_Data(ANX7974_DATA[2].Reg, ANX7974_G3U[u8ANX_Cnt].ef_Addr))
-							{
-							}
-						}
-					}
-				}
-				else
-#endif
-				{
-					if (ANX_Verfiy_Data(ANX7974_DATA[0].Reg, ANX7974_G3T[u8ANX_Cnt].Reg))
-					{
-						if (ANX_Verfiy_Data(ANX7974_DATA[1].Reg, ANX7974_G3T[u8ANX_Cnt].Value))
-						{
-							if (ANX_Verfiy_Data(ANX7974_DATA[2].Reg, ANX7974_G3T[u8ANX_Cnt].ef_Addr))
-							{
-							}
 						}
 					}
 				}
@@ -433,18 +337,7 @@ void ANX_Update_Function(void)
 			ANX7494_RamDebug(0xC6);
 			u8ANX_Step=ANX_VERIFY_STEP;
 			u8ANX_STA=ANX_STA_init;
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-			if (u8Board_Id == ARL_H_GN22_100W)
-			{
-				DataSize = sizeof(ANX7974_G3U)/sizeof(ANX7494_update);
-			}
-			else
-#endif
-			{
-				DataSize = sizeof(ANX7974_G3T)/sizeof(ANX7494_update);
-			}
-
+			DataSize = sizeof(ANX7974_G3W)/sizeof(ANX7494_update);
 			u8ANX_Cnt = 0;
 			break;
 
@@ -460,22 +353,9 @@ void ANX_Update_Function(void)
 					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_KEY[u8ANX_Cnt2].Reg, &BTemp, SMBus_NoPEC);
 				}
 
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
-
-				if (u8Board_Id == ARL_H_GN22_100W)
-				{
-					// config efuse address
-					BTemp=ANX7974_G3U[u8ANX_Cnt].ef_Addr;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
-				}
-				else
-#endif
-				{
-					// config efuse address
-					BTemp=ANX7974_G3T[u8ANX_Cnt].ef_Addr;
-					bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
-				}
-
+				// config efuse address
+				BTemp=ANX7974_G3W[u8ANX_Cnt].ef_Addr;
+				bRWSMBus(ANX_SMBusCh, SMbusWB, ANX7494_Addr, ANX7974_DATA[2].Reg, &BTemp, SMBus_NoPEC);
 				// enable efuse read
 				DataSize_2 = sizeof(ANX7974_EFUSE_RD)/sizeof(ANX7494_update_key);
 
@@ -487,31 +367,14 @@ void ANX_Update_Function(void)
 
 				// wait some time or polling efuse read done flag
 				DelayXms(10);
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
-				if (u8Board_Id == ARL_H_GN22_100W)
+				// verify read back
+				if (ANX_Verfiy_Data(0xF4, ANX7974_G3W[u8ANX_Cnt].Reg))
 				{
-					// verify read back
-					if (ANX_Verfiy_Data(0xF4, ANX7974_G3U[u8ANX_Cnt].Reg))
+					if (ANX_Verfiy_Data(0xF3, ANX7974_G3W[u8ANX_Cnt].Value))
 					{
-						if (ANX_Verfiy_Data(0xF3, ANX7974_G3U[u8ANX_Cnt].Value))
-						{
-							SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
-							ANX7494_RamDebug(0xC7);
-						}
-					}
-				}
-				else
-#endif
-				{
-					// verify read back
-					if (ANX_Verfiy_Data(0xF4, ANX7974_G3T[u8ANX_Cnt].Reg))
-					{
-						if (ANX_Verfiy_Data(0xF3, ANX7974_G3T[u8ANX_Cnt].Value))
-						{
-							SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
-							ANX7494_RamDebug(0xC7);
-						}
+						SET_MASK(u8ANX_DATA_STA, BIT(u8ANX_Cnt));
+						ANX7494_RamDebug(0xC7);
 					}
 				}
 
@@ -534,22 +397,10 @@ void ANX_Update_Function(void)
 				else
 				{
 					u8ANX_Err_Cnt2=0;
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
 
-					if (u8Board_Id == ARL_H_GN22_100W)
+					if (u8ANX_DATA_STA == ANX_DATA_DONE)
 					{
-						if (u8ANX_DATA_STA == ANX_DATA_DONE_G3U)
-						{
-							u8ANX_STA = ANX_STA_Pass;
-						}
-					}
-					else
-#endif
-					{
-						if (u8ANX_DATA_STA == ANX_DATA_DONE)
-						{
-							u8ANX_STA = ANX_STA_Pass;
-						}
+						u8ANX_STA = ANX_STA_Pass;
 					}
 
 					if (++u8ANX_Cnt >= DataSize)

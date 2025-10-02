@@ -27,19 +27,16 @@ typedef struct ANX7494_key_updatestruct
 	UINT8	Value;
 } ANX7494_update_key;
 
-#define ANX7494_Addr				0x12
+#define ANX7494_Addr			0x12
 
 #define ANX_SMBusCh				SMbusCh3
 
 // check data
-#if (PROJECT_PLATFORM == G3T_G3TB_G3U_ARL)
+#if (PROJECT_PLATFORM == G3W_RPL_HXR)
 	#define ANX_DATA_DONE		(BIT0)
-	#define ANX_DATA_DONE_G3U	(BIT0)
-#elif (PROJECT_PLATFORM == G3TA_RPL_HR)
+#elif (PROJECT_PLATFORM == G3WA_ARL_HXR)
 	#define ANX_DATA_DONE		(BIT0)
-#elif (PROJECT_PLATFORM == G3TC_RPL_HXR)
-	#define ANX_DATA_DONE		(BIT0)
-#else // (PROJECT_PLATFORM == G3TE_RPL_HXR_GN22_BD1)
+#else // (PROJECT_PLATFORM == G3WB_PTL_H)
 	#define ANX_DATA_DONE		(BIT0)
 #endif // PROJECT_PLATFORM
 

@@ -56,7 +56,9 @@
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-//#define HDMI_Retimer_FW_UPDATE
+#if ((PROJECT_PLATFORM == G3W_RPL_HXR) || (PROJECT_PLATFORM == G3WB_PTL_H))
+	#define HDMI_Retimer_FW_UPDATE
+#endif
 
 #define SEPARATE_POWER_LIMIT
 #define SUP_FN_MAJOR_HOTKEY
