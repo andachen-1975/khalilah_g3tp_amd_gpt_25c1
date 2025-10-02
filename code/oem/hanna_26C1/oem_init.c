@@ -527,8 +527,12 @@ void OemFWInitialize(void)
 	 * set BIOS TopSwap flag, and BIOS will go to next block
 	 */
 #if (SUPPORT_BIOS_ROM_32MB)
+#if (PROJECT_PLATFORM == G3WB_PTL_H)
 
+	if (Oem_ReadTopSwapSpi(0x01F80000, 256))
+#else
 	if (Oem_ReadTopSwapSpi(0x01FE0000, 256))
+#endif
 #else
 	if (Oem_ReadTopSwapSpi(0x00FE0000, 256))
 #endif
