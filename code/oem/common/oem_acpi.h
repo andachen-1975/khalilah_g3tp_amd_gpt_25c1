@@ -91,6 +91,7 @@
 #define Q_GPU_UNDER_TEMP_EVENT        0x76        /* if GPU temp under 70 */
 #define Q_DBDC_Disable				0x79		/* Dynamic Boost on DC mode ON */
 #define Q_DBDC_Enable				0x7A		/* Dynamic Boost on DC mode OFF */
+#define Q_FAN_CLEAN_OVER_TEMP       0x7F        /* trigger when temperature reaches threshold */
 
 #define Q_TEMPERATURE_CHANGE        0x80
 
