@@ -198,7 +198,7 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 	}
 
 #else
-#if (SUPPORT_M1_EC) || (PROJECT_PLATFORM == G3WA_ARL_HXR)
+#if (SUPPORT_M1_EC)
 #if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 
 	if (!TI_PD_TFU_AppConfig())

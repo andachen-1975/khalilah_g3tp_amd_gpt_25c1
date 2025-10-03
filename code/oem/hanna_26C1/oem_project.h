@@ -48,11 +48,7 @@
 	//#define HP_25C1_BATTERY_CHANGED			/* Disable this function on M1 EC */
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
-	#if (PROJECT_PLATFORM == G3WA_ARL_HXR)	/* For S/T */
-		#define SUPPORT_TI_6699x_TFU_APPCONFIG		TRUE
-	#else
-		#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
-	#endif
+	#define SUPPORT_TI_6699x_TFU_APPCONFIG		FALSE
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
