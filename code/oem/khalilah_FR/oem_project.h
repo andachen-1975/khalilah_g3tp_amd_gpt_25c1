@@ -49,6 +49,10 @@
 #endif
 
 #define HDMI_Retimer_FW_UPDATE
+
+#define SUP_FN_MAJOR_HOTKEY
+#define SUP_FN_AUTO	
+
 /****************************************************************************
  *
  *
