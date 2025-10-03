@@ -48,7 +48,16 @@
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-#define HDMI_Retimer_FW_UPDATE
+//#define HDMI_Retimer_FW_UPDATE
+
+//#if ((PROJECT_PLATFORM == G3TC_RPL_HXR) || (PROJECT_PLATFORM == G3TE_RPL_HXR_GN22_BD1))
+//	#define SUPPORT_RIOT_SKU
+//#endif
+//#define SEPARATE_POWER_LIMIT
+#define SUP_FN_MAJOR_HOTKEY
+#define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
+//#define KBBL_ZONE_INVERSE
+
 /****************************************************************************
  *
  *
@@ -340,7 +349,9 @@
 
 #define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* True : kernal keyboard scan extend io source */
 #define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* True : from ec gpio pin , FALSE : from io extender */
+
 //#define HP_GAMING_EXT_MCU_KEYBOARD
+
 
 /****************************************************************************
  *
