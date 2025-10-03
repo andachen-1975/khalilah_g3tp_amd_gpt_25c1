@@ -715,7 +715,7 @@
 	#define Support_PD_UPCtrl
 	#define SUPPORT_NOT_SW_PORT_POWER
 	#define SUP_BBR_DEBUG_FLAG
-	#define SUP_BBR_DEBUG_WA						// Received a BBR enable command for an unknown reason.
+	//#define SUP_BBR_DEBUG_WA						// Received a BBR enable command for an unknown reason.
 	#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
 		#define Prj_Unify_mod_id			0x0C		// mod id depends on prj pd conncet device.
 		#define Prj_Unify_Palt				0x00		// LNL / PTL
