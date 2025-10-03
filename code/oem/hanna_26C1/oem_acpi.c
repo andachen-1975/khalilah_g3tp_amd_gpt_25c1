@@ -1149,7 +1149,11 @@ void ACPI_Cmd_5B_OOBE(void)
 	/* The Fn Key LED will be set to OFF when OOBE flag had been set. */
 	if (IS_MASK_SET(u8SYS_MISC1, fn_switch_auto))
 	{
+#if (HP_GAMING_MODEL)
+		CLEAR_MASK(u8SYS_MISC1, action_key_en);
+#else
 		SET_MASK(u8SYS_MISC1, action_key_en);
+#endif
 	}
 
 #endif
@@ -1377,9 +1381,7 @@ void hook_oem_7x_command(UINT8 acpi_cmd)
  */
 void ACPI_Cmd_85_Disable_Intel_ME(void)
 {
-#ifndef SUP_DISABLE_ME_85CMD_WA
 	BRAM[62] = 0x55;            /* Disable ME function */
-#endif
 }
 
 /**

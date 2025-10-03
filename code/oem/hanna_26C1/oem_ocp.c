@@ -205,6 +205,7 @@ void SetPDAdpOcpMode(void)
 
 					break;
 
+				case (System_200W << 4):
 				case (System_230W << 4):
 				case (System_280W << 4):
 					if (u16PD_SysWatt >= (100*2))

@@ -620,6 +620,7 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 	}
 
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
+#if 0
 
 	if (u8MCU_FW_RST_counter !=0)
 	{
@@ -629,6 +630,7 @@ void Hook_Timer100msEventC(void)		// [CHECKED]
 		u8MCU_FW_counter1 = 0;
 	}
 
+#endif
 #endif
 	SystemDleayTimerEvt();
 #if (HOST_OBF_WA)
@@ -1120,29 +1122,22 @@ void Hook_Timer1SecEventC(void)		// [CHECKED]
 {
 #if (BAT_CHARGER_SUPPORT)
 
-	if ((u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Stop) || (u8BAT1_SHIP_MODE_STEP == Bat_Ship_mode_Fail))
-	{
+	if ((((u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Stop) && (u8BAT1_SHIP_MODE_STEP != Bat_Ship_mode_Fail))
 #ifdef HP_BAT_STORAGE_MODE
-
-		if ((u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop) && (SystemIsS4 || SystemIsS5 || SystemIsDS5))
-		{
-			;
-		}
-		else
-		{
-			CheckBatShipComplete();
-			SetBatDisChgPin();
-			Bat1DataManager();
-			/* charging control */
-			ChargerManager();
-		}
-
-#else
+			|| (u8BAT1_STORAGE_MODE_STEP != Bat_Storage_mode_Stop)
+#endif
+		)
+			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
+	{
+		;
+	}
+	else
+	{
+		CheckBatShipComplete();
 		SetBatDisChgPin();
 		Bat1DataManager();
 		/* charging control */
 		ChargerManager();
-#endif
 	}
 
 	/* battery trip point function */

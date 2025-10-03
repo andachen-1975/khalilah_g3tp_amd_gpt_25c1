@@ -1080,6 +1080,9 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 				&& IS_MASK_CLEAR(u8KBTP_MISC2, kb_disable_by_sensor))	/* clamshell mode */
 		{
 			TurnOnAllLED();
+#if (TYPEC_PD_SUPPORT)
+			oem_pd_S0iXToS0();
+#endif
 #if (SUPPORT_DDS_PANEL)
 
 			if (IS_MASK_SET(u8DEVICE_FLAG, BIOS_DDS_mode))
@@ -1090,7 +1093,9 @@ void ChkCsExitVar(void)		// NEED TO CHECK DDS PWM
 #endif
 		}
 
-		if ((!u8Cs_Entry_LedOff) && (!u8HOST_CS_FLAG))
+		if ((!u8Cs_Entry_LedOff)
+				&& (!u8HOST_CS_FLAG)
+				&& IS_MASK_SET(u8EVENT_STATUS, evt_lid))				/* lid close */
 		{
 #if (TYPEC_PD_SUPPORT)
 			oem_pd_S0iXToS0();

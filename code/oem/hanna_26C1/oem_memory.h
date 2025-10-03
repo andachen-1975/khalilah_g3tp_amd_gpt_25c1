@@ -1907,7 +1907,12 @@ typedef struct _ANX_74xx_CTL
 #define u16Thm_Lid_Shutdown_Time	ECMEM_U16(OEMRAM4+0xF4)
 #define u16Thm_Lid_Shutdown_Cnt		ECMEM_U16(OEMRAM4+0xF6)
 #define u8Thm_Lid_Shutdown_Temp		ECMEM_U8(OEMRAM4+0xF8)
-/* Free 0x04F9 */
+
+#ifdef HWPM_DEFINE_DPL2
+	#define u8Dynamic_PL2_Cnt		ECMEM_U8(OEMRAM4+0xF9)
+#else
+	/* Free 0x04F9 */
+#endif
 #define	u8LidDly_Ctrl_TS			ECMEM_U8(OEMRAM4+0xFA)
 #define	u8LidDly_Ctrl_TP			ECMEM_U8(OEMRAM4+0xFB)
 #define u8EVT_Status1         		ECMEM_U8(OEMRAM4+0xFC)
@@ -2069,7 +2074,9 @@ typedef struct _PECI_Stress
 #define u16Dynamic_Watts 			ECMEM_I16(OEMRAM5+0xAA)
 #define u8PECI_Error_Time	    	ECMEM_U8(OEMRAM5+0xAC)
 #define u8PECI_Power_Step			ECMEM_U8(OEMRAM5+0xAD)	/* (app) PECI power control step */
-/* Free 0x05AE ~ 0x05AF */
+
+#define u8T_FAN_OVERRIDE_ON_TEMP	ECMEM_U8(OEMRAM5+0xAE)
+#define u8T_FAN_OVERRIDE_OFF_TEMP	ECMEM_U8(OEMRAM5+0xAF)
 
 /* ### 0x05B0 ~ 0x05BF ###
  * shutdown cause array
@@ -2274,7 +2281,7 @@ typedef struct _BAT_DATA_LAST
 #define lid_wake_pwrseq				BIT7
 #define u8GPU_D_Cause				ECMEM_U8(OEMRAM7+0xBB)
 #define u8PD_DP_Notify_Delay		ECMEM_U8(OEMRAM7+0xBC)
-/* Free 0x07BE ~ 0x07BF */
+/* Free 0x07BD ~ 0x07BF */
 
 /* EC Monitor v3 support read SPL/sPPt/fPPT/P3T */
 #define apml_pwr_data_Cmd30_SPL		ECMEM_U8(OEMRAM7+0xC0)
@@ -2585,7 +2592,9 @@ typedef struct _PD_Data
 
 #define	u8Auto_Power_On_Status		ECMEM_U8(OEMRAM8+0xC6)
 #define	AC_IN_Trigger				BIT0	/*1:AC detected*/
-/* Free 0x08C7 ~ 0x08CB  */
+#define u8PD_ErrStatus             	ECMEM_U8(OEMRAM8+0xC7)
+#define	AuxMux_Auto_Error			BIT0	/*1:AuxMux_Auto Error*/
+/* Free 0x08C8 ~ 0x08CB  */
 
 /* ### 0x08CC ~ 0x08EF ###
  * for second fan table use!!
@@ -4885,7 +4894,6 @@ typedef struct _RT_Check_Update_bit
 #define u16RT_MFR_REVISION			ECMEM_U16(OEMRAM1F+0x0A)
 #define u16RT_REVISION_ID			ECMEM_U16(OEMRAM1F+0x0C)
 #define u8RT_MFR_CONFIG_ID			ECMEM_U8(OEMRAM1F+0x0E)
-#define u8RT_MFR_PROJ_CODE			ECMEM_U8(OEMRAM1F+0x0F)
 #define u32RT_CRC					ECMEM_U32(OEMRAM1F+0x10)
 #define u16RT_FW_VERSION			ECMEM_U16(OEMRAM1F+0x14)
 
@@ -4894,7 +4902,9 @@ typedef struct _RT_Check_Update_bit
 #define u16RT_CmdCount				ECMEM_U16(OEMRAM1F+0x1A)
 #define u8RT_PageCount				ECMEM_U8(OEMRAM1F+0x1C)
 #define u8RT_PmicAddress			ECMEM_U8(OEMRAM1F+0x1D)
+#define u16RT_CRC_Value				ECMEM_U16(OEMRAM1F+0x1E)
 #define u32_PMIC_Flash_Addr			ECMEM_U32(OEMRAM1F+0x20)
+#define u16RT_MFR_PROJ_CODE			ECMEM_U16(OEMRAM1F+0x24)
 #endif
 
 /* Free 0x1F24 ~ 0x1FFF */
