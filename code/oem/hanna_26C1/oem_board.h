@@ -32,7 +32,7 @@ typedef enum
 
 	RPL_HXR_GN22_26C1		= 0x31,
 	ARL_HXR_GN22_26C1		= 0x41,
-	PTL_H_GN22				= 0x51,
+	PTL_H_GN22_26C1			= 0x51,
 	//GPU_ID1_NV_GN21_X4          = 0x81,
 	//GPU_ID2_NV_GN21_X2          = 0x82,
 	//GPU_ID3_NV_GN20P0_R_K2      = 0x83,
