@@ -37,6 +37,7 @@ PUT_OOB_DATA[6]		2st Data
 *****************************************************/
 void Process_eSPI_OOB_Data(void)
 {
+	BYTE chgline = 0;
 	BYTE i;
 #ifdef Support_eRPMC
 	BYTE ptr, len, flg;
@@ -88,6 +89,7 @@ void Process_eSPI_OOB_Data(void)
 		}
 
 		u8_OOB_center_wait = 10;// oob center (peci center) wait 50 ms
+		chgline = 1;
 	}
 
 #endif
@@ -128,6 +130,13 @@ void Process_eSPI_OOB_Data(void)
 		{
 			eRPMC_Error_Record(); // save error log
 		}
+
+		chgline = 1;
+	}
+
+	if (chgline)
+	{
+		ExRamDebugLine();
 	}
 
 #endif

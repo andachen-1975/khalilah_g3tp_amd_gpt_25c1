@@ -649,6 +649,10 @@ BOOL Increment_Counter(BYTE index)
 	}
 
 	eRPMC_Data[index].CountData = counter + 1;
+	ExRamDebug(eRPMC_Data[index].CountData>>24);
+	ExRamDebug(eRPMC_Data[index].CountData>>16);
+	ExRamDebug(eRPMC_Data[index].CountData>>8);
+	ExRamDebug(eRPMC_Data[index].CountData);
 	return TRUE;
 }
 
