@@ -890,34 +890,14 @@ void ChargerMethod(void)		// NEED TO CHECK
 				}
 				else /* 2 Cell */
 				{
-					switch (u8Board_Id)
-					{
-					case RPL_H_45W_TI_UMA:
-					case RPL_H_45W_RTK_UMA:
-						u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_RPL_45W_2S1P;
-						break;
-
-					default:
-						u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_2S1P;
-						break;
-					}
+					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_2S1P;
 				}
 
 #endif
 			}
 			else
 			{
-				switch (u8Board_Id)
-				{
-				case RPL_H_45W_TI_UMA:
-				case RPL_H_45W_RTK_UMA:
-					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_RPL_45W_2S1P;
-					break;
-
-				default:
-					u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_Init;
-					break;
-				}
+				u16SBC_PHOT_OPTION1 = BQ24800_0x3D_Setting_Init;
 			}
 
 			/*
