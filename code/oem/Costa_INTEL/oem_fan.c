@@ -158,7 +158,7 @@ const thermal ThermalTable1_TWL_9W_16Inch[] =
 	{   0,  99,   0,   0,  57,  47,  29,  00  }, // Level 2
 	{  	0,  99,   0,   0,  59,  51,  31,  00  }, // Level 3
 	{  58,  48,   0,   0,  61,  54,  33,  00  }, // Level 4
-	{  75,  52,   0,   0,  68,  57,  37,  00  }, // Level 5
+	{  75,  52,   0,   0,  72,  57,  37,  00  }, // Level 5
 	{  85,  65,   0,   0,  75,  60,  40,  00  }, // Level 6
 	{ 127,  75,   0,   0, 127,  65,  44,  00  }, // Level 7
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
@@ -178,7 +178,7 @@ const thermal ThermalTable1_TWL_15W_16Inch[] =
 	{   0,  99,   0,   0,  57,  47,  29,  00  }, // Level 2
 	{  	0,  99,   0,   0,  59,  51,  31,  00  }, // Level 3
 	{  58,  48,   0,   0,  61,  54,  33,  00  }, // Level 4
-	{  75,  52,   0,   0,  68,  57,  37,  00  }, // Level 5
+	{  75,  52,   0,   0,  72,  57,  37,  00  }, // Level 5
 	{  85,  65,   0,   0,  75,  60,  40,  00  }, // Level 6
 	{ 127,  75,   0,   0, 127,  65,  44,  00  }, // Level 7
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
@@ -1429,7 +1429,7 @@ void InitThermalTable1(void)
 		{
 			/* 16" LCD */
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_TWL_9W_16Inch;	/* set Fan 1 Max RPM = 47 * 100 = 4700 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_TWL_9W_16Inch;	/* set Fan 1 Max RPM = 44 * 100 = 4400 */
 			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_TWL_9W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify

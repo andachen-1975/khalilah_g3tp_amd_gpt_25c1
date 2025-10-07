@@ -1455,10 +1455,47 @@ void IntelSetSystemPowerState(UINT8 table_id)
 
 void PECI_Dynamic_Set(void)
 {
-	u16PL1_HiLimit_Watt = (30*8);
-	u16PL1_LoLimit_Watt = (15*8);
-	u8Thermistor_Temp_HiLimit = 63;
-	u8Thermistor_Temp_LoLimit = 60;
+	switch (u8Board_Id)
+	{
+	case TWL_N_9W_TI_UMA:
+	case TWL_N_9W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (15*8);
+		u16PL1_LoLimit_Watt = (9*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+
+	case TWL_N_15W_TI_UMA:
+	case TWL_N_15W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+
+	case RPL_U_15W_TI_UMA:
+	case RPL_U_15W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+
+	case RPL_H_45W_TI_UMA:
+	case RPL_H_45W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (30*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+
+	default:
+		u16PL1_HiLimit_Watt = (15*8);
+		u16PL1_LoLimit_Watt = (9*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+	}
 }
 
 UINT8 PECI_Dynamic_Temp(void)

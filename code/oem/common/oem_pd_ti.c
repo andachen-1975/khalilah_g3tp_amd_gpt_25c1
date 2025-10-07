@@ -5342,7 +5342,7 @@ void TiSetPDAltModeHighResolutionModeT500ms(void)
 				{
 					if (PD_I2C_Read_Buffer[2] != 0x14)
 					{
-// #if (PLATFORM_ID==INTEL_PLATFORM)						/* AMD GPT platform test Pass */
+						// #if (PLATFORM_ID==INTEL_PLATFORM)						/* AMD GPT platform test Pass */
 						PD_I2C_Read_Buffer[2] = 0x14;		/* enable high resolution mode – 4lane */
 						PD_I2C_Read_Buffer[4] &= 0xFE;		/* disable multi function preferred */
 
@@ -5352,17 +5352,15 @@ void TiSetPDAltModeHighResolutionModeT500ms(void)
 							CLEAR_MASK(u8PDHighResolutionStatus,NeedSetPD_0x51Reg);
 						}
 
-// #else
-// 						PD_I2C_Read_Buffer[2] = 0x14;		/* enable high resolution mode – 4lane */
-
-// 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 4, 0))
-// 						{
-// 							TIPD_RamDebug(0x45);
-// 							Ti_Port_Reconnect(Port_Num);	/* (WA) reconnect device to re-train */
-// 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
-// 						}
-
-// #endif
+						// #else
+						// 						PD_I2C_Read_Buffer[2] = 0x14;		/* enable high resolution mode – 4lane */
+						// 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 4, 0))
+						// 						{
+						// 							TIPD_RamDebug(0x45);
+						// 							Ti_Port_Reconnect(Port_Num);	/* (WA) reconnect device to re-train */
+						// 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
+						// 						}
+						// #endif
 					}
 					else
 					{
@@ -5387,7 +5385,7 @@ void TiSetPDAltModeHighResolutionModeT500ms(void)
 				{
 					if (PD_I2C_Read_Buffer[2] != 0x1C)
 					{
-// #if (PLATFORM_ID==INTEL_PLATFORM)						/* AMD GPT platform test Pass */
+						// #if (PLATFORM_ID==INTEL_PLATFORM)						/* AMD GPT platform test Pass */
 						PD_I2C_Read_Buffer[2] = 0x1C;		/* disable high resolution mode – 2Lane+USB3.2 */
 						PD_I2C_Read_Buffer[4] |= 0x01;		/* enable multi function preferred */
 
@@ -5397,17 +5395,15 @@ void TiSetPDAltModeHighResolutionModeT500ms(void)
 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
 						}
 
-// #else
-// 						PD_I2C_Read_Buffer[2] = 0x1C;
-
-// 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 4, 0))
-// 						{
-// 							TIPD_RamDebug(0x46);
-// 							Ti_Port_Reconnect(Port_Num);	/* (WA) reconnect device to re-train */
-// 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
-// 						}
-
-// #endif
+						// #else
+						// 						PD_I2C_Read_Buffer[2] = 0x1C;
+						// 						if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port_Num].address, TPS65988_REG_DP_SID_CONFIG, PD_I2C_Read_Buffer, 4, 0))
+						// 						{
+						// 							TIPD_RamDebug(0x46);
+						// 							Ti_Port_Reconnect(Port_Num);	/* (WA) reconnect device to re-train */
+						// 							CLEAR_MASK(u8PDHighResolutionStatus, NeedSetPD_0x51Reg);
+						// 						}
+						// #endif
 					}
 					else
 					{
