@@ -48,7 +48,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "861302";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "861303";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OB3_RPL)
@@ -65,7 +65,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "851302";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "851303";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == OB3_TWL)
@@ -82,7 +82,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "841302";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "841303";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
