@@ -327,8 +327,8 @@
 
 	#define BQ24800_0x3C_Setting_PD_45W		0x0C55
 	#define BQ24800_0x3C_Setting_PD_65W		0x0C55
-	#define BQ24800_0x3C_Setting_PD_90W		0x0A55
-	#define BQ24800_0x3C_Setting_PD_100W	0x0A55
+	#define BQ24800_0x3C_Setting_PD_90W		0x0C55
+	#define BQ24800_0x3C_Setting_PD_100W	0x0C55
 
 	/*
 	* BQ24800 REG 0x3D PROCHOT Option #1
@@ -364,11 +364,13 @@
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
 	//#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 	#define BQ24800_0x3D_Setting_Init	0x693B
+	#define BQ24800_0x3D_Setting_RPL_45W_Init	0x693F
 	#define BQ24800_0x3D_Setting_4S1P	0x622B
 	//#define BQ24800_0x3D_Setting_3S2P	0x492B
 	//#define BQ24800_0x3D_Setting_2S1P	0x692B
 	#define BQ24800_0x3D_Setting_3S2P	0x492F
 	#define BQ24800_0x3D_Setting_2S1P	0x692F
+	#define BQ24800_0x3D_Setting_RPL_45W_2S1P	0x693F
 
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
@@ -418,6 +420,8 @@
 	//#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
 	#define BOOST_INPUT_CURRENT_RATIO_NON_SHIP	7500 // 75%
 	#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+	#define BOOST_INPUT_CURRENT_RATIO_HybridOn	8900 // 89%
+	#define BOOST_INPUT_CURRENT_RATIO_HybridOff	8200 // 82%
 	#define BOOST_INPUT_CURRENT_RATIO_S5		9500 // 95%
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
