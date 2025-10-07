@@ -515,7 +515,8 @@ UINT8 PF_MAINON_ON(void)
 UINT8 PF_TS_Dev_ON(void)
 {
 	TS_RST_OFF();
-	TS_EN_ON();
+	//TS_EN_ON();
+	//SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 	return 1;
 }
 
@@ -523,6 +524,7 @@ UINT8 PF_TS_Dev_OFF(void)
 {
 	TS_EN_OFF();
 	TS_RST_ON();
+	CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
 	return 1;
 }
 

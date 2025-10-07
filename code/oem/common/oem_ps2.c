@@ -386,6 +386,24 @@ void ECControlTP(void)		// [CHECKED]
 			}
 		}
 	}
+
+#ifdef MonitorEMU_TS_ON_OFF
+
+	if (SystemIsS0 && (u8LidDly_Ctrl_TS == 0))
+	{
+		if (EMU_LID_HI() && IS_MASK_CLEAR(u8PLATFORM_MISC,touch_screen_en))
+		{
+			TS_EN_ON();
+			SET_MASK(u8PLATFORM_MISC, touch_screen_en);
+		}
+		else if (EMU_LID_LO() && IS_MASK_SET(u8PLATFORM_MISC,touch_screen_en))
+		{
+			TS_EN_OFF();
+			CLEAR_MASK(u8PLATFORM_MISC, touch_screen_en);
+		}
+	}
+
+#endif
 }
 
 #if (PS2_interface)

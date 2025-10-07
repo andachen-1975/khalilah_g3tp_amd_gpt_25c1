@@ -882,6 +882,11 @@
 #define LID_CONTROL_Close()     GPCRJ5=OUTPUT; CLEAR_MASK(GPDRJ,BIT(5))     /* EMU_LID LO	*/
 #define LID_CONTROL_Open()      GPCRJ5=PORTJ5_CTRL                          /* EMU_LID HI	*/
 
+#ifdef MonitorEMU_TS_ON_OFF
+	#define EMU_LID_HI()			IS_MASK_SET(GPDRJ,BIT(5))		/*EMU IS HI*/
+	#define EMU_LID_LO()			IS_MASK_CLEAR(GPDRJ,BIT(5))		/*EMU IS LO*/
+#endif
+
 #define PCI_SERR_ON()           CLEAR_MASK(GPDRH,BIT(5))     	/* PCI_SERR#	*/
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/
 #define PCI_SERR_Ctrl()         GPCRH5                          /* PCI_SERR#	*/

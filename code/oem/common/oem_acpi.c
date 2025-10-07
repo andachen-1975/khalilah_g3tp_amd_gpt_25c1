@@ -2429,6 +2429,7 @@ void Hook_AA_MsUuidF34(void)
 
 		u16PanelOff_LEDOff_Time = 200;
 		TS_EN_ON();
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
 
