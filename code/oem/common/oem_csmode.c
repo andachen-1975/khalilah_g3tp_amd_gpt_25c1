@@ -1176,7 +1176,8 @@ void service_CsSpecial1000ms()
 	if (IS_MASK_CLEAR(u8RTM_EVENT,cpu_hot_to_s4)
 			&& IS_MASK_CLEAR(u8RTM_EVENT,bat_hot_to_s4)
 			&& IS_MASK_CLEAR(u8RTM_EVENT,stop_smbus)
-			&& IS_MASK_CLEAR(u8SYS_MISC1,local_hot_to_s4))
+			&& IS_MASK_CLEAR(u8SYS_MISC1,local_hot_to_s4)
+			&& Read_SLP_S0())
 	{
 #ifdef PECI_SUPPORT
 #if (PECI_RD_CPU_TEMP)
