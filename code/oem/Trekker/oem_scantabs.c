@@ -501,8 +501,8 @@ void CheckBiosDebugHotKey(UINT8 matrix, UINT8 event)
 	}
 }
 #define DisableMEkey_LWin		0x82	// Left Window key
-#define DisableMEkey_LArrow		0xE6	// Left arrow
-#define DisableMEkey_RArrow		0xE7	// Right arrow
+#define DisableMEkey_LArrow		0xC8	// Left arrow
+#define DisableMEkey_RArrow		0xC9	// Right arrow
 
 void DisableMEHotkey_LWin(UINT8 event)
 {
@@ -580,7 +580,7 @@ void DCModeDelayPowerOn(void)
 //#define BSODHotkey_RCtrl    0x8D        // RIGHT CTRL
 //#define BSODHotkey_RShift   0x89        // RIGHT SHIFT
 #define BSODHotkey_RCtrl    0x8C        // Left CTRL
-#define BSODHotkey_RShift   0x88        // Left SHIFT
+#define BSODHotkey_RShift   0xF9        // Left SHIFT
 #define BSODHotkey_LWin     0x82        // Left Window
 #define BSODHotkey_Esc      0xEC        // ESC
 
@@ -1619,6 +1619,7 @@ void HotKey_Copilot(UINT8 event)
 		switch (event)
 		{
 		case MAKE_EVENT:
+		case REPEAT_EVENT:
 			e0_prefix_code(0x1F, event);  	/* win key */
 			simple_code(0x12, event);		/* shift key */
 			simple_code(0x57, event);		/* F23 */
@@ -2771,14 +2772,14 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 					&& IS_MASK_SET(uControl_Flag,(RALT_7_Make + RALT_8_Make)))
 			{
 				SET_MASK(uControl_Flag,RALT_BZ_En);
-				return 1;
+				return 0xFF;
 			}
 		}
 		else if (p_event == REPEAT_EVENT)
 		{
 			if (IS_MASK_SET(uControl_Flag,RALT_BZ_En))
 			{
-				return 1;
+				return 0xFF;
 			}
 		}
 		else if (p_event == BREAK_EVENT)
@@ -2790,7 +2791,7 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 					CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 				}
 
-				return 1;
+				return 0xFF;
 			}
 		}
 	}
@@ -2802,7 +2803,7 @@ BYTE Hook_calc_index_comb_BIT7(BYTE p_table_entry, BYTE p_event)
 			CLEAR_MASK(uControl_Flag,RALT_BZ_En);
 			CLEAR_MASK(uControl_Flag,RALT_7_Make);
 			CLEAR_MASK(uControl_Flag,RALT_8_Make);
-			return 1;
+			return 0xFF;
 		}
 	}
 
