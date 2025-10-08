@@ -1393,6 +1393,7 @@ enum _vdm_cmd_return_status_
 #define HP_ALT_VW_SLP_S3         BIT0
 #define HP_ALT_VW_SLP_S4         BIT1
 #define HP_ALT_VW_SLP_S5         BIT2
+#define HP_ALT_VW_Modern_Standby BIT0 //B8
 
 #define HP_ALT_VW_INDEX_10H                 0x10
 #define HP_ALT_VW_PWR_LED_ON                BIT4	// LED on / off

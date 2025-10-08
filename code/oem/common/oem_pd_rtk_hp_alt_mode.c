@@ -464,7 +464,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 				HP_ALT_PWRState[port] = SYSTEM_S3;
 			}
 
-			HP_ALT_LEDSTEP[port] = 0;
+			HP_ALT_LEDSTEP[port] = 10;
 		}
 		else if (HP_ALT_LEDSTEP[port] == 3)
 		{
@@ -497,7 +497,7 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_10H, (HP_ALT_VW_PWR_LED_ON), 0x00);
 			}
 
-			HP_ALT_LEDSTEP[port] = 0;
+			HP_ALT_LEDSTEP[port] = 10;
 		}
 		else if (HP_ALT_LEDSTEP[port] == 4)
 		{
@@ -510,6 +510,35 @@ void PD_HPAlt_SyncLedStatus(UINT8 port)
 			else
 			{
 				HP_ALT_PWRState[port] = SYSTEM_S5;
+			}
+
+			HP_ALT_LEDSTEP[port] = 10;
+		}
+		else if (HP_ALT_LEDSTEP[port] == 10)
+		{
+			PD_ALTCmdDelay[port] = 5;
+			HP_ALT_LEDSTEP[port] = 11;
+		}
+		else if (HP_ALT_LEDSTEP[port] == 11)
+		{
+			if (u8System_Pwr_State == SYSTEM_S0)
+			{
+				if (u8HOST_CS_FLAG)
+				{
+					PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_05H, 0x00, (HP_ALT_VW_Modern_Standby));
+				}
+				else
+				{
+					PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_DEASSERT, HP_ALT_VW_INDEX_05H, (HP_ALT_VW_SLP_S3|HP_ALT_VW_SLP_S4|HP_ALT_VW_SLP_S5), (HP_ALT_VW_Modern_Standby));
+				}
+			}
+			else if (u8System_Pwr_State == SYSTEM_S3)
+			{
+				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_05H, (HP_ALT_VW_SLP_S3), 0x00);
+			}
+			else //if (u8System_Pwr_State == SYSTEM_S5)
+			{
+				PD_HPAlt_SetVWire(port, HP_ALT_VW_OP_ASSERT, HP_ALT_VW_INDEX_05H, (HP_ALT_VW_SLP_S3|HP_ALT_VW_SLP_S4|HP_ALT_VW_SLP_S5), 0x00);
 			}
 
 			HP_ALT_LEDSTEP[port] = 0;
