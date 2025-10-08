@@ -1050,6 +1050,7 @@ typedef struct _BAT_Type_Data
 /* Below items are only for OMEN API */
 /* Q-event 60 */
 #define WMI_MIC_MUTE_event			0x08
+#define WMI_ACTION_MODE				0x25	/* Action mode event*/
 #define WMI_TP_En_event				0x40	/* Touchpad Enable event */
 #define WMI_TP_Dis_event			0x41 	/* Touchpad Disable event */
 #define WMI_WinKey_En_event			0x42 	/* Window key Enable event */
