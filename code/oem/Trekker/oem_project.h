@@ -484,6 +484,7 @@
 #define HP_BAT_STORAGE_MODE                 /* Battery Storage mode control. */
 #define HP_BAT_SHIP_MODE_23C1		TRUE	/* Since 23C1 project change from storage mode to ship mode */
 #define HP_LID_BAT_STORAGE_MODE		FALSE
+#define HP_BAT_SHIP_MODE_25C2		TRUE	/* Removes the battery capacity limitation control from BIOS/EC for battery ship/storage mode */
 #define ENTER_BAT_STORAGE_MODE		0
 #define ENTER_BAT_SHIP_MODE			1
 #define HP_BAT_CRITICAL_MODE		ENTER_BAT_SHIP_MODE
