@@ -29,7 +29,7 @@
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -498,7 +498,7 @@
 #define FAN_NOISE_SIGNAL_SUPPORT	TRUE	// True: Support HP Fan Noise Signal Implement
 #define THERMISTER_S4_SUPPORT   	TRUE
 #define FanStallToS4                TRUE
-#define ACOut_NoProchot
+// #define ACOut_NoProchot
 #define SUP_CPUT_AVG_CHANGE						/* For HP & Thermal define > to 16s/8s (Rising/Falling).	*/
 #define WA_CPU_TEMP_ABNORMAL
 //-----------------------------------------------------------------------------
