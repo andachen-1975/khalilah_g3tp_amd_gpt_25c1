@@ -150,6 +150,14 @@ typedef enum
 #define T_SYS_DC_OCP_REL			200		/* 200 * 5ms = 1.0 sec */
 
 /*
+ * UCSI battery charging message
+ */
+#define K_SHIP_ADP_POWER_280            (140*2)
+#define K_SLOW_ADP_POWER_280            (90*2)
+#define K_SHIP_ADP_POWER_230            (140*2)
+#define K_SLOW_ADP_POWER_230            (65*2)
+
+/*
  * setup minimun type-c adapter for charging
  */
 #define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/

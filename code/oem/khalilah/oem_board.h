@@ -125,6 +125,15 @@ typedef enum
 #else
 	#define T_SYS_DC_OCP_REL		200		/* 200 * 5ms = 1.0 sec */
 #endif
+
+/*
+ * UCSI battery charging message
+ */
+#define K_SHIP_ADP_POWER_280            (140*2)
+#define K_SLOW_ADP_POWER_280            (90*2)
+#define K_SHIP_ADP_POWER_230            (140*2)
+#define K_SLOW_ADP_POWER_230            (65*2)
+
 /*
  * The project define of u8PMIC_MPS_Id
  */

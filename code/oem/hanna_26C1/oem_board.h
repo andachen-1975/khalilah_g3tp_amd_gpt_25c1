@@ -155,6 +155,14 @@ typedef enum
 #define T_SYS_DC_OCP_REL			100		/* 100 * 10ms = 1.0 sec */
 
 /*
+ * UCSI battery charging message
+ */
+#define K_SHIP_ADP_POWER_280            (140*2)
+#define K_SLOW_ADP_POWER_280            (90*2)
+#define K_SHIP_ADP_POWER_230            (140*2)
+#define K_SLOW_ADP_POWER_230            (65*2)
+
+/*
  * Display Switch Hotkey
  */
 #define Display_Switch_Key			0xB4	/* F8 (Display switch, need to modify by project) */
