@@ -2869,7 +2869,18 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	asPDDataS[portnum_in_total_pd].ContractWatt= ((u32PDAdp_Volt * u32PDAdp_Curr)/1000);
 	asPDDataS[portnum_in_total_pd].ContractWatt_Lo = (UINT8)asPDDataS[portnum_in_total_pd].ContractWatt;
 	asPDDataS[portnum_in_total_pd].ContractWatt_Hi = (UINT8)(asPDDataS[portnum_in_total_pd].ContractWatt >> 8);
+
+	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
+	{
+		//asPDDataS[portnum_in_total_pd].Status3 = 0;
+		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
+		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+	}
+
 #if 1 //(Support_PD_UPCtrl)
+	pd = (decode_typec_pdos_data_s*)(&s->pdo[0]);	// unconstrain power status at pdo 0
 
 	if (pd->typec_pdos.fb.cap_unconstr_Power)
 	{
@@ -2882,15 +2893,6 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 	}
 
 #endif	//Support_PD_UPCtrl
-
-	if (ContractWattbk!=asPDDataS[portnum_in_total_pd].ContractWatt)
-	{
-		//asPDDataS[portnum_in_total_pd].Status3 = 0;
-		//asPDDataS[portnum_in_total_pd].PwrSwitch = 0;
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
-		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
-	}
 }
 //New_Old_docking>>
 //	const UINT8  lenovo_attention_vdm[]=
