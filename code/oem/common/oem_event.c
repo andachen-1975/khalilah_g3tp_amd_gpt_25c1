@@ -971,6 +971,14 @@ void PSWPressed(void)
 	   )
 	{
 		u16PSW_Timer = T_PSWOFF;	/* initialize counter */
+#ifdef SUP_26C1_SHUTDOWN_MODE
+
+		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
+		{
+			GCR11 = 0x08; 			// set WDT 1 reset counter 12s
+		}
+
+#endif
 
 		switch (u8System_Pwr_State)
 		{
@@ -1114,6 +1122,9 @@ void PSWPressed(void)
 
 #endif
 				PF_DNBSWON_ON();
+#ifdef SUP_26C1_SHUTDOWN_MODE
+				ECQEvent(Q_PWR_BTN_PRESS, SCIMODE_NORMAL);
+#endif				
 			}
 
 			break;
@@ -1147,6 +1158,9 @@ void PSWReleased(void)
 			 * release when system SLP_S3#/SLP_S4#/SLP_S5# ready
 			 */
 			PF_DNBSWON_OFF();
+#ifdef SUP_26C1_SHUTDOWN_MODE
+			ECQEvent(Q_PWR_BTN_RELEASE, SCIMODE_NORMAL);
+#endif			
 		}
 
 #if (HP_TWO_STEPS_RESET_TIMER)
