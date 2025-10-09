@@ -80,6 +80,7 @@
 #define Q_KB_BRIGHTNESS_STATUS      0x63
 #define Q_HP_HUB					0x64		/* HP Hub hotkey */
 #define Q_FN_P						0x65		/* OGH Performance mode switch */
+#define Q_FN_SHIFT					0x66		/* HP Action hotkey for OSD use */
 #define Q_OSD                       0x69
 #define Q_LG_WMI_HANDLE             0x6E        /* issue LGE WMI Qevent */
 #define Q_HP_KBBL					0x6F		/* HP keyboard backlight hotkey */
