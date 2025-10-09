@@ -114,7 +114,7 @@
 #include "oem_thermal_sensor_nct.h"
 #include "oem_thermal_sensor_gmt.h"
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-#include "oem_mcu_keyboard.h"
+	#include "oem_mcu_keyboard.h"
 #endif
 #if (SUPPORT_TI_6699x_TFU_APPCONFIG)
 	#include "ti_tfu.h"

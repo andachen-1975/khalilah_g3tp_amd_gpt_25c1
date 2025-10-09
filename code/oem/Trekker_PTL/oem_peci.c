@@ -3194,7 +3194,7 @@ const PECI_CMD_TABLE PECI_TABLE[] =
 //----------------------------------------------------------------------------
 void peci_center(void)
 {
-	UINT8 tempindex;
+	UINT8 tempindex,i;
 	tempindex = peci_ctrl_status.index;
 
 	if (SystemNotS0)
@@ -3220,6 +3220,17 @@ void peci_center(void)
 			u8_OOB_center_fail_index = tempindex;
 			CLEAR_MASK(*PECI_TABLE[tempindex].ConditionVar, PECI_TABLE[tempindex].Conditionflag);
 			PECI_TABLE[tempindex].errorfunc();
+			//u16_service_peci_err_index = u16Debug_Ram_Index;
+			//DisableAllInterrupt();
+			ExRamDebug2(0x11);
+			ExRamDebug2(0x22);
+
+			for (i=0; i<30; i++)
+			{
+				ExRamDebug2(UPSTREAM_DATA[i]);
+			}
+
+			//EnableAllInterrupt();
 			peci_ctrl_status.inusing = 0x00;
 			peci_ctrl_status.timeout = 0x00;
 			tempindex++;
@@ -3318,6 +3329,15 @@ void service_peci(void)
 
 			if (IS_MASK_SET(PECI_CompleteCode,BIT7))
 			{
+				//u16_service_peci_err_index = u16Debug_Ram_Index;
+				ExRamDebug2(0x33);
+				ExRamDebug2(0x44);
+
+				for (i=0; i<30; i++)
+				{
+					ExRamDebug2(UPSTREAM_DATA[i]);
+				}
+
 				u8_OOB_service_fail++;
 				u8_OOB_service_fail_index = tempindex;
 				u8OOB_PECICompletionCodeFail++;

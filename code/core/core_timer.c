@@ -110,9 +110,24 @@ void Init_Timers(void)
  */
 void Delay1MS(DWORD bMS)
 {
+	BYTE need_chk = 0;
+	if((SystemIsS0||SystemIsS5S0)&&(peci_ctrl_status.inusing==0))
+	{
+		need_chk = 1;
+	}
+
 	DisableGlobalInt();
 	InstructionDelayXms(bMS);
+
+	if (need_chk&&IS_MASK_SET(ESOCTRL0,PUT_OOB_STATUS))
+	{
+		if(bMS>u16_Debug_DelayXms)
+			u16_Debug_DelayXms = bMS;
+	}
+
+	
 	EnableGlobalInt();
+
 }
 
 /**
@@ -128,7 +143,18 @@ void Delay1MS(DWORD bMS)
  */
 void DelayXms(DWORD bMS)
 {
+	BYTE need_chk = 0;
+	if((SystemIsS0||SystemIsS5S0)&&(peci_ctrl_status.inusing==0))
+	{
+		need_chk = 1;
+	}
 	InstructionDelayXms(bMS);
+	if (need_chk&&IS_MASK_SET(ESOCTRL0,PUT_OOB_STATUS))
+	{
+		if(bMS>u16_Debug_DelayXms)
+			u16_Debug_DelayXms = bMS;
+	}
+	
 }
 
 /**

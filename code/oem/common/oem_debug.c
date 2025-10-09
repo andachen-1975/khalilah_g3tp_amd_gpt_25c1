@@ -127,3 +127,80 @@ void WakeUpReasonFIFO(UINT8 WakeID)
 
 	WakeUpReason_Array[0] = WakeID;
 }
+
+
+
+void ExRamDebug(unsigned char dbgcode)
+{
+	UINT16 i;
+	exDEBUG_RAM[u16Debug_Ram_Index] = dbgcode;
+	u16Debug_Ram_Index += 1;
+
+	if ((u16Debug_Ram_Index%64)==0)
+	{
+		if (u16Debug_Ram_Index >= (exDebugRange-1))
+		{
+			u16Debug_Ram_Index = 0;
+		}
+
+		for (i = u16Debug_Ram_Index; i < u16Debug_Ram_Index+64; i++)
+		{
+			exDEBUG_RAM[i] = 0x00;
+		}
+	}
+}
+
+void ExRamDebugLine()
+{
+	UINT16 i;
+	u16Debug_Ram_Index = (u16Debug_Ram_Index+7)&0xFFF8;
+
+	if ((u16Debug_Ram_Index%64)==0)
+	{
+		if (u16Debug_Ram_Index >= (exDebugRange-1))
+		{
+			u16Debug_Ram_Index = 0;
+		}
+
+		for (i = u16Debug_Ram_Index; i < u16Debug_Ram_Index+64; i++)
+		{
+			exDEBUG_RAM[i] = 0x00;
+		}
+	}
+}
+void ExRamDebugClear()
+{
+	UINT16 i;
+	//if (u16Debug_Ram_Index >= (exDebugRange-1))
+	//{
+	u16Debug_Ram_Index = 0;
+
+	for (i = 0x00; i < exDebugRange; i++)
+	{
+		exDEBUG_RAM[i] = 0x00;
+	}
+
+	//}
+}
+
+
+void ExRamDebug2(unsigned char dbgcode)
+{
+	UINT16 i;
+	exDEBUG_RAM2[u16Debug_Ram_Index2] = dbgcode;
+	u16Debug_Ram_Index2 += 1;
+
+	if ((u16Debug_Ram_Index2%64)==0)
+	{
+		if (u16Debug_Ram_Index2 >= (exDebugRange2-1))
+		{
+			u16Debug_Ram_Index2 = 0;
+		}
+
+		for (i = u16Debug_Ram_Index2; i < u16Debug_Ram_Index2+64; i++)
+		{
+			exDEBUG_RAM2[i] = 0x00;
+		}
+	}
+}
+

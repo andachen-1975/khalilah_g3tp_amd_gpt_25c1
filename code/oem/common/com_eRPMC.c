@@ -299,6 +299,10 @@ BYTE eRPMC_RequestCounter(BYTE CounterAddr)
 	// In response to this command, the device reads the monotonic counter addressed
 	// by counter address
 	Read_Counter(CounterAddr, counter);
+	ExRamDebug(counter[0]);
+	ExRamDebug(counter[1]);
+	ExRamDebug(counter[2]);
+	ExRamDebug(counter[3]);
 	// It calculates HMAC-SHA-256 signatures the second time, based on following
 	// parameters
 	// It loads the outgoing response buffer[383:0] with the resulting signature
@@ -345,12 +349,15 @@ BYTE eRPMC_ReadParameters(void)
 void Process_eRPMC_OOB_Command(void)
 {
 	eRPMC_OpCode = eRPMC_In_Message[0];
+	ExRamDebug(eRPMC_OpCode);
 
 	// eRPMC OP1 CMD
 	if (eRPMC_OpCode == 0x9B)
 	{
 		eRPMC_CmdType = eRPMC_In_Message[1];
 		eRPMC_CounterAddr = eRPMC_In_Message[2];
+		ExRamDebug(eRPMC_CmdType);
+		ExRamDebug(eRPMC_CounterAddr);
 
 		switch (eRPMC_CmdType)
 		{
@@ -402,6 +409,8 @@ void Process_eRPMC_OOB_Command(void)
 		eRPMC_RamDebug(0x60);
 		eRPMC_ExtendedStatus = eRPMC_Fatal_Error;
 	}
+
+	ExRamDebug(eRPMC_ExtendedStatus);
 }
 
 /**
