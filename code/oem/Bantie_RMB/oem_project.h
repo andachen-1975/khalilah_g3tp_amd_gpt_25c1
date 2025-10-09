@@ -632,7 +632,7 @@
 	#define PD_MUX_ERROR_HANDLING 		FALSE
 
 #elif (TYPEC_PD_TYPE & RTK_PD)
-	#define TYPEC_PD_POWER_LIMIT		TRUE		// True : support limit  PD port loading
+	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
 	#define TYPEC_PD_SLEEP_MODE			FALSE		// True : support PD Sleep mode
 	#define TYPEC_PD_ROMLESS			FALSE   	// True : Support PD flash-less process.
 	#define SUPPORT_PD_HEADER			FALSE
