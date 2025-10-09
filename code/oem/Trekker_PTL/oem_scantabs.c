@@ -1821,7 +1821,7 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 			SET_MASK(u8SYS_MISC1, action_key_en);
 		}
 
-		ECQEvent(Q_HP_HUB, SCIMODE_NORMAL);
+		ECQEvent(Q_FN_SHIFT, SCIMODE_NORMAL);
 	}
 }
 
