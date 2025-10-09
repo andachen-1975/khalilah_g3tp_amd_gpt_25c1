@@ -832,6 +832,7 @@ void WmiChargeMode(void)		// [CHECKED]
 
 	case WMI_ChargeIdle:
 		DoWmiChargeIdle();
+		break;
 
 	case WMI_ShipModeCmd:
 #ifdef HP_BAT_SHIP_MODE
