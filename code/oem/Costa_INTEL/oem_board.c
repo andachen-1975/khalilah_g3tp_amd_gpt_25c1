@@ -233,10 +233,6 @@ UINT16 SetupHwVcLimit(void)
 
 	case ARL_U_15W_TI_UMA:
 	case ARL_U_15W_RTK_UMA:
-	case ARL_U_35W_TI_UMA:
-	case ARL_U_35W_RTK_UMA:
-	case ARL_U_45W_TI_UMA:
-	case ARL_U_45W_RTK_UMA:
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
 			/* define 85C to assert alarm (3% thermistor) */
@@ -373,6 +369,8 @@ void HookPlatformOCPLimit(void)
 	case TWL_N_9W_RTK_UMA:
 	case TWL_N_15W_TI_UMA:
 	case TWL_N_15W_RTK_UMA:
+	case ARL_U_15W_TI_UMA:
+	case ARL_U_15W_RTK_UMA:
 		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			if (u8BAT1_Cell == 3)
