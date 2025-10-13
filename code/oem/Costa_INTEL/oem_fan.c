@@ -228,6 +228,49 @@ const thermal ThermalTable1_TWL_15W_17Inch[] =
 };
 #endif
 
+#if (PROJECT_PLATFORM == OB3_ARL)
+//===========================================================================
+//              Fan table 1
+//===========================================================================
+/*
+ * ARL-H 15W 16"
+ */
+const thermal ThermalTable1_ARL_15W_16Inch[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,   0,   0,  41,   0,  24,  00  }, // Level 0
+	{   0,  99,   0,   0,  43,  38,  24,  00  }, // Level 1
+	{   0,  99,   0,   0,  45,  40,  26,  00  }, // Level 2
+	{  	0,  99,   0,   0,  47,  42,  29,  00  }, // Level 3
+	{  66,  51,   0,   0,  50,  44,  31,  00  }, // Level 4
+	{  71,  61,   0,   0,  53,  47,  33,  00  }, // Level 5
+	{  80,  66,   0,   0,  60,  50,  37,  00  }, // Level 6
+	{ 127,  74,   0,   0, 127,  57,  43,  00  }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 11
+};
+/*
+ * ARL-H 15W 17"
+ */
+const thermal ThermalTable1_ARL_15W_17Inch[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,   0,   0,  41,   0,  23,  00  }, // Level 0
+	{   0,  99,   0,   0,  43,  38,  25,  00  }, // Level 1
+	{   0,  99,   0,   0,  45,  40,  27,  00  }, // Level 2
+	{  	0,  99,   0,   0,  47,  42,  30,  00  }, // Level 3
+	{  66,  51,   0,   0,  50,  44,  33,  00  }, // Level 4
+	{  71,  61,   0,   0,  53,  47,  36,  00  }, // Level 5
+	{  80,  66,   0,   0,  60,  50,  40,  00  }, // Level 6
+	{ 127,  74,   0,   0, 127,  57,  43,  00  }, // Level 7
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 9
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 10
+	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 11
+};
+#endif
 //===========================================================================
 //              Fan table 1
 //===========================================================================
@@ -1666,6 +1709,172 @@ void InitThermalTable1(void)
 
 					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_TWL_15W_16Inch[index].CFan1_Tar_RPM;
 					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_TWL_15W_16Inch[index].CFan2_Tar_RPM;
+					index++;
+				}
+			}
+		}
+
+		break;
+#endif
+#if (PROJECT_PLATFORM == OB3_ARL)
+
+	case ARL_H_15W_TI_UMA:
+	case ARL_H_15W_RTK_UMA:
+	default:
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			u8Fan1_ExcepLv = 0;
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_PTL_15W_17Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_PTL_15W_17Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
+			/* if DIS sku!!
+			* N17 did NOT service D-Notify
+			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_PTL_15W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_17Inch;
+			u8Thm_Dx_Threshold_H = 0;
+			u8Thm_Dx_Threshold_L = 0;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_PTL_15W_17Inch;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_PTL_15W_17Inch;
+			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_PTL_15W_17Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_17Inch;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_17Inch;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch;
+			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
+#if (HP_GAMING_MODEL)
+
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			{
+				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed[index].CFan2_Tar_RPM;
+					index++;
+				}
+
+				u8Fan1_Level = 1;
+				u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan1_Tar_RPM;
+				u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan2_Tar_RPM;
+			}
+			else
+#endif
+			{
+				while (index<(sizeof(ThermalTable1_PTL_15W_17Inch)/sizeof(thermal)))
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_PTL_15W_17Inch[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_17Inch[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_17Inch[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_PTL_15W_17Inch[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_PTL_15W_17Inch[index].CFan2_Tar_RPM;
+					index++;
+				}
+			}
+		}
+		else
+		{
+			u8Fan1_ExcepLv = 0;
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_PTL_15W_16Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_PTL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
+			/* if DIS sku!!
+			* N17 did NOT service D-Notify
+			*/
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_PTL_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_16Inch;
+			u8Thm_Dx_Threshold_H = 0;
+			u8Thm_Dx_Threshold_L = 0;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_PTL_15W_16Inch;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_PTL_15W_16Inch;
+			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_PTL_15W_16Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_16Inch;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch;
+			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
+#if (HP_GAMING_MODEL)
+
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
+					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			{
+				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_FullSpeed[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_FullSpeed[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_FullSpeed[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_FullSpeed[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_FullSpeed[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_FullSpeed[index].CFan2_Tar_RPM;
+					index++;
+				}
+
+				u8Fan1_Level = 1;
+				u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan1_Tar_RPM;
+				u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[u8Fan1_Level].Fan2_Tar_RPM;
+			}
+			else
+#endif
+			{
+				while (index<(sizeof(ThermalTable1_PTL_15W_16Inch)/sizeof(thermal)))
+				{
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_PTL_15W_16Inch[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_Off;
+#if (IR_SENSOR_SUPPORT)
+
+					if (u8Thermal_Id == Use_IR_Sensor)
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_16Inch[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_IR_Off;
+					}
+					else
+#endif
+					{
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_16Inch[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_NTC_Off;
+					}
+
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_PTL_15W_16Inch[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_PTL_15W_16Inch[index].CFan2_Tar_RPM;
 					index++;
 				}
 			}

@@ -43,7 +43,7 @@ const sBoardID Board_ID_TBL[]=
 	/**/{	RPL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_45W,		UMA,		TI_PD	},	/* Level 8, Range: 0.8232V ~ 0.4951V */
 	/**/{	RPL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	System_45W,		UMA,		TI_PD	},	/* Level 9, Range: 0.4922V ~ 0V */
 };
-#else //(PROJECT_PLATFORM == OB3_TWL)
+#elif (PROJECT_PLATFORM == OB3_TWL)
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
@@ -56,6 +56,20 @@ const sBoardID Board_ID_TBL[]=
 	/**/{	TWL_N_9W_TI_UMA,	SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	System_45W,		UMA,		TI_PD	},	/* Level 7, Range: 1.1543V ~ 0.8262V */
 	/**/{	TWL_N_9W_TI_UMA,	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_45W,		UMA,		TI_PD	},	/* Level 8, Range: 0.8232V ~ 0.4951V */
 	/**/{	TWL_N_9W_TI_UMA,	SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	System_45W,		UMA,		TI_PD	},	/* Level 9, Range: 0.4922V ~ 0V */
+};
+#else //(PROJECT_PLATFORM == OB3_ARL)
+const sBoardID Board_ID_TBL[]=
+{
+	/*  Lv,                 lo_limit,            		Hi_limit,                   u8Adapter_Id,   u8GPU_ID,	PD_ID */
+	{	ARL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	System_65W,		UMA,		TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	ARL_U_15W_RTK_UMA,	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	System_65W,		UMA,		RTK_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	ARL_U_35W_TI_UMA,	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	System_100W,	UMA,		TI_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	ARL_U_35W_RTK_UMA,	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	System_100W,	UMA,		RTK_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	ARL_U_45W_TI_UMA,	SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	System_100W,	UMA,		TI_PD	},	/* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	ARL_U_45W_RTK_UMA,	SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	System_100W,	UMA,		RTK_PD	},	/* Level 6, Range: 1.4824V ~ 1.1572V */
+	/**/{	ARL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	System_65W,		UMA,		TI_PD	},	/* Level 7, Range: 1.1543V ~ 0.8262V */
+	/**/{	ARL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	System_65W,		UMA,		TI_PD	},	/* Level 8, Range: 0.8232V ~ 0.4951V */
+	/**/{	ARL_U_15W_TI_UMA,	SELECT_BOARD_ID_LEVEL9_L,	SELECT_BOARD_ID_LEVEL9_H,	System_65W,		UMA,		TI_PD	},	/* Level 9, Range: 0.4922V ~ 0V */
 };
 #endif
 /*
@@ -209,6 +223,27 @@ UINT16 SetupHwVcLimit(void)
 		else
 		{
 			/* 16" LCD */
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
+		}
+
+		break;
+#endif
+#if (PROJECT_PLATFORM == OB3_ARL)
+
+	case ARL_U_15W_TI_UMA:
+	case ARL_U_15W_RTK_UMA:
+	case ARL_U_35W_TI_UMA:
+	case ARL_U_35W_RTK_UMA:
+	case ARL_U_45W_TI_UMA:
+	case ARL_U_45W_RTK_UMA:
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
+		{
+			/* define 85C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x013C;
+		}
+		else
+		{
 			/* define 85C to assert alarm (3% thermistor) */
 			u16hw_vc_limit = 0x013C;
 		}

@@ -98,7 +98,7 @@
 
 	#if (ESPI_INTERFACE_SUPPORT)
 		// In eSPI mode the LPCRST pin is support 1.8v only
-		#if (PROJECT_PLATFORM == OB3_PTL)
+		#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL )
 			#define GCR19_INIT          (0x00|GPD0VS|GPD1VS|GPD2VS)
 		#else
 			#define GCR19_INIT          (0x00|GPD2VS)
@@ -171,7 +171,7 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == OB3_PTL)
+	#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 		#define GPBVSR_INIT				(0x00|GPB2VS)
 	#else
 		#define GPBVSR_INIT				0x00
@@ -227,7 +227,7 @@
 	* BIT1     - GPF1 Input Voltage Selection
 	* BIT0     - GPF0 Input Voltage Selection
 	*/
-	#if (PROJECT_PLATFORM == OB3_PTL)
+	#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 		#define GPFVSR_INIT				(0x00|GPF0VS)
 	#else
 		#define GPFVSR_INIT				0x00
@@ -257,7 +257,7 @@
 	* BIT1     - Reserved
 	* BIT0     - Reserved
 	*/
-	#if (PROJECT_PLATFORM == OB3_PTL)
+	#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 		#define GPHVSR_INIT				(0x00|GPH6VS|GPH5VS)
 	#else
 		#define GPHVSR_INIT				0x00
@@ -389,7 +389,7 @@
 #define PORTD_INIT      0x80            /* PORT DATA 			*/
 #define GPOTD_INIT		0x02            /* PORT GPO TYPE 		*/
 
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define PORTD0_CTRL     INPUT           /* SUSC#/SLP_S4# (1.8V INPUT)	*/
 	#define PORTD1_CTRL     INPUT           /* DNBSWON# (1.8V/OD) 	*/
 #else
@@ -447,7 +447,7 @@
 #define PORTF_INIT      0x00            /* PORT DATA			*/
 #define GPOTF_INIT		0x00            /* PORT GPO TYPE		*/
 
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define PORTF0_CTRL     INPUT           /* SUSB#/SLP_S3# (1.8V INPUT)	*/
 #else
 	#define PORTF0_CTRL     INPUT           /* SUSB#/SLP_S3# (3.3V INPUT)	*/
@@ -509,7 +509,7 @@
 #define PORTH1_CTRL     ALT             /* MBCLK3  (For PD)		*/
 #define PORTH2_CTRL     ALT             /* MBDATA3 (For PD)		*/
 #define PORTH3_CTRL     INPUT           /* H_CATERR#_EC			*/
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define PORTH4_CTRL     INPUT			/* N.C.				*/
 	#define PORTH5_CTRL     INPUT           /* PCI_SERR# (1.8V/OD)		*/
 	#define PORTH6_CTRL     OUTPUT          /* AC_PRESENT_EC (1.8V/OD)	*/
@@ -753,7 +753,7 @@
 #define HDMI_PWR_ON()           /* HDMI_PWR HI	*/
 #define HDMI_PWR_OFF()          /* HDMI_PWR LO	*/
 
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define DPWROK_EC_ON()		/**/
 	#define DPWROK_EC_OFF()		/**/
 
@@ -810,7 +810,7 @@
 	#define GPU_PROCHOT_OFF()   /* DGPU_PROCHOT_EC# HI	*/
 #endif
 
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define GPU_FW_ON()			SET_MASK(GPDRF,BIT(5))      /* GPU_FW_ON HI	*/
 	#define GPU_FW_OFF()		CLEAR_MASK(GPDRF,BIT(5))    /* GPU_FW_ON LO	*/
 #else
@@ -1151,7 +1151,7 @@
 //------------------------
 // For Deep S4, S5 (DSY)
 //------------------------
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define Read_SLP_SUS()      0
 #else
 	#define Read_SLP_SUS()  0
