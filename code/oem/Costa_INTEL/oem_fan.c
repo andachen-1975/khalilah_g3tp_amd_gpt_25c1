@@ -1718,8 +1718,8 @@ void InitThermalTable1(void)
 #endif
 #if (PROJECT_PLATFORM == OB3_ARL)
 
-	case ARL_H_15W_TI_UMA:
-	case ARL_H_15W_RTK_UMA:
+	case ARL_U_15W_TI_UMA:
+	case ARL_U_15W_RTK_UMA:
 	default:
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
@@ -1776,26 +1776,26 @@ void InitThermalTable1(void)
 			else
 #endif
 			{
-				while (index<(sizeof(ThermalTable1_PTL_15W_17Inch)/sizeof(thermal)))
+				while (index<(sizeof(ThermalTable1_ARL_15W_17Inch)/sizeof(thermal)))
 				{
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_PTL_15W_17Inch[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_Off;
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_15W_17Inch[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_15W_17Inch[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 					if (u8Thermal_Id == Use_IR_Sensor)
 					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_17Inch[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_IR_Off;
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_15W_17Inch[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_15W_17Inch[index].CFan_IR_Off;
 					}
 					else
 #endif
 					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_17Inch[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_17Inch[index].CFan_NTC_Off;
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_15W_17Inch[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_15W_17Inch[index].CFan_NTC_Off;
 					}
 
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_PTL_15W_17Inch[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_PTL_15W_17Inch[index].CFan2_Tar_RPM;
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_15W_17Inch[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_15W_17Inch[index].CFan2_Tar_RPM;
 					index++;
 				}
 			}
@@ -1855,26 +1855,26 @@ void InitThermalTable1(void)
 			else
 #endif
 			{
-				while (index<(sizeof(ThermalTable1_PTL_15W_16Inch)/sizeof(thermal)))
+				while (index<(sizeof(ThermalTable1_ARL_15W_16Inch)/sizeof(thermal)))
 				{
-					*asthermalVarsTable01[index].Fan_On=ThermalTable1_PTL_15W_16Inch[index].CFan_On;
-					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_Off;
+					*asthermalVarsTable01[index].Fan_On=ThermalTable1_ARL_15W_16Inch[index].CFan_On;
+					*asthermalVarsTable01[index].Fan_Off=ThermalTable1_ARL_15W_16Inch[index].CFan_Off;
 #if (IR_SENSOR_SUPPORT)
 
 					if (u8Thermal_Id == Use_IR_Sensor)
 					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_16Inch[index].CFan_IR_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_IR_Off;
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_15W_16Inch[index].CFan_IR_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_15W_16Inch[index].CFan_IR_Off;
 					}
 					else
 #endif
 					{
-						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_PTL_15W_16Inch[index].CFan_NTC_On;
-						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_PTL_15W_16Inch[index].CFan_NTC_Off;
+						*asthermalVarsTable01[index].Fan_Snsr_On=ThermalTable1_ARL_15W_16Inch[index].CFan_NTC_On;
+						*asthermalVarsTable01[index].Fan_Snsr_Off=ThermalTable1_ARL_15W_16Inch[index].CFan_NTC_Off;
 					}
 
-					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_PTL_15W_16Inch[index].CFan1_Tar_RPM;
-					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_PTL_15W_16Inch[index].CFan2_Tar_RPM;
+					*asthermalVarsTable01[index].Fan1_Tar_RPM=ThermalTable1_ARL_15W_16Inch[index].CFan1_Tar_RPM;
+					*asthermalVarsTable01[index].Fan2_Tar_RPM=ThermalTable1_ARL_15W_16Inch[index].CFan2_Tar_RPM;
 					index++;
 				}
 			}
