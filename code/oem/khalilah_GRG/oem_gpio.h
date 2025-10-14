@@ -530,7 +530,7 @@
 #define PORTI2_CTRL     ALT         /* ADAPTER_SEL_EC	*/
 #define PORTI3_CTRL     ALT         /* BAT_I		*/
 #define PORTI4_CTRL     ALT         /* THERMISTOR_Ambient   (ADC4)	*/
-#define PORTI5_CTRL     OUTPUT         /* EC_BKOFF 	*/
+#define PORTI5_CTRL     INPUT         /* EC_BKOFF 	*/
 #define PORTI6_CTRL     ALT         /* THERMISTOR_SHDN      (ADC6)	*/
 #define PORTI7_CTRL     ALT         /* SYS_I		*/
 
@@ -545,13 +545,13 @@
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
  * GPJ4(TP_DISABLE#)	GPO			0			1			1
- * GPJ5(EMU_LID)		GPO			0			1			1
+ * GPJ5(EMU_LID)		GPO			0			0			0
  * GPJ6(FAN2_TACH)		ALT			0			0			0
  * GPJ7(USBPW_ON)		GPO			0			0			0
  */
 
-#define PORTJ_INIT      0x20        /* PORT Data		*/
-#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
+#define PORTJ_INIT      0x10        /* PORT Data		*/
+#define GPOTJ_INIT      0x10        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
 #define PORTJ1_CTRL 	INPUT    	/* TP_INTH#_EC			*/
