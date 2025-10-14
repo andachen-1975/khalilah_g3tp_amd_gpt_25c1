@@ -38,8 +38,6 @@
 #define K_FAN2_BIOS_FLASH_SPEED		44
 #define K_FAN1_OVERRIDE_SPEED		48
 #define K_FAN2_OVERRIDE_SPEED		51
-#define T_FAN_OVERRIDE_ON_TEMP		88
-#define T_FAN_OVERRIDE_OFF_TEMP		83
 
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};

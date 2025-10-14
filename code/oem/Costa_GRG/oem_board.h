@@ -101,6 +101,12 @@ typedef enum
 #define TM5_PROCHOT_OFF_45W				56
 
 /*
+ * TM6 Fan Override
+ */
+#define T_FAN_OVERRIDE_ON_TEMP		73
+#define T_FAN_OVERRIDE_OFF_TEMP		68
+
+/*
  * EC Shutdown : Local Temperature over limit and timeout in Lid Close
  */
 #define TLOCAL_LID_CLOSE_SHUTDOWN       			99
