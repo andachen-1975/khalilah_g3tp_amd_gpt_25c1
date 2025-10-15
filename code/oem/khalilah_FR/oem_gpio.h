@@ -550,7 +550,7 @@
  */
 
 #define PORTJ_INIT      0x20        /* PORT Data		*/
-#define GPOTJ_INIT      0x22        /* PORT GPO TYPE	*/
+#define GPOTJ_INIT      0x20        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
 #define PORTJ1_CTRL		INPUT    	/* TP_INTH#_EC  */
