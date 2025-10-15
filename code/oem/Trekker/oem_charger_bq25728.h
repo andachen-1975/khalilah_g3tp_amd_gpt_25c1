@@ -243,7 +243,11 @@
 /*
 * BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)
 */
-#define BQ25728_0x34_Setting_AC			0x3EBF
+#if ((PROJECT_PLATFORM==ENVY_ARL_UMA_14) || (PROJECT_PLATFORM==ENVY_RPL_14))
+	#define BQ25728_0x34_Setting_AC			BQ25728_0x34_Setting_AC_2S
+#else
+	#define BQ25728_0x34_Setting_AC			0x3EBF
+#endif
 #define BQ25728_0x34_Setting_DC			0x3EBB
 #define BQ25728_0x34_Setting_DC_4S		0x3EBB
 #define BQ25728_0x34_Setting_DC_3S		0x4EBB
@@ -251,10 +255,14 @@
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
 #define BQ25728_0x34_Setting_AC_2S		0x3ABF
-#define BQ25728_0x34_Setting_DC_2S		0x52BB
-#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
 
-
+#if (PROJECT_PLATFORM == ENVY_RPL_14)
+	#define BQ25728_0x34_Setting_DC_2S		0x3ABB
+	#define BQ25728_0x34_Setting_AC_DC_2S	0x3ABB
+#else
+	#define BQ25728_0x34_Setting_DC_2S		0x52BB
+	#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
+#endif
 
 /*
 * 0x47 AC Prochot# ISL9238C

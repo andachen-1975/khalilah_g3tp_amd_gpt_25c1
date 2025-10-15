@@ -44,7 +44,9 @@ extern UINT8 PECI_Dynamic_Temp(void);
 #ifdef SUP_PROT_NVDC
 	extern void Protect_NVDC_Detect(void);
 #endif
-
+#ifdef SUP_Reload_PLx_Delay_AC
+	void Reload_PLx_Delay_AC(void);
+#endif
 
 
 #endif

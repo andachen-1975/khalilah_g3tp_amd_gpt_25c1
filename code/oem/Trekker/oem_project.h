@@ -24,7 +24,7 @@
 #define ENVY_ARL_UMA_14				4	// G7KA
 #define ENVY_RPL_14					5	// G7K
 
-#define Platform_Sel				4
+#define Platform_Sel				5
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_ARL_DIS
@@ -148,6 +148,11 @@
 #endif // (PROJECT_PLATFORM
 
 
+//------ for Delay reload PLx setting when AC mode --------------
+#if (PROJECT_PLATFORM == ENVY_RPL_14)
+	#define SUP_Reload_PLx_Delay_AC
+	#define SUP_Low_Power_OCP
+#endif
 
 /****************************************************************************
  *

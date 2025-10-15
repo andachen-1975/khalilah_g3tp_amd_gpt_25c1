@@ -288,6 +288,22 @@ const UINT8 DPL4_45WCPU_AC_TABLE[] =
 	140, 140, 113,  75,  56,  38,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
 };
 
+//---------------- ROSC < 30% Start-----------------------------------------------------------------------
+const UINT8 DPL2_45WCPU_AC_30_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	80,  80,  60,  50,  38,  25,  10,  10,  		//write to CPU DPL2 u32Adp_Watt (DPL W)
+};
+
+const UINT8 DPL4_45WCPU_AC_30_TABLE[] =
+{
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	110, 110, 90,  75,  56,  38,  10,  10,  		//write to CPU DPL4 u32Adp_Watt (DPL W)
+};
+//---------------- ROSC < 30% End-----------------------------------------------------------------------
+
 const UINT8 DPL1_45WCPU_DC_TABLE[] =
 {
 	//step  00   01   02   03   04   05   06   07
@@ -509,15 +525,27 @@ void TDP_DefaultSetting(void)
 			switch (u8Board_Id)
 			{
 			default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
-#else
-				PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
+					PowerLimit2Max = (DPL2_45WCPU_AC_30_TABLE[0] * 8);
+					PowerLimit4Max = (DPL4_45WCPU_AC_30_TABLE[0] * 8);
+				}
+				else
 #endif
+				{
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+					PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
+					PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
+					PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
+#else
+					PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[0] * 8);
+					PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[0] * 8);
+					PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[0] * 8);
+#endif
+				}
+
 				break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
@@ -623,15 +651,27 @@ void Set_PLx_OCP_Buff(void)
 			switch (u8Board_Id)
 			{
 			default:
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
-#else
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_30_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_30_TABLE[u8DPLX] * 8);
+				}
+				else
 #endif
+				{
+#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+#else
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_45WCPU_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_45WCPU_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_45WCPU_AC_TABLE[u8DPLX] * 8);
+#endif
+				}
+
 				break;
 #if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
 
@@ -712,28 +752,33 @@ void SetCPUPLxSetting(void)
 					//&& IS_MASK_SET(BatOCPStep, AcBatOCPStep))
 			   )
 			{
-#ifdef Sup_Low_power_OCP
-				PowerLimit1TDP = (DPL1_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_15WCPU_ACDC_10P_TABLE[u8DPLX_MIN] * 8);
-#else
-#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+#ifdef SUP_Low_Power_OCP
 
-				if (u8Board_Id == ARL_U_UMA)
-				{
-					PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-					PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-					PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-				}
-				else
-#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
 				{
 					PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-					PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
-					PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_45WCPU_AC_30_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_45WCPU_AC_30_TABLE[u8DPLX_MIN] * 8);
 				}
-
+				else
 #endif
+				{
+#if (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+
+					if (u8Board_Id == ARL_U_UMA)
+					{
+						PowerLimit1TDP = (DPL1_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+						PowerLimit2Max = (DPL2_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+						PowerLimit4Max = (DPL4_15WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+					}
+					else
+#endif // (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
+					{
+						PowerLimit1TDP = (DPL1_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+						PowerLimit2Max = (DPL2_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+						PowerLimit4Max = (DPL4_45WCPU_AC_TABLE[u8DPLX_MIN] * 8);
+					}
+				}
 			}
 			else
 			{
@@ -890,6 +935,14 @@ void SetupGPUDxState(void)
 
 void IntelSetSystemPowerState(UINT8 table_id)
 {
+#ifdef SUP_Reload_PLx_Delay_AC
+
+	if (DPLx_AC_Delay_Cnt != 0)
+	{
+		return;
+	}
+
+#endif //SUP_Reload_PLx_Delay_AC
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	u8PState_Table_Id = table_id;
 
@@ -972,12 +1025,27 @@ void IntelSetSystemPowerState(UINT8 table_id)
 		}
 	}
 
-	//RamDebug(0xFA);
-	//RamDebug(u8PState_Table_Id);
+	RamDebug(0xFA);
+	RamDebug(u8PState_Table_Id);
 	//RamDebug(u8DPLX_MIN);
 	SetCPUPLxSetting();
 #endif
 }
+
+#ifdef SUP_Reload_PLx_Delay_AC
+void Reload_PLx_Delay_AC(void)
+{
+	if (DPLx_AC_Delay_Cnt != 0)
+	{
+		DPLx_AC_Delay_Cnt--;
+
+		if (DPLx_AC_Delay_Cnt == 0)
+		{
+			IntelSetSystemPowerState(PState_ACIn_Delay);
+		}
+	}
+}
+#endif //SUP_Reload_PLx_Delay_AC
 
 #endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
 
