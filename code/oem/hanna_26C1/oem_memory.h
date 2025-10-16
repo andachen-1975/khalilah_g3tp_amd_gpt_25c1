@@ -102,9 +102,11 @@
 #define OEMRAM25			    	EC_RAMBase+0x2500	// EC_RAMBase+0x2500
 #define OEMRAM26			    	EC_RAMBase+0x2600	// EC_RAMBase+0x2600
 #define OEMRAM27			    	EC_RAMBase+0x2700	// EC_RAMBase+0x2700
+#define OEMRAM5C			    	EC_RAMBase+0x5C00	// EC_RAMBase+0x5C00
 
 #define OEMRAM60					EC_RAMBase+0x6000	// EC_RAMBase+0x6000
 #define OEMRAM64					EC_RAMBase+0x6400	// EC_RAMBase+0x6400
+#define OEMRAM65					EC_RAMBase+0x6500	// EC_RAMBase+0x6400
 /* ### Define CPU Type ###
  * Supported CPU type for Fan/OCP/cTDP control, etc.
  */
@@ -4984,10 +4986,14 @@ typedef struct _ESPI_OOB
 #define eSPI_PUT_OOB_Cycle_IN 		ECMEM_U8(OEMRAM25+0xE1)	//eSPI_PUT_OOB_Cycle_IN
 #define eSPI_PUT_OOB_Length_1 		ECMEM_U8(OEMRAM25+0xE2)	//eSPI_PUT_OOB_Length_1
 #define eSPI_PUT_OOB_Length_2 		ECMEM_U8(OEMRAM25+0xE3)	//eSPI_PUT_OOB_Length_2
+#define u16Debug_Ram_Index2			ECMEM_U16(OEMRAM25+0xF4)
 
 #define Pre_Upstream_Failed			ECMEM_U8(OEMRAM25+0xE8)
 #define Pre_Upstream_Timeout		ECMEM_U8(OEMRAM25+0xE9)
 #define xOOB_FailedCounter4			ECMEM_U8(OEMRAM25+0xEA)
+#define u16_Debug_DelayXms			ECMEM_U16(OEMRAM25+0xFA)
+#define u16_service_peci_err_index	ECMEM_U16(OEMRAM25+0xFC)
+#define u16Debug_Ram_Index			ECMEM_U16(OEMRAM25+0xFE)
 /* Free 0x25EB ~ 0x25FF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
@@ -5033,6 +5039,15 @@ typedef struct _ERPMC_Data
 
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 5C (0008:5C00 ~ 0008:5FFF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+
+#define exDebugRange2		(768)
+#define exDEBUG_RAM2 				ECMEM_PU8(OEMRAM5C+0x00)
+
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //  OEM RAM 60 (0008:6000 ~ 0008:63FF)
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //*****************************************************************************
@@ -5058,6 +5073,8 @@ typedef struct _SHA
 #define uSHA						(*((U_SHA *)(OEMRAM64+0x00)))
 #define SHA_BUFFER					uSHA.u8Data_Buf
 #endif
+#define exDebugRange		(2048+768)
+#define exDEBUG_RAM 				ECMEM_PU8(OEMRAM65+0x00)
 
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 #endif  //OEM_MEMORY_H

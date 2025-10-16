@@ -1458,7 +1458,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 
 	if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
 	{
-		if (IS_MASK_SET(TBT_UpdateStart,TBT_UpdateStart))
+		if (IS_MASK_SET(RetimerFWUpdateStatus,TBT_UpdateStart))
 		{
 #if (RTK_PD_Port1_TBT==TRUE)
 			SET_MASK(asPDDataS[PD_Port1].FlowVar[2],rtSet_Retimer_FW_mode);
@@ -2426,6 +2426,7 @@ void Hook_AA_MsUuidF34(void)
 
 		u16PanelOff_LEDOff_Time = 200;
 		TS_EN_ON();
+		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 #endif /*HP_CONNECTEDSTANDBY*/
 #endif
 
@@ -3280,6 +3281,14 @@ void Hook_EC_OGHFullFanMode(void)
 		}
 
 	}
+#endif
+#ifdef SUPPORT_FAN_CLEAN
+
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN) && IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT))
+	{
+		u8FanReverseCounter = 30;
+	}
+
 #endif
 }
 
