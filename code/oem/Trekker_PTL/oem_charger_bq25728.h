@@ -82,6 +82,10 @@
 #define SCSTEP_FAIL                 0x05
 #define SCSTEP_IDLE				    0x06
 
+/*
+* BQ25728 REG 0x3D Input Voltage
+*/
+#define Bq25728_InputVolt_Default	0x02C0
 
 /*
 * BQ25728 REG 0x3E Minimum System Voltage
@@ -90,6 +94,7 @@
 #define BQ25728_0x3E_Setting_4S1P	0x7B00
 #define BQ25728_0x3E_Setting_3S2P	0x5C00
 #define BQ25728_0x3E_Setting_2S2P	0x3C00
+#define BQ25728_0x3E_Setting_2S2P_AC_only 0x4200
 #define REG3E_MSV_MASK				0x3F00
 
 #define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P
@@ -221,9 +226,9 @@
 #define BQ25728_0x34_Setting_AC_DC_4S	0x3EBB
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
-#define BQ25728_0x34_Setting_AC_2S		0x3ABF
-#define BQ25728_0x34_Setting_DC_2S		0x52BB
-#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
+#define BQ25728_0x34_Setting_AC_2S		0x3A3E
+#define BQ25728_0x34_Setting_DC_2S		0x3A3A
+#define BQ25728_0x34_Setting_AC_DC_2S	0x3A3A
 
 /*
 * 0x47 AC Prochot# ISL9238C
@@ -339,7 +344,7 @@
 #endif
 
 #if (BAT_CHARGER_SUPPORT)
-	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
+	#define SMBUS_CHG_TABLE_SIZE 		30		/* Manual setting*/
 #endif
 
 typedef struct BQ25728_InCurr_
