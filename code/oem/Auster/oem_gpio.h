@@ -367,7 +367,7 @@
  * GPD1(DNBSWON#)		GPO			0			1			1
  * GPD2(ESPI_RESET#)	GPI			0			0			0
  * GPD3(SIO_EXT_SCI#)	GPO			0			0			0
- * GPD4(RSVD)			GPI			0			0			0
+ * GPD4(MAINON)			GPI			0			0			0
  * GPD5(CAPSLED_EC)		GPO			0			0			0
  * GPD6(FAN1_TACH)		ALT			0			0			0
  * GPD7(THRM_ALERT_HW#)	ALT			0			0			0
@@ -381,7 +381,7 @@
 
 #define PORTD2_CTRL     INPUT           /* ESPI_RESET# (It is necessary to check GCR_Init set to GPD2 if LPC is supported) */
 #define PORTD3_CTRL     OUTPUT          /* SIO_EXT_SCI#			*/
-#define PORTD4_CTRL     INPUT           /* RSVD			*/
+#define PORTD4_CTRL     OUTPUT          /* MAINON			*/
 #define PORTD5_CTRL     OUTPUT          /* CAPSLED_EC			*/
 #define PORTD6_CTRL     ALT             /* FAN1_TACH			*/
 #define PORTD7_CTRL     OUTPUT          /* THRM_ALERT_HW#1 (Ref. Init_HW_VC())	*/
@@ -603,8 +603,8 @@
 #define RSMRST_CTRL             GPCRG6                      /* RSMRST# GPIO	*/
 #define IS_RSMRST_HI()          IS_MASK_SET(GPDRG,BIT(6))   /* RSMRST# is HI 	*/
 
-#define S5_ON()                 CLEAR_MASK(GPDRG,BIT(2)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* KBC_PWR_ON (S5_ON)	*/
-#define S5_OFF()                SET_MASK(GPDRG,BIT(2)); CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* KBC_PWR_ON (S5_ON)	*/
+#define S5_ON()                 SET_MASK(GPDRG,BIT(2)); SET_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* KBC_PWR_ON (S5_ON)	*/
+#define S5_OFF()                CLEAR_MASK(GPDRG,BIT(2)); CLEAR_MASK(u8PowerSeq_Flag, PCH_Power_On);    /* KBC_PWR_ON (S5_ON)	*/
 #define S5_ON_CTRL              GPCRG2                      /* KBC_PWR_ON (S5_ON) GPIO	*/
 
 #define DSW_ON_EN()
@@ -613,8 +613,8 @@
 #define APU_S5_ON()             /* APU_S5_ON HI		*/
 #define APU_S5_OFF()            /* APU_S5_ON LO		*/
 
-#define MAINON_ON()             	/* MAINON HI	*/
-#define MAINON_OFF()                /* MAINON LO	*/
+#define MAINON_ON()             SET_MASK(GPDRD,BIT(4))		/* MAINON HI	*/
+#define MAINON_OFF()            CLEAR_MASK(GPDRD,BIT(4))    /* MAINON LO	*/
 
 #define S55V_ON()               SET_MASK(GPDRJ,BIT(3))      	/* 5VS5_ON HI	*/
 #define S55V_OFF()              CLEAR_MASK(GPDRJ,BIT(3))    	/* 5VS5_ON LO	*/
@@ -858,7 +858,7 @@
 
 #if (TYPEC_PD_SUPPORT)
 	#define IS_PD1_IRQ_ASSERT() IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
-	#define IS_PD2_IRQ_ASSERT() 0
+	#define IS_PD2_IRQ_ASSERT() IS_MASK_CLEAR(GPDRE,BIT(1)) 	/* PDEC_I2C_IRQ#	*/
 
 	#define PD_RESET_ON_X(x)
 	#define PD_RESET_ON()

@@ -1575,6 +1575,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_KB_LED_PWR_ON,         0,      0,  },
 	{ PF_TS_RST_HI,             0, 		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
+	{ PF_SSD_ON,				10,		0,	},
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
 	{ PF_VRON_ON,               0,      0,  },
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
