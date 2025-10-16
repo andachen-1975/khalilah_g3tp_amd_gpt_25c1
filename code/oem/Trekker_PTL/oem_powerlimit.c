@@ -287,21 +287,21 @@ void TDP_DefaultSetting(void)
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -313,21 +313,21 @@ void TDP_DefaultSetting(void)
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -341,27 +341,27 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[1][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[1][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[1][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[2][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[2][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[2][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -372,27 +372,27 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[1][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[1][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[1][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[2][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[2][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[2][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -499,21 +499,21 @@ void SetCPUPLxSetting(void)
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
 			case PTL_H_UMA_H444_10Xe :
-				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[1][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -525,21 +525,21 @@ void SetCPUPLxSetting(void)
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
 			case PTL_H_UMA_H444_10Xe :
-				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[1][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[1][u8DPLX_MIN]* 8);
 				break;
 
 			default:
-				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -553,27 +553,27 @@ void SetCPUPLxSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PowerLimit1TDP = (DPL1_DC_TABLE[1][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_TABLE[1][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_TABLE[1][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PowerLimit1TDP = (DPL1_DC_TABLE[2][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_TABLE[2][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_TABLE[2][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[2][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -584,27 +584,27 @@ void SetCPUPLxSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PowerLimit1TDP = (DPL1_AC_TABLE[1][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[1][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[1][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PowerLimit1TDP = (DPL1_AC_TABLE[2][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[2][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[2][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[2][u8DPLX_MIN] * 8);
 				break;
 
 			default:
-				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX] * 8);
+				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
 				break;
 			}
 		}
