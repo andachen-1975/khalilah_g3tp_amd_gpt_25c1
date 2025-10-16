@@ -575,7 +575,9 @@
 	#define PECIPL2_Enable          TRUE    // True : Enables PECI power limit 2.
 	//#define PECIPL3_Enable        TRUE    // True : Enables PECI power limit 3.
 	#define PECIPL4_Enable          TRUE    // True : Enables PECI power limit 4.
-	#define SUP_DISABLE_CPU_PROCHOT
+	#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+		#define SUP_DISABLE_CPU_PROCHOT
+	#endif
 	#ifdef Support_eRPMC
 		#define PECI_PKG_POWER_SUPPORT	TRUE
 	#else
