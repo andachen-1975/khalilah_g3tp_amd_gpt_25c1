@@ -178,9 +178,7 @@ void ANX_Update_Function(void)
 
 #endif
 
-	if ((u8Board_Id == NULL_BOARDID)
-			|| (u8Board_Id == ARL_HXR_GN22_26C1)
-	   )
+	if ((u8Board_Id == NULL_BOARDID))
 	{
 		ANX7494_RamDebug(0xE0);
 		return;		/* Not support */
