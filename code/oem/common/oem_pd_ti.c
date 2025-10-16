@@ -5455,6 +5455,7 @@ void TiSetSystemStatusToPD(void)
 	}
 	else if (SystemIsS3)
 	{
+	#ifndef AMD_MODERN_STANDBY_S3
 		for (i = 0; i < PD_PortAll; i++)
 		{
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_SYS_PWR_STATE;
@@ -5462,6 +5463,8 @@ void TiSetSystemStatusToPD(void)
 			PD_I2C_Write_Buffer[2] = 1;		/* Set pwr State S3 */
 			I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[i].address, 3, PD_I2C_Write_Buffer, 0, PD_I2C_Write_Buffer);
 		}
+
+	#endif
 	}
 
 #if 0	// Chris check it
