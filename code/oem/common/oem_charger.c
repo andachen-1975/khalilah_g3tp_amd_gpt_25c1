@@ -839,7 +839,7 @@ void WmiChargeMode(void)		// [CHECKED]
 		u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Start;
 #endif
 		break;
-	
+
 	case WMI_StorageModeCmd:
 #ifdef HP_BAT_STORAGE_MODE
 		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;

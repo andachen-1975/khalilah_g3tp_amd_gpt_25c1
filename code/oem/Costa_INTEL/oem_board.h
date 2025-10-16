@@ -39,6 +39,13 @@ typedef enum
 	TWL_N_15W_TI_UMA		= 0x23,
 	TWL_N_15W_RTK_UMA		= 0x24,
 
+	ARL_U_15W_TI_UMA		= 0x31,
+	ARL_U_15W_RTK_UMA		= 0x32,
+	ARL_U_35W_TI_UMA		= 0x33,
+	ARL_U_35W_RTK_UMA		= 0x34,
+	ARL_U_45W_TI_UMA		= 0x35,
+	ARL_U_45W_RTK_UMA		= 0x36,
+
 	//GPU_ID1_NV_GN21_X4          = 0x81,
 	//GPU_ID2_NV_GN21_X2          = 0x82,
 	//GPU_ID3_NV_GN20P0_R_K2      = 0x83,

@@ -101,10 +101,12 @@ void AdapterOutProtectMethod(void)
 	{
 		SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
 	}
+
 	if (!IS_SUPPORT_FAN2())
 	{
 		u8OCP_DPLX = DPLX_MAX_PSTATE - 1;
 	}
+
 #endif
 }
 
