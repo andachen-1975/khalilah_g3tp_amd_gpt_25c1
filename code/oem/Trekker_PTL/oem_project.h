@@ -22,7 +22,7 @@
 #define ENVY_PTL_UMA				2	// G7JC
 #define Agusta_PTL_UMA				3	// G7KB
 
-#define Platform_Sel				2
+#define Platform_Sel				3
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
@@ -786,9 +786,10 @@
 
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 	#define SUP_20W_PD_ADP			TRUE	// Platform support 330W adapter
+#else
+	#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 #endif
 
-//#define SUPPORT_ACOK_INT					/* Use ACOK(GPE4) INT to reduce AC to DC PROCHOT active time */
 //
 //-----------------------------------------------------------------------------
 // Other
