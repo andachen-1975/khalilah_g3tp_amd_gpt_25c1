@@ -355,6 +355,7 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Set_Prochot_STA			BIT3
 	#define F_Set_Charger_STA			BIT4
 	#define F_Set_Input_Curr_H			BIT5
+	#define F_Set_Input_Volt			BIT6
 
 	#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
 	#define F_Get_Input_Curr            BIT0
@@ -373,6 +374,8 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Get_Prochot_STA			BIT3
 	#define F_Get_Charger_STA			BIT4
 	#define F_Get_Input_Curr_H			BIT5
+	#define F_Get_Input_Volt			BIT6
+
 #endif
 
 #ifdef ISL95522
@@ -676,7 +679,8 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xD2)		/* 0x34 */
 	#define u16SBC_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xD4)		/* 0x3E */
 	#define u16SBC_CHG_STA     		ECMEM_U16(OEMRAM2+0xD6)		/* 0x20 */
-	/* Free 0x02D8 ~ 0x02DF */
+	#define u16SBC_INPUT_VOLT     	ECMEM_U16(OEMRAM2+0xD8)		/* 0x3D */
+	/* Free 0x02DA ~ 0x02DF */
 #endif
 
 #ifdef ISL95522
@@ -749,7 +753,8 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_R_PHOT_OPTION1	ECMEM_U16(OEMRAM2+0xF4)		/* 0x34 */
 	#define u16SBC_R_MIN_SYS_VOLT	ECMEM_U16(OEMRAM2+0xF6)		/* 0x3E */
 	#define u16SBC_R_CHG_STA		ECMEM_U16(OEMRAM2+0xF8)		/* 0x20 */
-	/* Free 0x02FA ~ 0x02FF */
+	#define u16SBC_R_INPUT_VOLT		ECMEM_U16(OEMRAM2+0xFA)		/* 0x3D */
+	/* Free 0x02FC ~ 0x02FF */
 #endif
 
 #ifdef ISL95522

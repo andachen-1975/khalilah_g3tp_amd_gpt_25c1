@@ -327,7 +327,7 @@
 
 
 #if (BAT_CHARGER_SUPPORT)
-	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
+	#define SMBUS_CHG_TABLE_SIZE 		30		/* Manual setting*/
 #endif
 
 #define BQ25728_WATT_RATIO				8900
