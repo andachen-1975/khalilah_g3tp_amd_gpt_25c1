@@ -98,16 +98,9 @@ del /q iteec.adx
 
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
-
-:: add for richtek update.bin , need mapping to ld file
-copy .\rom\richtek\G7JD_DIS_H12Xe.bin RTQ.bin
-copy .\rom\richtek\G7JC_UMA_H12Xe.bin RTQ1.bin
-copy .\rom\richtek\G7JC_UMA_H484_H444.bin RTQ2.bin
-copy .\rom\richtek\G7JC_UMA_H404.bin RTQ3.bin
-fu /OW temp.bin RTQ.bin temp.bin 0x3D000
-fu /OW temp.bin RTQ1.bin temp.bin 0x3D200
-fu /OW temp.bin RTQ2.bin temp.bin 0x3D400
-fu /OW temp.bin RTQ3.bin temp.bin 0x3D600
+:: add for tifu , need mapping to ld file
+copy .\rom\ti\20250814B_TPS66994E_Auster25C2_001310090001_0c00e6_tfu_bundle_2k.bin TI_2KB.bin
+fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000
 :: add for tifu
 
 copy temp.bin %1.bin

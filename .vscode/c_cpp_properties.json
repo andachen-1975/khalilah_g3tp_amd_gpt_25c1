@@ -1,14 +1,14 @@
 {
   "configurations": [
     {
-      "name": "Trekker_PTL",
+      "name": "Auster",
       "includePath": [
         "${workspaceFolder}/**"
       ],
       "forcedInclude": [
         "${workspaceFolder}/code/chip/chip_type.h",
-        "${workspaceFolder}/code/oem/Trekker_PTL/oem_project.h",
-        "${workspaceFolder}/code/oem/Trekker_PTL/oem_gpio.h"
+        "${workspaceFolder}/code/oem/Auster/oem_project.h",
+        "${workspaceFolder}/code/oem/Auster/oem_gpio.h"
       ],
       "browse": {
         "path": [

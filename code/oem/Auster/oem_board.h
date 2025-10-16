@@ -118,6 +118,24 @@ typedef enum
 #define K_AC_DC_PROCHOT_TIME		20		/* unit is 100ms */
 
 /*
+ * UCSI battery charging message
+ */
+#define K_SHIP_ADP_POWER_280            (140*2)
+#define K_SLOW_ADP_POWER_280            (90*2)
+#define K_SHIP_ADP_POWER_230            (140*2)
+#define K_SLOW_ADP_POWER_230            (65*2)
+
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(45*2)	/* 65W Type-Adapter*/
+
+/*
+ * Display Switch Hotkey
+ */
+#define Display_Switch_Key			0xAD	/* F1 (Display switch, need to modify by project) */
+
+/*
  * Over Current Protect time value define
  */
 #define T_SYS_AC_OCP_PEAK			AC_OCP_Peak_times
@@ -127,10 +145,6 @@ typedef enum
 #define T_SYS_DC_OCP				BAT_OCP_times
 #define T_SYS_DC_OCP_REL			BAT_OCP_R_times
 
-/*
- * setup minimun type-c adapter for charging
- */
-#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
 
 extern UINT16 SetupHwVcLimit(void);
 extern UINT16 SetupHwVcLimitFactory(void);
