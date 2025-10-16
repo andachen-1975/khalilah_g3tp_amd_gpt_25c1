@@ -494,11 +494,8 @@ void OemFWInitialize(void)
 	CLEAR_MASK(u8PD_RomLess_Proc,PD_HasSPI);
 	PD_GetPDFlashStatus(0);
 #endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & IFX_PD))
-	IfxPDPowerOnInit();
-#endif
-#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & RTK_PD))
-	RtkPDPowerOnInit();
+#if (TYPEC_PD_SUPPORT)
+	oem_pd_power_on_init();
 #endif
 #ifdef SUP_FN_AUTO
 	SET_MASK(u8SYS_MISC1, fn_switch_auto + action_key_en);
