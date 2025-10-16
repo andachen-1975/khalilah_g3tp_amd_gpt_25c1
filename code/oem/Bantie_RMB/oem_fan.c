@@ -38,8 +38,6 @@
 #define K_FAN2_BIOS_FLASH_SPEED		44
 #define K_FAN1_OVERRIDE_SPEED		48
 #define K_FAN2_OVERRIDE_SPEED		51
-#define T_FAN_OVERRIDE_ON_TEMP		88
-#define T_FAN_OVERRIDE_OFF_TEMP		83
 
 
 const UINT8 GSTemp_CoolerTb[5]= {5,5,5,5,5};
@@ -71,18 +69,18 @@ const thermal ThermalTable1_0B3_1Fan[] =
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  40,   0,  42,   0,  23,   0  }, // Level 0
-	{   0,  99,  42,  38,  43,  40,  23,   0  }, // Level 1
-	{   0,  99,  44,  40,  44,  42,  25,   0  }, // Level 2
-	{   0,  99,  46,  42,  46,  43,  27,   0  }, // Level 3
-	{   0,  99,  48,  44,  48,  45,  30,   0  }, // Level 4
-	{  55,  45,  51,  47,  49,  47,  33,   0  }, // Level 5
-	{  60,  50,  55,  49,  50,  49,  36,   0  }, // Level 6
-	{  73,  55, 127,  53,  71,  50,  40,   0  }, // Level 7
-	{ 127,  68, 127,  53, 127,  58,  43,   0  }, // Level 8
-	{ 127,  68, 127,  53, 127,  58,  43,   0  }, // Level 9
-	{ 127,  68, 127,  53, 127,  58,  43,   0  }, // Level 10
-	{ 127,  68, 127,  53, 127,  58,  43,   0  }, // Level 11
+	{   0,  99,  40,   0,  43,   0,  23,   0  }, // Level 0
+	{   0,  99,  42,  38,  44,  40,  23,   0  }, // Level 1
+	{   0,  99,  44,  40,  46,  42,  25,   0  }, // Level 2
+	{   0,  99,  46,  42,  48,  43,  27,   0  }, // Level 3
+	{   0,  99,  48,  44,  50,  45,  30,   0  }, // Level 4
+	{  55,  45,  51,  47,  52,  47,  33,   0  }, // Level 5
+	{  60,  50,  55,  49,  54,  49,  36,   0  }, // Level 6
+	{  80,  58, 127,  53,  70,  52,  40,   0  }, // Level 7
+	{ 127,  75, 127,  53, 127,  69,  43,   0  }, // Level 8
+	{ 127,  75, 127,  53, 127,  69,  43,   0  }, // Level 9
+	{ 127,  75, 127,  53, 127,  69,  43,   0  }, // Level 10
+	{ 127,  75, 127,  53, 127,  69,  43,   0  }, // Level 11
 };
 
 const thermal ThermalTable1_0B3_2Fan[] =

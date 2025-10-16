@@ -280,6 +280,7 @@
 *****************************************************************************/
 #define PS2_interface				FALSE
 #define TouchPad_only       	    TRUE    /* TRUE : Only touch pad device in this project */
+#define MonitorEMU_TS_ON_OFF
 /*
  * Note : If TouchPad_only is set, remeber to call
  * PowerOffClearTPPendingData() function in power off sequnce include (S3, S4, and S5)
