@@ -888,6 +888,9 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 #if (PLATFORM_ID == AMD_PLATFORM)
 		SET_MASK(u8SMBus2_Flag1, F_Poll_CPU);
 #endif
+#ifdef SUPPORT_FAN_CLEAN
+		FanReverseCount();
+#endif
 	}
 
 #if (HP_BLT_SUPPORT)
