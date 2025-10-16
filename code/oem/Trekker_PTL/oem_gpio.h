@@ -1216,7 +1216,7 @@
 //------------------------
 // For MS mode
 //------------------------
-#define Read_SLP_S0()              /* SLP_S0#	*/
+#define Read_SLP_S0()           1   /* SLP_S0#	*/
 
 #define Read_SSD_DET()  		1
 
