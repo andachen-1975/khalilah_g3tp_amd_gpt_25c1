@@ -66,8 +66,8 @@ const struct board_pmic_fw_info_struct board_pmic_info[]=
 	{2,"G7JC_UMA_H12Xe      "},
 	{3,"G7JD_DIS_H12Xe      "},
 #else
-	{0,"G7KB_UMA_H484_H444  "},
-	{1,"G7KB_UMA_H12xe      "},
+	{0,"G7KB_UMA_H484_H444  "}, // only H484
+	{1,"G7KB_UMA_H12xe      "}, // H12Xe with H444
 	{2,"G7KB_UMA_H404       "},
 #endif
 };
@@ -111,11 +111,11 @@ UINT8 get_board_select_index(void)
 
 	switch (u8Board_Id)
 	{
-	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H484_4Xe :
 		return 0;
 		break;
 
+	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H12Xe :
 		return 1;
 		break;
@@ -496,16 +496,16 @@ void RT_GET_CRC_FW_VER(void)
 
 	switch (u8Board_Id)
 	{
-	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H484_4Xe :
 		u8RT_CRC1_Tbl = 0xE8;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x0B;
 		break;
 
+	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H12Xe :
-		u8RT_CRC1_Tbl = 0x43;
-		u8RT_CRC2_Tbl = 0xDF;
+		u8RT_CRC1_Tbl = 0x02;
+		u8RT_CRC2_Tbl = 0xBB;
 		u8RT_FW_VERSION_Tbl = 0x0A;
 		break;
 
