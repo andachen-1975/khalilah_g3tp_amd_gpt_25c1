@@ -426,6 +426,7 @@ void ANX_Update_Function(void)
 			break;
 
 		case ANX_FAIL_STEP: // Fail
+			HDMI_PWR_OFF();
 			break;
 		}
 	}

@@ -31,9 +31,6 @@ typedef struct ANX7494_key_updatestruct
 
 #define ANX_SMBusCh				SMbusCh3
 
-// check data
-#define ANX_DATA_DONE			(BIT0|BIT1|BIT2)
-
 //Setp define
 #define ANX_PWR_ON_STEP 		0
 #define ANX_READ_STEP			1

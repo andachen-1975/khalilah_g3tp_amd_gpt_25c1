@@ -24,6 +24,8 @@ const ANX7494_update ANX7974_G7J[] =
 	// G3V Table - 0327
 	{0xFF,	0x24,	0x15},
 };
-#endif
 
-#endif /* OEM_ANX7494_H */
+// check data
+#define ANX_DATA_DONE		(BIT0)
+#endif	/* end of HDMI_Retimer_FW_UPDATE */
+#endif 	/* end of OEM_ANX7494_H */

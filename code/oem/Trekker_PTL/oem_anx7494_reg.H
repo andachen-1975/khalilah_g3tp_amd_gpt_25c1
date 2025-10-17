@@ -34,6 +34,7 @@ const ANX7494_update ANX7974_G7J[] =
 	//{0x64,	0x80,	0x16},		// 0x80
 #endif
 };
-#endif
 
-#endif /* OEM_ANX7494_H */
+#define ANX_DATA_DONE			(BIT0|BIT1|BIT2)
+#endif	/* end of HDMI_Retimer_FW_UPDATE */
+#endif 	/* end of OEM_ANX7494_H */

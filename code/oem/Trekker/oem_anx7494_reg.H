@@ -32,6 +32,9 @@ const ANX7494_update ANX7974_G7J[] =
 	{0x00,	0x00,	0x16},		// 0x80
 #endif
 };
+
+#define ANX_DATA_DONE			(BIT0|BIT1|BIT2)
+
 #elif ((PROJECT_PLATFORM==ENVY_ARL_UMA) || (PROJECT_PLATFORM==ENVY_RPL))
 const ANX7494_update ANX7974_G7J[] =
 {
@@ -46,6 +49,9 @@ const ANX7494_update ANX7974_G7J[] =
 	{0x00,	0x00,	0x16},		// 0x80
 #endif
 };
+
+#define ANX_DATA_DONE			(BIT0|BIT1|BIT2)
+
 #elif (PROJECT_PLATFORM==ENVY_ARL_UMA_14)
 const ANX7494_update ANX7974_G7J[] =
 {
@@ -58,6 +64,9 @@ const ANX7494_update ANX7974_G7J[] =
 	{0x00,	0x00,	0x15},		// 0x80
 #endif
 };
+
+#define ANX_DATA_DONE			(BIT0|BIT1)
+
 #elif (PROJECT_PLATFORM==ENVY_RPL_14)
 const ANX7494_update ANX7974_G7J[] =
 {
@@ -68,7 +77,9 @@ const ANX7494_update ANX7974_G7J[] =
 	{0x00,	0x00,	0x14},		// 0x25
 #endif
 };
-#endif // PROJECT_PLATFORM
-#endif // HDMI_Retimer_FW_UPDATE
+#define ANX_DATA_DONE			(BIT0)
 
-#endif /* OEM_ANX7494_H */
+#endif // PROJECT_PLATFORM
+
+#endif /* end of HDMI_Retimer_FW_UPDATE */
+#endif /* end of OEM_ANX7494_H */

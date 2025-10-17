@@ -31,15 +31,6 @@ typedef struct ANX7494_key_updatestruct
 
 #define ANX_SMBusCh				SMbusCh3
 
-// check data
-#if (PROJECT_PLATFORM == G3W_RPL_HXR)
-	#define ANX_DATA_DONE		(BIT0)
-#elif (PROJECT_PLATFORM == G3WA_ARL_HXR)
-	#define ANX_DATA_DONE		(BIT0)
-#else // (PROJECT_PLATFORM == G3WB_PTL_H)
-	#define ANX_DATA_DONE		(BIT0)
-#endif // PROJECT_PLATFORM
-
 //Setp define
 #define ANX_PWR_ON_STEP 		0
 #define ANX_READ_STEP			1

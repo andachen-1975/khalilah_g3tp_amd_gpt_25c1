@@ -27,6 +27,10 @@ const ANX7494_update ANX7974_G3W[] =
 	//{0xAE,	0x61,	0x14},		// 0x66
 	{0xFF,	0x24,	0x15},		// 0x2E
 };
+
+// check data
+#define ANX_DATA_DONE		(BIT0)
+
 #elif (PROJECT_PLATFORM == G3WA_ARL_HXR)
 const ANX7494_update ANX7974_G3W[] =
 {
@@ -34,6 +38,10 @@ const ANX7494_update ANX7974_G3W[] =
 	//{0xAE,	0x61,	0x14},		// 0x66
 	{0xAE,	0x62,	0x15},		// 0x66
 };
+
+// check data
+#define ANX_DATA_DONE		(BIT0)
+
 #else // (PROJECT_PLATFORM == G3WB_PTL_H)
 const ANX7494_update ANX7974_G3W[] =
 {
@@ -41,6 +49,11 @@ const ANX7494_update ANX7974_G3W[] =
 	//{0xAE,	0x61,	0x14},		// 0x66
 	{0xFF,	0x24,	0x15},		// 0x2E
 };
+
+// check data
+#define ANX_DATA_DONE		(BIT0)
+
 #endif // PROJECT_PLATFORM
-#endif
-#endif /* OEM_ANX7494_H */
+#endif /* end of HDMI_Retimer_FW_UPDATE */
+
+#endif /* end of OEM_ANX7494_H */

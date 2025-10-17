@@ -38,19 +38,6 @@ typedef struct ANX7494_key_updatestruct
 #endif
 // check data
 
-
-#if (PROJECT_PLATFORM == ENVY_ARL_DIS)
-	#define ANX_DATA_DONE			(BIT0|BIT1|BIT2)
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
-
-#elif (PROJECT_PLATFORM == ENVY_RPL)
-
-#elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
-	#define ANX_DATA_DONE			(BIT0|BIT1)
-#else // (PROJECT_PLATFORM == ENVY_RPL_14)
-	#define ANX_DATA_DONE			(BIT0)
-#endif
-
 //Setp define
 #define ANX_PWR_ON_STEP 		0
 #define ANX_READ_STEP			1
