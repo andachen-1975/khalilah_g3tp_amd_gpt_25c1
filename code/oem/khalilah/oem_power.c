@@ -576,8 +576,10 @@ UINT8 PF_USB_OFF(void)
 			USB_PWR_ON();
 			/* For TYPE-A USB Charge */
 #if (EC_USB_CHARGER)
+#ifndef AMD_MODERN_STANDBY_S3
 			OEM_USBPS_CONTROL(USBMode_DCPWAKE);
-#else
+#endif
+			#else
 			// Non-USB charge function!!
 #if (EC_USBD_DYNAMIC_CHARGE)
 			TYPEA_SEL_LO(); // ILIM_SEL as High
@@ -597,7 +599,7 @@ UINT8 PF_USB_OFF(void)
 			USB_PWR_OFF();
 #endif
 #if (EC_USB_CHARGER)
-
+#ifndef AMD_MODERN_STANDBY_S3
 			if (IS_MASK_SET(u8SYS_MODEL, usb_charge_en))
 			{
 				OEM_USBPS_CONTROL(USBMode_DCPAUTO);
@@ -606,7 +608,7 @@ UINT8 PF_USB_OFF(void)
 			{
 				OEM_USBPS_CONTROL(USBMode_OFF);
 			}
-
+#endif
 #else
 			/* Non-USB charge function!! */
 #if (EC_USBD_DYNAMIC_CHARGE)
