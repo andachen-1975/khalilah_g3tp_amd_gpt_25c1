@@ -528,6 +528,11 @@ UINT8 PF_MAINON_ON(void)
 		GC6_MS_EN_ON();			/* GC6 Enable */
 	}
 
+	if (!Read_LID())
+	{
+		LID_CONTROL_Open();
+	}
+
 	return 1;
 }
 
@@ -795,6 +800,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 	SSD_PLN_OFF();
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
+	LID_CONTROL_Close();
 	return 1;
 }
 #endif
@@ -833,6 +839,7 @@ UINT8 PF_MAINON_OFF(void)
 #endif
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
+	LID_CONTROL_Close();
 	return 1;
 }
 
