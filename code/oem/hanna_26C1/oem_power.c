@@ -537,6 +537,10 @@ UINT8 S0_Dev_Pwr_On(void)
 	OEM_USBPS_CONTROL(USBMode_CDP);
 #endif	/*(EC_USB_CHARGER) */
 	LTE_POWER_ON();
+#if ((IO830x_SUPPORT == FALSE) && (SUPPORT_DDS_PANEL))
+	EC_BKOFF_ON();
+	PANEL_RESET_OFF();
+#endif
 	return 1;
 }
 
@@ -754,6 +758,13 @@ UINT8 PF_MAINON_OFF(void)
 #if HP_PLN_SUPPORT
 	/* de-assert PLN if hold power button > 2 sec */
 	SSD_PLN_OFF();
+#endif
+#if ((IO830x_SUPPORT == FALSE) && (SUPPORT_DDS_PANEL))
+	PANEL_RESET_ON();
+	MUX_CNTL_BIOS_OFF();
+	EC_BKOFF_OFF();
+	EN_PWM_MUX_OFF();
+	LCD_OD_OFF();
 #endif
 	return 1;
 }

@@ -26,7 +26,6 @@
 #else
 	#define ECLCD_RamDebug(x)   {}
 #endif
-
 #if (SUPPORT_DDS_PANEL)
 void Hook_F0_DDS_Mode(void)
 {
@@ -35,51 +34,51 @@ void Hook_F0_DDS_Mode(void)
 		if (IS_MASK_SET(u8DEVICE_FLAG, BIOS_DDS_mode))
 		{
 			DDS_PANEL_PWM_ON();
-			IO_EC_BKOFF_ON();
-			IO_EN_PWM_MUX_ON();
+			EC_BKOFF_ON();
+			EN_PWM_MUX_ON();
 
 			if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
 			{
 				SET_MASK(u8DEVICE_FLAG, BIOS_Panel_reset);
-				IO_PANEL_RESET_OFF();
+				PANEL_RESET_OFF();
 			}
 			else
 			{
 				if (IS_MASK_SET(u8DEVICE_FLAG, BIOS_Panel_reset))
 				{
-					IO_PANEL_RESET_OFF();
+					PANEL_RESET_OFF();
 				}
 				else
 				{
-					IO_PANEL_RESET_ON();
+					PANEL_RESET_ON();
 				}
 			}
 
 			if (IS_MASK_SET(u8DEVICE_FLAG, BIOS_MUX_CNTL))
 			{
-				IO_MUX_CNTL_BIOS_ON();
+				MUX_CNTL_BIOS_ON();
 			}
 			else
 			{
-				IO_MUX_CNTL_BIOS_OFF();
+				MUX_CNTL_BIOS_OFF();
 			}
 		}
 		else
 		{
 			if (IS_MASK_SET(u8DEVICE_FLAG, BIOS_Discrete_mode))
 			{
-				IO_MUX_CNTL_BIOS_ON();
+				MUX_CNTL_BIOS_ON();
 			}
 			else
 			{
-				IO_MUX_CNTL_BIOS_OFF();
+				MUX_CNTL_BIOS_OFF();
 			}
 
 			DDS_PANEL_PWM_OFF();
-			IO_EC_BKOFF_ON();
+			EC_BKOFF_ON();
 			SET_MASK(u8DEVICE_FLAG, BIOS_Panel_reset);
-			IO_PANEL_RESET_OFF();
-			IO_EN_PWM_MUX_OFF();
+			PANEL_RESET_OFF();
+			EN_PWM_MUX_OFF();
 		}
 	}
 }

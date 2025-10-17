@@ -4079,7 +4079,7 @@ void Hook_LPCRST(void)
 		 * Disable EC Panel backlight control function
 		 * Panel backlight control back to GPU/APU
 		*/
-		IO_EC_BKOFF_ON();
+		EC_BKOFF_ON();
 #endif
 		CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 #if (HP_BLT_SUPPORT)
