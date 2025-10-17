@@ -1273,6 +1273,9 @@ void oem_pd_S0iXToS0(void)
  */
 void oem_pd_SXToS0(void)
 {
+#ifdef AMD_MODERN_STANDBY_S3
+	OEM_MonitorUSBPS();
+#endif
 #if (TYPEC_PD_TYPE & TI_PD)
 	UINT8 u8_pd_port;
 
@@ -1299,6 +1302,9 @@ void oem_pd_SXToS0(void)
  */
 void oem_pd_S0ToSX(void)
 {
+#ifdef AMD_MODERN_STANDBY_S3
+	OEM_MonitorUSBPS();
+#endif
 #if (TYPEC_PD_TYPE & TI_PD)
 	UINT8 u8_pd_port;
 
