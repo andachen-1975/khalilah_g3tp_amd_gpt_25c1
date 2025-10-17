@@ -562,6 +562,11 @@ UINT8 PF_MAINON_ON(void)
 		GC6_MS_EN_ON();			/* GC6 Enable */
 	}
 
+	if (!Read_LID())
+	{
+		LID_CONTROL_Open();
+	}
+
 	return 1;
 }
 
@@ -829,6 +834,7 @@ UINT8 PF_MAINON_OFF_S3(void)
 	SSD_PLN_OFF();
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
+	LID_CONTROL_Close();
 	return 1;
 }
 #endif
@@ -848,13 +854,17 @@ UINT8 PF_MAINON_OFF_S3(void)
  * @return Always returns 1 to indicate the operation was performed.
  */
 UINT8 PF_MAINON_OFF(void)
+
 {
+	LAN_RST_ON();
+	WLAN_RST_ON();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
 #endif
 	MAINON_OFF();
 	LTE_POWER_OFF();
+	TPM_S0I3_ON();
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD NVME D3 cold control flow
 	 * NVME(SSD) power off control by EC when system enter S4/S5
@@ -867,6 +877,7 @@ UINT8 PF_MAINON_OFF(void)
 #endif
 #endif
 	//	PCI_SERR_Ctrl()=INPUT;
+	LID_CONTROL_Close();
 	return 1;
 }
 
