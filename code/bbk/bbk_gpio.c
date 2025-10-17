@@ -195,7 +195,7 @@ const OEM_BOOTBLOCK_RODATA sInitGPIOReg bbk_asInitGPIOReg[] =
 	{ &GPCRN2,  PORTN2_CTRL     },
 	{ &GPCRN3,  PORTN3_CTRL     },
 	{ &GPCRN4,  PORTN4_CTRL     },
-	{ &GPCRN5,  PORTN5_CTRL     },
+	//{ &GPCRN5,  PORTN5_CTRL     },	/* MX5 keep KBS mode for debug use */
 	//{ &GPCRN6,  PORTN6_CTRL     },	/* MX6 keep KBS mode for debug use */
 	//{ &GPCRN7,  PORTN7_CTRL     },	/* MX7 keep KBS mode for debug use */
 #endif

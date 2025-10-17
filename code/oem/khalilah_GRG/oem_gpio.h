@@ -540,7 +540,6 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPJ0(EC_RTC_RST)		GPO			0			0			0
- *
  * GPJ1(TP_INTH#_EC)	GPI			0			0			0
  * GPJ2(N/A)
  * GPJ3(5VS5_ON)		GPO			0			0			0
@@ -554,7 +553,7 @@
 #define GPOTJ_INIT      0x10        /* PORT GPO TYPE	*/
 
 #define PORTJ0_CTRL     OUTPUT      /* EC_RTC_RST	*/
-#define PORTJ1_CTRL 	INPUT    	/* TP_INTH#_EC			*/
+#define PORTJ1_CTRL 	INPUT    	/* TP_INTH#_EC	*/
 //#define PORTJ2_CTRL     OUTPUT    /* N/A 	*/
 #define PORTJ3_CTRL		OUTPUT      /* 5VS5_OM		*/
 #define PORTJ4_CTRL     OUTPUT      /* TP_DISABLE#	*/
@@ -928,6 +927,10 @@
 #define TYPEC_CHG_HI_ON()
 #define TYPEC_CHG_HI_OFF()
 
+#define FAN_FORWARD()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
+#define FAN_REVERSE()          	CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
+#define IS_FAN_REVERSE()		IS_MASK_CLEAR(GPDRG, BIT(1))
+
 #define TYPEA_CHG_ON() 	        /* USB_BC_ON HI	*/
 #define TYPEA_CHG_OFF()	        /* USB_BC_ON LO	*/
 
@@ -936,13 +939,6 @@
 
 #define USBCTRL2_ON()           /* USB_CTRL2 HI	*/
 #define USBCTRL2_OFF()          /* USB_CTRL2 LO	*/
-
-#define FAN_FORWARD()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
-#define FAN_REVERSE()          	CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
-#define IS_FAN_REVERSE()		IS_MASK_CLEAR(GPDRG, BIT(1))
-
-#define Read_TP_INTH()       IS_MASK_CLEAR(GPDRJ,BIT(1))
-
 
 #if (HP_FAN_RUN_TIME_CHECK)
 	/* TRUE: Dual fan/FALSE: Single fan (Can use GPIO or board ID to select)	*/
@@ -1101,9 +1097,17 @@
 	#define Read_Caterr()       IS_MASK_CLEAR(GPDRH,BIT(3)) /* H_CATERR#_EC */
 #endif
 
-#define READ_TP_INT()           0		/* TP_INT to wakeup move to APU 	*/
+#define READ_TP_INT()  			 IS_MASK_CLEAR(GPDRJ,BIT(1))/* TP_INT to wakeup move to APU 	*/
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	//-----------------------------------------------------------------------------
+	// SN34F288FG(LQFP64)
+	//-----------------------------------------------------------------------------
+	#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#	*/
+	#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
 
-
+	#define KB_MCU_RST_OFF()	 	GPCRL7=PORTL7_CTRL      /* KB_MCU_RST OFF*/
+	#define KB_MCU_RS_ON()			GPCRL7=OUTPUT; CLEAR_MASK(GPDRL,BIT(7));   /* KB_MCU_RST ON*/
+#endif
 //------------------------
 // For Deep S4, S5 (DSY)
 //------------------------
@@ -1111,14 +1115,6 @@
 
 #define Read_EC_PCIE_WAKE()	    0
 
-
-//------------------------
-// For KB MCU
-//------------------------
-#ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#		*/
-	#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
-#endif
 //-----------------------------------------------------------------------------
 // ADC input
 //-----------------------------------------------------------------------------
