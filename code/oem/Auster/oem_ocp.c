@@ -368,7 +368,13 @@ void SystemPowerManager(void)
 		HandleBatteryModePower();
 #else
 
+#ifdef 	RT9478CF
+
+		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK)
+				&& (!Read_ACIN() || (Read_ACIN() && IS_MASK_SET(u16SBC_R_CHG_OPTION0, BIT5))))
+#else
 		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK))
+#endif
 		{
 			u8OCP_Peak_Time++;
 
@@ -406,7 +412,13 @@ void SystemPowerManager(void)
  */
 void HandleAdapterModePower(void)
 {
+#ifdef 	RT9478CF
+
+	if ((u16SYSW_Average > u16AC_SYSI_HiLimit)
+			&& (!Read_ACIN() || (Read_ACIN() && IS_MASK_SET(u16SBC_R_CHG_OPTION0, BIT5))))
+#else
 	if (u16SYSW_Average > u16AC_SYSI_HiLimit)
+#endif
 	{
 		u8Throttle_On_Time++;
 

@@ -936,12 +936,14 @@ TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
 
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
 	#define	BQ25728
+	#define RT9478CF		// second source, Pin to Pin BOM to BOM compatible with BQ25728
 
 	#define SUP_CV_NOT_ZERO
 	//------ 2 Cell Battery -------------------
 	#define SUP_2S_Battery
 #else // (PROJECT_PLATFORM == ENVY_GPT)
 	#define	BQ25728
+	#define RT9478CF		// second source, Pin to Pin BOM to BOM compatible with BQ25728
 
 	#define SUP_CV_NOT_ZERO
 	//------ 2 Cell Battery -------------------

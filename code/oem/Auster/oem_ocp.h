@@ -42,6 +42,18 @@
 	#ifdef SUP_PROT_NVDC
 		#define DPLX_PROT_NVDC				0x01
 	#endif
+#else	//if(PROJECT_PLATFORM == ENVY_GPT_GPT)
+	#define DPLX_INITIAL					0x00	// 100W/90W (Balanced)
+	#define DPLX_PERFORMANCE				0x00	// 100W/90W (Perforance)
+	#define DPLX_DC_MODE					0x00
+	#define DPLX_BALANCE					0x00
+	#define DPLX_NO_OGH_HPCC				0x02
+	#define DPLX_AC_LIGHT					0x03
+	#define DPLX_AC_LIGHT_65W				0x02
+	#define DPLX_AC_SAFETY					0x03
+	#ifdef SUP_PROT_NVDC
+		#define DPLX_PROT_NVDC				0x01
+	#endif	
 #endif
 
 #define DPLX_DC_LOWER_40				0x03
