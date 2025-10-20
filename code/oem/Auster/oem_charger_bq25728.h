@@ -134,7 +134,7 @@
 * BQ25728 REG 0x31 Charge Option 2 (default 0x00B7)
 */
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_0x31_Setting_AC			0x10B7
+	#define BQ25728_0x31_Setting_AC			0x30B7
 	#define BQ25728_0x31_Setting_DC			0x20B7
 	#define BQ25728_0x31_Setting_AC_DC		0x20B7
 #endif
@@ -228,7 +228,7 @@
 /*
 * BQ25728 REG 0x34 Prochot Option 1	(default 0x41A0)
 */
-#define BQ25728_0x34_Setting_AC			0x3EBF
+#define BQ25728_0x34_Setting_AC			BQ25728_0x34_Setting_AC_2S
 #define BQ25728_0x34_Setting_DC			0x3EBB
 #define BQ25728_0x34_Setting_DC_4S		0x3EBB
 #define BQ25728_0x34_Setting_DC_3S		0x4EBB
@@ -236,8 +236,8 @@
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
 #define BQ25728_0x34_Setting_AC_2S		0x3ABF
-#define BQ25728_0x34_Setting_DC_2S		0x52BB
-#define BQ25728_0x34_Setting_AC_DC_2S	0x52BB
+#define BQ25728_0x34_Setting_DC_2S		0x523A
+#define BQ25728_0x34_Setting_AC_DC_2S	0x523A
 
 
 
@@ -334,7 +334,7 @@
 #define VOLT_WUCHG_4S 	 		16800
 //define VOLT_WUCHG_3S 	 		13050
 #define VOLT_WUCHG_3S 	 		12600
-#define VOLT_WUCHG_2S 	 		8400
+#define VOLT_WUCHG_2S 	 		8856
 #define VOLT_WUCHG_Intersil		9000	/* Wake up charge voltage for Intersil NVDC chargers with 2S battery */
 
 #define SBC_ChargeCurrent(x)	(( x * DC_CURRENT_SENSE)/DC_SENSE_BASE)
@@ -361,7 +361,7 @@
 
 #define BQ25728_WATT_RATIO				8900		// 0.89
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_WATT_RATIO_AC			1080	// 1.08
+	#define BQ25728_WATT_RATIO_AC			950		// 0.95
 #endif
 
 typedef struct BQ25728_InCurr_
