@@ -68,7 +68,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "09131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "0916T1";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 	= "0916T2";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
