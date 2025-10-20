@@ -3,6 +3,7 @@
 #ifndef _OEM_PD_RTK_H_
 #define _OEM_PD_RTK_H_
 
+#include "oem_project.h"
 typedef enum
 {
 	rt_hpalt_lpm_cmd_null = 0,
@@ -1406,6 +1407,27 @@ enum _vdm_cmd_return_status_
 
 #define HP_ALT_VW_INDEX_12H                 0x12
 #define HP_ALT_VW_PWR_BTN_EVENT             BIT0
+
+/* UCSI battery charging message setting */
+#define K_UCSI_BC_NOT_CHARGE_140			(65*2)
+#define K_UCSI_BC_SLOW_CHARGE_140        	(140*2)
+
+#ifdef SUP_20W_PD_ADP
+	#define K_UCSI_BC_NOT_CHARGE_100      	(20*2)
+#else
+	#define K_UCSI_BC_NOT_CHARGE_100      	(45*2)
+#endif
+#define K_UCSI_BC_SLOW_CHARGE_100      		(100*2)
+
+#define K_UCSI_BC_NOT_CHARGE_90      		(45*2)
+#define K_UCSI_BC_SLOW_CHARGE_90       		(90*2)
+
+#define K_UCSI_BC_NOT_CHARGE_65      		(25*2)
+#define K_UCSI_BC_SLOW_CHARGE_65       		(65*2)
+
+#define K_UCSI_BC_NOT_CHARGE_45      		(25*2)
+#define K_UCSI_BC_SLOW_CHARGE_45       		(45*2)
+
 
 extern const FUNCT_PTR_V_B rt_lpm_driver[];
 extern const FUNCT_PTR_V_B rt_lpm_driver[];

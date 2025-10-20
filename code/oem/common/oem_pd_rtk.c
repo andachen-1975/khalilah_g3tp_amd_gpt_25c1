@@ -335,34 +335,29 @@ static void RtkCheckBatChargeStatus(UINT8 portnum_in_total_pd)
 					switch (u8SUITABLE_ADAPTER_ID)
 					{
 					case System_140W:
-						u16PD_WattNotChgLimit  = (65*2);
-						u16PD_WattSlowChgLimit = (140*2);
+						u16PD_WattNotChgLimit  = K_UCSI_BC_NOT_CHARGE_140;
+						u16PD_WattSlowChgLimit = K_UCSI_BC_SLOW_CHARGE_140;
 						break;
 
 					case System_100W:
-#ifdef SUP_20W_PD_ADP
-						u16PD_WattNotChgLimit  = (20*2);
-						u16PD_WattSlowChgLimit = (100*2);
-#else
-						u16PD_WattNotChgLimit  = (45*2);
-						u16PD_WattSlowChgLimit = (100*2);
-#endif
+						u16PD_WattNotChgLimit  = K_UCSI_BC_NOT_CHARGE_100;
+						u16PD_WattSlowChgLimit = K_UCSI_BC_SLOW_CHARGE_100;
 						break;
 
 					case System_90W:
-						u16PD_WattNotChgLimit  = (45*2);
-						u16PD_WattSlowChgLimit = (90*2);
+						u16PD_WattNotChgLimit  = K_UCSI_BC_NOT_CHARGE_90;
+						u16PD_WattSlowChgLimit = K_UCSI_BC_SLOW_CHARGE_90;
 						break;
 
 					case System_65W:
-						u16PD_WattNotChgLimit  = (25*2);
-						u16PD_WattSlowChgLimit = (65*2);
+						u16PD_WattNotChgLimit  = K_UCSI_BC_NOT_CHARGE_65;
+						u16PD_WattSlowChgLimit = K_UCSI_BC_SLOW_CHARGE_65;
 						break;
 
 					case System_45W:
 					default:
-						u16PD_WattNotChgLimit  = (25*2);
-						u16PD_WattSlowChgLimit = (45*2);
+						u16PD_WattNotChgLimit  = K_UCSI_BC_NOT_CHARGE_45;
+						u16PD_WattSlowChgLimit = K_UCSI_BC_SLOW_CHARGE_45;
 						break;
 					}
 
