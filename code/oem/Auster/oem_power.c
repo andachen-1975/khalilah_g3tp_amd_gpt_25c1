@@ -1616,14 +1616,16 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{PD_InfoPowerState_S5,      0,      0,  },
 #endif
-	{ PF_ECPWROK_OFF,           40,     0,  },
+	{ PF_MAINON_OFF,            5,      0,  },
+	{ PF_ECPWROK_OFF,           0,      0,  },
 	{ PF_MainOffGPIO,           1,      0,  },
 #ifdef SUP_KB_LED_PWR
 	{ PF_KB_LED_PWR_OFF,        0,      0,  },
 #endif //def SUP_KB_LED_PWR	
-	{ PF_MAINON_OFF,            0,      0,  },
 	{ PF_TS_RST_LO,             0, 		0,	},
+#if (PLATFORM_ID == INTEL_PLATFORM)
 	{ PF_VRON_OFF,              5,      0,  },
+#endif
 	{ S3_Usb_Dev_Pwr_Off,       10,     0,  },
 	{ S0_Pch_Gpio_PwrOff,       0,      0,  },
 	{ S5_Pch_Gpio_PwrOff,       0,      0,  },
