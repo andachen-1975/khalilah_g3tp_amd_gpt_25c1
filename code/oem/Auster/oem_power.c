@@ -1572,7 +1572,9 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_VOLMUTE_ON,            0,      0,  },
 	{ PF_MAINON_ON,             1,      0,  },
+#ifdef SUP_KB_LED_PWR
 	{ PF_KB_LED_PWR_ON,         0,      0,  },
+#endif //def SUP_KB_LED_PWR	
 	{ PF_TS_RST_HI,             0, 		0,	},
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_SSD_ON,				10,		0,	},
@@ -1616,7 +1618,9 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 #endif
 	{ PF_ECPWROK_OFF,           40,     0,  },
 	{ PF_MainOffGPIO,           1,      0,  },
+#ifdef SUP_KB_LED_PWR
 	{ PF_KB_LED_PWR_OFF,        0,      0,  },
+#endif //def SUP_KB_LED_PWR	
 	{ PF_MAINON_OFF,            0,      0,  },
 	{ PF_TS_RST_LO,             0, 		0,	},
 	{ PF_VRON_OFF,              5,      0,  },
@@ -1651,6 +1655,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 #endif
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_MAINON_ON,        	    1,     	0,  },
+#ifdef SUP_KB_LED_PWR
+	{ PF_KB_LED_PWR_ON,         0,      0,  },
+#endif //def SUP_KB_LED_PWR		
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_SSD_ON_S3,				0,		0,	},
 	{ S0_Pch_Gpio_PwrOn,        0,      0,  },
