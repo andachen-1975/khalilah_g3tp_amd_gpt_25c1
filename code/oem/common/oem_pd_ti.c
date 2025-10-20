@@ -3710,11 +3710,15 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
 			case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+				if (u32Adp_Watt >= (Prj_NotChargeWatt_100W*2))
+#else
 #ifdef HYBRID_CHARGER_VOLT_LIMIT
 				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (65*2)))
 #else
 				if (u32Adp_Watt >= (65*2))
 #endif
+#endif //PRJ_DEFINE_WATT_100W
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
 					{
@@ -3979,7 +3983,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 
 			case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+				System_Port_Enable_Watt = (Prj_System_Port_Enable_Watt_S5*2);
+#else
 				System_Port_Enable_Watt = (45*2);
+#endif	// PRJ_DEFINE_WATT_100W	
 				break;
 
 			default:
@@ -5455,7 +5463,8 @@ void TiSetSystemStatusToPD(void)
 	}
 	else if (SystemIsS3)
 	{
-	#ifndef AMD_MODERN_STANDBY_S3
+#ifndef AMD_MODERN_STANDBY_S3
+
 		for (i = 0; i < PD_PortAll; i++)
 		{
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_SYS_PWR_STATE;
@@ -5464,7 +5473,7 @@ void TiSetSystemStatusToPD(void)
 			I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[i].address, 3, PD_I2C_Write_Buffer, 0, PD_I2C_Write_Buffer);
 		}
 
-	#endif
+#endif
 	}
 
 #if 0	// Chris check it

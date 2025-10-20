@@ -2937,8 +2937,13 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 	switch (u8SUITABLE_ADAPTER_ID)
 	{
 	case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+		u16PD_SlowChargeWatt = (Prj_SlowChargeWatt_100W*2);
+		u16PD_NotChargeWatt  = (Prj_NotChargeWatt_100W*2);
+#else
 		u16PD_SlowChargeWatt = (100*2);
 		u16PD_NotChargeWatt  = (65*2);
+#endif
 		break;
 
 	case System_65W:

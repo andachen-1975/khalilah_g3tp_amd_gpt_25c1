@@ -118,6 +118,15 @@
 #define SUP_Reload_PLx_LPCRST	// INTEL_PLATFORM	
 
 
+//------ for 100W define Prj limit  --------------
+#define PRJ_DEFINE_WATT_100W		// 
+
+#ifdef PRJ_DEFINE_WATT_100W
+	#define Prj_SlowChargeWatt_100W			100	// 100W
+	#define Prj_NotChargeWatt_100W			45	// 45W
+	#define Prj_System_Port_Enable_Watt_S5	15  // 15W
+#endif
+
 /****************************************************************************
  *
  *
