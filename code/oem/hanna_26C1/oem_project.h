@@ -80,6 +80,7 @@
 #define HP_GAMING_PKEY				FALSE	//TRUE
 #define HP_OMEN_OGH					FALSE	/* True : OGH control SPL/sPPT/fPPT by WMI */
 #define HP_SW_FAN_SUPPORT			TRUE
+#define SUPPORT_FAN_CLEAN					/* Define : Support HP Fan Cleaning function */
 
 #define CONFIG_ESPI_INTERFACE
 

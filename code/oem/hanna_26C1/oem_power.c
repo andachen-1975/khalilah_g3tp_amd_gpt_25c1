@@ -2419,6 +2419,9 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
 #endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
 #else
@@ -4058,6 +4061,9 @@ void Hook_LPCRST(void)
 	InitThermalTable1();
 	InitThermalTable2();
 #endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
 #else
@@ -4708,7 +4714,7 @@ void ThermistorHibernation(void)		// [CHECKED]
  *
  * This function monitors the system power state, fan status, and thermistor temperature.
  * If the system is in S0 state and the fan error count exceeds the maximum allowed while
- * the thermistor temperature is above the threshold (63¢XC), it increments an abnormal
+ * the thermistor temperature is above the threshold (63ï¿½XC), it increments an abnormal
  * time counter. If the abnormal time counter reaches 5, it sets the CPU temperature to
  * Tj_max, triggers a CPU hot event, and records the shutdown cause to notify the system
  * to enter S4 state for protection.

@@ -2466,6 +2466,9 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
 #endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
 #else
@@ -4104,6 +4107,9 @@ void Hook_LPCRST(void)
 #else
 	InitThermalTable1();
 	InitThermalTable2();
+#endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);

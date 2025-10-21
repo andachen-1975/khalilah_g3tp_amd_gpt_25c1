@@ -895,7 +895,11 @@ void CS_User_Absent(void)
 #if (HP_INTEL_FAN_POLICY_25C1)
 #if (HP_GAMING_MODEL)
 					u8HP_OGH_FLAG = 0;
+#ifdef SUPPORT_FAN_CLEAN
+					u8MISC_FLAG1 &= 0xC0;
+#else
 					u8MISC_FLAG1 = 0;
+#endif
 					u8SET_FAN1_PWM = 0xFF;
 					u8SET_FAN2_PWM = 0xFF;
 					u8HP_OGH_TIMER = 0;

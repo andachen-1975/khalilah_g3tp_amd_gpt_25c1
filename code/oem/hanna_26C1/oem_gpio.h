@@ -474,7 +474,7 @@
 /* Name Function        GPIO        PU/PD       DATA(GPO)	PP/OD(GPO)
  * --------------------------------------------------------------------------
  * GPG0(VOLMUTE#)		GPO			0			0			0
- * GPG1(USB_CTRL2)		GPO			0			0			0
+ * GPG1(FAN_CLEAN)		GPO			0			0			1
  * GPG2(S5_ON)			GPO			0			0			0
  * GPG3(FSCE#)
  * GPG4(FMOSI)
@@ -484,10 +484,10 @@
  */
 
 #define PORTG_INIT      0x00            /* PORT DATA			*/
-#define GPOTG_INIT		0x00        	/* PORT GPO TYPE		*/
+#define GPOTG_INIT		0x02        	/* PORT GPO TYPE		*/
 
 #define PORTG0_CTRL     OUTPUT          /* VOLMUTE#				*/
-#define PORTG1_CTRL     INPUT           /* FAN_CLEAN			*/
+#define PORTG1_CTRL     OUTPUT          /* FAN_CLEAN			*/
 #define PORTG2_CTRL     OUTPUT          /* S5_ON				*/
 //#define PORTG3_CTRL   INPUT           /* N/A					*/
 //#define PORTG4_CTRL   INPUT           /* N/A					*/
@@ -968,6 +968,10 @@
 //-----------------------------------------------------------------------------
 #define VOLMUTE_ON()		    CLEAR_MASK(GPDRG,BIT(0)) 		/* VOLMUTE# LO 	*/
 #define VOLMUTE_OFF()		    SET_MASK(GPDRG,BIT(0))          /* VOLMUTE# HI	*/
+
+#define FAN_FORWARD()           SET_MASK(GPDRG,BIT(1))          /* Fan_ID_ON HI	*/
+#define FAN_REVERSE()          	CLEAR_MASK(GPDRG,BIT(1))        /* FAN_ID_OFF LO	*/
+#define IS_FAN_REVERSE()		IS_MASK_CLEAR(GPDRG, BIT(1))
 
 #define USB_PWR_ON()	     	SET_MASK(GPDRJ,BIT(7))			/* USBPW_ON HI 	*/
 #define USB_PWR_OFF()		    CLEAR_MASK(GPDRJ,BIT(7))		/* USBPW_ON LO	*/

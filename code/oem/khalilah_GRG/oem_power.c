@@ -1439,7 +1439,7 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 	{ PF_Read_SUSC,             0,      1,  },	/* check PCH SLP_S5# high */
 	{ PF_DNBSWON_OFF,           0,      0,  },	/* de-assert power button to PCH */
 	{ PF_SUSON_ON,              30,     0,  }, /* Turn on DDR power */
-	{ PF_Fan_ID_ON,              0,     0,  },  /* Turn on Fan_ID */
+	//	{ PF_Fan_ID_ON,              0,     0,  },  /* Turn on Fan_ID */
 	{ PF_LANPOWER_ON, 			10,     0,  },	/* Turn on LAN power */
 	{ PF_USB_ON, 				10,     0,  },	/* Turn on USB power */
 	{ PF_MainOnGPIO,            1,      0,  },
@@ -1477,7 +1477,7 @@ const sPowerSEQ  asPowerSEQS0S5[]=
 	{ PF_KBC_RST_ON,			0,		0,	},	/* setup KBC reset GPIO */
 	{ PF_KBC_EVENT_OFF,			0,		0,	},	/* setup KBC event GPIO */
 	{ PF_Check_ACPRESENT,		0,		0,	},	/* check AC adapter */
-	{ PF_Fan_ID_OFF,             0,     0,  },  /* Turn on Fan_ID */
+	//	{ PF_Fan_ID_OFF,             0,     0,  },  /* Turn on Fan_ID */
 	{ PF_SUSON_OFF,				0,		0,  },	/* Turn off DDR power */
 #if (SUPPORT_CAMERA_WP)
 	{ PF_CAMERA_WP_ON,			0,		0,	},
@@ -2464,6 +2464,9 @@ UINT8 S0_S5Variable(void)
 	CLEAR_MASK(u8ESPI_Status,VM_BOOT_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_SUSACK_DONE);
 	CLEAR_MASK(u8ESPI_Status,VM_PLTRST_LOW);
+#endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_S0S5);
@@ -4219,6 +4222,9 @@ void Hook_LPCRST(void)
 #else
 	InitThermalTable1();
 	InitThermalTable2();
+#endif
+#ifdef SUPPORT_FAN_CLEAN
+	CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);

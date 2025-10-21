@@ -889,7 +889,7 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 		SET_MASK(u8SMBus2_Flag1, F_Poll_CPU);
 #endif
 #ifdef SUPPORT_FAN_CLEAN
-		FanReverseCount();
+		FanReverseCheck();
 #endif
 	}
 
