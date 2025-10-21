@@ -29,6 +29,10 @@ const ANX7494_update ANX7974_G7J[] =
 	{0xFF,	0x27,	0x14},		// 0516
 #endif
 };
+
+// check data
+#define ANX_DATA_DONE			(BIT0)
+
 #endif
 
 #endif /* OEM_ANX7494_H */
