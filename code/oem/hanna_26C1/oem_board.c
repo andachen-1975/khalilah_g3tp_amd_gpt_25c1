@@ -139,7 +139,8 @@ UINT16 SetupHwVcLimit(void)
 	{
 		/* Disable HW protection in performance mode/unleash mode */
 		/* define 125C to assert alarm */
-		u16hw_vc_limit = 0x00A0;
+		//u16hw_vc_limit = 0x00A0;
+		u16hw_vc_limit = 0x0060;
 	}
 	else
 	{
@@ -147,7 +148,8 @@ UINT16 SetupHwVcLimit(void)
 		{
 		default:
 			/* define 100C to assert alarm */
-			u16hw_vc_limit = 0x0117;
+			//u16hw_vc_limit = 0x0117;
+			u16hw_vc_limit = 0x00B6;
 			break;
 		}
 	}
@@ -167,7 +169,8 @@ UINT16 SetupHwVcLimitFactory(void)
 	{
 	default:
 		/* define 125C to assert alarm */
-		u16hw_vc_limit = 0x00A0;
+		//u16hw_vc_limit = 0x00A0;
+		u16hw_vc_limit = 0x0060;
 		break;
 	}
 
