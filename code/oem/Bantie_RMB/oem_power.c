@@ -4703,7 +4703,7 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-		/* TM6 Fan Override */
+	/* TM6 Fan Override */
 	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
 	{
 		SET_MASK(u8SYS_MISC6, fan_override);

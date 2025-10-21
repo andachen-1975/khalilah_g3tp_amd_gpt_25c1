@@ -37,7 +37,7 @@ const UINT8 DPL4_RPL_45WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	110, 110, 110,  80,  50,  30,  10,
+	100, 100, 90,  80,  50,  30,  10,
 };
 
 const UINT8 DPL1_RPL_45WCPU_Hybrid_OFF_AC_TABLE[] =
