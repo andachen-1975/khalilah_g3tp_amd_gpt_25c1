@@ -175,10 +175,10 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_TWL_15W_16Inch	74
 #define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	69
 
-#define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		71
-#define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	68
-#define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	71
-#define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	68
+#define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		0
+#define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	0
+#define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	0
+#define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	0
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
