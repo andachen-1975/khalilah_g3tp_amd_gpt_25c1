@@ -52,6 +52,12 @@ typedef enum
 //#define RT_Lock_NVM					0x08
 //#define RT_Update_Done				0x09
 
+typedef struct board_pmic_fw_info_struct
+{
+	UINT8   BOARD_ID;
+	UINT8	signture[20];
+} board_pmic_fw_info;
+
 #define RTVcore_SMBusCh				SMbusCh1
 #define RTVcore3645_Addr			0x44
 
