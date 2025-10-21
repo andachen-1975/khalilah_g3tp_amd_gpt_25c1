@@ -53,7 +53,7 @@
 	#define DPLX_AC_SAFETY					0x03
 	#ifdef SUP_PROT_NVDC
 		#define DPLX_PROT_NVDC				0x01
-	#endif	
+	#endif
 #endif
 
 #define DPLX_DC_LOWER_40				0x03

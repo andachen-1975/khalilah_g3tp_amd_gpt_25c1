@@ -367,7 +367,6 @@ void SystemPowerManager(void)
 #ifdef NV_TSP_SUPPORT
 		HandleBatteryModePower();
 #else
-
 #ifdef 	RT9478CF
 
 		if ((u32PDAdp_Curr > u8BAT1_OCP_PEAK)
