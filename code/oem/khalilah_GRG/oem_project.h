@@ -48,7 +48,7 @@
 	#define HP_25C1_BATTERY_CHANGED
 #endif
 
-//#define HDMI_Retimer_FW_UPDATE
+#define HDMI_Retimer_FW_UPDATE
 
 //#if ((PROJECT_PLATFORM == G3TC_RPL_HXR) || (PROJECT_PLATFORM == G3TE_RPL_HXR_GN22_BD1))
 //	#define SUPPORT_RIOT_SKU
