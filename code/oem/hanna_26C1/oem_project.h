@@ -309,9 +309,8 @@
  *
  *
  ****************************************************************************/
-#if ((PROJECT_PLATFORM == G3W_RPL_HXR) || (PROJECT_PLATFORM == G3WA_ARL_HXR))
-	#define DEF_NO_INTERNAL_KEY_SCAN_FUNC	/* Disable SW/HW scan function*/
-#endif
+#define DEF_NO_INTERNAL_KEY_SCAN_FUNC	/* Disable SW/HW scan function*/
+
 #ifdef DEF_NO_INTERNAL_KEY_SCAN_FUNC
 	#define KSI_GPIO_MODE	0x3F		/* 0: KBS mode, 1: GPIO mode. MX6/MX7 keep KBS mode for debug use */
 	#define KSOL_GPIO_MODE	0xFF
@@ -349,9 +348,7 @@
 
 #define SERVICE_SCAN_EXTEND_KEYBOARD_SUPPORT	TRUE	/* kernal keyboard scan extend io source */
 #define EXTEND_KEYBOARD_FROM_GPIO				FALSE	/* TRUE : from ec gpio pin , FALSE : from io extender */
-#if ((PROJECT_PLATFORM == G3W_RPL_HXR) || (PROJECT_PLATFORM == G3WA_ARL_HXR))
-	#define HP_GAMING_EXT_MCU_KEYBOARD
-#endif
+#define HP_GAMING_EXT_MCU_KEYBOARD
 
 /****************************************************************************
  *
@@ -362,7 +359,7 @@
  ****************************************************************************/
 
 #define IO8013_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       		TRUE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO830x_SUPPORT       		FALSE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
