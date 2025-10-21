@@ -1375,11 +1375,21 @@ void process_fan1(void)		// [CHECKED]
 	{
 		/* In RPM debug mode */
 		u8FAN_CTRL_OWNER = 0x02;
+#ifdef SUPPORT_FAN_CLEAN
+		u16Target_RPM1 = (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) == IS_FAN_REVERSE()) ?
+						 (u8Fan1_Dbg_RPM * 100) : 0;
+#else
 		u16Target_RPM1 = u8Fan1_Dbg_RPM * 100;
+#endif
 
-		if (u16Fan1_Speed == 0)
+		// Fan control
+		if ((u16Fan1_Speed == 0) && (u16Target_RPM1 > 0))
 		{
 			SetFan1Value(u8Fan_Init_Value);
+		}
+		else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		{
+			Fan1FullOff();
 		}
 		else
 		{
@@ -1448,7 +1458,7 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		else if ((u16Fan1_Speed <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
 		{
 			Fan1FullOff();
 		}
@@ -1692,11 +1702,21 @@ void process_fan2(void)		// [CHECKED]
 	{
 		/* In RPM debug mode */
 		u8FAN_CTRL_OWNER |= 0x20;
+#ifdef SUPPORT_FAN_CLEAN
+		u16Target_RPM2 = (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) == IS_FAN_REVERSE()) ?
+						 (u8Fan2_Dbg_RPM * 100) : 0;
+#else
 		u16Target_RPM2 = u8Fan2_Dbg_RPM * 100;
+#endif
 
-		if (u16Fan2_Speed == 0x0000)
+		// Fan control
+		if ((u16Fan2_Speed == 0) && (u16Target_RPM2 > 0))
 		{
 			SetFan2Value(u8Fan_Init_Value);
+		}
+		else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		{
+			Fan2FullOff();
 		}
 		else
 		{
@@ -1741,7 +1761,7 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		else if ((u16Fan2_Speed <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
 		{
 			Fan2FullOff();
 		}
@@ -2695,9 +2715,26 @@ void ResetDebugTemperatureVariable(void)
 }
 
 #ifdef SUPPORT_FAN_CLEAN
-void FanReverseCount(void)
+void FanReverseCheck(void)
 {
-	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN))
+	if (u8Fan1_Dbg_RPM != 0x00)
+	{
+		// Ensure fan speed is 0, then change rotation direction
+		if ((u16Fan1_Speed == 0)
+				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active) || (u16Fan2_Speed == 0))
+		   )
+		{
+			if (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) && !IS_FAN_REVERSE())
+			{
+				FAN_REVERSE();
+			}
+			else
+			{
+				FAN_FORWARD();
+			}
+		}
+	}
+	else if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN))
 	{
 		// Ensure fan speed is 0, then change rotation direction
 		if ((u16Fan1_Speed == 0)

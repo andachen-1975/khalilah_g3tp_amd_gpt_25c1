@@ -1561,6 +1561,30 @@ void PM2_Cmd_A5(void)
 }
 
 /*
+ * PM2 Command 0xA6 : Controls fan direction
+ * Used for factory test fan clean function.
+ */
+void PM2_Cmd_A6(void)
+{
+	PM2DataCount = 0x01;
+}
+
+void PM2_Cmd_A6Data(void)
+{
+	if (PM2DataCount == 0)
+	{
+		if (PM2Data[0] != 0)
+		{
+			SET_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
+		}
+		else
+		{
+			CLEAR_MASK(u8FACTORY_MODE, FACTORY_FAN_CLEAN);
+		}
+	}
+}
+
+/*
  * Command A8H : TS_RST on/off
  */
 void PM2_Cmd_A8(void)
@@ -2166,6 +2190,10 @@ void Hook_68Port(UINT8 pPM2Cmd)
 		PM2_Cmd_A3Data();
 		break;
 
+	case 0xA6:
+		PM2_Cmd_A6Data();
+		break;
+
 	case 0xB2:
 		PM2_Cmd_B2Data();
 		break;
@@ -2446,6 +2474,10 @@ void Hook_6CPort(UINT8 pPM2Cmd)
 
 	case 0xA5:
 		PM2_Cmd_A5();
+		break;
+
+	case 0xA6:
+		PM2_Cmd_A6();
 		break;
 
 	case 0xA8:

@@ -535,6 +535,7 @@ typedef struct _IVT_DBG
 #define US_KB_Support_BR          	BIT7	/* 1: */
 #define u8FACTORY_MODE      	  	ECMEM_U8(OEMRAM2+0x65)
 #define FnKeyScanCode               BIT0    /* 1: enable test 0: disable test */
+#define FACTORY_FAN_CLEAN			BIT1	/* 1: enable test 0: disable test*/
 #define u8Hotkey_Delay_Time 		ECMEM_U8(OEMRAM2+0x66)
 #define u8Disable_ME_Hotkey         ECMEM_U8(OEMRAM2+0x67)
 #define DME_Hotkey1                 BIT0	/* 1: */
