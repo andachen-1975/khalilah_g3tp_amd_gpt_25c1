@@ -45,9 +45,9 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 26C1 ARL-HXR";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "28061M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "28071M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "280600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "280700";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == G3W_RPL_HXR)
@@ -62,9 +62,9 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 26C1 RPL-HXR";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "29061M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "29071M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "290600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "290700";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else // (PROJECT_PLATFORM == G3WB_PTL_H)
@@ -79,9 +79,9 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Hanna 26C1 PTL-H";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "30061M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "30071M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "300600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "300700";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
