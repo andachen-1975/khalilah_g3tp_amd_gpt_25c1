@@ -4726,8 +4726,11 @@ void ThermistorHibernation(void)		// [CHECKED]
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-			case PTL_H_UMA_H444_10Xe:
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_other;   // 80C, LID close mode.
+				break;
+				
+			case PTL_H_UMA_H444_10Xe:
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_H444;   // 80C, LID close mode.
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
@@ -4747,8 +4750,11 @@ void ThermistorHibernation(void)		// [CHECKED]
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-			case PTL_H_UMA_H444_10Xe:
 				u8Thm_Lid_Shutdown_Temp = Local_HOT_C_other;      // 85C, LID open to clamshell mode
+				break;
+
+			case PTL_H_UMA_H444_10Xe:
+				u8Thm_Lid_Shutdown_Temp = Local_HOT_C_H444;      // 85C, LID open to clamshell mode
 				break;
 
 			case PTL_H_UMA_H404_4Xe :

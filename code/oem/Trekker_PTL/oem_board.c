@@ -175,12 +175,15 @@ UINT16 SetupHwVcLimit(void)
 	{
 	case PTL_H_UMA_H12Xe    :
 	case PTL_H_UMA_H484_4Xe :
+		return 0x010C;	// 75
+		break;
+
 	case PTL_H_UMA_H444_10Xe:
-		return 0x013D;	// 85
+		return 0x00FD;	// 77
 		break;
 
 	case PTL_H_UMA_H404_4Xe :
-		return 0x0156;	// 82
+		return 0x0137;	// 70
 		break;
 
 	default:
