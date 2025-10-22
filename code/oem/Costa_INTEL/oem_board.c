@@ -189,8 +189,8 @@ UINT16 SetupHwVcLimit(void)
 
 	case RPL_H_45W_TI_UMA:
 	case RPL_H_45W_RTK_UMA:
-		/* define 77C to assert alarm (3% thermistor) */
-		u16hw_vc_limit = 0x0184;
+		/* define 88C to assert alarm (3% thermistor) */
+		u16hw_vc_limit = 0x0124;
 		break;
 #endif
 #if (PROJECT_PLATFORM == OB3_TWL)
