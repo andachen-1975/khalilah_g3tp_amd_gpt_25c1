@@ -431,9 +431,9 @@ void RT_GET_CRC_FW_VER(void)
 		break;
 
 	case PTL_H_UMA_H404_4Xe :
-		u8RT_CRC1_Tbl = 0xF1;
-		u8RT_CRC2_Tbl = 0xDF;
-		u8RT_FW_VERSION_Tbl = 0x0C;
+		u8RT_CRC1_Tbl = 0x0F;
+		u8RT_CRC2_Tbl = 0xBB;
+		u8RT_FW_VERSION_Tbl = 0x00;
 		break;
 
 	default:
