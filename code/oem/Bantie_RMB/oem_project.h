@@ -646,7 +646,7 @@
 	#define SUPPORT_TI_6699x			FALSE
 	#define PD_ONE_CHIP_ONE_PORT		FALSE
 	#define Support_PD_UPCtrl
-	#define SUP_RTK_UCSI_MSG
+	// #define SUP_RTK_UCSI_MSG
 	#define RTK_Unify_Mod_ID
 	#define SUPPORT_REIMER_UPDATE 		FALSE
 	#define SUP_UCSI_CON_RESET_WA		TRUE

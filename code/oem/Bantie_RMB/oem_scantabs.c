@@ -1700,9 +1700,6 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 
 	if (event==MAKE_EVENT)
 	{
-		u8WMI_HOTKEY = WMI_ACTION_MODE;
-		ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
-
 		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 		{
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
@@ -1712,6 +1709,7 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 			SET_MASK(u8SYS_MISC1, action_key_en);
 		}
 
+		ECQEvent(Q_FN_SHIFT, SCIMODE_NORMAL);
 		FnLock_LED_Control();
 	}
 }
