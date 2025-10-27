@@ -4711,21 +4711,25 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-	/* TM6 Fan Override */
-	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
-	{
-		SET_MASK(u8SYS_MISC6, fan_override);
-	}
-	else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
-	{
-		CLEAR_MASK(u8SYS_MISC6, fan_override);
-	}
-
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
-			//&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
-			//&& (Read_HDMI_In() == 0)
+			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
+			&& (Check_HDMI_IN() == 0)
 	   )
 	{
+		/* TM6 Fan Override */
+		if ((u8T_FAN_OVERRIDE_ON_TEMP != 0) && (u8T_FAN_OVERRIDE_OFF_TEMP != 0))
+		{
+			if (u8THERMISTOR1_TEMP >= u8T_FAN_OVERRIDE_ON_TEMP)
+			{
+				SET_MASK(u8SYS_MISC6, fan_override);
+			}
+			else if (u8THERMISTOR1_TEMP <= u8T_FAN_OVERRIDE_OFF_TEMP)
+			{
+				CLEAR_MASK(u8SYS_MISC6, fan_override);
+			}
+		}
+
+		/* TM6 PROCHOT Control */
 		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
@@ -4742,6 +4746,31 @@ void ThermistorHibernation(void)		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		}
 
+		/* TM6 hibernation */
+		if (u8Thm_Lid_S4_Temp != 0)
+		{
+			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_S4_Temp)
+			{
+				u16Thm_Lid_S4_Cnt++;
+
+				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
+				{
+					u8CPU_TEMP = u8CPU_TjMax;
+					u16Thm_Lid_S4_Cnt = 0;
+					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+				}
+			}
+			else
+			{
+				u16Thm_Lid_S4_Cnt = 0;
+			}
+		}
+		else
+		{
+			u16Thm_Lid_S4_Cnt = 0;
+		}
+
+		/* TM6 EC shutdown */
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
@@ -4766,17 +4795,18 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 	else
 	{
+		CLEAR_MASK(u8SYS_MISC6, fan_override);
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
-	if ((IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
-			//|| ((u8THERMAL_MODE & 0x0F) != performance_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
+#if 0
+			&& (((u8THERMAL_MODE & 0x0F) != performance_mode) && ((u8THERMAL_MODE & 0x0F) != extreme_mode))
+#endif
 	   )
 	{
-		/*
-		 * CPU hot to S4 disble in Factory mode and OGH performance mode
-		 */
+		/* TM6 hibernation */
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
 			u8Thmister_Hot_Cnt++;
@@ -4792,6 +4822,47 @@ void ThermistorHibernation(void)		// [CHECKED]
 		else
 		{
 			u8Thmister_Hot_Cnt = 0;
+		}
+
+		/* TM6 Fan lock */
+		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
+		{
+			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 || u16Fan2_Speed == 0))
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
+			else
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
 		}
 	}
 	else

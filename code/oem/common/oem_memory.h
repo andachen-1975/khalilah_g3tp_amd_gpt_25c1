@@ -596,7 +596,10 @@ typedef struct _IVT_DBG
 #define u8GPU_Event	    			ECMEM_U8(OEMRAM2+0x90)
 #define need_send_Q46       		BIT2  	/* 1: */
 #define hp_ogh_gpu_dx				BIT4	/* 1: HP OGH write GPU DX to EC */
-/* Free 0x0291 ~ 0x0297 */
+
+#define u8FanLockTripTemp			ECMEM_U8(OEMRAM2+0x91)	/*For TMS6 FanLock*/
+/* Free 0x0292 ~ 0x0297 */
+
 
 /* ### 0x0298 ~ 0x02B7 ###
  * ACPI-EC Notify Variable Location
@@ -1729,6 +1732,8 @@ typedef struct _SYS_AVG_W
 
 /* Free 0x04A9 */
 #define u16CPU_Present_Count     	ECMEM_U16(OEMRAM4+0xAA)
+
+
 /* Free 0x04AC ~ 0x04AF */
 
 /* ### 0x04B0 ~ 0x04B7 ###
@@ -2176,8 +2181,9 @@ typedef struct _AMD_GPU_Data
 #define Trigger62368SetWatt     	BIT0
 #define u8Thermistor4_Dbg_Temp		ECMEM_U8(OEMRAM5+0xF2)
 
-
-/* Free 0x05F3 ~ 0x05F7 */
+#define u8Thm_Lid_S4_Temp				ECMEM_U8(OEMRAM5+0xF3)
+#define u16Thm_Lid_S4_Time				ECMEM_U16(OEMRAM5+0xF4)
+#define u16Thm_Lid_S4_Cnt				ECMEM_U16(OEMRAM5+0xF6)
 
 /* ### 0x05F8 ~ 0x05FF ###
  * OEM G-Sensor function
@@ -4146,7 +4152,9 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
 #define u8CPU_Prochot_Count			ECMEM_U8(OEMRAM11+0xEA)
 #define u8NV_data					ECMEM_U8(OEMRAM11+0xEB)
-/* Free 0x11EC ~ 0x11EF */
+#define	u16FanLock_Time				ECMEM_U16(OEMRAM11+0xEC)
+#define u16FanLock_Cnt				ECMEM_U16(OEMRAM11+0xEE)
+
 
 #define u8LDO_Off_Delay_Time		ECMEM_U8(OEMRAM11+0xF0)
 #define	u8MCPP_WA_Time1				ECMEM_U8(OEMRAM11+0xF1)

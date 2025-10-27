@@ -57,13 +57,30 @@ const thermal ThermalTable1_0B3_1Fan[] =
 	{   0,  99,  48,  40,  47,  42,  29,   0  }, // Level 2
 	{   0,  99,  50,  44,  49,  44,  31,   0  }, // Level 3
 	{  58,  48,  52,  47,  51,  46,  33,   0  }, // Level 4
-	{ 127,  52,  67,  49, 127,  48,  37,   0  }, // Level 5
-	{ 127,  65, 127,  56, 127,  52,  40,   0  }, // Level 6
+	{  80,  52,  67,  49,  75,  48,  37,   0  }, // Level 5
+	{  85,  65, 127,  56,  78,  52,  40,   0  }, // Level 6
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 7
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 8
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 9
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 10
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 11
+};
+
+const thermal ThermalTable1_0B3_1Fan_17Inch[] =
+{
+	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
+	{   0,  99,  42,   0,  43,   0,  23,   0  }, // Level 0
+	{   0,  99,  46,  38,  44,  41,  23,   0  }, // Level 1
+	{   0,  99,  48,  40,  45,  43,  25,   0  }, // Level 2
+	{   0,  99,  50,  44,  47,  44,  27,   0  }, // Level 3
+	{   0,  99,  52,  47,  49,  46,  30,   0  }, // Level 4
+	{  55,  45,  67,  49,  51,  48,  33,   0  }, // Level 5
+	{  63,  50, 127,  56,  54,  50,  36,   0  }, // Level 6
+	{  88,  60, 127,  56,  67,  53,  40,   0  }, // Level 7
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 8
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 9
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 10
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 11
 };
 #else
 const thermal ThermalTable1_0B3_1Fan[] =
@@ -82,7 +99,6 @@ const thermal ThermalTable1_0B3_1Fan[] =
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 10
 	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 11
 };
-#endif
 
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =
 {
@@ -100,22 +116,23 @@ const thermal ThermalTable1_0B3_1Fan_17Inch[] =
 	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 10
 	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 11
 };
+#endif
 
 const thermal ThermalTable1_0B3_2Fan[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  42,   0,  42,   0,  29,    0 }, // Level 0
-	{   0,  99,  44,  41,  44,  41,  29,    0 }, // Level 1
-	{   0,  99,  46,  42,  46,  42,  29,   31 }, // Level 2
-	{   0,  99,  48,  44,  48,  44,  31,   33 }, // Level 3
-	{  65,  55,  50,  46,  50,  46,  33,   36 }, // Level 4
-	{  70,  60,  52,  48,  52,  48,  36,   40 }, // Level 5
-	{  75,  65,  54,  50,  54,  50,  41,   44 }, // Level 6
-	{  80,  70,  56,  52,  56,  52,  44,   48 }, // Level 7
-	{ 127,  75, 127,  54, 127,  54,  48,   52 }, // Level 8
-	{ 127,  75, 127,  54, 127,  54,  48,   52 }, // Level 9
-	{ 127,  75, 127,  54, 127,  54,  48,   52 }, // Level 10
-	{ 127,  75, 127,  54, 127,  54,  48,   52 }, // Level 11
+	{   0,  99,  42,   0,  47,   0,  29,    0 }, // Level 0
+	{   0,  99,  44,  41,  49,  41,  29,    0 }, // Level 1
+	{   0,  99,  46,  42,  51,  43,  29,   31 }, // Level 2
+	{   0,  99,  48,  44,  53,  45,  31,   33 }, // Level 3
+	{  65,  55,  50,  46,  55,  47,  33,   36 }, // Level 4
+	{  70,  60,  52,  48,  57,  49,  36,   40 }, // Level 5
+	{  75,  65,  54,  50,  59,  51,  41,   44 }, // Level 6
+	{  80,  70,  56,  52,  61,  53,  44,   48 }, // Level 7
+	{ 127,  75, 127,  54, 127,  55,  48,   52 }, // Level 8
+	{ 127,  75, 127,  54, 127,  55,  48,   52 }, // Level 9
+	{ 127,  75, 127,  54, 127,  55,  48,   52 }, // Level 10
+	{ 127,  75, 127,  54, 127,  55,  48,   52 }, // Level 11
 };
 
 const thermal ThermalTable1_FullSpeed[] =
@@ -857,34 +874,52 @@ void InitThermalTable1(void)
 		{
 			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;
 			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_45W;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_45W;
 			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_45W;
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_45W;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4;
-			u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+			u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_45W_InBag;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_HOT_S4_45W;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_45W;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_45W;
+			u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4_45W;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_45W;
+			u16FanLock_Time = Fanlock_S4_Time_45W;
 		}
 		else
 		{
 			if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 			{
 				u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_17Inch;
+				u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_15W_17Inch;
+				u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch;
 				u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_17Inch;
 				u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_17Inch;
-				u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_17Inch;
-				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+				u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_15W_17Inch_InBag;
+				u16Thm_Lid_S4_Time = TIME_LOCAL_HOT_S4_15W_17Inch_InBag;
+				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_17Inch;
 				u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+				u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_17Inch;
+				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4_15W_17Inch_InBag;
+				u8FanLockTripTemp =	Fanlock_S4_Temp_15W_17Inch;
+				u16FanLock_Time = Fanlock_S4_Time_15W_17Inch;
 			}
 			else
 			{
 				u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_16Inch;
+				u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_15W_16Inch;
+				u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch;
 				u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_16Inch;
 				u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_16Inch;
-				u8Local_Hot_Temp = TLOCAL_HOT_S4;
-				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+				u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_15W_16Inch_InBag;
+				u16Thm_Lid_S4_Time = TIME_LOCAL_HOT_S4_15W_16Inch_InBag;
+				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_16Inch;
 				u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+				u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_16Inch;
+				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4_15W_16Inch_InBag;
+				u8FanLockTripTemp =	Fanlock_S4_Temp_15W_16Inch;
+				u16FanLock_Time = Fanlock_S4_Time_15W_16Inch;
 			}
 		}
 
@@ -2495,10 +2530,8 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		}
 
 #ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-#if (PLATFORM_ID == INTEL_PLATFORM)
 		/* compare 16s/8s average temperature!! */
-		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
-#endif
+		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_16S_Temp);
 #endif
 		uCPU_Temp_Data.CPU_Temp_32s_Index++;
 
@@ -2525,12 +2558,6 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 			}
 		}
 
-#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-#if (PLATFORM_ID == AMD_PLATFORM)
-		/* compare 32s/8s average temperature!! */
-		u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_32S_Temp);
-#endif
-#endif
 #ifdef WA_CPU_TEMP_ABNORMAL
 		u8CPU_TEMP_Backup = u8CPU_TEMP;
 #endif

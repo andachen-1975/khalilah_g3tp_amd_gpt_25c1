@@ -835,39 +835,37 @@ void InitThermalTable1(void)
 
 		u8Fan1_ExcepLv = 0;
 
-		if (IS_SUPPORT_FAN2())
+		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;
-			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED;
-			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_45W;
-			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_45W;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4;
-			u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_17Inch;
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_15W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch;
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_17Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_15W_17Inch_InBag;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_HOT_S4_15W_17Inch_InBag;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_17Inch;
+			u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4_15W_17Inch_InBag;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_15W_17Inch;
+			u16FanLock_Time = Fanlock_S4_Time_15W_17Inch;
 		}
 		else
 		{
-			if (IS_MASK_SET(u8SYS_MISC4, ace_17))
-			{
-				u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_17Inch;
-				u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_17Inch;
-				u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_17Inch;
-				u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_17Inch;
-				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-				u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
-			}
-			else
-			{
-				u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_16Inch;
-				u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_16Inch;
-				u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_16Inch;
-				u8Local_Hot_Temp = TLOCAL_HOT_S4;
-				u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4;
-				u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-				u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
-			}
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_16Inch;
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch;
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_16Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_15W_16Inch_InBag;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_HOT_S4_15W_16Inch_InBag;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_16Inch;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_15W_16Inch;
+			u8Thmister_Hot_Time  = TIME_LOCAL_HOT_S4_15W_16Inch_InBag;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_15W_16Inch;
+			u16FanLock_Time = Fanlock_S4_Time_15W_16Inch;
 		}
 
 		/* if UMA sku please set 0!! */
@@ -2477,10 +2475,8 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		}
 
 #ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-#if (PLATFORM_ID == INTEL_PLATFORM)
 		/* compare 16s/8s average temperature!! */
-		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
-#endif
+		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_16S_Temp);
 #endif
 		uCPU_Temp_Data.CPU_Temp_32s_Index++;
 
@@ -2507,12 +2503,6 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 			}
 		}
 
-#ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
-#if (PLATFORM_ID == AMD_PLATFORM)
-		/* compare 32s/8s average temperature!! */
-		u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_32S_Temp) ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_32S_Temp);
-#endif
-#endif
 #ifdef WA_CPU_TEMP_ABNORMAL
 		u8CPU_TEMP_Backup = u8CPU_TEMP;
 #endif
