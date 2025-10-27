@@ -2245,11 +2245,28 @@ UINT8 S3_S0Variable(void)
 
 	/*
 	 * Add send key when user any key wake on M.S
+	 * Keep EC Q-Event when system from M.S and OS will query wake source when
+	 * resume.
 	 */
-	if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+	if (u8SYS_WAKE_SOURCE != 0)
 	{
-		simple_code(0x65, MAKE_EVENT);            // undefine key make code
-		simple_code(0x65, BREAK_EVENT);           // undefine key break code
+		if (IS_MASK_SET(u8SYS_WAKE_SOURCE, acin_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE, bat_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,lid_wake))
+		{
+			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+		{
+			simple_code(0x65, MAKE_EVENT);            // undefine key make code
+			simple_code(0x65, BREAK_EVENT);           // undefine key break code
+		}
 	}
 
 #endif
