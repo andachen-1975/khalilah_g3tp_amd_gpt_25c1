@@ -992,6 +992,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_17Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_PTL_15W_17Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_PTL_15W_17Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_PTL_15W_17Inch;
+			u16FanLock_Time = Fanlock_S4_Time_PTL_15W_17Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1071,6 +1075,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_16Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_PTL_15W_16Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_PTL_15W_16Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_PTL_15W_16Inch;
+			u16FanLock_Time = Fanlock_S4_Time_PTL_15W_16Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1159,6 +1167,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_RPL_15W_17Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_RPL_15W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_RPL_15W_17Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_RPL_15W_17Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_RPL_15W_17Inch;
+			u16FanLock_Time = Fanlock_S4_Time_RPL_15W_17Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1239,6 +1251,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_RPL_15W_16Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_16Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_RPL_15W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_RPL_15W_16Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_RPL_15W_16Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_RPL_15W_16Inch;
+			u16FanLock_Time = Fanlock_S4_Time_RPL_15W_16Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1321,6 +1337,10 @@ void InitThermalTable1(void)
 		u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_RPL_45W;
 		u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_RPL_45W;
 		u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_RPL_45W;
+		u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_RPL_45W;
+		u16Thm_Lid_S4_Time = TIME_LOCAL_S4_RPL_45W;
+		u8FanLockTripTemp =	Fanlock_S4_Temp_RPL_45W;
+		u16FanLock_Time = Fanlock_S4_Time_RPL_45W;
 		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1408,6 +1428,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_TWL_9W_17Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_TWL_9W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_TWL_9W_17Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_TWL_9W_17Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_TWL_9W_17Inch;
+			u16FanLock_Time = Fanlock_S4_Time_TWL_9W_17Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1488,6 +1512,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_TWL_9W_16Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_16Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_TWL_9W_16Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_TWL_9W_16Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_TWL_9W_16Inch;
+			u16FanLock_Time = Fanlock_S4_Time_TWL_9W_16Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1573,6 +1601,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_TWL_15W_17Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_TWL_15W_17Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_TWL_15W_17Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_TWL_15W_17Inch;
+			u16FanLock_Time = Fanlock_S4_Time_TWL_15W_17Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1653,6 +1685,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_TWL_15W_16Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_16Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_TWL_15W_16Inch;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_TWL_15W_16Inch;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_TWL_15W_16Inch;
+			u16FanLock_Time = Fanlock_S4_Time_TWL_15W_16Inch;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1740,6 +1776,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_17Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_17Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_ARL_15W;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_ARL_15W;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_ARL_15W;
+			u16FanLock_Time = Fanlock_S4_Time_ARL_15W;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
@@ -1819,6 +1859,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_16Inch;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch;
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch;
+			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_ARL_15W;
+			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_ARL_15W;
+			u8FanLockTripTemp =	Fanlock_S4_Temp_ARL_15W;
+			u16FanLock_Time = Fanlock_S4_Time_ARL_15W;
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 

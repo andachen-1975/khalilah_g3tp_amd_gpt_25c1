@@ -163,7 +163,7 @@ typedef enum
 #define TLOCAL_PROCHOT_OFF_PTL_15W_17Inch	0
 
 #define TLOCAL_PROCHOT_ON_RPL_15W_16Inch	74
-#define TLOCAL_PROCHOT_OFF_RPL_15W_16Inch	69
+#define TLOCAL_PROCHOT_OFF_RPL_15W_16Inch	40
 #define TLOCAL_PROCHOT_ON_RPL_15W_17Inch	0
 #define TLOCAL_PROCHOT_OFF_RPL_15W_17Inch	0
 
@@ -171,9 +171,9 @@ typedef enum
 #define TLOCAL_PROCHOT_OFF_RPL_45W			62
 
 #define TLOCAL_PROCHOT_ON_TWL_9W_16Inch		74
-#define TLOCAL_PROCHOT_OFF_TWL_9W_16Inch	69
+#define TLOCAL_PROCHOT_OFF_TWL_9W_16Inch	40
 #define TLOCAL_PROCHOT_ON_TWL_15W_16Inch	74
-#define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	69
+#define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	40
 
 #define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		0
 #define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	0
@@ -192,7 +192,7 @@ typedef enum
 #define TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch			300
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_16Inch	77
-#define TIME_LOCAL_SHUTDOWN_RPL_15W_16Inch			10
+#define TIME_LOCAL_SHUTDOWN_RPL_15W_16Inch			0
 #define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_15W_17Inch	73
 #define TIME_LOCAL_SHUTDOWN_RPL_15W_17Inch			10
 
@@ -200,14 +200,44 @@ typedef enum
 #define TIME_LOCAL_SHUTDOWN_RPL_45W					10
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_16Inch		77
-#define TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch			10
+#define TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch			0
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_16Inch	77
-#define TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch			10
+#define TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch			0
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_17Inch		73
 #define TIME_LOCAL_SHUTDOWN_TWL_9W_17Inch			10
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_17Inch	73
 #define TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch			10
+
+/*
+ * EC S4 : Local Temperature over limit and timeout
+ */
+#define TLOCAL_LID_CLOSE_S4_PTL_15W_16Inch			0
+#define TIME_LOCAL_S4_PTL_15W_16Inch				0
+#define TLOCAL_LID_CLOSE_S4_PTL_15W_17Inch			0
+#define TIME_LOCAL_S4_PTL_15W_17Inch				0
+
+#define TLOCAL_LID_CLOSE_S4_RPL_15W_16Inch			76
+#define TIME_LOCAL_S4_RPL_15W_16Inch				10
+#define TLOCAL_LID_CLOSE_S4_RPL_15W_17Inch			0
+#define TIME_LOCAL_S4_RPL_15W_17Inch				0
+
+#define TLOCAL_LID_CLOSE_S4_RPL_45W					0
+#define TIME_LOCAL_S4_RPL_45W						0
+
+#define TLOCAL_LID_CLOSE_S4_TWL_9W_16Inch			76
+#define TIME_LOCAL_S4_TWL_9W_16Inch					10
+#define TLOCAL_LID_CLOSE_S4_TWL_15W_16Inch			76
+#define TIME_LOCAL_S4_TWL_15W_16Inch				10
+
+#define TLOCAL_LID_CLOSE_S4_TWL_9W_17Inch			0
+#define TIME_LOCAL_S4_TWL_9W_17Inch					0
+#define TLOCAL_LID_CLOSE_S4_TWL_15W_17Inch			0
+#define TIME_LOCAL_S4_TWL_15W_17Inch				0
+
+#define TLOCAL_LID_CLOSE_S4_ARL_15W					0
+#define TIME_LOCAL_S4_ARL_15W						0
+
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
@@ -238,6 +268,36 @@ typedef enum
 #define TLOCAL_HOT_S4_TWL_15W_17Inch		78
 #define TIME_LOCAL_HOT_S4_TWL_15W_17Inch	20
 
+/*
+ * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
+ */
+#define	Fanlock_S4_Temp_PTL_15W_16Inch		0
+#define	Fanlock_S4_Time_PTL_15W_16Inch		0
+#define	Fanlock_S4_Temp_PTL_15W_17Inch		0
+#define	Fanlock_S4_Time_PTL_15W_17Inch		0
+
+#define	Fanlock_S4_Temp_RPL_15W_16Inch		44
+#define	Fanlock_S4_Time_RPL_15W_16Inch		180
+#define	Fanlock_S4_Temp_RPL_15W_17Inch		0
+#define	Fanlock_S4_Time_RPL_15W_17Inch		0
+
+#define	Fanlock_S4_Temp_RPL_45W				0
+#define	Fanlock_S4_Time_RPL_45W				0
+
+#define	Fanlock_S4_Temp_TWL_9W_16Inch		47
+#define	Fanlock_S4_Time_TWL_9W_16Inch		180
+#define	Fanlock_S4_Temp_TWL_15W_16Inch		47
+#define	Fanlock_S4_Time_TWL_15W_16Inch		180
+
+#define	Fanlock_S4_Temp_TWL_9W_17Inch		0
+#define	Fanlock_S4_Time_TWL_9W_17Inch		0
+#define	Fanlock_S4_Temp_TWL_15W_17Inch		0
+#define	Fanlock_S4_Time_TWL_15W_17Inch		0
+
+#define	Fanlock_S4_Temp_ARL_15W				0
+#define	Fanlock_S4_Time_ARL_15W				0
+#define	Fanlock_S4_Temp_ARL_45W				0
+#define	Fanlock_S4_Time_ARL_45W				0
 /*
  * OST IR Sensor K/D/O/KL values
  */
