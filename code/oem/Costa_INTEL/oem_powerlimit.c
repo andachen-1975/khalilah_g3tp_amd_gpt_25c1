@@ -1695,6 +1695,13 @@ void PECI_Dynamic_Set(void)
 		u8Thermistor_Temp_LoLimit = 53;
 		break;
 
+	case PTL_H_15W_TI_UMA:
+	case PTL_H_15W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 55;
+		u8Thermistor_Temp_LoLimit = 50;
+		break;
 	default:
 		u16PL1_HiLimit_Watt = (15*8);
 		u16PL1_LoLimit_Watt = (9*8);

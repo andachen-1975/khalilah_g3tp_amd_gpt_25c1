@@ -107,8 +107,8 @@ typedef enum
 #define K_FAN1_OVERRIDE_SPEED			48
 #define K_FAN2_OVERRIDE_SPEED			51
 
-#define T_FAN_OVERRIDE_ON_TEMP_PTL_15W_16Inch	0
-#define T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_16Inch	0
+#define T_FAN_OVERRIDE_ON_TEMP_PTL_15W_16Inch	71
+#define T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_16Inch	66
 #define T_FAN_OVERRIDE_ON_TEMP_PTL_15W_17Inch	0
 #define T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_17Inch	0
 
@@ -157,8 +157,8 @@ typedef enum
 #define TLOCAL_PROCHOT_ON					72
 #define TLOCAL_PROCHOT_OFF					68
 
-#define TLOCAL_PROCHOT_ON_PTL_15W_16Inch	0
-#define TLOCAL_PROCHOT_OFF_PTL_15W_16Inch	0
+#define TLOCAL_PROCHOT_ON_PTL_15W_16Inch	74
+#define TLOCAL_PROCHOT_OFF_PTL_15W_16Inch	20
 #define TLOCAL_PROCHOT_ON_PTL_15W_17Inch	0
 #define TLOCAL_PROCHOT_OFF_PTL_15W_17Inch	0
 
@@ -186,8 +186,8 @@ typedef enum
 #define TLOCAL_LID_CLOSE_SHUTDOWN					72
 #define TIME_LOCAL_SHUTDOWN							300
 
-#define TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch	0
-#define TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch			300
+#define TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch	77
+#define TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch			0
 #define TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_17Inch	0
 #define TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch			300
 
@@ -212,8 +212,8 @@ typedef enum
 /*
  * EC S4 : Local Temperature over limit and timeout
  */
-#define TLOCAL_LID_CLOSE_S4_PTL_15W_16Inch			0
-#define TIME_LOCAL_S4_PTL_15W_16Inch				0
+#define TLOCAL_LID_CLOSE_S4_PTL_15W_16Inch			76
+#define TIME_LOCAL_S4_PTL_15W_16Inch				10
 #define TLOCAL_LID_CLOSE_S4_PTL_15W_17Inch			0
 #define TIME_LOCAL_S4_PTL_15W_17Inch				0
 
@@ -245,8 +245,8 @@ typedef enum
 #define TLOCAL_HOT_S4						97
 #define TIME_LOCAL_HOT_S4					10
 
-#define TLOCAL_HOT_S4_PTL_15W_16Inch		97
-#define TIME_LOCAL_HOT_S4_PTL_15W_16Inch	10
+#define TLOCAL_HOT_S4_PTL_15W_16Inch		82
+#define TIME_LOCAL_HOT_S4_PTL_15W_16Inch	20
 #define TLOCAL_HOT_S4_PTL_15W_17Inch		97
 #define TIME_LOCAL_HOT_S4_PTL_15W_17Inch	10
 
@@ -271,8 +271,8 @@ typedef enum
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
-#define	Fanlock_S4_Temp_PTL_15W_16Inch		0
-#define	Fanlock_S4_Time_PTL_15W_16Inch		0
+#define	Fanlock_S4_Temp_PTL_15W_16Inch		43
+#define	Fanlock_S4_Time_PTL_15W_16Inch		180
 #define	Fanlock_S4_Temp_PTL_15W_17Inch		0
 #define	Fanlock_S4_Time_PTL_15W_17Inch		0
 
