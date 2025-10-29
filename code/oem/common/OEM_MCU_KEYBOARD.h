@@ -53,6 +53,7 @@
 	extern void MCUKeyboard_main(void);
 	extern void MCUKeyboard_FSM_handler(void);
 	extern void MCUKBRepeat_event(void);
+	extern UINT8 Hook_KBMCU_Boot_Key(void);
 	extern void FWupdate_status(void);
 	extern void Monitor_MCU_FW_Status(void);
 
