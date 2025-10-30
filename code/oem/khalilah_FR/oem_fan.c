@@ -1371,7 +1371,11 @@ void process_fan1(void)		// [CHECKED]
 			}
 		}
 	}
-	else if (u8Fan1_Dbg_RPM != 0x00)
+	else if ((u8Fan1_Dbg_RPM != 0x00)
+#ifdef SUPPORT_FAN_CLEAN
+			 || (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+#endif
+			)
 	{
 		/* In RPM debug mode */
 		u8FAN_CTRL_OWNER = 0x02;
@@ -1387,7 +1391,7 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		else if (u16Target_RPM1 == 0)
 		{
 			Fan1FullOff();
 		}
@@ -1699,7 +1703,11 @@ void process_fan2(void)		// [CHECKED]
 			}
 		}
 	}
-	else if (u8Fan2_Dbg_RPM != 0x00)
+	else if ((u8Fan2_Dbg_RPM != 0x00)
+#ifdef SUPPORT_FAN_CLEAN
+			 || (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+#endif
+			)
 	{
 		/* In RPM debug mode */
 		u8FAN_CTRL_OWNER |= 0x20;
@@ -1715,7 +1723,7 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		else if (u16Target_RPM2 == 0)
 		{
 			Fan2FullOff();
 		}
