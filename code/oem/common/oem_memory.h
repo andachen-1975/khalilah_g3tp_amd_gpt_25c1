@@ -1869,6 +1869,8 @@ typedef struct _EVT_DEB_Data
 	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* 1: */
 
 	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define DEFAULT_RESET_WDT_TIME				0x07	/* set WDT 1 reset counter as 11-second */
+	#define SECOND_SEGMENT_RESET_WDT_TIME		0x00	/* set WDT 1 reset counter as 4-second */
 	#define BRAM_SET_SIGNATURE					0x55
 	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
