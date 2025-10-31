@@ -599,7 +599,7 @@
 // DPTF
 //-----------------------------------------------------------------------------
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
-//#define SUP_DDT_NOTIFY
+#define SUP_DDT_NOTIFY
 
 
 //-----------------------------------------------------------------------------
