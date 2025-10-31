@@ -4742,7 +4742,8 @@ static UINT8 i2c_rt_lpm_set_dp_cfg_vdo(UINT8 portnum_on_vendor_pd)
 	}
 	else
 	{
-		u8RTK_PD_HiRes_Data = 0x00;	/* (default & detection mode) */
+		// For RTK common fullprint , before is 0x00.
+		u8RTK_PD_HiRes_Data = 0x08;	/* (default & detection mode) */
 	}
 
 	s->cmd = 0x08;
