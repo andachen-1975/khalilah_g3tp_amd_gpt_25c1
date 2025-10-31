@@ -3431,7 +3431,12 @@ void ECNotifyDTT(void)
 
 	if ((u16PD_SysWatt >= (100*2)) && (u8BAT1_RSOC >= 20))
 	{
-		SET_MASK(u8DTTStatus, HP_DTT_AC_PERF);
+		if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_AC_PERF))
+		{
+			SET_MASK(u8DTTStatus, HP_DTT_AC_PERF);
+			CLEAR_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+			CLEAR_MASK(u8DTTStatus, HP_DTT_BALANCE);
+		}
 	}
 	else
 	{
@@ -3441,14 +3446,22 @@ void ECNotifyDTT(void)
 		if ((u16PD_SysWatt >= (45*2))
 				|| (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC >= 20)))
 		{
-			CLEAR_MASK(u8DTTStatus, HP_DTT_BALANCE);
-			SET_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+			if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_DC_PERF))
+			{
+				CLEAR_MASK(u8DTTStatus, HP_DTT_BALANCE);
+				SET_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+				ECQEvent(Q_ChangeDTT, SCIMODE_NORMAL);
+			}
 		}
 		else if ((u16PD_SysWatt < (45*2))
 				 || (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC < 20)))
 		{
-			CLEAR_MASK(u8DTTStatus, HP_DTT_DC_PERF);
-			SET_MASK(u8DTTStatus, HP_DTT_BALANCE);
+			if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_BALANCE))
+			{
+				CLEAR_MASK(u8DTTStatus, HP_DTT_DC_PERF);
+				SET_MASK(u8DTTStatus, HP_DTT_BALANCE);
+				ECQEvent(Q_ChangeDTT, SCIMODE_NORMAL);
+			}
 		}
 		else
 		{
