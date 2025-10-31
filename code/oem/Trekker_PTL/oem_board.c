@@ -62,9 +62,9 @@ const sPhaseID PHASE_ID_TBL[]=
 	/*   lo_limit,            		Hi_limit,                   Phase_ID */
 	{	SELECT_BOARD_ID_LEVEL1_L,	SELECT_BOARD_ID_LEVEL1_H,	DB_Phase	},  /* Level 1, Range: 3V ~ 2.8096V */
 	{	SELECT_BOARD_ID_LEVEL2_L,	SELECT_BOARD_ID_LEVEL2_H,	SI_Phase	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	PV_Phase	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
-	{	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	MV_Phase	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
-	{	SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	ID_Reserved	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
+	{	SELECT_BOARD_ID_LEVEL3_L,	SELECT_BOARD_ID_LEVEL3_H,	SI_2_Phase	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	SELECT_BOARD_ID_LEVEL4_L,	SELECT_BOARD_ID_LEVEL4_H,	PV_Phase	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
+	{	SELECT_BOARD_ID_LEVEL5_L,	SELECT_BOARD_ID_LEVEL5_H,	MV_Phase	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
 	{	SELECT_BOARD_ID_LEVEL6_L,	SELECT_BOARD_ID_LEVEL6_H,	ID_Reserved	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
 	{	SELECT_BOARD_ID_LEVEL7_L,	SELECT_BOARD_ID_LEVEL7_H,	ID_Reserved	},  /* Level 7, Range: 1.1543V ~ 0.8262V */
 	{	SELECT_BOARD_ID_LEVEL8_L,	SELECT_BOARD_ID_LEVEL8_H,	ID_Reserved	},  /* Level 8, Range: 0.8232V ~ 0.4951V */
@@ -312,7 +312,7 @@ const struct board_pmic_fw_info_struct board_pmic_info[]=
 	{0,"G7JC_UMA_H484_H444  "},
 	{1,"G7JC_UMA_H404      	"},
 	{2,"G7JC_UMA_H12Xe      "},
-	{3,"G7JD_DIS_H12Xe      "},
+	{3,"G7JD_DIS_H484       "},
 #else
 	{0,"G7KB_UMA_H484_H444  "}, // only H484
 	{1,"G7KB_UMA_H12xe      "}, // H12Xe with H444
@@ -403,7 +403,7 @@ void RT_GET_CRC_FW_VER(void)
 		break;
 
 	case PTL_H_DIS :
-		u8RT_CRC1_Tbl = 0xFF;
+		u8RT_CRC1_Tbl = 0xC6;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x07;
 		break;
