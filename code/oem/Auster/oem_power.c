@@ -3980,6 +3980,29 @@ void MonitorHWPG(void)
 	}
 }
 
+#ifdef SUP_VCC1_RST
+void Monitor_VCC1_RST(void)
+{
+	if (SystemIsS0)
+	{
+		if (!Read_VCC1_RST())
+		{
+			u16VCC1_RST_Timer++;
+
+			if (u16VCC1_RST_Timer>10)
+			{
+				Oem_RequestTriggerS0S5(SC_VCC1S0Off, TurnOffRVCC);
+				u16VCC1_RST_Timer = 0x00;
+			}
+		}
+		else
+		{
+			u16VCC1_RST_Timer = 0x00;
+		}
+	}
+}
+#endif
+
 /**
  * @brief Monitors the IMVP (Intel Mobile Voltage Positioning) Power Good (PWRGD) signal.
  *
@@ -4328,6 +4351,9 @@ void SystemStateManager(void)
 	case SYSTEM_S0:
 		Monitor_IMVP_PWRGD();
 		MonitorHWPG();
+#ifdef SUP_VCC1_RST
+		Monitor_VCC1_RST();
+#endif
 		CheckPowerState();
 #if (AMD_THERMAL_SUPPORT)   // +20110921
 		MonitorGPUPG();

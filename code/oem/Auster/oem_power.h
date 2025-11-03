@@ -57,7 +57,9 @@
 #define SC_IMVP_Sx_S0Off        0x0C    /* System shutdown by Reading IMVP_PWRGD Fail in Sx_S0 power sequence */
 #define SC_IMVP_S0Off           0x0D    /* System shutdown by Reading IMVP_PWRGD Fail in S0 */
 #define SC_ThromistorShutdown   0x0E    /* System shutdown by Monitor SC_Thromistor over temp(75C) */
-
+#ifdef SUP_VCC1_RST
+	#define SC_VCC1S0Off		0x0F
+#endif
 /* 0x10 - 0x1F */
 #define SC_LCDClose             0x11    /* System shutdown by LCD close befor EC POWER OK */
 #define SC_S0SLPOff             0x15    /* System shutdown by S3/S4/S5 Off */
@@ -203,6 +205,9 @@ extern void SetPowerSeqStep(UINT8 u8pwr_step);
 extern void Oem_TriggerS3S0(void);
 extern void Oem_TriggerS5S0(void);
 extern void MonitorHWPG(void);
+#ifdef SUP_VCC1_RST
+	extern void Monitor_VCC1_RST(void);
+#endif
 extern void Monitor_IMVP_PWRGD(void);
 extern void CheckACINPowerOn(void);
 extern void Hook_LPCRST(void);
