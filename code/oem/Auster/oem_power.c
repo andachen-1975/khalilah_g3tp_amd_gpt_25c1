@@ -700,7 +700,7 @@ UINT8 PF_USB_OFF(void)
 		else
 		{
 			/* For TYPE-A Non USB Charge */
-#if (Support_AMD_ModernStandby)
+#ifdef AMD_MODERN_STANDBY_S3
 			USB_PWR_ON();
 #else
 			USB_PWR_OFF();
