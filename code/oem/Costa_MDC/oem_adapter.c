@@ -97,12 +97,13 @@ void AdapterOutProtectMethod(void)
 		u8SYS_DPLX = 3;
 		u8SYS_DPLX_MIN = 3;
 #else
-	SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+		SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
 
-	if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
-	{
-		SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
-	}
+		if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
+		{
+			SET_MASK(u8GPU_Prochot_Cause,GPU_AC_TO_DC);
+		}
+
 #endif
 	}
 	else
