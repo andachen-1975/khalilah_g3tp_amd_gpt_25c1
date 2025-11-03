@@ -2321,7 +2321,12 @@ void FanInitOn(void)
 	u8thm_Skip_Time = SkipCPUTempCnt;
 	u8CPU_TEMP = INIT_CPU_TEMP;
 	u8CPU_8S_Temp = INIT_CPU_TEMP;
+	uCPU_Temp_Data.bCPU_16S_Temp = INIT_CPU_TEMP;
+	uCPU_Temp_Data.bCPU_32S_Temp = INIT_CPU_TEMP;
+	uCPU_Temp_Data.bCPU_64S_Temp = INIT_CPU_TEMP;
 	u8CPU_8S_Temp_Index = 0x00;
+	uCPU_Temp_Data.CPU_Temp_32s_Index = 0x00;
+	uCPU_Temp_Data.CPU_Temp_64s_Index = 0x00;
 #if (VGA_TEMP_SENSOR_SUPPORT)
 	u8GPU_TEMP = InitVGATemp;
 	u8GPU_Avg_Temp = InitVGATemp;
@@ -3642,7 +3647,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 #ifdef SUP_CPUT_AVG_CHANGE	// For HP & Thermal define
 #if (PLATFORM_ID == INTEL_PLATFORM)
 		/* compare 16s/8s average temperature!! */
-		u8CPU_TEMP = (((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp) && (uCPU_Temp_Data.bCPU_16S_Temp != 0)) ? uCPU_Temp_Data.bCPU_16S_Temp : u8CPU_8S_Temp);
+		u8CPU_TEMP = ((u8CPU_8S_Temp >= uCPU_Temp_Data.bCPU_16S_Temp)  ? u8CPU_8S_Temp : uCPU_Temp_Data.bCPU_16S_Temp);
 #endif
 #endif
 		uCPU_Temp_Data.CPU_Temp_32s_Index++;
