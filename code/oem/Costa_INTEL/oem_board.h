@@ -182,10 +182,10 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_TWL_15W_16Inch	74
 #define TLOCAL_PROCHOT_OFF_TWL_15W_16Inch	40
 
-#define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		0
-#define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	0
-#define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	0
-#define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	0
+#define TLOCAL_PROCHOT_ON_TWL_9W_17Inch		71
+#define TLOCAL_PROCHOT_OFF_TWL_9W_17Inch	60
+#define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	71
+#define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	60
 
 /*
  * EC Shutdown : Local Temperature over limit and timeout
@@ -212,9 +212,9 @@ typedef enum
 #define TIME_LOCAL_SHUTDOWN_TWL_15W_16Inch			0
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_17Inch		73
-#define TIME_LOCAL_SHUTDOWN_TWL_9W_17Inch			10
+#define TIME_LOCAL_SHUTDOWN_TWL_9W_17Inch			0
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_17Inch	73
-#define TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch			10
+#define TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch			0
 
 /*
  * EC S4 : Local Temperature over limit and timeout
@@ -237,10 +237,10 @@ typedef enum
 #define TLOCAL_LID_CLOSE_S4_TWL_15W_16Inch			76
 #define TIME_LOCAL_S4_TWL_15W_16Inch				10
 
-#define TLOCAL_LID_CLOSE_S4_TWL_9W_17Inch			0
-#define TIME_LOCAL_S4_TWL_9W_17Inch					0
-#define TLOCAL_LID_CLOSE_S4_TWL_15W_17Inch			0
-#define TIME_LOCAL_S4_TWL_15W_17Inch				0
+#define TLOCAL_LID_CLOSE_S4_TWL_9W_17Inch			72
+#define TIME_LOCAL_S4_TWL_9W_17Inch					10
+#define TLOCAL_LID_CLOSE_S4_TWL_15W_17Inch			72
+#define TIME_LOCAL_S4_TWL_15W_17Inch				10
 
 #define TLOCAL_LID_CLOSE_S4_ARL_15W					0
 #define TIME_LOCAL_S4_ARL_15W						0
@@ -296,10 +296,10 @@ typedef enum
 #define	Fanlock_S4_Temp_TWL_15W_16Inch		47
 #define	Fanlock_S4_Time_TWL_15W_16Inch		180
 
-#define	Fanlock_S4_Temp_TWL_9W_17Inch		0
-#define	Fanlock_S4_Time_TWL_9W_17Inch		0
-#define	Fanlock_S4_Temp_TWL_15W_17Inch		0
-#define	Fanlock_S4_Time_TWL_15W_17Inch		0
+#define	Fanlock_S4_Temp_TWL_9W_17Inch		46
+#define	Fanlock_S4_Time_TWL_9W_17Inch		180
+#define	Fanlock_S4_Temp_TWL_15W_17Inch		54
+#define	Fanlock_S4_Time_TWL_15W_17Inch		180
 
 #define	Fanlock_S4_Temp_ARL_15W				0
 #define	Fanlock_S4_Time_ARL_15W				0
