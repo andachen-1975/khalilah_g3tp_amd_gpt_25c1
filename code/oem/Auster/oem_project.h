@@ -127,6 +127,9 @@
 	#define Prj_System_Port_Enable_Watt_S5	15  // 15W
 #endif
 
+//------ SUP VCC1_RST Shutdown  --------------
+#define SUP_VCC1_RST
+
 /****************************************************************************
  *
  *
