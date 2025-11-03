@@ -4640,6 +4640,29 @@ void ThermistorHibernation(void)		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		}
 
+		if (u8Thm_Lid_S4_Temp != 0)
+		{
+			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_S4_Temp)
+			{
+				u16Thm_Lid_S4_Cnt++;
+
+				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
+				{
+					u8CPU_TEMP = u8CPU_TjMax;
+					u16Thm_Lid_S4_Cnt = 0;
+					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+				}
+			}
+			else
+			{
+				u16Thm_Lid_S4_Cnt = 0;
+			}
+		}
+		else
+		{
+			u16Thm_Lid_S4_Cnt = 0;
+		}
+
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
@@ -4690,6 +4713,46 @@ void ThermistorHibernation(void)		// [CHECKED]
 		else
 		{
 			u8Thmister_Hot_Cnt = 0;
+		}
+
+		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
+		{
+			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 || u16Fan2_Speed == 0))
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
+			else
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
 		}
 	}
 	else
