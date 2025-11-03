@@ -1305,6 +1305,9 @@
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 	#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#		*/
 	#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
+
+	#define KBMCU_RST_ON()			GPCRL7=OUTPUT; CLEAR_MASK(GPDRL,BIT(7))
+	#define KBMCU_RST_OFF()			GPCRL7=INPUT
 #endif
 //-----------------------------------------------------------------------------
 // ADC input

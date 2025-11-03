@@ -103,8 +103,13 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
+#ifdef THERMISTOR_2ND_SOURCE
+	UINT16 hw_shutdown_temp = 0x12F;	/* Thermal Table 80'C */
+	hw_shutdown_temp = 0x10B;			/* Thermal Table 85'C */
+#else
 	UINT16 hw_shutdown_temp = 0x1AC;	/* Thermal Table 80'C */
 	hw_shutdown_temp = 0x181;			/* Thermal Table 85'C */
+#endif
 	return hw_shutdown_temp;
 }
 
@@ -113,7 +118,11 @@ UINT16 SetupHwVcLimit(void)
  */
 UINT16 SetupHwVcLimitFactory(void)
 {
-	return 0x0148;
+#ifdef THERMISTOR_2ND_SOURCE
+	return 0x0DD;						/* Thermal Table 92.5'C */
+#else
+	return 0x0148;						/* Thermal Table 92.5'C */
+#endif
 }
 
 /*

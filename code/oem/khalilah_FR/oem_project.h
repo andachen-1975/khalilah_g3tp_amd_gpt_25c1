@@ -355,7 +355,7 @@
  ****************************************************************************/
 
 #define IO8013_SUPPORT       			FALSE 	// TRUE : Enable IO expander 8013 IC function
-#define IO830x_SUPPORT       			TRUE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
+#define IO830x_SUPPORT       			FALSE 	// TRUE : Enable IO expander 8300/8308 IC function ,select ic in io8300.c
 #if (IO830x_SUPPORT + IO8013_SUPPORT  >= 2)
 	#error "no support IO8013 + IO830x_SUPPORT both!!"
 #endif
@@ -707,6 +707,7 @@
 #if (THERMISTOR3_SUPPORT)
 	#define AMD_STT_V20_TM4						/* Define : Enable TM4 to STT temperature */
 #endif
+#define THERMISTOR_2ND_SOURCE					// Thermistor 2nd source support (29.4K + TSM0B104F4251RZ/NCU15WF104F60RC)
 #define EC_ADAPTER_RECHECK      		TRUE    //
 #define EC_USB_CHARGER                  TRUE  	// True : Support USB Charge //Ex: Vine:TRUE, Napa:FALSE
 #define EC_USBD_DYNAMIC_CHARGE			FALSE	// True: Support USB dynamic charge with ILIM_SEL pin (CDP and SDP2 switch on S0)

@@ -310,7 +310,7 @@ void Hook_Timer10msEventA(void)		// [CHECKED]
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 	MCUKeyboard_main();
-	//MCUKBRepeat_event();
+	MCUKBRepeat_event();
 #endif
 #if (PMIC_FW_UPDATE)
 	pmic_handler();
@@ -1086,6 +1086,9 @@ void DelayTask1Sec(void)		// [CHECKED]
 		if (--u16DisPwrBtn_Time == 0)
 		{
 			u8BIOS_CMD = 0;
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 		}
 	}
 	else

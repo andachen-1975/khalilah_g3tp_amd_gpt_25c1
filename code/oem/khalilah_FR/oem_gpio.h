@@ -1177,8 +1177,10 @@
 	#define Read_KBLIT_INT()        IS_MASK_CLEAR(GPDRC,BIT(5))   	/* KBLIT_INT#	*/
 	#define Read_MCUFW_status()		IS_MASK_CLEAR(GPDRC,BIT(3))   	/* MCUFW_STATUS#	*/
 
-	#define KB_MCU_RST_OFF()	 	GPCRL7=PORTL7_CTRL      /* KB_MCU_RST OFF*/
-	#define KB_MCU_RS_ON()			GPCRL7=OUTPUT; CLEAR_MASK(GPDRL,BIT(7));   /* KB_MCU_RST ON*/
+	//#define KB_MCU_RST_OFF()	 	GPCRL7=PORTL7_CTRL      /* KB_MCU_RST OFF*/
+	//#define KB_MCU_RS_ON()			GPCRL7=OUTPUT; CLEAR_MASK(GPDRL,BIT(7));   /* KB_MCU_RST ON*/
+	#define KBMCU_RST_ON()			GPCRL7=OUTPUT; CLEAR_MASK(GPDRL,BIT(7))
+	#define KBMCU_RST_OFF()			GPCRL7=INPUT
 #endif 	/* end of HP_GAMING_EXT_MCU_KEYBOARD */
 //------------------------
 // For Deep S4, S5 (DSY)
