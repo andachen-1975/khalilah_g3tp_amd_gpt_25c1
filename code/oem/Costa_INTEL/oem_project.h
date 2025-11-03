@@ -21,11 +21,13 @@
 #define OB3_RPL						0x13
 #define OB3_TWL						0x14
 #define OB3_ARL						0x15
+#define	OB3_WCL						0x16
 
 //#define PROJECT_PLATFORM			OB3_PTL
 //#define PROJECT_PLATFORM			OB3_RPL
 //#define PROJECT_PLATFORM			OB3_TWL
-#define PROJECT_PLATFORM			OB3_ARL
+//#define PROJECT_PLATFORM			OB3_ARL
+#define PROJECT_PLATFORM			OB3_WCL
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -235,7 +237,7 @@
 		#define VW_PLTRST_SUPPORT		FALSE
 	#endif
 
-	#if (PROJECT_PLATFORM == OB3_PTL ||  PROJECT_PLATFORM == OB3_ARL)
+	#if (PROJECT_PLATFORM == OB3_PTL ||  PROJECT_PLATFORM == OB3_ARL || PROJECT_PLATFORM == OB3_WCL)
 		#define SUPPORT_BIOS_ROM_32MB	TRUE	/* ARL: Use 32MB BIOS ROM */
 	#else
 		#define SUPPORT_BIOS_ROM_32MB	FALSE	/* RPL: Use 16MB BIOS ROM */
@@ -263,7 +265,7 @@
 #define NVIDIA_DB20_SUPPORT			TRUE
 
 /* 0/1:Start address only active [31:12] */
-#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL || PROJECT_PLATFORM == OB3_WCL)
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE500000		// For MTL/ARL CPU
 #else
 	#define MMIO_BIOS_MEMORY_ADDR		0xFE400000		// For RPL CPU
@@ -486,7 +488,7 @@
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#if (PROJECT_PLATFORM == OB3_ARL)
+#if (PROJECT_PLATFORM == OB3_ARL || PROJECT_PLATFORM == OB3_WCL)
 	#define DISABLE_FAN_ERRORS			TRUE	// True : Disable Fan error in DB SMT.
 #else
 	#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
