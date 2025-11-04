@@ -481,28 +481,48 @@ const UINT8 DPL4_PTL_H204CPU_DC_TABLE[] =
 /*
  * ARL-U UMA 15W
  */
-const UINT8 DPL1_ARL_15WCPU_Hybrid_ON_AC_TABLE[] =
+const UINT8 DPL1_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
 	25,  23,  20,  18,  16,  14,  10,
 };
-const UINT8 DPL2_ARL_15WCPU_Hybrid_ON_AC_TABLE[] =
+const UINT8 DPL2_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	40,  35,  30,  25,  20,  20,  10,
+};
+const UINT8 DPL4_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	80,  70,  60,  50,  40,  30,  10,
+};
+const UINT8 DPL1_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	25,  23,  20,  18,  16,  14,  10,
+};
+const UINT8 DPL2_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
 	40,  35,  30,  25,  20,  18,  10,
 };
-const UINT8 DPL4_ARL_15WCPU_Hybrid_ON_AC_TABLE[] =
+const UINT8 DPL4_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
 	60,  55,  45,  40,  35,  30,  10,
 };
-
 const UINT8 DPL1_ARL_15WCPU_BAT_68W_Hybrid_OFF_AC_TABLE[] =
 {
 	/*
@@ -590,8 +610,77 @@ const UINT8 DPL4_ARL_15WCPU_BAT_41W_DC_TABLE[] =
 	*/
 	50,  45,  40,  35,  30,  25,  10,
 };
+//==========================================================
+//					ARL-H UMA 45W
+//==========================================================
+/*
+ * ARL-H UMA 45W
+ */
+const UINT8 DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	45,  40,  35,  30,  25,  20,  10,
+};
+const UINT8 DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	77,  70,  55,  40,  30,  20,  10,
+};
+const UINT8 DPL4_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	100, 100, 90,  80,  50,  30,  10,
+};
 
+const UINT8 DPL1_ARL_45WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	45,  40,  35,  30,  25,  20,  10,
+};
+const UINT8 DPL2_ARL_45WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	57,  50,  44,  38,  31,  20,  10,
+};
+const UINT8 DPL4_ARL_45WCPU_Hybrid_OFF_AC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	100, 100,  80,  60,  40,  20,  10,
+};
 
+const UINT8 DPL1_ARL_45WCPU_DC_TABLE[] =
+{
+	/*
+	00   01   02   03   04   05   06
+	*/
+	35,  30,  25,  20,  15,  15,  10,
+};
+const UINT8 DPL2_ARL_45WCPU_DC_TABLE[] =
+{
+	/*
+	00	 01   02   03	04	 05   06
+	*/
+	45,  40,  35,  30,  25,  20,  10,
+};
+const UINT8 DPL4_ARL_45WCPU_DC_TABLE[] =
+{
+	/*
+	00	 01   02   03	04	 05   06
+	*/
+	75,  65,  55,  45,  35,  20,  10,
+};
 
 void TDP_DefaultSetting(void)
 {
@@ -648,6 +737,13 @@ void TDP_DefaultSetting(void)
 				PowerLimit2Max = (25 * 8);
 				PowerLimit4Max = (25 * 8);
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (35 * 8);
+				PowerLimit2Max = (45 * 8);
+				PowerLimit4Max = (45 * 8);
+				break;
 			}
 		}
 		else
@@ -696,6 +792,13 @@ void TDP_DefaultSetting(void)
 				PowerLimit1TDP = (25 * 8);
 				PowerLimit2Max = (25 * 8);
 				PowerLimit4Max = (25 * 8);
+				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (50 * 8);
+				PowerLimit2Max = (50 * 8);
+				PowerLimit4Max = (50 * 8);
 				break;
 			}
 		}
@@ -785,6 +888,13 @@ void TDP_DefaultSetting(void)
 				}
 
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_ARL_45WCPU_DC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_ARL_45WCPU_DC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_ARL_45WCPU_DC_TABLE[0] * 8);
+				break;
 			}
 		}
 		else
@@ -846,9 +956,16 @@ void TDP_DefaultSetting(void)
 
 			case ARL_U_15W_TI_UMA:
 			case ARL_U_15W_RTK_UMA:
-				PowerLimit1TDP = (DPL1_ARL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
-				PowerLimit2Max = (DPL2_ARL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
-				PowerLimit4Max = (DPL4_ARL_15WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit1TDP = (DPL1_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[0] * 8);
+				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit2Max = (DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[0] * 8);
+				PowerLimit4Max = (DPL4_ARL_45WCPU_Hybrid_ON_AC_TABLE[0] * 8);
 				break;
 			}
 		}
@@ -919,6 +1036,13 @@ void Set_PLx_OCP_Buff(void)
 				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (35 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
+				break;
 			}
 		}
 		else
@@ -967,6 +1091,13 @@ void Set_PLx_OCP_Buff(void)
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (50 * 8);
 				break;
 			}
 		}
@@ -1056,6 +1187,13 @@ void Set_PLx_OCP_Buff(void)
 				}
 
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_45WCPU_DC_TABLE[u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_45WCPU_DC_TABLE[u8DPLX] * 8);
+				break;
 			}
 		}
 		else
@@ -1119,9 +1257,26 @@ void Set_PLx_OCP_Buff(void)
 
 				case ARL_U_15W_TI_UMA:
 				case ARL_U_15W_RTK_UMA:
-					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
-					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
-					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					if (u8SUITABLE_ADAPTER_ID == System_65W)
+					{
+						PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+						PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+						PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					}
+					else
+					{
+						PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+						PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+						PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					}
+
+					break;
+
+				case ARL_H_45W_TI_UMA:
+				case ARL_H_45W_RTK_UMA:
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX] * 8);
 					break;
 				}
 			}
@@ -1207,6 +1362,13 @@ void Set_PLx_OCP_Buff(void)
 					}
 
 					break;
+
+				case ARL_H_45W_TI_UMA:
+				case ARL_H_45W_RTK_UMA:
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_ARL_45WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_ARL_45WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_ARL_45WCPU_Hybrid_OFF_AC_TABLE[u8DPLX] * 8);
+					break;
 				}
 			}
 		}
@@ -1267,6 +1429,13 @@ void SetCPUPLxSetting(void)
 				PowerLimit2Max = (25 * 8);
 				PowerLimit4Max = (25 * 8);
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (35 * 8);
+				PowerLimit2Max = (45 * 8);
+				PowerLimit4Max = (45 * 8);
+				break;
 			}
 		}
 		else
@@ -1312,6 +1481,13 @@ void SetCPUPLxSetting(void)
 
 			case ARL_U_15W_TI_UMA:
 			case ARL_U_15W_RTK_UMA:
+				PowerLimit1TDP = (25 * 8);
+				PowerLimit2Max = (25 * 8);
+				PowerLimit4Max = (25 * 8);
+				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
 				PowerLimit1TDP = (25 * 8);
 				PowerLimit2Max = (25 * 8);
 				PowerLimit4Max = (25 * 8);
@@ -1404,6 +1580,13 @@ void SetCPUPLxSetting(void)
 				}
 
 				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_ARL_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_ARL_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_ARL_45WCPU_DC_TABLE[u8DPLX_MIN] * 8);
+				break;
 			}
 		}
 		else
@@ -1465,9 +1648,26 @@ void SetCPUPLxSetting(void)
 
 			case ARL_U_15W_TI_UMA:
 			case ARL_U_15W_RTK_UMA:
-				PowerLimit1TDP = (DPL1_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_ARL_15WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				if (u8SUITABLE_ADAPTER_ID == System_65W)
+				{
+					PowerLimit1TDP = (DPL1_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_ARL_15WCPU_BAT_68W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (DPL1_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_ARL_15WCPU_BAT_41W_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				}
+
+				break;
+
+			case ARL_H_45W_TI_UMA:
+			case ARL_H_45W_RTK_UMA:
+				PowerLimit1TDP = (DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_ARL_45WCPU_Hybrid_ON_AC_TABLE[u8DPLX_MIN] * 8);
 				break;
 			}
 		}
@@ -1701,6 +1901,22 @@ void PECI_Dynamic_Set(void)
 		u16PL1_LoLimit_Watt = (15*8);
 		u8Thermistor_Temp_HiLimit = 55;
 		u8Thermistor_Temp_LoLimit = 50;
+		break;
+
+	case ARL_U_15W_TI_UMA:
+	case ARL_U_15W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
+		break;
+
+	case ARL_H_45W_TI_UMA:
+	case ARL_H_45W_RTK_UMA:
+		u16PL1_HiLimit_Watt = (30*8);
+		u16PL1_LoLimit_Watt = (15*8);
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
 		break;
 
 	default:
