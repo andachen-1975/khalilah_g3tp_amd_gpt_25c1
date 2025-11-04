@@ -441,9 +441,9 @@ void CheckHoldPowerButtonReset(void)
 	//GCR11 = 0x00;			// set WDT 1 reset counter 4s
 	//GCR11 = 0x01;			// set WDT 1 reset counter 5s
 #ifdef SUP_26C1_SHUTDOWN_MODE
-	GCR11 = 0x08;			// set WDT 1 reset counter 12s
+	GCR11 = DEFAULT_RESET_WDT_TIME;			// set WDT 1 reset counter 11s
 #else
-	GCR11 = 0x02;			// set WDT 1 reset counter 6s
+	GCR11 = 0x02;			// set WDT 1 reset counter 4s
 #endif
 	//GCR11 = 0x03;			// set WDT 1 reset counter 7s
 	//GCR11 = 0x04;			// set WDT 1 reset counter 8s

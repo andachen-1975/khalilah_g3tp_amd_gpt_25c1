@@ -986,7 +986,7 @@ void PSWPressed(void)
 
 		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
-			GCR11 = 0x08; 			// set WDT 1 reset counter 12s
+			GCR11 = DEFAULT_RESET_WDT_TIME; 			// set WDT 1 reset counter 11s
 		}
 
 #endif
