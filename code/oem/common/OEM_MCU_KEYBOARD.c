@@ -68,15 +68,11 @@ void MCUKeyboard_FSM_handler(void)
 
 				break;
 
-			case KB_BIOS_RECOVERY:		/* 0x04, Ctrl + Alt + B */	// PASS
-				if (SystemIsS4 || SystemIsS5)
-				{
-					u8CRISIS_KEY_STATUS = 0x31;
-				}
-
+			case KB_BIOS_RECOVERY:		/* 0x04, Ctrl + Alt + B */
+				/* Move to Hook_Boot_Key() */
 				break;
 
-			case KB_STORAGE_MODE :		/* 0x05, hotkey for storage mode */	// PASS
+			case KB_STORAGE_MODE :		/* 0x05, hotkey for storage mode */
 				if (SystemIsS0)
 				{
 					u8SHIP_HotKey = 0x03;
@@ -92,28 +88,16 @@ void MCUKeyboard_FSM_handler(void)
 
 				break;
 
-			case KB_BIOS_RECOVERY1 :	/* 0x07, Win + B */		// PASS
-				if (SystemIsS4 || SystemIsS5)
-				{
-					u8CRISIS_KEY_STATUS = 0x05;
-				}
-
+			case KB_BIOS_RECOVERY1 :	/* 0x07, Win + B */
+				/* Move to Hook_Boot_Key() */
 				break;
 
-			case KB_CMOS_RESET : 		/* 0x08, Win + V */		// PASS
-				if (SystemIsS4 || SystemIsS5)
-				{
-					u8CRISIS_KEY_STATUS = 0x84;
-				}
-
+			case KB_CMOS_RESET : 		/* 0x08, Win + V */
+				/* Move to Hook_Boot_Key() */
 				break;
 
-			case KB_IME_UNLOCK :		/* 0x09, Win + L-Arrow + R-Arrow	*/	// PASS
-				if (SystemIsS4 || SystemIsS5)
-				{
-					u8Disable_ME_Hotkey = (DME_Hotkey1+DME_Hotkey2+DME_Hotkey3);
-				}
-
+			case KB_IME_UNLOCK :		/* 0x09, Win + L-Arrow + R-Arrow	*/
+				/* Move to Hook_Boot_Key() */
 				break;
 
 			case KB_PMODE_CHANGE :		/* 0x0B, Fn + F1	*/
@@ -125,15 +109,13 @@ void MCUKeyboard_FSM_handler(void)
 				break;
 
 			case KB_SHIP_MODE :			/* 0x0C, Ctrl + Alt + Shift + S	*/
+				/* BIOS Control */
 				break;
 
 			case KB_ESC_PWRSW :			/* 0x0D, ESC + Power Button	*/
-				break;
-
 			case KB_SYS_INFO :			/* 0x0E, Fn + ESC	*/
-				break;
-
 			case KB_VOL_MUTE :			/* 0x0F, Fn + F5	*/
+				/* Do nothing */
 				break;
 
 			case KB_KEY_LIGHT :			/* 0x10, Fn + F9 	*/
@@ -160,16 +142,16 @@ void MCUKeyboard_FSM_handler(void)
 				break;
 
 			case KB_HOTKEY_RELEASE :
-				if (u8CRISIS_KEY_STATUS != 0)
-				{
-					u8CRISIS_KEY_STATUS = 0;
-				}
 
-				if (u8Disable_ME_Hotkey != 0)
-				{
-					u8Disable_ME_Hotkey = 0;
-				}
-
+				//				if (u8CRISIS_KEY_STATUS != 0)
+				//				{
+				//					u8CRISIS_KEY_STATUS = 0;
+				//				}
+				//
+				//				if (u8Disable_ME_Hotkey != 0)
+				//				{
+				//					u8Disable_ME_Hotkey = 0;
+				//				}
 				if (u8SHIP_HotKey != 0)
 				{
 					u8SHIP_HotKey = 0;
@@ -244,8 +226,7 @@ void MCUKeyboard_FSM_handler(void)
 		}
 
 		/* bit 1 - Keyboard enable mode */
-		//if (DevScan_wrEn)
-		if (1)
+		if (u8BIOS_CMD != 0x5E)
 		{
 			KBWR_DATA[0] |= Set_KB_Enable_mode;
 		}

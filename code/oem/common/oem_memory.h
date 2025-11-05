@@ -194,6 +194,9 @@ extern UINT8 *Tmp_XPntr1;
 
 #define u8TP_WAKE_STATUS2           ECMEM_U8(OEMRAM2+0x20)
 #define u8SLEEP_WAIT_FLAG			ECMEM_U8(OEMRAM2+0x21)
+#ifdef SUP_VCC1_RST
+	#define u16VCC1_RST_Timer			ECMEM_U16(OEMRAM2+0x22)
+#endif
 /* Free 0x0222 ~ 0x0227 */
 #define u16BIOS_WD_TIMER			ECMEM_U16(OEMRAM2+0x28)
 #define u16LOCK_PSW_TIMER			ECMEM_U16(OEMRAM2+0x2A)
@@ -549,7 +552,8 @@ typedef struct _IVT_DBG
 #define u8BIOS_Menu_HotKey			ECMEM_U8(OEMRAM2+0x69)
 #define	u8CrisisKey_Status_Step		ECMEM_U8(OEMRAM2+0x6A)
 #define	u8KB_S3_On_Time				ECMEM_U8(OEMRAM2+0x6B)
-/* Free 0x026C ~ 0x026F */
+#define	u8KB_Wake_entry				ECMEM_U8(OEMRAM2+0x6C)
+/* Free 0x026D ~ 0x026F */
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM2+0x70)
 #define u8TPD_Mode              	ECMEM_U8(OEMRAM2+0x71)

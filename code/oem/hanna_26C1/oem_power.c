@@ -861,6 +861,49 @@ UINT8 PF_ECPWROK_OFF(void)
 	return 1;
 }
 
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+UINT8 Hook_KBMCU_Boot_Key(void)
+{
+	KBMCU_RST_ON();
+	DelayXms(10);
+	KBMCU_RST_OFF();
+	/* Wait KB MCU initial and scan keyboard */
+	DelayXms(30);
+
+	if (Read_KBLIT_INT())
+	{
+		KBWR_DATA[0] = MCUKBCMD_Status_Reg;
+
+		if (I2CCompatibleWrite2Read(MCUKB_SMBusCH, MCUKB_ADDR, 1, KBWR_DATA, 1, KBRD_DATA))
+		{
+			switch (KBRD_DATA[0])
+			{
+			case KB_BIOS_RECOVERY:		/* 0x04, Ctrl + Alt + B */
+				u8CRISIS_KEY_STATUS = 0x31;
+				break;
+
+			case KB_BIOS_RECOVERY1 :	/* 0x07, Win + B */
+				u8CRISIS_KEY_STATUS = 0x05;
+				break;
+
+			case KB_CMOS_RESET : 		/* 0x08, Win + V */
+				u8CRISIS_KEY_STATUS = 0x84;
+				break;
+
+			case KB_IME_UNLOCK :		/* 0x09, Win + L-Arrow + R-Arrow	*/
+				u8Disable_ME_Hotkey = (DME_Hotkey1+DME_Hotkey2+DME_Hotkey3);
+				break;
+
+			default:
+				break;
+			}
+		}
+	}
+
+	return 1;
+}
+#endif
+
 /**
  * @brief Handles the Windows + V-key hotkey event and performs system reset operations.
  *
@@ -1404,6 +1447,9 @@ void PF_ACPRESENT_ON(void)
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
 	{ 0x0000,                   0,      0,  },  // Dummy step always in the top of tabel
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	{ Hook_KBMCU_Boot_Key,		0,		0,	},
+#endif
 	{ Hook_Win_Vkey,            1,		0,	},
 	{ PF_DNBSWON_OFF,           0,		0,	},
 	{ PF_RVCC_ON,               20, 	0,	},
@@ -5390,6 +5436,10 @@ void Hook_E5_DisablePowerButton(void)
 		CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
 		break;
 	}
+
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 }
 
 

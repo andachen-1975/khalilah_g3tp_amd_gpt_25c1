@@ -1055,7 +1055,9 @@
 #define Read_HWPG()             IS_MASK_SET(GPDRC,BIT(7))   /* HWPG (VDDQ_PG) */
 #define Read_1_5PWRGD()         1
 #define Read_IMVP_PWRGD()       1 //IS_MASK_SET(GPDRD,BIT(3))   /* IMVP_PWRGD_R */
-
+#ifdef SUP_VCC1_RST
+	#define Read_VCC1_RST()			IS_MASK_SET(GPDRE,BIT(3))   /* VCC1_RST (5VSTB_PG) */
+#endif
 #define Read_NBSW()             IS_MASK_CLEAR(GPDRB,BIT(3)) /* NBSWON1#		*/
 
 #if (CC_LOGIC_SUPPORT)

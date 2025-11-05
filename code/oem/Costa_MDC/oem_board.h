@@ -71,52 +71,78 @@ typedef enum
  */
 
 /*
- * CPU PROCHOT : Local Temperature Trigger Value in Lid Close
- */
-#define TLOCAL_PROCHOT_ON_15W_16Inch		76
-#define TLOCAL_PROCHOT_OFF_15W_16Inch		71
-#define TLOCAL_PROCHOT_ON_15W_17Inch		70
-#define TLOCAL_PROCHOT_OFF_15W_17Inch		67
-#define TLOCAL_PROCHOT_ON_45W				78
-#define TLOCAL_PROCHOT_OFF_45W				69
-
-/*
- * TM5 (62368) : CPU power limit 10W / Pro_hot
- */
-#define TM5_POWER_LIMIT_ON_15W_16Inch		58
-#define TM5_POWER_LIMIT_OFF_15W_16Inch		50
-#define TM5_POWER_LIMIT_ON_15W_17Inch		61
-#define TM5_POWER_LIMIT_OFF_15W_17Inch		59
-// #define TM5_POWER_LIMIT_ON_45W				78
-// #define TM5_POWER_LIMIT_OFF_45W				69
-
-#define TM5_PROCHOT_ON_15W_16Inch		62
-#define TM5_PROCHOT_OFF_15W_16Inch		56
-#define TM5_PROCHOT_ON_15W_17Inch		65
-#define TM5_PROCHOT_OFF_15W_17Inch		63
-// #define TM5_PROCHOT_ON_45W				78
-// #define TM5_PROCHOT_OFF_45W				69
-
-/*
  * TM6 Fan Override
  */
-#define T_FAN_OVERRIDE_ON_TEMP		73
-#define T_FAN_OVERRIDE_OFF_TEMP		68
+#define T_FAN_OVERRIDE_ON_TEMP_15W_17Inch		68
+#define T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch		58
+#define T_FAN_OVERRIDE_ON_TEMP_15W_16Inch		70
+#define T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch		50
+#define T_FAN_OVERRIDE_ON_TEMP_45W				68
+#define T_FAN_OVERRIDE_OFF_TEMP_45W				55
 
 /*
- * EC Shutdown : Local Temperature over limit and timeout in Lid Close
+ * TM6 CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
-#define TLOCAL_LID_CLOSE_SHUTDOWN       			99
-#define TIME_LOCAL_SHUTDOWN							300
+#define TLOCAL_PROCHOT_ON_15W_17Inch		70
+#define TLOCAL_PROCHOT_OFF_15W_17Inch		60
+#define TLOCAL_PROCHOT_ON_15W_16Inch		73
+#define TLOCAL_PROCHOT_OFF_15W_16Inch		50
+#define TLOCAL_PROCHOT_ON_45W				73
+#define TLOCAL_PROCHOT_OFF_45W				55
 
 /*
- * EC Hiberantion : Local Temperature over limit and timeout
+ * TM6 Hiberantion : Local Temperature over limit and timeout
  */
-#define TLOCAL_HOT_S4             		80
-#define TLOCAL_HOT_S4_15W_17Inch        75
-#define TIME_LOCAL_HOT_S4				10
+#define TLOCAL_HOT_S4_15W_17Inch_InBag		73
+#define TLOCAL_HOT_S4_15W_17Inch			78
+#define TLOCAL_HOT_S4_15W_16Inch_InBag		75
+#define TLOCAL_HOT_S4_15W_16Inch			80
+#define TLOCAL_HOT_S4_45W_InBag				75
+#define TLOCAL_HOT_S4_45W					80
+#define TIME_LOCAL_HOT_S4_15W_17Inch_InBag	10
+#define TIME_LOCAL_HOT_S4_15W_16Inch_InBag	10
+#define TIME_LOCAL_HOT_S4_45W				10
 
 #define K_AC_DC_PROCHOT_TIME		10		/* unit is 100ms */
+
+/*
+ * TM6 EC Shutdown : Local Temperature over limit
+ */
+#define TLOCAL_LID_CLOSE_SHUTDOWN_17Inch 		75
+#define TLOCAL_LID_CLOSE_SHUTDOWN_16Inch 		76
+#define TLOCAL_LID_CLOSE_SHUTDOWN_45W			76
+#define TIME_LOCAL_SHUTDOWN						0
+
+/*
+ * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
+ */
+#define	Fanlock_S4_Temp_15W_17Inch		44
+#define	Fanlock_S4_Time_15W_17Inch		180
+#define	Fanlock_S4_Temp_15W_16Inch		43
+#define	Fanlock_S4_Time_15W_16Inch		180
+#define	Fanlock_S4_Temp_45W				42
+#define	Fanlock_S4_Time_45W				180
+
+
+/*
+ * TM5 (62368) : CPU power limit 10W
+ */
+#define TM5_POWER_LIMIT_ON_15W_17Inch		58
+#define TM5_POWER_LIMIT_OFF_15W_17Inch		45
+#define TM5_POWER_LIMIT_ON_15W_16Inch		58
+#define TM5_POWER_LIMIT_OFF_15W_16Inch		50
+#define TM5_POWER_LIMIT_ON_45W				65
+#define TM5_POWER_LIMIT_OFF_45W				50
+
+/*
+ * TM5 (62368) : CPU Prochot
+ */
+#define TM5_PROCHOT_ON_15W_17Inch		62
+#define TM5_PROCHOT_OFF_15W_17Inch		51
+#define TM5_PROCHOT_ON_15W_16Inch		62
+#define TM5_PROCHOT_OFF_15W_16Inch		52
+#define TM5_PROCHOT_ON_45W				67
+#define TM5_PROCHOT_OFF_45W				51
 
 /*
  * Over Current Protect time value define

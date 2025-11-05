@@ -660,25 +660,26 @@ UINT8 PF_USB_ON(void)
  */
 UINT8 PF_LANPOWER_OFF(void)
 {
-	if (IS_MASK_SET(u8EC_PSW, ec_lan_wake))
-	{
-		// Don't turn off lan power for wake on lan
-	}
-	else
-	{
-#if (PLATFORM_ID == AMD_PLATFORM)
-
-		if (u8System_Pwr_State == SYSTEM_S0_S5)
+    switch(u8System_Pwr_State)
+    {
+#ifndef AMD_MODERN_STANDBY_S3
+    case SYSTEM_S0_S3:
+        if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+        {
+            LAN_POWER_OFF();
+            WLAN_POWER_OFF();
+        }
+        break;
 #endif
-		{
-			/* for Non-vPro mode */
-			LAN_POWER_OFF();
-			/* keep wlan_pw state in AMD modern standby */
-			WLAN_POWER_OFF();
-		}
-	}
-
-	return 0x01;
+    case SYSTEM_S0_S5:
+        WLAN_POWER_OFF();
+        if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+        {
+            LAN_POWER_OFF();
+        }
+        break;
+    }
+    return 0x01;
 }
 
 /**
@@ -836,6 +837,11 @@ UINT8 PF_MAINON_OFF_S3(void)
  */
 UINT8 PF_MAINON_OFF(void)
 {
+	WLAN_RST_ON();
+    if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+    {
+        LAN_RST_ON();
+    }
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
@@ -1541,7 +1547,9 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ 0x0000, 			        0,		0, 	},	// Dummy step always in the top of tabel
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
-	{ PF_LANPOWER_OFF,			0,		0,	},
+#ifndef  AMD_MODERN_STANDBY_S3
+    { PF_LANPOWER_OFF,          0,      0,  },
+#endif
 	{ PF_USB_OFF,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
 	{ PF_MainOffGPIO,           0,      0,  },
@@ -2083,7 +2091,15 @@ UINT8 S3_S0Variable(void)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
+#ifdef AMD_MODERN_STANDBY_S3
+	/* For AMD Modern Standby S3
+	   OS keep in S0ix and no keyboard initialize after resume */
+	u8KB_S3_On_Time = 15;
+#else
+	/* For Normal Sleep (SaveToRam),
+	   System need 3 sec to keyboard initialize after resume */
 	u8KB_S3_On_Time = 30;
+#endif
 #ifdef WIN11_24H2_WAKE_EVENT
 	/*
 	 * Keep EC Q-Event when system from M.S and OS will query wake source when
@@ -2103,11 +2119,6 @@ UINT8 S3_S0Variable(void)
 		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,lid_wake))
 		{
 			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		}
-		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
-		{
-			simple_code(0x65, MAKE_EVENT);            // undefine key make code
-			simple_code(0x65, BREAK_EVENT);           // undefine key break code
 		}
 	}
 
@@ -2152,6 +2163,16 @@ void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 		if (u8KB_S3_On_Time != 0x00)
 		{
 			u8KB_S3_On_Time--;
+#ifdef AMD_MODERN_STANDBY_S3
+
+			if ((!u8KB_S3_On_Time)&&u8KB_Wake_entry)
+			{
+				Send_Key(u8KB_Wake_entry, MAKE_EVENT);
+				Send_Key(u8KB_Wake_entry, BREAK_EVENT);
+				u8KB_Wake_entry = 0x00;
+			}
+
+#endif
 		}
 	}
 }
@@ -2362,6 +2383,8 @@ void S0_SXCommVar(void)
 	/* Disable FW18 Watchdog Timer when system enter S3/S4/S5 */
 	u8APU_FW18_WDT = 0;
 #endif
+	u8KB_Wake_entry = 0x00;
+	u8KB_S3_On_Time = 0x00;
 }
 
 
@@ -4703,21 +4726,25 @@ void PulsePCI_SERR(void)
  */
 void ThermistorHibernation(void)		// [CHECKED]
 {
-	/* TM6 Fan Override */
-	if (u8THERMISTOR1_TEMP >= T_FAN_OVERRIDE_ON_TEMP)
-	{
-		SET_MASK(u8SYS_MISC6, fan_override);
-	}
-	else if (u8THERMISTOR1_TEMP <= T_FAN_OVERRIDE_OFF_TEMP)
-	{
-		CLEAR_MASK(u8SYS_MISC6, fan_override);
-	}
-
 	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
-			//&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
-			//&& (Read_HDMI_In() == 0)
+			&& IS_MASK_SET(u8EVENT_STATUS, evt_lid)
+			&& (Check_HDMI_IN() == 0)
 	   )
 	{
+		/* TM6 Fan Override */
+		if ((u8T_FAN_OVERRIDE_ON_TEMP != 0) && (u8T_FAN_OVERRIDE_OFF_TEMP != 0))
+		{
+			if (u8THERMISTOR1_TEMP >= u8T_FAN_OVERRIDE_ON_TEMP)
+			{
+				SET_MASK(u8SYS_MISC6, fan_override);
+			}
+			else if (u8THERMISTOR1_TEMP <= u8T_FAN_OVERRIDE_OFF_TEMP)
+			{
+				CLEAR_MASK(u8SYS_MISC6, fan_override);
+			}
+		}
+
+		/* TM6 PROCHOT Control */
 		if ((u8Thm_Lid_Prochot_On != 0) && (u8Thm_Lid_Prochot_Off != 0))
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Prochot_On)
@@ -4734,6 +4761,31 @@ void ThermistorHibernation(void)		// [CHECKED]
 			CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		}
 
+		/* TM6 hibernation */
+		if (u8Thm_Lid_S4_Temp != 0)
+		{
+			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_S4_Temp)
+			{
+				u16Thm_Lid_S4_Cnt++;
+
+				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
+				{
+					u8CPU_TEMP = u8CPU_TjMax;
+					u16Thm_Lid_S4_Cnt = 0;
+					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+				}
+			}
+			else
+			{
+				u16Thm_Lid_S4_Cnt = 0;
+			}
+		}
+		else
+		{
+			u16Thm_Lid_S4_Cnt = 0;
+		}
+
+		/* TM6 EC shutdown */
 		if (u8Thm_Lid_Shutdown_Temp != 0)
 		{
 			if (u8THERMISTOR1_TEMP >= u8Thm_Lid_Shutdown_Temp)
@@ -4758,17 +4810,18 @@ void ThermistorHibernation(void)		// [CHECKED]
 	}
 	else
 	{
+		CLEAR_MASK(u8SYS_MISC6, fan_override);
 		CLEAR_MASK(u8CPU_Prochot_Cause, Thermistor_On);
 		u16Thm_Lid_Shutdown_Cnt = 0;
 	}
 
-	if ((IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode))
-			//|| ((u8THERMAL_MODE & 0x0F) != performance_mode))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE, thermal_factory_mode)
+#if 0
+			&& (((u8THERMAL_MODE & 0x0F) != performance_mode) && ((u8THERMAL_MODE & 0x0F) != extreme_mode))
+#endif
 	   )
 	{
-		/*
-		 * CPU hot to S4 disble in Factory mode and OGH performance mode
-		 */
+		/* TM6 hibernation */
 		if (u8THERMISTOR1_TEMP >= u8Local_Hot_Temp)
 		{
 			u8Thmister_Hot_Cnt++;
@@ -4784,6 +4837,47 @@ void ThermistorHibernation(void)		// [CHECKED]
 		else
 		{
 			u8Thmister_Hot_Cnt = 0;
+		}
+
+		/* TM6 Fan lock */
+		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
+		{
+			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 || u16Fan2_Speed == 0))
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
+			else
+			{
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16FanLock_Cnt = 0;
+						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
+			}
 		}
 	}
 	else

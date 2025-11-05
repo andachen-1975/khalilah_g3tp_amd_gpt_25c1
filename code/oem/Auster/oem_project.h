@@ -127,6 +127,9 @@
 	#define Prj_System_Port_Enable_Watt_S5	15  // 15W
 #endif
 
+//------ SUP VCC1_RST Shutdown  --------------
+#define SUP_VCC1_RST
+
 /****************************************************************************
  *
  *
@@ -810,7 +813,7 @@
 #define THERMISTOR2_SUPPORT				TRUE	// True : Read TM5 thermistor
 #define THERMISTOR3_SUPPORT				TRUE	// True : Read TM4 thermistor
 #if (THERMISTOR3_SUPPORT)
-	//#define AMD_STT_V20_TM4						/* Define : Enable TM4 to STT temperature */
+	#define AMD_STT_V20_TM4						/* Define : Enable TM4 to STT temperature */
 #endif
 
 #define EC_ADAPTER_RECHECK      		TRUE    //

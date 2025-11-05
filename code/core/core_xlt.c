@@ -94,19 +94,7 @@ void Send_Scan2(uKEY key, BYTE event)
 #endif
 		/* Move to keyboard scanner service */
 		//Hook_keyboard(key.field.input, key.field.output);
-
-		// MSC wake workaround //
-		//OEM_IN_KERNAL
-		if (u8HOST_CS_FLAG)
-		{
-			Send_Key(0x1A, MAKE_EVENT);
-		}
-		else
-		{
-			Send_Key(ITempB03, event);
-		}
-
-		//OEM_IN_KERNAL
+		Send_Key(ITempB03, event);
 	}
 }
 

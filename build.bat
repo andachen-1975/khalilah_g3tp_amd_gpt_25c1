@@ -99,7 +99,7 @@ del /q iteec.adx
 FU /SIZE %EC_ROM_SIZE% iteec.bin temp.bin FF
 
 :: add for tifu , need mapping to ld file
-copy .\rom\ti\20250814B_TPS66994E_Auster25C2_001310090001_0c00e6_tfu_bundle_2k.bin TI_2KB.bin
+copy .\rom\ti\20241227_2kbyte_AMD_DR_66993_Omen_E013_09_05_0026.00.3d.04.E3_GUI_1p01_tfu_bundle.bin TI_2KB.bin
 fu /OW temp.bin TI_2KB.bin temp.bin 0x3E000
 :: add for tifu
 
