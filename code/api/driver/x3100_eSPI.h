@@ -95,9 +95,6 @@
 	#define ESOCTRL6                ECReg(EC_Register_Base_Address + 0x31C6) // eSPI OOB Control 6 (ESOCTRL6) C6h
 	#define ESOCTRL7                ECReg(EC_Register_Base_Address + 0x31C7) // eSPI OOB Control 7 (ESOCTRL7) C7h
 
-	#define ESPI_STATUS1            ECReg(EC_Register_Base_Address + 0x31E0)
-	#define FLASH_C_FREE		BIT0
-
 	#define ESPI_STATUS0            ECReg(EC_Register_Base_Address + 0x31E1)
 	#define PC_FREE                 BIT0
 	#define NP_FREE                 BIT1
