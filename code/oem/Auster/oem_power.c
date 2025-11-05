@@ -2030,22 +2030,8 @@ void OEM_SX_S0CommVar(void)
 void SX_S0CommVar(void)
 {
 	u8System_Pwr_State=SYSTEM_S0;
-#ifdef WIN11_24H2_WAKE_EVENT
-
-	/*
-	 * Keep EC Q-Event when system from M.S and OS will query wake source when
-	 * resume.
-	 */
-	if (!u8SYS_WAKE_SOURCE)
-	{
-		ResetSCIEvent();
-		ResetSMIEvent();
-	}
-
-#else
 	ResetSCIEvent();
 	ResetSMIEvent();
-#endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();
 #endif
@@ -2240,14 +2226,21 @@ UINT8 S3_S0Variable(void)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
+#ifdef AMD_MODERN_STANDBY_S3
+	/* For AMD Modern Standby S3
+	   OS keep in S0ix and no keyboard initialize after resume */
+	u8KB_S3_On_Time = 15;
+#else
+	/* For Normal Sleep (SaveToRam),
+	   System need 3 sec to keyboard initialize after resume */
 	u8KB_S3_On_Time = 30;
+#endif
 #ifdef WIN11_24H2_WAKE_EVENT
-
 	/*
-	 * Add send key when user any key wake on M.S
 	 * Keep EC Q-Event when system from M.S and OS will query wake source when
 	 * resume.
 	 */
+
 	if (u8SYS_WAKE_SOURCE != 0)
 	{
 		if (IS_MASK_SET(u8SYS_WAKE_SOURCE, acin_wake))
@@ -2261,11 +2254,6 @@ UINT8 S3_S0Variable(void)
 		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,lid_wake))
 		{
 			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
-		}
-		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
-		{
-			simple_code(0x65, MAKE_EVENT);            // undefine key make code
-			simple_code(0x65, BREAK_EVENT);           // undefine key break code
 		}
 	}
 
@@ -2310,6 +2298,16 @@ void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 		if (u8KB_S3_On_Time != 0x00)
 		{
 			u8KB_S3_On_Time--;
+#ifdef AMD_MODERN_STANDBY_S3
+
+			if ((!u8KB_S3_On_Time)&&u8KB_Wake_entry)
+			{
+				Send_Key(u8KB_Wake_entry, MAKE_EVENT);
+				Send_Key(u8KB_Wake_entry, BREAK_EVENT);
+				u8KB_Wake_entry = 0x00;
+			}
+
+#endif
 		}
 	}
 }
@@ -2499,6 +2497,8 @@ void S0_SXCommVar(void)
 	/* Disable FW18 Watchdog Timer when system enter S3/S4/S5 */
 	u8APU_FW18_WDT = 0;
 #endif
+	u8KB_Wake_entry = 0x00;
+	u8KB_S3_On_Time = 0x00;
 }
 
 

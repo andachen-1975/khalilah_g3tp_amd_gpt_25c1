@@ -449,6 +449,12 @@ BYTE bRSMBusBlock(BYTE Channel, BYTE Protocol, BYTE Addr, BYTE Comd,
 								/* get the data of byte count */
 								bcount = *asSMBus[Channel].SMBusData0;
 
+								if (bcount == 0x00)
+								{
+									ack = FALSE;
+									break;
+								}
+
 								if (ForceBCNT!=0x00)
 								{
 									if (bcount>ForceBCNT)
