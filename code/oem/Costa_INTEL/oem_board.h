@@ -108,6 +108,8 @@ typedef enum
 #define K_FAN1_MAX_SPEED_TWL_15W_17Inch	43
 #define K_FAN2_MAX_SPEED_TWL_15W_17Inch	0
 
+#define K_FAN1_MAX_SPEED_ARL_45W		48
+#define K_FAN2_MAX_SPEED_ARL_45W		52
 /*
  * TM6 Fan Override
  */
@@ -137,6 +139,8 @@ typedef enum
 #define T_FAN_OVERRIDE_ON_TEMP_TWL_15W_17Inch	71
 #define T_FAN_OVERRIDE_OFF_TEMP_TWL_15W_17Inch	68
 
+#define T_FAN_OVERRIDE_ON_TEMP_ARL_45W_16Inch	56
+#define T_FAN_OVERRIDE_OFF_TEMP_ARL_45W_16Inch	54
 /* SVTP test define
  * performance mode : 46 DB
  * balance mode : 40 DB
@@ -187,6 +191,8 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_TWL_15W_17Inch	71
 #define TLOCAL_PROCHOT_OFF_TWL_15W_17Inch	60
 
+#define TLOCAL_PROCHOT_ON_ARL_45W			60
+#define TLOCAL_PROCHOT_OFF_ARL_45W			48
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
@@ -216,6 +222,8 @@ typedef enum
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_15W_17Inch	73
 #define TIME_LOCAL_SHUTDOWN_TWL_15W_17Inch			0
 
+#define TLOCAL_LID_CLOSE_SHUTDOWN_ARL_45W			77
+#define TIME_LOCAL_SHUTDOWN_ARL_45W					0
 /*
  * EC S4 : Local Temperature over limit and timeout
  */
@@ -245,6 +253,8 @@ typedef enum
 #define TLOCAL_LID_CLOSE_S4_ARL_15W					0
 #define TIME_LOCAL_S4_ARL_15W						0
 
+#define TLOCAL_LID_CLOSE_S4_ARL_45W					75
+#define TIME_LOCAL_S4_ARL_45W						10
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
@@ -275,6 +285,8 @@ typedef enum
 #define TLOCAL_HOT_S4_TWL_15W_17Inch		78
 #define TIME_LOCAL_HOT_S4_TWL_15W_17Inch	20
 
+#define TLOCAL_HOT_S4_ARL_45W				80
+#define TIME_LOCAL_HOT_S4_ARL_45W			20
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
@@ -303,8 +315,8 @@ typedef enum
 
 #define	Fanlock_S4_Temp_ARL_15W				0
 #define	Fanlock_S4_Time_ARL_15W				0
-#define	Fanlock_S4_Temp_ARL_45W				0
-#define	Fanlock_S4_Time_ARL_45W				0
+#define	Fanlock_S4_Temp_ARL_45W				47
+#define	Fanlock_S4_Time_ARL_45W				180
 /*
  * OST IR Sensor K/D/O/KL values
  */

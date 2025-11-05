@@ -247,8 +247,6 @@ UINT16 SetupHwVcLimit(void)
 
 	case ARL_U_15W_TI_UMA:
 	case ARL_U_15W_RTK_UMA:
-	case ARL_H_45W_TI_UMA:
-	case ARL_H_45W_RTK_UMA:
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
 			/* define 85C to assert alarm (3% thermistor) */
@@ -260,6 +258,12 @@ UINT16 SetupHwVcLimit(void)
 			u16hw_vc_limit = 0x013C;
 		}
 
+		break;
+
+	case ARL_H_45W_TI_UMA:
+	case ARL_H_45W_RTK_UMA:
+		/* define 88C to assert alarm (3% thermistor) */
+		u16hw_vc_limit = 0x0124;
 		break;
 #endif
 #if (PROJECT_PLATFORM == OB3_WCL)
