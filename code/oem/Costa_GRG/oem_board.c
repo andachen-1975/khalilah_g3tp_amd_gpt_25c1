@@ -116,7 +116,7 @@ UINT16 SetupHwVcLimit(void)
 
 	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x1D7;		/* Thermal Table 1 percent of 75'c */
+		hw_shutdown_temp = 0x1AC;	/* Thermal Table 1 percent of 80'c */
 	}
 
 	return hw_shutdown_temp;
