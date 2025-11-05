@@ -781,6 +781,16 @@ UINT8 PF_Read_HWPG(void)
 UINT8 PF_ECPWROK_ON(void)
 {
 	ECPWROK_ON();
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (u8System_Pwr_State == SYSTEM_S5_S0)
+	{
+		PM2_Cmd_B0();
+	}
+
+#endif
+#endif
 	return 1;
 }
 
@@ -1915,22 +1925,8 @@ void OEM_SX_S0CommVar(void)
 void SX_S0CommVar(void)
 {
 	u8System_Pwr_State=SYSTEM_S0;
-#ifdef WIN11_24H2_WAKE_EVENT
-
-	/*
-	 * Keep EC Q-Event when system from M.S and OS will query wake source when
-	 * resume.
-	 */
-	if (!u8SYS_WAKE_SOURCE)
-	{
-		ResetSCIEvent();
-		ResetSMIEvent();
-	}
-
-#else
 	ResetSCIEvent();
 	ResetSMIEvent();
-#endif
 #if (LPCRST_WUI4_Support)
 	Enable_WUI4();
 #endif
@@ -2133,16 +2129,35 @@ UINT8 S3_S0Variable(void)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
+#ifdef AMD_MODERN_STANDBY_S3
+	/* For AMD Modern Standby S3
+	   OS keep in S0ix and no keyboard initialize after resume */
+	u8KB_S3_On_Time = 15;
+#else
+	/* For Normal Sleep (SaveToRam),
+	   System need 3 sec to keyboard initialize after resume */
 	u8KB_S3_On_Time = 30;
+#endif
 #ifdef WIN11_24H2_WAKE_EVENT
-
 	/*
-	 * Add send key when user any key wake on M.S
+	 * Keep EC Q-Event when system from M.S and OS will query wake source when
+	 * resume.
 	 */
-	if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+
+	if (u8SYS_WAKE_SOURCE != 0)
 	{
-		simple_code(0x65, MAKE_EVENT);            // undefine key make code
-		simple_code(0x65, BREAK_EVENT);           // undefine key break code
+		if (IS_MASK_SET(u8SYS_WAKE_SOURCE, acin_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE, bat_wake))
+		{
+			ECQEvent(Q_POWER_MANAGEMENT, SCIMODE_NORMAL);
+		}
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,lid_wake))
+		{
+			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
+		}
 	}
 
 #endif
@@ -2186,6 +2201,25 @@ void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 		if (u8KB_S3_On_Time != 0x00)
 		{
 			u8KB_S3_On_Time--;
+#ifdef AMD_MODERN_STANDBY_S3
+
+			if ((!u8KB_S3_On_Time)&&u8KB_Wake_entry)
+			{
+				if (K_KEY_FN == u8KB_Wake_entry)
+				{
+					simple_code(0x65, MAKE_EVENT);            // undefine key make code
+					simple_code(0x65, BREAK_EVENT);           // undefine key break code
+				}
+				else
+				{
+					Send_Key(u8KB_Wake_entry, MAKE_EVENT);
+					Send_Key(u8KB_Wake_entry, BREAK_EVENT);
+				}
+
+				u8KB_Wake_entry = 0x00;
+			}
+
+#endif
 		}
 	}
 }
@@ -2293,6 +2327,11 @@ void OEM_S0_SXCommVar(void)
 	 * Request BIOS to clear this flag after BIOS read */
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
+#ifdef SUPPORT_MCPP_WDT
+#if (PLATFORM_ID == AMD_PLATFORM)
+	PM2_Cmd_B1();
+#endif
+#endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 #endif
@@ -2378,6 +2417,8 @@ void S0_SXCommVar(void)
 	/* Disable FW18 Watchdog Timer when system enter S3/S4/S5 */
 	u8APU_FW18_WDT = 0;
 #endif
+	u8KB_Wake_entry = 0x00;
+	u8KB_S3_On_Time = 0x00;
 }
 
 
@@ -2430,9 +2471,7 @@ UINT8 S0_S5Variable(void)
 		}
 	}
 
-#ifdef HP_CONNECTEDSTANDBY
 	CLEAR_MASK(u8KBLed_Event,CS_Leave_LED);
-#endif
 	S0_SXCommVar();
 #if (EC_S4S5_FASTBOOT_SUPPORT)
 	u16Do_PwrSeq_Dbg = EC_S4S5_FASTBOOT_TIME;
