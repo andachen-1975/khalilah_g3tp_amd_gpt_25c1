@@ -40,15 +40,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7J";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/11/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 ARL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86302M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86304M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "863001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "863003";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA)
@@ -57,15 +57,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JA";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/11/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 ARL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "83302M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "83304M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "833001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "833003";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_RPL)
@@ -74,15 +74,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JB";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/10/22";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/11/04";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 RPL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "82302M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "82304M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "823001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "823003";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == ENVY_ARL_UMA_14)
