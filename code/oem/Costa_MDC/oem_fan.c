@@ -30,7 +30,7 @@
 
 #define NUM_FAN_FAIL_CHECK 			15
 #define K_FAN1_MAX_SPEED_15W_17Inch			43
-#define K_FAN1_MAX_SPEED_15W_16Inch			43
+#define K_FAN1_MAX_SPEED_15W_16Inch			42
 #define K_FAN1_MAX_SPEED			54
 #define K_FAN2_MAX_SPEED			54
 
@@ -59,11 +59,11 @@ const thermal ThermalTable1_0B3_1Fan[] =
 	{  58,  48,  52,  47,  51,  46,  33,   0  }, // Level 4
 	{  80,  52,  67,  49,  75,  48,  37,   0  }, // Level 5
 	{  85,  65, 127,  56,  78,  52,  40,   0  }, // Level 6
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 7
-	{ 127,  75, 127,  56, 127,  63,  44,   0  }, // Level 8
-	{ 127,  75, 127,  56, 127,  63,  44,   0  }, // Level 9
-	{ 127,  75, 127,  56, 127,  63,  44,   0  }, // Level 10
-	{ 127,  75, 127,  56, 127,  63,  44,   0  }, // Level 11
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 7
+	{ 127,  75, 127,  56, 127,  63,  42,   0  }, // Level 8
+	{ 127,  75, 127,  56, 127,  63,  42,   0  }, // Level 9
+	{ 127,  75, 127,  56, 127,  63,  42,   0  }, // Level 10
+	{ 127,  75, 127,  56, 127,  63,  42,   0  }, // Level 11
 };
 
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =
@@ -855,7 +855,7 @@ void InitThermalTable1(void)
 		{
 			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_15W_16Inch;
 			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_15W_16Inch;
-		u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch;
 			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_15W_16Inch;
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_15W_16Inch;
 			u8Thm_Lid_S4_Temp =	TLOCAL_HOT_S4_15W_16Inch_InBag;

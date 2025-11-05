@@ -4780,6 +4780,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
 				{
+					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 					u8CPU_TEMP = u8CPU_TjMax;
 					u16Thm_Lid_S4_Cnt = 0;
 					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
