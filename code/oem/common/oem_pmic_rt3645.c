@@ -433,11 +433,13 @@ UINT8 RT3645_Update_Function(void)
 {
 	//if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
 	{
-		//if (u8Phase_Id >= SI_Phase)
-		{
-			//return TRUE;
-		}
 
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+		if (u8Phase_Id < PV_Phase)
+		{
+			return TRUE;
+		}
+#endif
 		if (!check_rt_romdata_exist())
 		{
 			return TRUE;
