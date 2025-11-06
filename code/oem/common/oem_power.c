@@ -1962,6 +1962,11 @@ void SX_S0CommVar(void)
 	CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
+#endif
 }
 
 /**
@@ -2402,6 +2407,11 @@ void S0_SXCommVar(void)
 #endif
 	u8KB_Wake_entry = 0x00;
 	u8KB_S3_On_Time = 0x00;
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
+#endif
 }
 
 
@@ -4209,6 +4219,11 @@ void Hook_LPCRST(void)
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red)); 	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0;
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
+#endif
 }
 
 /**
