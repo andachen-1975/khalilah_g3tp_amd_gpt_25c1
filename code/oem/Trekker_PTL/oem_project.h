@@ -22,7 +22,7 @@
 #define ENVY_PTL_UMA				2	// G7JC
 #define Agusta_PTL_UMA				3	// G7KB
 
-#define Platform_Sel				2
+#define Platform_Sel				1
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
@@ -76,7 +76,7 @@
 
 //------ HDMI retimer update --------------
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
-	//#define HDMI_Retimer_FW_UPDATE
+	#define HDMI_Retimer_FW_UPDATE
 #endif
 
 #define SUP_FA_PLX_CHANGE
