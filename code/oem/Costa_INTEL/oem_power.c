@@ -1923,6 +1923,11 @@ void SX_S0CommVar(void)
 	CLEAR_MASK(u8SYS_MISC6,thm_iec_62368);
 	CLEAR_MASK(u8CPU_Prochot_Cause,Safety_62368);
 #endif
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
+#endif
 }
 
 /**
@@ -2327,6 +2332,11 @@ void S0_SXCommVar(void)
 #ifdef AMD_FW18_WA
 	/* Disable FW18 Watchdog Timer when system enter S3/S4/S5 */
 	u8APU_FW18_WDT = 0;
+#endif
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
 #endif
 }
 
@@ -4137,6 +4147,11 @@ void Hook_LPCRST(void)
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red)); 	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0;
+#ifdef PECI_OVER_ESPI_SUPPORT
+#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+	peci_service_clear();
+#endif
+#endif
 }
 
 /**

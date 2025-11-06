@@ -292,7 +292,9 @@ void Hook_Timer10msEventA(void)		// [CHECKED]
 {
 #ifdef PECI_OVER_ESPI_SUPPORT
 	/* Leo20230426  */
+#ifndef PECI_OVER_ESPI_INTERRUPT_MODE
 	OOB_Wait_PUT_OOB();
+#endif
 #endif
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel1();

@@ -2976,7 +2976,7 @@ BYTE PECI_Center_CheckHostFree(void)
 void set_oob_GetTemp(UINT8 addr, UINT8 Domain, UINT8 ReadLen, UINT8 WriteLen)
 {
 	u8_OOB_center_peci_protocol = peci_protocol_get_temp;
-	ESOCTRL0 = PUT_OOB_Status;
+	//ESOCTRL0 = PUT_OOB_Status;
 	ESUCTRL0 = Upstream_EN|Upstream_Channe_Disable|Upstream_Done;	 /* set upstream enable */
 	ESUCTRL1 = OOB_Message; 		/* cycle type */
 	ESUCTRL2 = OOB_MESSAGE_TAG+0;	/* tag + length[11:8] */
@@ -3000,7 +3000,7 @@ void set_oob_RdPkgConfig(UINT8 addr,
 						 UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 	u8_OOB_center_peci_protocol = peci_protocol_read_pkg;
-	ESOCTRL0 = PUT_OOB_Status;
+	//ESOCTRL0 = PUT_OOB_Status;
 	ESUCTRL0 = Upstream_EN|Upstream_Channe_Disable|Upstream_Done;    /* set upstream enable */
 	ESUCTRL1 = OOB_Message;     	/* eSPI Cycle Type */
 	ESUCTRL2 = OOB_MESSAGE_TAG+0;   /* Tag[3:0]+Length[11:8], */
@@ -3041,7 +3041,7 @@ void set_oob_WrPkgConfig(UINT8 addr, UINT8 *WriteData,
 						 UINT8 MSB, UINT8 ReadLen, UINT8 WriteLen)
 {
 	u8_OOB_center_peci_protocol = peci_protocol_write_pkg;
-	ESOCTRL0 = PUT_OOB_Status;
+	//ESOCTRL0 = PUT_OOB_Status;
 	ESUCTRL0 = Upstream_EN|Upstream_Channe_Disable|Upstream_Done;    /* set upstream enable */
 	ESUCTRL1 = OOB_Message;     					/* eSPI Cycle Type */
 	ESUCTRL2 = OOB_MESSAGE_TAG+0;           		/* Tag[3:0]+Length[11:8], */
@@ -3195,9 +3195,16 @@ const PECI_CMD_TABLE PECI_TABLE[] =
 void peci_center(void)
 {
 	UINT8 tempindex,i;
+	UINT8 CNT;
 	tempindex = peci_ctrl_status.index;
+	CNT = 0;
 
 	if (SystemNotS0)
+	{
+		return;
+	}
+
+	if (IS_MASK_CLEAR(VWIDX3, F_IDX3_PLTRST))
 	{
 		return;
 	}
@@ -3269,10 +3276,18 @@ void peci_center(void)
 					return ;
 				}
 
-				peci_ctrl_status.protocol = u8_OOB_center_peci_protocol;
-				peci_ctrl_status.inusing = 0x01;
+				while (IS_MASK_CLEAR(GPDMRM, ESPI_CS_PIN)&&(++CNT));	// 140 us.
+
+				if (IS_MASK_CLEAR(ESPI_STATUS0,OOB_FREE))
+				{
+					EnableAllInterrupt();
+					return;
+				}
+
 				ESUCTRL0 |= Upstream_EN;		/* set upstream enable */
 				ESUCTRL0 |= Upstream_GO;		/* set upstream go */
+				peci_ctrl_status.protocol = u8_OOB_center_peci_protocol;
+				peci_ctrl_status.inusing = 0x01;
 				EnableAllInterrupt();
 				return ;
 			}
@@ -3368,6 +3383,16 @@ void peci_center_init(void)
 	memset(&peci_ctrl_status,0,sizeof(PECI_CENTER_CONTROL)/sizeof(BYTE));
 	peci_ctrl_status.tablesize = sizeof(PECI_TABLE)/sizeof(PECI_CMD_TABLE);
 }
+
+void peci_service_clear(void)
+{
+	u8_OOB_center_wait = 20;
+	u8_OOB_ServiceFlag0 = 0;
+	u8_OOB_ServiceFlag1 = 0;
+	u8_OOB_ServiceFlag2 = 0;
+	u8_OOB_ServiceFlag3 = 0;
+}
+
 #endif
 #endif
 #endif	/* (PECI_SUPPORT) */

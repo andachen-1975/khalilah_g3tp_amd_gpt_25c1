@@ -363,6 +363,11 @@ enum peci_protocol_type
 	extern void service_peci(void);
 	extern void peci_center(void);
 	extern void peci_center_init(void);
+	#ifdef PECI_OVER_ESPI_SUPPORT
+		#ifdef PECI_OVER_ESPI_INTERRUPT_MODE
+			extern void peci_service_clear(void);
+		#endif
+	#endif
 
 #endif
 #endif
