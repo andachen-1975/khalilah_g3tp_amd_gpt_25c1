@@ -397,7 +397,7 @@ void RT_GET_CRC_FW_VER(void)
 
 	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H12Xe :
-		u8RT_CRC1_Tbl = 0x0F;
+		u8RT_CRC1_Tbl = 0x35;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x03;
 		break;
