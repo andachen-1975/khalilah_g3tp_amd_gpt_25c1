@@ -901,6 +901,7 @@ typedef struct _ACPI_EC_SMBUS
 #define gpu_hot_to_s4               BIT3    /* 1: GPU for S4 */
 #define cpu_hot_to_s4               BIT4    /* 1: CPU for S4 */
 #define gpu_hot_to_d_state          BIT5    /* 1: GPU too hot t0 throttling */
+#define fan_lock_hot_to_s4          BIT6    /* 1: Fan lock to S4 */
 #define stop_smbus                 	BIT7    /* 1:Stop read SM-bus */
 
 #define u8SYS_MODEL			        ECMEM_U8(ECRAM+0x45)	/* machine model ID */

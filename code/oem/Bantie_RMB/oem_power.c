@@ -4861,6 +4861,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 					if (u16FanLock_Cnt >= u16FanLock_Time)
 					{
+						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
 						u8CPU_TEMP = u8CPU_TjMax;
 						u16FanLock_Cnt = 0;
 						ShutdownCauseFIFO(S4_FanLock_TO_S4);
