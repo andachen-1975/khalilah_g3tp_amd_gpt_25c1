@@ -383,14 +383,14 @@ void RT_GET_CRC_FW_VER(void)
 	{
 	case PTL_H_UMA_H444_4Xe :
 	case PTL_H_UMA_H484_4Xe :
-		u8RT_CRC1_Tbl = 0x10;
+		u8RT_CRC1_Tbl = 0x06;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x08;
 		break;
 
 	case PTL_H_UMA_H204_2Xe :
 	case PTL_H_UMA_H404_4Xe :
-		u8RT_CRC1_Tbl = 0xBF;
+		u8RT_CRC1_Tbl = 0xEF;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x09;
 		break;
