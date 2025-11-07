@@ -365,9 +365,6 @@ UINT8 S5_Pch_Gpio_PwrOff(void)
  */
 UINT8 S0_Pch_Gpio_PwrOn(void)
 {
-#if (SUPPORT_CAMERA_WP)
-	CAMERA_WP_OFF();
-#endif
 	Hook_A20ON();
 	Hook_KBRSTOFF();
 #if (PMIC_FW_UPDATE)
