@@ -357,7 +357,7 @@ const UINT8 DPL4_PTL_H404CPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	130,110,  90,  70,	40,  20,  10,
+	100, 90,  70,  50,	30,  20,  10,
 };
 
 const UINT8 DPL1_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
@@ -365,7 +365,7 @@ const UINT8 DPL1_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,  10,
+	25,  23,  20,  17,  14,  12,  10,
 };
 const UINT8 DPL2_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -420,14 +420,14 @@ const UINT8 DPL2_PTL_H204CPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	45,  40,  30,  25,  20,  15,  10,
+	55,  45,  35,  25,  20,  15,  10,
 };
 const UINT8 DPL4_PTL_H204CPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	130, 110, 90,  70,	40,  20,  10,
+	100, 90,  70,  50,	30,  20,  10,
 };
 
 const UINT8 DPL1_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
@@ -435,7 +435,7 @@ const UINT8 DPL1_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,  10,
+	25,  23,  20,  17,  14,  12,  10,
 };
 const UINT8 DPL2_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
 {
