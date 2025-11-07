@@ -677,7 +677,7 @@ UINT8 PF_LANPOWER_OFF(void)
     	{
         	if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
         	{
-        	    if (IS_MASK_SET(u8POWER_FLAG1, adapter_pin))
+        	    if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
         	    {
         	        LAN_POWER_OFF();
         	    }
