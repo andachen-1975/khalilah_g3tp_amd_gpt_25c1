@@ -1889,9 +1889,9 @@ void PECI_Dynamic_Set(void)
 
 	case RPL_H_45W_TI_UMA:
 	case RPL_H_45W_RTK_UMA:
-		u16PL1_HiLimit_Watt = (30*8);
-		u16PL1_LoLimit_Watt = (15*8);
-		u8Thermistor_Temp_HiLimit = 72;
+		u16PL1_HiLimit_Watt = (45*8);
+		u16PL1_LoLimit_Watt = (35*8);
+		u8Thermistor_Temp_HiLimit = 75;
 		u8Thermistor_Temp_LoLimit = 53;
 		break;
 
