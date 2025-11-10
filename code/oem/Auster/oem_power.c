@@ -2229,7 +2229,7 @@ UINT8 S3_S0Variable(void)
 #ifdef AMD_MODERN_STANDBY_S3
 	/* For AMD Modern Standby S3
 	   OS keep in S0ix and no keyboard initialize after resume */
-	u8KB_S3_On_Time = 15;
+	u8KB_S3_On_Time = 1;
 #else
 	/* For Normal Sleep (SaveToRam),
 	   System need 3 sec to keyboard initialize after resume */
@@ -2255,6 +2255,15 @@ UINT8 S3_S0Variable(void)
 		{
 			ECQEvent(Q_LID_SWITCH_EVENT, SCIMODE_NORMAL);
 		}
+
+#if 1 // Wait for ready		
+		else if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
+		{
+			simple_code(0x65, MAKE_EVENT);            // undefine key make code
+			simple_code(0x65, BREAK_EVENT);           // undefine key break code
+		}
+
+#endif
 	}
 
 #endif
