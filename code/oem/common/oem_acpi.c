@@ -2427,7 +2427,6 @@ void Hook_AA_MsUuidF34(void)
 			u8Cs_Entry_LedOff = 0;
 		}
 
-		u16PanelOff_LEDOff_Time = 200;
 		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 #endif /*HP_CONNECTEDSTANDBY*/
@@ -2440,6 +2439,7 @@ void Hook_AA_MsUuidF34(void)
 	}
 	else
 	{
+		u16PanelOff_LEDOff_Time = 200;
 		/* MSFT MS UUID function #3 - Display Off */
 	}
 }

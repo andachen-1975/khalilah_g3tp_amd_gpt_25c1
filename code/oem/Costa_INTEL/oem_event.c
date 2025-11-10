@@ -1780,6 +1780,7 @@ void LID_Open(void)
 		}
 	}
 
+	u16PanelOff_LEDOff_Time = 0;
 #ifdef AMD_MODERN_STANDBY_S3
 
 	/*
