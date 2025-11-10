@@ -2415,6 +2415,10 @@ void OEM_S0_SXCommVar(void)
 	 * Request BIOS to clear this flag after BIOS read */
 	u8BAT1_ALERT_MSG &= bat1_msg_changed;
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
+#endif
+
 }
 
 /**
