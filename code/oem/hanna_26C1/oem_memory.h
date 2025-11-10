@@ -4510,11 +4510,31 @@ typedef struct _FAN_ERROR_LOG
 #if (TYPEC_PD_TYPE & TI_PD)
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
-#if (HP_PD_UCSI_MSG_SUPPORT)
-	#define pd_battery_delay_count	ECMEM_U16(OEMRAM17+0xA2)
-	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
-	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
-#endif
+
+typedef struct TI_PdBattery
+{
+	union
+	{
+		UINT16 Raw;
+		struct
+		{
+			UINT16 DelayCount: 15;		/* BIT0 ~ BIT14 */
+			UINT16 ReDetectFlag: 1; 	/* BIT15 */
+		} raw[2];						/* [0x17A3:0x17A2]/[0x17A5:0x17A4]	*/
+	} Ucsi;
+
+} U_TI_PdBattery;
+#define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))
+#define NORMAL_CHARGE_REDET_NEED 1
+#define NORMAL_CHARGE_REDET_DONE 0
+#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)
+
+typedef struct pd_battery_update_done
+{
+	UINT8 U8_update_done[2];			/* [0x17A8]/[0x17A9]	*/
+} U_pd_battery_update_done;
+#define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))
+
 #define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xAA)
 /* Free 0x17AB  ~ 0x17AF */
 

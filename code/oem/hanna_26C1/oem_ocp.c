@@ -206,7 +206,39 @@ void SetPDAdpOcpMode(void)
 					break;
 
 				case (System_200W << 4):
+					if (u16PD_SysWatt >= (100*2))
+					{
+						u32_ac_watt = (100*2);
+						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+						u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					}
+					else
+					{
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
+					}
+
+					break;
+
 				case (System_230W << 4):
+					if (u16PD_SysWatt >= (100*2))
+					{
+						u32_ac_watt = (100*2);
+						u32AC_Limit_Boost_On = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+						u32ACLimit_BoostOff = (((u32_ac_watt)*BOOST_INPUT_CURRENT_RATIO)/u32PDAdp_Volt);
+						u32ACLimit_S5 = (((u32_ac_watt)*10000)/u32PDAdp_Volt);
+					}
+					else
+					{
+						u32AC_Limit_Boost_On = (u16PD_SysCurrent*9);
+						u32ACLimit_BoostOff = (u16PD_SysCurrent*9);
+						u32ACLimit_S5 = (u16PD_SysCurrent*10);
+					}
+
+					break;
+
 				case (System_280W << 4):
 					if (u16PD_SysWatt >= (100*2))
 					{

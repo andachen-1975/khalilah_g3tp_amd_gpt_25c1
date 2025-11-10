@@ -1176,8 +1176,19 @@ UINT8 CheckSystemAdpTooSmall(void)
 					break;
 
 				case (System_230W):
+					if (u16PD_SysWatt >= (K_TYPEC_ADAPTER_MIN))
+					{
+						return 0;
+					}
+					else
+					{
+						return 1;
+					}
+
+					break;
+
 				case (System_280W):
-					if (u16PD_SysWatt >= (65*2))
+					if (u16PD_SysWatt >= (K_TYPEC_ADAPTER_MIN))
 					{
 						return 0;
 					}
