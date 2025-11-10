@@ -164,7 +164,12 @@ typedef enum
  */
 #define HP_Low_battery_level        13
 #define HP_Reserve_battery_level    9
-#define HP_Critical_battery_level   5
+#define GET_CRITICAL_BATTERY_LEVEL() \
+    ((u8SUITABLE_ADAPTER_ID == System_45W) ? 5 : \
+     (u8SUITABLE_ADAPTER_ID == System_65W) ? 3 : \
+     (u8SUITABLE_ADAPTER_ID == System_100W) ? 5 : 5)
+
+#define HP_Critical_battery_level   GET_CRITICAL_BATTERY_LEVEL()
 
 /*
  * UCSI battery charging message
