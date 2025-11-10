@@ -92,6 +92,7 @@
 #define TPS65988_REG_C_CCn_PIN_STATES			0x69	// RO w/ Length 4-Byte
 #define TPS65988_REG_SLEEP_CONFIG				0x70	// RW w/ Length 1-Byte
 #define TPS65988_REG_GPIO_STATUS				0x72	// RO w/ Length 8-Byte
+#define TPS65988_REG_TX_SDB						0x79	// RW w/ Length 7-Byte
 
 
 #define CYPRESS_SVID        0x04B4 /* Cypress SVID */

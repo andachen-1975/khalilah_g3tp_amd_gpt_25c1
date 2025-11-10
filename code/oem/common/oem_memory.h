@@ -4532,7 +4532,8 @@ typedef struct pd_battery_update_done
 } U_pd_battery_update_done;
 #define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))
 
-/* Free 0x17AA  ~ 0x17AF */
+#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xAA)
+/* Free 0x17AB  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

@@ -4515,8 +4515,8 @@ typedef struct _FAN_ERROR_LOG
 	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
 	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
 #endif
-#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xA7)
-/* Free 0x17A8 ~ 0x17AF */
+#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xAA)
+/* Free 0x17AB  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

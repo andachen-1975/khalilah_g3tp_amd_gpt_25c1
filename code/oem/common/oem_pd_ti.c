@@ -176,6 +176,10 @@ void TiPDPowerOnInit(void)	// NEED TO CHECK 0613
 		{
 			u8PD_Init_Timer = 1;
 			u8PD_Init_DelayTimer = 0;
+#ifdef LOCK_PWRSW_DISCONNECT_MODE
+			/* W/A: Block power button to avoid system black screen during PD patch load code */
+			u16LOCK_PSW_TIMER = 250;
+#endif
 		}
 		else
 		{
@@ -328,11 +332,11 @@ UINT8 Ti_PD_GetDP_SIDStatus(UINT8 PortN)
 			else
 			{
 				/* DP mode, need Exit then Enter */
-#if (PLATFORM_ID == INTEL_PLATFORM)
-				u8MUX_Reset_Deffered_Timer = 70;
-#else
+				//#if (PLATFORM_ID == INTEL_PLATFORM)
+				//				u8MUX_Reset_Deffered_Timer = 70;
+				//#else
 				u8MUX_Reset_Deffered_Timer = 1;
-#endif
+				//#endif
 				CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_MuxR);
 				SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltExit);
 				TIPD_RamDebug(0xD1);
@@ -443,7 +447,8 @@ UINT8 Ti_PD_AltModeExit(UINT8 PortN)
 				CLEAR_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltExit);
 				SET_MASK(asPDDataS[PortN].FAStat, Mux_Err_Handle_AltReEntry);
 #if (PLATFORM_ID == INTEL_PLATFORM)
-				u8MUX_Reset_Deffered_Timer = 20;
+				//u8MUX_Reset_Deffered_Timer = 20;
+				u8MUX_Reset_Deffered_Timer = 4;
 #else
 				u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
 #endif
@@ -544,7 +549,8 @@ void Reset_Mux_Error_Handle_Flags()
 		CLEAR_MASK(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_Done);
 	}
 
-	u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+	//u8MUX_Reset_Deffered_Timer = MUX_RESET_DEFERRED_TIME;
+	u8MUX_Reset_Deffered_Timer = 15;
 	CLEAR_MASK(u8BIOS_Dbg_Flag, BIOS_APU_INIT_Done);
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	CLEAR_MASK(u8BIOS_Dbg_Flag, BIOS_HRS_Done);
@@ -584,7 +590,8 @@ void Check_Mux_Reset()		// [CHECKED]
 #if (PLATFORM_ID == INTEL_PLATFORM)
 
 			if (IS_MASK_SET(u8BIOS_Dbg_Flag, BIOS_HRS_Done)
-					&& IS_MASK_SET(asPDDataS[u8_pd_port].FAStat, Mux_Err_Handle_AltExit))
+					&& IS_MASK_CLEAR(asPDDataS[u8_pd_port].FAStat,(Mux_Err_Handle_MuxR + Mux_Err_Handle_AltExit + Mux_Err_Handle_AltReEntry))
+			   )
 			{
 				u8MUX_Reset_Deffered_Timer = 0;
 			}
@@ -3129,6 +3136,7 @@ void Oem_Pd_Init(void)
 			u8PD_Init_DelayTimer = 30;		/* change 20 to 30 */
 #if (TYPEC_PD_ROMLESS)
 			PD_UpdateTimeout=0;
+			PDPatchModeReadyCnt = 2;
 #endif
 			PD_Init_Var(0,1);
 			PD_Init_Var(1,1);
@@ -3142,6 +3150,26 @@ void Oem_Pd_Init(void)
 	{
 		/* delay power on status */
 		u8PD_Init_DelayTimer--;
+#if (TYPEC_PD_ROMLESS)
+
+		/* G3TA/G3TC W/A to reduce init delay time (by project) */
+		if (asPDIntrS[PD_Port1].IsPDIntTrig() && (PDPatchModeReadyCnt != 0))
+		{
+			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[PD_Port1].address, TPS65988_REG_INTEVT1, PD_I2C_Read_Buffer, 0))
+			{
+				if (IS_MASK_SET(PD_I2C_Read_Buffer[10], BIT1))	/* BIT1: Ready for Patch */
+				{
+					PDPatchModeReadyCnt--;
+
+					if (PDPatchModeReadyCnt == 0)
+					{
+						u8PD_Init_DelayTimer = 0;
+					}
+				}
+			}
+		}
+
+#endif
 
 		if (u8PD_Init_DelayTimer != 0)
 		{
@@ -5632,18 +5660,19 @@ void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
 	{
 		// If device is attached then send 4CC command
 		bSuccess = 0;
+#if (SUPPORT_TI_6699x)
 		Chk_4CC_CMD_Empty(PD_Port1, TPS65988_REG_CMD1);
 
 		if (wrPDUPConfig)
 		{
-			PD_I2C_Write_Buffer[0] = 'A';   // ALTR when UP = 0 --> 1
+			PD_I2C_Write_Buffer[0] = 'A';	// ALTR when UP = 0 --> 1
 			PD_I2C_Write_Buffer[1] = 'L';
 			PD_I2C_Write_Buffer[2] = 'R';
 			PD_I2C_Write_Buffer[3] = 'T';
 		}
 		else
 		{
-			PD_I2C_Write_Buffer[0] = 'S';   // SSrC when UP = 1 --> 0
+			PD_I2C_Write_Buffer[0] = 'S';	// SSrC when UP = 1 --> 0
 			PD_I2C_Write_Buffer[1] = 'S';
 			PD_I2C_Write_Buffer[2] = 'r';
 			PD_I2C_Write_Buffer[3] = 'C';
@@ -5654,6 +5683,42 @@ void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
 			bSuccess++;
 			SET_MASK(u8PD_UPCtrlMISC, PD_UP_4CC_Done);
 		}
+
+#else
+
+		if (wrPDUPConfig)
+		{
+			/* Set 0x79 byte_1 = 0x06 when UP = 0 --> 1 for 6599x W/A */
+			if (bRSMBusBlock(SmPD_Ch, SMbusRBK, asTiPDConfigS[Port].address, TPS65988_REG_TX_SDB, PD_I2C_Read_Buffer, 0))
+			{
+				PD_I2C_Read_Buffer[1] = 0x06;
+
+				if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_TX_SDB, PD_I2C_Read_Buffer, 2, 0))
+				{
+					bSuccess++;
+				}
+			}
+		}
+		else
+		{
+			Chk_4CC_CMD_Empty(PD_Port1, TPS65988_REG_CMD1);
+			PD_I2C_Write_Buffer[0] = 'S';	// SSrC when UP = 1 --> 0
+			PD_I2C_Write_Buffer[1] = 'S';
+			PD_I2C_Write_Buffer[2] = 'r';
+			PD_I2C_Write_Buffer[3] = 'C';
+
+			if (bWSMBusBlock(SmPD_Ch, SMbusWBK, asTiPDConfigS[Port].address, TPS65988_REG_CMD1, PD_I2C_Write_Buffer, 4, 0))
+			{
+				bSuccess++;
+			}
+		}
+
+		if (bSuccess)
+		{
+			SET_MASK(u8PD_UPCtrlMISC, PD_UP_4CC_Done);
+		}
+
+#endif
 	}
 
 	// To avoid write TPS65988_REG_PORT_CONFIG, if TPS65988_REG_PORT_CTRL not complete
