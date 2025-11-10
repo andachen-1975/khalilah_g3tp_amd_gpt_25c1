@@ -471,16 +471,6 @@ void service_send(void)
 		return;
 	}
 
-	if (u8KB_S3_On_Time)
-	{
-		return;
-	}
-
-	if (ESPI_STATUS0 & VW_AVAIL)
-	{
-		return;
-	}
-
 	if (KBPendingRXCount > 0)
 	{
 		Data_To_Host(GetKB_PendingData());

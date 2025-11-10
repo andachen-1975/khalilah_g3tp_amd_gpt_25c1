@@ -552,8 +552,7 @@ typedef struct _IVT_DBG
 #define u8BIOS_Menu_HotKey			ECMEM_U8(OEMRAM2+0x69)
 #define	u8CrisisKey_Status_Step		ECMEM_U8(OEMRAM2+0x6A)
 #define	u8KB_S3_On_Time				ECMEM_U8(OEMRAM2+0x6B)
-#define	u8KB_Wake_entry				ECMEM_U8(OEMRAM2+0x6C)
-/* Free 0x026D ~ 0x026F */
+/* Free 0x026C ~ 0x026F */
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM2+0x70)
 #define u8TPD_Mode              	ECMEM_U8(OEMRAM2+0x71)

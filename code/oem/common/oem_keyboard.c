@@ -43,37 +43,12 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 
 	if (SystemNotS0)
 	{
-#ifdef AMD_MODERN_STANDBY_S3
-
-		if (IS_MASK_SET(u8SYS_WAKE_SOURCE,kbd_wake))
-		{
-			if (event == MAKE_EVENT)
-			{
-				if (!u8KB_Wake_entry)
-				{
-					u8KB_Wake_entry = table_entry;
-				}
-				else if ((u8KB_Wake_entry == K_KEY_MUTE)||(u8KB_Wake_entry == K_KEY_VOLUME_DOWN)||(u8KB_Wake_entry == K_KEY_VOLUME_UP))
-				{
-					u8KB_Wake_entry = table_entry;
-				}
-			}
-		}
-
-#endif
 		return 0xFF;
 	}
 
 	if (u8KB_S3_On_Time != 0)
 	{
 		/* wait 3 sec for OS ready to recieve key code */
-#ifdef AMD_MODERN_STANDBY_S3
-		if ((u8KB_Wake_entry == K_KEY_MUTE)||(u8KB_Wake_entry == K_KEY_VOLUME_DOWN)||(u8KB_Wake_entry == K_KEY_VOLUME_UP))
-		{
-			u8KB_Wake_entry = table_entry;
-		}
-
-#endif
 		return 0xFF;
 	}
 
