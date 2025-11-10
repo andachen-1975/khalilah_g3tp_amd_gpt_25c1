@@ -5750,9 +5750,11 @@ void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
  */
 void ti_Check_PD_UnconstrainedPower(void)
 {
-	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			|| (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable) && (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
-			|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status0, PdRunInNormal)
+			&& (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+				|| (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable) && (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+				|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
+	   )
 	{
 		CLEAR_MASK(u8PD_UPCtrlMISC, PD_UP_Status);
 	}
