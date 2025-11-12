@@ -2116,7 +2116,7 @@ UINT8 S3_S0Variable(void)
 	P80_CLK_Ctrl() = OUTPUT;
 	P80_DATA_Ctrl() = OUTPUT;
 #endif
-	u8KB_S3_On_Time = 30;
+	u8KB_S3_On_Time = 3;
 #ifdef WIN11_24H2_WAKE_EVENT
 	/*
 	 * Keep EC Q-Event when system from M.S and OS will query wake source when
