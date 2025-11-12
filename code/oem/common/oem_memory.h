@@ -2242,7 +2242,11 @@ typedef enum
 #define MCUKB_UpdateSysSts			BIT0
 #define MCUKB_UpdateControl			BIT1
 #define MCUKB_UpdateKBType			BIT2
+
+#define MCUKB_Reset					BIT7
 #define u8MCUKB_RepeatCnt			ECMEM_U8(OEMRAM7+0x0B)
+
+#define u8MCUKB_ResetCnt			ECMEM_U8(OEMRAM7+0x0C)
 
 typedef struct _USB_KBC
 {

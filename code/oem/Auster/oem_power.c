@@ -1551,6 +1551,9 @@ void PF_ACPRESENT_ON(void)
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
 	{ 0x0000,                   0,      0,  },  // Dummy step always in the top of tabel
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	{ Hook_KBMCU_Boot_Key,		0,		0,	},
+#endif
 	{ Hook_Win_Vkey,            1,		0,	},
 	{ PF_DNBSWON_OFF,           0,		0,	},
 	{ PF_TS_RST_LO,             0, 		0,	},
@@ -4252,6 +4255,10 @@ void Hook_LPCRST(void)
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_Reboot);
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	//SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_Reset);
 #endif
 #ifdef UART_DEBUG
 	TxMsg_LpcReset();
