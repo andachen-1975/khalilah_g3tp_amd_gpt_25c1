@@ -110,11 +110,11 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
-	UINT16 hw_shutdown_temp = 0x0156;	/* Thermal Table 1 percent of 82'c */
+	UINT16 hw_shutdown_temp = 0x019B;	/* Thermal Table 1 percent of 82'c */
 
 	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x0168;	/* Thermal Table 1 percent of 80'c */
+		hw_shutdown_temp = 0x019B;	/* Thermal Table 1 percent of 82'c */
 	}
 
 	return hw_shutdown_temp;
