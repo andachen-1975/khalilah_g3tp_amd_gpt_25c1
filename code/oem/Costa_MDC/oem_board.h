@@ -74,7 +74,7 @@ typedef enum
  * TM6 Fan Override
  */
 #define T_FAN_OVERRIDE_ON_TEMP_15W_17Inch		68
-#define T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch		58
+#define T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch		50
 #define T_FAN_OVERRIDE_ON_TEMP_15W_16Inch		70
 #define T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch		50
 #define T_FAN_OVERRIDE_ON_TEMP_45W				68
@@ -84,7 +84,7 @@ typedef enum
  * TM6 CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
 #define TLOCAL_PROCHOT_ON_15W_17Inch		70
-#define TLOCAL_PROCHOT_OFF_15W_17Inch		60
+#define TLOCAL_PROCHOT_OFF_15W_17Inch		50
 #define TLOCAL_PROCHOT_ON_15W_16Inch		73
 #define TLOCAL_PROCHOT_OFF_15W_16Inch		50
 #define TLOCAL_PROCHOT_ON_45W				73
@@ -94,7 +94,7 @@ typedef enum
  * TM6 Hiberantion : Local Temperature over limit and timeout
  */
 #define TLOCAL_HOT_S4_15W_17Inch_InBag		73
-#define TLOCAL_HOT_S4_15W_17Inch			78
+#define TLOCAL_HOT_S4_15W_17Inch			80
 #define TLOCAL_HOT_S4_15W_16Inch_InBag		75
 #define TLOCAL_HOT_S4_15W_16Inch			80
 #define TLOCAL_HOT_S4_45W_InBag				75

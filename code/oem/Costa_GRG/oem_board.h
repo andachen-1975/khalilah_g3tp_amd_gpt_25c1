@@ -77,27 +77,27 @@ typedef enum
  * TM6 Fan Override
  */
 #define T_FAN_OVERRIDE_ON_TEMP_15W_17Inch		68
-#define T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch		58
+#define T_FAN_OVERRIDE_OFF_TEMP_15W_17Inch		50
 #define T_FAN_OVERRIDE_ON_TEMP_15W_16Inch		70
 #define T_FAN_OVERRIDE_OFF_TEMP_15W_16Inch		50
-#define T_FAN_OVERRIDE_ON_TEMP_45W				68
+#define T_FAN_OVERRIDE_ON_TEMP_45W				72
 #define T_FAN_OVERRIDE_OFF_TEMP_45W				55
 
 /*
  * TM6 CPU PROCHOT : Local Temperature Trigger Value in Lid Close
  */
 #define TLOCAL_PROCHOT_ON_15W_17Inch		70
-#define TLOCAL_PROCHOT_OFF_15W_17Inch		60
+#define TLOCAL_PROCHOT_OFF_15W_17Inch		50
 #define TLOCAL_PROCHOT_ON_15W_16Inch		73
 #define TLOCAL_PROCHOT_OFF_15W_16Inch		50
-#define TLOCAL_PROCHOT_ON_45W				73
+#define TLOCAL_PROCHOT_ON_45W				74
 #define TLOCAL_PROCHOT_OFF_45W				55
 
 /*
  * TM6 Hiberantion : Local Temperature over limit and timeout
  */
 #define TLOCAL_HOT_S4_15W_17Inch_InBag		73
-#define TLOCAL_HOT_S4_15W_17Inch			78
+#define TLOCAL_HOT_S4_15W_17Inch			80
 #define TLOCAL_HOT_S4_15W_16Inch_InBag		75
 #define TLOCAL_HOT_S4_15W_16Inch			80
 #define TLOCAL_HOT_S4_45W_InBag				75
@@ -119,22 +119,12 @@ typedef enum
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
-#if (PROJECT_PLATFORM == OPP_0B3_HPT)
 	#define	Fanlock_S4_Temp_15W_17Inch		44
 	#define	Fanlock_S4_Time_15W_17Inch		180
 	#define	Fanlock_S4_Temp_15W_16Inch		43
 	#define	Fanlock_S4_Time_15W_16Inch		180
 	#define	Fanlock_S4_Temp_45W				47
 	#define	Fanlock_S4_Time_45W				180
-#else
-	#define	Fanlock_S4_Temp_15W_17Inch		44
-	#define	Fanlock_S4_Time_15W_17Inch		180
-	#define	Fanlock_S4_Temp_15W_16Inch		43
-	#define	Fanlock_S4_Time_15W_16Inch		180
-	#define	Fanlock_S4_Temp_45W				42
-	#define	Fanlock_S4_Time_45W				180
-#endif
-
 
 /*
  * TM5 (62368) : CPU power limit 10W

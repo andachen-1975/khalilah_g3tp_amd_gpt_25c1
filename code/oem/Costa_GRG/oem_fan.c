@@ -30,7 +30,7 @@
 
 #define NUM_FAN_FAIL_CHECK 			15
 #if (PROJECT_PLATFORM == OPP_0B3_HPT)
-	#define K_FAN1_MAX_SPEED_15W_16Inch			44
+	#define K_FAN1_MAX_SPEED_15W_16Inch			42
 #else
 	#define K_FAN1_MAX_SPEED_15W_16Inch			42
 #endif
@@ -63,11 +63,11 @@ const thermal ThermalTable1_0B3_1Fan[] =
 	{  58,  48,  52,  47,  51,  46,  33,   0  }, // Level 4
 	{  80,  52,  67,  49,  75,  48,  37,   0  }, // Level 5
 	{  85,  65, 127,  56,  78,  52,  40,   0  }, // Level 6
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 7
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 8
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 9
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 10
-	{ 127,  75, 127,  56, 127,  60,  44,   0  }, // Level 11
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 7
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 8
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 9
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 10
+	{ 127,  75, 127,  56, 127,  60,  42,   0  }, // Level 11
 };
 
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =

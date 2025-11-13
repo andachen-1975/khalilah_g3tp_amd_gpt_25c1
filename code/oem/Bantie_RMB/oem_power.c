@@ -4865,6 +4865,19 @@ void ThermistorHibernation(void)		// [CHECKED]
 				u16FanLock_Cnt = 0;
 			}
 		}
+
+		/* TM6 Fan Override */
+		if ((u8T_FAN_OVERRIDE_ON_TEMP_Lidon != 0) && (u8T_FAN_OVERRIDE_OFF_TEMP_Lidon != 0))
+		{
+			if (u8THERMISTOR1_TEMP >= u8T_FAN_OVERRIDE_ON_TEMP_Lidon)
+			{
+				SET_MASK(u8SYS_MISC6, fan_override);
+			}
+			else if (u8THERMISTOR1_TEMP <= u8T_FAN_OVERRIDE_OFF_TEMP_Lidon)
+			{
+				CLEAR_MASK(u8SYS_MISC6, fan_override);
+			}
+		}
 	}
 	else
 	{
