@@ -1760,7 +1760,12 @@ typedef struct _SYS_AVG_W
 #define SysOVPTYP3      			BIT3	/* 1: thermistor1 over temperature (LID close) */
 #define SysVeryHot1     			BIT5	/* 1: Set CPU LFM */
 #define SysVeryHot2     			BIT6	/* 1: Platform enter S4, 90D? */
-/* Free 0x04B5 ~ 0x04B7 */
+#ifdef SUP_Low_Power_OCP
+	#define	BatOCPStep				ECMEM_U8(OEMRAM4+0xB5)
+	#define AcBatOCPStep			BIT0	// RSOC > 30%
+#endif
+
+/* Free 0x04B6 ~ 0x04B7 */
 
 /* ### 0x04B8 ~ 0x04BF ###
  * Thermal Control Variable
@@ -2432,6 +2437,13 @@ typedef struct _SYS_AVG_I
 #ifdef PLATFORM_OCP_SUPPORT
 	#define PState_BatChange		0xB0
 #endif
+#ifdef SUP_Reload_PLx_Delay_AC
+	#define PState_ACIn_Delay		0xB0
+#endif
+#ifdef SUP_Low_Power_OCP
+	#define PState_ACDC_30			0xB1
+	#define PState_ACDC_40			0xB2
+#endif
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 /* Free 0x082B ~ 0x082F */
@@ -2655,7 +2667,9 @@ typedef struct _PD_Data
 #define u8Led4ZoneTestGreen			ECMEM_U8(OEMRAM8+0xF3)
 #define u8Led4ZoneTestBlue			ECMEM_U8(OEMRAM8+0xF4)
 /* Free 0x08F5 ~ 0x08FA  */
-
+#ifdef SUP_Reload_PLx_Delay_AC
+	#define DPLx_AC_Delay_Cnt		ECMEM_U8(OEMRAM8+0xF5)
+#endif
 /* Keep ECRAM 0x08FB~0x8FF for Keyboard backlight test of F2 diagnostic */
 #define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0xFB)
 #define u8KBLed_Event               ECMEM_U8(OEMRAM8+0xFC)
