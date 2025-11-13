@@ -915,6 +915,9 @@ void SetChargerFlowState(UINT8 charge_step)	// [CHECKED]
 void ChargerManager(void)		// [CHECK]
 {
 	WMI_Bat_2009();
+#ifdef SUP_Low_Power_OCP
+	BatOCPLimitChange();
+#endif
 
 	/*
 	 * Check u8Charge_Proc_Step status!!

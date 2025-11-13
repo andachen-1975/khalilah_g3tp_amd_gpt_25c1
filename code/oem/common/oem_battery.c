@@ -963,7 +963,46 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 	HookPlatformOCPLimit();
 #endif
 	SetBatOCPLimit();
+#ifdef SUP_Low_Power_OCP
+	InitBatOCPLimitChange();
+#endif
 }
+#ifdef SUP_Low_Power_OCP
+void InitBatOCPLimitChange(void)
+{
+	if (u8BAT1_RSOC_L > AC_BAT_OCP_LOW_STEP)
+	{
+		CLEAR_MASK(BatOCPStep, AcBatOCPStep);	// 40%
+	}
+	else
+	{
+		SET_MASK(BatOCPStep, AcBatOCPStep);		// 30%
+	}
+}
+void BatOCPLimitChange(void)
+{
+	//BYTE fChange = 0;
+	if (IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+	{
+		if (u8BAT1_RSOC_L > AC_BAT_OCP_LOW_R_STEP)	// 40%
+		{
+			if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+			{
+				CLEAR_MASK(BatOCPStep, AcBatOCPStep);
+				IntelSetSystemPowerState(PState_ACDC_30);
+			}
+		}
+		else if (u8BAT1_RSOC_L < AC_BAT_OCP_LOW_STEP)	// 30%
+		{
+			if (IS_MASK_CLEAR(BatOCPStep, AcBatOCPStep))
+			{
+				SET_MASK(BatOCPStep, AcBatOCPStep);
+				IntelSetSystemPowerState(PState_ACDC_40);
+			}
+		}
+	}
+}
+#endif
 
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
 /**

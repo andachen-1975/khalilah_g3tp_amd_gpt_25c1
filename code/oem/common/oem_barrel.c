@@ -191,8 +191,12 @@ void ConfigACIn(void)
 	AmdSetSystemPowerState(PState_ACIn);
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #else
+#ifdef SUP_Reload_PLx_Delay_AC
+	DPLx_AC_Delay_Cnt = 80;	//base 100ms
+#else
 	/* Intel power management of AC in*/
 	IntelSetSystemPowerState(PState_ACIn);
+#endif
 #ifdef PECI_SUPPORT
 	//TDP_DefaultSetting();
 

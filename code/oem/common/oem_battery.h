@@ -344,6 +344,11 @@
 	extern void BatStorageModeMethod(void);
 #endif
 
+#ifdef SUP_Low_Power_OCP
+	extern void InitBatOCPLimitChange(void);
+	extern void BatOCPLimitChange(void);
+#endif
+
 #if (HP_BAT_COUNTERFEIT_SUPPORT)
 	extern void CheckBatteryCounterfeit(void);
 #endif

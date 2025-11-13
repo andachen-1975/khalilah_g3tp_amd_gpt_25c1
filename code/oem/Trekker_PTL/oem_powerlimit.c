@@ -99,7 +99,7 @@ const UINT8 DPL1_AC_TABLE[3][8] =
 	//H444
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{55,  50,  40,  30,  20,  10,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{60,  55,  45,  35,  25,  10,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
@@ -135,6 +135,42 @@ const UINT8 DPL4_AC_TABLE[3][8] =
 	//===========================================//
 	{90,  80,  71,  63,  56,  50,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
+
+//=======================  ACPI and Below 30% ===========================
+const UINT8 DPL1_30P_AC_TABLE[2][8] =
+{
+	//H12Xe/H484
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{60,  55,  45,  35,  25,  10,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	//H444
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{60,  55,  45,  35,  25,  10,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL2_30P_AC_TABLE[2][8] =
+{
+	//H12Xe/H484
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{80,  80,  60,  50,  40,  25,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	//H444
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{80,  80,  60,  50,  40,  25,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+const UINT8 DPL4_30P_AC_TABLE[2][8] =
+{
+	//H12Xe/H484
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{110,  110,  90,  75,  60,  38,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	//H444
+	//step 	00   01   02   03   04   05   06   07
+	//===========================================//
+	{110,  110,  90,  75,  60,  38,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+};
+
 //======================= DC ===============================
 const UINT8 DPL1_DC_TABLE[3][8] =
 {
@@ -287,6 +323,171 @@ void TDP_DefaultSetting(void)
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
 			case PTL_H_UMA_H444_10Xe :
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				break;
+
+			default:
+				PowerLimit1TDP = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+			}
+		}
+		else
+		{
+			// AC mode!!
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+			case PTL_H_UMA_H444_10Xe :
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[1][u8DPLX_MIN] * 8);
+				break;
+
+			default:
+				PowerLimit1TDP = (DPL1_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+			}
+		}
+	}
+	else
+	{
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+		{
+			// DC mode!!
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+
+			case PTL_H_UMA_H444_10Xe :
+				PowerLimit1TDP = (DPL1_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[1][u8DPLX_MIN] * 8);
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				PowerLimit1TDP = (DPL1_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[2][u8DPLX_MIN] * 8);
+				break;
+
+			default:
+				PowerLimit1TDP = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+			}
+		}
+		else
+		{
+			// AC mode!!
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PowerLimit1TDP = (DPL1_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit2Max = (DPL2_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit4Max = (DPL4_30P_AC_TABLE[0][u8DPLX] * 8);
+				}
+				else
+#endif
+				{
+					PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+				}
+
+				break;
+
+			case PTL_H_UMA_H444_10Xe :
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PowerLimit1TDP = (DPL1_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit2Max = (DPL2_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit4Max = (DPL4_30P_AC_TABLE[0][u8DPLX] * 8);
+				}
+				else
+#endif
+				{
+					PowerLimit1TDP = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
+				}
+
+				break;
+
+			case PTL_H_UMA_H404_4Xe :
+				PowerLimit1TDP = (DPL1_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[2][u8DPLX_MIN] * 8);
+				break;
+
+			default:
+				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+				break;
+			}
+		}
+	}
+
+	u16PECI_PL1Watts = PowerLimit1TDP;
+	u16PECI_PL2Watts = PowerLimit2Max;
+	u16PECI_PL4Watts = PowerLimit4Max;
+
+	for (Index=0; Index<4; Index++)
+	{
+		PECI_WPL1_Buffer[Index] = PowerLimit1TDP;
+		PECI_WPL2_Buffer[Index] = PowerLimit2Max;
+		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
+	}
+
+#endif
+}
+
+
+void Set_PLx_OCP_Buff(void)
+{
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+
+	// if in Non-ACPI Mode!!
+	if (IS_MASK_CLEAR(u8SYS_MISC1, acpi_os))
+	{
+		if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+		{
+			// DC mode!!
+			switch (u8Board_Id)
+			{
+			case PTL_H_UMA_H12Xe    :
+			case PTL_H_UMA_H484_4Xe :
+			case PTL_H_UMA_H444_10Xe :
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_NON_ACPI_TABLE[0][u8DPLX_MIN] * 8);
@@ -341,27 +542,27 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[1][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[1][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[1][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[1][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[1][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[1][u8DPLX] * 8);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[2][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[2][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[2][u8DPLX] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
 				break;
 			}
 		}
@@ -372,111 +573,49 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+				if (u8BAT1_RSOC >= 40)
+				{
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
+				}
+				else
+				{
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_30P_AC_TABLE[0][u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_30P_AC_TABLE[0][u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_30P_AC_TABLE[0][u8DPLX] * 8);
+				}
+
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
+				if (u8BAT1_RSOC >= 40)
+				{
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[1][u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[1][u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[1][u8DPLX] * 8);
+				}
+				else
+				{
+					PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_30P_AC_TABLE[1][u8DPLX] * 8);
+					PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_30P_AC_TABLE[1][u8DPLX] * 8);
+					PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_30P_AC_TABLE[1][u8DPLX] * 8);
+				}
+
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[2][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[2][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[2][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[2][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[2][u8DPLX] * 8);
 				break;
 
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
 				break;
 			}
-		}
-	}
-
-	u16PECI_PL1Watts = PowerLimit1TDP;
-	u16PECI_PL2Watts = PowerLimit2Max;
-	u16PECI_PL4Watts = PowerLimit4Max;
-
-	for (Index=0; Index<4; Index++)
-	{
-		PECI_WPL1_Buffer[Index] = PowerLimit1TDP;
-		PECI_WPL2_Buffer[Index] = PowerLimit2Max;
-		PECI_WPL4_Buffer[Index] = PowerLimit4Max;
-	}
-
-#endif
-}
-
-
-void Set_PLx_OCP_Buff(void)
-{
-#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
-
-	if ((IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in))||(u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
-	{
-		// DC mode!!
-		switch (u8Board_Id)
-		{
-		case PTL_H_UMA_H12Xe    :
-		case PTL_H_UMA_H484_4Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
-			break;
-
-		case PTL_H_UMA_H444_10Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[1][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[1][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[1][u8DPLX] * 8);
-			break;
-
-		case PTL_H_UMA_H404_4Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[2][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[2][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[2][u8DPLX] * 8);
-			break;
-
-		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_DC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_DC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_DC_TABLE[0][u8DPLX] * 8);
-			break;
-		}
-	}
-	else
-	{
-		// AC mode!!
-		switch (u8Board_Id)
-		{
-		case PTL_H_UMA_H12Xe    :
-		case PTL_H_UMA_H484_4Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
-			break;
-
-		case PTL_H_UMA_H444_10Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[1][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[1][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[1][u8DPLX] * 8);
-			break;
-
-		case PTL_H_UMA_H404_4Xe :
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[2][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[2][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[2][u8DPLX] * 8);
-			break;
-
-		default:
-			PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (DPL1_AC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (DPL2_AC_TABLE[0][u8DPLX] * 8);
-			PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (DPL4_AC_TABLE[0][u8DPLX] * 8);
-			break;
 		}
 	}
 
@@ -584,15 +723,39 @@ void SetCPUPLxSetting(void)
 			{
 			case PTL_H_UMA_H12Xe    :
 			case PTL_H_UMA_H484_4Xe :
-				PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PowerLimit1TDP = (DPL1_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit2Max = (DPL2_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit4Max = (DPL4_30P_AC_TABLE[0][u8DPLX] * 8);
+				}
+				else
+#endif
+				{
+					PowerLimit1TDP = (DPL1_AC_TABLE[0][u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_AC_TABLE[0][u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_AC_TABLE[0][u8DPLX_MIN] * 8);
+				}
+
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
-				PowerLimit1TDP = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
-				PowerLimit2Max = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
-				PowerLimit4Max = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
+#ifdef SUP_Low_Power_OCP
+				if (IS_MASK_SET(BatOCPStep, AcBatOCPStep))
+				{
+					PowerLimit1TDP = (DPL1_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit2Max = (DPL2_30P_AC_TABLE[0][u8DPLX] * 8);
+					PowerLimit4Max = (DPL4_30P_AC_TABLE[0][u8DPLX] * 8);
+				}
+				else
+#endif
+				{
+					PowerLimit1TDP = (DPL1_AC_TABLE[1][u8DPLX_MIN] * 8);
+					PowerLimit2Max = (DPL2_AC_TABLE[1][u8DPLX_MIN] * 8);
+					PowerLimit4Max = (DPL4_AC_TABLE[1][u8DPLX_MIN] * 8);
+				}
+
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
@@ -895,6 +1058,14 @@ void SetupGPUDxState(void)
 
 void IntelSetSystemPowerState(UINT8 table_id)
 {
+#ifdef SUP_Reload_PLx_Delay_AC
+
+	if (DPLx_AC_Delay_Cnt != 0)
+	{
+		return;
+	}
+
+#endif //SUP_Reload_PLx_Delay_AC
 #if (PLATFORM_ID == INTEL_PLATFORM)
 	u8PState_Table_Id = table_id;
 
@@ -963,6 +1134,21 @@ void IntelSetSystemPowerState(UINT8 table_id)
 #endif
 #endif
 }
+
+#ifdef SUP_Reload_PLx_Delay_AC
+void Reload_PLx_Delay_AC(void)
+{
+	if (DPLx_AC_Delay_Cnt != 0)
+	{
+		DPLx_AC_Delay_Cnt--;
+
+		if (DPLx_AC_Delay_Cnt == 0)
+		{
+			IntelSetSystemPowerState(PState_ACIn_Delay);
+		}
+	}
+}
+#endif //SUP_Reload_PLx_Delay_AC
 
 #endif	/* end of (PLATFORM_ID==INTEL_PLATFORM) */
 

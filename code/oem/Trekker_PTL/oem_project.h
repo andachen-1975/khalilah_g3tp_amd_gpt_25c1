@@ -22,7 +22,7 @@
 #define ENVY_PTL_UMA				2	// G7JC
 #define Agusta_PTL_UMA				3	// G7KB
 
-#define Platform_Sel				2
+#define Platform_Sel				3
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
@@ -101,6 +101,12 @@
 	#define SUP_TREKKER_CHECK_X_7
 #endif
 #define SUP_CPU_BOARD_ID
+
+//------ for Delay reload PLx setting when AC mode --------------
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define SUP_Reload_PLx_Delay_AC
+	#define SUP_Low_Power_OCP
+#endif
 /****************************************************************************
 *
 *
