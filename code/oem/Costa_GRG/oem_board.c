@@ -112,11 +112,11 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
-	UINT16 hw_shutdown_temp = 0x19B;	/* Thermal Table 1 percent of 82'c */
+	UINT16 hw_shutdown_temp = 0x0156;	/* Thermal Table 1 percent of 82'c */
 
 	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x1AC;	/* Thermal Table 1 percent of 80'c */
+		hw_shutdown_temp = 0x0168;	/* Thermal Table 1 percent of 80'c */
 	}
 
 	return hw_shutdown_temp;
@@ -286,16 +286,18 @@ void HookRT_FW_Offset(void)
 		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x03, 0x00);
 		RT_Set_Page(RT3676_PAGE2);
 		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x06, 0x00);
-		// RT_Set_Page(RT3676_PAGE2);
-		// RT_Write_Reg(RT3676_VOUT_CMD, RT_WORD, 0x97, 0x00);
-		// RT_Write_Reg(RT3676_EN_VFIX_CMD, RT_WORD, 0x00, 0x08);
 	}
 	else
 	{
 		/* APU HPT 45W*/
 		RT_Set_Page(RT3676_PAGE0);
 		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x04, 0x00);
+		RT_Set_Page(RT3676_PAGE2);
+		RT_Write_Reg(RT3676_NVM_Offset_REG, RT_WORD, 0x06, 0x00);
 	}
+	// RT_Set_Page(RT3676_PAGE2);
+	// RT_Write_Reg(RT3676_VOUT_CMD, RT_WORD, 0x97, 0x00);
+	// RT_Write_Reg(RT3676_EN_VFIX_CMD, RT_WORD, 0x00, 0x08);
 
 #endif
 }

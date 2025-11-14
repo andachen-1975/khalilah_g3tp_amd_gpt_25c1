@@ -1794,7 +1794,7 @@ void RtkUcsiInit(UINT8 *pBuffer)
 		memset(pBuffer, 0x00, sizeof(T_UCSI_DATA));
 		pPPM.pUCSI = (P_UCSI_DATA)pBuffer;
 		pPPM.pUCSI->ucsiversion[0] = (UINT8) UCSI_VERSION;
-		pPPM.pUCSI->ucsiversion[1] = (UINT8) UCSI_VERSION >> 8;
+		pPPM.pUCSI->ucsiversion[1] = (UINT8)(UCSI_VERSION >> 8);
 		RtkUcsiReset();
 	}
 }

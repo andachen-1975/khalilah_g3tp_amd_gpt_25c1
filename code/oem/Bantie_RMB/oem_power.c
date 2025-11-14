@@ -674,10 +674,20 @@ UINT8 PF_LANPOWER_OFF(void)
     case SYSTEM_S0_S5:
         WLAN_POWER_OFF();
         if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
-        {
-            LAN_POWER_OFF();
-        }
-        break;
+    	{
+        	if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
+        	{
+        	    if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
+        	    {
+        	        LAN_POWER_OFF();
+        	    }
+        	}
+        	else
+        	{
+        	    LAN_POWER_OFF();
+        	}
+		}
+    break;
     }
     return 0x01;
 }
@@ -4759,6 +4769,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
 				{
+					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 					u8CPU_TEMP = u8CPU_TjMax;
 					u16Thm_Lid_S4_Cnt = 0;
 					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
@@ -4839,6 +4850,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 					if (u16FanLock_Cnt >= u16FanLock_Time)
 					{
+						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
 						u8CPU_TEMP = u8CPU_TjMax;
 						u16FanLock_Cnt = 0;
 						ShutdownCauseFIFO(S4_FanLock_TO_S4);

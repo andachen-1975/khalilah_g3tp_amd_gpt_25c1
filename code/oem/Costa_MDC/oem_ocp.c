@@ -982,6 +982,8 @@ void ApuOcpLevelMethod(UINT8 now_state)
 
 	if (u8DPLX == u8DPLX_MAX)
 	{
+#if (PROJECT_PLATFORM == OPP_0B3_MDC)
+#else
 #ifdef NV_TSP_SUPPORT
 
 		if (IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin)
@@ -992,6 +994,7 @@ void ApuOcpLevelMethod(UINT8 now_state)
 				&& IS_MASK_CLEAR(u8POWER_FLAG1,adapter_pin))
 				|| (IS_MASK_CLEAR(u8HP_OGH_FLAG,HP_OGH_is_Existed)
 					&& IS_MASK_SET(u8POWER_FLAG1,adapter_pin)))
+#endif
 #endif
 		{
 			/*

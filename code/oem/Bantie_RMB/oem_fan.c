@@ -30,7 +30,7 @@
 
 #define NUM_FAN_FAIL_CHECK 			15
 #define K_FAN1_MAX_SPEED_15W_17Inch			43
-#define K_FAN1_MAX_SPEED_15W_16Inch			44
+#define K_FAN1_MAX_SPEED_15W_16Inch			42
 #define K_FAN1_MAX_SPEED			54
 #define K_FAN2_MAX_SPEED			54
 
@@ -59,11 +59,11 @@ const thermal ThermalTable1_0B3_1Fan[] =
 	{  58,  48,  51,  46,  55,  49,  33,   0  }, // Level 4
 	{  75,  52,  54,  48,  61,  52,  37,   0  }, // Level 5
 	{  85,  65,  65,  52,  65,  55,  40,   0  }, // Level 6
-	{ 127,  75, 127,  60, 127,  60,  44,   0  }, // Level 7
-	{ 127,  75, 127,  60, 127,  60,  44,   0  }, // Level 8
-	{ 127,  75, 127,  60, 127,  60,  44,   0  }, // Level 9
-	{ 127,  75, 127,  60, 127,  60,  44,   0  }, // Level 10
-	{ 127,  75, 127,  60, 127,  60,  44,   0  }, // Level 11
+	{ 127,  75, 127,  60, 127,  60,  42,   0  }, // Level 7
+	{ 127,  75, 127,  60, 127,  60,  42,   0  }, // Level 8
+	{ 127,  75, 127,  60, 127,  60,  42,   0  }, // Level 9
+	{ 127,  75, 127,  60, 127,  60,  42,   0  }, // Level 10
+	{ 127,  75, 127,  60, 127,  60,  42,   0  }, // Level 11
 };
 
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =
@@ -1211,6 +1211,7 @@ void FanInitOff(void)
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	CLEAR_MASK(u8RTM_EVENT,cpu_hot_to_s4);
 	CLEAR_MASK(u8RTM_EVENT,gpu_hot_to_s4);
+	CLEAR_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
 	// u8RTM_EVENT,Gpu2HotThrot=0;
 	CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
