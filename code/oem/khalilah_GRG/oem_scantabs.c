@@ -2235,27 +2235,27 @@ void HotKey_Fn_F2(UINT8 event)
 
 void HotKey_Fn_F3(UINT8 event)
 {
-	Brightness_Down(event);
+	Speaker_Mute(event);
 }
 
 void HotKey_Fn_F4(UINT8 event)
 {
-	Brightness_Up(event);
+	Volume_Down(event);
 }
 
 void HotKey_Fn_F5(UINT8 event)
 {
-	Speaker_Mute(event);
+	Volume_Up(event);
 }
 
 void HotKey_Fn_F6(UINT8 event)
 {
-	Volume_Down(event);
+	Brightness_Down(event);
 }
 
 void HotKey_Fn_F7(UINT8 event)
 {
-	Volume_Up(event);
+	Brightness_Up(event);
 }
 
 void HotKey_Fn_F8(UINT8 event)
