@@ -212,9 +212,9 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_2CELL_100W[] =
 	/* AC mode with hybrid charging enable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
-	{ WRITE_fPPT_VALUE,		{65		,56		,47		,38		,29		,20		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{54		,46		,38		,30		,22		,14		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_SPL_VALUE,		{45		,38		,31		,24		,17		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ WRITE_fPPT_VALUE,		{60		,52		,44		,36		,28		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{50		,43		,36		,29		,22		,15		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{40		,34		,28		,22		,16		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{45		,38		,31		,24		,17		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
