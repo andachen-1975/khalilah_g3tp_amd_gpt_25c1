@@ -772,7 +772,7 @@ void GpuSetDeviceState(void)
 				switch (u8DPLX)
 				{
 				case 0 :
-					u8EC_GPU_DX_STATE = 0xD1;
+					u8EC_GPU_DX_STATE = 0xD2;
 					u8GPU_D_Cause = 0x0A;
 					break;
 

@@ -17,9 +17,9 @@
 const sBoardID Board_ID_TBL[]=
 {
 	/*  Lv,             		lo_limit,            		Hi_limit, 					Barrel Id,     	GPU Id,		PD Id 		*/
-	{	APU_GRG_TI_PD_GN22,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,	System_230W,	NV_GN22,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
-	{	NULL_BOARDID, 			SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,	System_230W,	NV_GN21, 	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
-	{	APU_GRG_TI_PD_GN22,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,	System_230W,	NV_GN22,    TI_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
+	{	APU_GRG_TI_PD_GN22,		SELECT_BOARD_ID_LEVEL1_L, 	SELECT_BOARD_ID_LEVEL1_H,	System_200W,	NV_GN22,	TI_PD	},  /* Level 1, Range: 3V ~ 2.8096V */
+	{	NULL_BOARDID, 			SELECT_BOARD_ID_LEVEL2_L, 	SELECT_BOARD_ID_LEVEL2_H,	System_200W,	NV_GN21, 	TI_PD	},  /* Level 2, Range: 2.8066V ~ 2.4756V */
+	{	APU_GRG_TI_PD_GN22,		SELECT_BOARD_ID_LEVEL3_L, 	SELECT_BOARD_ID_LEVEL3_H,	System_200W,	NV_GN22,    TI_PD	},  /* Level 3, Range: 2.4727V ~ 2.1445V */
 	{	APU_GRG_TI_PD_GN22_200W,SELECT_BOARD_ID_LEVEL4_L, 	SELECT_BOARD_ID_LEVEL4_H,	System_200W,	NV_GN22,	TI_PD	},  /* Level 4, Range: 2.1416V ~ 1.8164V */
 	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL5_L, 	SELECT_BOARD_ID_LEVEL5_H,	System_45W,		UMA,		NONE_PD	},  /* Level 5, Range: 1.8135V ~ 1.4854V */
 	{	NULL_BOARDID,			SELECT_BOARD_ID_LEVEL6_L, 	SELECT_BOARD_ID_LEVEL6_H,	System_200W,	NV_GN21,	TI_PD	},  /* Level 6, Range: 1.4824V ~ 1.1572V */
@@ -213,5 +213,54 @@ void HookSetBatOCPLimit(void)
 		u8BAT1_OCP_PEAK = DC7170_Peak;
 		u16BAT1_OCP_HiLimit = DC7170;
 		u16BAT1_OCP_LoLimit = DC7170_R;
+	}
+}
+
+/**
+ * @brief Hook function to configure platform OCP (Over Current Protection) limit based on thermal sensor type
+ *
+ * This function determines the appropriate system power configuration (230W or 200W) based on
+ * the thermal sensor type (IR sensor or thermistor), updates the smart adapter ID, and sets
+ * the PD adapter OCP mode. If the system is in S0 state and ACPI OS is active, it also
+ * triggers an APML update.
+ *
+ * @note When IR_Sensor is used, the system is configured for 230W power limit
+ * @note When Thermistor is used (or default case), the system is configured for 200W power limit
+ * @note The smart adapter ID is composed of the adapter ID and suitable adapter ID
+ *
+ * @param None
+ * @return None
+ *
+ * @see SetPDAdpOcpMode()
+ */
+void HookPlatformOCPLimit(void)
+{
+	switch (u8Thermal_Id)
+	{
+	case Use_IR_Sensor : /* 230 W system */
+		u8SUITABLE_ADAPTER_ID = System_230W;
+		break;
+
+	case Use_Thermistor : /* 200 W system */
+	default :
+		u8SUITABLE_ADAPTER_ID = System_200W;
+		break;
+	}
+
+	u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
+
+	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+			&& Is_Pd_Port_Enable())
+	{
+		SetPDAdpOcpMode();
+	}
+	else
+	{
+		SetBarrelAdpOCP();
+	}
+
+	if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
+	{
+		u8APML_Update_Time = 2;
 	}
 }
