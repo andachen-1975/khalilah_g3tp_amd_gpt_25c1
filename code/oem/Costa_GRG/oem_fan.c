@@ -30,9 +30,9 @@
 
 #define NUM_FAN_FAIL_CHECK 			15
 #if (PROJECT_PLATFORM == OPP_0B3_HPT)
-#define K_FAN1_MAX_SPEED_15W_16Inch			44
+	#define K_FAN1_MAX_SPEED_15W_16Inch			44
 #else
-#define K_FAN1_MAX_SPEED_15W_16Inch			42
+	#define K_FAN1_MAX_SPEED_15W_16Inch			42
 #endif
 #define K_FAN1_MAX_SPEED_15W_17Inch			43
 #define K_FAN1_MAX_SPEED				48
