@@ -46,7 +46,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 PTL-H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86191M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86201M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "862000";
 	#endif
@@ -63,7 +63,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 RPL-U/H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85191M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85201M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "852000";
 	#endif
@@ -80,7 +80,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 TWL-N 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84191M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84201M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "842000";
 	#endif
@@ -97,7 +97,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 ARL-U/H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "70011M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "70021M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "700200";
 	#endif
@@ -114,7 +114,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "OmniBook3 WCL-U/H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "71011M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "71021M";
 	#else
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "710200";
 	#endif
