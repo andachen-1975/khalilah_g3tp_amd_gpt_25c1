@@ -2508,6 +2508,7 @@ void FanInitOff(void)
 	CLEAR_MASK(u8Thermal_Flag,DaulCoreThermalSensor);
 	CLEAR_MASK(u8RTM_EVENT,cpu_hot_to_s4);
 	CLEAR_MASK(u8RTM_EVENT,gpu_hot_to_s4);
+	CLEAR_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
 	// u8RTM_EVENT,Gpu2HotThrot=0;
 	CLEAR_MASK(u8SYS_MISC3,gpu_smbus_fail);
 	CLEAR_MASK(u8SYS_MISC3,local_sensor_fail);
