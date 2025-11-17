@@ -1298,7 +1298,7 @@ void InitThermalTable1(void)
 		{
 			/* 16" LCD */
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 1 Max RPM = 42 * 100 = 4400 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 1 Max RPM = 42 * 100 = 4200 */
 			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
