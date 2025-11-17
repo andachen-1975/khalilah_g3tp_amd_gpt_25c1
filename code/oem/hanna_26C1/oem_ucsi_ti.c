@@ -2921,6 +2921,8 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 {
 #if (HP_PD_UCSI_MSG_SUPPORT)
 	UINT8 status = pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus;
+	UINT16	u16PD_SlowChargeWatt = 0;
+	UINT16	u16PD_NotChargeWatt = 0;
 #else
 	UINT8 status = 0;
 #endif
@@ -2932,6 +2934,44 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 #if (HP_PD_UCSI_MSG_SUPPORT)
 
+	switch (u8SUITABLE_ADAPTER_ID)
+	{
+	case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+		u16PD_SlowChargeWatt = (Prj_SlowChargeWatt_100W*2);
+		u16PD_NotChargeWatt  = (Prj_NotChargeWatt_100W*2);
+#else
+		u16PD_SlowChargeWatt = (100*2);
+		u16PD_NotChargeWatt  = (65*2);
+#endif
+		break;
+
+	case System_65W:
+		u16PD_SlowChargeWatt = (65*2);
+		u16PD_NotChargeWatt  = (45*2);
+		break;
+
+	case System_45W:
+		u16PD_SlowChargeWatt = (45*2);
+		u16PD_NotChargeWatt  = (30*2);
+		break;
+
+	case System_280W:
+		u16PD_SlowChargeWatt = K_SHIP_ADP_POWER_280;
+		u16PD_NotChargeWatt  = K_SLOW_ADP_POWER_280;
+		break;
+
+	case System_230W:
+		u16PD_SlowChargeWatt = K_SHIP_ADP_POWER_230;
+		u16PD_NotChargeWatt  = K_SLOW_ADP_POWER_230;
+		break;
+
+	default :
+		u16PD_SlowChargeWatt = (45*2);
+		u16PD_NotChargeWatt  = (30*2);
+		break;
+	}
+
 	/* modified for correct status ode for solving UCSI and incorrect message prompt out */
 	if (IS_MASK_SET(asPDDataS[portnum].Status1, PdPortConnect)
 			&& IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole)	// sink
@@ -2939,51 +2979,41 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 	{
 		if (pd_battery_Reboot_delay == 0)
 		{
-			if (pd_battery_update_done == 0)
+			if (pd_battery_update_done.U8_update_done[portnum] == 0)
 			{
-				pd_battery_update_done = 1;
+				pd_battery_update_done.U8_update_done[portnum] = 1;
 
-				if (pd_battery_delay_count == 0)
+				if (PdBattery.Ucsi.raw[portnum].DelayCount == 0)
 				{
-					pd_battery_delay_count = 300; // 300 x10 = 3 sec
+					PdBattery.Ucsi.raw[portnum].DelayCount = 300; // 300 x10 = 3 sec
 				}
 
 				status = typec_battery_charging_status_normal_charging;
 				pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
+				PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_NEED;
 			}
 			else
 			{
-				if (pd_battery_delay_count == 0)
+				if (PdBattery.Ucsi.raw[portnum].DelayCount == 0)
 				{
 					if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 					{
-						switch (u8SUITABLE_ADAPTER_ID)
+						if (IS_MASK_SET(asPDDataS[portnum].Status3, Pd_PowerEnable))
 						{
-						case (ADP_BARL_230W):
-						case (ADP_BARL_280W):
-							if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
+							if (asPDDataS[portnum].ContractWatt < (u16PD_SlowChargeWatt))
 							{
 								status = typec_battery_charging_status_slow_charging;
 							}
 							else
 							{
 								status = typec_battery_charging_status_normal_charging;
-							}
 
-							break;
-
-						default :
-							if (asPDDataS[portnum].ContractWatt <= (100*2))	// NEED TO CHECK ReadPD_W
-							{
-								status = typec_battery_charging_status_slow_charging;
+								if (PdBattery.Ucsi.raw[portnum].ReDetectFlag == NORMAL_CHARGE_REDET_NEED)
+								{
+									pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus = typec_battery_charging_status_not_charging;
+									PdBattery.Ucsi.raw[portnum].ReDetectFlag = NORMAL_CHARGE_REDET_DONE;
+								}
 							}
-							else
-							{
-								status = typec_battery_charging_status_normal_charging;
-							}
-
-							break;
-							// Read_Ac_Det is faster than (IS_MASK_SET(POWER_FLAG,adapter_in))
 						}
 					}
 					/*
@@ -2996,7 +3026,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 					{
 						status = typec_battery_charging_status_normal_charging;
 					}
-					else if (asPDDataS[portnum].ContractWatt < (65*2))
+					else if (asPDDataS[portnum].ContractWatt < u16PD_NotChargeWatt)
 					{
 						status = typec_battery_charging_status_not_charging;
 					}
@@ -3009,7 +3039,7 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 		}
 		else
 		{
-			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
+			if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
 			{
 				status = typec_battery_charging_status_normal_charging;
 			}
@@ -3026,8 +3056,12 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 			status = typec_battery_charging_status_not_charging;
 		}
 
-		pd_battery_update_done = 0;
-		pd_battery_delay_count = 0;
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdPortConnect)
+				|| IS_MASK_SET(asPDDataS[portnum].Status1, PdCurPowrRole))
+		{
+			pd_battery_update_done.U8_update_done[portnum] = 0;
+			PdBattery.Ucsi.raw[portnum].DelayCount = 0;
+		}
 	}
 
 #else
@@ -3075,7 +3109,13 @@ static UINT8 ppm_check_battery_charging_status(UINT8 portnum)	// NEED TO CHECK 0
 
 	if (status != pPPM.u8ECevent1_Port_last[portnum].field.b2BatteryChargingStatus)
 	{
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole) 	/* add for UCSI */
+				|| IS_MASK_SET(u8POWER_FLAG1, adapter_in))				/* Barrel adapter */
+#else
 		if (IS_MASK_CLEAR(asPDDataS[portnum].Status1, PdCurPowrRole))	/* add for UCSI */
+#endif
 		{
 			pPPM.u8ECevent1_Port[portnum].field.b2BatteryChargingStatus = status;
 			return 1;
@@ -3663,8 +3703,7 @@ static void ppm_state_process_cmd(void)		// [CHECKED]
 		case CMD_PPM_RESET:
 			UcsiInit(UCSI_Data);
 #if (HP_PD_UCSI_MSG_SUPPORT)
-			//pd_battery_Reboot_delay = 1500; // 15 sec
-			pd_battery_Reboot_delay = 1000; // 10 sec
+			pd_battery_Reboot_delay = 1500; // 15 sec
 #endif
 #if 0
 
@@ -3804,8 +3843,12 @@ void TiUcsiInit(UINT8 *pBuffer)		// [CHECKED]
 		pPPM.pUCSI->ucsiversion[1] = UCSI_VERSION >> 8;
 		TiUcsiReset();
 #if (HP_PD_UCSI_MSG_SUPPORT)
-		pd_battery_delay_count = 0;
-		pd_battery_update_done = 0;
+		PdBattery.Ucsi.raw[0].DelayCount = 0;
+		pd_battery_update_done.U8_update_done[0] = 0;
+#if (PD_PortAll >= 2)
+		PdBattery.Ucsi.raw[1].DelayCount = 0;
+		pd_battery_update_done.U8_update_done[1] = 0;
+#endif
 #endif
 	}
 }

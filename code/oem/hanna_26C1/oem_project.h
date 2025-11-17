@@ -58,7 +58,7 @@
 #define SUP_FN_MAJOR_HOTKEY
 #define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
 #define KBBL_ZONE_INVERSE
-
+#define HYBRID_CHARGER_VOLT_LIMIT
 /****************************************************************************
  *
  *

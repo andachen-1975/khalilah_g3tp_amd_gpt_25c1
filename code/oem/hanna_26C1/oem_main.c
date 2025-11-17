@@ -368,10 +368,19 @@ void DelayTask10ms(void)
 #endif
 #if (HP_PD_UCSI_MSG_SUPPORT)
 
-	if (pd_battery_update_done && pd_battery_delay_count)
+	if (pd_battery_update_done.U8_update_done[0] && PdBattery.Ucsi.raw[0].DelayCount)
 	{
-		pd_battery_delay_count--;
+		PdBattery.Ucsi.raw[0].DelayCount--;
 	}
+
+#if (PD_PortAll >= 2)
+
+	if (pd_battery_update_done.U8_update_done[1] && PdBattery.Ucsi.raw[1].DelayCount)
+	{
+		PdBattery.Ucsi.raw[1].DelayCount--;
+	}
+
+#endif
 
 	if (pd_battery_Reboot_delay)
 	{

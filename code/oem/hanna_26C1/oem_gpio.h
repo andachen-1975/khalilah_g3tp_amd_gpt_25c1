@@ -365,16 +365,16 @@
 #define PORTC0_CTRL     OUTPUT          /* BATSHIP 				*/
 #define PORTC1_CTRL     ALT             /* MBCLK1  (For GPIO Expender/80 Port Debug Card)	*/
 #define PORTC2_CTRL     ALT             /* MBDATA1 (For GPIO Expender/80 Port Debug Card)	*/
-#if (PROJECT_PLATFORM == G3WB_PTL_H)
-	#define PORTC3_CTRL     ALT         /* MY16 				*/
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	#define PORTC3_CTRL 	INPUT		/* ACTIVE_DET_IO		*/
 #else
-	#define PORTC3_CTRL     INPUT       /* ACTIVE_DET_IO		*/
+	#define PORTC3_CTRL     ALT         /* MY16 				*/
 #endif
 #define PORTC4_CTRL     INPUT           /* TEMP_MBAT 			*/
-#if (PROJECT_PLATFORM == G3WB_PTL_H)
-	#define PORTC5_CTRL     ALT         /* MY17 				*/
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	#define PORTC5_CTRL 	INPUT		/* I2C_GPIO_MCU#		*/
 #else
-	#define PORTC5_CTRL     INPUT       /* I2C_GPIO_MCU#		*/
+	#define PORTC5_CTRL     ALT         /* MY17 				*/
 #endif
 #define PORTC6_CTRL		OUTPUT          /* EC_PWROK 			*/
 #define PORTC7_CTRL     INPUT           /* HWPG 				*/

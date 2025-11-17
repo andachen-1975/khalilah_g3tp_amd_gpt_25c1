@@ -1104,7 +1104,7 @@ void PSWPressed(void)
 
 		if (u8SHUTDOWN_CAUSE == SC_ExtWatchDog_by_PWR_BTN)
 		{
-			GCR11 = 0x08; 			// set WDT 1 reset counter 12s
+			GCR11 = DEFAULT_RESET_WDT_TIME; 			// set WDT 1 reset counter 12s
 			SET_MASK(GCR9, BIT2);	// enable PWSW1EN2
 		}
 
@@ -1780,6 +1780,7 @@ void LID_Open(void)
 		}
 	}
 
+	u16PanelOff_LEDOff_Time = 0;
 #ifdef AMD_MODERN_STANDBY_S3
 
 	/*

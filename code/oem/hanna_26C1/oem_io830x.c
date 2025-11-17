@@ -153,16 +153,7 @@ void IOExtender_Init(void)
 
 	u8IO_GPDRD_BACKUP = u8IO_GPDRD;
 #endif
-	//u8IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
-	u8IO_GPDRE = 0x00;
-	/* Set IO8303 GPDRE default */
-	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
-	IO_CAPS_LED_OFF();
-	IO_TP_LED_OFF();
-#if (SUPPORT_DDS_PANEL)
-	IO_EC_BKOFF_ON();
-	IO_PANEL_RESET_OFF();
-#endif
+	u8IO_GPDRE = 0x30;	/* CAPS_LOCK_LED#(IO_GPE4) and TPLED#(IO_GPE5) is low active */
 
 	if (!bRWSMBus(IOExtenderChannel, SMbusWB, IOExtenderAddr, IO_PDRGE, &u8IO_GPDRE, 0)) { return; }
 

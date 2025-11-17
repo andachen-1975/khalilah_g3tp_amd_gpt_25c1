@@ -393,6 +393,37 @@ UINT8 Hook_KBMCU_Boot_Key(void)
 
 void MCUKeyboard_main(void)
 {
+	if (IS_MASK_SET(u8MCUKB_MISC1, MCUKB_Reset))
+	{
+		u8MCUKB_ResetCnt++;
+
+		switch (u8MCUKB_ResetCnt)
+		{
+		case 1:
+			KBMCU_RST_ON();
+			break;
+
+		case 2:
+			KBMCU_RST_OFF();
+			break;
+
+		case 3:
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+			CLEAR_MASK(u8MCUKB_MISC1, MCUKB_Reset);
+			u8MCUKB_ResetCnt = 0;
+			break;
+
+		default:
+			break;
+		}
+
+		return;
+	}
+	else
+	{
+		u8MCUKB_ResetCnt = 0;
+	}
+
 	if (Read_MCUFW_status())
 	{
 		switch (u8MCUKB_RunMode)

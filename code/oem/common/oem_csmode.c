@@ -852,21 +852,22 @@ void CS_User_Absent(void)
 					if (u16PanelOff_LEDOff_Time!=0)
 					{
 						u16PanelOff_LEDOff_Time--;
-						break;
-					}
 
-					if (u16PanelOff_LEDOff_Time==0)
-					{
-						SET_MASK(u8KBLed_Event, CS_Leave_LED);
-						CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
-						NUMLED_OFF();
-						CAPLED_OFF();
-						TP_LED_OFF();
-						FNLK_LED_OFF();
-						EnterKBLedOffState();
+						if (u16PanelOff_LEDOff_Time==0)
+						{
+							SET_MASK(u8KBLed_Event, CS_Leave_LED);
+							CLEAR_MASK(u8KBLed_Event, TP_work_onoff);
+							NUMLED_OFF();
+							CAPLED_OFF();
+							TP_LED_OFF();
+							FNLK_LED_OFF();
+							EnterKBLedOffState();
 #ifdef SUP_KB_LED_PWR
-						KB_LED_PWR_OFF();
+							KB_LED_PWR_OFF();
 #endif
+						}
+
+						break;
 					}
 				}
 

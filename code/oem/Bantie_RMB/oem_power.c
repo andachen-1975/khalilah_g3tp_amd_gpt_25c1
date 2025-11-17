@@ -674,10 +674,20 @@ UINT8 PF_LANPOWER_OFF(void)
     case SYSTEM_S0_S5:
         WLAN_POWER_OFF();
         if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
-        {
-            LAN_POWER_OFF();
-        }
-        break;
+    	{
+        	if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
+        	{
+        	    if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
+        	    {
+        	        LAN_POWER_OFF();
+        	    }
+        	}
+        	else
+        	{
+        	    LAN_POWER_OFF();
+        	}
+		}
+    break;
     }
     return 0x01;
 }
@@ -1423,6 +1433,9 @@ UINT8 PF_CAMERA_WP_ON(void)
 const sPowerSEQ  asPowerSEQS5S0[]=
 {
 	{ 0x0000,                   0,      0,  },	// Dummy step always in the top of tabel
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	{ Hook_KBMCU_Boot_Key,		0,		0,	},
+#endif
 	{ Hook_Win_Vkey,            1,      0,  },  /* Win + V key */
 	{ PF_DNBSWON_OFF,           0,      0,  },
 	{ PF_RVCC_ON,               70,     0,  },	/* Turn on PCH power*/
@@ -4192,7 +4205,8 @@ void Hook_LPCRST(void)
 	IntelSetSystemPowerState(PState_Reboot);
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+	//SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_Reset);
 #endif
 #ifdef UART_DEBUG
 	TxMsg_LpcReset();
@@ -4755,6 +4769,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
 				{
+					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
 					u8CPU_TEMP = u8CPU_TjMax;
 					u16Thm_Lid_S4_Cnt = 0;
 					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
@@ -4835,6 +4850,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 					if (u16FanLock_Cnt >= u16FanLock_Time)
 					{
+						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
 						u8CPU_TEMP = u8CPU_TjMax;
 						u16FanLock_Cnt = 0;
 						ShutdownCauseFIFO(S4_FanLock_TO_S4);

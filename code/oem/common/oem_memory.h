@@ -900,6 +900,7 @@ typedef struct _ACPI_EC_SMBUS
 #define gpu_hot_to_s4               BIT3    /* 1: GPU for S4 */
 #define cpu_hot_to_s4               BIT4    /* 1: CPU for S4 */
 #define gpu_hot_to_d_state          BIT5    /* 1: GPU too hot t0 throttling */
+#define fan_lock_hot_to_s4          BIT6    /* 1: Fan lock to S4 */
 #define stop_smbus                 	BIT7    /* 1:Stop read SM-bus */
 
 #define u8SYS_MODEL			        ECMEM_U8(ECRAM+0x45)	/* machine model ID */
@@ -1877,6 +1878,8 @@ typedef struct _EVT_DEB_Data
 	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* 1: */
 
 	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define DEFAULT_RESET_WDT_TIME				0x07	/* set WDT 1 reset counter as 11-second */
+	#define SECOND_SEGMENT_RESET_WDT_TIME		0x00	/* set WDT 1 reset counter as 4-second */
 	#define BRAM_SET_SIGNATURE					0x55
 	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
@@ -2242,7 +2245,11 @@ typedef enum
 #define MCUKB_UpdateSysSts			BIT0
 #define MCUKB_UpdateControl			BIT1
 #define MCUKB_UpdateKBType			BIT2
+
+#define MCUKB_Reset					BIT7
 #define u8MCUKB_RepeatCnt			ECMEM_U8(OEMRAM7+0x0B)
+
+#define u8MCUKB_ResetCnt			ECMEM_U8(OEMRAM7+0x0C)
 
 typedef struct _USB_KBC
 {
@@ -4532,7 +4539,8 @@ typedef struct pd_battery_update_done
 } U_pd_battery_update_done;
 #define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))
 
-/* Free 0x17AA  ~ 0x17AF */
+#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xAA)
+/* Free 0x17AB  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

@@ -126,8 +126,8 @@ typedef enum
 #define T_FAN_OVERRIDE_ON_TEMP_RPL_15W_17Inch	71
 #define T_FAN_OVERRIDE_OFF_TEMP_RPL_15W_17Inch	68
 
-#define T_FAN_OVERRIDE_ON_TEMP_RPL_45W_16Inch	55
-#define T_FAN_OVERRIDE_OFF_TEMP_RPL_45W_16Inch	53
+#define T_FAN_OVERRIDE_ON_TEMP_RPL_45W_16Inch	65
+#define T_FAN_OVERRIDE_OFF_TEMP_RPL_45W_16Inch	55
 
 #define T_FAN_OVERRIDE_ON_TEMP_TWL_9W_16Inch	71
 #define T_FAN_OVERRIDE_OFF_TEMP_TWL_9W_16Inch	66
@@ -169,7 +169,7 @@ typedef enum
 #define TLOCAL_PROCHOT_OFF					68
 
 #define TLOCAL_PROCHOT_ON_PTL_15W_16Inch	74
-#define TLOCAL_PROCHOT_OFF_PTL_15W_16Inch	20
+#define TLOCAL_PROCHOT_OFF_PTL_15W_16Inch	45
 #define TLOCAL_PROCHOT_ON_PTL_15W_17Inch	71
 #define TLOCAL_PROCHOT_OFF_PTL_15W_17Inch	60
 
@@ -178,8 +178,8 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_RPL_15W_17Inch	71
 #define TLOCAL_PROCHOT_OFF_RPL_15W_17Inch	60
 
-#define TLOCAL_PROCHOT_ON_RPL_45W			71
-#define TLOCAL_PROCHOT_OFF_RPL_45W			62
+#define TLOCAL_PROCHOT_ON_RPL_45W			70
+#define TLOCAL_PROCHOT_OFF_RPL_45W			55
 
 #define TLOCAL_PROCHOT_ON_TWL_9W_16Inch		74
 #define TLOCAL_PROCHOT_OFF_TWL_9W_16Inch	40
@@ -210,7 +210,7 @@ typedef enum
 #define TIME_LOCAL_SHUTDOWN_RPL_15W_17Inch			0
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_RPL_45W			77
-#define TIME_LOCAL_SHUTDOWN_RPL_45W					10
+#define TIME_LOCAL_SHUTDOWN_RPL_45W					0
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_TWL_9W_16Inch		77
 #define TIME_LOCAL_SHUTDOWN_TWL_9W_16Inch			0
@@ -237,8 +237,8 @@ typedef enum
 #define TLOCAL_LID_CLOSE_S4_RPL_15W_17Inch			72
 #define TIME_LOCAL_S4_RPL_15W_17Inch				10
 
-#define TLOCAL_LID_CLOSE_S4_RPL_45W					0
-#define TIME_LOCAL_S4_RPL_45W						0
+#define TLOCAL_LID_CLOSE_S4_RPL_45W					75
+#define TIME_LOCAL_S4_RPL_45W						10
 
 #define TLOCAL_LID_CLOSE_S4_TWL_9W_16Inch			76
 #define TIME_LOCAL_S4_TWL_9W_16Inch					10
@@ -273,7 +273,7 @@ typedef enum
 #define TIME_LOCAL_HOT_S4_RPL_15W_17Inch	20
 
 #define TLOCAL_HOT_S4_RPL_45W				80
-#define TIME_LOCAL_HOT_S4_RPL_45W			20
+#define TIME_LOCAL_HOT_S4_RPL_45W			10
 
 #define TLOCAL_HOT_S4_TWL_9W_16Inch			82
 #define TIME_LOCAL_HOT_S4_TWL_9W_16Inch		20
@@ -290,7 +290,7 @@ typedef enum
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
-#define	Fanlock_S4_Temp_PTL_15W_16Inch		43
+#define	Fanlock_S4_Temp_PTL_15W_16Inch		44
 #define	Fanlock_S4_Time_PTL_15W_16Inch		180
 #define	Fanlock_S4_Temp_PTL_15W_17Inch		46
 #define	Fanlock_S4_Time_PTL_15W_17Inch		180
@@ -300,8 +300,8 @@ typedef enum
 #define	Fanlock_S4_Temp_RPL_15W_17Inch		46
 #define	Fanlock_S4_Time_RPL_15W_17Inch		180
 
-#define	Fanlock_S4_Temp_RPL_45W				0
-#define	Fanlock_S4_Time_RPL_45W				0
+#define	Fanlock_S4_Temp_RPL_45W				47
+#define	Fanlock_S4_Time_RPL_45W				180
 
 #define	Fanlock_S4_Temp_TWL_9W_16Inch		47
 #define	Fanlock_S4_Time_TWL_9W_16Inch		180

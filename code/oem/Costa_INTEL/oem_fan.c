@@ -128,15 +128,15 @@ const thermal ThermalTable1_RPL_15W_17Inch[] =
 const thermal ThermalTable1_RPL_45W[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,   0,   0,  42,   0,  29,  0  }, // Level 0
-	{   0,  99,   0,   0,  44,  35,  29,  0  }, // Level 1
-	{   0,  99,   0,   0,  46,  36,  29,  31  }, // Level 2
-	{  	0,  99,   0,   0,  48,  38,  31,  33  }, // Level 3
-	{  65,  55,   0,   0,  50,  40,  33,  36  }, // Level 4
-	{  70,  60,   0,   0,  52,  42,  36,  40  }, // Level 5
-	{  75,  65,   0,   0,  54,  48,  41,  44  }, // Level 6
-	{  80,  70,   0,   0,  56,  50,  44,  48  }, // Level 7
-	{ 127,  75,   0,   0, 127,  52,  48,  52  }, // Level 8
+	{   0,  99,   0,   0,  47,   0,  29,  0  }, // Level 0
+	{   0,  99,   0,   0,  49,  43,  29,  0  }, // Level 1
+	{   0,  99,   0,   0,  51,  45,  29,  31  }, // Level 2
+	{  	0,  99,   0,   0,  53,  47,  31,  33  }, // Level 3
+	{  65,  55,   0,   0,  55,  49,  33,  36  }, // Level 4
+	{  70,  60,   0,   0,  57,  51,  36,  40  }, // Level 5
+	{  75,  65,   0,   0,  59,  53,  41,  44  }, // Level 6
+	{  80,  70,   0,   0,  61,  55,  44,  48  }, // Level 7
+	{ 127,  75,   0,   0, 127,  57,  48,  52  }, // Level 8
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 9
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 10
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 11
@@ -1298,7 +1298,7 @@ void InitThermalTable1(void)
 		{
 			/* 16" LCD */
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 1 Max RPM = 44 * 100 = 4400 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 1 Max RPM = 42 * 100 = 4400 */
 			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_RPL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify

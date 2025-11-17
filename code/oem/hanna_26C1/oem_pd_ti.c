@@ -2505,6 +2505,14 @@ void PD_Init_Var(UINT8 PortN, UINT8 all)		// NEED TO CHECK 0507
 	asPDDataS[PortN].BC12Current = 0x00;
 	asPDDataS[PortN].FAStat = 0x00;
 	u8PD_WDT_Timer = 10;
+#if (HP_PD_UCSI_MSG_SUPPORT)
+	pd_battery_update_done.U8_update_done[0] = 0;
+	PdBattery.Ucsi.raw[0].DelayCount = 0;
+#if (PD_PortAll >= 2)
+	pd_battery_update_done.U8_update_done[1] = 0;
+	PdBattery.Ucsi.raw[1].DelayCount = 0;
+#endif
+#endif
 #if (Support_HP_ADP_PDO_SELECT)
 	CLEAR_MASK(hp_pd_adp_selcet[PortN],get_pdo_list+get_active_pdo+get_svid_flg+allow_send_SRDY+check_complete_flg);
 #endif
@@ -3691,6 +3699,10 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
  */
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
+#ifndef HYBRID_CHARGER_VOLT_LIMIT
+	UINT16	System_Port_Enable_Watt = 0;
+#endif
+
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat, PD_Enable);
@@ -3725,9 +3737,78 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
+			case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+				if (u32Adp_Watt >= (Prj_NotChargeWatt_100W*2))
+#else
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (65*2)))
+#else
+				if (u32Adp_Watt >= (65*2))
+#endif
+#endif //PRJ_DEFINE_WATT_100W
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+				}
+
+				break;
+
 			case System_65W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (45*2)))
+#else
+				if (u32Adp_Watt >= (45*2))
+#endif
+				{
+					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x9;  // ID for WMI
+					}
+				}
+				else
+				{
+					if (u32Adp_Watt < (6*2))
+					{
+						if (u32Adp_Watt!=0)
+						{
+							(asPDDataS[Port].SVIDMsgID)=0x7;    // ID for WMI
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID)=0x1;  // ID for WMI
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat,PD_Enable);
+				}
+
+				break;
+
 			case System_45W:
-				if (u32Adp_Watt >= (25*2))
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (30*2)))
+#else
+				if (u32Adp_Watt >= (30*2))
+#endif
 				{
 					if (IS_MASK_CLEAR(asPDDataS[Port].PwrStat,PD_Hp))
 					{
@@ -3792,8 +3873,7 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 				break;
 
-			case System_230W:
-			case System_280W:
+			case System_200W:
 				if (u32Adp_Watt >= (65*2))
 				{
 					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
@@ -3832,6 +3912,92 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 
 				break;
 
+			case System_230W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= K_TYPEC_ADAPTER_MIN))
+#else
+				if (u32Adp_Watt >= K_TYPEC_ADAPTER_MIN)
+#endif
+				{
+					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
+					//CLEAR_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+				else
+				{
+					if (u32Adp_Watt < K_TYPEC_ADAPTER_MIN)
+					{
+						if (u32Adp_Watt != 0)
+						{
+							(asPDDataS[Port].SVIDMsgID) = 0x7;	/* ID for WMI */
+#if 0	// Check LED behavior
+
+							if (((u32PDAdp_Volt*5)/100) < 20)
+							{
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+							else
+							{
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+
+#endif
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID) = 0x1;		/* ID for WMI */
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat, PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3, Pd_PowerEnable);
+					//SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+
+				break;
+
+			case System_280W:
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+				if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= K_TYPEC_ADAPTER_MIN))
+#else
+				if (u32Adp_Watt >= K_TYPEC_ADAPTER_MIN)
+#endif
+				{
+					(asPDDataS[Port].SVIDMsgID) = 0x1;			/* ID for WMI */
+					//CLEAR_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+				else
+				{
+					if (u32Adp_Watt < K_TYPEC_ADAPTER_MIN)
+					{
+						if (u32Adp_Watt != 0)
+						{
+							(asPDDataS[Port].SVIDMsgID) = 0x7;	/* ID for WMI */
+#if 0	// Check LED behavior
+
+							if (((u32PDAdp_Volt*5)/100) < 20)
+							{
+								SET_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+							else
+							{
+								CLEAR_MASK(u8POWER_FLAG1, pdadp_lower20V);
+							}
+
+#endif
+						}
+					}
+					else
+					{
+						(asPDDataS[Port].SVIDMsgID) = 0x1;		/* ID for WMI */
+					}
+
+					CLEAR_MASK(asPDDataS[Port].PwrStat, PD_Enable);
+					CLEAR_MASK(asPDDataS[Port].Status3, Pd_PowerEnable);
+					//SET_MASK(asPDDataS[Port].PwrStat,PdPortNeedDisable);
+				}
+
+				break;
+
 			default:
 				break;
 			}
@@ -3839,10 +4005,33 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		else if (SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5)
 		{
 			//			if (u32Adp_Watt && (ECWTemp1 >= 100))
-#ifdef TI_VOLT_LIMIT
-			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt >= (15*2)))
+#ifdef HYBRID_CHARGER_VOLT_LIMIT
+			if ((u32PDAdp_Volt >= 300) && (u32Adp_Watt != 0))
 #else
-			if (u32Adp_Watt >= (15*2))
+			switch (u8SUITABLE_ADAPTER_ID)
+			{
+			case System_45W:
+				System_Port_Enable_Watt = (30*2);
+				break;
+
+			case System_65W:
+				System_Port_Enable_Watt = (45*2);
+				break;
+
+			case System_100W:
+#ifdef PRJ_DEFINE_WATT_100W
+				System_Port_Enable_Watt = (Prj_System_Port_Enable_Watt_S5*2);
+#else
+				System_Port_Enable_Watt = (45*2);
+#endif	// PRJ_DEFINE_WATT_100W	
+				break;
+
+			default:
+				System_Port_Enable_Watt = (15*2);
+				break;
+			}
+
+			if (u32Adp_Watt >= (System_Port_Enable_Watt))
 #endif
 			{
 				/* The power source > 15W */
@@ -3994,7 +4183,7 @@ static void Oem_Pd_CheckPortPwr(void)
 			&& IS_MASK_SET(asPDDataS[1].Status0, PdRunInNormal)	/* wait initial finish */
 	   )
 	{
-		if (PortPowerWatt >= 0x81) // 64.9W (15V4.33A)
+		if (PortPowerWatt >= 0x81 && ((SystemIsS5 && IS_MASK_SET(u8SYS_MODEL, usb_charge_en)) || SystemIsS0))  // 64.9W (15V4.33A)
 		{
 			if (PortNum == 0)
 			{
@@ -4122,10 +4311,11 @@ static void Oem_Pd_CheckPortPwr(void)
 				}
 			}
 		}
-		else if (!PortPowerWatt)
+		else if (!PortPowerWatt || (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
 		{
-			if (IS_MASK_CLEAR(asPDDataS[0].PwrStat, PD_Ada+PD_Enable)
-					&& IS_MASK_CLEAR(asPDDataS[1].PwrStat, PD_Ada+PD_Enable)
+			if ((IS_MASK_CLEAR(asPDDataS[0].PwrStat, PD_Ada+PD_Enable)
+					&& IS_MASK_CLEAR(asPDDataS[1].PwrStat, PD_Ada+PD_Enable))
+					|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en))
 			   )
 			{
 				if (IS_MASK_SET(u8TIUnConsPWRStatus, SETP0) || IS_MASK_SET(u8TIUnConsPWRStatus, SETP1))
@@ -5287,6 +5477,8 @@ void TiSetSystemStatusToPD(void)
 	}
 	else if (SystemIsS3)
 	{
+#ifndef AMD_MODERN_STANDBY_S3
+
 		for (i = 0; i < PD_PortAll; i++)
 		{
 			PD_I2C_Write_Buffer[0] = TPS65988_REG_SYS_PWR_STATE;
@@ -5294,6 +5486,8 @@ void TiSetSystemStatusToPD(void)
 			PD_I2C_Write_Buffer[2] = 1;		/* Set pwr State S3 */
 			I2CCompatibleWrite2Read(SmPD_Ch, asTiPDConfigS[i].address, 3, PD_I2C_Write_Buffer, 0, PD_I2C_Write_Buffer);
 		}
+
+#endif
 	}
 
 #if 0	// Chris check it
@@ -5542,9 +5736,11 @@ void ti_Set_PD_UnconstrainedPower(BYTE Port, BYTE wrPDUPConfig)
  */
 void ti_Check_PD_UnconstrainedPower(void)
 {
-	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			|| (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable) && (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
-			|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
+	if (IS_MASK_SET(asPDDataS[PD_Port1].Status0, PdRunInNormal)
+			&& (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
+				|| (IS_MASK_SET(u8Barrel_Status3, Adp_PortEnable) && (u8SMART_ADAPTER_STATUS >= ADP_WMI_Small))
+				|| (SystemIsS5 && IS_MASK_CLEAR(u8SYS_MODEL, usb_charge_en)))
+	   )
 	{
 		CLEAR_MASK(u8PD_UPCtrlMISC, PD_UP_Status);
 	}

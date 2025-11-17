@@ -74,7 +74,7 @@ const UINT8 DPL2_RPL_45WCPU_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	45,  40,  35,  30,  25,  20,  10,
+	40,  40,  35,  30,  25,  20,  10,
 };
 const UINT8 DPL4_RPL_45WCPU_DC_TABLE[] =
 {
@@ -128,7 +128,7 @@ const UINT8 DPL4_RPL_15WCPU_BAT_68W_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	75,  64,  54,  46,  39,  33,  20,
+	65,  55,  47,  40,  34,  29,  20,
 };
 
 const UINT8 DPL1_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
@@ -136,21 +136,21 @@ const UINT8 DPL1_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	25,  22,  19,  16,  13,  10,  10,
+	20,  22,  19,  16,  13,  10,  10,
 };
 const UINT8 DPL2_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	33,  28,  24,  20,  17,  15,  10,
+	30,  26,  22,  18,  16,  13,  10,
 };
 const UINT8 DPL4_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	50,  43,  36,  31,  26,  22,  20,
+	45,  38,  33,  28,  23,  20,  20,
 };
 
 const UINT8 DPL1_RPL_15WCPU_BAT_68W_DC_TABLE[] =
@@ -165,7 +165,7 @@ const UINT8 DPL2_RPL_15WCPU_BAT_68W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	41,  35,  30,  25,  21,  18,  10,
+	23,  20,  17,  14,  12,  10,  10,
 };
 const UINT8 DPL4_RPL_15WCPU_BAT_68W_DC_TABLE[] =
 {
@@ -187,7 +187,7 @@ const UINT8 DPL2_RPL_15WCPU_BAT_41W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	33,  28,  24,  20,  17,  15,  10,
+	23,  20,  17,  14,  12,  10,  10,
 };
 const UINT8 DPL4_RPL_15WCPU_BAT_41W_DC_TABLE[] =
 {
@@ -357,7 +357,7 @@ const UINT8 DPL4_PTL_H404CPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	130,110,  90,  70,	40,  20,  10,
+	100, 90,  70,  50,	30,  20,  10,
 };
 
 const UINT8 DPL1_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
@@ -365,7 +365,7 @@ const UINT8 DPL1_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,  10,
+	25,  23,  20,  17,  14,  12,  10,
 };
 const UINT8 DPL2_PTL_H404CPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -420,14 +420,14 @@ const UINT8 DPL2_PTL_H204CPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	45,  40,  30,  25,  20,  15,  10,
+	55,  45,  35,  25,  20,  15,  10,
 };
 const UINT8 DPL4_PTL_H204CPU_Hybrid_ON_AC_TABLE[] =
 {
 	/*
 	00   01   02   03   04   05   06
 	*/
-	130, 110, 90,  70,	40,  20,  10,
+	100, 90,  70,  50,	30,  20,  10,
 };
 
 const UINT8 DPL1_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
@@ -435,7 +435,7 @@ const UINT8 DPL1_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	15,  14,  13,  12,  11,  10,  10,
+	25,  23,  20,  17,  14,  12,  10,
 };
 const UINT8 DPL2_PTL_H204CPU_Hybrid_OFF_AC_TABLE[] =
 {
@@ -705,15 +705,15 @@ void TDP_DefaultSetting(void)
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (23 * 8);
 				PowerLimit4Max = (25 * 8);
 				break;
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PowerLimit1TDP = (35 * 8);
-				PowerLimit2Max = (45 * 8);
+				PowerLimit2Max = (40 * 8);
 				PowerLimit4Max = (45 * 8);
 				break;
 
@@ -1004,15 +1004,15 @@ void Set_PLx_OCP_Buff(void)
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (23 * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
 				break;
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (35 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (40 * 8);
 				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (45 * 8);
 				break;
 
@@ -1397,15 +1397,15 @@ void SetCPUPLxSetting(void)
 			case RPL_U_15W_TI_UMA:
 			case RPL_U_15W_RTK_UMA:
 			default:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (23 * 8);
 				PowerLimit4Max = (25 * 8);
 				break;
 
 			case RPL_H_45W_TI_UMA:
 			case RPL_H_45W_RTK_UMA:
 				PowerLimit1TDP = (35 * 8);
-				PowerLimit2Max = (45 * 8);
+				PowerLimit2Max = (40 * 8);
 				PowerLimit4Max = (45 * 8);
 				break;
 
@@ -1889,9 +1889,9 @@ void PECI_Dynamic_Set(void)
 
 	case RPL_H_45W_TI_UMA:
 	case RPL_H_45W_RTK_UMA:
-		u16PL1_HiLimit_Watt = (30*8);
-		u16PL1_LoLimit_Watt = (15*8);
-		u8Thermistor_Temp_HiLimit = 72;
+		u16PL1_HiLimit_Watt = (45*8);
+		u16PL1_LoLimit_Watt = (35*8);
+		u8Thermistor_Temp_HiLimit = 75;
 		u8Thermistor_Temp_LoLimit = 53;
 		break;
 

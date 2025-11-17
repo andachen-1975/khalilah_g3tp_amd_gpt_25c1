@@ -286,11 +286,11 @@
  * GPA4(FAN1_PWM)		PWM			0			0			0
  * GPA5(FAN2_PWM)		PWM			0			0			0
  * GPA6(APU_S5_ON)		GPO			0			0			0
- * GPA7(CAPSLED#)		GPO			0			1			1
+ * GPA7(CAPSLED#)		GPO			0			0			0
  */
 
-#define PORTA_INIT      0x80         	/* PORT DATA	*/
-#define GPOTA_INIT      0x80         	/* PORT GPO TYPE*/
+#define PORTA_INIT      0x00         	/* PORT DATA	*/
+#define GPOTA_INIT      0x00         	/* PORT GPO TYPE*/
 
 #define PORTA0_CTRL     OUTPUT       	/* PWR_LED		*/
 #define PORTA1_CTRL     OUTPUT       	/* MBATLED0		*/
@@ -787,8 +787,8 @@
 	X--;\
 }
 #endif
-#define CAPLED_ON()             GPCRA7 = OUTPUT ; CLEAR_MASK(GPDRA,BIT(7))
-#define CAPLED_OFF()            GPCRA7 = OUTPUT ; SET_MASK(GPDRA,BIT(7))
+#define CAPLED_ON()             CLEAR_MASK(GPDRA,BIT(7))
+#define CAPLED_OFF()            SET_MASK(GPDRA,BIT(7))
 #define CAPLED_INVERSE()        INVERSE_MASK(GPDRA,BIT(7))
 #define GetCAPLedOn()			IS_MASK_CLEAR(GPDRA,BIT(7))
 //#define CAPLED_ON()             IO_CAPS_LED_ON()				/* IO_CAPS_LED_ON		*/

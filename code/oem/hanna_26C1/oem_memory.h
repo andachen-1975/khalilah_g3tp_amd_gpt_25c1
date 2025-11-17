@@ -194,6 +194,9 @@ extern UINT8 *Tmp_XPntr1;
 
 #define u8TP_WAKE_STATUS2           ECMEM_U8(OEMRAM2+0x20)
 #define u8SLEEP_WAIT_FLAG			ECMEM_U8(OEMRAM2+0x21)
+#ifdef SUP_VCC1_RST
+	#define u16VCC1_RST_Timer			ECMEM_U16(OEMRAM2+0x22)
+#endif
 /* Free 0x0222 ~ 0x0227 */
 #define u16BIOS_WD_TIMER			ECMEM_U16(OEMRAM2+0x28)
 #define u16LOCK_PSW_TIMER			ECMEM_U16(OEMRAM2+0x2A)
@@ -355,6 +358,7 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Set_Prochot_STA			BIT3
 	#define F_Set_Charger_STA			BIT4
 	#define F_Set_Input_Curr_H			BIT5
+	#define F_Set_Input_Volt			BIT6
 
 	#define u8SMBus1_Flag8          	ECMEM_U8(OEMRAM2+0x46)
 	#define F_Get_Input_Curr            BIT0
@@ -373,6 +377,8 @@ extern UINT8 *Tmp_XPntr1;
 	#define F_Get_Prochot_STA			BIT3
 	#define F_Get_Charger_STA			BIT4
 	#define F_Get_Input_Curr_H			BIT5
+	#define F_Get_Input_Volt			BIT6
+
 #endif
 
 #ifdef ISL95522
@@ -546,7 +552,8 @@ typedef struct _IVT_DBG
 #define u8BIOS_Menu_HotKey			ECMEM_U8(OEMRAM2+0x69)
 #define	u8CrisisKey_Status_Step		ECMEM_U8(OEMRAM2+0x6A)
 #define	u8KB_S3_On_Time				ECMEM_U8(OEMRAM2+0x6B)
-/* Free 0x026C ~ 0x026F */
+#define	u8KB_Wake_entry				ECMEM_U8(OEMRAM2+0x6C)
+/* Free 0x026D ~ 0x026F */
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM2+0x70)
 #define u8TPD_Mode              	ECMEM_U8(OEMRAM2+0x71)
@@ -593,7 +600,10 @@ typedef struct _IVT_DBG
 #define u8GPU_Event	    			ECMEM_U8(OEMRAM2+0x90)
 #define need_send_Q46       		BIT2  	/* 1: */
 #define hp_ogh_gpu_dx				BIT4	/* 1: HP OGH write GPU DX to EC */
-/* Free 0x0291 ~ 0x0297 */
+
+#define u8FanLockTripTemp			ECMEM_U8(OEMRAM2+0x91)	/*For TMS6 FanLock*/
+/* Free 0x0292 ~ 0x0297 */
+
 
 /* ### 0x0298 ~ 0x02B7 ###
  * ACPI-EC Notify Variable Location
@@ -677,7 +687,8 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_PHOT_OPTION1     ECMEM_U16(OEMRAM2+0xD2)		/* 0x34 */
 	#define u16SBC_MIN_SYS_VOLT     ECMEM_U16(OEMRAM2+0xD4)		/* 0x3E */
 	#define u16SBC_CHG_STA     		ECMEM_U16(OEMRAM2+0xD6)		/* 0x20 */
-	/* Free 0x02D8 ~ 0x02DF */
+	#define u16SBC_INPUT_VOLT     	ECMEM_U16(OEMRAM2+0xD8)		/* 0x3D */
+	/* Free 0x02DA ~ 0x02DF */
 #endif
 
 #ifdef ISL95522
@@ -750,7 +761,8 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_R_PHOT_OPTION1	ECMEM_U16(OEMRAM2+0xF4)		/* 0x34 */
 	#define u16SBC_R_MIN_SYS_VOLT	ECMEM_U16(OEMRAM2+0xF6)		/* 0x3E */
 	#define u16SBC_R_CHG_STA		ECMEM_U16(OEMRAM2+0xF8)		/* 0x20 */
-	/* Free 0x02FA ~ 0x02FF */
+	#define u16SBC_R_INPUT_VOLT		ECMEM_U16(OEMRAM2+0xFA)		/* 0x3D */
+	/* Free 0x02FC ~ 0x02FF */
 #endif
 
 #ifdef ISL95522
@@ -1726,6 +1738,8 @@ typedef struct _SYS_AVG_W
 
 /* Free 0x04A9 */
 #define u16CPU_Present_Count     	ECMEM_U16(OEMRAM4+0xAA)
+
+
 /* Free 0x04AC ~ 0x04AF */
 
 /* ### 0x04B0 ~ 0x04B7 ###
@@ -1866,6 +1880,8 @@ typedef struct _EVT_DEB_Data
 	#define SECOND_RESET_TIMER_SET_DONE BIT3 	/* 1: */
 
 	#define HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR	54
+	#define DEFAULT_RESET_WDT_TIME				0x07	/* set WDT 1 reset counter as 11-second */
+	#define SECOND_SEGMENT_RESET_WDT_TIME		0x00	/* set WDT 1 reset counter as 4-second */
 	#define BRAM_SET_SIGNATURE					0x55
 	#define BRAM_CLR_SIGNATURE					0x00
 #endif /* (HP_TWO_STEPS_RESET_TIMER) */
@@ -2231,7 +2247,11 @@ typedef enum
 #define MCUKB_UpdateSysSts			BIT0
 #define MCUKB_UpdateControl			BIT1
 #define MCUKB_UpdateKBType			BIT2
+
+#define MCUKB_Reset					BIT7
 #define u8MCUKB_RepeatCnt			ECMEM_U8(OEMRAM7+0x0B)
+
+#define u8MCUKB_ResetCnt			ECMEM_U8(OEMRAM7+0x0C)
 
 typedef struct _USB_KBC
 {
@@ -4144,7 +4164,9 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8Thermistor_Temp_Step		ECMEM_U8(OEMRAM11+0xE9)
 #define u8CPU_Prochot_Count			ECMEM_U8(OEMRAM11+0xEA)
 #define u8NV_data					ECMEM_U8(OEMRAM11+0xEB)
-/* Free 0x11EC ~ 0x11EF */
+#define	u16FanLock_Time				ECMEM_U16(OEMRAM11+0xEC)
+#define u16FanLock_Cnt				ECMEM_U16(OEMRAM11+0xEE)
+
 
 #define u8LDO_Off_Delay_Time		ECMEM_U8(OEMRAM11+0xF0)
 #define	u8MCPP_WA_Time1				ECMEM_U8(OEMRAM11+0xF1)
@@ -4494,13 +4516,33 @@ typedef struct _FAN_ERROR_LOG
 #if (TYPEC_PD_TYPE & TI_PD)
 #define PD_UpdateTimeout			ECMEM_U8(OEMRAM17+0xA0)
 #define PDRomLess_WACnt				ECMEM_U8(OEMRAM17+0xA1)
-#if (HP_PD_UCSI_MSG_SUPPORT)
-	#define pd_battery_delay_count	ECMEM_U16(OEMRAM17+0xA2)
-	#define pd_battery_Reboot_delay	ECMEM_U16(OEMRAM17+0xA4)
-	#define pd_battery_update_done	ECMEM_U8(OEMRAM17+0xA6)
-#endif
-#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xA7)
-/* Free 0x17A8 ~ 0x17AF */
+
+typedef struct TI_PdBattery
+{
+	union
+	{
+		UINT16 Raw;
+		struct
+		{
+			UINT16 DelayCount: 15;		/* BIT0 ~ BIT14 */
+			UINT16 ReDetectFlag: 1; 	/* BIT15 */
+		} raw[2];						/* [0x17A3:0x17A2]/[0x17A5:0x17A4]	*/
+	} Ucsi;
+
+} U_TI_PdBattery;
+#define PdBattery					(*((U_TI_PdBattery *)(OEMRAM17+0xA2)))
+#define NORMAL_CHARGE_REDET_NEED 1
+#define NORMAL_CHARGE_REDET_DONE 0
+#define pd_battery_Reboot_delay		ECMEM_U16(OEMRAM17+0xA6)
+
+typedef struct pd_battery_update_done
+{
+	UINT8 U8_update_done[2];			/* [0x17A8]/[0x17A9]	*/
+} U_pd_battery_update_done;
+#define pd_battery_update_done		(*((U_pd_battery_update_done * )(OEMRAM17+0xA8)))
+
+#define PDPatchModeReadyCnt			ECMEM_U8(OEMRAM17+0xAA)
+/* Free 0x17AB  ~ 0x17AF */
 
 typedef struct _TiPDMisc_Data
 {

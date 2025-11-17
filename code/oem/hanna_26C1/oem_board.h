@@ -149,10 +149,15 @@ typedef enum
 /*
  * UCSI battery charging message
  */
-#define K_SHIP_ADP_POWER_280            (140*2)
-#define K_SLOW_ADP_POWER_280            (90*2)
-#define K_SHIP_ADP_POWER_230            (140*2)
-#define K_SLOW_ADP_POWER_230            (65*2)
+#define K_SHIP_ADP_POWER_280		(140*2)
+#define K_SLOW_ADP_POWER_280		(65*2)
+#define K_SHIP_ADP_POWER_230		(140*2)
+#define K_SLOW_ADP_POWER_230		(65*2)
+
+/*
+ * setup minimun type-c adapter for charging
+ */
+#define K_TYPEC_ADAPTER_MIN			(65*2)	/* 65W Type-Adapter*/
 
 /*
  * Display Switch Hotkey

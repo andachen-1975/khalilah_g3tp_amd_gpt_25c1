@@ -549,7 +549,16 @@ void OemFWInitialize(void)
 
 		if (System_Pd_type == TI_PD)
 		{
+#if (TYPEC_PD_ROMLESS)
+			u8PD_Init_Timer = 1;
+			u8PD_Init_DelayTimer = 0;
+#ifdef LOCK_PWRSW_DISCONNECT_MODE
+			/* W/A: Block power button to avoid system black screen during PD patch load code */
+			u16LOCK_PSW_TIMER = 250;
+#endif
+#else
 			u8PD_Init_Timer = 20;
+#endif
 		}
 
 #endif
@@ -843,7 +852,11 @@ void InitOemVariable(void)
 	*/
 	if (u8SHUTDOWN_CAUSE == SC_ECColdBoot)
 	{
+#if ((TYPEC_PD_SUPPORT) && (TYPEC_PD_TYPE & TI_PD) && (TYPEC_PD_ROMLESS))
+		u16LOCK_PSW_TIMER = 250;
+#else
 		u16LOCK_PSW_TIMER = 300;
+#endif
 	}
 
 #endif
