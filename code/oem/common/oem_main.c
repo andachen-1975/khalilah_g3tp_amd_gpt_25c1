@@ -516,6 +516,9 @@ void Hook_Timer100msEventA(void)	// [CHECKED]
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif
+#ifdef SUP_Reload_PLx_Delay_AC
+	Reload_PLx_Delay_AC();
+#endif
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_100ms_A();
 #endif

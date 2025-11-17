@@ -48,6 +48,11 @@
 	#define DPLX_MAX_PSTATE					0x05
 #endif
 
+#ifdef SUP_Low_Power_OCP
+	#define AC_BAT_OCP_LOW_STEP			30	// 30%
+	#define AC_BAT_OCP_LOW_R_STEP		40	// 40%
+#endif
+
 extern void SetBatOCPLimit(void);
 extern void AverageSystemPower(UINT16 sys_w, UINT8 sys_i);
 

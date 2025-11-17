@@ -660,36 +660,42 @@ UINT8 PF_USB_ON(void)
  */
 UINT8 PF_LANPOWER_OFF(void)
 {
-    switch(u8System_Pwr_State)
-    {
+	switch (u8System_Pwr_State)
+	{
 #ifndef AMD_MODERN_STANDBY_S3
-    case SYSTEM_S0_S3:
-        if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
-        {
-            LAN_POWER_OFF();
-            WLAN_POWER_OFF();
-        }
-        break;
-#endif
-    case SYSTEM_S0_S5:
-        WLAN_POWER_OFF();
-        if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
-    	{
-        	if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
-        	{
-        	    if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
-        	    {
-        	        LAN_POWER_OFF();
-        	    }
-        	}
-        	else
-        	{
-        	    LAN_POWER_OFF();
-        	}
+
+	case SYSTEM_S0_S3:
+		if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+		{
+			LAN_POWER_OFF();
+			WLAN_POWER_OFF();
 		}
-    break;
-    }
-    return 0x01;
+
+		break;
+#endif
+
+	case SYSTEM_S0_S5:
+		WLAN_POWER_OFF();
+
+		if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+		{
+			if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
+			{
+				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
+				{
+					LAN_POWER_OFF();
+				}
+			}
+			else
+			{
+				LAN_POWER_OFF();
+			}
+		}
+
+		break;
+	}
+
+	return 0x01;
 }
 
 /**
@@ -852,10 +858,12 @@ UINT8 PF_MAINON_OFF_S3(void)
 UINT8 PF_MAINON_OFF(void)
 {
 	WLAN_RST_ON();
-    if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
-    {
-        LAN_RST_ON();
-    }
+
+	if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+	{
+		LAN_RST_ON();
+	}
+
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
@@ -1566,7 +1574,7 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_ECPWROK_OFF, 	    	5,		0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
 #ifndef  AMD_MODERN_STANDBY_S3
-    { PF_LANPOWER_OFF,          0,      0,  },
+	{ PF_LANPOWER_OFF,          0,      0,  },
 #endif
 	{ PF_USB_OFF,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
