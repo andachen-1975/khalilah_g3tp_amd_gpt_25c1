@@ -398,6 +398,14 @@ UINT8 S0_Pch_Gpio_PwrOn(void)
 	ANX_Init();
 	ANX_Update_Function();
 #endif
+#if (PMIC_FW_UPDATE)
+
+	if (u8System_Pwr_State != SYSTEM_S3_S0)
+	{
+		pmic_Init_to_s0();
+	}
+
+#endif
 	return 1;
 }
 

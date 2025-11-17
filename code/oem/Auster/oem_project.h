@@ -887,9 +887,9 @@ TRUE: HP_BAT_CARE_SUPPORT (aka Swelling WA)
 
 ****************************************************************************/
 
-#define PMIC_FW_UPDATE						FALSE
+#define PMIC_FW_UPDATE						TRUE
 #if (PMIC_FW_UPDATE)
-	#define PMIC_FW_UPDATE_MPS_CPU		 	FALSE
+	#define PMIC_FW_UPDATE_MPS_CPU		 	TRUE
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
