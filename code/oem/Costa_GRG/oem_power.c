@@ -4854,42 +4854,19 @@ void ThermistorHibernation(void)		// [CHECKED]
 		/* TM6 Fan lock */
 		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
 		{
-			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
+			if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
 			{
-				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 || u16Fan2_Speed == 0))
+				u16FanLock_Cnt++;
+				if (u16FanLock_Cnt >= u16FanLock_Time)
 				{
-					u16FanLock_Cnt++;
-
-					if (u16FanLock_Cnt >= u16FanLock_Time)
-					{
-						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
-						u8CPU_TEMP = u8CPU_TjMax;
-						u16FanLock_Cnt = 0;
-						ShutdownCauseFIFO(S4_FanLock_TO_S4);
-					}
-				}
-				else
-				{
+					u8CPU_TEMP = u8CPU_TjMax;
 					u16FanLock_Cnt = 0;
+					ShutdownCauseFIFO(S4_FanLock_TO_S4);
 				}
 			}
 			else
 			{
-				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
-				{
-					u16FanLock_Cnt++;
-
-					if (u16FanLock_Cnt >= u16FanLock_Time)
-					{
-						u8CPU_TEMP = u8CPU_TjMax;
-						u16FanLock_Cnt = 0;
-						ShutdownCauseFIFO(S4_FanLock_TO_S4);
-					}
-				}
-				else
-				{
-					u16FanLock_Cnt = 0;
-				}
+				u16FanLock_Cnt = 0;
 			}
 		}
 	}
