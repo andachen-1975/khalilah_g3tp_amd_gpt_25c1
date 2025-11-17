@@ -324,7 +324,7 @@
 #else	/* AMD_PLATFORM */
 	#define AMD_MODERN_STANDBY_S3
 	#define AMD_STT_V20
-	// #define AMD_STT_MIN_LIMIT
+	#define AMD_STT_MIN_LIMIT
 	#define WIN11_24H2_WAKE_EVENT
 	// #define APML_ACPI_DBG
 	#ifdef CONFIG_ESPI_INTERFACE

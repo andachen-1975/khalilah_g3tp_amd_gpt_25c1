@@ -157,10 +157,10 @@ enum
 #define SBRMI_40_SWInterrupt			0x40
 #define SBRMI_41_CoreNum				0x41
 
-#define K_STT_ML_DC_P_MODE				45		/* STT Min Limit Value in DC performance mode */
-#define K_STT_ML_DC_B_MODE				45		/* STT Min Limit Value in DC balance mode */
-#define K_STT_ML_DC_Q_MODE				45		/* STT Min Limit Value in DC quick mode */
-#define K_STT_ML_AC_Q_MODE				45		/* STT Min Limit Value in AC quick mode */
+
+#define K_STT_ML_AC_P_MODE				59		/* STT Min Limit Value in AC performance mode */
+#define K_STT_ML_AC_B_MODE				45		/* STT Min Limit Value in AC balance mode */
+#define K_STT_ML_AC_Q_MODE				25		/* STT Min Limit Value in AC quick mode */
 
 
 #if (PLATFORM_ID == AMD_PLATFORM)

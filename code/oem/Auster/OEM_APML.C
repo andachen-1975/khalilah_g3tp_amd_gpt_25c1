@@ -1206,90 +1206,31 @@ const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
  */
 void AmdSttMinLimit(void)
 {
-	BYTE u8APU_Min_Power_Index=0;
-
-	if (IS_MASK_SET(u8POWER_FLAG1,adapter_in))
+	/* AC & DC mode */
+	switch (u8THERMAL_MODE & 0x0F)
 	{
-		switch (u8THERMAL_MODE & 0x0F)
-		{
-		case quiet_mode :
-			/* Quiet Mode keep default value and no change */
-			APU_MPL = K_STT_ML_AC_Q_MODE;
-			u8MPL_Event = APU_MPL;
-			break;
+	//case extreme_mode :
+	case performance_mode :
+		APU_MPL = K_STT_ML_AC_P_MODE;
+		break;
 
-		case extreme_mode :
-		case performance_mode :
-		case balance_mode :
+	case balance_mode :
+		APU_MPL = K_STT_ML_AC_B_MODE;
+		break;
 
-			/* System in AC mode */
-			if (IS_MASK_SET(u8SYS_MISC1, dgpu_en))
-			{
-				u8APU_Min_Power_Index = GetStmLimitIndex();
+	case power_saving_mode :
+		APU_MPL = K_STT_ML_AC_Q_MODE;
+		break;
 
-				if (u8APU_Min_Power_Index > 0)
-				{
-					u8APU_Min_Power_Index --;
-
-					if (IS_MASK_CLEAR(u8SYSTEM_FLAG3,F_APU_MPL))
-					{
-						if (u8GPU_TEMP > APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_HiTemp)
-						{
-							SET_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
-							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8HiPower;
-						}
-						else
-						{
-							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
-						}
-					}
-					else
-					{
-						if (u8GPU_TEMP < APU_MPL_Tbl[u8APU_Min_Power_Index].u8GPU_LoTemp)
-						{
-							CLEAR_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
-							APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
-						}
-					}
-				}
-			}
-			else
-			{
-				/* GPU OFF */
-				CLEAR_MASK(u8SYSTEM_FLAG3,F_APU_MPL);
-				APU_MPL= APU_MPL_Tbl[u8APU_Min_Power_Index].u8LoPower;
-			}
-
-			if (u8MPL_Event != APU_MPL)
-			{
-				ECQEvent(Q_AMPL_SPL, SCIMODE_NORMAL);
-				u8MPL_Event = APU_MPL;
-			}
-
-			break;
-		}
+	default:
+		APU_MPL = K_STT_ML_AC_B_MODE;
+		break;
 	}
-	else
+
+	if (u8MPL_Event != APU_MPL)
 	{
-		/* DC mode */
-		switch (u8THERMAL_MODE & 0x0F)
-		{
-		case extreme_mode :
-		case performance_mode :
-			APU_MPL = K_STT_ML_DC_P_MODE;
-			u8MPL_Event = APU_MPL;
-			break;
-
-		case balance_mode :
-			APU_MPL = K_STT_ML_DC_B_MODE;
-			u8MPL_Event = APU_MPL;
-			break;
-
-		case quiet_mode :
-			APU_MPL = K_STT_ML_DC_Q_MODE;
-			u8MPL_Event = APU_MPL;
-			break;
-		}
+		ECQEvent(Q_AMPL_SPL, SCIMODE_NORMAL);
+		u8MPL_Event = APU_MPL;
 	}
 }
 #endif 	/* end of (AMD_STT_MIN_LIMIT) */
