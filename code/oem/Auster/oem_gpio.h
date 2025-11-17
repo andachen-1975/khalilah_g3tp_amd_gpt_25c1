@@ -814,8 +814,10 @@
 #define TS_RST_ON()             GPCRB2=OUTPUT; CLEAR_MASK(GPDRB,BIT(2))      /* TS_RST_ON LO	*/
 #define TS_RST_OFF()            GPCRB2=INPUT; SET_MASK(GPDRB,BIT(2))		/* TS_RST_ON HI		*/
 
-#define TP_DISABLE_ON()			GPCRJ4=OUTPUT; CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
-#define TP_DISABLE_OFF()		GPCRJ4=INPUT; SET_MASK(GPDRJ,BIT(4))        /* TP DISABLE HI	*/
+#ifndef SUP_TP_DISABLE_ID
+	#define TP_DISABLE_ON()			GPCRJ4=OUTPUT; CLEAR_MASK(GPDRJ,BIT(4))		/* TP DISABLE LO	*/
+	#define TP_DISABLE_OFF()		GPCRJ4=INPUT; SET_MASK(GPDRJ,BIT(4))        /* TP DISABLE HI	*/
+#endif
 #define TP_EN_CTRL				GPCRJ4
 
 #define ShipMode_On()           		/* BATSHHIP HI	*/

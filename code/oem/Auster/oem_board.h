@@ -159,4 +159,10 @@ extern void HookSetBatOCPLimit(void);
 	extern void WABoardIdOverWrite(void);
 #endif
 
+#ifdef SUP_TP_DISABLE_ID
+	extern void TP_DISABLE_ON(void);
+	extern void TP_DISABLE_OFF(void);
+	extern void INIT_TP_DISABLE_SET(void);
+#endif
+
 #endif

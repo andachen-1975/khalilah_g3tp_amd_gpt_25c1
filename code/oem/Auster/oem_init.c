@@ -261,6 +261,9 @@ void OemHWInitialize(void)
 	Init_GPIO();
 	init_get_board_hwid();
 	//init_set_sharerom_cmd(0x01);
+#ifdef SUP_TP_DISABLE_ID
+	INIT_TP_DISABLE_SET();
+#endif
 	CLEAR_MASK(FLHCTRL2R,BIT3);			// ??? Check ITE ???
 	//#ifndef MIRROR_CODE_SUPPORT
 	//	ChangeSPIFlashReadMode(u8SPI_Read_Mode);
