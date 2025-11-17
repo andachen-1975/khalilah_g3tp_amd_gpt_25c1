@@ -502,6 +502,7 @@
 #define HP_AMD_FAN_POLICY_25C1		TRUE
 #define HP_INTEL_FAN_POLICY_25C1	FALSE
 #define HP_KB_BL_HOTKEY_25C1		TRUE
+#define HP_KB_BL_HOTKEY_26C1		TRUE
 #define SUPPORT_CAMERA_WP			TRUE	// True : Support camera write protect
 
 #define HP_PD_UCSI_MSG_SUPPORT		TRUE	/* True : support 25C1 UCSI message of PD adapter */
