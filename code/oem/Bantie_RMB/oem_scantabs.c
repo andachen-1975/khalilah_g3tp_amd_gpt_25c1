@@ -894,6 +894,7 @@ void Keyboard_Backlit(UINT8 event)
 #if (HP_25C2_RGB_KB_OOBE_ANIMATION)
 				u8LEDSpecialModeForce = FALSE;
 #endif
+#if 0
 
 				/* Change Backlit status!!
 				   25C1: OFF -> 50% -> 100% */
@@ -912,6 +913,21 @@ void Keyboard_Backlit(UINT8 event)
 					u8KBLed_Status_Last = KBBL_OFF;
 					break;
 				}
+
+#else
+
+				/* Change Backlit status!!
+				   Before 25C1: OFF -> 100% -> 50% */
+				if (u8KBLed_Status_Last < KBBL_HALF)
+				{
+					u8KBLed_Status_Last++;
+				}
+				else
+				{
+					u8KBLed_Status_Last = KBBL_OFF;
+				}
+
+#endif
 
 				/* Only for OGH get KB Brightness status */
 				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
