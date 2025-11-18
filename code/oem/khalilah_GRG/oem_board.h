@@ -152,5 +152,6 @@ extern UINT8 GetGpuIdToDxState(void);
 extern UINT8 GetStmLimitIndex(void);
 extern UINT8 GetIec62368ValidProject(void);
 extern void HookSetBatOCPLimit(void);
+extern void HookPlatformOCPLimit(void);
 
 #endif
