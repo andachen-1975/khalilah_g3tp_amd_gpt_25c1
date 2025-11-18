@@ -4735,7 +4735,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
 			{
-				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 || u16Fan2_Speed == 0))
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0))
 				{
 					u16FanLock_Cnt++;
 

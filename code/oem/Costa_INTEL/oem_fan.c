@@ -1384,8 +1384,8 @@ void InitThermalTable1(void)
 	case RPL_H_45W_TI_UMA:
 	case RPL_H_45W_RTK_UMA:
 		u8Fan1_ExcepLv = 0;
-		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_45W;	/* set Fan 1 Max RPM = 54 * 100 = 5400 */
-		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_RPL_45W;	/* set Fan 2 Max RPM = 56 * 100 = 5600 */
+		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_RPL_45W;	/* set Fan 1 Max RPM = 48 * 100 = 4800 */
+		u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_RPL_45W;	/* set Fan 2 Max RPM = 52 * 100 = 5200 */
 		/* if DIS sku!!
 		* N17 did NOT service D-Notify
 		*/
