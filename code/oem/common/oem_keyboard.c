@@ -18,6 +18,77 @@
 #include "oem_include.h"
 
 /**
+ * @brief Handles key release events for modifier and function keys
+ *
+ * This function processes break events (key release) for various modifier keys
+ * including Control, Shift, Alt, and Function keys. It updates the scanner state
+ * and system control key flags accordingly.
+ *
+ * This function is use to fix not release key before enter AMD Modern Standby to
+ * clear control key to fix hotkey fail when system resume from S3/Modern Standby.
+ *
+ * @param table_entry The key identifier from the keyboard scan table
+ * @param event The key event type (checked for BREAK_EVENT)
+ *
+ * @note The function only processes BREAK_EVENT (key release) events
+ * @note Left/Right Control keys clear both their respective CTRL and ALT flags
+ * @note Scanner state and system control key flags are updated atomically
+ *
+ * @warning There is duplicate code for LCtl_Key and RCtl_Key handling
+ */
+void SkipKeyCheck(UINT8 table_entry, UINT8 event)
+{
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (event == BREAK_EVENT)
+	{
+		switch (table_entry)
+		{
+		case LAlt_Key:
+			temp_scanner_state.byte &= ~LAlt;
+			CLEAR_MASK(u8Sys_Ctrl_Key,LALT_MAKE);
+			break;
+
+		case RAlt_Key:
+			temp_scanner_state.byte &= ~RAlt;
+			CLEAR_MASK(u8Sys_Ctrl_Key,RALT_MAKE);
+			break;
+
+		case Left_Shift_key:
+			temp_scanner_state.byte &= ~LShift;
+			CLEAR_MASK(u8Sys_Ctrl_Key,LSHIFT_MAKE);
+			break;
+
+		case Right_Shift_key:
+			temp_scanner_state.byte &= ~RShift;
+			CLEAR_MASK(u8Sys_Ctrl_Key,RSHIFT_MAKE);
+			break;
+
+		case LCtl_Key:
+			temp_scanner_state.byte &= ~LCtrl;
+			CLEAR_MASK(u8Sys_Ctrl_Key,LCTL_MAKE);
+			break;
+
+		case RCtl_Key:
+			temp_scanner_state.byte &= ~RCtrl;
+			CLEAR_MASK(u8Sys_Ctrl_Key,RCTL_MAKE);
+			break;
+
+		case Fn_Key:
+			temp_scanner_state.byte &= ~FN;
+			break;
+
+		default:
+			break;
+		}
+
+		Scanner_State = temp_scanner_state.byte;
+	}
+
+#endif
+}
+
+/**
  * @brief Determines whether to skip sending a key event to the host based on various system and keyboard states.
  *
  * This function checks multiple conditions such as system power state, sensor status, BIOS command, lid status,
@@ -38,22 +109,29 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 {
 	if (IS_MASK_SET(u8KBTP_MISC2, kb_disable_by_sensor) && (event != BREAK_EVENT))
 	{
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
 	if (SystemNotS0)
 	{
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
 	if (u8KB_S3_On_Time != 0)
 	{
-		/* wait 3 sec for OS ready to recieve key code */
+		/*
+			wait 3 sec for OS ready from S3 (Save to RAM) to recieve key code
+			wait 300ms for OS ready from AMD M.S to recieve key code
+		*/
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
 	if (u8BIOS_CMD == 0x5E)
 	{
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
@@ -63,6 +141,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 	 */
 	if (IS_MASK_SET(u8EVENT_STATUS, evt_lid) && (event != BREAK_EVENT))
 	{
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
@@ -92,6 +171,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		 */
 		if (table_entry == LWin_Key)
 		{
+			SkipKeyCheck(table_entry, event);
 			return 0xFF;
 		}
 	}

@@ -14,9 +14,9 @@
 
 
 
-#define Right_Shift_key 	0xB9        // 2013042401 for shift stick issue
-#define Left_Shift_key 		0xBE        // 2013042401 for shift stick issue
-#define Fn_Key 				0x8E
+#define Right_Shift_key 	0xFA        // 2013042401 for shift stick issue
+#define Left_Shift_key 		0xF9        // 2013042401 for shift stick issue
+#define Fn_Key 				0x82
 #define Fn_RKey 			0x90		// Fn R key
 #define Esc_Key				0xEC
 #define B_Key				0x32

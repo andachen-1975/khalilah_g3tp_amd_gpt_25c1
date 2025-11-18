@@ -1031,6 +1031,9 @@ void Clear_Key(void)
 	scan.saf_break = 0;
 	scan.saf_keys = 0;
 	scan.scan_line = 0;
+	/* Clear Scanner State if not release ctontrol key before enter M.S */
+	Scanner_State = 0;
+	Scanner_State_NUM_LOCK = Led_Data_NUM;
 }
 
 /**
