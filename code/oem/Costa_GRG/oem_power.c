@@ -677,16 +677,16 @@ UINT8 PF_LANPOWER_OFF(void)
 	case SYSTEM_S0_S5:
 		WLAN_POWER_OFF();
 
-		if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+		if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
 		{
-			if (IS_MASK_SET(u8SYS_MISC4, sku_6u))
+			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 			{
-				if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
-				{
-					LAN_POWER_OFF();
-				}
+				LAN_POWER_OFF();
 			}
-			else
+		}
+		else
+		{
+			if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
 			{
 				LAN_POWER_OFF();
 			}
