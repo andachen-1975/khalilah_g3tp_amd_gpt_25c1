@@ -579,7 +579,7 @@ const UINT8 DPL2_ARL_15WCPU_BAT_68W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	40,  35,  30,  25,  20,  15,  10,
+	23,  20,  18,  16,  14,  12,  10,
 };
 const UINT8 DPL4_ARL_15WCPU_BAT_68W_DC_TABLE[] =
 {
@@ -601,7 +601,7 @@ const UINT8 DPL2_ARL_15WCPU_BAT_41W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	30,  28,  25,  21,  18,  15,  10,
+	23,  20,  18,  16,  14,  12,  10,
 };
 const UINT8 DPL4_ARL_15WCPU_BAT_41W_DC_TABLE[] =
 {
