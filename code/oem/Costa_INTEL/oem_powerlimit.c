@@ -621,7 +621,7 @@ const UINT8 DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	45,  40,  35,  30,  25,  20,  10,
+	50,  40,  35,  30,  25,  20,  10,
 };
 const UINT8 DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
 {
@@ -672,7 +672,7 @@ const UINT8 DPL2_ARL_45WCPU_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	45,  40,  35,  30,  25,  20,  10,
+	40,  35,  30,  25,  20,  15,  10,
 };
 const UINT8 DPL4_ARL_45WCPU_DC_TABLE[] =
 {
