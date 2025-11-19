@@ -257,15 +257,15 @@ const thermal ThermalTable1_ARL_15W_16Inch[] =
 const thermal ThermalTable1_ARL_15W_17Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,   0,   0,  41,   0,  23,  00  }, // Level 0
-	{   0,  99,   0,   0,  43,  38,  25,  00  }, // Level 1
-	{   0,  99,   0,   0,  45,  40,  27,  00  }, // Level 2
-	{  	0,  99,   0,   0,  47,  42,  30,  00  }, // Level 3
-	{  66,  51,   0,   0,  50,  44,  33,  00  }, // Level 4
-	{  71,  61,   0,   0,  53,  47,  36,  00  }, // Level 5
-	{  80,  66,   0,   0,  60,  50,  40,  00  }, // Level 6
-	{ 127,  74,   0,   0, 127,  57,  43,  00  }, // Level 7
-	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 8
+	{   0,  99,   0,   0,  44,   0,  23,  00  }, // Level 0
+	{   0,  99,   0,   0,  46,  42,  23,  00  }, // Level 1
+	{   0,  99,   0,   0,  47,  44,  25,  00  }, // Level 2
+	{  	0,  99,   0,   0,  50,  45,  27,  00  }, // Level 3
+	{   0,  99,   0,   0,  53,  48,  30,  00  }, // Level 4
+	{  65,  59,   0,   0,  54,  51,  33,  00  }, // Level 5
+	{  67,  62,   0,   0,  57,  52,  36,  00  }, // Level 6
+	{  90,  65,   0,   0,  71,  55,  40,  00  }, // Level 7
+	{ 127,  85,   0,   0, 127,  69,  43,  00  }, // Level 8
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 9
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 10
 	{   0,   0,   0,   0,   0,   0,  00,  00  }, // Level 11
@@ -1823,22 +1823,22 @@ void InitThermalTable1(void)
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_PTL_15W_17Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
-			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_PTL_15W_17Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_ARL_15W_17Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_ARL_15W_17Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
-			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_PTL_15W_17Inch;
-			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_17Inch;
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_ARL_15W_17Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_ARL_15W_17Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4_PTL_15W_17Inch;
-			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_PTL_15W_17Inch;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_ARL_15W_17Inch;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_ARL_15W_17Inch;
 			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
-			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_PTL_15W_17Inch;
-			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_17Inch;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_17Inch;
-			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_17Inch;
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_ARL_15W_17Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_ARL_15W_17Inch;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_ARL_15W_17Inch;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_ARL_15W_17Inch;
 			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_ARL_15W;
 			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_ARL_15W;
 			u8FanLockTripTemp =	Fanlock_S4_Temp_ARL_15W;
@@ -1906,22 +1906,22 @@ void InitThermalTable1(void)
 		else
 		{
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_PTL_15W_16Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
-			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_PTL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_ARL_15W_16Inch;	/* set Fan 1 Max RPM = 43 * 100 = 4300 */
+			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_ARL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
 			*/
-			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_PTL_15W_16Inch;
-			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_PTL_15W_16Inch;
+			u8T_FAN_OVERRIDE_ON_TEMP = T_FAN_OVERRIDE_ON_TEMP_ARL_15W_16Inch;
+			u8T_FAN_OVERRIDE_OFF_TEMP = T_FAN_OVERRIDE_OFF_TEMP_ARL_15W_16Inch;
 			u8Thm_Dx_Threshold_H = 0;
 			u8Thm_Dx_Threshold_L = 0;
-			u8Local_Hot_Temp = TLOCAL_HOT_S4_PTL_15W_16Inch;
-			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_PTL_15W_16Inch;
+			u8Local_Hot_Temp = TLOCAL_HOT_S4_ARL_15W_16Inch;
+			u8Thmister_Hot_Time = TIME_LOCAL_HOT_S4_ARL_15W_16Inch;
 			/* If set to 0, it's mean disable LID close Prochot/disable LID close shutdown (without HDMI) */
-			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_PTL_15W_16Inch;
-			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_PTL_15W_16Inch;
-			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_PTL_15W_16Inch;
-			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_PTL_15W_16Inch;
+			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON_ARL_15W_16Inch;
+			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF_ARL_15W_16Inch;
+			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN_ARL_15W_16Inch;
+			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN_ARL_15W_16Inch;
 			u8Thm_Lid_S4_Temp =	TLOCAL_LID_CLOSE_S4_ARL_15W;
 			u16Thm_Lid_S4_Time = TIME_LOCAL_S4_ARL_15W;
 			u8FanLockTripTemp =	Fanlock_S4_Temp_ARL_15W;

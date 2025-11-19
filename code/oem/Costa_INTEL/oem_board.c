@@ -249,8 +249,8 @@ UINT16 SetupHwVcLimit(void)
 	case ARL_U_15W_RTK_UMA:
 		if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 		{
-			/* define 85C to assert alarm (3% thermistor) */
-			u16hw_vc_limit = 0x013C;
+			/* define 81C to assert alarm (3% thermistor) */
+			u16hw_vc_limit = 0x015F;
 		}
 		else
 		{
