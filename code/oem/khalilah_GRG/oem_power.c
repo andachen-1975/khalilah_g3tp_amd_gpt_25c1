@@ -644,22 +644,29 @@ UINT8 PF_USB_ON(void)
  */
 UINT8 PF_LANPOWER_OFF(void)
 {
-	if (IS_MASK_SET(u8EC_PSW, ec_lan_wake))
+	switch (u8System_Pwr_State)
 	{
-		// Don't turn off lan power for wake on lan
-	}
-	else
-	{
-#if (PLATFORM_ID == AMD_PLATFORM)
+#ifndef AMD_MODERN_STANDBY_S3
 
-		if (u8System_Pwr_State == SYSTEM_S0_S5)
-#endif
+	case SYSTEM_S0_S3:
+		if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
 		{
-			/* for Non-vPro mode */
 			LAN_POWER_OFF();
-			/* keep wlan_pw state in AMD modern standby */
 			WLAN_POWER_OFF();
 		}
+
+		break;
+#endif
+
+	case SYSTEM_S0_S5:
+		WLAN_POWER_OFF();
+
+		if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+		{
+			LAN_POWER_OFF();
+		}
+
+		break;
 	}
 
 	return 0x01;
@@ -825,6 +832,13 @@ UINT8 PF_MAINON_OFF_S3(void)
  */
 UINT8 PF_MAINON_OFF(void)
 {
+	WLAN_RST_ON();
+
+	if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+	{
+		LAN_RST_ON();
+	}
+
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD EDS power group S3/S0 turn off at the same time */
 	VRON_OFF();
@@ -1539,7 +1553,9 @@ const sPowerSEQ  asPowerSEQS0S3[]=
 	{ PF_DNBSWON_OFF, 	    	0,		0,  },
 	//	{ PF_Disable_HSPI,      	0,      0,  },
 	{ PF_VOLMUTE_ON,       		0,	    0,  },
-	{ PF_LANPOWER_OFF,			0,		0,	},
+#ifndef  AMD_MODERN_STANDBY_S3
+	{ PF_LANPOWER_OFF,          0,      0,  },
+#endif
 	{ PF_USB_OFF,				0,		0,	},
 	//	{ PF_USB_TypeC_S3_OFF,  0,      0,  },
 	{ PF_MainOffGPIO,           0,      0,  },
