@@ -1247,6 +1247,8 @@ void Keyboard_Backlit(UINT8 event)
 					break;
 				}
 
+
+
 				/* Only for OGH get KB Brightness status */
 				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 				{
@@ -1329,7 +1331,7 @@ void Keyboard_Backlit(UINT8 event)
 #if (HP_25C2_RGB_KB_OOBE_ANIMATION)
 			u8LEDSpecialModeForce = FALSE;
 #endif
-#if 1
+#if 0
 
 			/* Change Backlit status!!
 			   25C1: OFF -> 50% -> 100% */
@@ -1729,7 +1731,6 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 
 	if (event == MAKE_EVENT)
 	{
-
 		if (IS_MASK_SET(u8SYS_MISC1, action_key_en))
 		{
 			CLEAR_MASK(u8SYS_MISC1, action_key_en);
