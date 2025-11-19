@@ -40,6 +40,10 @@
 #include "oem_irq.h"
 #include "oem_lcd.h"
 #include "oem_led.h"
+#if (HP_OMEN_KB_BL_ANIMATION)
+	#include "oem_omen_led.h"
+	#include "oem_led_ctrl.h"
+#endif
 #include "oem_lpc.h"
 #include "oem_mailbox.h"
 #include "oem_main.h"

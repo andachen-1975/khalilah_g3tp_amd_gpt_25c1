@@ -452,8 +452,12 @@ void KBLedDrvManagerT100ms(void)
 		}
 		else if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
+#if (HP_OMEN_KB_BL_ANIMATION)
+			Service_Led_Main_Func();
+#else
 			NCT7362_OGH_Led_Task_Reload();
 			NCT7362_OGH_Led_Task_4ZoneKBLighting();
+#endif
 		}
 
 		break;

@@ -395,6 +395,14 @@ void DelayTask10ms(void)
  */
 void Hook_Timer10msEventB(void)		// [CHECKED]
 {
+#if (HP_OMEN_KB_BL_ANIMATION)
+
+	if (SystemIsS0)
+	{
+		KBLedDrvManagerT100ms();
+	}
+
+#endif
 #if (HP_4ZONE_PWRON_ANIMATION)
 	FourZoneLed_SpecialCtrlT10ms();
 #endif
@@ -540,7 +548,7 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 #ifdef AMD_GPU_POWER_CONTROL
 		GPU_Power_Control();
 #endif
-#if (LIGHTING_CONTROL)
+#if ((!HP_OMEN_KB_BL_ANIMATION) && (LIGHTING_CONTROL))	//(LIGHTING_CONTROL)
 		KBLedDrvManagerT100ms();
 #endif
 	}
