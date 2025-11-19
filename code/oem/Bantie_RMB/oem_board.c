@@ -17,7 +17,7 @@
 #if (CONFIG_RICHTEK_RT3676)
 const struct board_pmic_fw_info_struct board_pmic_info[1]=
 {
-	{0,"OPEP_RMB"},
+	{0,"0PEP_RMB"},
 };
 #endif
 
@@ -110,11 +110,11 @@ void init_get_board_hwid(void)
  */
 UINT16 SetupHwVcLimit(void)
 {
-	UINT16 hw_shutdown_temp = 0x0156;	/* Thermal Table 1 percent of 82'c */
+	UINT16 hw_shutdown_temp = 0x019B;	/* Thermal Table 1 percent of 82'c */
 
 	if (IS_MASK_SET(u8SYS_MISC4, ace_17))
 	{
-		hw_shutdown_temp = 0x0168;	/* Thermal Table 1 percent of 80'c */
+		hw_shutdown_temp = 0x019B;	/* Thermal Table 1 percent of 82'c */
 	}
 
 	return hw_shutdown_temp;
@@ -247,7 +247,7 @@ void HookPlatformOCPLimit(void)
 #if (CONFIG_RICHTEK_RT3676)
 UINT8 get_board_select_index(void)
 {
-	u16RT_CRC_Value = 0x01C6;
+	u16RT_CRC_Value = 0x011F;
 	return 0;
 }
 

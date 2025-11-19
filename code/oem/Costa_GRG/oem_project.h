@@ -29,7 +29,7 @@
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_HPT	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -739,7 +739,7 @@
 #define EC_THERMISTOR_SUPPORT       	TRUE  	//
 #define THERMISTOR1_SUPPORT				TRUE	/* True : Get TM6 temperature */
 #define THERMISTOR2_SUPPORT				TRUE	/* True : Get TM5 temperature */
-#define THERMISTOR3_SUPPORT				TRUE	/* True : Get TM4 temperature */
+#define THERMISTOR3_SUPPORT				FALSE	/* True : Get TM4 temperature */
 #if (THERMISTOR3_SUPPORT)
 	#define AMD_STT_V20_TM4					/* Define : Enable TM4 to STT temperature */
 #endif

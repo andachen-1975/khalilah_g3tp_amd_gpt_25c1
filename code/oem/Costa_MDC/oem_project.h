@@ -739,7 +739,7 @@
 #define EC_THERMISTOR_SUPPORT       	TRUE  	//
 #define THERMISTOR1_SUPPORT				TRUE	/* True : Get TM6 temperature */
 #define THERMISTOR2_SUPPORT				TRUE	/* True : Get TM5 temperature */
-#define THERMISTOR3_SUPPORT				TRUE	/* True : Get TM4 temperature */
+#define THERMISTOR3_SUPPORT				FALSE	/* True : Get TM4 temperature */
 #if (THERMISTOR3_SUPPORT)
 	#define AMD_STT_V20_TM4					/* Define : Enable TM4 to STT temperature */
 #endif
