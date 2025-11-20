@@ -59,7 +59,7 @@
  * HW_VC CHx
  */
 #ifdef SUP_HW_VC_CH
-	#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+	#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) ||(PROJECT_PLATFORM == Agusta_PTL_UMA))
 		/* Set ADC6 */
 		#define Prj_HW_VC_Chx		6
 	#else // (PROJECT_PLATFORM == ENVY_PTL_UMA)
