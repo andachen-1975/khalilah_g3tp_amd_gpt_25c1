@@ -831,6 +831,56 @@ UINT8 PF_Read_HWPG(void)
 	}
 }
 
+UINT8 ANX7212_WRITE_REG(void)
+{
+	UINT8 u8Temp, u8Result = FALSE;
+	u8Temp = 0xC4;
+
+	if (bRWSMBus(SMbusCh2, SMbusWB, 0x7C, 0x9F, &u8Temp, 0))
+	{
+		DelayXms(1);
+		u8Temp = 0x18;
+
+		if (bRWSMBus(SMbusCh2, SMbusWB, 0x7C, 0xA1, &u8Temp, 0))
+		{
+			DelayXms(1);
+
+			if (bRWSMBus(SMbusCh2, SMbusRB, 0x7C, 0x9F, &u8Temp, 0))
+			{
+				if (0xC4 == u8Temp)
+				{
+					DelayXms(1);
+
+					if (bRWSMBus(SMbusCh2, SMbusRB, 0x7C, 0xA1, &u8Temp, 0))
+					{
+						if (0x18 == u8Temp)
+						{
+							u8Result = TRUE;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if (u8Result)
+	{
+		/* ANX7212 write patch OK */
+		RamDebug(0x72);
+		RamDebug(0x12);
+	}
+	else
+	{
+		DelayXms(5);
+		/* I2C bus fail or Not Analogix eDP mux */
+		RamDebug(0x84);
+		RamDebug(0x61);
+	}
+
+	return 1;
+}
+
+
 /**
  * @brief Turns on the ECPWROK signal.
  *
@@ -1438,8 +1488,14 @@ const sPowerSEQ  asPowerSEQS5S0[]=
 #if (TYPEC_PD_SUPPORT && (TYPEC_PD_TYPE & IFX_PD))
 	{ PD_InfoPowerState_S0,     0,      0,  },
 #endif
+#ifdef ANX7212_SI_PATCH_WA
+	{ PF_Read_HWPG,             20,     1,  },
+	{ ANX7212_WRITE_REG, 		0,		1,	},
+	{ PF_VRON_ON,				135,	0,	},		// orignal
+#else
 	{ PF_Read_HWPG,             10,     1,  },
 	{ PF_VRON_ON,               150,    0,  },      // orignal
+#endif
 	{ PF_PECI_Enable,           10,     0,  },
 	{ ReadThmSensorID,          0,      0,  },
 	{ InitThmSensor1,           0,      1,  },
