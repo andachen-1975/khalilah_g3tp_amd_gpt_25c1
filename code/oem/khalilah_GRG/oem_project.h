@@ -82,6 +82,7 @@
 #define SUPPORT_FAN_CLEAN					/* Define : Support HP Fan Cleaning function */
 
 #define CONFIG_ESPI_INTERFACE
+#define ANX7212_SI_PATCH_WA
 
 /****************************************************************************
  *
