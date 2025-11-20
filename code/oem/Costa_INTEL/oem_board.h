@@ -270,7 +270,7 @@ typedef enum
 #define TLOCAL_LID_CLOSE_S4_TWL_15W_17Inch			72
 #define TIME_LOCAL_S4_TWL_15W_17Inch				10
 
-#define TLOCAL_LID_CLOSE_S4_ARL_15W					72
+#define TLOCAL_LID_CLOSE_S4_ARL_15W					76
 #define TIME_LOCAL_S4_ARL_15W						10
 
 #define TLOCAL_LID_CLOSE_S4_ARL_45W					75
@@ -338,7 +338,7 @@ typedef enum
 #define	Fanlock_S4_Temp_TWL_15W_17Inch		54
 #define	Fanlock_S4_Time_TWL_15W_17Inch		180
 
-#define	Fanlock_S4_Temp_ARL_15W				46
+#define	Fanlock_S4_Temp_ARL_15W				44
 #define	Fanlock_S4_Time_ARL_15W				180
 #define	Fanlock_S4_Temp_ARL_45W				47
 #define	Fanlock_S4_Time_ARL_45W				180
