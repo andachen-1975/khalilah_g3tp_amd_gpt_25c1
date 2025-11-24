@@ -1741,11 +1741,14 @@ void LID_Open(void)
 	LID_CONTROL_Open();
 #endif
 	u8Check_Resume_Ren3 = 0;
+#ifdef SUP_KB_LED_PWR
 
 	if (u8HOST_CS_FLAG)
 	{
 		SET_MASK(u8KBLed_Event, CS_Leave_LED);
 	}
+
+#endif
 
 	if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode)&&(SystemIsS0)&&(!u8HOST_CS_FLAG))
 	{
