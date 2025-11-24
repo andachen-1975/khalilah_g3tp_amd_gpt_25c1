@@ -2138,7 +2138,10 @@ typedef struct _Shutdown_Code
 #define u8Fan2_Max_Speed          	ECMEM_U8(OEMRAM5+0xCE)
 #define u8APU_Z_State				ECMEM_U8(OEMRAM5+0xCF)
 
-/* ### 0x05D0 ~ 0x05DF ###
+#define u8T_FAN_OVERRIDE_ON_TEMP_Lidon	ECMEM_U8(OEMRAM5+0xD0)
+#define u8T_FAN_OVERRIDE_OFF_TEMP_Lidon	ECMEM_U8(OEMRAM5+0xD1)
+
+/* ### 0x05D2 ~ 0x05DF ###
  * G-sensor Control Variables
  */
 #ifdef HP_GSENSOR
