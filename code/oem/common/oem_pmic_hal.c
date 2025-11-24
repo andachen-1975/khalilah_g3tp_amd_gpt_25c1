@@ -33,6 +33,9 @@ void pmic_device_check(void)
 #if (PMIC_FW_UPDATE_AOS)
 	pmic_type = pmic_aos;
 #endif
+#if (PMIC_FW_UPDATE_AOZ)
+	pmic_type = pmic_aoz;
+#endif
 	u8_PMIC_Device_Type = pmic_type;
 }
 
@@ -79,6 +82,13 @@ void pmic_fw_update_check(void)
 	}
 
 #endif
+#if (PMIC_FW_UPDATE_AOZ)
+
+	if (u8_PMIC_Device_Type == pmic_aoz)
+	{
+	}
+
+#endif
 }
 
 void pmic_handler(void)		// NEED TO CHECK
@@ -120,6 +130,13 @@ void pmic_handler(void)		// NEED TO CHECK
 #if (PMIC_FW_UPDATE_AOS)
 
 	if (u8_PMIC_Device_Type == pmic_aos)
+	{
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_AOZ)
+
+	if (u8_PMIC_Device_Type == pmic_aoz)
 	{
 	}
 
@@ -173,6 +190,14 @@ void pmic_Init_to_s0(void)
 	}
 
 #endif
+#if (PMIC_FW_UPDATE_AOZ)
+
+	if (u8_PMIC_Device_Type == pmic_aoz)
+	{
+		AOZ_Sx_to_S0_init();
+	}
+
+#endif
 }
 
 void pmic_Init_to_sX(void)
@@ -208,6 +233,13 @@ void pmic_Init_to_sX(void)
 #if (PMIC_FW_UPDATE_AOS)
 
 	if (u8_PMIC_Device_Type == pmic_aos)
+	{
+	}
+
+#endif
+#if (PMIC_FW_UPDATE_AOZ)
+
+	if (u8_PMIC_Device_Type == pmic_aoz)
 	{
 	}
 

@@ -4846,6 +4846,28 @@ typedef struct _MSG_INFO
 	#define AOS_CPU_Force_Update			BIT0
 	#define u8AOS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
 	/* Free 0x1E14 ~ 0x1E2F */
+#elif (PMIC_FW_UPDATE_AOZ)
+	#define u8AOZVcore_Device_ID_CHIP		ECMEM_U8(OEMRAM1E+0x00)
+	#define u8AOZVcore_Project_ID_CHIP		ECMEM_U8(OEMRAM1E+0x01)
+	#define u8AOZVcore_FW_Rev_ID_CHIP		ECMEM_U8(OEMRAM1E+0x02)
+	#define u8AOZVcore_Revision_ID_CHIP		ECMEM_U8(OEMRAM1E+0x03)
+	#define u8AOZVcore_Project_ID_TBL		ECMEM_U8(OEMRAM1E+0x04)
+	#define u8AOZVcore_Revision_ID_TBL		ECMEM_U8(OEMRAM1E+0x05)
+	#define u8AOZVcore_Device_ID_TBL		ECMEM_U8(OEMRAM1E+0x06)
+	#define u8AOZVcore_Device_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x07)
+	#define u8AOZVcore_Project_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x08)
+	#define u8AOZVcore_FW_Rev_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x09)
+	/* Free 0x1E0A ~ 0x1E0F */
+
+	#define u8AOZVcore_CRC_Cnt				ECMEM_U8(OEMRAM1E+0x0E)
+	#define u8AOZVcore_Rewrit_Cnt			ECMEM_U8(OEMRAM1E+0x0F)
+
+	#define u8AOZ_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x10)
+	#define u8AOZ_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x11)
+	#define u8AOZ_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x12)
+	#define AOZ_CPU_Force_Update			BIT0
+	#define u8AOZ_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
+	/* Free 0x1E14 ~ 0x1E2F */
 #endif
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
 #define u8_PMIC_Device_Status			ECMEM_U8(OEMRAM1E+0x31)

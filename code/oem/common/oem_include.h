@@ -94,6 +94,7 @@
 #include "OEM_APML.H"
 #include "OEM_PMIC_HAL.H"
 #include "oem_pmic_aos.h"
+#include "oem_pmic_aoz71138.h"
 #include "oem_pmic_mps_CPU.h"
 #include "oem_pmic_mps_GPU.h"
 #include "oem_pmic_richtek.h"

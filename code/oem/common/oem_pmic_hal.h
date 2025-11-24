@@ -21,6 +21,7 @@ enum pmic_enum
 	pmic_upi,
 	pmic_aos,
 	pmic_ricktek,
+	pmic_aoz,
 	pmic_unknow,
 
 };

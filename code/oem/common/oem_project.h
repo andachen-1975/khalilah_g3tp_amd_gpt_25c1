@@ -779,11 +779,13 @@
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOZ				FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS		 		FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOZ				FALSE
 #endif
 
 //-----------------------------------------------------------------------------

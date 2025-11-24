@@ -25,8 +25,8 @@
 
 //#define PROJECT_PLATFORM			OB3_PTL
 //#define PROJECT_PLATFORM			OB3_RPL
-#define PROJECT_PLATFORM			OB3_TWL
-//#define PROJECT_PLATFORM			OB3_ARL
+//#define PROJECT_PLATFORM			OB3_TWL
+#define PROJECT_PLATFORM			OB3_ARL
 //#define PROJECT_PLATFORM			OB3_WCL
 
 #define AMD_PLATFORM        		0
@@ -810,7 +810,7 @@
 
  ****************************************************************************/
 
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define PMIC_FW_UPDATE					TRUE
 #else
 	#define PMIC_FW_UPDATE					FALSE
@@ -821,13 +821,23 @@
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#define PMIC_FW_UPDATE_AOS				TRUE
+	#if (PROJECT_PLATFORM == OB3_PTL)
+		#define PMIC_FW_UPDATE_AOS				TRUE
+	#else
+		#define PMIC_FW_UPDATE_AOS				FALSE
+	#endif
+	#if (PROJECT_PLATFORM == OB3_ARL)
+		#define PMIC_FW_UPDATE_AOZ				TRUE
+	#else
+		#define PMIC_FW_UPDATE_AOZ				FALSE
+	#endif
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU			FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU			FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOZ				FALSE
 #endif
 
 //-----------------------------------------------------------------------------
