@@ -4857,7 +4857,8 @@ typedef struct _MSG_INFO
 	#define u8AOZVcore_Device_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x07)
 	#define u8AOZVcore_Project_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x08)
 	#define u8AOZVcore_FW_Rev_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x09)
-	/* Free 0x1E0A ~ 0x1E0F */
+	#define u8AOZVcore_New_Address_TBL		ECMEM_U8(OEMRAM1E+0x0A)
+	/* Free 0x1E0B ~ 0x1E0F */
 
 	#define u8AOZVcore_CRC_Cnt				ECMEM_U8(OEMRAM1E+0x0E)
 	#define u8AOZVcore_Rewrit_Cnt			ECMEM_U8(OEMRAM1E+0x0F)
