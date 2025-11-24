@@ -1660,7 +1660,13 @@ void Touchpad_OnOff(UINT8 event)
 			u8WMI_HOTKEY = WMI_TP_Dis_event;
 			ECQEvent(Q_BEZEL, SCIMODE_NORMAL);
 			TP_DISABLE_ON();
-			TP_LED_ON();
+#ifdef HP_CONNECTEDSTANDBY
+
+			if (IS_MASK_SET(u8HP_WMI0, sys_screen_on) && IS_MASK_SET(u8SYS_MISC1, acpi_os))
+#endif
+			{
+				TP_LED_ON();
+			}
 		}
 	}
 }
