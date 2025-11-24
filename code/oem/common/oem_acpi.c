@@ -2442,7 +2442,6 @@ void Hook_AA_MsUuidF34(void)
 #ifdef HP_CONNECTEDSTANDBY
 		u16PanelOff_LEDOff_Time = 200;
 		/* MSFT MS UUID function #3 - Display Off */
-
 #endif
 	}
 }

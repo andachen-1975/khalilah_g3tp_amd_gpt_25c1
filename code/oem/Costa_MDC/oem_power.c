@@ -4857,6 +4857,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
 			{
 				u16FanLock_Cnt++;
+
 				if (u16FanLock_Cnt >= u16FanLock_Time)
 				{
 					u8CPU_TEMP = u8CPU_TjMax;
