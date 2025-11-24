@@ -1329,7 +1329,7 @@ void Keyboard_Backlit(UINT8 event)
 #if (HP_25C2_RGB_KB_OOBE_ANIMATION)
 			u8LEDSpecialModeForce = FALSE;
 #endif
-#if 1
+#if 0
 
 			/* Change Backlit status!!
 			   25C1: OFF -> 50% -> 100% */

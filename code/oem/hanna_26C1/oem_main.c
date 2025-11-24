@@ -521,6 +521,9 @@ void Hook_Timer100msEventA(void)	// [CHECKED]
 #if ((TYPEC_PD_SUPPORT) && (I2C_TRANSFER_TUNNEL_SUPPORT))
 	PDFWupdateReset();
 #endif
+#ifdef SUP_Reload_PLx_Delay_AC
+	Reload_PLx_Delay_AC();
+#endif
 #if (TYPEC_PD_SUPPORT)
 	oem_pd_100ms_A();
 #endif
@@ -972,7 +975,8 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 				&& IS_MASK_CLEAR(u8RTM_EVENT, gpu_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, bat_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)
-				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4))
+				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, fan_lock_hot_to_s4))
 		{
 			CPUTemperatureAverage(u8CPU_RTL_TEMP);
 		}

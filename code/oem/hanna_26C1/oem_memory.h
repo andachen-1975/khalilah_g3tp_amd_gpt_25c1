@@ -552,8 +552,7 @@ typedef struct _IVT_DBG
 #define u8BIOS_Menu_HotKey			ECMEM_U8(OEMRAM2+0x69)
 #define	u8CrisisKey_Status_Step		ECMEM_U8(OEMRAM2+0x6A)
 #define	u8KB_S3_On_Time				ECMEM_U8(OEMRAM2+0x6B)
-#define	u8KB_Wake_entry				ECMEM_U8(OEMRAM2+0x6C)
-/* Free 0x026D ~ 0x026F */
+/* Free 0x026C ~ 0x026F */
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM2+0x70)
 #define u8TPD_Mode              	ECMEM_U8(OEMRAM2+0x71)
@@ -901,6 +900,7 @@ typedef struct _ACPI_EC_SMBUS
 #define gpu_hot_to_s4               BIT3    /* 1: GPU for S4 */
 #define cpu_hot_to_s4               BIT4    /* 1: CPU for S4 */
 #define gpu_hot_to_d_state          BIT5    /* 1: GPU too hot t0 throttling */
+#define fan_lock_hot_to_s4          BIT6    /* 1: Fan lock to S4 */
 #define stop_smbus                 	BIT7    /* 1:Stop read SM-bus */
 
 #define u8SYS_MODEL			        ECMEM_U8(ECRAM+0x45)	/* machine model ID */
@@ -1762,7 +1762,12 @@ typedef struct _SYS_AVG_W
 #define SysOVPTYP3      			BIT3	/* 1: thermistor1 over temperature (LID close) */
 #define SysVeryHot1     			BIT5	/* 1: Set CPU LFM */
 #define SysVeryHot2     			BIT6	/* 1: Platform enter S4, 90D? */
-/* Free 0x04B5 ~ 0x04B7 */
+#ifdef SUP_Low_Power_OCP
+	#define	BatOCPStep				ECMEM_U8(OEMRAM4+0xB5)
+	#define AcBatOCPStep			BIT0	// RSOC > 30%
+#endif
+
+/* Free 0x04B6 ~ 0x04B7 */
 
 /* ### 0x04B8 ~ 0x04BF ###
  * Thermal Control Variable
@@ -2434,6 +2439,13 @@ typedef struct _SYS_AVG_I
 #ifdef PLATFORM_OCP_SUPPORT
 	#define PState_BatChange		0xB0
 #endif
+#ifdef SUP_Reload_PLx_Delay_AC
+	#define PState_ACIn_Delay		0xB0
+#endif
+#ifdef SUP_Low_Power_OCP
+	#define PState_ACDC_30			0xB1
+	#define PState_ACDC_40			0xB2
+#endif
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 /* Free 0x082B ~ 0x082F */
@@ -2657,7 +2669,9 @@ typedef struct _PD_Data
 #define u8Led4ZoneTestGreen			ECMEM_U8(OEMRAM8+0xF3)
 #define u8Led4ZoneTestBlue			ECMEM_U8(OEMRAM8+0xF4)
 /* Free 0x08F5 ~ 0x08FA  */
-
+#ifdef SUP_Reload_PLx_Delay_AC
+	#define DPLx_AC_Delay_Cnt		ECMEM_U8(OEMRAM8+0xF5)
+#endif
 /* Keep ECRAM 0x08FB~0x8FF for Keyboard backlight test of F2 diagnostic */
 #define u8KBLed_Timer           	ECMEM_U8(OEMRAM8+0xFB)
 #define u8KBLed_Event               ECMEM_U8(OEMRAM8+0xFC)
