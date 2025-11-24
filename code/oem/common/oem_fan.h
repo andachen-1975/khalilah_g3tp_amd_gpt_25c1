@@ -177,6 +177,7 @@ extern void IRSensorWorkaround(void);
 
 #ifdef SUPPORT_FAN_CLEAN
 	extern void FanReverseCheck(void);
+	extern void AutoFanClean(void);
 #endif
 
 /*

@@ -1249,6 +1249,9 @@ void Hook_Timer1MinEvent(void)		// [CHECKED]
 {
 	/* for factory use */
 	MCPP_WDT();
+#ifdef SUPPORT_FAN_CLEAN
+	AutoFanClean();
+#endif
 }
 
 /*
