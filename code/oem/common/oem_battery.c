@@ -2473,7 +2473,7 @@ const sbatFirstData  BAT1_InCsInfo[ ] =
  */
 void ReadBatInCs(void)
 {
-	if (IS_MASK_CLEAR(u8BAT1_STATUS,bat_in))
+	if (IS_MASK_CLEAR(u8BAT1_STATUS, bat_in))
 	{
 		return;
 	}
@@ -2484,10 +2484,32 @@ void ReadBatInCs(void)
 		{
 			if (++u16BAT1_Fail_Count>=T_BAT_FAIL_LIMIT)
 			{
-				/* Shutdown */
+				//Shutdown
 				u8HOST_CS_FLAG = 0;
 				ExternalTimerIRQ = 0;
 				Oem_DoTriggerS0S5(SC_CS_BatFail, TurnOffRVCC);
+			}
+		}
+		else
+		{
+			if (BAT1_InCsInfo[u8CS_BAT1_Info_Step].Cmd == C_RMCAP)
+			{
+				if (IS_MASK_SET(u8BAT1_STA_L, sta_fully_charge))
+				{
+					u8BAT1_RMCAP_L = (UINT8)u16BAT1_FCC;
+					u8BAT1_RMCAP_H = (UINT8)(u16BAT1_FCC >> 8);
+				}
+				else
+				{
+					u8BAT1_RMCAP_L = (UINT8)u16BAT1_RmCap;
+					u8BAT1_RMCAP_H = (UINT8)(u16BAT1_RmCap >> 8);
+				}
+			}
+
+			if (BAT1_InCsInfo[u8CS_BAT1_Info_Step].Cmd == C_RSOC)
+			{
+				u8BAT1_RSOC=u8BAT1_RSOC_L;
+				u8BAT1_HP_RSOC_L=u8BAT1_RSOC_L;
 			}
 		}
 

@@ -136,7 +136,7 @@ const UINT8 DPL1_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	20,  22,  19,  16,  13,  10,  10,
+	25,  22,  19,  16,  13,  10,  10,
 };
 const UINT8 DPL2_RPL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 {
@@ -579,7 +579,7 @@ const UINT8 DPL2_ARL_15WCPU_BAT_68W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	40,  35,  30,  25,  20,  15,  10,
+	23,  20,  18,  16,  14,  12,  10,
 };
 const UINT8 DPL4_ARL_15WCPU_BAT_68W_DC_TABLE[] =
 {
@@ -601,7 +601,7 @@ const UINT8 DPL2_ARL_15WCPU_BAT_41W_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	30,  28,  25,  21,  18,  15,  10,
+	23,  20,  18,  16,  14,  12,  10,
 };
 const UINT8 DPL4_ARL_15WCPU_BAT_41W_DC_TABLE[] =
 {
@@ -621,7 +621,7 @@ const UINT8 DPL1_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	45,  40,  35,  30,  25,  20,  10,
+	50,  40,  35,  30,  25,  20,  10,
 };
 const UINT8 DPL2_ARL_45WCPU_Hybrid_ON_AC_TABLE[] =
 {
@@ -672,7 +672,7 @@ const UINT8 DPL2_ARL_45WCPU_DC_TABLE[] =
 	/*
 	00	 01   02   03	04	 05   06
 	*/
-	45,  40,  35,  30,  25,  20,  10,
+	40,  35,  30,  25,  20,  15,  10,
 };
 const UINT8 DPL4_ARL_45WCPU_DC_TABLE[] =
 {
@@ -1899,8 +1899,8 @@ void PECI_Dynamic_Set(void)
 	case PTL_H_15W_RTK_UMA:
 		u16PL1_HiLimit_Watt = (25*8);
 		u16PL1_LoLimit_Watt = (15*8);
-		u8Thermistor_Temp_HiLimit = 55;
-		u8Thermistor_Temp_LoLimit = 50;
+		u8Thermistor_Temp_HiLimit = 72;
+		u8Thermistor_Temp_LoLimit = 53;
 		break;
 
 	case ARL_U_15W_TI_UMA:
