@@ -16,6 +16,19 @@
  */
 #include "..\include.h"
 #include "oem_include.h"
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_KBMCU				FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_KBMCU)
+	#define KBMCU_RamDebug(x)	RamDebug(x)
+#else
+	#define KBMCU_RamDebug(x)	{}
+#endif
 
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 void MCUKeyboard_FSM_handler(void)
@@ -160,10 +173,13 @@ void MCUKeyboard_FSM_handler(void)
 				break;
 			}
 
-			RamDebug(0x99);
-			RamDebug(KBRD_DATA[0]);
-			RamDebug(u8MCUKB_Status);
+			KBMCU_RamDebug(0x99);
+			KBMCU_RamDebug(KBRD_DATA[0]);
+			KBMCU_RamDebug(u8MCUKB_Status);
 			u8MCUKB_FSM = MCUKB_FSM_Idle;
+			/* Clear Keyboard Backlight Timeout */
+			u8KBLed_Timer = 0;						/* Recovery status after timeout */
+			CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 		}
 
 		break;
