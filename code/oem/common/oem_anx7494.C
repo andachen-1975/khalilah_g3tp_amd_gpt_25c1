@@ -25,7 +25,7 @@
 #include "oem_anx7494.h"
 #include "oem_anx7494_reg.h"
 
-#define MPS_RamDebug(x)			RamDebug(x)
+#define MPS_RamDebug(x)			//RamDebug(x)
 
 #ifdef HDMI_Retimer_FW_UPDATE
 

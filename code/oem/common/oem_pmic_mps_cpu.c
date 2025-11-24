@@ -56,7 +56,7 @@ UINT8 Get_MPS_CPU_Table_Index(void)
 	return index;
 }
 
-UINT16 Get_MPS_CPU_CMD_Index(UINT8 Cmd)
+UINT16 Get_MPS_CPU_CMD_Index(UINT8 PageCnt, UINT8 Cmd)
 {
 	MP2900_update *Update_Table;
 	UINT16 i, u16Table_Size;
@@ -69,7 +69,14 @@ UINT16 Get_MPS_CPU_CMD_Index(UINT8 Cmd)
 	{
 		if (Update_Table[i].Reg == Cmd)
 		{
-			return i;
+			if (PageCnt == 0)
+			{
+				return i;
+			}
+			else
+			{
+				PageCnt--;
+			}
 		}
 	}
 
@@ -254,15 +261,16 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)		// FAULT TEST OK
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF0);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_0;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
 				}
 				else
 				{
-					u8ID1_Index = Get_MPS_CPU_CMD_Index(MPS_VENDOR_ID);
-					u8ID2_Index = Get_MPS_CPU_CMD_Index(MPS_CONFIG_ID);
-					u8ID3_Index = Get_MPS_CPU_CMD_Index(MPS_VERSION_ID);
+					u8ID1_Index = Get_MPS_CPU_CMD_Index(MPS_PAGE0, MPS_VENDOR_ID);
+					u8ID2_Index = Get_MPS_CPU_CMD_Index(MPS_PAGE0, MPS_CONFIG_ID);
+					u8ID3_Index = Get_MPS_CPU_CMD_Index(MPS_PAGE1, MPS_VERSION_ID);
 
 					if ((u8ID1_Index != 0xFF) && (u8ID2_Index != 0xFF) && (u8ID3_Index != 0xFF))
 					{
@@ -274,6 +282,7 @@ void MPS_CPU_Update_Function(void)
 					}
 					else
 					{
+						MPS_RamDebug(0x28);
 						MPS_RamDebug(0xF1);
 						u8MPS_CPU_Fail_Status = Err_No_Found_Table_Index;
 						u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -285,7 +294,13 @@ void MPS_CPU_Update_Function(void)
 			case MPS_Check_Device_ID:
 				/* 4. Device ID Match? */
 #ifdef PMIC_MPS_2825
+#ifdef PMIC_MPS_2825F_A
+				if ((u16MPS_CPU_Device_ID_Tbl & 0xFF00) == (u16MPS_CPU_Device_ID & 0xFF00)
+						|| (0x7A00) == (u16MPS_CPU_Device_ID & 0xFF00) //Support 2825F flash 2825A
+				   )
+#else
 				if ((u16MPS_CPU_Device_ID_Tbl & 0xFF00)== (u16MPS_CPU_Device_ID & 0xFF00))
+#endif
 				{
 					u8MPS_CPU_Update_Step = MPS_PW_Unlock;
 				}
@@ -300,6 +315,7 @@ void MPS_CPU_Update_Function(void)
 				{
 					/* Fault 1: The fault1 means the configure file is not matching the chip.
 					 * User need check if the configure file is correct. */
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF2);
 					u8MPS_CPU_Fail_Status = Err_DeviceID_Not_Match;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -345,6 +361,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF3);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_2;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -391,6 +408,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF4);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_4;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -415,6 +433,7 @@ void MPS_CPU_Update_Function(void)
 
 				if (retry_All >= 3)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF5);
 					u8MPS_CPU_Fail_Status = Err_Write_Fail;			// FAULT CHECK OK
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -449,6 +468,7 @@ void MPS_CPU_Update_Function(void)
 							else
 							{
 								/* Fault 2: The chip is failed to record the correct configuration into the MTP. */
+								MPS_RamDebug(0x28);
 								MPS_RamDebug(0xF6);
 								u8MPS_CPU_Fail_Status = Err_Check_CRC_Fail;		// FAULT CHECK OK
 								u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -464,6 +484,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF7);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_6;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -514,6 +535,7 @@ void MPS_CPU_Update_Function(void)
 							}
 							else
 							{
+								MPS_RamDebug(0x28);
 								MPS_RamDebug(0xF8);
 								u8MPS_CPU_Fail_Status = Err_Checksum_Fail;	// FAULT CHECK OK
 								u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -525,6 +547,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xF9);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_7;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -564,6 +587,7 @@ void MPS_CPU_Update_Function(void)
 								}
 								else
 								{
+									MPS_RamDebug(0x28);
 									MPS_RamDebug(0xFA);
 									u8MPS_CPU_Fail_Status = Err_PW_Lock_Fail;		// FAULT CHECK OK
 									u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -577,6 +601,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xFB);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_8;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -604,6 +629,7 @@ void MPS_CPU_Update_Function(void)
 				/* SMBUS Fail */
 				if (u8Result == FALSE)
 				{
+					MPS_RamDebug(0x28);
 					MPS_RamDebug(0xFC);
 					u8MPS_CPU_Fail_Status = Err_SMBUS_Fail_9;
 					u8MPS_CPU_Update_Step = MPS_Update_Done;
@@ -612,6 +638,8 @@ void MPS_CPU_Update_Function(void)
 				break;
 
 			case MPS_Update_Done:
+				MPS_RamDebug(0x2);
+				MPS_RamDebug(0xFF);
 				u8Force_Update = FALSE;
 				break;
 			}
@@ -659,7 +687,7 @@ UINT8 MPS_CPU_Update_Write(void)
 		{
 			index++; //Pass
 		}
-		else //Fail
+		else /* Fail */
 		{
 			/* if first cmd is fail */
 			if (index == 0)
