@@ -1206,27 +1206,34 @@ const AMP_MIN_POWER_LIMIT APU_MPL_Tbl[]=
  */
 void AmdSttMinLimit(void)
 {
-	/* AC & DC mode */
-	switch (u8THERMAL_MODE & 0x0F)
+	if (IS_MASK_SET(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
-	//case extreme_mode :
-	case performance_mode :
 		APU_MPL = K_STT_ML_AC_P_MODE;
-		break;
-
-	case balance_mode :
-		APU_MPL = K_STT_ML_AC_B_MODE;
-		break;
-
-	case power_saving_mode :
-		APU_MPL = K_STT_ML_AC_Q_MODE;
-		break;
-
-	default:
-		APU_MPL = K_STT_ML_AC_B_MODE;
-		break;
 	}
+	else
+	{	
+		/* AC & DC mode */
+		switch (u8THERMAL_MODE & 0x0F)
+		{
+		//case extreme_mode :
+		case performance_mode :
+			APU_MPL = K_STT_ML_AC_P_MODE;
+			break;
 
+		case balance_mode :
+			APU_MPL = K_STT_ML_AC_B_MODE;
+			break;
+
+		case power_saving_mode :
+			APU_MPL = K_STT_ML_AC_Q_MODE;
+			break;
+
+		default:
+			APU_MPL = K_STT_ML_AC_B_MODE;
+			break;
+		}
+	}
+	
 	if (u8MPL_Event != APU_MPL)
 	{
 		ECQEvent(Q_AMPL_SPL, SCIMODE_NORMAL);
