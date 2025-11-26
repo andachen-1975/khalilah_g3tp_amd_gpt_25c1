@@ -55,19 +55,19 @@ void SystemPowerInACPlugOut(void)		// [CHECKED]
 		}
 	}
 
-#ifdef SUPPORT_AC_IN_LEARN
+// #ifdef SUPPORT_AC_IN_LEARN
 
-	if (u8AC_Out_Learn_Timer > 0)
-	{
-		u8AC_Out_Learn_Timer --;
+// 	if (u8AC_Out_Learn_Timer > 0)
+// 	{
+// 		u8AC_Out_Learn_Timer --;
 
-		if (u8AC_Out_Learn_Timer == 0)
-		{
-			CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
-		}
-	}
+// 		if (u8AC_Out_Learn_Timer == 0)
+// 		{
+// 			CLEAR_MASK(u8BAT1_MISC,bat1_force_dischg);
+// 		}
+// 	}
 
-#endif
+// #endif
 }
 
 
@@ -172,10 +172,13 @@ void HookPdAdapterInProtection(void)
 {
 	if (SystemIsS0)
 	{
-#ifdef SUPPORT_AC_IN_LEARN
-		SET_MASK(u8BAT1_MISC,bat1_force_dischg);
-		u8AC_Out_Learn_Timer = 5;
-#endif
+		PCH_PROCHOT_ON();
+		SET_MASK(u8CPU_Prochot_Cause, AC_DC_Event);
+		u8DC_Prochot_Time = 5;
+// #ifdef SUPPORT_AC_IN_LEARN
+// 		// SET_MASK(u8BAT1_MISC,bat1_force_dischg);
+// 		// u8AC_Out_Learn_Timer = 5;
+// #endif
 	}
 }
 
