@@ -520,10 +520,10 @@ UINT8 Get_AOSVcore_Table_Index(void)
 		index = 0;
 		break;
 
-case:WCL_U_15W_TI_UMA:
-case:WCL_U_15W_RTK_UMA:
-case:WCL_U_45W_TI_UMA:
-case:WCL_U_45W_RTK_UMA:
+	case WCL_U_15W_TI_UMA:
+	case WCL_U_15W_RTK_UMA:
+	case WCL_U_45W_TI_UMA:
+	case WCL_U_45W_RTK_UMA:
 		index = 1;
 		break;
 
