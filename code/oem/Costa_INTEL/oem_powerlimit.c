@@ -550,7 +550,7 @@ const UINT8 DPL1_ARL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 	/*
 	00   01   02   03   04   05   06
 	*/
-	25,  22,  20,  17,  14,  12,  10,
+	20,  19,  18,  17,  14,  12,  10,
 };
 const UINT8 DPL2_ARL_15WCPU_BAT_41W_Hybrid_OFF_AC_TABLE[] =
 {
