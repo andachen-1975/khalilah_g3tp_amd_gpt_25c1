@@ -17,6 +17,21 @@
 #include "..\include.h"
 #include "oem_include.h"
 
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_KBC_MCU		FALSE
+
+/*
+ * Depends on parameter definition
+ * Goup 0x70-0x7F : MCU Keyboard
+ */
+#if (DEBUG_KBC_MCU)
+	#define KBCMCU_RamDebug(x)	RamDebug(x)
+#else
+	#define KBCMCU_RamDebug(x)   {}
+#endif
+
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 void MCUKeyboard_FSM_handler(void)
 {
@@ -160,9 +175,9 @@ void MCUKeyboard_FSM_handler(void)
 				break;
 			}
 
-			RamDebug(0x99);
-			RamDebug(KBRD_DATA[0]);
-			RamDebug(u8MCUKB_Status);
+			KBCMCU_RamDebug(0x70);
+			KBCMCU_RamDebug(KBRD_DATA[0]);
+			KBCMCU_RamDebug(u8MCUKB_Status);
 			u8MCUKB_FSM = MCUKB_FSM_Idle;
 		}
 
@@ -254,6 +269,7 @@ void MCUKeyboard_FSM_handler(void)
 		if (bRWSMBus(MCUKB_SMBusCH, SMbusWB, MCUKB_ADDR, MCUKBCMD_CONTROL_Reg, KBWR_DATA, 0))
 		{
 			u8MCUKB_FSM = MCUKB_FSM_rd_Control;
+			KBCMCU_RamDebug(0x71);
 		}
 
 		break;
@@ -292,6 +308,7 @@ void MCUKeyboard_FSM_handler(void)
 		if (bRWSMBus(MCUKB_SMBusCH, SMbusWB, MCUKB_ADDR, MCUKBCMD_SYSTEM_Reg, KBWR_DATA, 0))
 		{
 			u8MCUKB_FSM = MCUKB_FSM_rd_SystemStatus;
+			KBCMCU_RamDebug(0x72);
 		}
 
 		break;
@@ -458,6 +475,7 @@ void MCUKeyboard_main(void)
 					{
 						CLEAR_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts);
 						u8MCUKB_FSM = MCUKB_FSM_wr_SystemStatus;
+						KBCMCU_RamDebug(0x73);
 					}
 					else if (IS_MASK_SET(u8MCUKB_MISC1, MCUKB_UpdateControl))
 					{
@@ -506,8 +524,8 @@ void FWupdate_status(void)
 		{
 			if ((IS_MASK_SET(u8SYS_MISC1,acpi_os))&&(u8MCUKB_RunMode == MCUKB_at_NormalMode)&&(u8EC_DisableKB == 0x5A))
 			{
-				RamDebug(0xAA);
-				RamDebug(0xAB);
+				KBCMCU_RamDebug(0x74);
+				KBCMCU_RamDebug(0xAB);
 				//Hook_Disable_Hwkey_Scan();
 				//MCUKBSCAN_enable();
 				//Delay1MS(1);

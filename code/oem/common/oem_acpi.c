@@ -2418,7 +2418,12 @@ void Hook_AA_MsUuidF34(void)
 
 #endif
 #endif
-#else
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		/* Update system status to KB MCU after get RumMode */
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		RamDebug(0x34);
+#endif
+#else	/* Intel Platform */
 #ifdef HP_CONNECTEDSTANDBY
 
 		if (u8Cs_Entry_LedOff && (!u8HOST_CS_FLAG))
@@ -2442,7 +2447,6 @@ void Hook_AA_MsUuidF34(void)
 #ifdef HP_CONNECTEDSTANDBY
 		u16PanelOff_LEDOff_Time = 200;
 		/* MSFT MS UUID function #3 - Display Off */
-
 #endif
 	}
 }
@@ -2503,6 +2507,11 @@ void Hook_CA_MsUuidF56(void)
 		InitThermalTable1();
 		InitThermalTable2();
 		/* select fan level */
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		/* Update system status to KB MCU after get RumMode */
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		RamDebug(0x56);
 #endif
 	}
 	else
