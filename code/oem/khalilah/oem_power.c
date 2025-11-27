@@ -2084,7 +2084,7 @@ UINT8 S3_S0Variable(void)
 #ifdef AMD_MODERN_STANDBY_S3
 	/* For AMD Modern Standby S3
 	   OS keep in S0ix and no keyboard initialize after resume */
-	u8KB_S3_On_Time = 15;
+	u8KB_S3_On_Time = 3;
 #else
 	/* For Normal Sleep (SaveToRam),
 	   System need 3 sec to keyboard initialize after resume */
