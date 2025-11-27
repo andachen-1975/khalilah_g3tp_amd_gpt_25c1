@@ -2118,7 +2118,7 @@ UINT8 S3_S0Variable(void)
 #ifdef AMD_MODERN_STANDBY_S3
 	/* For AMD Modern Standby S3
 	   OS keep in S0ix and no keyboard initialize after resume */
-	u8KB_S3_On_Time = 15;
+	u8KB_S3_On_Time = 3;
 #else
 	/* For Normal Sleep (SaveToRam),
 	   System need 3 sec to keyboard initialize after resume */
@@ -4875,32 +4875,49 @@ void ThermistorHibernation(void)		// [CHECKED]
 		/* TM6 Fan lock */
 		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
 		{
-			if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
 			{
-				u16FanLock_Cnt++;
-				if (u16FanLock_Cnt >= u16FanLock_Time)
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
 				{
-					u8CPU_TEMP = u8CPU_TjMax;
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
+					}
+				}
+				else
+				{
 					u16FanLock_Cnt = 0;
-					ShutdownCauseFIFO(S4_FanLock_TO_S4);
 				}
 			}
 			else
 			{
-				u16FanLock_Cnt = 0;
-			}
-		}
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
+				{
+					u16FanLock_Cnt++;
 
-		/* TM6 Fan Override */
-		if ((u8T_FAN_OVERRIDE_ON_TEMP_Lidon != 0) && (u8T_FAN_OVERRIDE_OFF_TEMP_Lidon != 0))
-		{
-			if (u8THERMISTOR1_TEMP >= u8T_FAN_OVERRIDE_ON_TEMP_Lidon)
-			{
-				SET_MASK(u8SYS_MISC6, fan_override);
-			}
-			else if (u8THERMISTOR1_TEMP <= u8T_FAN_OVERRIDE_OFF_TEMP_Lidon)
-			{
-				CLEAR_MASK(u8SYS_MISC6, fan_override);
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
 			}
 		}
 	}
