@@ -107,18 +107,18 @@ const thermal ThermalTable1_0B3_1Fan[] =
 const thermal ThermalTable1_0B3_1Fan_17Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,  42,   0,  42,   0,  23,   0  }, // Level 0
-	{   0,  99,  46,  38,  43,  40,  23,   0  }, // Level 1
-	{   0,  99,  48,  40,  44,  42,  25,   0  }, // Level 2
-	{   0,  99,  50,  44,  46,  43,  27,   0  }, // Level 3
-	{   0,  99,  52,  47,  48,  45,  30,   0  }, // Level 4
-	{  55,  45,  67,  49,  50,  47,  33,   0  }, // Level 5
-	{  60,  50, 127,  56,  53,  49,  36,   0  }, // Level 6
-	{  70,  55, 127,  56,  67,  52,  40,   0  }, // Level 7
-	{ 127,  65, 127,  56, 127,  66,  43,   0  }, // Level 8
-	{ 127,  65, 127,  56, 127,  66,  43,   0  }, // Level 9
-	{ 127,  65, 127,  56, 127,  66,  43,   0  }, // Level 10
-	{ 127,  65, 127,  56, 127,  66,  43,   0  }, // Level 11
+	{   0,  99,  42,   0,  43,   0,  23,   0  }, // Level 0
+	{   0,  99,  46,  38,  44,  41,  23,   0  }, // Level 1
+	{   0,  99,  48,  40,  45,  43,  25,   0  }, // Level 2
+	{   0,  99,  50,  44,  47,  44,  27,   0  }, // Level 3
+	{   0,  99,  52,  47,  49,  46,  30,   0  }, // Level 4
+	{  55,  45,  67,  49,  51,  48,  33,   0  }, // Level 5
+	{  63,  50, 127,  56,  52,  50,  36,   0  }, // Level 6
+	{  88,  60, 127,  56,  67,  53,  40,   0  }, // Level 7
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 8
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 9
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 10
+	{ 127,  85, 127,  56, 127,  66,  43,   0  }, // Level 11
 };
 #endif
 
@@ -2333,10 +2333,13 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		}
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{
-			/*Set CPU temperature to Tj_max to notify system into S4*/
-			u8CPU_TEMP = u8CPU_TjMax;
-			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
-			ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
+			if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+			{
+				/*Set CPU temperature to Tj_max to notify system into S4*/
+				u8CPU_TEMP = u8CPU_TjMax;
+				SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
+				ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
+			}
 		}
 	}
 	else

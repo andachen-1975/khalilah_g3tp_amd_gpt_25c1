@@ -2276,10 +2276,13 @@ void MonitorCPUTemprature(void)		// [CHECKED]
 		}
 		else if (u16CPU_Hot_Time >= CPUTooHotTimer_HOT)
 		{
-			/*Set CPU temperature to Tj_max to notify system into S4*/
-			u8CPU_TEMP = u8CPU_TjMax;
-			SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
-			ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
+			if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+			{
+				/*Set CPU temperature to Tj_max to notify system into S4*/
+				u8CPU_TEMP = u8CPU_TjMax;
+				SET_MASK(u8RTM_EVENT, cpu_hot_to_s4);
+				ShutdownCauseFIFO(S4_CPU_HOT_TO_S4);
+			}
 		}
 	}
 	else

@@ -681,7 +681,10 @@ UINT8 PF_LANPOWER_OFF(void)
 		{
 			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_pin))
 			{
-				LAN_POWER_OFF();
+				if (IS_MASK_CLEAR(u8EC_PSW, ec_lan_wake))
+				{
+					LAN_POWER_OFF();
+				}
 			}
 		}
 		else
@@ -4876,19 +4879,49 @@ void ThermistorHibernation(void)		// [CHECKED]
 		/* TM6 Fan lock */
 		if (u8FanLockTripTemp != 0 && u16FanLock_Time != 0)
 		{
-			if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
 			{
-				u16FanLock_Cnt++;
-				if (u16FanLock_Cnt >= u16FanLock_Time)
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
 				{
-					u8CPU_TEMP = u8CPU_TjMax;
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
+					}
+				}
+				else
+				{
 					u16FanLock_Cnt = 0;
-					ShutdownCauseFIFO(S4_FanLock_TO_S4);
 				}
 			}
 			else
 			{
-				u16FanLock_Cnt = 0;
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
+				{
+					u16FanLock_Cnt++;
+
+					if (u16FanLock_Cnt >= u16FanLock_Time)
+					{
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
+					}
+				}
+				else
+				{
+					u16FanLock_Cnt = 0;
+				}
 			}
 		}
 	}

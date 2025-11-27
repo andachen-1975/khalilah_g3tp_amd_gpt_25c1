@@ -2438,7 +2438,6 @@ void OEM_S0_SXCommVar(void)
 #if (PLATFORM_ID == AMD_PLATFORM)
 	CLEAR_MASK(u8SYSTEM_FLAG3,bCold_Boot);
 #endif
-
 }
 
 /**

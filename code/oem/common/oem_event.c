@@ -1790,8 +1790,9 @@ void LID_Open(void)
 			TP_LED_ON();
 		}
 	}
-
+#ifdef HP_CONNECTEDSTANDBY
 	u16PanelOff_LEDOff_Time = 0;
+#endif
 #ifdef AMD_MODERN_STANDBY_S3
 
 	/*
