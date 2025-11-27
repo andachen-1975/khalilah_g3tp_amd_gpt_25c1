@@ -4735,16 +4735,19 @@ void ThermistorHibernation(void)		// [CHECKED]
 		{
 			if (IS_MASK_SET(u8PLATFORM_MISC,dual_fan_active))
 			{
-				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0))
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
 				{
 					u16FanLock_Cnt++;
 
 					if (u16FanLock_Cnt >= u16FanLock_Time)
 					{
-						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
-						u8CPU_TEMP = u8CPU_TjMax;
-						u16FanLock_Cnt = 0;
-						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
 					}
 				}
 				else
@@ -4754,16 +4757,19 @@ void ThermistorHibernation(void)		// [CHECKED]
 			}
 			else
 			{
-				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && u16Fan1_Speed == 0)
+				if ((u8THERMISTOR1_TEMP > u8FanLockTripTemp) && (u16Fan1_Speed == 0 && u16Target_RPM1 != 0))
 				{
 					u16FanLock_Cnt++;
 
 					if (u16FanLock_Cnt >= u16FanLock_Time)
 					{
-						SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
-						u8CPU_TEMP = u8CPU_TjMax;
-						u16FanLock_Cnt = 0;
-						ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+						{
+							SET_MASK(u8RTM_EVENT, fan_lock_hot_to_s4);
+							u8CPU_TEMP = u8CPU_TjMax;
+							u16FanLock_Cnt = 0;
+							ShutdownCauseFIFO(S4_FanLock_TO_S4);
+						}
 					}
 				}
 				else
