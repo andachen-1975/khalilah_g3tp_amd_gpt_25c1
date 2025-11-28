@@ -721,7 +721,7 @@ typedef struct _comb_key_offset
 #define SMBus3RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8B)
 #define SMBus4RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8C)
 #define SMBus5RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8D)
-//#define  SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8E)
+#define SMBus6RecoverCunt SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8E)
 #define SMBus_BusyRecover SD_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x8F)
 
 #define SPIIDBuf SD_Ptr_uchar_8(SRAM_DATA_CORE_BASE_ADDR_02 + 0x90)

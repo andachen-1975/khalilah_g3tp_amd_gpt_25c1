@@ -206,6 +206,15 @@ void Init_SMBus(void)
 		*Tmp_XPntr = Init_SMBus_table[index].initdata;
 		index ++;
 	}
+
+	//smbus master pin selection
+	SDSIC = (SMB2_PIN_SEL<<4)+SMB1_PIN_SEL;
+	SDSIC2 = (SMB4_PIN_SEL<<4)+SMB3_PIN_SEL;
+	SDSIC3 = (SMB6_PIN_SEL<<4)+SMB5_PIN_SEL;
+	//smbus master pin selection
+#if defined (SUPPORT_SLAVE_SMB_A) || defined(SUPPORT_SLAVE_SMB_B)
+	SDSIC4 = (SMBSB_PIN_SEL<<4)+SMBSA_PIN_SEL;
+#endif
 }
 
 #ifdef UART_DEBUG

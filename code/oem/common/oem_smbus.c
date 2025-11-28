@@ -27,6 +27,35 @@
 	#define SMBUS_RamDebug(x)      {}
 #endif
 
+#ifdef DEF_CUSTOM_SMBUS_RESET_TABLE
+const sResetSMBusS asResetSMBusS[] =
+{
+	{
+		&HOSTA_A, &HOCTL2_A, &SMBPCTL_A, &GPCRF2, &GPCRF3, &GPDRF,  &GPDRF,BIT2,BIT3,
+		&SMBus1RecoverCunt
+	},
+	{
+		&HOSTA_B, &HOCTL2_B, &SMBPCTL_B, &GPCRB2, &GPCRH0, &GPDRB,&GPDRH, BIT2, BIT0,
+		&SMBus2RecoverCunt
+	},
+	{
+		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF,&GPDRF, BIT6, BIT7,
+		&SMBus3RecoverCunt
+	},
+	{
+		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH,&GPDRH, BIT1, BIT2,
+		&SMBus4RecoverCunt
+	},
+	{
+		&HOSTA_E, &HOCTL2_E, &SMBPCTL_E, &GPCRE0, &GPCRE7, &GPDRE,&GPDRE, BIT0, BIT7,
+		&SMBus5RecoverCunt
+	},
+	{
+		&HOSTA_F, &HOCTL2_F, &SMBPCTL_F,&GPCRD0, &GPCRD1, &GPDRD,&GPDRD, BIT0, BIT1,
+		&SMBus6RecoverCunt
+	},
+};
+#endif
 
 #ifdef SMBUS_TOOL_SUPPORT
 /*
@@ -79,6 +108,18 @@ void Hook_SMB5Debug(void)
 }
 
 void Error_SMB5Debug(void)
+{
+	u8EC_SMBusAck1=ACK_Error;         // Transmission error ACK
+}
+#endif
+
+#ifdef SMBUS6_SUPPORT
+void Hook_SMB6Debug(void)
+{
+	u8EC_SMBusAck1=ACK_Done;          // Transmission done ACK
+}
+
+void Error_SMB6Debug(void)
 {
 	u8EC_SMBusAck1=ACK_Error;         // Transmission error ACK
 }
@@ -744,6 +785,23 @@ const SMBUS_COMMAND_SET SMBUS_CH5_DBG_TB[] =
 
 };
 #endif
+
+
+#ifdef SMBUS6_SUPPORT
+const SMBUS_COMMAND_SET SMBUS_CH6_DBG_TB[] =
+{
+	// SMBus protocol	Addr	Cmd 	Data address	active flag and variable									byte cunt
+	{ Cmd_RecvByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_R,   &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_SendByte,		0x01,	0xFF,	&DB_SMBusData[0],  DB_S,   &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_ReadByte, 	0x01,	0xFF,	&DB_SMBusData[0],  DB_RB,  &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_WriteByte,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WB,  &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_ReadWord,		0x01,	0xFF,	&DB_SMBusData[0],  DB_RW,  &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_WriteWord,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WW,  &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_ReadBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_RBB, &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+	{ Cmd_WriteBlock,	0x01,	0xFF,	&DB_SMBusData[0],  DB_WBB, &u8EC_SMBusFlag6, Hook_SMB6Debug, Error_SMB6Debug,	 0x00},
+
+};
+#endif
 #endif /*SMBUS_TOOL_SUPPORT*/
 
 
@@ -925,6 +983,15 @@ const SMBUS_CHANNEL_TB_LIST SMBUS_CH5_TBL[] =
 
 
 
+#ifdef SMBUS6_SUPPORT
+const SMBUS_CHANNEL_TB_LIST SMBUS_CH6_TBL[] =
+{
+#ifdef SMBUS_TOOL_SUPPORT
+	{smb_tb,	(void*) &SMBUS_CH6_DBG_TB	,sizeof(SMBUS_CH6_DBG_TB)/sizeof(SMBUS_COMMAND_SET)		},
+#endif
+};
+#endif
+
 const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 {
 	UINT8 i,j,k;
@@ -972,6 +1039,15 @@ const void* get_smb_service_cmd(UINT8 channel,UINT8 index,UINT8 *type)
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH5_TBL;
 		smb_table_size = u8SMBus5_TableSize;
 		list_size = (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+#endif
+	}
+
+	if (channel == SMbusCh6)
+	{
+#ifdef SMBUS6_SUPPORT
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH6_TBL;
+		smb_table_size = u8SMBus6_TableSize;
+		list_size = (sizeof(SMBUS_CH6_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
 #endif
 	}
 
@@ -1034,7 +1110,7 @@ void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_in
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH1_TBL;
 		smb_table_size = u8SMBus1_TableSize;
 		list_size = (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
-		Tmp_XPntr2 = (unsigned char *)&SMBus0_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh2)
@@ -1042,7 +1118,7 @@ void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_in
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH2_TBL;
 		smb_table_size = u8SMBus2_TableSize;
 		list_size = (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
-		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh3)
@@ -1050,7 +1126,7 @@ void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_in
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH3_TBL;
 		smb_table_size = u8SMBus3_TableSize;
 		list_size = (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
-		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh4)
@@ -1059,7 +1135,7 @@ void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_in
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH4_TBL;
 		smb_table_size = u8SMBus4_TableSize;
 		list_size = (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
-		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
 #else
 		return ;
 #endif
@@ -1071,7 +1147,19 @@ void set_smbus_center_dev_quick_service(UINT8 channel, UINT8 addr,UINT8 force_in
 		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH5_TBL;
 		smb_table_size = u8SMBus5_TableSize;
 		list_size = (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
-		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus5_Center_Quick_idx;
+#else
+		return ;
+#endif
+	}
+
+	if (channel == SMbusCh6)
+	{
+#ifdef SMBUS6_SUPPORT
+		smb_ch_tb = (SMBUS_CHANNEL_TB_LIST*)&SMBUS_CH6_TBL;
+		smb_table_size = u8SMBus6_TableSize;
+		list_size = (sizeof(SMBUS_CH6_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST));
+		Tmp_XPntr2 = (unsigned char *)&SMBus6_Center_Quick_idx;
 #else
 		return ;
 #endif
@@ -1117,27 +1205,32 @@ void chk_smbus_center_dev_quick_service(UINT8 channel)
 {
 	if (channel == SMbusCh1)
 	{
-		Tmp_XPntr2 = (unsigned char *)&SMBus0_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh2)
 	{
-		Tmp_XPntr2 = (unsigned char *)&SMBus1_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh3)
 	{
-		Tmp_XPntr2 = (unsigned char *)&SMBus2_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh4)
 	{
-		Tmp_XPntr2 = (unsigned char *)&SMBus3_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
 	}
 
 	if (channel == SMbusCh5)
 	{
-		Tmp_XPntr2 = (unsigned char *)&SMBus4_Center_Quick_idx;
+		Tmp_XPntr2 = (unsigned char *)&SMBus5_Center_Quick_idx;
+	}
+
+	if (channel == SMbusCh6)
+	{
+		Tmp_XPntr2 = (unsigned char *)&SMBus6_Center_Quick_idx;
 	}
 
 	if (*Tmp_XPntr2&CenterQuick)
@@ -1213,6 +1306,8 @@ const SMBUS_CENTER_CONTROL SMBUS_CTRL_TBL[] =
 	{   &u8SMBus3_Index,  &u8SMBus3_Counter,  &u8I2C3_Wr_Len, &u8SMBus3_InUsing,  &u8SMBus3_TableSize, &u8Service_SMBus3,   service_smbusX  },
 	{   &u8SMBus4_Index,  &u8SMBus4_Counter,  &u8I2C4_Wr_Len, &u8SMBus4_InUsing,  &u8SMBus4_TableSize, &u8Service_SMBus4,   service_smbusX  },
 	{	&u8SMBus5_Index,  &u8SMBus5_Counter,  &u8I2C5_Wr_Len, &u8SMBus5_InUsing,  &u8SMBus5_TableSize, &u8Service_SMBus5,	service_smbusX	},
+	{	&u8SMBus6_Index,  &u8SMBus6_Counter,  &u8I2C6_Wr_Len, &u8SMBus6_InUsing,  &u8SMBus6_TableSize, &u8Service_SMBus6,	service_smbusX	},
+
 };
 
 const SMBUS_CENTER_RESULT_STRC SMBUS_CENTER_RESULT_TB[] =
@@ -1233,6 +1328,7 @@ const SMBUS_CENTER_I2C_BUF_TBL SMB_CENTER_I2C_INFO_TB[] =
 	{SMBus3_BlockPtr,SMBus3_BlockPtr2,&u8I2C3_Wr_Len,&u8I2C3_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
 	{SMBus4_BlockPtr,SMBus4_BlockPtr2,&u8I2C4_Wr_Len,&u8I2C4_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
 	{SMBus5_BlockPtr,SMBus5_BlockPtr2,&u8I2C5_Wr_Len,&u8I2C5_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
+	{SMBus6_BlockPtr,SMBus6_BlockPtr2,&u8I2C6_Wr_Len,&u8I2C6_Rd_Len,I2C_CENTER_WR_BUFFER,I2C_CENTER_RD_BUFFER },
 };
 
 //----------------------------------------------------------------------------
@@ -1245,37 +1341,66 @@ void CheckSMBusTableSize(void)
 	u8SMBus2_TableSize = 0;
 	u8SMBus3_TableSize = 0;
 	u8SMBus4_TableSize = 0;
+	u8SMBus5_TableSize = 0;
+	u8SMBus6_TableSize = 0;
+	u8SMBus_SelectChnALL = 0;
+#ifdef SMBUS1_SUPPORT
 
 	for (i = 0 ; i < (sizeof(SMBUS_CH1_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
 	{
 		u8SMBus1_TableSize +=SMBUS_CH1_TBL[i].tbsize;
 	}
 
+	u8SMBus_SelectChnALL|= (1 << 0);
+#endif
+#ifdef SMBUS2_SUPPORT
+
 	for (i = 0 ; i < (sizeof(SMBUS_CH2_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
 	{
 		u8SMBus2_TableSize +=SMBUS_CH2_TBL[i].tbsize;
 	}
+
+	u8SMBus_SelectChnALL|= (1 << 1);
+#endif
+#ifdef SMBUS3_SUPPORT
 
 	for (i = 0 ; i < (sizeof(SMBUS_CH3_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
 	{
 		u8SMBus3_TableSize +=SMBUS_CH3_TBL[i].tbsize;
 	}
 
+	u8SMBus_SelectChnALL|= (1 << 2);
+#endif
+#ifdef SMBUS4_SUPPORT
+
 	for (i = 0 ; i < (sizeof(SMBUS_CH4_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
 	{
 		u8SMBus4_TableSize +=SMBUS_CH4_TBL[i].tbsize;
 	}
 
+	u8SMBus_SelectChnALL|= (1 << 3);
+#endif
 #ifdef SMBUS5_SUPPORT
-	u8SMBus5_TableSize = 0;
 
 	for (i = 0 ; i < (sizeof(SMBUS_CH5_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
 	{
 		u8SMBus5_TableSize +=SMBUS_CH5_TBL[i].tbsize;
 	}
 
+	u8SMBus_SelectChnALL|= (1 << 4);
+#endif
+	//#ifndef SUPPORT_DYNAMIC_SWITCH_SMB_CONTROLLER
+#ifdef SMBUS6_SUPPORT
+
+	for (i = 0 ; i < (sizeof(SMBUS_CH6_TBL)/sizeof(SMBUS_CHANNEL_TB_LIST)) ; i++)
+	{
+		u8SMBus6_TableSize +=SMBUS_CH6_TBL[i].tbsize;
+	}
+
+	u8SMBus_SelectChnALL|= (1 << 5);
 #endif
 }
+
 
 //----------------------------------------------------------------------------
 // To service SMBus
@@ -1285,29 +1410,33 @@ void service_smbus(void)
 	if (u8Service_SMBus1==SMBus_NeedService)
 	{
 		u8Service_SMBus1=SMBus_ClearService;
+#ifdef SMBUS1_SUPPORT
 		service_smbusX(SMbusCh1);
-		//service_smbus1();
+#endif
 	}
 
 	if (u8Service_SMBus2==SMBus_NeedService)
 	{
 		u8Service_SMBus2=SMBus_ClearService;
+#ifdef SMBUS2_SUPPORT
 		service_smbusX(SMbusCh2);
-		//service_smbus2();
+#endif
 	}
 
 	if (u8Service_SMBus3==SMBus_NeedService)
 	{
 		u8Service_SMBus3=SMBus_ClearService;
+#ifdef SMBUS3_SUPPORT
 		service_smbusX(SMbusCh3);
-		//service_smbus3();
+#endif
 	}
 
 	if (u8Service_SMBus4==SMBus_NeedService)
 	{
 		u8Service_SMBus4=SMBus_ClearService;
+#ifdef SMBUS4_SUPPORT
 		service_smbusX(SMbusCh4);
-		//service_smbus4();
+#endif
 	}
 
 	if (u8Service_SMBus5==SMBus_NeedService)
@@ -1316,9 +1445,19 @@ void service_smbus(void)
 #ifdef SMBUS5_SUPPORT
 		service_smbusX(SMbusCh5);
 #endif
-		//service_smbus5();
+	}
+
+	if (u8Service_SMBus6==SMBus_NeedService)
+	{
+		u8Service_SMBus6=SMBus_ClearService;
+#ifdef SMBUS6_SUPPORT
+		service_smbusX(SMbusCh6);
+#endif
 	}
 }
+
+
+
 
 //----------------------------------------------------------------------------
 // SMBus channelx service function
@@ -1732,6 +1871,9 @@ void SMBusCenter(void)
 #endif
 #ifdef SMBUS5_SUPPORT
 	SMBusCenterSelection(SMbusCh5);
+#endif
+#ifdef SMBUS6_SUPPORT
+	SMBusCenterSelection(SMbusCh6);
 #endif
 }
 
@@ -3298,6 +3440,9 @@ UINT8 CheckSMBusNeedService(void)
 #endif
 #ifdef SMBUS5_SUPPORT
 			||(u8Service_SMBus5==SMBus_NeedService)
+#endif
+#ifdef SMBUS6_SUPPORT
+			||(u8Service_SMBus6==SMBus_NeedService)
 #endif
 	   )
 	{

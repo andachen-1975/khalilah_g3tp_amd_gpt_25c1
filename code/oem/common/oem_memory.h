@@ -4228,20 +4228,23 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8SMBus3_InUsing        	ECMEM_U8(OEMRAM12+0x02)
 #define u8SMBus4_InUsing        	ECMEM_U8(OEMRAM12+0x03)
 #define u8SMBus5_InUsing       		ECMEM_U8(OEMRAM12+0x04)
-/* Free 0x1205 ~ 0x1207 */
+#define u8SMBus6_InUsing       		ECMEM_U8(OEMRAM12+0x05)
+/* Free 0x1206 ~ 0x1207 */
 
 #define u8SMBus1_Index          	ECMEM_U8(OEMRAM12+0x08)
 #define u8SMBus2_Index          	ECMEM_U8(OEMRAM12+0x09)
 #define u8SMBus3_Index          	ECMEM_U8(OEMRAM12+0x0A)
 #define u8SMBus4_Index				ECMEM_U8(OEMRAM12+0x0B)
 #define u8SMBus5_Index          	ECMEM_U8(OEMRAM12+0x0C)
-/* Free 0x120D ~ 0x120F */
+#define u8SMBus6_Index          	ECMEM_U8(OEMRAM12+0x0D)
+/* Free 0x120E ~ 0x120F */
 
 #define u8SMBus1_Counter        	ECMEM_U8(OEMRAM12+0x10)
 #define u8SMBus2_Counter        	ECMEM_U8(OEMRAM12+0x11)
 #define u8SMBus3_Counter        	ECMEM_U8(OEMRAM12+0x12)
 #define u8SMBus4_Counter			ECMEM_U8(OEMRAM12+0x13)
 #define u8SMBus5_Counter			ECMEM_U8(OEMRAM12+0x14)
+#define u8SMBus6_Counter			ECMEM_U8(OEMRAM12+0x15)
 /* Free 0x1215 ~ 0x1217 */
 
 #define u8SMBus1_TableSize      	ECMEM_U8(OEMRAM12+0x18)
@@ -4249,6 +4252,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8SMBus3_TableSize      	ECMEM_U8(OEMRAM12+0x1A)
 #define u8SMBus4_TableSize      	ECMEM_U8(OEMRAM12+0x1B)
 #define u8SMBus5_TableSize      	ECMEM_U8(OEMRAM12+0x1C)
+#define u8SMBus6_TableSize      	ECMEM_U8(OEMRAM12+0x1D)
 /* Free 0x121D ~ 0x121F */
 
 #define u8Service_SMBus1        	ECMEM_U8(OEMRAM12+0x20)
@@ -4256,6 +4260,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8Service_SMBus3        	ECMEM_U8(OEMRAM12+0x22)
 #define u8Service_SMBus4        	ECMEM_U8(OEMRAM12+0x23)
 #define u8Service_SMBus5	    	ECMEM_U8(OEMRAM12+0x24)
+#define u8Service_SMBus6	    	ECMEM_U8(OEMRAM12+0x25)
 /* Free 0x1225 ~ 0x1227 */
 
 #define u8I2C1_Wr_Len           	ECMEM_U8(OEMRAM12+0x28)
@@ -4263,6 +4268,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8I2C3_Wr_Len           	ECMEM_U8(OEMRAM12+0x2A)
 #define u8I2C4_Wr_Len		    	ECMEM_U8(OEMRAM12+0x2B)
 #define u8I2C5_Wr_Len          		ECMEM_U8(OEMRAM12+0x2C)
+#define u8I2C6_Wr_Len          		ECMEM_U8(OEMRAM12+0x2D)
 /* Free 0x122D ~ 0x122F */
 
 #define u8I2C1_Rd_Len           	ECMEM_U8(OEMRAM12+0x30)
@@ -4270,6 +4276,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8I2C3_Rd_Len           	ECMEM_U8(OEMRAM12+0x32)
 #define u8I2C4_Rd_Len           	ECMEM_U8(OEMRAM12+0x33)
 #define u8I2C5_Rd_Len           	ECMEM_U8(OEMRAM12+0x34)
+#define u8I2C6_Rd_Len           	ECMEM_U8(OEMRAM12+0x35)
 /* Free 0x1235 ~ 0x1237 */
 
 /* Free 0x1238 ~ 0x123F */
@@ -4279,6 +4286,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define SMBus3_BlockPtr				ECMEM_PPU8(OEMRAM12+0x48)
 #define SMBus4_BlockPtr				ECMEM_PPU8(OEMRAM12+0x4C)
 #define SMBus5_BlockPtr				ECMEM_PPU8(OEMRAM12+0x50)
+#define SMBus6_BlockPtr				ECMEM_PPU8(OEMRAM12+0x54)
 /* Free 0x1254 ~ 0x125F */
 
 #define SMBus1_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x60)
@@ -4286,13 +4294,15 @@ typedef struct _GPU_AVG_Temp_Data
 #define SMBus3_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x68)
 #define SMBus4_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x6C)
 #define SMBus5_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x70)
+#define SMBus6_BlockPtr2        	ECMEM_PPU8(OEMRAM12+0x74)
 /* Free 0x1274 ~ 0x127F */
 
-#define SMBus0_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x80)
-#define SMBus1_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x81)
-#define SMBus2_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x82)
-#define SMBus3_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x83)
-#define SMBus4_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x84)
+#define SMBus1_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x80)
+#define SMBus2_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x81)
+#define SMBus3_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x82)
+#define SMBus4_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x83)
+#define SMBus5_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x84)
+#define SMBus6_Center_Quick_idx		ECMEM_U8(OEMRAM12+0x85)
 #define CenterQuick					BIT7
 /* Free 0x1285 ~ 0x1287 */
 
@@ -4315,6 +4325,7 @@ typedef struct _GPU_AVG_Temp_Data
 #define u8SMBus_Select          	ECMEM_U8(OEMRAM12+0x8A)
 #define SMBus_CenterI2cBufLock		ECMEM_U8(OEMRAM12+0x8B)
 #define CenterBufLock				BIT7
+#define u8SMBus_SelectChnALL		ECMEM_U8(OEMRAM12+0x8C)
 /* Free 0x128C ~ 0x128F */
 
 /* ### 0x1290 ~ 0x129F ###

@@ -68,7 +68,7 @@ extern BYTE CheckSMBusFree(BYTE channel);
 extern BYTE CheckSMBusInterfaceIsALT(BYTE channel);
 extern BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype);
 extern void Core_Init_SMBus(void);
-extern BYTE CheckSMCLK2PinSwitch(BYTE p_channel);
+//extern BYTE CheckSMCLK2PinSwitch(BYTE p_channel);
 extern BYTE I2CCompatibleWrite2Read(BYTE bSMBusCh, BYTE addr, WORD bWrLength, UINT8 *bVarWr, WORD bRdLength, UINT8 *bVarRd);
 
 /*
@@ -99,7 +99,9 @@ typedef struct ResetSMBusS
 	uchar_8 *SMBusPin0; /* clock pin */
 	uchar_8 *SMBusPin1; /* data pin */
 	uchar_8 *GPIOReg;
+	uchar_8 *GPIOReg1;
 	uchar_8 GPIOData;
+	uchar_8 GPIOData1;
 	uchar_8 *recoverCunt;
 } sResetSMBusS;
 

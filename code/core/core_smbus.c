@@ -34,49 +34,46 @@ const sSMBus asSMBus[] =
 		&HOCTL_D, &TRASLA_D, &HOCMD_D, &HOSTA_D, &D0REG_D, &D1REG_D, &HOBDB_D,
 		&IER0, &ISR0, Int_SMBUS3, &PECERC_D
 	},
-	//#ifdef SMBUS4_SUPPORT
 	{
 		&HOCTL_E, &TRASLA_E, &HOCMD_E, &HOSTA_E, &D0REG_E, &D1REG_E, &HOBDB_E,
 		&IER20, &ISR20, Int_SMBUS4, &PECERC_E
 	},
-	//#endif
-	//#ifdef SMBUS5_SUPPORT
 	{
 		&HOCTL_F, &TRASLA_F, &HOCMD_F, &HOSTA_F, &D0REG_F, &D1REG_F, &HOBDB_F,
-		&IER20, &ISR20, Int_SMBUS5, &PECERC_E
+		&IER20, &ISR20, Int_SMBUS5, &PECERC_F
 	},
-	//#endif
 
 };
 
 #ifndef DEF_CUSTOM_SMBUS_RESET_TABLE
+/*controller to pin mapping*/
 const sResetSMBusS asResetSMBusS[] =
 {
 
 	{
-		&HOSTA_A, &HOCTL2_A, &SMBPCTL_A, &GPCRF2, &GPCRF3, &GPDRF, (BIT2 + BIT3),
+		&HOSTA_A, &HOCTL2_A, &SMBPCTL_A, &GPCRF2, &GPCRF3, &GPDRF,  &GPDRF,BIT2,BIT3,
 		&SMBus1RecoverCunt
 	},
 	{
-		&HOSTA_B, &HOCTL2_B, &SMBPCTL_B, &GPCRC1, &GPCRC2, &GPDRC, (BIT1 + BIT2),
+		&HOSTA_B, &HOCTL2_B, &SMBPCTL_B, &GPCRC1, &GPCRC2, &GPDRC,  &GPDRC,BIT1,BIT2,
 		&SMBus2RecoverCunt
 	},
 	{
-		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF, (BIT6 + BIT7),
+		&HOSTA_C, &HOCTL2_C, &SMBPCTL_C, &GPCRF6, &GPCRF7, &GPDRF,  &GPDRF,BIT6,BIT7,
 		&SMBus3RecoverCunt
 	},
-	//#ifdef SMBUS4_SUPPORT
 	{
-		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH, (BIT1 + BIT2),
+		&HOSTA_D, &HOCTL2_D, &SMBPCTL_D, &GPCRH1, &GPCRH2, &GPDRH,  &GPDRH,BIT1,BIT2,
 		&SMBus4RecoverCunt
 	},
-	//#endif
-	//#ifdef SMBUS5_SUPPORT
 	{
-		&HOSTA_E, &HOCTL2_E, &SMBPCTL_E, &GPCRE0, &GPCRE7, &GPDRE, (BIT1 + BIT7),
+		&HOSTA_E, &HOCTL2_E, &SMBPCTL_E, &GPCRE0, &GPCRE7, &GPDRE,  &GPDRE,BIT1,BIT7,
 		&SMBus5RecoverCunt
 	},
-	//#endif
+	{
+		&HOSTA_F, &HOCTL2_F, &SMBPCTL_F, &GPCRA4, &GPCRA5, &GPDRA,  &GPDRA,BIT4,BIT5,
+		&SMBus6RecoverCunt
+	},
 };
 #endif
 
@@ -114,66 +111,27 @@ void DelayInact(void)
  */
 void ResetSMBus(BYTE Channel)
 {
-#ifndef SMBUS4_SUPPORT
-
-	if (Channel==SMbusCh4)
+	if (Channel>=SMbusCh6)
 	{
 		return;
 	}
 
-#endif
-#ifndef SMBUS5_SUPPORT
-
-	if (Channel==SMbusCh5)
+	if (0==(u8SMBus_SelectChnALL&BIT(Channel)))
 	{
 		return;
 	}
 
-#endif
 	SET_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
 	CLEAR_MASK(*asSMBus[Channel].SMBusCTL, HOCTL_KILL);
 	/* clear bits */
 	*asResetSMBusS[Channel].SMBusSTA = CnstHOSTA_WClear_Reg;
-
-	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
-		GPCRC7 = OUTPUT;
-	}
-	else
-		/* SMCLK2 is located on GPF6 */
-	{
-		*asResetSMBusS[Channel].SMBusPin0 = OUTPUT;
-	}
-
+	*asResetSMBusS[Channel].SMBusPin0 = OUTPUT;
 	*asResetSMBusS[Channel].SMBusPin1 = OUTPUT;
 	DelayInact();
-
-	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
-		SET_MASK(GPDRC, BIT7); /* clock pin */
-		SET_MASK(GPDRF, BIT7); /* data pin */
-	}
-	else
-		/* SMCLK2 is located on GPF6 */
-	{
-		*asResetSMBusS[Channel].GPIOReg |= asResetSMBusS[Channel].GPIOData;
-	}
-
+	*asResetSMBusS[Channel].GPIOReg |= asResetSMBusS[Channel].GPIOData;
+	*asResetSMBusS[Channel].GPIOReg1 |= asResetSMBusS[Channel].GPIOData1;
 	DelayInact();
-
-	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(Channel) == 0x01)
-	{
-		GPCRC7 = ALT;
-	}
-	/* SMCLK2 is located on GPF6 */
-	else
-	{
-		*asResetSMBusS[Channel].SMBusPin0 = ALT;
-	}
-
+	*asResetSMBusS[Channel].SMBusPin0 = ALT;
 	*asResetSMBusS[Channel].SMBusPin1 = ALT;
 	*asResetSMBusS[Channel].SMBusCTL2 = 0x02;
 	*asResetSMBusS[Channel].SMBusPinCTL = 0x03;
@@ -971,29 +929,15 @@ BYTE CheckSMBusFree(BYTE channel)
  */
 BYTE CheckSMBusInterfaceIsALT(BYTE channel)
 {
-	/* SMCLK2 is located on GPC7 */
-	if (CheckSMCLK2PinSwitch(channel) == 0x01)
+	if (((*asResetSMBusS[channel].SMBusPin0 & 0xFB) != 0x00) ||
+			((*asResetSMBusS[channel].SMBusPin1 & 0xFB) != 0x00))
 	{
-		if (((GPCRC7 & 0xFB) != 0x00) || ((GPCRF7 & 0xFB) != 0x00))
-		{
-			return (SMBusPin_GPIO);
-		}
-		else
-		{
-			return (SMBusPin_ALT);
-		}
+		return (SMBusPin_GPIO);
 	}
-	else
+
+	//else
 	{
-		if (((*asResetSMBusS[channel].SMBusPin0 & 0xFB) != 0x00) ||
-				((*asResetSMBusS[channel].SMBusPin1 & 0xFB) != 0x00))
-		{
-			return (SMBusPin_GPIO);
-		}
-		else
-		{
-			return (SMBusPin_ALT);
-		}
+		return (SMBusPin_ALT);
 	}
 }
 
@@ -1027,6 +971,15 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 #ifndef SMBUS5_SUPPORT
 
 	if (channel==SMbusCh5)
+	{
+		checksmbus = SMBus_CanNotUse;			// Interface can't be used
+		return (checksmbus);					// return result
+	}
+
+#endif
+#ifndef SMBUS6_SUPPORT
+
+	if (channel==SMbusCh6)
 	{
 		checksmbus = SMBus_CanNotUse;			// Interface can't be used
 		return (checksmbus);					// return result
@@ -1114,6 +1067,7 @@ void Core_Init_SMBus(void)
  *
  * ****************************************************************************
  */
+#if 0
 BYTE CheckSMCLK2PinSwitch(BYTE p_channel)
 {
 	BYTE status;
@@ -1134,6 +1088,7 @@ BYTE CheckSMCLK2PinSwitch(BYTE p_channel)
 
 	return (status);
 }
+#endif
 
 #define _SMbusEXT       0x1C    /* Extend command */
 /*

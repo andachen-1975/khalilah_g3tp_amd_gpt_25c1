@@ -269,11 +269,23 @@ void Init_GPIO(void)
 #ifdef SMCLK2_PIN_SEL_SUPPORT
 	GCR7 |= SMCLK2PS;
 #endif
-#ifdef SMBUS4_SUPPORT
+#ifdef SMB_PIN3_SUPPORT
 	GCR2 |= SMB3E;
 #endif
-#ifdef SMBUS5_SUPPORT
+#ifdef SMB_PIN4_SUPPORT
 	GCR15 |= SMB4EN;
+#endif
+#ifdef SMB_PIN5_SUPPORT
+	GCR15 |= SMB5EN;
+#endif
+#ifdef SMB_PIN6_SUPPORT
+	GCR28 |= SMBCH6E;
+#endif
+#ifdef SMB_PIN7_SUPPORT
+	GCR28 |= SMBCH7E;
+#endif
+#ifdef SMB_PIN8_SUPPORT
+	GCR28 |= SMBCH8E;
 #endif
 	//#if (PLATFORM_ID==AMD_PLATFORM)
 	//	VW_SMTSVWI = 0x33;

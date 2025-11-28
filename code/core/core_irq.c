@@ -101,8 +101,10 @@ void ISR_CODE IRQ_INT4_SMBusD(void)
 {
 	CLEAR_MASK(IER0, Int_SMBUS3);
 	ISR0 = Int_SMBUS3;
+#ifdef SMBUS4_SUPPORT
 	u8Service_SMBus4 = SMBus_NeedService;
 	F_Service_SMBUS = 1;
+#endif
 	Hook_IRQ_INT4_SMBusD();
 }
 
@@ -2783,9 +2785,11 @@ void ISR_CODE IRQ_INT160_SMBusE(void)
 	CLEAR_MASK(IER20,Int_SMBUS4);
 	ISR20 = Int_SMBUS4;
 #ifdef SMBUS5_SUPPORT
-	u8Service_SMBus5=1;
+	u8Service_SMBus5=SMBus_NeedService;
+	F_Service_SMBUS = 1;
 #endif
 }
+
 
 /**
  * ****************************************************************************
@@ -2799,8 +2803,14 @@ void ISR_CODE IRQ_INT160_SMBusE(void)
  */
 void ISR_CODE IRQ_INT161_SMBusF(void)
 {
-	;
+	CLEAR_MASK(IER20,Int_SMBUS5);
+	ISR20 = Int_SMBUS5;
+#ifdef SMBUS6_SUPPORT
+	u8Service_SMBus6=SMBus_NeedService;
+	F_Service_SMBUS = 1;
+#endif
 }
+
 
 /**
  * ****************************************************************************
