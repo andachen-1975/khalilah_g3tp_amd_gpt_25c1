@@ -57,15 +57,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7JC";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/11/07";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2025/11/28";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55351M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55361M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "553500";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "553600";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
