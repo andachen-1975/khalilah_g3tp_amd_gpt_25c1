@@ -129,7 +129,7 @@ void WakeUpReasonFIFO(UINT8 WakeID)
 }
 
 
-
+#if 0
 void ExRamDebug(unsigned char dbgcode)
 {
 	UINT16 i;
@@ -203,4 +203,4 @@ void ExRamDebug2(unsigned char dbgcode)
 		}
 	}
 }
-
+#endif

@@ -171,6 +171,26 @@ void M1k_Check_PE_CycleDone(void)
 	}
 }
 
+/*
+ * ****************************************************************************
+ *
+ * ****************************************************************************
+ */
+static UINT32 bk_Mstatus;
+static UINT32 bk_MIE;
+void bak_MIE(void)
+{
+	bk_Mstatus = csr_read(mstatus);
+	bk_MIE = csr_read(mie);
+}
+
+void reStore_MIE(void)
+{
+	csr_write(mstatus,bk_Mstatus);
+	csr_write(mie,bk_MIE);
+}
+
+
 //=============================================================================
 //	{M1K-READ} - Copy (Read) data from the flash to DLM.
 //
@@ -182,8 +202,10 @@ void M1k_Check_PE_CycleDone(void)
 //	After writing 1 to W1S_READ@M1KFLHCTRL1,
 //	it's required to poll M1K_READ_DUTY@M1KSTS2 before checking read data/status.
 //=============================================================================
-void M1K_READ(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
+__attribute__((optimize("O0"))) void M1K_READ(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 {
+	bak_MIE();
+	DisableAllInterrupt();
 	M1KFLHCTRL3 |= M1KPHY; // M1K Physical Address
 	// DMA Source (Flash)
 	set_M1K_READ_LBA(dir, src); // [25:0]
@@ -198,6 +220,7 @@ void M1K_READ(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 	M1KFLHCTRL1 = W1S_READ; // Write-1-Start M1K-READ
 	// polling M1K_READ_DUTY@M1KSTS2 (b4@10BCh) before checking read data/status.
 	M1k_Check_Read_CycleDone();
+	reStore_MIE();
 }
 
 //=============================================================================
@@ -209,7 +232,7 @@ void M1K_READ(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 //	Before writing 1 to W1S_M1K_HP_PE@M1KFLHCTRL1 to start M1K-HP-PROG,
 //	it's required to poll M1K_HP_PROG_CYC@M1KSTS1.
 //=============================================================================
-void M1K_HP_PROG(DWORD addr, BYTE dat)
+__attribute__((optimize("O0"))) void M1K_HP_PROG(DWORD addr, BYTE dat)
 {
 	// >> CW1 Limitation
 	//	M1KFLHCTRL6++;
@@ -217,6 +240,8 @@ void M1K_HP_PROG(DWORD addr, BYTE dat)
 	// M1KFLHCTRL6 = 5;
 	//	}
 	// CW1 Limitation <<
+	bak_MIE();
+	DisableAllInterrupt();
 	set_M1K_HP_PROG_ADR(addr); // [23:0]
 	M1K_HP_PROG_DATA = dat; // Single-byte
 	set_M1K_HP_PE_CMD(M1K_HP_PROG_CMD);
@@ -226,6 +251,7 @@ void M1K_HP_PROG(DWORD addr, BYTE dat)
 	M1KFLHCTRL1 = W1S_M1K_HP_PE;
 	// poll M1K_HP_PROG_CYC@M1KSTS1.
 	M1k_Check_HpProg_CycleDone();
+	reStore_MIE();
 }
 
 //=============================================================================
@@ -237,8 +263,10 @@ void M1K_HP_PROG(DWORD addr, BYTE dat)
 //	it's not required to poll M1K_HP_ERASE_CYC@M1KSTS1,
 //	but required to poll M1K_HP_ERASE_QCNT.
 //=============================================================================
-void M1K_HP_ERASE(DWORD addr)
+__attribute__((optimize("O0"))) void M1K_HP_ERASE(DWORD addr)
 {
+	bak_MIE();
+	DisableAllInterrupt();
 	set_M1K_HP_ERASE_ADR(addr); // [23:12]
 	set_M1K_HP_PE_CMD(M1K_HP_ERASE_CMD);
 
@@ -247,6 +275,7 @@ void M1K_HP_ERASE(DWORD addr)
 
 	// writing 1 to start M1K-HP-ERASE only
 	M1KFLHCTRL1 = W1S_M1K_HP_PE;
+	reStore_MIE();
 }
 
 //=============================================================================
@@ -263,7 +292,7 @@ void M1K_HP_ERASE(DWORD addr)
 // however, the fireware will stuck at the polling loop and cannot process other tasks.
 //=============================================================================
 
-void M1K_PROG(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
+__attribute__((optimize("O0"))) void M1K_PROG(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 {
 	if ((bcnt == 0) || (bcnt > 1024))
 	{
@@ -295,8 +324,11 @@ void M1K_PROG(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 	hal_reStore_MIE(); // EnableAllInterrupt, restore SET_INT_MASK(intr_value);
 }
 
-void M1K_PROG_HDL(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
+__attribute__((optimize("O0"))) void M1K_PROG_HDL(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 {
+	bak_MIE();
+	DisableAllInterrupt();
+
 	if (ECHIPVER >= CHIPVER_IT513xx_DW)
 	{
 		M1K_PROG(dir, src, dst, bcnt);
@@ -321,15 +353,19 @@ void M1K_PROG_HDL(BYTE dir, DWORD src, DWORD dst, WORD bcnt)
 
 		// CW1 Limitation <<
 	}
+
+	reStore_MIE();
 }
 
 //=============================================================================
 //	{M1K-ERASE} - Erase the flash within an address range.
 //=============================================================================
-void M1K_ERASE(BYTE dir, DWORD addr, WORD sectors)
+__attribute__((optimize("O0"))) void M1K_ERASE(BYTE dir, DWORD addr, WORD sectors)
 {
 	/* >> KGD workaround */
 	int	i;
+	bak_MIE();
+	DisableAllInterrupt();
 
 	if ((dir == DIR_EFLH) && ((FLHCTRL5R & 0x0F) > CnstFLHCTRL5R_EFlash_Size_256K))
 	{
@@ -365,6 +401,7 @@ void M1K_ERASE(BYTE dir, DWORD addr, WORD sectors)
 	M1KFLHCTRL1 = W1S_M1K_PE;
 	// poll M1K_*CYC after writing 1 to W1S_M1K*_PE
 	M1k_Check_PE_CycleDone();
+	reStore_MIE();
 }
 
 //=============================================================================
