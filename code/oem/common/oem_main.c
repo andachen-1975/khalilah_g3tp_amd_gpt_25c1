@@ -393,14 +393,6 @@ void DelayTask10ms(void)
  */
 void Hook_Timer10msEventB(void)		// [CHECKED]
 {
-#if (HP_OMEN_KB_BL_ANIMATION)
-
-	if (SystemIsS0)
-	{
-		KBLedDrvManagerT100ms();
-	}
-
-#endif
 #if (HP_4ZONE_PWRON_ANIMATION)
 	FourZoneLed_SpecialCtrlT10ms();
 #endif
@@ -410,6 +402,12 @@ void Hook_Timer10msEventB(void)		// [CHECKED]
 
 	if (SystemIsS0)
 	{
+		//#if (HP_OMEN_KB_BL_ANIMATION)
+		//		KBLedDrvManagerT100ms();
+		//#endif
+#if (HP_4ZONE_ANIMATION_26C1)
+		Service_Led_Main_Func();
+#endif
 #if (EC_QEVENT_DEBUG)
 		/* Qevent debug */
 		QEventDebugFunc();
@@ -469,7 +467,7 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
 	}
 
 #endif
-#if (LIGHTING_CONTROL)
+#if (HP_4ZONE_ANIMATION_26C1 || LIGHTING_CONTROL)
 
 	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
 	if (SystemIsS0 && (LED_Init != Init_Done))

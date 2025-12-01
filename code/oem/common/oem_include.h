@@ -40,7 +40,7 @@
 #include "oem_irq.h"
 #include "oem_lcd.h"
 #include "oem_led.h"
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 	#include "oem_omen_led.h"
 	#include "oem_led_ctrl.h"
 #endif

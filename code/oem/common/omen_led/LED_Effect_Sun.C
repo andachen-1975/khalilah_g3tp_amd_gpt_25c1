@@ -1,6 +1,33 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * LED_Effect_Sun.C
+ *
+ * This file implements the keyboard backlight "Sunlight" LED effect.
+ * The Sunlight effect creates a smooth, cyclical color transition across
+ * four LED zones, simulating the natural progression of sunlight throughout
+ * the day. Each zone independently transitions through predefined color
+ * patterns at configurable speeds.
+ *
+ * Key Features:
+ * - Multi-zone support (4 independent LED zones)
+ * - Configurable animation speed (slow/medium/fast)
+ * - Smooth color interpolation between patterns
+ * - Randomized initial zone states for natural variation
+ * - Frame-rate controlled rendering (25 fps)
+ *
+ * Technical Implementation:
+ * - Color patterns cycle through warm/cool transitions
+ * - Linear interpolation for smooth color blending
+ * - Optimized for 10ms tick-based systems
+ * - Memory-efficient zone state management
+ *
+ * For more details on keyboard backlight effects and LED control,
+ * please contact Quanta Computer Inc.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 
 #define LED_Sunlight        LED_Zoom            // 0x0120 ~ 0x0127, share with zoom variables
@@ -21,14 +48,19 @@ const BYTE Sunlight_Pattern[4][3] =
 	{0xFA, 0x5A, 0x0A},
 };
 
-// =========================================================
-// @subroutine - Setup_Sunlight_Speed
-// @function - Setup_Sunlight_Speed
-// @Upstream - Sun_Init
-// @input    -
-// @return   -
-// @note     - init the speed for OGH/AP set (only 0: slow, 1: middle, 2: quick)
-// =========================================================
+/**
+ * @brief Configures the sunlight LED effect speed based on the current speed setting.
+ *
+ * This function translates the user-defined speed level (0-2) into an internal
+ * speed value used by the sunlight LED effect. The mapping is as follows:
+ * - Speed 0 (slow): Sets internal speed to 2
+ * - Speed 1 (middle): Sets internal speed to 3
+ * - Speed 2 (quick): Sets internal speed to 5
+ * - Any other value defaults to 2 (slow speed)
+ *
+ * @note Modifies the LED_Sunlight.Speed global variable in-place.
+ * @note Higher internal speed values result in faster LED animation.
+ */
 void Setup_Sunlight_Speed(void)
 {
 	switch (LED_Sunlight.Speed)
@@ -50,14 +82,19 @@ void Setup_Sunlight_Speed(void)
 	}
 }
 
-// =========================================================
-// @subroutine - GetSunlightTotalStep
-// @function - GetSunlightTotalStep
-// @Upstream - Sunlight_Service
-// @input    -
-// @return   -
-// @note     - get total max step, change by speed set
-// =========================================================
+/**
+ * @brief Get the total number of steps for the sunlight LED effect animation.
+ *
+ * Calculates the total animation steps based on the configured speed setting.
+ * The step count determines the granularity of the sunlight effect progression.
+ *
+ * @return BYTE The total number of steps for the animation:
+ *              - Returns 127 when Speed is 0 or 1 (maximum steps for slowest/default speed)
+ *              - Returns 128/Speed for other speed values (faster speeds = fewer steps)
+ *
+ * @note Step values range from 0 to the returned total step count
+ * @note Higher speed values result in fewer steps and faster animation
+ */
 BYTE GetSunlightTotalStep(void)
 {
 	if (LED_Sunlight.Speed == 1 || LED_Sunlight.Speed == 0)
@@ -70,14 +107,20 @@ BYTE GetSunlightTotalStep(void)
 	}
 }
 
-// =========================================================
-// @subroutine - ProduceSunlightZoneX_Pattern
-// @function - ProduceSunlightZoneX_Pattern
-// @Upstream - Sunlight_Init
-// @input    -
-// @return   -
-// @note     - init counter and color pattern
-// =========================================================
+/**
+ * @brief Initializes the sunlight zone pattern with random starting values.
+ *
+ * This function generates a random sunlight effect pattern by:
+ * - Randomizing start counters for different sunlight zones (Sunlight_Zx[0], [2], [1], [3])
+ * - Initializing a color pattern value randomly
+ * - Ensuring color pattern avoids specific uniform values (0x00, 0x55, 0xAA, 0xFF)
+ *   by defaulting to 0xD8 (11011000 in binary) when these values are encountered
+ * - Computing the maximum step value and using it to set the final zone counter
+ *
+ * @note The function relies on ITempB05 as a temporary variable for calculations
+ * @note Uses rand() for random number generation, ensure srand() is called before use
+ * @note Modifies global variables: Sunlight_Zx[], SunlightColor, and ITempB05
+ */
 void ProduceSunlightZoneX_Pattern()
 {
 	Sunlight_Zx[0].byte = rand() % ITempB05; // random to get start counter
@@ -94,14 +137,24 @@ void ProduceSunlightZoneX_Pattern()
 	Sunlight_Zx[3].byte = ITempB05 - ((rand() % ITempB05)); // random to get start counter
 }
 
-// =========================================================
-// @subroutine - AdjustmentSunlightColor
-// @function - AdjustmentSunlightColor
-// @Upstream - SunlightZone
-// @input    - ITempB05 for max step
-// @return   -
-// @note     - The current color chases the next set of colors
-// =========================================================
+/**
+ * @brief Adjusts a color value gradually towards a target color value based on a step parameter.
+ *
+ * This function calculates an intermediate color value between the current color and target color
+ * by applying a proportional adjustment based on the given step value. The adjustment is normalized
+ * using the constant ITempB05.
+ *
+ * @param bCurColor The current color value (0-255)
+ * @param bTagetColor The target color value to transition towards (0-255)
+ * @param bStep The step value that determines the rate of transition (0-ITempB05)
+ *              When bStep equals ITempB05, the function returns bTagetColor
+ *              When bStep equals 0, the function returns bCurColor
+ *
+ * @return BYTE The adjusted color value between bCurColor and bTagetColor
+ *
+ * @note The function performs linear interpolation from current to target color
+ * @note ITempB05 is used as the normalization factor for the step calculation
+ */
 BYTE AdjustmentSunlightColor(BYTE bCurColor, BYTE bTagetColor, BYTE bStep)
 {
 	BYTE bColor;
@@ -118,14 +171,28 @@ BYTE AdjustmentSunlightColor(BYTE bCurColor, BYTE bTagetColor, BYTE bStep)
 	}
 }
 
-// =========================================================
-// @subroutine - SunlightZone
-// @function - SunlightZone
-// @Upstream - Sunlight_Service
-// @input    - ITempB05 for max step
-// @return   -
-// @note     - Get the next color value
-// =========================================================
+/**
+ * @brief Applies a sunlight color effect to a specified LED zone with smooth color transitions
+ *
+ * This function implements a dynamic sunlight effect by transitioning between predefined color
+ * patterns. It extracts the current color pattern for the specified zone, calculates the next
+ * pattern, and performs color interpolation based on a counter value.
+ *
+ * @param bZone The LED zone index to apply the sunlight effect (0-3)
+ * @param SunLight Pointer to a star variable structure containing the animation counter
+ *                 - field.Count: Animation frame counter, incremented each call
+ *
+ * @note The function performs the following operations:
+ *       1. Extracts 2-bit color index for the specified zone from SunlightColor
+ *       2. Determines the next color pattern index (wraps around using modulo 4)
+ *       3. Increments the animation counter
+ *       4. Interpolates RGB values between current and next patterns using AdjustmentSunlightColor
+ *       5. Updates SunlightColor when counter reaches ITempB05 threshold
+ *       6. Writes final RGB values to the LED data buffer using zone mapping from LED_Array_Table
+ *
+ * @warning Depends on global variables: ITempB03, ITempB04, ITempB05, SunlightColor,
+ *          LED_Sunlight, SMB_LedD_WrDATA, LED_Array_Table, LedIcType, Sunlight_Pattern
+ */
 void SunlightZone(BYTE bZone, strStarVar *SunLight)
 {
 	ITempB04 = (SunlightColor >> (bZone*2)) & 0x03;        // get color index, [0]bit0,1 - [1]bit2,3 - [2]bit4,5 - [3]bit6,7
@@ -146,14 +213,17 @@ void SunlightZone(BYTE bZone, strStarVar *SunLight)
 	SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][2]] = LED_Sunlight.Color.bBlue;  //B
 }
 
-// =========================================================
-// @subroutine -Sunlight_Init
-// @function - Sunlight_Init
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     - OGH UI only speed
-// =========================================================
+/**
+ * @brief Initializes the sunlight LED effect mode
+ *
+ * This function sets up the sunlight LED effect by initializing the zone pattern,
+ * configuring the sunlight animation speed, and setting the LED mode flag.
+ * The speed configuration is determined by OGH (OMEN Gaming Hub) or the application.
+ *
+ * @note This function should be called every 10ms during operation
+ * @note Sets the global LED_Mode_Flag to _Def_Mode_Sun
+ *
+ */
 void Sun_Init()            // 10ms
 {
 	ProduceSunlightZoneX_Pattern();
@@ -162,14 +232,24 @@ void Sun_Init()            // 10ms
 	LED_Mode_Flag = _Def_Mode_Sun;
 }
 
-// =========================================================
-// @subroutine - Sunlight_Service
-// @function - Sunlight_Service
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     - Takes 1.14ms
-// =========================================================
+/**
+ * @brief Service routine for the Sunlight LED effect, called every 10ms.
+ *
+ * This function implements a frame-rate limited service routine that processes
+ * the Sunlight LED effect at approximately 25 frames per second (every 40ms).
+ * It updates all four sunlight zones and loads the LED driver IC with the new data.
+ *
+ * @note This function should be called at 10ms intervals, but only executes
+ *       the main logic every 4th call (40ms) to maintain 25 fps.
+ *
+ * @details The function performs the following operations:
+ *          - Checks the time base to ensure 40ms has elapsed
+ *          - Resets the LED main time base counter
+ *          - Retrieves the total step count for the sunlight effect
+ *          - Processes all four sunlight zones (0-3) sequentially
+ *          - Preloads the LED driver IC with the calculated data
+ *
+ */
 void Sun_Service()         // 10ms
 {
 	if (Led_Main_TimeBase % 4)	                // about 40ms, as 25 fps

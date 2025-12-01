@@ -1,17 +1,41 @@
+/*
+ * *****************************************************************************
+ * Copyright (C) [Year] Quanta Computer Inc.
+ * All Rights Reserved.
+ *
+ * This software contains confidential information and trade secrets of Quanta
+ * Computer Inc. Use, disclosure, or reproduction is prohibited without the
+ * prior written authorization of Quanta Computer Inc.
+ *
+ * File: LED_OGH_WMI_CMD.C
+ * Description: HP WMI command handler for keyboard backlight control via
+ *              OMEN Gaming Hub (OGH). Processes LED animation modes, zone
+ *              colors, and lighting effects for 4-zone keyboard configurations.
+ * *****************************************************************************
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 #define IsOGH_Static()      (!(AnimationConfig || /*AnimationMode||*/ AnimationModeSelect))        // when all config is 0 zone for static set.
 
-// =========================================================
-// @subroutine - OghThemeNumCovert2MyTheme
-// @function - OghThemeNumCovert2MyTheme
-// @Upstream - HookAinmationProcess
-// @input    -
-// @return   -
-// @note     - covert the OGH theme number to my define theme number
-// =========================================================
+/**
+ * @brief Converts OGH theme configuration to internal theme representation.
+ *
+ * This function maps the global OGH_ThemeConfig value to the corresponding
+ * internal theme identifier used by the system.
+ *
+ * @return BYTE Internal theme identifier:
+ *         - Theme_Starry (5) if OGH_Theme_Galaxxy is selected
+ *         - Theme_Volcano (2) if OGH_Theme_Voicano is selected
+ *         - Theme_Forest (3) if OGH_Theme_Jungle is selected
+ *         - Theme_Ocean (4) if OGH_Theme_Ocean is selected
+ *         - Custom_Theme (66) if OGH_Theme_Custom is selected
+ *         - Theme_Volcano (2) as default for any other value
+ *
+ * @note The function reads from the global variable OGH_ThemeConfig
+ * @note Theme_Volcano is used as the default fallback theme
+ */
 BYTE OghThemeNumCovert2MyTheme(void)
 {
 	switch (OGH_ThemeConfig)
@@ -38,14 +62,32 @@ BYTE OghThemeNumCovert2MyTheme(void)
 	return  Theme_Volcano;              // 2
 }
 
-// =========================================================
-// @subroutine - RunOGH_AnimationRequire
-// @function - RunOGH_AnimationRequire
-// @Upstream - Set_LightBar_Animation -> Gaming20008hCMD
-// @input    -
-// @return   -
-// @note     - process OGH animation command
-// =========================================================
+/**
+ * @brief Processes and configures LED animation based on the selected OGH (Omen Gaming Hub) animation mode.
+ *
+ * This function evaluates the current AnimationModeSelect and configures the appropriate LED animation
+ * parameters including speed, theme, direction, and run mode. It handles various animation effects such as
+ * color cycling, breathing, wave, starlight, raindrop, confetti, and sunshine.
+ *
+ * @note Most animation modes only apply when OGH_ThemeConfig is not set to OGH_Theme_Custom.
+ * @note Some modes (Ghosting, Ripple, OmenX, Audio, Swipe, Static) are currently disabled or unused.
+ *
+ * Supported Animation Modes:
+ * - OGH_ColorCycling (4): Configures color cycling animation with LED_Wave
+ * - OGH_StarLight (5): Configures starlight effect with LED_Zoom
+ * - OGH_Breathing (6): Configures breathing effect with LED_Breath
+ * - OGH_Ghosting (7): Currently unused/disabled
+ * - OGH_Ripple (8): Currently unused/disabled
+ * - OGH_Wave (9): Configures wave animation with directional support
+ * - OGH_OmenX (10): Currently unused/disabled
+ * - OGH_RainDrop (11): Configures raindrop effect with LED_Zoom
+ * - OGH_Audio (12): Currently commented out/disabled
+ * - OGH_Confetti (13): Configures confetti effect (speed only)
+ * - OGH_SunShine (14): Configures sunshine effect (speed only)
+ * - OGH_Swipe (15): Currently commented out/disabled
+ * - OGH_Static (16): Currently commented out/disabled
+ *
+ */
 void RunOGH_AnimationRequire()
 {
 	switch (AnimationModeSelect)
@@ -160,21 +202,30 @@ void RunOGH_AnimationRequire()
 	}
 }
 
-// =========================================================
-// @subroutine - Set_LightBar_Animation
-// @function - Set_LightBar_Animation
-// @Upstream - Gaming20008hCMD
-// @input    -
-// @return   -
-// @note     - process OGH command
-// =========================================================
+/**
+ * @brief Configures and activates the light bar animation mode based on current animation settings.
+ *
+ * This function evaluates the AnimationMode flags to determine the appropriate LED behavior:
+ * - If animation is enabled (b1_Animation_On), it checks for synchronization mode:
+ *   - If b2_Animation_Sync is set, the LED mode is set to sync mode (_Def_Mode13_Sync)
+ *   - Otherwise, it runs the OGH animation requirement routine
+ * - If animation is disabled, the light bar remains in its current state
+ *
+ * Additionally, when perkey_sync is enabled and the keyboard backlight is off,
+ * this function notifies the perkey system to turn on the keyboard LED to match
+ * the light bar behavior changes.
+ *
+ * @note The function contains commented-out code sections for OGH UI control and
+ *       static mode handling that may be enabled in future implementations.
+ *
+ */
 void Set_LightBar_Animation(void)
 {
 	if (IS_MASK_SET(AnimationMode, b1_Animation_On))        // animation on
 	{
 		// if( IS_MASK_SET(AnimationMode, b0_OGH_UI_On) )      // OGH UI on
 		{
-			// if( !Fg_AnimationOn )
+			// if( !b0AnimationOn )
 			// {
 			//     LED_Run_Mode = _Def_Mode20_AnimationOn;     // as lightbar warm-up mode
 			// }
@@ -210,14 +261,22 @@ void Set_LightBar_Animation(void)
 #endif
 }
 
-// =========================================================
-// @subroutine - GetLightZoneColor
-// @function - GetLightZoneColor
-// @Upstream - Gaming20008hCMD
-// @input    -
-// @return   -
-// @note     - process OGH command 20008H 0x04 cmd OGH get light zone current color
-// =========================================================
+/**
+ * @brief Retrieves the RGB color values for a specified LED light zone.
+ *
+ * This function reads the zone index from the input pointer, then retrieves
+ * the corresponding Red, Green, and Blue color values from the LED data array
+ * and writes them sequentially to the provided buffer.
+ *
+ * @param[in,out] ptr Pointer to a buffer where:
+ *                    - Input: First byte contains the zone index
+ *                    - Output: First three bytes will contain R, G, B values respectively
+ *
+ * @note The function modifies the buffer in-place, overwriting the zone index
+ *       with the RGB color values.
+ * @note Assumes SMB_LedD_WrDATA and LED_Array_Table are properly initialized.
+ * @note The zone index is offset by LedIcType when accessing LED_Array_Table.
+ */
 void GetLightZoneColor(BYTE *ptr)
 {
 	BYTE bZone = *ptr;
@@ -226,14 +285,28 @@ void GetLightZoneColor(BYTE *ptr)
 	*ptr   = SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][2]];            // return zone1 B value
 }
 
-// =========================================================
-// @subroutine - OGH_to_IEC_Color_conversion
-// @function - OGH_to_IEC_Color_conversion
-// @Upstream - HookAinmationProcess
-// @input    -
-// @return   -
-// @note     - conversion the 18 static color from OGH pattern to IEC pattern
-// =========================================================
+/**
+ * @brief Converts OGH (OMEN Gaming Hub) color values to IEC color format for keyboard LED zones
+ *
+ * This function performs color conversion from OGH format to IEC format for a 4-zone keyboard.
+ * It first backs up existing colors if certain conditions are met (per-key sync mode), then
+ * copies WMI light zone colors and converts any matching static colors from the 18-color palette.
+ *
+ * @param bKbdType The keyboard type identifier (e.g., KBD_IS_4Zone)
+ *
+ * @note The function operates on global arrays:
+ *       - LedZone[]: Destination array for converted LED zone colors
+ *       - WmiLightZone[]: Source array containing OGH color values
+ *       - Static_18_Color[]: Lookup table containing OGH to IEC color mappings
+ *
+ * @note Uses global variables ITempB05 and ITempB06 as loop counters
+ *
+ * @note In per-key sync mode with 4-zone keyboard and specific diagnostic conditions,
+ *       the function backs up previous colors to F2_BLightTs_Pre_Color array
+ *
+ * @note The function processes 4 zones and checks against 18 predefined static colors
+ *       for exact RGB matches before performing conversion
+ */
 void OGH_to_IEC_Color_conversion(BYTE bKbdType)
 {
 #if perkey_sync
@@ -278,14 +351,39 @@ void OGH_to_IEC_Color_conversion(BYTE bKbdType)
 	}
 }
 
-// =========================================================
-// @subroutine - HookAinmationProcess
-// @function - Hook from comand 20008H sub-0x05 , when all zone color set, then sent to animation mode.
-// @Upstream - Gaming20008hCMD
-// @input    -
-// @return   -
-// @note     - process OGH command 20008H 0x05 cmd OGH set light zone new color
-// =========================================================
+/**
+ * @brief Processes and configures LED animation modes based on OGH (Omen Gaming Hub) settings.
+ *
+ * This function handles the transition between different LED animation modes for keyboard
+ * lighting effects. It processes zone-based color settings and applies the appropriate
+ * animation configuration based on the selected mode.
+ *
+ * @param bZone The zone index being configured (0-based, typically 0-3 for 4 zones)
+ *
+ * @note Special handling for static mode: When all zones are set (bZone == 3), it triggers
+ *       color conversion and mode switching.
+ *
+ * @note Most animation modes only trigger when:
+ *       - OGH_ThemeConfig is set to OGH_Theme_Custom
+ *       - bZone equals 3 (last zone, indicating all zones are configured)
+ *
+ * @details Supported animation modes:
+ *  - OGH_ColorCycling (4): Cycles through colors with configurable speed and theme
+ *  - OGH_StarLight (5): Star-like lighting effect with speed and theme control
+ *  - OGH_Breathing (6): Pulsing brightness effect with speed and theme control
+ *  - OGH_Wave (9): Wave effect moving left or right with configurable direction
+ *  - OGH_RainDrop (11): Raindrop effect with speed and theme control
+ *  - OGH_Audio (12): Audio-reactive mode (requires 2 zones, triggers at bZone == 1)
+ *  - OGH_Swipe (15): Swipe effect with directional control (requires 2 zones, triggers at bZone == 1)
+ *
+ * @details Unsupported/non-synchronized modes:
+ *  - OGH_Ghosting (7)
+ *  - OGH_Ripple (8)
+ *  - OGH_OmenX (10)
+ *  - OGH_Confetti (13)
+ *  - OGH_SunShine (14)
+ *
+ */
 void HookAinmationProcess(BYTE bZone)
 {
 	if (IsOGH_Static())
@@ -420,6 +518,27 @@ void HookAinmationProcess(BYTE bZone)
 	}
 }
 
+/**
+ * @brief Configures LED zones with static colors from WMI gaming data buffer.
+ *
+ * This function sets up static LED mode and assigns RGB color values to four LED zones
+ * from the gaming data buffer. If the current LED mode is not already static mode,
+ * it transitions to static mode (_Def_Mode6_Static).
+ *
+ * @note The function reads color data from GamingDataBuffer starting at index 5.
+ * @note Each LED zone (LedZone[0-3]) is configured with RGB values from consecutive
+ *       buffer positions (3 bytes per zone: Red, Green, Blue).
+ *
+ * Buffer mapping:
+ * - Zone 0: GamingDataBuffer[5-7]   (R, G, B)
+ * - Zone 1: GamingDataBuffer[8-10]  (R, G, B)
+ * - Zone 2: GamingDataBuffer[11-13] (R, G, B)
+ * - Zone 3: GamingDataBuffer[14-16] (R, G, B)
+ *
+ * @pre GamingDataBuffer must contain valid RGB data at indices 5-16.
+ * @post LED_Run_Mode is set to _Def_Mode6_Static if not already in static mode.
+ * @post All four LedZone elements are updated with new RGB values.
+ */
 void OGH_Static_WMI_Test(void)
 {
 	if (LED_Mode_Flag != _Def_Mode6_Static)         // has been at static?, if no, set static mode
@@ -441,14 +560,34 @@ void OGH_Static_WMI_Test(void)
 	LedZone[3].bBlue = GamingDataBuffer[16];
 }
 
-// =========================================================
-// @subroutine - IsOGH_BehaviorChange
-// @function - IsOGH_BehaviorChange
-// @Upstream - Set_LightBar_Animation_200009_0B
-// @input    -
-// @return   -
-// @note     - to check effect mode / speed / direction /theme /color whether to change
-// =========================================================
+/**
+ * @brief Checks if the OGH (Omen Gaming Hub) lighting behavior has changed.
+ *
+ * This function compares the current gaming data buffer with previously stored
+ * lighting effect parameters to determine if any changes have occurred.
+ *
+ * @details The function checks for changes in:
+ * - Animation mode
+ * - Effect speed/direction/theme
+ * - Custom color count
+ * - Audio mode parameters (treble and base intensity for Audio Plus mode)
+ * - Individual RGB color values for each custom color
+ * - Brightness settings
+ *
+ * If all parameters match except brightness, the LED driver is reloaded to
+ * update the brightness immediately.
+ *
+ * @return BYTE Returns TRUE if any lighting effect parameter has changed,
+ *              FALSE if all parameters remain unchanged.
+ *
+ * @note Uses global variables:
+ * - GamingDataBuffer[] - Input buffer containing new lighting parameters
+ * - EffectModet09_0B, EffectModeSelect09_0B, EffectConfig09_0B - Current effect settings
+ * - CustomColorCount09_0B - Number of custom colors
+ * - AudioTreble09_0B, AudioBase09_0B - Audio mode intensity values
+ * - WmiLightZone[] - Current color zone settings
+ * - ITempB01, ITempB02 - Temporary iteration variables
+ */
 BYTE IsOGH_BehaviorChange(void)
 {
 	if (GamingDataBuffer[0] == EffectModet09_0B       &&        // reserve
@@ -494,15 +633,28 @@ BYTE IsOGH_BehaviorChange(void)
 	return TRUE;                                            // return the Lighting effects change
 }
 
-// =========================================================
-// @subroutine - SetupOGH_CustomColor
-// @function - SetupOGH_CustomColor
-// @Upstream - Set_LightBar_Animation_200009_0B
-// @input    -
-// @return   -
-// @note     - copy OGH color set to EC color set
-//             Byte 7 = R (0-255) for color #0
-// =========================================================
+/**
+ * @brief Sets up custom color configurations for OGH (OMEN Gaming Hub) lighting zones.
+ *
+ * This function initializes up to 4 custom color zones by reading RGB values from the
+ * GamingDataBuffer starting at byte 7. Each color is defined by 3 consecutive bytes
+ * representing Red, Green, and Blue values.
+ *
+ * @details
+ * - Processes up to 4 custom color zones (indexed 0-3)
+ * - RGB data starts at byte 7 in GamingDataBuffer
+ * - Each color occupies 3 bytes (R, G, B)
+ * - If the zone index is less than CustomColorCount09_0B, RGB values are copied from GamingDataBuffer
+ * - Otherwise, RGB values are cleared (set to 0)
+ *
+ * @note Uses global variables:
+ *       - WmiLightZone[]: Array to store the RGB color values for each zone
+ *       - GamingDataBuffer[]: Source buffer containing the color data
+ *       - CustomColorCount09_0B: Number of active custom colors to configure
+ *       - ITempB01, ITempB02: Temporary iteration variables
+ *
+ * @warning Assumes GamingDataBuffer has sufficient size (at least 19 bytes: 7 offset + 4 colors * 3 bytes)
+ */
 void SetupOGH_CustomColor()
 {
 	for (ITempB01=0; ITempB01<4; ITempB01++)            // custom color count number(0~3)
@@ -524,31 +676,56 @@ void SetupOGH_CustomColor()
 	}
 }
 
-// =========================================================
-// @subroutine - Set_LightBar_Animation_200009_0B
-// @function - Set_LightBar_Animation_200009_0B
-// @Upstream - Gaming20009hCMD command type 0x0B
-// @input    -
-// @return   -
-// @note     - process OGH command
-// Some command examples here:
-// Static - All Zone - Medium - Left - Galaxy - Brightness 100 - Red: Input(00, 00, 15, 64, 00, 00, 04, FF,00,00,  FF,00,00,  FF,00,00,  FF,00,00, ...)
-// Sync : Input(00, 01, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00...)
-// Color Cycle - Medium - Left - Galaxy - Brightness 10: Input (00, 02, 15, 0A, 00, 00, 00, 00...)
-// Starlight - Medium - Left - Brightness 100  - Custom (Red, Green, Blue, White) : Input (00, 03, 15, 64, 00, 00, 04, FF,00,00, 00,FF,00, 00,00,FF, FF,FF,FF)
-// Set Lighting bar Animation
-// Byte 0 = (Reserve for Zone )
-// Byte 1 = Mode (Static, Sync, Color cycling, etc.)
-// Byte 2: Animation Configuration
-// Byte 3 = Brightness (value from 0 to 100)
-// Byte 4 = Treble Intensity (value from 0 to 100) (For Audio Pulse mode only)
-// Byte 5 = Bass Intensity (value from 0 to 100) (For Audio Pulse mode only)
-// Byte 6 = Color count // 1-4 (For Static and Animation Theme Custom)
-// Byte 7~9 = R/G/B (0-255) for color #0(Zone1)
-// Byte 10~12 = R/G/B (0-255) for color #1(Zone2)
-// Byte 13~15 = R/G/B (0-255) for color #2(Zone3)
-// Byte 16~18 = R/G/B (0-255) for color #3(Zone4)
-// =========================================================
+/**
+ * @brief Sets the light bar animation mode based on OGH WMI command 0x20009_0B
+ *
+ * This function processes the effect mode selection and configures the appropriate
+ * LED animation parameters including speed, theme, and direction. It handles various
+ * animation modes such as static, breathing, wave, starlight, etc.
+ *
+ * Supported animation modes:
+ * - Static (0): Converts OGH color to IEC color and sets static mode
+ * - Sync Per-key (1): Synchronizes with per-key lighting
+ * - Color Cycling (2): Cycles through colors with configurable speed
+ * - Starlight (3): Star effect with configurable speed and theme
+ * - Breathing (4): Breathing effect with configurable speed and theme
+ * - Wave (6): Wave effect with configurable speed, theme, and direction
+ * - Rain Drop (7): Rain drop effect with configurable speed and theme
+ * - Audio (8): Audio-reactive mode
+ * - Confetti (9): Confetti effect with configurable speed
+ * - Sunshine (10): Sunshine effect with configurable speed
+ * - Swipe (11): Swipe effect with configurable speed, theme, and direction
+ *
+ * @note The function uses global variables:
+ *       - EffectModeSelect09_0B: Selected effect mode
+ *       - OGH_09_0B_SpeedConfig: Speed configuration
+ *       - OGH_09_0B_DirectConfig: Direction configuration
+ *       - LED_Run_Mode: Current LED running mode (output)
+ *       - Previous_LED_Run_Mode: Saves previous LED mode
+ *
+ * @note If perkey_sync is enabled and keyboard backlight is off, this function
+ *       will turn on the keyboard LED to synchronize with the light bar changes
+ *
+ * @note OGH command
+ * Some command examples here:
+ * 	Static - All Zone - Medium - Left - Galaxy - Brightness 100 - Red: Input(00, 00, 15, 64, 00, 00, 04, FF,00,00,  FF,00,00,  FF,00,00,  FF,00,00, ...)
+ * 	Sync : Input(00, 01, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00...)
+ * 	Color Cycle - Medium - Left - Galaxy - Brightness 10: Input (00, 02, 15, 0A, 00, 00, 00, 00...)
+ * 	Starlight - Medium - Left - Brightness 100  - Custom (Red, Green, Blue, White) : Input (00, 03, 15, 64, 00, 00, 04, FF,00,00, 00,FF,00, 00,00,FF, FF,FF,FF)
+ * 	Set Lighting bar Animation
+ * 		Byte 0 = (Reserve for Zone )
+ * 		Byte 1 = Mode (Static, Sync, Color cycling, etc.)
+ * 		Byte 2 = Animation Configuration
+ * 		Byte 3 = Brightness (value from 0 to 100)
+ * 		Byte 4 = Treble Intensity (value from 0 to 100) (For Audio Pulse mode only)
+ * 		Byte 5 = Bass Intensity (value from 0 to 100) (For Audio Pulse mode only)
+ * 		Byte 6 = Color count // 1-4 (For Static and Animation Theme Custom)
+ * 		Byte 7~9 = R/G/B (0-255) for color #0(Zone1)
+ * 		Byte 10~12 = R/G/B (0-255) for color #1(Zone2)
+ * 		Byte 13~15 = R/G/B (0-255) for color #2(Zone3)
+ * 		Byte 16~18 = R/G/B (0-255) for color #3(Zone4)
+ * @return void
+ */
 void Set_LightBar_Animation_200009_0B(void)
 {
 	switch (EffectModeSelect09_0B)              // judge the animation set by OGH
@@ -647,18 +824,30 @@ void Set_LightBar_Animation_200009_0B(void)
 #endif
 }
 
-// =========================================================
-// @subroutine - ProcessOGH_4ZoneColor
-// @function - ProcessOGH_4ZoneColor
-// @Upstream - Gaming20009hCMD command type 0x03
-// @input    -
-// @return   -
-// @note     - process OGH command
-// Blue region(Right): color # 8 (byte 25 ~ 27) (Zone 1)
-// Purple region(Middle): color # 9 (byte 28 ~ 30) (Zone 2)
-// Orange region(Left): color # 10 (byte 31 ~ 33) (Zone 3)
-// Yellow region (WASD): color # 11 (byte 34 ~ 36) (Zone 4)
-// =========================================================
+/**
+ * @brief Processes 4-zone color configuration from OGH (Omen Gaming Hub) WMI command data.
+ *
+ * This function extracts RGB color values for 4 keyboard zones from the gaming data buffer,
+ * converts them to IEC color format, and sets the LED mode to static if not already set.
+ *
+ * The function performs the following operations:
+ * 1. Iterates through 4 zones (0-3) to extract RGB color values
+ * 2. Reads color data starting from byte 25 (0x19) in the gaming data buffer
+ * 3. Each zone's color consists of 3 consecutive bytes (R, G, B)
+ * 4. Converts OGH color format to IEC color format
+ * 5. Sets LED mode to static (Mode 6) if not already in static mode
+ *
+ * @note Color data is expected to be in the GamingDataBuffer starting at offset 0x19
+ * @note Each color zone requires 3 bytes (RGB) in the buffer
+ * @note The function uses global variables: GamingDataBuffer, WmiLightZone, LED_Mode_Flag, LED_Run_Mode
+ *
+ * @note OGH command
+ * Blue region(Right): 		color # 8 	(byte 25 ~ 27) (Zone 1)
+ * Purple region(Middle): 	color # 9 	(byte 28 ~ 30) (Zone 2)
+ * Orange region(Left): 	color # 10 	(byte 31 ~ 33) (Zone 3)
+ * Yellow region (WASD): 	color # 11 	(byte 34 ~ 36) (Zone 4)
+ *
+ */
 void ProcessOGH_4ZoneColor(void)
 {
 	for (ITempB01=0; ITempB01<4; ITempB01++)            // custom color count number(0~3)
@@ -680,18 +869,30 @@ void ProcessOGH_4ZoneColor(void)
 	}
 }
 
-// =========================================================
-// @subroutine - Get_4ZoneColorRGB
-// @function - Get_4ZoneColorRGB
-// @Upstream - Gaming20009hCMD command type 0x02
-// @input    -
-// @return   -
-// @note     - process OGH command
-// Blue region(Right): color # 8 (byte 25 ~ 27) (Zone 1)
-// Purple region(Middle): color # 9 (byte 28 ~ 30) (Zone 2)
-// Orange region(Left): color # 10 (byte 31 ~ 33) (Zone 3)
-// Yellow region (WASD): color # 11 (byte 34 ~ 36) (Zone 4)
-// =========================================================
+/**
+ * @brief Retrieves RGB color values for 4 LED zones and stores them in the gaming data buffer.
+ *
+ * This function iterates through 4 LED zones and extracts their RGB color values from the
+ * SMB_LedD_WrDATA array based on the LED_Array_Table mapping. The color values are then
+ * stored in the GamingDataBuffer starting at byte 25 (0x19).
+ *
+ * @note Each zone's color data consists of 3 bytes (Red, Green, Blue).
+ * @note The starting position in GamingDataBuffer is 0x19 (byte 25).
+ * @note Uses global variables: ITempB01, ITempB02, GamingDataBuffer, SMB_LedD_WrDATA,
+ *       LED_Array_Table, and LedIcType.
+ *
+ * @note OGH command
+ * Blue region(Right): 		color # 8 	(byte 25 ~ 27) (Zone 1)
+ * Purple region(Middle): 	color # 9 	(byte 28 ~ 30) (Zone 2)
+ * Orange region(Left): 	color # 10 	(byte 31 ~ 33) (Zone 3)
+ * Yellow region (WASD): 	color # 11 	(byte 34 ~ 36) (Zone 4)
+ *
+ * @pre LED_Array_Table must be properly initialized with LED zone mappings.
+ * @pre SMB_LedD_WrDATA must contain valid RGB color data.
+ * @pre LedIcType must be set to the correct LED IC type index.
+ *
+ * @post GamingDataBuffer bytes [0x19 to 0x24] are populated with RGB values for 4 zones.
+ */
 void Get_4ZoneColorRGB(void)
 {
 	for (ITempB01=0; ITempB01<4; ITempB01++)

@@ -1,6 +1,16 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * This file contains proprietary code for keyboard backlight ghosting effects.
+ * The ghosting effect creates a dynamic animation where LED zones light up
+ * with cycling color patterns, creating a "ghost" that moves across zones.
+ *
+ * For more details on keyboard backlight implementation and ghosting effects,
+ * please refer to Quanta's technical documentation.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 #define LED_Ghosting            LED_Zoom            // share with zoom variables
 #define LightZone               LED_Ghosting.Direct
@@ -19,6 +29,27 @@ const BYTE PerkeyColor_Array[5][3] =
 	{0x0F, 0x0F, 0x84}, {0xF9, 0xF9, 0x0F}  // Ocean
 };
 
+/**
+ * @brief Generates and manages color transitions for LED ghosting effect
+ *
+ * This function implements a two-phase color animation:
+ * Phase 1 (Sel_i == 0): Initializes RGB color values based on the selected color pattern
+ * Phase 2 (Sel_i == 1): Gradually darkens the colors over 50 steps to create a fading effect
+ *
+ * @param PerkeyColor_Sel Color pattern selector (0x00, 0x01, or 0x02)
+ *                        - 0x00: Sets R=0xF9, G from array, B=0x0F
+ *                        - 0x01: Sets R and G from array, B=0x0F
+ *                        - 0x02: Sets R and G from array, B=0xF9
+ *
+ * @note Uses global variables:
+ *       - Sel_i: State indicator (0=initialize, 1=darken)
+ *       - Sel_test: Counter for darkening steps (0-50)
+ *       - R_Color, G_Color, B_Color: Current RGB values
+ *       - PerkeyColor_Array: Source color data array
+ *       - B_Count: Index into color array
+ *
+ * @warning Color values are clamped to 0 as minimum to prevent underflow
+ */
 void ColorSerial_Selection(BYTE PerkeyColor_Sel)
 {
 	if (Sel_i == 0)         // generator a new patter
@@ -71,6 +102,20 @@ void ColorSerial_Selection(BYTE PerkeyColor_Sel)
 	}
 }
 
+/**
+ * @brief Initializes the Ghosting LED effect mode.
+ *
+ * This function sets up the initial state for the Ghosting LED effect by:
+ * - Setting the ghosting speed to 5
+ * - Resetting the light zone to 0
+ * - Configuring all LEDs (PWM0 to PWM14) to full brightness (0xFF) for RGB channels
+ * - Setting the LED mode flag to Ghosting mode
+ *
+ * @note All LED color channels (R, G, B) are initialized to maximum value (0xFF)
+ * @note The Led_Max_Brightness line is commented out but would set brightness to 0xAF if enabled
+ *
+ * @return void
+ */
 void Ghosting_Init()
 {
 	BYTE x;
@@ -88,6 +133,28 @@ void Ghosting_Init()
 	LED_Mode_Flag = _Def_Mode_Ghosting;
 }
 
+/**
+ * @brief Service routine for the Ghosting LED effect
+ *
+ * This function implements a ghosting animation effect for LEDs, where a single LED zone
+ * lights up with a cycling color pattern. The effect creates a "ghost" that appears to
+ * move across different zones.
+ *
+ * @details
+ * - Checks if enough time has elapsed based on LED_Ghosting.Speed before processing
+ * - Randomly selects a light zone (0-3) when Sel_i is 0 using the 1ms timer
+ * - Clears all LED colors (R, G, B) for all LED positions
+ * - Cycles through 3 different color patterns using ColorSerial_Selection()
+ * - Illuminates only the selected zone with the current color pattern
+ * - Updates the LED driver IC with the new data
+ *
+ * @note This function should be called periodically from the main LED service loop
+ * @note The speed of the effect is controlled by LED_Ghosting.Speed
+ * @note Uses global variables: Led_Main_TimeBase, Sel_i, LightZone, B_Count, LedIcType
+ * @note Modifies global arrays: SMB_LedD_WrDATA
+ *
+ * @return void
+ */
 void Ghosting_Service()
 {
 	BYTE x;

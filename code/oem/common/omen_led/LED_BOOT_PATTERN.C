@@ -1,6 +1,12 @@
+/*
+ * @copyright
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ * This file contains the proprietary keyboard backlight boot pattern data.
+ */
+
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 const s4ZONE PostBootPattern[248] =
 {
 	//     Zone1       Zone2       Zone3           Zone4

@@ -11,7 +11,7 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-#if (LIGHTING_CONTROL)
+//#if (LIGHTING_CONTROL)
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 /*
@@ -98,43 +98,6 @@ void NCT7362_Led_Init(void)
 	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DOUT_POL;
 	I2C_WR_BUFFER[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
 	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0);
-#if (HP_4ZONE_PWRON_ANIMATION)
-
-	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation))
-	{
-		CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
-		NCT7362_LedWmiMode4Pattern(0);
-		NCT7362_Led_On_Off();		/* set all channels on */
-		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
-		return;
-	}
-
-#endif
-
-	switch (u8ColorMode)
-	{
-	case Mode0:
-	case Mode1:
-	case Mode2:
-		if (u8KBLed_Status == KBBL_FULL)
-		{
-			NCT7362_LedWmiMode4Pattern(100);
-		}
-		else if (u8KBLed_Status == KBBL_HALF)
-		{
-			NCT7362_LedWmiMode4Pattern(50);
-		}
-		else
-		{
-			NCT7362_LedWmiMode4Pattern(0);
-		}
-
-		break;
-
-	default:
-		break;
-	}
-
 	NCT7362_Led_On_Off();
 	KbledRamDebug(0x11);
 }
@@ -1002,5 +965,5 @@ void NCT7362_Test(void)
 //==============================================================================//
 
 #endif // #ifdef SUPPORT_LEDDRV_NCT7362
-#endif // #if (LIGHTING_CONTROL)
+//#endif // #if (LIGHTING_CONTROL)
 

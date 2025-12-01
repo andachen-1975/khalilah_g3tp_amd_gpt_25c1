@@ -1,7 +1,8 @@
 #ifndef OEM_LEDDRV_NCT7362_H
 #define OEM_LEDDRV_NCT7362_H
 
-#if (LIGHTING_CONTROL)
+
+#ifdef SUPPORT_LEDDRV_NCT7362
 	#define SmLed_Ch						SMbusCh5
 	#define NCT7362_SMB_ADDR				0x46
 	//ADDRESS: AD0 : 0  AD1: 0  AD2: 1
@@ -505,8 +506,7 @@
 	#define NCT_Zone4_Green         0xA4
 	#define NCT_Zone4_Blue          0xA6
 
-
-
+	extern UINT8 NCT7362_RGB_LedPatternWrite(void);
 	extern void NCT7362_OGH_Led_Task_Reload(void);
 	extern void NCT7362_Initial_Data(void);
 	extern void NCT7362_OGH_Led_Task_4ZoneKBLighting(void);

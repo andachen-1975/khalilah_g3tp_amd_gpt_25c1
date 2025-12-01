@@ -1,6 +1,18 @@
+/*
+ * COPYRIGHT(c) QUANTA COMPUTER INC. ALL RIGHTS RESERVED.
+ *
+ * This file contains proprietary information of Quanta Computer Inc.
+ * and is protected by copyright laws and international treaties.
+ *
+ * Keyboard Backlight Star Light Effect Implementation
+ *
+ * This module implements the StarLight LED animation effect for keyboard backlighting,
+ * featuring randomized twinkling stars across multiple LED zones with configurable
+ * speed, color patterns, and themes.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 
 BYTE bStarUpColorStep;
@@ -31,14 +43,24 @@ BYTE bStarUpColorStep;
 #define CStarSpeedMedium        4
 #define CStarSpeedFast          8
 
-// =========================================================
-// @subroutine - Init_StarLight_Pattern
-// @function - Init_StarLight_Pattern
-// @Upstream - Star_Init
-// @input    -
-// @return   -
-// @note     - init the star light pattern
-// =========================================================
+/**
+ * @brief Initializes the StarLight LED pattern based on configuration settings.
+ *
+ * This function configures LED zones for the StarLight effect based on three possible modes:
+ * 1. Custom Advance mode - copies LED color data directly from WmiLightZone to LedZone
+ * 2. Custom Color mode - assigns 1-4 custom colors from omem_custom array to LED zones
+ * 3. Theme mode - selects predefined color patterns (Volcano, Forest, or Ocean) from Dojo_Color_code
+ *
+ * @details
+ * - Custom Advance: Copies RGB values for 4 zones (12 bytes total) from WmiLightZone
+ * - Custom Color: Supports 1-4 custom colors, remaining zones are set to black (0,0,0)
+ * - Theme: Loads 3 zones from the selected theme pattern, 4th zone set to black
+ *
+ * @note The function modifies the global LedZone array with RGB color values
+ * @note Default theme is Volcano if no specific theme is selected
+ *
+ * @return void
+ */
 void Init_StarLight_Pattern(void)
 {
 	BYTE    i, j;
@@ -115,14 +137,22 @@ void Init_StarLight_Pattern(void)
 	}
 }
 
-// =========================================================
-// @subroutine - Setup_StarLight_Speed
-// @function - Setup_StarLight_Speed
-// @Upstream - Star_Init
-// @input    -
-// @return   -
-// @note     - init the speed for OGH/AP set (only 0: slow, 1: middle, 2: quick)
-// =========================================================
+/**
+ * @brief Configures the starlight LED effect speed settings.
+ *
+ * This function sets the speed parameters for the starlight LED effect based on
+ * the current speed setting in LED_Star.Speed. It adjusts both the overall effect
+ * speed and the color transition step value accordingly.
+ *
+ * The function maps the following speed modes:
+ * - OGH_Speed_Slow: Sets slow speed with slower color transitions
+ * - OGH_Speed_Medium: Sets medium speed with moderate color transitions
+ * - OGH_Speed_Fast: Sets fast speed with quicker color transitions
+ * - Default: Falls back to medium speed for any undefined speed values
+ *
+ * @note Modifies global variables LED_Star.Speed and bStarUpColorStep
+ * @note If an invalid speed value is provided, defaults to medium speed
+ */
 void Setup_StarLight_Speed(void)
 {
 	switch (LED_Star.Speed)
@@ -149,14 +179,22 @@ void Setup_StarLight_Speed(void)
 	}
 }
 
-// =========================================================
-// @subroutine - GetStarLightPattern
-// @function - GetStarLightPattern
-// @Upstream - Star_Service
-// @input    -
-// @return   -
-// @note     - to generation a new pattern for star display
-// =========================================================
+
+/**
+ * @brief Generates a random LED zone index for the starlight effect pattern.
+ *
+ * This function iterates through LED zones 1-3 and finds the first zone where
+ * all color components (red, green, blue) are zero (off). It then returns a
+ * random zone index between 0 and the index of the first "off" zone (exclusive).
+ *
+ * @return A random BYTE value in the range [0, i), where i is the index of the
+ *         first LED zone with all color components set to zero, or 4 if all zones
+ *         are active. Returns 0 if zone 1 is off, random(0-1) if zone 2 is off,
+ *         or random(0-2) if zone 3 is off, or random(0-3) if all zones are on.
+ *
+ * @note This function depends on the global LedZone array being properly initialized.
+ * @note Uses rand() function which should be seeded appropriately before use.
+ */
 BYTE GetStarLightPattern()
 {
 	BYTE i;
@@ -172,14 +210,24 @@ BYTE GetStarLightPattern()
 	return (rand() % i);
 }
 
-// =========================================================
-// @subroutine - GetStarLightNewZone
-// @function - GetStarLightNewZone
-// @Upstream - Star_Service
-// @input    -
-// @return   -
-// @note     - to generation a new zone for star display
-// =========================================================
+/**
+ * @brief Generates a new random zone for the starlight LED effect.
+ *
+ * This function randomly selects a zone (0-3) for the starlight effect, ensuring
+ * that the selected zone is different from the current zone and that the zone is
+ * not already active (LED_Star_x[bZone].byte is zero).
+ *
+ * The function implements a retry mechanism to avoid dead locks:
+ * - If the same zone is randomly selected more than 2 times, it automatically
+ *   selects the next sequential zone (current zone + 1) modulo 4.
+ *
+ * @return BYTE The newly selected zone number (0-3) for the starlight effect.
+ *
+ * @note The function updates LED_Star.Duration with the newly selected zone.
+ * @note Only zones 0-3 (4 zones total) are valid.
+ * @note The function guarantees termination by forcing a different zone after
+ *       2 failed attempts.
+ */
 BYTE GetStarLightNewZone(void)
 {
 	BYTE bZone, bRetry = 0;
@@ -201,14 +249,21 @@ BYTE GetStarLightNewZone(void)
 	return bZone;                               // return new zone
 }
 
-// =========================================================
-// @subroutine - GetStarLightTotalStep
-// @function - GetStarLightTotalStep
-// @Upstream - Star_Service
-// @input    -
-// @return   -
-// @note     - get total max step, change by speed set
-// =========================================================
+/**
+ * @brief Calculates the total number of steps for the starlight LED effect based on the current speed setting.
+ *
+ * This function determines how many steps are required for the starlight animation cycle.
+ * The speed value controls the granularity of the animation - lower speeds result in more steps
+ * for smoother transitions, while higher speeds reduce the number of steps for faster animations.
+ *
+ * @return BYTE The total number of steps for the starlight effect:
+ *         - Returns CMaxStarStep if speed is 0 or 1 (minimum speed, maximum steps)
+ *         - Returns (CMaxStarStep+1)/LED_Star.Speed for other speed values
+ *
+ * @note Speed is clamped to a minimum value of 1 to prevent division by zero
+ * @note CMaxStarStep is typically 127 or 255, representing the maximum step count
+ * @note The function modifies LED_Star.Speed when it's 0 or 1, setting it to 1
+ */
 BYTE GetStarLightTotalStep(void)
 {
 	if (LED_Star.Speed == 1 || LED_Star.Speed == 0)
@@ -222,14 +277,20 @@ BYTE GetStarLightTotalStep(void)
 	}
 }
 
-// =========================================================
-// @subroutine - NeedProduceNewStarZone
-// @function - NeedProduceNewStarZone
-// @Upstream - Star_Service
-// @input    -
-// @return   -
-// @note     - to check the new znoe need to produce or not
-// =========================================================
+/**
+ * @brief Checks if a new star zone needs to be produced in the LED star light effect.
+ *
+ * This function iterates through all available star zones (0-3) to determine if a new
+ * star zone should be created. A new star zone is needed when an empty zone is found
+ * (indicated by LED_Star_x[bZone].byte being 0) and the LED star step is at its initial
+ * position (Step == 0).
+ *
+ * @return BYTE Returns TRUE (non-zero) if a new star zone should be produced when an
+ *              empty zone is found and LED_Star.Step is 0, otherwise returns FALSE.
+ *
+ * @note This function checks up to 4 star zones (indices 0-3).
+ * @note The function depends on global variables LED_Star_x[] and LED_Star.
+ */
 BYTE NeedProduceNewStarZone(void)
 {
 	BYTE bZone;
@@ -242,14 +303,29 @@ BYTE NeedProduceNewStarZone(void)
 	return FALSE;
 }
 
-// =========================================================
-// @subroutine - Star_Star
-// @function - Star_Star
-// @Upstream - Star_Service
-// @input    -
-// @return   -
-// @note     - to process star behave
-// =========================================================
+/**
+ * @brief Generates and updates a starlight effect for a specific LED zone.
+ *
+ * This function controls the brightness fade-in and fade-out animation for a single
+ * LED zone to create a twinkling star effect. It manages the color intensity based
+ * on the current animation state and updates the LED data buffer accordingly.
+ *
+ * @param bZone The LED zone index (0-3) to apply the starlight effect to
+ * @param Star Pointer to the star variable structure containing the current brightness
+ *             state (0-255) for this zone. A value of 0 means no active starlight.
+ *
+ * @details The function performs the following operations:
+ *          - Extracts color index and direction (fade-in/fade-out) from global state
+ *          - Calculates RGB values based on current brightness level
+ *          - Handles fade-in phase: increases brightness by bStarUpColorStep until 255
+ *          - Handles fade-out phase: decreases brightness by LED_Star.Speed steps
+ *          - Updates the LED data buffer with calculated RGB values
+ *          - Manages state transitions between light-up and light-down phases
+ *
+ * @note Uses global variables: bStarColor, bStarDir, LedZone, LED_Star,
+ *       bStarUpColorStep, SMB_LedD_WrDATA, LED_Array_Table, LedIcType
+ * @note Modifies global state: bStarDir (direction bits for the specified zone)
+ */
 void Star_Star(BYTE bZone, strStarVar *Star)
 {
 	LED_Star.Color.bRed = LED_Star.Color.bGreen = LED_Star.Color.bBlue = 0;
@@ -303,14 +379,26 @@ void Star_Star(BYTE bZone, strStarVar *Star)
 	SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][2]] = LED_Star.Color.bBlue;  //B
 }
 
-// =========================================================
-// @subroutine - Star_Init
-// @function - Star_Init
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     - Initilize the starlight for begin
-// =========================================================
+/**
+ * @brief Initializes the Star Light LED effect (Mode 7)
+ *
+ * This function sets up the starlight LED effect by initializing all related
+ * parameters and configurations. It prepares the LED system for the starlight
+ * animation pattern with default settings.
+ *
+ * Initialization includes:
+ * - Initializes the starlight pattern from OGH configuration
+ * - Sets up animation speed from OGH/application settings
+ * - Resets RGB color values to zero (off state)
+ * - Clears all star position registers (LED_Star_x[0-3])
+ * - Sets duration to 99 cycles
+ * - Resets animation step counter
+ * - Configures direction to shift right
+ * - Sets LED mode flag to starlight mode (Mode 7)
+ * - Initializes color and direction tracking variables
+ *
+ * @note This function is called when transitioning to LED Mode 7 (Star effect)
+ */
 void Star_Init(void)                    // 7
 {
 	Init_StarLight_Pattern();               // initialize the OGH pattern
@@ -333,14 +421,27 @@ void Star_Init(void)                    // 7
 	LED_Mode_Flag = _Def_Mode7_Star;
 }
 
-// =========================================================
-// @subroutine - Star_Service
-// @function - Star_Service
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     - service the starlight
-// =========================================================
+/**
+ * @brief Service routine for starlight LED effect, called every 10ms
+ *
+ * This function manages the starlight LED effect by:
+ * - Running at approximately 40ms intervals (every 4th call)
+ * - Generating new star zones at specific intervals with randomized parameters
+ * - Managing star lifecycle including fade-in timing and pattern length
+ * - Processing starlight effects for all 4 LED zones
+ * - Updating LED driver with calculated starlight data
+ *
+ * The function uses a time-based state machine that:
+ * 1. Determines when to create a new star zone (NeedProduceNewStarZone)
+ * 2. Randomly selects zone location, color pattern, and duration
+ * 3. Tracks star effect progression through step counter
+ * 4. Processes each zone's starlight effect independently
+ * 5. Loads the final data into the LED driver IC
+ *
+ * @note Called every 10ms but executes main logic every ~40ms
+ * @note Manages 4 independent star zones with randomized parameters
+
+ */
 void Star_Service(void)         // 10ms     //7
 {
 	if (Led_Main_TimeBase % 4)	        // about 4*10ms = 40ms.

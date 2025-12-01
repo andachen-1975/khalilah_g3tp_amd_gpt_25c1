@@ -1127,3 +1127,386 @@ void ProcessTestModeLed(void)
 }
 #endif
 
+
+#if (HP_4ZONE_ANIMATION_26C1)
+
+const BL_Addr Led_4Zone_Addresstable[] =
+{
+	//		Address				ACK
+#ifdef SUPPORT_LEDDRV_TLC59116
+	{TLC_SMB_ADDR,		TLC59116_Addr,	TLC59116_Led_Init},	// Bit0 ; OMEN set 1 ; Victus17 set 0
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+	{NXP_SMB_ADDR,		NXP9955B_Addr,	NXP9955B_Led_Init},	// Bit1 ; OMEN set 1 ; Victus17 set 0
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+	{NCT7362_SMB_ADDR,	NCT7362Y_Addr,	NCT7362_Led_Init},	// Bit2 ; OMEN set 0 ; Victus17 set 1
+#endif
+};
+
+/**
+ * @brief Scans and initializes 4-zone keyboard backlight addresses.
+ *
+ * Iterates through the Led_4Zone_Addresstable array, attempting to communicate with each device
+ * using I2CCompatibleWrite2Read. If a device responds, its corresponding ACK bit is set in LED_Address,
+ * its initialization function is called, and the LED_Init flag is set to Init_Done.
+ */
+void KB_BL_4ZoneAddrScanT50ms(void)
+{
+	BYTE i;
+
+	for (i = 0x00; i < (sizeof(Led_4Zone_Addresstable)/sizeof(BL_Addr)); i++)
+	{
+		if (I2CCompatibleWrite2Read(SmLed_Ch, Led_4Zone_Addresstable[i].Address, 1, 0, 0, 0))
+		{
+			SET_MASK(LED_Address, Led_4Zone_Addresstable[i].ACK);
+			(Led_4Zone_Addresstable[i].Init)();
+			LED_Init = Init_Done;
+		}
+	}
+}
+
+/**
+ * @brief Initializes the keyboard LED power and color settings.
+ *
+ * This function sets up the default color mode, color values for four zones,
+ * and brightness levels for the keyboard LEDs. It also initializes the LED driver
+ * hardware if supported (TLC59116, NXP9955B, NCT7362). If HP 4-zone color tuning
+ * is enabled, it sets up the default RGB values for 18 predefined color presets.
+ *
+ * The function should be called during system initialization to ensure the keyboard
+ * backlight is configured with the correct default values and hardware is properly initialized.
+ *
+ * @note This function relies on several global variables and conditional compilation
+ *       flags to determine which hardware and features are initialized.
+ */
+void KBLedPowerInit(void)
+{
+	u8Wmi_ColorMode = Mode0;
+	u8ColorMode = u8Wmi_ColorMode;
+	/* OGH FourZone Default Value */
+	u8Wmi_Brightness = 0;
+	u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+	u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+#ifdef SUPPORT_LEDDRV_TLC59116
+	TLC59116_Initial_Data();
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+	NXP9955B_Initial_Data();
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+	NCT7362_Initial_Data();
+#endif
+}
+
+/**
+ * @brief Clears the LED buffer for the currently selected LED driver.
+ *
+ * This function checks the current LED driver address (LED_Address) and calls the appropriate
+ * function to clear the LED buffer for the corresponding driver. Supported drivers are
+ * conditionally compiled based on the following macros:
+ * - SUPPORT_LEDDRV_TLC59116: Calls TLC59116_ClearAllLedBuffer() if TLC59116_Addr is selected.
+ * - SUPPORT_LEDDRV_NXP9955B: Calls NXP9955B_ClearAllLedBuffer() if NXP9955B_Addr is selected.
+ * - SUPPORT_LEDDRV_NCT7362: Calls NCT7362_ClearAllLedBuffer() if NCT7362Y_Addr is selected.
+ *
+ * @note Ensure that the appropriate SUPPORT_LEDDRV_* macros are defined to enable support
+ *       for the corresponding LED drivers.
+ */
+void ClearLEDBuffer(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_ClearAllLedBuffer();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_ClearAllLedBuffer();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_ClearAllLedBuffer();
+		break;
+#endif
+	}
+}
+
+/**
+ * @brief Resets the WMI (Windows Management Instrumentation) mode for the currently selected LED driver.
+ *
+ * This function checks the current LED driver address (LED_Address) and calls the appropriate
+ * reset function for the detected LED driver. Supported drivers include TLC59116, NXP9955B, and NCT7362,
+ * depending on which macros are enabled at compile time.
+ *
+ * The function does nothing if the current LED driver address does not match any supported driver.
+ *
+ */
+void LedWmiModeReset(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_LedWmiModeReset();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_LedWmiModeReset();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_LedWmiModeReset();
+		break;
+#endif
+	}
+}
+
+/**
+ * @brief Sets the LED pattern for WMI Mode 4 based on the specified brightness percentage.
+ *
+ * This function selects the appropriate LED driver based on the current LED address
+ * and applies the WMI Mode 4 pattern with the given brightness percentage.
+ * The function supports multiple LED drivers, including TLC59116, NXP9955B, and NCT7362,
+ * depending on the compile-time configuration.
+ *
+ * @param percent The brightness percentage to set for the WMI Mode 4 pattern (0-100).
+ */
+void LedWmiMode4Pattern(UINT8 percent)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_LedWmiMode4Pattern(percent);
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_LedWmiMode4Pattern(percent);
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_LedWmiMode4Pattern(percent);
+		break;
+#endif
+	}
+}
+
+/**
+ * @brief Controls the four-zone LED configuration for different LED driver ICs.
+ *
+ * This function selects the appropriate four-zone control routine based on the current
+ * LED driver address (`LED_Address`). It supports multiple LED driver ICs, such as TLC59116,
+ * NXP9955B, and NCT7362, depending on which drivers are enabled at compile time.
+ *
+ * The function delegates the actual control logic to the corresponding driver-specific
+ * function for each supported IC.
+ *
+ * @note The available driver routines are included conditionally based on the
+ *       SUPPORT_LEDDRV_TLC59116, SUPPORT_LEDDRV_NXP9955B, and SUPPORT_LEDDRV_NCT7362
+ *       preprocessor macros.
+ */
+void NewFactoryFourZoneControl(void)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_New_Factory_4Zone_Control();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_New_Factory_4Zone_Control();
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_New_Factory_4Zone_Control();
+		break;
+#endif
+	}
+}
+
+/**
+ * @brief Controls the lighting for four zones using the specified RGB values.
+ *
+ * This function selects the appropriate LED driver based on the global LED_Address
+ * and applies the specified Red, Green, and Blue intensity values to control the
+ * lighting of four zones. The actual implementation is delegated to the driver-specific
+ * function depending on the hardware support enabled at compile time.
+ *
+ * @param Red   The intensity value for the red color channel (0-255).
+ * @param Green The intensity value for the green color channel (0-255).
+ * @param Blue  The intensity value for the blue color channel (0-255).
+ */
+void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
+{
+	switch (LED_Address)
+	{
+#ifdef SUPPORT_LEDDRV_TLC59116
+
+	case TLC59116_Addr :
+		TLC59116_Factory_4Zone_Lighting_Control(Red, Green, Blue);
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NXP9955B
+
+	case NXP9955B_Addr :
+		NXP9955B_Factory_4Zone_Lighting_Control(Red, Green, Blue);
+		break;
+#endif
+#ifdef SUPPORT_LEDDRV_NCT7362
+
+	case NCT7362Y_Addr :
+		NCT7362_Factory_4Zone_Lighting_Control(Red, Green, Blue);
+		break;
+#endif
+	}
+}
+
+/**
+ * @brief Exits the factory four-zone LED control mode.
+ *
+ * This function clears the LED buffer and resets the LED WMI mode,
+ * restoring the LED system to its default state after factory four-zone control operations.
+ */
+void ExitFactoryFourZoneControl(void)
+{
+	ClearLEDBuffer();
+	LedWmiModeReset();
+}
+
+
+#if (HP_4ZONE_OGH_RGB_PATCH)
+const Led_RGB OGH_Org_Color[] =
+{
+	{ 234,   0,  42 },	/* Red				0xEA/0x00/0x2A	*/
+	{ 249,  53,  15 },	/* Omen Red			0xF9/0x35/0x0F	*/
+	{ 250, 113,  15 },	/* Orange			0xFA/0x71/0x0F	*/
+	{ 250, 172,  15 },	/* Mustard			0xFA/0xAC/0x0F	*/
+	{ 250, 211,  15 },	/* Yellow			0xFA/0xD3/0x0F	*/
+	{ 250, 250,  15 },	/* Bright Yellow	0xFA/0xFA/0x0F	*/
+	{ 132, 250,  15 },	/* Lime				0x84/0xFA/0x0F	*/
+	{  15, 250,  54 },	/* Green			0x0F/0xFA/0x36	*/
+	{  15, 250, 132 },	/* Teal				0x0F/0xFA/0x84	*/
+	{  15, 250, 211 },	/* Cyan				0x0F/0xFA/0xD3	*/
+	{  15, 211, 250 },	/* Baby Blue		0x0F/0xD3/0xFA	*/
+	{  15, 132, 250 },	/* Blue				0x0F/0x84/0xFA	*/
+	{  15,  54, 250 },	/* Dark Bule		0x0F/0x36/0xFA	*/
+	{ 113,  15, 250 },	/* Purple			0x71/0x0F/0xFA	*/
+	{ 191,  15, 250 },	/* Magenta			0xBF/0x0F/0xFA	*/
+	{ 250,  15, 231 },	/* Pink				0xFA/0x0F/0xE7	*/
+	{ 250,  15, 132 },	/* Barbie			0xFA/0x0F/0x84	*/
+	{ 255, 255, 255 },	/* White			0xFF/0xFF/0xFF	*/
+};
+
+const Led_RGB OGH_Patch_Color[] =
+{
+	{ 255,   0,   0 },	/* Red				0xFF/0x00/0x00	*/
+	{ 255,  15,   1 },	/* Omen Red			0xFF/0x0F/0x01	*/
+	{ 255,  50,   0 },	/* Orange			0xFF/0x32/0x00	*/
+	{ 255, 133,   0 },	/* Mustard			0xFF/0x85/0x00	*/
+	{ 255, 180,   0 },	/* Yellow			0xFF/0xB4/0x00	*/
+	{ 255, 255,  10 },	/* Bright Yellow	0xFF/0xFF/0x0A	*/
+	{  90, 255,   5 },	/* Lime				0x5A/0xFF/0x05	*/
+	{  20, 255,   5 },	/* Green			0x14/0xFF/0x05	*/
+	{  40, 255,  50 },	/* Teal				0x28/0xFF/0x32	*/
+	{  15, 255, 120 },	/* Cyan				0x0F/0xFF/0x78	*/
+	{   0,   0,   0 },	/* Baby Blue		*/
+	{   0,  50, 150 },	/* Blue				0x00/0x32/0x96	*/
+	{   0,   0, 255 },	/* Dark Bule		0x00/0x00/0xFF	*/
+	{  90,   0, 255 },	/* Purple			0x5A/0x00/0xFF	*/
+	{   0,   0,   0 },	/* Magenta			*/
+	{   0,   0,   0 },	/* Pink				*/
+	{   0,   0,   0 },	/* Barbie			*/
+	{   0,   0,   0 },	/* White			*/
+};
+#endif
+
+void FourZoneLed_OGH_RGB_Patch(UINT8 *RGB_Org, UINT8 *RGB_Mod)
+{
+#if (HP_4ZONE_OGH_RGB_PATCH)
+	UINT8 i, j;
+
+	/* i = 0~3 => Zone1/2/3/4 */
+	for (i = 0; i < 4; i++)
+	{
+		if (IS_MASK_CLEAR(OGH_RGB_Patch_MISC, SkipPatch))
+		{
+			/* Set orignal OGH RGB first */
+			*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+			*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+			*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue 	*/
+
+			/* To find OGH path color */
+			for (j = 0; j < (sizeof(OGH_Org_Color)/sizeof(Led_RGB)); j++)
+			{
+				if ((OGH_Org_Color[j].Red == *((RGB_Org+(i*3))+0))
+						&& (OGH_Org_Color[j].Green == *((RGB_Org+(i*3))+1))
+						&& (OGH_Org_Color[j].Blue == *((RGB_Org+(i*3))+2)))
+				{
+					if ((OGH_Patch_Color[j].Red == 0x00)
+							&& (OGH_Patch_Color[j].Green == 0x00)
+							&& (OGH_Patch_Color[j].Blue == 0x00))
+					{
+						/* If RGB patch code = 0x00, use orignal OGH RGB */
+						*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+						*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+						*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+					}
+					else
+					{
+						*((RGB_Mod+(i*3))+0) = OGH_Patch_Color[j].Red;
+						*((RGB_Mod+(i*3))+1) = OGH_Patch_Color[j].Green;
+						*((RGB_Mod+(i*3))+2) = OGH_Patch_Color[j].Blue;
+					}
+
+					break;
+				}
+			}
+		}
+		else
+		{
+			/* Skip OGH RGB patch */
+			*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+			*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+			*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+		}
+	}
+
+#else
+	UINT8 i;
+
+	/* i = 0~3 => Zone1/2/3/4 */
+	for (i = 0; i < 4; i++)
+	{
+		*((RGB_Mod+(i*3))+0) = *((RGB_Org+(i*3))+0);		/* Red		*/
+		*((RGB_Mod+(i*3))+1) = *((RGB_Org+(i*3))+1);		/* Green	*/
+		*((RGB_Mod+(i*3))+2) = *((RGB_Org+(i*3))+2);		/* Blue		*/
+	}
+
+#endif
+}
+
+#endif
+
+

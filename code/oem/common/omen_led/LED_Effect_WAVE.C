@@ -1,6 +1,29 @@
+/*
+ * *****************************************************************************
+ * Copyright (c) [Year] Quanta Computer Inc.
+ * All rights reserved.
+ *
+ * This software contains confidential information of Quanta Computer Inc.
+ * The software may not be copied and the information contained herein may not
+ * be used or disclosed except with the written permission of Quanta Computer Inc.
+ *
+ * Module Name: LED_Effect_WAVE.C
+ *
+ * Abstract:
+ *     Keyboard backlight wave effect implementation
+ *     Provides wave animation effects for HP 4-zone LED keyboard backlight
+ *     including:
+ *     - Multiple wave directions (Left, Right, FadeIn, FadeOut, Up, Down)
+ *     - Theme support (Volcano, Forest, Ocean, Starry)
+ *     - Custom color patterns
+ *     - Variable speed control (Slow, Medium, Fast)
+ *     - Per-key synchronization support
+ *
+ * *****************************************************************************
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 
 // extern sLED_Wave        LED_Wave;            // 8,  0x0128 ~ 0x012F
@@ -170,14 +193,23 @@ const BYTE  Wave_Reverse_Incre_Decre[6][3] =
 	{ -_WAVE_Interval,             000, +_WAVE_Interval},
 };
 
-// =========================================================
-// @subroutine - Setup_Wave_Speed
-// @function - Setup_Wave_Speed
-// @Upstream - Wave_3_Init
-// @input    -
-// @return   -
-// @note     - init the speed for OGH/AP set (only 0: slow, 1: middle, 2: quick)
-// =========================================================
+/**
+ * @brief Configures the wave animation speed based on the selected speed setting.
+ *
+ * This function translates the high-level speed setting (Slow/Medium/Fast) from LED_Wave.Speed
+ * into actual timing values. The medium speed has special handling for 3-major themes
+ * (Volcano, Forest, Ocean) and custom color configurations.
+ *
+ * @note For medium speed:
+ *       - 3-major themes in 3-zone mode (Wave_Debug_Type == 0): Speed = 3
+ *       - Custom color mode: Speed = 3
+ *       - Default medium: Speed = _WAVE_SPEED_Mid (4)
+ *
+ * @pre LED_Wave.Speed must contain a valid OGH_Speed_* value
+ * @post LED_Wave.Speed is updated with the corresponding _WAVE_SPEED_* constant
+ *
+ * @return void
+ */
 void Setup_Wave_Speed(void)
 {
 	switch (LED_Wave.Speed)
@@ -212,14 +244,29 @@ void Setup_Wave_Speed(void)
 	}
 }
 
-// =========================================================
-// @subroutine - GetWaveLedStag
-// @function - GetWaveLedStag
-// @Upstream - WaveDirectionChangeInit
-// @input    -
-// @return   -
-// @note     -
-// =========================================================
+/**
+ * @brief Calculates the LED stage value for a wave effect based on zone and direction.
+ *
+ * This function determines the current stage of a wave LED effect for a given zone,
+ * taking into account the wave direction, duration, and theme type. The stage value
+ * is used to control LED brightness or color transitions in wave animations.
+ *
+ * @param bZone The zone index for which to calculate the LED stage.
+ *
+ * @return BYTE The calculated LED stage value, which varies based on:
+ *         - Wave direction (Right/Left/FadeOut/FadeIn/Up/Down)
+ *         - Theme type (3-zone or standard)
+ *         - Debug type for special staging
+ *         Range depends on the wave configuration:
+ *         - Standard: 0-5 (CWave_Max_Stage)
+ *         - 3-Zone: 0-7 (CWave_Max_3Zone_Stage)
+ *         - Special: 0-9 or 0-11 (CWave_Max_Specical_Stage)
+ *
+ * @note The function uses modulo arithmetic to create cyclic wave patterns.
+ * @note Global variable ITempB03 is used to store the intermediate result.
+ * @note LED_Wave.Duration represents the current animation time/frame.
+ * @note LED_Wave.Direct determines the wave propagation direction.
+ */
 BYTE GetWaveLedStag(BYTE bZone)
 {
 	switch (LED_Wave.Direct)
@@ -300,14 +347,27 @@ BYTE GetWaveLedStag(BYTE bZone)
 	return ITempB03;
 }       // GetWaveLedStag
 
-// =========================================================
-// @subroutine - GetWavePattern
-// @function - GetWavePattern
-// @Upstream - WaveDirectionChangeInit
-// @input    -
-// @return   -
-// @note     -
-// =========================================================
+/**
+ * @brief Retrieves the LED wave pattern based on the current theme and color settings.
+ *
+ * This function determines which wave pattern to return based on the LED_Wave theme configuration.
+ * It supports predefined themes (Volcano, Forest, Ocean) and custom color patterns.
+ *
+ * For custom patterns, it handles both advanced and basic custom modes:
+ * - Advanced mode: Copies pattern data from WmiLightZone to LedZone
+ * - Basic mode: Fills LedZone with custom colors based on the number of selected colors
+ *
+ * @return const BYTE* Pointer to the selected wave pattern array:
+ *         - Volcano theme: Wave_Volcano3 pattern
+ *         - Forest theme: Wave_Forest3 pattern
+ *         - Ocean theme: Wave_Ocean3 pattern
+ *         - Custom colors: LedZone pattern (if custom_source is defined)
+ *         - Default: Wave_4Zone_Pattern
+ *
+ * @note In custom mode with custom_source defined, the function also updates LED_Wave.Color
+ *       with the RGB values from the first LED zone.
+ * @note The function processes up to 4 LED zones with RGB (3 bytes) per zone.
+ */
 const BYTE *GetWavePattern(void)
 {
 	BYTE i;
@@ -364,14 +424,37 @@ const BYTE *GetWavePattern(void)
 	return &Wave_4Zone_Pattern[0][0];
 }
 
-// =========================================================
-// @subroutine - WaveDirectionChangeInit
-// @function - WaveDirectionChangeInit
-// @Upstream - Wave_3_Init
-// @input    -
-// @return   -
-// @note     -
-// =========================================================
+/**
+ * @brief Initializes the wave direction change effect for LED animation.
+ *
+ * This function sets up the initial state for the wave LED effect based on the
+ * current wave direction setting. It configures the starting pattern duration,
+ * retrieves the appropriate wave pattern data, and initializes all LED RGB values.
+ *
+ * @details The function handles six wave directions:
+ * - _WAVE_to_Right: Wave moves from right to left (5->0->1->2->3->4)
+ * - _WAVE_to_Left: Wave moves from left to right (2->1->0->5->4->3)
+ * - _WAVE_to_FadeOut: Wave fades out
+ * - _WAVE_to_FadeIn: Wave fades in
+ * - _WAVE_to_Up: Wave moves upward
+ * - _WAVE_to_Down: Wave moves downward
+ *
+ * For each direction, the function sets LED_Wave.Duration based on:
+ * - Whether a custom color scheme is used (IsColorCustom)
+ * - Whether a major theme is applied (Is3MajorTheme)
+ * - The Wave_Debug_Type setting (for zone configuration)
+ *
+ * After determining the pattern, the function:
+ * 1. Retrieves the wave pattern pointer via GetWavePattern()
+ * 2. Iterates through all LEDs (_ALL_LEDs)
+ * 3. For each LED, gets its stage offset and calculates RGB values
+ * 4. Updates both WavePattern[] array and SMB_LedD_WrDATA[] buffer
+ *
+ * @note Custom color schemes initialize with RGB values set to 0 (cleared)
+ * @note Uses temporary variables ITempB01-04 for intermediate calculations
+ * @note Accesses LED_Array_Table with LedIcType offset for hardware mapping
+ *
+ */
 void WaveDirectionChangeInit(void)
 {
 	BYTE bb;
@@ -467,14 +550,25 @@ void WaveDirectionChangeInit(void)
 	}
 }
 
-// =========================================================
-// @subroutine - GetWaveTotalStep
-// @function - GetWaveTotalStep
-// @Upstream -
-// @input    -
-// @return   -
-// @note     -
-// =========================================================
+/**
+ * @brief Calculates the total number of steps for the wave LED effect animation.
+ *
+ * This function determines the total animation steps based on the current wave theme,
+ * speed setting, and debug mode. The step count controls the smoothness and duration
+ * of the wave effect transition.
+ *
+ * @return BYTE The total number of animation steps calculated as:
+ *         - For 3 major themes (Volcano/Forest/Ocean): Base value divided by
+ *           (_WAVE_Interval * LED_Wave.Speed), where base value varies by speed
+ *           (0x88-0xCC for debug mode, 0xCC for normal mode)
+ *         - For custom color theme: 256/(_WAVE_Interval * LED_Wave.Speed) or 255 if divisor is 1
+ *         - For starry theme: 128/(_WAVE_Interval * LED_Wave.Speed)
+ *
+ * @note The function updates debug registers (QUANTA_LEDBUG0, QUANTA_LEDBUG3,
+ *       QUANTA_LEDBUG4, QUANTA_LEDBUG5) for diagnostic purposes.
+ * @note Division by zero is not handled; caller must ensure (_WAVE_Interval * LED_Wave.Speed) != 0
+ *       except for the custom color case which has explicit check for divisor == 1.
+ */
 BYTE GetWaveTotalStep(void)
 {
 	BYTE bTotal;
@@ -559,14 +653,21 @@ BYTE GetWaveTotalStep(void)
 	}
 }
 
-// =========================================================
-// @subroutine - AdjustmentWaveStepColor
-// @function - AdjustmentColor
-// @Upstream -
-// @input    -
-// @return   -
-// @note     - theme of wave to get next step color
-// =========================================================
+/**
+ * @brief Adjusts a color value incrementally towards a target color value based on wave step.
+ *
+ * This function calculates an intermediate color value between the current color and target color
+ * by applying a proportional adjustment based on the LED_Wave.Step value and ITempB05 constant.
+ * The adjustment is done linearly, either increasing or decreasing the current color value
+ * towards the target.
+ *
+ * @param bCurColor The current color value (0-255)
+ * @param bTagetColor The target color value to transition towards (0-255)
+ * @return BYTE The adjusted color value, stepped towards the target color
+ *
+ * @note The adjustment speed is controlled by LED_Wave.Step divided by ITempB05
+ * @note If current color equals target color, the function returns the current color
+ */
 BYTE AdjustmentWaveStepColor(BYTE bCurColor, BYTE bTagetColor)
 {
 	BYTE bColor;
@@ -583,6 +684,23 @@ BYTE AdjustmentWaveStepColor(BYTE bCurColor, BYTE bTagetColor)
 	}
 }
 
+/**
+ * @brief Calculates the transitional color value for a wave effect by decrementing it by one step.
+ *
+ * This function computes the color transition for a wave LED effect by calculating a single step
+ * decrement value based on the original color intensity and maximum number of steps. The current
+ * color value is then reduced by this step amount.
+ *
+ * @param bOrgColor The original/starting color intensity value (0-255)
+ * @param bCurColor The current color intensity value (0-255)
+ * @param bMaxStep The maximum number of steps for the complete wave transition
+ *
+ * @return BYTE The new color value after decrementing by one step, or 0 if the result would be negative
+ *
+ * @note Uses global variable ITempB06 to store the calculated step value
+ * @note Minimum step value is clamped to 1 to prevent division by zero effects
+ * @note Returns 0 when the current color value is less than or equal to the step size
+ */
 BYTE TransWaveColor(BYTE bOrgColor, BYTE bCurColor, BYTE bMaxStep)
 {
 	ITempB06 = bOrgColor / bMaxStep;        // one step color value
@@ -599,15 +717,26 @@ BYTE TransWaveColor(BYTE bOrgColor, BYTE bCurColor, BYTE bMaxStep)
 	}
 }
 
-// ==================================================================
-// @subroutine - DealWaveTheme
-// @function - DealWaveTheme
-// @Upstream - Wave_3_Service
-// @input    - ITempB05 for total steps, ITempB04 for pattern stage
-// @return   - R: ITempB01, G: ITempB02, B: ITempB03
-// @note     - theme state 1(_WaveStage(0)) = pattern state [5], theme state 2_WaveStage(1) = pattern state[0]
-//             theme state 3(_WaveStage(2)) = pattern state [1], theme state 4-10 = RGB(0,0,0)
-// ==================================================================
+/**
+ * @brief Handles wave theme LED color transitions for a specific zone
+ *
+ * This function manages the color transitions through different stages of a wave pattern
+ * (volcano/jungle/ocean themes). It calculates RGB color values based on the current
+ * wave stage and applies them to the specified LED zone.
+ *
+ * The wave animation consists of 4 stages:
+ * - Stage 0: Fade in from black to first color
+ * - Stage 1: Transition from first to second color
+ * - Stage 2: Transition from second to third color
+ * - Stage 3: Fade out from third color to black
+ *
+ * @param bZone The LED zone index to apply the wave theme to
+ *
+ * @note Uses global variable ITempB04 to determine the current wave stage
+ * @note Modifies global variables ITempB01, ITempB02, ITempB03 for RGB calculations
+ * @note Updates the WavePattern array with the calculated RGB values for the zone
+ *
+ */
 void DealWaveTheme(BYTE bZone)          // for volcano/jungle/ocean
 {
 	Led_Pntr = GetWavePattern();
@@ -650,15 +779,28 @@ void DealWaveTheme(BYTE bZone)          // for volcano/jungle/ocean
 	WavePattern[bZone].bBlue = ITempB03;                   //B
 }
 
-// ==================================================================
-// @subroutine - DealWaveTheme2
-// @function - DealWaveTheme
-// @Upstream - Wave_3_Service
-// @input    - ITempB05 for total steps, ITempB04 for pattern stage
-// @return   - R: ITempB01, G: ITempB02, B: ITempB03
-// @note     - theme state 1(_WaveStage(0)) = pattern state [5], theme state 2_WaveStage(1) = pattern state[0]
-//             theme state 3(_WaveStage(2)) = pattern state [1], theme state 4-10 = RGB(0,0,0)
-// ==================================================================
+/**
+ * @brief Handles Wave Theme 2 LED pattern animation for a specific zone.
+ *
+ * This function processes the wave animation effect by transitioning through different stages,
+ * adjusting RGB color values at each stage to create a smooth wave pattern. The function reads
+ * pattern data and interpolates colors based on the current stage (ITempB04).
+ *
+ * @param bZone The LED zone index to apply the wave theme effect to.
+ *
+ * @details Stage progression:
+ *          - Stage 0: Gradually increases brightness from 0 to the first color in the pattern
+ *          - Stage 1: Transitions from the first color (stage 0) to the third color (stage 2)
+ *          - Stage 2: Gradually decreases brightness from the third color back to 0
+ *          - Default: Sets all RGB values to 0 (black) when stage is out of range
+ *
+ * @note Uses global variables:
+ *       - Led_Pntr: Pointer to wave pattern data
+ *       - ITempB04: Current wave stage indicator
+ *       - ITempB01-ITempB03: Temporary storage for RGB values
+ *       - WavePattern[]: Array storing final RGB values for each zone
+ *
+ */
 void DealWaveTheme2(BYTE bZone)
 {
 	Led_Pntr = GetWavePattern();
@@ -699,6 +841,31 @@ const BYTE  Wave_SlowCorrection_table[] = { 4, 12, 20, 28, 36, 44, 52, 60 };
 const BYTE  Wave_MidCorrection_table[] = { 8, 16 };
 const BYTE  Wave_FastCorrection_table[] = { 8 };
 
+/**
+ * @brief Handles wave effect step progression and timing adjustments based on speed settings.
+ *
+ * This function manages the wave LED effect animation by controlling step increments
+ * and frame timing for different speed modes (slow, mid, fast). It implements speed-specific
+ * logic to adjust the wave progression rate.
+ *
+ * @param bZone The LED zone identifier (0-based index)
+ *
+ * @return BYTE Returns FALSE to skip frame change in most cases, TRUE to maintain current
+ *         frame (only in mid-speed mode with specific conditions)
+ *
+ * @note The function modifies global variables:
+ *       - ITempB05: Step increment value (1 or 2)
+ *       - LED_Wave.Step: Current wave animation step
+ *       - b3WaitOne: Synchronization flag for multi-zone effects
+ *
+ * @details Speed-specific behavior:
+ *          - SLOW: Doubles step value and skips frame
+ *          - MID: Decrements step to maintain current frame
+ *          - FAST: Doubles step value and skips frame
+ *
+ * @warning Contains disabled legacy correction code blocks (#if 0) that include
+ *          duration-based and loop-count-based timing adjustments
+ */
 BYTE WaveStopOnce(BYTE bZone)
 {
 	ITempB05 = 1;                                       // normal step value
@@ -709,13 +876,13 @@ BYTE WaveStopOnce(BYTE bZone)
 
 		if (bZone == 0)
 		{
-			if (Fg_WaitOne)
+			if (b3WaitOne)
 			{
 				for (ITempB06 = 0; ITempB06 < sizeof(Wave_SlowCorrection_table); ITempB06++)
 				{
 					if (LED_Wave.Step == Wave_SlowCorrection_table[ITempB06])
 					{
-						Fg_WaitOne = 0;
+						b3WaitOne = 0;
 						LED_Wave.Step++;                // extra add one step
 						ITempB05 = 2;                   // increase step value x 2
 						return FALSE;                   // return don't change to next frame
@@ -725,14 +892,14 @@ BYTE WaveStopOnce(BYTE bZone)
 				if ((LED_Wave.Step == 32 &&  LED_Wave.Duration < 3)  ||
 						(LED_Wave.Step == 32 &&  LED_Wave.Duration == 3))
 				{
-					Fg_WaitOne = 0;
+					b3WaitOne = 0;
 					LED_Wave.Step++;                    // extra add one step
 					ITempB05 = 2;                       // increase step value x 2
 					return FALSE;                       // return don't change to next frame
 				}
 			}
 		}
-		else if (!Fg_WaitOne)
+		else if (!b3WaitOne)
 		{
 			ITempB05 = 2;                               // increase step value x 2
 			return FALSE;
@@ -750,13 +917,13 @@ BYTE WaveStopOnce(BYTE bZone)
 
 		if (bZone == 0)
 		{
-			if (Fg_WaitOne)
+			if (b3WaitOne)
 			{
 				for (ITempB06 = 0; ITempB06 < sizeof(Wave_MidCorrection_table); ITempB06++)
 				{
 					if (LED_Wave.Step == Wave_MidCorrection_table[ITempB06])
 					{
-						Fg_WaitOne = 0;
+						b3WaitOne = 0;
 						LED_Wave.Step--;                // keep current step once
 						return TRUE;                    // return don't change to next frame
 					}
@@ -766,20 +933,20 @@ BYTE WaveStopOnce(BYTE bZone)
 				{
 					if (LED_Wave.Duration < 5)
 					{
-						Fg_WaitOne = 0;
+						b3WaitOne = 0;
 						LED_Wave.Step--;                    // keep current step once
 						return TRUE;                        // return don't change to next frame
 					}
 					else if (LED_Wave.Duration == 5 && (bLoopCnt % 8 != 0))      // do 7/8
 					{
-						Fg_WaitOne = 0;
+						b3WaitOne = 0;
 						LED_Wave.Step--;                    // keep current step once
 						return TRUE;                        // return don't change to next frame
 					}
 				}
 			}
 		}
-		else if (!Fg_WaitOne)
+		else if (!b3WaitOne)
 		{
 			return TRUE;
 		}
@@ -795,13 +962,13 @@ BYTE WaveStopOnce(BYTE bZone)
 
 		if (bZone == 0)
 		{
-			if (Fg_WaitOne)
+			if (b3WaitOne)
 			{
 				for (ITempB06 = 0; ITempB06 < sizeof(Wave_FastCorrection_table); ITempB06++)
 				{
 					if (LED_Wave.Step == Wave_FastCorrection_table[ITempB06])
 					{
-						Fg_WaitOne = 0;
+						b3WaitOne = 0;
 						LED_Wave.Step++;                // extra add one step
 						ITempB05 = 2;                   // increase step value x 2
 						return FALSE;                   // return don't change to next frame
@@ -813,7 +980,7 @@ BYTE WaveStopOnce(BYTE bZone)
 					{
 						if (LED_Wave.Duration == 3 && (bLoopCnt % 2 == 0))
 						{
-							Fg_WaitOne = 0;
+							b3WaitOne = 0;
 							LED_Wave.Step++;                    // extra add one step
 							ITempB05 = 2;                       // increase step value x 2
 							return FALSE;                       // return don't change to next frame
@@ -822,7 +989,7 @@ BYTE WaveStopOnce(BYTE bZone)
 
 				if (LED_Wave.Duration < 3 && (bLoopCnt >= 19))   // every 10loop to increase 3 step( 1oop have 6 duration)
 				{
-					Fg_WaitOne = 0;
+					b3WaitOne = 0;
 					bLoopCnt = 0;
 					LED_Wave.Step++;                    // extra add one step
 					ITempB05 = 2;                       // increase step value x 2
@@ -830,7 +997,7 @@ BYTE WaveStopOnce(BYTE bZone)
 				}
 			}
 		}
-		else if (!Fg_WaitOne)
+		else if (!b3WaitOne)
 		{
 			ITempB05 = 2;                               // increase step value x 2
 			return FALSE;
@@ -842,23 +1009,34 @@ BYTE WaveStopOnce(BYTE bZone)
 		return FALSE;                   // return don't change to next frame
 	}
 
-	//Fg_WaitOne = 1;
+	//b3WaitOne = 1;
 	return FALSE;
 }
 
-// ==================================================================
-// @subroutine - DealWaveStarry
-// @function - DealWaveStarry
-// @Upstream - Wave_3_Service
-// @input    - ITempB04 for pattern stage
-// @return   - R: ITempB01, G: ITempB02, B: ITempB03
-// @note     -
-// if( B=0, R>B ) {if(R>Inter) R=R-Inter; else R=0;    G=G+Inter; }
-// else if( R=0, G>R ) {G=G-Inter; B=B+Inter; }
-// else if( G=0, B>G ) {B=B-Inter; R=R+Inter; }
-// perkey start pattern L2R, 0x61 0x00 0x9C, 0x00 0x3C 0xC1, 0x00 0xFC 0x01, 0xFE 0x00 0x00
-// R2L:                      0xFE 0x00 0x00, 0x5C 0xA1 0x00, 0x00 0x9C 0x61, 0x61 0x00 0x9C
-// ==================================================================
+/**
+ * @brief Handles the wave starry LED effect for a specific zone.
+ *
+ * This function calculates and updates the RGB color values for a given LED zone
+ * based on the current wave effect parameters. It supports both initialization
+ * (Step 0) and incremental color transitions with directional wave movement.
+ *
+ * @param bZone The LED zone index to process (0-based zone identifier)
+ *
+ * @details
+ * - On Step 0: Initializes RGB values from the Wave_4Zone_Pattern array
+ * - On subsequent steps: Calculates new RGB values based on:
+ *   - Current WavePattern values for the zone
+ *   - Wave direction (_WAVE_to_Down or upward)
+ *   - Wave speed and increment/decrement patterns
+ *   - Stop condition checked via WaveStopOnce()
+ *
+ * @note Uses global variables:
+ * - LED_Wave: Contains Step, Direct, and Speed parameters
+ * - ITempB01-05: Temporary variables for R, G, B calculations and indexing
+ * - WavePattern: Array storing current RGB values per zone
+ * - Wave_4Zone_Pattern, Wave_Incre_Decre, Wave_Reverse_Incre_Decre: Lookup tables
+ *
+ */
 void DealWaveStarry(BYTE bZone)
 {
 	if (LED_Wave.Step == 0)
@@ -895,14 +1073,29 @@ void DealWaveStarry(BYTE bZone)
 	WavePattern[bZone].bBlue = ITempB03;                   //B
 }
 
-// ==================================================================
-// @subroutine - GetCustomPattern
-// @function - GetCustomPattern
-// @Upstream - Wave_3_Service
-// @input    -
-// @return   - LED_Wave.Color[]
-// @note     -
-// ==================================================================
+/**
+ * @brief Retrieves and sets the next custom color pattern for the LED wave effect.
+ *
+ * This function cycles through available custom patterns (indices 0-3) to find the next
+ * valid pattern with non-zero RGB values. If the LED_Wave is configured for custom colors,
+ * it updates the LED_Wave color settings with the selected custom pattern's RGB values.
+ *
+ * The function will:
+ * - Check if custom color mode is enabled for LED_Wave
+ * - Iterate through up to 4 custom pattern slots
+ * - Select the first pattern with at least one non-zero RGB component
+ * - Update LED_Wave's RGB color values with the selected pattern
+ *
+ * @note CustomPtnIdx is incremented and wrapped around using modulo 4 operation
+ * @note If no valid custom pattern is found after checking all 4 slots, the last
+ *       checked pattern will be used regardless of its values
+ *
+ * @pre CustomPtnIdx should be initialized before first call
+ * @pre LedZone array must contain valid RGB data for indices 0-3
+ *
+ * @post LED_Wave.Color is updated with the selected custom pattern's RGB values
+ * @post CustomPtnIdx points to the currently selected custom pattern
+ */
 void GetCustomPattern(void)
 {
 	BYTE bb;
@@ -928,6 +1121,22 @@ void GetCustomPattern(void)
 	}
 }
 
+/**
+ * @brief Hook function to handle custom duration for LED wave effects
+ *
+ * This function manages custom RGB pattern loading at specific duration points
+ * for different wave directions. It intercepts and modifies the duration counter
+ * to control when custom patterns are applied.
+ *
+ * @details The function handles four wave directions:
+ * - _WAVE_to_Right: Loads custom pattern at duration 5 and resets to 0
+ * - _WAVE_to_Left: Loads custom pattern at duration 2 and skips to 3
+ * - _WAVE_to_FadeOut: Loads custom pattern at duration 2 and skips to 5
+ * - _WAVE_to_FadeIn: Loads custom pattern at duration 3+ and resets to 0
+ *
+ * @note This function only executes when the LED_Wave effect is in custom color mode
+ * @warning Modifies LED_Wave.Duration to bypass certain duration values
+ */
 void HookCustomDruation(void)
 {
 	if (IsColorCustom(LED_Wave))
@@ -982,14 +1191,28 @@ void HookCustomDruation(void)
 	}
 }
 
-// ==================================================================
-//  @subroutine - DealWaveCustom
-//  @function - DealWaveCustom
-//  @Upstream - Wave_3_Service
-//  @input    - ITempB04 for pattern stage 0 ~ 5,, ITempB05 max step
-//  @return   - R: ITempB01, G: ITempB02, B: ITempB03
-//  @note     - stage 0: color lighting up, state 1: lighting down, stage 2,3,4,5 light dark
-// ==================================================================
+/**
+ * @brief Handles custom wave LED effect for a specific zone
+ *
+ * This function calculates RGB color values for a wave animation effect based on the current
+ * state (ITempB04) and step position (LED_Wave.Step). The wave effect creates a smooth
+ * transition by gradually lighting up and dimming down LEDs.
+ *
+ * @param bZone The LED zone index to apply the wave effect to
+ *
+ * @details The function operates in three states:
+ *          - State 0: Light up phase - Colors increase proportionally from 0 to target color
+ *          - State 1: Light down phase - Colors decrease proportionally from target to 0
+ *          - Default: Dark phase - All colors set to 0
+ *
+ *          Uses global variables:
+ *          - ITempB04: Current wave animation state
+ *          - ITempB05: Maximum step count for normalization
+ *          - ITempB01-03: Temporary RGB calculation results
+ *          - LED_Wave.Step: Current step in the animation
+ *          - LED_Wave.Color: Target RGB color values
+ *          - WavePattern[]: Output array storing calculated RGB values per zone
+ */
 void DealWaveCustom(BYTE bZone)
 {
 	switch (ITempB04)           // current state
@@ -1018,14 +1241,21 @@ void DealWaveCustom(BYTE bZone)
 	WavePattern[bZone].bBlue = ITempB03;                   //B
 }
 
-// ==================================================================
-//  @subroutine - WaveModeMonitorWithPerkey
-//  @function - WaveModeMonitorWithPerkey
-//  @Upstream - Wave_3_Service
-//  @input    -
-//  @return   -
-//  @note     -
-// ==================================================================
+/**
+ * @brief Monitors and validates Wave mode settings for per-key lighting effects.
+ *
+ * This function checks if the current lighting configuration matches the Wave effect
+ * requirements by validating multiple parameters in sequence:
+ * 1. Effect mode - Verifies if Perkey_Wave mode is active and brightness is non-zero
+ * 2. Theme mode - Validates against supported themes (Volcano, Jungle, Ocean, Galaxy)
+ * 3. Speed synchronization - Checks if speed is set to UnSyncSpeed
+ * 4. Direction - Validates wave direction (Left or Right)
+ *
+ * @note Sets global variable b9UnSyncMatch to TRUE if all conditions match, FALSE otherwise.
+ * @note Custom single and multi-color themes are recognized but not processed.
+ *
+ * @return void
+ */
 void WaveModeMonitorWithPerkey(void)
 {
 	BYTE bMatch = FALSE;
@@ -1086,7 +1316,7 @@ void WaveModeMonitorWithPerkey(void)
 				case Perkey_Direct_Right:           // about 3, Left to right
 					if (LED_Wave.Direct == _WAVE_to_Right)
 					{
-						FgUnSyncMatch = TRUE;
+						b9UnSyncMatch = TRUE;
 						return;
 					}
 
@@ -1095,7 +1325,7 @@ void WaveModeMonitorWithPerkey(void)
 				case Perkey_Direct_Left:            // about 2, right to left
 					if (LED_Wave.Direct == _WAVE_to_Left)
 					{
-						FgUnSyncMatch = TRUE;
+						b9UnSyncMatch = TRUE;
 						return;
 					}
 
@@ -1108,29 +1338,36 @@ void WaveModeMonitorWithPerkey(void)
 		}
 	}
 
-	FgUnSyncMatch = FALSE;
+	b9UnSyncMatch = FALSE;
 }
 
-// ==================================================================
-//  @subroutine - UnSyncWaveRunInLine7
-//  @function - UnSyncWaveRunInLine7
-//  @Upstream - Wave_3_Service
-//  @input    -
-//  @return   -
-//  @note     -
-// ==================================================================
+/**
+ * @brief Manages unsynchronized wave LED effect execution in Line 7 mode.
+ *
+ * This function monitors the synchronization state between per-key and light bar modes
+ * for wave effects. When synchronized, it runs Line 7 control mode with a fixed speed.
+ * When desynchronized, it switches back to EC (Embedded Controller) control mode with
+ * the original unsynchronized speed settings.
+ *
+ * @return TRUE if running in Line 7 control mode (synchronized per-key mode)
+ * @return FALSE if running in EC control mode (unsynchronized mode)
+ *
+ * @note The function uses global flags b9UnSyncMatch and b10UnSyncMatchRun to track
+ *       synchronization state transitions.
+ * @note Line 7 speed is fixed at 2 units (20ms when multiplied by 10ms base).
+ */
 BYTE UnSyncWaveRunInLine7(void)
 {
 	WaveModeMonitorWithPerkey();        // compare Perkey and LBar mode state
 
-	if (FgUnSyncMatch)                  // at unsync mode equal perkey mode?
+	if (b9UnSyncMatch)                  // at unsync mode equal perkey mode?
 	{
-		FgUnSyncMatchRun = 1;           // unsync running line 7
+		b10UnSyncMatchRun = 1;           // unsync running line 7
 		Led_Sync_Speed = 2;             // line 7 speed as 2*10ms = 20ms
 		WithPerkeySync_Service();       // display line 7
 		return TRUE;                    // runing line 7 control mode
 	}
-	else if (FgUnSyncMatchRun)
+	else if (b10UnSyncMatchRun)
 	{
 		LED_Wave.Speed = UnSyncSpeed;   // recovery the OGH speed config
 		Wave_3_Init();                  // unsync running EC strategy
@@ -1139,24 +1376,34 @@ BYTE UnSyncWaveRunInLine7(void)
 	return FALSE;                       // running EC control mode
 }
 
-// ==================================================================
-//  @subroutine - Wave_3_Init
-//  @function - Wave_3_Init
-//  @Upstream - Service_Led_Main_Func
-//  @input    -
-//  @return   -
-//  @note     -
-// ==================================================================
+/**
+ * @brief Initializes the Wave 3 LED effect mode.
+ *
+ * This function sets up the initial state for Wave 3 LED effect including:
+ * - Resets unsynchronized matching run flag and speed tracking
+ * - Configures wave speed parameters via OGH/app settings
+ * - Initializes step counter, custom pattern index, and loop counter
+ * - Sets default wait state and debug type for volcano/jungle/ocean effects
+ * - Validates and sets wave direction (defaults to right if invalid)
+ * - Performs direction change initialization
+ * - Sets the LED mode flag to Wave mode
+ *
+ * The function is called periodically at 10ms intervals divided by 3.
+ *
+ * @note Valid wave directions are between _WAVE_to_Right and _WAVE_to_Down
+ * @note Default wave direction is _WAVE_to_Right (left to right)
+ * @note Wave_Debug_Type is set to 2 for volcano/jungle/ocean effects
+ */
 void Wave_3_Init(void)              // 10ms / 3
 {
-	FgUnSyncMatchRun = 0;                   // unsync running EC strategy
+	b10UnSyncMatchRun = 0;                   // unsync running EC strategy
 	UnSyncSpeed = LED_Wave.Speed;           // to record speed	/* 0x203A */
 	//WaveModeMonitorWithPerkey();            //
 	Setup_Wave_Speed();                     // setup speed by OGH /app
 	LED_Wave.Step = 0;                      //
 	CustomPtnIdx = 0;                       // init at custom first pattern
 	bLoopCnt = 0;                           //
-	Fg_WaitOne = 1;                         // default waiting one step or Double the color level
+	b3WaitOne = 1;                         // default waiting one step or Double the color level
 	Wave_Debug_Type = 2;                    // volcano/jungle/ocean set effect 2
 
 	if ((LED_Wave.Direct < _WAVE_to_Right) || (LED_Wave.Direct > _WAVE_to_Down))
@@ -1169,14 +1416,29 @@ void Wave_3_Init(void)              // 10ms / 3
 	LED_Mode_Flag = _Def_Mode3_Wave;
 }
 
-// ==================================================================
-//  @subroutine - Wave_3_Service
-//  @function - Wave_3_Service
-//  @Upstream - Service_Led_Main_Func
-//  @input    -
-//  @return   -
-//  @note     -
-// ================================================================
+/**
+ * @brief Wave LED effect service routine, called every 10ms/3 (~3.33ms)
+ *
+ * This function implements the Wave LED effect animation by:
+ * - Managing animation step progression and duration tracking
+ * - Handling different wave themes (3-zone themes like Volcano/Forest/Ocean,
+ *   Starry theme, and custom color themes)
+ * - Updating LED colors for all LEDs based on current wave stage
+ * - Supporting synchronized and unsynchronized per-key animations
+ *
+ * The function cycles through animation stages, incrementing duration counters
+ * and resetting when max stages are reached. Different themes use different
+ * maximum stage counts (CWave_Max_3Zone_Stage, CWave_Max_Specical_Stage, or
+ * CWave_Max_Stage).
+ *
+ * For each LED, the function:
+ * 1. Determines the current wave stage for that LED
+ * 2. Calculates RGB values based on the active theme
+ * 3. Writes the RGB data to the LED driver buffer
+ *
+ * @note This is part of the OMEN LED control system
+ * @note Requires LED_Wave global state structure to be properly initialized
+ */
 void Wave_3_Service(void)              // 10ms / 3
 {
 	BYTE i;

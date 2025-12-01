@@ -1252,7 +1252,16 @@ void Restore_2C18_KBLED_Status(void)		// [CHECKED]
 		}
 
 #endif
+#if (HP_4ZONE_ANIMATION_26C1)
+
+		if (LED_Mode_Flag)
+		{
+			return;
+		}
+
+#else
 		Set_KBLED_PWM();
+#endif
 	}
 }
 
@@ -1390,7 +1399,7 @@ void SetKBLedTimeoutState(void)		// [CHECKED]
 void GetKBBL_SKU_ID(void)
 {
 	u8SKU_ID = OneZone_White;
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 
 	if (Read_KBBL_ID() > (1024 - 40))	/* 3V = FourZone RGB */
 	{

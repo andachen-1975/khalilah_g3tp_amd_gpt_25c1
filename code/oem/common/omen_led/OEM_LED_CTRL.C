@@ -1,8 +1,156 @@
+//*****************************************************************************
+// Copyright (c) Quanta Computer Inc. All Rights Reserved.
+//
+// Project: Keyboard Backlight LED Control
+// Module:  OEM_LED_CTRL.C
+//
+// This file contains the implementation of keyboard backlight LED control
+// for 4-zone RGB keyboards, including:
+// - LED driver initialization (TLC59116, NXP9955B, NCT7362Y)
+// - LED effect management (Breathing, Color Cycle, Wave, etc.)
+// - Brightness control
+// - Factory test support
+//
+//*****************************************************************************
 #include "..\include.h"
 
 const unsigned char *Led_Pntr ;
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
+
+/**
+ * @brief Initializes the keyboard LED driver on power-on.
+ *
+ * This function initializes the appropriate LED driver based on the LED_Address
+ * configuration. It supports multiple LED driver types including TLC59116,
+ * NXP9955B, and NCT7362Y. The function attempts initialization if the driver
+ * hasn't been initialized yet, and sets the appropriate LED run mode upon
+ * successful initialization.
+ *
+ * @note If initialization has already been completed (init flag is set),
+ *       the function will skip re-initialization.
+ *
+ * @note Upon successful initialization, the LED run mode is set based on the
+ *       SKU_ID: FourZone_RGB mode uses _Def_Mode_POST_4Zone_Kbd, otherwise
+ *       _Def_Mode_BIOS_POST is used.
+ *
+ * @pre LED_Address must be set to one of the supported driver addresses
+ * @pre Corresponding SUPPORT_LEDDRV_* macro must be defined for the target driver
+ *
+ * @post LED driver is initialized if not previously done
+ * @post LED_Run_Mode is set according to SKU_ID if initialization succeeds
+ *
+ */
+void KBLed_PwrOn_Init(void)
+{
+	BYTE init_done = FALSE;
+
+	//#if (HP_4ZONE_DIAG_WAVE_TEST)
+	//	HPDiagKBLedTestMode();
+	//#endif
+	switch (LED_Address)
+	{
+	case TLC59116_Addr :
+#ifdef SUPPORT_LEDDRV_TLC59116
+		if (IS_MASK_CLEAR(LED_Driver, TLC59116_INIT))
+		{
+			TLC59116_Led_Init();	// initial fail retry 100ms
+		}
+		else
+		{
+			init_done = TRUE;
+		}
+
+#endif
+		break;
+
+	case NXP9955B_Addr :
+#ifdef SUPPORT_LEDDRV_NXP9955B
+		if (IS_MASK_CLEAR(LED_Driver, NXP9955B_INIT))
+		{
+			NXP9955B_Led_Init();	// initial fail retry 100ms
+		}
+		else
+		{
+			init_done = TRUE;
+		}
+
+#endif
+		break;
+
+	case NCT7362Y_Addr:
+#ifdef SUPPORT_LEDDRV_NCT7362
+		if (IS_MASK_CLEAR(LED_Driver, NCT7362Y_INIT))
+		{
+			NCT7362_Led_Init(); 	// initial fail retry 100ms
+		}
+		else
+		{
+			init_done = TRUE;
+		}
+
+#endif
+		break;
+	}
+
+	if (init_done==TRUE)
+	{
+		//change mode.
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;        // for 4 zone kbd
+		}
+		else
+		{
+			LED_Run_Mode = _Def_Mode_BIOS_POST;
+		}
+	}
+}
+
+
+
+#if 0
+1: Static
+2: Color Cycling
+3: Starlight
+4: Breathing
+6: Wave
+7: Raindrop
+8: Audio Pulse
+9: Confetti
+10: Sun
+11: Swipe
+#endif
+
+const BYTE Fn_Space_mode_change_map[] =
+{
+
+	0xFF				,			// _Def_Mode_None = 0, 				0 	no mode
+	_Def_Mode8_Wave		,			// _Def_Mode1_Breathing = 1,		1
+	_Def_Mode7_Star		,			// _Def_Mode2_ColorCycle,			2	color cycle
+	_Def_Mode_Raining	,			// _Def_Mode3_Wave,					3
+	_Def_Mode6_Static	,			// _Def_Mode4_Swipe,				4	swipe
+	0xFF				,			// _Def_Mode5_Zoom,					5
+	_Def_Mode2_ColorCycle,			// _Def_Mode6_Static,				6
+	_Def_Mode1_Breathing,			// _Def_Mode7_Star,					7
+	0xFF				,			// _Def_Mode8_Wave,					8
+	0xFF				,			// _Def_Mode_Init, 					9
+	0xFF				,			// _Def_Mode_BIOS_POST,				10
+	0xFF				,			// _Def_Mode_Dark, 					11
+	_Def_Mode4_Swipe	,			// _Def_Mode_Sun,					12
+	0xFF				,			// _Def_Mode13_Sync,				13
+	_Def_Mode_Sun		,			// _Def_Mode_Confetti, 				14
+	_Def_Mode_Confetti	,			// _Def_Mode_Audio,					15
+	0xFF				,			// _Def_Mode_Ghosting, 				16
+	0xFF				,			// _Def_Mode_OmenX,					17
+	0xFF				,			// _Def_Mode_Ripple,				18
+	_Def_Mode_Audio		,			// _Def_Mode_Raining,				19
+	0xFF				,			// _Def_Mode20_AnimationOn,			20
+	0xFF				,			// _Def_Mode_POST_4Zone_Kbd,		21
+	0xFF				,			// _Def_Mode_White,					22
+
+};
+
 
 const BYTE LED_Array_Table[8][3] =
 {
@@ -124,7 +272,20 @@ void PreLaunchLedDriver(void)
 		// all default. 21K
 		//SET PWM11 (FSCPxDUTY)
 		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
+
+		if (u8KBLed_Status == KBBL_FULL)
+		{
+			I2C_WR_BUFFER[1] = (~ColorZone[i]);
+		}
+		else if (u8KBLed_Status == KBBL_HALF)
+		{
+			I2C_WR_BUFFER[1] = (~ColorZone[i])>>1;
+		}
+		else
+		{
+			I2C_WR_BUFFER[1] = (~0x00);
+		}
+
 #if 0
 
 		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
@@ -140,6 +301,21 @@ void PreLaunchLedDriver(void)
 
 
 
+/**
+ * @brief Turns off all LEDs by setting their RGB values to zero.
+ *
+ * This function iterates through all LEDs defined by _ALL_LEDs constant and
+ * sets their Red, Green, and Blue color values to 0 in the SMB_LedD_WrDATA buffer.
+ * The LED indices are retrieved from LED_Array_Table based on the current LED IC type.
+ * After updating all LED values, it loads the data to the LED driver IC and sets
+ * the LED mode flag to dark mode.
+ *
+ * @note This function modifies the global SMB_LedD_WrDATA buffer and LED_Mode_Flag.
+ * @note PreLaunchLedDriver() must be called to apply the changes to the hardware.
+ *
+ * @param None
+ * @return None
+ */
 void DarkAllLED(void)
 {
 	BYTE i;
@@ -155,12 +331,48 @@ void DarkAllLED(void)
 	LED_Mode_Flag = _Def_Mode_Dark;
 }
 
-
-
-
-
-
-
+/**
+ * @brief Main LED service function that manages LED lighting modes and effects
+ *
+ * This function is called every 10ms to handle LED mode initialization and ongoing
+ * service routines. It maintains a time base counter and implements a state machine
+ * for various LED lighting effects.
+ *
+ * The function operates in two phases:
+ * 1. Mode initialization - When LED_Run_Mode matches a specific mode, the corresponding
+ *    initialization function is called and LED_Run_Mode is set to 0xFF
+ * 2. Mode service - Based on LED_Mode_Flag, the corresponding service routine is called
+ *    to maintain the active LED effect
+ *
+ * @note This function should be called every 10ms
+ * @note Led_Main_TimeBase wraps around at 199 (providing a 2 second cycle)
+ * @note After initialization, LED_Run_Mode is set to 0xFF to prevent re-initialization
+ *
+ * Supported LED modes:
+ * - Mode 1: Breathing effect
+ * - Mode 2: Color Cycle
+ * - Mode 3: Wave effect
+ * - Mode 4: Swipe effect
+ * - Mode 5: Zoom effect
+ * - Mode 6: Static color
+ * - Mode 7: Star effect
+ * - Mode 8: Wave (test mode)
+ * - Mode 9: Initialization
+ * - Mode 10: BIOS POST
+ * - Mode 11: Dark (all LEDs off)
+ * - Mode 12: Sun effect
+ * - Mode 13: Sync with per-key
+ * - Mode 14: Confetti effect
+ * - Mode 15: Audio reactive
+ * - Mode 16: Ghosting effect
+ * - Mode 17: OmenX effect
+ * - Mode 18: Ripple effect
+ * - Mode 19: Raining effect
+ * - Mode 20: Animation/Warm-up
+ * - Mode 21: POST 4-Zone Keyboard
+ * - Mode 22: Static white
+ *
+ */
 void Service_Led_Main_Func(void)    // 10ms
 {
 	Led_Main_TimeBase ++;
@@ -214,7 +426,7 @@ void Service_Led_Main_Func(void)    // 10ms
 
 	case _Def_Mode_Init:                    // 9
 		//Init_TI59116();
-		LED_Run_Mode = 0;
+		KBLed_PwrOn_Init();
 		break;
 
 	case _Def_Mode_BIOS_POST:               // 10
@@ -280,6 +492,10 @@ void Service_Led_Main_Func(void)    // 10ms
 	case _Def_Mode_White:                   // 22 lighting static white
 		LightingStaticWhite_Init();
 		LED_Run_Mode = 0xFF;
+		break;
+
+	default:
+		//something wrong !
 		break;
 	}
 
@@ -366,6 +582,48 @@ void Service_Led_Main_Func(void)    // 10ms
 		LightingStaticWhite_Service();
 		LED_Run_Mode = 0xFF;
 		break;
+
+	default:
+		//something wrong !
+		break;
+	}
+}
+
+/**
+ * @brief Changes the keyboard LED effects to the next mode in the sequence.
+ *
+ * This function determines the next LED effect mode based on the current mode state
+ * and updates the running mode accordingly. It uses a mode change map to determine
+ * the transition between different LED effects.
+ *
+ * @details The function operates as follows:
+ * - If LED_Run_Mode is 0xff (uninitialized/default), it uses LED_Mode_Flag as the
+ *   index to lookup the next mode in Fn_Space_mode_change_map
+ * - Otherwise, it uses the current LED_Run_Mode as the index
+ * - If a valid next mode is found (not 0xff), LED_Run_Mode is updated to this new mode
+ * - If the next mode is 0xff (invalid), no change is made to LED_Run_Mode
+ *
+ * @note This function modifies the global variable LED_Run_Mode
+ * @note Depends on global variables: LED_Run_Mode, LED_Mode_Flag, and Fn_Space_mode_change_map
+ *
+ * @return void
+ */
+void Keyboard_chg_effects(void)
+{
+	BYTE next_mode  ;
+
+	if (LED_Run_Mode==0xff)
+	{
+		next_mode = Fn_Space_mode_change_map[LED_Mode_Flag];
+	}
+	else
+	{
+		next_mode = Fn_Space_mode_change_map[LED_Run_Mode];
+	}
+
+	if (next_mode!=0xff)
+	{
+		LED_Run_Mode = next_mode;
 	}
 }
 
@@ -549,7 +807,7 @@ const OGH_Static_18_Color code Static_18_Color[18] =
 //-----------------------------------------------------------------------------
 void OOBE_PerkeyInit(XBYTE oobe_sts)
 {
-	if (0 == Fg_BootAnimation)
+	if (0 == b12BootAnimation)
 	{
 		return;
 	}
@@ -586,7 +844,7 @@ BYTE GotLightingDeivce()
 	// check light bar ID - after EC_KB_BLON pin to read
 	// Change to Board1/Board2 ID to check
 	//if(Read_LBAR_ID())
-	if (IS_MASK_SET(bSysFlag2, ProjectIdF) || Fg_ForceLightBarMount) // device for lightbar
+	if (IS_MASK_SET(bSysFlag2, ProjectIdF) || b1ForceLightBarMount) // device for lightbar
 	{
 		SET_MASK(EcUseByteE0, LightBarPresent);     // Light bar ID present on BD1
 		return TRUE;
@@ -599,7 +857,7 @@ BYTE GotLightingDeivce()
 		//       {
 		//          LED_Run_Mode = 0;                       // non lighting device found, exit init stage.
 		//      }
-		if (RGB_KB_DET_ID == KBD_IS_4Zone || Fg_Force4ZoneKbdMount)     // got lighting device for 4Zone KBD?
+		if (RGB_KB_DET_ID == KBD_IS_4Zone || b2Force4ZoneKbdMount)     // got lighting device for 4Zone KBD?
 		{
 			return TRUE;                            // 4 zone KBD detected,  retur ture for got the lighting deivce
 		}
@@ -621,8 +879,8 @@ void Init_TI59116(void)
 {
 	BYTE i;
 #if     LBAR_PWROFF_TEST
-	Fg_ForceLightBarMount = 1;          // for test lightbar
-	// Fg_Force4ZoneKbdMount = 1;          // for test 4 zone kbd
+	b1ForceLightBarMount = 1;          // for test lightbar
+	// b2Force4ZoneKbdMount = 1;          // for test 4 zone kbd
 	EC_KB_BLON_HI();                    // for test , to force turn on Light LED power
 	FgSkipLightFnKey = 1;               // for test,
 	//LightBrightness = 100;              // for test,
@@ -630,16 +888,16 @@ void Init_TI59116(void)
 
 	if (!GotLightingDeivce()) { return; } // lightbar or 4Zone not jet detected, keep init stage. until the detection time is up
 
-	Fg_LightLedOn = 1;                  // for test, force lighting on.
+	b7LightLedOn = 1;                  // for test, force lighting on.
 	//     if( FgEC_FirstSU )                  // EC power lose first time power on
 	//         KeyboardZoneBrightness = 100;   // initial default set OGH brighness 100%
 	SET_MASK(GamingCtrlFlag0, Keyboard_Backlight_ON);   // initial time to set timeout backlit on
 
-	if (FgLedIcNonMount) { return; }     // no LED driver IC mount to skip init.
+	if (b6LedIcNonMount) { return; }     // no LED driver IC mount to skip init.
 
 	ResetSMBus(SMBusCh_LED_DRIVER_IC);    //setup GPIO alternate function
 
-	if (FgLedIcUseNXP)              // the LED driver IC is NXP9955x
+	if (b4LedIcUseNXP)              // the LED driver IC is NXP9955x
 	{
 		Address_LED_DEIVER_IC = NXP_Address_LED_DEIVER_IC;      // assign the NXP9955x I2C address
 		SMB_LedD_WrDATA[0] = NXP_LEDMODE1 | 0x80;	            //Auto-Increment from register LEDMODE1
@@ -672,24 +930,24 @@ void Init_TI59116(void)
 
 	I2CLed_LEDDriverICMode = I2C_Compatible_Write_FIFO_Start;
 	SET_MASK(SMB_LedDriver_Service, LEDDriverIC_Update);
-	FgLedDriverIniting = 1;
-	Fg_AnimationOn = 0;
-	Fg_BootAnimation = 0;
+	b11LedDriverIniting = 1;
+	b0AnimationOn = 0;
+	b12BootAnimation = 0;
 
-	if (RGB_KB_DET_ID == KBD_IS_4Zone || Fg_Force4ZoneKbdMount)
+	if (RGB_KB_DET_ID == KBD_IS_4Zone || b2Force4ZoneKbdMount)
 	{
 		LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;        // for 4 zone kbd
-		Fg_BootAnimation = 1; // default disable lightbar, check it after OOBE flag be set
+		b12BootAnimation = 1; // default disable lightbar, check it after OOBE flag be set
 	}
-	else if (IS_MASK_SET(EcUseByteE0, LightBarPresent) || Fg_ForceLightBarMount)
+	else if (IS_MASK_SET(EcUseByteE0, LightBarPresent) || b1ForceLightBarMount)
 	{
 		LED_Run_Mode = _Def_Mode_BIOS_POST;             // for lightbar, _Def_Mode_Dark;
-		Fg_BootAnimation = 1; // default disable lightbar, check it after OOBE flag be set
+		b12BootAnimation = 1; // default disable lightbar, check it after OOBE flag be set
 	}
 	else if (IS_MASK_CLEAR(bSysFlag2, ProjectIdF) && RGB_KB_DET_ID == KBD_IS_Perkey)
 	{
 		LED_Run_Mode = _Def_Mode_BIOS_POST;
-		Fg_BootAnimation = 1;
+		b12BootAnimation = 1;
 	}
 	else
 	{
@@ -706,7 +964,7 @@ void Init_TI59116(void)
 	//        RamDebug(MBRAM0x8E);
 	//        CLEAR_MASK(MBRAM0x8E, bGetMB_Backlit);
 	//        SET_MASK(GamingCtrlFlag0, Keyboard_Backlight_ON);
-	//        Fg_BootAnimation = 1;
+	//        b12BootAnimation = 1;
 	//        OOBE_PerkeyInit(TRUE);  // set boot animation here
 	//        Perkey_NB_Mode(_PerkeyOOBE);
 	//    }
@@ -721,7 +979,7 @@ void LED_Driver_IC_Detect(void)     // 100ms
 {
 	BYTE bRetData;
 
-	if (!FgLedIcDetected)   // Already recognized the LED driver IC?No, do detect
+	if (!b5LedIcDetected)   // Already recognized the LED driver IC?No, do detect
 	{
 		if (LedIcDetCount < 10)
 		{
@@ -730,20 +988,20 @@ void LED_Driver_IC_Detect(void)     // 100ms
 			if (LKB_I2C_Read(NXP_Address_LED_DEIVER_IC, NXP_LEDMODE1, &bRetData))       // to detect NXP9955B first
 			{
 				// got respond data, indicator the LED DRIVER IC is NXP9955B
-				FgLedIcUseNXP = 1;                      // indicator the LED driver IC is NXP9955
-				FgLedIcDetected = 1;
+				b4LedIcUseNXP = 1;                      // indicator the LED driver IC is NXP9955
+				b5LedIcDetected = 1;
 			}
 			else if (LKB_I2C_Read(NXP_Address_LED_DEIVER_IC, NXP_LEDMODE1, &bRetData))       // to detect TLC59116 last
 			{
 				// got respond data, indicator the LED DRIVER IC is TI TLC59116
-				FgLedIcUseNXP = 0;                      // indicator the LED driver IC is TLC59116
-				FgLedIcDetected = 1;
+				b4LedIcUseNXP = 0;                      // indicator the LED driver IC is TLC59116
+				b5LedIcDetected = 1;
 			}
 		}
 		else                                            // over detect
 		{
-			FgLedIcNonMount = 0;                        // non exist any LED driver IC
-			FgLedIcDetected = 1;
+			b6LedIcNonMount = 0;                        // non exist any LED driver IC
+			b5LedIcDetected = 1;
 		}
 	}
 }
@@ -782,10 +1040,10 @@ void LightBarBrightnessControl(void)
 		return;
 	}
 
-	if (Fg_LightLedOn && IS_MASK_SET(EC_RAM83,bMask_oLIDS)   &&
+	if (b7LightLedOn && IS_MASK_SET(EC_RAM83,bMask_oLIDS)   &&
 			IS_MASK_SET(GamingCtrlFlag0, Keyboard_Backlight_ON))    // Lighting on and Lid open and sytem set backlit on by timeout
 	{
-		if (RGB_KB_DET_ID == KBD_IS_4Zone || Fg_Force4ZoneKbdMount)     //  4Zone KBD
+		if (RGB_KB_DET_ID == KBD_IS_4Zone || b2Force4ZoneKbdMount)     //  4Zone KBD
 		{
 			if (IS_MASK_SET(KBBL_FLAG00, FacTestKbLED))
 			{
@@ -820,7 +1078,7 @@ void LightBarBrightnessControl(void)
 		}
 		else            // perkey + lightBar
 		{
-			if (FgOghSetSyncMode)
+			if (b13OghSetSyncMode)
 			{
 				bBright = LightBrightness * 255 /100;               // perkey brightness (0%~100%), by Function key (DOJO for Fn+F4) , 3 stage 0(0%), 128(50%), 255(100%)
 			}
@@ -851,9 +1109,9 @@ void LightBarBrightnessControl(void)
 //-----------------------------------------------------------------------------
 void Kbd_4Zone_BackLit_Process()
 {
-	if (FgLedDriverIniting) { return; }                                 // at LED driver IC init time, return;
+	if (b11LedDriverIniting) { return; }                                 // at LED driver IC init time, return;
 
-	if (RGB_KB_DET_ID == KBD_IS_4Zone || Fg_Force4ZoneKbdMount)     //  4Zone KBD
+	if (RGB_KB_DET_ID == KBD_IS_4Zone || b2Force4ZoneKbdMount)     //  4Zone KBD
 	{
 		Last4ZoneBright = Led_Max_Brightness;
 		LightBarBrightnessControl();
@@ -873,7 +1131,7 @@ void PreLaunchLedDriver(void)
 {
 	LightBarBrightnessControl();                        // to get the final brightness value
 
-	if (FgLedIcUseNXP)              // the LED driver IC is NXP9955x
+	if (b4LedIcUseNXP)              // the LED driver IC is NXP9955x
 	{
 		SMB_LedD_WrDATA[0] = NXP_LEDGRPPWM | 0x80;      //Auto-Increment
 		SMB_LedD_WrDATA[1] = Led_Max_Brightness;        // LEDGRPPWM
@@ -1205,7 +1463,7 @@ BYTE IsLedPatternChange()
 {
 	BYTE i;
 
-	if (FgLedDriverIniting) { return TRUE; }        // at init time , don't check pattern data.
+	if (b11LedDriverIniting) { return TRUE; }        // at init time , don't check pattern data.
 
 	if (LED_Mode_Flag != _Def_Mode13_Sync)
 	{
@@ -1262,7 +1520,7 @@ void SMBusAHousekeeper(void)    // 10ms
 				LED_Run_Mode = _Def_Mode_Init;    // initial fialure, re-initial TI59116
 			}
 
-			FgLedDriverIniting = 0;
+			b11LedDriverIniting = 0;
 			I2CLed_LEDDriverICMode = I2C_Compatible_Write_FIFO_wait;
 			break;
 

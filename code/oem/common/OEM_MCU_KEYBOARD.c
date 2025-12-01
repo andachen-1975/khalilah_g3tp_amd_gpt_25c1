@@ -144,6 +144,9 @@ void MCUKeyboard_FSM_handler(void)
 			case KB_FN_SPACE :			/* 0x20, Fn + Space	*/
 				if (SystemIsS0)
 				{
+#if (HP_4ZONE_ANIMATION_26C1)
+					Keyboard_chg_effects();
+#endif
 				}
 
 				break;

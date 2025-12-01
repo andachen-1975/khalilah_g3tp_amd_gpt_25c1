@@ -2283,6 +2283,11 @@ void OEM_S0_SXCommVar(void)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
 #endif
+#if (HP_4ZONE_ANIMATION_26C1)
+	LED_Init = 0;						/* Start LED Driver IC initial process */
+	LED_Driver = 0;
+	LED_Run_Mode = _Def_Mode_Init;
+#endif
 #if (HP_BLT_SUPPORT)
 	/* Keep battery changed notice flag for BIOS read.
 	 * Request BIOS to clear this flag after BIOS read */

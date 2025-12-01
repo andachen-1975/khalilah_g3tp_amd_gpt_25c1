@@ -1,20 +1,49 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * LED_Effect_Boot.C
+ *
+ * Keyboard backlight boot effect implementation for HP 4-zone animation.
+ * This module handles BIOS POST LED animations including initialization,
+ * timing control, pattern sequencing, and synchronization with per-key
+ * RGB keyboard controllers.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 BYTE    bBootDelay;
 
 #define BOOT_USE_PATTERN        TRUE
 
 #include "LED_BOOT_PATTERN.C"       // boot pattern
-// =========================================================
-// @subroutine -BIOS_POST_Init
-// @function - BIOS_POST_Init
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     -boot animation sync with perkey
-// =========================================================
+
+/**
+ * @brief Initialize BIOS POST LED animation parameters
+ *
+ * This function initializes the BIOS POST (Power-On Self-Test) LED animation
+ * by configuring timing parameters, animation direction, and synchronization
+ * with per-key RGB keyboard controller.
+ *
+ * @note This function is called during system boot and expects to be invoked
+ *       approximately every 10ms
+ *
+ * Initialization includes:
+ * - Sets animation speed to 4 (resulting in ~40ms frame time for 25 fps)
+ * - Resets animation step counter and direction
+ * - Sets LED mode to BIOS POST mode
+ * - Configures boot animation delay based on ESPI command (default 3, ~120ms)
+ * - Enables keyboard backlight flag for per-key illumination
+ * - Retrieves brightness settings from per-key controller (if enabled)
+ * - Triggers per-key boot animation sequence (if enabled)
+ * - Handles first startup and project ID detection logic
+ *
+ * @pre LED_Command_ESPI contains the delay configuration (0 for default)
+ * @post LED animation parameters are configured and ready for execution
+ *
+ * @see Perkey_GetBrightness()
+ * @see Perkey_BootAnimationGo()
+ */
 void BIOS_POST_Init(void)           // 10ms
 {
 	xbBIOS_Speed = 4;                       // about 4*10ms = 40ms as 25 fps
@@ -56,14 +85,23 @@ void BIOS_POST_Init(void)           // 10ms
 #endif
 }
 
-// =========================================================
-// @subroutine -BIOS_POST_Service
-// @function - BIOS_POST_Service
-// @Upstream - Service_Led_Main_Func
-// @input    -
-// @return   -
-// @note     -boot animation sync with perkey
-// =========================================================
+/**
+ * @brief BIOS POST LED service routine called every 10ms
+ *
+ * This function manages the LED animation during BIOS POST (Power-On Self-Test).
+ * It updates LED patterns at 40ms intervals and cycles through boot animation frames.
+ *
+ * @details
+ * - Timing: Called every 10ms, executes LED updates every 40ms (when timebase % 4 == 0)
+ * - Handles boot delay countdown before starting animation
+ * - Cycles through PostBootPattern array to create boot animation
+ * - Supports per-key synchronization mode if enabled
+ * - Writes RGB values to 4 LED zones via SMB_LedD_WrDATA buffer
+ * - Transitions to configured LED mode after animation completes
+ * - On first startup (EC power lost), defaults to Sync mode with Color Cycle animation
+ *
+ * @return void
+ */
 void BIOS_POST_Service(void)        // 10ms
 {
 	BYTE *pSrc;

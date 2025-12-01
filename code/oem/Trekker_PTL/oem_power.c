@@ -2302,9 +2302,12 @@ void OEM_S0_SXCommVar(void)
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-#if (LIGHTING_CONTROL)
+#if (LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
+#if (HP_4ZONE_ANIMATION_26C1)
+	LED_Run_Mode = _Def_Mode_Init;
+#endif
 #endif
 #if (HP_BLT_SUPPORT)
 	/* Keep battery changed notice flag for BIOS read.

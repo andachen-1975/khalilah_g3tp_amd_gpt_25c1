@@ -54,6 +54,10 @@ cd OEM
 if not exist %1 goto NotExit
 copy .\common\*.c
 copy .\common\*.h
+copy .\common\omen_led\*.c 
+copy .\common\omen_led\*.h
+REM copy .\common\omen_led_25C1\*.c 
+REM copy .\common\omen_led_25C1\*.h
 copy .\%1\*.c
 copy .\%1\*.h
 

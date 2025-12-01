@@ -1,7 +1,12 @@
 /*-----------------------------------------------------------------------------
- * TITLE: OEM_ASM.H
+ * @file OEM_LEDDRV_HAL.H
  *
- * Author : Dino
+ * @brief 4 Zone Keyboard Backlight HAL Header File
+ *
+ * @copyright Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * This header file provides the hardware abstraction layer interface for
+ * 4-zone keyboard backlight control.
  *
  *---------------------------------------------------------------------------*/
 

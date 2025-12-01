@@ -1,6 +1,15 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * Keyboard Backlight Ripple Effect Implementation
+ *
+ * This file contains the implementation of the ripple LED effect for keyboard backlighting.
+ * The ripple effect creates a wave-like animation that spreads outward from a randomly
+ * selected zone across the keyboard LED zones.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 
 #define LED_Ripple              LED_Breath            // share with Breathing variables
@@ -9,6 +18,20 @@
 #define LightZone               LED_Ripple.Stage        // 0x017D+10= 0x0187
 #define LastZone                LED_Ripple.ColSel       // 0x017D+8 = 0x0185
 
+/**
+ * @brief Initializes the Ripple LED effect mode.
+ *
+ * This function sets up the initial state for the Ripple LED effect by:
+ * - Setting the ripple speed to 5
+ * - Generating a random light zone based on timer ticks (0-3)
+ * - Resetting the up/down zone counters to 0
+ * - Setting all LED channels (R, G, B) to maximum brightness (0xFF)
+ * - Setting the active LED mode flag to Ripple mode
+ *
+ * @note This function configures _ALL_LEDs number of LEDs using the LED_Array_Table
+ *       to map LED indices to their corresponding RGB channel addresses.
+ * @note The light zone is pseudo-randomly selected using TIMER_1MS_TICKS modulo 4.
+ */
 void Ripple_Init()
 {
 	BYTE x;
@@ -30,6 +53,30 @@ void Ripple_Init()
 	// Ripple_Flag = 0x00;
 }
 
+/**
+ * @brief Service routine for the Ripple LED effect animation.
+ *
+ * This function implements a ripple-style LED animation effect that spreads outward
+ * from a randomly selected zone. The effect creates a wave-like pattern across the LEDs.
+ *
+ * @details The function performs the following operations:
+ * - Checks if enough time has elapsed based on the configured speed setting
+ * - Clears all LED color data at the start of each cycle
+ * - Randomly selects a starting light zone (0-3) when beginning a new ripple
+ * - Cycles through color selections based on the current time
+ * - Animates LEDs in the selected zone by spreading the ripple effect both
+ *   upward and downward from the origin point
+ * - Resets the effect when the ripple reaches the boundaries
+ * - Updates the LED driver IC with the new color data
+ *
+ * @note This function should be called periodically from the main LED service loop.
+ * @note The ripple speed is controlled by LED_Ripple.Speed parameter.
+ * @note Uses global variables: Led_Main_TimeBase, LED_Ripple, LightZone,
+ *       LightZone_Up, LightZone_Down, R_Color, G_Color, B_Color, Sel_i,
+ *       Sel_test, B_Count, LedIcType
+ *
+ * @return void
+ */
 void Ripple_Service()
 {
 	BYTE x, y;

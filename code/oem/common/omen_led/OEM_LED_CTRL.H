@@ -1,13 +1,15 @@
-/*-----------------------------------------------------------------------------
- * TITLE: OEM_LED.H
- *
- * Copyright (c) 1983-2007, Insyde Software Corporation. All Rights Reserved.
- *
- * You may not reproduce, distribute, publish, display, perform, modify, adapt,
- * transmit, broadcast, present, recite, release, license or otherwise exploit
- * any part of this publication in any form, by any means, without the prior
- * written permission of Insyde Software Corporation.
- *---------------------------------------------------------------------------*/
+//*****************************************************************************
+//
+// Copyright (c) Quanta Computer Inc. All rights reserved.
+//
+// File Name: OEM_LED_CTRL.H
+//
+// Description:
+//   Keyboard backlight LED control header file
+//   Defines registers, constants, and function prototypes for LED driver ICs
+//   (NXP9955B and TI59116) used in keyboard backlight control
+//
+//*****************************************************************************
 
 #ifndef OEM_LED_CTRL_H
 #define OEM_LED_CTRL_H
@@ -328,7 +330,7 @@ extern BYTE R_Color;
 extern BYTE Sel_i;
 extern BYTE Sel_test;
 
-
+extern void Keyboard_chg_effects(void);
 extern void BreathModeMonitorWithPerkey(void);
 extern void PreLaunchLedDriver(void);
 extern void ColorSerial_Selection(BYTE PerkeyColor_Sel);

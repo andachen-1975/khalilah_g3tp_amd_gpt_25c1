@@ -4401,17 +4401,17 @@ typedef struct _SRV_DBG
 
 typedef struct _ColorZone
 {
-	UINT8   u8ColorZoneBuf[12];		/* [0x1B:0x10] - */
+	UINT8   u8ColorZoneBuf[17];		/* [0x10 - 0x21] - */
 } U_ColorZone;
 #define uColorZone            		(*((U_ColorZone *)(OEMRAM13+0x10)))
 #define ColorZone					uColorZone.u8ColorZoneBuf
-/* Free 0x131C ~ 0x131F */
+/* Free 0x1322 ~ 0x132F */
 
-#define uPatchColorZone            	(*((U_ColorZone *)(OEMRAM13+0x20)))
+#define uPatchColorZone            	(*((U_ColorZone *)(OEMRAM13+0x30)))
 #define PatchColorZone				uPatchColorZone.u8ColorZoneBuf
-/* Free 0x132C ~ 0x132F */
+/* Free 0x1330 ~ 0x133B */
 
-/* Free 0x1330 ~ 0x135F */
+/* Free 0x133C ~ 0x135F */
 
 /* ### 0x1360 ~ 0x1387 ###
  * HP 4 Zone Power On Animation
@@ -5027,7 +5027,236 @@ typedef struct _MSG_INFO
 /* Free 0x1F24 ~ 0x1FFF */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 20 (0008:2000 ~ 0008:20FF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+#define LED_Command_ESPI 				ECMEM_U8(OEMRAM20+0x00)
+#define LED_Light_Bar 					ECMEM_U8(OEMRAM20+0x01)
+#define Led_Main_TimeBase 				ECMEM_U8(OEMRAM20+0x02)
+#define Led_Sync_Speed 					ECMEM_U8(OEMRAM20+0x03)
+#define LightBrightness 				ECMEM_U8(OEMRAM20+0x04)
+#define Led_Max_Brightness 				ECMEM_U8(OEMRAM20+0x05)
+#define UnSyncSpeed 					ECMEM_U8(OEMRAM20+0x06)
+#define CustomPtnIdx 					ECMEM_U8(OEMRAM20+0x07)
+#define LED_Run_Mode 					ECMEM_U8(OEMRAM20+0x08)
+#define LED_Mode_Flag	 				ECMEM_U8(OEMRAM20+0x09)
 
+
+#define LedRainbow              		(*((sLED_ZONE *)(OEMRAM20+0x0A)))		// 0x010A ~ 0x010C, RGB
+#define LED_Breath              		(*((sLED_Breath *)(OEMRAM20+0x0D)))	// 0x010D ~ 0x0117
+#define LED_Shift     	         		(*((sLED_Wave *)(OEMRAM20+0x18)))		// 0x0118 ~ 0x011F
+#define _Shift_To_Right					0x01
+#define _Shift_To_Left					0x02
+#define _Shift_FadeIn           		0x03
+#define _Shift_FadeOut          		0x04
+#define _Shift_Up               		0x05
+#define _Shift_Down             		0x06
+#define _Shift_Center_Out       		0x07    // 4zone used in F2 diag only
+#define _Shift_Out_Center       		0x08    // 4zone used in F2 diag only
+#define _Shift_Shift					0x00
+#define _Shift_Wave						0x80
+
+#define LED_Zoom     	         		(*((sLED_Effect *)(OEMRAM20+0x20)))		// 0x0120 ~ 0x0127
+#define _Zoom_Zoom						0x01
+#define _Zoom_Hedge						0x02
+
+#define LED_Wave     	         		(*((sLED_Wave *)(OEMRAM20+0x28)))		//  0x0128 ~ 0x012F
+#define _RainbowWave_To_Right   		0x01
+#define _RainbowWave_To_Left    		0x02
+#define _RainbowWave_AllZone    		0x00
+#define _RainbowWave_4Zone      		0x80
+
+#define LedZone 						((sLED_ZONE *)(OEMRAM20+0x30))
+
+#define LED_KB_BL	 					ECMEM_U8(OEMRAM20+0x3C)
+#define I2CLed_LEDDriverICMode	 		ECMEM_U8(OEMRAM20+0x3D)
+#define I2CLed_LEDWrLen	 				ECMEM_U8(OEMRAM20+0x3E)
+#define SMB_LedDriver_Service	 		ECMEM_U8(OEMRAM20+0x3F)
+#define LEDDriverIC_Update				BIT1
+
+#define LedIcDetCount            		ECMEM_U8(OEMRAM20+0x40)
+#define LedIcType                 		ECMEM_U8(OEMRAM20+0x41)
+#define Address_LED_DEIVER_IC    		ECMEM_U8(OEMRAM20+0x42)
+#define xbBIOS_Speed             		ECMEM_U8(OEMRAM20+0x43)
+#define xwBIOS_Step              		ECMEM_U16(OEMRAM20+0x44)
+#define bEffect_Speed            		ECMEM_U8(OEMRAM20+0x46)
+#define xbBIOS_Direct           		ECMEM_U8(OEMRAM20+0x47)
+#define xbLED_Auto_Off_Mode      		ECMEM_U8(OEMRAM20+0x48)
+#define KB_BL_AUTO_OFF_EN      			BIT7
+
+#define LED_Star_x     	         		((strStarVar *)(OEMRAM20+0x49))		//  0x0149 ~ 0x014C
+//extern BYTE code *Led_Pntr;                 // _at_ (LBar_MemBase + 0x4D);         // 0x014D ~ 0x014E
+extern const unsigned char 				*Led_Pntr ;
+
+#define bLoopCnt      					ECMEM_U8(OEMRAM20+0x4F)
+#define SMB_LedD_WrDATA      			ECMEM_PU8(OEMRAM20+0x50) 	//// 0x0150~0x016F
+
+#define LedPattern     	         		((sLED_ZONE *)(OEMRAM20+0x80))	  // 15,  0x0180 ~ 0x018E, RGB[5]
+#define Last_SMB_LedD_WrDATA      		ECMEM_PU8(OEMRAM20+0x90) 	 // 0x0190~0x01AF
+#define wBreathCnt              		ECMEM_U16(OEMRAM20+0xB0)
+#define wTotalCnt              			ECMEM_U16(OEMRAM20+0xB2)
+#define Last4ZoneBright              	ECMEM_U8(OEMRAM20+0xB4)
+#define Previous_LED_Run_Mode           ECMEM_U8(OEMRAM20+0xB5)
+
+#define WmiLightZone 					((sLED_ZONE *)(OEMRAM20+0xB6))	// 678 8Ab CDE F01
+#define AudioTreble09_0B				ECMEM_U8(OEMRAM20+0xC2)
+#define AudioBase09_0B					ECMEM_U8(OEMRAM20+0xC3)
+#define GamingCtrlFlag0					ECMEM_U8(OEMRAM20+0xC4)
+#define LightZoneTableUpdate	        BIT0	// 1 : Update / 0 : Update finish
+#define PECI_Plx_update		            BIT1	// 1 : PLx update / 0 : PLx not update
+#define pre_CleanCreekA_state		    BIT2	// FanA real clean creek state - 1 : enable clean creek, 0 : disable
+#define pre_CleanCreekB_state		    BIT3	// FanB real clean creek state - 1 : enable clean creek, 0 : disable
+#define GPU_D_state_OGH		            BIT4	// 1 : GPU D state controlled by OGH
+#define Fan_Ctrl_by_BIOS		        BIT5	// 1 : BIOS Fan Control status enable
+#define Keyboard_Backlight_ON   		BIT7	// 1 : Keyboard backlight on
+
+
+
+#define OGH_LightingEffect				ECMEM_U8(OEMRAM20+0xC5)
+#define Perkey_Static					1
+#define Perkey_Breathing				2
+#define Perkey_ColorCycling 			4
+#define Perkey_StarLight				7
+#define Perkey_Ghosting 				8
+#define Perkey_Ripple					9
+#define Perkey_Wave 					10
+#define Perkey_RainDrop 				12
+#define Perkey_OmenX					13
+#define Perkey_Audio					14
+#define Perkey_Confetti 				15
+#define Perkey_SunShine 				16
+#define Perkey_Swipe					17
+
+#define OGH_ShowMode					ECMEM_U8(OEMRAM20+0xC6)
+#define Perkey_Custom_Single			0  // color for user define the color
+#define Perkey_Custom_Mutil 			1  // color for user define the color
+#define Perkey_Theme_Voicano			2  // theme for Voicano
+#define Perkey_Theme_Jungle 			3  // theme for Junble
+#define Perkey_Theme_Ocean				4  // theme for Ocean
+#define Perkey_Theme_Galaxxy			5  // theme for Galaxy
+
+#define OGH_ColorNumber					ECMEM_U8(OEMRAM20+0xC7)
+#define OGH_Speed						ECMEM_U8(OEMRAM20+0xC8)
+#define Perkey_Speed_Low				0		// bit 1,0 = 00 for slow indicator
+#define Perkey_Speed_Medium 			1		// bit 1,0 = 01 for medium indicator
+#define Perkey_Speed_Fast				2		// bit 1,0 = 10 for medium indicator
+
+#define OGH_Direction					ECMEM_U8(OEMRAM20+0xC9)
+#define Perkey_Direct_In				0  // In ward
+#define Perkey_Direct_Out				1  // Out Ward
+#define Perkey_Direct_Left				2  // right to left
+#define Perkey_Direct_Right 			3  // left to right
+#define Perkey_Direct_Up				4  // up
+#define Perkey_Direct_Down				5  // down
+
+#define uKBLED_Flag           			(*((BITS_16 *)(OEMRAM20+0xCA)))
+#define b0AnimationOn          			uKBLED_Flag.fbit.bit0  		// 
+#define b1ForceLightBarMount   			uKBLED_Flag.fbit.bit1  		//  for debug used
+#define b2Force4ZoneKbdMount   			uKBLED_Flag.fbit.bit2  		//  for debug used
+#define b3WaitOne              			uKBLED_Flag.fbit.bit3  		//  for keep one step to extend the animation life for sync with perkey used.
+#define b4LedIcUseNXP           		uKBLED_Flag.fbit.bit4  		//  LED driver IC moount 1: NXP9955, 0: TLC59116
+#define b5LedIcDetected         		uKBLED_Flag.fbit.bit5  		//  1: indicator the LED driver IC has been detect.
+#define b6LedIcNonMount         		uKBLED_Flag.fbit.bit6  		//  1: indicator the LED driver IC non exist.
+#define b7LightLedOn           			uKBLED_Flag.fbit.bit7  		//  1: indicator the lighting LED on
+#define b8LightBrightChg	          	uKBLED_Flag.fbit.bit8 		//  indicator the lighting brightness changes (100%->50%->0ff)
+#define b9UnSyncMatch		          	uKBLED_Flag.fbit.bit9 		//  indicator unsync mode match the perkey animation
+#define b10UnSyncMatchRun 	          	uKBLED_Flag.fbit.bit10 		//  indicator unsync mode match the perkey animation going run now.
+#define b11LedDriverIniting	          	uKBLED_Flag.fbit.bit11 		//  indicator LED driver IC at init time.
+#define b12BootAnimation 	          	uKBLED_Flag.fbit.bit12 		//  inform ec to start boot animation to perkey & lightbar
+#define b13OghSetSyncMode 	          	uKBLED_Flag.fbit.bit13 		//  inform the OGH set lightbar as sync mode
+#define b14FourZoneOobeRebootOff        uKBLED_Flag.fbit.bit14 		//  auto backlit off on 4zone keyboard after boot animation completed in OOBE 
+#define b15FourZoneOobeOffIgnore        uKBLED_Flag.fbit.bit15 		//  ignored ogh off command during oobe, skip once
+
+#define OGH_RippleSize					ECMEM_U8(OEMRAM20+0xCC)
+
+//CC
+#define OGH_Color_1						ECMEM_PU8(OEMRAM20+0xCD)
+#define OGH_Color_2						ECMEM_PU8(OEMRAM20+0xD0)
+#define OGH_Color_3						ECMEM_PU8(OEMRAM20+0xD3)
+#define OGH_Color_4						ECMEM_PU8(OEMRAM20+0xD6)
+
+#define AnimationConfig					ECMEM_U8(OEMRAM20+0xD9)
+#define OGH_Speed_Low               	0       // bit 1,0 = 00 for slow indicator
+#define OGH_Speed_Medium            	1       // bit 1,0 = 01 for medium indicator
+#define OGH_Speed_Fast              	2       // bit 1,0 = 10 for medium indicator
+#define OGH_Direct_Left             	(1<<2)  // bit 2,3 = 01 direction for left
+#define OGH_Direct_Right            	(2<<2)  // bit 2,3 = 10 direction for right
+#define OGH_Theme_Galaxxy           	(1<<4)  // bit 4~7 = 1 theme for Galaxy
+#define OGH_Theme_Voicano           	(2<<4)  // bit 4~7 = 2 theme for Voicano
+#define OGH_Theme_Jungle            	(3<<4)  // bit 4~7 = 3 theme for Junble
+#define OGH_Theme_Ocean             	(4<<4)  // bit 4~7 = 4 theme for Ocean
+#define OGH_Theme_Custom            	(5<<4)  // bit 4~7 = 5 theme color for user define the color
+#define OGH_SpeedConfig             	(AnimationConfig & 0x03)    // only bit 0,1, 0: slow, 1: medium, 2: fast
+#define OGH_DirectConfig            	(AnimationConfig & 0x0C)    // only bit 2,3, 1: left, 2: right
+#define OGH_ThemeConfig             	(AnimationConfig & 0xF0)    // only bit 4~7, 1: Galaxy, 2: Voicano, 3: Jungle, 4: Ocean, 5: Custom
+
+#define AnimationMode					ECMEM_U8(OEMRAM20+0xDA)
+#define b0_OGH_UI_On        			BIT0        // 0x0C9E.0, 1: UI active / 0: UI inactive
+#define b1_Animation_On     			BIT1        // 0x0C9E.1, 1: Animation is ON then check UI, 0: Animation is OFF ~as Static mode
+#define b2_Animation_Sync   			BIT2        // 0x0C9E.2, 1: Synchronize with per-key, 0: Does not synchronize with per-key 
+
+#define AnimationModeSelect				ECMEM_U8(OEMRAM20+0xDB)
+#define OGH_ColorCycling            	4
+#define OGH_StarLight               	5
+#define OGH_Breathing               	6
+#define OGH_Ghosting                	7
+#define OGH_Ripple                  	8
+#define OGH_Wave                    	9
+#define OGH_OmenX                   	10
+#define OGH_RainDrop                	11
+#define OGH_Audio                   	12
+#define OGH_Confetti                	13
+#define OGH_SunShine                	14
+#define OGH_Swipe                   	15
+
+#define EffectConfig09_0B				ECMEM_U8(OEMRAM20+0xDC)
+#define OGH_09_0B_Speed_Low        		0       // bit 1,0 = 00 for slow indicator
+#define OGH_09_0B_Speed_Medium     		1       // bit 1,0 = 01 for medium indicator
+#define OGH_09_0B_Speed_Fast       		2       // bit 1,0 = 10 for medium indicator
+#define OGH_09_0B_Direct_Left      		(1<<2)  // bit 2,3 = 01 direction for left
+#define OGH_09_0B_Direct_Right     		(2<<2)  // bit 2,3 = 10 direction for right
+#define OGH_09_0B_Theme_Galaxxy    		(1<<4)  // bit 4~7 = 1 theme for Galaxy
+#define OGH_09_0B_Theme_Voicano    		(2<<4)  // bit 4~7 = 2 theme for Voicano
+#define OGH_09_0B_Theme_Jungle     		(3<<4)  // bit 4~7 = 3 theme for Junble
+#define OGH_09_0B_Theme_Ocean      		(4<<4)  // bit 4~7 = 4 theme for Ocean
+#define OGH_09_0B_Theme_Custom     		(5<<4)  // bit 4~7 = 5 theme color for user define the color
+#define OGH_09_0B_SpeedConfig      		(EffectConfig09_0B & 0x03)    // only bit 0,1, 0: slow, 1: medium, 2: fast
+#define OGH_09_0B_DirectConfig     		(EffectConfig09_0B & 0x0C)    // only bit 2,3, 1: left, 2: right
+#define OGH_09_0B_ThemeConfig      		(EffectConfig09_0B & 0xF0)    // only bit 4~7, 1: Galaxy, 2: Voicano, 3: Jungle, 4: Ocean, 5: Custom
+
+#define EffectModeSelect09_0B			ECMEM_U8(OEMRAM20+0xDD)
+#define OGH_09_0B_Static            	0   // 0: Static (ignore Byte 2, 4, 5), (Note: Custom color setting refer Byte 6 - 18)
+#define OGH_09_0B_SyncPerkey        	1   // 1: Sync (ignore Byte 0, 2~12)        
+#define OGH_09_0B_ColorCycling      	2   // 2: Color Cycling (Refer to OGH lighting Spec)        
+#define OGH_09_0B_StarLight         	3   // 3: Starlight          
+#define OGH_09_0B_Breathing         	4   // 4: Breathing       
+#define OGH_09_0B_Ripple            	5   // 5: non-defined, Lbar unsync not support          
+#define OGH_09_0B_Wave              	6   // 6: Wave       
+#define OGH_09_0B_OmenX             	0   // non-defined, Lbar unsync not support     
+#define OGH_09_0B_RainDrop          	7   // 7: Raindrop           
+#define OGH_09_0B_Audio             	8   // 8: Audio Pulse (Note: Animation Theme Custom, Color count =2, Treble color: Byte 7-9, Bass color: Byte 10-12)
+#define OGH_09_0B_Confetti          	9   // 9: Confetti
+#define OGH_09_0B_SunShine          	10  // 10: Sun     
+#define OGH_09_0B_Swipe             	11  // 11: Swipe
+
+#define EffectModet09_0B				ECMEM_U8(OEMRAM20+0xDE)
+#define CustomColorCount09_0B			ECMEM_U8(OEMRAM20+0xDF)
+#define QUANTA_LEDBUG0					ECMEM_U8(OEMRAM20+0xF0)
+#define QUANTA_LEDBUG1					ECMEM_U8(OEMRAM20+0xF1)
+#define QUANTA_LEDBUG2					ECMEM_U8(OEMRAM20+0xF2)
+#define QUANTA_LEDBUG3					ECMEM_U8(OEMRAM20+0xF3)
+#define QUANTA_LEDBUG4					ECMEM_U8(OEMRAM20+0xF4)
+#define QUANTA_LEDBUG5					ECMEM_U8(OEMRAM20+0xF5)
+
+//*****************************************************************************
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//  OEM RAM 21 (0008:20100 ~ 0008:20FF)
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+//*****************************************************************************
+#define GamingDataBuffer				ECMEM_PU8(OEMRAM21+0x00) //size = 128
+/* Free 0x2180 ~ 0x21FF */
 //*****************************************************************************
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 //  OEM RAM 25 (0008:2500 ~ 0008:25FF)

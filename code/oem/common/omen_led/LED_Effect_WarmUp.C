@@ -1,6 +1,17 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * LED Warm-Up Effect Implementation
+ * Keyboard Backlight Animation
+ *
+ * This file contains the implementation of LED warm-up effects for keyboard backlighting.
+ * It provides initialization and service routines for gradual LED brightness transitions
+ * and static white lighting modes.
+ */
+
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 
 #define LED_WarmUp          LED_Zoom            // 0x0120 ~ 0x0127, share with zoom variables
@@ -13,6 +24,22 @@
 
 #define CMaxWarmupStep      50                 // about 50*40ms = 2S
 
+/**
+ * @brief Initializes the Warm Up LED effect
+ *
+ * This function sets up the initial state for the Warm Up LED animation effect.
+ * It configures all four LED zones with default RGB color values, sets the animation
+ * speed and direction, and initializes the maximum brightness level.
+ *
+ * @note This function initializes:
+ *       - LedZone[0-3]: Sets RGB values to default keyboard colors
+ *       - LED_WarmUp.Speed: Set to 0 (no speed initially)
+ *       - LED_WarmUp.Direct: Set to 1 (upward direction)
+ *       - Led_Max_Brightness: Set to maximum (0xFF)
+ *       - LED_Mode_Flag: Set to Mode 20 (Animation On)
+ *
+ * @return void
+ */
 void WarmUp_Init(void)
 {
 	LedZone[0].bRed = KB_Default_Red_Color;
@@ -33,9 +60,31 @@ void WarmUp_Init(void)
 	LED_Mode_Flag = _Def_Mode20_AnimationOn;
 }
 
+/**
+ * @brief Services the LED warm-up animation effect.
+ *
+ * This function implements a warm-up animation that gradually brightens and dims
+ * the LEDs over time. It runs at approximately 25 frames per second (40ms intervals).
+ *
+ * The animation consists of two phases:
+ * 1. Light up phase: Speed increases from 0 to 10 (brightness increases)
+ * 2. Light down phase: Speed decreases from 10 to 0 (brightness decreases)
+ *
+ * When the animation completes (speed reaches 0 in the down phase), the LED mode
+ * is set to dark mode, turning off all LEDs.
+ *
+ * The function applies the current speed/brightness level to all 4 LED zones by
+ * scaling the RGB values proportionally (RGB * Speed / 10) and writes the data
+ * to the LED driver IC.
+ *
+ * @note This function uses a time-base check to control the frame rate.
+ * @note The function modifies global variables: LED_WarmUp, LED_Mode_Flag, LED_Run_Mode
+ * @note Assumes LED_Array_Table, LedZone, and SMB_LedD_WrDATA are properly initialized
+ *
+ */
 void WarmUp_Service(void)
 {
-	BYTE i;
+	int i;
 
 	if (Led_Main_TimeBase % 4)	                     // about 40ms as 25fps
 	{
@@ -61,7 +110,7 @@ void WarmUp_Service(void)
 		{
 			LED_Mode_Flag = 0;
 			LED_Run_Mode = _Def_Mode_Dark;  // turn off all of the LED
-			//Fg_AnimationOn = 1;             // has been ran.
+			//b0AnimationOn = 1;             // has been ran.
 		}
 	}
 
@@ -75,6 +124,25 @@ void WarmUp_Service(void)
 	PreLaunchLedDriver();               // Load Driver IC Data here.
 }
 
+/**
+ * @brief Initializes the static white lighting mode with predefined color zones.
+ *
+ * This function sets up the LED warm-up parameters and configures four LED zones
+ * with specific RGB color values. It also sets the maximum brightness and LED mode flag.
+ *
+ * Zone colors:
+ * - Zone 0: Blue-tinted (R:15, G:132, B:250)
+ * - Zone 1: Purple-tinted (R:113, G:15, B:250)
+ * - Zone 2: Red-orange (R:249, G:53, B:15)
+ * - Zone 3: Orange-yellow (R:250, G:172, B:15)
+ *
+ * @note Sets LED_WarmUp.Speed to 0 (no animation)
+ * @note Sets LED_WarmUp.Direct to 1 (upward direction)
+ * @note Sets maximum brightness to 0xFF (255)
+ * @note Sets LED mode to _Def_Mode_White
+ *
+ * @return void
+ */
 void LightingStaticWhite_Init(void)
 {
 	LED_WarmUp.Speed = 0;                               //
@@ -95,6 +163,31 @@ void LightingStaticWhite_Init(void)
 	LED_Mode_Flag = _Def_Mode_White;
 }
 
+/**
+ * @brief Services the static white LED warm-up lighting effect.
+ *
+ * This function implements a warm-up animation for LEDs, gradually increasing
+ * brightness from off to full white. It operates at approximately 25fps (40ms intervals).
+ *
+ * @details The function performs the following operations:
+ * - Throttles execution to run approximately every 40ms based on Led_Main_TimeBase
+ * - Manages LED brightness ramping using LED_WarmUp.Speed counter
+ * - Increases brightness incrementally until reaching CMaxWarmupStep
+ * - Once maximum brightness is reached, maintains steady white output
+ * - Calculates RGB values proportionally based on current warm-up step
+ * - Updates all LED zones through SMB_LedD_WrDATA array
+ * - Triggers LED driver update via PreLaunchLedDriver()
+ *
+ * @note Function returns early if timing constraint not met or warm-up complete
+ * @note Uses LED_Array_Table for LED IC type mapping
+ * @note Brightness calculation: (color_value * Speed / CMaxWarmupStep)
+ *
+ * @pre LED_WarmUp structure must be initialized
+ * @pre LedZone array must contain valid RGB values
+ * @pre LED_Array_Table must be properly configured
+ *
+ * @return void
+ */
 void LightingStaticWhite_Service(void)
 {
 	BYTE i;

@@ -136,6 +136,26 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pd_ti.o\
 	$(OBJ_PATH)/oem_pd_rtk.o\
 	$(OBJ_PATH)/oem_pd_hal.o\
+	$(OBJ_PATH)/LED_Effect_Audio.o\
+	$(OBJ_PATH)/LED_Effect_Boot.o\
+	$(OBJ_PATH)/LED_Effect_Boot_Kbd.o\
+	$(OBJ_PATH)/LED_Effect_Breathing.o\
+	$(OBJ_PATH)/LED_Effect_ColorCycle.o\
+	$(OBJ_PATH)/LED_Effect_Confetti.o\
+	$(OBJ_PATH)/LED_Effect_Ghosting.o\
+	$(OBJ_PATH)/LED_Effect_OMENX.o\
+	$(OBJ_PATH)/LED_Effect_Raining.o\
+	$(OBJ_PATH)/LED_Effect_Ripple.o\
+	$(OBJ_PATH)/LED_Effect_Shift.o\
+	$(OBJ_PATH)/LED_Effect_StarLight.o\
+	$(OBJ_PATH)/LED_Effect_Static.o\
+	$(OBJ_PATH)/LED_Effect_Sun.o\
+	$(OBJ_PATH)/LED_Effect_WarmUp.o\
+	$(OBJ_PATH)/LED_Effect_WAVE.o\
+	$(OBJ_PATH)/LED_Effect_Zoom.o\
+	$(OBJ_PATH)/LED_OGH_WMI_CMD.o\
+	$(OBJ_PATH)/LED_Perkey_Sync.o\
+	$(OBJ_PATH)/OEM_LED_CTRL.o\
 	$(OBJ_PATH)/oem_ucsi_ti.o\
 	$(OBJ_PATH)/oem_pd_ti_hp_alt_mode.o\
 	$(OBJ_PATH)/oem_pd_rtk_hp_alt_mode.o\

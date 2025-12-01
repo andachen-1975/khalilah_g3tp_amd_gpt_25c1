@@ -1,7 +1,13 @@
-
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * Keyboard backlight audio wave visualization effect implementation.
+ * This module provides audio-reactive LED effects for keyboard backlighting,
+ * mapping audio frequency bands to LED zones for dynamic visualization.
+ */
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 #define LED_Audio               LED_Breath              // 11, 0x010D ~ 0x0117 share with LED_Breath variables
 // sLED_ZONE   KeepC;          // 0-2
@@ -60,6 +66,22 @@ const BYTE AudioPattern[7][2][3] =
 	{ {0x7F, 0x0F, 0x0F}, {0xFA, 0xFA, 0xFA} }          //
 };
 
+/**
+ * @brief Initializes the audio pattern for LED zones.
+ *
+ * This function configures LED zone colors based on the audio pattern settings.
+ * It supports two modes:
+ * 1. Custom Advance Mode: Copies color data (RGB values) from WmiLightZone to LedZone
+ *    for 4 zones (12 bytes total: 4 zones × 3 color channels).
+ * 2. Standard Mode (WTF): Uses predefined AudioPattern themes. Validates and resets
+ *    the theme index if out of range (>6), then copies foreground/background colors
+ *    from the selected theme pattern. Only the first 2 zones get theme colors,
+ *    remaining zones are cleared.
+ *
+ * @note Requires SUPPORT_WTF to be defined for standard mode functionality.
+ * @note Assumes LED_Audio global structure contains current audio LED settings.
+ * @note LedZone array must have space for at least 4 zones with RGB components.
+ */
 void Init_Audio_Pattern(void)
 {
 	BYTE    i;
@@ -103,6 +125,18 @@ void Init_Audio_Pattern(void)
 	}
 }
 
+/**
+ * @brief Initializes the audio visualization LED effect mode.
+ *
+ * This function sets up the initial parameters for the audio-driven LED effect.
+ * It initializes the audio pattern, sets the animation speed to 200ms (20 * 10ms),
+ * resets the step counter and audio counter to zero, and sets the LED mode flag
+ * to audio mode.
+ *
+ * @note The LED buffer clearing code is currently commented out.
+ * @note Maximum brightness setting is commented out.
+ *
+ */
 void Audio_Init()
 {
 	Init_Audio_Pattern();
@@ -120,6 +154,26 @@ void Audio_Init()
 	LED_Mode_Flag = _Def_Mode_Audio;
 }
 
+/**
+ * @brief Services the audio-reactive LED effect by updating LED colors based on audio intensity levels.
+ *
+ * This function implements an audio visualization effect that maps audio frequency bands (base and treble)
+ * to different LED zones. It operates on a time-based interval controlled by LED_Audio.Speed.
+ *
+ * @details The function performs the following operations:
+ * - Checks if enough time has elapsed (Led_Main_TimeBase >= LED_Audio.Speed, ~200ms interval)
+ * - Calculates LED color intensities by scaling base colors with audio level values (AudioBase09_0B, AudioTreble09_0B)
+ * - Maps audio base frequencies to LED zones 2 and 3 (Z2, Z3)
+ * - Maps audio treble frequencies to LED zones 1 and 4 (Z1, Z4)
+ * - Updates the SMB_LedD_WrDATA buffer with RGB values for each zone
+ * - Triggers the LED driver to apply the changes
+ *
+ * @note Zone 1 and Zone 4 use treble intensity values
+ * @note Zone 2 and Zone 3 use base intensity values
+ * @note Color intensity is calculated as: (Base_Color * Audio_Level) / 100
+ * @note The function returns early if the timing interval hasn't elapsed
+ *
+ */
 void Audio_Service()
 {
 	if (Led_Main_TimeBase < LED_Audio.Speed)	// about 20*10=200ms

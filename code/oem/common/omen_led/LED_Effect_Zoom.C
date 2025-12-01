@@ -1,6 +1,19 @@
+/*
+ * Copyright (c) Quanta Computer Inc. All rights reserved.
+ *
+ * LED_Effect_Zoom.C
+ *
+ * This file implements the keyboard backlight zoom effect functionality.
+ * It provides animation patterns and control logic for creating dynamic
+ * zoom-in and zoom-out visual effects on keyboard LED zones.
+ *
+ * For more details about the keyboard backlight zoom effect implementation,
+ * please refer to Quanta Computer Inc. documentation.
+ */
+
 #include "..\include.h"
 
-#if (HP_OMEN_KB_BL_ANIMATION)
+#if (HP_4ZONE_ANIMATION_26C1)
 
 const BYTE Zoom_ZoomPattern[6][4]=
 {
@@ -34,6 +47,27 @@ const BYTE Zoom_HedgePattern[7][4]=
 	{ 00,  00,  00,  00}
 };
 
+/**
+ * @brief Initialize the Zoom LED effect (Mode 5) with specified pattern.
+ *
+ * This function sets up the Zoom LED effect parameters including color (RGB),
+ * animation speed, duration, and pattern type. It configures the LED system
+ * to display either a Zoom or Hedge pattern based on the input parameter.
+ *
+ * @param Pattern_No The pattern type to display:
+ *                   - _Zoom_Zoom: Activates the Zoom pattern
+ *                   - _Zoom_Hedge: Activates the Hedge pattern
+ *
+ * @note The function initializes the following LED_Zoom properties:
+ *       - Color: R=0x55, G=0xAA, B=0xFF (cyan-ish blue)
+ *       - Speed: 10
+ *       - Duration: 1
+ *       - Step: 0 (reset animation step counter)
+ *
+ * @note Sets the global LED_Mode_Flag to _Def_Mode5_Zoom to indicate
+ *       the active LED mode.
+ *
+ */
 void Zoom_5_Init(BYTE Pattern_No)
 {
 	LED_Zoom.Color.bRed = 0x55;
@@ -58,6 +92,31 @@ void Zoom_5_Init(BYTE Pattern_No)
 	LED_Mode_Flag = _Def_Mode5_Zoom;
 }
 
+/**
+ * @brief Executes the Zoom LED effect service routine
+ *
+ * This function implements a time-based LED animation pattern that creates zoom effects
+ * on the keyboard LEDs. It updates LED colors based on predefined patterns at intervals
+ * determined by the configured speed setting.
+ *
+ * @param Pattern_No The pattern type to execute:
+ *                   - _Zoom_Zoom: Uses Zoom_ZoomPattern for animation
+ *                   - _Zoom_Hedge: Uses Zoom_HedgePattern for animation
+ *
+ * @note The function operates on a time-base system and only executes when the
+ *       Led_Main_TimeBase modulo LED_Zoom.Speed equals zero, effectively controlling
+ *       the animation speed.
+ *
+ * @note The function cycles through LED_Zoom.PattLen steps before wrapping back to 0.
+ *
+ * @note For each LED in the array (_ALL_LEDs), the function:
+ *       1. Clears all RGB channels
+ *       2. Checks the pattern value for the current step
+ *       3. Sets RGB values from LED_Zoom.Color if pattern indicates LED should be lit
+ *
+ * @note After updating all LED data, PreLaunchLedDriver() is called to commit changes
+ *       to the LED driver IC.
+ */
 void Zoom_Service(BYTE Pattern_No)
 {
 	BYTE i,j;

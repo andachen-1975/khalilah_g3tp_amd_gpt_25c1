@@ -215,6 +215,31 @@ typedef volatile union _BITS_8
 	} fbit;
 } BITS_8;
 
+typedef volatile union _BITS_16
+{
+	unsigned short word;
+
+	struct
+	{
+		FIELD bit0 : 1;
+		FIELD bit1 : 1;
+		FIELD bit2 : 1;
+		FIELD bit3 : 1;
+		FIELD bit4 : 1;
+		FIELD bit5 : 1;
+		FIELD bit6 : 1;
+		FIELD bit7 : 1;
+		FIELD bit8 : 1;
+		FIELD bit9 : 1;
+		FIELD bit10 : 1;
+		FIELD bit11 : 1;
+		FIELD bit12 : 1;
+		FIELD bit13 : 1;
+		FIELD bit14 : 1;
+		FIELD bit15 : 1;
+	} fbit;
+} BITS_16;
+
 typedef volatile union _BITS_32
 {
 	unsigned long lword;
