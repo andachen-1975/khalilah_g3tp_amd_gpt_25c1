@@ -181,7 +181,13 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_D, 	0x03        },
 	{ &HOCTL_D, 	0x01        },
 	{ &HOSTA_D, 	0xFF        },
-
+#ifdef SMBUS5_SUPPORT
+	{ &HOCTL2_E,	HOCTL2_SMHEN},
+	{ &HOCTL_E, 	0x03		},
+	{ &HOCTL_E, 	0x01		},
+	{ &HOSTA_E, 	0xFF		},
+	{ &SCLKTS_E,	0x02		},
+#endif
 };
 
 /*
