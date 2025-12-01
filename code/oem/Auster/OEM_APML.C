@@ -1211,7 +1211,7 @@ void AmdSttMinLimit(void)
 		APU_MPL = K_STT_ML_AC_P_MODE;
 	}
 	else
-	{	
+	{
 		/* AC & DC mode */
 		switch (u8THERMAL_MODE & 0x0F)
 		{
@@ -1233,7 +1233,7 @@ void AmdSttMinLimit(void)
 			break;
 		}
 	}
-	
+
 	if (u8MPL_Event != APU_MPL)
 	{
 		ECQEvent(Q_AMPL_SPL, SCIMODE_NORMAL);

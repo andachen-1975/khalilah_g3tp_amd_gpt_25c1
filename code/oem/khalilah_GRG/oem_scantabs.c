@@ -1247,8 +1247,6 @@ void Keyboard_Backlit(UINT8 event)
 					break;
 				}
 
-
-
 				/* Only for OGH get KB Brightness status */
 				if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 				{

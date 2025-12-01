@@ -63,7 +63,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_UefiMode[] =	// no level(step) 0 ~ 3, only st
 	{ WRITE_VRM_VDD_TDC,	{70		,70		,70		,70		,70		,70		,70		}},	// TDC		(TDC)
 	{ WRITE_VRM_VDD_EDC,	{140	,140	,140	,140	,140	,140	,140	}},	// EDC		(EDC)
 	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
-#endif	
+#endif
 };
 
 /* acpi power state table */
