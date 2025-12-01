@@ -179,6 +179,9 @@ void MCUKeyboard_FSM_handler(void)
 			KBCMCU_RamDebug(KBRD_DATA[0]);
 			KBCMCU_RamDebug(u8MCUKB_Status);
 			u8MCUKB_FSM = MCUKB_FSM_Idle;
+			/* Clear Keyboard Backlight Timeout */
+			u8KBLed_Timer = 0;						/* Recovery status after timeout */
+			CLEAR_MASK(u8KBLed_Event, KB_BL_OFF_BY_Timeout);
 		}
 
 		break;

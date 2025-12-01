@@ -935,7 +935,8 @@ void Hook_Timer1SecEventA(void)		// [CHECKED]
 				&& IS_MASK_CLEAR(u8RTM_EVENT, gpu_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, bat_hot_to_s4)
 				&& IS_MASK_CLEAR(u8RTM_EVENT, stop_smbus)
-				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4))
+				&& IS_MASK_CLEAR(u8SYS_MISC1, local_hot_to_s4)
+				&& IS_MASK_CLEAR(u8RTM_EVENT, fan_lock_hot_to_s4))
 		{
 #if (PECI_RD_CPU_TEMP)
 
@@ -1248,6 +1249,9 @@ void Hook_Timer1MinEvent(void)		// [CHECKED]
 {
 	/* for factory use */
 	MCPP_WDT();
+#ifdef SUPPORT_FAN_CLEAN
+	AutoFanClean();
+#endif
 }
 
 /*

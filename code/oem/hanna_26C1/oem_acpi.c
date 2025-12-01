@@ -2436,8 +2436,11 @@ void Hook_AA_MsUuidF34(void)
 	}
 	else
 	{
+#ifdef HP_CONNECTEDSTANDBY
 		u16PanelOff_LEDOff_Time = 200;
 		/* MSFT MS UUID function #3 - Display Off */
+
+#endif
 	}
 }
 
@@ -3284,9 +3287,36 @@ void Hook_EC_OGHFullFanMode(void)
 #endif
 #ifdef SUPPORT_FAN_CLEAN
 
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN)
+			!= IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST))
+	{
+		u8FanAutoCleanCnt = 0;
+
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN))
+		{
+			SET_MASK(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST);
+		}
+		else
+		{
+			CLEAR_MASK(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST);
+		}
+	}
+
 	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN) && IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT))
 	{
-		u8FanReverseCounter = 30;
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+				/* TODO: Add system overheat condition */
+		   )
+		{
+			u8FanReverseCounter = 0;
+			CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			/* Send Q-event to notify OGH */
+			ECQEvent(Q_FAN_CLEAN_OVER_TEMP, SCIMODE_NORMAL);
+		}
+		else
+		{
+			u8FanReverseCounter = 30;
+		}
 	}
 
 #endif

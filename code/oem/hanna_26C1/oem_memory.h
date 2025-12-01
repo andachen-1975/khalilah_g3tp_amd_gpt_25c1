@@ -1101,7 +1101,7 @@ typedef struct _BAT_Type_Data
 #define u8BAT1_VOLT_H          		ECMEM_U8(ECRAM+0x88) 	/* battery present voltage High Byte */
 /* Free 0x0389 */
 #define u8BIOS_WATCHDOG				ECMEM_U8(ECRAM+0x8A)	/* BIOS Watchdog in M1 */
-#define	u8FanReverseCounter	    	ECMEM_U8(ECRAM+0x8B)	/* Fan Reverse counter*/
+/* Free 0x038B */
 #define u8BAT1_PSR           		ECMEM_U8(ECRAM+0x8C)  	/* _PSR */
 /* 0: Off-line
  * 1: On-line */
@@ -1476,8 +1476,10 @@ typedef struct _BAT_Type_Data
 #define u8SUITABLE_ADAPTER_ID	    ECMEM_U8(ECRAM+0xEA)
 /* Free 0x03EB */
 #define u8MISC_FLAG1     			ECMEM_U8(ECRAM+0xEC)
-#define FAN_COOL_MODE_EN			BIT0 	/* comfort mode = cooler mode */
-#define FAN_COOL_MODE_EN_LAST		BIT1
+#define FAN_AUTO_CLEAN_EN			BIT0
+#define FAN_AUTO_CLEAN_EN_LAST		BIT1
+//#define FAN_COOL_MODE_EN			BIT0 	/* comfort mode = cooler mode */
+//#define FAN_COOL_MODE_EN_LAST		BIT1
 #define FAN_FORCE_FULL_SPEED_EN		BIT2 	/* 100%duty */
 #define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
 #define FAN_FORCE_MAX_SPEED_EN      BIT4 	/* 50dB PWM */
@@ -2138,7 +2140,10 @@ typedef struct _Shutdown_Code
 #define u8Fan2_Max_Speed          	ECMEM_U8(OEMRAM5+0xCE)
 #define u8APU_Z_State				ECMEM_U8(OEMRAM5+0xCF)
 
-/* ### 0x05D0 ~ 0x05DF ###
+#define u8T_FAN_OVERRIDE_ON_TEMP_Lidon	ECMEM_U8(OEMRAM5+0xD0)
+#define u8T_FAN_OVERRIDE_OFF_TEMP_Lidon	ECMEM_U8(OEMRAM5+0xD1)
+
+/* ### 0x05D2 ~ 0x05DF ###
  * G-sensor Control Variables
  */
 #ifdef HP_GSENSOR
@@ -2639,7 +2644,9 @@ typedef struct _PD_Data
 #define	u8Fan2_CPUTbl_RPM 			ECMEM_U8(OEMRAM8+0xCE)
 #define	u8Fan2_VGATbl_RPM 			ECMEM_U8(OEMRAM8+0xCF)
 
-/* Free 0x08D0 - 0x08DF */
+#define	u8FanReverseCounter	    	ECMEM_U8(OEMRAM8+0xD0)	/* Fan Reverse counter */
+#define u8FanAutoCleanCnt			ECMEM_U8(OEMRAM8+0xD1)	/* Auto Fan Clean Count */
+/* Free 0x08D2 - 0x08DF */
 
 #define	u8VGATbl_Fan1RPM_Step1 		ECMEM_U8(OEMRAM8+0xE0)	/* (app) Thermal Table */
 #define	u8VGATbl_Fan1RPM_Step2 		ECMEM_U8(OEMRAM8+0xE1)	/* (app) Thermal Table */
