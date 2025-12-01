@@ -81,13 +81,13 @@ typedef enum
 
 
 
-#define Local_Hot_wLID_HPT					82		// 82C, LID close mode.
-#define Local_HOT_C_HPT						83		// 83C, LID open to clamshell mode
-#define Local_HOT_Shutdown_HPT				85		// 85C, Count 100's to shutdown
+#define Local_Hot_wLID_HPT					87		// 82C, LID close mode.
+#define Local_HOT_C_HPT						88		// 83C, LID open to clamshell mode
+#define Local_HOT_Shutdown_HPT				90		// 90C, Count 100's to shutdown
 
-#define Local_Hot_wLID_GPT					82		// 82C, LID close mode.
-#define Local_HOT_C_GPT						83		// 83C, LID open to clamshell mode
-#define Local_HOT_Shutdown_GPT				85		// 80C, Count 100's to shutdown
+#define Local_Hot_wLID_GPT					87		// 82C, LID close mode.
+#define Local_HOT_C_GPT						88		// 83C, LID open to clamshell mode
+#define Local_HOT_Shutdown_GPT				90		// 90C, Count 100's to shutdown
 
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
