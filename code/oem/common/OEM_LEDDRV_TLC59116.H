@@ -1,44 +1,45 @@
 #ifndef OEM_LEDDRV_TLC59116_H
 #define OEM_LEDDRV_TLC59116_H
+#include "oem_project.h"
 
-#if (LIGHTING_CONTROL)
+#ifdef SUPPORT_LEDDRV_TLC59116
 	#define SmLed_Ch            SMbusCh5
 	//#define TLC_SMB_ADDR        0xC2 //Voodoo and X BARA/BARB
 	//#define TLC_SMB_ADDR1       0xC4 //X-BARC/BARD
 	//#define TLC_SMB_ADDR2       0xC0 //power bottom/rear/TOP
 	#define TLC_SMB_ADDR        0xC0 //Voodoo and X-RAY R/G/B
 
-	#define TLC59116_MODE1      0x00
-	#define TLC59116_MODE2      0x01
-	#define TLC59116_PWM0       0x02
-	#define TLC59116_PWM1       0x03
-	#define TLC59116_PWM2       0x04
-	#define TLC59116_PWM3       0x05
-	#define TLC59116_PWM4       0x06
-	#define TLC59116_PWM5       0x07
-	#define TLC59116_PWM6       0x08
-	#define TLC59116_PWM7       0x09
-	#define TLC59116_PWM8       0x0A
-	#define TLC59116_PWM9       0x0B
-	#define TLC59116_PWM10      0x0C
-	#define TLC59116_PWM11      0x0D
-	#define TLC59116_PWM12      0x0E
-	#define TLC59116_PWM13      0x0F
-	#define TLC59116_PWM14      0x10
-	#define TLC59116_PWM15      0x11
-	#define TLC59116_GRPPWM     0x12
-	#define TLC59116_GRPFREQ    0x13
-	#define TLC59116_LEDOUT0    0x14
-	#define TLC59116_LEDOUT1    0x15
-	#define TLC59116_LEDOUT2    0x16
-	#define TLC59116_LEDOUT3    0x17
-	#define TLC59116_SUBADR1    0x18
-	#define TLC59116_SUBADR2    0x19
-	#define TLC59116_SUBADR3    0x1A
-	#define TLC59116_ALLCALLADR 0x1B
-	#define TLC59116_IREF       0x1C
-	#define TLC59116_EFLAG1     0x1D
-	#define TLC59116_EFLAG2     0x1E
+	#define TLC59116_MODE1      0x00	/* Mode 1 */
+	#define TLC59116_MODE2      0x01	/* Mode 2 */
+	#define TLC59116_PWM0       0x02	/* Brightness control LED0 */
+	#define TLC59116_PWM1       0x03	/* Brightness control LED1 */
+	#define TLC59116_PWM2       0x04	/* Brightness control LED2 */
+	#define TLC59116_PWM3       0x05	/* Brightness control LED3 */
+	#define TLC59116_PWM4       0x06	/* Brightness control LED4 */
+	#define TLC59116_PWM5       0x07	/* Brightness control LED5 */
+	#define TLC59116_PWM6       0x08	/* Brightness control LED6 */
+	#define TLC59116_PWM7       0x09	/* Brightness control LED7 */
+	#define TLC59116_PWM8       0x0A	/* Brightness control LED8 */
+	#define TLC59116_PWM9       0x0B	/* Brightness control LED9 */
+	#define TLC59116_PWM10      0x0C	/* Brightness control LED10 */
+	#define TLC59116_PWM11      0x0D	/* Brightness control LED11 */
+	#define TLC59116_PWM12      0x0E	/* Brightness control LED12 */
+	#define TLC59116_PWM13      0x0F	/* Brightness control LED13 */
+	#define TLC59116_PWM14      0x10	/* Brightness control LED14 */
+	#define TLC59116_PWM15      0x11	/* Brightness control LED15 */
+	#define TLC59116_GRPPWM     0x12	/* Group duty cycle control */
+	#define TLC59116_GRPFREQ    0x13	/* Group frequency */
+	#define TLC59116_LEDOUT0    0x14	/* LED output state 0 */
+	#define TLC59116_LEDOUT1    0x15	/* LED output state 1 */
+	#define TLC59116_LEDOUT2    0x16	/* LED output state 2 */
+	#define TLC59116_LEDOUT3    0x17	/* LED output state 3 */
+	#define TLC59116_SUBADR1    0x18	/* I2C Subaddress 1 */
+	#define TLC59116_SUBADR2    0x19	/* I2C Subaddress 2 */
+	#define TLC59116_SUBADR3    0x1A	/* I2C Subaddress 3 */
+	#define TLC59116_ALLCALLADR 0x1B	/* LED All Call I2C Bus Address */
+	#define TLC59116_IREF       0x1C	/* IREF configuration */
+	#define TLC59116_EFLAG1     0x1D	/* Error Flag 1 */
+	#define TLC59116_EFLAG2     0x1E	/* Error Flag 2 */
 
 	#define Mode0               0x00
 	#define Mode1               0x01

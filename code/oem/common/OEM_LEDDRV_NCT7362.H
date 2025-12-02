@@ -1,6 +1,6 @@
 #ifndef OEM_LEDDRV_NCT7362_H
 #define OEM_LEDDRV_NCT7362_H
-
+#include "oem_project.h"
 
 #ifdef SUPPORT_LEDDRV_NCT7362
 	#define SmLed_Ch						SMbusCh5

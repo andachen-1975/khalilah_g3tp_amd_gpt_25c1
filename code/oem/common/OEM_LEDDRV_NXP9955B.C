@@ -15,7 +15,7 @@
 
 UINT8 NXP9955B_RGB_LedPatternWrite(void)
 {
-	if (I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, &ColorZone, 0, 0))
+	if (I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, ColorZone, 0, 0))
 	{
 	}
 

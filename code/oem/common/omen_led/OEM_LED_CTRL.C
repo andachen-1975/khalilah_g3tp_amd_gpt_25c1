@@ -250,53 +250,81 @@ const OGH_Static_18_Color Static_18_Color[18] =
 extern const UINT8 NCT_Led_4Zone_Controltable[12] ;
 void PreLaunchLedDriver(void)
 {
-	UINT8 i;
-	ColorZone[0] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
-	ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
-	ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
-	ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
-	ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
-	ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
-	ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
-	ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
-	ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
-	ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
-	ColorZone[10]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
-	ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
-
-	//=======================
-	//	 ZONE 1 ~ ZONE 4
-	//=======================
-	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
+	switch (LED_Address)
 	{
-		// all default. 21K
-		//SET PWM11 (FSCPxDUTY)
-		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-
-		if (u8KBLed_Status == KBBL_FULL)
-		{
-			I2C_WR_BUFFER[1] = (~ColorZone[i]);
-		}
-		else if (u8KBLed_Status == KBBL_HALF)
-		{
-			I2C_WR_BUFFER[1] = (~ColorZone[i])>>1;
-		}
-		else
-		{
-			I2C_WR_BUFFER[1] = (~0x00);
-		}
-
-#if 0
-
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-		{
-			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-		}
-
-#else
-		I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0);
+	case TLC59116_Addr :
+#ifdef SUPPORT_LEDDRV_TLC59116
+		ColorZone[0] = 0xA2;
+		ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
+		ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
+		ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
+		ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
+		ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
+		ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
+		ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
+		ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
+		ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
+		ColorZone[10] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
+		ColorZone[11] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
+		ColorZone[12] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
+		ColorZone[13] = 0x00;
+		ColorZone[14] = 0x00;
+		ColorZone[15] = 0x00;
+		ColorZone[16] = 0x00;
+		TLC59116_RGB_LedPatternWrite();
 #endif
+		break;
+
+	case NXP9955B_Addr :
+#ifdef SUPPORT_LEDDRV_NXP9955B
+		ColorZone[0] = 0xBA;
+		ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
+		ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
+		ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
+		ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
+		ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
+		ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
+		ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
+		ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
+		ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
+		ColorZone[10] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
+		ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
+		ColorZone[12]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
+		NXP9955B_RGB_LedPatternWrite();
+#endif
+		break;
+
+	case NCT7362Y_Addr:
+#ifdef SUPPORT_LEDDRV_NCT7362
+		ColorZone[0] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
+		ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
+		ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
+		ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
+		ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
+		ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
+		ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
+		ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
+		ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
+		ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
+		ColorZone[10]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
+		ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
+		NCT7362_RGB_LedPatternWrite();
+#endif
+		break;
 	}
+
+	//	if (u8KBLed_Status == KBBL_FULL)
+	//	{
+	//		I2C_WR_BUFFER[1] = (~ColorZone[i]);
+	//	}
+	//	else if (u8KBLed_Status == KBBL_HALF)
+	//	{
+	//		I2C_WR_BUFFER[1] = (~ColorZone[i])>>1;
+	//	}
+	//	else
+	//	{
+	//		I2C_WR_BUFFER[1] = (~0x00);
+	//	}
 }
 
 

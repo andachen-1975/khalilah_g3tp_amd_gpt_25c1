@@ -15,7 +15,7 @@
 
 UINT8 TLC59116_RGB_LedPatternWrite(void)
 {
-	if (I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, &ColorZone, 0, 0))
+	if (I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, ColorZone, 0, 0))
 	{
 	}
 

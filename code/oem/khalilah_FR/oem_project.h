@@ -459,17 +459,14 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 /*
  * HP feature
  */
-#define LIGHTING_CONTROL			FALSE	/* TRUE: For gaming model of lighting control */
-#define HP_4ZONE_ANIMATION_26C1		TRUE
+#define SUPPORT_LEDDRV_TLC59116
+//#define SUPPORT_LEDDRV_NXP9955B
+#define SUPPORT_LEDDRV_NCT7362
 
-#if (HP_4ZONE_ANIMATION_26C1)
-	#define SUPPORT_LEDDRV_NCT7362
-#endif
+#define LIGHTING_CONTROL				FALSE	/* TRUE: For gaming model of lighting control */
+#define HP_4ZONE_ANIMATION_26C1			TRUE
 
 #if (LIGHTING_CONTROL)
-	//#define SUPPORT_LEDDRV_TLC59116
-	//#define SUPPORT_LEDDRV_NXP9955B
-	#define SUPPORT_LEDDRV_NCT7362
 	#define HP_4ZONE_PWRON_ANIMATION		TRUE
 	#define HP_4ZONE_PWRON_ANIMATION_TIMES	(3-1)
 	#define HP_4ZONE_OGH_RGB_PATCH			TRUE

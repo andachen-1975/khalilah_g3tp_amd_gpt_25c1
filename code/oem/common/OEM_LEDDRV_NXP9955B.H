@@ -1,7 +1,8 @@
 #ifndef OEM_LEDDRV_NXP9955B_H
 #define OEM_LEDDRV_NXP9955B_H
+#include "oem_project.h"
 
-#if (LIGHTING_CONTROL)
+#ifdef SUPPORT_LEDDRV_NXP9955B
 	#define SmLed_Ch            SMbusCh5
 	#define NXP_SMB_ADDR        0x02 //Voodoo and X-RAY R/G/B
 
