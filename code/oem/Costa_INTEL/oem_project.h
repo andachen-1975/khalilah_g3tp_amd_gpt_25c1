@@ -810,7 +810,7 @@
 
  ****************************************************************************/
 
-#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL || PROJECT_PLATFORM == OB3_WCL)
 	#define PMIC_FW_UPDATE					TRUE
 #else
 	#define PMIC_FW_UPDATE					FALSE
@@ -821,7 +821,7 @@
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#if (PROJECT_PLATFORM == OB3_PTL)
+	#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_WCL)
 		#define PMIC_FW_UPDATE_AOS				TRUE
 	#else
 		#define PMIC_FW_UPDATE_AOS				FALSE
