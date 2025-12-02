@@ -4664,9 +4664,13 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
 				{
-					u8CPU_TEMP = u8CPU_TjMax;
-					u16Thm_Lid_S4_Cnt = 0;
-					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+					if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+					{
+						SET_MASK(u8SYS_MISC1, local_hot_to_s4);
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16Thm_Lid_S4_Cnt = 0;
+						ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+					}
 				}
 			}
 			else
@@ -4720,10 +4724,13 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 			if (u8Thmister_Hot_Cnt >= u8Thmister_Hot_Time)		/* Debounce time = 1s * 20 = 20 seconds */
 			{
-				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
-				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
-				u8Thmister_Hot_Cnt = 0;
-				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
+				if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+				{
+					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
+					u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
+					u8Thmister_Hot_Cnt = 0;
+					ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
+				}
 			}
 		}
 		else
