@@ -133,6 +133,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		}
 
 #endif
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
@@ -146,6 +147,7 @@ BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event)
 		}
 
 #endif
+		SkipKeyCheck(table_entry, event);
 		return 0xFF;
 	}
 
@@ -301,6 +303,48 @@ UINT8 check_keyscan_buffer_enough(void)
 	}
 
 	return (result);
+}
+
+/**
+ * @brief Enables the keyboard by decrementing the S3-on timer if the system is in S0 state.
+ *
+ * This function checks if the system is currently in the S0 power state. If so, and if the
+ * keyboard S3-on timer (`u8KB_S3_On_Time`) is not zero, it decrements the timer by one.
+ * This may be used to control how long the keyboard remains enabled after a specific event.
+ *
+ * @note The function references `SystemIsS0` to determine the power state and modifies
+ *       the global variable `u8KB_S3_On_Time`.
+ *
+ * @todo Check the interaction with `service_scan()` as indicated by the comment.
+ */
+void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
+{
+	if (SystemIsS0)
+	{
+		if (u8KB_S3_On_Time != 0x00)
+		{
+			u8KB_S3_On_Time--;
+#ifdef AMD_MODERN_STANDBY_S3
+
+			if ((!u8KB_S3_On_Time)&&u8KB_Wake_entry)
+			{
+				if (K_KEY_FN == u8KB_Wake_entry)
+				{
+					simple_code(0x65, MAKE_EVENT);            // undefine key make code
+					simple_code(0x65, BREAK_EVENT);           // undefine key break code
+				}
+				else
+				{
+					Send_Key(u8KB_Wake_entry, MAKE_EVENT);
+					Send_Key(u8KB_Wake_entry, BREAK_EVENT);
+				}
+
+				u8KB_Wake_entry = 0x00;
+			}
+
+#endif
+		}
+	}
 }
 
 #if (EXTEND_KEYBOARD_FROM_GPIO)

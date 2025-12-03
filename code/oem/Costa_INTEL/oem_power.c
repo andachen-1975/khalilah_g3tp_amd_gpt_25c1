@@ -2122,29 +2122,6 @@ UINT8 S3_S0Variable(void)
 }
 
 /**
- * @brief Enables the keyboard by decrementing the S3-on timer if the system is in S0 state.
- *
- * This function checks if the system is currently in the S0 power state. If so, and if the
- * keyboard S3-on timer (`u8KB_S3_On_Time`) is not zero, it decrements the timer by one.
- * This may be used to control how long the keyboard remains enabled after a specific event.
- *
- * @note The function references `SystemIsS0` to determine the power state and modifies
- *       the global variable `u8KB_S3_On_Time`.
- *
- * @todo Check the interaction with `service_scan()` as indicated by the comment.
- */
-void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
-{
-	if (SystemIsS0)
-	{
-		if (u8KB_S3_On_Time != 0x00)
-		{
-			u8KB_S3_On_Time--;
-		}
-	}
-}
-
-/**
  * @brief Resets and initializes various system variables and hardware states when transitioning
  *        from S0 (working) to Sx (sleep/hibernate/off) power states.
  *
