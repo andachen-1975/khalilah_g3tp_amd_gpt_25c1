@@ -107,6 +107,12 @@
 	#define SUP_Reload_PLx_Delay_AC
 	#define SUP_Low_Power_OCP
 #endif
+//------ 25C1 PD MSG 25W -------------------
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)	
+	#define SUP_25C1_PD_MSG_25W
+	#define SUP_MINI_SPEC_PD_45W
+#endif
+
 /****************************************************************************
 *
 *

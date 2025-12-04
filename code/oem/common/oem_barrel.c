@@ -1143,7 +1143,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 #ifdef SUP_20W_PD_ADP
 					if (u16PD_SysWatt >= (20*2))
 #else
+#if SUP_MINI_SPEC_PD_45W
+					if (u16PD_SysWatt >= (45*2))
+#else
 					if (u16PD_SysWatt >= (65*2))
+#endif
 #endif
 					{
 						return 0;
