@@ -1637,6 +1637,7 @@ void InitThermalTable1(void)
 					}
 				}
 
+				SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 				break;
 
 			case PTL_H_UMA_H444_10Xe :
@@ -1716,6 +1717,7 @@ void InitThermalTable1(void)
 					}
 				}
 
+				SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 				break;
 
 			case PTL_H_UMA_H404_4Xe :
@@ -1771,7 +1773,6 @@ void InitThermalTable1(void)
 				}
 			}
 
-			SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 			break;
 #endif // (PROJECT_PLATFORM==ENVY_PTL_DIS)
 		}
