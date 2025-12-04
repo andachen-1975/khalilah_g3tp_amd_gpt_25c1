@@ -418,9 +418,9 @@ void RT_GET_CRC_FW_VER(void)
 	switch (u8Board_Id)
 	{
 	case PTL_H_UMA_H484_4Xe :
-		u8RT_CRC1_Tbl = 0xE8;
-		u8RT_CRC2_Tbl = 0xDF;
-		u8RT_FW_VERSION_Tbl = 0x0B;
+		u8RT_CRC1_Tbl = 0xFF;
+		u8RT_CRC2_Tbl = 0xBB;
+		u8RT_FW_VERSION_Tbl = 0x00;
 		break;
 
 	case PTL_H_UMA_H444_10Xe :
