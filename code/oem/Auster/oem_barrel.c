@@ -166,12 +166,25 @@ void ConfigACIn(void)
 	CLEAR_MASK(u8BAT1_ALERT_MSG, bat_msg_607);
 #endif
 	u8BAT1_SHIP_MODE_STEP = Bat_Ship_mode_Stop;
+
 	//u8DC_Prochot_Time = 0;
 	//PCH_PROCHOT_OFF();
 	//CLEAR_MASK(u8CPU_Prochot_Cause,AC_DC_Event);
+	if (u8BAT1_FAIL_ID == Bat_SMBUSError)
+	{
+		/* (workaround)
+		 * re-trigger read battery method for battery enter ship mode with external monitor (with power)
+		 * when battery fail by SMBUS read fail.
+		 */
+		u8BAT1_FAIL_ID = 0;
+		clear_bat1_fail_counter();
+		CLEAR_MASK(u8BAT1_STATUS, bat_destroy);
+		ReadBatteryInformation();
+	}
+
 	CheckAdapterID();
 #if (TYPEC_PD_CHARGER)
-	
+
 	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
 			&& Is_Pd_Port_Enable())
 	{
