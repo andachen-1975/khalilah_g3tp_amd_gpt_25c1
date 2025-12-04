@@ -1143,7 +1143,7 @@ UINT8 CheckSystemAdpTooSmall(void)
 #ifdef SUP_20W_PD_ADP
 					if (u16PD_SysWatt >= (20*2))
 #else
-#if SUP_MINI_SPEC_PD_45W
+#ifdef SUP_MINI_SPEC_PD_45W
 					if (u16PD_SysWatt >= (45*2))
 #else
 					if (u16PD_SysWatt >= (65*2))
@@ -1219,7 +1219,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 				{
 				case (System_45W):
 				case (System_65W):
+#ifdef SUP_PD_15W_S5_CHARGE
+					if (u16PD_SysWatt >= (15*2))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
@@ -1232,7 +1236,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				case (System_90W):
 				case (System_100W):
+#ifdef SUP_PD_15W_S5_CHARGE
+					if (u16PD_SysWatt >= (15*2))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
