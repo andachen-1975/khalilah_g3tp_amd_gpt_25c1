@@ -1373,7 +1373,8 @@ void process_fan1(void)		// [CHECKED]
 	}
 	else if ((u8Fan1_Dbg_RPM != 0x00)
 #ifdef SUPPORT_FAN_CLEAN
-			 || (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+			 || ((IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+				 && (IS_MASK_CLEAR(u8MISC_FLAG1, FAN_CLEAN)))
 #endif
 			)
 	{
@@ -1463,7 +1464,8 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		//else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		else if (u16Target_RPM1 == 0)
 		{
 			Fan1FullOff();
 		}
@@ -1705,7 +1707,8 @@ void process_fan2(void)		// [CHECKED]
 	}
 	else if ((u8Fan2_Dbg_RPM != 0x00)
 #ifdef SUPPORT_FAN_CLEAN
-			 || (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+			 || ((IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) != IS_FAN_REVERSE())
+				 && (IS_MASK_CLEAR(u8MISC_FLAG1, FAN_CLEAN)))
 #endif
 			)
 	{
@@ -1771,7 +1774,8 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		//else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		else if (u16Target_RPM2 == 0)
 		{
 			Fan2FullOff();
 		}
@@ -2776,6 +2780,14 @@ void FanReverseCheck(void)
 	}
 	else if (IS_MASK_CLEAR(u8FACTORY_MODE, FACTORY_FAN_CLEAN) && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_CLEAN) && IS_FAN_REVERSE())
 	{
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in) /* TODO: Add system overheat condition*/
+		   )
+		{
+			/* Send Q-event to notify OGH */
+			ECQEvent(Q_FAN_CLEAN_OVER_TEMP, SCIMODE_NORMAL);
+			u8FanReverseCounter = 0;
+		}
+
 		// Ensure fan speed is 0, then change rotation direction
 		if ((u16Fan1_Speed == 0)
 				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active) || (u16Fan2_Speed == 0))
@@ -2788,6 +2800,35 @@ void FanReverseCheck(void)
 	if (IS_MASK_SET(u8FAN_FLAG, fan_msg_90b))
 	{
 		u8FanReverseCounter = 0;
+	}
+}
+void AutoFanClean(void)
+{
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT)
+			&& IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN)
+			&& SystemIsS0
+			&& (!u8HOST_CS_FLAG)
+	   )
+	{
+		if (++u8FanAutoCleanCnt > (60*4))
+		{
+			if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+					/* TODO: Add system overheat condition */
+			   )
+			{
+				;
+			}
+			else
+			{
+				if (IS_MASK_CLEAR(u8MISC_FLAG1, FAN_CLEAN))
+				{
+					SET_MASK(u8MISC_FLAG1, FAN_CLEAN);
+					u8FanReverseCounter = 30;
+				}
+			}
+
+			u8FanAutoCleanCnt = 0;
+		}
 	}
 }
 #endif
