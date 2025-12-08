@@ -2122,29 +2122,6 @@ UINT8 S3_S0Variable(void)
 }
 
 /**
- * @brief Enables the keyboard by decrementing the S3-on timer if the system is in S0 state.
- *
- * This function checks if the system is currently in the S0 power state. If so, and if the
- * keyboard S3-on timer (`u8KB_S3_On_Time`) is not zero, it decrements the timer by one.
- * This may be used to control how long the keyboard remains enabled after a specific event.
- *
- * @note The function references `SystemIsS0` to determine the power state and modifies
- *       the global variable `u8KB_S3_On_Time`.
- *
- * @todo Check the interaction with `service_scan()` as indicated by the comment.
- */
-void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
-{
-	if (SystemIsS0)
-	{
-		if (u8KB_S3_On_Time != 0x00)
-		{
-			u8KB_S3_On_Time--;
-		}
-	}
-}
-
-/**
  * @brief Resets and initializes various system variables and hardware states when transitioning
  *        from S0 (working) to Sx (sleep/hibernate/off) power states.
  *
@@ -4664,9 +4641,13 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 				if (u16Thm_Lid_S4_Cnt >= u16Thm_Lid_S4_Time)
 				{
-					u8CPU_TEMP = u8CPU_TjMax;
-					u16Thm_Lid_S4_Cnt = 0;
-					ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+					if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+					{
+						SET_MASK(u8SYS_MISC1, local_hot_to_s4);
+						u8CPU_TEMP = u8CPU_TjMax;
+						u16Thm_Lid_S4_Cnt = 0;
+						ShutdownCauseFIFO(S4_Lid_HOT_TO_S4);
+					}
 				}
 			}
 			else
@@ -4720,10 +4701,13 @@ void ThermistorHibernation(void)		// [CHECKED]
 
 			if (u8Thmister_Hot_Cnt >= u8Thmister_Hot_Time)		/* Debounce time = 1s * 20 = 20 seconds */
 			{
-				SET_MASK(u8SYS_MISC1, local_hot_to_s4);
-				u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
-				u8Thmister_Hot_Cnt = 0;
-				ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
+				if (IS_MASK_SET(u8SYS_MISC1,acpi_os))
+				{
+					SET_MASK(u8SYS_MISC1, local_hot_to_s4);
+					u8CPU_TEMP = u8CPU_TjMax;						/* Set CPU temperature to Tj_max to notify system into S4 */
+					u8Thmister_Hot_Cnt = 0;
+					ShutdownCauseFIFO(S4_BOARD_HOT_TO_S4);
+				}
 			}
 		}
 		else

@@ -80,9 +80,9 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta PTL-H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "25111M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "25131M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "251200";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "251300";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif

@@ -429,7 +429,7 @@
 #define MMIO_ECRAM_SUPPORT			FALSE	// True : enable use MMIO interface to read/write EC RAM! FALES: use 62/66 port interface to read/write EC RAM!
 #define SUPER_KB_SUPPORT			TRUE    // True : The power button and LED are located inside the keyboard
 #define HP_PLN_SUPPORT				FALSE
-#if (PROJECT_PLATFORM == OB3_PTL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
 	#define HP_PC_BEEPSOUND_SUPPORT		TRUE
 #else
 	#define HP_PC_BEEPSOUND_SUPPORT		FALSE
@@ -810,7 +810,7 @@
 
  ****************************************************************************/
 
-#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL)
+#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_ARL || PROJECT_PLATFORM == OB3_WCL)
 	#define PMIC_FW_UPDATE					TRUE
 #else
 	#define PMIC_FW_UPDATE					FALSE
@@ -821,7 +821,7 @@
 	#define PMIC_FW_UPDATE_MPS_GPU		 	FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
-	#if (PROJECT_PLATFORM == OB3_PTL)
+	#if (PROJECT_PLATFORM == OB3_PTL || PROJECT_PLATFORM == OB3_WCL)
 		#define PMIC_FW_UPDATE_AOS				TRUE
 	#else
 		#define PMIC_FW_UPDATE_AOS				FALSE

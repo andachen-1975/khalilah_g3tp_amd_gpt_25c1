@@ -43,6 +43,9 @@
 
 #if (SUPPORT_M1_EC)
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	TRUE
+	#define SUP_DELAY_ADP_AUTO_ON
+	#define SUP_DELAY_ADP_LIMIT					15		//15 * 100ms
+
 #else
 	#define SUPPORT_ADAPTER_IN_AUTO_POWER_ON	FALSE
 	#define HP_25C1_BATTERY_CHANGED
@@ -107,6 +110,13 @@
 	#define SUP_Reload_PLx_Delay_AC
 	#define SUP_Low_Power_OCP
 #endif
+//------ 25C1 PD MSG 25W -------------------
+#if (PROJECT_PLATFORM == Agusta_PTL_UMA)
+	#define SUP_25C1_PD_MSG_25W
+	#define SUP_MINI_SPEC_PD_45W
+	#define SUP_PD_15W_S5_CHARGE
+#endif
+
 /****************************************************************************
 *
 *

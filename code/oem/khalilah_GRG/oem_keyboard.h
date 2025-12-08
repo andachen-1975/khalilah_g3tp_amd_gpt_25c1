@@ -12,13 +12,13 @@
 #define _OEM_KEYBOARD_H
 
 #define K_KEY_FN            0x8E    /* Fn*/
-#define K_KEY_MUTE          0xB1    /* Fn + F5 */
-#define K_KEY_VOLUME_DOWN   0xB2    /* Fn + F6 */
-#define K_KEY_VOLUME_UP     0xB3    /* Fn + F7 */
+#define K_KEY_MUTE          0xAF    /* Fn + F3 */
+#define K_KEY_VOLUME_DOWN   0xB0    /* Fn + F4 */
+#define K_KEY_VOLUME_UP     0xB1    /* Fn + F5 */
 
-BYTE OEM_Hook_Skip_Scan(BYTE event);
-BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
-UINT8 check_keyscan_buffer_enough(void);
-void IOKey_Service(void);
-
+extern BYTE OEM_Hook_Skip_Scan(BYTE event);
+extern BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
+extern UINT8 check_keyscan_buffer_enough(void);
+extern void IOKey_Service(void);
+extern void EnableKeyboard(void);
 #endif

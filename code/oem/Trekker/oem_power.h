@@ -230,7 +230,6 @@ extern void SetDelayDoPowerSeqTime(WORD time);
 extern void Check_S3WakeDlyEvt(void);
 extern void CheckTurnOffS5_ON(void);
 extern void PulsePCI_SERR(void);
-extern void EnableKeyboard(void);
 extern void Thermistor62368Protection(void);
 extern void ThermalICShutdown(void);
 extern UINT8 PF_MEStrapPin(void);

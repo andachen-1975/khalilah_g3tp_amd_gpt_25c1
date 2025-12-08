@@ -399,7 +399,6 @@ void Hook_Timer10msEventB(void)		// [CHECKED]
 #if (EC_ADC_SUPPORT)
 	ScanAdcFixChannel2();
 #endif
-	EnableKeyboard();
 
 	if (SystemIsS0)
 	{
@@ -557,6 +556,7 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 /* Hook at 100ms routine */
 void DelayTask100ms(void)		// [CHECKED]
 {
+	EnableKeyboard();
 #if (EC_ROM_LOG_SUPPORT)
 	CheckSystemResumeSource();
 #endif
@@ -1244,6 +1244,9 @@ void Hook_Timer1MinEvent(void)		// [CHECKED]
 {
 	/* for factory use */
 	MCPP_WDT();
+#ifdef SUPPORT_FAN_CLEAN
+	AutoFanClean();
+#endif
 }
 
 /*

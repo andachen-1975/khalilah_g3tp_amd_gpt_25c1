@@ -2432,6 +2432,7 @@ void Hook_AA_MsUuidF34(void)
 			u8Cs_Entry_LedOff = 0;
 		}
 
+		u16PanelOff_LEDOff_Time = 0;
 		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 #endif /*HP_CONNECTEDSTANDBY*/
@@ -3306,6 +3307,41 @@ void Hook_EC_OGHFullFanMode(void)
 	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN) && IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT))
 	{
 		u8FanReverseCounter = 30;
+	}
+
+#endif
+#ifdef SUPPORT_FAN_CLEAN
+
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN)
+			!= IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST))
+	{
+		u8FanAutoCleanCnt = 0;
+
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN))
+		{
+			SET_MASK(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST);
+		}
+		else
+		{
+			CLEAR_MASK(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST);
+		}
+	}
+
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN) && IS_MASK_SET(u8MISC_FLAG1, FAN_CLEAN_SUPPORT))
+	{
+		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
+				/* TODO: Add system overheat condition */
+		   )
+		{
+			u8FanReverseCounter = 0;
+			CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			/* Send Q-event to notify OGH */
+			ECQEvent(Q_FAN_CLEAN_OVER_TEMP, SCIMODE_NORMAL);
+		}
+		else
+		{
+			u8FanReverseCounter = 30;
+		}
 	}
 
 #endif

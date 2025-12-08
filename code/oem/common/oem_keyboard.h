@@ -16,9 +16,9 @@
 #define K_KEY_VOLUME_DOWN   0xB3    /* Fn + F7*/
 #define K_KEY_VOLUME_UP     0xB4    /* Fn + F8*/
 
-BYTE OEM_Hook_Skip_Scan(BYTE event);
-BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
-UINT8 check_keyscan_buffer_enough(void);
-void IOKey_Service(void);
-
+extern BYTE OEM_Hook_Skip_Scan(BYTE event);
+extern BYTE OEM_Hook_Skip_Send_Key(BYTE table_entry, BYTE event);
+extern UINT8 check_keyscan_buffer_enough(void);
+extern void IOKey_Service(void);
+extern void EnableKeyboard(void);
 #endif
