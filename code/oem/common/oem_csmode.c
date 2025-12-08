@@ -1182,6 +1182,7 @@ void service_CsSpecial1000ms()
 			&& IS_MASK_CLEAR(u8RTM_EVENT,bat_hot_to_s4)
 			&& IS_MASK_CLEAR(u8RTM_EVENT,stop_smbus)
 			&& IS_MASK_CLEAR(u8SYS_MISC1,local_hot_to_s4)
+			&& IS_MASK_CLEAR(u8RTM_EVENT, fan_lock_hot_to_s4)
 			&& Read_SLP_S0())
 	{
 #ifdef PECI_SUPPORT

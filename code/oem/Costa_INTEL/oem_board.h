@@ -149,8 +149,8 @@ typedef enum
 #define T_FAN_OVERRIDE_ON_TEMP_ARL_15W_17Inch	71
 #define T_FAN_OVERRIDE_OFF_TEMP_ARL_15W_17Inch	55
 
-#define T_FAN_OVERRIDE_ON_TEMP_ARL_45W_16Inch	56
-#define T_FAN_OVERRIDE_OFF_TEMP_ARL_45W_16Inch	54
+#define T_FAN_OVERRIDE_ON_TEMP_ARL_45W_16Inch	72
+#define T_FAN_OVERRIDE_OFF_TEMP_ARL_45W_16Inch	55
 /* SVTP test define
  * performance mode : 46 DB
  * balance mode : 40 DB
@@ -206,8 +206,8 @@ typedef enum
 #define TLOCAL_PROCHOT_ON_ARL_15W_17Inch	71
 #define TLOCAL_PROCHOT_OFF_ARL_15W_17Inch	55
 
-#define TLOCAL_PROCHOT_ON_ARL_45W			60
-#define TLOCAL_PROCHOT_OFF_ARL_45W			48
+#define TLOCAL_PROCHOT_ON_ARL_45W			74
+#define TLOCAL_PROCHOT_OFF_ARL_45W			55
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
@@ -311,7 +311,7 @@ typedef enum
 #define TIME_LOCAL_HOT_S4_ARL_15W_17Inch	20
 
 #define TLOCAL_HOT_S4_ARL_45W				80
-#define TIME_LOCAL_HOT_S4_ARL_45W			20
+#define TIME_LOCAL_HOT_S4_ARL_45W			10
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
