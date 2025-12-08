@@ -3479,6 +3479,9 @@ void Hook_53_CPUId(void)
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
 #endif
+#if (PLATFORM_ID==AMD_PLATFORM)
+	AmdSetSystemPowerState(PState_WrECRAM_53H);
+#endif
 }
 
 /**

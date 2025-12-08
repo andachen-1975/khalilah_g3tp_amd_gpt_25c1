@@ -29,6 +29,9 @@ typedef enum
 	//NO_SUPPORT_UPDATE 			= 0xFF,
 } eModelID;
 
+#define BIOS_AMD_GPT_1		0x01
+#define BIOS_AMD_GPT_2		0x02
+
 /*
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.

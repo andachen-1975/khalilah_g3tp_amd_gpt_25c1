@@ -67,11 +67,23 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_HPT[] =
 	{ 0x3B,					{59		,45		,35		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_AC_GPT[] =
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_GPT_1[] =
 {
 	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{175	,175	,110	,110	,110	,110	,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{65		,65		,35		,35		,25		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{65		,54		,35		,35		,25		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{57		,43		,35		,35		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{57		,43		,35		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_GPT_2_3[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{150	,150	,110	,110	,110	,110	,10		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{65		,65		,35		,35		,25		,20		,10		}},	// fPPT		(PPT FAST)
 	{ WRITE_sPPT_VALUE,		{65		,54		,35		,35		,25		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{57		,43		,35		,35		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
@@ -959,11 +971,30 @@ void apml_mailbox_runtime_service(void)
 						apml_pwr_table_Index = 0x20;
 						apml_power_table_ecram(cmd, msgIn);
 					}
-					else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
+					else if (u8Board_Id == AMD_GPT_1_2)
 					{
-						cmd = AMD_PWR_TBL_AC_GPT[i].cmd;
+						if (u8CPU_ID == BIOS_AMD_GPT_1)
+						{
+							cmd = AMD_PWR_TBL_AC_GPT_1[i].cmd;
+							msgIn = 0;
+							msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_1[i].Var[step] * 1000;	// Unit: mW
+							apml_pwr_table_Index = 0x30;
+							apml_power_table_ecram(cmd, msgIn);
+						}
+						else // (u8CPU_ID == BIOS_AMD_GPT_2)
+						{
+							cmd = AMD_PWR_TBL_AC_GPT_2_3[i].cmd;
+							msgIn = 0;
+							msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
+							apml_pwr_table_Index = 0x30;
+							apml_power_table_ecram(cmd, msgIn);
+						}
+					}
+					else //(u8Board_Id == AMD_GPT_3)
+					{
+						cmd = AMD_PWR_TBL_AC_GPT_2_3[i].cmd;
 						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_AC_GPT[i].Var[step] * 1000;	// Unit: mW
+						msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
 						apml_pwr_table_Index = 0x30;
 						apml_power_table_ecram(cmd, msgIn);
 					}

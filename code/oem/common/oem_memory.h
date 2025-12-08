@@ -2436,6 +2436,9 @@ typedef struct _SYS_AVG_I
 #define PState_NV_Status			0x0A
 #define PState_Factory_Mode			0x0B
 #define PState_LPCRST				0x0C
+#ifdef SUP_AMD_CPU_ID
+	#define PState_WrECRAM_53H			0x0D
+#endif
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
@@ -2450,6 +2453,7 @@ typedef struct _SYS_AVG_I
 	#define PState_ACDC_30			0xB1
 	#define PState_ACDC_40			0xB2
 #endif
+
 
 #define u8DPLX_LAST					ECMEM_U8(OEMRAM8+0x2A)
 /* Free 0x082B ~ 0x082F */
