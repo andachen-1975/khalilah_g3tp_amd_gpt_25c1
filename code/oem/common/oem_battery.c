@@ -187,6 +187,12 @@ void ConfigBATOut(void)
 #ifdef PLATFORM_OCP_SUPPORT
 	HookPlatformOCPLimit();
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	/* AMD power management of AC out */
+	// ApuSetPowerState(ps_clear);
+	AmdSetSystemPowerState(PState_BATOut);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
 }
 
 #if (BAT_CSP_SUPPORT)
@@ -966,7 +972,14 @@ void BatIdentifyDoneMethod(void)		// [CHECKED]
 #ifdef SUP_Low_Power_OCP
 	InitBatOCPLimitChange();
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	/* AMD power management of AC in */
+	// ApuSetPowerState(ps_clear);
+	AmdSetSystemPowerState(PState_BATIn);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
 }
+
 #ifdef SUP_Low_Power_OCP
 void InitBatOCPLimitChange(void)
 {

@@ -751,7 +751,11 @@ void ChargerMethod(void)		// NEED TO CHECK
 						}
 						else
 						{
+#if 1 // Power Modify S5 same as S0 89% 	
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)*BQ25728_WATT_RATIO)/u16PD_SysVoltage);	// = u16PD_SysWatt * 0.89
+#else
 							u16SBC_Input_Current = BQ25728_Input_Current_Calc(((u16PD_SysWatt)-(1*2))*10000/u16PD_SysVoltage);	// = u16PD_SysWatt-1
+#endif
 						}
 					}
 				}
@@ -1201,30 +1205,58 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 			if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 			{
-				if (u8BAT1_Cell == 4)	/* 4Cell */
+				if (Read_ACIN())	// AC+DC
 				{
-					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P;
-				}
+					if (u8BAT1_Cell == 4)	/* 4Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P_AC_DC;
+					}
 
 #ifndef SUP_2S_Battery
-				else //if (u8BAT1_Cell == 3)	/* 3Cell */
-				{
-					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
-				}
+					else //if (u8BAT1_Cell == 3)	/* 3Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P_AC_DC;
+					}
 
 #else
-				else if (u8BAT1_Cell == 3)	/* 3Cell */
-				{
-					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P;
-				}
-				else //if (u8BAT1_Cell == 2)	/* 2Cell */
-				{
-					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P;
-				}
+					else if (u8BAT1_Cell == 3)	/* 3Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P_AC_DC;
+					}
+					else //if (u8BAT1_Cell == 2)	/* 2Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P_AC_DC;
+					}
 
 #endif // (SUP_2S_Battery)
+				}
+				else	//DC
+				{
+					if (u8BAT1_Cell == 4)	/* 4Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_4S1P_DC;
+					}
+
+#ifndef SUP_2S_Battery
+					else //if (u8BAT1_Cell == 3)	/* 3Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P_DC;
+					}
+
+#else
+					else if (u8BAT1_Cell == 3)	/* 3Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_3S2P_DC;
+					}
+					else //if (u8BAT1_Cell == 2)	/* 2Cell */
+					{
+						u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P_DC;
+					}
+
+#endif // (SUP_2S_Battery)
+				}
 			}
-			else
+			else // AC only,
 			{
 				u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_Init;
 			}

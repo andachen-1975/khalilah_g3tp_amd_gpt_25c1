@@ -3481,6 +3481,7 @@ void Hook_53_CPUId(void)
 #endif
 #if (PLATFORM_ID==AMD_PLATFORM)
 	AmdSetSystemPowerState(PState_WrECRAM_53H);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 }
 

@@ -88,12 +88,21 @@
 * BQ25728 REG 0x3E Minimum System Voltage
 */
 
-#define BQ25728_0x3E_Setting_4S1P	0x7B00
-#define BQ25728_0x3E_Setting_3S2P	0x5C00
-#define BQ25728_0x3E_Setting_2S2P	0x3C00
+#define BQ25728_0x3E_Setting_4S1P_AC	0x7B00	// AC
+#define BQ25728_0x3E_Setting_4S1P_DC	0x7B00	// DC
+#define BQ25728_0x3E_Setting_4S1P_AC_DC	0x7B00	// AC+DC
+
+#define BQ25728_0x3E_Setting_3S2P_AC	0x5C00
+#define BQ25728_0x3E_Setting_3S2P_DC	0x5C00
+#define BQ25728_0x3E_Setting_3S2P_AC_DC	0x5C00
+
+#define BQ25728_0x3E_Setting_2S2P_AC	0x4600
+#define BQ25728_0x3E_Setting_2S2P_DC	0x4200
+#define BQ25728_0x3E_Setting_2S2P_AC_DC	0x4200
+
 #define REG3E_MSV_MASK				0x3F00
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P
+	#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_2S2P_AC
 
 	//#define BQ25728_0x3E_Setting_Init	BQ25728_0x3E_Setting_4S1P
 #endif
@@ -172,9 +181,9 @@
 */
 #if (PROJECT_PLATFORM==ENVY_HPT_GPT)
 
-	#define BQ25728_0x33_Setting_AC			0x066F
-	#define BQ25728_0x33_Setting_DC			0x0683
-	#define BQ25728_0x33_Setting_AC_DC		0x0683
+	#define BQ25728_0x33_Setting_AC			0x026F
+	#define BQ25728_0x33_Setting_DC			0x0283
+	#define BQ25728_0x33_Setting_AC_DC		0x0283
 #endif
 
 /*
@@ -304,7 +313,7 @@
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 //#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
 #define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
-#define BOOST_INPUT_CURRENT_RATIO_S5		9500 // 95%
+#define BOOST_INPUT_CURRENT_RATIO_S5		8900 // 89%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -361,7 +370,7 @@
 
 #define BQ25728_WATT_RATIO				8900		// 0.89
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_WATT_RATIO_AC			950		// 0.95
+	#define BQ25728_WATT_RATIO_AC			890		// 0.89
 #endif
 
 typedef struct BQ25728_InCurr_

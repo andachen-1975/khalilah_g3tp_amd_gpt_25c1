@@ -2437,8 +2437,13 @@ typedef struct _SYS_AVG_I
 #define PState_Factory_Mode			0x0B
 #define PState_LPCRST				0x0C
 #ifdef SUP_AMD_CPU_ID
-	#define PState_WrECRAM_53H			0x0D
+	#define PState_WrECRAM_53H		0x0D
 #endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	#define PState_BATIn			0x0E
+	#define PState_BATOut			0x0F
+#endif
+
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
