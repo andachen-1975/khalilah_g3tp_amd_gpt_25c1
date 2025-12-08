@@ -425,6 +425,9 @@ const sECRamSS  asECRamSS[] =
 	{&u8OGH_STATUS,					Hook_F0_DDS_STA					},
 	{&u8BIOS_DDS_PWM,				Hook_B8_DDS_PWM					},
 #endif
+#ifdef SUP_FA_LED_TEST_WA
+	{&u8FACTORY_LED_TEST1,			Hook_C7_LED_TEST				},
+#endif
 };
 
 /**
@@ -3243,6 +3246,32 @@ void Hook_F9_BIOSMode(void)
 #endif
 }
 
+#ifdef SUP_FA_LED_TEST_WA
+void Hook_C7_LED_TEST(void)
+{
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
+	{
+#ifdef SUP_KB_LED_PWR
+		KB_LED_PWR_ON();
+#endif //def SUP_KB_LED_PWR
+	}
+	else
+	{
+		if ((SystemIsS0) && (Read_LID()))
+		{
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_OFF();
+#endif
+		}
+		else
+		{
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_ON();
+#endif
+		}
+	}
+}
+#endif
 /**
  * @brief Sets up the C8 register by initializing thermal tables.
  *

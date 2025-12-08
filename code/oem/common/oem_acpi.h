@@ -192,6 +192,9 @@ extern void Hook_9F_AlertMsg(void);
 extern void Hook_A1_CpuType(void);
 extern void Hook_A7_MultiSku(void);
 extern void Hook_A8_McppWA(void);
+#ifdef SUP_FA_LED_TEST_WA
+	extern void Hook_C7_LED_TEST(void);
+#endif
 extern void Hook_CA_MsUuidF56(void);
 extern void Hook_EA_HpAdapterId(void);
 extern void Hook_EC_OGHFullFanMode(void);

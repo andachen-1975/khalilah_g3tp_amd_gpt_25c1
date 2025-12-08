@@ -71,7 +71,9 @@ const sECRamSS asPm2ECRamSS[] =
 #ifdef HP_LID_AUTO_WAKE_24C2
 	{&u8SYSTEM_STATUS,          Hook_5D_LidAutoResume           },
 #endif
-
+#ifdef SUP_FA_LED_TEST_WA
+	{&u8FACTORY_LED_TEST1,		Hook_C7_LED_TEST				},
+#endif
 };
 
 /*
