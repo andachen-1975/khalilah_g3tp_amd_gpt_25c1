@@ -373,7 +373,7 @@ extern void Ripple_Service();
 extern void Raining_Service();
 extern void WarmUp_Service();
 extern void LightingStaticWhite_Service();
-extern void Service_Led_Main_Func(void)  ;
+extern void Service_Led_Main_Func(void);
 #endif
 
 

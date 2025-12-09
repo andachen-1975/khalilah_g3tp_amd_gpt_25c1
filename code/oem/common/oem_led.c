@@ -1252,16 +1252,7 @@ void Restore_2C18_KBLED_Status(void)		// [CHECKED]
 		}
 
 #endif
-#if (HP_4ZONE_ANIMATION_26C1)
-
-		if (LED_Mode_Flag)
-		{
-			return;
-		}
-
-#else
 		Set_KBLED_PWM();
-#endif
 	}
 }
 

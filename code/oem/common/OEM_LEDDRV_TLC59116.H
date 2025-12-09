@@ -56,7 +56,7 @@
 	#define StayHigh            0x02
 	#define High_Low            0x03
 
-	extern UINT8 TLC59116_RGB_LedPatternWrite(void);
+	extern UINT8 TLC59116_RGB_LedPatternWrite(UINT8 brightness_percent);
 	extern void TLC59116_OGH_Led_Task_Reload(void);
 	extern void TLC59116_Initial_Data(void);
 	extern void TLC59116_OGH_Led_Task_4ZoneKBLighting(void);

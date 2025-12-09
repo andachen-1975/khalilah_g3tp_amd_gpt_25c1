@@ -250,6 +250,8 @@ const OGH_Static_18_Color Static_18_Color[18] =
 extern const UINT8 NCT_Led_4Zone_Controltable[12] ;
 void PreLaunchLedDriver(void)
 {
+	UINT8 brightness_percent = 0;
+
 	switch (LED_Address)
 	{
 	case TLC59116_Addr :
@@ -271,7 +273,23 @@ void PreLaunchLedDriver(void)
 		ColorZone[14] = 0x00;
 		ColorZone[15] = 0x00;
 		ColorZone[16] = 0x00;
-		TLC59116_RGB_LedPatternWrite();
+
+		switch (u8KBLed_Status)
+		{
+		case KBBL_FULL:
+			brightness_percent = 100;
+			break;
+
+		case KBBL_HALF:
+			brightness_percent = 50;
+			break;
+
+		case KBBL_OFF:
+			brightness_percent = 0;
+			break;
+		}
+
+		TLC59116_RGB_LedPatternWrite(brightness_percent);
 #endif
 		break;
 
@@ -290,24 +308,76 @@ void PreLaunchLedDriver(void)
 		ColorZone[10] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
 		ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
 		ColorZone[12]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
-		NXP9955B_RGB_LedPatternWrite();
+
+		switch (u8KBLed_Status)
+		{
+		case KBBL_FULL:
+			brightness_percent = 100;
+			break;
+
+		case KBBL_HALF:
+			brightness_percent = 50;
+			break;
+
+		case KBBL_OFF:
+			brightness_percent = 0;
+			break;
+		}
+
+		NXP9955B_RGB_LedPatternWrite(brightness_percent);
 #endif
 		break;
 
 	case NCT7362Y_Addr:
 #ifdef SUPPORT_LEDDRV_NCT7362
-		ColorZone[0] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
-		ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
-		ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
-		ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
-		ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
-		ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
-		ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
-		ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
-		ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
-		ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
-		ColorZone[10]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
-		ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
+		switch (u8KBLed_Status)
+		{
+		case KBBL_FULL:
+			ColorZone[0] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])];
+			ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])];
+			ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])];
+			ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])];
+			ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])];
+			ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])];
+			ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])];
+			ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])];
+			ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])];
+			ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])];
+			ColorZone[10]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])];
+			ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])];
+			break;
+
+		case KBBL_HALF:
+			ColorZone[0] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][0])]>>1;
+			ColorZone[1] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][1])]>>1;
+			ColorZone[2] = SMB_LedD_WrDATA[(LED_Array_Table[0+LedIcType][2])]>>1;
+			ColorZone[3] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][0])]>>1;
+			ColorZone[4] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][1])]>>1;
+			ColorZone[5] = SMB_LedD_WrDATA[(LED_Array_Table[1+LedIcType][2])]>>1;
+			ColorZone[6] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][0])]>>1;
+			ColorZone[7] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][1])]>>1;
+			ColorZone[8] = SMB_LedD_WrDATA[(LED_Array_Table[2+LedIcType][2])]>>1;
+			ColorZone[9] = SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][0])]>>1;
+			ColorZone[10]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][1])]>>1;
+			ColorZone[11]= SMB_LedD_WrDATA[(LED_Array_Table[3+LedIcType][2])]>>1;
+			break;
+
+		case KBBL_OFF:
+			ColorZone[0] = 0x00;
+			ColorZone[1] = 0x00;
+			ColorZone[2] = 0x00;
+			ColorZone[3] = 0x00;
+			ColorZone[4] = 0x00;
+			ColorZone[5] = 0x00;
+			ColorZone[6] = 0x00;
+			ColorZone[7] = 0x00;
+			ColorZone[8] = 0x00;
+			ColorZone[9] = 0x00;
+			ColorZone[10]= 0x00;
+			ColorZone[11]= 0x00;
+			break;
+		}
+
 		NCT7362_RGB_LedPatternWrite();
 #endif
 		break;
@@ -453,8 +523,26 @@ void Service_Led_Main_Func(void)    // 10ms
 		break;
 
 	case _Def_Mode_Init:                    // 9
+
 		//Init_TI59116();
-		KBLed_PwrOn_Init();
+		//KBLed_PwrOn_Init();
+		if (LED_Init != Init_Done)
+		{
+			KB_BL_4ZoneAddrScanT50ms();
+		}
+		else
+		{
+			//change mode.
+			if (u8SKU_ID == FourZone_RGB)
+			{
+				LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;        // for 4 zone kbd
+			}
+			else
+			{
+				LED_Run_Mode = _Def_Mode_BIOS_POST;
+			}
+		}
+
 		break;
 
 	case _Def_Mode_BIOS_POST:               // 10

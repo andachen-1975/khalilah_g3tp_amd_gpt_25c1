@@ -2247,10 +2247,19 @@ typedef enum
 #define u8MCUKB_Status				ECMEM_U8(OEMRAM7+0x02)
 #define u8BKMCUKB_Status			ECMEM_U8(OEMRAM7+0x03)
 #define u8MCUSys_Status				ECMEM_U8(OEMRAM7+0x04)
+#define b0MS_State					BIT0
+#define b1S4_S5_State				BIT4
 #define u8RdMCUSys_Status			ECMEM_U8(OEMRAM7+0x05)
 #define u8MCUKB_Type				ECMEM_U8(OEMRAM7+0x06)
 #define u8RdMCUKB_Type				ECMEM_U8(OEMRAM7+0x07)
 #define u8MCUControl_Status			ECMEM_U8(OEMRAM7+0x08)
+#define b0Action_Key_Mode			BIT0
+#define b1KB_Scan_Enable			BIT1
+#define b4ACPI_Mode_Enable			BIT4
+#define b5HP_Diag_Mode				BIT5
+#define b6Win_Lock_Enable			BIT6
+#define b7Factory_Mode				BIT7
+
 #define u8RdMCUControl_Status		ECMEM_U8(OEMRAM7+0x09)
 
 #define u8MCUKB_MISC1				ECMEM_U8(OEMRAM7+0x0A)

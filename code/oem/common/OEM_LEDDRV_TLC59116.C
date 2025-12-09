@@ -13,10 +13,26 @@
 
 #ifdef SUPPORT_LEDDRV_TLC59116
 
-UINT8 TLC59116_RGB_LedPatternWrite(void)
+UINT8 TLC59116_RGB_LedPatternWrite(UINT8 brightness_percent)
 {
+	UINT8 u8Temp_duty;
+
 	if (I2CCompatibleWrite2Read(SmLed_Ch, TLC_SMB_ADDR, 17, ColorZone, 0, 0))
 	{
+	}
+
+	if (brightness_percent != 0xFF)
+	{
+		if (brightness_percent > 100)
+		{
+			brightness_percent = 100;
+		}
+
+		u8Temp_duty = (UINT16)((0xFF * brightness_percent)/100);
+
+		if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &u8Temp_duty, 0))
+		{
+		}
 	}
 
 	return TRUE;
@@ -55,6 +71,7 @@ void TLC59116_Led_Init(void)
 	}
 
 	LED_Driver = 0;
+	RamDebug(0x77);
 
 	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_MODE1, &u8Temp, 0))
 	{
@@ -65,6 +82,7 @@ void TLC59116_Led_Init(void)
 	{
 		CLEAR_MASK(LED_Driver, TLC59116_INIT);
 		CLEAR_MASK(LED_Driver, TLC59116_STOP);
+		RamDebug(0x78);
 		return;
 	}
 
@@ -89,14 +107,17 @@ void TLC59116_Led_Init(void)
 		if (u8KBLed_Status == KBBL_FULL)
 		{
 			TLC59116_LedWmiMode4Pattern(100);
+			RamDebug(0x79);
 		}
 		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			TLC59116_LedWmiMode4Pattern(50);
+			RamDebug(0x7A);
 		}
 		else
 		{
 			TLC59116_LedWmiMode4Pattern(0);
+			RamDebug(0x7B);
 		}
 
 		break;
@@ -106,6 +127,7 @@ void TLC59116_Led_Init(void)
 	}
 
 	TLC59116_Led_On_Off(0xFF, 0xFF, 0xFF, 0xFF);    /* set all channels on */
+	RamDebug(0x7C);
 }
 
 /**
@@ -277,8 +299,6 @@ void TLC59116_Led_On_Off(UINT8 led0, UINT8 led1, UINT8 led2, UINT8 led3)
  */
 void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 {
-	UINT8 u8Temp_duty;
-
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
 	{
 		return;
@@ -343,25 +363,7 @@ void TLC59116_LedWmiMode4Pattern(UINT8 percent)
 			ColorZone[16] = 0x00;				// PWM15 duty
 		}
 
-		TLC59116_RGB_LedPatternWrite();
-
-		/*
-		 * If percent = 0xFF, only update RGB value
-		 * If percent > 100, set percent to 100
-		 */
-		if (percent != 0xFF)
-		{
-			if (percent > 100)
-			{
-				percent = 100;
-			}
-
-			u8Temp_duty = (UINT16)((0xFF * percent)/100);
-
-			if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &u8Temp_duty, 0))
-			{
-			}
-		}
+		TLC59116_RGB_LedPatternWrite(percent);
 	}
 }
 
@@ -412,7 +414,7 @@ void TLC59116_ClearAllLedBuffer(void)
 	ColorZone[14] = 0x00;    // PWM13 duty
 	ColorZone[15] = 0x00;    // PWM14 duty
 	ColorZone[16] = 0x00;    // PWM15 duty
-	TLC59116_RGB_LedPatternWrite();
+	TLC59116_RGB_LedPatternWrite(0);
 }
 
 /**
@@ -488,8 +490,6 @@ void TLC59116_LedenterS3(void)
  */
 void TLC59116_LedPwrOnAnimationColorSet(void)
 {
-	UINT8 bTemp;
-
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
 	{
 		return;
@@ -512,12 +512,7 @@ void TLC59116_LedPwrOnAnimationColorSet(void)
 	ColorZone[14] = 0x00;
 	ColorZone[15] = 0x00;
 	ColorZone[16] = 0x00;
-	TLC59116_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
-	{
-	}
+	TLC59116_RGB_LedPatternWrite(100);
 }
 
 /**
@@ -537,8 +532,6 @@ void TLC59116_LedPwrOnAnimationColorSet(void)
  */
 void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
-	UINT8 bTemp;
-
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
 	{
 		return;
@@ -570,12 +563,7 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	ColorZone[14] = Green;  // PWM13 duty G
 	ColorZone[15] = Blue;   // PWM14 duty B
 	ColorZone[16] = Red;    // PWM15 duty R
-	TLC59116_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
-	{
-	}
+	TLC59116_RGB_LedPatternWrite(100);
 }
 
 /**
@@ -603,7 +591,7 @@ void TLC59116_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
  */
 void TLC59116_New_Factory_4Zone_Control(void)
 {
-	UINT8 Red, Green, Blue, bTemp;
+	UINT8 Red, Green, Blue;
 
 	if (IS_MASK_CLEAR(LED_Address, TLC59116_Addr))
 	{
@@ -644,12 +632,7 @@ void TLC59116_New_Factory_4Zone_Control(void)
 	ColorZone[14] = 0;      // PWM13 duty G
 	ColorZone[15] = 0;      // PWM14 duty B
 	ColorZone[16] = 0;      // PWM15 duty R
-	TLC59116_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_GRPPWM, &bTemp, 0))
-	{
-	}
+	TLC59116_RGB_LedPatternWrite(100);
 }
 
 /**

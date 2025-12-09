@@ -445,18 +445,18 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 		{
 			KbledRamDebug(0x18);
 			KbledRamDebug(percent);
-			ColorZone[0] = (UINT16)((PatchColorZone[0]*percent)/100);
-			ColorZone[1] = (UINT16)((PatchColorZone[1]*percent)/100);
-			ColorZone[2] = (UINT16)((PatchColorZone[2]*percent)/100);
-			ColorZone[3] = (UINT16)((PatchColorZone[3]*percent)/100);
-			ColorZone[4] = (UINT16)((PatchColorZone[4]*percent)/100);
-			ColorZone[5] = (UINT16)((PatchColorZone[5]*percent)/100);
-			ColorZone[6] = (UINT16)((PatchColorZone[6]*percent)/100);
-			ColorZone[7] = (UINT16)((PatchColorZone[7]*percent)/100);
-			ColorZone[8] = (UINT16)((PatchColorZone[8]*percent)/100);
-			ColorZone[9] = (UINT16)((PatchColorZone[9]*percent)/100);
-			ColorZone[10]= (UINT16)((PatchColorZone[10]*percent)/100);
-			ColorZone[11]= (UINT16)((PatchColorZone[11]*percent)/100);
+			ColorZone[0] = (UINT8)((PatchColorZone[0]*percent)/100);
+			ColorZone[1] = (UINT8)((PatchColorZone[1]*percent)/100);
+			ColorZone[2] = (UINT8)((PatchColorZone[2]*percent)/100);
+			ColorZone[3] = (UINT8)((PatchColorZone[3]*percent)/100);
+			ColorZone[4] = (UINT8)((PatchColorZone[4]*percent)/100);
+			ColorZone[5] = (UINT8)((PatchColorZone[5]*percent)/100);
+			ColorZone[6] = (UINT8)((PatchColorZone[6]*percent)/100);
+			ColorZone[7] = (UINT8)((PatchColorZone[7]*percent)/100);
+			ColorZone[8] = (UINT8)((PatchColorZone[8]*percent)/100);
+			ColorZone[9] = (UINT8)((PatchColorZone[9]*percent)/100);
+			ColorZone[10]= (UINT8)((PatchColorZone[10]*percent)/100);
+			ColorZone[11]= (UINT8)((PatchColorZone[11]*percent)/100);
 		}
 
 		//=======================

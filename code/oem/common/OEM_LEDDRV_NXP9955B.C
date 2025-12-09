@@ -13,10 +13,30 @@
 
 #ifdef SUPPORT_LEDDRV_NXP9955B
 
-UINT8 NXP9955B_RGB_LedPatternWrite(void)
+UINT8 NXP9955B_RGB_LedPatternWrite(UINT8 brightness_percent)
 {
+	UINT8 u8Temp_duty;
+
 	if (I2CCompatibleWrite2Read(SmLed_Ch, NXP_SMB_ADDR, 13, ColorZone, 0, 0))
 	{
+	}
+
+	/*
+	* If percent = 0xFF, only update RGB value
+	* If percent > 100, set percent to 100
+	*/
+	if (brightness_percent != 0xFF)
+	{
+		if (brightness_percent > 100)
+		{
+			brightness_percent = 100;
+		}
+
+		u8Temp_duty = (UINT16)((0xFF * brightness_percent)/100);
+
+		if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &u8Temp_duty, 0))
+		{
+		}
 	}
 
 	return TRUE;
@@ -340,25 +360,7 @@ void NXP9955B_LedWmiMode4Pattern(UINT8 percent)
 			ColorZone[12] = 0x00;				// PWM11 duty
 		}
 
-		NXP9955B_RGB_LedPatternWrite();
-
-		/*
-		 * If percent = 0xFF, only update RGB value
-		 * If percent > 100, set percent to 100
-		 */
-		if (percent != 0xFF)
-		{
-			if (percent > 100)
-			{
-				percent = 100;
-			}
-
-			u8Temp_duty = (UINT16)((0xFF * percent)/100);
-
-			if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &u8Temp_duty, 0))
-			{
-			}
-		}
+		NXP9955B_RGB_LedPatternWrite(brightness_percent);
 	}
 }
 
@@ -402,7 +404,7 @@ void NXP9955B_ClearAllLedBuffer(void)
 	ColorZone[10] = 0x00;    // PWM9 duty
 	ColorZone[11] = 0x00;    // PWM10 duty
 	ColorZone[12] = 0x00;    // PWM11 duty
-	NXP9955B_RGB_LedPatternWrite();
+	NXP9955B_RGB_LedPatternWrite(0);
 }
 
 /**
@@ -477,8 +479,6 @@ void NXP9955B_LedenterS3(void)
  */
 void NXP9955B_LedPwrOnAnimationColorSet(void)
 {
-	UINT8 bTemp;
-
 	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr))
 	{
 		return;
@@ -497,12 +497,7 @@ void NXP9955B_LedPwrOnAnimationColorSet(void)
 	ColorZone[10] = LEDSpecialBuf[3].Color[0];
 	ColorZone[11] = LEDSpecialBuf[3].Color[1];
 	ColorZone[12] = LEDSpecialBuf[3].Color[2];
-	NXP9955B_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
-	{
-	}
+	NXP9955B_RGB_LedPatternWrite(100);
 }
 
 /**
@@ -523,8 +518,6 @@ void NXP9955B_LedPwrOnAnimationColorSet(void)
  */
 void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
-	UINT8 bTemp;
-
 	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr))
 	{
 		return;
@@ -552,12 +545,7 @@ void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	ColorZone[10] = Red;    // PWM9 duty  R
 	ColorZone[11] = Green;  // PWM10 duty G
 	ColorZone[12] = Blue;   // PWM11 duty B
-	NXP9955B_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
-	{
-	}
+	NXP9955B_RGB_LedPatternWrite(100);
 }
 
 /**
@@ -581,7 +569,7 @@ void NXP9955B_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
  */
 void NXP9955B_New_Factory_4Zone_Control(void)
 {
-	UINT8 Red, Green, Blue, bTemp;
+	UINT8 Red, Green, Blue;
 
 	if (IS_MASK_CLEAR(LED_Address, NXP9955B_Addr))
 	{
@@ -618,12 +606,7 @@ void NXP9955B_New_Factory_4Zone_Control(void)
 	ColorZone[10] = Red;    // PWM9 duty  R
 	ColorZone[11] = Green;  // PWM10 duty G
 	ColorZone[12] = Blue;   // PWM11 duty B
-	NXP9955B_RGB_LedPatternWrite();
-	bTemp = 0xFF;
-
-	if (bRWSMBus(SmLed_Ch, SMbusWB, NXP_SMB_ADDR, NXP9955B_GRPPWM, &bTemp, 0))
-	{
-	}
+	NXP9955B_RGB_LedPatternWrite(100);
 }
 
 /**

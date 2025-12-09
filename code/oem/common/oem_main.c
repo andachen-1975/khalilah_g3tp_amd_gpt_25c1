@@ -467,7 +467,7 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
 	}
 
 #endif
-#if (HP_4ZONE_ANIMATION_26C1 || LIGHTING_CONTROL)
+#if (LIGHTING_CONTROL)
 
 	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
 	if (SystemIsS0 && (LED_Init != Init_Done))

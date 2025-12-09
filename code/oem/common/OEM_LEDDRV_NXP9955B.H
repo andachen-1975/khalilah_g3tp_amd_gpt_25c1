@@ -49,7 +49,7 @@
 	#define StayHigh            0x02
 	#define High_Low            0x03
 
-	extern UINT8 NXP9955B_RGB_LedPatternWrite(void);
+	extern UINT8 NXP9955B_RGB_LedPatternWrite(UINT8 brightness_percent);
 	extern void NXP9955B_OGH_Led_Task_Reload(void);
 	extern void NXP9955B_Initial_Data(void);
 	extern void NXP9955B_OGH_Led_Task_4ZoneKBLighting(void);

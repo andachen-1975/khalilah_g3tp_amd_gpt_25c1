@@ -186,7 +186,7 @@ const UINT8 Ext_Keyboard_Tables[] =
 	0x7D,0x7B,/*a*/0x1C,
 	0x00,0xF6,/*s*/0x1B,
 	0x7A,0x81,/*d*/0x23,
-	0x2A,0x29,/*f*/0x2B,
+	0x2A,0xF3,/*f*/0x2B,
 };
 
 //-----------------------------------------------------------------
@@ -1937,6 +1937,9 @@ void HotKey_Fn_RIGHT(UINT8 event)
  */
 void HotKey_Fn_Space(UINT8 event)
 {
+#if (HP_4ZONE_ANIMATION_26C1)
+	Keyboard_chg_effects();
+#endif
 }
 
 /**
