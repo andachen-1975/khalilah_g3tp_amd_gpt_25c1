@@ -261,6 +261,12 @@ void MCUKeyboard_FSM_handler(void)
 			KBWR_DATA[0] |= Set_F2_DIAG_mode;
 		}
 
+		/* bit 6 - Win Lock Key state */
+		if (IS_MASK_SET(u8POWER_FLAG3, win_key_lock))
+		{
+			KBWR_DATA[0] |= Set_WinKey_Lock_mode;
+		}
+
 		/* bit 7 - factory test mode */
 		if (IS_MASK_SET(u8FACTORY_MODE, FnKeyScanCode))
 		{
