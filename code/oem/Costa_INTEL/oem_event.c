@@ -1250,10 +1250,11 @@ void PSWPressed(void)
 				}
 
 #endif
-				PF_DNBSWON_ON();
 #ifdef SUP_26C1_SHUTDOWN_MODE
+				// For 26C1 Microsoft Long Power Button function
 				ECQEvent(Q_PWR_BTN_PRESS, SCIMODE_NORMAL);
 #endif
+				PF_DNBSWON_ON();
 			}
 
 			break;
@@ -1303,6 +1304,7 @@ void PSWReleased(void)
 			 */
 			PF_DNBSWON_OFF();
 #ifdef SUP_26C1_SHUTDOWN_MODE
+			// For 26C1 Microsoft Long Power Button function
 			ECQEvent(Q_PWR_BTN_RELEASE, SCIMODE_NORMAL);
 #endif
 		}
@@ -1747,44 +1749,48 @@ void LID_Open(void)
 
 #endif
 
-	if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode)&&(SystemIsS0)&&(!u8HOST_CS_FLAG))
+	if ((SystemIsS0)&&(!u8HOST_CS_FLAG))
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
 #endif
-		/*
-		 * Fix caps lock LED would flash once when open lid with caps
-		 * lock LED turn on
-		 */
 
-		/* Sync. caps lock led from keyboard command */
-		if (Led_Data_CAPS)
+		if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode))
 		{
-			CAPLED_ON();
-		}
-		else
-		{
-			CAPLED_OFF();
-		}
+			/*
+			 * Fix caps lock LED would flash once when open lid with caps
+			 * lock LED turn on
+			 */
 
-		if (Led_Data & BIT1)
-		{
-			NUMLED_ON();
-		}
-		else
-		{
-			NUMLED_OFF();
-		}
+			/* Sync. caps lock led from keyboard command */
+			if (Led_Data_CAPS)
+			{
+				CAPLED_ON();
+			}
+			else
+			{
+				CAPLED_OFF();
+			}
 
-		FnLock_LED_Control();
+			if (Led_Data & BIT1)
+			{
+				NUMLED_ON();
+			}
+			else
+			{
+				NUMLED_OFF();
+			}
 
-		if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
-		{
-			TP_LED_OFF();
-		}
-		else
-		{
-			TP_LED_ON();
+			FnLock_LED_Control();
+
+			if (IS_MASK_CLEAR(u8POWER_FLAG3, touchpad_disable))
+			{
+				TP_LED_OFF();
+			}
+			else
+			{
+				TP_LED_ON();
+			}
 		}
 	}
 
