@@ -472,8 +472,7 @@ void Hook_Timer50msEventA(void)		// [CHECKED]
 	}
 
 #endif
-	//#if (LIGHTING_CONTROL)
-#if (HP_4ZONE_ANIMATION_26C1)
+#if (LIGHTING_CONTROL)
 
 	//if (SystemIsS0 && (u8IR_Init_Proc != Init_Start) && (LED_Init != Init_Done))
 	if (SystemIsS0 && (LED_Init != Init_Done))
@@ -547,7 +546,7 @@ void Hook_Timer100msEventB(void)		// [CHECKED]
 #ifdef AMD_GPU_POWER_CONTROL
 		GPU_Power_Control();
 #endif
-#if ((!HP_4ZONE_ANIMATION_26C1) && (LIGHTING_CONTROL))	//(LIGHTING_CONTROL)
+#if ((!HP_OMEN_KB_BL_ANIMATION) && (LIGHTING_CONTROL))	//(LIGHTING_CONTROL)
 		KBLedDrvManagerT100ms();
 #endif
 	}

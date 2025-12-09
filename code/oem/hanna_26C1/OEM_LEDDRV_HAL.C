@@ -39,8 +39,8 @@
  ******************************************************************************/
 #include "..\include.h"
 #include "oem_include.h"
-#if 0
-#if (LIGHTING_CONTROL)
+
+
 
 const BL_Addr Led_4Zone_Addresstable[] =
 {
@@ -77,6 +77,8 @@ void KB_BL_4ZoneAddrScanT50ms(void)
 		}
 	}
 }
+
+#if (LIGHTING_CONTROL)
 
 /**
  * @brief Initializes the keyboard LED power and color settings.
@@ -1123,45 +1125,9 @@ void ProcessTestModeLed(void)
 }
 #endif
 
-#endif
 
 #if (HP_4ZONE_ANIMATION_26C1)
 
-const BL_Addr Led_4Zone_Addresstable[] =
-{
-	//		Address				ACK
-#ifdef SUPPORT_LEDDRV_TLC59116
-	{TLC_SMB_ADDR,		TLC59116_Addr,	TLC59116_Led_Init},	// Bit0 ; OMEN set 1 ; Victus17 set 0
-#endif
-#ifdef SUPPORT_LEDDRV_NXP9955B
-	{NXP_SMB_ADDR,		NXP9955B_Addr,	NXP9955B_Led_Init},	// Bit1 ; OMEN set 1 ; Victus17 set 0
-#endif
-#ifdef SUPPORT_LEDDRV_NCT7362
-	{NCT7362_SMB_ADDR,	NCT7362Y_Addr,	NCT7362_Led_Init},	// Bit2 ; OMEN set 0 ; Victus17 set 1
-#endif
-};
-
-/**
- * @brief Scans and initializes 4-zone keyboard backlight addresses.
- *
- * Iterates through the Led_4Zone_Addresstable array, attempting to communicate with each device
- * using I2CCompatibleWrite2Read. If a device responds, its corresponding ACK bit is set in LED_Address,
- * its initialization function is called, and the LED_Init flag is set to Init_Done.
- */
-void KB_BL_4ZoneAddrScanT50ms(void)
-{
-	BYTE i;
-
-	for (i = 0x00; i < (sizeof(Led_4Zone_Addresstable)/sizeof(BL_Addr)); i++)
-	{
-		if (I2CCompatibleWrite2Read(SmLed_Ch, Led_4Zone_Addresstable[i].Address, 1, 0, 0, 0))
-		{
-			SET_MASK(LED_Address, Led_4Zone_Addresstable[i].ACK);
-			(Led_4Zone_Addresstable[i].Init)();
-			LED_Init = Init_Done;
-		}
-	}
-}
 
 /**
  * @brief Initializes the keyboard LED power and color settings.

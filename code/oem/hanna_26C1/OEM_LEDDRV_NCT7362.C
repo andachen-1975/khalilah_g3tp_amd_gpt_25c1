@@ -11,7 +11,7 @@
 #include "..\include.h"
 #include "oem_include.h"
 
-//#if (LIGHTING_CONTROL)
+
 #ifdef SUPPORT_LEDDRV_NCT7362
 
 /*
@@ -59,6 +59,29 @@ const UINT8 NCT_Led_4Zone_Controltable[] =
 #endif
 };
 
+/*
+ *
+ */
+UINT8 NCT7362_RGB_LedPatternWrite(void)
+{
+	int i = 0;
+
+	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
+	{
+		// all default. 21K
+		//SET PWM11 (FSCPxDUTY)
+		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
+		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
+
+		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
+		{
+			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
+		}
+	}
+
+	return TRUE;
+}
+
 /**
  * @brief Initializes the NCT7362 LED driver and configures GPIO polarity for LED control.
  *
@@ -81,9 +104,12 @@ void NCT7362_Led_Init(void)
 		return;
 	}
 
-	if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NCT7362Y_INIT)))
+	if (IS_MASK_CLEAR(u8BIOS_OPTION_MODE,thermal_factory_mode))
 	{
-		return;
+		if ((u8SKU_ID == OneZone_White) || (IS_MASK_SET(LED_Driver, NCT7362Y_INIT)))
+		{
+			return;
+		}
 	}
 
 	KbledRamDebug(0x10);
@@ -98,6 +124,43 @@ void NCT7362_Led_Init(void)
 	I2C_WR_BUFFER[0] = NCT7362_REG_GPIO1_DOUT_POL;
 	I2C_WR_BUFFER[1] = 0xFF;	// GPIO 0/1/2/3 = PWM
 	I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0);
+#if (HP_4ZONE_PWRON_ANIMATION)
+
+	if (IS_MASK_SET(u8LEDSpecialMode, LedPwrOn_Animation))
+	{
+		CLEAR_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		NCT7362_LedWmiMode4Pattern(0);
+		NCT7362_Led_On_Off();		/* set all channels on */
+		SET_MASK(u8LEDSpecialMode, LedPwrOn_Animation);
+		return;
+	}
+
+#endif
+
+	switch (u8ColorMode)
+	{
+	case Mode0:
+	case Mode1:
+	case Mode2:
+		if (u8KBLed_Status == KBBL_FULL)
+		{
+			NCT7362_LedWmiMode4Pattern(100);
+		}
+		else if (u8KBLed_Status == KBBL_HALF)
+		{
+			NCT7362_LedWmiMode4Pattern(50);
+		}
+		else
+		{
+			NCT7362_LedWmiMode4Pattern(0);
+		}
+
+		break;
+
+	default:
+		break;
+	}
+
 	NCT7362_Led_On_Off();
 	KbledRamDebug(0x11);
 }
@@ -300,7 +363,6 @@ void NCT7362_Led_On_Off(void)
  */
 void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 {
-	UINT8 i;
 #ifdef HP_4ZONE_COLOR_TUNING
 	UINT16 R, G, B;
 #endif
@@ -383,36 +445,24 @@ void NCT7362_LedWmiMode4Pattern(UINT8 percent)
 		{
 			KbledRamDebug(0x18);
 			KbledRamDebug(percent);
-			ColorZone[0] = (UINT16)((PatchColorZone[0]*percent)/100);
-			ColorZone[1] = (UINT16)((PatchColorZone[1]*percent)/100);
-			ColorZone[2] = (UINT16)((PatchColorZone[2]*percent)/100);
-			ColorZone[3] = (UINT16)((PatchColorZone[3]*percent)/100);
-			ColorZone[4] = (UINT16)((PatchColorZone[4]*percent)/100);
-			ColorZone[5] = (UINT16)((PatchColorZone[5]*percent)/100);
-			ColorZone[6] = (UINT16)((PatchColorZone[6]*percent)/100);
-			ColorZone[7] = (UINT16)((PatchColorZone[7]*percent)/100);
-			ColorZone[8] = (UINT16)((PatchColorZone[8]*percent)/100);
-			ColorZone[9] = (UINT16)((PatchColorZone[9]*percent)/100);
-			ColorZone[10]= (UINT16)((PatchColorZone[10]*percent)/100);
-			ColorZone[11]= (UINT16)((PatchColorZone[11]*percent)/100);
+			ColorZone[0] = (UINT8)((PatchColorZone[0]*percent)/100);
+			ColorZone[1] = (UINT8)((PatchColorZone[1]*percent)/100);
+			ColorZone[2] = (UINT8)((PatchColorZone[2]*percent)/100);
+			ColorZone[3] = (UINT8)((PatchColorZone[3]*percent)/100);
+			ColorZone[4] = (UINT8)((PatchColorZone[4]*percent)/100);
+			ColorZone[5] = (UINT8)((PatchColorZone[5]*percent)/100);
+			ColorZone[6] = (UINT8)((PatchColorZone[6]*percent)/100);
+			ColorZone[7] = (UINT8)((PatchColorZone[7]*percent)/100);
+			ColorZone[8] = (UINT8)((PatchColorZone[8]*percent)/100);
+			ColorZone[9] = (UINT8)((PatchColorZone[9]*percent)/100);
+			ColorZone[10]= (UINT8)((PatchColorZone[10]*percent)/100);
+			ColorZone[11]= (UINT8)((PatchColorZone[11]*percent)/100);
 		}
 
 		//=======================
 		//	 ZONE 1 ~ ZONE 4
 		//=======================
-		for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
-		{
-			// all default. 21K
-			//SET PWM11 (FSCPxDUTY)
-			I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-			I2C_WR_BUFFER[1] = ~(ColorZone[i]);
-
-			if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-			{
-				CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-			}
-		}
-
+		NCT7362_RGB_LedPatternWrite();
 #ifdef HP_4ZONE_COLOR_TUNING
 
 		if (IS_MASK_SET(u8IdTune4zStatus, ID_TUNE_4Z_EN))
@@ -459,15 +509,10 @@ void NCT7362_ClearAllLedBuffer(void)
 
 	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
 	{
-		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-		I2C_WR_BUFFER[1] = 0xFF;
-
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-		{
-			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-		}
+		ColorZone[i] = 0xFF;
 	}
 
+	NCT7362_RGB_LedPatternWrite();
 	KbledRamDebug(0x1B);
 }
 
@@ -535,8 +580,6 @@ void NCT7362_LedWmiModeReset(void)
  */
 void NCT7362_LedPwrOnAnimationColorSet(void)
 {
-	UINT8 i;
-
 	if (IS_MASK_CLEAR(LED_Address, NCT7362Y_Addr))
 	{
 		return;
@@ -554,17 +597,10 @@ void NCT7362_LedPwrOnAnimationColorSet(void)
 	ColorZone[9] = LEDSpecialBuf[3].Color[0];
 	ColorZone[10]= LEDSpecialBuf[3].Color[1];
 	ColorZone[11]= LEDSpecialBuf[3].Color[2];
-
-	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
-	{
-		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
-
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-		{
-			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-		}
-	}
+	//=======================
+	//	 ZONE 1 ~ ZONE 4
+	//=======================
+	NCT7362_RGB_LedPatternWrite();
 }
 #endif
 
@@ -587,8 +623,6 @@ void NCT7362_LedPwrOnAnimationColorSet(void)
  */
 void NCT7362_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
-	UINT8 i;
-
 	if (IS_MASK_CLEAR(LED_Address, NCT7362Y_Addr))
 	{
 		return;
@@ -616,21 +650,10 @@ void NCT7362_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 	ColorZone[9] = Red;
 	ColorZone[10]= Green;
 	ColorZone[11]= Blue;
-
 	//=======================
 	//	 ZONE 1 ~ ZONE 4
 	//=======================
-	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
-	{
-		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
-
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-		{
-			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-		}
-	}
-
+	NCT7362_RGB_LedPatternWrite();
 	KbledRamDebug(0x21);
 }
 
@@ -654,7 +677,6 @@ void NCT7362_Factory_4Zone_Lighting_Control(UINT8 Red, UINT8 Green, UINT8 Blue)
 void NCT7362_New_Factory_4Zone_Control(void)
 {
 	UINT8 Red, Green, Blue;
-	UINT8 i;
 
 	if (IS_MASK_CLEAR(LED_Address, NCT7362Y_Addr))
 	{
@@ -704,20 +726,10 @@ void NCT7362_New_Factory_4Zone_Control(void)
 	ColorZone[10] = Green;
 	ColorZone[11] = Blue;
 	KbledRamDebug(0x1F);
-
 	//=======================
 	//	 ZONE 1 ~ ZONE 4
 	//=======================
-	for (i = 0x00; i<(sizeof(NCT_Led_4Zone_Controltable)); i++)
-	{
-		I2C_WR_BUFFER[0] = NCT_Led_4Zone_Controltable[i];
-		I2C_WR_BUFFER[1] = ~(ColorZone[i]);
-
-		if (!I2CCompatibleWrite2Read(SmLed_Ch, NCT7362_SMB_ADDR, 2, &I2C_WR_BUFFER[0], 0, 0))
-		{
-			CLEAR_MASK(LED_Driver, NCT7362Y_INIT);
-		}
-	}
+	NCT7362_RGB_LedPatternWrite();
 }
 
 /**
@@ -965,5 +977,5 @@ void NCT7362_Test(void)
 //==============================================================================//
 
 #endif // #ifdef SUPPORT_LEDDRV_NCT7362
-//#endif // #if (LIGHTING_CONTROL)
+
 
