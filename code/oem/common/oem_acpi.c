@@ -3480,8 +3480,10 @@ void Hook_53_CPUId(void)
 	TDP_DefaultSetting();
 #endif
 #if (PLATFORM_ID==AMD_PLATFORM)
+#ifdef SUP_AMD_CPU_ID
 	AmdSetSystemPowerState(PState_WrECRAM_53H);
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
 #endif
 }
 
