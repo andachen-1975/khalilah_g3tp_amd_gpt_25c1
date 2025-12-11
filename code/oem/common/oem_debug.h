@@ -43,11 +43,18 @@ extern void Write_Message_Buffer(BYTE D_Index, BYTE D_Data);
 extern void ShutdownCauseFIFO(unsigned char ShutDnID);
 extern void WakeUpReasonFIFO(UINT8 WakeID);
 
+#if 0
+	extern void ExRamDebugLine();
+	extern void ExRamDebug(unsigned char dbgcode);
+	extern void ExRamDebugClear();
+	extern void ExRamDebug2(unsigned char dbgcode);
 
-extern void ExRamDebugLine();
-extern void ExRamDebug(unsigned char dbgcode);
-extern void ExRamDebugClear();
-extern void ExRamDebug2(unsigned char dbgcode);
+#else
+	#define ExRamDebug2(x)
+	#define ExRamDebugClear()
+	#define ExRamDebugLine()
+	#define ExRamDebug(x)
 
+#endif
 
 #endif /* OEM_Debug_H */
