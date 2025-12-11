@@ -747,6 +747,7 @@
 		#define Prj_Auxmux_Auto_Port1		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 		#define Prj_Auxmux_Auto_Port2		0x01		// 0:Auto Flip AUXMUX, 1:Bypass Signal
 	#endif
+	#define SUP_UCSI_CON_RESET_WA		TRUE
 	//#define RTK_VOLT_LIMIT
 #else
 	#define TYPEC_PD_POWER_LIMIT		FALSE		// True : support limit  PD port loading
