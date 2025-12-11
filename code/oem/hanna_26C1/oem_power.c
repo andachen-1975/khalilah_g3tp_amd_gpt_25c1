@@ -1898,12 +1898,7 @@ void OEM_SX_S0CommVar(void)
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
 #if (HP_4ZONE_ANIMATION_26C1)
-
-	if (LED_Run_Mode == _Def_Mode_None)
-	{
-		LED_Run_Mode = _Def_Mode_Init;
-	}
-
+	LED_Run_Mode = _Def_Mode_Init;
 #endif
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
@@ -2281,12 +2276,7 @@ void OEM_S0_SXCommVar(void)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
 #if (HP_4ZONE_ANIMATION_26C1)
-
-	if (LED_Run_Mode == _Def_Mode_None)
-	{
-		LED_Run_Mode = _Def_Mode_Init;
-	}
-
+	LED_Run_Mode = _Def_Mode_Init;
 #endif
 #endif
 #if (HP_BLT_SUPPORT)

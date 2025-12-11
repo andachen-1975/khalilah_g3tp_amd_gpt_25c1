@@ -18,97 +18,6 @@ const unsigned char *Led_Pntr ;
 
 #if (HP_4ZONE_ANIMATION_26C1)
 
-/**
- * @brief Initializes the keyboard LED driver on power-on.
- *
- * This function initializes the appropriate LED driver based on the LED_Address
- * configuration. It supports multiple LED driver types including TLC59116,
- * NXP9955B, and NCT7362Y. The function attempts initialization if the driver
- * hasn't been initialized yet, and sets the appropriate LED run mode upon
- * successful initialization.
- *
- * @note If initialization has already been completed (init flag is set),
- *       the function will skip re-initialization.
- *
- * @note Upon successful initialization, the LED run mode is set based on the
- *       SKU_ID: FourZone_RGB mode uses _Def_Mode_POST_4Zone_Kbd, otherwise
- *       _Def_Mode_BIOS_POST is used.
- *
- * @pre LED_Address must be set to one of the supported driver addresses
- * @pre Corresponding SUPPORT_LEDDRV_* macro must be defined for the target driver
- *
- * @post LED driver is initialized if not previously done
- * @post LED_Run_Mode is set according to SKU_ID if initialization succeeds
- *
- */
-void KBLed_PwrOn_Init(void)
-{
-	BYTE init_done = FALSE;
-
-	//#if (HP_4ZONE_DIAG_WAVE_TEST)
-	//	HPDiagKBLedTestMode();
-	//#endif
-	switch (LED_Address)
-	{
-	case TLC59116_Addr :
-#ifdef SUPPORT_LEDDRV_TLC59116
-		if (IS_MASK_CLEAR(LED_Driver, TLC59116_INIT))
-		{
-			TLC59116_Led_Init();	// initial fail retry 100ms
-		}
-		else
-		{
-			init_done = TRUE;
-		}
-
-#endif
-		break;
-
-	case NXP9955B_Addr :
-#ifdef SUPPORT_LEDDRV_NXP9955B
-		if (IS_MASK_CLEAR(LED_Driver, NXP9955B_INIT))
-		{
-			NXP9955B_Led_Init();	// initial fail retry 100ms
-		}
-		else
-		{
-			init_done = TRUE;
-		}
-
-#endif
-		break;
-
-	case NCT7362Y_Addr:
-#ifdef SUPPORT_LEDDRV_NCT7362
-		if (IS_MASK_CLEAR(LED_Driver, NCT7362Y_INIT))
-		{
-			NCT7362_Led_Init(); 	// initial fail retry 100ms
-		}
-		else
-		{
-			init_done = TRUE;
-		}
-
-#endif
-		break;
-	}
-
-	if (init_done==TRUE)
-	{
-		//change mode.
-		if (u8SKU_ID == FourZone_RGB)
-		{
-			LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;        // for 4 zone kbd
-		}
-		else
-		{
-			LED_Run_Mode = _Def_Mode_BIOS_POST;
-		}
-	}
-}
-
-
-
 #if 0
 1: Static
 2: Color Cycling
@@ -523,9 +432,6 @@ void Service_Led_Main_Func(void)    // 10ms
 		break;
 
 	case _Def_Mode_Init:                    // 9
-
-		//Init_TI59116();
-		//KBLed_PwrOn_Init();
 		if (LED_Init != Init_Done)
 		{
 			KB_BL_4ZoneAddrScanT50ms();

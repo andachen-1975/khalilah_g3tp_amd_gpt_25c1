@@ -71,7 +71,6 @@ void TLC59116_Led_Init(void)
 	}
 
 	LED_Driver = 0;
-	RamDebug(0x77);
 
 	if (bRWSMBus(SmLed_Ch, SMbusWB, TLC_SMB_ADDR, TLC59116_MODE1, &u8Temp, 0))
 	{
@@ -82,7 +81,6 @@ void TLC59116_Led_Init(void)
 	{
 		CLEAR_MASK(LED_Driver, TLC59116_INIT);
 		CLEAR_MASK(LED_Driver, TLC59116_STOP);
-		RamDebug(0x78);
 		return;
 	}
 
@@ -107,17 +105,14 @@ void TLC59116_Led_Init(void)
 		if (u8KBLed_Status == KBBL_FULL)
 		{
 			TLC59116_LedWmiMode4Pattern(100);
-			RamDebug(0x79);
 		}
 		else if (u8KBLed_Status == KBBL_HALF)
 		{
 			TLC59116_LedWmiMode4Pattern(50);
-			RamDebug(0x7A);
 		}
 		else
 		{
 			TLC59116_LedWmiMode4Pattern(0);
-			RamDebug(0x7B);
 		}
 
 		break;
@@ -127,7 +122,6 @@ void TLC59116_Led_Init(void)
 	}
 
 	TLC59116_Led_On_Off(0xFF, 0xFF, 0xFF, 0xFF);    /* set all channels on */
-	RamDebug(0x7C);
 }
 
 /**
