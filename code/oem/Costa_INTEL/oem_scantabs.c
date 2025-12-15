@@ -1709,7 +1709,7 @@ void HotKey_Fn_LSHIFT(UINT8 event)
 
 		ECQEvent(Q_FN_SHIFT, SCIMODE_NORMAL);
 
-		if (IS_MASK_SET(u8HP_WMI0,sys_screen_on))
+		if (!u8HOST_CS_FLAG)
 		{
 			FnLock_LED_Control();
 		}
