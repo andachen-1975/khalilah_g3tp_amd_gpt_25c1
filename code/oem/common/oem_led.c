@@ -613,7 +613,8 @@ void SetLedOverrideCtrl(void)
 		NUMLED_OFF();
 	}
 }
-#if (LIGHTING_CONTROL)
+
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 /**
  * @brief Controls the keyboard backlight (KB BL) in factory mode based on the provided index.
  *
@@ -1407,6 +1408,9 @@ void GetKBBL_SKU_ID(void)
 
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
+#if (HP_4ZONE_ANIMATION_26C1)
+	LED_Run_Mode = _Def_Mode_Init;
+#endif
 #endif
 }
 

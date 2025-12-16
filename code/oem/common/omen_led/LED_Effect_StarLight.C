@@ -401,6 +401,10 @@ void Star_Star(BYTE bZone, strStarVar *Star)
  */
 void Star_Init(void)                    // 7
 {
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_Starlight, OGH_09_0B_StarLight);
+	}
 	Init_StarLight_Pattern();               // initialize the OGH pattern
 	Setup_StarLight_Speed();                // setup by OGH/app
 	LED_Star.Color.bRed = 0;

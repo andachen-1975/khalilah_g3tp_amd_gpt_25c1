@@ -167,30 +167,54 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &SMB45P3USL, 	0xA5      	},		/* 421/9.2MHz = 45.76 us*/
 	{ &SMB45P3USH, 	0x01        },
 	{ &SMB4P7A4P0H, 0x00        },
-	{ &SCLKTS_A, 	0x02        },      /* 0x02 = 100KHz ; 0x03 = 400KHz */
-	{ &SCLKTS_B, 	0x02        },
-	{ &SCLKTS_C, 	0x02        },
-	{ &SCLKTS_D, 	0x02        },
-	{ &HOCTL2_A, 	HOCTL2_SMHEN       },
-	{ &HOCTL_A, 	0x03        },		/* INTREN + KILL */
-	{ &HOCTL_A, 	0x01        },		/* INTREN */
-	{ &HOSTA_A, 	0xFF        },		/* clear status of SMBUS# */
+#ifdef SMBUS1_SUPPORT
+	{ &HOCTL2_A,	HOCTL2_SMHEN	   },
+	{ &HOCTL_A, 	0x03		},		/* INTREN + KILL */
+	{ &HOCTL_A, 	0x01		},		/* INTREN */
+	{ &HOSTA_A, 	0xFF		},		/* clear status of SMBUS# */
+	{ &SCLKTS_A,	(0x02|0x08) },		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+#endif
 
-	{ &HOCTL2_B, 	HOCTL2_SMHEN       },
-	{ &HOCTL_B, 	0x03        },
-	{ &HOCTL_B, 	0x01        },
-	{ &HOSTA_B, 	0xFF        },
+#ifdef SMBUS2_SUPPORT
+	{ &HOCTL2_B,	HOCTL2_SMHEN},
+	{ &HOCTL_B, 	0x03		},
+	{ &HOCTL_B, 	0x01		},
+	{ &HOSTA_B, 	0xFF		},
+	{ &SCLKTS_B,	(0x02|0x08) },
+#endif
 
-	{ &HOCTL2_C, 	HOCTL2_SMHEN       },
-	{ &HOCTL_C, 	0x03        },
-	{ &HOCTL_C, 	0x01        },
-	{ &HOSTA_C, 	0xFF        },
+#ifdef SMBUS3_SUPPORT
+	{ &HOCTL2_C,	HOCTL2_SMHEN},
+	{ &HOCTL_C, 	0x03		},
+	{ &HOCTL_C, 	0x01		},
+	{ &HOSTA_C, 	0xFF		},
+	{ &SCLKTS_C,	(0x02|0x08) },
+#endif
 
-	{ &HOCTL2_D, 	HOCTL2_SMHEN       },
-	{ &HOCTL_D, 	0x03        },
-	{ &HOCTL_D, 	0x01        },
-	{ &HOSTA_D, 	0xFF        },
+#ifdef SMBUS4_SUPPORT
+	{ &HOCTL2_D,	HOCTL2_SMHEN},
+	{ &HOCTL_D, 	0x03		},
+	{ &HOCTL_D, 	0x01		},
+	{ &HOSTA_D, 	0xFF		},
+	{ &SCLKTS_D,	(0x02|0x08) },		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+#endif
 
+#ifdef SMBUS5_SUPPORT
+	{ &HOCTL2_E,	HOCTL2_SMHEN},
+	{ &HOCTL_E, 	0x03		},
+	{ &HOCTL_E, 	0x01		},
+	{ &HOSTA_E, 	0xFF		},
+	{ &SCLKTS_E,	(0x02|0x08) },
+	//{ &SCLKTS_E,	(0x03|0x08) },	//400khz for test.
+#endif
+
+#ifdef SMBUS6_SUPPORT
+	{ &HOCTL2_F,	HOCTL2_SMHEN},
+	{ &HOCTL_F, 	0x03		},
+	{ &HOCTL_F, 	0x01		},
+	{ &HOSTA_F, 	0xFF		},
+	{ &SCLKTS_F,	(0x02|0x08) },
+#endif
 };
 
 /**
@@ -481,7 +505,7 @@ void OemFWInitialize(void)
 		{
 			BRAM[HP_TWO_STEPS_RESET_TIMER_BRAM_ADDR] = BRAM_SET_SIGNATURE;
 #ifdef SUP_26C1_SHUTDOWN_MODE
-			GCR11 = 0x02;			// set WDT 1 reset counter 6s
+			GCR11 = SECOND_SEGMENT_RESET_WDT_TIME;			// set WDT 1 reset counter
 			SET_MASK(GCR9, BIT2);	// enable PWSW1EN2
 #endif
 		}
@@ -818,7 +842,7 @@ void InitOemVariable(void)
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 	KBLedPowerInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)

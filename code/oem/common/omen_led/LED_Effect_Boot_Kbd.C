@@ -7,11 +7,10 @@
  * please contact Quanta Computer Inc.
  */
 #include "..\include.h"
+#include "LED_BOOT_PATTERN.C"       // boot pattern
 
 #if (HP_4ZONE_ANIMATION_26C1)
-#define     Boot_Kbd_Round              xbBIOS_Direct            // 0x0147 
-
-#define     Boot_4ZoneKBD_LOOP_TIMES    3                       // 3 round
+#define	Boot_4ZoneKBD_LOOP_TIMES	3		/* 3 round */
 
 /**
  * @brief Initializes the keyboard LED animation for BIOS POST (Power-On Self-Test).
@@ -26,11 +25,10 @@
  * @param None
  * @return None
  */
-void BIOS_POST_Kbd_Init(void)       // 10ms     // 21
+void BIOS_POST_Kbd_Init(void)			/* 21: 10ms */
 {
-	xwBIOS_Step = 0;                                        // 4zone kbd animation step begin from 0
-	Boot_Kbd_Round = 0;                                     // need 3 loop , 1oop 4S, 3loop = 12S
-	// Led_Max_Brightness = 0xFF;                              // full brighenss
+	u16BIOS_POST_Step = 0;                                        // 4zone kbd animation step begin from 0
+	u8BIOS_POST_Round = 0;                             // need 3 loop , 1oop 4S, 3loop = 12S
 	LED_Mode_Flag = _Def_Mode_POST_4Zone_Kbd;               // to service 4zone boot animation
 }
 
@@ -53,80 +51,55 @@ void BIOS_POST_Kbd_Init(void)       // 10ms     // 21
  *
  * @return void
  */
-void BIOS_POST_Kbd_Service(void)    // 10ms     // 21
+void BIOS_POST_Kbd_Service(void)	/* 21: 10ms */
 {
-	BYTE *pSrc;
+	UINT8 *pSrc;
 
-	if (Led_Main_TimeBase % 4)	                    // only 40ms
+	if (Led_Main_TimeBase % 4)				/* Every 40ms (25fps) */
 	{
 		return;
 	}
 
 	Led_Main_TimeBase = 0;
 
-	// if(bBootDelay)        // boot delay time about LED_Command_ESPI*40ms.
-	// {
-	//     bBootDelay--;
-	//     return;
-	// }
 
-	if (xwBIOS_Step>=sizeof(Boot_Kbd_code)/sizeof(s4ZONE))
+	if (u16BIOS_POST_Step >= sizeof(Boot_Kbd_code)/sizeof(s4ZONE))
 	{
-		xwBIOS_Step = 0;                                    // re-run again
-		Boot_Kbd_Round++;                                   // loop counter incremnet by 1,
+		u16BIOS_POST_Step = 0;								/* re-run again */
+		u8BIOS_POST_Round++;								/* loop counter incremnet by 1 */
 
-		if (Boot_Kbd_Round >= Boot_4ZoneKBD_LOOP_TIMES)     // is it arrive 3 round ?
+		if (u8BIOS_POST_Round >= Boot_4ZoneKBD_LOOP_TIMES)	/* is it arrive 3 round ? */
 		{
-			Boot_Kbd_Round = 0;
-			LED_Mode_Flag = 0;                              // clear animation behave
-#if first_start_up
+			u8BIOS_POST_Round = 0;
+			LED_Mode_Flag = 0;								/* clear animation behave */
 
-			if (FgEC_FirstSU)                           // EC power lost then first poewr on to turn off the LED when boot animation finish
+			if (Previous_LED_Run_Mode == _Def_Mode_None)
 			{
-				//                LED_Run_Mode = _Def_Mode_Dark;
-				LED_Run_Mode = _Def_Mode_White;
-				FgEC_FirstSU = 0;
-
-				if (IS_MASK_SET(KBC_FLAG03, bOobeSetted))
-				{
-					b14FourZoneOobeRebootOff = 1; // disabled 4zone backlit after reboot boot animation
-					b15FourZoneOobeOffIgnore = 1; // ignored ogh off command during oobe
-				}
+				LED_Run_Mode = _Def_Mode6_Static;
 			}
 			else
 			{
-				LED_Run_Mode = _Def_Mode6_Static;                 // default white light change to 4 color set for every zone.
-
-				if (b14FourZoneOobeRebootOff == 1)
-				{
-					b14FourZoneOobeRebootOff = 0;
-					CLEAR_MASK(GamingCtrlFlag0, Keyboard_Backlight_ON); // 4zone keyboard and lightbar off
-					//KBBL_LEVEL_SET = vbacklit2C18_0p;  // forced keyboard & lightbar off
-				}
+				LED_Run_Mode = Previous_LED_Run_Mode;
 			}
 
-#else
-			LED_Run_Mode = _Def_Mode6_Static;                 // default white light change to 4 color set for every zone.
-#endif
 			return;
 		}
 	}
 
-	pSrc = (BYTE*)&Boot_Kbd_code[xwBIOS_Step++];
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][0]] = *pSrc++; // Z1 - R
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][1]] = *pSrc++; // Z1 - G
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][2]] = *pSrc++; // Z1 - B
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][0]] = *pSrc++; // Z2 - R
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][1]] = *pSrc++; // Z2 - G
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][2]] = *pSrc++; // Z2 - B
-	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][0]] = *pSrc++; // Z3 - R
-	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][1]] = *pSrc++; // Z3 - G
-	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][2]] = *pSrc++; // Z3 - B
-	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][0]] = *pSrc++; // Z4 - R
-	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][1]] = *pSrc++; // Z4 - G
-	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][2]] = *pSrc;   // Z4 - B
-	PreLaunchLedDriver();               // Load Driver IC Data here.
+	pSrc = (UINT8*)&Boot_Kbd_code[u16BIOS_POST_Step++];
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][0]] = *pSrc++;	/* Zone 1 - R */
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][1]] = *pSrc++;	/* Zone 1 - G */
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][2]] = *pSrc++;	/* Zone 1 - B */
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][0]] = *pSrc++;	/* Zone 2 - R */
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][1]] = *pSrc++;	/* Zone 2 - G */
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][2]] = *pSrc++;	/* Zone 2 - B */
+	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][0]] = *pSrc++;	/* Zone 3 - R */
+	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][1]] = *pSrc++;	/* Zone 3 - G */
+	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][2]] = *pSrc++;	/* Zone 4 - B */
+	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][0]] = *pSrc++;	/* Zone 4 - R */
+	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][1]] = *pSrc++;	/* Zone 4 - G */
+	SMB_LedD_WrDATA[LED_Array_Table[3+LedIcType][2]] = *pSrc;	/* Zone 4 - B */
+	PreLaunchLedDriver();		/* Load Driver IC Data here. */
 }
 
-#undef     Boot_Kbd_Round               // xbBIOS_Direct            // 0x0147     
 #endif

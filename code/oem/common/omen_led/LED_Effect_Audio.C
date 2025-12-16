@@ -139,6 +139,10 @@ void Init_Audio_Pattern(void)
  */
 void Audio_Init()
 {
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_AudioPulse, OGH_09_0B_Audio);
+	}
 	Init_Audio_Pattern();
 	LED_Audio.Speed = 20;           // as 20*10m = 200ms
 	Audio_step = 0;                 // start step 0
@@ -196,12 +200,12 @@ void Audio_Service()
 	Audio_Treble.bRed = Treble_Intensity.bRed * AudioTreble09_0B / 100;
 	Audio_Treble.bGreen = Treble_Intensity.bGreen * AudioTreble09_0B / 100;
 	Audio_Treble.bBlue = Treble_Intensity.bBlue * AudioTreble09_0B / 100;
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][0]] = Audio_Treble.bRed;     // Z1-R
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][1]] = Audio_Treble.bGreen;   // Z1-G
-	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][2]] = Audio_Treble.bBlue;    // Z1-B
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][0]] = Audio_Base.bRed;       // Z2-R
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][1]] = Audio_Base.bGreen;     // Z2-G
-	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][2]] = Audio_Base.bBlue;      // Z2-B
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][0]] = Audio_Base.bRed;       // Z1-R
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][1]] = Audio_Base.bGreen;     // Z1-G
+	SMB_LedD_WrDATA[LED_Array_Table[0+LedIcType][2]] = Audio_Base.bBlue;      // Z1-B
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][0]] = Audio_Treble.bRed;     // Z2-R
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][1]] = Audio_Treble.bGreen;   // Z2-G
+	SMB_LedD_WrDATA[LED_Array_Table[1+LedIcType][2]] = Audio_Treble.bBlue;    // Z2-B
 	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][0]] = Audio_Base.bRed;       // Z3-R
 	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][1]] = Audio_Base.bGreen;     // Z3-G
 	SMB_LedD_WrDATA[LED_Array_Table[2+LedIcType][2]] = Audio_Base.bBlue;      // Z3-B

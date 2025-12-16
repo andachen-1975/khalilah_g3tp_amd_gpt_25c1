@@ -116,6 +116,7 @@
 #define Q_AMPL_SPL					0x98		/* Notift APU MPL(SPL) update and define by thermal table */
 #define Q_HD_SPIN_DN                0x99        // HDD spin down
 #define Q_OCPOTP_OCCUR				0x9A		// OCP or OTP occur notify BIOS read EC ram 0xB4
+#define Q_HP_OGH_NEXT_KBAM			0x9D		/* HP OGH next keyboard backlight animation mode */
 #define Q_OMCC_TIMEOUT              0x9E        // OMCC(OGH) timeout and notify BIOS restore to default mode setting.(GPU cTGP/DB2.0/TPP/STT)
 
 

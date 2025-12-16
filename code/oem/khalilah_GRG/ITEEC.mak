@@ -137,7 +137,6 @@ OEMFiles=\
 	$(OBJ_PATH)/oem_pd_rtk.o\
 	$(OBJ_PATH)/oem_pd_hal.o\
 	$(OBJ_PATH)/LED_Effect_Audio.o\
-	$(OBJ_PATH)/LED_Effect_Boot.o\
 	$(OBJ_PATH)/LED_Effect_Boot_Kbd.o\
 	$(OBJ_PATH)/LED_Effect_Breathing.o\
 	$(OBJ_PATH)/LED_Effect_ColorCycle.o\

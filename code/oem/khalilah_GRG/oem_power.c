@@ -1931,11 +1931,6 @@ void OEM_SX_S0CommVar(void)
 	u8KBLed_Timer = 0;
 	CLEAR_MASK(u8KBLed_Event,KB_BL_OFF_BY_Timeout);
 	CLEAR_MASK(u8KBLed_Event,TP_work_onoff);	// clear kacklit timeout counter!!
-#if (HP_4ZONE_ANIMATION_26C1)
-	LED_Init = 0;						/* Start LED Driver IC initial process */
-	LED_Driver = 0;
-	LED_Run_Mode = _Def_Mode_Init;
-#endif
 #if (IO8013_SUPPORT)
 	IO_MCU_RST_OFF();
 #endif
@@ -4336,6 +4331,28 @@ void Hook_LPCRST(void)
 				//u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES+1;
 				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 			}
+		}
+	}
+
+#endif
+#if (HP_4ZONE_ANIMATION_26C1)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		if (LED_Run_Mode == 0xFF)
+		{
+			if (LED_Mode_Flag != _Def_Mode_POST_4Zone_Kbd)
+			{
+				LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;	/* Set power on animation */
+			}
+			else
+			{
+				u8BIOS_POST_Round = 0;		/* Clear round count */
+			}
+		}
+		else
+		{
+			LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;		/* Set power on animation */
 		}
 	}
 

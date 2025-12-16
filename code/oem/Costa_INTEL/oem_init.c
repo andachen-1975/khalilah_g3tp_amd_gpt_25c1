@@ -808,7 +808,7 @@ void InitOemVariable(void)
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 	KBLedPowerInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)

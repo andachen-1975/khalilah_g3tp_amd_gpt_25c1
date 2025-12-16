@@ -357,115 +357,6 @@ BYTE ProcessBreathingStep(void)
 }
 
 /**
- * @brief Monitors and synchronizes breath mode lighting effects between per-key and light bar.
- *
- * This function checks if the current lighting effect is per-key breathing mode and validates
- * whether the per-key configuration matches with the light bar configuration. It compares
- * theme types and speed settings between per-key and light bar (UnSyncSpeed) to determine
- * synchronization status.
- *
- * @details The function performs the following checks:
- * - Verifies if OGH_LightingEffect is set to Perkey_Breathing
- * - Based on OGH_ShowMode (theme), validates matching conditions:
- *   - Perkey_Theme_Voicano: Checks IsThemeVolcano(LED_Breath) and speed match
- *   - Perkey_Theme_Jungle: Checks IsThemeForest(LED_Breath) and speed match
- *   - Perkey_Theme_Ocean: Checks IsThemeOcean(LED_Breath) and speed match
- * - Sets b9UnSyncMatch to TRUE when theme and speed configurations match
- *
- * @note Custom single/multi color modes and galaxy theme currently have no validation logic
- * @note b9UnSyncMatch is initialized to FALSE at function start
- *
- * @pre OGH_LightingEffect, OGH_ShowMode, OGH_Speed, and UnSyncSpeed must be initialized
- * @post b9UnSyncMatch flag is updated based on configuration matching status
- *
- * @global b9UnSyncMatch Flag indicating synchronization match status
- * @global OGH_LightingEffect Current lighting effect mode
- * @global OGH_ShowMode Current theme/show mode
- * @global OGH_Speed Per-key speed setting
- * @global UnSyncSpeed Light bar speed setting
- */
-void BreathModeMonitorWithPerkey(void)
-{
-	b9UnSyncMatch = FALSE;
-
-	// step 1: effect mode check
-	if (OGH_LightingEffect == Perkey_Breathing)  // perkey animation mode
-	{
-		// step 2: theme check and speed check
-		switch (OGH_ShowMode)               // perkey theme mode
-		{
-		case Perkey_Custom_Single:  // 0: custom single color
-			break;
-
-		case Perkey_Custom_Mutil:   // 1: custom mutil color
-			break;
-
-		case Perkey_Theme_Voicano:  // 2: theme Volcano
-			if (IsThemeVolcano(LED_Breath) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Jungle:   // 3: theme jungle
-			if (IsThemeForest(LED_Breath) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Ocean:    // 4: theme ocean
-			if (IsThemeOcean(LED_Breath) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Galaxxy:  // 5: theme galaxy
-			break;
-		}
-	}
-}
-
-/**
- * @brief Handles unsynchronized breathing LED effect execution on line 7.
- *
- * This function monitors and synchronizes the breathing effect between per-key
- * and light bar modes. When modes match, it runs the effect in line 7 with
- * synchronized speed. When modes don't match after previously matching, it
- * restores the original configuration and resets the breathing effect.
- *
- * @return TRUE if running in line 7 control mode (synchronized per-key mode)
- * @return FALSE if running in EC control mode (normal mode)
- *
- * @note Sets Led_Sync_Speed to 2 (20ms) when running synchronized mode
- * @note Updates b10UnSyncMatchRun flag to track synchronized running state
- * @note Restores UnSyncSpeed and reinitializes breathing effect when exiting sync mode
- */
-BYTE UnSyncBreahRunInLine7(void)
-{
-	BreathModeMonitorWithPerkey();      // compare Perkey and LBar mode state
-
-	if (b9UnSyncMatch)                  // at unsync mode equal perkey mode?
-	{
-		b10UnSyncMatchRun = 1;           // unsync running line 7
-		Led_Sync_Speed = 2;             // line 7 speed as 2*10ms = 20ms
-		WithPerkeySync_Service();       // display line 7
-		return TRUE;                    // runing line 7 control mode
-	}
-	else if (b10UnSyncMatchRun)
-	{
-		LED_Breath.Speed = UnSyncSpeed; // recovery the OGH config
-		Breathing_1_Init();             // reset breathing effect
-	}
-
-	return FALSE;                       // running EC control mode
-}       // UnSyncBreahRunInLine7()
-
-/**
  * @brief Initializes the Breathing LED effect (Mode 1).
  *
  * This function sets up all necessary parameters and state variables for the breathing
@@ -489,9 +380,11 @@ BYTE UnSyncBreahRunInLine7(void)
  */
 void Breathing_1_Init(void)             // 10ms / 1
 {
-	//b10UnSyncMatchRun = 0;               // unsync running EC strategy
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_Breathing, OGH_09_0B_Breathing);
+	}
 	UnSyncSpeed = LED_Breath.Speed;			/* to record OGH orignal speed */
-	//BreathModeMonitorWithPerkey();      //
 	Setup_Breathing_Speed();				/* Set Breathing Speed */
 	LED_Breath.Stage = 0;					/* First color */
 	LED_Breath.ColSel = 1;					/* gradually brighten */

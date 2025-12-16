@@ -1144,7 +1144,7 @@ void ACPI_Cmd_5B_OOBE(void)
 	 */
 	SET_MASK(u8SYSTEM_FLAG1, oobe_kbled_status);
 	SET_MASK(u8SYS_MODEL, oobe_status);;
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 
 	/* For OGH get KB brightness status */
 	if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))

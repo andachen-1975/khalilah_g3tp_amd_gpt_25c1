@@ -95,6 +95,20 @@ typedef struct _OGH_Static_18_Color
 	sLED_ZONE IEC_4Z;
 } OGH_Static_18_Color;
 
+typedef struct _LED_TEMPLATE
+{
+	UINT8		AnimationCfg;   //
+	UINT8		Brightness;     //
+	UINT8		ColorCount;     //
+	sLED_ZONE   Color[];        //
+} sLED_Template;
+
+typedef struct _EFFECT_MODE
+{
+	UINT8	Next_Mode_EC;
+	UINT8	Next_Mode_OGH;
+} sEFFECT_MODE;
+
 /*-----------------------------------------------------------------------------
  * Extern Resources
  *---------------------------------------------------------------------------*/

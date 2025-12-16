@@ -4346,6 +4346,28 @@ void Hook_LPCRST(void)
 	}
 
 #endif
+#if (HP_4ZONE_ANIMATION_26C1)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		if (LED_Run_Mode == 0xFF)
+		{
+			if (LED_Mode_Flag != _Def_Mode_POST_4Zone_Kbd)
+			{
+				LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;	/* Set power on animation */
+			}
+			else
+			{
+				u8BIOS_POST_Round = 0;		/* Clear round count */
+			}
+		}
+		else
+		{
+			LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;		/* Set power on animation */
+		}
+	}
+
+#endif
 	u8FourZoneKBBLMode1 = ((Backlight_Green << 4) | (Backlight_Red)); 	// Default Zone1 = Red, Zone2 = Green
 	u8FourZoneKBBLMode2 = ((Backlight_White << 4) | (Backlight_Blue));	// Default Zone3 = Blue, Zone4 = White
 	u8FourZoneKBBLTestMode = 0;

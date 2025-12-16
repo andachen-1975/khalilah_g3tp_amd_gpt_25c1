@@ -30,8 +30,6 @@
 
 //*****************************************************************************
 #define perkey_sync			0
-#define first_start_up		0
-#define custom_source		0
 #if 0	//TI59116_Support
 	#define SMbusChA    		0x00    // SMbus channel A index
 	#define SMbusChB    		0x01    // SMbus channel B index
@@ -145,6 +143,23 @@
 #define _InitLenght                 0x1B            //Auto-Increment + reg0 ~reg0x17
 #define _InitRegSize                ((sizeof(InitLedTable)/sizeof(wInitLedDriverStruct)) + 1)   //
 
+#define TLC_Zone1_R00				LEDPWM0
+#define TLC_Zone1_G01				LEDPWM1
+#define TLC_Zone1_B02				LEDPWM2
+
+#define TLC_Zone2_R03				LEDPWM3
+#define TLC_Zone2_G04				LEDPWM4
+#define TLC_Zone2_B05				LEDPWM5
+
+#define TLC_Zone3_R06				LEDPWM6
+#define TLC_Zone3_G07				LEDPWM7
+#define TLC_Zone3_B08				LEDPWM8
+
+#define TLC_Zone4_R09				LEDPWM9
+#define TLC_Zone4_G10				LEDPWM10
+#define TLC_Zone4_B11				LEDPWM11
+
+
 #define Zone4_B02                   LEDPWM2
 #define Zone4_G01                   LEDPWM1
 #define Zone4_R00                   LEDPWM0
@@ -161,6 +176,23 @@
 #define Zone1_G10                   LEDPWM10
 #define Zone1_R09                   LEDPWM9
 
+
+#define NCT_Zone1_R00				0x00
+#define NCT_Zone1_G01				0x01
+#define NCT_Zone1_B02				0x02
+
+#define NCT_Zone2_R03				0x03
+#define NCT_Zone2_G04				0x04
+#define NCT_Zone2_B05				0x05
+
+#define NCT_Zone3_R06				0x06
+#define NCT_Zone3_G07				0x07
+#define NCT_Zone3_B08				0x08
+
+#define NCT_Zone4_R09				0x09
+#define NCT_Zone4_G10				0x0A
+#define NCT_Zone4_B11				0x0B
+
 //==============================================================================
 //#define _ALL_LEDs	5
 //#define _TotalPWM	15
@@ -176,70 +208,79 @@
 #define I2C_Compatible_Write_FIFO_Done	0x03
 
 #if 1
-	/* Keyboard default color */
-	#define KB_Default_Red_Color	0
-	#define KB_Default_Green_Color	155		//0x9B
-	#define KB_Default_Blue_Color	240		//0xF0
+/* Keyboard default color */
+#define KB_Default_Red_Color	0
+#define KB_Default_Green_Color	155		//0x9B
+#define KB_Default_Blue_Color	240		//0xF0
 
-	#define KBL_Default_Red_Color	245	                // 4 zone KBD left block
-	#define KBL_Default_Green_Color	35		//0x9B
-	#define KBL_Default_Blue_Color	35		//0xF0
-	#define KBM_Default_Red_Color	245	                // 4 zone KBD middle block
-	#define KBM_Default_Green_Color	85		//0x9B
-	#define KBM_Default_Blue_Color	35		//0xF0
-	#define KBR_Default_Red_Color	245	                // 4 zone KBD right block
-	#define KBR_Default_Green_Color	122		//0x9B
-	#define KBR_Default_Blue_Color	35		//0xF0
-	#define KBW_Default_Red_Color	245	                // 4 zone KBD ASWD block
-	#define KBW_Default_Green_Color	35		//0x9B
-	#define KBW_Default_Blue_Color	122		//0xF0
+#define KBL_Default_Red_Color	245	                // 4 zone KBD left block
+#define KBL_Default_Green_Color	35		//0x9B
+#define KBL_Default_Blue_Color	35		//0xF0
+#define KBM_Default_Red_Color	245	                // 4 zone KBD middle block
+#define KBM_Default_Green_Color	85		//0x9B
+#define KBM_Default_Blue_Color	35		//0xF0
+#define KBR_Default_Red_Color	245	                // 4 zone KBD right block
+#define KBR_Default_Green_Color	122		//0x9B
+#define KBR_Default_Blue_Color	35		//0xF0
+#define KBW_Default_Red_Color	245	                // 4 zone KBD ASWD block
+#define KBW_Default_Green_Color	35		//0x9B
+#define KBW_Default_Blue_Color	122		//0xF0
 
-	/* Keyboard Back Light Auto off function. */
-	#define	KB_BL_AUTO_OFF
+/* Keyboard Back Light Auto off function. */
+#define	KB_BL_AUTO_OFF
 
-	#ifdef KB_BL_AUTO_OFF
-		#define KB_BL_TURN_ON			0x01
-		#define KB_BL_TURN_OFF			0x02
-		#define Delay_30s				60		// 500ms x 60 = 30 sec
-	#endif
-
-	//-----------------------------------------------------------------------------
-	// OMem Theme
-	//-----------------------------------------------------------------------------
-	#define Theme_Volcano       2           //
-	#define Theme_Forest        3
-	#define Theme_Ocean         4
-	#define Theme_Starry        5
-	#define Color_Custom1       6
-	#define Color_Custom2       7
-	#define Color_Custom3       8
-	#define Color_Custom4       9
-	#define Custom_Advance      55
-	#define Custom_Theme        66
-
-	#define IsThemeVolcano(effectType)      ( effectType.Theme == Theme_Volcano )
-	#define IsThemeForest(effectType)       ( effectType.Theme == Theme_Forest )
-	#define IsThemeOcean(effectType)        ( effectType.Theme == Theme_Ocean )
-	#define IsThemeStarry(effectType)       ( effectType.Theme == Theme_Starry )
-
-	#define IsColorCustom1(effectType)      ( effectType.Theme == Color_Custom1 )
-	#define IsColorCustom2(effectType)      ( effectType.Theme == Color_Custom2 )
-	#define IsColorCustom3(effectType)      ( effectType.Theme == Color_Custom3 )
-	#define IsColorCustom4(effectType)      ( effectType.Theme == Color_Custom4 )
-	#define IsCustomTheme(effectType)       ( effectType.Theme == Custom_Theme )
-	#define IsCustomAdvance(effectType)     ( (effectType.Theme == Custom_Advance) || IsCustomTheme(effectType) )
-	#define IsColorCustom(x)    (IsColorCustom1(x)||IsColorCustom2(x)||IsColorCustom3(x)||IsColorCustom4(x)||IsCustomAdvance(x)||IsCustomTheme(x))
-
-	#define IsWmiZoneXsetZero(color)        ( color.bRed == 0 && color.bGreen == 0 && color.bBlue == 0 )
-
-	#define OGH_Speed_Slow      0
-	#define OGH_Speed_Medium    1
-	#define OGH_Speed_Fast      2
-
-	#define _R                  0
-	#define _G                  1
-	#define _B                  2
+#ifdef KB_BL_AUTO_OFF
+	#define KB_BL_TURN_ON			0x01
+	#define KB_BL_TURN_OFF			0x02
+	#define Delay_30s				60		// 500ms x 60 = 30 sec
 #endif
+
+//-----------------------------------------------------------------------------
+// OMem Theme
+//-----------------------------------------------------------------------------
+#define Theme_Volcano       2           //
+#define Theme_Forest        3
+#define Theme_Ocean         4
+#define Theme_Starry        5
+#define Color_Custom1       6
+#define Color_Custom2       7
+#define Color_Custom3       8
+#define Color_Custom4       9
+#define Custom_Advance      55
+#define Custom_Theme        66
+
+#define IsThemeVolcano(effectType)      ( effectType.Theme == Theme_Volcano )
+#define IsThemeForest(effectType)       ( effectType.Theme == Theme_Forest )
+#define IsThemeOcean(effectType)        ( effectType.Theme == Theme_Ocean )
+#define IsThemeStarry(effectType)       ( effectType.Theme == Theme_Starry )
+
+#define IsColorCustom1(effectType)      ( effectType.Theme == Color_Custom1 )
+#define IsColorCustom2(effectType)      ( effectType.Theme == Color_Custom2 )
+#define IsColorCustom3(effectType)      ( effectType.Theme == Color_Custom3 )
+#define IsColorCustom4(effectType)      ( effectType.Theme == Color_Custom4 )
+#define IsCustomTheme(effectType)       ( effectType.Theme == Custom_Theme )
+#define IsCustomAdvance(effectType)     ((effectType.Theme == Custom_Advance) || IsCustomTheme(effectType))
+#define IsColorCustom(x)    			(IsColorCustom1(x)\
+											|| IsColorCustom2(x)\
+											|| IsColorCustom3(x)\
+											|| IsColorCustom4(x)\
+											|| IsCustomAdvance(x)\
+											|| IsCustomTheme(x))
+
+#define IsWmiZoneXsetZero(color)        ( color.bRed == 0 && color.bGreen == 0 && color.bBlue == 0 )
+
+#define OGH_Speed_Slow      0
+#define OGH_Speed_Medium    1
+#define OGH_Speed_Fast      2
+
+#define _R                  0
+#define _G                  1
+#define _B                  2
+#endif
+extern void SetupOGH_CustomColor(void);
+extern void Set_LightBar_Animation_200009_0B(void);
+extern BYTE IsOGH_BehaviorChange(void);
+
 
 #if 0
 //-----------------------------------------------------------------------------
@@ -318,8 +359,7 @@ enum _LED_Mode_
 extern const BYTE omen_color_code[3][3][3];
 extern const BYTE omem_custom[4][3];
 extern const BYTE Dojo_Color_code[3][3][3];
-extern const BYTE LED_Array_Table[8][3];
-//extern const s4ZONE PostBootPattern[248];
+extern const BYTE LED_Array_Table[12][3];
 extern const s4ZONE Boot_Kbd_code[100];
 extern const OGH_Static_18_Color Static_18_Color[18];
 
@@ -330,8 +370,7 @@ extern BYTE R_Color;
 extern BYTE Sel_i;
 extern BYTE Sel_test;
 
-extern void Keyboard_chg_effects(void);
-extern void BreathModeMonitorWithPerkey(void);
+extern void Keyboard_Effects_Change(void);
 extern void PreLaunchLedDriver(void);
 extern void ColorSerial_Selection(BYTE PerkeyColor_Sel);
 extern void Breathing_1_Init(void);
@@ -373,7 +412,10 @@ extern void Ripple_Service();
 extern void Raining_Service();
 extern void WarmUp_Service();
 extern void LightingStaticWhite_Service();
-extern void Service_Led_Main_Func(void);
+extern void Service_Led_Main_Func(void)  ;
+extern void GamingMain();
+extern void OGH_LedSetting_LoadDefault();
+extern void OGH_LedSetting_Recovery(sLED_Template * SettingSrc, UINT8 EffectMode);
 #endif
 
 

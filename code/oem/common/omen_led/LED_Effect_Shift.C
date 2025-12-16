@@ -382,19 +382,7 @@ BYTE GetSwipePattern(BYTE bZone)
 
 	case _Shift_FadeIn:
 	case _Shift_FadeOut:
-#if perkey_sync
-		if (RGB_KB_DET_ID == KBD_IS_4Zone)
-		{
-			return Shift_FadePattern4Zone[LED_Shift.Step][bZone];    // 4zone keyboard
-		}
-		else
-		{
-			return Shift_FadePattern[LED_Shift.Step][bZone];    // lightbar
-		}
-
-#else
 		return Shift_FadePattern4Zone[LED_Shift.Step][bZone];    // 4zone keyboard
-#endif
 
 	case _Shift_Up:
 		break;
@@ -413,145 +401,6 @@ BYTE GetSwipePattern(BYTE bZone)
 	}
 
 	return 0;
-}
-
-/**
- * @brief Monitors and validates synchronization conditions between per-key swipe mode and light bar
- *
- * This function determines whether the per-key lighting effect should be synchronized with
- * the light bar by checking multiple conditions in sequence:
- *
- * 1. Verifies the lighting effect is set to per-key swipe mode
- * 2. Checks if the speed matches the unsynchronized speed setting
- * 3. Validates that the direction (left-to-right or right-to-left) matches between
- *    per-key mode and LED shift direction
- * 4. Ensures the two pattern colors (Color_1 and Color_2) are different to allow synchronization
- *
- * The function sets the global flag b9UnSyncMatch to TRUE if all conditions are met,
- * indicating that the per-key effect should sync with the light bar. The flag is set to
- * FALSE if any condition fails or if both colors are identical.
- *
- * @note Modifies global variable b9UnSyncMatch
- * @note Depends on global variables: OGH_LightingEffect, OGH_Speed, OGH_Direction,
- *       OGH_Color_1, OGH_Color_2, LED_Shift.Direct
- */
-void SwipeModeMonitorWithPerkey(void)
-{
-	b9UnSyncMatch = FALSE;
-
-	// step 1: effect mode check
-	if (OGH_LightingEffect == Perkey_Swipe)  // perkey animation mode
-	{
-		// step 2: Speed check
-		if (OGH_Speed == UnSyncSpeed)           // perkey speed compare with LBar speed
-		{
-			// step 3: direction check
-			switch (OGH_Direction)              // prekey direction mode
-			{
-			case Perkey_Direct_Right:           // about 3, Left to right
-				if (LED_Shift.Direct == _Shift_To_Right)     // 1
-				{
-					b9UnSyncMatch = TRUE;
-				}
-
-				break;
-
-			case Perkey_Direct_Left:            // about 2, right to left
-				if (LED_Shift.Direct == _Shift_To_Left)      // 2
-				{
-					b9UnSyncMatch = TRUE;
-				}
-
-				break;
-
-			default:
-				break;
-			}
-
-			// Step 4: check two pattern color is the same or not
-			if (b9UnSyncMatch)  // all config is the same to check perkey backgorund and foreground RGB
-			{
-				if (OGH_Color_1[0] == OGH_Color_2[0] &&     // check Perkey color1 and color2 of red
-						OGH_Color_1[1] == OGH_Color_2[1] &&     // check Perkey color1 and color2 of Green
-						OGH_Color_1[2] == OGH_Color_2[2])       // check Perkey color1 and color2 of Blue
-				{
-					b9UnSyncMatch = FALSE;                  // both color are the same, don't sync
-				}
-			}
-		}
-	}
-}
-
-/**
- * @brief Executes unsynchronized swipe animation for line 7 LEDs.
- *
- * This function handles the unsynchronized swipe effect for a specific line (line 7) of LEDs.
- * It monitors the per-key mode state and updates LED colors based on the swipe animation pattern.
- *
- * @return TRUE if the function is handling the animation in unsync mode (line 7 control),
- *         FALSE if control should fall back to EC control mode.
- *
- * @details The function performs the following operations:
- *          - Monitors per-key and light bar mode synchronization state
- *          - Updates LED colors at 40ms intervals (every 4th time base tick)
- *          - Compares current per-key colors against OGH_Color_1 to determine
- *            whether to apply foreground (LED_Shift.Color) or background (SwipeBackGround) colors
- *          - Writes color data to LED driver IC data buffer
- *          - If unsync mode ends, recovers speed settings and reinitializes shift mode
- *
- * @note This function relies on global state variables:
- *       - b9UnSyncMatch: Indicates if unsync mode matches per-key mode
- *       - b10UnSyncMatchRun: Indicates if unsync is currently running for line 7
- *       - Led_Main_TimeBase: Timer for animation updates
- */
-BYTE UnSyncSwipeRunInLine7(void)
-{
-	BYTE i;
-	SwipeModeMonitorWithPerkey();       // compare Perkey and LBar mode state
-
-	if (b9UnSyncMatch)                  // at unsync mode equal perkey mode?
-	{
-		b10UnSyncMatchRun = 1;           // unsync running line 7
-
-		if (Led_Main_TimeBase % 4)
-		{
-			return TRUE;    // 40ms update once,other time return.
-		}
-
-#if perkey_sync
-		Perkey_GetVirtualKey7Row();
-#endif
-
-		for (i=0; i<4; i++)
-		{
-			if (OGH_Color_1[0] == LedZone[i].bRed   &&      // check Perkey color1 of red
-					OGH_Color_1[1] == LedZone[i].bGreen &&      // check Perkey color1 of Green
-					OGH_Color_1[2] == LedZone[i].bBlue)        // check Perkey color1 of Blue
-			{
-				// color 1, background
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][0]] = LED_Shift.Color.bRed; //R
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][1]] = LED_Shift.Color.bGreen; //G
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][2]] = LED_Shift.Color.bBlue; //B
-			}
-			else
-			{
-				// color 2, foreground
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][0]] = SwipeBackGround.bRed;
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][1]] = SwipeBackGround.bGreen;
-				SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][2]] = SwipeBackGround.bBlue;
-			}
-		}
-
-		PreLaunchLedDriver();               // Load Driver IC Data here.
-		return TRUE;                    // runing line 7 control mode
-	}
-	else if (b10UnSyncMatchRun)
-	{
-		LED_Shift.Speed = UnSyncSpeed;  // recovery the OGH speed config
-		Shift_4_Init(_Shift_Shift);     // unsync running EC strategy
-	}
-
-	return FALSE;                       // running EC control mode
 }
 
 /**
@@ -582,9 +431,11 @@ BYTE UnSyncSwipeRunInLine7(void)
  */
 void Shift_4_Init(BYTE Pattern_No)      // 10ms / 4
 {
-	b10UnSyncMatchRun = 0;                   // unsync running EC strategy
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_Swipe, OGH_09_0B_Swipe);
+	}
 	UnSyncSpeed = LED_Shift.Speed;          // to record speed
-	SwipeModeMonitorWithPerkey();           //
 	Init_Swipe_Pattern();                               // Temporarily replaces WMI
 	Setup_Swipe_Speed();                                // speed setup by OGH / App
 	LED_Shift.Color.bRed = LedZone[0].bRed;             // for foreground of red
@@ -641,8 +492,6 @@ void Shift_4_Service(BYTE Pattern_No)       // swipe        // 10ms / 4
 	BYTE i,j;
 	//WORD Calculate_BR;
 
-	if (UnSyncSwipeRunInLine7()) { return; }    // if need display at line7 mode, return;
-
 	if (Led_Main_TimeBase % bEffect_Speed)
 	{
 		return;
@@ -666,6 +515,18 @@ void Shift_4_Service(BYTE Pattern_No)       // swipe        // 10ms / 4
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][1]] = 0x00; //G
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][2]] = 0x00; //B
 		j = GetSwipePattern(i);
+#if 0
+#if 1
+		//if (RGB_KB_DET_ID == KBD_IS_4Zone)
+		{
+			// overwrite zone number for 4zone
+			if (i == 0)
+				//((LED_Shift.Direct == _Shift_To_Left) || (LED_Shift.Direct == _Shift_To_Right)))
+			{
+				j = GetSwipePattern(1);
+			}
+		}
+#else
 		//if (RGB_KB_DET_ID == KBD_IS_4Zone)
 		{
 			// overwrite zone number for 4zone
@@ -675,6 +536,8 @@ void Shift_4_Service(BYTE Pattern_No)       // swipe        // 10ms / 4
 				j = GetSwipePattern(2);
 			}
 		}
+#endif
+#endif
 
 		if (j)
 		{

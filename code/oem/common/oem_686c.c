@@ -939,7 +939,7 @@ void PM2_Cmd_81Data(void)
 		PM2WriteECRamSpecialFunc(Tmp_XPntr);
 #endif
 		Hook_Factory_LED_Control(PM2Data[1]);
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 		Hook_Factory_KB_BL_Control(PM2Data[1]);
 #endif
 	}

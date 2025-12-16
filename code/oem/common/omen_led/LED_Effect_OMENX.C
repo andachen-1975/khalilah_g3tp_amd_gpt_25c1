@@ -14,7 +14,7 @@
 #if (HP_4ZONE_ANIMATION_26C1)
 extern const BYTE omem_custom[4][3];
 extern const BYTE Dojo_Color_code[3][3][3];
-extern const BYTE LED_Array_Table[8][3];
+extern const BYTE LED_Array_Table[12][3];
 
 
 extern BYTE B_Count;

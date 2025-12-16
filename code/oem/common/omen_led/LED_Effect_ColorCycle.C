@@ -36,19 +36,20 @@ const BYTE ColorTiming[2][4] =
 // @return   -
 // @note     -
 // =========================================================
-BYTE IsSingleCustomColors(void)
+UINT8 IsSingleCustomColors(void)
 {
 	if (IsColorCustom(LED_Cycle))
 	{
-		if ((LedZone[1].bRed == 0) &&
-				(LedZone[1].bGreen == 0) &&
-				(LedZone[1].bBlue == 0))
+		if ((LedZone[1].bRed == 0)
+				&& (LedZone[1].bGreen == 0)
+				&& (LedZone[1].bBlue == 0)
+		   )
 		{
-			return (TRUE);
+			return TRUE;
 		}
 	}
 
-	return (FALSE);
+	return FALSE;
 }
 
 /**
@@ -74,18 +75,18 @@ BYTE IsSingleCustomColors(void)
  */
 void Init_ColorCycle_Pattern(void)
 {
-	BYTE    i, j;
-	BYTE   *desPtr, *pSrc;
+	UINT8 i, j;
+	UINT8 *desPtr, *pSrc;
 
 	if (IsColorCustom(LED_Cycle))
 	{
-		// custom assign AS OGH custom and advance selected
+		/* Custom assign as OGH custom and advance selected */
 		if (IsCustomAdvance(LED_Cycle))
 		{
 			desPtr = &LedZone[0].bRed;
 			pSrc = &WmiLightZone[0].bRed;
 
-			for (i = 0; i<4*3; i++)
+			for (i = 0; i < 4*3; i++)
 			{
 				*(desPtr+i) = *(pSrc+i);
 			}
@@ -119,32 +120,32 @@ void Init_ColorCycle_Pattern(void)
 	{
 		if (IsThemeVolcano(LED_Cycle))
 		{
-			Led_Pntr = &Dojo_Color_code[0][0][0];    // Volcano 1st pattern
+			Led_Pntr = &Dojo_Color_code[0][0][0];		/* Volcano 1st pattern */
 		}
 		else if (IsThemeForest(LED_Cycle))
 		{
-			Led_Pntr = &Dojo_Color_code[1][0][0];    // Jungle 1st pattern
+			Led_Pntr = &Dojo_Color_code[1][0][0];		/* Jungle 1st pattern */
 		}
 		else if (IsThemeOcean(LED_Cycle))
 		{
-			Led_Pntr = &Dojo_Color_code[2][0][0];    // Ocean 1st pattern
+			Led_Pntr = &Dojo_Color_code[2][0][0];		/* Ocean 1st pattern */
 		}
 		else
 		{
-			Led_Pntr = &Dojo_Color_code[0][0][0];    // for default Volcano 1st pattern
+			Led_Pntr = &Dojo_Color_code[0][0][0];		/* Default: Volcano 1st pattern */
 		}
 
-		desPtr = (BYTE*)&LedZone[0];                                // get Led_Zone pattern buffer address
+		desPtr = (UINT8*)&LedZone[0];					/* get Led_Zone pattern buffer address */
 
-		for (i=0; i<4*3; i++)
+		for (i = 0; i < 4*3; i++)
 		{
 			if (i < 3*3)
 			{
-				*desPtr++ = *Led_Pntr++;    // mov theme pattern to LedZone pattern buffer
+				*desPtr++ = *Led_Pntr++;				/* Move theme pattern to LedZone pattern buffer */
 			}
 			else
 			{
-				*desPtr++ = 0;    //
+				*desPtr++ = 0;							/* Theme only 3 pattern, other set to zero */
 			}
 		}
 	}
@@ -170,20 +171,20 @@ void Setup_Color_Cycle_Speed(void)
 {
 	switch (LED_Cycle.Speed)
 	{
-	case OGH_Speed_Slow:        // 0: slow speed
-		LED_Cycle.Speed = CColorCycleSpeedSlow;     // 2, about 256/2=128 steps
+	case OGH_Speed_Slow:	/* 0: slow */
+		LED_Cycle.Speed = CColorCycleSpeedSlow;		/* 2, about 256/2=128 steps */
 		break;
 
-	case OGH_Speed_Medium:      // 1: middle speed
-		LED_Cycle.Speed = CColorCycleSpeedMedium;   // 4, about 256/4=64 steps
+	case OGH_Speed_Medium:	/* 1: middle */
+		LED_Cycle.Speed = CColorCycleSpeedMedium;	/* 4, about 256/4=64 steps */
 		break;
 
-	case OGH_Speed_Fast:        // 2: quick speed
-		LED_Cycle.Speed = CColorCycleSpeedFast;     // 8, about 256/8=32 steps
+	case OGH_Speed_Fast:	/* 2: fast */
+		LED_Cycle.Speed = CColorCycleSpeedFast;		/* 8, about 256/8=32 steps */
 		break;
 
-	default:
-		LED_Cycle.Speed = CColorCycleSpeedMedium;    // other for middle speed
+	default:				/* 1: middle */
+		LED_Cycle.Speed = CColorCycleSpeedMedium;	/* Other, set to middle */
 		break;
 	}
 }
@@ -209,24 +210,25 @@ void Setup_Color_Cycle_Speed(void)
  */
 void ChangeColorCyclePattern(void)
 {
-	BYTE i;
+	UINT8 i;
 
-	for (i=0; i<3; i++)                             // check next 3 pattern color
+	for (i = 0; i < 3; i++)							/* check next 3 pattern color */
 	{
-		LED_Cycle.Duration++;                       // next color pattern, theme for 3, custorm from 0~3
-		LED_Cycle.Duration %= 4;                    // max 4 set color pattern
+		LED_Cycle.Duration++;						/* next color pattern, theme for 3, custorm from 0~3 */
+		LED_Cycle.Duration %= 4;					/* max 4 set color pattern */
 
-		if (LedZone[LED_Cycle.Duration].bRed !=0 ||
-				LedZone[LED_Cycle.Duration].bGreen !=0 ||
-				LedZone[LED_Cycle.Duration].bBlue !=0)
+		if ((LedZone[LED_Cycle.Duration].bRed != 0)
+				|| (LedZone[LED_Cycle.Duration].bGreen != 0)
+				|| (LedZone[LED_Cycle.Duration].bBlue != 0)
+		   )
 		{
-			break;                                  // got pattern, break
+			break;									/* got pattern, break */
 		}
 	}
 
-	LED_Cycle.Color.bRed = LedZone[LED_Cycle.Duration].bRed;     // new pattern color for Red
-	LED_Cycle.Color.bGreen = LedZone[LED_Cycle.Duration].bGreen; // new pattern color for Green
-	LED_Cycle.Color.bBlue = LedZone[LED_Cycle.Duration].bBlue;   // new pattern color for Blue
+	LED_Cycle.Color.bRed = LedZone[LED_Cycle.Duration].bRed;		/* new pattern color for Red */
+	LED_Cycle.Color.bGreen = LedZone[LED_Cycle.Duration].bGreen;	/* new pattern color for Green */
+	LED_Cycle.Color.bBlue = LedZone[LED_Cycle.Duration].bBlue;		/* new pattern color for Blue */
 }
 
 /**
@@ -244,7 +246,7 @@ void ChangeColorCyclePattern(void)
  *
  * @note The function uses LED_Cycle.Speed to determine which timing values to use.
  */
-WORD GetCycleTotalStep(void)
+UINT16 GetCycleTotalStep(void)
 {
 	BYTE index = 0;
 
@@ -491,116 +493,6 @@ BYTE ProcessColorCycleStep(void)
 }
 
 /**
- * @brief Monitors and synchronizes Color Cycle mode between per-key lighting and light bar
- *
- * This function checks if the current lighting effect is Per-key Color Cycling mode and
- * verifies whether the per-key theme and speed settings match the light bar (UnSync) settings.
- * When both theme and speed match, it sets the b9UnSyncMatch flag to TRUE to indicate
- * synchronization compatibility.
- *
- * @note The function initializes b9UnSyncMatch to FALSE at the start
- *
- * Supported theme matching:
- * - Perkey_Theme_Voicano (2): Matches with Volcano theme using IsThemeVolcano()
- * - Perkey_Theme_Jungle (3): Matches with Forest theme using IsThemeForest()
- * - Perkey_Theme_Ocean (4): Matches with Ocean theme using IsThemeOcean()
- *
- * Themes without synchronization support:
- * - Perkey_Custom_Single (0): Custom single color mode
- * - Perkey_Custom_Mutil (1): Custom multi-color mode
- * - Perkey_Theme_Galaxxy (5): Galaxy theme mode
- *
- * @pre OGH_LightingEffect must be set to a valid lighting effect mode
- * @pre OGH_ShowMode must be set to a valid theme mode
- *
- */
-void CCcyleModeMonitorWithPerkey(void)
-{
-	b9UnSyncMatch = FALSE;
-
-	// step 1: effect mode check
-	if (OGH_LightingEffect == Perkey_ColorCycling)  // perkey animation mode 4
-	{
-		// step 2: theme check and speed check
-		switch (OGH_ShowMode)               // perkey theme mode
-		{
-		case Perkey_Custom_Single:  // 0: custom single color
-			break;
-
-		case Perkey_Custom_Mutil:   // 1: custom mutil color
-			break;
-
-		case Perkey_Theme_Voicano:  // 2: theme Volcano
-			if (IsThemeVolcano(LED_Cycle) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Jungle:   // 3: theme jungle
-			if (IsThemeForest(LED_Cycle) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Ocean:    // 4: theme ocean
-			if (IsThemeOcean(LED_Cycle) && OGH_Speed == UnSyncSpeed)   // perkey speed compare with LBar speed
-			{
-				b9UnSyncMatch = TRUE;    // theme and speed the same , set match config
-			}
-
-			break;
-
-		case Perkey_Theme_Galaxxy:  // 5: theme galaxy
-			break;
-		}
-	}
-}
-
-/**
- * @brief Handles unsynchronized color cycle running in Line 7 mode.
- *
- * This function monitors and manages the color cycle effect when operating in
- * unsynchronized mode with per-key lighting. It coordinates between per-key
- * and light bar modes, adjusting speed and display settings accordingly.
- *
- * @return BYTE Returns TRUE if Line 7 control mode is active and running,
- *              FALSE if EC (Embedded Controller) control mode is running.
- *
- * @note When unsync mode matches per-key mode (b9UnSyncMatch):
- *       - Sets b10UnSyncMatchRun flag to indicate Line 7 is running
- *       - Configures Led_Sync_Speed to 2 (20ms timing: 2*10ms)
- *       - Activates synchronized per-key display service
- *
- * @note When exiting unsync match mode (b10UnSyncMatchRun previously set):
- *       - Restores LED_Cycle.Speed from UnSyncSpeed configuration
- *       - Reinitializes the breathing effect via Color_Cycle_2_Init()
- *
- */
-BYTE UnSyncCCycleRunInLine7(void)
-{
-	CCcyleModeMonitorWithPerkey();      // compare Perkey and LBar mode state
-
-	if (b9UnSyncMatch)                  // at unsync mode equal perkey mode?
-	{
-		b10UnSyncMatchRun = 1;           // unsync running line 7
-		Led_Sync_Speed = 2;             // line 7 speed as 2*10ms = 20ms
-		WithPerkeySync_Service();       // display line 7
-		return TRUE;                    // runing line 7 control mode
-	}
-	else if (b10UnSyncMatchRun)
-	{
-		LED_Cycle.Speed = UnSyncSpeed;  // recovery the OGH config
-		Color_Cycle_2_Init();           // reset breathing effect
-	}
-
-	return FALSE;                       // running EC control mode
-}       // UnSyncBreahRunInLine7()
-
-/**
  * @brief Initializes the Color Cycle 2 LED effect mode.
  *
  * This function sets up the color cycle animation for LED lighting effects.
@@ -622,16 +514,18 @@ BYTE UnSyncCCycleRunInLine7(void)
  */
 void Color_Cycle_2_Init(void) // 2
 {
-	b10UnSyncMatchRun = 0;               // unsync running EC strategy
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_ColorCycling, OGH_09_0B_ColorCycling);
+	}
 	UnSyncSpeed = LED_Cycle.Speed;      // to record OGH speed config
-	BreathModeMonitorWithPerkey();      //
 	Init_ColorCycle_Pattern();
 	Setup_Color_Cycle_Speed();
 	LED_Cycle.Duration =  0;
 	LedCycleSteps = 0;                                             // default full display
-	LED_Cycle.Color.bRed = LedZone[LED_Cycle.Duration].bRed;        // Red
-	LED_Cycle.Color.bGreen = LedZone[LED_Cycle.Duration].bGreen;    // Green
-	LED_Cycle.Color.bBlue = LedZone[LED_Cycle.Duration].bBlue;      // Blue
+	LED_Cycle.Color.bRed = LedZone[LED_Cycle.Duration].bRed;
+	LED_Cycle.Color.bGreen = LedZone[LED_Cycle.Duration].bGreen;
+	LED_Cycle.Color.bBlue = LedZone[LED_Cycle.Duration].bBlue;
 	bLoopCnt = 0;
 	// Led_Max_Brightness = 0xFF;
 	LED_Mode_Flag = _Def_Mode2_ColorCycle;
@@ -658,16 +552,16 @@ void Color_Cycle_2_Init(void) // 2
  */
 void Color_Cycle_2_Service(void)    // 10ms     // 2
 {
-	BYTE i;
-	UnSyncCCycleRunInLine7();               // unsync mode to check perkey config to run line7 whne the same config
+	UINT8 i;
+	//UnSyncCCycleRunInLine7();               // unsync mode to check perkey config to run line7 whne the same config
 
 	if (IsSingleCustomColors() == TRUE)
 	{
-		i = 4;  // about 40ms as 25fps, in one color, changed to Breathing
+		i = 4;	/* about 40ms as 25fps, in one color, changed to Breathing */
 	}
 	else
 	{
-		i = 2;  // about 20ms as 50fps
+		i = 2;	/*about 20ms as 50fps */
 	}
 
 	if (Led_Main_TimeBase % i)     { return;  }
@@ -686,7 +580,7 @@ void Color_Cycle_2_Service(void)    // 10ms     // 2
 
 	GetColorCycleAdjustPattern();                   //
 
-	for (i=0; i<_ALL_LEDs; i++)						//PWM0 ~ PWM14
+	for (i = 0; i < _ALL_LEDs; i++)				/* Zone1 ~ Zone4 */
 	{
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][0]] = ITempB01; //R
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][1]] = ITempB02; //G

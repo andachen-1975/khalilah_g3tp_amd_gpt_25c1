@@ -30,20 +30,6 @@
 
 const UINT8 NCT_Led_4Zone_Controltable[] =
 {
-#ifdef KBBL_ZONE_INVERSE
-	NCT_Zone4_Red	,
-	NCT_Zone4_Green	,
-	NCT_Zone4_Blue	,
-	NCT_Zone3_Red	,
-	NCT_Zone3_Green	,
-	NCT_Zone3_Blue	,
-	NCT_Zone2_Red	,
-	NCT_Zone2_Green	,
-	NCT_Zone2_Blue	,
-	NCT_Zone1_Red	,
-	NCT_Zone1_Green	,
-	NCT_Zone1_Blue	,
-#else
 	NCT_Zone1_Red	,
 	NCT_Zone1_Green	,
 	NCT_Zone1_Blue	,
@@ -56,7 +42,6 @@ const UINT8 NCT_Led_4Zone_Controltable[] =
 	NCT_Zone4_Red	,
 	NCT_Zone4_Green	,
 	NCT_Zone4_Blue	,
-#endif
 };
 
 /*

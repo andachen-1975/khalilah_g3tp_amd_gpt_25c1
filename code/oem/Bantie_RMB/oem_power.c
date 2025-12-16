@@ -2273,9 +2273,12 @@ void OEM_S0_SXCommVar(void)
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-#if (LIGHTING_CONTROL)
+#if (LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
+#if (HP_4ZONE_ANIMATION_26C1)
+	LED_Run_Mode = _Def_Mode_Init;
+#endif
 #endif
 #if (HP_BLT_SUPPORT)
 	/* Keep battery changed notice flag for BIOS read.
@@ -4238,6 +4241,28 @@ void Hook_LPCRST(void)
 				//u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES+1;
 				u8LEDSpecialModeRunCnt = HP_4ZONE_PWRON_ANIMATION_TIMES;
 			}
+		}
+	}
+
+#endif
+#if (HP_4ZONE_ANIMATION_26C1)
+
+	if (u8SKU_ID == FourZone_RGB)
+	{
+		if (LED_Run_Mode == 0xFF)
+		{
+			if (LED_Mode_Flag != _Def_Mode_POST_4Zone_Kbd)
+			{
+				LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;	/* Set power on animation */
+			}
+			else
+			{
+				u8BIOS_POST_Round = 0;		/* Clear round count */
+			}
+		}
+		else
+		{
+			LED_Run_Mode = _Def_Mode_POST_4Zone_Kbd;		/* Set power on animation */
 		}
 	}
 

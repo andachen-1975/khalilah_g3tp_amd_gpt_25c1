@@ -1160,7 +1160,7 @@ void ACPI_Cmd_5B_OOBE(void)
 	}
 
 #endif
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 
 	/* For OGH get KB brightness status */
 	if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))

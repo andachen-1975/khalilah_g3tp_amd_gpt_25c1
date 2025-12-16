@@ -65,7 +65,7 @@ const BL_Addr Led_4Zone_Addresstable[] =
  */
 void KB_BL_4ZoneAddrScanT50ms(void)
 {
-	BYTE i;
+	UINT8 i;
 
 	for (i = 0x00; i < (sizeof(Led_4Zone_Addresstable)/sizeof(BL_Addr)); i++)
 	{
@@ -75,6 +75,22 @@ void KB_BL_4ZoneAddrScanT50ms(void)
 			(Led_4Zone_Addresstable[i].Init)();
 			LED_Init = Init_Done;
 		}
+	}
+
+	switch (LED_Address)
+	{
+	default:
+	case TLC59116_Addr:
+		LedIcType = 0x00;
+		break;
+
+	case NXP9955B_Addr:
+		LedIcType = 0x04;
+		break;
+
+	case NCT7362Y_Addr:
+		LedIcType = 0x08;
+		break;
 	}
 }
 
@@ -1160,6 +1176,9 @@ void KBLedPowerInit(void)
 #ifdef SUPPORT_LEDDRV_NCT7362
 	NCT7362_Initial_Data();
 #endif
+#if (HP_4ZONE_ANIMATION_26C1)
+	OGH_LedSetting_LoadDefault();
+#endif
 }
 
 /**
@@ -1323,26 +1342,19 @@ void NewFactoryFourZoneControl(void)
  */
 void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
 {
-	switch (LED_Address)
+	UINT8 i;
+	LED_Run_Mode = _Def_Mode6_Static;
+	u8KBLed_Status = KBBL_FULL;
+	u8KBLed_Status_Last = KBBL_FULL;
+	u8Wmi_Brightness = 100;
+	u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+	u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
+
+	for (i = 0; i < _ALL_LEDs; i++)
 	{
-#ifdef SUPPORT_LEDDRV_TLC59116
-
-	case TLC59116_Addr :
-		TLC59116_Factory_4Zone_Lighting_Control(Red, Green, Blue);
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NXP9955B
-
-	case NXP9955B_Addr :
-		NXP9955B_Factory_4Zone_Lighting_Control(Red, Green, Blue);
-		break;
-#endif
-#ifdef SUPPORT_LEDDRV_NCT7362
-
-	case NCT7362Y_Addr :
-		NCT7362_Factory_4Zone_Lighting_Control(Red, Green, Blue);
-		break;
-#endif
+		LedZone[i].bRed = Red;		/* R */
+		LedZone[i].bGreen = Green;	/* G */
+		LedZone[i].bBlue = Blue;	/* B */
 	}
 }
 
@@ -1354,10 +1366,10 @@ void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
  */
 void ExitFactoryFourZoneControl(void)
 {
-	ClearLEDBuffer();
-	LedWmiModeReset();
+	u8FACTORY_LIGHT_LED_TEST = 0x00;
+	LED_Run_Mode = _Def_Mode6_Static;
+	OGH_LedSetting_LoadDefault();
 }
-
 
 #if (HP_4ZONE_OGH_RGB_PATCH)
 const Led_RGB OGH_Org_Color[] =

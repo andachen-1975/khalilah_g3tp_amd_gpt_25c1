@@ -145,7 +145,7 @@ void MCUKeyboard_FSM_handler(void)
 				if (SystemIsS0)
 				{
 #if (HP_4ZONE_ANIMATION_26C1)
-					Keyboard_chg_effects();
+					Keyboard_Effects_Change();
 #endif
 				}
 

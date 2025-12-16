@@ -16,9 +16,6 @@
 #include "..\include.h"
 
 #if (HP_4ZONE_ANIMATION_26C1)
-
-#define IsOGH_Static()      (!(AnimationConfig || /*AnimationMode||*/ AnimationModeSelect))        // when all config is 0 zone for static set.
-
 /**
  * @brief Converts OGH theme configuration to internal theme representation.
  *
@@ -26,7 +23,7 @@
  * internal theme identifier used by the system.
  *
  * @return BYTE Internal theme identifier:
- *         - Theme_Starry (5) if OGH_Theme_Galaxxy is selected
+ *         - Theme_Starry (5) if OGH_Theme_Galaxy is selected
  *         - Theme_Volcano (2) if OGH_Theme_Voicano is selected
  *         - Theme_Forest (3) if OGH_Theme_Jungle is selected
  *         - Theme_Ocean (4) if OGH_Theme_Ocean is selected
@@ -40,7 +37,7 @@ BYTE OghThemeNumCovert2MyTheme(void)
 {
 	switch (OGH_ThemeConfig)
 	{
-	case OGH_Theme_Galaxxy:
+	case OGH_Theme_Galaxy:
 		return  Theme_Starry;       // 5
 
 	case OGH_Theme_Voicano:
@@ -60,229 +57,6 @@ BYTE OghThemeNumCovert2MyTheme(void)
 	}
 
 	return  Theme_Volcano;              // 2
-}
-
-/**
- * @brief Processes and configures LED animation based on the selected OGH (Omen Gaming Hub) animation mode.
- *
- * This function evaluates the current AnimationModeSelect and configures the appropriate LED animation
- * parameters including speed, theme, direction, and run mode. It handles various animation effects such as
- * color cycling, breathing, wave, starlight, raindrop, confetti, and sunshine.
- *
- * @note Most animation modes only apply when OGH_ThemeConfig is not set to OGH_Theme_Custom.
- * @note Some modes (Ghosting, Ripple, OmenX, Audio, Swipe, Static) are currently disabled or unused.
- *
- * Supported Animation Modes:
- * - OGH_ColorCycling (4): Configures color cycling animation with LED_Wave
- * - OGH_StarLight (5): Configures starlight effect with LED_Zoom
- * - OGH_Breathing (6): Configures breathing effect with LED_Breath
- * - OGH_Ghosting (7): Currently unused/disabled
- * - OGH_Ripple (8): Currently unused/disabled
- * - OGH_Wave (9): Configures wave animation with directional support
- * - OGH_OmenX (10): Currently unused/disabled
- * - OGH_RainDrop (11): Configures raindrop effect with LED_Zoom
- * - OGH_Audio (12): Currently commented out/disabled
- * - OGH_Confetti (13): Configures confetti effect (speed only)
- * - OGH_SunShine (14): Configures sunshine effect (speed only)
- * - OGH_Swipe (15): Currently commented out/disabled
- * - OGH_Static (16): Currently commented out/disabled
- *
- */
-void RunOGH_AnimationRequire()
-{
-	switch (AnimationModeSelect)
-	{
-	case OGH_ColorCycling:          // 4
-		if (OGH_ThemeConfig != OGH_Theme_Custom)            // color is not a custom set
-		{
-			LED_Wave.Speed = OGH_SpeedConfig;               // used LED_Wave, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // color cycle, share with LED_Wave variable
-			LED_Run_Mode = _Def_Mode2_ColorCycle;           // mode 2
-		}
-
-		break;
-
-	case OGH_StarLight:             // 5
-		if (OGH_ThemeConfig != OGH_Theme_Custom)            // color is not a custom set
-		{
-			LED_Zoom.Speed = OGH_SpeedConfig;               // used LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
-			LED_Run_Mode = _Def_Mode7_Star;                 // mode 7
-		}
-
-		break;
-
-	case OGH_Breathing:             // 6
-		if (OGH_ThemeConfig != OGH_Theme_Custom)            // color is not a custom set
-		{
-			LED_Breath.Speed = OGH_SpeedConfig;             // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Breath.Theme = OghThemeNumCovert2MyTheme(); // used LED_Wave
-			LED_Run_Mode = _Def_Mode1_Breathing;            // mode 1
-		}
-
-		break;
-
-	case OGH_Ghosting:              // 7                    // un-sync non used
-		break;
-
-	case OGH_Ripple:                // 8                    // un-sync non used
-		break;
-
-	case OGH_Wave:                  // 9
-		if (OGH_ThemeConfig != OGH_Theme_Custom)            // color is not a custom set
-		{
-			LED_Wave.Speed = OGH_SpeedConfig;               // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
-
-			if (OGH_DirectConfig == OGH_Direct_Left)        // check OGH direction config
-			{
-				LED_Wave.Direct = _WAVE_to_Left;    // wave from right to left
-			}
-			else
-			{
-				LED_Wave.Direct = _WAVE_to_Right;    // wave from left to right
-			}
-
-			LED_Run_Mode = _Def_Mode3_Wave;                 // mode 2
-		}
-
-		break;
-
-	case OGH_OmenX:                 // 10                    // un-sync non used
-		break;
-
-	case OGH_RainDrop:              // 11
-		if (OGH_ThemeConfig != OGH_Theme_Custom)            // color is not a custom set
-		{
-			LED_Zoom.Speed = OGH_SpeedConfig;               // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // co-use LED_Wave variable
-			LED_Run_Mode = _Def_Mode_Raining;               // mode 19
-		}
-
-		break;
-
-	case OGH_Audio:                 // 12
-		// if( bZone == 2 )            // only 2 color pattern // color as custom set and last zone color set,
-		// {
-		//     LED_Shift.Theme = Custom_Theme;                 // co-use LED_Wave variable
-		//     LED_Run_Mode = _Def_Mode_Audio;                 // mode 15
-		// }
-		break;
-
-	case OGH_Confetti:              // 13                   // only speed
-		LED_Zoom.Speed = OGH_SpeedConfig;                   // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Run_Mode = _Def_Mode_Confetti;                  // mode 14
-		break;
-
-	case OGH_SunShine:              // 14                   // non-open the color give user define
-		LED_Zoom.Speed = OGH_SpeedConfig;                   // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Run_Mode = _Def_Mode_Sun;                       // mode 12
-		break;
-
-	case OGH_Swipe:                 // 15
-		// if( bZone == 2 )            // only 2 color pattern // color as custom set and last zone color set,
-		// {
-		//     LED_Shift.Speed = OGH_SpeedConfig;              // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		//     LED_Shift.Theme = Custom_Theme;                 // co-use LED_Wave variable
-		//     if( OGH_DirectConfig == OGH_Direct_Left )       // check OGH direction config
-		//         LED_Shift.Direct = _Shift_To_Left;          // swipe from right to left
-		//     else
-		//         LED_Shift.Direct = _Shift_To_Right;         // swipe from left to right
-		//     LED_Run_Mode = _Def_Mode4_Swipe;                // mode 4
-		// }
-		break;
-		// case OGH_Static:                // 16
-		// if( bZone == 4 )                                    // color as custom set and last zone color set,
-		// {
-		//     std_memcpy(&LedZone[0].bRed, &WmiLightZone[0].bRed, 4*3);
-		//     if( LED_Mode_Flag != _Def_Mode6_Static )        // has been at static?, if no, set static mode
-		//         LED_Run_Mode = _Def_Mode6_Static;           // mode 6
-		// }
-		break;
-	}
-}
-
-/**
- * @brief Configures and activates the light bar animation mode based on current animation settings.
- *
- * This function evaluates the AnimationMode flags to determine the appropriate LED behavior:
- * - If animation is enabled (b1_Animation_On), it checks for synchronization mode:
- *   - If b2_Animation_Sync is set, the LED mode is set to sync mode (_Def_Mode13_Sync)
- *   - Otherwise, it runs the OGH animation requirement routine
- * - If animation is disabled, the light bar remains in its current state
- *
- * Additionally, when perkey_sync is enabled and the keyboard backlight is off,
- * this function notifies the perkey system to turn on the keyboard LED to match
- * the light bar behavior changes.
- *
- * @note The function contains commented-out code sections for OGH UI control and
- *       static mode handling that may be enabled in future implementations.
- *
- */
-void Set_LightBar_Animation(void)
-{
-	if (IS_MASK_SET(AnimationMode, b1_Animation_On))        // animation on
-	{
-		// if( IS_MASK_SET(AnimationMode, b0_OGH_UI_On) )      // OGH UI on
-		{
-			// if( !b0AnimationOn )
-			// {
-			//     LED_Run_Mode = _Def_Mode20_AnimationOn;     // as lightbar warm-up mode
-			// }
-			// else
-			{
-				if (IS_MASK_SET(AnimationMode, b2_Animation_Sync))      // animation sync with perkey
-				{
-					LED_Run_Mode = _Def_Mode13_Sync;            // as sync mode
-				}
-				else                                                    // animation non-sync with perkey
-				{
-					RunOGH_AnimationRequire();              //
-				}
-			}
-		}
-		// else                                                // OGH UI Off
-		// {
-		//     RunOGH_AnimationRequire();                      //
-		// }
-	}
-	else                                                    // animation off
-	{
-		// LED_Run_Mode = _Def_Mode6_Static;                   // as static mode
-	}
-
-#if perkey_sync
-
-	if (IS_MASK_CLEAR(GamingCtrlFlag0, Keyboard_Backlight_ON))
-	{
-		Perkey_KbLight(0x01);                               // to inform perkey the OGH change lightbar behavior , need turn on KBD LED.
-	}
-
-#endif
-}
-
-/**
- * @brief Retrieves the RGB color values for a specified LED light zone.
- *
- * This function reads the zone index from the input pointer, then retrieves
- * the corresponding Red, Green, and Blue color values from the LED data array
- * and writes them sequentially to the provided buffer.
- *
- * @param[in,out] ptr Pointer to a buffer where:
- *                    - Input: First byte contains the zone index
- *                    - Output: First three bytes will contain R, G, B values respectively
- *
- * @note The function modifies the buffer in-place, overwriting the zone index
- *       with the RGB color values.
- * @note Assumes SMB_LedD_WrDATA and LED_Array_Table are properly initialized.
- * @note The zone index is offset by LedIcType when accessing LED_Array_Table.
- */
-void GetLightZoneColor(BYTE *ptr)
-{
-	BYTE bZone = *ptr;
-	*ptr++ = SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][0]];            // return zone1 R value
-	*ptr++ = SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][1]];            // return zone1 G value
-	*ptr   = SMB_LedD_WrDATA[LED_Array_Table[bZone+LedIcType][2]];            // return zone1 B value
 }
 
 /**
@@ -307,214 +81,25 @@ void GetLightZoneColor(BYTE *ptr)
  * @note The function processes 4 zones and checks against 18 predefined static colors
  *       for exact RGB matches before performing conversion
  */
-void OGH_to_IEC_Color_conversion(BYTE bKbdType)
+void OGH_to_IEC_Color_conversion(void)
 {
-#if perkey_sync
-
-	if (RGB_KB_DET_ID == KBD_IS_4Zone && GamingF2DiagMode == 0x55
-			&& IS_MASK_CLEAR(LightBarPreStFlag, Et_F2_KB_BL_Color))
-	{
-		std_memcpy(&F2_BLightTs_Pre_Color[0].bRed, &LedZone[0].bRed, 4*3);
-		SET_MASK(LightBarPreStFlag, Et_F2_KB_BL_Color);
-	}
-
-#endif
 	std_memcpy(&LedZone[0].bRed, &WmiLightZone[0].bRed, 4*3);
 
-	for (ITempB05=0; ITempB05<4; ITempB05++)            // for zone 1 to zone 4
+	for (ITempB05 = 0; ITempB05 < 4; ITempB05++)		/* For zone 1 to zone 4 */
 	{
-		for (ITempB06=0; ITempB06<18; ITempB06++)       // for static 18 color
+		for (ITempB06 = 0; ITempB06 < 18; ITempB06++)	/* For OGH static 18 color */
 		{
-			if (WmiLightZone[ITempB05].bRed == Static_18_Color[ITempB06].OGH.bRed &&
-					WmiLightZone[ITempB05].bGreen == Static_18_Color[ITempB06].OGH.bGreen &&
-					WmiLightZone[ITempB05].bBlue == Static_18_Color[ITempB06].OGH.bBlue)            // check OGH static color is standard 18 color or not
+			if ((WmiLightZone[ITempB05].bRed == Static_18_Color[ITempB06].OGH.bRed)
+					&& (WmiLightZone[ITempB05].bGreen == Static_18_Color[ITempB06].OGH.bGreen)
+					&& (WmiLightZone[ITempB05].bBlue == Static_18_Color[ITempB06].OGH.bBlue)
+			   )	/* Check OGH static color is standard 18 color or not */
 			{
-#if 0
-
-				if (bKbdType == KBD_IS_4Zone)
-				{
-					LedZone[ITempB05].bRed = Static_18_Color[ITempB06].IEC_4Z.bRed;                    // convers the OGH static red color to IEC red color
-					LedZone[ITempB05].bGreen = Static_18_Color[ITempB06].IEC_4Z.bGreen;
-					LedZone[ITempB05].bBlue = Static_18_Color[ITempB06].IEC_4Z.bBlue;
-				}
-				else
-#endif
-				{
-					LedZone[ITempB05].bRed = Static_18_Color[ITempB06].IEC.bRed;                    // convers the OGH static red color to IEC red color
-					LedZone[ITempB05].bGreen = Static_18_Color[ITempB06].IEC.bGreen;
-					LedZone[ITempB05].bBlue = Static_18_Color[ITempB06].IEC.bBlue;
-				}
-
+				LedZone[ITempB05].bRed = Static_18_Color[ITempB06].IEC_4Z.bRed;
+				LedZone[ITempB05].bGreen = Static_18_Color[ITempB06].IEC_4Z.bGreen;
+				LedZone[ITempB05].bBlue = Static_18_Color[ITempB06].IEC_4Z.bBlue;
 				break;
 			}
 		}
-	}
-}
-
-/**
- * @brief Processes and configures LED animation modes based on OGH (Omen Gaming Hub) settings.
- *
- * This function handles the transition between different LED animation modes for keyboard
- * lighting effects. It processes zone-based color settings and applies the appropriate
- * animation configuration based on the selected mode.
- *
- * @param bZone The zone index being configured (0-based, typically 0-3 for 4 zones)
- *
- * @note Special handling for static mode: When all zones are set (bZone == 3), it triggers
- *       color conversion and mode switching.
- *
- * @note Most animation modes only trigger when:
- *       - OGH_ThemeConfig is set to OGH_Theme_Custom
- *       - bZone equals 3 (last zone, indicating all zones are configured)
- *
- * @details Supported animation modes:
- *  - OGH_ColorCycling (4): Cycles through colors with configurable speed and theme
- *  - OGH_StarLight (5): Star-like lighting effect with speed and theme control
- *  - OGH_Breathing (6): Pulsing brightness effect with speed and theme control
- *  - OGH_Wave (9): Wave effect moving left or right with configurable direction
- *  - OGH_RainDrop (11): Raindrop effect with speed and theme control
- *  - OGH_Audio (12): Audio-reactive mode (requires 2 zones, triggers at bZone == 1)
- *  - OGH_Swipe (15): Swipe effect with directional control (requires 2 zones, triggers at bZone == 1)
- *
- * @details Unsupported/non-synchronized modes:
- *  - OGH_Ghosting (7)
- *  - OGH_Ripple (8)
- *  - OGH_OmenX (10)
- *  - OGH_Confetti (13)
- *  - OGH_SunShine (14)
- *
- */
-void HookAinmationProcess(BYTE bZone)
-{
-	if (IsOGH_Static())
-	{
-		if (bZone == 4-1)                               // static last zone color set,
-		{
-			//OGH_to_IEC_Color_conversion(KBD_IS_Perkey);     // lightbar device
-			OGH_to_IEC_Color_conversion(0);     // lightbar device
-
-			if (LED_Mode_Flag != _Def_Mode6_Static)         // has been at static?, if no, set static mode
-			{
-				LED_Run_Mode = _Def_Mode6_Static;    // mode 6
-			}
-		}
-
-		return;
-	}
-
-	switch (AnimationModeSelect)
-	{
-	case OGH_ColorCycling:          // 4
-		if (OGH_ThemeConfig == OGH_Theme_Custom && bZone == 4-1)      // color as custom set and last zone color set
-		{
-			LED_Wave.Speed = OGH_SpeedConfig;               // used LED_Wave, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // color cycle, share with LED_Wave variable
-			LED_Run_Mode = _Def_Mode2_ColorCycle;           // mode 2
-		}
-
-		break;
-
-	case OGH_StarLight:             // 5
-		if (OGH_ThemeConfig == OGH_Theme_Custom && bZone == 4-1)      // color as custom set and last zone color set
-		{
-			LED_Zoom.Speed = OGH_SpeedConfig;               // used LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
-			LED_Run_Mode = _Def_Mode7_Star;                 // mode 7
-		}
-
-		break;
-
-	case OGH_Breathing:             // 6
-		if (OGH_ThemeConfig == OGH_Theme_Custom && bZone == 4-1)      // color as custom set and last zone color set
-		{
-			LED_Breath.Speed = OGH_SpeedConfig;             // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Breath.Theme = OghThemeNumCovert2MyTheme(); // used LED_Wave
-			LED_Run_Mode = _Def_Mode1_Breathing;            // mode 1
-		}
-
-		break;
-
-	case OGH_Ghosting:              // 7                    // un-sync non used
-		break;
-
-	case OGH_Ripple:                // 8                    // un-sync non used
-		break;
-
-	case OGH_Wave:                  // 9
-		if (OGH_ThemeConfig == OGH_Theme_Custom && bZone == 4-1)      // color as custom set and last zone color set
-		{
-			LED_Wave.Speed = OGH_SpeedConfig;               // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
-
-			if (OGH_DirectConfig == OGH_Direct_Left)        // check OGH direction config
-			{
-				LED_Wave.Direct = _WAVE_to_Left;    // wave from right to left
-			}
-			else
-			{
-				LED_Wave.Direct = _WAVE_to_Right;    // wave from left to right
-			}
-
-			LED_Run_Mode = _Def_Mode3_Wave;                 // mode 2
-		}
-
-		break;
-
-	case OGH_OmenX:                 // 10                    // un-sync non used
-		break;
-
-	case OGH_RainDrop:              // 11
-		if (OGH_ThemeConfig == OGH_Theme_Custom && bZone == 4-1)      // color as custom set and last zone color set
-		{
-			LED_Zoom.Speed = OGH_SpeedConfig;               // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // co-use LED_Wave variable
-			LED_Run_Mode = _Def_Mode_Raining;               // mode 19
-		}
-
-		break;
-
-	case OGH_Audio:                 // 12
-		if (bZone == 2-1)             // only 2 color pattern // color as custom set and last zone color set,
-		{
-			LED_Shift.Theme = Custom_Theme;                 // co-use LED_Wave variable
-			LED_Run_Mode = _Def_Mode_Audio;                 // mode 15
-		}
-
-		break;
-
-	case OGH_Confetti:              // 13                   // non-open the color give user define
-		break;
-
-	case OGH_SunShine:              // 14                   // non-open the color give user define
-		break;
-
-	case OGH_Swipe:                 // 15
-		if (bZone == 2-1)             // only 2 color pattern // color as custom set and last zone color set,
-		{
-			LED_Shift.Speed = OGH_SpeedConfig;              // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-			LED_Shift.Theme = Custom_Theme;                 // co-use LED_Wave variable
-
-			if (OGH_DirectConfig == OGH_Direct_Left)        // check OGH direction config
-			{
-				LED_Shift.Direct = _Shift_To_Left;    // swipe from right to left
-			}
-			else
-			{
-				LED_Shift.Direct = _Shift_To_Right;    // swipe from left to right
-			}
-
-			LED_Run_Mode = _Def_Mode4_Swipe;                // mode 4
-		}
-
-		break;
-		// case OGH_Static:                // 16
-		//     if( bZone == 4-1 )                                    // color as custom set and last zone color set,
-		//     {
-		//         std_memcpy(&LedZone[0].bRed, &WmiLightZone[0].bRed, 4*3);
-		//         if( LED_Mode_Flag != _Def_Mode6_Static )        // has been at static?, if no, set static mode
-		//             LED_Run_Mode = _Def_Mode6_Static;           // mode 6
-		//     }
-		//     break;
 	}
 }
 
@@ -546,18 +131,18 @@ void OGH_Static_WMI_Test(void)
 		LED_Run_Mode = _Def_Mode6_Static;    // mode 6
 	}
 
-	LedZone[0].bRed = GamingDataBuffer[5];
-	LedZone[0].bGreen = GamingDataBuffer[6];
-	LedZone[0].bBlue = GamingDataBuffer[7];
-	LedZone[1].bRed = GamingDataBuffer[8];
-	LedZone[1].bGreen = GamingDataBuffer[9];
-	LedZone[1].bBlue = GamingDataBuffer[10];
-	LedZone[2].bRed = GamingDataBuffer[11];
-	LedZone[2].bGreen = GamingDataBuffer[12];
-	LedZone[2].bBlue = GamingDataBuffer[13];
-	LedZone[3].bRed = GamingDataBuffer[14];
-	LedZone[3].bGreen = GamingDataBuffer[15];
-	LedZone[3].bBlue = GamingDataBuffer[16];
+	LedZone[0].bRed = u8HPGamingDataBuf[5];
+	LedZone[0].bGreen = u8HPGamingDataBuf[6];
+	LedZone[0].bBlue = u8HPGamingDataBuf[7];
+	LedZone[1].bRed = u8HPGamingDataBuf[8];
+	LedZone[1].bGreen = u8HPGamingDataBuf[9];
+	LedZone[1].bBlue = u8HPGamingDataBuf[10];
+	LedZone[2].bRed = u8HPGamingDataBuf[11];
+	LedZone[2].bGreen = u8HPGamingDataBuf[12];
+	LedZone[2].bBlue = u8HPGamingDataBuf[13];
+	LedZone[3].bRed = u8HPGamingDataBuf[14];
+	LedZone[3].bGreen = u8HPGamingDataBuf[15];
+	LedZone[3].bBlue = u8HPGamingDataBuf[16];
 }
 
 /**
@@ -590,47 +175,51 @@ void OGH_Static_WMI_Test(void)
  */
 BYTE IsOGH_BehaviorChange(void)
 {
-	if (GamingDataBuffer[0] == EffectModet09_0B       &&        // reserve
-			GamingDataBuffer[1] == EffectModeSelect09_0B  &&        // check animation mode change?
-			GamingDataBuffer[2] == EffectConfig09_0B      &&        // check effect speed/directino/theme change?
-			GamingDataBuffer[6] == CustomColorCount09_0B)           // check color count change?
+	if ((u8HPGamingDataBuf[0] == EffectModet09_0B)					/* Check lightbar or 4 zone */
+			&& (u8HPGamingDataBuf[1] == EffectModeSelect09_0B)		/* Check animation mode change? */
+			&& (u8HPGamingDataBuf[2] == EffectConfig09_0B)			/* Check effect speed/directino/theme change? */
+			&& (u8HPGamingDataBuf[6] == CustomColorCount09_0B)		/* Check color count change? */
+	   )
 	{
-		// all mode / speed / direction / theme are the same to check color
-		if (EffectModeSelect09_0B == OGH_09_0B_Audio)       // audio plus mode?
+		/* all mode / speed / direction / theme are the same to check color */
+		if (EffectModeSelect09_0B == OGH_09_0B_Audio)		/* Audio pulse mode? */
 		{
-			AudioTreble09_0B = GamingDataBuffer[4];         // get OgH treble intensity(0-100%)
-			AudioBase09_0B =   GamingDataBuffer[5];         // get OgH Base intensity(0-100%)
+#if 0	// Chris: Need to check
+			AudioTreble09_0B = u8HPGamingDataBuf[4];		/* Get OGH treble intensity(0-100%) */
+			AudioBase09_0B   = u8HPGamingDataBuf[5];		/* Get OGH bass intensity(0-100%) */
+#endif
 
-			if (GamingDataBuffer[4] != AudioTreble09_0B || GamingDataBuffer[5] != AudioBase09_0B)
+			if ((u8HPGamingDataBuf[4] != AudioTreble09_0B) || (u8HPGamingDataBuf[5] != AudioBase09_0B))
 			{
-				return TRUE;                                // return the Lighting effects change
+				return TRUE;								/* Lighting effects changed */
 			}
 		}
 
-		// check color change?
-		for (ITempB01=0; ITempB01<CustomColorCount09_0B; ITempB01++)            // compare the custom color change?
+		/* check color change? */
+		for (ITempB01 = 0; ITempB01 < CustomColorCount09_0B; ITempB01++)		/* Compare the custom color change? */
 		{
-			ITempB02 = ITempB01 * 3 + 7;                    // OGH color set begin byte 7, 1 color have 3 value(RGB)
+			ITempB02 = ITempB01 * 3 + 7;					/* OGH color set begin byte 7, 1 color have 3 value(RGB) */
 
-			if (GamingDataBuffer[ITempB02+_R] !=  WmiLightZone[ITempB01].bRed   ||
-					GamingDataBuffer[ITempB02+_G] !=  WmiLightZone[ITempB01].bGreen ||
-					GamingDataBuffer[ITempB02+_B] !=  WmiLightZone[ITempB01].bBlue)
+			if ((u8HPGamingDataBuf[ITempB02+_R] !=  WmiLightZone[ITempB01].bRed)
+					|| (u8HPGamingDataBuf[ITempB02+_G] !=  WmiLightZone[ITempB01].bGreen)
+					|| (u8HPGamingDataBuf[ITempB02+_B] !=  WmiLightZone[ITempB01].bBlue)
+			   )
 			{
-				return TRUE;                                // return the Lighting effects change
+				return TRUE;								/* Lighting effects changed */
 			}
 		}
 
-		// all parameter are the same, to check brighness
-		//if (GamingDataBuffer[3] != KeyboardZoneBrightness)  // check brightness change ?
+		/* all parameter are the same, to check brighness */
+		if (u8HPGamingDataBuf[3] != u8Wmi_Brightness)		/* check brightness change ? */
 		{
-			//	KeyboardZoneBrightness = GamingDataBuffer[3];           // only brightness change
-			PreLaunchLedDriver();                           // Load Driver IC Data here.immediate update brigness
-			return TRUE;                                    // return the Lighting effects change
+			/* only brightness change */
+			return TRUE;									/* Lighting effects changed */
 		}
-		return FALSE;                                       // return OGH behavior has not changed
+
+		return FALSE;										/* Lighting effects has not changed */
 	}
 
-	return TRUE;                                            // return the Lighting effects change
+	return TRUE;											/* Lighting effects changed */
 }
 
 /**
@@ -657,24 +246,273 @@ BYTE IsOGH_BehaviorChange(void)
  */
 void SetupOGH_CustomColor()
 {
-	for (ITempB01=0; ITempB01<4; ITempB01++)            // custom color count number(0~3)
+	for (ITempB01 = 0; ITempB01 < 4; ITempB01++)		/* Custom color count number(0~3) */
 	{
-		ITempB02 = ITempB01 * 3 + 7;                    // OGH color set begin byte 7, 1 color have 3 value(RGB)
+		ITempB02 = ITempB01 * 3 + 7;					/* OGH color set begin byte 7, 1 color have 3 value(RGB) */
 
-		if (ITempB01 < CustomColorCount09_0B)           // check OGH color count set
+		if (ITempB01 < CustomColorCount09_0B)			/* Check OGH color count set */
 		{
-			WmiLightZone[ITempB01].bRed = GamingDataBuffer[ITempB02+_R];             // value for red
-			WmiLightZone[ITempB01].bGreen = GamingDataBuffer[ITempB02+_G];           // value for green
-			WmiLightZone[ITempB01].bBlue = GamingDataBuffer[ITempB02+_B];            // value for blue
+			WmiLightZone[ITempB01].bRed   = u8HPGamingDataBuf[ITempB02+_R];			/* Red		*/
+			WmiLightZone[ITempB01].bGreen = u8HPGamingDataBuf[ITempB02+_G];			/* Green	*/
+			WmiLightZone[ITempB01].bBlue  = u8HPGamingDataBuf[ITempB02+_B];			/* Blue		*/
 		}
 		else
 		{
-			WmiLightZone[ITempB01].bRed = 0;            // clear color value for red
-			WmiLightZone[ITempB01].bGreen = 0;          // clear color value for green
-			WmiLightZone[ITempB01].bBlue = 0;           // clear color value for blue
+			WmiLightZone[ITempB01].bRed   = 0;			/* Clear value for Red		*/
+			WmiLightZone[ITempB01].bGreen = 0;			/* Clear value for Green	*/
+			WmiLightZone[ITempB01].bBlue  = 0;			/* Clear value for Blue		*/
 		}
 	}
 }
+
+
+
+
+const sLED_Template OGH_Led_Static_default_setting =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x00,0x64,0x04,
+	{
+		/*Color RGB*/
+		{0xFA,0xAC,0x0F},
+		{0xF9,0x35,0x0F},
+		{0x71,0x0F,0xFA},
+		{0x0F,0x84,0xFA},
+	}
+};
+
+const sLED_Template OGH_Led_Static_default_ColorCycling =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x29,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_StarLight =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x49,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_Breathing =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x29,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_Wave =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x19,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_RainDrop =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x49,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_AudioPulse =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x55,0x64,0x02,
+	/*Color RGB*/
+	{
+		{0x0F,0x36,0xFA},
+		{0xFA,0x0F,0xE7},
+	}
+};
+
+const sLED_Template OGH_Led_Static_default_Confetti =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x19,0x64,0x00,
+};
+const sLED_Template OGH_Led_Static_default_SunShine =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x19,0x64,0x00,
+};
+
+const sLED_Template OGH_Led_Static_default_Swipe =
+{
+	/*
+		AnimationCfg,Brightness,ColorCount
+	*/
+	0x59,0x64,0x02,
+	/*Color RGB*/
+	{
+		{0xFF,0x00,0x00},
+		{0x00,0x00,0xFF},
+	}
+};
+
+void OGH_LedSetting_LoadDefault()
+{
+	memcpy((unsigned char*)&LED_OGH_BK_Static     	,(unsigned char*)&OGH_Led_Static_default_setting, (OGH_Led_Static_default_setting.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_ColorCycling	,(unsigned char*)&OGH_Led_Static_default_ColorCycling, (OGH_Led_Static_default_ColorCycling.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_Starlight	,(unsigned char*)&OGH_Led_Static_default_StarLight, (OGH_Led_Static_default_StarLight.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_Breathing	,(unsigned char*)&OGH_Led_Static_default_Breathing, (OGH_Led_Static_default_Breathing.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_Wave			,(unsigned char*)&OGH_Led_Static_default_Wave, (OGH_Led_Static_default_Wave.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_RainDrop		,(unsigned char*)&OGH_Led_Static_default_RainDrop, (OGH_Led_Static_default_RainDrop.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_Swipe		,(unsigned char*)&OGH_Led_Static_default_Swipe, (OGH_Led_Static_default_Swipe.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_Confetti		,(unsigned char*)&OGH_Led_Static_default_Confetti, (OGH_Led_Static_default_Confetti.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_SunShine		,(unsigned char*)&OGH_Led_Static_default_SunShine, (OGH_Led_Static_default_SunShine.ColorCount*3+3));
+	memcpy((unsigned char*)&LED_OGH_BK_AudioPulse	,(unsigned char*)&OGH_Led_Static_default_AudioPulse, (OGH_Led_Static_default_AudioPulse.ColorCount*3+3));
+}
+
+
+void OGH_LedSetting_Backup(void *src)
+{
+#define COLOR_ZONE_MAX	4
+	UINT8 i, j;
+	sLED_Template *temp = src;
+	temp->AnimationCfg = EffectConfig09_0B;
+	temp->Brightness = u8HPGamingDataBuf[3];
+	temp->ColorCount = CustomColorCount09_0B;
+
+	switch (EffectModeSelect09_0B)
+	{
+	default:
+	case OGH_09_0B_Confetti:
+	case OGH_09_0B_SunShine:
+	case OGH_09_0B_Audio:
+		break;
+
+	case OGH_09_0B_Static:
+	case OGH_09_0B_SyncPerkey:
+	case OGH_09_0B_ColorCycling:
+	case OGH_09_0B_StarLight:
+	case OGH_09_0B_Breathing:
+	case OGH_09_0B_Wave:
+	case OGH_09_0B_RainDrop:
+	case OGH_09_0B_Swipe:
+		for (i = 0; i < COLOR_ZONE_MAX; i++)
+		{
+			j = i * 3 + 7;						/* OGH color set begin byte 7, 1 color have 3 value(RGB) */
+
+			if (i < CustomColorCount09_0B)
+			{
+				temp->Color[i].bRed   =  u8HPGamingDataBuf[j+_R]; 		/* Red		*/
+				temp->Color[i].bGreen =  u8HPGamingDataBuf[j+_G]; 		/* Green	*/
+				temp->Color[i].bBlue  =  u8HPGamingDataBuf[j+_B]; 		/* Blue 	*/
+			}
+			else
+			{
+				temp->Color[i].bBlue  = 0;			/* Clear value for Red		*/
+				temp->Color[i].bGreen = 0;			/* Clear value for Green	*/
+				temp->Color[i].bRed   = 0;			/* Clear value for Blue 	*/
+			}
+		}
+
+		break;
+	}
+}
+
+void OGH_LedSetting_Recovery(sLED_Template * SettingSrc, UINT8 EffectMode)
+{
+	UINT8 copy_rgb = 1;
+	EffectConfig09_0B = SettingSrc->AnimationCfg;		/* Restore animation configuration */
+	AnimationConfig = EffectConfig09_0B;				/* for upward compatibility */
+	CustomColorCount09_0B = SettingSrc->ColorCount;		/* Restore OGH costom color count */
+
+	switch (EffectMode)						/* Judge the animation set by OGH */
+	{
+	case OGH_09_0B_Static:								/* 0 */
+		break;
+
+	case OGH_09_0B_SyncPerkey:
+		break;
+
+	default:											/* If not support mode to switch as ColorCycling mode */
+	case OGH_09_0B_ColorCycling:						/* 2 */
+		LED_Wave.Speed = OGH_09_0B_SpeedConfig;			/* used LED_Wave, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* color cycle, share with LED_Wave variable */
+		break;
+
+	case OGH_09_0B_StarLight:							/* 3 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* used LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+		break;
+
+	case OGH_09_0B_Breathing:							/* 4 */
+		LED_Breath.Speed = OGH_09_0B_SpeedConfig;		/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Breath.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+		break;
+
+	case OGH_09_0B_Wave:								/* 6 */
+		LED_Wave.Speed = OGH_09_0B_SpeedConfig;			/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)	/* check OGH direction config */
+		{
+			LED_Wave.Direct = _WAVE_to_Left;			/* wave from right to left */
+		}
+		else
+		{
+			LED_Wave.Direct = _WAVE_to_Right;			/* wave from left to right */
+		}
+
+		break;
+
+	case OGH_09_0B_RainDrop:							/* 7 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* co-use LED_Wave variable */
+		break;
+
+	case OGH_09_0B_Audio:								/* 8 */
+		LED_Breath.Theme = Custom_Theme;				/* co-use LED_Breath variable */
+		break;
+
+	case OGH_09_0B_Confetti:							/* 9 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		copy_rgb = 0;
+		break;
+
+	case OGH_09_0B_SunShine:							/* 10 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		copy_rgb = 0;
+		break;
+
+	case OGH_09_0B_Swipe:								/* 11 */
+		LED_Shift.Speed = OGH_09_0B_SpeedConfig;		/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Shift.Theme = Custom_Theme;					/* co-use LED_Wave variable */
+
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)	/* Check OGH direction config */
+		{
+			LED_Shift.Direct = _Shift_To_Left;			/* Swipe from right to left */
+		}
+		else
+		{
+			LED_Shift.Direct = _Shift_To_Right;			/* Swipe from left to right */
+		}
+
+		break;
+	}
+
+	if (copy_rgb)
+	{
+		memcpy(&WmiLightZone[0].bRed, &SettingSrc->Color[0].bRed, 4*3);
+	}
+}
+
 
 /**
  * @brief Sets the light bar animation mode based on OGH WMI command 0x20009_0B
@@ -728,100 +566,101 @@ void SetupOGH_CustomColor()
  */
 void Set_LightBar_Animation_200009_0B(void)
 {
-	switch (EffectModeSelect09_0B)              // judge the animation set by OGH
+	switch (EffectModeSelect09_0B)			/* Judge the animation set by OGH */
 	{
-	default:                                // if not support mode to switch as static mode
-	case OGH_09_0B_Static:                  // 0
-		//OGH_to_IEC_Color_conversion(KBD_IS_Perkey);     // lightbar device
-		OGH_to_IEC_Color_conversion(0);     // lightbar device
-		LED_Run_Mode = _Def_Mode6_Static;           // mode 6
+	case OGH_09_0B_Static:								/* 0 */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Static);
+		OGH_to_IEC_Color_conversion();
+		LED_Run_Mode = _Def_Mode6_Static;				/* mode 6 */
 		break;
 
-	case OGH_09_0B_SyncPerkey:              // 1            Sync (ignore Byte 0, 2~12)
-		LED_Run_Mode = _Def_Mode13_Sync;                    // as sync mode
+	case OGH_09_0B_SyncPerkey:							/* 1 */
+		LED_Run_Mode = _Def_Mode13_Sync;				/* Sync mode (ignore Byte 0, 2~12) */
 		break;
 
-	case OGH_09_0B_ColorCycling:            // 2
-		LED_Wave.Speed = OGH_09_0B_SpeedConfig;         // used LED_Wave, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // color cycle, share with LED_Wave variable
-		LED_Run_Mode = _Def_Mode2_ColorCycle;           // mode 2
+	default:											/* If not support mode to switch as ColorCycling mode */
+	case OGH_09_0B_ColorCycling:						/* 2 */
+		LED_Wave.Speed = OGH_09_0B_SpeedConfig;			/* used LED_Wave, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* color cycle, share with LED_Wave variable */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_ColorCycling);
+		LED_Run_Mode = _Def_Mode2_ColorCycle;			/* mode 2 */
 		break;
 
-	case OGH_09_0B_StarLight:               //3
-		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;         // used LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
-		LED_Run_Mode = _Def_Mode7_Star;                 // mode 7
+	case OGH_09_0B_StarLight:							/* 3 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* used LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Starlight);
+		LED_Run_Mode = _Def_Mode7_Star;					/* mode 7 */
 		break;
 
-	case OGH_09_0B_Breathing:               // 4
-		LED_Breath.Speed = OGH_09_0B_SpeedConfig;       // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Breath.Theme = OghThemeNumCovert2MyTheme(); // used LED_Wave
-		LED_Run_Mode = _Def_Mode1_Breathing;            // mode 1
+	case OGH_09_0B_Breathing:							/* 4 */
+		LED_Breath.Speed = OGH_09_0B_SpeedConfig;		/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Breath.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Breathing);
+		LED_Run_Mode = _Def_Mode1_Breathing;			/* mode 1 */
 		break;
 
-	case OGH_09_0B_Wave:                    // 6
-		LED_Wave.Speed = OGH_09_0B_SpeedConfig;         // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // used LED_Wave
+	case OGH_09_0B_Wave:								/* 6 */
+		LED_Wave.Speed = OGH_09_0B_SpeedConfig;			/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* used LED_Wave */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Wave);
 
-		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)    // check OGH direction config
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)	/* check OGH direction config */
 		{
-			LED_Wave.Direct = _WAVE_to_Left;    // wave from right to left
+			LED_Wave.Direct = _WAVE_to_Left;			/* wave from right to left */
 		}
 		else
 		{
-			LED_Wave.Direct = _WAVE_to_Right;    // wave from left to right
+			LED_Wave.Direct = _WAVE_to_Right;			/* wave from left to right */
 		}
 
-		LED_Run_Mode = _Def_Mode3_Wave;                 // mode 2
+		LED_Run_Mode = _Def_Mode3_Wave;					/* mode 3 */
 		break;
 
-	case OGH_09_0B_RainDrop:                // 7
-		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;         // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Wave.Theme = OghThemeNumCovert2MyTheme();   // co-use LED_Wave variable
-		LED_Run_Mode = _Def_Mode_Raining;               // mode 19
+	case OGH_09_0B_RainDrop:							/* 7 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Wave.Theme = OghThemeNumCovert2MyTheme();	/* co-use LED_Wave variable */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_RainDrop);
+		LED_Run_Mode = _Def_Mode_Raining;				/* mode 19 */
 		break;
 
-	case OGH_09_0B_Audio:                   // 8
-		LED_Breath.Theme = Custom_Theme;                // co-use LED_Breath variable
-		LED_Run_Mode = _Def_Mode_Audio;                 // mode 15
+	case OGH_09_0B_Audio:								/* 8 */
+		LED_Breath.Theme = Custom_Theme;				/* co-use LED_Breath variable */
+		LED_Run_Mode = _Def_Mode_Audio;					/* mode 15 */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_AudioPulse);
 		break;
 
-	case OGH_09_0B_Confetti:                // 9                   // only speed
-		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;             // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Run_Mode = _Def_Mode_Confetti;                  // mode 14
+	case OGH_09_0B_Confetti:							/* 9 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Run_Mode = _Def_Mode_Confetti;				/* mode 14 */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Confetti);
 		break;
 
-	case OGH_09_0B_SunShine:                // 10                   // non-open the color give user define
-		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;             // co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Run_Mode = _Def_Mode_Sun;                       // mode 12
+	case OGH_09_0B_SunShine:							/* 10 */
+		LED_Zoom.Speed = OGH_09_0B_SpeedConfig;			/* co-use LED_Zoom, get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Run_Mode = _Def_Mode_Sun;					/* mode 12 */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_SunShine);
 		break;
 
-	case OGH_09_0B_Swipe:                   // 11
-		LED_Shift.Speed = OGH_09_0B_SpeedConfig;        // get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast
-		LED_Shift.Theme = Custom_Theme;                 // co-use LED_Wave variable
+	case OGH_09_0B_Swipe:								/* 11 */
+		LED_Shift.Speed = OGH_09_0B_SpeedConfig;		/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Shift.Theme = Custom_Theme;					/* co-use LED_Wave variable */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Swipe);
 
-		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)    // check OGH direction config
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)	/* Check OGH direction config */
 		{
-			LED_Shift.Direct = _Shift_To_Left;    // swipe from right to left
+			LED_Shift.Direct = _Shift_To_Left;			/* Swipe from right to left */
 		}
 		else
 		{
-			LED_Shift.Direct = _Shift_To_Right;    // swipe from left to right
+			LED_Shift.Direct = _Shift_To_Right;			/* Swipe from left to right */
 		}
 
-		LED_Run_Mode = _Def_Mode4_Swipe;                // mode 4
+		LED_Run_Mode = _Def_Mode4_Swipe;				/* mode 4 */
 		break;
 	}
 
-	Previous_LED_Run_Mode = LED_Run_Mode;  // Save the previous light bar status.
-#if perkey_sync
-
-	if (IS_MASK_CLEAR(GamingCtrlFlag0, Keyboard_Backlight_ON))
-	{
-		Perkey_KbLight(0x01);                               // to inform perkey the OGH change lightbar behavior , need turn on KBD LED.
-	}
-
-#endif
+	Previous_LED_Run_Mode = LED_Run_Mode;				/* Save the previous animation status */
 }
 
 /**
@@ -853,14 +692,14 @@ void ProcessOGH_4ZoneColor(void)
 	for (ITempB01=0; ITempB01<4; ITempB01++)            // custom color count number(0~3)
 	{
 		ITempB02 = ITempB01 * 3 + 0x19;                 // OGH color set begin byte 25, 1 color have 3 value(RGB)
-		WmiLightZone[ITempB01].bRed = GamingDataBuffer[ITempB02+_R];             // value for red
-		WmiLightZone[ITempB01].bGreen = GamingDataBuffer[ITempB02+_G];           // value for green
-		WmiLightZone[ITempB01].bBlue = GamingDataBuffer[ITempB02+_B];            // value for blue
+		WmiLightZone[ITempB01].bRed = u8HPGamingDataBuf[ITempB02+_R];             // value for red
+		WmiLightZone[ITempB01].bGreen = u8HPGamingDataBuf[ITempB02+_G];           // value for green
+		WmiLightZone[ITempB01].bBlue = u8HPGamingDataBuf[ITempB02+_B];            // value for blue
 	}
 
 	// coverter to the OGH defined 18 color
 	//OGH_to_IEC_Color_conversion(KBD_IS_4Zone);          // 4Zone KBD device
-	OGH_to_IEC_Color_conversion(0);          // 4Zone KBD device
+	OGH_to_IEC_Color_conversion();          // 4Zone KBD device
 
 	// set static mode
 	if (LED_Mode_Flag != _Def_Mode6_Static)         // has been at static?, if no, set static mode
@@ -898,9 +737,231 @@ void Get_4ZoneColorRGB(void)
 	for (ITempB01=0; ITempB01<4; ITempB01++)
 	{
 		ITempB02 = ITempB01 * 3 + 0x19;                 // OGH color set begin byte 25, 1 color have 3 value(RGB)
-		GamingDataBuffer[ITempB02+_R] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][0]];    //R
-		GamingDataBuffer[ITempB02+_G] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][1]];    //G
-		GamingDataBuffer[ITempB02+_B] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][2]];    //B
+		u8HPGamingDataBuf[ITempB02+_R] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][0]];    //R
+		u8HPGamingDataBuf[ITempB02+_G] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][1]];    //G
+		u8HPGamingDataBuf[ITempB02+_B] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][2]];    //B
+	}
+}
+enum OMENCENTER_CMD
+{
+	ENUM_OGH_GET_PLATFORM_INFO = 0x01,
+	ENUM_OGH_GET_KB_BRIGHTNESS_LEVEL = 0x04,
+	ENUM_OGH_SET_KB_BRIGHTNESS_LEVEL = 0x05,
+	ENUM_OGH_GET_LED_ANIMATION = 0x06,
+	ENUM_OGH_SET_LED_ANIMATION = 0x07,
+	ENUM_OGH_GET_LED_ANIMATION_HYPERX = 0x08,
+	ENUM_OGH_SET_LED_ANIMATION_HYPERX = 0x09,
+	ENUM_OGH_SET_LED_HYPERX  = 0x0a,
+	ENUM_OGH_SET_LIGHTBAR_ANIMATION  = 0x0b,
+	ENUM_OGH_GET_4ZONE_ANIMATION_MODE = 0x0c,
+};
+
+void Gaming20009hCMD(void)
+{
+	switch (u8HPGamingWMI_Type)
+	{
+	case ENUM_OGH_SET_LIGHTBAR_ANIMATION:
+		if (u8SKU_ID == FourZone_RGB)
+		{
+			if (IsOGH_BehaviorChange() == FALSE)
+			{
+				u8HPGamingWMI_Flag = 2;
+				break;			/* this time same as last animation behavior , to skip this time, return. */
+			}
+
+			// Set Lighting bar Animation
+			// Byte 0 = (0: lightbar ; 1: 4 zone)
+			// Byte 1 = Mode (Static, Sync, Color cycling, etc.)
+			//			0: Static (ignore Byte 2, 4, 5)
+			//			(Note: Custom color setting refer Byte 6 ¡V 18)
+			//			1: Sync (ignore Byte 0, 2~12)
+			//			2: Color Cycling (Refer to OGH lighting Spec)
+			//			3: Starlight
+			//			4: Breathing
+			//			6: Wave
+			//			7: Raindrop
+			//			8: Audio Pulse
+			//			(Note: Animation Theme Custom, Color count =2,
+			//			Treble: Byte 7-9
+			//			Bass: Byte 10-12)
+			//			9: Confetti
+			//			10: Sun
+			//			11: Swipe
+			// Byte 2 = Animation Configuration
+			//			Bit 0-1: Animation Speed
+			//			00: Slow
+			//			01: Medium
+			//			10: Fast
+			//          Bit 2-3: Animation Direction
+			//			01: Left
+			//			10: Right
+			//          Bit 4-7: Animation Theme
+			//			1: Galaxy
+			//			2: Vocano
+			//			3: Jungle
+			//			4: Ocean
+			//			5: Custom
+			//			(Note: Custom color setting refer Byte 6 - 18)
+			// Byte 3 = Brightness (value from 0 to 100)
+			// Byte 4 = Treble Intensity (value from 0 to 100) (For Audio Pulse mode only)
+			// Byte 5 = Bass Intensity (value from 0 to 100) (For Audio Pulse mode only)
+			// Byte 6 = Color count // 1-4 (For Static and Animation Theme Custom)
+			// Byte 7~9 = R/G/B (0-255) for color #0(Zone1)
+			// Byte 10~12 = R/G/B (0-255) for color #1(Zone2)
+			// Byte 13~15 = R/G/B (0-255) for color #2(Zone3)
+			// Byte 16~18 = R/G/B (0-255) for color #3(Zone4)
+			EffectModet09_0B = u8HPGamingDataBuf[0];				/* Byte 0 = (0: lightbar ; 1: 4 zone) */
+
+			if (EffectModet09_0B == OGH_09_0B_Effect_4Zone)
+			{
+				KeyboardBrightness = u8HPGamingDataBuf[3];			/* Byte 3 = Brightness (value from 0 to 100) */
+
+				if ((u8HPGamingDataBuf[1] == OGH_09_0B_Static)
+						&& (KeyboardBrightness == 0x00)
+				   )
+				{
+					/* OGH set keyboard backlight to OFF, only set backlight step to OFF, keep orignal effect mode */
+					u8KBLed_Status = KBBL_OFF;
+					u8KBLed_Status_Last = KBBL_OFF;
+					u8Wmi_Brightness = 0;
+					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+					u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+				}
+				else
+				{
+					EffectModeSelect09_0B = u8HPGamingDataBuf[1];		/* Byte 1 = Mode (Static, Sync, Color cycling, etc.) */
+					EffectConfig09_0B = u8HPGamingDataBuf[2];			/* Byte 2 = Animation Configuration */
+					AudioTreble09_0B = u8HPGamingDataBuf[4];			/* Byte 4 = Treble Intensity (value from 0 to 100) (For Audio Pulse mode only) */
+					AudioBase09_0B = u8HPGamingDataBuf[5];				/* Byte 5 = Bass Intensity (value from 0 to 100) (For Audio Pulse mode only) */
+					CustomColorCount09_0B = u8HPGamingDataBuf[6];		/* Byte 6 = Color count // 1-4 (For Static and Animation Theme Custom) */
+					AnimationConfig = EffectConfig09_0B;				/* for upward compatibility */
+					//u8Wmi_Brightness = KeyboardBrightness;				/* Save KB brightness to orignal ECRAM */
+#if 0
+
+					if ((u8KBLed_Status_Last == KBBL_OFF) && (KeyboardBrightness != 0))
+					{
+						if (KeyboardBrightness == 100)
+						{
+							u8KBLed_Status = KBBL_FULL;
+							u8KBLed_Status_Last = KBBL_FULL;
+							u8Wmi_Brightness = 100;
+							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						}
+						else if (KeyboardBrightness == 50)
+						{
+							u8KBLed_Status = KBBL_HALF;
+							u8KBLed_Status_Last = KBBL_HALF;
+							u8Wmi_Brightness = 50;
+							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						}
+					}
+
+#else
+
+					if ((u8KBLed_Status_Last == KBBL_OFF) && (KeyboardBrightness != 0))
+					{
+						u8KBLed_Status = KBBL_FULL;
+						u8KBLed_Status_Last = KBBL_FULL;
+						u8Wmi_Brightness = 100;
+						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+					}
+
+#endif
+					SetupOGH_CustomColor(); 						/* Set OGH RGB value to WmiLightZone[] */
+					Set_LightBar_Animation_200009_0B(); 			/* Run the animation */
+				}
+			}
+			else if (EffectModet09_0B == OGH_09_0B_Effect_Lightbar)
+			{
+				;
+			}
+		}
+
+		u8HPGamingWMI_Flag = 2;
+		break;
+
+	case ENUM_OGH_GET_4ZONE_ANIMATION_MODE:
+
+		// Get 4 zone animation mode
+		// On Output:
+		// Byte 0 -1= Animation mode support
+		// 1: Static
+		// 2: Color Cycling
+		// 3: Starlight
+		// 4: Breathing
+		// 6: Wave
+		// 7: Raindrop
+		// 8: Audio Pulse
+		// 9: Confetti
+		// 10: Sun
+		// 11: Swipe
+		//
+		// Byte 2-3 = Reserved
+		// Note: when user use hotkey , BIOS must update the current animation mode immediately.
+		if (EffectModeSelect09_0B == OGH_09_0B_Static)
+		{
+			u8HPGamingDataBuf[1] = 0x01;		/* return 0x01 to meet wmi spec. */
+		}
+		else
+		{
+			u8HPGamingDataBuf[0] = EffectModeSelect09_0B;
+		}
+
+		u8HPGamingDataBuf[1] = 0x00;
+		u8HPGamingDataBuf[2] = 0x00;
+		u8HPGamingDataBuf[3] = 0x00;
+		u8HPGamingWMI_Flag = 3;
+		break;
+
+	default:
+		/* Undefined Command Type */
+		u8HPGamingWMI_Flag = 0xFE;
+		break;
+	}
+}
+
+void GamingMain(void)		/* 10ms */
+{
+	// u8HPGamingWMI_Flag - 0 : none
+	//                      1 : BIOS had ready WMI data and wait EC to receive
+	//                      2 : EC had receive data
+	//                      3 : EC had ready data to return
+	//                      FE : error
+	if (SystemIsS0)
+	{
+		if (u8HPGamingWMI_Flag == 1)	/* Check BIOS pass command to EC */
+		{
+			if ((u8HPGamingWMI_CMD[0] == 0x08)
+					&& (u8HPGamingWMI_CMD[1] == 0x00)
+					&& (u8HPGamingWMI_CMD[2] == 0x02)
+					&& (u8HPGamingWMI_CMD[3] == 0x00))
+			{
+				//Gaming20008hCMD();
+			}
+			else if ((u8HPGamingWMI_CMD[0] == 0x09)
+					 && (u8HPGamingWMI_CMD[1] == 0x00)
+					 && (u8HPGamingWMI_CMD[2] == 0x02)
+					 && (u8HPGamingWMI_CMD[3] == 0x00))
+			{
+				RamDebug(0x20);
+				RamDebug(0x09);
+				RamDebug(u8HPGamingWMI_Type);
+				RamDebug(u8HPGamingWMI_CMD[0]);
+				RamDebug(u8HPGamingWMI_CMD[1]);
+				RamDebug(u8HPGamingWMI_CMD[2]);
+				RamDebug(u8HPGamingWMI_CMD[3]);
+				RamDebug(u8HPGamingWMI_CMD[4]);
+				Gaming20009hCMD();
+			}
+			else
+			{
+				/* Undefined Command */
+				u8HPGamingWMI_Flag = 0xFE;
+			}
+		}
 	}
 }
 

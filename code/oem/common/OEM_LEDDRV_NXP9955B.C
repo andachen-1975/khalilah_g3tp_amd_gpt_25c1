@@ -175,12 +175,14 @@ void NXP9955B_OGH_Led_Task_Reload(void)
 			if (u8KBLed_Status_Last == KBBL_OFF)
 			{
 				u8Wmi_Brightness = 100;
+				u8KBLed_Status = KBBL_FULL;
 				u8KBLed_Status_Last = KBBL_FULL;
 			}
 		}
 		else
 		{
 			u8Wmi_Brightness = 0;
+			u8KBLed_Status = KBBL_OFF;
 			u8KBLed_Status_Last = KBBL_OFF;
 		}
 

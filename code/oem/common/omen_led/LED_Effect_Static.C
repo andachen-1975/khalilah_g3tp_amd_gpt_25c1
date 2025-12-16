@@ -14,6 +14,8 @@
 
 #if (HP_4ZONE_ANIMATION_26C1)
 
+extern void OGH_to_IEC_Color_conversion(void);
+
 /**
  * @brief Initializes the static LED effect mode.
  *
@@ -25,6 +27,15 @@
  */
 void Static_Init(void)
 {
+	if (u8FACTORY_LIGHT_LED_TEST == 0x00)
+	{
+		//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+		{
+			OGH_LedSetting_Recovery(&LED_OGH_BK_Static, OGH_09_0B_Static);
+			OGH_to_IEC_Color_conversion();
+		}
+	}
+
 	LED_Mode_Flag = _Def_Mode6_Static;
 }
 
@@ -48,7 +59,7 @@ void Static_Init(void)
  */
 void Static_Service(void)
 {
-	BYTE i;
+	UINT8 i;
 #if 0
 
 	if (RGB_KB_DET_ID == KBD_IS_4Zone && GamingF2DiagMode == 0x00
@@ -60,14 +71,14 @@ void Static_Service(void)
 
 #endif
 
-	for (i=0; i<4; i++)
+	for (i = 0; i < 4; i++)
 	{
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][0]] = LedZone[i].bRed;   //R
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][1]] = LedZone[i].bGreen; //G
 		SMB_LedD_WrDATA[LED_Array_Table[i+LedIcType][2]] = LedZone[i].bBlue;  //B
 	}
 
-	PreLaunchLedDriver();               // Load Driver IC Data here.
+	PreLaunchLedDriver();
 }
 
 #endif

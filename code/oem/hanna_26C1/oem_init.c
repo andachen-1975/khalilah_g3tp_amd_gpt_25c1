@@ -180,31 +180,31 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_A, 	0x03		},		/* INTREN + KILL */
 	{ &HOCTL_A, 	0x01		},		/* INTREN */
 	{ &HOSTA_A, 	0xFF		},		/* clear status of SMBUS# */
-	{ &SCLKTS_A,	0x02		},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+	{ &SCLKTS_A,	(0x02|0x08)	},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
 #endif
 
 #ifdef SMBUS2_SUPPORT
-	{ &HOCTL2_B,	HOCTL2_SMHEN	   },
+	{ &HOCTL2_B,	HOCTL2_SMHEN},
 	{ &HOCTL_B, 	0x03		},
 	{ &HOCTL_B, 	0x01		},
 	{ &HOSTA_B, 	0xFF		},
-	{ &SCLKTS_B,	0x02		},
+	{ &SCLKTS_B,	(0x02|0x08)	},
 #endif
 
 #ifdef SMBUS3_SUPPORT
-	{ &HOCTL2_C,	HOCTL2_SMHEN	   },
+	{ &HOCTL2_C,	HOCTL2_SMHEN},
 	{ &HOCTL_C, 	0x03		},
 	{ &HOCTL_C, 	0x01		},
 	{ &HOSTA_C, 	0xFF		},
-	{ &SCLKTS_C,	0x02		},
+	{ &SCLKTS_C,	(0x02|0x08)	},
 #endif
 
 #ifdef SMBUS4_SUPPORT
-	{ &HOCTL2_D,	HOCTL2_SMHEN	   },
+	{ &HOCTL2_D,	HOCTL2_SMHEN},
 	{ &HOCTL_D, 	0x03		},
 	{ &HOCTL_D, 	0x01		},
 	{ &HOSTA_D, 	0xFF		},
-	{ &SCLKTS_D,	0x02		},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+	{ &SCLKTS_D,	(0x02|0x08)	},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
 #endif
 
 #ifdef SMBUS5_SUPPORT
@@ -212,8 +212,8 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_E, 	0x03		},
 	{ &HOCTL_E, 	0x01		},
 	{ &HOSTA_E, 	0xFF		},
-	{ &SCLKTS_E,	0x02		},
-	//{ &SCLKTS_E,	0x03		},	//400khz for test.
+	{ &SCLKTS_E,	(0x02|0x08)	},
+	//{ &SCLKTS_E,	(0x03|0x08)	},	//400khz for test.
 #endif
 
 #ifdef SMBUS6_SUPPORT
@@ -221,10 +221,8 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_F, 	0x03		},
 	{ &HOCTL_F, 	0x01		},
 	{ &HOSTA_F, 	0xFF		},
-	{ &SCLKTS_F,	0x02		},
+	{ &SCLKTS_F,	(0x02|0x08)	},
 #endif
-
-
 };
 
 /**
@@ -271,6 +269,11 @@ void Init_SMBus(void)
 #if defined (SUPPORT_SLAVE_SMB_A) || defined(SUPPORT_SLAVE_SMB_B)
 	SDSIC4 = (SMBSB_PIN_SEL<<4)+SMBSA_PIN_SEL;
 #endif
+
+	if (u8LED_PWM_IC == LED_PWM_TI)
+	{
+		SCLKTS_E = (0x03|0x08);	/* 400KHz */
+	}
 }
 
 #ifdef UART_DEBUG
@@ -856,7 +859,7 @@ void InitOemVariable(void)
 #if (EC_LPM_RTC_TIMER_SUPPORT)
 	LPMRTC_TimerSet(LPMRTC_INIT);
 #endif
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 	KBLedPowerInit();
 #endif
 #if (PLATFORM_ID == AMD_PLATFORM)

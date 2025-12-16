@@ -413,12 +413,10 @@ const BYTE *GetWavePattern(void)
 			}
 		}
 
-#if custom_source
 		LED_Wave.Color.bRed = LedZone[0].bRed;              // will be displayed red value
 		LED_Wave.Color.bGreen = LedZone[0].bGreen;          // will be displayed Green value
 		LED_Wave.Color.bBlue = LedZone[0].bBlue;            // will be displayed Blue value
-		return &LedZone[0];                     // for XRAM address
-#endif
+		return (UINT8*)&LedZone[0];                     // for XRAM address
 	}
 
 	return &Wave_4Zone_Pattern[0][0];
@@ -648,8 +646,10 @@ BYTE GetWaveTotalStep(void)
 	else// if( IsThemeStarry(LED_Wave) )                                // 5: starry
 	{
 		QUANTA_LEDBUG5 ++;
-		QUANTA_LEDBUG0 = (128/(_WAVE_Interval*LED_Wave.Speed));
-		return (128/(_WAVE_Interval*LED_Wave.Speed));           //
+		//QUANTA_LEDBUG0 = (128/(_WAVE_Interval*LED_Wave.Speed));
+		//return (128/(_WAVE_Interval*LED_Wave.Speed));           //
+		QUANTA_LEDBUG0 = (256/(_WAVE_Interval*LED_Wave.Speed));
+		return (256/(_WAVE_Interval*LED_Wave.Speed));           //
 	}
 }
 
@@ -952,8 +952,9 @@ BYTE WaveStopOnce(BYTE bZone)
 		}
 
 #else
-		LED_Wave.Step--;                // keep current step once
-		return TRUE;                    // return don't change to next frame
+		LED_Wave.Step++;                    // extra add one step
+		ITempB05 = 2;                               // increase step value x 2
+		return FALSE;                 // return don't change to next frame
 #endif
 	}
 	else if (LED_Wave.Speed == _WAVE_SPEED_Fast)
@@ -1003,10 +1004,11 @@ BYTE WaveStopOnce(BYTE bZone)
 			return FALSE;
 		}
 
+#else
+		LED_Wave.Step++;                    // extra add one step
+		ITempB05 = 2;                               // increase step value x 2
+		return FALSE;                  // return don't change to next frame
 #endif
-		LED_Wave.Step++;                // extra add one step
-		ITempB05 = 2;                   // increase step value x 2
-		return FALSE;                   // return don't change to next frame
 	}
 
 	//b3WaitOne = 1;
@@ -1242,141 +1244,6 @@ void DealWaveCustom(BYTE bZone)
 }
 
 /**
- * @brief Monitors and validates Wave mode settings for per-key lighting effects.
- *
- * This function checks if the current lighting configuration matches the Wave effect
- * requirements by validating multiple parameters in sequence:
- * 1. Effect mode - Verifies if Perkey_Wave mode is active and brightness is non-zero
- * 2. Theme mode - Validates against supported themes (Volcano, Jungle, Ocean, Galaxy)
- * 3. Speed synchronization - Checks if speed is set to UnSyncSpeed
- * 4. Direction - Validates wave direction (Left or Right)
- *
- * @note Sets global variable b9UnSyncMatch to TRUE if all conditions match, FALSE otherwise.
- * @note Custom single and multi-color themes are recognized but not processed.
- *
- * @return void
- */
-void WaveModeMonitorWithPerkey(void)
-{
-	BYTE bMatch = FALSE;
-
-	// step 1: effect mode check
-	if (OGH_LightingEffect == Perkey_Wave && LightBrightness != 0)  // perkey animation mode
-	{
-		// step 2: theme check
-		switch (OGH_ShowMode)               // perkey theme mode
-		{
-		case Perkey_Custom_Single:  // 0: custom single color
-			break;
-
-		case Perkey_Custom_Mutil:   // 1: custom mutil color
-			break;
-
-		case Perkey_Theme_Voicano:  // 2: theme Volcano
-			if (IsThemeVolcano(LED_Wave))
-			{
-				bMatch = TRUE;
-			}
-
-			break;
-
-		case Perkey_Theme_Jungle:   // 3: theme jungle
-			if (IsThemeForest(LED_Wave))
-			{
-				bMatch = TRUE;
-			}
-
-			break;
-
-		case Perkey_Theme_Ocean:    // 4: theme ocean
-			if (IsThemeOcean(LED_Wave))
-			{
-				bMatch = TRUE;
-			}
-
-			break;
-
-		case Perkey_Theme_Galaxxy:  // 5: theme galaxy
-			if (IsThemeStarry(LED_Wave))
-			{
-				bMatch = TRUE;
-			}
-
-			break;
-		}
-
-		if (bMatch)
-		{
-			// step 3: Speed check
-			if (OGH_Speed == UnSyncSpeed)           // perkey speed compare with LBar speed
-			{
-				// step 4: direction check
-				switch (OGH_Direction)              // prekey direction mode
-				{
-				case Perkey_Direct_Right:           // about 3, Left to right
-					if (LED_Wave.Direct == _WAVE_to_Right)
-					{
-						b9UnSyncMatch = TRUE;
-						return;
-					}
-
-					break;
-
-				case Perkey_Direct_Left:            // about 2, right to left
-					if (LED_Wave.Direct == _WAVE_to_Left)
-					{
-						b9UnSyncMatch = TRUE;
-						return;
-					}
-
-					break;
-
-				default:
-					break;
-				}
-			}
-		}
-	}
-
-	b9UnSyncMatch = FALSE;
-}
-
-/**
- * @brief Manages unsynchronized wave LED effect execution in Line 7 mode.
- *
- * This function monitors the synchronization state between per-key and light bar modes
- * for wave effects. When synchronized, it runs Line 7 control mode with a fixed speed.
- * When desynchronized, it switches back to EC (Embedded Controller) control mode with
- * the original unsynchronized speed settings.
- *
- * @return TRUE if running in Line 7 control mode (synchronized per-key mode)
- * @return FALSE if running in EC control mode (unsynchronized mode)
- *
- * @note The function uses global flags b9UnSyncMatch and b10UnSyncMatchRun to track
- *       synchronization state transitions.
- * @note Line 7 speed is fixed at 2 units (20ms when multiplied by 10ms base).
- */
-BYTE UnSyncWaveRunInLine7(void)
-{
-	WaveModeMonitorWithPerkey();        // compare Perkey and LBar mode state
-
-	if (b9UnSyncMatch)                  // at unsync mode equal perkey mode?
-	{
-		b10UnSyncMatchRun = 1;           // unsync running line 7
-		Led_Sync_Speed = 2;             // line 7 speed as 2*10ms = 20ms
-		WithPerkeySync_Service();       // display line 7
-		return TRUE;                    // runing line 7 control mode
-	}
-	else if (b10UnSyncMatchRun)
-	{
-		LED_Wave.Speed = UnSyncSpeed;   // recovery the OGH speed config
-		Wave_3_Init();                  // unsync running EC strategy
-	}
-
-	return FALSE;                       // running EC control mode
-}
-
-/**
  * @brief Initializes the Wave 3 LED effect mode.
  *
  * This function sets up the initial state for Wave 3 LED effect including:
@@ -1396,15 +1263,17 @@ BYTE UnSyncWaveRunInLine7(void)
  */
 void Wave_3_Init(void)              // 10ms / 3
 {
-	b10UnSyncMatchRun = 0;                   // unsync running EC strategy
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_Wave, OGH_09_0B_Wave);
+	}
 	UnSyncSpeed = LED_Wave.Speed;           // to record speed	/* 0x203A */
-	//WaveModeMonitorWithPerkey();            //
 	Setup_Wave_Speed();                     // setup speed by OGH /app
 	LED_Wave.Step = 0;                      //
 	CustomPtnIdx = 0;                       // init at custom first pattern
 	bLoopCnt = 0;                           //
 	b3WaitOne = 1;                         // default waiting one step or Double the color level
-	Wave_Debug_Type = 2;                    // volcano/jungle/ocean set effect 2
+	//Wave_Debug_Type = 2;                    // volcano/jungle/ocean set effect 2
 
 	if ((LED_Wave.Direct < _WAVE_to_Right) || (LED_Wave.Direct > _WAVE_to_Down))
 	{
@@ -1442,23 +1311,6 @@ void Wave_3_Init(void)              // 10ms / 3
 void Wave_3_Service(void)              // 10ms / 3
 {
 	BYTE i;
-
-	if (UnSyncWaveRunInLine7()) { return; }     // display at line7 mode, return;
-
-	// if( FgUnSyncWithPerkey && LED_Wave.Duration >= 11 )     // 0x0DF8.6 = 1 to do unsync chase perkey
-	// {
-	//     Perkey_GetVirtualKey7Row();                     // get line7 data to sync with perkey
-	//     if( LedZone[3].bGreen || LedZone[3].bRed || LedZone[3].bBlue )
-	//     {
-	//         return;
-	//     }
-	//     if( LedZone[0].bGreen==0 && LedZone[0].bRed==0 && LedZone[0].bBlue==0 )
-	//     {
-	//         return;
-	//     }
-	//     LED_Wave.Duration = 0;
-	//     LED_Wave.Step = 0;
-	// }
 	LED_Wave.Step++;
 	ITempB05 = GetWaveTotalStep();                  // total step
 

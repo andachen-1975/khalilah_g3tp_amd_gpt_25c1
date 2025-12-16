@@ -1157,7 +1157,7 @@ void ACPI_Cmd_5B_OOBE(void)
 	}
 
 #endif
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 
 	/* For OGH get KB brightness status */
 	if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
@@ -2390,6 +2390,12 @@ void Hook_AA_MsUuidF34(void)
 			SetupTouchpadLed();
 			/* 6. add turn on panel backlight */
 			//wait		IO_EC_BKOFF_ON();
+			/* 7. Initialize keyboard backlight Driver IC */
+#if (HP_4ZONE_ANIMATION_26C1)
+			LED_Init = 0;						/* Start LED Driver IC initial process */
+			LED_Driver = 0;
+			LED_Run_Mode = _Def_Mode_Init;
+#endif
 		}
 
 #if (TYPEC_PD_SUPPORT)

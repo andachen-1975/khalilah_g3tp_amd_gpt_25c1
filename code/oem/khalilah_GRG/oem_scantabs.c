@@ -1938,7 +1938,12 @@ void HotKey_Fn_RIGHT(UINT8 event)
 void HotKey_Fn_Space(UINT8 event)
 {
 #if (HP_4ZONE_ANIMATION_26C1)
-	Keyboard_chg_effects();
+
+	if (event == MAKE_EVENT)
+	{
+		Keyboard_Effects_Change();
+	}
+
 #endif
 }
 

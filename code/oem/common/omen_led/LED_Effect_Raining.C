@@ -411,6 +411,10 @@ BYTE NeedProduceNewRainZone(void)
  */
 void Raining_Init(void)     // 10ms               // 0x13 , 19
 {
+	//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
+	{
+		OGH_LedSetting_Recovery(&LED_OGH_BK_RainDrop, OGH_09_0B_RainDrop);
+	}
 	Init_RainDrop_Pattern();               // initialize the OGH pattern
 	Setup_RainDrop_Speed();                 // setup by OGH/App
 	LED_Rain.Color.bRed = 0;
