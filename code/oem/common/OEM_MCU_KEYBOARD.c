@@ -189,28 +189,37 @@ void MCUKeyboard_FSM_handler(void)
 	case MCUKB_FSM_wr_KeyboardType:
 		KBWR_DATA[0] = 0x00;	/* Default US keyboard */
 
-		switch (u8KB_ID)
+		if (u8KB_ID == 0)
 		{
-		case KB_US4_LA :		/* US4 */
-			KBWR_DATA[0] = 0x01;
-			break;
-
-		case KB_US5_Europe :	/* US5 */
-			KBWR_DATA[0] = 0x02;
-			break;
-
-		case KB_US6_Korea :		/* US6 */
-			KBWR_DATA[0] = 0x03;
-			break;
-
-		case KB_US7_Brazil :	/* US7 */
-			KBWR_DATA[0] = 0x04;
-			break;
-
-		default:
-			KBWR_DATA[0] = 0x00;
-			break;
+			KBWR_DATA[0] = u8KB_ID;
 		}
+		else
+		{
+			KBWR_DATA[0] = u8KB_ID - 1;
+		}
+
+		//switch (u8KB_ID)
+		//{
+		//case KB_US4_LA :		/* US4 */
+		//KBWR_DATA[0] = 0x01;
+		//break;
+
+		//case KB_US5_Europe :	/* US5 */
+		//KBWR_DATA[0] = 0x02;
+		//break;
+
+		//case KB_US6_Korea :		/* US6 */
+		//KBWR_DATA[0] = 0x03;
+		//break;
+
+		//case KB_US7_Brazil :	/* US7 */
+		//KBWR_DATA[0] = 0x04;
+		//break;
+
+		//default:
+		//KBWR_DATA[0] = 0x00;
+		//break;
+		//}
 
 		if (bRWSMBus(MCUKB_SMBusCH, SMbusWB, MCUKB_ADDR, MCUKBCMD_KBID_Reg, KBWR_DATA, 0))
 		{
