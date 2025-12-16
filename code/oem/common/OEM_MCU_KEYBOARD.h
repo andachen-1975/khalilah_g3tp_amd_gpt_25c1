@@ -46,6 +46,7 @@
 	#define Set_KB_Enable_mode		BIT1		/* 0: disable	1: enable */
 	#define Set_ACPI_mode			BIT4		/* 0: disable	1: enable */
 	#define Set_F2_DIAG_mode		BIT5		/* 0: disable	1: enable */
+	#define Set_WinKey_Lock_mode	BIT6		/* 0: disable	1: enable */
 	#define Set_FactoryTest_mode	BIT7		/* 0: disable	1: enable */
 
 	#define MCUKBCMD_FW_ver			0x80		/* MCU Firmware Version (Read) */
