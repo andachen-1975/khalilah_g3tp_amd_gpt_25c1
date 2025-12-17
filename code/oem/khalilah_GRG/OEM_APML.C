@@ -122,7 +122,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC[] =
 	{ WRITE_P3T_VALUE,		{150	,150	,150	,150	,150	,150	,150	}},	// P3T
 	{ WRITE_SPL_VALUE,		{75		,55		,45		,35		,25		,25		,25		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ WRITE_sPPT_VALUE,		{75		,55		,45		,35		,25		,25		,25		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{75		,71		,45		,35		,25		,25		,25		}},	// fPPT		(PPT FAST)
+	{ WRITE_fPPT_VALUE,		{75		,75		,45		,35		,25		,25		,25		}},	// fPPT		(PPT FAST)
 	{ WRITE_VRM_VDD_TDC,	{70		,70		,70		,70		,70		,70		,70		}},	// TDC		(TDC)
 	{ WRITE_VRM_VDD_EDC,	{140	,140	,140	,140	,140	,140	,140	}},	// EDC		(EDC)
 	{ 0x3B,					{75		,71		,45		,35		,25		,25		,25		}},	// APU only	(PPT APU ONLY)
