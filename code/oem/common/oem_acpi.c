@@ -2380,7 +2380,7 @@ void Hook_AA_MsUuidF34(void)
 #if (HP_4ZONE_ANIMATION_26C1)
 
 		/* 0. Initialize keyboard backlight Driver IC */
-		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED) && IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
 		{
 			/* KB LED initial wake on AMD M.S */
 			LED_Init = 0;					/* Start LED Driver IC initial process */
