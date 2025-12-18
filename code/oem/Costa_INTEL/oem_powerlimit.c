@@ -2031,6 +2031,7 @@ void PECI_Dynamic_Set(void)
 	{
 	case TWL_N_9W_TI_UMA:
 	case TWL_N_9W_RTK_UMA:
+	default:
 		u16PL1_HiLimit_Watt = (15*8);
 		u16PL1_LoLimit_Watt = (9*8);
 		u8Thermistor_Temp_HiLimit = 72;
@@ -2087,9 +2088,8 @@ void PECI_Dynamic_Set(void)
 
 	case WCL_U_15W_TI_UMA:
 	case WCL_U_15W_RTK_UMA:
-	default:
-		u16PL1_HiLimit_Watt = (15*8);
-		u16PL1_LoLimit_Watt = (9*8);
+		u16PL1_HiLimit_Watt = (25*8);
+		u16PL1_LoLimit_Watt = (15*8);
 		u8Thermistor_Temp_HiLimit = 72;
 		u8Thermistor_Temp_LoLimit = 53;
 		break;
