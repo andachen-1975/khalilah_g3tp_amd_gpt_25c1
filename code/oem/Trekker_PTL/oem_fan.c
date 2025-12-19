@@ -3654,6 +3654,16 @@ void DoDptfIntEvent(void)		// [CHECKED]
 			&& (!u8HOST_CS_FLAG)
 	   )
 	{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS) // For GPU Sku. TM4
+
+		if (((u8THERMISTOR3_TEMP > u8SENSOR1_PSV_TRIP1) && (u8SENSOR1_PSV_TRIP1 != 0))
+				|| ((u8THERMISTOR3_TEMP < u8SENSOR1_PSV_TRIP0) && (u8SENSOR1_PSV_TRIP0 != 0)))
+		{
+			SET_MASK(u8HP_WMI0, sensor_act1);
+			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
+		}
+
+#endif
 #if (IR_SENSOR_SUPPORT)
 
 		if (((u8IR_SENSOR_TEMP > u8SENSOR1_PSV_TRIP1) && (u8SENSOR1_PSV_TRIP1 != 0))
