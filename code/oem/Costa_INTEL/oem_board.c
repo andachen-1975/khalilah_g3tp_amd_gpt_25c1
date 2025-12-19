@@ -408,8 +408,12 @@ void HookPlatformOCPLimit(void)
 	case TWL_N_9W_RTK_UMA:
 	case TWL_N_15W_TI_UMA:
 	case TWL_N_15W_RTK_UMA:
+	case PTL_H_15W_TI_UMA:
+	case PTL_H_15W_RTK_UMA:
 	case ARL_U_15W_TI_UMA:
 	case ARL_U_15W_RTK_UMA:
+	case WCL_U_15W_TI_UMA:
+	case WCL_U_15W_RTK_UMA:
 		if (IS_MASK_SET(u8BAT1_STATUS, bat_in) && IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 		{
 			if (u8BAT1_Cell == 3)
