@@ -81,12 +81,79 @@
  *
  *
 *****************************************************************************/
-#define SMBUS_CENTER_SUPPORT  				/* Define : for SMBus service center */
+/*
+this project setting.
+SMBUS	CONTROLLER				<===============> SMBUS PINTOUT
+SMb ctrl reg chn A	=> SMbusCh1 <===============> PINTOUT 0 => GPF2/GPF3  =>
+SMb ctrl reg chn B	=> SMbusCh2 <===============> PINTOUT 1 => GPC1/GPC2  =>
+SMb ctrl reg chn C	=> SMbusCh3 <===============> PINTOUT 2 => GPF6/GPF7  =>
+SMb ctrl reg chn D	=> SMbusCh4 <===============> PINTOUT 3 => GPH1/GPH2  =>
+SMb ctrl reg chn E	=> SMbusCh5 <===============> PINTOUT 4 => GPE0/GPE7  =>
+SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
+*/
+
+#define SMBUS_CENTER_SUPPORT				/* Define : for SMBus service center */
 //#define SMBUS_TOOL_SUPPORT				/* Define : for support SMBus utility*/
 //#define SMCLK2_PIN_SEL_SUPPORT			/* Define : SMCLK2-GPC7; undefine : SMCLK2-GPF6 */
 
-#define SMBUS4_SUPPORT        				/* Define : Support SMBUS channel D */
-#define SMBUS5_SUPPORT        				/* Define : Support SMBUS channel E */
+
+//SMBUS [PINOUT] ENABLE  (345678 need enable gcr)
+/* Define : Support SMBUS CLK0/DAT0  GPF2/GPF3 */
+/* Define : Support SMBUS CLK1/DAT1  GPC1/GPC2 */
+/* Define : Support SMBUS CLK2/DAT2  GPF6/GPF7 */
+#define SMB_PIN3_SUPPORT					/* Define : Support SMBUS CLK3/DAT3  GPH1/GPH2 */
+#define SMB_PIN4_SUPPORT					/* Define : Support SMBUS CLK4/DAT4  GPE0/GPE7 */
+//#define SMB_PIN5_SUPPORT					/* Define : Support SMBUS CLK5/DAT5  GPA4/GPA5 */
+//#define SMB_PIN6_SUPPORT					/* Define : Support SMBUS CLK6/DAT6  GPD0/GPD1 */
+//#define SMB_PIN7_SUPPORT					/* Define : Support SMBUS CLK7/DAT7  GPB2/GPH0 */
+//#define SMB_PIN8_SUPPORT					/* Define : Support SMBUS CLK8/DAT8  GPB5/GPE6 */
+
+//SMBUS [HOST] CONTROLLER ENABLE
+#define SMBUS1_SUPPORT						/* Define : Support SMBUS channel A */
+#define SMBUS2_SUPPORT						/* Define : Support SMBUS channel B */
+#define SMBUS3_SUPPORT						/* Define : Support SMBUS channel C */
+#define SMBUS4_SUPPORT						/* Define : Support SMBUS channel D */
+#define SMBUS5_SUPPORT						/* Define : Support SMBUS channel E */
+//#define SMBUS6_SUPPORT					/* Define : Support SMBUS channel F */
+
+#define smb_pinout_select_0			1		/* Define : Support SMBUS CLK0/DAT0  GPF2/GPF3 */
+#define smb_pinout_select_1			2		/* Define : Support SMBUS CLK1/DAT1  GPC1/GPC2 */
+#define smb_pinout_select_2			3		/* Define : Support SMBUS CLK2/DAT2  GPF6/GPF7 */
+#define smb_pinout_select_3			4		/* Define : Support SMBUS CLK3/DAT3  GPH1/GPH2 */
+#define smb_pinout_select_4			5		/* Define : Support SMBUS CLK4/DAT4  GPE0/GPE7 */
+#define smb_pinout_select_5			6		/* Define : Support SMBUS CLK5/DAT5  GPA4/GPA5 */
+#define smb_pinout_select_6			7		/* Define : Support SMBUS CLK6/DAT6  GPD0/GPD1 */
+#define smb_pinout_select_7			8		/* Define : Support SMBUS CLK7/DAT7  GPB2/GPH0 */
+#define smb_pinout_select_8			9		/* Define : Support SMBUS CLK8/DAT8  GPB5/GPE6 */
+
+//SMBUS HOST CONTROLLER PIN SELECT
+#define SMB1_PIN_SEL				smb_pinout_select_0		/*slave in this project*/
+#define SMB2_PIN_SEL				smb_pinout_select_1
+#define SMB3_PIN_SEL				smb_pinout_select_2
+#define SMB4_PIN_SEL				smb_pinout_select_3
+#define SMB5_PIN_SEL				smb_pinout_select_4
+#define SMB6_PIN_SEL				smb_pinout_select_5
+
+//#define SUPPORT_SLAVE_SMB_A
+//#define SUPPORT_SLAVE_SMB_B
+
+//#define SMBSA_PIN_SEL 			smb_pinout_select_0
+//#define SMBSB_PIN_SEL 			smb_pinout_select_1
+
+/*	 NOTE !!!!!!
+ *
+ *	if change default smbus controller pin maaping , need update smbus reset table
+ *		 "default SMBUSA mapping to smclk0/smdat0
+ *		 "default SMBUSB mapping to smclk1/smdat1
+ *		 "default SMBUSC mapping to smclk2/smdat2
+ *		 "default SMBUSD mapping to smclk3/smdat3
+ *		 "default SMBUSE mapping to smclk4/smdat4
+ *		 "default SMBUSF mapping to smclk5/smdat5
+ *
+ */
+
+//#define DEF_CUSTOM_SMBUS_RESET_TABLE
+
 #define FORCE_SEARCH_NEXT					/* Define : Force search next SMBus device */
 /****************************************************************************
  *

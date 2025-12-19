@@ -56,7 +56,7 @@ const BL_Addr Led_4Zone_Addresstable[] =
 #endif
 };
 
-#if (LIGHTING_CONTROL)
+#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 /**
  * @brief Scans and initializes 4-zone keyboard backlight addresses.
  *

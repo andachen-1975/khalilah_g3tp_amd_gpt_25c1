@@ -168,7 +168,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &SMB45P3USH, 	0x01        },
 	{ &SMB4P7A4P0H, 0x00        },
 #ifdef SMBUS1_SUPPORT
-	{ &HOCTL2_A,	HOCTL2_SMHEN	   },
+	{ &HOCTL2_A,	HOCTL2_SMHEN},
 	{ &HOCTL_A, 	0x03		},		/* INTREN + KILL */
 	{ &HOCTL_A, 	0x01		},		/* INTREN */
 	{ &HOSTA_A, 	0xFF		},		/* clear status of SMBUS# */
@@ -205,7 +205,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_E, 	0x01		},
 	{ &HOSTA_E, 	0xFF		},
 	{ &SCLKTS_E,	(0x02|0x08) },
-	//{ &SCLKTS_E,	(0x03|0x08) },	//400khz for test.
+	//{ &SCLKTS_E,	(0x03|0x08) },		/* 400khz for test. */
 #endif
 
 #ifdef SMBUS6_SUPPORT
