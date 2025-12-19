@@ -71,6 +71,12 @@
 #define HP_GAMING_PKEY				FALSE	//TRUE
 #define HP_OMEN_OGH					FALSE	/* True : OGH control SPL/sPPT/fPPT by WMI */
 #define HP_SW_FAN_SUPPORT			FALSE
+#define SUPPORT_FAN_CLEAN					/* Define : Support HP Fan Cleaning function */
+#ifdef SUPPORT_FAN_CLEAN
+	/* Select only one fan clean mode!! */
+	#define FAN_CLEAN_BY_OGH
+	//#define FAN_CLEAN_BY_EC
+#endif
 
 #define CONFIG_ESPI_INTERFACE
 

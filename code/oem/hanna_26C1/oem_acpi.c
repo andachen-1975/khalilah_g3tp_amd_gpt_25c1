@@ -2561,6 +2561,31 @@ void Hook_34_CPUFanRPM(void)
 		u8Fan1_Dbg_RPM = u8SET_FAN1_PWM ;
 	}
 
+#else
+#if defined(SUPPORT_FAN_CLEAN) && defined(FAN_CLEAN_BY_OGH)
+
+	if (u8SET_FAN1_PWM != 0xFF)
+	{
+		if (IS_MASK_SET(u8SET_FAN1_PWM, Fan_Clean_Creek_Enable))
+		{
+			SET_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			u8FanReverseCounter = 32;
+			u8SET_FAN1_PWM &= 0x7F;		/* Save OGH fan1 RPM */
+		}
+		else
+		{
+			CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			u8FanReverseCounter = 0;
+
+			/* W/A: OGH will send 0x7F value when fan clean complete in MAX fan mode */
+			if (u8SET_FAN1_PWM == 0x7F)
+			{
+				u8SET_FAN1_PWM = 0x00;
+			}
+		}
+	}
+
+#endif
 #endif
 }
 
@@ -2587,6 +2612,26 @@ void Hook_35_GPUFanRPM(void)
 		u8Fan2_Dbg_RPM = u8SET_FAN2_PWM;
 	}
 
+#else
+#if defined(SUPPORT_FAN_CLEAN) && defined(FAN_CLEAN_BY_OGH)
+
+	if (u8SET_FAN2_PWM != 0xFF)
+	{
+		if (IS_MASK_SET(u8SET_FAN2_PWM, Fan_Clean_Creek_Enable))
+		{
+			u8SET_FAN2_PWM &= 0x7F; 	/* Save OGH fan2 RPM */
+		}
+		else
+		{
+			/* W/A: OGH will send 0x7F value when fan clean complete in MAX fan mode */
+			if (u8SET_FAN2_PWM == 0x7F)
+			{
+				u8SET_FAN2_PWM = 0x00;
+			}
+		}
+	}
+
+#endif
 #endif
 }
 
@@ -3290,7 +3335,7 @@ void Hook_EC_OGHFullFanMode(void)
 
 	}
 #endif
-#ifdef SUPPORT_FAN_CLEAN
+#if defined(SUPPORT_FAN_CLEAN) && defined(FAN_CLEAN_BY_EC)
 
 	if (IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN)
 			!= IS_MASK_SET(u8MISC_FLAG1, FAN_AUTO_CLEAN_EN_LAST))

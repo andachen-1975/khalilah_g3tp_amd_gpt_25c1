@@ -827,6 +827,7 @@ typedef struct _ACPI_EC_SMBUS
 #define u16BAT_TRIP_POINT_Hi      	ECMEM_U8(ECRAM+0x31) 	/* Battery Trip Point */
 #define u16BAT1_CYCLE     			ECMEM_U16(ECRAM+0x32) 	/* Battery cycle count */
 #define u8SET_FAN1_PWM				ECMEM_U8(ECRAM+0x34)	/* Set Fan #1 PWM */
+#define Fan_Clean_Creek_Enable		BIT7
 #define u8SET_FAN2_PWM				ECMEM_U8(ECRAM+0x35)  	/* Set Fan #2 PWM */
 #define u8FAN_CTRL_OWNER			ECMEM_U8(ECRAM+0x36)	/* Fan contol mode */
 #if (PLATFORM_ID == AMD_PLATFORM)

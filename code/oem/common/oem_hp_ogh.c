@@ -38,7 +38,7 @@
 void HpOghInit(void)
 {
 	u8HP_OGH_FLAG = 0;
-#ifdef SUPPORT_FAN_CLEAN
+#if defined(SUPPORT_FAN_CLEAN) && defined(FAN_CLEAN_BY_EC)
 	u8MISC_FLAG1 &= 0xC0;
 #else
 	u8MISC_FLAG1 = 0;
