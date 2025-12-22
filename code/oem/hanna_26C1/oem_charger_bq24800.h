@@ -254,7 +254,11 @@
 	#define REG37_EN_HYBRID_BOOST		BIT2
 	#define REG37_BOOST_STAT			BIT1
 	#define REG37_FPDM_FALL				BIT0
-	#define BQ24800_0x37_Setting		0x1A40
+	#if (PROJECT_PLATFORM == G3WA_ARL_HXR)
+		#define BQ24800_0x37_Setting		0x1A60
+	#else
+		#define BQ24800_0x37_Setting		0x1A40
+	#endif
 
 	/*
 	* BQ24800 REG 0x3C PROCHOT Option #0
@@ -318,8 +322,13 @@
 	#define BQ24800_0x3C_Setting_180W	0x3A54		// NEED TO CHECK 0618 ???
 	#define BQ24800_0x3C_Setting_200W	0x5A54
 	#define BQ24800_0x3C_Setting_230W	0x5A54
-	#define BQ24800_0x3C_Setting_280W	0x6254
-	#define BQ24800_0x3C_Setting_330W	0x5A54
+	#if (PROJECT_PLATFORM == G3WB_PTL_H)
+		#define BQ24800_0x3C_Setting_280W	0x6254
+		#define BQ24800_0x3C_Setting_330W	0x5A54
+	#else
+		#define BQ24800_0x3C_Setting_280W	0x5A54
+		#define BQ24800_0x3C_Setting_330W	0x5254
+	#endif
 
 	#define BQ24800_0x3C_Setting_PD_45W		0x1254
 	#define BQ24800_0x3C_Setting_PD_65W		0x0A54
@@ -498,7 +507,11 @@
 
 	//#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 	//#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
-	#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+	#if (PROJECT_PLATFORM == G3WB_PTL_H)
+		#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
+	#else
+		#define BOOST_INPUT_CURRENT_RATIO			9500 // 95%
+	#endif
 
 	#define SCStep_FailCounter          3       // Re-Try times of setting charger
 
