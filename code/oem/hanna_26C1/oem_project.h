@@ -572,7 +572,7 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 #define HP_FAN_RUN_TIME_CHECK		TRUE	// true : run time check fan rpm function
 #define SUPPORT_FAN_90A				FALSE
 #define SUPPORT_FAN_ERROR_LOG		TRUE	// true : log fan error
-#define DISABLE_FAN_ERRORS			TRUE//FALSE	// True : Disable Fan error in DB SMT.
+#define DISABLE_FAN_ERRORS			FALSE	// True : Disable Fan error in DB SMT.
 #define VGA_TEMP_SENSOR_SUPPORT     TRUE    // True : Support VGA thermal sensor Nvidia
 #define TEMP_SENSOR_1_SUPPORT      	FALSE   // True : Support thermal sensor 1
 #define TEMP_SENSOR_2_SUPPORT      	FALSE   // True : Support thermal sensor 2
