@@ -1238,7 +1238,7 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 #ifdef SUP_KB_LED_PWR_DEBUG
 		RamDebug(0xCC);
 		RamDebug(0x04);
-#endif		
+#endif
 #endif
 	}
 }
@@ -1315,7 +1315,7 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 #ifdef SUP_KB_LED_PWR_DEBUG
 		RamDebug(0xCC);
 		RamDebug(0x05);
-#endif		
+#endif
 #endif
 	}
 
