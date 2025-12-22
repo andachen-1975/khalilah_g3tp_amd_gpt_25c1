@@ -63,14 +63,14 @@ typedef enum
 /*
  * Fan Always on RPM
  */
-#define Fan1AlwaysOnSpeed			18		/* Fan 1 Set always on when HPCC exist */
-#define Fan2AlwaysOnSpeed			16		/* Fan 2 Set always on when HPCC exist */
+#define Fan1AlwaysOnSpeed			16		/* Fan 1 Set always on when HPCC exist */
+#define Fan2AlwaysOnSpeed			18		/* Fan 2 Set always on when HPCC exist */
 
 /*
  * Fan Max RPM
  */
-#define K_FAN1_MAX_SPEED			55
-#define K_FAN2_MAX_SPEED			58
+#define K_FAN1_MAX_SPEED			54
+#define K_FAN2_MAX_SPEED			56
 
 /*
  * TM6 Fan Override
@@ -82,8 +82,8 @@ typedef enum
  * performance mode : 46 DB
  * balance mode : 40 DB
  */
-#define K_FAN1_BIOS_FLASH_SPEED		40		/* 46 DB */
-#define K_FAN2_BIOS_FLASH_SPEED		43
+#define K_FAN1_BIOS_FLASH_SPEED		39		/* 46 DB */
+#define K_FAN2_BIOS_FLASH_SPEED		41
 
 /*
  * CPU setting
