@@ -180,7 +180,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_A, 	0x03		},		/* INTREN + KILL */
 	{ &HOCTL_A, 	0x01		},		/* INTREN */
 	{ &HOSTA_A, 	0xFF		},		/* clear status of SMBUS# */
-	{ &SCLKTS_A,	(0x02|0x08)	},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+	{ &SCLKTS_A,	(0x02|0x08) },		/* 0x02 = 100KHz ; 0x03 = 400KHz */
 #endif
 
 #ifdef SMBUS2_SUPPORT
@@ -188,7 +188,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_B, 	0x03		},
 	{ &HOCTL_B, 	0x01		},
 	{ &HOSTA_B, 	0xFF		},
-	{ &SCLKTS_B,	(0x02|0x08)	},
+	{ &SCLKTS_B,	(0x02|0x08) },
 #endif
 
 #ifdef SMBUS3_SUPPORT
@@ -196,7 +196,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_C, 	0x03		},
 	{ &HOCTL_C, 	0x01		},
 	{ &HOSTA_C, 	0xFF		},
-	{ &SCLKTS_C,	(0x02|0x08)	},
+	{ &SCLKTS_C,	(0x02|0x08) },
 #endif
 
 #ifdef SMBUS4_SUPPORT
@@ -204,7 +204,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_D, 	0x03		},
 	{ &HOCTL_D, 	0x01		},
 	{ &HOSTA_D, 	0xFF		},
-	{ &SCLKTS_D,	(0x02|0x08)	},		/* 0x02 = 100KHz ; 0x03 = 400KHz */
+	{ &SCLKTS_D,	(0x02|0x08) },		/* 0x02 = 100KHz ; 0x03 = 400KHz */
 #endif
 
 #ifdef SMBUS5_SUPPORT
@@ -212,8 +212,8 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_E, 	0x03		},
 	{ &HOCTL_E, 	0x01		},
 	{ &HOSTA_E, 	0xFF		},
-	{ &SCLKTS_E,	(0x02|0x08)	},
-	//{ &SCLKTS_E,	(0x03|0x08)	},		/* 400khz for test. */
+	{ &SCLKTS_E,	(0x02|0x08) },
+	//{ &SCLKTS_E,	(0x03|0x08) },		/* 400khz for test. */
 #endif
 
 #ifdef SMBUS6_SUPPORT
@@ -221,7 +221,7 @@ const sREG_INIT_DEF Init_SMBus_table[] =
 	{ &HOCTL_F, 	0x03		},
 	{ &HOCTL_F, 	0x01		},
 	{ &HOSTA_F, 	0xFF		},
-	{ &SCLKTS_F,	(0x02|0x08)	},
+	{ &SCLKTS_F,	(0x02|0x08) },
 #endif
 };
 
