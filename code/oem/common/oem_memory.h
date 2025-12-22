@@ -4027,7 +4027,9 @@ typedef struct _PD_FW_VER
 #define asPDCntS					((T_PD_RETRY_*)(OEMRAM10+0x1A))
 /* [0x1D:0x1A] - asPDCntS[0] */
 /* [0x21:0x1E] - asPDCntS[1] */
-/* Free 0x1022 ~ 0x102F */
+
+#define u8PD_UCSI_ALT_ErrCnt		ECMEM_U8(OEMRAM10+0x22)
+/* Free 0x1023 ~ 0x102F */
 
 typedef struct _PD_Cmd_Data
 {

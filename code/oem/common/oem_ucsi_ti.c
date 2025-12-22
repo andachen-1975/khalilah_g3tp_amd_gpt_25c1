@@ -1721,6 +1721,9 @@ void lpm_get_alternate_modes(void)		// [CHECKED]
 		u8SVID_Array_Idx = 0;
 		u8MID_Array_Idx = 0;
 		u8PD_ALT_Array_Idx = 0;
+#if (!SUPPORT_TI_6699x)
+		u8PD_UCSI_ALT_ErrCnt = 0;
+#endif
 
 		if (recipient == RECIPIENT_CONN)
 		{
@@ -1779,6 +1782,18 @@ void lpm_get_alternate_modes(void)		// [CHECKED]
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_2;
 		}
 
+#if (!SUPPORT_TI_6699x)
+		else
+		{
+			u8PD_UCSI_ALT_ErrCnt++;
+
+			if (u8PD_UCSI_ALT_ErrCnt >= 3)
+			{
+				PPM_CMD_COMPLETED(0, 0);
+			}
+		}
+
+#endif
 		break;
 
 	case ti_get_alt_mode_2:
@@ -1844,6 +1859,13 @@ void lpm_get_alternate_modes(void)		// [CHECKED]
 			pPPM.u8ProcessCmd_step = ti_get_alt_mode_4;
 		}
 
+#if (!SUPPORT_TI_6699x)
+		else
+		{
+			PPM_CMD_COMPLETED(0, 0);
+		}
+
+#endif
 		break;
 
 	case ti_get_alt_mode_4:
