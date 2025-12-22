@@ -115,6 +115,11 @@ typedef enum
 
 #define K_FAN1_MAX_SPEED_ARL_45W		48
 #define K_FAN2_MAX_SPEED_ARL_45W		52
+
+#define K_FAN1_MAX_SPEED_WCL_15W_16Inch	42
+#define K_FAN2_MAX_SPEED_WCL_15W_16Inch	0
+#define K_FAN1_MAX_SPEED_WCL_15W_17Inch	43
+#define K_FAN2_MAX_SPEED_WCL_15W_17Inch	0
 /*
  * TM6 Fan Override
  */
@@ -151,6 +156,11 @@ typedef enum
 
 #define T_FAN_OVERRIDE_ON_TEMP_ARL_45W_16Inch	72
 #define T_FAN_OVERRIDE_OFF_TEMP_ARL_45W_16Inch	55
+
+#define T_FAN_OVERRIDE_ON_TEMP_WCL_15W_16Inch	71
+#define T_FAN_OVERRIDE_OFF_TEMP_WCL_15W_16Inch	66
+#define T_FAN_OVERRIDE_ON_TEMP_WCL_15W_17Inch	71
+#define T_FAN_OVERRIDE_OFF_TEMP_WCL_15W_17Inch	68
 /* SVTP test define
  * performance mode : 46 DB
  * balance mode : 40 DB
@@ -208,6 +218,11 @@ typedef enum
 
 #define TLOCAL_PROCHOT_ON_ARL_45W			74
 #define TLOCAL_PROCHOT_OFF_ARL_45W			55
+
+#define TLOCAL_PROCHOT_ON_WCL_15W_16Inch	74
+#define TLOCAL_PROCHOT_OFF_WCL_15W_16Inch	40
+#define TLOCAL_PROCHOT_ON_WCL_15W_17Inch	71
+#define TLOCAL_PROCHOT_OFF_WCL_15W_17Inch	60
 /*
  * EC Shutdown : Local Temperature over limit and timeout
  */
@@ -244,6 +259,11 @@ typedef enum
 
 #define TLOCAL_LID_CLOSE_SHUTDOWN_ARL_45W			77
 #define TIME_LOCAL_SHUTDOWN_ARL_45W					0
+
+#define TLOCAL_LID_CLOSE_SHUTDOWN_WCL_15W_16Inch	77
+#define TIME_LOCAL_SHUTDOWN_WCL_15W_16Inch			0
+#define TLOCAL_LID_CLOSE_SHUTDOWN_WCL_15W_17Inch	73
+#define TIME_LOCAL_SHUTDOWN_WCL_15W_17Inch			0
 /*
  * EC S4 : Local Temperature over limit and timeout
  */
@@ -276,6 +296,10 @@ typedef enum
 #define TLOCAL_LID_CLOSE_S4_ARL_45W					75
 #define TIME_LOCAL_S4_ARL_45W						10
 
+#define TLOCAL_LID_CLOSE_S4_WCL_15W_16Inch			76
+#define TIME_LOCAL_S4_WCL_15W_16Inch				10
+#define TLOCAL_LID_CLOSE_S4_WCL_15W_17Inch			72
+#define TIME_LOCAL_S4_WCL_15W_17Inch				10
 /*
  * EC Hiberantion : Local Temperature over limit and timeout
  */
@@ -312,6 +336,11 @@ typedef enum
 
 #define TLOCAL_HOT_S4_ARL_45W				80
 #define TIME_LOCAL_HOT_S4_ARL_45W			10
+
+#define TLOCAL_HOT_S4_WCL_15W_16Inch		82
+#define TIME_LOCAL_HOT_S4_WCL_15W_16Inch	20
+#define TLOCAL_HOT_S4_WCL_15W_17Inch		78
+#define TIME_LOCAL_HOT_S4_WCL_15W_17Inch	20
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
@@ -342,6 +371,11 @@ typedef enum
 #define	Fanlock_S4_Time_ARL_15W				180
 #define	Fanlock_S4_Temp_ARL_45W				47
 #define	Fanlock_S4_Time_ARL_45W				180
+
+#define	Fanlock_S4_Temp_WCL_15W_16Inch		44
+#define	Fanlock_S4_Time_WCL_15W_16Inch		180
+#define	Fanlock_S4_Temp_WCL_15W_17Inch		46
+#define	Fanlock_S4_Time_WCL_15W_17Inch		180
 /*
  * OST IR Sensor K/D/O/KL values
  */
