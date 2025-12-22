@@ -247,20 +247,6 @@ void HookPlatformOCPLimit(void)
 		break;
 	}
 
-	u8SMART_ADAPTER_ID = u8Adapter_Id + (u8SUITABLE_ADAPTER_ID << 4);
-
-	if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable)
-			&& Is_Pd_Port_Enable())
-	{
-		SetPDAdpOcpMode();
-	}
-	else
-	{
-		SetBarrelAdpOCP();
-	}
-
-	if (SystemIsS0 && IS_MASK_SET(u8SYS_MISC1, acpi_os))
-	{
-		u8APML_Update_Time = 2;
-	}
+	SET_MASK(u8POWER_FLAG2,smart_adp_error);
+	
 }
