@@ -2090,7 +2090,7 @@ void OEM_SX_S0CommVar(void)
 	if (u8BIOS_SerrLED == 0)
 	{
 		u8SYS_ERR_LED = 0;
-		u16CPU_Present_Count = 100;
+		u16CPU_Present_Count = 500;
 	}
 
 #if 0
@@ -4250,7 +4250,7 @@ void Hook_LPCRST(void)
 	if (u8BIOS_SerrLED == 0)
 	{
 		u8SYS_ERR_LED = 0;
-		u16CPU_Present_Count = 100;
+		u16CPU_Present_Count = 500;
 	}
 
 	u8BAT1_Critical_Time = 0;
