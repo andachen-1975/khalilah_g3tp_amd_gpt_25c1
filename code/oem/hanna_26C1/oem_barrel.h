@@ -48,9 +48,9 @@
 #define ADP_230W_H              160
 
 #define ADP_280W_L              161
-#define ADP_280W_H              214
+#define ADP_280W_H              195
 
-#define ADP_330W_L              215
+#define ADP_330W_L              196		/* Added HP new 330W adapter ID (51.1K ohm)*/
 #define ADP_330W_H              253
 
 #define ADP_Unknow_L            254

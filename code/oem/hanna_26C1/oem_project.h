@@ -905,12 +905,14 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			TRUE
 	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOZ				FALSE
 #else
 	#define PMIC_FW_UPDATE_MPS_CPU			FALSE
 	#define PMIC_FW_UPDATE_MPS_GPU			FALSE
 	#define PMIC_FW_UPDATE_UPI              FALSE
 	#define PMIC_FW_UPDATE_RICHTEK			FALSE
 	#define PMIC_FW_UPDATE_AOS				FALSE
+	#define PMIC_FW_UPDATE_AOZ				FALSE
 #endif
 
 #if PMIC_FW_UPDATE_RICHTEK

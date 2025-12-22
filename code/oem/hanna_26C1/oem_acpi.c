@@ -425,6 +425,9 @@ const sECRamSS  asECRamSS[] =
 	{&u8DEVICE_FLAG,				Hook_F0_DDS_Mode				},
 	{&u8BIOS_DDS_PWM,				Hook_B8_DDS_PWM 				},
 #endif
+#ifdef SUP_FA_LED_TEST_WA
+	{&u8FACTORY_LED_TEST1,			Hook_C7_LED_TEST				},
+#endif
 };
 
 /**
@@ -2421,7 +2424,12 @@ void Hook_AA_MsUuidF34(void)
 
 #endif
 #endif
-#else
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		/* Update system status to KB MCU after get RumMode */
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		RamDebug(0x34);
+#endif
+#else	/* Intel Platform */
 #ifdef HP_CONNECTEDSTANDBY
 
 		if (u8Cs_Entry_LedOff && (!u8HOST_CS_FLAG))
@@ -2430,6 +2438,7 @@ void Hook_AA_MsUuidF34(void)
 			u8Cs_Entry_LedOff = 0;
 		}
 
+		u16PanelOff_LEDOff_Time = 0;
 		TS_EN_ON();
 		SET_MASK(u8PLATFORM_MISC, touch_screen_en);
 #endif /*HP_CONNECTEDSTANDBY*/
@@ -2505,6 +2514,11 @@ void Hook_CA_MsUuidF56(void)
 		InitThermalTable1();
 		InitThermalTable2();
 		/* select fan level */
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		/* Update system status to KB MCU after get RumMode */
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		RamDebug(0x56);
 #endif
 	}
 	else
@@ -3276,6 +3290,32 @@ void Hook_F9_BIOSMode(void)
 #endif
 }
 
+#ifdef SUP_FA_LED_TEST_WA
+void Hook_C7_LED_TEST(void)
+{
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
+	{
+#ifdef SUP_KB_LED_PWR
+		KB_LED_PWR_ON();
+#endif //def SUP_KB_LED_PWR
+	}
+	else
+	{
+		if ((SystemIsS0) && (Read_LID()))
+		{
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_OFF();
+#endif
+		}
+		else
+		{
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_ON();
+#endif
+		}
+	}
+}
+#endif
 /**
  * @brief Sets up the C8 register by initializing thermal tables.
  *
@@ -3474,6 +3514,10 @@ void Hook_53_CPUId(void)
 #endif
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
+#endif
+#if (PLATFORM_ID==AMD_PLATFORM)
+	AmdSetSystemPowerState(PState_WrECRAM_53H);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
 #endif
 }
 

@@ -40,7 +40,7 @@ const pBARREL_ID_DATA ADC_BARREL_ID_TBL[] =
 	/*08*/	{	ADP_200W_L,		ADP_200W_H,		ADP_BARL_200W,		BARREL_200W,	BARREL_VOLT,	BARREL_200W_OCP,	},
 	/*09*/	{	ADP_230W_L,		ADP_230W_H,		ADP_BARL_230W,		BARREL_230W,	BARREL_VOLT,	BARREL_230W_OCP,	},
 	/*10*/	{	ADP_280W_L,		ADP_280W_H,		ADP_BARL_280W,		BARREL_280W,	BARREL_VOLT_20,	BARREL_280W_OCP,	},
-	/*11*/	{	ADP_330W_L,		ADP_330W_H,		ADP_BARL_330W,		BARREL_330W,	BARREL_VOLT_20,	BARREL_330W_OCP,	},
+	/*11*/	{	ADP_330W_L,		ADP_330W_H,		ADP_BARL_330W,		BARREL_330W,	BARREL_VOLT,	BARREL_330W_OCP,	},
 	/*12*/	{	ADP_Unknow_L,	ADP_Unknow_H,	ADP_BARL_45W,		BARREL_45W,		BARREL_VOLT,	BARREL_45W_OCP,		},
 };
 
@@ -1156,7 +1156,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 #ifdef SUP_20W_PD_ADP
 					if (u16PD_SysWatt >= (20*2))
 #else
+#ifdef SUP_MINI_SPEC_PD_45W
+					if (u16PD_SysWatt >= (45*2))
+#else
 					if (u16PD_SysWatt >= (65*2))
+#endif
 #endif
 					{
 						return 0;
@@ -1228,7 +1232,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 				{
 				case (System_45W):
 				case (System_65W):
+#ifdef SUP_PD_15W_S5_CHARGE
+					if (u16PD_SysWatt >= (15*2))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}
@@ -1241,7 +1249,11 @@ UINT8 CheckSystemAdpTooSmall(void)
 
 				case (System_90W):
 				case (System_100W):
+#ifdef SUP_PD_15W_S5_CHARGE
+					if (u16PD_SysWatt >= (15*2))
+#else
 					if (u16PD_SysWatt >= (45*2))
+#endif
 					{
 						return 0;
 					}

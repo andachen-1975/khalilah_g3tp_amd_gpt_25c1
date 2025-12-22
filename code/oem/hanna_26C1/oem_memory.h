@@ -552,7 +552,8 @@ typedef struct _IVT_DBG
 #define u8BIOS_Menu_HotKey			ECMEM_U8(OEMRAM2+0x69)
 #define	u8CrisisKey_Status_Step		ECMEM_U8(OEMRAM2+0x6A)
 #define	u8KB_S3_On_Time				ECMEM_U8(OEMRAM2+0x6B)
-/* Free 0x026C ~ 0x026F */
+#define	u8KB_Wake_entry				ECMEM_U8(OEMRAM2+0x6C)
+/* Free 0x026D ~ 0x026F */
 
 #define u8TPD_Vendor			    ECMEM_U8(OEMRAM2+0x70)
 #define u8TPD_Mode              	ECMEM_U8(OEMRAM2+0x71)
@@ -2451,6 +2452,14 @@ typedef struct _SYS_AVG_I
 #define PState_NV_Status			0x0A
 #define PState_Factory_Mode			0x0B
 #define PState_LPCRST				0x0C
+#ifdef SUP_AMD_CPU_ID
+	#define PState_WrECRAM_53H		0x0D
+#endif
+#if (PLATFORM_ID == AMD_PLATFORM)
+	#define PState_BATIn			0x0E
+	#define PState_BATOut			0x0F
+#endif
+
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
@@ -5009,6 +5018,29 @@ typedef struct _MSG_INFO
 	#define u8AOS_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x12)
 	#define AOS_CPU_Force_Update			BIT0
 	#define u8AOS_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
+	/* Free 0x1E14 ~ 0x1E2F */
+#elif (PMIC_FW_UPDATE_AOZ)
+	#define u8AOZVcore_Device_ID_CHIP		ECMEM_U8(OEMRAM1E+0x00)
+	#define u8AOZVcore_Project_ID_CHIP		ECMEM_U8(OEMRAM1E+0x01)
+	#define u8AOZVcore_FW_Rev_ID_CHIP		ECMEM_U8(OEMRAM1E+0x02)
+	#define u8AOZVcore_Revision_ID_CHIP		ECMEM_U8(OEMRAM1E+0x03)
+	#define u8AOZVcore_Project_ID_TBL		ECMEM_U8(OEMRAM1E+0x04)
+	#define u8AOZVcore_Revision_ID_TBL		ECMEM_U8(OEMRAM1E+0x05)
+	#define u8AOZVcore_Device_ID_TBL		ECMEM_U8(OEMRAM1E+0x06)
+	#define u8AOZVcore_Device_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x07)
+	#define u8AOZVcore_Project_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x08)
+	#define u8AOZVcore_FW_Rev_ID_ReadBack	ECMEM_U8(OEMRAM1E+0x09)
+	#define u8AOZVcore_New_Address_TBL		ECMEM_U8(OEMRAM1E+0x0A)
+	/* Free 0x1E0B ~ 0x1E0F */
+
+	#define u8AOZVcore_CRC_Cnt				ECMEM_U8(OEMRAM1E+0x0E)
+	#define u8AOZVcore_Rewrit_Cnt			ECMEM_U8(OEMRAM1E+0x0F)
+
+	#define u8AOZ_CPU_Fail_Status			ECMEM_U8(OEMRAM1E+0x10)
+	#define u8AOZ_CPU_Update_Step			ECMEM_U8(OEMRAM1E+0x11)
+	#define u8AOZ_CPU_MSIC					ECMEM_U8(OEMRAM1E+0x12)
+	#define AOZ_CPU_Force_Update			BIT0
+	#define u8AOZ_CPU_Force_Index			ECMEM_U8(OEMRAM1E+0x13)
 	/* Free 0x1E14 ~ 0x1E2F */
 #endif
 #define u8_PMIC_Device_Type				ECMEM_U8(OEMRAM1E+0x30)
