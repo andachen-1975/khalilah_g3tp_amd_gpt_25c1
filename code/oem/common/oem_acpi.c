@@ -1235,6 +1235,10 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x04);
+#endif		
 #endif
 	}
 }
@@ -1287,6 +1291,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		SET_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCB);
+		RamDebug(0x05);
+#endif
 #endif
 	}
 	else
@@ -1304,6 +1312,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x05);
+#endif		
 #endif
 	}
 
@@ -2408,6 +2420,13 @@ void Hook_AA_MsUuidF34(void)
 			SetupTouchpadLed();
 			/* 6. add turn on panel backlight */
 			//wait		IO_EC_BKOFF_ON();
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCC);
+			RamDebug(0x0A);
+#endif
+#endif
 		}
 
 #if (TYPEC_PD_SUPPORT)
@@ -3310,6 +3329,10 @@ void Hook_C7_LED_TEST(void)
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x06);
+#endif
 #endif //def SUP_KB_LED_PWR
 	}
 	else
@@ -3318,12 +3341,20 @@ void Hook_C7_LED_TEST(void)
 		{
 #ifdef SUP_KB_LED_PWR
 			KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCB);
+			RamDebug(0x06);
+#endif
 #endif
 		}
 		else
 		{
 #ifdef SUP_KB_LED_PWR
 			KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCC);
+			RamDebug(0x07);
+#endif
 #endif
 		}
 	}

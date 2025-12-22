@@ -562,16 +562,28 @@ UINT8 PF_SSD_ON(void)
  */
 UINT8 PF_KB_LED_PWR_ON(void)
 {
+#ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+	RamDebug(0xCC);
+	RamDebug(0x01);
+#endif
 	return 1;
+#endif
 }
 /*
  * Turn off KB LED PWR
  */
 UINT8 PF_KB_LED_PWR_OFF(void)
 {
+#ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+	RamDebug(0xCB);
+	RamDebug(0x01);
+#endif
 	return 1;
+#endif
 }
 
 
@@ -811,6 +823,8 @@ UINT8 PF_MAINON_OFF_S3(void)
 	LTE_POWER_OFF();
 #ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_OFF();
+	RamDebug(0xCB);
+	RamDebug(0x02);
 #endif //def SUP_KB_LED_PWR
 	SSD1_PWR_OFF();
 	SSD2_PWR_OFF();
@@ -853,7 +867,11 @@ UINT8 PF_MAINON_OFF(void)
 #endif
 	MAINON_OFF();
 	LTE_POWER_OFF();
+#ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_OFF();
+	RamDebug(0xCB);
+	RamDebug(0x03);
+#endif //def SUP_KB_LED_PWR
 #if (PLATFORM_ID == AMD_PLATFORM)
 	/* AMD NVME D3 cold control flow
 	 * NVME(SSD) power off control by EC when system enter S4/S5
@@ -933,8 +951,8 @@ UINT8 PF_Read_HWPG(void)
 UINT8 ANX7212_WRITE_REG(void)
 {
 	UINT8 u8Temp, u8Result = FALSE;
-	RamDebug(0xCA);
-	RamDebug(0x72);
+	//RamDebug(0xCA);
+	//RamDebug(0x72);
 	u8Temp = 0xC4;
 	//ANX_LED_Hi();
 
@@ -968,15 +986,15 @@ UINT8 ANX7212_WRITE_REG(void)
 	if (u8Result)
 	{
 		/* ANX7212 write patch OK */
-		RamDebug(0x72);
-		RamDebug(0x12);
+		//RamDebug(0x72);
+		//RamDebug(0x12);
 	}
 	else
 	{
 		DelayXms(5);
 		/* I2C bus fail or Not Analogix eDP mux */
-		RamDebug(0x84);
-		RamDebug(0x61);
+		//RamDebug(0x84);
+		//RamDebug(0x61);
 	}
 
 	//ANX_LED_Lo();
