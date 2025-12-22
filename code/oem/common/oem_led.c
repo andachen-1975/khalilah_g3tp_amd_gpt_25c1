@@ -824,6 +824,10 @@ void TurnOnAllLED(void)
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x09);
+#endif
 #endif
 		CLEAR_MASK(u8KBLed_Event, CS_Leave_LED);
 	}

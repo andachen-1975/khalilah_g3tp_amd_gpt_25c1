@@ -864,6 +864,8 @@ void CS_User_Absent(void)
 							EnterKBLedOffState();
 #ifdef SUP_KB_LED_PWR
 							KB_LED_PWR_OFF();
+							RamDebug(0xCB);
+							RamDebug(0x07);
 #endif
 						}
 

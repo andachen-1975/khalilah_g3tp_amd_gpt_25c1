@@ -621,6 +621,10 @@ void PM2_Cmd_70(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x02);
+#endif
 #endif
 	}
 }
@@ -649,6 +653,8 @@ void PM2_Cmd_71(void)
 		SET_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_OFF();
+		RamDebug(0xCB);
+		RamDebug(0x04);
 #endif
 	}
 	else
@@ -666,6 +672,10 @@ void PM2_Cmd_71(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x03);
+#endif
 #endif
 	}
 

@@ -1634,6 +1634,10 @@ void LID_Close(void)
 	FNLK_LED_OFF();
 #ifdef SUP_KB_LED_PWR
 	KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+	RamDebug(0xCB);
+	RamDebug(0x08);
+#endif
 #endif
 
 	if (SystemIsS0)
@@ -1754,6 +1758,10 @@ void LID_Open(void)
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x08);
+#endif
 #endif
 
 		if (IS_MASK_CLEAR(u8FACTORY_LED_TEST1,factory_led_mode))
