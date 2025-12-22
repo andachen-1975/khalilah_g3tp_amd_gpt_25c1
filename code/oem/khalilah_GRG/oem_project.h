@@ -76,6 +76,12 @@
 #define HP_SW_FAN_SUPPORT			TRUE	/* True : softeware fan eature */
 #define SUPPORT_FAN_CLEAN					/* Define : Support HP Fan Cleaning function */
 
+#ifdef SUPPORT_FAN_CLEAN
+	/* Select only one fan clean mode!! */
+	#define FAN_CLEAN_BY_OGH
+	//#define FAN_CLEAN_BY_EC
+#endif
+
 #define CONFIG_ESPI_INTERFACE
 #define ANX7212_SI_PATCH_WA
 
