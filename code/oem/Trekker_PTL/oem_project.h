@@ -600,7 +600,9 @@
 //-----------------------------------------------------------------------------
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
 #define SUP_DDT_NOTIFY
-
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#define SUP_DPTF_DP_INBAG
+#endif
 
 //-----------------------------------------------------------------------------
 // Mailbox (back door)

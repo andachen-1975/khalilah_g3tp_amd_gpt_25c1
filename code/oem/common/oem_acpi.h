@@ -132,6 +132,9 @@
 #define Q_DPTF_EVENT             	0xF1        // DPTF trip point up event
 #define Q_BTP_EVENT                 0xF2        // BTP notify BIOS
 #define Q_DPTF_Alive_event			0xF3		// DPTF(DTT) alive event
+#ifdef SUP_DPTF_DP_INBAG
+#define Q_DPTF_InBag_DP_event		0xF4		// DPTF(DTT) alive event
+#endif
 
 extern void Hook_62PortDebug(void);
 extern void Hook_66PortDebug(void);
