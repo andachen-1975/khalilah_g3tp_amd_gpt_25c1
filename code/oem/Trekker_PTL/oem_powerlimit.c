@@ -971,7 +971,14 @@ void PECI_Dynamic_Set(void)
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	u16PL1_HiLimit_Watt = 25;
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
-	u16PL1_HiLimit_Watt = 45;
+	if (u8Board_Id == PTL_H_UMA_H404_4Xe)
+	{
+		u16PL1_HiLimit_Watt = 35;
+	}
+	else
+	{
+		u16PL1_HiLimit_Watt = 45;
+	}
 #else
 
 	switch (u8Board_Id)
