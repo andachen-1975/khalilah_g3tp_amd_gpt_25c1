@@ -63,9 +63,9 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Trekker 1.0 PTL-H 25C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55361M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "55371M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "553600";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "553700";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == Agusta_PTL_UMA)
