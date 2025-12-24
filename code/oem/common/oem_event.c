@@ -396,7 +396,7 @@ void AdapterIn(void)
 		 */
 		ACPRESENT_ON();
 
-		if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PortEnable))
+		if (IS_MASK_CLEAR(u8Barrel_Status3, Adp_PowerSource))
 		{
 			HookPdAdapterInProtection();
 		}
