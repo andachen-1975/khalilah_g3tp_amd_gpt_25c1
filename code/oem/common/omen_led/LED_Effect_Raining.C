@@ -69,21 +69,15 @@
  */
 void Init_RainDrop_Pattern(void)
 {
-	BYTE    i, j;
-	BYTE   *desPtr, *pSrc;
+	UINT8 i, j;
+	UINT8 *desPtr;
 
 	if (IsColorCustom(LED_Rain2))
 	{
 		// custom assign AS OGH custom and advance selected
 		if (IsCustomAdvance(LED_Rain2))
 		{
-			desPtr = (BYTE*)&LedZone[0].bRed;
-			pSrc = (BYTE*)&WmiLightZone[0].bRed;
-
-			for (i = 0; i<4*3; i++)
-			{
-				*(desPtr+i) = *(pSrc+i);
-			}
+			OGH_RGB_Conversion();
 		}
 		else
 		{

@@ -370,8 +370,7 @@ BYTE GetWaveLedStag(BYTE bZone)
  */
 const BYTE *GetWavePattern(void)
 {
-	BYTE i;
-	BYTE   *desPtr, *pSrc;
+	UINT8 i;
 
 	if (IsThemeVolcano(LED_Wave)) { return  &Wave_Volcano3[0][0]; }
 
@@ -384,13 +383,7 @@ const BYTE *GetWavePattern(void)
 		// get custom pattern
 		if (IsCustomAdvance(LED_Wave))
 		{
-			desPtr = &LedZone[0].bRed;
-			pSrc = &WmiLightZone[0].bRed;
-
-			for (i = 0; i<4*3; i++)
-			{
-				*(desPtr+i) = *(pSrc+i);
-			}
+			OGH_RGB_Conversion();
 		}
 		else
 		{

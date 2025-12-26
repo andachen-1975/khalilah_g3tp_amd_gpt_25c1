@@ -416,6 +416,8 @@ extern void Service_Led_Main_Func(void)  ;
 extern void GamingMain();
 extern void OGH_LedSetting_LoadDefault();
 extern void OGH_LedSetting_Recovery(sLED_Template * SettingSrc, UINT8 EffectMode);
+extern void OGH_RGB_Conversion(void);
+
 #endif
 
 

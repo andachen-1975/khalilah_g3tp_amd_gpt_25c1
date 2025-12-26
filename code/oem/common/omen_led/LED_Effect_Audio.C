@@ -9,6 +9,14 @@
 
 #if (HP_4ZONE_ANIMATION_26C1)
 
+#define LED_Preview				LED_Zoom            // 0x0120 ~ 0x0127, share with zoom variables
+// sLED_ZONE   Color;          // 0-2       // 0x0120 ~ 0x0122
+// BYTE        Speed;          // 3         // 0x0123
+// BYTE        Step;           // 4         // 0x0124
+// BYTE        Duration;       // 5         // 0x0125
+// BYTE        PattLen;        // 6         // 0x0126
+// BYTE        Direct;         // 7         // 0x0127
+
 #define LED_Audio               LED_Breath              // 11, 0x010D ~ 0x0117 share with LED_Breath variables
 // sLED_ZONE   KeepC;          // 0-2
 // sLED_ZONE   Color;          // 3-5
@@ -84,18 +92,9 @@ const BYTE AudioPattern[7][2][3] =
  */
 void Init_Audio_Pattern(void)
 {
-	BYTE    i;
-	uchar_8   *desPtr, *pSrc;
-
 	if (IsCustomAdvance(LED_Audio))
 	{
-		desPtr = &LedZone[0].bRed;
-		pSrc = &WmiLightZone[0].bRed;
-
-		for (i = 0; i<4*3; i++)
-		{
-			*(desPtr+i) = *(pSrc+i);
-		}
+		OGH_RGB_Conversion();
 	}
 	else
 	{
@@ -125,6 +124,74 @@ void Init_Audio_Pattern(void)
 	}
 }
 
+void Init_Audio_Preview(void)
+{
+	if (IS_MASK_SET(u8KBA_MISC, Audio_Preview_Enable) && IS_MASK_CLEAR(u8KBA_MISC, Audio_Preview_Inprogress))
+	{
+		LED_Preview.Speed = 0;                               //
+		LED_Preview.Direct = 1;                              // 1 for up, 0 for down.
+		SET_MASK(u8KBA_MISC, Audio_Preview_Inprogress);
+	}
+}
+
+void Audio_Preview(void)
+{
+	UINT8 i;
+
+	if (Led_Main_TimeBase % 4)						 // about 40ms as 25fps
+	{
+		return;
+	}
+
+	Led_Main_TimeBase = 0;
+
+	if (LED_Preview.Direct)					// light up
+	{
+		LED_Preview.Speed++;
+
+		if (LED_Preview.Speed >= 10)		// 400ms
+		{
+			LED_Preview.Speed = 12;
+			LED_Preview.Direct = 0;			// going down the light
+		}
+	}
+	else									// light down
+	{
+		LED_Preview.Speed--;
+
+		if (LED_Preview.Speed == 0)			// warm up finished ?
+		{
+			CLEAR_MASK(u8KBA_MISC, Audio_Preview_Enable+Audio_Preview_Inprogress);
+			//LED_Mode_Flag = 0;
+			//LED_Run_Mode = _Def_Mode_Dark;	// turn off all of the LED
+			//b0AnimationOn = 1;			 // has been ran.
+		}
+	}
+
+	for (i = 0; i < 2; i++)
+	{
+		if (LED_Preview.Direct)
+		{
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][0]] = LedZone[0].bRed;
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][1]] = LedZone[0].bGreen;
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][2]] = LedZone[0].bBlue;
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][0]] = LedZone[1].bRed;
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][1]] = LedZone[1].bGreen;
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][2]] = LedZone[1].bBlue;
+		}
+		else
+		{
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][0]] = LedZone[0].bRed * LED_Preview.Speed / 12;   //R
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][1]] = LedZone[0].bGreen * LED_Preview.Speed / 12; //G
+			SMB_LedD_WrDATA[LED_Array_Table[(0+i*2)+LedIcType][2]] = LedZone[0].bBlue * LED_Preview.Speed / 12;  //B
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][0]] = LedZone[1].bRed * LED_Preview.Speed / 12;   //R
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][1]] = LedZone[1].bGreen * LED_Preview.Speed / 12; //G
+			SMB_LedD_WrDATA[LED_Array_Table[(1+i*2)+LedIcType][2]] = LedZone[1].bBlue * LED_Preview.Speed / 12;  //B
+		}
+	}
+
+	PreLaunchLedDriver();				// Load Driver IC Data here.
+}
 /**
  * @brief Initializes the audio visualization LED effect mode.
  *
@@ -156,6 +223,7 @@ void Audio_Init()
 	// }
 	// Led_Max_Brightness = 0xFF;
 	LED_Mode_Flag = _Def_Mode_Audio;
+	Init_Audio_Preview();
 }
 
 /**
@@ -180,6 +248,12 @@ void Audio_Init()
  */
 void Audio_Service()
 {
+	if (IS_MASK_SET(u8KBA_MISC, Audio_Preview_Enable))
+	{
+		Audio_Preview();
+		return;
+	}
+
 	if (Led_Main_TimeBase < LED_Audio.Speed)	// about 20*10=200ms
 	{
 		return;
@@ -215,11 +289,9 @@ void Audio_Service()
 	PreLaunchLedDriver();               // Load Driver IC Data here.
 }
 
-
+#undef LED_Preview				// LED_Zoom            // 0x0120 ~ 0x0127, share with zoom variables
 #undef LED_Audio                // LED_Zoom                // share with LED_Zoom variables
 #undef Audio_step               // LED_Audio.Step
 #undef Audio_Count              // LED_Audio.Duration
-#undef Audio_Color1             // LED_Audio.PattLen           // red
-#undef Audio_Color2             // LED_Audio.Direct            // blue
 
 #endif

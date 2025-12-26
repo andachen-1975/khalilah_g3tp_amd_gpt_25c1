@@ -14,8 +14,6 @@
 
 #if (HP_4ZONE_ANIMATION_26C1)
 
-extern void OGH_to_IEC_Color_conversion(void);
-
 /**
  * @brief Initializes the static LED effect mode.
  *
@@ -32,7 +30,7 @@ void Static_Init(void)
 		//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
 		{
 			OGH_LedSetting_Recovery(&LED_OGH_BK_Static, OGH_09_0B_Static);
-			OGH_to_IEC_Color_conversion();
+			OGH_RGB_Conversion();
 		}
 	}
 

@@ -2374,6 +2374,18 @@ void Hook_AA_MsUuidF34(void)
 	{
 		/* MSFT MS UUID function #4 - Display On */
 #if (PLATFORM_ID==AMD_PLATFORM)
+#if (HP_4ZONE_ANIMATION_26C1)
+
+		/* 0. Initialize keyboard backlight Driver IC */
+		if (IS_MASK_SET(u8KBLed_Event,CS_Leave_LED))
+		{
+			/* KB LED initial wake on AMD M.S */
+			LED_Init = 0;					/* Start LED Driver IC initial process */
+			LED_Driver = 0;
+			LED_Run_Mode = _Def_Mode_Init;
+		}
+
+#endif
 		/*
 		 * 1. Clear M.S LED flag and Turn on keyboard backlight
 		 */
@@ -2393,12 +2405,6 @@ void Hook_AA_MsUuidF34(void)
 			SetupTouchpadLed();
 			/* 6. add turn on panel backlight */
 			//wait		IO_EC_BKOFF_ON();
-			/* 7. Initialize keyboard backlight Driver IC */
-#if (HP_4ZONE_ANIMATION_26C1)
-			LED_Init = 0;						/* Start LED Driver IC initial process */
-			LED_Driver = 0;
-			LED_Run_Mode = _Def_Mode_Init;
-#endif
 		}
 
 #if (TYPEC_PD_SUPPORT)
@@ -3516,8 +3522,10 @@ void Hook_53_CPUId(void)
 	TDP_DefaultSetting();
 #endif
 #if (PLATFORM_ID==AMD_PLATFORM)
+#ifdef SUP_AMD_CPU_ID
 	AmdSetSystemPowerState(PState_WrECRAM_53H);
 	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
 #endif
 }
 

@@ -2284,7 +2284,7 @@ void OEM_S0_SXCommVar(void)
 #ifdef HP_BLT_LCAP_DEBUG
 	u16BAT1_FCC_DEBUG = 0;				/* Clear Debug FCC value */
 #endif
-#if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
+#if (LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1)
 	LED_Init = 0;						/* Start LED Driver IC initial process */
 	LED_Driver = 0;
 #if (HP_4ZONE_ANIMATION_26C1)
@@ -2532,7 +2532,7 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (HP_LID_BAT_STORAGE_MODE)
 
-	// For sync BIOS SKU_ID with save value in EC eflash
+	// For sync BIOS u8SKU_ID with save value in EC eflash
 	if (IS_MASK_SET(u8SYS_MISC4,sku_6u) && (u8SKU_ID_From_SPI != 0x5A))
 	{
 #if (EC_ROM_LOG_SUPPORT)

@@ -91,8 +91,7 @@ typedef union _STAR_VAR
 typedef struct _OGH_Static_18_Color
 {
 	sLED_ZONE OGH;
-	sLED_ZONE IEC;
-	sLED_ZONE IEC_4Z;
+	sLED_ZONE PATCH;
 } OGH_Static_18_Color;
 
 typedef struct _LED_TEMPLATE
