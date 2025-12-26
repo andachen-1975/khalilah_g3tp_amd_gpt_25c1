@@ -53,8 +53,7 @@ BYTE DarkPendingDelay;
  */
 void BreathingColorSelect(void)
 {
-	BYTE i,j;
-	uchar_8   *desPtr, *pSrc;
+	UINT8 i, j;
 
 	if (IsThemeVolcano(LED_Breath))		/* 0x02 */
 	{
@@ -72,13 +71,7 @@ void BreathingColorSelect(void)
 	{
 		if (IsCustomAdvance(LED_Breath))
 		{
-			desPtr = &LedZone[0].bRed;
-			pSrc = &WmiLightZone[0].bRed;
-
-			for (i = 0; i<4*3; i++)
-			{
-				*(desPtr+i) = *(pSrc+i);
-			}
+			OGH_RGB_Conversion();
 		}
 		else
 		{

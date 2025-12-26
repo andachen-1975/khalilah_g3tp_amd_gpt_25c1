@@ -76,20 +76,14 @@ UINT8 IsSingleCustomColors(void)
 void Init_ColorCycle_Pattern(void)
 {
 	UINT8 i, j;
-	UINT8 *desPtr, *pSrc;
+	UINT8 *desPtr;
 
 	if (IsColorCustom(LED_Cycle))
 	{
 		/* Custom assign as OGH custom and advance selected */
 		if (IsCustomAdvance(LED_Cycle))
 		{
-			desPtr = &LedZone[0].bRed;
-			pSrc = &WmiLightZone[0].bRed;
-
-			for (i = 0; i < 4*3; i++)
-			{
-				*(desPtr+i) = *(pSrc+i);
-			}
+			OGH_RGB_Conversion();
 		}
 		else
 		{

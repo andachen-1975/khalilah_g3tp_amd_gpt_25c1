@@ -63,18 +63,12 @@ BYTE bStarUpColorStep;
  */
 void Init_StarLight_Pattern(void)
 {
-	BYTE    i, j;
-	BYTE   *desPtr, *pSrc;
+	UINT8 i, j;
+	UINT8 *desPtr;
 
 	if (IsCustomAdvance(LED_Star2))
 	{
-		desPtr = &LedZone[0].bRed;
-		pSrc = &WmiLightZone[0].bRed;
-
-		for (i = 0; i<4*3; i++)
-		{
-			*(desPtr+i) = *(pSrc+i);
-		}
+		OGH_RGB_Conversion();
 	}
 	//    if( IsColorCustom(LED_Star2) )
 	else if (IsColorCustom(LED_Star2))

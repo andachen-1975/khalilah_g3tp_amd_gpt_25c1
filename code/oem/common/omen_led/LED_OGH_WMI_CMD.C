@@ -81,7 +81,7 @@ BYTE OghThemeNumCovert2MyTheme(void)
  * @note The function processes 4 zones and checks against 18 predefined static colors
  *       for exact RGB matches before performing conversion
  */
-void OGH_to_IEC_Color_conversion(void)
+void OGH_RGB_Conversion(void)
 {
 	std_memcpy(&LedZone[0].bRed, &WmiLightZone[0].bRed, 4*3);
 
@@ -94,9 +94,9 @@ void OGH_to_IEC_Color_conversion(void)
 					&& (WmiLightZone[ITempB05].bBlue == Static_18_Color[ITempB06].OGH.bBlue)
 			   )	/* Check OGH static color is standard 18 color or not */
 			{
-				LedZone[ITempB05].bRed = Static_18_Color[ITempB06].IEC_4Z.bRed;
-				LedZone[ITempB05].bGreen = Static_18_Color[ITempB06].IEC_4Z.bGreen;
-				LedZone[ITempB05].bBlue = Static_18_Color[ITempB06].IEC_4Z.bBlue;
+				LedZone[ITempB05].bRed = Static_18_Color[ITempB06].PATCH.bRed;
+				LedZone[ITempB05].bGreen = Static_18_Color[ITempB06].PATCH.bGreen;
+				LedZone[ITempB05].bBlue = Static_18_Color[ITempB06].PATCH.bBlue;
 				break;
 			}
 		}
@@ -184,10 +184,8 @@ BYTE IsOGH_BehaviorChange(void)
 		/* all mode / speed / direction / theme are the same to check color */
 		if (EffectModeSelect09_0B == OGH_09_0B_Audio)		/* Audio pulse mode? */
 		{
-#if 0	// Chris: Need to check
 			AudioTreble09_0B = u8HPGamingDataBuf[4];		/* Get OGH treble intensity(0-100%) */
 			AudioBase09_0B   = u8HPGamingDataBuf[5];		/* Get OGH bass intensity(0-100%) */
-#endif
 
 			if ((u8HPGamingDataBuf[4] != AudioTreble09_0B) || (u8HPGamingDataBuf[5] != AudioBase09_0B))
 			{
@@ -393,7 +391,6 @@ void OGH_LedSetting_Backup(void *src)
 	default:
 	case OGH_09_0B_Confetti:
 	case OGH_09_0B_SunShine:
-	case OGH_09_0B_Audio:
 		break;
 
 	case OGH_09_0B_Static:
@@ -403,6 +400,7 @@ void OGH_LedSetting_Backup(void *src)
 	case OGH_09_0B_Breathing:
 	case OGH_09_0B_Wave:
 	case OGH_09_0B_RainDrop:
+	case OGH_09_0B_Audio:
 	case OGH_09_0B_Swipe:
 		for (i = 0; i < COLOR_ZONE_MAX; i++)
 		{
@@ -570,7 +568,7 @@ void Set_LightBar_Animation_200009_0B(void)
 	{
 	case OGH_09_0B_Static:								/* 0 */
 		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Static);
-		OGH_to_IEC_Color_conversion();
+		OGH_RGB_Conversion();
 		LED_Run_Mode = _Def_Mode6_Static;				/* mode 6 */
 		break;
 
@@ -625,6 +623,12 @@ void Set_LightBar_Animation_200009_0B(void)
 		break;
 
 	case OGH_09_0B_Audio:								/* 8 */
+		if (Previous_LED_Run_Mode != _Def_Mode_Audio)
+		{
+			SET_MASK(u8KBA_MISC, Audio_Preview_Enable);		/* Audio Preview Enable */
+			CLEAR_MASK(u8KBA_MISC, Audio_Preview_Inprogress);
+		}
+
 		LED_Breath.Theme = Custom_Theme;				/* co-use LED_Breath variable */
 		LED_Run_Mode = _Def_Mode_Audio;					/* mode 15 */
 		OGH_LedSetting_Backup((void*)&LED_OGH_BK_AudioPulse);
@@ -698,8 +702,7 @@ void ProcessOGH_4ZoneColor(void)
 	}
 
 	// coverter to the OGH defined 18 color
-	//OGH_to_IEC_Color_conversion(KBD_IS_4Zone);          // 4Zone KBD device
-	OGH_to_IEC_Color_conversion();          // 4Zone KBD device
+	OGH_RGB_Conversion();          // 4Zone KBD device
 
 	// set static mode
 	if (LED_Mode_Flag != _Def_Mode6_Static)         // has been at static?, if no, set static mode
@@ -829,6 +832,7 @@ void Gaming20009hCMD(void)
 				}
 				else
 				{
+					u8KBA_WMI_Timeout_Cnt = 0;
 					EffectModeSelect09_0B = u8HPGamingDataBuf[1];		/* Byte 1 = Mode (Static, Sync, Color cycling, etc.) */
 					EffectConfig09_0B = u8HPGamingDataBuf[2];			/* Byte 2 = Animation Configuration */
 					AudioTreble09_0B = u8HPGamingDataBuf[4];			/* Byte 4 = Treble Intensity (value from 0 to 100) (For Audio Pulse mode only) */

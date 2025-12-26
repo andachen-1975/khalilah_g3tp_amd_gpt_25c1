@@ -4945,6 +4945,12 @@ extern const unsigned char 				*Led_Pntr ;
 #define OGH_DirectConfig            	(AnimationConfig & 0x0C)    // only bit 2,3, 1: left, 2: right
 #define OGH_ThemeConfig             	(AnimationConfig & 0xF0)    // only bit 4~7, 1: Galaxy, 2: Voicano, 3: Jungle, 4: Ocean, 5: Custom
 
+#define u8KBA_MISC						ECMEM_U8(OEMRAM1B+0xF0)
+#define Audio_Preview_Enable			BIT0
+#define Audio_Preview_Inprogress		BIT1
+#define u8KBA_EC_Next_Mode				ECMEM_U8(OEMRAM1B+0xF1)
+#define u8KBA_WMI_Timeout_Cnt			ECMEM_U8(OEMRAM1B+0xF2)
+
 #define QUANTA_LEDBUG0					ECMEM_U8(OEMRAM1B+0xF8)
 #define QUANTA_LEDBUG1					ECMEM_U8(OEMRAM1B+0xF9)
 #define QUANTA_LEDBUG2					ECMEM_U8(OEMRAM1B+0xFA)

@@ -26,9 +26,9 @@
 #define G3WA_ARL_HXR				0x12
 #define G3WB_PTL_H					0x13
 
-#define PROJECT_PLATFORM			G3W_RPL_HXR
+//#define PROJECT_PLATFORM			G3W_RPL_HXR
 //#define PROJECT_PLATFORM			G3WA_ARL_HXR
-//#define PROJECT_PLATFORM			G3WB_PTL_H
+#define PROJECT_PLATFORM			G3WB_PTL_H
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1

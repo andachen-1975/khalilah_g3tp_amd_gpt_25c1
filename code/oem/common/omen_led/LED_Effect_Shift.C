@@ -114,18 +114,12 @@ const BYTE SwipePattern[7][2][3] =
  */
 void Init_Swipe_Pattern(void)
 {
-	BYTE    i;
-	BYTE   *desPtr, *pSrc;
+	UINT8 i;
+	UINT8 *desPtr;
 
 	if (IsCustomAdvance(LED_Swipe))
 	{
-		desPtr = &LedZone[0].bRed;
-		pSrc = &WmiLightZone[0].bRed;
-
-		for (i = 0; i<4*3; i++)
-		{
-			*(desPtr+i) = *(pSrc+i);
-		}
+		OGH_RGB_Conversion();
 	}
 	else
 	{

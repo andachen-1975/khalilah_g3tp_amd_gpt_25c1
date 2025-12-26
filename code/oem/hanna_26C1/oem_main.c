@@ -278,6 +278,20 @@ void Hook_Timer5msEvent(void)
  */
 void DelayTask5ms(void)
 {
+#if (HP_4ZONE_ANIMATION_26C1)
+
+	if (u8KBA_WMI_Timeout_Cnt)
+	{
+		u8KBA_WMI_Timeout_Cnt--;
+
+		if (u8KBA_WMI_Timeout_Cnt == 0)
+		{
+			LED_Run_Mode = u8KBA_EC_Next_Mode;
+			Previous_LED_Run_Mode = u8KBA_EC_Next_Mode;
+		}
+	}
+
+#endif
 }
 
 
