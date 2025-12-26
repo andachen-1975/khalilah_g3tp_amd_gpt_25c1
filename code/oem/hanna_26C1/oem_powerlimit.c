@@ -44,7 +44,7 @@ const UINT16 DPL4_45WCPU_AC_TABLE[] =
 #else // (PROJECT_PLATFORM == G3WB_PTL_H)
 const UINT16 DPL1_45WCPU_AC_TABLE[] =
 {
-	60,  45,  45,  35,  25,  21,
+	65,  45,  45,  35,  25,  21,
 };
 const UINT16 DPL2_45WCPU_AC_TABLE[] =
 {
