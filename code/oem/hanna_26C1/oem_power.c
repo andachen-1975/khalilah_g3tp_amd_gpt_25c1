@@ -516,6 +516,12 @@ UINT8 PF_MAINON_ON(void)
 	FnLock_LED_Control();
 #endif
 	MAINON_ON();
+
+	if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
+	{
+		LID_CONTROL_Open();
+	}
+
 	return 1;
 }
 
@@ -766,6 +772,7 @@ UINT8 PF_MAINON_OFF(void)
 	EN_PWM_MUX_OFF();
 	LCD_OD_OFF();
 #endif
+	LID_CONTROL_Close();
 	return 1;
 }
 
