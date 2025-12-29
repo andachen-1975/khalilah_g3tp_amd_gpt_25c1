@@ -26,7 +26,7 @@
 
 #define OOB_MESSAGE_TAG			(0x02<<4)
 
-extern void OOB_Wait_PUT_OOB(void);
+//extern void OOB_Wait_PUT_OOB(void);
 extern UINT8 OOB_Get_RTC_Time(void);
 extern UINT8 OOB_Get_PCH_Temperature(void);
 extern UINT8 OOB_PECI_GetTemp(UINT8 addr, UINT8 *ReadData, UINT8 Domain, UINT8 ReadLen, UINT8 WriteLen);

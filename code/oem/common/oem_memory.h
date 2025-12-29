@@ -3800,6 +3800,7 @@ typedef struct _Msg_Out_Buf
 #define u8OOB_PECI_Flag		        ECMEM_U8(OEMRAMF+0x00)
 #define peci_from_oob_enable        BIT0
 #define Timeout_Wait_Put_OOB_Msg    BIT1
+#define Timeout_happened			BIT7
 #define u8OOB_FailedCount		    ECMEM_U8(OEMRAMF+0x01)
 #define u8OOB_Timeout			    ECMEM_U8(OEMRAMF+0x02)
 #define u8OOB_PECICompletionCodeFail	ECMEM_U8(OEMRAMF+0x03)

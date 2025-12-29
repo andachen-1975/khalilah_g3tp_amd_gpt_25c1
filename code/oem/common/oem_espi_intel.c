@@ -144,7 +144,7 @@ UINT8 OOB_Check_Upstream_Done(void)
 }
 
 #ifndef PECI_OVER_ESPI_INTERRUPT_MODE
-
+#if 0
 /*
  * eSPI OOB channel function :
  */
@@ -164,6 +164,7 @@ void OOB_Wait_PUT_OOB(void)		// [CHECKED]
 		}
 	}
 }
+#endif
 
 /*
  * eSPI OOB channel function : Get status of eSPI OOB
@@ -200,7 +201,8 @@ UINT8 OOB_Check_OOB_Status(void)
 		u8OOB_FailedCount++;
 		/* Write clear for next OOB receive */
 		//ESOCTRL0 = PUT_OOB_STATUS; //EDWU recommand.
-		SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
+		//SET_MASK(u8OOB_PECI_Flag,Timeout_Wait_Put_OOB_Msg);
+		SET_MASK(u8OOB_PECI_Flag,Timeout_happened);
 		return FALSE;
 	}
 

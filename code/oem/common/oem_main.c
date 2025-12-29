@@ -307,7 +307,9 @@ void Hook_Timer10msEventA(void)		// [CHECKED]
 #ifdef PECI_OVER_ESPI_SUPPORT
 	/* Leo20230426  */
 #ifndef PECI_OVER_ESPI_INTERRUPT_MODE
+#if 0
 	OOB_Wait_PUT_OOB();
+#endif
 #endif
 #endif
 #if (EC_ADC_SUPPORT)
