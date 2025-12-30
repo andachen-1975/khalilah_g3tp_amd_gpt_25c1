@@ -746,8 +746,202 @@ void AOSVcore_Update_Process(void)
 				}
 				else
 				{
-					u8AOS_CPU_Update_Step = AOS_Get_Product_ID;
+					u8AOS_CPU_Update_Step = AOS_Enter_Access_Mode;
 				}
+			}
+
+			break;
+
+		case AOS_Enter_Access_Mode:
+			/*****************************************************************************************
+			Enter Access Mode: Write slave addr 0x31, write 0x91 to register 0xF4 then write 0x05 to register 0xF4.
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+			I2C_WR_BUFFER[0] = 0x91;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF4, I2C_WR_BUFFER, 0))
+			{
+				I2C_WR_BUFFER[0] = 0x05;
+
+				if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF4, I2C_WR_BUFFER, 0))
+				{
+					u8Result = TRUE;
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_1;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				u8AOS_CPU_Update_Step = AOS_Check_Fused;
+			}
+
+			break;
+
+		case AOS_Check_Fused:
+			/*****************************************************************************************
+			Enter Access Mode: read slave addr 0x05, register 0xE2.
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_Fuse_Addr, 0xE2, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_2;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if ((I2C_RD_BUFFER[0] == 0xF0))
+				{
+					u8AOS_CPU_Update_Step = AOS_Exit_Access_Mode;
+				}
+				else
+				{
+					u8AOS_CPU_Update_Step = AOS_Write_Correct_Value;
+				}
+			}
+
+			break;
+
+		case AOS_Write_Correct_Value:
+			/*****************************************************************************************
+			AOS_Write_Correct_Value: Write slave addr 0x05, write 0xF0 to register 0xE2 then write 0x01 to register 0xC0.
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+			I2C_WR_BUFFER[0] = 0xF0;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_Fuse_Addr, 0xE2, I2C_WR_BUFFER, 0))
+			{
+				I2C_WR_BUFFER[0] = 0x01;
+
+				if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_Fuse_Addr, 0xC0, I2C_WR_BUFFER, 0))
+				{
+					u8Result = TRUE;
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_3;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				u8AOS_CPU_Update_Step = AOS_Check_Trim_Finish;
+			}
+
+			break;
+
+		case AOS_Check_Trim_Finish:
+			/*****************************************************************************************
+			AOS_Check_Trim_Finish: Check slave addr 0x05, register 0xC8 bit6.
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+			Delay1MS(80);
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_Fuse_Addr, 0xC8, I2C_RD_BUFFER, 0))
+			{
+				u8Result = TRUE;
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_4;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (IS_MASK_SET(I2C_RD_BUFFER[0],BIT6))
+				{
+					u8AOS_CPU_Update_Step = AOS_Write_Recall_Verify;
+				}
+				else
+				{
+					u8AOS_CPU_Fail_Status = Err_AOS_IC_Fuse_Failure;
+					u8AOS_CPU_Update_Step = AOS_Update_Done;
+				}
+			}
+
+			break;
+
+		case AOS_Write_Recall_Verify:
+			/*****************************************************************************************
+			AOS_Check_Trim_Finish: Write slave addr 0x05, Write 0x00 to register 0xE2
+			Recall: Write slave addr 0x05, Write 0x02 to register 0xC0
+			Verify:	Read slave addr 0x05,read 0xE2 == 0xF0?
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+			I2C_WR_BUFFER[0] = 0x00;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_Fuse_Addr, 0xE2, I2C_WR_BUFFER, 0))
+			{
+				I2C_WR_BUFFER[0] = 0x02;
+
+				if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_Fuse_Addr, 0xC0, I2C_WR_BUFFER, 0))
+				{
+					Delay1MS(15);
+
+					if (bRWSMBus(AOSVcore_SMBusCh, SMbusRB, AOSVcore_Fuse_Addr, 0xE2, I2C_RD_BUFFER, 0))
+					{
+						u8Result = TRUE;
+					}
+				}
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_5;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				if (I2C_RD_BUFFER[0] == 0xF0)
+				{
+					u8AOS_CPU_Update_Step = AOS_Exit_Access_Mode;
+				}
+				else
+				{
+					u8AOS_CPU_Fail_Status = Err_AOS_Access_Mode_Error;
+					u8AOS_CPU_Update_Step = AOS_Update_Done;
+				}
+			}
+
+			break;
+
+		case AOS_Exit_Access_Mode:
+			/*****************************************************************************************
+			AOS_Exit_Access_Mode: Write slave addr 0x32, Write 0x80 to register 0xF4
+			SMBus fail			=> abort
+			*****************************************************************************************/
+			u8Result = FALSE;
+			I2C_WR_BUFFER[0] = 0x91;
+
+			if (bRWSMBus(AOSVcore_SMBusCh, SMbusWB, AOSVcore_SMBusAddr, 0xF4, I2C_WR_BUFFER, 0))
+			{
+				u8Result = TRUE;
+			}
+
+			if (u8Result == FALSE)
+			{
+				u8AOS_CPU_Fail_Status = Err_AOS_SMBUS_Fail_6;
+				u8AOS_CPU_Update_Step = AOS_Update_Done;
+			}
+			else
+			{
+				u8AOS_CPU_Update_Step = AOS_Get_Product_ID;
 			}
 
 			break;
