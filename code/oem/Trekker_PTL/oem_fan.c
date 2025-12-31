@@ -911,8 +911,16 @@ void Fan1ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		}
 		else
 		{
-			u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
-			u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan2_Tar_RPM;
+			if ((u8HOST_CS_FLAG) && ((!Read_ACIN()) && (!Read_BAT1_In()))) // MS + DC only
+			{
+				u8Fan1_CPUTbl_RPM = 0x00;
+				u8Fan2_CPUTbl_RPM = 0x00;    /* for 2nd fan; */
+			}
+			else
+			{
+				u8Fan1_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan1_Tar_RPM;
+				u8Fan2_CPUTbl_RPM = *asthermalVarsTable01[fan_level_t].Fan2_Tar_RPM;
+			}
 		}
 	}
 	else
@@ -1039,8 +1047,16 @@ void Fan2ThermalManager(void)		// [CHECKED] NEED TO ADD IR TEMP
 		}
 		else
 		{
-			u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
-			u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
+			if ((u8HOST_CS_FLAG) && ((!Read_ACIN()) && (!Read_BAT1_In()))) // MS + DC only
+			{
+				u8Fan1_VGATbl_RPM = 0x00;
+				u8Fan2_VGATbl_RPM = 0x00;
+			}
+			else
+			{
+				u8Fan1_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan1_Tar_RPM;
+				u8Fan2_VGATbl_RPM = *asthermalVarsTable02[fan_level_t].Fan2_Tar_RPM;
+			}
 		}
 	}
 	else
