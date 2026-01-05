@@ -143,6 +143,9 @@
 //------ SUP_AMD_CPU_ID  --------------
 #define SUP_AMD_CPU_ID
 
+//------ SUP_TI_PD_LEVEL_CHNAGE  --------------
+#define SUP_TI_PD_LEVEL_CHNAGE
+
 /****************************************************************************
  *
  *

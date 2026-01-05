@@ -2349,6 +2349,9 @@ void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)		// NEED TO CHECK 0528
 {
 	UINT8 *u8PDO_RetryCnt;
 	UINT8 *u8PDO_RetryDly;
+#ifdef SUP_TI_PD_LEVEL_CHNAGE
+	UINT16	Last_ContractWatt = 0;
+#endif
 
 	if (Port_Num == 0)
 	{
@@ -2361,6 +2364,14 @@ void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)		// NEED TO CHECK 0528
 		u8PDO_RetryDly = &u8PDO2_Retry_Delay;
 	}
 
+#ifdef SUP_TI_PD_LEVEL_CHNAGE
+
+	if (asPDDataS[Port_Num].ContractWatt && IS_MASK_SET(asPDDataS[Port_Num].Status3, Pd_PortEnable))
+	{
+		Last_ContractWatt = asPDDataS[Port_Num].ContractWatt;
+	}
+
+#endif
 	asPDDataS[Port_Num].ContractCurrent = ((UINT16)((PD_I2C_Read_Buffer[1] & 0x03) << 8) + PD_I2C_Read_Buffer[0]);
 	asPDDataS[Port_Num].ContractCurrent_Lo = (UINT8)(asPDDataS[Port_Num].ContractCurrent);
 	asPDDataS[Port_Num].ContractCurrent_Hi = (UINT8)(asPDDataS[Port_Num].ContractCurrent >> 8);
@@ -2396,6 +2407,14 @@ void Hook_SMBPdGetActivePDOOk(UINT8 Port_Num)		// NEED TO CHECK 0528
 			}
 		}
 	}
+#endif
+#ifdef SUP_TI_PD_LEVEL_CHNAGE
+
+	if (asPDDataS[Port_Num].ContractWatt && Last_ContractWatt && (Last_ContractWatt!=asPDDataS[Port_Num].ContractWatt))
+	{
+		CLEAR_MASK(asPDDataS[Port_Num].Status3, PdPortEnableDone|Pd_PortEnable);
+	}
+
 #endif
 }
 
