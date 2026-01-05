@@ -579,7 +579,7 @@
 //#define PORTJ2_CTRL   INPUT           /* V3318 (No use on 51366)	*/
 #define PORTJ3_CTRL     OUTPUT          /* 5VS5_ON				*/
 #define PORTJ4_CTRL     OUTPUT          /* TP_DISABLE#			*/
-#define PORTJ5_CTRL     INPUT           /* EMU_LID				*/
+#define PORTJ5_CTRL     OUTPUT          /* EMU_LID				*/
 #define PORTJ6_CTRL    	ALT             /* FAN2_TACH			*/
 #define PORTJ7_CTRL     OUTPUT          /* USBPW_ON				*/
 
@@ -984,8 +984,11 @@
 	#define LAN_POWER_OFF() 	CLEAR_MASK(GPDRL,BIT(6))		/* LAN_POWER_EC LO	*/
 #endif
 
-#define LID_CONTROL_Close()     GPCRJ5=OUTPUT; CLEAR_MASK(GPDRJ,BIT(5))     /* EMU_LID LO	*/
-#define LID_CONTROL_Open()      GPCRJ5=PORTJ5_CTRL                          /* EMU_LID HI	*/
+//#define LID_CONTROL_Close()     GPCRJ5=OUTPUT; CLEAR_MASK(GPDRJ,BIT(5))     /* EMU_LID LO	*/
+//#define LID_CONTROL_Open()      GPCRJ5=PORTJ5_CTRL                          /* EMU_LID HI	*/
+
+#define LID_CONTROL_Close()     CLEAR_MASK(GPDRJ,BIT(5))        /* EMU_LID LO	*/
+#define LID_CONTROL_Open()      SET_MASK(GPDRJ,BIT(5))          /* EMU_LID HI	*/
 
 #define PCI_SERR_ON()           CLEAR_MASK(GPDRH,BIT(5))     	/* PCI_SERR#	*/
 #define PCI_SERR_OFF()          SET_MASK(GPDRH,BIT(5))          /* PCI_SERR#	*/

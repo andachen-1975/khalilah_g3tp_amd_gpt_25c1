@@ -190,39 +190,50 @@ void MCUKeyboard_FSM_handler(void)
 		break;
 
 	case MCUKB_FSM_wr_KeyboardType:
-		KBWR_DATA[0] = 0x00;	/* Default US keyboard */
 
-		if (u8KB_ID == 0)
+		/* Hanna/Khalilah 26C1 only support US/JP/US2/US3 */
+		switch (u8KB_ID)
 		{
-			KBWR_DATA[0] = u8KB_ID;
+		case KB_Non_Jap_Keyboard :	/* 0 */
+			KBWR_DATA[0] = 0x00;	/* Default US keyboard */
+			break;
+
+		case KB_Jap_Keyboard :		/* 2 */
+			KBWR_DATA[0] = 0x01;
+			break;
+
+		case KB_US2_EMEA_UK :		/* 3 */
+			KBWR_DATA[0] = 0x02;
+			break;
+
+		case KB_UK2_BRZL :			/* 4 */
+			KBWR_DATA[0] = 0x03;
+			break;
+
+		case KB_US3_BRZL :			/* 5 */
+			KBWR_DATA[0] = 0x04;
+			break;
+
+		case KB_US4_LA :			/* 6 */
+			KBWR_DATA[0] = 0x05;
+			break;
+
+		case KB_US5_Europe :		/* 7 */
+			KBWR_DATA[0] = 0x06;
+			break;
+
+		case KB_US6_Korea :			/* 8 */
+			KBWR_DATA[0] = 0x07;
+			break;
+
+		case KB_US7_Brazil :		/* 9 */
+			KBWR_DATA[0] = 0x08;
+			break;
+
+		default:
+			KBWR_DATA[0] = 0x00;	/* Default US keyboard */
+			break;
 		}
-		else
-		{
-			KBWR_DATA[0] = u8KB_ID - 1;
-		}
-
-		//switch (u8KB_ID)
-		//{
-		//case KB_US4_LA :		/* US4 */
-		//KBWR_DATA[0] = 0x01;
-		//break;
-
-		//case KB_US5_Europe :	/* US5 */
-		//KBWR_DATA[0] = 0x02;
-		//break;
-
-		//case KB_US6_Korea :		/* US6 */
-		//KBWR_DATA[0] = 0x03;
-		//break;
-
-		//case KB_US7_Brazil :	/* US7 */
-		//KBWR_DATA[0] = 0x04;
-		//break;
-
-		//default:
-		//KBWR_DATA[0] = 0x00;
-		//break;
-		//}
 
 		if (bRWSMBus(MCUKB_SMBusCH, SMbusWB, MCUKB_ADDR, MCUKBCMD_KBID_Reg, KBWR_DATA, 0))
 		{
@@ -446,7 +457,7 @@ void MCUKeyboard_main(void)
 			break;
 
 		case 3:
-			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 			CLEAR_MASK(u8MCUKB_MISC1, MCUKB_Reset);
 			u8MCUKB_ResetCnt = 0;
 			break;
@@ -475,7 +486,7 @@ void MCUKeyboard_main(void)
 				{
 					KBMFW_Ver[1] = KBRD_DATA[0];
 					/* Update system status to KB MCU after get RumMode */
-					SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+					SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 					u8MCUKB_RunMode = MCUKB_at_NormalMode;
 				}
 			}

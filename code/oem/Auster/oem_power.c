@@ -2292,6 +2292,9 @@ UINT8 S5_S0Variable(void)
 #ifdef AMD_FW18_WA
 	u8APU_FW18_WDT = 32;
 #endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
+#endif
 	return 1;
 }
 
@@ -2736,6 +2739,9 @@ UINT8 S0_S5Variable(void)
 #endif
 #if (UCSI_SUPPORT)
 	UcsiInit(UCSI_Data);
+#endif
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
 #endif
 	/* Only for consistancy of function type Change function type from
 	 * (void *)(funcPtr)(void) to (UINT8 *)(funcPtr)(void)
@@ -5805,6 +5811,10 @@ void Hook_E5_DisablePowerButton(void)
 		CLEAR_MASK(u8BIOS_OPTION_MODE,(bios_fan_fullon+thermal_factory_mode));
 		break;
 	}
+
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+#endif
 }
 
 

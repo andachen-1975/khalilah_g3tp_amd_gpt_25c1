@@ -1465,7 +1465,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 	FnLock_LED_Control();
@@ -1508,7 +1508,7 @@ void ACPI_Cmd_87_Exit_Acpi(void)
 	EC6266_RamDebug(0x87);
 	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 }
 
@@ -2454,7 +2454,7 @@ void Hook_AA_MsUuidF34(void)
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 		/* Update system status to KB MCU after get RumMode */
-		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 		RamDebug(0x34);
 #endif
 #else	/* Intel Platform */
@@ -2545,7 +2545,7 @@ void Hook_CA_MsUuidF56(void)
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 		/* Update system status to KB MCU after get RumMode */
-		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 		RamDebug(0x56);
 #endif
 	}

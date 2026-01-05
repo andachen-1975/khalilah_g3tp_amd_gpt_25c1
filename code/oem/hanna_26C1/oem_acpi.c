@@ -1235,6 +1235,10 @@ void ACPI_Cmd_70_Enter_Lid_Debug(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x04);
+#endif
 #endif
 	}
 }
@@ -1287,6 +1291,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		SET_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCB);
+		RamDebug(0x05);
+#endif
 #endif
 	}
 	else
@@ -1304,6 +1312,10 @@ void ACPI_Cmd_71_Exit_Lid_Debug(void)
 		CLEAR_MASK(u8KBTP_MISC1, tpd_send_ok);
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x05);
+#endif
 #endif
 	}
 
@@ -1453,7 +1465,7 @@ void ACPI_Cmd_86_Enter_Acpi(void)
 #endif
 	CLEAR_MASK(u8BIOS_OPTION_MODE, uefi_F2_HP_diag);
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 	u8HP_OGH_TIMER = T_OGH_1ST_RUN_TIME;
 	FnLock_LED_Control();
@@ -1496,7 +1508,7 @@ void ACPI_Cmd_87_Exit_Acpi(void)
 	EC6266_RamDebug(0x87);
 	CLEAR_MASK(u8SYS_MISC1,acpi_os);
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 }
 
@@ -2405,6 +2417,13 @@ void Hook_AA_MsUuidF34(void)
 			SetupTouchpadLed();
 			/* 6. add turn on panel backlight */
 			//wait		IO_EC_BKOFF_ON();
+#ifdef SUP_KB_LED_PWR
+			KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCC);
+			RamDebug(0x0A);
+#endif
+#endif
 		}
 
 #if (TYPEC_PD_SUPPORT)
@@ -2432,7 +2451,7 @@ void Hook_AA_MsUuidF34(void)
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 		/* Update system status to KB MCU after get RumMode */
-		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 		RamDebug(0x34);
 #endif
 #else	/* Intel Platform */
@@ -2523,7 +2542,7 @@ void Hook_CA_MsUuidF56(void)
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 		/* Update system status to KB MCU after get RumMode */
-		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 		RamDebug(0x56);
 #endif
 	}
@@ -2551,6 +2570,17 @@ void Hook_CA_MsUuidF56(void)
 		 */
 		Init_OST_IR_Sensor();
 #endif
+#endif
+	}
+
+#endif
+#if (PLATFORM_ID==INTEL_PLATFORM)
+
+	if (u8HOST_CS_FLAG == 0)
+	{
+#ifdef HP_GAMING_EXT_MCU_KEYBOARD
+		/* Update system status to KB MCU after get RumMode */
+		SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 	}
 
@@ -3303,6 +3333,10 @@ void Hook_C7_LED_TEST(void)
 	{
 #ifdef SUP_KB_LED_PWR
 		KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+		RamDebug(0xCC);
+		RamDebug(0x06);
+#endif
 #endif //def SUP_KB_LED_PWR
 	}
 	else
@@ -3311,12 +3345,20 @@ void Hook_C7_LED_TEST(void)
 		{
 #ifdef SUP_KB_LED_PWR
 			KB_LED_PWR_OFF();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCB);
+			RamDebug(0x06);
+#endif
 #endif
 		}
 		else
 		{
 #ifdef SUP_KB_LED_PWR
 			KB_LED_PWR_ON();
+#ifdef SUP_KB_LED_PWR_DEBUG
+			RamDebug(0xCC);
+			RamDebug(0x07);
+#endif
 #endif
 		}
 	}
