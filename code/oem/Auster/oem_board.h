@@ -84,12 +84,12 @@ typedef enum
 
 
 
-#define Local_Hot_wLID_HPT					87		// 82C, LID close mode.
-#define Local_HOT_C_HPT						88		// 83C, LID open to clamshell mode
+#define Local_Hot_wLID_HPT					83		// 82C, LID close mode.
+#define Local_HOT_C_HPT						84		// 83C, LID open to clamshell mode
 #define Local_HOT_Shutdown_HPT				90		// 90C, Count 100's to shutdown
 
-#define Local_Hot_wLID_GPT					87		// 82C, LID close mode.
-#define Local_HOT_C_GPT						88		// 83C, LID open to clamshell mode
+#define Local_Hot_wLID_GPT					83		// 82C, LID close mode.
+#define Local_HOT_C_GPT						84		// 83C, LID open to clamshell mode
 #define Local_HOT_Shutdown_GPT				90		// 90C, Count 100's to shutdown
 
 /*
