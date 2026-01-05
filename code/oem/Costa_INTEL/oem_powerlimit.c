@@ -836,9 +836,9 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
-				PowerLimit4Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
@@ -899,9 +899,9 @@ void TDP_DefaultSetting(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
-				PowerLimit4Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
@@ -1173,9 +1173,9 @@ void Set_PLx_OCP_Buff(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
@@ -1236,9 +1236,9 @@ void Set_PLx_OCP_Buff(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
-				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
-				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (25 * 8);
+				PECI_WPL1_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL2_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
+				PECI_WPL4_Buffer[PECI_OCP_Buffer_Index] = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
@@ -1631,9 +1631,9 @@ void SetCPUPLxSetting(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
-				PowerLimit4Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
@@ -1694,9 +1694,9 @@ void SetCPUPLxSetting(void)
 			{
 			case PTL_H_15W_TI_UMA:
 			case PTL_H_15W_RTK_UMA:
-				PowerLimit1TDP = (25 * 8);
-				PowerLimit2Max = (25 * 8);
-				PowerLimit4Max = (25 * 8);
+				PowerLimit1TDP = (15 * 8);
+				PowerLimit2Max = (15 * 8);
+				PowerLimit4Max = (15 * 8);
 				break;
 
 			case RPL_U_15W_TI_UMA:
