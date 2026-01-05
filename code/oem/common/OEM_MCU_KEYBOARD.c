@@ -457,7 +457,7 @@ void MCUKeyboard_main(void)
 			break;
 
 		case 3:
-			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+			SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 			CLEAR_MASK(u8MCUKB_MISC1, MCUKB_Reset);
 			u8MCUKB_ResetCnt = 0;
 			break;
@@ -486,7 +486,7 @@ void MCUKeyboard_main(void)
 				{
 					KBMFW_Ver[1] = KBRD_DATA[0];
 					/* Update system status to KB MCU after get RumMode */
-					SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+					SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 					u8MCUKB_RunMode = MCUKB_at_NormalMode;
 				}
 			}

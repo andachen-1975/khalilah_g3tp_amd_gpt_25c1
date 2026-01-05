@@ -2112,7 +2112,7 @@ UINT8 S5_S0Variable(void)
 	u8APU_FW18_WDT = 32;
 #endif
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
-	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl);
+	SET_MASK(u8MCUKB_MISC1, MCUKB_UpdateSysSts+MCUKB_UpdateControl+MCUKB_UpdateKBType);
 #endif
 	return 1;
 }
