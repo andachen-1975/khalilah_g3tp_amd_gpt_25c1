@@ -1749,7 +1749,9 @@ const sPowerSEQ  asPowerSEQS3S0[]=
 	{ PF_MainOnGPIO,            1,      0,  },
 	{ PF_MAINON_ON,        	    1,     	0,  },
 #ifdef SUP_KB_LED_PWR
+#if (PLATFORM_ID == INTEL_PLATFORM)		// AMD Platform, KB_LED_PWR_ON by ECRAM 0xAA.
 	{ PF_KB_LED_PWR_ON,         0,      0,  },
+#endif
 #endif //def SUP_KB_LED_PWR		
 	{ S0_Dev_Pwr_On,            10,     0,  },
 	{ PF_SSD_ON_S3,				0,		0,	},
