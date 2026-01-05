@@ -25,6 +25,7 @@
 #define OMEN_G3TP					0x80	/* AMD Krackan/Strix G3TP/G3TQ/G3TR */
 #define OMEN_G3V					0x81	/* AMD Dragon Range G3V */
 #define OPP_0PDF					0x82	/* AMD Krackan Point 0FDP */
+#define OPP_0B3_KRK					0x90	/* AMD Krackan Point 0B3 */
 
 
 #define PROJECT_PLATFORM			OPP_RPL		/* EE is CC Haung */

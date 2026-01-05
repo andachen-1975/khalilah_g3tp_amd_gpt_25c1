@@ -27,9 +27,10 @@
 #define OMEN_G3WR					0x88	/* AMD Dragon Range G3WR */
 #define OMEN_G3WP					0x89	/* AMD Gorgon Point G3WP */
 #define OMEN_G3WQ					0x8A	/* AMD Fir Range G3WQ */
+#define OPP_0B3_KRK					0x90	/* AMD Krackan Point 0B3 */
 
 
-#define PROJECT_PLATFORM			OPP_0B3_GRG	/* EE is Nash Wang */
+#define PROJECT_PLATFORM			OPP_0B3_KRK	/* EE is Nash Wang */
 
 #define AMD_PLATFORM        		0
 #define INTEL_PLATFORM      		1
@@ -326,9 +327,9 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 	#if (PROJECT_PLATFORM != OPP_0B3_MDC)
 		#define AMD_FW18_WA
 	#endif /*PROJECT_PLATFORM != OPP_0B3_MDC*/
-	#if (PROJECT_PLATFORM == OPP_0B3_GRG)
+	#if ((PROJECT_PLATFORM == OPP_0B3_GRG) || (PROJECT_PLATFORM == OPP_0B3_KRK))
 		#define APU_Z8_SUPPORT
-	#endif /*PROJECT_PLATFORM == OPP_0B3_GRG*/
+	#endif /*(PROJECT_PLATFORM == OPP_0B3_GRG) || (PROJECT_PLATFORM == OPP_0B3_KRK)*/
 #endif /*(PLATFORM_ID == INTEL_PLATFORM)*/
 
 /* GPU Platform Setting */
