@@ -2270,7 +2270,7 @@ void DP_IN_Func(void)
 	SET_MASK(u8DEVICE_FLAG1, hdmi_plug_in);
 #ifdef SUP_DPTF_DP_INBAG
 	ECQEvent(Q_DPTF_InBag_DP_event, SCIMODE_NORMAL);
-#endif 
+#endif
 #ifdef UART_DEBUG
 	TxMsg_Dp(1);
 #endif /* UART_DEBUG */
@@ -2292,7 +2292,7 @@ void DP_OUT_Func(void)
 	CLEAR_MASK(u8DEVICE_FLAG1, hdmi_plug_in);
 #ifdef SUP_DPTF_DP_INBAG
 	ECQEvent(Q_DPTF_InBag_DP_event, SCIMODE_NORMAL);
-#endif 
+#endif
 #ifdef UART_DEBUG
 	TxMsg_Dp(0);
 #endif /* UART_DEBUG */

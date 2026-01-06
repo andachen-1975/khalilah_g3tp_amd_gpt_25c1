@@ -687,7 +687,7 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
 #define SUP_DDT_NOTIFY
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
-#define SUP_DPTF_DP_INBAG
+	#define SUP_DPTF_DP_INBAG
 #endif
 
 //-----------------------------------------------------------------------------

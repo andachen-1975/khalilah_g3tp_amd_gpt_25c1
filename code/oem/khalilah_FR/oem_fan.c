@@ -2777,6 +2777,7 @@ void FanReverseCheck(void)
 		}
 
 #endif
+
 		// Ensure fan speed is 0, then change rotation direction
 		if ((u16Fan1_Speed == 0)
 				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active) || (u16Fan2_Speed == 0))
@@ -2792,6 +2793,7 @@ void FanReverseCheck(void)
 				FAN_REVERSE();
 			}
 		}
+
 #if 1
 
 		if (u8FanReverseCounter
