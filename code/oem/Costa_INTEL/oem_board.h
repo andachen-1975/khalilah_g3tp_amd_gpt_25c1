@@ -344,7 +344,7 @@ typedef enum
 /*
  * EC Fanlock Hiberantion : Fanlock Hiberantion timeout
  */
-#define	Fanlock_S4_Temp_PTL_15W_16Inch		44
+#define	Fanlock_S4_Temp_PTL_15W_16Inch		43
 #define	Fanlock_S4_Time_PTL_15W_16Inch		180
 #define	Fanlock_S4_Temp_PTL_15W_17Inch		46
 #define	Fanlock_S4_Time_PTL_15W_17Inch		180
