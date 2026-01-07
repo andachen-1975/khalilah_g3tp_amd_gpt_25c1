@@ -180,17 +180,7 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_G3V[] =			// BAT RSOC > 40 %
 	{ 0x3B,					{35		,30		,25		,20		,20		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_less_40_G3V[] =	// BAT RSOC < 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,95		,95		,95		}},	// P3T
-	{ WRITE_SPL_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{30		,30		,25		,20		,20		,10		,10		}},	// APU only	(PPT APU ONLY)
-};
+
 
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_6CELL_UMA[] =			// BAT RSOC > 40 %
@@ -230,17 +220,8 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_G3V[] =			// BAT RSOC > 40 %
 	{ 0x3B,					{35		,30		,25		,20		,20		,10		,10		}},	// APU only	(PPT APU ONLY)
 };
 
-const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_less_40_G3V[] =	// BAT RSOC < 40 %
-{
-	// (cmd)				level0	level1	level2	level3	level4	level5	level6
-	{ WRITE_P3T_VALUE,		{80		,80		,80		,80		,80		,80		,80		}},	// P3T
-	{ WRITE_SPL_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
-	{ WRITE_sPPT_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
-	{ WRITE_fPPT_VALUE,		{30		,30		,25		,20		,20		,10		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_VRM_VDD_TDC,	{35		,35		,35		,35		,35		,35		,35		}},	// TDC		(TDC)
-	{ WRITE_VRM_VDD_EDC,	{70		,70		,70		,70		,70		,70		,70		}},	// EDC		(EDC)
-	{ 0x3B,					{30		,30		,25		,20		,20		,10		,10		}},	// APU only	(PPT APU ONLY)
-};
+
+
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_4CELL_UMA[] =			// BAT RSOC > 40 %
 {
