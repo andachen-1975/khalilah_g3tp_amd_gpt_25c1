@@ -558,9 +558,9 @@ UINT8 PF_MAINON_ON(void)
 		GC6_MS_EN_ON();			/* GC6 Enable */
 	}
 
-	if (!Read_LID())
+	if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
 	{
-		LID_CONTROL_Open();
+        LID_CONTROL_Open();
 	}
 
 	return 1;
