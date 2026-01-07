@@ -3137,6 +3137,19 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
+#ifndef HYBRID_CHARGER_VOLT_LIMIT
+	UINT16  System_Port_Enable_Watt = 0;
+#endif
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (!(SystemIsS0 || SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5))
+	{
+		/* check after OS stable */
+		return;
+	}
+
+#endif
+
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat, PD_Enable);
@@ -3167,7 +3180,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		// check PD1 adapter message!!
 		//----------------------------
 		// NEED TO CHECK 0528 +
-		if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
+#ifdef AMD_MODERN_STANDBY_S3
+    if ((SystemIsS0 || SystemIsS3) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
+#else
+    if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
+#endif
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
 			{
@@ -3290,7 +3307,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 			}
 		}
-		else if (SystemIsS3||SystemIsS4||SystemIsS5||SystemIsDS5)
+#ifdef AMD_MODERN_STANDBY_S3
+    else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
+#else
+    else if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)    // Chris.Cheng, 15 months ago
+#endif
 		{
 			//			if (u32Adp_Watt && (ECWTemp1 >= 100))
 #ifdef TI_VOLT_LIMIT
