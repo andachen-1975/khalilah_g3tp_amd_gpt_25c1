@@ -506,7 +506,12 @@ void UpdateGPU2APU(void)
 	APML_PCB_SENSOR_GPU = u16Thermistor3_Temp;
 #endif
 #if (IR_SENSOR_SUPPORT)
-	APML_PCB_SENSOR_GPU = u16Thermistor4_Temp;
+
+	if (u8Thermal_Id == Use_IR_Sensor)
+	{
+		APML_PCB_SENSOR_GPU = u16Thermistor4_Temp;
+	}
+
 #endif
 #if (TEMP_SENSOR_2_SUPPORT)
 	u16GPU_Temp = (ThermalIC3_Int << 8) + ThermalIC3_Float;
