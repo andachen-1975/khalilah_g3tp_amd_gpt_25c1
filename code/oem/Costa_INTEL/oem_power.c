@@ -3229,26 +3229,7 @@ UINT8 CheckEnterDeepSleep(void)
 	 * result = 0x01;
 	 */
 #ifdef HP_BAT_STORAGE_MODE
-
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
-			&& (u8BAT1_STORAGE_MODE_STEP != 0x00)
-			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
-	{
-		result = 0x01;
-	}
-
-	if (IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3Enter)
-			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS0)
-			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3))
-	{
-		result = 0x01;
-	}
-
-	if (u8Check_Resume_Ren3 != 0)
-	{
-		result = 0x01;
-	}
-
+	result = CheckBatStorageModeEnterSleep();
 #endif
 
 	if (result == 0x00)
