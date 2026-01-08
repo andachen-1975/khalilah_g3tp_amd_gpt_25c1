@@ -1115,8 +1115,8 @@ void LED_DimmingMode_Enable(void)
 {
 	/* Rising 1.5s/Falling 1.5s/OFF 1.5s */
 	/* DCR0 = 0x00; */
-	GPCRA0 = ALT;
-	ZTIER = 0x00;
+	//GPCRA0 = ALT;
+	//ZTIER = 0x00;
 	/* Max duty cycle select = 0xFF , duty decreasing / increasing step = 4 */
 	PWM0LCR1 = 0x3A;
 	/* Max / Min delay(remain) time = 1/2 Sec*3 */
@@ -1126,7 +1126,8 @@ void LED_DimmingMode_Enable(void)
 	/*	C0CPRS = 0x02; */
 	/*	CTR = 0xFF;	   */
 	PWMPOL = 0x01;
-	ZTIER = 0x02;
+	//ZTIER = 0x02;
+	GPCRA0 = ALT;
 	/* PWM0 dimming enable!! */
 	PWM0LHE = 0x01;
 }
@@ -1141,16 +1142,17 @@ void LED_DimmingMode_Disable(void)
 		return;
 	}
 
-	ZTIER = 0x00;
+	//ZTIER = 0x00;
+	PWRLED1_ON();
+	GPCRA0 = OUTPUT;
 	PWMPOL = 0x00;
 	PWM0LHE = 0x00;		// PWM0 dimming disable!!
 	PWM0LCR1 = 0x00;
 	PWM0LCR2 = 0x00;
-	GPCRA0 = OUTPUT;
 	/*  PCSSGL = 0xD5; */
 	/*	C0CPRS = 0x2D; */
 	/*	CTR = 0xC8; */
-	ZTIER = 0x02;
+	//ZTIER = 0x02;
 }
 
 /*
