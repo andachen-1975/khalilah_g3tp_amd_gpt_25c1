@@ -21,32 +21,42 @@
 //					Discrete
 //==========================================================
 // Create by HWPM Ward
-const UINT8 HWPM_DPL1_DC_70W_TABLE[] =
+const UINT8 HWPM_DPL1_DC_70W_DEF_TABLE[] =
 {
-	40,  30,  30,  30,
+	35,  35,  35,  30,
 };
-const UINT8 HWPM_DPL1_DC_83W_TABLE[] =
+const UINT8 HWPM_DPL1_DC_83W_DEF_TABLE[] =
 {
-	45,  36,  30,  30,
+	40,  40,  40,  35,
+};
+
+const UINT8 HWPM_DPL1_DC_70W_PEF_TABLE[] =
+{
+	45,  45,  45,  40,
+};
+const UINT8 HWPM_DPL1_DC_83W_PEF_TABLE[] =
+{
+	50,  50,  50,  45,
 };
 
 const UINT8 HWPM_DPL2_DC_70W_TABLE[] =
 {
-	50,  38,  38,  38,
+	65,  65,  65,  65,
 };
 const UINT8 HWPM_DPL2_DC_83W_TABLE[] =
 {
-	56,  45,  38,  38,
+	65,  65,  65,  65,
 };
 
 const UINT8 HWPM_DPL4_DC_70W_TABLE[] =
 {
-	75,  57,  57,  57,
+	140,  135,  130,  115,
 };
 const UINT8 HWPM_DPL4_DC_83W_TABLE[] =
 {
-	84,  67,  57,  57,
+	155,  145,  135,  120,
 };
+
 
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA) //(PROJECT_PLATFORM == ENVY_PTL_UAM)
 
@@ -896,6 +906,74 @@ void SetCPUPLxSetting(void)
 	{
 		if (u16BAT1_DCAP <= 4550)
 		{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+
+			if (u8BAT1_RSOC >= 70) // >= 70%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_PEF_TABLE[0] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_DEF_TABLE[0] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[0] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[0] * 8);
+			}
+			else if (u8BAT1_RSOC >= 40) // >= 40%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_PEF_TABLE[1] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_DEF_TABLE[1] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[1] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[1] * 8);
+			}
+			else if (u8BAT1_RSOC >= 20) // >= 20%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_PEF_TABLE[2] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_DEF_TABLE[2] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[2] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[2] * 8);
+			}
+			else // < 20%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_PEF_TABLE[3] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_70W_DEF_TABLE[3] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[3] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
+			}
+
+			if (u8THERMAL_MODE == power_saving_mode)
+			{
+				PowerLimit1TDP = (40 * 8);
+				PowerLimit2Max = (65 * 8);
+				PowerLimit4Max = (115 * 8);
+			}
+
+#else
+
 			if (u8BAT1_RSOC >= 70) // >= 70%
 			{
 				PowerLimit1TDP = (HWPM_DPL1_DC_70W_TABLE[0] * 8);
@@ -920,9 +998,79 @@ void SetCPUPLxSetting(void)
 				PowerLimit2Max = (HWPM_DPL2_DC_70W_TABLE[3] * 8);
 				PowerLimit4Max = (HWPM_DPL4_DC_70W_TABLE[3] * 8);
 			}
+
+#endif
 		}
 		else
 		{
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
+
+			if (u8BAT1_RSOC >= 70) // >= 70%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_PEF_TABLE[0] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_DEF_TABLE[0] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[0] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[0] * 8);
+			}
+			else if (u8BAT1_RSOC >= 40) // >= 40%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_PEF_TABLE[1] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_DEF_TABLE[1] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[1] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[1] * 8);
+			}
+			else if (u8BAT1_RSOC >= 20) // >= 20%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_PEF_TABLE[2] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_DEF_TABLE[2] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[2] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[2] * 8);
+			}
+			else // < 20%
+			{
+				if (u8THERMAL_MODE == performance_mode)
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_PEF_TABLE[3] * 8);
+				}
+				else
+				{
+					PowerLimit1TDP = (HWPM_DPL1_DC_83W_DEF_TABLE[3] * 8);
+				}
+
+				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[3] * 8);
+				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
+			}
+
+			if (u8THERMAL_MODE == power_saving_mode)
+			{
+				PowerLimit1TDP = (45 * 8);
+				PowerLimit2Max = (65 * 8);
+				PowerLimit4Max = (120 * 8);
+			}
+
+#else
+
 			if (u8BAT1_RSOC >= 70) // >= 70%
 			{
 				PowerLimit1TDP = (HWPM_DPL1_DC_83W_TABLE[0] * 8);
@@ -947,6 +1095,8 @@ void SetCPUPLxSetting(void)
 				PowerLimit2Max = (HWPM_DPL2_DC_83W_TABLE[3] * 8);
 				PowerLimit4Max = (HWPM_DPL4_DC_83W_TABLE[3] * 8);
 			}
+
+#endif
 		}
 	}
 
