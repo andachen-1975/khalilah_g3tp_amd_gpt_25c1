@@ -120,35 +120,9 @@ void CheckAcIcon(void)		// [CHECKED]
  */
 void ConfigACIn(void)
 {
-	/* wakeup battery from storage mode */
 #ifdef HP_BAT_STORAGE_MODE
-#if (EC_ROM_LOG_SUPPORT)
-
-	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-	{
-		u8Check_Resume_Ren1 = EC_BatRomLog[1];
-		ECBTemp2 = EC_BatRomLog[u8Check_Resume_Ren1 + 1];
-		ECBTemp3 = (ECBTemp2 & 0xF0) >> 4;
-		ECBTemp4 = (ECBTemp2 & 0x0F);
-
-		if (((ECBTemp3==StorgeEnterFromFACmd)
-				|| (ECBTemp3==StorgeEnterFromReEnter)
-				|| (ECBTemp3==StorgeEnterFromHotkey))
-				&& ((ECBTemp4 == StorgeExitFromLid)
-					|| (ECBTemp4 == StorgeExitFromUnknow)))
-		{
-			OEM_BatteryStorgeModeLogUpdate(0, StorgeStopFromACIn);
-		}
-	}
-
-#endif
-
-	if (u8SHIP_LED_Mode)
-	{
-		u8SHIP_LED_Mode = 0;
-		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Stop;
-	}
-
+	/* wakeup battery from storage mode */
+	ExitBatStorageModeOnACin();
 #endif /* HP_BAT_STORAGE_MODE */
 	/*
 	 * clear disachrging flags of battery

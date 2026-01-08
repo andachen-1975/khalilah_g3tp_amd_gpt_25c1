@@ -332,6 +332,7 @@
 	extern void BatteryAlertMessage(void);
 #endif /*(HP_BLT_SUPPORT)*/
 
+extern void ExitBatStorageModeOnACin(void);
 #ifdef HP_BAT_SHIP_MODE
 	extern void BatShipModeManager(void);
 	extern void BatShipModeMethod(void);
@@ -342,6 +343,8 @@
 #ifdef HP_BAT_STORAGE_MODE
 	extern void BatStorageModeManager(void);
 	extern void BatStorageModeMethod(void);
+	extern UINT8 CheckBatStorageModeEnterSleep(void);
+	extern void EnterBatStorageModeFromLidClose(void);
 #endif
 
 #ifdef SUP_Low_Power_OCP

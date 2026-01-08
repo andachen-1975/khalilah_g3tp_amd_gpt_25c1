@@ -1259,10 +1259,10 @@ void PM2_Cmd_9D(void)
 	EC686C_RamDebug(0x68);
 	EC686C_RamDebug(0x9D);
 	EC686C_RamDebug(u8BAT1_RSOC);
+#ifdef HP_BAT_STORAGE_MODE
 #if (EC_ROM_LOG_SUPPORT)
 	OEM_BatteryStorgeModeLogUpdate(0, StorgeStartFromCmd);
 #endif
-#ifdef HP_BAT_STORAGE_MODE
 	u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Start;
 #endif  /* HP_BAT_STORAGE_MODE */
 }
