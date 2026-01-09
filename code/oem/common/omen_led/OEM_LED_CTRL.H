@@ -353,6 +353,7 @@ enum _LED_Mode_
 	_Def_Mode20_AnimationOn,        // 20
 	_Def_Mode_POST_4Zone_Kbd,       // 21
 	_Def_Mode_White,                // 22
+	_Def_Mode_Diag_Wave,            // 23
 };
 
 
@@ -392,6 +393,7 @@ extern void OmenX_Init();
 extern void Ripple_Init();
 extern void Raining_Init();
 extern void WarmUp_Init();
+extern void DiagWaveInit(void);
 extern void LightingStaticWhite_Init();
 extern void Breathing_Service();
 extern void Color_Cycle_2_Service();
@@ -412,6 +414,7 @@ extern void Ripple_Service();
 extern void Raining_Service();
 extern void WarmUp_Service();
 extern void LightingStaticWhite_Service();
+extern void DiagWaveService(void);
 extern void Service_Led_Main_Func(void)  ;
 extern void GamingMain();
 extern void OGH_LedSetting_LoadDefault();

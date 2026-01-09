@@ -435,6 +435,11 @@ void Service_Led_Main_Func(void)		/* 10ms */
 		LED_Run_Mode = 0xFF;
 		break;
 
+	case _Def_Mode_Diag_Wave:
+		DiagWaveInit();
+		LED_Run_Mode = 0xFF;
+		break;
+
 	case _Def_Mode_Init:					/* 09 - Init			*/
 		if (LED_Init != Init_Done)
 		{
@@ -607,6 +612,10 @@ void Service_Led_Main_Func(void)		/* 10ms */
 	case _Def_Mode_White:					/* 22 - For lightbat static (no use)	*/
 		LightingStaticWhite_Service();
 		LED_Run_Mode = 0xFF;
+		break;
+
+	case _Def_Mode_Diag_Wave:				/* 23 - Diag Wave Test Mode */
+		DiagWaveService();
 		break;
 
 	default:

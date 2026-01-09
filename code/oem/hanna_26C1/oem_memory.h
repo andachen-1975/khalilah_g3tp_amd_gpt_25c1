@@ -4820,6 +4820,7 @@ typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 #define OGH_09_0B_Confetti          	9   // 9: Confetti
 #define OGH_09_0B_SunShine          	10  // 10: Sun     
 #define OGH_09_0B_Swipe             	11  // 11: Swipe
+#define OGH_09_0B_DiagWave      		0x20  // 12: Custom Color (ignore Byte 0~4), (Note: Custom color setting refer Byte 6 - 18)
 #define OGH_09_0B_Default				OGH_09_0B_ColorCycling
 
 #define EffectConfig09_0B				ECMEM_U8(OEMRAM1A+0xD2)
