@@ -1680,7 +1680,28 @@ void LID_Close(void)
 #endif
 	EVT_RamDebug(0xA1);
 #ifdef HP_BAT_STORAGE_MODE
-	EnterBatStorageModeFromLidClose();
+#if (EC_ROM_LOG_SUPPORT)
+
+	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
+	{
+		u8Check_Resume_Ren1 = EC_BatRomLog[1];
+		ECBTemp2 = EC_BatRomLog[u8Check_Resume_Ren1+1];
+		ECBTemp3 = (ECBTemp2&0xF0) >> 4;
+		ECBTemp4 = (ECBTemp2&0x0F);
+
+		if (((ECBTemp3==StorgeEnterFromFACmd)
+				|| (ECBTemp3==StorgeEnterFromReEnter)
+				|| (ECBTemp3==StorgeEnterFromHotkey))
+				&& (ECBTemp4 ==StorgeExitFromLid))
+		{
+			if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
+			{
+				u8Check_Resume_Ren3 = 100;
+			}
+		}
+	}
+
+#endif
 #endif
 
 	if (u8HOST_CS_FLAG)
