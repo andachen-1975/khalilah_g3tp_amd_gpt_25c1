@@ -3356,6 +3356,8 @@ void HotkeyBatShipMode(UINT8 cmd)		// NEED TO CHECK
  * The function uses various state and flag variables to track progress and ensure that storage mode is only
  * entered under the correct circumstances. It also manages timers and flags for debounce and event signaling.
  *
+ * @note This function relies on several global variables and macros for system and battery state, as well as
+ *       external functions such as `bRWSMBus()`, `Read_ACIN()`, `Read_LID()`, and event signaling routines.
  */
 void BatStorageModeManager(void)		// NEED TO CHECK
 {
@@ -3774,132 +3776,6 @@ void BatStorageModeMethod(void)
 		DelayXms(100);
 	}
 }
-
-/**
- * @brief Exit battery storage mode when AC power is detected
- *
- * This function handles the exit sequence from battery storage mode when AC input is detected.
- * It performs two main operations:
- *
- * 1. If EC_ROM_LOG_SUPPORT is enabled and the system is in S4, S5, or DS5 state:
- *    - Retrieves the resume reason from the battery ROM log
- *    - Extracts storage mode entry and exit status from the log data
- *    - Verifies if the mode was entered via FAT command, re-entry, or hotkey
- *    - Confirms exit was triggered by lid event or unknown cause
- *    - Updates the battery storage mode log if conditions are met
- *
- * 2. If ship mode LED is active:
- *    - Disables the ship mode LED indicator
- *    - Sets battery storage mode to stopped state
- *
- * @return void
- */
-void ExitBatStorageModeOnACin(void)
-{
-#if (EC_ROM_LOG_SUPPORT)
-
-	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-	{
-		u8Check_Resume_Ren1 = EC_BatRomLog[1];
-		ECBTemp2 = EC_BatRomLog[u8Check_Resume_Ren1 + 1];
-		ECBTemp3 = (ECBTemp2 & 0xF0) >> 4;
-		ECBTemp4 = (ECBTemp2 & 0x0F);
-
-		if (((ECBTemp3==StorgeEnterFromFACmd)
-				|| (ECBTemp3==StorgeEnterFromReEnter)
-				|| (ECBTemp3==StorgeEnterFromHotkey))
-				&& ((ECBTemp4 == StorgeExitFromLid)
-					|| (ECBTemp4 == StorgeExitFromUnknow)))
-		{
-			OEM_BatteryStorgeModeLogUpdate(0, StorgeStopFromACIn);
-		}
-	}
-
-#endif
-
-	if (u8SHIP_LED_Mode)
-	{
-		u8SHIP_LED_Mode = 0;
-		u8BAT1_STORAGE_MODE_STEP = Bat_Storage_mode_Stop;
-	}
-}
-
-/**
- * @brief Checks conditions to determine if the battery storage mode should trigger a sleep state transition.
- *
- * This function evaluates several system and battery states to decide if the system is allowed
- * to enter or remain in a sleep state related to battery storage mode. It checks for:
- * 1. Adapter presence, storage mode step progress, and current system power states (S4, S5, or Deep S5).
- * 2. Specific storage mode flags triggered from S3 entry, S0, or S3 states.
- * 3. The state of the resume condition flag (`u8Check_Resume_Ren3`).
- *
- * @return UINT8 Returns 0x00 if any of the storage mode sleep conditions are met; otherwise returns 0x01.
- */
-UINT8 CheckBatStorageModeEnterSleep(void)
-{
-	UINT8 result = 0;
-
-	if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
-			&& (u8BAT1_STORAGE_MODE_STEP != 0x00)
-			&& (SystemIsS4 || SystemIsS5 || SystemIsDS5))
-	{
-		result = 0x01;
-	}
-
-	if (IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3Enter)
-			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS0)
-			|| IS_MASK_SET(u8STORAGE_MISC, ModeByBatS3))
-	{
-		result = 0x01;
-	}
-
-	if (u8Check_Resume_Ren3 != 0)
-	{
-		result = 0x01;
-	}
-
-	return result;
-}
-
-/**
- * @brief Handles logic for re-entering battery storage mode after a lid close event.
- *
- * This function checks if the system is in a low-power state (S4, S5, or DS5) and
- * examines the EC ROM log to determine if the battery storage mode was previously
- * exited due to the lid being opened. If the exit reason matches specific criteria
- * (storage entered via FA command, Re-Enter, or Hotkey) and the current storage
- * mode step allows it, it sets a resume flag (`u8Check_Resume_Ren3`) to
- * potentially re-trigger storage mode.
- *
- * @note This function is only active when EC_ROM_LOG_SUPPORT is enabled.
- */
-void EnterBatStorageModeFromLidClose(void)
-{
-#if (EC_ROM_LOG_SUPPORT)
-
-	if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
-	{
-		u8Check_Resume_Ren1 = EC_BatRomLog[1];
-		ECBTemp2 = EC_BatRomLog[u8Check_Resume_Ren1+1];
-		ECBTemp3 = (ECBTemp2&0xF0) >> 4;
-		ECBTemp4 = (ECBTemp2&0x0F);
-
-		if (((ECBTemp3==StorgeEnterFromFACmd)
-				|| (ECBTemp3==StorgeEnterFromReEnter)
-				|| (ECBTemp3==StorgeEnterFromHotkey))
-				&& (ECBTemp4 ==StorgeExitFromLid))
-		{
-			if (u8BAT1_STORAGE_MODE_STEP == Bat_Storage_mode_Stop)
-			{
-				u8Check_Resume_Ren3 = 100;
-			}
-		}
-	}
-
-#endif
-}
-
-
 #endif	/* (HP_BAT_STORAGE_MODE) */
 
 /*-----------------------------------------------------------------------------
