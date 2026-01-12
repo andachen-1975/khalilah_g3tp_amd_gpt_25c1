@@ -4799,7 +4799,6 @@ typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 #define LED_OGH_BK_SunShine				(*((sLED_Template *)(OEMRAM1A+0x78)))
 #define LED_OGH_BK_Swipe				(*((sLED_Template *)(OEMRAM1A+0x80)))
 
-
 #define EffectModet09_0B				ECMEM_U8(OEMRAM1A+0xD0)
 #define OGH_09_0B_Effect_Lightbar		0
 #define OGH_09_0B_Effect_4Zone			1
@@ -4825,8 +4824,10 @@ typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 #define OGH_09_0B_Speed_Low        		0       // bit 1,0 = 00 for slow indicator
 #define OGH_09_0B_Speed_Medium     		1       // bit 1,0 = 01 for medium indicator
 #define OGH_09_0B_Speed_Fast       		2       // bit 1,0 = 10 for medium indicator
+#define OGH_09_0B_Shift_FadeIn			(0<<2)	// bit 2,3 = 00 direction for FadeIn	
 #define OGH_09_0B_Direct_Left      		(1<<2)  // bit 2,3 = 01 direction for left
 #define OGH_09_0B_Direct_Right     		(2<<2)  // bit 2,3 = 10 direction for right
+#define OGH_09_0B_Shift_FadeOut			(3<<2)	// bit 2,3 = 00 direction for FadeOut	
 #define OGH_09_0B_Theme_Galaxxy    		(1<<4)  // bit 4~7 = 1 theme for Galaxy
 #define OGH_09_0B_Theme_Voicano    		(2<<4)  // bit 4~7 = 2 theme for Voicano
 #define OGH_09_0B_Theme_Jungle     		(3<<4)  // bit 4~7 = 3 theme for Junble
