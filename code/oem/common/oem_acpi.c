@@ -1166,9 +1166,7 @@ void ACPI_Cmd_5B_OOBE(void)
 	if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 	{
 		KBLedPowerInit();
-		u8Wmi_Brightness = 100;
-		u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-		u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
+		Set_Wmi_Brightness(100);
 	}
 
 #endif

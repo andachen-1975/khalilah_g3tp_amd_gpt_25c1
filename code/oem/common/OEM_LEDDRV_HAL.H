@@ -14,6 +14,7 @@
 #define OEM_LEDDRV_HAL_H
 
 extern void KB_BL_4ZoneAddrScanT50ms(void);
+extern void Set_Wmi_Brightness(UINT8 value);
 
 typedef struct Led_4Zonestruct
 {

@@ -826,9 +826,7 @@ void Gaming20009hCMD(void)
 					/* OGH set keyboard backlight to OFF, only set backlight step to OFF, keep orignal effect mode */
 					u8KBLed_Status = KBBL_OFF;
 					u8KBLed_Status_Last = KBBL_OFF;
-					u8Wmi_Brightness = 0;
-					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-					u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+					Set_Wmi_Brightness(0);
 				}
 				else
 				{
@@ -848,17 +846,13 @@ void Gaming20009hCMD(void)
 						{
 							u8KBLed_Status = KBBL_FULL;
 							u8KBLed_Status_Last = KBBL_FULL;
-							u8Wmi_Brightness = 100;
-							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+							Set_Wmi_Brightness(100);
 						}
 						else if (KeyboardBrightness == 50)
 						{
 							u8KBLed_Status = KBBL_HALF;
 							u8KBLed_Status_Last = KBBL_HALF;
-							u8Wmi_Brightness = 50;
-							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+							Set_Wmi_Brightness(50);
 						}
 					}
 
@@ -868,9 +862,7 @@ void Gaming20009hCMD(void)
 					{
 						u8KBLed_Status = KBBL_FULL;
 						u8KBLed_Status_Last = KBBL_FULL;
-						u8Wmi_Brightness = 100;
-						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						Set_Wmi_Brightness(100);
 					}
 
 #endif
