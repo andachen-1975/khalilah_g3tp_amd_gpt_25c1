@@ -1062,8 +1062,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1145,8 +1144,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1237,8 +1235,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1321,8 +1318,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1407,8 +1403,7 @@ void InitThermalTable1(void)
 		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 		{
 			while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 			{
@@ -1498,8 +1493,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1582,8 +1576,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1671,8 +1664,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1755,8 +1747,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1846,8 +1837,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -1929,8 +1919,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -2015,8 +2004,7 @@ void InitThermalTable1(void)
 		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 		{
 			while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 			{
@@ -2105,8 +2093,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -2188,8 +2175,7 @@ void InitThermalTable1(void)
 			CLEAR_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-					|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 			{
 				while (index<(sizeof(ThermalTable1_FullSpeed)/sizeof(thermal)))
 				{
@@ -2265,8 +2251,7 @@ void InitThermalTable2(void)
 		u8Fan2_ExcepLv = 0;
 #if (HP_GAMING_MODEL)
 
-		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 		{
 			while (index<(sizeof(ThermalTable2_FullSpeed)/sizeof(thermal)))
 			{

@@ -856,8 +856,7 @@ void InitThermalTable1(void)
 	index = 0x00;
 #if (HP_GAMING_MODEL)
 
-	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
-			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 	{
 		u8Fan1_ExcepLv = 0;
 		u8Fan1_Max_Speed = K_FAN1_MAX_SPEED;	/* set Fan 1 Max RPM = 46 * 100 = 4600 */
@@ -1098,8 +1097,7 @@ void InitThermalTable2(void)
 	u8Fan2_ExcepLv = 0;
 #if (HP_GAMING_MODEL)
 
-	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN) ||
-			IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+	if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 	{
 		while (index<(sizeof(ThermalTable2_FullSpeed)/sizeof(thermal)))
 		{
