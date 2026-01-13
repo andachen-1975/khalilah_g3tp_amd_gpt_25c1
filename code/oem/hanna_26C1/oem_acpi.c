@@ -2617,12 +2617,19 @@ void Hook_34_CPUFanRPM(void)
 		if (IS_MASK_SET(u8SET_FAN1_PWM, Fan_Clean_Creek_Enable))
 		{
 			SET_MASK(u8MISC_FLAG1, FAN_CLEAN);
-			u8FanReverseCounter = 32;
+			u8FanReverseCounter = 35;
 			u8SET_FAN1_PWM &= 0x7F;		/* Save OGH fan1 RPM */
+
+			if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
+			{
+				CLEAR_MASK(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN+FAN_FORCE_FULL_SPEED_EN_LAST);
+				InitThermalTable1();
+				InitThermalTable2();
+			}
 		}
 		else
 		{
-			CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			//CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
 			u8FanReverseCounter = 0;
 
 			/* W/A: OGH will send 0x7F value when fan clean complete in MAX fan mode */
@@ -3445,7 +3452,7 @@ void Hook_EC_OGHFullFanMode(void)
 		   )
 		{
 			u8FanReverseCounter = 0;
-			CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+			//CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
 			/* Send Q-event to notify OGH */
 			ECQEvent(Q_FAN_CLEAN_OVER_TEMP, SCIMODE_NORMAL);
 		}

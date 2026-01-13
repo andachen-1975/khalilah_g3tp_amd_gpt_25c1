@@ -1484,6 +1484,7 @@ typedef struct _BAT_Type_Data
 //#define FAN_COOL_MODE_EN_LAST		BIT1
 #define FAN_FORCE_FULL_SPEED_EN		BIT2 	/* 100%duty */
 #define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
+#define FAN_IS_REVERSE				BIT5
 #define FAN_CLEAN					BIT6	// Fan Cleaner (1 = enable)
 #define FAN_CLEAN_SUPPORT			BIT7	// Fan Cleaner supported (1 = supported)
 
