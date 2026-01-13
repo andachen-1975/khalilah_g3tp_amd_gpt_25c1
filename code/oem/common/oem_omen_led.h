@@ -116,6 +116,9 @@ typedef struct _EFFECT_MODE
  * External Calling Prototype
  *---------------------------------------------------------------------------*/
 extern void WithPerkeySync_Service();
+#ifdef HP_OGH_STATIC_ONOFF_WA
+	extern void Static_BL_ON_OFF_WA(void);
+#endif
 
 
 //-----------------------------------------------------------------------------

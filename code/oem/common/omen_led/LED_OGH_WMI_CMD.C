@@ -15,6 +15,21 @@
  */
 #include "..\include.h"
 
+/*
+ * Local Parameter Process Definition
+ */
+#define DEBUG_LED_OGH_WMI			TRUE//FALSE
+
+/*
+ * Depends on parameter definition
+ */
+#if (DEBUG_LED_OGH_WMI)
+	#define LedOGHWMI_RamDebug(x)	RamDebug(x)
+#else
+	#define LedOGHWMI_RamDebug(x)	{}
+#endif
+
+
 #if (HP_4ZONE_ANIMATION_26C1)
 /**
  * @brief Converts OGH theme configuration to internal theme representation.
@@ -567,7 +582,13 @@ void Set_LightBar_Animation_200009_0B(void)
 	switch (EffectModeSelect09_0B)			/* Judge the animation set by OGH */
 	{
 	case OGH_09_0B_Static:								/* 0 */
-		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Static);
+#ifdef HP_OGH_STATIC_ONOFF_WA
+		if (KeyboardBrightness != 0x40)
+#endif
+		{
+			OGH_LedSetting_Backup((void*)&LED_OGH_BK_Static);
+		}
+
 		OGH_RGB_Conversion();
 		LED_Run_Mode = _Def_Mode6_Static;				/* mode 6 */
 		break;
@@ -745,6 +766,43 @@ void Get_4ZoneColorRGB(void)
 		u8HPGamingDataBuf[ITempB02+_B] = SMB_LedD_WrDATA[LED_Array_Table[ITempB01+LedIcType][2]];    //B
 	}
 }
+
+#ifdef HP_OGH_STATIC_ONOFF_WA
+void Static_BL_ON_OFF_WA(void)
+{
+	UINT8 i, u8ResetDefault;
+	sLED_Template *temp = &LED_OGH_BK_Static;
+
+	if (LED_Mode_Flag == _Def_Mode6_Static)
+	{
+		if (KeyboardBrightness != 0x40)
+		{
+			for (i = 0; i < 4; i++)
+			{
+				if ((temp->Color[i].bRed == 0) && (temp->Color[i].bGreen == 0) && (temp->Color[i].bBlue == 0))
+				{
+					u8ResetDefault = TRUE;
+				}
+				else
+				{
+					u8ResetDefault = FALSE;
+					break;
+				}
+			}
+
+			if (u8ResetDefault == TRUE)
+			{
+				memcpy((unsigned char*)&LED_OGH_BK_Static		,(unsigned char*)&OGH_Led_Static_default_setting, (OGH_Led_Static_default_setting.ColorCount*3+3));
+				RamDebug(0x56);
+			}
+
+			LED_Run_Mode = _Def_Mode6_Static;
+			RamDebug(0x55);
+		}
+	}
+}
+#endif
+
 enum OMENCENTER_CMD
 {
 	ENUM_OGH_GET_PLATFORM_INFO = 0x01,
@@ -820,15 +878,13 @@ void Gaming20009hCMD(void)
 				KeyboardBrightness = u8HPGamingDataBuf[3];			/* Byte 3 = Brightness (value from 0 to 100) */
 
 				if ((u8HPGamingDataBuf[1] == OGH_09_0B_Static)
-						&& (KeyboardBrightness == 0x00)
+						&& (KeyboardBrightness == 0x00)				/* For OGH lighting OFF */
 				   )
 				{
 					/* OGH set keyboard backlight to OFF, only set backlight step to OFF, keep orignal effect mode */
 					u8KBLed_Status = KBBL_OFF;
 					u8KBLed_Status_Last = KBBL_OFF;
-					u8Wmi_Brightness = 0;
-					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-					u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+					Set_Wmi_Brightness(0);
 				}
 				else
 				{
@@ -848,17 +904,15 @@ void Gaming20009hCMD(void)
 						{
 							u8KBLed_Status = KBBL_FULL;
 							u8KBLed_Status_Last = KBBL_FULL;
-							u8Wmi_Brightness = 100;
-							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+							Set_Wmi_Brightness(100);
+							ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
 						}
 						else if (KeyboardBrightness == 50)
 						{
 							u8KBLed_Status = KBBL_HALF;
 							u8KBLed_Status_Last = KBBL_HALF;
-							u8Wmi_Brightness = 50;
-							u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-							u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+							Set_Wmi_Brightness(50);
+							ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
 						}
 					}
 
@@ -868,9 +922,8 @@ void Gaming20009hCMD(void)
 					{
 						u8KBLed_Status = KBBL_FULL;
 						u8KBLed_Status_Last = KBBL_FULL;
-						u8Wmi_Brightness = 100;
-						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						Set_Wmi_Brightness(100);
+						ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
 					}
 
 #endif
@@ -950,14 +1003,19 @@ void GamingMain(void)		/* 10ms */
 					 && (u8HPGamingWMI_CMD[2] == 0x02)
 					 && (u8HPGamingWMI_CMD[3] == 0x00))
 			{
-				RamDebug(0x20);
-				RamDebug(0x09);
-				RamDebug(u8HPGamingWMI_Type);
-				RamDebug(u8HPGamingWMI_CMD[0]);
-				RamDebug(u8HPGamingWMI_CMD[1]);
-				RamDebug(u8HPGamingWMI_CMD[2]);
-				RamDebug(u8HPGamingWMI_CMD[3]);
-				RamDebug(u8HPGamingWMI_CMD[4]);
+				LedOGHWMI_RamDebug(0x20);
+				LedOGHWMI_RamDebug(0x09);
+				LedOGHWMI_RamDebug(u8HPGamingWMI_Type);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[0]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[1]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[2]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[3]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[4]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[5]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[6]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[7]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[8]);
+				LedOGHWMI_RamDebug(u8HPGamingDataBuf[9]);
 				Gaming20009hCMD();
 			}
 			else

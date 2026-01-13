@@ -59,7 +59,8 @@
 #define SUP_FN_AUTO							/* Default Set FnSwitch to auto */
 #define HYBRID_CHARGER_VOLT_LIMIT
 
-#define ANX7212_SI_PATCH_WA
+//#define ANX7212_SI_PATCH_WA
+#define HP_OGH_STATIC_ONOFF_WA
 /****************************************************************************
  *
  *

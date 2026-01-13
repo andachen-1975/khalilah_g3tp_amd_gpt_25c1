@@ -765,8 +765,7 @@ void InitThermalTable1(void)
 		SET_MASK(u8PLATFORM_MISC, dual_fan_active);
 #if (HP_GAMING_MODEL)
 
-		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 		{
 			while (index<(sizeof(ThermalTable1_FullSpeed_G3W)/sizeof(thermal)))
 			{
@@ -840,8 +839,7 @@ void InitThermalTable2(void)
 		u8Fan2_ExcepLv = 4;
 #if (HP_GAMING_MODEL)
 
-		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN)
-				|| IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_MAX_SPEED_EN))
+		if (IS_MASK_SET(u8MISC_FLAG1, FAN_FORCE_FULL_SPEED_EN))
 		{
 			while (index<(sizeof(ThermalTable2_FullSpeed_G3W)/sizeof(thermal)))
 			{
@@ -1343,9 +1341,6 @@ void process_fan1(void)		// [CHECKED]
 		if (u8FanReverseCounter == 0)
 		{
 			u16Target_RPM1 = 0;
-#ifdef FAN_CLEAN_BY_OGH
-			u8SET_FAN1_PWM = 0;
-#endif
 		}
 		else if (IS_FAN_REVERSE())
 		{
@@ -1365,10 +1360,13 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		//else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
-		else if (u16Target_RPM1 == 0)
+		else if ((u8Fan1_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM1 == 0))
 		{
 			Fan1FullOff();
+		}
+		else if ((u8Fan1_Value > FAN_STOP_RAMPDOWN_RPM) && (u16Target_RPM1 == 0))
+		{
+			SetFan1Value(FAN_STOP_RAMPDOWN_RPM);	// Decelerate faster
 		}
 		else
 		{
@@ -1670,9 +1668,6 @@ void process_fan2(void)		// [CHECKED]
 		if (u8FanReverseCounter == 0)
 		{
 			u16Target_RPM2 = 0;
-#ifdef FAN_CLEAN_BY_OGH
-			u8SET_FAN2_PWM = 0;
-#endif
 		}
 		else if (IS_FAN_REVERSE())
 		{
@@ -1692,10 +1687,13 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		//else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
-		else if (u16Target_RPM2 == 0)
+		else if ((u8Fan2_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM2 == 0))
 		{
 			Fan2FullOff();
+		}
+		else if ((u8Fan2_Value > FAN_STOP_RAMPDOWN_RPM) && (u16Target_RPM2 == 0))
+		{
+			SetFan2Value(FAN_STOP_RAMPDOWN_RPM);	// Decelerate faster
 		}
 		else
 		{
@@ -2660,10 +2658,12 @@ void FanReverseCheck(void)
 			if (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) && !IS_FAN_REVERSE())
 			{
 				FAN_REVERSE();
+				SET_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 			else
 			{
 				FAN_FORWARD();
+				CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 		}
 	}
@@ -2691,10 +2691,12 @@ void FanReverseCheck(void)
 			{
 				FAN_FORWARD();
 				CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+				CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 			else if (!IS_FAN_REVERSE())
 			{
 				FAN_REVERSE();
+				SET_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 		}
 
@@ -2726,6 +2728,7 @@ void FanReverseCheck(void)
 		   )
 		{
 			FAN_FORWARD();
+			CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 		}
 	}
 

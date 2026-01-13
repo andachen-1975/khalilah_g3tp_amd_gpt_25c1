@@ -59,6 +59,8 @@
 #define PWM_Fan2Value       	Fan2_PWM
 #define PWM_FanInitValue    	(CTR2>>2)		//(CTR2-150)    /* 25% */
 #define PWM_FanInitValue_QS 	(CTR2>>1)		//(CTR2-100)    /* 50% for fan quick start use */
+#define FAN_STOP_RAMPDOWN_RPM	60				// 30% RPM, Intermediate RPM used to quickly ramp down from high speed before entering stop sequence
+#define FAN_STOP_MIN_RPM		20				// 10% RPM, Final minimum running RPM set right before fan stop to ensure stable shutdown
 
 #define PWM_MaxOutValue     	CTR2
 #define PWM_MinOutValue     	40            /* 20% */

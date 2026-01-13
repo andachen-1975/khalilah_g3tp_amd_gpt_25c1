@@ -2364,9 +2364,7 @@ UINT8 S0_S5Variable(void)
 		/* For OGH get KB brightness status */
 		if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 		{
-			u8Wmi_Brightness = 0;
-			u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-			u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+			Set_Wmi_Brightness(0);
 		}
 	}
 
@@ -4016,9 +4014,7 @@ void Hook_LPCRST(void)
 			/* For OGH get KB brightness status */
 			if ((u8SKU_ID == FourZone_RGB) || (u8SKU_ID == OneZone_RGB))
 			{
-				u8Wmi_Brightness = 0;
-				u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-				u8Wmi_Brightness_ON_OFF_back= u8Wmi_Brightness;
+				Set_Wmi_Brightness(0);
 			}
 		}
 		else

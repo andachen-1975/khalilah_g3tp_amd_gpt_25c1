@@ -18,7 +18,7 @@
 #if (PROJECT_PLATFORM == G3W_RPL_HXR)
 const UINT16 DPL1_45WCPU_AC_TABLE[] =
 {
-	130,  55,  45,  35,  25,  20,
+	125,  55,  45,  35,  25,  20,
 };
 const UINT16 DPL2_45WCPU_AC_TABLE[] =
 {
@@ -31,7 +31,7 @@ const UINT16 DPL4_45WCPU_AC_TABLE[] =
 #elif (PROJECT_PLATFORM == G3WA_ARL_HXR)
 const UINT16 DPL1_45WCPU_AC_TABLE[] =
 {
-	130,  55,  45,  35,  25,  20,
+	110,  55,  45,  35,  25,  20,
 };
 const UINT16 DPL2_45WCPU_AC_TABLE[] =
 {

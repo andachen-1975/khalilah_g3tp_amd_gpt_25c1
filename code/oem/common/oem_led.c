@@ -1176,6 +1176,9 @@ void Set_KBLED_PWM(void)		// [CHECKED]
 
 	case KBBL_FULL:
 		PWM_KB_LED = PWM_KB_Lv1;
+#ifdef HP_OGH_STATIC_ONOFF_WA
+		Static_BL_ON_OFF_WA();
+#endif
 #if (LIGHTING_CONTROL)
 
 		if (u8SKU_ID == FourZone_RGB)
@@ -1188,6 +1191,9 @@ void Set_KBLED_PWM(void)		// [CHECKED]
 
 	case KBBL_HALF:
 		PWM_KB_LED = PWM_KB_Lv2;
+#ifdef HP_OGH_STATIC_ONOFF_WA
+		Static_BL_ON_OFF_WA();
+#endif
 #if (LIGHTING_CONTROL)
 
 		if (u8SKU_ID == FourZone_RGB)

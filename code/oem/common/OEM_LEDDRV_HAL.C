@@ -94,6 +94,22 @@ void KB_BL_4ZoneAddrScanT50ms(void)
 		break;
 	}
 }
+
+void Set_Wmi_Brightness(UINT8 value)
+{
+	u8Wmi_Brightness = value;
+
+	if (value == 0)
+	{
+		u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+		u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+	}
+	else
+	{
+		u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+		u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+	}
+}
 #endif
 
 #if (LIGHTING_CONTROL)
@@ -129,9 +145,7 @@ void KBLedPowerInit(void)
 	u8Red_Color3 = 0xFA;
 	u8Green_Color3 = 0xAC;
 	u8Blue_Color3 = 0x0F;
-	u8Wmi_Brightness = 0;
-	u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-	u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+	Set_Wmi_Brightness(0);
 #ifdef SUPPORT_LEDDRV_TLC59116
 	TLC59116_Initial_Data();
 #endif
@@ -1166,9 +1180,7 @@ void KBLedPowerInit(void)
 	u8Wmi_ColorMode = Mode0;
 	u8ColorMode = u8Wmi_ColorMode;
 	/* OGH FourZone Default Value */
-	u8Wmi_Brightness = 0;
-	u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-	u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+	Set_Wmi_Brightness(0);
 #ifdef SUPPORT_LEDDRV_TLC59116
 	TLC59116_Initial_Data();
 #endif
@@ -1348,9 +1360,7 @@ void FactoryFourZoneLightingControl(UINT8 Red, UINT8 Green, UINT8 Blue)
 	LED_Run_Mode = _Def_Mode6_Static;
 	u8KBLed_Status = KBBL_FULL;
 	u8KBLed_Status_Last = KBBL_FULL;
-	u8Wmi_Brightness = 100;
-	u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-	u8Wmi_Brightness_ON_OFF_back= (OMCC_ON_OFF + u8Wmi_Brightness);
+	Set_Wmi_Brightness(100);
 
 	for (i = 0; i < _ALL_LEDs; i++)
 	{

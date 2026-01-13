@@ -29,7 +29,14 @@ void Static_Init(void)
 	{
 		//if (IS_MASK_CLEAR(u8HP_OGH_FLAG, HP_OGH_is_Existed))
 		{
-			OGH_LedSetting_Recovery(&LED_OGH_BK_Static, OGH_09_0B_Static);
+#ifdef HP_OGH_STATIC_ONOFF_WA
+
+			if (KeyboardBrightness != 0x40)
+#endif
+			{
+				OGH_LedSetting_Recovery(&LED_OGH_BK_Static, OGH_09_0B_Static);
+			}
+
 			OGH_RGB_Conversion();
 		}
 	}

@@ -946,21 +946,15 @@ void keyboard_Backlit(UINT8 event)
 				{
 					if (u8KBLed_Status_Last == KBBL_FULL)
 					{
-						u8Wmi_Brightness = 100;
-						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						Set_Wmi_Brightness(100);
 					}
 					else if (u8KBLed_Status_Last == KBBL_HALF)
 					{
-						u8Wmi_Brightness = 50;
-						u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-						u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+						Set_Wmi_Brightness(50);
 					}
 					else
 					{
-						u8Wmi_Brightness = 0;
-						u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-						u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+						Set_Wmi_Brightness(0);
 					}
 
 					/* Delay 50ms to notify OGH KB BL status, to avoid two q-event is too close */
@@ -1039,21 +1033,15 @@ void keyboard_Backlit(UINT8 event)
 			{
 				if (u8KBLed_Status_Last == KBBL_FULL)
 				{
-					u8Wmi_Brightness = 100;
-					u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-					u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+					Set_Wmi_Brightness(100);
 				}
 				else if (u8KBLed_Status_Last == KBBL_HALF)
 				{
-					u8Wmi_Brightness = 50;
-					u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-					u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+					Set_Wmi_Brightness(50);
 				}
 				else
 				{
-					u8Wmi_Brightness = 0;
-					u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-					u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+					Set_Wmi_Brightness(0);
 				}
 
 				ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
