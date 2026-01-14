@@ -702,10 +702,27 @@ void Set_LightBar_Animation_200009_0B(void)
 		break;
 
 	case OGH_09_0B_DiagWave:							/* 0x20 */
-		LED_Wave.Speed = OGH_Speed_Medium;				/* Fix middle speed to HP F2 Diag */
-		LED_Wave.Theme = Custom_Theme;					/* Fix custom theme to HP F2 Diag */
+		LED_Shift.Speed = OGH_09_0B_SpeedConfig;				/* Fix middle speed to HP F2 Diag */
+		LED_Shift.Theme = Custom_Theme;					/* Fix custom theme to HP F2 Diag */
 		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Swipe);
-		LED_Wave.Direct = OGH_09_0B_DirectConfig >> 2;	/* wave from right to left */
+
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Shift_FadeIn)	/* Check OGH direction config */
+		{
+			LED_Shift.Direct = _Shift_FadeIn;			/* Swipe from out to in */
+		}
+		else if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)
+		{
+			LED_Shift.Direct = _Shift_To_Left;			/* Swipe from right to left */
+		}
+		else if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Right)
+		{
+			LED_Shift.Direct = _Shift_To_Right;			/* Swipe from left to right */
+		}
+		else
+		{
+			LED_Shift.Direct = _Shift_FadeOut;			/* Swipe from in to out */
+		}
+
 		LED_Run_Mode = _Def_Mode_Diag_Wave;				/* mode 3 */
 		break;
 	}
