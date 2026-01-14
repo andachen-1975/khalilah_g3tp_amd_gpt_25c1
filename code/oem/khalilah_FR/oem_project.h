@@ -84,7 +84,7 @@
 
 #define CONFIG_ESPI_INTERFACE
 
-#define ANX7212_SI_PATCH_WA
+//#define ANX7212_SI_PATCH_WA
 #define HP_OMEN_KB_BL_ANIMATION		FALSE
 /****************************************************************************
  *
