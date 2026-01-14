@@ -308,7 +308,7 @@
 	#define REG3C_PROCHOT_CLEAR			BIT2
 	#define REG3C_INOM_DEG				BIT1
 	#define REG3C_INOM_VTH				BIT0
-	#define BQ24800_0x3C_Setting_Init	0x7254
+	#define BQ24800_0x3C_Setting_Init	0x72D4
 	#define BQ24800_0x3C_Setting_45W	0x5254
 	#define BQ24800_0x3C_Setting_65W	0x5254
 	#define BQ24800_0x3C_Setting_90W	0x4A54
@@ -360,8 +360,8 @@
 	#define REG3D_PROCHOT_PROFILE_B0	BIT0
 	#define BQ24800_0x3D_Setting_Init	BQ24800_0x3D_Setting_4S1P
 
-	#define BQ24800_0x3D_Setting_4S1P	0x2D2B
-	#define BQ24800_0x3D_Setting_3S2P	0x392B
+	#define BQ24800_0x3D_Setting_4S1P	0x2D2F
+	#define BQ24800_0x3D_Setting_3S2P	0x392F
 
 	/*
 	* BQ24800 REG 0x3A PROCHOT Status
