@@ -96,9 +96,13 @@
 #define BQ25728_0x3E_Setting_3S2P_DC	0x5C00
 #define BQ25728_0x3E_Setting_3S2P_AC_DC	0x5C00
 
-#define BQ25728_0x3E_Setting_2S2P_AC	0x4600
-#define BQ25728_0x3E_Setting_2S2P_DC	0x4200
-#define BQ25728_0x3E_Setting_2S2P_AC_DC	0x4200
+
+#define BQ25728_0x3E_Setting_2S2P_AC		0x3E00
+#define BQ25728_0x3E_Setting_2S2P_HPT_AC	0x4200
+#define BQ25728_0x3E_Setting_2S2P_GPT_AC	0x3E00
+
+#define BQ25728_0x3E_Setting_2S2P_DC	0x3C00
+#define BQ25728_0x3E_Setting_2S2P_AC_DC	0x3C00
 
 #define REG3E_MSV_MASK				0x3F00
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
@@ -125,9 +129,9 @@
 /*
 * BQ25728 REG 0x12 Charge Option 0
 */
-#if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_0x12_Setting_AC			0x064D
-#endif
+
+#define BQ25728_0x12_Setting_AC			0x064D
+
 #define BQ25728_0x12_Setting_DC			0x064E
 #define BQ25728_0x12_Setting_DC_S5		0x864E
 #define BQ25728_0x12_Setting_AC_DC		0x064E
@@ -135,9 +139,13 @@
 /*
 * BQ25728 REG 0x30 Charge Option 1 (default 0x3300)
 */
-#define BQ25728_0x30_Setting_AC			0xB720
+#define BQ25728_0x30_Setting_AC			0xB620
 #define BQ25728_0x30_Setting_DC			0xB720
 #define BQ25728_0x30_Setting_AC_DC		0xB720
+
+#define BQ25728_0x30_Setting_5_AC			0xBE20
+#define BQ25728_0x30_Setting_5_DC			0xBF20
+#define BQ25728_0x30_Setting_5_AC_DC		0xBF20
 
 /*
 * BQ25728 REG 0x31 Charge Option 2 (default 0x00B7)
@@ -179,16 +187,22 @@
 /*
 * BQ25728 REG 0x33 Prochot Option 0 (default 0x4A81)
 */
-#if (PROJECT_PLATFORM==ENVY_HPT_GPT)
 
-	#define BQ25728_0x33_Setting_AC			0x026F
-	#define BQ25728_0x33_Setting_DC			0x0283
-	#define BQ25728_0x33_Setting_AC_DC		0x0283
-#endif
+#define BQ25728_0x33_Setting_AC			0x006F
+#define BQ25728_0x33_Setting_HPT_AC		0x007F
+#define BQ25728_0x33_Setting_GPT_AC		0x006F
+
+#define BQ25728_0x33_Setting_DC			0x0283
+#define BQ25728_0x33_Setting_AC_DC		0x0283
+
 
 /*
 * BQ25728 REG 0x3F Input current
 */
+#define BQ25728_InputRsense_5			100
+#define BQ25728_InputRsense_10			50
+
+
 // default
 #define Bq25728_InputCurr_def			0x3A00	// 2900mA
 // 140W & 100W
@@ -245,8 +259,8 @@
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
 #define BQ25728_0x34_Setting_AC_2S		0x3ABF
-#define BQ25728_0x34_Setting_DC_2S		0x523A
-#define BQ25728_0x34_Setting_AC_DC_2S	0x523A
+#define BQ25728_0x34_Setting_DC_2S		0x4A3A
+#define BQ25728_0x34_Setting_AC_DC_2S	0x4A3A
 
 
 
@@ -312,8 +326,8 @@
 
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 //#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
-#define BOOST_INPUT_CURRENT_RATIO			8900 // 89%
-#define BOOST_INPUT_CURRENT_RATIO_S5		8900 // 89%
+#define BOOST_INPUT_CURRENT_RATIO			9400 // 89%
+#define BOOST_INPUT_CURRENT_RATIO_S5		9400 // 89%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -324,6 +338,9 @@
 #define T_FASTCHG_UVP_LIMIT         15
 
 #define AC_CURRENT_SENSE        10       /* The project AC current sense is 10mOhm */
+#define AC_CURRENT_SENSE_PV		10
+#define AC_CURRENT_SENSE_PVR	5
+
 #define DC_CURRENT_SENSE  	    5       /* The project DC current sense is 10mOhm */
 #define CHG_CURRENT_SENSE       10      /* The Project CHG current sense is 10mOhm */
 
@@ -368,9 +385,11 @@
 #endif
 
 
-#define BQ25728_WATT_RATIO				8900		// 0.89
+#define BQ25728_WATT_RATIO				9400		// 0.89
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
-	#define BQ25728_WATT_RATIO_AC			890		// 0.89
+	//#define BQ25728_WATT_RATIO_AC			890			// 0.89
+	#define BQ25728_WATT_RATIO_AC			1270		// 1.27
+	#define BQ25728_WATT_RATIO_5m_AC		2000		// 2.00
 #endif
 
 typedef struct BQ25728_InCurr_

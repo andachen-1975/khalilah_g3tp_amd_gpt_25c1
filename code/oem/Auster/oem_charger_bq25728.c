@@ -326,7 +326,20 @@ void SetBarrelAdpOCP(void)
 	{
 		u32PDAdp_Volt = u16Barrel_Volt;
 		u32PDAdp_Curr = u16Barrel_Curr;
+#ifdef SUP_MV_R_SENSE
+
+		if (u8Phase_Id > PV_Phase)
+		{
+			u32_current_sense = AC_CURRENT_SENSE_PVR;
+		}
+		else
+		{
+			u32_current_sense = AC_CURRENT_SENSE_PV;
+		}
+
+#else
 		u32_current_sense = AC_CURRENT_SENSE;
+#endif
 		u32_current_gain = AC_GAIN;
 
 		do
@@ -495,7 +508,20 @@ void InitCharger(void)
 	 */
 	u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
 	write_bat_charger(SBC_C_OPTION0, &u16SBC_CHG_OPTION0);
+#ifdef SUP_MV_R_SENSE
+
+	if (u8Phase_Id > PV_Phase)
+	{
+		u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_DC;
+	}
+	else
+	{
+		u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+	}
+
+#else
 	u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+#endif
 	write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
 	u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
 	write_bat_charger(SBC_C_OPTION2, &u16SBC_CHG_OPTION2);
@@ -741,7 +767,20 @@ void ChargerMethod(void)		// NEED TO CHECK
 				{
 					if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 					{
+#ifdef SUP_MV_R_SENSE
+
+						if (u8Phase_Id > PV_Phase)
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent*BQ25728_WATT_RATIO_5m_AC/100);	// = u16PD_SysWatt
+						}
+						else
+						{
+							u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent*BQ25728_WATT_RATIO_AC/100);	// = u16PD_SysWatt
+						}
+
+#else
 						u16SBC_Input_Current = BQ25728_Input_Current_Calc(u16PD_SysCurrent*BQ25728_WATT_RATIO_AC/100);	// = u16PD_SysWatt
+#endif
 					}
 					else	// AC+DC
 					{
@@ -1013,7 +1052,20 @@ void ChargerMethod(void)		// NEED TO CHECK
 			if (Read_ACIN() && (!Read_BAT1_In()))			// AC and BATT in
 			{
 				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC_DC;
+#ifdef SUP_MV_R_SENSE
+
+				if (u8Phase_Id > PV_Phase)
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_AC_DC;
+				}
+				else
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC_DC;
+				}
+
+#else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC_DC;
+#endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC_DC;
 				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC_DC;
@@ -1050,13 +1102,35 @@ void ChargerMethod(void)		// NEED TO CHECK
 			else if (Read_ACIN() && (Read_BAT1_In()))		// AC only
 			{
 				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC;
+#ifdef SUP_MV_R_SENSE
+
+				if (u8Phase_Id > PV_Phase)
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_AC;
+				}
+				else
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+				}
+
+#else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+#endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
 				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC;
 				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC;
+
 				// PROCHOT Option 0&1 0x33 & 0x34
-				u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_AC;
+				if (u8Board_Id == AMD_HPT_1_2)
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_HPT_AC;
+				}
+				else // (u8Board_Id == AMD_GPT_1_2) (u8Board_Id == AMD_GPT_1_3)
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_GPT_AC;
+				}
+
 				u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_AC;
 			}
 			else if ((!Read_ACIN()) && (!Read_BAT1_In()))	// DC only
@@ -1073,7 +1147,20 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_DC;
 				}
 
+#ifdef SUP_MV_R_SENSE
+
+				if (u8Phase_Id > PV_Phase)
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_DC;
+				}
+				else
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+				}
+
+#else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+#endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
 				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_DC;
@@ -1110,13 +1197,35 @@ void ChargerMethod(void)		// NEED TO CHECK
 			else
 			{
 				u16SBC_CHG_OPTION0 = BQ25728_0x12_Setting_AC;
+#ifdef SUP_MV_R_SENSE
+
+				if (u8Phase_Id > PV_Phase)
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_AC;
+				}
+				else
+				{
+					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+				}
+
+#else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+#endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
 				u16SBC_CHG_OPTION4 = BQ25728_0x36_Setting_AC;
 				u16SBC_CHG_STA = BQ25728_0x20_Setting_AC;
+
 				// PROCHOT Option 0&1
-				u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_AC;
+				if (u8Board_Id == AMD_HPT_1_2)
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_HPT_AC;
+				}
+				else
+				{
+					u16SBC_PHOT_OPTION0 = BQ25728_0x33_Setting_GPT_AC;
+				}
+
 				u16SBC_PHOT_OPTION1 = BQ25728_0x34_Setting_AC;
 			}
 
@@ -1258,7 +1367,14 @@ void ChargerMethod(void)		// NEED TO CHECK
 			}
 			else // AC only,
 			{
-				u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_Init;
+				if (u8Board_Id == AMD_HPT_1_2)
+				{
+					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P_HPT_AC;;
+				}
+				else // (u8Board_Id == AMD_GPT_1_2) (u8Board_Id == AMD_GPT_1_3)
+				{
+					u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_2S2P_GPT_AC;;
+				}
 			}
 
 			/*
@@ -1384,6 +1500,21 @@ const BQ25728_InCurr_s  BQ25728_InCurr_Calc_Table[] =
  */
 UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr)
 {
+#ifdef SUP_MV_R_SENSE
+	UINT16 InputCurrReg=0;
+
+	if (u8Phase_Id > PV_Phase)
+	{
+		InputCurrReg = SysInputCurr / BQ25728_InputRsense_5;// Input Rsense is 5m
+		InputCurrReg = InputCurrReg << 8;
+	}
+	else
+	{
+		InputCurrReg = SysInputCurr / BQ25728_InputRsense_10;// Input Rsense is 10m
+		InputCurrReg = InputCurrReg << 8;
+	}
+
+#else
 	UINT8 Table_Size;
 	UINT8 i;
 	UINT16 InputCurrReg=0;
@@ -1403,6 +1534,7 @@ UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr)
 		}
 	}
 
+#endif
 	return InputCurrReg;
 }
 /*

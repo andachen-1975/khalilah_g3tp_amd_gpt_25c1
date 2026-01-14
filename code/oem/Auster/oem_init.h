@@ -60,7 +60,9 @@ typedef struct BoardIDlstruct
 #define SI_Phase	1
 #define SI_2_Phase	2
 #define PV_Phase	3
-#define MV_Phase	4
+#define PVR_Phase	4
+#define MV_Phase	5
+
 #define ID_Reserved	0xFF
 typedef struct PhaseIDlstruct
 {

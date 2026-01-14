@@ -146,6 +146,13 @@
 //------ SUP_TI_PD_LEVEL_CHNAGE  --------------
 #define SUP_TI_PD_LEVEL_CHNAGE
 
+//------ SUP_AMD_SST_UEFI  --------------
+#define SUP_AMD_SST_UEFI_AC
+//#define SUP_AMD_SST_UEFI_DC
+
+//------ SUP_MV_R_SENSE  --------------
+#define SUP_MV_R_SENSE
+
 /****************************************************************************
  *
  *

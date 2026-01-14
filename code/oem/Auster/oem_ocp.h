@@ -14,6 +14,7 @@
 #define ps_balance				4
 #define ps_perf					5
 #define ps_adp_light_45W		6	// 45W
+#define ps_power_saving 		7
 /*
  * Define Dynamic_PL1 setting
  */

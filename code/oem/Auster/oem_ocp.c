@@ -296,7 +296,20 @@ void SystemPowerManager(void)
 			u32PDAdp_Curr = (UINT8)(Read_SYS_I()/4);
 		}
 
+#ifdef SUP_MV_R_SENSE
+
+		if (u8Phase_Id > PV_Phase)
+		{
+			u32_current_sense = AC_CURRENT_SENSE_PVR;
+		}
+		else
+		{
+			u32_current_sense = AC_CURRENT_SENSE_PV;
+		}
+
+#else
 		u32_current_sense = AC_CURRENT_SENSE;
+#endif
 		u32_current_gain = AC_GAIN;
 		/*
 		  * u16_sys_watt
@@ -1131,6 +1144,10 @@ void AmdSetSystemPowerState(UINT8 table_id)
 				ApuSetPowerState(ps_perf);
 				break;
 
+			case power_saving_mode :
+				ApuSetPowerState(ps_power_saving);
+				break;
+
 			default:
 				break;
 			}
@@ -1141,7 +1158,14 @@ void AmdSetSystemPowerState(UINT8 table_id)
 	}
 	else	 // DC mode.
 	{
-		ApuSetPowerState(ps_reload);
+		if ((u8THERMAL_MODE & 0x0F)==power_saving_mode)
+		{
+			ApuSetPowerState(ps_power_saving);
+		}
+		else
+		{
+			ApuSetPowerState(ps_reload);
+		}
 	}
 
 #endif
@@ -1207,6 +1231,13 @@ void ApuSetPowerState(UINT8 pwr_state)
 	case ps_perf:
 		u8SYS_DPLX = 0;
 		u8SYS_DPLX_MIN = 0;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
+	case ps_power_saving://			7
+		u8SYS_DPLX = 4;
+		u8SYS_DPLX_MIN = 4;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
