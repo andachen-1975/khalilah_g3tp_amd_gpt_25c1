@@ -44,7 +44,7 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_PTL_15W_16Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,   0,   0,  43,   0,  24,  00  }, // Level 0
+	{   0,  99,   0,   0,  44,   0,  24,  00  }, // Level 0
 	{   0,  99,   0,   0,  47,  38,  26,  00  }, // Level 1
 	{   0,  99,   0,   0,  49,  40,  29,  00  }, // Level 2
 	{   0,  99,   0,   0,  51,  42,  31,  00  }, // Level 3
