@@ -1168,7 +1168,7 @@
 	#define Read_Caterr()       IS_MASK_CLEAR(GPDRH,BIT(3)) /* H_CATERR#_EC */
 #endif
 
-#define READ_TP_INT()  			 IS_MASK_CLEAR(GPDRJ,BIT(1))/* TP_INT to wakeup move to APU 	*/
+#define READ_TP_INT()  			 0
 
 #ifdef HP_GAMING_EXT_MCU_KEYBOARD
 	//-----------------------------------------------------------------------------
