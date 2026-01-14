@@ -97,9 +97,9 @@
 #define BQ25728_0x3E_Setting_3S2P_AC_DC	0x5C00
 
 
-#define BQ25728_0x3E_Setting_2S2P_AC		0x3E00
-#define BQ25728_0x3E_Setting_2S2P_HPT_AC	0x4200
-#define BQ25728_0x3E_Setting_2S2P_GPT_AC	0x3E00
+#define BQ25728_0x3E_Setting_2S2P_AC		0x3C00
+#define BQ25728_0x3E_Setting_2S2P_HPT_AC	0x3C00
+#define BQ25728_0x3E_Setting_2S2P_GPT_AC	0x3C00
 
 #define BQ25728_0x3E_Setting_2S2P_DC	0x3C00
 #define BQ25728_0x3E_Setting_2S2P_AC_DC	0x3C00
@@ -143,7 +143,7 @@
 #define BQ25728_0x30_Setting_DC			0xB720
 #define BQ25728_0x30_Setting_AC_DC		0xB720
 
-#define BQ25728_0x30_Setting_5_AC			0xBE20
+#define BQ25728_0x30_Setting_5_AC			0xBF24
 #define BQ25728_0x30_Setting_5_DC			0xBF20
 #define BQ25728_0x30_Setting_5_AC_DC		0xBF20
 
@@ -189,7 +189,7 @@
 */
 
 #define BQ25728_0x33_Setting_AC			0x006F
-#define BQ25728_0x33_Setting_HPT_AC		0x007F
+#define BQ25728_0x33_Setting_HPT_AC		0x006F
 #define BQ25728_0x33_Setting_GPT_AC		0x006F
 
 #define BQ25728_0x33_Setting_DC			0x0283
@@ -389,8 +389,12 @@
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
 	//#define BQ25728_WATT_RATIO_AC			890			// 0.89
 	#define BQ25728_WATT_RATIO_AC			1270		// 1.27
-	#define BQ25728_WATT_RATIO_5m_AC		2000		// 2.00
+	#define BQ25728_WATT_RATIO_5m_AC		1280		// 1.28
 #endif
+
+#ifdef SUP_CHG_PTM_DIS
+	#define CHG_PTM_DIS_CNT_LIMIT			5			// 5*100ms
+#endif	//SUP_CHG_PTM_DIS
 
 typedef struct BQ25728_InCurr_
 {
@@ -405,6 +409,9 @@ extern void SetBarrelAdpOCP(void);
 extern void ChargerMethod(void);
 extern UINT8 RetryToSetCharger(void);
 extern UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr);
+#ifdef SUP_CHG_PTM_DIS
+	extern void CHG_PTM_BAT_IN(void);
+#endif	//SUP_CHG_PTM_DIS
 #ifdef SUP_WA_LEARN_MODE
 static inline BYTE is_charger_learning(void)
 {

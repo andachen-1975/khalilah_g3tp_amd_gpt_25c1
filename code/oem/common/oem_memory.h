@@ -762,7 +762,10 @@ typedef struct _SCI_EVT_BUF
 	#define u16SBC_R_MIN_SYS_VOLT	ECMEM_U16(OEMRAM2+0xF6)		/* 0x3E */
 	#define u16SBC_R_CHG_STA		ECMEM_U16(OEMRAM2+0xF8)		/* 0x20 */
 	#define u16SBC_R_INPUT_VOLT		ECMEM_U16(OEMRAM2+0xFA)		/* 0x3D */
-	/* Free 0x02FC ~ 0x02FF */
+	/* Free 0x02FC ~ 0x02FE */
+	#ifdef SUP_CHG_PTM_DIS
+		#define u8CHG_PTM_DIS_CNT		ECMEM_U8(OEMRAM2+0xFF)		/* 0x3F */
+	#endif	//SUP_CHG_PTM_DIS
 #endif
 
 #ifdef ISL95522

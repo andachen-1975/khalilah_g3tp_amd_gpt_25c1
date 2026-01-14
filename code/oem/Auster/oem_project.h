@@ -153,6 +153,10 @@
 //------ SUP_MV_R_SENSE  --------------
 #define SUP_MV_R_SENSE
 
+//------ SUP_CHG_PTM_DIS  --------------
+#define SUP_CHG_PTM_DIS
+//#define SUP_CHG_PTM_DIS_DEBUG
+
 /****************************************************************************
  *
  *

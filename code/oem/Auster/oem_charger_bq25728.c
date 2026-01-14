@@ -667,6 +667,49 @@ void DisableCharger(void)		// [CHECKED]
  */
 void ChargerMethod(void)		// NEED TO CHECK
 {
+#ifdef SUP_CHG_PTM_DIS
+
+	if (u8CHG_PTM_DIS_CNT != 0)
+	{
+		if (u8Phase_Id > PV_Phase)
+		{
+			if (u8CHG_PTM_DIS_CNT == CHG_PTM_DIS_CNT_LIMIT)				// 5
+			{
+				u8SMBus1_Flag6 = 0;
+				u8SMBus1_Flag7 = 0;
+				u16SBC_Charge_Current = 0;
+				write_bat_charger(SBC_C_CHG_I, &u16SBC_Charge_Current);
+#ifdef SUP_CHG_PTM_DIS_DEBUG
+				RamDebug(0xCA);
+				RamDebug(0x01);
+#endif
+			}
+			else if (u8CHG_PTM_DIS_CNT == (CHG_PTM_DIS_CNT_LIMIT-1))		// 4
+			{
+				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_5_AC_DC;
+				write_bat_charger(SBC_C_OPTION1, &u16SBC_CHG_OPTION1);
+#ifdef SUP_CHG_PTM_DIS_DEBUG
+				RamDebug(0xCA);
+				RamDebug(0x02);
+#endif
+			}
+		}
+
+		u8CHG_PTM_DIS_CNT--;
+#ifdef SUP_CHG_PTM_DIS_DEBUG
+
+		if (u8CHG_PTM_DIS_CNT==0)
+		{
+			RamDebug(0xCA);
+			RamDebug(0x03);
+		}
+
+#endif
+		return;
+	}
+
+#endif	//SUP_CHG_PTM_DIS	
+
 	switch (u8SBC_Set_Step)
 	{
 	case SCSTEP_CHG_RD_REG :
@@ -1391,6 +1434,10 @@ void ChargerMethod(void)		// NEED TO CHECK
 		if ((!u8SMBus1_Flag6) && (!u8SMBus1_Flag7))
 		{
 			SetChargerState(SCSTEP_CHG_RB_REG);
+#ifdef SUP_CHG_PTM_DIS_DEBUG
+			RamDebug(0xCA);
+			RamDebug(0x0C);
+#endif
 		}
 
 		break;
@@ -1537,6 +1584,21 @@ UINT16 BQ25728_Input_Current_Calc(UINT16 SysInputCurr)
 #endif
 	return InputCurrReg;
 }
+
+#ifdef SUP_CHG_PTM_DIS
+void CHG_PTM_BAT_IN(void)
+{
+	if (u8Phase_Id > PV_Phase)
+	{
+		u8CHG_PTM_DIS_CNT = CHG_PTM_DIS_CNT_LIMIT;
+#ifdef SUP_CHG_PTM_DIS_DEBUG
+		RamDebug(0xCA);
+		RamDebug(0x0F);
+#endif
+	}
+}
+#endif	//SUP_CHG_PTM_DIS
+
 /*
  *
  */
