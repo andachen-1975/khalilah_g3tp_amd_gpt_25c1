@@ -330,8 +330,8 @@ void EnableKeyboard(void)		// [CHECKED] NEED TO CHECK service_scan()
 			{
 				if (K_KEY_FN == u8KB_Wake_entry)
 				{
-					simple_code(0x65, MAKE_EVENT);            // undefine key make code
-					simple_code(0x65, BREAK_EVENT);           // undefine key break code
+					//simple_code(0x65, MAKE_EVENT);            // undefine key make code
+					//simple_code(0x65, BREAK_EVENT);           // undefine key break code
 				}
 				else
 				{
