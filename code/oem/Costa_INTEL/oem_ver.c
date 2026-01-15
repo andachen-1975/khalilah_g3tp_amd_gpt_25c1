@@ -40,7 +40,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PE_PTL";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/15";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -48,7 +48,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "86281M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "862801";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "862802";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OB3_RPL)
@@ -57,7 +57,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PE_RPL";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/15";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -65,7 +65,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "85281M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "852801";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "852802";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OB3_TWL)
@@ -74,7 +74,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PE_TWL";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/15";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -82,7 +82,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "84281M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "842801";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "842802";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #elif (PROJECT_PLATFORM == OB3_ARL)
@@ -91,7 +91,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PE_ARL";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/15";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -99,7 +99,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "70101M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "701001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "701002";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #else //(PROJECT_PLATFORM == OB3_WCL)
@@ -108,7 +108,7 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "0PE_WCL";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/14";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/15";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
@@ -116,7 +116,7 @@
 	#if (SUPPORT_M1_EC)
 		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "71101M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "711001";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "711002";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
