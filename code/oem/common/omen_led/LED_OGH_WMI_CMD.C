@@ -73,6 +73,7 @@ BYTE OghThemeNumCovert2MyTheme(void)
 
 	return  Theme_Volcano;              // 2
 }
+#endif
 
 /**
  * @brief Converts OGH (OMEN Gaming Hub) color values to IEC color format for keyboard LED zones
@@ -1028,7 +1029,7 @@ void Gaming20009hCMD(void)
  * The pending command flag (`u8Led4ZoneWaveTestCmd`) is cleared after processing.
  *
  */
-/*void HPDiagWaveTestMode(void)
+void HPDiagWaveTestMode(void)
 {
 	if ((u8SKU_ID == FourZone_RGB) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
 	{
@@ -1074,25 +1075,6 @@ void Gaming20009hCMD(void)
 			}
 			else if (u8Led4ZoneWaveTestCmd == TestMode_Disable)
 			{
-				LedOGHWMI_RamDebug(0x20);
-				LedOGHWMI_RamDebug(0x09);
-				LedOGHWMI_RamDebug(u8HPGamingWMI_Type);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[0]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[1]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[2]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[3]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[4]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[5]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[6]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[7]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[8]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[9]);
-				Gaming20009hCMD();
-			}
-			else
-			{
-				/* Undefined Command */
-				/*u8HPGamingWMI_Flag = 0xFE;
 				u8HPGamingDataBuf[0] = OGH_09_0B_Effect_4Zone;
 				u8HPGamingDataBuf[1] = OGH_09_0B_Static;
 				u8HPGamingDataBuf[2] = ((u8Led4ZoneWaveMode-1) << 2) | OGH_Speed_Medium;
@@ -1103,7 +1085,7 @@ void Gaming20009hCMD(void)
 			}
 		}
 	}
-}*/
+}
 
 /**
  * @brief Main gaming loop handler, executed every 10ms.
