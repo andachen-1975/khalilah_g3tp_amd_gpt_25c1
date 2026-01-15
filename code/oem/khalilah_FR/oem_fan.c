@@ -1466,7 +1466,7 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
+		else if ((u8Fan1_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM1 == 0))
 		{
 			Fan1FullOff();
 		}
@@ -1779,7 +1779,7 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
+		else if ((u8Fan2_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM2 == 0))
 		{
 			Fan2FullOff();
 		}
