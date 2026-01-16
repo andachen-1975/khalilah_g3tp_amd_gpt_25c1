@@ -315,7 +315,7 @@ const struct board_pmic_fw_info_struct board_pmic_info[]=
 	{3,"G7JD_DIS_H484       "},
 #else
 	{0,"G7KB_UMA_H484_H444  "}, // only H484
-	{1,"G7KB_UMA_H12xe      "}, // H12Xe with H444
+	{1,"G7KB_UMA_H12Xe      "}, // H12Xe with H444
 	{2,"G7KB_UMA_H404       "},
 #endif
 };
@@ -425,7 +425,7 @@ void RT_GET_CRC_FW_VER(void)
 
 	case PTL_H_UMA_H444_10Xe :
 	case PTL_H_UMA_H12Xe :
-		u8RT_CRC1_Tbl = 0x02;
+		u8RT_CRC1_Tbl = 0x07;
 		u8RT_CRC2_Tbl = 0xBB;
 		u8RT_FW_VERSION_Tbl = 0x0A;
 		break;
