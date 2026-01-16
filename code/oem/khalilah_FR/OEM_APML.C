@@ -958,24 +958,19 @@ void apml_mailbox_runtime_service(void)
 			{
 				if (u8BAT1_Cell == 3)
 				{
-					
-					
-						cmd = AMD_PWR_TBL_DC_6CELL_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_G3V[i].Var[step] * 1000;			// Unit: mW
-						apml_pwr_table_Index = 0x04;
-						apml_power_table_ecram(cmd, msgIn);
-					
+					cmd = AMD_PWR_TBL_DC_6CELL_G3V[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_DC_6CELL_G3V[i].Var[step] * 1000;			// Unit: mW
+					apml_pwr_table_Index = 0x04;
+					apml_power_table_ecram(cmd, msgIn);
 				}
 				else
 				{
-	
-						cmd = AMD_PWR_TBL_DC_4CELL_G3V[i].cmd;
-						msgIn = 0;
-						msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_G3V[i].Var[step] * 1000;			// Unit: mW
-						apml_pwr_table_Index = 0x06;
-						apml_power_table_ecram(cmd, msgIn);
-					
+					cmd = AMD_PWR_TBL_DC_4CELL_G3V[i].cmd;
+					msgIn = 0;
+					msgIn = (UINT32)AMD_PWR_TBL_DC_4CELL_G3V[i].Var[step] * 1000;			// Unit: mW
+					apml_pwr_table_Index = 0x06;
+					apml_power_table_ecram(cmd, msgIn);
 				}
 			}
 

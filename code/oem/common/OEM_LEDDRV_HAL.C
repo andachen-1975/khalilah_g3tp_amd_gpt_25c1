@@ -56,6 +56,22 @@ const BL_Addr Led_4Zone_Addresstable[] =
 #endif
 };
 
+void Set_Wmi_Brightness(UINT8 value)
+{
+	u8Wmi_Brightness = value;
+
+	if (value == 0)
+	{
+		u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
+		u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
+	}
+	else
+	{
+		u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
+		u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
+	}
+}
+
 #if ((LIGHTING_CONTROL) || (HP_4ZONE_ANIMATION_26C1))
 /**
  * @brief Scans and initializes 4-zone keyboard backlight addresses.
@@ -92,22 +108,6 @@ void KB_BL_4ZoneAddrScanT50ms(void)
 	case NCT7362Y_Addr:
 		LedIcType = 0x08;
 		break;
-	}
-}
-
-void Set_Wmi_Brightness(UINT8 value)
-{
-	u8Wmi_Brightness = value;
-
-	if (value == 0)
-	{
-		u8Wmi_Brightness_ON_OFF = u8Wmi_Brightness;
-		u8Wmi_Brightness_ON_OFF_back = u8Wmi_Brightness;
-	}
-	else
-	{
-		u8Wmi_Brightness_ON_OFF = (OMCC_ON_OFF + u8Wmi_Brightness);
-		u8Wmi_Brightness_ON_OFF_back = (OMCC_ON_OFF + u8Wmi_Brightness);
 	}
 }
 #endif

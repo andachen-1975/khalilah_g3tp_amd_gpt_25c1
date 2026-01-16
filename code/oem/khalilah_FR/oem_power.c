@@ -560,7 +560,7 @@ UINT8 PF_MAINON_ON(void)
 
 	if (IS_MASK_CLEAR(u8EVENT_STATUS, evt_lid))
 	{
-        LID_CONTROL_Open();
+		LID_CONTROL_Open();
 	}
 
 	return 1;

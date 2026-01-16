@@ -3747,15 +3747,15 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 		u32PDAdp_Curr = ECWTemp2;
 		//u32Adp_Watt = (ECWTemp1 * ECWTemp2 )/1000; //the unit is 0.5W
 		u32Adp_Watt = (u32PDAdp_Volt * u32PDAdp_Curr)/1000;		/* the unit is 0.5W */
-
 		//----------------------------
 		// check PD1 adapter message!!
 		//----------------------------
 		// NEED TO CHECK 0528 +
 #ifdef AMD_MODERN_STANDBY_S3
-    if ((SystemIsS0 || SystemIsS3) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
+
+		if ((SystemIsS0 || SystemIsS3) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
 #else
-    if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
+		if ((SystemIsS0) && (asPDDataS[Port].SVID != SuperMUTT_SVID))
 #endif
 		{
 			switch (u8SUITABLE_ADAPTER_ID)
@@ -4017,10 +4017,11 @@ static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 				break;
 			}
 		}
+
 #ifdef AMD_MODERN_STANDBY_S3
-    else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
+		else if (SystemIsS4 || SystemIsS5 || SystemIsDS5)
 #else
-    else if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)    // Chris.Cheng, 15 months ago
+		else if (SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5)    // Chris.Cheng, 15 months ago
 #endif
 		{
 			//			if (u32Adp_Watt && (ECWTemp1 >= 100))
