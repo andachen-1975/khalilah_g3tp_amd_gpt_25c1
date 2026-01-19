@@ -86,7 +86,7 @@ const thermal ThermalTable1_Envy_HPT_Saving[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
 	{   0, 109,   0,  99,  48,   0,  22,   0  }, // Level 0
-	{   0, 109,   0,  99,  52,  38,  23,  24  }, // Level 1
+	{   0, 109,   0,  99,  52,  38,  26,  24  }, // Level 1
 	{   0, 109,   0,  99,  55,  48,  29,  27  }, // Level 2
 	{   0, 109,   0,  99,  58,  52,  33,  30  }, // Level 3
 	{  56,  48,   0,  99,  61,  55,  36,  33  }, // Level 4
