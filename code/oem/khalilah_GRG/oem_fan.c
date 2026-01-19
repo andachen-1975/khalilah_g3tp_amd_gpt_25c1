@@ -1353,9 +1353,6 @@ void process_fan1(void)		// [CHECKED]
 		if (u8FanReverseCounter == 0)
 		{
 			u16Target_RPM1 = 0;
-#ifdef FAN_CLEAN_BY_OGH
-			u8SET_FAN1_PWM = 0;
-#endif
 		}
 		else if (IS_FAN_REVERSE())
 		{
@@ -1375,8 +1372,7 @@ void process_fan1(void)		// [CHECKED]
 		{
 			SetFan1Value(u8Fan_Init_Value);
 		}
-		//else if ((u8Fan1_Value <= u8Fan_Init_Value) && (u16Target_RPM1 == 0))
-		else if (u16Target_RPM1 == 0)
+		else if ((u8Fan1_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM1 == 0))
 		{
 			Fan1FullOff();
 		}
@@ -1669,9 +1665,7 @@ void process_fan2(void)		// [CHECKED]
 		// Set Fan Target
 		if (u8FanReverseCounter == 0)
 		{
-#ifdef FAN_CLEAN_BY_OGH
-			u8SET_FAN2_PWM = 0;
-#endif
+			u16Target_RPM2 = 0;
 		}
 		else if (IS_FAN_REVERSE())
 		{
@@ -1691,8 +1685,7 @@ void process_fan2(void)		// [CHECKED]
 		{
 			SetFan2Value(u8Fan_Init_Value);
 		}
-		//else if ((u8Fan2_Value <= u8Fan_Init_Value) && (u16Target_RPM2 == 0))
-		else if (u16Target_RPM2 == 0)
+		else if ((u8Fan2_Value <= FAN_STOP_MIN_RPM) && (u16Target_RPM2 == 0))
 		{
 			Fan2FullOff();
 		}
@@ -1816,6 +1809,7 @@ void process_fan2(void)		// [CHECKED]
 		u8GET_FAN2_PERCENT = 100;    /* max. 100% */
 	}
 }
+
 
 
 /**
@@ -2660,10 +2654,12 @@ void FanReverseCheck(void)
 			if (IS_MASK_SET(u8FACTORY_MODE, FACTORY_FAN_CLEAN) && !IS_FAN_REVERSE())
 			{
 				FAN_REVERSE();
+				SET_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 			else
 			{
 				FAN_FORWARD();
+				CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 		}
 	}
@@ -2691,13 +2687,15 @@ void FanReverseCheck(void)
 			{
 				FAN_FORWARD();
 				CLEAR_MASK(u8MISC_FLAG1, FAN_CLEAN);
+				CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 			else if (!IS_FAN_REVERSE())
 			{
 				FAN_REVERSE();
+				SET_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 			}
 		}
-		
+
 #if 1
 
 		if (u8FanReverseCounter
@@ -2720,21 +2718,13 @@ void FanReverseCheck(void)
 	}
 	else if (IS_MASK_CLEAR(u8FACTORY_MODE, FACTORY_FAN_CLEAN) && IS_MASK_CLEAR(u8MISC_FLAG1, FAN_CLEAN) && IS_FAN_REVERSE())
 	{
-		if (IS_MASK_CLEAR(u8POWER_FLAG1, adapter_in)
-				/* TODO: Add system overheat condition*/
-		   )
-		{
-			/* Send Q-event to notify OGH */
-			ECQEvent(Q_FAN_CLEAN_OVER_TEMP, SCIMODE_NORMAL);
-			u8FanReverseCounter = 0;
-		}
-
 		// Ensure fan speed is 0, then change rotation direction
 		if ((u16Fan1_Speed == 0)
 				&& (IS_MASK_CLEAR(u8PLATFORM_MISC, dual_fan_active) || (u16Fan2_Speed == 0))
 		   )
 		{
 			FAN_FORWARD();
+			CLEAR_MASK(u8MISC_FLAG1, FAN_IS_REVERSING);
 		}
 	}
 
@@ -2773,7 +2763,6 @@ void AutoFanClean(void)
 		}
 	}
 }
-
 #endif
 
 #if (INTEL_DPTF_SUPPORT)

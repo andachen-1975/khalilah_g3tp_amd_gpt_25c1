@@ -73,6 +73,7 @@ BYTE OghThemeNumCovert2MyTheme(void)
 
 	return  Theme_Volcano;              // 2
 }
+#endif
 
 /**
  * @brief Converts OGH (OMEN Gaming Hub) color values to IEC color format for keyboard LED zones
@@ -180,13 +181,6 @@ void OGH_Static_WMI_Test(void)
  * @return BYTE Returns TRUE if any lighting effect parameter has changed,
  *              FALSE if all parameters remain unchanged.
  *
- * @note Uses global variables:
- * - GamingDataBuffer[] - Input buffer containing new lighting parameters
- * - EffectModet09_0B, EffectModeSelect09_0B, EffectConfig09_0B - Current effect settings
- * - CustomColorCount09_0B - Number of custom colors
- * - AudioTreble09_0B, AudioBase09_0B - Audio mode intensity values
- * - WmiLightZone[] - Current color zone settings
- * - ITempB01, ITempB02 - Temporary iteration variables
  */
 BYTE IsOGH_BehaviorChange(void)
 {
@@ -417,6 +411,7 @@ void OGH_LedSetting_Backup(void *src)
 	case OGH_09_0B_RainDrop:
 	case OGH_09_0B_Audio:
 	case OGH_09_0B_Swipe:
+	case OGH_09_0B_DiagWave:
 		for (i = 0; i < COLOR_ZONE_MAX; i++)
 		{
 			j = i * 3 + 7;						/* OGH color set begin byte 7, 1 color have 3 value(RGB) */
@@ -515,6 +510,29 @@ void OGH_LedSetting_Recovery(sLED_Template * SettingSrc, UINT8 EffectMode)
 		else
 		{
 			LED_Shift.Direct = _Shift_To_Right;			/* Swipe from left to right */
+		}
+
+		break;
+
+	case OGH_09_0B_DiagWave:							/* 0xFF Diagnostic Wave Mode */
+		LED_Shift.Speed = OGH_09_0B_SpeedConfig;		/* get AnimationConfig bit 0,1, 0: slow, 1: medium, 2: fast */
+		LED_Shift.Theme = Custom_Theme;					/* co-use LED_Wave variable */
+
+		if (OGH_09_0B_DirectConfig == OGH_09_0B_Shift_FadeIn)	/* Check OGH direction config */
+		{
+			LED_Shift.Direct = _Shift_FadeIn;			/* Swipe from out to in */
+		}
+		else if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Left)
+		{
+			LED_Shift.Direct = _Shift_To_Left;			/* Swipe from right to left */
+		}
+		else if (OGH_09_0B_DirectConfig == OGH_09_0B_Direct_Right)
+		{
+			LED_Shift.Direct = _Shift_To_Right;			/* Swipe from left to right */
+		}
+		else
+		{
+			LED_Shift.Direct = _Shift_FadeOut;			/* Swipe from in to out */
 		}
 
 		break;
@@ -683,6 +701,14 @@ void Set_LightBar_Animation_200009_0B(void)
 
 		LED_Run_Mode = _Def_Mode4_Swipe;				/* mode 4 */
 		break;
+
+	case OGH_09_0B_DiagWave:							/* 0x20 */
+		LED_Wave.Speed = OGH_Speed_Medium;				/* Fix middle speed to HP F2 Diag */
+		LED_Wave.Theme = Custom_Theme;					/* Fix custom theme to HP F2 Diag */
+		OGH_LedSetting_Backup((void*)&LED_OGH_BK_Swipe);
+		LED_Wave.Direct = OGH_09_0B_DirectConfig >> 2;	/* wave from right to left */
+		LED_Run_Mode = _Def_Mode_Diag_Wave;				/* mode 3 */
+		break;
 	}
 
 	Previous_LED_Run_Mode = LED_Run_Mode;				/* Save the previous animation status */
@@ -830,11 +856,11 @@ void Gaming20009hCMD(void)
 				break;			/* this time same as last animation behavior , to skip this time, return. */
 			}
 
-			// Set Lighting bar Animation
+			// Set Lighting bar Animation (command 0Bh)
 			// Byte 0 = (0: lightbar ; 1: 4 zone)
 			// Byte 1 = Mode (Static, Sync, Color cycling, etc.)
 			//			0: Static (ignore Byte 2, 4, 5)
-			//			(Note: Custom color setting refer Byte 6 ¡V 18)
+			//			(Note: Custom color setting refer Byte 6 ï¿½V 18)
 			//			1: Sync (ignore Byte 0, 2~12)
 			//			2: Color Cycling (Refer to OGH lighting Spec)
 			//			3: Starlight
@@ -926,9 +952,8 @@ void Gaming20009hCMD(void)
 						ECQEvent(Q_KB_BRIGHTNESS_STATUS, SCIMODE_NORMAL);
 					}
 
-#endif
-					SetupOGH_CustomColor(); 						/* Set OGH RGB value to WmiLightZone[] */
-					Set_LightBar_Animation_200009_0B(); 			/* Run the animation */
+					SetupOGH_CustomColor(); 							/* Set OGH RGB value to WmiLightZone[] */
+					Set_LightBar_Animation_200009_0B(); 				/* Run the animation */
 				}
 			}
 			else if (EffectModet09_0B == OGH_09_0B_Effect_Lightbar)
@@ -942,22 +967,24 @@ void Gaming20009hCMD(void)
 
 	case ENUM_OGH_GET_4ZONE_ANIMATION_MODE:
 
-		// Get 4 zone animation mode
-		// On Output:
-		// Byte 0 -1= Animation mode support
-		// 1: Static
-		// 2: Color Cycling
-		// 3: Starlight
-		// 4: Breathing
-		// 6: Wave
-		// 7: Raindrop
-		// 8: Audio Pulse
-		// 9: Confetti
-		// 10: Sun
-		// 11: Swipe
-		//
-		// Byte 2-3 = Reserved
-		// Note: when user use hotkey , BIOS must update the current animation mode immediately.
+		/*
+		 * Get 4 zone animation mode
+		 * On Output:
+		 * 	Byte 0 -1= Animation mode support
+		 * 		1: Static
+		 * 		2: Color Cycling
+		 * 		3: Starlight
+		 * 		4: Breathing
+		 * 		6: Wave
+		 * 		7: Raindrop
+		 * 		8: Audio Pulse
+		 * 		9: Confetti
+		 * 		10: Sun
+		 * 		11: Swipe
+		 *
+		 *  Byte 2-3 = Reserved
+		 * 	Note: when user use hotkey , BIOS must update the current animation mode immediately.
+		 */
 		if (EffectModeSelect09_0B == OGH_09_0B_Static)
 		{
 			u8HPGamingDataBuf[1] = 0x01;		/* return 0x01 to meet wmi spec. */
@@ -980,50 +1007,142 @@ void Gaming20009hCMD(void)
 	}
 }
 
+/**
+ * @brief Handles the HP Diagnostic Wave Test Mode for 4-Zone RGB keyboard lighting.
+ *
+ * This function checks if the SKU is configured for FourZone RGB and if the BIOS
+ * option mode includes the HP diagnostic flag (UEFI F2). If a wave test command
+ * is pending (`u8Led4ZoneWaveTestCmd`), it processes the command to either enable
+ * or disable the wave test animation.
+ *
+ * When enabling the test mode (`TestMode_Enable`):
+ * - Maps the requested wave direction (`u8Led4ZoneWaveMode`) to specific internal
+ *   wave opcodes (e.g., `From_Centre_To_Sides` maps to `_WAVE_to_FadeOut`).
+ * - Populates the `u8HPGamingDataBuf` with parameters for the animation effect,
+ *   including effect type, speed, brightness, color count, and RGB values.
+ * - Triggers an OGH WMI command (`ENUM_OGH_SET_LIGHTBAR_ANIMATION`) to apply the settings.
+ *
+ * When disabling the test mode (`TestMode_Disable`):
+ * - Reverts the lighting effect to a static state.
+ * - Triggers the corresponding OGH WMI command.
+ *
+ * The pending command flag (`u8Led4ZoneWaveTestCmd`) is cleared after processing.
+ *
+ */
+void HPDiagWaveTestMode(void)
+{
+	if ((u8SKU_ID == FourZone_RGB) && IS_MASK_SET(u8BIOS_OPTION_MODE, uefi_F2_HP_diag))
+	{
+		if (u8Led4ZoneWaveTestCmd)
+		{
+			if (u8Led4ZoneWaveTestCmd == TestMode_Enable)
+			{
+				switch (u8Led4ZoneWaveMode)
+				{
+				case From_Centre_To_Sides:
+					u8Led4ZoneWaveMode = _WAVE_to_FadeOut;
+					break;
+
+				case From_Sides_To_Centre:
+					u8Led4ZoneWaveMode = _WAVE_to_FadeIn;
+					break;
+
+				case From_Right_To_Left:
+					u8Led4ZoneWaveMode = _WAVE_to_Right;
+					break;
+
+				case From_Left_To_Right:
+					u8Led4ZoneWaveMode = _WAVE_to_Left;
+					break;
+
+				default:
+					u8Led4ZoneWaveMode = _WAVE_to_Right;
+					break;
+				}
+
+				u8HPGamingDataBuf[0] = OGH_09_0B_Effect_4Zone;
+				u8HPGamingDataBuf[1] = OGH_09_0B_DiagWave;
+				u8HPGamingDataBuf[2] = (u8Led4ZoneWaveMode << 2) | OGH_Speed_Medium;
+				u8HPGamingDataBuf[3] = 100;		// Brightness
+				u8HPGamingDataBuf[6] = 1;		// Color count
+				u8HPGamingDataBuf[7] = u8Led4ZoneTestRed;
+				u8HPGamingDataBuf[8] = u8Led4ZoneTestGreen;
+				u8HPGamingDataBuf[9] = u8Led4ZoneTestBlue;
+				u8HPGamingWMI_Type = ENUM_OGH_SET_LIGHTBAR_ANIMATION;
+				u8HPGamingWMI_CMD = 0x00020009;
+				u8HPGamingWMI_Flag = 1;
+				u8Led4ZoneWaveTestCmd = 0;
+			}
+			else if (u8Led4ZoneWaveTestCmd == TestMode_Disable)
+			{
+				u8HPGamingDataBuf[0] = OGH_09_0B_Effect_4Zone;
+				u8HPGamingDataBuf[1] = OGH_09_0B_Static;
+				u8HPGamingDataBuf[2] = ((u8Led4ZoneWaveMode-1) << 2) | OGH_Speed_Medium;
+				u8HPGamingWMI_Type = ENUM_OGH_SET_LIGHTBAR_ANIMATION;
+				u8HPGamingWMI_CMD = 0x00020009;
+				u8HPGamingWMI_Flag = 1;
+				u8Led4ZoneWaveTestCmd = 0;
+			}
+		}
+	}
+}
+
+/**
+ * @brief Main gaming loop handler, executed every 10ms.
+ *
+ * This function handles the communication interface between the BIOS and the Embedded Controller (EC)
+ * via WMI regarding gaming features (specifically OMEN LED control). It processes incoming WMI
+ * commands when the system is in the S0 (active) state.
+ *
+ * It checks the synchronization flag `u8HPGamingWMI_Flag` to determine if BIOS has provided data.
+ * Depending on the command ID (`u8HPGamingWMI_CMD`), it dispatches execution to specific handler functions.
+ *
+ * @note The flag `u8HPGamingWMI_Flag` states are:
+ *       - 0: None (Idle).
+ *       - 1: BIOS has data ready; waiting for EC to receive.
+ *       - 2: EC has received data.
+ *       - 3: EC has data ready to return to BIOS.
+ *       - FE: Error state.
+ *
+ * Finally, it executes `HPDiagWaveTestMode()` unconditionally if System is S0.
+ */
 void GamingMain(void)		/* 10ms */
 {
-	// u8HPGamingWMI_Flag - 0 : none
-	//                      1 : BIOS had ready WMI data and wait EC to receive
-	//                      2 : EC had receive data
-	//                      3 : EC had ready data to return
-	//                      FE : error
+	/*
+	 * u8HPGamingWMI_Flag :
+	 *	0x00 : none
+	 *  0x01 : BIOS had ready WMI data and wait EC to receive
+	 *  0x02 : EC had receive data
+	 *  0x03 : EC had ready data to return
+	 *  0xFE : error
+	 */
 	if (SystemIsS0)
 	{
 		if (u8HPGamingWMI_Flag == 1)	/* Check BIOS pass command to EC */
 		{
-			if ((u8HPGamingWMI_CMD[0] == 0x08)
-					&& (u8HPGamingWMI_CMD[1] == 0x00)
-					&& (u8HPGamingWMI_CMD[2] == 0x02)
-					&& (u8HPGamingWMI_CMD[3] == 0x00))
+			switch (u8HPGamingWMI_CMD)
 			{
+			case 0x00020008:
+				RamDebug(0x20);
+				RamDebug(0x08);
 				//Gaming20008hCMD();
-			}
-			else if ((u8HPGamingWMI_CMD[0] == 0x09)
-					 && (u8HPGamingWMI_CMD[1] == 0x00)
-					 && (u8HPGamingWMI_CMD[2] == 0x02)
-					 && (u8HPGamingWMI_CMD[3] == 0x00))
-			{
-				LedOGHWMI_RamDebug(0x20);
-				LedOGHWMI_RamDebug(0x09);
-				LedOGHWMI_RamDebug(u8HPGamingWMI_Type);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[0]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[1]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[2]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[3]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[4]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[5]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[6]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[7]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[8]);
-				LedOGHWMI_RamDebug(u8HPGamingDataBuf[9]);
+				break;
+
+			case 0x00020009:
+				RamDebug(0x20);
+				RamDebug(0x09);
+				RamDebug(u8HPGamingWMI_Type);
 				Gaming20009hCMD();
-			}
-			else
-			{
+				break;
+
+			default:
 				/* Undefined Command */
 				u8HPGamingWMI_Flag = 0xFE;
+				break;
 			}
 		}
+
+		//HPDiagWaveTestMode();
 	}
 }
 

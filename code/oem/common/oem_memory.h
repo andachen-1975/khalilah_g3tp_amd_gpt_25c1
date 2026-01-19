@@ -1484,7 +1484,7 @@ typedef struct _BAT_Type_Data
 //#define FAN_COOL_MODE_EN_LAST		BIT1
 #define FAN_FORCE_FULL_SPEED_EN		BIT2 	/* 100%duty */
 #define FAN_FORCE_FULL_SPEED_EN_LAST	BIT3
-#define FAN_IS_REVERSE				BIT5
+#define FAN_IS_REVERSING				BIT5
 #define FAN_CLEAN					BIT6	// Fan Cleaner (1 = enable)
 #define FAN_CLEAN_SUPPORT			BIT7	// Fan Cleaner supported (1 = supported)
 
@@ -2221,7 +2221,7 @@ typedef struct _AMD_GPU_Data
 /* OEM RAM 6 (0008:0600 ~ 0008:06FF) : by project use                        */
 /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 /*****************************************************************************/
-#define u8HPGamingWMI_CMD				ECMEM_PU8(OEMRAM6+0x00)	/* 0x0600 ~ 0x0603 */
+#define u8HPGamingWMI_CMD				ECMEM_U32(OEMRAM6+0x00)	/* 0x0600 ~ 0x0603 */
 #define u8HPGamingWMI_Type				ECMEM_U8(OEMRAM6+0x04)
 #define u8HPGamingWMI_Flag				ECMEM_U8(OEMRAM6+0x0F)
 #define u8HPGamingDataBuf				ECMEM_PU8(OEMRAM6+0x10)	/* 0x0610 ~ 0x068F */
@@ -4799,33 +4799,35 @@ typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 #define LED_OGH_BK_SunShine				(*((sLED_Template *)(OEMRAM1A+0x78)))
 #define LED_OGH_BK_Swipe				(*((sLED_Template *)(OEMRAM1A+0x80)))
 
-
 #define EffectModet09_0B				ECMEM_U8(OEMRAM1A+0xD0)
 #define OGH_09_0B_Effect_Lightbar		0
 #define OGH_09_0B_Effect_4Zone			1
 
 #define EffectModeSelect09_0B			ECMEM_U8(OEMRAM1A+0xD1)
-#define OGH_09_0B_Static            	0   // 0: Static (ignore Byte 2, 4, 5), (Note: Custom color setting refer Byte 6 - 18)
-#define OGH_09_0B_SyncPerkey        	1   // 1: Sync (ignore Byte 0, 2~12)        
-#define OGH_09_0B_ColorCycling      	2   // 2: Color Cycling (Refer to OGH lighting Spec)        
-#define OGH_09_0B_StarLight         	3   // 3: Starlight          
-#define OGH_09_0B_Breathing         	4   // 4: Breathing       
-#define OGH_09_0B_Ripple            	5   // 5: non-defined, Lbar unsync not support          
-#define OGH_09_0B_Wave              	6   // 6: Wave       
-#define OGH_09_0B_OmenX             	0   // non-defined, Lbar unsync not support     
-#define OGH_09_0B_RainDrop          	7   // 7: Raindrop           
-#define OGH_09_0B_Audio             	8   // 8: Audio Pulse (Note: Animation Theme Custom, Color count =2, Treble color: Byte 7-9, Bass color: Byte 10-12)
-#define OGH_09_0B_Confetti          	9   // 9: Confetti
-#define OGH_09_0B_SunShine          	10  // 10: Sun     
-#define OGH_09_0B_Swipe             	11  // 11: Swipe
+#define OGH_09_0B_Static            	0   	// 0: Static (ignore Byte 2, 4, 5), (Note: Custom color setting refer Byte 6 - 18)
+#define OGH_09_0B_SyncPerkey        	1   	// 1: Sync (ignore Byte 0, 2~12)        
+#define OGH_09_0B_ColorCycling      	2   	// 2: Color Cycling (Refer to OGH lighting Spec)        
+#define OGH_09_0B_StarLight         	3   	// 3: Starlight          
+#define OGH_09_0B_Breathing         	4   	// 4: Breathing       
+#define OGH_09_0B_Ripple            	5   	// 5: non-defined, Lbar unsync not support          
+#define OGH_09_0B_Wave              	6   	// 6: Wave       
+#define OGH_09_0B_OmenX             	0   	// non-defined, Lbar unsync not support     
+#define OGH_09_0B_RainDrop          	7   	// 7: Raindrop           
+#define OGH_09_0B_Audio             	8   	// 8: Audio Pulse (Note: Animation Theme Custom, Color count =2, Treble color: Byte 7-9, Bass color: Byte 10-12)
+#define OGH_09_0B_Confetti          	9   	// 9: Confetti
+#define OGH_09_0B_SunShine          	10  	// 10: Sun     
+#define OGH_09_0B_Swipe             	11  	// 11: Swipe
+#define OGH_09_0B_DiagWave      		0x20 	// 32: Diagnostic Wave (for F2 diag only)
 #define OGH_09_0B_Default				OGH_09_0B_ColorCycling
 
 #define EffectConfig09_0B				ECMEM_U8(OEMRAM1A+0xD2)
 #define OGH_09_0B_Speed_Low        		0       // bit 1,0 = 00 for slow indicator
 #define OGH_09_0B_Speed_Medium     		1       // bit 1,0 = 01 for medium indicator
 #define OGH_09_0B_Speed_Fast       		2       // bit 1,0 = 10 for medium indicator
+#define OGH_09_0B_Shift_FadeIn			(0<<2)	// bit 2,3 = 00 direction for FadeIn	
 #define OGH_09_0B_Direct_Left      		(1<<2)  // bit 2,3 = 01 direction for left
 #define OGH_09_0B_Direct_Right     		(2<<2)  // bit 2,3 = 10 direction for right
+#define OGH_09_0B_Shift_FadeOut			(3<<2)	// bit 2,3 = 00 direction for FadeOut	
 #define OGH_09_0B_Theme_Galaxxy    		(1<<4)  // bit 4~7 = 1 theme for Galaxy
 #define OGH_09_0B_Theme_Voicano    		(2<<4)  // bit 4~7 = 2 theme for Voicano
 #define OGH_09_0B_Theme_Jungle     		(3<<4)  // bit 4~7 = 3 theme for Junble
@@ -4855,7 +4857,8 @@ typedef struct _SENSOR_BUF			/* OEMRAM19+0xC0 : OEMRAM19+0xCB  */
 #define CustomPtnIdx 					ECMEM_U8(OEMRAM1B+0x07)
 #define LED_Run_Mode 					ECMEM_U8(OEMRAM1B+0x08)
 #define LED_Mode_Flag	 				ECMEM_U8(OEMRAM1B+0x09)
-
+#define u8KBLED_Max_Step				ECMEM_U8(OEMRAM1B+0x0A)
+#define u8KBLED_Stage					ECMEM_U8(OEMRAM1B+0x0B)
 
 
 #define LED_Breath              		(*((sLED_Breath *)(OEMRAM1B+0x0D)))	// 0x010D ~ 0x0117
