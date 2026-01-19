@@ -51,6 +51,7 @@
 #define SBC_C_ADC_OPTION2	0x35	/* Set ADC Option			*/
 #define SBC_C_OPTION4       0x36	/* Set Charge Option #4		*/
 #define SBC_C_V_A_P        	0x37	/* Set Vmin Active Proctection		*/
+#define SBC_C_AUX_FUNC      0x40	/* Set Vmin AuxFunction		*/
 
 #define SBC_C_OTG_CURR		0x3B	/* Set OTG Current			*/
 #define SBC_C_OTG_VOLT      0x3C	/* Set OTG Output Voltage 	*/
@@ -196,6 +197,19 @@
 #define BQ25728_0x33_Setting_AC_DC		0x0283
 
 
+/*
+* RT9478CF REG 0x40 Prochot Status (default 0x8100)
+*/
+#define BQ25728_0x40_Setting_AC			0xE100
+#define BQ25728_0x40_Setting_DC			0x8100
+#define BQ25728_0x40_Setting_AC_DC		0x8100
+#define BQ25728_0x40_Setting_Def		0x8100
+
+/*
+* BQ25728 REG 0xFE Input current
+*/
+#define CHG_ID_TI						0x0040
+#define CHG_ID_RICHTEK					0x001E
 /*
 * BQ25728 REG 0x3F Input current
 */
@@ -381,7 +395,7 @@
 #endif
 
 #if (BAT_CHARGER_SUPPORT)
-	#define SMBUS_CHG_TABLE_SIZE 		28		/* Manual setting*/
+	#define SMBUS_CHG_TABLE_SIZE 		30		/* Manual setting*/
 #endif
 
 

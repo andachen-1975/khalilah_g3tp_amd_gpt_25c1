@@ -450,6 +450,7 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 
 	{ Cmd_WriteWord,    Charger_Addr,   SBC_C_CHG_STA	,	(UINT8 *) &u16SBC_CHG_STA,			F_Set_Charger_STA,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_INN_HOST	,	(UINT8 *) &u16SBC_Input_Current, 	F_Set_Input_Curr_H,	&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_WriteWord,	Charger_Addr,	SBC_C_AUX_FUNC	,	(UINT8 *) &u16SBC_AUX_FUNC, 		F_Get_Aux_Func,		&u8SMBus1_Flag7,   Hook_Null,		HookChgFail,	0x00	},
 
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_IIN_DPM	,	(UINT8 *) &u16SBC_R_Input_Current,  F_Get_Input_Curr,	&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_ReadWord,		Charger_Addr,   SBC_C_CHG_V		,	(UINT8 *) &u16SBC_R_Charge_Voltage, F_Get_Chg_Volt,		&u8SMBus1_Flag8,   Hook_Null,		HookChgFail,	0x00	},
@@ -466,6 +467,7 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 
 	{ Cmd_ReadWord,    	Charger_Addr,   SBC_C_CHG_STA	,	(UINT8 *) &u16SBC_R_CHG_STA,		F_Get_Charger_STA,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_INN_HOST	,	(UINT8 *) &u16SBC_R_Input_Current, 	F_Get_Input_Curr_H,	&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
+	{ Cmd_ReadWord,		Charger_Addr,	SBC_C_AUX_FUNC	,	(UINT8 *) &u16SBC_R_AUX_FUNC, 		F_Get_Aux_Func,		&u8SMBus1_Flag9,   Hook_Null,		HookChgFail,	0x00	},
 };
 
 /**
@@ -481,6 +483,14 @@ const SMBUS_COMMAND_SET SMBUS_CHG_TB[] =
 UINT8 write_bat_charger(UINT8 bCmd,UINT16 * wData)
 {
 	return bRWSMBus(Charger_SMBusCh, SMbusWW, Charger_Addr, bCmd, (UINT8 *) wData, 0);
+}
+
+/**
+ * @brief Writes data to the battery charger via SMBus.
+ */
+UINT8 read_bat_charger(UINT8 bCmd,UINT16 * rData)
+{
+	return bRWSMBus(Charger_SMBusCh, SMbusRW, Charger_Addr, bCmd, (UINT8 *) rData, 0);
 }
 
 /**
@@ -549,6 +559,10 @@ void InitCharger(void)
 	 */
 	u16SBC_MIN_SYS_VOLT = BQ25728_0x3E_Setting_Init;
 	write_bat_charger(SBC_C_VSYS_MIN, &u16SBC_MIN_SYS_VOLT);
+	/*
+	 * Read MFG ID
+	 */
+	read_bat_charger(SBC_C_MFID, &u16SBC_MFG_ID);
 }
 
 /**
@@ -716,7 +730,16 @@ void ChargerMethod(void)		// NEED TO CHECK
 		if (IS_MASK_CLEAR(u8BAT1_MISC3,bat1_shipmode))
 		{
 			u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Charge_OP0+F_Get_Charge_OP1+F_Get_Charge_OP2+F_Get_Charge_OP3+F_Get_Charge_OP4);
-			u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Set_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H);
+
+			if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+			{
+				u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Set_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H+F_Get_Aux_Func);
+			}
+			else //TI
+			{
+				u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Set_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H);
+			}
+
 			SetChargerState(SCSTEP_CHG_WR_REG);
 		}
 
@@ -1106,8 +1129,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC_DC;
 				}
 
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_AC_DC;
+				}
+
 #else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC_DC;
+
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_Def;
+				}
+
 #endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC_DC;
@@ -1156,8 +1190,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
 				}
 
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_AC;
+				}
+
 #else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_Def;
+				}
+
 #endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
@@ -1201,8 +1246,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
 				}
 
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_DC;
+				}
+
 #else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_DC;
+
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_Def;
+				}
+
 #endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_DC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_DC;
@@ -1251,8 +1307,19 @@ void ChargerMethod(void)		// NEED TO CHECK
 					u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
 				}
 
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_DC;
+				}
+
 #else
 				u16SBC_CHG_OPTION1 = BQ25728_0x30_Setting_AC;
+
+				if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+				{
+					u16SBC_AUX_FUNC = BQ25728_0x40_Setting_Def;
+				}
+
 #endif
 				u16SBC_CHG_OPTION2 = BQ25728_0x31_Setting_AC;
 				u16SBC_CHG_OPTION3 = BQ25728_0x32_Setting_AC;
@@ -1424,7 +1491,16 @@ void ChargerMethod(void)		// NEED TO CHECK
 			 * Write smart charger settings
 			 */
 			u8SMBus1_Flag6 |= (F_Set_Input_Curr+F_Set_Chg_Volt+F_Set_Chg_Curr+F_Set_Charge_OP0+F_Set_Charge_OP1+F_Set_Charge_OP2+F_Set_Charge_OP3+F_Set_Charge_OP4);
-			u8SMBus1_Flag7 |= (F_Set_Prochot_OP0+F_Set_Prochot_OP1+F_Set_Min_Sys_Volt+F_Set_Prochot_STA+F_Set_Charger_STA+F_Set_Input_Curr_H);
+
+			if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+			{
+				u8SMBus1_Flag7 |= (F_Set_Prochot_OP0+F_Set_Prochot_OP1+F_Set_Min_Sys_Volt+F_Set_Prochot_STA+F_Set_Charger_STA+F_Set_Input_Curr_H+F_Set_Aux_Func);
+			}
+			else // TI
+			{
+				u8SMBus1_Flag7 |= (F_Set_Prochot_OP0+F_Set_Prochot_OP1+F_Set_Min_Sys_Volt+F_Set_Prochot_STA+F_Set_Charger_STA+F_Set_Input_Curr_H);
+			}
+
 			SetChargerState(SCSTEP_CHG_WR_REG_COMPLETE);
 		}
 
@@ -1444,7 +1520,16 @@ void ChargerMethod(void)		// NEED TO CHECK
 
 	case SCSTEP_CHG_RB_REG:
 		u8SMBus1_Flag8 |= (F_Get_Input_Curr+F_Get_Chg_Volt+F_Get_Chg_Curr+F_Get_Charge_OP0+F_Get_Charge_OP1+F_Get_Charge_OP2+F_Get_Charge_OP3+F_Get_Charge_OP4);
-		u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Get_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H);
+
+		if (u16SBC_MFG_ID==CHG_ID_RICHTEK)
+		{
+			u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Get_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H+F_Get_Aux_Func);
+		}
+		else // TI
+		{
+			u8SMBus1_Flag9 |= (F_Get_Prochot_OP0+F_Get_Prochot_OP1+F_Get_Min_Sys_Volt+F_Get_Prochot_STA+F_Get_Charger_STA+F_Get_Input_Curr_H);
+		}
+
 		SetChargerState(SCSTEP_CHG_RB_REG_COMPLETE);
 		break;
 
