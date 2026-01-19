@@ -152,6 +152,7 @@ OEMFiles=\
 	$(OBJ_PATH)/LED_Effect_WarmUp.o\
 	$(OBJ_PATH)/LED_Effect_WAVE.o\
 	$(OBJ_PATH)/LED_Effect_Zoom.o\
+	$(OBJ_PATH)/LED_Diag_WAVE.o\
 	$(OBJ_PATH)/LED_OGH_WMI_CMD.o\
 	$(OBJ_PATH)/LED_Perkey_Sync.o\
 	$(OBJ_PATH)/OEM_LED_CTRL.o\
