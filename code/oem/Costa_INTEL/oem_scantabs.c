@@ -801,7 +801,7 @@ void Monitor_Toggle(UINT8 event)
 //----------------------------------------------------------------------------
 void Keyboard_Backlit(UINT8 event)
 {
-	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode))
+	if (IS_MASK_SET(u8FACTORY_LED_TEST1, factory_led_mode)||(u8HOST_CS_FLAG))
 	{
 		return;
 	}

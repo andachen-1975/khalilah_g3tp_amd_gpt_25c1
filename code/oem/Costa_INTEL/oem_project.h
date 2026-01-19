@@ -23,10 +23,10 @@
 #define OB3_ARL						0x15
 #define	OB3_WCL						0x16
 
-//#define PROJECT_PLATFORM			OB3_PTL
+#define PROJECT_PLATFORM			OB3_PTL
 //#define PROJECT_PLATFORM			OB3_RPL
 //#define PROJECT_PLATFORM			OB3_TWL
-#define PROJECT_PLATFORM			OB3_ARL
+//#define PROJECT_PLATFORM			OB3_ARL
 //#define PROJECT_PLATFORM			OB3_WCL
 
 #define AMD_PLATFORM        		0
@@ -802,7 +802,7 @@ SMb ctrl reg chn F	=> SMbusCh6 <===============> PINTOUT 5 => GPA4/GPA5  =>
 #define THERMISTOR1_SUPPORT				TRUE	// True : Read TM6 thermistor
 #define THERMISTOR2_SUPPORT				TRUE	// True : Read TM5 thermistor
 
-#if (PROJECT_PLATFORM == OB3_TWL || PROJECT_PLATFORM == OB3_RPL)
+#if (PROJECT_PLATFORM == OB3_TWL || PROJECT_PLATFORM == OB3_RPL || PROJECT_PLATFORM == OB3_PTL)
 	#define THERMISTOR3_SUPPORT				FALSE	// True : Read TM4 thermistor
 	//#define THERMISTOR4_SUPPORT						/* Define : Get TM0 temperature */
 #else

@@ -44,11 +44,11 @@ const UINT8 GSTemp_QuieterTb[5]= {10,10,7,4,1};
 const thermal ThermalTable1_PTL_15W_16Inch[] =
 {
 	//CPU_Trip| IR_Trip | NCT_Tri |    RPM    |
-	{   0,  99,   0,   0,  43,   0,  24,  00  }, // Level 0
-	{   0,  99,   0,   0,  45,  38,  26,  00  }, // Level 1
-	{   0,  99,   0,   0,  47,  40,  29,  00  }, // Level 2
-	{   0,  99,   0,   0,  49,  42,  31,  00  }, // Level 3
-	{  58,  48,   0,   0,  51,  45,  33,  00  }, // Level 4
+	{   0,  99,   0,   0,  44,   0,  24,  00  }, // Level 0
+	{   0,  99,   0,   0,  47,  38,  26,  00  }, // Level 1
+	{   0,  99,   0,   0,  49,  40,  29,  00  }, // Level 2
+	{   0,  99,   0,   0,  51,  42,  31,  00  }, // Level 3
+	{  58,  48,   0,   0,  53,  45,  33,  00  }, // Level 4
 	{  80,  52,   0,   0,  72,  48,  37,  00  }, // Level 5
 	{  90,  74,   0,   0,  75,  60,  40,  00  }, // Level 6
 	{ 127,  80,   0,   0, 127,  65,  42,  00  }, // Level 7
@@ -1896,7 +1896,7 @@ void InitThermalTable1(void)
 		else
 		{
 			u8Fan1_ExcepLv = 0;
-			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_ARL_15W_16Inch;	/* set Fan 1 Max RPM = 42 * 100 = 4300 */
+			u8Fan1_Max_Speed = K_FAN1_MAX_SPEED_ARL_15W_16Inch;	/* set Fan 1 Max RPM = 42 * 100 = 4200 */
 			u8Fan2_Max_Speed = K_FAN2_MAX_SPEED_ARL_15W_16Inch;	/* set Fan 2 Max RPM = 0 * 100 = 0 */
 			/* if DIS sku!!
 			* N17 did NOT service D-Notify
