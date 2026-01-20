@@ -403,7 +403,7 @@ void RT_GET_CRC_FW_VER(void)
 		break;
 
 	case PTL_H_DIS :
-		u8RT_CRC1_Tbl = 0xC6;
+		u8RT_CRC1_Tbl = 0x62;
 		u8RT_CRC2_Tbl = 0xDF;
 		u8RT_FW_VERSION_Tbl = 0x07;
 		break;
