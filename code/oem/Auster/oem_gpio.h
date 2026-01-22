@@ -435,7 +435,7 @@
 #define PORTF1_CTRL     INPUT           /* SLP_S3#			*/
 #define PORTF2_CTRL     ALT             /* MBCLK  (For Battery/Charger/CPU VCore/GPU VCore)	*/
 #define PORTF3_CTRL     ALT             /* MBDATA (For Battery/Charger/CPU VCore/GPU VCore)	*/
-#define PORTF4_CTRL     INPUT           /* CAM_WP#		*/
+#define PORTF4_CTRL     OUTPUT           /* CAM_WP#		*/
 #define PORTF5_CTRL     OUTPUT          /* GPU_FW_EC			*/
 #define PORTF6_CTRL     INPUT             /* RSVD	*/
 #define PORTF7_CTRL     INPUT             /* RSVD	*/
