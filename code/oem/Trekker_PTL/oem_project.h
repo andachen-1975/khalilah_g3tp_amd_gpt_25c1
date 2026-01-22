@@ -22,7 +22,7 @@
 #define ENVY_PTL_UMA				2	// G7JC
 #define Agusta_PTL_UMA				3	// G7KB
 
-#define Platform_Sel				3
+#define Platform_Sel				ENVY_PTL_DIS
 
 #if (Platform_Sel == 1)
 	#define PROJECT_PLATFORM			ENVY_PTL_DIS
