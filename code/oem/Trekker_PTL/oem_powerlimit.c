@@ -113,7 +113,7 @@ const UINT8 DPL1_AC_TABLE[3][8] =
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{25,  25,  22,  20,  18,  16,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{28,  25,  22,  20,  18,  16,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_AC_TABLE[3][8] =
 {
@@ -195,7 +195,7 @@ const UINT8 DPL1_DC_TABLE[3][8] =
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{25,  22,  20,  18,  16,  14,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{28,  22,  20,  18,  16,  14,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_DC_TABLE[3][8] =
 {
@@ -273,7 +273,7 @@ const UINT8 DPL1_DC_NON_ACPI_TABLE[2][8] =
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{25,  22,  20,  18,  16,  14,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{28,  22,  20,  18,  16,  14,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL2_DC_NON_ACPI_TABLE[2][8] =
 {
