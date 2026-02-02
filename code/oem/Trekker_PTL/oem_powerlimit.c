@@ -210,22 +210,22 @@ const UINT8 DPL2_DC_TABLE[3][8] =
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{43,  39,  34,  31,  27,  24,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{35,  31,  28,  25,  22,  20,  20,  20,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 const UINT8 DPL4_DC_TABLE[3][8] =
 {
 	//H12Xe/H484
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{66,  56,  47,  38,  28,  19,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{96,  82,  68,  55,  41,  27,  27,  27,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 	//H444
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{66,  56,  47,  38,  28,  19,  10,  10,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{96,  82,  68,  55,  41,  27,  27,  27,},    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 	//H404
 	//step 	00   01   02   03   04   05   06   07
 	//===========================================//
-	{65,  58,  51,  46,  41,  36,  10,  10,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
+	{80,  71,  63,  56,  50,  45,  45,  45,}    		//write to CPU DPL1 u32Adp_Watt (DPL W)
 };
 
 //=======================  Non ACPI  ========================
@@ -1314,24 +1314,24 @@ void PECI_Dynamic_Set(void)
 	{
 	case PTL_H_UMA_H12Xe    :
 	case PTL_H_UMA_H484_4Xe :
-		u16PL1_HiLimit_Watt = 60;
-		u16PL1_LoLimit_Watt = 40;
-		u8Thermistor_Temp_HiLimit = 75;
-		u8Thermistor_Temp_LoLimit = 70;
+		u16PL1_HiLimit_Watt = (60*8);
+		u16PL1_LoLimit_Watt = (40*8);
+		u8Thermistor_Temp_HiLimit = 69;
+		u8Thermistor_Temp_LoLimit = 64;
 		break;
 
 	case PTL_H_UMA_H444_10Xe:
-		u16PL1_HiLimit_Watt = 55;
-		u16PL1_LoLimit_Watt = 37;
-		u8Thermistor_Temp_HiLimit = 75;
-		u8Thermistor_Temp_LoLimit = 70;
+		u16PL1_HiLimit_Watt = (55*8);
+		u16PL1_LoLimit_Watt = (37*8);
+		u8Thermistor_Temp_HiLimit = 67;
+		u8Thermistor_Temp_LoLimit = 62;
 		break;
 
 	case PTL_H_UMA_H404_4Xe :
-		u16PL1_HiLimit_Watt = 25;
-		u16PL1_LoLimit_Watt = 15;
-		u8Thermistor_Temp_HiLimit = 75;
-		u8Thermistor_Temp_LoLimit = 70;
+		u16PL1_HiLimit_Watt = (28*8);
+		u16PL1_LoLimit_Watt = (20*8);
+		u8Thermistor_Temp_HiLimit = 65;
+		u8Thermistor_Temp_LoLimit = 60;
 		break;
 	}
 
