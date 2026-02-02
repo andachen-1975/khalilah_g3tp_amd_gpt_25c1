@@ -918,6 +918,7 @@ UINT8 read_rt_lpm_event(UINT8 portnum_on_vendor_pd,UINT8 portnum_in_total_pd)
 
 		if (RtkCheckI2CIntActive(portnum_on_vendor_pd))
 		{
+			u8PD_SrvDone_Time = 3;	//delay 3 sec for adapter check and path open
 			RTKPD_RamDebug(0xD0);
 			RTKPD_RamDebug(rt_ucsi_lpm_read_event);
 			RtkClearIntStatus(portnum_on_vendor_pd);
@@ -3179,6 +3180,7 @@ static void rt_check_get_pdo(UINT8 portnum_in_total_pd)
 		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrStatusConfirm);
 		CLEAR_MASK(asPDDataS[portnum_in_total_pd].PwrSwitch, PD_PwrEnable);
 		CLEAR_MASK(asPDDataS[portnum_in_total_pd].Status3, PdPortEnableDone|Pd_PortEnable);
+		u8PD_SrvDone_Time = 4;	//delay 4 sec for adapter check and path open
 	}
 
 #if 1 //(Support_PD_UPCtrl)
