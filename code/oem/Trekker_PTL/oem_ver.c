@@ -74,15 +74,15 @@
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char KBCInformation[] 	= "ITE 51366";
 	const OEM_VERSION_RODATA unsigned char QuantaModelName[] 	= "G7KB";
-	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/01/27";
+	const OEM_VERSION_RODATA unsigned char QuantaBuildDate[] 	= "2026/02/02";
 	/* ----------------------------------------------------------------------------
 	* Customer informations
 	* ---------------------------------------------------------------------------- */
 	const OEM_VERSION_RODATA unsigned char CustomerInfo[] 		= "Agusta PTL-H 26C1";
 	#if (SUPPORT_M1_EC)
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "25181M";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "25191M";
 	#else
-		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "251800";
+		const OEM_VERSION_RODATA unsigned char CustomerRev[] 		= "251900";
 	#endif
 	const OEM_VERSION_RODATA unsigned char RevSignature[] 		= "$Rev$";
 #endif
