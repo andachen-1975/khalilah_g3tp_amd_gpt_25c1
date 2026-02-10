@@ -803,6 +803,20 @@ void oem_pd_S5ToS0(void)
 	}
 
 #endif
+#ifdef AMD_MODERN_STANDBY_S3
+#if (TYPEC_PD_TYPE & TI_PD)
+
+	if (System_Pd_type == TI_PD)
+	{
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			TiCheck_PD_BC12(u8_pd_port);
+		}
+	}
+
+	TiSetSystemStatusToPD();
+#endif
+#endif
 #ifdef SUP_RTK_AUTO_BBR
 	u8Auto_BBR_Delay = 60; // 60s 1min
 #endif //SUP_RTK_AUTO_BBR
@@ -868,6 +882,20 @@ void oem_pd_S0ToS5(void)	// NEED TO CHECK 0521
 		u8RtkPD_PWRSTATE_DlyCNT = PWRSTATE_DlyMAXCNT;
 	}
 
+#endif
+#ifdef AMD_MODERN_STANDBY_S3
+#if (TYPEC_PD_TYPE & TI_PD)
+
+	if (System_Pd_type == TI_PD)
+	{
+		for (u8_pd_port = 0 ; u8_pd_port < PD_PortAll ; u8_pd_port++)
+		{
+			TiCheck_PD_BC12(u8_pd_port);
+		}
+	}
+
+	TiSetSystemStatusToPD();
+#endif
 #endif
 }
 
@@ -950,6 +978,7 @@ void oem_pd_SXToS0(void)
 #ifdef AMD_MODERN_STANDBY_S3
 	OEM_MonitorUSBPS();
 #endif
+#ifndef AMD_MODERN_STANDBY_S3
 #if (TYPEC_PD_TYPE & TI_PD)
 	UINT8 u8_pd_port;
 
@@ -962,6 +991,7 @@ void oem_pd_SXToS0(void)
 	}
 
 	TiSetSystemStatusToPD();
+#endif
 #endif
 }
 
@@ -970,6 +1000,7 @@ void oem_pd_S0ToSX(void)
 #ifdef AMD_MODERN_STANDBY_S3
 	OEM_MonitorUSBPS();
 #endif
+#ifndef AMD_MODERN_STANDBY_S3
 #if (TYPEC_PD_TYPE & TI_PD)
 	UINT8 u8_pd_port;
 
@@ -982,6 +1013,7 @@ void oem_pd_S0ToSX(void)
 	}
 
 	TiSetSystemStatusToPD();
+#endif
 #endif
 }
 

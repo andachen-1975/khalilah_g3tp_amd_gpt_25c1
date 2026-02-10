@@ -3137,6 +3137,19 @@ void Set_PD_BC12(UINT8 Port, UINT8 wrPdConfig)		// [CHECKED]
 
 static void PD_Check_Smart_Ada(UINT8 Port)		// NEED TO CHECK
 {
+#ifndef HYBRID_CHARGER_VOLT_LIMIT
+	UINT16  System_Port_Enable_Watt = 0;
+#endif
+#ifdef AMD_MODERN_STANDBY_S3
+
+	if (!(SystemIsS0 || SystemIsS3 || SystemIsS4 || SystemIsS5 || SystemIsDS5))
+	{
+		/* check after OS stable */
+		return;
+	}
+
+#endif
+
 	if (IS_MASK_SET(asPDDataS[Port].PwrStat, PD_Ada))
 	{
 		SET_MASK(asPDDataS[Port].PwrStat, PD_Enable);
