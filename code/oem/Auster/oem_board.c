@@ -134,11 +134,11 @@ UINT16 SetupHwVcLimit(void)
 {
 	if (u8Board_Id == AMD_HPT_1_2)
 	{
-		return 0x0182;	// 85
+		return 0x016A;	// 88
 	}
 	else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
 	{
-		return 0x0182;	// 85
+		return 0x016A;	// 88
 	}
 }
 
@@ -149,11 +149,11 @@ UINT16 SetupHwVcLimitFactory(void)
 {
 	if (u8Board_Id == AMD_HPT_1_2)
 	{
-		return 0x00FA;	// 105
+		return 0x00EA;	// 108
 	}
 	else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
 	{
-		return 0x00FA;	// 105
+		return 0x00EA;	// 108
 	}
 }
 

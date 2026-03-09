@@ -32,6 +32,9 @@ typedef enum
 #define BIOS_AMD_GPT_1		0x01
 #define BIOS_AMD_GPT_2		0x02
 
+#define BIOS_AMD_HPT_1_R5	0x01
+#define BIOS_AMD_HPT_1_R7	0x02
+
 /*
  * Ex: _Peak, 20ms*3= 60msec then trigger OCP.
  * normal is 20ms *16=320msec then trigger.
@@ -84,12 +87,12 @@ typedef enum
 
 
 
-#define Local_Hot_wLID_HPT					83		// 82C, LID close mode.
-#define Local_HOT_C_HPT						84		// 83C, LID open to clamshell mode
+#define Local_Hot_wLID_HPT					85		// 82C, LID close mode.
+#define Local_HOT_C_HPT						86		// 83C, LID open to clamshell mode
 #define Local_HOT_Shutdown_HPT				90		// 90C, Count 100's to shutdown
 
-#define Local_Hot_wLID_GPT					83		// 82C, LID close mode.
-#define Local_HOT_C_GPT						84		// 83C, LID open to clamshell mode
+#define Local_Hot_wLID_GPT					85		// 82C, LID close mode.
+#define Local_HOT_C_GPT						86		// 83C, LID open to clamshell mode
 #define Local_HOT_Shutdown_GPT				90		// 90C, Count 100's to shutdown
 
 /*
