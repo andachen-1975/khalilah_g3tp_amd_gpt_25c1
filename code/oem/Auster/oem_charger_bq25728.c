@@ -759,7 +759,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 			   )
 			{
 				/* Enable hybrid power boost */
-				CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+				if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					CLEAR_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+#if (PLATFORM_ID == AMD_PLATFORM)
+					AmdSetSystemPowerState(PState_Hybrid_On);
+					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
+				}
+
 				u16SBC_InCurr = u32AC_Limit_Boost_On;
 			}
 			else if (IS_MASK_CLEAR(u8BAT1_MISC3, bat1_valid)
@@ -770,7 +778,15 @@ void ChargerMethod(void)		// NEED TO CHECK
 					)
 			{
 				/* Disable hybrid power boost */
-				SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+				if (IS_MASK_CLEAR(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					SET_MASK(u8SYSTEM_STATUS, HybridBoostOff);
+#if (PLATFORM_ID == AMD_PLATFORM)
+					AmdSetSystemPowerState(PState_Hybrid_Off);
+					ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
+				}
+
 				u16SBC_InCurr = u32ACLimit_BoostOff;
 			}
 

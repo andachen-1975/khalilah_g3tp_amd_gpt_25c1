@@ -157,6 +157,9 @@
 #define SUP_CHG_PTM_DIS
 //#define SUP_CHG_PTM_DIS_DEBUG
 
+//------ SUP_HYBRID_OCP  --------------
+#define SUP_HYBRID_OCP
+
 /****************************************************************************
  *
  *

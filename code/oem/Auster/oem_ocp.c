@@ -1136,12 +1136,35 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			switch (u8THERMAL_MODE & 0x0F)
 			{
 			case balance_mode :
-				ApuSetPowerState(ps_balance);
+#ifdef SUP_HYBRID_OCP
+				if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					/* Disable hybrid power boost */
+					ApuSetPowerState(ps_hybrid_off);
+				}
+				else
+#endif
+				{
+					ApuSetPowerState(ps_balance);
+				}
+
 				break;
 
 			case extreme_mode :
 			case performance_mode :
-				ApuSetPowerState(ps_perf);
+#ifdef SUP_HYBRID_OCP
+				if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+				{
+					/* Disable hybrid power boost */
+					ApuSetPowerState(ps_hybrid_off);
+				}
+				else
+#endif
+				{
+					/* Enable hybrid power boost */
+					ApuSetPowerState(ps_perf);
+				}
+
 				break;
 
 			case power_saving_mode :
@@ -1238,6 +1261,13 @@ void ApuSetPowerState(UINT8 pwr_state)
 	case ps_power_saving://			7
 		u8SYS_DPLX = 4;
 		u8SYS_DPLX_MIN = 4;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
+	case ps_hybrid_off:
+		u8SYS_DPLX = 2;
+		u8SYS_DPLX_MIN = 2;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;

@@ -15,6 +15,7 @@
 #define ps_perf					5
 #define ps_adp_light_45W		6	// 45W
 #define ps_power_saving 		7
+#define ps_hybrid_off			8
 /*
  * Define Dynamic_PL1 setting
  */

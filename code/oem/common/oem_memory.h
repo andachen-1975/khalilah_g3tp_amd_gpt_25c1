@@ -2473,6 +2473,10 @@ typedef struct _SYS_AVG_I
 	#define PState_Prot_NVDC_En		0xA0
 	#define PState_Prot_NVDC_Dis	0xA1
 #endif
+#ifdef SUP_HYBRID_OCP
+	#define PState_Hybrid_On		0xA2
+	#define PState_Hybrid_Off		0xA3
+#endif
 #ifdef PLATFORM_OCP_SUPPORT
 	#define PState_BatChange		0xB0
 #endif
