@@ -1162,7 +1162,14 @@ void AmdSetSystemPowerState(UINT8 table_id)
 #endif
 				{
 					/* Enable hybrid power boost */
-					ApuSetPowerState(ps_perf);
+					if (u8Adapter_Id == ADP_PD_100W)
+					{
+						ApuSetPowerState(ps_perf);
+					}
+					else
+					{
+						ApuSetPowerState(ps_perf_90W);
+					}
 				}
 
 				break;
@@ -1238,15 +1245,15 @@ void ApuSetPowerState(UINT8 pwr_state)
 		break;
 
 	case ps_adp_light: //65W
-		u8SYS_DPLX = 3;
-		u8SYS_DPLX_MIN = 3;
+		u8SYS_DPLX = 4;
+		u8SYS_DPLX_MIN = 4;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 
 	case ps_balance :
-		u8SYS_DPLX = 1;
-		u8SYS_DPLX_MIN = 1;
+		u8SYS_DPLX = 2;
+		u8SYS_DPLX_MIN = 2;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
@@ -1258,23 +1265,30 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8DPLX = 0;
 		break;
 
+	case ps_perf_90W:
+		u8SYS_DPLX = 1;
+		u8SYS_DPLX_MIN = 1;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
 	case ps_power_saving://			7
-		u8SYS_DPLX = 4;
-		u8SYS_DPLX_MIN = 4;
+		u8SYS_DPLX = 5;
+		u8SYS_DPLX_MIN = 5;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 
 	case ps_hybrid_off:
-		u8SYS_DPLX = 2;
-		u8SYS_DPLX_MIN = 2;
+		u8SYS_DPLX = 3;
+		u8SYS_DPLX_MIN = 3;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;
 
 	case ps_adp_light_45W: //45W
-		u8SYS_DPLX = 4;
-		u8SYS_DPLX_MIN = 4;
+		u8SYS_DPLX = 5;
+		u8SYS_DPLX_MIN = 5;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;

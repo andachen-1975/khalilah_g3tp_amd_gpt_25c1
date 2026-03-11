@@ -193,8 +193,8 @@
 #define BQ25728_0x33_Setting_HPT_AC		0x006F
 #define BQ25728_0x33_Setting_GPT_AC		0x006F
 
-#define BQ25728_0x33_Setting_DC			0x0283
-#define BQ25728_0x33_Setting_AC_DC		0x0283
+#define BQ25728_0x33_Setting_DC			0x028B
+#define BQ25728_0x33_Setting_AC_DC		0x028B
 
 
 /*
@@ -273,8 +273,8 @@
 #define BQ25728_0x34_Setting_AC_DC_3S	0x4EBB
 
 #define BQ25728_0x34_Setting_AC_2S		0x3ABF
-#define BQ25728_0x34_Setting_DC_2S		0x4A3A
-#define BQ25728_0x34_Setting_AC_DC_2S	0x4A3A
+#define BQ25728_0x34_Setting_DC_2S		0x4A3E
+#define BQ25728_0x34_Setting_AC_DC_2S	0x4A3E
 
 
 
@@ -340,8 +340,8 @@
 
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 //#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
-#define BOOST_INPUT_CURRENT_RATIO			9400 // 89%
-#define BOOST_INPUT_CURRENT_RATIO_S5		9400 // 89%
+#define BOOST_INPUT_CURRENT_RATIO			10000 // 100%
+#define BOOST_INPUT_CURRENT_RATIO_S5		10000 // 100%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -399,7 +399,7 @@
 #endif
 
 
-#define BQ25728_WATT_RATIO				9400		// 0.89
+#define BQ25728_WATT_RATIO				10000		// 0.89
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
 	//#define BQ25728_WATT_RATIO_AC			890			// 0.89
 	#define BQ25728_WATT_RATIO_AC			1270		// 1.27
