@@ -340,8 +340,8 @@
 
 //#define BOOST_INPUT_CURRENT_RATIO 		9000 // 90%
 //#define BOOST_INPUT_CURRENT_RATIO			9300 // 93%
-#define BOOST_INPUT_CURRENT_RATIO			10000 // 100%
-#define BOOST_INPUT_CURRENT_RATIO_S5		10000 // 100%
+#define BOOST_INPUT_CURRENT_RATIO			9400 // 89%
+#define BOOST_INPUT_CURRENT_RATIO_S5		9400 // 89%
 
 #define SCStep_FailCounter          3       // Re-Try times of setting charger
 
@@ -399,7 +399,7 @@
 #endif
 
 
-#define BQ25728_WATT_RATIO				10000		// 0.89
+#define BQ25728_WATT_RATIO				9400		// 0.89
 #if (PROJECT_PLATFORM == ENVY_HPT_GPT)
 	//#define BQ25728_WATT_RATIO_AC			890			// 0.89
 	#define BQ25728_WATT_RATIO_AC			1270		// 1.27
