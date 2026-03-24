@@ -102,10 +102,11 @@ typedef enum
 	#define Local_Hot_wLID_DC				76		// 76C, LID close mode on DC mode.
 	#define Local_HOT_Shutdown				80		// 80C, Count 100's to shutdown
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
-	#define Local_Hot_wLID					78		// 80C, LID close mode.
-	#define Local_Hot_wLID_DC				76		// 76C, LID close mode on DC mode.
-	#define Local_HOT_C						78		// 85C, LID open to clamshell mode
-	#define Local_HOT_Shutdown				81		// 80C, Count 100's to shutdown
+	#define Local_Hot_wLID					85		// 97C, LID close mode.
+	#define Local_Hot_wLID_wHDMI			76		// 76C, LID close mode on DC mode.
+	#define Local_HOT_C						85		// 97C, LID open to clamshell mode
+	#define Local_HOT_Shutdown_wLID			81		// 81C, Lid close without HDMI Count 30's to shutdown
+	#define Local_HOT_Shutdown				87		// 99C, LID open or Lid close with HDMI Count 30's to shutdown
 #else // Agusta_PTL_UMA
 	//========== H484/H12Xe ======================
 	#define Local_Hot_wLID_other			74		// 82C, LID close mode.

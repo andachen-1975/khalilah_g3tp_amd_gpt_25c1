@@ -979,7 +979,12 @@ typedef struct _ACPI_EC_SMBUS
 #define u8CPU_RTL_TEMP             	ECMEM_U8(ECRAM+0x57)  	/* Real-time CPU Temperature */
 #define u8CPU_TEMP              	ECMEM_U8(ECRAM+0x58)  	/* CPU Temperature */
 #define u8THERMISTOR1_TEMP      	ECMEM_U8(ECRAM+0x59)  	/* GPI6 (TM6) Thermistor Temp */
-/* Free 0x035A */
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	#define u8CPU_TEMP_AVG          ECMEM_U8(ECRAM+0x5A)  	/* CPU Temperature Avg*/
+#else
+	/* Free 0x035A */
+#endif
+
 #ifdef SUP_CPU_BOARD_ID
 	#define u8CPU_Board_ID                	ECMEM_U8(ECRAM+0x5B)	/* CPU Board ID */
 #else

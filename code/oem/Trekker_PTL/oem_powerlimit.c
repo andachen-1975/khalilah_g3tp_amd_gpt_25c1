@@ -686,8 +686,8 @@ void SetCPUPLxSetting(void)
 				}
 				else if (u16PD_SysWatt >= (100*2))
 				{
-					PowerLimit1TDP = (65 * 8);
-					PowerLimit2Max = (80 * 8);
+					PowerLimit1TDP = (80 * 8);
+					PowerLimit2Max = (85 * 8);
 					PowerLimit4Max = (238 * 8);
 				}
 
@@ -971,6 +971,7 @@ void PECI_Dynamic_Set(void)
 #if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 	u16PL1_HiLimit_Watt = 25;
 #elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
+
 	if (u8Board_Id == PTL_H_UMA_H404_4Xe)
 	{
 		u16PL1_HiLimit_Watt = 35;
@@ -979,6 +980,7 @@ void PECI_Dynamic_Set(void)
 	{
 		u16PL1_HiLimit_Watt = 45;
 	}
+
 #else
 
 	switch (u8Board_Id)

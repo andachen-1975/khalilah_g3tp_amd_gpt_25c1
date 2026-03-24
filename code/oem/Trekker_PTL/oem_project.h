@@ -90,7 +90,7 @@
 	#define HWPM_DEFINE_DPLX
 #endif
 #if (PROJECT_PLATFORM == ENVY_PTL_UMA)
-	#define HWPM_DEFINE_DPL2
+	//#define HWPM_DEFINE_DPL2
 #endif
 //------ Power saving releate --------------
 #define SUPPORT_RTC_WAKEUP_BY_EC
@@ -601,7 +601,7 @@
 #define INTEL_DPTF_SUPPORT      	TRUE    // True : Dynamic Platform and Thermal Framework
 #define SUP_DDT_NOTIFY
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
-#define SUP_DPTF_DP_INBAG
+	#define SUP_DPTF_DP_INBAG
 #endif
 
 //-----------------------------------------------------------------------------

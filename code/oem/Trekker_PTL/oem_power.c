@@ -4724,7 +4724,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 	{
 		if (IS_MASK_SET(u8EVENT_STATUS,evt_lid))
 		{
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 
 			if (IS_MASK_SET(u8POWER_FLAG1, adapter_in))
 			{
@@ -4735,6 +4735,21 @@ void ThermistorHibernation(void)		// [CHECKED]
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_DC;   // 80C, LID close mode.
 			}
 
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
+
+			if (IS_MASK_SET(u8DEVICE_FLAG1, hdmi_plug_in)
+					|| ((IS_MASK_SET(asPDDataS[PD_Port1].PwrStat,PD_Dev) && (IS_MASK_CLEAR(asPDDataS[PD_Port1].Status3, Pd_PowerSource))))
+					|| (IS_MASK_SET(asPDDataS[PD_Port2].PwrStat,PD_Dev) && (IS_MASK_CLEAR(asPDDataS[PD_Port2].Status3, Pd_PowerSource))))
+			{
+				u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID;      // 80C, LID close mode.
+			}
+			else
+			{
+				u8Thm_Shutdown_Temp = Local_HOT_Shutdown_wLID;
+				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_wHDMI;
+			}
+
 #else		// Agusta_PTL_UMA
 
 			switch (u8Board_Id)
@@ -4743,7 +4758,7 @@ void ThermistorHibernation(void)		// [CHECKED]
 			case PTL_H_UMA_H484_4Xe :
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_other;   // 80C, LID close mode.
 				break;
-				
+
 			case PTL_H_UMA_H444_10Xe:
 				u8Thm_Lid_Shutdown_Temp = Local_Hot_wLID_H444;   // 80C, LID close mode.
 				break;
@@ -4757,8 +4772,11 @@ void ThermistorHibernation(void)		// [CHECKED]
 		}
 		else
 		{
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			u8Thm_Lid_Shutdown_Temp = Local_HOT_C;      // 85C, LID open to clamshell mode
+#elif (PROJECT_PLATFORM == ENVY_PTL_UMA)
+			u8Thm_Lid_Shutdown_Temp = Local_HOT_C;      // 85C, LID open to clamshell mode
+			u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
 #else		// Agusta_PTL_UMA
 
 			switch (u8Board_Id)

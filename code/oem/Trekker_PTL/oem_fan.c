@@ -1319,8 +1319,10 @@ void InitThermalTable1(void)
 			u8Thm_Lid_Prochot_On = TLOCAL_PROCHOT_ON;
 			u8Thm_Lid_Prochot_Off = TLOCAL_PROCHOT_OFF;
 			u8Thm_Lid_Shutdown_Temp = TLOCAL_LID_CLOSE_SHUTDOWN;
-#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
+#if (PROJECT_PLATFORM == ENVY_PTL_DIS)
 			u8Thm_Shutdown_Temp = Local_HOT_Shutdown;
+#endif
+#if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 			u16Thm_Lid_Shutdown_Time = TIME_LOCAL_SHUTDOWN;
 #endif
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS)||((PROJECT_PLATFORM == ENVY_PTL_UMA)))
@@ -3415,6 +3417,7 @@ void CPUTemperatureAverage(UINT8 u8cpu_temp)
 		}
 
 		u8CPU_8S_Temp=(UINT8)((wTemp1 >> 0x03));
+		u8CPU_TEMP_AVG = u8CPU_8S_Temp;
 #ifndef	SUP_CPUT_AVG_CHANGE
 		u8CPU_TEMP=u8CPU_8S_Temp;
 #endif
@@ -3690,8 +3693,8 @@ void DoDptfIntEvent(void)		// [CHECKED]
 #endif
 
 		/* Sensor 2 for Charger */
-		if (((u8THERMISTOR2_TEMP > u8SENSOR2_PSV_TRIP1) && (u8SENSOR2_PSV_TRIP1 != 0))
-				|| ((u8THERMISTOR2_TEMP < u8SENSOR2_PSV_TRIP0) && (u8SENSOR2_PSV_TRIP0 != 0)))
+		if (((u8CPU_TEMP_AVG > u8SENSOR2_PSV_TRIP1) && (u8SENSOR2_PSV_TRIP1 != 0))
+				|| ((u8CPU_TEMP_AVG < u8SENSOR2_PSV_TRIP0) && (u8SENSOR2_PSV_TRIP0 != 0)))
 		{
 			SET_MASK(u8HP_WMI0, sensor_act2);
 			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
