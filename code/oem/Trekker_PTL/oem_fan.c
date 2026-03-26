@@ -3693,11 +3693,24 @@ void DoDptfIntEvent(void)		// [CHECKED]
 #endif
 
 		/* Sensor 2 for Charger */
-		if (((u8CPU_TEMP_AVG > u8SENSOR2_PSV_TRIP1) && (u8SENSOR2_PSV_TRIP1 != 0))
-				|| ((u8CPU_TEMP_AVG < u8SENSOR2_PSV_TRIP0) && (u8SENSOR2_PSV_TRIP0 != 0)))
+		if (u8CHINA_REGION != 0)
 		{
-			SET_MASK(u8HP_WMI0, sensor_act2);
-			ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
+			// CHINA REGION
+			if (((u8CPU_TEMP_AVG > u8SENSOR2_PSV_TRIP1) && (u8SENSOR2_PSV_TRIP1 != 0))
+					|| ((u8CPU_TEMP_AVG < u8SENSOR2_PSV_TRIP0) && (u8SENSOR2_PSV_TRIP0 != 0)))
+			{
+				SET_MASK(u8HP_WMI0, sensor_act2);
+				ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
+			}
+		}
+		else
+		{
+			if (((u8THERMISTOR2_TEMP > u8SENSOR2_PSV_TRIP1) && (u8SENSOR2_PSV_TRIP1 != 0))
+					|| ((u8THERMISTOR2_TEMP < u8SENSOR2_PSV_TRIP0) && (u8SENSOR2_PSV_TRIP0 != 0)))
+			{
+				SET_MASK(u8HP_WMI0, sensor_act2);
+				ECQEvent(Q_DPTF_EVENT, SCIMODE_NORMAL);
+			}
 		}
 
 #if 1 // Polling DPTF alive status
@@ -3737,7 +3750,7 @@ void ECNotifyDTT(void)
 {
 #if ((PROJECT_PLATFORM == ENVY_PTL_DIS) || (PROJECT_PLATFORM == ENVY_PTL_UMA))
 
-	if ((u16PD_SysWatt >= (100*2)) && (u8BAT1_RSOC >= 20))
+	if ((u16PD_SysWatt >= (100*2)) && (u8BAT1_RSOC >= 30))
 	{
 		if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_AC_PERF))
 		{
@@ -3752,7 +3765,7 @@ void ECNotifyDTT(void)
 
 		// > 45 or DC only > 20%
 		if ((u16PD_SysWatt >= (45*2))
-				|| (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC >= 20)))
+				|| (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC >= 30)))
 		{
 			if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_DC_PERF))
 			{
@@ -3762,7 +3775,7 @@ void ECNotifyDTT(void)
 			}
 		}
 		else if ((u16PD_SysWatt < (45*2))
-				 || (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC < 20)))
+				 || (((!Read_ACIN()) && (!Read_BAT1_In())) && (u8BAT1_RSOC < 30)))
 		{
 			if (IS_MASK_CLEAR(u8DTTStatus, HP_DTT_BALANCE))
 			{

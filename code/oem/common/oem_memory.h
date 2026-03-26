@@ -1305,7 +1305,11 @@ typedef struct _BAT_Type_Data
 #define u8BAT1_SN_H					ECMEM_U8(ECRAM+0xB6)	/* battery Serial Number High Byte */
 #define u8GPU_TEMP 					ECMEM_U8(ECRAM+0xB7)
 #define u8BIOS_DDS_PWM				ECMEM_U8(ECRAM+0xB8)
-/* Free 0x03B9 */
+#if (PROJECT_PLATFORM == ENVY_PTL_UMA)
+	#define u8CHINA_REGION				ECMEM_U8(ECRAM+0xB9)
+#else
+	/* Free 0x03B9 */
+#endif
 #define u8DPLX 						ECMEM_U8(ECRAM+0xBA)
 #define u8DPLX_MAX 					ECMEM_U8(ECRAM+0xBB)	/* ir is relied on individual project requirements */
 #define u8PD_Status					ECMEM_U8(ECRAM+0xBC)	/* */
