@@ -2468,6 +2468,10 @@ typedef struct _SYS_AVG_I
 	#define PState_BATIn			0x0E
 	#define PState_BATOut			0x0F
 #endif
+#ifdef SUP_CHINA_SKU
+	#define PState_WrECRAM_A7H		0x10
+#endif
+
 
 #ifdef SUP_PROT_NVDC
 	#define PState_Prot_NVDC_En		0xA0

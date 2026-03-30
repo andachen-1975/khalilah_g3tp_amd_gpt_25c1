@@ -160,6 +160,10 @@
 //------ SUP_HYBRID_OCP  --------------
 #define SUP_HYBRID_OCP
 
+//------ SUP_CHINA_SKU  --------------
+#define SUP_CHINA_SKU
+#define bSKU_china			BIT7	//u8SYS_MISC4  ECMEM_U8(ECRAM+0xA7)
+
 /****************************************************************************
  *
  *

@@ -1136,46 +1136,70 @@ void AmdSetSystemPowerState(UINT8 table_id)
 			switch (u8THERMAL_MODE & 0x0F)
 			{
 			case balance_mode :
+				if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+				{
 #ifdef SUP_HYBRID_OCP
-				if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
-				{
-					/* Disable hybrid power boost */
-					ApuSetPowerState(ps_hybrid_off);
-				}
-				else
+
+					if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
+					{
+						/* Disable hybrid power boost */
+						ApuSetPowerState(ps_hybrid_off);
+					}
+					else
 #endif
+					{
+						ApuSetPowerState(ps_balance);
+					}
+				}
+				else	// AC only
 				{
-					ApuSetPowerState(ps_balance);
+					ApuSetPowerState(ps_balance_AC_only);
 				}
 
 				break;
 
 			case extreme_mode :
 			case performance_mode :
+				if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+				{
 #ifdef SUP_HYBRID_OCP
-				if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
-				{
-					/* Disable hybrid power boost */
-					ApuSetPowerState(ps_hybrid_off);
-				}
-				else
-#endif
-				{
-					/* Enable hybrid power boost */
-					if (u8Adapter_Id == ADP_PD_100W)
+
+					if (IS_MASK_SET(u8SYSTEM_STATUS, HybridBoostOff))
 					{
-						ApuSetPowerState(ps_perf);
+						/* Disable hybrid power boost */
+						ApuSetPowerState(ps_hybrid_off);
 					}
 					else
+#endif
 					{
-						ApuSetPowerState(ps_perf_90W);
+						/* Enable hybrid power boost */
+						if (u8Adapter_Id == ADP_PD_100W)
+						{
+							ApuSetPowerState(ps_perf);
+						}
+						else
+						{
+							ApuSetPowerState(ps_perf_90W);
+						}
 					}
+				}
+				else // AC only
+				{
+					ApuSetPowerState(ps_perf);
 				}
 
 				break;
 
 			case power_saving_mode :
-				ApuSetPowerState(ps_power_saving);
+				if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+				{
+					ApuSetPowerState(ps_power_saving);
+				}
+				else
+				{
+					ApuSetPowerState(ps_power_saving_AC_only);
+				}
+
 				break;
 
 			default:
@@ -1190,7 +1214,7 @@ void AmdSetSystemPowerState(UINT8 table_id)
 	{
 		if ((u8THERMAL_MODE & 0x0F)==power_saving_mode)
 		{
-			ApuSetPowerState(ps_power_saving);
+			ApuSetPowerState(ps_power_saving_DC);
 		}
 		else
 		{
@@ -1258,6 +1282,20 @@ void ApuSetPowerState(UINT8 pwr_state)
 		u8DPLX = 0;
 		break;
 
+	case ps_balance_DC :
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
+	case ps_balance_AC_only :
+		u8SYS_DPLX = 0;
+		u8SYS_DPLX_MIN = 0;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
 	case ps_perf:
 		u8SYS_DPLX = 0;
 		u8SYS_DPLX_MIN = 0;
@@ -1275,6 +1313,14 @@ void ApuSetPowerState(UINT8 pwr_state)
 	case ps_power_saving://			7
 		u8SYS_DPLX = 5;
 		u8SYS_DPLX_MIN = 5;
+		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
+		u8DPLX = 0;
+		break;
+
+	case ps_power_saving_DC:
+	case ps_power_saving_AC_only:
+		u8SYS_DPLX = 4;
+		u8SYS_DPLX_MIN = 4;
 		//		u8SYS_DPLX_MAX = DPLX_MAX_PSTATE;
 		u8DPLX = 0;
 		break;

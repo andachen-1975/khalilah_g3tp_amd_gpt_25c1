@@ -110,7 +110,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_DC_HPT[] =
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{216	,216	,140	,110	,110	,80		,10		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{65		,59		,65		,45		,35		,35		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{65		,59		,54		,45		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_sPPT_VALUE,		{59		,59		,54		,45		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{59		,59		,45		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{59		,59		,45		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -122,7 +122,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_DC_GPT_1[] =
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{175	,175	,140	,110	,110	,80		,10		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{63		,57		,65		,43		,35		,35		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{63		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_sPPT_VALUE,		{57		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{57		,57		,43		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{57		,57		,43		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -133,7 +133,7 @@ const AMD_Pwr_table AMD_PWR_TBL_AC_DC_GPT_2_3[] =
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
 	{ WRITE_P3T_VALUE,		{150	,150	,140	,110	,110	,80		,10		}},	// P3T
 	{ WRITE_fPPT_VALUE,		{63		,57		,65		,43		,35		,35		,10		}},	// fPPT		(PPT FAST)
-	{ WRITE_sPPT_VALUE,		{63		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_sPPT_VALUE,		{57		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
 	{ WRITE_SPL_VALUE,		{57		,57		,43		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
 	{ 0x3B,					{57		,57		,43		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
 };
@@ -150,6 +150,98 @@ const AMD_Pwr_table AMD_PWR_TBL_DC_HPT[] =
 };
 
 const AMD_Pwr_table AMD_PWR_TBL_DC_GPT[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{34		,23		,20		,18		,25		,13		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{28		,23		,20		,18		,18		,13		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{25		,23		,20		,18		,15		,13		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{25		,23		,20		,18		,15		,13		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+//-------------- China SKU ------------------------------------------------------------------------
+const AMD_Pwr_table AMD_PWR_TBL_AC_HPT_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{95		,95		,95		,95		,80		,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{45		,45		,35		,35		,35		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{45		,45		,35		,35		,30		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{45		,45		,35		,35		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{45		,45		,35		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_GPT_1_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{80		,80		,80		,80		,80		,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{43		,43		,35		,35		,35		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{43		,43		,35		,35		,30		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{43		,43		,35		,35		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{43		,43		,35		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_GPT_2_3_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{80		,80		,80		,80		,80		,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{43		,43		,35		,35		,35		,20		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{43		,43		,35		,35		,30		,20		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{43		,43		,35		,35		,25		,20		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{43		,43		,35		,35		,25		,20		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+/* ACPI power state table */
+const AMD_Pwr_table AMD_PWR_TBL_AC_DC_HPT_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{216	,216	,140	,110	,110	,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{65		,59		,65		,45		,35		,35		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{65		,59		,54		,45		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{59		,59		,45		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{59		,59		,45		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_DC_GPT_1_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{175	,175	,140	,110	,110	,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{63		,57		,65		,43		,35		,35		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{63		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{57		,57		,43		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{57		,57		,43		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_AC_DC_GPT_2_3_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{150	,150	,140	,110	,110	,80		,10		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{63		,57		,65		,43		,35		,35		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{63		,57		,54		,43		,35		,30		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{57		,57		,43		,35		,35		,25		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{57		,57		,43		,35		,35		,25		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_HPT_CN[] =
+{
+	/* AC mode with hybrid charging disable */
+	// (cmd)				level0	level1	level2	level3	level4	level5	level6
+	{ WRITE_P3T_VALUE,		{75		,75		,75		,75		,75		,75		,75		}},	// P3T
+	{ WRITE_fPPT_VALUE,		{34		,23		,20		,18		,25		,13		,10		}},	// fPPT		(PPT FAST)
+	{ WRITE_sPPT_VALUE,		{28		,23		,20		,18		,18		,13		,10		}},	// sPPT		(PPT SLOW(PL2),	WMI 20008h-29h(set) Byte0)
+	{ WRITE_SPL_VALUE,		{25		,23		,20		,18		,15		,13		,10		}},	// SPL		(STAPM(PL1),	WMI 20008h-29h(set) Byte1)
+	{ 0x3B,					{25		,23		,20		,18		,15		,13		,10		}},	// APU only	(PPT APU ONLY)
+};
+
+const AMD_Pwr_table AMD_PWR_TBL_DC_GPT_CN[] =
 {
 	/* AC mode with hybrid charging disable */
 	// (cmd)				level0	level1	level2	level3	level4	level5	level6
@@ -868,21 +960,43 @@ void apml_mailbox_runtime_service(void)
 			else
 #endif //(SUP_AMD_SST_UEFI)
 			{
-				if (u8Board_Id == AMD_HPT_1_2)
+				if (IS_MASK_CLEAR(u8SYS_MISC4, bSKU_china))
 				{
-					cmd = AMD_PWR_TBL_DC_HPT[i].cmd;
-					msgIn = 0;
-					msgIn = (UINT32)AMD_PWR_TBL_DC_HPT[i].Var[step] * 1000;	// Unit: mW
-					apml_pwr_table_Index = 0x02;
-					apml_power_table_ecram(cmd, msgIn);
+					if (u8Board_Id == AMD_HPT_1_2)
+					{
+						cmd = AMD_PWR_TBL_DC_HPT[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_HPT[i].Var[step] * 1000;	// Unit: mW
+						apml_pwr_table_Index = 0x02;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+					else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
+					{
+						cmd = AMD_PWR_TBL_DC_GPT[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_GPT[i].Var[step] * 1000;	// Unit: mW
+						apml_pwr_table_Index = 0x03;
+						apml_power_table_ecram(cmd, msgIn);
+					}
 				}
-				else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
+				else //if (IS_MASK_SET(u8SYS_MISC4, bSKU_china))
 				{
-					cmd = AMD_PWR_TBL_DC_GPT[i].cmd;
-					msgIn = 0;
-					msgIn = (UINT32)AMD_PWR_TBL_DC_GPT[i].Var[step] * 1000;	// Unit: mW
-					apml_pwr_table_Index = 0x03;
-					apml_power_table_ecram(cmd, msgIn);
+					if (u8Board_Id == AMD_HPT_1_2)
+					{
+						cmd = AMD_PWR_TBL_DC_HPT_CN[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_HPT_CN[i].Var[step] * 1000;	// Unit: mW
+						apml_pwr_table_Index = 0x02;
+						apml_power_table_ecram(cmd, msgIn);
+					}
+					else // (u8Board_Id == AMD_GPT_1_2)|| (u8Board_Id == AMD_GPT_3)
+					{
+						cmd = AMD_PWR_TBL_DC_GPT[i].cmd;
+						msgIn = 0;
+						msgIn = (UINT32)AMD_PWR_TBL_DC_GPT_CN[i].Var[step] * 1000;	// Unit: mW
+						apml_pwr_table_Index = 0x03;
+						apml_power_table_ecram(cmd, msgIn);
+					}
 				}
 			}
 
@@ -1065,82 +1179,166 @@ void apml_mailbox_runtime_service(void)
 				else
 #endif //(SUP_AMD_SST_UEFI)
 				{
-					// APML in AC + DC mode start
-					if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
+					if (IS_MASK_CLEAR(u8SYS_MISC4, bSKU_china))
 					{
-						if (u8Board_Id == AMD_HPT_1_2)
+						// APML in AC + DC mode start
+						if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 						{
-							cmd = AMD_PWR_TBL_AC_DC_HPT[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_AC_DC_HPT[i].Var[step] * 1000;	// Unit: mW
-							apml_pwr_table_Index = 0x20;
-							apml_power_table_ecram(cmd, msgIn);
-						}
-						else if (u8Board_Id == AMD_GPT_1_2)
-						{
-							if (u8CPU_ID == BIOS_AMD_GPT_1)
+							if (u8Board_Id == AMD_HPT_1_2)
 							{
-								cmd = AMD_PWR_TBL_AC_DC_GPT_1[i].cmd;
+								cmd = AMD_PWR_TBL_AC_DC_HPT[i].cmd;
 								msgIn = 0;
-								msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_1[i].Var[step] * 1000;	// Unit: mW
-								apml_pwr_table_Index = 0x30;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_DC_HPT[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0x20;
 								apml_power_table_ecram(cmd, msgIn);
 							}
-							else // (u8CPU_ID == BIOS_AMD_GPT_2)
+							else if (u8Board_Id == AMD_GPT_1_2)
+							{
+								if (u8CPU_ID == BIOS_AMD_GPT_1)
+								{
+									cmd = AMD_PWR_TBL_AC_DC_GPT_1[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_1[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0x30;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+								else // (u8CPU_ID == BIOS_AMD_GPT_2)
+								{
+									cmd = AMD_PWR_TBL_AC_DC_GPT_2_3[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0x40;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+							}
+							else //(u8Board_Id == AMD_GPT_3)
 							{
 								cmd = AMD_PWR_TBL_AC_DC_GPT_2_3[i].cmd;
 								msgIn = 0;
 								msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
-								apml_pwr_table_Index = 0x40;
+								apml_pwr_table_Index = 0x50;
 								apml_power_table_ecram(cmd, msgIn);
 							}
 						}
-						else //(u8Board_Id == AMD_GPT_3)
+						else
 						{
-							cmd = AMD_PWR_TBL_AC_DC_GPT_2_3[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
-							apml_pwr_table_Index = 0x50;
-							apml_power_table_ecram(cmd, msgIn);
-						}
-					}
-					else
-					{
-						// APML in AC only mode start
-						if (u8Board_Id == AMD_HPT_1_2)
-						{
-							cmd = AMD_PWR_TBL_AC_HPT[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_AC_HPT[i].Var[step] * 1000;	// Unit: mW
-							apml_pwr_table_Index = 0xA0;
-							apml_power_table_ecram(cmd, msgIn);
-						}
-						else if (u8Board_Id == AMD_GPT_1_2)
-						{
-							if (u8CPU_ID == BIOS_AMD_GPT_1)
+							// APML in AC only mode start
+							if (u8Board_Id == AMD_HPT_1_2)
 							{
-								cmd = AMD_PWR_TBL_AC_GPT_1[i].cmd;
+								cmd = AMD_PWR_TBL_AC_HPT[i].cmd;
 								msgIn = 0;
-								msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_1[i].Var[step] * 1000;	// Unit: mW
-								apml_pwr_table_Index = 0xB0;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_HPT[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0xA0;
 								apml_power_table_ecram(cmd, msgIn);
 							}
-							else // (u8CPU_ID == BIOS_AMD_GPT_2)
+							else if (u8Board_Id == AMD_GPT_1_2)
+							{
+								if (u8CPU_ID == BIOS_AMD_GPT_1)
+								{
+									cmd = AMD_PWR_TBL_AC_GPT_1[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_1[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0xB0;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+								else // (u8CPU_ID == BIOS_AMD_GPT_2)
+								{
+									cmd = AMD_PWR_TBL_AC_GPT_2_3[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0xC0;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+							}
+							else //(u8Board_Id == AMD_GPT_3)
 							{
 								cmd = AMD_PWR_TBL_AC_GPT_2_3[i].cmd;
 								msgIn = 0;
 								msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
-								apml_pwr_table_Index = 0xC0;
+								apml_pwr_table_Index = 0xD0;
 								apml_power_table_ecram(cmd, msgIn);
 							}
 						}
-						else //(u8Board_Id == AMD_GPT_3)
+					}
+					else //if (IS_MASK_SET(u8SYS_MISC4, bSKU_china))
+					{
+						// APML in AC + DC mode start
+						if (IS_MASK_SET(u8BAT1_STATUS, bat_in)&& IS_MASK_SET(u8BAT1_MISC3, bat1_valid))
 						{
-							cmd = AMD_PWR_TBL_AC_GPT_2_3[i].cmd;
-							msgIn = 0;
-							msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3[i].Var[step] * 1000;	// Unit: mW
-							apml_pwr_table_Index = 0xD0;
-							apml_power_table_ecram(cmd, msgIn);
+							if (u8Board_Id == AMD_HPT_1_2)
+							{
+								cmd = AMD_PWR_TBL_AC_DC_HPT_CN[i].cmd;
+								msgIn = 0;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_DC_HPT_CN[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0x20;
+								apml_power_table_ecram(cmd, msgIn);
+							}
+							else if (u8Board_Id == AMD_GPT_1_2)
+							{
+								if (u8CPU_ID == BIOS_AMD_GPT_1)
+								{
+									cmd = AMD_PWR_TBL_AC_DC_GPT_1_CN[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_1_CN[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0x30;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+								else // (u8CPU_ID == BIOS_AMD_GPT_2)
+								{
+									cmd = AMD_PWR_TBL_AC_DC_GPT_2_3_CN[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_2_3_CN[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0x40;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+							}
+							else //(u8Board_Id == AMD_GPT_3)
+							{
+								cmd = AMD_PWR_TBL_AC_DC_GPT_2_3_CN[i].cmd;
+								msgIn = 0;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_DC_GPT_2_3_CN[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0x50;
+								apml_power_table_ecram(cmd, msgIn);
+							}
+						}
+						else
+						{
+							// APML in AC only mode start
+							if (u8Board_Id == AMD_HPT_1_2)
+							{
+								cmd = AMD_PWR_TBL_AC_HPT_CN[i].cmd;
+								msgIn = 0;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_HPT_CN[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0xA0;
+								apml_power_table_ecram(cmd, msgIn);
+							}
+							else if (u8Board_Id == AMD_GPT_1_2)
+							{
+								if (u8CPU_ID == BIOS_AMD_GPT_1)
+								{
+									cmd = AMD_PWR_TBL_AC_GPT_1_CN[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_1_CN[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0xB0;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+								else // (u8CPU_ID == BIOS_AMD_GPT_2)
+								{
+									cmd = AMD_PWR_TBL_AC_GPT_2_3_CN[i].cmd;
+									msgIn = 0;
+									msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3_CN[i].Var[step] * 1000;	// Unit: mW
+									apml_pwr_table_Index = 0xC0;
+									apml_power_table_ecram(cmd, msgIn);
+								}
+							}
+							else //(u8Board_Id == AMD_GPT_3)
+							{
+								cmd = AMD_PWR_TBL_AC_GPT_2_3_CN[i].cmd;
+								msgIn = 0;
+								msgIn = (UINT32)AMD_PWR_TBL_AC_GPT_2_3_CN[i].Var[step] * 1000;	// Unit: mW
+								apml_pwr_table_Index = 0xD0;
+								apml_power_table_ecram(cmd, msgIn);
+							}
 						}
 					}
 				}

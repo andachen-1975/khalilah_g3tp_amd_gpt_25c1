@@ -17,6 +17,12 @@
 #define ps_power_saving 		7
 #define ps_hybrid_off			8
 #define ps_perf_90W				9
+#define ps_power_saving_DC 		10
+#define ps_power_saving_AC_only	11
+#define ps_balance_DC			12
+#define ps_balance_AC_only		13
+
+
 /*
  * Define Dynamic_PL1 setting
  */

@@ -2335,6 +2335,10 @@ void Hook_A7_MultiSku(void)
 #if (PLATFORM_ID==INTEL_PLATFORM)
 	TDP_DefaultSetting();
 #endif
+#ifdef SUP_CHINA_SKU
+	AmdSetSystemPowerState(PState_WrECRAM_A7H);
+	ApuOcpLevelMethod(DPLX_SET_POWER_STATE);
+#endif
 }
 
 /**
