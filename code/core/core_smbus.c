@@ -1009,6 +1009,18 @@ BYTE CheckSMBusInterfaceCanbeUse(BYTE channel, BYTE accesstype)
 	BYTE checksmbus;
 	/* Pre-set smbus interface can be used */
 	checksmbus = SMBus_CanUse;
+#if (PLATFORM_ID == AMD_PLATFORM)
+
+	if (AMD_AMPL_Channel==channel)
+	{
+		if (SystemIsS0 && IS_MASK_SET(u8SYSTEM_FLAG3, F_AmdInZ8) && (!u8HOST_CS_FLAG))
+		{
+			checksmbus = SMBus_CanNotUse;			// Interface can't be used
+			return (checksmbus);					// return result
+		}
+	}
+
+#endif
 #ifndef SMBUS4_SUPPORT
 
 	if (channel==SMbusCh4)
