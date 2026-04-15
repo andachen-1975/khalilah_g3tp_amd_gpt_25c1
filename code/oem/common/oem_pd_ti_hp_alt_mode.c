@@ -456,48 +456,70 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 		return;
 	}
 
+	/*
+	 *  Step1.Host receives the Attention VWire from the Dock.
+
+	 *  Step2.After detecting the attention event, the Host sends a Get_VWire request
+	 *    to query the current VWire status from the Dock.
+	 *
+	 *  Step3.The Dock first returns an Ack (Busy) response, indicating that the
+	 *    requested data is not ready yet.
+	 *
+	 *  Step4.The Host then sends Get_VWire again to retry the request.
+	 *    Once the data is ready, the Dock responds with the Get_VWire response.
+	 */
 	if (!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done)
 	{
-		if (VDMCmd == pd_vdm_cmd_attention)
+		switch (VDMCmd)
 		{
-			if (((PD_I2C_Read_Buffer[1+offset]&0x81) == 0x81))
+		case pd_vdm_cmd_attention:
+			if (((PD_I2C_Read_Buffer[1+offset]&0x81) == 0x81))	// Step1 Get Byte1 bit 8-10  001 Vwire_Attn & bit 15 Structured VDM
 			{
 				if (PD_HPALT_SetVDMsBuf(portID, \
 										(UINT8 *)&HPALT_GetVWire[portID][0], \
-										sizeof(HPALT_GetVWire[0])))
+										sizeof(HPALT_GetVWire[0]))) // Step2 Host sends a Get_VWire request
 				{
 					//Set up HAM_GetVWireAttention_Done after I2C ok
 					asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 1;
 				}
 			}
-		}
-		else if (VDMCmd == pd_vdm_cmd_get_vwire)
-		{
-			if ((VDMCmdType==pd_vdm_cmd_type_busy))
+
+			break;
+
+		case pd_vdm_cmd_get_vwire:
+			if ((VDMCmdType==pd_vdm_cmd_type_busy)) // Step 3 - 4: The Dock(Monitor) first returns busy response, and then retries sending Get_VWire.
 			{
 				// Send Get VWire
 				PD_HPALT_SetVDMsBuf(portID, \
 									(UINT8 *)&HPALT_GetVWire[portID][0], \
 									sizeof(HPALT_GetVWire[0]));
 			}
-			else if ((VDMCmdType==pd_vdm_cmd_type_ack))
+			else if ((VDMCmdType==pd_vdm_cmd_type_ack)) // The Dock monitor receives the ACK successfully and then handles the power button event.
 			{
 				// Chk VDM VWire Msg
 				TI_HOOK_Power_Button_Handler(portID);
 			}
-		}
-		else if (VDMCmd == pd_vdm_cmd_discover_modes)
-		{
-		}
-		else if (VDMCmd == pd_vdm_cmd_set_config)
-		{
+
+			break;
+
+		case pd_vdm_cmd_discover_modes:
+			/* code */
+			break;
+
+		case pd_vdm_cmd_set_config:
+			/* code */
+			break;
+
+		default:
+			break;
 		}
 	}
 	else
 	{
-		if (VDMCmd == pd_vdm_cmd_get_vwire)
+		switch (VDMCmd)
 		{
-			if ((VDMCmdType==pd_vdm_cmd_type_ack))
+		case pd_vdm_cmd_get_vwire:
+			if ((VDMCmdType==pd_vdm_cmd_type_ack))	// The Dock monitor receives the ACK successfully and then handles the power button event.
 			{
 				// Chk VDM VWire Msg
 				TI_HOOK_Power_Button_Handler(portID);
@@ -505,7 +527,7 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 			}
 			else
 			{
-				if ((VDMCmdType==pd_vdm_cmd_type_busy))
+				if (VDMCmdType==pd_vdm_cmd_type_busy) // Step 3 - 4: The Dock(Monitor) first returns busy response, and then retries sending Get_VWire.
 				{
 					// Send Get VWire
 					PD_HPALT_SetVDMsBuf(portID, \
@@ -513,6 +535,19 @@ void PD_HPALT_VWireDataParser(UINT8 portID)
 										sizeof(HPALT_GetVWire[0]));
 				}
 			}
+
+			break;
+
+		case pd_vdm_cmd_discover_modes:
+			/* code */
+			break;
+
+		case pd_vdm_cmd_set_config:
+			/* code */
+			break;
+
+		default:
+			break;
 		}
 	}
 }
