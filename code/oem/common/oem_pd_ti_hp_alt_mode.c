@@ -442,50 +442,77 @@ UINT8 PD_HPALT_Check_rdMSG(UINT8 *MSG, UINT8 bSize)
 
 void PD_HPALT_VWireDataParser(UINT8 portID)
 {
+	BYTE VDMCmd = 0;
+	BYTE VDMCmdType = 0;
+	BYTE offset = 1; // byte 0 = ti (info)
+	WORD SVID = 0;
+	VDMCmd = (PD_I2C_Read_Buffer[0 + offset]&0x1F);
+	VDMCmdType = (PD_I2C_Read_Buffer[0 + offset]&0xC0)>>6;
+	SVID = (PD_I2C_Read_Buffer[3+offset]<<8);
+	SVID += PD_I2C_Read_Buffer[2+offset];
+
+	if (SVID != HP_SVID)
+	{
+		return;
+	}
+
 	if (!asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done)
 	{
-		if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_Attention[portID][0], \
-								 sizeof(HPALT_GetVWire_Attention[0])))
+		if (VDMCmd == pd_vdm_cmd_attention)
 		{
-			if (PD_HPALT_SetVDMsBuf(portID, \
-									(UINT8 *)&HPALT_GetVWire[portID][0], \
-									sizeof(HPALT_GetVWire[0])))
+			if (((PD_I2C_Read_Buffer[1+offset]&0x81) == 0x81))
 			{
-				/* Set up HAM_GetVWireAttention_Done after I2C ok */
-				asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 1;
+				if (PD_HPALT_SetVDMsBuf(portID, \
+										(UINT8 *)&HPALT_GetVWire[portID][0], \
+										sizeof(HPALT_GetVWire[0])))
+				{
+					//Set up HAM_GetVWireAttention_Done after I2C ok
+					asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 1;
+				}
 			}
 		}
-		else if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_Busy[0], \
-									  sizeof(HPALT_GetVWire_Busy)))
+		else if (VDMCmd == pd_vdm_cmd_get_vwire)
 		{
-			PD_HPALT_SetVDMsBuf(portID, \
-								(UINT8 *)&HPALT_GetVWire[portID][0], \
-								sizeof(HPALT_GetVWire[0]));
+			if ((VDMCmdType==pd_vdm_cmd_type_busy))
+			{
+				// Send Get VWire
+				PD_HPALT_SetVDMsBuf(portID, \
+									(UINT8 *)&HPALT_GetVWire[portID][0], \
+									sizeof(HPALT_GetVWire[0]));
+			}
+			else if ((VDMCmdType==pd_vdm_cmd_type_ack))
+			{
+				// Chk VDM VWire Msg
+				TI_HOOK_Power_Button_Handler(portID);
+			}
 		}
-		else if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_MSG_HEADER[portID][0], \
-									  sizeof(HPALT_GetVWire_MSG_HEADER[0])))
+		else if (VDMCmd == pd_vdm_cmd_discover_modes)
 		{
-			TIAlt_RamDebug(0xA3);
-			TIAlt_RamDebug(0xD1);
-			TI_HOOK_Power_Button_Handler(portID);
+		}
+		else if (VDMCmd == pd_vdm_cmd_set_config)
+		{
 		}
 	}
 	else
 	{
-		if (PD_HPALT_Check_rdMSG((UINT8 *)&HPALT_GetVWire_MSG_HEADER[portID][0], \
-								 sizeof(HPALT_GetVWire_MSG_HEADER[0])))
+		if (VDMCmd == pd_vdm_cmd_get_vwire)
 		{
-			TIAlt_RamDebug(0xA3);
-			TIAlt_RamDebug(0xD2);
-			TI_HOOK_Power_Button_Handler(portID);
-			asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 0;
-		}
-		else
-		{
-			/* HPALT_GetVWire_Busy[] or other unknow condition */
-			PD_HPALT_SetVDMsBuf(portID, \
-								(UINT8 *)&HPALT_GetVWire[portID][0], \
-								sizeof(HPALT_GetVWire[0]));
+			if ((VDMCmdType==pd_vdm_cmd_type_ack))
+			{
+				// Chk VDM VWire Msg
+				TI_HOOK_Power_Button_Handler(portID);
+				asHPALTDataS[portID].PD_HP_ALT_STATUS.field.GetVWireAttention_Done = 0;
+			}
+			else
+			{
+				if ((VDMCmdType==pd_vdm_cmd_type_busy))
+				{
+					// Send Get VWire
+					PD_HPALT_SetVDMsBuf(portID, \
+										(UINT8 *)&HPALT_GetVWire[portID][0], \
+										sizeof(HPALT_GetVWire[0]));
+				}
+			}
 		}
 	}
 }
